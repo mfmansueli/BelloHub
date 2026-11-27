@@ -253,7 +253,7 @@
    "Gününüzü kontrol altında tutun",
    "Pantau harimu",
    "अपने दिन पर नज़र रखें",
-   "ابقَ على اطلاع بيومك"
+   "يومك تحت نظرك دائمًا"
   ],
   [
    "alerts.permission.denied.action",
@@ -365,7 +365,7 @@
    "%1$@ saat %2$@. Başlamadan önce önemli noktalara göz atın.",
    "%1$@ pukul %2$@. Tinjau hal penting sebelum mulai.",
    "%1$@ %2$@ बजे। शुरू करने से पहले ज़रूरी बातें देख लें।",
-   "%1$@ في %2$@. راجع المهم قبل أن تبدأ."
+   "%1$@ في %2$@. مراجعة المهم قبل البدء."
   ],
   [
    "alerts.upcoming.title",
@@ -445,7 +445,7 @@
    "Okuyun, isterseniz değiştirin, sonra WhatsApp’ı açın.",
    "Baca, ubah jika perlu, lalu buka WhatsApp.",
    "इसे पढ़ें, चाहें तो बदलें, फिर WhatsApp खोलें।",
-   "اقرأها وعدّلها إن شئت ثم افتح واتساب."
+   "قراءتها وتعديلها عند الحاجة، ثم فتح واتساب."
   ],
   [
    "clientMessage.subtitle.noNumber",
@@ -460,24 +460,24 @@
    "Es ist keine Nummer gespeichert. Lies es, ändere es nach Wunsch und teile es auf anderem Weg.",
    "Kayıtlı numara yok. Okuyun, isterseniz değiştirin ve başka bir yolla paylaşın.",
    "Tidak ada nomor tersimpan. Baca, ubah jika perlu, lalu bagikan dengan cara lain.",
-   "कोई नंबर सहेजा हुआ नहीं है। इसे पढ़ें, चाहें तो बदलें और किसी दूसरे तरीके से साझा करें।",
+   "कोई नंबर सहेजा हुआ नहीं है। इसे पढ़ें, चाहें तो बदलें और किसी दूसरे तरीके से शेयर करें।",
    "لا يوجد رقم محفوظ. اقرأها وعدّلها إن شئت ثم شاركها بطريقة أخرى."
   ],
   [
    "followUps.empty.message",
-   "Follow-ups: empty state.",
-   "People whose recommended return date has arrived will show up here.",
-   "Quem chegou na data de retorno recomendada aparece aqui.",
-   "Quem chegou à data de regresso recomendada aparece aqui.",
-   "Aquí aparecerán quienes ya han llegado a su fecha de regreso recomendada.",
-   "Aquí aparecerán quienes ya han llegado a su fecha de regreso recomendada.",
-   "Qui compaiono le persone arrivate alla data di ritorno consigliata.",
-   "Les personnes dont la date de retour conseillée est arrivée apparaissent ici.",
-   "Hier erscheinen alle, deren empfohlener Wiederkehrtermin erreicht ist.",
-   "Önerilen dönüş tarihi gelenler burada görünür.",
-   "Orang yang tanggal kunjungan ulang yang disarankan sudah tiba muncul di sini.",
-   "जिन लोगों की सुझाई गई वापसी की तारीख आ गई है, वे यहाँ दिखेंगे।",
-   "يظهر هنا من حان موعد عودته الموصى به."
+   "Follow-ups (To reach out): empty state message under \"No follow-ups due\". The queue holds reminders, check-ins, unfinished records, returns, plan sessions, not back and birthdays; the line names the four she knows best.",
+   "Clients show up here when a reminder, a return date, a plan session or a birthday is due.",
+   "Os clientes aparecem aqui quando chega a data de um lembrete, retorno, sessão do plano ou aniversário.",
+   "Os clientes aparecem aqui quando chega a data de um lembrete, regresso, sessão do plano ou aniversário.",
+   "Aquí aparecen tus clientes cuando llega la fecha de un recordatorio, un regreso, una sesión del plan o un cumpleaños.",
+   "Aquí aparecen tus clientes cuando llega la fecha de un recordatorio, un regreso, una sesión del plan o un cumpleaños.",
+   "Qui compaiono i clienti quando arriva la data di un promemoria, di un richiamo, di una seduta del piano o di un compleanno.",
+   "Vos clients apparaissent ici quand arrive la date d'un rappel, d'un retour, d'une séance du programme ou d'un anniversaire.",
+   "Hier erscheint deine Kundschaft, sobald eine Erinnerung, ein Folgetermin, eine Sitzung des Behandlungsplans oder ein Geburtstag fällig ist.",
+   "Bir hatırlatmanın, dönüşün, plan seansının ya da doğum gününün tarihi geldiğinde müşteriler burada görünür.",
+   "Klien muncul di sini saat tiba waktunya pengingat, kunjungan ulang, sesi rencana, atau ulang tahun.",
+   "जब किसी रिमाइंडर, वापसी, प्लान के सेशन या जन्मदिन की तारीख आती है, तो क्लाइंट यहाँ दिखते हैं।",
+   "يظهر العملاء هنا عند حلول موعد تذكير أو عودة أو جلسة من الخطة أو عيد ميلاد."
   ],
   [
    "followUps.empty.title",
@@ -509,7 +509,7 @@
    "Kimin olduğunu görmek ve tebrik göndermek için Bello Hub’ı açın.",
    "Buka Bello Hub untuk melihat siapa dan mengirim ucapan.",
    "कौन है यह देखने और बधाई भेजने के लिए Bello Hub खोलें।",
-   "افتح Bello Hub لترى من هو وترسل تهانيك."
+   "التفاصيل وإرسال التهاني في Bello Hub."
   ],
   [
    "notification.birthday.title",
@@ -606,7 +606,7 @@
    "Neleri hazırlayacağınızı görmek için Bello Hub’ı açın.",
    "Buka Bello Hub untuk melihat apa yang perlu disiapkan.",
    "क्या तैयार करना है यह देखने के लिए Bello Hub खोलें।",
-   "افتح Bello Hub لترى ما يجب تحضيره."
+   "في Bello Hub ما يلزم تحضيره."
   ],
   [
    "notification.nextVisit.title",

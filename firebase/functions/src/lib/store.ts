@@ -12,6 +12,7 @@ export function refs(db: Firestore) {
     registrations: (uid: string) => db.collection(C.accounts).doc(uid).collection(C.registrations),
     registration: (uid: string, id: string) => db.collection(C.accounts).doc(uid).collection(C.registrations).doc(id),
     slug: (slug: string) => db.collection(C.slugs).doc(slug),
+    slugs: () => db.collection(C.slugs),
     profile: (slug: string) => db.collection(C.publicProfiles).doc(slug),
     intakeForm: (uid: string) => db.collection(C.intakeForms).doc(uid),
     businessLocation: (uid: string) => db.collection(C.businessLocations).doc(uid),
@@ -39,7 +40,10 @@ export function refs(db: Firestore) {
     trustedDevice: (tokenHash: string) => db.collection(C.trustedDevices).doc(tokenHash),
     idempotency: (keyHash: string) => db.collection(C.idempotency).doc(keyHash),
     rate: (key: string) => db.collection(C.rate).doc(key),
-    audits: () => db.collection(C.audit)
+    audits: () => db.collection(C.audit),
+    lapsedLink: (tokenHash: string) => db.collection(C.lapsedLinks).doc(tokenHash),
+    bookingAttempts: () => db.collection(C.bookingAttempts),
+    bookingAttempt: (id: string) => db.collection(C.bookingAttempts).doc(id)
   };
 }
 

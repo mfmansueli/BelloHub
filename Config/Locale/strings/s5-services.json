@@ -236,7 +236,7 @@
    "Kaş boyası veya el masajı gibi ekstralar ekleyin. Müşteriler randevu alırken işaretleyebilir.",
    "Tambahkan ekstra seperti pewarnaan alis atau pijat tangan. Klien bisa mencentangnya saat memesan.",
    "भौं की टिंटिंग या हाथ की मालिश जैसी अतिरिक्त चीज़ें जोड़ें। क्लाइंट बुकिंग के समय इन्हें चुन सकते हैं।",
-   "أضف إضافات مثل صبغ الحاجبين أو تدليك اليدين. يمكن للعملاء اختيارها عند الحجز."
+   "إضافات مثل صبغ الحاجبين أو تدليك اليدين، يختارها العملاء عند الحجز."
   ],
   [
    "addOns.empty.title",
@@ -268,7 +268,7 @@
    "Ek hizmetleriniz okunamadı. iPhone'unuzun kilidinin açık olduğundan emin olup tekrar deneyin.",
    "Kami tidak dapat membaca tambahan kamu. Pastikan iPhone kamu tidak terkunci, lalu coba lagi.",
    "हम आपकी अतिरिक्त सेवाएँ नहीं पढ़ सके। जाँचें कि आपका iPhone अनलॉक है, फिर दोबारा कोशिश करें।",
-   "تعذّرت قراءة إضافاتك. تأكد من أن iPhone غير مقفل ثم حاول مرة أخرى."
+   "تعذّرت قراءة إضافاتك. يُرجى التأكد من أن iPhone غير مقفل ثم المحاولة مرة أخرى."
   ],
   [
    "addOns.error.nameTaken",
@@ -300,23 +300,23 @@
    "Bu değişiklik kaydedilemedi. iPhone'unuzda yer olduğundan emin olup tekrar deneyin.",
    "Kami tidak dapat menyimpan perubahan ini. Pastikan iPhone kamu punya ruang, lalu coba lagi.",
    "हम यह बदलाव सहेज नहीं सके। जाँचें कि आपके iPhone में जगह है, फिर दोबारा कोशिश करें।",
-   "تعذّر حفظ هذا التغيير. تأكد من وجود مساحة على iPhone ثم حاول مرة أخرى."
+   "تعذّر حفظ هذا التغيير. يُرجى التأكد من وجود مساحة على iPhone ثم المحاولة مرة أخرى."
   ],
   [
    "addOns.footer",
    "Footnote under the add-on list.",
-   "Prices follow your price visibility settings. Nothing is charged in the app.",
-   "Os preços seguem suas configurações de visibilidade de preço. Nada é cobrado no app.",
-   "Os preços seguem as suas definições de visibilidade de preço. Nada é cobrado na app.",
-   "Los precios siguen tus ajustes de visibilidad de precio. En la app no se cobra nada.",
-   "Los precios siguen tus ajustes de visibilidad de precio. En la app no se cobra nada.",
-   "I prezzi seguono le tue impostazioni di visibilità del prezzo. Nell'app non si addebita nulla.",
-   "Les prix suivent vos réglages de visibilité des prix. Rien n'est facturé dans l'app.",
-   "Die Preise folgen deinen Einstellungen zur Preisanzeige. In der App wird nichts abgerechnet.",
-   "Fiyatlar, fiyat görünürlüğü ayarlarınızı izler. Uygulamada hiçbir ödeme alınmaz.",
-   "Harga mengikuti pengaturan tampilan harga kamu. Tidak ada yang ditagih di aplikasi.",
-   "कीमतें आपकी कीमत-दृश्यता सेटिंग के अनुसार दिखती हैं। ऐप में कुछ भी चार्ज नहीं होता।",
-   "تتبع الأسعار إعدادات إظهار السعر لديك. لا يُحصَّل أي مبلغ داخل التطبيق."
+   "Clients see the price of each add-on on your booking page. Nothing is charged in the app.",
+   "Os clientes veem o preço de cada adicional na sua página de agendamento. Nada é cobrado no app.",
+   "Os clientes veem o preço de cada extra na sua página de marcações. Nada é cobrado na app.",
+   "Tus clientes ven el precio de cada adicional en tu página de reservas. En la app no se cobra nada.",
+   "Tus clientes ven el precio de cada complemento en tu página de reservas. En la app no se cobra nada.",
+   "I clienti vedono il prezzo di ogni extra sulla tua pagina di prenotazione. Nell'app non si addebita nulla.",
+   "Vos clients voient le prix de chaque supplément sur votre page de réservation. Rien n'est facturé dans l'app.",
+   "Deine Kundschaft sieht den Preis jeder Zusatzleistung auf deiner Buchungsseite. In der App wird nichts abgerechnet.",
+   "Müşterileriniz her ek hizmetin fiyatını rezervasyon sayfanızda görür. Uygulamada hiçbir ödeme alınmaz.",
+   "Klien melihat harga setiap tambahan di halaman pemesananmu. Tidak ada yang ditagih di aplikasi.",
+   "क्लाइंट आपके बुकिंग पेज पर हर अतिरिक्त सेवा की कीमत देखते हैं। ऐप में कुछ भी चार्ज नहीं होता।",
+   "يرى العملاء سعر كل إضافة في صفحة الحجز. لا يُحصَّل أي مبلغ داخل التطبيق."
   ],
   [
    "addOns.new",
@@ -396,7 +396,7 @@
    "Tekrar dene",
    "Coba lagi",
    "फिर कोशिश करें",
-   "حاول مرة أخرى"
+   "إعادة المحاولة"
   ],
   [
    "addOns.row.extra",
@@ -684,7 +684,7 @@
    "2024 gibi dört haneli bir yıl girin.",
    "Masukkan tahun empat digit, seperti 2024.",
    "चार अंकों का वर्ष लिखें, जैसे 2024।",
-   "أدخل سنة من أربعة أرقام، مثل 2024."
+   "يلزم إدخال سنة من أربعة أرقام، مثل 2024."
   ],
   [
    "credentials.empty",
@@ -716,7 +716,7 @@
    "Sertifikalarınız okunamadı. iPhone'unuzun kilidinin açık olduğundan emin olup tekrar deneyin.",
    "Kami tidak dapat membaca sertifikat kamu. Pastikan iPhone kamu tidak terkunci, lalu coba lagi.",
    "हम आपके प्रमाणपत्र नहीं पढ़ सके। जाँचें कि आपका iPhone अनलॉक है, फिर दोबारा कोशिश करें।",
-   "تعذّرت قراءة شهاداتك. تأكد من أن iPhone غير مقفل ثم حاول مرة أخرى."
+   "تعذّرت قراءة شهاداتك. يُرجى التأكد من أن iPhone غير مقفل ثم المحاولة مرة أخرى."
   ],
   [
    "credentials.error.save",
@@ -732,7 +732,7 @@
    "Bu değişiklik kaydedilemedi. iPhone'unuzda yer olduğundan emin olup tekrar deneyin.",
    "Kami tidak dapat menyimpan perubahan ini. Pastikan iPhone kamu punya ruang, lalu coba lagi.",
    "हम यह बदलाव सहेज नहीं सके। जाँचें कि आपके iPhone में जगह है, फिर दोबारा कोशिश करें।",
-   "تعذّر حفظ هذا التغيير. تأكد من وجود مساحة على iPhone ثم حاول مرة أخرى."
+   "تعذّر حفظ هذا التغيير. يُرجى التأكد من وجود مساحة على iPhone ثم المحاولة مرة أخرى."
   ],
   [
    "credentials.preview",
@@ -748,7 +748,7 @@
    "Müşterilere nasıl göründüğünü gör",
    "Lihat tampilannya bagi klien",
    "देखें कि क्लाइंट को यह कैसा दिखता है",
-   "شاهد كيف تبدو للعملاء"
+   "كيف تبدو للعملاء"
   ],
   [
    "credentials.preview.done",
@@ -780,7 +780,7 @@
    "Henüz gösterilecek bir şey yok. Bir sertifika veya kaydınızı ekleyin.",
    "Belum ada yang ditampilkan. Tambahkan sertifikat atau registrasi kamu.",
    "अभी दिखाने के लिए कुछ नहीं है। कोई प्रमाणपत्र या अपना पंजीकरण जोड़ें।",
-   "لا شيء لعرضه بعد. أضف شهادة أو رقم تسجيلك."
+   "لا شيء لعرضه بعد. يمكن إضافة شهادة أو رقم تسجيلك."
   ],
   [
    "credentials.preview.hidden",
@@ -796,7 +796,7 @@
    "Sertifikalarınız randevu sayfanızda gizli. Göstermek için seçeneği açın.",
    "Sertifikat kamu disembunyikan dari halaman pemesanan. Aktifkan opsinya untuk menampilkannya.",
    "आपके प्रमाणपत्र बुकिंग पेज पर छिपे हैं। दिखाने के लिए विकल्प चालू करें।",
-   "شهاداتك مخفية عن صفحة الحجز. فعّل الخيار لإظهارها."
+   "شهاداتك مخفية عن صفحة الحجز. تفعيل الخيار يُظهرها."
   ],
   [
    "credentials.preview.title",
@@ -844,7 +844,7 @@
    "Kendinizinkini ekleyin",
    "Tambahkan milik kamu",
    "अपना जोड़ें",
-   "أضف رقمك"
+   "إضافة رقمك"
   ],
   [
    "credentials.registration.title",
@@ -892,7 +892,7 @@
    "Tekrar dene",
    "Coba lagi",
    "फिर कोशिश करें",
-   "حاول مرة أخرى"
+   "إعادة المحاولة"
   ],
   [
    "credentials.row.hint",
@@ -1004,7 +1004,7 @@
    "Randevu almadan önce güven oluşturun. İsterseniz randevu sayfanızda gösterilir.",
    "Bangun kepercayaan sebelum klien memesan. Tampil di halaman pemesanan kamu jika kamu mau.",
    "बुकिंग से पहले भरोसा बनाएँ। आप चाहें तो यह आपके बुकिंग पेज पर दिखता है।",
-   "ابنِ الثقة قبل أن يحجز العميل. تظهر في صفحة الحجز إذا اخترت ذلك."
+   "لبناء الثقة قبل أن يحجز العميل. تظهر في صفحة الحجز عند اختيار ذلك."
   ],
   [
    "credentials.title",
@@ -1115,8 +1115,8 @@
    "Nur du siehst dieses Produkt. Tippen, um es mit der Kundschaft zu teilen.",
    "Bu ürünü yalnızca siz görürsünüz. Müşterilerle paylaşmak için dokunun.",
    "Hanya kamu yang melihat produk ini. Ketuk untuk membagikannya ke klien.",
-   "यह उत्पाद सिर्फ़ आप देखती हैं। क्लाइंट के साथ साझा करने के लिए टैप करें।",
-   "أنت وحدك ترى هذا المنتج. اضغط لمشاركته مع العملاء."
+   "यह उत्पाद सिर्फ़ आप देखते हैं। क्लाइंट के साथ साझा करने के लिए टैप करें।",
+   "لا يرى هذا المنتج سواك. يمكن الضغط لمشاركته مع العملاء."
   ],
   [
    "products.chip.hint.shared",
@@ -1132,7 +1132,7 @@
    "Müşteriler bu ürünü görebilir. Özel yapmak için dokunun.",
    "Klien bisa melihat produk ini. Ketuk untuk menjadikannya pribadi.",
    "क्लाइंट यह उत्पाद देख सकते हैं। निजी करने के लिए टैप करें।",
-   "يمكن للعملاء رؤية هذا المنتج. اضغط لجعله خاصًا."
+   "يمكن للعملاء رؤية هذا المنتج. يمكن الضغط لجعله خاصًا."
   ],
   [
    "products.chip.private",
@@ -1206,12 +1206,12 @@
    "Os registos de atendimento que o referem mantêm o seu texto.",
    "Los registros de atención que lo mencionan conservan su propio texto.",
    "Los registros de tratamiento que lo mencionan conservan su propio texto.",
-   "Le schede di trattamento che lo citano mantengono le loro parole.",
+   "Le schede trattamento che lo citano mantengono le loro parole.",
    "Les fiches de soin qui le mentionnent gardent leurs propres mots.",
    "Behandlungseinträge, die es erwähnen, behalten ihren eigenen Wortlaut.",
    "Ürünü anan uygulama kayıtları kendi ifadelerini korur.",
    "Catatan perawatan yang menyebutnya tetap memakai kata-katanya sendiri.",
-   "जिन उपचार रिकॉर्ड में इसका ज़िक्र है, वे अपने शब्दों में वैसे ही रहते हैं।",
+   "जिन ट्रीटमेंट रिकॉर्ड में इसका ज़िक्र है, वे अपने शब्दों में वैसे ही रहते हैं।",
    "تحتفظ سجلات العلاج التي تذكره بصياغتها الخاصة."
   ],
   [
@@ -1423,36 +1423,20 @@
    "المشاركة مع العملاء"
   ],
   [
-   "products.editor.shareHint",
-   "Under the share switch of the product form.",
-   "Shows in their journey after a visit",
-   "Aparece na jornada deles depois de um atendimento",
-   "Aparece no percurso deles depois de uma visita",
-   "Aparece en su recorrido después de una cita",
-   "Aparece en su recorrido después de una cita",
-   "Compare nel loro percorso dopo una visita",
-   "S'affiche dans leur parcours après un rendez-vous",
-   "Erscheint nach einem Termin in ihrem Verlauf",
-   "Bir randevudan sonra yolculuklarında görünür",
-   "Muncul di perjalanan mereka setelah kunjungan",
-   "विज़िट के बाद उनकी यात्रा में दिखता है",
-   "يظهر في رحلتهم بعد الزيارة"
-  ],
-  [
    "products.empty.message",
-   "Empty state message of the Products screen.",
-   "Add what you use and recommend. Each one stays private until you share it.",
-   "Adicione o que você usa e indica. Cada um fica privado até você compartilhar.",
-   "Adicione o que usa e recomenda. Cada um fica privado até o partilhar.",
-   "Agrega lo que usas y recomiendas. Cada uno es privado hasta que lo compartas.",
-   "Añade lo que usas y recomiendas. Cada uno es privado hasta que lo compartas.",
-   "Aggiungi ciò che usi e consigli. Ognuno resta privato finché non lo condividi.",
-   "Ajoutez ce que vous utilisez et recommandez. Chacun reste privé tant que vous ne le partagez pas.",
-   "Füge hinzu, was du verwendest und empfiehlst. Jedes bleibt privat, bis du es teilst.",
-   "Kullandığınız ve önerdiğiniz ürünleri ekleyin. Paylaşana kadar her biri özel kalır.",
-   "Tambahkan yang kamu pakai dan rekomendasikan. Masing-masing tetap pribadi sampai kamu membagikannya.",
-   "जो आप इस्तेमाल करती हैं और सुझाती हैं, उसे जोड़ें। साझा करने तक हर उत्पाद निजी रहता है।",
-   "أضف ما تستخدمه وتوصي به. يبقى كل منتج خاصًا حتى تشاركه."
+   "Empty state message of the Products screen. Products stay in her records only (D62-5).",
+   "Add what you use and recommend. Only you see this list.",
+   "Adicione o que você usa e indica. Só você vê esta lista.",
+   "Adicione o que usa e recomenda. Esta lista é só sua.",
+   "Agrega lo que usas y recomiendas. Solo tú ves esta lista.",
+   "Añade lo que usas y recomiendas. Solo tú ves esta lista.",
+   "Aggiungi ciò che usi e consigli. Questa lista la vedi solo tu.",
+   "Ajoutez ce que vous utilisez et recommandez. Cette liste n’est visible que par vous.",
+   "Füge hinzu, was du verwendest und empfiehlst. Nur du siehst diese Liste.",
+   "Kullandığınız ve önerdiğiniz ürünleri ekleyin. Bu listeyi yalnızca siz görürsünüz.",
+   "Tambahkan yang kamu pakai dan rekomendasikan. Hanya kamu yang melihat daftar ini.",
+   "जो आप इस्तेमाल करते हैं और सुझाते हैं, उसे जोड़ें। यह सूची सिर्फ़ आप देखते हैं।",
+   "يمكن إضافة المنتجات المستخدمة والموصى بها. هذه القائمة لا يراها غيرك."
   ],
   [
    "products.empty.title",
@@ -1484,7 +1468,7 @@
    "Ürünleriniz okunamadı. iPhone'unuzun kilidinin açık olduğundan emin olup tekrar deneyin.",
    "Kami tidak dapat membaca produk kamu. Pastikan iPhone kamu tidak terkunci, lalu coba lagi.",
    "हम आपके उत्पाद नहीं पढ़ सके। जाँचें कि आपका iPhone अनलॉक है, फिर दोबारा कोशिश करें।",
-   "تعذّرت قراءة منتجاتك. تأكد من أن iPhone غير مقفل ثم حاول مرة أخرى."
+   "تعذّرت قراءة منتجاتك. يُرجى التأكد من أن iPhone غير مقفل ثم المحاولة مرة أخرى."
   ],
   [
    "products.error.nameTaken",
@@ -1516,23 +1500,7 @@
    "Bu değişiklik kaydedilemedi. iPhone'unuzda yer olduğundan emin olup tekrar deneyin.",
    "Kami tidak dapat menyimpan perubahan ini. Pastikan iPhone kamu punya ruang, lalu coba lagi.",
    "हम यह बदलाव सहेज नहीं सके। जाँचें कि आपके iPhone में जगह है, फिर दोबारा कोशिश करें।",
-   "تعذّر حفظ هذا التغيير. تأكد من وجود مساحة على iPhone ثم حاول مرة أخرى."
-  ],
-  [
-   "products.footer",
-   "Footnote under the product list.",
-   "Shared products appear in the client's own view. Private ones only appear in your records.",
-   "Os produtos compartilhados aparecem na área da própria pessoa. Os privados só aparecem nos seus registros.",
-   "Os produtos partilhados aparecem na área da própria pessoa. Os privados só aparecem nos seus registos.",
-   "Los productos compartidos aparecen en la vista de la propia persona. Los privados solo aparecen en tus registros.",
-   "Los productos compartidos aparecen en la vista de la propia persona. Los privados solo aparecen en tus registros.",
-   "I prodotti condivisi compaiono nella vista della persona stessa. Quelli privati compaiono solo nelle tue schede.",
-   "Les produits partagés apparaissent dans l'espace de la personne. Les produits privés n'apparaissent que dans vos fiches.",
-   "Geteilte Produkte erscheinen in der eigenen Ansicht der Person. Private erscheinen nur in deinen Unterlagen.",
-   "Paylaşılan ürünler kişinin kendi görünümünde çıkar. Özel olanlar yalnızca kayıtlarınızda görünür.",
-   "Produk yang dibagikan muncul di tampilan klien sendiri. Yang pribadi hanya muncul di catatan kamu.",
-   "साझा किए गए उत्पाद क्लाइंट के अपने व्यू में दिखते हैं। निजी उत्पाद सिर्फ़ आपके रिकॉर्ड में दिखते हैं।",
-   "تظهر المنتجات المشتركة في عرض العميل نفسه. أما الخاصة فتظهر في سجلاتك فقط."
+   "تعذّر حفظ هذا التغيير. يُرجى التأكد من وجود مساحة على iPhone ثم المحاولة مرة أخرى."
   ],
   [
    "products.new",
@@ -1564,7 +1532,7 @@
    "Tekrar dene",
    "Coba lagi",
    "फिर कोशिश करें",
-   "حاول مرة أخرى"
+   "إعادة المحاولة"
   ],
   [
    "products.row.hint",
@@ -1584,19 +1552,19 @@
   ],
   [
    "products.subtitle",
-   "Line under the title of the Products screen.",
-   "What you use and recommend. Choose which ones clients can see.",
-   "O que você usa e indica. Escolha quais os clientes podem ver.",
-   "O que usa e recomenda. Escolha quais os clientes podem ver.",
-   "Lo que usas y recomiendas. Elige cuáles pueden ver los clientes.",
-   "Lo que usas y recomiendas. Elige cuáles pueden ver los clientes.",
-   "Ciò che usi e consigli. Scegli quali possono vedere i clienti.",
-   "Ce que vous utilisez et recommandez. Choisissez ce que les clients peuvent voir.",
-   "Was du verwendest und empfiehlst. Leg fest, welche deine Kundschaft sehen kann.",
-   "Kullandığınız ve önerdiğiniz ürünler. Müşterilerin hangilerini göreceğini seçin.",
-   "Yang kamu pakai dan rekomendasikan. Pilih mana yang boleh dilihat klien.",
-   "जो आप इस्तेमाल करती हैं और सुझाती हैं। चुनें कि क्लाइंट कौन से देख सकते हैं।",
-   "ما تستخدمه وتوصي به. اختر ما يمكن للعملاء رؤيته."
+   "Line under the title of the Products screen. Products stay in her records only (client sharing hidden in v1, D62-5).",
+   "What you use and recommend. Only you see this list.",
+   "O que você usa e indica. Só você vê esta lista.",
+   "O que usa e recomenda. Esta lista é só sua.",
+   "Lo que usas y recomiendas. Solo tú ves esta lista.",
+   "Lo que usas y recomiendas. Solo tú ves esta lista.",
+   "Ciò che usi e consigli. Questa lista la vedi solo tu.",
+   "Ce que vous utilisez et recommandez. Cette liste n’est visible que par vous.",
+   "Was du verwendest und empfiehlst. Nur du siehst diese Liste.",
+   "Kullandığınız ve önerdiğiniz ürünler. Bu listeyi yalnızca siz görürsünüz.",
+   "Yang kamu pakai dan rekomendasikan. Hanya kamu yang melihat daftar ini.",
+   "जो आप इस्तेमाल करते हैं और सुझाते हैं। यह सूची सिर्फ़ आप देखते हैं।",
+   "المنتجات المستخدمة والموصى بها. هذه القائمة لا يراها غيرك."
   ],
   [
    "products.title",
@@ -1643,8 +1611,8 @@
    "Schreib, was du nach dem Termin weitergibst",
    "Randevudan sonra paylaştığınız metni yazın",
    "Tulis yang kamu bagikan setelah kunjungan",
-   "विज़िट के बाद आप जो साझा करती हैं, वह लिखें",
-   "اكتب ما تشاركه بعد الزيارة"
+   "विज़िट के बाद आप जो साझा करते हैं, वह लिखें",
+   "ما يُشارك بعد الزيارة"
   ],
   [
    "services.aftercare.template",
@@ -1859,7 +1827,7 @@
    "Neyle ilgili uyarılacağını seçin",
    "Pilih hal yang diberi peringatan",
    "चुनें कि किस पर चेतावनी मिले",
-   "اختر ما يستحق التحذير"
+   "اختيار ما يستحق التحذير"
   ],
   [
    "services.contra.group.client",
@@ -1914,7 +1882,7 @@
    "Line at the top of the contraindication picker.",
    "Select everything that should warn you when you book this service.",
    "Marque tudo o que deve avisar você ao agendar este serviço.",
-   "Assinale tudo o que deve avisá-la ao marcar este serviço.",
+   "Assinale tudo o que deve gerar um aviso ao marcar este serviço.",
    "Marca todo lo que deba avisarte al reservar este servicio.",
    "Marca todo lo que deba avisarte al reservar este servicio.",
    "Seleziona tutto ciò che deve avvisarti quando prenoti questo servizio.",
@@ -1923,7 +1891,7 @@
    "Bu hizmet için randevu verirken sizi uyarması gereken her şeyi işaretleyin.",
    "Centang semua hal yang perlu memberi kamu peringatan saat layanan ini dipesan.",
    "वह सब चुनें जिस पर यह सेवा बुक करते समय आपको चेतावनी मिलनी चाहिए।",
-   "حدّد كل ما يجب أن ينبّهك عند حجز هذه الخدمة."
+   "تحديد كل ما يجب أن ينبّهك عند حجز هذه الخدمة."
   ],
   [
    "services.contra.title",
@@ -2115,7 +2083,7 @@
    "Silmeden ajandanızdan ve randevu sayfanızdan gizlemek için kapatın.",
    "Nonaktifkan untuk menyembunyikannya dari agenda dan halaman pemesanan tanpa menghapus.",
    "हटाए बिना इसे अपने एजेंडा और बुकिंग पेज से छिपाने के लिए बंद करें।",
-   "أوقفها لإخفائها من الأجندة وصفحة الحجز دون حذفها."
+   "يمكن إيقافها لإخفائها من الأجندة وصفحة الحجز دون حذفها."
   ],
   [
    "services.editor.priceInvalid",
@@ -2131,7 +2099,7 @@
    "Fiyatı sayı olarak girin.",
    "Masukkan harga sebagai angka.",
    "कीमत संख्या में लिखें।",
-   "أدخل السعر كرقم."
+   "يلزم إدخال السعر كرقم."
   ],
   [
    "services.editor.priceVisibility",
@@ -2178,8 +2146,8 @@
    "Füge hinzu, was du anbietest, mit Dauer, Preis und Folgetermin. Du kannst es jederzeit ändern.",
    "Sunduğunuz hizmetleri süresi, fiyatı ve takibiyle ekleyin. İstediğiniz zaman değiştirebilirsiniz.",
    "Tambahkan layanan kamu, lengkap dengan durasi, harga, dan tindak lanjut. Bisa diubah kapan saja.",
-   "जो सेवाएँ आप देती हैं, उन्हें अवधि, कीमत और फ़ॉलो-अप के साथ जोड़ें। आप इन्हें कभी भी बदल सकती हैं।",
-   "أضف ما تقدّمه مع مدّته وسعره ومتابعته. يمكنك تغييره في أي وقت."
+   "जो सेवाएँ आप देते हैं, उन्हें अवधि, कीमत और फ़ॉलो-अप के साथ जोड़ें। आप इन्हें कभी भी बदल सकते हैं।",
+   "إضافة الخدمات مع مدّتها وسعرها ومتابعتها. يمكن تغييرها في أي وقت."
   ],
   [
    "services.empty.title",
@@ -2211,7 +2179,7 @@
    "Hizmetleriniz okunamadı. iPhone'unuzun kilidinin açık olduğundan emin olup tekrar deneyin.",
    "Kami tidak dapat membaca layanan kamu. Pastikan iPhone kamu tidak terkunci, lalu coba lagi.",
    "हम आपकी सेवाएँ नहीं पढ़ सके। जाँचें कि आपका iPhone अनलॉक है, फिर दोबारा कोशिश करें।",
-   "تعذّرت قراءة خدماتك. تأكد من أن iPhone غير مقفل ثم حاول مرة أخرى."
+   "تعذّرت قراءة خدماتك. يُرجى التأكد من أن iPhone غير مقفل ثم المحاولة مرة أخرى."
   ],
   [
    "services.error.nameTaken",
@@ -2259,7 +2227,7 @@
    "Bu değişiklik kaydedilemedi. iPhone'unuzda yer olduğundan emin olup tekrar deneyin.",
    "Kami tidak dapat menyimpan perubahan ini. Pastikan iPhone kamu punya ruang, lalu coba lagi.",
    "हम यह बदलाव सहेज नहीं सके। जाँचें कि आपके iPhone में जगह है, फिर दोबारा कोशिश करें।",
-   "تعذّر حفظ هذا التغيير. تأكد من وجود مساحة على iPhone ثم حاول مرة أخرى."
+   "تعذّر حفظ هذا التغيير. يُرجى التأكد من وجود مساحة على iPhone ثم المحاولة مرة أخرى."
   ],
   [
    "services.link.addOns",
@@ -2322,7 +2290,7 @@
    "Was du verwendest und empfiehlst",
    "Kullandığınız ve önerdiğiniz ürünler",
    "Yang kamu pakai dan rekomendasikan",
-   "जो आप इस्तेमाल करती हैं और सुझाती हैं",
+   "जो आप इस्तेमाल करते हैं और सुझाते हैं",
    "ما تستخدمه وتوصي به"
   ],
   [
@@ -2339,7 +2307,7 @@
    "Yeni kişilerden en az %@ önceden alerji testi isteyin",
    "Minta klien baru melakukan uji alergi paling lambat %@ sebelumnya",
    "नए क्लाइंट से कम से कम %@ पहले एलर्जी टेस्ट माँगें",
-   "اطلب من الأشخاص الجدد إجراء اختبار الحساسية قبل %@ على الأقل"
+   "طلب اختبار الحساسية من الأشخاص الجدد قبل %@ على الأقل"
   ],
   [
    "services.patch.hours",
@@ -2365,7 +2333,7 @@
    "Teste de alergia antes da primeira visita",
    "Prueba de alergia antes de la primera cita",
    "Prueba de alergia antes de la primera cita",
-   "Patch test prima della prima visita",
+   "Patch test prima del primo appuntamento",
    "Test cutané avant la première visite",
    "Allergietest vor dem ersten Termin",
    "İlk randevudan önce alerji testi",
@@ -2499,7 +2467,7 @@
    "Tekrar dene",
    "Coba lagi",
    "फिर कोशिश करें",
-   "حاول مرة أخرى"
+   "إعادة المحاولة"
   ],
   [
    "services.row.hint",
@@ -2601,17 +2569,17 @@
    "team.footer",
    "Footnote of the Team screen.",
    "You are the owner and always see everything. Each professional has their own calendar and booking times.",
-   "Você é a dona e sempre vê tudo. Cada profissional tem a própria agenda e os próprios horários de agendamento.",
-   "É a dona e vê sempre tudo. Cada profissional tem a sua própria agenda e os seus próprios horários de marcação.",
-   "Eres la dueña y siempre ves todo. Cada profesional tiene su propio calendario y sus propios horarios de reserva.",
-   "Eres la dueña y siempre lo ves todo. Cada profesional tiene su propio calendario y sus propios horarios de reserva.",
-   "Sei la titolare e vedi sempre tutto. Ogni professionista ha il proprio calendario e i propri orari di prenotazione.",
-   "Vous êtes la propriétaire et voyez toujours tout. Chaque professionnel a son propre calendrier et ses propres horaires de réservation.",
+   "A conta é sua e você sempre vê tudo. Cada profissional tem a própria agenda e os próprios horários de agendamento.",
+   "A conta é sua e vê sempre tudo. Cada profissional tem a sua própria agenda e os seus próprios horários de marcação.",
+   "La cuenta es tuya y siempre ves todo. Cada profesional tiene su propio calendario y sus propios horarios de reserva.",
+   "La cuenta es tuya y siempre lo ves todo. Cada profesional tiene su propio calendario y sus propios horarios de reserva.",
+   "L'account è tuo e vedi sempre tutto. Ogni professionista ha il proprio calendario e i propri orari di prenotazione.",
+   "Le compte est à vous et vous voyez toujours tout. Chaque professionnel a son propre calendrier et ses propres horaires de réservation.",
    "Du bist Inhaberin und siehst immer alles. Jede Fachkraft hat einen eigenen Kalender und eigene Buchungszeiten.",
-   "Sahibi sizsiniz ve her şeyi her zaman görürsünüz. Her profesyonelin kendi takvimi ve randevu saatleri vardır.",
+   "Sahibi sizsiniz ve her şeyi her zaman görürsünüz. Her uzmanın kendi takvimi ve randevu saatleri vardır.",
    "Kamu pemiliknya dan selalu melihat semuanya. Setiap profesional punya kalender dan jam pemesanan sendiri.",
-   "आप मालिक हैं और हमेशा सब कुछ देखती हैं। हर प्रोफ़ेशनल का अपना कैलेंडर और बुकिंग समय होता है।",
-   "أنت المالكة وترين كل شيء دائمًا. لكل متخصصة تقويمها وأوقات حجزها الخاصة."
+   "आप मालिक हैं और हमेशा सब कुछ देखते हैं। हर प्रोफ़ेशनल का अपना कैलेंडर और बुकिंग समय होता है।",
+   "الحساب حسابك، ويظهر لك كل شيء دائمًا. لكل مختص تقويم وأوقات حجز خاصة."
   ],
   [
    "team.later.message",
@@ -2619,12 +2587,12 @@
    "Bello Hub is for one professional in this version, so nothing here can be changed yet.",
    "Nesta versão, o Bello Hub é para uma profissional, então nada aqui pode ser alterado ainda.",
    "Nesta versão, o Bello Hub é para uma profissional, por isso nada aqui pode ser alterado ainda.",
-   "En esta versión, Bello Hub es para una sola profesional, así que aquí aún no se puede cambiar nada.",
-   "En esta versión, Bello Hub es para una sola profesional, así que aquí todavía no se puede cambiar nada.",
-   "In questa versione Bello Hub è per una sola professionista, quindi qui non si può ancora cambiare nulla.",
-   "Dans cette version, Bello Hub est pour une seule professionnelle : rien ne peut encore être modifié ici.",
+   "En esta versión, Bello Hub es para una sola persona, así que aquí aún no se puede cambiar nada.",
+   "En esta versión, Bello Hub es para una sola persona, así que aquí todavía no se puede cambiar nada.",
+   "In questa versione Bello Hub è per una sola persona, quindi qui non si può ancora cambiare nulla.",
+   "Dans cette version, Bello Hub est pour une seule personne : rien ne peut encore être modifié ici.",
    "In dieser Version ist Bello Hub für eine einzelne Fachkraft gedacht, daher lässt sich hier noch nichts ändern.",
-   "Bu sürümde Bello Hub tek bir profesyonel içindir, bu yüzden burada henüz bir şey değiştirilemez.",
+   "Bu sürümde Bello Hub tek bir uzman içindir, bu yüzden burada henüz bir şey değiştirilemez.",
    "Di versi ini Bello Hub untuk satu profesional, jadi belum ada yang bisa diubah di sini.",
    "इस संस्करण में Bello Hub एक प्रोफ़ेशनल के लिए है, इसलिए यहाँ अभी कुछ नहीं बदला जा सकता।",
    "في هذه النسخة، Bello Hub مخصص لمتخصصة واحدة، لذا لا يمكن تغيير أي شيء هنا بعد."
@@ -2685,9 +2653,9 @@
    "Fichas, notas e consentimento",
    "Fichas, notas y consentimiento",
    "Fichas, notas y consentimiento",
-   "Schede, note e consenso",
+   "Schede trattamento, note e consenso",
    "Fiches, notes et consentement",
-   "Dokumentation, Notizen und Einwilligung",
+   "Einträge, Notizen und Einwilligung",
    "Kayıtlar, notlar ve onam",
    "Catatan, memo, dan persetujuan",
    "रिकॉर्ड, नोट और सहमति",
@@ -2786,24 +2754,24 @@
    "Was du festlegen können wirst",
    "Karar verebileceğiniz şeyler",
    "Hal yang bisa kamu tentukan",
-   "आप क्या तय कर सकेंगी",
-   "ما ستتمكن من تحديده"
+   "आप क्या तय कर सकेंगे",
+   "ما يمكن تحديده لاحقًا"
   ],
   [
    "team.subtitle",
    "Line under the title of the Team screen.",
    "Add professionals and decide what they can see.",
-   "Adicione profissionais e decida o que elas podem ver.",
+   "Adicione profissionais e decida o que cada um pode ver.",
    "Adicione profissionais e decida o que podem ver.",
    "Agrega profesionales y decide qué pueden ver.",
    "Añade profesionales y decide qué pueden ver.",
    "Aggiungi professionisti e decidi cosa possono vedere.",
    "Ajoutez des professionnels et décidez de ce qu'ils peuvent voir.",
    "Füge Fachkräfte hinzu und leg fest, was sie sehen dürfen.",
-   "Profesyoneller ekleyin ve neleri görebileceklerine karar verin.",
+   "Uzman ekleyin ve neleri görebileceklerine karar verin.",
    "Tambahkan profesional dan tentukan apa yang boleh mereka lihat.",
    "प्रोफ़ेशनल जोड़ें और तय करें कि वे क्या देख सकते हैं।",
-   "أضف متخصصين وقرّر ما يمكنهم رؤيته."
+   "إضافة مختصين وتحديد ما يمكنهم رؤيته."
   ],
   [
    "team.title",

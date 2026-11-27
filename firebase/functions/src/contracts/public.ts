@@ -28,7 +28,7 @@ import {
 import { PublicLocationSchema, PublicProfileSchema } from './profile.js';
 
 const RulesText = z.partialRecord(LocaleSchema, z.string());
-const BookingStatus = z.enum(['confirmed', 'pendingApproval', 'cancelledByClient', 'cancelledByPro', 'declined', 'noShow']);
+const BookingStatus = z.enum(['confirmed', 'pendingApproval', 'cancelledByClient', 'cancelledByPro', 'declined', 'completed', 'noShow']);
 
 // MARK: - Page and slots
 
@@ -136,14 +136,28 @@ export const createBooking = {
       emailSent: z.boolean(),
       /** Only for `verification.method == 'whatsapp'`: the code the client sends the professional on WhatsApp. */
       reference: ReferenceCode.optional(),
-      /** Only for `whatsapp`: when the request is released if she has not answered (24 hours, or the visit's start). */
+      /**
+       * A request only: when it is released if she has not answered (`whatsapp`: 24 hours; verified: 48 hours,
+       * CROSS-SYSTEM-12; or the visit's start, whichever comes first).
+       */
       requestExpiresAt: Instant.optional(),
+      /**
+       * A request only (JOURNEY-06): why it waits, coarse. `newClient` (her first booking; also when the free
+       * registrations are used up, which the page never learns, D42) or `personal` (she confirms this client's
+       * bookings personally). Never a count.
+       */
+      approval: z.enum(['newClient', 'personal']).optional(),
       /** Only on a confirmed booking verified by an e-mail code: a trusted-device token for this page and this e-mail. */
       deviceToken: Token.optional(),
       deviceTokenExpiresAt: Instant.optional()
     }),
     SlotResultAlternatives,
-    z.strictObject({ status: z.literal('paused'), pausedUntil: Instant.optional() })
+    z.strictObject({
+      status: z.literal('paused'),
+      pausedUntil: Instant.optional(),
+      /** JOURNEY-20: paused for her because of the no-show limit (not by hand, not for everyone). Never a count. */
+      cause: z.enum(['noShows']).optional()
+    })
   ])
 };
 
@@ -151,6 +165,17 @@ export const createBooking = {
 export const forgetDevice = {
   input: z.strictObject({ token: Token }),
   output: OkSchema
+};
+
+/**
+ * JOURNEY-08 (SV-02): before the e-mail code, a browser that already verified an address on this page (its
+ * trusted-device token, 5.8) learns whether online booking is paused for the client that token belongs to (the no-show
+ * limit with "Pause online booking", or booking stopped by hand). Only that browser's own client is answered, never a
+ * typed phone, so nobody can test numbers. A page paused for everyone is already on getPublicPage and is not repeated.
+ */
+export const checkBookingGate = {
+  input: z.strictObject({ slug: SlugSchema, device: z.strictObject({ token: Token, email: Email }) }),
+  output: z.strictObject({ paused: z.boolean(), cause: z.literal('noShows').optional() })
 };
 
 export const findBookings = {
@@ -211,6 +236,8 @@ export const getBooking = {
     timeZoneID: TimeZoneId,
     serverTime: Instant,
     client: z.strictObject({ name: z.string() }),
+    /** WEB-12: which contacts the booking already holds (booleans only, never the values), so "Will you be there?" asks only for a missing one. */
+    contact: z.strictObject({ hasEmail: z.boolean(), hasPhone: z.boolean() }),
     /** D47: the policy in force when the booking was made. */
     policy: CancellationPolicySchema,
     rulesText: RulesText,
@@ -311,7 +338,9 @@ export const getFormContext = {
     formVersion: z.number().int(),
     template: z.record(z.string(), z.unknown()),
     inboxKey: InboxKeySchema,
-    intakeCompletedWithinMonths: z.boolean()
+    intakeCompletedWithinMonths: z.boolean(),
+    /** RECORDS-TREATMENT-03: the check-in page (Cl-5) is open: the visit took place and its links have not lapsed. */
+    checkIn: z.strictObject({ available: z.boolean() })
   })
 };
 

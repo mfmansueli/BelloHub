@@ -28,6 +28,12 @@ struct CalendarDayLayout: Equatable, Sendable {
             case .blocked(let id): "block-\(id.uuidString)"
             }
         }
+
+        /// A stretch she closed, which a tap opens to change.
+        var isBlocked: Bool {
+            if case .blocked = kind { return true }
+            return false
+        }
     }
 
     /// The start of the day in the business time zone.
@@ -56,6 +62,23 @@ struct CalendarDayLayout: Equatable, Sendable {
         let seconds = min(max(fraction, 0), 1) * window.duration
         let snapped = (seconds / step).rounded(.down) * step
         return window.start.addingTimeInterval(min(snapped, max(window.duration - step, 0)))
+    }
+
+    /// The hours (by index in `hourMarks`) that are free to book whole: inside her working hours, with no visit, break
+    /// or block in them, and not over yet. The day view marks them with a quiet "+", so a free hour looks like
+    /// something to tap (daily-work 2.3) and not only the hint line says so.
+    func freeHourIndices(now: Date) -> Set<Int> {
+        guard !isClosed else { return [] }
+        let busy = visits.map(\.interval) + bands.map(\.interval)
+        var free = Set<Int>()
+        for (index, mark) in hourMarks.enumerated() {
+            let hour = DateInterval(start: mark, end: min(mark.addingTimeInterval(3_600), window.end))
+            guard hour.duration > 0, hour.end > now,
+                  workingWindows.contains(where: { $0.start <= hour.start && $0.end >= hour.end }),
+                  !busy.contains(where: { $0.start < hour.end && hour.start < $0.end }) else { continue }
+            free.insert(index)
+        }
+        return free
     }
 
     /// The visible stretch as wall-clock minutes (start and end), the same for every day of the week so the week

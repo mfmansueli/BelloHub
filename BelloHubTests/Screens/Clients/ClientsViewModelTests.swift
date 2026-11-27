@@ -153,6 +153,31 @@ struct ClientsViewModelTests {
         #expect(model.count == 2 && !model.isSearching)
     }
 
+    @Test("An empty search offers Clear search and the archived clients it would have found")
+    func searchFindsArchived() async throws {
+        let world = try await ClientsWorld.make()
+        try await world.repository.save(makeListedClient(name: "Beatriz"))
+        try await world.repository.save(makeListedClient(name: "Carla Old", isArchived: true))
+        let model = makeModel(world)
+        model.startListening()
+        defer { model.stopListening() }
+        #expect(await loaded(model))
+
+        model.setSearchText("carla")
+        #expect(model.hasNoMatches && model.archivedMatchCount == 1)
+
+        model.showArchived()
+        #expect(model.filter == .archived && model.visible.map(\.client.name) == ["Carla Old"])
+        #expect(model.archivedMatchCount == 0, "the Archived chip itself is not a hint")
+
+        model.clearSearch()
+        #expect(!model.isSearching && model.count == 1)
+
+        model.showAll()
+        model.setSearchText("nobody")
+        #expect(model.hasNoMatches && model.archivedMatchCount == 0)
+    }
+
     @Test("The haven't-been-back strip shows on the plain list only")
     func winBackStrip() async throws {
         let world = try await ClientsWorld.make()
@@ -204,5 +229,42 @@ struct ClientsViewModelTests {
 
         model.stopListening()
         #expect(model.isLoading && model.visible.isEmpty && model.isEmpty)
+    }
+
+    @Test("A row's Call dials the client's number, and a phone that cannot call says so (CLI-24)")
+    func rowCall() async throws {
+        let world = try await ClientsWorld.make()
+        let phone = FakePhoneLauncher()
+        let model = ClientsViewModel(vault: world.vault, profile: world.profile, phone: phone, now: { TestClock.now })
+        try await world.repository.save(makeListedClient(name: "Ana", phone: "+5511981234410"))
+        try await world.repository.save(makeListedClient(name: "Bia"))
+        await model.refreshAsync()
+        let ana = try #require(model.visible.first { $0.client.name == "Ana" })
+        let bia = try #require(model.visible.first { $0.client.name == "Bia" })
+
+        #expect(model.canCall(ana) && !model.canCall(bia))
+        await model.callAsync(ana)
+        #expect(phone.dialed == ["+5511981234410"] && !model.callFailed)
+
+        phone.canPlaceCalls = false
+        await model.callAsync(ana)
+        #expect(model.callFailed)
+    }
+
+    @Test("Try again starts the watch again: a client saved afterwards still shows (CLI-16)")
+    func retryRestartsTheWatch() async throws {
+        let world = try await ClientsWorld.make()
+        let model = makeModel(world)
+        try await world.repository.save(makeListedClient(name: "Ana"))
+        model.startListening()
+        defer { model.stopListening() }
+        #expect(await loaded(model))
+
+        model.retry()
+        #expect(await loaded(model))
+        try await world.repository.save(makeListedClient(name: "Bia"))
+
+        #expect(await Wait.untilMain { model.count == 2 }, "the watch did not come back after Try again")
+        #expect(model.errorMessage == nil)
     }
 }

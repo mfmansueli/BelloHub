@@ -34,9 +34,14 @@ final class VisitDetailViewModel: RecordCorrecting {
     /// The correction (or edit) she is writing, nil when the sheet is closed.
     var draft: RecordCorrectionDraft?
     var draftProblem: RecordEditRules.Problem?
+    /// Bookings of the visit's day this record could be linked to (`VisitDetailViewModel+BookingLink`).
+    var bookingCandidates: [Appointment] = []
+    /// The treatment plan this visit is a session of, if any (`VisitDetailViewModel+Plan`, D62-9).
+    var planSession: VisitPlanSession?
 
     let vault: VaultService
     let profile: ProfileService
+    let toasts: ToastService
     let now: @Sendable () -> Date
     let makeID: @Sendable () -> UUID
     private var thumbnails: [UUID: Data] = [:]
@@ -44,12 +49,13 @@ final class VisitDetailViewModel: RecordCorrecting {
     private let listeners = TaskBag()
 
     init(
-        recordID: UUID, vault: VaultService, profile: ProfileService, now: @escaping @Sendable () -> Date = { Date() },
-        makeID: @escaping @Sendable () -> UUID = { UUID() }
+        recordID: UUID, vault: VaultService, profile: ProfileService, toasts: ToastService = ToastService(),
+        now: @escaping @Sendable () -> Date = { Date() }, makeID: @escaping @Sendable () -> UUID = { UUID() }
     ) {
         self.recordID = recordID
         self.vault = vault
         self.profile = profile
+        self.toasts = toasts
         self.now = now
         self.makeID = makeID
     }
@@ -140,6 +146,8 @@ final class VisitDetailViewModel: RecordCorrecting {
             documents = consents.filter { $0.recordID == recordID }
             photoConsents = consents
             templateFields = makeTemplateFields()
+            await loadBookingCandidates()
+            await loadPlanSession()
             errorMessage = nil
             isMissing = false
             isLoading = false

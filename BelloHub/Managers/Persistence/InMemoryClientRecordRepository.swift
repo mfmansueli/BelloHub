@@ -22,6 +22,7 @@ actor InMemoryClientRecordRepository: ClientRecordRepository {
     var recordsByID: [UUID: TreatmentRecord] = [:]
     var correctionsByID: [UUID: RecordCorrection] = [:]
     var incidentsByID: [UUID: Incident] = [:]
+    var checkinsByID: [UUID: ClientCheckin] = [:]
     var photosByID: [UUID: Photo] = [:]
     var photoDataByID: [UUID: PhotoData] = [:]
     var healthFormsByID: [UUID: HealthForm] = [:]
@@ -74,6 +75,7 @@ actor InMemoryClientRecordRepository: ClientRecordRepository {
         recordsByID = recordsByID.filter { $0.value.clientID != id }
         appointmentsByID = appointmentsByID.filter { $0.value.clientID != id }
         incidentsByID = incidentsByID.filter { $0.value.clientID != id }
+        checkinsByID = checkinsByID.filter { $0.value.clientID != id }
         let photoIDs = photosByID.values.filter { $0.clientID == id }.map(\.id)
         photoIDs.forEach { photoDataByID[$0] = nil }
         photosByID = photosByID.filter { $0.value.clientID != id }
@@ -127,6 +129,10 @@ actor InMemoryClientRecordRepository: ClientRecordRepository {
 
     func sessionPlans(for clientID: UUID) -> [SessionPlan] {
         plansByID.values.filter { $0.clientID == clientID }.sorted { $0.startDate < $1.startDate }
+    }
+
+    func allSessionPlans() -> [SessionPlan] {
+        plansByID.values.sorted { $0.startDate < $1.startDate }
     }
 
     func save(_ plan: SessionPlan) {
@@ -196,7 +202,9 @@ actor InMemoryClientRecordRepository: ClientRecordRepository {
     }
 
     func recordMarks() -> [RecordMark] {
-        recordsByID.values.map(RecordMark.init)
+        RecordMark.applying(
+            correctionsByID.values.map(RecordCorrectionMark.init), to: recordsByID.values.map(RecordMark.init)
+        )
     }
 
     func deleteDraft(id: UUID) throws {
@@ -238,6 +246,18 @@ actor InMemoryClientRecordRepository: ClientRecordRepository {
         }
         incidentsByID[incident.id] = stored
         changes.notify()
+    }
+
+    func setFollowUp(incidentID: UUID, needsFollowUp: Bool) throws {
+        guard var incident = incidentsByID[incidentID] else { throw VaultRepositoryError.notFound }
+        guard incident.needsFollowUp != needsFollowUp else { return }
+        incident.needsFollowUp = needsFollowUp
+        incidentsByID[incidentID] = incident
+        changes.notify()
+    }
+
+    func openFollowUps() -> [IncidentFollowUpMark] {
+        incidentsByID.values.filter(\.needsFollowUp).map(IncidentFollowUpMark.init)
     }
 
     func photos(for clientID: UUID) -> [Photo] {
@@ -332,15 +352,18 @@ extension InMemoryClientRecordRepository {
 
 extension InMemoryClientRecordRepository {
     @discardableResult
-    func mergeClient(keeping keptID: UUID, merging mergedID: UUID) throws -> Client {
+    func mergeClient(
+        keeping keptID: UUID, merging mergedID: UUID, takingFromMerged: Set<ClientMergeField>
+    ) throws -> Client {
         guard keptID != mergedID, let kept = clientsByID[keptID], let merged = clientsByID[mergedID] else {
             throw VaultRepositoryError.notFound
         }
-        var combined = ClientMerger.merged(keeping: kept, merging: merged)
+        var combined = ClientMerger.merged(keeping: kept, merging: merged, takingFromMerged: takingFromMerged)
         combined.updatedAt = clock()
         appointmentsByID = reassigned(appointmentsByID, from: mergedID, to: keptID, owner: \.clientID)
         recordsByID = reassigned(recordsByID, from: mergedID, to: keptID, owner: \.clientID)
         incidentsByID = reassigned(incidentsByID, from: mergedID, to: keptID, owner: \.clientID)
+        checkinsByID = reassigned(checkinsByID, from: mergedID, to: keptID, owner: \.clientID)
         photosByID = reassigned(photosByID, from: mergedID, to: keptID, owner: \.clientID)
         healthFormsByID = reassigned(healthFormsByID, from: mergedID, to: keptID, owner: \.clientID)
         consentsByID = reassigned(consentsByID, from: mergedID, to: keptID, owner: \.clientID)

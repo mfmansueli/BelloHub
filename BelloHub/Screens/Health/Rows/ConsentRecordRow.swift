@@ -30,7 +30,7 @@ struct ConsentRecordRow: View {
                     chip
                 }
                 Image(icon: .forward)
-                    .font(.system(size: 13, weight: .semibold))
+                    .iconFont(13, weight: .semibold)
                     .foregroundStyle(Palette.ink3)
                     .accessibilityHidden(true)
             }
@@ -50,7 +50,7 @@ struct ConsentRecordRow: View {
         VStack(alignment: .leading, spacing: Spacing.xxs) {
             Text(verbatim: record.displayLabel(kindTitle: text(record.kind.title)))
                 .font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-            Text(verbatim: detail).font(Typography.meta).foregroundStyle(Palette.ink2)
+            Text(spoken: detail, locale: locale).font(Typography.meta).foregroundStyle(Palette.ink2)
             if !extras.isEmpty {
                 Text(verbatim: extras).font(Typography.footnote).foregroundStyle(Palette.ink2)
             }

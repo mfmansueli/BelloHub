@@ -31,10 +31,14 @@ struct VisitListRow: View {
         .buttonStyle(.plain)
         .accessibilityLabel(Text(verbatim: text.accessibilityLabel(for: appointment, clientName: clientName)))
         .accessibilityIdentifier("calendar.visit.\(appointment.id.uuidString)")
+        .rotorStop(appointment.id.uuidString)
         .contextMenu {
-            Button(action: onReschedule) { Text("calendar.visit.reschedule") }
-                .accessibilityIdentifier("calendar.visit.menu.reschedule")
-            Button(role: .destructive, action: onCancel) { Text("calendar.visit.cancel") }
+            // A completed visit or a no-show is history: no menu brings it back to "booked".
+            if AppointmentTransitions.canMoveOrCancel(appointment) {
+                Button(action: onReschedule) { Text("calendar.visit.reschedule") }
+                    .accessibilityIdentifier("calendar.visit.menu.reschedule")
+                Button(role: .destructive, action: onCancel) { Text("calendar.visit.cancel") }
+            }
         }
     }
 }

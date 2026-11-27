@@ -10,7 +10,9 @@ import Foundation
 /// template's own fields read their entry by key. Pure.
 enum TreatmentDraftLoader {
     static func draft(from record: TreatmentRecord, fields: [TreatmentFormField]) -> TreatmentDraft {
-        var draft = TreatmentDraft(result: record.isDraft && record.result == .neutral ? nil : record.result)
+        // No pick reads back as no pick (drafts from before "not recorded" stored "neutral" for it).
+        let unchosen = record.result == .notRecorded || (record.isDraft && record.result == .neutral)
+        var draft = TreatmentDraft(result: unchosen ? nil : record.result)
         let entries = Dictionary(
             (record.fieldEntries ?? []).map { ($0.key, $0.value) }, uniquingKeysWith: { first, _ in first }
         )

@@ -40,6 +40,7 @@
 		000000000000000000000134 /* Fast.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text.json.xctestplan; path = Fast.xctestplan; sourceTree = "<group>"; };
 		000000000000000000000135 /* UISmoke.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text.json.xctestplan; path = UISmoke.xctestplan; sourceTree = "<group>"; };
 		000000000000000000000136 /* Full.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text.json.xctestplan; path = Full.xctestplan; sourceTree = "<group>"; };
+		000000000000000000000137 /* Audit.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text.json.xctestplan; path = Audit.xctestplan; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -118,6 +119,7 @@
 		000000000000000000000031 /* TestPlans */ = {
 			isa = PBXGroup;
 			children = (
+				000000000000000000000137 /* Audit.xctestplan */,
 				000000000000000000000134 /* Fast.xctestplan */,
 				000000000000000000000136 /* Full.xctestplan */,
 				000000000000000000000135 /* UISmoke.xctestplan */,

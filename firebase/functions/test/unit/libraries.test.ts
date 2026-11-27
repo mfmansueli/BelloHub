@@ -6,7 +6,9 @@ import { Timestamp } from 'firebase-admin/firestore';
 import { describe, expect, it } from 'vitest';
 
 import { cleanText } from '../../src/lib/sanitize.js';
-import { clientIpFrom } from '../../src/lib/clientIp.js';
+import { clientIpFrom, rateKeyOfIp } from '../../src/lib/clientIp.js';
+import { CODE_RESERVE_SHARE, projectRates } from '../../src/lib/emailBudget.js';
+import { plainText } from '../../src/lib/emailText.js';
 import { ALLOWED_ORIGINS } from '../../src/http/callable.js';
 import { base64url, base64urlByteLength, fromBase64url, inboxKeyId, keyedHash, safeEqualHex, sha256Hex } from '../../src/lib/crypto.js';
 import type { InboxKeyringEntry, WaitlistDoc } from '../../src/lib/docs.js';
@@ -36,6 +38,25 @@ describe('cleanText', () => {
     for (const text of ['ماريا سوزا', 'मारिया सूज़ा', 'João da Conceição', 'Müller-Lüdenscheidt', 'İlker', 'Ana 🌸']) {
       expect(cleanText(text, false)).toBe(text);
     }
+  });
+});
+
+describe('rateKeyOfIp (SEC-02: one IPv6 subscriber is one bucket)', () => {
+  it('keys an IPv6 address by its /64, however it is written', () => {
+    expect(rateKeyOfIp('2001:db8:1:2:aaaa:bbbb:cccc:dddd')).toBe('2001:db8:1:2::/64');
+    expect(rateKeyOfIp('2001:db8:1:2::9')).toBe('2001:db8:1:2::/64');
+    expect(rateKeyOfIp('2001:0DB8:0001:0002:0:0:0:1')).toBe('2001:db8:1:2::/64');
+    expect(rateKeyOfIp('[2001:db8:1:2::9]:443')).toBe('2001:db8:1:2::/64');
+    expect(rateKeyOfIp('fe80::1%en0')).toBe('fe80:0:0:0::/64');
+    expect(rateKeyOfIp('2001:db8:1:3::9')).not.toBe(rateKeyOfIp('2001:db8:1:2::9'));
+  });
+
+  it('keys an IPv4-mapped address as its IPv4, and keeps IPv4 and junk as they are', () => {
+    expect(rateKeyOfIp('::ffff:203.0.113.7')).toBe('203.0.113.7');
+    expect(rateKeyOfIp('::ffff:cb00:7107')).toBe('203.0.113.7');
+    expect(rateKeyOfIp('203.0.113.7')).toBe('203.0.113.7');
+    expect(rateKeyOfIp('unknown')).toBe('unknown');
+    expect(clientIpFrom('1.1.1.1, 2001:db8:5:6::1', undefined, 1)).toBe('2001:db8:5:6::/64');
   });
 });
 
@@ -325,5 +346,26 @@ describe('source hygiene (docs/11 section 9, docs/13 section 4)', () => {
       if (path === 'index.ts') continue;
       expect(text, path).not.toMatch(/log\.(info|warn|error|debug)\([^)]*request\.data/);
     }
+  });
+});
+
+describe('plainText (SEC-01)', () => {
+  const LEADER = String.fromCharCode(0x2024);
+  const AT = String.fromCharCode(0xff20);
+
+  it('makes web and mail addresses in her text inert, and keeps everything else as it reads', () => {
+    expect(plainText('Pay at evil.example/pay')).toBe(`Pay at evil${LEADER}example/pay`);
+    expect(plainText('https://evil.example')).toBe(`https: evil${LEADER}example`);
+    expect(plainText('a@b.co')).toBe(`a${AT}b${LEADER}co`);
+    expect(plainText('Dra. Ana · Facial 2.0')).toBe(`Dra. Ana · Facial 2${LEADER}0`);
+    expect(plainText('Studio Bela')).toBe('Studio Bela');
+    expect(plainText('ستوديو.جمال')).toBe(`ستوديو${LEADER}جمال`);
+  });
+});
+
+describe('projectRates (SEC-01)', () => {
+  it('keeps a share of the day for e-mail codes', () => {
+    expect(projectRates(100)).toEqual({ total: { limit: 100, windowSeconds: 86_400 }, booking: { limit: 70, windowSeconds: 86_400 } });
+    expect(CODE_RESERVE_SHARE).toBe(0.3);
   });
 });

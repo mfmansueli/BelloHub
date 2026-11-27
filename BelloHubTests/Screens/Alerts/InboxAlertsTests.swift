@@ -9,6 +9,23 @@ import Testing
 
 @Suite("InboxAlerts")
 struct InboxAlertsTests {
+    @Test("One request waiting opens itself from Home; none or several lead to Alerts (HOME-09)")
+    func singleRequestRoute() {
+        let one = InboxAlerts(
+            bookingRequests: [makeIncomingBooking(id: "b1")], reschedules: [], waitingCount: 0, hasOpenTime: false
+        )
+        #expect(one.singleRequestRoute == .bookingRequest(id: "b1"))
+        let reschedule = InboxAlerts(
+            bookingRequests: [], reschedules: [makeRescheduleRequest(id: "r1")], waitingCount: 0, hasOpenTime: false
+        )
+        #expect(reschedule.singleRequestRoute == .rescheduleRequest(id: "r1"))
+        let two = InboxAlerts(
+            bookingRequests: [makeIncomingBooking(id: "b1")], reschedules: [makeRescheduleRequest(id: "r1")],
+            waitingCount: 0, hasOpenTime: false
+        )
+        #expect(two.singleRequestRoute == nil && InboxAlerts.empty.singleRequestRoute == nil)
+    }
+
     @Test("Open requests are listed oldest first; an answered one leaves at once; the waitlist counts the waiting")
     func listsRequests() {
         var older = makeIncomingBooking(id: "older")

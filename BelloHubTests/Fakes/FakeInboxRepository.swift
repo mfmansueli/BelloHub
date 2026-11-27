@@ -13,11 +13,15 @@ actor FakeInboxRepository: InboxRepository {
     private(set) var bookings: [IncomingBooking]
     private(set) var requests: [RescheduleRequest]
     private(set) var waitlist: [WaitlistRequest]
+    /// JOURNEY-07: the tries of paused clients the server keeps.
+    private(set) var attempts: [BookingAttempt] = []
     /// Every write fails with this until set back to nil (reads keep working, like a flaky write path).
     private var writeFailure: BookingRepositoryError?
     private var approvalOutcome: BookingRequestOutcome = .confirmed
     private var rescheduleOutcome: RescheduleOutcome?
-    private var offerOutcome: WaitlistOfferOutcome = .offered(holdKey: "hold", expiresAt: TestClock.now)
+    private var offerOutcome: WaitlistOfferOutcome = .offered(
+        holdKey: "hold", expiresAt: TestClock.now.addingTimeInterval(3 * 3_600)
+    )
     /// Every write, as `name:argument`, in order.
     private(set) var writes: [String] = []
     private(set) var offers: [WaitlistOffer] = []
@@ -28,6 +32,8 @@ actor FakeInboxRepository: InboxRepository {
     private(set) var reads: [String] = []
     /// Every read fails with this until set back to nil (offline).
     private var readFailure: BookingRepositoryError?
+    /// `closeBookingByOwner` fails with this until set back to nil (the CL-02 stub answers TRY_AGAIN).
+    private var closeFailure: BookingRepositoryError?
 
     init(
         bookings: [IncomingBooking] = [], requests: [RescheduleRequest] = [], waitlist: [WaitlistRequest] = []
@@ -39,6 +45,10 @@ actor FakeInboxRepository: InboxRepository {
 
     func setWriteFailure(_ error: BookingRepositoryError?) {
         writeFailure = error
+    }
+
+    func setAttempts(_ attempts: [BookingAttempt]) {
+        self.attempts = attempts
     }
 
     /// What approving a booking request answers (`.needsSubscription` for D42).
@@ -85,6 +95,8 @@ actor FakeInboxRepository: InboxRepository {
     func rescheduleRequests(uid: String) async throws -> [RescheduleRequest] { requests }
     func waitlist(uid: String) async throws -> [WaitlistRequest] { waitlist }
 
+    func bookingAttempts(uid: String) async throws -> [BookingAttempt] { attempts }
+
     func mailboxItems(uid: String) async throws -> [MailboxItem] {
         try read("mailboxItems")
         return mailbox
@@ -118,7 +130,15 @@ actor FakeInboxRepository: InboxRepository {
         guard let index = requests.firstIndex(where: { $0.id == id }) else { throw BookingRepositoryError.rejected }
         let outcome = accept ? (rescheduleOutcome ?? .accepted) : .declined
         switch outcome {
-        case .accepted: requests[index].status = .accepted
+        case .accepted:
+            requests[index].status = .accepted
+            // As the server does: the booking moves to the asked time and counts the move.
+            if let booking = bookings.firstIndex(where: { $0.id == requests[index].bookingId }) {
+                bookings[booking].startsAt = requests[index].requestedStart
+                bookings[booking].endsAt = requests[index].requestedEnd
+                bookings[booking].rescheduleCount += 1
+                bookings[booking].updatedAt = TestClock.now
+            }
         case .declined: requests[index].status = .declined
         case .slotTaken: break
         }
@@ -135,7 +155,9 @@ actor FakeInboxRepository: InboxRepository {
     }
 
     /// What a suggestion answers; `.suggested` declines the request like the server does.
-    private var suggestionOutcome: BookingSuggestionOutcome = .suggested(holdKey: "held", expiresAt: TestClock.now)
+    private var suggestionOutcome: BookingSuggestionOutcome = .suggested(
+        holdKey: "held", expiresAt: TestClock.now.addingTimeInterval(3 * 3_600)
+    )
 
     func setSuggestionOutcome(_ outcome: BookingSuggestionOutcome) {
         suggestionOutcome = outcome
@@ -167,6 +189,19 @@ actor FakeInboxRepository: InboxRepository {
         try write("resetNoShowCount:\(phone)")
     }
 
+    func setOnlineBookingStopped(phone: String, stopped: Bool) async throws {
+        try write("setOnlineBookingStopped:\(phone):\(stopped)")
+    }
+
+    func setHoldNewClients(_ hold: Bool) async throws {
+        try write("setHoldNewClients:\(hold)")
+    }
+
+    func setNotificationPrefs(_ prefs: ServerNotificationPrefs) async throws {
+        let quiet = prefs.quietHours.map { "\($0.fromMinutes)-\($0.untilMinutes)" } ?? "none"
+        try write("setNotificationPrefs:\(prefs.newBookings):\(prefs.cancellations):\(quiet)")
+    }
+
     /// Bookings `bookings(uid:since:)` leaves out, as if they sat outside the window (still served by id).
     private var unlisted: Set<String> = []
 
@@ -179,11 +214,18 @@ actor FakeInboxRepository: InboxRepository {
         return bookings.first { $0.id == id }
     }
 
-    func cancelBookingByOwner(id: String) async throws {
-        try write("cancelBookingByOwner:\(id)")
+    func markClientConfirmed(bookingId: String) async throws {
+        try write("markClientConfirmed:\(bookingId)")
+        try changeActive(bookingId) {
+            if $0.clientConfirmedAt == nil { $0.clientConfirmedAt = TestClock.now }
+        }
+    }
+
+    func cancelBookingByOwner(id: String, byClient: Bool) async throws {
+        try write(byClient ? "cancelBookingForClient:\(id)" : "cancelBookingByOwner:\(id)")
         try changeActive(id) {
-            $0.status = .cancelledByPro
-            $0.cancelledBy = "professional"
+            $0.status = byClient ? .cancelledByClient : .cancelledByPro
+            $0.cancelledBy = byClient ? "client" : "professional"
             $0.cancelledAt = TestClock.now
             $0.isLateCancellation = false
         }
@@ -209,6 +251,34 @@ actor FakeInboxRepository: InboxRepository {
 
     func forgiveNoShow(phone: String, markId: UUID) async throws {
         try write("markNoShow:forgive:\(phone)")
+    }
+
+    func unmarkNoShow(phone: String, markId: UUID, bookingId: String) async throws {
+        try write("markNoShow:unmark:\(phone):\(bookingId)")
+        if let index = bookings.firstIndex(where: { $0.id == bookingId && $0.status == .noShow }) {
+            bookings[index].status = .confirmed
+            bookings[index].updatedAt = TestClock.now
+        }
+    }
+
+    func restoreBookingByOwner(id: String) async throws {
+        try write("restoreBookingByOwner:\(id)")
+        guard let index = bookings.firstIndex(where: { $0.id == id }) else { throw BookingRepositoryError.rejected }
+        guard bookings[index].status != .confirmed else { return }
+        guard bookings[index].status == .cancelledByPro else { throw BookingRepositoryError.rejected }
+        bookings[index].status = .confirmed
+        bookings[index].cancelledBy = nil
+        bookings[index].cancelledAt = nil
+        bookings[index].updatedAt = TestClock.now
+    }
+
+    func updateBookingByOwner(_ change: BookingServiceChange) async throws {
+        try write("updateBookingByOwner:\(change.bookingId):\(change.serviceName)")
+        try changeActive(change.bookingId) {
+            $0.serviceName = change.serviceName
+            $0.durationMinutes = Int(change.endsAt.timeIntervalSince($0.startsAt) / 60)
+            $0.endsAt = change.endsAt
+        }
     }
 
     /// Like the server: a booking that no longer holds time is `BOOKING_NOT_ACTIVE` (`rejected`).
@@ -250,6 +320,25 @@ actor FakeInboxRepository: InboxRepository {
 }
 
 extension FakeInboxRepository {
+    func setCloseFailure(_ error: BookingRepositoryError?) {
+        closeFailure = error
+    }
+
+    /// The server's rule (API.md 6.3): a confirmed, completed or not-attended booking takes a close or its undo.
+    func closeBookingByOwner(_ close: BookingClose) async throws {
+        if let closeFailure { throw closeFailure }
+        try write("closeBookingByOwner:\(close.bookingId):\(close.outcome.rawValue)")
+        let closable: Set<IncomingBookingStatus> = [.confirmed, .completed, .noShow]
+        guard let index = bookings.firstIndex(where: { $0.id == close.bookingId }),
+              closable.contains(bookings[index].status) else { throw BookingRepositoryError.rejected }
+        switch close.outcome {
+        case .completed: bookings[index].status = .completed
+        case .noShow: bookings[index].status = .noShow
+        case .reopened: bookings[index].status = .confirmed
+        }
+        bookings[index].updatedAt = TestClock.now
+    }
+
     func registerManualBooking(_ registration: ManualBookingRegistration) async throws -> ClientManageLink {
         try write("registerManualBooking:\(registration.appointmentId)")
         let token = String(("Link" + registration.appointmentId + String(repeating: "0", count: 22)).prefix(22))

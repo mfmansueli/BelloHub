@@ -35,6 +35,7 @@ struct SuggestTimeSheet: View {
                 ToolbarItem(placement: .cancellationAction) {
                     Button { dismiss() } label: { Text("common.close") }
                         .accessibilityIdentifier("bookingRequest.suggest.closeButton")
+                        .keyboardShortcut(.cancelAction)
                 }
             }
             .safeAreaInset(edge: .bottom) {
@@ -81,25 +82,10 @@ struct SuggestTimeSheet: View {
         )
         .accessibilityIdentifier("bookingRequest.suggest.held")
         if let url = viewModel.suggestionURL {
-            ShareLink(item: url, message: Text(shareMessage)) {
-                Label { Text("bookingRequest.suggest.share") } icon: { Image(icon: .share) }
-            }
-            .buttonStyle(.belloPrimary)
-            .accessibilityIdentifier("bookingRequest.suggest.shareButton")
+            SuggestionShareButton(
+                url: url, clientName: clientName, title: "bookingRequest.suggest.share",
+                identifier: "bookingRequest.suggest.shareButton"
+            )
         }
-    }
-
-    /// "Hi Ana! That time does not work for me. Could you come at this one instead?"
-    private var shareMessage: LocalizedStringResource {
-        LocalizedStringResource(
-            "bookingRequest.suggest.shareMessage",
-            defaultValue: """
-            Hi \(BidiIsolate.wrap(firstName))! That time does not work for me. Could you come at this one instead?
-            """
-        ).localized(in: locale)
-    }
-
-    private var firstName: String {
-        clientName.split(separator: " ").first.map(String.init) ?? clientName
     }
 }

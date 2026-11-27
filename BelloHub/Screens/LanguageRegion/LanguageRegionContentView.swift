@@ -10,12 +10,17 @@ import SwiftUI
 /// stored until Save.
 struct LanguageRegionContentView: View {
     @State private var viewModel: LanguageRegionViewModel
+    /// "Discard your changes?" when she leaves with something not saved (SET-22).
+    @State private var confirmsDiscard = false
 
     @Environment(\.locale) private var locale
+    @Environment(\.dismiss) private var dismiss
 
-    init(profile: ProfileService, bookingSetup: BookingSetupService, regions: RegionCatalog) {
+    init(
+        profile: ProfileService, bookingSetup: BookingSetupService, regions: RegionCatalog, toasts: ToastService? = nil
+    ) {
         _viewModel = State(initialValue: LanguageRegionViewModel(
-            profile: profile, bookingSetup: bookingSetup, regions: regions
+            profile: profile, bookingSetup: bookingSetup, regions: regions, toasts: toasts
         ))
     }
 
@@ -28,6 +33,7 @@ struct LanguageRegionContentView: View {
                 notices
                 AppLanguageSection()
                 regionSection
+                TimeZoneSection(options: viewModel.timeZoneOptions, selection: timeZoneBinding)
                 languageSection
                 setsSection
                 currencySection
@@ -43,12 +49,30 @@ struct LanguageRegionContentView: View {
         .background(Palette.bg)
         .navigationTitle(Text("languageRegion.title"))
         .navigationBarTitleDisplayMode(.large)
+        // With changes not saved, Back becomes Cancel and asks first: a long screen with Save only at the top lost
+        // them silently (SET-22). Without changes the system Back stays.
+        .navigationBarBackButtonHidden(viewModel.hasUnsavedChanges)
         .toolbar {
+            if viewModel.hasUnsavedChanges {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button { confirmsDiscard = true } label: { Text("common.cancel") }
+                        .accessibilityIdentifier("languageRegion.cancelButton")
+                        .keyboardShortcut(.cancelAction)
+                }
+            }
             ToolbarItem(placement: .confirmationAction) {
                 Button(action: viewModel.save) { Text("languageRegion.save") }
                     .disabled(!viewModel.canSave)
                     .accessibilityIdentifier("languageRegion.saveButton")
+                    .keyboardShortcut(.defaultAction)
             }
+        }
+        .confirmationDialog(
+            Text("clientForm.discard.title"), isPresented: $confirmsDiscard, titleVisibility: .visible
+        ) {
+            Button(role: .destructive) { dismiss() } label: { Text("clientForm.discard.confirm") }
+                .accessibilityIdentifier("languageRegion.discardButton")
+            Button(role: .cancel) {} label: { Text("clientForm.discard.keep") }
         }
         .task { await viewModel.loadPolicies() }
     }
@@ -240,6 +264,10 @@ struct LanguageRegionContentView: View {
 
     private var languageBinding: Binding<AppLocalization> {
         Binding(get: { viewModel.draft.localization }, set: { viewModel.choose($0) })
+    }
+
+    private var timeZoneBinding: Binding<String> {
+        Binding(get: { viewModel.draft.timeZoneID }, set: { viewModel.setTimeZone($0) })
     }
 
     private var clientTermBinding: Binding<ClientTerm> {

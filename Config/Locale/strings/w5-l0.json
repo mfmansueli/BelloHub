@@ -1,0 +1,66 @@
+{
+ "languages": [
+  "en",
+  "pt-BR",
+  "pt-PT",
+  "es-MX",
+  "es",
+  "it",
+  "fr",
+  "de",
+  "tr",
+  "id",
+  "hi",
+  "ar"
+ ],
+ "strings": [
+  [
+   "help.diagnostics",
+   "Help > Talk to a person: row that shares the crash and freeze reports this iPhone kept (MetricKit) through the share sheet. Shown only when there are reports. Verb first, like the other rows.",
+   "Send problem reports",
+   "Enviar relatórios de problemas",
+   "Enviar relatórios de problemas",
+   "Enviar reportes de problemas",
+   "Enviar informes de problemas",
+   "Invia segnalazioni di problemi",
+   "Envoyer les rapports de problèmes",
+   "Problemberichte senden",
+   "Sorun raporlarını gönder",
+   "Kirim laporan masalah",
+   "समस्या रिपोर्ट भेजें",
+   "إرسال تقارير المشكلات"
+  ],
+  [
+   "help.diagnostics.subtitle",
+   "Subtitle of Send problem reports: what is in them (crashes and freezes of the app, nothing she wrote) and that she decides where they go. Calm, factual.",
+   "Crash and freeze reports from this iPhone, with no names, notes or photos. You choose where they go.",
+   "Relatórios de travamentos e falhas deste iPhone, sem nomes, anotações ou fotos. Você escolhe para onde vão.",
+   "Relatórios de bloqueios e falhas deste iPhone, sem nomes, notas ou fotografias. Escolha para onde vão.",
+   "Reportes de fallas y bloqueos de este iPhone, sin nombres, notas ni fotos. Tú eliges a dónde van.",
+   "Informes de fallos y bloqueos de este iPhone, sin nombres, notas ni fotos. Tú eliges a dónde van.",
+   "Segnalazioni di arresti e blocchi di questo iPhone, senza nomi, note o foto. Scegli tu dove inviarle.",
+   "Rapports de plantages et de blocages de cet iPhone, sans noms, notes ni photos. Vous choisissez où les envoyer.",
+   "Absturz- und Hängerberichte dieses iPhones, ohne Namen, Notizen oder Fotos. Du entscheidest, wohin sie gehen.",
+   "Bu iPhone'daki çökme ve donma raporları; ad, not veya fotoğraf içermez. Nereye gideceklerini siz seçersiniz.",
+   "Laporan aplikasi berhenti dan macet dari iPhone ini, tanpa nama, catatan, atau foto. Kamu yang memilih tujuannya.",
+   "इस iPhone की क्रैश और अटकने की रिपोर्ट, बिना नाम, नोट या फ़ोटो के। आप चुनते हैं कि ये कहाँ जाएँ।",
+   "تقارير التعطل والتجمد من هذا iPhone، دون أسماء أو ملاحظات أو صور. يمكن اختيار الجهة التي تُرسل إليها."
+  ],
+  [
+   "help.diagnostics.preview",
+   "Title of the problem reports file in the share sheet preview.",
+   "Bello Hub problem reports",
+   "Relatórios de problemas do Bello Hub",
+   "Relatórios de problemas do Bello Hub",
+   "Reportes de problemas de Bello Hub",
+   "Informes de problemas de Bello Hub",
+   "Segnalazioni di problemi di Bello Hub",
+   "Rapports de problèmes de Bello Hub",
+   "Bello Hub-Problemberichte",
+   "Bello Hub sorun raporları",
+   "Laporan masalah Bello Hub",
+   "Bello Hub की समस्या रिपोर्ट",
+   "تقارير مشكلات Bello Hub"
+  ]
+ ]
+}

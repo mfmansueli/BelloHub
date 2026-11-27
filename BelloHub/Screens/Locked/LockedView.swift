@@ -7,12 +7,21 @@ import SwiftUI
 
 /// 1.11 Locked. Shown when the app opens cold or after the grace period: no client information is on screen. It
 /// asks for Face ID by itself once, and again from the button. The passcode is the system's own fallback.
+/// "Can't open it?" is the way out when nothing works (ENTRY-ACCOUNT-08): write to support, or sign out. Signing out
+/// keeps every record on this iPhone, still sealed; nothing here erases anything.
 struct LockedView: View {
+    let onSignOut: () -> Void
+
     @Environment(AppLockService.self) private var lock
     @Environment(RecoveryKeyService.self) private var recoveryKey: RecoveryKeyService?
+    @Environment(ToastService.self) private var toasts
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.openURL) private var openURL
+    @Environment(BookingSyncService.self) private var bookingSync: BookingSyncService?
+    @Environment(SessionService.self) private var session: SessionService?
     @State private var didAutoPrompt = false
     @State private var showsRestore = false
+    @State private var showsWayOut = false
 
     var body: some View {
         // A scroll view with a minimum height of the screen: the spacers still push the button to the bottom, and
@@ -31,6 +40,24 @@ struct LockedView: View {
                     Task { await lock.unlock() }
                 }
             }
+        }
+        .confirmationDialog(Text("locked.help.title"), isPresented: $showsWayOut, titleVisibility: .visible) {
+            Button(action: writeToSupport) { Text("help.contact") }
+                .accessibilityIdentifier("locked.help.contactButton")
+            Button(action: onSignOut) { Text("more.signOut") }
+                .accessibilityIdentifier("locked.help.signOutButton")
+            Button(role: .cancel) {} label: { Text("common.cancel") }
+        } message: {
+            Text(verbatim: SignOutWarning.message(
+                String(interface: LocalizedStringResource(
+                    "locked.help.message",
+                    defaultValue: """
+                        Signing out keeps your records on this iPhone, still protected. \
+                        For help, write to \(SupportContact.email).
+                        """
+                )),
+                unsentChanges: unsentChanges
+            ))
         }
         .task(id: scenePhase) {
             // One automatic prompt per appearance, only while the app is in front: the system sheet cannot show
@@ -56,9 +83,12 @@ struct LockedView: View {
             biometryTile
             if let failure = lock.failure { failureNotice(failure) }
             if lock.failure == .keyMissing, recoveryKey != nil {
-                // The restore flow of 7.9: a phone that lost its seed types the 12 words back (ASSUMPTION-29).
+                // The key normally arrives with her iCloud Keychain (D63), so Unlock (which reads it again) stays the
+                // main action; the 12 words of 7.9 are the secondary way for an iPhone that cannot get it from there.
+                FooterNote(text: "locked.noWords", icon: .lock)
+                    .accessibilityIdentifier("locked.noWords")
                 Button { showsRestore = true } label: { Text("locked.restoreKey") }
-                    .buttonStyle(.belloSecondary)
+                    .buttonStyle(.belloTertiary)
                     .accessibilityIdentifier("locked.restoreKeyButton")
             }
             Spacer(minLength: Spacing.xl)
@@ -72,9 +102,9 @@ struct LockedView: View {
 
     private var biometryTile: some View {
         Image(systemName: tileSymbol)
-            .font(.system(size: 44, weight: .light))
+            .iconFont(44, weight: .light)
             .foregroundStyle(Palette.ink)
-            .frame(width: 96, height: 96)
+            .iconFrame(96)
             .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.hero, style: .continuous))
             .belloElevation(.e1, cornerRadius: Radius.hero)
             .accessibilityHidden(true)
@@ -102,11 +132,12 @@ struct LockedView: View {
             .buttonStyle(.belloPrimary)
             .disabled(lock.isAuthenticating)
             .accessibilityIdentifier("locked.unlockButton")
-            if lock.biometryKind != .passcodeOnly {
-                Button { Task { await lock.unlock() } } label: { Text("locked.usePasscode") }
-                    .buttonStyle(.belloTertiary)
-                    .accessibilityIdentifier("locked.passcodeButton")
-            }
+            // No "Use passcode" button (ENTRY-06): it ran the same unlock as the one above, and the system's own
+            // Face ID sheet already offers the passcode after a face that does not match (deviceOwnerAuthentication).
+            Button { showsWayOut = true } label: { Text("locked.help.button") }
+                .buttonStyle(.belloTertiary)
+                .disabled(lock.isAuthenticating)
+                .accessibilityIdentifier("locked.helpButton")
         }
         .padding(.bottom, Spacing.md)
     }
@@ -118,6 +149,29 @@ struct LockedView: View {
         case .opticID: "locked.unlock.opticID"
         case .passcodeOnly: "locked.unlock.passcode"
         }
+    }
+
+    /// Her changes still waiting for the server, which signing out deletes (toasts.md E16).
+    private var unsentChanges: Int {
+        guard let bookingSync, let userID = session?.user?.id else { return 0 }
+        return bookingSync.unsentChangeCount(userID: userID)
+    }
+
+    /// Without a mail app nothing used to happen (toasts.md S65); now she is told, and the dialog's message still
+    /// carries the address to write to from anywhere.
+    private func writeToSupport() {
+        let subject = String(interface: LocalizedStringResource("help.mail.supportSubject"))
+        guard let url = SupportContact.mailURL(subject: subject) else {
+            showMailFailed()
+            return
+        }
+        openURL(url) { accepted in
+            if !accepted { showMailFailed() }
+        }
+    }
+
+    private func showMailFailed() {
+        toasts.show(SupportContact.mailFailedText, kind: .problem)
     }
 
     private func failureNotice(_ failure: UnlockFailure) -> some View {
@@ -132,7 +186,8 @@ struct LockedView: View {
 
 #Preview {
     let keys = KeyManager()
-    LockedView()
+    LockedView(onSignOut: {})
         .environment(AppLockService(keyManager: keys))
         .environment(RecoveryKeyService(keyManager: keys))
+        .environment(ToastService())
 }

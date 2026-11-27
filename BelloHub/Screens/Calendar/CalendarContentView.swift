@@ -13,14 +13,13 @@ struct CalendarContentView: View {
     private let settings: CalendarSettings
 
     @State private var agendaSheet: AgendaSheet?
-    @State private var blockToRemove: UUID?
-    @State private var removeFailed = false
     @ScaledMetric(relativeTo: .body) private var dayHourHeight: CGFloat = 64
     @ScaledMetric(relativeTo: .caption) private var weekHourHeight: CGFloat = 36
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.locale) private var locale
     @Environment(\.motionPolicy) private var policy
-    @Environment(TimeBlockService.self) private var timeBlocks
+    @Environment(MainNavigation.self) private var navigation: MainNavigation?
+    @Environment(ToastService.self) private var toasts
 
     init(viewModel: CalendarViewModel, settings: CalendarSettings) {
         _viewModel = State(initialValue: viewModel)
@@ -38,22 +37,12 @@ struct CalendarContentView: View {
         .navigationBarTitleDisplayMode(.large)
         .toolbar { toolbar }
         .agendaSheet(item: $agendaSheet)
-        .confirmationDialog(
-            Text("calendar.block.remove.title"), isPresented: Binding(
-                get: { blockToRemove != nil }, set: { if !$0 { blockToRemove = nil } }
-            ), titleVisibility: .visible
-        ) {
-            Button(role: .destructive) { removeBlock() } label: { Text("calendar.block.remove.confirm") }
-                .accessibilityIdentifier("calendar.block.removeConfirm")
-            Button(role: .cancel) { blockToRemove = nil } label: { Text("common.cancel") }
-        } message: {
-            Text("calendar.block.remove.message")
-        }
-        .alert(Text("calendar.block.remove.failed"), isPresented: $removeFailed) {
-            Button { removeFailed = false } label: { Text("common.close") }
-        }
+        .onChange(of: navigation?.calendarDay, initial: true) { showAskedDay() }
+        // No stopListening on disappear (WORK-12): a visit pushed on this stack, a sheet or another tab hides the
+        // calendar for a moment, and stopping there emptied the week, so coming back showed the skeleton again. The
+        // listeners end with the ViewModel (its TaskBag), which goes with the signed-in session; appearing again only
+        // restarts what is not running.
         .task { viewModel.startListening() }
-        .onDisappear { viewModel.stopListening() }
     }
 
     // MARK: - Screen
@@ -149,13 +138,21 @@ struct CalendarContentView: View {
                     .padding(.horizontal, Spacing.gutter)
                     .accessibilityIdentifier("calendar.day.empty")
             }
+            if visits.isEmpty || layout.isClosed { addOnThisDay(day) }
+            // The list at accessibility sizes has its own Add button and no hours to tap.
+            if !typeSize.isAccessibilitySize, viewModel.showsFreeHourHint(on: day, now: now) {
+                Text("calendar.day.freeHourHint")
+                    .font(Typography.meta).foregroundStyle(Palette.ink2)
+                    .padding(.horizontal, Spacing.gutter)
+                    .accessibilityIdentifier("calendar.day.freeHourHint")
+            }
             if typeSize.isAccessibilitySize {
                 DayAgendaList(
                     layout: layout, appointments: visits, blocks: viewModel.blocks,
                     clientName: viewModel.clientName(of:), formatters: formatters,
                     onAdd: { agendaSheet = .newAppointment(clientID: nil, startsAt: addTime(on: day)) },
                     onReschedule: { agendaSheet = .reschedule(appointmentID: $0) },
-                    onCancel: { agendaSheet = .cancel(appointmentID: $0) }, onRemoveBlock: { blockToRemove = $0 }
+                    onCancel: { agendaSheet = .cancel(appointmentID: $0) }, onEditBlock: editBlock
                 )
                 .padding(.top, Spacing.sm)
             } else {
@@ -165,11 +162,22 @@ struct CalendarContentView: View {
                     hourHeight: dayHourHeight,
                     onTapSlot: { agendaSheet = .newAppointment(clientID: nil, startsAt: $0) },
                     onReschedule: { agendaSheet = .reschedule(appointmentID: $0) },
-                    onCancel: { agendaSheet = .cancel(appointmentID: $0) }, onRemoveBlock: { blockToRemove = $0 }
+                    onCancel: { agendaSheet = .cancel(appointmentID: $0) }, onEditBlock: editBlock
                 )
                 .padding(.top, Spacing.sm)
             }
         }
+    }
+
+    /// An empty or closed day says what she can do and gives the button for it, not only the hint to tap an hour
+    /// (WORK-25): a closed day has no free hour to tap at all.
+    private func addOnThisDay(_ day: Date) -> some View {
+        Button { agendaSheet = .newAppointment(clientID: nil, startsAt: addTime(on: day)) } label: {
+            Label { Text("calendar.day.add") } icon: { Image(icon: .plus) }
+        }
+        .buttonStyle(.belloChip(selected: false))
+        .padding(.horizontal, Spacing.gutter)
+        .accessibilityIdentifier("calendar.day.addButton")
     }
 
     private func closedNotice(_ layout: CalendarDayLayout) -> some View {
@@ -187,7 +195,9 @@ struct CalendarContentView: View {
             WeekAgendaList(
                 days: viewModel.weekDays, visits: viewModel.visits(on:), clientName: viewModel.clientName(of:),
                 now: now, formatters: formatters, onSelectDay: openDay,
-                onAdd: { agendaSheet = .newAppointment(clientID: nil, startsAt: addTime(on: $0)) }
+                onAdd: { agendaSheet = .newAppointment(clientID: nil, startsAt: addTime(on: $0)) },
+                onReschedule: { agendaSheet = .reschedule(appointmentID: $0) },
+                onCancel: { agendaSheet = .cancel(appointmentID: $0) }
             )
         } else {
             let scale = viewModel.scale
@@ -197,12 +207,19 @@ struct CalendarContentView: View {
                 )
             }
             VStack(alignment: .leading, spacing: Spacing.sm) {
+                if viewModel.selectedWeekIsEmpty {
+                    Text("calendar.week.empty")
+                        .font(Typography.meta).foregroundStyle(Palette.ink2)
+                        .padding(.horizontal, Spacing.gutter)
+                        .accessibilityIdentifier("calendar.week.empty")
+                    addOnThisDay(viewModel.selectedDay)
+                }
                 WeekGridView(
                     layouts: layouts, appointments: viewModel.appointments, clientName: viewModel.clientName(of:),
                     now: now, formatters: formatters, hourHeight: weekHourHeight, onSelectDay: openDay,
                     onTapSlot: { agendaSheet = .newAppointment(clientID: nil, startsAt: $0) },
                     onReschedule: { agendaSheet = .reschedule(appointmentID: $0) },
-                    onCancel: { agendaSheet = .cancel(appointmentID: $0) }
+                    onCancel: { agendaSheet = .cancel(appointmentID: $0) }, onEditBlock: editBlock
                 )
                 Button { viewModel.mode = .day } label: {
                     Text("calendar.week.useDayView")
@@ -220,14 +237,19 @@ struct CalendarContentView: View {
     @ToolbarContentBuilder
     private var toolbar: some ToolbarContent {
         ToolbarItemGroup(placement: .topBarTrailing) {
-            NavigationLink(value: AgendaRoute.weekGlance) { Image(icon: .sparkle) }
-                .accessibilityLabel(Text("calendar.toolbar.weekGlance"))
+            // The screen's title as the visible word: a sparkle alone did not say "this week" (daily-work 2.3), and
+            // Voice Control users say what they see.
+            NavigationLink(value: AgendaRoute.weekGlance) { Text("weekGlance.title") }
                 .accessibilityIdentifier("calendar.weekGlanceButton")
             Menu {
                 Button { agendaSheet = .blockTime(day: viewModel.selectedDay) } label: {
                     Label { Text("calendar.toolbar.blockTime") } icon: { Image(icon: .lock) }
                 }
                 .accessibilityIdentifier("calendar.blockTimeButton")
+                Button { agendaSheet = .blockList } label: {
+                    Label { Text("blockList.title") } icon: { Image(systemName: "list.bullet") }
+                }
+                .accessibilityIdentifier("calendar.blockListButton")
             } label: {
                 Image(systemName: "ellipsis")
             }
@@ -251,12 +273,22 @@ struct CalendarContentView: View {
         return layout.workingWindows.first?.start ?? viewModel.days.date(on: day, minutes: 9 * 60)
     }
 
-    private func removeBlock() {
-        guard let id = blockToRemove else { return }
-        blockToRemove = nil
-        Task {
-            do { try await timeBlocks.removeBlock(id: id) } catch { removeFailed = true }
+    /// A day another tab asked for (This week's rows): shown on the day view, then forgotten.
+    private func showAskedDay() {
+        guard let day = navigation?.calendarDay else { return }
+        navigation?.calendarDay = nil
+        viewModel.mode = .day
+        viewModel.select(day: day)
+    }
+
+    /// A tap on a blocked band opens it to change or remove (WORK-13).
+    private func editBlock(_ id: UUID) {
+        guard let block = viewModel.blocks.first(where: { $0.id == id }) else {
+            // W02: the block went meanwhile (another tap, a sync); the band is about to leave the day.
+            toasts.show(AgendaToast.blockGone, kind: .problem)
+            return
         }
+        agendaSheet = .editBlock(block)
     }
 
     /// Brings the part of the day she needs to the top: an hour before now today, otherwise her first visit or her

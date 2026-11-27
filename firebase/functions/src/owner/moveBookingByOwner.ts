@@ -5,13 +5,14 @@ import * as contract from '../contracts/owner.js';
 import { tokenHash, withNewTokenHash } from '../lib/bookingAccess.js';
 import { sendBookingEmail } from '../lib/bookingEmails.js';
 import { bookingOffer, bumpCalendarLock, isOccupied, loadCalendar, loadOccupied, readCalendarLock } from '../lib/calendar.js';
-import type { PublicProfileDoc } from '../lib/docs.js';
 import { ACTIVE_BOOKING_STATUSES } from '../lib/docs.js';
 import { AppError } from '../lib/errors.js';
+import { profileFor } from '../lib/movedSlug.js';
 import { loadOwnedBooking } from '../lib/ownedBooking.js';
+import { closeOpenRequest, readOpenRequest } from '../lib/openRequest.js';
 import { consumeRate } from '../lib/rateLimit.js';
 import { purgeAtFor } from '../lib/rules.js';
-import { dataOf, refs, ts, txReader } from '../lib/store.js';
+import { ms, ts, txReader } from '../lib/store.js';
 import { runTransaction } from '../lib/tx.js';
 import { FieldValue } from 'firebase-admin/firestore';
 
@@ -37,10 +38,12 @@ export const moveBookingByOwner = defineUseCase({
       if (!ACTIVE_BOOKING_STATUSES.includes(booking.data.status)) {
         throw new AppError('BOOKING_NOT_ACTIVE', { status: booking.data.status });
       }
-      const profile = dataOf<PublicProfileDoc>(await reader.doc(refs(deps.db).profile(booking.data.slug)));
+      const endsAt = startsAt + booking.data.durationMinutes * 60_000;
+      // SEC-01: a move to the time it already has changes nothing and sends nothing.
+      if (startsAt === ms(booking.data.startsAt) && endsAt === ms(booking.data.endsAt)) return { unchanged: true as const, endsAt };
+      const profile = (await profileFor(reader, deps.db, booking.data.slug));
       await readCalendarLock(tx, deps.db, uid);
 
-      const endsAt = startsAt + booking.data.durationMinutes * 60_000;
       const calendar = await loadCalendar(reader, deps.db, booking.data.slug);
       if (calendar?.ownerUid !== uid) throw new AppError('NOT_FOUND');
       const occupied = await loadOccupied(reader, deps.db, calendar,
@@ -48,6 +51,7 @@ export const moveBookingByOwner = defineUseCase({
         { excludeBookingId: input.bookingId });
       if (isOccupied(occupied, startsAt, endsAt, bookingOffer(booking.data),
         calendar.availability?.bufferMinutes ?? 0)) throw new AppError('CONFLICT');
+      const openRequest = await readOpenRequest(reader, deps.db, input.bookingId);
       const mints = booking.data.client.email !== undefined;
       tx.update(booking.ref, {
         ...(mints ? { manageTokenHashes: withNewTokenHash(booking.data.manageTokenHashes, tokenHash(manageToken)) } : {}),
@@ -60,6 +64,7 @@ export const moveBookingByOwner = defineUseCase({
         reminderSentAt: FieldValue.delete(),
         updatedAt: ts(now)
       });
+      closeOpenRequest(tx, openRequest, now);
       bumpCalendarLock(tx, deps.db, uid);
       return {
         booking: { ...booking.data, startsAt: ts(startsAt), endsAt: ts(endsAt) },
@@ -69,6 +74,7 @@ export const moveBookingByOwner = defineUseCase({
       };
     });
 
+    if ('unchanged' in result) return { startsAt: iso(startsAt), endsAt: iso(result.endsAt) };
     await sendBookingEmail(deps, {
       template: 'bookingMoved',
       booking: result.booking,

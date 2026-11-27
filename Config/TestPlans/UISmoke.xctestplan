@@ -1,40 +1,50 @@
 {
-  "configurations": [
+  "configurations" : [
     {
-      "id": "982811EB-84C9-467E-B0ED-D39ECCA44A6F",
-      "name": "Configuration 1",
-      "options": {}
+      "id" : "982811EB-84C9-467E-B0ED-D39ECCA44A6F",
+      "name" : "Configuration 1",
+      "options" : {}
     }
   ],
-  "defaultOptions": {},
-  "testTargets": [
+  "defaultOptions" : {
+    "systemAttachmentLifetime" : "deleteOnSuccess",
+    "userAttachmentLifetime" : "deleteOnSuccess",
+    "preferredScreenCaptureFormat" : "screenshots"
+  },
+  "testTargets" : [
     {
-      "target": {
-        "containerPath": "container:BelloHub.xcodeproj",
-        "identifier": "000000000000000300000000",
-        "name": "BelloHubUITests"
+      "target" : {
+        "containerPath" : "container:BelloHub.xcodeproj",
+        "identifier" : "000000000000000300000000",
+        "name" : "BelloHubUITests"
       },
-      "skippedTests": [
+      "skippedTests" : [
+        "AccessibilityAuditUITests",
         "AccountAuditUITests",
         "AppointmentAuditUITests",
         "BookingSetupAuditUITests",
         "CalendarAuditUITests",
         "ClientsAuditUITests",
+        "CommonTasksAccessibilityUITests",
         "DesignCatalogAuditUITests",
         "HealthAuditUITests",
         "HealthMinorUITests",
         "HomeAuditUITests",
+        "IPadCompatibilityUITests",
         "ImportAuditUITests",
         "InboxAuditUITests",
+        "LargerTextUITests",
         "LocalizationScreenshotUITests",
         "MoreAuditUITests",
         "OnboardingAuditUITests",
         "RecordAuditUITests",
         "ServicesAuditUITests",
+        "ServicesDeleteToastUITests",
+        "ServicesUITests/testMovingAServiceWithTheLongPressMenuKeepsTheOrder()",
         "TimeZoneNoticeAuditUITests",
         "TreatmentFlowAuditUITests"
       ]
     }
   ],
-  "version": 1
+  "version" : 1
 }

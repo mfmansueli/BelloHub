@@ -8,7 +8,8 @@ import SwiftUI
 /// The visit flow, shown full screen (`.treatmentFlow(item:)`) with its own navigation stack. It is a thin wrapper: it
 /// reads the Services and the replaceable technologies from the environment and builds the host, which owns the
 /// flow's ViewModel. The first screen is the visit form; the camera, the voice path and the confirmation are pushed on
-/// top of it.
+/// top of it. The whole flow is drawn at `.controlSize(.large)`: it is used with gloves on, so chips and system
+/// controls take the glove size (`Spacing.gloveTarget`, F2-15).
 struct TreatmentFlowView: View {
     let request: TreatmentFlowRequest
 
@@ -20,12 +21,15 @@ struct TreatmentFlowView: View {
     @Environment(\.locale) private var locale
     @Environment(FollowUpQueueService.self) private var closings: FollowUpQueueService?
     @Environment(OptionCatalogService.self) private var options: OptionCatalogService?
+    @Environment(AppointmentService.self) private var appointments: AppointmentService?
+    @Environment(ToastService.self) private var toasts
 
     var body: some View {
         TreatmentFlowHost(
             viewModel: TreatmentFlowViewModel(
                 request: request, repository: vault.repository, profile: profile, voice: voice,
                 structuring: structuring, photoProcessing: photoProcessing, closings: closings, options: options,
+                appointments: appointments, toasts: toasts,
                 names: TreatmentFlowViewModel.FieldNames(
                     serviceFallback: text("treatmentFlow.serviceFallback", "Treatment"),
                     notes: text("treatmentFlow.field.notes", "Observations"),
@@ -36,6 +40,7 @@ struct TreatmentFlowView: View {
                 )
             )
         )
+        .controlSize(.large)
     }
 
     private func text(_ key: StaticString, _ fallback: String.LocalizationValue) -> String {

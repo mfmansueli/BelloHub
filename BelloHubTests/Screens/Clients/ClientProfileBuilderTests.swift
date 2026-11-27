@@ -13,21 +13,24 @@ struct ClientProfileBuilderTests {
     private let client = makeListedClient(name: "Ana Costa")
 
     private func snapshot(
-        appointments: [Appointment] = [], plans: [SessionPlan] = [], forms: [HealthForm] = [],
-        consents: [ConsentRecord] = []
+        appointments: [Appointment] = [], plans: [SessionPlan] = [], marks: [RecordMark] = [],
+        forms: [HealthForm] = [], consents: [ConsentRecord] = []
     ) -> ClientProfileSnapshot {
         ClientProfileBuilder.make(
             ClientProfileBuilder.Input(
-                client: client, appointments: appointments, plans: plans, forms: forms, consents: consents
+                client: client, appointments: appointments, plans: plans, marks: marks, forms: forms,
+                consents: consents
             ),
             now: TestClock.now, calendar: calendar
         )
     }
 
-    private func plan(_ name: String, total: Int = 6, started days: Int = -100) -> SessionPlan {
+    private func plan(
+        _ name: String, total: Int = 6, started days: Int = -100, ending: SessionPlanEnding? = nil
+    ) -> SessionPlan {
         SessionPlan(
             id: UUID(), clientID: client.id, name: name, totalSessions: total, intervalWeeks: 4,
-            startDate: TestClock.days(days), remindToRebook: true
+            startDate: TestClock.days(days), remindToRebook: true, ending: ending
         )
     }
 
@@ -54,7 +57,6 @@ struct ClientProfileBuilderTests {
 
         #expect(result.lastVisit == nil && result.nextAppointment == nil && result.plan == nil)
         #expect(result.habits.visits == 0)
-        #expect(result.health == .notFilledIn)
     }
 
     @Test("The habits are HabitsCalculator's, for this client only")
@@ -83,36 +85,39 @@ struct ClientProfileBuilderTests {
         #expect(result.plan?.progress.currentSessionNumber == 1)
     }
 
-    @Test("A plan whose sessions are all done is not shown")
-    func finishedPlanIsHidden() {
-        let finished = plan("Finished", total: 1)
-        let done = makeAppointment(clientID: client.id, daysFromNow: -20, sessionPlanID: finished.id)
+    @Test("A plan with every session done stays a card until she finishes it, but is not the plan in progress")
+    func allDonePlanStaysACard() {
+        let allDone = plan("All done", total: 1)
+        let done = makeAppointment(clientID: client.id, daysFromNow: -20, sessionPlanID: allDone.id)
 
-        #expect(snapshot(appointments: [done], plans: [finished]).plan == nil)
+        let result = snapshot(appointments: [done], plans: [allDone])
+
+        #expect(result.plan == nil)
+        #expect(result.currentPlans.map(\.status) == [.allDone])
+        #expect(result.pastPlans.isEmpty)
     }
 
-    // MARK: - Health line
+    @Test("Finished and stopped plans go behind Past plans, newest first")
+    func pastPlans() {
+        let finished = plan("Finished", started: -300, ending: .finished)
+        let stopped = plan("Stopped", started: -100, ending: .stopped)
+        let running = plan("Running", started: -10)
 
-    @Test("The health line shows the most recent signature of a form or a consent")
-    func healthSummary() {
-        let form = HealthForm(
-            id: UUID(), clientID: client.id, formVersion: 1, filledBy: .client, isForMinor: false,
-            signedAt: TestClock.days(-40), importedFromItemID: nil, answers: [:], minorName: nil
-        )
-        let consent = ConsentRecord(
-            id: UUID(), clientID: client.id, kind: .treatment, isSigned: true, signedAt: TestClock.days(-10),
-            createdAt: TestClock.days(-10)
-        )
-        var unsigned = consent
-        unsigned.isSigned = false
-        unsigned.signedAt = nil
-        unsigned.createdAt = TestClock.days(-1)
+        let result = snapshot(plans: [finished, running, stopped])
 
-        #expect(ClientHealthSummary.make(forms: [form], consents: []) == .signed(TestClock.days(-40)))
-        #expect(ClientHealthSummary.make(forms: [form], consents: [consent]) == .signed(TestClock.days(-10)))
-        #expect(ClientHealthSummary.make(forms: [form], consents: [unsigned]) == .signed(TestClock.days(-40)),
-                "a record she has not marked signed is not a signature (D55)")
-        #expect(ClientHealthSummary.make(forms: [], consents: []) == .notFilledIn)
+        #expect(result.plans.map(\.plan.name) == ["Running", "Stopped", "Finished"])
+        #expect(result.currentPlans.map(\.plan.name) == ["Running"])
+        #expect(result.pastPlans.map(\.plan.name) == ["Stopped", "Finished"])
+    }
+
+    @Test("A visit she recorded for a plan counts in its progress")
+    func recordedVisitCounts() {
+        let running = plan("Running")
+        let mark = RecordMark(TreatmentRecord(
+            clientID: client.id, serviceName: "Laser", createdAt: TestClock.days(-5), sessionPlanID: running.id
+        ))
+
+        #expect(snapshot(plans: [running], marks: [mark]).plan?.progress.completedSessions == 1)
     }
 
     // MARK: - Chips

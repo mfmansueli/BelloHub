@@ -103,7 +103,7 @@ struct AccountViewModelTests {
         #expect(!viewModel.canSave, "saved means no pending change")
     }
 
-    @Test("Deleting walks export, confirmation, server, wipe, and ends the session only when she leaves")
+    @Test("Deleting walks export, confirmation, server, wipe, and ends the session as soon as the wipe is done")
     func deletion() async throws {
         let world = try await makeWorld(deleter: FakeAccountDeleter(outcome: .deleted))
         defer { world.defaults.removePersistentDomain(forName: world.suite) }
@@ -123,10 +123,24 @@ struct AccountViewModelTests {
         #expect(world.deleter.requests.first?.userID == "u1")
         #expect(try await world.repository.allClients().isEmpty)
         #expect(try world.keyStore.loadSeed() == nil)
-        #expect(world.signOuts.count < 1, "she reads the done screen first")
+        #expect(world.signOuts.count == 1, "a swipe or a killed app can no longer keep the deleted account signed in")
+    }
 
-        viewModel.leaveAfterDeletion()
-        #expect(world.signOuts.count == 1)
+    @Test("The offer step says how many online visits deleting would cancel; offline it says nothing (ENTRY-04)")
+    func deletionPreview() async throws {
+        let world = try await makeWorld(deleter: FakeAccountDeleter(upcoming: 2))
+        defer { world.defaults.removePersistentDomain(forName: world.suite) }
+        world.viewModel.send(.tappedDelete)
+        await world.viewModel.loadDeletionPreviewAsync()
+        #expect(world.viewModel.upcomingBookingsToCancel == 2)
+        #expect(world.deleter.requests.isEmpty, "reading the count deletes nothing")
+
+        let offline = try await makeWorld(deleter: FakeAccountDeleter(previewError: FakeServerError()))
+        defer { offline.defaults.removePersistentDomain(forName: offline.suite) }
+        await offline.viewModel.loadDeletionPreviewAsync()
+        #expect(offline.viewModel.upcomingBookingsToCancel == nil)
+        #expect(offline.viewModel.upcomingBookingsUnknown, "a failed read says it could not check, not none (S03)")
+        #expect(!world.viewModel.upcomingBookingsUnknown)
     }
 
     @Test("A failed deletion returns to the confirmation with the message, nothing wiped")

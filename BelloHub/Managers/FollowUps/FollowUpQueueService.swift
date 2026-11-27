@@ -8,7 +8,8 @@ import Observation
 
 /// The follow-up queue's own state for the signed-in user (routine-a items 5, 6 and 7): what she decided about each
 /// suggestion (snoozed, dismissed, marked as sent), the visits she is closing in steps (`VisitClosing`), and the chats
-/// opened lately (the vault's `MessageLog`, read so "Conversation opened" survives a relaunch). Decisions and closings
+/// opened lately (the vault's `MessageLog`, read so "Conversation opened" survives a relaunch) and the reaction notes
+/// that still ask for a follow-up. Decisions and closings
 /// are local to this iPhone (`UserDefaults`, per user: ids, dates and flags only, nothing clinical). Created once in
 /// `RootView`; `start(userID:)` when the app is unlocked, `stop()` when it locks or she signs out.
 @MainActor
@@ -17,6 +18,11 @@ final class FollowUpQueueService {
     private(set) var decisions: [String: FollowUpDecision] = [:]
     private(set) var closings: [UUID: VisitClosing] = [:]
     private(set) var messageLogs: [MessageLog] = []
+    /// Reaction notes that still ask for a follow-up (JOURNEY-14), clear part only.
+    private(set) var openFollowUps: [IncidentFollowUpMark] = []
+    /// The last `refresh()` could not read the chats or the notes: the queue screen says so and offers Try again,
+    /// because a row could otherwise read "Ready to send" for a chat she already opened (toasts.md 4.3, C33).
+    private(set) var refreshFailed = false
 
     @ObservationIgnored private let defaults: UserDefaults
     @ObservationIgnored private let vault: VaultService
@@ -40,7 +46,7 @@ final class FollowUpQueueService {
         decisions = load([String: FollowUpDecision].self, key: Self.decisionsKey(userID)) ?? [:]
         let stored = load([VisitClosing].self, key: Self.closingsKey(userID)) ?? []
         closings = Dictionary(stored.map { ($0.id, $0) }, uniquingKeysWith: { _, last in last })
-        Task { await refreshLogs() }
+        Task { await refresh() }
     }
 
     /// Forgets everything in memory (what is stored stays for the next unlock).
@@ -49,13 +55,20 @@ final class FollowUpQueueService {
         decisions = [:]
         closings = [:]
         messageLogs = []
+        openFollowUps = []
+        refreshFailed = false
     }
 
-    /// Reads the chats opened in the last months again (after a message sheet closes, a pull to refresh).
-    func refreshLogs() async {
+    /// Reads again what the vault holds for the queue: the chats opened in the last months and the notes that still
+    /// ask for a follow-up (after a sheet closes, a pull to refresh). A failed read keeps what was there and sets
+    /// `refreshFailed` until a later read succeeds.
+    func refresh() async {
         guard let repository = vault.repository else { return }
         let since = now().addingTimeInterval(-Double(Self.logWindowDays) * 86_400)
-        if let logs = try? await repository.messageLogs(since: since) { messageLogs = logs }
+        var failed = false
+        do { messageLogs = try await repository.messageLogs(since: since) } catch { failed = true }
+        do { openFollowUps = try await repository.openFollowUps() } catch { failed = true }
+        refreshFailed = failed
     }
 
     // MARK: - Decisions
@@ -97,13 +110,16 @@ final class FollowUpQueueService {
         persistClosings()
     }
 
-    /// She finished (or chose to finish) closing the visit: it leaves the queue.
-    func complete(recordID: UUID) {
-        guard var closing = closings[recordID] else { return }
+    /// She finished (or chose to finish) closing the visit: it leaves the queue. False when this iPhone has no
+    /// closing for that visit (nothing changed), so the screen can say so instead of doing nothing.
+    @discardableResult
+    func complete(recordID: UUID) -> Bool {
+        guard var closing = closings[recordID] else { return false }
         closing.settled = Set(VisitClosing.Step.allCases)
         closing.isDeferred = false
         closings[recordID] = closing
         persistClosings()
+        return true
     }
 
     // MARK: - Private

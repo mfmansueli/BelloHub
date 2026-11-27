@@ -12,22 +12,35 @@ import UIKit
 /// health form for Helena, sealed at first read to the test key (`InMemoryKeyStore` seed), so the whole
 /// open-and-import path runs on the simulator. Answers change the data like the server would. DEBUG only.
 ///
-/// `-uiInbox paywall` makes the approval answer `needsSubscription` (D42). `-uiInbox unverified` makes Ana's request
+/// `-uiInbox newClientHeld` adds Lara's request, held by the server because her iPhone said the free registrations are
+/// used (D61: `freeRegistrationsUsed`, a phone she does not have yet). `-uiInbox unverified` makes Ana's request
 /// one made without the e-mail code ("Confirm on WhatsApp", verify-fallback). `-uiInbox linkVisit` serves only Bianca's
 /// confirmed booking; `-uiInbox clientOnTheWeb` also moves and then cancels it on the server each time the app leaves
 /// the foreground, as the client did on her manage page while the owner was away (fix-booking-status).
+/// `-uiInbox refusesMove` serves Bianca's booking and refuses every move of it as a time already taken
+/// (CALENDAR-APPOINTMENTS-07). `-uiInbox mailbox` adds a check-in, a deletion request and an unmatched form
+/// (flow-mailbox); `-uiInbox mailboxRefusesDeletion` is the same, and refuses the first client-data deletion for good
+/// (D74: the card offers Try again, and the second one goes through).
 ///
 /// An actor, not a @MainActor class: `InboxRepository` is Sendable and the services call it from nonisolated tasks.
 actor UITestInboxRepository: InboxRepository {
     enum Scenario: String {
         case fixtures
-        case paywall
+        case newClientHeld
         case unverified
         case linkVisit
         case clientOnTheWeb
+        case refusesMove
+        /// `fixtures` plus what clients sent (flow-mailbox): Helena's check-in reporting a reaction, Camila's request
+        /// to delete her data and a health form no booking on the phone matches.
+        case mailbox
+        /// `mailbox`, with the first `deleteClientServerData` refused for good (D74).
+        case mailboxRefusesDeletion
 
         /// Only Bianca's booking: Home's next visit is hers, nothing else arrives.
-        var isLinkVisitOnly: Bool { self == .linkVisit || self == .clientOnTheWeb }
+        var isLinkVisitOnly: Bool { [.linkVisit, .clientOnTheWeb, .refusesMove].contains(self) }
+        /// What clients sent (flow-mailbox) is served.
+        var servesMailbox: Bool { [.mailbox, .mailboxRefusesDeletion].contains(self) }
     }
 
     private let scenario: Scenario
@@ -38,8 +51,14 @@ actor UITestInboxRepository: InboxRepository {
     private var waitlist: [WaitlistRequest]
     private var items: [MailboxItem] = []
     private var sealed = false
+    /// `mailboxRefusesDeletion`: the first deletion was refused, so the next ones go through.
+    private var refusedDeletion = false
     private(set) var acknowledged: [String] = []
     private(set) var devices: [String] = []
+    /// What the app last sent with `setHoldNewClients` (D61).
+    private(set) var holdsNewClients: Bool?
+    /// What the app last sent with `setNotificationPrefs` (SET-02).
+    private(set) var notificationPrefs: ServerNotificationPrefs?
 
     init(
         scenario: Scenario, publicKey: @escaping @Sendable @MainActor () throws -> InboxPublicKey,
@@ -54,6 +73,7 @@ actor UITestInboxRepository: InboxRepository {
             waitlist = []
         } else {
             bookings = UITestInboxFixtures.bookings(now: now, unverified: scenario == .unverified)
+            if scenario == .newClientHeld { bookings.append(UITestInboxFixtures.heldNewClient(now: now)) }
             requests = UITestInboxFixtures.requests(now: now)
             waitlist = UITestInboxFixtures.waitlist(now: now)
         }
@@ -86,6 +106,8 @@ actor UITestInboxRepository: InboxRepository {
 
     func waitlist(uid: String) async throws -> [WaitlistRequest] { waitlist }
 
+    func bookingAttempts(uid: String) async throws -> [BookingAttempt] { [] }
+
     func booking(uid: String, id: String) async throws -> IncomingBooking? {
         bookings.first { $0.id == id }
     }
@@ -93,18 +115,30 @@ actor UITestInboxRepository: InboxRepository {
     func mailboxItems(uid: String) async throws -> [MailboxItem] {
         if !sealed, !scenario.isLinkVisitOnly {
             sealed = true
-            let plaintext = UITestInboxFixtures.intakePlaintext(now: now)
-            let itemID = UITestInboxFixtures.intakeItemID
             if let published = try? await publicKey(), let raw = Data(base64URL: published.pub),
-               let key = try? Curve25519.KeyAgreement.PublicKey(rawRepresentation: raw),
-               let envelope = try? EnvelopeOpener.seal(plaintext, to: key, kind: .intake, itemId: itemID) {
-                items.append(MailboxItem(
-                    id: itemID, kind: .intake, bookingId: UITestInboxFixtures.helenaBookingID, keyId: envelope.keyId,
-                    sizeBytes: plaintext.count, createdAt: now.addingTimeInterval(-600), envelope: envelope
-                ))
+               let key = try? Curve25519.KeyAgreement.PublicKey(rawRepresentation: raw) {
+                let form = UITestInboxFixtures.SealedFixture(
+                    id: UITestInboxFixtures.intakeItemID, kind: .intake, bookingID: UITestInboxFixtures.helenaBookingID,
+                    minutesAgo: 10, plaintext: UITestInboxFixtures.intakePlaintext(now: now)
+                )
+                seal(form, to: key)
+                if scenario.servesMailbox {
+                    for item in UITestInboxFixtures.mailboxItems(now: now) { seal(item, to: key) }
+                }
             }
         }
         return items
+    }
+
+    private func seal(_ fixture: UITestInboxFixtures.SealedFixture, to key: Curve25519.KeyAgreement.PublicKey) {
+        guard let envelope = try? EnvelopeOpener.seal(
+            fixture.plaintext, to: key, kind: fixture.kind, itemId: fixture.id
+        ) else { return }
+        items.append(MailboxItem(
+            id: fixture.id, kind: fixture.kind, bookingId: fixture.bookingID, keyId: envelope.keyId,
+            sizeBytes: fixture.plaintext.count, createdAt: now.addingTimeInterval(-fixture.minutesAgo * 60),
+            envelope: envelope
+        ))
     }
 
     func mailboxItem(id: String) async throws -> MailboxItem {
@@ -116,7 +150,6 @@ actor UITestInboxRepository: InboxRepository {
 
     func respondBookingRequest(id: String, approve: Bool) async throws -> BookingRequestOutcome {
         guard let index = bookings.firstIndex(where: { $0.id == id }) else { throw BookingRepositoryError.rejected }
-        if approve, scenario == .paywall { return .needsSubscription }
         bookings[index].status = approve ? .confirmed : .declined
         bookings[index].pendingReason = nil
         bookings[index].updatedAt = Date()
@@ -176,16 +209,33 @@ actor UITestInboxRepository: InboxRepository {
 
     func resetNoShowCount(phone: String) async throws {}
 
-    func cancelBookingByOwner(id: String) async throws {
+    func setOnlineBookingStopped(phone: String, stopped: Bool) async throws {}
+
+    func setHoldNewClients(_ hold: Bool) async throws {
+        holdsNewClients = hold
+    }
+
+    func setNotificationPrefs(_ prefs: ServerNotificationPrefs) async throws {
+        notificationPrefs = prefs
+    }
+
+    func markClientConfirmed(bookingId: String) async throws {
+        try change(bookingId) {
+            if $0.clientConfirmedAt == nil { $0.clientConfirmedAt = Date() }
+        }
+    }
+
+    func cancelBookingByOwner(id: String, byClient: Bool) async throws {
         try change(id) {
-            $0.status = .cancelledByPro
-            $0.cancelledBy = "professional"
+            $0.status = byClient ? .cancelledByClient : .cancelledByPro
+            $0.cancelledBy = byClient ? "client" : "professional"
             $0.cancelledAt = Date()
             $0.isLateCancellation = false
         }
     }
 
     func moveBookingByOwner(id: String, startsAt: Date) async throws {
+        if scenario == .refusesMove { throw BookingRepositoryError.conflict }
         try change(id) {
             $0.endsAt = startsAt.addingTimeInterval($0.endsAt.timeIntervalSince($0.startsAt))
             $0.startsAt = startsAt
@@ -203,6 +253,44 @@ actor UITestInboxRepository: InboxRepository {
 
     func forgiveNoShow(phone: String, markId: UUID) async throws {}
 
+    func unmarkNoShow(phone: String, markId: UUID, bookingId: String) async throws {
+        guard let index = bookings.firstIndex(where: { $0.id == bookingId && $0.status == .noShow }) else { return }
+        bookings[index].status = .confirmed
+        bookings[index].updatedAt = Date()
+    }
+
+    /// The server's rule (API.md 6.3): a confirmed, completed or not-attended booking takes a close or its undo.
+    func closeBookingByOwner(_ close: BookingClose) async throws {
+        let closable: Set<IncomingBookingStatus> = [.confirmed, .completed, .noShow]
+        guard let index = bookings.firstIndex(where: { $0.id == close.bookingId }),
+              closable.contains(bookings[index].status) else { throw BookingRepositoryError.rejected }
+        switch close.outcome {
+        case .completed: bookings[index].status = .completed
+        case .noShow: bookings[index].status = .noShow
+        case .reopened: bookings[index].status = .confirmed
+        }
+        bookings[index].updatedAt = Date()
+    }
+
+    func restoreBookingByOwner(id: String) async throws {
+        guard let index = bookings.firstIndex(where: { $0.id == id }) else { throw BookingRepositoryError.rejected }
+        guard bookings[index].status != .confirmed else { return }
+        guard bookings[index].status == .cancelledByPro else { throw BookingRepositoryError.rejected }
+        bookings[index].status = .confirmed
+        bookings[index].cancelledBy = nil
+        bookings[index].cancelledAt = nil
+        bookings[index].updatedAt = Date()
+    }
+
+    func updateBookingByOwner(_ change: BookingServiceChange) async throws {
+        try self.change(change.bookingId) {
+            $0.serviceName = change.serviceName
+            $0.serviceId = change.serviceId ?? $0.serviceId
+            $0.durationMinutes = Int(change.endsAt.timeIntervalSince($0.startsAt) / 60)
+            $0.endsAt = change.endsAt
+        }
+    }
+
     /// Like the server: only a booking that still holds time changes (`BOOKING_NOT_ACTIVE` otherwise).
     private func change(_ id: String, _ update: (inout IncomingBooking) -> Void) throws {
         guard let index = bookings.firstIndex(where: { $0.id == id }), bookings[index].status.holdsTime else {
@@ -213,6 +301,10 @@ actor UITestInboxRepository: InboxRepository {
     }
 
     func deleteClientServerData(phone: String?, bookingIds: [String]) async throws {
+        if scenario == .mailboxRefusesDeletion, !refusedDeletion {
+            refusedDeletion = true
+            throw BookingRepositoryError.rejected
+        }
         bookings.removeAll { booking in bookingIds.contains(booking.id) || booking.client.phone == phone }
     }
 

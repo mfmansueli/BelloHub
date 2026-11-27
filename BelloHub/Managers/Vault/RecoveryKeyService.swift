@@ -6,30 +6,19 @@
 import Foundation
 import Observation
 
-/// The recovery key screen's door to the seed (7.9, docs/06-PRIVACY-SECURITY.md section 4.2): the 12 words are
-/// handed out only after Face ID or the passcode succeeded **on this call**, never cached, and the "saved" status is a
-/// local non-secret date. Restoring on a new phone (the 12 words typed back) also goes through here.
+/// The backup key screen's door to the seed (7.9, docs/06-PRIVACY-SECURITY.md section 4.2): the 12 words are handed
+/// out only after Face ID or the passcode succeeded **on this call**, never cached. Restoring on an iPhone that has no
+/// key (iCloud Keychain off, another Apple ID) also goes through here. Nothing in the everyday path asks for the words
+/// (D63): the seed travels with her iCloud Keychain, so the app keeps no "saved" status and shows no reminder.
 @MainActor
 @Observable
 final class RecoveryKeyService {
-    private(set) var status: RecoveryKeyStatus
-
     private let keyManager: KeyManager
     private let biometrics: any BiometricAuthenticating
-    private let defaults: UserDefaults
-    private let now: @Sendable () -> Date
 
-    init(
-        keyManager: KeyManager,
-        biometrics: any BiometricAuthenticating = LocalAuthenticationBiometrics(),
-        defaults: UserDefaults = .standard,
-        now: @escaping @Sendable () -> Date = { Date() }
-    ) {
+    init(keyManager: KeyManager, biometrics: any BiometricAuthenticating = LocalAuthenticationBiometrics()) {
         self.keyManager = keyManager
         self.biometrics = biometrics
-        self.defaults = defaults
-        self.now = now
-        status = (defaults.object(forKey: DefaultsKey.recoveryKeySavedAt) as? Date).map { .saved(on: $0) } ?? .notSaved
     }
 
     var biometryKind: BiometryKind { biometrics.kind }
@@ -48,7 +37,7 @@ final class RecoveryKeyService {
     /// passed, as the app lock does: there is nothing stronger to ask for.
     func reveal() async -> RevealOutcome {
         let reason = String(interface: LocalizedStringResource(
-            "recoveryKey.reason", defaultValue: "Show your recovery key."
+            "recoveryKey.reason", defaultValue: "Show your backup key."
         ))
         switch await biometrics.authenticate(reason: reason) {
         case .success, .unavailable:
@@ -62,14 +51,6 @@ final class RecoveryKeyService {
         case .failed:
             return .notRecognized
         }
-    }
-
-    // MARK: - Status
-
-    func markSaved() {
-        let date = now()
-        defaults.set(date, forKey: DefaultsKey.recoveryKeySavedAt)
-        status = .saved(on: date)
     }
 
     // MARK: - Restore

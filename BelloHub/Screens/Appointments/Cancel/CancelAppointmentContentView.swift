@@ -6,20 +6,24 @@
 import SwiftUI
 
 /// The body of 3.5: who is cancelling, what it means for the client under her rules, the message to her, and the
-/// confirmation. After it is saved the sheet says so and, when she asked for a message, how the chat was opened.
+/// confirmation, with her private reason and "Reschedule instead". After it is saved the sheet says so, how the chat
+/// was opened, and offers the freed time to the people waiting for that day (WORK-09).
 struct CancelAppointmentContentView: View {
     @State private var viewModel: CancelAppointmentViewModel
+    private let onReschedule: (() -> Void)?
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
 
     init(
         appointmentID: UUID, appointments: AppointmentService, vault: VaultService, profile: ProfileService,
-        setup: BookingSetupService, messages: MessageService
+        setup: BookingSetupService, messages: MessageService, sync: BookingSyncService? = nil,
+        onReschedule: (() -> Void)? = nil
     ) {
         _viewModel = State(initialValue: CancelAppointmentViewModel(
             appointmentID: appointmentID, appointments: appointments, vault: vault, profile: profile, setup: setup,
-            messages: messages
+            messages: messages, sync: sync
         ))
+        self.onReschedule = onReschedule
     }
 
     var body: some View {
@@ -32,6 +36,7 @@ struct CancelAppointmentContentView: View {
                     ToolbarItem(placement: .cancellationAction) {
                         Button { dismiss() } label: { Text("common.close") }
                             .accessibilityIdentifier("cancelAppointment.closeButton")
+                            .keyboardShortcut(.cancelAction)
                     }
                 }
         }
@@ -75,6 +80,7 @@ struct CancelAppointmentContentView: View {
                     }
                     who(visit)
                     notice(visit)
+                    reasonField
                     if viewModel.offersMessage { messageCard(visit) }
                 } else {
                     InlineNotice(style: .info, title: "cancelAppointment.closed")
@@ -100,9 +106,10 @@ struct CancelAppointmentContentView: View {
                 isSelected: viewModel.cancelledBy == .professional, identifier: "cancelAppointment.who.professional"
             ) { viewModel.cancelledBy = .professional }
             ChoiceCard(
-                title: LocalizedStringResource("cancelAppointment.who.client", defaultValue: "\(name) is cancelling")
-                    .resolved(in: locale),
-                subtitle: LocalizedStringResource("cancelAppointment.who.client.detail").resolved(in: locale),
+                title: Text(spoken: LocalizedStringResource(
+                    "cancelAppointment.who.client", defaultValue: "\(name) is canceling"
+                ), locale: locale),
+                subtitle: Text("cancelAppointment.who.client.detail"),
                 isSelected: viewModel.cancelledBy == .client, identifier: "cancelAppointment.who.client"
             ) { viewModel.cancelledBy = .client }
         }
@@ -114,17 +121,17 @@ struct CancelAppointmentContentView: View {
         let formatters = viewModel.business.formatters(displayLocale: locale)
         switch viewModel.notice {
         case .byProfessional:
-            InlineNotice(style: .info, title: Text(LocalizedStringResource(
+            InlineNotice(style: .info, title: Text(spoken: LocalizedStringResource(
                 "cancelAppointment.notice.professional",
-                defaultValue: "Cancelled by you, so it does not count against \(name)."
-            ).localized(in: locale)))
+                defaultValue: "Canceled by you, so it does not count against \(name)."
+            ), locale: locale))
             .accessibilityIdentifier("cancelAppointment.notice")
         case .clientInTime(let hours):
             let window = formatters.hours(hours)
-            InlineNotice(style: .info, title: Text(LocalizedStringResource(
+            InlineNotice(style: .info, title: Text(spoken: LocalizedStringResource(
                 "cancelAppointment.notice.inTime",
-                defaultValue: "\(name) is cancelling in time (free up to \(window) before). Nothing is noted."
-            ).localized(in: locale)))
+                defaultValue: "\(name) is canceling in time (free up to \(window) before). Nothing is noted."
+            ), locale: locale))
             .accessibilityIdentifier("cancelAppointment.notice")
         case .clientLate(let hours, let counts):
             InlineNotice(
@@ -139,21 +146,21 @@ struct CancelAppointmentContentView: View {
 
     private func lateText(window: String, counts: Bool, name: String) -> Text {
         if counts {
-            return Text(LocalizedStringResource(
+            return Text(spoken: LocalizedStringResource(
                 "cancelAppointment.notice.lateCounts",
                 defaultValue: """
-                This is inside the free window (\(window)). It is saved as a late cancellation and counts \
+                This is less than \(window) before the visit. It is saved as a late cancellation and counts \
                 toward \(name)'s limit.
                 """
-            ).localized(in: locale))
+            ), locale: locale)
         }
-        return Text(LocalizedStringResource(
+        return Text(spoken: LocalizedStringResource(
             "cancelAppointment.notice.late",
             defaultValue: """
-            This is inside the free window (\(window)). It is saved as a late cancellation, and your rule does \
-            not count it toward \(name)'s limit.
+            This is less than \(window) before the visit. It is saved as a late cancellation, and your rule \
+            does not count it toward \(name)'s limit.
             """
-        ).localized(in: locale))
+        ), locale: locale)
     }
 
     private func messageCard(_ visit: VisitContext) -> some View {
@@ -161,8 +168,9 @@ struct CancelAppointmentContentView: View {
         return VStack(alignment: .leading, spacing: Spacing.sm) {
             Toggle(isOn: $viewModel.sendsMessage) {
                 VStack(alignment: .leading, spacing: Spacing.xxs) {
-                    Text(LocalizedStringResource("messageClient.title", defaultValue: "Message \(name)")
-                        .localized(in: locale))
+                    Text(spoken: LocalizedStringResource(
+                        "messageClient.title", defaultValue: "Message \(name)"
+                    ), locale: locale)
                         .font(Typography.bodyStrong).foregroundStyle(Palette.ink)
                     Text("cancelAppointment.message.detail").font(Typography.meta).foregroundStyle(Palette.ink2)
                 }
@@ -171,7 +179,7 @@ struct CancelAppointmentContentView: View {
             .frame(minHeight: Spacing.touchTarget)
             .accessibilityIdentifier("cancelAppointment.messageToggle")
             if viewModel.sendsMessage, let preview = viewModel.messagePreview {
-                Text(verbatim: preview)
+                Text(spoken: preview, locale: locale)
                     .font(Typography.meta).foregroundStyle(Palette.sageText)
                     .padding(Spacing.md)
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -183,6 +191,13 @@ struct CancelAppointmentContentView: View {
         .belloCard(cornerRadius: Radius.tile)
     }
 
+    private var reasonField: some View {
+        BelloTextField(
+            title: "cancelAppointment.reason.title", text: $viewModel.reason,
+            prompt: "cancelAppointment.reason.prompt", isSensitive: true, identifier: "cancelAppointment.reasonField"
+        )
+    }
+
     private var buttons: some View {
         VStack(spacing: Spacing.sm) {
             Button { viewModel.confirm() } label: {
@@ -191,6 +206,12 @@ struct CancelAppointmentContentView: View {
             .buttonStyle(.belloPrimary)
             .disabled(viewModel.isWorking)
             .accessibilityIdentifier("cancelAppointment.confirmButton")
+            if let onReschedule {
+                // A client who asks to move often lands here first: the move keeps her visit (WORK-09).
+                Button(action: onReschedule) { Text("cancelAppointment.rescheduleInstead") }
+                    .buttonStyle(.belloTertiary)
+                    .accessibilityIdentifier("cancelAppointment.rescheduleInsteadButton")
+            }
             Button { dismiss() } label: { Text("cancelAppointment.keep") }
                 .buttonStyle(.belloTertiary)
                 .accessibilityIdentifier("cancelAppointment.keepButton")
@@ -205,13 +226,14 @@ struct CancelAppointmentContentView: View {
     private func finished(_ done: CancelAppointmentViewModel.Done) -> some View {
         ScrollView {
             VStack(spacing: Spacing.lg) {
-                SuccessSeal().padding(.top, Spacing.xl)
+                SuccessSeal().padding(.top, Spacing.xl).announcesScreen("cancelAppointment.done.title")
                 Text("cancelAppointment.done.title")
                     .font(Typography.title).foregroundStyle(Palette.ink)
                     .multilineTextAlignment(.center)
                     .accessibilityAddTraits(.isHeader)
                     .accessibilityIdentifier("cancelAppointment.done.title")
                 if let message = done.message { messageOutcome(message) }
+                if let freed = done.freed { waitlistLink(freed, waiting: done.waiting) }
                 Button { dismiss() } label: { Text("appointment.done") }
                     .buttonStyle(.belloPrimary)
                     .accessibilityIdentifier("cancelAppointment.doneButton")
@@ -219,6 +241,17 @@ struct CancelAppointmentContentView: View {
             .padding(.horizontal, Spacing.gutter)
         }
         .accessibilityIdentifier("cancelAppointment.done")
+    }
+
+    /// The freed time goes to the people waiting for that day; the waitlist screen holds it for whoever she picks.
+    private func waitlistLink(_ freed: WaitlistBoard.OpenTime, waiting: Int) -> some View {
+        NavigationLink { WaitlistView(freed: freed) } label: {
+            Text(spoken: LocalizedStringResource(
+                "cancelAppointment.done.waitlist", defaultValue: "Offer this time to \(waiting) people waiting"
+            ), locale: locale)
+        }
+        .buttonStyle(.belloSecondary)
+        .accessibilityIdentifier("cancelAppointment.done.waitlistButton")
     }
 
     @ViewBuilder

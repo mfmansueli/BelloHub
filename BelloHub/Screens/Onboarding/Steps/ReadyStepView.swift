@@ -5,9 +5,8 @@
 
 import SwiftUI
 
-/// 1.10 Onb-7-Ready. The workspace is set up. Shows what it will hold, where her booking link will be, a shortcut to
-/// import her clients, and a button that saves everything and opens the app. The live booking link arrives with the
-/// server (S8).
+/// 1.10 Onb-7-Ready. The workspace is set up. Shows what it will hold, her booking link with what is left before it
+/// works and where (ENTRY-01), a shortcut to import her clients, and a button that saves everything and opens the app.
 struct ReadyStepView: View {
     @Bindable var viewModel: OnboardingViewModel
     @Environment(ClientRegistrationService.self) private var registration
@@ -21,7 +20,7 @@ struct ReadyStepView: View {
             isWorking: viewModel.isSaving, identifier: "ready", onContinue: viewModel.finish
         ) {
             VStack(alignment: .leading, spacing: Spacing.lg) {
-                SuccessSeal(size: 64)
+                SuccessSeal(size: 64).announcesScreen("onb.ready.title")
                 tiles
                 FooterNote(text: "onb.ready.later", icon: .info)
                     .accessibilityIdentifier("onboarding.ready.later")
@@ -48,10 +47,10 @@ struct ReadyStepView: View {
             formatter: Formatters(locale: locale, timeZone: .current, currencyCode: draft.currencyCode)
         )
         let name = OnboardingRules.cleaned(draft.displayName).split(separator: " ").first.map(String.init) ?? ""
-        return Text(LocalizedStringResource(
+        return Text(spoken: LocalizedStringResource(
             "onb.ready.subtitle",
             defaultValue: "\(name), your workspace is set up for \(professions). It will fill up as clients book."
-        ).localized(in: locale))
+        ), locale: locale)
     }
 
     /// Side by side at normal sizes, stacked once the text is large enough that three tiles would not fit.
@@ -84,12 +83,24 @@ struct ReadyStepView: View {
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text("onb.ready.link").font(Typography.footnote).foregroundStyle(Palette.ink2)
                 Text("onb.ready.link.pending").font(Typography.bodyStrong).foregroundStyle(Palette.ink)
+                // What is left, and where: her page is the next step (ENTRY-01); Home takes over after Go to Home.
+                ForEach(viewModel.readyNextSteps, id: \.self) { item in
+                    Text(nextStepKey(item)).font(Typography.footnote).foregroundStyle(Palette.ink2)
+                }
             }
             Spacer(minLength: 0)
         }
         .padding(Spacing.md)
         .belloCard()
         .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("onboarding.ready.linkCard")
+    }
+
+    private func nextStepKey(_ item: ReadyNextSteps.Item) -> LocalizedStringKey {
+        switch item {
+        case .goOnline: "onb.ready.next.goOnline"
+        case .whatsApp: "onb.ready.next.whatsApp"
+        }
     }
 
     /// The shortcut to the import (4.6): clients she already has come in from her contacts or a spreadsheet.
@@ -104,16 +115,16 @@ struct ReadyStepView: View {
                     )
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: Spacing.xxs) {
-                    Text(LocalizedStringResource(
+                    Text(spoken: LocalizedStringResource(
                         "import.title", defaultValue: "Import \(viewModel.draft.clientTerm.pluralText(in: locale))"
-                    ).localized(in: locale))
+                    ), locale: locale)
                         .font(Typography.bodyStrong).foregroundStyle(Palette.ink)
                     Text("import.entry.subtitle").font(Typography.footnote).foregroundStyle(Palette.ink2)
                 }
                 .multilineTextAlignment(.leading)
                 Spacer(minLength: 0)
                 Image(icon: .forward)
-                    .font(.system(size: 14, weight: .semibold))
+                    .iconFont(14, weight: .semibold)
                     .foregroundStyle(Palette.ink3)
                     .flipsForRightToLeftLayoutDirection(true)
                     .accessibilityHidden(true)

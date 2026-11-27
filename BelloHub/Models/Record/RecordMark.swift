@@ -17,9 +17,13 @@ struct RecordMark: Identifiable, Equatable, Decodable, Sendable {
     let serviceName: String
     let status: RecordStatus
     let createdAt: Date
-    /// The day the visit happened when she noted one; corrections to it are not applied here (only the record's own
-    /// screens read corrections).
-    let performedAt: Date?
+    /// The day the visit happened when she noted one, with her latest visit-day correction applied once the repository
+    /// read the marks (`applying`).
+    private(set) var performedAt: Date?
+    /// "Come back in N weeks" as she chose it on the record (clear, like the rest of the mark).
+    let returnWeeks: Int?
+    /// The treatment plan the visit counts for (clear, like the rest of the mark).
+    let sessionPlanID: UUID?
 
     init(_ record: TreatmentRecord) {
         id = record.id
@@ -30,10 +34,13 @@ struct RecordMark: Identifiable, Equatable, Decodable, Sendable {
         status = record.status
         createdAt = record.createdAt
         performedAt = record.performedAt
+        returnWeeks = record.returnWeeks
+        sessionPlanID = record.sessionPlanID
     }
 
     private enum CodingKeys: String, CodingKey {
-        case id, clientID, appointmentID, serviceID, serviceName, status, createdAt, performedAt
+        case id, clientID, appointmentID, serviceID, serviceName, status, createdAt, performedAt, returnWeeks
+        case sessionPlanID
     }
 
     /// The same defaults as `TreatmentRecord`: no status means a record from before drafts, final when written.
@@ -47,6 +54,25 @@ struct RecordMark: Identifiable, Equatable, Decodable, Sendable {
         status = try container.decodeIfPresent(RecordStatus.self, forKey: .status) ?? .finalized
         createdAt = try container.decode(Date.self, forKey: .createdAt)
         performedAt = try container.decodeIfPresent(Date.self, forKey: .performedAt)
+        returnWeeks = try container.decodeIfPresent(Int.self, forKey: .returnWeeks)
+        sessionPlanID = try container.decodeIfPresent(UUID.self, forKey: .sessionPlanID)
+    }
+
+    /// The marks with each record's latest visit-day correction applied (FT-03), the same rule as the record's own
+    /// screens (`RecordCurrentValues.performedAt`): the latest correction of the day wins. A correction from before the
+    /// day was kept in the clear (`visitDay` nil) is not seen here.
+    static func applying(_ corrections: [RecordCorrectionMark], to marks: [RecordMark]) -> [RecordMark] {
+        let days = corrections.filter { $0.fieldKey == RecordCurrentValues.performedAtKey && $0.visitDay != nil }
+        guard !days.isEmpty else { return marks }
+        let latest = Dictionary(grouping: days, by: \.recordID).compactMapValues { all in
+            all.max { $0.createdAt < $1.createdAt }?.visitDay
+        }
+        return marks.map { mark in
+            guard let day = latest[mark.id] else { return mark }
+            var corrected = mark
+            corrected.performedAt = day
+            return corrected
+        }
     }
 
     var isDraft: Bool { status == .draft }

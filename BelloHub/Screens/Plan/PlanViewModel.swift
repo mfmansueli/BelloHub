@@ -39,15 +39,17 @@ final class PlanViewModel {
     private let subscription: SubscriptionService
     private let legal: any LegalNoticeLibrary
     private let localization: AppLocalization
+    private let toasts: ToastService?
 
     init(
         subscription: SubscriptionService, mode: Mode, legal: any LegalNoticeLibrary = BundleLegalNoticeLibrary(),
-        localization: AppLocalization = InterfaceLocale.localization
+        localization: AppLocalization = InterfaceLocale.localization, toasts: ToastService? = nil
     ) {
         self.subscription = subscription
         self.mode = mode
         self.legal = legal
         self.localization = localization
+        self.toasts = toasts
         choice = PlanPresentation(offers: subscription.offers, state: subscription.state).defaultChoice
     }
 
@@ -62,7 +64,10 @@ final class PlanViewModel {
     var isLoadingOffers: Bool { subscription.isLoadingOffers }
     var offersErrorMessage: String? { subscription.offersErrorMessage }
     var chosenOffer: PlanOffer? { subscription.offer(for: choice) }
-    var canBuy: Bool { chosenOffer != nil && !isBusy && !state.hasActivePlan }
+    var canBuy: Bool { chosenOffer != nil && !isBusy && state.canSubscribe }
+    /// The notice on screen: the last answer, else a purchase still waiting for approval (it outlives the screen and a
+    /// relaunch, so she is not left reading "No plan" and buying twice).
+    var displayedNotice: Notice? { notice ?? (subscription.isPurchasePending ? .pending : nil) }
 
     // MARK: - Loading
 
@@ -116,7 +121,13 @@ final class PlanViewModel {
     }
 
     func manage() {
-        Task { await subscription.manageSubscription() }
+        Task { await manageAsync() }
+    }
+
+    /// The App Store's sheet is the result; when it cannot open, nothing on screen would say so (toasts.md S44).
+    func manageAsync() async {
+        guard !(await subscription.manageSubscription()) else { return }
+        toasts?.show(SettingsToastText.manageSubscriptionsFailed, kind: .problem)
     }
 
     func dismissNotice() {
@@ -150,8 +161,29 @@ final class PlanViewModel {
         defer { isBusy = false }
         do {
             notice = try await action()
+            announce(notice)
         } catch {
             notice = .failed
         }
+    }
+
+    /// The notice is in place; VoiceOver hears the result and the success haptic plays (toasts.md S43).
+    private func announce(_ notice: Notice?) {
+        switch notice {
+        case .purchased: toasts?.announce(Self.activeText, haptic: true)
+        case .restored: toasts?.announce(Self.restoredText, haptic: true)
+        case .nothingToRestore, .pending, .failed, nil:
+            break
+        }
+    }
+
+    // MARK: - Texts
+
+    static var activeText: String {
+        String(interface: LocalizedStringResource("toast.plan.active", defaultValue: "Your plan is active"))
+    }
+
+    static var restoredText: String {
+        String(interface: LocalizedStringResource("toast.plan.restored", defaultValue: "Purchases restored"))
     }
 }

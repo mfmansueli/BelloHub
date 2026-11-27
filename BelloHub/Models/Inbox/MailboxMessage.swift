@@ -21,6 +21,19 @@ struct MailboxMessage: Identifiable, Equatable, Sendable {
     let content: Content
     let receivedAt: Date
     let submittedAt: Date?
+    /// Whose it is, once the phone (or she) worked it out; nil while nothing is sure.
+    var match: MailboxClientMatch?
+    /// D82: who it looks like (the booking's phone matches a client), until she confirms or chooses.
+    var likely: MailboxClientMatch?
+    /// SEC-04: a data request whose typed phone is neither the client's number nor the booking's.
+    var numberMismatch = false
+
+    /// What the phone worked out, replacing what it knew before (never what she chose: `MailboxService.assign`).
+    mutating func apply(_ finding: MailboxClientFinding) {
+        match = finding.match
+        likely = finding.likely
+        numberMismatch = finding.numberMismatch
+    }
 
     /// Reads a `checkin` or `datarequest` plaintext. Nil when the JSON is not one of them.
     static func decode(

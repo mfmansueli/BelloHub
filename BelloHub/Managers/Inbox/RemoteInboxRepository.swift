@@ -77,6 +77,14 @@ struct RemoteInboxRepository: InboxRepository {
         }
     }
 
+    func bookingAttempts(uid: String) async throws -> [BookingAttempt] {
+        try await read {
+            try await firestore.query(
+                collection: "bookingAttempts", ownerField: "ownerUid", uid: uid, since: nil, limit: Self.pageLimit
+            )
+        }
+    }
+
     func mailboxItems(uid: String) async throws -> [MailboxItem] {
         try await read { try await firestore.list(path: "inbox/\(uid)/items", limit: Self.pageLimit) }
     }
@@ -134,6 +142,19 @@ struct RemoteInboxRepository: InboxRepository {
 
     func resetNoShowCount(phone: String) async throws {
         let _: CountAnswer = try await perform("markNoShow", NoShowRequest(phone: phone, action: "reset"))
+    }
+
+    func setOnlineBookingStopped(phone: String, stopped: Bool) async throws {
+        let request = OnlineBookingRequest(phone: phone, stopped: stopped)
+        let _: Acknowledged = try await perform("setOnlineBookingStopped", request)
+    }
+
+    func setHoldNewClients(_ hold: Bool) async throws {
+        let _: Acknowledged = try await perform("setHoldNewClients", HoldNewClientsRequest(hold: hold))
+    }
+
+    func setNotificationPrefs(_ prefs: ServerNotificationPrefs) async throws {
+        let _: Acknowledged = try await perform("setNotificationPrefs", prefs)
     }
 
     func mailboxItem(id: String) async throws -> MailboxItem {
@@ -235,9 +256,24 @@ struct RemoteInboxRepository: InboxRepository {
 
     private struct BookingIDRequest: Encodable { let bookingId: String }
 
+    /// `by` is left out for her own cancel (the server's default), "client" when the client asked (JOURNEY-02).
+    private struct CancelRequest: Encodable {
+        let bookingId: String
+        let by: String?
+    }
+
     private struct ManageLinkAnswer: Decodable {
         let url: String
         let expiresAt: Date
+    }
+
+    private struct OnlineBookingRequest: Encodable {
+        let phone: String
+        let stopped: Bool
+    }
+
+    private struct HoldNewClientsRequest: Encodable {
+        let hold: Bool
     }
 
     /// Absent optionals are left out (never `null`): the server's schema is strict.
@@ -256,12 +292,16 @@ struct RemoteInboxRepository: InboxRepository {
 
     private struct CancelAnswer: Decodable { let status: String }
 
+    private struct ConfirmedAnswer: Decodable { let clientConfirmedAt: Date }
+
     private struct MoveAnswer: Decodable {
         let startsAt: Date
         let endsAt: Date
     }
 
     private struct CountAnswer: Decodable { let counted: Int }
+
+    private struct UpdateAnswer: Decodable { let endsAt: Date }
 
     private struct ItemIDRequest: Encodable { let itemId: String }
 
@@ -297,8 +337,13 @@ struct RemoteInboxRepository: InboxRepository {
 /// `cancelBookingByOwner`, `moveBookingByOwner` and `markNoShow` (API.md 6.3), sent by the `OutboundQueue` when she
 /// changes a link visit in the app, so the booking, the client's manage page and the waitlist follow.
 extension RemoteInboxRepository {
-    func cancelBookingByOwner(id: String) async throws {
-        let _: CancelAnswer = try await perform("cancelBookingByOwner", BookingIDRequest(bookingId: id))
+    func cancelBookingByOwner(id: String, byClient: Bool) async throws {
+        let request = CancelRequest(bookingId: id, by: byClient ? "client" : nil)
+        let _: CancelAnswer = try await perform("cancelBookingByOwner", request)
+    }
+
+    func markClientConfirmed(bookingId: String) async throws {
+        let _: ConfirmedAnswer = try await perform("markClientConfirmed", BookingIDRequest(bookingId: bookingId))
     }
 
     func moveBookingByOwner(id: String, startsAt: Date) async throws {
@@ -316,6 +361,25 @@ extension RemoteInboxRepository {
     func forgiveNoShow(phone: String, markId: UUID) async throws {
         let request = NoShowRequest(phone: phone, action: "forgive", markId: markId.uuidString.lowercased())
         let _: CountAnswer = try await perform("markNoShow", request)
+    }
+
+    func unmarkNoShow(phone: String, markId: UUID, bookingId: String) async throws {
+        let request = NoShowRequest(
+            phone: phone, action: "unmark", markId: markId.uuidString.lowercased(), bookingId: bookingId
+        )
+        let _: CountAnswer = try await perform("markNoShow", request)
+    }
+
+    func restoreBookingByOwner(id: String) async throws {
+        let _: CancelAnswer = try await perform("restoreBookingByOwner", BookingIDRequest(bookingId: id))
+    }
+
+    func updateBookingByOwner(_ change: BookingServiceChange) async throws {
+        let _: UpdateAnswer = try await perform("updateBookingByOwner", change)
+    }
+
+    func closeBookingByOwner(_ close: BookingClose) async throws {
+        let _: BookingClose.Answer = try await perform("closeBookingByOwner", close)
     }
 
     func registerManualBooking(_ registration: ManualBookingRegistration) async throws -> ClientManageLink {

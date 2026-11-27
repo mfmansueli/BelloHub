@@ -38,11 +38,13 @@ final class RunningLateViewModel {
     private let profile: ProfileService
     private let setup: BookingSetupService
     private let messages: MessageService
+    private let toasts: ToastService
     private let now: @Sendable () -> Date
 
     init(
         appointmentID: UUID, appointments: AppointmentService, vault: VaultService, profile: ProfileService,
-        setup: BookingSetupService, messages: MessageService, now: @escaping @Sendable () -> Date = { Date() }
+        setup: BookingSetupService, messages: MessageService, toasts: ToastService = ToastService(),
+        now: @escaping @Sendable () -> Date = { Date() }
     ) {
         self.appointmentID = appointmentID
         self.appointments = appointments
@@ -50,6 +52,7 @@ final class RunningLateViewModel {
         self.profile = profile
         self.setup = setup
         self.messages = messages
+        self.toasts = toasts
         self.now = now
         business = AgendaBusinessContext(profile: profile.profile)
     }
@@ -118,8 +121,14 @@ final class RunningLateViewModel {
             text: text, to: recipient.client.id, phoneE164: recipient.client.phoneE164, template: kind.logTemplate,
             preferred: business.preferredChannel, now: now()
         )
-        opened.insert(recipient.id)
-        if case .needsShareSheet(let shared) = outcome { share = SharePayload(text: shared) }
+        // W29: "Opened" only when a chat app opened; the share card is not a chat yet (it was a false success).
+        switch outcome {
+        case .opened:
+            opened.insert(recipient.id)
+            toasts.announce(AgendaToast.chatOpened, haptic: true)
+        case .needsShareSheet(let shared):
+            share = SharePayload(text: shared)
+        }
     }
 
     func dismissShare() {

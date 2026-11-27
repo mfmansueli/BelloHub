@@ -11,14 +11,18 @@ struct ClientMessageContentView: View {
     @State private var viewModel: ClientMessageViewModel
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
+    @Environment(ToastService.self) private var toasts: ToastService?
+    /// "Start the count again" asks first, as in No-show history.
+    @State private var confirmsLift = false
 
     init(
         request: ClientMessageRequest, appointments: AppointmentService, vault: VaultService, profile: ProfileService,
-        setup: BookingSetupService, messages: MessageService
+        setup: BookingSetupService, messages: MessageService, links: ClientLinkService? = nil,
+        onlineBooking: (any OnlineBookingSwitching)? = nil
     ) {
         _viewModel = State(initialValue: ClientMessageViewModel(
             request: request, appointments: appointments, vault: vault, profile: profile, setup: setup,
-            messages: messages
+            messages: messages, links: links, onlineBooking: onlineBooking
         ))
     }
 
@@ -32,10 +36,18 @@ struct ClientMessageContentView: View {
                     ToolbarItem(placement: .cancellationAction) {
                         Button { dismiss() } label: { Text("common.close") }
                             .accessibilityIdentifier("clientMessage.closeButton")
+                            .keyboardShortcut(.cancelAction)
                     }
                 }
         }
         .task { await viewModel.loadAsync() }
+        // The sheet shows "WhatsApp is open" in place; VoiceOver hears it too, with the success haptic (C20).
+        .onChange(of: viewModel.outcome) { _, outcome in
+            guard case .opened(let channel)? = outcome else { return }
+            let opened: LocalizedStringResource = channel == .whatsapp
+                ? "appointment.opened.whatsapp" : "appointment.opened.sms"
+            toasts?.announce(String(localized: opened.localized(in: locale)), haptic: true)
+        }
         .presentationDetents([.large])
         .presentationBackground(Palette.bg)
     }
@@ -43,8 +55,9 @@ struct ClientMessageContentView: View {
     private var title: Text {
         guard let client = viewModel.client else { return Text("messageClient.title.plain") }
         let name = client.firstName
-        return Text(LocalizedStringResource("messageClient.title", defaultValue: "Message \(name)")
-            .localized(in: locale))
+        return Text(
+            spoken: LocalizedStringResource("messageClient.title", defaultValue: "Message \(name)"), locale: locale
+        )
     }
 
     // MARK: - States
@@ -87,20 +100,93 @@ struct ClientMessageContentView: View {
                 }
                 .accessibilityElement(children: .combine)
                 .accessibilityIdentifier("clientMessage.summary")
-                Text(viewModel.hasNumber ? "clientMessage.subtitle" : "clientMessage.subtitle.noNumber")
-                    .font(Typography.body).foregroundStyle(Palette.ink2)
-                    .accessibilityIdentifier("clientMessage.subtitle")
-                BelloNoteField(
-                    title: Text("messageClient.replies"), text: $viewModel.draft, identifier: "clientMessage.draft"
-                )
-                outcome
+                if viewModel.hasNoFormLink {
+                    noFormLink
+                } else {
+                    Text(viewModel.hasNumber ? "clientMessage.subtitle" : "clientMessage.subtitle.noNumber")
+                        .font(Typography.body).foregroundStyle(Palette.ink2)
+                        .accessibilityIdentifier("clientMessage.subtitle")
+                    if viewModel.showsPause, let pause = viewModel.pause { pauseNotice(pause, client: client) }
+                    if !viewModel.replies.isEmpty { replies }
+                    BelloNoteField(
+                        title: Text("clientMessage.draft.label"), text: $viewModel.draft,
+                        identifier: "clientMessage.draft"
+                    )
+                    outcome
+                }
             }
             .padding(.horizontal, Spacing.gutter)
             .padding(.vertical, Spacing.md)
         }
         .accessibilityIdentifier("clientMessage.form")
         .scrollDismissesKeyboard(.interactively)
-        .safeAreaInset(edge: .bottom) { openButton }
+        .safeAreaInset(edge: .bottom) {
+            if !viewModel.hasNoFormLink { openButton }
+        }
+    }
+
+    /// Her quick replies that need no visit, as chips: one tap puts the reply, filled in, in the text (CLI-21).
+    private var replies: some View {
+        VStack(alignment: .leading, spacing: Spacing.sm) {
+            Text("clientMessage.replies.title")
+                .font(Typography.metaStrong).foregroundStyle(Palette.ink2)
+                .accessibilityAddTraits(.isHeader)
+            FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm, wrapsLongChildren: true) {
+                ForEach(viewModel.replies) { reply in
+                    Button { viewModel.select(reply) } label: { Text(verbatim: reply.title) }
+                        .buttonStyle(.belloChip(selected: reply.id == viewModel.selectedReplyID))
+                        .accessibilityAddTraits(reply.id == viewModel.selectedReplyID ? .isSelected : [])
+                        .accessibilityIdentifier("clientMessage.reply.\(reply.id.uuidString)")
+                }
+            }
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("clientMessage.replies")
+    }
+
+    /// JOURNEY-08: the client cannot book online now, so the text goes without her booking page; one tap starts the
+    /// count again (or turns online booking back on) and the link comes back.
+    private func pauseNotice(_ pause: OnlineBookingPause, client: Client) -> some View {
+        let name = BidiIsolate.wrap(client.firstName)
+        let title = LocalizedStringResource(
+            "clientMessage.paused.title", defaultValue: "\(name) cannot book online right now"
+        ).localized(in: locale)
+        let message: LocalizedStringResource = switch pause {
+        case .stopped: "clientMessage.paused.stopped"
+        case .noShowLimit: "clientMessage.paused.noShows"
+        }
+        return VStack(alignment: .leading, spacing: Spacing.sm) {
+            InlineNotice(style: .info, title: Text(title), message: Text(message))
+            Button { confirmsLift = true } label: {
+                Text(pause == .noShowLimit ? "noShowHistory.reset.button" : "noShowHistory.reset.title")
+            }
+            .buttonStyle(.belloSecondary)
+            .disabled(viewModel.isWorking)
+            .accessibilityIdentifier("clientMessage.paused.liftButton")
+            .confirmationDialog(
+                Text("noShowHistory.reset.confirmTitle"), isPresented: $confirmsLift, titleVisibility: .visible
+            ) {
+                Button { viewModel.liftPause() } label: { Text("noShowHistory.reset.confirm") }
+                    .accessibilityIdentifier("clientMessage.paused.liftConfirmButton")
+                Button(role: .cancel) {} label: { Text("common.cancel") }
+            } message: {
+                Text("noShowHistory.reset.confirmMessage")
+            }
+            if let error = viewModel.resetErrorMessage {
+                Text(verbatim: error).font(Typography.meta).foregroundStyle(Palette.coralText)
+                    .accessibilityIdentifier("clientMessage.paused.error")
+            }
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("clientMessage.paused")
+    }
+
+    /// No link of the client's own can carry the form (D62-6): never her booking page instead. The next step is the
+    /// paper form at the visit, kept in Health and consents (D60).
+    private var noFormLink: some View {
+        InlineNotice(style: .info, title: "clientMessage.healthForm.noLink.title",
+                     message: "clientMessage.healthForm.noLink.message")
+            .accessibilityIdentifier("clientMessage.healthForm.noLink")
     }
 
     @ViewBuilder

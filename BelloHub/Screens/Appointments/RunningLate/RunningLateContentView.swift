@@ -9,16 +9,18 @@ import SwiftUI
 /// nothing is sent by the app: each button opens a chat with the message ready.
 struct RunningLateContentView: View {
     @State private var viewModel: RunningLateViewModel
+    /// Reschedule from a row, when the wait is long enough to offer it (WORK-24).
+    @State private var sheet: AgendaSheet?
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
 
     init(
         appointmentID: UUID, appointments: AppointmentService, vault: VaultService, profile: ProfileService,
-        setup: BookingSetupService, messages: MessageService
+        setup: BookingSetupService, messages: MessageService, toasts: ToastService
     ) {
         _viewModel = State(initialValue: RunningLateViewModel(
             appointmentID: appointmentID, appointments: appointments, vault: vault, profile: profile, setup: setup,
-            messages: messages
+            messages: messages, toasts: toasts
         ))
     }
 
@@ -32,10 +34,12 @@ struct RunningLateContentView: View {
                     ToolbarItem(placement: .cancellationAction) {
                         Button { dismiss() } label: { Text("common.close") }
                             .accessibilityIdentifier("runningLate.closeButton")
+                            .keyboardShortcut(.cancelAction)
                     }
                 }
         }
         .task { await viewModel.loadAsync() }
+        .agendaSheet(item: $sheet)
         .presentationDetents([.large])
         .presentationBackground(Palette.bg)
     }
@@ -111,28 +115,58 @@ struct RunningLateContentView: View {
             Avatar(name: recipient.client.name, id: recipient.client.id.uuidString, size: 44)
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text(verbatim: recipient.client.name).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                Text(verbatim: "\(formatters.time(recipient.appointment.startsAt)) · "
-                    + recipient.appointment.serviceName)
+                Text(
+                    spoken: "\(formatters.time(recipient.appointment.startsAt)) · " + recipient.appointment.serviceName,
+                    locale: locale
+                )
                     .font(Typography.meta).foregroundStyle(Palette.ink2)
             }
             Spacer(minLength: Spacing.sm)
-            Button { viewModel.tell(recipient) } label: {
+            VStack(alignment: .trailing, spacing: 0) {
+                tellButton(recipient, isOpened: isOpened)
+                if viewModel.showsLongWaitHint { rescheduleButton(recipient) }
+            }
+        }
+        .padding(.horizontal, Spacing.md)
+        .padding(.vertical, Spacing.sm)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("runningLate.row.\(recipient.id.uuidString)")
+    }
+
+    /// The 44 pt frame and its shape sit inside the label: on the button itself they only grew the layout, and the
+    /// link answered in its 19 pt line (F1-03).
+    private func tellButton(_ recipient: RunningLateViewModel.Recipient, isOpened: Bool) -> some View {
+        Button { viewModel.tell(recipient) } label: {
+            Group {
                 if isOpened {
                     Label { Text("runningLate.opened") } icon: { Image(icon: .check) }
                 } else {
                     Text("runningLate.tell")
                 }
             }
-            .font(Typography.metaStrong)
-            .foregroundStyle(isOpened ? Palette.sageText : Palette.roseText)
+            .padding(.horizontal, Spacing.sm)
             .frame(minWidth: Spacing.touchTarget, minHeight: Spacing.touchTarget)
-            .disabled(viewModel.isWorking)
-            .accessibilityIdentifier("runningLate.tell.\(recipient.id.uuidString)")
+            .contentShape(Rectangle())
         }
-        .padding(.horizontal, Spacing.md)
-        .padding(.vertical, Spacing.sm)
-        .accessibilityElement(children: .contain)
-        .accessibilityIdentifier("runningLate.row.\(recipient.id.uuidString)")
+        .font(Typography.metaStrong)
+        .foregroundStyle(isOpened ? Palette.sageText : Palette.roseText)
+        .disabled(viewModel.isWorking)
+        .accessibilityIdentifier("runningLate.tell.\(recipient.id.uuidString)")
+    }
+
+    /// The long-wait notice offers to reschedule anyone who cannot stay: the time is chosen in Reschedule, over this
+    /// sheet, and its own message toggle tells the client.
+    private func rescheduleButton(_ recipient: RunningLateViewModel.Recipient) -> some View {
+        Button { sheet = .reschedule(appointmentID: recipient.appointment.id) } label: {
+            Text("runningLate.reschedule")
+                .padding(.horizontal, Spacing.sm)
+                .frame(minWidth: Spacing.touchTarget, minHeight: Spacing.touchTarget)
+                .contentShape(Rectangle())
+        }
+        .font(Typography.metaStrong)
+        .foregroundStyle(Palette.ink2)
+        .disabled(viewModel.isWorking)
+        .accessibilityIdentifier("runningLate.reschedule.\(recipient.id.uuidString)")
     }
 
     private var doneButton: some View {

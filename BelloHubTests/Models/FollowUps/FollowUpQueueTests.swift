@@ -16,7 +16,7 @@ struct FollowUpQueueTests {
     private func queue(
         _ visits: [Appointment], clients: [Client], services: [Service] = [], logs: [MessageLog] = [],
         decisions: [String: FollowUpDecision] = [:], closings: [VisitClosing] = [], now: Date = TestClock.now,
-        prefs: NotificationPrefs = .standard
+        prefs: NotificationPrefs = .standard, notes: [IncidentFollowUpMark] = []
     ) -> FollowUpQueue {
         let digest = AgendaDigest.make(
             AgendaDigest.Input(
@@ -27,7 +27,7 @@ struct FollowUpQueueTests {
         )
         return FollowUpQueue.make(FollowUpQueue.Input(
             digest: digest, appointments: visits, clients: clients, messageLogs: logs, decisions: decisions,
-            closings: closings, now: now, calendar: days.calendar
+            closings: closings, now: now, calendar: days.calendar, followUpNotes: notes
         ))
     }
 
@@ -39,19 +39,18 @@ struct FollowUpQueueTests {
         makeAppointment(clientID: client.id, daysFromNow: -daysAgo, serviceID: service.id)
     }
 
-    @Test("A client due for a return and away for months is one row with both reasons, the return first")
+    @Test("A client due for a return and away for months is one Not back reason, never both (JOURNEY-09)")
     func grouping() {
         let glow = makeService(followUpWeeks: 6)
         let ana = reachable("Ana Costa")
         let result = queue([completed(ana, glow, daysAgo: 90)], clients: [ana], services: [glow])
 
         #expect(result.rows.count == 1)
-        #expect(result.rows[0].items.map(\.kind) == [.returnDue, .notBack])
-        #expect(result.count(.returns) == 1 && result.count(.notBack) == 1 && result.count(.all) == 1)
-        #expect(result.rows(.notBack).first?.items.map(\.kind) == [.notBack])
+        #expect(result.rows[0].items.map(\.kind) == [.notBack])
+        #expect(result.count(.returns) == 0 && result.count(.notBack) == 1 && result.count(.all) == 1)
     }
 
-    @Test("The return reason names the service and its usual interval, from her own data")
+    @Test("The return reason names the service and its follow-up interval, from her own data")
     func returnReason() throws {
         let glow = makeService(followUpWeeks: 6)
         let ana = reachable("Ana Costa")
@@ -64,6 +63,20 @@ struct FollowUpQueueTests {
         }
         #expect(service == "Glow Facial" && weeks == 6)
         #expect(item.delivery == .readyToSend)
+    }
+
+    @Test("A client not back carries the service of the last visit, so Book keeps it (WORK-16)")
+    func bookKeepsTheService() throws {
+        let glow = makeService(followUpWeeks: 6)
+        let ana = reachable("Ana Costa")
+        let row = try #require(queue([completed(ana, glow, daysAgo: 90)], clients: [ana], services: [glow]).rows.first)
+
+        #expect(row.items.map(\.serviceID) == [glow.id])
+        guard case let .newAppointment(clientID, startsAt, prefill) = FollowUpBooking.sheet(for: row.items[0]) else {
+            Issue.record("Book does not open New appointment")
+            return
+        }
+        #expect(clientID == ana.id && startsAt == nil && prefill.serviceID == glow.id)
     }
 
     @Test("Someone with a visit booked is not suggested a return")
@@ -176,5 +189,42 @@ struct FollowUpQueueTests {
         let ana = Client(name: "Ana Costa", phoneE164: "+5511955550001", remindersEnabled: false,
                          createdAt: TestClock.days(-300))
         #expect(queue([completed(ana, glow, daysAgo: 90)], clients: [ana], services: [glow]).isEmpty)
+    }
+
+    @Test("A reaction note with Follow up on is in To reach out and opens the note; off, it is gone (JOURNEY-14)")
+    func reactionFollowUp() throws {
+        let ana = reachable("Ana Costa")
+        var archived = reachable("Bia Lima")
+        archived.isArchived = true
+        let note = IncidentFollowUpMark(
+            id: UUID(), clientID: ana.id, occurredAt: TestClock.days(-3), needsFollowUp: true
+        )
+        let other = IncidentFollowUpMark(
+            id: UUID(), clientID: archived.id, occurredAt: TestClock.days(-1), needsFollowUp: true
+        )
+        let result = queue([], clients: [ana, archived], notes: [note, other])
+
+        let item = try #require(result.rows.first?.primary)
+        #expect(result.rows.count == 1, "an archived client's note is not listed")
+        #expect(item.kind == .reactionFollowUp && item.incidentID == note.id)
+        #expect(result.count(.visits) == 1)
+        #expect(FollowUpAction.primary(for: item) == .record(.incidentDetail(clientID: ana.id, incidentID: note.id)))
+        #expect(HomeReachOut.make(queue: result).count == 1)
+
+        let closed = IncidentFollowUpMark(
+            id: note.id, clientID: ana.id, occurredAt: note.occurredAt, needsFollowUp: false
+        )
+        #expect(queue([], clients: [ana], notes: [closed]).isEmpty)
+    }
+
+    @Test("Check in after a visit opens the message with the aftercare reply picked (FT-11)")
+    func checkInPicksAftercare() {
+        let visit = UUID()
+        var item = FollowUpItem(
+            kind: .postVisit, clientID: UUID(), occurrence: "postVisit:\(visit)", due: TestClock.now,
+            reason: .postVisit(visitStart: TestClock.now, serviceName: "Peeling")
+        )
+        item.appointmentID = visit
+        #expect(FollowUpAction.primary(for: item) == .sheet(.message(appointmentID: visit, suggested: .aftercare)))
     }
 }

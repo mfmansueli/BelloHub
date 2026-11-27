@@ -12,6 +12,7 @@ struct BeforeYouStartView: View {
     @Environment(AppointmentService.self) private var appointments
     @Environment(VaultService.self) private var vault
     @Environment(ProfileService.self) private var profile
+    @Environment(ToastService.self) private var toasts
 
     init(appointmentID: UUID) {
         self.appointmentID = appointmentID
@@ -19,7 +20,7 @@ struct BeforeYouStartView: View {
 
     var body: some View {
         BeforeYouStartContentView(
-            appointmentID: appointmentID, appointments: appointments, vault: vault, profile: profile
+            appointmentID: appointmentID, appointments: appointments, vault: vault, profile: profile, toasts: toasts
         )
     }
 }

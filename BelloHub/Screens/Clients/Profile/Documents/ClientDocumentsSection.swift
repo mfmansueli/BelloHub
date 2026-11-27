@@ -17,6 +17,8 @@ struct ClientDocumentsSection: View {
     let timeline: ClientTimeline
     let formatters: Formatters
     let onOpenHealth: () -> Void
+    /// A health form row: Health and consents on that form's answers (CLI-08).
+    var onOpenForm: (UUID) -> Void = { _ in }
     @Environment(\.locale) private var locale
 
     var body: some View {
@@ -117,11 +119,18 @@ struct ClientDocumentsSection: View {
     // MARK: - Pieces
 
     private func formRow(_ form: HealthForm) -> some View {
+        Button { onOpenForm(form.id) } label: { formRowLabel(form) }
+            .buttonStyle(.plain)
+            .accessibilityHint(Text("clientRecord.documents.healthForm.openHint"))
+            .accessibilityIdentifier("clientRecord.documents.form.\(form.id.uuidString)")
+    }
+
+    private func formRowLabel(_ form: HealthForm) -> some View {
         HStack(spacing: Spacing.row) {
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text("clientRecord.documents.healthForm")
                     .font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                Text(verbatim: formDetail(form))
+                Text(spoken: formDetail(form), locale: locale)
                     .font(Typography.meta).foregroundStyle(Palette.ink2)
             }
             Spacer(minLength: Spacing.sm)
@@ -130,11 +139,15 @@ struct ClientDocumentsSection: View {
             } else {
                 StatusChip(label: "health.consent.status.notSigned", style: StatusPalette.pending)
             }
+            Image(icon: .forward)
+                .iconFont(13, weight: .semibold)
+                .foregroundStyle(Palette.ink2)
+                .accessibilityHidden(true)
         }
         .padding(Spacing.md)
-        .frame(maxWidth: .infinity, alignment: .leading)
+        .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)
+        .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
-        .accessibilityIdentifier("clientRecord.documents.form.\(form.id.uuidString)")
     }
 
     private func formDetail(_ form: HealthForm) -> String {

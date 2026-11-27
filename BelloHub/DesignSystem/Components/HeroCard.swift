@@ -15,7 +15,10 @@ struct HeroCard<Content: View>: View {
         content
             .padding(Spacing.lg)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background { HeroSurface(isAnimated: isAnimated) }
+            // The glows are offset past the card's edges and clipping does not limit hit testing: without this the
+            // invisible part of the top glow took the taps of whatever sat just above the card (Home's "Register
+            // visit" did nothing). The surface is decoration; only the content takes touches.
+            .background { HeroSurface(isAnimated: isAnimated).allowsHitTesting(false) }
             .clipShape(RoundedRectangle(cornerRadius: Radius.hero, style: .continuous))
             .belloElevation(.e2, cornerRadius: Radius.hero)
     }

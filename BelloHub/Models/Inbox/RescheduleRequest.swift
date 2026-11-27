@@ -48,6 +48,13 @@ struct RescheduleRequest: Identifiable, Hashable, Codable, Sendable {
 
     var isPending: Bool { status == .pending }
 
+    /// JOURNEY-16: the visit it would move was canceled or moved after the client asked, so the request has nothing
+    /// left to answer (the server closes it too). An unknown booking (outside the synced window) changes nothing.
+    func isOutlived(by booking: IncomingBooking?) -> Bool {
+        guard let booking else { return false }
+        return booking.status != .confirmed || abs(booking.startsAt.timeIntervalSince(currentStart)) >= 1
+    }
+
     init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         id = try container.decode(String.self, forKey: .id)

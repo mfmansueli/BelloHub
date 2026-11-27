@@ -19,35 +19,57 @@ struct ClientsTabView: View {
     @Environment(VaultService.self) private var vault
     @Environment(ProfileService.self) private var profile
     @Environment(ClientRegistrationService.self) private var registration
+    @Environment(ToastService.self) private var toasts: ToastService?
+    @Environment(BookingSyncService.self) private var inbox: BookingSyncService?
     // A `NavigationPath`, not `[ClientsRoute]`: the stack also pushes `RecordRoute` (a visit's details) and
     // `AgendaRoute` (an appointment, a session plan), whose destinations come from `.recordDestinations()` and
     // `.agendaDestinations()`.
-    @State private var path = NavigationPath()
+    // Kept in `MainNavigation` (when there is one), so a tapped notification can open a client here (T1).
+    @Environment(MainNavigation.self) private var navigation: MainNavigation?
+    @State private var localPath = NavigationPath()
     @State private var recordSheet: RecordSheet?
     @State private var agendaSheet: AgendaSheet?
     @State private var visitFlow: TreatmentFlowRequest?
     @State private var sheet: Sheet?
+    /// "Save and book": New appointment opens for this client once the new-client sheet is gone (one sheet at a time).
+    @State private var booksNext: UUID?
     // Why here: the phone normalizer needs the region table, and this is the one place that reads it for the tab.
     @State private var regions = (try? RegionCatalog.loadBundled()) ?? RegionCatalog(presets: [])
 
     var body: some View {
-        NavigationStack(path: $path) {
+        NavigationStack(path: pathBinding) {
             ClientsView(
-                vault: vault, profile: profile, onAdd: { sheet = .newClient }, onImport: { sheet = .importClients }
+                vault: vault, profile: profile, onAdd: { sheet = .newClient }, onImport: { sheet = .importClients },
+                onOpenWinBack: { path.append(AgendaRoute.winBack) },
+                onMessage: { agendaSheet = .clientMessage(ClientMessageRequest(clientID: $0, kind: .general)) },
+                onBook: { agendaSheet = .newAppointment(clientID: $0, startsAt: nil) }
             )
             .navigationDestination(for: ClientsRoute.self) { destination($0) }
             .recordDestinations()
             .agendaDestinations()
         }
         .recordSheet(item: $recordSheet)
+        .onAppear(perform: showRequestedRecordSheet)
+        .onChange(of: navigation?.clientsRecordSheet) { showRequestedRecordSheet() }
         .agendaSheet(item: $agendaSheet)
         .treatmentFlow(item: $visitFlow)
-        .sheet(item: $sheet) { sheet in
+        .sheet(item: $sheet, onDismiss: openPendingBooking) { sheet in
             switch sheet {
             case .newClient: newClient
             case .importClients: ImportClientsView(onViewClients: { self.sheet = nil })
             }
         }
+    }
+
+    private var path: NavigationPath {
+        get { navigation?.clientsPath ?? localPath }
+        nonmutating set {
+            if let navigation { navigation.clientsPath = newValue } else { localPath = newValue }
+        }
+    }
+
+    private var pathBinding: Binding<NavigationPath> {
+        Binding(get: { path }, set: { path = $0 })
     }
 
     // MARK: - Destinations
@@ -64,28 +86,50 @@ struct ClientsTabView: View {
         case .edit(let clientID):
             ClientEditView(
                 clientID: clientID, vault: vault, profile: profile, registrar: registration, regions: regions,
-                onFinish: didFinishEditing, onOpenExisting: { path.append(ClientsRoute.profile(clientID: $0)) },
+                toasts: toasts, outbound: inbox?.queue, onFinish: didFinishEditing,
+                onOpenExisting: { path.append(ClientsRoute.profile(clientID: $0)) },
                 onMerged: { path.removeLast() }, onDeleted: { path = NavigationPath() }
             )
         case .knowledge(let clientID):
             ClientKnowledgeView(
-                clientID: clientID, vault: vault, registrar: registration, onFinish: { path.removeLast() }
+                clientID: clientID, vault: vault, registrar: registration, toasts: toasts,
+                onFinish: { path.removeLast() }
             )
-        case .health(let clientID):
-            ClientHealthView(clientID: clientID)
+        case .health(let clientID, let formID):
+            ClientHealthView(clientID: clientID, formID: formID)
+        case .sessionPlan(let clientID, let planID):
+            SessionPlanView(clientID: clientID, planID: planID)
         }
     }
 
     private var newClient: some View {
         NewClientView(
-            vault: vault, profile: profile, registrar: registration, regions: regions,
+            vault: vault, profile: profile, registrar: registration, regions: regions, toasts: toasts,
             onFinish: didFinishAdding,
             onOpenExisting: { existingID in
                 sheet = nil
                 path.append(ClientsRoute.profile(clientID: existingID))
             },
-            onViewClients: { sheet = nil }
+            onViewClients: { sheet = nil },
+            onSaveAndBook: { clientID in
+                booksNext = clientID
+                sheet = nil
+                path.append(ClientsRoute.profile(clientID: clientID))
+            }
         )
+    }
+
+    /// A tapped reminder asked for a note over the client it pushed (JOURNEY-14): shown here, then cleared.
+    private func showRequestedRecordSheet() {
+        guard let requested = navigation?.clientsRecordSheet else { return }
+        navigation?.clientsRecordSheet = nil
+        recordSheet = requested
+    }
+
+    private func openPendingBooking() {
+        guard let clientID = booksNext else { return }
+        booksNext = nil
+        agendaSheet = .newAppointment(clientID: clientID, startsAt: nil)
     }
 
     // MARK: - Where each ending goes

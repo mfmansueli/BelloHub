@@ -16,9 +16,11 @@ struct CredentialsContentView: View {
     @FocusState private var isRegistrationFocused: Bool
     @Environment(\.locale) private var locale
 
-    init(repository: (any CatalogRepository)?, profile: ProfileService, locale: Locale) {
+    init(repository: (any CatalogRepository)?, profile: ProfileService, locale: Locale, toasts: ToastService? = nil) {
         let zone = profile.profile.flatMap { TimeZone(identifier: $0.timeZoneID) } ?? .current
-        _viewModel = State(initialValue: CredentialsViewModel(repository: repository, locale: locale, timeZone: zone))
+        _viewModel = State(initialValue: CredentialsViewModel(
+            repository: repository, locale: locale, timeZone: zone, toasts: toasts
+        ))
     }
 
     var body: some View {
@@ -59,9 +61,9 @@ struct CredentialsContentView: View {
         .deletionDialog(
             $pendingDeletion,
             title: { credential in
-                Text(LocalizedStringResource(
+                Text(spoken: LocalizedStringResource(
                     "credentials.delete.title", defaultValue: "Delete “\(credential.title)”?"
-                ).localized(in: locale))
+                ), locale: locale)
             },
             message: { _ in Text("credentials.delete.message") },
             confirm: DeletionConfirm(
@@ -89,6 +91,23 @@ struct CredentialsContentView: View {
                     .accessibilityIdentifier("credentials.saveError")
                     .listRowBackground(Color.clear)
                     .listRowInsets(EdgeInsets())
+            }
+        }
+        if viewModel.leavesCredentialsOut {
+            Section {
+                InlineNotice(
+                    style: .info,
+                    title: Text(spoken: LocalizedStringResource(
+                        "credentials.limitNotice",
+                        defaultValue: """
+                        Your booking page shows only the first \(PublishPayloads.credentialsLimit) \
+                        credentials in this list.
+                        """
+                    ), locale: locale)
+                )
+                .accessibilityIdentifier("credentials.limitNotice")
+                .listRowBackground(Color.clear)
+                .listRowInsets(EdgeInsets())
             }
         }
     }
@@ -139,12 +158,9 @@ struct CredentialsContentView: View {
                 .buttonStyle(.plain)
                 .listRowBackground(Palette.surface)
                 .listRowInsets(EdgeInsets(top: 0, leading: Spacing.md, bottom: 0, trailing: Spacing.md))
-                .swipeActions(edge: .trailing, allowsFullSwipe: false) {
-                    Button(role: .destructive) { pendingDeletion = credential } label: {
-                        Text("credentials.delete.action")
-                    }
-                    .accessibilityIdentifier("credentials.deleteAction.\(credential.id.uuidString)")
-                }
+                .swipeActions(edge: .trailing, allowsFullSwipe: false) { deleteAction(credential) }
+                // The swipe's twin in the long-press menu: no swipe needed (AX-M).
+                .contextMenu { deleteAction(credential) }
                 .accessibilityIdentifier("credentials.row.\(credential.id.uuidString)")
                 .accessibilityHint(Text("credentials.row.hint"))
             }
@@ -157,19 +173,14 @@ struct CredentialsContentView: View {
         }
     }
 
+    private func deleteAction(_ credential: Credential) -> some View {
+        Button(role: .destructive) { pendingDeletion = credential } label: { Text("credentials.delete.action") }
+            .accessibilityIdentifier("credentials.deleteAction.\(credential.id.uuidString)")
+    }
+
     private var addRow: some View {
         Button { editor = .add } label: {
-            HStack(spacing: Spacing.row) {
-                Image(icon: .plus)
-                    .font(.system(size: 17, weight: .semibold))
-                    .frame(width: 20, height: 20)
-                    .accessibilityHidden(true)
-                Text("credentials.add").font(Typography.bodyStrong)
-                Spacer(minLength: 0)
-            }
-            .foregroundStyle(Palette.roseText)
-            .frame(minHeight: 56)
-            .contentShape(Rectangle())
+            AddRowLabel(title: "credentials.add")
         }
         .buttonStyle(.plain)
         .listRowBackground(Palette.surface)

@@ -5,9 +5,10 @@
 
 import SwiftUI
 
-/// The body of the Reschedule sheet: the visit, the day and time to move it to, a switch to message the client
-/// afterwards and the confirmation. Moving the visit keeps its length; the client's message is the Messages slice's
-/// sheet (`AgendaSheet.message`), offered once the move is stored.
+/// The body of the Reschedule sheet: the visit, the day and time to move it to and the confirmation. Moving the visit
+/// keeps its length; once the move is stored the done screen offers the client's message (`AgendaSheet.message`)
+/// first, then Done (WORK-22: no switch that only revealed a later button, and no "WhatsApp" promise without a number).
+/// A time that is taken scrolls her back to the times instead of a dead button.
 struct RescheduleContent: View {
     @State private var viewModel: RescheduleViewModel
     private let settings: CalendarSettings
@@ -29,6 +30,7 @@ struct RescheduleContent: View {
                 switch viewModel.phase {
                 case .loading: loading
                 case .notFound: notFound
+                case .closed: closed
                 case .choosing: choosing
                 case .moved(let moved): movedView(moved)
                 }
@@ -40,6 +42,7 @@ struct RescheduleContent: View {
                 ToolbarItem(placement: .cancellationAction) {
                     Button { dismiss() } label: { Text("common.close") }
                         .accessibilityIdentifier("reschedule.closeButton")
+                        .keyboardShortcut(.cancelAction)
                 }
             }
             .task { await viewModel.loadAsync() }
@@ -64,6 +67,13 @@ struct RescheduleContent: View {
         .accessibilityIdentifier("reschedule.loading")
     }
 
+    private var closed: some View {
+        InlineNotice(style: .info, title: "reschedule.closed")
+            .accessibilityIdentifier("reschedule.closed")
+            .padding(Spacing.gutter)
+            .frame(maxHeight: .infinity, alignment: .top)
+    }
+
     private var notFound: some View {
         VStack(spacing: Spacing.md) {
             if let message = viewModel.errorMessage {
@@ -78,30 +88,37 @@ struct RescheduleContent: View {
         .frame(maxHeight: .infinity, alignment: .top)
     }
 
+    private static let timeAnchor = "reschedule.timeSection"
+
     private var choosing: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 0) {
-                if let appointment = viewModel.appointment { visitCard(appointment) }
-                SectionHeader(title: "reschedule.section.day")
-                SchedulingTimeSection(
-                    idPrefix: "reschedule", formatters: formatters, day: viewModel.day, start: viewModel.start,
-                    slots: viewModel.slots, moreSlots: viewModel.moreSlots,
-                    offeredDays: viewModel.offeredDays.map(\.day), onSelectDay: viewModel.selectDay,
-                    onSelectStart: viewModel.selectStart, onSelectMinutes: viewModel.selectTime
-                )
-                warningsSection
-                messageToggle.padding(.top, Spacing.lg)
+        ScrollViewReader { proxy in
+            ScrollView {
+                choosingContent
             }
-            .padding(.horizontal, Spacing.gutter)
-            .padding(.bottom, Spacing.lg)
+            .safeAreaInset(edge: .bottom) { confirmBar(proxy) }
         }
-        .safeAreaInset(edge: .bottom) { confirmBar }
+    }
+
+    private var choosingContent: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            if let appointment = viewModel.appointment { visitCard(appointment) }
+            SectionHeader(title: "reschedule.section.day").id(Self.timeAnchor)
+            SchedulingTimeSection(
+                idPrefix: "reschedule", formatters: formatters, day: viewModel.day, start: viewModel.start,
+                slots: viewModel.slots, moreSlots: viewModel.moreSlots,
+                offeredDays: viewModel.offeredDays.map(\.day), onSelectDay: viewModel.selectDay,
+                onSelectStart: viewModel.selectStart, onSelectMinutes: viewModel.selectTime
+            )
+            warningsSection
+        }
+        .padding(.horizontal, Spacing.gutter)
+        .padding(.bottom, Spacing.lg)
     }
 
     private func movedView(_ moved: Appointment) -> some View {
         VStack(spacing: Spacing.md) {
             Spacer(minLength: Spacing.lg)
-            SuccessSeal(size: 72)
+            SuccessSeal(size: 72).announcesScreen("reschedule.done.title")
             Text("reschedule.done.title")
                 .font(Typography.title).foregroundStyle(Palette.ink)
                 .accessibilityAddTraits(.isHeader)
@@ -109,15 +126,15 @@ struct RescheduleContent: View {
             Text(verbatim: formatters.dateTime(moved.startsAt))
                 .font(Typography.body).foregroundStyle(Palette.ink2)
                 .accessibilityIdentifier("reschedule.done.time")
-            if viewModel.messagesClient {
-                Button { agendaSheet = .message(appointmentID: moved.id) } label: {
-                    Text("reschedule.done.message")
-                }
-                .buttonStyle(.belloSecondary)
-                .accessibilityIdentifier("reschedule.done.messageButton")
+            Button { agendaSheet = .message(appointmentID: moved.id) } label: {
+                Text(spoken: LocalizedStringResource(
+                    "messageClient.title", defaultValue: "Message \(firstName)"
+                ), locale: locale)
             }
-            Button { dismiss() } label: { Text("reschedule.done.back") }
-                .buttonStyle(.belloPrimary)
+            .buttonStyle(.belloPrimary)
+            .accessibilityIdentifier("reschedule.done.messageButton")
+            Button { dismiss() } label: { Text("appointment.done") }
+                .buttonStyle(.belloSecondary)
                 .accessibilityIdentifier("reschedule.done.backButton")
             Spacer(minLength: 0)
         }
@@ -133,13 +150,16 @@ struct RescheduleContent: View {
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text(verbatim: viewModel.client?.name ?? "")
                     .font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                Text(verbatim: "\(appointment.serviceName) · "
-                    + formatters.duration(minutes: appointment.totalMinutes))
+                Text(
+                    verbatim: "\(appointment.serviceName) · " + formatters.duration(minutes: appointment.totalMinutes),
+                    spokenAs: [appointment.serviceName, formatters.spokenDuration(minutes: appointment.totalMinutes)],
+                    locale: locale
+                )
                     .font(Typography.meta).foregroundStyle(Palette.ink2)
                 Text(
-                    LocalizedStringResource(
+                    spoken: LocalizedStringResource(
                         "reschedule.now", defaultValue: "Now: \(formatters.dateTime(appointment.startsAt))"
-                    ).localized(in: locale)
+                    ), locale: locale
                 )
                 .font(Typography.footnoteStrong).foregroundStyle(Palette.neutralText)
                 .padding(.horizontal, Spacing.row).padding(.vertical, Spacing.xs)
@@ -166,25 +186,24 @@ struct RescheduleContent: View {
         }
     }
 
-    private var messageToggle: some View {
-        ToggleRow(
-            title: LocalizedStringResource(
-                "reschedule.message.title", defaultValue: "Message \(viewModel.client?.name ?? "") on WhatsApp"
-            ).resolved(in: locale),
-            subtitle: String(localized: LocalizedStringResource(
-                "reschedule.message.subtitle", defaultValue: "Tell them about the new time", locale: locale
-            )),
-            isOn: $viewModel.messagesClient, identifier: "reschedule.messageToggle"
-        )
-        .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
+    private var firstName: String {
+        let name = viewModel.client?.name ?? ""
+        return name.split(separator: " ").first.map(String.init) ?? name
     }
 
-    private var confirmBar: some View {
+    private func confirmBar(_ proxy: ScrollViewProxy) -> some View {
         VStack(spacing: Spacing.sm) {
             if let message = viewModel.saveErrorMessage {
                 ErrorNotice(message: message).accessibilityIdentifier("reschedule.saveError")
             }
-            Button { Task { await viewModel.confirmAsync() } } label: {
+            Button {
+                if viewModel.hasOccupiedTime {
+                    // Taken: back to the times, as New appointment does, instead of a button that does nothing.
+                    withAnimation { proxy.scrollTo(Self.timeAnchor, anchor: .top) }
+                } else {
+                    Task { await viewModel.confirmAsync() }
+                }
+            } label: {
                 if viewModel.isSaving {
                     ProgressView()
                 } else if viewModel.hasOccupiedTime {
@@ -194,7 +213,7 @@ struct RescheduleContent: View {
                 }
             }
             .buttonStyle(.belloPrimary)
-            .disabled(!viewModel.canConfirm || !viewModel.changesTime)
+            .disabled(!viewModel.hasOccupiedTime && (!viewModel.canConfirm || !viewModel.changesTime))
             .accessibilityIdentifier("reschedule.confirmButton")
         }
         .padding(.horizontal, Spacing.gutter)

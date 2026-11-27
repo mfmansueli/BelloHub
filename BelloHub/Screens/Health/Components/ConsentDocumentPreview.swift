@@ -37,7 +37,7 @@ struct ConsentDocumentPreview: View {
         } else {
             ZStack {
                 Palette.sunken
-                Image(icon: .document).font(.system(size: 34)).foregroundStyle(Palette.ink2)
+                Image(icon: .document).iconFont(34).foregroundStyle(Palette.ink2)
             }
         }
     }

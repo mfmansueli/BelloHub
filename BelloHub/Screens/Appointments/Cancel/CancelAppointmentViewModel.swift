@@ -8,7 +8,8 @@ import Observation
 
 /// State and actions of the cancel sheet (3.5): who cancels, what that means for the client, and the message to her.
 /// The cancellation goes through `AppointmentService` with the policy this visit was made under (D47: for a visit made
-/// by hand, today's policy); a message is opened only after the cancellation was saved.
+/// by hand, today's policy); a message is opened only after the cancellation was saved. She may write a private reason,
+/// and once the time is free the done screen offers it to the people on her waitlist for that day (WORK-09).
 @MainActor
 @Observable
 final class CancelAppointmentViewModel {
@@ -16,6 +17,10 @@ final class CancelAppointmentViewModel {
     struct Done: Equatable {
         /// Nil when she chose not to send a message.
         let message: MessageService.Outcome?
+        /// The time this cancellation freed, for the waitlist; nil when the waitlist cannot take it.
+        var freed: WaitlistBoard.OpenTime?
+        /// The people waiting for that day when it was freed.
+        var waiting = 0
     }
 
     let appointmentID: UUID
@@ -30,18 +35,23 @@ final class CancelAppointmentViewModel {
     var cancelledBy = CancelledBy.professional
     /// Only a cancellation by her has a message: when the client cancelled, there is nothing to apologise for.
     var sendsMessage = true
+    /// Her private reason, kept on the visit; never sent.
+    var reason = ""
 
     private let appointments: AppointmentService
     private let vault: VaultService
     private let profile: ProfileService
     private let setup: BookingSetupService
     private let messages: MessageService
+    private let sync: BookingSyncService?
     private let now: @Sendable () -> Date
 
     init(
         appointmentID: UUID, appointments: AppointmentService, vault: VaultService, profile: ProfileService,
-        setup: BookingSetupService, messages: MessageService, now: @escaping @Sendable () -> Date = { Date() }
+        setup: BookingSetupService, messages: MessageService, sync: BookingSyncService? = nil,
+        now: @escaping @Sendable () -> Date = { Date() }
     ) {
+        self.sync = sync
         self.appointmentID = appointmentID
         self.appointments = appointments
         self.vault = vault
@@ -54,9 +64,9 @@ final class CancelAppointmentViewModel {
 
     // MARK: - Derived
 
-    /// Only a visit that still holds its time can be cancelled.
+    /// Only a visit that still holds its time can be cancelled (`AppointmentTransitions.canMoveOrCancel`).
     var canCancel: Bool {
-        visit?.appointment.status.holdsTime ?? false
+        visit.map { AppointmentTransitions.canMoveOrCancel($0.appointment) } ?? false
     }
 
     var offersMessage: Bool {
@@ -109,7 +119,7 @@ final class CancelAppointmentViewModel {
         let moment = now()
         do {
             let changed = try await appointments.cancel(
-                id: appointmentID, by: cancelledBy, policy: setup.setup.cancellation, now: moment
+                id: appointmentID, by: cancelledBy, policy: setup.setup.cancellation, reason: reason, now: moment
             )
             self.visit = VisitContext(appointment: changed, client: visit.client)
         } catch {
@@ -125,7 +135,20 @@ final class CancelAppointmentViewModel {
                 now: moment
             )
         }
-        done = Done(message: outcome)
+        done = waitlistOffer(for: Done(message: outcome), visit: visit, now: moment)
+    }
+
+    /// The freed time and who waits for it: only with her booking page (an offer is a link to it) and a service the
+    /// server knows; the waitlist screen then holds the time for whoever she picks.
+    private func waitlistOffer(for done: Done, visit: VisitContext, now: Date) -> Done {
+        guard let sync, setup.setup.slug != nil,
+              let freed = WaitlistBoard.freedTime(by: visit.appointment, clientName: visit.client.name)
+        else { return done }
+        let board = WaitlistBoard.make(snapshot: sync.snapshot, timeZone: business.timeZone, now: now, freed: freed)
+        var offered = done
+        offered.waiting = board.offerable.count
+        offered.freed = offered.waiting > 0 ? board.openTime : nil
+        return offered
     }
 
     func dismissActionError() {
@@ -140,7 +163,7 @@ final class CancelAppointmentViewModel {
     }
 
     private func messageText(for visit: VisitContext) -> String {
-        let link = setup.setup.slug.map { BookingLink(slug: $0).messageText }
+        let link = setup.messageLink?.messageText
         return AppointmentMessageComposer.text(
             for: .cancelled,
             values: AppointmentMessageComposer.values(client: visit.client, appointment: visit.appointment, link: link),

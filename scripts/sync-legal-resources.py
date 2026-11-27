@@ -2,7 +2,7 @@
 """Usage: scripts/sync-legal-resources.py [--check]
 
 The legal notices the app shows the professional in Privacy and security (the terms with the data processing
-agreement, and the privacy policy) are drafts under legal/<document>/<localization>/<version>.md. The app bundle has
+agreement, the privacy policy and, in German, the Impressum) are drafts under legal/<document>/<localization>/<version>.md. The app bundle has
 no folders, so each file is bundled flat as BelloHub/Resources/Legal/<document>-<localization>-<version>.md (for
 example privacy-policy-pt-BR-2026-10.md), byte for byte. The consent texts are not bundled any more (D55: the app
 keeps only the status of a consent the professional collects herself).
@@ -17,7 +17,7 @@ import sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 LEGAL = os.path.join(ROOT, "legal")
 BUNDLED = os.path.join(ROOT, "BelloHub", "Resources", "Legal")
-DOCUMENTS = ["terms-dpa", "privacy-policy"]
+DOCUMENTS = ["terms-dpa", "privacy-policy", "impressum"]
 
 
 def sources():

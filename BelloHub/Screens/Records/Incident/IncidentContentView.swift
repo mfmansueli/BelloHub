@@ -14,9 +14,13 @@ struct IncidentContentView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
 
-    init(clientID: UUID, appointmentID: UUID?, recordID: UUID? = nil, vault: VaultService, locale: Locale) {
+    init(
+        clientID: UUID, appointmentID: UUID?, recordID: UUID? = nil, prefill: IncidentPrefill? = nil,
+        vault: VaultService, locale: Locale, remind: (@MainActor (UUID, UUID) async -> Void)? = nil
+    ) {
         _viewModel = State(initialValue: IncidentViewModel(
-            clientID: clientID, appointmentID: appointmentID, recordID: recordID, vault: vault,
+            clientID: clientID, appointmentID: appointmentID, recordID: recordID, prefill: prefill, vault: vault,
+            remind: remind,
             resolve: { $0.resolved(in: locale) }
         ))
     }
@@ -31,6 +35,7 @@ struct IncidentContentView: View {
                     ToolbarItem(placement: .cancellationAction) {
                         Button { dismiss() } label: { Text("common.close") }
                             .accessibilityIdentifier("incident.closeButton")
+                            .keyboardShortcut(.cancelAction)
                     }
                 }
         }
@@ -133,18 +138,24 @@ struct IncidentContentView: View {
 
     /// The visit the note belongs to. "No visit" is a real choice: a reaction can be reported by phone days later.
     private var visit: some View {
-        Picker(selection: $viewModel.draft.recordID) {
+        MenuRow(
+            title: "incident.visit", selection: $viewModel.draft.recordID, value: chosenVisit,
+            titleFont: Typography.body
+        ) {
             Text("incident.visit.none").tag(UUID?.none)
             ForEach(viewModel.visits) { record in
                 Text(verbatim: visitTitle(record)).tag(UUID?.some(record.id))
             }
-        } label: {
-            Text("incident.visit")
         }
-        .pickerStyle(.menu)
-        .tint(Palette.roseText)
-        .frame(minHeight: Spacing.touchTarget)
         .accessibilityIdentifier("incident.visitPicker")
+    }
+
+    /// The chosen visit as the menu lists it, or "No visit".
+    private var chosenVisit: String {
+        guard let record = viewModel.visits.first(where: { $0.id == viewModel.draft.recordID }) else {
+            return LocalizedStringResource("incident.visit.none").resolved(in: locale)
+        }
+        return visitTitle(record)
     }
 
     private func visitTitle(_ record: TreatmentRecord) -> String {
@@ -157,7 +168,9 @@ struct IncidentContentView: View {
     private var followUp: some View {
         ToggleRow(
             title: LocalizedStringResource("incident.followUp").resolved(in: locale),
-            subtitle: LocalizedStringResource("incident.followUp.detail").resolved(in: locale),
+            subtitle: (viewModel.remindsTomorrow
+                ? LocalizedStringResource("incident.followUp.detail")
+                : LocalizedStringResource("incident.followUp.detailNoAlerts")).resolved(in: locale),
             isOn: $viewModel.draft.followUp, identifier: "incident.followUpToggle"
         )
         .belloCard(cornerRadius: Radius.tile)
@@ -172,7 +185,7 @@ struct IncidentContentView: View {
             .disabled(!viewModel.canSave)
             .accessibilityIdentifier("incident.saveButton")
             if !IncidentRules.canSave(viewModel.draft) {
-                Text("incident.needsSymptom").font(Typography.footnote).foregroundStyle(Palette.ink2)
+                Text("incident.needsChoices").font(Typography.footnote).foregroundStyle(Palette.ink2)
             }
         }
     }
@@ -183,16 +196,20 @@ struct IncidentContentView: View {
         let name = viewModel.client?.name.split(separator: " ").first.map(String.init) ?? ""
         return ScrollView {
             VStack(alignment: .leading, spacing: Spacing.lg) {
-                SuccessSeal().padding(.top, Spacing.xl)
+                SuccessSeal().padding(.top, Spacing.xl).announcesScreen("incident.saved.title")
                 Text("incident.saved.title").font(Typography.title).foregroundStyle(Palette.ink)
                     .accessibilityAddTraits(.isHeader)
                     .accessibilityIdentifier("incident.saved.title")
-                Text(LocalizedStringResource(
+                Text(spoken: LocalizedStringResource(
                     "incident.saved.message",
-                    defaultValue: "\(name)'s record now has this entry with today's date and time. It cannot be edited."
-                ).localized(in: locale))
+                    defaultValue: "\(name)'s record now has this note, with today's date and time."
+                ), locale: locale)
                     .font(Typography.meta).foregroundStyle(Palette.ink2)
-                Button { agendaSheet = .newAppointment(clientID: viewModel.clientID, startsAt: nil) } label: {
+                Button {
+                    agendaSheet = .newAppointment(
+                        clientID: viewModel.clientID, startsAt: nil, prefill: viewModel.checkVisitPrefill
+                    )
+                } label: {
                     Text("incident.saved.bookCheck")
                 }
                 .buttonStyle(.belloPrimary)

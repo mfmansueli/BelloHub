@@ -12,8 +12,9 @@ struct FooterNote: View {
 
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: Spacing.sm) {
+            // The icon takes the note's font, so it grows with the words of the one element it is part of.
             Image(icon: icon)
-                .font(.system(size: 13, weight: .medium))
+                .font(Typography.footnote)
                 .foregroundStyle(Palette.ink3)
                 .accessibilityHidden(true)
             Text(text)

@@ -19,6 +19,10 @@ final class OutboundQueue {
     private(set) var isFlushing = false
     /// The last transient failure, while actions wait for the retry.
     private(set) var waitingOn: BookingRepositoryError?
+    /// D74: actions the server refused for good that an observer chose to keep (`keepRefused`), so she can send them
+    /// again: a client-data deletion of a data request, which must not end silently while the server keeps her data.
+    /// Kept per user next to the pending ones, cleared at sign-out.
+    private(set) var refused: [OutboundAction] = []
 
     @ObservationIgnored private var observers: [UUID: @MainActor (OutboundAction, OutboundOutcome) -> Void] = [:]
 
@@ -57,6 +61,7 @@ final class OutboundQueue {
         stop()
         self.userID = userID
         pending = Self.load(defaults, key: Self.key(userID))
+        refused = Self.load(defaults, key: Self.refusedKey(userID))
         flush()
     }
 
@@ -68,14 +73,24 @@ final class OutboundQueue {
         retryTask = nil
         userID = nil
         pending = []
+        refused = []
         isFlushing = false
         waitingOn = nil
         attempt = 0
     }
 
+    /// How many of her own changes for `userID` have not reached the server yet: the live queue while it runs, what is
+    /// saved for her while the app is locked (the queue stops then). The sign-out dialog says it, because sign-out
+    /// deletes them (toasts.md E16). The device's own bookkeeping (`OutboundAction.Kind.isHerChange`) is not counted.
+    func unsentChangeCount(userID: String) -> Int {
+        let actions = userID == self.userID ? pending : Self.load(defaults, key: Self.key(userID))
+        return actions.filter(\.kind.isHerChange).count
+    }
+
     /// Sign-out: nothing of hers stays queued for the next person on this phone.
     func clearForSignOut(userID: String) {
         defaults.removeObject(forKey: Self.key(userID))
+        defaults.removeObject(forKey: Self.refusedKey(userID))
         stop()
     }
 
@@ -170,7 +185,11 @@ final class OutboundQueue {
         case .registerManualBooking(let id, let timeZoneID, let locale):
             guard let registerManualBooking else { throw BookingRepositoryError.notPublishedYet }
             try await registerManualBooking(id, timeZoneID, locale)
-        case .cancelBookingByOwner, .moveBookingByOwner, .markNoShow, .forgiveNoShow:
+        case .closeBookingByOwner(let close):
+            // JOURNEY-04. Until SV-01 is deployed the server's stub answers TRY_AGAIN: the close waits here.
+            try await repository.closeBookingByOwner(close)
+        case .cancelBookingByOwner, .cancelBookingForClient, .moveBookingByOwner, .markNoShow, .forgiveNoShow,
+             .markClientConfirmed, .unmarkNoShow, .restoreBookingByOwner, .updateBookingByOwner:
             try await performLinkChange(action.kind)
         default:
             try await performWrite(action.kind)
@@ -182,16 +201,47 @@ final class OutboundQueue {
     private func performLinkChange(_ kind: OutboundAction.Kind) async throws {
         switch kind {
         case .cancelBookingByOwner(let bookingId):
-            try await repository.cancelBookingByOwner(id: bookingId)
+            try await repository.cancelBookingByOwner(id: bookingId, byClient: false)
+        case .cancelBookingForClient(let bookingId):
+            try await repository.cancelBookingByOwner(id: bookingId, byClient: true)
         case .moveBookingByOwner(let bookingId, let startsAt):
             try await repository.moveBookingByOwner(id: bookingId, startsAt: startsAt)
         case .markNoShow(let bookingId, let phone, let markId, let markedAt):
             try await repository.markNoShow(phone: phone, markId: markId, markedAt: markedAt, bookingId: bookingId)
         case .forgiveNoShow(_, let phone, let markId):
             try await repository.forgiveNoShow(phone: phone, markId: markId)
+        case .markClientConfirmed(let bookingId):
+            try await repository.markClientConfirmed(bookingId: bookingId)
+        case .unmarkNoShow(let bookingId, let phone, let markId):
+            try await repository.unmarkNoShow(phone: phone, markId: markId, bookingId: bookingId)
+        case .restoreBookingByOwner(let bookingId):
+            try await repository.restoreBookingByOwner(id: bookingId)
+        case .updateBookingByOwner(let change):
+            try await repository.updateBookingByOwner(change)
         default:
             break
         }
+    }
+
+    /// Sends one write now, outside the queue, and gives up after `timeout`. For the last call of a session: at
+    /// sign-out the queue is cleared right after and no ID token exists any more, so a queued write would never leave.
+    /// True when the server confirmed it.
+    func performNow(_ kind: OutboundAction.Kind, timeout: Duration) async -> Bool {
+        let write = Task { @MainActor in
+            do {
+                try await performWrite(kind)
+                return true
+            } catch {
+                return false
+            }
+        }
+        // Cancelling the write cancels its URL request, so an offline iPhone does not hold the sign-out.
+        let timer = Task {
+            try? await Task.sleep(for: timeout)
+            write.cancel()
+        }
+        defer { timer.cancel() }
+        return await write.value
     }
 
     /// The writes whose answer is only "done".
@@ -203,6 +253,12 @@ final class OutboundQueue {
             try await repository.removeWaitlistEntry(id: waitlistId)
         case .resetNoShowCount(let phone):
             try await repository.resetNoShowCount(phone: phone)
+        case .setOnlineBookingStopped(let phone, let stopped):
+            try await repository.setOnlineBookingStopped(phone: phone, stopped: stopped)
+        case .setHoldNewClients(let hold):
+            try await repository.setHoldNewClients(hold)
+        case .setNotificationPrefs(let prefs):
+            try await repository.setNotificationPrefs(prefs)
         case .registerDevice(let fcmToken, let locale):
             try await repository.registerDevice(fcmToken: fcmToken, locale: locale)
         case .unregisterDevice(let fcmToken):
@@ -248,4 +304,48 @@ final class OutboundQueue {
     }
 
     private static func key(_ userID: String) -> String { DefaultsKey.outboundQueue + "." + userID }
+}
+
+// MARK: - Refused, kept for a retry (D74)
+
+extension OutboundQueue {
+    /// Keeps an action the server refused for good (from an observer, on `.failed`), so `retryRefused` can send it
+    /// again with the same id.
+    func keepRefused(_ action: OutboundAction) {
+        guard userID != nil, !refused.contains(where: { $0.id == action.id }) else { return }
+        refused.append(action)
+        persistRefused()
+    }
+
+    /// Puts the kept actions among `ids` back in the queue, with the same ids, and sends them. Returns the ids put
+    /// back: one that was never kept (or was let go) is not.
+    @discardableResult
+    func retryRefused(ids: Set<UUID>) -> [UUID] {
+        let again = refused.filter { ids.contains($0.id) }
+        guard !again.isEmpty else { return [] }
+        refused.removeAll { ids.contains($0.id) }
+        persistRefused()
+        pending.append(contentsOf: again.map { action in
+            var fresh = action
+            fresh.attempts = 0
+            return fresh
+        })
+        persist()
+        flush()
+        return again.map(\.id)
+    }
+
+    /// Lets the kept actions among `ids` go (the request they belonged to was handled).
+    func discardRefused(ids: Set<UUID>) {
+        guard refused.contains(where: { ids.contains($0.id) }) else { return }
+        refused.removeAll { ids.contains($0.id) }
+        persistRefused()
+    }
+
+    private func persistRefused() {
+        guard let userID else { return }
+        defaults.set(try? JSONEncoder().encode(refused), forKey: Self.refusedKey(userID))
+    }
+
+    private static func refusedKey(_ userID: String) -> String { DefaultsKey.outboundQueue + ".refused." + userID }
 }

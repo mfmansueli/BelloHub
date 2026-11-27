@@ -16,12 +16,16 @@ struct HomeContentView: View {
 
     @State private var agendaSheet: AgendaSheet?
     @State private var visitFlow: TreatmentFlowRequest?
+    @State private var recordSheet: RecordSheet?
     @State private var picksClient = false
     @State private var showsQuickAccess = false
+    /// "See plans" on the free-registration card (FT-12).
+    @State private var showsPlan = false
     @Environment(ProfileService.self) private var profile
     @Environment(MainNavigation.self) private var navigation: MainNavigation?
     @Environment(\.locale) private var locale
     @Environment(\.dynamicTypeSize) private var typeSize
+    @Namespace private var rotorSpace
 
     init(viewModel: HomeViewModel, settings: CalendarSettings) {
         _viewModel = State(initialValue: viewModel)
@@ -36,12 +40,24 @@ struct HomeContentView: View {
                 VStack(alignment: .leading, spacing: Spacing.lg) {
                     header(now: context.date)
                     shortcuts
+                    SyncNoticeBanner(showsICloud: true)
+                    if viewModel.hoursFailed {
+                        ErrorNotice(
+                            message: String(interface: LocalizedStringResource(
+                                "home.hoursError", defaultValue: "Your working hours could not be read."
+                            )),
+                            actionTitle: "scheduling.tryAgain", action: viewModel.retry
+                        )
+                        .accessibilityIdentifier("home.hoursError")
+                    }
                     // The iPhone's zone differs from the business zone: say so before the day (tz-mismatch-notice).
                     TimeZoneNoticeView(placement: .card, formatters: formatters, now: context.date)
                     ScreenStateView(phase: viewModel.phase, prefix: "home", rows: 3, retry: viewModel.retry) {
                         EmptyView()
                     } content: {
-                        sections(viewModel.digest(now: context.date), now: context.date)
+                        let digest = viewModel.digest(now: context.date)
+                        sections(digest, now: context.date)
+                            .rotors([visitsRotor(digest)], in: rotorSpace, locale: locale)
                     }
                 }
             }
@@ -56,7 +72,11 @@ struct HomeContentView: View {
         .task { viewModel.start() }
         .agendaSheet(item: $agendaSheet)
         .treatmentFlow(item: $visitFlow)
+        .recordSheet(item: $recordSheet)
+        // The note may have turned its follow-up off (JOURNEY-14): read the queue again.
+        .onChange(of: recordSheet) { _, sheet in if sheet == nil { viewModel.retry() } }
         .sheet(isPresented: $showsQuickAccess) { QuickAccessSheet() }
+        .sheet(isPresented: $showsPlan) { PaywallSheet(mode: .plan) }
         .sheet(isPresented: $picksClient) {
             ClientPickerSheet { client in visitFlow = TreatmentFlowRequest(clientID: client.id) }
         }
@@ -117,23 +137,6 @@ struct HomeContentView: View {
         .accessibilityIdentifier("home.avatarButton")
     }
 
-    private func greeting(now: Date) -> Text {
-        let name = profile.profile?.firstName ?? ""
-        var calendar = Calendar(identifier: .gregorian)
-        calendar.timeZone = settings.timeZone
-        switch DayGreeting.at(now, calendar: calendar) {
-        case .morning:
-            return Text(LocalizedStringResource("home.greeting.morning", defaultValue: "Good morning, \(name)")
-                .localized(in: locale))
-        case .afternoon:
-            return Text(LocalizedStringResource("home.greeting.afternoon", defaultValue: "Good afternoon, \(name)")
-                .localized(in: locale))
-        case .evening:
-            return Text(LocalizedStringResource("home.greeting.evening", defaultValue: "Good evening, \(name)")
-                .localized(in: locale))
-        }
-    }
-
     // MARK: - Sections
 
     /// A clear day leads with the empty state and keeps the pending items and the queue right under it; a busy day
@@ -142,29 +145,33 @@ struct HomeContentView: View {
     private func sections(_ digest: AgendaDigest, now: Date) -> some View {
         let pending = viewModel.pending(digest: digest, now: now)
         let records = viewModel.records(now: now)
+        let toClose = viewModel.toClose(now: now)
         let reachOut = viewModel.reachOut(now: now)
+        let showsPageOffer = viewModel.showsPageOffer
+        let registrationCard = viewModel.registrationCard(now: now)
         // One container for the blocks that come and go, so a visit that is confirmed, moved or cancelled enters or
         // leaves where she can see it (docs/09-MOTION.md section 3.10). The loading and the first list never animate.
         VStack(alignment: .leading, spacing: Spacing.lg) {
-            if digest.isDayClear {
-                EmptyState(icon: .calendar, title: "home.empty.title", message: "home.empty.message")
-                    .accessibilityIdentifier("home.empty")
-                    .motionRow()
-            } else if let next = digest.nextVisit {
-                HomeNextVisitCard(
-                    digest: digest, visit: next, formatters: formatters,
-                    onBeforeYouStart: { agendaSheet = .beforeYouStart(appointmentID: next.appointment.id) },
-                    onRunningLate: { agendaSheet = .runningLate(appointmentID: next.appointment.id) }
-                )
-                .motionRow()
-            }
+            // First day: nothing brings a first online booking closer than putting her page online (HOME-01).
+            if showsPageOffer { HomePageOfflineCard(onPutOnline: openBookingPage).motionRow() }
+            lead(digest)
             if !pending.isEmpty {
                 HomeTodayCard(
                     pending: pending, formatters: formatters,
-                    onBookingRequests: { navigation?.selection = .alerts },
+                    onBookingRequests: { openRequests(now: now) },
                     onTurnOnNotifications: viewModel.turnOnNotifications
                 )
                 .motionRow()
+            }
+            // Before the records: closing a visit as completed is what puts it in "To follow up".
+            if !toClose.isEmpty {
+                VisitsToCloseSection(
+                    visits: toClose, clientNames: viewModel.clientNames, formatters: formatters, now: now,
+                    limit: HomeBlockIDs.toCloseShown,
+                    onNoShow: { agendaSheet = .noShowMark(appointmentID: $0) },
+                    onCancel: { agendaSheet = .cancel(appointmentID: $0) },
+                    onSeeAll: { navigation?.selection = .alerts }
+                )
             }
             if !records.isEmpty {
                 HomeRecordsCard(
@@ -174,10 +181,66 @@ struct HomeContentView: View {
                 .motionRow()
             }
             if !digest.restOfToday.isEmpty { restOfToday(digest).motionRow() }
-            if !reachOut.isEmpty { HomeReachOutCard(reachOut: reachOut, formatters: formatters).motionRow() }
+            if let registrationCard {
+                HomeRegistrationCard(
+                    card: registrationCard, limit: viewModel.registrationLimit, onSeePlans: { showsPlan = true },
+                    onDismiss: { viewModel.dismissRegistrationCard(registrationCard, now: now) }
+                )
+                .motionRow()
+            }
+            if !reachOut.isEmpty {
+                HomeReachOutCard(reachOut: reachOut, formatters: formatters, onAction: perform).motionRow()
+            }
             weekRow(digest)
         }
-        .motionRows(ids: HomeBlockIDs.make(digest: digest, pending: pending, records: records, reachOut: reachOut))
+        .motionRows(ids: HomeBlockIDs.make(
+            digest: digest, pending: pending, records: records, reachOut: reachOut, toClose: toClose,
+            showsPageOffer: showsPageOffer, registrationCard: registrationCard
+        ))
+    }
+
+    /// One request opens itself; several are answered on Alerts (HOME-09).
+    private func openRequests(now: Date) {
+        if let route = viewModel.requestRoute(now: now) {
+            navigation?.homePath.append(route)
+        } else {
+            navigation?.selection = .alerts
+        }
+    }
+
+    /// A reach-out row's own action, the same as in the follow-up queue (HOME-09).
+    private func perform(_ action: FollowUpAction) {
+        switch action {
+        case .sheet(let sheet): agendaSheet = sheet
+        case .resumeVisit(let request): visitFlow = request
+        case .record(let sheet): recordSheet = sheet
+        }
+    }
+
+    /// The booking page settings, on the More tab (the one screen of that setting), where Go online is.
+    private func openBookingPage() {
+        guard let navigation else { return }
+        navigation.morePath = QuickAccessItem.bookingPage.path
+        navigation.selection = .more
+    }
+
+    /// The clear day, or the next visit on the hero card.
+    @ViewBuilder
+    private func lead(_ digest: AgendaDigest) -> some View {
+        if digest.isDayClear {
+            EmptyState(icon: .calendar, title: "home.empty.title", message: "home.empty.message")
+                .accessibilityIdentifier("home.empty")
+                .motionRow()
+        } else if let next = digest.nextVisit {
+            HomeNextVisitCard(
+                digest: digest, visit: next, formatters: formatters,
+                onBeforeYouStart: { agendaSheet = .beforeYouStart(appointmentID: next.appointment.id) },
+                onRunningLate: { agendaSheet = .runningLate(appointmentID: next.appointment.id) },
+                // Late is for today only (JOURNEY-05): the next visit can be days away.
+                showsRunningLate: digest.nextIsToday && next.appointment.status.holdsTime
+            )
+            .motionRow()
+        }
     }
 
     private func restOfToday(_ digest: AgendaDigest) -> some View {
@@ -220,5 +283,37 @@ struct HomeContentView: View {
             .buttonStyle(.plain)
             .accessibilityIdentifier("home.quick.weekGlance")
         }
+    }
+}
+
+// MARK: - Spoken words
+
+private extension HomeContentView {
+    func greeting(now: Date) -> Text {
+        let name = profile.profile?.firstName ?? ""
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = settings.timeZone
+        switch DayGreeting.at(now, calendar: calendar) {
+        case .morning:
+            return Text(spoken: LocalizedStringResource(
+                "home.greeting.morning", defaultValue: "Good morning, \(name)"
+            ), locale: locale)
+        case .afternoon:
+            return Text(spoken: LocalizedStringResource(
+                "home.greeting.afternoon", defaultValue: "Good afternoon, \(name)"
+            ), locale: locale)
+        case .evening:
+            return Text(spoken: LocalizedStringResource(
+                "home.greeting.evening", defaultValue: "Good evening, \(name)"
+            ), locale: locale)
+        }
+    }
+
+    /// "Appointments" (`HomeRotorEntries`): the next visit, then the rest of today.
+    func visitsRotor(_ digest: AgendaDigest) -> ScreenRotor {
+        ScreenRotor(
+            title: LocalizedStringResource("rotor.visits", defaultValue: "Appointments"),
+            entries: HomeRotorEntries.visits(digest, formatters: formatters)
+        )
     }
 }

@@ -22,6 +22,11 @@ final class FakeClientRegistrar: ClientRegistering {
         refreshCount += 1
     }
 
+    /// What `needsPlanForNewClient()` answers (D61); a test flips it to play a purchase.
+    var needsPlan = false
+
+    func needsPlanForNewClient() async -> Bool { needsPlan }
+
     func register(_ client: Client) async throws -> RegistrationOutcome {
         registered.append(client)
         return outcome

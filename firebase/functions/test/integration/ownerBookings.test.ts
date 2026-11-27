@@ -14,6 +14,7 @@ import { setOnlineBookingStopped } from '../../src/owner/setOnlineBookingStopped
 import { suggestBookingTime } from '../../src/owner/suggestBookingTime.js';
 import { getHold } from '../../src/public/getHold.js';
 import { joinWaitlist } from '../../src/public/joinWaitlist.js';
+import { getBooking } from '../../src/token/getBooking.js';
 import { requestReschedule } from '../../src/token/requestReschedule.js';
 import { ANA, asBooked, BIA, book, bookingDoc, type Outcome } from '../support/booking.js';
 import { createTestEnv, PEPPER, resetEmulators } from '../support/env.js';
@@ -70,21 +71,16 @@ describe('respondBookingRequest (D42: approving is what adds the client)', () =>
     expect(env.mail.sent[0]?.subject).toContain('Maria Souza');
   });
 
-  it('shows the paywall (needsSubscription) instead of approving a new client past the free registrations, and keeps the request', async () => {
+  it('approves a new client past the free registrations: the plan lives on her iPhone since D59', async () => {
     const request = await pending();
     await refs(env.deps.db).account(pro.uid).update({ 'registrations.count': 10 });
 
     const result = await env.call(respondBookingRequest, { bookingId: request.bookingId, decision: 'approve' }, owner());
 
-    expect(result).toEqual({ status: 'needsSubscription' });
-    expect((await bookingDoc(env, request.bookingId)).status).toBe('pendingApproval');
-    expect(await registrations()).toBe(10);
-    expect(env.mail.sent).toHaveLength(0);
-
-    // She subscribes: the plan is mirrored, and approving now works.
-    await refs(env.deps.db).account(pro.uid).update({ plan: { state: 'active', expiresAt: ts(env.clock.now() + 30 * 24 * HOUR), source: 'appStore' } });
-    expect(await env.call(respondBookingRequest, { bookingId: request.bookingId, decision: 'approve' }, owner())).toEqual({ status: 'confirmed' });
+    expect(result).toEqual({ status: 'confirmed' });
+    expect((await bookingDoc(env, request.bookingId)).status).toBe('confirmed');
     expect(await registrations()).toBe(11);
+    expect(env.mail.sent).toHaveLength(1);
   });
 
   it('approves a returning client without counting her again', async () => {
@@ -187,6 +183,47 @@ describe('cancelBookingByOwner and moveBookingByOwner', () => {
     await expect(env.call(cancelBookingByOwner, { bookingId: booked.bookingId }, owner())).rejects.toMatchObject({ code: 'BOOKING_NOT_ACTIVE' });
   });
 
+  it('JOURNEY-02: records a client\'s cancel as the client\'s, late by the booking\'s policy, with no e-mail', async () => {
+    await refs(env.deps.db).availability(pro.uid).update({ 'noShow.lateCancelCounts': true });
+    const booked = asBooked(await book(env, pro, { client: { ...ANA, email: 'ana@example.com' }, startsAt: START }));
+    env.mail.sent.length = 0;
+    env.clock.set(Date.parse(START) - 2 * HOUR);
+
+    const result = await env.call(cancelBookingByOwner, { bookingId: booked.bookingId, by: 'client' }, owner());
+
+    expect(result).toEqual({ status: 'cancelled' });
+    const stored = await bookingDoc(env, booked.bookingId);
+    expect(stored).toMatchObject({ status: 'cancelledByClient', cancelledBy: 'client', isLateCancellation: true, recordedByOwner: true });
+    expect(stored.lastClientAction).toBeUndefined();
+    const contact = (await refs(env.deps.db).contact(pro.uid, stored.phoneHash).get()).data() as ContactDoc;
+    expect(contact.marks.map((mark) => mark.kind)).toEqual(['lateCancel']);
+    expect(env.mail.sent).toHaveLength(0);
+    expect(env.push.calls).toHaveLength(0);
+    expect(await env.call(getBooking, { token: booked.manageToken })).toMatchObject({ status: 'cancelledByClient' });
+  });
+
+  it('JOURNEY-02: a client\'s cancel well ahead is not late and leaves no mark', async () => {
+    const booked = asBooked(await book(env, pro, { startsAt: START }));
+
+    await env.call(cancelBookingByOwner, { bookingId: booked.bookingId, by: 'client' }, owner());
+
+    const stored = await bookingDoc(env, booked.bookingId);
+    expect(stored).toMatchObject({ status: 'cancelledByClient', isLateCancellation: false });
+    const contact = (await refs(env.deps.db).contact(pro.uid, stored.phoneHash).get()).data() as ContactDoc | undefined;
+    expect(contact?.marks ?? []).toEqual([]);
+  });
+
+  it('JOURNEY-02: closing a past visit as cancelled sends no e-mail after the date', async () => {
+    const booked = asBooked(await book(env, pro, { client: { ...ANA, email: 'ana@example.com' }, startsAt: START }));
+    env.mail.sent.length = 0;
+    env.clock.set(Date.parse(START) + 26 * HOUR);
+
+    await env.call(cancelBookingByOwner, { bookingId: booked.bookingId }, owner());
+
+    expect((await bookingDoc(env, booked.bookingId)).status).toBe('cancelledByPro');
+    expect(env.mail.sent).toHaveLength(0);
+  });
+
   it('moves a booking to a new time without checking her own hours, and updates the retention date', async () => {
     const booked = asBooked(await book(env, pro, { startsAt: START }));
 
@@ -196,6 +233,18 @@ describe('cancelBookingByOwner and moveBookingByOwner', () => {
     const stored = await bookingDoc(env, booked.bookingId);
     expect(stored.purgeAt.toMillis()).toBe(Date.parse('2026-10-11T14:00:00.000Z'));
     expect(stored.clientConfirmedAt).toBeUndefined();
+  });
+
+  it('closes a waiting reschedule request when she moves the visit herself, so an Accept cannot move it again (JOURNEY-16)', async () => {
+    const booked = asBooked(await book(env, pro, { startsAt: START }));
+    env.clock.set(Date.parse(START) - 10 * HOUR);
+    await env.call(requestReschedule, { token: booked.manageToken, startsAt: LATER });
+
+    await env.call(moveBookingByOwner, { bookingId: booked.bookingId, startsAt: '2026-10-04T13:00:00.000Z' }, owner());
+
+    expect((await refs(env.deps.db).rescheduleRequest(booked.bookingId).get()).data()).toMatchObject({ status: 'cancelled' });
+    const page = (await env.call(getBooking, { token: booked.manageToken })) as { pendingReschedule?: unknown };
+    expect(page.pendingReschedule).toBeUndefined();
   });
 
   it('cannot touch another professional\'s booking', async () => {
@@ -239,11 +288,18 @@ describe('respondRescheduleRequest', () => {
     expect((await refs(env.deps.db).rescheduleRequest(booked.bookingId).get()).data()).toMatchObject({ status: 'pending' });
   });
 
-  it('declines: the booking stays where it was', async () => {
+  it('declines: the booking stays where it was, and the client is told by e-mail and on her page (CROSS-SYSTEM-09)', async () => {
     const booked = await requested();
+    const before = env.mail.sent.length;
 
     expect(await env.call(respondRescheduleRequest, { requestId: booked.bookingId, decision: 'decline' }, owner())).toEqual({ status: 'declined' });
     expect((await bookingDoc(env, booked.bookingId)).startsAt.toMillis()).toBe(Date.parse(START));
+    const declined = env.mail.sent.slice(before);
+    expect(declined).toHaveLength(1);
+    expect(declined[0]?.to).toBe('ana@example.com');
+    expect(declined[0]?.subject).toMatch(/não pôde mudar/);
+    const token = /\/m\/([A-Za-z0-9_-]{22})/.exec(declined[0]?.text ?? '')?.[1];
+    expect(await env.call(getBooking, { token })).toMatchObject({ pendingReschedule: { status: 'declined' } });
     await expect(env.call(respondRescheduleRequest, { requestId: booked.bookingId, decision: 'accept' }, owner())).rejects.toMatchObject({ code: 'BOOKING_NOT_ACTIVE' });
   });
 

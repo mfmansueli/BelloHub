@@ -20,6 +20,7 @@ import type { LocaleId } from '../../lib/locales';
 import { normalizePhone, phoneRegion } from '../../lib/phone';
 import { forgetDeviceLocally, rememberDevice } from '../../lib/trustedDevice';
 import { EMPTY_FIRST_VISIT } from '../../app/booking/machine';
+import { keepResult } from '../../app/booking/recall';
 
 /** The server keeps `note` only (<= 300 chars). */
 export const NOTE_MAX_LENGTH = 300;
@@ -116,12 +117,28 @@ async function send(
     rememberDevice(profile.slug, request.client.email, result.deviceToken, result.deviceTokenExpiresAt);
   }
   dispatch({ type: 'result', result });
+  // WEB-16: the screen of the answer survives a reload and Back-then-Forward (app/booking/recall.ts). The trusted-device
+  // token is not kept there: it already lives where lib/storage.ts allows it.
+  const keep = (): void => {
+    if (result.status === 'slotTaken') return;
+    const shown = Object.fromEntries(Object.entries(result).filter(([key]) => key !== 'deviceToken' && key !== 'deviceTokenExpiresAt')) as BookingResult;
+    keepResult(profile.slug, {
+      result: shown,
+      serviceId: request.serviceId,
+      addOnIds: request.addOnIds ?? [],
+      guests: request.guests ?? 0,
+      startsAt: request.startsAt,
+      firstName: request.client.name.split(/\s+/)[0] ?? '',
+    });
+  };
   switch (result.status) {
     case 'confirmed':
       navigate(slugRoute(profile.slug, 'booked'));
+      keep();
       break;
     case 'pendingApproval':
       navigate(slugRoute(profile.slug, 'review'));
+      keep();
       break;
     case 'paused':
       if (result.scope === 'page') {
@@ -129,6 +146,7 @@ async function send(
         navigate(slugRoute(profile.slug), true);
       } else {
         navigate(slugRoute(profile.slug, 'review'));
+        keep();
       }
       break;
     case 'slotTaken':

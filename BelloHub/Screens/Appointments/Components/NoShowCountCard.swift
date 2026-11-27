@@ -12,6 +12,9 @@ struct NoShowCountCard<Destination: View>: View {
     let status: NoShowStatus
     let policy: NoShowPolicy
     var identifier = "noShowCount"
+    /// False for a visit her booking page does not know (added by hand, never sent): the page does not count it, so
+    /// the card never says online booking changes because of it (JOURNEY-10).
+    var countsOnBookingPage = true
     @ViewBuilder let changeRule: () -> Destination
     @Environment(\.locale) private var locale
 
@@ -25,17 +28,18 @@ struct NoShowCountCard<Destination: View>: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.row) {
             HStack(alignment: .firstTextBaseline) {
-                Text(LocalizedStringResource("noShowCount.title", defaultValue: "\(clientName)'s count")
-                    .localized(in: locale))
+                Text(spoken: LocalizedStringResource(
+                    "noShowCount.title", defaultValue: "\(clientName)'s count"
+                ), locale: locale)
                     .font(Typography.metaStrong)
                     .foregroundStyle(secondary)
                 Spacer(minLength: Spacing.sm)
                 if status.isProtectionOn { dots }
             }
             if status.isProtectionOn {
-                Text(LocalizedStringResource(
+                Text(spoken: LocalizedStringResource(
                     "noShowCount.value", defaultValue: "\(status.counted) of \(status.limit)"
-                ).localized(in: locale))
+                ), locale: locale)
                     .font(Typography.subtitle)
                     .foregroundStyle(foreground)
                     .accessibilityIdentifier("\(identifier).value")
@@ -81,6 +85,11 @@ struct NoShowCountCard<Destination: View>: View {
         case .counting(_, _, let remaining, let months):
             Text(verbatim: LocalizedStringResource(
                 "noShowCount.counting", defaultValue: "Left before your limit: \(remaining)."
+            ).resolved(in: locale) + " " + period(months))
+        case .limitReached(let action, let months) where !countsOnBookingPage && action != .tell:
+            Text(verbatim: reached(.tell) + " " + LocalizedStringResource(
+                "noShowCount.notOnPage",
+                defaultValue: "This visit is not on your booking page, so the page does not count it."
             ).resolved(in: locale) + " " + period(months))
         case .limitReached(let action, let months):
             Text(verbatim: reached(action) + " " + period(months))

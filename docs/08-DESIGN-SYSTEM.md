@@ -97,7 +97,7 @@ Fraunces letter-spacing −0.015 em at display sizes (`tracking`). Times and dur
 | Search | `.searchable` |
 | Share | `ShareLink` |
 
-Custom (documented with a "why" comment): `HeroCard` surface, status chips, avatar, insight tiles, list cards with inset dividers, the week grid, the before/after slider, the camera guide overlay, the success seal, the waveform.
+Custom (documented with a "why" comment): `HeroCard` surface, status chips, avatar, insight tiles, list cards with inset dividers, the week grid, the before/after slider, the camera guide overlay, the success seal, the waveform, the toast pill (D76: no native toast exists; docs/plans/toasts.md 1.1). The brief confirmation seal over a screen was removed in wave 5 (TS-06).
 
 ## 6. Components (generic, in `DesignSystem/Components/`)
 

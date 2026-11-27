@@ -11,11 +11,12 @@ struct FormTemplatesView: View {
     @Environment(VaultService.self) private var vault
     @Environment(ProfileService.self) private var profile
     @Environment(\.locale) private var locale
+    @Environment(ToastService.self) private var toasts: ToastService?
 
     init() {}
 
     var body: some View {
-        FormTemplatesContentView(repository: vault.repository, profile: profile, locale: locale)
+        FormTemplatesContentView(repository: vault.repository, profile: profile, locale: locale, toasts: toasts)
     }
 }
 

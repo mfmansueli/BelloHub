@@ -10,14 +10,20 @@ import { reconcileBlobs } from './steps/reconcileBlobs.js';
 export interface CleanupReport {
   bookings: number;
   requests: number;
-  /** Unverified booking requests released unanswered after 24 hours (verify-fallback). */
+  /** Booking requests released unanswered: unverified after 24 hours, verified after 48 (CROSS-SYSTEM-12). */
   expiredRequests: number;
   envelopes: number;
   holds: number;
+  /** JOURNEY-07 (SV-03): notes of a paused client's try, 30 days after the last one. */
+  attempts: number;
   codes: number;
   rows: number;
   waitlist: number;
   portals: number;
+  /** D62-10: addresses she left, released after a year. */
+  movedSlugs: number;
+  /** WEB-05: personal links of purged bookings, released after LAPSED_LINK_DAYS. */
+  lapsedLinks: number;
   blobs: number;
   accounts: number;
   /** Key rings that lost retired keys nobody can need any more (D51). */
@@ -47,7 +53,10 @@ export async function runCleanup(deps: Deps, now: number = deps.now()): Promise<
     codes: temporary.codes,
     rows: temporary.rows,
     waitlist: temporary.waitlist,
-    portals: temporary.portals
+    portals: temporary.portals,
+    movedSlugs: temporary.movedSlugs,
+    lapsedLinks: temporary.lapsedLinks,
+    attempts: temporary.attempts
   });
   return report;
 }

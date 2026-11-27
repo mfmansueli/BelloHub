@@ -81,6 +81,20 @@ NSPrivacyAccessedAPICategoryActiveKeyboards|activeInputModes
 EOF
 fi
 
+# 8. The data types the manifest declares are exactly the ones docs/store/app-privacy.md lists for App Store Connect
+#    (its "manifest-collected-types" line), so the label the owner enters and the manifest never drift apart (ST-02).
+ANSWERS="$ROOT/docs/store/app-privacy.md"
+if [[ -f "$MANIFEST" && -f "$ANSWERS" ]]; then
+    declared="$(grep -oE 'NSPrivacyCollectedDataType[A-Za-z]+</string>' "$MANIFEST" \
+        | sed -E 's/NSPrivacyCollectedDataType//; s/<\/string>//' | grep -vE '^Purpose' | sort | xargs)"
+    listed="$(grep -oE 'manifest-collected-types:[^-]*' "$ANSWERS" | sed 's/manifest-collected-types://' | xargs -n1 | sort | xargs)"
+    if [[ -z "$listed" ]]; then
+        fail "docs/store/app-privacy.md has no manifest-collected-types line" "$ANSWERS"
+    elif [[ "$declared" != "$listed" ]]; then
+        fail "PrivacyInfo.xcprivacy declares [$declared] but docs/store/app-privacy.md lists [$listed]" "$MANIFEST"
+    fi
+fi
+
 if [[ "$failed" == 0 ]]; then
     echo "Privacy checks passed"
 fi

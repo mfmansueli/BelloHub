@@ -18,4 +18,10 @@ enum AppointmentAction: String, CaseIterable, Sendable {
     case continueRecord
     /// Opens the finalized record's details.
     case openRecord
+    /// A cancelled or missed visit: New appointment for the same client and service (WORK-06).
+    case bookAgain
+    /// Undo a close she just made (`AppointmentTransitions.canReopen`), named after what is undone.
+    case undoComplete
+    case undoNoShow
+    case undoCancel
 }

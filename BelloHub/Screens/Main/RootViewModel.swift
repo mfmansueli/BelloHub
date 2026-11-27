@@ -17,30 +17,41 @@ final class RootViewModel {
     private let appLock: AppLockService
     private let keyManager: KeyManager
     private let profile: ProfileService
+    private let vault: VaultService
+    /// Runs with the user id while her session still exists: the push token leaves the server first (ENTRY-ACCOUNT-07).
+    private let beforeSignOut: @MainActor (String) async -> Void
 
-    init(session: SessionService, appLock: AppLockService, keyManager: KeyManager, profile: ProfileService) {
+    init(
+        session: SessionService, appLock: AppLockService, keyManager: KeyManager, profile: ProfileService,
+        vault: VaultService, beforeSignOut: @escaping @MainActor (String) async -> Void = { _ in }
+    ) {
         self.session = session
         self.appLock = appLock
         self.keyManager = keyManager
         self.profile = profile
+        self.vault = vault
+        self.beforeSignOut = beforeSignOut
     }
 
     var stage: RootStage {
         RootGate.stage(
             sessionState: session.state, hasCompletedSetup: session.hasCompletedSetup,
-            isLocked: appLock.isLocked, signInMode: signInMode
+            isLocked: appLock.isLocked, signInMode: signInMode, workspaceOwnerID: session.workspaceOwnerID
         )
     }
 
     // MARK: - Launch
 
-    /// Reads the saved session. A set-up workspace starts locked; a new one waits for the onboarding.
+    /// Reads the saved session. A set-up workspace starts locked; a setup in progress gets its vault keys back, so
+    /// what she saves next (her profile, an import on Ready) can be sealed.
     func start() async {
         await session.restore()
-        guard session.user != nil else { return }
+        guard session.user != nil, !holdsOtherWorkspace else { return }
         if session.hasCompletedSetup {
             appLock.prepareForLaunch()
             if !appLock.isLocked { await profile.load() }
+        } else {
+            await prepareKeysForResumedSetup()
         }
     }
 
@@ -58,14 +69,30 @@ final class RootViewModel {
     /// then the onboarding.
     func didSignIn() async {
         signInMode = nil
+        // Another professional's workspace: no key is read and nothing loads until it is erased or she leaves (D-B).
+        guard !holdsOtherWorkspace else { return }
         if session.hasCompletedSetup {
             appLock.openAfterSignIn()
             await profile.load()
         } else {
             // A phone that has never had a key creates one now. A phone that lost its key must restore it instead
             // (S10): `createIfMissing` is only safe because no record can exist yet on a first sign-in.
-            try? keyManager.prepare(createIfMissing: true)
+            prepareKeys(createIfMissing: true)
+            session.claimWorkspace()
         }
+    }
+
+    // MARK: - Another workspace (D-B)
+
+    private var holdsOtherWorkspace: Bool { stage == .otherWorkspace }
+
+    /// The other professional's workspace was erased from this iPhone (`AccountService.eraseWorkspaceOnThisIPhone`):
+    /// she starts her own setup with a fresh key.
+    func didEraseOtherWorkspace() async {
+        session.reloadWorkspaceFlags()
+        guard session.user != nil, !holdsOtherWorkspace else { return }
+        prepareKeys(createIfMissing: true)
+        session.claimWorkspace()
     }
 
     // MARK: - Setup and lock
@@ -74,13 +101,77 @@ final class RootViewModel {
         session.completeSetup()
     }
 
+    /// The setup saved her workspace but not its booking-page part (E11). Held here because the setup's screen is gone
+    /// by the time Home appears, and the stage change clears every toast; `RootView` takes it on arrival.
+    private(set) var bookingSetupNotSaved = false
+
+    func noteBookingSetupNotSaved() {
+        bookingSetupNotSaved = true
+    }
+
+    /// True once, on the arrival in the app after a setup whose booking-page part did not save.
+    func takeBookingSetupNotice() -> Bool {
+        defer { bookingSetupNotSaved = false }
+        return bookingSetupNotSaved
+    }
+
     /// The Locked screen opened the vault.
     func didUnlock() async {
         await profile.load()
     }
 
+    // MARK: - Scene
+
+    /// The app went to the background. Only a set-up workspace starts the grace period: during the onboarding there is
+    /// no client yet, and locking would clear the keys the setup is sealing with (leaving for longer than the grace
+    /// period used to put her setup behind Locked). A setup resumed after a relaunch gets its keys back in `start`.
+    func sceneDidLeave() {
+        guard session.hasCompletedSetup else { return }
+        appLock.sceneDidLeave()
+    }
+
+    /// Back in the foreground: locks if she was away longer than the grace period (`AppLockService.sceneDidReturn`).
+    func sceneDidReturn() {
+        appLock.sceneDidReturn()
+    }
+
+    // MARK: - Vault keys
+
+    /// The app was killed (or reinstalled) during the onboarding: only `didSignIn` used to install the keys, so the
+    /// resumed setup ran with an empty key holder and every sealed write failed (ENTRY-ACCOUNT-02). A key that is
+    /// gone is created again only while the vault holds nothing it could have sealed; otherwise the 12 words must
+    /// bring the old one back, or her imported clients would become unreadable.
+    private func prepareKeysForResumedSetup() async {
+        defer { session.claimWorkspace() }
+        prepareKeys(createIfMissing: false)
+        guard keyManager.status == .needsRestore else { return }
+        if await vaultIsEmpty() {
+            prepareKeys(createIfMissing: true)
+        } else {
+            appLock.requireRestore()
+        }
+    }
+
+    /// A Keychain that does not answer (the error `try?` used to swallow) leaves her on the Locked screen, whose
+    /// Unlock reads the key again, instead of in a setup that cannot save.
+    private func prepareKeys(createIfMissing: Bool) {
+        do {
+            try keyManager.prepare(createIfMissing: createIfMissing)
+        } catch {
+            appLock.lockNow()
+        }
+    }
+
+    /// No client is stored yet. A client whose sealed part cannot be read throws, which counts as "not empty".
+    private func vaultIsEmpty() async -> Bool {
+        guard let repository = vault.repository else { return false }
+        return (try? await repository.allClients().isEmpty) ?? false
+    }
+
     func signOut() async {
+        if let userID = session.user?.id { await beforeSignOut(userID) }
         keyManager.lock()
+        appLock.clearForSignOut()
         profile.clear()
         await session.signOut()
         signInMode = nil

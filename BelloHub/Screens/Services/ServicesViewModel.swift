@@ -22,22 +22,50 @@ final class ServicesViewModel {
     private(set) var saveErrorMessage: String?
     /// What the contraindication picker offers, in her language. Empty until `loadContraindicationOptions()` ran.
     private(set) var contraindicationGroups: [ContraindicationGroup] = []
+    /// How many visits still to come use each service, read with the list, so deleting one says it (SET-14).
+    private(set) var upcomingVisits: [UUID: Int] = [:]
+    /// How many people on her waitlist asked for each service, read with the list, so deleting one says it (SET-14).
+    private(set) var waitingPeople: [UUID: Int] = [:]
+    /// Her visits still to come could not be read, so `upcomingVisits` is not known (not zero): the delete dialog says
+    /// it could not check instead of saying nothing (toasts.md 4.3, S59).
+    private(set) var upcomingVisitsUnknown = false
 
     private let repository: (any ServicesRepository)?
     private let catalogProvider: any HealthFormCatalogProviding
     private let locale: Locale
     private let makeID: @Sendable () -> UUID
+    private let now: @Sendable () -> Date
+    /// Her waitlist as the server last sent it (`BookingSyncService.snapshot`); empty without a booking server.
+    private let waitlist: @MainActor () -> [WaitlistRequest]
+    /// What she just did, said once (toasts.md S58-S60); nil in previews and in tests that do not look.
+    private let toasts: ToastService?
 
     init(
         repository: (any ServicesRepository)?,
         locale: Locale = .current,
+        waitlist: @escaping @MainActor () -> [WaitlistRequest] = { [] },
+        toasts: ToastService? = nil,
         catalogProvider: any HealthFormCatalogProviding = BundleHealthFormCatalogProvider(),
-        makeID: @escaping @Sendable () -> UUID = { UUID() }
+        makeID: @escaping @Sendable () -> UUID = { UUID() },
+        now: @escaping @Sendable () -> Date = { Date() }
     ) {
         self.repository = repository
         self.locale = locale
         self.catalogProvider = catalogProvider
         self.makeID = makeID
+        self.now = now
+        self.waitlist = waitlist
+        self.toasts = toasts
+    }
+
+    /// The visits still to come that use `service`: they stay booked, with its name, if she deletes it.
+    func upcomingVisitCount(for service: Service) -> Int {
+        upcomingVisits[service.id] ?? 0
+    }
+
+    /// The people on her waitlist who asked for `service`: they stay on the list if she deletes it.
+    func waitingCount(for service: Service) -> Int {
+        waitingPeople[service.id] ?? 0
     }
 
     // MARK: - Reading
@@ -89,6 +117,12 @@ final class ServicesViewModel {
         }
         do {
             services = ServiceRules.ordered(try await repository.services())
+            // Best effort: without the count the delete dialog says it could not check, and what stays.
+            let moment = now()
+            let ahead = (try? await repository.loadAppointments(in: DateInterval(start: moment, end: .distantFuture)))
+            upcomingVisitsUnknown = ahead == nil
+            upcomingVisits = ServiceRules.upcomingVisits(in: ahead ?? [], now: moment)
+            waitingPeople = ServiceRules.waitingPeople(in: waitlist())
         } catch {
             errorMessage = Self.loadFailure
         }
@@ -98,8 +132,10 @@ final class ServicesViewModel {
     /// picker with only "under 18"; the rest of the form still works.
     func loadContraindicationOptions() {
         guard contraindicationGroups.isEmpty else { return }
-        let minorGroup = String(localized: "services.contra.group.client", defaultValue: "About the client")
-        let minorTitle = String(localized: "services.contra.minor", defaultValue: "Under 18")
+        let minorGroup = String(interface: LocalizedStringResource(
+            "services.contra.group.client", defaultValue: "About the client"
+        ))
+        let minorTitle = String(interface: LocalizedStringResource("services.contra.minor", defaultValue: "Under 18"))
         let catalog = try? catalogProvider.catalog(for: AppLocalization(locale: locale))
         contraindicationGroups = catalog.map {
             ContraindicationOptions.groups(in: $0, minorGroupTitle: minorGroup, minorTitle: minorTitle)
@@ -121,13 +157,19 @@ final class ServicesViewModel {
     /// issue returns false without touching anything (the form shows why while she types).
     @discardableResult
     func save(_ draft: ServiceDraft, editing service: Service?) async -> Bool {
-        guard let repository,
-              let built = ServiceRules.build(draft, among: services, editing: service, locale: locale, makeID: makeID)
-        else { return false }
+        guard let repository else {
+            // No vault (it is locked or unavailable): the form says it could not save instead of doing nothing.
+            saveErrorMessage = Self.saveFailure
+            return false
+        }
+        guard let built = ServiceRules.build(
+            draft, among: services, editing: service, locale: locale, makeID: makeID
+        ) else { return false }
         saveErrorMessage = nil
         do {
             try await repository.save(built)
             services = ServiceRules.ordered(services.filter { $0.id != built.id } + [built])
+            toasts?.showOnReturn(ServicesToast.saved.message)
             return true
         } catch {
             saveErrorMessage = Self.saveFailure
@@ -136,17 +178,23 @@ final class ServicesViewModel {
     }
 
     /// Deletes a service. Appointments that used it keep its name; nothing in a client's record changes. Returns
-    /// whether it was deleted.
+    /// whether it was deleted. She confirmed it first, so the toast has no Undo (toasts.md S59). `inEditor`: the
+    /// form stays open on a failure and shows it there; from the list, the failure is a toast with Try again.
     @discardableResult
-    func delete(_ service: Service) async -> Bool {
+    func delete(_ service: Service, inEditor: Bool = false) async -> Bool {
         guard let repository else { return false }
         saveErrorMessage = nil
+        let booked = upcomingVisitCount(for: service) > 0
         do {
             try await repository.deleteService(id: service.id)
             services.removeAll { $0.id == service.id }
+            let words = booked ? ServicesToast.deletedVisitsStay.message : ServicesToast.deleted.message
+            if inEditor { toasts?.showOnReturn(words) } else { toasts?.show(words) }
             return true
         } catch {
-            saveErrorMessage = Self.saveFailure
+            if inEditor { saveErrorMessage = Self.saveFailure } else {
+                report { [weak self] in _ = await self?.delete(service) }
+            }
             return false
         }
     }
@@ -166,7 +214,7 @@ final class ServicesViewModel {
             try await repository.save(changed)
             services = ServiceRules.ordered(services.filter { $0.id != changed.id } + [changed])
         } catch {
-            saveErrorMessage = Self.saveFailure
+            report { [weak self] in await self?.setActiveAsync(isActive, for: service) }
         }
     }
 
@@ -187,23 +235,29 @@ final class ServicesViewModel {
             try await repository.save(changed)
         } catch {
             services = before
-            saveErrorMessage = Self.saveFailure
+            report { [weak self] in await self?.moveAsync(from: source, to: destination) }
         }
+    }
+
+    /// A change from the list failed: a problem toast whose Try again repeats it (the notice above the list in
+    /// previews and older tests, where there is no toast service).
+    private func report(retry: @escaping @MainActor () async -> Void) {
+        if let toasts { toasts.showSaveFailed(retry: retry) } else { saveErrorMessage = Self.saveFailure }
     }
 
     // MARK: - Messages
 
     private static var loadFailure: String {
-        String(
-            localized: "services.error.load",
+        String(interface: LocalizedStringResource(
+            "services.error.load",
             defaultValue: "We could not read your services. Check that your iPhone is unlocked and try again."
-        )
+        ))
     }
 
     private static var saveFailure: String {
-        String(
-            localized: "services.error.save",
+        String(interface: LocalizedStringResource(
+            "services.error.save",
             defaultValue: "We could not save this change. Check that your iPhone has space and try again."
-        )
+        ))
     }
 }

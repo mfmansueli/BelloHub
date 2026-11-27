@@ -9,7 +9,8 @@ import SwiftUI
 /// client is due again, and two reminders. Opens as a native sheet.
 struct CustomServiceSheet: View {
     let currencyCode: String
-    let onAdd: (DraftService) -> Void
+    /// False keeps the sheet open (the caller says why in a toast over it, E09).
+    let onAdd: (DraftService) -> Bool
 
     @State private var service = DraftService()
     @State private var priceText = ""
@@ -35,12 +36,14 @@ struct CustomServiceSheet: View {
                 ToolbarItem(placement: .cancellationAction) {
                     Button { dismiss() } label: { Text("common.cancel") }
                         .accessibilityIdentifier("customService.cancelButton")
+                        .keyboardShortcut(.cancelAction)
                 }
             }
             .safeAreaInset(edge: .bottom) { addButton }
         }
         .presentationDetents([.large])
         .presentationBackground(Palette.bg)
+        .toastHost(inPresentation: true)
     }
 
     // MARK: - Sections
@@ -144,8 +147,7 @@ struct CustomServiceSheet: View {
     private func add() {
         var finished = service
         finished.priceAmount = parsedPrice.amount
-        guard canAdd else { return }
-        onAdd(finished)
+        guard canAdd, onAdd(finished) else { return }
         dismiss()
     }
 
@@ -155,5 +157,6 @@ struct CustomServiceSheet: View {
 }
 
 #Preview {
-    CustomServiceSheet(currencyCode: "BRL") { _ in }
+    CustomServiceSheet(currencyCode: "BRL") { _ in true }
+        .environment(ToastService())
 }

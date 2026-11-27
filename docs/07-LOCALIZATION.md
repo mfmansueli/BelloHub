@@ -1,6 +1,6 @@
 # 07 · Localization
 
-**Ten languages, fourteen localizations, from the first screen** (D24). Brazil and Europe open first (D36, wave 1); every other market is built in parallel and opened later. Regions, laws, channels and rollout are in `16-MARKETS.md`; this file is about language, formatting and how strings are built.
+**Ten languages, fourteen localizations, from the first screen** (D24). Market priority is English first (`en`, `en-GB`), then Brazil (`pt-BR`), then every other localization (D65, which replaces the "Brazil and Europe first" order of D36 for language work). Regions, laws, channels and rollout are in `16-MARKETS.md`; this file is about language, formatting and how strings are built.
 
 Localization is not translation at the end: **every string is written in all fourteen localizations in the same change that adds it** (`CLAUDE.md` §5), the build fails otherwise (`scripts/check-strings.sh`, created in S1), and S11 is the review pass.
 
@@ -8,20 +8,20 @@ Localization is not translation at the end: **every string is written in all fou
 
 | Id | Language | Where it is used | Direction | Address and tone | How it is made |
 |---|---|---|---|---|---|
-| `pt-BR` | Portuguese (Brazil) | Brazil | LTR | *você*, friendly, direct. **The reference voice.** | Written natively first |
+| `pt-BR` | Portuguese (Brazil) | Brazil | LTR | *você*, friendly, direct; the first market after English (D65). *Ficha* is the client record, *registro* one visit (§4.2) | Adapted natively from the English master |
 | `pt-PT` | Portuguese (Portugal) | Portugal | LTR | warm and polite, **avoids "você"** ("a sua marcação") | Written natively (not a copy of pt-BR) |
 | `es-MX` | Spanish (Mexico) | Mexico, US Spanish speakers | LTR | *tú*, friendly | Written natively |
 | `es-419` | Spanish (Latin America) | Argentina, Colombia, Chile, Peru, rest of Latin America | LTR | *tú*-neutral (voseo is **not** used in v1) | **Derived** from `es-MX` (§2.3) |
 | `es` | Spanish (Spain) | Spain | LTR | *tú*, friendly | Written natively |
-| `en` | English (US) | United States; also the **source language** of the catalog | LTR | friendly and short | Written natively |
+| `en` | English (US) | United States; also the **source language** of the catalog | LTR | friendly and short; **the master of every text** (D65, §4) | Written first |
 | `en-GB` | English (UK) | UK, Ireland, Australia, New Zealand, South Africa, India | LTR | friendly, British spelling (*colour, organise, programme*) | **Derived** from `en` (§2.3) |
 | `it` | Italian | Italy | LTR | app: *tu*; client web pages: *tu* (beauty sector register) | Written natively |
 | `fr` | French | France (also Belgium, Switzerland, Canada fall back to it) | LTR | **vous** everywhere | Written natively |
-| `de` | German | Germany, Austria, Switzerland | LTR | app for the professional: *du*; **client web pages: *Sie*** | Written natively |
+| `de` | German | Germany, Austria, Switzerland | LTR | app for the professional: *du*; **client web pages and every legal text: *Sie*** (§4.6) | Written natively |
 | `tr` | Turkish | Turkey | LTR | polite *siz* | Written natively |
-| `id` | Indonesian | Indonesia | LTR | app: *kamu*; client web pages: *Anda* | Written natively |
+| `id` | Indonesian | Indonesia | LTR | app: *kamu*; client web pages and every legal text: *Anda* (§4.6) | Written natively |
 | `hi` | Hindi (Devanagari) | India | LTR | polite *आप*; common English loanwords written in Devanagari where Hindi equivalents sound stiff (*अपॉइंटमेंट*, *क्लाइंट*) | Written natively |
-| `ar` | Arabic (Modern Standard, Gulf-friendly vocabulary) | Saudi Arabia, UAE (and any Arabic device) | **RTL** | polite, plain; avoid gendered second-person forms by using noun and infinitive constructions where natural | Written natively |
+| `ar` | Arabic (Modern Standard, Gulf-friendly vocabulary) | Saudi Arabia, UAE (and any Arabic device) | **RTL** | polite, plain; **no gendered second person** to anyone (COPY-01, §4.1): verbal nouns and impersonal forms |  Written natively |
 
 Rules for every language: no machine-translation tone; no literal copies of English sentence structure; same warmth and brevity as `01-PRODUCT.md` voice; errors say what happened and how to fix it. Ask yourself of each string: *would a professional in that country say it this way to a client?*
 
@@ -35,7 +35,7 @@ Mark every string that no native has read as `needs_review` in the catalog (stat
 - **String Catalogs**: `Localizable.xcstrings` (source language `en`) and `InfoPlist.xcstrings` (permission texts; display name stays "Bello Hub"). Localizations: `pt-BR`, `pt-PT`, `es-MX`, `es-419`, `es`, `en`, `en-GB`, `it`, `fr`, `de`, `tr`, `id`, `hi`, `ar`. Set `knownRegions` in the project and `CFBundleLocalizations` accordingly (through `Config/App.xcconfig` keys where possible; `check-project-settings.sh` verifies the list).
 - **Keys are semantic and hierarchical**: `home.nextUp.title`, `clients.filter.dueToReturn`, `policy.cancel.free24`. Never use the English sentence as the key. `String(localized:)` / `LocalizedStringResource` everywhere, including enum labels and notification texts.
 - **Plurals** through catalog plural variations. Languages differ: `pt`, `es`, `it`, `fr`, `de`, `tr`, `en` use `one`/`other` (plus `many` for `fr`, `es`, `it`, `pt` in large-number contexts: let the editor offer the categories); `id` has only `other`; `hi` has `one`/`other`; **`ar` has six categories** (`zero`, `one`, `two`, `few`, `many`, `other`) and every plural key must provide all of them. Never concatenate "1 visit" + "s".
-- **Gender and inclusive wording**: prefer neutral constructions ("Cliente", "Persona", "Kund:in" **not**; use "Kundschaft" or the person's name). Where a gendered form is unavoidable use the prototype's convention (`es-MX`: "clienta o cliente"). Do not use gender stars, colons or slashes in German UI; rephrase.
+- **Gender and inclusive wording**: no text assumes the gender of the professional or of the client (LANG-01, §4.3). Prefer neutral constructions ("Persona", the person's name; German "Kundschaft", never "Kund:in"); where the grammar needs a gender, use the language's grammatical generic as §4.3 sets it per language, never a doubled "clienta o cliente". Do not use gender stars, colons or slashes in German UI; rephrase.
 - **Turkish casing**: never call `.uppercased()`/`.lowercased()` on user-facing text without a locale (`İ`/`ı`); use `localizedUppercase` / `uppercased(with:)`. The design avoids all-caps labels, so this mostly matters for search and sorting.
 
 ### 2.2 Resolution and settings
@@ -68,9 +68,427 @@ Mark every string that no native has read as `needs_review` in the catalog (stat
 
 ## 4. Glossary and vocabulary
 
+**English first (owner, 2026-11-25; D65).** Every text is written in English first; the English is the master and each localization adapts it to its market: same idea, claim and structure, in native words and idiom, never word for word. When the English idea does not land in a market, that market alone carries its own version (it may have its own idea) and the English master stays as it is; the reason is written in the slice's notes. Language form (address, gender, register, the trade's own term) is the translator's call in every localization, English included.
+
 `docs/strings/glossary.csv` is the **single source** for product terms. It currently has columns for `pt-BR, pt-PT, es-MX, es, en` (46 terms). **In S1 extend it** with columns `es-419` (derived), `en-GB` (derived), `it`, `fr`, `de`, `tr`, `id`, `hi`, `ar`, writing each term natively in the product voice, and keep the file the one place where a product term is decided. Rules: one term, one translation, everywhere (app, web, emails, templates).
 
 Fixed choices (do not drift): `pt-PT` *marcação, desmarcar, telemóvel*; `pt-BR` *agendamento, cancelar, celular*; Spain *cita, móvil*; Mexico *cita, celular, inasistencia* (no-show); Italian *appuntamento, annullare, spostare*; French *rendez-vous, annuler, déplacer*; German *Termin, absagen, verschieben*; Turkish *randevu, iptal et, ertele*; Indonesian *janji temu, batalkan, jadwalkan ulang*; Hindi *अपॉइंटमेंट, रद्द करें, समय बदलें*; Arabic *موعد، إلغاء، إعادة جدولة*. The profession's own term for the person she serves (client, patient, student) is chosen in onboarding (`Onb-5-Terminology`) and overrides "client" throughout the **professional** app; the public page uses neutral wording.
+
+### 4.1 Arabic address (COPY-01, decided 2026-11-25)
+
+Arabic speaks to nobody by gender, in the app and in client texts. The catalog had both masculine (حاول، اختر) and
+feminine (حاولي، اختاري) commands to the professional. Neither fits: most professionals are women, but the Gulf markets
+have many men (barbers, men's salons), and a masculine "generic" to a woman reads cold in an app this personal.
+Modern Standard Arabic has a natural neutral register, already the rule of §1, so it is the one rule:
+
+- **Buttons and row titles: the verbal noun** (حفظ، إرسال، إعادة المحاولة، اختيار صورتين، تسجيل الدخول مجددًا).
+- **Instructions: يُرجى / يمكن / يلزم + verbal noun** ("يُرجى المحاولة مرة أخرى."، "يمكن اختيار وقت آخر."، "يلزم إدخال
+  حرفين على الأقل.")، or a passive / impersonal sentence ("تُحفظ التغييرات تلقائيًا.").
+- **Questions: the verbal noun with ؟** ("حذف سجل الموافقة هذا؟"، "الاحتفاظ بهذه المسودة؟"), never هل تريد / هل تريدين.
+- Unvoweled pronoun suffixes (ـك، لك، يمكنك، بنفسك) are neutral and fine; never write the kasra or fatha that genders
+  them (لكِ، أنتِ، قمتِ). No gendered adjectives about her (متأكدة، متفرغة): rephrase.
+- Third person about the client keeps the glossary noun (العميل); this rule is about who the text speaks to.
+
+`check-strings.sh --final` fails on the gendered commands and second-person verbs it can see (both genders, with or
+without harakat; `COPY-01` rules in scripts/check-strings.py, the second one for the masculine commands the verb list
+lacks: *استخدم*, *احتفظ بـ*, *هل تحتاج / هل تريد*), in the app, on the booking pages and, through
+firebase/functions/test/unit/emailLanguage.test.ts, in the e-mails (§4.5, after LANG-05).
+
+### 4.2 Brazilian record terms (COPY-02, decided 2026-11-25)
+
+pt-BR used *ficha*, *registro* and *prontuário* for the same thing. Brazilian beauty professionals say "a ficha da
+cliente" for everything they keep about a client; *prontuário* is the clinical word (doctors, clinics) and contradicts
+"organizer, not clinician". So, as in the glossary rows "client record" and "treatment record":
+
+- **ficha** = the client's whole record (profile, visits, photos, forms): "Abre a ficha da cliente", "A ficha é mantida".
+  In the plural it is everything she keeps about her clients: "Suas fichas continuam seladas neste iPhone".
+- **registro** = what she writes about one visit (the treatment record, its fields, drafts, lock and history:
+  "Campos do registro", "Este registro está bloqueado"), and a log entry ("registro de consentimento").
+- **ficha de saúde** stays the health form (glossary); a form on the web is *formulário*.
+- Never *prontuário*; sealed is *selado*, never *lacrado*.
+
+`check-strings.sh --final` fails on *prontuário*, *lacrado*, "registro da cliente" and "ficha do atendimento"
+(`COPY-02` rules). Keys still waiting for this pass are listed in `COPY_PENDING` in scripts/check-strings.py and in
+docs/agent-notes/flow-copy2.md; that set only shrinks.
+
+### 4.3 Grammatical gender (LANG-01, decided 2026-11-25)
+
+Most professionals are women, but not all: barbers, male aestheticians, men's salons in the Gulf, many of the Indian
+market. Their clients are men and women. So **no text in the app, on the booking pages, in e-mails, push or legal
+assumes the gender of the professional or of the client**. The feminine is allowed only in marketing aimed at a
+women-majority niche (an ad, a social post or a landing page for nails, lashes, brows or skin care) in pt-BR, pt-PT,
+es, es-MX, es-419, it and fr, when docs/MARKETING.md and the marketing agent approve that campaign; the Appolium site
+pages and the App Store listing speak to every professional and stay neutral. In hi and ar marketing stays neutral too.
+
+How each language does it (the client keeps the professional's own term from onboarding; these are the defaults):
+
+| Language | To the professional | About the client |
+|---|---|---|
+| pt-BR, pt-PT | no adjective or participle that agrees with her: "quando a conexão voltar" (not "quando estiver conectada"), "Prefiro escrever" (not "Escrever eu mesma"), "A conta é sua" (not "Você é a dona"); pt-PT never "lembra-a" / "bloqueia-a" about her | the generic *o cliente / os clientes* (do, ao, pelo, este, um); prefer *cada cliente*, the plural or the name; pronouns *ele* / "os próprios dados" |
+| es, es-MX, es-419 | no *sola, lista, tú misma, la dueña*: "por tu cuenta", "La cuenta es tuya", "para una sola persona" | *el cliente / los clientes*; **never *clienta***, never "clienta o cliente" |
+| it | no *sola, pronta, te stessa, la titolare*: "L'account è tuo", "per una sola persona" | *il cliente / i clienti* (del, al, dal, questo, un, nessun) |
+| fr | *vous* is already neutral; no *seule, prête, la propriétaire* about her: "Le compte est à vous" | *le client / les clients* (du, au, ce, un); never *cliente*; rephrase "Quand doit-elle revenir" as "Quand revoir %@" |
+| hi | आप always takes the masculine plural, Hindi's standard generic: *सकते हैं, करते हैं, देखते हैं, जाँचेंगे*; the app never speaks as a gendered "I" (*सुना जा रहा है*, not *मैं सुन रही हूँ*); questions in her voice are impersonal (*क्या मेरा डेटा ले जाया जा सकता है?*) | *क्लाइंट* with masculine plural verbs (*क्लाइंट चुनते हैं*, *दूसरे क्लाइंट*); feminine verbs stay only where the subject is a feminine noun (*फ़ोटो रहती हैं, बुकिंग दिखती हैं*) |
+| ar | §4.1 (verbal nouns, يُرجى / يمكن, no gendered harakat) | *العميل / العملاء* with masculine agreement, Arabic's generic; **never العميلة / العميلات** |
+| de | *du* is neutral; no feminine noun for her ("Inhaberin"): "Das Konto gehört dir" | *Kundschaft* for the clientele; **one person is *die Person* or the name**, not "die Kundschaft" ("Von der Person gesendet", "schreib der Person") |
+| en, en-GB | *you* | *they / their* or "the client", never *she / her* (an example of one real dictated note may say "She responded well") |
+| tr, id | no grammatical gender; never *Hanım*, *Bayan* or *Ibu* as a default address | *müşteri*, *klien* |
+
+`check-strings.sh --final` fails on what a script can see (`LANG-01` rules in scripts/check-strings.py): the
+feminine client forms above in pt, es, it, fr and ar, Hindi feminine verbs with आप or a client, the feminine nouns
+and adjectives for her listed above, and *she / her* in en (examples in `LANG_EXAMPLES` are exempt). Keys whose file
+another slice was editing are in `LANG_PENDING`, with the agent note its comment names; that set only shrinks.
+
+### 4.4 The client's record and one visit's record (LANG-02, decided 2026-11-25)
+
+Each language has one word for everything kept about a client (glossary "client record") and another for what she
+writes about one visit (glossary "treatment record"); the two never swap, and neither names a form. Clinical words
+(*prontuário, expediente, rekam, उपचार*) are not used: Bello Hub is an organizer, not a clinic.
+
+| Language | Client's whole record | One visit's record | A form (booking form, its key, templates) |
+|---|---|---|---|
+| en | record ("the client's record") | record / treatment record | form |
+| pt-BR | ficha (§4.2) | registro | formulário (*ficha de saúde* = health form) |
+| pt-PT | ficha | registo | formulário |
+| es, es-MX, es-419 | ficha (never *expediente*) | registro | formulario (*ficha de salud* = health form) |
+| it | scheda / scheda cliente (bare *scheda* is always this one) | **scheda trattamento**, always qualified (a large title that must fit says "Campi trattamento") | modulo (*scheda sanitaria* = health form) |
+| fr | **dossier**, never *fiche* (also "10 dossiers gratuits") | fiche de soin; *fiche* alone only inside the visit flow | formulaire (*fiche santé* = health form) |
+| de | Akte | Eintrag; *Behandlungseintrag* in titles; fields are *Eintragsfelder* | Formular / Bogen |
+| tr | müşteri dosyası | uygulama kaydı / kayıt | form |
+| id | **berkas klien** (never *rekam*, a calque of *rekam medis*) | catatan perawatan / catatan | formulir |
+| hi | क्लाइंट का रिकॉर्ड | ट्रीटमेंट रिकॉर्ड | फ़ॉर्म |
+| ar | سجل العميل | سجل الجلسة | نموذج / استمارة صحية |
+
+`LANG-02` rules in scripts/check-strings.py fail on the misuses a script can see (es *expediente*, "Campos de la
+ficha" for the visit fields, it *scheda del trattamento* / "Campi della scheda", fr "fiches gratuites" / "Nouvelle
+fiche", de "Felder der Akte", id *rekam*, a form called *ficha / scheda / fiche*); hi *उपचार* in any form is a `LANG-03`
+rule (§4.5).
+
+### 4.5 Native review of every localization (2026-11-25)
+
+| Language | Address: professional / clients | Register and trade words (what a professional there really says) |
+|---|---|---|
+| en / en-GB | you / you | short, warm, plain; US spelling in `en`, British in `en-GB` (derived) |
+| pt-BR | você / você | "agendamento, horário, atendimento, ficha, retorno"; *selado* not *lacrado* |
+| pt-PT | no *você* (verb or "o seu") / same | "marcação, desmarcar, telemóvel, registo, ficheiro, guardar"; avoid the 3rd-person object pronoun *-a* about her |
+| es | tú / tú (beauty trade in Spain uses *tú* with clients) | "cita, móvil, coste, rellenar"; *vosotros* only in plural address |
+| es-MX, es-419 | tú / tú (no voseo) | "cita, celular, agendar, llenar, inasistencia" |
+| it | tu / tu | "appuntamento, scheda cliente, scheda trattamento, patch test, richiamo" |
+| fr | vous / vous | "rendez-vous, dossier client, fiche de soin, prestation, test cutané" |
+| de | du / Sie | "Termin, absagen, Akte, Eintrag, Kundschaft (collective) or die Person (one)"; no gender stars |
+| tr | siz / siz | "randevu, iptal, müşteri dosyası, uygulama kaydı, uzman"; polite imperative (*deneyin*), never *sen* forms; the professional is *uzman* (LANG-03 below) |
+| id | kamu / Anda | "janji temu, berkas klien, catatan perawatan, layanan" |
+| hi | आप / आप | Devanagari loanwords the trade uses (अपॉइंटमेंट, क्लाइंट, बुकिंग, ट्रीटमेंट); आप + masculine plural (§4.3); treatment is always *ट्रीटमेंट* (LANG-03 below) |
+| ar | neutral (§4.1) / neutral | Modern Standard with Gulf-friendly words (موعد، الجوال، سجل العميل); Arabic punctuation |
+
+**LANG-03 (decided 2026-11-25): one word for the professional and for the treatment, app, web, e-mails and legal alike.**
+
+- **tr: the professional is *uzman*, never *profesyonel*.** It is the trade's own word (güzellik uzmanı, cilt bakım uzmanı,
+  kirpik uzmanı, tırnak uzmanı), the word Turkish booking pages use for the person you book with ("Uzman tarafından iptal
+  edildi"), and the one the legal texts already used (*veri sorumlusu uzmandır*). *Profesyonel* is an adjective in
+  Turkish ("profesyonel ürün"); as a noun for her it reads translated. A health professional stays qualified (*sağlık
+  uzmanı*), so the bare *uzman* is always her. Marketing may still use *profesyonel* as an adjective.
+- **hi: the treatment is *ट्रीटमेंट*, never *उपचार*** (उपचार is the doctor's word, §4.4): *ट्रीटमेंट रिकॉर्ड*, *नया ट्रीटमेंट*,
+  *ट्रीटमेंट प्लान*, *ट्रीटमेंट की सहमति*, *ट्रीटमेंट का विवरण*, *ट्रीटमेंट के बाद की देखभाल* (aftercare, glossary).
+  *ट्रीटमेंट* takes masculine agreement (*आपके ट्रीटमेंट में*).
+
+`LANG-03` rules in scripts/check-strings.py fail on tr *profesyonel* and hi *उपचार* in the app, the booking pages and
+the e-mails; scripts/check-legal-status.py checks both in the legal texts. LANG-01 for Hindi also fails on
+*आपकी क्लाइंट* (the client is *आपके क्लाइंट*, masculine generic).
+
+**LANG-04 (decided 2026-11-25): Apple's account is called what Apple calls it on iOS 26**, never the old "Apple ID":
+en/en-GB/de *Apple Account* (de: *der Apple Account*, no hyphen: *mit demselben Apple Account*), pt-BR/pt-PT *Conta Apple*
+(feminine: *outra Conta Apple, a mesma*), es/es-MX/es-419 *Cuenta de Apple* (feminine), it *Account Apple* (masculine),
+fr *compte Apple* (capital only at the start of a title), tr *Apple Hesabı* (*Apple Hesabınız, Apple Hesabına*, no
+apostrophe), id *Akun Apple*, hi *Apple खाता* (oblique *Apple खाते* before से / के), ar *حساب Apple*. Glossary row
+"Apple Account"; app, booking pages, legal texts and store texts alike. A `LANG-04` rule in scripts/check-strings.py
+fails on *Apple ID, ID Apple, ID de Apple, Apple-ID, identifiant Apple, Apple Kimliği, معرّف Apple* in every
+localization (Swift doc comments and translator comments are not visible and are not checked).
+
+**LANG-05 (decided 2026-11-25): `en` is American English everywhere, `en-GB` British.** D65 makes US English the master,
+so the app, the booking pages and the e-mails say *canceled, canceling* (and *cancellation*, the same in both), and en-GB
+says *cancelled, cancelling*. en-GB is never written by hand for spelling: the whole-word list in
+`Config/Locale/en-GB-spelling.json` (canceled, canceling, labeled, traveled, modeled ...) is applied to every derived
+en-GB text by scripts/derive-locales.py (app), web/scripts/derive-locales.py (booking pages) and
+firebase/functions/src/messaging/britishSpelling.ts (e-mails; a unit test keeps it equal to the JSON). Words outside
+that list (colour, organise, towards, waiting list, holiday) stay in the en-GB override files. A `LANG-05` rule in
+scripts/check-strings.py fails on *cancelled / cancelling* in en (app, booking pages, e-mails); the en-GB rule already
+fails on the American spellings it can see.
+
+**LANG-06 (decided 2026-11-26): one spelling of "email" per localization** (glossary row "email"). en and en-GB write
+*email* (AP and Apple's US style; GOV.UK and the UK press write *email* too, so en-GB needs no override); it *email*
+(feminine: *l'email, un'email, le email*), the form Italian apps and Apple use, and id *email* (KBBI). pt-BR, pt-PT and fr
+keep *e-mail*; de *E-Mail* (*E-Mail-Adresse*); es, es-MX and es-419 *correo* (*correo electrónico* when it must be explicit);
+tr *e-posta*; hi *ईमेल* (never *ई-मेल*); ar *البريد الإلكتروني*. `LANG-06` rules in scripts/check-strings.py fail on the
+other spellings in the app, the booking pages, the e-mails and (through check-legal-status.py) the legal texts; a
+`{email}` placeholder is not a word.
+
+**LANG-07 (decided 2026-11-26): fr the treatment plan is *programme de soins*.** In France *plan de soins* is the nurse's
+care plan (plan de soins infirmiers, hospital and EHPAD vocabulary), which contradicts "organizer, not clinician"; an
+institut sells and follows *un programme* (programme de 6 séances, programme personnalisé). Titles say *Programme de
+soins* (*Nouveau programme de soins*, *Programmes de soins* in the export), running text *le programme* (masculine like
+*plan*, so *terminé, arrêté, il continue* stay). A `LANG-07` rule fails on *plan(s) de soin(s)* in fr. *Plans* for
+Apple Maps is another word and is not matched.
+
+**LANG-08 (decided 2026-11-26): one name for the quick replies, and only they carry it.** The ready-made messages are
+called what WhatsApp Business calls them: tr *Hızlı yanıtlar* (not *Hazır yanıtlar*), hi *त्वरित जवाब* (*जवाब* as in
+WhatsApp's *जवाब दें*; not *त्वरित उत्तर*). The answer chips of a record field (glossary "suggested answers",
+recordTemplate.answers.*) must not read as the same feature, so every localization calls them *suggested answers*
+(*Suggested answers, Respostas sugeridas, Respuestas sugeridas, Risposte suggerite, Réponses suggérées,
+Antwortvorschläge, Önerilen yanıtlar, Jawaban yang disarankan, सुझाए गए जवाब, الإجابات المقترحة*), the words the Restore
+button already used. Help's subtitle (help.subtitle) says *answers to common questions, or write to us* (*Respostas às
+dúvidas mais comuns*, *Sık sorulan soruların yanıtları*, *आम सवालों के जवाब* ...): support is an inbox (D79), so
+"write", not "talk". **The English master follows (copywriter, 2026-11-26):** en had "Quick answers" for both the chips
+and Help, one word from "Quick replies"; it now says *Suggested answers* and *Answers to common questions*, and id and ar
+align (they had *Jawaban cepat* / *إجابات سريعة* in both places). `LANG-08` rules fail on tr *Hazır yanıt* and
+hi *त्वरित उत्तर* / *झटपट जवाब*.
+
+**LANG-09 (decided 2026-11-26): hi save is *सहेजें*** (*सहेजा गया, सहेज लिया गया, अपने आप सहेज लिए जाते हैं*), the
+word iOS itself uses in Hindi and already in a hundred keys; never the loan *सेव करें / सेव हो गया*, app and booking
+pages alike. A `LANG-09` rule fails on *सेव* not followed by ा (so *सेवा*, service, passes).
+
+**LANG-10 (decided 2026-11-26): the New badge names the visit where an adjective would gender the person.**
+clients.badge.new and clients.filter.new (en "New") sit next to one person's name, so *Novo / Nuevo / Nuovo / Nouveau /
+नया / جديد* would gender them. pt-BR and pt-PT *Primeira visita*, es *Primera visita*, fr *Première visite* and hi *पहली
+विज़िट* are the trade's natural words and stay. it says ***Prima volta***: *prima visita* is the medical first
+consultation (a CUP booking word); the booking page says *primo appuntamento*. ar says ***أول زيارة*** (the idafa
+natives use), not the translated *زيارة أولى*. de *Neu*, tr *Yeni*, id *Baru* have no gender. The profession tag
+firstVisit uses the same words. `LANG-10` rules fail on it *prima visita* and ar *زيارة أولى*.
+
+**LANG-11 (decided 2026-11-26): one name for a check-in, never the follow-up's.** What a client sends after a visit (how
+they feel, a note, a photo, glossary "check-in") had three or four names per language, and in es-MX, es and ar the same
+word as the follow-up (*Seguimiento*, *متابعة*), so "¿Eliminar este seguimiento?" read as deleting a follow-up. Now:
+pt-BR, es-MX (es-419), it, en keep the loanword *check-in*, already the word of their push, settings and Plan rows;
+pt-PT *notícias* (*estas notícias*, *Notícias depois da visita*, *um link para o cliente dar notícias*); es (Spain)
+*respuesta tras la visita* (feminine: *esta respuesta*, *Respuestas tras las visitas*), the word its push already used;
+fr *nouvelles*; de *Rückmeldung*; tr *durum bildirimi* (*check-in* is the hotel's and the airport's word in Turkish);
+id *kabar*; hi *हालचाल*; ar *رد بعد الزيارة* (masculine: *هذا الرد*; the plan feature said *تسجيلات حضور*, an
+attendance check-in). Her own action (checking in on a client) stays a verb: *pedir notícias, preguntar cómo sigue,
+nachfragen, الاطمئنان*. `LANG-11` rules fail on the loanword in pt-PT, es, fr, de, tr, id, hi and ar, and (a
+`CONTEXT_RULES` rule, which reads the English) on *seguimiento* in es / es-MX and *متابع* in ar where the English
+says check-in and not follow-up.
+
+**LANG-12 (decided 2026-11-26): the ten free clients are "free registrations" in every place** (glossary "free
+registration", D42): the paywall title, the Clients counter, the Home card and Help use one noun. it *registrazioni
+gratuite* (the paywall said *10 clienti gratuiti*); hi *मुफ़्त रजिस्ट्रेशन* in the app (Help said *पंजीकरण*, which stays for a licence registration in
+Credentials and in the legal texts' formal register); fr *dossiers gratuits* (LANG-02). Rules fail on it *clienti gratuiti* and hi
+*मुफ़्त पंजीकरण*.
+
+**LANG-13 (decided 2026-11-26): tr consent is *onam*, never *onay*.** The glossary said *Onam*, the health screens
+*Onaylar, Uygulama onayı, Fotoğraf onayı*. *Onam* is the salon's own word (*onam formu* for lasers, lashes, permanent
+make-up) and *onay* is already a booking's approval and confirmation (*Onaylandı, Onay bekliyor, Onayla*), so one
+screen said "approvals" for consents. Now *Sağlık ve onamlar, Onamlar, Uygulama onamı, Veli onamı, Fotoğraf onamı,
+Onam ekle, onam vermek*. A `CONTEXT_RULES` rule fails on *onay* where the English says consent(s).
+
+**LANG-02, health form (decided 2026-11-26):** a text about a form is never written with the client record's bare
+word: pt-BR, pt-PT *ficha de saúde*, es, es-MX *ficha de salud*, it *scheda sanitaria* ("Esta ficha de saúde não tem
+data", "Ficha de salud rellenada para un menor", "No se ha podido abrir una ficha de salud"); the form templates are
+*formulários*. A `CONTEXT_RULES` rule fails on bare *ficha* / *scheda* where the English says form and not record.
+it *schede* alone is the client records, so the visit records are *schede trattamento* in lists too.
+
+**LANG-14 (decided 2026-11-26): tr never puts a suffix or a question particle right after a name placeholder** (the
+legal rule of §4.6, now in the app): *mi / mı / mu / mü* follows the name's last vowel, so "Bu %@ mi?" is wrong for
+Burcu or Can. Write *Bu randevu %@ için mi?*, *%@ adlı müşterinin dosyasında*. A `LANG-14` rule fails on a particle
+after `%@` or `{name}`.
+
+**LANG-15 (decided 2026-11-26, copywriter w5-copy3): the booking link carries the booking page's word.** The link
+opens the page, and the page was already *halaman pemesanan / बुकिंग पेज / صفحة الحجز* in some forty keys, while the
+link was split between *tautan janji temu / अपॉइंटमेंट लिंक / رابط المواعيد* (the glossary) and *tautan pemesanan /
+बुकिंग लिंक / رابط الحجز* (Help, Account, onboarding, the Help page). Now id *tautan pemesanan*, hi *बुकिंग लिंक*, ar
+*رابط الحجز* everywhere (glossary rows "booking link" and the new "booking page"). On the client pages id *halaman janji
+temu* stays for the client's own appointment page (Bk-9), another page. `LANG-15` rules fail on the old forms, and es
+*registros gratis* fails in Spain (LANG-12: *registros gratuitos*; *gratis* is es-MX's word).
+
+**LANG-16 (decided 2026-11-26, translator w5-copy3): an iOS name is what iOS shows, in that language.** A text
+that names an iOS setting, section or button (the accessibility mail, the accessibility statement, an instruction)
+writes it as iOS 26 Settings writes it, checked against the strings of iOS's own AccessibilitySettings bundle (the
+simulator runtime on the Mac, not memory). **iOS 26 renamed Button Shapes to Show Borders** (*Mostrar Bordas, Mostrar
+bordas, Mostrar bordes, Contornos visibles, Mostra bordi, Afficher les contours, Rahmen einblenden, Sınırları Göster,
+Tampilkan Tepi, बॉर्डर दिखाएँ, إظهار الحدود*); the English master follows (a name, not a wording: the API is still
+`buttonShapesEnabled`). Names that memory got wrong: pt-PT *Controlo por manípulos, Negrito, Distinguir sem cor, Esbater
+luzes intermitentes*; es-MX *Negritas, Aumentar el contraste, Invertir (inteligente / clásico), Atenuar luces
+parpadeantes, Modo obscuro* (Apple's Latin American words); es *Atenuar las luces destellantes*; it *Modalità scura,
+Differenzia senza colore*; fr *Police plus grande, Obscurcir les flashs*; de *Ohne Farben differenzieren, Umkehren -
+Intelligent / - Klassisch, Flackerndes Licht dimmen*; tr *Anahtarla Denetim, Büyük Metin, Kontrastı Artır, Renk Olmadan
+Farklılaştır, Tersine Çevir, Soluklaştır*; id *Kontrol Pengalihan, Teks yang Lebih Besar, Tambah Kontras, Pembalikan,
+Cahaya Kilat*; hi *गति घटाएँ, पारदर्शिता घटाएँ, इंवर्ट, फ़्लैशिंग लाइट डिम करें*; ar *التعليق الصوتي* (VoiceOver), *التحكم
+بالصوت, التمييز دون لون, النمط الداكن*. With it, per language:
+
+- **Accessibility, the concept and iOS's section.** de *Barrierefreiheit* for the concept (the Help row, the web link,
+  *Erklärung zur Barrierefreiheit*, the BFSG word) and *Bedienungshilfen* only where the text means iOS's section (the
+  mail line *Aktive Bedienungshilfen*); ar the same split, *إمكانية الوصول* and *تسهيلات الاستخدام*. **hi says
+  *ऐक्सेसिबिलिटी* for both**, the word of iOS's Settings: *सुलभता* first reads as "easy to get" (सुलभ), which made
+  "सुलभता की समस्या" an availability problem. Glossary row "accessibility".
+- **hi share (glossary "share (share sheet)"):** a control or an instruction that opens the iOS share sheet says
+  *शेयर करें / शेयर हो गया*, iOS's own Share button; *साझा* stays for what the client can see in Bello Hub (*क्लाइंट के
+  साथ साझा*, shared products and photos) and for data that is never shared (*किसी के साथ साझा नहीं करता*). hi Undo is
+  iOS's *पहले जैसा करें*.
+- **tr buttons in the stem, sentences in *-in*.** A button, a row that acts, a link or a setting name is the bare stem,
+  as iOS and the app's neighbours write it (*Desteğe yaz, Geri bildirim gönder, Erişilebilirlik sorunu bildir, Saat seç,
+  Randevu al*); a heading or a sentence that asks something of the person is the polite *-in* (*Gün ve saat seçin,
+  Hangi ekranda olduğunuzu yazın*). The e-mails follow the same split.
+- **es-MX settings** are *opciones* in running text (*Opciones de accesibilidad activadas*): *Configuración* is the name
+  of the Settings app there and would read as one.
+- **fr apostrophe: one convention per surface.** The app writes the typographic *’* (as iOS's French does); the booking
+  pages and the legal files keep the straight *'* they are written in. A new string follows its surface.
+- **id "write to us"** is *Kirim email ke kami* where the channel is the inbox (D79); *Hubungi kami* stays for a
+  generic contact.
+
+`LANG-16` rules in scripts/check-strings.py fail on the old setting names (Button Shapes in every language, tr
+*Karşıtlığı Artır / Anahtar Denetimi*, id *Tingkatkan Kontras / Kontrol Alih*, ar *التحكم الصوتي / التمييز بدون لون*,
+hi *सुलभता / मोशन कम करें*) in the app, the booking pages, the e-mails and the legal texts, and (a `CONTEXT_RULES` rule)
+on hi *साझा* in a share-sheet control.
+
+**LANG-17 (decided 2026-11-27, translator w5-t7a): one "Mark as" verb per language, the one iOS uses.** iOS Mail and
+Podcasts say *पठित के रूप में चिह्नित करें* and *تمييز كمقروءة* (checked in the iOS 27.2 simulator runtime's
+MailVIPWidget and Podcasts bundles). The catalog had hi *चिह्नित* and *मार्क*, ar *تحديد*, *تعليم* and *وضع علامة* for the
+same act, one per screen. Now hi buttons say *<state> के रूप में चिह्नित करें* (*पूरा हुआ के रूप में चिह्नित करें*,
+*निपटाया गया के रूप में चिह्नित करें*) and toasts *<state> के रूप में चिह्नित* / *… चिह्नित नहीं हो सका*; ar buttons *تمييز
+كمكتمل / كمؤكَّد / كمعالَج*, toasts *تم التمييز كـ…* / *تعذّر التمييز كـ…*. Marking a no-show stays *تسجيل عدم الحضور*
+in ar (registering, not marking); *تحديد* stays for selecting. The other languages already had one verb each (glossary
+"mark as"). `LANG-17` rules fail on hi *मार्क* and ar *تعليم / وضع علامة / تحديد كم…*.
+
+**LANG-18 (decided 2026-11-27): hi the waitlist is *प्रतीक्षा सूची*.** It is iOS's word (7 uses against 2 for
+*वेटलिस्ट*), the screen title, the Alerts title and every booking page; *वेटलिस्ट* is the American "waitlist"
+transliterated, which Indian English does not say (it says waiting list). Glossary "waitlist"; the four app uses
+followed. The legal texts in force say *वेटलिस्ट* and keep it until their next version. A `LANG-18` rule fails on
+*वेटलिस्ट* in the app and the booking pages.
+
+**LANG-19 (decided 2026-11-27): hi archive is *आर्काइव***, the word iOS uses for archiving (*आर्काइव करें, आर्काइव किया
+गया*; a chip or a filter says *आर्काइव में*). The Clients screens said *संग्रहित*, which iOS uses for "stored" (passwords,
+data), so "Archived" read as "Saved". Glossary "archive"; a `CONTEXT_RULES` rule fails on *संग्रहित / संग्रहीत* where
+the English says archive.
+
+**LANG-20 (decided 2026-11-27): de a failure names its object or its action, never starts with *Konnte nicht*.** The
+iOS 27 German strings write "<Objekt> konnte nicht … werden" (337 short strings) or "<Vorgang> fehlgeschlagen" (736),
+and a subjectless "Konnte nicht …" only 8 times. So: *Foto konnte nicht gespeichert werden*, *Person konnte nicht von der
+Warteliste entfernt werden* (one person is *die Person*, §4.3), *Termin konnte nicht zur Buchungsseite hinzugefügt
+werden*; where the English says "it" and no short noun fits, the action: *Entfernen fehlgeschlagen*, *Hinzufügen zur
+Akte fehlgeschlagen*, *Markieren als erledigt fehlgeschlagen*, *Speichern für das nächste Mal fehlgeschlagen*. The second
+half of a two-part toast is an outcome (*Gespeichert · nicht zum Plan hinzugefügt*). A `LANG-20` rule fails on
+*Konnte nicht* at the start or after the ·.
+
+**LANG-21 (decided 2026-11-27): it the app writes the typographic apostrophe *’***, as iOS does (about 30,000
+Italian iOS strings with *’* against 300 with *'*): *un’email, l’attestato, dell’esportazione*. Same convention as
+French (LANG-16): the booking pages and the legal files keep the straight *'*; a new app string follows its surface
+(older app strings change when they are touched, not in bulk: a straight quote used as a quotation mark must become
+*“ ”*, not *’*). A `KEY_RULES` rule fails on a straight apostrophe in an fr or it toast.
+
+**LANG-22 (decided 2026-11-27): a treatment-plan toast says the glossary's full term in hi, tr and ar**
+(*ट्रीटमेंट प्लान सहेजा गया*, *Seans planı kaydedildi*, *تم حفظ خطة الجلسات*). A toast stands alone, and the bare *प्लान /
+Plan / خطة* is also the subscription (*आपका प्लान सक्रिय है*, toast.plan.active). pt, es, it and fr keep the bare word
+as the English master does (*Plano salvo*, *Piano salvato*; fr *Programme*), because there the subscription toast says
+*Seu plano / Il tuo piano* with a possessive. `KEY_RULES` rules require the full term in the plan toasts.
+
+**Toasts: one voice per language (translator w5-t7a, 2026-11-27).** The English pattern of
+docs/agent-notes/w5-t7a.md ("thing + participle", "Couldn't <verb> <object>", "outcome · what happens next") reads like
+this in each language, and every toast of the family follows it:
+
+| Language | Done | Problem | Waiting (second half, T1) |
+|---|---|---|---|
+| pt-BR | *Foto salva*, *Atendimento concluído* (agrees with the glossary noun) | *Não foi possível <verbo> <objeto>* | *vai quando a conexão voltar* |
+| pt-PT | *Fotografia guardada*; a visit agrees with *marcação* (*Marcada como confirmada*) or goes impersonal (*Mantém-se no horário atual*) | *Não foi possível …* | *segue quando a ligação voltar* |
+| es-MX / es | *Foto guardada*; es-MX *agregar*, es *añadir* | es-MX *No se pudo …*, es *No se ha podido …* | *cuando tengas internet* / *cuando tengas conexión* |
+| it | *Foto salvata* | *Impossibile <verbo> <oggetto>* | *quando torni online* |
+| fr | *Photo enregistrée* | *Impossible de …* | *dès le retour de la connexion* |
+| de | *Foto gespeichert* | LANG-20 | *sobald du online bist* |
+| tr | *Fotoğraf kaydedildi* (passive past) | *… -(y)AmAdI* (*kaydedilemedi*, *eklenemedi*) | *bağlantı gelince* |
+| id | *Foto tersimpan*, *… dihapus* | *… tidak bisa <di-verb>* (never *tidak dapat*) | *saat kamu online lagi* |
+| hi | *फ़ोटो सहेजी गई* (short form, agreeing with the noun) | *… नहीं … जा सका / हो सका* | *इंटरनेट आने पर* |
+| ar | *تم حفظ الصورة* (تم + verbal noun) | *تعذّر + verbal noun* | *عند عودة الاتصال* |
+
+Words that read as "now" are not used for a slot that stays where it was: fr *Horaire maintenu* (not *à l’heure
+actuelle*), id *jam semula*, hi *समय वही रखा गया*, ar *بقي الموعد في وقته*. "Your booking page" keeps the glossary noun in
+every language, also in a failure (*Não foi possível colocar sua página de agendamento no ar*); the toast may wrap to
+two lines (docs/plans/toasts.md), so the noun is never cut to save width.
+
+**Status words and smaller decisions (2026-11-26):**
+- hi *अपॉइंटमेंट* is feminine, as in the rest of the catalog (*बुक हो गई, रद्द कर दी गई, पिछली अपॉइंटमेंट, सहेजी गई*);
+  bk9.status.past stays *पिछली अपॉइंटमेंट*.
+- The booking page's past-visit status agrees with the other statuses and the glossary noun: pt-BR *Agendamento
+  passado* (Cancelado, Confirmado ...), pt-PT *Marcação passada* (Desmarcada, Confirmada ...). *Horário passado* reads
+  as "the time is over", *Visita passada* is not the Brazilian trade word.
+- A push about a client whose online booking is off covers both causes (paused by the no-show limit, stopped by her):
+  pt-BR *não está liberado para ele*, pt-PT / es-MX / es *não está disponível / no está disponible*, de *nicht
+  möglich*, ar *لا يتوفر له*; never *suspenso / desactivada / ausgeschaltet*, which name only one of them.
+- pt-BR "doesn't match the one on file": *não corresponde ao do cadastro* (*não confere com o cadastrado* is office
+  jargon). it a failed save says *Impossibile salvare. Riprova.*, like health.error.save.
+- tr a visit moved to another time is *taşındı* (*Randevu taşındı*), the verb of the button *Randevuyu taşı* and of the
+  cancellation policy; *Ertele* stays the reschedule action (glossary "reschedule"), because a moved visit can be
+  earlier and *ertelendi* says "postponed" (translator w5-t7a, 2026-11-27).
+- CSV headers are nouns where the English header leans on its value ("Every" + "4 weeks"): *Intervalo, Frecuencia,
+  Frequenza, Fréquence, Abstand, अंतराल, الفاصل بين الجلسات*; done sessions are *realizadas / svolte / réalisées /
+  Erledigte Sitzungen*.
+
+**de: the booking form's key is the *Formularschlüssel*** (glossary "form" = *Formular*; *Bogen* is the health form,
+*Gesundheitsfragebogen*): *Schlüssel des Buchungsformulars*, *Formularschlüssel ersetzen*, and the web form footer
+*Formularschlüssel {keyId}*, so the code she reads in the app and the one the client's page prints have one name.
+
+**E-mails are client texts (COPY-01 and every client rule).** firebase/functions/test/unit/emailLanguage.test.ts sends every
+e-mail, in all fourteen localizations, to scripts/check-client-texts.py, which applies the client rules of
+scripts/check-strings.py (the second COPY-01 rule included) plus its `CLIENT_ADDRESS`, the polite client address (de Sie,
+id Anda, tr siz) that the booking pages are checked with too. In e-mails the professional is the subject of third-person
+verbs (*ألغى {professional}*): Arabic's masculine generic there, as for the client (§4.3).
+
+### 4.6 Legal texts: address and register (LEGAL-REG, decided 2026-11-25)
+
+The terms are a contract with a business and carry the data processing agreement; the privacy policy is read by
+professionals and clients alike; the client notice and the data-request page are read by clients. So **every legal text,
+in every document, uses the address the language uses with clients**, which in each of these markets is also the register
+of a contract. In ten languages that is the app's own address; in German and Indonesian the legal texts are more formal
+than the app, on purpose:
+
+| Language | App to the professional | Every legal text (terms, privacy policy, client notice, data requests) | Why |
+|---|---|---|---|
+| de | *du* | **Sie** | German contracts between businesses, and every AVV, are written in *Sie*; she may hand the terms to her Steuerberater or a Datenschutzbeauftragter. Moving from an app's *du* to its contract's *Sie* is ordinary German practice and reads as care, not coldness; a *du* contract would make a business tool read like a consumer app. The privacy policy and the client texts are read by clients, who get *Sie* (§1). |
+| id | *kamu* | **Anda** | Indonesian contracts, policies and official texts use *Anda*; *kamu* in a contract reads like a chat. |
+| fr | *vous* | *vous* | already the register of a contract |
+| it | *tu* | *tu* | the Italian beauty trade and the client pages say *tu*; *Lei* in the terms would read like a bank and give one product two voices. The formality comes from the legal wording, not the pronoun. |
+| tr | *siz* | *siz* | already the register of a contract |
+| pt-PT | no *você*: the verb and *o seu* | the same | the formal third person is already the contract register |
+| pt-BR | *você* | *você* | Brazilian contracts with professionals say *você* |
+| es, es-MX, es-419 | *tú* | *tú* | the beauty trade uses *tú* with clients, and terms of *tú* brands say *tú*; never *usted* |
+| hi | आप | आप | |
+| ar | neutral (§4.1) | neutral (§4.1) | |
+| en, en-GB | *you* | *you* | |
+
+The link in the app that opens the terms says nothing about the address; the switch happens in the document.
+
+Rules for legal wording that came out of the native pass over hi, id, tr and ar (version 2026-11):
+
+- **Every language: no clinical words.** "Clinical information never reaches our servers" became "health answers and
+  client records never reach our servers" in every localization that said it (organizer, not clinician).
+- **tr:** never a case suffix on `{{PROFESSIONAL_NAME}}` (*'in*, *'e*, *'dir*): its vowel harmony depends on the name
+  (Ayşe'nin, Ahmet'in). Write "{{PROFESSIONAL_NAME}} tarafından", "{{PROFESSIONAL_NAME}} ile", "kendi iPhone'unda", or put
+  the suffix on a noun. A token is *belirteç* (not *jeton*); a request that lapses *düşer* (not *serbest bırakılır*);
+  "Availability" of a service is *hizmetin sürekliliği* (*erişilebilirlik* is accessibility). The treatment in running
+  text is *işlem*, because *uygulama* is the app in the same sentence; the glossary compound *uygulama kaydı* stays.
+- **id:** a request accepted is *disetujui* (*diterima* is "received", which the same list also says); a request that
+  lapses *otomatis gugur*; the UU PDP terms: *Pengendali / Prosesor Data Pribadi*, *data pribadi yang bersifat spesifik*,
+  *kegagalan pelindungan data pribadi*, *dasar pemrosesan*; formal verbs (*memberikan*, *menggunakan*), no sentence that
+  starts with a numeral.
+- **hi:** *ट्रीटमेंट*, never *उपचार* (§4.4, LANG-03);
+  "compromised" is *सर्वर में सेंध लगना*, never the calque *समझौता होना*; the Act is named "डिजिटल व्यक्तिगत डेटा संरक्षण
+  अधिनियम, 2023 (DPDP अधिनियम)", its roles *डेटा फ़िड्यूशियरी* and *भारतीय डेटा संरक्षण बोर्ड*; *रिमाइंडर* as on the
+  booking pages; a copy is *कॉपी*.
+- **Facts, every language (LEGAL-FACT).** A text says what the code does, in the words of legal/README.md's facts sheet.
+  For a minor, the parent or guardian **fills in the health form for them and gives the young person's name** (the form
+  shows its questions and adds a name field, `web/src/routes/form/payload.ts`); never "the form asks only the minor's
+  name". Terms section 7.3 keeps the US master's processor clause, "retain or use it outside providing the service", in
+  every localization that follows the master (en, pt-BR, es-MX, es-419, tr, id, hi, ar); the European ones carry the GDPR
+  article 28 wording ("unless the law requires it") instead.
+- **tr:** the professional is *uzman* in every document (LANG-03), never *profesyonel*.
+- **ar:** the roles are named once with the Saudi PDPL terms in brackets, *المتحكّم (جهة التحكم)* and *المعالِج (جهة
+  المعالجة)*, then the short form; the keyed fingerprint is *بصمة رقمية مولَّدة بمفتاح سري*; replies reach *عنوان الدعم*
+  (an inbox), not *فريق الدعم*; no gendered second person (§4.1), so the past "you paid" is *المبالغ المدفوعة عن حسابك*.
+
+`scripts/check-legal-status.py` applies to the newest version of the four documents in use the client-text style rules of
+`scripts/check-strings.py` (loaded from that file, one owner: glossary words per region, LANG-01 gender, COPY-01 Arabic
+address and punctuation, no gender slashes) and its own `LEGAL_STYLE` list: the LEGAL-REG address per language above,
+the Turkish placeholder suffix, Turkish *profesyonel*, Hindi *उपचार*, the clinical words in every language and the
+LEGAL-FACT phrases above (the minor's form, and the section 7.3 clause it requires per localization in `LEGAL_REQUIRED`). Older versions are history a
+professional may have accepted and are never rewritten, so they are not checked.
+
 
 ## 5. Profession catalog
 
@@ -92,7 +510,7 @@ Fixed choices (do not drift): `pt-PT` *marcação, desmarcar, telemóvel*; `pt-B
 
 ## 8. Legal texts (`LEGAL-REVIEW`)
 
-**D55:** consents are the professional's own business; the app only records their status. Bello Hub writes no consent, treatment-agreement, photo-consent or guardian text, so the three consent documents below are no longer produced, shipped or shown anywhere (the 2026-10 drafts stay in `legal/` as history only). The app bundle holds no legal text at all: `BelloHub/Resources/Legal/` and `scripts/sync-legal-resources` / `check-legal-resources` are gone; the app's own consent strings are the `health.consent.*` and `consent.*` keys of `Config/Locale/strings/s4-health-forms.json` (a status record, never a text to sign).
+**D55:** consents are the professional's own business; the app only records their status. Bello Hub writes no consent, treatment-agreement, photo-consent or guardian text, so the three consent documents below are no longer produced, shipped or shown anywhere (the 2026-10 drafts stay in `legal/` as history only). The app bundles only the terms and the privacy policy, copied flat into `BelloHub/Resources/Legal/` by `scripts/sync-legal-resources.sh` and checked by `scripts/check-legal-resources.sh` (`legal/STATUS.md`); it bundles no consent text; the app's own consent strings are the `health.consent.*` and `consent.*` keys of `Config/Locale/strings/s4-health-forms.json` (a status record, never a text to sign).
 
 Stored as versioned documents `legal/<doc>/<localization>/<version>.md`, rendered in the app and on the web, referenced by `textVersion`. **All fourteen localizations get provisional drafts**, but because the legal frameworks differ, write them in **region sets**: Brazil (`pt-BR`, LGPD), Portugal (`pt-PT`), Spain (`es`), Mexico (`es-MX`), Latin America (`es-419`, generic with country notes), United States (`en`), English-speaking markets (`en-GB`, UK GDPR), Italy, France, Germany, Turkey, Indonesia, India (`hi` and `en-GB`), Arabic markets (`ar`). Each draft is marked in file headers and `legal/STATUS.md` (`draft | reviewed`, reviewer, date); the professional-facing app does not show "draft". Start with Brazil and the European core and write them most carefully (D36).
 

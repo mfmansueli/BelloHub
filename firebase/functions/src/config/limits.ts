@@ -16,7 +16,8 @@ export const RATE = {
   holdIp: perHour(20),
   emailCodeEmail: perHour(5),
   emailCodeIp: perHour(10),
-  emailCodeOwnerDay: perDay(300),
+  /** SEC-01: under the project's daily e-mail budget (D77), so one page cannot spend every professional's codes. */
+  emailCodeOwnerDay: perDay(40),
   emailCodeVerifyEmail: perHour(10),
   createBookingIp: perHour(10),
   createBookingPhone: perHour(5),
@@ -25,11 +26,16 @@ export const RATE = {
   unverifiedIp: perDay(5),
   unverifiedEmail: perDay(3),
   unverifiedPhone: perDay(3),
-  unverifiedOwnerDay: perDay(50),
+  /** SEC-06: each one holds her time and sends a push, so about ten a day (was 50). */
+  unverifiedOwnerDay: perDay(10),
   /** "Forget this device". */
   forgetDeviceIp: perHour(20),
+  /** JOURNEY-08: the per-client pause check a returning browser makes before the e-mail code. */
+  bookingGateIp: perHour(60),
   /** Emails about bookings (confirmation, approval, change) per professional, to protect cost and sender reputation. */
-  bookingEmailOwnerDay: perDay(500),
+  bookingEmailOwnerDay: perDay(30),
+  /** SEC-01: e-mails of any kind one address receives in a day, so nobody can aim the sender at one inbox. */
+  emailRecipientDay: perDay(12),
   findBookingsIp: perHour(10),
   findBookingsPhone: perHour(5),
   waitlistIp: perHour(5),
@@ -62,11 +68,38 @@ export const PHONE_AUTH_MAX_AGE_SECONDS = 600;
 
 export const MAX_MANAGE_TOKENS_PER_BOOKING = 5;
 /** `mintManageLink` returns the same link for this long, so opening the message sheet twice does not use up a token. */
+/**
+ * WORK-06: how long after her cancellation of a link visit the server still restores it. The app offers the undo for
+ * 15 minutes (`AppointmentTransitions.undoWindow`); the server allows longer so an undo queued offline still lands.
+ */
+export const OWNER_RESTORE_MINUTES = 60;
+
 export const MANAGE_LINK_REUSE_MINUTES = 30;
-/** An unverified (WhatsApp) request waits at most this long for her answer, then the time is released. */
-export const UNVERIFIED_REQUEST_HOURS = 24;
+/**
+ * An unverified (WhatsApp) request waits at most this long for her answer, then the time is released. SEC-06: 4 hours
+ * (was 24), so requests nobody proved cannot keep a day of her calendar; a real client who wrote to her is answered
+ * well within it, and she can still book the time by hand.
+ */
+export const UNVERIFIED_REQUEST_HOURS = 4;
+/** CROSS-SYSTEM-12: a verified request she never answers is released after this long (or at the visit's start). */
+export const VERIFIED_REQUEST_HOURS = 48;
+/** WEB-05: how long a purged booking's personal link still leads the client to her booking page (LapsedLinkDoc). */
+export const LAPSED_LINK_DAYS = 180;
+/**
+ * D62-10: how long an address she left keeps leading to her new one (and stays reserved for her). The app promises it
+ * in the address-change warning: contracts/limits.json carries the same number for both sides (sharedLimits.test.ts).
+ */
+export const MOVED_SLUG_DAYS = 365;
+/** JOURNEY-07 (SV-03): a paused client's try to book stays for her this long after the last one (BookingAttemptDoc). */
+export const BOOKING_ATTEMPT_DAYS = 30;
+/** At most one push per paused client per this many hours, however often she tries. */
+export const BOOKING_ATTEMPT_PUSH_HOURS = 24;
 /** Unverified requests one phone or one e-mail may have waiting with one professional at the same time. */
 export const MAX_PENDING_UNVERIFIED_PER_CONTACT = 2;
+/** SEC-06: unverified requests one caller's address (an IPv6 /64) may have waiting with one professional. */
+export const MAX_PENDING_UNVERIFIED_PER_IP = 1;
+/** SEC-06: live soft holds one caller's address may keep on one professional's calendar at the same time. */
+export const MAX_LIVE_HOLDS_PER_IP = 3;
 /** A trusted-device token (returning clients skip the code) lives this long and is never renewed. */
 export const TRUSTED_DEVICE_DAYS = 90;
 /** Trusted devices kept per e-mail and page; a new one replaces the oldest. */

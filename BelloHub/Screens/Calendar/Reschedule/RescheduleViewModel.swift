@@ -15,6 +15,8 @@ final class RescheduleViewModel {
     enum Phase: Equatable {
         case loading
         case notFound
+        /// The visit no longer holds its time (completed, a no-show or cancelled): it cannot be moved.
+        case closed
         case choosing
         case moved(Appointment)
     }
@@ -29,7 +31,6 @@ final class RescheduleViewModel {
     private(set) var context = SchedulingContext.empty
     /// Her services, for the extra and processing time of each visit (D56).
     private(set) var services: [Service] = []
-    var messagesClient = true
     private(set) var errorMessage: String?
     private(set) var saveErrorMessage: String?
     private(set) var isSaving = false
@@ -105,7 +106,8 @@ final class RescheduleViewModel {
     var hasOccupiedTime: Bool { warnings.contains { $0.preventsBooking } }
 
     var canConfirm: Bool {
-        start != nil && appointment != nil && !hasOccupiedTime && !isSaving
+        guard let appointment, start != nil, !hasOccupiedTime, !isSaving else { return false }
+        return AppointmentTransitions.canMoveOrCancel(appointment)
     }
 
     /// True when the chosen time is not the visit's current one.
@@ -127,6 +129,10 @@ final class RescheduleViewModel {
                 return
             }
             appointment = found
+            guard AppointmentTransitions.canMoveOrCancel(found) else {
+                phase = .closed
+                return
+            }
             if let repository = vault.repository {
                 client = try? await repository.client(id: found.clientID)
                 services = (try? await repository.services()) ?? []
@@ -183,6 +189,10 @@ final class RescheduleViewModel {
             appointment = moved
             phase = .moved(moved)
             return true
+        } catch AppointmentTransitions.Refusal.closed {
+            // Closed in the meantime (another screen, or the server's answer): say so instead of "try again".
+            phase = .closed
+            return false
         } catch {
             saveErrorMessage = String(interface: LocalizedStringResource(
                 "reschedule.error.save",

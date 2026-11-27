@@ -1,10 +1,11 @@
 // The frame every screen shares: the top bar, the one centred column, the sticky action bar and the brand line.
 
-import type { ComponentChildren, JSX } from 'preact';
-import { useEffect } from 'preact/hooks';
+import type { ComponentChildren, JSX, RefObject } from 'preact';
+import { useEffect, useLayoutEffect, useRef } from 'preact/hooks';
 
 import type { ProfessionalLite } from '../api/types';
-import { useT } from '../i18n';
+import { useI18n, useT } from '../i18n';
+import { hasLegal } from '../legal';
 import { BrandMark, Icon } from './Icon';
 import { Link } from './Button';
 import { focusAfterNavigation, type Route } from '../app/router';
@@ -80,15 +81,59 @@ interface ScreenProps {
   readonly top?: ComponentChildren;
   readonly bar?: ComponentChildren;
   readonly children: ComponentChildren;
+  /**
+   * The one help slot (WCAG 3.2.6 Consistent Help): the way to reach the professional when it is not the page's own
+   * action (`MessagePro`, the "Questions?" row, or the calm line when she has no number). Always the end of the main
+   * area, after the page's content and before the brand line, on every page that has it.
+   */
+  readonly help?: ComponentChildren;
+  /** The brand line at the very end; pages with a help slot pass it here so it stays after the slot. */
+  readonly footer?: boolean;
   /** Stagger the blocks in (docs/09 section 3.1). */
   readonly rise?: boolean;
 }
 
-export function Screen({ top, bar, children, rise = true }: ScreenProps): JSX.Element {
-  const t = useT();
+/**
+ * WCAG 2.4.11 (Focus Not Obscured): keeps `--bar-block-size` on the root at the sticky bar's height, so the root's
+ * `scroll-padding-block-end` (base.css) scrolls a focused field clear of the bar. Set through the CSSOM, which the
+ * page's `style-src 'self'` allows (only style attributes in markup are refused).
+ */
+function useBarSize(barRef: RefObject<HTMLDivElement>, present: boolean): void {
   useEffect(() => {
+    const root = document.documentElement;
+    const bar = barRef.current;
+    if (!present || bar === null || typeof ResizeObserver === 'undefined') {
+      root.style.removeProperty('--bar-block-size');
+      return;
+    }
+    const update = (): void => {
+      root.style.setProperty('--bar-block-size', `${Math.ceil(bar.getBoundingClientRect().height)}px`);
+    };
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(bar);
+    return () => {
+      observer.disconnect();
+      root.style.removeProperty('--bar-block-size');
+    };
+  }, [barRef, present]);
+}
+
+export function Screen({ top, bar, children, help, footer = false, rise = true }: ScreenProps): JSX.Element {
+  const t = useT();
+  const barRef = useRef<HTMLDivElement>(null);
+  const hasBar = bar !== undefined && bar !== null;
+  useBarSize(barRef, hasBar);
+  // A new step announces itself: focus goes to its heading. In a layout effect, so it lands in the same task as the
+  // render and never after she (or an autofill) is already in a field: as a plain effect it ran after paint, which on
+  // a slow or busy device could be after the first keystroke, moving focus out of the field and losing what she typed
+  // (seen as the rare WebKit timeout on the code step, w3-webcal.md:82 and w4-web.md:87). A field that already has
+  // focus keeps it.
+  useLayoutEffect(() => {
     if (!focusAfterNavigation.pending) return;
     focusAfterNavigation.pending = false;
+    const active = document.activeElement;
+    if (active instanceof HTMLElement && active !== document.body && document.getElementById('main')?.contains(active) === true) return;
     (document.getElementById('page-title') ?? document.getElementById('main'))?.focus({ preventScroll: true });
   }, []);
   return (
@@ -96,10 +141,16 @@ export function Screen({ top, bar, children, rise = true }: ScreenProps): JSX.El
       {top}
       <main id="main" class={`content${rise ? ' rise' : ''}`} tabIndex={-1}>
         {children}
+        {help === undefined || help === null || help === false ? null : (
+          <div class="help-slot" data-testid="help-slot">
+            {help}
+          </div>
+        )}
+        {footer ? <Footer /> : null}
       </main>
-      {bar !== undefined && bar !== null ? (
+      {hasBar ? (
         // A named region, so the action bar is a landmark like the header and the main area (axe "region").
-        <div class="bar bar-rise" role="region" aria-label={t('common.actions')}>
+        <div ref={barRef} class="bar bar-rise" role="region" aria-label={t('common.actions')}>
           {bar}
         </div>
       ) : null}
@@ -122,12 +173,28 @@ export function useDocumentTitle(title: string | null): void {
   }, [title]);
 }
 
+/** The brand line, then the accessibility statement (EAA: every client page reaches it, wave 5 AX-S, D95), then the
+ * Impressum where the page's language has one (German: DDG § 5 asks that it be reachable from every page, D105). */
 export function Footer(): JSX.Element {
   const t = useT();
+  const { locale } = useI18n();
   return (
+    // One brand line, so the help slot stays the last thing before it (3.2.6, help-slot.spec.ts); it wraps when narrow.
     <div class="by">
       <BrandMark />
       <span>{t('common.by')}</span>
+      <span aria-hidden="true">·</span>
+      <Link to={{ kind: 'accessibility' }} class="by-link" testId="footer-accessibility">
+        {t('info.link.accessibility')}
+      </Link>
+      {hasLegal('impressum', locale) ? (
+        <>
+          <span aria-hidden="true">·</span>
+          <Link to={{ kind: 'impressum' }} class="by-link" testId="footer-impressum">
+            {t('info.link.impressum')}
+          </Link>
+        </>
+      ) : null}
     </div>
   );
 }

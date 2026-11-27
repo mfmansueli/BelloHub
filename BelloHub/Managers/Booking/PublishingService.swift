@@ -11,22 +11,18 @@ import Observation
 /// `@Environment(PublishingService.self)`.
 ///
 /// Rules it keeps:
-/// - **She decides.** Nothing is published until she taps "Go online" (`goOnline()`); after that every change to her
-/// page
-///   is published by itself, a moment after she stops editing (debounced), one publish at a time (queued), and only
-/// when
-///   the payload differs from what the server already has (idempotent).
+/// - **She decides.** Nothing is published until she taps "Go online" (`goOnline()`); after that every change to
+///   her page is published by itself, a moment after she stops editing (debounced), one publish at a time (queued),
+///   and only when the payload differs from what the server already has (idempotent).
 /// - **Honest offline.** A failed publish never pretends. The state says what failed (`PublishFailure`), the page on
-/// the
-///   server stays as it was, and a retryable failure is tried again by itself after a growing pause, or at once with
-///   `retry()`.
+///   the server stays as it was, and a retryable failure is tried again by itself after a growing pause, or at once
+///   with `retry()`.
 /// - **Clinical data never travels.** The payloads come from `PublishPayloads`, which only knows the public page.
 /// - **Nothing outlives the session.** `clear()` runs on lock and sign-out; whether she is "online" is kept per user in
 ///   `UserDefaults` so a relaunch resumes publishing without asking again.
 ///
 /// There is no unpublish function on the server: `stop()` publishes the page as "not taking bookings" (D15's pause,
-/// with
-/// no return date) and stops publishing changes; `goOnline()` reverses it.
+/// with no return date) and stops publishing changes; `goOnline()` reverses it.
 @MainActor
 @Observable
 final class PublishingService {
@@ -35,11 +31,16 @@ final class PublishingService {
     private(set) var lastPublishedAt: Date?
     /// The server account, after the first `ensureAccount` of this session.
     private(set) var account: AccountInfo?
+    /// The failed publishes that carried her change (toasts.md S69), read by `PublishFailureToaster`.
+    let changeFailures = PublishChangeFailures()
 
     /// The booking server, shared with the screens that only need the address check.
     @ObservationIgnored let repository: any BookingRepository
 
     @ObservationIgnored private let source: any PublishingSource
+    /// Her inbox key generations, for replacing the form key and for following a replacement made on another iPhone.
+    /// Nil in previews and in the publishing tests that do not look at the key.
+    @ObservationIgnored private let keys: (any InboxKeyRotating)?
     @ObservationIgnored private let defaults: UserDefaults
     @ObservationIgnored private let now: @Sendable () -> Date
     @ObservationIgnored private let debounce: Duration
@@ -57,6 +58,8 @@ final class PublishingService {
     @ObservationIgnored private var keyVerified = false
     /// The page serves a key that is not hers: nothing is published until she retries.
     @ObservationIgnored private var keyMismatch = false
+    /// The served key was compared with her later generations this session (`adoptServedGeneration`).
+    @ObservationIgnored private var servedGenerationChecked = false
     @ObservationIgnored private var isDirty = false
     @ObservationIgnored private var syncTask: Task<Void, Never>?
     @ObservationIgnored private var debounceTask: Task<Void, Never>?
@@ -66,6 +69,7 @@ final class PublishingService {
     init(
         repository: any BookingRepository,
         source: any PublishingSource,
+        keys: (any InboxKeyRotating)? = nil,
         defaults: UserDefaults = .standard,
         now: @escaping @Sendable () -> Date = { Date() },
         debounce: Duration = .seconds(2),
@@ -74,6 +78,7 @@ final class PublishingService {
     ) {
         self.repository = repository
         self.source = source
+        self.keys = keys
         self.defaults = defaults
         self.now = now
         self.debounce = debounce
@@ -95,6 +100,8 @@ final class PublishingService {
             // The page was online last time: assume it still is until a publish says otherwise.
             isLive = true
             state = .publishing(wasOnline: true)
+        } else if wasStopped {
+            state = .stopped
         }
         listenTask = Task { [weak self, source] in
             for await _ in source.changes() {
@@ -124,7 +131,9 @@ final class PublishingService {
         attempt = 0
         keyVerified = false
         keyMismatch = false
+        servedGenerationChecked = false
         isDirty = false
+        changeFailures.reset()
         account = nil
         lastPublishedAt = nil
         state = .notOnline
@@ -132,8 +141,9 @@ final class PublishingService {
 
     /// Sign-out: also forgets that she was online, so the next person to sign in on this phone starts offline.
     func clearForSignOut(userID: String) {
-        if defaults.string(forKey: DefaultsKey.publishingOnlineUserID) == userID {
-            defaults.removeObject(forKey: DefaultsKey.publishingOnlineUserID)
+        for key in [DefaultsKey.publishingOnlineUserID, DefaultsKey.publishingStoppedUserID]
+        where defaults.string(forKey: key) == userID {
+            defaults.removeObject(forKey: key)
         }
         clear()
     }
@@ -149,6 +159,7 @@ final class PublishingService {
         guard let userID else { return }
         wantsOnline = true
         defaults.set(userID, forKey: DefaultsKey.publishingOnlineUserID)
+        defaults.removeObject(forKey: DefaultsKey.publishingStoppedUserID)
         await syncNow()
     }
 
@@ -160,12 +171,14 @@ final class PublishingService {
     func retryAsync() async {
         retryTask?.cancel()
         keyMismatch = false
+        changeFailures.rearm()
         await syncNow()
     }
 
     /// Takes the page out of service: it stays at its address but says it is not taking bookings, and changes are no
     /// longer published. Returns whether the server accepted it; on a failure she is still online and the state says
-    /// why.
+    /// why. It never depends on what she has switched on: a page with no active service is taken offline with the
+    /// services it already shows (BUSINESS-SETUP-02).
     @discardableResult
     func stop() async -> Bool {
         guard userID != nil else { return false }
@@ -173,25 +186,26 @@ final class PublishingService {
         debounceTask?.cancel()
         if !isLive {
             forgetWanting()
-            state = .notOnline
+            state = wasStopped ? .stopped : .notOnline
             return true
         }
         state = .publishing(wasOnline: true)
         do {
             let inputs = try await source.inputs(now: now())
-            var request = PublishPayloads.profile(inputs, now: now())
-            request.profile.booking.acceptingBookings = false
-            request.profile.booking.pausedUntil = nil
+            let request = PublishPayloads.offlineProfile(
+                inputs, now: now(), previousServices: lastProfile?.profile.services ?? []
+            )
             try await repository.publishProfile(request)
         } catch {
             state = .error(Self.failure(for: error), wasOnline: true)
             return false
         }
         forgetWanting()
+        if let userID { defaults.set(userID, forKey: DefaultsKey.publishingStoppedUserID) }
         isLive = false
         lastProfile = nil
         lastAvailability = nil
-        state = .notOnline
+        state = .stopped
         return true
     }
 
@@ -239,13 +253,22 @@ final class PublishingService {
         state = .publishing(wasOnline: isLive)
         do {
             let inputs = try await source.inputs(now: now())
-            if let blocker = PublishPayloads.blocker(inputs) {
+            // The go-online requirements gate only the first publish; a live page always gets her latest changes.
+            if let blocker = PublishPayloads.blocker(inputs, pageExists: isLive) {
                 state = .error(blocker, wasOnline: isLive)
                 return
             }
-            let profile = PublishPayloads.profile(inputs, now: now())
+            let profile = PublishPayloads.profile(
+                inputs, now: now(), previousServices: lastProfile?.profile.services ?? []
+            )
             let availability = PublishPayloads.availability(inputs, now: now())
+            changeFailures.begin(profile, availability, confirmed: (lastProfile, lastAvailability))
             try await ensureAccountAndAddress(inputs)
+            if try await adoptServedGeneration() {
+                // Her page already uses a later key of hers: build the page again with it.
+                await publishOnce()
+                return
+            }
             if profile != lastProfile {
                 try await repository.publishProfile(profile)
                 lastProfile = profile
@@ -259,22 +282,67 @@ final class PublishingService {
             isLive = true
             attempt = 0
             lastPublishedAt = now()
-            state = profile.profile.booking.acceptingBookings
-                ? .online : .paused(until: profile.profile.booking.pausedUntil)
+            changeFailures.succeeded()
+            if let reason = PublishPayloads.closedReason(inputs) {
+                state = .blocked(reason)
+            } else {
+                state = profile.profile.booking.acceptingBookings
+                    ? .online : .paused(until: profile.profile.booking.pausedUntil)
+            }
         } catch {
             fail(with: Self.failure(for: error))
         }
     }
 
+    private func fail(with failure: PublishFailure) {
+        if failure == .keyMismatch { keyMismatch = true }
+        state = .error(failure, wasOnline: isLive)
+        changeFailures.failed()
+        if failure == .addressTaken { claimedSlug = nil }
+        guard failure.isRetryable, wantsOnline else { return }
+        let delay = retryDelays[min(attempt, retryDelays.count - 1)]
+        attempt += 1
+        retryTask = Task { [weak self, sleeper] in
+            try? await sleeper(delay)
+            guard !Task.isCancelled else { return }
+            Task { await self?.syncNow() }
+        }
+    }
+
+    /// She took this page offline from this phone, and has not gone online since.
+    private var wasStopped: Bool {
+        guard let userID else { return false }
+        return defaults.string(forKey: DefaultsKey.publishingStoppedUserID) == userID
+    }
+
+    private func forgetWanting() {
+        wantsOnline = false
+        defaults.removeObject(forKey: DefaultsKey.publishingOnlineUserID)
+    }
+}
+
+// MARK: - Account, address and served key
+
+/// In the same file as the class so these reach its private state (what the server already has this session).
+extension PublishingService {
+    /// The server account as the setup starts (ENTRY-05): idempotent, so a returning professional is recognized and
+    /// keeps her address. Nil offline or on any failure: the setup then goes on as a first day.
+    func setupAccount(countryCode: String, locale: String) async -> AccountInfo? {
+        try? await knownAccount(countryCode: countryCode, locale: locale)
+    }
+
+    /// The account of this session, asked of the server once.
+    private func knownAccount(countryCode: String, locale: String) async throws -> AccountInfo {
+        if let account { return account }
+        let info = try await repository.ensureAccount(countryCode: countryCode, locale: locale)
+        account = info
+        claimedSlug = info.slug
+        return info
+    }
+
     /// The server needs an account before anything else, and the address under her name before the page.
     private func ensureAccountAndAddress(_ inputs: PublishInputs) async throws {
-        if account == nil {
-            let info = try await repository.ensureAccount(
-                countryCode: inputs.profile.regionCode, locale: inputs.profile.appLocaleID
-            )
-            account = info
-            claimedSlug = info.slug
-        }
+        _ = try await knownAccount(countryCode: inputs.profile.regionCode, locale: inputs.profile.appLocaleID)
         guard let slug = inputs.setup.slug, slug != claimedSlug else { return }
         try await repository.claimSlug(slug)
         claimedSlug = slug
@@ -290,23 +358,42 @@ final class PublishingService {
         }
         keyVerified = true
     }
+}
 
-    private func fail(with failure: PublishFailure) {
-        if failure == .keyMismatch { keyMismatch = true }
-        state = .error(failure, wasOnline: isLive)
-        if failure == .addressTaken { claimedSlug = nil }
-        guard failure.isRetryable, wantsOnline else { return }
-        let delay = retryDelays[min(attempt, retryDelays.count - 1)]
-        attempt += 1
-        retryTask = Task { [weak self, sleeper] in
-            try? await sleeper(delay)
-            guard !Task.isCancelled else { return }
-            Task { await self?.syncNow() }
-        }
+// MARK: - Form key
+
+/// In the same file so it reaches the publisher's private state (what was published and verified this session).
+extension PublishingService {
+    /// Replaces her form key when she thinks someone else has it (docs/BREACH-PLAN.md section 4, D51): the next
+    /// generation's key goes to the server marked as a compromise, so the old key stops accepting forms at once, and
+    /// becomes current here only after the server took it. Forms sealed to the old key still open on this iPhone.
+    /// Returns the new key; throws what the server or the vault answered, with nothing changed.
+    @discardableResult
+    func replaceInboxKey() async throws -> InboxPublicKey {
+        guard let keys else { throw PublishSourceError.locked }
+        let replacement = try keys.replacementInboxKey()
+        try await repository.updateInboxKey(replacement.key, compromised: true)
+        try keys.adoptInboxGeneration(replacement.generation)
+        // The server already put the new key on her page; the next publish sends it again and checks what is served.
+        keyMismatch = false
+        keyVerified = false
+        lastProfile = nil
+        if wantsOnline { await syncNow() }
+        return replacement.key
     }
 
-    private func forgetWanting() {
-        wantsOnline = false
-        defaults.removeObject(forKey: DefaultsKey.publishingOnlineUserID)
+    /// Once per session, before the first publish: a page serving a later generation of her own key (replaced on
+    /// another iPhone, or on this one before a restore from the 12 words) makes that generation current here, so the
+    /// app never sends back a key the server closed as compromised. Only her seed derives those keys, so a match is
+    /// hers; anything else is left to the integrity check after the publish.
+    private func adoptServedGeneration() async throws -> Bool {
+        guard !servedGenerationChecked, let keys, let slug = claimedSlug else { return false }
+        servedGenerationChecked = true
+        guard let served = try await repository.servedInboxKey(slug: slug),
+              let generation = try keys.inboxGeneration(forKeyID: served.keyId),
+              generation > keys.inboxGeneration else { return false }
+        try keys.adoptInboxGeneration(generation)
+        lastProfile = nil
+        return true
     }
 }

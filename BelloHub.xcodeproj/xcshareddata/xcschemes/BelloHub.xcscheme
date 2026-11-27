@@ -66,6 +66,9 @@
          <TestPlanReference
             reference = "container:Config/TestPlans/UISmoke.xctestplan">
          </TestPlanReference>
+         <TestPlanReference
+            reference = "container:Config/TestPlans/Audit.xctestplan">
+         </TestPlanReference>
       </TestPlans>
    </TestAction>
    <LaunchAction

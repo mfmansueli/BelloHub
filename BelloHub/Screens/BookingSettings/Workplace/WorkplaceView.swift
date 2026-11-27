@@ -15,8 +15,10 @@ struct WorkplaceView: View {
 
     @Environment(\.locale) private var locale
 
-    init(editor: BookingSetupEditor, businessRegion: String) {
-        _viewModel = State(initialValue: WorkplaceViewModel(editor: editor, businessRegion: businessRegion))
+    init(editor: BookingSetupEditor, businessRegion: String, toasts: ToastService? = nil) {
+        _viewModel = State(initialValue: WorkplaceViewModel(
+            editor: editor, businessRegion: businessRegion, toasts: toasts
+        ))
     }
 
     private var countries: [String] {
@@ -86,22 +88,16 @@ struct WorkplaceView: View {
     }
 
     private var countryRow: some View {
-        HStack(spacing: Spacing.row) {
-            Text("workplace.country").font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                .frame(maxWidth: .infinity, alignment: .leading)
-            Picker(selection: $viewModel.countryCode) {
-                ForEach(countries, id: \.self) { code in
-                    Text(verbatim: WorkplaceCountries.name(code, locale: locale)).tag(code)
-                }
-            } label: {
-                Text("workplace.country")
+        MenuRow(
+            title: "workplace.country", selection: $viewModel.countryCode,
+            value: WorkplaceCountries.name(viewModel.countryCode, locale: locale)
+        ) {
+            ForEach(countries, id: \.self) { code in
+                Text(verbatim: WorkplaceCountries.name(code, locale: locale)).tag(code)
             }
-            .pickerStyle(.menu)
-            .tint(Palette.roseText)
-            .accessibilityIdentifier("workplace.countryPicker")
         }
+        .accessibilityIdentifier("workplace.countryPicker")
         .padding(.horizontal, Spacing.md)
-        .frame(minHeight: 56)
         .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
     }
 

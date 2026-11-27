@@ -13,10 +13,15 @@ struct AccountContentView: View {
 
     @Environment(\.locale) private var locale
     @Environment(BookingSetupService.self) private var bookingSetup
+    @Environment(BookingSyncService.self) private var bookingSync: BookingSyncService?
+    @Environment(SessionService.self) private var session: SessionService?
 
-    init(profile: ProfileService, account: AccountService, session: SessionService, onSignOut: @escaping () -> Void) {
+    init(
+        profile: ProfileService, account: AccountService, session: SessionService, toasts: ToastService? = nil,
+        onSignOut: @escaping () -> Void
+    ) {
         _viewModel = State(initialValue: AccountViewModel(
-            profile: profile, account: account, session: session, signOut: onSignOut
+            profile: profile, account: account, session: session, toasts: toasts, signOut: onSignOut
         ))
     }
 
@@ -44,6 +49,7 @@ struct AccountContentView: View {
                 Button(action: viewModel.save) { Text("account.save") }
                     .disabled(!viewModel.canSave)
                     .accessibilityIdentifier("account.saveButton")
+                    .keyboardShortcut(.defaultAction)
             }
         }
         .confirmationDialog(
@@ -53,7 +59,11 @@ struct AccountContentView: View {
                 .accessibilityIdentifier("account.signOutConfirmButton")
             Button(role: .cancel) {} label: { Text("common.cancel") }
         } message: {
-            Text("more.signOut.confirmMessage")
+            // TS-06 (E16): the changes sign-out would delete are counted here; the words are `SignOutWarning`'s.
+            Text(verbatim: SignOutWarning.message(
+                String(interface: LocalizedStringResource("more.signOut.confirmMessage")),
+                unsentChanges: session?.user.map { bookingSync?.unsentChangeCount(userID: $0.id) ?? 0 } ?? 0
+            ))
         }
         .sheet(isPresented: deletionSheetBinding) {
             DeleteAccountSheet(viewModel: viewModel)
@@ -101,11 +111,13 @@ struct AccountContentView: View {
         }
     }
 
-    /// What she cannot change here: her phone (sign-in), profession (setup) and the booking address.
+    /// What she cannot change here: her phone (sign-in; none with Apple), profession (setup) and the booking address.
     private var factsSection: some View {
         SettingsSection(title: "account.section.details") {
             ListCard(dividerInset: Spacing.md) {
-                factRow("account.field.phone", value: phoneText, identifier: "account.phoneRow")
+                if viewModel.showsSignInPhone {
+                    factRow("account.field.phone", value: phoneText, identifier: "account.phoneRow")
+                }
                 factRow("account.field.profession", value: professionText, identifier: "account.professionRow")
                 bookingLinkRow
             }
@@ -118,7 +130,7 @@ struct AccountContentView: View {
                 NavigationLink(value: MoreRoute.languageRegion) {
                     MoreRow(
                         icon: .globe, tint: .sage, title: Text("account.row.languageRegion"),
-                        subtitle: Text(verbatim: regionText), showsChevron: true
+                        subtitle: Text(spoken: regionText, locale: locale), showsChevron: true
                     )
                 }
                 .buttonStyle(.plain)

@@ -6,11 +6,12 @@
 import Foundation
 
 /// The one secondary card of Home (routine-a item 4): how many clients the queue suggests reaching out to (check-ins
-/// after a visit, returns, clients not back lately, birthdays) and the first few, each with the reason of its row.
+/// after a visit, reaction notes to follow up, returns, clients not back lately, birthdays) and the first few, each
+/// with the reason of its row.
 /// Reminders and unfinished visits are not counted here: Home lists them under "Today". Pure.
 struct HomeReachOut: Equatable, Sendable {
     static let previewCount = 2
-    static let kinds: Set<FollowUpKind> = [.postVisit, .returnDue, .notBack, .birthday]
+    static let kinds: Set<FollowUpKind> = [.reactionFollowUp, .postVisit, .returnDue, .notBack, .birthday]
 
     /// Clients with at least one of those reasons.
     let count: Int

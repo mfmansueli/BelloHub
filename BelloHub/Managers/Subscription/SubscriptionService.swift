@@ -19,24 +19,34 @@ final class SubscriptionService: SubscriptionStatusProviding {
     private(set) var isLoadingOffers = false
     /// The store could not list the products (no storefront, no network).
     private(set) var offersErrorMessage: String?
+    /// When a purchase came back `.pending` (Ask to Buy, the bank's check), kept across launches when `defaults` is
+    /// given; cleared once a plan is proven.
+    private(set) var pendingSince: Date?
 
     private let provider: any SubscriptionProviding
     private let verifier: any SubscriptionVerifying
     private let now: @Sendable () -> Date
+    private let defaults: UserDefaults?
     private var updates: Task<Void, Never>?
 
     /// The app passes `StoreKitSubscriptionProvider` and `DeviceSubscriptionVerifier`; DEBUG launches pass a scripted
     /// store (`preview`, UI tests).
+    /// `defaults` keeps a pending purchase across launches (the app passes its suite; nil keeps it in memory).
     init(
         provider: any SubscriptionProviding, verifier: any SubscriptionVerifying,
-        now: @escaping @Sendable () -> Date = { Date() }
+        now: @escaping @Sendable () -> Date = { Date() }, defaults: UserDefaults? = nil
     ) {
         self.provider = provider
         self.verifier = verifier
         self.now = now
+        self.defaults = defaults
+        pendingSince = defaults?.object(forKey: DefaultsKey.planPendingPurchaseAt) as? Date
     }
 
     var hasActivePlan: Bool { state.hasActivePlan }
+    /// A purchase is waiting for someone's approval (`PendingPurchase`).
+    var isPurchasePending: Bool { PendingPurchase.isWaiting(since: pendingSince, now: now(), state: state) }
+    var knowsPlan: Bool { state != .unknown }
 
     // MARK: - Lifecycle
 
@@ -65,6 +75,7 @@ final class SubscriptionService: SubscriptionStatusProviding {
         do {
             let entitlements = try await provider.entitlements()
             state = await verifier.verify(entitlements, now: now())
+            if state.hasActivePlan { notePending(nil) }
         } catch {
             state = await verifier.cachedState(now: now()) ?? .none
         }
@@ -95,6 +106,7 @@ final class SubscriptionService: SubscriptionStatusProviding {
     func purchase(_ period: PlanPeriod) async throws -> PurchaseOutcome {
         let outcome = try await provider.purchase(period)
         if outcome == .purchased { await refreshState() }
+        if outcome == .pending { notePending(now()) }
         return outcome
     }
 
@@ -106,11 +118,28 @@ final class SubscriptionService: SubscriptionStatusProviding {
         return hasActivePlan ? .purchased : .nothingToRestore
     }
 
-    func manageSubscription() async {
-        await provider.showManageSubscriptions()
+    /// Opens the system's "Manage subscription" sheet. Returns false when it could not be shown.
+    @discardableResult
+    func manageSubscription() async -> Bool {
+        do {
+            try await provider.showManageSubscriptions()
+            return true
+        } catch {
+            return false
+        }
     }
 
     // MARK: - Private
+
+    private func notePending(_ date: Date?) {
+        guard pendingSince != date else { return }
+        pendingSince = date
+        if let date {
+            defaults?.set(date, forKey: DefaultsKey.planPendingPurchaseAt)
+        } else {
+            defaults?.removeObject(forKey: DefaultsKey.planPendingPurchaseAt)
+        }
+    }
 
     private static var unavailableMessage: String {
         String(interface: LocalizedStringResource(

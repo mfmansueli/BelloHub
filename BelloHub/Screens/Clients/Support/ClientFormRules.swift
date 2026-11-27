@@ -8,17 +8,17 @@ import Foundation
 /// The rules of the new-client and edit-client forms with no UI: what is wrong with a draft, how a draft becomes a
 /// `Client`, and whether a draft changed. One owner (CLAUDE.md section 2): the screens and the ViewModel only ask here.
 ///
-/// A name is required. The phone is optional, but a phone she typed has to be a real number: it is normalized to
-/// international form with the **business region** as the default country (a number with `+` or `00` keeps its own),
-/// and the problem is shown next to the field. An email is optional and only checked lightly: the app never mails
-/// anyone, so a strict check would only turn a harmless typo into a blocked save.
+/// A name is required. A new client needs a phone, typed twice (D62-2); an edit may clear it. The phone has to be a
+/// real number: it is normalized to international form with the **business region** as the default country (a number
+/// with `+` or `00` keeps its own), and the problem is shown next to the field. The e-mail is optional (D62-2, CLI-02):
+/// only an e-mail she typed has to be confirmed, and it is only checked lightly, so a strict check never turns a
+/// harmless typo into a blocked save.
 struct ClientFormRules: Sendable {
     enum Issue: Hashable, Sendable {
         case nameMissing
         case phoneMissing
         case phone(PhoneNormalizer.Failure)
         case phoneMismatch
-        case emailMissing
         case emailInvalid
         case emailMismatch
         case birthday(BirthdayInput.Problem)
@@ -66,11 +66,7 @@ struct ClientFormRules: Sendable {
             }
         }
 
-        if draft.email.isEmpty {
-            if original == nil {
-                found.append(.emailMissing)
-            }
-        } else {
+        if !draft.email.isEmpty {
             if !Self.isPlausibleEmail(draft.email) { found.append(.emailInvalid) }
             if draft.confirmEmail.isEmpty || draft.email.lowercased() != draft.confirmEmail.lowercased() {
                 found.append(.emailMismatch)

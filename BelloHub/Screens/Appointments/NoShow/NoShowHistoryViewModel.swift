@@ -30,13 +30,19 @@ final class NoShowHistoryViewModel {
     private let appointments: AppointmentService
     private let profile: ProfileService
     private let setup: BookingSetupService
+    /// Where "Allow online booking again" goes on the server (`BookingSyncService`); nil without a booking server.
+    private let onlineBooking: (any OnlineBookingSwitching)?
+    private let toasts: ToastService
     private let now: @Sendable () -> Date
 
     init(
         clientID: UUID, vault: VaultService, appointments: AppointmentService, profile: ProfileService,
-        setup: BookingSetupService, now: @escaping @Sendable () -> Date = { Date() }
+        setup: BookingSetupService, onlineBooking: (any OnlineBookingSwitching)? = nil,
+        toasts: ToastService = ToastService(), now: @escaping @Sendable () -> Date = { Date() }
     ) {
         self.clientID = clientID
+        self.onlineBooking = onlineBooking
+        self.toasts = toasts
         self.vault = vault
         self.appointments = appointments
         self.profile = profile
@@ -51,6 +57,13 @@ final class NoShowHistoryViewModel {
     var offersReset: Bool {
         guard let client, let status else { return false }
         return status.limitReached || client.onlineBookingStopped
+    }
+
+    /// After "Allow online booking again": whether the booking page has it yet (waiting, failed, or no phone to send it
+    /// by). Nil before she taps it, or without a booking server.
+    var onlineBookingState: OnlineBookingSendState? {
+        guard didReset, let onlineBooking else { return nil }
+        return onlineBooking.onlineBookingState(phone: client?.phoneE164)
     }
 
     // MARK: - Actions
@@ -97,6 +110,8 @@ final class NoShowHistoryViewModel {
             didReset = false
             await loadAsync()
             actionErrorMessage = nil
+            // W26: the chip changes in place; VoiceOver hears it.
+            toasts.announce(AgendaToast.forgiven, haptic: true)
         } catch {
             actionErrorMessage = String(interface: LocalizedStringResource("noShowHistory.error.save"))
         }
@@ -108,7 +123,12 @@ final class NoShowHistoryViewModel {
     }
 
     func resetCountAsync() async {
-        guard !isWorking, var updated = client, let repository = vault.repository else { return }
+        guard !isWorking, var updated = client else { return }
+        guard let repository = vault.repository else {
+            // W27: the vault is closed (locked, unavailable): it used to do nothing.
+            toasts.show(AgendaToast.countResetFailed, kind: .problem)
+            return
+        }
         isWorking = true
         defer { isWorking = false }
         updated.noShowCountResetAt = now()
@@ -116,12 +136,25 @@ final class NoShowHistoryViewModel {
         updated.stopReason = nil
         do {
             try await repository.save(updated)
+            sendAllowAgain(phone: updated.phoneE164)
             didReset = true
             await loadAsync()
             actionErrorMessage = nil
+            // W27: the notice says it in place; VoiceOver hears it.
+            toasts.announce(AgendaToast.countReset, haptic: true)
         } catch {
             actionErrorMessage = String(interface: LocalizedStringResource("noShowHistory.error.save"))
         }
+    }
+
+    /// Sends "Allow online booking again" once more after the booking page refused it.
+    func retryOnlineBooking() {
+        guard let phone = client?.phoneE164, !phone.isEmpty else {
+            // W28: online booking goes by phone number; without one the retry used to do nothing.
+            toasts.show(AgendaToast.needsPhone, kind: .problem)
+            return
+        }
+        sendAllowAgain(phone: phone)
     }
 
     func dismissActionError() {
@@ -129,6 +162,11 @@ final class NoShowHistoryViewModel {
     }
 
     // MARK: - Private
+
+    private func sendAllowAgain(phone: String?) {
+        guard let phone, !phone.isEmpty else { return }
+        onlineBooking?.allowOnlineBookingAgain(phone: phone)
+    }
 
     private func apply(client loaded: Client, history: [Appointment]) {
         client = loaded

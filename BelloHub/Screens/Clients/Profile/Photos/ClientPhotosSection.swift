@@ -7,7 +7,8 @@ import SwiftUI
 
 /// "Photos": every photo of the client, grouped by the visit it belongs to and named by that visit's day and service.
 /// A kind filter narrows them; "Compare" lets her pick any two, from the same visit or from different ones, and opens
-/// them side by side. Photos stay private unless she shared one; nothing here changes who can see them.
+/// them side by side. Any other tap opens the photo viewer (CLI-09) on that photo, paging through the ones shown.
+/// Photos stay private unless she shared one.
 struct ClientPhotosSection: View {
     let timeline: ClientTimeline
     let formatters: Formatters
@@ -15,6 +16,8 @@ struct ClientPhotosSection: View {
     let loadThumbnail: (Photo) async -> Data?
     let onOpenVisit: (VisitSummary) -> Void
     let onCompare: (Photo, Photo) -> Void
+    /// The tapped photo and the photos shown, in order, for the viewer.
+    let onOpenPhoto: (Photo, [Photo]) -> Void
 
     @State private var kind: PhotoKind?
     @State private var isComparing = false
@@ -105,11 +108,11 @@ struct ClientPhotosSection: View {
         if let visit = group.visit {
             Button { onOpenVisit(visit) } label: {
                 HStack(spacing: Spacing.xs) {
-                    Text(verbatim: groupTitle(visit))
+                    Text(spoken: groupTitle(visit), locale: locale)
                         .font(Typography.metaStrong)
                         .foregroundStyle(Palette.ink)
                         .multilineTextAlignment(.leading)
-                    Image(icon: .forward).font(.system(size: 12, weight: .semibold)).foregroundStyle(Palette.ink2)
+                    Image(icon: .forward).iconFont(12, weight: .semibold).foregroundStyle(Palette.ink2)
                         .accessibilityHidden(true)
                 }
                 .frame(minHeight: Spacing.touchTarget)
@@ -153,6 +156,7 @@ struct ClientPhotosSection: View {
             defaultValue: "\(photo.kind.title.resolved(in: locale)), \(formatters.shortDate(photo.takenAt))"
         ).localized(in: locale)))
         .accessibilityAddTraits(isPicked ? .isSelected : [])
+        .accessibilityHint(isComparing ? Text(verbatim: "") : Text("clientRecord.photos.openHint"))
         .accessibilityIdentifier("clientRecord.photos.photo.\(photo.id.uuidString)")
     }
 
@@ -165,7 +169,7 @@ struct ClientPhotosSection: View {
 
     private func tap(_ photo: Photo, in group: PhotoGroup) {
         guard isComparing else {
-            if let visit = group.visit { onOpenVisit(visit) }
+            onOpenPhoto(photo, PhotoGroup.groups(from: timeline, kind: kind).flatMap(\.photos))
             return
         }
         if let index = picked.firstIndex(of: photo) {

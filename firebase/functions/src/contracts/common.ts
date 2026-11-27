@@ -14,7 +14,7 @@ export const LocaleSchema = z.enum(LOCALES);
 /** Routes of the web app and words that must never be a professional's address (docs/10 section 2). */
 export const RESERVED_SLUGS: ReadonlySet<string> = new Set([
   'm', 'p', 'api', 'admin', 'app', 'www', 'help', 'support', 'static', 'assets', 'login', 'auth', 'bookings', 'book',
-  'status', 'privacy', 'terms', 'legal', 'about'
+  'status', 'privacy', 'terms', 'legal', 'about', 'accessibility', 'impressum'
 ]);
 
 /** A required, cleaned, non-empty string of at most `max` characters. */

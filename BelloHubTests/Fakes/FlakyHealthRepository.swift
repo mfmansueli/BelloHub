@@ -53,8 +53,10 @@ actor FlakyHealthRepository: HealthRepository {
 
     func deleteClient(id: UUID) async throws { await vault.deleteClient(id: id) }
 
-    func mergeClient(keeping keptID: UUID, merging mergedID: UUID) async throws -> Client {
-        try await vault.mergeClient(keeping: keptID, merging: mergedID)
+    func mergeClient(
+        keeping keptID: UUID, merging mergedID: UUID, takingFromMerged: Set<ClientMergeField>
+    ) async throws -> Client {
+        try await vault.mergeClient(keeping: keptID, merging: mergedID, takingFromMerged: takingFromMerged)
     }
 
     func registrationLedger() async throws -> [RegistrationLedgerEntry] { await vault.registrationLedger() }
@@ -89,6 +91,8 @@ actor FlakyHealthRepository: HealthRepository {
     }
 
     func sessionPlans(for clientID: UUID) async throws -> [SessionPlan] { await vault.sessionPlans(for: clientID) }
+
+    func allSessionPlans() async throws -> [SessionPlan] { await vault.allSessionPlans() }
 
     func save(_ plan: SessionPlan) async throws { await vault.save(plan) }
 

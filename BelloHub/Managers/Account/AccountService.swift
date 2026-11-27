@@ -15,6 +15,9 @@ import Observation
 final class AccountService {
     private(set) var isDeleting = false
     private(set) var errorMessage: String?
+    /// The account was deleted and this iPhone wiped: the root ends the session and shows the done screen over
+    /// Welcome, whatever happens to the sheet she started from. Cleared when she leaves that screen.
+    private(set) var completedDeletion: AccountDeletionOutcome?
 
     private let vault: VaultService
     private let keyManager: KeyManager
@@ -45,7 +48,9 @@ final class AccountService {
         defer { isDeleting = false }
         do {
             let outcome = try await serverOutcome(for: request)
-            try await wipeDevice()
+            try await wipeDevice(.accountDeleted)
+            defaults.set(request.userID, forKey: DefaultsKey.deletedAccountUserID)
+            completedDeletion = outcome
             return outcome
         } catch {
             errorMessage = String(interface: LocalizedStringResource(
@@ -58,6 +63,27 @@ final class AccountService {
 
     func dismissError() {
         errorMessage = nil
+    }
+
+    /// How many confirmed online visits still to come deleting would cancel (ENTRY-04), for the offer step. Nil when
+    /// the server could not say (offline): the step then says nothing rather than a wrong number.
+    func upcomingBookingsToCancel() async -> Int? {
+        try? await deleter.upcomingBookingsToCancel()
+    }
+
+    /// She read the done screen.
+    func acknowledgeDeletion() {
+        completedDeletion = nil
+    }
+
+    /// Erases the workspace another Apple ID left on this iPhone (D-B): the vault and the account's local settings go,
+    /// her server account is not touched (the signed-in user is someone else). The seed stays in the Keychain: it is
+    /// an iCloud Keychain item, and deleting it from here could remove the key of that professional's other iPhone
+    /// (ASSUMPTION-3 in docs/agent-notes/flow-session.md). With iCloud sync on (D102) the deletions also reach the
+    /// iCloud this iPhone is signed in to, as the confirmation says; the synced zone itself is not deleted
+    /// (`VaultWipeScope.workspaceErased`). Throws when the vault could not be emptied.
+    func eraseWorkspaceOnThisIPhone() async throws {
+        try await wipeDevice(.workspaceErased)
     }
 
     // MARK: - Private
@@ -77,11 +103,13 @@ final class AccountService {
         return outcome
     }
 
-    private func wipeDevice() async throws {
+    /// Deleting the account also removes the seed from her iCloud Keychain, so a copy CloudKit has not deleted yet
+    /// (offline) cannot be opened by anyone.
+    private func wipeDevice(_ scope: VaultWipeScope) async throws {
         guard let repository = vault.repository else { throw VaultRepositoryError.unavailable }
-        try await repository.wipeEverything()
+        try await repository.wipeEverything(scope)
         keyManager.lock()
-        try keyStore.deleteSeed()
+        if scope == .accountDeleted { try keyStore.deleteSeed() }
         for key in DefaultsKey.clearedOnAccountDeletion {
             defaults.removeObject(forKey: key)
         }

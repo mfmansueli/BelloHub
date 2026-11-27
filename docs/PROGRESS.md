@@ -3,12 +3,22 @@
 This file is the memory across context resets. Read it first in every session; update it at the end of every stage and whenever something notable happens. Humans read it to see what happened while they were away.
 
 ## Open questions for humans (top = most urgent)
+Updated 2026-11-26 (wave 5, DC-03). The owner's list of what only he can do is `docs/14-HUMAN-TASKS.md` ("What is
+left for you"); the launch questions and his answers of 2026-11-26 are in `docs/plans/wave-5.md` §7 (D77-D81).
 Nothing here blocks the build; each item has a safe default in use.
 
-1. **Only one Firebase project exists, not three; the owner decided (D43) that `bello-hub` is the dev environment.** **Done by the owner on 2026-10-08:** Blaze billing linked, default Storage bucket created (EU location, production-mode rules), Auth Phone provider enabled with the SMS region allow-list for the ten wave-1 countries (BR, PT, ES, IT, FR, DE, AT, CH, GB, IE), budget alert created, APNs authentication key uploaded to Firebase Cloud Messaging (the owner reported it; a real push test waits for the S8 iOS integration). **Still open (not blocking):** the Cloud Functions API turns on at the first deploy, later a custom domain (the site is served at `bello-hub.web.app` meanwhile), an email-provider key, and a separate `prod` project before launch. Original note: **Only one Firebase project exists, not three.** `firebase projects:list` (logged in as the owner's account) shows a single project, `bello-hub` (number 73917800030), with one iOS app (`com.bellohub`). The brief expects `dev`, `staging` and `prod`. What I did: created the `(default)` Firestore database in `eur3` in `bello-hub` and deployed deny-all rules there, nothing else, because I cannot tell which environment it is meant to be. What I need: either create `dev` and `staging` (H4) or tell me `bello-hub` is dev. Until then every backend test runs on the emulators and nothing but deny-all rules is deployed (ASSUMPTION-1).
-2. **Default Storage bucket: created by the owner on 2026-10-08.** (Was: not created.) Needs the Firebase console (Blaze plan) or `gcloud`, which is not installed on this Mac. `storage.rules` is committed (deny all). H4.
-3. **Crashlytics removed (FYI, ASSUMPTION-2).** `docs/04-ARCHITECTURE.md` section 8 says no Analytics and no Crashlytics in v1, so I removed the Crashlytics product, its dSYM build phase, the crash-policy code and tests, and the README section the scaffold had. If Mateus wants crash reports, the proposal is MetricKit (S12) rather than a third-party SDK that can carry log text.
-4. **`gh` is not logged in** and `origin` is `git@github.com:mfmansueli/BelloHub.git`. Pushing branches works only if this Mac's SSH key has access; opening pull requests needs `gh auth login` (H17).
+1. **Production Firebase: waits for the owner (D78).** Everything stays on the dev project `bello-hub` (D43) until he
+   sends the production project; then one switch in code (wave 5 LP-01, LP-07). Blocks only the submission.
+2. **Resend plan: free at launch (D77).** Paid once there are customers; monitoring watches the daily send count. Still
+   open: his own booking with a Gmail and an Outlook address, and the Resend DPA (docs/14 item 12, wave 5 OW-01).
+3. **iCloud sync of the vault (D2): not decided for v1.** CloudKit is off (`AppDependencies`); every text says the
+   records stay on the iPhone and its backup. Ship it in v1 (wave 5 LP-08) or in the first update.
+4. **Export compliance** (sealed mailbox, HPKE): keep "no non-exempt encryption" or declare exempt encryption (wave 5 §7
+   question 4).
+
+Closed since S0: one Firebase project, declared dev (D43); the Storage bucket (created 2026-10-08); `gh` logged in with
+push access (H17); Crashlytics removed for good (docs/04 §8), crash visibility through MetricKit is wave 5 LP-04; the
+support inbox stays the Appolium Labs Gmail (D79); the UK opens with the booking page and no UK representative (D81).
 
 ## Owner decisions made during the build
 | Date | Decision | Effect on the work |
@@ -21,7 +31,8 @@ Nothing here blocks the build; each item has a safe default in use.
 | 2026-10-10 | **D56 Smart slots** (owner's request "se a profissional tem serviços com tempos variados… fazer melhor", spec `docs/tasks/smart-slots.md`): anchored start times, per-service prep/clean-up/processing time, a slot interval setting and "Keep my day compact" with an honest fallback. | Built on `build/v1` after S9 (notes `docs/agent-notes/smart-slots.md`); deployed to dev. |
 | 2026-10-12 | **Device-test feedback (owner on his iPhone 15 Pro):** (1) no word may break in the middle in any language; (2) the visit form specialized per niche with quick answers to tap, free text kept; (3) **D60** health forms are her own papers: 4.5 becomes a folder, the in-app questionnaire is removed; (4) the Home avatar opens a quick access sheet. | `FittingRow`/`FittingGrid` replace the accessibility-size stacking; catalog `tags`, `reactionTags`, `aftercareTags` in all 14 catalogs (research in `docs/agent-notes/record-fields-by-niche.md`); health-form records reuse the consent record (D55); `QuickAccessSheet` opens the More screens. Built without a compiler: the owner builds on his Mac. |
 
-**Plan item L (legal drafting pass), right after S2, done 2026-10-08 (98 drafts, see the stage log):** for every market, the terms and data processing agreement, privacy policy, client notice, health-form consent, photo consent, guardian consent and data-subject-request wording, written as carefully as possible in the language of each region set (`docs/07-LOCALIZATION.md` section 8), versioned under `legal/<doc>/<localization>/<version>.md`, with `legal/STATUS.md` and `scripts/check-legal-status.sh`. Refined in S11 once the screens that show them exist. Marked `LEGAL-REVIEW` in the headers, never claiming compliance (`docs/06` section 12).
+**Plan item L (legal drafting pass), right after S2, done 2026-10-08 (98 drafts, see the stage log):** for every market, the terms and data processing agreement, privacy policy, client notice, health-form consent, photo consent, guardian consent (no longer produced since D55: the
+consents are the professional's own) and data-subject-request wording, written as carefully as possible in the language of each region set (`docs/07-LOCALIZATION.md` section 8), versioned under `legal/<doc>/<localization>/<version>.md`, with `legal/STATUS.md` and `scripts/check-legal-status.sh`. Refined in S11 once the screens that show them exist. Marked `LEGAL-REVIEW` in the headers, never claiming compliance (`docs/06` section 12).
 
 ## Risk register (what opening before legal review leaves open; owner accepted under D40)
 | Risk | Where | Mitigation already in the design | Still open |
@@ -31,46 +42,50 @@ Nothing here blocks the build; each item has a safe default in use.
 | EU trader status for subscriptions | EU storefronts | Instructions in H16 | The owner must declare it in App Store Connect; Apple does not allow skipping it |
 | Gulf health-data residency (UAE Federal Law 2/2019, Saudi PDPL) | `SA`, `AE` | No clinical data on servers; only ciphertext in transit for up to 30 days | `healthDataResidency` is `blocking-until-reviewed` in `regions.json`; the owner decides |
 | French health-data hosting certification (HDS) | `FR` | Servers cannot read the sealed envelopes | Unconfirmed whether HDS applies |
-| German and Austrian legal notice (Impressum) | `DE`, `AT` | An optional "legal notice" text on the public page is planned as a design addition | The professional must fill it in |
+| German and Austrian legal notice (Impressum) | `DE`, `AT` | Bello Hub's own Impressum (`legal/impressum/de`, `/impressum`, the de row of Privacy and security; D105, w5-imp) with the operator's postal address | A professional's own Impressum for her business page is still hers: no field for it on the booking page yet |
 | Minors | All | Guardian flow (D17) and per-country wording in the drafts | Age thresholds differ per country |
 | WhatsApp automation and SMS | All | Manual-first sending, SMS allow-list (D31, D37) | Meta onboarding (H13) if automation is wanted |
+| UK GDPR Art. 27 representative | `GB` | The operator is in the EU; the UK opens with the booking page | None appointed; the owner accepts the risk and appoints one if the app grows there (D81) |
 
 ## Market readiness (keep current; mirrors `legal/STATUS.md`)
+Waves follow D65 (English first, then Brazil, then the rest; `regions.json` `wave`, docs/16 §1). Updated 2026-11-26.
+
 | Wave | Market | Language(s) | Strings read by a native | Legal texts reviewed | Open in App Store Connect |
 |---|---|---|---|---|---|
-| 1 | Brazil | pt-BR | no | no | no |
-| 1 | Portugal | pt-PT | no | no | no |
-| 1 | Spain | es | no | no | no |
-| 1 | Italy | it | no | no | no |
-| 1 | France | fr | no | no | no |
-| 1 | Germany, Austria, Switzerland | de | no | no | no |
-| 1 | United Kingdom, Ireland | en-GB | no | no | no |
-| 2 | Mexico | es-MX | no | no | no |
-| 2 | United States | en | no | no | no |
-| 2 | Latin America (AR, CO, CL, PE...) | es-419 | no | no | no |
-| 2 | Australia, New Zealand, South Africa | en-GB | no | no | no |
+| 1 | United States | en | no | no | no |
+| 1 | United Kingdom, Ireland | en-GB | no | no | no (the UK opens at launch with no UK representative, D81) |
+| 1 | Australia, New Zealand, South Africa | en-GB | no | no | no |
+| 2 | Brazil | pt-BR | no | no | no |
+| 3 | Portugal | pt-PT | no | no | no |
+| 3 | Spain | es | no | no | no |
+| 3 | Italy | it | no | no | no |
+| 3 | France | fr | no | no | no |
+| 3 | Germany, Austria, Switzerland | de | no | no | no |
+| 3 | Mexico | es-MX | no | no | no |
+| 3 | Latin America (AR, CO, CL, PE...) | es-419 | no | no | no |
 | 3 | India | hi, en-GB | no | no | no |
 | 3 | Turkey | tr | no | no | no |
 | 3 | Indonesia | id | no | no | no |
-| 4 | Saudi Arabia | ar | no | no | no |
-| 4 | United Arab Emirates | ar | no | no | no |
+| 4 | Saudi Arabia | ar | no | no | no (closed until the residency opinion) |
+| 4 | United Arab Emirates | ar | no | no | no (closed until the residency opinion) |
 
 Under D40 and D41 the first two columns are not gates: the owner opens markets by his own judgement (H15). They stay `no` because it is true.
 
 ### Market readiness by localization (S11, 2026-10-10)
+The counts are those of S11; the wave column follows D65 (updated 2026-11-26). Later waves added keys: `scripts/check-strings.sh --final` gives today's numbers.
 Strings: all 2,232 app keys + 5 permission texts + 401 booking-page keys present, style-checked and `needs_review` (no native reader, D41). Templates: 16 message kinds (`docs/strings/message-templates.json`) and 7 emails. Professions: 9 per catalog, `check-professions.sh` green. Legal: `2026-10-2` drafts of terms+DPA, privacy policy, client notice, data requests (`draft`, not reviewed). Screenshots: `LocalizationScreenshotUITests` (15 key screens per localization, 213 PNGs in `build/screenshots/s11/`, not committed; green on 2026-10-10 in 33 min, plus Arabic mirroring and the double-length pseudolanguage; navigation titles measured by `NavigationTitleFitTests`).
 
 | Localization | Wave | Strings | Templates | Professions | Legal set | Review doc | Screenshots |
 |---|---|---|---|---|---|---|---|
-| `pt-BR` | 1 | complete, needs native read | 16 + 7 emails | 9 | LGPD set | `docs/review/pt-BR.md` | 15 screens, no clipped text |
-| `pt-PT` | 1 | complete, needs native read | 16 + 7 | 9 | GDPR core + PT annex | `docs/review/pt-PT.md` | 15 screens, no clipped text |
-| `es` | 1 | complete, needs native read | 16 + 7 | 9 | GDPR core + ES annex | `docs/review/es.md` | 15 screens, no clipped text |
-| `it` | 1 | complete, needs native read | 16 + 7 | 9 | GDPR core + IT annex | `docs/review/it.md` | 15 screens, no clipped text |
-| `fr` | 1 | complete, needs native read | 16 + 7 | 9 | GDPR core + FR annex | `docs/review/fr.md` | 15 screens, no clipped text |
-| `de` | 1 | complete, needs native read | 16 + 7 | 9 | GDPR core + DE annex (AT, CH notes) | `docs/review/de.md` | 15 screens, no clipped text |
+| `pt-BR` | 2 | complete, needs native read | 16 + 7 emails | 9 | LGPD set | `docs/review/pt-BR.md` | 15 screens, no clipped text |
+| `pt-PT` | 3 | complete, needs native read | 16 + 7 | 9 | GDPR core + PT annex | `docs/review/pt-PT.md` | 15 screens, no clipped text |
+| `es` | 3 | complete, needs native read | 16 + 7 | 9 | GDPR core + ES annex | `docs/review/es.md` | 15 screens, no clipped text |
+| `it` | 3 | complete, needs native read | 16 + 7 | 9 | GDPR core + IT annex | `docs/review/it.md` | 15 screens, no clipped text |
+| `fr` | 3 | complete, needs native read | 16 + 7 | 9 | GDPR core + FR annex | `docs/review/fr.md` | 15 screens, no clipped text |
+| `de` | 3 | complete, needs native read | 16 + 7 | 9 | GDPR core + DE annex (AT, CH notes) | `docs/review/de.md` | 15 screens, no clipped text |
 | `en-GB` | 1 | derived from en + 34 overrides | 16 + 7 | 9 | GDPR core + UK annex (IE, AU, NZ, ZA notes) | `docs/review/en-GB.md` | 15 screens, no clipped text |
-| `en` | 1/2 | source language | 16 + 7 | 9 | US set | `docs/review/en.md` | 15 screens, no clipped text |
-| `es-MX` | 2 | complete, needs native read | 16 + 7 | 9 | LFPDPPP set | not yet (wave 2) | 15 screens, no clipped text |
+| `en` | 1 | source language | 16 + 7 | 9 | US set | `docs/review/en.md` | 15 screens, no clipped text |
+| `es-MX` | 3 | complete, needs native read | 16 + 7 | 9 | LFPDPPP set | not yet (wave 2) | 15 screens, no clipped text |
 | `es-419` | 2 | derived from es-MX + overrides | 16 + 7 | 9 | Latin America set | not yet | 15 screens, no clipped text |
 | `tr` | 3 | complete, needs native read | 16 + 7 | 9 | KVKK set | not yet | 15 screens, no clipped text |
 | `id` | 3 | complete, needs native read | 16 + 7 | 9 | PDP set | not yet | 15 screens, no clipped text |
@@ -103,8 +118,54 @@ Read by `scripts/check-strings.sh --final` (S11): a `needs_review` string is all
 ## Baseline (untouched scaffold, before any S0 edit)
 `scripts/test.sh full`: `** TEST SUCCEEDED **`. 9 unit tests in 4 suites (Swift Testing) and 1 UI test (`LaunchUITests`), 0 failures.
 
+## RESUME HERE (2026-11-26, flow waves; supersedes older resume notes below)
+Branch `flow-completeness` (not main, nothing pushed) is the truth; plan in docs/flows/plan.md, decisions D61-D71.
+- Wave 3 merged (w3-server, w3-settings, w3-work, w3-entry, w3-legal, w3-lang, w3-lang2, w3-webcal): fast 2832/0,
+  firebase unit 1041, web quick ok; functions + hosting deployed to bello-hub dev 2026-11-26. Smoke 127/3 (3 UI tests expected the old Locked title with a full stop; fixed a98cb3ee, rerun green); installed on
+  "Mansuelli iPhone 15 Pro" 2026-11-26 01:36.
+  E-mail check left: book on the owner's page with his own e-mail (code e-mail proves Resend delivery).
+- Wave 4 running in worktrees `.claude/worktrees/w4-<name>`, branches `flow/w4-<name>`: clients, work, web, settings
+  (each also got JOURNEY rows from docs/flows/journeys.md J8-J11); plans and home were stopped early for the usage
+  limit: restart them from docs/agent-notes/w4-plans.md and w4-home.md. Translator `flow/w3-lang2` (email spelling,
+  more.signOut Apple Account, drop "recordings" from privacy 2026-11) merges when done.
+- Per slice at the end: copywriter pass on its keys (agent notes list them), merge, strings check; at wave end fast +
+  smoke, deploy dev, install on the iPhone. Owner limit: at most 5 agents at once.
+- 2026-11-26 ~01:00: all agents stopped at 95% usage. State per worktree (commits ahead / uncommitted files):
+  w4-clients: 4 commits, 75 uncommitted
+  w4-work: 15 commits, 0 uncommitted
+  w4-web: 14 commits, 6 uncommitted
+  w4-settings: 13 commits, 0 uncommitted
+  w4-home: 3 commits, 0 uncommitted
+  w4-plans: 1 commits, 0 uncommitted
+  w3-lang2: 2 commits, 0 uncommitted
+  Uncommitted work of w4-clients and w4-web was saved as a last "WIP: stopped at the usage limit" commit on each branch (unbuilt, untested). On resume: for each, read docs/agent-notes/w4-<name>.md (w4-clients, w4-work, w4-web, w4-settings may have no final
+  notes: use git log and git status), finish or revert uncommitted edits, run fast + its UI tests, copywriter pass,
+  merge. w3-lang2 is finished (merge after a green fast). w4-plans: git apply docs/agent-notes/w4-plans.patch.
+  w4-home: run the HOME-08 tests first.
+- 2026-11-26 15:47: WAVE 5 R1 CLOSED. Merged R0 (contracts, docs, C0) and R1 (J-server SV-01..05 + SEC-01/02/06 + D82, J-app1 FT-01..04, J-app2 FT-05..12 + SEC-03..05, L0 LP-01..04 + D83, SEC review SC-01..03, contacts import fix CLI-26 verified on the iPhone by UI Automation, copy and language passes LANG-07..14, FT-12 test leak fix). fast 3150; the touched UI tests 73/74 then the counter fix 19/19; Firebase unit 1067, emulator 75 + 421; web quick green; dev deployed (functions, hosting, rules, indexes; EMAIL_DAILY_BUDGET=100); installed on the iPhone. D84 operator address stays "Italia". Disk filled (about 35 worktrees): cleaned, scripts/clean-worktrees.sh + CLAUDE.md "Disk space". Test cadence now per round: fast + touched UI tests only; full once at the end of wave 5. Next: R2 (TS-01, AX-D, AX-A, AX-W, AX-S). Open: LP-05 storage lifecycle needs gcloud; the SEC-01 log-based alert; TRUSTED_PROXY_HOPS after reading the forwarded-address log; notification-settings defaults leak in UI tests (counterfix notes).
+- 2026-11-27 00:46: WAVE 5 R2 CLOSED. Merged TS-01 (toast contract and component), AX-D (accessibility settings, Increase Contrast 7:1, SpokenLabel), AX-A (shared audit over 17 suites, check-accessibility gate, findings F1/F2), AX-W (e-mails and web accessibility), AX-S (/help, /terms, /accessibility, statement in 14 languages, Help row), copy3 (copywriter + translator pass, LANG-15/16). Tests on the merged head: fast 3243/3243, touched UI 48/48 (stopped at the 2-hour limit; rest in R2-06), web quick + full 353/356 (2 fixed, 1 time-dependent R2-01), firebase unit 1092. Deployed to dev (functions, hosting, rules, indexes); /help /accessibility /terms /privacy answer 200. Decisions D97 (no booking limit), D98 (Mac off, iPad pass, iPad later). Speed change: R3 started before R2 closed (TS-02..05 + QA-01), agents run fast + 1-3 UI classes (memory feedback-round-speed). Leftovers: backlog "Wave 5 R2 leftovers".
+- 2026-11-27 04:25: WAVE 5 R3 CLOSED (overlapping R2's close and part of R4). Merged TS-02..06 (toasts on every screen, ConfirmationSealModifier deleted, false successes fixed), T7a/T7b (one toast voice, translator LANG-17..22), QA-01 (StoreKit tests, SEC-33), AX-F1 and AX-F2 (R4, accessibility fixes; R2-01, R2-02, R2-04), the lib.sh watchdog fix. Tests on the merged head: fast 3401/3401; touched UI 53/53 (one assertion updated to the "Restored" toast); no server or web change since the R2 deploy. Installed on the iPhone. Running: AX-V, AX-M. Waiting on the owner: iCloud at launch (LP-08).
+- 2026-11-27 05:35: WAVE 5 R4 CLOSED. Merged AX-M (reorder actions, swipe twins, Escape/Return, Voice Control names, the lock keeps an open sheet), AX-V (rotors, calendar reading order, spoken labels), copy4 (iOS's own words), SEC-2 review (SEC-37 privacy cover as its own window: the app-switcher snapshot showed open sheets; SEC-38/39 lock cover; R4-02/03 regressions). AX-F1/F2 and QA-01 were merged during R3. Tests on the merged head: fast 3442/3442; touched UI 41/41 (Inbox, Home, Calendar, Onboarding, Lock, Services). No server or web change. Installed on the iPhone. Owner device checks added: H23 step 13 (snapshot, lock), rotors by hand. Waiting on the owner: iCloud at launch (LP-08) before R5.
+- 2026-11-27 06:55: WAVE 5 R5 (work available without the owner) DONE. Merged LG-01 legal 2026-12 (D99 deadlines by market, D100 versioning; copy5 plain words; D101 US client notice), ST-01 store texts in 13 localizations (true to the build: no iCloud copy), copy6 accessibility statement, ST-02 release readiness (App Privacy re-audit, Physical Address in PrivacyInfo, check-privacy.sh, age rating 4+, export compliance answer pending owner, App Review notes, StoreKit tests, aps-environment per configuration, iPad compatibility pass: 12-hour day labels fixed). Tests: fast 3450/3450; Home + Calendar UI green; LocalizationScreenshotUITests all locales: 3 clip findings (cancel-policy chips en/en-GB/it, it Calendar title) -> LS-1 running. Waiting on the owner: LP-07 production Firebase (OW-03), LP-08 iCloud at launch, export compliance yes, KVKK, postal address, 7-day backups, pt-BR opening line, /bello fix timing.
+- 2026-11-27 21:37: H2 deployed: CloudKit schema initialized from a Debug build on Mansuelli iPhone 15 Pro (-initCloudKitSchema) and deployed to Production by the owner in the CloudKit Dashboard (CD_VaultItem, 30 fields, 7 indexes; the default security roles).
+- 2026-11-27 22:45: WAVE 5 R5 CLOSED + QA-02 code pass. Merged LP-08 iCloud sync ON (D102) with copy, iCloud texts (legal/store/web), Impressum + operator address (D105), LP-07 bello-hub hardened as production (D106: PITR 7 days, delete protection), AUD-1/AUD-2 audit fixes, SPD-1 (Full split from a new Audit plan, fast waits, live progress, small bundles). Tests on the merged head: fast green (3478); check-warnings: zero warnings on simulator, device, Release and test targets. Full (4 h before SPD-1) had 225/30 failed/16 skipped, the 30 all audits -> fixed by AUD-1/2. Owner: H2 deployed 21:37. Next: PR flow-completeness -> main; Full + Audit runs overnight with results on the PR; owner H3 (two iPhones), test-data removal yes, submission yes.
+- 2026-11-26 09:59: WAVE 4 CLOSED. After D72-D80, w4-calfix and w4-smokefix: fast 3022/3022, smoke 143 passed + the one failure
+  fixed (PreVisitChecksCard identifiers; AppointmentUITests 9/9), installed on "Mansuelli iPhone 15 Pro". Next: wave 5 per
+  docs/plans/wave-5.md (rounds R0-R6). Open owner question: the UK at launch (not open / organizer only / representative).
+- 2026-11-26 07:32: all seven wave-4 slices merged (settings, work, web, plans, home, clients, copy leftovers); fast 3008/3008;
+  Firebase static/unit 1054/emulator 68+379, web quick green; functions + firestore:indexes (lapsedLinks TTL) + hosting
+  deployed to dev. Still open before the wave-4 close: w4-home D74 refused-deletion fix, w4-copy D72 Public holiday chip,
+  then smoke and install on the iPhone. Decisions D72-D75 recorded.
+- 2026-11-26 02:31: w3-lang2 merged; wave 4 resumed with 5 agents (clients, web, work, settings, home) in their
+  worktrees; w4-plans waits for a free slot (git apply docs/agent-notes/w4-plans.patch).
+- Wave 5 = launch readiness, wave 6 = AI after launch (D69).
+
 ## Current stage
-**v1 is complete (S12 done 2026-10-11, tags `stage-S12` and `v1.0.0-rc1`).** Every stage S0 to S12 is tagged. What is left is human work only (RESUME HERE, "v1 complete", and `docs/14-HUMAN-TASKS.md`).
+**2026-11-26: wave 5 (launch readiness) is running on `flow-completeness`** (plan `docs/plans/wave-5.md`, rounds R0 to
+R6; RESUME HERE above). v1 itself was complete at S12 (2026-10-11, tags `stage-S12`, `v1.0.0-rc1`); the flow waves 1
+to 4 (2026-11-25 to 11-26) finished the journeys the flow maps found broken (`docs/flows/`). What is left before App
+Review: wave 5 rounds R1 to R6, the owner's items in `docs/14-HUMAN-TASKS.md`, and the production Firebase project
+when the owner sends it (D78). The paragraphs below are the October history.
 
 **Owner rule 2026-10-09 (later): at most 2 agents at a time, only `model: fable` at `medium` effort** (replaces the 3 sonnet + 1 fable split). Order: s8-publish and s6-home first, then s7-record, s10-account, D55, S8 inbox. Worktree dirs under `.claude/worktrees/`: s6-home = `agent-a9c2564560a1e27e2`, s7-record = `agent-af16371e7560af324`, s8-publish = `agent-ae6aa117cf4712fe2`, s10-account = `agent-a498cf63dedef1f7d`.
 
@@ -114,6 +175,63 @@ Read by `scripts/check-strings.sh --final` (S11): a `needs_review` string is all
 `build/v1` at `87e45ca` or later is the truth: S0 to S5 tagged; S6 (calendar, appointment) and S7 flow merged; fast 1426+, smoke and `check-warnings` zero warnings on the merged tree; installed on both iPhones. Four agents may have died with the limit: `s6-home`, `s7-record`, `s8-publish` (Sonnet) and `s10-account` (Fable). For each: `git -C .claude/worktrees/<agent dir> log --oneline` and `status`, read its `docs/agent-notes/<slice>.md`, and launch a NEW agent (sonnet or fable, effort `medium` at most) pointed at the same worktree and branch with the original brief shortened to "finish, verify, commit"; then merge each branch (conflicts are always the same: `MainView`, `RootView`, `AppDependencies`, `UITestSeeding`, `UISmoke.xctestplan`: keep both sides; regenerate the catalog with `git checkout --ours BelloHub/SupportFiles/Localizable.xcstrings && python3 scripts/merge-strings.py`), run `scripts/test.sh fast`, `smoke`, `scripts/check-warnings.sh`, tag `stage-S6` when "home" is merged. Then queue: S8 "inbox", D55 consent removal (web+backend with Fable now; iOS after S10 merges), wire the S7 Start/Records/Incident/Export rows, add the AI settings row to More, S9 integration, S10 merge, S11, S12. Deployed: backend and web at `https://bello-hub.web.app` (dev); the app does not publish yet (waits for `s8-publish`).
 
 ### RESUME HERE (living block: updated at every milestone; a cut of the session costs little if this is current)
+**2026-11-25 (late night): wave 2 done, wave 3 running.** Smoke fixed (d96b13c, 9c3da8a, 8181fd6), fast 2745/0,
+installed on Mansuelli iPhone 15 Pro; flow/marketing merged; the 14 merged worktrees removed (23 GB). Wave 3 from
+flow-completeness ca60a18, worktrees .claude/worktrees/w3-<name>, branches flow/w3-<name>: server adf0afc3362efbe5f,
+work ab102450eca1c3e5a, settings a0b75c7ae053e796c, map-c ab59b41fe0913164a (docs only), legal af7ff47ccba4479c2
+(copywriter, legal 2026-11). Each ends with a copywriter pass on its keys, then merge, fast + smoke, deploy dev, device.
+
+**2026-11-25 (night): wave 2 merged on flow-completeness (8672722).** flow/settings 4e10e08, flow/legal 87a9e17,
+flow/web ca53e44 (functions + hosting deployed to bello-hub), flow/mailbox 3a1d081, flow/work 8672722; every slice had
+its copywriter pass and the language lead's pending rows (LANG_PENDING is empty). docs/14 items 1, 2, 3, 6, 7, 11 marked
+done, item 10 postponed. On the merged head: fast 2745/0, check-strings --final passes (2769 keys), firebase unit 1015,
+web quick ok; smoke 104 passed, 6 failed (ClientRecordUITests x4 at the first record wait, PhotoFraming at AX XL,
+BookingSetup testWhereYouWork): agent ad213e663c7977192 is fixing them on flow-completeness. Next: smoke green, then
+`scripts/run-device.sh "Mansuelli iPhone 15 Pro"`, then wave 3 (docs/flows/plan.md; every slice's leftovers are rows
+there). Waiting on the owner: pt-BR "o cliente" neutral (A, applied) / "a cliente" (B) / by profession (C); OK for the
+service's standard aftercare text in messages (docs/06 §8); confirm every check-in rings while its switch is on.
+
+**2026-11-25 (evening): owner tasks done today, to reflect in docs/14 when flow/legal merges (it edits that file).**
+Item 1 and 7 (agreements, tax, bank, EU trader): already active at account level (the account sells Cue Studio and
+Alba). Item 2: app record exists (Apple ID 6820558484, primary en-US). Item 3: API key XFAPGN7DQC "Claude code", App
+Manager (docs/store/README.md). Item 6: Sign in with Apple key A4PZ46U4AZ in Secret Manager, functions deployed to dev.
+Item 11: the owner turned the Phone provider off in bello-hub himself (console). Pro plans, 350 prices, grace period,
+categories, content rights and age rating created through the API (docs/store/README.md). Still open: production
+Firebase (owner creates the project, gives the id), Resend DPA and region, App Privacy, APNs upload after the prod app.
+Wave plan: docs/flows/plan.md (wave 2 running: mailbox, work, settings, web, legal, lang).
+
+**2026-11-25 (end of session, usage limit).** On `flow-completeness` (not on main, nothing pushed): wave 1, flow/copy,
+flow/gate (D61, deployed to dev), flow/lighter (D63, renumbered from D61), flow/human (docs/14-HUMAN-TASKS.md rewritten),
+flow maps A and B (docs/flows/), D62 (13 owner decisions). Still in worktrees, told to commit and stop: flow-mailbox,
+flow-work, flow-settings, flow-web, flow-copy2 (read each docs/agent-notes/flow-*.md, merge, then copywriter on their
+strings, then scripts/test.sh full + check-warnings, deploy dev, reinstall on the owner's iPhone). Owner said yes to:
+turning OFF the Firebase Auth Phone provider in bello-hub (not done: gcloud is not installed; use the Identity Toolkit
+admin API with fields=signIn.phoneNumber so no hash config is printed), and the legal operator = the Cue Studio data:
+"Appolium Labs (Iago Xavier de Lima)", appolium.labs@gmail.com, no postal address (Cue publishes none). Not done: write
+Config/Legal/operator.json and make OPERATOR_ADDRESS optional in the legal templates (they say "{{OPERATOR_NAME}},
+{{OPERATOR_ADDRESS}}"), then redeploy Hosting. Later: map C (entry/account, Home, Alerts, Privacy, journeys), session
+plans (D62-9), /terms + support pages, consolidate docs/flows backlog items into backlog.md.
+
+**2026-11-25 (later): wave 1 merged on `flow-completeness` (not on main, nothing pushed).** Branches flow/session,
+flow/visit and flow/booking merged (`ffce8a7`, `943f595`, `5286c32`); notes in `docs/agent-notes/flow-{session,visit,booking}.md`.
+Approved decisions D-A..D-E applied (D-A: the server no longer holds online approvals for the free registrations).
+Test scripts now follow CueStudio (`427b5a7`: Mac-wide xcodebuild lock, shared packages, modes ui/only, --parallel,
+xcresult summary). Debug app installed on the owner's iPhone. **Deployed to dev (bello-hub):** all functions and
+Hosting, smoke OK (page 200, unknown slug NOT_FOUND). Full + check-warnings on the merged head were paused for the
+install and still have to run. Three UI tests already failed before the merge (paywall after the 11th client, "8 fields
+on", Register visit client picker). Owner rules added today (memory + CLAUDE.md section 5): every text by the
+`bellohub-copywriter` agent; organizer, not clinical; lighter security (no double entry, lock after 5 min, the 12
+words leave the everyday path and rely on iCloud Keychain). In progress: worktrees flow-copy (copywriter: health
+texts without verdicts, review of wave-1 texts) and flow-lighter (lighter security, the three failing tests, dialog
+inventory). Next: merge both, Full + check-warnings, deploy, reinstall, then the deep flow map in `docs/flows/`.
+
+**2026-11-25: flow-completeness audit on `main` at `fc50aa8`** (owner: "no dead ends until each function reaches its
+purpose"). Consolidated themes T1-T20 and phases in `docs/review/flow-audit-2026-11-25.md`; area reports with file:line
+evidence in `docs/review/flow-audit-2026-11-25/`. Same day: `check-warnings.sh` zero warnings on all four builds (the
+gate left open on 2026-11-02 is closed) and Fast passed. `scripts/lib.sh` cannot parse the runtime key
+`iOS-27-2-iPhone19-4`; set `SIM_UDID` until it is fixed. `feature/flow-improvements` (254d911) is unfinished web work
+(see the audit). Next: owner decisions, then phase 0.
+
 **2026-11-02: resumed on `main` at `627ed06`.** The October 12 resume entries below are historical: client records
 were merged through PR #18, and the October 14 functional audit was followed by six production-fix commits
 (`b53fa2f` through `627ed06`). These address manual-booking overlap and identity, conflict handling, durable offline
@@ -177,24 +295,13 @@ the six files in `PENDING_ROUTINE_B` of `scripts/check-localization-sources.py`.
 
 **2026-10-12: fix-booking-status, with the motion work (`build/v1`, tags `motion-done`).** (fix-booking-status, notes `docs/agent-notes/fix-booking-status.md`.) Two causes of "booking states do not match": (A) the sync found mirrored visits only near the bookings' new times, so a booking the client moved and then cancelled stayed confirmed at its old time (a move alone added a duplicate); (B) cancel, move and no-show of a link visit in the app never reached the server (`cancelBookingByOwner`, `moveBookingByOwner` and `markNoShow` were never called) and the next sync put the server's "confirmed" back, also over a closed visit. Visits are now found by booking id, a visit whose booking left the list is read by id, duplicates are merged, booking reads page past 500, her changes go through the outbound queue and a stale read can no longer undo them. No server or web change; the app must be reinstalled (it repairs stale visits on its first sync). Gates on the merged head: fast 2450 tests, zero warnings, functions 1005 unit / 67 rules / 332 use cases / 19 transport, 15 UI tests. Known gap: no-shows on visits booked by hand never reach the server. Motion 1 to 5 (notes `docs/agent-notes/motion-1-5.md`): numbers that flow, rows that enter and leave, confirmations with seal and haptic, camera flash, calendar day slide; no regression on the 2,000-client list; no drag-to-move because the calendar has no such gesture.
 
-**Before the first real client** (full steps: top of `docs/14-HUMAN-TASKS.md`, "Minimum to run v1 in production"):
-1. Domain (H6) → `BELLO_WEB_BASE_URL`, store URLs. 2. **E-mail sender, critical (H7)**: Resend EU account, DPA, SPF/DKIM/DMARC at
-the registrar, `EMAIL_API_KEY` + `EMAIL_FROM`; without it no client can book (the e-mail code is the only verification,
-D46/D57). 3. App Store Connect (H14, H16). 4. Apple root certificates and the App Store Server Notifications URL (H14).
-5. Sign in with Apple key (H22). 6. Firebase production project or promotion (H4). 7. Real-iPhone checks (H3, H8, H19).
-
-**Open items, all HUMAN** (H-number in `docs/14-HUMAN-TASKS.md`):
-- H1 add Mateus to the Apple team; H2 CloudKit schema to Production; H3 two-iPhone checks (sync, recovery key restore,
-  voice matrix when voice ships); H4 `prod` project (or promote `bello-hub`), TTL policies; H5 App Check providers and
-  enforcement (not for v1, before scaling); H6 domain; H7 e-mail provider (critical); H8 in-app browser tests;
-  H9 Google Calendar (optional); H10 native readers (D41, optional); H11 legal review (after sales, D40);
-  H12 fonts (done unless offline); H13 WhatsApp Cloud API (post-v1: the provider is built and tested but **not wired** in
-  `createDeps`, which always uses `DisabledWhatsAppProvider`, so automation also needs a small code change: a phone
-  number id parameter and an access token secret); H14 App Store Connect, products, privacy labels, root certificates;
-  H15 open markets; H16 trader status, seller name, release Xcode; H17 `gh auth login`; H18 breach-plan duties;
-  H19 release-candidate checks on a real iPhone (VoiceOver pass, hitches, cold start, Apple Calendar, camera, Face ID);
-  H20 phone sign-in decision (v1 shows Apple only); H21 automated WhatsApp and SMS (post-v1, D57: v1 keeps manual
-  `wa.me` and the e-mail code; Meta onboarding needs a registered business); H22 Sign in with Apple key.
+**Before the first real client** (updated 2026-11-26; the owner's steps are `docs/14-HUMAN-TASKS.md` "What is left for
+you", the build's are `docs/plans/wave-5.md`): done: the domain (H6), the Resend sender for dev (H7), the App Store
+Connect record, API key and Pro plans (H14), the agreements (H16), the Sign in with Apple key (H22), the Phone provider
+off (H20). Apple root certificates and the App Store Server Notifications URL are no longer needed (D59). Left: his own
+booking with Gmail and Outlook and the Resend DPA (item 12), the production Firebase project (H4, D78), App Privacy
+answers (item 8), the CloudKit schema if iCloud sync ships (H2), the real-iPhone checks (H3, H8, H19, H23 in wave 5), the
+breach-plan duties (H18).
 
 **2026-10-10 17:45: S12 started on `build/v1` (single agent).** Step 0 done: the `s8-leftovers` merge (`cf9d249`) is green (fast 2179 / 309 suites, check-warnings zero, firebase and web full green) and functions (`suggestBookingTime`) and Hosting are deployed to dev (stage log "S8 leftovers + S12 prep"). Next in S12: calendar past-hour tap, per-client export under Edit, "Created by " on the record-history route, missing `NSCalendarsFullAccessUsageDescription` and the Apple Calendar write-through (the switch promised it, nothing wrote events), audits, performance, security table, final regression, tags `stage-S12` and `v1.0.0-rc1`.
 

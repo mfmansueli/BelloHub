@@ -24,24 +24,27 @@ struct MailboxRig {
     var repository: FakeInboxRepository { inbox.repository }
     var queue: OutboundQueue { inbox.queue }
 
-    static func make(withVisit: Bool = true) async throws -> MailboxRig {
+    /// `delivered` are the server mailbox alerts in Notification Center (D67).
+    static func make(withVisit: Bool = true, delivered: Set<String>? = nil) async throws -> MailboxRig {
         let inbox = InboxRig(repository: FakeInboxRepository())
         let repository = try #require(inbox.vault.repository)
         let client = makeClient(name: "Ana Costa")
         _ = try await repository.save(client)
-        let rig = MailboxRig(inbox: inbox, clientID: client.id)
+        let rig = MailboxRig(
+            inbox: inbox, clientID: client.id, delivered: delivered.map { FakeDeliveredAlerts(ids: $0) }
+        )
         if withVisit { try await rig.addVisit() }
         return rig
     }
 
-    private init(inbox: InboxRig, clientID: UUID) {
+    private init(inbox: InboxRig, clientID: UUID, delivered: FakeDeliveredAlerts?) {
         self.inbox = inbox
         self.clientID = clientID
         keys = FakeInboxKeys()
         notifier = FakeImmediateNotifier()
         mailbox = MailboxService(
             repository: inbox.repository, keys: keys, vault: inbox.vault, queue: inbox.queue, bookings: inbox.sync,
-            notifier: notifier, defaults: inbox.defaults, now: { TestClock.now }
+            notifier: notifier, delivered: delivered, defaults: inbox.defaults, now: { TestClock.now }
         )
     }
 
@@ -91,9 +94,10 @@ struct MailboxRig {
         try keys.seal(Self.intake(), kind: .intake, itemId: Self.itemID)
     }
 
-    /// The server's listing of one item for `bk-1`, with its envelope or (nil) kept in Storage.
+    /// The server's listing of one item (for `bk-1` unless told), with its envelope or (nil) kept in Storage.
     static func item(
-        _ envelope: SealedEnvelope?, kind: MailboxKind = .intake, id: String = itemID, storagePath: String? = nil
+        _ envelope: SealedEnvelope?, kind: MailboxKind = .intake, id: String = itemID, storagePath: String? = nil,
+        bookingID: String = bookingID
     ) -> MailboxItem {
         MailboxItem(
             id: id, kind: kind, bookingId: bookingID, keyId: envelope?.keyId, sizeBytes: 900,

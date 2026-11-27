@@ -26,7 +26,8 @@ struct ServiceRemindersSection: View {
                 )
                 ToggleRow(
                     title: text("services.patch.title"), subtitle: patchHint,
-                    isOn: $draft.requiresPatchTest, identifier: "serviceEditor.patchTestToggle"
+                    isOn: $draft.requiresPatchTest, identifier: "serviceEditor.patchTestToggle",
+                    spokenSubtitle: SpokenLabel.join([patchHint], locale: locale)
                 )
             }
             if draft.requiresPatchTest { patchHours }
@@ -46,13 +47,14 @@ struct ServiceRemindersSection: View {
     private var patchHours: some View {
         ListCard(dividerInset: Spacing.md) {
             LabeledFieldRow(label: "services.patch.hours") {
-                Picker(selection: $draft.patchTestHoursBefore) {
+                MenuRow(
+                    title: "services.patch.hours", selection: $draft.patchTestHoursBefore,
+                    value: formatters.duration(minutes: draft.patchTestHoursBefore * 60), showsTitle: false
+                ) {
                     ForEach(hourOptions, id: \.self) { hours in
                         Text(verbatim: formatters.duration(minutes: hours * 60)).tag(hours)
                     }
-                } label: { Text("services.patch.hours") }
-                .pickerStyle(.menu)
-                .tint(Palette.ink)
+                }
                 .accessibilityIdentifier("serviceEditor.patchHoursMenu")
             }
         }

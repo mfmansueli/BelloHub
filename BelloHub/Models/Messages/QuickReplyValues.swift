@@ -20,10 +20,12 @@ struct QuickReplyValues: Equatable, Sendable {
     var address: String?
     /// The business name (or professional display name) for the farewell sign-off.
     var business: String?
+    /// The service's standard aftercare text; nil or empty and `{aftercare}` disappears with its line.
+    var aftercare: String?
 
     init(
         name: String? = nil, service: String? = nil, startsAt: Date? = nil, link: String? = nil,
-        address: String? = nil, business: String? = nil
+        address: String? = nil, business: String? = nil, aftercare: String? = nil
     ) {
         self.name = name
         self.service = service
@@ -31,5 +33,6 @@ struct QuickReplyValues: Equatable, Sendable {
         self.link = link
         self.address = address
         self.business = business
+        self.aftercare = aftercare
     }
 }

@@ -1,3 +1,5 @@
+import type { Page } from '@playwright/test';
+
 import { expect, mainText, noHorizontalScroll, open, test } from './support';
 
 const HOUR = 60;
@@ -20,14 +22,27 @@ test.describe('managing a booking from its link (Bk-9)', () => {
     const slug = slugFor('maria');
     const { token } = await mock.seed({ slug, startsInMinutes: 20 * HOUR });
     await open(page, `/m/${token}`);
+    // WEB-12: the booking already holds her e-mail and phone, so the answer is the whole card.
+    await expect(page.getByTestId('attend')).toBeVisible();
+    await expect(page.getByTestId('attend-email')).toHaveCount(0);
+    await expect(page.getByTestId('attend-phone')).toHaveCount(0);
     await page.getByTestId('attend-yes').click();
     await expect(page.getByTestId('attend-thanks')).toBeVisible();
     await expect.poll(async () => (await mock.bookings(slug))[0]?.clientConfirmedAt).not.toBeNull();
   });
 
+  test('asks only for the contact the booking does not hold (WEB-12)', async ({ page, mock, slugFor }) => {
+    const { token } = await mock.seed({ slug: slugFor('maria'), startsInMinutes: 20 * HOUR, email: '' });
+    await open(page, `/m/${token}`);
+    await expect(page.getByTestId('attend-email')).toBeVisible();
+    await expect(page.getByTestId('attend-confirm-email')).toBeVisible();
+    await expect(page.getByTestId('attend-phone')).toHaveCount(0);
+  });
+
   test('confirms presence with double-entry email and phone verification', async ({ page, mock, slugFor }) => {
     const slug = slugFor('maria');
-    const { token } = await mock.seed({ slug, startsInMinutes: 20 * HOUR });
+    // A booking with neither contact (one she added by hand, say): both fields are asked for.
+    const { token } = await mock.seed({ slug, startsInMinutes: 20 * HOUR, email: '', phone: '' });
     await open(page, `/m/${token}`);
 
     // Fill mismatched emails
@@ -71,17 +86,52 @@ test.describe('managing a booking from its link (Bk-9)', () => {
     await expect.poll(async () => (await mock.bookings(slug))[0]?.lateByMinutes).toBe(10);
   });
 
-  test('an unknown link and an expired one look the same, and a malformed path is not found', async ({ page, mock, slugFor }) => {
+  test('a running-late time is sent once: chips wait while it is on its way, and the same time is not sent again (WEB-19)', async ({ page, mock, slugFor }) => {
+    const slug = slugFor('maria');
+    const { token } = await mock.seed({ slug, startsInMinutes: 1 * HOUR });
+    let reports = 0;
+    page.on('request', (request) => {
+      if (request.method() === 'POST' && request.url().includes('reportLate')) reports += 1;
+    });
+    await open(page, `/m/${token}`);
+    await page.getByTestId('late-10').click();
+    await expect(page.getByTestId('late-10')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByTestId('late-10')).toBeEnabled();
+    await page.getByTestId('late-10').click();
+    await expect.poll(async () => (await mock.bookings(slug))[0]?.lateByMinutes).toBe(10);
+    expect(reports).toBe(1);
+  });
+
+  test('an unknown link names nobody, and a malformed path is not found', async ({ page }) => {
     // A guessed token must not tell the guesser whether it ever existed.
     await open(page, '/m/AAAAAAAAAAAAAAAAAAAAAA');
     await expect(page.getByTestId('expired')).toBeVisible();
-    const expired = await mock.seedExpired(slugFor('maria'));
-    await open(page, `/m/${expired}`);
-    await expect(page.getByTestId('expired')).toBeVisible();
-    // API.md section 3: an error never names the professional, so there is nobody to message from here.
+    await expect(page.getByTestId('expired-book')).toHaveCount(0);
     await expect(page.getByTestId('message-pro')).toHaveCount(0);
     await open(page, '/m/short');
     await expect(page.getByTestId('not-found')).toBeVisible();
+  });
+
+  test('a link of a visit long over leads to her booking page and to Find my appointment (WEB-05)', async ({ page, mock, slugFor }) => {
+    const slug = slugFor('maria');
+    const expired = await mock.seedExpired(slug);
+    await open(page, `/m/${expired}`);
+    await expect(page.getByTestId('expired')).toContainText('This link was for a visit that is over');
+    await expect(page.getByTestId('expired-find')).toHaveAttribute('href', `/${slug}/find`);
+    const book = page.getByTestId('expired-book');
+    await expect(book).toHaveText('Book with Maria');
+    await book.click();
+    await expect(page).toHaveURL(new RegExp(`/${slug}$`));
+    await expect(page.locator('[data-testid^="service-"]').first()).toBeVisible();
+    // Still nothing about the client or the visit.
+    await expect(page.getByTestId('message-pro')).toHaveCount(0);
+  });
+
+  test('a link seven days after the visit leads to her page the same way', async ({ page, mock, slugFor }) => {
+    const slug = slugFor('maria');
+    const { token } = await mock.seed({ slug, startsInMinutes: -8 * 24 * HOUR, status: 'completed' });
+    await open(page, `/m/${token}`);
+    await expect(page.getByTestId('expired-book')).toHaveAttribute('href', `/${slug}`);
   });
 
   test('a strict professional sends reschedule and late cancellations to WhatsApp', async ({ page, mock, slugFor }) => {
@@ -89,6 +139,25 @@ test.describe('managing a booking from its link (Bk-9)', () => {
     await open(page, `/m/${token}`);
     await expect(page.getByTestId('reschedule')).toHaveAttribute('href', /^https:\/\/wa\.me\/\d+\?text=/);
     await expect(page.getByTestId('cancel')).toHaveAttribute('href', /^https:\/\/wa\.me\/\d+\?text=/);
+  });
+
+  test('a change she declined is said on the page, and the visit stays where it was (CROSS-SYSTEM-09)', async ({ page, mock, slugFor }) => {
+    const { token } = await mock.seed({ slug: slugFor('maria'), startsInMinutes: 50 * HOUR, declinedMoveMinutes: 24 * HOUR });
+    await open(page, `/m/${token}`);
+    await expect(page.getByTestId('declined-move')).toBeVisible();
+    await expect(page.getByTestId('asked-move')).toHaveCount(0);
+    await expect(page.getByTestId('status')).not.toHaveText(/requested/i);
+  });
+
+  test('without her number the message rows say so instead of leading nowhere (D62-1)', async ({ page, mock, slugFor }) => {
+    const { token } = await mock.seed({ slug: slugFor('maria-strict-nowa'), startsInMinutes: 5 * HOUR });
+    await open(page, `/m/${token}`);
+    await expect(page.getByTestId('reschedule-no-number')).toBeVisible();
+    await expect(page.getByTestId('cancel-no-number')).toBeVisible();
+    await expect(page.locator('[data-testid="actions"] a[href^="https://wa.me"]')).toHaveCount(0);
+    await open(page, `/m/${token}/cancel`);
+    await expect(page.getByTestId('no-number')).toBeVisible();
+    await expect(page.getByTestId('message-pro')).toHaveCount(0);
   });
 });
 
@@ -114,6 +183,23 @@ test.describe('rescheduling (Cl-9)', () => {
     await expect(page.getByTestId('booking-card')).toContainText(new RegExp(String(new Date(target).getUTCDate())));
   });
 
+  test('a request sent and then the visit canceled: Bk-9 no longer says the move is waiting (JOURNEY-16)', async ({ page, mock, slugFor }) => {
+    const slug = slugFor('maria');
+    const { token } = await mock.seed({ slug, startsInMinutes: 5 * HOUR });
+    await open(page, `/m/${token}/reschedule`);
+    await page.locator('[data-testid^="slot-"]').first().click();
+    await page.getByTestId('confirm-reschedule').click();
+    await expect(page.getByTestId('done-text')).toBeVisible();
+    await open(page, `/m/${token}`);
+    await expect(page.getByTestId('asked-move')).toBeVisible();
+    await open(page, `/m/${token}/cancel`);
+    await page.getByTestId('confirm-cancel').click();
+    await expect(page.getByTestId('done-text')).toBeVisible();
+    await open(page, `/m/${token}`);
+    await expect(page.getByTestId('cancelled')).toBeVisible();
+    await expect(page.getByTestId('asked-move')).toHaveCount(0);
+  });
+
   test('after the free window it sends a request the professional answers, and the current time stays held', async ({ page, mock, slugFor }) => {
     const slug = slugFor('maria');
     const { token } = await mock.seed({ slug, startsInMinutes: 5 * HOUR });
@@ -134,6 +220,82 @@ test.describe('rescheduling (Cl-9)', () => {
     await open(page, `/m/${token}/reschedule`);
     await expect(page.getByTestId('message-pro')).toBeVisible();
     await expect(page.getByTestId('confirm-reschedule')).toHaveCount(0);
+  });
+});
+
+test.describe('after the visit: book again (WEB-06)', () => {
+  test('a completed visit offers the next one with the same service and her details kept @core', async ({ page, mock, slugFor }) => {
+    const slug = slugFor('maria');
+    const { token } = await mock.seed({ slug, startsInMinutes: -3 * HOUR, status: 'completed' });
+    await open(page, `/m/${token}`);
+    await expect(page.getByTestId('status')).toHaveText(/completed/i);
+    await expect(page.getByTestId('checkin-link')).toBeVisible();
+    const next = page.getByTestId('book-next');
+    await expect(next).toBeVisible();
+    await next.getByTestId('book-again').click();
+    await expect(page).toHaveURL(new RegExp(`/m/${token}/rebook$`));
+    const slots = page.locator('[data-testid^="slot-"]');
+    await expect(slots.first()).toBeVisible();
+    await slots.first().click();
+    await page.getByTestId('rebook').click();
+    await expect(page.getByTestId('done-text')).toBeVisible();
+    // The visit she closed stays completed (JOURNEY-04); the new one is confirmed.
+    expect((await mock.bookings(slug)).map((booking) => booking.status).sort()).toEqual(['completed', 'confirmed']);
+  });
+
+  test('a missed visit says so plainly and offers another time instead of nothing', async ({ page, mock, slugFor }) => {
+    const { token } = await mock.seed({ slug: slugFor('maria'), startsInMinutes: -3 * HOUR, status: 'noShow' });
+    await open(page, `/m/${token}`);
+    const missed = page.getByTestId('missed');
+    await expect(missed).toContainText(/missed/i);
+    await expect(page.getByTestId('actions')).toHaveCount(0);
+    await missed.getByTestId('book-again').click();
+    await expect(page).toHaveURL(new RegExp(`/m/${token}/rebook$`));
+    await expect(page.locator('[data-testid^="slot-"]').first()).toBeVisible();
+  });
+});
+
+test.describe('the reschedule and book-again calendars reach the whole window (WEB-10)', () => {
+  /** The last free day the calendar offers, turning to the next month while it can. */
+  async function lastFreeDay(page: Page): Promise<string> {
+    await expect(page.locator('[data-state="free"]').first()).toBeVisible();
+    for (;;) {
+      const next = page.getByTestId('cal-next');
+      if ((await next.getAttribute('aria-disabled')) === 'true') break;
+      await next.click();
+    }
+    // The last month of the window may hold no free day of it: step back until one shows.
+    while ((await page.locator('[data-state="free"]').count()) === 0) await page.getByTestId('cal-prev').click();
+    const id = (await page.locator('[data-state="free"]').last().getAttribute('data-testid')) ?? '';
+    return id.replace('day-', '');
+  }
+
+  test('a client can move her visit to a day three weeks out, past the first ten days with free time', async ({ page, mock, slugFor }) => {
+    const slug = slugFor('maria');
+    const { token } = await mock.seed({ slug, startsInMinutes: 50 * HOUR });
+    await open(page, `/m/${token}/reschedule`);
+    const target = await lastFreeDay(page);
+    expect(Date.parse(target) - Date.now(), 'a day well beyond the old strip of ten').toBeGreaterThan(18 * 24 * 3_600_000);
+    await page.getByTestId(`day-${target}`).click();
+    const slot = page.locator('[data-testid^="slot-"]').first();
+    await expect(slot).toBeVisible();
+    const startsAt = ((await slot.getAttribute('data-testid')) ?? '').replace('slot-', '');
+    await slot.click();
+    await page.getByTestId('confirm-reschedule').click();
+    await expect(page.getByTestId('done-text')).toBeVisible();
+    expect((await mock.bookings(slug))[0]?.startsAt).toBe(new Date(startsAt).toISOString());
+  });
+
+  test('book again offers every day of its five weeks too', async ({ page, mock, slugFor }) => {
+    const slug = slugFor('maria');
+    const { token } = await mock.seed({ slug, startsInMinutes: -3 * HOUR, status: 'completed' });
+    await open(page, `/m/${token}/rebook`);
+    const target = await lastFreeDay(page);
+    expect(Date.parse(target) - Date.now()).toBeGreaterThan(25 * 24 * 3_600_000);
+    await page.getByTestId(`day-${target}`).click();
+    await page.locator('[data-testid^="slot-"]').first().click();
+    await page.getByTestId('rebook').click();
+    await expect(page.getByTestId('done-text')).toBeVisible();
   });
 });
 
@@ -178,11 +340,64 @@ test.describe('cancelling (Cl-6)', () => {
     await expect(page.getByTestId('counts-warning')).toHaveCount(0);
     expect(await mainText(page)).not.toMatch(/missed appointment|counts as/i);
     await page.getByTestId('confirm-cancel').click();
-    await expect(page.getByTestId('done-text')).toContainText(/counts/i);
+    await expect(page.getByTestId('done-text')).toBeVisible();
+    // JOURNEY-15: nothing was counted, so the done line says nothing about it either.
+    await expect(page.getByTestId('done-text')).not.toContainText(/counts/i);
     expect((await mock.bookings(slug))[0]?.status).toBe('cancelledByClient');
     // The page told the server it accepted the warning (API.md 5.12), with the request in the body.
     const cancel = guard.requests.find((request) => request.url.endsWith('/api/cancelBooking'));
     expect(JSON.parse(cancel?.body ?? '{}')).toMatchObject({ data: { token, acceptLateWarning: true } });
+  });
+});
+
+test.describe('the booking changed while the page was open (WEB-18)', () => {
+  test('cancelling a visit she already canceled goes back to Bk-9, which shows it as it is now', async ({ page, mock, slugFor }) => {
+    const slug = slugFor('maria');
+    const { token, bookingId } = await mock.seed({ slug, startsInMinutes: 50 * HOUR });
+    await open(page, `/m/${token}/cancel`);
+    await expect(page.getByTestId('confirm-cancel')).toBeVisible();
+    await mock.setStatus(bookingId, 'cancelledByPro');
+    await page.getByTestId('confirm-cancel').click();
+    await expect(page).toHaveURL(new RegExp(`/m/${token}$`));
+    await expect(page.getByTestId('changed')).toContainText('This appointment changed while the page was open.');
+    await expect(page.getByTestId('cancelled')).toBeVisible();
+    await expect(page.getByTestId('error')).toHaveCount(0);
+  });
+
+  test('"Yes, I will be there" on a visit she canceled reloads Bk-9 in place', async ({ page, mock, slugFor }) => {
+    const slug = slugFor('maria');
+    const { token, bookingId } = await mock.seed({ slug, startsInMinutes: 20 * HOUR });
+    await open(page, `/m/${token}`);
+    await mock.setStatus(bookingId, 'cancelledByPro');
+    await page.getByTestId('attend-yes').click();
+    await expect(page.getByTestId('changed')).toBeVisible();
+    await expect(page.getByTestId('cancelled')).toBeVisible();
+    await expect(page.getByTestId('attend')).toHaveCount(0);
+  });
+});
+
+test.describe('a late cancellation that counts (JOURNEY-15)', () => {
+  test('the booking that carries the rule warns before, on Bk-9 and on the done screen', async ({ page, mock, slugFor }) => {
+    const slug = slugFor('maria');
+    const { token } = await mock.seed({ slug, startsInMinutes: 5 * HOUR, noShow: { limit: 2, lateCancelCounts: true } });
+    await open(page, `/m/${token}`);
+    await expect(page.locator('main')).toContainText('counts as missed');
+    await open(page, `/m/${token}/cancel`);
+    const warning = page.getByTestId('counts-warning');
+    await expect(warning).toContainText('This counts as a missed appointment.');
+    await expect(warning).toContainText('up to 2 missed appointments');
+    await page.getByTestId('confirm-cancel').click();
+    await expect(page.getByTestId('done-text')).toContainText('This one counts as');
+  });
+
+  test('a rule with late cancellations left out warns of nothing', async ({ page, mock, slugFor }) => {
+    const slug = slugFor('maria');
+    const { token } = await mock.seed({ slug, startsInMinutes: 5 * HOUR, noShow: { limit: 2, lateCancelCounts: false } });
+    await open(page, `/m/${token}/cancel`);
+    await expect(page.getByTestId('confirm-cancel')).toBeVisible();
+    await expect(page.getByTestId('counts-warning')).toHaveCount(0);
+    await page.getByTestId('confirm-cancel').click();
+    await expect(page.getByTestId('done-text')).not.toContainText(/counts/i);
   });
 });
 

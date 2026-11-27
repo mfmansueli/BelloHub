@@ -41,6 +41,27 @@ struct RepositoryRecordContractTests {
         #expect(try await repository.record(id: treatment.id)?.notes == "edited before the lock")
     }
 
+    @Test("A locked record can gain its booking once, and nothing else with it", arguments: RepositoryFlavor.allCases)
+    func lockedRecordGainsItsBooking(flavor: RepositoryFlavor) async throws {
+        let (repository, client) = try seeded(flavor)
+        try await repository.save(record(client))
+        clock.advance(by: 86_400 * 3)
+        let locked = try #require(try await repository.records(for: client.id).first)
+
+        var linked = locked
+        linked.appointmentID = UUID()
+        var edited = linked
+        edited.notes = "changed with the link"
+        await #expect(throws: VaultRepositoryError.recordLocked) { try await repository.save(edited) }
+        try await repository.save(linked)
+        #expect(try await repository.record(id: locked.id)?.appointmentID == linked.appointmentID)
+        #expect(try await repository.record(id: locked.id)?.notes == "Sentinel-REC")
+
+        var moved = linked
+        moved.appointmentID = UUID()
+        await #expect(throws: VaultRepositoryError.recordLocked) { try await repository.save(moved) }
+    }
+
     @Test("An edit before the lock can never move the lock time", arguments: RepositoryFlavor.allCases)
     func editDoesNotMoveTheLock(flavor: RepositoryFlavor) async throws {
         let (repository, client) = try seeded(flavor)
@@ -123,7 +144,7 @@ struct RepositoryRecordContractTests {
         let appointmentID = UUID()
         let draft = TreatmentRecord(clientID: client.id, appointmentID: appointmentID, serviceName: "Glow",
                                     createdAt: clock.now, performedAt: clock.now, status: .draft,
-                                    notes: "Sentinel-DRAFT")
+                                    returnWeeks: 6, notes: "Sentinel-DRAFT")
         let finalized = record(client)
         try await repository.save(draft)
         try await repository.save(finalized)
@@ -131,7 +152,30 @@ struct RepositoryRecordContractTests {
         let marks = try await repository.recordMarks().sorted { $0.isDraft && !$1.isDraft }
         #expect(marks.map(\.id) == [draft.id, finalized.id])
         #expect(marks[0].appointmentID == appointmentID && marks[0].performedAt == clock.now)
+        #expect(marks[0].returnWeeks == 6, "the chosen return is read from the clear part")
         #expect(marks[1].status == .finalized && marks[1].serviceName == "Glow")
+    }
+
+    @Test("Record marks follow her latest visit-day correction, read from the clear part (FT-03)",
+          arguments: RepositoryFlavor.allCases)
+    func recordMarksFollowVisitDayCorrection(flavor: RepositoryFlavor) async throws {
+        let (repository, client) = try seeded(flavor)
+        let treatment = record(client)
+        try await repository.save(treatment)
+        clock.advance(by: 86_400)
+        let corrected = clock.now.addingTimeInterval(-3 * 86_400)
+        try await repository.addCorrection(RecordCorrection(
+            id: UUID(), recordID: treatment.id, createdAt: clock.now, fieldKey: RecordCurrentValues.performedAtKey,
+            oldValue: nil, newValue: RecordCurrentValues.text(from: corrected), reason: "Sentinel-WHY",
+            visitDay: corrected
+        ))
+        try await repository.addCorrection(RecordCorrection(
+            id: UUID(), recordID: treatment.id, createdAt: clock.now, fieldKey: "notes",
+            oldValue: "Sentinel-REC", newValue: "Sentinel-NEW", reason: nil
+        ))
+
+        let mark = try #require(try await repository.recordMarks().first { $0.id == treatment.id })
+        #expect(mark.performedAt == corrected && mark.visitDate == corrected)
     }
 
     @Test("Corrections need a locked record, are ordered, and the same one twice is a no-op",

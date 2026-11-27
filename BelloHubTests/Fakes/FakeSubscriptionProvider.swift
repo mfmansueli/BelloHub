@@ -17,6 +17,7 @@ final class FakeSubscriptionProvider: SubscriptionProviding, Sendable {
         var entitlementsError: Error?
         var purchaseOutcome: PurchaseOutcome
         var purchaseError: Error?
+        var manageError: Error?
         var restoreBrings: [StoreEntitlement]
         var purchases: [PlanPeriod] = []
         var syncCount = 0
@@ -62,6 +63,11 @@ final class FakeSubscriptionProvider: SubscriptionProviding, Sendable {
         case .inGracePeriod(let period, let expiresAt):
             StoreEntitlement(productID: products.productID(for: period), renewal: .gracePeriod, expiresAt: nil,
                              graceExpiresAt: expiresAt)
+        case .paymentIssue:
+            StoreEntitlement(productID: products.monthly, renewal: .billingRetry, expiresAt: TestClock.days(-1))
+        case .revoked:
+            StoreEntitlement(productID: products.monthly, renewal: .revoked, expiresAt: TestClock.days(20),
+                             revokedAt: TestClock.days(-1))
         }
     }
 
@@ -73,6 +79,12 @@ final class FakeSubscriptionProvider: SubscriptionProviding, Sendable {
     var purchaseError: Error? {
         get { state.withLock { $0.purchaseError } }
         set { state.withLock { $0.purchaseError = newValue } }
+    }
+
+    /// While set, the "Manage subscription" sheet cannot be shown.
+    var manageError: Error? {
+        get { state.withLock { $0.manageError } }
+        set { state.withLock { $0.manageError = newValue } }
     }
 
     /// What `entitlements()` answers next.
@@ -134,8 +146,11 @@ final class FakeSubscriptionProvider: SubscriptionProviding, Sendable {
         stream
     }
 
-    func showManageSubscriptions() async {
-        state.withLock { $0.manageCount += 1 }
+    func showManageSubscriptions() async throws {
+        try state.withLock { state in
+            state.manageCount += 1
+            if let error = state.manageError { throw error }
+        }
     }
 }
 

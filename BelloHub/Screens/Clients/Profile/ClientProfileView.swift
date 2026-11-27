@@ -6,8 +6,10 @@
 import SwiftUI
 
 /// 4.1 Client record: the center of following a client. Her name, contact and three small actions on top; allergies,
-/// sensitivities and the important note when there are any; "Register visit" as the one primary action; then History
-/// (open by default), Photos, Information and Documents. Export, incidents and editing sit in the actions menu.
+/// sensitivities and the important note when there are any; one primary action that follows the day
+/// (`ClientRecordNextStep`, CLI-20: register today's visit, book the next one, or message about the one ahead), with
+/// "Register visit" always beside it; then History (open by default), Photos, Information and Documents. Export,
+/// incidents and editing sit in the actions menu.
 struct ClientProfileView: View {
     let onOpen: (ClientsRoute) -> Void
     /// Pushes a record screen (the visit details) on the tab's stack. Defaults to nothing so a preview needs none.
@@ -21,8 +23,12 @@ struct ClientProfileView: View {
 
     @State private var viewModel: ClientProfileViewModel
     @State private var comparing: ComparedPhotos?
+    @State private var viewingPhotos: PhotoViewerRequest?
     @Environment(ProfileService.self) private var profile
+    /// Whether she has a booking link, for "Send your booking link"; nil in previews.
+    @Environment(BookingSetupService.self) private var bookingSetup: BookingSetupService?
     @Environment(\.locale) private var locale
+    @Environment(\.dismiss) private var dismiss
 
     init(
         clientID: UUID, vault: VaultService, profile: ProfileService, onOpen: @escaping (ClientsRoute) -> Void,
@@ -53,6 +59,7 @@ struct ClientProfileView: View {
                 PhotoCompareSheet(first: pair.first, second: pair.second, formatters: formatters,
                                   load: viewModel.fullPhoto(for:))
             }
+            .fullScreenCover(item: $viewingPhotos) { request in PhotoViewerView(request: request) }
             .alert(Text("clientProfile.call.failedTitle"), isPresented: callFailed) {
                 Button(role: .cancel) {} label: { Text("common.close") }
             } message: {
@@ -67,8 +74,10 @@ struct ClientProfileView: View {
         if let snapshot = viewModel.snapshot {
             overview(snapshot)
         } else if viewModel.isMissing {
+            // A deleted or merged client leaves nothing to do here: the one step is back where she came from (FT-11).
             EmptyState(
-                icon: .user, title: Text("clientProfile.missing.title"), message: Text("clientProfile.missing.message")
+                icon: .user, title: Text("clientProfile.missing.title"), message: Text("clientProfile.missing.message"),
+                actionTitle: "clientProfile.missing.back", action: { dismiss() }
             )
             .accessibilityIdentifier("clientProfile.missing")
             .frame(maxHeight: .infinity)
@@ -110,13 +119,9 @@ struct ClientProfileView: View {
                     ImportantNoteCard(note: client.importantNote, allergies: client.allergies,
                                       sensitivities: client.sensitivities)
                 }
-                Button { onVisitFlow(viewModel.newVisitRequest) } label: {
-                    Label { Text("clientRecord.register") } icon: { Image(icon: .compose) }
-                }
-                .buttonStyle(.belloPrimary)
-                .accessibilityIdentifier("clientRecord.registerButton")
-                if let plan = snapshot.plan {
-                    SessionPlanCard(plan: plan, formatters: formatters)
+                nextStep(snapshot)
+                ClientPlansSection(snapshot: snapshot, formatters: formatters) { plan in
+                    onOpen(.sessionPlan(clientID: client.id, planID: plan.id))
                 }
                 ClientRecordSectionPicker(selection: $viewModel.section)
                     .padding(.top, Spacing.sm)
@@ -130,6 +135,66 @@ struct ClientProfileView: View {
         .accessibilityIdentifier("clientProfile.overview")
     }
 
+    // MARK: - Next step
+
+    private func nextStep(_ snapshot: ClientProfileSnapshot) -> some View {
+        let step = ClientRecordNextStep.make(
+            snapshot: snapshot, hasRecordedVisits: !viewModel.timeline.visits.isEmpty,
+            hasBookingLink: bookingSetup?.setup.slug != nil
+        )
+        return VStack(spacing: Spacing.sm) {
+            actionButton(step.primary, isPrimary: true)
+            ForEach(Array(step.secondary.enumerated()), id: \.offset) { _, action in
+                actionButton(action, isPrimary: false)
+            }
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("clientRecord.nextStep")
+    }
+
+    @ViewBuilder
+    private func actionButton(_ action: ClientRecordNextStep.Action, isPrimary: Bool) -> some View {
+        let button = Button { perform(action) } label: {
+            switch action {
+            case .registerVisit:
+                Label { Text("clientRecord.register") } icon: { Image(icon: .compose) }
+            case .book:
+                Label { Text("clientRecord.next.book") } icon: { Image(icon: .calendar) }
+            case .messageAbout:
+                Label { Text("clientRecord.next.message") } icon: { Image(icon: .chat) }
+            case .sendBookingLink:
+                Label { Text("clientRecord.next.sendLink") } icon: { Image(icon: .link) }
+            }
+        }
+        .accessibilityIdentifier(identifier(action))
+        if isPrimary {
+            button.buttonStyle(.belloPrimary)
+        } else if action == .sendBookingLink {
+            button.buttonStyle(.belloTertiary)
+        } else {
+            button.buttonStyle(.belloSecondary)
+        }
+    }
+
+    private func identifier(_ action: ClientRecordNextStep.Action) -> String {
+        switch action {
+        case .registerVisit: "clientRecord.registerButton"
+        case .book: "clientRecord.next.bookButton"
+        case .messageAbout: "clientRecord.next.messageButton"
+        case .sendBookingLink: "clientRecord.next.sendLinkButton"
+        }
+    }
+
+    private func perform(_ action: ClientRecordNextStep.Action) {
+        let clientID = viewModel.clientID
+        switch action {
+        case .registerVisit: onVisitFlow(viewModel.newVisitRequest)
+        case .book: onAgendaSheet(.newAppointment(clientID: clientID, startsAt: nil))
+        case .messageAbout(let appointmentID): onAgendaSheet(.message(appointmentID: appointmentID))
+        case .sendBookingLink: onAgendaSheet(.clientMessage(.init(clientID: clientID, kind: .bookingLink)))
+        }
+    }
+
     @ViewBuilder
     private func section(_ snapshot: ClientProfileSnapshot, now: Date) -> some View {
         let clientID = snapshot.client.id
@@ -139,13 +204,18 @@ struct ClientProfileView: View {
                 timeline: viewModel.timeline, formatters: formatters, now: now,
                 loadThumbnail: viewModel.thumbnail(for:), onOpenVisit: openVisit,
                 onFillPending: { onVisitFlow(viewModel.pendingRecordRequest(for: $0)) },
-                onOrganizePhotos: { onRecordSheet(.organizePhotos(clientID: clientID)) }
+                onOrganizePhotos: { onRecordSheet(.organizePhotos(clientID: clientID)) },
+                onOpenIncident: { onRecordSheet(.incidentDetail(clientID: clientID, incidentID: $0.id)) },
+                checkins: viewModel.snapshot?.checkins ?? []
             )
         case .photos:
             ClientPhotosSection(
                 timeline: viewModel.timeline, formatters: formatters, now: now,
                 loadThumbnail: viewModel.thumbnail(for:), onOpenVisit: openVisit,
-                onCompare: { comparing = ComparedPhotos(first: $0, second: $1) }
+                onCompare: { comparing = ComparedPhotos(first: $0, second: $1) },
+                onOpenPhoto: { photo, shown in
+                    viewingPhotos = PhotoViewerRequest(clientID: viewModel.clientID, photos: shown, start: photo)
+                }
             )
         case .info:
             ClientInfoSection(
@@ -157,7 +227,8 @@ struct ClientProfileView: View {
         case .documents:
             ClientDocumentsSection(
                 snapshot: snapshot, timeline: viewModel.timeline, formatters: formatters,
-                onOpenHealth: { onOpen(.health(clientID: clientID)) }
+                onOpenHealth: { onOpen(.health(clientID: clientID)) },
+                onOpenForm: { onOpen(.health(clientID: clientID, formID: $0)) }
             )
         }
     }
@@ -174,6 +245,16 @@ struct ClientProfileView: View {
                 Label { Text("clientRecord.menu.book") } icon: { Image(icon: .calendar) }
             }
             .accessibilityIdentifier("clientRecord.menu.book")
+            Button { onOpen(.sessionPlan(clientID: clientID, planID: nil)) } label: {
+                Label { Text("clientRecord.menu.newPlan") } icon: { Image(icon: .repeatArrows) }
+            }
+            .accessibilityIdentifier("clientRecord.menu.newPlan")
+            Button {
+                onAgendaSheet(.clientMessage(.init(clientID: clientID, kind: .healthForm(appointmentID: nil))))
+            } label: {
+                Label { Text("clientRecord.menu.sendHealthForm") } icon: { Image(icon: .document) }
+            }
+            .accessibilityIdentifier("clientRecord.menu.sendHealthForm")
             Button { onRecordSheet(.incident(clientID: clientID, appointmentID: nil)) } label: {
                 Label { Text("clientProfile.record.incident") } icon: { Image(icon: .alert) }
             }

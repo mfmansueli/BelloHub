@@ -14,13 +14,15 @@ struct PatchTestViewModelTests {
         PatchTestViewModel(clientID: clientID, repository: repository, now: { TestClock.now }, makeID: { UUID() })
     }
 
-    @Test("The sheet starts today, with 24 hours and no reaction, and cannot be saved without a product")
+    @Test("The sheet starts today, with 24 hours and no result chosen, and needs a product and a result")
     func startsOnToday() {
         let model = makeModel(FlakyHealthRepository(), clientID: UUID())
         #expect(model.draft.testedAt == TestClock.now && model.draft.observedHours == 24)
-        #expect(model.draft.result == .noReaction)
+        #expect(model.draft.result == nil)
         #expect(!model.canSave)
         model.draft.product = "Calming serum"
+        #expect(!model.canSave)
+        model.draft.result = .noReaction
         #expect(model.canSave)
     }
 
@@ -49,6 +51,7 @@ struct PatchTestViewModelTests {
         let clientID = UUID()
         let model = makeModel(repository, clientID: clientID)
         model.draft.product = "Serum"
+        model.draft.result = .noReaction
         await repository.fail(.patchTest)
 
         await model.saveAsync()
@@ -58,5 +61,52 @@ struct PatchTestViewModelTests {
         await model.saveAsync()
         #expect(model.didSave && model.errorMessage == nil)
         #expect(try await repository.patchTests(for: clientID).count == 1)
+    }
+
+    @Test("Opening a saved test changes that entry: the result read later, the date and a note")
+    func editsASavedTest() async throws {
+        let repository = FlakyHealthRepository()
+        let clientID = UUID()
+        let stored = PatchTest(
+            id: UUID(), clientID: clientID, testedAt: TestClock.now, observedHours: 48, product: "Calming serum",
+            area: "Inner arm", result: .mildReaction, notes: nil
+        )
+        try await repository.save(stored)
+        let model = PatchTestViewModel(
+            clientID: clientID, existing: stored, repository: repository, now: { TestClock.now }, makeID: { UUID() }
+        )
+        #expect(model.isEditing && model.draft.result == .mildReaction)
+        #expect(!model.canSave, "nothing changed yet")
+
+        model.draft.result = .noReaction
+        model.draft.testedAt = TestClock.now.addingTimeInterval(-86_400)
+        model.draft.notes = "Read after 48 hours"
+        await model.saveAsync()
+
+        #expect(model.didSave)
+        let tests = try await repository.patchTests(for: clientID)
+        #expect(tests.count == 1, "the same entry, not a second one")
+        let saved = try #require(tests.first)
+        #expect(saved.id == stored.id && saved.result == .noReaction && saved.notes == "Read after 48 hours")
+        #expect(saved.testedAt == TestClock.now.addingTimeInterval(-86_400) && saved.area == "Inner arm")
+    }
+
+    // MARK: - Toasts and Close (toasts.md 2.4, C39 and C40)
+
+    @Test("Close asks first once something was typed; a save says Saved")
+    func changesAndSavedToast() async {
+        let toasts = ToastRig()
+        let model = PatchTestViewModel(
+            clientID: UUID(), repository: FlakyHealthRepository(), toasts: toasts.service, now: { TestClock.now },
+            makeID: { UUID() }
+        )
+        #expect(!model.hasChanges)
+        model.draft.product = "Calming serum"
+        model.draft.result = .noReaction
+        #expect(model.hasChanges)
+
+        await model.saveAsync()
+
+        #expect(model.didSave && !model.hasChanges && toasts.message == "Saved")
     }
 }

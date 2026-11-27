@@ -6,11 +6,17 @@
 import Foundation
 
 /// What reaches the professional, and what is prepared for her clients. Urgent alerts (a client running late,
-/// a same-day cancellation) ignore quiet hours.
+/// anything about a visit today) ignore quiet hours. Quiet hours hold the alerts this iPhone raises itself, and the
+/// server sends its booking pushes silently inside them (SET-02, `ServerNotificationPrefs`).
 struct NotificationPrefs: Hashable, Codable, Sendable {
+    /// A new booking from her page (a server push). Off, the server skips it; a request that needs her answer and a
+    /// booking for today still come.
     var newBookings: Bool
+    /// A client's cancellation (a server push). Off, the server skips it; a cancellation for today still comes.
     var cancellations: Bool
+    /// A check-in from a client (the sealed mailbox): the phone raises the alert itself (`MailboxService`).
     var clientCheckIns: Bool
+    /// The morning a client's return falls due (`NotificationPlanner`).
     var followUpsDue: Bool
     var birthdays: Bool
     var quietHours: QuietHoursWindow?

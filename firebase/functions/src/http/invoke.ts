@@ -6,6 +6,7 @@ import type { ZodError } from 'zod';
 import type { Deps } from '../app/Deps.js';
 import type { AnyUseCase, CallContext } from '../app/UseCase.js';
 import { AppError, isAppError } from '../lib/errors.js';
+import { withLiveSlug } from '../lib/movedSlug.js';
 
 export interface CallInput {
   /** The request body's `data`, unvalidated. */
@@ -47,7 +48,9 @@ export async function invokeUseCase(deps: Deps, useCase: AnyUseCase, call: CallI
       appCheck: call.appCheck,
       ipHash: call.ipHash
     };
-    const output: unknown = await useCase.handle(deps, parsed.data, ctx);
+    // D62-10: a public call on an address she left is answered for the address it now leads to (lib/movedSlug.ts).
+    const data = useCase.access === 'public' ? await withLiveSlug(deps.db, parsed.data, deps.now()) : parsed.data;
+    const output: unknown = await useCase.handle(deps, data, ctx);
     if (deps.settings.validateOutputs) {
       // Tests and the emulator prove every response matches the schema that API.md is generated from.
       const checked = useCase.output.safeParse(output);

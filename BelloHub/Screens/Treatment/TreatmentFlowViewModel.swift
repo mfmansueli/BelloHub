@@ -31,6 +31,9 @@ final class TreatmentFlowViewModel {
         case photo
         case organize
         case delete
+        /// "Save to reuse" could not keep this quick answer, product or choice for next time (WORK-19); it is still
+        /// written in this visit.
+        case reuse(String)
     }
 
     let request: TreatmentFlowRequest
@@ -41,6 +44,8 @@ final class TreatmentFlowViewModel {
     var appointment: Appointment?
     /// Her services, for a visit with no appointment: she picks what was done.
     var services: [Service] = []
+    /// Every service she has, on or off: a switched-off service still narrows a record field (FT-03).
+    var knownServiceIDs: Set<UUID> = []
     var fields: [TreatmentFormField] = []
     /// The form's fields plus the recommendation, which only the voice path proposes.
     var reviewFields: [TreatmentFormField] = []
@@ -84,6 +89,11 @@ final class TreatmentFlowViewModel {
     var lastVisit: TreatmentRecord?
     /// The parts copied from a past visit she used as the base, kept until the first save carries them.
     var carriedFromBase: TreatmentRecord?
+    /// The client's treatment plans this visit can count for, and the one it does (D62-9,
+    /// `TreatmentFlowViewModel+Plan`). `planChosenByHer` stops the flow from changing her choice by itself.
+    var planChoices: [SessionPlanChoice] = []
+    var sessionPlanID: UUID?
+    var planChosenByHer = false
     /// What the flow wrote in the form by itself, by field key. A form holding only these is still empty: nothing is
     /// stored until she changes something.
     var startingValues: [String: String] = [:]
@@ -97,6 +107,16 @@ final class TreatmentFlowViewModel {
     let closings: FollowUpQueueService?
     /// Her saved options (techniques), for "+ Add"; nil in tests that do not look.
     let options: OptionCatalogService?
+    /// The calendar, to close the visit's booking from the Saved step (`TreatmentFlowViewModel+Booking`); nil in
+    /// tests that do not look.
+    let appointments: AppointmentService?
+    /// The app's toasts: what the form does that its screen does not show (docs/plans/toasts.md rows W41 to W49).
+    let toasts: ToastService
+    var bookingCompletion = BookingCompletion.idle
+    /// The booking this visit was linked to by itself, or the ones she is asked to choose from
+    /// (`TreatmentFlowViewModel+BookingLink`).
+    var bookingAutoLinked = false
+    var bookingChoices: [Appointment] = []
     let now: @Sendable () -> Date
     let makeID: @Sendable () -> UUID
     let names: FieldNames
@@ -110,16 +130,6 @@ final class TreatmentFlowViewModel {
     var organizeTask: Task<Void, Never>?
     var startedAt: Date?
 
-    /// The names of the fields the flow adds itself, in her language.
-    struct FieldNames: Equatable, Sendable {
-        var serviceFallback: String
-        var notes: String
-        var recommendation: String
-        var aftercare = "Aftercare"
-        var reaction = "Reaction"
-        var reminder = "Remember next time"
-    }
-
     init(
         request: TreatmentFlowRequest,
         repository: (any ClientRecordRepository)?,
@@ -129,6 +139,8 @@ final class TreatmentFlowViewModel {
         photoProcessing: any PhotoProcessing = ImageIOPhotoProcessing(),
         closings: FollowUpQueueService? = nil,
         options: OptionCatalogService? = nil,
+        appointments: AppointmentService? = nil,
+        toasts: ToastService = ToastService(),
         names: FieldNames,
         autosaveDelay: Duration = .milliseconds(800),
         now: @escaping @Sendable () -> Date = { Date() },
@@ -142,6 +154,8 @@ final class TreatmentFlowViewModel {
         self.photoProcessing = photoProcessing
         self.closings = closings
         self.options = options
+        self.appointments = appointments
+        self.toasts = toasts
         self.names = names
         self.autosaveDelay = autosaveDelay
         self.now = now
@@ -154,24 +168,8 @@ final class TreatmentFlowViewModel {
 
     var clientID: UUID { request.clientID }
 
-    var serviceName: String {
-        let name = service?.name ?? appointment?.serviceName ?? savedRecord?.serviceName ?? ""
-        return name.isEmpty ? names.serviceFallback : name
-    }
-
     /// The day the visit happened (or is happening), as set on the form.
     var visitDate: Date { performedAt }
-
-    /// Dates and numbers in her language, in the business time zone.
-    var formatters: Formatters {
-        let zone = profile.profile.flatMap { TimeZone(identifier: $0.timeZoneID) } ?? .current
-        return Formatters(locale: locale, timeZone: zone, currencyCode: profile.profile?.currencyCode ?? "USD")
-    }
-
-    /// "Brazilian Glow · Sep 30, 15:00".
-    var visitSubtitle: String {
-        "\(BidiIsolate.wrap(serviceName)) · \(formatters.dateTime(visitDate))"
-    }
 
     /// The record is finalized and its 24 hours are over: its fields read only, photos can still be added.
     var isLocked: Bool {
@@ -191,10 +189,6 @@ final class TreatmentFlowViewModel {
         // Only the service's standard aftercare text is not.
         if !hasContent, carriedFromBase == nil { found.insert(.nothingToSave, at: 0) }
         return found
-    }
-
-    func issue(forNumberField key: String) -> Bool {
-        issues.contains(.invalidNumber(key: key))
     }
 
     var canFinalize: Bool { !isSaving && issues.isEmpty && !isLocked }
@@ -222,11 +216,15 @@ final class TreatmentFlowViewModel {
             if let appointmentID = request.appointmentID {
                 appointment = try await repository.appointment(id: appointmentID)
             }
-            services = try await repository.services().filter(\.isActive)
+            let allServices = try await loadServices(from: repository)
             let records = try await repository.records(for: loaded.id)
             let existing = existingRecord(in: records)
+            if existing == nil {
+                let bookings = (try? await repository.appointments(for: loaded.id)) ?? []
+                suggestBooking(appointments: bookings, records: records)
+            }
             let serviceID = existing?.serviceID ?? request.serviceID ?? appointment?.serviceID
-            if let serviceID { service = try await repository.services().first { $0.id == serviceID } }
+            if let serviceID { service = allServices.first { $0.id == serviceID } }
             let consent = PhotoConsentRules.latestPhotoConsent(try await repository.consents(for: loaded.id))
             hasPhotoConsent = consent != nil
             photoConsentDate = consent?.signedAt
@@ -246,6 +244,7 @@ final class TreatmentFlowViewModel {
             } else if let base = request.base, let source = records.first(where: { $0.id == base.recordID }) {
                 applyBase(source, parts: base.parts)
             }
+            await loadPlans(records: records)
             await refreshVoiceAvailability()
             loadState = .ready
             resumeClosingIfRequested()
@@ -292,7 +291,7 @@ final class TreatmentFlowViewModel {
             ?? ProfessionCatalog(localization: localization.rawValue, status: "needs_review", entries: [])
         let template = TreatmentFormFields.resolve(
             template: profile.template, professions: profile.profile?.professions ?? [], catalog: catalog,
-            notesName: names.notes, serviceID: service?.id, existingServiceIDs: Set(services.map(\.id))
+            notesName: names.notes, serviceID: service?.id, existingServiceIDs: knownServiceIDs
         )
         let professions = profile.profile?.professions ?? []
         fields = TreatmentFormFields.withVisitFields(
@@ -349,5 +348,17 @@ final class TreatmentFlowViewModel {
             isListening = false
             Task { _ = await voice.stop() }
         }
+    }
+}
+
+// MARK: - Services
+
+extension TreatmentFlowViewModel {
+    /// Her services: the active ones to pick from, and every id (on or off) for the record fields they narrow (FT-03).
+    func loadServices(from repository: any ClientRecordRepository) async throws -> [Service] {
+        let all = try await repository.services()
+        services = all.filter(\.isActive)
+        knownServiceIDs = Set(all.map(\.id))
+        return all
     }
 }

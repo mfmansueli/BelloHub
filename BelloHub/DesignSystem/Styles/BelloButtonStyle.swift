@@ -23,10 +23,14 @@ struct BelloButtonStyle: ButtonStyle {
     var variant: Variant = .primary
     @Environment(\.isEnabled) private var isEnabled
     @Environment(\.motionPolicy) private var policy
+    @Environment(\.showsButtonShapes) private var showsButtonShapes
+    @Environment(\.differentiatesWithoutColor) private var differentiatesWithoutColor
+    /// `.large` and up give a chip the glove size (the treatment flow sets it, F2-15); the other variants are 56 pt.
+    @Environment(\.controlSize) private var controlSize
 
     func makeBody(configuration: Configuration) -> some View {
         let isPressed = configuration.isPressed
-        return configuration.label
+        return fitted(label(configuration))
             .font(font)
             .foregroundStyle(foreground)
             .multilineTextAlignment(.center)
@@ -43,6 +47,33 @@ struct BelloButtonStyle: ButtonStyle {
             .sensoryFeedback(feedback, trigger: isPressed) { _, pressed in pressed }
     }
 
+    // MARK: - Label
+
+    /// The label, with what two settings add: Show Borders underlines the tertiary variant (the only one with no
+    /// fill or border, so it would read as plain text), and Differentiate Without Color puts a check before the label
+    /// of a selected chip, whose state otherwise rides on its fill and ring color.
+    @ViewBuilder
+    private func label(_ configuration: Configuration) -> some View {
+        if case .chip(selected: true) = variant, differentiatesWithoutColor {
+            HStack(spacing: Spacing.xs) {
+                Image(icon: .check).accessibilityHidden(true)
+                configuration.label
+            }
+        } else {
+            configuration.label.underline(variant == .tertiary && showsButtonShapes)
+        }
+    }
+
+    /// A chip's label keeps one line whenever the room holds it and wraps only when it does not (`OneLineFit`).
+    @ViewBuilder
+    private func fitted(_ content: some View) -> some View {
+        if isChip {
+            OneLineFit { content }
+        } else {
+            content
+        }
+    }
+
     // MARK: - Metrics
 
     private var isChip: Bool {
@@ -51,7 +82,8 @@ struct BelloButtonStyle: ButtonStyle {
     }
 
     private var height: CGFloat {
-        isChip ? Spacing.touchTarget : 56
+        guard isChip else { return Spacing.gloveTarget }
+        return controlSize >= .large ? Spacing.gloveTarget : Spacing.touchTarget
     }
 
     private var horizontalPadding: CGFloat {
@@ -62,7 +94,7 @@ struct BelloButtonStyle: ButtonStyle {
         isChip ? AnyShape(Capsule()) : AnyShape(RoundedRectangle(cornerRadius: Radius.button, style: .continuous))
     }
 
-    private var font: Font {
+    private var font: TypographyToken {
         switch variant {
         case .tertiary: Typography.calloutStrong
         case .chip: Typography.metaStrong

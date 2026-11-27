@@ -41,7 +41,7 @@ extension SwiftDataClientRecordRepository {
         }
         let owned: [VaultKind] = [
             .appointment, .treatmentRecord, .incident, .photo, .healthForm, .consent, .patchTest, .sessionPlan,
-            .messageLog
+            .messageLog, .checkin
         ]
         for kind in owned {
             try deleteItems(kind: kind, ownerID: id)
@@ -93,6 +93,10 @@ extension SwiftDataClientRecordRepository {
     func sessionPlans(for clientID: UUID) throws -> [SessionPlan] {
         try values(SessionPlan.self, from: items(kind: .sessionPlan, ownerID: clientID))
             .sorted { $0.startDate < $1.startDate }
+    }
+
+    func allSessionPlans() throws -> [SessionPlan] {
+        try values(SessionPlan.self, from: items(kind: .sessionPlan)).sorted { $0.startDate < $1.startDate }
     }
 
     func save(_ plan: SessionPlan) throws {

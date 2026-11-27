@@ -96,6 +96,7 @@ struct URLSessionFirestoreClient: FirestoreClient {
         } catch {
             throw CallableErrorMapper.error(transport: error)
         }
+        if status == 401 { await tokens.tokenWasRejected() }
         return (body, status)
     }
 }

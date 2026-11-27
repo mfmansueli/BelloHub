@@ -3,8 +3,9 @@
 //  BelloHub
 //
 
-/// The inbox key generations (docs/06-PRIVACY-SECURITY.md section 4.3, "she rotates the inbox key"): v1 ships the
-/// model and its tests, no screen. Every generation is derived from the same seed (`KeyDerivation.inboxSeed`), so a
+/// The inbox key generations (docs/06-PRIVACY-SECURITY.md section 4.3, "she rotates the inbox key"; Privacy >
+/// Replace form key, `PublishingService.replaceInboxKey`). Every generation is derived from the same seed
+/// (`KeyDerivation.inboxSeed`), so a
 /// rotation needs no new secret: the new generation becomes the one the booking page publishes, and the old ones
 /// stay derivable to open envelopes already sealed for them. Nothing is ever below generation 1.
 struct KeyRotationPlan: Equatable, Codable, Sendable {

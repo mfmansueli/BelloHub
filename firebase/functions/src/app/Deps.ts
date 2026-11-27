@@ -26,6 +26,8 @@ export interface Settings {
   validateOutputs: boolean;
   /** How many proxies in front of us append to X-Forwarded-For (Google's front end adds one). */
   trustedProxyHops: number;
+  /** SEC-01: e-mails the project may send per day (EMAIL_DAILY_BUDGET; Resend free plan 100, D77). */
+  emailDailyBudget: number;
   /** StoreKit product ids that unlock the plan (D33). */
   planProductIds: readonly string[];
 }

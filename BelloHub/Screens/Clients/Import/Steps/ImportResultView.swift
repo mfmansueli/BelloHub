@@ -13,6 +13,7 @@ struct ImportResultView: View {
     let term: ClientTerm
     let onViewClients: () -> Void
     @Environment(\.locale) private var locale
+    @Environment(ToastService.self) private var toasts: ToastService?
 
     private var result: ClientImportResult { viewModel.result ?? ClientImportResult() }
 
@@ -29,6 +30,15 @@ struct ImportResultView: View {
         }
         .background(Palette.bg)
         .safeAreaInset(edge: .bottom) { actionBar }
+        .onChange(of: viewModel.restImported) { _, count in
+            guard let count, count > 0 else { return }
+            toasts?.announce(
+                String(localized: LocalizedStringResource(
+                    "toast.clients.moreImported", defaultValue: "\(count) more clients imported"
+                ).localized(in: locale)),
+                haptic: true
+            )
+        }
     }
 
     // MARK: - Sections
@@ -36,12 +46,14 @@ struct ImportResultView: View {
     private var hero: some View {
         VStack(alignment: .leading, spacing: Spacing.md) {
             if result.registered > 0 {
-                SuccessSeal(size: 64)
+                SuccessSeal(size: 64).announcesScreen(LocalizedStringResource(
+                    "import.result.title", defaultValue: "\(result.registered) new registrations"
+                ))
             } else {
                 Image(icon: .info)
-                    .font(.system(size: 28, weight: .medium))
+                    .iconFont(28, weight: .medium)
                     .foregroundStyle(Palette.ink2)
-                    .frame(width: 64, height: 64)
+                    .iconFrame(64)
                     .background(Palette.sunken, in: Circle())
                     .accessibilityHidden(true)
             }
@@ -51,10 +63,12 @@ struct ImportResultView: View {
                 .accessibilityAddTraits(.isHeader)
                 .accessibilityIdentifier("importClients.result.title")
             if result.registered > 0 {
-                Text(LocalizedStringResource(
+                Text(spoken: LocalizedStringResource(
                     "import.result.subtitle",
-                    defaultValue: "Your \(term.pluralText(in: locale)) list is up to date. Add tags and notes."
-                ).localized(in: locale))
+                    defaultValue: """
+                    Your \(term.pluralText(in: locale)) list is up to date. Add tags and notes whenever you like.
+                    """
+                ), locale: locale)
                     .font(Typography.body).foregroundStyle(Palette.ink2)
             }
         }
@@ -62,9 +76,9 @@ struct ImportResultView: View {
 
     private var title: Text {
         if result.registered > 0 {
-            Text(LocalizedStringResource(
+            Text(spoken: LocalizedStringResource(
                 "import.result.title", defaultValue: "\(result.registered) new registrations"
-            ).localized(in: locale))
+            ), locale: locale)
         } else {
             Text("import.result.titleNone")
         }
@@ -99,13 +113,13 @@ struct ImportResultView: View {
     ) -> some View {
         HStack(alignment: .top, spacing: Spacing.row) {
             Image(icon: icon)
-                .font(.system(size: 15, weight: .semibold))
+                .iconFont(15, weight: .semibold)
                 .foregroundStyle(Palette.ink2)
-                .frame(width: 32, height: 32)
+                .iconFrame(32)
                 .background(Palette.sunken, in: Circle())
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: Spacing.xxs) {
-                Text(text.localized(in: locale)).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
+                Text(spoken: text, locale: locale).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
                 Text(detail).font(Typography.meta).foregroundStyle(Palette.ink2)
             }
             .multilineTextAlignment(.leading)
@@ -121,9 +135,9 @@ struct ImportResultView: View {
     private var paywallOffer: some View {
         VStack(alignment: .leading, spacing: Spacing.md) {
             VStack(alignment: .leading, spacing: Spacing.xs) {
-                Text(LocalizedStringResource(
+                Text(spoken: LocalizedStringResource(
                     "import.result.blocked", defaultValue: "\(result.blocked) more need a plan"
-                ).localized(in: locale))
+                ), locale: locale)
                     .font(Typography.bodyStrong).foregroundStyle(Palette.sageText)
                 Text("import.result.blocked.detail").font(Typography.meta).foregroundStyle(Palette.sageText)
             }
@@ -137,9 +151,9 @@ struct ImportResultView: View {
             }
             if viewModel.canImportRest {
                 Button { viewModel.importRestOfSelection() } label: {
-                    Text(LocalizedStringResource(
+                    Text(spoken: LocalizedStringResource(
                         "import.result.importRest", defaultValue: "Import the rest (\(result.blocked))"
-                    ).localized(in: locale))
+                    ), locale: locale)
                 }
                 .buttonStyle(.belloSecondary)
                 .accessibilityIdentifier("importClients.result.importRestButton")
@@ -156,9 +170,9 @@ struct ImportResultView: View {
 
     private var actionBar: some View {
         Button(action: onViewClients) {
-            Text(LocalizedStringResource(
+            Text(spoken: LocalizedStringResource(
                 "import.result.viewClients", defaultValue: "View \(term.pluralText(in: locale))"
-            ).localized(in: locale))
+            ), locale: locale)
         }
         .buttonStyle(.belloPrimary)
         .padding(.horizontal, Spacing.gutter)

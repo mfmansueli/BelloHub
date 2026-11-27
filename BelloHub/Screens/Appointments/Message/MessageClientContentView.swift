@@ -13,12 +13,13 @@ struct MessageClientContentView: View {
     @Environment(\.locale) private var locale
 
     init(
-        appointmentID: UUID, appointments: AppointmentService, vault: VaultService, profile: ProfileService,
-        setup: BookingSetupService, messages: MessageService, links: ClientLinkService
+        appointmentID: UUID, suggested: BuiltInQuickReply? = nil, appointments: AppointmentService,
+        vault: VaultService, profile: ProfileService, setup: BookingSetupService, messages: MessageService,
+        links: ClientLinkService, toasts: ToastService
     ) {
         _viewModel = State(initialValue: MessageClientViewModel(
-            appointmentID: appointmentID, appointments: appointments, vault: vault, profile: profile, setup: setup,
-            messages: messages, links: links
+            appointmentID: appointmentID, suggested: suggested, appointments: appointments, vault: vault,
+            profile: profile, setup: setup, messages: messages, links: links, toasts: toasts
         ))
     }
 
@@ -32,6 +33,7 @@ struct MessageClientContentView: View {
                     ToolbarItem(placement: .cancellationAction) {
                         Button { dismiss() } label: { Text("common.close") }
                             .accessibilityIdentifier("messageClient.closeButton")
+                            .keyboardShortcut(.cancelAction)
                     }
                 }
         }
@@ -43,8 +45,9 @@ struct MessageClientContentView: View {
     private var title: Text {
         guard let client = viewModel.visit?.client else { return Text("messageClient.title.plain") }
         let name = client.name.split(separator: " ").first.map(String.init) ?? client.name
-        return Text(LocalizedStringResource("messageClient.title", defaultValue: "Message \(name)")
-            .localized(in: locale))
+        return Text(
+            spoken: LocalizedStringResource("messageClient.title", defaultValue: "Message \(name)"), locale: locale
+        )
     }
 
     // MARK: - States
@@ -117,9 +120,33 @@ struct MessageClientContentView: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .background(Palette.sageWash, in: RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
                     .accessibilityIdentifier("messageClient.preview")
+                if viewModel.lacksServiceAftercare {
+                    Label { Text("messageClient.aftercare.none") } icon: { Image(icon: .info) }
+                        .font(Typography.meta).foregroundStyle(Palette.ink2)
+                        .accessibilityElement(children: .combine)
+                        .accessibilityIdentifier("messageClient.aftercareNone")
+                }
+                if let from = viewModel.checkInLinkFrom { checkInLater(from) }
                 if viewModel.showsLinkLine { linkNote }
             }
         }
+    }
+
+    /// JOURNEY-13: before the booked end the check-in link cannot go yet; she sees when it can.
+    private func checkInLater(_ from: Date) -> some View {
+        let time = viewModel.business.formatters(displayLocale: locale).time(from)
+        return Label {
+            Text(spoken: LocalizedStringResource(
+                "messageClient.aftercare.checkInLater",
+                defaultValue: """
+                    The check-in link can go once the visit ends, at \(time). \
+                    If you send now, the message goes without it.
+                    """
+            ), locale: locale)
+        } icon: { Image(icon: .info) }
+            .font(Typography.meta).foregroundStyle(Palette.ink2)
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("messageClient.checkInLater")
     }
 
     /// Which link the message carries, said quietly: her client's own link to change or cancel, or her booking page and
@@ -134,7 +161,13 @@ struct MessageClientContentView: View {
             .font(Typography.meta).foregroundStyle(Palette.ink2)
             .accessibilityElement(children: .combine)
             .accessibilityIdentifier("messageClient.linkNote.preparing")
-        } else if let choice = viewModel.linkChoice, choice.link != nil {
+        } else if let choice = viewModel.linkChoice, choice.link == nil {
+            // SET-08: no client link and her page is not online, so the message goes without one.
+            Label { Text("messageClient.link.none") } icon: { Image(icon: .info) }
+                .font(Typography.meta).foregroundStyle(Palette.ink2)
+                .accessibilityElement(children: .combine)
+                .accessibilityIdentifier("messageClient.linkNote.none")
+        } else if let choice = viewModel.linkChoice {
             Label { Text(linkNoteText(choice)) } icon: { Image(icon: choice.source == .manageLink ? .check : .link) }
                 .font(Typography.meta).foregroundStyle(Palette.ink2)
                 .accessibilityElement(children: .combine)

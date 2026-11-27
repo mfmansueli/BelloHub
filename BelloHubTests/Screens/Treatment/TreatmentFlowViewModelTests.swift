@@ -227,6 +227,17 @@ struct TreatmentFlowViewModelTests {
         await world.model.finalize()
         let stored = try await world.repository.records(for: world.client.id).first
         #expect(stored?.nextSessionSuggestion == world.model.formatters.weeks(6))
+        #expect(stored?.returnWeeks == 6, "the return reminders read the chosen weeks as a number")
+    }
+
+    @Test("A next-session note in her own words stores no return weeks")
+    func ownWordsStoreNoReturnWeeks() async throws {
+        let world = try await TreatmentFlowWorld.make()
+        world.model.set("After her holiday", for: TreatmentFormField.nextSessionKey)
+        await world.model.finalize()
+        let stored = try await world.repository.records(for: world.client.id).first
+        #expect(stored?.nextSessionSuggestion == "After her holiday")
+        #expect(stored?.returnWeeks == nil)
     }
 
     @Test("A quick answer adds its line once and a second tap takes only that line out")
@@ -239,6 +250,24 @@ struct TreatmentFlowViewModelTests {
         #expect(world.model.draft.value(for: field.key) == "Soft pressure\nClassic lift")
         world.model.removeTag("Classic lift", field: field)
         #expect(world.model.draft.value(for: field.key) == "Soft pressure")
+    }
+
+    @Test("A quick answer that cannot be kept for next time says so and stays in this visit (WORK-19)")
+    func reuseFailureSaysSo() async throws {
+        let world = try await TreatmentFlowWorld.make()
+        let model = TreatmentFlowViewModel(
+            request: TreatmentFlowRequest(clientID: world.client.id), repository: world.repository,
+            profile: world.model.profile, options: OptionCatalogService(vault: VaultService(repository: nil)),
+            names: .init(serviceFallback: "Treatment", notes: "Observations", recommendation: "Recommendation"),
+            autosaveDelay: .zero, now: { TestClock.now }
+        )
+        await model.load()
+        let field = TreatmentFormField(key: "technique", name: "Technique", input: .text, role: .technique)
+
+        model.addTag("Classic lift", save: true, field: field)
+
+        #expect(model.draft.value(for: field.key) == "Classic lift")
+        #expect(await Wait.untilMain { model.failure == .reuse("Classic lift") })
     }
 
     @Test("Saving a quick answer keeps it in her template, after her profession's answers")

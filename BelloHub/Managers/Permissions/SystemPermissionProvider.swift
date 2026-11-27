@@ -7,11 +7,10 @@ import AVFoundation
 import Contacts
 import UserNotifications
 
-/// The real permission dialogs: microphone, notifications, camera and contacts.
+/// The real permission dialogs: notifications, camera and contacts (no microphone until voice ships, D83).
 struct SystemPermissionProvider: PermissionProviding {
     func status(of kind: PermissionKind) async -> PermissionStatus {
         switch kind {
-        case .microphone: microphoneStatus()
         case .camera: cameraStatus()
         case .contacts: contactsStatus()
         case .notifications: await notificationsStatus()
@@ -21,7 +20,6 @@ struct SystemPermissionProvider: PermissionProviding {
     func request(_ kind: PermissionKind) async -> PermissionStatus {
         let allowed: Bool
         switch kind {
-        case .microphone: allowed = await AVAudioApplication.requestRecordPermission()
         case .camera: allowed = await AVCaptureDevice.requestAccess(for: .video)
         case .contacts: allowed = (try? await CNContactStore().requestAccess(for: .contacts)) ?? false
         case .notifications: allowed = await requestNotifications()
@@ -30,14 +28,6 @@ struct SystemPermissionProvider: PermissionProviding {
     }
 
     // MARK: - Status
-
-    private func microphoneStatus() -> PermissionStatus {
-        switch AVAudioApplication.shared.recordPermission {
-        case .granted: .granted
-        case .denied: .denied
-        default: .notDetermined
-        }
-    }
 
     private func cameraStatus() -> PermissionStatus {
         switch AVCaptureDevice.authorizationStatus(for: .video) {

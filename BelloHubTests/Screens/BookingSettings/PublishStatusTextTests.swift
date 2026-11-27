@@ -31,6 +31,23 @@ struct PublishStatusTextTests {
         #expect(row(.error(.offline, wasOnline: true)) == "Taking bookings")
     }
 
+    @Test("The More row tells the truth after go-live: offline, blocked, or a refused change")
+    func rowAfterGoLive() {
+        #expect(row(.stopped) == "Offline")
+        #expect(row(.blocked(.needsService)) == "Needs attention")
+        #expect(row(.error(.rejected, wasOnline: true)) == "Needs attention")
+        #expect(row(.error(.signedOut, wasOnline: true)) == "Needs attention")
+        #expect(row(.error(.busy, wasOnline: true)) == "Taking bookings")
+    }
+
+    @Test("An offline or blocked page says so on the link card, never 'Preview only'")
+    func linkAfterGoLive() {
+        #expect(link(.stopped) == "Offline. Clients who open the link see that you are not taking bookings.")
+        #expect(link(.blocked(.needsService)) == "Online, but clients cannot book: no service is switched on.")
+        let blocked = PublishStatusText.blocked(.needsService).resolved(in: english)
+        #expect(blocked.contains("no service is switched on"))
+    }
+
     @Test("The link card says preview until online, and never claims a working link it does not have")
     func linkStatus() {
         #expect(link(.notOnline) == "Preview only. The link works once you go online.")
@@ -80,5 +97,6 @@ struct PublishStatusTextTests {
         #expect(!PublishState.error(.offline, wasOnline: false).isLive)
         #expect(PublishState.online.isLive && PublishState.paused(until: nil).isLive)
         #expect(PublishState.publishing(wasOnline: true).isLive && PublishState.error(.busy, wasOnline: true).isLive)
+        #expect(PublishState.blocked(.needsService).isLive && !PublishState.stopped.isLive)
     }
 }

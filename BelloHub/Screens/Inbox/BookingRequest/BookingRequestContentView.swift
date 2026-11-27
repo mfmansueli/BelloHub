@@ -5,11 +5,13 @@
 
 import SwiftUI
 
-/// The body of 2.10: who asks, for what and when, why it waits for her (the request's reason), the "start the count
-/// from zero" switch for the no-show limit, and Decline / Approve. Approving that needs a plan (D42) opens the paywall.
+/// The body of 2.10: who asks, for what and when, why it waits for her (`BookingRequestReason`), the "start the count
+/// from zero" switch for the no-show limit, and Decline / Approve. Approving a new client the free registrations no
+/// longer cover opens the paywall, and the approval goes out by itself once a plan is active (D61).
 /// A request made without the e-mail code ("Confirm on WhatsApp") shows the "Not verified" badge with its reference.
 struct BookingRequestContentView: View {
     @State private var viewModel: BookingRequestViewModel
+    @State private var agendaSheet: AgendaSheet?
     let settings: CalendarSettings
     @Environment(\.locale) private var locale
 
@@ -26,9 +28,23 @@ struct BookingRequestContentView: View {
             .navigationTitle(Text("bookingRequest.title"))
             .navigationBarTitleDisplayMode(.inline)
             .refreshable { await viewModel.refreshAsync() }
-            .confirmationSeal(whenTrue: viewModel.phase == .accepted)
+            // TS-04: the outcome notice shows the answer; VoiceOver hears it once it reached the server.
+            .onChange(of: viewModel.phase) { old, new in viewModel.phaseChanged(from: old, to: new) }
             .task { await viewModel.loadAsync() }
-            .sheet(isPresented: $viewModel.isPaywallPresented) { PaywallSheet() }
+            .sheet(isPresented: $viewModel.isPaywallPresented, onDismiss: viewModel.paywallClosed) { PaywallSheet() }
+            .onChange(of: viewModel.hasActivePlan) { viewModel.planChanged() }
+            .agendaSheet(item: $agendaSheet)
+            .confirmationDialog(
+                Text(declineTitle), isPresented: $viewModel.confirmsDecline, titleVisibility: .visible
+            ) {
+                Button(role: .destructive, action: viewModel.decline) { Text("inbox.decline") }
+                    .accessibilityIdentifier("bookingRequest.declineConfirmButton")
+                Button(action: viewModel.suggestInsteadOfDeclining) { Text("bookingRequest.decline.suggestInstead") }
+                    .accessibilityIdentifier("bookingRequest.declineSuggestButton")
+                Button(role: .cancel) {} label: { Text("common.cancel") }
+            } message: {
+                Text(declineMessage)
+            }
             .sheet(isPresented: $viewModel.isSuggestSheetPresented) {
                 SuggestTimeSheet(
                     viewModel: viewModel, clientName: viewModel.booking?.client.name ?? "",
@@ -60,10 +76,10 @@ struct BookingRequestContentView: View {
         let name = BidiIsolate.wrap(booking.client.name)
         return ScrollView {
             VStack(alignment: .leading, spacing: Spacing.lg) {
-                Text(LocalizedStringResource(
+                Text(spoken: LocalizedStringResource(
                     "bookingRequest.subtitle",
                     defaultValue: "\(name) asked for this time. Nothing is booked until you say yes."
-                ).localized(in: locale))
+                ), locale: locale)
                 .font(Typography.body).foregroundStyle(Palette.ink2)
                 RequestSummaryCard(
                     clientName: booking.client.name,
@@ -77,8 +93,7 @@ struct BookingRequestContentView: View {
                     ErrorNotice(message: message).accessibilityIdentifier("bookingRequest.error")
                 }
                 if viewModel.phase.canAnswer, let badge = viewModel.unverifiedBadge { unverified(badge) }
-                if viewModel.phase.canAnswer, viewModel.showsReason { reason(booking, name: name) }
-                if viewModel.phase == .needsPlan { needsPlan }
+                if viewModel.phase.canAnswer, viewModel.showsReason { reason(name: name) }
                 if viewModel.phase.canAnswer, viewModel.offersCountReset { resetCount }
                 if viewModel.phase.canAnswer {
                     Button(action: viewModel.beginSuggestion) { Text("bookingRequest.suggest.title") }
@@ -90,6 +105,11 @@ struct BookingRequestContentView: View {
                     declinedText: "bookingRequest.declined", isWaitingForNetwork: viewModel.isWaitingForNetwork,
                     identifier: "bookingRequest.outcome"
                 )
+                heldSuggestion(clientName: booking.client.name)
+                // HOME-04: the screen never ends on a sentence.
+                RequestNextStepsRow(
+                    steps: viewModel.nextSteps, firstName: viewModel.clientFirstName, agendaSheet: $agendaSheet
+                )
             }
             .padding(.horizontal, Spacing.gutter)
             .padding(.bottom, Spacing.lg)
@@ -98,23 +118,73 @@ struct BookingRequestContentView: View {
             if viewModel.phase.canAnswer {
                 RequestAnswerBar(
                     primaryTitle: Text("bookingRequest.approve"), identifierPrefix: "bookingRequest",
-                    onDecline: viewModel.decline, onAccept: viewModel.approve
+                    onDecline: viewModel.askToDecline, onAccept: viewModel.approve
                 )
             }
         }
     }
 
+    // MARK: - Suggested time in flight (HOME-05)
+
+    /// The time she suggested is still held: what and until when, and the link to send again.
+    @ViewBuilder
+    private func heldSuggestion(clientName: String) -> some View {
+        if viewModel.phase == .declined, let held = viewModel.heldSuggestion, let url = viewModel.suggestionURL {
+            heldSuggestion(held, url: url, clientName: clientName)
+        }
+    }
+
+    private func heldSuggestion(_ held: HeldOffer, url: URL, clientName: String) -> some View {
+        let when = "\(formatters.weekdayDayMonth(held.startsAt)), \(formatters.time(held.startsAt))"
+        let name = BidiIsolate.wrap(viewModel.clientFirstName)
+        let until = BidiIsolate.wrapLeftToRight(formatters.time(held.expiresAt))
+        return VStack(alignment: .leading, spacing: Spacing.sm) {
+            InlineNotice(
+                style: .info,
+                title: Text(spoken: LocalizedStringResource(
+                    "bookingRequest.suggest.inFlight.title", defaultValue: "Time suggested: \(when)"
+                ), locale: locale),
+                message: Text(spoken: LocalizedStringResource(
+                    "bookingRequest.suggest.inFlight.message",
+                    defaultValue: "Held for \(name) until \(until). Send the link again if they did not get it."
+                ), locale: locale)
+            )
+            .accessibilityIdentifier("bookingRequest.suggest.inFlight")
+            SuggestionShareButton(
+                url: url, clientName: clientName, title: "bookingRequest.suggest.sendAgain",
+                identifier: "bookingRequest.suggest.sendAgainButton"
+            )
+        }
+    }
+
+    // MARK: - Decline confirmation
+
+    private var declineTitle: LocalizedStringResource {
+        let name = BidiIsolate.wrap(viewModel.clientFirstName)
+        return LocalizedStringResource(
+            "bookingRequest.decline.confirmTitle", defaultValue: "Decline \(name)'s request?"
+        ).localized(in: locale)
+    }
+
+    private var declineMessage: LocalizedStringResource {
+        let name = BidiIsolate.wrap(viewModel.clientFirstName)
+        return LocalizedStringResource(
+            "bookingRequest.decline.confirmMessage",
+            defaultValue: "Nothing is booked. If \(name) gave an email, we send them a link to choose another time."
+        ).localized(in: locale)
+    }
+
     private func timeLine(_ booking: IncomingBooking) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: Spacing.row) {
             Image(icon: .calendar).foregroundStyle(Palette.ink2).accessibilityHidden(true)
-            Text(LocalizedStringResource(
+            Text(spoken: LocalizedStringResource(
                 "inbox.timeRange",
                 defaultValue: """
                 \(formatters.weekdayDayMonth(booking.startsAt)) · \
                 \(BidiIsolate.wrapLeftToRight(formatters.time(booking.startsAt))) to \
                 \(BidiIsolate.wrapLeftToRight(formatters.time(booking.endsAt)))
                 """
-            ).localized(in: locale))
+            ), locale: locale)
             .font(Typography.bodyStrong).foregroundStyle(Palette.ink)
         }
         .accessibilityElement(children: .combine)
@@ -124,16 +194,16 @@ struct BookingRequestContentView: View {
     // MARK: - Sections
 
     @ViewBuilder
-    private func reason(_ booking: IncomingBooking, name: String) -> some View {
-        switch booking.pendingReason {
-        case .noShowLimit?:
+    private func reason(name: String) -> some View {
+        switch viewModel.reason {
+        case .noShowLimit:
             VStack(alignment: .leading, spacing: Spacing.sm) {
                 InlineNotice(
                     style: .safety,
-                    title: Text(LocalizedStringResource(
+                    title: Text(spoken: LocalizedStringResource(
                         "bookingRequest.reason.noShowLimit.title",
                         defaultValue: "You asked to confirm \(name)'s bookings."
-                    ).localized(in: locale)),
+                    ), locale: locale),
                     message: Text("bookingRequest.reason.noShowLimit.message")
                 )
                 .accessibilityIdentifier("bookingRequest.reason")
@@ -145,13 +215,26 @@ struct BookingRequestContentView: View {
                     .accessibilityIdentifier("bookingRequest.historyButton")
                 }
             }
-        case .freeRegistrationsUsed?:
+        case .planNeeded:
+            // Says what Approve does now: it opens the plan, and the approval follows once she has it.
             InlineNotice(
-                style: .warning, title: "bookingRequest.reason.freeRegistrations.title",
-                message: "bookingRequest.reason.freeRegistrations.message"
+                style: .warning, title: Text("bookingRequest.reason.planNeeded.title"),
+                message: Text(spoken: LocalizedStringResource(
+                    "bookingRequest.reason.planNeeded.message",
+                    defaultValue: """
+                    Bello Hub Pro lets you accept \(name) and every new client from now on. \
+                    Tap Approve to see the plan; once you subscribe, the request is approved.
+                    """
+                ), locale: locale)
+            )
+            .accessibilityIdentifier("bookingRequest.reason.planNeeded")
+        case .heldForPlan:
+            InlineNotice(
+                style: .info, title: "bookingRequest.reason.heldForPlan.title",
+                message: "bookingRequest.reason.heldForPlan.message"
             )
             .accessibilityIdentifier("bookingRequest.reason")
-        case .newClient?, nil:
+        case .newClient:
             InlineNotice(
                 style: .info, title: "bookingRequest.reason.newClient.title",
                 message: "bookingRequest.reason.newClient.message"
@@ -164,53 +247,31 @@ struct BookingRequestContentView: View {
     private func unverified(_ badge: UnverifiedRequestBadge) -> some View {
         let phone = BidiIsolate.wrapLeftToRight(badge.phone)
         let message: Text = if let reference = badge.reference.map(BidiIsolate.wrapLeftToRight) {
-            Text(LocalizedStringResource(
+            Text(spoken: LocalizedStringResource(
                 "bookingRequest.unverified.message",
                 defaultValue: """
                 The client could not receive the code. Check that the WhatsApp message came from \(phone) \
                 and quotes the reference \(reference).
                 """
-            ).localized(in: locale))
+            ), locale: locale)
         } else {
-            Text(LocalizedStringResource(
+            Text(spoken: LocalizedStringResource(
                 "bookingRequest.unverified.messageNoReference",
                 defaultValue: """
                 The client could not receive the code. Check that the WhatsApp message came from \(phone).
                 """
-            ).localized(in: locale))
+            ), locale: locale)
         }
         return VStack(alignment: .leading, spacing: Spacing.sm) {
             InlineNotice(style: .safety, title: Text("bookingRequest.unverified.title"), message: message)
                 .accessibilityIdentifier("bookingRequest.unverified")
             if let releasedAt = badge.releasedAt {
-                Text(LocalizedStringResource(
+                Text(spoken: LocalizedStringResource(
                     "bookingRequest.unverified.releases",
                     defaultValue: "If you do not answer, the time opens up again on \(formatters.dateTime(releasedAt))."
-                ).localized(in: locale))
+                ), locale: locale)
                 .font(Typography.meta).foregroundStyle(Palette.ink2)
                 .accessibilityIdentifier("bookingRequest.unverified.releases")
-            }
-        }
-    }
-
-    @ViewBuilder
-    private var needsPlan: some View {
-        if viewModel.serverMissesPlan {
-            InlineNotice(
-                style: .warning, title: "bookingRequest.planOnDevice.title",
-                message: "bookingRequest.planOnDevice.message"
-            )
-            .accessibilityIdentifier("bookingRequest.planOnDevice")
-        } else {
-            VStack(alignment: .leading, spacing: Spacing.sm) {
-                InlineNotice(
-                    style: .warning, title: "bookingRequest.needsPlan.title",
-                    message: "bookingRequest.needsPlan.message"
-                )
-                .accessibilityIdentifier("bookingRequest.needsPlan")
-                Button(action: viewModel.showPlans) { Text("bookingRequest.seePlans") }
-                    .buttonStyle(.belloSecondary)
-                    .accessibilityIdentifier("bookingRequest.seePlansButton")
             }
         }
     }

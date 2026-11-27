@@ -6,6 +6,7 @@
 import { ApiError } from './errors';
 import type {
   BookedResult,
+  BookingGate,
   BookingOutcome,
   BookingView,
   PublicLocation,
@@ -31,6 +32,7 @@ import type {
   WireSlotsResponse,
 } from './types';
 import { DEFAULT_LOCALE, isLocaleId, type LocaleId } from '../lib/locales';
+import type { PolicyValues } from '../lib/policy';
 
 function bad(): never {
   throw new ApiError('server');
@@ -222,10 +224,20 @@ export function parseBookingOutcome(raw: unknown): BookingOutcome {
     case 'slotTaken':
       return { status: 'slotTaken', alternatives: list(value['alternatives']).map(text) };
     case 'paused':
-      return { status: 'paused', ...(typeof value['pausedUntil'] === 'string' ? { pausedUntil: value['pausedUntil'] } : {}) };
+      return {
+        status: 'paused',
+        ...(typeof value['pausedUntil'] === 'string' ? { pausedUntil: value['pausedUntil'] } : {}),
+        ...(value['cause'] === 'noShows' ? { cause: 'noShows' as const } : {}),
+      };
     default:
       return bad();
   }
+}
+
+export function parseGate(raw: unknown): BookingGate {
+  const value = record(raw);
+  if (typeof value['paused'] !== 'boolean') return bad();
+  return { paused: value['paused'], ...(value['cause'] === 'noShows' ? { cause: 'noShows' as const } : {}) };
 }
 
 export function parseFound(raw: unknown): FoundBooking[] {
@@ -259,13 +271,20 @@ export function parseWireBooking(raw: unknown): WireBooking {
   return value as unknown as WireBooking;
 }
 
+/** JOURNEY-15: the booking's policy with its no-show rule, which the server sends next to it, folded in. */
+export function bookingPolicy(wire: WireBooking): PolicyValues {
+  return { ...wire.policy, lateCancelCounts: wire.lateCancelCounts === true, noShowLimit: typeof wire.noShowLimit === 'number' ? wire.noShowLimit : null };
+}
+
 /** The booking with the professional's public profile beside it (one `getPublicPage` per token page). */
 export function bookingView(wire: WireBooking, professional: ProfessionalLite): BookingView {
+  // `lateCancelCounts` and `noShowLimit` ride along in `rest` unread: the pages read them inside `policy`.
   const { professional: header, rulesText, client, location: rawLocation, ...rest } = wire;
   const businessName = header.businessName ?? professional.businessName;
   const location = parseLocation(rawLocation);
   return {
     ...rest,
+    policy: bookingPolicy(wire),
     ...(location === undefined ? {} : { location }),
     professional: { ...professional, ...(businessName === undefined ? {} : { businessName }) },
     client: { name: client.name, firstName: firstNameOf(client.name) },
@@ -399,7 +418,11 @@ export function formContext(booking: BookingView, form: WireFormContext | null, 
       formVersion: form === null ? '' : String(form.formVersion),
       questions: form === null ? [] : questionsOf(form.template),
     },
-    // The skin check-in (Cl-5) is for after the visit.
-    checkIn: { available: booking.phase === 'past' && booking.status === 'confirmed', serviceName: booking.service.name },
+    // The skin check-in (Cl-5) is for after the visit: the server says when (RECORDS-TREATMENT-03); without its answer
+    // (no health form published, or an older server) the booking's own phase decides the same way.
+    checkIn: {
+      available: form?.checkIn?.available ?? (booking.phase === 'past' && (booking.status === 'confirmed' || booking.status === 'completed')),
+      serviceName: booking.service.name,
+    },
   };
 }

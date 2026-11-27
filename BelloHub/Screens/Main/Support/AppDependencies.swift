@@ -14,6 +14,8 @@ struct AppDependencies {
     let appLock: AppLockService
     let permissions: PermissionService
     let vault: VaultService
+    /// The vault's iCloud sync (D102), for Privacy and the iCloud-full line on Home.
+    let sync: SyncStatusService
     let profile: ProfileService
     let registration: ClientRegistrationService
     let bookingSetup: BookingSetupService
@@ -41,9 +43,33 @@ struct AppDependencies {
 
     static func make(options: LaunchOptions = .current) -> AppDependencies {
         #if DEBUG
-        if options.isUITesting { return makeForUITests(options: options) }
+        if options.isUITesting { return makeForUITests(options: options).connected() }
+        if options.initializesCloudKitSchema { CloudKitSchemaInitializer.run() }
         #endif
-        return makeLive()
+        return makeLive().connected()
+    }
+
+    /// Links between Services that are built apart (read on use, no ownership).
+    private func connected() -> AppDependencies {
+        // A manual visit goes to the booking site only while her page is online (D-E).
+        inbox.clientLinks.isBookingPageLive = { [weak publishing] in publishing?.state.isLive ?? false }
+        // Messages and the quick-reply preview carry her booking link only while the page is online (SET-08).
+        bookingSetup.isPageLive = { [weak publishing] in publishing?.state.isLive ?? false }
+        // A hand-added visit registered for a message goes with the business zone and her language (D62-6).
+        inbox.clientLinks.registrationContext = { [weak profile] in
+            let current = profile?.profile
+            let language = current.flatMap { AppLocalization(rawValue: $0.appLocaleID) } ?? .en
+            return (CalendarSettings(profile: current).timeZoneID, language.rawValue)
+        }
+        // "Stop online booking" for a client reaches the server through the outbound queue (CLIENTS-HEALTH-02).
+        registration.onlineBooking = inbox.bookings
+        // D61: the free registrations decided on this iPhone reach the booking server as "hold new online clients",
+        // and clients who arrive from the booking page change the count.
+        registration.newClientHold = inbox.bookings
+        inbox.bookings.clientsDidArrive = { [weak registration] in await registration?.refreshUsage() }
+        // SET-02: her New bookings / Cancellations switches and quiet hours reach the server's pushes.
+        notificationSettings.serverPrefs = inbox.bookings
+        return self
     }
 
     private static func makeLive() -> AppDependencies {
@@ -64,27 +90,26 @@ struct AppDependencies {
             keyManager: keyManager,
             appLock: AppLockService(keyManager: keyManager, defaults: defaults),
             permissions: permissions,
-            vault: vault,
-            profile: profile,
+            vault: vault, sync: .live(vault: vault), profile: profile,
             registration: .init(
-                vault: vault, subscription: subscription, allowance: KeychainRegistrationAllowanceStore()
+                vault: vault, subscription: subscription, allowance: KeychainRegistrationAllowanceStore(),
+                nudges: DefaultsRegistrationNudgeStore(defaults: defaults)
             ),
             bookingSetup: BookingSetupService(vault: vault),
             appointments: appointments,
             timeBlocks: timeBlocks,
             messages: MessageService(vault: vault),
             agendaDigest: AgendaDigestService(appointments: appointments, timeBlocks: timeBlocks, vault: vault),
-            notifications: NotificationService(
-                appointments: appointments, vault: vault, permissions: permissions, profile: profile,
-                prefs: DefaultsNotificationPrefsStore(defaults: defaults)
+            notifications: makeNotifications(
+                appointments: appointments, vault: vault, permissions: permissions, profile: profile, defaults: defaults
             ),
             treatmentTools: TreatmentTools.make(),
-            publishing: PublishingService(
-                repository: RemoteBookingRepository(client: client),
-                source: VaultPublishingSource(vault: vault, keys: keyManager), defaults: defaults
+            publishing: makePublishing(
+                repository: RemoteBookingRepository(client: client), vault: vault, keys: keyManager, session: session,
+                defaults: defaults
             ),
             subscription: subscription,
-            recoveryKey: RecoveryKeyService(keyManager: keyManager, defaults: defaults),
+            recoveryKey: RecoveryKeyService(keyManager: keyManager),
             account: AccountService(
                 vault: vault, keyManager: keyManager, keyStore: keyStore, deleter: makeAccountDeleter(client: client),
                 defaults: defaults
@@ -109,11 +134,27 @@ struct AppDependencies {
     }
 
     /// StoreKit for the purchase and the signed facts, the iPhone for the verdict (D59): nothing about a purchase goes
-    /// to our server.
+    /// to our server. The last proven state lives in the Keychain (SEC-33); the copy builds before it kept in
+    /// UserDefaults is dropped unread, since an edited backup could have set it.
+    /// The local alerts with her switches and check-in reminders in the session's defaults (R2-02): a store left on
+    /// `.standard` wrote past the UI-test suite, so one test run's choices stayed on the simulator.
+    private static func makeNotifications(
+        appointments: AppointmentService, vault: VaultService, permissions: PermissionService, profile: ProfileService,
+        defaults: UserDefaults, scheduler: any NotificationScheduling = UserNotificationScheduler()
+    ) -> NotificationService {
+        NotificationService(
+            appointments: appointments, vault: vault, permissions: permissions, profile: profile,
+            prefs: DefaultsNotificationPrefsStore(defaults: defaults), scheduler: scheduler,
+            checkIns: DefaultsCheckInReminderStore(defaults: defaults)
+        )
+    }
+
     private static func makeLiveSubscription(defaults: UserDefaults) -> SubscriptionService {
-        SubscriptionService(
+        defaults.removeObject(forKey: DefaultsKey.legacySubscriptionSnapshot)
+        return SubscriptionService(
             provider: StoreKitSubscriptionProvider(),
-            verifier: DeviceSubscriptionVerifier(store: DefaultsSubscriptionSnapshotStore(defaults: defaults))
+            verifier: DeviceSubscriptionVerifier(store: KeychainSubscriptionSnapshotStore()),
+            defaults: defaults
         )
     }
 
@@ -124,6 +165,25 @@ struct AppDependencies {
         if ProcessInfo.processInfo.arguments.contains("-devLogin") { return OfflineAccountDeleter() }
         #endif
         return RemoteAccountDeleter(client: client)
+    }
+
+    /// What the page is published from; her sign-in phone stands in for her clients' WhatsApp (D62-1).
+    /// Her booking page publisher. The page's source and the form key replacement read the same `KeyManager`, so both
+    /// see one inbox key generation. `tuning` shortens the debounce and the retries for UI-test launches.
+    private static func makePublishing(
+        repository: any BookingRepository, vault: VaultService, keys: KeyManager, session: SessionService,
+        defaults: UserDefaults, tuning: (debounce: Duration, retryDelays: [Duration])? = nil
+    ) -> PublishingService {
+        let source = VaultPublishingSource(
+            vault: vault, keys: keys, signInPhone: { [weak session] in session?.user?.phoneE164 }
+        )
+        guard let tuning else {
+            return PublishingService(repository: repository, source: source, keys: keys, defaults: defaults)
+        }
+        return PublishingService(
+            repository: repository, source: source, keys: keys, defaults: defaults,
+            debounce: tuning.debounce, retryDelays: tuning.retryDelays
+        )
     }
 
     /// The Firebase Messaging token source, also handed to `PushBridge` because the AppDelegate (outside the view
@@ -139,49 +199,58 @@ struct AppDependencies {
     static let uiTestSeed = Data(repeating: 0x42, count: 16)
     static let uiTestSuite = "app.bellohub.uitests"
 
+    /// In memory; with `-uiStorageUnavailable` it fails at launch and opens on Try again (ENTRY-08).
+    private static func uiTestVault(options: LaunchOptions) -> VaultService {
+        options.storageUnavailable
+            ? VaultService(repository: nil, open: { InMemoryClientRecordRepository() })
+            : VaultService(repository: InMemoryClientRecordRepository())
+    }
+
     private static func makeForUITests(options: LaunchOptions) -> AppDependencies {
         let defaults = UserDefaults(suiteName: uiTestSuite) ?? .standard
         if !options.keepsState { defaults.removePersistentDomain(forName: uiTestSuite) }
         let keyStore = InMemoryKeyStore(seed: uiTestSeed)
         let keyManager = KeyManager(store: keyStore)
-        let vault = VaultService(repository: InMemoryClientRecordRepository())
+        let vault = uiTestVault(options: options)
         let profile = ProfileService(vault: vault)
         let permissions = PermissionService(provider: UITestPermissionProvider())
         let appointments = AppointmentService(vault: vault)
         let timeBlocks = TimeBlockService(vault: vault)
         let biometrics = UITestBiometrics(mode: options.biometricsMode.flatMap(UITestBiometrics.Mode.init) ?? .success)
-        let subscription = SubscriptionService.preview(hasPlan: options.uiPlan == "active")
+        let subscription = SubscriptionService.preview(scenario: options.uiPlan)
         let inbox = makeUITestInbox(
             options: options, keyManager: keyManager, vault: vault, appointments: appointments, defaults: defaults
         )
+        let session = SessionService(provider: LocalDevAuthProvider(defaults: defaults), defaults: defaults)
+        // The card's dismissals go to the test suite, which each launch empties: `.standard` would keep a card put
+        // away in one run hidden in every later run on that simulator.
+        let nudges = DefaultsRegistrationNudgeStore(defaults: defaults)
         return AppDependencies(
-            session: SessionService(provider: LocalDevAuthProvider(defaults: defaults), defaults: defaults),
+            session: session,
             keyManager: keyManager,
             appLock: AppLockService(keyManager: keyManager, biometrics: biometrics, defaults: defaults),
             permissions: permissions,
-            vault: vault,
-            profile: profile,
-            registration: ClientRegistrationService(vault: vault, subscription: subscription),
+            vault: vault, sync: .forUITests(named: options.uiSync), profile: profile,
+            registration: ClientRegistrationService(vault: vault, subscription: subscription, nudges: nudges),
             bookingSetup: BookingSetupService(vault: vault),
             appointments: appointments,
             timeBlocks: timeBlocks,
             messages: MessageService(vault: vault, sender: UITestMessageSender()),
             agendaDigest: AgendaDigestService(appointments: appointments, timeBlocks: timeBlocks, vault: vault),
-            notifications: NotificationService(
+            notifications: makeNotifications(
                 appointments: appointments, vault: vault, permissions: permissions, profile: profile,
-                prefs: DefaultsNotificationPrefsStore(defaults: defaults), scheduler: UITestNotificationScheduler()
+                defaults: defaults, scheduler: UITestNotificationScheduler()
             ),
             treatmentTools: TreatmentTools.make(),
-            publishing: PublishingService(
-                repository: uiTestBookingServer(options: options),
-                source: VaultPublishingSource(vault: vault, keys: keyManager), defaults: defaults,
-                debounce: .milliseconds(300), retryDelays: [.seconds(2)]
+            publishing: makePublishing(
+                repository: uiTestBookingServer(options: options), vault: vault, keys: keyManager, session: session,
+                defaults: defaults, tuning: (debounce: .milliseconds(300), retryDelays: [.seconds(2)])
             ),
             subscription: subscription,
-            recoveryKey: RecoveryKeyService(keyManager: keyManager, biometrics: biometrics, defaults: defaults),
+            recoveryKey: RecoveryKeyService(keyManager: keyManager, biometrics: biometrics),
             account: AccountService(
-                vault: vault, keyManager: keyManager, keyStore: keyStore, deleter: OfflineAccountDeleter(),
-                defaults: defaults
+                vault: vault, keyManager: keyManager, keyStore: keyStore,
+                deleter: OfflineAccountDeleter(upcomingBookings: options.uiUpcomingBookings ?? 0), defaults: defaults
             ),
             notificationSettings: NotificationSettingsService(permissions: permissions, defaults: defaults),
             calendar: uiTestCalendar(appointments: appointments, vault: vault, defaults: defaults),
@@ -205,7 +274,11 @@ struct AppDependencies {
 
     /// No network in a UI test: either the in-memory fake server (`-uiOnline fake`) or none at all.
     private static func uiTestBookingServer(options: LaunchOptions) -> any BookingRepository {
-        options.uiOnline == "fake" ? UITestBookingRepository() : OfflineBookingRepository()
+        switch options.uiOnline {
+        case "fake": UITestBookingRepository()
+        case "returning": UITestBookingRepository(slug: "maria")
+        default: OfflineBookingRepository()
+        }
     }
 
     /// The inbox of a UI-test launch: the in-memory inbox server when `-uiInbox` names a scenario, none otherwise.

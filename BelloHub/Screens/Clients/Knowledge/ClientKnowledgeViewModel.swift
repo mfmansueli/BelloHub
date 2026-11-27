@@ -6,7 +6,8 @@
 import Foundation
 import Observation
 
-/// State and actions of "client knowledge" (4.4): the private note and the three lists she keeps about a client.
+/// State and actions of "client knowledge" (4.4): the private note and the lists she keeps about a client (allergies,
+/// sensitivities, preferences, recurring requests).
 /// Nothing is saved until Done, which goes through the registration gate like every client write (it returns
 /// `updated` and never counts). A half-typed entry is added by Done rather than lost.
 @MainActor
@@ -29,11 +30,13 @@ final class ClientKnowledgeViewModel {
 
     private let registrar: any ClientRegistering
     private let vault: VaultService
+    private let toasts: ToastService?
 
-    init(clientID: UUID, registrar: any ClientRegistering, vault: VaultService) {
+    init(clientID: UUID, registrar: any ClientRegistering, vault: VaultService, toasts: ToastService? = nil) {
         self.clientID = clientID
         self.registrar = registrar
         self.vault = vault
+        self.toasts = toasts
     }
 
     // MARK: - Derived
@@ -45,11 +48,13 @@ final class ClientKnowledgeViewModel {
         original?.name.split(separator: " ").first.map(String.init) ?? ""
     }
 
-    /// Something changed, including a half-typed entry: the "discard changes?" question.
+    /// Something changed, including a half-typed entry or a fixed one: the "discard changes?" question.
     var isDirty: Bool {
         guard let original else { return false }
         return !pendingEntries.isEmpty || noteValue != original.importantNote
-            || KnowledgeSection.allCases.contains { entries(in: $0) != $0.entries(of: original) }
+            || KnowledgeSection.allCases.contains {
+                KnowledgeListRules.normalized(entries(in: $0)) != $0.entries(of: original)
+            }
     }
 
     // MARK: - Loading
@@ -109,6 +114,15 @@ final class ClientKnowledgeViewModel {
         }
     }
 
+    /// She fixed an entry in place (CLI-17). Kept as typed while she edits; Done trims it and drops it if emptied or
+    /// now saying the same as another entry.
+    func edit(_ text: String, at index: Int, in section: KnowledgeSection) {
+        var list = entries(in: section)
+        guard list.indices.contains(index) else { return }
+        list[index] = text
+        lists[section] = list
+    }
+
     func remove(at offsets: IndexSet, from section: KnowledgeSection) {
         lists[section] = KnowledgeListRules.removing(offsets, from: entries(in: section))
     }
@@ -127,14 +141,20 @@ final class ClientKnowledgeViewModel {
     func doneAsync() async {
         guard !isSaving, var client = original else { return }
         for section in KnowledgeSection.allCases where !(pending[section] ?? "").isEmpty { add(to: section) }
-        for section in KnowledgeSection.allCases { section.setEntries(entries(in: section), on: &client) }
+        for section in KnowledgeSection.allCases {
+            lists[section] = KnowledgeListRules.normalized(entries(in: section))
+            section.setEntries(entries(in: section), on: &client)
+        }
         client.importantNote = noteValue
         isSaving = true
         errorMessage = nil
         defer { isSaving = false }
         do {
             switch try await registrar.register(client) {
-            case .updated, .registered: isFinished = true
+            case .updated, .registered:
+                // Done pops back to the record, which does not show the lists: the toast says it was kept (C16).
+                toasts?.show(Self.savedText)
+                isFinished = true
             case .duplicate, .needsSubscription: errorMessage = String(interface: LocalizedStringResource(
                 "clientKnowledge.error.save"
             ))
@@ -146,6 +166,28 @@ final class ClientKnowledgeViewModel {
 
     func dismissError() {
         errorMessage = nil
+    }
+
+    /// "Save it for next time" in the add sheet: the entry is in the list either way; only the catalog copy can fail,
+    /// and then the toast says so (C18), because the sheet that asked is already gone.
+    func saveOption(_ name: String, to context: OptionContext, in options: OptionCatalogService) {
+        Task {
+            do {
+                _ = try await options.add(name, to: context)
+            } catch {
+                toasts?.show(Self.optionFailedText, kind: .problem)
+            }
+        }
+    }
+
+    static var savedText: String {
+        String(interface: LocalizedStringResource("toast.clients.saved", defaultValue: "Saved"))
+    }
+
+    static var optionFailedText: String {
+        String(interface: LocalizedStringResource(
+            "toast.clients.optionFailed", defaultValue: "Couldn't save it for next time"
+        ))
     }
 
     // MARK: - Private

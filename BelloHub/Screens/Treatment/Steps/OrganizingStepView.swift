@@ -16,9 +16,9 @@ struct OrganizingStepView: View {
         ScrollView {
             VStack(spacing: Spacing.lg) {
                 Image(icon: .sparkle)
-                    .font(.system(size: 36, weight: .regular))
+                    .iconFont(36, weight: .regular)
                     .foregroundStyle(Palette.roseDeepText)
-                    .frame(width: 96, height: 96)
+                    .iconFrame(96)
                     .background(Palette.roseDeepWash, in: Circle())
                     .accessibilityHidden(true)
                 VStack(spacing: Spacing.sm) {
@@ -45,6 +45,7 @@ struct OrganizingStepView: View {
             ToolbarItem(placement: .cancellationAction) {
                 Button { viewModel.cancelOrganizing() } label: { Text("common.cancel") }
                     .accessibilityIdentifier("treatmentFlow.organizing.cancelButton")
+                    .keyboardShortcut(.cancelAction)
             }
         }
         .accessibilityIdentifier("treatmentFlow.organizing")

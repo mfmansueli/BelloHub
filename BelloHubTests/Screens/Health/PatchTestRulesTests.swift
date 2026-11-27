@@ -13,6 +13,7 @@ struct PatchTestRulesTests {
         var draft = PatchTestDraft(testedAt: TestClock.now)
         draft.product = product
         draft.observedHours = hours
+        draft.result = .noReaction
         return draft
     }
 
@@ -23,6 +24,14 @@ struct PatchTestRulesTests {
         #expect(!PatchTestRules.canSave(draft(product: "  x ")))
         #expect(!PatchTestRules.canSave(draft(hours: 36)))
         #expect(PatchTest.observationOptions == [24, 48, 72])
+    }
+
+    @Test("No result is chosen for her: the sheet cannot be saved until she picks the one she saw")
+    func needsTheResultSheChose() {
+        var untouched = draft()
+        untouched.result = nil
+        #expect(PatchTestDraft(testedAt: TestClock.now).result == nil)
+        #expect(!PatchTestRules.canSave(untouched))
     }
 
     @Test("The entry is trimmed and empty optional text is stored as nothing")
@@ -47,5 +56,21 @@ struct PatchTestRulesTests {
         #expect(decoded == .reaction)
         #expect(PatchTestResult.fallback == .reaction)
         #expect(PatchTestResult.allCases.filter(\.needsAttention) == [.mildReaction, .reaction])
+    }
+
+    @Test("A saved test opens with what she saved and nothing else; Save needs a change")
+    func editing() {
+        let stored = PatchTest(
+            id: UUID(), clientID: UUID(), testedAt: TestClock.now, observedHours: 48, product: "Calming serum",
+            area: nil, result: .mildReaction, notes: nil
+        )
+        var opened = PatchTestDraft(editing: stored)
+        #expect(opened.product == "Calming serum" && opened.area.isEmpty && opened.notes.isEmpty)
+        #expect(opened.observedHours == 48 && opened.result == .mildReaction && opened.testedAt == TestClock.now)
+        #expect(!PatchTestRules.changes(opened, from: stored))
+        opened.notes = "   "
+        #expect(!PatchTestRules.changes(opened, from: stored), "blank text is stored as nothing, so no change")
+        opened.result = .noReaction
+        #expect(PatchTestRules.changes(opened, from: stored))
     }
 }

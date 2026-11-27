@@ -349,7 +349,7 @@
    "Auf der Warteliste",
    "Bekleme listesinde",
    "Daftar tunggu",
-   "वेटलिस्ट में",
+   "प्रतीक्षा सूची में",
    "في قائمة الانتظار"
   ],
   [
@@ -412,9 +412,9 @@
    "Partager le lien de réservation",
    "Buchungslink teilen",
    "Randevu bağlantısını paylaş",
-   "Bagikan tautan janji temu",
-   "अपॉइंटमेंट लिंक साझा करें",
-   "مشاركة رابط المواعيد"
+   "Bagikan tautan pemesanan",
+   "बुकिंग लिंक शेयर करें",
+   "مشاركة رابط الحجز"
   ],
   [
    "catalog.sample.noticeTitle",
@@ -446,7 +446,7 @@
    "Her ziyarette parfümsüz ürünler kullanın.",
    "Gunakan produk bebas pewangi di setiap kunjungan.",
    "हर विज़िट में बिना सुगंध वाले उत्पाद इस्तेमाल करें।",
-   "استخدم منتجات خالية من العطور في كل زيارة."
+   "منتجات خالية من العطور في كل زيارة."
   ],
   [
    "catalog.sample.infoTitle",
@@ -526,7 +526,7 @@
    "En az iki harf girin.",
    "Masukkan setidaknya dua huruf.",
    "कम से कम दो अक्षर लिखें।",
-   "أدخل حرفين على الأقل."
+   "يلزم إدخال حرفين على الأقل."
   ],
   [
    "catalog.sample.offline",
@@ -547,18 +547,18 @@
   [
    "catalog.sample.footer",
    "Design catalog sample: privacy footer",
-   "Your records stay on your iPhone and in your iCloud.",
-   "Seus registros ficam no seu iPhone e no seu iCloud.",
-   "Os seus registos ficam no seu iPhone e no seu iCloud.",
-   "Tus fichas se quedan en tu iPhone y en tu iCloud.",
-   "Tus fichas se quedan en tu iPhone y en tu iCloud.",
-   "Le tue schede restano sul tuo iPhone e nel tuo iCloud.",
-   "Vos fiches restent sur votre iPhone et dans votre iCloud.",
-   "Deine Unterlagen bleiben auf deinem iPhone und in deiner iCloud.",
-   "Kayıtlarınız iPhone'unuzda ve iCloud'unuzda kalır.",
-   "Catatanmu tetap ada di iPhone dan iCloud milikmu.",
-   "आपके रिकॉर्ड आपके iPhone और आपके iCloud में ही रहते हैं।",
-   "تبقى سجلاتك على جهاز iPhone وفي iCloud الخاص بك."
+   "Your records stay sealed on this iPhone.",
+   "Suas fichas ficam seladas neste iPhone.",
+   "Os seus registos ficam selados neste iPhone.",
+   "Tus fichas se quedan selladas en este iPhone.",
+   "Tus fichas se quedan selladas en este iPhone.",
+   "Le tue schede restano sigillate su questo iPhone.",
+   "Vos dossiers restent scellés sur cet iPhone.",
+   "Deine Unterlagen bleiben versiegelt auf diesem iPhone.",
+   "Kayıtlarınız bu iPhone'da mühürlü kalır.",
+   "Catatanmu tetap tersegel di iPhone ini.",
+   "आपके रिकॉर्ड इस iPhone पर सील रहते हैं।",
+   "تبقى سجلاتك مختومة على هذا iPhone."
   ],
   [
    "catalog.sample.closeLabel",

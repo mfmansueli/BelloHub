@@ -1,0 +1,157 @@
+//
+//  ToastPill.swift
+//  BelloHub
+//
+
+import SwiftUI
+
+/// The toast: one opaque pill at the top of the screen that answers what she just did, with at most one button.
+///
+/// A custom component because iOS 26 has no public toast, snackbar or transient banner for apps: `.alert` and
+/// `.confirmationDialog` block and need a tap, TipKit teaches instead of answering, and a local notification would
+/// reach the lock screen (docs/plans/toasts.md section 1.1). Everything around it stays native.
+///
+/// Generic: it knows nothing of the service that decides when it shows (`ToastHost` does). Identifiers
+/// `toast.message.<kind>` on the words and `toast.action` on the button, never on a container. At accessibility text
+/// sizes a toast with a button gives the words the whole width and puts the button under them, trailing.
+struct ToastPill: View {
+    /// The kind's round icon; one per `ToastKind`.
+    enum Glyph: String, CaseIterable, Sendable {
+        case done
+        case sent
+        case waiting
+        case problem
+        case working
+    }
+
+    let glyph: Glyph
+    /// Already localized; never a client's name or anything from a record (D76).
+    let message: String
+    var actionTitle: String?
+    /// `toast` in the app; the Design Catalog's samples use their own so a live toast is never confused with them.
+    var identifierPrefix = "toast"
+    var onAction: () -> Void = {}
+    var onDismiss: () -> Void = {}
+    /// VoiceOver focus arrived on the toast (true) or left it (false).
+    var onFocusChange: (Bool) -> Void = { _ in }
+
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @AccessibilityFocusState private var focus: Element?
+    @State private var dragOffset: CGFloat = 0
+
+    static let maxWidth: CGFloat = 560
+    /// The button's capsule; its touch target is still `Spacing.touchTarget`.
+    static let actionHeight: CGFloat = 32
+    /// How far up she drags before letting go dismisses it.
+    static let dismissDistance: CGFloat = 24
+
+    private enum Element: Hashable {
+        case message
+        case action
+    }
+
+    private var stacksAction: Bool {
+        typeSize.isAccessibilitySize && actionTitle != nil
+    }
+
+    var body: some View {
+        layout
+            .padding(.horizontal, Spacing.md)
+            .padding(.vertical, Spacing.sm)
+            .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)
+            .background(ToastPalette.fill, in: shape)
+            .overlay { shape.strokeBorder(ToastPalette.rim, lineWidth: 1).accessibilityHidden(true) }
+            .belloElevation(.e2, cornerRadius: Radius.toast)
+            .frame(maxWidth: Self.maxWidth)
+            .contentShape(shape)
+            // A toast with a button ignores taps on its words: a tap meant for the toolbar beneath never throws an
+            // Undo away. A swipe up dismisses any toast.
+            .onTapGesture { if actionTitle == nil { onDismiss() } }
+            .offset(y: dragOffset)
+            .gesture(swipeUp)
+            .accessibilityElement(children: .contain)
+            .onChange(of: focus) { _, element in onFocusChange(element != nil) }
+    }
+
+    private var shape: RoundedRectangle {
+        RoundedRectangle(cornerRadius: Radius.toast, style: .continuous)
+    }
+
+    @ViewBuilder
+    private var layout: some View {
+        if stacksAction {
+            VStack(alignment: .trailing, spacing: Spacing.sm) {
+                HStack(alignment: .top, spacing: Spacing.row) {
+                    ToastGlyph(glyph: glyph).id(glyph)
+                    words.frame(maxWidth: .infinity, alignment: .leading)
+                }
+                actionButton
+            }
+        } else {
+            HStack(spacing: Spacing.row) {
+                ToastGlyph(glyph: glyph).id(glyph)
+                words.frame(maxWidth: .infinity, alignment: .leading)
+                actionButton
+            }
+        }
+    }
+
+    /// The words never break mid-word and are never cut: they wrap. The copy rule (at most 40 characters in English)
+    /// keeps the pill under a third of the screen at AX5, which `ToastCatalogUITests` checks.
+    private var words: some View {
+        Text(verbatim: message)
+            .font(Typography.metaStrong)
+            .foregroundStyle(ToastPalette.ink)
+            .fixedSize(horizontal: false, vertical: true)
+            .accessibilityIdentifier("\(identifierPrefix).message.\(glyph.rawValue)")
+            .accessibilityFocused($focus, equals: .message)
+            .accessibilityAction(.escape, onDismiss)
+    }
+
+    /// A plain button with its own capsule: the 32 pt capsule inside a 44 pt target is the toast's alone, so it is
+    /// not a `BelloButtonStyle` variant. The app's primary color, so it reads as the action.
+    @ViewBuilder
+    private var actionButton: some View {
+        if let actionTitle {
+            Button(action: onAction) {
+                Text(verbatim: actionTitle)
+                    .font(Typography.footnoteStrong)
+                    .foregroundStyle(ToastPalette.onAction)
+                    .padding(.horizontal, Spacing.row)
+                    .frame(minHeight: Self.actionHeight)
+                    .background(ToastPalette.action, in: Capsule())
+                    .frame(minWidth: Spacing.touchTarget, minHeight: Spacing.touchTarget)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .fixedSize()
+            .accessibilityIdentifier("\(identifierPrefix).action")
+            .accessibilityFocused($focus, equals: .action)
+            .accessibilityAction(.escape, onDismiss)
+        }
+    }
+
+    private var swipeUp: some Gesture {
+        DragGesture(minimumDistance: 8)
+            .onChanged { value in dragOffset = min(0, value.translation.height) }
+            .onEnded { value in
+                if value.translation.height < -Self.dismissDistance {
+                    onDismiss()
+                } else {
+                    dragOffset = 0
+                }
+            }
+    }
+}
+
+#Preview {
+    VStack(spacing: Spacing.md) {
+        ToastPill(glyph: .done, message: "Archived", actionTitle: "Undo")
+        ToastPill(glyph: .sent, message: "Approved · the client gets an email")
+        ToastPill(glyph: .waiting, message: "Saved · it goes out when you're online")
+        ToastPill(glyph: .problem, message: "Couldn't save that change", actionTitle: "Try again")
+        ToastPill(glyph: .working, message: "Preparing your export…")
+    }
+    .padding(Spacing.gutter)
+    .background(Palette.bg)
+}

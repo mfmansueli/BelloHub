@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import {
   approvalReason,
+  approvalShown,
   bookingPhase,
   countedNoShows,
   decideCancellation,
@@ -10,6 +11,7 @@ import {
   isLateCancellation,
   isPausedFor,
   isPlanActive,
+  lateCancelCounts,
   purgeAtFor,
   registrationDecision,
   totalMinutes
@@ -104,12 +106,11 @@ describe('no-show counting (D13)', () => {
   });
 });
 
-describe('who waits for approval (D13, D15, D42)', () => {
+describe('who waits for approval (D13, D15, D42, D61)', () => {
   const base = {
     confirmNewClients: false,
     isNewClient: true,
-    registrationCount: 3,
-    planActive: false,
+    holdNewClients: false,
     noShowAction: undefined,
     noShowLimitReached: false
   } as const;
@@ -123,11 +124,18 @@ describe('who waits for approval (D13, D15, D42)', () => {
     expect(approvalReason({ ...base, confirmNewClients: true, isNewClient: false })).toBeNull();
   });
 
-  it('waits for a new client when the free registrations are used and there is no plan', () => {
-    expect(approvalReason({ ...base, registrationCount: 10 })).toBe('freeRegistrationsUsed');
-    expect(approvalReason({ ...base, registrationCount: 10, planActive: true })).toBeNull();
+  it('holds a new client for the free registrations only when her iPhone set the flag (D61)', () => {
+    expect(approvalReason(base)).toBeNull();
+    expect(approvalReason({ ...base, holdNewClients: true })).toBe('freeRegistrationsUsed');
+    // The free-registration reason wins over her own switch, so the app knows to offer the plan.
+    expect(approvalReason({ ...base, holdNewClients: true, confirmNewClients: true })).toBe('freeRegistrationsUsed');
     // A returning client (a phone she already has) keeps booking freely.
-    expect(approvalReason({ ...base, registrationCount: 10, isNewClient: false })).toBeNull();
+    expect(approvalReason({ ...base, holdNewClients: true, isNewClient: false })).toBeNull();
+  });
+
+  it('puts the no-show limit before the free registrations', () => {
+    const noShow = { noShowLimitReached: true, noShowAction: 'approveNewBookings' } as const;
+    expect(approvalReason({ ...base, ...noShow, holdNewClients: true })).toBe('noShowLimit');
   });
 
   it('waits when the no-show limit is reached with the approve action, new or not', () => {
@@ -185,5 +193,25 @@ describe('durations and retention dates', () => {
     expect(bookingPhase(100, 200, 50)).toBe('upcoming');
     expect(bookingPhase(100, 200, 100)).toBe('inProgress');
     expect(bookingPhase(100, 200, 200)).toBe('past');
+  });
+});
+
+describe('lateCancelCounts (D47, JOURNEY-15)', () => {
+  it('counts only by the rule frozen on the booking, with protection on', () => {
+    expect(lateCancelCounts({ isOn: true, lateCancelCounts: true })).toBe(true);
+    expect(lateCancelCounts({ isOn: true, lateCancelCounts: false })).toBe(false);
+    expect(lateCancelCounts({ isOn: false, lateCancelCounts: true })).toBe(false);
+  });
+
+  it('never counts for a booking that carries no rule', () => {
+    expect(lateCancelCounts(undefined)).toBe(false);
+  });
+});
+
+describe('approvalShown (JOURNEY-06, D42)', () => {
+  it('tells the page "personal" only for the no-show limit, and hides the free registrations behind "newClient"', () => {
+    expect(approvalShown('noShowLimit')).toBe('personal');
+    expect(approvalShown('newClient')).toBe('newClient');
+    expect(approvalShown('freeRegistrationsUsed')).toBe('newClient');
   });
 });

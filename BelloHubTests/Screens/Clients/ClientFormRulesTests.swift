@@ -20,17 +20,17 @@ struct ClientFormRulesTests {
 
     // MARK: - Validation
 
-    @Test("Name, phone and email are required for a new client, with double-entry confirmation")
-    func namePhoneAndEmailRequired() {
+    @Test("Name and phone are required for a new client; the phone and an e-mail she types are confirmed")
+    func nameAndPhoneRequired() {
         let valid = ClientFormDraft(
             name: "Ana Costa", phone: "11 98123-4410", confirmPhone: "11 98123-4410",
             email: "ana@example.com", confirmEmail: "ana@example.com"
         )
         #expect(issues(valid).isEmpty)
 
-        #expect(issues(ClientFormDraft(name: "Ana Costa")) == [.phoneMissing, .emailMissing])
-        #expect(issues(ClientFormDraft(name: "   ")) == [.nameMissing, .phoneMissing, .emailMissing])
-        #expect(issues(ClientFormDraft()) == [.nameMissing, .phoneMissing, .emailMissing])
+        #expect(issues(ClientFormDraft(name: "Ana Costa")) == [.phoneMissing])
+        #expect(issues(ClientFormDraft(name: "   ")) == [.nameMissing, .phoneMissing])
+        #expect(issues(ClientFormDraft()) == [.nameMissing, .phoneMissing])
 
         let mismatch = ClientFormDraft(
             name: "Ana", phone: "11 98123-4410", confirmPhone: "11 98123-9999",
@@ -100,12 +100,19 @@ struct ClientFormRulesTests {
         #expect(found.contains(.emailInvalid) == !plausible)
     }
 
-    @Test("A blank email is refused for new client, but an edit without email preserves nil")
+    @Test("A new client without an e-mail saves with none (D62-2), and an edit without one keeps nil")
     func blankEmail() throws {
         let newDraft = ClientFormDraft(
-            name: "Ana", phone: "11 98123-4410", confirmPhone: "11 98123-4410", email: "  "
+            name: "Ana", phone: "11 98123-4410", confirmPhone: "11 98123-4410", email: "  ", confirmEmail: ""
         )
-        #expect(issues(newDraft).contains(.emailMissing))
+        #expect(issues(newDraft).isEmpty)
+        let created = try #require(brazil.newClient(from: newDraft, id: UUID(), now: TestClock.now, calendar: calendar))
+        #expect(created.email == nil)
+
+        let unconfirmed = ClientFormDraft(
+            name: "Ana", phone: "11 98123-4410", confirmPhone: "11 98123-4410", email: "ana@example.com"
+        )
+        #expect(issues(unconfirmed) == [.emailMismatch], "an e-mail she typed still needs its confirmation")
 
         let client = makeListedClient(name: "Ana", phone: "+5511981234410")
         var editDraft = brazil.draft(for: client)

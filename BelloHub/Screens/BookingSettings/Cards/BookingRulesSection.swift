@@ -70,7 +70,7 @@ struct BookingRulesSection: View {
         NavigationLink(value: MoreRoute.availability) {
             MoreRow(
                 icon: .clock, tint: .sage, title: Text("bookingSettings.rules.availability"),
-                subtitle: Text(verbatim: availabilitySummary), showsChevron: true
+                subtitle: Text(spoken: availabilitySummary, locale: locale), showsChevron: true
             )
         }
         .buttonStyle(.plain)
@@ -138,7 +138,7 @@ struct BookingRulesSection: View {
         NavigationLink {
             CancelPolicyView(
                 editor: viewModel.editor, localization: viewModel.localization,
-                professionalName: viewModel.professionalName
+                professionalName: viewModel.professionalName, toasts: viewModel.toasts
             )
         } label: {
             MoreRow(
@@ -155,7 +155,7 @@ struct BookingRulesSection: View {
         NavigationLink {
             NoShowPolicyView(
                 editor: viewModel.editor, localization: viewModel.localization,
-                professionalName: viewModel.professionalName
+                professionalName: viewModel.professionalName, toasts: viewModel.toasts
             )
         } label: {
             MoreRow(

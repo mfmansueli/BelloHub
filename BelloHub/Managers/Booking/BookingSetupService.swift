@@ -27,6 +27,9 @@ final class BookingSetupService {
     private(set) var quickReplies: [QuickReply] = []
     /// Whether `load` has read the vault at least once, so a screen can tell "not read yet" from "nothing stored".
     private(set) var hasLoaded = false
+    /// Whether her booking page is online now (`PublishState.isLive`), wired in `AppDependencies.connected()`. Read
+    /// on use, so a view that reads `messageLink` follows the publishing state. True by default (tests, previews).
+    @ObservationIgnored var isPageLive: @MainActor () -> Bool = { true }
 
     /// Looked up on each use, because the vault may be unavailable (nil) when the store could not be opened.
     private let source: @MainActor () -> (any BookingSetupRepository)?
@@ -46,6 +49,13 @@ final class BookingSetupService {
         self.now = now
         availability = .starter(timeZoneID: TimeZone.current.identifier)
         setup = .starter(now: now())
+    }
+
+    /// Her booking page as a message carries it (SET-08): only with an address and while the page is online, so no
+    /// message and no preview ever sends a client to a page that is not there. Nil means the message goes without it.
+    var messageLink: BookingLink? {
+        guard let slug = setup.slug, isPageLive() else { return nil }
+        return BookingLink(slug: slug)
     }
 
     // MARK: - Reading
@@ -140,6 +150,22 @@ final class BookingSetupService {
         try await queued {
             try await repository.deleteQuickReply(id: id)
             self.quickReplies.removeAll { $0.id == id }
+        }
+    }
+
+    /// After the business time zone changed (Language and region, the time-zone notice): stores her hours with the new
+    /// zone, so the zone saved with them matches the business again. Her hours are wall-clock hours and her days off
+    /// dates; they keep that meaning in the new zone. Returns false when the read or the write failed, so the screen
+    /// does not say "Saved" while the hours stay stored in the old zone (toasts.md S37); calling it again is safe.
+    @discardableResult
+    func alignAvailability(to zone: TimeZone) async -> Bool {
+        do {
+            if !hasLoaded { try await load(timeZoneID: zone.identifier) }
+            guard !isStarterAvailability, availability.timeZoneID != zone.identifier else { return true }
+            try await saveAvailability(availability.inTimeZone(zone))
+            return true
+        } catch {
+            return false
         }
     }
 

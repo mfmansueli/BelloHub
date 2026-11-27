@@ -6,12 +6,12 @@ import { dataOf, refs } from './store.js';
 
 /**
  * Who may see where she works (owner, 2026-10-11), one rule for every place that shows it: with `public` everybody
- * (it is on her page anyway); with `confirmed`, the default, only a client whose booking is confirmed, so a request
- * still waiting for her never reveals what may be her home. Pure.
+ * (it is on her page anyway); with `confirmed`, the default, only a client whose booking is confirmed (or a visit she closed as
+ * completed, JOURNEY-04), so a request still waiting for her never reveals what may be her home. Pure.
  */
 export function shownLocation(stored: BusinessLocationDoc | undefined, status: BookingStatus): PublicLocation | undefined {
   if (!stored) return undefined;
-  return stored.visibility === 'public' || status === 'confirmed' ? stored.location : undefined;
+  return stored.visibility === 'public' || status === 'confirmed' || status === 'completed' ? stored.location : undefined;
 }
 
 /** Her stored address, read in or out of a transaction. */

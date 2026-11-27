@@ -42,37 +42,58 @@ struct CalendarHeader: View {
 
     // MARK: - Parts
 
+    /// The date with its buttons in one row, or the buttons under the date when the row does not fit. At the
+    /// accessibility sizes the compact date picker alone is almost as wide as the screen ("Nov 26, 2026" is about
+    /// 335 pt at AX5), and one row with previous and next made the whole tab about 90 pt wider than the iPhone: every
+    /// line of the calendar lost its first letters and Next sat half off the screen (w4-calfix).
     private var dateRow: some View {
-        HStack(spacing: Spacing.sm) {
-            DatePicker(
-                selection: Binding(get: { selectedDay }, set: { onSelectDay($0) }), displayedComponents: .date
-            ) { Text("calendar.date.label") }
-            .labelsHidden()
-            .environment(\.timeZone, formatters.timeZone)
-            .environment(\.calendar, formatters.calendar)
-            .frame(minHeight: Spacing.touchTarget)
-            .accessibilityIdentifier("calendar.datePicker")
-            Spacer(minLength: Spacing.sm)
-            if !isOnToday {
-                Button(action: onToday) {
-                    Text("calendar.today").font(Typography.metaStrong).foregroundStyle(Palette.roseText)
-                        .frame(minHeight: Spacing.touchTarget)
-                }
-                .accessibilityIdentifier("calendar.todayButton")
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: Spacing.sm) {
+                datePicker
+                Spacer(minLength: Spacing.sm)
+                stepButtons
             }
-            stepButton(forward: false)
-            stepButton(forward: true)
+            VStack(alignment: .leading, spacing: Spacing.sm) {
+                datePicker
+                HStack(spacing: Spacing.sm) { stepButtons }
+            }
         }
+    }
+
+    private var datePicker: some View {
+        DatePicker(
+            selection: Binding(get: { selectedDay }, set: { onSelectDay($0) }), displayedComponents: .date
+        ) { Text("calendar.date.label") }
+        .labelsHidden()
+        .environment(\.timeZone, formatters.timeZone)
+        .environment(\.calendar, formatters.calendar)
+        .frame(minHeight: Spacing.touchTarget)
+        .accessibilityIdentifier("calendar.datePicker")
+    }
+
+    @ViewBuilder
+    private var stepButtons: some View {
+        if !isOnToday {
+            Button(action: onToday) {
+                Text("calendar.today").font(Typography.metaStrong).foregroundStyle(Palette.roseText)
+                    .frame(minHeight: Spacing.touchTarget)
+            }
+            .accessibilityIdentifier("calendar.todayButton")
+        }
+        stepButton(forward: false)
+        stepButton(forward: true)
     }
 
     private func stepButton(forward: Bool) -> some View {
         Button { onStep(forward) } label: {
             Image(icon: forward ? .forward : .back)
-                .font(.system(size: 15, weight: .semibold)).foregroundStyle(Palette.ink)
+                .iconFont(15, weight: .semibold).foregroundStyle(Palette.ink)
                 .frame(width: Spacing.touchTarget, height: Spacing.touchTarget)
                 .background(Palette.sunken, in: Circle())
         }
         .accessibilityLabel(stepLabel(forward: forward))
+        // The arrow stops growing at AX3 (`IconMetrics`): a long press shows it with its name in the large HUD.
+        .accessibilityShowsLargeContentViewer()
         .accessibilityIdentifier(forward ? "calendar.nextButton" : "calendar.previousButton")
     }
 

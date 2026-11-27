@@ -17,18 +17,26 @@ final class InboxUITests: XCTestCase {
     func testApprovingABookingRequestWithTheCountReset() {
         let app = launchedOnAlerts()
         app.scrollToAndTap(prefix: "alerts.request.req-ana.action")
-        XCTAssertTrue(app.element("bookingRequest.reason").waitForExistence(timeout: 5), "the reason is missing")
+        XCTAssertTrue(app.element("bookingRequest.reason").waitToExist(timeout: 5), "the reason is missing")
         XCTAssertTrue(app.element("bookingRequest.client").label.contains("Ana Costa"))
 
         app.bringIntoView(app.switches["bookingRequest.resetCountToggle"])
         app.flip(app.switches["bookingRequest.resetCountToggle"])
         app.tapButton("bookingRequest.acceptButton")
-        XCTAssertTrue(app.element("bookingRequest.outcome").waitForExistence(timeout: 10), "no outcome")
+        XCTAssertTrue(app.element("bookingRequest.outcome").waitToExist(timeout: 10), "no outcome")
         XCTAssertFalse(app.buttons["bookingRequest.acceptButton"].exists, "the answer buttons stayed")
+
+        // HOME-04: the screen does not end on a sentence: Open visit and Message are there once the visit arrived.
+        XCTAssertTrue(app.buttons["bookingRequest.next.message"].waitToExist(timeout: 10), "no Message")
+        let openVisit = app.buttons["bookingRequest.next.openVisit"]
+        XCTAssertTrue(openVisit.waitToExist(timeout: 10), "no Open visit")
+        openVisit.tap()
+        XCTAssertTrue(app.element("appointment.detail").waitToExist(timeout: 5), "the visit did not open")
+        app.goBack()
 
         // Back on Alerts, the request is gone from the list.
         app.goBack()
-        XCTAssertTrue(app.element("alerts.subtitle").waitForExistence(timeout: 5))
+        XCTAssertTrue(app.element("alerts.subtitle").waitToExist(timeout: 5))
         XCTAssertTrue(
             app.waitUntilGone(app.element("alerts.request.req-ana"), timeout: 8), "the answered request is still listed"
         )
@@ -39,35 +47,81 @@ final class InboxUITests: XCTestCase {
     func testAnUnverifiedRequestShowsItsBadgeAndCanBeApproved() {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiInbox", "unverified"])
         app.openAlertsTab()
-        XCTAssertTrue(app.element("alerts.request.req-ana").waitForExistence(timeout: 10), "the inbox did not sync")
+        XCTAssertTrue(app.element("alerts.request.req-ana").waitToExist(timeout: 10), "the inbox did not sync")
         app.scrollToAndTap(prefix: "alerts.request.req-ana.action")
 
-        XCTAssertTrue(app.element("bookingRequest.unverified").waitForExistence(timeout: 5), "the badge is missing")
+        XCTAssertTrue(app.element("bookingRequest.unverified").waitToExist(timeout: 5), "the badge is missing")
         XCTAssertTrue(app.element("bookingRequest.unverified").label.contains("K7M2P"), "the reference is missing")
         XCTAssertTrue(app.element("bookingRequest.unverified.releases").exists, "the release time is missing")
         XCTAssertFalse(app.element("bookingRequest.reason").exists, "a reason was guessed")
 
         app.tapButton("bookingRequest.acceptButton")
-        XCTAssertTrue(app.element("bookingRequest.outcome").waitForExistence(timeout: 10), "no outcome")
+        XCTAssertTrue(app.element("bookingRequest.outcome").waitToExist(timeout: 10), "no outcome")
         XCTAssertFalse(app.element("bookingRequest.unverified").exists, "the badge stayed after the answer")
+    }
+
+    /// D61: Lara books online after the first 10 free clients and the professional has no plan. Approve opens the
+    /// paywall; once she buys, Lara is accepted without another tap on the request.
+    func testANewClientAfterTheFreeTenIsAcceptedOnceSheHasThePlan() {
+        let app = XCUIApplication.launchedForUITests(arguments: [
+            "-uiSeed", "onboarded", "-uiInbox", "newClientHeld", "-uiRegisteredClients", "10", "-uiPlan", "none"
+        ])
+        app.openAlertsTab()
+        XCTAssertTrue(app.element("alerts.request.req-lara").waitToExist(timeout: 10), "the inbox did not sync")
+        app.scrollToAndTap(prefix: "alerts.request.req-lara.action")
+        XCTAssertTrue(
+            app.element("bookingRequest.reason.planNeeded").waitToExist(timeout: 5), "the plan notice is missing"
+        )
+
+        app.tapButton("bookingRequest.acceptButton")
+        XCTAssertTrue(app.staticTexts["paywall.title"].waitToExist(timeout: 5), "Approve did not open the plan")
+        app.bringIntoView(app.buttons["plan.buyButton"])
+        app.tapButton("plan.buyButton")
+        // A plan bought here closes the paywall by itself (SET-07), and the approval goes on.
+        XCTAssertTrue(app.waitUntilGone(app.staticTexts["paywall.title"]), "the purchase did not close the paywall")
+
+        XCTAssertTrue(app.element("bookingRequest.outcome").waitToExist(timeout: 10), "Lara was not accepted")
+        XCTAssertFalse(app.buttons["bookingRequest.acceptButton"].exists, "the answer buttons stayed")
+    }
+
+    /// HOME-04: Decline e-mails the client, so it asks first and offers to suggest another time instead.
+    func testDecliningABookingRequestAsksFirst() {
+        let app = launchedOnAlerts()
+        app.scrollToAndTap(prefix: "alerts.request.req-ana.action")
+        XCTAssertTrue(app.element("bookingRequest.client").waitToExist(timeout: 5))
+
+        app.tapButton("bookingRequest.declineButton")
+        app.tapButton("bookingRequest.declineSuggestButton")
+        XCTAssertTrue(
+            app.buttons["bookingRequest.suggest.sendButton"].waitToExist(timeout: 5),
+            "Suggest instead did not open the suggestion"
+        )
+        app.tapButton("bookingRequest.suggest.closeButton")
+
+        // Decline, confirmed: the request ends declined and only a message is offered.
+        app.tapButton("bookingRequest.declineButton")
+        app.tapButton("bookingRequest.declineConfirmButton")
+        XCTAssertTrue(app.element("bookingRequest.outcome").waitToExist(timeout: 10), "no outcome")
+        XCTAssertTrue(app.buttons["bookingRequest.next.message"].waitToExist(timeout: 5), "no Message")
+        XCTAssertFalse(app.buttons["bookingRequest.next.openVisit"].exists, "Open visit after a decline")
     }
 
     func testAcceptingARescheduleRequest() {
         let app = launchedOnAlerts()
         app.scrollToAndTap(prefix: "alerts.reschedule.rr-camila.action")
-        XCTAssertTrue(app.element("rescheduleRequest.requested").waitForExistence(timeout: 5), "no asked time")
+        XCTAssertTrue(app.element("rescheduleRequest.requested").waitToExist(timeout: 5), "no asked time")
         XCTAssertTrue(app.element("rescheduleRequest.current").exists)
         XCTAssertTrue(app.element("rescheduleRequest.note").exists, "the client's note is missing")
 
         app.tapButton("rescheduleRequest.acceptButton")
-        XCTAssertTrue(app.element("rescheduleRequest.outcome").waitForExistence(timeout: 10), "no outcome")
+        XCTAssertTrue(app.element("rescheduleRequest.outcome").waitToExist(timeout: 10), "no outcome")
         XCTAssertFalse(app.buttons["rescheduleRequest.declineButton"].exists, "the answer buttons stayed")
     }
 
     func testOfferingTheOpenTimeToSomebodyWaiting() {
         let app = launchedOnAlerts()
         app.scrollToAndTap(prefix: "alerts.waitlist.action")
-        XCTAssertTrue(app.element("waitlist.openTime").waitForExistence(timeout: 5), "no open time")
+        XCTAssertTrue(app.element("waitlist.openTime").waitToExist(timeout: 5), "no open time")
         XCTAssertTrue(app.element("waitlist.openTime").label.contains("Júlia Mendes"))
         XCTAssertTrue(app.element("waitlist.person.wl-paula").exists)
 
@@ -78,12 +132,30 @@ final class InboxUITests: XCTestCase {
         XCTAssertTrue(app.buttons["waitlist.offer.wl-marina"].exists, "the others can still be offered")
     }
 
+    /// What clients did through the link shows under Booking activity; "Mark all as seen" clears it (HOME-INBOX-10),
+    /// says so in a toast, and the toast's Undo brings the section back (TS-04, I18).
+    func testBookingActivityIsShownAndCanBeMarkedSeen() {
+        let app = launchedOnAlerts(extra: ["-uiToastHold"])
+        let allSeen = app.buttons["alerts.activity.allSeen"]
+        XCTAssertTrue(app.scrollUntilExists(allSeen), "no booking activity")
+        allSeen.tap()
+        XCTAssertTrue(app.waitUntilGone(allSeen))
+        XCTAssertTrue(app.staticTexts["toast.message.done"].waitToExist(timeout: 5), "no toast")
+
+        let undo = app.buttons["toast.action"]
+        XCTAssertTrue(undo.waitToExist(timeout: 5), "the toast has no Undo")
+        undo.tap()
+        XCTAssertTrue(app.scrollUntilExists(allSeen), "Undo did not bring the activity back")
+    }
+
     // MARK: - Helpers
 
-    private func launchedOnAlerts() -> XCUIApplication {
-        let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiInbox", "fixtures"])
+    private func launchedOnAlerts(extra: [String] = []) -> XCUIApplication {
+        let app = XCUIApplication.launchedForUITests(
+            arguments: ["-uiSeed", "onboarded", "-uiInbox", "fixtures"] + extra
+        )
         app.openAlertsTab()
-        XCTAssertTrue(app.element("alerts.request.req-ana").waitForExistence(timeout: 10), "the inbox did not sync")
+        XCTAssertTrue(app.element("alerts.request.req-ana").waitToExist(timeout: 10), "the inbox did not sync")
         return app
     }
 }

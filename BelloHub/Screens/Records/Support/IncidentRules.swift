@@ -7,9 +7,10 @@ import Foundation
 
 /// Turns the incident sheet's choices into the `Incident` the vault stores, and says whether it can be saved.
 enum IncidentRules {
-    /// At least one symptom: an incident with nothing in it is not a note.
+    /// At least one symptom and the severity she chose: an incident with nothing in it is not a note, and no severity
+    /// is assumed for her.
     static func canSave(_ draft: IncidentDraft) -> Bool {
-        !draft.symptoms.isEmpty
+        !draft.symptoms.isEmpty && draft.severity != nil
     }
 
     /// `resolve` turns a title into the text in her language; the vault keeps those words, encrypted, as she read them.
@@ -22,7 +23,8 @@ enum IncidentRules {
         var what = symptoms.joined(separator: ", ")
         if let notes = RecordEditRules.normalized(draft.notes) { what += ". " + notes }
         return Incident(
-            id: id, clientID: clientID, recordID: draft.recordID, occurredAt: now, severity: draft.severity,
+            id: id, clientID: clientID, recordID: draft.recordID, occurredAt: now,
+            severity: draft.severity ?? .fallback,
             lockedAt: RecordLockPolicy.lockedAt(createdAt: now), needsFollowUp: draft.followUp,
             symptoms: what, area: draft.area.map { resolve($0.title) },
             actionTaken: actions.isEmpty ? nil : actions.joined(separator: ", "), followUp: nil

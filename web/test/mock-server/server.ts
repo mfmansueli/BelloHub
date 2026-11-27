@@ -103,6 +103,8 @@ export async function startMock(port: number, distDirectory: string | null): Pro
         return api.createBooking(data);
       case 'forgetDevice':
         return api.forgetDevice(data);
+      case 'checkBookingGate':
+        return api.checkBookingGate(data);
       case 'joinWaitlist':
         return api.joinWaitlist(data);
       case 'findBookings':
@@ -145,9 +147,14 @@ export async function startMock(port: number, distDirectory: string | null): Pro
       case '/__test/seed-offer':
         return send(response, 200, api.seedOffer(String(body['slug']), { expired: body['expired'] === true }));
       case '/__test/seed-device':
-        return send(response, 200, api.seedDevice(String(body['slug']), String(body['email'])));
+        return send(response, 200, api.seedDevice(String(body['slug']), String(body['email']), Date.now(), typeof body['phone'] === 'string' ? body['phone'] : undefined));
       case '/__test/code-holds':
         return send(response, 200, { items: api.codeHolds });
+      case '/__test/rotate-key':
+        return send(response, 200, { keyId: await api.rotateKey(String(body['slug'])) });
+      case '/__test/set-status':
+        api.setStatus(String(body['bookingId']), String(body['status']) as never);
+        return send(response, 200, { ok: true });
       case '/__test/seed-expired':
         return send(response, 200, { token: api.seedExpired(String(body['slug'])) });
       case '/__test/config':

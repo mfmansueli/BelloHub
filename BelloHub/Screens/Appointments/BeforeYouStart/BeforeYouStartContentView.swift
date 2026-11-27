@@ -12,12 +12,17 @@ struct BeforeYouStartContentView: View {
     @State private var viewModel: BeforeYouStartViewModel
     @State private var recordRoute: RecordRoute?
     @State private var visitFlow: TreatmentFlowRequest?
+    @State private var healthStart: ClientHealthStart?
+    @State private var agendaSheet: AgendaSheet?
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
 
-    init(appointmentID: UUID, appointments: AppointmentService, vault: VaultService, profile: ProfileService) {
+    init(
+        appointmentID: UUID, appointments: AppointmentService, vault: VaultService, profile: ProfileService,
+        toasts: ToastService
+    ) {
         _viewModel = State(initialValue: BeforeYouStartViewModel(
-            appointmentID: appointmentID, appointments: appointments, vault: vault, profile: profile
+            appointmentID: appointmentID, appointments: appointments, vault: vault, profile: profile, toasts: toasts
         ))
     }
 
@@ -26,12 +31,16 @@ struct BeforeYouStartContentView: View {
             content
                 .background(Palette.bg)
                 .recordDestination(item: $recordRoute)
+                .navigationDestination(item: $healthStart) { start in
+                    if let clientID = viewModel.visit?.client.id { ClientHealthView(clientID: clientID, start: start) }
+                }
                 .navigationTitle(Text("beforeYouStart.title"))
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {
                         Button { dismiss() } label: { Text("common.close") }
                             .accessibilityIdentifier("beforeYouStart.closeButton")
+                            .keyboardShortcut(.cancelAction)
                     }
                 }
         }
@@ -50,6 +59,7 @@ struct BeforeYouStartContentView: View {
             Text("appointment.register.message")
         }
         .treatmentFlow(item: $visitFlow)
+        .agendaSheet(item: $agendaSheet)
         // Back from the visit form opened after completing: the sheet's job is done.
         .onChange(of: visitFlow) { old, new in if old != nil, new == nil { viewModel.finishAfterCompleting() } }
         .presentationDetents([.large])
@@ -85,6 +95,7 @@ struct BeforeYouStartContentView: View {
                     .accessibilityIdentifier("beforeYouStart.saveError")
                 }
                 if hasImportant(checklist) { important(checklist, formatters: formatters) }
+                if checklist.remindsPhotos { photoReminder(serviceName: visit.appointment.serviceName) }
                 if let plan = checklist.plan { planRow(plan, clientID: visit.client.id) }
                 if let previous = viewModel.records.previousVisit {
                     BeforeYouStartLastVisit(
@@ -97,8 +108,21 @@ struct BeforeYouStartContentView: View {
                     lastVisit(last, formatters: formatters, now: now)
                 }
                 PreVisitChecksCard(
-                    checklist: checklist, serviceName: visit.appointment.serviceName, formatters: formatters, now: now
+                    checklist: checklist, serviceName: visit.appointment.serviceName, formatters: formatters, now: now,
+                    onRecord: { healthStart = $0 }
                 )
+                if HealthFormRequestRule.offers(checklist: checklist, appointment: visit.appointment, now: now) {
+                    // The same step the appointment offers under its checks (D62-6), so the line is not a dead end.
+                    Button {
+                        agendaSheet = .clientMessage(ClientMessageRequest(
+                            clientID: visit.client.id, kind: .healthForm(appointmentID: visit.appointment.id)
+                        ))
+                    } label: {
+                        Label { Text("appointment.sendHealthForm") } icon: { Image(icon: .document) }
+                    }
+                    .buttonStyle(.belloSecondary)
+                    .accessibilityIdentifier("beforeYouStart.sendHealthFormButton")
+                }
                 NavigationLink { ClientHealthView(clientID: visit.client.id) } label: {
                     Text("beforeYouStart.openHealth")
                         .font(Typography.metaStrong).foregroundStyle(Palette.roseText)
@@ -109,8 +133,9 @@ struct BeforeYouStartContentView: View {
             .padding(.horizontal, Spacing.gutter)
             .padding(.vertical, Spacing.md)
         }
-        .safeAreaInset(edge: .bottom) { if viewModel.canComplete { completeButton } }
+        // The identifier goes on the scroll view before the inset: after it, it would rename the bar's buttons too.
         .accessibilityIdentifier("beforeYouStart.overview")
+        .safeAreaInset(edge: .bottom) { bottomBar }
     }
 
     private func hasImportant(_ checklist: PreVisitChecklist) -> Bool {
@@ -124,9 +149,9 @@ struct BeforeYouStartContentView: View {
                 .accessibilityAddTraits(.isHeader)
             VStack(alignment: .leading, spacing: Spacing.sm) {
                 if !checklist.allergies.isEmpty {
-                    Text(LocalizedStringResource(
+                    Text(spoken: LocalizedStringResource(
                         "appointment.allergy", defaultValue: "Allergy: \(formatters.list(checklist.allergies))"
-                    ).localized(in: locale))
+                    ), locale: locale)
                     .font(Typography.bodyStrong).foregroundStyle(Palette.coralText)
                     .accessibilityIdentifier("beforeYouStart.allergies")
                 }
@@ -142,7 +167,9 @@ struct BeforeYouStartContentView: View {
                     Text(verbatim: formatters.list(checklist.preferences))
                         .font(Typography.meta).foregroundStyle(Palette.ink2)
                 }
-                Label { Text("beforeYouStart.noted") } icon: { Image(icon: .lock) }
+                Label {
+                    Text(spoken: LocalizedStringResource("beforeYouStart.noted"), locale: locale)
+                } icon: { Image(icon: .lock) }
                     .font(Typography.footnote).foregroundStyle(Palette.ink2)
             }
             .padding(Spacing.md)
@@ -153,24 +180,33 @@ struct BeforeYouStartContentView: View {
         }
     }
 
+    /// The service's own reminder she switched on in Services (WORK-17): said here, where the photos are taken.
+    private func photoReminder(serviceName: String) -> some View {
+        InlineNotice(style: .info, title: Text(spoken: LocalizedStringResource(
+            "beforeYouStart.photoReminder",
+            defaultValue: "Take the before and after photos. You set this reminder for \(serviceName)."
+        ), locale: locale))
+        .accessibilityIdentifier("beforeYouStart.photoReminder")
+    }
+
     private func planRow(_ plan: PreVisitChecklist.Plan, clientID: UUID) -> some View {
         let formatters = viewModel.business.formatters(displayLocale: locale)
-        let session = plan.progress.currentSessionNumber ?? plan.progress.totalSessions
+        let session = plan.thisVisitsSession ?? plan.progress.currentSessionNumber ?? plan.progress.totalSessions
         let total = plan.progress.totalSessions
         let every = formatters.weeks(plan.intervalWeeks)
-        return NavigationLink { SessionPlanView(clientID: clientID) } label: {
+        return NavigationLink { SessionPlanView(clientID: clientID, planID: plan.planID) } label: {
             HStack(spacing: Spacing.row) {
-                Image(icon: .repeatArrows).font(.system(size: 17, weight: .medium))
+                Image(icon: .repeatArrows).iconFont(17, weight: .medium)
                     .foregroundStyle(Palette.sageText).accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: Spacing.xxs) {
                     Text(verbatim: plan.name).font(Typography.bodyStrong).foregroundStyle(Palette.sageText)
-                    Text(LocalizedStringResource(
+                    Text(spoken: LocalizedStringResource(
                         "clientProfile.plan.progress", defaultValue: "Session \(session) of \(total) · every \(every)"
-                    ).localized(in: locale))
+                    ), locale: locale)
                     .font(Typography.meta).foregroundStyle(Palette.sageText)
                 }
                 Spacer(minLength: Spacing.sm)
-                Image(icon: .forward).font(.system(size: 13, weight: .semibold))
+                Image(icon: .forward).iconFont(13, weight: .semibold)
                     .foregroundStyle(Palette.sageText).flipsForRightToLeftLayoutDirection(true)
                     .accessibilityHidden(true)
             }
@@ -185,7 +221,7 @@ struct BeforeYouStartContentView: View {
     private func lastVisit(_ visit: Appointment, formatters: Formatters, now: Date) -> some View {
         VStack(alignment: .leading, spacing: Spacing.xxs) {
             Text("beforeYouStart.lastVisit").font(Typography.metaStrong).foregroundStyle(Palette.ink2)
-            Text(verbatim: "\(visit.serviceName) · \(formatters.recentDate(visit.startsAt, now: now))")
+            Text(spoken: "\(visit.serviceName) · \(formatters.recentDate(visit.startsAt, now: now))", locale: locale)
                 .font(Typography.body).foregroundStyle(Palette.ink)
         }
         .padding(Spacing.md)
@@ -195,15 +231,34 @@ struct BeforeYouStartContentView: View {
         .accessibilityIdentifier("beforeYouStart.lastVisit")
     }
 
+    /// Start the record (primary until the visit can be completed), and Mark completed once it has started.
+    @ViewBuilder
+    private var bottomBar: some View {
+        if viewModel.canStartVisit || viewModel.canComplete {
+            VStack(spacing: Spacing.sm) {
+                if viewModel.canStartVisit { startButton }
+                if viewModel.canComplete { completeButton }
+            }
+            .padding(.horizontal, Spacing.gutter)
+            .padding(.vertical, Spacing.md)
+            .background(Palette.bg)
+        }
+    }
+
+    private var startButton: some View {
+        Button { visitFlow = viewModel.visitFlowRequest } label: {
+            Text(viewModel.records.record == nil ? "clientRecord.register" : "visitDetail.draft.continue")
+        }
+        .buttonStyle(viewModel.canComplete ? .belloSecondary : .belloPrimary)
+        .accessibilityIdentifier("beforeYouStart.startButton")
+    }
+
     private var completeButton: some View {
         Button { viewModel.complete() } label: {
             if viewModel.isWorking { ProgressView() } else { Text("appointment.action.complete") }
         }
         .buttonStyle(.belloPrimary)
         .disabled(viewModel.isWorking)
-        .padding(.horizontal, Spacing.gutter)
-        .padding(.vertical, Spacing.md)
-        .background(Palette.bg)
         .accessibilityIdentifier("beforeYouStart.completeButton")
     }
 }

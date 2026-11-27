@@ -11,8 +11,9 @@ struct VisitDetailView: View {
     let recordID: UUID
     @Environment(VaultService.self) private var vault
     @Environment(ProfileService.self) private var profile
+    @Environment(ToastService.self) private var toasts
 
     var body: some View {
-        VisitDetailContentView(recordID: recordID, vault: vault, profile: profile)
+        VisitDetailContentView(recordID: recordID, vault: vault, profile: profile, toasts: toasts)
     }
 }

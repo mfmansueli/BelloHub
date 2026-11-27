@@ -17,8 +17,9 @@ struct FontRegistryTests {
     }
 
     @Test("The PostScript names the design system relies on resolve",
-          arguments: ["Fraunces-Regular", "Fraunces-SemiBold", "Fraunces-Light",
-                      "DMSans-9ptRegular_Regular", "DMSans-9ptRegular_SemiBold", "DMSans-9ptRegular_Medium"])
+          arguments: ["Fraunces-Regular", "Fraunces-SemiBold", "Fraunces-Light", "Fraunces-Bold",
+                      "DMSans-9ptRegular_Regular", "DMSans-9ptRegular_SemiBold", "DMSans-9ptRegular_Medium",
+                      "DMSans-9ptRegular_Bold", "DMSans-9ptRegular_ExtraBold"])
     func postScriptNamesResolve(name: String) {
         FontRegistry.registerAll()
 

@@ -13,8 +13,7 @@ struct FollowUpsContentView: View {
     @State private var viewModel: FollowUpsViewModel
     @State private var agendaSheet: AgendaSheet?
     @State private var treatment: TreatmentFlowRequest?
-    /// How many messages she marked as sent while this screen was open; the confirmation watches it.
-    @State private var markedSent = 0
+    @State private var recordSheet: RecordSheet?
     @Environment(MessageService.self) private var messages
     @Environment(MainNavigation.self) private var navigation: MainNavigation?
     @Environment(\.locale) private var locale
@@ -32,7 +31,10 @@ struct FollowUpsContentView: View {
                     Text("followUpQueue.subtitle")
                         .font(Typography.body).foregroundStyle(Palette.ink2)
                         .accessibilityIdentifier("followUps.subtitle")
-                    requests(count: viewModel.requestCount(now: context.date))
+                    requests(
+                        count: viewModel.requestCount(now: context.date),
+                        route: viewModel.requestRoute(now: context.date)
+                    )
                     ScreenStateView(
                         phase: viewModel.phase(now: context.date), prefix: "followUps", retry: viewModel.retry
                     ) {
@@ -52,11 +54,13 @@ struct FollowUpsContentView: View {
         .navigationTitle(Text("followUpQueue.title"))
         .navigationBarTitleDisplayMode(.large)
         .refreshable { await viewModel.refreshAsync() }
-        .confirmationSeal(whenIncreases: markedSent)
         .task { viewModel.start() }
         .onChange(of: messages.recentlyOpened) { viewModel.chatsChanged() }
         .agendaSheet(item: $agendaSheet)
         .treatmentFlow(item: $treatment)
+        .recordSheet(item: $recordSheet)
+        // The note may have turned its follow-up off: read the queue's notes again.
+        .onChange(of: recordSheet) { _, sheet in if sheet == nil { viewModel.chatsChanged() } }
     }
 
     // MARK: - Sections
@@ -68,8 +72,15 @@ struct FollowUpsContentView: View {
         // the filter is a different list, so it does not animate (the filter is the context).
         return VStack(alignment: .leading, spacing: Spacing.row) {
             filters(queue)
-            if let message = viewModel.errorMessage {
-                ErrorNotice(message: message).accessibilityIdentifier("followUps.error")
+            if viewModel.refreshFailed {
+                ErrorNotice(
+                    message: String(interface: LocalizedStringResource(
+                        "followUpQueue.error.refresh",
+                        defaultValue: "Some chats you opened couldn't be read, so a row may be out of date."
+                    )),
+                    actionTitle: "clientProfile.error.retry", action: viewModel.chatsChanged
+                )
+                .accessibilityIdentifier("followUps.refreshError")
             }
             if rows.isEmpty {
                 Text("followUpQueue.filterEmpty")
@@ -88,21 +99,29 @@ struct FollowUpsContentView: View {
     }
 
     /// Booking requests need a decision about the agenda, so they are never mixed into the queue: one labelled line
-    /// that opens Alerts, where they are answered.
+    /// that opens the request itself when there is one (FT-11), else Alerts, where they are answered.
     @ViewBuilder
-    private func requests(count: Int) -> some View {
+    private func requests(count: Int, route: AgendaRoute?) -> some View {
         if count > 0 {
             ListCard(dividerInset: 72) {
-                Button { navigation?.selection = .alerts } label: {
-                    HomeCountRow(
-                        icon: .calendar, tone: .sage, title: Text("home.today.requests"),
-                        subtitle: Text("home.today.requests.subtitle"), count: formatters.number(count)
-                    )
+                if let route {
+                    NavigationLink(value: route) { requestsRow(count) }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("followUps.requests")
+                } else {
+                    Button { navigation?.selection = .alerts } label: { requestsRow(count) }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("followUps.requests")
                 }
-                .buttonStyle(.plain)
-                .accessibilityIdentifier("followUps.requests")
             }
         }
+    }
+
+    private func requestsRow(_ count: Int) -> some View {
+        HomeCountRow(
+            icon: .calendar, tone: .sage, title: Text("home.today.requests"),
+            subtitle: Text("home.today.requests.subtitle"), count: formatters.number(count)
+        )
     }
 
     private func filters(_ queue: FollowUpQueue) -> some View {
@@ -125,8 +144,8 @@ struct FollowUpsContentView: View {
     private func card(_ row: FollowUpQueue.Row, isSetAside: Bool = false) -> some View {
         FollowUpRowCard(
             row: row, formatters: formatters, isSetAside: isSetAside,
-            onAction: perform, onBook: { agendaSheet = .newAppointment(clientID: $0, startsAt: nil) },
-            onMarkSent: { markedSent += 1; viewModel.markSent($0) }, onSnooze: viewModel.snooze,
+            onAction: perform, onBook: { agendaSheet = FollowUpBooking.sheet(for: $0) },
+            onMarkSent: viewModel.markSent, onSnooze: viewModel.snooze,
             onDismiss: viewModel.dismiss,
             onRestore: viewModel.restore, onFinishClosing: viewModel.finishClosing
         )
@@ -155,6 +174,7 @@ struct FollowUpsContentView: View {
         switch action {
         case .sheet(let sheet): agendaSheet = sheet
         case .resumeVisit(let request): treatment = request
+        case .record(let sheet): recordSheet = sheet
         }
     }
 }

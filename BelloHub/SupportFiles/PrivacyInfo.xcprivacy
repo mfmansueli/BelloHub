@@ -2,9 +2,11 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <!--
   Bello Hub privacy manifest (docs/store/app-privacy.md explains every entry; scripts/check-privacy.sh keeps it honest).
-  Not tracking, no tracking domains. Clinical data (health forms, records, photos, notes, voice) is never collected:
-  it stays on the iPhone and in her own iCloud encrypted with a key Bello never holds, and client forms reach the phone
-  as sealed envelopes the server cannot open (docs/06-PRIVACY-SECURITY.md sections 1 to 3).
+  Not tracking, no tracking domains. Clinical data (health forms, records, photos, notes) is never collected: it stays
+  on the iPhone, encrypted with a key Bello Hub never holds, syncs to her own iCloud (CloudKit private database, which
+  Bello Hub cannot access) and rides her own iPhone backup, sealed (docs/02 D2, D102); client forms reach the phone as sealed envelopes the
+  server cannot open (docs/06-PRIVACY-SECURITY.md sections 1 to 3). PhysicalAddress is her work address, sent only when
+  she adds one for her booking page (wave 5 ST-02 audit).
   Firebase Auth, Core and Messaging ship their own manifests inside their packages; Xcode merges them into the report.
 -->
 <plist version="1.0">
@@ -54,6 +56,18 @@
 		<dict>
 			<key>NSPrivacyCollectedDataType</key>
 			<string>NSPrivacyCollectedDataTypePhoneNumber</string>
+			<key>NSPrivacyCollectedDataTypeLinked</key>
+			<true/>
+			<key>NSPrivacyCollectedDataTypeTracking</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypePurposes</key>
+			<array>
+				<string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
+			</array>
+		</dict>
+		<dict>
+			<key>NSPrivacyCollectedDataType</key>
+			<string>NSPrivacyCollectedDataTypePhysicalAddress</string>
 			<key>NSPrivacyCollectedDataTypeLinked</key>
 			<true/>
 			<key>NSPrivacyCollectedDataTypeTracking</key>

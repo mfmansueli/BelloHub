@@ -101,7 +101,7 @@ struct HeroSurface: View {
 
     @ViewBuilder
     private var sheen: some View {
-        if isAnimated && policy.allowsMovement {
+        if isAnimated && policy.allowsTravel {
             GeometryReader { proxy in
                 LinearGradient(
                     colors: [.clear, Color.white.opacity(0.11), .clear], startPoint: .leading, endPoint: .trailing

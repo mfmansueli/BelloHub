@@ -54,7 +54,7 @@ struct DeviceSubscriptionVerifierTests {
         let refunded = StoreEntitlement(productID: products.yearly, renewal: .revoked, expiresAt: TestClock.days(30),
                                         revokedAt: TestClock.now)
 
-        #expect(await verifier.verify([refunded], now: TestClock.days(1)) == SubscriptionState.none)
+        #expect(await verifier.verify([refunded], now: TestClock.days(1)) == SubscriptionState.revoked)
         #expect(await verifier.cachedState(now: TestClock.days(2)) == SubscriptionState.none)
     }
 }

@@ -26,6 +26,7 @@ struct CalendarView: View {
         )
         // Her zone and week start are only known once her profile is read: new ones build a new ViewModel.
         .id(settings)
+        .safeAreaInset(edge: .top, spacing: 0) { SyncNoticeBanner().padding(.horizontal, Spacing.gutter) }
     }
 }
 

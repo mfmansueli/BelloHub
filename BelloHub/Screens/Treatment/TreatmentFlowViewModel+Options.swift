@@ -10,7 +10,8 @@ import Foundation
 /// a choice of one of her fields created without leaving the visit. "Use only this time" writes it into this record;
 /// "Save to reuse" also keeps it in its own list (techniques, reactions and aftercare in her saved options, products in
 /// her product list, a field's answers and choices in her template). The same name with other spaces or letter case is
-/// the existing one, never a second (`OptionNameRules`).
+/// the existing one, never a second (`OptionNameRules`). A save for reuse that fails says so (`Failure.reuse`,
+/// WORK-19): the answer stays in this visit, only the list did not keep it.
 extension TreatmentFlowViewModel {
     /// The quick answers a written field offers: her profession's (or her template's) first, then the ones she saved
     /// for this kind of answer (techniques, reactions, aftercare), each once.
@@ -34,8 +35,19 @@ extension TreatmentFlowViewModel {
         }
         guard save else { return }
         if let context = savedContext(for: field) {
-            guard let options else { return }
-            Task { _ = try? await options.add(name, to: context) }
+            guard let options else {
+                // W46: her saved options are not reachable here; this used to do nothing.
+                toasts.show(TreatmentToast.reuseFailed, kind: .problem)
+                return
+            }
+            Task {
+                do {
+                    try await options.add(name, to: context)
+                    toasts.show(TreatmentToast.savedForNextTime)
+                } catch {
+                    failure = .reuse(name)
+                }
+            }
         } else {
             saveTagInTemplate(name, field: field)
         }
@@ -55,8 +67,14 @@ extension TreatmentFlowViewModel {
         guard save, OptionNameRules.match(name, in: productNames) == nil, let repository else { return }
         productNames.append(name)
         Task {
-            let existing = (try? await repository.products()) ?? []
-            try? await repository.save(Product(name: name, position: PositionRules.next(after: existing)))
+            do {
+                let existing = try await repository.products()
+                try await repository.save(Product(name: name, position: PositionRules.next(after: existing)))
+                toasts.show(TreatmentToast.savedForNextTime)
+            } catch {
+                productNames.removeAll { $0 == name }
+                failure = .reuse(name)
+            }
         }
     }
 
@@ -74,10 +92,7 @@ extension TreatmentFlowViewModel {
               OptionNameRules.match(name, in: template.fields[index].options) == nil else { return }
         template.fields[index].options.append(name)
         template.updatedAt = now()
-        Task {
-            try? await profile.saveTemplate(template)
-            buildFieldsKeepingAnswers()
-        }
+        saveTemplate(template, keeping: name)
     }
 
     /// Where a saved answer of this field lives when it is not her template's: the fields every visit has, and the
@@ -98,9 +113,18 @@ extension TreatmentFlowViewModel {
         guard OptionNameRules.match(name, in: current) == nil else { return }
         template.fields[index].options = current + [name]
         template.updatedAt = now()
+        saveTemplate(template, keeping: name)
+    }
+
+    private func saveTemplate(_ template: RecordTemplate, keeping name: String) {
         Task {
-            try? await profile.saveTemplate(template)
-            buildFieldsKeepingAnswers()
+            do {
+                try await profile.saveTemplate(template)
+                buildFieldsKeepingAnswers()
+                toasts.show(TreatmentToast.savedForNextTime)
+            } catch {
+                failure = .reuse(name)
+            }
         }
     }
 

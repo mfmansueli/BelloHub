@@ -4,11 +4,14 @@
 import { acknowledgeMailboxItem } from '../owner/acknowledgeMailboxItem.js';
 import { cancelBookingByOwner } from '../owner/cancelBookingByOwner.js';
 import { claimSlug } from '../owner/claimSlug.js';
+import { closeBookingByOwner } from '../owner/closeBookingByOwner.js';
 import { deleteAccount } from '../owner/deleteAccount.js';
+import { previewAccountDeletion } from '../owner/previewAccountDeletion.js';
 import { deleteClientServerData } from '../owner/deleteClientServerData.js';
 import { ensureAccount } from '../owner/ensureAccount.js';
 import { getMailboxItem } from '../owner/getMailboxItem.js';
 import { isSlugAvailable } from '../owner/isSlugAvailable.js';
+import { markClientConfirmed } from '../owner/markClientConfirmed.js';
 import { markNoShow } from '../owner/markNoShow.js';
 import { moveBookingByOwner } from '../owner/moveBookingByOwner.js';
 import { offerWaitlistSlot } from '../owner/offerWaitlistSlot.js';
@@ -21,6 +24,10 @@ import { reserveRegistration } from '../owner/reserveRegistration.js';
 import { reserveRegistrations } from '../owner/reserveRegistrations.js';
 import { respondBookingRequest } from '../owner/respondBookingRequest.js';
 import { respondRescheduleRequest } from '../owner/respondRescheduleRequest.js';
+import { restoreBookingByOwner } from '../owner/restoreBookingByOwner.js';
+import { updateBookingByOwner } from '../owner/updateBookingByOwner.js';
+import { setHoldNewClients } from '../owner/setHoldNewClients.js';
+import { setNotificationPrefs } from '../owner/setNotificationPrefs.js';
 import { setOnlineBookingStopped } from '../owner/setOnlineBookingStopped.js';
 import { mintManageLink } from '../owner/mintManageLink.js';
 import { registerManualBooking } from '../owner/registerManualBooking.js';
@@ -30,6 +37,7 @@ import { unregisterDevice } from '../owner/unregisterDevice.js';
 import { updateInboxKey } from '../owner/updateInboxKey.js';
 import { createBooking } from '../public/createBooking.js';
 import { findBookings } from '../public/findBookings.js';
+import { checkBookingGate } from '../public/checkBookingGate.js';
 import { forgetDevice } from '../public/forgetDevice.js';
 import { getFormContext } from '../public/getFormContext.js';
 import { getHold } from '../public/getHold.js';
@@ -54,13 +62,14 @@ export const USE_CASES: readonly AnyUseCase[] = [
   // public and token (the web booking app)
   getPublicPage, getSlots, holdSlot, getHold, sendEmailCode, verifyEmailCode, createBooking, findBookings, joinWaitlist,
   getBooking, confirmPresence, reportLate, cancelBooking, rescheduleBooking, requestReschedule, rebook,
-  getFormContext, submitSealed, getPortal, forgetDevice,
+  getFormContext, submitSealed, getPortal, forgetDevice, checkBookingGate,
   // owner (the iPhone app)
   ensureAccount, reserveRegistration, reserveRegistrations, syncPlan, isSlugAvailable, claimSlug, publishProfile,
   publishAvailability, updateInboxKey, respondBookingRequest, respondRescheduleRequest, cancelBookingByOwner,
-  moveBookingByOwner, suggestBookingTime, mintManageLink, registerManualBooking, offerWaitlistSlot, removeWaitlistEntry, markNoShow,
-  setOnlineBookingStopped, publishPortal,
-  getMailboxItem, acknowledgeMailboxItem, registerDevice, unregisterDevice, deleteClientServerData, deleteAccount
+  moveBookingByOwner, restoreBookingByOwner, updateBookingByOwner, closeBookingByOwner, markClientConfirmed, suggestBookingTime, mintManageLink, registerManualBooking, offerWaitlistSlot, removeWaitlistEntry, markNoShow,
+  setOnlineBookingStopped, setHoldNewClients, publishPortal,
+  getMailboxItem, acknowledgeMailboxItem, registerDevice, unregisterDevice, setNotificationPrefs, deleteClientServerData,
+  previewAccountDeletion, deleteAccount
 ];
 
 export const USE_CASE_NAMES: readonly string[] = USE_CASES.map((useCase) => useCase.name);

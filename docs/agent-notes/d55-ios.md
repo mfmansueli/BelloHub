@@ -94,6 +94,8 @@ Results: see section 5 (filled as the runs finish).
   schema-1 consent block (`d55-web-backend.md` section 5 item 2).
 - Older agent notes (`health-forms.md`) describe the consent texts as history; not rewritten.
 - `docs/14-HUMAN-TASKS.md` / `docs/16-MARKETS.md` mentions of consent texts: not touched (same as the web half).
+  Checked in wave 5 (w5-doc, DC-04): neither file mentions Bello Hub consent texts any more; PROGRESS "Plan item L" now
+  says the three consent drafts are no longer produced (D55).
 
 ## 4. DESIGN.md additions (for the coordinator; DESIGN.md not edited here)
 | Screen | Change | Why |

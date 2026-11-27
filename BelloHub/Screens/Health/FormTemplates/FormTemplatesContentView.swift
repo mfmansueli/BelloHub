@@ -11,9 +11,9 @@ struct FormTemplatesContentView: View {
     @State private var viewModel: FormTemplatesViewModel
     @Environment(\.locale) private var locale
 
-    init(repository: (any HealthRepository)?, profile: ProfileService, locale: Locale) {
+    init(repository: (any HealthRepository)?, profile: ProfileService, locale: Locale, toasts: ToastService? = nil) {
         _viewModel = State(initialValue: FormTemplatesViewModel(
-            repository: repository, profile: profile, locale: locale
+            repository: repository, profile: profile, locale: locale, toasts: toasts
         ))
     }
 
@@ -106,9 +106,9 @@ struct FormTemplatesContentView: View {
             FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm) {
                 ForEach(HealthFormTemplateRules.reviewOptions, id: \.self) { months in
                     Button { viewModel.reviewMonths = months } label: {
-                        Text(LocalizedStringResource(
+                        Text(spoken: LocalizedStringResource(
                             "formTemplates.months", defaultValue: "\(months) months"
-                        ).localized(in: locale))
+                        ), locale: locale)
                     }
                     .buttonStyle(.belloChip(selected: viewModel.reviewMonths == months))
                     .accessibilityAddTraits(viewModel.reviewMonths == months ? .isSelected : [])
@@ -122,9 +122,9 @@ struct FormTemplatesContentView: View {
         VStack(alignment: .leading, spacing: Spacing.xs) {
             Text("formTemplates.versionNote").font(Typography.footnote).foregroundStyle(Palette.ink2)
             if let version = viewModel.currentVersion {
-                Text(LocalizedStringResource(
+                Text(spoken: LocalizedStringResource(
                     "formTemplates.version", defaultValue: "Current version: \(version)"
-                ).localized(in: locale))
+                ), locale: locale)
                     .font(Typography.footnoteStrong)
                     .foregroundStyle(Palette.ink2)
                     .accessibilityIdentifier("formTemplates.version")

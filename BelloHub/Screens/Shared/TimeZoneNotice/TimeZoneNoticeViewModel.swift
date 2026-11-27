@@ -18,8 +18,14 @@ final class TimeZoneNoticeViewModel {
     private let notice: TimeZoneNoticeService
     private let profile: ProfileService
     private let bookingSetup: BookingSetupService
+    /// The app's toast (TS-04); nil in tests that do not read it.
+    private let toasts: ToastService?
 
-    init(notice: TimeZoneNoticeService, profile: ProfileService, bookingSetup: BookingSetupService) {
+    init(
+        notice: TimeZoneNoticeService, profile: ProfileService, bookingSetup: BookingSetupService,
+        toasts: ToastService? = nil
+    ) {
+        self.toasts = toasts
         self.notice = notice
         self.profile = profile
         self.bookingSetup = bookingSetup
@@ -75,18 +81,11 @@ final class TimeZoneNoticeViewModel {
             ))
             return
         }
-        await alignStoredHours(with: zone)
-    }
-
-    // MARK: - Private
-
-    /// Stores her hours with the new zone, so the zone saved with them matches the business again. Best effort: every
-    /// reader already reads them in the business zone (`AvailabilitySettings.inTimeZone`), and the page publishes her
-    /// days off from the zone they were saved in, so a failure here changes nothing she sees.
-    private func alignStoredHours(with zone: TimeZone) async {
-        if !bookingSetup.hasLoaded { try? await bookingSetup.load(timeZoneID: zone.identifier) }
-        guard bookingSetup.hasLoaded, !bookingSetup.isStarterAvailability,
-              bookingSetup.availability.timeZoneID != zone.identifier else { return }
-        try? await bookingSetup.saveAvailability(bookingSetup.availability.inTimeZone(zone))
+        await bookingSetup.alignAvailability(to: zone)
+        // I32: the notice goes away, so a toast says what changed. The hours' alignment is best effort and changes
+        // nothing she sees when it fails (`BookingSetupService.alignAvailability`), so it has no failure toast.
+        toasts?.show(String(interface: LocalizedStringResource(
+            "toast.timeZone.changed", defaultValue: "Time zone changed"
+        )))
     }
 }

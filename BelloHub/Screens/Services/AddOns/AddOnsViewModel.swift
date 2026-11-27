@@ -23,13 +23,16 @@ final class AddOnsViewModel {
     private let repository: (any CatalogRepository)?
     private let locale: Locale
     private let makeID: @Sendable () -> UUID
+    /// What she just did, said once (toasts.md S61, S62); nil in previews and in tests that do not look.
+    private let toasts: ToastService?
 
     init(
-        repository: (any CatalogRepository)?, locale: Locale = .current,
+        repository: (any CatalogRepository)?, locale: Locale = .current, toasts: ToastService? = nil,
         makeID: @escaping @Sendable () -> UUID = { UUID() }
     ) {
         self.repository = repository
         self.locale = locale
+        self.toasts = toasts
         self.makeID = makeID
     }
 
@@ -43,6 +46,9 @@ final class AddOnsViewModel {
 
     /// The add-ons clients can tick, for the "What clients see" card.
     var offered: [AddOn] { AddOnRules.offered(addOns) }
+
+    /// More add-ons switched on than a page offers: the screen says only the first ones show (SET-15).
+    var leavesAddOnsOut: Bool { PublishPayloads.leavesAddOnsOut(addOns) }
 
     func draft(for addOn: AddOn?) -> AddOnDraft {
         addOn.map { AddOnDraft($0, locale: locale) } ?? AddOnDraft()
@@ -88,13 +94,18 @@ final class AddOnsViewModel {
     /// issue returns false without touching anything (the form shows why while she types).
     @discardableResult
     func save(_ draft: AddOnDraft, editing addOn: AddOn?) async -> Bool {
-        guard let repository,
-              let built = AddOnRules.build(draft, among: addOns, editing: addOn, locale: locale, makeID: makeID)
+        guard let repository else {
+            // No vault (locked or unavailable): the form says it could not save instead of doing nothing.
+            saveErrorMessage = Self.saveFailure
+            return false
+        }
+        guard let built = AddOnRules.build(draft, among: addOns, editing: addOn, locale: locale, makeID: makeID)
         else { return false }
         saveErrorMessage = nil
         do {
             try await repository.save(built)
             addOns = AddOnRules.ordered(addOns.filter { $0.id != built.id } + [built])
+            toasts?.showOnReturn(AddOnsToast.saved.message)
             return true
         } catch {
             saveErrorMessage = Self.saveFailure
@@ -102,17 +113,25 @@ final class AddOnsViewModel {
         }
     }
 
-    /// Deletes an add-on. Returns whether it was deleted.
+    /// Deletes an add-on. Returns whether it was deleted. She confirmed it, so the toast has no Undo. `inEditor`: a
+    /// failure shows in the form, which stays open; from the list it is a toast with Try again.
     @discardableResult
-    func delete(_ addOn: AddOn) async -> Bool {
+    func delete(_ addOn: AddOn, inEditor: Bool = false) async -> Bool {
         guard let repository else { return false }
         saveErrorMessage = nil
         do {
             try await repository.deleteAddOn(id: addOn.id)
             addOns.removeAll { $0.id == addOn.id }
+            if inEditor {
+                toasts?.showOnReturn(AddOnsToast.deleted.message)
+            } else {
+                toasts?.show(AddOnsToast.deleted.message)
+            }
             return true
         } catch {
-            saveErrorMessage = Self.saveFailure
+            if inEditor { saveErrorMessage = Self.saveFailure } else {
+                report { [weak self] in _ = await self?.delete(addOn) }
+            }
             return false
         }
     }
@@ -130,7 +149,7 @@ final class AddOnsViewModel {
             try await repository.save(changed)
             addOns = AddOnRules.ordered(addOns.filter { $0.id != changed.id } + [changed])
         } catch {
-            saveErrorMessage = Self.saveFailure
+            report { [weak self] in await self?.setOfferedAsync(isOffered, for: addOn) }
         }
     }
 
@@ -151,23 +170,29 @@ final class AddOnsViewModel {
             try await repository.save(changed)
         } catch {
             addOns = before
-            saveErrorMessage = Self.saveFailure
+            report { [weak self] in await self?.moveAsync(from: source, to: destination) }
         }
+    }
+
+    /// A change from the list failed: a problem toast whose Try again repeats it (the notice above the list in
+    /// previews and older tests, where there is no toast service).
+    private func report(retry: @escaping @MainActor () async -> Void) {
+        if let toasts { toasts.showSaveFailed(retry: retry) } else { saveErrorMessage = Self.saveFailure }
     }
 
     // MARK: - Messages
 
     private static var loadFailure: String {
-        String(
-            localized: "addOns.error.load",
+        String(interface: LocalizedStringResource(
+            "addOns.error.load",
             defaultValue: "We could not read your add-ons. Check that your iPhone is unlocked and try again."
-        )
+        ))
     }
 
     private static var saveFailure: String {
-        String(
-            localized: "addOns.error.save",
+        String(interface: LocalizedStringResource(
+            "addOns.error.save",
             defaultValue: "We could not save this change. Check that your iPhone has space and try again."
-        )
+        ))
     }
 }

@@ -28,7 +28,9 @@ struct RecordTrailRow: View {
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text(verbatim: formatters.dateTime(entry.date)).font(Typography.footnote).foregroundStyle(Palette.ink2)
                 title.font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                if let detail { Text(verbatim: detail).font(Typography.meta).foregroundStyle(Palette.ink2) }
+                if let detail {
+                    Text(spoken: detail, locale: locale).font(Typography.meta).foregroundStyle(Palette.ink2)
+                }
             }
             .padding(.bottom, Spacing.md)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -51,15 +53,15 @@ struct RecordTrailRow: View {
     private var title: Text {
         switch entry.kind {
         case .created:
-            Text(LocalizedStringResource(
+            Text(spoken: LocalizedStringResource(
                 "recordHistory.trail.created", defaultValue: "Created by \(professionalName)"
-            ).localized(in: locale))
+            ), locale: locale)
         case .finalized: Text("recordHistory.trail.finalized")
         case .locked: Text("recordHistory.trail.locked")
         case .correction:
-            Text(LocalizedStringResource(
+            Text(spoken: LocalizedStringResource(
                 "recordHistory.trail.correction", defaultValue: "Correction by \(professionalName)"
-            ).localized(in: locale))
+            ), locale: locale)
         }
     }
 

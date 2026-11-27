@@ -20,26 +20,44 @@ enum PublishPayloads {
 
     // MARK: - Readiness
 
-    /// What stops the page from going online at all, or nil when it can.
-    static func blocker(_ inputs: PublishInputs) -> PublishFailure? {
-        if inputs.setup.slug == nil { return .needsAddress }
-        if offeredServices(inputs.services).isEmpty { return .needsService }
-        guard let location = inputs.setup.location, BusinessLocationFormat.isComplete(location) else {
-            return .needsWorkplace
-        }
+    /// What stops the page from going online the first time, or nil when it can. Once the page exists on the server
+    /// (`pageExists`) nothing blocks a publish: a change that leaves nothing bookable publishes the page as not taking
+    /// bookings (`closedReason`), because holding it back would leave the old services and hours bookable
+    /// (BUSINESS-SETUP-01).
+    static func blocker(_ inputs: PublishInputs, pageExists: Bool = false) -> PublishFailure? {
+        if pageExists { return nil }
+        return firstPublishBlocker(slug: inputs.setup.slug, services: inputs.services)
+    }
+
+    /// The go-online requirements, the one rule the readiness checklist and the publisher share: an address and at
+    /// least one active service. Her workplace address is optional (D-D, 2026-11-25): a professional who visits her
+    /// clients at home has none to publish, and a page without one simply shows no place.
+    static func firstPublishBlocker(slug: String?, services: [Service]) -> PublishFailure? {
+        if (slug ?? "").isEmpty { return .needsAddress }
+        if offeredServices(services).isEmpty { return .needsService }
         return nil
     }
 
     // MARK: - Profile
 
-    static func profile(_ inputs: PublishInputs, now: Date) -> PublishProfileRequest {
+    /// The page as it should be. With no service switched on (`closedReason`) it takes no bookings and lists
+    /// `previousServices` (what the server already shows) or, when this session published nothing yet, her whole
+    /// catalog, because the server needs at least one service on a page; the web shows them as not bookable.
+    static func profile(
+        _ inputs: PublishInputs, now: Date, previousServices: [PublishProfileRequest.Service] = []
+    ) -> PublishProfileRequest {
         let profile = inputs.profile
         let business = AppLocalization(rawValue: profile.appLocaleID) ?? .en
         let locales = bookingLocales(profile)
         let page = inputs.setup.page
         let timeZone = TimeZone(identifier: profile.timeZoneID) ?? .current
         let pause = BookingPause.state(of: page, now: now, timeZone: timeZone)
-        let booking = bookingSwitches(page: page, pause: pause, inputs: inputs)
+        var booking = bookingSwitches(page: page, pause: pause, inputs: inputs)
+        var services = limited(offeredServices(inputs.services)).map(service)
+        if services.isEmpty {
+            booking.acceptingBookings = false
+            services = previousServices.isEmpty ? limited(catalog(inputs.services)).map(service) : previousServices
+        }
 
         var rules: [String: String] = [:]
         for locale in locales {
@@ -58,14 +76,17 @@ enum PublishPayloads {
             currencyCode: profile.currencyCode,
             locales: locales.map(\.rawValue),
             credentials: credentials(inputs.credentials, business: business),
-            services: offeredServices(inputs.services).map(service),
+            services: services,
             addOns: addOns(inputs.addOns, formatters: formatters),
             booking: booking,
             policy: policy(inputs.setup.cancellation),
             rulesText: rules,
             inboxKey: inputs.inboxKey,
             intake: inputs.healthForm.flatMap { intake($0, locales: locales) },
-            location: inputs.setup.location.flatMap(location)
+            location: inputs.setup.location.flatMap(location),
+            whatsappE164: ClientWhatsApp.published(
+                stored: inputs.setup.clientWhatsAppE164, signInPhone: inputs.signInPhoneE164
+            )
         ))
     }
 
@@ -96,7 +117,11 @@ enum PublishPayloads {
 
     /// Active services, in her order. A service whose price she hides is still offered, only without a price.
     static func offeredServices(_ services: [Service]) -> [Service] {
-        services.filter(\.isActive).sorted { ($0.position, $0.name) < ($1.position, $1.name) }
+        catalog(services).filter(\.isActive)
+    }
+
+    private static func catalog(_ services: [Service]) -> [Service] {
+        services.sorted { ($0.position, $0.name) < ($1.position, $1.name) }
     }
 
     // MARK: - Availability
@@ -196,7 +221,8 @@ enum PublishPayloads {
             prepMinutes: timing.prepMinutes,
             cleanupMinutes: timing.cleanupMinutes,
             processingStartMinutes: timing.processingStartMinutes,
-            processingMinutes: timing.processingMinutes
+            processingMinutes: timing.processingMinutes,
+            patchTestHoursBefore: service.requiresPatchTest ? min(max(service.patchTestHoursBefore, 1), 336) : nil
         )
     }
 
@@ -210,7 +236,7 @@ enum PublishPayloads {
     }
 
     private static func addOns(_ addOns: [AddOn], formatters: Formatters) -> [PublishProfileRequest.AddOn] {
-        addOns.filter(\.isOffered).sorted { ($0.position, $0.name) < ($1.position, $1.name) }.prefix(30).map { addOn in
+        limitedAddOns(addOns).map { addOn in
             .init(
                 id: addOn.id.uuidString.lowercased(), name: clip(addOn.name), minutes: min(max(addOn.minutes, 1), 240),
                 priceText: addOn.priceAmount.map { String(formatters.money(rounded($0)).prefix(160)) }
@@ -222,7 +248,7 @@ enum PublishPayloads {
         _ credentials: [Credential], business: AppLocalization
     ) -> [PublishProfileRequest.Credential] {
         credentials.filter(\.showOnBookingPage).sorted { ($0.position, $0.title) < ($1.position, $1.title) }
-            .prefix(20).compactMap { credential in
+            .prefix(credentialsLimit).compactMap { credential in
                 let number = credential.registrationNumber?.trimmingCharacters(in: .whitespaces)
                 switch credential.kind {
                 case .registration:

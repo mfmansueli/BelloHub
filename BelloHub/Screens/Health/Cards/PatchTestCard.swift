@@ -5,12 +5,13 @@
 
 import SwiftUI
 
-/// The patch test log of one client: the tests, newest first, and the action that records a new one. The header shows
-/// how many records there are.
+/// The patch test log of one client: the tests, newest first (each opens to be changed), and the action that records a
+/// new one. The header shows how many records there are.
 struct PatchTestCard: View {
     let patchTests: [PatchTest]
     let formatters: Formatters
     let onRecord: () -> Void
+    let onOpen: (PatchTest) -> Void
     @Environment(\.locale) private var locale
 
     var body: some View {
@@ -28,7 +29,8 @@ struct PatchTestCard: View {
                     ForEach(patchTests) { patchTest in
                         PatchTestRow(
                             patchTest: patchTest, formatters: formatters,
-                            identifier: "health.patchTest.\(patchTest.id.uuidString)"
+                            identifier: "health.patchTest.\(patchTest.id.uuidString)",
+                            action: { onOpen(patchTest) }
                         )
                     }
                 }
@@ -49,9 +51,9 @@ struct PatchTestCard: View {
                 .accessibilityAddTraits(.isHeader)
             Spacer(minLength: Spacing.row)
             if !patchTests.isEmpty {
-                Text(LocalizedStringResource(
+                Text(spoken: LocalizedStringResource(
                     "health.patch.count", defaultValue: "\(patchTests.count) records"
-                ).localized(in: locale))
+                ), locale: locale)
                     .font(Typography.footnote)
                     .foregroundStyle(Palette.ink2)
             }
@@ -63,7 +65,7 @@ struct PatchTestCard: View {
     private var recordButton: some View {
         Button(action: onRecord) {
             HStack(spacing: Spacing.sm) {
-                Image(icon: .plus).font(.system(size: 15, weight: .semibold)).accessibilityHidden(true)
+                Image(icon: .plus).iconFont(15, weight: .semibold).accessibilityHidden(true)
                 Text("health.patch.record").font(Typography.bodyStrong)
                 Spacer(minLength: 0)
             }

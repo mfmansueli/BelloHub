@@ -44,7 +44,7 @@ struct LaunchOptions: Equatable {
     var keepsState = false
     /// A ready-made state to start from: `onboarded` is a signed-in professional with her workspace set up.
     var seed: String?
-    /// How the Face ID prompt answers: `success` (default), `fail`, `cancelFirst` or `successOnce`.
+    /// How the Face ID prompt answers: `success` (default), `fail`, `cancelFirst`, `successOnce` or `cancelSecond`.
     var biometricsMode: String?
     /// Text size of the Design Catalog: `small`, `standard`, `large`, `accessibility3`, `accessibility5`.
     var catalogTextSize: String?
@@ -55,17 +55,23 @@ struct LaunchOptions: Equatable {
     var uiSpreadsheet: String?
     /// How many clients to register before the app starts, to test the free-registration limit.
     var uiRegisteredClients: Int?
+    /// `-uiUpcomingBookings 2`: the online visits a deletion would cancel (ENTRY-04), for the delete offer step.
+    var uiUpcomingBookings: Int?
+    /// `-uiStorageUnavailable`: the vault fails to open at launch and opens on Try again (ENTRY-08).
+    var storageUnavailable = false
     /// Shows one screen directly instead of the tab bar, for UI tests of a screen another stage has not wired in yet:
     /// `health` (4.5, for the seeded client), `formTemplates` (6.14) or `treatmentFlow` (5.1 to 5.9).
     var route: String?
-    /// The plan a UI test launches with (`-uiPlan none|active`); nil keeps the store the test build would use.
+    /// The plan a UI test launches with (`-uiPlan none|active|pending|grace|paymentIssue|revoked`,
+    /// `UITestSubscriptionProvider.Scenario`); nil keeps the store the test build would use.
     var uiPlan: String?
     /// `scripted` replaces the voice capture and the structuring with scripted ones (the treatment flow's 5.2 to 5.4).
     var uiVoice: String?
     /// `scripted` replaces the camera with one that "takes" a generated picture (a simulator has no camera).
     var uiCamera: String?
     /// `fake` makes the booking server an in-memory fake, so a UI test can go online and see the real states without
-    /// network. Without it a UI-test launch has no server at all (publishing says "not online").
+    /// network. Without it a UI-test launch has no server at all (publishing says "not online"). `returning` is the
+    /// same fake for an account the server already knows (her address `maria`, ENTRY-05).
     var uiOnline: String?
     /// `fixtures` fills the in-memory inbox server (`UITestInboxRepository`) with a booking request, a new booking, a
     /// reschedule request, a waitlist and a sealed health form addressed to the test key, so the inbox screens can be
@@ -77,6 +83,41 @@ struct LaunchOptions: Equatable {
     /// `-uiTimeZoneNotice` lets the time-zone notice show in a UI test. Off by default there, because the simulator
     /// follows the Mac's zone and the seeded business is in São Paulo: every other test would meet the notice.
     var showsTimeZoneNotice = false
+    /// `-uiNotificationTap waitlist` starts as if she had tapped a push of that kind on a cold start (T1): the route
+    /// waits for the unlock and opens, as a real tap does. A UI test cannot tap a notification itself.
+    /// `-uiNotificationTap checkIn` is the app's own alert for the check-in of `-uiInbox mailbox`.
+    var notificationTap: String?
+    /// `-uiSessionExpired` starts with the session ended by the server, so the "Sign in again" sheet shows (the dev
+    /// provider never expires by itself).
+    var expiresSession = false
+
+    // MARK: - Wave 5 hooks (names only, CL-02)
+    // Committed before the slices that give them behaviour, so the toast and accessibility slices (R2) and their UI
+    // tests share one spelling. `View+UITesting.swift` (AX-D) gives the accessibility ones their behaviour
+    // (`AccessibilityOverrides`, `legibilityWeight`); the toast host (T1) reads `-uiToastHold`.
+
+    /// `-uiToastHold`: every toast stays 60 s, so a UI test can read it and tap its button (docs/plans/toasts.md 1.18).
+    var uiToastHold = false
+    /// `-uiBoldText`: runs the app as with Bold Text on (`legibilityWeight = .bold`), for the custom fonts (D34).
+    var uiBoldText = false
+    /// `-uiButtonShapes`: runs the app as with Show Borders on (iOS 26's name for Button Shapes;
+    /// accessibility-excellence.md, "Show Borders").
+    var uiButtonShapes = false
+    /// `-uiCrossFade`: runs the app as with Prefer Cross-Fade Transitions on, so travel becomes a fade.
+    var uiCrossFade = false
+    /// `-uiDimFlashing`: runs the app as with Dim Flashing Lights on (the capture flash is skipped).
+    var uiDimFlashing = false
+    /// `-uiDifferentiateWithoutColor`: runs the app as with Differentiate Without Color on, so state never rides on
+    /// color alone (accessibility-parity.md row 3).
+    var uiDifferentiateWithoutColor = false
+    /// `-uiDiagnostics`: one sample problem report is kept, so Help shows Send problem reports (LP-04).
+    var uiDiagnostics = false
+    /// `-uiSync full` (or `syncing`, `offline`, `signedOut`, `error`, `off`): the vault's iCloud status the launch
+    /// shows (docs/13 flow 19); up to date when absent.
+    var uiSync: String?
+    /// `-initCloudKitSchema`: a Debug build on her iPhone writes the vault's CloudKit schema to Development, for the
+    /// deploy to Production (docs/14 H2, `scripts/run-device.sh <iPhone> -initCloudKitSchema`).
+    var initializesCloudKitSchema = false
 
     init() {}
 
@@ -97,6 +138,8 @@ struct LaunchOptions: Equatable {
         uiContacts = Self.value(after: "-uiContacts", in: arguments)
         uiSpreadsheet = Self.value(after: "-uiSpreadsheet", in: arguments)
         uiRegisteredClients = Self.value(after: "-uiRegisteredClients", in: arguments).flatMap(Int.init)
+        uiUpcomingBookings = Self.value(after: "-uiUpcomingBookings", in: arguments).flatMap(Int.init)
+        storageUnavailable = arguments.contains("-uiStorageUnavailable")
         route = Self.value(after: "-uiRoute", in: arguments)
         uiPlan = Self.value(after: "-uiPlan", in: arguments)
         uiVoice = Self.value(after: "-uiVoice", in: arguments)
@@ -105,6 +148,17 @@ struct LaunchOptions: Equatable {
         uiInbox = Self.value(after: "-uiInbox", in: arguments)
         initialTab = Self.value(after: "-uiTab", in: arguments)
         showsTimeZoneNotice = arguments.contains("-uiTimeZoneNotice")
+        notificationTap = Self.value(after: "-uiNotificationTap", in: arguments)
+        expiresSession = arguments.contains("-uiSessionExpired")
+        uiToastHold = arguments.contains("-uiToastHold")
+        uiBoldText = arguments.contains("-uiBoldText")
+        uiButtonShapes = arguments.contains("-uiButtonShapes")
+        uiCrossFade = arguments.contains("-uiCrossFade")
+        uiDimFlashing = arguments.contains("-uiDimFlashing")
+        uiDifferentiateWithoutColor = arguments.contains("-uiDifferentiateWithoutColor")
+        uiDiagnostics = arguments.contains("-uiDiagnostics")
+        uiSync = Self.value(after: "-uiSync", in: arguments)
+        initializesCloudKitSchema = arguments.contains("-initCloudKitSchema")
     }
 
     private static func value(after flag: String, in arguments: [String]) -> String? {

@@ -49,11 +49,13 @@ struct OptionAddSheet: View {
                 ToolbarItem(placement: .cancellationAction) {
                     Button { dismiss() } label: { Text("common.cancel") }
                         .accessibilityIdentifier("optionAdd.cancel")
+                        .keyboardShortcut(.cancelAction)
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button(action: confirm) { Text("optionAdd.add") }
                         .disabled(!OptionNameRules.isValid(text))
                         .accessibilityIdentifier("optionAdd.confirm")
+                        .keyboardShortcut(.defaultAction)
                 }
             }
             .onAppear { isFocused = true }

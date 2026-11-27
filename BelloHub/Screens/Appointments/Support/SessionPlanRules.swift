@@ -5,52 +5,69 @@
 
 import Foundation
 
-/// The rules of the plan form (4.8): the allowed sizes, whether it can be saved, which plan the screen opens on and
-/// the timeline a draft would produce. Pure.
+/// The rules of the plan form (4.8): the allowed sizes, whether it can be saved, the plan a draft stores and its
+/// ending. Pure.
 enum SessionPlanRules {
-    static let sessionRange = 2...24
-    static let intervalWeekRange = 1...12
+    static let sessionRange = 2...30
+    static let intervalWeekRange = 1...26
     static let maxNameLength = 60
+    static let maxNotesLength = 1_000
 
+    /// A plan needs a service or a name of hers (a plan with no service yet, a service since deleted), sizes in range,
+    /// and fewer sessions done before than in the plan.
     static func canSave(_ draft: SessionPlanDraft) -> Bool {
-        let name = draft.name.trimmingCharacters(in: .whitespacesAndNewlines)
-        return !name.isEmpty && name.count <= maxNameLength && sessionRange.contains(draft.totalSessions)
-            && intervalWeekRange.contains(draft.intervalWeeks)
+        let name = trimmed(draft.name)
+        return (draft.serviceID != nil || !name.isEmpty) && name.count <= maxNameLength
+            && sessionRange.contains(draft.totalSessions) && intervalWeekRange.contains(draft.intervalWeeks)
+            && (0..<draft.totalSessions).contains(draft.sessionsBefore) && trimmed(draft.notes).count <= maxNotesLength
     }
 
-    /// The plan the screen opens on: the one in progress, otherwise the latest one (finished), otherwise nothing, and
-    /// the form starts a new plan.
-    static func openingPlan(plans: [SessionPlan], appointments: [Appointment], calendar: Calendar) -> SessionPlan? {
-        let newestFirst = plans.sorted { $0.startDate > $1.startDate }
-        return newestFirst.first {
-            !SessionPlanProgress.make(plan: $0, appointments: appointments, calendar: calendar).isFinished
-        } ?? newestFirst.first
+    /// How many sessions she may say were done before: always at least one left to do.
+    static func beforeRange(totalSessions: Int) -> ClosedRange<Int> {
+        0...max(totalSessions - 1, 0)
     }
 
-    /// The plan to store: `existing` with the draft's values, or a new one that starts at `now`.
+    /// The plan to store: `existing` with the draft's values, or a new one that starts at `now`. The service's name is
+    /// copied, so a renamed or deleted service never renames the plan.
     static func plan(
-        from draft: SessionPlanDraft, clientID: UUID, existing: SessionPlan?, now: Date, id: UUID = UUID()
+        from draft: SessionPlanDraft, clientID: UUID, existing: SessionPlan?, services: [Service], now: Date,
+        id: UUID = UUID()
     ) -> SessionPlan {
         var plan = existing ?? SessionPlan(
             id: id, clientID: clientID, name: "", totalSessions: draft.totalSessions,
             intervalWeeks: draft.intervalWeeks, startDate: now, remindToRebook: draft.remindToRebook
         )
-        plan.name = draft.name.trimmingCharacters(in: .whitespacesAndNewlines)
+        if draft.serviceID != plan.serviceID || plan.serviceName == nil {
+            plan.serviceName = services.first { $0.id == draft.serviceID }?.name
+        }
+        plan.serviceID = draft.serviceID
+        plan.name = trimmed(draft.name)
         plan.totalSessions = draft.totalSessions
         plan.intervalWeeks = draft.intervalWeeks
+        plan.sessionsBefore = draft.sessionsBefore > 0 ? draft.sessionsBefore : nil
+        let notes = trimmed(draft.notes)
+        plan.notes = notes.isEmpty ? nil : notes
         plan.remindToRebook = draft.remindToRebook
         return plan
     }
 
-    /// The steps the draft would give, drawn from the client's completed visits, so changing a number moves the dates
-    /// at once.
-    static func timeline(
-        for draft: SessionPlanDraft, existing: SessionPlan?, appointments: [Appointment], now: Date,
-        calendar: Calendar
-    ) -> SessionPlanProgress {
-        // The client id does not matter here: progress is read from the visits linked to the plan's id.
-        let plan = plan(from: draft, clientID: existing?.clientID ?? UUID(), existing: existing, now: now,
-                        id: existing?.id ?? UUID())
-        return SessionPlanProgress.make(plan: plan, appointments: appointments, calendar: calendar)
+    /// She finished or stopped the plan at `now`.
+    static func ended(_ plan: SessionPlan, as ending: SessionPlanEnding, now: Date) -> SessionPlan {
+        var ended = plan
+        ended.ending = ending
+        ended.endedAt = now
+        return ended
+    }
+
+    /// She took the plan up again: it runs, and its reminder with it.
+    static func resumed(_ plan: SessionPlan) -> SessionPlan {
+        var running = plan
+        running.ending = nil
+        running.endedAt = nil
+        return running
+    }
+
+    private static func trimmed(_ text: String) -> String {
+        text.trimmingCharacters(in: .whitespacesAndNewlines)
     }
 }

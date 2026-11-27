@@ -5,9 +5,10 @@ import { emailHtml } from './emailHtml.js';
 export interface ResendConfig {
   /** The API key from Secret Manager (`EMAIL_API_KEY`, H7). */
   apiKey: string;
-  /** The verified sender, `Bello Hub <no-reply@bellohub.app>` (`EMAIL_FROM`). */
+  /** The verified sender, `Bello Hub <agenda@mail.bellohub.app>` (`EMAIL_FROM`). */
   from: string;
-  /** Where a client's reply goes (`EMAIL_REPLY_TO`); empty or absent sends none, and replies go to the sender. */
+  /** Where a client's reply goes (`EMAIL_REPLY_TO`, `appolium.labs@gmail.com` in dev while bellohub.app receives no mail,
+   * D64); empty or absent sends none, and replies go to the sender. */
   replyTo?: string | undefined;
   endpoint?: string | undefined;
 }

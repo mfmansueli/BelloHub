@@ -11,13 +11,25 @@ struct OfflineInboxRepository: InboxRepository {
     func bookings(uid: String, since: Date) async throws -> [IncomingBooking] { [] }
     func rescheduleRequests(uid: String) async throws -> [RescheduleRequest] { [] }
     func waitlist(uid: String) async throws -> [WaitlistRequest] { [] }
+    func bookingAttempts(uid: String) async throws -> [BookingAttempt] { [] }
     func booking(uid: String, id: String) async throws -> IncomingBooking? { nil }
-    func cancelBookingByOwner(id: String) async throws { throw BookingRepositoryError.notPublishedYet }
+    func cancelBookingByOwner(id: String, byClient: Bool) async throws {
+        throw BookingRepositoryError.notPublishedYet
+    }
+    func markClientConfirmed(bookingId: String) async throws { throw BookingRepositoryError.notPublishedYet }
     func moveBookingByOwner(id: String, startsAt: Date) async throws { throw BookingRepositoryError.notPublishedYet }
     func markNoShow(phone: String, markId: UUID, markedAt: Date, bookingId: String) async throws {
         throw BookingRepositoryError.notPublishedYet
     }
     func forgiveNoShow(phone: String, markId: UUID) async throws { throw BookingRepositoryError.notPublishedYet }
+    func unmarkNoShow(phone: String, markId: UUID, bookingId: String) async throws {
+        throw BookingRepositoryError.notPublishedYet
+    }
+    func restoreBookingByOwner(id: String) async throws { throw BookingRepositoryError.notPublishedYet }
+    func updateBookingByOwner(_ change: BookingServiceChange) async throws {
+        throw BookingRepositoryError.notPublishedYet
+    }
+    func closeBookingByOwner(_ close: BookingClose) async throws { throw BookingRepositoryError.notPublishedYet }
     func respondBookingRequest(id: String, approve: Bool) async throws -> BookingRequestOutcome {
         throw BookingRepositoryError.notPublishedYet
     }
@@ -38,6 +50,13 @@ struct OfflineInboxRepository: InboxRepository {
     }
     func removeWaitlistEntry(id: String) async throws { throw BookingRepositoryError.notPublishedYet }
     func resetNoShowCount(phone: String) async throws { throw BookingRepositoryError.notPublishedYet }
+    func setOnlineBookingStopped(phone: String, stopped: Bool) async throws {
+        throw BookingRepositoryError.notPublishedYet
+    }
+    func setHoldNewClients(_ hold: Bool) async throws { throw BookingRepositoryError.notPublishedYet }
+    func setNotificationPrefs(_ prefs: ServerNotificationPrefs) async throws {
+        throw BookingRepositoryError.notPublishedYet
+    }
     func mailboxItems(uid: String) async throws -> [MailboxItem] { [] }
     func mailboxItem(id: String) async throws -> MailboxItem { throw BookingRepositoryError.notPublishedYet }
     func acknowledgeMailboxItem(id: String) async throws { throw BookingRepositoryError.notPublishedYet }

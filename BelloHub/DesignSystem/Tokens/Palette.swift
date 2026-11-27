@@ -9,7 +9,8 @@ import SwiftUI
 /// on 2026-10-10: pure neutrals, black and white, and one vivid orange for the primary action. Screens use these names
 /// and never hex values or `.opacity(x)` on text. Every token is a light/dark pair, and the ones that carry text or UI
 /// parts also declare an Increase Contrast pair. `PaletteContrastTests` measures every text/background pair in all
-/// four combinations, so change a value and the tests say if it still passes.
+/// four combinations, so change a value and the tests say if it still passes. With Increase Contrast on, the pairs go
+/// beyond AA to the enhanced level (WCAG 1.4.6): 7:1 for text, 4.5:1 for parts and icons (decided 2026-11-26).
 ///
 /// The family names (`rose`, `sage`, `peach`) are kept from the earlier palette because a client tag stores them as
 /// its color token (`TagColor`), so renaming them would orphan saved tags. Their roles, not their hues, are what the
@@ -34,7 +35,7 @@ enum Palette {
     static let ink = Color(light: 0x141414, dark: 0xF5F5F4)
     static let ink2 = Color(light: 0x5A5A58, dark: 0xABABA8, lightIncreased: 0x3F3F3D, darkIncreased: 0xD2D2CF)
     /// Tertiary icons only, never text.
-    static let ink3 = Color(light: 0x858582, dark: 0x7E7E7B)
+    static let ink3 = Color(light: 0x858582, dark: 0x7E7E7B, lightIncreased: 0x6A6A67, darkIncreased: 0x9E9E9B)
     /// Input and secondary-button borders. Darker than the separator so it reaches the 3:1 that WCAG 1.4.11 asks of
     /// a field boundary, on the page, a card and the input fill.
     static let fieldBorder = Color(light: 0x7A7A77, dark: 0x858582, lightIncreased: 0x5A5A57, darkIncreased: 0xB0B0AD)
@@ -44,11 +45,12 @@ enum Palette {
     /// Fill of the one primary button of a screen and of check discs and filled progress: the brand orange. The light
     /// fill is a shade deeper than the logo orange so filled progress still reaches 3:1 on the page. The label is
     /// near-black, not white: white on this orange is under 4.5:1, black is well above it in both appearances.
-    /// Increase Contrast keeps the fill and turns the label pure black, since a darker fill would lower the label's
-    /// ratio.
-    static let action = Color(light: 0xE84A10, dark: 0xFF6B33)
+    /// With Increase Contrast, light appearance turns the fill a deep burnt orange with a white label (7:1, where
+    /// black on the brand orange stops at 5.4:1) and filled progress reaches 6.4:1 on the page; dark keeps the bright
+    /// fill with a pure black label (7.4:1).
+    static let action = Color(light: 0xE84A10, dark: 0xFF6B33, lightIncreased: 0xA33000)
     /// Label and glyph on `action`.
-    static let onAction = Color(light: 0x141414, dark: 0x141414, lightIncreased: 0x000000, darkIncreased: 0x000000)
+    static let onAction = Color(light: 0x141414, dark: 0x141414, lightIncreased: 0xFFFFFF, darkIncreased: 0x000000)
 
     // MARK: Selection
 
@@ -64,7 +66,7 @@ enum Palette {
     /// The logo orange: dots, ring accents and glows. Never behind small text.
     static let rose = Color(hex: 0xFF5A1F)
     /// Switch on-track and success graphics: the confirmed green.
-    static let sage = Color(light: 0x2F8F5A, dark: 0x4CC27A)
+    static let sage = Color(light: 0x2F8F5A, dark: 0x4CC27A, lightIncreased: 0x23774A)
     static let ivory = Color(hex: 0xFAFAF9)
     /// The mark's tile: the app icon's own (`BrandPalette.tile`), the icon's sage until the icon is redrawn.
     static let brandMark = BrandPalette.tile
@@ -87,7 +89,7 @@ enum Palette {
     // MARK: Orange family (named rose)
 
     /// Orange icon/accent: links, action text, focus ring, icons.
-    static let roseText = Color(light: 0xBF3E0A, dark: 0xFF8A5C, lightIncreased: 0x9A3007, darkIncreased: 0xFFB08A)
+    static let roseText = Color(light: 0xBF3E0A, dark: 0xFF8A5C, lightIncreased: 0x8A2C06, darkIncreased: 0xFFB08A)
     static let roseWash = Color(light: 0xFFECE2, dark: 0x3A1D10)
     static let roseDeepWash = Color(light: 0xFFDCC9, dark: 0x4A2414)
     /// Small text on the deeper orange washes and counts that need more weight than a link.

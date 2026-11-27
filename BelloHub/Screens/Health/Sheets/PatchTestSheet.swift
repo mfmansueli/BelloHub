@@ -6,9 +6,10 @@
 import SwiftUI
 
 /// The sheet that records a patch test: the product, where it was tried, when, how long the skin was watched and what
-/// happened. Sealed in the vault when she saves.
+/// happened. A saved test opens in the same sheet to be changed (CLI-05). Sealed in the vault when she saves.
 struct PatchTestSheet: View {
     @Bindable var viewModel: PatchTestViewModel
+    @State private var asksDiscard = false
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
 
@@ -16,8 +17,9 @@ struct PatchTestSheet: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
                 SheetHeader(
-                    title: "health.patch.record", subtitle: "health.private", closeLabel: "common.close",
-                    closeIdentifier: "patch.closeButton", onClose: { dismiss() }
+                    title: viewModel.isEditing ? "patch.edit.title" : "health.patch.record", subtitle: "health.private",
+                    closeLabel: "common.close",
+                    closeIdentifier: "patch.closeButton", onClose: close
                 )
                 VStack(alignment: .leading, spacing: Spacing.lg) {
                     BelloTextField(
@@ -49,14 +51,27 @@ struct PatchTestSheet: View {
         .scrollDismissesKeyboard(.interactively)
         .safeAreaInset(edge: .bottom) { saveBar }
         .background(Palette.bg)
+        .toastHost(inPresentation: true)
         .presentationDetents([.large])
         .presentationDragIndicator(.visible)
+        // Close used to drop what she typed without asking (toasts.md 4.3, C40).
+        .discardChangesDialog(
+            isPresented: $asksDiscard, hasChanges: viewModel.hasChanges, identifier: "patch.discardButton",
+            onDiscard: { dismiss() }
+        )
         .onChange(of: viewModel.didSave) { _, didSave in
             if didSave { dismiss() }
         }
     }
 
+    private func close() {
+        if viewModel.hasChanges { asksDiscard = true } else { dismiss() }
+    }
+
     // MARK: - Parts
+
+    /// A key, not a String: a ternary of literals would be a String and show the key itself.
+    private var saveTitle: LocalizedStringKey { viewModel.isEditing ? "patch.saveChanges" : "patch.save" }
 
     private var hoursChips: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
@@ -81,6 +96,11 @@ struct PatchTestSheet: View {
                 resultChip("health.patch.result.none", result: .noReaction)
                 resultChip("health.patch.result.mild", result: .mildReaction)
                 resultChip("health.patch.result.reaction", result: .reaction)
+            }
+            if viewModel.draft.result == nil {
+                Text("patch.result.choose")
+                    .font(Typography.meta).foregroundStyle(Palette.ink2)
+                    .accessibilityIdentifier("patch.result.choose")
             }
         }
     }
@@ -107,7 +127,11 @@ struct PatchTestSheet: View {
                     .accessibilityIdentifier("patch.error")
             }
             Button { viewModel.save() } label: {
-                if viewModel.isSaving { ProgressView() } else { Text("patch.save") }
+                if viewModel.isSaving {
+                    ProgressView()
+                } else {
+                    Text(saveTitle)
+                }
             }
             .buttonStyle(.belloPrimary)
             .disabled(!viewModel.canSave)

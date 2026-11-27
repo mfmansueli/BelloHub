@@ -62,6 +62,49 @@ struct DataExportServiceTests {
         #expect(!FileManager.default.fileExists(atPath: file.url.deletingLastPathComponent().path))
     }
 
+    @Test("Export all holds the rest of her account too: health, consents, business and the message log (PRIV-04)")
+    func holdsTheWholeAccount() async throws {
+        let repository = try await makeRepository()
+        let ana = try #require(try await repository.allClients().first { $0.name == "Ana Costa" })
+        try await repository.save(HealthForm(
+            id: UUID(), clientID: ana.id, formVersion: 1, filledBy: .client, isForMinor: false, signedAt: TestClock.now,
+            importedFromItemID: nil, answers: ["notes": .text("Sentinel-ANSWER")], minorName: nil
+        ))
+        try await repository.save(makeConsentRecord(clientID: ana.id, note: "Sentinel-CONSENT"))
+        try await repository.save(PatchTest(
+            id: UUID(), clientID: ana.id, testedAt: TestClock.now, observedHours: 48, product: "Sentinel-PATCH",
+            area: nil, result: .noReaction, notes: nil
+        ))
+        try await repository.save(Incident(
+            id: UUID(), clientID: ana.id, recordID: nil, occurredAt: TestClock.now, severity: .mild,
+            lockedAt: TestClock.now, needsFollowUp: false, symptoms: "Sentinel-REACTION", area: nil, actionTaken: nil,
+            followUp: nil
+        ))
+        try await repository.save(Product(name: "Sentinel-PRODUCT"))
+        try await repository.save(Credential(title: "Sentinel-CREDENTIAL"))
+        try await repository.save(SessionPlan(
+            clientID: ana.id, name: "Legs", totalSessions: 6, intervalWeeks: 4, startDate: TestClock.days(-30),
+            remindToRebook: true, notes: "Sentinel-PLAN"
+        ))
+        try await repository.save(MessageLog(
+            id: UUID(), clientID: ana.id, channel: .whatsapp, template: "winBack", openedAt: TestClock.now
+        ))
+        let service = DataExportService(vault: VaultService(repository: repository), now: { TestClock.now })
+        let file = try #require(await service.prepare(
+            contents: ExportContents(), locale: Locale(identifier: "en"), profile: nil
+        ))
+        defer { service.discard() }
+        let text = String(bytes: try Data(contentsOf: file.url), encoding: .isoLatin1) ?? ""
+        for name in ["health_forms.csv", "consents.csv", "patch_tests.csv", "reactions.csv", "treatment_plans.csv",
+                     "services.csv", "products.csv", "credentials.csv", "messages.csv"] {
+            #expect(text.contains(name), "\(name) is in the archive")
+        }
+        for sentinel in ["Sentinel-ANSWER", "Sentinel-CONSENT", "Sentinel-PATCH", "Sentinel-REACTION",
+                         "Sentinel-PRODUCT", "Sentinel-CREDENTIAL", "Sentinel-PLAN", "winBack"] {
+            #expect(text.contains(sentinel), "\(sentinel) is exported")
+        }
+    }
+
     @Test("A second prepare replaces the first file, and the vault being unavailable gives a message")
     func replaceAndUnavailable() async throws {
         let repository = try await makeRepository()

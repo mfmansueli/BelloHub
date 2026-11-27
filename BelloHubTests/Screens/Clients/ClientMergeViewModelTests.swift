@@ -60,6 +60,40 @@ struct ClientMergeViewModelTests {
         #expect(model.hasNoCandidates)
     }
 
+    @Test("Two different phones are asked; the one she chooses is the one the merged client keeps")
+    func asksOnARealConflict() async throws {
+        let kept = makeListedClient(name: "Ana Costa", phone: "+5511981234410")
+        let other = makeListedClient(name: "Ana Costa", phone: "+5511970001111", email: "ana@other.com")
+        let world = try await makeWorld(with: [kept, other])
+        let model = ClientMergeViewModel(keptID: kept.id, vault: world.vault, profile: world.profile)
+        await model.load()
+        model.chosen = other
+        #expect(model.conflicts == [.phone])
+
+        model.choose(.phone, fromMerged: true)
+        await model.mergeAsync(other)
+
+        let stored = try #require(try await world.repository.client(id: kept.id))
+        #expect(stored.phoneE164 == "+5511970001111")
+        #expect(stored.email == "ana@other.com", "a value only one profile has is kept without asking")
+    }
+
+    @Test("Choosing another profile forgets the answers given for the first one")
+    func answersFollowTheChosenProfile() async throws {
+        let kept = makeListedClient(name: "Ana Costa", phone: "+5511981234410")
+        let first = makeListedClient(name: "Ana C.", phone: "+5511970001111")
+        let second = makeListedClient(name: "Ana Maria", phone: "+5511970002222")
+        let world = try await makeWorld(with: [kept, first, second])
+        let model = ClientMergeViewModel(keptID: kept.id, vault: world.vault, profile: world.profile)
+        await model.load()
+        model.chosen = first
+        model.choose(.phone, fromMerged: true)
+
+        model.chosen = second
+
+        #expect(!model.takesMerged(.phone))
+    }
+
     @Test("Merging moves the other profile's records to the kept one and deletes the other")
     func merges() async throws {
         let kept = makeListedClient(name: "Ana Costa")
@@ -101,5 +135,28 @@ struct ClientMergeViewModelTests {
         await model.load()
 
         #expect(model.errorMessage != nil && !model.isLoading && !model.hasNoCandidates)
+    }
+
+    // MARK: - Toasts (toasts.md 2.4, C14)
+
+    @Test("A merge says Profiles merged, with no Undo; a vault that is not open is a problem toast")
+    func mergeToasts() async throws {
+        let kept = makeListedClient(name: "Ana Costa")
+        let other = makeListedClient(name: "Ana C.")
+        let world = try await makeWorld(with: [kept, other])
+        let toasts = ToastRig()
+        let model = ClientMergeViewModel(
+            keptID: kept.id, vault: world.vault, profile: world.profile, toasts: toasts.service
+        )
+        await model.load()
+
+        await model.mergeAsync(other)
+
+        #expect(model.didMerge && toasts.message == "Profiles merged" && toasts.action == nil)
+
+        let (vault, profile) = ClientsWorld.unavailable()
+        let failing = ClientMergeViewModel(keptID: kept.id, vault: vault, profile: profile, toasts: toasts.service)
+        await failing.mergeAsync(other)
+        #expect(!failing.didMerge && toasts.message == "Couldn't merge the profiles" && toasts.kind == .problem)
     }
 }

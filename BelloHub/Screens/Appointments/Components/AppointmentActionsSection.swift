@@ -32,7 +32,7 @@ struct AppointmentActionsSection: View {
             ForEach(layout.quick, id: \.self) { action in
                 Button { onAction(action) } label: {
                     VStack(spacing: Spacing.xs) {
-                        Image(icon: icon(of: action)).font(.system(size: 18, weight: .medium))
+                        Image(icon: icon(of: action)).iconFont(18, weight: .medium)
                         Text(title(of: action)).font(Typography.metaStrong).multilineTextAlignment(.center)
                     }
                     .foregroundStyle(Palette.ink)
@@ -62,31 +62,27 @@ struct AppointmentActionsSection: View {
     }
 
     private func title(of action: AppointmentAction) -> LocalizedStringKey {
-        switch action {
-        case .beforeYouStart: "appointment.action.beforeYouStart"
-        case .complete: "appointment.action.complete"
-        case .message: "appointment.action.message"
-        case .runningLate: "appointment.action.runningLate"
-        case .reschedule: "appointment.action.reschedule"
-        case .noShow: "appointment.action.noShow"
-        case .cancel: "appointment.action.cancel"
-        case .registerVisit: "clientRecord.register"
-        case .continueRecord: "visitDetail.draft.continue"
-        case .openRecord: "visitForm.saved.open"
-        }
+        Self.titles[action] ?? "appointment.action.message"
     }
 
     private func icon(of action: AppointmentAction) -> Icon {
-        switch action {
-        case .beforeYouStart: .sparkle
-        case .complete: .check
-        case .message: .chat
-        case .runningLate: .clock
-        case .reschedule: .calendar
-        case .noShow: .alert
-        case .cancel: .close
-        case .registerVisit, .continueRecord: .compose
-        case .openRecord: .document
-        }
+        Self.icons[action] ?? .chat
     }
+
+    // Tables rather than switches, so adding an action stays one line each (SwiftLint's complexity limit).
+    private static let titles: [AppointmentAction: LocalizedStringKey] = [
+        .beforeYouStart: "appointment.action.beforeYouStart", .complete: "appointment.action.complete",
+        .message: "appointment.action.message", .runningLate: "appointment.action.runningLate",
+        .reschedule: "appointment.action.reschedule", .noShow: "appointment.action.noShow",
+        .cancel: "appointment.action.cancel", .registerVisit: "clientRecord.register",
+        .continueRecord: "visitDetail.draft.continue", .openRecord: "visitForm.saved.open",
+        .bookAgain: "appointment.action.bookAgain", .undoComplete: "appointment.action.undoComplete",
+        .undoNoShow: "appointment.action.undoNoShow", .undoCancel: "appointment.action.undoCancel"
+    ]
+
+    private static let icons: [AppointmentAction: Icon] = [
+        .beforeYouStart: .sparkle, .complete: .check, .message: .chat, .runningLate: .clock, .reschedule: .calendar,
+        .noShow: .alert, .cancel: .close, .registerVisit: .compose, .continueRecord: .compose, .openRecord: .document,
+        .bookAgain: .calendar, .undoComplete: .history, .undoNoShow: .history, .undoCancel: .history
+    ]
 }

@@ -5,9 +5,9 @@
 
 import SwiftUI
 
-/// 4.6 ImportClients, first step: where the clients come from. Phone contacts (the system picker), a spreadsheet
-/// (CSV), and other booking apps (coming soon). The free-registration note sits under the choices, before anything is
-/// imported (D42).
+/// 4.6 ImportClients, first step: where the clients come from. Phone contacts (the system picker) and a spreadsheet
+/// (CSV). Other booking apps have no row until an import from them exists (D83). The free-registration note sits under
+/// the choices, before anything is imported (D42).
 struct ImportSourcesView: View {
     let viewModel: ImportClientsViewModel
     let term: ClientTerm
@@ -32,9 +32,9 @@ struct ImportSourcesView: View {
 
     private var header: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            Text(LocalizedStringResource(
+            Text(spoken: LocalizedStringResource(
                 "import.sources.title", defaultValue: "Bring your \(term.pluralText(in: locale)) with you."
-            ).localized(in: locale))
+            ), locale: locale)
                 .font(Typography.screenTitle)
                 .foregroundStyle(Palette.ink)
                 .accessibilityAddTraits(.isHeader)
@@ -54,10 +54,6 @@ struct ImportSourcesView: View {
                 icon: .document, tone: .sage, title: "import.source.spreadsheet.title",
                 subtitle: "import.source.spreadsheet.subtitle", identifier: "importClients.source.spreadsheet",
                 action: viewModel.chooseSpreadsheet
-            )
-            ImportSourceRow(
-                icon: .download, tone: .neutral, title: "import.source.others.title",
-                subtitle: "import.source.others.subtitle", identifier: "importClients.source.others"
             )
         }
     }

@@ -17,13 +17,17 @@ struct FollowUpsView: View {
     @Environment(FollowUpQueueService.self) private var queue
     @Environment(AppointmentService.self) private var appointments
     @Environment(BookingSyncService.self) private var inbox: BookingSyncService?
+    @Environment(ToastService.self) private var toasts: ToastService?
+    /// Her notification switches, from the session's defaults (R2-02); missing only in previews.
+    @Environment(NotificationSettingsService.self) private var notificationSettings: NotificationSettingsService?
 
     var body: some View {
         let settings = CalendarSettings(profile: profile.profile)
         FollowUpsContentView(
             viewModel: FollowUpsViewModel(
                 settings: settings, digest: digest, bookingSetup: bookingSetup, queue: queue,
-                appointments: appointments, inbox: inbox, filter: filter
+                appointments: appointments, inbox: inbox, filter: filter,
+                prefs: notificationSettings?.prefsStore ?? InMemoryNotificationPrefsStore(), toasts: toasts
             )
         )
         // Her zone and week start are only known once her profile is read: new ones build a new ViewModel.

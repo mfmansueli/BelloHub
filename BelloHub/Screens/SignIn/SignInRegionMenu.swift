@@ -23,7 +23,7 @@ struct SignInRegionMenu: View {
         } label: {
             HStack(spacing: Spacing.xs) {
                 Text(verbatim: "+\(region.callingCode)").font(Typography.bodyStrong)
-                Image(systemName: "chevron.down").font(.system(size: 11, weight: .semibold))
+                Image(systemName: "chevron.down").iconFont(11, weight: .semibold)
             }
             .foregroundStyle(Palette.ink)
             .padding(.horizontal, Spacing.md)

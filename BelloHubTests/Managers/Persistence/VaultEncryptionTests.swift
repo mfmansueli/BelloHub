@@ -158,12 +158,13 @@ struct VaultEncryptionTests {
     func sensitiveKeysMatchTheDataModel() {
         #expect(Client.sensitiveKeys == ["importantNote", "allergies", "sensitivities", "preferences",
                                          "recurringRequests", "stopReason"])
-        #expect(Appointment.sensitiveKeys == ["privateNote"])
+        #expect(Appointment.sensitiveKeys == ["cancellationReason", "privateNote"])
         #expect(TreatmentRecord.sensitiveKeys == ["notes", "technique", "productsUsed", "resultDetail", "reaction",
                                                   "aftercare", "nextSessionSuggestion", "nextVisitReminder",
                                                   "fieldEntries"])
         #expect(RecordCorrection.sensitiveKeys == ["oldValue", "newValue", "reason"])
         #expect(Incident.sensitiveKeys == ["symptoms", "area", "actionTaken", "followUp"])
+        #expect(ClientCheckin.sensitiveKeys == ["feeling", "note"])
         #expect(HealthForm.sensitiveKeys == ["answers", "minorName"])
         #expect(ConsentRecord.sensitiveKeys == ["label", "note", "document"])
         #expect(Photo.sensitiveKeys.isEmpty, "photo bytes are sealed separately, not as JSON keys")

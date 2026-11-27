@@ -13,6 +13,9 @@ struct CredentialEditorSheet: View {
     let viewModel: CredentialsViewModel
 
     @State private var draft: CredentialDraft
+    /// The form as it opened, so Cancel asks before dropping what changed (SET-14).
+    private let initialDraft: CredentialDraft
+    @State private var asksDiscard = false
     @State private var isSaving = false
     @State private var pendingDeletion: Credential?
     @Environment(\.dismiss) private var dismiss
@@ -22,7 +25,9 @@ struct CredentialEditorSheet: View {
     init(mode: CredentialEditorMode, viewModel: CredentialsViewModel) {
         self.mode = mode
         self.viewModel = viewModel
-        _draft = State(initialValue: viewModel.draft(for: mode.credential))
+        let start = viewModel.draft(for: mode.credential)
+        initialDraft = start
+        _draft = State(initialValue: start)
     }
 
     var body: some View {
@@ -44,22 +49,30 @@ struct CredentialEditorSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button { dismiss() } label: { Text("common.cancel") }
+                    Button(action: cancel) { Text("common.cancel") }
                         .accessibilityIdentifier("credentialEditor.cancelButton")
+                        .keyboardShortcut(.cancelAction)
                 }
             }
             .safeAreaInset(edge: .bottom) { saveButton }
             .onAppear { isFocused = mode.credential == nil }
             .onDisappear { viewModel.dismissSaveError() }
         }
+        // A failed save keeps the sheet open, so its problem toast is drawn on the sheet, not under it; a saved or
+        // deleted credential's toast waits for the sheet to close and lands on the list.
+        .toastHost(inPresentation: true)
         .presentationDetents([.large])
         .presentationBackground(Palette.bg)
+        .discardChangesDialog(
+            isPresented: $asksDiscard, hasChanges: draft != initialDraft, identifier: "credentialEditor.discardButton",
+            onDiscard: { dismiss() }
+        )
         .deletionDialog(
             $pendingDeletion,
             title: { credential in
-                Text(LocalizedStringResource(
+                Text(spoken: LocalizedStringResource(
                     "credentials.delete.title", defaultValue: "Delete “\(credential.title)”?"
-                ).localized(in: locale))
+                ), locale: locale)
             },
             message: { _ in Text("credentials.delete.message") },
             confirm: DeletionConfirm(
@@ -141,6 +154,10 @@ struct CredentialEditorSheet: View {
     private var canSave: Bool { issues.isEmpty }
 
     // MARK: - Actions
+
+    private func cancel() {
+        if draft != initialDraft { asksDiscard = true } else { dismiss() }
+    }
 
     private func save() {
         guard canSave, !isSaving else { return }

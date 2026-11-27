@@ -35,6 +35,7 @@ struct PreVisitReader {
         input.patchTests = try await repository.patchTests(for: clientID)
         input.plans = try await repository.sessionPlans(for: clientID)
         input.appointments = try await repository.appointments(for: clientID)
+        input.marks = try await repository.recordMarks().filter { $0.clientID == clientID }
         // A catalog that cannot be read only costs the contraindication wording, never the rest of the checklist.
         input.catalog = try? catalogProvider.catalog(for: localization)
         input.reviewMonths = HealthFormTemplateRules.current(of: templates)?.reviewEveryMonths

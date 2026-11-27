@@ -17,19 +17,37 @@ protocol InboxRepository: Sendable {
     func bookings(uid: String, since: Date) async throws -> [IncomingBooking]
     func rescheduleRequests(uid: String) async throws -> [RescheduleRequest]
     func waitlist(uid: String) async throws -> [WaitlistRequest]
+    /// JOURNEY-07: clients she paused who tried to book (`bookingAttempts`, owner-read, server-written).
+    func bookingAttempts(uid: String) async throws -> [BookingAttempt]
     /// One of her bookings by id, wherever its time is; nil when the server no longer has it (purged, deleted). The
     /// sync asks for a visit whose booking left the list it reads, so no visit stays stale out of sight.
     func booking(uid: String, id: String) async throws -> IncomingBooking?
 
     /// She cancelled a link visit in the app (`cancelBookingByOwner`): the booking becomes `cancelledByPro` and the
-    /// client is told. `BOOKING_NOT_ACTIVE` (`rejected`) when it no longer holds time on the server.
-    func cancelBookingByOwner(id: String) async throws
+    /// client is told while the visit is still ahead. With `byClient` she records that the client asked (JOURNEY-02):
+    /// `cancelledByClient`, late by the booking's policy, and no e-mail. `BOOKING_NOT_ACTIVE` (`rejected`) when it no
+    /// longer holds time on the server.
+    func cancelBookingByOwner(id: String, byClient: Bool) async throws
+    /// D62-8 "She confirmed": the client said yes to her, so her page shows the visit as confirmed
+    /// (`markClientConfirmed`).
+    func markClientConfirmed(bookingId: String) async throws
     /// She moved a link visit in the app (`moveBookingByOwner`); the server keeps the booking's length.
     func moveBookingByOwner(id: String, startsAt: Date) async throws
     /// `markNoShow` `mark` with the booking: her count for that phone, and the booking's status becomes `noShow`.
     func markNoShow(phone: String, markId: UUID, markedAt: Date, bookingId: String) async throws
     /// `markNoShow` `forgive`: that mark no longer counts.
     func forgiveNoShow(phone: String, markId: UUID) async throws
+    /// `markNoShow` `unmark` (WORK-06): she undid the no-show; the mark goes and the booking is confirmed again.
+    func unmarkNoShow(phone: String, markId: UUID, bookingId: String) async throws
+    /// WORK-06 (`restoreBookingByOwner`): she undid her cancel; `conflict` when the time was taken meanwhile,
+    /// `rejected` when it is too late or was not her cancel.
+    func restoreBookingByOwner(id: String) async throws
+    /// WORK-07 (`updateBookingByOwner`): the new service of a visit the server knows; the start stays.
+    func updateBookingByOwner(_ change: BookingServiceChange) async throws
+    /// JOURNEY-04 (`closeBookingByOwner`): her close of a link visit (completed, not attended) or her undo of it; the
+    /// server keeps only the booking's status. `rejected` when the booking no longer holds a visit there (cancelled,
+    /// declined, purged), `conflict` when a reopened visit's time was taken meanwhile.
+    func closeBookingByOwner(_ close: BookingClose) async throws
 
     func respondBookingRequest(id: String, approve: Bool) async throws -> BookingRequestOutcome
     func respondRescheduleRequest(id: String, accept: Bool) async throws -> RescheduleOutcome
@@ -45,6 +63,15 @@ protocol InboxRepository: Sendable {
     func removeWaitlistEntry(id: String) async throws
     /// `markNoShow` with `reset`: her count starts from zero and online booking opens again for her (2.10).
     func resetNoShowCount(phone: String) async throws
+    /// The "Stop online booking" switch of one client, by phone (`setOnlineBookingStopped`): that phone sees her
+    /// booking page as paused. Setting the same value again is harmless (idempotent).
+    func setOnlineBookingStopped(phone: String, stopped: Bool) async throws
+    /// D61 (`setHoldNewClients`): while `hold` is on, a new phone that books online waits for her approval. Her iPhone
+    /// decides it (D59); setting the same value again is harmless.
+    func setHoldNewClients(_ hold: Bool) async throws
+    /// SET-02 (`setNotificationPrefs`): her "New bookings" and "Cancellations" switches and quiet hours, so the pushes
+    /// the server sends follow them. The whole choice is replaced; the same value again is harmless.
+    func setNotificationPrefs(_ prefs: ServerNotificationPrefs) async throws
 
     /// The sealed items waiting for her, metadata and small envelopes.
     func mailboxItems(uid: String) async throws -> [MailboxItem]

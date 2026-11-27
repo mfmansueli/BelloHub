@@ -5,7 +5,8 @@
 
 import Foundation
 
-/// The one follow-up queue (routine-a item 5): visit reminders, unfinished visits, check-ins after a visit, returns
+/// The one follow-up queue (routine-a item 5): visit reminders, unfinished visits, reaction notes she wants to follow
+/// up (JOURNEY-14), check-ins after a visit, returns
 /// due, clients who did not come back and birthdays, in one list grouped by client. Every reason of a client stays on
 /// her row (nothing is lost by grouping); the row's main action is its most urgent reason. Suggestions she snoozed,
 /// dismissed or marked as sent leave the active list and wait in `setAside`. Booking requests are not here: they need
@@ -31,6 +32,8 @@ struct FollowUpQueue: Equatable, Sendable {
         var closings: [VisitClosing]
         var now: Date
         var calendar: Calendar
+        /// Reaction notes with "Follow up" on (JOURNEY-14).
+        var followUpNotes: [IncidentFollowUpMark] = []
     }
 
     /// How far back a completed visit still suggests a check-in: today and yesterday.
@@ -57,8 +60,13 @@ struct FollowUpQueue: Equatable, Sendable {
 
     static func make(_ input: Input) -> FollowUpQueue {
         let byID = Dictionary(input.clients.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
-        let items = reminders(input) + unfinished(input) + postVisits(input, clients: byID) + returns(input)
-            + notBack(input) + birthdays(input)
+        let away = notBack(input)
+        // Not back replaces Return due for the same client (JOURNEY-09): one reason, one message, not two lines that
+        // both say "come back soon" and stay "Ready to send" after the win-back went.
+        let awayIDs = Set(away.map(\.clientID))
+        let items = reminders(input) + unfinished(input) + reactions(input, clients: byID)
+            + postVisits(input, clients: byID)
+            + returns(input).filter { !awayIDs.contains($0.clientID) } + away + birthdays(input)
         let delivered = items.map { withDelivery($0, input: input) }
         var active: [FollowUpItem] = []
         var aside: [FollowUpItem] = []
@@ -104,6 +112,19 @@ struct FollowUpQueue: Equatable, Sendable {
         }
     }
 
+    /// Each note that still asks for a follow-up, until she turns it off in the note; an archived client is left out.
+    private static func reactions(_ input: Input, clients: [UUID: Client]) -> [FollowUpItem] {
+        input.followUpNotes.filter(\.needsFollowUp).compactMap { note -> FollowUpItem? in
+            guard let client = clients[note.clientID], !client.isArchived else { return nil }
+            var item = FollowUpItem(
+                kind: .reactionFollowUp, clientID: client.id, occurrence: "reaction:\(note.id)", due: note.occurredAt,
+                reason: .reactionFollowUp(occurredAt: note.occurredAt)
+            )
+            item.incidentID = note.id
+            return item
+        }
+    }
+
     /// Completed visits of today and yesterday whose client can be reached.
     private static func postVisits(_ input: Input, clients: [UUID: Client]) -> [FollowUpItem] {
         let today = input.calendar.startOfDay(for: input.now)
@@ -125,6 +146,7 @@ struct FollowUpQueue: Equatable, Sendable {
 
     private static func returns(_ input: Input) -> [FollowUpItem] {
         input.digest.followUps.map { followUp in
+            if let plan = followUp.plan { return planSession(plan, followUp: followUp) }
             var item = FollowUpItem(
                 kind: .returnDue, clientID: followUp.clientID,
                 occurrence: "returnDue:\(followUp.clientID):\(Int(followUp.lastVisit.timeIntervalSince1970))",
@@ -135,20 +157,37 @@ struct FollowUpQueue: Equatable, Sendable {
                 )
             )
             item.serviceName = followUp.serviceName
+            item.serviceID = followUp.serviceID
             return item
         }
+    }
+
+    /// A plan's session due: one occurrence per session, so setting aside session 3 never hides session 4.
+    private static func planSession(_ plan: FollowUp.PlanSession, followUp: FollowUp) -> FollowUpItem {
+        var item = FollowUpItem(
+            kind: .returnDue, clientID: followUp.clientID,
+            occurrence: "planSession:\(plan.planID):\(plan.session)", due: followUp.dueSince,
+            reason: .planSessionDue(planName: plan.planName, session: plan.session, totalSessions: plan.totalSessions)
+        )
+        item.serviceName = followUp.serviceName
+        item.serviceID = plan.serviceID
+        item.sessionPlanID = plan.planID
+        item.suggestedDay = followUp.dueSince
+        return item
     }
 
     private static func notBack(_ input: Input) -> [FollowUpItem] {
         input.digest.winBack.map { candidate in
             let lastDay = input.calendar.startOfDay(for: candidate.lastVisit)
-            let due = input.calendar.date(byAdding: .day, value: FollowUpPlanner.winBackDays, to: lastDay)
+            let due = input.calendar.date(byAdding: .day, value: candidate.thresholdDays, to: lastDay)
                 ?? candidate.lastVisit
-            return FollowUpItem(
+            var item = FollowUpItem(
                 kind: .notBack, clientID: candidate.clientID,
                 occurrence: "notBack:\(candidate.clientID):\(Int(candidate.lastVisit.timeIntervalSince1970))",
                 due: due, reason: .notBack(daysSinceLastVisit: candidate.daysSinceLastVisit)
             )
+            item.serviceID = candidate.serviceID
+            return item
         }
     }
 

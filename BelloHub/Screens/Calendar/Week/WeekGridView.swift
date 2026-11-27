@@ -6,9 +6,10 @@
 import SwiftUI
 
 /// The week as a grid: seven day columns that share one hour scale. **This is the dense exception to the 44 pt rule**
-/// (docs/03-BUILD-PLAN.md S6): a column is about 48 pt wide, so a visit shows only the client's first name. What makes
-/// it usable: every visit is its own VoiceOver element with the day, time, client, service and status; a day heading
-/// opens that day in the day view; and at accessibility text sizes the screen shows `WeekAgendaList` instead.
+/// (docs/03-BUILD-PLAN.md S6): a column is about 48 pt wide, so a visit shows only the client's first name, and a block
+/// is never under 24 pt on either side (`WeekBlockGeometry`, WCAG 2.5.8). What makes it usable: every visit is its
+/// own VoiceOver element with the day, time, client, service and status; a day heading opens that day in the day
+/// view; and at accessibility text sizes the screen shows `WeekAgendaList` instead.
 struct WeekGridView: View {
     let layouts: [CalendarDayLayout]
     let appointments: [Appointment]
@@ -20,6 +21,11 @@ struct WeekGridView: View {
     let onTapSlot: (Date) -> Void
     let onReschedule: (UUID) -> Void
     let onCancel: (UUID) -> Void
+    /// A blocked band opens the block to change (WORK-13). Hidden from VoiceOver like the bands: the blocks list and
+    /// the day view reach the same block.
+    var onEditBlock: (UUID) -> Void = { _ in }
+
+    @Namespace private var rotorSpace
 
     private static let gutterWidth: CGFloat = 44
 
@@ -34,12 +40,32 @@ struct WeekGridView: View {
             headings
             HStack(alignment: .top, spacing: 0) {
                 gutter
-                ForEach(layouts, id: \.day) { layout in column(layout) }
+                ForEach(Array(layouts.enumerated()), id: \.element.day) { index, layout in
+                    column(layout)
+                        .accessibilityElement(children: .contain)
+                        .accessibilitySortPriority(CalendarReadingOrder.weekPriority(day: index, isHeading: false))
+                }
             }
             .motionRows(ids: layouts.flatMap { $0.visits.map(\.id) }, context: layouts.first?.day ?? Date.distantPast)
             .padding(.top, Spacing.sm)
         }
         .padding(.horizontal, Spacing.sm)
+        // One container: each day's heading, then its column (`CalendarReadingOrder.weekPriority`).
+        .accessibilityElement(children: .contain)
+        .rotors([
+            ScreenRotor(
+                title: LocalizedStringResource("rotor.visits", defaultValue: "Appointments"),
+                entries: CalendarRotorEntries.visits(
+                    shownVisits, clientName: clientName, formatters: formatters, withDay: true
+                )
+            )
+        ], in: rotorSpace, locale: formatters.locale)
+    }
+
+    /// The visits the columns draw, for the "Visits" rotor.
+    private var shownVisits: [Appointment] {
+        let ids = Set(layouts.flatMap { $0.visits.map(\.id) })
+        return appointments.filter { ids.contains($0.id) }
     }
 
     // MARK: - Parts
@@ -47,7 +73,7 @@ struct WeekGridView: View {
     private var headings: some View {
         HStack(spacing: 0) {
             Color.clear.frame(width: Self.gutterWidth, height: 1).accessibilityHidden(true)
-            ForEach(layouts, id: \.day) { layout in
+            ForEach(Array(layouts.enumerated()), id: \.element.day) { index, layout in
                 let isToday = formatters.calendar.isDate(layout.day, inSameDayAs: now)
                 Button { onSelectDay(layout.day) } label: {
                     VStack(spacing: Spacing.xxs) {
@@ -63,10 +89,11 @@ struct WeekGridView: View {
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel(Text(verbatim: headingLabel(layout)))
+                .accessibilityLabel(Text(verbatim: text.daySummary(layout, now: now)))
                 .accessibilityAddTraits(.isHeader)
                 .accessibilityHint(Text("calendar.week.dayHint"))
                 .accessibilityIdentifier("calendar.week.day.\(formatters.calendar.component(.day, from: layout.day))")
+                .accessibilitySortPriority(CalendarReadingOrder.weekPriority(day: index, isHeading: true))
             }
         }
     }
@@ -104,7 +131,9 @@ struct WeekGridView: View {
                     Rectangle().fill(Palette.neutralWash)
                         .frame(height: max(height(of: band.interval, in: layout), 1))
                         .offset(y: y(band.interval.start, in: layout))
-                        .allowsHitTesting(false).accessibilityHidden(true)
+                        .contentShape(Rectangle())
+                        .onTapGesture { if case .blocked(let id) = band.kind { onEditBlock(id) } }
+                        .allowsHitTesting(band.isBlocked).accessibilityHidden(true)
                 }
                 ForEach(layout.visits) { placed in visit(placed, in: layout, width: proxy.size.width) }
                 if layout.window.contains(now) {
@@ -121,16 +150,19 @@ struct WeekGridView: View {
     @ViewBuilder
     private func visit(_ placed: CalendarDayLayout.Visit, in layout: CalendarDayLayout, width: CGFloat) -> some View {
         if let appointment = appointments.first(where: { $0.id == placed.id }) {
-            let columnWidth = width / CGFloat(placed.columnCount)
+            let place = WeekBlockGeometry.placement(column: placed.column, of: placed.columnCount, in: width)
+            let blockHeight = WeekBlockGeometry.height(height(of: placed.interval, in: layout))
             VisitBlock(
                 appointment: appointment, clientName: clientName(appointment), density: .compact, text: text,
                 onReschedule: { onReschedule(appointment.id) }, onCancel: { onCancel(appointment.id) }
             )
-            .frame(width: max(columnWidth - 2, 0), height: max(height(of: placed.interval, in: layout), 22))
-            .offset(x: columnWidth * CGFloat(placed.column) + 1, y: y(placed.interval.start, in: layout))
-            .motionSettle([columnWidth * CGFloat(placed.column), y(placed.interval.start, in: layout), columnWidth,
-                           height(of: placed.interval, in: layout)])
+            .frame(width: place.width, height: blockHeight)
+            .offset(x: place.leading, y: y(placed.interval.start, in: layout))
+            .motionSettle([place.leading, y(placed.interval.start, in: layout), place.width, blockHeight])
             .motionRow()
+            .accessibilitySortPriority(CalendarReadingOrder.priority(
+                of: placed.interval.start, from: layout.window.start, layer: .visit
+            ))
         }
     }
 
@@ -149,12 +181,4 @@ struct WeekGridView: View {
                                        timeZone: formatters.timeZone).weekday(.abbreviated))
     }
 
-    /// "Wednesday, September 30, 3 visits": the heading VoiceOver reads for a column.
-    private func headingLabel(_ layout: CalendarDayLayout) -> String {
-        let count = layout.visits.count
-        let visits = String(localized: LocalizedStringResource(
-            "calendar.week.visitCount", defaultValue: "\(count) visits", locale: formatters.locale
-        ))
-        return "\(formatters.weekdayDayMonth(layout.day)), \(visits)"
-    }
 }

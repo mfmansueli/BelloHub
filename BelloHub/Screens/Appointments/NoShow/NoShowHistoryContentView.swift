@@ -16,10 +16,11 @@ struct NoShowHistoryContentView: View {
 
     init(
         clientID: UUID, vault: VaultService, appointments: AppointmentService, profile: ProfileService,
-        setup: BookingSetupService
+        setup: BookingSetupService, onlineBooking: (any OnlineBookingSwitching)? = nil, toasts: ToastService
     ) {
         _viewModel = State(initialValue: NoShowHistoryViewModel(
-            clientID: clientID, vault: vault, appointments: appointments, profile: profile, setup: setup
+            clientID: clientID, vault: vault, appointments: appointments, profile: profile, setup: setup,
+            onlineBooking: onlineBooking, toasts: toasts
         ))
     }
 
@@ -75,6 +76,11 @@ struct NoShowHistoryContentView: View {
                     InlineNotice(style: .info, title: "noShowHistory.reset.done")
                         .accessibilityIdentifier("noShowHistory.resetDone")
                 }
+                if let state = viewModel.onlineBookingState {
+                    OnlineBookingStatusNote(state: state, onRetry: viewModel.retryOnlineBooking)
+                        .accessibilityElement(children: .contain)
+                        .accessibilityIdentifier("noShowHistory.onlineBookingStatus")
+                }
                 history
                 if viewModel.offersReset { resetCard(name: name) }
                 FooterNote(text: "noShowHistory.footer", icon: .lock)
@@ -92,10 +98,10 @@ struct NoShowHistoryContentView: View {
                 .font(Typography.title).foregroundStyle(Palette.ink)
                 .accessibilityAddTraits(.isHeader)
                 .accessibilityIdentifier("noShowHistory.clientName")
-            Text(LocalizedStringResource(
+            Text(spoken: LocalizedStringResource(
                 "noShowCount.period",
                 defaultValue: "Counted over the last \(viewModel.policy.countingMonths) months."
-            ).localized(in: locale))
+            ), locale: locale)
                 .font(Typography.meta).foregroundStyle(Palette.ink2)
         }
     }

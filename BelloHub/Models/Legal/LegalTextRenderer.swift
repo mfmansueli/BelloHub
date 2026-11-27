@@ -11,10 +11,10 @@ import Foundation
 enum LegalTextRenderer {
     /// What an unfilled placeholder looks like.
     enum PendingStyle: Sendable {
-        /// `[[OPERATOR_NAME pending]]`: a debug build must never pass for a finished text.
+        /// `[[OPERATOR_NAME pending]]`: a debug build must never pass a missing value for a finished text.
         case visible
-        /// Nothing at all. A release build only ever runs with the operator fields filled (the S11 gate blocks it
-        /// otherwise); this keeps a raw `{{TOKEN}}` from ever reaching a person.
+        /// Nothing at all. Every value of a bundled notice is filled (`LegalTextValues.forNotice`, tested against
+        /// every bundled file); this only keeps a raw `{{TOKEN}}` from ever reaching a person.
         case hidden
     }
 
@@ -50,8 +50,8 @@ enum LegalTextRenderer {
 
     // MARK: - Placeholders
 
-    /// Replaces every `{{NAME}}`. A placeholder with no value (the operator's fields until H17, or a name this
-    /// version does not know) follows `pending`.
+    /// Replaces every `{{NAME}}`. A placeholder with no value (a blank one, or a name this version does not know)
+    /// follows `pending`.
     static func fill(_ body: String, values: LegalTextValues, pending: PendingStyle) -> String {
         var result = ""
         var cursor = body.startIndex
@@ -91,6 +91,55 @@ enum LegalTextRenderer {
 
     private static func isPlaceholderName(_ name: String) -> Bool {
         !name.isEmpty && name.allSatisfy { $0.isASCII && ($0.isUppercase || $0 == "_") }
+    }
+
+    // MARK: - Blocks
+
+    /// What a block of a notice is.
+    enum BlockKind: Equatable, Sendable {
+        /// `# ` lines: the document title and, in the European texts, "Part A" and "Part B".
+        case title
+        /// `## ` lines: the numbered sections.
+        case section
+        case paragraph
+    }
+
+    /// One piece of a notice as the sheet lays it out.
+    struct Block: Equatable, Sendable {
+        let kind: BlockKind
+        /// The text without its heading marks; inline Markdown (`**bold**`) and list dashes stay as written.
+        let text: String
+    }
+
+    /// Splits a filled body into titles, section headings and paragraphs (a run of non-blank lines, so a list stays
+    /// one paragraph). Inline-only Markdown would show the heading hashes as text and VoiceOver could not jump from
+    /// heading to heading; the sheet draws these blocks instead.
+    static func blocks(_ body: String) -> [Block] {
+        var blocks: [Block] = []
+        var paragraph: [String] = []
+        func flushParagraph() {
+            guard !paragraph.isEmpty else { return }
+            blocks.append(Block(kind: .paragraph, text: paragraph.joined(separator: "\n")))
+            paragraph = []
+        }
+        let lines = body.replacingOccurrences(of: "\r\n", with: "\n")
+            .split(separator: "\n", omittingEmptySubsequences: false)
+        for rawLine in lines {
+            let line = rawLine.trimmingCharacters(in: .whitespaces)
+            if line.isEmpty {
+                flushParagraph()
+            } else if line.hasPrefix("## ") {
+                flushParagraph()
+                blocks.append(Block(kind: .section, text: String(line.dropFirst(3))))
+            } else if line.hasPrefix("# ") {
+                flushParagraph()
+                blocks.append(Block(kind: .title, text: String(line.dropFirst(2))))
+            } else {
+                paragraph.append(line)
+            }
+        }
+        flushParagraph()
+        return blocks
     }
 
     // MARK: - Markdown

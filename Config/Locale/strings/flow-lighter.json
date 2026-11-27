@@ -1,0 +1,50 @@
+{
+ "languages": [
+  "en",
+  "pt-BR",
+  "pt-PT",
+  "es-MX",
+  "es",
+  "it",
+  "fr",
+  "de",
+  "tr",
+  "id",
+  "hi",
+  "ar"
+ ],
+ "strings": [
+  [
+   "privacy.section.advanced",
+   "Privacy and security: header of the section with the optional backup key (D63).",
+   "Advanced",
+   "Avançado",
+   "Avançado",
+   "Avanzado",
+   "Avanzado",
+   "Avanzate",
+   "Avancé",
+   "Erweitert",
+   "Gelişmiş",
+   "Lanjutan",
+   "उन्नत",
+   "متقدم"
+  ],
+  [
+   "privacy.recoveryKey.subtitle",
+   "Privacy and security: subtitle of the optional backup key row (D63): when the 12 words are needed at all.",
+   "Only needed if iCloud Keychain is off or you switch Apple Accounts",
+   "Só é preciso se as Chaves do iCloud estiverem desativadas ou se você trocar de Conta Apple",
+   "Só é preciso se o Porta-chaves em iCloud estiver desativado ou se mudar de Conta Apple",
+   "Solo hace falta si el Llavero de iCloud está desactivado o si cambias de Cuenta de Apple",
+   "Solo hace falta si el Llavero de iCloud está desactivado o si cambias de Cuenta de Apple",
+   "Serve solo se il Portachiavi iCloud è disattivato o se cambi Account Apple",
+   "Utile seulement si le trousseau iCloud est désactivé ou si vous changez de compte Apple",
+   "Nur nötig, wenn der iCloud-Schlüsselbund aus ist oder du den Apple Account wechselst",
+   "Yalnızca iCloud Anahtar Zinciri kapalıysa veya Apple Hesabınızı değiştirirseniz gerekir",
+   "Hanya diperlukan jika Rantai Kunci iCloud nonaktif atau kamu mengganti Akun Apple",
+   "सिर्फ़ तब ज़रूरी, जब iCloud कीचेन बंद हो या आप Apple खाता बदलें",
+   "لا يلزم إلا عند إيقاف سلسلة مفاتيح iCloud أو تغيير حساب Apple"
+  ]
+ ]
+}

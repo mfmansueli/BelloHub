@@ -112,7 +112,7 @@ struct QuickReplyRendererTests {
     @Test("The variables are the ones the prototype lists, written in braces")
     func variables() {
         #expect(QuickReplyVariable.allCases.map(\.token)
-            == ["{name}", "{service}", "{date}", "{time}", "{link}", "{address}", "{business}"])
+            == ["{name}", "{service}", "{date}", "{time}", "{link}", "{address}", "{business}", "{aftercare}"])
     }
 
     // MARK: - {address}
@@ -138,5 +138,29 @@ struct QuickReplyRendererTests {
         #expect(QuickReplyRenderer.render("Come to {address} soon", values: values, formatters: formatters())
             == "Come to soon")
         #expect(QuickReplyRenderer.withoutAddress("No word here.") == "No word here.")
+    }
+
+    // MARK: - No link (SET-08)
+
+    @Test("Without a link, {link} goes with the words that only lead to it, and the rest stays")
+    func withoutLink() {
+        #expect(QuickReplyRenderer.withoutLink("Hi {name}! Book here:\n{link}\nSee you!") == "Hi {name}!\nSee you!")
+        #expect(QuickReplyRenderer.withoutLink("Hi {name}, how are you? Tell me in one tap: {link}")
+            == "Hi {name}, how are you?")
+        #expect(QuickReplyRenderer.withoutLink("Hi {name}! Want me to save a time? {link}")
+            == "Hi {name}! Want me to save a time?")
+        #expect(QuickReplyRenderer.withoutLink("Please use your exclusive link:\n{link}\n\nThanks!") == "Thanks!")
+        #expect(QuickReplyRenderer.withoutLink("مرحبًا {name}! للحجز:\n{link}") == "مرحبًا {name}!")
+        #expect(QuickReplyRenderer.withoutLink("Hi {name}") == "Hi {name}", "no link, nothing changes")
+    }
+
+    @Test("Every built-in reply without a link keeps its greeting and never shows {link}",
+          arguments: AppLocalization.allCases)
+    func builtInsWithoutLink(localization: AppLocalization) {
+        for reply in BuiltInQuickReply.allCases {
+            let text = QuickReplyRenderer.withoutLink(reply.text(in: localization))
+            #expect(!text.contains("{link}"), "\(localization.rawValue) \(reply.rawValue)")
+            #expect(text.contains("{name}"), "\(localization.rawValue) \(reply.rawValue): \(text)")
+        }
     }
 }

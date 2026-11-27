@@ -5,53 +5,41 @@
 
 import SwiftUI
 
-/// "Name" on one side, a native menu `Picker` of the file's columns on the other. At accessibility text sizes the menu
-/// moves under its label so neither is squeezed.
+/// "Name" on one side and the file's column it takes on the other, the whole row one native menu (`MenuRow`): the
+/// row answers, not only a 34 pt capsule (F2-16), and VoiceOver and Voice Control hear the field and then the column as
+/// shown ("Phone, Mobile", F2-18). At accessibility text sizes the column moves under the field so neither is squeezed.
 struct ImportColumnPickerRow: View {
     let role: ImportColumnRole
     let options: [ImportColumnOption]
     @Binding var selection: Int?
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.locale) private var locale
 
     var body: some View {
-        let layout = dynamicTypeSize.isAccessibilitySize
-            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Spacing.xs))
-            : AnyLayout(HStackLayout(spacing: Spacing.row))
-        layout {
-            roleLabel.font(Typography.body).foregroundStyle(Palette.ink)
-            if !dynamicTypeSize.isAccessibilitySize { Spacer(minLength: Spacing.sm) }
-            picker
-        }
-        .padding(.horizontal, Spacing.md)
-        .padding(.vertical, Spacing.sm)
-        .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
-    }
-
-    private var roleLabel: Text {
-        switch role {
-        case .name: Text("import.field.name")
-        case .lastName: Text("import.field.lastName")
-        case .phone: Text("import.field.phone")
-        case .email: Text("import.field.email")
-        }
-    }
-
-    private var picker: some View {
-        Picker(selection: $selection) {
+        MenuRow(title: roleTitle, selection: $selection, value: chosenColumn, titleFont: Typography.body) {
             Text("import.field.none").tag(Int?.none)
             ForEach(options) { option in
                 Text(verbatim: label(for: option)).tag(Int?.some(option.index))
             }
-        } label: {
-            roleLabel
         }
-        .pickerStyle(.menu)
-        .labelsHidden()
-        .tint(Palette.accent)
-        .frame(minHeight: Spacing.touchTarget)
-        .accessibilityLabel(roleLabel)
         .accessibilityIdentifier("importClients.mapping.\(role.rawValue)Picker")
+        .padding(.horizontal, Spacing.md)
+    }
+
+    private var roleTitle: LocalizedStringResource {
+        switch role {
+        case .name: "import.field.name"
+        case .lastName: "import.field.lastName"
+        case .phone: "import.field.phone"
+        case .email: "import.field.email"
+        }
+    }
+
+    /// The column the field takes, as the menu lists it, or "None".
+    private var chosenColumn: String {
+        guard let option = options.first(where: { $0.index == selection }) else {
+            return LocalizedStringResource("import.field.none").resolved(in: locale)
+        }
+        return label(for: option)
     }
 
     /// The title the file gives the column, or "Column 3" with the first value so an untitled column can be told apart.

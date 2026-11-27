@@ -42,12 +42,14 @@ final class ExportRecordViewModel {
     private let vault: VaultService
     private let profile: ProfileService
     private let exporter: any RecordExporting
+    private let catalogProvider: any HealthFormCatalogProviding
     private let now: @Sendable () -> Date
     private let resolve: (LocalizedStringResource) -> String
     private let displayLocale: Locale
 
     init(
         clientID: UUID, vault: VaultService, profile: ProfileService, exporter: any RecordExporting,
+        catalogProvider: any HealthFormCatalogProviding = BundleHealthFormCatalogProvider(),
         locale: Locale = .current, now: @escaping @Sendable () -> Date = { Date() },
         resolve: @escaping (LocalizedStringResource) -> String = { String(interface: $0) }
     ) {
@@ -55,6 +57,7 @@ final class ExportRecordViewModel {
         self.vault = vault
         self.profile = profile
         self.exporter = exporter
+        self.catalogProvider = catalogProvider
         self.displayLocale = locale
         self.now = now
         self.resolve = resolve
@@ -116,22 +119,62 @@ final class ExportRecordViewModel {
                 client: client, records: records, corrections: corrections,
                 incidents: try await repository.incidents(for: clientID),
                 photos: try await repository.photos(for: clientID),
-                consents: try await repository.consents(for: clientID)
+                consents: try await repository.consents(for: clientID),
+                healthForms: try await repository.healthForms(for: clientID),
+                patchTests: try await repository.patchTests(for: clientID),
+                plans: try await repository.sessionPlans(for: clientID),
+                appointments: try await repository.appointments(for: clientID)
             )
             let content = RecordExportSelector.content(
                 from: source, options: options, now: now(), calendar: business.calendar
             )
             var images: [UUID: Data] = [:]
             for photo in content.photos { images[photo.id] = try await repository.photoData(id: photo.id).image }
+            let formatters = business.formatters(displayLocale: displayLocale)
             let builder = RecordExportDocumentBuilder(
-                resolve: resolve, formatters: business.formatters(displayLocale: displayLocale),
-                professionalName: profile.profile?.displayName ?? "", now: now()
+                resolve: resolve, formatters: formatters, professionalName: profile.profile?.displayName ?? "",
+                now: now(), formRows: try await formRows(
+                    repository: repository, formatters: formatters, needed: !content.healthForms.isEmpty
+                )
             )
             let file = try await exporter.export(builder.document(for: content, photoData: images))
             exportErrorMessage = nil
             phase = .ready(file)
+        } catch ExportFailure.healthQuestions {
+            exportErrorMessage = String(interface: LocalizedStringResource(
+                "exportRecord.error.healthQuestions",
+                defaultValue: "We could not read the health form questions, so nothing was exported. Try again."
+            ))
         } catch {
             exportErrorMessage = String(interface: LocalizedStringResource("exportRecord.error.export"))
+        }
+    }
+
+    /// W62: the health questions could not be read. A copy she hands over (the client's right to her data) must be
+    /// whole, so the export stops with Try again instead of printing the forms with empty answers.
+    enum ExportFailure: Error {
+        case healthQuestions
+    }
+
+    /// How a health form reads in the PDF: the questions of the version she answered, in the export's language.
+    /// `needed` is false when the export has no health form, so a catalog that cannot be read costs nothing then.
+    private func formRows(
+        repository: any ClientRecordRepository, formatters: Formatters, needed: Bool
+    ) async throws -> (HealthForm) -> [HealthAnswerSummary.Row] {
+        guard needed else { return { _ in [] } }
+        let templates = try await repository.healthFormTemplates()
+        guard let catalog = try? catalogProvider.catalog(for: AppLocalization(locale: displayLocale)) else {
+            throw ExportFailure.healthQuestions
+        }
+        let labels = HealthAnswerSummary.Labels(
+            yes: resolve("health.answer.yes"), no: resolve("health.answer.no"), none: resolve("health.answer.none"),
+            notAnswered: resolve("health.answer.notAnswered")
+        )
+        return { form in
+            HealthAnswerSummary.rows(
+                form: form, template: HealthFormTemplateRules.template(forVersion: form.formVersion, in: templates),
+                catalog: catalog, labels: labels, list: formatters.list
+            )
         }
     }
 

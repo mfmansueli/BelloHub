@@ -21,6 +21,7 @@ export interface BookingResult {
   emailSent: boolean;
   reference?: string;
   requestExpiresAt?: string;
+  approval?: 'newClient' | 'personal';
   deviceToken?: string;
   deviceTokenExpiresAt?: string;
 }

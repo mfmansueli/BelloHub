@@ -19,18 +19,18 @@ final class TreatmentFlowUITests: XCTestCase {
         let app = XCUIApplication.launchedOnTreatmentFlow()
 
         // Voice is not available in v1: the form is the first screen and no dictation is offered.
-        XCTAssertTrue(app.element("treatmentFlow.form").waitForExistence(timeout: 30))
+        XCTAssertTrue(app.element("treatmentFlow.form").waitToExist(timeout: 30))
         XCTAssertFalse(app.buttons["treatmentFlow.register.voiceButton"].exists)
         // Empty is not finalized.
         app.tapButton("treatmentFlow.form.saveButton")
-        XCTAssertTrue(app.element("treatmentFlow.form.emptyError").waitForExistence(timeout: 5))
+        XCTAssertTrue(app.element("treatmentFlow.form.emptyError").waitToExist(timeout: 5))
 
         // A photo first, before any field: the (scripted) camera, then back to the form with the photo in it.
         app.tapButton("treatmentFlow.photos.takeButton")
-        XCTAssertTrue(app.buttons["treatmentFlow.camera.captureButton"].waitForExistence(timeout: 15))
+        XCTAssertTrue(app.buttons["treatmentFlow.camera.captureButton"].waitToExist(timeout: 15))
         app.tapButton("treatmentFlow.camera.captureButton")
         app.tapButton("treatmentFlow.camera.saveButton")
-        XCTAssertTrue(app.element(withPrefix: "treatmentFlow.photos.row.").waitForExistence(timeout: 20))
+        XCTAssertTrue(app.element(withPrefix: "treatmentFlow.photos.row.").waitToExist(timeout: 20))
         XCTAssertTrue(app.element("visitForm.autosave").label.isEmpty == false)
 
         // Then the note, the next visit, and Finalize.
@@ -41,53 +41,118 @@ final class TreatmentFlowUITests: XCTestCase {
         app.tapButton("treatmentFlow.form.saveButton")
 
         // The compact confirmation: open the record, book the return, or finish.
-        XCTAssertTrue(app.element("treatmentFlow.saved").waitForExistence(timeout: 15))
+        XCTAssertTrue(app.element("treatmentFlow.saved").waitToExist(timeout: 15))
         XCTAssertTrue(app.element("treatmentFlow.saved.summary").label.contains("sensitive"))
         XCTAssertTrue(app.buttons["treatmentFlow.saved.historyButton"].exists)
         XCTAssertTrue(app.buttons["treatmentFlow.next.bookButton"].exists)
         app.tapButton("treatmentFlow.saved.doneButton")
-        XCTAssertTrue(app.element("treatmentFlow.debug.closed").waitForExistence(timeout: 10))
+        XCTAssertTrue(app.element("treatmentFlow.debug.closed").waitToExist(timeout: 10))
     }
 
     func testClosingKeepsTheDraftForLater() {
-        let app = XCUIApplication.launchedOnTreatmentFlow()
-        XCTAssertTrue(app.element("treatmentFlow.form").waitForExistence(timeout: 30))
+        let app = XCUIApplication.launchedOnTreatmentFlow(toastHold: true)
+        XCTAssertTrue(app.element("treatmentFlow.form").waitToExist(timeout: 30))
         app.typeNotes("Calm skin.")
 
         app.tapButton("treatmentFlow.register.cancelButton")
         app.tapButton("treatmentFlow.keepButton")
-        XCTAssertTrue(app.element("treatmentFlow.debug.closed").waitForExistence(timeout: 10))
+        XCTAssertTrue(app.element("treatmentFlow.debug.closed").waitToExist(timeout: 10))
+        // TS-02 W38: the screen beneath says nothing of the draft, so the toast does.
+        XCTAssertTrue(app.element("toast.message.done").waitToExist(timeout: 8), "no Draft kept toast")
+    }
+
+    /// TS-02 W45: a photo deleted with one tap comes back with the toast's Undo.
+    func testADeletedPhotoComesBackWithUndo() {
+        let app = XCUIApplication.launchedOnTreatmentFlow(toastHold: true)
+        XCTAssertTrue(app.element("treatmentFlow.form").waitToExist(timeout: 30))
+        app.tapButton("treatmentFlow.photos.takeButton")
+        XCTAssertTrue(app.buttons["treatmentFlow.camera.captureButton"].waitToExist(timeout: 15))
+        app.tapButton("treatmentFlow.camera.captureButton")
+        app.tapButton("treatmentFlow.camera.saveButton")
+        let tile = app.element(withPrefix: "treatmentFlow.photos.row.")
+        XCTAssertTrue(tile.waitToExist(timeout: 20))
+
+        tile.tap()
+        app.tapButton("treatmentFlow.photos.deleteButton")
+        XCTAssertTrue(app.element("toast.message.done").waitToExist(timeout: 8), "no Photo deleted toast")
+        XCTAssertFalse(tile.exists, "the tile did not leave")
+
+        app.tapButton("toast.action")
+        XCTAssertTrue(tile.waitToExist(timeout: 10), "Undo did not bring the photo back")
     }
 
     func testFinalizedRecordOpensItsDetails() {
         let app = XCUIApplication.launchedOnTreatmentFlow()
-        XCTAssertTrue(app.element("treatmentFlow.form").waitForExistence(timeout: 30))
+        XCTAssertTrue(app.element("treatmentFlow.form").waitToExist(timeout: 30))
         app.typeNotes("Calm skin.")
         app.tapButton("treatmentFlow.form.saveButton")
-        XCTAssertTrue(app.element("treatmentFlow.saved").waitForExistence(timeout: 15))
+        XCTAssertTrue(app.element("treatmentFlow.saved").waitToExist(timeout: 15))
 
         app.tapButton("treatmentFlow.saved.historyButton")
-        XCTAssertTrue(app.element("visitDetail.overview").waitForExistence(timeout: 10))
+        XCTAssertTrue(app.element("visitDetail.overview").waitToExist(timeout: 10))
         XCTAssertTrue(app.element("visitDetail.field.notes").label.contains("Calm"))
+    }
+
+    /// CLI-09, WORK-11: a photo of the visit opens in the viewer, private, with who can see it and no Share.
+    func testAVisitPhotoOpensInTheViewer() {
+        let app = XCUIApplication.launchedOnTreatmentFlow()
+        XCTAssertTrue(app.element("treatmentFlow.form").waitToExist(timeout: 30))
+        app.tapButton("treatmentFlow.photos.takeButton")
+        XCTAssertTrue(app.buttons["treatmentFlow.camera.captureButton"].waitToExist(timeout: 15))
+        app.tapButton("treatmentFlow.camera.captureButton")
+        app.tapButton("treatmentFlow.camera.saveButton")
+        XCTAssertTrue(app.element(withPrefix: "treatmentFlow.photos.row.").waitToExist(timeout: 20))
+        app.tapButton("treatmentFlow.form.saveButton")
+        XCTAssertTrue(app.element("treatmentFlow.saved").waitToExist(timeout: 15))
+        app.tapButton("treatmentFlow.saved.historyButton")
+        XCTAssertTrue(app.element("visitDetail.overview").waitToExist(timeout: 10))
+
+        let tile = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'visitDetail.photo.'")).firstMatch
+        app.scrollUntilHittable(tile)
+        tile.tap()
+        XCTAssertTrue(app.element("photoViewer.pages").waitToExist(timeout: 10), "the viewer did not open")
+        XCTAssertTrue(app.element("photoViewer.visibility").exists)
+        XCTAssertFalse(app.buttons["photoViewer.shareButton"].exists, "a private photo offers no Share")
+        app.tapButton("photoViewer.closeButton")
+        XCTAssertTrue(app.element("visitDetail.overview").waitToExist(timeout: 10))
+    }
+
+    /// RECORDS-TREATMENT-14: after a visit with a reaction, the Saved step offers the reaction note, a check visit and
+    /// a reminder; Log a reaction opens the Incident sheet for this visit.
+    func testAReactionOffersItsNextSteps() {
+        let app = XCUIApplication.launchedOnTreatmentFlow()
+        XCTAssertTrue(app.element("treatmentFlow.form").waitToExist(timeout: 30))
+        app.typeNotes("Redness on the left cheek.")
+        let reaction = app.buttons["treatmentFlow.form.result.reaction"]
+        app.scrollAboveBottomBar(reaction)
+        reaction.tap()
+        app.tapButton("treatmentFlow.form.saveButton")
+
+        XCTAssertTrue(app.element("treatmentFlow.saved.reactionNotice").waitToExist(timeout: 15))
+        XCTAssertTrue(app.buttons["treatmentFlow.saved.bookCheck"].exists)
+        let logReaction = app.buttons["treatmentFlow.saved.logReaction"]
+        app.bringIntoView(logReaction)
+        logReaction.tap()
+        XCTAssertTrue(app.element("incident.form").waitToExist(timeout: 10), "the reaction note did not open")
     }
 
     func testVoicePathReviewsEveryFieldBeforeAnythingIsSaved() {
         let app = XCUIApplication.launchedOnTreatmentFlow(voice: true)
 
-        XCTAssertTrue(app.buttons["treatmentFlow.register.voiceButton"].waitForExistence(timeout: 30))
+        XCTAssertTrue(app.buttons["treatmentFlow.register.voiceButton"].waitToExist(timeout: 30))
         app.tapButton("treatmentFlow.register.voiceButton")
-        XCTAssertTrue(app.element("treatmentFlow.listening").waitForExistence(timeout: 10))
+        XCTAssertTrue(app.element("treatmentFlow.listening").waitToExist(timeout: 10))
         app.tapButton("treatmentFlow.listening.finishButton")
 
         // The review: Save stays off while a card is undecided.
-        XCTAssertTrue(app.element("treatmentFlow.review").waitForExistence(timeout: 20))
+        XCTAssertTrue(app.element("treatmentFlow.review").waitToExist(timeout: 20))
         let save = app.buttons["treatmentFlow.review.saveButton"]
-        XCTAssertTrue(save.waitForExistence(timeout: 10))
+        XCTAssertTrue(save.waitToExist(timeout: 10))
         XCTAssertFalse(save.isEnabled)
         // "Keep all" sits under the cards; on some screen sizes it peeks out under the save bar, where a tap would
         // land on the bar, so scroll until the whole button is above it.
         let keepAll = app.buttons["treatmentFlow.review.keepAllButton"]
-        XCTAssertTrue(keepAll.waitForExistence(timeout: 8))
+        XCTAssertTrue(keepAll.waitToExist(timeout: 8))
         var swipes = 0
         while keepAll.frame.maxY > save.frame.minY, swipes < 6 {
             app.swipeUp()
@@ -98,8 +163,8 @@ final class TreatmentFlowUITests: XCTestCase {
         save.tap()
 
         // The kept answers go back into the form; she reads them and finalizes herself.
-        XCTAssertTrue(app.element("treatmentFlow.form").waitForExistence(timeout: 15))
+        XCTAssertTrue(app.element("treatmentFlow.form").waitToExist(timeout: 15))
         app.tapButton("treatmentFlow.form.saveButton")
-        XCTAssertTrue(app.element("treatmentFlow.saved").waitForExistence(timeout: 15))
+        XCTAssertTrue(app.element("treatmentFlow.saved").waitToExist(timeout: 15))
     }
 }

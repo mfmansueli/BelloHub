@@ -13,6 +13,7 @@ import { useFormatter } from '../../app/context';
 import { navigate, slugRoute, manageRoute } from '../../app/router';
 import { allowedStep } from '../../app/booking/machine';
 import { dispatchBooking, useBooking } from '../../app/booking/store';
+import { useRecall } from '../../app/booking/recall';
 import { priceText } from '../../app/booking/priceText';
 import { selectedAddOns, totals } from '../../app/booking/summary';
 import { BookingRules } from '../../components/BookingRules';
@@ -30,7 +31,8 @@ import type { PolicyValues } from '../../lib/policy';
 export function ConfirmedStep({ profile }: { profile: PublicProfile }): JSX.Element | null {
   const { t } = useI18n();
   const format = useFormatter();
-  const [state] = useBooking(profile.slug, profile.regionCode);
+  const [state, dispatch] = useBooking(profile.slug, profile.regionCode);
+  const recalling = useRecall(profile.slug, state, dispatch);
   const [calendarOpen, setCalendarOpen] = useState(false);
   // D47: the rules shown here are the booking's own policy snapshot, read back from the server; until it arrives (or if
   // it cannot be read) nothing is claimed.
@@ -61,7 +63,7 @@ export function ConfirmedStep({ profile }: { profile: PublicProfile }): JSX.Elem
   }, [bookedToken]);
   useDocumentTitle(t('bk8.title'));
 
-  const redirect = allowedStep('booked', state) !== 'booked';
+  const redirect = !recalling && allowedStep('booked', state) !== 'booked';
   useEffect(() => {
     if (redirect) navigate(slugRoute(profile.slug), true);
   }, [redirect, profile.slug]);

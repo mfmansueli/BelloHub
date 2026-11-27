@@ -59,6 +59,9 @@ struct CatalogComponentsSection: View {
         }
     }
 
+    /// The hero's service line as Home draws it; VoiceOver reads it without the middle dot.
+    private static let heroLine = "Glow Facial · 60"
+
     private var hero: some View {
         HeroCard(isAnimated: true) {
             VStack(alignment: .leading, spacing: Spacing.row) {
@@ -71,7 +74,8 @@ struct CatalogComponentsSection: View {
                     Avatar(name: "Camila Rocha", id: "camila", size: 56)
                     VStack(alignment: .leading) {
                         Text(verbatim: "Camila Rocha").font(Typography.section).foregroundStyle(HeroPalette.ink)
-                        Text(verbatim: "Glow Facial · 60").font(Typography.meta).foregroundStyle(HeroPalette.ink2)
+                        Text(verbatim: Self.heroLine).font(Typography.meta).foregroundStyle(HeroPalette.ink2)
+                            .accessibilityLabel(Text(verbatim: SpokenLabel.join([Self.heroLine], locale: locale)))
                     }
                 }
                 Button {} label: { Text("catalog.sample.primary") }.buttonStyle(.belloOnHero)

@@ -142,22 +142,32 @@ export type PendingReason = 'newClient' | 'freeRegistrationsUsed' | 'noShowLimit
 export interface ApprovalInput {
   confirmNewClients: boolean;
   isNewClient: boolean;
-  registrationCount: number;
-  planActive: boolean;
+  /** D61: her iPhone says her free registrations are used and she has no plan (`accounts/{uid}.holdNewClients`). */
+  holdNewClients: boolean;
   noShowAction: NoShowAction | undefined;
   noShowLimitReached: boolean;
 }
 
 /**
- * Why a booking must wait for the professional, or null when it is confirmed at once (D13, D15, D42).
- * Order: the no-show limit about this client first, then the free registrations (the owner must see the paywall
- * reason), then her own "confirm new clients" switch.
+ * Why a booking must wait for the professional, or null when it is confirmed at once (D13, D15, D42, D61).
+ * Order: the no-show limit about this client first, then the free registrations (the app must see that reason to
+ * offer the plan when she approves), then her own "confirm new clients" switch.
+ * The server never counts the free registrations itself any more: since D59 the plan is checked on her iPhone, so the
+ * iPhone sets `holdNewClients` and the server only follows it (D61, flow audit CROSS-SYSTEM-01). Known clients are
+ * never held for it.
  */
+/**
+ * JOURNEY-06: what the client's page may learn about why a request waits: "newClient" (her first booking, and also
+ * the free registrations being used up, which the page must never learn, D42) or "personal" (she confirms this
+ * client's bookings personally, the no-show limit). Never a count.
+ */
+export function approvalShown(reason: PendingReason): 'newClient' | 'personal' {
+  return reason === 'noShowLimit' ? 'personal' : 'newClient';
+}
+
 export function approvalReason(input: ApprovalInput): PendingReason | null {
   if (input.noShowLimitReached && input.noShowAction === 'approveNewBookings') return 'noShowLimit';
-  if (input.isNewClient && registrationDecision(input.registrationCount, input.planActive) === 'needsSubscription') {
-    return 'freeRegistrationsUsed';
-  }
+  if (input.isNewClient && input.holdNewClients) return 'freeRegistrationsUsed';
   if (input.isNewClient && input.confirmNewClients) return 'newClient';
   return null;
 }
@@ -186,6 +196,17 @@ export const MAX_TOTAL_MINUTES = 12 * 60;
 /** Service plus add-ons plus guests, back to back with the same service (D19). */
 export function totalMinutes(serviceMinutes: number, addOnMinutes: readonly number[], guests: number): number {
   return serviceMinutes + addOnMinutes.reduce((sum, minutes) => sum + minutes, 0) + guests * serviceMinutes;
+}
+
+// MARK: - Late cancellations (D47, JOURNEY-15)
+
+/**
+ * Whether a late cancellation of this booking counts as a missed appointment: only by the rule frozen on the booking
+ * when she booked, with no-show protection on. A booking with no frozen rule (made before D47) never counts. The one
+ * owner of this answer: getBooking tells the page, cancelBooking records the mark.
+ */
+export function lateCancelCounts(noShowPolicy: { isOn: boolean; lateCancelCounts: boolean } | undefined): boolean {
+  return noShowPolicy !== undefined && noShowPolicy.isOn && noShowPolicy.lateCancelCounts;
 }
 
 // MARK: - Retention (D30)

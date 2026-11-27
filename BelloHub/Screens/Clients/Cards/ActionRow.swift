@@ -70,9 +70,9 @@ struct ActionRow: View {
         Button(action: action) {
             HStack(spacing: Spacing.row) {
                 Image(icon: icon)
-                    .font(.system(size: 17, weight: .medium))
+                    .iconFont(17, weight: .medium)
                     .foregroundStyle(tone.ink)
-                    .frame(width: 44, height: 44)
+                    .iconFrame(44)
                     .background(tone.wash, in: RoundedRectangle(cornerRadius: Radius.control, style: .continuous))
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: Spacing.xxs) {
@@ -90,7 +90,7 @@ struct ActionRow: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 if showsChevron {
                     Image(icon: .forward)
-                        .font(.system(size: 14, weight: .semibold))
+                        .iconFont(14, weight: .semibold)
                         .foregroundStyle(Palette.ink3)
                         .accessibilityHidden(true)
                 }

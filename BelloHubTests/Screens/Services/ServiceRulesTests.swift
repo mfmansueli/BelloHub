@@ -188,4 +188,40 @@ struct ServiceRulesTests {
         let off = ServiceRules.setting(list[0], active: false)
         #expect(!off.isActive && off.name == list[0].name && off.position == list[0].position)
     }
+
+    // MARK: - Deleting
+
+    @Test("Deleting a service counts only its visits still to come: booked, not started, not cancelled (SET-14)")
+    func upcomingVisits() {
+        let facial = UUID()
+        let peel = UUID()
+        let client = UUID()
+        let visits = [
+            makeAppointment(clientID: client, daysFromNow: 2, status: .booked, serviceID: facial),
+            makeAppointment(clientID: client, daysFromNow: 9, status: .booked, serviceID: facial),
+            makeAppointment(clientID: client, daysFromNow: 3, status: .cancelled, serviceID: facial),
+            makeAppointment(clientID: client, daysFromNow: -2, status: .completed, serviceID: facial),
+            makeAppointment(clientID: client, daysFromNow: 4, status: .booked, serviceID: peel),
+            makeAppointment(clientID: client, daysFromNow: 5, status: .booked, serviceID: nil)
+        ]
+        let counts = ServiceRules.upcomingVisits(in: visits, now: TestClock.now)
+        #expect(counts == [facial: 2, peel: 1])
+    }
+
+    @Test("Deleting a service counts the people on the waitlist who asked for it, in any case of its id (SET-14)")
+    func waitingPeople() {
+        let facial = UUID()
+        func entry(_ service: String?, _ status: WaitlistRequest.Status = .waiting) -> WaitlistRequest {
+            WaitlistRequest(
+                id: UUID().uuidString, name: "Ana", phone: "+5511955550001", serviceId: service, dayFrom: "2026-10-01",
+                dayTo: "2026-10-09", status: status, createdAt: TestClock.now
+            )
+        }
+        let list = [
+            entry(facial.uuidString.lowercased()), entry(facial.uuidString, .offered),
+            entry(facial.uuidString, .booked),
+            entry(nil), entry("not-an-id")
+        ]
+        #expect(ServiceRules.waitingPeople(in: list) == [facial: 2])
+    }
 }

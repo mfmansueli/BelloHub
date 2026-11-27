@@ -9,11 +9,12 @@ import { api } from '../../api/client';
 import type { FoundBooking, PublicProfile } from '../../api/types';
 import { useFormatter } from '../../app/context';
 import { manageRoute, slugRoute } from '../../app/router';
-import { Button, ExternalLink, Link } from '../../components/Button';
+import { Button, Link } from '../../components/Button';
 import { Icon } from '../../components/Icon';
-import { ErrorNotice } from '../../components/Feedback';
+import { ErrorNotice, StatusChip } from '../../components/Feedback';
 import { CodeField, TextField } from '../../components/Field';
 import { Screen, Title, TopBar, useDocumentTitle } from '../../components/Layout';
+import { MessageButton } from '../../components/MessagePro';
 import { useI18n } from '../../i18n';
 import { isEmail } from '../../lib/email';
 import { ltr } from '../../lib/bidi';
@@ -26,8 +27,11 @@ export function FindPage({ profile }: { profile: PublicProfile }): JSX.Element {
   const { t } = useI18n();
   const [step, setStep] = useState<Step>({ name: 'email' });
   useDocumentTitle(t('bk11.title'));
+  const message = whatsAppUrl(profile.whatsappE164, t('wa.hello', { name: profile.firstName }));
+  // The way to her once the search is done, in the one help slot (Layout.tsx, WCAG 3.2.6).
+  const help = step.name === 'list' ? <MessageButton url={message} name={profile.firstName} variant="secondary" /> : undefined;
   return (
-    <Screen top={<TopBar back={slugRoute(profile.slug)} backLabel={t('bk11.page', { name: profile.displayName })} />}>
+    <Screen top={<TopBar back={slugRoute(profile.slug)} backLabel={t('bk11.page', { name: profile.displayName })} />} help={help}>
       {step.name === 'email' ? <EmailStep onSend={(email) => { setStep({ name: 'code', email }); }} /> : null}
       {step.name === 'code' ? <CodeStep profile={profile} email={step.email} onFound={(bookings) => { setStep({ name: 'list', bookings }); }} /> : null}
       {step.name === 'list' ? <ListStep profile={profile} bookings={step.bookings} /> : null}
@@ -120,7 +124,6 @@ function CodeStep({ profile, email, onFound }: { profile: PublicProfile; email: 
 function ListStep({ profile, bookings }: { profile: PublicProfile; bookings: FoundBooking[] }): JSX.Element {
   const { t } = useI18n();
   const format = useFormatter();
-  const message = whatsAppUrl(profile.whatsappE164, t('wa.hello', { name: profile.firstName }));
   return (
     <>
       <div class="stack">
@@ -142,6 +145,12 @@ function ListStep({ profile, bookings }: { profile: PublicProfile; bookings: Fou
                 <span class="sub">
                   {t('bk9.with', { name: profile.displayName, meta: format.minutes(Math.round((Date.parse(booking.endsAt) - Date.parse(booking.startsAt)) / 60_000)) })}
                 </span>
+                {/* WEB-19: a request still waiting says so here too, as on its own page. */}
+                {booking.status === 'pendingApproval' ? (
+                  <span data-testid="found-pending">
+                    <StatusChip kind="pending">{t('bk9.status.pending')}</StatusChip>
+                  </span>
+                ) : null}
                 <span class="strong rose">{t('bk11.open')}</span>
               </span>
               <Icon name="chevron" class="icon-quiet" />
@@ -150,12 +159,13 @@ function ListStep({ profile, bookings }: { profile: PublicProfile; bookings: Fou
         ))}
       </ul>
       {bookings.length > 0 ? <p class="well well-icon"><Icon name="link" /><span>{t('bk11.keepLink')}</span></p> : null}
+      {/* WEB-19: nothing found is a way to book, not a dead end. */}
+      {bookings.length === 0 && profile.booking.acceptingBookings && profile.services.length > 0 ? (
+        <Link to={slugRoute(profile.slug, 'service')} class="btn btn-primary" testId="find-book">
+          {t('bk1.book')}
+        </Link>
+      ) : null}
       <p class="foot-note">{t('bk11.notExpected', { name: profile.firstName })}</p>
-      {message === null ? null : (
-        <ExternalLink href={message} variant="secondary" testId="message-pro">
-          {t('bk1.messageWa', { name: profile.firstName })}
-        </ExternalLink>
-      )}
       <LinkBack profile={profile} />
     </>
   );

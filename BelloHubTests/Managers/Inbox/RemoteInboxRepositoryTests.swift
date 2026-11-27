@@ -34,6 +34,49 @@ struct RemoteInboxRepositoryTests {
         var repository: RemoteInboxRepository { RemoteInboxRepository(client: client, firestore: firestore) }
     }
 
+    @Test("Stopping online booking for a client matches the server's schema")
+    func onlineBookingStopped() async throws {
+        let rig = Rig()
+        rig.client.answer("setOnlineBookingStopped", with: #"{"ok":true}"#)
+        try await rig.repository.setOnlineBookingStopped(phone: "+5511987654321", stopped: true)
+        let call = try #require(rig.client.calls.first)
+        #expect(call.function == "setOnlineBookingStopped")
+        #expect(call.object["phone"] as? String == "+5511987654321")
+        #expect(call.object["stopped"] as? Bool == true)
+        #expect(try ServerContract.violations(of: call.body, for: call.function).isEmpty)
+    }
+
+    @Test("Holding new online clients matches the server's schema (D61)")
+    func holdNewClients() async throws {
+        let rig = Rig()
+        rig.client.answer("setHoldNewClients", with: #"{"ok":true}"#)
+        try await rig.repository.setHoldNewClients(true)
+        let call = try #require(rig.client.calls.first)
+        #expect(call.function == "setHoldNewClients")
+        #expect(call.object["hold"] as? Bool == true)
+        #expect(try ServerContract.violations(of: call.body, for: call.function).isEmpty)
+    }
+
+    @Test("Her notification choices match the server's schema, with no quiet hours left out (SET-02)")
+    func notificationPrefs() async throws {
+        let rig = Rig()
+        rig.client.answer("setNotificationPrefs", with: #"{"ok":true}"#)
+        try await rig.repository.setNotificationPrefs(ServerNotificationPrefs(
+            newBookings: false, cancellations: true,
+            quietHours: QuietHoursWindow(fromMinutes: 1_320, untilMinutes: 420), timeZoneID: "America/Sao_Paulo"
+        ))
+        try await rig.repository.setNotificationPrefs(ServerNotificationPrefs(
+            newBookings: true, cancellations: true, quietHours: nil, timeZoneID: "Europe/Lisbon"
+        ))
+        let calls = rig.client.calls
+        #expect(calls.count == 2)
+        for call in calls {
+            #expect(call.function == "setNotificationPrefs")
+            #expect(try ServerContract.violations(of: call.body, for: call.function).isEmpty)
+        }
+        #expect(calls.last?.object["quietHours"] == nil)
+    }
+
     @Test("More bookings than one page all arrive, each once, even when several share a start")
     func pages() async throws {
         let rig = Rig()
@@ -97,7 +140,7 @@ struct RemoteInboxRepositoryTests {
         client.answer("markNoShow", with: #"{"counted":1}"#)
         let mark = UUID()
 
-        try await repository.cancelBookingByOwner(id: "bk-1")
+        try await repository.cancelBookingByOwner(id: "bk-1", byClient: false)
         try await repository.moveBookingByOwner(id: "bk-1", startsAt: TestClock.now)
         try await repository.markNoShow(
             phone: "+5511981234410", markId: mark, markedAt: TestClock.now, bookingId: "bk-1"
@@ -116,6 +159,54 @@ struct RemoteInboxRepositoryTests {
         #expect(calls[3].object["bookingId"] == nil, "a missing field is left out, never sent as null")
     }
 
+    @Test("Her undo of a no-show or a cancel, and a new service, match the server's schemas (WORK-06/07)")
+    func undoAndEditMatchContract() async throws {
+        let rig = Rig()
+        let (repository, client) = (rig.repository, rig.client)
+        client.answer("markNoShow", with: #"{"counted":0}"#)
+        client.answer("restoreBookingByOwner", with: #"{"status":"confirmed"}"#)
+        client.answer("updateBookingByOwner", with: #"{"endsAt":"2026-10-03T14:30:00.000Z"}"#)
+        var visit = Appointment(
+            clientID: UUID(), serviceID: UUID(), serviceName: "Deep Cleansing", startsAt: TestClock.now,
+            endsAt: TestClock.now.addingTimeInterval(90 * 60), totalMinutes: 90, status: .confirmed,
+            origin: .bookingLink, bookingID: "bk-1", createdAt: TestClock.days(-1)
+        )
+        visit.serviceMinutes = 90
+        visit.serviceTiming = VisitTiming(prepMinutes: 10)
+        let change = try #require(BookingServiceChange(appointment: visit))
+
+        try await repository.unmarkNoShow(phone: "+5511981234410", markId: UUID(), bookingId: "bk-1")
+        try await repository.restoreBookingByOwner(id: "bk-1")
+        try await repository.updateBookingByOwner(change)
+
+        let calls = client.calls
+        #expect(calls.map(\.function) == ["markNoShow", "restoreBookingByOwner", "updateBookingByOwner"])
+        for call in calls {
+            #expect(try ServerContract.violations(of: call.body, for: call.function).isEmpty, "\(call.function)")
+        }
+        #expect(calls[0].object["action"] as? String == "unmark")
+        #expect(calls[0].object["bookingId"] as? String == "bk-1")
+    }
+
+    @Test("Her close of a link visit matches the server's schema, and its stub's TRY_AGAIN waits (JOURNEY-04)")
+    func closeMatchesContract() async throws {
+        let rig = Rig()
+        let (repository, client) = (rig.repository, rig.client)
+        client.answer("closeBookingByOwner", with: #"{"status":"completed"}"#)
+
+        try await repository.closeBookingByOwner(BookingClose(bookingId: "bk-1", outcome: .completed))
+
+        let call = try #require(client.calls.first)
+        #expect(call.function == "closeBookingByOwner")
+        #expect(call.object["outcome"] as? String == "completed")
+        #expect(try ServerContract.violations(of: call.body, for: call.function).isEmpty)
+
+        client.fail("closeBookingByOwner", with: .unavailable)
+        await #expect(throws: BookingRepositoryError.busy) {
+            try await repository.closeBookingByOwner(BookingClose(bookingId: "bk-1", outcome: .noShow))
+        }
+    }
+
     @Test("A booking that no longer holds time is refused for good, so the queue drops the change")
     func refusedCancel() async {
         let rig = Rig()
@@ -123,7 +214,24 @@ struct RemoteInboxRepositoryTests {
         client.fail("cancelBookingByOwner", with: .unexpected(code: "BOOKING_NOT_ACTIVE"))
 
         await #expect(throws: BookingRepositoryError.rejected) {
-            try await repository.cancelBookingByOwner(id: "bk-1")
+            try await repository.cancelBookingByOwner(id: "bk-1", byClient: false)
         }
+    }
+
+    @Test("A cancel she records for the client says so to the server, and her own leaves the field out (JOURNEY-02)")
+    func cancelForTheClient() async throws {
+        let rig = Rig()
+        let (repository, client) = (rig.repository, rig.client)
+        client.answer("cancelBookingByOwner", with: #"{"status":"cancelled"}"#)
+
+        try await repository.cancelBookingByOwner(id: "bk-1", byClient: true)
+        try await repository.cancelBookingByOwner(id: "bk-2", byClient: false)
+
+        let calls = client.calls
+        for call in calls {
+            #expect(try ServerContract.violations(of: call.body, for: call.function).isEmpty)
+        }
+        #expect(calls.first?.object["by"] as? String == "client")
+        #expect(calls.last?.object["by"] == nil)
     }
 }

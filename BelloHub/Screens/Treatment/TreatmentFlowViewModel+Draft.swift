@@ -78,6 +78,7 @@ extension TreatmentFlowViewModel {
         // Her template may ask other fields for this service; what she already wrote stays.
         buildFieldsKeepingAnswers()
         prefillAftercare()
+        refreshSuggestedPlan()
         draftChanged()
     }
 
@@ -119,6 +120,13 @@ extension TreatmentFlowViewModel {
     }
 
     func retryAutosave() { Task { await autosaveNow() } }
+
+    /// Saves before she leaves Bello Hub (camera permission in Settings: iOS may restart the app). False when the save
+    /// did not happen, for example a finalized record with a needed field cleared: she stays and sees what to fix.
+    func saveBeforeLeaving() async -> Bool {
+        await autosaveNow()
+        return autosave != .failed
+    }
 
     // MARK: - Finalizing
 
@@ -163,20 +171,23 @@ extension TreatmentFlowViewModel {
     func persist(status: RecordStatus) async -> Bool {
         guard let repository, let client else { return false }
         isSaving = true
-        failure = nil
+        // A list that could not keep a quick answer stays said until she dismisses it: the next save of the record
+        // does not fix it.
+        if case .reuse = failure {} else { failure = nil }
         defer { isSaving = false }
         let context = TreatmentRecordBuilder.Context(
             clientID: client.id, appointmentID: savedRecord?.appointmentID ?? request.appointmentID ?? appointment?.id,
             serviceID: service?.id ?? savedRecord?.serviceID ?? request.serviceID, serviceName: serviceName,
             id: recordID, createdAt: savedRecord?.createdAt ?? now(), source: usedTranscript ? .voice : .manual,
             aiAssisted: aiAssisted, performedAt: performedAt, status: status,
-            carried: savedRecord ?? carriedFromBase
+            carried: savedRecord ?? carriedFromBase, returnWeeks: chosenReturnWeeks, sessionPlanID: sessionPlanID
         )
         let record = TreatmentRecordBuilder.build(draft: draft, fields: reviewFields, context: context, locale: locale)
         do {
             try await repository.save(record)
             // The repository decides the lock and the finalize time; read back what it stored.
             savedRecord = (try? await repository.record(id: record.id)) ?? record
+            await linkBookingToPlan()
             return true
         } catch {
             failure = .save
@@ -189,5 +200,14 @@ extension TreatmentFlowViewModel {
     func ensureStored() async -> Bool {
         if savedRecord != nil { return true }
         return await persist(status: .draft)
+    }
+}
+
+// MARK: - Validation
+
+extension TreatmentFlowViewModel {
+    /// The number field holds something that is not a number, so the form marks it.
+    func issue(forNumberField key: String) -> Bool {
+        issues.contains(.invalidNumber(key: key))
     }
 }

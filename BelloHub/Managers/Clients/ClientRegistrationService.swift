@@ -16,32 +16,74 @@ import Observation
 /// The first read after this version installs also raises the Keychain count to the ledger's, so accounts that already
 /// registered clients keep their count (the migration of D59).
 ///
+/// It also keeps the booking server in step (D61): whenever the count is read, it tells `newClientHold` whether new
+/// clients who book online must wait for her (free registrations used and no plan).
+///
+/// It also keeps when she put Home's free-registration card away (FT-12, `RegistrationNudge`), in the session's
+/// defaults, so every Home built in the session reads the same dismissals.
+///
 /// Created once at the root and read with `@Environment(ClientRegistrationService.self)`.
 @MainActor
 @Observable
 final class ClientRegistrationService: ClientRegistering {
     private(set) var usage = RegistrationUsage.unknown
+    /// When she put Home's registration card away, per count left.
+    private(set) var nudgeDismissals: [RegistrationNudge.Dismissal]
 
     @ObservationIgnored private let vault: VaultService
     @ObservationIgnored private let subscription: any SubscriptionStatusProviding
     @ObservationIgnored private let allowance: any RegistrationAllowanceStoring
+    @ObservationIgnored private let nudges: any RegistrationNudgeStoring
+    /// Where her "Stop online booking" switch goes when a save changes it (`BookingSyncService`, wired by
+    /// `AppDependencies`); nil without a booking server.
+    @ObservationIgnored weak var onlineBooking: (any OnlineBookingSwitching)?
+    /// Where "hold new online clients" goes (D61: `BookingSyncService`, wired by `AppDependencies`); nil without a
+    /// booking server.
+    @ObservationIgnored weak var newClientHold: (any NewClientHoldSending)?
 
     /// The app passes `KeychainRegistrationAllowanceStore`; UI-test launches, previews and tests keep the count in
-    /// memory.
+    /// memory. `nudges`: the app and UI-test launches pass `DefaultsRegistrationNudgeStore` with the session's
+    /// defaults; previews and tests keep the dismissals in memory.
     init(
         vault: VaultService, subscription: any SubscriptionStatusProviding = UnsubscribedStatus(),
-        allowance: any RegistrationAllowanceStoring = InMemoryRegistrationAllowanceStore()
+        allowance: any RegistrationAllowanceStoring = InMemoryRegistrationAllowanceStore(),
+        nudges: any RegistrationNudgeStoring = InMemoryRegistrationNudgeStore()
     ) {
         self.vault = vault
         self.subscription = subscription
         self.allowance = allowance
+        self.nudges = nudges
+        nudgeDismissals = nudges.load()
     }
 
     // MARK: - Counter
 
+    /// Reads the count again and sends the server's hold flag with it. `RootView` calls it when the session starts and
+    /// whenever the plan changes; the booking sync calls it when clients arrived from the booking page.
     func refreshUsage() async {
+        // Read again with the count: a deleted account clears the defaults while this service lives on.
+        nudgeDismissals = nudges.load()
         guard let repository = vault.repository, let ledger = try? await repository.registrationLedger() else { return }
-        usage = RegistrationUsage(quota: quota(ledgerCount: ledger.count))
+        publish(quota(ledgerCount: ledger.count))
+    }
+
+    /// D61: would one more new client need the plan now? Read fresh (the ledger and the plan as they are), for the
+    /// approval of an online request. While the plan is not known yet (the first instant of a launch) the answer is
+    /// no: a paying professional is never sent to the paywall by mistake.
+    func needsPlanForNewClient() async -> Bool {
+        guard subscription.knowsPlan, let repository = vault.repository,
+              let ledger = try? await repository.registrationLedger() else { return false }
+        let current = quota(ledgerCount: ledger.count)
+        publish(current)
+        return current.holdsNewClients
+    }
+
+    // MARK: - Home's card
+
+    /// "Not now" on Home's registration card: away until fewer are left (or, once all are used, for a while).
+    func dismissNudge(_ card: RegistrationNudge.Card, now: Date) {
+        nudgeDismissals = RegistrationNudge.dismissing(card, in: nudgeDismissals, now: now)
+        nudges.save(nudgeDismissals)
     }
 
     // MARK: - One client
@@ -49,19 +91,22 @@ final class ClientRegistrationService: ClientRegistering {
     func register(_ client: Client) async throws -> RegistrationOutcome {
         let repository = try openRepository()
         let existing = try await repository.allClients()
+        let previous = existing.first { $0.id == client.id }
         if let match = ClientDuplicateRules.existing(matching: client, in: existing) {
             // The same id is an edit; the same phone under another id is a duplicate and saves nothing.
             guard match.id == client.id else { return .duplicate(existingID: match.id) }
             try await repository.save(client)
+            sendOnlineBooking(from: previous, to: client)
             return .updated
         }
         let ledger = try await repository.registrationLedger()
         let current = quota(ledgerCount: ledger.count)
         guard current.decision(forNewClients: 1) == .allowed else {
-            usage = RegistrationUsage(quota: current)
+            publish(current)
             return .needsSubscription
         }
         try await repository.save(client)
+        sendOnlineBooking(from: previous, to: client)
         // An id the ledger already holds (a deleted client's, coming back) was counted the first time.
         count(newClients: ledger.contains { $0.clientID == client.id } ? 0 : 1, before: current.used)
         await refreshUsage()
@@ -101,6 +146,14 @@ final class ClientRegistrationService: ClientRegistering {
 
     // MARK: - Private
 
+    /// The counter the screens show, and the server's hold flag with it (only once the plan is known: an unknown plan
+    /// reads as "no plan" and would hold a paying professional's new clients for a moment).
+    private func publish(_ quota: RegistrationQuota) {
+        usage = RegistrationUsage(quota: quota)
+        guard subscription.knowsPlan else { return }
+        newClientHold?.sendNewClientHold(quota.holdsNewClients)
+    }
+
     /// The count as this iPhone knows it: the Keychain is raised to the ledger whenever the ledger is ahead (the first
     /// read after the update, or clients that arrived from the booking page), and never lowered.
     private func quota(ledgerCount: Int) -> RegistrationQuota {
@@ -115,6 +168,13 @@ final class ClientRegistrationService: ClientRegistering {
     private func count(newClients: Int, before used: Int) {
         guard newClients > 0 else { return }
         allowance.save(max(allowance.load() ?? 0, used + newClients))
+    }
+
+    /// The server knows clients by phone: a save that changes her switch (or the phone of a stopped client) sends it.
+    private func sendOnlineBooking(from previous: Client?, to client: Client) {
+        for change in OnlineBookingSwitch.changes(from: previous, to: client) {
+            onlineBooking?.setOnlineBookingStopped(phone: change.phone, stopped: change.stopped)
+        }
     }
 
     private func openRepository() throws -> any ClientRecordRepository {

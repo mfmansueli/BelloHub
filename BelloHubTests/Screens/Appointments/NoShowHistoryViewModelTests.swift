@@ -10,11 +10,35 @@ import Testing
 @Suite("NoShowHistoryViewModel")
 @MainActor
 struct NoShowHistoryViewModelTests {
-    private func makeModel(_ store: AppointmentTestStore, clientID: UUID? = nil) -> NoShowHistoryViewModel {
+    private func makeModel(
+        _ store: AppointmentTestStore, clientID: UUID? = nil, toasts: ToastProbe = ToastProbe()
+    ) -> NoShowHistoryViewModel {
         NoShowHistoryViewModel(
             clientID: clientID ?? store.client.id, vault: store.vault, appointments: store.appointments,
-            profile: store.profile, setup: store.setup, now: { [now = store.now] in now }
+            profile: store.profile, setup: store.setup, toasts: toasts.service, now: { [now = store.now] in now }
         )
+    }
+
+    @Test("Forgiving is said to VoiceOver, and a retry with no phone number says to add one (W26, W28)")
+    func forgiveAndRetryToasts() async throws {
+        let store = await AppointmentTestStore()
+        await store.save(hoursFromNow: -24 * 10, status: .noShow)
+        let toasts = ToastProbe()
+        let model = makeModel(store, toasts: toasts)
+        await model.loadAsync()
+        let entry = try #require(model.entries.first { $0.canForgive })
+
+        await model.forgiveAsync(entry)
+        #expect(toasts.lastLine == AgendaToast.forgiven)
+        #expect(toasts.current == nil, "the chip shows it; no pill")
+
+        let noPhone = Client(name: "Carla Dias", phoneE164: nil, createdAt: store.now)
+        await store.repository.save(noPhone)
+        let other = makeModel(store, clientID: noPhone.id, toasts: toasts)
+        await other.loadAsync()
+        other.retryOnlineBooking()
+        #expect(toasts.current?.kind == .problem)
+        #expect(toasts.current?.message == AgendaToast.needsPhone)
     }
 
     @Test("Her misses are listed newest first, counted under the rule")
@@ -82,6 +106,29 @@ struct NoShowHistoryViewModelTests {
         #expect(saved.noShowCountResetAt == store.now)
         #expect(!saved.onlineBookingStopped)
         #expect(saved.stopReason == nil)
+    }
+
+    @Test("Allow online booking again reaches the booking page through the queue and says when it waits")
+    func allowAgainIsSent() async {
+        let store = await AppointmentTestStore()
+        var stopped = store.client
+        stopped.onlineBookingStopped = true
+        _ = await store.repository.save(stopped)
+        let onlineBooking = FakeOnlineBookingSwitching()
+        onlineBooking.state = .waiting
+        let model = NoShowHistoryViewModel(
+            clientID: store.client.id, vault: store.vault, appointments: store.appointments, profile: store.profile,
+            setup: store.setup, onlineBooking: onlineBooking, now: { [now = store.now] in now }
+        )
+        await model.loadAsync()
+        #expect(model.onlineBookingState == nil, "nothing to say before she taps it")
+
+        await model.resetCountAsync()
+
+        #expect(onlineBooking.allowedAgain == ["+5511970001111"])
+        #expect(model.onlineBookingState == .waiting)
+        model.retryOnlineBooking()
+        #expect(onlineBooking.allowedAgain.count == 2)
     }
 
     @Test("Booking stopped by hand offers the reset even under the limit")

@@ -32,6 +32,8 @@ export interface PublicService {
   readonly category?: string;
   readonly durationMinutes: number;
   readonly price?: Money;
+  /** D62-12: she asks for a patch test this many hours before the first visit. Information only, never a block. */
+  readonly patchTestHoursBefore?: number;
 }
 
 export interface PublicAddOn {
@@ -202,16 +204,25 @@ export interface BookedResult {
   /** `whatsapp` only: the code she quotes in her message, and when the request is released unanswered. */
   readonly reference?: string;
   readonly requestExpiresAt?: string;
+  /** JOURNEY-06: why a request waits, coarse: her first booking, or she confirms this client's bookings personally. */
+  readonly approval?: 'newClient' | 'personal';
   /** A confirmed, code-verified booking: the trusted-device token for this page and address. */
   readonly deviceToken?: string;
   readonly deviceTokenExpiresAt?: string;
 }
 
-/** What `createBooking` and `rebook` answer. The page never learns why a booking waits for approval (D42). */
+/** What `createBooking` and `rebook` answer. The page learns only a coarse reason a booking waits (never the plan, D42). */
 export type BookingOutcome =
   | BookedResult
   | { readonly status: 'slotTaken'; readonly alternatives: readonly string[] }
-  | { readonly status: 'paused'; readonly pausedUntil?: string };
+  /** `cause` (JOURNEY-20): paused for her because of the no-show limit, not by hand and not for everyone. */
+  | { readonly status: 'paused'; readonly pausedUntil?: string; readonly cause?: 'noShows' };
+
+/** 5.19 `checkBookingGate` (JOURNEY-08): paused for the client this browser's trusted device belongs to. */
+export interface BookingGate {
+  readonly paused: boolean;
+  readonly cause?: 'noShows';
+}
 
 /** 5.9 `findBookings`. */
 export interface FindBookingsRequest {
@@ -243,7 +254,8 @@ export interface WaitlistRequest {
   readonly dayTo: string;
 }
 
-export type BookingStatus = 'confirmed' | 'pendingApproval' | 'cancelledByClient' | 'cancelledByPro' | 'declined' | 'noShow';
+/** `completed` only after her close in the app (JOURNEY-04); a past visit she has not closed stays `confirmed`. */
+export type BookingStatus = 'confirmed' | 'pendingApproval' | 'cancelledByClient' | 'cancelledByPro' | 'declined' | 'completed' | 'noShow';
 export type BookingPhase = 'upcoming' | 'inProgress' | 'past';
 
 /** The server's verdict on what she may do now, from the booking's own policy snapshot and the server clock. */
@@ -276,6 +288,14 @@ export interface WireBooking {
   readonly client: { readonly name: string };
   /** The policy as it was when she booked (later edits never change a client's rights). */
   readonly policy: PolicyValues;
+  /**
+   * JOURNEY-15: the booking's no-show rule travels beside `policy` (API.md 5.6), not inside it; `bookingView` folds
+   * both into `policy` so the pages read one place.
+   */
+  readonly lateCancelCounts?: boolean;
+  readonly noShowLimit?: number;
+  /** WEB-12: which contacts the booking already holds (booleans only). Missing: ask for both. */
+  readonly contact?: { readonly hasEmail: boolean; readonly hasPhone: boolean };
   readonly rulesText: Readonly<Partial<Record<string, string>>>;
   readonly actions: BookingActions;
   readonly clientConfirmedAt?: string;
@@ -343,6 +363,8 @@ export interface WireFormContext {
   readonly template: Readonly<Record<string, unknown>>;
   readonly inboxKey: InboxKey;
   readonly intakeCompletedWithinMonths: boolean;
+  /** Whether the check-in page is open (the visit took place and its links have not lapsed); absent from older servers. */
+  readonly checkIn?: { readonly available: boolean };
 }
 
 /** 5.16 `getPortal`. Only what the professional published. */
@@ -452,9 +474,9 @@ export interface FirstVisitAnswers {
 /** The outcome as the booking flow stores it: a pause is read against the fresh profile to tell "for everyone" from "for her". */
 export type BookingResult =
   | Exclude<BookingOutcome, { status: 'paused' }>
-  | { readonly status: 'paused'; readonly scope: 'page' | 'client'; readonly pausedUntil?: string };
+  | { readonly status: 'paused'; readonly scope: 'page' | 'client'; readonly pausedUntil?: string; readonly cause?: 'noShows' };
 
-export interface BookingView extends Omit<WireBooking, 'professional' | 'rulesText' | 'client'> {
+export interface BookingView extends Omit<WireBooking, 'professional' | 'rulesText' | 'client' | 'lateCancelCounts' | 'noShowLimit'> {
   readonly professional: ProfessionalLite;
   readonly client: { readonly name: string; readonly firstName: string };
   readonly rules: RulesByLocale;

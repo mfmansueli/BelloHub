@@ -11,15 +11,29 @@ import SwiftUI
 struct ClientsView: View {
     let onAdd: () -> Void
     let onImport: () -> Void
+    /// The "not back" strip: the follow-up queue on "Not back" (CLI-07).
+    let onOpenWinBack: () -> Void
+    /// A row's swipe and long-press actions (CLI-24): a message to the client, a new appointment for the client.
+    let onMessage: (UUID) -> Void
+    let onBook: (UUID) -> Void
 
     @State private var viewModel: ClientsViewModel
     @Environment(ProfileService.self) private var profile
+    /// Her booking link for the empty list's "Share your booking link" (CLI-18); nil in previews.
+    @Environment(BookingSetupService.self) private var bookingSetup: BookingSetupService?
     @Environment(\.locale) private var locale
 
-    init(vault: VaultService, profile: ProfileService, onAdd: @escaping () -> Void, onImport: @escaping () -> Void) {
+    init(
+        vault: VaultService, profile: ProfileService, onAdd: @escaping () -> Void, onImport: @escaping () -> Void,
+        onOpenWinBack: @escaping () -> Void = {}, onMessage: @escaping (UUID) -> Void = { _ in },
+        onBook: @escaping (UUID) -> Void = { _ in }
+    ) {
         _viewModel = State(initialValue: ClientsViewModel(vault: vault, profile: profile))
         self.onAdd = onAdd
         self.onImport = onImport
+        self.onOpenWinBack = onOpenWinBack
+        self.onMessage = onMessage
+        self.onBook = onBook
     }
 
     var body: some View {
@@ -28,7 +42,16 @@ struct ClientsView: View {
             .navigationTitle(Text(verbatim: profile.clientTerm.titlePlural(in: locale)))
             .toolbar { if showsToolbar { toolbar } }
             .task { viewModel.startListening() }
+            .task {
+                guard let bookingSetup, !bookingSetup.hasLoaded else { return }
+                try? await bookingSetup.load(timeZoneID: profile.profile?.timeZoneID ?? TimeZone.current.identifier)
+            }
             .onChange(of: profile.tags) { viewModel.tagsChanged() }
+            .alert(Text("clientProfile.call.failedTitle"), isPresented: callFailed) {
+                Button(role: .cancel) {} label: { Text("common.close") }
+            } message: {
+                Text("clientProfile.call.failedMessage")
+            }
     }
 
     // MARK: - States
@@ -85,6 +108,14 @@ struct ClientsView: View {
                 Button(action: onImport) { Text("clients.import") }
                     .buttonStyle(.belloSecondary)
                     .accessibilityIdentifier("clients.empty.importButton")
+                // New clients also come from the link: sharing it is the other way to fill this list.
+                if let link = bookingSetup?.setup.slug.map({ BookingLink(slug: $0) }) {
+                    ShareLink(item: link.url) {
+                        Label { Text("clients.empty.shareLink") } icon: { Image(icon: .share) }
+                    }
+                    .buttonStyle(.belloTertiary)
+                    .accessibilityIdentifier("clients.empty.shareLinkButton")
+                }
             }
             .padding(.horizontal, Spacing.gutter)
         }
@@ -95,7 +126,7 @@ struct ClientsView: View {
         ScrollView {
             EmptyState(
                 icon: .alert, title: Text("clients.error.title"), message: Text(viewModel.errorMessage ?? ""),
-                actionTitle: "clients.error.retry", action: viewModel.refresh
+                actionTitle: "clients.error.retry", action: viewModel.retry
             )
             .padding(.horizontal, Spacing.gutter)
         }
@@ -105,14 +136,23 @@ struct ClientsView: View {
     // MARK: - List
 
     private var list: some View {
+        withRotors(clientList)
+    }
+
+    private var clientList: some View {
         List {
             Section {
-                if viewModel.errorMessage != nil {
+                if viewModel.errorMessage != nil || viewModel.detailsFailed {
                     InlineNotice(style: .warning, title: "clients.error.refresh")
                         .listRowInsets(EdgeInsets(top: 0, leading: Spacing.gutter, bottom: 0, trailing: Spacing.gutter))
                         .listRowBackground(Color.clear)
                         .listRowSeparator(.hidden)
                 }
+                // The free-registration counter (FT-12); no row at all while it does not show.
+                RegistrationCounterLine()
+                    .listRowInsets(EdgeInsets())
+                    .listRowBackground(Color.clear)
+                    .listRowSeparator(.hidden)
                 ClientFilterChips(
                     chips: viewModel.chips, selected: viewModel.filter, tagsByID: viewModel.tagsByID,
                     onSelect: viewModel.select
@@ -121,7 +161,9 @@ struct ClientsView: View {
                 .listRowBackground(Color.clear)
                 .listRowSeparator(.hidden)
                 if viewModel.winBackCount > 0 {
-                    WinBackStrip(counted: profile.clientTerm.countText(viewModel.winBackCount, in: locale))
+                    WinBackStrip(
+                        counted: profile.clientTerm.countText(viewModel.winBackCount, in: locale), onOpen: onOpenWinBack
+                    )
                         .listRowInsets(EdgeInsets())
                         .listRowBackground(Color.clear)
                         .listRowSeparator(.hidden)
@@ -147,7 +189,7 @@ struct ClientsView: View {
             context: [AnyHashable(viewModel.filter), AnyHashable(viewModel.searchText)]
         )
         .refreshable { await viewModel.refreshAsync() }
-        .searchable(text: searchText, prompt: Text(searchPrompt))
+        .searchable(text: searchText, prompt: Text(verbatim: searchPrompt))
         .accessibilityIdentifier("clients.list")
     }
 
@@ -159,7 +201,22 @@ struct ClientsView: View {
             )
         }
         .listRowBackground(Palette.surface)
+        // The jobs she opens a record for most, one swipe or a long press away (CLI-24). Archived clients keep only
+        // the row: they are out of the daily lists on purpose.
+        .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+            if !entry.client.isArchived { rowActions(entry) }
+        }
+        .contextMenu {
+            if !entry.client.isArchived { rowActions(entry) }
+        }
         .accessibilityIdentifier("clients.row.\(entry.id.uuidString)")
+    }
+
+    private func rowActions(_ entry: ClientListEntry) -> ClientRowActions {
+        ClientRowActions(
+            clientID: entry.id, canCall: viewModel.canCall(entry), onBook: { onBook(entry.id) },
+            onMessage: { onMessage(entry.id) }, onCall: { viewModel.call(entry) }
+        )
     }
 
     private var countHeader: some View {
@@ -171,13 +228,32 @@ struct ClientsView: View {
             .accessibilityIdentifier("clients.count")
     }
 
+    /// An empty result always has a way out: clear the search, back to everyone, or the archived clients it found.
     private var noMatches: some View {
-        Text(viewModel.isSearching ? "clients.noMatches.search" : "clients.noMatches.filter")
-            .font(Typography.meta)
-            .foregroundStyle(Palette.ink2)
-            .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget * 2)
-            .listRowBackground(Palette.surface)
-            .accessibilityIdentifier("clients.noMatches")
+        VStack(spacing: Spacing.sm) {
+            Text(viewModel.isSearching ? "clients.noMatches.search" : "clients.noMatches.filter")
+                .font(Typography.meta)
+                .foregroundStyle(Palette.ink2)
+                .multilineTextAlignment(.center)
+                .accessibilityIdentifier("clients.noMatches")
+            if viewModel.archivedMatchCount > 0 {
+                Button("clients.noMatches.showArchived", action: viewModel.showArchived)
+                    .buttonStyle(.belloSecondary)
+                    .accessibilityIdentifier("clients.noMatches.showArchivedButton")
+            }
+            if viewModel.isSearching {
+                Button("clients.noMatches.clearSearch", action: viewModel.clearSearch)
+                    .buttonStyle(.belloTertiary)
+                    .accessibilityIdentifier("clients.noMatches.clearSearchButton")
+            } else if viewModel.filter != .all {
+                Button("clients.noMatches.showAll", action: viewModel.showAll)
+                    .buttonStyle(.belloTertiary)
+                    .accessibilityIdentifier("clients.noMatches.showAllButton")
+            }
+        }
+        .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget * 2)
+        .padding(.vertical, Spacing.sm)
+        .listRowBackground(Palette.surface)
     }
 
     // MARK: - Toolbar
@@ -200,6 +276,10 @@ struct ClientsView: View {
 
     // MARK: - Helpers
 
+    private var callFailed: Binding<Bool> {
+        Binding(get: { viewModel.callFailed }, set: { if !$0 { viewModel.dismissCallFailure() } })
+    }
+
     private var searchText: Binding<String> {
         Binding(get: { viewModel.searchText }, set: { viewModel.setSearchText($0) })
     }
@@ -208,13 +288,37 @@ struct ClientsView: View {
         BidiIsolate.wrap(profile.clientTerm.pluralText(in: locale))
     }
 
-    private var searchPrompt: LocalizedStringResource {
-        LocalizedStringResource("clients.search.prompt", defaultValue: "Search \(termPlural)").localized(in: locale)
+    /// "Search clients", without isolate marks: the system field reads its prompt as its name, so a spoken label
+    /// cannot reach it, and a one-line prompt that ends with the term needs no isolate to stay in order.
+    private var searchPrompt: String {
+        BidiIsolate.strip(
+            LocalizedStringResource("clients.search.prompt", defaultValue: "Search \(termPlural)").resolved(in: locale)
+        )
     }
 
     private var formatters: Formatters {
         let timeZone = profile.profile.flatMap { TimeZone(identifier: $0.timeZoneID) } ?? .current
         return Formatters(locale: locale, timeZone: timeZone, currencyCode: profile.profile?.currencyCode ?? "USD")
+    }
+}
+
+// MARK: - Rotors
+
+private extension ClientsView {
+    /// Client to client among those with an allergy noted, or who cancel often (`ClientsRotorEntries`). Offered
+    /// from the whole list, so a search never re-creates the list; the stops follow the search and the filter.
+    func withRotors(_ list: some View) -> some View {
+        let visible = viewModel.visible
+        let all = viewModel.list.entries
+        return list
+            .lazyRotor(
+                "clientKnowledge.section.allergies", entries: ClientsRotorEntries.allergies(visible, locale: locale),
+                label: \.label, isOffered: all.contains { !$0.client.allergies.isEmpty }, locale: locale
+            )
+            .lazyRotor(
+                "clients.badge.cancelsOften", entries: ClientsRotorEntries.cancelsOften(visible, locale: locale),
+                label: \.label, isOffered: all.contains(where: \.habits.cancelsOften), locale: locale
+            )
     }
 }
 

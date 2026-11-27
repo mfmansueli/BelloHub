@@ -13,6 +13,8 @@ struct NoShowHistoryView: View {
     @Environment(AppointmentService.self) private var appointments
     @Environment(ProfileService.self) private var profile
     @Environment(BookingSetupService.self) private var setup
+    @Environment(BookingSyncService.self) private var inbox: BookingSyncService?
+    @Environment(ToastService.self) private var toasts
 
     init(clientID: UUID) {
         self.clientID = clientID
@@ -20,7 +22,8 @@ struct NoShowHistoryView: View {
 
     var body: some View {
         NoShowHistoryContentView(
-            clientID: clientID, vault: vault, appointments: appointments, profile: profile, setup: setup
+            clientID: clientID, vault: vault, appointments: appointments, profile: profile, setup: setup,
+            onlineBooking: inbox, toasts: toasts
         )
     }
 }

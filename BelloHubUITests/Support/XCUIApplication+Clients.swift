@@ -10,7 +10,7 @@ extension XCUIApplication {
     @MainActor
     func openClientsTab() {
         let tab = tab(1)
-        XCTAssertTrue(tab.waitForExistence(timeout: 5), "no Clients tab")
+        XCTAssertTrue(tab.waitToExist(timeout: 5), "no Clients tab")
         tab.tap()
     }
 
@@ -20,13 +20,26 @@ extension XCUIApplication {
         descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'clients.row.'"))
     }
 
+    /// Waits for a client row, scrolling the list when none is in the tree. At AX5 the cards above the list (the
+    /// registrations line, the win-back card) fill the screen, and the list is lazy: its rows are only in the tree
+    /// once they are scrolled near the screen.
+    @MainActor
+    func waitForClientRow(timeout: TimeInterval = 5) -> Bool {
+        if clientRows.firstMatch.waitToExist(timeout: timeout) { return true }
+        for _ in 0..<4 {
+            swipeUp()
+            if clientRows.firstMatch.waitToExist(timeout: 2) { return true }
+        }
+        return false
+    }
+
     /// Replaces what is in a text field: puts the cursor at its end and deletes every character before typing.
     @MainActor
     func replaceText(
         inField identifier: String, with text: String, file: StaticString = #filePath, line: UInt = #line
     ) {
         let field = textFields[identifier]
-        XCTAssertTrue(field.waitForExistence(timeout: 5), "no field \(identifier)", file: file, line: line)
+        XCTAssertTrue(field.waitToExist(timeout: 5), "no field \(identifier)", file: file, line: line)
         field.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.5)).tap()
         let current = (field.value as? String) ?? ""
         field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: current.count))
@@ -37,7 +50,7 @@ extension XCUIApplication {
     @MainActor
     func goBack() {
         let back = navigationBars.buttons.element(boundBy: 0)
-        XCTAssertTrue(back.waitForExistence(timeout: 5), "no back button")
+        XCTAssertTrue(back.waitToExist(timeout: 5), "no back button")
         back.tap()
     }
 }

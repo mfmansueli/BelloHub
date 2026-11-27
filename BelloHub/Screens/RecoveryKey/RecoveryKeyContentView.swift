@@ -5,9 +5,10 @@
 
 import SwiftUI
 
-/// The 12 words, masked until "Show with Face ID"; Save to Files and Print once revealed; the "I saved it somewhere
-/// safe" confirmation that records the date. The words are marked privacy-sensitive, so the system hides them in the
-/// app switcher, and they never go to the pasteboard.
+/// The optional backup key (D63): the 12 words, masked until "Show with Face ID", and Save to Files and Print once
+/// revealed. Nothing asks her to confirm she saved them: her key travels with her iCloud Keychain, and these words are
+/// only for an iPhone that cannot get it from there. The words are marked privacy-sensitive, so the system hides them
+/// in the app switcher, and they never go to the pasteboard.
 struct RecoveryKeyContentView: View {
     @State private var viewModel: RecoveryKeyViewModel
     @State private var fileURL: URL?
@@ -15,8 +16,10 @@ struct RecoveryKeyContentView: View {
     @Environment(\.locale) private var locale
     @Environment(\.dynamicTypeSize) private var typeSize
 
-    init(service: RecoveryKeyService, businessName: String) {
-        _viewModel = State(initialValue: RecoveryKeyViewModel(service: service, businessName: businessName))
+    init(service: RecoveryKeyService, businessName: String, toasts: ToastService? = nil) {
+        _viewModel = State(initialValue: RecoveryKeyViewModel(
+            service: service, businessName: businessName, toasts: toasts
+        ))
     }
 
     // MARK: - Body
@@ -25,12 +28,10 @@ struct RecoveryKeyContentView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.lg) {
                 Text("recoveryKey.subtitle").font(Typography.body).foregroundStyle(Palette.ink2)
-                if viewModel.done { doneNotice }
                 notices
                 wordsCard
                 if viewModel.isRevealed { exportRows }
                 whyItMatters
-                confirmation
             }
             .padding(.horizontal, Spacing.gutter)
             .padding(.top, Spacing.md)
@@ -43,11 +44,6 @@ struct RecoveryKeyContentView: View {
     }
 
     // MARK: - Sections
-
-    private var doneNotice: some View {
-        InlineNotice(style: .info, title: "recoveryKey.done.title", message: "recoveryKey.done.message")
-            .accessibilityIdentifier("recoveryKey.doneNotice")
-    }
 
     @ViewBuilder
     private var notices: some View {
@@ -129,23 +125,6 @@ struct RecoveryKeyContentView: View {
     private var whyItMatters: some View {
         SettingsSection(title: "recoveryKey.why.title") {
             Text("recoveryKey.why.message").font(Typography.body).foregroundStyle(Palette.ink2)
-        }
-    }
-
-    private var confirmation: some View {
-        VStack(alignment: .leading, spacing: Spacing.row) {
-            ListCard(dividerInset: Spacing.md) {
-                ToggleRow(
-                    title: String(interface: LocalizedStringResource("recoveryKey.confirm.title")),
-                    subtitle: String(interface: LocalizedStringResource("recoveryKey.confirm.subtitle")),
-                    isOn: $viewModel.confirmsSafe, identifier: "recoveryKey.confirmSwitch"
-                )
-                .disabled(!viewModel.isRevealed)
-            }
-            Button(action: viewModel.confirmSaved) { Text("recoveryKey.confirm.action") }
-                .buttonStyle(.belloPrimary)
-                .disabled(!viewModel.canConfirm || viewModel.done)
-                .accessibilityIdentifier("recoveryKey.confirmButton")
         }
     }
 

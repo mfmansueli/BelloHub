@@ -18,7 +18,7 @@ final class CalendarUITests: XCTestCase {
         let app = XCUIApplication.launchedForUITests(
             arguments: ["-uiSeed", "clients", "-uiCalendar", "-uiInbox", "fixtures"]
         )
-        XCTAssertTrue(app.staticTexts["home.greeting"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 10))
         app.openCalendarTab()
         XCTAssertFalse(app.calendarVisits.firstMatch.exists, "the calendar should start empty")
 
@@ -26,7 +26,7 @@ final class CalendarUITests: XCTestCase {
         let slot = app.firstTappableSlot()
         XCTAssertNotNil(slot, "no free hour could be tapped")
         slot?.tap()
-        XCTAssertTrue(app.element("newAppointment.confirmButton").waitForExistence(timeout: 5))
+        XCTAssertTrue(app.element("newAppointment.confirmButton").waitToExist(timeout: 5))
 
         // Choose the first client and the first service, then book. A time that already passed only warns.
         app.tapButton("newAppointment.client.0")
@@ -35,43 +35,119 @@ final class CalendarUITests: XCTestCase {
         confirm.tap()
 
         // She sees the booking confirmation view with details and action buttons, then taps Done:
-        XCTAssertTrue(app.element("newAppointment.booked.title").waitForExistence(timeout: 5))
+        XCTAssertTrue(app.element("newAppointment.booked.title").waitToExist(timeout: 5))
         app.swipeUp()
-        let confirmationScreenshot = app.screenshot()
-        let artifactDir = "/Users/iagoxavierdelima/.gemini/antigravity-cli/brain/4e7df6b6-10ad-47cd-bed1-92ccb7f1c743"
-        let screenshotURL = URL(fileURLWithPath: artifactDir).appendingPathComponent("ios_booking_confirmation.png")
-        try? confirmationScreenshot.pngRepresentation.write(to: screenshotURL)
         XCTAssertTrue(app.buttons["newAppointment.booked.whatsAppButton"].exists)
         XCTAssertTrue(app.buttons["newAppointment.booked.smsButton"].exists)
         app.tapButton("newAppointment.booked.doneButton")
 
         // She is back on the calendar and the appointment is there.
-        XCTAssertTrue(app.element("calendar.modePicker").waitForExistence(timeout: 5))
+        XCTAssertTrue(app.element("calendar.modePicker").waitToExist(timeout: 5))
         let visit = app.calendarVisits.firstMatch
-        XCTAssertTrue(visit.waitForExistence(timeout: 5), "the booked appointment is not in the calendar")
+        XCTAssertTrue(visit.waitToExist(timeout: 5), "the booked appointment is not in the calendar")
         let bookedLabel = visit.label
         XCTAssertFalse(bookedLabel.isEmpty, "the appointment has no spoken description")
+        // CP-04: today has a visit now, so the empty-day line gives way to the free-hour hint.
+        XCTAssertTrue(app.element("calendar.day.freeHourHint").waitToExist(timeout: 5), "no free-hour hint")
+        XCTAssertFalse(app.element("calendar.day.empty").exists)
 
         // Move it from its menu: pick the last free time offered.
         app.chooseVisitMenuItem("calendar.visit.menu.reschedule", englishLabel: "Reschedule", on: visit)
-        XCTAssertTrue(app.element("reschedule.visit").waitForExistence(timeout: 5))
+        XCTAssertTrue(app.element("reschedule.visit").waitToExist(timeout: 5))
         let times = app.chips(prefix: "reschedule.slot.")
         XCTAssertFalse(times.isEmpty, "no free time to move the appointment to")
         times.last?.tap()
         let move = app.buttons["reschedule.confirmButton"]
-        XCTAssertTrue(move.waitForExistence(timeout: 5))
+        XCTAssertTrue(move.waitToExist(timeout: 5))
         XCTAssertTrue(move.isEnabled, "the new time was not accepted")
         move.tap()
-        XCTAssertTrue(app.element("reschedule.done").waitForExistence(timeout: 5), "the move was not confirmed")
+        XCTAssertTrue(app.element("reschedule.done").waitToExist(timeout: 5), "the move was not confirmed")
         app.tapButton("reschedule.done.backButton")
 
         // It is still in her calendar: today if the new time is today, otherwise the next day.
-        XCTAssertTrue(app.element("calendar.modePicker").waitForExistence(timeout: 5))
-        if !app.calendarVisits.firstMatch.waitForExistence(timeout: 3) {
+        XCTAssertTrue(app.element("calendar.modePicker").waitToExist(timeout: 5))
+        if !app.calendarVisits.firstMatch.waitToExist(timeout: 3) {
             app.tapButton("calendar.nextButton")
         }
-        XCTAssertTrue(app.calendarVisits.firstMatch.waitForExistence(timeout: 5), "the moved appointment is gone")
+        XCTAssertTrue(app.calendarVisits.firstMatch.waitToExist(timeout: 5), "the moved appointment is gone")
         XCTAssertEqual(app.calendarVisits.count, 1)
+    }
+
+    /// AX-F1: the week grid's blocks answer in at least 24 pt on both sides (F1-02, WCAG 2.5.8), visits that overlap
+    /// included, and the toolbar's way to This week is a word, not a lone sparkle.
+    func testWeekBlocksAreAtLeast24PointsAndThisWeekHasATitle() {
+        let app = XCUIApplication.launchedForUITests(
+            arguments: ["-uiSeed", "clients", "-uiCalendar", "-uiCalendarVisits"]
+        )
+        app.openCalendarTab()
+        XCTAssertTrue(app.calendarVisits.firstMatch.waitToExist(timeout: 10), "the day has visits")
+        let weekGlance = app.buttons["calendar.weekGlanceButton"]
+        XCTAssertTrue(weekGlance.waitToExist(timeout: 5))
+        XCTAssertFalse(weekGlance.label.isEmpty, "This week has no name")
+        let modes = app.segmentedControls["calendar.modePicker"]
+        XCTAssertTrue(modes.waitToExist(timeout: 5))
+        modes.buttons.element(boundBy: 1).tap()
+        XCTAssertTrue(app.calendarVisits.firstMatch.waitToExist(timeout: 5), "the week has visits")
+        // Half a point of slack: the frames come back in floating point (23.999...), as the audit's 1 pt allows.
+        for block in app.calendarVisits.allElementsBoundByIndex where block.exists {
+            XCTAssertGreaterThanOrEqual(block.frame.width, 23.5, "\(block.identifier) is too narrow")
+            XCTAssertGreaterThanOrEqual(block.frame.height, 23.5, "\(block.identifier) is too short")
+        }
+    }
+
+    /// WORK-05: with every service switched off, New appointment is not a dead end. "Open Services" opens them in the
+    /// sheet; a service switched on there is offered as soon as she is back.
+    /// WORK-13: a block she made is listed, opens to change and can be removed from the list.
+    func testABlockIsListedOpenedAndRemoved() {
+        let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "clients", "-uiCalendar"])
+        XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 10))
+        app.openCalendarTab()
+
+        app.tapButton("calendar.moreMenu")
+        app.tapButton("calendar.blockTimeButton")
+        XCTAssertTrue(app.element("blockTime.saveButton").waitToExist(timeout: 5))
+        app.tapButton("blockTime.saveButton")
+        XCTAssertTrue(app.element("blockTime.done").waitToExist(timeout: 8), "the block was not saved")
+        app.tapButton("blockTime.done.backButton")
+
+        app.tapButton("calendar.moreMenu")
+        app.tapButton("calendar.blockListButton")
+        XCTAssertTrue(app.element("blockList.row.0").waitToExist(timeout: 8), "the block is not listed")
+        app.tapButton("blockList.row.0")
+        XCTAssertTrue(app.element("blockTime.removeButton").waitToExist(timeout: 8), "the block did not open")
+        app.tapButton("blockTime.removeButton")
+        app.tapButton("calendar.block.removeConfirm")
+        XCTAssertTrue(app.element("blockTime.removed").waitToExist(timeout: 8))
+        app.tapButton("blockTime.removed.doneButton")
+        XCTAssertTrue(app.element("blockList.empty").waitToExist(timeout: 8), "the list still shows the block")
+    }
+
+    func testNoActiveServicesOpensServicesFromNewAppointment() {
+        let app = XCUIApplication.launchedForUITests(
+            arguments: ["-uiSeed", "clients", "-uiCalendar", "-uiNoActiveServices"]
+        )
+        XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 10))
+        app.openCalendarTab()
+        let slot = app.firstTappableSlot()
+        XCTAssertNotNil(slot, "no free hour could be tapped")
+        slot?.tap()
+        XCTAssertTrue(app.element("newAppointment.service.none").waitToExist(timeout: 5))
+        XCTAssertFalse(app.buttons["newAppointment.service.0"].exists, "a switched-off service was offered")
+
+        app.swipeUp()
+        app.tapButton("newAppointment.service.openButton")
+        let row = app.element(withPrefix: "services.row.")
+        XCTAssertTrue(row.waitToExist(timeout: 5), "Services did not open")
+        row.swipeLeft()
+        let switchOn = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "services.activeAction."))
+            .firstMatch
+        XCTAssertTrue(switchOn.waitToExist(timeout: 5), "no switch-on action on the service")
+        switchOn.tap()
+        app.tapButton("newAppointment.services.doneButton")
+
+        XCTAssertTrue(app.buttons["newAppointment.service.0"].waitToExist(timeout: 5),
+                      "the service switched on is not offered")
+        XCTAssertFalse(app.element("newAppointment.service.none").exists)
     }
 
     // MARK: - Business time zone (fix-reschedule-day)
@@ -98,9 +174,9 @@ final class CalendarUITests: XCTestCase {
             arguments: ["-uiSeed", "clients", "-uiCalendar", "-uiCalendarVisits", "-uiTab", "calendar"],
             environment: ["TZ": phoneTimeZone]
         )
-        XCTAssertTrue(app.element("calendar.modePicker").waitForExistence(timeout: 10), file: file, line: line)
+        XCTAssertTrue(app.element("calendar.modePicker").waitToExist(timeout: 10), file: file, line: line)
         XCTAssertTrue(
-            app.calendarVisits.firstMatch.waitForExistence(timeout: 10), "no seeded visit today", file: file, line: line
+            app.calendarVisits.firstMatch.waitToExist(timeout: 10), "no seeded visit today", file: file, line: line
         )
         assertVisitsAreUnderTheSelectedDay(app, file: file, line: line)
 
@@ -108,7 +184,7 @@ final class CalendarUITests: XCTestCase {
         app.chooseVisitMenuItem(
             "calendar.visit.menu.reschedule", englishLabel: "Reschedule", on: app.calendarVisits.firstMatch
         )
-        XCTAssertTrue(app.element("reschedule.visit").waitForExistence(timeout: 5), file: file, line: line)
+        XCTAssertTrue(app.element("reschedule.visit").waitToExist(timeout: 5), file: file, line: line)
         let offeredDays = app.chips(prefix: "reschedule.day.")
         XCTAssertGreaterThan(offeredDays.count, 2, "too few days offered", file: file, line: line)
         offeredDays[2].tap()
@@ -117,12 +193,12 @@ final class CalendarUITests: XCTestCase {
         times.first?.tap()
         app.tapButton("reschedule.confirmButton")
         let done = app.element("reschedule.done.time")
-        XCTAssertTrue(done.waitForExistence(timeout: 5), "the move was not confirmed", file: file, line: line)
+        XCTAssertTrue(done.waitToExist(timeout: 5), "the move was not confirmed", file: file, line: line)
         let chosenDay = Self.day(of: done.label)
         app.tapButton("reschedule.done.backButton")
 
         // Go to the day she chose, by its label in the calendar, and find the visit there.
-        XCTAssertTrue(app.element("calendar.modePicker").waitForExistence(timeout: 5), file: file, line: line)
+        XCTAssertTrue(app.element("calendar.modePicker").waitToExist(timeout: 5), file: file, line: line)
         var steps = 0
         while selectedStripDay(app) != chosenDay, steps < 10 {
             app.tapButton("calendar.nextButton")
@@ -133,7 +209,7 @@ final class CalendarUITests: XCTestCase {
         )
         let moved = app.calendarVisits.matching(NSPredicate(format: "label CONTAINS %@", chosenDay))
         XCTAssertTrue(
-            moved.firstMatch.waitForExistence(timeout: 5), "the visit moved to \(chosenDay) is not under that day",
+            moved.firstMatch.waitToExist(timeout: 5), "the visit moved to \(chosenDay) is not under that day",
             file: file, line: line
         )
         assertVisitsAreUnderTheSelectedDay(app, file: file, line: line)

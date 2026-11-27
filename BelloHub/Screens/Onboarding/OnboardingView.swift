@@ -10,6 +10,8 @@ import SwiftUI
 struct OnboardingView: View {
     @State private var viewModel: OnboardingViewModel
     @Environment(\.motionPolicy) private var policy
+    /// Back on About you signs her out: asked first (ENTRY-07).
+    @State private var confirmsLeave = false
     let onExit: () -> Void
 
     init(viewModel: OnboardingViewModel, onExit: @escaping () -> Void) {
@@ -19,13 +21,23 @@ struct OnboardingView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            if viewModel.step.progressPosition != nil { header }
+            header
             stepView
                 .id(viewModel.step)
                 .transition(transition)
         }
         .background(Palette.bg)
         .animation(policy.allowsFade ? Motion.ease(Motion.Duration.fade) : nil, value: viewModel.step)
+        .confirmationDialog(
+            Text(viewModel.signInMethod == .apple ? "onb.leave.apple.title" : "onb.leave.phone.title"),
+            isPresented: $confirmsLeave, titleVisibility: .visible
+        ) {
+            Button(role: .destructive, action: onExit) { Text("more.signOut") }
+                .accessibilityIdentifier("onboarding.leaveConfirmButton")
+            Button(role: .cancel) {} label: { Text("common.cancel") }
+        } message: {
+            Text("onb.leave.message")
+        }
     }
 
     // MARK: - Header
@@ -34,14 +46,19 @@ struct OnboardingView: View {
         HStack(spacing: Spacing.sm) {
             Button(action: back) {
                 Image(icon: .back)
-                    .font(.system(size: 17, weight: .semibold))
+                    .iconFont(17, weight: .semibold)
                     .foregroundStyle(Palette.ink)
                     .frame(width: Spacing.touchTarget, height: Spacing.touchTarget)
                     .flipsForRightToLeftLayoutDirection(true)
             }
             .accessibilityLabel(Text("common.back"))
             .accessibilityIdentifier("onboarding.backButton")
-            StepProgressBar(current: viewModel.step.progressPosition ?? 0, total: OnboardingStep.counted.count)
+            // Ready has a Back too (ENTRY-07), but no place in the bar: the three counted steps are done.
+            if let position = viewModel.step.progressPosition {
+                StepProgressBar(current: position, total: OnboardingStep.counted.count)
+            } else {
+                Spacer(minLength: 0)
+            }
         }
         .padding(.horizontal, Spacing.sm)
         .padding(.trailing, Spacing.gutter - Spacing.sm)
@@ -49,7 +66,7 @@ struct OnboardingView: View {
     }
 
     private func back() {
-        if viewModel.step == .about { onExit() } else { viewModel.goBack() }
+        if viewModel.step == .about { confirmsLeave = true } else { viewModel.goBack() }
     }
 
     // MARK: - Steps
@@ -65,9 +82,9 @@ struct OnboardingView: View {
     }
 
     /// The next screen slides in from the trailing edge, and from the leading one when she goes back; with Reduce
-    /// Motion it only fades.
+    /// Motion or Prefer Cross-Fade it only fades.
     private var transition: AnyTransition {
-        guard policy.allowsMovement else { return .opacity }
+        guard policy.allowsTravel else { return .opacity }
         let enter: Edge = viewModel.isMovingForward ? .trailing : .leading
         let leave: Edge = viewModel.isMovingForward ? .leading : .trailing
         return .asymmetric(

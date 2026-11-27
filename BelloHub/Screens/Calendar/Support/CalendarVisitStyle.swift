@@ -18,6 +18,13 @@ enum CalendarVisitStyle {
         }
     }
 
+    /// Whether a block draws its status symbol. A finished visit and a no-show always do: in the week grid they had
+    /// only their wash to tell them apart (WCAG 1.4.1, daily-work 2.3). The open ones show it with Differentiate
+    /// Without Color, so the day stays as calm as before for everyone else.
+    static func showsSymbol(for status: AppointmentStatus, differentiatesWithoutColor: Bool) -> Bool {
+        differentiatesWithoutColor || status == .completed || status == .noShow
+    }
+
     /// The bar on the leading edge of a block, in the status' dot color.
     static func accent(for status: AppointmentStatus) -> Color {
         style(for: status).dot

@@ -27,6 +27,8 @@ final class BookingSettingsViewModel {
     /// Her services, for the "What clients see" preview. Empty when none or when they could not be read: the preview
     /// then uses a plain 60-minute visit.
     private(set) var services: [Service] = []
+    /// The services were read at least once, so "no active service" is a fact and not a failed read.
+    private(set) var hasReadServices = false
     /// The service the preview shows; nil is her longest active service.
     var previewServiceID: UUID?
 
@@ -40,6 +42,10 @@ final class BookingSettingsViewModel {
     let professions: [ProfessionID]
     /// Her first profession's name in the app's language ("Esthetician"), for the suggestion card.
     let professionName: String?
+
+    /// The app's toasts; nil in previews and in tests that do not look at them. The policy and address screens pushed
+    /// from here get the same one.
+    let toasts: ToastService?
 
     private let service: BookingSetupService
     private let servicesSource: (any AgendaRepository)?
@@ -56,9 +62,11 @@ final class BookingSettingsViewModel {
         clipboard: any ClipboardWriting = SystemClipboard(),
         baseURL: URL = BookingLink.defaultBaseURL,
         copiedDuration: Duration = .seconds(2),
+        toasts: ToastService? = nil,
         now: @escaping @Sendable () -> Date = { Date() }
     ) {
         self.service = service
+        self.toasts = toasts
         servicesSource = services
         editor = BookingSetupEditor(service: service)
         availability = service.availability
@@ -114,7 +122,7 @@ final class BookingSettingsViewModel {
     // MARK: - Publishing Readiness
 
     var hasConfiguredLink: Bool {
-        setup.slug != nil && !setup.slug!.isEmpty
+        !(setup.slug ?? "").isEmpty
     }
 
     var hasCompleteWorkplace: Bool {
@@ -126,9 +134,22 @@ final class BookingSettingsViewModel {
         services.contains(where: \.isActive)
     }
 
-    var isReadyToGoOnline: Bool {
-        hasConfiguredLink && hasCompleteWorkplace && hasActiveServices
+    /// Her hours are still the suggested starter week: nothing she chose (BS-18).
+    var hoursAreStarter: Bool { service.isStarterAvailability }
+
+    /// Going online would fail for lack of an active service, so the link card opens Services instead (SET-16). Only
+    /// once the services were read: before that the card keeps "Go online".
+    var needsServiceToGoOnline: Bool {
+        hasReadServices && setup.slug != nil && !hasActiveServices
     }
+
+    /// The go-online requirements (her address and an active service); the workplace is optional (D-D).
+    var isReadyToGoOnline: Bool {
+        PublishPayloads.firstPublishBlocker(slug: setup.slug, services: services) == nil
+    }
+
+    /// More active services than a page lists: Booking page says only the first ones show (SET-15).
+    var leavesServicesOut: Bool { PublishPayloads.leavesServicesOut(services) }
 
     var showsSkeleton: Bool { isLoading && !hasLoaded }
 
@@ -191,14 +212,17 @@ final class BookingSettingsViewModel {
             editor.adoptStored()
             availability = service.availability
             // The preview is a help, not the screen: services that cannot be read leave the 60-minute sample.
-            if let servicesSource { services = (try? await servicesSource.services()) ?? services }
+            if let servicesSource, let read = try? await servicesSource.services() {
+                services = read
+                hasReadServices = true
+            }
         } catch {
-            errorMessage = String(
-                localized: "bookingSetup.error.load",
+            errorMessage = String(interface: LocalizedStringResource(
+                "bookingSetup.error.load",
                 defaultValue: """
                 We could not read your booking settings. Check that your iPhone is unlocked and try again.
                 """
-            )
+            ))
         }
     }
 
@@ -207,7 +231,10 @@ final class BookingSettingsViewModel {
         editor.adoptStored()
         availability = service.availability
         Task {
-            if let servicesSource { services = (try? await servicesSource.services()) ?? services }
+            if let servicesSource, let read = try? await servicesSource.services() {
+                services = read
+                hasReadServices = true
+            }
         }
     }
 
@@ -223,20 +250,39 @@ final class BookingSettingsViewModel {
         change { $0.page.maxGuests = guests }
     }
 
-    /// Pauses bookings. `until` is the day she is back, or nil for no date.
-    func pause(until: Date?) async {
+    /// The pause sheet's button: pauses bookings, `until` the day she is back or nil for no date. Returns whether it
+    /// was saved. On a failure the sheet stays open with the error; on success it closes and the toast offers Undo,
+    /// which opens bookings again (the switch stays the lasting way back).
+    @discardableResult
+    func pause(until: Date?) async -> Bool {
         let current = now()
         let zone = timeZone
-        await editor.apply { $0.page = BookingPause.pausing($0.page, until: until, now: current, timeZone: zone) }
+        let paused = await editor.apply {
+            $0.page = BookingPause.pausing($0.page, until: until, now: current, timeZone: zone)
+        }
+        if paused {
+            toasts?.showOnReturn(
+                BookingSettingsToast.bookingsPaused.message,
+                action: ToastAction(.undo) { [weak self] in Task { await self?.resume() } }
+            )
+        }
+        return paused
     }
 
+    /// The switch and "Open bookings again": the card changes in place, so the result is said to VoiceOver.
     func resume() async {
-        await editor.apply { $0.page = BookingPause.resuming($0.page) }
+        if await editor.autosave({ $0.page = BookingPause.resuming($0.page) }, toasts: toasts) {
+            toasts?.announce(BookingSettingsToast.bookingsOpen.message, haptic: true)
+        }
     }
 
     /// Changes the return date of a pause that is already on; nil removes it.
     func setReturnDate(_ date: Date?) async {
-        await pause(until: date)
+        let current = now()
+        let zone = timeZone
+        await editor.autosave({
+            $0.page = BookingPause.pausing($0.page, until: date, now: current, timeZone: zone)
+        }, toasts: toasts)
     }
 
     // MARK: - Rules that live in her availability
@@ -269,6 +315,7 @@ final class BookingSettingsViewModel {
         guard let link else { return }
         clipboard.write(link.url.absoluteString)
         copiedLink = true
+        toasts?.announce(SettingsToastText.linkCopied, haptic: true)
         copiedTask?.cancel()
         copiedTask = Task { [copiedDuration] in
             try? await Task.sleep(for: copiedDuration)
@@ -285,10 +332,12 @@ final class BookingSettingsViewModel {
     // MARK: - Private
 
     private func change(_ edit: @escaping (inout BookingSetup) -> Void) {
-        Task { await editor.apply(edit) }
+        Task { await editor.autosave(edit, toasts: toasts) }
     }
 
-    private func changeAvailability(_ edit: (inout AvailabilitySettings) -> Void) async {
+    /// Saves a rule that lives in her availability. A failure puts the rule back; with `toasts` it says so with Try
+    /// again, which applies the same edit again, instead of the notice at the top.
+    private func changeAvailability(_ edit: @escaping (inout AvailabilitySettings) -> Void) async {
         var updated = availability
         edit(&updated)
         guard updated != availability else { return }
@@ -298,10 +347,14 @@ final class BookingSettingsViewModel {
             try await service.saveAvailability(updated)
         } catch {
             availability = service.availability
-            availabilityErrorMessage = String(
-                localized: "bookingSetup.error.save",
-                defaultValue: "We could not save this change. Check that your iPhone has space and try again."
-            )
+            if let toasts {
+                toasts.showSaveFailed { [weak self] in await self?.changeAvailability(edit) }
+            } else {
+                availabilityErrorMessage = String(interface: LocalizedStringResource(
+                    "bookingSetup.error.save",
+                    defaultValue: "We could not save this change. Check that your iPhone has space and try again."
+                ))
+            }
         }
     }
 }

@@ -4,11 +4,13 @@ import { iso } from '../contracts/common.js';
 import * as contract from '../contracts/public.js';
 import { findBookingByToken, tokenHash } from '../lib/bookingAccess.js';
 import { clientActions } from '../lib/clientActions.js';
-import type { BusinessLocationDoc, ContactDoc, IntakeFormDoc, PublicProfileDoc, RescheduleRequestDoc } from '../lib/docs.js';
+import type { BusinessLocationDoc, ContactDoc, IntakeFormDoc, RescheduleRequestDoc } from '../lib/docs.js';
+import { ACTIVE_BOOKING_STATUSES } from '../lib/docs.js';
 import { AppError } from '../lib/errors.js';
+import { profileFor } from '../lib/movedSlug.js';
 import { consumeRates } from '../lib/rateLimit.js';
 import { shownLocation } from '../lib/location.js';
-import { intakeIsCurrent } from '../lib/rules.js';
+import { intakeIsCurrent, lateCancelCounts } from '../lib/rules.js';
 import { dataOf, ms, msOpt, plainReader, refs } from '../lib/store.js';
 
 /**
@@ -27,17 +29,20 @@ export const getBooking = defineUseCase({
     const now = deps.now();
     const r = refs(deps.db);
     const { id, data: booking } = await findBookingByToken(plainReader, deps.db, input.token, now);
-    const [profileSnap, contactSnap, intakeSnap, requestSnap, locationSnap] = await Promise.all([
-      r.profile(booking.slug).get(),
+    const [profile, contactSnap, intakeSnap, requestSnap, locationSnap] = await Promise.all([
+      // D62-10: a booking made under an address she left reads the page that address leads to now.
+      profileFor(plainReader, deps.db, booking.slug),
       r.contact(booking.ownerUid, booking.phoneHash).get(),
       r.intakeForm(booking.ownerUid).get(),
       r.rescheduleRequest(id).get(),
       r.businessLocation(booking.ownerUid).get()
     ]);
-    const profile = dataOf<PublicProfileDoc>(profileSnap);
     if (!profile) throw new AppError('NOT_FOUND');
     const contact = dataOf<ContactDoc>(contactSnap);
-    const request = dataOf<RescheduleRequestDoc>(requestSnap);
+    // JOURNEY-16: a request is shown only while its visit is active and still at the time it asked to move from.
+    const stored = dataOf<RescheduleRequestDoc>(requestSnap);
+    const request =
+      stored && ACTIVE_BOOKING_STATUSES.includes(booking.status) && ms(stored.currentStart) === ms(booking.startsAt) ? stored : undefined;
     const actions = clientActions(booking, now);
     const confirmedAt = msOpt(booking.clientConfirmedAt);
     const intakePublished = dataOf<IntakeFormDoc>(intakeSnap) !== undefined;
@@ -46,7 +51,9 @@ export const getBooking = defineUseCase({
 
     return {
       bookingId: id,
-      status: booking.status === 'completed' ? ('confirmed' as const) : booking.status,
+      // JOURNEY-04: `completed` only after her close (closeBookingByOwner); a past visit she has not closed stays
+      // `confirmed`, so the page never reads "Completed" from the clock.
+      status: booking.status,
       phase: actions.phase,
       slug: booking.slug,
       professional: {
@@ -63,9 +70,10 @@ export const getBooking = defineUseCase({
       timeZoneID: booking.timeZoneID,
       serverTime: iso(now),
       client: { name: booking.client.name },
+      contact: { hasEmail: Boolean(booking.client.email), hasPhone: booking.client.phone.length > 0 },
       policy: booking.policy,
       rulesText: booking.rulesText ?? profile.rulesText,
-      lateCancelCounts: booking.noShowPolicy ? booking.noShowPolicy.isOn && booking.noShowPolicy.lateCancelCounts : false,
+      lateCancelCounts: lateCancelCounts(booking.noShowPolicy),
       ...(booking.noShowPolicy?.isOn ? { noShowLimit: booking.noShowPolicy.limit } : {}),
       actions: {
         cancel: actions.cancel,

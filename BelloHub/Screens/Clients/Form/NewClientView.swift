@@ -7,32 +7,39 @@ import SwiftUI
 
 /// 4.2 NewClient, as a sheet: name, WhatsApp, email, tags and the private note, with the free-registration counter and
 /// a way to import many people at once. Saving goes through the registration gate: it can open the new client's
-/// profile, point at a client who already has the number, or show the paywall. "Send my booking link" and "Save and
-/// book appointment" arrive with the booking link (S8) and the calendar (S6) and are not drawn until then.
+/// profile, point at a client who already has the number, or show the paywall. Opened from the Clients tab it also
+/// offers "Save and book" (CLI-18): the client is saved and New appointment opens for her; from New appointment, the
+/// save already goes back to the booking, so it is not offered there.
 struct NewClientView: View {
     let onFinish: (ClientFormViewModel.Finish) -> Void
     let onOpenExisting: (UUID) -> Void
     /// "View clients" at the end of an import: closes this sheet too.
     let onViewClients: () -> Void
+    /// "Save and book": nil hides the button.
+    var onSaveAndBook: ((UUID) -> Void)?
 
     @State private var viewModel: ClientFormViewModel
     @State private var showsImport = false
     @State private var confirmsDiscard = false
+    /// She pressed "Save and book": the save, also one that goes on after the paywall, ends in New appointment.
+    @State private var booksAfterSave = false
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
     @Environment(ProfileService.self) private var profile
 
     init(
         vault: VaultService, profile: ProfileService, registrar: any ClientRegistering, regions: RegionCatalog,
+        toasts: ToastService? = nil,
         onFinish: @escaping (ClientFormViewModel.Finish) -> Void, onOpenExisting: @escaping (UUID) -> Void,
-        onViewClients: @escaping () -> Void
+        onViewClients: @escaping () -> Void, onSaveAndBook: ((UUID) -> Void)? = nil
     ) {
         _viewModel = State(initialValue: ClientFormViewModel(
-            mode: .new, registrar: registrar, vault: vault, profile: profile, regions: regions
+            mode: .new, registrar: registrar, vault: vault, profile: profile, regions: regions, toasts: toasts
         ))
         self.onFinish = onFinish
         self.onOpenExisting = onOpenExisting
         self.onViewClients = onViewClients
+        self.onSaveAndBook = onSaveAndBook
     }
 
     var body: some View {
@@ -64,14 +71,21 @@ struct NewClientView: View {
                 ToolbarItem(placement: .cancellationAction) {
                     Button(action: cancel) { Text("common.cancel") }
                         .accessibilityIdentifier("newClient.cancelButton")
+                        .keyboardShortcut(.cancelAction)
                 }
             }
             .safeAreaInset(edge: .bottom) { saveBar }
         }
+        // A tag that could not be added, or a plan still missing after the paywall, is said here while it stays open.
+        .toastHost(inPresentation: true)
+        // Saved: the new profile that opens is the result (C04); the haptic says it as the sheet closes.
+        .sensoryFeedback(.success, trigger: viewModel.finish) { _, new in
+            if case .registered = new { true } else { false }
+        }
         .presentationDetents([.large])
         .presentationBackground(Palette.bg)
         .interactiveDismissDisabled(viewModel.isDirty)
-        .sheet(isPresented: $model.showsPaywall) { PaywallSheet() }
+        .sheet(isPresented: $model.showsPaywall, onDismiss: viewModel.paywallClosed) { PaywallSheet() }
         .sheet(isPresented: $showsImport) {
             ImportClientsView(onViewClients: {
                 showsImport = false
@@ -91,7 +105,12 @@ struct NewClientView: View {
             Text(viewModel.errorMessage ?? "")
         }
         .onChange(of: viewModel.finish) { _, finish in
-            if let finish { onFinish(finish) }
+            guard let finish else { return }
+            if booksAfterSave, case .registered(let id) = finish, let onSaveAndBook {
+                onSaveAndBook(id)
+            } else {
+                onFinish(finish)
+            }
         }
         .task { await viewModel.refreshUsage() }
     }
@@ -109,19 +128,31 @@ struct NewClientView: View {
     }
 
     private var saveBar: some View {
-        Button { viewModel.save() } label: {
-            HStack(spacing: Spacing.sm) {
-                // The check draws beside the label as the sheet closes: saved, with a success haptic.
-                if case .registered = viewModel.finish { InlineCheck(color: Palette.onAction) }
+        VStack(spacing: Spacing.sm) {
+            Button {
+                booksAfterSave = false
+                viewModel.save()
+            } label: {
                 Text("clientForm.save")
             }
-        }
             .buttonStyle(.belloPrimary)
             .disabled(!viewModel.canSave)
-            .padding(.horizontal, Spacing.gutter)
-            .padding(.vertical, Spacing.md)
-            .background(Palette.bg)
             .accessibilityIdentifier("newClient.saveButton")
+            if onSaveAndBook != nil {
+                Button {
+                    booksAfterSave = true
+                    viewModel.save()
+                } label: {
+                    Label { Text("clientForm.saveAndBook") } icon: { Image(icon: .calendar) }
+                }
+                .buttonStyle(.belloSecondary)
+                .disabled(!viewModel.canSave)
+                .accessibilityIdentifier("newClient.saveAndBookButton")
+            }
+        }
+        .padding(.horizontal, Spacing.gutter)
+        .padding(.vertical, Spacing.md)
+        .background(Palette.bg)
     }
 
     // MARK: - Actions

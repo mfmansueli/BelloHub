@@ -19,7 +19,7 @@ struct ClientMessageViewModelTests {
 
     private func makeRig(
         kind: ClientMessageRequest.Kind = .winBack, client: Client? = nil,
-        sender: FakeMessageSender = FakeMessageSender()
+        sender: FakeMessageSender = FakeMessageSender(), onlineBooking: FakeOnlineBookingSwitching? = nil
     ) async throws -> Rig {
         let world = try await CalendarWorld.make()
         let target = client ?? world.ana
@@ -27,7 +27,7 @@ struct ClientMessageViewModelTests {
         let model = ClientMessageViewModel(
             request: ClientMessageRequest(clientID: target.id, kind: kind), appointments: world.appointments,
             vault: world.vault, profile: world.profile, setup: world.bookingSetup, messages: messages,
-            now: { TestClock.now }
+            onlineBooking: onlineBooking, now: { TestClock.now }
         )
         return Rig(model: model, messages: messages, sender: sender, world: world)
     }
@@ -85,6 +85,19 @@ struct ClientMessageViewModelTests {
         #expect(text.contains("Beatriz"))
     }
 
+    @Test("From the record, her quick replies that need no visit are offered and fill the text (CLI-21)")
+    func generalOffersQuickReplies() async throws {
+        let rig = try await makeRig(kind: .general)
+        await rig.model.loadAsync()
+
+        let reply = try #require(rig.model.replies.first, "no quick reply offered")
+        #expect(rig.model.replies.allSatisfy { !$0.text.contains("{time}") && !$0.text.contains("{date}") })
+        rig.model.select(reply)
+
+        #expect(rig.model.selectedReplyID == reply.id)
+        #expect(!rig.model.draft.isEmpty && !rig.model.draft.contains("{name}"))
+    }
+
     @Test("An empty message cannot be opened")
     func emptyDraft() async throws {
         let rig = try await makeRig()
@@ -124,5 +137,49 @@ struct ClientMessageViewModelTests {
         await model.loadAsync()
 
         #expect(model.errorMessage != nil && !model.isLoading)
+    }
+
+    @Test("A client paused for no-shows gets the text without the booking page; Start the count again brings it back")
+    func pausedClient() async throws {
+        let switching = FakeOnlineBookingSwitching()
+        let rig = try await makeRig(onlineBooking: switching)
+        var setup = rig.world.bookingSetup.setup
+        setup.slug = "maria-silva"
+        setup.noShow = NoShowPolicy(isOn: true, limit: 1, action: .pauseOnline, lateCancelCounts: false,
+                                    countingMonths: 12)
+        try await rig.world.bookingSetup.saveSetup(setup)
+        try await rig.world.repository.save(
+            makeVisit(clientID: rig.world.ana.id, start: TestClock.days(-10), status: .noShow, serviceName: "Peeling")
+        )
+
+        await rig.model.loadAsync()
+
+        #expect(rig.model.pause == .noShowLimit)
+        #expect(rig.model.showsPause)
+        #expect(!rig.model.draft.contains("maria-silva"), "a paused client is not sent the booking page")
+
+        await rig.model.liftPauseAsync()
+
+        #expect(rig.model.pause == nil)
+        #expect(rig.model.draft.contains("maria-silva"), "the link is back once the count starts again")
+        #expect(switching.allowedAgain == [rig.world.ana.phoneE164].compactMap { $0 })
+        let saved = try await rig.world.repository.client(id: rig.world.ana.id)
+        #expect(saved?.noShowCountResetAt == TestClock.now)
+    }
+
+    @Test("A client with online booking stopped gets the text without the booking page")
+    func stoppedClient() async throws {
+        let rig = try await makeRig()
+        var setup = rig.world.bookingSetup.setup
+        setup.slug = "maria-silva"
+        try await rig.world.bookingSetup.saveSetup(setup)
+        var ana = rig.world.ana
+        ana.onlineBookingStopped = true
+        _ = try await rig.world.repository.save(ana)
+
+        await rig.model.loadAsync()
+
+        #expect(rig.model.pause == .stopped)
+        #expect(!rig.model.draft.contains("maria-silva"))
     }
 }

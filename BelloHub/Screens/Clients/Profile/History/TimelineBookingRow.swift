@@ -15,27 +15,39 @@ struct TimelineBookingRow: View {
     /// Present for a completed booking with no record: opens the visit flow for it.
     var onRecord: (() -> Void)?
     @Environment(\.locale) private var locale
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    /// The icon column, scaled with the row's text with no AX3 cap: the icon sits in the line it belongs to.
+    @ScaledMetric(relativeTo: .subheadline) private var iconColumn: CGFloat = 28
 
     var body: some View {
         HStack(alignment: .center, spacing: Spacing.row) {
             Image(icon: icon)
-                .font(.system(size: 15, weight: .medium))
+                .font(Typography.metaStrong)
                 .foregroundStyle(iconColor)
-                .frame(width: 28)
+                .frame(width: iconColumn)
                 .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: Spacing.xxs) {
-                Text(verbatim: "\(formatters.recentDate(appointment.startsAt, now: now)) · \(appointment.serviceName)")
-                    .font(Typography.meta)
-                    .foregroundStyle(ink)
-                Text(statusText)
-                    .font(Typography.metaStrong)
-                    .foregroundStyle(ink)
-            }
-            Spacer(minLength: Spacing.sm)
-            if let onRecord {
-                Button(action: onRecord) { Text("clientRecord.pending.fill") }
-                    .buttonStyle(.belloChip(selected: false))
-                    .accessibilityIdentifier("clientRecord.pending.fill.\(appointment.id.uuidString)")
+            // At accessibility sizes the fill-in chip goes under the text, so neither is squeezed; otherwise the chip
+            // keeps its own width and the day and service wrap beside it.
+            let layout = dynamicTypeSize.isAccessibilitySize
+                ? AnyLayout(VStackLayout(alignment: .leading, spacing: Spacing.sm))
+                : AnyLayout(HStackLayout(alignment: .center, spacing: Spacing.row))
+            layout {
+                VStack(alignment: .leading, spacing: Spacing.xxs) {
+                    Text(verbatim: "\(formatters.recentDate(appointment.startsAt, now: now)) · "
+                        + appointment.serviceName)
+                        .font(Typography.meta)
+                        .foregroundStyle(ink)
+                    Text(statusText)
+                        .font(Typography.metaStrong)
+                        .foregroundStyle(ink)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                if let onRecord {
+                    Button(action: onRecord) { Text("clientRecord.pending.fill") }
+                        .buttonStyle(.belloChip(selected: false))
+                        .fixedSize(horizontal: true, vertical: false)
+                        .accessibilityIdentifier("clientRecord.pending.fill.\(appointment.id.uuidString)")
+                }
             }
         }
         .padding(.horizontal, Spacing.md)

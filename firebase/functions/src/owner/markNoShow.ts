@@ -2,6 +2,7 @@ import { defineUseCase, ownerUid } from '../app/UseCase.js';
 import { RATE } from '../config/limits.js';
 import { instantMs } from '../contracts/common.js';
 import * as contract from '../contracts/owner.js';
+import { clearAttempt } from '../lib/bookingAttempts.js';
 import { marksOf, withMark, withoutMark, writeContact } from '../lib/contacts.js';
 import type { AvailabilityDoc, ContactDoc } from '../lib/docs.js';
 import { phoneHashOf } from '../lib/emailProof.js';
@@ -15,7 +16,8 @@ import { runTransaction } from '../lib/tx.js';
 /**
  * Her own no-show markings, pushed by the app (docs/11 section 2): the server counts them per professional and per
  * phone, within the policy's counting months, to apply "approve new bookings" or "pause online" (D13). Marks are
- * idempotent by id, "forgive" removes one, "reset" starts the count from zero. No names, no content.
+ * idempotent by id, "forgive" removes one, "unmark" removes one she undid and puts its booking back to confirmed (WORK-06),
+ * "reset" starts the count from zero. No names, no content.
  */
 export const markNoShow = defineUseCase({
   name: 'markNoShow',
@@ -44,6 +46,13 @@ export const markNoShow = defineUseCase({
         }
       } else if (input.action === 'forgive') {
         patch = { marks: withoutMark(contact?.marks, input.markId ?? '') };
+      } else if (input.action === 'unmark') {
+        // WORK-06: she undid the mark right after making it. The count forgets it and the booking is confirmed again,
+        // so the client's page no longer says "missed".
+        patch = { marks: withoutMark(contact?.marks, input.markId ?? '') };
+        if (booking?.data.status === 'noShow') {
+          tx.update(booking.ref, { status: 'confirmed', updatedAt: ts(now) });
+        }
       } else {
         patch = { noShowResetAt: ts(now) };
       }
@@ -60,6 +69,8 @@ export const markNoShow = defineUseCase({
       } as const;
       return countedNoShows(policy, marksOf(updated), msOpt(updated.noShowResetAt), now);
     });
+    // JOURNEY-07 (SV-03): she started the count again, so a note that this client tried while paused is done with.
+    if (input.action === 'reset') await clearAttempt(deps, uid, phoneHash);
     return { counted };
   }
 });

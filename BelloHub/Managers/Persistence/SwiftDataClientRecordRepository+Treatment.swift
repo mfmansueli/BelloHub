@@ -9,7 +9,14 @@ extension SwiftDataClientRecordRepository {
     /// Reads the clear part only: Home, Alerts and the notifications ask on every change, and none of them needs (or
     /// may hold) the clinical text. An item whose clear part cannot be read is left out.
     func recordMarks() throws -> [RecordMark] {
-        try items(kind: .treatmentRecord).compactMap { try? VaultCoding.plainPart(RecordMark.self, from: $0.plain) }
+        let marks = try items(kind: .treatmentRecord).compactMap {
+            try? VaultCoding.plainPart(RecordMark.self, from: $0.plain)
+        }
+        // Clear parts only: a visit-day correction keeps its new day in the clear (FT-03).
+        let corrections = try items(kind: .correction).compactMap {
+            try? VaultCoding.plainPart(RecordCorrectionMark.self, from: $0.plain)
+        }
+        return RecordMark.applying(corrections, to: marks)
     }
 
     func records(for clientID: UUID) throws -> [TreatmentRecord] {
@@ -68,6 +75,22 @@ extension SwiftDataClientRecordRepository {
         }
         try upsert(stored)
         try commit()
+    }
+
+    func setFollowUp(incidentID: UUID, needsFollowUp: Bool) throws {
+        guard let found = try item(kind: .incident, id: incidentID) else { throw VaultRepositoryError.notFound }
+        var incident = try value(Incident.self, from: found)
+        guard incident.needsFollowUp != needsFollowUp else { return }
+        incident.needsFollowUp = needsFollowUp
+        try upsert(incident)
+        try commit()
+    }
+
+    /// The clear part only, like `recordMarks()`: the queue asks on every change and never needs the note's text.
+    func openFollowUps() throws -> [IncidentFollowUpMark] {
+        try items(kind: .incident)
+            .compactMap { try? VaultCoding.plainPart(IncidentFollowUpMark.self, from: $0.plain) }
+            .filter(\.needsFollowUp)
     }
 
     func photos(for clientID: UUID) throws -> [Photo] {

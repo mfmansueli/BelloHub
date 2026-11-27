@@ -11,22 +11,22 @@ import Testing
 struct PermissionServiceTests {
     @Test("Nothing is asked until it is asked, and an answer is remembered")
     func requests() async {
-        let provider = FakePermissionProvider(answers: [.microphone: .granted, .camera: .denied])
+        let provider = FakePermissionProvider(answers: [.notifications: .granted, .camera: .denied])
         let service = PermissionService(provider: provider)
-        #expect(service.status(of: .microphone) == .notDetermined)
+        #expect(service.status(of: .notifications) == .notDetermined)
 
-        let microphone = await service.request(.microphone)
+        let notifications = await service.request(.notifications)
         let camera = await service.request(.camera)
 
-        #expect(microphone == .granted && camera == .denied)
-        #expect(service.status(of: .microphone) == .granted)
+        #expect(notifications == .granted && camera == .denied)
+        #expect(service.status(of: .notifications) == .granted)
         #expect(service.status(of: .camera) == .denied)
         #expect(service.status(of: .contacts) == .notDetermined)
-        #expect(provider.requested == [.microphone, .camera])
+        #expect(provider.requested == [.notifications, .camera])
     }
 
-    @Test("The permissions are asked in the order of the onboarding pages")
+    @Test("The permissions are asked in the order of the onboarding pages, with no microphone until voice ships (D83)")
     func order() {
-        #expect(PermissionKind.allCases == [.microphone, .notifications, .camera, .contacts])
+        #expect(PermissionKind.allCases == [.notifications, .camera, .contacts])
     }
 }

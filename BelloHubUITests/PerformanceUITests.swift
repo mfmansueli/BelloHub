@@ -27,7 +27,7 @@ final class PerformanceUITests: XCTestCase {
             let app = XCUIApplication()
             app.launchArguments += ["-uiTesting", "-uiSeed", "onboarded"]
             app.launch()
-            _ = app.tab(0).waitForExistence(timeout: 20)
+            _ = app.tab(0).waitToExist(timeout: 20)
             app.terminate()
         }
     }
@@ -41,7 +41,7 @@ final class PerformanceUITests: XCTestCase {
             let app = XCUIApplication()
             app.launchArguments += ["-uiTesting"]
             app.launch()
-            _ = app.buttons["welcome.phoneButton"].waitForExistence(timeout: 20)
+            _ = app.buttons["welcome.phoneButton"].waitToExist(timeout: 20)
             app.terminate()
         }
     }
@@ -51,8 +51,8 @@ final class PerformanceUITests: XCTestCase {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiPerfClients", "2000"])
         app.openClientsTab()
         let list = app.element("clients.list")
-        XCTAssertTrue(list.waitForExistence(timeout: 60), "no client list")
-        XCTAssertTrue(app.clientRows.firstMatch.waitForExistence(timeout: 60), "no client row")
+        XCTAssertTrue(list.waitToExist(timeout: 60), "no client list")
+        XCTAssertTrue(app.clientRows.firstMatch.waitToExist(timeout: 60), "no client row")
         let options = XCTMeasureOptions()
         options.iterationCount = 5
         options.invocationOptions = [.manuallyStop]
@@ -69,17 +69,17 @@ final class PerformanceUITests: XCTestCase {
     func testSearchingTwoThousandClients() {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiPerfClients", "2000"])
         app.openClientsTab()
-        XCTAssertTrue(app.clientRows.firstMatch.waitForExistence(timeout: 60), "no client row")
+        XCTAssertTrue(app.clientRows.firstMatch.waitToExist(timeout: 60), "no client row")
         app.swipeDown()
         let field = app.searchFields.firstMatch
-        XCTAssertTrue(field.waitForExistence(timeout: 10), "no search field")
+        XCTAssertTrue(field.waitToExist(timeout: 10), "no search field")
         field.tap()
         let search = XCTOSSignpostMetric(subsystem: "app.bellohub", category: "performance", name: "clientSearch")
         let options = XCTMeasureOptions()
         options.iterationCount = 5
         measure(metrics: [search], options: options) {
             field.typeText("9")
-            _ = app.clientRows.firstMatch.waitForExistence(timeout: 5)
+            _ = app.clientRows.firstMatch.waitToExist(timeout: 5)
             field.typeText(XCUIKeyboardKey.delete.rawValue)
         }
     }
@@ -89,12 +89,12 @@ final class PerformanceUITests: XCTestCase {
         let app = XCUIApplication.launchedForUITests(arguments: [
             "-uiSeed", "clientWithHealth", "-uiPerfPhotos", "200", "-uiRoute", "recordHistory"
         ])
-        XCTAssertTrue(app.element("recordHistory.overview").waitForExistence(timeout: 120), "no record history")
+        XCTAssertTrue(app.element("recordHistory.overview").waitToExist(timeout: 120), "no record history")
         // The screen may load before the 200 photos are seeded: pull to refresh until the strip has photos. The strip
         // is found through its photos (the section's identifier is passed down to its children).
         let photos = app.descendants(matching: .any)
             .matching(NSPredicate(format: "identifier BEGINSWITH 'recordHistory.photo.'"))
-        for _ in 0..<12 where !photos.firstMatch.waitForExistence(timeout: 5) {
+        for _ in 0..<12 where !photos.firstMatch.waitToExist(timeout: 5) {
             app.element("recordHistory.overview").swipeDown()
         }
         let strip = photos.firstMatch

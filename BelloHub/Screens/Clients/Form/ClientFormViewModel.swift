@@ -8,7 +8,8 @@ import Observation
 
 /// State and actions of the new-client sheet (4.2) and the edit-client screen (4.3), which are one form with two
 /// modes. A client is only ever saved through the registration gate (`ClientRegistering.register`, D42): a new one is
-/// counted, an edit never is. The rules (validation, normalization, what counts as unsaved) are `ClientFormRules`.
+/// counted, an edit never is. The rules (validation, normalization, what counts as unsaved) are `ClientFormRules`; the
+/// words of its toasts are `ClientFormFeedback` (toasts.md 2.4: an edit pops back, so the toast says what happened).
 @MainActor
 @Observable
 final class ClientFormViewModel {
@@ -42,6 +43,8 @@ final class ClientFormViewModel {
     private(set) var duplicateClientID: UUID?
     /// The free registrations are used: the paywall sheet is up.
     var showsPaywall = false
+    /// The paywall came up for the save she pressed: when it closes with a plan, that save goes on (CLI-13).
+    private var savesAfterPaywall = false
 
     private let registrar: any ClientRegistering
     private let vault: VaultService
@@ -49,6 +52,9 @@ final class ClientFormViewModel {
     private let rules: ClientFormRules
     private let now: @Sendable () -> Date
     private let makeID: @Sendable () -> UUID
+    private let toasts: ToastService?
+    /// Whether the outbound queue already waits for the network; nil without a booking server (nothing goes out).
+    private let networkWaits: (@MainActor () -> Bool)?
     private let newClientID: UUID
     private var initial = ClientFormDraft()
     private var duplicatePhone = ""
@@ -59,10 +65,14 @@ final class ClientFormViewModel {
         vault: VaultService,
         profile: ProfileService,
         regions: RegionCatalog = RegionCatalog(presets: []),
+        toasts: ToastService? = nil,
+        networkWaits: (@MainActor () -> Bool)? = nil,
         now: @escaping @Sendable () -> Date = { Date() },
         makeID: @escaping @Sendable () -> UUID = { UUID() }
     ) {
         self.mode = mode
+        self.toasts = toasts
+        self.networkWaits = networkWaits
         self.registrar = registrar
         self.vault = vault
         self.profile = profile
@@ -98,7 +108,6 @@ final class ClientFormViewModel {
         shown.lazy.compactMap { if case .phone(let failure) = $0 { failure } else { nil } }.first
     }
     var phoneMismatch: Bool { shown.contains(.phoneMismatch) }
-    var emailMissing: Bool { shown.contains(.emailMissing) }
     var emailIssue: ClientFormRules.Issue? { shown.first { $0 == .emailInvalid } }
     var emailMismatch: Bool { shown.contains(.emailMismatch) }
     var birthdayProblem: BirthdayInput.Problem? {
@@ -159,7 +168,8 @@ final class ClientFormViewModel {
     }
 
     /// "+ New tag": saves the tag in the business setup and selects it for this client. A name she already has selects
-    /// the existing tag instead of making a twin.
+    /// the existing tag instead of making a twin. A failure is a toast (the form stays as it was), not the "could not
+    /// load" alert it used to raise (C07).
     func addTag(named name: String) async {
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return }
@@ -168,7 +178,7 @@ final class ClientFormViewModel {
             if !draft.tagIDs.contains(existing.id) { draft.tagIDs.append(existing.id) }
             return
         }
-        guard let repository = vault.repository else { return fail() }
+        guard let repository = vault.repository else { return tagFailed() }
         let position = (profile.tags.map(\.position).max() ?? -1) + 1
         let tag = Tag(
             id: makeID(), name: trimmed, colorToken: ClientFormRules.tagColorToken(forPosition: position),
@@ -177,10 +187,10 @@ final class ClientFormViewModel {
         do {
             try await repository.save(tag)
             await profile.load()
-            guard profile.tags.contains(where: { $0.id == tag.id }) else { return fail() }
+            guard profile.tags.contains(where: { $0.id == tag.id }) else { return tagFailed() }
             draft.tagIDs.append(tag.id)
         } catch {
-            fail()
+            tagFailed()
         }
     }
 
@@ -200,18 +210,45 @@ final class ClientFormViewModel {
         Task { await persist(archiving: archived) }
     }
 
+    func setArchivedAsync(_ archived: Bool) async {
+        await persist(archiving: archived)
+    }
+
     func dismissError() {
         errorMessage = nil
+    }
+
+    /// The paywall closed (CLI-13). With a plan bought there, the save she started goes on by itself and her profile
+    /// opens; closed without one, the form stays as she left it and the paywall does not come back on its own.
+    func paywallClosed() {
+        Task { await paywallClosedAsync() }
+    }
+
+    func paywallClosedAsync() async {
+        guard savesAfterPaywall else { return }
+        savesAfterPaywall = false
+        await registrar.refreshUsage()
+        // Closed with still no plan: say so, or Save looks like it did nothing (C06). The form stays as she left it.
+        guard !(await registrar.needsPlanForNewClient()) else {
+            toasts?.show(.notAdded)
+            return
+        }
+        await persist(archiving: nil, opensPaywall: false)
     }
 
     // MARK: - Private
 
     private var shown: [ClientFormRules.Issue] { showsValidation ? issues : [] }
 
-    private func persist(archiving archived: Bool?) async {
+    private func persist(archiving archived: Bool?, opensPaywall: Bool = true) async {
         guard !isSaving else { return }
         showsValidation = true
-        guard let client = clientToSave(archiving: archived) else { return }
+        guard let client = clientToSave(archiving: archived) else {
+            // Archive and Restore close their dialog before saving: without a word, a field with a problem higher up
+            // made them do nothing at all (CLI-11). Save needs none, the fields say what is wrong.
+            reportInvalidFields(archiving: archived)
+            return
+        }
         isSaving = true
         errorMessage = nil
         defer { isSaving = false }
@@ -227,11 +264,15 @@ final class ClientFormViewModel {
             case .registered:
                 finish = .registered(client.id)
             case .updated:
-                finish = finishAfterUpdate(of: client, archiving: archived)
+                let ending = finishAfterUpdate(of: client, archiving: archived)
+                toastAfterUpdate(ending, saved: client)
+                finish = ending
             case .duplicate(let existingID):
                 duplicateClientID = existingID
                 duplicatePhone = draft.phone.trimmingCharacters(in: .whitespacesAndNewlines)
             case .needsSubscription:
+                guard opensPaywall else { return }
+                savesAfterPaywall = true
                 showsPaywall = true
             }
         } catch {
@@ -277,5 +318,57 @@ final class ClientFormViewModel {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = profile.profile.flatMap { TimeZone(identifier: $0.timeZoneID) } ?? .current
         return calendar
+    }
+}
+
+// MARK: - Toasts
+
+extension ClientFormViewModel {
+    /// An edit's fields can be scrolled out of view: the toast points at them (C08). Without the service, Archive and
+    /// Restore keep their alert.
+    private func reportInvalidFields(archiving archived: Bool?) {
+        if let toasts, !isNew {
+            toasts.show(.checkFields)
+        } else if archived != nil {
+            errorMessage = String(interface: LocalizedStringResource("clientForm.error.fixFields"))
+        }
+    }
+
+    private func tagFailed() {
+        guard let toasts else { return fail() }
+        toasts.show(.tagFailed)
+    }
+
+    /// The edit screen pops back as the toast shows. Archive offers Undo (6 s; Restore in Archived stays after it),
+    /// which saves her back with the same form; the Undo's own result is only a restore.
+    private func toastAfterUpdate(_ ending: Finish, saved client: Client) {
+        guard let toasts, let original else { return }
+        switch ending {
+        case .archived:
+            // A strong capture on purpose: the edit screen (and its weak references) is gone by the time she taps
+            // Undo; the toast's `clear()` drops the closure, so the model never outlives the toast.
+            toasts.show(.archived, action: ToastAction(.undo) { self.undoArchive() })
+        case .restored:
+            toasts.show(.restored)
+        case .updated, .registered:
+            toasts.show(ClientFormFeedback.afterUpdate(
+                from: original, to: client, networkWaits: networkWaits.map { $0() }
+            ))
+        }
+    }
+
+    /// Undo of Archive: the same save with the switch back, said as an undo (`FeedbackKind.undone`).
+    private func undoArchive() {
+        Task {
+            guard let client = clientToSave(archiving: false) else { return }
+            do {
+                guard case .updated = try await registrar.register(client) else {
+                    throw VaultRepositoryError.unavailable
+                }
+                toasts?.show(ClientFormFeedback.restored.text, feedback: .undone)
+            } catch {
+                toasts?.show(.restoreFailed)
+            }
+        }
     }
 }

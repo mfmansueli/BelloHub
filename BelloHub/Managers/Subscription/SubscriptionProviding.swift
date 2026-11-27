@@ -20,6 +20,7 @@ protocol SubscriptionProviding: Sendable {
     func entitlements() async throws -> [StoreEntitlement]
     /// Fires on every later change (a renewal, a refund, a purchase finished on another device).
     func updates() -> AsyncStream<Void>
-    /// Opens the system's "Manage subscription" sheet.
-    func showManageSubscriptions() async
+    /// Opens the system's "Manage subscription" sheet. Throws when it could not be shown (no window, the store
+    /// refused), so Plan can say so instead of doing nothing (toasts.md S44).
+    func showManageSubscriptions() async throws
 }

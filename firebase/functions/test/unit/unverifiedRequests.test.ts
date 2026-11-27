@@ -28,8 +28,8 @@ describe('newReference', () => {
 describe('requestExpiry', () => {
   const now = Date.UTC(2026, 9, 1, 15, 0);
 
-  it('is 24 hours after the request when the visit is later', () => {
-    expect(requestExpiry(now, now + 72 * 3_600_000)).toBe(now + 24 * 3_600_000);
+  it('is 4 hours after the request when the visit is later (SEC-06)', () => {
+    expect(requestExpiry(now, now + 72 * 3_600_000)).toBe(now + 4 * 3_600_000);
   });
 
   it('is the visit start when that comes first', () => {

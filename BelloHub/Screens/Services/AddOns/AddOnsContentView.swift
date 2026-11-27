@@ -14,9 +14,11 @@ struct AddOnsContentView: View {
     @Environment(\.locale) private var locale
     private let profile: ProfileService
 
-    init(repository: (any CatalogRepository)?, profile: ProfileService, locale: Locale) {
+    init(
+        repository: (any CatalogRepository)?, profile: ProfileService, locale: Locale, toasts: ToastService? = nil
+    ) {
         self.profile = profile
-        _viewModel = State(initialValue: AddOnsViewModel(repository: repository, locale: locale))
+        _viewModel = State(initialValue: AddOnsViewModel(repository: repository, locale: locale, toasts: toasts))
     }
 
     var body: some View {
@@ -33,6 +35,8 @@ struct AddOnsContentView: View {
                 ToolbarItem(placement: .primaryAction) {
                     Button { editor = .add } label: { Image(icon: .plus) }
                         .accessibilityLabel(Text("addOns.new"))
+                        // Voice Control: the name as VoiceOver says it, then the short word she is likely to say (P4).
+                        .accessibilityInputLabels([Text("addOns.new"), Text("voiceControl.add")])
                         .accessibilityIdentifier("addOns.addButton")
                 }
             }
@@ -43,9 +47,9 @@ struct AddOnsContentView: View {
             .deletionDialog(
                 $pendingDeletion,
                 title: { addOn in
-                    Text(LocalizedStringResource(
+                    Text(spoken: LocalizedStringResource(
                         "addOns.delete.title", defaultValue: "Delete “\(addOn.name)”?"
-                    ).localized(in: locale))
+                    ), locale: locale)
                 },
                 message: { _ in Text("addOns.delete.message") },
                 confirm: DeletionConfirm(title: "addOns.delete.confirm", identifier: "addOns.deleteConfirmButton"),
@@ -115,6 +119,23 @@ struct AddOnsContentView: View {
                     .listRowInsets(EdgeInsets())
             }
         }
+        if viewModel.leavesAddOnsOut {
+            Section {
+                InlineNotice(
+                    style: .info,
+                    title: Text(spoken: LocalizedStringResource(
+                        "addOns.limitNotice",
+                        defaultValue: """
+                        Your booking page offers only the first \(PublishPayloads.addOnsLimit) add-ons that are on. \
+                        Drag the ones you want to the top.
+                        """
+                    ), locale: locale)
+                )
+                .accessibilityIdentifier("addOns.limitNotice")
+                .listRowBackground(Color.clear)
+                .listRowInsets(EdgeInsets())
+            }
+        }
     }
 
     private var addOnsSection: some View {
@@ -122,17 +143,19 @@ struct AddOnsContentView: View {
             if viewModel.showsSkeleton {
                 ForEach(0..<3, id: \.self) { _ in Skeleton(height: 56).listRowBackground(Palette.surface) }
             }
-            ForEach(viewModel.addOns) { addOn in
+            ForEach(Array(viewModel.addOns.enumerated()), id: \.element.id) { index, addOn in
                 AddOnRow(
                     addOn: addOn, formatters: formatters, onEdit: { editor = .edit(addOn) },
                     onToggle: { viewModel.setOffered($0, for: addOn) }
                 )
                 .listRowBackground(Palette.surface)
                 .listRowInsets(EdgeInsets(top: 0, leading: Spacing.md, bottom: 0, trailing: Spacing.md))
-                .swipeActions(edge: .trailing, allowsFullSwipe: false) {
-                    Button(role: .destructive) { pendingDeletion = addOn } label: { Text("addOns.delete.action") }
-                        .accessibilityIdentifier("addOns.deleteAction.\(addOn.id.uuidString)")
-                }
+                .swipeActions(edge: .trailing, allowsFullSwipe: false) { deleteAction(addOn) }
+                // The swipe's twin and Move up / down in the long-press menu: no swipe or drag needed (AX-M).
+                .reorderActions(
+                    index: index, count: viewModel.addOns.count, move: { viewModel.move(from: $0, to: $1) },
+                    rowActions: { deleteAction(addOn) }
+                )
             }
             .onMove { source, destination in viewModel.move(from: source, to: destination) }
             .onDelete { offsets in pendingDeletion = offsets.first.map { viewModel.addOns[$0] } }
@@ -140,19 +163,14 @@ struct AddOnsContentView: View {
         }
     }
 
+    private func deleteAction(_ addOn: AddOn) -> some View {
+        Button(role: .destructive) { pendingDeletion = addOn } label: { Text("addOns.delete.action") }
+            .accessibilityIdentifier("addOns.deleteAction.\(addOn.id.uuidString)")
+    }
+
     private var newRow: some View {
         Button { editor = .add } label: {
-            HStack(spacing: Spacing.row) {
-                Image(icon: .plus)
-                    .font(.system(size: 17, weight: .semibold))
-                    .frame(width: 20, height: 20)
-                    .accessibilityHidden(true)
-                Text("addOns.new").font(Typography.bodyStrong)
-                Spacer(minLength: 0)
-            }
-            .foregroundStyle(Palette.roseText)
-            .frame(minHeight: 56)
-            .contentShape(Rectangle())
+            AddRowLabel(title: "addOns.new")
         }
         .buttonStyle(.plain)
         .listRowBackground(Palette.surface)

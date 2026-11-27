@@ -18,13 +18,13 @@
    "more.row.recordFields",
    "More row: opens the record fields (what she remembers about each client).",
    "Record fields",
-   "Campos da ficha",
-   "Campos da ficha",
-   "Campos de la ficha",
-   "Campos de la ficha",
-   "Campi della scheda",
-   "Champs de la fiche",
-   "Felder der Akte",
+   "Campos do registro",
+   "Campos do registo",
+   "Campos del registro",
+   "Campos del registro",
+   "Campi della scheda trattamento",
+   "Champs de la fiche de soin",
+   "Eintragsfelder",
    "Kayıt alanları",
    "Kolom catatan",
    "रिकॉर्ड फ़ील्ड",
@@ -87,7 +87,7 @@
   ],
   [
    "more.row.forms",
-   "More row: opens the client forms (health form and consent).",
+   "More row: opens Forms (formTemplates.title, the same word): the health form questions her clients fill in.",
    "Forms",
    "Formulários",
    "Formulários",
@@ -353,7 +353,7 @@
    "Kişileri daha hızlı bulmak için VIP veya Hassas cilt gibi birkaç etiket oluşturun.",
    "Buat beberapa label, seperti VIP atau Kulit sensitif, agar lebih cepat menemukan orang.",
    "लोगों को जल्दी ढूँढने के लिए VIP या संवेदनशील त्वचा जैसे कुछ टैग बनाएँ।",
-   "أنشئ بعض التصنيفات، مثل VIP أو بشرة حساسة، لتجد الأشخاص بسرعة أكبر."
+   "بعض التصنيفات، مثل VIP أو بشرة حساسة، تساعد في إيجاد الأشخاص بسرعة أكبر."
   ],
   [
    "tags.retry",
@@ -369,7 +369,7 @@
    "Tekrar dene",
    "Coba lagi",
    "फिर कोशिश करें",
-   "حاول مرة أخرى"
+   "إعادة المحاولة"
   ],
   [
    "tags.dismiss",
@@ -401,7 +401,7 @@
    "Etiketleriniz okunamadı. iPhone'unuzun kilidinin açık olduğundan emin olup tekrar deneyin.",
    "Kami tidak dapat membaca label kamu. Pastikan iPhone kamu tidak terkunci, lalu coba lagi.",
    "हम आपके टैग नहीं पढ़ सके। जाँचें कि आपका iPhone अनलॉक है, फिर दोबारा कोशिश करें।",
-   "تعذّرت قراءة تصنيفاتك. تأكد من أن iPhone غير مقفل ثم حاول مرة أخرى."
+   "تعذّرت قراءة تصنيفاتك. يُرجى التأكد من أن iPhone غير مقفل ثم المحاولة مرة أخرى."
   ],
   [
    "tags.error.save",
@@ -417,7 +417,7 @@
    "Bu değişiklik kaydedilemedi. iPhone'unuzda yer olduğundan emin olup tekrar deneyin.",
    "Kami tidak dapat menyimpan perubahan ini. Pastikan iPhone kamu punya ruang, lalu coba lagi.",
    "हम यह बदलाव सहेज नहीं सके। जाँचें कि आपके iPhone में जगह है, फिर दोबारा कोशिश करें।",
-   "تعذّر حفظ هذا التغيير. تأكد من وجود مساحة على iPhone ثم حاول مرة أخرى."
+   "تعذّر حفظ هذا التغيير. يُرجى التأكد من وجود مساحة على iPhone ثم المحاولة مرة أخرى."
   ],
   [
    "tags.error.duplicate",
@@ -766,13 +766,13 @@
    "recordTemplate.title",
    "Record fields screen title: the fields of the treatment record per profession.",
    "Record fields",
-   "Campos da ficha",
-   "Campos da ficha",
-   "Campos de la ficha",
-   "Campos de la ficha",
-   "Campi della scheda",
+   "Campos do registro",
+   "Campos do registo",
+   "Campos del registro",
+   "Campos del registro",
+   "Campi trattamento",
    "Champs de la fiche",
-   "Felder der Akte",
+   "Eintragsfelder",
    "Kayıt alanları",
    "Kolom catatan",
    "रिकॉर्ड फ़ील्ड",
@@ -792,7 +792,7 @@
    "Her %@ hakkında hatırlamak istedikleriniz. Bunlarla başlayın, istediğiniz zaman değiştirin.",
    "Hal yang ingin kamu ingat tentang setiap %@. Mulai dengan ini dan ubah kapan saja.",
    "हर %@ के बारे में आप क्या याद रखना चाहते हैं। इनसे शुरू करें और जब चाहें बदलें।",
-   "ما تريد تذكّره عن كل %@. ابدئي بهذه وعدّليها متى شئتِ."
+   "ما يستحق التذكّر عن كل %@. يمكن البدء بهذه وتعديلها في أي وقت."
   ],
   [
    "recordTemplate.section.yours",
@@ -824,7 +824,7 @@
    "Kendi alanınızı ekleyin",
    "Tambah kolom kamu sendiri",
    "अपना फ़ील्ड जोड़ें",
-   "أضف حقلك الخاص"
+   "إضافة حقل خاص بك"
   ],
   [
    "recordTemplate.offNote",
@@ -910,13 +910,13 @@
    "recordTemplate.empty.message",
    "Record fields: line under the empty state title.",
    "Your record fields appear here once your workspace is ready.",
-   "Os campos da sua ficha aparecem aqui quando o seu espaço de trabalho estiver pronto.",
-   "Os campos da sua ficha aparecem aqui quando o seu espaço de trabalho estiver pronto.",
-   "Los campos de tu ficha aparecerán aquí cuando tu espacio de trabajo esté listo.",
-   "Los campos de tu ficha aparecerán aquí cuando tu espacio de trabajo esté listo.",
-   "I campi della tua scheda compariranno qui quando il tuo spazio di lavoro sarà pronto.",
+   "Os campos do seu registro aparecem aqui quando o seu espaço de trabalho estiver pronto.",
+   "Os campos do seu registo aparecem aqui quando o seu espaço de trabalho estiver pronto.",
+   "Los campos de tu registro aparecerán aquí cuando tu espacio de trabajo esté listo.",
+   "Los campos de tu registro aparecerán aquí cuando tu espacio de trabajo esté listo.",
+   "I campi della tua scheda trattamento compariranno qui quando il tuo spazio di lavoro sarà pronto.",
    "Les champs de votre fiche apparaîtront ici quand votre espace de travail sera prêt.",
-   "Die Felder deiner Akte erscheinen hier, sobald dein Arbeitsbereich bereit ist.",
+   "Deine Eintragsfelder erscheinen hier, sobald dein Arbeitsbereich bereit ist.",
    "Çalışma alanınız hazır olduğunda kayıt alanlarınız burada görünür.",
    "Kolom catatan kamu akan muncul di sini setelah ruang kerja kamu siap.",
    "आपका वर्कस्पेस तैयार होते ही आपके रिकॉर्ड फ़ील्ड यहाँ दिखेंगे।",
@@ -942,17 +942,17 @@
    "recordTemplate.error.load",
    "Record fields: the template could not be read.",
    "We could not read your record fields. Check that your iPhone is unlocked and try again.",
-   "Não conseguimos ler os campos da sua ficha. Confira se o iPhone está desbloqueado e tente de novo.",
-   "Não conseguimos ler os campos da sua ficha. Verifique se o iPhone está desbloqueado e tente de novo.",
-   "No pudimos leer los campos de tu ficha. Revisa que tu iPhone esté desbloqueado e inténtalo de nuevo.",
-   "No hemos podido leer los campos de tu ficha. Comprueba que tu iPhone esté desbloqueado e inténtalo de nuevo.",
-   "Non siamo riusciti a leggere i campi della tua scheda. Controlla che l'iPhone sia sbloccato e riprova.",
+   "Não conseguimos ler os campos do seu registro. Confira se o iPhone está desbloqueado e tente de novo.",
+   "Não conseguimos ler os campos do seu registo. Verifique se o iPhone está desbloqueado e tente de novo.",
+   "No pudimos leer los campos de tu registro. Revisa que tu iPhone esté desbloqueado e inténtalo de nuevo.",
+   "No hemos podido leer los campos de tu registro. Comprueba que tu iPhone esté desbloqueado e inténtalo de nuevo.",
+   "Non siamo riusciti a leggere i campi della tua scheda trattamento. Controlla che l'iPhone sia sbloccato e riprova.",
    "Nous n'avons pas pu lire les champs de votre fiche. Vérifiez que votre iPhone est déverrouillé et réessayez.",
-   "Wir konnten die Felder deiner Akte nicht lesen. Prüfe, ob dein iPhone entsperrt ist, und versuche es erneut.",
+   "Wir konnten deine Eintragsfelder nicht lesen. Prüfe, ob dein iPhone entsperrt ist, und versuche es erneut.",
    "Kayıt alanlarınız okunamadı. iPhone'unuzun kilidinin açık olduğundan emin olup tekrar deneyin.",
    "Kami tidak dapat membaca kolom catatan kamu. Pastikan iPhone kamu tidak terkunci, lalu coba lagi.",
    "हम आपके रिकॉर्ड फ़ील्ड नहीं पढ़ सके। जाँचें कि आपका iPhone अनलॉक है, फिर दोबारा कोशिश करें।",
-   "تعذّرت قراءة حقول سجلّك. تأكد من أن iPhone غير مقفل ثم حاول مرة أخرى."
+   "تعذّرت قراءة حقول سجلّك. يُرجى التأكد من أن iPhone غير مقفل ثم المحاولة مرة أخرى."
   ],
   [
    "recordTemplate.error.save",
@@ -968,7 +968,7 @@
    "Bu değişiklik kaydedilemedi. iPhone'unuzda yer olduğundan emin olup tekrar deneyin.",
    "Kami tidak dapat menyimpan perubahan ini. Pastikan iPhone kamu punya ruang, lalu coba lagi.",
    "हम यह बदलाव सहेज नहीं सके। जाँचें कि आपके iPhone में जगह है, फिर दोबारा कोशिश करें।",
-   "تعذّر حفظ هذا التغيير. تأكد من وجود مساحة على iPhone ثم حاول مرة أخرى."
+   "تعذّر حفظ هذا التغيير. يُرجى التأكد من وجود مساحة على iPhone ثم المحاولة مرة أخرى."
   ],
   [
    "recordTemplate.kind.text",
@@ -1144,7 +1144,7 @@
    "Bir alan, doldurulma biçimini korur. Değiştirmek için yeni bir alan ekleyin.",
    "Sebuah kolom mempertahankan cara pengisiannya. Untuk mengubahnya, tambahkan kolom baru.",
    "फ़ील्ड भरने का तरीका नहीं बदलता। बदलने के लिए नया फ़ील्ड जोड़ें।",
-   "يحتفظ الحقل بطريقة تعبئته. لتغييرها، أضف حقلًا جديدًا."
+   "يحتفظ الحقل بطريقة تعبئته. لتغييرها، يلزم إضافة حقل جديد."
   ],
   [
    "fieldEditor.options",
@@ -1176,7 +1176,7 @@
    "Her satıra bir seçenek yazın",
    "Ketik satu opsi per baris",
    "हर पंक्ति में एक विकल्प लिखें",
-   "اكتب خيارًا واحدًا في كل سطر"
+   "خيار واحد في كل سطر"
   ],
   [
    "fieldEditor.optionsHint",
@@ -1192,7 +1192,7 @@
    "Her satıra bir seçenek. En az iki tane ekleyin.",
    "Satu opsi per baris. Tambahkan minimal dua.",
    "हर पंक्ति में एक विकल्प। कम से कम दो जोड़ें।",
-   "خيار واحد في كل سطر. أضف خيارين على الأقل."
+   "خيار واحد في كل سطر. يلزم خياران على الأقل."
   ],
   [
    "fieldEditor.unit",
@@ -1298,7 +1298,7 @@
    "Deixará de ser pedido. Os registos que já guardou mantêm o que escreveu. Para apenas o pausar, desative-o.",
    "Dejará de pedirse. Los registros que ya guardaste conservan lo que escribiste. Para pausarlo, desactívalo.",
    "Dejará de pedirse. Los registros que ya has guardado conservan lo que escribiste. Para pausarlo, desactívalo.",
-   "Non verrà più chiesto. I registri già salvati conservano ciò che hai scritto. Per metterlo in pausa, disattivalo.",
+   "Non verrà più chiesto. Le schede trattamento già salvate conservano ciò che hai scritto. Per metterlo in pausa, disattivalo.",
    "Il ne sera plus demandé. Les fiches déjà enregistrées gardent ce que vous avez écrit. Pour le mettre en pause, désactivez-le.",
    "Es wird nicht mehr abgefragt. Bereits gespeicherte Einträge behalten, was du geschrieben hast. Zum Pausieren schalte es stattdessen aus.",
    "Artık sorulmayacak. Daha önce kaydettiğiniz kayıtlar yazdıklarınızı korur. Duraklatmak için bunun yerine kapatın.",
@@ -1400,7 +1400,7 @@
    "En az iki farklı seçenek ekleyin.",
    "Tambahkan minimal dua opsi yang berbeda.",
    "कम से कम दो अलग विकल्प जोड़ें।",
-   "أضف خيارين مختلفين على الأقل."
+   "يلزم خياران مختلفان على الأقل."
   ],
   [
    "fieldEditor.error.unitTooLong",
@@ -1433,38 +1433,6 @@
    "Kolom ini dihapus di perangkat lain.",
    "यह फ़ील्ड किसी दूसरे डिवाइस पर हटा दिया गया।",
    "تم حذف هذا الحقل على جهاز آخر."
-  ],
-  [
-   "formTemplates.placeholder.title",
-   "PLACEHOLDER until the forms screen (6.14) is integrated; delete with it.",
-   "Forms",
-   "Formulários",
-   "Formulários",
-   "Formularios",
-   "Formularios",
-   "Moduli",
-   "Formulaires",
-   "Formulare",
-   "Formlar",
-   "Formulir",
-   "फ़ॉर्म",
-   "النماذج"
-  ],
-  [
-   "formTemplates.placeholder.message",
-   "PLACEHOLDER until the forms screen (6.14) is integrated; delete with it.",
-   "Your health form questions will be edited here.",
-   "As perguntas da sua ficha de saúde serão editadas aqui.",
-   "As perguntas da sua ficha de saúde serão editadas aqui.",
-   "Aquí se editarán las preguntas de tu ficha de salud.",
-   "Aquí se editarán las preguntas de tu ficha de salud.",
-   "Qui modificherai le domande della tua scheda sanitaria.",
-   "Vous modifierez ici les questions de votre fiche santé.",
-   "Hier bearbeitest du die Fragen deines Gesundheitsfragebogens.",
-   "Sağlık formunuzun soruları burada düzenlenecek.",
-   "Pertanyaan formulir kesehatanmu akan diedit di sini.",
-   "आपके स्वास्थ्य फ़ॉर्म के सवाल यहाँ बदले जाएँगे।",
-   "ستُعدَّل أسئلة استمارتك الصحية هنا."
   ]
  ]
 }

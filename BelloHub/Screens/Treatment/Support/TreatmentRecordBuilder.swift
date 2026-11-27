@@ -29,6 +29,10 @@ enum TreatmentRecordBuilder {
         /// has no field for is carried over from it, so a field switched off since, or a part copied from an earlier
         /// visit, is never dropped by saving.
         var carried: TreatmentRecord?
+        /// The "Come back in" chip she chose, when the next-session note is one; nil for a note in her own words.
+        var returnWeeks: Int?
+        /// The treatment plan the visit counts for (D62-9); nil for none.
+        var sessionPlanID: UUID?
     }
 
     enum Issue: Equatable, Sendable {
@@ -61,7 +65,8 @@ enum TreatmentRecordBuilder {
             id: context.id, clientID: context.clientID, appointmentID: context.appointmentID,
             serviceID: context.serviceID, serviceName: context.serviceName, createdAt: context.createdAt,
             performedAt: context.performedAt, status: context.status, source: context.source,
-            result: draft.result ?? .neutral, aiAssisted: context.aiAssisted
+            result: draft.result ?? .notRecorded, aiAssisted: context.aiAssisted,
+            sessionPlanID: context.sessionPlanID
         )
         carry(context.carried, into: &record, fields: fields)
         var entries: [RecordFieldEntry] = []
@@ -76,7 +81,12 @@ enum TreatmentRecordBuilder {
         }
         let suggestion = draft.value(for: TreatmentFormField.nextSessionKey)
             .trimmingCharacters(in: .whitespacesAndNewlines)
-        if !suggestion.isEmpty { record.nextSessionSuggestion = suggestion }
+        if !suggestion.isEmpty {
+            record.nextSessionSuggestion = suggestion
+            record.returnWeeks = context.returnWeeks
+        } else {
+            record.returnWeeks = context.carried?.returnWeeks
+        }
         // Answers of fields the form no longer shows (switched off since) stay with the record.
         let shown = Set(fields.map(\.key))
         entries += (context.carried?.fieldEntries ?? []).filter { !shown.contains($0.key) }

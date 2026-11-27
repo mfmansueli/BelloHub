@@ -21,6 +21,7 @@ struct BreakSheet: View {
     @State private var issue: AvailabilityIssue?
     @State private var isSaving = false
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale) private var locale
 
     init(index: Int?, rule: BreakRule?, viewModel: AvailabilityViewModel, formatters: Formatters, weekdays: [Int]) {
         self.index = index
@@ -77,11 +78,14 @@ struct BreakSheet: View {
                 ToolbarItem(placement: .cancellationAction) {
                     Button { dismiss() } label: { Text("common.cancel") }
                         .accessibilityIdentifier("availability.breakSheet.cancelButton")
+                        .keyboardShortcut(.cancelAction)
                 }
             }
             .safeAreaInset(edge: .bottom) { saveButton }
             .onDisappear { viewModel.dismissSaveError() }
         }
+        // A failed save keeps the sheet open, so its problem toast is drawn on the sheet, not under it.
+        .toastHost(inPresentation: true)
         .presentationDetents([.large])
         .presentationBackground(Palette.bg)
     }
@@ -89,29 +93,25 @@ struct BreakSheet: View {
     // MARK: - Parts
 
     private var appliesRow: some View {
-        HStack {
-            Text("availability.breakSheet.applies").font(Typography.body).foregroundStyle(Palette.ink)
-            Spacer(minLength: Spacing.sm)
-            Picker(selection: $weekday) {
-                Text("availability.breakSheet.everyDay").tag(Int?.none)
-                ForEach(weekdays, id: \.self) { day in
-                    Text(verbatim: formatters.weekdayName(day)).tag(Int?.some(day))
-                }
-            } label: {
-                Text("availability.breakSheet.applies")
+        MenuRow(
+            title: "availability.breakSheet.applies", selection: $weekday,
+            value: weekday.map { formatters.weekdayName($0) }
+                ?? LocalizedStringResource("availability.breakSheet.everyDay").resolved(in: locale),
+            titleFont: Typography.body
+        ) {
+            Text("availability.breakSheet.everyDay").tag(Int?.none)
+            ForEach(weekdays, id: \.self) { day in
+                Text(verbatim: formatters.weekdayName(day)).tag(Int?.some(day))
             }
-            .pickerStyle(.menu)
-            .tint(Palette.roseText)
-            .accessibilityIdentifier("availability.breakSheet.appliesPicker")
         }
-        .frame(minHeight: Spacing.touchTarget)
+        .accessibilityIdentifier("availability.breakSheet.appliesPicker")
     }
 
     private func deleteButton(_ index: Int) -> some View {
         Button {
             Task {
                 await viewModel.deleteBreak(at: index)
-                if viewModel.saveErrorMessage == nil { dismiss() }
+                if !viewModel.lastSaveFailed { dismiss() }
             }
         } label: { Text("availability.breakSheet.delete") }
             .buttonStyle(.belloDestructive)
@@ -136,11 +136,12 @@ struct BreakSheet: View {
         guard !isSaving else { return }
         isSaving = true
         let rule = BreakRule(weekday: weekday, startMinutes: startMinutes, endMinutes: endMinutes, label: label)
+        let fallback = LocalizedStringResource("availability.break.defaultLabel", defaultValue: "Break")
+            .resolved(in: locale)
         Task {
-            let fallback = String(localized: "availability.break.defaultLabel", defaultValue: "Break")
             issue = await viewModel.saveBreak(rule, at: index, fallbackLabel: fallback)
             isSaving = false
-            if issue == nil, viewModel.saveErrorMessage == nil { dismiss() }
+            if issue == nil, !viewModel.lastSaveFailed { dismiss() }
         }
     }
 }

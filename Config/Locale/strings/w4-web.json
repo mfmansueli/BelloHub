@@ -1,0 +1,34 @@
+{
+ "languages": [
+  "en",
+  "pt-BR",
+  "pt-PT",
+  "es-MX",
+  "es",
+  "it",
+  "fr",
+  "de",
+  "tr",
+  "id",
+  "hi",
+  "ar"
+ ],
+ "strings": [
+  [
+   "noShowCount.notOnPage",
+   "No-show count card at the limit, for a visit added by hand that the booking page does not know. Follows the 'reached your limit' sentence.",
+   "This visit is not on your booking page, so the page does not count it.",
+   "Este atendimento não está na sua página de agendamento, então a página não o conta.",
+   "Esta marcação não está na sua página de marcações, por isso a página não a conta.",
+   "Esta cita no está en tu página de reservas, así que la página no la cuenta.",
+   "Esta cita no está en tu página de reservas, así que la página no la cuenta.",
+   "Questo appuntamento non è sulla tua pagina di prenotazione, quindi la pagina non lo conta.",
+   "Ce rendez-vous n'est pas sur votre page de réservation : la page ne le compte pas.",
+   "Dieser Termin ist nicht auf deiner Buchungsseite, daher zählt die Seite ihn nicht.",
+   "Bu ziyaret randevu sayfanızda yer almıyor, bu yüzden sayfa onu saymaz.",
+   "Kunjungan ini tidak ada di halaman pemesanan kamu, jadi halaman itu tidak menghitungnya.",
+   "यह विज़िट आपके बुकिंग पेज पर नहीं है, इसलिए पेज इसे नहीं गिनता।",
+   "هذه الزيارة غير موجودة في صفحة الحجز الخاصة بك، لذلك لا تحتسبها الصفحة."
+  ]
+ ]
+}

@@ -196,15 +196,15 @@
    "Organize your agenda. Follow every client.",
    "Organize sua agenda. Acompanhe cada cliente.",
    "Organize a sua agenda. Acompanhe cada cliente.",
-   "Organiza tu agenda. Acompaña a cada clienta.",
-   "Organiza tu agenda. Acompaña a cada clienta.",
+   "Organiza tu agenda. Acompaña a cada cliente.",
+   "Organiza tu agenda. Acompaña a cada cliente.",
    "Organizza l'agenda. Segui ogni cliente.",
    "Organisez votre agenda. Suivez chaque client.",
    "Organisiere deinen Kalender. Begleite deine ganze Kundschaft.",
    "Ajandanızı düzenleyin. Her müşteriyi takip edin.",
    "Atur agendamu. Ikuti setiap klien.",
    "अपना अपॉइंटमेंट कैलेंडर व्यवस्थित करें। हर क्लाइंट का ध्यान रखें।",
-   "نظّمي مواعيدك. تابعي كل عميلة."
+   "مواعيدك منظّمة. وعملاؤك في متابعة دائمة."
   ],
   [
    "onb.welcome.subtitle",
@@ -212,15 +212,15 @@
    "Book visits, write down what you did and see each client's history, photos and care in one private record.",
    "Agende, registre o que fez e veja o histórico, as fotos e os cuidados de cada cliente numa ficha privada.",
    "Marque, registe o que fez e veja o histórico, as fotografias e os cuidados de cada cliente numa ficha privada.",
-   "Agenda, registra lo que hiciste y ve el historial, las fotos y los cuidados de cada clienta en una ficha privada.",
-   "Reserva, registra lo que hiciste y ve el historial, las fotos y los cuidados de cada clienta en una ficha privada.",
+   "Agenda, registra lo que hiciste y ve el historial, las fotos y los cuidados de cada cliente en una ficha privada.",
+   "Reserva, registra lo que hiciste y ve el historial, las fotos y los cuidados de cada cliente en una ficha privada.",
    "Prenota, annota cosa hai fatto e vedi storico, foto e cure di ogni cliente in una scheda privata.",
    "Planifiez, notez ce que vous avez fait et retrouvez l'historique, les photos et les soins de chaque client dans un dossier privé.",
    "Plane Termine, halte fest, was du gemacht hast, und sieh Verlauf, Fotos und Pflege jeder Person in einer privaten Akte.",
    "Randevu verin, yaptığınızı kaydedin; her müşterinin geçmişini, fotoğraflarını ve bakımını özel bir dosyada görün.",
-   "Buat janji, catat yang kamu lakukan, dan lihat riwayat, foto, serta perawatan setiap klien dalam satu rekam pribadi.",
+   "Buat janji, catat yang kamu lakukan, dan lihat riwayat, foto, serta perawatan setiap klien dalam satu berkas pribadi.",
    "विज़िट बुक करें, जो किया वह लिखें और हर क्लाइंट का इतिहास, फ़ोटो और देखभाल एक निजी रिकॉर्ड में देखें।",
-   "احجزي الزيارات، ودوّني ما قمتِ به، وشاهدي سجل كل عميلة وصورها وعنايتها في ملف خاص."
+   "حجز الزيارات وتدوين ما أُنجز، مع تاريخ كل عميل وصوره وعنايته في ملف خاص."
   ],
   [
    "onb.welcome.getStarted",
@@ -236,7 +236,7 @@
    "Başla",
    "Mulai",
    "शुरू करें",
-   "ابدأ"
+   "البدء"
   ],
   [
    "onb.welcome.haveAccount",
@@ -300,7 +300,7 @@
    "Gününüzü ve müşterilerinizi görmek için giriş yapın.",
    "Masuk untuk melihat hari kamu dan klien kamu.",
    "अपना दिन और अपने क्लाइंट देखने के लिए साइन इन करें।",
-   "سجّل الدخول لترى يومك وعملاءك."
+   "تسجيل الدخول يعرض يومك وعملاءك."
   ],
   [
    "onb.signIn.create.title",
@@ -316,23 +316,7 @@
    "Çalışma alanınızı oluşturun.",
    "Buat ruang kerja kamu.",
    "अपना वर्कस्पेस बनाएँ।",
-   "أنشئ مساحة عملك."
-  ],
-  [
-   "onb.signIn.create.subtitle",
-   "Sign-in subtitle when creating a workspace.",
-   "We use your phone number to keep your account safe. Your clients' information stays on your iPhone.",
-   "Usamos o seu telefone para proteger a sua conta. As informações dos seus clientes ficam no seu iPhone.",
-   "Usamos o seu telefone para proteger a sua conta. As informações dos seus clientes ficam no seu iPhone.",
-   "Usamos tu teléfono para proteger tu cuenta. La información de tus clientes se queda en tu iPhone.",
-   "Usamos tu teléfono para proteger tu cuenta. La información de tus clientes se queda en tu iPhone.",
-   "Usiamo il tuo numero per proteggere il tuo account. Le informazioni dei tuoi clienti restano sul tuo iPhone.",
-   "Nous utilisons votre numéro pour protéger votre compte. Les informations de vos clients restent sur votre iPhone.",
-   "Wir nutzen deine Telefonnummer, um dein Konto zu schützen. Die Daten deiner Kundschaft bleiben auf deinem iPhone.",
-   "Telefon numaranızı hesabınızı korumak için kullanırız. Müşterilerinizin bilgileri iPhone'unuzda kalır.",
-   "Kami memakai nomor telepon kamu untuk menjaga akun tetap aman. Informasi klien kamu tetap di iPhone kamu.",
-   "हम आपके फ़ोन नंबर का उपयोग आपके खाते को सुरक्षित रखने के लिए करते हैं। आपके क्लाइंट की जानकारी आपके iPhone पर ही रहती है।",
-   "نستخدم رقم هاتفك لحماية حسابك. تبقى معلومات عملائك على جهاز iPhone الخاص بك."
+   "إنشاء مساحة عملك."
   ],
   [
    "onb.signIn.phone.label",
@@ -428,7 +412,7 @@
    "Çalışma alanınızı oluşturun",
    "Buat ruang kerja kamu",
    "अपना वर्कस्पेस बनाएँ",
-   "أنشئ مساحة عملك"
+   "إنشاء مساحة عملك"
   ],
   [
    "onb.signIn.code.title",
@@ -444,7 +428,7 @@
    "Telefonunuza bakın.",
    "Periksa ponsel kamu.",
    "अपना फ़ोन देखें।",
-   "تحقق من هاتفك."
+   "الرمز في طريقه إليك."
   ],
   [
    "onb.signIn.code.subtitle",
@@ -460,7 +444,7 @@
    "Devam etmek için kodu girin.",
    "Masukkan kode untuk melanjutkan.",
    "आगे बढ़ने के लिए कोड डालें।",
-   "أدخل الرمز للمتابعة."
+   "إدخال الرمز للمتابعة."
   ],
   [
    "onb.signIn.code.sent",
@@ -572,7 +556,7 @@
    "Telefon numarasını kontrol edip tekrar deneyin.",
    "Periksa nomor telepon lalu coba lagi.",
    "फ़ोन नंबर जाँचकर फिर कोशिश करें।",
-   "تحقق من رقم الهاتف وحاول مرة أخرى."
+   "يُرجى التحقق من رقم الهاتف والمحاولة مرة أخرى."
   ],
   [
    "onb.signIn.error.phoneShort",
@@ -604,7 +588,7 @@
    "Bu kod çalışmadı. Kontrol edip tekrar deneyin.",
    "Kode itu tidak berhasil. Periksa lalu coba lagi.",
    "यह कोड काम नहीं किया। जाँचकर फिर कोशिश करें।",
-   "لم يعمل هذا الرمز. تحقق منه وحاول مرة أخرى."
+   "لم يعمل هذا الرمز. يُرجى التحقق منه والمحاولة مرة أخرى."
   ],
   [
    "onb.signIn.error.tooMany",
@@ -620,7 +604,7 @@
    "Çok fazla deneme. Birkaç dakika bekleyip tekrar deneyin.",
    "Terlalu banyak percobaan. Tunggu beberapa menit lalu coba lagi.",
    "बहुत ज़्यादा कोशिशें। कुछ मिनट रुककर फिर कोशिश करें।",
-   "محاولات كثيرة. انتظر بضع دقائق ثم حاول مرة أخرى."
+   "محاولات كثيرة. يُرجى الانتظار بضع دقائق ثم المحاولة مرة أخرى."
   ],
   [
    "onb.signIn.error.network",
@@ -636,7 +620,7 @@
    "Bağlantı yok. İnternetinizi kontrol edip tekrar deneyin.",
    "Tidak ada koneksi. Periksa internet kamu lalu coba lagi.",
    "कनेक्शन नहीं है। इंटरनेट जाँचकर फिर कोशिश करें।",
-   "لا يوجد اتصال. تحقق من الإنترنت وحاول مرة أخرى."
+   "لا يوجد اتصال. يُرجى التحقق من الإنترنت والمحاولة مرة أخرى."
   ],
   [
    "onb.signIn.error.unavailable",
@@ -780,39 +764,39 @@
    "En az iki harf girin.",
    "Masukkan setidaknya dua huruf.",
    "कम से कम दो अक्षर लिखें।",
-   "أدخل حرفين على الأقل."
+   "يلزم إدخال حرفين على الأقل."
   ],
   [
    "onb.permissions.notifications.title",
    "Permission page: notifications.",
-   "Know when something needs you.",
-   "Saiba quando algo precisa de você.",
-   "Saiba quando algo precisa de si.",
-   "Entérate cuando algo te necesite.",
-   "Entérate cuando algo te necesite.",
-   "Sappi quando qualcosa ha bisogno di te.",
-   "Sachez quand quelque chose a besoin de vous.",
-   "Erfahre, wenn etwas dich braucht.",
-   "Bir şey sizi beklediğinde haberiniz olsun.",
-   "Tahu saat ada yang membutuhkan kamu.",
-   "जानिए कब किसी चीज़ को आपकी ज़रूरत है।",
-   "اعرف متى يحتاجك شيء."
+   "Know when something needs you",
+   "Saiba quando algo precisa de você",
+   "Saiba quando algo precisa de si",
+   "Entérate cuando algo te necesite",
+   "Entérate cuando algo te necesite",
+   "Sappi quando qualcosa ha bisogno di te",
+   "Sachez quand quelque chose a besoin de vous",
+   "Erfahre, wenn etwas dich braucht",
+   "Bir şey sizi beklediğinde haberiniz olsun",
+   "Tahu saat ada yang membutuhkan kamu",
+   "जानिए कब किसी चीज़ को आपकी ज़रूरत है",
+   "تنبيهات عند الحاجة إليك"
   ],
   [
    "onb.permissions.notifications.text",
    "Permission page: notifications explanation.",
-   "New bookings, cancellations and client check-ins. Names stay hidden on your lock screen if you prefer.",
-   "Novos agendamentos, cancelamentos e check-ins de clientes. Os nomes ficam ocultos na tela de bloqueio, se você preferir.",
-   "Novas marcações, desmarcações e check-ins de clientes. Os nomes ficam ocultos no ecrã de bloqueio, se preferir.",
-   "Nuevas reservas, cancelaciones y avisos de tus clientes. Los nombres se ocultan en la pantalla de bloqueo si lo prefieres.",
-   "Nuevas reservas, cancelaciones y avisos de tus clientes. Los nombres se ocultan en la pantalla de bloqueo si lo prefieres.",
-   "Nuove prenotazioni, cancellazioni e check-in dei clienti. I nomi restano nascosti nella schermata di blocco, se preferisci.",
-   "Nouvelles réservations, annulations et messages de vos clients. Les noms restent masqués sur l'écran verrouillé si vous le souhaitez.",
-   "Neue Buchungen, Absagen und Rückmeldungen deiner Kundschaft. Namen bleiben auf dem Sperrbildschirm auf Wunsch verborgen.",
-   "Yeni randevular, iptaller ve müşteri bildirimleri. İsterseniz isimler kilit ekranında gizli kalır.",
-   "Pemesanan baru, pembatalan, dan check-in klien. Nama tetap tersembunyi di layar kunci jika kamu mau.",
-   "नई बुकिंग, रद्द करना और क्लाइंट के संदेश। चाहें तो नाम लॉक स्क्रीन पर छिपे रहते हैं।",
-   "حجوزات جديدة وإلغاءات ورسائل العملاء. تبقى الأسماء مخفية على شاشة القفل إن أردت."
+   "New bookings, cancellations and client check-ins. Your lock screen never shows a client’s name.",
+   "Novos agendamentos, cancelamentos e check-ins de clientes. A tela de bloqueio nunca mostra o nome de ninguém.",
+   "Novas marcações, desmarcações e notícias dos clientes. O ecrã de bloqueio nunca mostra o nome de ninguém.",
+   "Nuevas reservas, cancelaciones y avisos de tus clientes. La pantalla de bloqueo nunca muestra nombres.",
+   "Nuevas reservas, cancelaciones y avisos de tus clientes. La pantalla de bloqueo nunca muestra nombres.",
+   "Nuove prenotazioni, cancellazioni e check-in dei clienti. La schermata di blocco non mostra mai i nomi.",
+   "Nouvelles réservations, annulations et messages de vos clients. L’écran verrouillé n’affiche jamais de nom.",
+   "Neue Buchungen, Absagen und Rückmeldungen deiner Kundschaft. Der Sperrbildschirm zeigt nie Namen.",
+   "Yeni randevular, iptaller ve müşteri bildirimleri. Kilit ekranında hiçbir zaman isim görünmez.",
+   "Pemesanan baru, pembatalan, dan kabar dari klien. Layar kunci tidak pernah menampilkan nama.",
+   "नई बुकिंग, रद्द करना और क्लाइंट के संदेश। लॉक स्क्रीन पर कभी किसी का नाम नहीं दिखता।",
+   "حجوزات جديدة وإلغاءات ورسائل العملاء. لا تظهر الأسماء على شاشة القفل أبدًا."
   ],
   [
    "onb.permissions.notifications.allow",

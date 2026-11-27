@@ -85,8 +85,10 @@ enum BuiltInQuickReply: String, CaseIterable, Sendable {
                 """)
         case .aftercare:
             LocalizedStringResource("quickReplies.default.aftercare.text", defaultValue: """
-                Hi {name}! After your {service}: keep the area clean, avoid heat and direct sun today, \
-                and message me if anything feels off.
+                Hi {name}! After your {service}:
+                {aftercare}
+                If anything feels off, message me.
+                In a day or two, tell me how you feel in one tap: {link}
                 """)
         case .checkIn:
             LocalizedStringResource("quickReplies.default.checkIn.text", defaultValue: """
@@ -94,8 +96,8 @@ enum BuiltInQuickReply: String, CaseIterable, Sendable {
                 """)
         case .comeBack:
             LocalizedStringResource("quickReplies.default.comeBack.text", defaultValue: """
-                Hi {name}! It has been a while since your {service}. I have a few openings this month. \
-                Want me to save a time? {link}
+                Hi {name}! It has been a while since your {service}. Want me to find you a time? \
+                Or book one here: {link}
                 """)
         }
     }
@@ -121,7 +123,26 @@ enum BuiltInQuickReply: String, CaseIterable, Sendable {
             [resolve(LocalizedStringResource("quickReplies.default.reschedule.text.v1", defaultValue: """
                 Hi {name}, I need to move your {service}. Here are new times: {link}
                 """), in: localization)]
-        case .late, .aftercare, .checkIn, .comeBack:
+        case .aftercare:
+            [
+                resolve(LocalizedStringResource("quickReplies.default.aftercare.text.v2", defaultValue: """
+                    Hi {name}! After your {service}:
+                    {aftercare}
+                    If anything feels off, message me. In a day or two, tell me how you feel in one tap:
+                    {link}
+                    """), in: localization),
+                resolve(LocalizedStringResource("quickReplies.default.aftercare.text.v1", defaultValue: """
+                    Hi {name}! After your {service}: keep the area clean, avoid heat and direct sun today, \
+                    and message me if anything feels off.
+                    """), in: localization)
+            ]
+        case .comeBack:
+            // "I have a few openings this month" promised openings nobody checked (JOURNEY-20).
+            [resolve(LocalizedStringResource("quickReplies.default.comeBack.text.v1", defaultValue: """
+                Hi {name}! It has been a while since your {service}. I have a few openings this month. \
+                Want me to save a time? {link}
+                """), in: localization)]
+        case .late, .checkIn:
             []
         }
     }

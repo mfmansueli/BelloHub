@@ -124,8 +124,61 @@ export const respondRescheduleRequest = {
 };
 
 export const cancelBookingByOwner = {
-  input: z.strictObject({ bookingId: DocId, reason: looseText(200, true).optional() }),
+  input: z.strictObject({
+    bookingId: DocId,
+    reason: looseText(200, true).optional(),
+    /** JOURNEY-02: who asked for it. "client" when she records that the client called to cancel; default "professional". */
+    by: z.enum(['professional', 'client']).optional()
+  }),
   output: z.strictObject({ status: z.literal('cancelled') })
+};
+
+/** WORK-06: she undoes her own cancellation of a link visit, right after it. */
+export const restoreBookingByOwner = {
+  input: z.strictObject({ bookingId: DocId }),
+  output: z.strictObject({ status: z.literal('confirmed') })
+};
+
+/** WORK-07: she changes the service of a visit the server knows; the start stays, the end follows the new length. */
+export const updateBookingByOwner = {
+  input: z.strictObject({
+    bookingId: DocId,
+    serviceName: text(80),
+    serviceId: Uuid.optional(),
+    serviceMinutes: z.number().int().min(5).max(720),
+    addOns: z.array(z.strictObject({
+      id: Uuid, name: text(80), minutes: z.number().int().min(1).max(240)
+    })).max(20).optional(),
+    guestCount: z.number().int().min(0).max(4).optional(),
+    timing: z.strictObject({
+      prepMinutes: z.number().int().min(0).max(60),
+      cleanupMinutes: z.number().int().min(0).max(60),
+      processingStartMinutes: z.number().int().min(0).max(720),
+      processingMinutes: z.number().int().min(0).max(720)
+    }).optional(),
+    endsAt: Instant
+  }),
+  output: z.strictObject({ endsAt: Instant })
+};
+
+/**
+ * JOURNEY-04: her close of a visit that came from her link reaches the server: Mark completed, a close in Visits to close,
+ * a no-show (`completed`, `noShow`), or her undo of that close right after it (`reopened`). The server stores only the
+ * booking's `status` (and `updatedAt`): never what was done in the visit, a note, a record, a reason or anything from her
+ * client's file (docs/06). A `noShow` here is the visit's state only; the client's count stays with `markNoShow`, per phone.
+ */
+export const closeBookingByOwner = {
+  input: z.strictObject({
+    bookingId: DocId,
+    outcome: z.enum(['completed', 'noShow', 'reopened'])
+  }),
+  output: z.strictObject({ status: z.enum(['completed', 'noShow', 'confirmed']) })
+};
+
+/** D62-8: she marks that the client confirmed she is coming. */
+export const markClientConfirmed = {
+  input: z.strictObject({ bookingId: DocId }),
+  output: z.strictObject({ clientConfirmedAt: Instant })
 };
 
 export const moveBookingByOwner = {
@@ -208,7 +261,7 @@ export const removeWaitlistEntry = {
 export const markNoShow = {
   input: z.strictObject({
     phone: E164,
-    action: z.enum(['mark', 'forgive', 'reset']),
+    action: z.enum(['mark', 'forgive', 'unmark', 'reset']),
     markId: Uuid.optional(),
     markedAt: Instant.optional(),
     bookingId: DocId.optional()
@@ -218,6 +271,15 @@ export const markNoShow = {
 
 export const setOnlineBookingStopped = {
   input: z.strictObject({ phone: E164, stopped: z.boolean() }),
+  output: OkSchema
+};
+
+/**
+ * D61: her free registrations are used and she has no plan, as her iPhone decides it (D59). While `hold` is on, a booking
+ * from a new phone waits for her as `pendingApproval` (`freeRegistrationsUsed`) instead of being confirmed.
+ */
+export const setHoldNewClients = {
+  input: z.strictObject({ hold: z.boolean() }),
   output: OkSchema
 };
 
@@ -293,6 +355,21 @@ export const registerDevice = {
   output: OkSchema
 };
 
+/** SET-02: her notification choices for the pushes; quiet hours in minutes from local midnight of `timeZoneID`. */
+export const setNotificationPrefs = {
+  input: z.strictObject({
+    newBookings: z.boolean(),
+    cancellations: z.boolean(),
+    /** D67: her "Client check-ins" switch; off, a new check-in wakes the app without an alert. Absent means on. */
+    clientCheckIns: z.boolean().optional(),
+    quietHours: z
+      .strictObject({ fromMinutes: z.number().int().min(0).max(1439), untilMinutes: z.number().int().min(0).max(1439) })
+      .optional(),
+    timeZoneID: TimeZoneId
+  }),
+  output: OkSchema
+};
+
 export const unregisterDevice = {
   input: z.strictObject({ fcmToken: z.string().min(20).max(4096) }),
   output: OkSchema
@@ -322,5 +399,16 @@ export const deleteAccount = {
     /** A fresh Sign in with Apple authorization code (D44): the server revokes her Apple grant with it. */
     appleAuthorizationCode: z.string().min(10).max(2048).optional()
   }),
-  output: z.strictObject({ ok: z.literal(true), appleRevocation: z.enum(['revoked', 'failed', 'skipped']) })
+  output: z.strictObject({
+    ok: z.literal(true),
+    appleRevocation: z.enum(['revoked', 'failed', 'skipped']),
+    /** ENTRY-04: confirmed visits still to come that were cancelled, each client e-mailed. */
+    cancelledBookings: z.number().int()
+  })
+};
+
+/** ENTRY-04: for the delete offer step, the confirmed visits still to come that deleting would cancel. */
+export const previewAccountDeletion = {
+  input: z.strictObject({}),
+  output: z.strictObject({ upcomingBookings: z.number().int() })
 };

@@ -1,0 +1,265 @@
+//
+//  RootViewModelTests.swift
+//  BelloHubTests
+//
+
+@testable import BelloHub
+import Foundation
+import Testing
+
+@MainActor
+@Suite("RootViewModel")
+struct RootViewModelTests {
+    private struct Rig {
+        let model: RootViewModel
+        let session: SessionService
+        let keys: KeyManager
+        let store: InMemoryKeyStore
+        let lock: AppLockService
+        let repository: InMemoryClientRecordRepository
+        let defaults: UserDefaults
+        let suite: String
+
+        func cleanUp() { defaults.removePersistentDomain(forName: suite) }
+    }
+
+    private static let seed = Data(repeating: 7, count: 16)
+
+    /// A phone whose saved session is `userID`. The key store is **not** read before `start()`: nothing is installed
+    /// in memory, as after a cold launch.
+    private func makeRig(
+        userID: String? = "pro-a", seed: Data? = Self.seed,
+        beforeSignOut: @escaping @MainActor (String) async -> Void = { _ in }
+    ) -> Rig {
+        let suite = "test.root.\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: suite) ?? .standard
+        let store = InMemoryKeyStore(seed: seed)
+        let keys = KeyManager(store: store)
+        let lock = AppLockService(keyManager: keys, biometrics: FakeBiometrics([.success]), defaults: defaults)
+        let session = SessionService(
+            provider: FakeAuthProvider(user: userID.map { AuthUser(id: $0, method: .apple) }), defaults: defaults
+        )
+        let repository = InMemoryClientRecordRepository()
+        let vault = VaultService(repository: repository)
+        let model = RootViewModel(
+            session: session, appLock: lock, keyManager: keys, profile: ProfileService(vault: vault), vault: vault,
+            beforeSignOut: beforeSignOut
+        )
+        return Rig(
+            model: model, session: session, keys: keys, store: store, lock: lock, repository: repository,
+            defaults: defaults, suite: suite
+        )
+    }
+
+    // MARK: - Resumed setup (ENTRY-ACCOUNT-02)
+
+    @Test("A setup resumed after a relaunch installs the vault keys from the store")
+    func resumedSetupInstallsKeys() async throws {
+        let rig = makeRig()
+        defer { rig.cleanUp() }
+
+        await rig.model.start()
+
+        #expect(rig.model.stage == .setup)
+        #expect(rig.keys.status == .unlocked)
+        _ = try rig.keys.inboxPrivateKey()
+    }
+
+    @Test("A resumed setup on a phone that lost its key, with nothing saved yet, starts a new key")
+    func resumedSetupWithoutKeyOrData() async throws {
+        let rig = makeRig(seed: nil)
+        defer { rig.cleanUp() }
+
+        await rig.model.start()
+
+        #expect(rig.model.stage == .setup)
+        #expect(rig.keys.status == .unlocked)
+        #expect(try rig.store.loadSeed() != nil)
+    }
+
+    @Test("A resumed setup that lost its key while clients exist asks for the words instead of a new key")
+    func resumedSetupWithDataNeedsRestore() async throws {
+        let rig = makeRig(seed: nil)
+        defer { rig.cleanUp() }
+        _ = await rig.repository.save(makeClient())
+
+        await rig.model.start()
+
+        #expect(rig.model.stage == .locked)
+        #expect(rig.lock.failure == .keyMissing)
+        #expect(try rig.store.loadSeed() == nil)
+    }
+
+    // MARK: - Lock during the setup
+
+    @Test("Leaving the app during the setup never locks it: no client exists yet and its keys stay")
+    func noLockDuringSetup() async throws {
+        let rig = makeRig()
+        defer { rig.cleanUp() }
+        rig.defaults.set(0, forKey: DefaultsKey.lockGraceSeconds)
+        await rig.model.start()
+        #expect(rig.model.stage == .setup)
+
+        rig.model.sceneDidLeave()
+        rig.model.sceneDidReturn()
+
+        #expect(rig.model.stage == .setup)
+        #expect(rig.keys.status == .unlocked)
+        _ = try rig.keys.inboxPrivateKey()
+    }
+
+    @Test("Once the setup is done, leaving for longer than the grace period locks as usual")
+    func lockAfterSetup() async {
+        let rig = makeRig()
+        defer { rig.cleanUp() }
+        rig.defaults.set(0, forKey: DefaultsKey.lockGraceSeconds)
+        await rig.model.start()
+        rig.model.didFinishSetup()
+        #expect(rig.model.stage == .app)
+
+        rig.model.sceneDidLeave()
+        rig.model.sceneDidReturn()
+
+        #expect(rig.model.stage == .locked)
+        #expect(rig.keys.status == .locked)
+    }
+
+    // MARK: - Way out of Locked (ENTRY-ACCOUNT-08)
+
+    @Test("Signing out from Locked keeps the records and the key, and the same Apple ID gets back in")
+    func signOutFromLockedKeepsData() async throws {
+        let rig = makeRig(userID: "fake-apple-user")
+        defer { rig.cleanUp() }
+        rig.defaults.set("fake-apple-user", forKey: DefaultsKey.setupCompletedUserID)
+        _ = await rig.repository.save(makeClient())
+        await rig.model.start()
+        #expect(rig.model.stage == .locked)
+
+        await rig.model.signOut()
+
+        #expect(rig.model.stage == .welcome)
+        #expect(await rig.repository.allClients().count == 1)
+        #expect(try rig.store.loadSeed() == Self.seed)
+        try await rig.session.signInWithApple(AppleCredential.devStub)
+        await rig.model.didSignIn()
+        #expect(rig.model.stage == .app)
+    }
+
+    @Test("A lock left by the previous session never hides the next professional's setup")
+    func signOutFromLockedThenNewSetup() async throws {
+        let rig = makeRig(userID: "fake-apple-user")
+        defer { rig.cleanUp() }
+        rig.defaults.set("fake-apple-user", forKey: DefaultsKey.setupCompletedUserID)
+        await rig.model.start()
+        #expect(rig.model.stage == .locked)
+        await rig.model.signOut()
+        rig.defaults.removeObject(forKey: DefaultsKey.setupCompletedUserID)
+        rig.defaults.removeObject(forKey: DefaultsKey.workspaceOwnerUserID)
+        rig.session.reloadWorkspaceFlags()
+
+        try await rig.session.signInWithApple(AppleCredential.devStub)
+        await rig.model.didSignIn()
+
+        #expect(rig.model.stage == .setup)
+    }
+
+    @Test("Sign-out hands her id to the push unregister while the session still exists")
+    func signOutUnregistersFirst() async {
+        var seen: [(String, Bool)] = []
+        var session: SessionService?
+        let rig = makeRig(userID: "pro-a") { id in seen.append((id, session?.user != nil)) }
+        session = rig.session
+        defer { rig.cleanUp() }
+        await rig.model.start()
+
+        await rig.model.signOut()
+
+        #expect(seen.map(\.0) == ["pro-a"])
+        #expect(seen.first?.1 == true, "still signed in when the push token leaves the server")
+    }
+
+    // MARK: - Another Apple ID (ENTRY-ACCOUNT-03, D-B)
+
+    @Test("Another Apple ID on a phone that holds a workspace is stopped, with no key read and the owner kept")
+    func otherAppleIDIsBlocked() async throws {
+        let rig = makeRig(userID: nil)
+        defer { rig.cleanUp() }
+        rig.defaults.set("pro-a", forKey: DefaultsKey.setupCompletedUserID)
+        await rig.model.start()
+
+        try await rig.session.signInWithApple(AppleCredential.devStub)
+        await rig.model.didSignIn()
+
+        #expect(rig.model.stage == .otherWorkspace)
+        #expect(rig.keys.status == .unknown)
+        #expect(rig.session.workspaceOwnerID == "pro-a")
+    }
+
+    @Test("A cold launch of another Apple ID's session stays on the blocking screen")
+    func otherAppleIDOnLaunch() async {
+        let rig = makeRig(userID: "pro-b")
+        defer { rig.cleanUp() }
+        rig.defaults.set("pro-a", forKey: DefaultsKey.workspaceOwnerUserID)
+
+        await rig.model.start()
+
+        #expect(rig.model.stage == .otherWorkspace)
+        #expect(rig.keys.status == .unknown)
+    }
+
+    @Test("After the other workspace is erased she starts her own setup with a key and owns the phone")
+    func afterErase() async {
+        let rig = makeRig(userID: "pro-b")
+        defer { rig.cleanUp() }
+        rig.defaults.set("pro-a", forKey: DefaultsKey.workspaceOwnerUserID)
+        await rig.model.start()
+        rig.defaults.removeObject(forKey: DefaultsKey.workspaceOwnerUserID)
+
+        await rig.model.didEraseOtherWorkspace()
+
+        #expect(rig.model.stage == .setup)
+        #expect(rig.keys.status == .unlocked)
+        #expect(rig.session.workspaceOwnerID == "pro-b")
+    }
+
+    @Test("The owner signing back in opens her own workspace")
+    func ownerSignsBackIn() async throws {
+        let rig = makeRig(userID: nil)
+        defer { rig.cleanUp() }
+        rig.defaults.set("fake-apple-user", forKey: DefaultsKey.setupCompletedUserID)
+        await rig.model.start()
+
+        try await rig.session.signInWithApple(AppleCredential.devStub)
+        await rig.model.didSignIn()
+
+        #expect(rig.model.stage == .app)
+    }
+
+    @Test("A first sign-in creates the key before the onboarding")
+    func firstSignInCreatesKey() async throws {
+        let rig = makeRig(userID: nil, seed: nil)
+        defer { rig.cleanUp() }
+        await rig.model.start()
+        #expect(rig.model.stage == .welcome)
+
+        try await rig.session.signInWithApple(AppleCredential.devStub)
+        await rig.model.didSignIn()
+
+        #expect(rig.model.stage == .setup)
+        #expect(rig.keys.status == .unlocked)
+        #expect(rig.session.workspaceOwnerID == "fake-apple-user")
+    }
+
+    // MARK: - Setup notice (E11)
+
+    @Test("E11: a booking-page part that did not save is said once on arrival, never again")
+    func bookingSetupNoticeOnce() {
+        let rig = makeRig()
+        defer { rig.defaults.removePersistentDomain(forName: rig.suite) }
+        #expect(!rig.model.takeBookingSetupNotice())
+
+        rig.model.noteBookingSetupNotSaved()
+        #expect(rig.model.takeBookingSetupNotice())
+        #expect(!rig.model.takeBookingSetupNotice())
+    }
+}

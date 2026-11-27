@@ -21,6 +21,7 @@ STAMP="$(date +%Y%m%d-%H%M%S)"
 LOG="$LOG_DIR/e2e-local-$STAMP.log"
 E2E_CONFIG="$FIREBASE_DIR/firebase.e2e.json"
 INNER="$ROOT/build/e2e-local-inner-$STAMP.sh"
+OWNER_TOKEN="$ROOT/build/e2e-local-owner-$STAMP.token"
 : > "$LOG"
 echo "Full log: ${LOG#"$ROOT"/}"
 
@@ -36,7 +37,7 @@ for tool in node npm java firebase; do
 done
 
 cleanup() {
-    rm -f "$E2E_CONFIG" "$INNER"
+    rm -f "$E2E_CONFIG" "$INNER" "$OWNER_TOKEN"
 }
 trap cleanup EXIT
 
@@ -158,10 +159,13 @@ cd "$FUNCTIONS_DIR"
 FUNCTIONS_BASE="http://127.0.0.1:$PORT_FUNCTIONS/$PROJECT/europe-west1" \\
 FIREBASE_AUTH_EMULATOR_HOST="127.0.0.1:$PORT_AUTH" \\
 SEED_DEVICE_TOKEN="e2e-local-iphone-fcm-token-not-real" \\
+SEED_OWNER_TOKEN_FILE="$OWNER_TOKEN" \\
 npx tsx scripts/seed.ts
 cd "$WEB"
 E2E_LOCAL_BASE="http://127.0.0.1:$PORT_HOSTING" \\
 E2E_FIRESTORE_HOST="127.0.0.1:$PORT_FIRESTORE" \\
+E2E_FUNCTIONS_BASE="http://127.0.0.1:$PORT_FUNCTIONS/$PROJECT/europe-west1" \\
+E2E_OWNER_TOKEN_FILE="$OWNER_TOKEN" \\
 npx playwright test -c playwright.e2e-local.config.ts
 EOF
 

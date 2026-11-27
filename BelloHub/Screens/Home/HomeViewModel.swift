@@ -21,18 +21,41 @@ final class HomeViewModel {
     private let inbox: BookingSyncService?
     private let permissions: PermissionService?
     private let notifications: NotificationService?
+    /// Her booking page; nil in tests that only check the agenda part.
+    private let publishing: PublishingService?
+    /// Her clients' messages, synced with the inbox on pull to refresh (HOME-09); nil in tests of the local part.
+    private let mailbox: MailboxService?
+    /// The free-registration count and the plan, for the card once 3 or fewer are left (FT-12); nil in tests of the
+    /// agenda part.
+    private let registration: ClientRegistrationService?
+    private let subscription: (any SubscriptionStatusProviding)?
+    /// The app's toast (TS-04); nil in tests that do not read it.
+    private let toasts: ToastService?
+    private let settingsOpener: any SettingsOpening
+
+    /// I40: her hours could not be read, so the week's free time may be missing; Home says so, with Try again.
+    private(set) var hoursFailed = false
 
     init(
         settings: CalendarSettings, digest: AgendaDigestService, bookingSetup: BookingSetupService,
         queue: FollowUpQueueService, inbox: BookingSyncService? = nil, permissions: PermissionService? = nil,
-        notifications: NotificationService? = nil,
-        prefs: any NotificationPrefsStoring = DefaultsNotificationPrefsStore()
+        notifications: NotificationService? = nil, publishing: PublishingService? = nil,
+        mailbox: MailboxService? = nil, registration: ClientRegistrationService? = nil,
+        subscription: (any SubscriptionStatusProviding)? = nil,
+        prefs: any NotificationPrefsStoring = InMemoryNotificationPrefsStore(),
+        toasts: ToastService? = nil, settingsOpener: any SettingsOpening = SystemSettingsOpener()
     ) {
+        self.toasts = toasts
+        self.settingsOpener = settingsOpener
+        self.registration = registration
+        self.subscription = subscription
         self.settings = settings
         self.bookingSetup = bookingSetup
         self.inbox = inbox
         self.permissions = permissions
         self.notifications = notifications
+        self.publishing = publishing
+        self.mailbox = mailbox
         source = AgendaDigestSource(service: digest, bookingSetup: bookingSetup, settings: settings, prefs: prefs)
         queueSource = FollowUpQueueSource(digest: source, queue: queue)
     }
@@ -44,20 +67,53 @@ final class HomeViewModel {
     }
 
     func pending(digest: AgendaDigest, now: Date) -> HomePending {
-        let requests = inbox.map {
-            InboxAlerts.make(snapshot: $0.snapshot, answering: $0.answering, timeZone: settings.timeZone, now: now)
-        }
+        let requests = inboxAlerts(now: now)
         return HomePending.make(
             queue: queueSource.make(now: now),
             requestCount: (requests?.bookingRequests.count ?? 0) + (requests?.reschedules.count ?? 0),
             notificationsUndecided: permissions?.status(of: .notifications) == .notDetermined,
-            hasUpcomingVisit: digest.nextVisit != nil
+            hasUpcomingVisit: digest.nextVisit != nil, isPageLive: publishing?.state.isLive ?? false,
+            waitlistCount: requests?.canTakeOpenTime ?? 0
         )
     }
+
+    /// HOME-09: the one request waiting, when there is exactly one; nil sends "Booking requests" to Alerts.
+    func requestRoute(now: Date) -> AgendaRoute? {
+        inboxAlerts(now: now)?.singleRequestRoute
+    }
+
+    private func inboxAlerts(now: Date) -> InboxAlerts? {
+        inbox.map {
+            InboxAlerts.make(snapshot: $0.snapshot, answering: $0.answering, timeZone: settings.timeZone, now: now)
+        }
+    }
+
+    /// Her page is not online yet: Home leads with the card that puts it online (HOME-01).
+    var showsPageOffer: Bool {
+        publishing.map { HomePageOffer.shows($0.state) } ?? false
+    }
+
+    /// The free-registration card (`RegistrationNudge.homeCard`), or nil: with a plan, before the plan is known, with
+    /// more than 3 free registrations left, or put away for this count (the dismissals are the service's, kept in the
+    /// session's defaults).
+    func registrationCard(now: Date) -> RegistrationNudge.Card? {
+        guard let registration, let subscription else { return nil }
+        return RegistrationNudge.homeCard(
+            registration.usage, planKnown: subscription.knowsPlan, dismissals: registration.nudgeDismissals, now: now
+        )
+    }
+
+    /// How many registrations are free, for the card's "You've used your 10 free registrations".
+    var registrationLimit: Int { registration?.usage.limit ?? RegistrationQuota.freeLimit }
 
     /// Records still owed: completed bookings with nothing written, and drafts (`RecordPending`).
     func records(now: Date) -> RecordPending {
         source.records(now: now)
+    }
+
+    /// Past visits still booked (`VisitsToClose`): the same list as Alerts'.
+    func toClose(now: Date) -> [Appointment] {
+        source.toClose(now: now)
     }
 
     var clientNames: [UUID: String] { source.clientNames }
@@ -77,6 +133,8 @@ final class HomeViewModel {
     /// Starts the observation and reads her hours (for the open slots of the week).
     func start() {
         source.service.startListening()
+        // The queue's notes and chats may have changed on another tab (a note's "Follow up" turned off, JOURNEY-14).
+        Task { await queueSource.queue.refresh() }
         Task { await loadHours() }
         Task { await permissions?.refresh() }
     }
@@ -85,23 +143,57 @@ final class HomeViewModel {
         Task { await refreshAsync() }
     }
 
+    /// Pull to refresh reads everything Home shows: her calendar, the message logs, and the server's requests and
+    /// her clients' messages (HOME-09), side by side.
     func refreshAsync() async {
-        await source.service.refresh()
-        await queueSource.queue.refreshLogs()
+        async let calendar: Void = source.service.refresh()
+        async let logs: Void = queueSource.queue.refresh()
+        async let requests: Void = syncServer()
+        _ = await (calendar, logs, requests)
         await loadHours()
     }
 
-    /// The system dialog, asked now that a visit is coming; when she agrees, the visit reminders are scheduled at once.
+    private func syncServer() async {
+        await inbox?.syncAsync()
+        await mailbox?.syncAsync()
+    }
+
+    /// The system dialog, asked now that a visit is coming or her page is online; when she agrees, the visit reminders
+    /// are scheduled at once.
+    /// "Not now" on the registration card: away until fewer are left (or, once all are used, for a while).
+    func dismissRegistrationCard(_ card: RegistrationNudge.Card, now: Date) {
+        registration?.dismissNudge(card, now: now)
+    }
+
     func turnOnNotifications() {
-        Task {
-            guard await permissions?.request(.notifications) == .granted else { return }
-            await notifications?.reschedule()
+        Task { await turnOnNotificationsAsync() }
+    }
+
+    /// I31: when she says no, the card leaves with no word; a toast says notifications are off, with Settings, the only
+    /// way back (the Alerts tab keeps the lasting path).
+    func turnOnNotificationsAsync() async {
+        guard let permissions else { return }
+        guard await permissions.request(.notifications) == .granted else {
+            toasts?.show(
+                String(interface: LocalizedStringResource(
+                    "toast.home.notificationsOff", defaultValue: "Notifications are off"
+                )),
+                kind: .problem, feedback: .needsAttention,
+                action: ToastAction(.settings) { [settingsOpener] in settingsOpener.openSettings() }
+            )
+            return
         }
+        await notifications?.reschedule()
     }
 
     // MARK: - Private
 
     private func loadHours() async {
-        try? await bookingSetup.load(timeZoneID: settings.timeZoneID)
+        do {
+            try await bookingSetup.load(timeZoneID: settings.timeZoneID)
+            hoursFailed = false
+        } catch {
+            hoursFailed = true
+        }
     }
 }

@@ -10,6 +10,9 @@ struct AISettingsContentView: View {
     @State private var viewModel: AISettingsViewModel
     private let profile: ProfileService
     @Environment(\.locale) private var locale
+    /// Her services, so "Only for these services" works when Record fields opens from here too (SET-17). Optional so
+    /// previews without a vault still build.
+    @Environment(VaultService.self) private var vault: VaultService?
 
     init(profile: ProfileService, voice: any VoiceCapturing, locale: Locale) {
         self.profile = profile
@@ -115,7 +118,7 @@ struct AISettingsContentView: View {
 
     private func bullet(_ key: LocalizedStringKey, icon: Icon, color: Color) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: Spacing.row) {
-            Image(icon: icon).font(.system(size: 13, weight: .bold)).foregroundStyle(color).accessibilityHidden(true)
+            Image(icon: icon).iconFont(13, weight: .bold).foregroundStyle(color).accessibilityHidden(true)
             Text(key).font(Typography.meta).foregroundStyle(Palette.ink)
         }
         .accessibilityElement(children: .combine)
@@ -127,22 +130,12 @@ struct AISettingsContentView: View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
             sectionTitle("aiSettings.settings")
             ListCard(dividerInset: Spacing.md) {
-                ToggleRow(
-                    title: text("aiSettings.voice.title"), subtitle: text("aiSettings.voice.detail"),
-                    isOn: $viewModel.voiceEnabled, identifier: "aiSettings.voiceToggle"
-                )
-                ToggleRow(
-                    title: text("aiSettings.ai.title"), subtitle: text("aiSettings.ai.detail"),
-                    isOn: $viewModel.aiEnabled, identifier: "aiSettings.aiToggle"
-                )
+                // Voice notes, Organize with the assistant and Delete recordings are hidden until something reads them
+                // (D62-11): a switch that changes nothing would lie. Their values stay in `AIPreferences`.
                 reviewRow
-                ToggleRow(
-                    title: text("aiSettings.delete.title"), subtitle: text("aiSettings.delete.detail"),
-                    isOn: $viewModel.deleteRecordings, identifier: "aiSettings.deleteToggle"
-                )
                 languageRow
                 NavigationLink {
-                    RecordTemplateView(profile: profile)
+                    RecordTemplateView(profile: profile, services: vault?.repository)
                 } label: {
                     linkLabel(title: "aiSettings.fields.title", detail: "aiSettings.fields.detail")
                 }
@@ -193,7 +186,7 @@ struct AISettingsContentView: View {
                 Text(detail).font(Typography.meta).foregroundStyle(Palette.ink2)
             }
             Spacer(minLength: Spacing.sm)
-            Image(icon: .forward).font(.system(size: 14, weight: .semibold)).foregroundStyle(Palette.ink3)
+            Image(icon: .forward).iconFont(14, weight: .semibold).foregroundStyle(Palette.ink3)
                 .accessibilityHidden(true)
         }
         .padding(.horizontal, Spacing.md)
@@ -206,9 +199,5 @@ struct AISettingsContentView: View {
 
     private func sectionTitle(_ key: LocalizedStringKey) -> some View {
         Text(key).font(Typography.section).foregroundStyle(Palette.ink).accessibilityAddTraits(.isHeader)
-    }
-
-    private func text(_ key: StaticString) -> String {
-        LocalizedStringResource(key, defaultValue: String.LocalizationValue(key.description)).resolved(in: locale)
     }
 }

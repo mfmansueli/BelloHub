@@ -1,12 +1,12 @@
 rules_version = '2';
 
-// The real rules (dev target; tested on the emulators only, never deployed to the existing project `bello-hub`,
-// whose rules are firebase/rules/prod/firestore.rules: deny all).
+// The rules of bello-hub, the one project, production included (D106): tested on the emulators, deployed with
+// scripts/deploy-firebase.sh rules.
 //
 // Principle (docs/06-PRIVACY-SECURITY.md section 7, docs/11-BACKEND-FIREBASE.md section 5):
 //   * deny by default; the Admin SDK in Cloud Functions bypasses these rules and does every write;
 //   * an authenticated professional reads only her own documents;
-//   * the public can fetch one published profile by slug, never list;
+//   * no public read at all: the booking page reads a profile through the rate-limited `getPublicPage` function;
 //   * the only client writes are her push tokens and the language of her account.
 // The emulator tests in functions/test/rules are the specification of every line.
 service cloud.firestore {
@@ -35,10 +35,10 @@ service cloud.firestore {
       allow read, write: if false;
     }
 
-    // Public: one profile by its slug. No listing, so the set of professionals cannot be enumerated.
+    // Published profiles: no direct client access. The page and the app read one through `getPublicPage`, which is
+    // rate-limited per IP; a public `get` here let anyone with the web API key skip that limit (SC-01, SEC-12).
     match /publicProfiles/{slug} {
-      allow get: if true;
-      allow list, write: if false;
+      allow read, write: if false;
     }
 
     // The account: read by its owner. The owner may change only her language. Plan, registration counter, slug,
@@ -76,6 +76,12 @@ service cloud.firestore {
     }
 
     match /waitlist/{entryId} {
+      allow get, list: if ownsDocument();
+      allow write: if false;
+    }
+
+    // JOURNEY-07 (SV-03): a client she paused tried to book. Written by functions only; she reads her own.
+    match /bookingAttempts/{attemptId} {
       allow get, list: if ownsDocument();
       allow write: if false;
     }

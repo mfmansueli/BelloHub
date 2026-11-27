@@ -19,7 +19,7 @@ struct FollowUpQueueSource {
             FollowUpQueue.Input(
                 digest: digest.digest(now: now), appointments: service.appointments, clients: service.clients,
                 messageLogs: queue.messageLogs, decisions: queue.decisions, closings: Array(queue.closings.values),
-                now: now, calendar: digest.days.calendar
+                now: now, calendar: digest.days.calendar, followUpNotes: queue.openFollowUps
             )
         )
     }

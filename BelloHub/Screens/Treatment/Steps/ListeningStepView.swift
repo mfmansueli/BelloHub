@@ -18,8 +18,11 @@ struct ListeningStepView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: Spacing.lg) {
-                Text(verbatim: "\(BidiIsolate.wrap(viewModel.client?.name ?? "")) · "
-                     + BidiIsolate.wrap(viewModel.serviceName))
+                Text(
+                    spoken: "\(BidiIsolate.wrap(viewModel.client?.name ?? "")) · "
+                        + BidiIsolate.wrap(viewModel.serviceName),
+                    locale: locale
+                )
                     .font(Typography.meta).foregroundStyle(Palette.ink2)
                     .accessibilityIdentifier("treatmentFlow.listening.subtitle")
                 indicator
@@ -44,6 +47,7 @@ struct ListeningStepView: View {
             ToolbarItem(placement: .cancellationAction) {
                 Button { viewModel.cancelListening() } label: { Text("common.cancel") }
                     .accessibilityIdentifier("treatmentFlow.listening.cancelButton")
+                    .keyboardShortcut(.cancelAction)
             }
         }
         .accessibilityIdentifier("treatmentFlow.listening")
@@ -61,7 +65,7 @@ struct ListeningStepView: View {
 
     private var indicator: some View {
         Image(icon: .mic)
-            .font(.system(size: 40, weight: .regular))
+            .iconFont(40, weight: .regular)
             // The glyph uses the primary label color: the orange disc is light in both appearances, so ink (near-white
             // in dark) would sink into it.
             .foregroundStyle(Palette.onAction)

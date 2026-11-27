@@ -17,13 +17,17 @@ struct VisitDetailContentView: View {
     /// The new visit chosen in the reuse sheet, opened once that sheet is gone (one presentation at a time).
     @State private var pendingReuse: TreatmentFlowRequest?
     @State private var isSettingDay = false
+    @State private var isLinkingBooking = false
     @State private var comparing: ComparedPhotos?
+    @State private var viewingPhotos: PhotoViewerRequest?
     @State private var showsHistory = false
     @Environment(ProfileService.self) private var profile
     @Environment(\.locale) private var locale
 
-    init(recordID: UUID, vault: VaultService, profile: ProfileService) {
-        _viewModel = State(initialValue: VisitDetailViewModel(recordID: recordID, vault: vault, profile: profile))
+    init(recordID: UUID, vault: VaultService, profile: ProfileService, toasts: ToastService) {
+        _viewModel = State(initialValue: VisitDetailViewModel(
+            recordID: recordID, vault: vault, profile: profile, toasts: toasts
+        ))
     }
 
     var body: some View {
@@ -39,7 +43,9 @@ struct VisitDetailContentView: View {
             }
             .task { viewModel.startListening() }
             .onDisappear { viewModel.stopListening() }
-            .sheet(item: $viewModel.draft) { _ in RecordCorrectionSheet(viewModel: viewModel) }
+            .sheet(item: $viewModel.draft) { _ in
+                RecordCorrectionSheet(viewModel: viewModel).toastHost(inPresentation: true)
+            }
             .sheet(isPresented: $isReusing, onDismiss: openPendingReuse) {
                 if let record = viewModel.values?.applied {
                     ReuseVisitSheet(record: record) { parts in
@@ -48,11 +54,20 @@ struct VisitDetailContentView: View {
                     }
                 }
             }
-            .sheet(isPresented: $isSettingDay) { VisitDaySheet(viewModel: viewModel) }
+            .sheet(isPresented: $isSettingDay) { VisitDaySheet(viewModel: viewModel).toastHost(inPresentation: true) }
+            .confirmationDialog(
+                Text("visitDetail.linkBooking.title"), isPresented: $isLinkingBooking, titleVisibility: .visible
+            ) {
+                ForEach(viewModel.bookingCandidates) { booking in
+                    Button(bookingLabel(booking)) { Task { await viewModel.linkBooking(booking) } }
+                        .accessibilityIdentifier("visitDetail.linkBooking.\(booking.id.uuidString)")
+                }
+            }
             .sheet(item: $comparing) { pair in
                 PhotoCompareSheet(first: pair.first, second: pair.second, formatters: formatters,
                                   load: viewModel.fullPhoto(for:))
             }
+            .fullScreenCover(item: $viewingPhotos, onDismiss: viewModel.load) { PhotoViewerView(request: $0) }
             .recordSheet(item: $recordSheet)
             .treatmentFlow(item: $visitFlow)
     }
@@ -98,13 +113,15 @@ struct VisitDetailContentView: View {
                                 action: viewModel.dismissActionError)
                 }
                 if state == .draft { draftNotice }
+                if let session = viewModel.planSession { VisitPlanRow(session: session) }
                 VisitPhotosCard(
                     photos: viewModel.photos, formatters: formatters, loadThumbnail: viewModel.thumbnail(for:),
-                    onAdd: openFlow, onCompare: { comparing = ComparedPhotos(first: $0, second: $1) }
+                    onAdd: openFlow, onCompare: { comparing = ComparedPhotos(first: $0, second: $1) },
+                    onOpen: openPhoto
                 )
                 VisitFieldsCard(values: values, entries: viewModel.entries)
                 VisitLinksCard(incidents: viewModel.incidents, documents: viewModel.documents, formatters: formatters,
-                               onReportIncident: reportIncident)
+                               onReportIncident: reportIncident, onOpenIncident: openIncident)
                 actions(state: state)
                 changeHistory
             }
@@ -172,6 +189,8 @@ struct VisitDetailContentView: View {
         .tint(Palette.ink2)
         .padding(Spacing.md)
         .belloCard()
+        // A container, so the identifier names the card and leaves each trail row its own ("recordHistory.trail.…").
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("visitDetail.history")
     }
 
@@ -183,6 +202,12 @@ struct VisitDetailContentView: View {
             Button(action: reportIncident) {
                 Label { Text("clientProfile.record.incident") } icon: { Image(icon: .alert) }
             }
+            if !viewModel.bookingCandidates.isEmpty {
+                Button { isLinkingBooking = true } label: {
+                    Label { Text("visitDetail.linkBooking") } icon: { Image(icon: .calendar) }
+                }
+                .accessibilityIdentifier("visitDetail.menu.linkBooking")
+            }
             if viewModel.state == .locked {
                 Button { viewModel.beginCorrection() } label: {
                     Label { Text("recordHistory.addCorrection") } icon: { Image(icon: .plus) }
@@ -192,14 +217,31 @@ struct VisitDetailContentView: View {
             Image(icon: .ellipsis).frame(width: Spacing.touchTarget, height: Spacing.touchTarget)
         }
         .accessibilityLabel(Text("clientRecord.menu.label"))
+        // Voice Control: the name as VoiceOver says it, then the short word she is likely to say (P4).
+        .accessibilityInputLabels([Text("clientRecord.menu.label"), Text("voiceControl.more")])
         .accessibilityIdentifier("visitDetail.menu")
     }
 
     // MARK: - Actions
 
+    /// "15:00 · Glow facial", in the business time zone.
+    private func bookingLabel(_ booking: Appointment) -> String {
+        let zone = profile.profile.flatMap { TimeZone(identifier: $0.timeZoneID) } ?? .current
+        let formatters = Formatters(
+            locale: locale, timeZone: zone, currencyCode: profile.profile?.currencyCode ?? "USD"
+        )
+        let time = BidiIsolate.wrapLeftToRight(formatters.time(booking.startsAt))
+        return "\(time) · \(BidiIsolate.wrap(booking.serviceName))"
+    }
+
     /// Continues a draft, or opens the visit flow to add photos or complete a record still open.
     private func openFlow() {
         visitFlow = viewModel.continueRequest
+    }
+
+    private func openPhoto(_ photo: Photo) {
+        guard let clientID = viewModel.record?.clientID else { return }
+        viewingPhotos = PhotoViewerRequest(clientID: clientID, photos: viewModel.photos, start: photo)
     }
 
     private func openPendingReuse() {
@@ -220,6 +262,10 @@ struct VisitDetailContentView: View {
     private func reportIncident() {
         guard let record = viewModel.record else { return }
         recordSheet = .incident(clientID: record.clientID, appointmentID: record.appointmentID, recordID: record.id)
+    }
+
+    private func openIncident(_ incident: Incident) {
+        recordSheet = .incidentDetail(clientID: incident.clientID, incidentID: incident.id)
     }
 
     private var formatters: Formatters {

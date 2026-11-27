@@ -116,4 +116,41 @@ struct ProductsViewModelTests {
         let stored = await repository.storedProducts().map(\.name)
         #expect(model.products.map(\.name) == ["B"] && stored == ["B"])
     }
+
+    // MARK: - Toasts (toasts.md 2.4, C43 and C44)
+
+    @Test("Saving from the editor says Product saved; deleting from it says Product deleted")
+    func editorToasts() async throws {
+        let toasts = ToastRig()
+        let model = ProductsViewModel(repository: FakeCatalogRepository(), toasts: toasts.service)
+
+        #expect(await model.save(draft("Vitamin C serum"), editing: nil))
+        #expect(toasts.message == "Product saved" && toasts.kind == .done)
+
+        let saved = try #require(model.products.first)
+        #expect(await model.delete(saved, closingEditor: true))
+        #expect(toasts.message == "Product deleted")
+    }
+
+    @Test("A swipe delete leaves the row in view, so it is only said to VoiceOver")
+    func swipeDeleteAnnounces() async {
+        let repository = FakeCatalogRepository()
+        await repository.seed(products: products("Serum"))
+        let toasts = ToastRig()
+        let model = ProductsViewModel(repository: repository, toasts: toasts.service)
+        await model.loadAsync()
+        let serum = model.products[0]
+
+        #expect(await model.delete(serum))
+        #expect(toasts.message == nil && toasts.announcer.lines == ["Product deleted"])
+    }
+
+    @Test("A vault that is not open is a problem toast instead of a silent no")
+    func unavailable() async {
+        let toasts = ToastRig()
+        let model = ProductsViewModel(repository: nil, toasts: toasts.service)
+
+        #expect(!(await model.save(draft("Serum"), editing: nil)))
+        #expect(toasts.message == "Couldn't save the product" && toasts.kind == .problem)
+    }
 }

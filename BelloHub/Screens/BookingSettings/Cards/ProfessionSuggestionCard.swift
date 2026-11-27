@@ -41,15 +41,15 @@ struct ProfessionSuggestionCard: View {
 
     private var title: Text {
         guard let professionName else { return Text("bookingSettings.suggestion.titleGeneric") }
-        return Text(LocalizedStringResource(
+        return Text(spoken: LocalizedStringResource(
             "bookingSettings.suggestion.title", defaultValue: "Suggested for: \(professionName)"
-        ).localized(in: locale))
+        ), locale: locale)
     }
 
     private func line(_ label: LocalizedStringResource, value: String) -> some View {
-        Text(LocalizedStringResource(
+        Text(spoken: LocalizedStringResource(
             "bookingSettings.suggestion.line", defaultValue: "\(label.resolved(in: locale)): \(value)"
-        ).localized(in: locale))
+        ), locale: locale)
             .font(Typography.meta).foregroundStyle(Palette.ink2)
     }
 

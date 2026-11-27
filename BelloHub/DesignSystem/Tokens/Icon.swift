@@ -24,6 +24,8 @@ enum Icon: String, CaseIterable {
     case print = "printer"
     case lock = "lock"
     case camera = "camera"
+    /// Scanning a paper with the document camera.
+    case scan = "doc.viewfinder"
     case mic = "mic"
     case link = "link"
     case phone = "phone"
@@ -52,6 +54,8 @@ enum Icon: String, CaseIterable {
     case star = "star"
     case bolt = "bolt"
     case help = "questionmark.circle"
+    /// Help's "Report an accessibility problem" row (wave 5 AX-S).
+    case accessibility = "accessibility"
     case pencil = "pencil"
     case box = "shippingbox"
     case scissors = "scissors"
@@ -71,7 +75,17 @@ enum Icon: String, CaseIterable {
     case compare = "rectangle.split.2x1"
     case paperclip = "paperclip"
     case checkCircle = "checkmark.circle"
+    /// "Next up" with Differentiate Without Color (`StatusPalette.nextUp`); mirrors in right-to-left languages.
+    case nextUp = "arrow.forward.circle"
     case ellipsis = "ellipsis"
+    /// The toast's `sent` glyph: it left the iPhone.
+    case send = "paperplane.fill"
+    /// The toast's `problem` glyph, drawn on its own disc.
+    case exclamation = "exclamationmark"
+    /// Move up, Move down and Move to top (`ReorderActions`): the list's order is top to bottom in every language.
+    case moveUp = "arrow.up"
+    case moveDown = "arrow.down"
+    case moveToTop = "arrow.up.to.line"
 
     var symbolName: String { rawValue }
 }

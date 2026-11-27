@@ -12,7 +12,8 @@ import Foundation
 ///   failed payment does not lock her out while Apple retries with grace on.
 /// - "Billing retry" without grace, and "expired", do not count.
 /// - Products that are not this plan's are ignored.
-/// When several count, an active plan wins over one in grace, then the one that lasts longer.
+/// When several count, an active plan wins over one in grace, then the one that lasts longer. When none counts, the
+/// state says why when the store says so: billing retry is a payment issue, a refund or revocation is revoked.
 enum EntitlementRules {
     static func state(from entitlements: [StoreEntitlement], products: PlanProducts, now: Date) -> SubscriptionState {
         let candidates = entitlements.compactMap { candidate($0, products: products, now: now) }
@@ -20,7 +21,15 @@ enum EntitlementRules {
             if lhs.isGrace != rhs.isGrace { return lhs.isGrace }
             return (lhs.end ?? .distantFuture) < (rhs.end ?? .distantFuture)
         }
-        return best?.state ?? .none
+        return best?.state ?? lapse(entitlements, products: products)
+    }
+
+    /// No plan: the reason the store gives, else none (expired, or never bought).
+    private static func lapse(_ entitlements: [StoreEntitlement], products: PlanProducts) -> SubscriptionState {
+        let plan = entitlements.filter { products.period(forProductID: $0.productID) != nil }
+        if plan.contains(where: { $0.revokedAt == nil && $0.renewal == .billingRetry }) { return .paymentIssue }
+        if plan.contains(where: { $0.revokedAt != nil || $0.renewal == .revoked }) { return .revoked }
+        return .none
     }
 
     // MARK: - Private

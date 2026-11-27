@@ -15,8 +15,9 @@ struct HealthReviewLine: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            Text(LocalizedStringResource("health.review.every", defaultValue: "Review every \(months) months")
-                .localized(in: locale))
+            Text(spoken: LocalizedStringResource(
+                "health.review.every", defaultValue: "Review every \(months) months"
+            ), locale: locale)
                 .font(Typography.footnote)
                 .foregroundStyle(Palette.ink2)
             statusLine
@@ -54,7 +55,7 @@ struct HealthReviewLine: View {
     private func statusRow(chip: StatusChip, note: LocalizedStringResource) -> some View {
         FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.xs) {
             chip
-            Text(note.localized(in: locale)).font(Typography.footnote).foregroundStyle(Palette.ink2)
+            Text(spoken: note, locale: locale).font(Typography.footnote).foregroundStyle(Palette.ink2)
         }
     }
 }

@@ -11,13 +11,22 @@ import SwiftUI
 struct AvailabilityContentView: View {
     @State private var viewModel: AvailabilityViewModel
     @State private var editor: AvailabilityEditorMode?
+    /// A day off she swiped to delete, waiting for her yes (`DayOffDeletionDialog`).
+    @State private var dayOffToDelete: DayOff?
+    /// A change that leaves booked visits outside her hours, shown once no editor sheet is up (SET-06).
+    @State private var reviewing: AvailabilityViewModel.PendingChange?
     /// Her week start (`ProfessionalProfile.weekConfig`); the phone's until her profile is read.
     private let weekStart: Int?
 
     @Environment(\.locale) private var locale
 
-    init(service: BookingSetupService, timeZoneID: String, firstWeekday: Int?) {
-        _viewModel = State(initialValue: AvailabilityViewModel(service: service, timeZoneID: timeZoneID))
+    init(
+        service: BookingSetupService, timeZoneID: String, firstWeekday: Int?,
+        appointments: AppointmentService? = nil, vault: VaultService? = nil, toasts: ToastService? = nil
+    ) {
+        _viewModel = State(initialValue: AvailabilityViewModel(
+            service: service, timeZoneID: timeZoneID, appointments: appointments, vault: vault, toasts: toasts
+        ))
         weekStart = firstWeekday
     }
 
@@ -63,7 +72,15 @@ struct AvailabilityContentView: View {
         .navigationBarTitleDisplayMode(.large)
         .refreshable { await viewModel.loadAsync() }
         .task { await viewModel.loadAsync() }
-        .sheet(item: $editor) { mode in sheet(for: mode) }
+        .sheet(item: $editor, onDismiss: reviewPendingChange) { mode in sheet(for: mode) }
+        .sheet(item: $reviewing, onDismiss: viewModel.discardPendingChange) { _ in
+            ClosingHoursReviewSheet(viewModel: viewModel, formatters: formatters)
+        }
+        // A weekday switched off has no editor sheet: the review comes up at once.
+        .onChange(of: viewModel.pendingChange?.id) { if editor == nil { reviewPendingChange() } }
+        .modifier(DayOffDeletionDialog(dayOff: $dayOffToDelete) { dayOff in
+            Task { await viewModel.deleteDayOff(id: dayOff.id) }
+        })
     }
 
     // MARK: - Sections
@@ -154,21 +171,15 @@ struct AvailabilityContentView: View {
 
     private var bufferSection: some View {
         Section {
-            HStack {
-                Text("availability.buffer.label").font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                Spacer(minLength: Spacing.sm)
-                Picker(selection: bufferBinding) {
-                    ForEach(bufferOptions, id: \.self) { minutes in
-                        Text(verbatim: bufferLabel(minutes)).tag(minutes)
-                    }
-                } label: {
-                    Text("availability.buffer.label")
+            MenuRow(
+                title: "availability.buffer.label", selection: bufferBinding,
+                value: bufferLabel(bufferBinding.wrappedValue)
+            ) {
+                ForEach(bufferOptions, id: \.self) { minutes in
+                    Text(verbatim: bufferLabel(minutes)).tag(minutes)
                 }
-                .pickerStyle(.menu)
-                .tint(Palette.roseText)
-                .accessibilityIdentifier("availability.bufferPicker")
             }
-            .frame(minHeight: 56)
+            .accessibilityIdentifier("availability.bufferPicker")
             .listRowBackground(Palette.surface)
             .listRowInsets(rowInsets)
         } header: {
@@ -190,11 +201,9 @@ struct AvailabilityContentView: View {
                 .buttonStyle(.plain)
                 .listRowBackground(Palette.surface)
                 .listRowInsets(rowInsets)
-                .swipeActions {
-                    Button(role: .destructive) { Task { await viewModel.deleteDayOff(id: dayOff.id) } } label: {
-                        Text("availability.dayOffSheet.delete")
-                    }
-                }
+                .swipeActions { deleteDayOffAction(dayOff) }
+                // The swipe's twin in the long-press menu: no swipe needed (AX-M).
+                .contextMenu { deleteDayOffAction(dayOff) }
                 .accessibilityIdentifier("availability.dayOff.\(dayOff.id.uuidString)")
             }
             if viewModel.upcomingDaysOff.isEmpty && viewModel.hasLoaded {
@@ -215,8 +224,14 @@ struct AvailabilityContentView: View {
         }
     }
 
-    // MARK: - Parts
+    private func deleteDayOffAction(_ dayOff: DayOff) -> some View {
+        Button(role: .destructive) { dayOffToDelete = dayOff } label: { Text("availability.dayOffSheet.delete") }
+    }
+}
 
+// MARK: - Parts
+
+extension AvailabilityContentView {
     private func header(_ key: LocalizedStringKey) -> some View {
         Text(key)
             .font(Typography.section).foregroundStyle(Palette.ink)
@@ -232,10 +247,10 @@ struct AvailabilityContentView: View {
                 } else if let titleResource {
                     Text(titleResource).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
                 }
-                Text(verbatim: detail).font(Typography.meta).foregroundStyle(Palette.ink2)
+                Text(spoken: detail, locale: locale).font(Typography.meta).foregroundStyle(Palette.ink2)
             }
             Spacer(minLength: 0)
-            Image(icon: .forward).font(.system(size: 14, weight: .semibold)).foregroundStyle(Palette.ink3)
+            Image(icon: .forward).iconFont(14, weight: .semibold).foregroundStyle(Palette.ink3)
                 .accessibilityHidden(true)
         }
         .frame(minHeight: 56)
@@ -277,6 +292,10 @@ struct AvailabilityContentView: View {
         }
     }
 
+    private func reviewPendingChange() {
+        if let pending = viewModel.pendingChange, reviewing == nil { reviewing = pending }
+    }
+
     private var startOfToday: Date {
         formatters.calendar.startOfDay(for: Date())
     }
@@ -289,4 +308,5 @@ struct AvailabilityContentView: View {
             timeZoneID: "America/Sao_Paulo", firstWeekday: 1
         )
     }
+    .environment(ToastService())
 }

@@ -5,7 +5,7 @@
 //   {{WEB_BASE_URL}}, {{OPERATOR_NAME}}, {{OPERATOR_EMAIL}}, {{OPERATOR_ADDRESS}}, {{EFFECTIVE_DATE}}
 //       filled at build time from the environment (BELLO_WEB_BASE_URL, BELLO_OPERATOR_NAME, BELLO_OPERATOR_EMAIL,
 //       BELLO_OPERATOR_ADDRESS) or Config/Legal/operator.json when it exists. A missing operator value stays visible
-//       as [OPERATOR_...] and the build says so; BELLO_STRICT_LEGAL=1 makes it fail (release builds).
+//       as [OPERATOR_...] and the build says so; BELLO_STRICT_LEGAL=1 makes it fail (`npm run build`, so every deploy).
 //   {{PROFESSIONAL_NAME}}
 //       kept as a node of its own: only the page knows it, from the professional's public profile.
 //
@@ -19,10 +19,16 @@ const here = dirname(fileURLToPath(import.meta.url));
 const legalRoot = resolve(here, '../../legal');
 const outRoot = resolve(here, '../src/legal/generated');
 
-/** The documents the web shows (privacy policy for the /privacy page, the two notices inside the flows). D55: no
- * consent, agreement, photo or guardian text exists on the web; consents are the professional's own business. */
-export const DOCUMENTS = ['client-notice', 'data-requests', 'privacy-policy'] as const;
+/** The documents the web shows: the privacy policy, the terms and the accessibility statement for Bello Hub's own pages
+ * (/privacy, /terms, /accessibility; wave 5 AX-S) and the two notices inside the flows. D55: no consent, photo or
+ * guardian text exists on the web; consents are the professional's own business. The terms are shown to read, never
+ * to accept: the professional accepts them in the app. */
+export const DOCUMENTS = ['client-notice', 'data-requests', 'privacy-policy', 'terms-dpa', 'accessibility-statement', 'impressum'] as const;
 export type LegalDocument = (typeof DOCUMENTS)[number];
+
+/** The documents written for some localizations only (scripts/check-legal-status.py ONLY_IN): the Impressum (/impressum,
+ * DDG § 5 and ECG § 5 / MedienG § 25, D105) is the German and Austrian provider notice and exists in German only. */
+const ONLY_IN: Partial<Record<LegalDocument, readonly string[]>> = { impressum: ['de'] };
 
 export const LOCALIZATIONS = ['pt-BR', 'pt-PT', 'es-MX', 'es-419', 'es', 'en', 'en-GB', 'it', 'fr', 'de', 'tr', 'id', 'hi', 'ar'] as const;
 
@@ -30,11 +36,14 @@ export type Inline = { k: 't'; v: string } | { k: 'b'; v: string } | { k: 'a'; v
 
 export type Block =
   | { type: 'h1'; text: Inline[] }
+  | { type: 'h2'; text: Inline[] }
   | { type: 'p'; text: Inline[] }
   | { type: 'ul'; items: Inline[][] };
 
 export interface LegalFile {
   version: string;
+  /** The language the text is written in, so a page in another language marks it (WCAG 3.1.2). */
+  localization: string;
   blocks: Block[];
 }
 
@@ -107,7 +116,7 @@ function inlines(text: string): Inline[] {
   return out;
 }
 
-function parse(markdown: string, fill: (text: string) => string): LegalFile {
+function parse(markdown: string, fill: (text: string) => string, localization: string): LegalFile {
   const match = markdown.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
   if (match === null) throw new Error('missing front matter');
   const version = /^version:\s*(\S+)/m.exec(match[1] ?? '')?.[1] ?? '';
@@ -122,6 +131,13 @@ function parse(markdown: string, fill: (text: string) => string): LegalFile {
     if (line.startsWith('# ')) {
       list = null;
       blocks.push({ type: 'h1', text: inlines(line.slice(2)) });
+    } else if (line.startsWith('## ')) {
+      // The numbered sections of the privacy policy ("## 3. What our servers keep"); before 2026-11 they reached the
+      // page as paragraphs that began with the two hashes.
+      list = null;
+      blocks.push({ type: 'h2', text: inlines(line.slice(3)) });
+    } else if (line.startsWith('#')) {
+      throw new Error(`${line.slice(0, 40)}: only # and ## headings are rendered`);
     } else if (line.startsWith('- ')) {
       if (list === null) {
         list = [];
@@ -136,7 +152,7 @@ function parse(markdown: string, fill: (text: string) => string): LegalFile {
       blocks.push({ type: 'p', text: inlines(line) });
     }
   }
-  return { version, blocks };
+  return { version, localization, blocks };
 }
 
 function main(): void {
@@ -145,7 +161,7 @@ function main(): void {
   rmSync(outRoot, { recursive: true, force: true });
   let files = 0;
   for (const document of DOCUMENTS) {
-    for (const localization of LOCALIZATIONS) {
+    for (const localization of ONLY_IN[document] ?? LOCALIZATIONS) {
       const directory = join(legalRoot, document, localization);
       // Compared as numbers, so 2026-10-2 comes after 2026-10 (the app picks the newest the same way).
       const versions = readdirSync(directory)
@@ -161,7 +177,7 @@ function main(): void {
           .replaceAll('{{OPERATOR_EMAIL}}', values.email)
           .replaceAll('{{OPERATOR_ADDRESS}}', values.address)
           .replaceAll('{{EFFECTIVE_DATE}}', effectiveDate(version, localization));
-      const parsed = parse(readFileSync(join(directory, latest), 'utf8'), fill);
+      const parsed = parse(readFileSync(join(directory, latest), 'utf8'), fill, localization);
       const unresolved = JSON.stringify(parsed).match(/\{\{[A-Z_]+\}\}/);
       if (unresolved !== null) throw new Error(`${document}/${localization}: unresolved ${unresolved[0]}`);
       mkdirSync(join(outRoot, document), { recursive: true });
@@ -169,6 +185,8 @@ function main(): void {
       files += 1;
     }
   }
+  // The support address for the /help page, from the same single source as the texts (D64, D79).
+  writeFileSync(join(outRoot, 'operator.json'), JSON.stringify({ name: values.name, email: values.email }));
   const note = missing.length === 0 ? '' : ` (operator values missing: ${missing.join(', ')}; the privacy policy shows them in brackets)`;
   process.stdout.write(`legal: ${files} files embedded${note}\n`);
   if (missing.length > 0 && process.env['BELLO_STRICT_LEGAL'] === '1') {

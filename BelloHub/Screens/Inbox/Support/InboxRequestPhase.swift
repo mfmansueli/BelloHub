@@ -17,37 +17,40 @@ enum InboxRequestPhase: Equatable, Sendable {
     case open
     /// She answered; the server has not confirmed yet (it may be waiting for the network).
     case sending
-    /// Approving needs a plan first (D42).
-    case needsPlan
     /// The time the client asked for was taken before she accepted (2.11).
     case slotTaken
     case accepted
     case declined
     /// The client cancelled the request.
     case withdrawn
+    /// JOURNEY-16: the visit was canceled or moved after the client asked (2.11): nothing is left to answer.
+    case visitChanged
 
     /// Whether the answer buttons show.
-    var canAnswer: Bool { self == .open || self == .needsPlan || self == .slotTaken }
+    var canAnswer: Bool { self == .open || self == .slotTaken }
 
     static func booking(
-        _ booking: IncomingBooking?, isLoading: Bool, isSending: Bool, needsPlan: Bool
+        _ booking: IncomingBooking?, isLoading: Bool, isSending: Bool
     ) -> InboxRequestPhase {
         guard let booking else { return isLoading ? .loading : .missing }
         if isSending { return .sending }
         switch booking.status {
-        case .pendingApproval: return needsPlan ? .needsPlan : .open
+        case .pendingApproval: return .open
         case .confirmed, .completed, .noShow: return .accepted
         case .declined: return .declined
         case .cancelledByClient, .cancelledByPro: return .withdrawn
         }
     }
 
+    /// `visitChanged`: the visit was canceled or moved since the client asked, or the server refused the answer
+    /// because the request was already closed.
     static func reschedule(
-        _ request: RescheduleRequest?, isLoading: Bool, isSending: Bool, slotTaken: Bool
+        _ request: RescheduleRequest?, isLoading: Bool, isSending: Bool, slotTaken: Bool, visitChanged: Bool = false
     ) -> InboxRequestPhase {
         guard let request else { return isLoading ? .loading : .missing }
         if isSending { return .sending }
         switch request.status {
+        case .pending where visitChanged, .cancelled where visitChanged: return .visitChanged
         case .pending: return slotTaken ? .slotTaken : .open
         case .accepted: return .accepted
         case .declined: return .declined

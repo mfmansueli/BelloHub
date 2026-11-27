@@ -29,6 +29,7 @@ final class NotificationService {
     private let profile: ProfileService
     private let prefs: any NotificationPrefsStoring
     private let scheduler: any NotificationScheduling
+    private let checkIns: any CheckInReminderStoring
     private let now: @Sendable () -> Date
     private let listeners = TaskBag()
     private var isRescheduling = false
@@ -36,10 +37,12 @@ final class NotificationService {
 
     init(
         appointments: AppointmentService, vault: VaultService, permissions: PermissionService, profile: ProfileService,
-        prefs: any NotificationPrefsStoring = DefaultsNotificationPrefsStore(),
+        prefs: any NotificationPrefsStoring = InMemoryNotificationPrefsStore(),
         scheduler: any NotificationScheduling = UserNotificationScheduler(),
+        checkIns: any CheckInReminderStoring = DefaultsCheckInReminderStore(),
         now: @escaping @Sendable () -> Date = { Date() }
     ) {
+        self.checkIns = checkIns
         self.appointments = appointments
         self.vault = vault
         self.permissions = permissions
@@ -107,14 +110,41 @@ final class NotificationService {
         await reschedule()
     }
 
-    /// Removes every notification this app scheduled (sign-out).
+    /// "Remind me tomorrow": a generic nudge tomorrow morning (business time zone) to check in on this client; a tap
+    /// opens the reaction note it was set for (`incidentID`), else her record. One per client, the newest wins.
+    func remindToCheckIn(clientID: UUID, incidentID: UUID? = nil) async {
+        let moment = now()
+        let fireAt = CheckInReminder.tomorrowMorning(after: moment, calendar: businessCalendar)
+        let reminder = CheckInReminder(clientID: clientID, fireAt: fireAt, incidentID: incidentID)
+        checkIns.save(CheckInReminder.adding(reminder, to: checkIns.load(), now: moment))
+        await reschedule()
+    }
+
+    /// Takes back the check-in reminder of this client (JOURNEY-14): she turned off "Follow up" on the reaction note it
+    /// was set for. Nothing to do when none waits.
+    func cancelCheckIn(clientID: UUID) async {
+        let reminders = checkIns.load()
+        guard reminders.contains(where: { $0.clientID == clientID }) else { return }
+        checkIns.save(reminders.filter { $0.clientID != clientID })
+        await reschedule()
+    }
+
+    /// A reminder for this client waits to ring.
+    func hasCheckInReminder(clientID: UUID) -> Bool {
+        checkIns.load().contains { $0.clientID == clientID && $0.fireAt > now() }
+    }
+
+    /// Removes every notification this app scheduled (sign-out), and the reminders she asked for.
     func removeAll() async {
+        checkIns.save([])
         stopListening()
         await scheduler.removeAllScheduled()
         scheduledCount = 0
     }
 
     // MARK: - Private
+
+    private static let firstDay = Date(timeIntervalSince1970: 0)
 
     private func scheduleOnce() async {
         guard permissions.status(of: .notifications) == .granted else {
@@ -126,20 +156,32 @@ final class NotificationService {
         // helps her.
         guard let repository = vault.repository else { return }
         let moment = now()
-        let timeZone = profile.profile.flatMap { TimeZone(identifier: $0.timeZoneID) } ?? .current
-        var calendar = Calendar(identifier: .gregorian)
-        calendar.timeZone = timeZone
+        let calendar = businessCalendar
         // She reads these, so they are in the interface language (not the business language of her messages).
         let locale = InterfaceLocale.current
         let window = DateInterval(start: moment, duration: TimeInterval(NotificationPlanner.horizonDays * 86_400))
+        let choices = prefs.load()
         do {
             let visits = try await appointments.appointments(in: window)
             let clients = try await repository.allClients()
-            let owed = try await recordsToWrite(clients: clients, now: moment, calendar: calendar)
+            let marks = try await repository.recordMarks()
+            let owed = try await recordsToWrite(clients: clients, marks: marks, now: moment, calendar: calendar)
+            // JOURNEY-04: today's and tomorrow's visits at any hour, so the evening nudge counts the ones still open.
+            let today = calendar.startOfDay(for: moment)
+            let dayVisits = try await appointments.appointments(
+                in: DateInterval(start: today, duration: TimeInterval(2 * 86_400 + 3_600))
+            )
+            // "Follow-ups due" needs every visit ever made (each client's last one) and the services' intervals; read
+            // only while the switch is on.
+            let history = choices.followUpsDue
+                ? try await appointments.appointments(in: DateInterval(start: Self.firstDay, end: window.end)) : []
+            let services = choices.followUpsDue ? try await repository.services() : []
+            let plans = choices.followUpsDue ? try await repository.allSessionPlans() : []
             let plan = NotificationPlanner.plan(
                 NotificationPlanner.Input(
-                    now: moment, calendar: calendar, appointments: visits, clients: clients, prefs: prefs.load(),
-                    recordsToWrite: owed
+                    now: moment, calendar: calendar, appointments: visits, clients: clients, prefs: choices,
+                    recordsToWrite: owed, dayVisits: dayVisits, checkIns: checkIns.load(), history: history,
+                    services: services, recordMarks: choices.followUpsDue ? marks : [], plans: plans
                 ),
                 texts: NotificationTexts.localized(in: locale)
             )
@@ -150,14 +192,21 @@ final class NotificationService {
         }
     }
 
+    private var businessCalendar: Calendar {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = profile.profile.flatMap { TimeZone(identifier: $0.timeZoneID) } ?? .current
+        return calendar
+    }
+
     /// How many visits wait for their record now: completed bookings of the last days with nothing written, and
     /// drafts. Only this count goes to the planner.
-    private func recordsToWrite(clients: [Client], now: Date, calendar: Calendar) async throws -> Int {
-        guard let repository = vault.repository else { return 0 }
+    private func recordsToWrite(
+        clients: [Client], marks: [RecordMark], now: Date, calendar: Calendar
+    ) async throws -> Int {
         let days = TimeInterval((RecordPending.unwrittenDays + 1) * 86_400)
         let past = try await appointments.appointments(in: DateInterval(start: now.addingTimeInterval(-days), end: now))
         return RecordPending.make(
-            appointments: past, marks: try await repository.recordMarks(), clients: clients, now: now,
+            appointments: past, marks: marks, clients: clients, now: now,
             calendar: calendar
         ).items.count
     }

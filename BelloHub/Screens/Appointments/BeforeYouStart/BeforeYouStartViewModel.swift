@@ -33,18 +33,20 @@ final class BeforeYouStartViewModel {
     private let vault: VaultService
     private let profile: ProfileService
     private let catalogProvider: any HealthFormCatalogProviding
+    private let toasts: ToastService
     private let now: @Sendable () -> Date
 
     init(
         appointmentID: UUID, appointments: AppointmentService, vault: VaultService, profile: ProfileService,
         catalogProvider: any HealthFormCatalogProviding = BundleHealthFormCatalogProvider(),
-        now: @escaping @Sendable () -> Date = { Date() }
+        toasts: ToastService = ToastService(), now: @escaping @Sendable () -> Date = { Date() }
     ) {
         self.appointmentID = appointmentID
         self.appointments = appointments
         self.vault = vault
         self.profile = profile
         self.catalogProvider = catalogProvider
+        self.toasts = toasts
         self.now = now
         business = AgendaBusinessContext(profile: profile.profile)
     }
@@ -54,6 +56,14 @@ final class BeforeYouStartViewModel {
     var canComplete: Bool {
         guard let appointment = visit?.appointment else { return false }
         return AppointmentActionRules.layout(for: appointment, now: now()).all.contains(.complete)
+    }
+
+    /// The record can be started (or its draft continued) from here: from an hour before the start
+    /// (`AppointmentActionRules`), so an early client's "before" photos are taken on the booking.
+    var canStartVisit: Bool {
+        guard let appointment = visit?.appointment else { return false }
+        let actions = AppointmentActionRules.layout(for: appointment, record: .of(records.record), now: now()).all
+        return actions.contains(.registerVisit) || actions.contains(.continueRecord)
     }
 
     /// The visit form for this appointment; it reopens the linked record when there is one, never a second record.
@@ -121,7 +131,7 @@ final class BeforeYouStartViewModel {
             if records.record == nil {
                 offersToRegister = true
             } else {
-                didComplete = true
+                closeAfterCompleting()
             }
         } catch {
             actionErrorMessage = String(interface: LocalizedStringResource("appointment.error.action"))
@@ -131,7 +141,14 @@ final class BeforeYouStartViewModel {
     /// The register question was answered (or the visit form closed): the sheet can close.
     func finishAfterCompleting() {
         offersToRegister = false
+        closeAfterCompleting()
+    }
+
+    /// The sheet closes, so the toast waits for the screen beneath and says it there, with Undo (W22).
+    private func closeAfterCompleting() {
+        guard !didComplete else { return }
         didComplete = true
+        CompletionUndo(toasts: toasts, appointments: appointments, now: now).offer(for: appointmentID, onReturn: true)
     }
 
     func dismissActionError() {

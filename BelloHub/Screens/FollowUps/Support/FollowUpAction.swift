@@ -10,17 +10,24 @@ import Foundation
 enum FollowUpAction: Equatable, Sendable {
     case sheet(AgendaSheet)
     case resumeVisit(TreatmentFlowRequest)
+    /// The reaction note itself (JOURNEY-14): what happened, Message, Book a check visit, and "Follow up" to close it.
+    case record(RecordSheet)
 
     /// The item's main action.
     static func primary(for item: FollowUpItem) -> FollowUpAction? {
         switch item.kind {
-        case .reminder, .postVisit:
+        case .reminder:
             return item.appointmentID.map { .sheet(.message(appointmentID: $0)) }
+        case .postVisit:
+            // "Check in" after a visit opens with the aftercare message picked (FT-11), not the visit's own choice.
+            return item.appointmentID.map { .sheet(.message(appointmentID: $0, suggested: .aftercare)) }
         case .unfinishedVisit:
             guard let recordID = item.recordID else { return nil }
             return .resumeVisit(TreatmentFlowRequest(
                 clientID: item.clientID, appointmentID: item.appointmentID, resumeRecordID: recordID
             ))
+        case .reactionFollowUp:
+            return item.incidentID.map { .record(.incidentDetail(clientID: item.clientID, incidentID: $0)) }
         case .returnDue:
             let request = ClientMessageRequest(
                 clientID: item.clientID, kind: .followUp(serviceName: item.serviceName ?? "")
@@ -48,6 +55,7 @@ enum FollowUpAction: Equatable, Sendable {
         switch kind {
         case .reminder: LocalizedStringResource("followUpQueue.action.remind", defaultValue: "Send reminder")
         case .unfinishedVisit: LocalizedStringResource("followUpQueue.action.continue", defaultValue: "Continue")
+        case .reactionFollowUp: LocalizedStringResource("followUpQueue.action.openNote", defaultValue: "Open the note")
         case .postVisit: LocalizedStringResource("followUpQueue.action.checkIn", defaultValue: "Check in")
         case .returnDue, .notBack: LocalizedStringResource("followUpQueue.action.message", defaultValue: "Message")
         case .birthday: LocalizedStringResource("followUpQueue.action.wishes", defaultValue: "Send wishes")

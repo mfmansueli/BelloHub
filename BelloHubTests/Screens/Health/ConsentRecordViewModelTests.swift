@@ -6,6 +6,7 @@
 @testable import BelloHub
 import Foundation
 import Testing
+import UIKit
 
 @MainActor
 @Suite("ConsentRecordViewModel")
@@ -177,5 +178,52 @@ struct ConsentRecordViewModelTests {
         await rig.model.deleteAsync()
         #expect(!rig.model.didSave && rig.model.errorMessage != nil)
         #expect(try await rig.repository.consents(for: rig.clientID).count == 1)
+    }
+
+    // MARK: - Scan and Close (CLI-15)
+
+    @Test("A scan of one page is kept as a photo, several pages as one PDF")
+    func scan() async throws {
+        let rig = try await makeRig()
+        let page = UIGraphicsImageRenderer(size: CGSize(width: 40, height: 60)).jpegData(withCompressionQuality: 0.8) {
+            $0.fill(CGRect(x: 0, y: 0, width: 40, height: 60))
+        }
+        await rig.model.attachScan([page])
+        #expect(rig.model.draft.document?.kind == .photo)
+
+        await rig.model.attachScan([page, page])
+        let document = try #require(rig.model.draft.document)
+        #expect(document.kind == .file && document.contentType == "com.adobe.pdf" && document.fileName == "scan.pdf")
+        #expect(document.data.starts(with: Data("%PDF".utf8)))
+    }
+
+    @Test("Close asks first only when something changed")
+    func changes() async throws {
+        let rig = try await makeRig()
+        #expect(!rig.model.hasChanges)
+        rig.model.draft.note = "Signed at the front desk"
+        #expect(rig.model.hasChanges)
+        await rig.model.saveAsync()
+        #expect(!rig.model.hasChanges, "a saved sheet closes without asking")
+    }
+
+    // MARK: - Toasts (toasts.md 2.4, C35 to C37)
+
+    @Test("A file the importer could not give is a problem toast; a save says Saved")
+    func toasts() async throws {
+        let repository = FlakyHealthRepository()
+        let client = Client(name: "Ana Costa", createdAt: TestClock.days(-100))
+        try await repository.save(client)
+        let toasts = ToastRig()
+        let model = ConsentRecordViewModel(
+            clientID: client.id, repository: repository, toasts: toasts.service, now: { TestClock.now },
+            makeID: { UUID() }
+        )
+
+        await model.attachFile(.failure(CocoaError(.fileReadNoPermission)))
+        #expect(toasts.message == "Couldn't add this file" && toasts.kind == .problem && model.draft.document == nil)
+
+        await model.saveAsync()
+        #expect(model.didSave && toasts.message == "Saved")
     }
 }

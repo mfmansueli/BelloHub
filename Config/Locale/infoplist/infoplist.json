@@ -59,7 +59,7 @@
    "Um Behandlungsfotos aufzunehmen.",
    "İşlem fotoğrafları çekmek için.",
    "Untuk mengambil foto perawatan.",
-   "उपचार की तस्वीरें लेने के लिए।",
+   "ट्रीटमेंट की फ़ोटो लेने के लिए।",
    "لالتقاط صور الخدمة."
   ],
   [
@@ -93,22 +93,6 @@
    "Untuk membuka klien dan catatanmu.",
    "आपके क्लाइंट और रिकॉर्ड खोलने के लिए।",
    "لفتح عملائك وسجلاتك."
-  ],
-  [
-   "NSMicrophoneUsageDescription",
-   "Microphone: why the app asks (the system dialog shows this sentence).",
-   "To record treatment notes by voice.",
-   "Para gravar anotações do atendimento por voz.",
-   "Para gravar notas do atendimento por voz.",
-   "Para grabar notas del tratamiento por voz.",
-   "Para grabar notas del tratamiento por voz.",
-   "Per registrare a voce le note del trattamento.",
-   "Pour enregistrer vos notes de soin à la voix.",
-   "Um Behandlungsnotizen per Sprache aufzunehmen.",
-   "İşlem notlarını sesle kaydetmek için.",
-   "Untuk merekam catatan perawatan dengan suara.",
-   "इलाज के नोट्स आवाज़ से रिकॉर्ड करने के लिए।",
-   "لتسجيل ملاحظات الخدمة بالصوت."
   ]
  ]
 }

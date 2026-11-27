@@ -6,9 +6,10 @@ import * as contract from '../contracts/owner.js';
 import { tokenHash, withNewTokenHash } from '../lib/bookingAccess.js';
 import { sendBookingEmail } from '../lib/bookingEmails.js';
 import { bookingOffer, bumpCalendarLock, checkSlot, loadCalendar, readCalendarLock } from '../lib/calendar.js';
-import type { BookingDoc, PublicProfileDoc, RescheduleRequestDoc } from '../lib/docs.js';
+import type { BookingDoc, RescheduleRequestDoc } from '../lib/docs.js';
 import { ACTIVE_BOOKING_STATUSES } from '../lib/docs.js';
 import { AppError } from '../lib/errors.js';
+import { profileFor } from '../lib/movedSlug.js';
 import { loadOwnedBooking } from '../lib/ownedBooking.js';
 import { consumeRate } from '../lib/rateLimit.js';
 import { purgeAtFor } from '../lib/rules.js';
@@ -17,8 +18,9 @@ import { runTransaction } from '../lib/tx.js';
 
 /**
  * Accept moves the booking to the requested time if it is still free by her rules (otherwise `slotTaken` and the request
- * stays open for her to decline or to use `moveBookingByOwner`). Decline leaves the booking where it was. An accepted
- * move is e-mailed with one more manage token, so the e-mail carries her exact link (the same five-link cap).
+ * stays open for her to decline or to use `moveBookingByOwner`). Decline leaves the booking where it was and tells the
+ * client by e-mail (CROSS-SYSTEM-09). Either answer is e-mailed with one more manage token, so the e-mail carries her
+ * exact link (the same five-link cap).
  */
 export const respondRescheduleRequest = defineUseCase({
   name: 'respondRescheduleRequest',
@@ -42,14 +44,25 @@ export const respondRescheduleRequest = defineUseCase({
         throw new AppError('BOOKING_NOT_ACTIVE', { status: booking.data.status });
       }
 
+      const profileName = async (): Promise<string> =>
+        (await profileFor(reader, deps.db, booking.data.slug))?.displayName ?? '';
+      const mints = booking.data.client.email !== undefined;
       if (input.decision === 'decline') {
+        // CROSS-SYSTEM-09: the client hears it by e-mail, with her link (one more of the five), and her page says it.
+        const name = await profileName();
         tx.update(requestRef, { status: 'declined', respondedAt: ts(now) });
-        return { status: 'declined' as const };
+        if (mints) {
+          tx.update(booking.ref, {
+            manageTokenHashes: withNewTokenHash(booking.data.manageTokenHashes, tokenHash(manageToken)),
+            updatedAt: ts(now)
+          });
+        }
+        return { status: 'declined' as const, booking: booking.data, name, ...(mints ? { manageToken } : {}) };
       }
 
       const calendar = await loadCalendar(reader, deps.db, booking.data.slug);
       if (!calendar) throw new AppError('NOT_FOUND');
-      const profile = dataOf<PublicProfileDoc>(await reader.doc(r.profile(booking.data.slug)));
+      const name = await profileName();
       await readCalendarLock(tx, deps.db, uid);
       const startsAt = ms(request.requestedStart);
       const check = await checkSlot(reader, deps.db, calendar, startsAt, bookingOffer(booking.data), now, {
@@ -58,7 +71,6 @@ export const respondRescheduleRequest = defineUseCase({
       if (!check.free) return { status: 'slotTaken' as const };
 
       const endsAt = startsAt + booking.data.durationMinutes * 60_000;
-      const mints = booking.data.client.email !== undefined;
       tx.update(booking.ref, {
         ...(mints ? { manageTokenHashes: withNewTokenHash(booking.data.manageTokenHashes, tokenHash(manageToken)) } : {}),
         startsAt: ts(startsAt),
@@ -74,9 +86,17 @@ export const respondRescheduleRequest = defineUseCase({
       tx.update(requestRef, { status: 'accepted', respondedAt: ts(now), purgeAt: ts(purgeAtFor(endsAt)) });
       bumpCalendarLock(tx, deps.db, uid);
       const moved: BookingDoc = { ...booking.data, startsAt: ts(startsAt), endsAt: ts(endsAt) };
-      return { status: 'accepted' as const, moved, name: profile?.displayName ?? '', ...(mints ? { manageToken } : {}) };
+      return { status: 'accepted' as const, moved, name, ...(mints ? { manageToken } : {}) };
     });
 
+    if (outcome.status === 'declined') {
+      await sendBookingEmail(deps, {
+        template: 'rescheduleDeclined',
+        booking: outcome.booking,
+        professionalName: outcome.name,
+        ...(outcome.manageToken ? { manageToken: outcome.manageToken } : { linkToPage: true })
+      });
+    }
     if (outcome.status === 'accepted') {
       await sendBookingEmail(deps, {
         template: 'bookingMoved',

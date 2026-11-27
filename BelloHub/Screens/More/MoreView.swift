@@ -15,9 +15,13 @@ struct MoreView: View {
     @Environment(AppLockService.self) private var lock
     @Environment(BookingSetupService.self) private var bookingSetup
     @Environment(SubscriptionService.self) private var subscription: SubscriptionService?
-    @Environment(RecoveryKeyService.self) private var recoveryKey: RecoveryKeyService?
+    @Environment(ClientRegistrationService.self) private var registration: ClientRegistrationService?
     @Environment(PublishingService.self) private var publishing
+    @Environment(MainNavigation.self) private var navigation
     @Environment(\.locale) private var locale
+
+    /// The import sheet of 4.6, from the "Import contacts" row of the clients section (SET-25).
+    @State private var showsImport = false
 
     var body: some View {
         ScrollView {
@@ -37,6 +41,16 @@ struct MoreView: View {
         .navigationTitle(Text("main.tab.more"))
         // Her booking page and hours show under their rows; a failed read leaves the rows without a subtitle.
         .task { try? await bookingSetup.load(timeZoneID: profile.profile?.timeZoneID ?? TimeZone.current.identifier) }
+        .task { await registration?.refreshUsage() }
+        .sheet(isPresented: $showsImport) {
+            ImportClientsView(
+                businessRegionCode: profile.profile?.regionCode, clientTerm: profile.clientTerm,
+                onViewClients: {
+                    showsImport = false
+                    navigation.selection = .clients
+                }
+            )
+        }
     }
 
     // MARK: - Sections
@@ -50,13 +64,14 @@ struct MoreView: View {
                     VStack(alignment: .leading, spacing: Spacing.xxs) {
                         Text(verbatim: name).font(Typography.subtitle).foregroundStyle(HeroPalette.ink)
                         if !subtitle.isEmpty {
-                            Text(verbatim: subtitle).font(Typography.meta).foregroundStyle(HeroPalette.ink2)
+                            Text(spoken: subtitle, locale: locale).font(Typography.meta)
+                                .foregroundStyle(HeroPalette.ink2)
                         }
                         Text("more.profileCard.open").font(Typography.metaStrong).foregroundStyle(HeroPalette.ink2)
                     }
                     Spacer(minLength: 0)
                     Image(icon: .forward)
-                        .font(.system(size: 14, weight: .semibold))
+                        .iconFont(14, weight: .semibold)
                         .foregroundStyle(HeroPalette.ink2)
                         .accessibilityHidden(true)
                 }
@@ -67,7 +82,9 @@ struct MoreView: View {
         .accessibilityIdentifier("more.profileCard")
     }
 
-    /// Her plan, notifications, the assistant (S7's 7.5), integrations, privacy and help (S10).
+    /// Her plan, notifications, integrations, privacy and help (S10). The AI settings row (7.5) is hidden until the
+    /// assistant ships in wave 6 (D69, D83): it only said "Not available yet". `MoreRoute.aiSettings` and
+    /// `AISettingsView` stay for then, as the Team row's do.
     private var preferencesSection: some View {
         VStack(alignment: .leading, spacing: 0) {
             sectionHeader(Text("more.section.preferences"))
@@ -81,22 +98,11 @@ struct MoreView: View {
                 link(.notifications, identifier: "more.notificationsRow") {
                     MoreRow(icon: .bell, tint: .peach, title: Text("more.row.notifications"), showsChevron: true)
                 }
-                link(.aiSettings, identifier: "more.aiSettingsRow") {
-                    // Voice and the assistant are optional and may not be available on this iPhone yet; the row
-                    // says so, so nobody expects them to be on.
-                    MoreRow(
-                        icon: .sparkle, tint: .rose, title: Text("more.row.aiSettings"),
-                        subtitle: Text("more.row.aiSettings.subtitle"), showsChevron: true
-                    )
-                }
                 link(.integrations, identifier: "more.integrationsRow") {
                     MoreRow(icon: .link, tint: .sage, title: Text("more.row.integrations"), showsChevron: true)
                 }
                 link(.privacy, identifier: "more.privacyRow") {
-                    MoreRow(
-                        icon: .shield, tint: .sage, title: Text("more.row.privacy"), subtitle: privacySubtitle,
-                        showsChevron: true
-                    )
+                    MoreRow(icon: .shield, tint: .sage, title: Text("more.row.privacy"), showsChevron: true)
                 }
                 link(.help, identifier: "more.helpRow") {
                     MoreRow(icon: .help, tint: .neutral, title: Text("more.row.help"), showsChevron: true)
@@ -105,8 +111,8 @@ struct MoreView: View {
         }
     }
 
-    /// Services, products, the booking page, availability, credentials and team, above the clients as in the
-    /// prototype.
+    /// Services, products, the booking page, availability and credentials, above the clients as in the prototype. The
+    /// Team row is hidden until teams exist (D62-13); `MoreRoute.team` and `TeamView` stay for then.
     private var businessSection: some View {
         VStack(alignment: .leading, spacing: 0) {
             sectionHeader(Text("more.section.business"))
@@ -132,9 +138,6 @@ struct MoreView: View {
                 link(.credentials, identifier: "more.credentialsRow") {
                     MoreRow(icon: .star, tint: .rose, title: Text("more.row.credentials"), showsChevron: true)
                 }
-                link(.team, identifier: "more.teamRow") {
-                    MoreRow(icon: .clients, tint: .peach, title: Text("more.row.team"), showsChevron: true)
-                }
             }
         }
     }
@@ -151,8 +154,8 @@ struct MoreView: View {
         }
     }
 
-    /// Titled with the word she uses for the people she serves, as the tab is. The "Import clients" row joins it
-    /// with the import screen (4.6).
+    /// Titled with the word she uses for the people she serves, as the tab is. "Import contacts" opens the import
+    /// sheet (4.6), the same one as Integrations and the Clients tab (SET-25).
     private var clientsSection: some View {
         VStack(alignment: .leading, spacing: 0) {
             sectionHeader(Text(verbatim: profile.clientTerm.titlePlural(in: locale)))
@@ -181,6 +184,14 @@ struct MoreView: View {
                         showsChevron: true
                     )
                 }
+                Button { showsImport = true } label: {
+                    MoreRow(
+                        icon: .userPlus, tint: .peach, title: Text("integrations.import"),
+                        subtitle: Text("integrations.import.subtitle"), showsChevron: true
+                    )
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("more.importRow")
             }
         }
     }
@@ -226,33 +237,27 @@ struct MoreView: View {
     private var subtitles: SettingsSubtitles {
         SettingsSubtitles(
             profile: profile, bookingSetup: bookingSetup, publishing: publishing, subscription: subscription,
-            locale: locale
+            locale: locale, registrations: registration?.usage
         )
     }
 
     private var planSubtitle: Text? { subtitles.plan }
-
-    /// Reminds her to save the recovery key until she does.
-    private var privacySubtitle: Text? {
-        guard let recoveryKey, !recoveryKey.status.isSaved else { return nil }
-        return Text("more.row.privacy.keyNotSaved")
-    }
 
     private var summary: MoreSummary {
         MoreSummary(tags: profile.tags, template: profile.template, professions: profile.profile?.professions ?? [])
     }
 
     private var tagsSubtitle: Text {
-        Text(LocalizedStringResource(
+        Text(spoken: LocalizedStringResource(
             "more.row.tags.count", defaultValue: "\(summary.tagCount) tags"
-        ).localized(in: locale))
+        ), locale: locale)
     }
 
     private var recordFieldsSubtitle: Text? {
         guard let on = summary.fieldsOn else { return nil }
-        return Text(LocalizedStringResource(
+        return Text(spoken: LocalizedStringResource(
             "more.row.recordFields.count", defaultValue: "\(on) fields on"
-        ).localized(in: locale))
+        ), locale: locale)
     }
 
     private var bookingPageSubtitle: Text? { subtitles.bookingPage() }
@@ -274,5 +279,7 @@ struct MoreView: View {
         .environment(SubscriptionService.preview())
         .environment(RecoveryKeyService(keyManager: keys))
         .environment(PublishingService.preview)
+        .environment(MainNavigation())
+        .environment(ClientRegistrationService(vault: VaultService(repository: nil)))
 }
 #endif

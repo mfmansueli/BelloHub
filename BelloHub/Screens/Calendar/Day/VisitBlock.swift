@@ -7,11 +7,12 @@ import SwiftUI
 
 /// A visit drawn on the timeline: its time, the client and the service, on the wash of its status with a bar on the
 /// leading edge. One button, one VoiceOver element that reads client, service, day, time and status. The same block
-/// serves the day view (full text) and the week grid (the client's name only, because a column is narrow).
+/// serves the day view (full text) and the week grid (the client's name only, because a column is narrow). A visit the
+/// booking page refused or never received carries a badge (WORK-20), said in its VoiceOver label too.
 struct VisitBlock: View {
     enum Density {
         case full
-        /// The week grid: a column about 48 pt wide, so only the first name and no 44 pt minimum.
+        /// The week grid: a column about 48 pt wide, so only the first name and a 24 pt minimum instead of 44.
         case compact
     }
 
@@ -21,6 +22,7 @@ struct VisitBlock: View {
     let text: CalendarVisitText
     let onReschedule: () -> Void
     let onCancel: () -> Void
+    @Environment(\.differentiatesWithoutColor) private var differentiatesWithoutColor
 
     var body: some View {
         let style = CalendarVisitStyle.style(for: appointment.status)
@@ -35,6 +37,7 @@ struct VisitBlock: View {
                 Spacer(minLength: 0)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            .overlay(alignment: .topTrailing) { if CalendarVisitText.attention(of: appointment) != nil { badge } }
             .background(style.background)
             .clipShape(RoundedRectangle(
                 cornerRadius: density == .full ? Radius.control : Radius.block, style: .continuous
@@ -42,13 +45,33 @@ struct VisitBlock: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(Text(verbatim: text.accessibilityLabel(for: appointment, clientName: clientName)))
+        .accessibilityLabel(
+            Text(verbatim: text.accessibilityLabel(withAttentionFor: appointment, clientName: clientName))
+        )
         .accessibilityIdentifier("calendar.visit.\(appointment.id.uuidString)")
+        .rotorStop(appointment.id.uuidString)
         .contextMenu {
-            Button(action: onReschedule) { Text("calendar.visit.reschedule") }
-                .accessibilityIdentifier("calendar.visit.menu.reschedule")
-            Button(role: .destructive, action: onCancel) { Text("calendar.visit.cancel") }
+            // A completed visit or a no-show is history: no menu brings it back to "booked".
+            if AppointmentTransitions.canMoveOrCancel(appointment) {
+                Button(action: onReschedule) { Text("calendar.visit.reschedule") }
+                    .accessibilityIdentifier("calendar.visit.menu.reschedule")
+                Button(role: .destructive, action: onCancel) { Text("calendar.visit.cancel") }
+            }
         }
+    }
+
+    /// The amber mark of a visit that needs her: the appointment says what and offers the step.
+    private var badge: some View {
+        Image(systemName: "exclamationmark.circle.fill")
+            .iconFont(density == .full ? 15 : 10, weight: .semibold)
+            .foregroundStyle(Palette.amberText)
+            .padding(density == .full ? Spacing.xs : 1)
+            .accessibilityHidden(true)
+            .accessibilityIdentifier("calendar.visit.badge")
+    }
+
+    private var showsSymbol: Bool {
+        CalendarVisitStyle.showsSymbol(for: appointment.status, differentiatesWithoutColor: differentiatesWithoutColor)
     }
 
     @ViewBuilder
@@ -56,16 +79,30 @@ struct VisitBlock: View {
         switch density {
         case .full:
             VStack(alignment: .leading, spacing: Spacing.xxs) {
-                Text(verbatim: text.span(appointment))
-                    .font(Typography.footnoteStrong).foregroundStyle(style.foreground)
+                HStack(spacing: Spacing.xs) {
+                    // The status rides on the wash and the bar, and on a shape where colour alone is not enough.
+                    if showsSymbol { statusSymbol(style) }
+                    Text(verbatim: text.span(appointment))
+                        .font(Typography.footnoteStrong).foregroundStyle(style.foreground)
+                }
                 Text(verbatim: clientName).font(Typography.bodyStrong).foregroundStyle(style.foreground)
                 Text(verbatim: appointment.serviceName).font(Typography.meta).foregroundStyle(style.foreground)
             }
             .lineLimit(1)
         case .compact:
-            Text(verbatim: clientName.split(separator: " ").first.map(String.init) ?? clientName)
-                .font(Typography.caption).foregroundStyle(style.foreground)
-                .lineLimit(2).minimumScaleFactor(0.6)
+            VStack(alignment: .leading, spacing: 0) {
+                if showsSymbol { statusSymbol(style) }
+                Text(verbatim: clientName.split(separator: " ").first.map(String.init) ?? clientName)
+                    .font(Typography.caption).foregroundStyle(style.foreground)
+                    .lineLimit(2).minimumScaleFactor(0.6)
+            }
         }
+    }
+
+    private func statusSymbol(_ style: StatusStyle) -> some View {
+        Image(icon: style.symbol)
+            .font(Typography.caption)
+            .foregroundStyle(style.foreground)
+            .accessibilityHidden(true)
     }
 }

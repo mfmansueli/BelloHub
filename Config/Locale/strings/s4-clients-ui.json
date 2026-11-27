@@ -64,19 +64,19 @@
   ],
   [
    "clients.badge.new",
-   "Client row: the word for someone with no completed visit yet. Written without gender in the languages that would need it (first visit).",
+   "Client row: the word for someone with no completed visit yet. Written without gender where the badge would have to agree with the person (LANG-10): pt and es Primeira / Primera visita, fr Première visite, hi पहली विज़िट, ar أول زيارة, it Prima volta (prima visita is the medical first consultation).",
    "New",
    "Primeira visita",
    "Primeira visita",
    "Primera visita",
    "Primera visita",
-   "Prima visita",
+   "Prima volta",
    "Première visite",
    "Neu",
    "Yeni",
    "Baru",
    "पहली विज़िट",
-   "زيارة أولى"
+   "أول زيارة"
   ],
   [
    "clients.filter.all",
@@ -134,13 +134,13 @@
    "Primeira visita",
    "Primera visita",
    "Primera visita",
-   "Prima visita",
+   "Prima volta",
    "Première visite",
    "Neu",
    "Yeni",
    "Baru",
    "पहली विज़िट",
-   "زيارة أولى"
+   "أول زيارة"
   ],
   [
    "clients.filter.archived",
@@ -155,7 +155,7 @@
    "Archiviert",
    "Arşivlendi",
    "Diarsipkan",
-   "संग्रहित",
+   "आर्काइव में",
    "في الأرشيف"
   ],
   [
@@ -252,7 +252,7 @@
    "%@ ara",
    "Cari %@",
    "%@ खोजें",
-   "ابحث في %@"
+   "البحث في %@"
   ],
   [
    "clients.empty.title",
@@ -290,17 +290,17 @@
    "clients.error.message",
    "Clients list: why, and what to do (the vault could not be read).",
    "Your records could not be read. Try again in a moment.",
-   "Não foi possível ler seus registros. Tente de novo daqui a pouco.",
+   "Não foi possível ler suas fichas. Tente de novo daqui a pouco.",
    "Não foi possível ler os seus registos. Tente novamente daqui a pouco.",
    "No se pudieron leer tus registros. Inténtalo de nuevo en un momento.",
    "No se pudieron leer tus registros. Inténtalo de nuevo en un momento.",
    "Non è stato possibile leggere i tuoi dati. Riprova tra un attimo.",
-   "Vos fiches n'ont pas pu être lues. Réessayez dans un instant.",
+   "Vos dossiers n'ont pas pu être lus. Réessayez dans un instant.",
    "Deine Daten konnten nicht gelesen werden. Versuche es gleich noch einmal.",
    "Kayıtlarınız okunamadı. Birazdan tekrar deneyin.",
    "Catatan kamu tidak dapat dibaca. Coba lagi sebentar lagi.",
    "आपके रिकॉर्ड नहीं पढ़े जा सके। थोड़ी देर में फिर कोशिश करें।",
-   "تعذّرت قراءة سجلاتك. حاول مرة أخرى بعد قليل."
+   "تعذّرت قراءة سجلاتك. يُرجى المحاولة مرة أخرى بعد قليل."
   ],
   [
    "clients.error.retry",
@@ -316,7 +316,7 @@
    "Tekrar dene",
    "Coba lagi",
    "फिर कोशिश करें",
-   "أعد المحاولة"
+   "إعادة المحاولة"
   ],
   [
    "clients.error.refresh",
@@ -395,7 +395,7 @@
    "Archiviert",
    "Arşivlendi",
    "Diarsipkan",
-   "संग्रहित",
+   "आर्काइव में",
    "في الأرشيف"
   ],
   [
@@ -513,17 +513,17 @@
    "clientProfile.error.message",
    "Client profile: why, and what to do.",
    "Your records could not be read. Try again in a moment.",
-   "Não foi possível ler seus registros. Tente de novo daqui a pouco.",
+   "Não foi possível ler suas fichas. Tente de novo daqui a pouco.",
    "Não foi possível ler os seus registos. Tente novamente daqui a pouco.",
    "No se pudieron leer tus registros. Inténtalo de nuevo en un momento.",
    "No se pudieron leer tus registros. Inténtalo de nuevo en un momento.",
    "Non è stato possibile leggere i tuoi dati. Riprova tra un attimo.",
-   "Vos fiches n'ont pas pu être lues. Réessayez dans un instant.",
+   "Vos dossiers n'ont pas pu être lus. Réessayez dans un instant.",
    "Deine Daten konnten nicht gelesen werden. Versuche es gleich noch einmal.",
    "Kayıtlarınız okunamadı. Birazdan tekrar deneyin.",
    "Catatan kamu tidak dapat dibaca. Coba lagi sebentar lagi.",
    "आपके रिकॉर्ड नहीं पढ़े जा सके। थोड़ी देर में फिर कोशिश करें।",
-   "تعذّرت قراءة سجلاتك. حاول مرة أخرى بعد قليل."
+   "تعذّرت قراءة سجلاتك. يُرجى المحاولة مرة أخرى بعد قليل."
   ],
   [
    "clientProfile.error.retry",
@@ -539,7 +539,7 @@
    "Tekrar dene",
    "Coba lagi",
    "फिर कोशिश करें",
-   "أعد المحاولة"
+   "إعادة المحاولة"
   ],
   [
    "clientProfile.loading",
@@ -603,7 +603,7 @@
    "Bilinmesi gerekenler",
    "Penting diketahui",
    "ज़रूरी बातें",
-   "مهم أن تعرف"
+   "مهم معرفته"
   ],
   [
    "clientProfile.important.allergies",
@@ -629,7 +629,7 @@
    "Sessão %1$lld de %2$lld · a cada %3$@",
    "Sesión %1$lld de %2$lld · cada %3$@",
    "Sesión %1$lld de %2$lld · cada %3$@",
-   "Sessione %1$lld di %2$lld · ogni %3$@",
+   "Seduta %1$lld di %2$lld · ogni %3$@",
    "Séance %1$lld sur %2$lld · toutes les %3$@",
    "Sitzung %1$lld von %2$lld · alle %3$@",
    "Seans %1$lld / %2$lld · her %3$@",
@@ -766,22 +766,6 @@
    "غدًا"
   ],
   [
-   "clientProfile.knowledge.title",
-   "Client profile: section title for what she remembers about the client.",
-   "Client knowledge",
-   "O que você lembra",
-   "O que recorda",
-   "Lo que recuerdas",
-   "Lo que recuerdas",
-   "Cosa ricordi",
-   "Ce dont vous vous souvenez",
-   "Was du dir merkst",
-   "Hatırladıklarınız",
-   "Yang kamu ingat",
-   "आपको क्या याद है",
-   "ما تتذكره"
-  ],
-  [
    "clientProfile.knowledge.edit",
    "Client profile: action of the knowledge section, opens its editor.",
    "Edit",
@@ -811,55 +795,7 @@
    "Henüz not yok. Hatırlamak istediklerinizi ekleyin.",
    "Belum ada catatan. Tambahkan hal yang ingin kamu ingat.",
    "अभी कुछ नहीं लिखा है। जो याद रखना चाहते हैं, वह जोड़ें।",
-   "لا توجد ملاحظات بعد. أضف ما تريد تذكّره."
-  ],
-  [
-   "clientProfile.health.title",
-   "Client profile: row that opens Health and consent.",
-   "Health and consent",
-   "Saúde e consentimento",
-   "Saúde e consentimento",
-   "Salud y consentimiento",
-   "Salud y consentimiento",
-   "Salute e consenso",
-   "Santé et consentement",
-   "Gesundheit und Einwilligung",
-   "Sağlık ve onam",
-   "Kesehatan dan persetujuan",
-   "स्वास्थ्य और सहमति",
-   "الصحة والموافقة"
-  ],
-  [
-   "clientProfile.health.signed",
-   "Client profile: the health row when signed. %@ is the day.",
-   "Filled in %@",
-   "Preenchida em %@",
-   "Preenchida em %@",
-   "Llenada el %@",
-   "Rellenada el %@",
-   "Compilata il %@",
-   "Remplie le %@",
-   "Ausgefüllt am %@",
-   "%@ tarihinde dolduruldu",
-   "Diisi %@",
-   "%@ को भरा गया",
-   "عُبّئت في %@"
-  ],
-  [
-   "clientProfile.health.missing",
-   "Client profile: the health row when the form is not filled in.",
-   "Not filled in yet",
-   "Ainda não preenchida",
-   "Ainda não preenchida",
-   "Aún sin completar",
-   "Aún sin completar",
-   "Non ancora compilata",
-   "Pas encore remplie",
-   "Noch nicht ausgefüllt",
-   "Henüz doldurulmadı",
-   "Belum diisi",
-   "अभी भरा नहीं गया",
-   "لم تُملأ بعد"
+   "لا توجد ملاحظات بعد. يمكن إضافة ما يستحق التذكّر."
   ],
   [
    "clientProfile.habits.title",
@@ -912,7 +848,7 @@
   [
    "clientProfile.habits.cancelled",
    "Habits row: cancellations by the client (a cancellation by the professional never counts).",
-   "Cancelled",
+   "Canceled",
    "Cancelamentos",
    "Desmarcações",
    "Cancelaciones",
@@ -1134,9 +1070,9 @@
    "Lien de réservation",
    "Buchungslink",
    "Randevu bağlantısı",
-   "Tautan janji temu",
-   "अपॉइंटमेंट लिंक",
-   "رابط المواعيد"
+   "Tautan pemesanan",
+   "बुकिंग लिंक",
+   "رابط الحجز"
   ],
   [
    "clientProfile.source.import",
@@ -1195,7 +1131,7 @@
    "Añadir %@",
    "Añadir %@",
    "Aggiungi %@",
-   "Nouvelle fiche (%@)",
+   "Nouveau dossier (%@)",
    "%@ hinzufügen",
    "%@ ekle",
    "Tambah %@",
@@ -1296,7 +1232,7 @@
    "Bir ad girin.",
    "Isi nama.",
    "नाम लिखें।",
-   "أضف اسمًا."
+   "يلزم إضافة اسم."
   ],
   [
    "clientForm.phone",
@@ -1376,7 +1312,7 @@
    "E-posta adresini kontrol edin.",
    "Periksa alamat email.",
    "ईमेल पता जाँचें।",
-   "تحقق من عنوان البريد الإلكتروني."
+   "يُرجى التحقق من عنوان البريد الإلكتروني."
   ],
   [
    "clientForm.tags",
@@ -1408,23 +1344,7 @@
    "Bilinmesi gerekenler",
    "Penting diketahui",
    "ज़रूरी बातें",
-   "مهم أن تعرف"
-  ],
-  [
-   "clientForm.note.prompt",
-   "Form: placeholder of the private note.",
-   "Sensitivities, preferences, anything you never want to forget",
-   "Sensibilidades, preferências, tudo o que você nunca quer esquecer",
-   "Sensibilidades, preferências, tudo o que nunca quer esquecer",
-   "Sensibilidades, preferencias, todo lo que nunca quieras olvidar",
-   "Sensibilidades, preferencias, todo lo que nunca quieras olvidar",
-   "Sensibilità, preferenze, tutto ciò che non vuoi mai dimenticare",
-   "Sensibilités, préférences, tout ce que vous ne voulez jamais oublier",
-   "Empfindlichkeiten, Vorlieben, alles, was du nie vergessen willst",
-   "Hassasiyetler, tercihler, asla unutmak istemedikleriniz",
-   "Kepekaan, preferensi, apa pun yang tak ingin kamu lupakan",
-   "संवेदनशीलताएँ, पसंद, जो कुछ आप कभी भूलना नहीं चाहते",
-   "الحساسيات والتفضيلات وكل ما لا تريد نسيانه أبدًا"
+   "مهم معرفته"
   ],
   [
    "clientForm.note.footer",
@@ -1555,22 +1475,6 @@
    "حدث خطأ ما"
   ],
   [
-   "clientForm.error.save",
-   "Form: the save failed.",
-   "Nothing was saved. Check that your iPhone has space and try again.",
-   "Nada foi salvo. Veja se o iPhone tem espaço e tente de novo.",
-   "Nada foi guardado. Verifique se o iPhone tem espaço e tente novamente.",
-   "No se guardó nada. Comprueba que tu iPhone tenga espacio e inténtalo de nuevo.",
-   "No se ha guardado nada. Comprueba que tu iPhone tenga espacio e inténtalo de nuevo.",
-   "Non è stato salvato nulla. Controlla che l'iPhone abbia spazio e riprova.",
-   "Rien n'a été enregistré. Vérifiez que votre iPhone a de la place et réessayez.",
-   "Es wurde nichts gespeichert. Prüfe, ob dein iPhone Speicherplatz hat, und versuche es erneut.",
-   "Hiçbir şey kaydedilmedi. iPhone'unuzda yer olduğundan emin olup tekrar deneyin.",
-   "Tidak ada yang tersimpan. Pastikan iPhone kamu punya ruang lalu coba lagi.",
-   "कुछ भी सहेजा नहीं गया। जाँचें कि iPhone में जगह है और फिर कोशिश करें।",
-   "لم يُحفظ شيء. تأكد من وجود مساحة على iPhone وحاول مرة أخرى."
-  ],
-  [
    "clientForm.error.load",
    "Edit screen: the client could not be read.",
    "This profile could not be loaded. Try again.",
@@ -1584,7 +1488,7 @@
    "Bu profil yüklenemedi. Tekrar deneyin.",
    "Profil ini tidak dapat dimuat. Coba lagi.",
    "यह प्रोफ़ाइल लोड नहीं हो सकी। फिर कोशिश करें।",
-   "تعذّر تحميل هذا الملف. حاول مرة أخرى."
+   "تعذّر تحميل هذا الملف. يُرجى المحاولة مرة أخرى."
   ],
   [
    "clientForm.birthday",
@@ -1680,7 +1584,7 @@
    "Gün ve ayı seçin.",
    "Pilih hari dan bulan.",
    "दिन और महीना दोनों चुनें।",
-   "اختر اليوم والشهر معًا."
+   "يلزم اختيار اليوم والشهر معًا."
   ],
   [
    "clientForm.birthday.invalidDate",
@@ -1712,7 +1616,7 @@
    "Yılı kontrol edin.",
    "Periksa tahunnya.",
    "साल जाँच लें।",
-   "تحقق من السنة."
+   "يُرجى التحقق من السنة."
   ],
   [
    "clientEdit.title",
@@ -1723,7 +1627,7 @@
    "Editar %@",
    "Editar %@",
    "Modifica %@",
-   "Modifier la fiche (%@)",
+   "Modifier le dossier (%@)",
    "%@ bearbeiten",
    "%@ düzenle",
    "Ubah %@",
@@ -1808,7 +1712,7 @@
    "Bir not yazın",
    "Tulis catatan",
    "एक नोट लिखें",
-   "اكتب ملاحظة"
+   "كتابة ملاحظة"
   ],
   [
    "clientEdit.stop.hint",
@@ -1867,11 +1771,11 @@
    "Archivar %@",
    "Archivar %@",
    "Archivia %@",
-   "Archiver la fiche (%@)",
+   "Archiver le dossier (%@)",
    "%@ archivieren",
    "%@ arşivle",
    "Arsipkan %@",
-   "%@ को संग्रहित करें",
+   "%@ को आर्काइव करें",
    "أرشفة %@"
   ],
   [
@@ -1883,7 +1787,7 @@
    "Ocultar de las listas, conservar la ficha",
    "Ocultar de las listas, conservar la ficha",
    "Nascondi dagli elenchi, conserva la scheda",
-   "Masquer des listes, conserver la fiche",
+   "Masquer des listes, conserver le dossier",
    "In Listen ausblenden, Akte behalten",
    "Listelerden gizle, kaydı koru",
    "Sembunyikan dari daftar, simpan catatan",
@@ -1903,7 +1807,7 @@
    "Archivieren",
    "Arşivle",
    "Arsipkan",
-   "संग्रहित करें",
+   "आर्काइव करें",
    "أرشفة"
   ],
   [
@@ -1919,7 +1823,7 @@
    "%@ archivieren?",
    "%@ arşivlensin mi?",
    "Arsipkan %@?",
-   "%@ को संग्रहित करें?",
+   "%@ को आर्काइव करें?",
    "أرشفة %@؟"
   ],
   [
@@ -1931,7 +1835,7 @@
    "%@ desaparece de tus listas y de las sugerencias de reserva. La ficha se conserva y puedes restaurarla cuando quieras.",
    "%@ desaparece de tus listas y de las sugerencias de reserva. La ficha se conserva y puedes restaurarla cuando quieras.",
    "%@ scompare dai tuoi elenchi e dai suggerimenti di prenotazione. La scheda viene conservata e puoi ripristinarla in qualsiasi momento.",
-   "%@ disparaît de vos listes et des suggestions de réservation. La fiche est conservée et vous pouvez la restaurer à tout moment.",
+   "%@ disparaît de vos listes et des suggestions de réservation. Le dossier est conservé et vous pouvez le restaurer à tout moment.",
    "%@ verschwindet aus deinen Listen und den Buchungsvorschlägen. Die Akte bleibt erhalten und du kannst sie jederzeit wiederherstellen.",
    "%@ listelerinizden ve randevu önerilerinden kalkar. Kayıt korunur ve istediğiniz zaman geri yükleyebilirsiniz.",
    "%@ hilang dari daftar dan saran pemesanan kamu. Catatan tetap disimpan dan bisa dipulihkan kapan saja.",
@@ -1947,7 +1851,7 @@
    "Restaurar %@",
    "Restaurar %@",
    "Ripristina %@",
-   "Restaurer la fiche (%@)",
+   "Restaurer le dossier (%@)",
    "%@ wiederherstellen",
    "%@ geri yükle",
    "Pulihkan %@",
@@ -2003,22 +1907,6 @@
    "دمج ملفين في ملف واحد"
   ],
   [
-   "clientKnowledge.title",
-   "Client knowledge screen: title (what she remembers about the client).",
-   "Client knowledge",
-   "O que você lembra",
-   "O que recorda",
-   "Lo que recuerdas",
-   "Lo que recuerdas",
-   "Cosa ricordi",
-   "Ce dont vous vous souvenez",
-   "Was du dir merkst",
-   "Hatırladıklarınız",
-   "Yang kamu ingat",
-   "आपको क्या याद है",
-   "ما تتذكره"
-  ],
-  [
    "clientKnowledge.done",
    "Client knowledge screen: saves and closes.",
    "Done",
@@ -2048,7 +1936,7 @@
    "%@ hakkında hatırlamak istedikleriniz, kendi cümlelerinizle. Bunu yalnızca siz görürsünüz.",
    "Hal yang ingin kamu ingat tentang %@, dengan kata-kata kamu sendiri. Hanya kamu yang melihat ini.",
    "%@ के बारे में जो आप याद रखना चाहते हैं, अपने शब्दों में। इसे सिर्फ़ आप देखते हैं।",
-   "ما تريد تذكّره عن %@ بكلماتك. أنت وحدك من يراه."
+   "ما يستحق التذكّر عن %@، بكلماتك. لا يراه أحد سواك."
   ],
   [
    "clientKnowledge.footer",
@@ -2080,7 +1968,7 @@
    "Hatırlanacak bir şey ekleyin",
    "Tambahkan sesuatu untuk diingat",
    "याद रखने के लिए कुछ जोड़ें",
-   "أضف شيئًا لتتذكره"
+   "إضافة شيء للتذكّر"
   ],
   [
    "clientKnowledge.duplicate",
@@ -2112,23 +2000,7 @@
    "Bu profil yüklenemedi. Tekrar deneyin.",
    "Profil ini tidak dapat dimuat. Coba lagi.",
    "यह प्रोफ़ाइल लोड नहीं हो सकी। फिर कोशिश करें।",
-   "تعذّر تحميل هذا الملف. حاول مرة أخرى."
-  ],
-  [
-   "clientKnowledge.error.save",
-   "Client knowledge screen: the save failed.",
-   "Nothing was saved. Check that your iPhone has space and try again.",
-   "Nada foi salvo. Veja se o iPhone tem espaço e tente de novo.",
-   "Nada foi guardado. Verifique se o iPhone tem espaço e tente novamente.",
-   "No se guardó nada. Comprueba que tu iPhone tenga espacio e inténtalo de nuevo.",
-   "No se ha guardado nada. Comprueba que tu iPhone tenga espacio e inténtalo de nuevo.",
-   "Non è stato salvato nulla. Controlla che l'iPhone abbia spazio e riprova.",
-   "Rien n'a été enregistré. Vérifiez que votre iPhone a de la place et réessayez.",
-   "Es wurde nichts gespeichert. Prüfe, ob dein iPhone Speicherplatz hat, und versuche es erneut.",
-   "Hiçbir şey kaydedilmedi. iPhone'unuzda yer olduğundan emin olup tekrar deneyin.",
-   "Tidak ada yang tersimpan. Pastikan iPhone kamu punya ruang lalu coba lagi.",
-   "कुछ भी सहेजा नहीं गया। जाँचें कि iPhone में जगह है और फिर कोशिश करें।",
-   "لم يُحفظ شيء. تأكد من وجود مساحة على iPhone وحاول مرة أخرى."
+   "تعذّر تحميل هذا الملف. يُرجى المحاولة مرة أخرى."
   ],
   [
    "clientKnowledge.section.sensitivities",
@@ -2224,13 +2096,13 @@
    "Profil ara",
    "Cari profil",
    "प्रोफ़ाइल खोजें",
-   "ابحث في الملفات"
+   "البحث في الملفات"
   ],
   [
    "clientMerge.intro",
    "Merge sheet: explanation. %1$@ is the full name of the client being kept, %2$@ her first name.",
    "Choose the profile to combine into %1$@. Records, photos and notes move to %2$@.",
-   "Escolha o perfil que será combinado com %1$@. Fichas, fotos e anotações passam para %2$@.",
+   "Escolha o perfil que será combinado com %1$@. Registros, fotos e anotações passam para %2$@.",
    "Escolha o perfil a combinar com %1$@. Fichas, fotografias e notas passam para %2$@.",
    "Elige el perfil que se combinará con %1$@. Las fichas, fotos y notas pasan a %2$@.",
    "Elige el perfil que se combinará con %1$@. Las fichas, fotos y notas pasan a %2$@.",
@@ -2240,7 +2112,7 @@
    "%1$@ ile birleştirilecek profili seçin. Kayıtlar, fotoğraflar ve notlar %2$@ profiline taşınır.",
    "Pilih profil yang akan digabungkan ke %1$@. Catatan, foto, dan catatan pribadi pindah ke %2$@.",
    "%1$@ में मिलाने के लिए प्रोफ़ाइल चुनें। रिकॉर्ड, फ़ोटो और नोट %2$@ के पास चले जाएँगे।",
-   "اختر الملف الذي سيُدمج في %1$@. تنتقل السجلات والصور والملاحظات إلى %2$@."
+   "يمكنك اختيار الملف الذي سيُدمج في %1$@. تنتقل السجلات والصور والملاحظات إلى %2$@."
   ],
   [
    "clientMerge.archived",
@@ -2255,7 +2127,7 @@
    "Archiviert",
    "Arşivlendi",
    "Diarsipkan",
-   "संग्रहित",
+   "आर्काइव में",
    "في الأرشيف"
   ],
   [
@@ -2278,7 +2150,7 @@
    "clientMerge.confirmMessage",
    "Merge sheet: message of the confirmation dialog. %1$@ is the full name of the profile that is removed, %2$@ the full name of the one that is kept.",
    "Records, photos and notes of %1$@ move to %2$@. That profile is removed. This cannot be undone.",
-   "Fichas, fotos e anotações de %1$@ passam para %2$@. Esse perfil é removido. Não é possível desfazer.",
+   "Registros, fotos e anotações de %1$@ passam para %2$@. Esse perfil é removido. Não é possível desfazer.",
    "As fichas, fotografias e notas de %1$@ passam para %2$@. Esse perfil é removido. Não é possível anular.",
    "Las fichas, fotos y notas de %1$@ pasan a %2$@. Ese perfil se elimina. No se puede deshacer.",
    "Las fichas, fotos y notas de %1$@ pasan a %2$@. Ese perfil se elimina. No se puede deshacer.",
@@ -2336,7 +2208,7 @@
    "Profiller yüklenemedi. Tekrar deneyin.",
    "Profil tidak dapat dimuat. Coba lagi.",
    "प्रोफ़ाइल लोड नहीं हो सकीं। फिर कोशिश करें।",
-   "تعذّر تحميل الملفات. حاول مرة أخرى."
+   "تعذّر تحميل الملفات. يُرجى المحاولة مرة أخرى."
   ],
   [
    "clientMerge.error.merge",
@@ -2449,22 +2321,6 @@
    "Ulangi email",
    "ईमेल दोहराएं",
    "كرر البريد الإلكتروني"
-  ],
-  [
-   "clientForm.email.missing",
-   "Form: email is required.",
-   "Email is required.",
-   "E-mail é obrigatório.",
-   "E-mail é obrigatório.",
-   "El correo electrónico es obligatorio.",
-   "El correo electrónico es obligatorio.",
-   "L'email è obbligatoria.",
-   "L'e-mail est requis.",
-   "E-Mail-Adresse ist erforderlich.",
-   "E-posta gereklidir.",
-   "Email wajib diisi.",
-   "ईमेल आवश्यक है।",
-   "البريد الإلكتروني مطلوب."
   ],
   [
    "clientForm.email.mismatch",

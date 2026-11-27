@@ -33,6 +33,8 @@ struct Appointment: Identifiable, Hashable, Codable, Sendable {
     var bookingID: String?
     /// Set only after the server definitively refused a manual booking. Nil in older stored visits.
     var manualBookingSyncIssue: ManualBookingSyncIssue?
+    /// The booking site refused her last move of this link visit. Nil in older stored visits.
+    var moveRefusal: LinkMoveRefusal?
     var visitType: VisitType
     /// The visit this one checks after a reaction.
     var linkedAppointmentID: UUID?
@@ -62,6 +64,8 @@ struct Appointment: Identifiable, Hashable, Codable, Sendable {
 
     // Encrypted at rest.
     var privateNote: String?
+    /// Why she cancelled, in her words (WORK-09). Hers only, never sent; encrypted at rest. Nil in older visits.
+    var cancellationReason: String?
 
     init(
         id: UUID = UUID(),
@@ -78,6 +82,7 @@ struct Appointment: Identifiable, Hashable, Codable, Sendable {
         origin: AppointmentOrigin = .manual,
         bookingID: String? = nil,
         manualBookingSyncIssue: ManualBookingSyncIssue? = nil,
+        moveRefusal: LinkMoveRefusal? = nil,
         visitType: VisitType = .treatment,
         linkedAppointmentID: UUID? = nil,
         addOns: [AppointmentAddOn] = [],
@@ -110,6 +115,7 @@ struct Appointment: Identifiable, Hashable, Codable, Sendable {
         self.origin = origin
         self.bookingID = bookingID
         self.manualBookingSyncIssue = manualBookingSyncIssue
+        self.moveRefusal = moveRefusal
         self.visitType = visitType
         self.linkedAppointmentID = linkedAppointmentID
         self.addOns = addOns

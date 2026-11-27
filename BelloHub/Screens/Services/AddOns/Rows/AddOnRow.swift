@@ -29,7 +29,7 @@ struct AddOnRow: View {
                         .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: Spacing.xxs) {
                         Text(verbatim: addOn.name).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                        Text(verbatim: details).font(Typography.meta).foregroundStyle(Palette.ink2)
+                        Text(spoken: details, locale: locale).font(Typography.meta).foregroundStyle(Palette.ink2)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                 }

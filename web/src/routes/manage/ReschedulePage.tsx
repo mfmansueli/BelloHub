@@ -10,21 +10,22 @@ import { ApiError } from '../../api/errors';
 import type { BookingView } from '../../api/types';
 import { useFormatter } from '../../app/context';
 import { manageRoute, navigate } from '../../app/router';
+import { isStale, markChanged } from '../../app/staleBooking';
 import { groupByDay } from '../../app/booking/slotDays';
-import { Button, ExternalLink, LinkButton } from '../../components/Button';
-import { DayStrip } from '../../components/Calendar';
+import { Button, LinkButton } from '../../components/Button';
+import { FreeDaysCalendar } from '../../components/FreeDaysCalendar';
 import { SlotChoices } from '../../components/SlotChoices';
 import { ErrorNotice, Notice, Seal } from '../../components/Feedback';
 import { TextField } from '../../components/Field';
 import { Icon } from '../../components/Icon';
 import { Footer, Screen, Title, TopBar, useDocumentTitle } from '../../components/Layout';
+import { MessageButton, MessagePro, NoMessageNumber } from '../../components/MessagePro';
 import { useI18n } from '../../i18n';
 import { addDays, zonedDateKey, type DateKey } from '../../lib/datetime';
 import { freeUntil, reschedulesLeft } from '../../lib/policy';
 import { whatsAppUrl } from '../../lib/whatsapp';
 
 const DAYS_AHEAD = 28;
-const DAY_CHOICES = 10;
 
 type ByDay = ReadonlyMap<DateKey, readonly string[]>;
 type Load = { status: 'loading' } | { status: 'ready'; byDay: ByDay; moreByDay: ByDay } | { status: 'error'; error: unknown };
@@ -44,6 +45,8 @@ export function ReschedulePage({ token, booking }: { token: string; booking: Boo
     if (!editable) navigate(manageRoute(token), true);
   }, [editable, token]);
 
+  const today = useMemo(() => zonedDateKey(Date.now(), pro.timeZoneID), [pro.timeZoneID]);
+  const lastDay = addDays(today, DAYS_AHEAD);
   const [load, setLoad] = useState<Load>({ status: 'loading' });
   const [attempt, setAttempt] = useState(0);
   const [day, setDay] = useState<DateKey | null>(null);
@@ -57,9 +60,8 @@ export function ReschedulePage({ token, booking }: { token: string; booking: Boo
     if (!editable || mode === 'message') return;
     let current = true;
     setLoad({ status: 'loading' });
-    const from = zonedDateKey(Date.now(), pro.timeZoneID);
     api
-      .getSlots({ slug: pro.slug, serviceId: booking.service.id, from, to: addDays(from, DAYS_AHEAD), rescheduleToken: token })
+      .getSlots({ slug: pro.slug, serviceId: booking.service.id, from: today, to: lastDay, rescheduleToken: token })
       .then(
         (response) => {
           if (!current) return;
@@ -78,7 +80,8 @@ export function ReschedulePage({ token, booking }: { token: string; booking: Boo
   }, [token, attempt, mode, editable]);
 
   const byDay = load.status === 'ready' ? load.byDay : new Map<DateKey, readonly string[]>();
-  const days = useMemo(() => [...byDay.keys()].sort().slice(0, DAY_CHOICES).map((key) => ({ key })), [byDay]);
+  // WEB-10: every day of the window with free time, on the month calendar.
+  const freeDays = useMemo(() => new Set(byDay.keys()), [byDay]);
   const slots = day === null ? [] : (byDay.get(day) ?? []);
   const moreSlots = day === null || load.status !== 'ready' ? [] : (load.moreByDay.get(day) ?? []);
 
@@ -93,6 +96,12 @@ export function ReschedulePage({ token, booking }: { token: string; booking: Boo
       else await api.requestReschedule({ token, startsAt: pick, ...(note.trim() === '' ? {} : { note: note.trim() }) });
       setDone({ kind: mode === 'direct' ? 'moved' : 'asked', at: pick });
     } catch (error) {
+      // WEB-18: the booking changed since this page read it: Bk-9 reads it again and says so.
+      if (isStale(error)) {
+        markChanged(token);
+        navigate(manageRoute(token), true);
+        return;
+      }
       if (error instanceof ApiError && error.code === 'slotTaken') {
         setPick(null);
         setAttempt((value) => value + 1);
@@ -134,7 +143,7 @@ export function ReschedulePage({ token, booking }: { token: string; booking: Boo
   if (mode === 'message') {
     const why = !booking.policy.clientCanReschedule ? t('cl9.msg.noSelf', { name: pro.firstName }) : left === 0 ? t('cl9.msg.limit', { name: pro.firstName }) : t('cl9.msg.ended', { name: pro.firstName, deadline: `${format.shortDate(freeUntil(startsAt, booking.policy))} · ${format.time(freeUntil(startsAt, booking.policy))}` });
     return (
-      <Screen top={backTop} bar={message === null ? undefined : <ExternalLink href={message} variant="primary" testId="message-pro">{t('bk1.messageWa', { name: pro.firstName })}</ExternalLink>}>
+      <Screen top={backTop} bar={message === null ? undefined : <MessageButton url={message} name={pro.firstName} />} help={message === null ? <NoMessageNumber name={pro.firstName} /> : undefined}>
         <div class="stack">
           <Title>{t('cl9.title.msg', { name: pro.firstName })}</Title>
         </div>
@@ -155,6 +164,7 @@ export function ReschedulePage({ token, booking }: { token: string; booking: Boo
           {pick === null ? t('cl9.pickFirst') : cta.trim()}
         </Button>
       }
+      help={load.status === 'ready' && freeDays.size === 0 ? <MessagePro url={message} name={pro.firstName} variant="secondary" /> : undefined}
     >
       <div>
         <Title>{mode === 'direct' ? t('cl9.title.self') : t('cl9.title.ask')}</Title>
@@ -181,19 +191,25 @@ export function ReschedulePage({ token, booking }: { token: string; booking: Boo
             {t('common.retry')}
           </Button>
         </div>
-      ) : load.status === 'loading' ? (
-        <div class="skeleton skeleton-block" aria-busy="true" />
-      ) : days.length === 0 ? (
+      ) : load.status === 'ready' && freeDays.size === 0 ? (
         <p class="lead" data-testid="no-times">{t('cl9.noTimes', { name: pro.firstName })}</p>
       ) : (
         <>
-          <div class="stack-sm">
-            <h2 class="section">{t('cl9.day')}</h2>
-            <DayStrip days={days} selected={day} formatter={format} onSelect={(key) => { setDay(key); setPick(null); }} label={t('cl9.day')} bestLabel="" />
-          </div>
-          <div class="stack-sm">
-            <h2 class="section">{t('cl9.time')}</h2>
-            <SlotChoices key={day ?? ''} slots={slots} more={moreSlots} selected={pick} formatter={format} onSelect={setPick} label={t('cl9.time')} />
+          <FreeDaysCalendar
+            freeDays={load.status === 'ready' ? freeDays : null}
+            today={today}
+            lastDay={lastDay}
+            selected={day}
+            formatter={format}
+            onSelect={(key) => { setDay(key); setPick(null); }}
+          />
+          <div class="stack-sm" aria-live="polite">
+            <h2 class="section">{day === null ? t('cl9.time') : format.longDateOf(day)}</h2>
+            {load.status === 'loading' ? (
+              <div class="skeleton skeleton-block" aria-busy="true" />
+            ) : (
+              <SlotChoices key={day ?? ''} slots={slots} more={moreSlots} selected={pick} formatter={format} onSelect={setPick} label={t('cl9.time')} />
+            )}
           </div>
         </>
       )}

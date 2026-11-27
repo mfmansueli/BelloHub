@@ -13,16 +13,19 @@ struct AppointmentContentView: View {
     @State private var sheet: AgendaSheet?
     @State private var visitFlow: TreatmentFlowRequest?
     @State private var recordRoute: RecordRoute?
+    @State private var healthStart: ClientHealthStart?
     @Environment(\.locale) private var locale
     @Environment(ProfileService.self) private var profile
     @Environment(ClientLinkService.self) private var clientLinks
+    @Environment(ToastService.self) private var toasts
 
     init(
         appointmentID: UUID, appointments: AppointmentService, vault: VaultService, profile: ProfileService,
-        setup: BookingSetupService
+        setup: BookingSetupService, toasts: ToastService
     ) {
         _viewModel = State(initialValue: AppointmentViewModel(
-            appointmentID: appointmentID, appointments: appointments, vault: vault, profile: profile, setup: setup
+            appointmentID: appointmentID, appointments: appointments, vault: vault, profile: profile, setup: setup,
+            toasts: toasts
         ))
     }
 
@@ -31,12 +34,16 @@ struct AppointmentContentView: View {
             .background(Palette.bg)
             .navigationTitle(Text("appointment.title"))
             .navigationBarTitleDisplayMode(.inline)
+            .toolbar { editButton }
             .task { viewModel.startListening() }
             .agendaSheet(item: $sheet)
             .treatmentFlow(item: $visitFlow)
             // Back from the visit form: the record state (draft, finalized) changed.
             .onChange(of: visitFlow) { _, new in if new == nil { viewModel.refresh() } }
             .recordDestination(item: $recordRoute)
+            .navigationDestination(item: $healthStart) { start in
+                if let clientID = viewModel.visit?.client.id { ClientHealthView(clientID: clientID, start: start) }
+            }
             .confirmationDialog(
                 Text("appointment.register.title"), isPresented: $viewModel.offersToRegister, titleVisibility: .visible
             ) {
@@ -52,6 +59,19 @@ struct AppointmentContentView: View {
             } message: {
                 Text(verbatim: viewModel.actionErrorMessage ?? "")
             }
+    }
+
+    /// Edit appointment (D62-7): the service and her private note, while the visit still holds its time.
+    @ToolbarContentBuilder
+    private var editButton: some ToolbarContent {
+        if let visit = viewModel.visit, AppointmentEditRules.canEdit(visit.appointment) {
+            ToolbarItem(placement: .primaryAction) {
+                Button { sheet = .editAppointment(appointmentID: visit.appointment.id) } label: {
+                    Text("appointment.editButton")
+                }
+                .accessibilityIdentifier("appointment.editButton")
+            }
+        }
     }
 
     // MARK: - States
@@ -80,12 +100,19 @@ struct AppointmentContentView: View {
                 if let issue = visit.appointment.manualBookingSyncIssue, visit.appointment.status.holdsTime {
                     manualBookingNotice(issue, appointmentID: visit.appointment.id)
                 }
-                if let checklist = viewModel.checklist {
-                    if !checklist.allergies.isEmpty { allergyNotice(checklist) }
-                    PreVisitChecksCard(
-                        checklist: checklist, serviceName: visit.appointment.serviceName, formatters: formatters,
-                        now: now
+                if let refusal = visit.appointment.moveRefusal, visit.appointment.status.holdsTime {
+                    MoveRefusedNotice(
+                        refusal: refusal, currentStart: visit.appointment.startsAt, formatters: formatters,
+                        onChooseTime: { sheet = .reschedule(appointmentID: visit.appointment.id) },
+                        onMessage: { sheet = .message(appointmentID: visit.appointment.id) },
+                        onKeep: viewModel.keepCurrentTime
                     )
+                    // A container, so its buttons keep their own identifiers.
+                    .accessibilityElement(children: .contain)
+                    .accessibilityIdentifier("appointment.moveRefused")
+                }
+                if let checklist = viewModel.checklist {
+                    checks(checklist, visit: visit, formatters: formatters, now: now)
                     reminderRow(visit, formatters: formatters, now: now)
                     if let previous = viewModel.previousVisit {
                         AppointmentPreviousVisitCard(
@@ -132,14 +159,21 @@ struct AppointmentContentView: View {
                     .foregroundStyle(Palette.ink)
                     .accessibilityAddTraits(.isHeader)
                     .accessibilityIdentifier("appointment.clientName")
-                Text(verbatim: serviceLine(visit.appointment, formatters: formatters))
+                Text(
+                    verbatim: serviceLine(visit.appointment, formatters: formatters),
+                    spokenAs: [
+                        visit.appointment.serviceName,
+                        formatters.spokenDuration(minutes: visit.appointment.totalMinutes)
+                    ],
+                    locale: locale
+                )
                     .font(Typography.meta)
                     .foregroundStyle(Palette.ink2)
                     .accessibilityIdentifier("appointment.service")
             }
             Spacer(minLength: 0)
             Image(icon: .forward)
-                .font(.system(size: 13, weight: .semibold))
+                .iconFont(13, weight: .semibold)
                 .foregroundStyle(Palette.ink2)
                 .flipsForRightToLeftLayoutDirection(true)
                 .accessibilityHidden(true)
@@ -151,10 +185,10 @@ struct AppointmentContentView: View {
         let appointment = visit.appointment
         return FlowLayout(spacing: Spacing.row, lineSpacing: Spacing.sm, wrapsLongChildren: true) {
             AppointmentStatusChip(status: appointment.status)
-            Text(verbatim: formatters.visitWhen(
+            Text(spoken: formatters.visitWhen(
                 appointment, now: now, today: LocalizedStringResource("appointment.today").resolved(in: locale),
                 tomorrow: LocalizedStringResource("appointment.tomorrow").resolved(in: locale)
-            ))
+            ), locale: locale)
             .font(Typography.meta)
             .foregroundStyle(Palette.ink2)
             .accessibilityIdentifier("appointment.when")
@@ -183,12 +217,7 @@ struct AppointmentContentView: View {
                     style: .warning, title: "appointment.manualSync.failed.title",
                     message: "appointment.manualSync.failed.message"
                 )
-                Button("appointment.error.retry") {
-                    clientLinks.retryManualBooking(
-                        id: appointmentID, timeZoneID: CalendarSettings(profile: profile.profile).timeZoneID,
-                        locale: profile.profile?.appLocaleID
-                    )
-                }
+                Button("appointment.error.retry") { retryManualBooking(appointmentID) }
                 .buttonStyle(.belloSecondary)
                 .accessibilityIdentifier("appointment.retryManualBookingButton")
             }
@@ -197,62 +226,46 @@ struct AppointmentContentView: View {
 
     private func allergyNotice(_ checklist: PreVisitChecklist) -> some View {
         let list = viewModel.business.formatters(displayLocale: locale).list(checklist.allergies)
-        return InlineNotice(
-            style: .safety,
-            title: Text(LocalizedStringResource("appointment.allergy", defaultValue: "Allergy: \(list)")
-                .localized(in: locale))
-        )
-        .accessibilityIdentifier("appointment.allergyNotice")
+        let title = LocalizedStringResource("appointment.allergy", defaultValue: "Allergy: \(list)")
+        return InlineNotice(style: .safety, title: Text(spoken: title, locale: locale))
+            .accessibilityIdentifier("appointment.allergyNotice")
     }
 
+    /// The allergies, the pre-visit checks and, when there is no health form or it is time to ask again,
+    /// "Send health form".
     @ViewBuilder
-    private func reminderRow(_ visit: VisitContext, formatters: Formatters, now: Date) -> some View {
-        switch viewModel.reminder {
-        case .notSent:
-            EmptyView()
-        case .confirmed:
-            Label { Text("appointment.reminder.confirmed") } icon: { Image(icon: .check) }
-                .font(Typography.meta)
-                .foregroundStyle(Palette.sageText)
-                .accessibilityIdentifier("appointment.reminderConfirmed")
-        case .waiting(let state):
-            // Opening WhatsApp proves no sending (routine-a item 6): the line says what is known, her own mark is
-            // called hers, and "I sent it" is offered while only the chat was opened.
-            VStack(alignment: .leading, spacing: Spacing.sm) {
-                Label {
-                    VStack(alignment: .leading, spacing: Spacing.xxs) {
-                        Text(verbatim: FollowUpReasonText(formatters: formatters).delivery(state))
-                        Text("appointment.reminder.noReply")
-                    }
-                } icon: { Image(icon: .clock) }
-                .font(Typography.meta)
-                .foregroundStyle(Palette.amberText)
-                .fixedSize(horizontal: false, vertical: true)
-                HStack(spacing: Spacing.row) {
-                    if state.isOpened {
-                        Button { viewModel.markReminderSent() } label: {
-                            Text("followUpQueue.action.sent")
-                                .font(Typography.metaStrong)
-                                .foregroundStyle(Palette.roseText)
-                                .frame(minHeight: Spacing.touchTarget)
-                        }
-                        .accessibilityIdentifier("appointment.reminderSentButton")
-                    }
-                    Spacer(minLength: Spacing.sm)
-                    Button { sheet = .message(appointmentID: visit.appointment.id) } label: {
-                        Text("appointment.reminder.remind")
-                            .font(Typography.metaStrong)
-                            .foregroundStyle(Palette.roseText)
-                            .frame(minHeight: Spacing.touchTarget)
-                    }
-                    .accessibilityIdentifier("appointment.remindAgainButton")
-                }
-            }
-            .padding(Spacing.md)
-            .background(Palette.amberBg, in: RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
-            .accessibilityElement(children: .contain)
-            .accessibilityIdentifier("appointment.reminderWaiting")
+    private func checks(
+        _ checklist: PreVisitChecklist, visit: VisitContext, formatters: Formatters, now: Date
+    ) -> some View {
+        if !checklist.allergies.isEmpty { allergyNotice(checklist) }
+        PreVisitChecksCard(
+            checklist: checklist, serviceName: visit.appointment.serviceName, formatters: formatters, now: now,
+            onRecord: { healthStart = $0 }
+        )
+        if HealthFormRequestRule.offers(checklist: checklist, appointment: visit.appointment, now: now) {
+            sendHealthFormButton(visit)
         }
+    }
+
+    /// D62-6: the client's own link on the health form, from the message sheet (which says so when no link can be
+    /// made).
+    private func sendHealthFormButton(_ visit: VisitContext) -> some View {
+        Button {
+            sheet = .clientMessage(ClientMessageRequest(
+                clientID: visit.client.id, kind: .healthForm(appointmentID: visit.appointment.id)
+            ))
+        } label: {
+            Label { Text("appointment.sendHealthForm") } icon: { Image(icon: .document) }
+        }
+        .buttonStyle(.belloSecondary)
+        .accessibilityIdentifier("appointment.sendHealthFormButton")
+    }
+
+    private func reminderRow(_ visit: VisitContext, formatters: Formatters, now: Date) -> some View {
+        AppointmentReminderRow(
+            reminder: viewModel.reminder, formatters: formatters, onConfirmed: viewModel.markClientConfirmed,
+            onMarkSent: viewModel.markReminderSent, onRemind: { sheet = .message(appointmentID: visit.appointment.id) }
+        )
     }
 }
 
@@ -263,7 +276,7 @@ extension AppointmentContentView {
     private func links(_ checklist: PreVisitChecklist, visit: VisitContext) -> some View {
         if let plan = checklist.plan {
             linkRow(
-                icon: .repeatArrows, route: .sessionPlan(clientID: visit.client.id),
+                icon: .repeatArrows, route: .sessionPlan(clientID: visit.client.id, planID: plan.planID),
                 title: planTitle(plan), identifier: "appointment.sessionPlanRow"
             )
         }
@@ -279,7 +292,7 @@ extension AppointmentContentView {
         NavigationLink(value: route) {
             HStack(spacing: Spacing.row) {
                 Image(icon: icon)
-                    .font(.system(size: 17, weight: .medium))
+                    .iconFont(17, weight: .medium)
                     .foregroundStyle(Palette.sageText)
                     .accessibilityHidden(true)
                 title
@@ -288,7 +301,7 @@ extension AppointmentContentView {
                     .multilineTextAlignment(.leading)
                 Spacer(minLength: Spacing.sm)
                 Image(icon: .forward)
-                    .font(.system(size: 13, weight: .semibold))
+                    .iconFont(13, weight: .semibold)
                     .foregroundStyle(Palette.ink2)
                     .flipsForRightToLeftLayoutDirection(true)
                     .accessibilityHidden(true)
@@ -301,17 +314,24 @@ extension AppointmentContentView {
         .accessibilityIdentifier(identifier)
     }
 
+    /// "Legs, session 3 of 6" for a visit booked into the plan; "Legs: next is session 3 of 6" for the plan she is in
+    /// when this visit is not one of its sessions.
     private func planTitle(_ plan: PreVisitChecklist.Plan) -> Text {
         let name = plan.name
-        guard let session = plan.progress.currentSessionNumber else {
-            return Text(LocalizedStringResource(
-                "appointment.plan.finished", defaultValue: "\(name): all sessions done"
-            ).localized(in: locale))
-        }
         let total = plan.progress.totalSessions
-        return Text(LocalizedStringResource(
-            "appointment.plan.progress", defaultValue: "\(name), session \(session) of \(total)"
-        ).localized(in: locale))
+        if plan.isThisVisitsPlan, let session = plan.thisVisitsSession ?? plan.progress.currentSessionNumber {
+            return Text(spoken: LocalizedStringResource(
+                "appointment.plan.progress", defaultValue: "\(name), session \(session) of \(total)"
+            ), locale: locale)
+        }
+        guard let next = plan.progress.currentSessionNumber else {
+            return Text(spoken: LocalizedStringResource(
+                "appointment.plan.finished", defaultValue: "\(name): all sessions done"
+            ), locale: locale)
+        }
+        return Text(spoken: LocalizedStringResource(
+            "appointment.plan.next", defaultValue: "\(name): next is session \(next) of \(total)"
+        ), locale: locale)
     }
 
     private func perform(_ action: AppointmentAction, visit: VisitContext) {
@@ -324,13 +344,48 @@ extension AppointmentContentView {
         case .reschedule: sheet = .reschedule(appointmentID: id)
         case .noShow: sheet = .noShowMark(appointmentID: id)
         case .cancel: sheet = .cancel(appointmentID: id)
-        case .registerVisit, .continueRecord: visitFlow = viewModel.visitFlowRequest
-        case .openRecord:
-            if let record = viewModel.record { recordRoute = .visit(recordID: record.id) }
+        case .registerVisit, .continueRecord, .openRecord: openRecord(action)
+        case .bookAgain, .undoComplete, .undoNoShow, .undoCancel: afterClose(action, visit: visit)
         }
     }
 
+    private func openRecord(_ action: AppointmentAction) {
+        if action == .openRecord {
+            if let record = viewModel.record { recordRoute = .visit(recordID: record.id) }
+        } else {
+            visitFlow = viewModel.visitFlowRequest
+        }
+    }
+
+    /// A closed visit: book her a new time, or undo the close she just made.
+    private func afterClose(_ action: AppointmentAction, visit: VisitContext) {
+        guard action == .bookAgain else { return viewModel.reopen() }
+        sheet = .newAppointment(
+            clientID: visit.client.id, startsAt: nil,
+            prefill: NewAppointmentPrefill(serviceID: visit.appointment.serviceID)
+        )
+    }
+
     // MARK: - Helpers
+
+    /// W19: the retry used to end in silence; the pill now works, then says what came of it.
+    private func retryManualBooking(_ id: UUID) {
+        let work = toasts.showWorking(AgendaToast.pageAdding)
+        Task {
+            let result = await clientLinks.retryManualBookingAndWait(
+                id: id, timeZoneID: CalendarSettings(profile: profile.profile).timeZoneID,
+                locale: profile.profile?.appLocaleID
+            )
+            switch result {
+            case .added: toasts.finish(work, with: AgendaToast.pageAdded, kind: .sent)
+            case .waiting: toasts.finish(work, with: AgendaToast.pageWaiting, kind: .waiting)
+            case .failed:
+                toasts.finish(work, with: AgendaToast.pageFailed, kind: .problem, action: ToastAction(.tryAgain) {
+                    retryManualBooking(id)
+                })
+            }
+        }
+    }
 
     private func serviceLine(_ appointment: Appointment, formatters: Formatters) -> String {
         "\(appointment.serviceName) · \(formatters.duration(minutes: appointment.totalMinutes))"

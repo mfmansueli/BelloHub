@@ -29,25 +29,31 @@ struct NavigationTitleFitTests {
 
     /// Screens and sheets with an inline title.
     static let inlineTitleKeys = [
-        "account.delete.title", "addOns.editor.addTitle", "addOns.editor.editTitle", "appointment.title",
+        "account.delete.title", "addOns.editor.addTitle", "appointmentEdit.title", "addOns.editor.editTitle",
+        "appointment.title",
         "availability.breakSheet.addTitle", "availability.breakSheet.editTitle", "availability.dayOffSheet.addTitle",
-        "availability.dayOffSheet.editTitle", "beforeYouStart.title", "blockTime.title",
+        "availability.dayOffSheet.editTitle", "beforeYouStart.title", "blockTime.title", "blockTime.edit.title",
+        "blockList.title",
         "bookingRequest.suggest.title", "bookingRequest.title",
         "bookingSettings.pauseSheet.title", "bookingSettings.title", "cancelAppointment.title", "cancelPolicy.title",
-        "workplace.title",
-        "clientKnowledge.title", "clientMerge.title", "credentials.preview.title", "credentials.title",
+        "workplace.title", "clientWhatsApp.title",
+        "clientKnowledge.title", "clientMerge.conflicts.title", "clientMerge.title", "credentials.preview.title",
+        "credentials.title",
         "export.title", "exportRecord.title", "fieldEditor.addTitle", "fieldEditor.editTitle", "formTemplates.title",
-        "health.title", "help.title", "home.title", "incident.title", "newAppointment.title", "noShowHistory.title",
+        "health.title", "help.title", "home.title", "incident.title", "incidentDetail.title",
+        "newAppointment.title", "noShowHistory.title",
         "noShowMark.title", "noShowPolicy.title", "onb.service.title", "onb.terminology.addTitle", "privacy.title",
         "products.editor.addTitle", "products.editor.editTitle", "quickReplies.editor.addTitle",
         "quickReplies.editor.editTitle", "recordHistory.correction.title", "recordHistory.edit.title",
         "recordHistory.photo.title", "recordHistory.title", "recoveryKey.title", "reschedule.title",
         "rescheduleRequest.title", "restoreKey.title", "runningLate.title", "services.contra.title",
-        "services.editor.addTitle", "services.editor.editTitle", "sessionPlan.title", "tags.editor.addTitle",
+        "services.editor.addTitle", "services.editor.editTitle", "sessionPlan.title", "sessionPlan.newTitle",
+        "tags.editor.addTitle",
         "tags.editor.editTitle", "treatmentFlow.form.title", "treatmentFlow.register.title",
         "visitDetail.title", "reuseVisit.title", "visitDay.title", "organizePhotos.title", "photoCompare.title",
-        "personalization.title", "clientPicker.title", "recordTemplate.services.title",
-        "optionAdd.chip"
+        "personalization.title", "clientPicker.title", "recordTemplate.services.title", "recordTemplate.answers.title",
+        "availability.review.title",
+        "optionAdd.chip", "waitlist.chooseTime.title"
     ]
 
     @Test("Large titles fit at 34 pt in every localization", arguments: AppLocalization.allCases)

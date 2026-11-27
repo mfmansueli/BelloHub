@@ -19,6 +19,9 @@ enum UITestInboxFixtures {
     static let glowServiceID = "11111111-1111-4111-8111-111111111111"
     static let zone = TimeZone(identifier: "America/Sao_Paulo") ?? .current
 
+    /// Lara's request in the `newClientHeld` scenario (D61).
+    static let heldNewClientID = "req-lara"
+
     /// The reference of Ana's request in the `unverified` scenario (verify-fallback).
     static let unverifiedReference = "K7M2P"
 
@@ -63,6 +66,19 @@ enum UITestInboxFixtures {
                 createdAt: now.addingTimeInterval(-10 * 86_400), updatedAt: now.addingTimeInterval(-1_200)
             )
         ]
+    }
+
+    /// `newClientHeld`: Lara, a phone the professional does not have, booked while her iPhone told the server that the
+    /// free registrations are used and she has no plan (D61). Her page confirms by itself, so only that held it.
+    static func heldNewClient(now: Date) -> IncomingBooking {
+        IncomingBooking(
+            id: heldNewClientID, status: .pendingApproval, pendingReason: .freeRegistrationsUsed,
+            serviceId: glowServiceID, serviceName: "Glow Facial", durationMinutes: 60,
+            startsAt: at(days: 5, hour: 16, now: now), endsAt: at(days: 5, hour: 17, now: now),
+            timeZoneID: zone.identifier,
+            client: .init(name: "Lara Prado", phone: "+5511977770009", email: "lara@example.com", locale: "pt-BR"),
+            policy: .standard, createdAt: now.addingTimeInterval(-900)
+        )
     }
 
     static func requests(now: Date) -> [RescheduleRequest] {
@@ -110,6 +126,48 @@ enum UITestInboxFixtures {
             "isForMinor": false, "submittedAt": CallableJSON.instant(now.addingTimeInterval(-600)), "_pad": ""
         ]
         return (try? JSONSerialization.data(withJSONObject: payload)) ?? Data()
+    }
+
+    // MARK: - flow-mailbox (`-uiInbox mailbox`)
+
+    static let checkinItemID = "7f0f4c6e-1c2b-4d6a-9a1e-000000000002"
+    static let deletionItemID = "7f0f4c6e-1c2b-4d6a-9a1e-000000000003"
+    static let unmatchedItemID = "7f0f4c6e-1c2b-4d6a-9a1e-000000000004"
+
+    struct SealedFixture {
+        let id: String
+        let kind: MailboxKind
+        let bookingID: String
+        let minutesAgo: Double
+        let plaintext: Data
+    }
+
+    /// Helena reports a reaction after her visit, Camila asks to have her data deleted, and a health form arrives for
+    /// a booking this phone does not know.
+    static func mailboxItems(now: Date) -> [SealedFixture] {
+        func json(_ object: [String: Any]) -> Data { (try? JSONSerialization.data(withJSONObject: object)) ?? Data() }
+        let submitted = CallableJSON.instant(now.addingTimeInterval(-300))
+        var stranger = (try? JSONSerialization.jsonObject(with: intakePlaintext(now: now)) as? [String: Any]) ?? [:]
+        stranger["bookingId"] = "bk-unknown"
+        return [
+            SealedFixture(
+                id: checkinItemID, kind: .checkin, bookingID: helenaBookingID, minutesAgo: 8,
+                plaintext: json([
+                    "schema": 1, "bookingId": helenaBookingID, "feeling": "reaction",
+                    "note": "My cheeks are red since this morning.", "submittedAt": submitted
+                ])
+            ),
+            SealedFixture(
+                id: deletionItemID, kind: .datarequest, bookingID: camilaBookingID, minutesAgo: 6,
+                plaintext: json([
+                    "schema": 1, "bookingId": camilaBookingID, "request": "delete", "name": "Camila Rocha",
+                    "phone": "+5511977770002", "submittedAt": submitted
+                ])
+            ),
+            SealedFixture(
+                id: unmatchedItemID, kind: .intake, bookingID: "bk-unknown", minutesAgo: 4, plaintext: json(stranger)
+            )
+        ]
     }
 
     // MARK: - fix-booking-status (`-uiInbox clientOnTheWeb` and `-uiInbox linkVisit`)

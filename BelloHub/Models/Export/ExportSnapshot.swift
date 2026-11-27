@@ -6,6 +6,8 @@
 import Foundation
 
 /// Everything the export reads from the vault, in plain structs, so the builder is pure and tested from fixtures.
+/// PRIV-04: every table of her account that holds data she typed or her clients sent, not only clients, visits and
+/// records. Signatures and scanned consent pages stay in the vault (as in the one-client export).
 struct ExportSnapshot: Sendable {
     var profile: ProfessionalProfile?
     var clients: [Client] = []
@@ -14,4 +16,16 @@ struct ExportSnapshot: Sendable {
     var appointments: [Appointment] = []
     var records: [TreatmentRecord] = []
     var photos: [(photo: Photo, data: PhotoData)] = []
+    var healthForms: [HealthForm] = []
+    /// The answers of each health form, by form id, in the export's language.
+    var formLines: [UUID: [ExportFormLine]] = [:]
+    var consents: [ConsentRecord] = []
+    var patchTests: [PatchTest] = []
+    var incidents: [Incident] = []
+    /// Her treatment plans, ended ones too (FT-02).
+    var plans: [SessionPlan] = []
+    var products: [Product] = []
+    var credentials: [Credential] = []
+    /// Which chats she opened with a message ready (kind and date, never the text).
+    var messageLogs: [MessageLog] = []
 }

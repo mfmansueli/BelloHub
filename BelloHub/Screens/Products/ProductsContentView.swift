@@ -5,16 +5,16 @@
 
 import SwiftUI
 
-/// The body of 6.4: a native `List`; tap a product to change it, tap its chip to share it with clients or keep it
-/// private, swipe to delete. Under the list, one line says what each chip means.
+/// The body of 6.4: a native `List`; tap a product to change it, swipe to delete. Products stay in her records only:
+/// sharing them with clients is hidden in v1 (D62-5).
 struct ProductsContentView: View {
     @State private var viewModel: ProductsViewModel
     @State private var editor: ProductEditorMode?
     @State private var pendingDeletion: Product?
     @Environment(\.locale) private var locale
 
-    init(repository: (any CatalogRepository)?) {
-        _viewModel = State(initialValue: ProductsViewModel(repository: repository))
+    init(repository: (any CatalogRepository)?, toasts: ToastService? = nil) {
+        _viewModel = State(initialValue: ProductsViewModel(repository: repository, toasts: toasts))
     }
 
     var body: some View {
@@ -26,6 +26,8 @@ struct ProductsContentView: View {
                 ToolbarItem(placement: .primaryAction) {
                     Button { editor = .add } label: { Image(icon: .plus) }
                         .accessibilityLabel(Text("products.new"))
+                        // Voice Control: the name as VoiceOver says it, then the short word she is likely to say (P4).
+                        .accessibilityInputLabels([Text("products.new"), Text("voiceControl.add")])
                         .accessibilityIdentifier("products.addButton")
                 }
             }
@@ -36,9 +38,9 @@ struct ProductsContentView: View {
             .deletionDialog(
                 $pendingDeletion,
                 title: { product in
-                    Text(LocalizedStringResource(
+                    Text(spoken: LocalizedStringResource(
                         "products.delete.title", defaultValue: "Delete “\(product.name)”?"
-                    ).localized(in: locale))
+                    ), locale: locale)
                 },
                 message: { _ in Text("products.delete.message") },
                 confirm: DeletionConfirm(title: "products.delete.confirm", identifier: "products.deleteConfirmButton"),
@@ -73,11 +75,6 @@ struct ProductsContentView: View {
             }
             notices
             productsSection
-            Section {
-                FooterNote(text: "products.footer", icon: .info)
-                    .listRowBackground(Color.clear)
-                    .listRowInsets(EdgeInsets())
-            }
         }
         .listStyle(.insetGrouped)
         .scrollContentBackground(.hidden)
@@ -110,34 +107,25 @@ struct ProductsContentView: View {
                 ForEach(0..<3, id: \.self) { _ in Skeleton(height: 56).listRowBackground(Palette.surface) }
             }
             ForEach(viewModel.products) { product in
-                ProductRow(
-                    product: product, onEdit: { editor = .edit(product) },
-                    onToggleShared: { viewModel.setShared($0, for: product) }
-                )
+                ProductRow(product: product, onEdit: { editor = .edit(product) })
                 .listRowBackground(Palette.surface)
                 .listRowInsets(EdgeInsets(top: 0, leading: Spacing.md, bottom: 0, trailing: Spacing.md))
-                .swipeActions(edge: .trailing, allowsFullSwipe: false) {
-                    Button(role: .destructive) { pendingDeletion = product } label: { Text("products.delete.action") }
-                        .accessibilityIdentifier("products.deleteAction.\(product.id.uuidString)")
-                }
+                .swipeActions(edge: .trailing, allowsFullSwipe: false) { deleteAction(product) }
+                // The swipe's twin in the long-press menu: no swipe needed (AX-M).
+                .contextMenu { deleteAction(product) }
             }
             if viewModel.hasLoaded { newRow }
         }
     }
 
+    private func deleteAction(_ product: Product) -> some View {
+        Button(role: .destructive) { pendingDeletion = product } label: { Text("products.delete.action") }
+            .accessibilityIdentifier("products.deleteAction.\(product.id.uuidString)")
+    }
+
     private var newRow: some View {
         Button { editor = .add } label: {
-            HStack(spacing: Spacing.row) {
-                Image(icon: .plus)
-                    .font(.system(size: 17, weight: .semibold))
-                    .frame(width: 20, height: 20)
-                    .accessibilityHidden(true)
-                Text("products.new").font(Typography.bodyStrong)
-                Spacer(minLength: 0)
-            }
-            .foregroundStyle(Palette.roseText)
-            .frame(minHeight: 56)
-            .contentShape(Rectangle())
+            AddRowLabel(title: "products.new")
         }
         .buttonStyle(.plain)
         .listRowBackground(Palette.surface)

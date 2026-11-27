@@ -6,10 +6,11 @@ import { describe, expect, it } from 'vitest';
 import { LOCALES } from '../../src/contracts/common.js';
 import { DisabledEmailProvider } from '../../src/messaging/DisabledEmailProvider.js';
 import { DisabledWhatsAppProvider } from '../../src/messaging/DisabledWhatsAppProvider.js';
+import { britishSpelling } from '../../src/messaging/britishSpelling.js';
 import { EMAIL_TEMPLATE_IDS, emailLabelsFor, emailTextsFor } from '../../src/messaging/emailTemplates.js';
 import { ProviderClientMessenger } from '../../src/messaging/ProviderClientMessenger.js';
 import { fillTemplate, formatWhen, isolate } from '../../src/messaging/render.js';
-import { EMAIL_COLORS, emailHtml } from '../../src/messaging/emailHtml.js';
+import { EMAIL_COLORS, EMAIL_DARK_COLORS, emailHtml } from '../../src/messaging/emailHtml.js';
 import { ResendEmailProvider } from '../../src/messaging/ResendEmailProvider.js';
 import { WhatsAppCloudProvider } from '../../src/messaging/WhatsAppCloudProvider.js';
 import { WHATSAPP_LANGUAGE, WHATSAPP_TEMPLATES, whatsAppTemplateName } from '../../src/messaging/whatsAppTemplates.js';
@@ -60,9 +61,12 @@ describe('email templates (D24: fourteen localizations)', () => {
     }
   });
 
-  it('reads es-419 as es-MX and en-GB as en', () => {
+  it('reads es-419 as es-MX and en-GB as en in British spelling', () => {
     expect(emailTextsFor('es-419')).toBe(emailTextsFor('es-MX'));
-    expect(emailTextsFor('en-GB')).toBe(emailTextsFor('en'));
+    for (const id of EMAIL_TEMPLATE_IDS) {
+      expect(emailTextsFor('en-GB')[id].subject).toBe(britishSpelling(emailTextsFor('en')[id].subject));
+      expect(emailTextsFor('en-GB')[id].body).toBe(britishSpelling(emailTextsFor('en')[id].body));
+    }
   });
 });
 
@@ -160,9 +164,11 @@ describe('ClientMessenger', () => {
       `Onde\nRua Augusta 1200\nSão Paulo 01304-001\n2º andar\nMapas da Apple:\n${place.maps.apple}\nGoogle Maps:\n${place.maps.google}`
     );
     expect(sent?.text).toContain(`\n${link}\n`);
-    expect(sent?.html).toContain(`<a href="${place.maps.apple}"`);
+    expect(sent?.html).toContain(`href="${place.maps.apple}"`);
     expect(sent?.html).toContain('>Remarcar ou cancelar</a>');
-    expect(sent?.html?.indexOf('Remarcar ou cancelar</a>')).toBeGreaterThan(sent?.html?.indexOf(`>${link}</a>`) ?? Infinity);
+    // The address is the button's target, never its text (accessibility-excellence.md §2.8); the text part keeps it.
+    expect(sent?.html).toContain(`href="${link}"`);
+    expect(sent?.html).not.toContain(`>${link}<`);
   });
 
   it('sends no place and no button when there is none to send', async () => {
@@ -173,6 +179,8 @@ describe('ClientMessenger', () => {
 
     expect(provider.sent[0]?.text).not.toMatch(/Where|Maps/);
     expect(provider.sent[0]?.html).not.toContain('Change or cancel');
+    expect(provider.sent[0]?.html).toContain('>Choose a time</a>');
+    expect(provider.sent[0]?.html).not.toContain('>https://');
   });
 
   it.each(LOCALES)('%s has the place heading, both map names and the button label', (locale) => {
@@ -277,14 +285,36 @@ describe('push payloads (docs/11 section 7)', () => {
       data: { kind: 'booking', id: 'abc', event: 'new' },
       apns: {
         headers: { 'apns-push-type': 'alert', 'apns-priority': '5' },
-        payload: { aps: { alert: { locKey: 'push.booking.new' }, sound: 'default' } }
+        payload: { aps: { alert: { locKey: 'push.booking.new' }, sound: 'default', contentAvailable: true } }
       }
     });
     expect(JSON.stringify(message)).not.toMatch(/loc-?args|title|body/i);
   });
 
-  it('makes the mailbox push silent: background, no alert, no sound', () => {
-    const message = buildFcmMessage('token-123', { kind: 'mailbox', id: 'item-1' });
+  it('wakes the app for a booking made, moved or cancelled, and not for a request or the other kinds (JOURNEY-03)', () => {
+    for (const event of ['new', 'moved', 'cancelled'] as const) {
+      const message = buildFcmMessage('token-123', { kind: 'booking', id: 'b1', event });
+      expect(message.apns?.payload?.aps.contentAvailable).toBe(true);
+      expect(message.apns?.headers?.['apns-push-type']).toBe('alert');
+      expect(message.data?.alerted).toBeUndefined();
+    }
+    for (const input of [
+      { kind: 'booking', id: 'b1', event: 'request' },
+      { kind: 'bookingLate', id: 'b1' },
+      { kind: 'bookingConfirmed', id: 'b1' },
+      { kind: 'rescheduleRequest', id: 'r1' },
+      { kind: 'waitlist', id: '' }
+    ] satisfies PushMessage[]) {
+      expect(buildFcmMessage('token-123', input).apns?.payload?.aps.contentAvailable).toBeUndefined();
+    }
+    const quiet = buildFcmMessage('token-123', { kind: 'booking', id: 'b1', event: 'cancelled', passive: true });
+    expect(quiet.apns?.payload?.aps).toEqual({
+      alert: { locKey: 'push.booking.cancelled' }, contentAvailable: true, 'interruption-level': 'passive'
+    });
+  });
+
+  it('makes a wake-up only mailbox push silent: background, no alert, no sound', () => {
+    const message = buildFcmMessage('token-123', { kind: 'mailbox', id: 'item-1', silent: true });
 
     expect(message.apns?.headers).toEqual({ 'apns-push-type': 'background', 'apns-priority': '5' });
     expect(message.apns?.payload?.aps).toEqual({ contentAvailable: true });
@@ -294,7 +324,7 @@ describe('push payloads (docs/11 section 7)', () => {
     const message = buildFcmMessage('token-123', { kind: 'bookingLate', id: 'b1' });
 
     expect(message.apns?.headers?.['apns-priority']).toBe('10');
-    expect(message.apns?.payload?.aps.customData).toEqual({ 'interruption-level': 'time-sensitive' });
+    expect(message.apns?.payload?.aps['interruption-level']).toBe('time-sensitive');
   });
 
   it('has a localization key for every alert kind, all under push.*', () => {
@@ -309,12 +339,14 @@ describe('push payloads (docs/11 section 7)', () => {
     [{ kind: 'bookingLate', id: 'b1' }, 'push.booking.late'],
     [{ kind: 'bookingConfirmed', id: 'b1' }, 'push.booking.clientConfirmed'],
     [{ kind: 'rescheduleRequest', id: 'r1' }, 'push.reschedule.request'],
-    [{ kind: 'waitlist', id: '' }, 'push.waitlist.new']
+    [{ kind: 'waitlist', id: '' }, 'push.waitlist.new'],
+    [{ kind: 'mailbox', id: 'i1' }, 'push.mailbox.new']
   ] satisfies [PushMessage, string][])('says what happened: %j raises %s, with no text or argument', (input, key) => {
     const message = buildFcmMessage('token-123', input);
 
     expect(message.apns?.payload?.aps.alert).toEqual({ locKey: key });
-    expect(Object.keys(message.data ?? {}).sort()).toEqual(input.kind === 'booking' ? ['event', 'id', 'kind'] : ['id', 'kind']);
+    const dataKeys = input.kind === 'booking' ? ['event', 'id', 'kind'] : input.kind === 'mailbox' ? ['alerted', 'id', 'kind'] : ['id', 'kind'];
+    expect(Object.keys(message.data ?? {}).sort()).toEqual(dataKeys);
     expect(message.data?.kind).toBe(input.kind);
     expect(message.data?.id).toBe(input.id);
     expect(JSON.stringify(message)).not.toMatch(/loc-?args|title|body/i);
@@ -350,14 +382,14 @@ describe('emailHtml (the HTML part of every email)', () => {
 
   it('links a bare address without its trailing punctuation, and keeps line breaks', () => {
     const html = emailHtml('Visit', 'Friday 10:00.\nOpen https://bellohub.app/m/abc123.');
-    expect(html).toContain('<a href="https://bellohub.app/m/abc123"');
-    expect(html).toContain('</a>.');
+    expect(html).toContain('href="https://bellohub.app/m/abc123"');
+    expect(html).toContain('>bellohub.app</a>.');
     expect(html).toContain('Friday 10:00.<br>Open');
   });
 
   it('keeps bidi isolates and marks out of the link (Arabic text puts one right after it)', () => {
     const html = emailHtml('موعد', 'رابطك:\n\u2068https://bellohub.app/m/abc\u2069\u200f');
-    expect(html).toContain('<a href="https://bellohub.app/m/abc"');
+    expect(html).toContain('href="https://bellohub.app/m/abc"');
     expect(html).not.toMatch(/href="[^"]*[\u200e\u200f\u2066-\u2069]/);
   });
 
@@ -392,7 +424,7 @@ describe('emailHtml (the HTML part of every email)', () => {
 });
 
 describe('ResendEmailProvider (mocked vendor, H7)', () => {
-  const config = { apiKey: 're_secret', from: 'Bello Hub <no-reply@bellohub.app>' };
+  const config = { apiKey: 're_secret', from: 'Bello Hub <agenda@mail.bellohub.app>' };
   const message = { to: 'ana@example.com', subject: 'Your visit', text: 'Friday 10:00. https://bellohub.app/m/x' };
 
   it('posts one message, text and HTML, with the key in the header and the sender from the configuration', async () => {
@@ -437,12 +469,21 @@ describe('ResendEmailProvider (mocked vendor, H7)', () => {
       bodies.push(JSON.parse(init.body) as Record<string, unknown>);
       return Promise.resolve({ ok: true, status: 200 });
     };
-    await ResendEmailProvider.ifConfigured({ ...config, replyTo: ' maria@studio.example ' }, fetchFn)?.send({ ...message, html: '<p>x</p>' });
+    await ResendEmailProvider.ifConfigured({ ...config, replyTo: ' appolium.labs@gmail.com ' }, fetchFn)?.send({ ...message, html: '<p>x</p>' });
     await ResendEmailProvider.ifConfigured({ ...config, replyTo: '' }, fetchFn)?.send(message);
 
-    expect(bodies[0]?.reply_to).toBe('maria@studio.example');
+    expect(bodies[0]?.reply_to).toBe('appolium.labs@gmail.com');
     expect(bodies[0]?.html).toBe('<p>x</p>');
     expect(bodies[1]).not.toHaveProperty('reply_to');
+  });
+
+  it('replies in dev go to the operator address of Config/Legal/operator.json while bellohub.app receives no mail (D64)', () => {
+    const env = readFileSync(fileURLToPath(new URL('../../.env.bello-hub', import.meta.url)), 'utf8');
+    const operator = JSON.parse(readFileSync(fileURLToPath(new URL('../../../../Config/Legal/operator.json', import.meta.url)), 'utf8')) as {
+      email: string;
+    };
+    expect(/^EMAIL_REPLY_TO=(.*)$/m.exec(env)?.[1]).toBe(operator.email);
+    expect(/^EMAIL_FROM=(.*)$/m.exec(env)?.[1]).toBe('"Bello Hub <agenda@mail.bellohub.app>"');
   });
 
   it('exists only when both the key and the sender are set, so createDeps keeps email disabled otherwise', () => {
@@ -467,7 +508,7 @@ describe('ResendEmailProvider (mocked vendor, H7)', () => {
   });
 });
 
-// WCAG 2.2 AA on the colors of the HTML part (the web tokens): text 4.5:1 on the page and on the place box.
+// WCAG 2.2 AA on the colors of the HTML part (the web tokens): text 4.5:1 on the page and on the place box, light and dark.
 describe('email colors', () => {
   const luminance = (hex: string): number => {
     const channels = [1, 3, 5].map((index) => Number.parseInt(hex.slice(index, index + 2), 16) / 255);
@@ -486,7 +527,15 @@ describe('email colors', () => {
     ['secondary text on the place box', EMAIL_COLORS.ink2, EMAIL_COLORS.surface],
     ['links on the page', EMAIL_COLORS.link, EMAIL_COLORS.page],
     ['links on the place box', EMAIL_COLORS.link, EMAIL_COLORS.surface],
-    ['the button label on the button', EMAIL_COLORS.onAction, EMAIL_COLORS.action]
+    ['the button label on the button', EMAIL_COLORS.onAction, EMAIL_COLORS.action],
+    // Dark mode (the `prefers-color-scheme: dark` block): the same roles from the web dark tokens.
+    ['dark: ink on the page', EMAIL_DARK_COLORS.ink, EMAIL_DARK_COLORS.page],
+    ['dark: ink on the place box', EMAIL_DARK_COLORS.ink, EMAIL_DARK_COLORS.surface],
+    ['dark: secondary text on the page', EMAIL_DARK_COLORS.ink2, EMAIL_DARK_COLORS.page],
+    ['dark: secondary text on the place box', EMAIL_DARK_COLORS.ink2, EMAIL_DARK_COLORS.surface],
+    ['dark: links on the page', EMAIL_DARK_COLORS.link, EMAIL_DARK_COLORS.page],
+    ['dark: links on the place box', EMAIL_DARK_COLORS.link, EMAIL_DARK_COLORS.surface],
+    ['dark: the button label on the button', EMAIL_DARK_COLORS.onAction, EMAIL_DARK_COLORS.action]
   ])('%s is at least 4.5:1', (_name, foreground, background) => {
     expect(ratio(foreground, background)).toBeGreaterThanOrEqual(4.5);
   });

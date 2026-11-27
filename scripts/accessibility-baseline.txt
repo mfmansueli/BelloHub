@@ -1,0 +1,2 @@
+# Files that broke a rule of scripts/check-accessibility.sh when the gate was written (wave 5 R2, AX-A, 2026-11-26).
+# rule|file|slice that fixes it. The fixing slice deletes its line in the same change; the gate fails on a stale line.

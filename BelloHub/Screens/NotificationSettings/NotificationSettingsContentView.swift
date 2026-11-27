@@ -5,15 +5,16 @@
 
 import SwiftUI
 
-/// What reaches her (bookings, cancellations, check-ins, follow-ups, birthdays), quiet hours with the urgent
-/// exceptions, the daily summary, and what reaches her clients (reminders and their time). The system permission is
-/// explained honestly at the top: ask once, then Settings.
+/// What reaches her: the New bookings and Cancellations switches the server's pushes follow (SET-02), a line for what
+/// always comes, then the switches of what this iPhone raises itself (check-ins, follow-ups, birthdays, the daily
+/// summary, records), quiet hours, and the reminders she sends her clients and when they are ready.
+/// The system permission is explained honestly at the top: ask once, then Settings.
 struct NotificationSettingsContentView: View {
     @State private var viewModel: NotificationSettingsViewModel
     @Environment(\.locale) private var locale
 
-    init(service: NotificationSettingsService) {
-        _viewModel = State(initialValue: NotificationSettingsViewModel(service: service))
+    init(service: NotificationSettingsService, toasts: ToastService? = nil) {
+        _viewModel = State(initialValue: NotificationSettingsViewModel(service: service, toasts: toasts))
     }
 
     // MARK: - Body
@@ -80,6 +81,12 @@ struct NotificationSettingsContentView: View {
                        \.newBookings, "notificationSettings.newBookingsSwitch")
                 toggle("notificationSettings.cancellations", "notificationSettings.cancellations.subtitle",
                        \.cancellations, "notificationSettings.cancellationsSwitch")
+                Text("notificationSettings.fromPage")
+                    .font(Typography.meta).foregroundStyle(Palette.ink2)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal, Spacing.md)
+                    .padding(.vertical, Spacing.sm)
+                    .accessibilityIdentifier("notificationSettings.fromPageNote")
                 toggle("notificationSettings.checkIns", "notificationSettings.checkIns.subtitle",
                        \.clientCheckIns, "notificationSettings.checkInsSwitch")
                 toggle("notificationSettings.followUps", "notificationSettings.followUps.subtitle",

@@ -15,6 +15,9 @@ struct ServiceEditorSheet: View {
     let formatters: Formatters
 
     @State private var draft: ServiceDraft
+    /// The form as it opened, so Cancel asks before dropping what changed (SET-14).
+    private let initialDraft: ServiceDraft
+    @State private var asksDiscard = false
     @State private var categories: [String]
     @State private var isSaving = false
     @State private var pendingDeletion: Service?
@@ -26,6 +29,7 @@ struct ServiceEditorSheet: View {
         self.viewModel = viewModel
         self.formatters = formatters
         let start = mode.service.map(viewModel.draft(for:)) ?? viewModel.newDraft()
+        initialDraft = start
         _draft = State(initialValue: start)
         _categories = State(initialValue: viewModel.categories(including: start.category))
     }
@@ -58,24 +62,37 @@ struct ServiceEditorSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button { dismiss() } label: { Text("common.cancel") }
+                    Button(action: cancel) { Text("common.cancel") }
                         .accessibilityIdentifier("serviceEditor.cancelButton")
+                        .keyboardShortcut(.cancelAction)
                 }
             }
             .safeAreaInset(edge: .bottom) { saveButton }
             .task { viewModel.loadContraindicationOptions() }
             .onDisappear { viewModel.dismissSaveError() }
         }
+        // Its host makes "Service saved" wait until the sheet has closed, so it lands on the list.
+        .toastHost(inPresentation: true)
         .presentationDetents([.large])
         .presentationBackground(Palette.bg)
+        .discardChangesDialog(
+            isPresented: $asksDiscard, hasChanges: draft != initialDraft, identifier: "serviceEditor.discardButton",
+            onDiscard: { dismiss() }
+        )
         .deletionDialog(
             $pendingDeletion,
             title: { service in
-                Text(LocalizedStringResource(
+                Text(spoken: LocalizedStringResource(
                     "services.delete.title", defaultValue: "Delete “\(service.name)”?"
-                ).localized(in: locale))
+                ), locale: locale)
             },
-            message: { _ in Text("services.delete.message") },
+            message: { service in
+                ServiceDeletionText.message(
+                    upcoming: viewModel.upcomingVisitCount(for: service),
+                    waiting: viewModel.waitingCount(for: service),
+                    upcomingUnknown: viewModel.upcomingVisitsUnknown, locale: locale
+                )
+            },
             confirm: DeletionConfirm(title: "services.delete.confirm", identifier: "serviceEditor.deleteConfirmButton"),
             onConfirm: delete
         )
@@ -154,6 +171,10 @@ struct ServiceEditorSheet: View {
 
     // MARK: - Actions
 
+    private func cancel() {
+        if draft != initialDraft { asksDiscard = true } else { dismiss() }
+    }
+
     private func save() {
         guard canSave, !isSaving else { return }
         isSaving = true
@@ -166,7 +187,7 @@ struct ServiceEditorSheet: View {
 
     private func delete(_ service: Service) {
         Task {
-            if await viewModel.delete(service) { dismiss() }
+            if await viewModel.delete(service, inEditor: true) { dismiss() }
         }
     }
 
@@ -182,5 +203,6 @@ struct ServiceEditorSheet: View {
         mode: .add, viewModel: ServicesViewModel(repository: repository),
         formatters: Formatters(locale: .current, timeZone: .current, currencyCode: "BRL")
     )
+    .environment(ToastService())
 }
 #endif

@@ -45,6 +45,7 @@ summary { min-block-size: 44px; padding-block: 11px; box-sizing: border-box; cur
 .chips { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
 .chip { display: inline-flex; align-items: center; justify-content: center; min-block-size: 44px; padding-inline: 16px; border-radius: 22px; background: var(--surface); color: var(--ink); border: 1.5px solid var(--field-border); font-size: var(--fs-meta); font-weight: 600; }
 /* Selected: the selection fill is 1.4:1 on the page in light, so the ring in the selection ink carries the state. */
+.chip:disabled { cursor: progress; }
 .chip[aria-pressed='true'], .chip[aria-checked='true'] { background: var(--selection-fill); color: var(--selection-ink); border-color: var(--selection-ink); }
 .pill { display: inline-flex; align-items: center; min-block-size: 30px; padding-inline: 12px; border-radius: 15px; background: var(--sunken); color: var(--neutral-text); font-size: var(--fs-footnote); font-weight: 600; }
 
@@ -97,6 +98,8 @@ summary { min-block-size: 44px; padding-block: 11px; box-sizing: border-box; cur
 .hero-head .lead { max-inline-size: 310px; }
 .by { display: flex; align-items: center; justify-content: center; gap: 8px; margin-block-start: 28px; color: var(--ink-2); font-size: var(--fs-footnote); }
 .by svg { inline-size: 18px; block-size: 18px; }
+.by { flex-wrap: wrap; }
+.by-link { color: var(--ink-2); text-decoration: underline; text-underline-offset: 2px; min-block-size: 24px; display: inline-flex; align-items: center; }
 .bm-bg { fill: var(--brand-mark); }
 .bm-fg { stroke: var(--ivory); }
 .bm-dot { fill: var(--rose); }
@@ -167,22 +170,24 @@ fieldset { border: 0; padding: 0; margin: 0; min-inline-size: 0; }
 [role='gridcell'][aria-selected='true'] > .cal-day { background: var(--selection-fill); color: var(--selection-ink); box-shadow: inset 0 0 0 1.5px var(--selection-ink); }
 .cal-day[aria-disabled='true'] { opacity: 0.5; font-weight: 400; cursor: default; }
 .cal-day.today { box-shadow: inset 0 0 0 1.5px var(--field-border); }
+/* While the free days load: regular weight at full strength, between a free day (bold) and a closed one (dim), and
+   never the dim "unavailable" look; not choosable yet. */
+.cal-day.pending { font-weight: 400; cursor: progress; }
+.cal-status { margin-block-start: var(--space-sm); text-align: center; }
+.cal-status:empty { margin-block-start: 0; }
 .slots-more { display: inline-flex; align-items: center; min-block-size: 44px; }
 .slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 10px; }
 .slot { display: flex; align-items: center; justify-content: center; min-block-size: 48px; border-radius: var(--radius-tile); background: var(--surface); border: 1.5px solid var(--field-border); font-weight: 600; font-variant-numeric: tabular-nums; }
 .slot[aria-pressed='true'] { background: var(--selection-fill); color: var(--selection-ink); border-color: var(--selection-ink); }
 .slot[aria-disabled='true'] { opacity: 0.5; text-decoration: line-through; cursor: not-allowed; }
-.days { display: flex; gap: 10px; overflow-x: auto; padding-block: 4px; scrollbar-width: none; }
-.days::-webkit-scrollbar { display: none; }
-.day { flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; inline-size: 64px; min-block-size: 76px; gap: 2px; border-radius: var(--radius-tile); background: var(--surface); border: 1.5px solid var(--field-border); }
-.day[aria-pressed='true'] { background: var(--selection-fill); color: var(--selection-ink); border-color: var(--selection-ink); }
-.day small { font-size: var(--fs-caption); font-weight: 600; }
-.day .best { color: var(--rose-text); }
-.day[aria-pressed='true'] .best { color: var(--selection-ink); }
 
 /* Sheet: the native dialog, so focus is trapped, Escape closes and the page behind is inert */
 dialog.sheet { inline-size: min(100%, var(--column)); max-inline-size: var(--column); margin: auto auto 0; padding: 10px var(--space-gutter) max(34px, env(safe-area-inset-bottom)); border: 0; border-radius: 30px 30px 0 0; background: var(--surface); color: var(--ink); box-shadow: var(--sheet); max-block-size: 88dvh; overflow-y: auto; }
 dialog.sheet::backdrop { background: rgba(46, 51, 41, 0.38); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+/* Reduce Transparency: no blur, and a scrim dark enough that the page behind reads as gone, not as a haze to decode. */
+@media (prefers-reduced-transparency: reduce) {
+  dialog.sheet::backdrop { background: rgba(46, 51, 41, 0.72); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
 .sheet-handle { inline-size: 36px; block-size: 5px; border-radius: 3px; background: var(--field-border); margin: 0 auto 14px; }
 .sheet h2 { font-size: var(--fs-section); font-weight: 600; }
 .sheet-list { margin-block-start: 12px; border: 1px solid var(--hairline); border-radius: var(--radius-tile-small); overflow: hidden; }
@@ -191,6 +196,8 @@ dialog.sheet::backdrop { background: rgba(46, 51, 41, 0.38); -webkit-backdrop-fi
 .sheet-row .icon { color: var(--sage-text); }
 .legal { font-size: var(--fs-meta); line-height: 1.5; }
 .legal h1 { font-size: var(--fs-section); margin-block-end: 8px; }
+.legal h2 { font-size: var(--fs-body); font-weight: 600; margin-block-start: 18px; }
+.legal h2 + p, .legal h2 + ul { margin-block-start: 6px; }
 .legal p + p, .legal ul, .legal h1 + p { margin-block-start: 10px; }
 .legal ul { list-style: disc; padding-inline-start: 20px; }
 .legal li + li { margin-block-start: 4px; }
@@ -205,6 +212,8 @@ dialog.sheet::backdrop { background: rgba(46, 51, 41, 0.38); -webkit-backdrop-fi
 .hero { position: relative; overflow: hidden; isolation: isolate; border-radius: var(--radius-hero); padding: 20px; color: var(--hero-ink); background: linear-gradient(160deg, var(--hero-gradient-start), var(--hero-gradient-end)); box-shadow: var(--e2); }
 .hero::before { content: ''; position: absolute; inset: -25%; z-index: -1; pointer-events: none; background: radial-gradient(40% 36% at 74% 18%, rgba(201, 143, 159, 0.3), transparent 70%), radial-gradient(38% 34% at 16% 86%, rgba(169, 181, 161, 0.22), transparent 70%); }
 .hero .meta, .hero .sub { color: var(--hero-ink-2); }
+/* The focus ring on graphite: rose-text is 2.8:1 there (2.0:1 with Increase Contrast), the hero ink is 15:1 (2.4.13). */
+.hero { --focus: var(--hero-ink); }
 
 /* Skeleton and states */
 .skeleton { background: var(--sunken); border-radius: var(--radius-control); block-size: 18px; }
@@ -247,9 +256,45 @@ dialog.sheet::backdrop { background: rgba(46, 51, 41, 0.38); -webkit-backdrop-fi
   .list-row:active, .option:active { transform: scale(var(--press-scale-row)); }
   .btn, .chip, .slot, .day, .list-row, .option, .cal-day { transition: transform var(--dur-press) var(--ease), background-color var(--dur-press) ease, color var(--dur-press) ease, border-color var(--dur-press) ease; }
   .skeleton { animation: pulse 1.4s ease-in-out infinite alternate; }
+  /* The fill breathes behind the number; the number itself keeps its contrast (ink on sunken is a measured pair). */
+  [role='gridcell']:not([aria-selected='true']) > .cal-day.pending { animation: pending-fill 1.4s ease-in-out infinite alternate; }
+  @keyframes pending-fill { from { background-color: transparent; } to { background-color: var(--sunken); } }
   @keyframes pulse { from { opacity: 0.55; } to { opacity: 1; } }
 }
 
 /* Where she works: the two map links, each a 44 px target, wrapping under each other on a narrow screen. */
 .place-links { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); }
 .place-links > .link-button { display: inline-flex; align-items: center; min-block-size: 44px; }
+
+/* Windows contrast themes (forced colours): the browser repaints every colour with the theme's few system colours and
+   drops backgrounds and shadows, which is where the selected chip, slot, day, option and segment kept their state.
+   Here the state is said again in system colours only: a border on every choice, Highlight and HighlightText on the
+   chosen one. `forced-color-adjust: none` only where the colours set are system colours (they follow the theme) and
+   on the brand mark, which is a logo. */
+@media (forced-colors: active) {
+  .option, .slot, .chip, .tab, .segmented span, .cal-day, .card, .question, .well, .notice, .status, .pill, .lang-button {
+    border: 1px solid CanvasText;
+  }
+  .option:has(input:checked),
+  .slot[aria-pressed='true'],
+  .chip[aria-pressed='true'], .chip[aria-checked='true'],
+  [role='gridcell'][aria-selected='true'] > .cal-day,
+  .segmented input:checked + span,
+  .tab[aria-selected='true'] {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+    border: 2px solid HighlightText;
+    outline: 2px solid Highlight;
+    outline-offset: 0;
+  }
+  .option:has(input:checked) .body span, .option:has(input:checked) .price { color: HighlightText; }
+  .option input[type='radio']:checked ~ .mark, .option input[type='checkbox']:checked ~ .mark { forced-color-adjust: none; background: HighlightText; border-color: HighlightText; color: Highlight; }
+  .option input[type='checkbox']:checked ~ .mark .icon { color: Highlight; }
+  .slot[aria-disabled='true'], .cal-day[aria-disabled='true'], .btn:disabled, .btn[aria-disabled='true'] { color: GrayText; border-color: GrayText; opacity: 1; }
+  .progress i { border: 1px solid CanvasText; }
+  .progress i.on { forced-color-adjust: none; background: CanvasText; }
+  .btn-primary, .btn-hero { border: 2px solid ButtonText; }
+  :focus-visible, .option:has(input:focus-visible), .segmented input:focus-visible + span { outline-color: Highlight; }
+  .brand-mark { forced-color-adjust: none; }
+}

@@ -17,13 +17,14 @@ struct ImportEntryRow: View {
     /// Her list already has this person (same phone): importing skips the row, so it says so.
     var isAlreadyInList = false
     let action: () -> Void
+    @Environment(\.locale) private var locale
 
     var body: some View {
         Button(action: action) {
             HStack(spacing: Spacing.row) {
                 Avatar(name: entry.displayName, id: entry.id, size: 36)
                 VStack(alignment: .leading, spacing: Spacing.xxs) {
-                    Text(verbatim: BidiIsolate.wrap(entry.displayName))
+                    Text(spoken: BidiIsolate.wrap(entry.displayName), locale: locale)
                         .font(Typography.calloutStrong)
                         .foregroundStyle(Palette.ink)
                     secondaryLine
@@ -48,7 +49,7 @@ struct ImportEntryRow: View {
             Text("import.row.alreadyInList").font(Typography.footnoteStrong).foregroundStyle(Palette.ink2)
         }
         if let phoneText {
-            Text(verbatim: phoneText).font(Typography.footnote).foregroundStyle(Palette.ink2)
+            Text(spoken: phoneText, locale: locale).font(Typography.footnote).foregroundStyle(Palette.ink2)
         } else {
             Text("import.noPhone").font(Typography.footnote).foregroundStyle(Palette.ink2)
         }
@@ -60,7 +61,7 @@ struct ImportEntryRow: View {
             Circle().strokeBorder(isSelected ? Palette.action : Palette.fieldBorder, lineWidth: 1.5)
             if isSelected {
                 Image(icon: .check)
-                    .font(.system(size: 12, weight: .bold))
+                    .iconFont(12, weight: .bold)
                     .foregroundStyle(Palette.onAction)
             }
         }

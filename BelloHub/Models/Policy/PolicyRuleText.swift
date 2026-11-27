@@ -58,7 +58,7 @@ struct PolicyRuleText: Sendable {
                 "policy.rule.noShowPause",
                 defaultValue: """
                 After \(limit) missed appointments without a message, \
-                online booking pauses and {professional} contacts you.
+                online booking pauses and you can book by writing to {professional}.
                 """
             ))
         }
@@ -92,7 +92,7 @@ struct PolicyRuleText: Sendable {
         text(LocalizedStringResource(
             "policy.rule.personalLink",
             defaultValue: """
-            After you book, you get a personal link on the confirmation page, and by email if you share one. \
+            After you book, you get a personal link on the confirmation page and by email. \
             Use it any time to cancel or reschedule. No app or password.
             """
         ))

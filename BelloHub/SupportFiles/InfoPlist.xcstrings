@@ -236,7 +236,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "उपचार की तस्वीरें लेने के लिए।"
+            "value" : "ट्रीटमेंट की फ़ोटो लेने के लिए।"
           }
         },
         "id" : {
@@ -447,96 +447,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Müşterilerinizi ve kayıtlarınızı açmak için."
-          }
-        }
-      }
-    },
-    "NSMicrophoneUsageDescription" : {
-      "comment" : "Microphone: why the app asks (the system dialog shows this sentence).",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "لتسجيل ملاحظات الخدمة بالصوت."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Um Behandlungsnotizen per Sprache aufzunehmen."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "To record treatment notes by voice."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "To record treatment notes by voice."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Para grabar notas del tratamiento por voz."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Para grabar notas del tratamiento por voz."
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Para grabar notas del tratamiento por voz."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Pour enregistrer vos notes de soin à la voix."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "इलाज के नोट्स आवाज़ से रिकॉर्ड करने के लिए।"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Untuk merekam catatan perawatan dengan suara."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Per registrare a voce le note del trattamento."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Para gravar anotações do atendimento por voz."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Para gravar notas do atendimento por voz."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "İşlem notlarını sesle kaydetmek için."
           }
         }
       }

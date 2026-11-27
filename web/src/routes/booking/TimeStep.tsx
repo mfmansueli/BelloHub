@@ -12,6 +12,7 @@ import { useFormatter } from '../../app/context';
 import { navigate, slugRoute } from '../../app/router';
 import { allowedStep, FLOW_STEPS } from '../../app/booking/machine';
 import { groupByDay } from '../../app/booking/slotDays';
+import { initialView, slotsCache, slotsKey, slotsQuery, slotsRange } from '../../app/booking/slotsPrefetch';
 import { useBooking } from '../../app/booking/store';
 import { selectedAddOns, totals } from '../../app/booking/summary';
 import { Button } from '../../components/Button';
@@ -27,8 +28,6 @@ import {
   compareDateKeys,
   deviceClockDiffers,
   deviceTimeZone,
-  instantFromZoned,
-  monthBounds,
   toDateKey,
   zonedDateKey,
   zonedParts,
@@ -56,10 +55,7 @@ export function TimeStep({ profile }: { profile: PublicProfile }): JSX.Element |
   const today = useMemo(() => zonedDateKey(Date.now(), zone), [zone]);
   const horizonEnd = useMemo(() => addDays(today, profile.booking.maxDaysAhead), [today, profile.booking.maxDaysAhead]);
   const start = draft.startsAt === null ? today : zonedDateKey(Date.parse(draft.startsAt), zone);
-  const [view, setView] = useState(() => {
-    const parts = zonedParts(Date.parse(`${start}T12:00:00Z`), 'UTC');
-    return { year: parts.year, month: parts.month };
-  });
+  const [view, setView] = useState(() => initialView(draft.startsAt, zone, Date.now()));
   const [load, setLoad] = useState<Load>({ status: 'loading' });
   const [attempt, setAttempt] = useState(0);
   const [day, setDay] = useState<DateKey | null>(draft.startsAt === null ? null : start);
@@ -75,29 +71,21 @@ export function TimeStep({ profile }: { profile: PublicProfile }): JSX.Element |
   const summary = service === undefined ? null : totals(service, addOns, draft.guests);
   const deviceZone = deviceTimeZone();
 
-  const requestKey = `${draft.serviceId ?? ''}|${draft.addOnIds.join(',')}|${draft.guests}|${view.year}-${view.month}|${attempt}`;
+  const choice = { serviceId: draft.serviceId ?? '', addOnIds: draft.addOnIds, guests: draft.guests };
+  const requestKey = `${slotsKey(choice, view)}|${attempt}`;
   useEffect(() => {
     if (service === undefined) return;
     let current = true;
     setLoad({ status: 'loading' });
-    // The month as calendar days in the business zone, from today to the horizon (at most 42 days, API.md 5.2).
-    const bounds = monthBounds(view.year, view.month, zone);
-    const from = zonedDateKey(Math.max(bounds.start, Date.now()), zone);
-    const to = zonedDateKey(Math.min(bounds.end - 1, instantFromZoned(horizonEnd, 12, 0, zone)), zone);
-    if (compareDateKeys(from, to) > 0) {
+    const range = slotsRange(view, zone, profile.booking.maxDaysAhead, Date.now());
+    if (range === null) {
       setLoad({ status: 'ready', byDay: new Map(), moreByDay: new Map() });
       return;
     }
-    api
-      .getSlots({
-        slug: profile.slug,
-        serviceId: service.id,
-        addOnIds: draft.addOnIds,
-        guests: draft.guests,
-        from,
-        to,
-        holdKey: draft.holdKey,
-      })
+    const query = slotsQuery(profile.slug, choice, range, draft.holdKey);
+    // The first answer may already be on its way: the service step asked for it (slotsPrefetch.ts). A retry and a time
+    // taken meanwhile always ask the server again.
+    (attempt === 0 ? slotsCache.load(slotsKey(choice, view), query) : api.getSlots(query))
       .then(
         (response) => {
           if (current) setLoad({ status: 'ready', byDay: groupByDay(response.slots, zone), moreByDay: groupByDay(response.more, zone) });
@@ -188,7 +176,7 @@ export function TimeStep({ profile }: { profile: PublicProfile }): JSX.Element |
           {t('bk4.zoneYours', { time: format.timeOnDevice(pick) })}
         </p>
       ) : null}
-      <Button busy={holding} disabled={pick === null} onClick={() => { void cont(); }} testId="continue">
+      <Button busy={holding} disabled={pick === null} onDisabledPress={() => { setMissing(true); }} onClick={() => { void cont(); }} testId="continue">
         {t('common.continue')}
       </Button>
     </>
@@ -227,6 +215,7 @@ export function TimeStep({ profile }: { profile: PublicProfile }): JSX.Element |
         formatter={format}
         selected={day}
         today={today}
+        loading={load.status === 'loading'}
         isAvailable={(key) => byDay.has(key)}
         onSelect={(key) => { setDay(key); setPick(null); }}
         onMonth={(delta) => { setAdvanced(true); setView((current) => addMonths(current.year, current.month, delta)); }}
@@ -234,7 +223,10 @@ export function TimeStep({ profile }: { profile: PublicProfile }): JSX.Element |
         canNext={canNext}
       />
 
-      <div aria-live="polite" aria-busy={load.status === 'loading' ? 'true' : 'false'}>
+      {/* Not a live region: a screen reader read the whole list of times as one run-together line every time it
+          loaded (found by the Guidepup test, screen-reader.test.tsx). The calendar's status line says it is looking,
+          an error is an alert, and "no free times" is a status of its own. */}
+      <div aria-busy={load.status === 'loading' ? 'true' : 'false'}>
         {load.status === 'error' ? (
           <div class="stack">
             <ErrorNotice error={load.error} />
@@ -245,7 +237,7 @@ export function TimeStep({ profile }: { profile: PublicProfile }): JSX.Element |
         ) : load.status === 'loading' ? (
           <div class="skeleton skeleton-block" />
         ) : noneThisMonth ? (
-          <p class="lead" data-testid="no-times">
+          <p class="lead" role="status" data-testid="no-times">
             {canNext ? t('bk4.noTimesMonth') : t('bk4.noTimesEnd', { date: format.longDateOf(horizonEnd) })}
           </p>
         ) : day === null ? null : (
@@ -255,6 +247,13 @@ export function TimeStep({ profile }: { profile: PublicProfile }): JSX.Element |
           </div>
         )}
       </div>
+
+      {/* No countdown (2.2.1): one calm line that the time is kept and nothing she typed is lost if it goes. */}
+      {load.status === 'ready' && !noneThisMonth ? (
+        <p class="foot-note" data-testid="hold-note">
+          {t('bk4.hold')}
+        </p>
+      ) : null}
 
       <p class="foot-note" data-testid="zone-note">
         {t('bk4.zone', { place })}

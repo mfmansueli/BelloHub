@@ -7,9 +7,12 @@ import { useEffect, useState } from 'preact/hooks';
 
 import { ApiError } from '../api/errors';
 import type { ProfessionalLite } from '../api/types';
+import { api } from '../api/client';
+import { Link } from '../components/Button';
 import { FullState, SkeletonScreen } from '../components/Feedback';
 import { languageForPage, setLanguage, useI18n } from '../i18n';
 import { ProfessionalProvider } from './context';
+import { isValidSlug, slugRoute } from './router';
 import { useAsync } from './useAsync';
 
 interface Props<T> {
@@ -37,7 +40,7 @@ export function TokenLayout<T>({ load, deps, professionalOf, children }: Props<T
   if (state.status === 'error') {
     const error = state.error;
     if (error instanceof ApiError && (error.code === 'notFound' || error.code === 'expired')) {
-      return <ExpiredLink />;
+      return <ExpiredLink slug={error.code === 'expired' && error.slug !== undefined && isValidSlug(error.slug) ? error.slug : null} />;
     }
     return <FullState title={t('state.loadFailed.title')} text={t('state.loadFailed.text')} action={{ label: t('common.retry'), onClick: reload }} testId="load-failed" />;
   }
@@ -56,10 +59,32 @@ export function TokenLayout<T>({ load, deps, professionalOf, children }: Props<T
 }
 
 /**
- * An unknown or expired link: kind words and nothing else. The server never says who the link belonged to
- * (API.md section 3: `details` carries no personal data), so an unknown link and an expired one look the same.
+ * An unknown or expired link. WEB-05: a link that expired (also once its booking was purged) names the professional's
+ * public address and nothing about the client, so the page leads to her booking page ("Book with {name}") and to
+ * "Find my appointment" instead of a dead end. A link that never existed names nothing.
  */
-export function ExpiredLink(): JSX.Element {
+export function ExpiredLink({ slug = null }: { readonly slug?: string | null }): JSX.Element {
   const { t } = useI18n();
-  return <FullState title={t('state.expired.title')} text={t('state.expired.textNoName')} testId="expired" />;
+  if (slug === null) return <FullState title={t('state.expired.title')} text={t('state.expired.textNoName')} testId="expired" />;
+  return <ExpiredWithPage slug={slug} />;
+}
+
+function ExpiredWithPage({ slug }: { readonly slug: string }): JSX.Element {
+  const { t } = useI18n();
+  // Her first name makes the way out concrete; without it (her page is offline) the links still work.
+  const { state } = useAsync(() => api.getPublicPage(slug), [slug]);
+  if (state.status === 'loading') return <SkeletonScreen />;
+  const name = state.status === 'ready' ? state.data.firstName : null;
+  return (
+    <FullState title={t('state.expired.title')} text={t('state.expired.textOver')} testId="expired">
+      <div class="stack-sm">
+        <Link to={slugRoute(slug)} class="btn btn-primary" testId="expired-book">
+          {name === null ? t('state.expired.bookPage') : t('bk9.bookWith', { name })}
+        </Link>
+        <Link to={slugRoute(slug, 'find')} class="btn btn-secondary" testId="expired-find">
+          {t('bk11.title')}
+        </Link>
+      </div>
+    </FullState>
+  );
 }

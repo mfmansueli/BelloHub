@@ -275,10 +275,19 @@ final class ImportClientsViewModel {
         isPaywallPresented = true
     }
 
-    /// The paywall closed: read the counter again, so a plan bought there unlocks "Import the other N".
+    /// The paywall closed: read the counter again and, when a plan was bought or restored there, import the rest of
+    /// the selection at once (SET-07); without a plan "Import the other N" stays where it was.
     func paywallClosed() {
-        Task { await registrar.refreshUsage() }
+        Task { await paywallClosedAsync() }
     }
+
+    func paywallClosedAsync() async {
+        await registrar.refreshUsage()
+        if canImportRest { await importRest() }
+    }
+
+    /// How many "Import the rest" just added, for VoiceOver: the counts change in place with no seal (C26).
+    private(set) var restImported: Int?
 
     /// The rows the free registrations left out (never saved), now that a plan lets them through.
     var canImportRest: Bool { (result?.blocked ?? 0) > 0 && usage.isUnlimited && !isWorking }
@@ -300,6 +309,7 @@ final class ImportClientsViewModel {
             merged.registered += second.registered
             merged.blocked = second.blocked
             result = merged
+            restImported = second.registered
         } catch {
             problem = .importFailed
         }

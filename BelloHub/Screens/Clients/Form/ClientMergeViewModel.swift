@@ -21,16 +21,22 @@ final class ClientMergeViewModel {
     /// The merge is done; the screen closes the sheet and the edit screen behind it.
     private(set) var didMerge = false
     var searchText = ""
-    /// The profile she tapped, waiting for her confirmation.
-    var chosen: Client?
+    /// The profile she tapped, waiting for her confirmation. Choosing another one forgets the earlier answers.
+    var chosen: Client? {
+        didSet { if chosen?.id != oldValue?.id { takingFromMerged = [] } }
+    }
+    /// The conflicting fields where she chose the other profile's value (CLI-03).
+    var takingFromMerged: Set<ClientMergeField> = []
 
     private let vault: VaultService
     private let profile: ProfileService
+    private let toasts: ToastService?
 
-    init(keptID: UUID, vault: VaultService, profile: ProfileService) {
+    init(keptID: UUID, vault: VaultService, profile: ProfileService, toasts: ToastService? = nil) {
         self.keptID = keptID
         self.vault = vault
         self.profile = profile
+        self.toasts = toasts
     }
 
     // MARK: - Derived
@@ -38,6 +44,21 @@ final class ClientMergeViewModel {
     /// The other profiles matching the search, in reading order.
     var results: [Client] {
         candidates.filter { ClientSearch.matches($0, query: searchText, tags: profile.tags) }
+    }
+
+    /// What the two profiles disagree on: asked before merging. Empty means the plain confirmation is enough.
+    var conflicts: [ClientMergeField] {
+        guard let kept, let chosen else { return [] }
+        return ClientMerger.conflicts(keeping: kept, merging: chosen)
+    }
+
+    /// Her answer for one conflicting field: true when she keeps the other profile's value.
+    func takesMerged(_ field: ClientMergeField) -> Bool {
+        takingFromMerged.contains(field)
+    }
+
+    func choose(_ field: ClientMergeField, fromMerged: Bool) {
+        if fromMerged { takingFromMerged.insert(field) } else { takingFromMerged.remove(field) }
     }
 
     var hasNoCandidates: Bool { !isLoading && candidates.isEmpty && errorMessage == nil }
@@ -66,17 +87,35 @@ final class ClientMergeViewModel {
         Task { await mergeAsync(other) }
     }
 
+    /// The sheet and the edit screen close on success, so the toast waits for them (`showOnReturn`). No Undo: a merge
+    /// cannot be undone (toasts.md 3.3). A failure, also a vault that is not open, is a toast over the sheet (C14).
     func mergeAsync(_ other: Client) async {
-        guard !isMerging, let repository = vault.repository else { return }
+        guard !isMerging else { return }
         isMerging = true
         errorMessage = nil
         defer { isMerging = false }
         do {
-            try await repository.mergeClient(keeping: keptID, merging: other.id)
+            guard let repository = vault.repository else { throw VaultRepositoryError.unavailable }
+            try await repository.mergeClient(
+                keeping: keptID, merging: other.id, takingFromMerged: takingFromMerged
+            )
+            toasts?.showOnReturn(Self.text(merged: true))
             didMerge = true
         } catch {
-            errorMessage = String(interface: LocalizedStringResource("clientMerge.error.merge"))
+            if let toasts {
+                toasts.show(Self.text(merged: false), kind: .problem)
+            } else {
+                errorMessage = String(interface: LocalizedStringResource("clientMerge.error.merge"))
+            }
         }
+    }
+
+    static func text(merged: Bool) -> String {
+        merged
+            ? String(interface: LocalizedStringResource("toast.clients.merged", defaultValue: "Profiles merged"))
+            : String(interface: LocalizedStringResource(
+                "toast.clients.mergeFailed", defaultValue: "Couldn't merge the profiles"
+            ))
     }
 
     func dismissError() {

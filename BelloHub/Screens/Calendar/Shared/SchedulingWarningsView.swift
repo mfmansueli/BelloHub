@@ -16,7 +16,7 @@ struct SchedulingWarningsView: View {
         VStack(spacing: Spacing.sm) {
             ForEach(entries) { entry in
                 InlineNotice(
-                    style: style(entry.tone), title: Text(entry.title.localized(in: locale)),
+                    style: style(entry.tone), title: Text(spoken: entry.title, locale: locale),
                     message: entry.message.map { Text($0.localized(in: locale)) }
                 )
                 .accessibilityIdentifier("\(idPrefix).warning.\(entry.key)")

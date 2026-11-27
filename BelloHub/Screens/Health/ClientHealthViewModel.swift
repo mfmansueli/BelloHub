@@ -26,6 +26,9 @@ final class ClientHealthViewModel {
     private(set) var catalog: HealthFormCatalog?
     /// Her visits, newest first, so a document can say which visit it belongs to (optional).
     private(set) var visits: [TreatmentRecord] = []
+    /// The health form whose answers the screen shows: the one tapped on the record's Documents (CLI-08), or one
+    /// chosen among the earlier ones here; nil shows the latest.
+    var shownFormID: UUID?
     /// The sheets. Setting one to nil closes it; the view reloads when a sheet goes away.
     var patchSheet: PatchTestViewModel?
     var consentSheet: ConsentRecordViewModel?
@@ -38,11 +41,14 @@ final class ClientHealthViewModel {
     private let files: any ConsentDocumentReading
     private let localization: AppLocalization
     private let locale: Locale
+    /// Handed to the two sheets, which say what they saved once they close (toasts.md 2.4, C35 to C39).
+    private let toasts: ToastService?
     private let now: @Sendable () -> Date
     private let makeID: @Sendable () -> UUID
 
     init(
         clientID: UUID,
+        formID: UUID? = nil,
         repository: (any HealthRepository)?,
         records: (any TreatmentRepository)? = nil,
         profile: ProfileService,
@@ -50,10 +56,12 @@ final class ClientHealthViewModel {
         photos: any PhotoProcessing = ImageIOPhotoProcessing(),
         files: any ConsentDocumentReading = SystemConsentDocumentReader(),
         locale: Locale = .current,
+        toasts: ToastService? = nil,
         now: @escaping @Sendable () -> Date = { Date() },
         makeID: @escaping @Sendable () -> UUID = { UUID() }
     ) {
         self.clientID = clientID
+        self.shownFormID = formID
         self.repository = repository
         self.records = records
         self.profile = profile
@@ -62,6 +70,7 @@ final class ClientHealthViewModel {
         self.files = files
         self.locale = locale
         self.localization = AppLocalization(locale: locale)
+        self.toasts = toasts
         self.now = now
         self.makeID = makeID
     }
@@ -116,6 +125,16 @@ final class ClientHealthViewModel {
 
     var latestForm: HealthForm? { HealthFormTemplateRules.latestForm(in: forms) }
 
+    /// The form the answers card reads: the one asked for when it still exists, else the latest.
+    var shownForm: HealthForm? {
+        forms.first { $0.id == shownFormID } ?? latestForm
+    }
+
+    /// Every form with answers, newest first, for "Earlier forms" when there is more than one.
+    var answeredForms: [HealthForm] {
+        forms.sorted { ($0.signedAt ?? .distantPast) > ($1.signedAt ?? .distantPast) }
+    }
+
     var currentTemplate: HealthFormTemplate? { HealthFormTemplateRules.current(of: templates) }
 
     /// "Ask again every": the professional's setting, or the default until she has edited the form.
@@ -141,9 +160,9 @@ final class ClientHealthViewModel {
         client?.name.split(separator: " ").first.map(String.init) ?? client?.name ?? ""
     }
 
-    /// The rows of the latest form, read against the questions of the version it was signed on.
+    /// The rows of the shown form, read against the questions of the version it was signed on.
     var answerRows: [HealthAnswerSummary.Row] {
-        guard let form = latestForm, let catalog else { return [] }
+        guard let form = shownForm, let catalog else { return [] }
         let template = HealthFormTemplateRules.template(forVersion: form.formVersion, in: templates)
         let labels = HealthAnswerSummary.Labels(
             yes: text("health.answer.yes"), no: text("health.answer.no"), none: text("health.answer.none"),
@@ -163,7 +182,17 @@ final class ClientHealthViewModel {
 
     func startPatchTest() {
         guard let repository, patchSheet == nil else { return }
-        patchSheet = PatchTestViewModel(clientID: clientID, repository: repository, now: now, makeID: makeID)
+        patchSheet = PatchTestViewModel(
+            clientID: clientID, repository: repository, toasts: toasts, now: now, makeID: makeID
+        )
+    }
+
+    /// A saved patch test opened to be changed (CLI-05): the result she read later, the date, a note.
+    func open(_ patchTest: PatchTest) {
+        guard let repository, patchSheet == nil else { return }
+        patchSheet = PatchTestViewModel(
+            clientID: clientID, existing: patchTest, repository: repository, toasts: toasts, now: now, makeID: makeID
+        )
     }
 
     /// A new record of a paper signed in person (D55, D60): a health form or a consent. The sheet starts signed,
@@ -172,7 +201,7 @@ final class ClientHealthViewModel {
         guard let repository, consentSheet == nil else { return }
         consentSheet = ConsentRecordViewModel(
             clientID: clientID, kind: kind, repository: repository, visits: visits, photos: photos, files: files,
-            now: now, makeID: makeID
+            toasts: toasts, now: now, makeID: makeID
         )
     }
 
@@ -180,12 +209,20 @@ final class ClientHealthViewModel {
         startConsent(kind: .healthForm)
     }
 
+    /// Opens the sheet another screen asked for (`ClientHealthStart`), once the folder has loaded.
+    func start(_ start: ClientHealthStart) {
+        switch start {
+        case .consent: startConsent()
+        case .patchTest: startPatchTest()
+        }
+    }
+
     /// Edits an existing consent record in the same sheet.
     func open(_ consent: ConsentRecord) {
         guard let repository, consentSheet == nil else { return }
         consentSheet = ConsentRecordViewModel(
             clientID: clientID, existing: consent, repository: repository, visits: visits, photos: photos,
-            files: files, now: now, makeID: makeID
+            files: files, toasts: toasts, now: now, makeID: makeID
         )
     }
 }

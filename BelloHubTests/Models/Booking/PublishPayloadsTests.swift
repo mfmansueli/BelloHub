@@ -17,7 +17,40 @@ struct PublishPayloadsTests {
 
     // MARK: - Readiness
 
-    @Test("A page needs an address, a workplace location and at least one active service")
+    @Test("A page lists at most 60 services, the first in her order, as the server allows (SET-15)")
+    func servicesLimit() {
+        let many = (0..<61).map { Service(name: "S\($0)", durationMinutes: 30, isActive: true, position: $0) }
+        #expect(PublishPayloads.leavesServicesOut(many))
+        #expect(!PublishPayloads.leavesServicesOut(Array(many.prefix(60))))
+        let extraInactive = Array(many.prefix(60)) + [Service(name: "Old", durationMinutes: 30, isActive: false)]
+        #expect(!PublishPayloads.leavesServicesOut(extraInactive))
+        let sent = profile(makePublishInputs(services: many)).services
+        #expect(sent.count == 60)
+        #expect(sent.first?.name == "S0")
+        #expect(sent.last?.name == "S59")
+    }
+
+    @Test("A page offers at most 30 add-ons and 20 credentials, the first in her order, and says when it drops some")
+    func addOnAndCredentialLimits() {
+        let addOns = (0..<31).map {
+            AddOn(id: UUID(), name: "A\($0)", minutes: 10, priceAmount: nil, isOffered: true, position: $0)
+        }
+        let credentials = (0..<21).map { Credential(title: "C\($0)", position: $0) }
+        #expect(PublishPayloads.leavesAddOnsOut(addOns))
+        let off = AddOn(id: UUID(), name: "Off", minutes: 10, priceAmount: nil, isOffered: false, position: 40)
+        #expect(!PublishPayloads.leavesAddOnsOut(Array(addOns.prefix(30)) + [off]))
+        #expect(PublishPayloads.leavesCredentialsOut(credentials))
+        let hidden = Credential(title: "Hidden", showOnBookingPage: false, position: 30)
+        #expect(!PublishPayloads.leavesCredentialsOut(Array(credentials.prefix(20)) + [hidden]))
+        var inputs = makePublishInputs()
+        inputs.addOns = addOns
+        inputs.credentials = credentials
+        let sent = profile(inputs)
+        #expect(sent.addOns.map(\.name) == addOns.prefix(30).map(\.name))
+        #expect(sent.credentials.map(\.title) == credentials.prefix(20).map(\.title))
+    }
+
+    @Test("A page needs an address and at least one active service; the workplace is optional")
     func blockers() {
         #expect(PublishPayloads.blocker(makePublishInputs()) == nil)
         #expect(PublishPayloads.blocker(makePublishInputs(slug: nil)) == .needsAddress)
@@ -27,11 +60,13 @@ struct PublishPayloadsTests {
 
         var noLocation = makePublishInputs()
         noLocation.setup.location = nil
-        #expect(PublishPayloads.blocker(noLocation) == .needsWorkplace)
+        #expect(PublishPayloads.blocker(noLocation) == nil)
+        #expect(PublishPayloads.profile(noLocation, now: now).profile.location == nil)
 
         var incompleteLocation = makePublishInputs()
         incompleteLocation.setup.location = BusinessLocation(street: "", city: "", countryCode: "BR")
-        #expect(PublishPayloads.blocker(incompleteLocation) == .needsWorkplace)
+        #expect(PublishPayloads.blocker(incompleteLocation) == nil)
+        #expect(PublishPayloads.firstPublishBlocker(slug: "", services: makePublishInputs().services) == .needsAddress)
     }
 
     // MARK: - Profile
@@ -184,5 +219,42 @@ struct PublishPayloadsTests {
     @Test("The public inbox key travels with the page")
     func inboxKey() {
         #expect(profile().inboxKey == makeInboxKey())
+    }
+
+    // MARK: - A page that already exists
+
+    @Test("Once the page exists nothing blocks a publish")
+    func liveNeverBlocked() {
+        let inactive = [Service(name: "Old", durationMinutes: 30, isActive: false)]
+        #expect(PublishPayloads.blocker(makePublishInputs(slug: nil, services: inactive), pageExists: true) == nil)
+        #expect(PublishPayloads.closedReason(makePublishInputs(services: inactive)) == .needsService)
+        #expect(PublishPayloads.closedReason(makePublishInputs()) == nil)
+    }
+
+    @Test("With no active service the page takes no bookings and keeps the services it showed")
+    func closedKeepsPreviousServices() {
+        let shown = profile().services
+        let inactive = [Service(name: "Old", durationMinutes: 30, isActive: false)]
+        let closed = PublishPayloads.profile(makePublishInputs(services: inactive), now: now, previousServices: shown)
+        #expect(closed.profile.booking.acceptingBookings == false)
+        #expect(closed.profile.services == shown)
+    }
+
+    @Test("With no active service and nothing shown yet, the page lists her catalog so the server accepts it")
+    func closedFallsBackToCatalog() {
+        let inactive = [Service(name: "Old", durationMinutes: 30, isActive: false)]
+        let closed = profile(makePublishInputs(services: inactive))
+        #expect(closed.booking.acceptingBookings == false)
+        #expect(closed.services.map(\.name) == ["Old"])
+    }
+
+    @Test("Taking the page offline publishes it not taking bookings, with no return date")
+    func offline() {
+        var inputs = makePublishInputs()
+        inputs.setup.page.acceptingBookings = false
+        inputs.setup.page.pausedUntil = TestClock.date("2026-12-20 09:00")
+        let request = PublishPayloads.offlineProfile(inputs, now: now).profile
+        #expect(request.booking.acceptingBookings == false && request.booking.pausedUntil == nil)
+        #expect(request.services.count == 1)
     }
 }

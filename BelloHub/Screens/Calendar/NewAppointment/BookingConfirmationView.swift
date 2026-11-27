@@ -27,18 +27,23 @@ struct BookingConfirmationView: View {
 
     /// How the last send ended; nil before she taps.
     var outcome: MessageService.Outcome?
+    /// W07: the booking page does not hold this visit yet (waiting to go out, or refused).
+    var pageRegistration: NewAppointmentViewModel.PageRegistration?
 
     @Environment(\.locale) private var locale
+
+    private let title = LocalizedStringResource("newAppointment.booked.title", defaultValue: "Appointment booked.")
 
     var body: some View {
         ScrollView {
             VStack(spacing: Spacing.md) {
-                SuccessSeal(size: 72).padding(.top, Spacing.lg)
-                Text(LocalizedStringResource("newAppointment.booked.title", defaultValue: "Appointment booked!"))
+                SuccessSeal(size: 72).padding(.top, Spacing.lg).announcesScreen(title)
+                Text(title)
                     .font(Typography.title).foregroundStyle(Palette.ink)
                     .accessibilityAddTraits(.isHeader)
                     .accessibilityIdentifier("newAppointment.booked.title")
                 summaryCard
+                pageRegistrationNotice
                 messageSection
                 outcomeView
             }
@@ -148,8 +153,25 @@ struct BookingConfirmationView: View {
         HStack(spacing: Spacing.row) {
             Image(icon: icon).foregroundStyle(Palette.ink2).frame(width: 20)
                 .accessibilityHidden(true)
-            Text(verbatim: text)
+            Text(spoken: text, locale: locale)
                 .font(Typography.body).foregroundStyle(Palette.ink)
+        }
+    }
+
+    // MARK: - Booking page
+
+    /// "Appointment booked" is true on her calendar; the line says when the booking page does not have it yet.
+    @ViewBuilder
+    private var pageRegistrationNotice: some View {
+        switch pageRegistration {
+        case .waiting?:
+            InlineNotice(style: .warning, title: "newAppointment.booked.pageWaiting")
+                .accessibilityIdentifier("newAppointment.booked.pageWaiting")
+        case .failed?:
+            InlineNotice(style: .warning, title: "newAppointment.booked.pageFailed")
+                .accessibilityIdentifier("newAppointment.booked.pageFailed")
+        case nil:
+            EmptyView()
         }
     }
 

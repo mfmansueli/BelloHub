@@ -44,7 +44,7 @@ extension XCUIApplication {
     @MainActor
     func selectChip(_ identifier: String, file: StaticString = #filePath, line: UInt = #line) {
         let chip = buttons[identifier].firstMatch
-        XCTAssertTrue(chip.waitForExistence(timeout: 15), "no chip \(identifier)", file: file, line: line)
+        XCTAssertTrue(chip.waitToExist(timeout: 15), "no chip \(identifier)", file: file, line: line)
         // The keyboard of the field typed just before covers the chips below it.
         dismissKeyboard()
         scrollAboveBottomBar(chip)
@@ -66,11 +66,11 @@ extension XCUIApplication {
         _ identifier: String, expecting expected: String, file: StaticString = #filePath, line: UInt = #line
     ) {
         let row = buttons[identifier].firstMatch
-        XCTAssertTrue(row.waitForExistence(timeout: 15), "no row \(identifier)", file: file, line: line)
+        XCTAssertTrue(row.waitToExist(timeout: 15), "no row \(identifier)", file: file, line: line)
         for _ in 0..<3 {
             scrollAboveBottomBar(row)
             row.tap()
-            if element(expected).waitForExistence(timeout: 8) { return }
+            if element(expected).waitToExist(timeout: 8) { return }
         }
         XCTFail("tapping \(identifier) did not show \(expected)", file: file, line: line)
     }
@@ -79,7 +79,7 @@ extension XCUIApplication {
     @MainActor
     func typeIntoField(_ text: String, identifier: String, file: StaticString = #filePath, line: UInt = #line) {
         let field = textFields[identifier].firstMatch
-        XCTAssertTrue(field.waitForExistence(timeout: 15), "no field \(identifier)", file: file, line: line)
+        XCTAssertTrue(field.waitToExist(timeout: 15), "no field \(identifier)", file: file, line: line)
         scrollAboveBottomBar(field)
         for _ in 0..<3 {
             field.tap()
@@ -98,7 +98,7 @@ extension XCUIApplication {
     @MainActor
     func setSwitch(_ identifier: String, on wanted: Bool, file: StaticString = #filePath, line: UInt = #line) {
         let toggle = switches[identifier]
-        XCTAssertTrue(toggle.waitForExistence(timeout: 15), "no switch \(identifier)", file: file, line: line)
+        XCTAssertTrue(toggle.waitToExist(timeout: 15), "no switch \(identifier)", file: file, line: line)
         scrollAboveBottomBar(toggle)
         let target = wanted ? "1" : "0"
         for edge in [CGFloat?.none, nil, 0.92, 0.08] where (toggle.value as? String) != target {
@@ -119,8 +119,11 @@ extension XCUIApplication {
         guard keyboards.firstMatch.exists else { return }
         let returnKey = keyboards.buttons.matching(NSPredicate(format: "label ==[c] 'return' OR label ==[c] 'done'"))
             .firstMatch
-        if returnKey.exists { returnKey.tap() }
-        _ = keyboards.firstMatch.waitForNonExistence(timeout: 5)
+        // With a hardware keyboard attached the simulator keeps the software keyboard below the screen: its return
+        // key exists but cannot be tapped, and there is nothing on screen to dismiss.
+        guard returnKey.exists, returnKey.isHittable else { return }
+        returnKey.tap()
+        _ = keyboards.firstMatch.waitToVanish(timeout: 5)
     }
 
     /// Scrolls a sheet until `element` is clear of the Save bar that floats over its lower part. XCUITest believes

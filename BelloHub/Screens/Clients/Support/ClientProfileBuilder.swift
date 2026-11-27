@@ -13,8 +13,11 @@ enum ClientProfileBuilder {
         let client: Client
         var appointments: [Appointment] = []
         var plans: [SessionPlan] = []
+        /// Her records reduced to their links: visits recorded for a plan count in it.
+        var marks: [RecordMark] = []
         var forms: [HealthForm] = []
         var consents: [ConsentRecord] = []
+        var checkins: [ClientCheckin] = []
     }
 
     static func make(_ input: Input, now: Date, calendar: Calendar) -> ClientProfileSnapshot {
@@ -25,22 +28,31 @@ enum ClientProfileBuilder {
             habits: HabitsCalculator.habits(for: client.id, appointments: own, now: now, calendar: calendar),
             lastVisit: own.filter { $0.status == .completed }.max { $0.startsAt < $1.startsAt },
             nextAppointment: own.filter { $0.status.holdsTime && $0.startsAt >= now }.min { $0.startsAt < $1.startsAt },
-            plan: activePlan(plans: input.plans, appointments: own, calendar: calendar),
-            health: .make(forms: input.forms, consents: input.consents),
+            todayAppointment: own
+                .filter {
+                    ($0.status.holdsTime || $0.status == .completed) && calendar.isDate($0.startsAt, inSameDayAs: now)
+                }
+                .min { $0.startsAt < $1.startsAt },
+            plans: plans(input.plans, appointments: own, marks: input.marks, calendar: calendar),
             consents: input.consents.sorted { $0.effectiveDate > $1.effectiveDate },
-            forms: input.forms.sorted { ($0.signedAt ?? .distantPast) > ($1.signedAt ?? .distantPast) }
+            forms: input.forms.sorted { ($0.signedAt ?? .distantPast) > ($1.signedAt ?? .distantPast) },
+            checkins: input.checkins.sorted { ($0.sentAt, $0.id.uuidString) > ($1.sentAt, $1.id.uuidString) }
         )
     }
 
-    /// The most recently started plan that still has sessions to go.
-    private static func activePlan(plans: [SessionPlan], appointments: [Appointment], calendar: Calendar)
-        -> ClientProfileSnapshot.ActivePlan? {
+    /// Every plan with its progress and status, the most recently started first.
+    private static func plans(
+        _ plans: [SessionPlan], appointments: [Appointment], marks: [RecordMark], calendar: Calendar
+    ) -> [ClientProfileSnapshot.PlanEntry] {
         plans
-            .sorted { $0.startDate > $1.startDate }
-            .lazy
-            .map { ClientProfileSnapshot.ActivePlan(
-                plan: $0, progress: SessionPlanProgress.make(plan: $0, appointments: appointments, calendar: calendar)
-            ) }
-            .first { !$0.progress.isFinished }
+            .sorted { ($0.startDate, $0.id.uuidString) > ($1.startDate, $1.id.uuidString) }
+            .map { plan in
+                let progress = SessionPlanProgress.make(
+                    plan: plan, appointments: appointments, marks: marks, calendar: calendar
+                )
+                return ClientProfileSnapshot.PlanEntry(
+                    plan: plan, progress: progress, status: SessionPlanStatus.of(plan, progress: progress)
+                )
+            }
     }
 }

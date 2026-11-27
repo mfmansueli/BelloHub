@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { PublicProfile } from '../../src/api/types';
 import { allowedStep, emptyDraft, initialState, proofTarget, reduce, type BookingEvent, type BookingState } from '../../src/app/booking/machine';
-import { forgetDeviceLocally, rememberDevice, storedDeviceToken, trustedDeviceFor } from '../../src/lib/trustedDevice';
+import { forgetDeviceLocally, rememberDevice, storedDevice, storedDeviceToken, trustedDeviceFor } from '../../src/lib/trustedDevice';
 import { buildCreateRequest } from '../../src/routes/booking/submit';
 
 const TOKEN = 'AbCdEfGhIjKlMnOpQrStUv';
@@ -66,6 +66,14 @@ describe('trusted device storage', () => {
 
     rememberDevice('maria', 'helena@example.com', 'bad token', LATER);
     expect(storedDeviceToken('maria')).toBeNull();
+  });
+
+  it('hands the paused gate the valid token with its address, and nothing once it expired (JOURNEY-08)', () => {
+    rememberDevice('maria', ' Helena@Example.com ', TOKEN, LATER);
+
+    expect(storedDevice('maria', NOW)).toEqual({ token: TOKEN, email: 'helena@example.com' });
+    expect(storedDevice('maria', Date.parse(LATER))).toBeNull();
+    expect(storedDevice('bruna', NOW)).toBeNull();
   });
 
   it('forgets the token of one page', () => {

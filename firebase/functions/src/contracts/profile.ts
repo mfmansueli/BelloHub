@@ -69,8 +69,10 @@ export const ServicePublishSchema = z.strictObject({
   prepMinutes: ExtraMinutes.optional(),
   cleanupMinutes: ExtraMinutes.optional(),
   processingStartMinutes: z.number().int().min(0).max(12 * 60).optional(),
-  processingMinutes: z.number().int().min(0).max(12 * 60).optional()
-}).refine(processingInsideVisit, { message: 'processing must lie inside the visit', path: ['processingMinutes'] });
+  processingMinutes: z.number().int().min(0).max(12 * 60).optional(),
+  // D62-12: the service asks for a patch test this long before the first visit. Shown as information, never a block.
+  patchTestHoursBefore: z.number().int().min(1).max(14 * 24).optional()
+}).refine(processingInsideVisit, { error: 'processing must lie inside the visit', path: ['processingMinutes'] });
 
 export const AddOnPublishSchema = z.strictObject({
   id: Uuid,
@@ -118,7 +120,9 @@ const profileFields = {
   locales: z.array(LocaleSchema).min(1).max(6),
   whatsappE164: E164.optional(),
   credentials: z.array(CredentialPublishSchema).max(20),
-  services: z.array(ServicePublishSchema).min(1).max(60),
+  // At least one service while the page takes bookings (`validateProfile`); none is fine for a page she took offline
+  // with every service deleted (flow-booking item 1), so "Take page offline" always goes through.
+  services: z.array(ServicePublishSchema).max(60),
   addOns: z.array(AddOnPublishSchema).max(30),
   booking: BookingSettingsPublishSchema,
   policy: CancellationPolicySchema,

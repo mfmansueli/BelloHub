@@ -47,12 +47,14 @@ interface ChipProps {
   readonly onToggle: () => void;
   readonly children: ComponentChildren;
   readonly testId?: string;
+  /** While its action is on its way (WEB-19): no second tap. */
+  readonly disabled?: boolean;
 }
 
 /** A toggle chip. `aria-pressed` carries the state; the fill is only the visual. */
-export function Chip({ pressed, onToggle, children, testId }: ChipProps): JSX.Element {
+export function Chip({ pressed, onToggle, children, testId, disabled = false }: ChipProps): JSX.Element {
   return (
-    <button type="button" class="chip" aria-pressed={pressed ? 'true' : 'false'} data-testid={testId} onClick={onToggle}>
+    <button type="button" class="chip" aria-pressed={pressed ? 'true' : 'false'} disabled={disabled} data-testid={testId} onClick={onToggle}>
       {children}
     </button>
   );

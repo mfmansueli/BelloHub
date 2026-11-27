@@ -15,20 +15,28 @@ struct BookingSettingsContentView: View {
     @State private var showsShareLink = false
     @State private var showsWorkplace = false
     let publishing: PublishingService
+    /// Her sign-in phone: her clients' WhatsApp until she chooses another (D62-1).
+    let signInPhone: String?
 
     @Environment(\.locale) private var locale
 
     init(
         service: BookingSetupService, publishing: PublishingService, profile: ProfessionalProfile?,
-        services: (any AgendaRepository)? = nil
+        services: (any AgendaRepository)? = nil, signInPhone: String? = nil, toasts: ToastService? = nil
     ) {
         self.publishing = publishing
+        self.signInPhone = signInPhone
         _viewModel = State(initialValue: BookingSettingsViewModel(
-            service: service, profile: profile, services: services
+            service: service, profile: profile, services: services, toasts: toasts
         ))
     }
 
     // MARK: - Helpers
+
+    /// Go online, Try again and Take page offline, with what VoiceOver hears once the server answered (S17).
+    private var pagePublish: PagePublishActions {
+        PagePublishActions(publishing: publishing, toasts: viewModel.toasts)
+    }
 
     private var formatters: Formatters {
         Formatters(locale: locale, timeZone: viewModel.timeZone, currencyCode: "EUR")
@@ -41,9 +49,14 @@ struct BookingSettingsContentView: View {
             VStack(alignment: .leading, spacing: Spacing.lg) {
                 notices
                 linkSection
+                // Her page is online: the first booking request should not arrive without a sound (ENTRY-02).
+                NotificationOfferSection(
+                    isPageLive: publishing.state.isLive, identifier: "bookingSettings.notificationOffer"
+                )
                 readinessSection
                 takingBookings
-                workplaceSection
+                ClientWhatsAppSection(viewModel: viewModel, signInPhone: signInPhone)
+                WorkplaceRowSection(viewModel: viewModel)
                 BookingRulesSection(viewModel: viewModel)
                 SlotPreviewSection(viewModel: viewModel)
                 FooterNote(text: "bookingSetup.footer.autosave", icon: .lock)
@@ -55,6 +68,8 @@ struct BookingSettingsContentView: View {
         .background(Palette.bg)
         .navigationTitle(Text("bookingSettings.title"))
         .navigationBarTitleDisplayMode(.inline)
+        // The publish failure is shown here in place, so the app-wide toaster stays quiet (toasts.md S69).
+        .publishFailureShownInPlace()
         .refreshable { await viewModel.loadAsync() }
         .task { await viewModel.loadAsync() }
         .onAppear { viewModel.appear() }
@@ -64,7 +79,7 @@ struct BookingSettingsContentView: View {
         .confirmationDialog(
             Text("publish.stop.confirmTitle"), isPresented: $confirmsStop, titleVisibility: .visible
         ) {
-            Button("publish.stop.confirm", role: .destructive) { Task { await publishing.stop() } }
+            Button("publish.stop.confirm", role: .destructive) { pagePublish.stop() }
                 .accessibilityIdentifier("bookingSettings.stopConfirmButton")
             Button("common.cancel", role: .cancel) {}
         } message: {
@@ -85,8 +100,13 @@ struct BookingSettingsContentView: View {
                 .accessibilityIdentifier("bookingSettings.saveError")
         }
         if case .error(let failure, let wasOnline) = publishing.state {
-            PublishFailureNotice(failure: failure, wasOnline: wasOnline, onRetry: publishing.retry)
+            PublishFailureNotice(failure: failure, wasOnline: wasOnline, onRetry: pagePublish.retry)
                 .accessibilityIdentifier("bookingSettings.publishError")
+        }
+        if case .blocked(let reason) = publishing.state {
+            PublishBlockedNotice(reason: reason)
+                .accessibilityElement(children: .contain)
+                .accessibilityIdentifier("bookingSettings.publishBlocked")
         }
     }
 
@@ -99,7 +119,7 @@ struct BookingSettingsContentView: View {
                     displayLink: viewModel.link?.display ?? ""
                 ).shareMessage,
                 isCopied: viewModel.copiedLink, state: publishing.state, onCopy: viewModel.copyLink,
-                onGoOnline: publishing.goOnline
+                onGoOnline: pagePublish.goOnline, needsService: viewModel.needsServiceToGoOnline
             ) {
                 NavigationLink { shareLinkScreen } label: { Text("bookingSettings.link.noAddress") }
             }
@@ -123,7 +143,7 @@ struct BookingSettingsContentView: View {
     private var shareLinkScreen: some View {
         ShareLinkView(
             editor: viewModel.editor, publishing: publishing, displayName: viewModel.displayName,
-            businessName: viewModel.businessName, localization: viewModel.localization
+            businessName: viewModel.businessName, localization: viewModel.localization, toasts: viewModel.toasts
         )
     }
 
@@ -131,6 +151,8 @@ struct BookingSettingsContentView: View {
         BookingReadinessSection(
             viewModel: viewModel,
             publishing: publishing,
+            hoursSummary: AvailabilityText(formatters: formatters, firstWeekday: viewModel.firstWeekday)
+                .weekSummary(of: viewModel.availability),
             onOpenShareLink: { showsShareLink = true },
             onOpenWorkplace: { showsWorkplace = true }
         )
@@ -138,7 +160,7 @@ struct BookingSettingsContentView: View {
             shareLinkScreen
         }
         .navigationDestination(isPresented: $showsWorkplace) {
-            WorkplaceView(editor: viewModel.editor, businessRegion: viewModel.regionCode)
+            WorkplaceView(editor: viewModel.editor, businessRegion: viewModel.regionCode, toasts: viewModel.toasts)
         }
     }
 
@@ -169,32 +191,6 @@ struct BookingSettingsContentView: View {
                 guestsRow
             }
         }
-    }
-
-    /// "Where you work": one row to the address screen, saying what is saved and who sees it.
-    private var workplaceSection: some View {
-        SettingsSection(title: "workplace.section.title") {
-            ListCard(dividerInset: 72) {
-                NavigationLink {
-                    WorkplaceView(editor: viewModel.editor, businessRegion: viewModel.regionCode)
-                } label: {
-                    MoreRow(
-                        icon: .mapPin, tint: .rose, title: Text("workplace.row.title"),
-                        subtitle: workplaceSubtitle, showsChevron: true
-                    )
-                }
-                .buttonStyle(.plain)
-                .accessibilityIdentifier("bookingSettings.workplaceRow")
-            }
-        }
-    }
-
-    private var workplaceSubtitle: Text {
-        guard let summary = viewModel.locationSummary, let location = viewModel.setup.location else {
-            return Text("workplace.row.none")
-        }
-        let who = String(localized: location.visibility.title.localized(in: locale))
-        return Text(verbatim: "\(summary) · \(who)")
     }
 
     /// While paused: the return date (or "not sure yet"), the way to change it and the way to open bookings again.

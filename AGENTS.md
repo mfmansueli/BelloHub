@@ -140,7 +140,8 @@ Create a subfolder only when there is a file for it. A small feature can be just
 
 ## 5. Strings, accessibility, contrast, debug flags
 
-- Every visible string is localized from day one (String Catalog + `String(localized:)`), including enum labels. Languages: ten languages in fourteen localizations: pt-BR, pt-PT, es-MX, es-419, es (Spain), en (US), en-GB, it, fr, de, tr, id, hi, ar (right-to-left). Every string exists in all of them in the same change (docs/07-LOCALIZATION.md); es-419 and en-GB are derived by scripts/derive-locales.py. Brazil and Europe are the first markets (docs/16-MARKETS.md).
+- **Copy has one author:** every visible text (app, web, e-mails, push, App Store, legal) is written or reviewed by the `bellohub-copywriter` agent (`.claude/agents/bellohub-copywriter.md`) before it is merged. Implementation agents draft keys; the copywriter decides the words in every localization. **English first:** every text (app, web, e-mail, push, store, marketing, legal) is written in English first; that English is the master, and every other localization is adapted from it to its market (same meaning, native form). Only when the idea does not work in a market is that market adapted on its own; the English stays as it is. Language decisions (address form, grammatical gender, register, terms per market) are made by the `bellohub-translator` agent (`.claude/agents/bellohub-translator.md`), a native-speaker lead for each localization, together with the copywriter. Marketing texts (App Store metadata, presentation pages, social, ads, launch e-mails) are written per market by the `bellohub-marketing-writer` agent (`.claude/agents/bellohub-marketing-writer.md`), a native advertising copywriter in each language.
+- Every visible string is localized from day one (String Catalog + `String(localized:)`), including enum labels. Languages: ten languages in fourteen localizations: pt-BR, pt-PT, es-MX, es-419, es (Spain), en (US), en-GB, it, fr, de, tr, id, hi, ar (right-to-left). Every string exists in all of them in the same change (docs/07-LOCALIZATION.md); es-419 and en-GB are derived by scripts/derive-locales.py. Market priority (D65): English first (en, en-GB), then Brazil (pt-BR), then every other localization (docs/16-MARKETS.md).
 - Icon-only buttons have `accessibilityLabel`. Cards combine children into one element. 44×44 pt minimum touch target. Continuous animations respect Reduce Motion.
 - **Contrast (WCAG 2.2 AA):** text ≥ 4.5:1 against what is actually behind it (≥ 3:1 for large text); UI parts, informative icons and field borders ≥ 3:1.
   Measure on the worst point of the real surface (glass, gradients, video), not the average token.
@@ -155,13 +156,19 @@ Create a subfolder only when there is a file for it. A small feature can be just
 - Async: wait on a condition (a `Wait.until { … }` helper with a timeout), never a fixed delay or a `sleep`. `sleep` only to prove something does *not* happen.
 - UI (XCUITest): controlled initial state via launch arguments; find elements by `accessibilityIdentifier`, not by text; `XCTSkip` when the environment precondition is missing;
   helpers under `// MARK: - Helpers`; launch through one helper that disables animations; wait on conditions (`waitForExistence`), not `sleep`.
-- Test plans: Fast (unit only), UISmoke (one UI test per flow), Full (everything, the default).
+- UI tests wait with `waitToExist(timeout:)` / `waitToVanish(timeout:)` (`BelloHubUITests/Support/XCUIElement+Wait.swift`), never XCTest's
+  `waitForExistence`, which looks once a second and so costs a second even when the element is there (SwiftLint `slow_ui_wait`).
+- Test plans: Fast (unit only), UISmoke (one UI test per flow), Full (unit + functional UI tests, the default; under an hour),
+  Audit (the `*AuditUITests`, `CommonTasksAccessibilityUITests`, `LargerTextUITests`, `LocalizationScreenshotUITests`,
+  `IPadCompatibilityUITests`: hours, run once at the end of a wave). Full skips exactly what Audit runs (`check-project-settings.sh`).
+  Attachments are kept only for failures, as screenshots (no screen recordings), so result bundles stay small.
 
 ## 7. Build and process
 
 - Build settings live in `Config/*.xcconfig` (Project, App, UnitTests, UITests), never in `project.pbxproj`; a script checks the project file.
-- Build and test through `scripts/` wrappers (`build.sh`, `test.sh [fast|smoke|full]`):
-  one DerivedData per checkout inside the repo (`build/`), one `xcodebuild` at a time, only errors/warnings/failures printed, full log saved to `build/logs/`.
+- Build and test through `scripts/` wrappers (`build.sh`, `test.sh [fast|smoke|ui|full|audit|only <id>...]` with `--no-build`, `--repeat N`, `--parallel N`):
+  one DerivedData per checkout inside the repo (`build/`), package checkouts shared in `~/Library/Caches/BelloHub`, one `xcodebuild` at a time on the Mac (a run waits for another worktree's), the test count and expected time at the start and live progress in `build/logs/progress.txt` (a line every 5 minutes), only errors/warnings/failures printed, full log in `build/logs/`, result bundle in `build/results/` with counts and each failure.
+  While working: `fast`, `smoke` or `only`; `full` at the end (unit tests, then the UI tests on 2 simulator clones that the run deletes); `audit` once at the end of a wave. `scripts/lsp-setup.sh` makes the editor's diagnostics read the real build.
 - **Zero warnings** (compiler, SwiftLint, Xcode tools). Fix any warning you see, even ones you didn't cause.
   A `check-warnings.sh` does clean builds for simulator, device and Release before a feature is declared done.
 - SwiftLint runs in every build with a committed `.swiftlint.yml`. Fix the code instead of disabling the rule.

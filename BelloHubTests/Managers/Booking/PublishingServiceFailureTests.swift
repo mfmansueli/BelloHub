@@ -144,9 +144,10 @@ struct PublishingServiceFailureTests {
         await rig.service.goOnlineAsync()
         let stopped = await rig.service.stop()
         #expect(stopped)
-        #expect(rig.service.state == .notOnline && !rig.service.state.isLive)
+        #expect(rig.service.state == .stopped && !rig.service.state.isLive)
         #expect(await rig.repository.profiles.last?.profile.booking.acceptingBookings == false)
         #expect(rig.defaults.string(forKey: DefaultsKey.publishingOnlineUserID) == nil)
+        #expect(rig.defaults.string(forKey: DefaultsKey.publishingStoppedUserID) == userID)
 
         let published = await rig.repository.profiles.count
         rig.source.update { $0.availability.bufferMinutes = 5 }

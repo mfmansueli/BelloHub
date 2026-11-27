@@ -71,3 +71,54 @@ Bello Hub is localized in ten languages, but Apple's speech and language models 
 - The **voice language** is chosen in `AISettings` and defaults to the business localization's language; she can pick another (a Brazilian professional may dictate in English for a foreign client). Derived localizations use their parent's language code for the check (`es-419` → Spanish).
 - Status line wording per capability: Ready / Notes only in this language / Not available in this language yet / Downloading; each localized. Arabic and Hindi, Turkish and Indonesian may be `transcribeOnly` or `none` on a given iOS version; the app must be fully usable in both cases (section 5).
 - Record the matrix you observe on the simulator and, later, on real devices (H3) in `docs/spikes/VOICE-LANGUAGE-MATRIX.md` (iOS version, device, language, capability). Do not promise a language in store copy or in the app unless the matrix shows it works.
+
+## 9. Opportunities beyond the voice record (analysis 2026-11-25, proposal for the owner)
+
+Facts this rests on (check again before building): iOS 26 gives the on-device Foundation Models (text, guided generation,
+tool calling), SpeechAnalyzer, Vision text and document recognition, and the Translation framework. iOS 27 (WWDC26,
+June 2026) adds image input to the on-device model, Vision tools (OCR, barcodes) the model can call, Dynamic Profiles,
+server models through the same API, and **Private Cloud Compute models at no API cost for developers in the App Store
+Small Business Program with fewer than 2 million first-time downloads**; App Intents gain entity and intent schemas for
+Siri, the Spotlight semantic index and on-screen awareness (View Annotations). Apple Intelligence needs an iPhone 15 Pro
+or newer; its languages cover en, pt-BR, pt-PT, es, it, fr, de and tr but, as far as checked, not hi, ar or id
+(always ask at runtime, §8). Deployment target stays iOS 26: iOS 27 APIs only behind `#available` (D39).
+
+Rules that do not move: D9 (she reviews everything, the model never diagnoses or adds what she did not say), organizer
+not clinician, docs/06 §8 (messages carry booking facts only), and **no client data to Private Cloud Compute**: the
+privacy policy and the app promise that records never leave her iPhone; PCC is Apple's server, so it is only for her
+business's own public texts unless the owner changes that promise (legal texts, consent, D23).
+
+| # | Feature | What she gets | Runs on | Reach | Effort |
+|---|---|---|---|---|---|
+| A | Voice record (this document §1-§7, deferred by D53) | Dictates after the visit, gets an organized record to review | on-device | AI iPhones, 11 of 14 localizations | high (designed) |
+| B | Scan paper records | Photographs her old paper client cards and anamnesis forms; the app fills a new client and past visits for review. Removes the biggest switching cost | on-device (Vision OCR + model; image input on iOS 27) | AI iPhones (OCR alone works on all) | medium |
+| C | Brief before the visit | Three lines from her own records on Appointment and Before you start: last visit and what was used, the flags she recorded (allergies), what the client said in the check-in; each line links to its source | on-device, extractive | AI iPhones | low-medium |
+| D | Siri and Shortcuts (App Intents) | "Who is my next client?", "I'm running 10 minutes late" (sends Running late), "Book Ana on Friday at 3", "Open Ana's record" with busy hands; behind the app lock | system | every iPhone (Siri AI on iOS 27 adds natural phrasing) | medium |
+| E | Message drafts in her voice | Reminder, win-back, birthday and thank-you drafts from her quick replies, the client's first name and last service; she edits and sends on her WhatsApp. Booking facts only | on-device | AI iPhones | low |
+| F | Booking page texts | Service descriptions, bio, an Instagram caption for her link, and translations of her page for foreign clients | on-device, or PCC (no client data) | all with PCC on iOS 27 | low |
+| G | Ask your records | "Who had a lash lift with an L curl last month?", "brow clients not back in 3 months": the model calls read-only vault queries (tool calling) and shows the list | on-device | AI iPhones | medium |
+| H | Read a client's message in her language | A tourist writes in English or German; she reads and answers in her own language | on-device Translation framework | every iPhone | low |
+| I | Product label and lot | Scan a product's barcode or label into the visit record (brand, lot, expiry) for traceability | on-device (VisionKit; model tools on iOS 27) | every iPhone | low-medium |
+
+Not to build (organizer, not clinician; App Store 1.4.1): skin or photo analysis, treatment or product suggestions,
+reading health forms to conclude anything, automatic replies to clients, anything that scores or ranks a client.
+
+Proposed order (after launch, as updates): D, C, E and H first (cheap, on-device, D and H reach every iPhone); then A and
+B together (the flagship: no typing, and paper records migrate in minutes, which also sells the app); F with PCC once
+iOS 27 is common and the Small Business Program membership is confirmed; G and I last. Each feature: a protocol in
+`Managers/AI/` with a fake for tests, an Evaluations-framework check of grounding (iOS 27), the copywriter for every
+text, and a store screenshot only for what every supported iPhone can do.
+
+### Availability by iOS version and device (owner, 2026-11-26)
+
+The deployment target stays **iOS 26** for wave 6 (D39). The owner asked for this to be the rule when AI is built. Each AI feature checks at runtime and shows itself only where it works: there is no error, no empty state about missing AI, and nothing else in the app changes.
+
+| Capability | Needs | On iOS 26 |
+|---|---|---|
+| Siri and Shortcuts (App Intents), Translation of a foreign client's message | iOS 26 | works on every iPhone |
+| On-device Foundation Models (brief before the visit, message drafts, voice record, scanning) | iOS 26 **and** an Apple Intelligence iPhone (15 Pro or newer), Apple Intelligence on, a supported language (`SystemLanguageModel.default.availability`, §8) | works on those iPhones; hidden elsewhere |
+| Private Cloud Compute (only her business's public texts, never client data, D69) | iOS 27 (`if #available(iOS 27, *)`) | hidden |
+
+- The app builds with the newest SDK (27.x on this Mac), so iOS 27 code is written now behind `#available`.
+- Raising the minimum to iOS 27 is not planned. Revisit after launch only if App Store Connect shows most users already on iOS 27 and an iOS 27-only feature becomes central.
+- Tests cover each branch with fakes: model available, unavailable (device not eligible, Apple Intelligence off, model not ready, language not supported) and iOS 26 without PCC. The UI tests check that the entry point is hidden, not disabled.

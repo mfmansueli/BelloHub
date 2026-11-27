@@ -22,7 +22,7 @@ struct RecordThumbnail: View {
             } else {
                 ZStack {
                     Palette.sunken
-                    Image(icon: .image).font(.system(size: (size ?? 60) / 3)).foregroundStyle(Palette.ink2)
+                    Image(icon: .image).iconFont((size ?? 60) / 3).foregroundStyle(Palette.ink2)
                 }
             }
         }

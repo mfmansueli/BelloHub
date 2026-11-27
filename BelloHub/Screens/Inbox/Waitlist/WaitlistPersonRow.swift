@@ -15,10 +15,17 @@ struct WaitlistPersonRow: View {
     var cancelsOften = false
     let isOffering: Bool
     let result: WaitlistViewModel.OfferResult?
+    /// HOME-05: the earlier offer's hold ran out without a booking.
+    var canOfferAgain = false
+    /// HOME-08: the open time this person is offered, when several opened up.
+    var fitsAt: Date?
+    /// HOME-08: no open time fits their days; she can offer one of her choice.
+    var canChooseTime = false
     var canSend = false
     var isSent = false
     let onOffer: () -> Void
     var onSend: () -> Void = {}
+    var onChooseTime: () -> Void = {}
     let onRemove: () -> Void
 
     @Environment(\.locale) private var locale
@@ -28,8 +35,15 @@ struct WaitlistPersonRow: View {
             Avatar(name: entry.name, id: entry.id)
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text(verbatim: entry.name).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                Text(verbatim: detail).font(Typography.meta).foregroundStyle(Palette.ink2)
+                Text(spoken: detail, locale: locale).font(Typography.meta).foregroundStyle(Palette.ink2)
                 if cancelsOften { CancelsOftenBadge(identifier: "waitlist.cancelsOften.\(entry.id)") }
+                if let fitsAt, result == nil, entry.isWaiting || canOfferAgain {
+                    Text(spoken: LocalizedStringResource(
+                        "waitlist.fitsAt",
+                        defaultValue: "Can come \(formatters.weekdayDayMonth(fitsAt)) at \(formatters.time(fitsAt))"
+                    ), locale: locale)
+                    .font(Typography.meta).foregroundStyle(Palette.ink2)
+                }
                 if let status { Text(status).font(Typography.metaStrong).foregroundStyle(Palette.sageText) }
             }
             .accessibilityElement(children: .combine)
@@ -37,11 +51,16 @@ struct WaitlistPersonRow: View {
             Spacer(minLength: Spacing.sm)
             if isOffering {
                 ProgressView().frame(minWidth: Spacing.touchTarget, minHeight: Spacing.touchTarget)
-            } else if canOffer, entry.isWaiting, result == nil {
-                Button(action: onOffer) { Text("waitlist.offer") }
+            } else if canOffer, entry.isWaiting || canOfferAgain, result == nil {
+                Button(action: onOffer) { Text(canOfferAgain ? "waitlist.offerAgain" : "waitlist.offer") }
                     .buttonStyle(.belloChip(selected: false))
                     .fixedSize()
                     .accessibilityIdentifier("waitlist.offer.\(entry.id)")
+            } else if canChooseTime, !isOffered {
+                Button(action: onChooseTime) { Text("waitlist.chooseTime.action") }
+                    .buttonStyle(.belloChip(selected: false))
+                    .fixedSize()
+                    .accessibilityIdentifier("waitlist.chooseTime.\(entry.id)")
             } else if canSend, case .offered? = result {
                 Button(action: onSend) { Text(isSent ? "waitlist.sendAgain" : "waitlist.send") }
                     .buttonStyle(.belloChip(selected: false))
@@ -57,6 +76,10 @@ struct WaitlistPersonRow: View {
             }
         }
         .accessibilityAction(named: Text("waitlist.remove"), onRemove)
+    }
+
+    private var isOffered: Bool {
+        if case .offered? = result { true } else { false }
     }
 
     private var detail: String {

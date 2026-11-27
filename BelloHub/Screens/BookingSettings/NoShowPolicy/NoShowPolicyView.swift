@@ -14,15 +14,24 @@ struct NoShowPolicyView: View {
     private let editor: BookingSetupEditor
     private let localization: AppLocalization
     private let professionalName: String
+    private let toasts: ToastService?
+    /// The screen below this one when it is one of the two policy screens (`PolicyNavigation`).
+    private let openedFrom: PolicyNavigation.Screen?
 
     @Environment(\.locale) private var locale
+    @Environment(\.dismiss) private var dismiss
 
-    init(editor: BookingSetupEditor, localization: AppLocalization, professionalName: String) {
+    init(
+        editor: BookingSetupEditor, localization: AppLocalization, professionalName: String,
+        openedFrom: PolicyNavigation.Screen? = nil, toasts: ToastService? = nil
+    ) {
+        self.openedFrom = openedFrom
+        self.toasts = toasts
         self.editor = editor
         self.localization = localization
         self.professionalName = professionalName
         _viewModel = State(initialValue: NoShowPolicyViewModel(
-            editor: editor, localization: localization, professionalName: professionalName
+            editor: editor, localization: localization, professionalName: professionalName, toasts: toasts
         ))
     }
 
@@ -98,37 +107,53 @@ struct NoShowPolicyView: View {
         }
     }
 
+    /// "Canceled inside 24 h". In Arabic the hours come wrapped in isolates, which stay on screen and not in speech.
+    private var lateTitle: String {
+        LocalizedStringResource(
+            "noShowPolicy.counts.late.title",
+            defaultValue: "Canceled inside \(formatters.hours(viewModel.cancellation.freeWindowHours))"
+        ).resolved(in: locale)
+    }
+
     private var counts: some View {
         SettingsSection(title: "noShowPolicy.counts.section") {
             ListCard(dividerInset: Spacing.md) {
                 missedRow
                 ToggleRow(
-                    title: LocalizedStringResource(
-                        "noShowPolicy.counts.late.title",
-                        defaultValue: "Cancelled inside \(formatters.hours(viewModel.cancellation.freeWindowHours))"
-                    ).resolved(in: locale),
-                    subtitle: text("noShowPolicy.counts.late.subtitle"),
+                    title: lateTitle, subtitle: text("noShowPolicy.counts.late.subtitle"),
                     isOn: Binding(get: { viewModel.policy.lateCancelCounts }, set: viewModel.setLateCancelCounts),
-                    identifier: "noShowPolicy.lateSwitch"
+                    identifier: "noShowPolicy.lateSwitch", spokenTitle: SpokenLabel.clean(lateTitle)
                 )
-                NavigationLink {
-                    CancelPolicyView(editor: editor, localization: localization, professionalName: professionalName)
-                } label: {
-                    HStack {
-                        Text("noShowPolicy.counts.late.link")
-                            .font(Typography.bodyStrong).foregroundStyle(Palette.roseText)
-                        Spacer(minLength: 0)
-                        Image(icon: .forward).font(.system(size: 14, weight: .semibold)).foregroundStyle(Palette.ink3)
-                            .accessibilityHidden(true)
-                    }
-                    .padding(.horizontal, Spacing.md)
-                    .frame(minHeight: 56)
-                    .contentShape(Rectangle())
+                switch PolicyNavigation.relatedLink(on: .noShow, openedFrom: openedFrom) {
+                case .push:
+                    NavigationLink {
+                        CancelPolicyView(
+                            editor: editor, localization: localization, professionalName: professionalName,
+                            openedFrom: .noShow, toasts: toasts
+                        )
+                    } label: { freePeriodLabel }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("noShowPolicy.freePeriodRow")
+                case .back:
+                    Button { dismiss() } label: { freePeriodLabel }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("noShowPolicy.freePeriodRow")
                 }
-                .buttonStyle(.plain)
-                .accessibilityIdentifier("noShowPolicy.freePeriodRow")
             }
         }
+    }
+
+    private var freePeriodLabel: some View {
+        HStack {
+            Text("noShowPolicy.counts.late.link")
+                .font(Typography.bodyStrong).foregroundStyle(Palette.roseText)
+            Spacer(minLength: 0)
+            Image(icon: .forward).iconFont(14, weight: .semibold).foregroundStyle(Palette.ink3)
+                .accessibilityHidden(true)
+        }
+        .padding(.horizontal, Spacing.md)
+        .frame(minHeight: 56)
+        .contentShape(Rectangle())
     }
 
     private var missedRow: some View {

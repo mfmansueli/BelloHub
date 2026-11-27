@@ -14,8 +14,13 @@ struct ClientMergeSheet: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
 
-    init(keptID: UUID, vault: VaultService, profile: ProfileService, onMerged: @escaping () -> Void) {
-        _viewModel = State(initialValue: ClientMergeViewModel(keptID: keptID, vault: vault, profile: profile))
+    init(
+        keptID: UUID, vault: VaultService, profile: ProfileService, toasts: ToastService? = nil,
+        onMerged: @escaping () -> Void
+    ) {
+        _viewModel = State(initialValue: ClientMergeViewModel(
+            keptID: keptID, vault: vault, profile: profile, toasts: toasts
+        ))
         self.onMerged = onMerged
     }
 
@@ -23,15 +28,20 @@ struct ClientMergeSheet: View {
         NavigationStack {
             content
                 .background(Palette.bg)
+                // Two different values for one field: she chooses before merging (CLI-03).
+                .navigationDestination(isPresented: resolvingShown) { ClientMergeConflictsView(viewModel: viewModel) }
                 .navigationTitle(Text("clientMerge.title"))
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {
                         Button { dismiss() } label: { Text("common.cancel") }
                             .accessibilityIdentifier("clientMerge.cancelButton")
+                            .keyboardShortcut(.cancelAction)
                     }
                 }
         }
+        // A failed merge is said here, over the step she is on (the alert used to hang under the pushed conflicts).
+        .toastHost(inPresentation: true)
         .presentationDetents([.large])
         .presentationBackground(Palette.bg)
         .task { await viewModel.load() }
@@ -140,14 +150,25 @@ struct ClientMergeSheet: View {
         return LocalizedStringResource(
             "clientMerge.confirmMessage",
             defaultValue: """
-            Records, photos and notes of \(from) move to \(into). The profile of \(from) is removed. \
+            Records, photos and notes of \(from) move to \(into). That profile is removed. \
             This cannot be undone.
             """
         ).localized(in: locale)
     }
 
+    /// The plain confirmation: nothing to choose between the two profiles.
     private var chosenShown: Binding<Bool> {
-        Binding(get: { viewModel.chosen != nil }, set: { if !$0 { viewModel.chosen = nil } })
+        Binding(
+            get: { viewModel.chosen != nil && viewModel.conflicts.isEmpty },
+            set: { if !$0 { viewModel.chosen = nil } }
+        )
+    }
+
+    private var resolvingShown: Binding<Bool> {
+        Binding(
+            get: { viewModel.chosen != nil && !viewModel.conflicts.isEmpty },
+            set: { if !$0 { viewModel.chosen = nil } }
+        )
     }
 
     /// A merge that failed. A failed load has its own state, so only a loaded sheet raises the alert.

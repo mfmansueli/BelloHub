@@ -29,6 +29,7 @@ struct FieldServicesSheet: View {
                         identifier: "recordTemplate.services.all") { selected = [] }
                     ForEach(services) { service in
                         row(title: Text(verbatim: service.name), isChecked: selected.contains(service.id),
+                            isOff: !service.isActive,
                             identifier: "recordTemplate.services.\(service.id.uuidString)") { toggle(service.id) }
                     }
                 } header: {
@@ -46,10 +47,12 @@ struct FieldServicesSheet: View {
                 ToolbarItem(placement: .cancellationAction) {
                     Button { dismiss() } label: { Text("common.cancel") }
                         .accessibilityIdentifier("recordTemplate.services.cancel")
+                        .keyboardShortcut(.cancelAction)
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button { save() } label: { Text("recordTemplate.services.save") }
                         .accessibilityIdentifier("recordTemplate.services.save")
+                        .keyboardShortcut(.defaultAction)
                 }
             }
         }
@@ -57,10 +60,18 @@ struct FieldServicesSheet: View {
         .presentationBackground(Palette.bg)
     }
 
-    private func row(title: Text, isChecked: Bool, identifier: String, action: @escaping () -> Void) -> some View {
+    /// `isOff`: a switched-off service the field is set for (FT-03), said under its name so she knows why it is here.
+    private func row(
+        title: Text, isChecked: Bool, isOff: Bool = false, identifier: String, action: @escaping () -> Void
+    ) -> some View {
         Button(action: action) {
             HStack(spacing: Spacing.row) {
-                title.font(Typography.body).foregroundStyle(Palette.ink)
+                VStack(alignment: .leading, spacing: Spacing.xxs) {
+                    title.font(Typography.body).foregroundStyle(Palette.ink)
+                    if isOff {
+                        Text("services.badge.inactive").font(Typography.meta).foregroundStyle(Palette.ink2)
+                    }
+                }
                 Spacer(minLength: Spacing.sm)
                 if isChecked {
                     Image(icon: .check).foregroundStyle(Palette.roseText).accessibilityHidden(true)

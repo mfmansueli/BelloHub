@@ -47,7 +47,7 @@ struct BookingSlugTests {
     func reservedMatchesServer() {
         let server: Set<String> = [
             "m", "p", "api", "admin", "app", "www", "help", "support", "static", "assets", "login", "auth", "bookings",
-            "book", "status", "privacy", "terms", "legal", "about"
+            "book", "status", "privacy", "terms", "legal", "about", "accessibility", "impressum"
         ]
         #expect(BookingSlug.reserved == server)
     }

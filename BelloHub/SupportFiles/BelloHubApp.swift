@@ -12,6 +12,8 @@ struct BelloHubApp: App {
     init() {
         FontRegistry.registerAll()
         FirebaseBootstrap.configure()
+        // MetricKit delivers the previous day's problem reports at launch, before any view exists (LP-04).
+        DiagnosticsService.shared.start()
     }
 
     var body: some Scene {

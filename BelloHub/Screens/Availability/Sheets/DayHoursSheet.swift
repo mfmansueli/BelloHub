@@ -52,11 +52,14 @@ struct DayHoursSheet: View {
                 ToolbarItem(placement: .cancellationAction) {
                     Button { dismiss() } label: { Text("common.cancel") }
                         .accessibilityIdentifier("availability.hoursSheet.cancelButton")
+                        .keyboardShortcut(.cancelAction)
                 }
             }
             .safeAreaInset(edge: .bottom) { saveButton }
             .onDisappear { viewModel.dismissSaveError() }
         }
+        // A failed save keeps the sheet open, so its problem toast is drawn on the sheet, not under it.
+        .toastHost(inPresentation: true)
         .presentationDetents([.large])
         .presentationBackground(Palette.bg)
     }
@@ -95,7 +98,7 @@ struct DayHoursSheet: View {
             drafts.append(StretchDraft(startMinutes: start, endMinutes: min(start + 120, 24 * 60)))
         } label: {
             HStack(spacing: Spacing.row) {
-                Image(icon: .plus).font(.system(size: 17, weight: .semibold)).accessibilityHidden(true)
+                Image(icon: .plus).iconFont(17, weight: .semibold).accessibilityHidden(true)
                 Text("availability.stretch.add").font(Typography.bodyStrong)
                 Spacer(minLength: 0)
             }
@@ -133,7 +136,7 @@ struct DayHoursSheet: View {
         Task {
             issue = await viewModel.saveStretches(of: weekday, drafts)
             isSaving = false
-            if issue == nil, viewModel.saveErrorMessage == nil { dismiss() }
+            if issue == nil, !viewModel.lastSaveFailed { dismiss() }
         }
     }
 }

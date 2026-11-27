@@ -11,6 +11,7 @@ import SwiftUI
 struct ServiceContraindicationsSection: View {
     @Binding var draft: ServiceDraft
     let groups: [ContraindicationGroup]
+    @Environment(\.locale) private var locale
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
@@ -20,8 +21,10 @@ struct ServiceContraindicationsSection: View {
             if !chosen.isEmpty {
                 FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm, wrapsLongChildren: true) {
                     ForEach(chosen, id: \.self) { token in
-                        ServiceBadge(text: Text(verbatim: ContraindicationOptions.summary(for: token, in: groups)),
-                                     style: .caution)
+                        ServiceBadge(
+                            text: Text(spoken: ContraindicationOptions.summary(for: token, in: groups), locale: locale),
+                            style: .caution
+                        )
                             .accessibilityIdentifier("serviceEditor.contraindication.\(token)")
                     }
                 }
@@ -34,7 +37,7 @@ struct ServiceContraindicationsSection: View {
                         .font(Typography.bodyStrong).foregroundStyle(Palette.roseText)
                     Spacer(minLength: 0)
                     Image(icon: .forward)
-                        .font(.system(size: 14, weight: .semibold))
+                        .iconFont(14, weight: .semibold)
                         .foregroundStyle(Palette.ink3)
                         .accessibilityHidden(true)
                 }

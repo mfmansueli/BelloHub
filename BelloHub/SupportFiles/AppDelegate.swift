@@ -33,6 +33,9 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         didReceiveRemoteNotification userInfo: [AnyHashable: Any]
     ) async -> UIBackgroundFetchResult {
         guard let event = PushEvent(userInfo: userInfo, wasOpened: false) else { return .noData }
+        // JOURNEY-03: a booking the client moved or canceled must not ring at its old time, even if the app stays
+        // locked; the sync below (when the app is unlocked) re-plans the rest and updates Apple Calendar.
+        await OutdatedVisitAlertRemover().remove(for: event)
         await MainActor.run { event.post() }
         // Give the sync a moment before the system suspends the app; the services finish by themselves when it is
         // longer than this.
@@ -54,12 +57,18 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         return PushPresentation.options(forBody: content.body)
     }
 
-    /// She tapped a notification: the UI opens the inbox.
+    /// She tapped a notification: the route waits in `NotificationTapService` until the app is signed in and unlocked,
+    /// and `MainView` opens its item (T1). A server push also syncs, as when it arrived.
     func userNotificationCenter(
         _ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse
     ) async {
         let userInfo = response.notification.request.content.userInfo
-        let event = PushEvent(userInfo: userInfo, wasOpened: true) ?? PushEvent(kind: .mailbox, wasOpened: true)
-        await MainActor.run { event.post() }
+        let route = NotificationRoute(userInfo: userInfo)
+        let event = PushEvent(userInfo: userInfo, wasOpened: true)
+        if let event { await OutdatedVisitAlertRemover().remove(for: event) }
+        await MainActor.run {
+            if let route { NotificationTapService.shared.receive(route) }
+            event?.post()
+        }
     }
 }

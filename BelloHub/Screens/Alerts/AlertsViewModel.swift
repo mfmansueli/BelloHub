@@ -33,16 +33,27 @@ final class AlertsViewModel {
     private let permissions: PermissionService
     private let notifications: NotificationService
     private let settingsOpener: any SettingsOpening
+    /// Where a check-in is kept when she marks it handled (FT-10); nil in tests that only check the rest.
+    private let vault: VaultService?
+    private let photos: any PhotoProcessing
+    /// The app's toast (TS-04); nil in tests that do not read it.
+    private let toasts: ToastService?
 
     init(
         settings: CalendarSettings, digest: AgendaDigestService, bookingSetup: BookingSetupService,
         permissions: PermissionService, notifications: NotificationService,
         settingsOpener: any SettingsOpening = SystemSettingsOpener(),
-        prefs: any NotificationPrefsStoring = DefaultsNotificationPrefsStore(),
+        prefs: any NotificationPrefsStoring = InMemoryNotificationPrefsStore(),
         inbox: BookingSyncService? = nil,
         mailbox: MailboxService? = nil,
-        queue: FollowUpQueueService? = nil
+        queue: FollowUpQueueService? = nil,
+        vault: VaultService? = nil,
+        photos: any PhotoProcessing = ImageIOPhotoProcessing(),
+        toasts: ToastService? = nil
     ) {
+        self.toasts = toasts
+        self.vault = vault
+        self.photos = photos
         self.settings = settings
         self.inbox = inbox
         self.mailbox = mailbox
@@ -71,6 +82,11 @@ final class AlertsViewModel {
         source.records(now: now)
     }
 
+    /// Past visits still booked (`VisitsToClose`): the same list as Home's.
+    func toClose(now: Date) -> [Appointment] {
+        source.toClose(now: now)
+    }
+
     var clientNames: [UUID: String] { source.clientNames }
 
     /// Requests and the waitlist from the server; empty when there is no inbox.
@@ -81,18 +97,83 @@ final class AlertsViewModel {
         )
     }
 
-    /// What her clients sent through the sealed mailbox; empty when there is no mailbox.
+    /// Link visits that need her: moves the booking site refused; empty when there is no inbox.
+    var attentionAlerts: BookingAttentionAlerts {
+        guard let inbox else { return .empty }
+        return BookingAttentionAlerts.make(refusedMoves: inbox.refusedMoves, clientNames: clientNames)
+            .adding(conflicts: inbox.conflicts, snapshot: inbox.snapshot)
+    }
+
+    /// What her clients did through the link since she last looked; empty when there is no inbox.
+    func activity(now: Date) -> BookingActivity {
+        guard let inbox else { return .empty }
+        return BookingActivity.make(
+            changes: inbox.snapshot.unseenChanges, visitIDs: inbox.visitIDs, movedFrom: inbox.snapshot.movedFrom,
+            clientIDs: clientIDsByPhone, now: now
+        )
+    }
+
+    /// JOURNEY-07: clients she paused who tried to book, each with her client when the phone matches.
+    var attempts: [BookingAttemptAlert] {
+        guard let inbox else { return [] }
+        return BookingAttemptAlert.make(inbox.snapshot.unseenAttempts, clientIDs: clientIDsByPhone)
+    }
+
+    /// D82: link bookings from a phone nobody proved that look like one of her clients, until she answers.
+    func identityQuestions(now: Date) -> [UnprovenBookings.Question] {
+        guard let inbox else { return [] }
+        return UnprovenBookings.questions(
+            bookings: inbox.snapshot.bookings, answered: inbox.snapshot.identityAnswered,
+            clients: source.service.clients, now: now
+        )
+    }
+
+    func markAttemptSeen(_ id: String) {
+        inbox?.markAttemptSeen(id: id)
+    }
+
+    /// Her clients' numbers on file, the only ones a data request's answer goes to (SEC-04).
+    private var clientPhones: [UUID: String] {
+        Dictionary(
+            source.service.clients.compactMap { client in client.phoneE164.map { (client.id, $0) } },
+            uniquingKeysWith: { first, _ in first }
+        )
+    }
+
+    /// Her clients by phone, to match what the server knows only by phone.
+    private var clientIDsByPhone: [String: UUID] {
+        Dictionary(
+            source.service.clients.compactMap { client in client.phoneE164.map { ($0, client.id) } },
+            uniquingKeysWith: { first, _ in first }
+        )
+    }
+
+    /// What her clients sent through the sealed mailbox, each message with its client when known; empty when there
+    /// is no mailbox.
     var mailboxAlerts: MailboxAlerts {
         guard let mailbox else { return .empty }
         return MailboxAlerts.make(
-            messages: mailbox.messages, undecryptable: mailbox.undecryptable, imports: mailbox.imports
+            messages: mailbox.messages, undecryptable: mailbox.undecryptable, imports: mailbox.imports,
+            clientNames: clientNames, clientPhones: clientPhones
         )
     }
+
+    /// The mailbox is opening what arrived: a check-in a notification named may still appear.
+    var isMailboxSyncing: Bool { mailbox?.isSyncing ?? false }
+
+    /// A health form that matched no client could not be put into the record she chose.
+    private(set) var attachFailed = false
+    /// A check-in could not be kept in the record: it stays on Alerts (and on the server) to try again.
+    private(set) var keepFailed = false
+    /// The check-in being kept, so the button does not save it twice.
+    private(set) var keepingID: String?
 
     func phase(now: Date) -> ScreenPhase {
         source.phase(
             isEmpty: list(now: now).isEmpty && reachOutCount(now: now) == 0 && inboxAlerts(now: now).isEmpty
-                && mailboxAlerts.isEmpty && records(now: now).isEmpty
+                && mailboxAlerts.isEmpty && records(now: now).isEmpty && toClose(now: now).isEmpty
+                && attentionAlerts.isEmpty && activity(now: now).isEmpty && attempts.isEmpty
+                && identityQuestions(now: now).isEmpty
         )
     }
 
@@ -111,6 +192,11 @@ final class AlertsViewModel {
         Task { await permissions.refresh() }
     }
 
+    /// Back on the tab (a visit she opened from here may have changed): the attention list is read again.
+    func appear() {
+        Task { await inbox?.refreshRefusedMoves() }
+    }
+
     func retry() {
         Task { await refreshAsync() }
     }
@@ -124,16 +210,111 @@ final class AlertsViewModel {
 
     /// She dealt with a check-in or a request, or gave up on an item that does not open: either way it leaves the
     /// list and is acknowledged on the server, so nothing a client sent stays unanswered there.
+    ///
+    /// The card leaves, so a toast says where it went (I19, I23, I28); no Undo, because the server deletes its copy. A
+    /// refusal for good brings the item back with the next sync and says so.
     func resolve(_ item: MailboxAlerts.Item) {
+        let lines = AlertsToastLine.resolved(item)
+        let refused: @MainActor () -> Void = { [weak self] in self?.toasts?.show(lines.failed.text, kind: .problem) }
         if item.isMessage {
-            mailbox?.markHandled(messageID: item.id)
+            mailbox?.markHandled(messageID: item.id, onRefused: refused)
         } else {
-            mailbox?.dismissUndecryptable(id: item.id)
+            mailbox?.dismissUndecryptable(id: item.id, onRefused: refused)
         }
+        toasts?.show(lines.done.text)
+    }
+
+    /// "Log a reaction" from a check-in: the client's words in the notes, dated when the client sent them (FT-10).
+    func incidentPrefill(checkinID: String, locale: Locale) -> IncidentPrefill? {
+        guard let message = mailbox?.messages.first(where: { $0.id == checkinID }) else { return nil }
+        return CheckinKeeping.prefill(message) { $0.title.resolved(in: locale) }
+    }
+
+    /// "Keep in the record" (FT-10): the check-in goes into the client's record, sealed in the vault, with the photo
+    /// as a photo of the visit; only then is it marked handled, so the server copy goes after the kept one exists.
+    func keep(_ item: MailboxAlerts.Item) {
+        Task { await keepAsync(item) }
+    }
+
+    func keepAsync(_ item: MailboxAlerts.Item) async {
+        guard keepingID == nil, case .checkin(let id, _, _, let photo, let match, _) = item, let who = match,
+              let message = mailbox?.messages.first(where: { $0.id == id }), let repository = vault?.repository
+        else { return }
+        keepingID = id
+        defer { keepingID = nil }
+        do {
+            let records = try await repository.records(for: who.clientID)
+            let recordID = CheckinKeeping.recordID(appointmentID: who.appointmentID, in: records)
+            let sentAt = CheckinKeeping.sentAt(message)
+            var photoID: UUID?
+            if let photo {
+                let kept = CheckinKeeping.photo(id: UUID(), clientID: who.clientID, recordID: recordID, takenAt: sentAt)
+                try await repository.save(kept, data: try await photos.process(photo))
+                photoID = kept.id
+            }
+            let placement = CheckinKeeping.Placement(
+                clientID: who.clientID, appointmentID: who.appointmentID, recordID: recordID, photoID: photoID
+            )
+            guard let checkin = CheckinKeeping.checkin(from: message, placement: placement, id: UUID()) else { return }
+            try await repository.save(checkin)
+            mailbox?.markHandled(messageID: id) { [weak self] in
+                self?.toasts?.show(AlertsToastLine.handleFailed.text, kind: .problem)
+            }
+            keepFailed = false
+            toasts?.show(AlertsToastLine.kept.text)
+        } catch {
+            keepFailed = true
+        }
+    }
+
+    func dismissKeepFailure() {
+        keepFailed = false
+    }
+
+    /// She opened (or dismissed) one change: it leaves "Booking activity".
+    func markSeen(bookingID: String) {
+        inbox?.markSeen(bookingID: bookingID)
+    }
+
+    /// I18: the whole section leaves, so a toast says so, with Undo (local marks only: the seen marks go back).
+    func markAllActivitySeen() {
+        guard let inbox else { return }
+        let before = inbox.markAllSeen()
+        toasts?.show(AlertsToastLine.allSeen.text, action: ToastAction(.undo) { inbox.restoreSeen(before) })
     }
 
     func markImportsSeen() {
         mailbox?.markImportsSeen()
+    }
+
+    /// She opened one imported form, or set it aside.
+    func markImportSeen(id: String) {
+        mailbox?.markImportSeen(id: id)
+    }
+
+    /// Nothing named the client of an item and she chose her: a check-in or a request now leads to her record; a
+    /// health form goes into that record.
+    func choose(clientID: UUID, for itemID: String, isForm: Bool) {
+        guard isForm else {
+            // I21: the card redraws with her actions; an item that went meanwhile used to fail with no word.
+            if mailbox?.assign(messageID: itemID, to: clientID) == false {
+                toasts?.show(AlertsToastLine.attachFailed.text, kind: .problem)
+            }
+            return
+        }
+        Task { await attachAsync(itemID: itemID, to: clientID) }
+    }
+
+    /// I22: the card leaves into her health forms, so a toast says where it went; a failure keeps its alert.
+    func attachAsync(itemID: String, to clientID: UUID) async {
+        guard let mailbox else { return }
+        let attached = await mailbox.attach(itemID: itemID, to: clientID)
+        attachFailed = !attached
+        if attached { toasts?.show(AlertsToastLine.attached.text) }
+    }
+
+    func dismissAttachFailure() {
+        attachFailed = false
     }
 
     /// Shows the system dialog and, when she agrees, schedules the notifications at once.

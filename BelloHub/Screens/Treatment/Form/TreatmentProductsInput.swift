@@ -44,14 +44,13 @@ struct TreatmentProductsInput: View {
                 Button { value = TreatmentAnswerFormat.join(items.filter { $0 != item }) } label: {
                     HStack(spacing: Spacing.xs) {
                         Text(verbatim: item)
-                        Image(icon: .close).font(.system(size: 11, weight: .bold)).accessibilityHidden(true)
+                        Image(icon: .close).iconFont(11, weight: .bold).accessibilityHidden(true)
                     }
                 }
                 .buttonStyle(.belloChip(selected: true))
-                .accessibilityLabel(Text(
-                    LocalizedStringResource("treatmentFlow.form.products.remove", defaultValue: "Remove \(item)")
-                        .localized(in: locale)
-                ))
+                .accessibilityLabel(Text(spoken: LocalizedStringResource(
+                    "treatmentFlow.form.products.remove", defaultValue: "Remove \(item)"
+                ), locale: locale))
                 .accessibilityIdentifier("\(idPrefix).chip.\(item)")
             }
         }
@@ -68,7 +67,7 @@ struct TreatmentProductsInput: View {
             .submitLabel(.done)
             .onSubmit(add)
             .padding(.horizontal, Spacing.md)
-            .frame(minHeight: 52)
+            .frame(minHeight: Spacing.gloveTarget)
             .background(Palette.sunken, in: RoundedRectangle(cornerRadius: Radius.input, style: .continuous))
             .overlay {
                 RoundedRectangle(cornerRadius: Radius.input, style: .continuous)
@@ -77,13 +76,15 @@ struct TreatmentProductsInput: View {
             .accessibilityIdentifier("\(idPrefix).input")
             Button(action: add) {
                 Image(icon: .plus)
-                    .font(.system(size: 17, weight: .semibold))
+                    .iconFont(17, weight: .semibold)
                     .foregroundStyle(Palette.onAction)
-                    .frame(width: Spacing.touchTarget + 8, height: Spacing.touchTarget + 8)
+                    .frame(width: Spacing.gloveTarget, height: Spacing.gloveTarget)
                     .background(Palette.action, in: Circle())
             }
             .disabled(typed.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
             .accessibilityLabel(Text("treatmentFlow.form.products.add"))
+            // Voice Control: the name as VoiceOver says it, then the short word she is likely to say (P4).
+            .accessibilityInputLabels([Text("treatmentFlow.form.products.add"), Text("voiceControl.add")])
             .accessibilityIdentifier("\(idPrefix).addButton")
         }
     }

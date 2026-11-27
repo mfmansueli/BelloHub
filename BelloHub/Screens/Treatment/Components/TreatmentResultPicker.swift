@@ -18,9 +18,9 @@ struct TreatmentResultPicker: View {
             Text("treatmentFlow.result.title").font(Typography.metaStrong).foregroundStyle(Palette.ink2)
                 .accessibilityAddTraits(.isHeader)
             FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm, wrapsLongChildren: true) {
-                ForEach(RecordResult.allCases, id: \.self) { option in
+                ForEach(RecordResult.choices, id: \.self) { option in
                     Button { result = result == option ? nil : option } label: {
-                        Text(option.title.localized(in: locale))
+                        Text(spoken: option.title, locale: locale)
                     }
                     .buttonStyle(.belloChip(selected: result == option))
                     .accessibilityAddTraits(result == option ? .isSelected : [])

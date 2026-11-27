@@ -12,7 +12,7 @@ help her with facts.
 |---|---|---|
 | Firebase (Firestore, Storage, Functions logs) | Operational data (class O): client name, phone, optional email, service, time, status, policies, availability, push tokens, account ids, registration counters; sealed envelopes | Names and phones and booking facts of clients; **no health data in readable form**: envelopes are HPKE-sealed to the professional's key and the server never had the key |
 | Public pages (`publicProfiles`) | What she chose to publish (class P) | Already public |
-| Her iPhone and her iCloud | Records, photos, health forms, notes (class S), encrypted by the app (D26) | Only a lost or unlocked phone, or her Apple Account taken over **and** her recovery words: the server side cannot leak it |
+| Her iPhone and its backup (a computer, or iCloud Backup) | Records, photos, health forms, notes (class S), encrypted by the app (D26); no CloudKit copy while iCloud sync is off (D2) | Only a lost and unlocked phone, or her Apple Account taken over together with its iCloud Keychain (where the vault key lives, D63) and an iCloud Backup: the server side cannot leak it |
 | Email provider (Resend) | Booking emails: what, when, link, rules | Booking facts and client email addresses |
 | App Store / Apple | Subscription status | Apple's own process |
 
@@ -40,13 +40,15 @@ help her with facts.
 
 - **Rotate the inbox key** if the key on the page may have been swapped or her private key exposed: the function
   `updateInboxKey(compromised: true)` makes a new generation current; old envelopes still open on her phone, new forms
-  are sealed to the new key. v1 has the call and the rotation model (`KeyRotationPlan`) but **no button**: a rotation
-  today needs a build that triggers it. The app also refuses to publish while the page serves a key it did not derive
+  are sealed to the new key. She does it herself in Privacy > Advanced > **Replace form key** (one confirmation; wave 5
+  SC-03): the old key stops accepting forms at once, and the Form key row then shows the new code. The app also refuses to publish while the page serves a key it did not derive
   (`PublishFailure.keyMismatch`, docs/06 §3.2), and Privacy shows the form key she can compare with the page.
 - **Delete a client's server data** ("Delete data" in the client's edit screen) or **her whole account** (More >
   Account > Delete account): both reach the server through the functions and are idempotent.
 - **Sign out on every device** by deleting the Firebase Auth user's refresh tokens (console), then she signs in again.
-- A lost iPhone: Find My and erase; her records stay encrypted in iCloud and come back with her recovery words.
+- A lost iPhone: Find My and erase; her records come back on a new iPhone from her last iPhone backup, and the vault key
+  arrives with iCloud Keychain on the same Apple Account; the backup words are needed only when Keychain is off or the
+  Apple Account changed (D63). Without a backup the records of the lost iPhone are gone (no CloudKit copy while sync is off).
 
 ## 5. Afterwards
 

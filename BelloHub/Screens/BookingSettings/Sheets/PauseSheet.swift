@@ -65,6 +65,7 @@ struct PauseSheet: View {
                 ToolbarItem(placement: .cancellationAction) {
                     Button { dismiss() } label: { Text("common.cancel") }
                         .accessibilityIdentifier("bookingSettings.pauseSheet.cancelButton")
+                        .keyboardShortcut(.cancelAction)
                 }
             }
             .safeAreaInset(edge: .bottom) { confirmButton }
@@ -79,9 +80,9 @@ struct PauseSheet: View {
             guard !isSaving else { return }
             isSaving = true
             Task {
-                await viewModel.pause(until: choosesDate ? returnDate : nil)
+                let paused = await viewModel.pause(until: choosesDate ? returnDate : nil)
                 isSaving = false
-                if viewModel.saveErrorMessage == nil { dismiss() }
+                if paused { dismiss() }
             }
         } label: {
             if isSaving { ProgressView() } else { Text("bookingSettings.pauseSheet.confirm") }

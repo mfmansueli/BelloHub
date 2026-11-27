@@ -12,13 +12,14 @@ import { useState } from 'preact/hooks';
 import { api } from '../../api/client';
 import type { BookingView } from '../../api/types';
 import { useFormatter } from '../../app/context';
+import { isStale, markChanged, wasChanged } from '../../app/staleBooking';
 import { manageRoute, slugRoute, type Route } from '../../app/router';
 import { Button, ExternalLink, Link } from '../../components/Button';
 import { CalendarSheet } from '../../components/CalendarSheet';
 import { ErrorNotice, Notice, StatusChip, type StatusKind } from '../../components/Feedback';
 import { Chip } from '../../components/Choices';
 import { Icon } from '../../components/Icon';
-import { Footer, Screen, Title, TopBar, Avatar, useDocumentTitle } from '../../components/Layout';
+import { Screen, Title, TopBar, Avatar, useDocumentTitle } from '../../components/Layout';
 import { PlaceCard } from '../../components/PlaceCard';
 import { BookingRules } from '../../components/BookingRules';
 import { PhoneField, TextField } from '../../components/Field';
@@ -43,16 +44,28 @@ export function openRequest(booking: BookingView): { requestedStart: string } | 
   return booking.pendingReschedule?.status === 'pending' ? booking.pendingReschedule : undefined;
 }
 
-/** A visit that took place: confirmed and in the past. */
+/** CROSS-SYSTEM-09: the last change she was asked for and could not make; the visit stays where it was. */
+export function declinedRequest(booking: BookingView): { requestedStart: string } | undefined {
+  return booking.pendingReschedule?.status === 'declined' ? booking.pendingReschedule : undefined;
+}
+
+/** JOURNEY-04: a visit that took place, as she closed it in her app; the clock alone never says so. */
 export function isCompleted(booking: BookingView): boolean {
-  return booking.status === 'confirmed' && booking.phase === 'past';
+  return booking.status === 'completed';
+}
+
+/** A visit whose time is over: closed as completed, or still confirmed because she has not closed it yet. */
+export function isOver(booking: BookingView): boolean {
+  return isCompleted(booking) || (booking.status === 'confirmed' && booking.phase === 'past');
 }
 
 function statusOf(booking: BookingView, attending: boolean): { kind: StatusKind; key: string } {
   if (openRequest(booking) !== undefined && booking.status === 'confirmed') return { kind: 'pending', key: 'bk9.status.changeRequested' };
   switch (booking.status) {
+    case 'completed':
+      return { kind: 'done', key: 'bk9.status.completed' };
     case 'confirmed':
-      if (isCompleted(booking)) return { kind: 'done', key: 'bk9.status.completed' };
+      if (booking.phase === 'past') return { kind: 'done', key: 'bk9.status.past' };
       return attending || booking.clientConfirmedAt !== undefined ? { kind: 'confirmed', key: 'bk9.status.willBeThere' } : { kind: 'confirmed', key: 'bk9.status.confirmed' };
     case 'pendingApproval':
       return { kind: 'pending', key: 'bk9.status.pending' };
@@ -70,9 +83,11 @@ function statusOf(booking: BookingView, attending: boolean): { kind: StatusKind;
 interface Props {
   readonly token: string;
   readonly booking: BookingView;
+  /** Reads the booking again (WEB-18: after an action found it changed). */
+  readonly reload?: () => void;
 }
 
-export function ManagePage({ token, booking }: Props): JSX.Element {
+export function ManagePage({ token, booking, reload }: Props): JSX.Element {
   const { t } = useI18n();
   const format = useFormatter();
   const pro = booking.professional;
@@ -93,14 +108,28 @@ export function ManagePage({ token, booking }: Props): JSX.Element {
   }>({});
   const [calendarOpen, setCalendarOpen] = useState(false);
   const [attend, setAttend] = useState<'yes' | 'no' | null>(null);
+  // WEB-12: "Will you be there?" asks only for a contact the booking does not hold yet (each still typed twice).
+  const known = booking.contact ?? { hasEmail: false, hasPhone: false };
   const [late, setLate] = useState<number | null>(booking.lateByMinutes ?? null);
   const [busy, setBusy] = useState(false);
   const [failure, setFailure] = useState<unknown>(null);
+  // WEB-18: an action here or on Cl-6 / Cl-9 found the booking changed; the page shows it as it is now.
+  const [changed, setChanged] = useState(() => wasChanged(token));
+  const stale = (error: unknown): boolean => {
+    if (!isStale(error)) return false;
+    markChanged(token);
+    setChanged(true);
+    setFailure(null);
+    reload?.();
+    return true;
+  };
   useDocumentTitle(t('bk9.title'));
 
   const status = statusOf(booking, attend === 'yes');
   const active = (booking.status === 'confirmed' || booking.status === 'pendingApproval') && booking.phase !== 'past' && now < endsAt;
   const gone = booking.status === 'cancelledByClient' || booking.status === 'cancelledByPro' || booking.status === 'declined';
+  // WEB-06: a visit that is over (done or missed) leads to the next one, with her details kept (Cl-3).
+  const missed = booking.status === 'noShow';
   const place = pro.city ?? pro.timeZoneID.split('/').at(-1)?.replace(/_/g, ' ') ?? pro.timeZoneID;
 
   const { actions } = booking;
@@ -166,20 +195,22 @@ export function ManagePage({ token, booking }: Props): JSX.Element {
       await api.confirmPresence(token, Object.keys(clientPayload).length > 0 ? clientPayload : undefined);
       setAttend('yes');
     } catch (error) {
-      setFailure(error);
+      if (!stale(error)) setFailure(error);
     } finally {
       setBusy(false);
     }
   };
 
   const reportLate = async (minutes: number): Promise<void> => {
+    // WEB-19: one report at a time, and the time she already sent is not sent again.
+    if (busy || minutes === late) return;
     setBusy(true);
     setFailure(null);
     try {
       const response = await api.reportLate(token, minutes);
       setLate(response.lateByMinutes);
     } catch (error) {
-      setFailure(error);
+      if (!stale(error)) setFailure(error);
     } finally {
       setBusy(false);
     }
@@ -211,8 +242,14 @@ export function ManagePage({ token, booking }: Props): JSX.Element {
     const klass = `list-row${options.danger === true ? ' row-danger' : ''}`;
     if ('to' in content) return <Link to={content.to} class={klass} testId={options.testId}>{inner}</Link>;
     if ('href' in content) {
+      // D62-1: a "message her" row without her WhatsApp number says so instead of being a dead row with a chevron.
       return content.href === null ? (
-        <span class={klass}>{inner}</span>
+        <span class="list-row" data-testid={`${options.testId}-no-number`}>
+          <span class="grow">
+            <b>{title}</b>
+            <span class="sub">{t('common.noMessageNumber', { name: pro.firstName })}</span>
+          </span>
+        </span>
       ) : (
         <ExternalLink href={content.href} class={klass} testId={options.testId}>
           {inner}
@@ -222,8 +259,22 @@ export function ManagePage({ token, booking }: Props): JSX.Element {
     return <button type="button" class={klass} onClick={content.onClick} data-testid={options.testId}>{inner}</button>;
   };
 
+  // "Questions? Message her" is this page's help, so it sits in the one help slot (Layout.tsx, WCAG 3.2.6).
+  const helloUrl = message('wa.hello');
+  const questions =
+    helloUrl === null ? undefined : (
+      <ExternalLink href={helloUrl} class="card list-row" testId="message-pro">
+        <Avatar name={pro.displayName} photo={pro.photo} />
+        <span class="grow">
+          <b class="strong">{t('bk9.questions', { name: pro.firstName })}</b>
+          <span class="sub">{t('bk9.messageWa')}</span>
+        </span>
+        <Icon name="chevron" class="icon-quiet" />
+      </ExternalLink>
+    );
+
   return (
-    <Screen top={<TopBar back={slugRoute(pro.slug)} backLabel={t('bk11.page', { name: pro.displayName })} />}>
+    <Screen top={<TopBar back={slugRoute(pro.slug)} backLabel={t('bk11.page', { name: pro.displayName })} />} help={questions} footer>
       <div class="stack-sm">
         <Title>{t('bk9.title')}</Title>
         <div>
@@ -233,12 +284,26 @@ export function ManagePage({ token, booking }: Props): JSX.Element {
         </div>
       </div>
 
+      {changed ? (
+        <Notice kind="info" icon="info" live="polite" title={t('bk9.changed.title')} testId="changed">
+          {t('bk9.changed.text')}
+        </Notice>
+      ) : null}
+
       {((request) =>
-        request === undefined ? null : (
+        // JOURNEY-16: a request is about a visit still to come; over a canceled or past one it says nothing true.
+        request === undefined || !active ? null : (
           <Notice kind="warning" icon="clock" testId="asked-move">
             {t('bk9.askedMove', { when: `${format.weekdayDate(request.requestedStart)} · ${format.time(request.requestedStart)}`, name: pro.firstName })}
           </Notice>
         ))(openRequest(booking))}
+
+      {((request) =>
+        request === undefined || !active ? null : (
+          <Notice kind="quiet" icon="info" testId="declined-move">
+            {t('bk9.declinedMove', { when: `${format.weekdayDate(request.requestedStart)} · ${format.time(request.requestedStart)}`, name: pro.firstName })}
+          </Notice>
+        ))(declinedRequest(booking))}
 
       <section class="card" aria-label={t('bk8.summary')} data-testid="booking-card">
         <p class="meta strong">{format.weekdayDate(startsAt)}</p>
@@ -292,63 +357,73 @@ export function ManagePage({ token, booking }: Props): JSX.Element {
         <section class="card stack-sm" aria-labelledby="attend-title" data-testid="attend">
           <h2 id="attend-title" class="strong">{t('bk9.attend.title')}</h2>
           <p class="meta">{t('bk9.attend.text', { name: pro.firstName })}</p>
-          <div class="stack-sm">
-            <TextField
-              label={t('bk5.email')}
-              type="email"
-              inputMode="email"
-              autoComplete="email"
-              value={email}
-              optional
-              error={fieldErrors.email}
-              testId="attend-email"
-              onInput={(v) => {
-                setEmail(v);
-                setFieldErrors((prev) => ({ ...prev, email: undefined }));
-              }}
-            />
-            <TextField
-              label={t('bk9.attend.confirmEmail')}
-              type="email"
-              inputMode="email"
-              autoComplete="email"
-              value={confirmEmail}
-              optional
-              error={fieldErrors.confirmEmail}
-              testId="attend-confirm-email"
-              onInput={(v) => {
-                setConfirmEmail(v);
-                setFieldErrors((prev) => ({ ...prev, confirmEmail: undefined }));
-              }}
-            />
-            <PhoneField
-              label={t('bk5.phone')}
-              countryLabel={t('bk5.phoneCountry')}
-              country={phoneCountry}
-              input={phone}
-              defaultCountry={pro.regionCode}
-              error={fieldErrors.phone}
-              testId="attend-phone"
-              onChange={(c, p) => {
-                setPhoneCountry(c);
-                setPhone(p);
-                setFieldErrors((prev) => ({ ...prev, phone: undefined }));
-              }}
-            />
-            <TextField
-              label={t('bk9.attend.confirmPhone')}
-              type="tel"
-              inputMode="tel"
-              value={confirmPhone}
-              optional
-              error={fieldErrors.confirmPhone}
-              testId="attend-confirm-phone"
-              onInput={(v) => {
-                setConfirmPhone(v);
-                setFieldErrors((prev) => ({ ...prev, confirmPhone: undefined }));
-              }}
-            />
-          </div>
+          {known.hasEmail && known.hasPhone ? null : (
+            <div class="stack-sm">
+              {known.hasEmail ? null : (
+                <>
+                  <TextField
+                    label={t('bk5.email')}
+                    type="email"
+                    inputMode="email"
+                    autoComplete="email"
+                    value={email}
+                    optional
+                    error={fieldErrors.email}
+                    testId="attend-email"
+                    onInput={(v) => {
+                      setEmail(v);
+                      setFieldErrors((prev) => ({ ...prev, email: undefined }));
+                    }}
+                  />
+                  <TextField
+                    label={t('bk9.attend.confirmEmail')}
+                    type="email"
+                    inputMode="email"
+                    autoComplete="email"
+                    value={confirmEmail}
+                    optional
+                    error={fieldErrors.confirmEmail}
+                    testId="attend-confirm-email"
+                    onInput={(v) => {
+                      setConfirmEmail(v);
+                      setFieldErrors((prev) => ({ ...prev, confirmEmail: undefined }));
+                    }}
+                  />
+                </>
+              )}
+              {known.hasPhone ? null : (
+                <>
+                  <PhoneField
+                    label={t('bk5.phone')}
+                    countryLabel={t('bk5.phoneCountry')}
+                    country={phoneCountry}
+                    input={phone}
+                    defaultCountry={pro.regionCode}
+                    error={fieldErrors.phone}
+                    testId="attend-phone"
+                    onChange={(c, p) => {
+                      setPhoneCountry(c);
+                      setPhone(p);
+                      setFieldErrors((prev) => ({ ...prev, phone: undefined }));
+                    }}
+                  />
+                  <TextField
+                    label={t('bk9.attend.confirmPhone')}
+                    type="tel"
+                    inputMode="tel"
+                    value={confirmPhone}
+                    optional
+                    error={fieldErrors.confirmPhone}
+                    testId="attend-confirm-phone"
+                    onInput={(v) => {
+                      setConfirmPhone(v);
+                      setFieldErrors((prev) => ({ ...prev, confirmPhone: undefined }));
+                    }}
+                  />
+                </>
+              )}
+            </div>
+          )}
           <div class="row-flex">
             <Button inline busy={busy} onClick={() => { void confirmPresence(); }} testId="attend-yes">{t('bk9.attend.yes')}</Button>
             <Button inline variant="secondary" onClick={() => { setAttend('no'); }} testId="attend-no">{t('bk9.attend.no')}</Button>
@@ -378,7 +453,7 @@ export function ManagePage({ token, booking }: Props): JSX.Element {
           </p>
           <div class="chips" role="group" aria-label={t('bk9.late.title')}>
             {LATE_MINUTES.map((minutes) => (
-              <Chip key={minutes} pressed={late === minutes} testId={`late-${minutes}`} onToggle={() => { void reportLate(minutes); }}>
+              <Chip key={minutes} pressed={late === minutes} disabled={busy} testId={`late-${minutes}`} onToggle={() => { void reportLate(minutes); }}>
                 {format.minutes(minutes)}
               </Chip>
             ))}
@@ -392,6 +467,16 @@ export function ManagePage({ token, booking }: Props): JSX.Element {
         <section class="card stack-sm" data-testid="cancelled">
           <h2 class="strong">{booking.status === 'declined' ? t('bk9.declinedTitle') : t('bk9.cancelledTitle')}</h2>
           <p class="meta">{booking.status === 'cancelledByClient' ? t('bk9.cancelledText', { name: pro.firstName }) : t('bk9.cancelledByProText', { name: pro.firstName })}</p>
+          <Link to={manageRoute(token, 'rebook')} class="btn btn-primary" testId="book-again">
+            {t('bk9.bookAgain')}
+          </Link>
+        </section>
+      ) : null}
+
+      {missed ? (
+        <section class="card stack-sm" data-testid="missed">
+          <h2 class="strong">{t('bk9.missedTitle')}</h2>
+          <p class="meta">{t('bk9.missedText')}</p>
           <Link to={manageRoute(token, 'rebook')} class="btn btn-primary" testId="book-again">
             {t('bk9.bookAgain')}
           </Link>
@@ -414,6 +499,16 @@ export function ManagePage({ token, booking }: Props): JSX.Element {
         </Link>
       ) : null}
 
+      {isOver(booking) ? (
+        <section class="card stack-sm" aria-labelledby="next-title" data-testid="book-next">
+          <h2 id="next-title" class="strong">{t('bk9.next.title')}</h2>
+          <p class="meta">{t('bk9.next.text')}</p>
+          <Link to={manageRoute(token, 'rebook')} class="btn btn-primary" testId="book-again">
+            {t('cl2.bookAgain')}
+          </Link>
+        </section>
+      ) : null}
+
       {active && booking.intakeRequired ? (
         <Link to={manageRoute(token, 'form')} class="card list-row" testId="health-form">
           <span class="grow">
@@ -426,27 +521,12 @@ export function ManagePage({ token, booking }: Props): JSX.Element {
 
       {active ? <BookingRules policy={policy} professionalFirstName={pro.firstName} /> : null}
 
-      {(() => {
-        const url = message('wa.hello');
-        return url === null ? null : (
-          <ExternalLink href={url} class="card list-row" testId="message-pro">
-            <Avatar name={pro.displayName} photo={pro.photo} />
-            <span class="grow">
-              <b class="strong">{t('bk9.questions', { name: pro.firstName })}</b>
-              <span class="sub">{t('bk9.messageWa')}</span>
-            </span>
-            <Icon name="chevron" class="icon-quiet" />
-          </ExternalLink>
-        );
-      })()}
-
       <p class="center">
         <Link to={manageRoute(token, 'data')} class="link-button" testId="my-data">
           {t('bk9.myData')}
         </Link>
       </p>
       <ForgetDevice slug={booking.slug} />
-      <Footer />
       <CalendarSheet
         open={calendarOpen}
         onClose={() => { setCalendarOpen(false); }}

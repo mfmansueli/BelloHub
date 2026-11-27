@@ -25,7 +25,7 @@
    "Salute e consensi",
    "Santé et consentements",
    "Gesundheit und Einwilligungen",
-   "Sağlık ve onaylar",
+   "Sağlık ve onamlar",
    "Kesehatan dan persetujuan",
    "स्वास्थ्य और सहमतियाँ",
    "الصحة والموافقات"
@@ -57,7 +57,7 @@
    "Consensi",
    "Consentements",
    "Einwilligungen",
-   "Onaylar",
+   "Onamlar",
    "Persetujuan",
    "सहमतियाँ",
    "الموافقات"
@@ -73,9 +73,9 @@
    "Registro del patch test",
    "Journal des tests cutanés",
    "Allergietest-Protokoll",
-   "Yama testi kaydı",
-   "Catatan uji tempel",
-   "पैच टेस्ट लॉग",
+   "Alerji testi kaydı",
+   "Catatan uji alergi",
+   "एलर्जी टेस्ट लॉग",
    "سجل اختبار الحساسية"
   ],
   [
@@ -265,12 +265,12 @@
    "health.review.undated",
    "Shown when a form has no date to count the review from",
    "This form has no date.",
-   "Esta ficha não tem data.",
-   "Esta ficha não tem data.",
-   "Esta ficha no tiene fecha.",
-   "Esta ficha no tiene fecha.",
-   "Questa scheda non ha una data.",
-   "Cette fiche n'a pas de date.",
+   "Esta ficha de saúde não tem data.",
+   "Esta ficha de saúde não tem data.",
+   "Esta ficha de salud no tiene fecha.",
+   "Esta ficha de salud no tiene fecha.",
+   "Questa scheda sanitaria non ha una data.",
+   "Cette fiche santé n'a pas de date.",
    "Dieser Fragebogen hat kein Datum.",
    "Bu formda tarih yok.",
    "Formulir ini tidak memiliki tanggal.",
@@ -368,7 +368,7 @@
    "Ha risposto un genitore o tutore. Annota il suo consenso nell’elenco dei consensi.",
    "Un parent ou tuteur a répondu. Notez son consentement dans la liste des consentements.",
    "Ein Elternteil oder eine erziehungsberechtigte Person hat geantwortet. Vermerke die Einwilligung in der Liste der Einwilligungen.",
-   "Bir ebeveyn veya veli yanıtladı. Onayını onaylar listesine not edin.",
+   "Bir ebeveyn veya veli yanıtladı. Onamını Onamlar listesine not edin.",
    "Orang tua atau wali yang menjawab. Catat persetujuannya di daftar persetujuan.",
    "माता-पिता या अभिभावक ने उत्तर दिया। उनकी सहमति सहमतियों की सूची में नोट करें।",
    "أجاب أحد الوالدين أو ولي الأمر. دوّني موافقته في قائمة الموافقات."
@@ -400,9 +400,9 @@
    "Consenso al trattamento",
    "Consentement au soin",
    "Behandlungseinwilligung",
-   "Uygulama onayı",
+   "Uygulama onamı",
    "Persetujuan perawatan",
-   "उपचार सहमति",
+   "ट्रीटमेंट की सहमति",
    "موافقة العلاج"
   ],
   [
@@ -416,7 +416,7 @@
    "Consenso alle foto",
    "Consentement photos",
    "Fotoeinwilligung",
-   "Fotoğraf onayı",
+   "Fotoğraf onamı",
    "Persetujuan foto",
    "फ़ोटो सहमति",
    "موافقة الصور"
@@ -432,7 +432,7 @@
    "Consenso del tutore",
    "Consentement du tuteur",
    "Einwilligung der Erziehungsberechtigten",
-   "Veli onayı",
+   "Veli onamı",
    "Persetujuan wali",
    "अभिभावक सहमति",
    "موافقة ولي الأمر"
@@ -448,7 +448,7 @@
    "Apre questa voce di consenso.",
    "Ouvre cet enregistrement de consentement.",
    "Öffnet diesen Einwilligungseintrag.",
-   "Bu onay kaydını açar.",
+   "Bu onam kaydını açar.",
    "Membuka catatan persetujuan ini.",
    "यह सहमति रिकॉर्ड खोलता है।",
    "يفتح سجل الموافقة هذا."
@@ -456,15 +456,15 @@
   [
    "health.consent.empty",
    "Empty state of the consents list.",
-   "No consent recorded yet. Note here what she signed with you; the paper stays with you.",
-   "Nenhum consentimento registrado. Anote aqui o que ela assinou com você; o papel fica com você.",
-   "Nenhum consentimento registado. Anote aqui o que ela assinou consigo; o papel fica consigo.",
+   "No consent recorded yet. Note here what the client signed with you; the paper stays with you.",
+   "Nenhum consentimento registrado. Anote aqui o que o cliente assinou com você; o papel fica com você.",
+   "Nenhum consentimento registado. Anote aqui o que o cliente assinou consigo; o papel fica consigo.",
    "Aún no hay consentimientos registrados. Anota aquí lo que firmó contigo; el papel se queda contigo.",
    "Aún no hay consentimientos registrados. Anota aquí lo que firmó contigo; el papel se queda contigo.",
    "Nessun consenso registrato. Annota qui cosa ha firmato con te; il foglio resta a te.",
-   "Aucun consentement enregistré. Notez ici ce qu’elle a signé avec vous ; le papier reste chez vous.",
+   "Aucun consentement enregistré. Notez ici ce que le client a signé avec vous ; le papier reste chez vous.",
    "Noch keine Einwilligung vermerkt. Halte hier fest, was bei dir unterschrieben wurde; das Papier bleibt bei dir.",
-   "Henüz onay kaydı yok. Sizinle imzaladıklarını buraya not edin; kâğıt sizde kalır.",
+   "Henüz onam kaydı yok. Sizinle imzaladıklarını buraya not edin; kâğıt sizde kalır.",
    "Belum ada persetujuan tercatat. Catat di sini apa yang ia tanda tangani bersama kamu; kertasnya tetap pada kamu.",
    "अभी कोई सहमति दर्ज नहीं है। उसने आपके साथ जो हस्ताक्षर किए, यहाँ नोट करें; कागज़ आपके पास रहता है।",
    "لم تُسجَّل أي موافقة بعد. دوّني هنا ما وقّعته معك؛ تبقى الورقة لديك."
@@ -535,9 +535,9 @@
    "Nessun patch test registrato.",
    "Aucun test cutané enregistré.",
    "Noch kein Allergietest erfasst.",
-   "Henüz yama testi yok.",
-   "Belum ada uji tempel.",
-   "अभी कोई पैच टेस्ट नहीं है।",
+   "Henüz alerji testi yok.",
+   "Belum ada uji alergi.",
+   "अभी कोई एलर्जी टेस्ट नहीं है।",
    "لا توجد اختبارات حساسية بعد."
   ],
   [
@@ -551,9 +551,9 @@
    "Registra patch test",
    "Enregistrer un test cutané",
    "Allergietest erfassen",
-   "Yama testi kaydet",
-   "Catat uji tempel",
-   "पैच टेस्ट दर्ज करें",
+   "Alerji testi kaydet",
+   "Catat uji alergi",
+   "एलर्जी टेस्ट दर्ज करें",
    "تسجيل اختبار حساسية"
   ],
   [
@@ -640,7 +640,7 @@
    "health.error.load",
    "Error state of 4.5",
    "Could not load the health record. Try again.",
-   "Não foi possível carregar o registro de saúde. Tente de novo.",
+   "Não foi possível carregar as informações de saúde. Tente de novo.",
    "Não foi possível carregar o registo de saúde. Tente novamente.",
    "No se pudo cargar el registro de salud. Inténtalo de nuevo.",
    "No se pudo cargar el registro de salud. Inténtalo de nuevo.",
@@ -650,7 +650,7 @@
    "Sağlık kaydı yüklenemedi. Tekrar deneyin.",
    "Catatan kesehatan tidak dapat dimuat. Coba lagi.",
    "स्वास्थ्य रिकॉर्ड लोड नहीं हो सका। फिर कोशिश करें।",
-   "تعذّر تحميل السجل الصحي. حاول مرة أخرى."
+   "تعذّر تحميل السجل الصحي. يُرجى المحاولة مرة أخرى."
   ],
   [
    "health.error.save",
@@ -665,8 +665,8 @@
    "Speichern nicht möglich. Es ging nichts verloren, versuche es erneut.",
    "Kaydedilemedi. Hiçbir şey kaybolmadı, tekrar deneyin.",
    "Tidak dapat menyimpan. Tidak ada yang hilang, coba lagi.",
-   "सेव नहीं हो सका। कुछ खोया नहीं है, फिर कोशिश करें।",
-   "تعذّر الحفظ. لم يضع شيء، حاول مرة أخرى."
+   "सहेजा नहीं जा सका। कुछ खोया नहीं है, फिर कोशिश करें।",
+   "تعذّر الحفظ. لم يضع شيء، يُرجى المحاولة مرة أخرى."
   ],
   [
    "health.retry",
@@ -839,26 +839,26 @@
    "Salva patch test",
    "Enregistrer le test cutané",
    "Allergietest speichern",
-   "Yama testini kaydet",
-   "Simpan uji tempel",
-   "पैच टेस्ट सेव करें",
+   "Alerji testini kaydet",
+   "Simpan uji alergi",
+   "एलर्जी टेस्ट सहेजें",
    "حفظ اختبار الحساسية"
   ],
   [
    "formTemplates.title",
-   "Title of screen 6.14: the forms the professional's clients fill in",
-   "Client forms",
-   "Fichas dos clientes",
-   "Fichas dos clientes",
-   "Fichas de clientes",
-   "Fichas de clientes",
-   "Schede dei clienti",
-   "Fiches clients",
-   "Formulare für Kundschaft",
-   "Müşteri formları",
-   "Formulir klien",
-   "क्लाइंट फ़ॉर्म",
-   "نماذج العملاء"
+   "Title of screen 6.14 (More > Forms, the same word as more.row.forms): the forms the professional's clients fill in. No client term in the title (C0-3), so it reads right for patients and students too.",
+   "Forms",
+   "Formulários",
+   "Formulários",
+   "Formularios",
+   "Formularios",
+   "Moduli",
+   "Formulaires",
+   "Formulare",
+   "Formlar",
+   "Formulir",
+   "फ़ॉर्म",
+   "النماذج"
   ],
   [
    "formTemplates.subtitle",
@@ -868,13 +868,13 @@
    "O que pergunta antes da primeira visita e de quanto em quanto tempo volta a perguntar.",
    "Lo que preguntas antes de la primera visita y cada cuánto lo vuelves a preguntar.",
    "Lo que preguntas antes de la primera visita y cada cuánto lo vuelves a preguntar.",
-   "Cosa chiedi prima della prima visita e ogni quanto lo chiedi di nuovo.",
+   "Cosa chiedi prima del primo appuntamento e ogni quanto lo chiedi di nuovo.",
    "Ce que vous demandez avant la première visite et à quelle fréquence vous le redemandez.",
    "Was du vor dem ersten Besuch abfragst und wie oft du erneut fragst.",
    "İlk ziyaretten önce sorduklarınız ve ne sıklıkla yeniden sorduğunuz.",
    "Apa yang kamu tanyakan sebelum kunjungan pertama dan seberapa sering kamu menanyakannya lagi.",
    "पहली विज़िट से पहले आप क्या पूछते हैं, और कितनी बार दोबारा पूछते हैं।",
-   "ما تسأل عنه قبل الزيارة الأولى، وكم مرة تسأل من جديد."
+   "ما يُسأل عنه قبل الزيارة الأولى، وكل كم يُعاد السؤال."
   ],
   [
    "formTemplates.section.questions",
@@ -967,12 +967,12 @@
    "formTemplates.versionNote",
    "Footnote of 6.14: editing questions creates a new version",
    "Changing the questions starts a new version. Forms already filled in stay as they were.",
-   "Mudar as perguntas cria uma nova versão. As fichas já preenchidas continuam como estavam.",
-   "Alterar as perguntas cria uma nova versão. As fichas já preenchidas mantêm-se como estavam.",
-   "Cambiar las preguntas crea una versión nueva. Las fichas ya llenadas se quedan como estaban.",
-   "Cambiar las preguntas crea una versión nueva. Las fichas ya rellenadas quedan como estaban.",
-   "Cambiare le domande crea una nuova versione. Le schede già compilate restano com'erano.",
-   "Modifier les questions crée une nouvelle version. Les fiches déjà remplies restent telles quelles.",
+   "Mudar as perguntas cria uma nova versão. Os formulários já preenchidos continuam como estavam.",
+   "Alterar as perguntas cria uma nova versão. Os formulários já preenchidos mantêm-se como estavam.",
+   "Cambiar las preguntas crea una versión nueva. Los formularios ya llenados se quedan como estaban.",
+   "Cambiar las preguntas crea una versión nueva. Los formularios ya rellenados quedan como estaban.",
+   "Cambiare le domande crea una nuova versione. I moduli già compilati restano com'erano.",
+   "Modifier les questions crée une nouvelle version. Les formulaires déjà remplis restent tels quels.",
    "Wenn du die Fragen änderst, entsteht eine neue Version. Bereits ausgefüllte Fragebögen bleiben unverändert.",
    "Soruları değiştirmek yeni bir sürüm oluşturur. Daha önce doldurulmuş formlar olduğu gibi kalır.",
    "Mengubah pertanyaan membuat versi baru. Formulir yang sudah diisi tetap seperti semula.",
@@ -1008,7 +1008,7 @@
    "Änderungen speichern",
    "Değişiklikleri kaydet",
    "Simpan perubahan",
-   "बदलाव सेव करें",
+   "बदलाव सहेजें",
    "حفظ التغييرات"
   ],
   [
@@ -1024,7 +1024,7 @@
    "Gespeichert",
    "Kaydedildi",
    "Tersimpan",
-   "सेव हो गया",
+   "सहेज लिया गया",
    "تم الحفظ"
   ],
   [
@@ -1046,18 +1046,18 @@
   [
    "formTemplates.error.load",
    "Error state of 6.14",
-   "Could not load the client forms. Try again.",
-   "Não foi possível carregar as fichas dos clientes. Tente de novo.",
-   "Não foi possível carregar as fichas dos clientes. Tente novamente.",
-   "No se pudieron cargar las fichas de clientes. Inténtalo de nuevo.",
-   "No se pudieron cargar las fichas de clientes. Inténtalo de nuevo.",
-   "Impossibile caricare le schede dei clienti. Riprova.",
-   "Impossible de charger les fiches clients. Réessayez.",
-   "Die Formulare konnten nicht geladen werden. Versuche es erneut.",
-   "Müşteri formları yüklenemedi. Tekrar deneyin.",
-   "Formulir klien tidak dapat dimuat. Coba lagi.",
-   "क्लाइंट फ़ॉर्म लोड नहीं हो सके। फिर कोशिश करें।",
-   "تعذّر تحميل نماذج العملاء. حاول مرة أخرى."
+   "Could not load the forms. Try again.",
+   "Não foi possível carregar os formulários. Tente de novo.",
+   "Não foi possível carregar os formulários. Tente novamente.",
+   "No se pudieron cargar los formularios. Inténtalo de nuevo.",
+   "No se han podido cargar los formularios. Inténtalo de nuevo.",
+   "Impossibile caricare i moduli. Riprova.",
+   "Impossible de charger les formulaires. Réessayez.",
+   "Die Formulare konnten nicht geladen werden. Versuch es noch einmal.",
+   "Formlar yüklenemedi. Tekrar deneyin.",
+   "Formulir tidak dapat dimuat. Coba lagi.",
+   "फ़ॉर्म लोड नहीं हो सके। फिर कोशिश करें।",
+   "تعذّر تحميل النماذج. يُرجى المحاولة مرة أخرى."
   ],
   [
    "health.consent.other",
@@ -1070,7 +1070,7 @@
    "Altro consenso",
    "Autre consentement",
    "Andere Einwilligung",
-   "Diğer onay",
+   "Diğer onam",
    "Persetujuan lain",
    "अन्य सहमति",
    "موافقة أخرى"
@@ -1086,7 +1086,7 @@
    "Aggiungi consenso",
    "Ajouter un consentement",
    "Einwilligung hinzufügen",
-   "Onay ekle",
+   "Onam ekle",
    "Tambah persetujuan",
    "सहमति जोड़ें",
    "إضافة موافقة"
@@ -1261,15 +1261,15 @@
   [
    "health.consent.footnote",
    "Footnote under the consents list (D55).",
-   "Your own record: what she signed with you, on paper. The app has no consent text and asks for no signature.",
-   "Seu registro pessoal: o que ela assinou com você, em papel. O app não tem texto de consentimento nem pede assinatura.",
-   "O seu registo pessoal: o que ela assinou consigo, em papel. A app não tem texto de consentimento nem pede assinatura.",
+   "Your own record: what the client signed with you, on paper. The app has no consent text and asks for no signature.",
+   "Seu registro pessoal: o que o cliente assinou com você, em papel. O app não tem texto de consentimento nem pede assinatura.",
+   "O seu registo pessoal: o que o cliente assinou consigo, em papel. A app não tem texto de consentimento nem pede assinatura.",
    "Tu registro personal: lo que firmó contigo, en papel. La app no tiene texto de consentimiento ni pide firma.",
    "Tu registro personal: lo que firmó contigo, en papel. La app no tiene texto de consentimiento ni pide firma.",
    "Il tuo registro: cosa ha firmato con te, su carta. L’app non ha testi di consenso e non chiede firme.",
-   "Votre registre : ce qu’elle a signé avec vous, sur papier. L’app n’a aucun texte de consentement et ne demande aucune signature.",
+   "Votre registre : ce que le client a signé avec vous, sur papier. L’app n’a aucun texte de consentement et ne demande aucune signature.",
    "Deine eigene Übersicht: was bei dir auf Papier unterschrieben wurde. Die App hat keinen Einwilligungstext und verlangt keine Unterschrift.",
-   "Kendi kaydınız: sizinle kâğıt üzerinde imzaladıkları. Uygulamada onay metni yoktur ve imza istenmez.",
+   "Kendi kaydınız: sizinle kâğıt üzerinde imzaladıkları. Uygulamada onam metni yoktur ve imza istenmez.",
    "Catatan kamu sendiri: apa yang ia tanda tangani bersama kamu, di atas kertas. Aplikasi tidak memiliki teks persetujuan dan tidak meminta tanda tangan.",
    "आपका अपना रिकॉर्ड: उसने आपके साथ कागज़ पर जो हस्ताक्षर किए। ऐप में कोई सहमति पाठ नहीं है और कोई हस्ताक्षर नहीं माँगा जाता।",
    "سجلك الخاص: ما وقّعته معك على الورق. لا يحتوي التطبيق على نص موافقة ولا يطلب توقيعًا."
@@ -1285,7 +1285,7 @@
    "Nuovo consenso",
    "Nouveau consentement",
    "Neue Einwilligung",
-   "Yeni onay",
+   "Yeni onam",
    "Persetujuan baru",
    "नई सहमति",
    "موافقة جديدة"
@@ -1301,26 +1301,10 @@
    "Consenso",
    "Consentement",
    "Einwilligung",
-   "Onay",
+   "Onam",
    "Persetujuan",
    "सहमति",
    "موافقة"
-  ],
-  [
-   "consent.subtitle",
-   "Subtitle of the consent sheet (D55).",
-   "For your own control. The signed paper stays with you; what you note here never leaves this iPhone.",
-   "Para o seu controle. O papel assinado fica com você; o que anotar aqui nunca sai deste iPhone.",
-   "Para o seu controlo. O papel assinado fica consigo; o que anotar aqui nunca sai deste iPhone.",
-   "Para tu control. El papel firmado se queda contigo; lo que anotes aquí nunca sale de este iPhone.",
-   "Para tu control. El papel firmado se queda contigo; lo que anotes aquí nunca sale de este iPhone.",
-   "Per il tuo controllo. Il foglio firmato resta a te; ciò che annoti qui non esce mai da questo iPhone.",
-   "Pour votre suivi. Le papier signé reste chez vous ; ce que vous notez ici ne quitte jamais cet iPhone.",
-   "Für deine eigene Übersicht. Das unterschriebene Papier bleibt bei dir; was du hier vermerkst, verlässt dieses iPhone nie.",
-   "Kendi kontrolünüz için. İmzalı kâğıt sizde kalır; buraya not ettikleriniz bu iPhone’dan asla çıkmaz.",
-   "Untuk kontrol kamu sendiri. Kertas yang ditandatangani tetap pada kamu; apa yang kamu catat di sini tidak pernah keluar dari iPhone ini.",
-   "आपके अपने नियंत्रण के लिए। हस्ताक्षरित कागज़ आपके पास रहता है; यहाँ नोट की गई बात इस iPhone से कभी बाहर नहीं जाती।",
-   "لمتابعتك الخاصة. تبقى الورقة الموقَّعة لديك؛ وما تدوّنينه هنا لا يغادر هذا الـ iPhone أبدًا."
   ],
   [
    "consent.kind",
@@ -1389,13 +1373,13 @@
   [
    "consent.signed.subtitle",
    "Line under the signed switch.",
-   "She signed the paper with you",
-   "Ela assinou o papel com você",
-   "Ela assinou o papel consigo",
+   "Signed on paper with you",
+   "Assinado em papel com você",
+   "Assinado em papel consigo",
    "Firmó el papel contigo",
    "Firmó el papel contigo",
    "Ha firmato il foglio con te",
-   "Elle a signé le papier avec vous",
+   "Signé sur papier avec vous",
    "Das Papier wurde bei dir unterschrieben",
    "Kâğıdı sizinle imzaladı",
    "Ia menandatangani kertas bersama kamu",
@@ -1449,22 +1433,6 @@
    "Foto atau berkas kertas yang ditandatangani",
    "हस्ताक्षरित कागज़ की फ़ोटो या फ़ाइल",
    "صورة أو ملف للورقة الموقَّعة"
-  ],
-  [
-   "consent.document.hint",
-   "Hint in the document section.",
-   "Optional. Kept encrypted on this iPhone, like a treatment photo.",
-   "Opcional. Fica criptografado neste iPhone, como uma foto de tratamento.",
-   "Opcional. Fica cifrado neste iPhone, como uma fotografia de tratamento.",
-   "Opcional. Se guarda cifrado en este iPhone, como una foto de tratamiento.",
-   "Opcional. Se guarda cifrado en este iPhone, como una foto de tratamiento.",
-   "Facoltativo. Resta cifrato su questo iPhone, come una foto del trattamento.",
-   "Facultatif. Conservé chiffré sur cet iPhone, comme une photo de soin.",
-   "Optional. Bleibt verschlüsselt auf diesem iPhone, wie ein Behandlungsfoto.",
-   "İsteğe bağlı. Bu iPhone’da şifreli olarak saklanır, bir uygulama fotoğrafı gibi.",
-   "Opsional. Disimpan terenkripsi di iPhone ini, seperti foto perawatan.",
-   "वैकल्पिक। इस iPhone पर एन्क्रिप्टेड रखा जाता है, उपचार की फ़ोटो की तरह।",
-   "اختياري. يُحفظ مشفّرًا على هذا الـ iPhone، مثل صورة العلاج."
   ],
   [
    "consent.document.addPhoto",
@@ -1560,7 +1528,7 @@
    "Bu fotoğraf veya dosya kullanılamadı. Başka birini deneyin.",
    "Foto atau berkas ini tidak dapat digunakan. Coba yang lain.",
    "यह फ़ोटो या फ़ाइल उपयोग नहीं की जा सकी। कोई और आज़माएँ।",
-   "تعذّر استخدام هذه الصورة أو هذا الملف. جرّبي غيره."
+   "تعذّر استخدام هذه الصورة أو هذا الملف. يمكن تجربة غيره."
   ],
   [
    "consent.document.tooLarge",
@@ -1589,7 +1557,7 @@
    "Salva consenso",
    "Enregistrer le consentement",
    "Einwilligung speichern",
-   "Onayı kaydet",
+   "Onamı kaydet",
    "Simpan persetujuan",
    "सहमति सहेजें",
    "حفظ الموافقة"
@@ -1605,7 +1573,7 @@
    "Elimina consenso",
    "Supprimer le consentement",
    "Einwilligung löschen",
-   "Onayı sil",
+   "Onamı sil",
    "Hapus persetujuan",
    "सहमति हटाएँ",
    "حذف الموافقة"
@@ -1621,10 +1589,10 @@
    "Eliminare questa voce di consenso? Anche la foto o il file conservato viene eliminato.",
    "Supprimer cet enregistrement de consentement ? La photo ou le fichier conservé est supprimé aussi.",
    "Diesen Einwilligungseintrag löschen? Das dazu hinterlegte Foto oder die Datei wird ebenfalls gelöscht.",
-   "Bu onay kaydı silinsin mi? Onunla saklanan fotoğraf veya dosya da silinir.",
+   "Bu onam kaydı silinsin mi? Onunla saklanan fotoğraf veya dosya da silinir.",
    "Hapus catatan persetujuan ini? Foto atau berkas yang disimpan bersamanya juga dihapus.",
    "यह सहमति रिकॉर्ड हटाएँ? इसके साथ रखी फ़ोटो या फ़ाइल भी हट जाएगी।",
-   "هل تريدين حذف سجل الموافقة هذا؟ ستُحذف معه الصورة أو الملف المحفوظ أيضًا."
+   "حذف سجل الموافقة هذا؟ ستُحذف معه الصورة أو الملف المحفوظ أيضًا."
   ]
  ]
 }

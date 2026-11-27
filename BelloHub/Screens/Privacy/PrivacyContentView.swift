@@ -5,23 +5,35 @@
 
 import SwiftUI
 
-/// Where her data lives (this iPhone, her iCloud, the booking server), the recovery key with its status, the lock
-/// and its timing, photos, lock-screen names, the export, retention, the legal texts and the no-analytics promise.
+/// Where her data lives (this iPhone, her iCloud, the booking server), the lock and its timing, photos, lock-screen
+/// names, the export, retention, Advanced (the optional backup key with no status or warning, D63, and Replace form
+/// key, `PrivacyAdvancedSection`), the legal texts and the no-analytics promise.
 struct PrivacyContentView: View {
     @State private var viewModel: PrivacyViewModel
     /// The key id of her booking-form key (docs/06 section 3.2): the page shows the same code in its footer, so she
     /// can check that her clients seal their forms to this iPhone's key. Nil while the vault is locked.
     private let inboxKeyID: String?
+    /// For "Replace form key"; nil in previews without a booking server.
+    private let publishing: PublishingService?
 
     @Environment(\.locale) private var locale
+    /// Optional so previews without the tab router still build; the app always provides one.
+    @Environment(MainNavigation.self) private var navigation: MainNavigation?
+    /// "Export or delete one client's data": the client picker, then that client's Edit (PRIV-03).
+    @State private var picksClient = false
+    /// The data requests she answered (JOURNEY-01); optional so previews without the mailbox still build.
+    @Environment(MailboxService.self) private var mailbox: MailboxService?
+    /// The vault's iCloud sync (D102); optional so previews without it still build, and then read as not syncing.
+    @Environment(SyncStatusService.self) private var iCloud: SyncStatusService?
 
     init(
-        lock: AppLockService, recoveryKey: RecoveryKeyService, notifications: NotificationSettingsService,
-        localization: AppLocalization, inboxKeyID: String? = nil
+        lock: AppLockService, notifications: NotificationSettingsService, localization: AppLocalization,
+        inboxKeyID: String? = nil, publishing: PublishingService? = nil
     ) {
         self.inboxKeyID = inboxKeyID
+        self.publishing = publishing
         _viewModel = State(initialValue: PrivacyViewModel(
-            lock: lock, recoveryKey: recoveryKey, notifications: notifications, localization: localization
+            lock: lock, notifications: notifications, localization: localization
         ))
     }
 
@@ -32,10 +44,10 @@ struct PrivacyContentView: View {
             VStack(alignment: .leading, spacing: Spacing.lg) {
                 Text("privacy.subtitle").font(Typography.body).foregroundStyle(Palette.ink2)
                 whereData
-                recoveryKey
                 lockSection
                 photosAndNames
                 clientData
+                PrivacyAdvancedSection(publishing: publishing, showsReplace: inboxKeyID != nil)
                 legal
             }
             .padding(.horizontal, Spacing.gutter)
@@ -45,6 +57,9 @@ struct PrivacyContentView: View {
         .background(Palette.bg)
         .navigationTitle(Text("privacy.title"))
         .navigationBarTitleDisplayMode(.inline)
+        .sheet(isPresented: $picksClient) {
+            ClientPickerSheet { client in navigation?.openClientEdit(client.id) }
+        }
         .sheet(isPresented: Binding(
             get: { viewModel.openedNotice != nil }, set: { if !$0 { viewModel.closeNotice() } }
         )) {
@@ -58,22 +73,37 @@ struct PrivacyContentView: View {
 
     private var whereData: some View {
         SettingsSection(title: "privacy.section.where") {
-            ListCard(dividerInset: 72) {
-                MoreRow(icon: .phone, tint: .sage, title: Text("privacy.where.phone"),
-                        subtitle: Text("privacy.where.phone.subtitle"))
-                MoreRow(icon: .cloud, tint: .peach, title: Text("privacy.where.icloud"),
-                        subtitle: Text("privacy.where.icloud.subtitle"))
-                MoreRow(icon: .globe, tint: .rose, title: Text("privacy.where.servers"),
-                        subtitle: Text("privacy.where.servers.subtitle"))
-                MoreRow(icon: .shield, tint: .sage, title: Text("privacy.where.analytics"),
-                        subtitle: Text("privacy.where.analytics.subtitle"))
-                if let inboxKeyID {
-                    MoreRow(icon: .lock, tint: .neutral, title: Text("privacy.inboxKey.title"),
-                            subtitle: Text(inboxKeyLine(inboxKeyID)))
-                        .accessibilityIdentifier("privacy.inboxKeyRow")
-                }
+            VStack(alignment: .leading, spacing: Spacing.row) {
+                whereCard
+                // How the iCloud copy is protected, whatever the sync is doing (D102, docs/06 section 4).
+                Text("privacy.where.icloud.note").font(Typography.footnote).foregroundStyle(Palette.ink2)
             }
         }
+    }
+
+    private var whereCard: some View {
+        ListCard(dividerInset: 72) {
+            MoreRow(icon: .phone, tint: .sage, title: Text("privacy.where.phone"),
+                    subtitle: Text("privacy.where.phone.subtitle"))
+            MoreRow(icon: .cloud, tint: .peach, title: Text("privacy.where.icloud"),
+                    subtitle: Text(iCloudLine))
+                .accessibilityIdentifier("privacy.icloudRow")
+            MoreRow(icon: .globe, tint: .rose, title: Text("privacy.where.servers"),
+                    subtitle: Text("privacy.where.servers.subtitle"))
+            MoreRow(icon: .shield, tint: .sage, title: Text("privacy.where.analytics"),
+                    subtitle: Text("privacy.where.analytics.subtitle"))
+            if let inboxKeyID {
+                MoreRow(icon: .lock, tint: .neutral, title: Text("privacy.inboxKey.title"),
+                        subtitle: Text(inboxKeyLine(inboxKeyID)))
+                    .accessibilityIdentifier("privacy.inboxKeyRow")
+            }
+        }
+    }
+
+    /// "Up to date", "Your iCloud storage is full…": the sync as it is now (docs/13 flow 19).
+    private var iCloudLine: LocalizedStringResource {
+        LocalizedStringResource(String.LocalizationValue(ICloudSyncLines.privacyKey(iCloud?.status ?? .localOnly)))
+            .localized(in: locale)
     }
 
     /// "Form key Qx9fT2mA7Hk. Your booking form shows the same code at the bottom."
@@ -84,19 +114,6 @@ struct PrivacyContentView: View {
             Form key \(keyID). Your booking form shows the same code at the bottom.
             """
         ).localized(in: locale)
-    }
-
-    private var recoveryKey: some View {
-        ListCard(dividerInset: 72) {
-            NavigationLink(value: MoreRoute.recoveryKey) {
-                MoreRow(
-                    icon: .key, tint: .sage, title: Text("privacy.recoveryKey"), subtitle: recoveryLine,
-                    showsChevron: true
-                )
-            }
-            .buttonStyle(.plain)
-            .accessibilityIdentifier("privacy.recoveryKeyRow")
-        }
     }
 
     private var lockSection: some View {
@@ -148,12 +165,20 @@ struct PrivacyContentView: View {
                     }
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("privacy.exportAllRow")
-                    MoreRow(icon: .user, tint: .neutral, title: Text("privacy.perClient"),
-                            subtitle: Text("privacy.perClient.subtitle"))
+                    Button { picksClient = true } label: {
+                        MoreRow(icon: .user, tint: .neutral, title: Text("privacy.perClient"),
+                                subtitle: Text("privacy.perClient.subtitle"), showsChevron: true)
+                    }
+                    .buttonStyle(.plain)
+                    .disabled(navigation == nil)
+                    .accessibilityIdentifier("privacy.perClientRow")
                     MoreRow(icon: .clock, tint: .neutral, title: Text("privacy.retention"),
                             subtitle: Text("privacy.retention.subtitle"))
                 }
                 Text("privacy.clientData.note").font(Typography.footnote).foregroundStyle(Palette.ink2)
+                if let answered = mailbox?.answeredRequests, !answered.isEmpty {
+                    AnsweredRequestsList(requests: answered)
+                }
             }
         }
     }
@@ -165,7 +190,7 @@ struct PrivacyContentView: View {
                     ErrorNotice(message: message).accessibilityIdentifier("privacy.legalError")
                 }
                 ListCard(dividerInset: 72) {
-                    ForEach(LegalNotice.allCases) { notice in
+                    ForEach(LegalNotice.offered(in: viewModel.localization)) { notice in
                         Button { viewModel.open(notice) } label: {
                             MoreRow(icon: .document, tint: .neutral, title: Text(notice.title), showsChevron: true)
                         }
@@ -177,18 +202,6 @@ struct PrivacyContentView: View {
     }
 
     // MARK: - Texts
-
-    private var recoveryLine: Text {
-        let formatters = Formatters(locale: locale, timeZone: .current, currencyCode: "EUR")
-        switch PrivacySummary.recoveryLine(viewModel.recoveryStatus, formatters: formatters) {
-        case .notSaved:
-            return Text("privacy.recoveryKey.notSaved")
-        case .saved(let dateText):
-            return Text(LocalizedStringResource(
-                "privacy.recoveryKey.savedOn", defaultValue: "Saved on \(dateText)"
-            ).localized(in: locale))
-        }
-    }
 
     private var lockTitle: LocalizedStringResource {
         switch viewModel.biometryKind {

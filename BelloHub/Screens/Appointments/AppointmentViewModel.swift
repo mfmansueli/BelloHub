@@ -39,6 +39,7 @@ final class AppointmentViewModel {
     private let profile: ProfileService
     private let setup: BookingSetupService
     private let catalogProvider: any HealthFormCatalogProviding
+    private let toasts: ToastService
     let now: @Sendable () -> Date
     private let listener = TaskBag()
     private var isReloading = false
@@ -47,7 +48,7 @@ final class AppointmentViewModel {
     init(
         appointmentID: UUID, appointments: AppointmentService, vault: VaultService, profile: ProfileService,
         setup: BookingSetupService, catalogProvider: any HealthFormCatalogProviding = BundleHealthFormCatalogProvider(),
-        now: @escaping @Sendable () -> Date = { Date() }
+        toasts: ToastService = ToastService(), now: @escaping @Sendable () -> Date = { Date() }
     ) {
         self.appointmentID = appointmentID
         self.appointments = appointments
@@ -55,6 +56,7 @@ final class AppointmentViewModel {
         self.profile = profile
         self.setup = setup
         self.catalogProvider = catalogProvider
+        self.toasts = toasts
         self.now = now
         business = AgendaBusinessContext(profile: profile.profile)
     }
@@ -144,10 +146,52 @@ final class AppointmentViewModel {
             let changed = try await appointments.complete(id: appointmentID, now: now())
             self.visit = VisitContext(appointment: changed, client: visit.client)
             actionErrorMessage = nil
-            // Closing the booking never requires a record; she is only offered to write it now.
+            // Closing the booking never requires a record; she is only offered to write it now. With one, the chip
+            // and the undo link show it in place: VoiceOver hears it (W13).
             offersToRegister = record == nil
+            if record != nil { toasts.announce(AgendaToast.markedCompleted, haptic: true) }
         } catch {
             actionErrorMessage = String(interface: LocalizedStringResource("appointment.error.action"))
+        }
+    }
+
+    /// Undoes the close she just made (completed, no-show, cancelled): the visit holds its time again. For a no-show
+    /// from her link the server's count forgets the mark (through `AppointmentService`).
+    func reopen() {
+        Task { await reopenAsync() }
+    }
+
+    func reopenAsync() async {
+        guard !isWorking, let visit else { return }
+        // The link was on screen when its time ran out (the screen sat open): say why nothing happened, and the
+        // rebuilt screen drops the link.
+        guard AppointmentTransitions.canReopen(visit.appointment, now: now()) else {
+            toasts.show(AgendaToast.undoTooLate, kind: .problem)
+            self.visit = visit
+            return
+        }
+        isWorking = true
+        defer { isWorking = false }
+        do {
+            let changed = try await appointments.reopen(id: appointmentID, now: now())
+            self.visit = VisitContext(appointment: changed, client: visit.client)
+            offersToRegister = false
+            actionErrorMessage = nil
+            announceReopened(from: visit.appointment)
+        } catch AppointmentTransitions.Refusal.closed {
+            toasts.show(AgendaToast.undoTooLate, kind: .problem)
+        } catch {
+            actionErrorMessage = String(interface: LocalizedStringResource("appointment.error.action"))
+        }
+    }
+
+    /// W15: the chip shows the visit booked again. Undoing her cancel of a link visit restores the booking and the
+    /// server e-mails the client, so that one gets a pill that says so; the rest are said to VoiceOver only.
+    private func announceReopened(from closed: Appointment) {
+        if closed.status == .cancelled, closed.bookingID != nil {
+            toasts.show(AgendaToast.reopenedClientTold, kind: .sent)
+        } else {
+            toasts.announce(AgendaToast.reopened, haptic: true)
         }
     }
 
@@ -158,9 +202,48 @@ final class AppointmentViewModel {
                 let changed = try await appointments.markReminderSentByHer(id: appointmentID, now: now())
                 if let visit { self.visit = VisitContext(appointment: changed, client: visit.client) }
                 actionErrorMessage = nil
+                toasts.announce(AgendaToast.markedSent, haptic: true)
             } catch {
                 actionErrorMessage = String(interface: LocalizedStringResource("appointment.error.action"))
             }
+        }
+    }
+
+    /// "She confirmed" (D62-8, WORK-08): the client said yes to her on WhatsApp or in person. For a visit from her link
+    /// the server hears it through the queue (`AppointmentService.markClientConfirmed`).
+    func markClientConfirmed() {
+        Task { await markClientConfirmedAsync() }
+    }
+
+    func markClientConfirmedAsync() async {
+        do {
+            let changed = try await appointments.markClientConfirmed(id: appointmentID, now: now())
+            if let visit { self.visit = VisitContext(appointment: changed, client: visit.client) }
+            actionErrorMessage = nil
+            toasts.announce(AgendaToast.markedConfirmed, haptic: true)
+        } catch {
+            actionErrorMessage = String(interface: LocalizedStringResource("appointment.error.action"))
+        }
+    }
+
+    /// She keeps the visit at the time the booking site holds after it refused her move (CALENDAR-APPOINTMENTS-07).
+    func keepCurrentTime() {
+        Task { await keepCurrentTimeAsync() }
+    }
+
+    func keepCurrentTimeAsync() async {
+        do {
+            try await appointments.dismissMoveRefusal(id: appointmentID)
+            if let visit {
+                var kept = visit.appointment
+                kept.moveRefusal = nil
+                self.visit = VisitContext(appointment: kept, client: visit.client)
+            }
+            actionErrorMessage = nil
+            // The notice leaves the screen: the pill says what stayed (W18).
+            toasts.show(AgendaToast.keptTime)
+        } catch {
+            actionErrorMessage = String(interface: LocalizedStringResource("appointment.error.action"))
         }
     }
 

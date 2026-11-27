@@ -8,26 +8,12 @@ import Observation
 
 /// State and actions of the Block time sheet (6.6): which days, the whole day or some hours, a private reason, and
 /// what to do with the visits already booked in the closed time. Saving closes the time (`TimeBlockService`) and,
-/// when she chose to, cancels those visits **as the professional**, which never counts against a client (D13).
+/// when she chose to, cancels those visits **as the professional**, which never counts against a client (D13). Keeping
+/// the visits is the default (WORK-14): cancelling several clients is a choice she makes, never a hurried tap. The done
+/// screen then tells each cancelled client from one list, one tap per chat, without a sheet each.
 @MainActor
 @Observable
 final class BlockTimeViewModel {
-    /// What a finished block did, for the confirmation.
-    struct Outcome: Equatable {
-        var blockedDays: Int
-        /// The visits cancelled, so each client can be told.
-        var cancelled: [Appointment]
-        /// Visits that could not be cancelled (the block itself was saved).
-        var failedCancellations: Int
-        /// The visits that stay booked inside the blocked time.
-        var kept: [Appointment]
-    }
-
-    enum Phase: Equatable {
-        case editing
-        case done(Outcome)
-    }
-
     private(set) var phase = Phase.editing
     private(set) var candidateDays: [Date] = []
     private(set) var selectedDays: Set<Date>
@@ -35,7 +21,7 @@ final class BlockTimeViewModel {
     private(set) var startMinutes = 9 * 60
     private(set) var endMinutes = 13 * 60
     var reason: BlockReason?
-    var visitChoice = BlockPlanner.VisitChoice.cancelAndInvite
+    var visitChoice = BlockPlanner.VisitChoice.keep
     private(set) var appointments: [Appointment] = []
     private(set) var clients: [UUID: Client] = [:]
     private(set) var isLoading = false
@@ -43,29 +29,45 @@ final class BlockTimeViewModel {
     private(set) var errorMessage: String?
     private(set) var saveErrorMessage: String?
     private(set) var isSaving = false
-
-    /// "Whole day" or "Some hours" of the segmented control.
-    enum ScopeChoice: String, CaseIterable, Identifiable {
-        case wholeDay
-        case someHours
-        var id: String { rawValue }
-    }
+    /// The cancelled visits whose chat she opened from the done screen.
+    var opened: Set<UUID> = []
+    /// Neither WhatsApp nor Messages could open: the text waits in the share card.
+    var share: SharePayload?
 
     static let candidateDayCount = 14
+    /// The longest stretch "Several days in a row" closes in one go (a long holiday, a leave).
+    static let maxRangeDays = 180
+
+    /// The block she opened to change (WORK-13); nil for a new one. Saving replaces it, never doubles it.
+    let editing: TimeBlock?
+    /// "Several days in a row": every day from `rangeStart` through `rangeEnd`, instead of the chips (WORK-13).
+    var usesRange = false {
+        didSet { if oldValue != usesRange { reloadForRange() } }
+    }
+    private(set) var rangeStart: Date
+    private(set) var rangeEnd: Date
+    private var rangeLoad: Task<Void, Never>?
 
     let days: CalendarDays
     private let timeBlocks: TimeBlockService
     private let appointmentService: AppointmentService
-    private let bookingSetup: BookingSetupService
+    let bookingSetup: BookingSetupService
     private let vault: VaultService
+    let messages: MessageService?
+    let toasts: ToastService
+    let business: AgendaBusinessContext?
     private let timeZoneID: String
-    private let now: @Sendable () -> Date
+    let now: @Sendable () -> Date
 
     init(
         day: Date?, timeZoneID: String, firstWeekday: Int = 2,
         appointments: AppointmentService, timeBlocks: TimeBlockService, bookingSetup: BookingSetupService,
-        vault: VaultService, now: @escaping @Sendable () -> Date = { Date() }
+        vault: VaultService, messages: MessageService? = nil, business: AgendaBusinessContext? = nil,
+        editing: TimeBlock? = nil, toasts: ToastService = ToastService(),
+        now: @escaping @Sendable () -> Date = { Date() }
     ) {
+        self.editing = editing
+        self.toasts = toasts
         let days = CalendarDays(timeZone: TimeZone(identifier: timeZoneID) ?? .current, firstWeekday: firstWeekday)
         self.days = days
         self.timeZoneID = timeZoneID
@@ -73,10 +75,72 @@ final class BlockTimeViewModel {
         self.timeBlocks = timeBlocks
         self.bookingSetup = bookingSetup
         self.vault = vault
+        self.messages = messages
+        self.business = business
         self.now = now
-        let first = days.start(of: day ?? now())
+        let first = days.start(of: editing?.startsAt ?? day ?? now())
         candidateDays = (0..<Self.candidateDayCount).map { days.adding(days: $0, to: first) }
         selectedDays = [first]
+        rangeStart = first
+        rangeEnd = days.adding(days: 6, to: first)
+        if let editing { adopt(editing, day: first) }
+    }
+
+    /// A block opened to change starts as it was: its day, the whole day or its hours, and its reason text.
+    private func adopt(_ block: TimeBlock, day: Date) {
+        let startMinutes = minutes(of: block.startsAt, on: day)
+        let endMinutes = minutes(of: block.endsAt, on: day)
+        if startMinutes == 0, endMinutes >= 24 * 60 {
+            scope = .wholeDay
+        } else {
+            scope = .someHours
+            self.startMinutes = startMinutes
+            self.endMinutes = min(endMinutes, 24 * 60)
+        }
+    }
+
+    private func minutes(of date: Date, on day: Date) -> Int {
+        Int(date.timeIntervalSince(day) / 60)
+    }
+
+    /// The days the block covers: the chips she chose, or every day of the range.
+    var chosenDays: [Date] {
+        guard usesRange else { return selectedDays.sorted() }
+        var result: [Date] = []
+        var day = rangeStart
+        while day <= rangeEnd, result.count < Self.maxRangeDays {
+            result.append(day)
+            day = days.adding(days: 1, to: day)
+        }
+        return result
+    }
+
+    /// Sets the range; the end is never before the start nor more than `maxRangeDays` after it.
+    func setRange(start: Date, end: Date) {
+        let first = days.start(of: start)
+        var last = max(days.start(of: end), first)
+        let cap = days.adding(days: Self.maxRangeDays - 1, to: first)
+        if last > cap { last = cap }
+        guard first != rangeStart || last != rangeEnd else { return }
+        rangeStart = first
+        rangeEnd = last
+        reloadForRange()
+    }
+
+    /// The visits of a range beyond the fourteen chips are read again, so the visits it touches are listed.
+    private func reloadForRange() {
+        guard usesRange else { return }
+        rangeLoad?.cancel()
+        let interval = DateInterval(start: rangeStart, end: days.interval(of: rangeEnd).end)
+        rangeLoad = Task { [weak self, service = appointmentService] in
+            guard let visits = try? await service.appointments(in: interval), !Task.isCancelled else { return }
+            self?.merge(visits)
+        }
+    }
+
+    private func merge(_ visits: [Appointment]) {
+        let known = Set(appointments.map(\.id))
+        appointments += visits.filter { !known.contains($0.id) }
     }
 
     // MARK: - Reading
@@ -90,7 +154,7 @@ final class BlockTimeViewModel {
     }
 
     var issue: BlockPlanner.Issue? {
-        BlockPlanner.issue(days: Array(selectedDays), scope: plannedScope)
+        BlockPlanner.issue(days: chosenDays, scope: plannedScope)
     }
 
     /// The visits each day has inside the time that would be closed.
@@ -175,11 +239,19 @@ final class BlockTimeViewModel {
         saveErrorMessage = nil
         defer { isSaving = false }
         let blocks = BlockPlanner.blocks(
-            days: Array(selectedDays), scope: plannedScope, reason: reasonText, settings: availability
+            days: chosenDays, scope: plannedScope, reason: reasonText, settings: availability
         )
         let affected = BlockPlanner.affected(by: blocks, appointments: appointments)
         do {
-            try await timeBlocks.block(blocks)
+            // The changed block replaces the one she opened: written first, so a failure never loses her time off.
+            try await timeBlocks.block(blocks, replacing: editing?.id)
+        } catch TimeBlockService.ReplaceFailure.bothKept {
+            // W03: it used to say "Nothing was changed" here, while the new block was written.
+            saveErrorMessage = String(interface: LocalizedStringResource(
+                "blockTime.error.oldKept",
+                defaultValue: "The new time is blocked, but the old block is still there. Remove it in Blocked time."
+            ))
+            return false
         } catch {
             saveErrorMessage = String(interface: LocalizedStringResource(
                 "blockTime.error.save", defaultValue: "We could not block this time. Nothing was changed. Try again."
@@ -210,9 +282,25 @@ final class BlockTimeViewModel {
         saveErrorMessage = nil
     }
 
+    /// "Remove block" in edit mode: the time can be booked again.
+    @discardableResult
+    func removeEditedBlock() async -> Bool {
+        guard let editing, !isSaving else { return false }
+        isSaving = true
+        defer { isSaving = false }
+        do {
+            try await timeBlocks.removeBlock(id: editing.id)
+            phase = .removed
+            return true
+        } catch {
+            saveErrorMessage = String(interface: LocalizedStringResource("calendar.block.remove.failed"))
+            return false
+        }
+    }
+
     // MARK: - Private
 
     private func plannedBlocks() -> [TimeBlock] {
-        BlockPlanner.blocks(days: Array(selectedDays), scope: plannedScope, reason: nil, settings: availability)
+        BlockPlanner.blocks(days: chosenDays, scope: plannedScope, reason: nil, settings: availability)
     }
 }

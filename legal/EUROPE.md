@@ -12,20 +12,34 @@ gdpr-core + annex XX`, a Part A and a Part B heading).
 | `es` | ES | Spain | AEPD | LOPDGDD; age 14; digital rights of staff; consumer arbitration |
 | `it` | IT | Italy | Garante | Codice Privacy (D.Lgs. 196/2003 as amended); age 14; Codice del consumo |
 | `fr` | FR | France | CNIL | Loi Informatique et Libertés; post-mortem directives; HDS question; age 15; consumer mediator |
-| `de` | DE (+ AT, CH notes) | Germany, Austria, Switzerland | Land authority; DSB (AT); EDÖB (CH) | BDSG; Impressum (DDG); consumer dispute statement; DSG (AT); revDSG (CH) |
+| `de` | DE (+ AT, CH notes) | Germany, Austria, Switzerland | Land authority; DSB (AT); EDÖB (CH) | BDSG; Impressum (DDG § 5; ECG § 5 and MedienG § 25 for AT): `legal/impressum/de`, German only (D105); consumer dispute statement; DSG (AT); revDSG (CH) |
 | `en-GB` | UK (+ IE, AU, NZ, ZA notes) | United Kingdom, Ireland, Australia, New Zealand, South Africa | ICO; DPC (IE); OAIC; OPC (NZ); Information Regulator (ZA) | UK GDPR and DPA 2018; IDTA; ICO fee; Consumer Rights Act; Australian Consumer Law |
 
-## Part A, the core (same section numbers and meaning in every language)
+## Part A, the core (same section numbers and meaning in every language, version 2026-12)
 
-Privacy policy: A1 who we are (controller for her account, processor for her clients' data); A2 what we collect (Sign in
-with Apple or phone, the client's email for the verification code, sealed envelopes, the registration counter);
-A3 purposes and legal bases (Art. 6(1)(b), (c), (f); Art. 9 through the professional; no consent text, no signature);
-A4 where clinical information lives; A5 sub-processors; A6 transfers; A7 retention (7 days, 30 days, 30 days for account
-deletion); A8 security and its honest limit; A9 AI on the device; A10 rights (one month); A11 minors; A12 changes.
+Privacy policy: A1 who we are (controller for her account, processor for her clients' data; the operator e-mail for
+help and privacy); A2 what stays on her iPhone (synced to her private iCloud while she uses it, sensitive parts sealed by the app, D102; part of her own iPhone backup); A3 what our servers keep
+(account, booking data, the returning-client fingerprint, sealed envelopes, security records, nothing else); A4 the
+client's browser (language, trusted-device token, tab storage, no cookies); A5 e-mails and WhatsApp (the sender, the
+day-before reminder, "not confirmed in time", replies to support, wa.me only, no SMS); A6 purposes and legal bases (Art.
+6(1)(b), (c), (f); Art. 9 through the professional; no consent text, no signature); A7 sub-processors (Google, Google's
+e-mail hosting, Resend EU, Apple); A8 transfers; A9 retention; A10 security, its honest limit and event-only
+notifications; A11 AI (nothing sent to any AI service); A12 rights (one month); A13 minors; A14 changes.
 
-Terms: A1 the service (no medical advice, no payments); A2 account and recovery key; A3 price and the 10 free
-registrations (D42, no trial); A4 her duties (no consent text from us, D55); A5 health information; A6 the Art. 28
-agreement (eleven points); A7 IP; A8 availability; A9 ending; A10 liability; A11 changes.
+Terms: A1 the service (no medical advice, no payments); A2 account, iCloud sync, iPhone backup and the optional backup key; A3 price
+and the 10 free registrations (D42, no trial); A4 her duties (no consent text from us, D55; paper records, D60); A5 health
+information; A6 messages to her clients (new in 2026-11); A7 the Art. 28 agreement (eleven points, A6 before 2026-11); A8
+IP; A9 availability; A10 ending; A11 liability; A12 changes.
+
+## What changed from 2026-10-2 (version 2026-11)
+The facts were checked against the code (see the facts sheet in README.md): no iCloud copy, the records ride her own
+iPhone backup; Sign in with Apple only and no SMS (the SMS network is gone from the sub-processors); the online health
+form also on a per-client link (D62-6); paper records (D60); the day-before reminder and the "not confirmed in time"
+e-mail; replies to booking e-mails reach the operator's support inbox (Google's e-mail hosting); Resend in its EU
+region; the returning-client fingerprint, the browser token and tab storage, manual visits on the server and security
+records are disclosed; on-device dictation is no longer described (there is no assistant); notifications name the event
+only (D67); the terms gained A6 (messages to clients), so the DPA moved to A7 and every Part B reference moved with it.
+The annexes kept their content; their gendered forms were corrected (LANG-01).
 
 ## What changed from 2026-10 (the facts of D44 to D55)
 Sign in with Apple as the main sign-in (phone as alternative); the client's email is used to verify a booking (D46) and

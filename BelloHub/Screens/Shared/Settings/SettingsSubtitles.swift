@@ -15,14 +15,22 @@ struct SettingsSubtitles {
     let publishing: PublishingService
     let subscription: SubscriptionService?
     let locale: Locale
+    /// Her free registrations (D42), for the count under the plan row without a plan (SET-07); nil where unread.
+    var registrations: RegistrationUsage?
 
-    /// "Bello Hub Pro" or "No plan yet"; nothing until the store answered.
+    /// "Bello Hub Pro", or without a plan how many free registrations she used ("4 of 10 free registrations used"),
+    /// "No plan yet" until that is known; nothing until the store answered.
     var plan: Text? {
         guard let state = subscription?.state else { return nil }
         switch state {
         case .unknown: return nil
-        case .none: return Text("more.row.plan.none")
+        case .none, .revoked:
+            guard let usage = registrations, usage != .unknown, !usage.isUnlimited else {
+                return Text("more.row.plan.none")
+            }
+            return Text(RegistrationLimitNote.counter(usage).localized(in: locale))
         case .active, .inGracePeriod: return Text("more.row.plan.active")
+        case .paymentIssue: return Text("more.row.plan.paymentIssue")
         }
     }
 
@@ -43,8 +51,11 @@ struct SettingsSubtitles {
         guard bookingSetup.hasLoaded else { return nil }
         let formatters = Formatters(locale: locale, timeZone: bookingSetup.availability.timeZone, currencyCode: "EUR")
         let firstWeekday = profile.profile?.weekConfig.firstWeekday ?? Calendar.current.firstWeekday
-        return Text(verbatim: AvailabilityText(formatters: formatters, firstWeekday: firstWeekday)
-            .weekSummary(of: bookingSetup.availability))
+        return Text(
+            spoken: AvailabilityText(formatters: formatters, firstWeekday: firstWeekday)
+                .weekSummary(of: bookingSetup.availability),
+            locale: locale
+        )
     }
 
     /// Her public name, as on her booking page.

@@ -1,0 +1,853 @@
+{
+ "languages": [
+  "en",
+  "pt-BR",
+  "pt-PT",
+  "es-MX",
+  "es",
+  "it",
+  "fr",
+  "de",
+  "tr",
+  "id",
+  "hi",
+  "ar"
+ ],
+ "strings": [
+  [
+   "alerts.activity.bookedAtLimit",
+   "Booking activity title (JOURNEY-07): a client booked while at her no-show limit ('Just tell me' rule). %@ is the client's name.",
+   "%@ booked online after reaching your no-show limit",
+   "%@ agendou online já com o limite de faltas atingido",
+   "%@ fez uma marcação online já com o limite de faltas atingido",
+   "%@ reservó en línea con el límite de inasistencias ya alcanzado",
+   "%@ ha reservado online con el límite de inasistencias ya alcanzado",
+   "%@ ha prenotato online dopo aver raggiunto il limite di mancati appuntamenti",
+   "%@ a réservé en ligne après avoir atteint votre limite d’absences",
+   "%@ hat online gebucht, obwohl dein Limit für Nichterscheinen erreicht ist",
+   "%@ gelmeme sınırınızdayken online randevu aldı",
+   "%@ memesan online setelah mencapai batas tidak hadirmu",
+   "%@ ने आपकी 'न आना' सीमा पर होते हुए ऑनलाइन बुकिंग की",
+   "حجز %@ عبر الإنترنت مع بلوغ حد عدم الحضور"
+  ],
+  [
+   "alerts.activity.movedFromTo",
+   "Booking activity card (JOURNEY-19): a client moved a booking. %1$@ is the old day and time, %2$@ the new one. The arrow reads in the text direction; Arabic turns it.",
+   "%1$@ → %2$@",
+   "%1$@ → %2$@",
+   "%1$@ → %2$@",
+   "%1$@ → %2$@",
+   "%1$@ → %2$@",
+   "%1$@ → %2$@",
+   "%1$@ → %2$@",
+   "%1$@ → %2$@",
+   "%1$@ → %2$@",
+   "%1$@ → %2$@",
+   "%1$@ → %2$@",
+   "%1$@ ← %2$@"
+  ],
+  [
+   "alerts.attempt.cause.noShows",
+   "Alerts card line (JOURNEY-07): why the booking page said no: the client reached her no-show limit and the rule pauses online booking.",
+   "Online booking is paused: they reached your no-show limit.",
+   "O agendamento online está pausado: o limite de faltas foi atingido.",
+   "As marcações online estão em pausa: o limite de faltas foi atingido.",
+   "Las reservas en línea están en pausa: se alcanzó el límite de inasistencias.",
+   "Las reservas online están en pausa: se ha alcanzado el límite de inasistencias.",
+   "Le prenotazioni online sono in pausa: è stato raggiunto il limite di mancati appuntamenti.",
+   "La réservation en ligne est en pause : la limite d’absences est atteinte.",
+   "Online-Buchen ist pausiert: Das Limit für Nichterscheinen ist erreicht.",
+   "Online randevu duraklatıldı: gelmeme sınırına ulaşıldı.",
+   "Pemesanan online dijeda: batas tidak hadir sudah tercapai.",
+   "ऑनलाइन बुकिंग रुकी हुई है: 'न आना' सीमा पूरी हो गई है।",
+   "الحجز عبر الإنترنت متوقف مؤقتًا: تم بلوغ حد عدم الحضور."
+  ],
+  [
+   "alerts.attempt.cause.stopped",
+   "Alerts card line (JOURNEY-07): why the booking page said no: she stopped online booking for this client.",
+   "Online booking is stopped for this client.",
+   "O agendamento online está desativado para este cliente.",
+   "As marcações online estão desativadas para este cliente.",
+   "Las reservas en línea están desactivadas para este cliente.",
+   "Las reservas online están desactivadas para este cliente.",
+   "Le prenotazioni online sono disattivate per questo cliente.",
+   "La réservation en ligne est désactivée pour ce client.",
+   "Online-Buchen ist für diese Person ausgeschaltet.",
+   "Bu müşteri için online randevu kapalı.",
+   "Pemesanan online dihentikan untuk klien ini.",
+   "इस क्लाइंट के लिए ऑनलाइन बुकिंग बंद है।",
+   "الحجز عبر الإنترنت متوقف لهذا العميل."
+  ],
+  [
+   "alerts.attempt.title",
+   "Alerts card title (JOURNEY-07): a client whose online booking is paused tried to book. %@ is the client's name.",
+   "%@ tried to book online",
+   "%@ tentou agendar online",
+   "%@ tentou fazer uma marcação online",
+   "%@ intentó reservar en línea",
+   "%@ ha intentado reservar online",
+   "%@ ha provato a prenotare online",
+   "%@ a essayé de réserver en ligne",
+   "%@ hat versucht, online zu buchen",
+   "%@ online randevu almayı denedi",
+   "%@ mencoba memesan online",
+   "%@ ने ऑनलाइन बुकिंग करने की कोशिश की",
+   "محاولة حجز عبر الإنترنت من %@"
+  ],
+  [
+   "alerts.attempt.tries",
+   "Alerts card line (JOURNEY-07): how many times the paused client tried to book. %lld is the count (2 or more).",
+   {
+    "one": "%lld try",
+    "other": "%lld tries"
+   },
+   {
+    "one": "%lld tentativa",
+    "other": "%lld tentativas"
+   },
+   {
+    "one": "%lld tentativa",
+    "other": "%lld tentativas"
+   },
+   {
+    "one": "%lld intento",
+    "other": "%lld intentos"
+   },
+   {
+    "one": "%lld intento",
+    "other": "%lld intentos"
+   },
+   {
+    "one": "%lld tentativo",
+    "other": "%lld tentativi"
+   },
+   {
+    "one": "%lld tentative",
+    "other": "%lld tentatives"
+   },
+   {
+    "one": "%lld Versuch",
+    "other": "%lld Versuche"
+   },
+   {
+    "*": "%lld deneme"
+   },
+   {
+    "*": "%lld kali mencoba"
+   },
+   {
+    "one": "%lld कोशिश",
+    "other": "%lld कोशिशें"
+   },
+   {
+    "*": "عدد المحاولات: %lld"
+   }
+  ],
+  [
+   "alerts.identity.error",
+   "Alert after \"No, somebody else\" could not be saved on the iPhone.",
+   "That didn't save. Try again.",
+   "Não foi possível salvar. Tente de novo.",
+   "Não foi possível guardar. Tente novamente.",
+   "No se pudo guardar. Inténtalo de nuevo.",
+   "No se ha podido guardar. Inténtalo de nuevo.",
+   "Impossibile salvare. Riprova.",
+   "L'enregistrement a échoué. Réessayez.",
+   "Das wurde nicht gespeichert. Versuch es noch einmal.",
+   "Kaydedilemedi. Tekrar deneyin.",
+   "Gagal disimpan. Coba lagi.",
+   "यह सहेजा नहीं गया। फिर से कोशिश करें।",
+   "تعذّر الحفظ. يُرجى المحاولة مرة أخرى."
+  ],
+  [
+   "alerts.identity.message",
+   "Alerts card text (D82). %1$@ is the name typed on the booking page, %2$@ the service, %3$@ the day and time, %4$@ her client whose phone number was used. The visit is on that client's calendar; what is held back until she answers is what the client sends through the booking (forms, check-ins, requests), which is not filed in %4$@'s record by itself.",
+   "%1$@ booked %2$@, %3$@, with the phone number of %4$@ but didn't confirm the number. Until you answer, nothing sent through this booking is filed in that record.",
+   "%1$@ agendou %2$@, %3$@, com o número de telefone de %4$@, mas não confirmou o número. Até você responder, nada enviado por este agendamento entra nessa ficha.",
+   "%1$@ marcou %2$@, %3$@, com o número de telefone de %4$@, mas não confirmou o número. Até responder, nada do que for enviado por esta marcação entra nessa ficha.",
+   "%1$@ reservó %2$@, %3$@, con el número de teléfono de %4$@, pero no lo confirmó. Hasta que respondas, nada de lo que se envíe por esta reserva entra en esa ficha.",
+   "%1$@ reservó %2$@, %3$@, con el número de teléfono de %4$@, pero no lo confirmó. Hasta que respondas, nada de lo que se envíe por esta reserva entra en esa ficha.",
+   "%1$@ ha prenotato %2$@, %3$@, con il numero di telefono di %4$@, ma non l'ha confermato. Finché non rispondi, niente di ciò che arriva da questa prenotazione entra in quella scheda.",
+   "%1$@ a réservé %2$@, %3$@, avec le numéro de téléphone de %4$@, sans le confirmer. Tant que vous n'avez pas répondu, rien de ce qui arrive par cette réservation n'entre dans ce dossier.",
+   "%1$@ hat %2$@ gebucht, %3$@, mit der Telefonnummer von %4$@, die Nummer aber nicht bestätigt. Bis du antwortest, kommt nichts, was über diese Buchung gesendet wird, in diese Akte.",
+   "%1$@, %3$@ için %2$@ randevusu aldı; %4$@ adlı müşterinin telefon numarasını kullandı ama numarayı doğrulamadı. Siz yanıtlayana kadar bu randevu üzerinden gönderilen hiçbir şey o dosyaya eklenmez.",
+   "%1$@ memesan %2$@, %3$@, dengan nomor telepon %4$@, tetapi tidak mengonfirmasi nomornya. Sampai kamu menjawab, tidak ada kiriman dari pemesanan ini yang masuk ke berkas itu.",
+   "%1$@ ने %2$@, %3$@ बुक किया, %4$@ के फ़ोन नंबर से, लेकिन नंबर की पुष्टि नहीं की। आपके जवाब देने तक इस बुकिंग से भेजा गया कुछ भी उस रिकॉर्ड में नहीं जाएगा।",
+   "تم حجز %2$@، %3$@، باسم %1$@ ورقم هاتف %4$@، دون تأكيد الرقم. لن يُضاف إلى ذلك السجل أي شيء يُرسل عبر هذا الحجز حتى يتم الرد."
+  ],
+  [
+   "alerts.identity.no",
+   "Alerts button (D82): the booking is somebody else's; the visit moves to a new client made from what was typed on the page.",
+   "No, somebody else",
+   "Não, é outra pessoa",
+   "Não, é outra pessoa",
+   "No, es otra persona",
+   "No, es otra persona",
+   "No, è un'altra persona",
+   "Non, quelqu'un d'autre",
+   "Nein, eine andere Person",
+   "Hayır, başka biri",
+   "Bukan, orang lain",
+   "नहीं, कोई और है",
+   "لا، شخص آخر"
+  ],
+  [
+   "alerts.identity.title",
+   "Alerts card title (D82): a booking through the page used the phone number of one of her clients without proving it. %@ is her client's name.",
+   "Is this %@?",
+   "É %@?",
+   "É %@?",
+   "¿Es %@?",
+   "¿Es %@?",
+   "È %@?",
+   "Est-ce %@ ?",
+   "Ist das %@?",
+   "Bu randevu %@ için mi?",
+   "Apakah ini %@?",
+   "क्या यह %@ है?",
+   "هل هذا الحجز يخص %@؟"
+  ],
+  [
+   "alerts.identity.yes",
+   "Alerts button (D82): she confirms the booking is her client's. %@ is her client's name.",
+   "Yes, it's %@",
+   "Sim, é %@",
+   "Sim, é %@",
+   "Sí, es %@",
+   "Sí, es %@",
+   "Sì, è %@",
+   "Oui, c'est %@",
+   "Ja, das ist %@",
+   "Evet, %@",
+   "Ya, ini %@",
+   "हाँ, यह %@ है",
+   "نعم، يخص %@"
+  ],
+  [
+   "alerts.mailbox.checkin.delete",
+   "Dialog after 'Mark as handled' on a check-in not linked to a client (FT-10): destructive, deletes it.",
+   "Delete",
+   "Excluir",
+   "Eliminar",
+   "Eliminar",
+   "Eliminar",
+   "Elimina",
+   "Supprimer",
+   "Löschen",
+   "Sil",
+   "Hapus",
+   "हटाएँ",
+   "حذف"
+  ],
+  [
+   "alerts.mailbox.checkin.delete.message",
+   "Message of the delete dialog for a check-in not linked to a client yet (FT-10): it cannot be kept in a record until she chooses the client (the card offers Choose the client or It's {name}); Delete removes it.",
+   "It isn't linked to a client yet, so it can't be kept in a record. To keep it, choose the client first.",
+   "Ele ainda não está ligado a nenhum cliente, então não pode ser guardado em uma ficha. Para guardá-lo, escolha o cliente primeiro.",
+   "Ainda não estão ligadas a nenhum cliente, por isso não podem ser guardadas numa ficha. Para as guardar, escolha primeiro o cliente.",
+   "Aún no está vinculado a ningún cliente, así que no se puede guardar en una ficha. Para guardarlo, primero elige al cliente.",
+   "Todavía no está vinculada a ningún cliente, así que no se puede guardar en una ficha. Para guardarla, primero elige al cliente.",
+   "Non è ancora collegato a nessun cliente, quindi non può essere conservato in una scheda. Per conservarlo, scegli prima il cliente.",
+   "Elles ne sont encore liées à aucun client et ne peuvent donc pas être gardées dans un dossier. Pour les garder, choisissez d'abord le client.",
+   "Sie ist noch keiner Person zugeordnet und kann deshalb nicht in einer Akte behalten werden. Um sie zu behalten, wähle zuerst die Person aus.",
+   "Henüz bir müşteriye bağlı olmadığı için bir dosyada saklanamaz. Saklamak için önce müşteriyi seçin.",
+   "Kabar ini belum terhubung ke klien mana pun, jadi tidak bisa disimpan di berkas. Untuk menyimpannya, pilih kliennya dulu.",
+   "यह अभी किसी क्लाइंट से जुड़ा नहीं है, इसलिए किसी रिकॉर्ड में रखा नहीं जा सकता। रखने के लिए पहले क्लाइंट चुनें।",
+   "لا يرتبط بأي عميل بعد، لذا لا يمكن الاحتفاظ به في سجل. للاحتفاظ به، يُرجى اختيار العميل أولًا."
+  ],
+  [
+   "alerts.mailbox.checkin.delete.title",
+   "Title of the dialog after 'Mark as handled' on a check-in not linked to a client (FT-10).",
+   "Delete this check-in?",
+   "Excluir este check-in?",
+   "Eliminar estas notícias?",
+   "¿Eliminar este check-in?",
+   "¿Eliminar esta respuesta?",
+   "Eliminare questo check-in?",
+   "Supprimer ces nouvelles ?",
+   "Diese Rückmeldung löschen?",
+   "Bu durum bildirimi silinsin mi?",
+   "Hapus kabar ini?",
+   "यह हालचाल हटाएँ?",
+   "حذف هذا الرد؟"
+  ],
+  [
+   "alerts.mailbox.checkin.deleteWithoutKeeping",
+   "Dialog after 'Mark as handled' on a check-in with a client (FT-10): destructive, clears it and deletes the note and the photo without keeping them.",
+   "Delete without keeping",
+   "Excluir sem guardar",
+   "Eliminar sem guardar",
+   "Eliminar sin guardar",
+   "Eliminar sin guardar",
+   "Elimina senza conservare",
+   "Supprimer sans garder",
+   "Löschen, ohne zu behalten",
+   "Saklamadan sil",
+   "Hapus tanpa menyimpan",
+   "रखे बिना हटाएँ",
+   "الحذف دون الاحتفاظ"
+  ],
+  [
+   "alerts.mailbox.checkin.keep",
+   "Dialog after 'Mark as handled' on a client's check-in (FT-10): saves the client's note and photo in the client's record, then clears the item.",
+   "Keep in the record",
+   "Guardar na ficha",
+   "Guardar na ficha",
+   "Guardar en la ficha",
+   "Guardar en la ficha",
+   "Conserva nella scheda",
+   "Garder dans le dossier",
+   "In der Akte behalten",
+   "Dosyada sakla",
+   "Simpan di berkas",
+   "रिकॉर्ड में रखें",
+   "الاحتفاظ في السجل"
+  ],
+  [
+   "alerts.mailbox.checkin.keep.error",
+   "Alert when a check-in could not be saved in the record (FT-10). It stays on Alerts.",
+   "The check-in could not be kept. It is still here, so you can try again.",
+   "Não foi possível guardar o check-in. Ele continua aqui para você tentar de novo.",
+   "Não foi possível guardar as notícias. Continuam aqui para tentar outra vez.",
+   "No se pudo guardar el check-in. Sigue aquí para que lo intentes de nuevo.",
+   "No se ha podido guardar la respuesta. Sigue aquí para que lo intentes de nuevo.",
+   "Non è stato possibile conservare il check-in. È ancora qui, puoi riprovare.",
+   "Impossible de garder ces nouvelles. Elles sont toujours là, vous pouvez réessayer.",
+   "Die Rückmeldung konnte nicht behalten werden. Sie ist noch da, du kannst es noch einmal versuchen.",
+   "Durum bildirimi saklanamadı. Hâlâ burada, tekrar deneyebilirsiniz.",
+   "Kabar ini tidak bisa disimpan. Masih ada di sini, jadi kamu bisa coba lagi.",
+   "हालचाल रखा नहीं जा सका। यह अभी भी यहीं है, आप फिर से कोशिश कर सकते हैं।",
+   "تعذّر الاحتفاظ بالرد. لا يزال هنا، ويمكن المحاولة مرة أخرى."
+  ],
+  [
+   "alerts.mailbox.checkin.keep.message",
+   "Message of the keep dialog (FT-10): either choice removes the check-in from Alerts and from the server; kept, what the client sent (how they feel, note, photo) stays in the client's record.",
+   "Either way, it leaves Alerts and the server. If you keep it, what the client sent stays in their record.",
+   "De qualquer forma, ele sai dos Alertas e do servidor. Se você guardar, o que o cliente enviou fica na ficha dele.",
+   "Em qualquer caso, saem dos Alertas e do servidor. Se as guardar, o que o cliente enviou fica na ficha.",
+   "En cualquier caso, sale de Alertas y del servidor. Si lo guardas, lo que envió el cliente se queda en su ficha.",
+   "En cualquier caso, sale de Alertas y del servidor. Si la guardas, lo que ha enviado el cliente se queda en su ficha.",
+   "In ogni caso esce dagli Avvisi e dal server. Se lo conservi, ciò che ha inviato il cliente resta nella sua scheda.",
+   "Dans tous les cas, elles quittent les Alertes et le serveur. Si vous les gardez, ce que le client a envoyé reste dans son dossier.",
+   "So oder so verschwindet sie aus den Hinweisen und vom Server. Wenn du sie behältst, bleibt, was die Person geschickt hat, in ihrer Akte.",
+   "Her iki durumda da Uyarılar'dan ve sunucudan kaldırılır. Saklarsanız müşterinin gönderdikleri dosyasında kalır.",
+   "Apa pun pilihanmu, kabar ini hilang dari Peringatan dan server. Jika kamu simpan, kiriman klien tetap ada di berkasnya.",
+   "दोनों ही सूरत में यह अलर्ट और सर्वर से हट जाता है। रखने पर क्लाइंट ने जो भेजा है, वह उनके रिकॉर्ड में रहता है।",
+   "في الحالتين يُزال من التنبيهات ومن الخادم. عند الاحتفاظ به يبقى ما أرسله العميل في سجله."
+  ],
+  [
+   "alerts.mailbox.checkin.keep.title",
+   "Title of the dialog after 'Mark as handled' on a check-in (FT-10). %@ is the client's name.",
+   "Keep this check-in in the record of %@?",
+   "Guardar este check-in na ficha de %@?",
+   "Guardar estas notícias na ficha de %@?",
+   "¿Guardar este check-in en la ficha de %@?",
+   "¿Guardar esta respuesta en la ficha de %@?",
+   "Conservare questo check-in nella scheda di %@?",
+   "Garder ces nouvelles dans le dossier de %@ ?",
+   "Diese Rückmeldung in der Akte von %@ behalten?",
+   "Bu durum bildirimi %@ adlı müşterinin dosyasında saklansın mı?",
+   "Simpan kabar ini di berkas %@?",
+   "इस हालचाल को %@ के रिकॉर्ड में रखें?",
+   "الاحتفاظ بهذا الرد في سجل %@؟"
+  ],
+  [
+   "alerts.mailbox.likely",
+   "Alerts, a client check-in, data request or health form that only looks like one of her clients (D82): the phone number on the booking or the name matches, nothing more. %@ is the client name.",
+   "Looks like %@. Only the phone number or the name matches: check it's the right client first.",
+   "Parece ser %@. Só o número de telefone ou o nome coincide: confira se é o cliente certo antes.",
+   "Parece ser %@. Só o número de telefone ou o nome coincide: confirme primeiro se é o cliente certo.",
+   "Parece ser %@. Solo coincide el número de teléfono o el nombre: revisa primero que sea el cliente correcto.",
+   "Parece ser %@. Solo coincide el número de teléfono o el nombre: comprueba primero que sea el cliente correcto.",
+   "Sembra %@. Corrisponde solo il numero di telefono o il nome: controlla prima che sia il cliente giusto.",
+   "On dirait %@. Seul le numéro de téléphone ou le nom correspond : vérifiez d'abord qu'il s'agit du bon client.",
+   "Sieht nach %@ aus. Nur die Telefonnummer oder der Name stimmt überein: Prüfe zuerst, ob es die richtige Person ist.",
+   "%@ gibi görünüyor. Yalnızca telefon numarası veya ad eşleşiyor: önce doğru müşteri olduğunu kontrol edin.",
+   "Sepertinya %@. Hanya nomor telepon atau namanya yang cocok: pastikan dulu itu klien yang benar.",
+   "यह %@ लगता है। सिर्फ़ फ़ोन नंबर या नाम मेल खाता है: पहले जाँच लें कि यह सही क्लाइंट है।",
+   "يبدو أن هذا يخص %@. يتطابق رقم الهاتف أو الاسم فقط: يُرجى التأكد أولًا من أنه العميل الصحيح."
+  ],
+  [
+   "alerts.mailbox.likely.confirm",
+   "Alerts, button: she confirms the item is from the client it looks like (D82), so it can be filed in that record. %@ is the client name.",
+   "It's %@",
+   "É %@",
+   "É %@",
+   "Es %@",
+   "Es %@",
+   "È %@",
+   "C'est %@",
+   "Das ist %@",
+   "Bu %@",
+   "Ini %@",
+   "यह %@ है",
+   "هذا يخص %@"
+  ],
+  [
+   "alerts.mailbox.request.from",
+   "Alerts, a data request that only looks like one of her clients: the line with the name and phone typed; the \"Looks like\" line follows. %1$@ is the name, %2$@ the phone.",
+   "From %1$@, %2$@.",
+   "De %1$@, %2$@.",
+   "De %1$@, %2$@.",
+   "De %1$@, %2$@.",
+   "De %1$@, %2$@.",
+   "Da %1$@, %2$@.",
+   "De %1$@, %2$@.",
+   "Von %1$@, %2$@.",
+   "Gönderen: %1$@, %2$@.",
+   "Dari %1$@, %2$@.",
+   "%1$@, %2$@ की ओर से।",
+   "من %1$@، %2$@."
+  ],
+  [
+   "alerts.mailbox.request.noClient",
+   "Alerts, a data request no visit on the iPhone names a client for (a typed phone never names one, SEC-04): she chooses the client. %1$@ is the name typed, %2$@ the phone typed.",
+   "From %1$@, %2$@. No visit on this iPhone links it to a client: choose the client to answer.",
+   "De %1$@, %2$@. Nenhum agendamento neste iPhone indica o cliente: escolha o cliente para responder.",
+   "De %1$@, %2$@. Nenhuma marcação neste iPhone indica o cliente: escolha o cliente para responder.",
+   "De %1$@, %2$@. Ninguna cita en este iPhone indica el cliente: elige al cliente para responder.",
+   "De %1$@, %2$@. Ninguna cita en este iPhone indica el cliente: elige al cliente para responder.",
+   "Da %1$@, %2$@. Nessun appuntamento su questo iPhone indica il cliente: sceglilo per rispondere.",
+   "De %1$@, %2$@. Aucun rendez-vous sur cet iPhone n'indique le client : choisissez le client pour répondre.",
+   "Von %1$@, %2$@. Kein Termin auf diesem iPhone nennt die Person: Wähle die Person aus, um zu antworten.",
+   "Gönderen: %1$@, %2$@. Bu iPhone'daki hiçbir randevu müşteriyi belirtmiyor: yanıtlamak için müşteriyi seçin.",
+   "Dari %1$@, %2$@. Tidak ada kunjungan di iPhone ini yang menyebut kliennya: pilih kliennya untuk menanggapi.",
+   "%1$@, %2$@ की ओर से। इस iPhone पर कोई विज़िट क्लाइंट नहीं बताती: जवाब देने के लिए क्लाइंट चुनें।",
+   "من %1$@، %2$@. لا يوجد موعد على هذا الـ iPhone يحدد العميل: يُرجى اختيار العميل للرد."
+  ],
+  [
+   "alerts.mailbox.request.numberMismatch",
+   "Alerts, a data request (copy or deletion) whose typed phone is neither the client's number on file nor the booking's (SEC-04): the card offers no answer, only Mark as handled. %1$@ is the name typed, %2$@ the phone typed.",
+   "From %1$@, %2$@. This number doesn't match the one on file, so nothing can be sent or deleted from here.",
+   "De %1$@, %2$@. Este número não corresponde ao do cadastro, então nada pode ser enviado nem apagado por aqui.",
+   "De %1$@, %2$@. Este número não corresponde ao que está registado, por isso nada pode ser enviado nem apagado aqui.",
+   "De %1$@, %2$@. Este número no coincide con el registrado, así que desde aquí no se puede enviar ni borrar nada.",
+   "De %1$@, %2$@. Este número no coincide con el registrado, así que desde aquí no se puede enviar ni borrar nada.",
+   "Da %1$@, %2$@. Questo numero non corrisponde a quello registrato, quindi da qui non si può inviare né eliminare nulla.",
+   "De %1$@, %2$@. Ce numéro ne correspond pas à celui enregistré : rien ne peut être envoyé ni supprimé d'ici.",
+   "Von %1$@, %2$@. Diese Nummer passt nicht zur gespeicherten, deshalb kann von hier nichts gesendet oder gelöscht werden.",
+   "Gönderen: %1$@, %2$@. Bu numara kayıtlı numarayla eşleşmiyor, bu yüzden buradan hiçbir şey gönderilemez veya silinemez.",
+   "Dari %1$@, %2$@. Nomor ini tidak cocok dengan nomor yang tersimpan, jadi tidak ada yang bisa dikirim atau dihapus dari sini.",
+   "%1$@, %2$@ की ओर से। यह नंबर सहेजे गए नंबर से मेल नहीं खाता, इसलिए यहाँ से कुछ भी भेजा या मिटाया नहीं जा सकता।",
+   "من %1$@، %2$@. هذا الرقم لا يطابق الرقم المسجَّل، لذا لا يمكن إرسال أي شيء أو حذفه من هنا."
+  ],
+  [
+   "alerts.section.attempts",
+   "Alerts section header (JOURNEY-07): clients whose online booking is paused who tried to book.",
+   "Tried to book",
+   "Tentaram agendar",
+   "Tentaram marcar",
+   "Intentaron reservar",
+   "Intentaron reservar",
+   "Hanno provato a prenotare",
+   "Tentatives de réservation",
+   "Buchungsversuche",
+   "Randevu denemeleri",
+   "Mencoba memesan",
+   "बुकिंग की कोशिश",
+   "محاولات حجز"
+  ],
+  [
+   "clientMessage.paused.noShows",
+   "Message sheet notice body (JOURNEY-08) when the client reached the no-show limit under 'Pause online booking'.",
+   "This client reached your no-show limit, so online booking is paused and this message goes without your booking page.",
+   "Este cliente atingiu o seu limite de faltas, então o agendamento online está pausado e esta mensagem vai sem a sua página de agendamento.",
+   "Este cliente atingiu o seu limite de faltas, por isso as marcações online estão em pausa e esta mensagem segue sem a sua página de marcações.",
+   "Este cliente llegó a tu límite de inasistencias, así que las reservas en línea están en pausa y este mensaje va sin tu página de reservas.",
+   "Este cliente ha llegado a tu límite de inasistencias, así que las reservas online están en pausa y este mensaje va sin tu página de reservas.",
+   "Questo cliente ha raggiunto il tuo limite di mancati appuntamenti, quindi le prenotazioni online sono in pausa e questo messaggio parte senza la tua pagina di prenotazione.",
+   "Ce client a atteint votre limite d’absences : la réservation en ligne est en pause et ce message part sans votre page de réservation.",
+   "Diese Person hat dein Limit für Nichterscheinen erreicht. Online-Buchen ist pausiert, deshalb geht diese Nachricht ohne deine Buchungsseite raus.",
+   "Bu müşteri gelmeme sınırınıza ulaştı, bu yüzden online randevu duraklatıldı ve mesaj randevu sayfanız olmadan gider.",
+   "Klien ini sudah mencapai batas tidak hadir, jadi pemesanan online dijeda dan pesan ini dikirim tanpa halaman pemesananmu.",
+   "यह क्लाइंट आपकी 'न आना' सीमा तक पहुँच गए हैं, इसलिए ऑनलाइन बुकिंग रुकी हुई है और यह मैसेज आपके बुकिंग पेज के बिना जाएगा।",
+   "وصل هذا العميل إلى حد عدم الحضور، لذا الحجز عبر الإنترنت متوقف مؤقتًا وتُرسل هذه الرسالة دون رابط صفحة الحجز."
+  ],
+  [
+   "clientMessage.paused.stopped",
+   "Message sheet notice body (JOURNEY-08) when online booking is stopped for this client: the text goes without the booking page.",
+   "Online booking is stopped for this client, so this message goes without your booking page.",
+   "O agendamento online está desativado para este cliente, então esta mensagem vai sem a sua página de agendamento.",
+   "As marcações online estão desativadas para este cliente, por isso esta mensagem segue sem a sua página de marcações.",
+   "Las reservas en línea están desactivadas para este cliente, así que este mensaje va sin tu página de reservas.",
+   "Las reservas online están desactivadas para este cliente, así que este mensaje va sin tu página de reservas.",
+   "Le prenotazioni online sono disattivate per questo cliente, quindi questo messaggio parte senza la tua pagina di prenotazione.",
+   "La réservation en ligne est désactivée pour ce client : ce message part donc sans votre page de réservation.",
+   "Online-Buchen ist für diese Person ausgeschaltet, deshalb geht diese Nachricht ohne deine Buchungsseite raus.",
+   "Bu müşteri için online randevu kapalı, bu yüzden mesaj randevu sayfanız olmadan gider.",
+   "Pemesanan online dihentikan untuk klien ini, jadi pesan ini dikirim tanpa halaman pemesananmu.",
+   "इस क्लाइंट के लिए ऑनलाइन बुकिंग बंद है, इसलिए यह मैसेज आपके बुकिंग पेज के बिना जाएगा।",
+   "الحجز عبر الإنترنت متوقف لهذا العميل، لذا تُرسل هذه الرسالة دون رابط صفحة الحجز."
+  ],
+  [
+   "clientMessage.paused.title",
+   "Message sheet notice (JOURNEY-08): the client cannot book online now, so the text goes without the booking page. %@ is the client's first name.",
+   "%@ cannot book online right now",
+   "%@ não pode agendar online agora",
+   "%@ não pode fazer marcações online neste momento",
+   "%@ no puede reservar en línea por ahora",
+   "%@ no puede reservar online por ahora",
+   "%@ al momento non può prenotare online",
+   "%@ ne peut pas réserver en ligne pour l’instant",
+   "%@ kann gerade nicht online buchen",
+   "%@ şu anda online randevu alamaz",
+   "%@ belum bisa memesan online untuk saat ini",
+   "%@ अभी ऑनलाइन बुकिंग नहीं कर सकते",
+   "لا يمكن لـ%@ الحجز عبر الإنترنت حاليًا"
+  ],
+  [
+   "clientProfile.missing.back",
+   "Button on the client record when the client no longer exists (deleted, or merged into another record): goes back to the previous screen (FT-11).",
+   "Go back",
+   "Voltar",
+   "Voltar",
+   "Regresar",
+   "Volver",
+   "Torna indietro",
+   "Revenir",
+   "Zurück",
+   "Geri dön",
+   "Kembali",
+   "वापस जाएँ",
+   "رجوع"
+  ],
+  [
+   "clientRecord.history.checkins",
+   "Header in the client's History (FT-10): the check-ins the client sent after visits and that were kept.",
+   "Check-ins",
+   "Check-ins",
+   "Notícias depois das visitas",
+   "Check-ins",
+   "Respuestas tras las visitas",
+   "Check-in",
+   "Nouvelles après les visites",
+   "Rückmeldungen",
+   "Durum bildirimleri",
+   "Kabar setelah kunjungan",
+   "हालचाल",
+   "الردود بعد الزيارات"
+  ],
+  [
+   "export.csv.endedOn",
+   "Export all, treatment_plans.csv column header: the day the plan ended; empty while it runs.",
+   "End date",
+   "Data de término",
+   "Data de fim",
+   "Fecha de fin",
+   "Fecha de fin",
+   "Data di fine",
+   "Date de fin",
+   "Enddatum",
+   "Bitiş tarihi",
+   "Tanggal selesai",
+   "खत्म होने की तारीख",
+   "تاريخ الانتهاء"
+  ],
+  [
+   "export.csv.ending",
+   "Export all, treatment_plans.csv column header: how the plan ended, values \"Finished\" or \"Stopped\"; empty while it runs.",
+   "How it ended",
+   "Como terminou",
+   "Como terminou",
+   "Cómo terminó",
+   "Cómo terminó",
+   "Com'è finito",
+   "Issue",
+   "Wie es endete",
+   "Nasıl bitti",
+   "Cara berakhir",
+   "कैसे खत्म हुआ",
+   "طريقة الانتهاء"
+  ],
+  [
+   "export.csv.interval",
+   "Export all, treatment_plans.csv column header: the time between sessions, values like \"4 weeks\".",
+   "Every",
+   "Intervalo",
+   "Intervalo",
+   "Frecuencia",
+   "Frecuencia",
+   "Frequenza",
+   "Fréquence",
+   "Abstand",
+   "Sıklık",
+   "Interval",
+   "अंतराल",
+   "الفاصل بين الجلسات"
+  ],
+  [
+   "export.csv.plan",
+   "Export all, treatment_plans.csv column header: the plan name.",
+   "Plan",
+   "Plano",
+   "Plano",
+   "Plan",
+   "Plan",
+   "Piano",
+   "Programme",
+   "Plan",
+   "Seans planı",
+   "Rencana",
+   "प्लान",
+   "خطة الجلسات"
+  ],
+  [
+   "export.csv.sessions",
+   "Export all, treatment_plans.csv column header: the total number of sessions in the plan.",
+   "Sessions",
+   "Sessões",
+   "Sessões",
+   "Sesiones",
+   "Sesiones",
+   "Sedute",
+   "Séances",
+   "Sitzungen",
+   "Seans",
+   "Sesi",
+   "सेशन",
+   "الجلسات"
+  ],
+  [
+   "export.csv.sessionsDone",
+   "Export all, treatment_plans.csv column header: how many sessions of the plan are done.",
+   "Sessions done",
+   "Sessões realizadas",
+   "Sessões realizadas",
+   "Sesiones realizadas",
+   "Sesiones realizadas",
+   "Sedute svolte",
+   "Séances réalisées",
+   "Erledigte Sitzungen",
+   "Yapılan seans",
+   "Sesi selesai",
+   "हो चुके सेशन",
+   "الجلسات المنجزة"
+  ],
+  [
+   "export.csv.started",
+   "Export all, treatment_plans.csv column header: the day the plan started.",
+   "Started",
+   "Início",
+   "Início",
+   "Inicio",
+   "Inicio",
+   "Inizio",
+   "Début",
+   "Beginn",
+   "Başlangıç",
+   "Mulai",
+   "शुरुआत",
+   "البداية"
+  ],
+  [
+   "followUpQueue.action.openNote",
+   "Follow-up queue button (JOURNEY-14): opens the reaction note the follow-up is about.",
+   "Open the note",
+   "Abrir a anotação",
+   "Abrir a nota",
+   "Abrir la nota",
+   "Abrir la nota",
+   "Apri la nota",
+   "Ouvrir la note",
+   "Notiz öffnen",
+   "Notu aç",
+   "Buka catatan",
+   "नोट खोलें",
+   "فتح الملاحظة"
+  ],
+  [
+   "followUpQueue.reason.reaction",
+   "Follow-up queue reason (JOURNEY-14): a reaction note she saved with 'Follow up with the client' on. %@ is the day of the note (weekday, day, month). Never names a symptom.",
+   "Reaction note from %@. You asked to follow up with the client.",
+   "Anotação de reação de %@. Você pediu para acompanhar o cliente.",
+   "Nota de reação de %@. Pediu para acompanhar o cliente.",
+   "Nota de reacción del %@. Pediste dar seguimiento al cliente.",
+   "Nota de reacción del %@. Has pedido hacer un seguimiento del cliente.",
+   "Nota di reazione del %@. Hai chiesto di seguire il cliente.",
+   "Note de réaction du %@. Vous avez demandé à suivre ce client.",
+   "Reaktionsnotiz vom %@. Du wolltest bei der Person nachfragen.",
+   "%@ tarihli reaksiyon notu. Müşteriyi takip etmek istediniz.",
+   "Catatan reaksi %@. Kamu ingin menindaklanjuti klien ini.",
+   "%@ का प्रतिक्रिया नोट। आपने क्लाइंट से फ़ॉलो-अप करने को कहा था।",
+   "ملاحظة التفاعل بتاريخ %@. طُلبت متابعة العميل."
+  ],
+  [
+   "registration.nudge.fewLeft.message",
+   "Home card body under registration.nudge.fewLeft.title (FT-12, D42): deleted clients still count, and a plan removes the limit. Honest, no pressure.",
+   "Deleted clients still count. With a plan, you can register as many clients as you need.",
+   "Clientes excluídos também contam. Com um plano, você cadastra quantos clientes precisar.",
+   "Os clientes eliminados também contam. Com um plano, pode registar todos os clientes de que precisar.",
+   "Los clientes eliminados también cuentan. Con un plan, puedes registrar todos los clientes que necesites.",
+   "Los clientes eliminados también cuentan. Con un plan, puedes registrar todos los clientes que necesites.",
+   "Anche i clienti eliminati contano. Con un piano puoi registrare tutti i clienti che ti servono.",
+   "Les clients supprimés comptent aussi. Avec un abonnement, vous pouvez créer autant de dossiers clients que nécessaire.",
+   "Auch gelöschte Personen zählen mit. Mit einem Abo kannst du so viele Personen registrieren, wie du brauchst.",
+   "Silinen müşteriler de sayılır. Bir planla istediğiniz kadar müşteri kaydedebilirsiniz.",
+   "Klien yang dihapus tetap dihitung. Dengan paket, kamu bisa mendaftarkan klien sebanyak yang kamu perlukan.",
+   "हटाए गए क्लाइंट भी गिने जाते हैं। प्लान के साथ आप जितने चाहें उतने क्लाइंट रजिस्टर कर सकते हैं।",
+   "العملاء المحذوفون يُحتسبون أيضًا. مع خطة، يمكن تسجيل أي عدد من العملاء."
+  ],
+  [
+   "registration.nudge.fewLeft.title",
+   "Home card title when 1 to 3 of the 10 free client registrations are left (FT-12, D42). %lld is how many are left. Plain, no urgency words.",
+   {
+    "one": "%lld free registration left",
+    "other": "%lld free registrations left"
+   },
+   {
+    "one": "Resta %lld cadastro grátis",
+    "other": "Restam %lld cadastros grátis"
+   },
+   {
+    "one": "Resta %lld registo gratuito",
+    "other": "Restam %lld registos gratuitos"
+   },
+   {
+    "one": "Te queda %lld registro gratis",
+    "other": "Te quedan %lld registros gratis"
+   },
+   {
+    "one": "Te queda %lld registro gratuito",
+    "other": "Te quedan %lld registros gratuitos"
+   },
+   {
+    "one": "Ti resta %lld registrazione gratuita",
+    "other": "Ti restano %lld registrazioni gratuite"
+   },
+   {
+    "one": "Il vous reste %lld dossier gratuit",
+    "other": "Il vous reste %lld dossiers gratuits"
+   },
+   {
+    "one": "Noch %lld kostenlose Registrierung",
+    "other": "Noch %lld kostenlose Registrierungen"
+   },
+   {
+    "*": "%lld ücretsiz kaydınız kaldı"
+   },
+   {
+    "*": "Sisa %lld pendaftaran gratis"
+   },
+   {
+    "one": "%lld मुफ़्त रजिस्ट्रेशन बाकी है",
+    "other": "%lld मुफ़्त रजिस्ट्रेशन बाकी हैं"
+   },
+   {
+    "*": "التسجيلات المجانية المتبقية: %lld"
+   }
+  ],
+  [
+   "registration.nudge.notNow",
+   "Home card about the free registrations (FT-12): puts the card away until fewer are left.",
+   "Not now",
+   "Agora não",
+   "Agora não",
+   "Ahora no",
+   "Ahora no",
+   "Non ora",
+   "Pas maintenant",
+   "Jetzt nicht",
+   "Şimdi değil",
+   "Nanti saja",
+   "अभी नहीं",
+   "ليس الآن"
+  ],
+  [
+   "registration.nudge.seePlans",
+   "Free-registration counter on the Clients list and the Home card (FT-12): opens the Plan screen. Same words as import.result.seePlans.",
+   "See plans",
+   "Ver planos",
+   "Ver planos",
+   "Ver planes",
+   "Ver planes",
+   "Vedi i piani",
+   "Voir les abonnements",
+   "Abos ansehen",
+   "Planları gör",
+   "Lihat paket",
+   "प्लान देखें",
+   "عرض الخطط"
+  ],
+  [
+   "registration.nudge.usedUp.message",
+   "Home card body under registration.nudge.usedUp.title (FT-12): nothing she has is touched; a plan is only needed for someone new.",
+   "Your clients, appointments and records stay as they are. To register someone new, choose a plan.",
+   "Seus clientes, agendamentos e fichas continuam como estão. Para cadastrar alguém novo, escolha um plano.",
+   "Os seus clientes, marcações e registos continuam como estão. Para registar alguém novo, escolha um plano.",
+   "Tus clientes, citas y registros siguen igual. Para registrar a alguien nuevo, elige un plan.",
+   "Tus clientes, citas y registros siguen igual. Para registrar a alguien nuevo, elige un plan.",
+   "I tuoi clienti, appuntamenti e schede restano come sono. Per registrare qualcuno di nuovo, scegli un piano.",
+   "Vos clients, rendez-vous et dossiers restent tels quels. Pour ajouter quelqu’un de nouveau, choisissez un abonnement.",
+   "Deine Kundschaft, Termine und Akten bleiben, wie sie sind. Für eine neue Person wähle ein Abo.",
+   "Müşterileriniz, randevularınız ve kayıtlarınız olduğu gibi kalır. Yeni birini kaydetmek için bir plan seçin.",
+   "Klien, janji temu, dan catatanmu tetap seperti semula. Untuk mendaftarkan orang baru, pilih paket.",
+   "आपके क्लाइंट, अपॉइंटमेंट और रिकॉर्ड वैसे ही रहते हैं। किसी नए व्यक्ति को रजिस्टर करने के लिए एक प्लान चुनें।",
+   "يبقى العملاء والمواعيد والسجلات كما هي. لتسجيل شخص جديد، يلزم اختيار خطة."
+  ],
+  [
+   "registration.nudge.usedUp.title",
+   "Home card title once all the free client registrations are used (FT-12, D42). %lld is the free limit (10).",
+   "You've used your %lld free registrations",
+   "Você usou seus %lld cadastros grátis",
+   "Utilizou os seus %lld registos gratuitos",
+   "Ya usaste tus %lld registros gratis",
+   "Ya has usado tus %lld registros gratuitos",
+   "Hai usato le tue %lld registrazioni gratuite",
+   "Vous avez utilisé vos %lld dossiers gratuits",
+   "Du hast deine %lld kostenlosen Registrierungen genutzt",
+   "%lld ücretsiz kaydınızı kullandınız",
+   "Kamu sudah memakai %lld pendaftaran gratis",
+   "आपने अपने %lld मुफ़्त रजिस्ट्रेशन इस्तेमाल कर लिए हैं",
+   "تم استخدام التسجيلات المجانية الـ%lld"
+  ],
+  [
+   "services.delete.waitlist",
+   "Delete-service dialog sentence (SET-14) when people on her waitlist asked for this service; they stay on the waitlist. %lld is the count. Joined after services.delete.upcoming and before services.delete.message.",
+   {
+    "one": "%lld person on your waitlist asked for it and stays on the list.",
+    "other": "%lld people on your waitlist asked for it and stay on the list."
+   },
+   {
+    "one": "%lld pessoa da sua lista de espera pediu este serviço e continua na lista.",
+    "other": "%lld pessoas da sua lista de espera pediram este serviço e continuam na lista."
+   },
+   {
+    "one": "%lld pessoa da sua lista de espera pediu este serviço e continua na lista.",
+    "other": "%lld pessoas da sua lista de espera pediram este serviço e continuam na lista."
+   },
+   {
+    "one": "%lld persona de tu lista de espera pidió este servicio y sigue en la lista.",
+    "other": "%lld personas de tu lista de espera pidieron este servicio y siguen en la lista."
+   },
+   {
+    "one": "%lld persona de tu lista de espera ha pedido este servicio y sigue en la lista.",
+    "other": "%lld personas de tu lista de espera han pedido este servicio y siguen en la lista."
+   },
+   {
+    "one": "%lld persona in lista d’attesa ha chiesto questo servizio e resta in lista.",
+    "other": "%lld persone in lista d’attesa hanno chiesto questo servizio e restano in lista."
+   },
+   {
+    "one": "%lld personne de votre liste d’attente a demandé cette prestation et reste sur la liste.",
+    "other": "%lld personnes de votre liste d’attente ont demandé cette prestation et restent sur la liste."
+   },
+   {
+    "one": "%lld Person auf deiner Warteliste hat diese Leistung angefragt und bleibt auf der Liste.",
+    "other": "%lld Personen auf deiner Warteliste haben diese Leistung angefragt und bleiben auf der Liste."
+   },
+   {
+    "*": "Bekleme listenizdeki %lld kişi bu hizmeti istedi ve listede kalmaya devam ediyor."
+   },
+   {
+    "*": "%lld orang di daftar tunggumu meminta layanan ini dan tetap ada di daftar."
+   },
+   {
+    "one": "आपकी प्रतीक्षा सूची में %lld व्यक्ति ने यह सेवा माँगी है और वे सूची में बने रहेंगे।",
+    "other": "आपकी प्रतीक्षा सूची में %lld लोगों ने यह सेवा माँगी है और वे सूची में बने रहेंगे।"
+   },
+   {
+    "*": "عدد الأشخاص في قائمة الانتظار الذين طلبوا هذه الخدمة: %lld، ويبقون في القائمة."
+   }
+  ]
+ ]
+}

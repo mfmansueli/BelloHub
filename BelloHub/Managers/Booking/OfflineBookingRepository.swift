@@ -28,10 +28,6 @@ struct OfflineBookingRepository: BookingRepository {
         throw BookingRepositoryError.notPublishedYet
     }
 
-    func setOnlineBookingStopped(phone: String, stopped: Bool) async throws {
-        throw BookingRepositoryError.notPublishedYet
-    }
-
     func updateInboxKey(_ key: InboxPublicKey, compromised: Bool) async throws {
         throw BookingRepositoryError.notPublishedYet
     }

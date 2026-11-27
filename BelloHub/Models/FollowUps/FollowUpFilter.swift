@@ -21,7 +21,7 @@ enum FollowUpFilter: String, CaseIterable, Identifiable, Sendable {
         switch self {
         case .all: true
         case .reminders: kind == .reminder
-        case .visits: kind == .postVisit || kind == .unfinishedVisit
+        case .visits: kind == .postVisit || kind == .unfinishedVisit || kind == .reactionFollowUp
         case .returns: kind == .returnDue
         case .notBack: kind == .notBack
         case .birthdays: kind == .birthday

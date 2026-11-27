@@ -14,6 +14,10 @@ struct DeleteAccountSheet: View {
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.locale) private var locale
+    /// Optional so previews without a store still build; the app always provides one.
+    @Environment(SubscriptionService.self) private var subscription: SubscriptionService?
+    @Environment(ToastService.self) private var toasts
     @State private var showsExport = false
 
     var body: some View {
@@ -23,7 +27,7 @@ struct DeleteAccountSheet: View {
                     switch viewModel.deletion {
                     case .idle, .offeringExport: offer
                     case .confirming, .deleting: confirmation
-                    case .done(let outcome): done(outcome)
+                    case .done: ending
                     }
                 }
                 .padding(Spacing.gutter)
@@ -36,6 +40,7 @@ struct DeleteAccountSheet: View {
                     ToolbarItem(placement: .cancellationAction) {
                         Button { viewModel.send(.cancelled) } label: { Text("account.delete.keep") }
                             .accessibilityIdentifier("deleteAccount.keepButton")
+                            .keyboardShortcut(.cancelAction)
                     }
                 }
             }
@@ -44,8 +49,16 @@ struct DeleteAccountSheet: View {
                 content: { NavigationStack { ExportAllView() } }
             )
         }
+        // Manage subscriptions can fail while the sheet stays open: its problem toast is drawn here (S03).
+        .toastHost(inPresentation: true)
         .presentationBackground(Palette.bg)
-        .interactiveDismissDisabled(viewModel.isDeleting)
+        .interactiveDismissDisabled(viewModel.isDeleting || isDone)
+    }
+
+    /// S03: the App Store sheet that does not open used to do nothing; she is told, and the button is still there.
+    private func manageSubscription() async {
+        guard let subscription, !(await subscription.manageSubscription()) else { return }
+        toasts.show(SettingsToastText.manageSubscriptionsFailed, kind: .problem)
     }
 
     private var isDone: Bool {
@@ -59,12 +72,48 @@ struct DeleteAccountSheet: View {
         VStack(alignment: .leading, spacing: Spacing.lg) {
             Text("account.delete.offer.message").font(Typography.body).foregroundStyle(Palette.ink)
             InlineNotice(style: .warning, title: "account.delete.offer.warning")
+            if let count = AccountRules.visitsToCancel(viewModel.upcomingBookingsToCancel) {
+                // ENTRY-04: her clients are not left to find a closed door; she knows who will be told.
+                InlineNotice(
+                    style: .warning,
+                    title: Text(LocalizedStringResource(
+                        "account.delete.upcoming.title",
+                        defaultValue: "\(count) upcoming online visits will be canceled"
+                    ).localized(in: locale)),
+                    message: Text("account.delete.upcoming.message")
+                )
+                .accessibilityIdentifier("deleteAccount.upcomingNotice")
+            } else if viewModel.upcomingBookingsUnknown {
+                // S03: a failed read used to read as "no visits"; she is told it could not be checked.
+                InlineNotice(style: .warning, title: "account.delete.upcomingUnknown.title")
+                    .accessibilityIdentifier("deleteAccount.upcomingUnknownNotice")
+            }
+            if AccountRules.showsSubscriptionNotice(hasActivePlan: subscription?.hasActivePlan ?? false) {
+                subscriptionNotice
+            }
             Button { showsExport = true } label: { Text("account.delete.exportFirst") }
                 .buttonStyle(.belloSecondary)
                 .accessibilityIdentifier("deleteAccount.exportButton")
             Button { viewModel.send(.proceeded) } label: { Text("account.delete.continue") }
                 .buttonStyle(.belloDestructive)
                 .accessibilityIdentifier("deleteAccount.continueButton")
+        }
+        .task { await viewModel.loadDeletionPreviewAsync() }
+    }
+
+    /// App Store guideline 5.1.1(v), ENTRY-03: deleting the account does not stop Apple's billing, so with a plan the
+    /// sheet says so and opens her App Store subscriptions.
+    private var subscriptionNotice: some View {
+        VStack(alignment: .leading, spacing: Spacing.sm) {
+            InlineNotice(
+                style: .info, title: "account.delete.subscription.title", message: "account.delete.subscription.message"
+            )
+            .accessibilityIdentifier("deleteAccount.subscriptionNotice")
+            Button { Task { await manageSubscription() } } label: {
+                Text("plan.manage")
+            }
+            .buttonStyle(.belloSecondary)
+            .accessibilityIdentifier("deleteAccount.manageSubscriptionButton")
         }
     }
 
@@ -130,27 +179,8 @@ struct DeleteAccountSheet: View {
         }
     }
 
-    private func done(_ outcome: AccountDeletionOutcome) -> some View {
-        VStack(alignment: .leading, spacing: Spacing.lg) {
-            SuccessSeal(size: 64)
-            Text("account.delete.done.title").font(Typography.title).foregroundStyle(Palette.ink)
-                .accessibilityAddTraits(.isHeader)
-                .accessibilityIdentifier("deleteAccount.doneTitle")
-            Text(doneMessage(outcome)).font(Typography.body).foregroundStyle(Palette.ink2)
-            Button {
-                dismiss()
-                viewModel.leaveAfterDeletion()
-            } label: { Text("account.delete.done.action") }
-                .buttonStyle(.belloPrimary)
-                .accessibilityIdentifier("deleteAccount.doneButton")
-        }
-    }
-
-    private func doneMessage(_ outcome: AccountDeletionOutcome) -> LocalizedStringKey {
-        switch outcome {
-        case .deleted: "account.delete.done.server"
-        case .deletedWithoutAppleRevocation: "account.delete.done.appleRevocation"
-        case .deviceOnly: "account.delete.done.deviceOnly"
-        }
+    /// The session is ending: Welcome replaces the app and shows `AccountDeletedSheet` with the result.
+    private var ending: some View {
+        ProgressView().tint(Palette.coralText).frame(maxWidth: .infinity, minHeight: 120)
     }
 }

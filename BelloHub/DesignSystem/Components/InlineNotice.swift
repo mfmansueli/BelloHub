@@ -55,7 +55,7 @@ struct InlineNotice: View {
     var body: some View {
         HStack(alignment: .top, spacing: Spacing.row) {
             Image(icon: style.icon)
-                .font(.system(size: 17, weight: .semibold))
+                .iconFont(17, weight: .semibold)
                 .foregroundStyle(style.foreground)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: Spacing.xs) {

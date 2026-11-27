@@ -75,7 +75,7 @@ describe('free registrations (D42) under concurrency across different use cases'
     expect(account.registrations.count).toBe(1);
   }, 60_000);
 
-  it('approves only one of two requests at the ninth registration when she approves both at once', async () => {
+  it('approves both of two requests answered at once and counts each new client once', async () => {
     await resetEmulators(open);
     pro = await seedProfessional(open);
     await refs(open.deps.db).profile(pro.slug).update({ 'booking.requiresApproval': true });
@@ -88,8 +88,8 @@ describe('free registrations (D42) under concurrency across different use cases'
       open.call(respondBookingRequest, { bookingId: second.bookingId, decision: 'approve' }, ownerContext(pro.uid))
     ]);
 
-    expect(answers.map((answer) => (answer as { status: string }).status).sort()).toEqual(['confirmed', 'needsSubscription']);
+    expect(answers.map((answer) => (answer as { status: string }).status)).toEqual(['confirmed', 'confirmed']);
     const account = (await refs(open.deps.db).account(pro.uid).get()).data() as { registrations: { count: number } };
-    expect(account.registrations.count).toBe(10);
+    expect(account.registrations.count).toBe(11);
   }, 60_000);
 });

@@ -67,9 +67,9 @@ final class ClientProfileViewModel {
         snapshot?.client.phoneE164.flatMap(PhoneLauncher.telURL(forE164:)) != nil
     }
 
-    /// There is a number to open WhatsApp with.
+    /// Message is always offered (CLI-21): without a number its sheet says so and shares the text another way.
     var canMessage: Bool {
-        snapshot?.client.phoneE164 != nil
+        snapshot != nil
     }
 
     /// Opens the visit flow for a visit with no appointment (a walk-in, an old visit she is writing now).
@@ -195,17 +195,21 @@ final class ClientProfileViewModel {
                 return
             }
             let appointments = try await repository.appointments(for: clientID)
+            let records = try await repository.records(for: clientID)
             let input = ClientProfileBuilder.Input(
                 client: client,
                 appointments: appointments,
                 plans: try await repository.sessionPlans(for: clientID),
+                marks: records.map(RecordMark.init),
                 forms: try await repository.healthForms(for: clientID),
-                consents: try await repository.consents(for: clientID)
+                consents: try await repository.consents(for: clientID),
+                checkins: try await repository.checkins(for: clientID)
             )
             let moment = now()
             snapshot = ClientProfileBuilder.make(input, now: moment, calendar: calendar)
             timeline = ClientTimelineBuilder.make(
-                try await timelineInput(repository, appointments: appointments), now: moment, list: formatters.list
+                try await timelineInput(repository, records: records, appointments: appointments), now: moment,
+                list: formatters.list
             )
             isMissing = false
             errorMessage = nil
@@ -217,9 +221,8 @@ final class ClientProfileViewModel {
 
     /// Everything of hers the timeline groups: records with their corrections, photos (metadata only) and incidents.
     private func timelineInput(
-        _ repository: any ClientRecordRepository, appointments: [Appointment]
+        _ repository: any ClientRecordRepository, records: [TreatmentRecord], appointments: [Appointment]
     ) async throws -> ClientTimelineBuilder.Input {
-        let records = try await repository.records(for: clientID)
         var corrections: [RecordCorrection] = []
         for record in records where !record.isDraft {
             corrections += try await repository.corrections(for: record.id)

@@ -17,18 +17,18 @@ final class SuggestTimeUITests: XCTestCase {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiInbox", "fixtures"])
         app.openAlertsTab()
         let open = app.buttons["alerts.request.req-ana.action"]
-        XCTAssertTrue(open.waitForExistence(timeout: 10), "the inbox did not sync")
+        XCTAssertTrue(open.waitToExist(timeout: 10), "the inbox did not sync")
         open.tap()
 
         let suggest = app.buttons["bookingRequest.suggestButton"]
-        XCTAssertTrue(suggest.waitForExistence(timeout: 5), "no Suggest another time")
+        XCTAssertTrue(suggest.waitToExist(timeout: 5), "no Suggest another time")
         app.bringIntoView(suggest)
         suggest.tap()
-        XCTAssertTrue(app.element("bookingRequest.suggest.picker").waitForExistence(timeout: 5), "no picker")
+        XCTAssertTrue(app.element("bookingRequest.suggest.picker").waitToExist(timeout: 5), "no picker")
         app.tapButton("bookingRequest.suggest.sendButton")
 
-        XCTAssertTrue(app.element("bookingRequest.suggest.held").waitForExistence(timeout: 10), "the time was not kept")
+        XCTAssertTrue(app.element("bookingRequest.suggest.held").waitToExist(timeout: 10), "the time was not kept")
         app.tapButton("bookingRequest.suggest.closeButton")
-        XCTAssertFalse(app.buttons["bookingRequest.acceptButton"].waitForExistence(timeout: 3), "still waiting")
+        XCTAssertFalse(app.buttons["bookingRequest.acceptButton"].waitToExist(timeout: 3), "still waiting")
     }
 }

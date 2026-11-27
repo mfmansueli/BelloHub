@@ -29,7 +29,7 @@ final class MotionUITests: XCTestCase {
 
     private func walkCalendar(extra: [String]) {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "clients", "-uiCalendar"] + extra)
-        XCTAssertTrue(app.staticTexts["home.greeting"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 10))
         app.openCalendarTab()
         let first = selectedDayLabel(app)
         XCTAssertNotNil(first, "no day is selected")
@@ -38,7 +38,7 @@ final class MotionUITests: XCTestCase {
         app.tapButton("calendar.nextButton")
         XCTAssertTrue(waitUntil { self.selectedDayLabel(app) != first }, "the selected day did not change")
         let second = selectedDayLabel(app)
-        XCTAssertTrue(app.element("calendar.slot.9").waitForExistence(timeout: 5), "the new day shows no hours")
+        XCTAssertTrue(app.element("calendar.slot.9").waitToExist(timeout: 5), "the new day shows no hours")
 
         // Back again, then a tap on a day of the strip.
         app.tapButton("calendar.previousButton")
@@ -50,12 +50,12 @@ final class MotionUITests: XCTestCase {
 
         // Week and back: the week grid is the final state (its day-view button), and the day returns.
         app.segmentedControls["calendar.modePicker"].buttons.element(boundBy: 1).tap()
-        XCTAssertTrue(app.element("calendar.week.dayViewButton").waitForExistence(timeout: 8), "no week grid")
+        XCTAssertTrue(app.element("calendar.week.dayViewButton").waitToExist(timeout: 8), "no week grid")
         app.tapButton("calendar.nextButton")
-        XCTAssertTrue(app.element("calendar.week.dayViewButton").waitForExistence(timeout: 8), "the next week is empty")
+        XCTAssertTrue(app.element("calendar.week.dayViewButton").waitToExist(timeout: 8), "the next week is empty")
         app.segmentedControls["calendar.modePicker"].buttons.element(boundBy: 0).tap()
         let stripDay = app.elements(prefix: "calendar.stripDay.").firstMatch
-        XCTAssertTrue(stripDay.waitForExistence(timeout: 8), "no day strip")
+        XCTAssertTrue(stripDay.waitToExist(timeout: 8), "no day strip")
     }
 
     private func selectedDayLabel(_ app: XCUIApplication) -> String? {
@@ -79,14 +79,14 @@ final class MotionUITests: XCTestCase {
             arguments: ["-uiSeed", "onboarded", "-uiInbox", "fixtures"] + extra
         )
         app.openAlertsTab()
-        XCTAssertTrue(app.element("alerts.request.req-ana").waitForExistence(timeout: 15), "the inbox did not sync")
+        XCTAssertTrue(app.element("alerts.request.req-ana").waitToExist(timeout: 15), "the inbox did not sync")
         app.scrollToAndTap(prefix: "alerts.request.req-ana.action")
-        XCTAssertTrue(app.element("bookingRequest.client").waitForExistence(timeout: 8))
+        XCTAssertTrue(app.element("bookingRequest.client").waitToExist(timeout: 8))
         app.tapButton("bookingRequest.acceptButton")
-        XCTAssertTrue(app.element("bookingRequest.outcome").waitForExistence(timeout: 10), "no outcome")
+        XCTAssertTrue(app.element("bookingRequest.outcome").waitToExist(timeout: 10), "no outcome")
         // The brief seal never takes the touch: the way back is tappable at once.
         app.goBack()
-        XCTAssertTrue(app.element("alerts.subtitle").waitForExistence(timeout: 8))
+        XCTAssertTrue(app.element("alerts.subtitle").waitToExist(timeout: 8))
         XCTAssertTrue(
             app.waitUntilGone(app.element("alerts.request.req-ana"), timeout: 10),
             "the answered request is still listed"
@@ -98,17 +98,17 @@ final class MotionUITests: XCTestCase {
 
     func testARowSetAsideLeavesTheQueueWhileItAnimates() {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiHome", "-uiAnimate"])
-        XCTAssertTrue(app.staticTexts["home.greeting"].waitForExistence(timeout: 10), "Home did not open")
-        XCTAssertTrue(app.element("home.next").waitForExistence(timeout: 10), "the next visit is not on Home")
+        XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 10), "Home did not open")
+        XCTAssertTrue(app.element("home.next").waitToExist(timeout: 10), "the next visit is not on Home")
         app.scrollToAndTap(prefix: "home.reachOut.open")
-        XCTAssertTrue(app.element("followUps.subtitle").waitForExistence(timeout: 8), "the queue did not open")
+        XCTAssertTrue(app.element("followUps.subtitle").waitToExist(timeout: 8), "the queue did not open")
         app.tapButton("followUps.filter.birthdays")
         let reasons = app.elements(prefix: "followUps.reason.birthday:")
-        XCTAssertTrue(reasons.firstMatch.waitForExistence(timeout: 8), "no birthday in the queue")
+        XCTAssertTrue(reasons.firstMatch.waitToExist(timeout: 8), "no birthday in the queue")
         let before = reasons.count
 
         let menu = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'followUps.menu.birthday:'"))
-        XCTAssertTrue(menu.firstMatch.waitForExistence(timeout: 5), "no menu on the birthday row")
+        XCTAssertTrue(menu.firstMatch.waitToExist(timeout: 5), "no menu on the birthday row")
         menu.firstMatch.tap()
         app.buttons["Dismiss"].tap()
         XCTAssertTrue(waitUntil { reasons.count < before }, "the dismissed row is still in the queue")
@@ -128,22 +128,22 @@ final class MotionUITests: XCTestCase {
         let app = XCUIApplication.launchedForUITests(arguments: [
             "-uiSeed", "clientWithHealth", "-uiRoute", "treatmentFlow", "-uiTreatmentFlow", "-uiCamera", "scripted"
         ] + extra)
-        XCTAssertTrue(app.element("treatmentFlow.form").waitForExistence(timeout: 30))
+        XCTAssertTrue(app.element("treatmentFlow.form").waitToExist(timeout: 30))
 
         // A photo first: the capture flashes, the review opens, saving returns to the form with its tile.
         app.tapButton("treatmentFlow.photos.takeButton")
-        XCTAssertTrue(app.buttons["treatmentFlow.camera.captureButton"].waitForExistence(timeout: 15))
+        XCTAssertTrue(app.buttons["treatmentFlow.camera.captureButton"].waitToExist(timeout: 15))
         app.tapButton("treatmentFlow.camera.captureButton")
-        XCTAssertTrue(app.buttons["treatmentFlow.camera.saveButton"].waitForExistence(timeout: 10), "no review")
+        XCTAssertTrue(app.buttons["treatmentFlow.camera.saveButton"].waitToExist(timeout: 10), "no review")
         app.tapButton("treatmentFlow.camera.saveButton")
-        XCTAssertTrue(app.element(withPrefix: "treatmentFlow.photos.row.").waitForExistence(timeout: 20))
+        XCTAssertTrue(app.element(withPrefix: "treatmentFlow.photos.row.").waitToExist(timeout: 20))
 
         // Finalized: the seal plays and the buttons below are tappable at once.
         app.typeNotes("Calm skin, no reaction.")
         app.tapButton("treatmentFlow.form.saveButton")
-        XCTAssertTrue(app.element("treatmentFlow.saved").waitForExistence(timeout: 15))
+        XCTAssertTrue(app.element("treatmentFlow.saved").waitToExist(timeout: 15))
         app.tapButton("treatmentFlow.saved.doneButton")
-        XCTAssertTrue(app.element("treatmentFlow.debug.closed").waitForExistence(timeout: 10))
+        XCTAssertTrue(app.element("treatmentFlow.debug.closed").waitToExist(timeout: 10))
     }
 
     // MARK: - Helpers

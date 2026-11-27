@@ -37,7 +37,10 @@ struct RootView: View {
     @State private var followUpQueue: FollowUpQueueService
     @State private var options: OptionCatalogService
     @State private var timeZoneNotice: TimeZoneNoticeService
+    @State private var toasts: ToastService
     @State private var model: RootViewModel
+    /// The app was open in this session, so a lock covers it instead of replacing it (`LockCoverPresenter`).
+    @State private var keepsAppUnderLock = false
     private let regions: RegionCatalog
     private let dependencies: AppDependencies
 
@@ -83,23 +86,30 @@ struct RootView: View {
         _options = State(initialValue: OptionCatalogService(vault: dependencies.vault))
         let regions = (try? RegionCatalog.loadBundled()) ?? RegionCatalog(presets: [])
         _timeZoneNotice = State(initialValue: .forApp(defaults: dependencies.defaults, regions: regions))
+        #if DEBUG
+        _toasts = State(initialValue: .live(holdsForUITests: LaunchOptions.current.uiToastHold))
+        #else
+        _toasts = State(initialValue: .live())
+        #endif
         _model = State(initialValue: RootViewModel(
             session: dependencies.session, appLock: dependencies.appLock, keyManager: dependencies.keyManager,
-            profile: dependencies.profile
+            profile: dependencies.profile, vault: dependencies.vault,
+            beforeSignOut: { await dependencies.inbox.push.unregisterBeforeSignOut(userID: $0) }
         ))
         self.regions = regions
     }
 
     var body: some View {
-        ZStack {
-            content
-            if scenePhase != .active { PrivacyCover() }
-        }
+        // S69: a failed publish of her change says so wherever she is (toasts.md, T5). The privacy cover is a window
+        // above everything the app shows, sheets, the toast and the Locked window included (SEC-2).
+        content.publishFailureToaster().toastHost()
+        .privacyCover()
+        .environment(toasts)
         .environment(session)
         .environment(keyManager)
         .environment(appLock)
         .environment(permissions)
-        .environment(vault)
+        .environment(vault).environment(dependencies.sync)
         .environment(profile)
         .environment(registration)
         .environment(bookingSetup)
@@ -125,6 +135,7 @@ struct RootView: View {
         .environment(navigation)
         .environment(followUpQueue)
         .environment(options)
+        .environment(DiagnosticsService.shared)
         .environment(timeZoneNotice)
         .belloLocaleTypography()
         // The interface language, above every stage, the privacy cover and the lock screen: sheets, alerts, menus and
@@ -133,31 +144,61 @@ struct RootView: View {
         .environment(\.layoutDirection, language.layoutDirection)
         .disablesAnimationsForUITests()
         .task {
+            dependencies.sync.startListening() // the iPhone's iCloud account, whoever is signed in (D102)
             #if DEBUG
             await UITestSeeding.seedIfRequested(dependencies, options: LaunchOptions.current)
             #endif
             await model.start()
+            #if DEBUG
+            SessionUITestSeeding.afterStart(dependencies, options: LaunchOptions.current)
+            #endif
             await subscription.start()
         }
         .onChange(of: scenePhase) { _, phase in
             switch phase {
-            case .background: appLock.sceneDidLeave()
+            case .background:
+                // Nothing appears minutes later over another screen, and no Undo outlives its moment.
+                toasts.clear()
+                model.sceneDidLeave()
+                // A lock she walks away from lets the screens under it go (SEC-2, docs/06 section 4.4).
+                keepsAppUnderLock = RootGate.appWasOpen(leavingWhile: model.stage, before: keepsAppUnderLock)
             case .active:
-                appLock.sceneDidReturn()
+                model.sceneDidReturn()
                 // A period may have ended (or renewed) while the app was away: the plan is read again (D59).
                 Task { await subscription.refreshState() }
             default: break
             }
         }
-        .onChange(of: model.stage) { _, stage in
+        .onChange(of: subscription.state) {
+            // A plan bought, restored, renewed or ended changes who must wait online (D61); the count is read again.
+            if model.stage == .app { Task { await registration.refreshUsage() } }
+        }
+        .onChange(of: model.stage) { old, stage in
+            // A lock, a sign-out or the setup finishing: a toast never crosses from one stage to the next.
+            toasts.clear()
+            keepsAppUnderLock = RootGate.appWasOpen(after: stage, before: keepsAppUnderLock)
+            // S67: the other workspace was erased and the setup replaced it; the setup alone would not say why.
+            if old == .otherWorkspace, stage == .setup { toasts.show(OtherWorkspaceViewModel.erasedToast) }
+            // E11: the setup finished, but her WhatsApp number or address did not reach Booking page; Open goes there.
+            if stage == .app, model.takeBookingSetupNotice() {
+                toasts.show(.bookingSetupNotSaved, action: ToastAction(.open) { [navigation] in
+                    navigation.selection = .more
+                    navigation.morePath = [.bookingPage]
+                })
+            }
             // Her hours, policies and messages leave memory when the app locks or she signs out; her page keeps
             // publishing only while the app is open and unlocked.
             if stage == .app, let userID = session.user?.id {
                 publishing.start(userID: userID)
+                Task { await dependencies.inbox.clearSkippedManualBookings() }
                 // The inbox follows the unlocked session: bookings first (the mailbox matches forms to them).
                 bookingSync.startListening(userId: userID)
                 mailbox.startListening(userId: userID)
                 push.startListening(userId: userID)
+                // The count and the plan as they are now, sent to the booking server with each session (D61).
+                Task { await registration.refreshUsage() }
+                // Her notification choices, so the server's pushes follow them (SET-02).
+                dependencies.notificationSettings.sendToServer()
                 followUpQueue.start(userID: userID)
                 timeZoneNotice.start(userID: userID)
                 Task { await options.reload() }
@@ -178,6 +219,7 @@ struct RootView: View {
             // Nothing of hers stays scheduled once she signs out (a lock only pauses the observation).
             if stage.isSignedOut {
                 navigation.reset()
+                NotificationTapService.shared.clear()
                 Task { await notifications.removeAll() }
                 // Her visits leave the iPhone's calendar too; the switch is a device preference and stays.
                 Task { await calendar.removeMirror() }
@@ -218,7 +260,7 @@ extension RootView {
     private var content: some View {
         #if DEBUG
         if LaunchOptions.current.showsDesignCatalog {
-            DesignCatalogView(options: LaunchOptions.current)
+            DesignCatalogView(options: LaunchOptions.current) { ToastCatalogDemo.show($0, on: toasts) }
         } else {
             stage
         }
@@ -230,7 +272,17 @@ extension RootView {
     @ViewBuilder
     private var stage: some View {
         if !vault.isAvailable {
-            StorageUnavailableView()
+            // Try again (ENTRY-08): once the store opens, the launch path runs again so her profile loads from it.
+            StorageUnavailableView {
+                guard vault.reopen() else { return false }
+                await model.start()
+                return true
+            }
+        } else if showsApp {
+            // A lock while the app is open covers it, sheets included, and keeps it as it was (WCAG 2.2.5): one
+            // branch for both stages, so the app is not built again on unlock. A cold launch has no app to keep and
+            // shows Locked as its own stage below.
+            app.lockCover(isPresented: model.stage == .locked) { lockedOverApp }
         } else {
             switch model.stage {
             case .loading:
@@ -239,25 +291,55 @@ extension RootView {
                 WelcomeView(
                     session: session, onSignedIn: { await model.didSignIn() }, onUsePhone: { model.choose(.create) }
                 )
+                .sheet(isPresented: deletionDonePresented) {
+                    if let outcome = account.completedDeletion {
+                        AccountDeletedSheet(outcome: outcome, onDone: account.acknowledgeDeletion)
+                    }
+                }
             case .signIn(let mode):
                 SignInView(
-                    mode: mode, session: session, regions: regions, initialRegion: initialRegion,
+                    mode: mode, session: session, regions: regions, initialRegion: initialRegion, toasts: toasts,
                     onSignedIn: { await model.didSignIn() }, onBack: model.backToWelcome,
                     onSwitchMode: { model.choose(mode == .create ? .existing : .create) }
                 )
             case .setup:
                 SetupView(
                     profile: profile, regions: regions, suggestedName: session.user?.displayName,
-                    progress: setupProgress,
-                    onFinished: model.didFinishSetup,
+                    progress: setupProgress, bookingSetup: bookingSetup, signInPhone: session.user?.phoneE164,
+                    signInMethod: session.user?.method,
+                    accountCheck: { [publishing] in await publishing.setupAccount(countryCode: $0, locale: $1) },
+                    toasts: toasts, iCloudSync: { [sync = dependencies.sync] in sync.status.syncsWithAccount },
+                    onBookingSetupNotSaved: model.noteBookingSetupNotSaved, onFinished: model.didFinishSetup,
                     onExit: { Task { await model.signOut() } }
                 )
             case .locked:
-                LockedView()
+                LockedView(onSignOut: { Task { await model.signOut() } })
+            case .otherWorkspace:
+                OtherWorkspaceView(
+                    account: account, onUseAnotherAppleID: { Task { await model.signOut() } },
+                    onErased: { await model.didEraseOtherWorkspace() }
+                )
             case .app:
                 app
             }
         }
+    }
+
+    private var showsApp: Bool {
+        RootGate.showsApp(stage: model.stage, appWasOpen: keepsAppUnderLock)
+    }
+
+    /// The Locked screen in the cover's own window: the environment of this tree does not reach it, so it gets what
+    /// it reads, its own toast host and the same language, type and test settings.
+    private var lockedOverApp: some View {
+        LockedView(onSignOut: { Task { await model.signOut() } })
+            .toastHost()
+            .environment(toasts).environment(appLock).environment(recoveryKey).environment(bookingSync)
+            .environment(session).environment(\.scenePhase, scenePhase)
+            .belloLocaleTypography()
+            .environment(\.locale, language.locale)
+            .environment(\.layoutDirection, language.layoutDirection)
+            .disablesAnimationsForUITests()
     }
 
     @ViewBuilder
@@ -279,6 +361,25 @@ extension RootView {
     private var mainView: some View {
         MainView(onSignOut: { Task { await model.signOut() } })
             .id(language.localization)
+            .sheet(isPresented: expiryPromptPresented) {
+                SessionExpiredSheet(session: session, toasts: toasts, onNotNow: session.dismissExpiryPrompt)
+            }
+    }
+
+    /// "Sign in again" over the app when the server ended the session (ENTRY-ACCOUNT-10).
+    private var expiryPromptPresented: Binding<Bool> {
+        Binding(
+            get: { session.showsExpiryPrompt },
+            set: { if !$0 && session.showsExpiryPrompt { session.dismissExpiryPrompt() } }
+        )
+    }
+
+    /// The done screen of a deleted account, over Welcome once the session has ended (ENTRY-ACCOUNT-09).
+    private var deletionDonePresented: Binding<Bool> {
+        Binding(
+            get: { account.completedDeletion != nil },
+            set: { if !$0 { account.acknowledgeDeletion() } }
+        )
     }
 
     /// Her setup resumes where she left it after a relaunch (per user, in the app's defaults).

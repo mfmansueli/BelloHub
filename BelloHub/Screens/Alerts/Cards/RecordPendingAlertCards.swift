@@ -29,14 +29,14 @@ struct RecordPendingAlertCards: View {
         return AlertCard(
             icon: isDraft ? .compose : .document, tone: isDraft ? .rose : .peach,
             title: Text(isDraft ? "alerts.records.draft.title" : "alerts.records.unwritten.title"),
-            message: Text(isDraft
+            message: Text(spoken: isDraft
                 ? LocalizedStringResource(
                     "alerts.records.draft.message", defaultValue: "\(who) · \(service), started \(day)."
-                ).localized(in: locale)
+                )
                 : LocalizedStringResource(
                     "alerts.records.unwritten.message",
                     defaultValue: "\(who) · \(service), \(day). Nothing written yet."
-                ).localized(in: locale)),
+                ), locale: locale),
             identifier: "alerts.records.\(item.id)"
         ) {
             Button { onOpen(item) } label: {

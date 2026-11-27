@@ -32,3 +32,4 @@ web/dist/
 firebase/firebase.e2e.json
 __pycache__/
 test-results/
+\nbuildServer.json\n

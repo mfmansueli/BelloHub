@@ -39,6 +39,31 @@ struct TreatmentRecordBuilderTests {
         #expect(record.fieldEntries?.first?.unit == "mm")
     }
 
+    @Test("The plan she linked the visit to is on the record and on its clear mark")
+    func keepsThePlanLink() {
+        var context = context()
+        let planID = UUID()
+        context.sessionPlanID = planID
+        var draft = TreatmentDraft()
+        draft.set("Sensitive cheeks", for: "notes")
+
+        let record = TreatmentRecordBuilder.build(draft: draft, fields: fields, context: context, locale: locale)
+
+        #expect(record.sessionPlanID == planID)
+        #expect(RecordMark(record).sessionPlanID == planID)
+    }
+
+    @Test("A result she did not pick is stored as not recorded, never as neutral, and reads back as no pick")
+    func unchosenResult() {
+        var draft = TreatmentDraft()
+        draft.set("Sensitive cheeks", for: "notes")
+        let record = TreatmentRecordBuilder.build(draft: draft, fields: fields, context: context(), locale: locale)
+
+        #expect(record.result == .notRecorded)
+        #expect(TreatmentDraftLoader.draft(from: record, fields: fields).result == nil)
+        #expect(!RecordResult.choices.contains(.notRecorded))
+    }
+
     @Test("The record locks 24 hours after it was created and keeps the id the flow fixed")
     func locksAfterADay() {
         let context = context()

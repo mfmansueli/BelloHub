@@ -7,19 +7,20 @@ import { ensureAccountExists } from '../lib/account.js';
 import { tokenHash, withNewTokenHash } from '../lib/bookingAccess.js';
 import { sendBookingEmail } from '../lib/bookingEmails.js';
 import { bumpCalendarLock, readCalendarLock } from '../lib/calendar.js';
-import { writeContact, writeRegistration } from '../lib/contacts.js';
-import type { AccountDoc, ContactDoc, PublicProfileDoc } from '../lib/docs.js';
+import { withEmailHash, writeContact, writeRegistration } from '../lib/contacts.js';
+import type { AccountDoc, ContactDoc } from '../lib/docs.js';
 import { AppError } from '../lib/errors.js';
+import { profileFor } from '../lib/movedSlug.js';
 import { loadOwnedBooking } from '../lib/ownedBooking.js';
 import { consumeRate } from '../lib/rateLimit.js';
-import { isPlanActive, registrationDecision } from '../lib/rules.js';
-import { dataOf, msOpt, refs, ts, txReader } from '../lib/store.js';
+import { dataOf, refs, ts, txReader } from '../lib/store.js';
 import { runTransaction } from '../lib/tx.js';
 
 /**
- * Approve or decline a booking that waited for her (D13, D15, D42). Approving a NEW client is what adds the client, so it
- * is where the free registrations are enforced: with them used and no plan the answer is `needsSubscription`, the
- * booking stays pending, and the app shows the paywall. Declining frees the time.
+ * Approve or decline a booking that waited for her (D13, D15). Approving a NEW client adds her to the registration
+ * ledger, but no longer checks the free registrations: since D59 the plan lives on her iPhone, so the server would
+ * refuse a paying professional (owner decision 2026-11-25). `needsSubscription` stays in the contract for older apps
+ * and is never answered now. Declining frees the time.
  *
  * Approving mints one more manage token (the same five-link cap) when the client gave an e-mail, so the e-mail carries
  * her exact link to change or cancel (owner, 2026-10-11). An unverified request (verify-fallback, `verification:
@@ -45,7 +46,7 @@ export const respondBookingRequest = defineUseCase({
       }
       const account = dataOf<AccountDoc>(await reader.doc(r.account(uid)));
       const contact = dataOf<ContactDoc>(await reader.doc(r.contact(uid, booking.data.phoneHash)));
-      const profile = dataOf<PublicProfileDoc>(await reader.doc(r.profile(booking.data.slug)));
+      const profile = (await profileFor(reader, deps.db, booking.data.slug));
       await readCalendarLock(tx, deps.db, uid);
       if (!account) throw new AppError('NOT_FOUND');
 
@@ -62,10 +63,6 @@ export const respondBookingRequest = defineUseCase({
       const isNewClient = !(contact?.registered ?? false);
       let registrationId = contact?.registrationId;
       if (isNewClient) {
-        const planActive = isPlanActive({ state: account.plan.state, expiresAt: msOpt(account.plan.expiresAt) }, now);
-        if (registrationDecision(account.registrations.count, planActive) === 'needsSubscription') {
-          return { status: 'needsSubscription' as const, booking: booking.data, profile };
-        }
         registrationId = `b_${deps.random.uuid().replaceAll('-', '')}`;
         writeRegistration(tx, r, uid, registrationId, 'booking', now);
       }
@@ -75,7 +72,15 @@ export const respondBookingRequest = defineUseCase({
         uid,
         booking.data.phoneHash,
         contact,
-        { registered: true, ...(registrationId ? { registrationId } : {}), bookingCount: (contact?.bookingCount ?? 0) + 1 },
+        {
+          registered: true,
+          ...(registrationId ? { registrationId } : {}),
+          bookingCount: (contact?.bookingCount ?? 0) + 1,
+          // D82: her approval says who this is, so an address the client proved (by code or device) joins her record.
+          ...(booking.data.emailHash && booking.data.verification !== 'whatsapp'
+            ? { emailHashes: withEmailHash(contact?.emailHashes, booking.data.emailHash) }
+            : {})
+        },
         now
       );
       const unverified = booking.data.verification === 'whatsapp';
@@ -98,20 +103,18 @@ export const respondBookingRequest = defineUseCase({
       };
     });
 
-    if (outcome.status !== 'needsSubscription') {
-      await sendBookingEmail(deps, {
-        // An approved unverified request gets the full confirmation (it carries the personal link): she never had one.
-        template:
-          outcome.status === 'confirmed'
-            ? 'unverified' in outcome && outcome.unverified
-              ? 'bookingConfirmed'
-              : 'bookingApproved'
-            : 'bookingDeclined',
-        booking: outcome.booking,
-        professionalName: outcome.profile?.displayName ?? '',
-        ...('manageToken' in outcome && outcome.manageToken ? { manageToken: outcome.manageToken } : { linkToPage: true })
-      });
-    }
+    await sendBookingEmail(deps, {
+      // An approved unverified request gets the full confirmation (it carries the personal link): she never had one.
+      template:
+        outcome.status === 'confirmed'
+          ? 'unverified' in outcome && outcome.unverified
+            ? 'bookingConfirmed'
+            : 'bookingApproved'
+          : 'bookingDeclined',
+      booking: outcome.booking,
+      professionalName: outcome.profile?.displayName ?? '',
+      ...('manageToken' in outcome && outcome.manageToken ? { manageToken: outcome.manageToken } : { linkToPage: true })
+    });
     deps.log.info('booking.responded', { uid, bookingId: input.bookingId, decision: outcome.status });
     return { status: outcome.status };
   }

@@ -7,21 +7,44 @@ import Foundation
 
 /// The sealed-mailbox part of the Alerts tab (docs/06 section 3.5): what her clients sent through their links and the
 /// phone opened (check-ins, copy and deletion requests), items that could not be opened or not matched yet, and the
-/// health forms imported since she last looked. Every card ends with an action that acknowledges the item, so a
-/// client's request is never left unanswered on the server. Oldest first. Pure.
+/// health forms imported since she last looked. Each message names its client when the phone (or she) worked it out
+/// (`MailboxClientMatch`), so its card can lead to the record and the next step; every card still ends with an
+/// action that acknowledges the item, so a client's request is never left unanswered on the server. Oldest first.
+/// Pure.
 struct MailboxAlerts: Equatable, Sendable {
+    /// Whose a message is: her client and, for a check-in, the visit it is about. Her name is shown inside the app
+    /// only, never on the lock screen.
+    struct Who: Equatable, Sendable {
+        let clientID: UUID
+        let name: String
+        var appointmentID: UUID?
+        var serviceID: UUID?
+        var serviceName: String?
+        var visitStart: Date?
+        /// Her number on file: the only one "Tell {name}" writes to (SEC-04).
+        var phoneE164: String?
+    }
+
     enum Item: Identifiable, Equatable, Sendable {
         /// The photo is the JPEG the client attached, opened from the sealed envelope and held in memory only.
-        case checkin(id: String, feeling: Feeling, note: String?, photo: Data?)
-        case dataRequest(id: String, isDeletion: Bool, name: String, phone: String, note: String?)
+        /// `likely` (D82): nobody for sure, but it looks like this client; she confirms before anything is kept.
+        case checkin(id: String, feeling: Feeling, note: String?, photo: Data?, who: Who?, likely: Who? = nil)
+        /// `phone` is the number the client typed, shown as typed; `numberMismatch` (SEC-04): it is neither the
+        /// client's number nor the booking's, so the card offers no answer.
+        case dataRequest(
+            id: String, isDeletion: Bool, name: String, phone: String, note: String?, who: Who?, likely: Who? = nil,
+            numberMismatch: Bool = false
+        )
         /// It did not open or did not read: the client has to send it again.
         case unopened(id: String)
-        /// It opened, but no booking or client on the phone matches it yet; it is retried on every sync.
-        case unmatched(id: String)
+        /// It opened, but no booking or client on the phone matches it yet; it is retried on every sync. A health form
+        /// can also be put into the record of the client she chooses, or of the one it looks like once she confirms.
+        case unmatched(id: String, isForm: Bool, likely: Who? = nil)
 
         var id: String {
             switch self {
-            case .checkin(let id, _, _, _), .dataRequest(let id, _, _, _, _), .unopened(let id), .unmatched(let id): id
+            case .checkin(let id, _, _, _, _, _), .dataRequest(let id, _, _, _, _, _, _, _), .unopened(let id),
+                 .unmatched(let id, _, _): id
             }
         }
 
@@ -34,39 +57,74 @@ struct MailboxAlerts: Equatable, Sendable {
         }
     }
 
-    /// How she feels after the visit, as the page sends it; anything unknown reads as "okay".
-    enum Feeling: String, Sendable {
-        case good, okay, irritated, reaction
+    /// How the client feels after the visit, as the page sends it; anything unknown reads as "okay".
+    typealias Feeling = CheckinFeeling
+
+    /// A health form added to a client's record and not seen yet.
+    struct Imported: Identifiable, Equatable, Sendable {
+        /// The mailbox item id.
+        let id: String
+        let clientID: UUID
+        /// Nil when the client is no longer in her lists.
+        let name: String?
     }
 
     let items: [Item]
+    let imported: [Imported]
+
     /// Health forms imported and not yet seen.
-    let importedCount: Int
+    var importedCount: Int { imported.count }
 
-    var isEmpty: Bool { items.isEmpty && importedCount == 0 }
+    var isEmpty: Bool { items.isEmpty && imported.isEmpty }
 
-    static let empty = MailboxAlerts(items: [], importedCount: 0)
+    static let empty = MailboxAlerts(items: [], imported: [])
 
+    /// `clientNames` are her clients' names by id: a match to a client who is gone (her data was deleted) names nobody.
+    /// `clientPhones`, her clients' numbers on file by id.
     static func make(
-        messages: [MailboxMessage], undecryptable: [UndecryptableItem], imports: [HealthFormImport]
+        messages: [MailboxMessage], undecryptable: [UndecryptableItem], imports: [HealthFormImport],
+        clientNames: [UUID: String] = [:], clientPhones: [UUID: String] = [:]
     ) -> MailboxAlerts {
-        let opened = messages.sorted { ($0.receivedAt, $0.id) < ($1.receivedAt, $1.id) }.map(item(for:))
+        let opened = messages.sorted { ($0.receivedAt, $0.id) < ($1.receivedAt, $1.id) }
+            .map { item(for: $0, names: clientNames, phones: clientPhones) }
         let failed = undecryptable.sorted { ($0.at, $0.id) < ($1.at, $1.id) }.map { entry -> Item in
-            entry.reason == .unmatched ? .unmatched(id: entry.id) : .unopened(id: entry.id)
+            guard entry.reason == .unmatched else { return .unopened(id: entry.id) }
+            let isForm = entry.kind == .intake
+            let likely = isForm
+                ? entry.likelyClientID.flatMap { who(MailboxClientMatch(clientID: $0), clientNames, clientPhones) }
+                : nil
+            return .unmatched(id: entry.id, isForm: isForm, likely: likely)
         }
-        return MailboxAlerts(items: opened + failed, importedCount: imports.count)
+        let forms = imports.sorted { ($0.at, $0.id) < ($1.at, $1.id) }.map {
+            Imported(id: $0.id, clientID: $0.clientID, name: clientNames[$0.clientID])
+        }
+        return MailboxAlerts(items: opened + failed, imported: forms)
     }
 
-    private static func item(for message: MailboxMessage) -> Item {
+    // MARK: - Private
+
+    private static func item(for message: MailboxMessage, names: [UUID: String], phones: [UUID: String]) -> Item {
+        let sure = message.match.flatMap { who($0, names, phones) }
+        let likely = message.likely.flatMap { who($0, names, phones) }
         switch message.content {
         case .checkin(let feeling, let note, let photo):
-            .checkin(
-                id: message.id, feeling: Feeling(rawValue: feeling) ?? .okay, note: cleaned(note),
-                photo: photo
+            return .checkin(
+                id: message.id, feeling: Feeling(rawValue: feeling) ?? .okay, note: cleaned(note), photo: photo,
+                who: sure, likely: likely
             )
         case .dataRequest(let request, let name, let phone, let note):
-            .dataRequest(
-                id: message.id, isDeletion: request == "delete", name: name, phone: phone, note: cleaned(note)
+            return .dataRequest(
+                id: message.id, isDeletion: request == "delete", name: name, phone: phone, note: cleaned(note),
+                who: sure, likely: likely, numberMismatch: message.numberMismatch
+            )
+        }
+    }
+
+    private static func who(_ match: MailboxClientMatch, _ names: [UUID: String], _ phones: [UUID: String]) -> Who? {
+        names[match.clientID].map {
+            Who(
+                clientID: match.clientID, name: $0, appointmentID: match.appointmentID, serviceID: match.serviceID,
+                serviceName: match.serviceName, visitStart: match.visitStart, phoneE164: phones[match.clientID]
             )
         }
     }

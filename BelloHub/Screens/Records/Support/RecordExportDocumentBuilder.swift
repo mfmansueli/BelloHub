@@ -12,6 +12,8 @@ struct RecordExportDocumentBuilder {
     let formatters: Formatters
     let professionalName: String
     let now: Date
+    /// The answers of a health form as rows (`HealthAnswerSummary`, read against the questions of its version).
+    var formRows: (HealthForm) -> [HealthAnswerSummary.Row] = { _ in [] }
 
     typealias Section = RecordExportDocument.Section
 
@@ -21,7 +23,11 @@ struct RecordExportDocumentBuilder {
         let date = formatters.shortDate(now)
         var sections: [Section] = []
         if let health = content.health { sections.append(healthSection(health)) }
+        sections += content.healthForms.map(formSection)
+        if !content.patchTests.isEmpty { sections.append(patchTestSection(content.patchTests)) }
+        if let knowledge = content.knowledge { sections.append(knowledgeSection(knowledge)) }
         if !content.consents.isEmpty { sections.append(consentSection(content.consents)) }
+        if !content.plans.isEmpty { sections.append(planSection(content.plans)) }
         sections += content.treatments.map(treatmentSection)
         if !content.incidents.isEmpty { sections.append(incidentSection(content.incidents)) }
         let pictures = content.photos.compactMap { photo in photoData[photo.id].map { (photo, $0) } }
@@ -55,6 +61,57 @@ struct RecordExportDocumentBuilder {
         return Section(heading: resolve("exportRecord.doc.health"), items: items)
     }
 
+    /// One health form: who filled it in, for whom, and every answer, as the client gave them.
+    private func formSection(_ form: HealthForm) -> Section {
+        let heading: String
+        if let signed = form.signedAt {
+            let date = formatters.shortDate(signed)
+            heading = resolve(LocalizedStringResource("exportRecord.doc.form", defaultValue: "Health form · \(date)"))
+        } else {
+            heading = resolve("health.section.forms")
+        }
+        let filler: LocalizedStringResource = form.filledBy == .client
+            ? "exportRecord.doc.form.byClient" : "exportRecord.doc.form.atVisit"
+        var items: [RecordExportDocument.Item] = [.text(resolve(filler))]
+        if form.isForMinor {
+            items.append(.line(label: resolve("exportRecord.doc.form.minor"), value: form.minorName ?? ""))
+        }
+        items += formRows(form).map { .line(label: $0.name, value: $0.value) }
+        return Section(heading: heading, items: items)
+    }
+
+    /// Each patch test as "date · product" and what the skin did, with the area and how long it was watched.
+    private func patchTestSection(_ tests: [PatchTest]) -> Section {
+        let items = tests.map { test -> RecordExportDocument.Item in
+            let date = formatters.shortDate(test.testedAt)
+            let result: LocalizedStringResource = switch test.result {
+            case .noReaction: "health.patch.result.none"
+            case .mildReaction: "health.patch.result.mild"
+            case .reaction: "health.patch.result.reaction"
+            }
+            let parts = [resolve(result), test.area, formatters.duration(minutes: test.observedHours * 60), test.notes]
+                .compactMap { $0 }.filter { !$0.isEmpty }
+            return .line(label: "\(date) · \(test.product)", value: parts.joined(separator: " · "))
+        }
+        return Section(heading: resolve("health.section.patchTests"), items: items)
+    }
+
+    private func knowledgeSection(_ knowledge: RecordExportContent.Knowledge) -> Section {
+        var items: [RecordExportDocument.Item] = []
+        if !knowledge.preferences.isEmpty {
+            items.append(.line(
+                label: resolve("clientKnowledge.section.preferences"), value: formatters.list(knowledge.preferences)
+            ))
+        }
+        if !knowledge.recurringRequests.isEmpty {
+            items.append(.line(
+                label: resolve("clientKnowledge.section.recurringRequests"),
+                value: formatters.list(knowledge.recurringRequests)
+            ))
+        }
+        return Section(heading: resolve("exportRecord.doc.knowledge"), items: items)
+    }
+
     /// Each consent record as her label (or the kind's title) with "Signed <date>" or "Not signed" (D55).
     private func consentSection(_ consents: [ConsentRecord]) -> Section {
         let items = consents.map { consent -> RecordExportDocument.Item in
@@ -70,6 +127,33 @@ struct RecordExportDocumentBuilder {
             )
         }
         return Section(heading: resolve("exportRecord.doc.consent"), items: items)
+    }
+
+    /// Each plan as its name and service, then "4 of 6 sessions done · every 4 weeks", when it started, how it ended
+    /// and her notes when the copy carries them.
+    private func planSection(_ plans: [RecordExportContent.Plan]) -> Section {
+        let items = plans.map { entry -> RecordExportDocument.Item in
+            let plan = entry.plan
+            let done = entry.progress.completedSessions
+            let total = entry.progress.totalSessions
+            let every = formatters.weeks(plan.intervalWeeks)
+            let started = formatters.shortDate(plan.startDate)
+            var parts = [
+                resolve(LocalizedStringResource(
+                    "exportRecord.doc.plan.progress", defaultValue: "\(done) of \(total) sessions done · every \(every)"
+                )),
+                resolve(LocalizedStringResource("exportRecord.doc.plan.started", defaultValue: "Started \(started)"))
+            ]
+            if let ending = plan.ending {
+                let day = plan.endedAt.map(formatters.shortDate) ?? ""
+                parts.append("\(resolve(ending.title)) \(day)".trimmingCharacters(in: .whitespaces))
+            }
+            if let notes = plan.notes, !notes.isEmpty { parts.append(notes) }
+            let service = plan.serviceName.flatMap { $0 == plan.title ? nil : $0 }
+            let label = [plan.title, service].compactMap { $0 }.joined(separator: " · ")
+            return .line(label: label, value: parts.joined(separator: " · "))
+        }
+        return Section(heading: resolve("exportRecord.doc.plans"), items: items)
     }
 
     private func treatmentSection(_ treatment: RecordExportContent.Treatment) -> Section {

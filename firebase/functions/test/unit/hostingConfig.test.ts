@@ -60,6 +60,11 @@ describe('the Hosting block of firebase.json', () => {
     expect(csp).toContain("default-src 'none'");
     expect(csp).toContain("connect-src 'self'");
     expect(csp).not.toMatch(/unsafe-|\*/);
+    // No DOM sink takes a string (SEC-25): the page never writes HTML, and Trusted Types makes the browser enforce it.
+    expect(csp).toContain("require-trusted-types-for 'script'; trusted-types 'none'");
+    const permissions = everywhere.find((header) => header.key === 'Permissions-Policy')?.value ?? '';
+    expect(permissions).toContain('browsing-topics=()');
+    expect(permissions).not.toContain('interest-cohort');
     expect(everywhere.map((header) => header.key)).toEqual(
       expect.arrayContaining(['Strict-Transport-Security', 'X-Content-Type-Options', 'X-Frame-Options', 'Referrer-Policy', 'Permissions-Policy'])
     );
@@ -73,14 +78,8 @@ describe('the Hosting block of firebase.json', () => {
 
   it('keeps the web fragment in step with the deployed rewrites (the mock serves what ships)', () => {
     const fragmentFunctions = fragment.rewrites.filter((rewrite) => 'function' in rewrite).map((rewrite) => (rewrite as { function: { functionId: string } }).function.functionId);
-    // The fragment may leave out functions the page never calls (getHold, getIcs); it may not name one that is not deployed.
-    for (const name of fragmentFunctions) expect(rewritten).toContain(name);
-    expect(fragment.rewrites.at(-1)).toEqual({ source: '**', destination: '/index.html' });
-  });
-
-  it('does not touch the prod target, which stays deny-all without Hosting', () => {
-    const prod = read('firebase.prod.json') as { hosting?: unknown; firestore: { rules: string } };
-    expect(prod.hosting).toBeUndefined();
-    expect(prod.firestore.rules).toMatch(/^rules\/prod\//);
+    // The same rewrites in the same order (SEC-23): the page calls getHold, and a missing line here went unnoticed once.
+    expect(fragmentFunctions).toEqual(rewritten);
+    expect(fragment.rewrites).toEqual(hosting.rewrites);
   });
 });

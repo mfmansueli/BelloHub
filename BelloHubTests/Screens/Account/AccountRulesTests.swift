@@ -25,6 +25,21 @@ struct AccountRulesTests {
         #expect(AccountRules.businessNameIssue(String(repeating: "b", count: 61)) == .tooLong)
     }
 
+    @Test("The sign-in phone shows for a phone account, and for an Apple account only when it has a phone")
+    func signInPhone() {
+        #expect(AccountRules.showsSignInPhone(method: .phone, phoneE164: "+5511987654321"))
+        #expect(AccountRules.showsSignInPhone(method: .apple, phoneE164: "+5511987654321"))
+        #expect(!AccountRules.showsSignInPhone(method: .apple, phoneE164: nil))
+        #expect(!AccountRules.showsSignInPhone(method: .apple, phoneE164: "  "))
+        #expect(AccountRules.showsSignInPhone(method: .phone, phoneE164: nil), "a phone account always has the row")
+    }
+
+    @Test("The delete sheet mentions Apple's billing only with a plan (App Store guideline 5.1.1(v))")
+    func subscriptionNotice() {
+        #expect(AccountRules.showsSubscriptionNotice(hasActivePlan: true))
+        #expect(!AccountRules.showsSubscriptionNotice(hasActivePlan: false))
+    }
+
     @Test("Changes are measured against the stored profile after cleaning")
     func changes() {
         let profile = makeProfile(name: "Maria Silva", business: "Glow")
@@ -32,5 +47,12 @@ struct AccountRulesTests {
         #expect(AccountRules.hasChanges(displayName: "Maria S.", businessName: "Glow", profile: profile))
         #expect(AccountRules.hasChanges(displayName: "Maria Silva", businessName: "", profile: profile))
         #expect(!AccountRules.hasChanges(displayName: "Maria", businessName: "", profile: nil), "nothing to compare")
+    }
+
+    @Test("The delete offer says a count only when there are visits to cancel and the server could say (ENTRY-04)")
+    func visitsToCancel() {
+        #expect(AccountRules.visitsToCancel(2) == 2)
+        #expect(AccountRules.visitsToCancel(0) == nil)
+        #expect(AccountRules.visitsToCancel(nil) == nil)
     }
 }

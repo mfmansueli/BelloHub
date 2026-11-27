@@ -17,6 +17,8 @@ import Observation
 @Observable
 final class MessageClientViewModel {
     let appointmentID: UUID
+    /// The reply to pick first ("Send aftercare" after the visit); nil lets the visit choose.
+    let suggested: BuiltInQuickReply?
     private(set) var visit: VisitContext?
     private(set) var business: AgendaBusinessContext
     private(set) var replies: [QuickReply] = []
@@ -31,6 +33,8 @@ final class MessageClientViewModel {
     private(set) var linkChoice: ClientLinkChoice?
     /// The server is preparing the client's own link: Open waits for it.
     private(set) var isPreparingLink = false
+    /// The standard aftercare text of the visit's service, for `{aftercare}`; nil when it has none.
+    private(set) var serviceAftercare: String?
 
     private let appointments: AppointmentService
     private let vault: VaultService
@@ -38,20 +42,24 @@ final class MessageClientViewModel {
     private let setup: BookingSetupService
     private let messages: MessageService
     private let links: ClientLinkService
+    private let toasts: ToastService
     private let now: @Sendable () -> Date
 
     init(
-        appointmentID: UUID, appointments: AppointmentService, vault: VaultService, profile: ProfileService,
-        setup: BookingSetupService, messages: MessageService, links: ClientLinkService,
+        appointmentID: UUID, suggested: BuiltInQuickReply? = nil, appointments: AppointmentService,
+        vault: VaultService, profile: ProfileService, setup: BookingSetupService, messages: MessageService,
+        links: ClientLinkService, toasts: ToastService = ToastService(),
         now: @escaping @Sendable () -> Date = { Date() }
     ) {
         self.appointmentID = appointmentID
+        self.suggested = suggested
         self.appointments = appointments
         self.vault = vault
         self.profile = profile
         self.setup = setup
         self.messages = messages
         self.links = links
+        self.toasts = toasts
         self.now = now
         business = AgendaBusinessContext(profile: profile.profile)
     }
@@ -75,16 +83,37 @@ final class MessageClientViewModel {
     /// The text as it will open, filled in for this visit. Until the client's own link is ready it shows her booking
     /// page; Open waits for the link.
     var text: String? {
-        guard let visit, let reply = selectedReply else { return nil }
-        let link = linkChoice?.link ?? bookingPage?.messageText
+        guard let visit, let selected = selectedReply else { return nil }
+        let opensCheckIn = linkChoice.map {
+            ClientLinkPlan.linksToCheckIn($0, endsAt: visit.appointment.endsAt, now: now())
+        } ?? false
+        let reply = AppointmentMessageComposer.template(of: selected, hasCheckInLink: opensCheckIn)
+        let link = linkChoice.flatMap {
+            ClientLinkPlan.messageLink($0, builtInKey: reply.builtInKey, endsAt: visit.appointment.endsAt, now: now())
+        } ?? bookingPage?.messageText
+        var values = AppointmentMessageComposer.values(
+            client: visit.client, appointment: visit.appointment, link: link, location: setup.setup.location,
+            businessName: effectiveBusinessName
+        )
+        values.aftercare = AppointmentMessageComposer.aftercare(service: serviceAftercare)
         return AppointmentMessageComposer.text(
-            for: .quickReply(reply),
-            values: AppointmentMessageComposer.values(
-                client: visit.client, appointment: visit.appointment, link: link, location: setup.setup.location,
-                businessName: effectiveBusinessName
-            ),
+            for: .quickReply(reply), values: values,
             localization: business.localization, formatters: business.messageFormatters
         )
+    }
+
+    /// JOURNEY-13: the Aftercare reply is chosen before the booked end, so the client's own link cannot open the
+    /// check-in yet and the message goes without that line: the sheet says when the link can go. Nil otherwise.
+    var checkInLinkFrom: Date? {
+        guard selectedReply?.builtIn == .aftercare, let visit, let choice = linkChoice, choice.source == .manageLink,
+              choice.link != nil, visit.appointment.endsAt > now() else { return nil }
+        return visit.appointment.endsAt
+    }
+
+    /// The Aftercare reply is chosen and the service has no aftercare text of hers: the sheet tells her (for her eyes
+    /// only) that the message carries no care tips, and where to add them.
+    var lacksServiceAftercare: Bool {
+        selectedReply?.builtIn == .aftercare && AppointmentMessageComposer.aftercare(service: serviceAftercare) == nil
     }
 
     private var effectiveBusinessName: String? {
@@ -96,7 +125,7 @@ final class MessageClientViewModel {
     }
 
     private var bookingPage: BookingLink? {
-        setup.setup.slug.map { BookingLink(slug: $0) }
+        setup.messageLink
     }
 
     // MARK: - Actions
@@ -118,8 +147,11 @@ final class MessageClientViewModel {
             if !setup.hasLoaded { try? await setup.load(timeZoneID: business.timeZone.identifier) }
             visit = loaded
             replies = setup.quickReplies
+            serviceAftercare = await aftercareText(of: loaded.appointment)
             if selectedID == nil || selectedReply == nil {
-                selectedID = MessageSuggestion.reply(for: loaded.appointment, among: replies, now: now())?.id
+                let picked = suggested.flatMap { builtIn in replies.first { $0.builtIn == builtIn } }
+                    ?? MessageSuggestion.reply(for: loaded.appointment, among: replies, now: now())
+                selectedID = picked?.id
             }
             errorMessage = nil
             isLoading = false
@@ -145,12 +177,18 @@ final class MessageClientViewModel {
         defer { isWorking = false }
         // The sheet opened offline or the server did not answer: one more try now that she is sending.
         if showsLinkLine, linkChoice?.canRetry == true { await prepareLink(for: visit.appointment) }
-        guard let text else { return }
+        guard let text else {
+            // W32: the message could not be written (the reply or the visit went): it used to do nothing.
+            toasts.show(AgendaToast.chatFailed, kind: .problem)
+            return
+        }
         outcome = await messages.send(
             text: text, to: visit.client.id, phoneE164: visit.client.phoneE164,
             template: AppointmentMessageKind.quickReply(reply).logTemplate, preferred: business.preferredChannel,
             now: now()
         )
+        // W32: the screen says the chat is open in place; VoiceOver hears it.
+        if case .opened? = outcome { toasts.announce(AgendaToast.chatOpened, haptic: true) }
         // The reminder (the "Confirm appointment" message) was opened: "Reminders ready" now shows it as opened (D31).
         if case .opened? = outcome, reply.builtInKey == BuiltInQuickReply.confirm.rawValue,
            visit.appointment.status.holdsTime {
@@ -164,6 +202,12 @@ final class MessageClientViewModel {
         isPreparingLink = true
         defer { isPreparingLink = false }
         linkChoice = await links.choice(for: appointment, bookingPage: bookingPage)
+    }
+
+    /// A service list that cannot be read only costs the service's own words: the message then has no care tips.
+    private func aftercareText(of appointment: Appointment) async -> String? {
+        guard let serviceID = appointment.serviceID, let repository = vault.repository else { return nil }
+        return (try? await repository.services())?.first { $0.id == serviceID }?.aftercareTemplate
     }
 
     func dismissShare() {

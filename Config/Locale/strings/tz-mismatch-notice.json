@@ -74,9 +74,9 @@
    "Votre agenda et votre page de réservation suivent le fuseau horaire de l'activité.",
    "Dein Kalender und deine Buchungsseite richten sich nach der Zeitzone deines Geschäfts.",
    "Takviminiz ve randevu sayfanız işletmenin saat dilimini kullanır.",
-   "Kalender dan halaman janji temumu mengikuti zona waktu bisnis.",
-   "आपका कैलेंडर और अपॉइंटमेंट पेज व्यवसाय के समय क्षेत्र के अनुसार चलते हैं।",
-   "يتبع التقويم وصفحة المواعيد المنطقة الزمنية لنشاطك التجاري."
+   "Kalender dan halaman pemesananmu mengikuti zona waktu bisnis.",
+   "आपका कैलेंडर और बुकिंग पेज व्यवसाय के समय क्षेत्र के अनुसार चलते हैं।",
+   "يتبع التقويم وصفحة الحجز المنطقة الزمنية لنشاطك التجاري."
   ],
   [
    "timeZoneNotice.regionNote",
@@ -156,7 +156,7 @@
    "Saat dilimi değiştirilemedi. Tekrar deneyin.",
    "Zona waktu tidak bisa diubah. Coba lagi.",
    "हम समय क्षेत्र नहीं बदल सके। फिर से कोशिश करें।",
-   "تعذّر تغيير المنطقة الزمنية. حاول مرة أخرى."
+   "تعذّر تغيير المنطقة الزمنية. يُرجى المحاولة مرة أخرى."
   ],
   [
    "timeZoneNotice.row",

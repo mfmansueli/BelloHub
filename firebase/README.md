@@ -7,14 +7,12 @@ iPhone code against is [`functions/API.md`](functions/API.md).
 
 ```
 firebase/
-  firebase.json            dev target: real rules, functions, Hosting (web/dist + /api rewrites), emulators on the default ports
+  firebase.json            the one deploy config: rules, functions, Hosting (web/dist + /api rewrites), emulators
   firebase.test.json       the same on other ports, used by scripts/test-firebase.sh (parallel sessions never collide)
-  firebase.prod.json       the ONLY config that may touch the existing project `bello-hub`: deny-all rules, nothing else
-  .firebaserc              default = demo-bellohub (cannot reach the cloud); `bello-hub-deny-all` is an explicit alias
-  firestore.rules          the real rules (dev target)            storage.rules   deny all, permanently
+  .firebaserc              default = demo-bellohub (cannot reach the cloud); `prod` = bello-hub, the one project (D106)
+  firestore.rules          the rules of bello-hub                 storage.rules   deny all, permanently
   firestore.indexes.json   the one composite index + the TTL policies (D30)
   storage-lifecycle.json   delete sealed-envelope objects after 31 days (a backstop to the cleanup job)
-  rules/prod/              deny-all Firestore and Storage rules + empty indexes (what `bello-hub` has today)
   config/<env>.json        regions: FUNCTIONS_REGION europe-west1, DATA_REGION eu, Firestore eur3 (D29)
   functions/               TypeScript, Node 22, ESM, Cloud Functions 2nd gen (see functions/README.md)
   scripts/                 rules-fixtures/ (Swift oracle), sms-regions.mjs
@@ -22,10 +20,10 @@ firebase/
 
 ## Safety rules of this folder
 
-1. **Deploys go only to `bello-hub`, which is the dev environment (D43, 2026-10-08), with `--project dev`.** A bare
-   `firebase deploy` fails on purpose: the default project is `demo-bellohub`. Hosting goes through
-   `scripts/deploy-hosting-dev.sh` (a real deploy refuses `public: ../web/dist`). A real prod project must exist and stay
-   deny-all before launch (H4).
+1. **`bello-hub` is the one project and it is production (D106, 2026-11-27).** Deploys go there only through
+   `scripts/deploy-firebase.sh` (needs `--yes`, a clean tree, tags the deploy). A bare `firebase deploy` fails on
+   purpose: the default project is `demo-bellohub`. The empty project `bello-hub-c6f5b` is never used. Firestore has
+   point-in-time recovery (7 days) and delete protection on. See "Deploy and roll back" below.
 2. **All tests run on local emulators** with the project id `demo-bellohub`. A `demo-` id never reaches the cloud.
 3. **No personal data in logs**, generic errors to clients, secrets only through parameters and Secret Manager, no analytics.
 
@@ -51,44 +49,75 @@ It prints only failures and the result; full logs are in `build/logs/firebase-*.
 See "Local development" in `functions/API.md`: `cd firebase/functions && npm ci && npm run build`, then
 `cd .. && firebase emulators:start --project demo-bellohub`, then `npm run seed` for the demo professional.
 
-## How a human deploys to dev and staging later (H4)
+## Deploy and roll back (LP-02, D106)
 
-Not done by Claude Code: it needs accounts, billing and keys that only the owners have (`docs/14-HUMAN-TASKS.md`).
+`scripts/deploy-firebase.sh [prod] <all|functions|hosting|rules|indexes|lifecycle>... [--dry-run] [--yes]` deploys to
+`bello-hub` (the alias `prod`; the old word `dev` still works and means the same project) in one fixed order, whatever
+order the steps are given in: **functions → hosting → rules (Firestore and Storage) → indexes** (with the TTL policies).
+Why this order: an old page against new functions keeps working because every new field is optional, but a new page
+against old functions fails on a field the strict input does not know yet (`docs/agent-notes/verify-fallback.md` §4);
+rules and indexes come last because the deployed code never needs them newer. `lifecycle` applies
+`storage-lifecycle.json` to `bello-hub.firebasestorage.app` with `gcloud` (not installed here; the console steps are in
+`docs/14-HUMAN-TASKS.md` H4). `--dry-run` prints the commands and runs none. `scripts/deploy-hosting-dev.sh` is the same
+as `deploy-firebase.sh hosting`.
 
-1. Create the projects `bellohub-dev` and `bellohub-staging` (Blaze plan) in the same Google account; create Firestore
-   `(default)` in **`eur3`** and the default Storage bucket in the **EU** location in each.
-2. Add them to `firebase/.firebaserc`:
-   `{ "projects": { "default": "demo-bellohub", "dev": "bellohub-dev", "staging": "bellohub-staging", "bello-hub-deny-all": "bello-hub" } }`.
-3. In each project: Authentication > Phone on, SMS region policy **allow-list** = the output of
-   `node firebase/scripts/sms-regions.mjs` (D37), an SMS budget alert; upload the APNs auth key (Cloud Messaging); add the iOS
-   app and download its `GoogleService-Info.plist` into `Config/Firebase/<Env>/`.
-4. Secret Manager: `firebase functions:secrets:set PHONE_HASH_PEPPER` (a long random value; never rotate it, every stored
-   contact is keyed by it) and `firebase functions:secrets:set EMAIL_API_KEY` (the Resend API key, H7; any placeholder
-   until the account exists: the key is only read when `EMAIL_FROM` is set) and `firebase functions:secrets:set
-   APPLE_SIGNIN_PRIVATE_KEY` (the `.p8` of a Sign in with Apple key, H17, pasted as PEM; any placeholder until the key
-   exists: it is only read when `APPLE_SIGNIN_KEY_ID` is set). Later: the Meta token (H13).
-5. Optional deploy parameters in `functions/.env.<project>`: `WEB_BASE_URL`, `WHATSAPP_AUTOMATION` (keep equal to the Remote
-   Config flag), `ENFORCE_APP_CHECK` (only after App Check works on staging, H5), `PLAN_PRODUCT_IDS`, `EMAIL_FROM`
-   (`Bello Hub <no-reply@bellohub.app>`, a sender verified at the vendor; empty keeps email off, H7), `APPLE_ENVIRONMENT`
-   and `APPLE_APP_ID` (H14, see `functions/certs/apple/README.md`), `APPLE_SIGNIN_KEY_ID` (H17: the id of the Sign in
-   with Apple key whose `.p8` is the secret above; empty keeps `deleteAccount.appleRevocation` at `skipped`), `TRUSTED_PROXY_HOPS` (default 1; behind the Hosting
-   rewrites of `/api/<name>` the client IP is probably the second entry from the end of `X-Forwarded-For`, so log that
-   header once on staging and set `2` if so; the Hosting emulator adds no entry, so no local test can decide it).
-6. Deploy to **dev first** (never to `bello-hub`):
-   `cd firebase && firebase deploy --project dev --only firestore:rules,firestore:indexes,storage,functions,hosting`.
-   The `hosting` target builds `web/` first (its `predeploy` runs `npm ci` and `npm run build` in `web/`, which also writes
-   the SRI hashes and `/.well-known/bellohub-build.txt`); set the `VITE_*` build variables of `web/env.d.ts` for the
-   project before deploying (H4, H6). The Hosting site id must start with `bellohub` or `bello-hub` (the CORS allow-list);
-   the page calls the functions through the `/api/<name>` rewrites, so its CSP stays `connect-src 'self'`.
-   Then run `scripts/test-firebase.sh` locally once more and smoke test the dev project with the seed data of a throwaway
-   professional. Staging is the same with `--project staging`.
-7. TTL policies come with the indexes file (`ttl: true`). If the CLI rejects that key, enable them in the console: Firestore >
-   Time-to-live, collection groups `items`, `holds`, `emailCodes`, `emailProofs`, `rate`, `idempotency`, `audit`, `waitlist`,
-   `portal`, field `expiresAt`. The `cleanupJob` deletes the same documents anyway, so a missing policy never breaks a promise.
-8. Storage backstop: `gcloud storage buckets update gs://<bucket> --lifecycle-file=firebase/storage-lifecycle.json`.
-9. Budget alerts and a monthly cap; PITR with the shortest window and a note in the privacy policy about backups (docs/06 section 7).
-10. Production: only when everything above passed on staging. Until then `firebase deploy --config firebase.prod.json --project
-    bello-hub-deny-all --only firestore,storage` is the only command that may touch `bello-hub`, and it can only deploy deny-all rules.
+Every deploy is a production deploy: it needs `--yes` and a clean tree, runs `scripts/test-firebase.sh static` first and
+tags HEAD `deploy/prod/<UTC time>` (a local tag: push it). The tag is what a rollback goes back to; `git tag -l
+'deploy/prod/*'` lists what went live and when.
+
+**Contract with older app builds.** App Review takes days, so a server deploy cannot wait for an app fix, and the
+build on her iPhone may be one or two versions old. Every change to `functions/src/contracts` stays readable by the
+previous app build: add optional fields, never rename or remove a field or an error code an older build reads, and
+keep an old callable answering until no supported build calls it (`scripts/check-server-contract.sh` keeps the Swift
+copy in step).
+
+**Roll back**, from the fastest:
+1. **Hosting** (the booking page): Firebase Console > Hosting > the site > Release history > the previous release >
+   Rollback. Instant, no build. Or `firebase hosting:clone <site>:live@<previous version id> <site>:live --project <alias>`.
+2. **Functions**: deploy the previous tag. `git worktree add ../rollback deploy/prod/<previous>`, then in that
+   worktree `scripts/deploy-firebase.sh functions --yes` (it tags again, which records the rollback; a tag from before
+   D106 may still want the word `prod` or `dev` first). Functions have no console rollback; a redeploy of the previous
+   source is the rollback. Secrets and `functions/.env.bello-hub` values are read at deploy time, so check the previous
+   tag's file is still right.
+3. **Rules and indexes**: the same, with `rules` or `indexes`. An index that was added and is not needed can stay; a
+   TTL policy removed by mistake is restored by redeploying the indexes of the previous tag.
+4. **Data** (a bad write, a bad job): Firestore point-in-time recovery keeps every version of the last 7 days. Read a
+   document as it was with a read at that time, or clone the database to a new one at a minute in that window (Console >
+   Firestore > Disaster recovery, or `firebase firestore:databases:clone` to a new database id with a snapshot time) and copy back only what is
+   needed. Never restore over the live database without the owner's yes: anything deleted on purpose in between (a
+   client's deletion request) must stay deleted.
+5. After any rollback: a booking on the live page end to end, and a note in `docs/PROGRESS.md` with the tag.
+
+## The project, bello-hub (H4, LP-07, D106)
+
+What is set and how to read it again (read-only commands; the owner-only steps are in `docs/14-HUMAN-TASKS.md` H4):
+
+1. Blaze plan; Firestore `(default)` in **`eur3`**, Standard edition; Storage bucket `bello-hub.firebasestorage.app` in
+   **EUROPE-WEST1**; functions in `europe-west1` (D29). The CORS list of `functions/src/http/callable.ts` accepts
+   `bellohub.app` and the `*.web.app` / `*.firebaseapp.com` sites whose id starts with `bellohub` or `bello-hub`.
+2. **Point-in-time recovery ON (7 days) and delete protection ON** since 2026-11-27 (LP-07):
+   `firebase firestore:databases:get "(default)" --project bello-hub` shows `POINT_IN_TIME_RECOVERY_ENABLED`,
+   `DELETE_PROTECTION_ENABLED` and a version retention of `604800s`. Seven days is the backups window the legal texts
+   promise ("from our server backups within 7 days after that"). A daily backup schedule is not set (PITR already covers
+   the same 7 days); if the owner wants one: `firebase firestore:backups:schedules:create --project bello-hub
+   --recurrence DAILY --retention 7d` (never a retention above 7 days, or the legal window breaks).
+3. TTL policies come with the indexes file (`ttl: true` on `expiresAt` of `audit`, `bookingAttempts`, `emailCodes`,
+   `emailProofs`, `holds`, `idempotency`, `items`, `lapsedLinks`, `portal`, `rate`, `trustedDevices`, `waitlist`);
+   `firebase firestore:indexes --project bello-hub` lists them. Bookings and reschedule requests have no TTL: `cleanupJob`
+   (every 10 minutes) deletes them at `purgeAt` (the visit's end plus 7 days, D30), and it also deletes everything the TTL
+   policies cover, so a missing policy never breaks a promise.
+4. Storage backstop (`storage-lifecycle.json`, `inbox/` objects after 31 days): the console steps are in docs/14 H4.
+   `cleanupJob` deletes expired envelopes and unmatched blobs every 10 minutes anyway.
+5. Secrets (Secret Manager): `PHONE_HASH_PEPPER` (never rotate: every stored contact is keyed by it), `EMAIL_API_KEY`
+   (the Resend key, reused, D77/D106), `APPLE_SIGNIN_PRIVATE_KEY` (H22). Check by name only:
+   `firebase functions:secrets:get <NAME> --project bello-hub` lists versions and states, never the value. Never run
+   `functions:secrets:access`.
+6. Parameters: `functions/.env.bello-hub` (no secrets; `test/unit/projectTargets.test.ts` pins it). The CLI refuses a
+   second file for the same project (`.env.prod` beside `.env.bello-hub`), so there is only one.
+7. Deploy with `scripts/deploy-firebase.sh all --yes`. The hosting step builds `web/` (which also writes the SRI hashes
+   and `/.well-known/bellohub-build.txt`); the page needs no per-project build variable (`web/env.d.ts`: same-origin
+   `/api/<name>` rewrites, so its CSP stays `connect-src 'self'`). Then a booking on the live page.
+8. After launch, tests run only on the emulators (`scripts/test-firebase.sh`), never against bello-hub's data (D106).
 
 ## What the humans still owe (see docs/agent-notes/backend.md)
 

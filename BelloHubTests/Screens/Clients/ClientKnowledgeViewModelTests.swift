@@ -79,6 +79,22 @@ struct ClientKnowledgeViewModelTests {
         #expect(model.entries(in: .recurringRequests) == ["Warm towel", "Gentle pressure"])
     }
 
+    @Test("An entry fixed in place is saved fixed, and one emptied is removed (CLI-17)")
+    func editInPlace() async throws {
+        let world = try await ClientsWorld.make()
+        let gate = ClientRegistrationService(vault: world.vault)
+        let (model, client) = try await loadedModel(world, registrar: gate)
+        #expect(!model.isDirty)
+
+        model.edit("Cheeks and chin ", at: 0, in: .sensitivities)
+        model.edit("", at: 1, in: .sensitivities)
+        #expect(model.isDirty)
+        await model.doneAsync()
+
+        let stored = try #require(try await world.repository.client(id: client.id))
+        #expect(stored.sensitivities == ["Cheeks and chin"])
+    }
+
     @Test("Done saves the note and the lists through the registration gate, as an update")
     func doneSaves() async throws {
         let world = try await ClientsWorld.make()
@@ -96,6 +112,25 @@ struct ClientKnowledgeViewModelTests {
         #expect(stored.sensitivities == ["Cheeks"])
         #expect(stored.preferences == ["Fragrance-free", "Quiet room"], "a half-typed entry is added by Done, not lost")
         #expect(stored.name == "Ana Costa" && stored.id == client.id)
+    }
+
+    @Test("Allergies are a list of their own: added, saved on the client and offered from her saved allergies")
+    func allergies() async throws {
+        let world = try await ClientsWorld.make()
+        let gate = ClientRegistrationService(vault: world.vault)
+        let (model, client) = try await loadedModel(world, registrar: gate)
+        #expect(model.entries(in: .allergies).isEmpty)
+        #expect(KnowledgeSection.allergies.optionContext == .allergy)
+        model.pending[.allergies] = " Latex "
+        model.add(to: .allergies)
+        model.add("Lidocaine", to: .allergies)
+        #expect(!model.offers("Latex", in: .allergies) && model.offers("Latex", in: .sensitivities))
+
+        await model.doneAsync()
+
+        let stored = try #require(try await world.repository.client(id: client.id))
+        #expect(stored.allergies == ["Latex", "Lidocaine"])
+        #expect(stored.sensitivities == ["Cheeks", "Eyes"], "the other lists stay as they were")
     }
 
     @Test("Done never counts against the free registrations")

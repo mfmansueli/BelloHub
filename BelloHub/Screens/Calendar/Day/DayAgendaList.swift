@@ -16,7 +16,7 @@ struct DayAgendaList: View {
     let onAdd: () -> Void
     let onReschedule: (UUID) -> Void
     let onCancel: (UUID) -> Void
-    let onRemoveBlock: (UUID) -> Void
+    let onEditBlock: (UUID) -> Void
 
     /// What the list shows, merged and sorted by start.
     private enum Item: Identifiable {
@@ -37,6 +37,8 @@ struct DayAgendaList: View {
             }
         }
     }
+
+    @Namespace private var rotorSpace
 
     private var text: CalendarVisitText { CalendarVisitText(formatters: formatters) }
 
@@ -63,6 +65,14 @@ struct DayAgendaList: View {
         }
         .motionRows(ids: items.map(\.id), context: layout.day)
         .padding(.horizontal, Spacing.gutter)
+        .rotors([
+            ScreenRotor(
+                title: LocalizedStringResource("rotor.visits", defaultValue: "Appointments"),
+                entries: CalendarRotorEntries.visits(
+                    appointments, clientName: clientName, formatters: formatters, withDay: false
+                )
+            )
+        ], in: rotorSpace, locale: formatters.locale)
     }
 
     @ViewBuilder
@@ -73,14 +83,17 @@ struct DayAgendaList: View {
         )
         switch band.kind {
         case .breakTime(let label):
-            row(Text(verbatim: "\(label) · \(span)"), fill: Palette.sunken, foreground: Palette.ink2)
+            row(
+                Text(spoken: "\(label) · \(span)", locale: formatters.locale), fill: Palette.sunken,
+                foreground: Palette.ink2
+            )
         case .blocked(let id):
             let reason = blocks.first { $0.id == id }?.reason
             let base = String(localized: LocalizedStringResource(
                 "calendar.band.blocked", defaultValue: "Blocked · \(span)", locale: formatters.locale
             ))
-            Button { onRemoveBlock(id) } label: {
-                row(Text(verbatim: reason.map { "\(base) · \($0)" } ?? base),
+            Button { onEditBlock(id) } label: {
+                row(Text(spoken: reason.map { "\(base) · \($0)" } ?? base, locale: formatters.locale),
                     fill: Palette.neutralWash, foreground: Palette.neutralText)
             }
             .buttonStyle(.plain)

@@ -32,6 +32,8 @@ struct PublishProfileRequest: Encodable, Equatable, Sendable {
         /// Where she works (nil: no address anywhere). The server keeps it out of the public page unless `visibility`
         /// is `public`.
         var location: Location?
+        /// "WhatsApp for clients" (D62-1): every "message her" button of the page opens a chat with it. Nil: none.
+        var whatsappE164: String?
     }
 
     /// The address as `BusinessLocationFormat` writes it: the server and the page print these lines and links as they
@@ -68,6 +70,9 @@ struct PublishProfileRequest: Encodable, Equatable, Sendable {
         /// D56: she is free inside the visit for this long, from this many minutes after it starts.
         var processingStartMinutes: Int?
         var processingMinutes: Int?
+        /// D62-12: the service asks for a patch test this many hours before the first visit. Information on the page,
+        /// never a block; sent only when the service asks for one.
+        var patchTestHoursBefore: Int?
     }
 
     struct Price: Encodable, Equatable, Sendable {

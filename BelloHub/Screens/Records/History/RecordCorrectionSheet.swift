@@ -25,6 +25,7 @@ struct RecordCorrectionSheet<Model: RecordCorrecting>: View {
                 ToolbarItem(placement: .cancellationAction) {
                     Button { viewModel.cancelCorrection() } label: { Text("common.cancel") }
                         .accessibilityIdentifier("recordHistory.correction.cancelButton")
+                        .keyboardShortcut(.cancelAction)
                 }
             }
         }
@@ -75,16 +76,15 @@ struct RecordCorrectionSheet<Model: RecordCorrecting>: View {
     }
 
     private func fieldPicker(_ draft: RecordCorrectionDraft) -> some View {
-        Picker(selection: Binding(get: { draft.field }, set: { viewModel.selectField($0) })) {
+        MenuRow(
+            title: "recordHistory.correction.field",
+            selection: Binding(get: { draft.field }, set: { viewModel.selectField($0) }),
+            value: draft.field.title(in: locale), titleFont: Typography.body
+        ) {
             ForEach(viewModel.editableFields) { field in
                 Text(verbatim: field.title(in: locale)).tag(field)
             }
-        } label: {
-            Text("recordHistory.correction.field")
         }
-        .pickerStyle(.menu)
-        .tint(Palette.roseText)
-        .frame(minHeight: Spacing.touchTarget)
         .accessibilityIdentifier("recordHistory.correction.fieldPicker")
     }
 

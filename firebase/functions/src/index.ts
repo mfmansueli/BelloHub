@@ -16,7 +16,7 @@ import { defineCallable } from './http/callable.js';
 import { handleIcs } from './http/icsHandler.js';
 import { keyedHash } from './lib/crypto.js';
 import { clientIpFrom } from './lib/clientIp.js';
-import type { BookingDoc } from './lib/docs.js';
+import type { BookingDoc, InboxItemDoc } from './lib/docs.js';
 import { runReminders } from './jobs/sendReminders.js';
 import { runCleanup } from './jobs/cleanup.js';
 import { handleBookingWritten } from './triggers/handleBookingWritten.js';
@@ -52,6 +52,7 @@ export const getFormContext = defineCallable(useCase('getFormContext'));
 export const submitSealed = defineCallable(useCase('submitSealed'), { memory: '512MiB' });
 export const getPortal = defineCallable(useCase('getPortal'));
 export const forgetDevice = defineCallable(useCase('forgetDevice'));
+export const checkBookingGate = defineCallable(useCase('checkBookingGate'));
 
 // MARK: - Owner functions (the iPhone app)
 
@@ -68,6 +69,10 @@ export const respondBookingRequest = defineCallable(useCase('respondBookingReque
 export const respondRescheduleRequest = defineCallable(useCase('respondRescheduleRequest'));
 export const cancelBookingByOwner = defineCallable(useCase('cancelBookingByOwner'));
 export const moveBookingByOwner = defineCallable(useCase('moveBookingByOwner'));
+export const restoreBookingByOwner = defineCallable(useCase('restoreBookingByOwner'));
+export const updateBookingByOwner = defineCallable(useCase('updateBookingByOwner'));
+export const closeBookingByOwner = defineCallable(useCase('closeBookingByOwner'));
+export const markClientConfirmed = defineCallable(useCase('markClientConfirmed'));
 export const suggestBookingTime = defineCallable(useCase('suggestBookingTime'));
 export const mintManageLink = defineCallable(useCase('mintManageLink'));
 export const registerManualBooking = defineCallable(useCase('registerManualBooking'));
@@ -75,12 +80,15 @@ export const offerWaitlistSlot = defineCallable(useCase('offerWaitlistSlot'));
 export const removeWaitlistEntry = defineCallable(useCase('removeWaitlistEntry'));
 export const markNoShow = defineCallable(useCase('markNoShow'));
 export const setOnlineBookingStopped = defineCallable(useCase('setOnlineBookingStopped'));
+export const setHoldNewClients = defineCallable(useCase('setHoldNewClients'));
 export const publishPortal = defineCallable(useCase('publishPortal'));
 export const getMailboxItem = defineCallable(useCase('getMailboxItem'), { memory: '512MiB' });
 export const acknowledgeMailboxItem = defineCallable(useCase('acknowledgeMailboxItem'));
 export const registerDevice = defineCallable(useCase('registerDevice'));
 export const unregisterDevice = defineCallable(useCase('unregisterDevice'));
+export const setNotificationPrefs = defineCallable(useCase('setNotificationPrefs'));
 export const deleteClientServerData = defineCallable(useCase('deleteClientServerData'), { timeoutSeconds: 300 });
+export const previewAccountDeletion = defineCallable(useCase('previewAccountDeletion'));
 export const deleteAccount = defineCallable(useCase('deleteAccount'), { timeoutSeconds: 540 });
 
 // MARK: - Plain HTTPS
@@ -125,7 +133,8 @@ export const onBookingWritten = onDocumentWritten(
 export const onInboxItemCreated = onDocumentCreated(
   { document: 'inbox/{ownerUid}/items/{itemId}', secrets: FUNCTION_SECRETS },
   async (event) => {
-    await handleInboxItemCreated(createDeps(), event.params.ownerUid, event.params.itemId);
+    const item = event.data?.data() as InboxItemDoc | undefined;
+    await handleInboxItemCreated(createDeps(), event.params.ownerUid, event.params.itemId, item?.kind);
   }
 );
 
@@ -138,7 +147,7 @@ export const cleanupJob = onSchedule(
   }
 );
 
-/** Does nothing unless `WHATSAPP_AUTOMATION` is on (D31). */
+/** The client's reminder the day before: WhatsApp when `WHATSAPP_AUTOMATION` is on (D31), otherwise an e-mail (D62-4). */
 export const sendReminders = onSchedule(
   { schedule: 'every 5 minutes', timeoutSeconds: 300, secrets: FUNCTION_SECRETS },
   async () => {

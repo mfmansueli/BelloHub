@@ -5,15 +5,18 @@
 
 import SwiftUI
 
-/// Connected apps (Google Calendar coming soon, Apple Calendar with the access flow), WhatsApp, the Instagram bio
-/// link (her booking link) and the import of contacts (the import sheet of 4.6).
+/// Connected apps (Apple Calendar with the access flow), WhatsApp, the Instagram bio link (her booking link) and the
+/// import of contacts (the import sheet of 4.6). Google Calendar is not shown until it is built (H9, D83): a "Coming
+/// soon" row does nothing and invites an App Review rejection (guideline 2.1).
 struct IntegrationsContentView: View {
     @State private var viewModel: IntegrationsViewModel
 
     @Environment(ProfileService.self) private var profile
 
-    init(calendar: CalendarIntegrationService, messagingChannel: MessagingChannel?) {
-        _viewModel = State(initialValue: IntegrationsViewModel(calendar: calendar, messagingChannel: messagingChannel))
+    init(calendar: CalendarIntegrationService, messagingChannel: MessagingChannel?, toasts: ToastService? = nil) {
+        _viewModel = State(initialValue: IntegrationsViewModel(
+            calendar: calendar, messagingChannel: messagingChannel, toasts: toasts
+        ))
     }
 
     // MARK: - Body
@@ -47,12 +50,6 @@ struct IntegrationsContentView: View {
     private var calendars: some View {
         SettingsSection(title: "integrations.section.calendars") {
             ListCard(dividerInset: 72) {
-                // Google Calendar needs OAuth credentials a human provides (H9): shown, not offered.
-                MoreRow(
-                    icon: .calendar, tint: .neutral, title: Text("integrations.google"),
-                    subtitle: Text("integrations.comingSoon")
-                )
-                .accessibilityIdentifier("integrations.googleRow")
                 appleCalendarRow
             }
         }
@@ -96,7 +93,8 @@ struct IntegrationsContentView: View {
                                    ? "integrations.whatsapp.subtitle" : "integrations.whatsapp.messages")
                 )
                 .accessibilityIdentifier("integrations.whatsappRow")
-                NavigationLink(value: MoreRoute.bookingPage) {
+                // Straight to the Instagram bio text and its Copy button (SET-19), not the booking page above it.
+                NavigationLink(value: MoreRoute.shareLink) {
                     MoreRow(
                         icon: .link, tint: .rose, title: Text("integrations.instagram"),
                         subtitle: Text("integrations.instagram.subtitle"), showsChevron: true

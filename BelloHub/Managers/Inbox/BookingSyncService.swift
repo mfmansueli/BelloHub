@@ -26,12 +26,21 @@ final class BookingSyncService: LinkVisitChangeReporting {
     private(set) var errorMessage: String?
     /// Requests she answered that the server has not confirmed yet.
     private(set) var answering: Set<String> = []
-    /// Bookings whose approval needs a plan first (D42): show the paywall, then approve again.
-    private(set) var needsSubscription: Set<String> = []
     /// Reschedule requests whose requested time was taken before she accepted.
     private(set) var slotTaken: Set<String> = []
     /// The last write the server refused for good.
     private(set) var lastFailure: BookingRepositoryError?
+    /// JOURNEY-16: reschedule requests the server would not answer because they were already closed (the visit was
+    /// canceled or moved first). 2.11 says so instead of an error.
+    private(set) var closedRequests: Set<String> = []
+    /// Link visits whose last move the server refused (they went back to its time), for the Alerts tab. Set only by
+    /// +RefusedMoves.
+    var refusedMoves: [Appointment] = []
+    /// Phones whose last online-booking switch or count reset the server refused for good. Set only by
+    /// +OnlineBooking.
+    var onlineBookingFailures: Set<String> = []
+    /// Her calendar visit of each link booking, by booking id, as of the last import (Alerts opens it).
+    private(set) var visitIDs: [String: UUID] = [:]
 
     /// Bookings whose visit started up to this long ago are read (the server purges 7 days after the visit).
     static let lookBack: TimeInterval = 14 * 86_400
@@ -40,13 +49,13 @@ final class BookingSyncService: LinkVisitChangeReporting {
 
     @ObservationIgnored let repository: any InboxRepository
     @ObservationIgnored let queue: OutboundQueue
-    @ObservationIgnored private let appointments: AppointmentService
+    @ObservationIgnored let appointments: AppointmentService
     @ObservationIgnored let vault: VaultService
-    @ObservationIgnored private let defaults: UserDefaults
+    @ObservationIgnored let defaults: UserDefaults
     @ObservationIgnored let now: @Sendable () -> Date
     @ObservationIgnored private let pollInterval: Duration?
     @ObservationIgnored private let sleeper: @Sendable (Duration) async throws -> Void
-    @ObservationIgnored private var userID: String?
+    @ObservationIgnored private(set) var userID: String?
     @ObservationIgnored private var pollTask: Task<Void, Never>?
     @ObservationIgnored private var syncTask: Task<Void, Never>?
     @ObservationIgnored private var observerToken: UUID?
@@ -54,6 +63,14 @@ final class BookingSyncService: LinkVisitChangeReporting {
     @ObservationIgnored private var needsAnotherPass = false
     /// Her own link-visit changes, so a server read older than one of them never undoes it (+LinkVisits).
     @ObservationIgnored var ledger = LinkChangeLedger()
+    /// D61: the "hold new online clients" value this session already queued (+NewClientHold).
+    @ObservationIgnored var sentNewClientHold: Bool?
+    /// SET-02: the notification choices this session already queued (+NotificationPrefs).
+    @ObservationIgnored var sentNotificationPrefs: ServerNotificationPrefs?
+    /// D61: new clients from the booking page were saved, so the registration gate reads its count again.
+    @ObservationIgnored var clientsDidArrive: (@MainActor () async -> Void)?
+    /// TS-04: who hears a write the server refused for good, by action id (+Waitlist). In memory only.
+    @ObservationIgnored var refusalHandlers: [UUID: @MainActor (BookingRepositoryError) -> Void] = [:]
 
     init(
         repository: any InboxRepository,
@@ -112,15 +129,26 @@ final class BookingSyncService: LinkVisitChangeReporting {
         userID = nil
         snapshot = InboxSnapshot()
         conflicts = []
+        refusedMoves = []
+        onlineBookingFailures = []
+        visitIDs = [:]
         answering = []
-        needsSubscription = []
         slotTaken = []
+        closedRequests = []
+        sentNewClientHold = nil
+        sentNotificationPrefs = nil
         lastFailure = nil
         errorMessage = nil
         isLoading = true
         isSyncing = false
         needsAnotherPass = false
         ledger = LinkChangeLedger()
+    }
+
+    var isListening: Bool { userID != nil }
+    /// Her changes still waiting for the server, which sign-out would delete (`OutboundQueue.unsentChangeCount`).
+    func unsentChangeCount(userID: String) -> Int {
+        queue.unsentChangeCount(userID: userID)
     }
 
     /// Sign-out: the cache and the queue of that user leave the phone.
@@ -167,11 +195,16 @@ final class BookingSyncService: LinkVisitChangeReporting {
             async let bookings = repository.bookings(uid: userID, since: since)
             async let requests = repository.rescheduleRequests(uid: userID)
             async let waiting = repository.waitlist(uid: userID)
+            // Best effort (JOURNEY-07): a server without the collection yet must not stop the rest of the read.
+            async let tried = try? repository.bookingAttempts(uid: userID)
             let (fetchedBookings, fetchedRequests, fetchedWaitlist) = try await (bookings, requests, waiting)
+            let fetchedAttempts = await tried
             guard self.userID == userID else { return }
-            snapshot.bookings = fetchedBookings
+            snapshot.replaceBookings(with: fetchedBookings)
             snapshot.rescheduleRequests = fetchedRequests
             snapshot.waitlist = fetchedWaitlist
+            if let fetchedAttempts { snapshot.attempts = fetchedAttempts }
+            snapshot.dropExpiredOffers(now: now())
             snapshot.syncedAt = now()
             answering = answering.filter { id in
                 fetchedBookings.contains { $0.id == id && $0.isPendingRequest }
@@ -216,11 +249,17 @@ final class BookingSyncService: LinkVisitChangeReporting {
                 bookings: all, appointments: linked + nearby, clients: clients, services: services, now: now(),
                 heldLocally: heldLocally(since: readStartedAt)
             )
-            // The server already counted a new phone for the free registrations (D42); saving her here mirrors it.
+            // A new phone from the booking page becomes her client here; the vault ledger counts her (D42).
             for client in plan.newClients { try await repository.save(client) }
+            if !plan.newClients.isEmpty { await clientsDidArrive?() }
             for visit in plan.appointments { try await appointments.book(visit) }
             for id in plan.removals { try await repository.deleteAppointment(id: id) }
             conflicts = plan.conflicts
+            visitIDs = Dictionary(
+                (linked + plan.appointments).compactMap { visit in visit.bookingID.map { ($0, visit.id) } },
+                uniquingKeysWith: { _, newer in newer }
+            )
+            await refreshRefusedMoves()
         } catch {
             errorMessage = Self.text(for: error)
         }
@@ -231,7 +270,6 @@ final class BookingSyncService: LinkVisitChangeReporting {
     /// Approves or declines a booking request (2.10). Decided now, sent when the server answers.
     func respond(toBooking bookingID: String, approve: Bool) {
         answering.insert(bookingID)
-        needsSubscription.remove(bookingID)
         lastFailure = nil
         queue.enqueue(.respondBookingRequest(bookingId: bookingID, approve: approve))
     }
@@ -249,48 +287,23 @@ final class BookingSyncService: LinkVisitChangeReporting {
         queue.enqueue(.resetNoShowCount(phone: phone))
     }
 
-    /// Offers a time to somebody waiting (2.9). Needs the server's answer now, so it is not queued.
-    func offer(_ offer: WaitlistOffer) async throws -> WaitlistOfferOutcome {
-        let outcome = try await repository.offerWaitlistSlot(offer)
-        if case .offered = outcome, let index = snapshot.waitlist.firstIndex(where: { $0.id == offer.waitlistId }) {
-            snapshot.waitlist[index].status = .offered
-            snapshot.waitlist[index].offeredAt = now()
-            persist()
-        }
-        return outcome
-    }
-
-    /// "Suggest another time": needs the server's answer at once (the held time and its key), so it is not queued.
-    /// The request reads as declined as soon as the server took the suggestion.
-    func suggest(bookingID: String, startsAt: Date) async throws -> BookingSuggestionOutcome {
-        let outcome = try await repository.suggestBookingTime(bookingId: bookingID, startsAt: startsAt)
-        if case .suggested = outcome { update(booking: bookingID) { $0.status = .declined } }
-        return outcome
-    }
-
-    func removeWaitlistEntry(id: String) {
-        snapshot.waitlist.removeAll { $0.id == id }
-        persist()
-        queue.enqueue(.removeWaitlistEntry(waitlistId: id))
-    }
-
-    /// She looked at a booking's last change: it leaves the "new" list.
-    func markSeen(bookingID: String) {
-        guard let booking = snapshot.booking(id: bookingID) else { return }
-        snapshot.seenUpdates[bookingID] = booking.updatedAt
+    /// The one way the extensions change the snapshot (`+Offers`): the change is kept in the per-user cache at once.
+    func changeSnapshot(_ change: (inout InboxSnapshot) -> Void) {
+        change(&snapshot)
         persist()
     }
 
-    func markAllSeen() {
-        for booking in snapshot.bookings { snapshot.seenUpdates[booking.id] = booking.updatedAt }
-        persist()
-    }
 }
 
 // MARK: - Outcomes
 
 extension BookingSyncService {
     private func didFinish(_ action: OutboundAction, _ outcome: OutboundOutcome) {
+        if let refused = refusalHandlers.removeValue(forKey: action.id), case .failed(let failure) = outcome {
+            refused(failure)
+            syncNow()
+            return
+        }
         switch (action.kind, outcome) {
         case (.respondBookingRequest(let id, _), .bookingRequest(let answer)):
             answering.remove(id)
@@ -301,18 +314,41 @@ extension BookingSyncService {
         case (.respondBookingRequest(let id, _), .failed(let failure)),
              (.respondRescheduleRequest(let id, _), .failed(let failure)):
             answering.remove(id)
-            lastFailure = failure
+            didFailAnswer(action.kind, failure: failure)
+        case (.setOnlineBookingStopped(let phone, _), .failed(let failure)),
+             (.resetNoShowCount(let phone), .failed(let failure)):
+            didFailOnlineBooking(phone: phone, failure: failure)
+        case (.setHoldNewClients, .failed), (.setNotificationPrefs, .failed):
+            didFailAccountSetting(action.kind)
+        case (.moveBookingByOwner(let bookingID, let startsAt), .failed(let failure)):
+            didRefuseMove(bookingID: bookingID, attemptedStart: startsAt, failure: failure)
         case (let kind, _) where kind.changedBookingID != nil:
             // Taken, or refused for good (the booking had already changed there, BOOKING_NOT_ACTIVE): either way the
             // server now holds the truth, and the visit shows it after this sync. A refusal is not `lastFailure`: that
             // one is the request screens' error line, and this was no answer to a request.
-            if let bookingID = kind.changedBookingID { ledger.noteChange(of: bookingID) }
-            syncNow()
-        case (_, .failed(let failure)):
-            lastFailure = failure
+            guard let bookingID = kind.changedBookingID else { return }
+            ledger.noteChange(of: bookingID)
+            // Her own change is no news for her: once the server's version is read it leaves "Booking activity".
+            Task {
+                await syncAsync()
+                markSeen(bookingID: bookingID)
+            }
+        // TS-04: no other refusal is the request screens' error line (it used to show there as if her answer failed);
+        // the screen that queued it hears it through `refusalHandlers`.
         default:
             break
         }
+    }
+
+    /// BOOKING_NOT_ACTIVE on a reschedule answer: closed on the server first (JOURNEY-16); 2.11 says so, the card goes.
+    private func didFailAnswer(_ kind: OutboundAction.Kind, failure: BookingRepositoryError) {
+        guard case .respondRescheduleRequest(let id, _) = kind, failure == .rejected else {
+            lastFailure = failure
+            return
+        }
+        closedRequests.insert(id)
+        update(request: id) { $0.status = .cancelled }
+        syncNow()
     }
 
     private func didAnswer(booking id: String, _ answer: BookingRequestOutcome) {
@@ -323,14 +359,25 @@ extension BookingSyncService {
                 $0.pendingReason = nil
             }
         case .declined: update(booking: id) { $0.status = .declined }
-        case .needsSubscription: needsSubscription.insert(id)
+        // Only an older server answers this (D61): the request stays open, as the sync below shows.
+        case .needsSubscription: break
         }
         syncNow()
     }
 
     private func didAnswer(request id: String, _ answer: RescheduleOutcome) {
         switch answer {
-        case .accepted: update(request: id) { $0.status = .accepted }
+        case .accepted:
+            update(request: id) { $0.status = .accepted }
+            // Her own Accept is no news for her (JOURNEY-19): once the moved booking is read it leaves "Booking
+            // activity", as her other changes do.
+            if let bookingID = snapshot.rescheduleRequests.first(where: { $0.id == id })?.bookingId {
+                Task {
+                    await syncAsync()
+                    markSeen(bookingID: bookingID)
+                }
+                return
+            }
         case .declined: update(request: id) { $0.status = .declined }
         case .slotTaken: slotTaken.insert(id)
         }
@@ -349,20 +396,4 @@ extension BookingSyncService {
         change(&snapshot.rescheduleRequests[index])
         persist()
     }
-}
-
-// MARK: - Cache
-
-extension BookingSyncService {
-    private func persist() {
-        guard let userID else { return }
-        defaults.set(try? JSONEncoder().encode(snapshot), forKey: Self.key(userID))
-    }
-
-    private static func load(_ defaults: UserDefaults, key: String) -> InboxSnapshot? {
-        guard let data = defaults.data(forKey: key) else { return nil }
-        return try? JSONDecoder().decode(InboxSnapshot.self, from: data)
-    }
-
-    private static func key(_ userID: String) -> String { DefaultsKey.inboxSnapshot + "." + userID }
 }

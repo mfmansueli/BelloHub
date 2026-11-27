@@ -150,10 +150,53 @@ enum BookingImporter {
             visit.bookingID = booking.id
             visit.manualBookingSyncIssue = nil
         }
+        // JOURNEY-18: the server's start moved (the client moved it on her page, or she accepted a request): a reminder
+        // sent for the old time no longer counts, so the visit comes back to Reminders ready, as after her own move.
+        if visit.startsAt != booking.startsAt {
+            visit.reminderSentAt = nil
+            visit.reminderMarkedSentAt = nil
+        }
         visit.startsAt = booking.startsAt
         visit.endsAt = booking.endsAt
         visit.totalMinutes = booking.totalMinutes
         visit.serviceName = booking.serviceName
+        applyOffer(of: booking, to: &visit)
+        visit.clientConfirmedAt = booking.clientConfirmedAt
+        visit.lateByMinutes = booking.lateByMinutes
+        visit.rescheduleCount = booking.rescheduleCount
+        switch booking.status {
+        case .confirmed where appointment.status.holdsTime:
+            visit.status = .confirmed
+            visit.cancelledAt = nil
+            visit.cancelledBy = nil
+            visit.isLateCancellation = false
+        case .confirmed:
+            // She closed, cancelled or marked it here; the server's "confirmed" is older than her decision.
+            break
+        case .cancelledByPro where appointment.status == .cancelled:
+            // Her own cancel, as the server took it. What she recorded (who asked, when) is more precise: before
+            // JOURNEY-02 the owner call always said "professional", even when she wrote down that the client called.
+            break
+        case .cancelledByClient, .cancelledByPro:
+            visit.status = .cancelled
+            visit.cancelledAt = booking.cancelledAt ?? now
+            visit.cancelledBy = booking.status == .cancelledByClient ? .client : .professional
+            visit.isLateCancellation = booking.status == .cancelledByClient && (booking.isLateCancellation ?? false)
+        case .completed:
+            visit.status = .completed
+        case .noShow:
+            // Only she marks a no-show (markNoShow from this app), so the phone already says what she decided last;
+            // an undo is sent as `unmark` and the server is confirmed again once it took it.
+            break
+        case .pendingApproval, .declined:
+            break
+        }
+        if visit != appointment { visit.updatedAt = now }
+        return visit
+    }
+
+    /// The offer (add-ons, guests, timing) from the server, over what the phone has.
+    private static func applyOffer(of booking: IncomingBooking, to visit: inout Appointment) {
         // Older manual registrations only sent the total interval. Do not erase the richer local appointment with
         // the server's old empty offer while reconnecting it by UUID.
         let legacyManualOffer = visit.origin == .manual && booking.serviceId == "manual"
@@ -169,36 +212,6 @@ enum BookingImporter {
                 ?? (visit.origin == .manual ? visit.serviceTiming : .noExtraTime)
             visit.serviceMinutes = booking.baseServiceMinutes ?? visit.serviceMinutes
         }
-        visit.clientConfirmedAt = booking.clientConfirmedAt
-        visit.lateByMinutes = booking.lateByMinutes
-        visit.rescheduleCount = booking.rescheduleCount
-        switch booking.status {
-        case .confirmed where appointment.status.holdsTime:
-            visit.status = .confirmed
-            visit.cancelledAt = nil
-            visit.cancelledBy = nil
-            visit.isLateCancellation = false
-        case .confirmed:
-            // She closed, cancelled or marked it here; the server's "confirmed" is older than her decision.
-            break
-        case .cancelledByPro where appointment.status == .cancelled:
-            // Her own cancel, as the server took it. What she recorded (who asked, when) is more precise: the owner
-            // call always says "professional", even when she wrote down that the client called to cancel.
-            break
-        case .cancelledByClient, .cancelledByPro:
-            visit.status = .cancelled
-            visit.cancelledAt = booking.cancelledAt ?? now
-            visit.cancelledBy = booking.status == .cancelledByClient ? .client : .professional
-            visit.isLateCancellation = booking.status == .cancelledByClient && (booking.isLateCancellation ?? false)
-        case .completed:
-            visit.status = .completed
-        case .noShow:
-            visit.status = .noShow
-        case .pendingApproval, .declined:
-            break
-        }
-        if visit != appointment { visit.updatedAt = now }
-        return visit
     }
 
     private static func normalized(_ phone: String?) -> String? {

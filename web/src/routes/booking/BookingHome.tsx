@@ -1,26 +1,30 @@
 // Bk-1: the professional's public page (docs/10 section 2). Profile, credentials, services, her rules, "Already
-// booked? Find my appointment", and the notice when she has paused online booking.
+// booked? Find my appointment", and the notice when she has paused online booking, for everyone or (JOURNEY-08, a
+// returning browser) for this client only.
 
 import type { JSX } from 'preact';
-import { useState } from 'preact/hooks';
+import { useEffect, useState } from 'preact/hooks';
 
 import type { PublicProfile } from '../../api/types';
 import { useFormatter } from '../../app/context';
 import { navigate, slugRoute } from '../../app/router';
-import { dispatchBooking } from '../../app/booking/store';
+import { bookingStore, dispatchBooking } from '../../app/booking/store';
+import { prefetchChoice, prefetchSlots } from '../../app/booking/slotsPrefetch';
 import { priceText } from '../../app/booking/priceText';
 import { servicePrice } from '../../app/booking/summary';
-import { Button, ExternalLink, Link } from '../../components/Button';
+import { Button, Link } from '../../components/Button';
 import { Icon } from '../../components/Icon';
 import { PlaceCard } from '../../components/PlaceCard';
-import { Avatar, Footer, Screen, useDocumentTitle } from '../../components/Layout';
+import { Avatar, Screen, useDocumentTitle } from '../../components/Layout';
 import { Notice } from '../../components/Feedback';
 import { LanguageChooser } from '../../components/LanguageSheet';
 import { LegalDocumentView } from '../../components/Legal';
 import { RuleList, useRules } from '../../components/RuleList';
 import { Sheet } from '../../components/Sheet';
+import { MessageButton, NoMessageNumber } from '../../components/MessagePro';
 import { useI18n } from '../../i18n';
 import { whatsAppUrl } from '../../lib/whatsapp';
+import { useBookingGate } from './bookingGate';
 
 export function BookingHome({ profile }: { profile: PublicProfile }): JSX.Element {
   const { t } = useI18n();
@@ -31,26 +35,41 @@ export function BookingHome({ profile }: { profile: PublicProfile }): JSX.Elemen
   useDocumentTitle(profile.displayName);
 
   const accepting = profile.booking.acceptingBookings;
+  // WEB-19: a page with no service to book shows that calmly, with a way to message her, never an empty list.
+  const bookable = accepting && profile.services.length > 0;
+  // JOURNEY-08: paused for this browser's own client. The services stay open behind "Booking for someone else?": the
+  // device's client may be booking for another person, and createBooking decides for the phone typed on Bk-5.
+  const gate = useBookingGate(profile);
+  const pausedForYou = bookable && gate !== null;
+
+  // A page with one service: the free times she will see two screens later are already certain, so ask for them now
+  // (slotsPrefetch.ts). With several services the service step asks once she picks one.
+  useEffect(() => {
+    if (profile.services.length !== 1) return;
+    const { draft } = bookingStore(profile.slug, profile.regionCode).get();
+    const choice = prefetchChoice(profile, draft);
+    if (choice !== null) prefetchSlots(profile, choice, draft);
+  }, [profile]);
   const credentials = profile.credentials;
 
   const pauseText =
     profile.booking.pausedUntil === undefined
       ? t('bk1.paused.unsure')
       : t('bk1.paused.back', { date: format.longDate(profile.booking.pausedUntil), name: profile.firstName });
-  const message = whatsAppUrl(profile.whatsappE164, t('wa.hello', { name: profile.firstName }));
+  const message = whatsAppUrl(profile.whatsappE164, t(pausedForYou ? 'wa.blocked' : 'wa.hello', { name: profile.firstName }));
 
-  const bar = accepting ? (
+  // When she cannot book here and there is no number to message, the calm line sits in the one help slot.
+  const noNumber = message === null && (!accepting || pausedForYou);
+  const bar = bookable && !pausedForYou ? (
     <Link to={slugRoute(profile.slug, 'service')} class="btn btn-primary" testId="book">
       {t('bk1.book')}
     </Link>
   ) : message === null ? undefined : (
-    <ExternalLink href={message} variant="primary" testId="message-pro">
-      {t('bk1.messageWa', { name: profile.firstName })}
-    </ExternalLink>
+    <MessageButton url={message} name={profile.firstName} />
   );
 
   return (
-    <Screen bar={bar}>
+    <Screen bar={bar} help={noNumber ? <NoMessageNumber name={profile.firstName} /> : undefined} footer>
       <LanguageChooser offered={profile.locales} />
 
       <div class="hero-head">
@@ -75,6 +94,17 @@ export function BookingHome({ profile }: { profile: PublicProfile }): JSX.Elemen
           {pauseText}
         </Notice>
       )}
+      {pausedForYou ? (
+        <Notice kind="warning" title={t('bk10.blocked.title')} live="polite" testId="paused-for-you">
+          {t('bk10.blocked.text', { name: profile.firstName })}
+        </Notice>
+      ) : null}
+      {pausedForYou ? (
+        <Link to={slugRoute(profile.slug, 'service')} class="list-row well" testId="book-someone-else">
+          <span class="grow strong">{t('bk1.someoneElse')}</span>
+          <Icon name="chevron" class="icon-quiet" />
+        </Link>
+      ) : null}
 
       {accepting && profile.booking.requiresApproval ? (
         <Notice kind="info" icon="info" testId="approval">
@@ -100,7 +130,10 @@ export function BookingHome({ profile }: { profile: PublicProfile }): JSX.Elemen
         <h2 id="services-title" class="section">
           {t('bk1.services')}
         </h2>
-        <ul class="card card-flush list mt-sm" data-testid="services">
+        {profile.services.length === 0 ? (
+          <p class="well mt-sm" data-testid="no-services">{t('bk1.noServices', { name: profile.firstName })}</p>
+        ) : null}
+        <ul class="card card-flush list mt-sm" data-testid="services" hidden={profile.services.length === 0}>
           {profile.services.map((service) => (
             <li key={service.id}>
               <button
@@ -145,7 +178,6 @@ export function BookingHome({ profile }: { profile: PublicProfile }): JSX.Elemen
           {t('legal.noticeLink')}
         </Button>
       </p>
-      <Footer />
 
       <Sheet open={credentialsOpen} onClose={() => { setCredentialsOpen(false); }} title={t('bk1.credentials')} testId="credentials-sheet">
         <ul class="card card-flush list mt-sm">

@@ -1,22 +1,6 @@
 #!/usr/bin/env bash
-# Builds the web app and deploys it to Firebase Hosting of the dev project (bello-hub, D43).
-# Why a script: `hosting.public` in firebase/firebase.json is ../web/dist, which the emulator accepts but a real deploy
-# refuses ("outside of project directory"), so the build is copied into firebase/.hosting-public and a derived config
-# points there. Only Hosting is touched. Usage: scripts/deploy-hosting-dev.sh
+# Builds the web app and deploys it to Firebase Hosting of bello-hub, the one project, production included (D106). Kept
+# for the notes and runbooks that name it; the work is done by scripts/deploy-firebase.sh hosting (which needs --yes and a
+# clean tree, and tags the deploy). Usage: scripts/deploy-hosting-dev.sh [--dry-run] [--yes]
 set -euo pipefail
-ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-cd "$ROOT/web"
-npm ci --no-audit --no-fund
-npm run build
-cd "$ROOT/firebase"
-rm -rf .hosting-public
-cp -R ../web/dist .hosting-public
-python3 - <<'PY'
-import json
-config = json.load(open("firebase.json"))
-config["hosting"]["public"] = ".hosting-public"
-config["hosting"].pop("predeploy", None)
-json.dump(config, open("firebase.hosting-deploy.json", "w"), indent=2)
-PY
-trap 'rm -f firebase.hosting-deploy.json' EXIT
-firebase deploy --config firebase.hosting-deploy.json --project dev --only hosting
+exec "$(cd "$(dirname "$0")" && pwd)/deploy-firebase.sh" hosting "$@"

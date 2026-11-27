@@ -1,0 +1,212 @@
+{
+ "languages": [
+  "en",
+  "pt-BR",
+  "pt-PT",
+  "es-MX",
+  "es",
+  "it",
+  "fr",
+  "de",
+  "tr",
+  "id",
+  "hi",
+  "ar"
+ ],
+ "strings": [
+  [
+   "toast.signIn.codeSentAgain",
+   "Done toast after 'Send again' on the sign-in code step: a new six-digit code was sent to her phone (E04). Before, only the countdown restarted.",
+   "New code sent",
+   "Novo código enviado",
+   "Novo código enviado",
+   "Código nuevo enviado",
+   "Código nuevo enviado",
+   "Nuovo codice inviato",
+   "Nouveau code envoyé",
+   "Neuer Code gesendet",
+   "Yeni kod gönderildi",
+   "Kode baru dikirim",
+   "नया कोड भेजा गया",
+   "تم إرسال رمز جديد"
+  ],
+  [
+   "toast.storage.stillClosed",
+   "Problem toast on the 'We could not open your records' screen: Try again ran and the records on this iPhone still could not be opened (E12). Nothing was erased.",
+   "Still couldn't open your records",
+   "Ainda não foi possível abrir suas fichas",
+   "Ainda não foi possível abrir as suas fichas",
+   "Aún no se pudieron abrir tus fichas",
+   "Aún no se han podido abrir tus fichas",
+   "Ancora impossibile aprire le tue schede",
+   "Toujours impossible d’ouvrir vos dossiers",
+   "Akten konnten immer noch nicht geöffnet werden",
+   "Müşteri dosyalarınız hâlâ açılamadı",
+   "Berkas klien masih tidak bisa dibuka",
+   "आपके रिकॉर्ड अब भी नहीं खुल सके",
+   "لا يزال يتعذّر فتح سجلاتك"
+  ],
+  [
+   "toast.session.signedInAgain",
+   "Done toast after the 'Sign in again' sheet closes: the expired session was renewed with Sign in with Apple (E14).",
+   "Signed in again",
+   "Você entrou de novo",
+   "Sessão iniciada novamente",
+   "Sesión iniciada de nuevo",
+   "Sesión iniciada de nuevo",
+   "Accesso effettuato di nuovo",
+   "Reconnexion réussie",
+   "Wieder angemeldet",
+   "Yeniden oturum açıldı",
+   "Berhasil masuk lagi",
+   "फिर से साइन इन हो गया",
+   "تم تسجيل الدخول مجددًا"
+  ],
+  [
+   "signOut.unsentChanges",
+   "Second paragraph of the sign-out confirmation (Account and Locked), only when some of her changes (answers to requests, visits closed, deletions) are still waiting for the network: signing out deletes them (E16). Count only.",
+   {
+    "one": "%lld change hasn't been sent yet. Signing out now deletes it.",
+    "other": "%lld changes haven't been sent yet. Signing out now deletes them."
+   },
+   {
+    "one": "%lld alteração ainda não foi enviada. Se você sair agora, ela será apagada.",
+    "other": "%lld alterações ainda não foram enviadas. Se você sair agora, elas serão apagadas."
+   },
+   {
+    "one": "%lld alteração ainda não foi enviada. Se terminar sessão agora, é eliminada.",
+    "other": "%lld alterações ainda não foram enviadas. Se terminar sessão agora, são eliminadas."
+   },
+   {
+    "one": "%lld cambio aún no se ha enviado. Si cierras sesión ahora, se borrará.",
+    "other": "%lld cambios aún no se han enviado. Si cierras sesión ahora, se borrarán."
+   },
+   {
+    "one": "%lld cambio aún no se ha enviado. Si cierras sesión ahora, se borrará.",
+    "other": "%lld cambios aún no se han enviado. Si cierras sesión ahora, se borrarán."
+   },
+   {
+    "one": "%lld modifica non è ancora stata inviata. Se esci ora, verrà eliminata.",
+    "other": "%lld modifiche non sono ancora state inviate. Se esci ora, verranno eliminate."
+   },
+   {
+    "one": "%lld modification n’a pas encore été envoyée. Si vous vous déconnectez maintenant, elle sera supprimée.",
+    "other": "%lld modifications n’ont pas encore été envoyées. Si vous vous déconnectez maintenant, elles seront supprimées."
+   },
+   {
+    "one": "%lld Änderung wurde noch nicht gesendet. Wenn du dich jetzt abmeldest, wird sie gelöscht.",
+    "other": "%lld Änderungen wurden noch nicht gesendet. Wenn du dich jetzt abmeldest, werden sie gelöscht."
+   },
+   {
+    "one": "%lld değişiklik henüz gönderilmedi. Şimdi çıkış yaparsanız silinir.",
+    "other": "%lld değişiklik henüz gönderilmedi. Şimdi çıkış yaparsanız silinir."
+   },
+   {
+    "other": "%lld perubahan belum terkirim. Jika kamu keluar sekarang, perubahan itu akan terhapus."
+   },
+   {
+    "one": "%lld बदलाव अभी भेजा नहीं गया है। अभी साइन आउट करने पर यह मिट जाएगा।",
+    "other": "%lld बदलाव अभी भेजे नहीं गए हैं। अभी साइन आउट करने पर ये मिट जाएँगे।"
+   },
+   {
+    "*": "عدد التغييرات التي لم تُرسَل بعد: %lld. يؤدي تسجيل الخروج الآن إلى حذفها."
+   }
+  ],
+  [
+   "toast.onboarding.servicesTakenOff",
+   "Done toast with Undo in the setup: turning a profession off also took off the services picked for it (E07). Undo puts both back.",
+   "Its services removed too",
+   "Os serviços também foram removidos",
+   "Os serviços também foram removidos",
+   "También se quitaron sus servicios",
+   "También se han quitado sus servicios",
+   "Rimossi anche i suoi servizi",
+   "Ses prestations ont aussi été retirées",
+   "Zugehörige Leistungen ebenfalls entfernt",
+   "Hizmetleri de kaldırıldı",
+   "Layanannya ikut dihapus",
+   "इसकी सेवाएँ भी हटाई गईं",
+   "تمت إزالة خدماتها أيضًا"
+  ],
+  [
+   "toast.onboarding.serviceRemoved",
+   "Done toast with Undo in the setup's 'Your first service' step: one tap removed a service she typed herself (E10).",
+   "Service removed",
+   "Serviço removido",
+   "Serviço removido",
+   "Servicio quitado",
+   "Servicio quitado",
+   "Servizio rimosso",
+   "Prestation retirée",
+   "Leistung entfernt",
+   "Hizmet kaldırıldı",
+   "Layanan dihapus",
+   "सेवा हटाई गई",
+   "تمت إزالة الخدمة"
+  ],
+  [
+   "toast.onboarding.putBack",
+   "VoiceOver only, after Undo in the setup: the service or profession is back on screen.",
+   "Restored",
+   "Restaurado",
+   "Restaurado",
+   "Restaurado",
+   "Restaurado",
+   "Ripristinato",
+   "Restauré",
+   "Wiederhergestellt",
+   "Geri yüklendi",
+   "Dipulihkan",
+   "वापस लाया गया",
+   "تمت الاستعادة"
+  ],
+  [
+   "toast.onboarding.serviceNotAdded",
+   "Problem toast over the 'Add your service' sheet in the setup: the service could not be added; the sheet stays open (E09).",
+   "Couldn't add the service",
+   "Não foi possível adicionar o serviço",
+   "Não foi possível adicionar o serviço",
+   "No se pudo agregar el servicio",
+   "No se ha podido añadir el servicio",
+   "Impossibile aggiungere il servizio",
+   "Impossible d’ajouter la prestation",
+   "Leistung konnte nicht hinzugefügt werden",
+   "Hizmet eklenemedi",
+   "Layanan tidak bisa ditambahkan",
+   "सेवा जोड़ी नहीं जा सकी",
+   "تعذّرت إضافة الخدمة"
+  ],
+  [
+   "toast.onboarding.finishFailed",
+   "Problem toast with Try again on the setup's Ready step: 'Go to Home' could not save the workspace (E11). The notice under the cards explains why.",
+   "Couldn't finish the setup",
+   "Não foi possível concluir a configuração",
+   "Não foi possível concluir a configuração",
+   "No se pudo terminar la configuración",
+   "No se ha podido terminar la configuración",
+   "Impossibile completare la configurazione",
+   "Impossible de terminer la configuration",
+   "Einrichtung konnte nicht abgeschlossen werden",
+   "Kurulum tamamlanamadı",
+   "Penyiapan tidak bisa diselesaikan",
+   "सेटअप पूरा नहीं हो सका",
+   "تعذّر إكمال الإعداد"
+  ],
+  [
+   "toast.onboarding.bookingSetupNotSaved",
+   "Toast with Open (to More, Booking page) on Home right after the setup: the workspace is saved, but the 'WhatsApp for clients' number or the booking page address did not save (E11).",
+   "Couldn't save your booking page details",
+   "Não foi possível salvar os dados da sua página de agendamento",
+   "Não foi possível guardar os dados da sua página de marcações",
+   "No se pudieron guardar los datos de tu página de reservas",
+   "No se han podido guardar los datos de tu página de reservas",
+   "Impossibile salvare i dati della tua pagina di prenotazione",
+   "Impossible d’enregistrer les infos de votre page de réservation",
+   "Angaben deiner Buchungsseite konnten nicht gespeichert werden",
+   "Randevu sayfanızın bilgileri kaydedilemedi",
+   "Detail halaman pemesanan kamu tidak bisa disimpan",
+   "आपके बुकिंग पेज की जानकारी सहेजी नहीं जा सकी",
+   "تعذّر حفظ تفاصيل صفحة الحجز"
+  ]
+ ]
+}

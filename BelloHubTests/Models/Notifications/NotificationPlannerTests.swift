@@ -53,6 +53,7 @@ struct NotificationPlannerTests {
         #expect(notification.kind == .nextVisit)
         #expect(notification.fireDate == TestClock.date("2026-10-01 14:45"))
         #expect(notification.id == "bello.nextVisit.\(visit.id.uuidString)")
+        #expect(notification.userInfo[PlannedNotification.bookingIDKey] == nil, "a visit she booked has no booking id")
     }
 
     @Test("Visits that do not hold time, are over, or start inside the lead are not announced",
@@ -231,6 +232,20 @@ struct NotificationPlannerTests {
         #expect(planned(now: TestClock.now, count: 2, on: false).isEmpty, "switched off in the settings")
     }
 
+    @Test("A day with visits still open says so in the evening nudge: visits to close or record (JOURNEY-04)")
+    func closeTheDay() throws {
+        let open = makeVisit(start: TestClock.date("2026-10-01 15:00"))
+        let planned = NotificationPlanner.plan(
+            NotificationPlanner.Input(now: TestClock.now, calendar: calendar, appointments: [], clients: [],
+                                      prefs: prefs(), recordsToWrite: 1, dayVisits: [open]),
+            texts: texts
+        )
+        let nudge = try #require(planned.first { $0.kind == .recordsToWrite })
+        #expect(nudge.title == texts.closeDayTitle)
+        #expect(nudge.body == texts.closeDayBody(2))
+        #expect(nudge.fireDate == TestClock.date("2026-10-01 19:00"))
+    }
+
     @Test("Prefs saved before the records switch existed keep her choices and turn it on")
     func oldPrefsDecode() throws {
         let json = """
@@ -252,19 +267,28 @@ struct NotificationPlannerTests {
             name: "Julia Mendes", phoneE164: "+5511955550009", birthday: Birthday(month: 10, day: 3),
             createdAt: TestClock.now
         )
+        let lucia = reachable(name: "Lucia Prado")
+        let peel = makeService(name: "Lactic Peel")
         let visits = [
             makeVisit(clientID: camila.id, start: TestClock.date("2026-10-02 10:00"), serviceName: "Glow Facial"),
             makeVisit(clientID: julia.id, start: TestClock.date("2026-10-02 11:30"), serviceName: "Deep Cleansing")
         ]
+        let returning = makeAppointment(
+            clientID: lucia.id, daysFromNow: -26, serviceID: peel.id, serviceName: "Lactic Peel"
+        )
         let planned = NotificationPlanner.plan(
             NotificationPlanner.Input(
-                now: TestClock.now, calendar: calendar, appointments: visits, clients: [camila, julia],
-                prefs: prefs(birthdays: true, dailySummary: true, reminders: true), recordsToWrite: 2
+                now: TestClock.now, calendar: calendar, appointments: visits, clients: [camila, julia, lucia],
+                prefs: prefs(birthdays: true, dailySummary: true, reminders: true), recordsToWrite: 2,
+                checkIns: [CheckInReminder(clientID: camila.id, fireAt: TestClock.date("2026-10-02 10:00"))],
+                history: visits + [returning], services: [peel]
             ),
             texts: NotificationTexts.localized(in: localization.locale)
         )
         let kinds = Set(planned.map(\.kind))
-        let forbidden = ["Camila", "Rocha", "Julia", "Mendes", "Glow", "Facial", "Deep", "Cleansing"]
+        let forbidden = [
+            "Camila", "Rocha", "Julia", "Mendes", "Glow", "Facial", "Deep", "Cleansing", "Lucia", "Prado", "Lactic"
+        ]
 
         #expect(kinds == Set(LocalNotificationKind.allCases))
         for notification in planned {

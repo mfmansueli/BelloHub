@@ -44,13 +44,16 @@ struct WeekSummary: Equatable, Sendable {
         var blocks: [TimeBlock]
         /// The shortest active service: an "open slot" is room for one of those.
         var shortestServiceMinutes: Int
+        /// A day of the week to summarize (WORK-21: the weeks before and after); nil is the week of `now`. Open
+        /// slots still start after `now`, so a past week has none.
+        var weekOf: Date?
     }
 
     static func make(_ input: Input, days: CalendarDays) -> WeekSummary {
         var input = input
         // Her hours are read in the zone the days are cut in, whatever zone they were saved in.
         input.settings = input.settings.inTimeZone(days.calendar.timeZone)
-        let week = days.week(containing: input.now)
+        let week = days.week(containing: input.weekOf ?? input.now)
         let held = input.appointments.filter { $0.status.holdsTime || $0.status == .completed }
         let duration = max(input.shortestServiceMinutes, 15)
         let request = OpenTimes.Request(

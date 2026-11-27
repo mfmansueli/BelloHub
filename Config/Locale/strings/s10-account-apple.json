@@ -28,7 +28,7 @@
    "Apple ile giriş yaptığınız için Apple bir kez daha onay istiyor. Onayladığınız anda hesabınız silinir.",
    "Kamu masuk dengan Apple, jadi Apple meminta konfirmasi sekali lagi. Begitu dikonfirmasi, akunmu dihapus.",
    "आपने Apple से साइन इन किया था, इसलिए Apple एक बार फिर पुष्टि मांगता है। पुष्टि होते ही आपका खाता हटा दिया जाता है।",
-   "سجّلتِ الدخول عبر Apple، لذا تطلب Apple تأكيدًا مرة أخرى. وبمجرد التأكيد يُحذف حسابك."
+   "تم تسجيل الدخول عبر Apple، لذا تطلب Apple تأكيدًا مرة أخرى. وبمجرد التأكيد يُحذف حسابك."
   ],
   [
    "account.delete.apple.deleting",
@@ -60,23 +60,7 @@
    "Apple sizin olduğunuzu doğrulayamadı. Tekrar deneyin.",
    "Apple tidak dapat memastikan bahwa itu kamu. Coba lagi.",
    "Apple पुष्टि नहीं कर सका कि यह आप ही हैं। फिर से कोशिश करें।",
-   "لم تتمكن Apple من تأكيد أنكِ أنتِ. حاولي مرة أخرى."
-  ],
-  [
-   "more.row.aiSettings",
-   "More: row that opens 7.5 AI assistant (voice, AI and review settings).",
-   "AI assistant",
-   "Assistente de IA",
-   "Assistente de IA",
-   "Asistente de IA",
-   "Asistente de IA",
-   "Assistente IA",
-   "Assistant IA",
-   "KI-Assistent",
-   "Yapay zeka asistanı",
-   "Asisten AI",
-   "AI सहायक",
-   "مساعد الذكاء الاصطناعي"
+   "لم تتمكن Apple من تأكيد هويتك. يُرجى المحاولة مرة أخرى."
   ]
  ]
 }

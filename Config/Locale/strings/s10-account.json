@@ -143,22 +143,6 @@
    "الخصوصية والأمان"
   ],
   [
-   "more.row.privacy.keyNotSaved",
-   "More: subtitle of the privacy row until she confirmed she saved the recovery key.",
-   "Save your recovery key",
-   "Guarde sua chave de recuperação",
-   "Guarde a sua chave de recuperação",
-   "Guarda tu clave de recuperación",
-   "Guarda tu clave de recuperación",
-   "Salva la tua chiave di recupero",
-   "Enregistrez votre clé de récupération",
-   "Sichere deinen Wiederherstellungsschlüssel",
-   "Kurtarma anahtarını kaydet",
-   "Simpan kunci pemulihan kamu",
-   "अपनी रिकवरी कुंजी सहेजें",
-   "احفظي مفتاح الاسترداد"
-  ],
-  [
    "more.row.help",
    "More: row that opens Help and support (7.10).",
    "Help and support",
@@ -209,18 +193,18 @@
   [
    "locked.restoreKey",
    "Lock screen: button shown when this iPhone has no vault key; opens the restore-from-12-words sheet.",
-   "Restore with my recovery key",
-   "Restaurar com minha chave de recuperação",
-   "Restaurar com a minha chave de recuperação",
-   "Restaurar con mi clave de recuperación",
-   "Restaurar con mi clave de recuperación",
-   "Ripristina con la mia chiave di recupero",
-   "Restaurer avec ma clé de récupération",
-   "Mit meinem Wiederherstellungsschlüssel wiederherstellen",
-   "Kurtarma anahtarımla geri yükle",
-   "Pulihkan dengan kunci pemulihan saya",
-   "मेरी रिकवरी कुंजी से पुनर्स्थापित करें",
-   "الاستعادة بمفتاح الاسترداد"
+   "Use my 12-word backup key",
+   "Usar minha chave de backup de 12 palavras",
+   "Usar a minha chave de reserva de 12 palavras",
+   "Usar mi clave de respaldo de 12 palabras",
+   "Usar mi clave de reserva de 12 palabras",
+   "Usa la mia chiave di backup di 12 parole",
+   "Utiliser ma clé de secours de 12 mots",
+   "Meinen Backup-Schlüssel aus 12 Wörtern verwenden",
+   "12 kelimelik yedek anahtarımı kullan",
+   "Gunakan kunci cadangan 12 kata saya",
+   "मेरी 12 शब्दों वाली बैकअप कुंजी इस्तेमाल करें",
+   "استخدام مفتاحي الاحتياطي ذي الـ 12 كلمة"
   ],
   [
    "account.title",
@@ -364,7 +348,7 @@
    "Adınızı yazın.",
    "Masukkan nama kamu.",
    "अपना नाम लिखें।",
-   "أدخلي اسمك."
+   "يُرجى إدخال الاسم."
   ],
   [
    "account.error.nameTooLong",
@@ -396,7 +380,7 @@
    "Değişiklikler kaydedilemedi. iPhone’unuzda yer olduğundan emin olup tekrar deneyin.",
    "Perubahan tidak dapat disimpan. Pastikan iPhone kamu punya ruang kosong dan coba lagi.",
    "बदलाव सहेजे नहीं जा सके। देखें कि आपके iPhone में जगह है और फिर कोशिश करें।",
-   "تعذّر حفظ التغييرات. تأكدي من وجود مساحة كافية في iPhone وحاولي مرة أخرى."
+   "تعذّر حفظ التغييرات. يُرجى التأكد من وجود مساحة كافية في iPhone والمحاولة مرة أخرى."
   ],
   [
    "account.section.details",
@@ -416,19 +400,19 @@
   ],
   [
    "account.field.phone",
-   "Account: label of the phone fact.",
-   "WhatsApp number",
-   "Número do WhatsApp",
-   "Número de WhatsApp",
-   "Número de WhatsApp",
-   "Número de WhatsApp",
-   "Numero WhatsApp",
-   "Numéro WhatsApp",
-   "WhatsApp-Nummer",
-   "WhatsApp numarası",
-   "Nomor WhatsApp",
-   "WhatsApp नंबर",
-   "رقم واتساب"
+   "Account: label of the phone she signs in with (not shown to clients; the clients' WhatsApp is set in Booking page).",
+   "Sign-in phone",
+   "Telefone de acesso",
+   "Telefone de acesso",
+   "Teléfono de acceso",
+   "Teléfono de acceso",
+   "Telefono di accesso",
+   "Téléphone de connexion",
+   "Telefon zur Anmeldung",
+   "Giriş telefonu",
+   "Nomor untuk masuk",
+   "साइन-इन फ़ोन",
+   "هاتف تسجيل الدخول"
   ],
   [
    "account.field.profession",
@@ -513,18 +497,18 @@
   [
    "account.signOut.subtitle",
    "Account: subtitle of the sign-out row.",
-   "You can sign back in any time",
-   "Você pode entrar de novo quando quiser",
-   "Pode voltar a iniciar sessão quando quiser",
-   "Puedes volver a iniciar sesión cuando quieras",
-   "Puedes volver a iniciar sesión cuando quieras",
-   "Puoi accedere di nuovo quando vuoi",
-   "Vous pourrez vous reconnecter à tout moment",
-   "Du kannst dich jederzeit wieder anmelden",
-   "İstediğiniz zaman yeniden giriş yapabilirsiniz",
-   "Kamu bisa masuk lagi kapan saja",
-   "आप कभी भी फिर से साइन इन कर सकती हैं",
-   "يمكنك تسجيل الدخول مرة أخرى في أي وقت"
+   "Your records stay on this iPhone. Sign in with the same account to open them",
+   "Suas fichas ficam neste iPhone. Entre com a mesma conta para abri-las",
+   "As suas fichas ficam neste iPhone. Inicie sessão com a mesma conta para as abrir",
+   "Tus fichas se quedan en este iPhone. Inicia sesión con la misma cuenta para abrirlas",
+   "Tus fichas se quedan en este iPhone. Inicia sesión con la misma cuenta para abrirlas",
+   "Le tue schede restano su questo iPhone. Accedi con lo stesso account per aprirle",
+   "Vos dossiers restent sur cet iPhone. Reconnectez-vous avec le même compte pour les ouvrir",
+   "Deine Akten bleiben auf diesem iPhone. Melde dich mit demselben Konto an, um sie zu öffnen",
+   "Müşteri dosyalarınız bu iPhone’da kalır. Açmak için aynı hesapla giriş yapın",
+   "Berkas klienmu tetap di iPhone ini. Masuk dengan akun yang sama untuk membukanya",
+   "आपके रिकॉर्ड इसी iPhone पर रहते हैं। उन्हें खोलने के लिए उसी खाते से साइन इन करें",
+   "تبقى سجلاتك على هذا الـ iPhone. يمكن فتحها بتسجيل الدخول بالحساب نفسه"
   ],
   [
    "account.delete",
@@ -556,7 +540,7 @@
    "Çalışma alanınızı ve tüm müşteri verilerini kaldırır",
    "Menghapus ruang kerja dan semua data klien kamu",
    "आपका वर्कस्पेस और सभी क्लाइंट डेटा हटा देता है",
-   "يزيل مساحة عملك وجميع بيانات العميلات"
+   "يزيل مساحة عملك وجميع بيانات العملاء"
   ],
   [
    "account.delete.title",
@@ -589,22 +573,6 @@
    "Pertahankan akun saya",
    "मेरा खाता रखें",
    "الاحتفاظ بحسابي"
-  ],
-  [
-   "account.delete.offer.message",
-   "Delete account sheet, first step: what deletion removes.",
-   "This permanently removes your workspace, clients, records and photos from this iPhone, your iCloud and Bello Hub. Export them first if you need a copy.",
-   "Isso remove de forma permanente seu espaço de trabalho, clientes, fichas e fotos deste iPhone, do seu iCloud e do Bello Hub. Exporte antes se precisar de uma cópia.",
-   "Isto remove de forma permanente o seu espaço de trabalho, clientes, fichas e fotos deste iPhone, do seu iCloud e do Bello Hub. Exporte antes se precisar de uma cópia.",
-   "Esto elimina de forma permanente tu espacio de trabajo, clientes, fichas y fotos de este iPhone, de tu iCloud y de Bello Hub. Expórtalos antes si necesitas una copia.",
-   "Esto elimina de forma permanente tu espacio de trabajo, clientes, fichas y fotos de este iPhone, de tu iCloud y de Bello Hub. Expórtalos antes si necesitas una copia.",
-   "Rimuove definitivamente il tuo spazio di lavoro, i clienti, le schede e le foto da questo iPhone, dal tuo iCloud e da Bello Hub. Esportali prima se ti serve una copia.",
-   "Cela supprime définitivement votre espace de travail, vos clients, vos fiches et vos photos de cet iPhone, de votre iCloud et de Bello Hub. Exportez-les d’abord si vous avez besoin d’une copie.",
-   "Damit werden dein Arbeitsbereich, deine Kundschaft, Akten und Fotos dauerhaft von diesem iPhone, aus deiner iCloud und aus Bello Hub entfernt. Exportiere sie vorher, wenn du eine Kopie brauchst.",
-   "Bu işlem çalışma alanınızı, müşterilerinizi, kayıtlarınızı ve fotoğraflarınızı bu iPhone’dan, iCloud’unuzdan ve Bello Hub’dan kalıcı olarak kaldırır. Bir kopyaya ihtiyacınız varsa önce dışa aktarın.",
-   "Ini menghapus secara permanen ruang kerja, klien, catatan, dan foto kamu dari iPhone ini, iCloud kamu, dan Bello Hub. Ekspor dulu jika kamu butuh salinannya.",
-   "इससे आपका वर्कस्पेस, क्लाइंट, रिकॉर्ड और फ़ोटो इस iPhone, आपके iCloud और Bello Hub से हमेशा के लिए हट जाएँगे। अगर कॉपी चाहिए तो पहले एक्सपोर्ट करें।",
-   "يؤدي هذا إلى إزالة مساحة عملك وعميلاتك وسجلاتك وصورك نهائيًا من هذا iPhone ومن iCloud ومن Bello Hub. صدّريها أولًا إذا كنتِ بحاجة إلى نسخة."
   ],
   [
    "account.delete.offer.warning",
@@ -668,7 +636,7 @@
    "Her şey silinsin mi?",
    "Hapus semuanya?",
    "सब कुछ हटाएँ?",
-   "هل تريدين حذف كل شيء؟"
+   "حذف كل شيء؟"
   ],
   [
    "account.delete.confirm.message",
@@ -679,12 +647,12 @@
    "Tu cuenta, tus clientes y todas las fichas desaparecerán. Nada se elimina hasta que toques el botón de abajo.",
    "Tu cuenta, tus clientes y todas las fichas desaparecerán. Nada se elimina hasta que toques el botón de abajo.",
    "Il tuo account, i tuoi clienti e ogni scheda spariranno. Nulla viene rimosso finché non tocchi il pulsante qui sotto.",
-   "Votre compte, vos clients et toutes les fiches disparaîtront. Rien n’est supprimé avant que vous touchiez le bouton ci-dessous.",
+   "Votre compte, vos clients et tous les dossiers disparaîtront. Rien n’est supprimé avant que vous touchiez le bouton ci-dessous.",
    "Dein Konto, deine Kundschaft und alle Akten werden gelöscht. Erst wenn du auf die Taste unten tippst, wird etwas entfernt.",
    "Hesabınız, müşterileriniz ve tüm kayıtlar silinecek. Aşağıdaki düğmeye dokunmadan hiçbir şey kaldırılmaz.",
    "Akun, klien, dan semua catatan kamu akan hilang. Tidak ada yang dihapus sebelum kamu mengetuk tombol di bawah.",
-   "आपका खाता, आपकी क्लाइंट और सभी रिकॉर्ड चले जाएँगे। नीचे वाला बटन दबाने से पहले कुछ भी नहीं हटता।",
-   "سيختفي حسابك وعميلاتك وكل السجلات. لا يُحذف أي شيء قبل أن تضغطي على الزر أدناه."
+   "आपका खाता, आपके क्लाइंट और सभी रिकॉर्ड चले जाएँगे। नीचे वाला बटन दबाने से पहले कुछ भी नहीं हटता।",
+   "سيختفي حسابك وعملاؤك وكل السجلات. لا يُحذف أي شيء قبل الضغط على الزر أدناه."
   ],
   [
    "account.delete.confirm.action",
@@ -716,7 +684,7 @@
    "Hesabınız silinemedi. Bağlantınızı kontrol edip tekrar deneyin.",
    "Akun kamu tidak dapat dihapus. Periksa koneksi dan coba lagi.",
    "आपका खाता नहीं हटाया जा सका। कनेक्शन जाँचें और फिर कोशिश करें।",
-   "تعذّر حذف حسابك. تحققي من الاتصال وحاولي مرة أخرى."
+   "تعذّر حذف حسابك. يُرجى التحقق من الاتصال والمحاولة مرة أخرى."
   ],
   [
    "account.delete.done.title",
@@ -735,22 +703,6 @@
    "تم حذف حسابك"
   ],
   [
-   "account.delete.done.server",
-   "Delete account, done: everything went, server included.",
-   "Your workspace, your clients and your records were removed from this iPhone, your iCloud and Bello Hub.",
-   "Seu espaço de trabalho, seus clientes e suas fichas foram removidos deste iPhone, do seu iCloud e do Bello Hub.",
-   "O seu espaço de trabalho, os seus clientes e as suas fichas foram removidos deste iPhone, do seu iCloud e do Bello Hub.",
-   "Tu espacio de trabajo, tus clientes y tus fichas se eliminaron de este iPhone, de tu iCloud y de Bello Hub.",
-   "Tu espacio de trabajo, tus clientes y tus fichas se han eliminado de este iPhone, de tu iCloud y de Bello Hub.",
-   "Il tuo spazio di lavoro, i tuoi clienti e le tue schede sono stati rimossi da questo iPhone, dal tuo iCloud e da Bello Hub.",
-   "Votre espace de travail, vos clients et vos fiches ont été supprimés de cet iPhone, de votre iCloud et de Bello Hub.",
-   "Dein Arbeitsbereich, deine Kundschaft und deine Akten wurden von diesem iPhone, aus deiner iCloud und aus Bello Hub entfernt.",
-   "Çalışma alanınız, müşterileriniz ve kayıtlarınız bu iPhone’dan, iCloud’unuzdan ve Bello Hub’dan kaldırıldı.",
-   "Ruang kerja, klien, dan catatan kamu telah dihapus dari iPhone ini, iCloud kamu, dan Bello Hub.",
-   "आपका वर्कस्पेस, आपकी क्लाइंट और आपके रिकॉर्ड इस iPhone, आपके iCloud और Bello Hub से हटा दिए गए।",
-   "تمت إزالة مساحة عملك وعميلاتك وسجلاتك من هذا iPhone ومن iCloud ومن Bello Hub."
-  ],
-  [
    "account.delete.done.appleRevocation",
    "Delete account, done: the server could not revoke the Apple sign-in.",
    "Everything was removed. To also stop Sign in with Apple for Bello Hub, open Settings, your name, then Sign in with Apple.",
@@ -764,23 +716,7 @@
    "Her şey kaldırıldı. Bello Hub için Apple ile Giriş Yap’ı da kapatmak isterseniz Ayarlar’da adınıza, ardından Apple ile Giriş Yap’a gidin.",
    "Semuanya telah dihapus. Untuk juga menghentikan Masuk dengan Apple untuk Bello Hub, buka Pengaturan, nama kamu, lalu Masuk dengan Apple.",
    "सब कुछ हटा दिया गया। Bello Hub के लिए Apple से साइन इन भी बंद करने के लिए सेटिंग्स, अपना नाम और फिर Apple से साइन इन खोलें।",
-   "تمت إزالة كل شيء. لإيقاف «تسجيل الدخول باستخدام Apple» لـ Bello Hub أيضًا، افتحي الإعدادات ثم اسمك ثم «تسجيل الدخول باستخدام Apple»."
-  ],
-  [
-   "account.delete.done.deviceOnly",
-   "Delete account, done: no server yet, only this iPhone was cleared.",
-   "Your clients and records were removed from this iPhone. The booking side of your account is closed by our team shortly after.",
-   "Seus clientes e fichas foram removidos deste iPhone. A parte de agendamento da sua conta é encerrada pela nossa equipe logo depois.",
-   "Os seus clientes e fichas foram removidos deste iPhone. A parte de marcações da sua conta é encerrada pela nossa equipa pouco depois.",
-   "Tus clientes y fichas se eliminaron de este iPhone. Nuestro equipo cierra la parte de reservas de tu cuenta poco después.",
-   "Tus clientes y fichas se han eliminado de este iPhone. Nuestro equipo cierra la parte de reservas de tu cuenta poco después.",
-   "I tuoi clienti e le schede sono stati rimossi da questo iPhone. La parte prenotazioni del tuo account viene chiusa dal nostro team poco dopo.",
-   "Vos clients et vos fiches ont été supprimés de cet iPhone. La partie réservation de votre compte est fermée par notre équipe peu après.",
-   "Deine Kundschaft und deine Akten wurden von diesem iPhone entfernt. Den Buchungsteil deines Kontos schließt unser Team kurz darauf.",
-   "Müşterileriniz ve kayıtlarınız bu iPhone’dan kaldırıldı. Hesabınızın randevu tarafı kısa süre sonra ekibimiz tarafından kapatılır.",
-   "Klien dan catatan kamu telah dihapus dari iPhone ini. Bagian pemesanan akun kamu ditutup oleh tim kami tak lama setelahnya.",
-   "आपकी क्लाइंट और रिकॉर्ड इस iPhone से हटा दिए गए। आपके खाते का बुकिंग वाला हिस्सा हमारी टीम कुछ ही समय बाद बंद कर देती है।",
-   "تمت إزالة عميلاتك وسجلاتك من هذا iPhone. يغلق فريقنا جانب الحجز في حسابك بعد ذلك بوقت قصير."
+   "تمت إزالة كل شيء. لإيقاف «تسجيل الدخول باستخدام Apple» لـ Bello Hub أيضًا، يمكن فتح الإعدادات ثم اسمك ثم «تسجيل الدخول باستخدام Apple»."
   ],
   [
    "account.delete.done.action",
@@ -828,7 +764,7 @@
    "Uygulamanın, randevu sayfanızın ve müşterilerinize giden mesajların nasıl yazılacağı.",
    "Bagaimana aplikasi, halaman pemesanan, dan pesan kamu ke klien terbaca.",
    "ऐप, आपका बुकिंग पेज और क्लाइंट को आपके संदेश कैसे पढ़े जाते हैं।",
-   "كيف تُقرأ التطبيق وصفحة الحجز ورسائلك إلى العميلات."
+   "كيف يظهر التطبيق وصفحة الحجز ورسائلك إلى العملاء."
   ],
   [
    "languageRegion.save",
@@ -876,7 +812,7 @@
    "Değişiklikler kaydedilemedi. iPhone’unuzda yer olduğundan emin olup tekrar deneyin.",
    "Perubahan tidak dapat disimpan. Pastikan iPhone kamu punya ruang kosong dan coba lagi.",
    "बदलाव सहेजे नहीं जा सके। देखें कि आपके iPhone में जगह है और फिर कोशिश करें।",
-   "تعذّر حفظ التغييرات. تأكدي من وجود مساحة كافية في iPhone وحاولي مرة أخرى."
+   "تعذّر حفظ التغييرات. يُرجى التأكد من وجود مساحة كافية في iPhone والمحاولة مرة أخرى."
   ],
   [
    "languageRegion.section.region",
@@ -924,7 +860,7 @@
    "Müşterileriniz mesajlarınızı ve sayfanızı bu dilde okur. Uygulamanın kendi dili yukarıda seçilir.",
    "Klien membaca pesan dan halaman kamu dalam bahasa ini. Bahasa aplikasi diatur di atas.",
    "आपके क्लाइंट आपके संदेश और आपका पेज इसी भाषा में पढ़ते हैं। ऐप की अपनी भाषा ऊपर चुनी जाती है।",
-   "تقرأ العميلات رسائلك وصفحتك بهذه اللغة. تُختار لغة التطبيق نفسه في الأعلى."
+   "يقرأ العملاء رسائلك وصفحتك بهذه اللغة. تُختار لغة التطبيق نفسه في الأعلى."
   ],
   [
    "languageRegion.language",
@@ -1115,8 +1051,8 @@
    "Preise werden nur angezeigt. In der App wird nichts abgebucht. Deine Kundschaft sieht die Währung so geschrieben, wie ihre Sprache Zahlen schreibt.",
    "Fiyatlar yalnızca gösterilir. Uygulamada hiçbir ücret alınmaz. Müşteriler para birimini kendi dillerinin sayı yazımıyla görür.",
    "Harga hanya ditampilkan. Tidak ada yang ditagih di aplikasi. Klien melihat mata uang kamu ditulis sesuai cara bahasa mereka menulis angka.",
-   "क़ीमतें सिर्फ़ दिखाई जाती हैं। ऐप में कुछ भी शुल्क नहीं लिया जाता। क्लाइंट आपकी मुद्रा अपनी भाषा के अंक-लेखन में देखती हैं।",
-   "تُعرض الأسعار فقط. لا يُحصَّل أي مبلغ في التطبيق. ترى العميلات عملتك مكتوبة بطريقة كتابة الأرقام في لغتهن."
+   "क़ीमतें सिर्फ़ दिखाई जाती हैं। ऐप में कुछ भी शुल्क नहीं लिया जाता। क्लाइंट आपकी मुद्रा अपनी भाषा के अंक-लेखन में देखते हैं।",
+   "تُعرض الأسعار فقط. لا يُحصَّل أي مبلغ في التطبيق. يرى العملاء عملتك مكتوبة بطريقة كتابة الأرقام في لغتهم."
   ],
   [
    "languageRegion.currency",
@@ -1227,8 +1163,8 @@
    "Nachrichten an deine Kundschaft",
    "Müşterilerinize mesajlar",
    "Pesan ke klien kamu",
-   "आपकी क्लाइंट को संदेश",
-   "رسائل إلى عميلاتك"
+   "आपके क्लाइंट को संदेश",
+   "رسائل إلى عملائك"
   ],
   [
    "languageRegion.section.messages.subtitle",
@@ -1307,8 +1243,8 @@
    "Deine Kundschaft heißt",
    "Müşterilerinize verdiğiniz ad",
    "Klien kamu disebut",
-   "आपकी क्लाइंट कहलाती हैं",
-   "تُسمّى عميلاتك"
+   "आपके क्लाइंट कहलाते हैं",
+   "يُسمّى عملاؤك"
   ],
   [
    "languageRegion.section.pageLanguages",
@@ -1339,8 +1275,8 @@
    "Deine Kundschaft wählt eine davon auf deiner Seite. Deine eigene Sprache ist immer an.",
    "Müşteriler sayfanızda bunlardan birini seçer. Kendi diliniz her zaman açıktır.",
    "Klien memilih salah satunya di halaman kamu. Bahasa kamu sendiri selalu aktif.",
-   "क्लाइंट आपके पेज पर इनमें से एक चुनती हैं। आपकी अपनी भाषा हमेशा चालू रहती है।",
-   "تختار العميلات واحدة منها في صفحتك. لغتك دائمًا مفعّلة."
+   "क्लाइंट आपके पेज पर इनमें से एक चुनते हैं। आपकी अपनी भाषा हमेशा चालू रहती है।",
+   "يختار العملاء واحدة منها في صفحتك. لغتك دائمًا مفعّلة."
   ],
   [
    "languageRegion.pageLanguage.business",
@@ -1388,7 +1324,7 @@
    "Bu, Bello Hub aboneliğinizdir. Müşterilerinizden aldığınız ücretlerden bağımsızdır.",
    "Ini langganan Bello Hub kamu. Terpisah dari apa pun yang kamu tagihkan ke klien.",
    "यह आपकी Bello Hub सदस्यता है। यह आपके क्लाइंट से लिए जाने वाले शुल्क से अलग है।",
-   "هذا اشتراكك في Bello Hub. وهو منفصل عن أي مبلغ تتقاضينه من عميلاتك."
+   "هذا اشتراكك في Bello Hub. وهو منفصل عمّا يدفعه عملاؤك مقابل خدماتك."
   ],
   [
    "plan.status.checking",
@@ -1447,12 +1383,12 @@
    "Tus primeros 10 registros de clientes son gratis. Un plan elimina el límite.",
    "Tus primeros 10 registros de clientes son gratis. Un plan elimina el límite.",
    "Le prime 10 registrazioni di clienti sono gratuite. Un piano toglie il limite.",
-   "Vos 10 premières fiches clients sont gratuites. Un abonnement supprime la limite.",
+   "Vos 10 premiers dossiers clients sont gratuits. Un abonnement supprime la limite.",
    "Deine ersten 10 Registrierungen sind kostenlos. Ein Abo hebt die Grenze auf.",
    "İlk 10 müşteri kaydınız ücretsiz. Bir plan bu sınırı kaldırır.",
    "10 pendaftaran klien pertama kamu gratis. Paket menghapus batas itu.",
    "आपके पहले 10 क्लाइंट पंजीकरण मुफ़्त हैं। प्लान यह सीमा हटा देता है।",
-   "أول 10 تسجيلات عميلات مجانية. الخطة تزيل هذا الحد."
+   "أول 10 تسجيلات عملاء مجانية. الخطة تزيل هذا الحد."
   ],
   [
    "plan.status.active",
@@ -1532,7 +1468,7 @@
    "Planınız hâlâ çalışıyor. Devam etmesi için App Store’da ödeme yönteminizi güncelleyin.",
    "Paket kamu masih berjalan. Perbarui metode pembayaran di App Store untuk mempertahankannya.",
    "आपका प्लान अभी चल रहा है। इसे बनाए रखने के लिए App Store में भुगतान विधि अपडेट करें।",
-   "ما زالت خطتك تعمل. حدّثي طريقة الدفع في App Store للاحتفاظ بها."
+   "ما زالت الخطة تعمل. يلزم تحديث طريقة الدفع في App Store للاحتفاظ بها."
   ],
   [
    "plan.section.choose",
@@ -1548,7 +1484,7 @@
    "Ödeme şeklini seçin",
    "Pilih cara membayar",
    "भुगतान का तरीक़ा चुनें",
-   "اختاري طريقة الدفع"
+   "اختيار طريقة الدفع"
   ],
   [
    "plan.perMonth",
@@ -1603,7 +1539,7 @@
    "Plan feature.",
    "Unlimited clients and appointments",
    "Clientes e agendamentos ilimitados",
-   "Clientes e marcações ilimitadas",
+   "Clientes e marcações sem limite",
    "Clientes y citas ilimitados",
    "Clientes y citas ilimitados",
    "Clienti e appuntamenti illimitati",
@@ -1635,16 +1571,16 @@
    "Plan feature.",
    "Follow-ups, waitlist and check-ins",
    "Retornos, lista de espera e check-ins",
-   "Seguimentos, lista de espera e check-ins",
+   "Seguimentos, lista de espera e notícias dos clientes",
    "Seguimientos, lista de espera y check-ins",
-   "Seguimientos, lista de espera y valoraciones tras la visita",
+   "Seguimientos, lista de espera y respuestas tras la visita",
    "Richiami, lista d’attesa e check-in",
-   "Suivis, liste d’attente et check-ins",
-   "Folgetermine, Warteliste und Check-ins",
-   "Takipler, bekleme listesi ve check-in’ler",
-   "Tindak lanjut, daftar tunggu, dan check-in",
-   "फ़ॉलो-अप, प्रतीक्षा सूची और चेक-इन",
-   "متابعات وقائمة انتظار وتسجيلات حضور"
+   "Suivis, liste d’attente et nouvelles des clients",
+   "Folgetermine, Warteliste und Rückmeldungen",
+   "Takipler, bekleme listesi ve durum bildirimleri",
+   "Tindak lanjut, daftar tunggu, dan kabar klien",
+   "फ़ॉलो-अप, प्रतीक्षा सूची और हालचाल",
+   "متابعات وقائمة انتظار وردود بعد الزيارة"
   ],
   [
    "plan.feature.photos",
@@ -1668,15 +1604,15 @@
    "Client records with visit history and photos",
    "Fichas de clientes com histórico de atendimentos e fotos",
    "Fichas de clientes com histórico de atendimentos e fotos",
-   "Fichas de clientas con historial de visitas y fotos",
-   "Fichas de clientas con historial de visitas y fotos",
+   "Fichas de clientes con historial de visitas y fotos",
+   "Fichas de clientes con historial de visitas y fotos",
    "Schede clienti con storico delle visite e foto",
    "Dossiers clients avec historique des visites et photos",
    "Akten deiner Kundschaft mit Besuchsverlauf und Fotos",
    "Ziyaret geçmişi ve fotoğraflarla müşteri dosyaları",
-   "Rekam klien dengan riwayat kunjungan dan foto",
+   "Berkas klien dengan riwayat kunjungan dan foto",
    "विज़िट इतिहास और फ़ोटो के साथ क्लाइंट रिकॉर्ड",
-   "سجلات العميلات مع سجل الزيارات والصور"
+   "سجلات العملاء مع سجل الزيارات والصور"
   ],
   [
    "plan.buy.choose",
@@ -1692,7 +1628,7 @@
    "Bir plan seç",
    "Pilih paket",
    "प्लान चुनें",
-   "اختاري خطة"
+   "اختيار خطة"
   ],
   [
    "plan.buy",
@@ -1772,7 +1708,7 @@
    "App Store planları şu anda gösteremedi. Bağlantınızı kontrol edip tekrar deneyin.",
    "App Store tidak dapat menampilkan paket saat ini. Periksa koneksi dan coba lagi.",
    "App Store अभी प्लान नहीं दिखा सका। कनेक्शन जाँचें और फिर कोशिश करें।",
-   "تعذّر على App Store عرض الخطط الآن. تحققي من الاتصال وحاولي مرة أخرى."
+   "تعذّر على App Store عرض الخطط الآن. يُرجى التحقق من الاتصال والمحاولة مرة أخرى."
   ],
   [
    "plan.notice.purchased",
@@ -1788,7 +1724,7 @@
    "Artık Bello Hub Pro kullanıyorsunuz. Teşekkürler.",
    "Kamu kini di Bello Hub Pro. Terima kasih.",
    "आप Bello Hub Pro पर हैं। धन्यवाद।",
-   "أنتِ الآن على Bello Hub Pro. شكرًا لك."
+   "حسابك الآن على Bello Hub Pro. شكرًا لك."
   ],
   [
    "plan.notice.restored",
@@ -1816,7 +1752,7 @@
    "No hay compras que restaurar con esta Cuenta de Apple.",
    "Nessun acquisto da ripristinare con questo Account Apple.",
    "Aucun achat à restaurer avec ce compte Apple.",
-   "Kein Kauf zum Wiederherstellen mit diesem Apple-Account.",
+   "Kein Kauf zum Wiederherstellen mit diesem Apple Account.",
    "Bu Apple Hesabı ile geri yüklenecek satın alım yok.",
    "Tidak ada pembelian untuk dipulihkan dengan Akun Apple ini.",
    "इस Apple खाते से पुनर्स्थापित करने के लिए कोई ख़रीदारी नहीं।",
@@ -1852,7 +1788,7 @@
    "App Store bunu tamamlayamadı. Birazdan tekrar deneyin.",
    "App Store tidak dapat menyelesaikannya. Coba lagi sebentar lagi.",
    "App Store इसे पूरा नहीं कर सका। थोड़ी देर में फिर कोशिश करें।",
-   "تعذّر على App Store إتمام ذلك. حاولي مرة أخرى بعد قليل."
+   "تعذّر على App Store إتمام ذلك. يُرجى المحاولة مرة أخرى بعد قليل."
   ],
   [
    "plan.footer",
@@ -1899,8 +1835,8 @@
    "Wähle, was dich erreicht und was deine Kundschaft erreicht.",
    "Size ve müşterilerinize neyin ulaşacağını seçin.",
    "Pilih apa yang sampai ke kamu, dan apa yang sampai ke klien kamu.",
-   "चुनें कि आप तक क्या पहुँचे और आपकी क्लाइंट तक क्या।",
-   "اختاري ما يصل إليكِ وما يصل إلى عميلاتك."
+   "चुनें कि आप तक क्या पहुँचे और आपके क्लाइंट तक क्या।",
+   "اختيار ما يصلك وما يصل إلى عملائك."
   ],
   [
    "notificationSettings.permission.ask.title",
@@ -1931,7 +1867,7 @@
    "Dein iPhone fragt einmal. Du kannst es später in den Einstellungen ändern.",
    "iPhone’unuz bir kez sorar. Daha sonra Ayarlar’dan değiştirebilirsiniz.",
    "iPhone kamu bertanya sekali. Kamu bisa mengubahnya nanti di Pengaturan.",
-   "आपका iPhone एक बार पूछता है। बाद में सेटिंग्स में बदल सकती हैं।",
+   "आपका iPhone एक बार पूछता है। बाद में सेटिंग्स में बदल सकते हैं।",
    "يسألك iPhone مرة واحدة. يمكنك تغيير ذلك لاحقًا في الإعدادات."
   ],
   [
@@ -1980,7 +1916,7 @@
    "Randevular ve müşteriler hakkında uyarı almak için Ayarlar’dan açın.",
    "Aktifkan di Pengaturan untuk mendapat peringatan tentang pemesanan dan klien.",
    "बुकिंग और क्लाइंट के अलर्ट पाने के लिए सेटिंग्स में चालू करें।",
-   "فعّليها من الإعدادات لتلقي تنبيهات الحجوزات والعميلات."
+   "يمكن تفعيلها من الإعدادات لتلقي تنبيهات الحجوزات والعملاء."
   ],
   [
    "notificationSettings.permission.openSettings",
@@ -2012,103 +1948,39 @@
    "Sizin için",
    "Untuk kamu",
    "आपके लिए",
-   "لكِ"
-  ],
-  [
-   "notificationSettings.newBookings",
-   "Notification settings toggle.",
-   "New bookings",
-   "Novos agendamentos",
-   "Novas marcações",
-   "Nuevas reservas",
-   "Nuevas reservas",
-   "Nuove prenotazioni",
-   "Nouvelles réservations",
-   "Neue Buchungen",
-   "Yeni randevular",
-   "Pemesanan baru",
-   "नई बुकिंग",
-   "حجوزات جديدة"
-  ],
-  [
-   "notificationSettings.newBookings.subtitle",
-   "Notification settings toggle subtitle.",
-   "When someone books with you",
-   "Quando alguém agenda com você",
-   "Quando alguém marca consigo",
-   "Cuando alguien reserva contigo",
-   "Cuando alguien reserva contigo",
-   "Quando qualcuno prenota con te",
-   "Quand quelqu’un réserve chez vous",
-   "Wenn jemand bei dir bucht",
-   "Biri sizden randevu aldığında",
-   "Saat seseorang memesan dengan kamu",
-   "जब कोई आपके साथ बुकिंग करे",
-   "عندما تحجز إحداهن معك"
-  ],
-  [
-   "notificationSettings.cancellations",
-   "Notification settings toggle.",
-   "Cancellations",
-   "Cancelamentos",
-   "Desmarcações",
-   "Cancelaciones",
-   "Cancelaciones",
-   "Cancellazioni",
-   "Annulations",
-   "Absagen",
-   "İptaller",
-   "Pembatalan",
-   "रद्दीकरण",
-   "الإلغاءات"
-  ],
-  [
-   "notificationSettings.cancellations.subtitle",
-   "Notification settings toggle subtitle.",
-   "And a freed time for the waitlist",
-   "E um horário liberado para a lista de espera",
-   "E um horário libertado para a lista de espera",
-   "Y un horario liberado para la lista de espera",
-   "Y un horario liberado para la lista de espera",
-   "E un orario liberato per la lista d’attesa",
-   "Et un créneau libéré pour la liste d’attente",
-   "Und ein frei gewordener Termin für die Warteliste",
-   "Ve bekleme listesi için boşalan bir saat",
-   "Dan waktu yang kosong untuk daftar tunggu",
-   "और प्रतीक्षा सूची के लिए ख़ाली हुआ समय",
-   "ووقت متاح لقائمة الانتظار"
+   "لك"
   ],
   [
    "notificationSettings.checkIns",
    "Notification settings toggle.",
    "Client check-ins",
    "Check-ins dos clientes",
-   "Check-ins dos clientes",
+   "Notícias dos clientes",
    "Check-ins de clientes",
-   "Cómo se sienten tus clientes tras la visita",
+   "Respuestas tras la visita",
    "Check-in dei clienti",
    "Nouvelles des clients après la visite",
    "Rückmeldungen nach dem Termin",
-   "Müşteri check-in’leri",
-   "Check-in klien",
-   "क्लाइंट चेक-इन",
-   "تسجيلات حضور العميلات"
+   "Müşteri durum bildirimleri",
+   "Kabar klien",
+   "क्लाइंट का हालचाल",
+   "ردود العملاء بعد الزيارة"
   ],
   [
    "notificationSettings.checkIns.subtitle",
    "Notification settings toggle subtitle.",
-   "When a client answers how she feels",
-   "Quando uma cliente responde como está se sentindo",
-   "Quando uma cliente responde como se sente",
-   "Cuando una clienta responde cómo se siente",
-   "Cuando una clienta responde cómo se siente",
-   "Quando una cliente risponde come si sente",
-   "Quand un client dit comment il se sent",
-   "Wenn jemand antwortet, wie es nach dem Termin geht",
-   "Bir müşteri nasıl hissettiğini yanıtladığında",
-   "Saat klien menjawab bagaimana perasaannya",
-   "जब कोई क्लाइंट बताए कि वह कैसा महसूस कर रही है",
-   "عندما تجيب العميلة عن شعورها"
+   "When a client answers how they feel. Data requests from clients always reach you",
+   "Quando um cliente responde como está se sentindo. Pedidos de dados dos clientes sempre chegam até você",
+   "Quando um cliente responde como se sente. Os pedidos de dados dos clientes chegam sempre",
+   "Cuando un cliente responde cómo se siente. Las solicitudes de datos de tus clientes siempre te llegan",
+   "Cuando un cliente responde cómo se siente. Las solicitudes de datos de tus clientes siempre te llegan",
+   "Quando un cliente risponde come si sente. Le richieste di dati dei clienti ti arrivano sempre",
+   "Quand un client dit comment il se sent. Les demandes de données des clients vous parviennent toujours",
+   "Wenn jemand antwortet, wie es nach dem Termin geht. Datenanfragen deiner Kundschaft erreichen dich immer",
+   "Bir müşteri nasıl hissettiğini yanıtladığında. Müşterilerin veri talepleri size her zaman ulaşır",
+   "Saat klien menjawab bagaimana perasaannya. Permintaan data dari klien selalu sampai ke kamu",
+   "जब कोई क्लाइंट बताए कि वे कैसा महसूस कर रहे हैं। क्लाइंट के डेटा अनुरोध आप तक हमेशा पहुँचते हैं",
+   "عندما يجيب العميل عن شعوره. تصلك طلبات بيانات العملاء دائمًا"
   ],
   [
    "notificationSettings.followUps",
@@ -2129,18 +2001,18 @@
   [
    "notificationSettings.followUps.subtitle",
    "Notification settings toggle subtitle.",
-   "Clients ready to hear from you",
-   "Clientes prontas para ouvir de você",
-   "Clientes prontas para ter notícias suas",
-   "Clientas listas para saber de ti",
-   "Clientas listas para saber de ti",
-   "Clienti pronte a sentirti",
-   "Clientes prêtes à avoir de vos nouvelles",
-   "Wer bereit ist, wieder von dir zu hören",
-   "Sizden haber bekleyen müşteriler",
-   "Klien yang siap mendengar kabar kamu",
-   "क्लाइंट जो आपसे सुनने को तैयार हैं",
-   "عميلات جاهزات لسماع أخبارك"
+   "In the morning, when a client is due to come back",
+   "De manhã, quando chega a hora do retorno de um cliente",
+   "De manhã, quando chega a altura do seguimento de um cliente",
+   "Por la mañana, cuando a un cliente le toca volver",
+   "Por la mañana, cuando a un cliente le toca volver",
+   "Al mattino, quando per un cliente è ora di tornare",
+   "Le matin, quand un client doit revenir",
+   "Morgens, wenn bei jemandem ein Folgetermin ansteht",
+   "Sabah, bir müşterinin tekrar gelme zamanı geldiğinde",
+   "Pagi hari, saat klien sudah waktunya kembali",
+   "सुबह, जब किसी क्लाइंट के वापस आने का समय हो",
+   "صباحًا، عندما يحين موعد عودة أحد العملاء"
   ],
   [
    "notificationSettings.birthdays",
@@ -2156,7 +2028,7 @@
    "Müşteri doğum günleri",
    "Ulang tahun klien",
    "क्लाइंट के जन्मदिन",
-   "أعياد ميلاد العميلات"
+   "أعياد ميلاد العملاء"
   ],
   [
    "notificationSettings.birthdays.subtitle",
@@ -2241,18 +2113,18 @@
   [
    "notificationSettings.quietHours.subtitle",
    "Notification settings: quiet hours toggle subtitle.",
-   "Silence alerts at night and on days off",
-   "Silencie alertas à noite e nos dias de folga",
-   "Silencie alertas à noite e nos dias de folga",
-   "Silencia los avisos de noche y en días libres",
-   "Silencia los avisos de noche y en días libres",
-   "Silenzia gli avvisi di notte e nei giorni liberi",
-   "Coupez les alertes la nuit et les jours de repos",
-   "Hinweise nachts und an freien Tagen stummschalten",
-   "Gece ve izin günlerinde uyarıları sessize al",
-   "Bisukan peringatan di malam hari dan hari libur",
-   "रात और छुट्टी के दिन अलर्ट शांत रखें",
-   "كتم التنبيهات ليلًا وفي أيام الإجازة"
+   "Hold reminders and summaries at night",
+   "Segure lembretes e resumos à noite",
+   "Retenha lembretes e resumos durante a noite",
+   "Retén recordatorios y resúmenes por la noche",
+   "Retén recordatorios y resúmenes por la noche",
+   "Trattieni promemoria e riepiloghi di notte",
+   "Mettez rappels et résumés en attente la nuit",
+   "Erinnerungen und Übersichten nachts zurückhalten",
+   "Hatırlatmaları ve özetleri gece bekletin",
+   "Tahan pengingat dan ringkasan di malam hari",
+   "रात में रिमाइंडर और सारांश रोककर रखें",
+   "تأجيل التذكيرات والملخصات ليلًا"
   ],
   [
    "notificationSettings.quietHours.from",
@@ -2288,19 +2160,19 @@
   ],
   [
    "notificationSettings.quietHours.urgent",
-   "Notification settings: note under the quiet hours.",
-   "Urgent alerts still come through: a client running late and same-day cancellations. Everything else waits until the morning.",
-   "Alertas urgentes ainda passam: cliente atrasada e cancelamentos no mesmo dia. O resto espera até de manhã.",
-   "Os alertas urgentes continuam a passar: um cliente atrasado e desmarcações no próprio dia. O resto espera até de manhã.",
-   "Los avisos urgentes sí llegan: una clienta retrasada y cancelaciones del mismo día. Lo demás espera hasta la mañana.",
-   "Los avisos urgentes sí llegan: una clienta que se retrasa y cancelaciones del mismo día. Lo demás espera hasta la mañana.",
-   "Gli avvisi urgenti passano comunque: una cliente in ritardo e le cancellazioni dello stesso giorno. Il resto aspetta fino al mattino.",
-   "Les alertes urgentes passent quand même : un client en retard et les annulations du jour. Le reste attend le matin.",
-   "Dringende Hinweise kommen trotzdem durch: Verspätungen und Absagen am selben Tag. Alles andere wartet bis zum Morgen.",
-   "Acil uyarılar yine gelir: geç kalan bir müşteri ve aynı gün iptaller. Diğer her şey sabaha kadar bekler.",
-   "Peringatan mendesak tetap masuk: klien yang terlambat dan pembatalan di hari yang sama. Yang lain menunggu sampai pagi.",
-   "ज़रूरी अलर्ट फिर भी आते हैं: देर से आ रही क्लाइंट और उसी दिन के रद्दीकरण। बाक़ी सब सुबह तक इंतज़ार करता है।",
-   "تصل التنبيهات العاجلة رغم ذلك: عميلة متأخرة وإلغاءات في اليوم نفسه. كل ما عدا ذلك ينتظر حتى الصباح."
+   "Notification settings: note under the quiet hours. Says what waits (the iPhone's own reminders), that alerts from her page arrive silently (SET-02: the server sends them passive), and what still rings (a client running late, anything about today's visits); a Focus is the system's do-not-disturb.",
+   "Reminders, summaries, birthdays, follow-ups and records to complete wait until quiet hours end. Alerts from your page, health forms and check-ins arrive silently; a client running late and anything about today's visits still ring. To silence everything, turn on a Focus on your iPhone.",
+   "Lembretes, resumos, aniversários, retornos e registros para completar esperam o fim do horário de silêncio. Os alertas da sua página, as fichas de saúde e os check-ins chegam sem som; um cliente atrasado e tudo sobre os atendimentos de hoje continuam tocando. Para silenciar tudo, ative um modo Foco no iPhone.",
+   "Lembretes, resumos, aniversários, seguimentos e registos por completar esperam pelo fim do horário de silêncio. Os alertas da sua página, as fichas de saúde e as notícias dos clientes chegam sem som; um cliente atrasado e tudo sobre as visitas de hoje continuam a tocar. Para silenciar tudo, ative um modo de Foco no iPhone.",
+   "Recordatorios, resúmenes, cumpleaños, seguimientos y registros por completar esperan a que terminen las horas de silencio. Los avisos de tu página, las fichas de salud y los check-ins llegan sin sonido; un cliente que llega tarde y todo lo de las citas de hoy siguen sonando. Para silenciarlo todo, activa un modo de concentración en tu iPhone.",
+   "Recordatorios, resúmenes, cumpleaños, seguimientos y registros por completar esperan a que terminen las horas de silencio. Los avisos de tu página, las fichas de salud y las respuestas tras la visita llegan sin sonido; un cliente que llega tarde y todo lo de las citas de hoy siguen sonando. Para silenciarlo todo, activa un modo de concentración en tu iPhone.",
+   "Promemoria, riepiloghi, compleanni, richiami e schede trattamento da completare aspettano la fine delle ore di silenzio. Gli avvisi dalla tua pagina, le schede sanitarie e i check-in arrivano senza suono; un cliente in ritardo e tutto ciò che riguarda gli appuntamenti di oggi suonano comunque. Per silenziare tutto, attiva una modalità Full immersion sull’iPhone.",
+   "Rappels, résumés, anniversaires, suivis et fiches de soin à compléter attendent la fin des heures calmes. Les alertes de votre page, les fiches santé et les nouvelles des clients arrivent sans son ; un client en retard et tout ce qui concerne les rendez-vous du jour sonnent quand même. Pour tout faire taire, activez un mode de concentration sur votre iPhone.",
+   "Erinnerungen, Übersichten, Geburtstage, Folgetermine und offene Einträge warten, bis die Ruhezeit endet. Hinweise über deine Seite, Gesundheitsfragebögen und Rückmeldungen kommen ohne Ton; eine Verspätung und alles zu den heutigen Terminen klingeln trotzdem. Um alles stummzuschalten, schalte auf deinem iPhone einen Fokus ein.",
+   "Hatırlatmalar, özetler, doğum günleri, takipler ve tamamlanacak kayıtlar sessiz saatler bitene kadar bekler. Sayfanızdan gelen bildirimler, sağlık formları ve durum bildirimleri sessiz gelir; geciken bir müşteri ve bugünkü randevularla ilgili her şey yine de çalar. Her şeyi susturmak için iPhone’unuzda bir Odak modu açın.",
+   "Pengingat, ringkasan, ulang tahun, tindak lanjut, dan catatan yang perlu dilengkapi menunggu sampai jam tenang selesai. Notifikasi dari halamanmu, formulir kesehatan, dan kabar klien masuk tanpa suara; klien yang terlambat dan semua tentang kunjungan hari ini tetap berbunyi. Untuk membisukan semuanya, nyalakan mode Fokus di iPhone.",
+   "रिमाइंडर, सारांश, जन्मदिन, फ़ॉलो-अप और पूरे करने वाले रिकॉर्ड शांत घंटे ख़त्म होने तक रुके रहते हैं। आपके पेज की सूचनाएँ, स्वास्थ्य फ़ॉर्म और हालचाल बिना आवाज़ के आते हैं; किसी क्लाइंट के देर से आने और आज की विज़िट से जुड़ी हर बात पर फिर भी आवाज़ आती है। सब कुछ चुप कराने के लिए iPhone पर कोई फ़ोकस मोड चालू करें।",
+   "تنتظر التذكيرات والملخصات وأعياد الميلاد والمتابعات والسجلات غير المكتملة حتى تنتهي ساعات الهدوء. تصل تنبيهات صفحتك والاستمارات الصحية وردود العملاء دون صوت، أما تأخّر أحد العملاء وكل ما يخص مواعيد اليوم فيرنّ رغم ذلك. ولإسكات كل شيء يمكن تشغيل وضع التركيز على iPhone."
   ],
   [
    "notificationSettings.section.forClients",
@@ -2315,72 +2187,72 @@
    "Für deine Kundschaft",
    "Müşterileriniz için",
    "Untuk klien kamu",
-   "आपकी क्लाइंट के लिए",
-   "لعميلاتك"
+   "आपके क्लाइंट के लिए",
+   "لعملائك"
   ],
   [
    "notificationSettings.reminders",
    "Notification settings toggle.",
-   "Reminders sent to clients",
-   "Lembretes enviados aos clientes",
-   "Lembretes enviados aos clientes",
-   "Recordatorios enviados a clientes",
-   "Recordatorios enviados a clientes",
-   "Promemoria inviati ai clienti",
-   "Rappels envoyés aux clients",
-   "Erinnerungen an deine Kundschaft",
-   "Müşterilere gönderilen hatırlatmalar",
-   "Pengingat dikirim ke klien",
-   "क्लाइंट को भेजे गए रिमाइंडर",
-   "تذكيرات تُرسل إلى العميلات"
+   "Reminders for your clients",
+   "Lembretes para seus clientes",
+   "Lembretes para os seus clientes",
+   "Recordatorios para tus clientes",
+   "Recordatorios para tus clientes",
+   "Promemoria per i tuoi clienti",
+   "Rappels pour vos clients",
+   "Erinnerungen für deine Kundschaft",
+   "Müşterileriniz için hatırlatmalar",
+   "Pengingat untuk klien kamu",
+   "आपके क्लाइंट के लिए रिमाइंडर",
+   "تذكيرات لعملائك"
   ],
   [
    "notificationSettings.reminders.subtitle",
-   "Notification settings toggle subtitle.",
-   "By WhatsApp, before each appointment",
-   "Pelo WhatsApp, antes de cada atendimento",
-   "Por WhatsApp, antes de cada marcação",
-   "Por WhatsApp, antes de cada cita",
-   "Por WhatsApp, antes de cada cita",
-   "Su WhatsApp, prima di ogni appuntamento",
-   "Par WhatsApp, avant chaque rendez-vous",
-   "Per WhatsApp, vor jedem Termin",
-   "Her randevudan önce WhatsApp ile",
-   "Lewat WhatsApp, sebelum setiap janji temu",
-   "हर अपॉइंटमेंट से पहले WhatsApp पर",
-   "عبر واتساب قبل كل موعد"
+   "Notification settings: subtitle of the client reminders switch. The app never sends by itself: it prepares the list and she sends each one.",
+   "Bello Hub gets them ready; you send each one by WhatsApp",
+   "O Bello Hub deixa prontos; você envia cada um pelo WhatsApp",
+   "O Bello Hub deixa-os prontos; envia cada um por WhatsApp",
+   "Bello Hub los deja listos; tú envías cada uno por WhatsApp",
+   "Bello Hub los deja listos; tú envías cada uno por WhatsApp",
+   "Bello Hub li prepara; tu invii ciascuno su WhatsApp",
+   "Bello Hub les prépare ; vous envoyez chacun par WhatsApp",
+   "Bello Hub bereitet sie vor; du schickst jede per WhatsApp",
+   "Bello Hub hazırlar; her birini WhatsApp’tan siz gönderirsiniz",
+   "Bello Hub menyiapkannya; kamu kirim satu per satu lewat WhatsApp",
+   "Bello Hub इन्हें तैयार करता है; आप हर एक WhatsApp से भेजते हैं",
+   "يجهّزها Bello Hub، وإرسال كل واحد منها عبر واتساب يكون منك"
   ],
   [
    "notificationSettings.reminders.time",
-   "Notification settings: time of day the reminder goes out the day before.",
-   "Sent the day before at",
-   "Enviado no dia anterior às",
-   "Enviado no dia anterior às",
-   "Se envía el día anterior a las",
-   "Se envía el día anterior a las",
-   "Inviato il giorno prima alle",
-   "Envoyé la veille à",
-   "Am Vortag um",
-   "Bir gün önce şu saatte",
-   "Dikirim sehari sebelumnya pukul",
-   "एक दिन पहले इस समय",
-   "يُرسل في اليوم السابق الساعة"
+   "Notification settings: time of day the reminders are ready (she is told) the day before.",
+   "Ready the day before at",
+   "Prontos no dia anterior às",
+   "Prontos no dia anterior às",
+   "Listos el día anterior a las",
+   "Listos el día anterior a las",
+   "Pronti il giorno prima alle",
+   "Prêts la veille à",
+   "Bereit am Vortag um",
+   "Bir gün önce hazır olma saati",
+   "Siap sehari sebelumnya pukul",
+   "एक दिन पहले तैयार होने का समय",
+   "جاهزة في اليوम السابق الساعة"
   ],
   [
    "notificationSettings.privacy.note",
    "Notification settings: note that points to Privacy.",
-   "Names can be hidden on the lock screen in Privacy and security.",
-   "Os nomes podem ser ocultados na tela bloqueada em Privacidade e segurança.",
-   "Os nomes podem ser ocultados no ecrã bloqueado em Privacidade e segurança.",
-   "Los nombres se pueden ocultar en la pantalla bloqueada en Privacidad y seguridad.",
-   "Los nombres se pueden ocultar en la pantalla bloqueada en Privacidad y seguridad.",
-   "I nomi si possono nascondere nella schermata di blocco in Privacy e sicurezza.",
-   "Les noms peuvent être masqués sur l’écran verrouillé dans Confidentialité et sécurité.",
-   "Namen lassen sich im Sperrbildschirm unter Datenschutz und Sicherheit ausblenden.",
-   "Adlar, Gizlilik ve güvenlik’ten kilit ekranında gizlenebilir.",
-   "Nama bisa disembunyikan di layar kunci lewat Privasi dan keamanan.",
-   "निजता और सुरक्षा में लॉक स्क्रीन पर नाम छिपाए जा सकते हैं।",
-   "يمكن إخفاء الأسماء على شاشة القفل من الخصوصية والأمان."
+   "Your lock screen never shows a client’s name. Names in Apple Calendar can be hidden in Privacy and security.",
+   "A tela de bloqueio nunca mostra o nome de ninguém. Os nomes no Calendário da Apple podem ser ocultados em Privacidade e segurança.",
+   "O ecrã de bloqueio nunca mostra o nome de ninguém. Os nomes no Calendário da Apple podem ser ocultados em Privacidade e segurança.",
+   "La pantalla de bloqueo nunca muestra nombres. Los nombres en Calendario de Apple se pueden ocultar en Privacidad y seguridad.",
+   "La pantalla de bloqueo nunca muestra nombres. Los nombres en Calendario de Apple se pueden ocultar en Privacidad y seguridad.",
+   "La schermata di blocco non mostra mai i nomi. I nomi in Calendario Apple si possono nascondere in Privacy e sicurezza.",
+   "L’écran verrouillé n’affiche jamais de nom. Les noms dans Calendrier Apple peuvent être masqués dans Confidentialité et sécurité.",
+   "Der Sperrbildschirm zeigt nie Namen. Namen im Apple Kalender lassen sich unter Datenschutz und Sicherheit ausblenden.",
+   "Kilit ekranında hiçbir zaman isim görünmez. Apple Takvim’deki adlar Gizlilik ve güvenlik’ten gizlenebilir.",
+   "Layar kunci tidak pernah menampilkan nama. Nama di Kalender Apple bisa disembunyikan lewat Privasi dan keamanan.",
+   "लॉक स्क्रीन पर कभी किसी का नाम नहीं दिखता। Apple कैलेंडर में नाम निजता और सुरक्षा में छिपाए जा सकते हैं।",
+   "لا تظهر الأسماء على شاشة القفل أبدًا. يمكن إخفاء الأسماء في تقويم Apple من الخصوصية والأمان."
   ],
   [
    "notificationSettings.privacy.open",
@@ -2412,7 +2284,7 @@
    "Bu değişiklik kaydedilemedi. Tekrar deneyin.",
    "Perubahan ini tidak dapat disimpan. Coba lagi.",
    "यह बदलाव सहेजा नहीं जा सका। फिर कोशिश करें।",
-   "تعذّر حفظ هذا التغيير. حاولي مرة أخرى."
+   "تعذّر حفظ هذا التغيير. يُرجى المحاولة مرة أخرى."
   ],
   [
    "integrations.title",
@@ -2443,7 +2315,7 @@
    "Verbinde die Werkzeuge, die du schon nutzt.",
    "Zaten kullandığınız araçları bağlayın.",
    "Hubungkan alat yang sudah kamu pakai.",
-   "जो टूल आप पहले से इस्तेमाल करती हैं उन्हें जोड़ें।",
+   "जो टूल आप पहले से इस्तेमाल करते हैं उन्हें जोड़ें।",
    "اربطي الأدوات التي تستخدمينها بالفعل."
   ],
   [
@@ -2461,38 +2333,6 @@
    "Kalender",
    "कैलेंडर",
    "التقويمات"
-  ],
-  [
-   "integrations.google",
-   "Integrations: Google Calendar row.",
-   "Google Calendar",
-   "Google Agenda",
-   "Google Calendar",
-   "Google Calendar",
-   "Google Calendar",
-   "Google Calendar",
-   "Google Agenda",
-   "Google Kalender",
-   "Google Takvim",
-   "Google Kalender",
-   "Google Calendar",
-   "تقويم Google"
-  ],
-  [
-   "integrations.comingSoon",
-   "Integrations: subtitle of a feature not available yet.",
-   "Coming soon",
-   "Em breve",
-   "Brevemente",
-   "Próximamente",
-   "Próximamente",
-   "In arrivo",
-   "Bientôt disponible",
-   "Demnächst",
-   "Yakında",
-   "Segera hadir",
-   "जल्द आ रहा है",
-   "قريبًا"
   ],
   [
    "integrations.apple",
@@ -2524,7 +2364,7 @@
    "Randevularınızı iPhone takviminde gösterin",
    "Tampilkan janji temu kamu di kalender iPhone",
    "अपने अपॉइंटमेंट iPhone कैलेंडर में दिखाएँ",
-   "اعرضي مواعيدك في تقويم iPhone"
+   "عرض مواعيدك في تقويم iPhone"
   ],
   [
    "integrations.apple.on",
@@ -2652,7 +2492,7 @@
    "Randevu bağlantınızı ekleyin",
    "Tambahkan tautan pemesanan kamu",
    "अपना बुकिंग लिंक जोड़ें",
-   "أضيفي رابط الحجز"
+   "إضافة رابط الحجز"
   ],
   [
    "integrations.section.clients",
@@ -2660,15 +2500,15 @@
    "Clients",
    "Clientes",
    "Clientes",
-   "Clientas",
-   "Clientas",
-   "Clienti",
    "Clientes",
+   "Clientes",
+   "Clienti",
+   "Clients",
    "Kundschaft",
    "Müşteriler",
    "Klien",
    "क्लाइंट",
-   "العميلات"
+   "العملاء"
   ],
   [
    "integrations.import",
@@ -2732,7 +2572,7 @@
    "Müşteri verileri hassastır. Bu ayarlar onları sizde tutar.",
    "Data klien bersifat sensitif. Pengaturan ini menjaganya tetap milik kamu.",
    "क्लाइंट डेटा संवेदनशील है। ये सेटिंग्स उसे आपका बनाए रखती हैं।",
-   "بيانات العميلات حساسة. تُبقيها هذه الإعدادات ملكًا لك."
+   "بيانات العملاء حساسة. تُبقيها هذه الإعدادات ملكًا لك."
   ],
   [
    "privacy.section.where",
@@ -2769,50 +2609,18 @@
   [
    "privacy.where.phone.subtitle",
    "Privacy: row subtitle.",
-   "Records, notes, photos and recordings, locked with Face ID",
-   "Fichas, notas, fotos e gravações, protegidas com Face ID",
-   "Fichas, notas, fotos e gravações, protegidas com Face ID",
-   "Fichas, notas, fotos y grabaciones, protegidas con Face ID",
-   "Fichas, notas, fotos y grabaciones, protegidas con Face ID",
-   "Schede, note, foto e registrazioni, protette con Face ID",
-   "Fiches, notes, photos et enregistrements, verrouillés par Face ID",
-   "Akten, Notizen, Fotos und Aufnahmen, gesichert mit Face ID",
-   "Kayıtlar, notlar, fotoğraflar ve ses kayıtları, Face ID ile kilitli",
-   "Catatan, foto, dan rekaman, dikunci dengan Face ID",
-   "रिकॉर्ड, नोट, फ़ोटो और रिकॉर्डिंग, Face ID से लॉक",
-   "السجلات والملاحظات والصور والتسجيلات، مقفلة بـ Face ID"
-  ],
-  [
-   "privacy.where.icloud",
-   "Privacy: row.",
-   "In your iCloud",
-   "No seu iCloud",
-   "No seu iCloud",
-   "En tu iCloud",
-   "En tu iCloud",
-   "Nel tuo iCloud",
-   "Dans votre iCloud",
-   "In deiner iCloud",
-   "iCloud’unuzda",
-   "Di iCloud kamu",
-   "आपके iCloud में",
-   "في iCloud الخاص بك"
-  ],
-  [
-   "privacy.where.icloud.subtitle",
-   "Privacy: row subtitle.",
-   "A private copy, sealed so only you can read it",
-   "Uma cópia privada, selada para que só você leia",
-   "Uma cópia privada, selada para que só possa ser lida por si",
-   "Una copia privada, sellada para que solo tú la leas",
-   "Una copia privada, sellada para que solo tú la leas",
-   "Una copia privata, sigillata perché solo tu possa leggerla",
-   "Une copie privée, scellée pour n’être lisible que par vous",
-   "Eine private Kopie, versiegelt, sodass nur du sie lesen kannst",
-   "Yalnızca sizin okuyabileceğiniz, mühürlü özel bir kopya",
-   "Salinan pribadi, disegel agar hanya kamu yang bisa membacanya",
-   "एक निजी कॉपी, सील की हुई ताकि केवल आप पढ़ सकें",
-   "نسخة خاصة مختومة بحيث لا يقرؤها سواك"
+   "Records, notes and photos, locked with Face ID",
+   "Fichas, notas e fotos, protegidas com Face ID",
+   "Fichas, notas e fotos, protegidas com Face ID",
+   "Fichas, notas y fotos, protegidas con Face ID",
+   "Fichas, notas y fotos, protegidas con Face ID",
+   "Schede, note e foto, protette con Face ID",
+   "Fiches, notes et photos, verrouillées par Face ID",
+   "Akten, Notizen und Fotos, gesichert mit Face ID",
+   "Müşteri dosyaları, notlar ve fotoğraflar, Face ID ile kilitli",
+   "Berkas klien, catatan, dan foto, dikunci dengan Face ID",
+   "रिकॉर्ड, नोट और फ़ोटो, Face ID से लॉक",
+   "السجلات والملاحظات والصور، مقفلة بـ Face ID"
   ],
   [
    "privacy.where.servers",
@@ -2875,56 +2683,24 @@
    "Keine Analyse- oder Werbe-Tools lesen die Daten deiner Kundschaft",
    "Hiçbir analiz veya reklam aracı müşterilerinizin verilerini okumaz",
    "Tidak ada analitik atau iklan yang membaca data klien kamu",
-   "कोई एनालिटिक्स या विज्ञापन आपकी क्लाइंट का डेटा नहीं पढ़ता",
-   "لا تقرأ أدوات التحليلات أو الإعلانات بيانات عميلاتك"
+   "कोई एनालिटिक्स या विज्ञापन आपके क्लाइंट का डेटा नहीं पढ़ता",
+   "لا تقرأ أدوات التحليلات أو الإعلانات بيانات عملائك"
   ],
   [
    "privacy.recoveryKey",
    "Privacy: row that opens Recovery key (7.9).",
-   "Recovery key",
-   "Chave de recuperação",
-   "Chave de recuperação",
-   "Clave de recuperación",
-   "Clave de recuperación",
-   "Chiave di recupero",
-   "Clé de récupération",
-   "Wiederherstellungsschlüssel",
-   "Kurtarma anahtarı",
-   "Kunci pemulihan",
-   "रिकवरी कुंजी",
-   "مفتاح الاسترداد"
-  ],
-  [
-   "privacy.recoveryKey.notSaved",
-   "Privacy: recovery key row subtitle until she confirmed.",
-   "Not saved yet. Do it today.",
-   "Ainda não salva. Faça isso hoje.",
-   "Ainda não guardada. Faça-o hoje.",
-   "Aún sin guardar. Hazlo hoy.",
-   "Aún sin guardar. Hazlo hoy.",
-   "Non ancora salvata. Fallo oggi.",
-   "Pas encore enregistrée. Faites-le aujourd’hui.",
-   "Noch nicht gesichert. Mach es heute.",
-   "Henüz kaydedilmedi. Bugün kaydedin.",
-   "Belum disimpan. Lakukan hari ini.",
-   "अभी सहेजी नहीं गई। आज ही करें।",
-   "لم يُحفظ بعد. افعلي ذلك اليوم."
-  ],
-  [
-   "privacy.recoveryKey.savedOn",
-   "Privacy: recovery key row subtitle. %@ is a short date.",
-   "Saved on %@",
-   "Salva em %@",
-   "Guardada a %@",
-   "Guardada el %@",
-   "Guardada el %@",
-   "Salvata il %@",
-   "Enregistrée le %@",
-   "Gesichert am %@",
-   "%@ tarihinde kaydedildi",
-   "Disimpan pada %@",
-   "%@ को सहेजी गई",
-   "حُفظ في %@"
+   "Backup key (optional)",
+   "Chave de backup (opcional)",
+   "Chave de reserva (opcional)",
+   "Clave de respaldo (opcional)",
+   "Clave de reserva (opcional)",
+   "Chiave di backup (facoltativa)",
+   "Clé de secours (facultative)",
+   "Backup-Schlüssel (optional)",
+   "Yedek anahtar (isteğe bağlı)",
+   "Kunci cadangan (opsional)",
+   "बैकअप कुंजी (वैकल्पिक)",
+   "المفتاح الاحتياطي (اختياري)"
   ],
   [
    "privacy.section.lock",
@@ -3185,34 +2961,34 @@
   [
    "privacy.hideNames",
    "Privacy: toggle.",
-   "Hide names on the lock screen",
-   "Ocultar nomes na tela bloqueada",
-   "Ocultar nomes no ecrã bloqueado",
-   "Ocultar nombres en la pantalla bloqueada",
-   "Ocultar nombres en la pantalla bloqueada",
-   "Nascondi i nomi nella schermata di blocco",
-   "Masquer les noms sur l’écran verrouillé",
-   "Namen im Sperrbildschirm ausblenden",
-   "Kilit ekranında adları gizle",
-   "Sembunyikan nama di layar kunci",
-   "लॉक स्क्रीन पर नाम छिपाएँ",
-   "إخفاء الأسماء على شاشة القفل"
+   "Hide names in Apple Calendar",
+   "Ocultar nomes no Calendário da Apple",
+   "Ocultar nomes no Calendário da Apple",
+   "Ocultar nombres en Calendario de Apple",
+   "Ocultar nombres en Calendario de Apple",
+   "Nascondi i nomi in Calendario Apple",
+   "Masquer les noms dans Calendrier Apple",
+   "Namen im Apple Kalender ausblenden",
+   "Apple Takvim’de adları gizle",
+   "Sembunyikan nama di Kalender Apple",
+   "Apple कैलेंडर में नाम छिपाएँ",
+   "إخفاء الأسماء في تقويم Apple"
   ],
   [
    "privacy.hideNames.subtitle",
    "Privacy: toggle subtitle.",
-   "Notifications say “A client” instead of a name",
-   "As notificações dizem “Uma cliente” em vez do nome",
-   "As notificações dizem “Uma cliente” em vez do nome",
-   "Las notificaciones dicen “Una clienta” en lugar del nombre",
-   "Las notificaciones dicen “Una clienta” en lugar del nombre",
-   "Le notifiche dicono “Una cliente” invece del nome",
-   "Les notifications disent « Un client » au lieu du nom",
-   "Mitteilungen zeigen „Eine Person“ statt des Namens",
-   "Bildirimlerde ad yerine “Bir müşteri” yazar",
-   "Notifikasi menyebut “Seorang klien” alih-alih nama",
-   "सूचनाओं में नाम की जगह “एक क्लाइंट” लिखा होता है",
-   "تقول الإشعارات «عميلة» بدلًا من الاسم"
+   "Your Bello Hub calendar shows “Bello Hub appointment” instead of the client’s name and service",
+   "Seu calendário do Bello Hub mostra “Agendamento Bello Hub” em vez do nome e do serviço",
+   "O seu calendário do Bello Hub mostra “Marcação Bello Hub” em vez do nome e do serviço",
+   "Tu calendario de Bello Hub muestra “Cita de Bello Hub” en lugar del nombre y el servicio",
+   "Tu calendario de Bello Hub muestra “Cita de Bello Hub” en lugar del nombre y el servicio",
+   "Il tuo calendario Bello Hub mostra “Appuntamento Bello Hub” invece del nome e del servizio",
+   "Votre calendrier Bello Hub affiche « Rendez-vous Bello Hub » au lieu du nom et de la prestation",
+   "Dein Bello Hub-Kalender zeigt „Bello Hub-Termin“ statt Name und Leistung",
+   "Bello Hub takviminiz ad ve hizmet yerine “Bello Hub randevusu” gösterir",
+   "Kalender Bello Hub-mu menampilkan “Janji temu Bello Hub”, bukan nama dan layanan",
+   "आपका Bello Hub कैलेंडर नाम और सेवा की जगह “Bello Hub अपॉइंटमेंट” दिखाता है",
+   "يعرض تقويم Bello Hub عبارة «موعد Bello Hub» بدلًا من الاسم والخدمة"
   ],
   [
    "privacy.section.clientData",
@@ -3228,7 +3004,7 @@
    "Müşteri verileri",
    "Data klien",
    "क्लाइंट डेटा",
-   "بيانات العميلات"
+   "بيانات العملاء"
   ],
   [
    "privacy.exportAll",
@@ -3266,33 +3042,33 @@
    "privacy.perClient",
    "Privacy: row about per-client export and deletion.",
    "Export or delete one client's data",
-   "Exportar ou excluir os dados de uma cliente",
-   "Exportar ou eliminar os dados de uma cliente",
-   "Exportar o eliminar los datos de una clienta",
-   "Exportar o eliminar los datos de una clienta",
-   "Esporta o elimina i dati di una cliente",
+   "Exportar ou excluir os dados de um cliente",
+   "Exportar ou eliminar os dados de um cliente",
+   "Exportar o eliminar los datos de un cliente",
+   "Exportar o eliminar los datos de un cliente",
+   "Esporta o elimina i dati di un cliente",
    "Exporter ou supprimer les données d’un client",
    "Daten einer Person exportieren oder löschen",
    "Bir müşterinin verilerini dışa aktar veya sil",
    "Ekspor atau hapus data satu klien",
    "एक क्लाइंट का डेटा एक्सपोर्ट या हटाएँ",
-   "تصدير بيانات عميلة واحدة أو حذفها"
+   "تصدير بيانات عميل واحد أو حذفها"
   ],
   [
    "privacy.perClient.subtitle",
    "Privacy: row subtitle.",
-   "From her profile, under Edit",
-   "No perfil dela, em Editar",
-   "No perfil dela, em Editar",
-   "Desde su perfil, en Editar",
-   "Desde su perfil, en Editar",
-   "Dal suo profilo, in Modifica",
-   "Depuis sa fiche, sous Modifier",
-   "In ihrem Profil unter Bearbeiten",
-   "Profilinden, Düzenle bölümünde",
-   "Dari profilnya, di bawah Edit",
-   "उसकी प्रोफ़ाइल से, संपादित करें में",
-   "من ملفها الشخصي، ضمن تعديل"
+   "Choose a client to export or delete their data",
+   "Escolha um cliente para exportar ou excluir os dados",
+   "Escolha um cliente para exportar ou eliminar os dados",
+   "Elige un cliente para exportar o eliminar sus datos",
+   "Elige un cliente para exportar o eliminar sus datos",
+   "Scegli un cliente per esportare o eliminare i suoi dati",
+   "Choisissez un client pour exporter ou supprimer ses données",
+   "Wähle eine Person, um ihre Daten zu exportieren oder zu löschen",
+   "Verilerini dışa aktarmak ya da silmek için bir müşteri seçin",
+   "Pilih klien untuk mengekspor atau menghapus datanya",
+   "डेटा एक्सपोर्ट करने या हटाने के लिए क्लाइंट चुनें",
+   "يمكن اختيار عميل لتصدير بياناته أو حذفها"
   ],
   [
    "privacy.retention",
@@ -3303,7 +3079,7 @@
    "Cuánto tiempo se guardan las fichas",
    "Cuánto tiempo se guardan las fichas",
    "Per quanto tempo restano le schede",
-   "Durée de conservation des fiches",
+   "Durée de conservation des dossiers",
    "Wie lange Akten aufbewahrt werden",
    "Kayıtlar ne kadar saklanır",
    "Berapa lama catatan disimpan",
@@ -3314,17 +3090,17 @@
    "privacy.retention.subtitle",
    "Privacy: row subtitle.",
    "Until you or the client asks to delete",
-   "Até você ou a cliente pedir para excluir",
+   "Até você ou o cliente pedir para excluir",
    "Até pedir a eliminação, ou até o cliente a pedir",
-   "Hasta que tú o la clienta pidan eliminarlas",
-   "Hasta que tú o la clienta pidáis eliminarlas",
-   "Finché tu o la cliente non chiedete di eliminarle",
+   "Hasta que tú o el cliente pidan eliminarlas",
+   "Hasta que tú o el cliente pidáis eliminarlas",
+   "Finché tu o il cliente non chiedete di eliminarle",
    "Jusqu’à ce que vous ou le client demandiez la suppression",
    "Bis du oder die Person die Löschung verlangt",
    "Siz veya müşteri silinmesini isteyene kadar",
    "Sampai kamu atau klien meminta penghapusan",
    "जब तक आप या क्लाइंट हटाने को न कहें",
-   "حتى تطلبي أنتِ أو العميلة الحذف"
+   "حتى يُطلب الحذف منك أو من العميل"
   ],
   [
    "privacy.clientData.note",
@@ -3339,8 +3115,8 @@
    "Deine Kundschaft kann jederzeit eine Kopie oder die Löschung der eigenen Daten verlangen. Du entscheidest, wer in einer Akte steht.",
    "Müşteriler istedikleri zaman verilerinin bir kopyasını veya silinmesini isteyebilir. Kayıtlarda kimin olduğuna siz karar verirsiniz.",
    "Klien dapat meminta salinan atau penghapusan datanya kapan saja. Kamu yang memutuskan siapa yang ada di catatannya.",
-   "क्लाइंट कभी भी अपने डेटा की कॉपी या उसे हटाने की माँग कर सकती हैं। उनके रिकॉर्ड में कौन है, यह आप तय करती हैं।",
-   "يمكن للعميلات طلب نسخة من بياناتهن أو حذفها في أي وقت. أنتِ تقررين من يظهر في سجلهن."
+   "क्लाइंट कभी भी अपने डेटा की कॉपी या उसे हटाने की माँग कर सकते हैं। उनके रिकॉर्ड में कौन है, यह आप तय करते हैं।",
+   "يمكن للعملاء طلب نسخة من بياناتهم أو حذفها في أي وقت. ويعود إليك تحديد من يظهر في كل سجل."
   ],
   [
    "privacy.section.legal",
@@ -3424,19 +3200,19 @@
   ],
   [
    "export.subtitle",
-   "Export all: intro.",
-   "Everything in your Bello Hub account, to keep or move elsewhere.",
-   "Tudo da sua conta Bello Hub, para guardar ou levar para outro lugar.",
-   "Tudo da sua conta Bello Hub, para guardar ou levar para outro lado.",
-   "Todo lo de tu cuenta de Bello Hub, para guardarlo o llevarlo a otro lugar.",
-   "Todo lo de tu cuenta de Bello Hub, para guardarlo o llevarlo a otro sitio.",
-   "Tutto ciò che c’è nel tuo account Bello Hub, da conservare o portare altrove.",
-   "Tout ce que contient votre compte Bello Hub, à garder ou à emporter ailleurs.",
-   "Alles aus deinem Bello-Hub-Konto, zum Aufbewahren oder Mitnehmen.",
-   "Bello Hub hesabınızdaki her şey; saklamak veya başka yere taşımak için.",
-   "Semua yang ada di akun Bello Hub kamu, untuk disimpan atau dipindahkan.",
-   "आपके Bello Hub खाते की हर चीज़, रखने या कहीं और ले जाने के लिए।",
-   "كل ما في حساب Bello Hub الخاص بك، للاحتفاظ به أو نقله إلى مكان آخر."
+   "Export all (7.8), under the title: what the ZIP holds (PRIV-04: it says what it holds instead of \"everything\").",
+   "Your clients, visits, records, health forms, consents and business details, to keep or move elsewhere.",
+   "Seus clientes, atendimentos, registros, fichas de saúde, consentimentos e dados do negócio, para guardar ou levar para outro lugar.",
+   "Os seus clientes, marcações, registos, fichas de saúde, consentimentos e dados do negócio, para guardar ou levar para outro lado.",
+   "Tus clientes, citas, registros, fichas de salud, consentimientos y datos del negocio, para guardarlos o llevarlos a otro lugar.",
+   "Tus clientes, citas, registros, fichas de salud, consentimientos y datos del negocio, para guardarlos o llevarlos a otro sitio.",
+   "I tuoi clienti, appuntamenti, schede trattamento, schede sanitarie, consensi e dati dell’attività, da conservare o portare altrove.",
+   "Vos clients, rendez-vous, fiches de soin, fiches santé, consentements et informations d’activité, à garder ou à emporter ailleurs.",
+   "Deine Kundschaft, Termine, Einträge, Gesundheitsfragebögen, Einwilligungen und Business-Daten, zum Aufbewahren oder Mitnehmen.",
+   "Müşterileriniz, randevularınız, uygulama kayıtlarınız, sağlık formları, onamlar ve işletme bilgileriniz; saklamak veya başka yere taşımak için.",
+   "Klien, janji temu, catatan perawatan, formulir kesehatan, persetujuan, dan data bisnismu, untuk disimpan atau dipindahkan.",
+   "आपके क्लाइंट, विज़िट, ट्रीटमेंट रिकॉर्ड, स्वास्थ्य फ़ॉर्म, सहमति और बिज़नेस की जानकारी, रखने या कहीं और ले जाने के लिए।",
+   "عملاؤك ومواعيدك وسجلات الجلسات والاستمارات الصحية والموافقات وبيانات عملك، للاحتفاظ بها أو نقلها إلى مكان آخر."
   ],
   [
    "export.section.include",
@@ -3460,15 +3236,15 @@
    "Clients",
    "Clientes",
    "Clientes",
-   "Clientas",
-   "Clientas",
-   "Clienti",
    "Clientes",
+   "Clientes",
+   "Clienti",
+   "Clients",
    "Kundschaft",
    "Müşteriler",
    "Klien",
    "क्लाइंट",
-   "العميلات"
+   "العملاء"
   ],
   [
    "export.include.clients.subtitle",
@@ -3542,9 +3318,9 @@
    "Todas as fichas, em folha de cálculo e num PDF de resumo",
    "Todas las fichas, en una hoja de cálculo y un PDF de resumen",
    "Todas las fichas, en una hoja de cálculo y un PDF de resumen",
-   "Ogni scheda, in un foglio di calcolo e in un PDF riepilogativo",
+   "Ogni scheda trattamento, in un foglio di calcolo e in un PDF riepilogativo",
    "Chaque fiche, en tableur et en PDF récapitulatif",
-   "Jede Akte als Tabelle und als Übersichts-PDF",
+   "Jeder Eintrag als Tabelle und als Übersichts-PDF",
    "Her kayıt, tablo ve özet PDF olarak",
    "Setiap catatan, sebagai spreadsheet dan PDF ringkasan",
    "हर रिकॉर्ड, स्प्रेडशीट और सारांश PDF के रूप में",
@@ -3572,15 +3348,15 @@
    "Before and after photos, in folders per client. Makes the file much larger.",
    "Fotos de antes e depois, em pastas por cliente. Deixa o arquivo bem maior.",
    "Fotos de antes e depois, em pastas por cliente. Torna o ficheiro muito maior.",
-   "Fotos de antes y después, en carpetas por clienta. Hace el archivo mucho más grande.",
-   "Fotos de antes y después, en carpetas por clienta. Hace el archivo mucho más grande.",
+   "Fotos de antes y después, en carpetas por cliente. Hace el archivo mucho más grande.",
+   "Fotos de antes y después, en carpetas por cliente. Hace el archivo mucho más grande.",
    "Foto prima e dopo, in cartelle per cliente. Rende il file molto più grande.",
    "Photos avant et après, dans des dossiers par client. Rend le fichier beaucoup plus lourd.",
    "Vorher-nachher-Fotos in Ordnern pro Person. Macht die Datei viel größer.",
    "Öncesi ve sonrası fotoğrafları, müşteri başına klasörlerde. Dosyayı çok büyütür.",
    "Foto sebelum dan sesudah, dalam folder per klien. Membuat berkas jauh lebih besar.",
    "पहले और बाद की फ़ोटो, प्रति क्लाइंट फ़ोल्डर में। फ़ाइल बहुत बड़ी हो जाती है।",
-   "صور قبل وبعد، في مجلدات لكل عميلة. يجعل الملف أكبر بكثير."
+   "صور قبل وبعد، في مجلدات لكل عميل. يجعل الملف أكبر بكثير."
   ],
   [
    "export.section.delivery",
@@ -3611,8 +3387,8 @@
    "In Dateien sichern oder teilen. Die Datei entsteht auf diesem iPhone und läuft nie über Bello Hub.",
    "Dosyalar’a kaydedin veya paylaşın. Dosya bu iPhone’da oluşturulur ve asla Bello Hub’dan geçmez.",
    "Simpan ke File atau bagikan. Berkas dibuat di iPhone ini dan tidak pernah melewati Bello Hub.",
-   "Files में सहेजें या साझा करें। फ़ाइल इसी iPhone पर बनती है और कभी Bello Hub से होकर नहीं जाती।",
-   "احفظي في «الملفات» أو شاركي. يُنشأ الملف على هذا iPhone ولا يمر عبر Bello Hub أبدًا."
+   "Files में सहेजें या शेयर करें। फ़ाइल इसी iPhone पर बनती है और कभी Bello Hub से होकर नहीं जाती।",
+   "يمكن الحفظ في «الملفات» أو المشاركة. يُنشأ الملف على هذا iPhone ولا يمر عبر Bello Hub أبدًا."
   ],
   [
    "export.prepare",
@@ -3675,7 +3451,7 @@
    "Teile ihn oder sichere ihn in Dateien. Beim Verlassen dieses Bildschirms wird er gelöscht.",
    "Paylaşın veya Dosyalar’a kaydedin. Bu ekrandan çıkınca silinir.",
    "Bagikan atau simpan ke File. Berkas dihapus dari layar ini saat kamu keluar.",
-   "इसे साझा करें या Files में सहेजें। इस स्क्रीन से जाने पर यह हटा दिया जाता है।",
+   "इसे शेयर करें या Files में सहेजें। इस स्क्रीन से जाने पर यह हटा दिया जाता है।",
    "شاركيه أو احفظيه في «الملفات». يُحذف من هذه الشاشة عند مغادرتها."
   ],
   [
@@ -3691,7 +3467,7 @@
    "Sichern oder teilen",
    "Kaydet veya paylaş",
    "Simpan atau bagikan",
-   "सहेजें या साझा करें",
+   "सहेजें या शेयर करें",
    "حفظ أو مشاركة"
   ],
   [
@@ -3723,8 +3499,8 @@
    "Die Daten deiner Kundschaft bleiben privat, nur bei dir.",
    "Müşterilerinizin verileri yalnızca sizde kalır.",
    "Data klien kamu tetap pribadi, hanya milik kamu.",
-   "आपकी क्लाइंट का डेटा सिर्फ़ आपके पास निजी रहता है।",
-   "تبقى بيانات عميلاتك خاصة بك وحدك."
+   "आपके क्लाइंट का डेटा सिर्फ़ आपके पास निजी रहता है।",
+   "تبقى بيانات عملائك خاصة بك وحدك."
   ],
   [
    "export.error",
@@ -3740,7 +3516,7 @@
    "Dışa aktarım hazırlanamadı. iPhone’unuzda yer olduğundan emin olup tekrar deneyin.",
    "Ekspor tidak dapat disiapkan. Pastikan iPhone kamu punya ruang kosong dan coba lagi.",
    "एक्सपोर्ट तैयार नहीं हो सका। देखें कि आपके iPhone में जगह है और फिर कोशिश करें।",
-   "تعذّر تجهيز التصدير. تأكدي من وجود مساحة كافية في iPhone وحاولي مرة أخرى."
+   "تعذّر تجهيز التصدير. يُرجى التأكد من وجود مساحة كافية في iPhone والمحاولة مرة أخرى."
   ],
   [
    "export.csv.name",
@@ -3931,7 +3707,7 @@
    "Archiviert",
    "Arşivlendi",
    "Diarsipkan",
-   "संग्रहीत",
+   "आर्काइव में",
    "مؤرشفة"
   ],
   [
@@ -3988,15 +3764,15 @@
    "Client",
    "Cliente",
    "Cliente",
-   "Clienta",
-   "Clienta",
    "Cliente",
    "Cliente",
+   "Cliente",
+   "Client",
    "Person",
    "Müşteri",
    "Klien",
    "क्लाइंट",
-   "العميلة"
+   "العميل"
   ],
   [
    "export.csv.service",
@@ -4203,7 +3979,7 @@
    "Nächste Sitzung",
    "Sonraki seans",
    "Sesi berikutnya",
-   "अगला सत्र",
+   "अगला सेशन",
    "الجلسة التالية"
   ],
   [
@@ -4262,13 +4038,13 @@
    "%1$lld clientes, %2$lld marcações, %3$lld fichas",
    "%1$lld clientes, %2$lld citas, %3$lld fichas",
    "%1$lld clientes, %2$lld citas, %3$lld fichas",
-   "%1$lld clienti, %2$lld appuntamenti, %3$lld schede",
+   "%1$lld clienti, %2$lld appuntamenti, %3$lld schede trattamento",
    "%1$lld clients, %2$lld rendez-vous, %3$lld fiches",
    "Personen: %1$lld · Termine: %2$lld · Akten: %3$lld",
    "%1$lld müşteri, %2$lld randevu, %3$lld kayıt",
    "%1$lld klien, %2$lld janji temu, %3$lld catatan",
    "%1$lld क्लाइंट, %2$lld अपॉइंटमेंट, %3$lld रिकॉर्ड",
-   "%1$lld عميلات، %2$lld مواعيد، %3$lld سجلات"
+   "العملاء: %1$lld، المواعيد: %2$lld، السجلات: %3$lld"
   ],
   [
    "export.pdf.privacy",
@@ -4289,34 +4065,34 @@
   [
    "recoveryKey.title",
    "Recovery key (7.9): navigation title.",
-   "Recovery key",
-   "Chave de recuperação",
-   "Chave de recuperação",
-   "Clave de recuperación",
-   "Clave de recuperación",
-   "Chiave di recupero",
-   "Clé de récupération",
-   "Wiederherstellungsschlüssel",
-   "Kurtarma anahtarı",
-   "Kunci pemulihan",
-   "रिकवरी कुंजी",
-   "مفتاح الاسترداد"
+   "Backup key",
+   "Chave de backup",
+   "Chave de reserva",
+   "Clave de respaldo",
+   "Clave de reserva",
+   "Chiave di backup",
+   "Clé de secours",
+   "Backup-Schlüssel",
+   "Yedek anahtar",
+   "Kunci cadangan",
+   "बैकअप कुंजी",
+   "المفتاح الاحتياطي"
   ],
   [
    "recoveryKey.subtitle",
    "Recovery key: intro.",
-   "Your clients' records are sealed so only you can read them. This key is the way back in if you lose your iPhone and your iCloud Keychain.",
-   "As fichas dos seus clientes são seladas para que só você as leia. Esta chave é o caminho de volta se você perder o iPhone e as Chaves do iCloud.",
-   "As fichas dos seus clientes estão seladas para que só possam ser lidas por si. Esta chave é o caminho de volta se perder o iPhone e o Porta-chaves iCloud.",
-   "Las fichas de tus clientes están selladas para que solo tú las leas. Esta clave es el camino de vuelta si pierdes tu iPhone y tu Llavero de iCloud.",
-   "Las fichas de tus clientes están selladas para que solo tú las leas. Esta clave es el camino de vuelta si pierdes tu iPhone y tu Llavero de iCloud.",
-   "Le schede dei tuoi clienti sono sigillate perché solo tu possa leggerle. Questa chiave è la via di ritorno se perdi l’iPhone e il Portachiavi iCloud.",
-   "Les fiches de vos clients sont scellées pour n’être lisibles que par vous. Cette clé est le moyen de les retrouver si vous perdez votre iPhone et votre trousseau iCloud.",
-   "Die Akten deiner Kundschaft sind versiegelt, sodass nur du sie lesen kannst. Dieser Schlüssel ist der Weg zurück, falls du dein iPhone und deinen iCloud-Schlüsselbund verlierst.",
-   "Müşterilerinizin kayıtları yalnızca sizin okuyabileceğiniz şekilde mühürlüdür. iPhone’unuzu ve iCloud Anahtar Zinciri’ni kaybederseniz geri dönüş yolu bu anahtardır.",
-   "Catatan klien kamu disegel agar hanya kamu yang bisa membacanya. Kunci ini adalah jalan kembali jika kamu kehilangan iPhone dan Rantai Kunci iCloud.",
-   "आपकी क्लाइंट के रिकॉर्ड सील हैं ताकि केवल आप पढ़ सकें। अगर आप अपना iPhone और iCloud कीचेन खो दें तो यह कुंजी वापसी का रास्ता है।",
-   "سجلات عميلاتك مختومة بحيث لا يقرؤها سواك. هذا المفتاح هو طريق العودة إذا فقدتِ iPhone وسلسلة مفاتيح iCloud."
+   "You don't need to do anything. The key to your records is in your iCloud Keychain, so after you restore or transfer your iPhone to a new one with the same Apple Account, your records open by themselves. These 12 words are an extra copy, for when iCloud Keychain is off or you switch Apple Accounts.",
+   "Você não precisa fazer nada. A chave das suas fichas fica nas Chaves do iCloud: ao restaurar ou transferir seu iPhone para um novo com a mesma Conta Apple, suas fichas abrem sozinhas. Estas 12 palavras são uma cópia extra, para quando as Chaves do iCloud estiverem desativadas ou você trocar de Conta Apple.",
+   "Não precisa de fazer nada. A chave das suas fichas fica no Porta-chaves em iCloud: ao restaurar ou transferir o seu iPhone para um novo com a mesma Conta Apple, as suas fichas abrem sozinhas. Estas 12 palavras são uma cópia extra, para quando o Porta-chaves em iCloud estiver desativado ou mudar de Conta Apple.",
+   "No necesitas hacer nada. La llave de tus fichas se guarda en el Llavero de iCloud: al restaurar o transferir tu iPhone a uno nuevo con la misma Cuenta de Apple, tus fichas se abren solas. Estas 12 palabras son una copia extra, para cuando el Llavero de iCloud esté desactivado o cambies de Cuenta de Apple.",
+   "No necesitas hacer nada. La clave de tus fichas se guarda en el Llavero de iCloud: al restaurar o transferir tu iPhone a uno nuevo con la misma Cuenta de Apple, tus fichas se abren solas. Estas 12 palabras son una copia extra, para cuando el Llavero de iCloud esté desactivado o cambies de Cuenta de Apple.",
+   "Non devi fare nulla. La chiave delle tue schede è nel Portachiavi iCloud: quando ripristini o trasferisci il tuo iPhone su uno nuovo con lo stesso Account Apple, le schede si aprono da sole. Queste 12 parole sono una copia in più, per quando il Portachiavi iCloud è disattivato o cambi Account Apple.",
+   "Vous n’avez rien à faire. La clé de vos dossiers est gardée dans le trousseau iCloud : quand vous restaurez ou transférez votre iPhone vers un nouveau avec le même compte Apple, vos dossiers s’ouvrent seuls. Ces 12 mots sont une copie en plus, pour le cas où le trousseau iCloud est désactivé ou si vous changez de compte Apple.",
+   "Du musst nichts tun. Der Schlüssel zu deinen Akten liegt in deinem iCloud-Schlüsselbund: Wenn du dein iPhone mit demselben Apple Account auf ein neues überträgst oder wiederherstellst, öffnen sich deine Akten von selbst. Diese 12 Wörter sind eine zusätzliche Kopie, falls der iCloud-Schlüsselbund aus ist oder du den Apple Account wechselst.",
+   "Bir şey yapmanız gerekmez. Kayıtlarınızın anahtarı iCloud Anahtar Zinciri’nde durur: iPhone’unuzu aynı Apple Hesabı ile yeni bir iPhone’a geri yüklediğinizde veya aktardığınızda kayıtlarınız kendiliğinden açılır. Bu 12 kelime ek bir kopyadır; iCloud Anahtar Zinciri kapalıysa veya Apple Hesabınızı değiştirirseniz işe yarar.",
+   "Kamu tidak perlu melakukan apa pun. Kunci catatanmu disimpan di Rantai Kunci iCloud: saat kamu memulihkan atau memindahkan iPhone ke iPhone baru dengan Akun Apple yang sama, catatanmu terbuka sendiri. 12 kata ini adalah salinan tambahan, untuk saat Rantai Kunci iCloud nonaktif atau kamu mengganti Akun Apple.",
+   "आपको कुछ करने की ज़रूरत नहीं। आपके रिकॉर्ड की कुंजी आपके iCloud कीचेन में रहती है: उसी Apple खाते के साथ अपने iPhone को नए iPhone पर रीस्टोर या ट्रांसफ़र करने पर आपके रिकॉर्ड अपने आप खुल जाते हैं। ये 12 शब्द एक अतिरिक्त कॉपी हैं, उस स्थिति के लिए जब iCloud कीचेन बंद हो या आप Apple खाता बदलें।",
+   "لا حاجة إلى فعل أي شيء. مفتاح سجلاتك محفوظ في سلسلة مفاتيح iCloud: عند استعادة iPhone أو نقله إلى iPhone جديد بنفس حساب Apple، تُفتح سجلاتك وحدها. هذه الكلمات الـ 12 نسخة إضافية، لحالة إيقاف سلسلة مفاتيح iCloud أو تغيير حساب Apple."
   ],
   [
    "recoveryKey.words.title",
@@ -4353,18 +4129,18 @@
   [
    "recoveryKey.words.revealedNote",
    "Recovery key: note under the revealed grid.",
-   "Write them down in order. They hide again when you leave this screen.",
-   "Anote na ordem. Elas se escondem de novo quando você sair desta tela.",
-   "Anote-as por ordem. Voltam a esconder-se quando sair deste ecrã.",
-   "Anótalas en orden. Se ocultan de nuevo cuando salgas de esta pantalla.",
-   "Anótalas en orden. Se ocultan de nuevo cuando salgas de esta pantalla.",
-   "Scrivile in ordine. Si nascondono di nuovo quando esci da questa schermata.",
-   "Notez-les dans l’ordre. Ils se masquent à nouveau quand vous quittez cet écran.",
-   "Schreibe sie der Reihe nach auf. Sie werden wieder verborgen, wenn du diesen Bildschirm verlässt.",
-   "Sırayla not alın. Bu ekrandan çıkınca yeniden gizlenirler.",
-   "Tulis berurutan. Kata-kata ini disembunyikan lagi saat kamu meninggalkan layar ini.",
-   "इन्हें क्रम में लिख लें। इस स्क्रीन से जाने पर ये फिर छिप जाते हैं।",
-   "دوّنيها بالترتيب. تختفي مجددًا عند مغادرة هذه الشاشة."
+   "To keep a copy, write them down in order. They hide again when you leave this screen.",
+   "Para ter uma cópia, anote na ordem. Elas se escondem de novo quando você sair desta tela.",
+   "Para ter uma cópia, anote-as por ordem. Voltam a esconder-se quando sair deste ecrã.",
+   "Para tener una copia, anótalas en orden. Se ocultan de nuevo cuando salgas de esta pantalla.",
+   "Para tener una copia, anótalas en orden. Se ocultan de nuevo cuando salgas de esta pantalla.",
+   "Per tenerne una copia, scrivile in ordine. Si nascondono di nuovo quando esci da questa schermata.",
+   "Pour en garder une copie, notez-les dans l’ordre. Ils se masquent à nouveau quand vous quittez cet écran.",
+   "Für eine Kopie schreibe sie der Reihe nach auf. Sie werden wieder verborgen, wenn du diesen Bildschirm verlässt.",
+   "Bir kopya için sırayla not alın. Bu ekrandan çıkınca yeniden gizlenirler.",
+   "Untuk menyimpan salinan, tulis berurutan. Kata-kata ini disembunyikan lagi saat kamu meninggalkan layar ini.",
+   "कॉपी रखने के लिए इन्हें क्रम में लिख लें। इस स्क्रीन से जाने पर ये फिर छिप जाते हैं।",
+   "لحفظ نسخة، يُرجى تدوين الكلمات بالترتيب. تختفي مجددًا عند مغادرة هذه الشاشة."
   ],
   [
    "recoveryKey.reveal.faceID",
@@ -4433,18 +4209,18 @@
   [
    "recoveryKey.reason",
    "Recovery key: the sentence the Face ID system dialog shows.",
-   "Show your recovery key.",
-   "Mostrar sua chave de recuperação.",
-   "Mostrar a sua chave de recuperação.",
-   "Mostrar tu clave de recuperación.",
-   "Mostrar tu clave de recuperación.",
-   "Mostra la tua chiave di recupero.",
-   "Afficher votre clé de récupération.",
-   "Deinen Wiederherstellungsschlüssel anzeigen.",
-   "Kurtarma anahtarınızı gösterin.",
-   "Tampilkan kunci pemulihan kamu.",
-   "अपनी रिकवरी कुंजी दिखाएँ।",
-   "إظهار مفتاح الاسترداد."
+   "Show your backup key.",
+   "Mostrar sua chave de backup.",
+   "Mostrar a sua chave de reserva.",
+   "Mostrar tu clave de respaldo.",
+   "Mostrar tu clave de reserva.",
+   "Mostra la tua chiave di backup.",
+   "Afficher votre clé de secours.",
+   "Deinen Backup-Schlüssel anzeigen.",
+   "Yedek anahtarınızı gösterin.",
+   "Tampilkan kunci cadangan kamu.",
+   "अपनी बैकअप कुंजी दिखाएँ।",
+   "إظهار المفتاح الاحتياطي."
   ],
   [
    "recoveryKey.error.notRecognized.title",
@@ -4476,7 +4252,7 @@
    "Tekrar deneyin ya da parolanızı kullanın.",
    "Coba lagi, atau gunakan kode sandi kamu.",
    "फिर कोशिश करें या अपना पासकोड इस्तेमाल करें।",
-   "حاولي مرة أخرى أو استخدمي رمز الدخول."
+   "يمكن المحاولة مرة أخرى أو استخدام رمز الدخول."
   ],
   [
    "recoveryKey.error.noKey.title",
@@ -4508,7 +4284,7 @@
    "Önce kilit ekranında 12 kelimenizle geri yükleyin.",
    "Pulihkan dulu dari 12 kata kamu di layar kunci.",
    "पहले लॉक स्क्रीन पर अपने 12 शब्दों से इसे पुनर्स्थापित करें।",
-   "استعيديه أولًا من كلماتك الـ 12 على شاشة القفل."
+   "تجب استعادته أولًا من الكلمات الـ 12 على شاشة القفل."
   ],
   [
    "recoveryKey.saveToFiles",
@@ -4561,162 +4337,82 @@
   [
    "recoveryKey.print.subtitle",
    "Recovery key: row subtitle.",
-   "Keep the paper somewhere safe",
-   "Guarde o papel em um lugar seguro",
-   "Guarde o papel num lugar seguro",
-   "Guarda el papel en un lugar seguro",
-   "Guarda el papel en un lugar seguro",
-   "Conserva il foglio in un posto sicuro",
-   "Gardez le papier en lieu sûr",
-   "Bewahre das Blatt sicher auf",
-   "Kâğıdı güvenli bir yerde saklayın",
-   "Simpan kertasnya di tempat aman",
-   "काग़ज़ को सुरक्षित जगह रखें",
-   "احتفظي بالورقة في مكان آمن"
+   "A paper copy",
+   "Uma cópia em papel",
+   "Uma cópia em papel",
+   "Una copia en papel",
+   "Una copia en papel",
+   "Una copia su carta",
+   "Une copie papier",
+   "Eine Kopie auf Papier",
+   "Kâğıt bir kopya",
+   "Salinan kertas",
+   "काग़ज़ पर एक कॉपी",
+   "نسخة ورقية"
   ],
   [
    "recoveryKey.why.title",
    "Recovery key: header.",
-   "Why it matters",
-   "Por que importa",
-   "Porque é importante",
-   "Por qué importa",
-   "Por qué importa",
-   "Perché è importante",
-   "Pourquoi c’est important",
-   "Warum das wichtig ist",
-   "Neden önemli",
-   "Mengapa ini penting",
-   "यह क्यों ज़रूरी है",
-   "لماذا هذا مهم"
+   "When you need it",
+   "Quando você precisa dela",
+   "Quando precisa dela",
+   "Cuándo la necesitas",
+   "Cuándo la necesitas",
+   "Quando serve",
+   "Quand elle est utile",
+   "Wann du ihn brauchst",
+   "Ne zaman gerekir",
+   "Kapan diperlukan",
+   "इसकी ज़रूरत कब है",
+   "متى يلزم"
   ],
   [
    "recoveryKey.why.message",
    "Recovery key: why it matters text.",
-   "Bello Hub never sees this key and cannot recover it for you. Without it, records sealed for you stay sealed. Keep it away from your iPhone.",
-   "O Bello Hub nunca vê esta chave e não pode recuperá-la para você. Sem ela, as fichas seladas para você continuam seladas. Guarde-a longe do seu iPhone.",
-   "O Bello Hub nunca vê esta chave e não a pode recuperar por si. Sem ela, as fichas seladas para si continuam seladas. Guarde-a longe do seu iPhone.",
-   "Bello Hub nunca ve esta clave y no puede recuperarla por ti. Sin ella, las fichas selladas para ti siguen selladas. Guárdala lejos de tu iPhone.",
-   "Bello Hub nunca ve esta clave y no puede recuperarla por ti. Sin ella, las fichas selladas para ti siguen selladas. Guárdala lejos de tu iPhone.",
-   "Bello Hub non vede mai questa chiave e non può recuperarla per te. Senza, le schede sigillate per te restano sigillate. Tienila lontana dal tuo iPhone.",
-   "Bello Hub ne voit jamais cette clé et ne peut pas la récupérer pour vous. Sans elle, les fiches scellées pour vous restent scellées. Gardez-la loin de votre iPhone.",
-   "Bello Hub sieht diesen Schlüssel nie und kann ihn nicht für dich wiederherstellen. Ohne ihn bleiben für dich versiegelte Akten versiegelt. Bewahre ihn getrennt von deinem iPhone auf.",
-   "Bello Hub bu anahtarı asla görmez ve sizin için kurtaramaz. Anahtar olmadan, sizin için mühürlenen kayıtlar mühürlü kalır. Anahtarı iPhone’unuzdan uzakta saklayın.",
-   "Bello Hub tidak pernah melihat kunci ini dan tidak bisa memulihkannya untuk kamu. Tanpanya, catatan yang disegel untuk kamu tetap tersegel. Simpan jauh dari iPhone kamu.",
-   "Bello Hub यह कुंजी कभी नहीं देखता और इसे आपके लिए वापस नहीं ला सकता। इसके बिना आपके लिए सील किए गए रिकॉर्ड सील ही रहेंगे। इसे अपने iPhone से दूर रखें।",
-   "لا يرى Bello Hub هذا المفتاح أبدًا ولا يمكنه استرداده لك. من دونه، تبقى السجلات المختومة لك مختومة. احتفظي به بعيدًا عن iPhone."
-  ],
-  [
-   "recoveryKey.confirm.title",
-   "Recovery key: confirmation switch.",
-   "I saved it somewhere safe",
-   "Guardei em um lugar seguro",
-   "Guardei-a num lugar seguro",
-   "La guardé en un lugar seguro",
-   "La he guardado en un lugar seguro",
-   "L’ho salvata in un posto sicuro",
-   "Je l’ai enregistrée en lieu sûr",
-   "Ich habe ihn sicher aufbewahrt",
-   "Güvenli bir yere kaydettim",
-   "Saya sudah menyimpannya di tempat aman",
-   "मैंने इसे सुरक्षित जगह सहेज लिया",
-   "حفظته في مكان آمن"
-  ],
-  [
-   "recoveryKey.confirm.subtitle",
-   "Recovery key: confirmation switch subtitle.",
-   "Not in a screenshot or a message",
-   "Não em uma captura de tela ou mensagem",
-   "Não numa captura de ecrã ou mensagem",
-   "No en una captura de pantalla ni en un mensaje",
-   "No en una captura de pantalla ni en un mensaje",
-   "Non in uno screenshot o in un messaggio",
-   "Pas dans une capture d’écran ni un message",
-   "Nicht als Screenshot oder Nachricht",
-   "Ekran görüntüsünde veya mesajda değil",
-   "Bukan di tangkapan layar atau pesan",
-   "स्क्रीनशॉट या संदेश में नहीं",
-   "ليس في لقطة شاشة أو رسالة"
-  ],
-  [
-   "recoveryKey.confirm.action",
-   "Recovery key: confirm button.",
-   "I saved my key",
-   "Salvei minha chave",
-   "Guardei a minha chave",
-   "Guardé mi clave",
-   "He guardado mi clave",
-   "Ho salvato la mia chiave",
-   "J’ai enregistré ma clé",
-   "Ich habe meinen Schlüssel gesichert",
-   "Anahtarımı kaydettim",
-   "Saya sudah menyimpan kunci saya",
-   "मैंने अपनी कुंजी सहेज ली",
-   "حفظت مفتاحي"
-  ],
-  [
-   "recoveryKey.done.title",
-   "Recovery key: notice after confirming.",
-   "Your key is saved.",
-   "Sua chave está salva.",
-   "A sua chave está guardada.",
-   "Tu clave está guardada.",
-   "Tu clave está guardada.",
-   "La tua chiave è salvata.",
-   "Votre clé est enregistrée.",
-   "Dein Schlüssel ist gesichert.",
-   "Anahtarınız kaydedildi.",
-   "Kunci kamu tersimpan.",
-   "आपकी कुंजी सहेज ली गई।",
-   "تم حفظ مفتاحك."
-  ],
-  [
-   "recoveryKey.done.message",
-   "Recovery key: notice message after confirming.",
-   "If you ever open Bello Hub on a new iPhone and iCloud cannot restore your records, enter these 12 words. You can see them again here any time.",
-   "Se um dia você abrir o Bello Hub em um iPhone novo e o iCloud não conseguir restaurar suas fichas, digite estas 12 palavras. Você pode vê-las de novo aqui quando quiser.",
-   "Se um dia abrir o Bello Hub num iPhone novo e o iCloud não conseguir restaurar as suas fichas, escreva estas 12 palavras. Pode voltar a vê-las aqui quando quiser.",
-   "Si algún día abres Bello Hub en un iPhone nuevo y iCloud no puede restaurar tus fichas, escribe estas 12 palabras. Puedes volver a verlas aquí cuando quieras.",
-   "Si algún día abres Bello Hub en un iPhone nuevo y iCloud no puede restaurar tus fichas, escribe estas 12 palabras. Puedes volver a verlas aquí cuando quieras.",
-   "Se un giorno apri Bello Hub su un nuovo iPhone e iCloud non riesce a ripristinare le schede, inserisci queste 12 parole. Puoi rivederle qui quando vuoi.",
-   "Si un jour vous ouvrez Bello Hub sur un nouvel iPhone et qu’iCloud ne peut pas restaurer vos fiches, saisissez ces 12 mots. Vous pouvez les revoir ici à tout moment.",
-   "Wenn du Bello Hub einmal auf einem neuen iPhone öffnest und iCloud deine Akten nicht wiederherstellen kann, gib diese 12 Wörter ein. Du kannst sie hier jederzeit wieder ansehen.",
-   "Bir gün Bello Hub’ı yeni bir iPhone’da açar ve iCloud kayıtlarınızı geri yükleyemezse bu 12 kelimeyi girin. Onları burada istediğiniz zaman yeniden görebilirsiniz.",
-   "Jika suatu saat kamu membuka Bello Hub di iPhone baru dan iCloud tidak dapat memulihkan catatan kamu, masukkan 12 kata ini. Kamu bisa melihatnya lagi di sini kapan saja.",
-   "अगर कभी आप नए iPhone पर Bello Hub खोलें और iCloud आपके रिकॉर्ड वापस न ला सके, तो ये 12 शब्द दर्ज करें। आप इन्हें यहाँ कभी भी फिर देख सकती हैं।",
-   "إذا فتحتِ Bello Hub يومًا على iPhone جديد ولم يتمكن iCloud من استعادة سجلاتك، أدخلي هذه الكلمات الـ 12. يمكنك رؤيتها هنا مجددًا في أي وقت."
+   "Only on an iPhone that cannot get the key from iCloud Keychain. Bello Hub never sees this key and cannot recover it for you.",
+   "Só em um iPhone que não consegue receber a chave das Chaves do iCloud. O Bello Hub nunca vê esta chave e não pode recuperá-la para você.",
+   "Só num iPhone que não consegue receber a chave do Porta-chaves em iCloud. O Bello Hub nunca vê esta chave e não a pode recuperar por si.",
+   "Solo en un iPhone que no puede recibir la llave desde el Llavero de iCloud. Bello Hub nunca ve esta clave y no puede recuperarla por ti.",
+   "Solo en un iPhone que no puede recibir la clave desde el Llavero de iCloud. Bello Hub nunca ve esta clave y no puede recuperarla por ti.",
+   "Solo su un iPhone che non riceve la chiave dal Portachiavi iCloud. Bello Hub non vede mai questa chiave e non può recuperarla per te.",
+   "Seulement sur un iPhone qui ne peut pas recevoir la clé depuis le trousseau iCloud. Bello Hub ne voit jamais cette clé et ne peut pas la récupérer pour vous.",
+   "Nur auf einem iPhone, das den Schlüssel nicht aus dem iCloud-Schlüsselbund bekommt. Bello Hub sieht diesen Schlüssel nie und kann ihn nicht für dich wiederherstellen.",
+   "Yalnızca anahtarı iCloud Anahtar Zinciri’nden alamayan bir iPhone’da. Bello Hub bu anahtarı asla görmez ve sizin için kurtaramaz.",
+   "Hanya di iPhone yang tidak bisa mendapatkan kunci dari Rantai Kunci iCloud. Bello Hub tidak pernah melihat kunci ini dan tidak bisa memulihkannya untuk kamu.",
+   "सिर्फ़ ऐसे iPhone पर जो iCloud कीचेन से कुंजी नहीं ले पाता। Bello Hub यह कुंजी कभी नहीं देखता और इसे आपके लिए वापस नहीं ला सकता।",
+   "فقط على iPhone لا يستطيع الحصول على المفتاح من سلسلة مفاتيح iCloud. لا يرى Bello Hub هذا المفتاح أبدًا ولا يمكنه استرداده."
   ],
   [
    "recoveryKey.file.heading",
    "Recovery key: first line of the text file and the printout.",
-   "Bello Hub recovery key",
-   "Chave de recuperação do Bello Hub",
-   "Chave de recuperação do Bello Hub",
-   "Clave de recuperación de Bello Hub",
-   "Clave de recuperación de Bello Hub",
-   "Chiave di recupero di Bello Hub",
-   "Clé de récupération Bello Hub",
-   "Bello-Hub-Wiederherstellungsschlüssel",
-   "Bello Hub kurtarma anahtarı",
-   "Kunci pemulihan Bello Hub",
-   "Bello Hub रिकवरी कुंजी",
-   "مفتاح استرداد Bello Hub"
+   "Bello Hub backup key",
+   "Chave de backup do Bello Hub",
+   "Chave de reserva do Bello Hub",
+   "Clave de respaldo de Bello Hub",
+   "Clave de reserva de Bello Hub",
+   "Chiave di backup di Bello Hub",
+   "Clé de secours Bello Hub",
+   "Bello-Hub-Backup-Schlüssel",
+   "Bello Hub yedek anahtarı",
+   "Kunci cadangan Bello Hub",
+   "Bello Hub बैकअप कुंजी",
+   "المفتاح الاحتياطي لـ Bello Hub"
   ],
   [
    "recoveryKey.file.warning",
    "Recovery key: last line of the text file and the printout.",
-   "Keep this away from your iPhone. Anyone with these words can read your records.",
-   "Guarde longe do seu iPhone. Qualquer pessoa com estas palavras pode ler suas fichas.",
-   "Guarde longe do seu iPhone. Qualquer pessoa com estas palavras pode ler as suas fichas.",
-   "Guárdala lejos de tu iPhone. Cualquiera con estas palabras puede leer tus fichas.",
-   "Guárdala lejos de tu iPhone. Cualquiera con estas palabras puede leer tus fichas.",
-   "Tienila lontana dal tuo iPhone. Chiunque abbia queste parole può leggere le tue schede.",
-   "Gardez-la loin de votre iPhone. Quiconque possède ces mots peut lire vos fiches.",
-   "Getrennt vom iPhone aufbewahren. Wer diese Wörter hat, kann deine Akten lesen.",
-   "Bunu iPhone’unuzdan uzak tutun. Bu kelimelere sahip olan herkes kayıtlarınızı okuyabilir.",
-   "Simpan jauh dari iPhone kamu. Siapa pun yang memiliki kata-kata ini dapat membaca catatan kamu.",
-   "इसे अपने iPhone से दूर रखें। जिसके पास ये शब्द हैं वह आपके रिकॉर्ड पढ़ सकता है।",
-   "احتفظي بهذا بعيدًا عن iPhone. أي شخص يملك هذه الكلمات يمكنه قراءة سجلاتك."
+   "Anyone with these words can read your records.",
+   "Qualquer pessoa com estas palavras pode ler suas fichas.",
+   "Qualquer pessoa com estas palavras pode ler as suas fichas.",
+   "Cualquiera con estas palabras puede leer tus fichas.",
+   "Cualquiera con estas palabras puede leer tus fichas.",
+   "Chiunque abbia queste parole può leggere le tue schede.",
+   "Quiconque possède ces mots peut lire vos fiches.",
+   "Wer diese Wörter hat, kann deine Akten lesen.",
+   "Bu kelimelere sahip olan herkes kayıtlarınızı okuyabilir.",
+   "Siapa pun yang memiliki kata-kata ini dapat membaca catatan kamu.",
+   "जिसके पास ये शब्द हैं वह आपके रिकॉर्ड पढ़ सकता है।",
+   "أي شخص يملك هذه الكلمات يمكنه قراءة سجلاتك."
   ],
   [
    "restoreKey.title",
@@ -4737,34 +4433,34 @@
   [
    "restoreKey.subtitle",
    "Restore key sheet: intro.",
-   "Type the 12 words of your recovery key, in order, separated by spaces.",
-   "Digite as 12 palavras da sua chave de recuperação, na ordem, separadas por espaços.",
-   "Escreva as 12 palavras da sua chave de recuperação, por ordem, separadas por espaços.",
-   "Escribe las 12 palabras de tu clave de recuperación, en orden, separadas por espacios.",
-   "Escribe las 12 palabras de tu clave de recuperación, en orden, separadas por espacios.",
-   "Inserisci le 12 parole della tua chiave di recupero, in ordine, separate da spazi.",
-   "Saisissez les 12 mots de votre clé de récupération, dans l’ordre, séparés par des espaces.",
-   "Gib die 12 Wörter deines Wiederherstellungsschlüssels der Reihe nach ein, durch Leerzeichen getrennt.",
-   "Kurtarma anahtarınızın 12 kelimesini sırayla, boşlukla ayırarak yazın.",
-   "Ketik 12 kata kunci pemulihan kamu, berurutan, dipisahkan spasi.",
-   "अपनी रिकवरी कुंजी के 12 शब्द क्रम में, स्पेस से अलग करके लिखें।",
-   "اكتبي كلمات مفتاح الاسترداد الـ 12 بالترتيب، مفصولة بمسافات."
+   "Type the 12 words of your backup key, in order, separated by spaces.",
+   "Digite as 12 palavras da sua chave de backup, na ordem, separadas por espaços.",
+   "Escreva as 12 palavras da sua chave de reserva, por ordem, separadas por espaços.",
+   "Escribe las 12 palabras de tu clave de respaldo, en orden, separadas por espacios.",
+   "Escribe las 12 palabras de tu clave de reserva, en orden, separadas por espacios.",
+   "Inserisci le 12 parole della tua chiave di backup, in ordine, separate da spazi.",
+   "Saisissez les 12 mots de votre clé de secours, dans l’ordre, séparés par des espaces.",
+   "Gib die 12 Wörter deines Backup-Schlüssels der Reihe nach ein, durch Leerzeichen getrennt.",
+   "Yedek anahtarınızın 12 kelimesini sırayla, boşlukla ayırarak yazın.",
+   "Ketik 12 kata kunci cadangan kamu, berurutan, dipisahkan spasi.",
+   "अपनी बैकअप कुंजी के 12 शब्द क्रम में, स्पेस से अलग करके लिखें।",
+   "يُرجى كتابة كلمات المفتاح الاحتياطي الـ 12 بالترتيب، مفصولة بمسافات."
   ],
   [
    "restoreKey.field",
    "Restore key sheet: accessibility label of the words field.",
-   "Recovery words",
-   "Palavras de recuperação",
-   "Palavras de recuperação",
-   "Palabras de recuperación",
-   "Palabras de recuperación",
-   "Parole di recupero",
-   "Mots de récupération",
-   "Wiederherstellungswörter",
-   "Kurtarma kelimeleri",
-   "Kata pemulihan",
-   "रिकवरी शब्द",
-   "كلمات الاسترداد"
+   "Backup words",
+   "Palavras de backup",
+   "Palavras da chave de reserva",
+   "Palabras de respaldo",
+   "Palabras de la clave de reserva",
+   "Parole di backup",
+   "Mots de secours",
+   "Backup-Wörter",
+   "Yedek kelimeler",
+   "Kata cadangan",
+   "बैकअप शब्द",
+   "الكلمات الاحتياطية"
   ],
   [
    "restoreKey.count",
@@ -4828,7 +4524,7 @@
    "Bir anahtarda 12 kelime vardır; siz %lld kelime yazdınız.",
    "Kunci terdiri dari 12 kata; kamu mengetik %lld.",
    "कुंजी में 12 शब्द होते हैं; आपने %lld लिखे।",
-   "يتكون المفتاح من 12 كلمة؛ كتبتِ %lld."
+   "يتكون المفتاح من 12 كلمة، وعدد الكلمات المكتوبة %lld."
   ],
   [
    "restoreKey.error.unknownWord",
@@ -4844,7 +4540,7 @@
    "%lld. kelime listede yok. Yazımını kontrol edin.",
    "Kata ke-%lld tidak ada dalam daftar. Periksa ejaannya.",
    "शब्द %lld सूची में नहीं है। उसकी वर्तनी जाँचें।",
-   "الكلمة %lld ليست في القائمة. تحققي من تهجئتها."
+   "الكلمة %lld ليست في القائمة. يُرجى التحقق من تهجئتها."
   ],
   [
    "restoreKey.error.checksum",
@@ -4860,7 +4556,7 @@
    "Bu kelimeler geçerli bir anahtar oluşturmuyor. Sırayı kontrol edin.",
    "Kata-kata ini tidak membentuk kunci yang valid. Periksa urutannya.",
    "ये शब्द मान्य कुंजी नहीं बनाते। क्रम जाँचें।",
-   "لا تشكّل هذه الكلمات مفتاحًا صالحًا. تحققي من الترتيب."
+   "لا تشكّل هذه الكلمات مفتاحًا صالحًا. يُرجى التحقق من الترتيب."
   ],
   [
    "restoreKey.error.failed",
@@ -4876,7 +4572,7 @@
    "Anahtar bu iPhone’a kaydedilemedi. Tekrar deneyin.",
    "Kunci tidak dapat disimpan di iPhone ini. Coba lagi.",
    "कुंजी इस iPhone पर संग्रहीत नहीं हो सकी। फिर कोशिश करें।",
-   "تعذّر تخزين المفتاح على هذا iPhone. حاولي مرة أخرى."
+   "تعذّر تخزين المفتاح على هذا iPhone. يُرجى المحاولة مرة أخرى."
   ],
   [
    "help.title",
@@ -4896,19 +4592,19 @@
   ],
   [
    "help.subtitle",
-   "Help: intro.",
-   "Quick answers, or talk to a person.",
-   "Respostas rápidas, ou fale com uma pessoa.",
-   "Respostas rápidas, ou fale com uma pessoa.",
-   "Respuestas rápidas, o habla con una persona.",
-   "Respuestas rápidas, o habla con una persona.",
-   "Risposte rapide, o parla con una persona.",
-   "Réponses rapides, ou parlez à une personne.",
-   "Schnelle Antworten, oder sprich mit einem Menschen.",
-   "Hızlı yanıtlar ya da bir insanla görüşme.",
-   "Jawaban cepat, atau bicara dengan seseorang.",
-   "त्वरित उत्तर, या किसी व्यक्ति से बात करें।",
-   "إجابات سريعة، أو تحدثي مع شخص."
+   "Help: intro under the title. Never \"quick answers\" or \"quick replies\" (LANG-08): those are features. Support is an e-mail inbox (D79), so \"write\", not \"talk\".",
+   "Answers to common questions, or write to us.",
+   "Respostas às dúvidas mais comuns, ou escreva para nós.",
+   "Respostas às dúvidas mais comuns, ou escreva-nos.",
+   "Respuestas a las dudas frecuentes, o escríbenos.",
+   "Respuestas a las dudas frecuentes, o escríbenos.",
+   "Risposte alle domande frequenti, o scrivici.",
+   "Réponses aux questions fréquentes, ou écrivez-nous.",
+   "Antworten auf häufige Fragen, oder schreib uns.",
+   "Sık sorulan soruların yanıtları ya da bize yazın.",
+   "Jawaban atas pertanyaan umum, atau tulis ke kami.",
+   "आम सवालों के जवाब, या हमें लिखें।",
+   "إجابات عن الأسئلة الشائعة، أو الكتابة إلينا."
   ],
   [
    "help.section.questions",
@@ -4940,7 +4636,7 @@
    "Bir insanla mı görüşmek istiyorsunuz?",
    "Butuh orang?",
    "किसी व्यक्ति से बात करनी है?",
-   "هل تحتاجين إلى شخص؟"
+   "التحدث مع شخص؟"
   ],
   [
    "help.contact",
@@ -4988,7 +4684,7 @@
    "Neyin işinize yarayacağını bize söyleyin",
    "Beri tahu kami apa yang akan membantu",
    "बताएँ कि क्या मदद करेगा",
-   "أخبرينا بما قد يساعدك"
+   "يمكن إخبارنا بما قد يساعد"
   ],
   [
    "help.mail.supportSubject",
@@ -5026,65 +4722,49 @@
    "help.topic.whereData.question",
    "Help: a common question.",
    "Where are my clients' records kept?",
-   "Onde ficam as fichas das minhas clientes?",
-   "Onde ficam as fichas das minhas clientes?",
+   "Onde ficam as fichas dos meus clientes?",
+   "Onde ficam as fichas dos meus clientes?",
    "¿Dónde se guardan las fichas de mis clientes?",
    "¿Dónde se guardan las fichas de mis clientes?",
-   "Dove sono conservate le schede delle mie clienti?",
-   "Où sont conservées les fiches de mes clients ?",
+   "Dove sono conservate le schede dei miei clienti?",
+   "Où sont conservés les dossiers de mes clients ?",
    "Wo werden die Akten meiner Kundschaft aufbewahrt?",
    "Müşterilerimin kayıtları nerede tutuluyor?",
    "Di mana catatan klien saya disimpan?",
-   "मेरी क्लाइंट के रिकॉर्ड कहाँ रखे जाते हैं?",
-   "أين تُحفظ سجلات عميلاتي؟"
-  ],
-  [
-   "help.topic.whereData.answer",
-   "Help: the answer to the question above.",
-   "On this iPhone and in your private iCloud, sealed so only you can read them. Bello Hub servers hold only bookings.",
-   "Neste iPhone e no seu iCloud privado, seladas para que só você as leia. Os servidores do Bello Hub guardam apenas agendamentos.",
-   "Neste iPhone e no seu iCloud privado, seladas para que só possam ser lidas por si. Os servidores do Bello Hub guardam apenas marcações.",
-   "En este iPhone y en tu iCloud privado, selladas para que solo tú las leas. Los servidores de Bello Hub solo guardan reservas.",
-   "En este iPhone y en tu iCloud privado, selladas para que solo tú las leas. Los servidores de Bello Hub solo guardan reservas.",
-   "Su questo iPhone e nel tuo iCloud privato, sigillate perché solo tu possa leggerle. I server di Bello Hub conservano solo le prenotazioni.",
-   "Sur cet iPhone et dans votre iCloud privé, scellées pour n’être lisibles que par vous. Les serveurs Bello Hub ne gardent que les réservations.",
-   "Auf diesem iPhone und in deiner privaten iCloud, versiegelt, sodass nur du sie lesen kannst. Bello-Hub-Server halten nur Buchungen.",
-   "Bu iPhone’da ve özel iCloud’unuzda, yalnızca sizin okuyabileceğiniz şekilde mühürlü. Bello Hub sunucuları yalnızca randevuları tutar.",
-   "Di iPhone ini dan iCloud pribadi kamu, disegel agar hanya kamu yang bisa membacanya. Server Bello Hub hanya menyimpan pemesanan.",
-   "इस iPhone और आपके निजी iCloud में, सील करके ताकि केवल आप पढ़ सकें। Bello Hub सर्वर पर सिर्फ़ बुकिंग रहती हैं।",
-   "على هذا iPhone وفي iCloud الخاص بك، مختومة بحيث لا يقرؤها سواك. لا تحتفظ خوادم Bello Hub إلا بالحجوزات."
+   "मेरे क्लाइंट के रिकॉर्ड कहाँ रखे जाते हैं?",
+   "أين تُحفظ سجلات عملائي؟"
   ],
   [
    "help.topic.recoveryKey.question",
    "Help: a common question.",
-   "What is the recovery key for?",
-   "Para que serve a chave de recuperação?",
-   "Para que serve a chave de recuperação?",
-   "¿Para qué sirve la clave de recuperación?",
-   "¿Para qué sirve la clave de recuperación?",
-   "A cosa serve la chiave di recupero?",
-   "À quoi sert la clé de récupération ?",
-   "Wofür ist der Wiederherstellungsschlüssel?",
-   "Kurtarma anahtarı ne işe yarar?",
-   "Untuk apa kunci pemulihan?",
-   "रिकवरी कुंजी किस लिए है?",
-   "ما فائدة مفتاح الاسترداد؟"
+   "What is the backup key?",
+   "O que é a chave de backup?",
+   "O que é a chave de reserva?",
+   "¿Qué es la clave de respaldo?",
+   "¿Qué es la clave de reserva?",
+   "Che cos’è la chiave di backup?",
+   "Qu’est-ce que la clé de secours ?",
+   "Was ist der Backup-Schlüssel?",
+   "Yedek anahtar nedir?",
+   "Apa itu kunci cadangan?",
+   "बैकअप कुंजी क्या है?",
+   "ما المفتاح الاحتياطي؟"
   ],
   [
    "help.topic.recoveryKey.answer",
    "Help: the answer to the question above.",
-   "It is the only way to read your records on a new iPhone if iCloud Keychain cannot restore them. Save it in Privacy and security today.",
-   "É a única forma de ler suas fichas em um iPhone novo se as Chaves do iCloud não conseguirem restaurá-las. Guarde-a hoje em Privacidade e segurança.",
-   "É a única forma de ler as suas fichas num iPhone novo se o Porta-chaves iCloud não as conseguir restaurar. Guarde-a hoje em Privacidade e segurança.",
-   "Es la única forma de leer tus fichas en un iPhone nuevo si el Llavero de iCloud no puede restaurarlas. Guárdala hoy en Privacidad y seguridad.",
-   "Es la única forma de leer tus fichas en un iPhone nuevo si el Llavero de iCloud no puede restaurarlas. Guárdala hoy en Privacidad y seguridad.",
-   "È l’unico modo per leggere le tue schede su un nuovo iPhone se il Portachiavi iCloud non riesce a ripristinarle. Salvala oggi in Privacy e sicurezza.",
-   "C’est le seul moyen de lire vos fiches sur un nouvel iPhone si le trousseau iCloud ne peut pas les restaurer. Enregistrez-la dès aujourd’hui dans Confidentialité et sécurité.",
-   "Er ist der einzige Weg, deine Akten auf einem neuen iPhone zu lesen, falls der iCloud-Schlüsselbund sie nicht wiederherstellen kann. Sichere ihn heute unter Datenschutz und Sicherheit.",
-   "iCloud Anahtar Zinciri kayıtlarınızı geri yükleyemezse yeni bir iPhone’da kayıtlarınızı okumanın tek yolu budur. Bugün Gizlilik ve güvenlik bölümünden kaydedin.",
-   "Ini satu-satunya cara membaca catatan kamu di iPhone baru jika Rantai Kunci iCloud tidak dapat memulihkannya. Simpan hari ini di Privasi dan keamanan.",
-   "अगर iCloud कीचेन आपके रिकॉर्ड वापस न ला सके, तो नए iPhone पर उन्हें पढ़ने का यही एकमात्र तरीक़ा है। इसे आज ही निजता और सुरक्षा में सहेजें।",
-   "إنه الطريقة الوحيدة لقراءة سجلاتك على iPhone جديد إذا تعذّر على سلسلة مفاتيح iCloud استعادتها. احفظيه اليوم من الخصوصية والأمان."
+   "An optional extra copy of the key to your records. Day to day you never need it: the key is in your iCloud Keychain, so after you restore or transfer your iPhone to a new one with the same Apple Account, your records open by themselves. It only helps if iCloud Keychain is off or you switch Apple Accounts. You find it in Privacy and security, under Advanced.",
+   "Uma cópia extra e opcional da chave das suas fichas. No dia a dia você nunca precisa dela: a chave fica nas Chaves do iCloud, então ao restaurar ou transferir seu iPhone para um novo com a mesma Conta Apple suas fichas abrem sozinhas. Ela só ajuda se as Chaves do iCloud estiverem desativadas ou se você trocar de Conta Apple. Fica em Privacidade e segurança, em Avançado.",
+   "Uma cópia extra e opcional da chave das suas fichas. No dia a dia nunca precisa dela: a chave fica no Porta-chaves em iCloud, por isso ao restaurar ou transferir o seu iPhone para um novo com a mesma Conta Apple as suas fichas abrem sozinhas. Só ajuda se o Porta-chaves em iCloud estiver desativado ou se mudar de Conta Apple. Está em Privacidade e segurança, em Avançado.",
+   "Una copia extra y opcional de la llave de tus fichas. En el día a día nunca la necesitas: la llave se guarda en el Llavero de iCloud, así que al restaurar o transferir tu iPhone a uno nuevo con la misma Cuenta de Apple tus fichas se abren solas. Solo sirve si el Llavero de iCloud está desactivado o cambias de Cuenta de Apple. Está en Privacidad y seguridad, en Avanzado.",
+   "Una copia extra y opcional de la clave de tus fichas. En el día a día nunca la necesitas: la clave se guarda en el Llavero de iCloud, así que al restaurar o transferir tu iPhone a uno nuevo con la misma Cuenta de Apple tus fichas se abren solas. Solo sirve si el Llavero de iCloud está desactivado o cambias de Cuenta de Apple. Está en Privacidad y seguridad, en Avanzado.",
+   "Una copia in più, facoltativa, della chiave delle tue schede. Ogni giorno non ti serve: la chiave è nel Portachiavi iCloud, quindi quando ripristini o trasferisci il tuo iPhone su uno nuovo con lo stesso Account Apple le tue schede si aprono da sole. Serve solo se il Portachiavi iCloud è disattivato o cambi Account Apple. La trovi in Privacy e sicurezza, sotto Avanzate.",
+   "Une copie en plus, facultative, de la clé de vos dossiers. Au quotidien, vous n’en avez jamais besoin : la clé est gardée dans le trousseau iCloud, donc quand vous restaurez ou transférez votre iPhone vers un nouveau avec le même compte Apple, vos dossiers s’ouvrent seuls. Elle ne sert que si le trousseau iCloud est désactivé ou si vous changez de compte Apple. Elle se trouve dans Confidentialité et sécurité, sous Avancé.",
+   "Eine optionale zusätzliche Kopie des Schlüssels zu deinen Akten. Im Alltag brauchst du sie nie: Der Schlüssel liegt in deinem iCloud-Schlüsselbund, deshalb öffnen sich deine Akten von selbst, wenn du dein iPhone mit demselben Apple Account auf ein neues überträgst oder wiederherstellst. Sie hilft nur, falls der iCloud-Schlüsselbund aus ist oder du den Apple Account wechselst. Du findest sie unter Datenschutz und Sicherheit, im Bereich Erweitert.",
+   "Kayıtlarınızın anahtarının isteğe bağlı ek bir kopyası. Günlük kullanımda hiç gerekmez: anahtar iCloud Anahtar Zinciri’nde durur, bu yüzden iPhone’unuzu aynı Apple Hesabı ile yeni bir iPhone’a geri yüklediğinizde veya aktardığınızda kayıtlarınız kendiliğinden açılır. Yalnızca iCloud Anahtar Zinciri kapalıysa veya Apple Hesabınızı değiştirirseniz işe yarar. Gizlilik ve güvenlik içinde, Gelişmiş bölümündedir.",
+   "Salinan tambahan opsional dari kunci catatanmu. Sehari-hari kamu tidak pernah memerlukannya: kunci disimpan di Rantai Kunci iCloud, jadi saat kamu memulihkan atau memindahkan iPhone ke iPhone baru dengan Akun Apple yang sama, catatanmu terbuka sendiri. Kunci ini hanya membantu jika Rantai Kunci iCloud nonaktif atau kamu mengganti Akun Apple. Ada di Privasi dan keamanan, bagian Lanjutan.",
+   "आपके रिकॉर्ड की कुंजी की एक वैकल्पिक अतिरिक्त कॉपी। रोज़ के काम में इसकी कभी ज़रूरत नहीं: कुंजी आपके iCloud कीचेन में रहती है, इसलिए उसी Apple खाते के साथ अपने iPhone को नए iPhone पर रीस्टोर या ट्रांसफ़र करने पर आपके रिकॉर्ड अपने आप खुल जाते हैं। यह सिर्फ़ तब काम आती है जब iCloud कीचेन बंद हो या आप Apple खाता बदलें। यह गोपनीयता और सुरक्षा में, उन्नत के अंदर है।",
+   "نسخة إضافية اختيارية من مفتاح سجلاتك. لا حاجة إليها في الاستخدام اليومي: المفتاح محفوظ في سلسلة مفاتيح iCloud، لذلك عند استعادة iPhone أو نقله إلى iPhone جديد بنفس حساب Apple تُفتح سجلاتك وحدها. لا تفيد إلا عند إيقاف سلسلة مفاتيح iCloud أو تغيير حساب Apple. توجد في «الخصوصية والأمان» ضمن «متقدم»."
   ],
   [
    "help.topic.freeRegistrations.question",
@@ -5093,20 +4773,20 @@
    "O que são os 10 cadastros grátis?",
    "O que são os 10 registos gratuitos?",
    "¿Qué son los 10 registros gratis?",
-   "¿Qué son los 10 registros gratis?",
+   "¿Qué son los 10 registros gratuitos?",
    "Cosa sono le 10 registrazioni gratuite?",
-   "Que sont les 10 fiches gratuites ?",
+   "Que sont les 10 dossiers gratuits ?",
    "Was bedeuten die 10 kostenlosen Registrierungen?",
    "10 ücretsiz kayıt ne demek?",
    "Apa arti 10 pendaftaran gratis?",
-   "10 मुफ़्त पंजीकरण का क्या मतलब है?",
+   "10 मुफ़्त रजिस्ट्रेशन का क्या मतलब है?",
    "ماذا تعني التسجيلات الـ 10 المجانية؟"
   ],
   [
    "help.topic.freeRegistrations.answer",
    "Help: the answer to the question above.",
    "Your first 10 clients are free, however they are added. Deleted clients still count. After that, a plan removes the limit; nothing you already have is ever locked.",
-   "Suas 10 primeiras clientes são grátis, não importa como forem adicionadas. Clientes excluídas continuam contando. Depois disso, um plano remove o limite; nada do que você já tem é bloqueado.",
+   "Seus 10 primeiros clientes são grátis, não importa como forem adicionados. Os clientes excluídos continuam contando. Depois disso, um plano remove o limite; nada do que você já tem é bloqueado.",
    "Os seus 10 primeiros clientes são gratuitos, independentemente de como forem adicionados. Os clientes eliminados continuam a contar. Depois disso, um plano remove o limite; nada do que já tem é bloqueado.",
    "Tus primeros 10 clientes son gratis, sin importar cómo se añadan. Los clientes eliminados siguen contando. Después, un plan elimina el límite; nada de lo que ya tienes se bloquea.",
    "Tus primeros 10 clientes son gratis, sin importar cómo se añadan. Los clientes eliminados siguen contando. Después, un plan elimina el límite; nada de lo que ya tienes se bloquea.",
@@ -5115,8 +4795,8 @@
    "Deine ersten 10 Registrierungen sind kostenlos, egal wie die Personen hinzukommen. Gelöschte zählen weiter. Danach hebt ein Abo die Grenze auf; nichts, was du schon hast, wird je gesperrt.",
    "İlk 10 müşteriniz, nasıl eklenirse eklensin ücretsizdir. Silinen müşteriler yine sayılır. Sonrasında bir plan sınırı kaldırır; zaten sahip olduğunuz hiçbir şey kilitlenmez.",
    "10 klien pertama kamu gratis, bagaimanapun cara menambahkannya. Klien yang dihapus tetap dihitung. Setelah itu, paket menghapus batas; yang sudah kamu miliki tidak pernah dikunci.",
-   "आपकी पहली 10 क्लाइंट मुफ़्त हैं, चाहे वे कैसे भी जोड़ी जाएँ। हटाई गई क्लाइंट भी गिनी जाती हैं। उसके बाद प्लान सीमा हटा देता है; जो आपके पास पहले से है वह कभी लॉक नहीं होता।",
-   "أول 10 عميلات مجانيات مهما كانت طريقة إضافتهن. تُحتسب العميلات المحذوفات أيضًا. بعد ذلك تزيل الخطة الحد؛ ولا يُقفل أي شيء لديك بالفعل."
+   "आपके पहले 10 क्लाइंट मुफ़्त हैं, चाहे वे कैसे भी जोड़े जाएँ। हटाए गए क्लाइंट भी गिने जाते हैं। उसके बाद प्लान सीमा हटा देता है; जो आपके पास पहले से है वह कभी लॉक नहीं होता।",
+   "أول 10 عملاء مجانيون مهما كانت طريقة إضافتهم. يُحتسب العملاء المحذوفون أيضًا. بعد ذلك تزيل الخطة الحد؛ ولا يُقفل أي شيء لديك بالفعل."
   ],
   [
    "help.topic.bookingLink.question",
@@ -5131,8 +4811,8 @@
    "Wie bucht meine Kundschaft bei mir?",
    "Müşteriler benden nasıl randevu alır?",
    "Bagaimana klien memesan dengan saya?",
-   "क्लाइंट मेरे साथ बुकिंग कैसे करती हैं?",
-   "كيف تحجز العميلات معي؟"
+   "क्लाइंट मेरे साथ बुकिंग कैसे करते हैं?",
+   "كيف يحجز العملاء معي؟"
   ],
   [
    "help.topic.bookingLink.answer",
@@ -5147,8 +4827,8 @@
    "Teile deinen Buchungslink oder QR-Code unter Mehr, Buchungsseite. Deine Kundschaft wählt eine Leistung und eine Zeit; neue Buchungen erscheinen in deinem Kalender.",
    "Randevu bağlantınızı veya QR kodunuzu Daha fazla, Randevu sayfası bölümünden paylaşın. Müşteriler bir hizmet ve saat seçer; yeni randevular takviminizde görünür.",
    "Bagikan tautan pemesanan atau kode QR dari Lainnya, Halaman pemesanan. Klien memilih layanan dan waktu; yang baru muncul di kalender kamu.",
-   "अधिक, बुकिंग पेज से अपना बुकिंग लिंक या QR कोड साझा करें। क्लाइंट सेवा और समय चुनती हैं; नई बुकिंग आपके कैलेंडर में दिखती हैं।",
-   "شاركي رابط الحجز أو رمز QR من «المزيد» ثم «صفحة الحجز». تختار العميلات خدمة ووقتًا؛ وتظهر الحجوزات الجديدة في تقويمك."
+   "और में बुकिंग पेज से अपना बुकिंग लिंक या QR कोड शेयर करें। क्लाइंट सेवा और समय चुनते हैं; नई बुकिंग आपके कैलेंडर में दिखती हैं।",
+   "يمكن مشاركة رابط الحجز أو رمز QR من «المزيد» ثم «صفحة الحجز». يختار العملاء خدمة ووقتًا؛ وتظهر الحجوزات الجديدة في تقويمك."
   ],
   [
    "help.topic.export.question",
@@ -5163,7 +4843,7 @@
    "Kann ich meine Daten mitnehmen?",
    "Verilerimi başka yere taşıyabilir miyim?",
    "Bisakah saya membawa data saya ke tempat lain?",
-   "क्या मैं अपना डेटा कहीं और ले जा सकती हूँ?",
+   "क्या मेरा डेटा कहीं और ले जाया जा सकता है?",
    "هل يمكنني نقل بياناتي إلى مكان آخر؟"
   ],
   [
@@ -5179,40 +4859,24 @@
    "Ja. Unter Datenschutz und Sicherheit erstellt „Alle meine Daten exportieren“ ein ZIP mit Tabellen und einem PDF auf diesem iPhone. Sichere es in Dateien oder teile es.",
    "Evet. Gizlilik ve güvenlik bölümündeki Tüm verilerimi dışa aktar, bu iPhone’da tablolar ve bir PDF içeren bir ZIP oluşturur. Dosyalar’a kaydedin veya paylaşın.",
    "Ya. Privasi dan keamanan, Ekspor semua data saya membuat ZIP berisi spreadsheet dan PDF di iPhone ini. Simpan ke File atau bagikan.",
-   "हाँ। निजता और सुरक्षा में, मेरा सारा डेटा एक्सपोर्ट करें इसी iPhone पर स्प्रेडशीट और PDF वाली ZIP बनाता है। इसे Files में सहेजें या साझा करें।",
+   "हाँ। निजता और सुरक्षा में, मेरा सारा डेटा एक्सपोर्ट करें इसी iPhone पर स्प्रेडशीट और PDF वाली ZIP बनाता है। इसे Files में सहेजें या शेयर करें।",
    "نعم. من الخصوصية والأمان، ينشئ «تصدير جميع بياناتي» ملف ZIP يضم جداول بيانات وملف PDF على هذا iPhone. احفظيه في «الملفات» أو شاركيه."
   ],
   [
    "help.topic.deleteClient.question",
    "Help: a common question.",
-   "A client asked me to delete her data. How?",
-   "Uma cliente pediu para excluir os dados dela. Como faço?",
-   "Uma cliente pediu para eliminar os dados dela. Como faço?",
-   "Una clienta me pidió eliminar sus datos. ¿Cómo lo hago?",
-   "Una clienta me ha pedido eliminar sus datos. ¿Cómo lo hago?",
-   "Una cliente mi ha chiesto di eliminare i suoi dati. Come faccio?",
+   "A client asked me to delete their data. How?",
+   "Um cliente pediu para excluir os próprios dados. Como faço?",
+   "Um cliente pediu para eliminar os próprios dados. Como faço?",
+   "Un cliente me pidió eliminar sus datos. ¿Cómo lo hago?",
+   "Un cliente me ha pedido eliminar sus datos. ¿Cómo lo hago?",
+   "Un cliente mi ha chiesto di eliminare i suoi dati. Come faccio?",
    "Un client m’a demandé de supprimer ses données. Comment faire ?",
    "Jemand bittet mich, die eigenen Daten zu löschen. Wie geht das?",
    "Bir müşteri verilerini silmemi istedi. Nasıl yaparım?",
    "Seorang klien meminta saya menghapus datanya. Caranya?",
    "एक क्लाइंट ने अपना डेटा हटाने को कहा। कैसे करूँ?",
-   "طلبت مني عميلة حذف بياناتها. كيف أفعل ذلك؟"
-  ],
-  [
-   "help.topic.deleteClient.answer",
-   "Help: the answer to the question above.",
-   "Open her profile, tap Edit, then Export data if she wants a copy, and Delete data. Her visits, record, photos, health forms and notes leave this iPhone, and the booking server forgets her too.",
-   "Abra o perfil dela, toque em Editar, depois em Exportar dados se ela quiser uma cópia, e em Excluir dados. Atendimentos, prontuário, fotos, fichas de saúde e anotações saem deste iPhone, e o servidor de agendamento também a esquece.",
-   "Abra o perfil dela, toque em Editar, depois em Exportar dados se ela quiser uma cópia, e em Eliminar dados. Visitas, ficha, fotografias, fichas de saúde e notas saem deste iPhone, e o servidor de marcações também a esquece.",
-   "Abre su perfil, toca Editar, luego Exportar datos si quiere una copia, y Eliminar datos. Sus visitas, expediente, fotos, fichas de salud y notas salen de este iPhone, y el servidor de reservas también la olvida.",
-   "Abre su perfil, toca Editar, luego Exportar datos si quiere una copia, y Eliminar datos. Sus visitas, expediente, fotos, fichas de salud y notas salen de este iPhone, y el servidor de reservas también la olvida.",
-   "Apri il suo profilo, tocca Modifica, poi Esporta i dati se vuole una copia, e Elimina i dati. Visite, scheda, foto, schede sanitarie e note escono da questo iPhone, e anche il server delle prenotazioni dimentica questa persona.",
-   "Ouvrez sa fiche, touchez Modifier, puis Exporter les données si une copie est demandée, et Supprimer les données. Visites, dossier, photos, fiches santé et notes quittent cet iPhone, et le serveur de réservation oublie aussi cette personne.",
-   "Öffne das Profil, tippe auf Bearbeiten, dann auf „Daten exportieren“, wenn eine Kopie gewünscht wird, und auf „Daten löschen“. Besuche, Akte, Fotos, Gesundheitsfragebögen und Notizen verschwinden von diesem iPhone, und auch der Buchungsserver vergisst diese Person.",
-   "Profilini açın, Düzenle’ye, kopya istiyorsa Verileri dışa aktar’a, sonra Verileri sil’e dokunun. Ziyaretleri, dosyası, fotoğrafları, sağlık formları ve notları bu iPhone’dan silinir; randevu sunucusu da bu kişiyi unutur.",
-   "Buka profilnya, ketuk Edit, lalu Ekspor data jika ia ingin salinan, dan Hapus data. Kunjungan, rekam, foto, formulir kesehatan, dan catatannya dihapus dari iPhone ini, dan server pemesanan juga melupakannya.",
-   "उसकी प्रोफ़ाइल खोलें, संपादित करें दबाएँ, फिर अगर वह कॉपी चाहे तो डेटा एक्सपोर्ट करें, और डेटा हटाएँ। विज़िट, रिकॉर्ड, फ़ोटो, स्वास्थ्य फ़ॉर्म और नोट्स इस iPhone से हट जाते हैं, और बुकिंग सर्वर भी उसे भूल जाता है।",
-   "من ملفها الشخصي، يكفي الضغط على «تعديل»، ثم «تصدير البيانات» إذا طلبت نسخة، ثم «حذف البيانات». تُحذف الزيارات والسجل والصور والاستمارات الصحية والملاحظات من هذا الـ iPhone، وينسى خادم الحجز هذا الشخص أيضًا."
+   "طلب مني عميل حذف بياناته. كيف أفعل ذلك؟"
   ]
  ]
 }

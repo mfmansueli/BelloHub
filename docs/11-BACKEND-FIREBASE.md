@@ -22,7 +22,7 @@ All writes by Functions with the Admin SDK except where "owner" is stated. Docum
 
 - `accounts/{uid}`: `phone`, `slug`, `countryCode`, `locale`, `plan {state, expiresAt, source}`, `inboxKeyring [{keyId, pub, createdAt, retiredAt?}]`, `deletion {requestedAt?}`, `createdAt`. Owner may update only `locale` and device-related non-sensitive fields; plan and deletion are function-only.
 - `slugs/{slug}`: `ownerUid` (unique claim; created in a transaction by `claimSlug`).
-- `publicProfiles/{slug}`: published snapshot (see `05`). Owner writes through `publishProfile` (validated and sanitized, size-limited, rule texts per locale, `inboxKey`). Public read.
+- `publicProfiles/{slug}`: published snapshot (see `05`). Owner writes through `publishProfile` (validated and sanitized, size-limited, rule texts per locale, `inboxKey`). No direct client read (wave 5 SC-01): the page and the app read it through the rate-limited `getPublicPage`.
 - `availability/{uid}`: weekly rules, breaks, days off, `bufferMinutes`, `minNoticeHours`, `maxDaysAhead`, `slotStepMinutes` and `compactDay` (D56, optional: 15 and on when absent), `busy [{start, end, kind}]` (an appointment may carry its `prepMinutes`, `cleanupMinutes`, `processingStartMinutes`, `processingMinutes`), `timeZoneID`, `updatedAt`. Function-only read (the page calls `getSlots`).
 - `bookings/{bookingId}`: `ownerUid`, `serviceId`, `serviceName`, `durationMinutes`, `addOns`, `guestCount`, `startsAt`, `endsAt`, `status` (`confirmed`, `pendingApproval`, `cancelledByClient`, `cancelledByPro`, `declined`, `completed`, `noShow`), `client {name, phone, email?, locale}`, `manageTokenHash`, `origin`, `clientConfirmedAt?`, `lateByMinutes?`, `rescheduleCount`, `createdAt`, `purgeAt` (= `endsAt` + 7 days). Owner reads through query by `ownerUid`; the client only via functions with the token.
 - `holds/{id}`: `ownerUid`, `startsAt`, `endsAt`, `expiresAt` (5 min), `sessionKeyHash`. Firestore TTL on `expiresAt`.
@@ -43,7 +43,18 @@ All writes by Functions with the Admin SDK except where "owner" is stated. Docum
 `getBooking`, `confirmPresence`, `reportLate`, `rescheduleBooking`, `requestReschedule`, `cancelBooking`, `rebook`.
 
 **Owner (Auth + App Check)**
-`reserveRegistration(clientId)` (D42: idempotent by client id; counts the first time, returns `allowed` or `needsSubscription` from the count and the mirrored plan; **unused since D59, can be removed after v1**: the app counts on the iPhone), `isSlugAvailable`, `claimSlug`, `publishProfile`, `publishAvailability`, `publishPortal`, `updateInboxKey`, `respondBookingRequest`, `respondRescheduleRequest`, `offerWaitlistSlot`, `markNoShow`, `acknowledgeMailboxItem`, `registerDevice`, `deleteClientServerData(phoneHash | bookingIds)`, `deleteAccount`.
+`reserveRegistration(clientId)` (D42: idempotent by client id; counts the first time, returns `allowed` or `needsSubscription` from the count and the mirrored plan; **unused since D59, can be removed after v1**: the app counts on the iPhone), `isSlugAvailable`, `claimSlug`, `publishProfile`, `publishAvailability`, `publishPortal`, `updateInboxKey`, `respondBookingRequest` (never refuses for the plan since D59/D61), `respondRescheduleRequest`, `offerWaitlistSlot`, `markNoShow`, `setHoldNewClients(hold)`, `acknowledgeMailboxItem`, `registerDevice`, `deleteClientServerData(phoneHash | bookingIds)`, `deleteAccount`.
+
+**The free registrations and online clients (D61).** The iPhone decides the free registrations (D59), so the server
+follows a flag the iPhone keeps in step: `accounts/{uid}.holdNewClients`, written only through `setHoldNewClients`
+(on while her 10 free registrations are used and she has no plan, off otherwise; sent through the app's offline queue
+at each session start, when the plan changes and when clients arrive from the booking page). While it is on,
+`createBooking` makes a booking from a **new phone** `pendingApproval` with `pendingReason: freeRegistrationsUsed`,
+even when her page confirms by itself; known clients are never held, and the client's page only says that she will
+confirm it. When she approves such a request the app opens the paywall first if she still has no plan.
+**This flag is owner-written on purpose and is not a server-owned sensitive field** like `plan` (CLAUDE.md section 2):
+under the D59 threat model a modified app could leave it off, exactly as it could skip the in-app gate, and the cost of
+that is the same (a professional using the product without paying), with no risk to anybody else's data.
 
 **Triggers and jobs**
 - `onBookingWritten`: pushes (generic) to the owner's devices; enqueues the confirmation email when an email exists; updates `contacts`.
@@ -68,7 +79,7 @@ service cloud.firestore {
   match /databases/{db}/documents {
     function isOwner(uid) { return request.auth != null && request.auth.uid == uid; }
     match /{document=**} { allow read, write: if false; }
-    match /publicProfiles/{slug} { allow read: if true; allow write: if false; }   // writes only via function (validated)
+    match /publicProfiles/{slug} { allow read, write: if false; }   // read through getPublicPage, written by publishProfile
     match /accounts/{uid} { allow read: if isOwner(uid);
       allow update: if isOwner(uid) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['locale']); }
     match /bookings/{id} { allow read: if request.auth != null && resource.data.ownerUid == request.auth.uid; allow write: if false; }

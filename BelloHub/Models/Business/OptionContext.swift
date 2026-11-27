@@ -13,6 +13,8 @@ enum OptionContext: String, PersistedEnum, Identifiable {
     case technique
     case preference
     case sensitivity
+    /// Allergies she noted on clients ("Latex", "Lidocaine"), offered on the client knowledge screen.
+    case allergy
     case recurringRequest
     /// How a client reacted, in her words, offered on every visit's reaction field next to her profession's answers.
     case reaction

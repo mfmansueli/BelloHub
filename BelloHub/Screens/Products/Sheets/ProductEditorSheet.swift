@@ -13,6 +13,9 @@ struct ProductEditorSheet: View {
     let viewModel: ProductsViewModel
 
     @State private var draft: ProductDraft
+    /// The form as it opened, so Cancel asks before dropping what changed (SET-14).
+    private let initialDraft: ProductDraft
+    @State private var asksDiscard = false
     @State private var isSaving = false
     @State private var pendingDeletion: Product?
     @Environment(\.dismiss) private var dismiss
@@ -22,7 +25,9 @@ struct ProductEditorSheet: View {
     init(mode: ProductEditorMode, viewModel: ProductsViewModel) {
         self.mode = mode
         self.viewModel = viewModel
-        _draft = State(initialValue: viewModel.draft(for: mode.product))
+        let start = viewModel.draft(for: mode.product)
+        initialDraft = start
+        _draft = State(initialValue: start)
     }
 
     var body: some View {
@@ -45,12 +50,6 @@ struct ProductEditorSheet: View {
                         title: Text("products.editor.note"), text: $draft.note, prompt: "products.editor.notePrompt",
                         identifier: "productEditor.noteField"
                     )
-                    ListCard(dividerInset: Spacing.md) {
-                        ToggleRow(
-                            title: text("products.editor.share"), subtitle: text("products.editor.shareHint"),
-                            isOn: $draft.sharedWithClient, identifier: "productEditor.shareToggle"
-                        )
-                    }
                     if let product = mode.product { deleteButton(for: product) }
                 }
                 .padding(.horizontal, Spacing.gutter)
@@ -62,22 +61,29 @@ struct ProductEditorSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button { dismiss() } label: { Text("common.cancel") }
+                    Button(action: cancel) { Text("common.cancel") }
                         .accessibilityIdentifier("productEditor.cancelButton")
+                        .keyboardShortcut(.cancelAction)
                 }
             }
             .safeAreaInset(edge: .bottom) { saveButton }
             .onAppear { isFocused = mode.product == nil }
             .onDisappear { viewModel.dismissSaveError() }
         }
+        // Saved and Deleted wait for the sheet to close (`showOnReturn`), so they land on the list.
+        .toastHost(inPresentation: true)
         .presentationDetents([.large])
         .presentationBackground(Palette.bg)
+        .discardChangesDialog(
+            isPresented: $asksDiscard, hasChanges: draft != initialDraft, identifier: "productEditor.discardButton",
+            onDiscard: { dismiss() }
+        )
         .deletionDialog(
             $pendingDeletion,
             title: { product in
-                Text(LocalizedStringResource(
+                Text(spoken: LocalizedStringResource(
                     "products.delete.title", defaultValue: "Delete “\(product.name)”?"
-                ).localized(in: locale))
+                ), locale: locale)
             },
             message: { _ in Text("products.delete.message") },
             confirm: DeletionConfirm(title: "products.delete.confirm", identifier: "productEditor.deleteConfirmButton"),
@@ -147,11 +153,11 @@ struct ProductEditorSheet: View {
         return nil
     }
 
-    private func text(_ key: LocalizedStringResource) -> String {
-        String(localized: key.localized(in: locale))
-    }
-
     // MARK: - Actions
+
+    private func cancel() {
+        if draft != initialDraft { asksDiscard = true } else { dismiss() }
+    }
 
     private func save() {
         guard canSave, !isSaving else { return }
@@ -165,7 +171,7 @@ struct ProductEditorSheet: View {
 
     private func delete(_ product: Product) {
         Task {
-            if await viewModel.delete(product) { dismiss() }
+            if await viewModel.delete(product, closingEditor: true) { dismiss() }
         }
     }
 }

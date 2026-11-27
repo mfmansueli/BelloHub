@@ -20,24 +20,39 @@ final class ClientsViewModel {
     private(set) var errorMessage: String?
     private(set) var filter = ClientListFilter.all
     private(set) var searchText = ""
+    /// Archived clients the search would find; a search on another chip never shows them, so the empty result says
+    /// how many there are and offers the Archived chip.
+    private(set) var archivedMatchCount = 0
+    /// A row's Call could not place the call (no SIM, the simulator): the screen says so.
+    private(set) var callFailed = false
+    /// The services, record marks or plans behind the row badges could not be read: the list keeps what it had and
+    /// says so (toasts.md 4.3, C03), instead of quietly missing a "Due to return".
+    private(set) var detailsFailed = false
 
     private let vault: VaultService
     private let profile: ProfileService
+    private let phone: any PhoneLaunching
     private let now: @Sendable () -> Date
     private var clients: [Client] = []
     private var appointments: [Appointment] = []
     private var services: [Service] = []
-    /// Visits recorded with no booking, so a walk-in shows as the client's last visit.
-    private var walkIns: [RecordMark] = []
+    /// Every record's clear mark: walk-ins count as visits, and a chosen "Come back in" sets the return.
+    private var marks: [RecordMark] = []
+    /// Her treatment plans, so a plan's session due puts the client under "Due to return" (FT-02).
+    private var plans: [SessionPlan] = []
     private var hasClients = false
     private var hasAppointments = false
     private let listeners = TaskBag()
     /// Counts the builds started, so a slow one that finishes late never overwrites a newer one.
     private var buildGeneration = 0
 
-    init(vault: VaultService, profile: ProfileService, now: @escaping @Sendable () -> Date = { Date() }) {
+    init(
+        vault: VaultService, profile: ProfileService, phone: any PhoneLaunching = PhoneLauncher(),
+        now: @escaping @Sendable () -> Date = { Date() }
+    ) {
         self.vault = vault
         self.profile = profile
+        self.phone = phone
         self.now = now
     }
 
@@ -81,11 +96,42 @@ final class ClientsViewModel {
         applyQuery()
     }
 
+    /// "Clear search" on an empty result.
+    func clearSearch() {
+        setSearchText("")
+    }
+
+    /// "Show all" on a chip that leaves no one, or "Look in Archived" when only archived clients match the search.
+    func showAll() { select(.all) }
+
+    func showArchived() { select(.archived) }
+
     /// The chip list changed under the filter (a tag was deleted or renamed): fall back to everyone if its chip is
     /// gone, and narrow again.
     func tagsChanged() {
         if !chips.contains(filter) { filter = .all }
         applyQuery()
+    }
+
+    // MARK: - Row actions
+
+    /// The row offers Call only when the number can be dialed.
+    func canCall(_ entry: ClientListEntry) -> Bool {
+        entry.client.phoneE164.flatMap(PhoneLauncher.telURL(forE164:)) != nil
+    }
+
+    /// Fire-and-forget entry point for a row's Call (CLI-24).
+    func call(_ entry: ClientListEntry) {
+        Task { await callAsync(entry) }
+    }
+
+    func callAsync(_ entry: ClientListEntry) async {
+        guard let number = entry.client.phoneE164 else { return }
+        callFailed = !(await phone.call(number))
+    }
+
+    func dismissCallFailure() {
+        callFailed = false
     }
 
     // MARK: - Listening
@@ -121,7 +167,7 @@ final class ClientsViewModel {
         clients = []
         appointments = []
         services = []
-        walkIns = []
+        marks = []
         hasClients = false
         hasAppointments = false
         buildGeneration += 1
@@ -129,15 +175,21 @@ final class ClientsViewModel {
         visible = []
         isLoading = true
         errorMessage = nil
+        detailsFailed = false
         filter = .all
         searchText = ""
+        archivedMatchCount = 0
     }
 
     // MARK: - Refresh
 
-    /// Fire-and-forget entry point for the retry button (CLAUDE.md section 2).
-    func refresh() {
-        Task { await refreshAsync() }
+    /// "Try again" on the error screen (CLI-16): stops the watch and starts it again from nothing, so a first start
+    /// that failed (a read error the watch swallowed, a stream that ended) never leaves a list that stays empty.
+    func retry() {
+        listeners.cancelAll()
+        isLoading = true
+        errorMessage = nil
+        startListening()
     }
 
     /// Reads the vault again and says so when it cannot: the watch swallows read errors (a locked vault would look like
@@ -148,7 +200,14 @@ final class ClientsViewModel {
             clients = try await repository.allClients()
             appointments = try await repository.loadAppointments(in: Self.everything)
             services = try await repository.services()
-            walkIns = try await repository.recordMarks().filter(\.isWalkInVisit)
+            marks = try await repository.recordMarks()
+            // Plans only add "Due to return" for a session: a failure keeps the list and says so.
+            if let loaded = try? await repository.allSessionPlans() {
+                plans = loaded
+                detailsFailed = false
+            } else {
+                detailsFailed = true
+            }
             hasClients = true
             hasAppointments = true
             await rebuild(reloadingServices: false)
@@ -168,21 +227,24 @@ final class ClientsViewModel {
 
     private func rebuild(reloadingServices: Bool) async {
         if reloadingServices, let repository = vault.repository {
-            if let loaded = try? await repository.services() { services = loaded }
+            var failed = false
+            do { services = try await repository.services() } catch { failed = true }
             // The clients stream fires on every vault change: a record just written is read here.
-            if let marks = try? await repository.recordMarks() { walkIns = marks.filter(\.isWalkInVisit) }
+            do { marks = try await repository.recordMarks() } catch { failed = true }
+            do { plans = try await repository.allSessionPlans() } catch { failed = true }
+            detailsFailed = failed
         }
         // Wait for both first answers: a list built from clients alone would flash "New" on every client.
         guard hasClients, hasAppointments else { return }
         buildGeneration += 1
         let generation = buildGeneration
-        let (currentClients, currentAppointments, currentServices, currentWalkIns) =
-            (clients, appointments, services, walkIns)
+        let (currentClients, currentAppointments, currentServices, currentMarks, currentPlans) =
+            (clients, appointments, services, marks, plans)
         let (moment, businessCalendar) = (now(), calendar)
         let built = await Task.detached(priority: .userInitiated) {
             ClientListBuilder.build(
                 clients: currentClients, appointments: currentAppointments, services: currentServices,
-                walkIns: currentWalkIns, now: moment, calendar: businessCalendar
+                marks: currentMarks, plans: currentPlans, now: moment, calendar: businessCalendar
             )
         }.value
         guard generation == buildGeneration else { return }
@@ -197,6 +259,9 @@ final class ClientsViewModel {
         visible = PerformanceSignposts.signposter.withIntervalSignpost(PerformanceSignposts.clientSearch) {
             ClientSearch.filter(filter.apply(to: list.entries), query: searchText, tags: profile.tags)
         }
+        archivedMatchCount = ClientSearch.archivedMatches(
+            list.entries, filter: filter, query: searchText, tags: profile.tags
+        ).count
     }
 
     /// The business time zone decides what "a month ago" and "this afternoon" mean (docs/07 section 2.4).

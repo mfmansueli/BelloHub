@@ -11,19 +11,29 @@ import SwiftUI
 struct ShareLinkView: View {
     @State private var viewModel: ShareLinkViewModel
     @State private var cardImage: Image?
+    @State private var showsPage = false
+    /// "Change your booking address?" before a live address changes (SET-05).
+    @State private var confirmsAddressChange = false
     let publishing: PublishingService
+    let toasts: ToastService?
 
     @Environment(\.locale) private var locale
 
     init(
         editor: BookingSetupEditor, publishing: PublishingService, displayName: String, businessName: String,
-        localization: AppLocalization
+        localization: AppLocalization, toasts: ToastService? = nil
     ) {
         self.publishing = publishing
+        self.toasts = toasts
         _viewModel = State(initialValue: ShareLinkViewModel(
             editor: editor, displayName: displayName, businessName: businessName, localization: localization,
-            booking: publishing.repository
+            booking: publishing.repository, toasts: toasts
         ))
+    }
+
+    /// Go online and Try again, with what VoiceOver hears once the server answered (S17).
+    private var pagePublish: PagePublishActions {
+        PagePublishActions(publishing: publishing, toasts: toasts)
     }
 
     /// "Your booking link", for the address's accessibility label (Text concatenation is deprecated in iOS 26).
@@ -55,8 +65,13 @@ struct ShareLinkView: View {
         .background(Palette.bg)
         .navigationTitle(Text("shareLink.title"))
         .navigationBarTitleDisplayMode(.large)
+        // The publish failure is shown here in place, so the app-wide toaster stays quiet (toasts.md S69).
+        .publishFailureShownInPlace()
         .onAppear { viewModel.appear() }
         .task(id: viewModel.savedLink) { renderCard() }
+        .modifier(AddressChangeDialog(isPresented: $confirmsAddressChange) {
+            Task { await viewModel.saveAddress() }
+        })
     }
 
     // MARK: - Publishing
@@ -65,20 +80,50 @@ struct ShareLinkView: View {
     @ViewBuilder
     private var publishNotice: some View {
         if case .error(let failure, let wasOnline) = publishing.state {
-            PublishFailureNotice(failure: failure, wasOnline: wasOnline, onRetry: publishing.retry)
+            PublishFailureNotice(failure: failure, wasOnline: wasOnline, onRetry: pagePublish.retry)
                 .accessibilityIdentifier("shareLink.publishError")
+        }
+        if case .blocked(let reason) = publishing.state {
+            PublishBlockedNotice(reason: reason)
+                .accessibilityElement(children: .contain)
+                .accessibilityIdentifier("shareLink.publishBlocked")
         }
         if publishing.state.isLive {
             InlineNotice(style: .info, title: "shareLink.online.title", message: "shareLink.online.message")
                 .accessibilityIdentifier("shareLink.online")
+            // The page just went online: the first booking request should not arrive without a sound (ENTRY-02).
+            NotificationOfferSection(isPageLive: true, identifier: "shareLink.notificationOffer")
+            if let link = viewModel.savedLink {
+                // She sees what her clients see, inside the app (SET-04).
+                Button { showsPage = true } label: {
+                    Label { Text("bookingSettings.link.viewPage") } icon: { Image(icon: .globe) }
+                }
+                .buttonStyle(.belloSecondary)
+                .accessibilityIdentifier("shareLink.viewPageButton")
+                .safariCover(isPresented: $showsPage, url: link.url)
+            }
         } else {
-            InlineNotice(style: .info, title: "shareLink.notOnline.title", message: "shareLink.notOnline.message")
+            notOnlineNotice
                 .accessibilityIdentifier("shareLink.notOnline")
-            Button { publishing.goOnline() } label: {
+            Button { pagePublish.goOnline() } label: {
                 if case .publishing = publishing.state { ProgressView() } else { Text("publish.action.goOnline") }
             }
             .buttonStyle(.belloPrimary)
             .accessibilityIdentifier("shareLink.goOnlineButton")
+        }
+    }
+
+    /// "Not online yet" before her first publish; "Offline" once she took the page offline, because the link still
+    /// opens a page that says she is not taking bookings.
+    @ViewBuilder
+    private var notOnlineNotice: some View {
+        if publishing.state == .stopped {
+            InlineNotice(
+                style: .info, title: Text(PublishStatusText.stoppedTitle.localized(in: locale)),
+                message: Text(PublishStatusText.linkStatus(.stopped).localized(in: locale))
+            )
+        } else {
+            InlineNotice(style: .info, title: "shareLink.notOnline.title", message: "shareLink.notOnline.message")
         }
     }
 
@@ -141,7 +186,13 @@ struct ShareLinkView: View {
 
     private var saveButton: some View {
         Button {
-            Task { await viewModel.saveAddress() }
+            if AddressChangeRule.needsWarning(
+                savedSlug: viewModel.editor.setup.slug, newSlug: viewModel.draft, state: publishing.state
+            ) {
+                confirmsAddressChange = true
+            } else {
+                Task { await viewModel.saveAddress() }
+            }
         } label: {
             if viewModel.isSavingAddress {
                 ProgressView()
@@ -165,9 +216,9 @@ struct ShareLinkView: View {
                     .scaledToFit()
                     .frame(maxWidth: 260)
                     .accessibilityElement()
-                    .accessibilityLabel(Text(LocalizedStringResource(
+                    .accessibilityLabel(Text(spoken: LocalizedStringResource(
                         "shareLink.qr.label", defaultValue: "QR code for \(link.display)"
-                    ).localized(in: locale)))
+                    ), locale: locale))
                     .accessibilityIdentifier("shareLink.qr")
             }
             Text(verbatim: link.display).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
@@ -223,9 +274,11 @@ struct ShareLinkView: View {
             )
         }
     }
+}
 
-    // MARK: - Words and drawing
+// MARK: - Words and drawing
 
+extension ShareLinkView {
     private func issueText(_ issue: SlugIssue) -> LocalizedStringKey {
         switch issue {
         case .tooShort: "shareLink.address.issue.tooShort"

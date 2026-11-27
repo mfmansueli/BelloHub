@@ -52,7 +52,7 @@ struct ListViewModelsTests {
         )
     }
 
-    @Test("The queue keeps a client's return and win back on one row, the return first")
+    @Test("A client both due and away for months is one Not back row, not a return and a win back (JOURNEY-09)")
     func queueGroups() async throws {
         let (world, digest) = try await makeWorld()
         let (queue, suite) = makeQueue(world)
@@ -61,11 +61,10 @@ struct ListViewModelsTests {
         let row = try #require(model.queue(now: TestClock.now).rows.first)
 
         #expect(row.client.id == world.ana.id)
-        #expect(row.items.map(\.kind) == [.returnDue, .notBack])
+        #expect(row.items.map(\.kind) == [.notBack])
         #expect(model.phase(now: TestClock.now) == .content)
         #expect(FollowUpAction.primary(for: row.primary)
-                == .sheet(.clientMessage(ClientMessageRequest(clientID: world.ana.id,
-                                                              kind: .followUp(serviceName: "Glow Facial")))))
+                == .sheet(.clientMessage(ClientMessageRequest(clientID: world.ana.id, kind: .winBack))))
         digest.stopListening()
     }
 
@@ -75,20 +74,19 @@ struct ListViewModelsTests {
         let (queue, suite) = makeQueue(world)
         defer { UserDefaults.standard.removePersistentDomain(forName: suite) }
         let model = makeFollowUps(world, digest: digest, queue: queue)
-        let row = try #require(model.queue(now: TestClock.now).rows.first)
-        let returnDue = row.items[0]
-        let notBack = row.items[1]
+        let notBack = try #require(model.queue(now: TestClock.now).rows.first?.items.first)
 
-        model.snooze(returnDue)
+        model.snooze(notBack)
+        #expect(model.queue(now: TestClock.now).rows.isEmpty)
+        #expect(model.queue(now: TestClock.now).setAside.first?.items.map(\.kind) == [.notBack])
+
+        model.restore(notBack)
+        #expect(model.queue(now: TestClock.now).rows.first?.items.map(\.kind) == [.notBack])
+
         model.markSent(notBack)
         let after = model.queue(now: TestClock.now)
-
         #expect(after.rows.isEmpty)
-        #expect(after.setAside.first?.items.map(\.kind) == [.returnDue, .notBack])
-        #expect(after.setAside.first?.items[1].delivery == .markedSentByHer(at: TestClock.now))
-
-        model.restore(returnDue)
-        #expect(model.queue(now: TestClock.now).rows.first?.items.map(\.kind) == [.returnDue])
+        #expect(after.setAside.first?.items.first?.delivery == .markedSentByHer(at: TestClock.now))
         digest.stopListening()
     }
 
@@ -103,7 +101,7 @@ struct ListViewModelsTests {
         await messages.send(
             text: "Hi", to: world.ana.id, phoneE164: "+5511981234410", template: "winBack", now: TestClock.now
         )
-        await queue.refreshLogs()
+        await queue.refresh()
 
         let item = try #require(model.queue(now: TestClock.now).rows(.notBack).first?.primary)
         #expect(item.delivery == .conversationOpened(at: TestClock.now))

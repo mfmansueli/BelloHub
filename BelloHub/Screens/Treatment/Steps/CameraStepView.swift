@@ -20,6 +20,8 @@ struct CameraStepView: View {
     @Environment(PermissionService.self) private var permissions
     @Environment(\.cameraCapture) private var camera
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.locale) private var locale
     @State private var settings = SystemSettingsOpener()
     @State private var shot: Data?
     @State private var visibility = PhotoVisibility.professionalOnly
@@ -46,6 +48,12 @@ struct CameraStepView: View {
             .navigationTitle(Text(kind.title))
             .task { await prepare() }
             .task { reference = await viewModel.framingReference(for: kind) }
+            // RT-13: back from Settings the permission is read again, so a camera she allowed opens without a relaunch
+            // (when iOS did not restart Bello Hub for the change, which it may do).
+            .onChange(of: scenePhase) { _, phase in
+                guard phase == .active, !isReady else { return }
+                Task { await prepare() }
+            }
             .onDisappear { camera.stop() }
     }
 
@@ -106,12 +114,21 @@ struct CameraStepView: View {
             if reference != nil { referenceControls }
             HStack(spacing: Spacing.md) {
                 if camera.supportsFlash {
-                    Toggle(isOn: $flashOn) { Image(icon: .bolt) }
-                        .toggleStyle(.button)
-                        .frame(minWidth: 44, minHeight: 44)
-                        .accessibilityLabel(Text("treatmentFlow.camera.flash"))
-                        .accessibilityIdentifier("treatmentFlow.camera.flashToggle")
-                        .onChange(of: flashOn) { _, new in camera.setFlash(new) }
+                    // The glove size on the label itself: a frame outside the toggle drew space that did not answer
+                    // (F2-13, a 16 x 22 pt target).
+                    Toggle(isOn: $flashOn) {
+                        Image(icon: .bolt)
+                            .font(Typography.bodyStrong)
+                            .frame(minWidth: Spacing.gloveTarget, minHeight: Spacing.gloveTarget)
+                            .contentShape(Rectangle())
+                    }
+                    .toggleStyle(.button)
+                    .accessibilityLabel(Text("treatmentFlow.camera.flash"))
+                    .accessibilityShowsLargeContentViewer {
+                        Label { Text("treatmentFlow.camera.flash") } icon: { Image(icon: .bolt) }
+                    }
+                    .accessibilityIdentifier("treatmentFlow.camera.flashToggle")
+                    .onChange(of: flashOn) { _, new in camera.setFlash(new) }
                 }
             }
             Button { Task { await take() } } label: { Text("treatmentFlow.camera.capture") }
@@ -130,8 +147,9 @@ struct CameraStepView: View {
         Toggle(isOn: $showsReference) {
             Text("treatmentFlow.camera.reference.toggle").font(Typography.bodyStrong).foregroundStyle(Palette.ink)
         }
-        .tint(Palette.action)
-        .frame(minHeight: Spacing.touchTarget)
+        // Sage like every switch of the app (`ToggleRow`): on the brand orange the white knob was under 3:1 in dark.
+        .tint(Palette.sage)
+        .frame(minHeight: Spacing.gloveTarget)
         .accessibilityIdentifier("treatmentFlow.camera.referenceToggle")
         if showsReference {
             HStack(spacing: Spacing.row) {
@@ -140,11 +158,11 @@ struct CameraStepView: View {
                 Slider(value: $referenceOpacity, in: Self.referenceOpacityRange) {
                     Text("treatmentFlow.camera.reference.opacity")
                 }
-                .tint(Palette.action)
+                .tint(Palette.sage)
                 .accessibilityValue(Text(referenceOpacity.formatted(.percent.precision(.fractionLength(0)))))
                 .accessibilityIdentifier("treatmentFlow.camera.referenceOpacity")
             }
-            .frame(minHeight: Spacing.touchTarget)
+            .frame(minHeight: Spacing.gloveTarget)
             .transition(.opacity)
         }
     }
@@ -159,11 +177,14 @@ struct CameraStepView: View {
                     .clipShape(RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
                     .accessibilityLabel(Text("treatmentFlow.camera.review"))
                 VStack(alignment: .leading, spacing: Spacing.sm) {
-                    Text("treatmentFlow.camera.who").font(Typography.metaStrong).foregroundStyle(Palette.ink2)
-                    Picker(selection: $visibility, label: Text("treatmentFlow.camera.who")) {
+                    // One row that is the menu, at the glove size (F2-15; the system capsule was 34 pt).
+                    MenuRow(
+                        title: "treatmentFlow.camera.who", selection: $visibility,
+                        value: visibility.title.resolved(in: locale),
+                        titleFont: Typography.metaStrong, titleColor: Palette.ink2, minHeight: Spacing.gloveTarget
+                    ) {
                         ForEach(viewModel.allowedVisibilities, id: \.self) { Text($0.title).tag($0) }
                     }
-                    .pickerStyle(.menu)
                     .accessibilityIdentifier("treatmentFlow.camera.visibilityPicker")
                     if !viewModel.hasPhotoConsent {
                         Text("treatmentFlow.camera.needsConsent").font(Typography.meta).foregroundStyle(Palette.ink2)
@@ -204,7 +225,7 @@ struct CameraStepView: View {
                 icon: .camera, title: "treatmentFlow.camera.denied.title",
                 message: "treatmentFlow.camera.denied.message"
             )
-            Button { settings.openSettings() } label: { Text("treatmentFlow.camera.denied.settings") }
+            Button { openSettings() } label: { Text("treatmentFlow.camera.denied.settings") }
                 .buttonStyle(.belloPrimary)
                 .padding(.horizontal, Spacing.gutter)
                 .accessibilityIdentifier("treatmentFlow.camera.settingsButton")
@@ -226,6 +247,19 @@ struct CameraStepView: View {
         isReady = true
     }
 
+    /// The visit is saved first: iOS may restart Bello Hub when she changes the camera permission, and the draft is
+    /// what she comes back to. When the save fails (a finalized record with a needed field cleared) Settings does not
+    /// open: the camera step closes so the marked fields show, and the "saved before Settings opens" promise holds.
+    private func openSettings() {
+        Task {
+            guard await viewModel.saveBeforeLeaving() else {
+                dismiss()
+                return
+            }
+            settings.openSettings()
+        }
+    }
+
     private func take() async {
         isTaking = true
         defer { isTaking = false }
@@ -239,6 +273,10 @@ struct CameraStepView: View {
     }
 
     private func save(_ data: Data) async {
-        if await viewModel.addPhoto(data, kind: kind, visibility: visibility) { dismiss() }
+        if await viewModel.addPhoto(data, kind: kind, visibility: visibility) {
+            // W41: back on the form, the tile is the result; VoiceOver hears it.
+            viewModel.toasts.announce(TreatmentToast.photoSaved, haptic: true)
+            dismiss()
+        }
     }
 }

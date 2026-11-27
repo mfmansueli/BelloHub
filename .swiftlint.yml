@@ -16,3 +16,26 @@ opt_in_rules:
 identifier_name:
   # The Palette tokens are short on purpose (bg, ink, ink2).
   min_length: 2
+
+custom_rules:
+  # SPD-1: XCTest's own waits look once a second, so each one cost a second even when the element was there.
+  slow_ui_wait:
+    name: "Slow UI-test wait"
+    included: ".*/BelloHubUITests/.*\\.swift"
+    regex: "\\.waitFor(Non)?Existence\\(timeout:"
+    message: "Use waitToExist(timeout:) / waitToVanish(timeout:) (Support/XCUIElement+Wait.swift): they answer at once."
+    severity: warning
+  # Accessibility parity item 5: icons and text grow with Dynamic Type. A fixed system size in a screen stays small
+  # while the text around it grows; use a Typography token for text and `.iconFont(_:weight:)` for symbols.
+  loose_font_size:
+    name: "Loose font size"
+    included: ".*/BelloHub/(Screens|DesignSystem/Components|DesignSystem/Styles)/.*\\.swift"
+    regex: "\\.system\\(size:|Font\\.system\\(size:|UIFont\\.systemFont\\(ofSize:"
+    message: "Use a Typography token for text or .iconFont(_:weight:) for a symbol, so it follows Dynamic Type."
+    severity: warning
+  loose_custom_font:
+    name: "Loose custom font"
+    included: ".*/BelloHub/Screens/.*\\.swift"
+    regex: "\\.custom\\(|Font\\.custom\\(|FontRegistry\\."
+    message: "Screens use Typography tokens; a new style is added to DesignSystem/Tokens/Typography.swift."
+    severity: warning

@@ -27,7 +27,7 @@ struct SubscriptionSnapshot: Codable, Equatable, Sendable {
 
     init(state: SubscriptionState, seenAt: Date) {
         switch state {
-        case .unknown, .none:
+        case .unknown, .none, .paymentIssue, .revoked:
             kind = .none
             period = nil
             accessEndsAt = nil

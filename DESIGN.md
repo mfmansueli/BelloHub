@@ -24,6 +24,9 @@ Sentence case everywhere, no all-caps eyebrows. Warm, direct microcopy (docs/01-
 - One primary action per screen. Destructive actions are never the visual primary.
 - Right-to-left and non-Latin scripts are first-class (Arabic, Hindi): `leading`/`trailing` only, `Directional`
   for horizontal motion, `BidiIsolate` around names, phones and times inside translated text.
+- The toast (`ToastPill`) is the one custom feedback component: iOS 26 has no public toast, snackbar or transient
+  banner for apps (`.alert` blocks, TipKit teaches, a notification reaches the lock screen). Everything around it stays
+  native (D76, docs/plans/toasts.md).
 
 ## Tokens
 
@@ -99,8 +102,9 @@ Decisions, with the reason:
 - **`fieldBorder` is darker than the separator** (3.9:1 / 5.2:1 on `bg`, 3.7:1 / 4.1:1 on the input fill): the
   separator `#DCDCD9` is decorative, a field boundary needs 3:1 (WCAG 1.4.11).
 - **The hero's next-up dot is the logo orange**: 4.9:1 on the start of the hero gradient, 5.9:1 on its end.
-- **The mark still uses the app icon's sage tile**: `BelloHub.icon` has not been redrawn for the new palette, and the
-  mark in the app stays equal to the icon until it is (open: a graphite and orange icon). Its dot is the logo orange.
+- **The mark is the app icon, always on orange**: `BelloHub.icon` declares a dark appearance with the same orange
+  fill, because without one iOS draws its own near-black tile in dark (owner, 2026-11-25). The mark in the app follows
+  it (`BrandPalette.tile`, one color). Tinted and Clear home screens are the iPhone's own styles and stay the system's.
 - **Secondary text on the hero is a solid `#D6D6D3`** (6.3:1 at the lightest glow point): no `.opacity` is ever
   applied to text.
 
@@ -111,7 +115,15 @@ Contrast, measured (text/background), light then dark: `ink`/`bg` 16.7 / 17.7, `
 `peachText`/`peachWash` 7.6 / 8.4, `coralText`/`coralBg` 5.6 / 7.9, `roseDeepText`/`roseWash` 7.2 / 10.0,
 `neutralText`/`neutralWash` 7.5 / 9.3, `fieldBorder`/`bg` 3.9 / 5.2, `ink3`/`bg` 3.4 / 4.7. Hero: white 9.2:1,
 secondary 6.3:1 at the orange glow peak. With Increase Contrast every pair is at least as high (a test asserts it
-never gets lower).
+never gets lower) and reaches the enhanced level (WCAG 1.4.6, decided 2026-11-26): text 7:1, parts and icons 4.5:1.
+To get there Increase Contrast deepens `roseText` (light 0x8A2C06), `ink3` (0x6A6A67 / 0x9E9E9B) and `sage` (light
+0x23774A), and in light turns the primary fill a deep burnt orange (`action` 0xA33000) with a white label
+(`onAction`), 7.05:1; dark keeps the bright fill and a black label (7.4:1). `web/scripts/check-contrast.ts` holds the
+booking page to the same levels under `prefers-contrast: more`. APCA Lc is reported next to every pair (bronze levels
+body 75, text 60, large and parts 45), never a gate. A color-vision test (Machado 2009, CIEDE2000 5) keeps the status
+dots, tag colors and the selection ring apart for protanopia, deuteranopia and tritanopia; the one pair that merges
+(pending amber and attention red, light, deuteranopia) is backed by the chip word and the Differentiate Without Color
+symbol.
 
 ### Typography (`Typography`)
 
@@ -135,6 +147,13 @@ resolves to `wght` 500 and automatic optical size (checked against an explicit v
 | `caption` | DM Sans | 12 / 600 |
 | `tabLabel` | DM Sans | 11 / 600 |
 
+**Bold Text (D34).** The system bolds only San Francisco (measured: `legibilityWeight = .bold` left DM Sans and
+Fraunces unchanged), so each style is a `TypographyToken` applied with `.font(_:)` (`View+Typography.swift`), which
+reads `legibilityWeight` (through `typographyLegibilityWeight`, so the test hook reaches every screen) and steps the
+weight one notch: DM Sans 400 to 600, 600 to 700, Fraunces 500 to 600. Call
+sites keep `.font(Typography.body)`. `-uiBoldText` (DEBUG) turns it on for tests; `TypographyBoldTextTests` renders
+text and proves it gets heavier.
+
 Arabic and Hindi have no glyphs in either font; iOS falls back per glyph to the system fonts. They are taller, so
 `Typography.lineSpacing(forSize:language:)` adds the 1.15 line-height multiplier for `ar` and `hi`. Numerals that
 change use `.contentTransition(.numericText())`; times and durations use monospaced digits.
@@ -142,15 +161,42 @@ change use `.contentTransition(.numericText())`; times and durations use monospa
 ### Spacing, radius, elevation
 
 `Spacing`: `xxs` 2 · `xs` 4 · `sm` 8 · `row` 12 · `md` 16 · `gutter` 20 · `lg` 24 · `section` 30 · `xl` 32 ·
-`touchTarget` 44. `Radius`: `hero` 30 · `card` 24 · `tileSmall` 20 · `tile` 18 · `button` 18 · `control` 14 ·
-`input` 14, plus `Radius.concentric(outer:inset:)` (inner radius = outer minus padding). Sheets use the system radius.
+`touchTarget` 44 · `gloveTarget` 56 (every control of the treatment flow and the camera, used with gloves on). `Radius`: `hero` 30 · `card` 24 · `tileSmall` 20 · `tile` 18 · `button` 18 · `control` 14 ·
+`input` 14, `toast` 22 (`Radius+Toast.swift`), plus `Radius.concentric(outer:inset:)` (inner radius = outer minus padding). Sheets use the system radius.
 `Elevation` `e1`, `e2`, `sheet`: two warm shadow layers in light; in dark a 1 pt top highlight replaces the shadow.
+
+### Toast colors (`ToastPalette`, w5-toast1)
+
+An area namespace like `HeroPalette`, opaque on purpose so one pair per appearance can be measured over glass, photos
+and the hero (`ToastContrastTests`, four appearances): `fill` graphite `#1F1F1F` light / `#333333` dark (one step
+above `surface`), `ink` ivory `#FAFAF9` (12:1 or more), `rim` `#7A7A7A` (`#9E9E9E` dark with Increase Contrast; 3:1
+against the page, a card, a well, the hero graphite and black), discs `doneDisc` `#4CC27A` (done and sent),
+`waitingDisc` `#F0B33C`, `problemDisc` `#FF8A7E` with a graphite `glyph` `#141414` (every disc pair 5:1 or more). The
+button is `Palette.action` with `Palette.onAction`.
+
+### Swipe action fills (`SwipePalette`, w5-axf2)
+
+The system draws a swipe action's title and icon in white on its tint, in light and in dark, so swipe actions use one
+deep fill per job instead of a text token (the light brand orange left white at 3.9:1, the dark-mode text tokens at
+1.6-2.3:1): `primary` `#BF3E0A` (Book), `positive` `#1D6638` (Message, Switch on, choose services), `calm`
+`#434A5E` (Call), `neutral` `#5E5E5B` (Archive, Answers), each deeper with Increase Contrast. White on every fill is
+4.5:1 or more, 7:1 or more with Increase Contrast (`SwipePaletteContrastTests`). Destructive actions keep the system red.
 
 ### Icons (`Icon`)
 
 The prototype's 50 icons mapped to SF Symbols in one enum (`Image(icon:)`). Directional symbols
 (`chevron.forward`, `chevron.backward`) mirror by themselves in right-to-left languages. Decorative icons are
 hidden from VoiceOver; an icon-only button needs an `accessibilityLabel`.
+
+Icons grow with the text: `.iconFont(_:weight:)` instead of `.font(.system(size:))`, and `.iconFrame(_:)` for the disc
+or column around one (`IconMetrics`: the text style closest to the icon's size, up to AX3; above AX3 the words keep
+growing and the glyph stops, so it still fits a 44 pt button). The SwiftLint rules `loose_font_size` (Screens,
+Components, Styles) and `loose_custom_font` (Screens) keep fixed sizes and loose fonts out. An icon-only control whose
+glyph stops at AX3 adds `.accessibilityShowsLargeContentViewer()` (the sheet close button and the camera's flash do);
+`InsightTile`, whose numeral stops at AX2, shows the whole tile in the Large Content Viewer. An icon that sits in a line
+of text inside one accessibility element (the plus of `AddRowLabel`, the icon of `FooterNote`, a timeline row's icon)
+takes the text's `Typography` font instead and grows with the words at every size (w5-axf2; a row of words is never
+narrower than its icon, so nothing outgrows it).
 
 ## Motion
 
@@ -174,11 +220,18 @@ One motion layer (D20), in `DesignSystem/Motion/` and `Tokens/Motion.swift`; no 
     with a fade and leaves with a fade and a slide, the rest close the gap, `ease(0.3)`; never on load, on a different
     context (day, filter), or when more than 12 identities change at once. Home, Alerts and inbox, the follow-up queue,
     the waitlist, the calendar (day, week) and the Clients list.
-  - **Confirmations:** `SuccessSeal` on the saved step, a brief `.confirmationSeal` (56 pt, 1.5 s, never takes a touch) for
-    a saved photo, a message marked as sent, an offer sent and a request accepted, `InlineCheck` (drawn in 0.5 s) beside
-    a label, always with the `.success` haptic; Reduce Motion shows the drawn check at once.
+  - **Confirmations:** `SuccessSeal` on the result steps (each posts VoiceOver's screen-changed with its title,
+    `.announcesScreen`), `InlineCheck` (drawn in 0.5 s) beside a label, always with the `.success` haptic; Reduce Motion
+    shows the drawn check at once. The brief `.confirmationSeal` is gone (TS-06): its moments are toasts or
+    announcements now (docs/plans/toasts.md 1.16).
   - **Camera:** `.captureFlash` (20 % white, 0.12 s, medium impact; none with Reduce Motion), the framing reference and
     its controls fade with their switch (`ease(0.28)`), the before/after handle settles on an end or the middle.
+  - **Toasts (`ToastMotion`, pure, tested; w5-toast1):** the pill drops 8 pt as it fades in (`ease(0.28)`) and leaves
+    with a 0.2 s fade, so a new toast taking its place never crosses it. The disc grows from 50 % (`soft` overshoot for
+    done and sent) after 0.05 s; then the check draws (0.3 s from 0.2 s), the plane slides 6 pt in the reading
+    direction, the clock's hands turn once, or the "!" shakes pinned at its foot (-12°, 9°, -4°, 0° over 0.4 s); all
+    over by 0.65 s. The result's haptic plays as the glyph lands (0.2 s). Reduce Motion: a 0.2 s fade and a still,
+    finished icon; `-uiTesting`: no motion; Low Power Mode changes nothing (one-shot).
   - **Calendar:** the day or week slides in from the side of travel (24 pt, `DaySlide`, mirrors in Arabic), the selected
     day chip slides between days, the now line and a moved visit glide (`motionSettle`).
 
@@ -189,7 +242,7 @@ Generic, no business rules, in `DesignSystem/Components/` (and `Styles/`, `Backg
 
 | Component | Notes |
 |---|---|
-| `BelloButtonStyle` (+ `.belloPrimary`, `.belloSecondary`, `.belloTertiary`, `.belloOnHero`, `.belloDestructive`, `.belloChip(selected:)`) | The one button style. 56 pt high, radius 18; chips 44 pt capsules. Primary is `action` with an ivory label and a soft `Elevation.tint` lift; a selected chip is `selectionFill`, `selectionInk` label and a 1.5 pt `selectionInk` ring. Disabled is 40 % opacity |
+| `BelloButtonStyle` (+ `.belloPrimary`, `.belloSecondary`, `.belloTertiary`, `.belloOnHero`, `.belloDestructive`, `.belloChip(selected:)`) | The one button style. 56 pt high, radius 18; chips 44 pt capsules, 56 pt (`gloveTarget`) under `.controlSize(.large)`, which the treatment flow sets. Primary is `action` with an ivory label and a soft `Elevation.tint` lift; a selected chip is `selectionFill`, `selectionInk` label and a 1.5 pt `selectionInk` ring. A chip label sits in `OneLineFit`: it keeps one line whenever the room holds it (within a point of pixel rounding, so "12 hr" never breaks) and wraps only in really narrower room. Disabled is 40 % opacity |
 | `Avatar` + `Initials` | Gradient pair by id hash, initials in locale casing (Turkish `İ`), decorative |
 | `StatusChip` | 26 pt capsule, dot and a word |
 | `SectionHeader` | 20/600 title (heading trait), optional trailing action, 44 pt target |
@@ -201,18 +254,22 @@ Generic, no business rules, in `DesignSystem/Components/` (and `Styles/`, `Backg
 | `BelloTextField` | 52 pt, radius 14, `sunken`, 1.5 pt `fieldBorder`, 3 pt `roseText` focus ring, error text; `isSensitive` turns off autocorrection; `identifier` goes on the text field itself |
 | `InlineNotice` | `.safety` (coral), `.info` (sage), `.warning` (amber) |
 | `Skeleton`, `OfflineBanner`, `FooterNote`, `SuccessSeal` | See Motion for the seal |
-| `BrandMark`, `BrandLockup` | The app icon itself, stacked from its own two layers (`BrandMarkRelief` and `BrandMarkFront` in the asset catalog, copies of `BelloHub.icon/Assets/Relief.png` and `Front.png`) over the icon's background (`BrandPalette`: orange `#E84A10`, near-black `#181717` in dark; ivory "b" `#FAF5EB`) in the rounded square of the icon mask. The 2026-10-11 icon (orange background, ivory "b" with a sage relief) replaced the earlier sage tile. Used on Locked (64 pt), the privacy cover (72 pt) and the lockup. The layers come from raster cut-outs of the approved reference, not vector files. The wordmark is the brand name, never localized, and always left-to-right |
-| `ChoiceCard` | A tappable card for a profession or suggested service: selected is `surface` with a 1.5 pt `selectionInk` outline and an `action` check disc, unselected is flat `sunken`. One element for VoiceOver with the selected trait |
+| `MenuRow` (`Screens/Shared/Fields`, w5-axf2; it reads `SpokenLabel`) | A native menu picker whose whole row is the button: title (`bodyStrong` `ink` by default), the chosen value (`body` `roseText`, or `bodyStrong` `ink` when `showsTitle` is off inside a `LabeledFieldRow`) and the up-down chevrons, at least 56 pt high; at the accessibility sizes the value goes under the title. The choices are the system menu with its check mark. Spoken and Voice Control name: the title, then the value as shown ("Lock after, 1 minute"). Every settings, record, import and treatment-flow menu uses it (`MenuPickerRow` too), never the system's 34 pt menu capsule (F2-09, F2-16, F2-18) |
+| `AddRowLabel` | The "+ New …" row that ends a list (Services, Add-ons, Products, Tags, Credentials, Record fields, Quick replies, Availability, the calendar): plus and title in `bodyStrong` `roseText`, 56 pt, the whole row answers |
+| `BrandMark`, `BrandLockup` | The app icon itself, stacked from its own two layers (`BrandMarkRelief` and `BrandMarkFront` in the asset catalog, copies of `BelloHub.icon/Assets/Relief.png` and `Front.png`) over the icon's background (`BrandPalette`: orange `#E84A10` in light and dark, like the icon; ivory "b" `#FAF5EB`) in the rounded square of the icon mask. The 2026-10-11 icon (orange background, ivory "b" with a sage relief) replaced the earlier sage tile. Used on Locked (64 pt), the privacy cover (72 pt) and the lockup. The layers come from raster cut-outs of the approved reference, not vector files. The wordmark is the brand name, never localized, and always left-to-right |
+| `ChoiceCard` | A tappable card for a profession or suggested service: selected is `surface` with a 1.5 pt `selectionInk` outline and an `action` check disc, unselected is flat `sunken`. One element for VoiceOver with the selected trait. Title and line can be `Text`, for a screen's `Text(spoken:locale:)` |
 | `FittingRow` | Buttons side by side only while every label fits on one line, stacked otherwise; `fillsWidth` gives equal halves side by side and full width stacked. Decides by the labels, not the text size, so a word never breaks in the middle ("appointme / nt" on an iPhone 15 Pro at a large size). Follows the reading direction |
 | `FittingGrid` | Cards in equal columns while every label fits its column on one line, one per row otherwise (profession cards, tag colors) |
 | `FlowLayout` | Wraps chips into rows and follows the reading direction (rows start on the right in Arabic); `wrapsLongChildren` lets a chip with a long label wrap instead of overflowing |
+| `OneLineFit` | One-child layout around a chip label: one line while the offered width is within 1 pt of it (reports the line rounded up to whole points), wrapped below that (LS-1) |
 | `StepProgressBar` | One 4 pt segment per step, filled in `action` up to the current one (`hairline` after it); spoken as "Step n of m" |
-| `ToggleRow` | Title, optional line, the native `Toggle` tinted `sage` |
+| `ToggleRow` | Title, optional line, the native `Toggle` tinted `sage`. `spokenTitle` and `spokenSubtitle` give what VoiceOver reads when it differs from what is shown (an argument's bidi isolates) |
 | `BelloNoteField` | Multi-line field with the same look as `BelloTextField` (S4) |
 | `TagDot` + `TagColor` | The tag color as a pastel fill inside a ring in the family's text tone; four tokens `rose`, `sage`, `peach`, `sand` (wash, text, dot, outline each), unknown tokens read as `sand`; the ring is 3:1 or more on `surface`, `bg` and `sunken` (`TagColorContrastTests`) |
 | `ErrorNotice` | An error line with an optional "Try again", for a read or save that failed (S4) |
 | `GlowBackdrop` | The page color with an orange glow (`rose`) from the top leading corner (300 pt) and a faint warm one (`HeroPalette.glowSage`) from the top trailing corner (240 pt), peak 16 %. Only `ink`, `ink2` and `coralText` may sit on a glow (`BackdropContrastTests`); `roseText` links live lower, on the plain page color |
 | `DataImage` | Image bytes (a vault photo or a scanned paper) drawn as an image; promoted from the treatment flow by D55 because two features use it |
+| `ToastPill` + `ToastGlyph` (`Components/Toast/`, w5-toast1) | One opaque `ToastPalette.fill` pill, radius 22, 1 pt rim, `e2`, at least 44 pt high, at most 560 pt wide: the kind's 26 pt disc (scaled with .subheadline), the words in `metaStrong` (never cut, they wrap) and at most one button, a 32 pt `action` capsule in a 44 pt target. At accessibility sizes a toast with a button puts the button under the words, trailing. A toast without a button dismisses on a tap; any toast on a swipe up or the VoiceOver escape. Identifiers `toast.message.<kind>` and `toast.action`. Generic: `ToastHost` (`Screens/Shared/Toast`) reads `ToastService` and draws it |
 | `PDFDocumentView` | A PDF from memory through PDFKit (`UIViewRepresentable`); nothing is written to disk (D55, the consent paper preview) |
 
 Strings with arguments use a semantic key plus a default value, never `Text("key \(arg)")` (which looks up the key
@@ -223,9 +280,13 @@ Strings with arguments use a semantic key plus a default value, never `Text("key
 
 `-designCatalog` shows every token and component, with a menu for language (all fourteen, including right-to-left
 Arabic and Hindi), text size (small to AX5) and appearance. Launch arguments: `-uiLocale <id>`,
-`-catalogSection colors|typography|buttons|components|motion`, `-catalogTextSize small|standard|large|accessibility3|accessibility5`,
+`-catalogSection colors|typography|buttons|components|motion|toasts`, `-catalogTextSize small|standard|large|accessibility3|accessibility5`,
 `-catalogDark`. `DesignCatalogAuditUITests` runs the accessibility audit (clipped text, element description) on
 the catalog in `en`, `pt-BR`, `de`, `ar` and `hi`, at the default size and at AX5.
+
+The Toasts section (w5-toast1) shows every kind with and without a button, and, launched from the app, live chips
+(`catalog.toast.show.<kind>`, `.undo`) that raise a real toast through `ToastService` (`ToastCatalogDemo`);
+`ToastCatalogUITests` uses them with `-uiToastHold`.
 
 Review screenshots of the app in light and dark (Home, Calendar, Alerts, Clients, a client, the new-appointment sheet,
 the catalog): `TEST_RUNNER_SCREENSHOT_DIR=$PWD/build/screenshots ONLY_TESTING=BelloHubUITests/ColorReviewUITests
@@ -234,6 +295,13 @@ simulator's appearance switch does not reach apps.
 
 Home's two starts, "New booking" and "Register visit", sit side by side under the greeting as `belloSecondary` buttons
 (stacked at the accessibility sizes); the next visit card keeps the screen's one primary action.
+
+While her booking page is not online yet (never published, or a first publish running or failed; rule
+`HomePageOffer`), Home leads its sections with `HomePageOfflineCard` (HOME-01): a `belloCard()` with a rose globe tile,
+"Your booking page is not online yet", one line on what going online gives her, and "Put my page online"
+(`belloPrimary`, the screen's one primary action while it shows), which opens More > Booking page, where Go online and
+the readiness checklist are. It goes away once the link works for clients; a page she took offline herself shows no
+card. Identifiers `home.pageOffline`, `home.pageOffline.button`.
 
 ## Screen inventory
 
@@ -251,9 +319,12 @@ Home's two starts, "New booking" and "Register visit", sit side by side under th
 | 1.6 Terminology | removed from the setup (routine-a): the word for clients is in 7.2 | | `languageRegion.clientTermMenu` |
 | 1.7 Tags | removed from the setup (routine-a): defaults stored, edited in More, Tags | | |
 | 1.8 Record | removed from the setup (routine-a): defaults stored, edited in More, Record fields | | |
-| 1.9 Permissions | removed (routine-a): each permission is asked when its feature is used; notifications from Home once a visit is coming | | `home.today.notificationsButton` |
+| 1.9 Permissions | removed (routine-a): each permission is asked when its feature is used; notifications from Home once a visit is coming or her page is online, and on the booking page settings and Share your link once the page is online (ENTRY-02, rule `NotificationOffer`, card `Screens/Shared/NotificationOffer/`) | | `home.today.notificationsButton`, `bookingSettings.notificationOffer[.button]`, `shareLink.notificationOffer[.button]` |
 | 1.10 Ready | `Steps/ReadyStepView` | shared | `onboarding.ready.title`, `onboarding.ready.continueButton`, `onboarding.ready.error` |
-| 1.11 Locked | `Screens/Locked/LockedView` | none (reads `AppLockService`) | `locked.title`, `locked.unlockButton`, `locked.passcodeButton`, `locked.error` |
+| 1.11 Locked | `Screens/Locked/LockedView` | none (reads `AppLockService`) | `locked.title`, `locked.unlockButton` (the only unlock button: the system sheet offers the passcode, ENTRY-06), `locked.error`, `locked.noWords`, `locked.helpButton` ("Can't open it?" dialog: `locked.help.contactButton` mails support, `locked.help.signOutButton` signs out and keeps every record) |
+| Account deleted (over Welcome) | `Screens/Account/Sheets/AccountDeletedSheet` | none (reads `AccountService.completedDeletion`) | `deleteAccount.doneTitle`, `deleteAccount.doneButton` (the session already ended when it shows; a swipe also closes it) |
+| 7.11 Session expired (sheet over the app) | `Screens/Main/Support/SessionExpiredSheet` | `AppleSignInViewModel` (reads `SessionService.showsExpiryPrompt`) | `sessionExpired.title`, `sessionExpired.appleButton`, `sessionExpired.notNowButton` (a 401 or a token that cannot be refreshed; "Not now" pauses it for 15 minutes) |
+| Other workspace (D-B) | `Screens/OtherWorkspace/OtherWorkspaceView` | `OtherWorkspaceViewModel` (`AccountService.eraseWorkspaceOnThisIPhone`) | `otherWorkspace.title`, `otherWorkspace.signOutButton`, `otherWorkspace.eraseButton`, `otherWorkspace.eraseConfirmButton`, `otherWorkspace.error` |
 | 2.1 Home | `Screens/Home/HomeView` -> `HomeContentView` (`HomeNextVisitCard`, `HomeTodayCard`, `HomeRecordsCard`, `HomeVisitRow`, `HomeReachOutCard`, `HomeCountRow`) | `HomeViewModel` (reads `AgendaDigestService`, `FollowUpQueueService`; `HomePending`, `RecordPending`, `HomeReachOut`) | `home.*`, `home.quick.newAppointment`, `home.quick.registerVisit`, `home.records[.<kind>:<id>, .seeAll]` |
 | Choose client (sheet, from "Register visit") | `Screens/Shared/ClientRecord/ClientPickerSheet` | none (filters `AgendaDigestService.clients` with `ClientSearch`) | `clientPicker.list`, `clientPicker.client.<uuid>`, `clientPicker.empty`, `clientPicker.cancelButton` |
 | Time-zone notice (Home card, Calendar row) | `Screens/Shared/TimeZoneNotice/` (`TimeZoneNoticeView` -> `TimeZoneNoticeContent`, `TimeZoneNoticeCard`, `TimeZoneNoticeRow`, `Support/TimeZoneNoticeText`) | `TimeZoneNoticeViewModel` (reads `TimeZoneNoticeService`, `ProfileService`, `BookingSetupService`; rule `Models/Business/TimeZoneMismatch`) | `home.timeZoneNotice[.message, .regionNote, .usePhone, .keep, .languageRegion, .error]`, `calendar.timeZoneNotice[.usePhone, .keep, .languageRegion, .error]` |
@@ -268,7 +339,7 @@ Home's two starts, "New booking" and "Register visit", sit side by side under th
 | Personalization (More, Clients) | `Screens/Personalization/PersonalizationView` | none (reads `OptionCatalogService`) | `personalization.*` |
 | Add option (sheet from "+ Add") | `Screens/Shared/Options/OptionAddSheet`, `AddOptionChip` | none (`OptionNameRules` pure) | `optionAdd.*` |
 | 4.2 NewClient (sheet) | `Clients/Form/NewClientView` | `ClientFormViewModel` | `clientForm.*` (inline "already saved" notice, D42 counter) |
-| 4.3 ClientEdit (+ merge sheet) | `Clients/Form/ClientEditView`, `ClientMergeSheet` | `ClientFormViewModel`, `ClientMergeViewModel` | `clientEdit.*`, `clientMerge.*` |
+| 4.3 ClientEdit (+ merge sheet, "Choose what to keep" step) | `Clients/Form/ClientEditView`, `ClientMergeSheet`, `ClientMergeConflictsView` | `ClientFormViewModel`, `ClientMergeViewModel` | `clientEdit.*`, `clientMerge.*` |
 | 4.4 ClientKnowledge | `Clients/Knowledge/ClientKnowledgeView` | `ClientKnowledgeViewModel` | `clientKnowledge.*` |
 | 4.5 ClientHealth "Health and consents", a folder (+ patch test and record sheets; the record sheet keeps health forms and consents) | `Screens/Health/ClientHealthView`, `Health/Sheets/` | `ClientHealthViewModel`, `PatchTestViewModel`, `ConsentRecordViewModel` | `health.*`, `patch.*`, `consent.*` (D55, D60) |
 | 4.6 ImportClients (sheet: sources, contacts, column mapping, result) | `Clients/Import/ImportClientsView` | `ImportClientsViewModel` | `importClients.*`, `onboarding.ready.importButton` |
@@ -277,29 +348,29 @@ Home's two starts, "New booking" and "Register visit", sit side by side under th
 | 6.10 Credentials (+ preview sheet) | `Screens/Credentials/CredentialsView` | `CredentialsViewModel` | `credentials.*` |
 | 6.11 Team (static, D5) | `Screens/Team/TeamView` | none | `team.*` |
 | 6.5 Availability (+ hours, break, days-off sheets) | `Screens/Availability/AvailabilityView` | `AvailabilityViewModel` | `availability.*` |
-| 6.7 BookingSettings (+ pause sheet) with 6.8 ShareLink, 6.16 CancelPolicy, 6.15 NoShowPolicy, Where you work (design addition, 2026-10-11) | `Screens/BookingSettings/` (`Workplace/`) | `BookingSettingsViewModel`, policy and share view models, `WorkplaceViewModel` (`BusinessLocationFormat`, `WorkplaceCountries` pure) | `bookingSettings.*` (`.workplaceRow`), `shareLink.*`, `cancelPolicy.*`, `noShowPolicy.*`, `workplace.*` (`.streetField`, `.postalCodeField`, `.cityField`, `.countryPicker`, `.directionsField`, `.tooLong`, `.visibility.<confirmedClients|bookingPage>`, `.preview.address`, `.preview.empty`, `.map.apple`, `.map.google`, `.saveButton`, `.removeButton`, `.removeConfirmButton`, `.saveError`) |
+| 6.7 BookingSettings (+ pause sheet) with 6.8 ShareLink, 6.16 CancelPolicy, 6.15 NoShowPolicy, Where you work (design addition, 2026-10-11) | `Screens/BookingSettings/` (`Workplace/`, `ClientWhatsApp/`) | `BookingSettingsViewModel`, policy and share view models, `WorkplaceViewModel` (`BusinessLocationFormat`, `WorkplaceCountries` pure) | `bookingSettings.*` (`.workplaceRow`), `shareLink.*`, `cancelPolicy.*`, `noShowPolicy.*`, `workplace.*` (`.streetField`, `.postalCodeField`, `.cityField`, `.countryPicker`, `.directionsField`, `.tooLong`, `.visibility.<confirmedClients|bookingPage>`, `.preview.address`, `.preview.empty`, `.map.apple`, `.map.google`, `.saveButton`, `.removeButton`, `.removeConfirmButton`, `.saveError`) |
 | 6.9 QuickReplies (+ editor sheet) | `Screens/QuickReplies/QuickRepliesView` | `QuickRepliesViewModel` | `quickReplies.*` |
 | 6.12 Tags (+ tag sheet) | `Screens/Tags/TagsView` | `TagsViewModel` | `tags.*`, `tagEditor.*` |
 | 6.13 RecordTemplate (+ field sheet, services sheet) | `Screens/RecordTemplate/RecordTemplateView` (`FieldServicesSheet`) | `RecordTemplateViewModel` | `recordTemplate.*` (`.required.<key>`, `.services.action.<key>`, `.services.<id>`, `.services.all`), `fieldEditor.*` |
 | 6.14 FormTemplates | `Screens/Health/FormTemplates/FormTemplatesView` | `FormTemplatesViewModel` | `formTemplates.*` |
 | 2.3 Calendar (day timeline + list, week grid + agenda), 2.6 WeekGlance, 3.1 NewAppointment, 3.4 Reschedule, 6.6 BlockTime | `Screens/Calendar/` (rules in `Calendar/Support/`) | one view model per screen; `TimeBlockService` | `calendar.*`, `newAppointment.*`, `reschedule.*`, `blockTime.*` |
-| 3.2 Appointment (pushed, `AgendaRoute.appointment`; the client's name opens her record, `AgendaRoute.clientRecord`; previous visit card; Register visit / Continue record / Open record), 3.3 BeforeYouStart (last visit with photos, "Remember today", what was written; complete then "Register now" or "Later"), 3.5 Cancel, 3.6 MessageClient, 3.7 NoShowMark, 2.12 RunningLate (sheets), 4.8 SessionPlan, 4.11 NoShowHistory (pushed) | `Screens/Appointments/` | one view model per screen; `MessageService` behind `MessageSending` | `appointment.*` and one prefix per sheet |
+| 3.2 Appointment (pushed, `AgendaRoute.appointment`; the client's name opens her record, `AgendaRoute.clientRecord`; previous visit card; Register visit / Continue record / Open record), 3.3 BeforeYouStart (last visit with photos, "Remember today", what was written; complete then "Register now" or "Later"), 3.5 Cancel, 3.6 MessageClient, 3.7 NoShowMark, 2.12 RunningLate, Edit appointment (toolbar "Edit" while the visit holds its time, D62-7; the service changes on a link visit too, with a footer that the booking page and the client hear of it, WORK-07; "Undo cancellation" also for her own cancel of a link visit, WORK-06) (sheets), 4.8 SessionPlan, 4.11 NoShowHistory (pushed) | `Screens/Appointments/` | one view model per screen; `MessageService` behind `MessageSending` | `appointment.*` and one prefix per sheet |
 | 2.4 Alerts | `Screens/Alerts/` (`AlertsContentView`, `AlertCard`, `RecordPendingAlertCards`, `NotificationPermissionNotice`) | `AlertsViewModel` (`AlertsList`, `InboxAlerts` and `RecordPending` are pure) | `alerts.*`, `alerts.request.<bookingId>[.action]`, `alerts.reschedule.<requestId>[.action]`, `alerts.waitlist[.action]`, `alerts.records.<kind>:<id>[.action]` |
-| 2.10 BookingRequest, 2.11 RescheduleRequest, 2.9 Waitlist (pushed, `AgendaRoute.bookingRequest` / `.rescheduleRequest` / `.waitlist`) | `Screens/Inbox/` (`RequestSummaryCard`, `RequestAnswerBar`, `RequestOutcomeNotice`, `WaitlistPersonRow`) | one per screen over `BookingSyncService` (`InboxRequestPhase`, `RescheduleTiming` pure; `WaitlistBoard` in `Models/Inbox`) | `bookingRequest.*`, `rescheduleRequest.*` (`.client`, `.note`, `.time` / `.current` / `.requested`, `.reason`, `.unverified`, `.resetCountToggle`, `.acceptButton`, `.declineButton`, `.outcome`, `.needsPlan`, `.seePlansButton`, `.historyButton`, `.timing`, `.slotTaken`, `.missing`), `waitlist.*` (`.openTime`, `.person.<id>`, `.offer.<id>`, `.offerAllButton`, `.slotTaken`, `.empty`, `.error`) |
+| 2.10 BookingRequest, 2.11 RescheduleRequest, 2.9 Waitlist (pushed, `AgendaRoute.bookingRequest` / `.rescheduleRequest` / `.waitlist`) | `Screens/Inbox/` (`RequestSummaryCard`, `RequestAnswerBar`, `RequestOutcomeNotice`, `WaitlistPersonRow`) | one per screen over `BookingSyncService` (`InboxRequestPhase`, `RescheduleTiming` pure; `WaitlistBoard` in `Models/Inbox`) | `bookingRequest.*`, `rescheduleRequest.*` (`.client`, `.note`, `.time` / `.current` / `.requested`, `.reason`, `.unverified`, `.resetCountToggle`, `.acceptButton`, `.declineButton`, `.declineConfirmButton`, `.declineSuggestButton`, `.outcome`, `.next.openVisit`, `.next.message`, `.reason.planNeeded`, `.historyButton`, `.timing`, `.slotTaken`, `.missing`), `waitlist.*` (`.openTime`, `.person.<id>`, `.offer.<id>`, `.offerAllButton`, `.slotTaken`, `.empty`, `.error`) |
 | 5.1 to 5.9 Visit form (`fullScreenCover`, own stack: the one-screen form with drafts at the root; Listening, Organizing, Review, Camera, Saved and the record pushed on it) | `Screens/Treatment/` (`Steps/VisitFormStepView`, `Form/VisitDetailsCard`, `Form/VisitPhotosSection`, `Form/VisitAutosaveStatus`, `Form/VisitNextSessionPicker`, `Steps/SavedStepView`) | `TreatmentFlowViewModel` (+ draft, photos, options, review, voice; `TreatmentRecordBuilder`, `TreatmentDraftLoader`, `VisitFormSections` pure); voice and AI behind `VoiceCapturing` / `RecordStructuring` (unavailable stubs in v1, D53) | `treatmentFlow.*`, `visitForm.*` |
 | 4.7 RecordHistory (pushed, `RecordRoute.history`), 4.9 Incident and 4.10 ExportRecord (sheets, `RecordSheet`) | `Screens/Records/` | history, incident and export view models | `recordHistory.*`, `incident.*`, `exportRecord.*` |
-| 7.5 AISettings | `Screens/AISettings/` | one screen | `aiSettings.*` (More → Preferences) |
+| 7.5 AISettings | `Screens/AISettings/` | one screen | `aiSettings.*` (no More row in v1, D83; DEBUG `-uiRoute aiSettings`) |
 | 7.1 Account (+ Delete account sheet) | `Screens/Account/` | `AccountViewModel` (the sheet runs on it; `AccountDeletionFlow`, `AccountRules` pure) | `account.*` (`account.signOutButton`, `account.languageRegionRow`, `account.nameField`) |
 | 7.2 LanguageRegion | `Screens/LanguageRegion/` (`RegionPresetRow`, `WeekClockCard`) | `LanguageRegionViewModel` (`LanguageRegionRules`, `LanguageRegionDraft`) | `languageRegion.*` |
 | 7.3 Plan, and the paywall (same screen in `PaywallSheet`, D42) | `Screens/Plan/` (`PlanLegalSection`; the Legal notice sheet is `Screens/Shared/Legal/LegalNoticeSheet`) | `PlanViewModel` (`PlanPresentation`) over `SubscriptionService` (plan verified on the iPhone, D59) | `plan.*` (`plan.legal.renewal`, `plan.legal.termsButton`, `plan.legal.privacyButton`, `plan.restoreButton`), `paywall.*` |
 | 7.4 NotificationSettings | `Screens/NotificationSettings/` | `NotificationSettingsViewModel` | `notificationSettings.*` |
 | 7.6 Integrations | `Screens/Integrations/` | `IntegrationsViewModel` over `CalendarIntegrationService` | `integrations.*` |
-| 7.7 Privacy (+ Legal notice sheet) | `Screens/Privacy/` | `PrivacyViewModel` (`LegalNoticeLibrary`) | `privacy.*`, `legalNotice.*` |
+| 7.7 Privacy (+ Legal notice sheet) | `Screens/Privacy/` | `PrivacyViewModel` (`LegalNoticeLibrary`) | `privacy.*`, `legalNotice.*`; `privacy.perClientRow` opens `ClientPickerSheet`, then that client's Edit on the Clients tab, over her profile (PRIV-03, `MainNavigation.openClientEdit`). Where your data lives: "On this iPhone", "In your iCloud" with the sync state (D102, `privacy.icloudRow`, `ICloudSyncLines`) and a footnote on how the iCloud copy is sealed (`privacy.where.icloud.note`); the names switch reads "Hide names in Apple Calendar", its only reader (PRIV-02) |
 | 7.8 ExportAll | `Screens/ExportAll/` | `ExportAllViewModel` over `DataExportService` | `exportAll.*` |
-| 7.9 RecoveryKey (+ Restore key sheet from Locked) | `Screens/RecoveryKey/` | `RecoveryKeyViewModel`, `RestoreKeyViewModel` over `RecoveryKeyService` | `recoveryKey.*`, `restoreKey.*`, `locked.restoreKeyButton` |
+| 7.9 Backup key, optional (+ Restore key sheet from Locked) | `Screens/RecoveryKey/` | `RecoveryKeyViewModel`, `RestoreKeyViewModel` over `RecoveryKeyService` | `recoveryKey.*`, `restoreKey.*`, `locked.restoreKeyButton` (D63: opened only from Privacy > Advanced; no status, no reminder) |
 | 7.10 Help | `Screens/Help/` | none (`HelpTopics`) | `help.*` |
-| 2.5 More | `Screens/More/MoreTab` (stack, `MoreRoute`) + `MoreView` | none (`MoreSummary` is pure) | `more.profileCard`, `more.<row>Row` (services, products, bookingPage, availability, credentials, team, recordFields, forms, tags, quickReplies, plan, notifications, integrations, privacy, aiSettings, help, account), `more.lockNowButton` (sign out moved to Account in S10) |
-| Privacy cover, storage unavailable | `Screens/Main/PrivacyCover`, `StorageUnavailableView` | none | `storage.unavailable` |
+| 2.5 More | `Screens/More/MoreTab` (stack, `MoreRoute`) + `MoreView` | none (`MoreSummary` is pure) | `more.profileCard`, `more.<row>Row` (services, products, bookingPage, availability, credentials, recordFields, forms, tags, quickReplies, plan, notifications, integrations, privacy, help, account; no aiSettings row in v1, D83), `more.lockNowButton` (sign out moved to Account in S10) |
+| Privacy cover, storage unavailable | `Screens/Main/PrivacyCover`, `StorageUnavailableView` (Try again reopens the vault, `VaultService.reopen`; Write to support with the address shown, ENTRY-08) | none | `storage.unavailable`, `storage.retryButton`, `storage.supportButton` |
 | Design Catalog (DEBUG) | `DesignSystem/Catalog/` | none | `catalog.*` |
 
 The 97 screens and their stages are in `docs/PROGRESS.md` (traceability table).
@@ -312,7 +383,11 @@ RootView (state gate, `RootGate`: welcome → sign-in → setup → locked → a
 ├── WelcomeView ── Get started / Sign in ──▶ SignInView (create | existing)
 ├── SetupView → OnboardingView: About → Profession → Services (sheet: CustomService) → Terminology (sheet: AddName)
 │                → Tags → Record → Permissions → Ready
-├── LockedView (sheet: Restore key, when this phone has no key)
+├── Notification taps (T1): AppDelegate -> NotificationTapService (kept while locked or on a cold start) -> MainView
+│                -> NotificationDestination -> MainNavigation.open (tab + one screen on that tab's stack)
+├── LockedView (sheet: Restore key, when this phone has no key; also over a setup whose keys were cleared)
+├── OtherWorkspaceView (an Apple ID that does not own this iPhone's workspace: sign in with another, or erase after a
+│                confirmation; nothing of the other workspace is shown)
 └── MainView (TabView, five tabs, each with its own NavigationStack)
     ├── Home      → HomeView → Appointment · FollowUps · WinBack · WeekGlance (same `AgendaRoute` / `AgendaSheet`)
     │                Register visit → Choose client (sheet) → visit form (fullScreenCover)
@@ -330,14 +405,16 @@ RootView (state gate, `RootGate`: welcome → sign-in → setup → locked → a
     │                MessageClient, NoShowMark, RunningLate, ClientMessage)
     ├── Alerts    → AlertsView → BookingRequest (sheet: Paywall; → NoShowHistory) · RescheduleRequest · Waitlist;
     │                Records to complete → visit form (fullScreenCover)
-    └── More      → MoreTab → MoreView: Business (Services → Add-ons, Products, Booking page → Share link · Where you work · Cancel policy · No-show policy, Availability, Credentials, Team; S5),
+    └── More      → MoreTab → MoreView: Business (Services → Add-ons, Products, Booking page → Share link · Where you work · Cancel policy · No-show policy, Availability, Credentials; S5; Team hidden until teams exist, D62-13),
                      Clients (Record fields → Services sheet, Forms, Tags, Personalization), Messages (Quick replies; S5),
-                     Preferences (Plan, Notifications, Integrations, Privacy → Recovery key · Export all · Legal notice,
+                     Preferences (Plan, Notifications, Integrations, Privacy → Export all · Backup key (optional) · Legal notice,
                      AI assistant, Help; S10), Account (profile card or row → Account → Language and region,
                      Delete account sheet → Export all; Sign out; S10), Lock now
 ```
 
-The scene being inactive puts `PrivacyCover` over everything (the app switcher shows the brand, never a client).
+The scene being inactive puts `PrivacyCover` over everything (the app switcher shows the brand, never a client): a
+window of its own above every window of the app, sheets, the Locked window and the keyboard included
+(`Screens/Main/Support/PrivacyCoverPresenter`, SEC-2), shown inside the scene's `willDeactivate`.
 Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`.
 
 ### Changes from the prototype (S3)
@@ -357,7 +434,7 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
 ### Changes from the prototype (S5)
 
 - **Services**: contraindications use the health-form catalog's tokens (grouped native picker); "Pre-appointment questions" waits for the booking intake (S8); duration is a menu; a switched-off service stays in her list with a badge; add-ons are pushed from Services.
-- **Products and credentials**: products are private by default with a Shared/Private chip; the professional registration number is a credential of kind `registration`; no certificate photo until S7.
+- **Products and credentials**: products stay in her records only (the Shared/Private chip and the form's share switch are hidden in v1, D62-5, until a client view shows products); the professional registration number is a credential of kind `registration`; no certificate photo until S7.
 - **Team** is static: it lists what she will be able to decide once teams exist.
 - **Availability**: a starting week (Monday to Friday, 09:00 to 18:00) shown with a notice until she saves; a day can have several stretches (hours sheet); days off from here do not touch booked visits (the cancel-or-invite choice is 6.6, S6).
 - **Booking page**: the link says "Ready once you go online"; the pause sheet has an optional return date; the address (slug) is a local preference until the server claims it (S8); no preview, WhatsApp auto-reply or profile section yet.
@@ -370,14 +447,14 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
 - **Clients**: an "Archived" filter chip and a Restore row; a merge picker with search; an inline "this number is already
   saved" notice with a button to open her; a warning over a list that shows old data after a failed refresh; a "this
   profile is no longer here" state. Omitted until their stages: Message and Book actions, history, photos and products
-  tabs, the "Send my booking link" switch, "Save and book", photo changes, delete client data, no-show history.
+  tabs, the "Send your booking link" switch, "Save and book", photo changes, delete client data, no-show history.
 - **Client edit and knowledge** are pushed with Cancel (and a confirmation when something changed); New client is the only
   sheet. The knowledge screen also edits the private note.
 - **Copy is neutral**: no "she" for the client; "New" reads "First visit" where the word would need gender agreement.
 - **Health and consent (4.5)**: "Send form again" waits for the server (S8); review status chip and date; new sheets
   for the health form and patch test. Questions are never pre-answered. (S4's consent texts, signatures and signed
   text sheet were removed by D55; see below.)
-- **Client forms (6.14)**: "Ask again every" offers 3, 6, 12 and 24 months; "Preview as client" waits for S9. No
+- **Forms (6.14)**: "Ask again every" offers 3, 6, 12 and 24 months; "Preview as client" waits for S9. No
   "draft" wording in the app (`legal/STATUS.md`). (S4's consent text rows and preview were removed by D55.)
 - **Import (4.6)**: a column-mapping screen, a "can't be imported" list, a partial-import notice and an "n more need a
   plan" card (D42); contacts come from the system picker (no permission flow); CSV only (the row says so; Excel and
@@ -395,13 +472,54 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
 - **Treatment flow (5.x)**: voice and AI structuring are stubs that say they are unavailable (D53); the manual form is
   fully real. No AI sensitivity card, no photo slider or timeline, no reminder parts in 5.9.
 - **Record (4.7, 4.9, 4.10)**: history with a lock notice and a correction sheet; the export is a PDF shared through the
-  system sheet.
+  system sheet. It holds everything about her (D62-3): with "Health history" on, every health form (who filled it in,
+  every answer) and the patch-test log; always her preferences and recurring requests ("Preferences").
 - **Booking page (6.7, 6.8), S8 publish**: hero status line per publish state; `Go online` (`.belloOnHero`) on the hero
   before online, `.belloPrimary` on Share link; `Stop` (`.belloSecondary`) under the share row with a destructive
   confirmation; failure notice (`ErrorNotice`, "Try again" only for offline, busy, locked or rejected). More's Booking
   page row says "Not online yet" or "Needs attention" before the page exists. Identifiers:
   `bookingSettings.{notOnline,onlineStatus,goOnlineButton,stopButton,stopConfirmButton,publishError}`,
   `shareLink.{online,notOnline,goOnlineButton,publishError}`.
+- **Booking page after go-live (flow audit 2026-11-25)**: the readiness checklist gates only the first publish and asks
+  for the link and one active service; "Store location" is marked optional (D-D). A live page with every service off is
+  published as not taking bookings and shows a blocked notice (`ErrorNotice` + `Services` `.belloSecondary`,
+  `bookingSettings.publishBlocked`, `bookingSettings.blocked.servicesButton`, `shareLink.publishBlocked`); the hero line
+  reads "Online, but clients cannot book". After "Take page offline" the hero line, Share link and the More row say
+  "Offline" (kept across relaunches) instead of "Not online yet"; More says "Needs attention" also for a live page
+  whose change was refused or that is blocked.
+- **Refused move of a link visit (CALENDAR-APPOINTMENTS-07)**: the visit detail shows `MoveRefusedNotice` (warning
+  `InlineNotice` saying which time was refused, why, and where the visit stays; "Choose another time" and "Message the
+  client" `.belloSecondary`, "Keep this time" as a rose text button; `appointment.moveRefused`,
+  `appointment.moveRefused.{chooseTime,message,keep}`). Alerts opens with a "Needs your attention" section
+  (`BookingAttentionCards`, rose `AlertCard` per visit, "Open" pushes the visit; `alerts.moveRefused.<id>`).
+- **Online booking per client (CLIENTS-HEALTH-02)**: under "Stop online booking" (ClientEdit) and after "Allow online
+  booking again" (NoShowHistory) `OnlineBookingStatusNote` (Screens/Shared/OnlineBooking) says when the change still
+  waits for a connection (clock icon, footnote), when the booking page refused it (`ErrorNotice` with Try again), or that
+  a client without a phone is only stopped in the app. Identifiers `clientEdit.onlineBookingStatus`,
+  `noShowHistory.onlineBookingStatus`.
+- **What has not reached the server (CROSS-SYSTEM-13, HOME-INBOX-15)**: Home (under the shortcuts) and Calendar (top
+  inset) show one `SyncNoticeBanner`, an `OfflineBanner` (amber, never blocking) for offline (`syncNotice.offline`),
+  changes waiting in the queue (clock, `syncNotice.waiting`) or a live booking page that did not take her changes
+  (triangle, `syncNotice.pageOutOfDate`); nothing when all is sent. Rule: `SyncNotice` (Screens/Shared/Sync/Support).
+- **The vault's iCloud sync (D102, wave 5 LP-08, docs/13 flow 19)**: `SyncStatusService` (environment, from launch,
+  follows the iPhone's iCloud account). Privacy, Where your data lives, row "In your iCloud" (cloud icon, peach tint,
+  `privacy.icloudRow`) whose subtitle is the state: *Up to date* (synced), *Syncing* (loading), *Offline. Changes
+  stay on this iPhone...* (offline), *Not syncing. In Settings, sign in to iCloud and turn it on for Bello Hub*
+  (signed out, iCloud off for the app, restricted or a password to enter again), *Your iCloud storage is full...*
+  (full), *Couldn't sync just now. Bello Hub tries again...* (error, retried by the system), *Not syncing. Your
+  records are on this iPhone and in its backup* (the store could not open with CloudKit). Under the card a footnote:
+  records and photos sync encrypted, the keys in her iCloud Keychain.
+  Home only, under the server line, adds one amber `OfflineBanner` with the cloud icon for iCloud full
+  (`syncNotice.iCloudFull`); Calendar's inset keeps the server line only. Signed out is said in Privacy only (no daily
+  warning on Home, D63). Rule: `ICloudSyncLines` (Screens/Shared/Sync/Support). `-uiSync full|syncing|offline|
+  signedOut|error|off` fixes the state in a UI-test launch.
+- **Alerts, booking site (HOME-INBOX-07, 10, 17, CALENDAR-APPOINTMENTS-08)**: "Needs your attention" also lists online
+  bookings that overlap a visit she added (`alerts.overlap.<id>`, Open pushes her visit). A "Booking activity" section
+  (`BookingActivityCards`) lists what clients did through the link in the last week (booked, cancelled, moved,
+  confirmed, running late; up to 8 and "And N more"), each Open (or Got it) marks it seen, "Mark all as seen" clears it
+  (`alerts.activity.allSeen`); her own changes never show. The Alerts tab shows a system `.badge` with requests,
+  reschedule requests, refused moves, overlaps and new activity, and the client messages still to handle (check-ins,
+  data requests, items to open or match, HOME-03) (`AlertsBadge`).
 - New tokens: none in S6, S7 or S8.
 
 ### Changes from the prototype (S10, account and settings)
@@ -414,23 +532,57 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   D59 (2026-10-12): under the buttons, the auto-renewal sentence and "Terms of Use" / "Privacy Policy" links
   (`roseText`, 44 pt, side by side or stacked by `ViewThatFits`) that open the bundled texts in the Legal notice sheet
   (App Review 3.1.2); Restore purchases stays on both screens.
-- **7.6 Integrations**: Google Calendar is "Coming soon" (H9); Apple Calendar is a switch, one way.
-- **7.7 Privacy**: the terms with the DPA and the privacy policy open in a Legal notice sheet read from the bundle;
+- **7.6 Integrations**: Apple Calendar is a switch, one way. Google Calendar has no row until it is built (H9, D83).
+- **7.10 Help, Send problem reports** (LP-04): under Write to support and Send feedback, a `MoreRow` (`.share`,
+  neutral tint) that is a `ShareLink` for the JSON file of the problem reports MetricKit left on this iPhone
+  (`DiagnosticsArchive`, `BelloHub-problem-reports.json`). Shown only when there is at least one report, so it is
+  never a row that does nothing; no empty, loading or error state of its own. Identifier `help.diagnosticsButton`;
+  UI tests seed a report with `-uiDiagnostics`.
+- **7.10 Help, Report an accessibility problem** (wave 5 AX-S, D95; words by the copywriter, w5-copy3): between Send
+  feedback and Send problem reports, a `MoreRow` (`.accessibility`, peach tint, "Report an accessibility problem",
+  subtitle "Tell us what got in your way. We reply within 5 business days.", the accessibility statement's promise)
+  that opens a `mailto:` to the support address with a body she sees and edits in Mail: a question to answer, then
+  the app version, the iPhone model, the iOS version, the interface language and the accessibility settings the app can
+  read (iOS's own names, joined by the locale's list format; `AccessibilitySettingsSnapshot`,
+  `AccessibilityFeedbackMail`). No mail app: the same copy-address alert as Write to support. Identifier
+  `help.accessibilityButton`.
+- **Bello Hub's own web pages** (wave 5 AX-S, D96): `/help` (title, who it is for, a "Write to support" row as a
+  `mailto:` with the operator address, the answer promise, a section for clients who booked and five questions for
+  professionals), `/privacy`, `/terms`, `/accessibility` and `/impressum` (legal texts in the page language through
+  `LegalDocumentView`; the Impressum is German only, D105, and a page in another language marks its text `lang="de"`).
+  Each ends with a navigation of the other pages (`info-links`, link buttons of 44 px; the Impressum link only on
+  German pages) and the brand line, which links the accessibility statement and, on German pages, the Impressum
+  (`footer-impressum`); the landing page shows the same navigation. Existing web tokens and classes only.
+- **7.7 Privacy**: sections Where your data lives, Lock (default 5 minutes), Photos and names, Client data, Advanced
+  (the optional backup key, a neutral row with no status, D63; and, while the vault is open, "Replace form key",
+  `PrivacyAdvancedSection`: one confirmation dialog with a destructive "Replace key", a spinner on the row with a
+  VoiceOver label, then a footnote with the new key code, or an `ErrorNotice` (offline, or any other failure);
+  identifiers `privacy.replaceInboxKeyRow`, `privacy.replaceInboxKeyConfirmButton`, `privacy.replaceInboxKeyDone`,
+  `privacy.replaceInboxKeyError`) and Legal. The More row has no subtitle.
+  The terms with the DPA and the privacy policy (and, in the German localization only, the Impressum, row
+  `privacy.legal.impressum`, D105; `LegalNotice.offered(in:)`) open in a Legal notice sheet read from the bundle, laid out as title,
+  section and paragraph blocks (`LegalTextRenderer.blocks`: titles in `Typography.subtitle`, numbered sections in
+  `bodyStrong`, both VoiceOver headers);
   pending operator fields are visibly pending in DEBUG and absent in Release; the word "draft" never appears.
 - **7.8 Export**: D18 copy (Save to Files or share, no e-mail link, no format choice).
-- **7.9 Recovery key**: the real twelve words behind Face ID (two columns, one above the default text size, so an
-  eight-letter word is never cut; forced left to right, `privacySensitive`); Restore lives on the Locked screen.
+- **7.9 Backup key (optional, D63)**: opened only from Privacy > Advanced ("Only needed if iCloud Keychain is off or
+  you change Apple ID"). It opens with "You don't need to do anything" (the key is in her iCloud Keychain), then the
+  real twelve words behind Face ID (two columns, one above the default text size, so an eight-letter word is never cut;
+  forced left to right, `privacySensitive`), Save to Files and Print once revealed, and "When you need it". No "I saved
+  it" step and no saved status anywhere. Restore lives on the Locked screen, as a tertiary action under the note that
+  the key usually arrives on its own.
 - **7.10 Help**: six questions as rows, "Write to support" and "Send feedback" as `mailto:` links; no chat.
 - Feature-local components (not Design System): `RegionPresetRow`, `WeekClockCard`, the 12-word grid, the preview
   bubbles. No new tokens, colors or fonts.
 
-### Visit form: specialized by niche, with quick answers
+### Visit form: specialized by niche, with suggested answers
 
-- Each profession's fields come with its own quick answers (the profession catalog's `tags`): chips under a note field,
+- Each profession's fields come with its own suggested answers (the profession catalog's `tags`; never called quick
+  replies, which are the ready-made messages, LANG-08): chips under a note field,
   one tap writes the answer on its own line, a second tap takes it out, and she can still type anything. "+ Add" sits
   at the end of the chips; "Save to reuse" keeps her answer for next time. Reaction and aftercare show her professions'
   answers ("Watery eyes" for lashes, "Razor bumps" for barbers). Products and actives offer her product list and then
-  the profession's names. Fields with quick answers never fold under "More fields". A field she made with no answers
+  the profession's names. Fields with suggested answers never fold under "More fields". A field she made with no answers
   stays one line. Research and sources: `docs/agent-notes/record-fields-by-niche.md`.
 
 ### Quick access (Home avatar)
@@ -479,20 +631,25 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   opened up" when a cancelled time can be offered, with the number of people waiting).
 - **2.10 BookingRequest**: the reason it waits is a notice per `PendingReason` (no-show limit: coral, with "See history"
   when the phone matches one of her clients; free registrations used: amber; new client: sage). "Start the count from
-  zero" only for the no-show limit, sent before the approval. Approving when a plan is needed shows an amber notice
-  with "See plans" (the paywall sheet, D42); she approves again after buying. **"Suggest another time" is not built**:
-  the server has no counter-offer call; she can decline and message the client.
-  D59: when the server still answers "needs a plan" for a new client but the plan is active on this iPhone, an amber
-  notice (`bookingRequest.planOnDevice`) says to add the client and the visit by hand, instead of offering the plans.
+  zero" only for the no-show limit, sent before the approval. D61 (`BookingRequestReason`): a request from a phone
+  she does not have, while her 10 free registrations are used and she has no plan, shows the amber notice
+  `bookingRequest.reason.planNeeded` ("Your first 10 clients were free ... Tap Approve to see the plan"); Approve opens
+  the paywall sheet, and once a plan is active (bought or restored there) the approval goes out by itself and the
+  screen shows it accepted. A request the server held for the free registrations that she can approve now (a plan
+  since, or a client she already has) shows the sage "Waiting for your yes" notice. A paying professional is never
+  sent to the paywall. "Suggest another time" is built (HOME-04, HOME-05): see "2.10 BookingRequest, Suggest another
+  time" and "Suggested times and waitlist offers" below.
 - **2.11 RescheduleRequest**: "Now" (struck through while the request is open) and "Asks for"; the primary button
   says "Move the visit" (not the weekday name, which needs grammar per language); the timing notice says how long
   before the visit the client asked and her free-change rule, shown only when the request came inside the window;
-  a time taken in the meantime leaves Decline only. "Suggest another time" is not built (same reason).
-- **2.9 Waitlist**: the hero is the earliest future cancellation nobody re-booked ("Freed by", time, day and service,
+  a time taken in the meantime makes "Choose another time" the primary (Reschedule of her visit, HOME-06; see
+  "Reschedule request" below).
+- **2.9 Waitlist** (first version; HOME-08 later lists every open time, see "Suggested times and waitlist offers"
+  below): the hero is the earliest future cancellation nobody re-booked ("Freed by", time, day and service,
   length and end); "Waiting for this day" lists people whose days cover it, each with Offer (chip style) or "Offered
   until"; "Also waiting" lists the rest; "Offer to everyone" (primary, bottom bar) offers in order and stops when
   the time is taken. Remove is in the row's context menu and VoiceOver actions (no swipe inside a card). The
-  prototype's "Cancels often" chip is not built (no cancellation history on the server's waitlist entry).
+  "Cancels often" chip is built from her own clients and visits (`CancelsOftenBadge`, see below).
 - **States**: requests show a skeleton until the first sync, an empty state when the request is gone, "Sending your
   answer…" (or "Saved. It is sent as soon as you are online.") while queued, and an outcome notice after; the waitlist
   has a skeleton, an empty state, an offer error (offers are never queued) and a taken-time notice.
@@ -506,8 +663,24 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   what to do), a form that could not be opened (rose, "Ask the client to send it again") or that waits for its client
   (peach), and "Health forms received" with a count. Each card has one secondary action ("Mark as handled",
   "Dismiss", "Got it") that clears it and acknowledges it on the server. Identifiers `alerts.mailbox.<itemId>[.action]`,
-  `alerts.mailbox.imported[.action]`. A check-in photo shows under its text (180 pt tall, rounded, spoken "Photo the
-  client sent"), from memory only.
+  `alerts.mailbox.imported.<itemId>[.action|.open]`. A check-in photo shows under its text (180 pt tall, rounded,
+  spoken "Photo the client sent"), from memory only.
+- **Alerts, "From your clients" (flow-mailbox)**: every card says whose it is ("Ana Costa · Glow Facial, Thu 1 Oct"
+  for a check-in matched to its visit; "Not linked to a client yet." otherwise) and leads to the next step. Check-in:
+  for a reaction or irritation `.belloSecondary` "Log a reaction" (Incident sheet for the visit) and "Book a check
+  visit" (reaction check), then a pair (`MailboxButtonPair`, side by side or stacked) "Message <first name>" and "Open
+  record"; without a client, "Choose the client" (`ClientPickerSheet`). Data request: "Export their data" (4.10), for a
+  deletion the edit screen's "Delete data" row on the card, and "Open record". Each health form is its own card
+  ("Health form from Helena", "See the answers" opens her Health section, "Got it"); an unmatched form offers "Choose
+  the client", and "Dismiss" asks first ("Delete this health form?"). Ids `alerts.mailbox.<itemId>.logReaction|bookCheck|message|openRecord|
+  chooseClient|export|deleteData|dismissConfirm`. Every check-in rings once while "Client check-ins" is on ("Check-in received", no name, no answer;
+  quiet hours hold it) and its tap scrolls Alerts to the card; the records-to-write notification scrolls to the visits to close.
+- **2.10 BookingRequest, answering (HOME-04)**: Decline asks first in a system confirmation dialog ("Decline Ana's
+  request?", "Nothing is booked. If Ana gave an e-mail, we send them a link to choose another time.") with Decline (destructive), "Suggest another time instead"
+  (opens `SuggestTimeSheet`) and Cancel. Under the outcome notice `RequestNextStepsRow` (rule `RequestNextSteps`)
+  offers `belloSecondary` buttons: after an approval Open visit (once the visit is on her calendar) and Message <name>
+  (3.6 about the visit); after a decline Message <name> only (her client's message sheet, or a WhatsApp chat with the
+  number of a person who is not her client).
 - **2.10 BookingRequest, "Suggest another time"**: a tertiary button under the reason opens `SuggestTimeSheet` (graphical
   date and time picker in the business time zone, primary "Keep this time"); after the server held the time, an info
   notice and a primary `ShareLink` "Send the link" with a ready message. Identifiers `bookingRequest.suggestButton`,
@@ -527,6 +700,18 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
 - **4.3 ClientEdit, "Delete data"** (`ClientDeleteDataRow`): a coral `ActionRow` under Merge, a destructive
   confirmation ("Delete the data of Ana?") and an error alert; after it the Clients stack returns to the list.
   Identifiers `clientEdit.deleteDataRow`, `clientEdit.deleteDataConfirmButton`.
+- **3.2 Appointment, "Edit"** (`EditAppointmentView`, D62-7 / WORK-07): a toolbar button while the visit holds its time
+  opens a native form sheet: the service (a picker of active services; a visit her booking page holds shows its service
+  read-only with a footer: "The client booked this service through your link" for a link visit, "This visit is already
+  on your booking page" for one she booked herself), its length, a warning when a longer service runs into another visit
+  (Save stays off), the time with "Change time" (hands over to Reschedule), and her private note with a lock header
+  and "Only you see this note" footer. Save in the toolbar. Identifiers `appointment.editButton`,
+  `appointmentEdit.*`.
+- **4.3 Merge, "Choose what to keep"** (`ClientMergeConflictsView`, CLI-03): pushed in the merge sheet only when both
+  profiles have a different name, phone, e-mail or birthday; one native inline picker per field (the kept profile's
+  value chosen at first), a destructive "Merge profiles" button and a "cannot be undone" footer. Without a conflict the
+  plain confirmation stays. Identifiers `clientMerge.conflicts`, `clientMerge.conflict.<field>.kept|merged`,
+  `clientMerge.conflicts.mergeButton`.
 - **7.7 Privacy, "Booking form key"**: a neutral `MoreRow` at the end of "Where your data lives" with the key id the
   booking form shows in its footer (`privacy.inboxKeyRow`), hidden while the vault is locked.
 - **Booking page error "key mismatch"**: `PublishFailureNotice` with Try again, when the page serves a form key that is
@@ -565,11 +750,35 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
   link "Send the message on WhatsApp" (`wa.me` with the prefilled message). WhatsApp opens on the client's tap only:
   an automatic jump after the network call is blocked by in-app browsers and would lose the page. Identifiers
   `reference-card`, `reference`, `request-expires`, `send-whatsapp`.
+- **Bk-10, verified request** (WEB-08): under "Request sent." a `well` section with one line ("Your request already has
+  a personal link…"), the `PersonalLink` block (shown in full, Copy link) and a secondary "View your request" that
+  opens `/m/<token>`. Identifiers `request-link`, `personal-link`, `view-request`.
 - **Bk-5 for a returning client**: with a trusted device for the same address the "Send verification code" button
   goes straight to Bk-7 (no visual change); when the server wants the code after all, Bk-6 opens as usual.
 - **Bk-9, "Forget this device"**: only when this browser keeps a trusted-device token for the page, a centred meta
   line ("This browser remembers your email…") with a link-button under "My data"; after the tap a quiet notice
   "Done. Next time this browser will ask for a code." Identifiers `forget-device`, `device-forgotten`.
+- **Client pages, wave 4 (w4-web, 2026-11-26, `docs/agent-notes/w4-web.md`)**: the Expired page of a known link offers
+  "Go to the booking page" and honest text instead of a dead end (WEB-05). Bk-9 has "Book your next visit" with Book again after a
+  completed or missed visit too (WEB-06), "Will you be there?" is the question and two buttons, with contact pairs only
+  for a contact the booking lacks (WEB-12), a reload notice "This appointment changed while the page was open." when an
+  action meets a changed booking (WEB-18), and running-late chips that wait while a report is on its way. Cl-9 and
+  Cl-3 pick a day on the free-days month calendar over the whole window (WEB-10); Cl-3 "No free times" carries the
+  message button. A dimmed Continue explains on tap (WEB-17). Bk-8 / Bk-10 survive a reload (WEB-16); Cl-7 keeps
+  "Request sent" on reload (WEB-19). Bk-11 rows of a waiting request carry "Waiting for approval", and "Nothing found"
+  has a Book button. Bk-1 with no service shows a calm well line and no Book button. Bk-10 at the no-show limit says
+  "{name} confirms this booking personally" (JOURNEY-06), and its "Why" text names missed appointments only when they
+  are the cause (JOURNEY-20). On the iPhone, the 3.7 count card says "This visit is not on your booking page, so the
+  page does not count it." for a visit the page does not know (JOURNEY-10).
+- **Accessibility beyond AA (w5-axw, 2026-11-26, `docs/agent-notes/w5-axw.md`)**: one help slot at the end of main
+  (`help-slot`) holds the Questions row, a secondary "Message {name}" and the calm no-number line on every page (3.2.6);
+  messaging stays in the bar only when it is the page's primary action. Bk-4 has a foot-note under the times saying the
+  time is kept for a few minutes and nothing typed is lost (`hold-note`, no countdown). Forced colours: chosen chips,
+  slots, days, options and segments use Highlight / HighlightText, disabled ones GrayText, every choice keeps a border;
+  the brand mark keeps its colours. Reduce Transparency: the sheet backdrop is a solid scrim with no blur. The page
+  scrolls a focused field clear of the sticky bar, and the focus ring is 3:1 on every surface (hero ink on the hero).
+  E-mails: light and dark schemes from the web tokens, 14 px minimum, buttons instead of bare addresses ("Change or
+  cancel", "Choose a time").
 
 ### Smart slots (D56)
 
@@ -581,6 +790,47 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
   `serviceEditor.processingStartMenu`; "Right away" for 0). The menus offer only processing that fits the visit, and
   shortening the visit moves processing earlier, then shortens it, then turns it off (`ServiceRules.fittingProcessing`),
   so the form can never hold a shape the server rejects. Footnote: clients never see this time in the length or price.
+- **Business settings flow pass (flow-settings, 2026-11-25)**: every readiness row of the booking page opens the screen
+  that fixes it ("Offered services" → Services, new "Your hours" → Availability, with "Suggested hours…" while the
+  starter week is untouched; `bookingSettings.requirements.{servicesRow,hoursRow}`); with no active service the link
+  card's main button is "Add a service" (`bookingSettings.addServiceButton`) instead of a Go online that would fail;
+  once live, "View my page" (`bookingSettings.viewPageButton`, `shareLink.viewPageButton`) opens her page in the
+  system's in-app browser (`SafariView`, full-screen cover). A "How clients reach you" section holds "WhatsApp for
+  clients" (`bookingSettings.whatsAppRow` → `ClientWhatsAppView`: `clientWhatsApp.{numberField,saveButton,hideButton,
+  hiddenNotice}`), prefilled with her sign-in phone and published with the page (D62-1); Account calls its phone fact
+  "Sign-in phone". Notification settings show only switches that act: New bookings and Cancellations
+  (`notificationSettings.{newBookingsSwitch,cancellationsSwitch}`) are read by the server's pushes (SET-02,
+  `setNotificationPrefs`), with one line under them on what always comes (`notificationSettings.fromPageNote`:
+  requests, changes, anything about today's visits); inside quiet hours the server's alerts arrive silently, a client
+  running late and today's visits still ring; Client check-ins and Follow-ups due raise local alerts. AI settings hide Voice notes, Organize with the assistant and Delete recordings (D62-11).
+- **Settings and setup, wave 3 (w3-settings, 2026-11-25)**: Account hides "Sign-in phone" for an Apple account with
+  no phone. Setup's About you asks "WhatsApp for clients" (optional, `onboarding.about.whatsAppField`, prefilled with
+  a phone sign-in). Back on About you asks "Use another Apple ID?" / "Use another phone number?" (`onboarding.leaveConfirmButton`)
+  before it signs her out; Ready has a Back (no place in the progress bar) and its booking-link card
+  (`onboarding.ready.linkCard`) says going online in More, Booking page is next, plus WhatsApp for clients when
+  none. Share your link: saving a new address for a published page asks first (365-day redirect). The two policy
+  screens go back to each other instead of stacking. Swiping a day off asks first. More's clients section has
+  "Import contacts" (`more.importRow`); Integrations' Instagram row opens Share your link. Language and region has a
+  "Time zone" section (native menu, `languageRegion.timeZoneMenu`) and, with unsaved changes, Cancel with a
+  discard dialog in place of Back. With a plan, the delete-account sheet says Apple bills Bello Hub Pro and offers
+  Manage subscription (`deleteAccount.subscriptionNotice`, `deleteAccount.manageSubscriptionButton`). When
+  confirmed online visits are still to come, the offer step says how many will be cancelled and that each client
+  gets an e-mail (ENTRY-04, a warning notice `deleteAccount.upcomingNotice`, count from `previewAccountDeletion`;
+  nothing when there are none or the server cannot say).
+- **Business settings, wave 4 (w4-settings, 2026-11-26)**: Availability asks before a change leaves booked
+  appointments outside her hours (closing a weekday, shortening a day, a day off): `ClosingHoursReviewSheet` (inline
+  title "Already booked", `availability.review.{visit.<id>,move.<id>,saveButton,cancelButton,empty}`) lists
+  them with client, day, time and service, each with a tertiary Reschedule; "Save my new hours" keeps the rest
+  booked, Cancel keeps her hours. The six catalog editors (service, add-on, product, credential, quick reply, record
+  field) cannot be swiped away with changes and ask "Discard your changes?" on Cancel (`discardChangesDialog`,
+  `<editor>.discardButton`); deleting a service starts with how many upcoming appointments use it. Record fields: a
+  trailing swipe "Answers" (`recordTemplate.answers.action.<key>`) on a profession field opens Suggested answers
+  (`FieldAnswersSheet`: swipe to delete, Edit to reorder, "Put back the suggested answers"); the empty state has Try
+  again. Add-ons and Credentials show an info notice past 30 and 20 (`addOns.limitNotice`, `credentials.limitNotice`).
+  Help answers end with a link to their screen (`help.link.<topic>`). Without a plan, the Plan hero and More's plan
+  row read "x of 10 free registrations used" (`plan.registrations`); a plan bought in the paywall closes it. A
+  message or a quick-reply preview without a page online carries no link and says so (`messageClient.linkNote.none`,
+  `quickReplyEditor.noLinkNote`).
 - **Booking settings, "Booking rules"** (since routine item 10 both under "More options", see below): a "Start times" menu row (`bookingSettings.slotStepPicker`:
   Every 10, 15, 20, 30, 60 min, "Match the service" last) and a "Keep my day compact" switch with its hint
   (`bookingSettings.compactToggle`, on by default). Same `MenuPickerRow` and `ToggleRow` as the rows around them.
@@ -596,6 +846,11 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
 - **Web Bk-4, Cl-3 rebook and Cl-9 reschedule** (`SlotChoices`): the same "Show all times" link
   (`data-testid="show-all-times"`, `link-button` style, 44 px tall) under the time list; a time already picked from
   the hidden ones keeps the list open.
+- **Web Bk-4 calendar while free times load** (w3-webcal, 2026-11-25): loading never looks like "no free time". Days
+  from today on keep full color at regular weight, are not tappable yet and carry no "unavailable" label; past days
+  stay dim; the grid is `aria-busy` and a `role=status` line under it says "Looking for free times…"
+  (`cal.loading`); the days pulse gently only without Reduce Motion. The service step fetches the month's free times
+  when she picks a service (in-memory, 60 s, used once), so the calendar usually opens lit.
 - No new tokens.
 
 ### Routine simplification, items 9 to 11 (2026-10-11, `routine-b`)
@@ -693,7 +948,8 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
 - **Home (item 4).** "New appointment" is a toolbar button (title and icon) in the navigation bar, one tap away on
   every day. Order: greeting; next visit hero or the clear-day `EmptyState` (no button of its own now); **Today**
   (`HomeTodayCard`: booking requests to answer, which switch to Alerts; reminders ready to send; visits to finish
-  closing; the notification offer, only while the system was never asked and a visit is coming); the rest of today;
+  closing; the notification offer, only while the system was never asked and a visit is coming or her page is online,
+  `NotificationOfferCard`, the same words on the booking page screens); the rest of today;
   **To reach out** (`HomeReachOutCard`: the first two clients with their reason, and "See everyone" with the count);
   the week row (`HomeCountRow`, open slots). Removed: the three tiles, the follow-ups card, the win-back link, the
   "Reminders ready" list and the quick actions section (every destination is still reachable).
@@ -808,17 +1064,315 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
   the actions follow the record's state (Register visit, Continue record, Open record). "Mark completed" never
   finalizes a record; with nothing written it asks "Register now" or "Later". Before you start shows only what was
   written: "Remember today" (rose wash), the last visit card and technique, products, result and reaction.
-- **Home and Alerts**: "To follow up" (Home, three rows, then "See all in Alerts") and "Records to complete" (Alerts,
-  every one) list completed bookings of the last 14 days with nothing written and drafts, one line per visit. An
+- **Home and Alerts**: "Visits to close" (Home three cards then "See all in Alerts", Alerts every one) lists past
+  visits of the last 30 days still booked or confirmed (`VisitsToClose`), each with Mark completed, No-show (sheet)
+  and Cancel appointment (sheet). "To follow up" (Home, three rows, then "See all in Alerts") and "Records to complete" (Alerts,
+  every one) list completed bookings of the last 14 days with nothing written and drafts, one line per visit.
+- **Visit form, booking link**: opened without a booking (profile, Home, Alerts), the form links itself to the one
+  booking of that client that has started today or starts within the hour ("Linked to the booking at 15:00 · Glow",
+  "Not this booking"); when several fit it asks "Which booking is this visit?" (chips, "None of these"). Visit detail's
+  menu offers "Link to a booking" (a confirmation dialog of that day's bookings with no record) for a record without
+  one, also once locked (the link changes no word of it).
+- **Before you start**: the bottom bar offers Register visit (or Continue a draft) from an hour before the start,
+  primary until the visit can be marked completed, then secondary above Mark completed.
+- **Accessibility identifiers on containers**: a section identifier goes on a `.contain` element (or before a
+  `safeAreaInset`), so the buttons inside keep their own identifiers (Before you start, the record's Info and History
+  sections, the visit's Change history).
+- **New appointment with no active service** (WORK-05): under "No active services" an "Open Services" secondary button
+  opens Services in a sheet with Done; back from it the sheet reloads and a service switched on or added is offered at
+  once, so a new professional is never stuck.
+- **Closed visits** (WORK-06): a cancelled or missed visit leads with "Book a new time" (New appointment for the same
+  client and service). For 15 minutes after she closes a visit, a text link "Undo completion" / "Undo no-show" / "Undo
+  cancellation" reopens it; for a cancelled link visit the undo restores the booking on the server
+  (`restoreBookingByOwner`) and e-mails the client "bookingRestored".
+- **Hand-offs into New appointment** carry a `NewAppointmentPrefill`: "Book return" on the Saved step opens on the
+  visit's service at the suggested day, rounded to the quarter hour; the incident's "Book a check visit" opens a
+  reaction check for the incident's visit service.
+- **Saved step**: when the record's booking is still open and has started, a card says so and offers Mark completed
+  (never automatic); after it, "The booking is marked completed." Then `SavedFollowUpCards`: after a reaction she
+  noted, a card "You noted a reaction at this visit." with "Log a reaction", "Book a check visit" (secondary) and
+  "Remind me tomorrow" (tertiary, only with notifications allowed; then "Reminder set for tomorrow morning."); for a
+  visit with a booking, "Send this service's aftercare and a check-in link." with "Send aftercare" (secondary) opens 3.6 on the Aftercare reply, with the service's aftercare
+  text (`{aftercare}`) and the check-in link. Ids `treatmentFlow.saved.sendAftercare|logReaction|bookCheck|
+  remindTomorrow|reminded`. An
   optional evening notification says only a count.
-- **Options**: "+ Add" chips on techniques, products, her fields' choices and the client's preferences, sensitivities
-  and recurring requests open `OptionAddSheet` (suggestions while typing, create and select, "Only this time" or "Save
+- **Client knowledge (4.4)**: the private note, then four lists: allergies (first, rose chips on the profile; they feed
+  the allergy notices on the profile, the appointment, Before you start and the export), sensitivities, preferences
+  and recurring requests.
+- **Options**: "+ Add" chips on techniques, products, her fields' choices and the client's allergies, preferences,
+  sensitivities and recurring requests open `OptionAddSheet` (suggestions while typing, create and select, "Only this time" or "Save
   to reuse"). More → Personalization renames, reorders, archives and restores; written records keep their words.
 - **Documents**: four parts, private documentation, sent by the client, sharing with the client and portfolio use; a
   consent can name the visit it belongs to.
 - **Record fields**: "Needed to finalize" (never blocks a draft) and "Only for…" services per field.
 - **Welcome**: "Organize your agenda. Follow every client." with a sample record card; voice and the assistant are
   shown as optional, never as active.
+
+### Daily work, wave 3 (2026-11-25, `docs/agent-notes/w3-work.md`)
+
+- **Patch tests**: each saved row is a button (chevron, hint `health.patch.openHint`) that opens the patch-test sheet
+  on that test, titled "Edit patch test", with every field as saved; Save changes stays off until something changes.
+- **Incidents**: rows in the record history and on Visit details open **Incident detail** (`RecordRoute.incidentDetail`,
+  sheet): severity chip, what / area / what she did / the visit, the **Follow up** toggle (her to-do, still editable
+  after the 24-hour lock), "Message {name}" (primary) and "Book a check" (secondary). A pending follow-up shows the
+  chip "To follow up" on the row. Saving with Follow up on schedules a generic reminder for tomorrow at 10:00 when
+  notifications are on; without them the toggle subtitle says it only marks the note.
+- **Edit appointment**: add-ons (toggles) and guests (name fields, Remove, "Add a guest", up to 4) next to the
+  service; the length row follows. On a visit the booking page holds, the footer says the change reaches it.
+- **Send health form**: in the record's menu and, on the appointment, under the pre-visit checks when there is no
+  health form or one is due for review (`.belloSecondary`). The client-message sheet carries the client's own form
+  link; with none it shows an info notice ("No link for the form yet") with the next step and no send button.
+- **Aftercare message**: only her service's aftercare text; with none, an info line under the preview for her eyes
+  ("This service has no aftercare text…"). The check-in line goes when the visit has no check-in link.
+- **Running late**: from 30 minutes each row has "Reschedule" (opens 3.4 over the sheet).
+- **No-show done**: "Book a new time" (primary), "See no-show history" (secondary), Done (tertiary). A closed visit
+  says it is already closed.
+- **Calendar**: an empty or closed day and an empty week show "Add an appointment" (chip).
+- **Visit form, locked**: "Open visit details" (secondary) under the locked notice.
+- **Clients, no matches**: "Look in Archived" (when archived clients match the search), "Clear search", or "Show all"
+  on a chip that leaves no one.
+- An undo tapped after its 15 minutes says "This can only be undone right after the change."
+
+### Clients and records, wave 4 (2026-11-26, `docs/agent-notes/w4-clients.md`)
+
+- **Record, next step (CLI-20)**: the primary button follows the day (`ClientRecordNextStep`): "Register visit" on the
+  day of her visit; "Message about next visit" (opens that visit's quick replies) when one is booked; otherwise "Book
+  next visit". "Register visit" stays beside it as a secondary button. A client never seen, with the booking link set
+  up, also gets "Send your booking link" (tertiary).
+- **Shortcuts that act (CLI-07)**: the "Not back" strip on Clients opens Win back (chevron, hint); each session
+  plan card opens its plan (4.8, `ClientPlansSection` from w4-plans); the no-shows chip and the Habits no-shows row
+  open the no-show history; "Online booking stopped" and "Archived" chips open Edit; the Info "Next" tile opens the
+  appointment. Each tappable chip carries a chevron and a 44 pt target; the others stay labels.
+- **Client rows (CLI-24)**: native `swipeActions` and the same buttons in a `contextMenu`: Book, Message, Call (Call only
+  with a number that dials). Archived rows have none. Fills from `SwipePalette` (`primary`, `positive`, `calm`).
+- **New client (CLI-18, CLI-19)**: from the Clients tab, "Save and book" (secondary, under Save) saves her and opens New
+  appointment over her record. The empty list offers "Share your booking link" (tertiary). The client picker of
+  Register visit starts with "New client"; saving her picks her.
+- **Message (CLI-21)**: the hero Message button is always there; the general message sheet shows her quick replies
+  that need no visit as chips above "Your message".
+- **Photo viewer (CLI-09, WORK-11)**: `fullScreenCover` from the record's Photos and from Visit details: page `TabView`,
+  pinch and double-tap zoom (1x to 4x, a jump under Reduce Motion), "2 of 5" title, kind, day, a "Who can see it" menu
+  (sharing needs a photo consent, D2) and Share in the toolbar for a shared photo with a consent; the share sheet
+  never offers the camera roll and the temporary file goes when it closes.
+- **Health form row (CLI-08)**: a button with chevron that opens Health and consents on that form's answers; with
+  several answered forms a "Form" menu picks one.
+- **Consent / paper form (CLI-15)**: "Scan paper" (VisionKit document camera; one page a photo, several a PDF) beside
+  the library and files; Close and the swipe down ask before dropping changes. A health form says "Save form" /
+  "Delete form".
+- **Knowledge (CLI-17)**: each entry is a text field, fixed in place; one emptied is dropped on Done. Title "What you
+  remember".
+- **Reaction note (D70, JOURNEY-14)**: Incident detail has Edit for 24 hours after saving (severity chips and the three
+  fields; Cancel / Save changes in the toolbar, swipe-down off while editing) and a lock line: "You can change this note
+  until …" or "Kept as written…". Follow up off cancels the check-in reminder when no other note of hers asks for one;
+  on sets it for tomorrow 10:00 when notifications are allowed.
+- **Delete her data (CLI-12)**: the confirmation names her appointments still to come and the next one, and says they
+  are deleted without telling her unless she cancels them first.
+
+### Treatment plans, wave 4 (2026-11-26, `docs/agent-notes/w4-plans.md`)
+
+- **4.8 Treatment plan** (D62-9, WORK-01), pushed from the client record: "New treatment plan" in the record's menu
+  (`clientRecord.menu.newPlan`) or a plan card. A new plan is its form, then the timeline the numbers would give; a
+  stored plan shows the timeline first, then "Details" and the form. Fields: Service (native menu picker with "No
+  service", `sessionPlan.servicePicker`), Plan name (optional, prompt "Legs, spring"), steppers for Number of
+  sessions (2 to 30), Time between sessions (1 to 26 weeks) and Sessions already done (counted as done, "Before the
+  plan" in the timeline), Notes (sealed, `BelloNoteField`), Remind me to rebook (`ToggleRow`). One primary per
+  state in the bottom bar: "Save plan" / "Save changes" while editing, "Book session n" (`sessionPlan.bookButton`)
+  when the saved plan runs. Finish, Stop (confirmation dialog) and Resume live in the toolbar's ellipsis menu
+  (`sessionPlan.menu`); an all-done plan shows an info notice with "Mark as finished", an ended one an info notice
+  with "Resume plan". Timeline rows (`sessionPlan.step.<n>`, one VoiceOver element each): done (sage check, the
+  visit's day), booked (sage calendar, day and time), next (rose clock, "Around <day>"), later (ink2). The app
+  suggests no number of its own: the weeks start at the service's follow-up interval when it has one.
+- **Client record**: `ClientPlansSection` replaces the single card: a tappable sage card per running or all-done plan
+  (`clientProfile.plan.<id>`, hint "Opens the plan"), and finished or stopped plans folded in a native
+  DisclosureGroup "Past plans (n)" with one row each ("Finished · 4 of 6 done").
+- **New appointment**: a "Treatment plan" section with a native menu picker (`newAppointment.planPicker`, "Not part of
+  a plan" first, each plan as "Legs · session 3 of 6"), only when the client has a plan running; choosing a plan
+  takes its service. Opened from "Book session n" or a plan's queue row it starts on the plan, its service and the
+  plan's day (a past day opens today).
+- **Visit form**: `VisitPlanCard` above the fields when the client has a plan: picker and "Session n of N" in sage;
+  read only once the record is locked. Visit details: a sage row "Legs · session 3 of 6" (`visitDetail.plan`) that
+  opens the plan. Appointment and Before you start: the plan row says the visit's session, or "next is session n of
+  N" for a visit in no plan.
+- **To reach out**: a plan's session due with nothing booked is a return row ("Legs: session 3 of 6 is due, and
+  nothing is booked for it."); its Book opens New appointment in the plan.
+- **One-client export**: a "Treatment plans" section (with the treatments): name and service, "4 of 6 sessions done ·
+  every 4 weeks", start, how it ended; her notes only where internal notes are allowed.
+- No new tokens or components.
+
+### Daily work, wave 4 (w4-work, 2026-11-26, `docs/agent-notes/w4-work.md`)
+
+- **Calendar**: coming back from a visit keeps the week (no skeleton). A visit block whose move was refused or that is
+  not on the booking page carries an amber mark; VoiceOver reads what it means. A tap on a blocked band (day, list or
+  week) opens **Block time** on that block ("Edit blocked time", Save changes, Remove block). The menu has
+  **Blocked time**, a live list of the blocks ahead (empty, loading, error).
+- **Block time**: "Keep them" is the first choice and the default; "Several days in a row" sets From and Until (up to
+  180 days). When visits were canceled, done lists each client with "Open WhatsApp" (row marked Opened), not one sheet
+  per client.
+- **Cancel**: an optional private reason (vault only, shown on the canceled visit), "Reschedule instead" (secondary)
+  before confirming, and on done a link offering the freed time to the waitlist.
+- **Calendar at accessibility sizes** (w4-calfix): a visit in the week list (the week at AX sizes) has the same long-press
+  menu as on the grid and the day list (Reschedule, Cancel); it is the shared `VisitListRow`. When the date and its
+  buttons do not fit one row (English at AX5), Today, previous and next go under the date instead of pushing the
+  tab wider than the screen.
+- **Reschedule**: a taken time turns the button into "Choose another time", which scrolls back to the times; done
+  always offers "Message {name}" first, then Done.
+- **This week**: day rows and "Visits left today" open that day in Calendar (tile labels are sentence-case labels of their own, never fragments read with the number), "Open slots" scrolls to the free times, a
+  waitlist tile shows when someone waits; arrows for the week before and after, and "Back to this week".
+- **Visit form**: closing after a failed last save asks ("Your last change is not saved": Try again, Close without
+  this change, Keep writing). A failed save for next time shows in the notice.
+- **Before you start**: the service's photo reminder as a notice; "No consent" and "No patch test" open the client's
+  health on that form.
+- **Follow-ups**: Book keeps the service of the last visit. "Your day" opens Calendar on today; "Running late?" on Home
+  only for a visit today. A client both due and away for months is one Not back row.
+- **Closing the day** (JOURNEY-04): the evening notification "Close your day" counts the day's visits still open plus
+  the records owed, after her last visit and never before 19:00, and lands on Visits to close; visits to close and
+  records owed count in the Alerts badge; an unclosed visit stays listed for a year.
+- **Message sheet** (JOURNEY-13): Aftercare chosen before the booked end shows an info line under the preview with the
+  time the check-in link can go.
+
+### Home and Alerts, wave 4 (2026-11-26, `docs/agent-notes/w4-home.md`)
+
+- **Suggested times and waitlist offers** live in the inbox snapshot until they expire: 2.10 shows a held suggestion
+  with "Send again"; Alerts lists held suggestions in Requests (no badge); the waitlist board lists more open times,
+  offers the person's own service, "Offer a time" (sheet) for people no open time fits, and "Offer again" after a
+  hold ran out. Home "Today" has a waitlist row when an open time fits someone not offered yet.
+- **2.11 Reschedule request**: a line under the asked time says whether it is free, overlaps another visit or a
+  blocked time; when it is taken the primary is "Choose another time" (Reschedule of her visit). A request the server
+  closed, or whose visit was canceled or moved, says so and has no Accept / Decline.
+- **Booking activity cards**: Open plus a follow-up: Reply (running late), Offer the time (a cancel the waitlist
+  fits), else Message.
+- **Booking request card (Alerts)**: "Not verified" and the expiry in its message.
+- **Home**: one booking request opens itself; reach-out rows do the queue's main action (chevron and hint); pull to
+  refresh also syncs the inbox and the mailbox.
+- **Check-in card**: quotes the option the client tapped, in the web's words ("Feeling: “Irritated”").
+- **Data request card**: "Received … · answer by …" only where the deadline is verified (D73: 15 days in Brazil, one
+  month in the EU/EEA and the UK); for any other business country "Received … · answer as soon as you can", no date.
+  The steps taken (export opened, data deleted, chat opened); "Tell {name}" (`.belloSecondary`, a WhatsApp chat with
+  the answer ready) after the export of a copy, and for a deletion only once the server confirmed it (D74): while the
+  server deletion waits in the outbound queue, the deleted line reads "Data deleted from this iPhone · deletion
+  finishes when you're back online"; if the server refused it for good, "Data deleted from this iPhone · the booking
+  server could not delete it" with Try again (`.belloSecondary`, `alerts.mailbox.<id>.retryDeletion`) under it. The card
+  stays after a deletion until Mark as handled. Privacy, Clients' data lists
+  "Data requests you answered" (kind, received, answered).
+- **Export all**: two more rows say it holds health forms, consents, patch tests and reactions, and services,
+  products, credentials and messages.
+- **Setup, About you**: a "Welcome back" info notice when the server knows the account, with "How to restore a
+  backup" (Apple's article). D102: while the vault syncs with an iCloud account, the notice says the records come
+  back from iCloud on their own, with a spinner row "Looking for your records in iCloud"
+  (`onboarding.welcomeBack.looking`); once her profile has arrived, an info notice "Your records are back"
+  (`onboarding.welcomeBack.found`) and a secondary button "Open my workspace"
+  (`onboarding.welcomeBack.openRecords`) that ends the setup on that workspace without writing anything; Continue
+  stays the step's primary action. Signed out of iCloud, the notice names iCloud and a backup as the two ways back.
+- **Plan / paywall**: "Payment failed" (billing retry) with "Update payment" as the primary and no plan cards;
+  "Plan refunded" with the cards again; a pending purchase keeps its notice when Plan opens again.
+
+### Daily work and records, wave 5 (w5-japp1, 2026-11-26, `docs/agent-notes/w5-japp1.md`)
+
+- **Edit appointment, Treatment plan** (FT-02): a native picker section between Guests and the time, the same as New
+  appointment's ("No plan" first; "Legs, spring · session 3 of 6"). Shown when the client has a running plan or the
+  visit is in one (an ended plan stays offered while the visit is in it). Choosing a plan does not change the booked
+  service; the link stays on the iPhone and the booking page never hears of it.
+- **Calendar, day**: a day with visits that is open and not over shows "Tap a free hour to book it." (meta, `ink2`)
+  above the timeline; an empty day says "Nothing booked this day." over its Add button (no tap hint there: the list at large sizes has no hours). Not shown in the accessibility-size list, which
+  has its own Add button.
+- **Calendar, accessibility fixes (AX-F1, `docs/agent-notes/w5-axf1.md`)**: the toolbar's way to Week at a glance is
+  the word "This week" (`weekGlance.title`, the screen's own title), no longer a lone sparkle; a free working hour of
+  the day timeline carries a quiet "+" (13 pt, `ink3`, the 3:1 icon token; hidden from VoiceOver, whose hour row
+  already says "Add an appointment at 10:00"); a completed visit and a no-show always show their status symbol
+  (checkmark, triangle), so they differ by shape and not only by wash; the other statuses keep it for Differentiate
+  Without Color. Week-grid blocks are never under 24 pt on either side (`WeekBlockGeometry`): overlapping visits that
+  do not fit side by side at 24 pt fan out across the column, each later one drawn over the one before. Running late's
+  Open WhatsApp and Reschedule answer in their whole 44 pt frame; the calendar and week-glance arrows and the guest
+  remove button show the Large Content Viewer.
+- **Camera denied**: the text says what she wrote stays saved as a draft even if Bello Hub restarts (iOS may restart
+  the app when the camera permission changes); Open Settings saves the visit first, and the permission is read again
+  when she comes back, so an allowed camera opens without a relaunch.
+- **Before you start / pre-visit checks**: "{service} does not ask for a patch test." is neutral (`ink2`, info icon),
+  like the contraindication "nothing matches" line: a fact of her catalog, never a green clearance.
+- **Record fields, "Ask this field for…"**: a switched-off service the field is set for stays listed (checked, with
+  "Switched off" under its name) and named in the row's summary, so saving the sheet keeps it; the visit form does not
+  ask the field at other services meanwhile. A deleted service still stops narrowing the field.
+- **Visits to close, Mark completed, No-show and their Undo** look the same; for a visit from her link they now reach
+  the booking page too (`closeBookingByOwner`, JOURNEY-04), through the outbound queue like her other link changes.
+
+### Settings and account toasts, wave 5 (w5-ts5, 2026-11-26, `docs/agent-notes/w5-ts5.md`)
+
+Toast T5 (docs/plans/toasts.md S01-S69). The pattern every settings screen follows: a sheet that closes says what
+was kept (`showOnReturn`, the sheet has `.toastHost(inPresentation: true)` so the pill lands on the list); a change
+the screen shows in place is only announced to VoiceOver with the success haptic; an autosave control (switch, picker,
+rule) that fails goes back and shows "Couldn't save that change" with Try again, which applies the same value again
+(`ToastService.showSaveFailed`, shared words in `Models/Feedback/SettingsToastText`), instead of the notice at the top
+of a list she may have scrolled away from. Previews and tests without a toast service keep the old notice.
+
+- **Availability (6.5)**: "Hours saved", "Break saved", "Day off saved" after the sheet; "Break deleted" and "Day off
+  deleted" from their sheet with **Undo** (the same break back in its place, the same day off again); a swiped day off
+  was confirmed, so no Undo. A failed save keeps the sheet open with its problem toast. The closing-hours review
+  closes only when the hours were saved ("Hours saved · booked visits stay"; "Couldn't save your hours" otherwise).
+  When her booked visits cannot be read, the change is not saved blind: "Couldn't check your booked visits", Try again.
+- **Services (6.1) and Add-ons (6.3)**: "Service saved" / "Add-on saved" after the form; a confirmed delete says
+  "Service deleted" ("· booked visits stay" when visits use it) or "Add-on deleted", no Undo. List switches, drags and
+  deletes that fail are problem toasts with Try again; inside the form the error stays in the form. The delete dialog
+  says "We couldn't check your booked visits…" when the count could not be read, instead of reading as none.
+- **Account (7.1)**: Save and Copy link are announced ("Saved", "Link copied"). The delete step warns when the online
+  visits could not be counted; Manage subscriptions that cannot open is a problem toast on the sheet.
+- **Booking page (6.7)**: Copy link, Go online ("Your page is online"), Take offline, "Bookings open again" are
+  announced; the pause sheet gives "Bookings paused" with **Undo** (opens bookings again); rules, return date and the
+  policy screens (6.15, 6.16) use the autosave pattern. Where you work, WhatsApp for clients and Share your link
+  announce their saves; WhatsApp says "Couldn't save the number" when its phone rules cannot be read. Share your link
+  opened from More shows its read error with Retry.
+- **Credentials (6.10)**: "Credential saved" / "Credential deleted" land on the list; the registration number says
+  "Saved"; the switch and the field use Try again; the editor sheet hosts its own problem toast.
+- **Export all (7.8)** announces "Your export is ready"; an unreadable health-form catalog fails the export (the notice
+  and Prepare are the retry) instead of exporting blank answers. **Help**: "Address copied". **Integrations**: Apple
+  Calendar on is announced only with full access; a refused write or removal is a problem toast with Try again.
+  **Language and region**: "Saved" is announced; if her hours stay in the old zone, "Hours didn't move to the new time
+  zone" with Try again. **Notifications**: the autosave pattern. **Personalization**: Archive gives "Archived" with
+  **Undo**. **Plan**: "Plan active", "Purchases restored" announced; Manage that cannot open is a problem toast.
+- **Quick replies (6.9)**: Save and Reset announced; "Quick reply deleted" after the sheet. **Record fields (6.13)**:
+  the autosave pattern (Try again keeps the profession it was made for); "Answers saved", "Suggested answers are back",
+  "Field saved", "Field deleted"; a failed services read shows an ErrorNotice with Retry. **Backup key (7.9)**: "Couldn't
+  prepare the file" (the words are never in a toast). **Tags (6.12)**: "Tag saved", "Tag deleted"; Cancel asks before
+  dropping typed changes. **Locked**: "Couldn't open a mail app". **Other workspace**: "Erased · you're starting fresh"
+  on the setup that replaces it.
+- **Publish failures (S69, `Screens/Shared/Toast/PublishFailureToaster`)**: when a publish that carried her change
+  fails, "Your booking page didn't update" with Try again shows wherever she is (`showResult`, so it waits behind an
+  Undo). Never for the resume at launch or the automatic retries of the same payload
+  (`PublishChangeFailures`), and not on Booking page and Share your link, which show it in place
+  (`.publishFailureShownInPlace()`).
+
+### Daily work toasts (TS-02, w5-ts2, 2026-11-26, `docs/agent-notes/w5-ts2.md`)
+
+Rows W01 to W64 of `docs/plans/toasts.md` section 2.1, with the rule of section 1.17. Words live in one owner per
+area: `AgendaToast` (Calendar, Appointment and its sheets, Visits to close), `TreatmentToast` (visit form),
+`RecordToast` (record screens). No toast names a client, a service, a time or anything from a record.
+- **Hosts**: every agenda sheet (`agendaSheet`), every record sheet (`recordSheet`), the treatment flow cover, the photo
+  viewer cover, and Visit details' "Set visit day" and correction sheets draw their own toasts
+  (`.toastHost(inPresentation: true)`); a sheet that closes on save lands its toast on the screen beneath.
+- **Pill with Undo** (6 s, 12 s with VoiceOver): "Visit completed" after Mark completed in Visits to close and Before you
+  start (Undo reopens; the 15-minute link on the appointment stays the lasting path); "Photo deleted" on the visit form
+  (Undo saves the same photo again).
+- **Pill, done**: Edit appointment "Saved" (sent, "Saved · the client gets an email", for a new service on a link
+  visit), "Kept at the current time", "Draft kept", "Draft deleted", "Photo updated" (visit form), "Saved for next
+  time", "Visit day changed", "Linked to the appointment", "Correction added", "Photo moved to the visit".
+- **Pill, sent**: undoing her cancel of a link visit ("Reopened · the client gets an email").
+- **Working, then its result** (W19, the appointment's "Try again" for a visit made by hand): "Adding it to your
+  booking page…" becomes "On your booking page" (sent), "It goes out when you're online" (waiting) or "Couldn't add it
+  to your booking page" (problem, Try again).
+- **Problem pills** replace silent failures: a blocked band that is gone, an undo link tapped too late (replaces the
+  alert), a chat that cannot open, a count that cannot restart, no phone number for online booking, a plan or a
+  correction the vault cannot take, a plan link that failed (Try again), a photo that cannot be read or changed or moved.
+- **VoiceOver only** (`announce`, success haptic) where the screen shows the result in place: Marked completed (with a
+  record), Reopened, Marked as confirmed, Marked as sent, Chat opened, Forgiven, Count starts again, Plan saved /
+  finished / stopped / resumed, Photo saved, Photo added, Reminder set for tomorrow, Photo updated (viewer, history).
+- **Not toasts**: New appointment's "Appointment booked" step gets an amber line when her booking page does not hold the
+  visit yet ("Your booking page gets it when you're online." / "It isn't on your booking page yet. Open the
+  appointment to try again."); New appointment's Cancel asks "Discard your changes?" when she chose something
+  (`discardChangesDialog`, no swipe-away); Block time's edit says "The new time is blocked, but the old block is
+  still there" only when both are really there (otherwise the new one is taken back and "Nothing was changed" is true);
+  Export record stops with "We could not read the health form questions, so nothing was exported. Try again." instead
+  of printing empty answers.
+- **False successes fixed**: Running late and Block time's "tell" rows say "Opened" only when WhatsApp or Messages
+  opened, not when the share card appeared.
 
 ## Empty, loading and error states
 
@@ -831,9 +1385,9 @@ state (`Skeleton`), an empty state with the next action (`EmptyState`), and an e
 errors keep what is on screen and offer "Try again". Offline
 is a normal state: `OfflineBanner` informs and never blocks. S10: Plan (checking, none, active renews or ends,
 grace; offers skeleton; store error with retry; purchased, restored, nothing to restore, pending, failed notices),
-Export (idle, preparing, ready, error), Recovery key (masked, revealed, not recognized, no key, done), Delete account
+Export (idle, preparing, ready, error), Backup key (masked, revealed, not recognized, no key), Delete account
 (offer, confirm, deleting, done per outcome, error), Notifications (ask, denied, granted), Integrations (available,
-connected, denied in Settings, coming soon). D55: the consent list has an empty text inside its card; a document
+connected, denied in Settings; no "coming soon" row since D83). D55: the consent list has an empty text inside its card; a document
 that cannot be read or is above 10 MB shows an error in the sheet. Client records (2026-10-12): the record has empty
 lines per section (no visits, no photos, no documents), Visit details have loading, missing and error states, the
 visit form says when a draft is not saved and offers a retry, Organize photos and the client picker have empty
@@ -842,10 +1396,215 @@ states, Personalization has an empty line per list and an error alert for a dupl
 ## Accessibility
 
 - Icon-only buttons have `accessibilityLabel`. Cards combine their children into one element. Touch targets are at least 44×44 pt.
+  A text button answers in its frame, not in its line of text: the `frame(minWidth: Spacing.touchTarget, minHeight:
+  Spacing.touchTarget)` and a `contentShape` go on the label, inside the button (w5-axf2: "Edit", "Book", "Clear",
+  "Select all", the Plan's legal links). The treatment flow and the camera hold every control to 56 pt
+  (`Spacing.gloveTarget`, `.controlSize(.large)` on the flow; `ReachSize.glove` in its audit). Menus are `MenuRow`s.
 - Every string is localized (`SupportFiles/Localizable.xcstrings`, source language `en`, fourteen localizations, see
   `docs/07-LOCALIZATION.md`). Strings no native has read are `needs_review`.
 - Check light and dark, Dynamic Type to AX5, Increase Contrast, Reduce Motion and right-to-left before a feature is done.
 - `LocalizationScreenshotUITests` (Full plan) renders the key screens in all fourteen localizations at the default size
   with no clipped text, checks Arabic mirroring (first tab and back button on the right) and runs a double-length
   pseudolanguage; with `TEST_RUNNER_SCREENSHOT_DIR` it saves `<localization>-<screen>.png` for native readers.
-- Contrast: text 4.5:1, UI parts 3:1, measured by tests, never `.opacity` on text.
+- Contrast: text 4.5:1, UI parts 3:1, measured by tests, never `.opacity` on text; with Increase Contrast 7:1 and 4.5:1.
+- Display and motion settings (w5-axd, accessibility-excellence.md section 2.2 and 2.3). Each has a DEBUG hook so UI
+  tests can switch it (`AccessibilitySettingsUITests`), read through `EnvironmentValues` so the system setting and the
+  hook both count (`AccessibilityOverrides`):
+  - **Bold Text** (`-uiBoldText`): the bundled fonts step up a weight (Typography above).
+  - **Show Borders** (iOS 26's name for Button Shapes; `-uiButtonShapes`, `showsButtonShapes`): `belloTertiary` is
+    underlined; a plain text link built with `.buttonStyle(.plain)` adds `.buttonShapeOutline()` (a `fieldBorder` capsule, 3:1). The other variants already
+    have a fill or a border; system styles draw their own shapes. Its label takes `.plainLinkTarget()` (side padding,
+    44 x 44 pt minimum and `contentShape`), because a plain button answers only where its label draws.
+  - **Differentiate Without Color** (`-uiDifferentiateWithoutColor`, `differentiatesWithoutColor`): `StatusChip` swaps
+    its dot for the status symbol (`StatusStyle.symbol`: confirmed `checkmark.circle`, pending `clock`, next up
+    `arrow.forward.circle`, completed `checkmark`, attention `exclamationmark.triangle`), a selected chip gets a check
+    before its label, and a visit block in the calendar shows its status symbol. Selected days and options already
+    carry a ring or a check.
+  - **Prefer Cross-Fade Transitions** (`-uiCrossFade`) and **Dim Flashing Lights** (`-uiDimFlashing`): docs/09 section 6.
+  - **Smart Invert**: client photos (`DataImage`, so thumbnails, the viewer and before and after), the camera preview,
+    avatars and the brand mark ignore it.
+  - **Assistive Access**: `UISupportsFullScreenInAssistiveAccess` (Config/App-Info.plist); no dedicated scene.
+- Composed VoiceOver labels are built with `SpokenLabel.join(_:locale:)` (Models/Locale): the locale's list separator,
+  no " · " and no bidi isolate marks, durations spelled out by `Formatters.spokenDuration(minutes:)`. A visible line
+  with " · " is `Text(spoken:locale:)` (or `Text(verbatim:spokenAs:locale:)` when the spoken parts differ, such as a
+  wide duration; `Screens/Shared/Accessibility/Text+Spoken.swift`): it shows the dot and reads the clean label, so a
+  combined card reads clean too. The audit fails on "·" and isolate marks in a label (`label.separator`,
+  `label.isolateMarks`) except on the screens listed as V-01..V-04 in docs/plans/accessibility-findings.md.
+- **VoiceOver rotors (w5-axv, accessibility-excellence §3 item 1)**: `View.rotors(_:in:locale:)` with
+  `View.rotorStop(_:)` on each target (`Screens/Shared/Accessibility/`); the entries come from pure builders in each
+  feature's `Support/`. Calendar day: **Appointments** and **Free hours** (the whole working hours still free, stops
+  on the hour row). Week grid, day and week lists, Home: **Appointments** (Home: the next visit, then the rest of today;
+  the week says each stop's day). Alerts: **Waiting for you** (refused moves, overlaps, booking and reschedule
+  requests, "Is this {client}?", mailbox copy, deletion and unmatched items). Clients: **Allergies** and **Cancels
+  often**; a client's record: **History** (the last visit, then every line newest first); these two are lazy lists,
+  so they use `View.lazyRotor` (stop ids = row ids, VoiceOver scrolls to rows not drawn yet). A rotor with no stop is
+  not offered.
+- **Calendar reading order (§3 item 2)**: the day timeline reads hour rows, breaks and blocks, and visits in time order
+  (`CalendarReadingOrder`, `accessibilitySortPriority` inside a `.contain` container; at the same minute the visit,
+  then the band, then the hour row). The week grid reads a day's heading, then its column, then the next day; the
+  heading says "Thursday, November 26, 3 appointments, 2 free hours" (free hours only when there are some).
+- **Selectable text**: the legal notices and a client's note on a booking or reschedule request have
+  `.textSelection(.enabled)`. Her private note on a visit and Before you start (the important note, "remember today",
+  the last visit's record text) are not selectable: the pasteboard never holds clinical or private text (docs/06
+  §4.4, SEC-32); Speak Screen still reads them.
+- **Motor and voice (w5-axm, accessibility-excellence.md section 2.1):**
+  - **Reorder without dragging** (WCAG 2.5.7): every reorderable list (Services, Add-ons, Tags, Record fields,
+    Suggested answers, Personalization, Client knowledge) gives each row `.reorderActions(index:count:move:)`
+    (`DesignSystem/Accessibility/ReorderActions`, pure `ReorderStep`): Move up, Move down and, from three rows, Move to
+    top in the row's long-press menu under the row's own actions (disabled where they do nothing; identifiers
+    `reorder.moveUp`, `.moveDown`, `.moveToTop`), and the same steps as named accessibility actions (VoiceOver
+    actions, Switch Control, Voice Control). A row that is a text field (Client knowledge) gets only the named actions:
+    a long press there places the cursor. The drag handle in Edit stays.
+  - **Swipe twins**: every swipe action is also in the row's long-press menu (`.contextMenu`, or `.reorderActions`'s
+    menu), with the same identifier. `scripts/check-accessibility.sh` fails a file with `.onMove` and no reorder actions,
+    or `.swipeActions` with no menu or named action.
+  - **Keyboard**: a sheet's toolbar Cancel / Close answers Escape (`.keyboardShortcut(.cancelAction)`, also the
+    `SheetHeader` close button) and its Save / Add / Done answers Return (`.defaultAction`); a text field keeps its own
+    Return.
+  - **Voice Control names** (P4): a control's spoken name starts with its visible text (`MenuRow`: title then value).
+    An icon button whose name is long also answers a short word through `accessibilityInputLabels`: "Add" on the +
+    of Services, Add-ons, Products and the treatment flow's products, "More" on the ⋯ menus of a visit and a session
+    plan and on a follow-up, "Remove" on a guest's remove.
+  - **The lock keeps what is open** (WCAG 2.2.5): a lock while the app is open (the time lock or Lock now) shows Locked
+    in a window of its own above everything (`Screens/Main/Support/LockCoverPresenter`); the app under it, open
+    sheets and what she typed included, is not built again, and it is hidden from VoiceOver and takes no touch, focus
+    or key until she unlocks. A cold launch still shows Locked as its own stage. The vault keys leave memory at the lock
+    as before. Leaving the app from the Locked screen lets the app under it go: Face ID then opens it built again
+    (SEC-2, docs/06 section 4.4).
+  - Sign in at the accessibility sizes shows the mark alone (named "Bello Hub"), not the fixed-size wordmark (F2-04);
+    the region menu on About you has no flags (F2-10); the first service's Service and Duration menus are `MenuRow`s
+    (F2-09).
+- **Toasts (w5-toast1, D76):** one at a time at the top of the safe area, drawn by the topmost `ToastHost` (the root under
+  the privacy cover, then sheets and covers with `.toastHost(inPresentation: true)`); cleared on background, lock and
+  sign-out. Every toast is announced with high priority ("Archived, Undo"); focus is never moved to it. Times
+  (`ToastTiming`): 3 s, a problem 4.5 s, with a button 6 s, +1.5 s past 60 characters, with VoiceOver and a button at
+  least 12 s and stopped while VoiceOver focus is on it, with Switch Control and a button until dismissed, working up
+  to 60 s, `-uiToastHold` 60 s. A button is never the only way to do what it offers (WCAG 2.2.1). One result
+  vocabulary (`FeedbackKind`): saved, sent, waiting and undone play `.success`, needs attention `.warning`, failed
+  `.error`. A toast never names a client or shows record content; `toast.*` keys take counts only
+  (`ToastStringsTests`).
+
+### Clients, Home, Alerts and settings, wave 5 (w5-japp2, 2026-11-26, `docs/agent-notes/w5-japp2.md`)
+
+- **Free registrations (FT-12)**: a compact line at the top of Clients ("7 of 10 free registrations used" with "See
+  plans", `.belloTertiary`; `clients.registrationLine`) from the first registration until there is a plan; a Home card
+  (`HomeRegistrationCard`, `home.registrationCard`) when 3 or fewer are left ("2 free registrations left") and when
+  all are used, with See plans (`.belloSecondary`) and Not now. Not now puts it away for that count; the used-up card
+  comes back after 30 days. Both open Plan as a sheet. Nothing shows with a plan or before the plan is known.
+- **Check-ins (FT-10)**: Mark as handled asks first (confirmation dialog): Keep in the record, Delete without keeping
+  (destructive) or Cancel; with no client, Delete. Kept, the check-in is listed in the record's History
+  (`ClientCheckinsCard`, `clientRecord.history.checkins`) with its date, feeling and the client's words; the photo is
+  a private photo of the visit. Log a reaction opens the reaction note with the client's words and the time they were
+  sent. A failed keep is an alert; the card stays.
+- **Message sheet (FT-05)**: for a client who cannot book online (stopped, or the no-show limit under Pause online
+  booking) an info notice "{name} cannot book online right now" with the reason, and "Start the count again" (or
+  "Allow online booking again", `.belloSecondary`) behind the No-show history confirmation; the text goes without the
+  booking page until then (`clientMessage.paused`).
+- **To reach out (FT-06)**: a reaction note with Follow up on is a row ("Reaction note from {day}. You asked to follow up
+  with the client.") under After visits, with "Open the note" (no message line, no Later). The check-in reminder opens
+  that note over the client's record.
+- **Booking activity (FT-07, FT-08)**: a client's move reads "{old day, time} → {new}" when the iPhone knew the old
+  start; a move then a confirmation reads Confirmed. A booking made at the no-show limit reads "{name} booked online after
+  reaching your no-show limit" (peach) with Start the count again (No-show history). A new section **Tried to book**
+  (`BookingAttemptCards`, `alerts.attempt.<id>`): a paused client's try with the service and time wanted, the reason
+  and the tries; Message, Start the count again / Allow online booking again, Done.
+- **Services (FT-09)**: the delete dialog also says how many people on the waitlist asked for the service.
+  **Availability**: a new break over a booked visit opens the closing-hours review like a shorter day.
+- **Follow-ups (FT-11)**: Check in after a visit opens the message with Aftercare picked; the requests line opens the
+  one request itself. A missing client record offers Go back.
+- **Export all (FT-02)**: the archive has `treatment_plans.csv` (client, plan, service, sessions done, sessions,
+  every, started, how it ended, end date, notes), after `reactions.csv`.
+- **From your clients, D82 (SEC-03, SEC-04)**: a health form, check-in or data request that matches a client only by
+  the booking's phone or an older form's name says "Looks like {name}. Only the phone number or the name matches:
+  check it's the right client first." with **It's {name}** (`.belloSecondary`, `alerts.mailbox.<id>.confirmClient`) and
+  Choose the client (`.belloTertiary`) side by side (`MailboxLikelyClient`); nothing is filed before. A data request
+  whose typed number is neither the client's nor the booking's reads "This number doesn't match the one on file, so
+  nothing can be sent or deleted from here." with Mark as handled only. Tell writes to the number on file.
+- **Is this {client}? (D82, SEC-05)**: a link booking whose phone was not proven and is the number of a client she
+  already had is a peach card at the top of the booking news (`UnprovenBookingCards`, `alerts.identity.<bookingID>`):
+  "{typed name} booked {service}, {day, time}, with the phone number of {client} but didn't confirm the number.
+  Until you answer, nothing sent through this booking is filed in that record." **Yes, it's {client}** (`.belloSecondary`, `.yes`) and
+  **No, somebody else** (`.belloTertiary`, `.no`, moves the visit to a new client from what was typed); a failed save
+  is an alert. Not counted in the badge.
+- No new tokens or components.
+
+### Toasts on Inbox, Home, Alerts and Quick access (w5-ts4, TS-04, `docs/agent-notes/w5-ts4.md`)
+
+- **2.10 and 2.11:** the wordless seal on Approve and Accept is gone. When her answer reaches the server the outcome
+  notice shows it and VoiceOver hears it with the success haptic (`RequestOutcomeAnnouncement`): "Approved · the
+  client gets an email", "Declined · …", "Visit moved · …", and without the e-mail when the client gave none. A time
+  that passed while the Suggest sheet was open says "That time has passed. Choose a later one." in the sheet. A failed
+  local count reset is a problem toast with Try again. "Message" with no WhatsApp is a problem toast.
+- **2.9 Waitlist:** Offer is announced ("Time offered", the row says Offered until); a failed offer is a problem toast
+  with Try again (the list's error line is gone; the chosen-time sheet keeps its own, because it stays open). Offer to
+  everyone ends with one sent toast ("Offered to 2 people"). The chosen-time sheet closes only once the server held
+  the time, then a sent toast lands on 2.9 (`showOnReturn`, the sheet is a toast host). Send says "Chat opened" to
+  VoiceOver only when a chat opened; the share card alone leaves Send as Send. Remove is a done toast ("Removed from
+  the waitlist"), a removal refused for good a problem toast, and no longer the request screens' error line.
+- **Alerts:** Mark all as seen is a done toast with Undo (the seen marks go back). Mark as handled says "Marked as
+  handled" (a data request "Moved to answered requests"; kept in the record "Kept in the record"), a dismissed item
+  "Removed"; an acknowledgement refused for good is a problem toast and the item comes back. A form put into a record
+  says "Added to the record"; a client chosen for an item that went says "Couldn't attach it". Deleting a data
+  request's data and Tell are announced; "told" is noted only once WhatsApp opened.
+- **Home and Quick access:** a no to notifications is a problem toast with Settings (Home's Today card and the booking
+  page's offer); hours that could not be read are an `ErrorNotice` with Try again (`home.hoursError`). The time-zone
+  notice's "Use my iPhone's time zone" ends with "Time zone changed". Copy link is announced with the success haptic;
+  Go online is announced, a failure is a problem toast with Try again; booking settings that could not be read are an
+  `ErrorNotice` over the link card (`home.quickAccess.loadError`). Quick access is a toast host.
+- **Paywall:** closing by itself after a purchase or a restore shows "Plan active" on the screen beneath.
+
+### Toasts in Clients, follow-ups, health and products, wave 5 (w5-ts3, 2026-11-26, `docs/agent-notes/w5-ts3.md`)
+
+- **Follow-ups (2.7)**: the seal is gone. Later "Set aside", Dismiss "Removed from the list" and "I sent it" (a message
+  the queue keeps) toast with **Undo** (6 s, 12 s with VoiceOver; Bring back in Set aside stays); Undo is announced
+  "Back in the list". A reminder's "I sent it" toasts only after the mark is saved, and a failure is a problem toast
+  with Try again. Mark as done says "Marked as done" or a problem. Chats or notes that could not be read show an
+  `ErrorNotice` with Try again (`followUps.refreshError`). The menu items have ids `followUps.later|dismiss|finish.<occurrence>`.
+- **Client form (4.2, 4.3)**: the words are `ClientFormFeedback`. Edit Save: "Saved"; with an online-booking change
+  "Saved · your booking page follows" (sent) or, while the outbound queue waits for the network, "Saved · it goes out
+  when you're online" (waiting). Archive: "Archived" with Undo (Restore in Archived stays). Restore: "Restored". A field
+  with a problem (maybe scrolled away) on Save, Archive or Restore: "Check the fields marked in red". New client: no
+  check on the Save button (the profile that opens is the result; the success haptic stays); the paywall closed without
+  a plan: "Not added · choose a plan to add more"; a tag that cannot be added: a problem toast (no alert). Try again on
+  the online-booking note with no phone: "Add a phone number first".
+- **Delete data**: "Deleted from this iPhone" (or "Deleted here · the booking server finishes when you're online"),
+  never Undo; the confirmation says when the booked appointments could not be checked; the failure alert has a message.
+- **Merge**: "Profiles merged" once the sheet and the edit screen close (no Undo); a failure is a problem toast over
+  the sheet. **What you know**: Done says "Saved"; "save it for next time" that fails is a problem toast. **Client
+  picker**: a new client saved but not picked says "Added · pick from the list". **Message sheet**: the "WhatsApp is
+  open" line is announced with the success haptic. **Import**: "Import the rest" is announced ("3 more imported").
+- **Clients list**: badges whose services, marks or plans could not be read show the "Couldn't refresh" notice.
+- **Health and consents (4.5)**: Saved and Deleted after the sheet closes; a photo or file the picker or importer could
+  not give: "Couldn't add this file" over the sheet. The patch test sheet's Close asks before dropping typed text
+  (`patch.discardButton`). **Client forms (6.14)**: Save is announced "Questions saved".
+- **Products (6.4)**: "Product saved" / "Product deleted" when the editor closes; a swipe delete is announced; a closed
+  vault is a problem toast.
+- **Reaction notes**: a changed note says "Note saved" in its sheet; the Follow up switch is announced; Save with a
+  closed vault shows the inline error.
+- Sheets that raise a toast while open carry `.toastHost(inPresentation: true)`: New client, Merge, Client picker,
+  Consent, Patch test, Product editor, Reaction note details.
+
+### Toasts on entry, setup and the root, wave 5 (w5-ts6, TS-06, 2026-11-27, `docs/agent-notes/w5-ts6.md`)
+
+- **Sign in (1.2)**: Send again ends with "New code sent" (done); a failure stays the inline error under the field.
+  Send code, Verify, the steps and the country menu say nothing new (the step shows it).
+- **Setup (1.2-1.10)**: the words are `OnboardingFeedback`. Turning a profession off that drops its service picks
+  says "Its services removed too" with **Undo** (the draft as it was, or the profession and its picks when she
+  changed something since). One tap on her own service removes it with "Service removed" and **Undo** (back in its
+  place); Undo is announced "Restored". A service the rules refuse keeps the Add your service sheet open with "Couldn't
+  add the service" over it (the sheet is a toast host). Go to Home that cannot save is a problem toast with Try again
+  (the inline notice stays). A WhatsApp number or address that did not reach Booking page is a toast on Home, "Couldn't
+  save your booking page details", with **Open** (More, Booking page); `RootViewModel` carries it across the
+  stage change, which clears every other toast.
+- **Storage unavailable (1.12)**: a Try again that still fails says "Still couldn't open your records"; Write to support
+  with no mail app says "Couldn't open a mail app" (Locked says the same, one owner: `SupportContact.mailFailedText`).
+- **Sign in again (7.11)**: "Signed in again" lands on the screen beneath once the sheet closes (the sheet is a toast
+  host, so the pill waits for it).
+- **Sign out (Account, Locked)**: no toast (Welcome is the result), but the confirmation adds "N changes haven't been
+  sent yet. Signing out now deletes them." when her queued changes have not reached the server
+  (`OutboundQueue.unsentChangeCount`, the device's own bookkeeping not counted; `SignOutWarning`).
+- **Result steps**: visit Saved, Booking confirmation, Reschedule, Cancel, No-show, Block time done and removed,
+  Incident saved, Export ready and shared, Import result, Ready and Account deleted keep `SuccessSeal` and post
+  VoiceOver's screen-changed with their title on arrival (`View.announcesScreen`, DesignSystem/Accessibility).
+- Welcome, Use phone number, the Account deleted sheet's Done, the setup's fields, Back and progress, and a tapped
+  notification opening its item stay without a toast (the next screen is the result).

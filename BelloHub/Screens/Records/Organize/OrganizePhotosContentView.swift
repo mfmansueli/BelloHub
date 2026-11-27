@@ -12,8 +12,8 @@ struct OrganizePhotosContentView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
 
-    init(clientID: UUID, vault: VaultService) {
-        _viewModel = State(initialValue: OrganizePhotosViewModel(clientID: clientID, vault: vault))
+    init(clientID: UUID, vault: VaultService, toasts: ToastService) {
+        _viewModel = State(initialValue: OrganizePhotosViewModel(clientID: clientID, vault: vault, toasts: toasts))
     }
 
     var body: some View {
@@ -26,6 +26,7 @@ struct OrganizePhotosContentView: View {
                     ToolbarItem(placement: .confirmationAction) {
                         Button { dismiss() } label: { Text("common.done") }
                             .accessibilityIdentifier("organizePhotos.done")
+                            .keyboardShortcut(.defaultAction)
                     }
                 }
                 .task { await viewModel.loadAsync() }
@@ -72,7 +73,9 @@ struct OrganizePhotosContentView: View {
             Spacer(minLength: Spacing.sm)
             Menu {
                 ForEach(viewModel.visits) { visit in
-                    Button { viewModel.link(photo, to: visit) } label: { Text(verbatim: title(of: visit)) }
+                    Button { viewModel.link(photo, to: visit) } label: {
+                        Text(spoken: title(of: visit), locale: locale)
+                    }
                 }
             } label: {
                 Text("organizePhotos.place")

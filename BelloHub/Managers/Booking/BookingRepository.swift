@@ -24,8 +24,6 @@ protocol BookingRepository: Sendable {
     func publishProfile(_ request: PublishProfileRequest) async throws
     /// Replaces her availability.
     func publishAvailability(_ request: PublishAvailabilityRequest) async throws
-    /// The "stop online booking" switch of one client (by phone).
-    func setOnlineBookingStopped(phone: String, stopped: Bool) async throws
     /// Registers a new current inbox key (rotation) or the same one again (no change).
     func updateInboxKey(_ key: InboxPublicKey, compromised: Bool) async throws
     /// The inbox key her public page serves now (`getPublicPage`), nil when the page does not exist yet. What the

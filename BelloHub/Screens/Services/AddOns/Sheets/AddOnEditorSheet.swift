@@ -13,6 +13,9 @@ struct AddOnEditorSheet: View {
     let formatters: Formatters
 
     @State private var draft: AddOnDraft
+    /// The form as it opened, so Cancel asks before dropping what changed (SET-14).
+    private let initialDraft: AddOnDraft
+    @State private var asksDiscard = false
     @State private var isSaving = false
     @State private var pendingDeletion: AddOn?
     @Environment(\.dismiss) private var dismiss
@@ -23,7 +26,9 @@ struct AddOnEditorSheet: View {
         self.mode = mode
         self.viewModel = viewModel
         self.formatters = formatters
-        _draft = State(initialValue: viewModel.draft(for: mode.addOn))
+        let start = viewModel.draft(for: mode.addOn)
+        initialDraft = start
+        _draft = State(initialValue: start)
     }
 
     var body: some View {
@@ -46,8 +51,9 @@ struct AddOnEditorSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button { dismiss() } label: { Text("common.cancel") }
+                    Button(action: cancel) { Text("common.cancel") }
                         .accessibilityIdentifier("addOnEditor.cancelButton")
+                        .keyboardShortcut(.cancelAction)
                 }
             }
             .safeAreaInset(edge: .bottom) { saveButton }
@@ -55,14 +61,20 @@ struct AddOnEditorSheet: View {
             .onAppear { isFocused = mode.addOn == nil }
             .onDisappear { viewModel.dismissSaveError() }
         }
+        // Its host makes "Add-on saved" wait until the sheet has closed, so it lands on the list.
+        .toastHost(inPresentation: true)
         .presentationDetents([.large])
         .presentationBackground(Palette.bg)
+        .discardChangesDialog(
+            isPresented: $asksDiscard, hasChanges: draft != initialDraft, identifier: "addOnEditor.discardButton",
+            onDiscard: { dismiss() }
+        )
         .deletionDialog(
             $pendingDeletion,
             title: { addOn in
-                Text(LocalizedStringResource(
+                Text(spoken: LocalizedStringResource(
                     "addOns.delete.title", defaultValue: "Delete “\(addOn.name)”?"
-                ).localized(in: locale))
+                ), locale: locale)
             },
             message: { _ in Text("addOns.delete.message") },
             confirm: DeletionConfirm(title: "addOns.delete.confirm", identifier: "addOnEditor.deleteConfirmButton"),
@@ -91,13 +103,14 @@ struct AddOnEditorSheet: View {
                     .accessibilityIdentifier("addOnEditor.priceField")
                 }
                 LabeledFieldRow(label: "addOns.editor.extraTime") {
-                    Picker(selection: $draft.minutes) {
+                    MenuRow(
+                        title: "addOns.editor.extraTime", selection: $draft.minutes, value: extra(draft.minutes),
+                        showsTitle: false
+                    ) {
                         ForEach(AddOnRules.minuteOptions(including: draft.minutes), id: \.self) { minutes in
-                            Text(verbatim: extra(minutes)).tag(minutes)
+                            Text(spoken: extra(minutes), locale: locale).tag(minutes)
                         }
-                    } label: { Text("addOns.editor.extraTime") }
-                    .pickerStyle(.menu)
-                    .tint(Palette.ink)
+                    }
                     .accessibilityIdentifier("addOnEditor.minutesMenu")
                 }
             }
@@ -159,6 +172,10 @@ struct AddOnEditorSheet: View {
 
     // MARK: - Actions
 
+    private func cancel() {
+        if draft != initialDraft { asksDiscard = true } else { dismiss() }
+    }
+
     private func save() {
         guard canSave, !isSaving else { return }
         isSaving = true
@@ -171,7 +188,7 @@ struct AddOnEditorSheet: View {
 
     private func delete(_ addOn: AddOn) {
         Task {
-            if await viewModel.delete(addOn) { dismiss() }
+            if await viewModel.delete(addOn, inEditor: true) { dismiss() }
         }
     }
 }

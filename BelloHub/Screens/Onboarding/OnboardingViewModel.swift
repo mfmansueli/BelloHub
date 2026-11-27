@@ -25,14 +25,42 @@ final class OnboardingViewModel {
     private(set) var isSaving = false
     private(set) var errorMessage: String?
     private(set) var result: OnboardingResult?
+    /// Why the "WhatsApp for clients" number cannot be right; set when she tries to continue, cleared as she types.
+    private(set) var clientWhatsAppFailure: PhoneNormalizer.Failure?
+    /// ENTRY-05: the server already knows this account (a reinstall or a new iPhone): About you says welcome back.
+    /// Set only by `checkAccountAsync()` (+Returning), which needs it settable outside this file.
+    var returningAccount: AccountInfo?
+    /// Asked once per setup (+Returning).
+    @ObservationIgnored var askedAccount = false
+    /// D102: her records arrived from iCloud during the setup (a new iPhone with the same Apple Account, no backup):
+    /// About you offers to open them instead of setting up again. Set by +Returning.
+    var recordsFromICloud = false
 
-    private let profile: ProfileService
+    /// Read by +Returning, which looks for a profile that arrived from iCloud.
+    let profile: ProfileService
+    /// Where the setup stores her "WhatsApp for clients" choice (the booking setup); nil in tests that do not need it.
+    /// Read by +BookingSetup.
+    let bookingSetup: BookingSetupService?
+    /// Her sign-in phone, which the WhatsApp field starts with; nil for Sign in with Apple.
+    let signInPhone: String?
+    /// How she signed in: Back on About you asks "Use another Apple ID?" or "Use another phone number?".
+    let signInMethod: SignInMethod?
     let regions: RegionCatalog
     private let progress: OnboardingProgressStore?
     private let deviceTimeZoneID: String
     private let now: @Sendable () -> Date
     private let makeID: @Sendable () -> UUID
     private let onFinished: @MainActor () -> Void
+    /// Called before `onFinished` when the workspace saved but its booking-page part did not (E11): `RootView` says
+    /// so on Home, since the setup's own screen is gone by then.
+    private let onBookingSetupNotSaved: @MainActor () -> Void
+    /// The setup's toasts (toasts.md E07 to E11); nil in tests and previews that do not need them.
+    private let toasts: ToastService?
+    /// The server account (`PublishingService.setupAccount`); nil in tests and previews that do not need it.
+    let accountCheck: SetupAccountCheck?
+    /// Whether the vault syncs with an iCloud account right now, so a returning professional's records can arrive
+    /// (`SyncStatus.syncsWithAccount`); nil when it never does (tests, previews). Read by +Returning.
+    let iCloudSync: (@MainActor () -> Bool)?
 
     init(
         draft: OnboardingDraft,
@@ -40,9 +68,16 @@ final class OnboardingViewModel {
         profile: ProfileService,
         regions: RegionCatalog = RegionCatalog(presets: []),
         progress: OnboardingProgressStore? = nil,
+        bookingSetup: BookingSetupService? = nil,
+        signInPhone: String? = nil,
+        signInMethod: SignInMethod? = nil,
         deviceTimeZoneID: String = TimeZone.current.identifier,
         now: @escaping @Sendable () -> Date = { Date() },
         makeID: @escaping @Sendable () -> UUID = { UUID() },
+        accountCheck: SetupAccountCheck? = nil,
+        toasts: ToastService? = nil,
+        iCloudSync: (@MainActor () -> Bool)? = nil,
+        onBookingSetupNotSaved: @escaping @MainActor () -> Void = {},
         onFinished: @escaping @MainActor () -> Void
     ) {
         let saved = progress?.load()
@@ -52,10 +87,17 @@ final class OnboardingViewModel {
         self.profile = profile
         self.regions = regions
         self.progress = progress
+        self.bookingSetup = bookingSetup
+        self.signInPhone = signInPhone
+        self.signInMethod = signInMethod
         self.deviceTimeZoneID = deviceTimeZoneID
         self.now = now
         self.makeID = makeID
         self.onFinished = onFinished
+        self.onBookingSetupNotSaved = onBookingSetupNotSaved
+        self.toasts = toasts
+        self.accountCheck = accountCheck
+        self.iCloudSync = iCloudSync
     }
 
     // MARK: - Navigation
@@ -64,6 +106,7 @@ final class OnboardingViewModel {
 
     func goNext() {
         guard canContinue, let next = step.next else { return }
+        if step == .about, !checkClientWhatsApp() { return }
         isMovingForward = true
         step = next
     }
@@ -86,6 +129,51 @@ final class OnboardingViewModel {
         draft.changeRegion(to: preset, deviceTimeZoneID: deviceTimeZoneID)
     }
 
+    // MARK: - WhatsApp for clients
+
+    /// What the field shows: what she typed, else her sign-in phone written the international way, else nothing.
+    var clientWhatsAppText: String {
+        if let typed = draft.clientWhatsApp { return typed }
+        guard let signInPhone else { return "" }
+        return PhoneFormatter(catalog: regions).international(signInPhone)
+    }
+
+    func setClientWhatsApp(_ text: String) {
+        draft.clientWhatsApp = text
+        clientWhatsAppFailure = nil
+    }
+
+    /// The number in E.164 in her business region, or why it cannot be right. Empty is fine: the field is optional.
+    private var normalizedClientWhatsApp: Result<String, PhoneNormalizer.Failure>? {
+        guard let typed = draft.clientWhatsApp, !typed.trimmingCharacters(in: .whitespaces).isEmpty,
+              let region else { return nil }
+        return PhoneNormalizer(catalog: regions).normalize(typed, defaultRegion: region)
+    }
+
+    /// False (with the reason on the field) when she typed a number that cannot be right.
+    private func checkClientWhatsApp() -> Bool {
+        if case .failure(let reason) = normalizedClientWhatsApp {
+            clientWhatsAppFailure = reason
+            return false
+        }
+        clientWhatsAppFailure = nil
+        return true
+    }
+
+    /// What is left before clients can book her, for the Ready screen (ENTRY-01).
+    var readyNextSteps: [ReadyNextSteps.Item] {
+        ReadyNextSteps.items(whatsAppChoice: clientWhatsAppChoice, signInPhone: signInPhone)
+    }
+
+    /// What goes into her booking setup (`ClientWhatsApp.setupChoice`); nil stores nothing.
+    var clientWhatsAppChoice: String? {
+        var normalized: String?
+        if case .success(let e164) = normalizedClientWhatsApp { normalized = e164 }
+        return ClientWhatsApp.setupChoice(
+            typed: draft.clientWhatsApp, normalized: normalized, signInPhone: signInPhone
+        )
+    }
+
     // MARK: - Profession
 
     var availableProfessions: [ProfessionEntry] { catalog.entries }
@@ -96,6 +184,7 @@ final class OnboardingViewModel {
     /// it; the first service follows her first profession unless she chose one that is still offered; tags take the
     /// catalog's preselection of a profession she adds (she edits them later in More, Tags).
     func toggle(_ profession: ProfessionID) {
+        let before = draft
         let previous = draft.professions
         var updated = previous
         if let index = updated.firstIndex(of: profession) {
@@ -115,6 +204,26 @@ final class OnboardingViewModel {
         changed.professions = updated
         if let current = changed.recordProfession, !updated.contains(current) { changed.recordProfession = nil }
         draft = changed
+        // E07: turning a profession off used to drop its service picks in silence.
+        guard updated.count < previous.count,
+              !OnboardingFeedback.droppedServiceKeys(before: before, after: changed).isEmpty else { return }
+        toasts?.show(.servicesTakenOff, action: ToastAction(.undo) { [weak self] in
+            self?.undoProfessionOff(profession, before: before, after: changed)
+        })
+    }
+
+    /// Puts the profession and its picks back. With nothing changed since, the draft as it was; otherwise the
+    /// profession again and the dropped picks still offered, so a later change is never undone with it.
+    private func undoProfessionOff(_ profession: ProfessionID, before: OnboardingDraft, after: OnboardingDraft) {
+        if draft == after {
+            draft = before
+        } else {
+            if !draft.professions.contains(profession) { toggle(profession) }
+            let offered = Set(suggestedServices.map(\.key))
+            let dropped = OnboardingFeedback.droppedServiceKeys(before: before, after: after)
+            draft.selectedServiceKeys.formUnion(dropped.intersection(offered))
+        }
+        toasts?.announce(OnboardingFeedback.putBack.text)
     }
 
     // MARK: - First service
@@ -173,15 +282,30 @@ final class OnboardingViewModel {
     }
 
     /// Adds a service she typed. Returns false (and adds nothing) when the sheet's values are not valid.
+    /// The sheet stays open on false, with a problem toast over it (E09: a refused service used to vanish).
     @discardableResult
     func addCustomService(_ service: DraftService) -> Bool {
-        guard OnboardingRules.issues(in: service).isEmpty else { return false }
+        guard OnboardingRules.issues(in: service).isEmpty else {
+            toasts?.show(.serviceNotAdded)
+            return false
+        }
         draft.customServices.append(service)
         return true
     }
 
+    /// One tap removes it (E10), so the toast offers Undo: it goes back where it was.
     func removeCustomService(id: UUID) {
-        draft.customServices.removeAll { $0.id == id }
+        guard let index = draft.customServices.firstIndex(where: { $0.id == id }) else { return }
+        let removed = draft.customServices.remove(at: index)
+        toasts?.show(.serviceRemoved, action: ToastAction(.undo) { [weak self] in
+            self?.restoreCustomService(removed, at: index)
+        })
+    }
+
+    private func restoreCustomService(_ service: DraftService, at index: Int) {
+        guard !draft.customServices.contains(where: { $0.id == service.id }) else { return }
+        draft.customServices.insert(service, at: min(index, draft.customServices.count))
+        toasts?.announce(OnboardingFeedback.putBack.text)
     }
 
     // MARK: - Finish
@@ -200,15 +324,27 @@ final class OnboardingViewModel {
         let built = OnboardingBuilder.build(draft: draft, catalog: catalog, now: now(), makeID: makeID)
         do {
             try await profile.saveOnboarding(built)
+            let bookingSetupSaved = await storeBookingSetup(timeZoneID: built.profile.timeZoneID)
             result = built
             progress?.clear()
+            if !bookingSetupSaved { onBookingSetupNotSaved() }
             onFinished()
         } catch {
             errorMessage = String(interface: LocalizedStringResource(
                 "onb.ready.saveError",
                 defaultValue: "We could not save your workspace. Check that your iPhone has space and try again."
             ))
+            // The notice sits under the cards, maybe below the fold: the toast says it where she looks (E11).
+            toasts?.show(.finishFailed, action: ToastAction(.tryAgain) { [weak self] in self?.finish() })
         }
+    }
+
+    /// D102: the records that arrived from iCloud are her workspace; the setup ends without writing anything, so
+    /// nothing of hers is replaced by a second profile.
+    func openRecordsFromICloud() {
+        guard recordsFromICloud, result == nil else { return }
+        progress?.clear()
+        onFinished()
     }
 
     // MARK: - Private

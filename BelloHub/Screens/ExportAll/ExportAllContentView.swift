@@ -5,16 +5,17 @@
 
 import SwiftUI
 
-/// Everything in her account as one ZIP (CSV of clients, appointments and records, a summary PDF, photos if she
-/// wants), built on the iPhone and handed to the share sheet or Files (D18). The temp file is deleted when the
+/// Everything in her account as one ZIP (CSV of clients, appointments and records, health forms, consents, patch tests,
+/// reactions, services, products, credentials and the message log, a summary PDF, photos if she wants; PRIV-04),
+/// built on the iPhone and handed to the share sheet or Files (D18). The temp file is deleted when the
 /// screen leaves.
 struct ExportAllContentView: View {
     @State private var viewModel: ExportAllViewModel
 
     @Environment(\.locale) private var locale
 
-    init(export: DataExportService, profile: ProfileService) {
-        _viewModel = State(initialValue: ExportAllViewModel(export: export, profile: profile))
+    init(export: DataExportService, profile: ProfileService, toasts: ToastService? = nil) {
+        _viewModel = State(initialValue: ExportAllViewModel(export: export, profile: profile, toasts: toasts))
     }
 
     // MARK: - Body
@@ -49,6 +50,8 @@ struct ExportAllContentView: View {
                 staticRow("export.include.clients", "export.include.clients.subtitle")
                 staticRow("export.include.appointments", "export.include.appointments.subtitle")
                 staticRow("export.include.records", "export.include.records.subtitle")
+                staticRow("export.include.health", "export.include.health.subtitle")
+                staticRow("export.include.business", "export.include.business.subtitle")
                 ToggleRow(
                     title: String(interface: LocalizedStringResource("export.include.photos")),
                     subtitle: String(interface: LocalizedStringResource("export.include.photos.subtitle")),

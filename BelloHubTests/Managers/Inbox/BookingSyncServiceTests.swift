@@ -201,7 +201,8 @@ struct BookingSyncServiceTests {
         await rig.sync.syncAsync()
 
         let serverStatus = await rig.repository.bookings.first?.status
-        #expect(serverStatus == .cancelledByPro)
+        #expect(serverStatus == .cancelledByClient, "JOURNEY-02: the server hears that the client asked")
+        #expect(await rig.repository.writes.contains("cancelBookingForClient:bk-1"))
         let settled = try #require(await rig.visits(bookingID: "bk-1").first)
         #expect(settled.status == .cancelled)
         #expect(settled.cancelledBy == .client, "what she recorded (the client called) stays")
@@ -300,7 +301,7 @@ struct BookingSyncServiceTests {
         #expect(statuses == [.noShow])
     }
 
-    @Test("A link visit she closed stays completed after a sync (the server keeps it confirmed)")
+    @Test("A link visit she closed stays completed after a sync")
     func completedStaysCompleted() async throws {
         let rig = await start(with: [makeIncomingBooking(id: "bk-1", status: .confirmed, daysAhead: -1)])
         defer { rig.cleanUp() }

@@ -1,0 +1,414 @@
+# Daily work (flow map)
+
+Calendar, Appointment and its sheets, New appointment, the visit record flow and the follow-up queue. Home,
+Alerts, the inbox and the notifications are mapped in `home-and-alerts.md`. Measured against the rulers in `README.md` on branch
+`flow/map-b` (base `flow-completeness` at `ee84e72`, after wave 1). Paths are relative to `BelloHub/Screens/`
+unless they start with `BelloHub/`. Audit ids (CA = CALENDAR-APPOINTMENTS, RT = RECORDS-TREATMENT, BS =
+BUSINESS-SETUP) point to `docs/review/flow-audit-2026-11-25/`.
+
+Wave 1 fixes verified in the current code (not re-reported as open):
+- 🔧 CA-01 closed visits keep out of Reschedule/Cancel, also in the calendar menus (51dd3d9).
+- 🔧 CA-03 manual visits are not sent to the booking site when the page is not live or the client has no phone (873103f).
+- 🔧 CA-04 / RT-10 (second half) past visits still booked are listed to close; Saved offers Mark completed (a66c7cf).
+- 🔧 CA-05 the record can start up to 60 min before the booked time, and from Before you start (07eb910).
+- 🔧 CA-06 Allow online booking again reaches the server (7a0ba0c).
+- 🔧 CA-07 a move the booking page refuses is shown on the visit and in Alerts (a76ff39).
+- 🔧 CA-08 (partly) a sync banner on Home and Calendar and an Alerts card (4abd555); the visit block itself still has no badge.
+- 🔧 CA-11 / RT-02 Book return and Book a check visit keep the service and the visit type; the time rounds to 15 min (d7cbba0).
+- 🔧 RT-01 a visit written from the profile or Home is tied to today's booking, with a repair in Visit details (f9afbbf).
+- 🔧 T1 every notification tap opens its item (7f99c60).
+
+## Calendar
+
+### 2.3 Calendar  (Calendar/)
+Reached from: the Calendar tab; the daily-summary notification (opens the tab at its root, `docs/agent-notes/flow-session.md` T1).
+Purpose: see her day or week at a glance and act on a visit or a free hour.
+Next step shown: toolbar "+" New appointment (`CalendarContentView.swift:236`); a free hour is tappable and, on a day with visits, the hint line and a "+" on each free working hour say so - ✅ w5-axf1
+Taps from Home / appointment / client: 1 (tab) / back / not linked from the client (no "see in calendar")
+| Element | Leads to | Reaches purpose? | Status | Note |
+|---|---|---|---|---|
+| Date picker (compact) | jump to any day (`CalendarHeader.swift:47`) | yes | ✅ | |
+| Today | back to today, shown only off today (`CalendarHeader.swift:56`) | yes | ✅ | |
+| Previous / Next | day or week step (`CalendarHeader.swift:63-64`) | yes | ✅ | |
+| Day / Week segmented | mode (`CalendarHeader.swift:31`) | yes | ✅ | |
+| Week strip day | selects the day (`CalendarHeader.swift:93`) | yes | ✅ | |
+| Toolbar "This week" | 2.6 This week (`CalendarContentView.swift:223`) | yes | ✅ w5-axf1 | was a sparkle icon with a VoiceOver-only label; now the word "This week" (the screen's title) |
+| Toolbar ... > Block time | 6.6 Block time sheet on the selected day (`CalendarContentView.swift:227`) | yes | 🟡 | one item hidden in a menu; the only way to close time from the calendar |
+| Toolbar + | 3.1 New appointment, no time (`CalendarContentView.swift:236`) | yes | ✅ | |
+| Hour row tap (day) | New appointment at the tapped minute (`Day/DayTimelineView.swift:77-79`) | yes | ✅ | the exact tapped minute (e.g. 10:37), not rounded to her slot step |
+| Week column tap | New appointment at the tapped time (`Week/WeekGridView.swift:95-97`) | yes | ✅ | |
+| Week heading | opens that day in Day mode (`Week/WeekGridView.swift:52`) | yes | ✅ | |
+| Visit block / row | 3.2 Appointment push (`Day/VisitBlock.swift:27`, `Day/VisitListRow.swift:20`) | yes | ✅ | |
+| Visit long-press > Reschedule / Cancel | sheets, only for open visits (`Day/VisitBlock.swift:47-53`) | yes | 🔧 | 51dd3d9 (CA-01). No Message, Mark completed or No-show in the menu for a past visit |
+| Blocked band tap | "Remove this block?" confirmation (`Day/DayTimelineView.swift:97`, `CalendarContentView.swift:41-51`) | partly | 🔧 9a340801 | a block cannot be edited (hours, reason, days), only removed; and only in Day mode (week bands are inert, `Week/WeekGridView.swift:103-108`) (w4-work: a tap on a band (day, list, week) opens Block time on that block: change or remove it) |
+| Accessibility sizes: "Add an appointment" row | New appointment at the first working time (`Day/DayAgendaList.swift:61`, `CalendarContentView.swift:249-252`) | yes | ✅ | |
+| "Prefer a larger view? Open the day view." (week) | Day mode (`CalendarContentView.swift:207`) | yes | ✅ | |
+| Time-zone notice row | use phone zone / keep / Language and region (`CalendarContentView.swift:107`) | yes | ✅ | |
+| Sync banner | shows what has not reached the server (`CalendarView.swift:29`) | informs | 🔧 | 4abd555; no action from the banner |
+States: loading - three skeletons (`CalendarContentView.swift:126`); error - "Your calendar is not available..." with Try again (`:113`); empty day - text "Nothing booked this day. Tap a free hour..." (`:146`), no button; empty week - nothing (`CalendarViewModel.swift:115` `selectedWeekIsEmpty` and the strings `calendar.empty.title/message` are unused); closed day - info notice "You do not work this day" with no action (`:175`); offline - the calendar is local, the sync banner says what waits.
+Friction: every push away (Appointment) runs `stopListening()` on disappear, which empties the week, and the return shows the skeleton again (`CalendarContentView.swift:56`, `CalendarViewModel.swift:160-168`) - CA-12 still open. A visit with a sync problem or a refused move looks like any other block: the badge part of CA-08 is open. No drag to move (improvement). The visit status is shown by colour wash only on the block; a no-show and a completed visit differ only by colour in the week grid (✅ w5-axf1: both always draw their status symbol, checkmark and triangle; the open statuses with Differentiate Without Color). VoiceOver (🔧 w5-axv): the day reads hour rows, breaks and visits in time order, with "Appointments" and "Free hours" rotors; the week reads each day's heading ("…, 3 appointments, 2 free hours") then its column, with an "Appointments" rotor.
+Copy issues: `calendar.day.empty` says "Tap a free hour" but the hours have no visible affordance (✅ w5-axf1: a "+" on each free working hour; 🔧 w5-japp1 f89e2638: a day with visits now says "Tap a free hour to book it.", `calendar.day.freeHourHint`); `calendar.closed.message` ("You can still add an appointment if you need to") gives no button; the sparkle toolbar item has no visible title (✅ w5-axf1: "This week"). Status 2026-11-26: the "Tap a free hour" hint is drafted for the copywriter and J-app1 (docs/agent-notes/w5-c0.md CP-04).
+
+### 2.6 This week  (Calendar/WeekGlance/)
+Reached from: Calendar toolbar "This week" (was a sparkle); Home (`AgendaRoute.weekGlance`).
+Purpose: how full the week is, where the open slots are, who has not come back.
+Next step shown: an open slot row opens New appointment (`WeekGlance/WeekGlanceContent.swift:138`) - ✅
+Taps from Home / appointment / client: 1-2 / - / -
+| Element | Leads to | Reaches purpose? | Status | Note |
+|---|---|---|---|---|
+| Tile "left today" | today in Calendar (`MainNavigation.openCalendar(on:)`) | yes | 🔧 d1db8d03 | Opens today in the Calendar tab (WORK-21) |
+| Tile "open slots" | the open slots below | yes | 🔧 d1db8d03 | Scrolls down to the week's free times (WORK-21) |
+| Tile "haven't returned" | 2.7 queue on Not back (`:84`) | yes | ✅ | |
+| Bookings by day rows | nothing (`:103-126`) | no | 🔧 d1db8d03 | CA-12: a day row does not open that day (w4-work: a day row opens that day in Calendar; tiles act; weeks before and after) |
+| Open slot row | New appointment at that time (`:138`) | yes | ✅ | no client, no service: she picks both |
+| Pull to refresh | reload (`:47`) | yes | ✅ | |
+States: loading - skeletons (`:61`); error - notice with Try again (`:28`); empty slots - "No open slots left this week." (`:132`); done after booking - the numbers do not reload when New appointment closes (no onChange on `agendaSheet`, `:49`) - CA-12 open.
+Friction: only the current week (`WeekGlanceViewModel.swift:41`); on Saturday the screen is almost empty and there is no "next week". No waitlist tile (spec 2.6), so a free slot cannot be offered to people waiting from here.
+Copy issues: tile labels are lower-case fragments ("left today", "haven't returned") read as a sentence with the number; check in all locales. Status 2026-11-26: drafted for the copywriter (docs/agent-notes/w5-c0.md CP-04).
+
+### 6.6 Block time  (Calendar/BlockTime/)
+Reached from: Calendar toolbar ... > Block time (`CalendarContentView.swift:227`); New appointment "Block time instead" (`NewAppointment/NewAppointmentContent.swift:266`).
+Purpose: close time she cannot work, and deal with the visits already booked in it.
+Next step shown: "Block time" / "Block and cancel N visits" (`BlockTime/BlockTimeContent.swift:218-236`) - ✅
+Taps from Home / appointment / client: 3 (Calendar, ..., Block time) / - / -
+| Element | Leads to | Reaches purpose? | Status | Note |
+|---|---|---|---|---|
+| Day chips (14 days from the chosen day) | toggles days (`BlockTimeContent.swift:90-96`) | partly | 🔧 9a340801 | a holiday longer than 14 days, or a day months ahead, needs a second sheet or moving the calendar first; no range picker (w4-work: "Several days in a row": From and Until, up to 180 days) |
+| Whole day / Some hours | scope (`:102`) | yes | ✅ | |
+| From / Until pickers | hours (`:110-116`) | yes | ✅ | end before start shows an inline error (`:120`) |
+| Reason chips | private reason (`:148`) | yes | ✅ | |
+| Visits already booked + "Cancel and invite to rebook" / "Keep them for now" | choice (`:160-195`) | yes | 🔧 c6736a2e | the destructive choice is the default (`BlockTimeViewModel.swift:38`); the button title says so, but a hurried tap cancels N visits with no confirmation (w4-work: "Keep them" is first and the default) |
+| Cancel / Close | dismiss (`:43`) | yes | ✅ | |
+| Done: per-client "Message" row | 3.6 Message client for that visit (`BlockTimeDoneView.swift:61`) | yes | 🔧 c6736a2e | one sheet per client; five cancelled clients = five round trips (w4-work: one list on the done screen, "Open WhatsApp" per client, marked Opened) |
+| Done: "Back to calendar" | dismiss (`BlockTimeDoneView.swift:36`) | yes | ✅ | |
+States: loading - nothing visible until loaded, Save disabled (`BlockTimeViewModel.swift:110`); error - notice with Try again (`BlockTimeContent.swift:67`); save error - "We could not block this time. Nothing was changed." (`:215`); done - seal, cancelled list, notices for failed or kept visits (`BlockTimeDoneView.swift:25-35`); offline - the block is local; link visits cancel through the queue.
+Friction: the done screen never offers the freed time to the waitlist (CA-09 open). Blocks made here are not listed anywhere (not in Availability, no list of blocks), and can only be removed by tapping the band in Day mode. Availability "Days off" is a second way to close a day (`Availability/Sheets/DayOffSheet.swift`), without the booked-visits step (BS-08, see `business-settings.md`).
+Copy issues: "Time blocked." with a full stop as a title; `blockTime.done.note` "You read it first and press send" is good. `blockTime.saveAndCancel` "Block and cancel N visits" uses "visits" while the section says "Appointments already booked" (glossary: appointment).
+
+## New appointment
+
+### 3.1 New appointment  (Calendar/NewAppointment/)
+Reached from: Calendar "+" / hour / week column / agenda "Add"; Home quick action; This week open slot; client profile "Book"; Saved "Book return" and Incident "Book a check visit" (with `NewAppointmentPrefill`, `Shared/Agenda/NewAppointmentPrefill.swift:11`); follow-up queue "Book".
+Purpose: put a visit in her calendar (and on the booking page when it is live) and tell the client.
+Next step shown: bottom bar "Confirm appointment" / "Book anyway" / "Choose another time" (`NewAppointment/NewAppointmentContent.swift:249-260`) - ✅
+Taps from Home / appointment / client: 1 + choices / - / 2 (profile menu > Book)
+| Element | Leads to | Reaches purpose? | Status | Note |
+|---|---|---|---|---|
+| Client search + six rows | selects the client (`NewAppointmentClientCard.swift:48, 62`) | yes | ✅ | only six clients shown until she types (`NewAppointmentViewModel.swift:103`) |
+| New client | 4.2 New client sheet, then selected (`NewAppointmentContent.swift:285-298`) | yes | ✅ | at the 11th client the paywall is inside that sheet (D42) |
+| Visit type chips | New treatment / Touch-up / Check after a reaction (`:133`) | yes | ✅ | |
+| Service chips | selects (`:153`) | yes | ✅ | prefill falls back to the first active service (`NewAppointmentViewModel.swift:194`) |
+| "No active services. Switch one on in Services." | 6.1 Services sheet, then back here | yes | 🔧 dadc9ba | A button opens Services; on return the sheet reloads, so a service switched on can be booked at once (WORK-05) |
+| Add-on toggles | duration (`:190`) | yes | ✅ | shown only when she offers add-ons |
+| Guests: Add a guest / name / remove | back-to-back guests (`NewAppointmentGuestsSection.swift:21-48`) | yes | 🟡 | always shown, even to a professional who never books guests: one more section to scroll past |
+| Date chips, date picker, time chips, "Show all times", "Another time" | day and start (`Calendar/Shared/SchedulingTimeSection.swift:53-132`) | yes | ✅ | |
+| Warnings (overlap, buffer, hours, day off, block, past, health form, patch test, cancels often) | inline notices (`Calendar/Shared/SchedulingWarningsView.swift`) | informs | 🟡 | text only: "No health form on record" and "No patch test on record" have no "Send the form" / "Message her" button (CA-12); 🔧 6346e625, e8d5f1b7 did Send health form and the consent / patch-test step on Appointment and Before you start (WORK-15); left: these New appointment warnings stay text only |
+| Confirm / Book anyway | books, registers on the booking page when live (`NewAppointmentViewModel.swift:201-255`) | yes | 🔧 | 873103f: no false "Not on the booking site" when the page is not live or no phone; TS-02 W07 (w5-ts2): the "Appointment booked" step says when the booking page does not hold it yet (waiting offline, or refused) |
+| Choose another time | scrolls to the time (`:249`, `:263`) | yes | ✅ | |
+| Block time instead | 6.6 Block time on that day (`:266`) | yes | ✅ | |
+| Cancel | asks "Discard your changes?" when she chose something, no swipe-away (`discardChangesDialog`) | yes | 🔧 | TS-02 W10 (w5-ts2) |
+| Confirmation: WhatsApp / iMessage-SMS / Share message / Done | opens the chat with the confirmation, logs it (`BookingConfirmationView.swift:173-241`) | yes | ✅ | Share is not logged as a sent message |
+States: loading - nothing until loaded (no skeleton); error - "We could not read your clients and services..." with Try again (`NewAppointmentContent.swift:89`); empty clients - "No clients yet. Add the first one." plus New client (`NewAppointmentClientCard.swift:25`); no free time - "No free times this day..." / "No free days in the coming weeks." (`SchedulingTimeSection.swift:47, 82`); incomplete health context - info notice (`:232`); save error - inline (`:246`); done - confirmation screen; offline - saved locally, registration queued (`NewAppointmentViewModel.swift:251`).
+Friction: no "Repeat" for a series ("every 4 weeks, 6 times"): decided as treatment plans (WORK-18), each session booked from its plan with the day prefilled; "Treatment plan" (menu picker) puts the visit in one of the client's running plans (🔧 15bdb651, see 4.8). No private note field here; the note is added in Edit appointment once the visit is booked (WORK-07, 🔧 8c0b498). Order of sections puts the visit type before the service; for most visits she only needs client, service, time.
+Copy issues: visit type "New treatment" is the default even for a regular client's usual visit; "Check after a reaction" wording to review (organizer tone); `newAppointment.booked.title` default value says "Appointment booked!" while the catalog says "Appointment booked." (`BookingConfirmationView.swift:37`).
+
+## Appointment and its sheets
+
+### 3.2 Appointment  (Appointments/)
+Reached from: Calendar block; Home next visit and day rows; client profile timeline; Alerts cards; the "Upcoming appointment" notification (T1, 7f99c60).
+Purpose: everything about one visit and the one action that moves it forward now.
+Next step shown: one primary by time and status (`Appointments/Support/AppointmentActionRules.swift`): before - Before you start; during - Register visit / Continue; after - Mark completed; completed - the record action; no-show or cancelled - Book a new time (🔧 257c523, WORK-06) - ✅
+Taps from Home / appointment / client: 1 / - / 2 (profile > timeline row)
+| Element | Leads to | Reaches purpose? | Status | Note |
+|---|---|---|---|---|
+| Client header | 4.1 client record push (`AppointmentContentView.swift:129`) | yes | ✅ | |
+| "Not on the booking site" + Try again | queue retry (`:191-205`) | yes | 🔧 | 873103f: only shows when registration applies; TS-02 W19 (w5-ts2): a working toast, then "On your booking page" / "It goes out when you're online" / "Couldn't add it" with Try again |
+| "The new time was not saved": Choose another time / Message / Keep this time | Reschedule / Message / clears (`:83-93`, `Components/MoveRefusedNotice.swift`) | yes | 🔧 | a76ff39 (CA-07) |
+| Allergy notice | informs (`:209`) | yes | 🔧 | a1f7c48 (allergies can be written now) |
+| Pre-visit checks card | lines only (`Components/PreVisitChecksCard.swift:65`) | informs | 🔧 6346e625, e8d5f1b7 | "No health form on record yet" / "No consent on record yet" / "No patch test on record" offer no step (send the form link, record consent, record a patch test) (w4-work: No health form: Send health form; No consent / No patch test open the health step) |
+| Reminder: "I sent it" / "Remind again" / "She confirmed" | marks / 3.6 Message / confirmed | yes | 🔧 a4b9005 | "She confirmed" records a yes on WhatsApp or in person and ends "No answer yet"; a link visit tells the server through the queue (CA-13, WORK-08) |
+| Previous visit card | Visit details (`:102-106`) | yes | ✅ | |
+| Treatment plan row | 4.8 (`AppointmentContentView.swift` plan row) | yes | 🔧 | 15bdb651 (w4-plans): "Legs, session 3 of 6" for a visit in a plan; for a visit in none while the client has a plan running, "next is session n of N"; opens the plan |
+| No-show history row | 4.11 (`:281-286`) | yes | ✅ | shown after a no-show or when something counts |
+| Primary / quick tiles / text links | Before you start, Mark completed, Message, Running late, Reschedule, No-show, Cancel, Register / Continue / Open record (`:328-342`) | yes | 🔧 | 07eb910: Register from 60 min before (CA-05) |
+| Mark completed | completes, then "Register this visit now?" Register now / Later | yes | 🔧 257c523, 137daf04 | An undo is offered right after; tapped after its 15 minutes it says why (CA-12, WORK-06) |
+| Completed visit | primary record action + Message only (`AppointmentActionRules.swift:28-31`) | partly | 🟡 | no "Book next visit" from a completed visit; she must go to the client or the Saved step |
+| No-show / cancelled visit | Book a new time (primary) + Message; undo right after the change | yes | 🔧 257c523 | Book a new time leads, and the no-show or cancellation can be undone right after it (CA-12, WORK-06) |
+| Edit (service, add-ons, guests, note) | Edit appointment sheet (`Appointments/Edit/`) | yes | 🔧 8c0b498, c3003e87 | Toolbar Edit changes the service, add-ons, guests and private note until the visit is completed (CA-10, WORK-07) |
+| Pull to refresh | reload (`:123`) | yes | ✅ | |
+States: loading - skeletons (`Components/VisitStateView.swift:31`); missing - "This appointment is gone" with no button (`:17`; the nav bar back works); error - "We could not open this appointment." with Try again (`:23`); action error - alert "Not saved" (`AppointmentContentView.swift:50`), except an undo tapped too late, which is a problem toast (TS-02 W15); results the screen shows in place are said to VoiceOver (TS-02); offline - all local; manual sync and refused move shown inline.
+Friction: before the visit the primary is Before you start, which is a summary; Register is a quick tile only from 60 minutes before. Two places hold the health facts (Appointment card and Before you start card), same component.
+Copy issues: `appointment.manualSync.failed.message` "Check your account, then try again before promising an online link" is engineer talk and says "booking site" (glossary: booking page); `appointment.register.message` "it stays pending on the client's record" is long for a dialog; "Register visit" (button), "Register now" (dialog), "Record" (glossary) - one verb. Status 2026-11-26 (w5-c0): manualSync message already rewritten in the catalog (fixed); register message and the one verb drafted for the copywriter (docs/agent-notes/w5-c0.md CP-04).
+
+### 3.3 Before you start  (Appointments/BeforeYouStart/)
+Reached from: Appointment primary before the visit, quick tile during it (`AppointmentActionRules.swift:39, 43`).
+Purpose: one glance at what she noted about the client, then start.
+Next step shown: "Register visit" / "Continue" (primary before the start) and "Mark completed" once started (`BeforeYouStartContentView.swift:200-228`) - 🔧 07eb910 (CA-05)
+Taps from Home / appointment / client: 2 / 1 / -
+| Element | Leads to | Reaches purpose? | Status | Note |
+|---|---|---|---|---|
+| Important (allergies, note, sensitivities, preferences) | informs (`:122-155`) | yes | ✅ | not tappable to edit (Client knowledge is two screens away) |
+| Plan row | 4.8 (`BeforeYouStartContentView.swift` plan row) | yes | 🔧 | 15bdb651 (w4-plans): the visit's own session, or the next one of the running plan |
+| Last visit (with photos) / last booking | Visit details (`:89-98`) | yes | ✅ | |
+| Checks card | lines only (`:99`) | informs | 🔧 e8d5f1b7 | same as 3.2 (w4-work: same as 3.2; Send health form also here) |
+| Open health and consent | 4.5 push (`:102`) | yes | ✅ | |
+| Register visit / Continue | visit form on this booking (`:213`) | yes | 🔧 | 07eb910; hidden more than 60 min before (`AppointmentActionRules.swift:16`) |
+| Mark completed | completes, then Register now / Later (`:221`, `:40-51`) | yes | ✅ | |
+| Close | dismiss (`:33`) | yes | ✅ | |
+States: loading / missing / error - `VisitStateView` (`:66`); save error - inline with Dismiss (`:81`); more than 60 min ahead - no bottom bar at all (`:202`), the sheet has no action.
+Friction: the service's "Remind me to take before and after photos" switch never shows here (BS-05 open, `BelloHub/Models/Business/Service.swift:19` has no reader outside Services).
+Copy issues: "Client knowledge · noted by you" lock label; "Open health and consent" vs the screen name "Health and consents". Status 2026-11-26: drafted for the copywriter (docs/agent-notes/w5-c0.md CP-04).
+
+### 3.4 Reschedule  (Calendar/Reschedule/)
+Reached from: Appointment link; Calendar long-press; Move refused notice.
+Purpose: move the visit and tell the client.
+Next step shown: "Confirm new time" / "Move anyway" (`RescheduleContent.swift:195-206`) - ✅
+Taps from Home / appointment / client: 2 / 1 / -
+| Element | Leads to | Reaches purpose? | Status | Note |
+|---|---|---|---|---|
+| Day, time, show all, another time | new start (`:94-99`) | yes | ✅ | |
+| Warnings | informs (`:166-175`) | yes | ✅ | |
+| "Message X on WhatsApp" toggle (on by default) | shows a Message button on the done screen (`:177-188`, `RescheduleViewModel.swift:34`) | yes | 🔧 c2afa701 | a switch that only reveals a later button; the done screen could always offer Message (w4-work: toggle removed; done always offers Message) |
+| Confirm | moves, published or sent to the server for link visits (`:195`) | yes | 🔧 | 51dd3d9: closed visits show "This appointment is closed" (`:68`) |
+| Occupied time | button reads "Choose another time" but is disabled (`:198, 205`) | no | 🔧 c2afa701 | CA-14 open; New appointment scrolls instead (w4-work: "Choose another time" scrolls back to the times) |
+| Done: Message the client / Back to calendar | 3.6 Message / dismiss (`:121, 127`) | yes | 🔧 c2afa701 | "Back to calendar" also when opened from the appointment; no "Open appointment" (CA-14) (w4-work: done offers Message first, then Done) |
+States: loading - skeletons (`:55`); not found - empty state (`:81`); error - Try again (`:78`); closed - notice (`:68`); save error - inline (`:192`); done - "Moved." + time.
+Friction: two steps to tell the client (toggle, then button, then the message sheet, then WhatsApp).
+Copy issues: toggle says "on WhatsApp" even without a number (CA-14); "Moved." title.
+
+### 3.5 Cancel appointment  (Appointments/Cancel/)
+Reached from: Appointment link; Calendar long-press; To close card (Home/Alerts).
+Purpose: free the time with the right label (her or the client) and tell the client.
+Next step shown: "Cancel appointment" / "Keep appointment" (`CancelAppointmentContentView.swift:186-197`) - ✅
+Taps from Home / appointment / client: 2 / 1 / -
+| Element | Leads to | Reaches purpose? | Status | Note |
+|---|---|---|---|---|
+| Who is cancelling: I am / the client | label and policy notice (`:91-138`) | yes | ✅ | default "I am cancelling" (`CancelAppointmentViewModel.swift:30`) |
+| Message toggle + preview (only when she cancels) | opens WhatsApp after confirming | yes | 🔧 62523e1 | The text carries her link only while the page is online; otherwise the link and its lead-in are left out (BS-10, SET-08) |
+| Cancel appointment | cancels, opens the message (`:188`) | yes | ✅ | |
+| Keep appointment / Close | dismiss | yes | ✅ | |
+| Done: Done | dismiss (`:215`) | yes | 🔧 0002ccc6 | CA-09 open: no "Offer the time to the waitlist", no "Find her a new time" (w4-work: done offers the freed time to the waitlist; Reschedule instead and a private reason before confirming) |
+States: loading / missing / error - `VisitStateView`; closed - "This appointment can no longer be cancelled." (`:80`); save error - inline; done - seal + "WhatsApp is open..." or share fallback.
+Friction: a client who asks to move often lands here first; there is no "Reschedule instead" link. No private reason (CA-09).
+Copy issues: `cancelAppointment.notice.late` / `.lateCounts` "This is inside the free window (24 h)" says the opposite of what it means (it is inside the late window, after the free one); `cancelAppointment.message.detail` "a note offering new times" while the default text asks her which time suits. Status 2026-11-26 (w5-c0): the catalog already says "This is less than 24 h before the visit" and the Swift drafts now match it (3df5d844); the message.detail point is open.
+
+### 3.6 Message client  (Appointments/Message/)
+Reached from: Appointment tile; Reminder "Remind again"; Reschedule and Block time done screens; Move refused notice.
+Purpose: send the right ready message about this visit from her own WhatsApp.
+Next step shown: "Open WhatsApp" / "Share message" without a number (`MessageClientContentView.swift:201-215`) - ✅
+Taps from Home / appointment / client: 2 / 1 / -
+| Element | Leads to | Reaches purpose? | Status | Note |
+|---|---|---|---|---|
+| Reply choice cards | preview (`:98-103`) | yes | ✅ | |
+| Preview + link note (manage link, booking page, offline, failed) | informs (`:108-169`) | yes | ✅ | |
+| Edit templates | 6.9 Quick replies push (`:79`) | yes | ✅ | |
+| Open WhatsApp / Share | chat opened, logged; reminder marked (`:202`) | yes | ✅ | no iMessage/SMS choice here, while the booking confirmation offers it |
+States: loading / missing / error - `VisitStateView`; preparing link - spinner (`:129`); opened - "WhatsApp is open..."; no WhatsApp - share fallback card.
+Friction: no number: "share it another way" but no "Add her number" link to the client form.
+Copy issues: section header "Message" over the list of messages reads as a verb; "What will open" header. Status 2026-11-26: drafted for the copywriter (docs/agent-notes/w5-c0.md CP-04).
+
+### 3.7 No-show  (Appointments/NoShow/NoShowMark*)
+Reached from: Appointment links during/after the visit; To close card.
+Purpose: record that she missed it, counted or excused, and optionally send a friendly note.
+Next step shown: "Mark no-show" / "Not now" (`NoShowMarkContentView.swift:157-165`) - ✅
+Taps from Home / appointment / client: 2 / 1 / -
+| Element | Leads to | Reaches purpose? | Status | Note |
+|---|---|---|---|---|
+| No-show / Excused cards | counts or not (`:111-118`) | yes | ✅ | |
+| Count card | informs about her rule (`:82`) | yes | ✅ | |
+| Send a friendly note toggle + preview | opens WhatsApp after saving (`:125-140`) | yes | ✅ | |
+| Mark no-show | marked; server told for link visits | yes | ✅ | |
+| Done: Book a new time / No-show history / Done | 3.1 New appointment (same service) / 4.11 / dismiss | yes | 🔧 1aa77ae5 | Done offers a new time for the same service and the client's no-show history (CA-14, WORK-23) |
+States: loading/missing/error - `VisitStateView`; unavailable - "A visit can be marked as a no-show only once its time has started." (`:87`, also for cancelled/completed visits: CA-14); save error - inline.
+Friction: none; "Undo no-show" reopens the visit for 15 minutes (WORK-06, 🔧 257c5232).
+Copy issues: title "Didn't show up", button "Mark no-show", history "Missed without a message": three names for one thing.
+
+### 4.11 No-show history  (Appointments/NoShow/NoShowHistory*)
+Reached from: Appointment row; Booking request "history" link.
+Purpose: see what counts against the client and give her another chance.
+Next step shown: "Start the count again" (`NoShowHistoryContentView.swift:172`) - 🔧 7a0ba0c (CA-06)
+Taps from Home / appointment / client: 3 / 1 / not from the profile (no row on the client record)
+| Element | Leads to | Reaches purpose? | Status | Note |
+|---|---|---|---|---|
+| Forgive this one | marks the entry forgiven (`NoShowHistoryViewModel.forgive`); for a visit the server knows, `forgiveNoShow` goes through the outbound queue | yes | 🔧 39ef024f | the server count follows for link clients |
+| Start the count again + confirm | count 0, online booking reopened on the server (`:33-40`, `:172`) | yes | 🔧 | 7a0ba0c; status note shows sent / waiting / failed / no phone (`:82`) |
+| Pull to refresh | reload (`:91`) | yes | ✅ | |
+States: empty - "No missed visits" (`:118`); error / save error - inline; done - "Online booking is open again. Count: 0." (`:76`).
+Friction: reached only through a visit; the client profile has no way in (CLIENTS area).
+Copy issues: none beyond 3.7.
+
+### 2.12 Running late  (Appointments/RunningLate/)
+Reached from: Appointment tile/link before and during the visit.
+Purpose: tell the next clients she is late.
+Next step shown: per-client "Open WhatsApp", then Done (`RunningLateContentView.swift:119, 139`) - ✅
+Taps from Home / appointment / client: 2 / 1 / -
+| Element | Leads to | Reaches purpose? | Status | Note |
+|---|---|---|---|---|
+| How late chips | delay (`:88`) | yes | ✅ | |
+| Who to tell rows: Open WhatsApp | chat per client, row shows Opened (`:119-130`) | yes | ✅ | one tap per client |
+| Long wait notice "Offer to reschedule if someone cannot stay" + Reschedule on each row | 3.4 Reschedule over the sheet | yes | 🔧 de45d471 | Once the delay is long, each client row has Reschedule (WORK-24) |
+| Done / Close | dismiss | yes | ✅ | |
+States: error - "We could not read today's appointments." (string `runningLate.error.load`); no next clients - check the empty list; no number - share fallback (`:70`).
+Friction: none (Reschedule on each row once the delay is long, WORK-24, 🔧 de45d471).
+Copy issues: none.
+
+### 4.8 Treatment plan  (Appointments/SessionPlan/)
+Reached from: the client record's menu "New treatment plan" and its plan cards (`Clients/Profile/ClientPlansSection.swift`), the Appointment and Before you start plan rows, the visit details plan row (`Records/Visit/VisitPlanRow.swift`); routes `ClientsRoute.sessionPlan` / `AgendaRoute.sessionPlan(clientID:planID:)` - 🔧 15bdb651 (w4-plans, WORK-01)
+Purpose: keep a series of sessions of one service with a client (how many, how far apart, her notes) and book the next one; an organizer, never a protocol (D62-9).
+Next step shown: a new plan - "Save plan"; a running plan with the form saved - "Book session n" (New appointment with the plan's service, the plan and the day its interval gives); every session done - "Mark as finished"; ended - "Resume plan" - 🔧 15bdb651
+Taps from Home / appointment / client: - / 1 (plan row) / 1 (plan card) or 2 (menu > New treatment plan)
+| Element | Leads to | Reaches purpose? | Status | Note |
+|---|---|---|---|---|
+| Service (menu picker, "No service"), name (optional), sessions, time between sessions, sessions done before, notes (sealed), Remind me to rebook | draft (`SessionPlanFormFields.swift`) | yes | 🔧 | 15bdb651: the weeks start at the service's own follow-up interval when it has one; the app proposes no number of its own |
+| Remind me to rebook | a due session with nothing booked becomes the client's return in To reach out (`SessionPlanRebook`, `FollowUpPlanner`, reason `planSessionDue`), "Book" opens New appointment in the plan | yes | 🔧 | 15bdb651; Home's queue count and Alerts read the same queue; the local "returns due" notification and the client list's "due" filter do not read plans yet |
+| Timeline | done (completed bookings and finalized records linked to the plan, one visit once), booked, next, later ("Around 12 May") (`SessionPlanTimelineCard.swift`) | yes | 🔧 | 15bdb651: sessions done before the plan count first, with no date |
+| Book session n | New appointment with service, plan and day (a past day opens today) | yes | 🔧 | 15bdb651 |
+| ... menu: Mark as finished / Stop plan (confirmation) / Resume plan | stores the ending (`SessionPlanRules.ended/resumed`) | yes | 🔧 | 15bdb651: an ended plan sends no reminder and is not offered when booking; its visits stay |
+States: loading / error - `VisitStateView` with Try again; missing plan - "Plan not found"; save error - inline with Dismiss; saved - "Saved" until the next edit; all done / ended - info notice with its one action.
+Friction: Edit appointment cannot move a visit into or out of a plan (New appointment and the visit form can) (🔧 w5-japp1 ac80c307, FT-02: the same plan picker in Edit appointment); Export all (PRIV-04) lists the plans in `treatment_plans.csv` (🔧 w5-japp2 8d064a75, FT-02 rest), and the "due" filter and the returns-due alert read plans (cd6e9e02).
+Copy issues: 15bdb651 ("Skin barrier repair" prompt replaced by "Legs, spring"; tr and ar titles without a clinical word); copywriter review pending (docs/agent-notes/w4-plans.md).
+
+## Visit record flow
+
+### 5.5 Visit form  (Treatment/, the root of the `fullScreenCover`)
+Reached from: Appointment Register / Continue / Open (`AppointmentContentView.swift:338`); Before you start (`BeforeYouStartContentView.swift:213`); client profile Register visit; Home Register visit (client picker); Home / Alerts records owed; queue "Continue"; Visit details Continue / Add photo.
+Purpose: write down the visit in seconds, photos included, and finalize it.
+Next step shown: "Finalize record" / "Save changes" with "Everything is already saved as a draft" (`Treatment/Steps/VisitFormStepView.swift:252-275`) - ✅
+Taps from Home / appointment / client: 2 (Register visit, pick client) / 1 / 1
+| Element | Leads to | Reaches purpose? | Status | Note |
+|---|---|---|---|---|
+| Appointment link card: linked / "Which appointment is this visit for?" / Not this appointment / None of these | ties the record to today's booking (`Treatment/Form/VisitBookingLinkCard.swift:26-55`) | yes | 🔧 | f9afbbf (RT-01) |
+| Visit day and time | date, capped at now (`Treatment/Form/VisitDetailsCard.swift:24`) | yes | ✅ | |
+| Service picker | rebuilds the fields (`VisitDetailsCard.swift:55`) | yes | ✅ | |
+| Autosave line + Try again | retry (`Treatment/Form/VisitAutosaveStatus.swift:32`) | yes | ✅ | |
+| Locked notice "add a correction from the visit's details" + Open visit details | Visit details | yes | 🔧 a1413d90 | A button under the notice opens Visit details, where Add correction is (RT-15, WORK-26) |
+| Take photo | 5.8 Camera (`Treatment/Form/VisitPhotosSection.swift:38`) | yes | ✅ | |
+| Choose from library | PhotosPicker, stored (`VisitPhotosSection.swift:43`) | yes | ✅ | |
+| Photo tile menu: Type / Who can see it / Delete photo | saves (`VisitPhotosSection.swift:63-72`) | yes | ✅ | sharing choices need consent; no link to record the consent from here |
+| Dictate | voice path (`VisitFormStepView.swift:102`) | deferred | ✅ | hidden in Release (D53), honest |
+| Quick note | draft (`:110`) | yes | ✅ | |
+| Treatment details: Same as last visit, fields, "+ Add", More fields | draft, options saved for reuse (`:119-196`, `:234-249`) | yes | 🔧 2df2165d | saving a quick answer or product for reuse fails silently (RT-12 open, `TreatmentFlowViewModel+Options.swift`) (w4-work: a failed save says so in the notice) |
+| Result picker + reaction fields | draft | yes | 🔧 30a3fdc | A result she did not pick is stored as "Not recorded", never "Neutral" (RT-15, WORK-26) |
+| Aftercare and next steps: fields + "Come back in" chips | return date in 2.7 To reach out, This week and Home (`Models/Client/FollowUpPlanner.swift`) | yes | 🔧 f6d1bdc | The chosen weeks set the client's return, and a visit written without a booking counts as her last visit (RT-04, WORK-02) |
+| Finalize record / Save changes | finalize, push 5.6 Saved (`:261`) | yes | ✅ | |
+| Close | autosave; draft: Keep draft / Delete draft / Keep writing (`Treatment/TreatmentFlowHost.swift:38-50, 75-84`) | yes | 🔧 6f019cc8 | RT-05 open: a finalized record whose last edit could not be saved closes at once and loses that edit (w4-work: "Your last change is not saved": Try again / Close without this change / Keep writing) |
+| Locked: Done | close (`VisitFormStepView.swift:255`) | yes | ✅ | |
+States: loading - skeleton; error - "We could not open this record. Try again." + retry; missing client - message + Close (`Treatment/Components/TreatmentFlowStateView.swift:32-55`); empty finalize - "nothing to save" line (`:59`); autosave failed - "Not saved yet. What you wrote is still here." + Try again; offline - local only, fine.
+Friction: from Home "Register visit" still needs a client pick, and the picker has no "New client" for a walk-in (RT-09, `Shared/ClientRecord/ClientPickerSheet.swift`, mapped in the Home pass). Required fields are said quietly until Finalize; good.
+Copy issues: brand written "Bello" in camera texts ("Bello needs the camera", "Saved only in Bello") - the product is Bello Hub; `visitForm.leave.message` "finish it later from the client's record or from Home" while the queue reason says "you chose Finish later" (`followUpQueue.reason.unfinished`), a button that no longer exists (the dialog says "Keep draft").
+
+### 5.8 Camera  (Treatment/Steps/CameraStepView.swift)
+Reached from: visit form Take photo.
+Purpose: a framed before/after photo kept only in the app.
+Next step shown: "Take photo", then "Save photo" / "Retake" (`CameraStepView.swift:117, 180-186`) - ✅
+| Element | Leads to | Reaches purpose? | Status | Note |
+|---|---|---|---|---|
+| Flash toggle | (`:109`) | yes | ✅ | |
+| Show previous photo + How visible | overlay of the last photo (`:130-145`) | yes | ✅ | |
+| Who can see this photo | visibility, consent-gated (`:163`) | yes | 🟡 | "needs the client's photo consent, which is not signed yet" with no way to record it |
+| Denied: Open Settings / Back | Settings / form (`:207-213`) | yes | 🔧 | RT-13 w5-japp1 daed268c: the permission is read again when she comes back; Open Settings saves the visit first and the text says it stays as a draft even if Bello Hub restarts |
+| No camera: message | form back | yes | ✅ | |
+States: as above. Copy issues: "Bello" brand (see 5.5).
+
+### 5.6 Saved  (Treatment/Steps/SavedStepView.swift)
+Reached from: Finalize record.
+Purpose: close the visit's loop: the record is safe; book the return; tell the client how to care; close the booking.
+Next step shown: "Done" (primary), "Open record", "Book return visit" (`SavedStepView.swift:50-65`) - 🟡
+Taps from Home / appointment / client: - / - / -
+| Element | Leads to | Reaches purpose? | Status | Note |
+|---|---|---|---|---|
+| "This appointment is not marked completed yet" + Mark completed | completes the booking (`:70-85`) | yes | 🔧 | a66c7cf (RT-10 second half) |
+| Done | closes the flow (`:51`) | yes | ✅ | |
+| Open record | Visit details inside the flow (`:54`) | yes | ✅ | opening the form again from there nests a full-screen flow (RT-15) |
+| Book return visit | 3.1 with the service and a rounded date (`:57-62`) | yes | 🔧 | d7cbba0 (RT-02); the date is "now + the chosen weeks", but the choice is not stored as data (RT-04) |
+| Send aftercare to the client | missing | no | 🔧 ded76e96 | RT-03 open: the aftercare reply is two screens away (Appointment > Message) and the service's aftercare template never reaches it (BS-06) (w4-work: Send aftercare on Saved (service text only, D66); before the booked end see JOURNEY-13) |
+| Reaction noted: Log a reaction / Book a check visit | missing | no | 🔧 ded76e96 | RT-14 open (w4-work: Log a reaction / Book a check visit on Saved) |
+States: booking completion error inline (`:73`); done notice "Appointment marked completed." (`:36`).
+Friction: "Done" is the primary, so the obvious tap ends the visit before the return is booked or the aftercare sent. A one-screen close-out (book return, send aftercare, mark completed) is the improvement the audit ranked first.
+Copy issues: `visitForm.saved.lock` is clear; `visitForm.saved.bookingOpen` fine.
+
+### Visit details (as reached from the flow)  (Records/Visit/)
+Mapped fully in `clients.md`; here only what the flow needs. Menu: Set visit day, Log a reaction (was Note an incident), Link to an appointment (🔧 f9afbbf), Add correction (`Records/Visit/VisitDetailContentView.swift:193-210`); Continue record / Complete information / Use as base (`:134-158`); Change history inline (`:170-190`, the record trail; 4.7 RecordHistory stays a DEBUG route). Photo tiles open the photo viewer: full screen, zoom, share with consent, who can see it (RT-06, WORK-11, 🔧 cf18835d). Incident rows open Incident detail (RT-07, WORK-03, 🔧 d7eba0d).
+
+### 4.9 Log a reaction  (Records/Incident/)
+Reached from: Visit details menu and its "Log a reaction" button; client profile menu (CLI-25: one label).
+Purpose: a neutral, dated note of what the client reported or she saw, and the follow-up.
+Next step shown: "Save to record", then "Book a check visit" / "Done" (`Records/Incident/IncidentContentView.swift:168, 195-206`) - ✅
+| Element | Leads to | Reaches purpose? | Status | Note |
+|---|---|---|---|---|
+| What happened / Severity / Area / What you did chips | draft | yes | 🔧 30a3fdc | Nothing starts chosen, so a quick save records only what she picked (`Records/Support/IncidentDraft.swift`) (RT-07, WORK-03) |
+| Visit picker | links the visit (`:136`) | yes | ✅ | |
+| Notes | draft (`:78`) | yes | ✅ | they go into the client's export copy, record notes do not (RT-15) |
+| Follow up with the client "Reminds you to check in tomorrow" (on by default) | reminder tomorrow morning, or "To follow up" on the record | yes | 🔧 d7eba0d | With notifications allowed it sets a check-in reminder for tomorrow morning; without them the note is marked "To follow up" (RT-07, WORK-03) |
+| Save to record | saved (`:168`) | yes | ✅ | |
+| Book a check visit | 3.1 with Check after a reaction and the visit's service (`:195-203`) | yes | 🔧 | d7cbba0 |
+| Done | dismiss | yes | ✅ | |
+States: error / save error inline; saved - seal and message.
+Friction: no way to open, finish or mark followed up an incident later.
+Copy issues: three names - "Log a reaction" (title), "Note an incident" (button), "Incidents" (section); `incident.lockNote` "locks 24 hours after... After that it cannot be edited" vs `incident.saved.message` "It cannot be edited" (and no edit exists at all).
+
+## Follow-ups
+
+### 2.7 To reach out  (FollowUps/)
+Reached from: Home "To reach out" and counts; This week "haven't returned" (`AgendaRoute.winBack`); birthday and reminders-ready notifications (T1: `followUps(.birthdays)`, `followUps(.reminders)`).
+Purpose: everyone she should contact today, why, and the ready message.
+Next step shown: per card the main action ("Send reminder", "Continue", "Check in", "Message", "Send wishes") (`FollowUps/Support/FollowUpAction.swift:47-55`) - ✅
+Taps from Home / appointment / client: 1 / - / -
+| Element | Leads to | Reaches purpose? | Status | Note |
+|---|---|---|---|---|
+| Booking requests line | Alerts tab (`FollowUpsContentView.swift:96`) | yes | ✅ | |
+| Filter chips (All, Reminders, After visits, Returns, Not back, Birthdays) | filter (`:112`) | yes | ✅ | |
+| Reminder: Send reminder | 3.6 Message for the visit (`FollowUpAction.swift:17-18`) | yes | ✅ | |
+| After visit: Check in | 3.6 Message, aftercare reply preselected (`Appointments/Support/MessageSuggestion.swift:16`) | yes | 🔧 cd6e9e02 | the button says "Check in", the message chosen is "Aftercare" (BS-06); 🔧 ded76e96 put the service's own aftercare text in that reply; cd6e9e02 the queue's Check in opens with the aftercare reply picked (wave 5 FT-11) |
+| Unfinished visit: Continue | visit form of the draft (`FollowUpAction.swift:19-23`) | yes | ✅ | |
+| Return due / Not back: Message | client message sheet, follow-up or win-back (`:24-30`) | yes | ✅ | |
+| Return due / Not back: Book | 3.1 with the client only (`FollowUpsContentView.swift:128`) | partly | 🔧 c3720f4b | the service that is due is known (`item.serviceName`) but not passed; she picks it again (w4-work: the service of the last visit is chosen) |
+| Birthday: Send wishes | client message sheet (`:31-32`) | yes | ✅ | |
+| I sent it | marks delivery, then a toast (`FollowUps/Rows/FollowUpRowCard.swift:78`) | yes | 🔧 w5-ts3 | the seal is gone: "Marked as sent" only after the mark is kept, with Undo for the queue's own messages; a reminder that cannot be marked is a problem toast with Try again (C27, C28) |
+| ... menu: Mark as done / Later (one week) / Dismiss | (`FollowUpRowCard.swift:94-99`) | yes | 🔧 w5-ts3 | "Set aside" and "Removed from the list" toasts with Undo; "Marked as done" or a problem toast (C29, C30, C32) |
+| Set aside: Bring back | restores (`FollowUpRowCard.swift:61`) | yes | ✅ | |
+| Pull to refresh | (`:54`) | yes | ✅ | |
+States: loading / error - `ScreenStateView` with retry (`:36`); empty - "No follow-ups due" (`:39`); filter empty - "Nobody here right now." (`:75`); save error - a problem toast (w5-ts3); chats or notes not read - an `ErrorNotice` with Try again (C33).
+Friction and gaps (what never reaches the queue): the record's "Come back in N weeks" (RT-04); visits written without a booking (walk-ins) never count as a last visit (`FollowUpPlanner.swift:71-73` reads completed bookings only); incident follow-ups (RT-07); treatment plan "Remind me to rebook" (CA-02, 🔧 15bdb651: a plan's session due is a return); "Not back" is a fixed 60 days for every service (`FollowUpPlanner.swift:12`), so a 12-week service shows as "Not back" before its return is due.
+Copy issues: `followUps.empty.message` speaks only of return dates although the queue also holds reminders and birthdays; `followUpQueue.reason.unfinished` "you chose Finish later" (no such button); "To reach out" (title) vs "follow-ups" (empty state). Status 2026-11-26 (w5-c0): reason.unfinished fixed ("the record is unfinished", 3df5d844); the empty state is drafted for the copywriter (docs/agent-notes/w5-c0.md CP-04).
+
+## Backlog items
+
+| Id | Area | Item | Priority | Status | Source |
+|---|---|---|---|---|---|
+| WORK-01 | Treatment plan | A treatment plan cannot be created anywhere, visits never link to it, progress stays at session 1 and "Remind me to rebook" is read by nothing (CA-02); add Create plan on the client and "part of plan" on New appointment | P1 | 🔧 15bdb651 (w4-plans: create from the record, link on New appointment and the visit form, progress, Book session n, rebook reminder in the queue, finish / stop / resume, one-client export) | docs/flows/daily-work.md |
+| WORK-02 | Visit form, queue | "Come back in N weeks" is stored as text and feeds nothing; walk-in records never count as a last visit (RT-04) | P1 | 🔧 f6d1bdc | docs/flows/daily-work.md |
+| WORK-03 | Incident | "Follow up with the client - Reminds you to check in tomorrow" does nothing; incident rows cannot be opened; chips start prefilled with symptoms (RT-07) | P1 | 🔧 30a3fdc, d7eba0d (follow-up reminder and toggle, incident rows open Incident detail) | docs/flows/daily-work.md |
+| WORK-04 | Saved step | No "Send aftercare" after finalizing (RT-03), the service aftercare text never reaches a message (BS-06), and a reaction offers neither Log a reaction nor Book a check visit (RT-14) | P1 | 🔧 ded76e96 (stale: fixed in wave 3 by flow/w3-work; Saved offers Send aftercare with the service text, Log a reaction, Book a check visit); check-in link before the booked end: JOURNEY-13 | docs/flows/daily-work.md |
+| WORK-05 | New appointment | "No active services. Switch one on in Services." has no link: the sheet is a dead end for a new professional | P1 | 🔧 dadc9ba | docs/flows/daily-work.md |
+| WORK-06 | Appointment | A cancelled or no-show visit offers only Message: no "Book a new time", no undo of a mistaken no-show or Mark completed (CA-12) | P1 | 🔧 257c523, 137daf04 (an undo after its 15 minutes says so); link-visit undo via w3-server restoreBookingByOwner / unmark | docs/flows/daily-work.md |
+| WORK-07 | Appointment | Service, add-ons, guests and the private note cannot be edited after booking; the note card has no writer (CA-10) | P2 | 🔧 8c0b498, c3003e87 (add-ons and guests), merge of w3-server (link visits through updateBookingByOwner) | docs/flows/daily-work.md |
+| WORK-08 | Appointment | No "She confirmed" for a yes on WhatsApp; the visit says "No answer yet" forever (CA-13) | P2 | 🔧 a4b9005 (server + queue) + flow-work button | docs/flows/daily-work.md |
+| WORK-09 | Cancel, Block time | Done screens never offer the freed time to the waitlist; Cancel has no "Reschedule instead" and no private reason (CA-09) | P2 | 🔧 0002ccc6 (Cancel: private reason, Reschedule instead, freed time to the waitlist); Block time done: c6736a2e | docs/flows/daily-work.md |
+| WORK-10 | Visit form | Closing a finalized record whose last edit failed loses it silently (RT-05) | P2 | 🔧 6f019cc8 | docs/flows/daily-work.md |
+| WORK-11 | Visit details | Photo tiles cannot be opened, shared or re-classified after a consent (RT-06) | P2 | 🔧 cf18835d (the photo viewer of CLI-09 from Visit details) | docs/flows/daily-work.md |
+| WORK-12 | Calendar | Coming back from a visit reloads the week behind a skeleton (stopListening on disappear) (CA-12) | P2 | 🔧 55dde35f | docs/flows/daily-work.md |
+| WORK-13 | Calendar | Blocks cannot be edited or listed, only removed from the Day view; no range for a holiday longer than 14 days | P2 | 🔧 9a340801 | docs/flows/daily-work.md |
+| WORK-14 | Block time | "Cancel and invite to rebook" is the default choice; messaging N cancelled clients is N sheets | P2 | 🔧 c6736a2e | docs/flows/daily-work.md |
+| WORK-15 | Pre-visit checks | "No health form", "No consent", "No patch test" lines (Appointment, Before you start, New appointment warnings) are text only: add Send the form / Record consent / Message her (CA-12) | P2 | partly 🔧 6346e625, e8d5f1b7 (No consent / No patch test open the health step on Appointment and Before you start); left: the New appointment warnings (`Calendar/Shared/SchedulingWarningsView.swift`) still show them as text only (wave 5 AL-02) | docs/flows/daily-work.md |
+| WORK-16 | Queue | "Book" from a return due or not back drops the service that is due | P2 | 🔧 c3720f4b | docs/flows/daily-work.md |
+| WORK-17 | Before you start | The service's "Remind me to take before and after photos" never shows (BS-05) | P2 | 🔧 b39df6d8 | docs/flows/daily-work.md |
+| WORK-18 | New appointment | No repeat for a series ("every 4 weeks, 6 times"); each session booked one by one | P2 | decided: only through treatment plans (D62-9, no repeat engine); 🔧 15bdb651 ("Book session n" from the plan with its day prefilled, and the rebook reminder) | docs/flows/daily-work.md |
+| WORK-19 | Visit form | Saving a quick answer or product for reuse fails silently (RT-12) | P2 | 🔧 2df2165d | docs/flows/daily-work.md |
+| WORK-20 | Calendar | A visit with a sync problem or a refused move has no badge on its block (CA-08 rest) | P3 | 🔧 4133ff9f | docs/flows/daily-work.md |
+| WORK-21 | This week | Day rows and tiles are inert, the numbers do not reload after booking, only the current week, no waitlist tile (CA-12) | P3 | 🔧 d1db8d03 | docs/flows/daily-work.md |
+| WORK-22 | Reschedule | Occupied time shows a disabled "Choose another time"; done says "Back to calendar" from the appointment; message toggle says WhatsApp without a number (CA-14) | P3 | 🔧 c2afa701 | docs/flows/daily-work.md |
+| WORK-23 | No-show | Done has no "Open history" or "Book a new time"; "only once its time has started" shown for closed visits (CA-14) | P3 | 🔧 1aa77ae5 | docs/flows/daily-work.md |
+| WORK-24 | Running late | "Offer to reschedule if someone cannot stay" has no Reschedule button | P3 | 🔧 de45d471 | docs/flows/daily-work.md |
+| WORK-25 | Calendar | Empty day and closed day notices have no action; the empty-week strings are unused | P3 | 🔧 45baff5d (Add an appointment on an empty or closed day and an empty week; calendar.empty.* removed) | docs/flows/daily-work.md |
+| WORK-26 | Visit form | Locked notice tells her to correct from Visit details with no button; unchosen result saved as Neutral (RT-15) | P3 | 🔧 30a3fdc, a1413d90 (Open visit details under the locked notice) | docs/flows/daily-work.md |
+| WORK-27 | Queue | "Not back" is 60 days for every service, before a long service's return is due | P3 | 🔧 c7bd8a8d (later of 60 days and the return interval + 30 days) | docs/flows/daily-work.md |
+| WORK-28 | Copy | For the copywriter: "inside the free window" in late-cancel notices (says the opposite), "Bello" brand in camera texts, "Finish later" in the queue reason, no-show named three ways, incident named three ways, "booking site" vs "booking page", one verb for writing the record | P2 | 🔧 d348c108 (copywriter pass) | docs/flows/daily-work.md |
+
+## Not covered
+- Home, Alerts, the client picker sheet and the notification centre (the later pass of this file).
+- Voice path steps 5.1 to 5.4 (deferred, D53) beyond confirming they are hidden in Release.
+- Visit details, Organize photos, Compare and Export in depth (`clients.md`).
+- Waitlist, booking and reschedule requests (Inbox), except where Cancel and Block time should hand off to them.
+- Visual checks: Dynamic Type layouts, dark mode, VoiceOver order, contrast; nothing was run (read-only pass).
+- DST and time-zone edge cases of the calendar and slot engine; the server side of link-visit moves and cancels.

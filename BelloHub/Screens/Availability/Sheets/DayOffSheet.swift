@@ -65,12 +65,15 @@ struct DayOffSheet: View {
                 ToolbarItem(placement: .cancellationAction) {
                     Button { dismiss() } label: { Text("common.cancel") }
                         .accessibilityIdentifier("availability.dayOffSheet.cancelButton")
+                        .keyboardShortcut(.cancelAction)
                 }
             }
             .safeAreaInset(edge: .bottom) { saveButton }
             .onChange(of: firstDay) { _, new in if lastDay < new { lastDay = new } }
             .onDisappear { viewModel.dismissSaveError() }
         }
+        // A failed save keeps the sheet open, so its problem toast is drawn on the sheet, not under it.
+        .toastHost(inPresentation: true)
         .presentationDetents([.large])
         .presentationBackground(Palette.bg)
     }
@@ -78,21 +81,15 @@ struct DayOffSheet: View {
     // MARK: - Parts
 
     private var kindRow: some View {
-        HStack {
-            Text("availability.dayOffSheet.kind").font(Typography.body).foregroundStyle(Palette.ink)
-            Spacer(minLength: Spacing.sm)
-            Picker(selection: $kind) {
-                ForEach(DayOffKind.allCases, id: \.self) { option in
-                    Text(option.name.localized(in: locale)).tag(option)
-                }
-            } label: {
-                Text("availability.dayOffSheet.kind")
+        MenuRow(
+            title: "availability.dayOffSheet.kind", selection: $kind, value: kind.name.resolved(in: locale),
+            titleFont: Typography.body
+        ) {
+            ForEach(DayOffKind.allCases, id: \.self) { option in
+                Text(spoken: option.name, locale: locale).tag(option)
             }
-            .pickerStyle(.menu)
-            .tint(Palette.roseText)
-            .accessibilityIdentifier("availability.dayOffSheet.kindPicker")
         }
-        .frame(minHeight: Spacing.touchTarget)
+        .accessibilityIdentifier("availability.dayOffSheet.kindPicker")
     }
 
     private func dayRow(_ title: LocalizedStringKey, _ date: Binding<Date>, identifier: String) -> some View {
@@ -108,8 +105,8 @@ struct DayOffSheet: View {
     private func deleteButton(_ dayOff: DayOff) -> some View {
         Button {
             Task {
-                await viewModel.deleteDayOff(id: dayOff.id)
-                if viewModel.saveErrorMessage == nil { dismiss() }
+                await viewModel.deleteDayOff(id: dayOff.id, offersUndo: true)
+                if !viewModel.lastSaveFailed { dismiss() }
             }
         } label: { Text("availability.dayOffSheet.delete") }
             .buttonStyle(.belloDestructive)
@@ -137,7 +134,7 @@ struct DayOffSheet: View {
         Task {
             issue = await viewModel.saveDayOff(value)
             isSaving = false
-            if issue == nil, viewModel.saveErrorMessage == nil { dismiss() }
+            if issue == nil, !viewModel.lastSaveFailed { dismiss() }
         }
     }
 }

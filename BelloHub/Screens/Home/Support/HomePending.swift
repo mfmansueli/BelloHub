@@ -15,7 +15,10 @@ struct HomePending: Equatable, Sendable {
         case unfinishedVisits(count: Int)
         /// Booking and reschedule requests waiting for her answer (they live in Alerts).
         case bookingRequests(count: Int)
-        /// Notifications were never asked and a visit is coming: the moment their use is clear.
+        /// HOME-08: a time opened up that people on the waitlist can take (before, only Alerts led to the waitlist).
+        case waitlist(count: Int)
+        /// Notifications were never asked and a visit is coming or her page is online: the moment their use is clear
+        /// (`NotificationOffer`).
         case notifications
 
         var id: String {
@@ -23,6 +26,7 @@ struct HomePending: Equatable, Sendable {
             case .reminders: "reminders"
             case .unfinishedVisits: "unfinishedVisits"
             case .bookingRequests: "bookingRequests"
+            case .waitlist: "waitlist"
             case .notifications: "notifications"
             }
         }
@@ -33,16 +37,22 @@ struct HomePending: Equatable, Sendable {
     var isEmpty: Bool { items.isEmpty }
 
     static func make(
-        queue: FollowUpQueue, requestCount: Int, notificationsUndecided: Bool, hasUpcomingVisit: Bool
+        queue: FollowUpQueue, requestCount: Int, notificationsUndecided: Bool, hasUpcomingVisit: Bool,
+        isPageLive: Bool = false, waitlistCount: Int = 0
     ) -> HomePending {
         let active = queue.rows.flatMap(\.items)
         let reminders = active.filter { $0.kind == .reminder }.count
         let unfinished = active.filter { $0.kind == .unfinishedVisit }.count
         var items: [Item] = []
         if requestCount > 0 { items.append(.bookingRequests(count: requestCount)) }
+        if waitlistCount > 0 { items.append(.waitlist(count: waitlistCount)) }
         if reminders > 0 { items.append(.reminders(count: reminders)) }
         if unfinished > 0 { items.append(.unfinishedVisits(count: unfinished)) }
-        if notificationsUndecided, hasUpcomingVisit { items.append(.notifications) }
+        if NotificationOffer.shows(
+            undecided: notificationsUndecided, hasUpcomingVisit: hasUpcomingVisit, isPageLive: isPageLive
+        ) {
+            items.append(.notifications)
+        }
         return HomePending(items: items)
     }
 }

@@ -14,7 +14,7 @@ struct FollowUpRowCard: View {
     /// True in the "Set aside" section: each reason offers "Bring back" instead of its actions.
     var isSetAside = false
     let onAction: (FollowUpAction) -> Void
-    let onBook: (UUID) -> Void
+    let onBook: (FollowUpItem) -> Void
     let onMarkSent: (FollowUpItem) -> Void
     let onSnooze: (FollowUpItem) -> Void
     let onDismiss: (FollowUpItem) -> Void
@@ -47,11 +47,12 @@ struct FollowUpRowCard: View {
 
     private func itemView(_ item: FollowUpItem, isMain: Bool) -> some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            Text(verbatim: text.why(item.reason))
+            Text(spoken: text.why(item.reason), locale: formatters.locale)
                 .font(Typography.meta).foregroundStyle(Palette.ink)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier("followUps.reason.\(item.occurrence)")
-            if item.kind != .unfinishedVisit {
+            // A reason that opens no chat has no message to report.
+            if !item.kind.messageTemplates.isEmpty {
                 Label { Text(verbatim: text.delivery(item.delivery)) } icon: { Image(icon: deliveryIcon(item)) }
                     .font(Typography.footnote).foregroundStyle(Palette.ink2)
                     .fixedSize(horizontal: false, vertical: true)
@@ -80,7 +81,7 @@ struct FollowUpRowCard: View {
                     .accessibilityIdentifier("followUps.sent.\(item.occurrence)")
             }
             if FollowUpAction.offersBooking(item) {
-                Button { onBook(item.clientID) } label: { Text("followUpQueue.action.book") }
+                Button { onBook(item) } label: { Text("followUpQueue.action.book") }
                     .buttonStyle(.belloChip(selected: false))
                     .accessibilityIdentifier("followUps.book.\(item.occurrence)")
             }
@@ -94,17 +95,22 @@ struct FollowUpRowCard: View {
             Menu {
                 if item.kind == .unfinishedVisit {
                     Button { onFinishClosing(item) } label: { Text("followUpQueue.action.finish") }
+                        .accessibilityIdentifier("followUps.finish.\(item.occurrence)")
                 } else {
                     Button { onSnooze(item) } label: { Text("followUpQueue.action.later") }
+                        .accessibilityIdentifier("followUps.later.\(item.occurrence)")
                     Button(role: .destructive) { onDismiss(item) } label: { Text("followUpQueue.action.dismiss") }
+                        .accessibilityIdentifier("followUps.dismiss.\(item.occurrence)")
                 }
             } label: {
                 Image(icon: .more)
-                    .font(.system(size: 20, weight: .regular))
+                    .iconFont(20, weight: .regular)
                     .foregroundStyle(Palette.ink2)
                     .frame(width: Spacing.touchTarget, height: Spacing.touchTarget)
             }
             .accessibilityLabel(Text("followUpQueue.action.more"))
+            // Voice Control: the name as VoiceOver says it, then the short word she is likely to say (P4).
+            .accessibilityInputLabels([Text("followUpQueue.action.more"), Text("voiceControl.more")])
             .accessibilityIdentifier("followUps.menu.\(item.occurrence)")
         }
     }

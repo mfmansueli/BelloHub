@@ -3,7 +3,8 @@
 
 Fails (exit 1) on: a key missing from any of the fourteen localizations, an empty value, a missing plural
 category (all six for ar), a placeholder mismatch, a hard-coded text literal in Screens/, a key used in code
-that is absent from the catalog, or a derived localization (es-419, en-GB) that is out of date.
+that is absent from the catalog, a Swift `defaultValue` that differs from the catalog's English (CP-01), or a derived
+localization (es-419, en-GB) that is out of date. `--self-test` proves the defaultValue reader on samples.
 It also fails on the style rules of docs/07-LOCALIZATION.md that a script can see (S11): one address per
 audience (the app speaks to the professional as du / tu / kamu / siz; the messages and rules a client reads keep
 the polite form), regional vocabulary from docs/strings/glossary.csv (pt-PT never says "você" or "agendamento", es
@@ -34,12 +35,37 @@ HARD_CODED_TEXT = re.compile(r'\bText\(\s*"([^"\\]*)"\s*\)')
 # Strings a client reads (messages she sends, rules on the booking page, the QR card and share texts). They keep
 # the polite address (de Sie, id Anda, tr siz) while the app speaks to the professional informally.
 CLIENT_FACING = re.compile(r"^(policy\.rule\.|quickReplies\.default\.\w+\.text(\.v[12])?$|appointment\.message\.|"
-                           r"clientMessage\.(birthday|general)$|shareLink\.(card\.|instagram\.text$|whatsapp\.text$|message$)|"
+                           r"clientMessage\.(birthday|general|healthForm|bookingLink)$|shareLink\.(card\.|instagram\.text$|whatsapp\.text$|message$)|"
                            r"waitlist\.offerMessage$|clientText\.)")
+# COPY-01 / COPY-02 values still waiting for the copy pass because another slice was editing their batch file when the
+# rules arrived (docs/agent-notes/flow-copy2.md lists them). Empty this set as they are rewritten; never add new keys.
+COPY_PENDING: set[str] = set()
+# LANG values waiting for the language pass because another slice was editing their file (the agent note of that pass
+# lists the exact before/after). Empty it as they are rewritten; never add new keys.
+LANG_PENDING: set[str] = set()
+# Dictated-note examples quote one real person, so a gendered pronoun is part of the example (LANG-01 exemption).
+LANG_EXAMPLES = {"treatmentFlow.register.example.text"}
 # Strings that speak to the professional and quote what a client reads, so both addresses appear in them.
 MIXED_ADDRESS = {"clientEdit.stop.hint"}
+# The polite address of every client text (the booking pages, the e-mails and the CLIENT_FACING keys): one owner, used
+# by check_web_style and scripts/check-client-texts.py.
+CLIENT_ADDRESS = [("de", r"\b(du|dich|dir|dein\w*)\b"), ("id", r"\bkamu\b"), ("tr", r"\b(sen|senin|sana|seni)\b")]
+ARABIC = "ء-ْ"  # hamza to sukun: the letters and harakat, so a match is a whole word
+COPY01_MASCULINE = (rf"(?<![{ARABIC}])[وف]?(استخدم(?![{ARABIC}])(?!\s*(\{{|%))|احتفظ(?=\s+ب(هذ|ال)))"
+                    rf"|هل\s+(تحتاج|تريد)(?![{ARABIC}])")
 # (localization, pattern, why). Applied to every value of the localization; `app` rules skip client-facing keys,
 # `client` rules apply only to them.
+# LANG-01 pt: a feminine word that agrees with "cliente(s)" meaning the client in general: an article or determiner
+# before it ("das minhas clientes", "Suas 10 primeiras clientes", "a próxima cliente") or a participle or adjective
+# right after it ("Clientes excluídas", "Cliente não encontrada"). The generic is o cliente / os clientes (D66).
+PT_FEMININE_CLIENT = (
+    r"(?i)\b(a|da|na|à|pela|uma|numa|duma|esta|essa|aquela|desta|dessa|daquela|nesta|nessa|sua|tua|minha|outra|nova|"
+    r"nenhuma|alguma|própria|mesma|próxima|primeira|última) cliente\b"
+    r"|\b(as|das|nas|às|pelas|numas|estas|essas|aquelas|destas|dessas|nestas|nessas|suas|tuas|minhas|nossas|novas|outras|"
+    r"algumas|muitas|poucas|todas|próprias|mesmas|próximas|primeiras|últimas)( \d+)? clientes\b"
+    r"|\bclientes? (não )?(encontrad|excluíd|eliminad|apagad|removid|cadastrad|registad|registrad|arquivad|importad|"
+    r"selecionad|vinculad|associad|atendid|unid|nov|antig|primeir|últim)as?\b"
+)
 STYLE_RULES = [
     ("pt-PT", "all", r"\b(você|vocês|celular|agendamentos?|tela|usuári[oa]s?|contatos?|equipe|aplicativo|câmera|"
                      r"registros?|salvar|salvo|excluir|excluíd[oa]s?|Oi)\b", "pt-BR word in pt-PT (glossary)"),
@@ -60,13 +86,166 @@ STYLE_RULES = [
     ("id", "client", r"\bkamu\b", "client texts say Anda"),
     ("hi", "all", r"तुम|तेरा|तेरी", "Hindi uses आप"),
     ("ar", "all", r"[?;]|(?<=[\u0600-\u06FF]),", "Arabic punctuation: ؟ ؛ ،"),
+    # COPY-01 (docs/07 §1, glossary): Arabic speaks to nobody by gender. Commands and second-person verbs, masculine or
+    # feminine, become a verbal noun, "يُرجى" / "يمكن" / "يلزم" + verbal noun, or a passive (buttons: "حفظ", "إعادة المحاولة").
+    ("ar", "all", r"(?<![\u0621-\u0652])[وف]?[\u064B-\u0652]*(ح[\u064B-\u0652]*ا[\u064B-\u0652]*و[\u064B-\u0652]*ل|ح[\u064B-\u0652]*ا[\u064B-\u0652]*و[\u064B-\u0652]*ل[\u064B-\u0652]*ي|ا[\u064B-\u0652]*خ[\u064B-\u0652]*ت[\u064B-\u0652]*ر|ا[\u064B-\u0652]*خ[\u064B-\u0652]*ت[\u064B-\u0652]*ا[\u064B-\u0652]*ر[\u064B-\u0652]*ي|أ[\u064B-\u0652]*ض[\u064B-\u0652]*ف|أ[\u064B-\u0652]*ض[\u064B-\u0652]*ي[\u064B-\u0652]*ف[\u064B-\u0652]*ي|ا[\u064B-\u0652]*ض[\u064B-\u0652]*غ[\u064B-\u0652]*ط|ا[\u064B-\u0652]*ض[\u064B-\u0652]*غ[\u064B-\u0652]*ط[\u064B-\u0652]*ي|ا[\u064B-\u0652]*ف[\u064B-\u0652]*ت[\u064B-\u0652]*ح|ا[\u064B-\u0652]*ف[\u064B-\u0652]*ت[\u064B-\u0652]*ح[\u064B-\u0652]*ي|أ[\u064B-\u0652]*د[\u064B-\u0652]*خ[\u064B-\u0652]*ل[\u064B-\u0652]*ي|ا[\u064B-\u0652]*ب[\u064B-\u0652]*د[\u064B-\u0652]*أ|ا[\u064B-\u0652]*ب[\u064B-\u0652]*د[\u064B-\u0652]*ئ[\u064B-\u0652]*ي|ا[\u064B-\u0652]*ح[\u064B-\u0652]*ف[\u064B-\u0652]*ظ|ا[\u064B-\u0652]*ح[\u064B-\u0652]*ف[\u064B-\u0652]*ظ[\u064B-\u0652]*ي|ا[\u064B-\u0652]*ك[\u064B-\u0652]*ت[\u064B-\u0652]*ب|ا[\u064B-\u0652]*ك[\u064B-\u0652]*ت[\u064B-\u0652]*ب[\u064B-\u0652]*ي|ت[\u064B-\u0652]*أ[\u064B-\u0652]*ك[\u064B-\u0652]*د|ت[\u064B-\u0652]*أ[\u064B-\u0652]*ك[\u064B-\u0652]*د[\u064B-\u0652]*ي|ت[\u064B-\u0652]*ح[\u064B-\u0652]*ق[\u064B-\u0652]*ق|ت[\u064B-\u0652]*ح[\u064B-\u0652]*ق[\u064B-\u0652]*ق[\u064B-\u0652]*ي|ا[\u064B-\u0652]*م[\u064B-\u0652]*ل[\u064B-\u0652]*أ|ا[\u064B-\u0652]*م[\u064B-\u0652]*ل[\u064B-\u0652]*ئ[\u064B-\u0652]*ي|ا[\u064B-\u0652]*ر[\u064B-\u0652]*ج[\u064B-\u0652]*ع|ا[\u064B-\u0652]*ر[\u064B-\u0652]*ج[\u064B-\u0652]*ع[\u064B-\u0652]*ي|أ[\u064B-\u0652]*ع[\u064B-\u0652]*ي[\u064B-\u0652]*د[\u064B-\u0652]*ي|ا[\u064B-\u0652]*ب[\u064B-\u0652]*ح[\u064B-\u0652]*ث|ا[\u064B-\u0652]*ب[\u064B-\u0652]*ح[\u064B-\u0652]*ث[\u064B-\u0652]*ي|ا[\u064B-\u0652]*ط[\u064B-\u0652]*ل[\u064B-\u0652]*ب|ا[\u064B-\u0652]*ط[\u064B-\u0652]*ل[\u064B-\u0652]*ب[\u064B-\u0652]*ي|ا[\u064B-\u0652]*س[\u064B-\u0652]*ت[\u064B-\u0652]*خ[\u064B-\u0652]*د[\u064B-\u0652]*م[\u064B-\u0652]*ي|ا[\u064B-\u0652]*ح[\u064B-\u0652]*ج[\u064B-\u0652]*ز|ا[\u064B-\u0652]*ح[\u064B-\u0652]*ج[\u064B-\u0652]*ز[\u064B-\u0652]*ي|ش[\u064B-\u0652]*ا[\u064B-\u0652]*ر[\u064B-\u0652]*ك[\u064B-\u0652]*ي|ر[\u064B-\u0652]*ا[\u064B-\u0652]*ج[\u064B-\u0652]*ع[\u064B-\u0652]*ي|س[\u064B-\u0652]*ج[\u064B-\u0652]*ل[\u064B-\u0652]*ي|ج[\u064B-\u0652]*ر[\u064B-\u0652]*ب|ج[\u064B-\u0652]*ر[\u064B-\u0652]*ب[\u064B-\u0652]*ي|ض[\u064B-\u0652]*ع[\u064B-\u0652]*ي|ت[\u064B-\u0652]*ر[\u064B-\u0652]*ي[\u064B-\u0652]*د[\u064B-\u0652]*ي[\u064B-\u0652]*ن|ت[\u064B-\u0652]*ح[\u064B-\u0652]*ت[\u064B-\u0652]*ا[\u064B-\u0652]*ج[\u064B-\u0652]*ي[\u064B-\u0652]*ن|ت[\u064B-\u0652]*ك[\u064B-\u0652]*و[\u064B-\u0652]*ن[\u064B-\u0652]*ي[\u064B-\u0652]*ن|ت[\u064B-\u0652]*س[\u064B-\u0652]*ت[\u064B-\u0652]*ط[\u064B-\u0652]*ي[\u064B-\u0652]*ع[\u064B-\u0652]*ي[\u064B-\u0652]*ن|س[\u064B-\u0652]*ت[\u064B-\u0652]*ر[\u064B-\u0652]*ا[\u064B-\u0652]*ج[\u064B-\u0652]*ع[\u064B-\u0652]*ي[\u064B-\u0652]*ن)[\u064B-\u0652]*(?![\u0621-\u0652])", "COPY-01 neutral Arabic: verbal noun or يُرجى/يمكن + verbal noun, no gendered command"),
+    # COPY-01, the masculine commands the list above has only in the feminine (or not at all): استخدم, احتفظ بـ and the
+    # questions هل تحتاج / هل تريد. Not تجاهل (unvoweled it is also the verbal noun the buttons use), not "احتفظ به %@"
+    # and not "استخدم {name}" / "استخدم %@" (the past: "that {name} used / held").
+    ("ar", "all", COPY01_MASCULINE, "COPY-01 neutral Arabic: verbal noun or يُرجى/يمكن + verbal noun, no masculine command"),
+    # COPY-02 (glossary "client record" / "treatment record"): pt-BR ficha is the client's whole record, registro one
+    # visit's record or a log entry; never the clinical "prontuário"; sealed is "selado".
+    ("pt-BR", "all", r"\bprontuários?\b", "COPY-02 pt-BR: the client record is ficha, never prontuário"),
+    ("pt-BR", "all", r"\bregistros? d[aoe]s? (minhas |suas )?clientes?\b", "COPY-02 pt-BR: the client's record is ficha"),
+    ("pt-BR", "all", r"\bfichas? (privadas? )?(de atendimento|d[eo]st[ae] (atendimento|visita))\b",
+     "COPY-02 pt-BR: a visit's record is registro"),
+    ("pt-BR", "all", r"\blacrad[oa]s?\b", "COPY-02 pt-BR: sealed is selado (glossary)"),
+    # LANG-01 (docs/07 §4.3): no text assumes the gender of the professional or of the client. The client is the
+    # grammatical generic (pt/es/it "o/el/il cliente", fr "le client", hi masculine plural, ar العميل), never a feminine
+    # form; the professional is never described with a feminine adjective or noun.
+    ("pt-BR", "all", PT_FEMININE_CLIENT, "LANG-01 pt-BR: the client is o cliente / os clientes"),
+    ("pt-PT", "all", PT_FEMININE_CLIENT, "LANG-01 pt-PT: the client is o cliente / os clientes"),
+    ("pt-BR", "all", r"\b(você mesma|eu mesma|estiver conectada|é a dona)\b", "LANG-01 pt-BR: neutral to the professional"),
+    ("pt-PT", "all", r"\b(eu mesma|é a dona|É a dona)\b", "LANG-01 pt-PT: neutral to the professional"),
+    ("es", "all", r"(?i)\bclientas?\b|\b(tú|ti) misma\b|\bla dueña\b", "LANG-01 es: el cliente / los clientes, neutral to the professional"),
+    ("es-MX", "all", r"(?i)\bclientas?\b|\b(tú|ti) misma\b|\bla dueña\b", "LANG-01 es-MX: el cliente / los clientes, neutral to the professional"),
+    ("it", "all", r"(?i)\b(la|della|alla|dalla|sulla|nella|una|questa|nessuna) cliente\b|\b(le|delle|alle|dalle|sulle|nelle|tue|mie) clienti\b|\b(la titolare|te stessa)\b",
+     "LANG-01 it: il cliente / i clienti, neutral to the professional"),
+    ("fr", "all", r"\b[Cc]lientes?\b|\bla propriétaire\b", "LANG-01 fr: le client / les clients, neutral to the professional"),
+    ("hi", "all", r"(सकती|चाहती|करती|देखती|चुनती|कहलाती) हैं|ी हूँ|(करेंगी|देखेंगी|जाँचेंगी|लेंगी|छोड़ेंगी|सकेंगी)",
+     "LANG-01 hi: आप and the client take the masculine plural (सकते हैं), the app never says रही हूँ"),
+    ("ar", "all", r"عميلة|عميلات|العميلة|العميلات", "LANG-01 ar: the client is العميل / العملاء"),
+    ("en", "all", r"\b([Ss]he|her|hers|herself)\b", "LANG-01 en: they / the client, never she"),
+    # en-GB is derived from en, but an override (Config/Locale/overrides/en-GB.json) is written by hand.
+    ("en-GB", "all", r"\b([Ss]he|her|hers|herself)\b", "LANG-01 en-GB: they / the client, never she"),
+    # LANG-02 (docs/07 §4.4, glossary "client record" / "treatment record"): one word for the client's whole record and
+    # another for one visit's record, in every language.
+    ("es", "all", r"(?i)\bexpedientes?\b|\bCampos de la ficha\b|\bficha de reserva\b", "LANG-02 es: ficha (client) / registro (visit), never expediente"),
+    ("es-MX", "all", r"(?i)\bexpedientes?\b|\bCampos de la ficha\b|\bficha de reserva\b", "LANG-02 es-MX: ficha (client) / registro (visit), never expediente"),
+    ("pt-PT", "all", r"\b[Cc]ampos da ficha\b|\bficha de marcação\b", "LANG-02 pt-PT: ficha (client) / registo (visit)"),
+    ("pt-BR", "all", r"\bficha de agendamento\b", "LANG-02 pt-BR: a form is formulário"),
+    ("it", "all", r"\bscheda del trattamento\b|\b[Cc]ampi della scheda\b(?! trattamento)|\bscheda di prenotazione\b",
+     "LANG-02 it: scheda cliente (client) / scheda trattamento (visit)"),
+    ("fr", "all", r"(?i)\bfiches? (gratuites?|clients?)\b|\b(nouvelle|modifier la|archiver la|restaurer la) fiche\b(?! santé| de soin)|\bclé de (la )?fiche\b",
+     "LANG-02 fr: dossier (client) / fiche de soin (visit) / formulaire (form)"),
+    ("de", "all", r"\bFelder der Akte\b|\bdiese Akte ist gesperrt\b", "LANG-02 de: Akte (client) / Eintrag (visit)"),
+    ("id", "all", r"\b[Rr]ekam\b", "LANG-02 id: berkas klien (client) / catatan perawatan (visit)"),
+    # LANG-03 (docs/07 §4.5, glossary "professional" / "aftercare"): the trade's own word. tr uzman, never profesyonel;
+    # hi ट्रीटमेंट (also in ट्रीटमेंट रिकॉर्ड), never the clinical उपचार.
+    ("tr", "all", r"(?i)\bprofesyonel", "LANG-03 tr: the professional is uzman (glossary)"),
+    ("hi", "all", r"उपचार", "LANG-03 hi: ट्रीटमेंट, never उपचार (glossary)"),
+    ("hi", "all", r"आपकी क्लाइंट", "LANG-01 hi: आपके क्लाइंट (masculine generic)"),
+    # LANG-04 (glossary "Apple Account"): Apple's own name since iOS 18, in every localization.
+    ("*", "all", r"Apple ?IDs?\b|ID (de )?Apple|Apple-ID|identifiant Apple|Apple Kimli|معرّ?ف Apple",
+     "LANG-04: Apple Account (glossary), never Apple ID"),
+    # LANG-05 (D65): en is American; en-GB is derived with Config/Locale/en-GB-spelling.json and says cancelled.
+    ("en", "all", r"\b[Cc]ancell(ed|ing)\b", "LANG-05: en is American (canceled, canceling)"),
+    # LANG-06 (glossary "email"): one spelling of the word per localization. en, en-GB, it, id email; pt-BR, pt-PT, fr
+    # e-mail; de E-Mail; es, es-MX correo; tr e-posta; hi ईमेल; ar البريد الإلكتروني. A {email} placeholder is not a word.
+    *[(code, "all", r"(?i)\be-mails?\b", f"LANG-06 {code}: email, not e-mail (glossary)") for code in ("en", "en-GB", "it", "id")],
+    *[(code, "all", r"(?<![{\w])[Ee]mails?\b(?!\})", f"LANG-06 {code}: e-mail (glossary)") for code in ("pt-BR", "pt-PT", "fr")],
+    ("de", "all", r"(?<![{\w-])([Ee]mail|e-[Mm]ail|E-mail)(?![}\w])", "LANG-06 de: E-Mail (glossary)"),
+    *[(code, "all", r"(?i)(?<![{\w])e-?mails?\b(?!\})|ई-मेल", f"LANG-06 {code}: the localization's own word (glossary)")
+      for code in ("es", "es-MX", "tr", "hi", "ar")],
+    # LANG-07 (glossary "treatment plan"): fr programme de soins; plan de soins is the nursing care plan in France.
+    ("fr", "all", r"(?i)\bplans? de soins?\b", "LANG-07 fr: a treatment plan is programme de soins (glossary)"),
+    # LANG-08 (glossary "quick replies" / "quick answers"): the ready-made messages are called what WhatsApp Business
+    # calls them, and nothing else carries that name.
+    ("tr", "all", r"(?i)\bhazır yanıt", "LANG-08 tr: quick replies are Hızlı yanıtlar, field answers Önerilen yanıtlar"),
+    ("hi", "all", r"त्वरित उत्तर|झटपट जवाब", "LANG-08 hi: quick replies are त्वरित जवाब, field answers सुझाए गए जवाब"),
+    # LANG-09 (glossary "save"): hi सहेजें / सहेजा गया, as iOS says it; never सेव करें (सेवा, service, is not matched).
+    ("hi", "all", r"सेव(?!ा)", "LANG-09 hi: save is सहेजें (glossary), never सेव"),
+    # LANG-10 (glossary "new (client badge)"): it prima visita is the medical first consultation; ar أول زيارة.
+    ("it", "all", r"\b[Pp]rima visita\b", "LANG-10 it: Prima volta / primo appuntamento, never prima visita"),
+    ("ar", "all", r"زيارة أولى", "LANG-10 ar: أول زيارة (glossary)"),
+    # LANG-11 (glossary "check-in"): what a client sends after a visit has one name per localization, and never the
+    # follow-up's name (es Seguimiento, ar متابعة). pt-BR, es-MX (es-419), it and en keep the loanword check-in; the
+    # others write their own word (pt-PT notícias, es respuesta tras la visita, fr nouvelles, de Rückmeldung,
+    # tr durum bildirimi, id kabar, hi हालचाल, ar رد بعد الزيارة). The follow-up collision is a CONTEXT_RULES rule.
+    *[(code, "all", r"(?i)\bcheck-?ins?\b|चेक-इन", f"LANG-11 {code}: a check-in is the localization's own word (glossary)")
+      for code in ("pt-PT", "es", "fr", "de", "tr", "id", "hi", "ar")],
+    # LANG-12 (glossary "free registration"): the ten free clients are counted as registrations everywhere.
+    ("it", "all", r"(?i)\bclienti gratuiti\b", "LANG-12 it: registrazioni gratuite (glossary)"),
+    ("hi", "app", r"मुफ़्त पंजीकरण", "LANG-12 hi: मुफ़्त रजिस्ट्रेशन in the app (glossary); पंजीकरण stays for a licence and in legal texts"),
+    ("es", "all", r"(?i)\bregistros? gratis\b", "LANG-12 es: registros gratuitos in Spain (glossary); gratis is es-MX's word"),
+    # LANG-15 (glossary "booking link" / "booking page", copywriter 2026-11-26): the link carries the page's word.
+    ("id", "all", r"(?i)\btautan janji temu", "LANG-15 id: tautan pemesanan (glossary)"),
+    # On the client pages "halaman janji temu" is the client's own appointment page (Bk-9), another page.
+    ("id", "app", r"(?i)\bhalaman janji temu", "LANG-15 id: the booking page is halaman pemesanan (glossary)"),
+    ("hi", "all", r"अपॉइंटमेंट (लिंक|पेज)", "LANG-15 hi: बुकिंग लिंक / बुकिंग पेज (glossary)"),
+    ("ar", "all", r"(رابط|صفحة) المواعيد", "LANG-15 ar: رابط الحجز / صفحة الحجز (glossary)"),
+    # LANG-16 (translator, 2026-11-26): an iOS setting is named as iOS 26 names it in that language (checked against
+    # the strings of iOS's AccessibilitySettings bundle), and iOS 26 renamed Button Shapes to Show Borders.
+    ("*", "all", r"Button Shapes|Formas d(os|e) [Bb]ot(ões|ones)|Forme pulsanti|Formes des boutons|Tastenformen|"
+                 r"Düğme Şekilleri|Bentuk Tombol|बटन आकृतियाँ|أشكال الأزرار",
+     "LANG-16: iOS 26 calls Button Shapes Show Borders (Mostrar Bordas, Rahmen einblenden, Sınırları Göster ...)"),
+    ("tr", "all", r"Karşıtlığı Artır|Anahtar Denetimi", "LANG-16 tr: iOS says Kontrastı Artır and Anahtarla Denetim"),
+    ("id", "all", r"Tingkatkan Kontras|Kontrol Alih\b", "LANG-16 id: iOS says Tambah Kontras and Kontrol Pengalihan"),
+    ("ar", "all", r"التحكم الصوتي|التمييز بدون لون", "LANG-16 ar: iOS says التحكم بالصوت and التمييز دون لون"),
+    # hi accessibility is ऐक्सेसिबिलिटी, the word of iOS's own Settings; सुलभता reads as "being easy to get".
+    ("hi", "all", r"सुलभता|मोशन कम करें", "LANG-16 hi: ऐक्सेसिबिलिटी and गति घटाएँ, as iOS says them"),
+    # LANG-17 (translator w5-t7a, 2026-11-27): one "Mark as" verb per language, the one iOS Mail and Podcasts use:
+    # hi "<state> के रूप में चिह्नित (करें)", never मार्क; ar تمييز كـ, never تعليم / وضع علامة / تحديد كـ.
+    ("hi", "all", r"मार्क(?=\s|$|[,।])", "LANG-17 hi: mark as is <state> के रूप में चिह्नित करें (iOS), never मार्क"),
+    ("ar", "all", r"(?:ال)?تعليم\b|وضع علامة|(?:ال)?تحديد ?كم|معلَّم",
+     "LANG-17 ar: mark as is تمييز كـ (iOS: تمييز كمقروءة), never تعليم / وضع علامة / تحديد كـ"),
+    # LANG-18 (translator w5-t7a): hi the waitlist is प्रतीक्षा सूची (iOS's word, the screen title, the booking pages).
+    ("hi", "all", r"वेटलिस्ट", "LANG-18 hi: the waitlist is प्रतीक्षा सूची (glossary)"),
+    # LANG-20 (translator w5-t7a): de never starts a failure without its subject ("Konnte nicht ..."); it names the
+    # object ("Foto konnte nicht gespeichert werden") or says "<Vorgang> fehlgeschlagen", as iOS does.
+    ("de", "all", r"^Konnte nicht|· konnte nicht",
+     "LANG-20 de: name the object (Foto konnte nicht ...) or write <Vorgang> fehlgeschlagen; never a bare Konnte nicht"),
+    # LANG-14 (docs/07 §4.5): Turkish question particles and case suffixes follow the vowel of the word before them,
+    # so they never sit right after a name placeholder (Ayşe mi, Burcu mu): "için mi", "adına mı", "adlı müşteri".
+    ("tr", "all", r"(%(\d+\$)?@|\{\w+\}) m[iıuü]\b", "LANG-14 tr: no question particle right after a placeholder"),
     ("en", "all", r"\b(colour\w*|organis\w*|authoris\w*|recognis\w*|customis\w*|personalis\w*|prioritis\w*|"
                   r"summaris\w*|synchronis\w*|analys(e|ed|es|ing)|favourite\w*|centre\w*|tick|ticked|whilst|programme)\b",
      "en is American English"),
-    ("en-GB", "all", r"\b(color\w*|\w+iz(e|ed|es|ing)\b|favorite|center|waitlist|vacation|toward)\b",
+    ("en-GB", "all", r"\b(color\w*|\w{3,}iz(e|ed|es|ing)\b|favorite|center|waitlist|vacation|toward)\b",
      "en-GB is British English"),
     ("*", "all", r"^\s|\s$|  |\.\.\.", "no stray spaces; use … for an ellipsis"),
     ("*", "all", r"\w/(a|as|o|os|e|es|in|innen)\b|\((a|as|o|os|e|es|in|innen)\)", "no gender slashes or brackets"),
+]
+
+
+# Rules that need the English source to know what a word refers to: (localizations, English must match, English must
+# not match or None, the localization must not match, why). Same exemptions as STYLE_RULES.
+CONTEXT_RULES = [
+    # LANG-02 (§4.4): a text about a form, and not about a record, never calls it by the client record's word.
+    (("pt-BR", "pt-PT"), r"(?i)\bforms?\b", r"(?i)\brecords?\b", r"(?i)\bfichas?\b(?! de saúde)",
+     "LANG-02 pt: the health form is ficha de saúde; bare ficha is the client record"),
+    (("es", "es-MX"), r"(?i)\bforms?\b", r"(?i)\brecords?\b", r"(?i)\bfichas?\b(?! de salud)",
+     "LANG-02 es: the health form is ficha de salud; bare ficha is the client record"),
+    (("it",), r"(?i)\bforms?\b", r"(?i)\brecords?\b", r"(?i)\bsched[ae]\b(?! sanitari[ae]| client[ei]| trattamento)",
+     "LANG-02 it: the health form is scheda sanitaria; bare scheda is the client record"),
+    # LANG-11: a check-in is not a follow-up.
+    (("es", "es-MX"), r"(?i)\bcheck-?ins?\b", r"(?i)follow-?ups?|returns? due", r"(?i)\bseguimientos?\b",
+     "LANG-11 es: a check-in is not a seguimiento (the follow-up, glossary)"),
+    (("ar",), r"(?i)\bcheck-?ins?\b", r"(?i)follow-?ups?|returns? due", r"متابع",
+     "LANG-11 ar: a check-in is رد بعد الزيارة, not متابعة (the follow-up, glossary)"),
+    # LANG-13 (glossary "consent"): tr consent is onam; onay is a booking's approval or confirmation.
+    (("tr",), r"\b[Cc]onsents?\b", None, r"(?i)\bonay", "LANG-13 tr: consent is onam (glossary), onay is approval"),
+    # LANG-16 hi (glossary "share"): a control that opens the share sheet says शेयर करें, iOS's own Share; साझा stays
+    # for what the client can see in Bello Hub ("क्लाइंट के साथ साझा") and for data that is never shared.
+    (("hi",), r"^(Share\b|Shared\.$|Save or share\b)", r"(?i)\bwith (the )?clients?\b|\bwith anyone\b", r"साझा",
+     "LANG-16 hi: a share-sheet action is शेयर करें (iOS); साझा is for what the client can see"),
+    # LANG-19 (translator w5-t7a, glossary "archive"): hi archive is आर्काइव, iOS's word; संग्रहित is iOS's "stored".
+    (("hi",), r"(?i)\barchiv", None, r"संग्रह(ि|ी)त", "LANG-19 hi: archive is आर्काइव (iOS); संग्रहित means stored"),
+]
+
+# Rules for one family of keys: (key pattern, localizations, pattern, must the text match it, why).
+KEY_RULES = [
+    # LANG-16 fr and LANG-21 it (translator w5-t7a): the app's apostrophe is the typographic one, as iOS writes it;
+    # the toasts are checked because the whole family was written after the rule.
+    (r"^toast\.", ("fr", "it"), r"'", False, "LANG-16/LANG-21: the app writes the typographic apostrophe ’"),
+    # LANG-22 (translator w5-t7a): a treatment-plan toast stands alone, so where the bare word is also the
+    # subscription (toast.plan.active) it says the glossary's full term.
+    (r"^toast\.(plan\.(saved|saveFailed|finished|stopped|resumed)|visitForm\.planLinkFailed)$", ("hi",),
+     r"ट्रीटमेंट प्लान", True, "LANG-22 hi: a treatment-plan toast says ट्रीटमेंट प्लान (glossary)"),
+    (r"^toast\.(plan\.(saved|saveFailed|finished|stopped|resumed)|visitForm\.planLinkFailed)$", ("tr",),
+     r"[Ss]eans plan", True, "LANG-22 tr: a treatment-plan toast says Seans planı (glossary)"),
+    (r"^toast\.(plan\.(saved|saveFailed|finished|stopped|resumed)|visitForm\.planLinkFailed)$", ("ar",),
+     r"خطة الجلسات", True, "LANG-22 ar: a treatment-plan toast says خطة الجلسات (glossary)"),
 ]
 
 
@@ -137,6 +316,141 @@ def check_code(catalog, errors):
                 errors.append(f"{relative}: key \"{literal}\" is not in the catalog")
 
 
+# A catalog key next to its English draft in Swift: LocalizedStringResource("key", defaultValue: "…"), String(localized:
+# "key", defaultValue: "…"), or a helper that takes both positionally (PreVisitChecksCard's text("key", "…")).
+DEFAULT_VALUE_PAIR = re.compile(r'"([a-z][A-Za-z0-9]*(?:\.[A-Za-z0-9]+)+)"\s*,\s*(defaultValue:\s*)?(?=")')
+CATALOG_PLACEHOLDER = re.compile(r"%%|%(\d+\$)?(?:l{0,2}[dDuUxX]|@|[fFeEgG]|\.\d+f)")
+
+
+def swift_literal(text, start):
+    """The raw body of the Swift string literal that opens at text[start] and the index after it. Multi-line literals
+    lose the closing delimiter's indentation on every line, as the compiler does."""
+    multi = text.startswith('"""', start)
+    index = text.index("\n", start) + 1 if multi else start + 1
+    body = index
+    while True:
+        char = text[index]
+        if char == "\\" and text[index + 1] == "(":
+            index = skip_interpolation(text, index + 2)
+        elif char == "\\":
+            index += 2
+        elif multi and text.startswith('"""', index):
+            line_start = text.rfind("\n", 0, index) + 1
+            indent = text[line_start:index]
+            lines = text[body:line_start].split("\n")[:-1]
+            return "\n".join(line[len(indent):] if line.startswith(indent) else line.lstrip() for line in lines), index + 3
+        elif not multi and char == '"':
+            return text[body:index], index + 1
+        elif not multi and char == "\n":
+            raise ValueError("unterminated string literal")
+        else:
+            index += 1
+
+
+def skip_interpolation(text, index):
+    """Index just after the ")" that closes an interpolation whose expression starts at text[index]."""
+    depth = 1
+    while depth:
+        char = text[index]
+        if char == '"':
+            _, index = swift_literal(text, index)
+            continue
+        depth += {"(": 1, ")": -1}.get(char, 0)
+        index += 1
+    return index
+
+
+def swift_pattern(raw):
+    """A literal's text with its escapes resolved and the n-th interpolation written %n$ (the catalog's argument)."""
+    out, index, argument = [], 0, 0
+    escapes = {"n": "\n", "t": "\t", "0": "\0", "\\": "\\", '"': '"', "'": "'", "\n": ""}
+    while index < len(raw):
+        char = raw[index]
+        if char == "\\" and raw[index + 1] == "(":
+            argument += 1
+            out.append(f"%{argument}$")
+            index = skip_interpolation(raw, index + 2)
+        elif char == "\\" and raw[index + 1] == "u":
+            close = raw.index("}", index)
+            out.append(chr(int(raw[index + 3:close], 16)))
+            index = close + 1
+        elif char == "\\":
+            # A backslash at the end of a multi-line literal's line joins it to the next one.
+            out.append(escapes.get(raw[index + 1], raw[index + 1]))
+            index += 2
+        else:
+            out.append(char)
+            index += 1
+    return "".join(out)
+
+
+def catalog_pattern(text):
+    """A catalog value with each printf placeholder written %n$ (its argument) and %% as a plain %."""
+    counter = iter(range(1, 100))
+
+    def argument(match):
+        if match.group(0) == "%%":
+            return "%"
+        return f"%{match.group(1)}" if match.group(1) else f"%{next(counter)}$"
+    return CATALOG_PLACEHOLDER.sub(argument, text)
+
+
+def default_value_problems(relative, text, english):
+    """Swift defaultValues that differ from the catalog's English. The catalog wins at run time, so a stale draft only
+    misleads the next reader; the copywriter's English lives in the batch files, and the Swift copy follows it."""
+    found = []
+    for match in DEFAULT_VALUE_PAIR.finditer(text):
+        key, labelled = match.group(1), bool(match.group(2))
+        if key not in english:
+            continue
+        raw, _ = swift_literal(text, match.end())
+        value = swift_pattern(raw)
+        if not labelled and KEY_RE.match(value):
+            continue  # two keys in a list, not a key and its draft
+        expected = catalog_pattern(english[key])
+        if value != expected:
+            line = text.count("\n", 0, match.start()) + 1
+            found.append(f"{relative}:{line}: defaultValue of {key} is \"{value}\"; the catalog en is \"{expected}\" "
+                         "(%n$ is the n-th interpolation)")
+    return found
+
+
+def english_values(catalog):
+    english = {}
+    for key, entry in catalog.get("strings", {}).items():
+        values = lib.entry_values(entry.get("localizations", {}).get(lib.SOURCE_LANGUAGE))
+        if values:
+            english[key] = values.get(None, values.get("other", ""))
+    return english
+
+
+def check_default_values(catalog, errors):
+    english = english_values(catalog)
+    for path in swift_files(*SOURCE_DIRS):
+        with open(path, encoding="utf-8") as handle:
+            errors.extend(default_value_problems(os.path.relpath(path, lib.ROOT), handle.read(), english))
+
+
+def self_test():
+    """Proves the defaultValue comparison reads Swift literals the way the compiler does."""
+    english = {"a.one": "Hi %@, %lld left", "a.two": "On the form: %2$@. For %1$@.", "a.three": "Save %lld%%",
+               "a.four": "One line and the next."}
+    good = ('LocalizedStringResource("a.one", defaultValue: "Hi \\(name(of: "x")), \\(count) left")\n'
+            'text("a.three", "Save \\(percent)%")\n'
+            'String(localized: "a.four", defaultValue: """\n    One line \\\n    and the next.\n    """)\n'
+            '["a.one", "a.two"]')
+    stale = 'LocalizedStringResource("a.two", defaultValue: "For \\(service). On the form: \\(list).")'
+    if default_value_problems("Sample.swift", good, english):
+        print("self-test: a matching defaultValue was reported: " + "; ".join(
+            default_value_problems("Sample.swift", good, english)), file=sys.stderr)
+        return 1
+    if not default_value_problems("Sample.swift", stale, english):
+        print("self-test: a stale defaultValue was not reported", file=sys.stderr)
+        return 1
+    print("strings check self-test: ok")
+    return 0
+
+
 def check_style(catalog, errors):
     for key, entry in sorted(catalog.get("strings", {}).items()):
         client = bool(CLIENT_FACING.match(key))
@@ -145,12 +459,36 @@ def check_style(catalog, errors):
                 continue
             if scope != "all" and key in MIXED_ADDRESS:
                 continue
+            if key in COPY_PENDING and why.startswith(("COPY-01", "COPY-02")):
+                continue
+            if (key in LANG_PENDING or key in LANG_EXAMPLES) and why.startswith("LANG-"):
+                continue
             languages = lib.LOCALIZATIONS if language == "*" else [language]
             for code in languages:
                 for text in lib.entry_values(entry.get("localizations", {}).get(code)).values():
                     match = re.search(pattern, text)
                     if match:
                         errors.append(f"style: {key} [{code}] \"{match.group(0)}\": {why}")
+        if key in LANG_PENDING or key in LANG_EXAMPLES:
+            continue
+        english = " ".join(lib.entry_values(entry.get("localizations", {}).get(lib.SOURCE_LANGUAGE)).values())
+        for codes, about, unless, pattern, why in CONTEXT_RULES:
+            if not re.search(about, english) or unless and re.search(unless, english):
+                continue
+            for code in codes:
+                for text in lib.entry_values(entry.get("localizations", {}).get(code)).values():
+                    match = re.search(pattern, text)
+                    if match:
+                        errors.append(f"style: {key} [{code}] \"{match.group(0)}\": {why}")
+        for family, codes, pattern, must, why in KEY_RULES:
+            if not re.search(family, key):
+                continue
+            for code in codes:
+                for text in lib.entry_values(entry.get("localizations", {}).get(code)).values():
+                    match = re.search(pattern, text)
+                    if bool(match) != must:
+                        found = match.group(0) if match else text
+                        errors.append(f"style: {key} [{code}] \"{found}\": {why}")
 
 
 def awaiting_reviewers():
@@ -181,9 +519,8 @@ def check_web_style(errors):
     address applies (de Sie, id Anda, tr siz, pt-PT without você, fr vous)."""
     import json
     folder = os.path.join(lib.ROOT, "web", "src", "i18n")
-    client_address = [("de", r"\b(du|dich|dir|dein\w*)\b"), ("id", r"\bkamu\b"), ("tr", r"\b(sen|senin|sana|seni)\b")]
     rules = [(language, pattern, why) for language, scope, pattern, why in STYLE_RULES if scope != "app"]
-    rules += [(language, pattern, "client texts use the polite address") for language, pattern in client_address]
+    rules += [(language, pattern, "client texts use the polite address") for language, pattern in CLIENT_ADDRESS]
     for code in lib.LOCALIZATIONS:
         path = os.path.join(folder, code + ".json")
         if not os.path.exists(path):
@@ -198,6 +535,10 @@ def check_web_style(errors):
             if language not in ("*", code):
                 continue
             for key, text in texts:
+                if key in COPY_PENDING and why.startswith(("COPY-01", "COPY-02")):
+                    continue
+                if (key in LANG_PENDING or key in LANG_EXAMPLES) and why.startswith("LANG-"):
+                    continue
                 match = re.search(pattern, text)
                 if match:
                     errors.append(f"web style: {key} [{code}] \"{match.group(0)}\": {why}")
@@ -279,12 +620,15 @@ def coverage(catalog):
 
 
 def main():
+    if "--self-test" in sys.argv:
+        sys.exit(self_test())
     errors = []
     catalog = lib.load_catalog()
     check_catalog(catalog, "Localizable", errors)
     if os.path.exists(lib.INFOPLIST_CATALOG):
         check_catalog(lib.load_catalog(lib.INFOPLIST_CATALOG), "InfoPlist", errors)
     check_code(catalog, errors)
+    check_default_values(catalog, errors)
     check_style(catalog, errors)
     check_docs_strings(errors)
     check_web_style(errors)

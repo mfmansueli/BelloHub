@@ -18,6 +18,8 @@ import {
 } from 'firebase/firestore';
 import { afterAll, beforeAll, beforeEach, describe, it } from 'vitest';
 
+import { firestoreOf } from './modular.js';
+
 // The emulator tests ARE the specification of firestore.rules (docs/11-BACKEND-FIREBASE.md section 5). Every rule has
 // an allow case and a deny case; every privacy claim of docs/06 section 7 about the database has a test here.
 
@@ -29,9 +31,9 @@ let env: RulesTestEnvironment;
 const ALICE = 'alice-uid';
 const BOB = 'bob-uid';
 
-const alice = () => env.authenticatedContext(ALICE).firestore();
-const bob = () => env.authenticatedContext(BOB).firestore();
-const anonymous = () => env.unauthenticatedContext().firestore();
+const alice = () => firestoreOf(env.authenticatedContext(ALICE));
+const bob = () => firestoreOf(env.authenticatedContext(BOB));
+const anonymous = () => firestoreOf(env.unauthenticatedContext());
 
 beforeAll(async () => {
   env = await initializeTestEnvironment({ projectId: PROJECT_ID, firestore: { rules: readFileSync(rulesPath, 'utf8') } });
@@ -44,7 +46,7 @@ afterAll(async () => {
 beforeEach(async () => {
   await env.clearFirestore();
   await env.withSecurityRulesDisabled(async (context) => {
-    const db = context.firestore();
+    const db = firestoreOf(context);
     const now = Timestamp.fromMillis(Date.UTC(2026, 9, 8));
     await setDoc(doc(db, 'accounts', ALICE), {
       slug: 'alice',
@@ -67,6 +69,8 @@ beforeEach(async () => {
     await setDoc(doc(db, 'rescheduleRequests', 'req-bob'), { ownerUid: BOB, bookingId: 'booking-bob' });
     await setDoc(doc(db, 'waitlist', 'wait-alice'), { ownerUid: ALICE, name: 'Carla' });
     await setDoc(doc(db, 'waitlist', 'wait-bob'), { ownerUid: BOB, name: 'Dora' });
+    await setDoc(doc(db, 'bookingAttempts', 'try-alice'), { ownerUid: ALICE, client: { name: 'Ana', phone: '+5511900000001' } });
+    await setDoc(doc(db, 'bookingAttempts', 'try-bob'), { ownerUid: BOB, client: { name: 'Bia', phone: '+5511900000002' } });
     await setDoc(doc(db, 'devices', ALICE, 'tokens', 'token-1'), {
       fcmToken: 'a'.repeat(40),
       platform: 'ios',
@@ -92,7 +96,10 @@ const FUNCTION_ONLY = [
   'emailProofs/proof-1',
   'idempotency/key-1',
   'rate/rate-1',
-  'audit/audit-1'
+  'audit/audit-1',
+  'lapsedLinks/link-1',
+  'trustedDevices/device-1',
+  'emulatorOutbox/mail-1'
 ];
 
 describe('professionals cannot read each other', () => {
@@ -103,8 +110,8 @@ describe('professionals cannot read each other', () => {
   });
 
   it('needs no phone number on the token: an Apple sign-in reads her own account and bookings (D44)', async () => {
-    const appleAlice = env.authenticatedContext(ALICE, { firebase: { sign_in_provider: 'apple.com' }, email: 'a@privaterelay.appleid.com' }).firestore();
-    const appleBob = env.authenticatedContext(BOB, { firebase: { sign_in_provider: 'apple.com' } }).firestore();
+    const appleAlice = firestoreOf(env.authenticatedContext(ALICE, { firebase: { sign_in_provider: 'apple.com' }, email: 'a@privaterelay.appleid.com' }));
+    const appleBob = firestoreOf(env.authenticatedContext(BOB, { firebase: { sign_in_provider: 'apple.com' } }));
 
     await assertSucceeds(getDoc(doc(appleAlice, 'accounts', ALICE)));
     await assertSucceeds(getDoc(doc(appleAlice, 'bookings', 'booking-alice')));
@@ -148,6 +155,14 @@ describe('professionals cannot read each other', () => {
     await assertFails(getDoc(doc(anonymous(), 'waitlist', 'wait-alice')));
   });
 
+  it('lets a professional read the tries of clients she paused (SV-03), never another professional\'s', async () => {
+    await assertSucceeds(getDoc(doc(alice(), 'bookingAttempts', 'try-alice')));
+    await assertSucceeds(getDocs(query(collection(alice(), 'bookingAttempts'), where('ownerUid', '==', ALICE))));
+    await assertFails(getDoc(doc(alice(), 'bookingAttempts', 'try-bob')));
+    await assertFails(getDocs(collection(alice(), 'bookingAttempts')));
+    await assertFails(getDoc(doc(anonymous(), 'bookingAttempts', 'try-alice')));
+  });
+
   it('lets a professional read her registration ledger and not another one', async () => {
     await assertSucceeds(getDoc(doc(alice(), 'accounts', ALICE, 'registrations', 'client-1')));
     await assertSucceeds(getDocs(collection(alice(), 'accounts', ALICE, 'registrations')));
@@ -187,6 +202,9 @@ describe('no direct client writes to bookings, inbox and the other function-only
     await assertFails(setDoc(doc(alice(), 'waitlist', 'x'), { ownerUid: ALICE }));
     await assertFails(updateDoc(doc(alice(), 'waitlist', 'wait-alice'), { status: 'offered' }));
     await assertFails(deleteDoc(doc(anonymous(), 'waitlist', 'wait-alice')));
+    await assertFails(setDoc(doc(alice(), 'bookingAttempts', 'x'), { ownerUid: ALICE }));
+    await assertFails(updateDoc(doc(alice(), 'bookingAttempts', 'try-alice'), { attempts: 0 }));
+    await assertFails(deleteDoc(doc(alice(), 'bookingAttempts', 'try-alice')));
   });
 
   it('refuses every write to the registration ledger, including deleting an entry to win a free slot back', async () => {
@@ -217,10 +235,11 @@ describe('no direct client writes to bookings, inbox and the other function-only
   });
 });
 
-describe('public reads are limited to published profiles', () => {
-  it('lets anyone, signed in or not, fetch one profile by its slug', async () => {
-    await assertSucceeds(getDoc(doc(anonymous(), 'publicProfiles', 'alice')));
-    await assertSucceeds(getDoc(doc(bob(), 'publicProfiles', 'alice')));
+describe('published profiles are read only through getPublicPage', () => {
+  it('refuses a direct read of a profile by its slug, signed in or not, even by its owner', async () => {
+    await assertFails(getDoc(doc(anonymous(), 'publicProfiles', 'alice')));
+    await assertFails(getDoc(doc(bob(), 'publicProfiles', 'alice')));
+    await assertFails(getDoc(doc(alice(), 'publicProfiles', 'alice')));
   });
 
   it('refuses listing profiles, so professionals cannot be enumerated', async () => {

@@ -14,8 +14,12 @@ struct TagEditorSheet: View {
 
     @State private var name: String
     @State private var color: TagColor
+    /// The name and color as the sheet opened, so Cancel asks before dropping what changed (SET-14, S64).
+    private let initialName: String
+    private let initialColor: TagColor
     @State private var isSaving = false
     @State private var pendingDeletion: Tag?
+    @State private var asksDiscard = false
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
     @FocusState private var isFocused: Bool
@@ -23,9 +27,15 @@ struct TagEditorSheet: View {
     init(mode: TagEditorMode, viewModel: TagsViewModel) {
         self.mode = mode
         self.viewModel = viewModel
-        _name = State(initialValue: mode.tag?.name ?? "")
-        _color = State(initialValue: mode.tag.map { TagColor(token: $0.colorToken) } ?? viewModel.suggestedColor)
+        let name = mode.tag?.name ?? ""
+        let color = mode.tag.map { TagColor(token: $0.colorToken) } ?? viewModel.suggestedColor
+        initialName = name
+        initialColor = color
+        _name = State(initialValue: name)
+        _color = State(initialValue: color)
     }
+
+    private var hasChanges: Bool { name != initialName || color != initialColor }
 
     var body: some View {
         NavigationStack {
@@ -51,8 +61,9 @@ struct TagEditorSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button { dismiss() } label: { Text("common.cancel") }
+                    Button { if hasChanges { asksDiscard = true } else { dismiss() } } label: { Text("common.cancel") }
                         .accessibilityIdentifier("tagEditor.cancelButton")
+                        .keyboardShortcut(.cancelAction)
                 }
             }
             .safeAreaInset(edge: .bottom) { saveButton }
@@ -60,8 +71,16 @@ struct TagEditorSheet: View {
             .onAppear { isFocused = mode.tag == nil }
             .onDisappear { viewModel.dismissSaveError() }
         }
-        .presentationDetents([.medium, .large])
+        // Large, like every other editor sheet: a new tag opens with the keyboard up, which covered the colors at the
+        // medium height, and there iOS 26 drew the sheet as an inset card whose frames came at 96 % of their size,
+        // so the audit read the field's error and the long color names ("Verde-sálvia") as clipped (Full run
+        // 2026-11-27).
+        .presentationDetents([.large])
         .presentationBackground(Palette.bg)
+        .discardChangesDialog(
+            isPresented: $asksDiscard, hasChanges: hasChanges, identifier: "tagEditor.discardButton",
+            onDiscard: { dismiss() }
+        )
         .tagDeletionDialog(
             $pendingDeletion, clientCount: viewModel.clientCount(for:), onConfirm: delete
         )
@@ -89,13 +108,13 @@ struct TagEditorSheet: View {
         return Button { color = option } label: {
             HStack(spacing: Spacing.row) {
                 TagDot(color: option, size: 24)
-                Text(option.name.localized(in: locale)).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
+                Text(spoken: option.name, locale: locale).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
                 Spacer(minLength: 0)
                 // Kept in place when off: a choice never changes the button's width, so the grid stays put.
                 Image(icon: .check)
-                    .font(.system(size: 13, weight: .bold))
+                    .iconFont(13, weight: .bold)
                     .foregroundStyle(Palette.onAction)
-                    .frame(width: 28, height: 28)
+                    .iconFrame(28)
                     .background(Palette.action, in: Circle())
                     .opacity(isSelected ? 1 : 0)
                     .accessibilityHidden(true)

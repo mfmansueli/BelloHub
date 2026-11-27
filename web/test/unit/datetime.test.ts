@@ -9,6 +9,8 @@ import {
   instantFromZoned,
   monthBounds,
   monthGrid,
+  monthMoves,
+  monthOfDay,
   offsetMinutes,
   regionClock,
   toDateKey,
@@ -162,5 +164,27 @@ describe('regionClock (week start and clock follow the business region, D25)', (
     expect(['h12', 'h23']).toContain(regionClock('SA').hourCycle);
     expect(regionClock('SA').firstDay).toBeGreaterThanOrEqual(0);
     expect(regionClock('ZZ').firstDay).toBeGreaterThanOrEqual(0);
+  });
+});
+
+describe('a month calendar over a window of days (WEB-10)', () => {
+  it('opens on the month of a day', () => {
+    expect(monthOfDay('2026-11-30')).toEqual({ year: 2026, month: 11 });
+  });
+
+  it('a 28-day window from late November reaches December and stops there', () => {
+    const first = '2026-11-26';
+    const last = addDays(first, 28);
+    expect(last).toBe('2026-12-24');
+    expect(monthMoves({ year: 2026, month: 11 }, first, last)).toEqual({ canPrev: false, canNext: true });
+    expect(monthMoves({ year: 2026, month: 12 }, first, last)).toEqual({ canPrev: true, canNext: false });
+  });
+
+  it('a window inside one month never moves', () => {
+    expect(monthMoves({ year: 2026, month: 2 }, '2026-02-01', '2026-02-28')).toEqual({ canPrev: false, canNext: false });
+  });
+
+  it('a 35-day window that crosses the year turns to January', () => {
+    expect(monthMoves({ year: 2026, month: 12 }, '2026-12-20', addDays('2026-12-20', 35))).toEqual({ canPrev: false, canNext: true });
   });
 });

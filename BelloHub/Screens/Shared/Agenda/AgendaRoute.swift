@@ -16,8 +16,8 @@ enum AgendaRoute: Hashable, Sendable {
     case followUps(FollowUpFilter)
     /// 2.8 Win back: the queue on "Not back".
     case winBack
-    /// 4.8 SessionPlan of one client.
-    case sessionPlan(clientID: UUID)
+    /// 4.8 One treatment plan of a client; a new plan when `planID` is nil.
+    case sessionPlan(clientID: UUID, planID: UUID? = nil)
     /// 4.11 NoShowHistory of one client.
     case noShowHistory(clientID: UUID)
     /// 2.10 BookingRequest, by the server's booking id.
@@ -28,4 +28,6 @@ enum AgendaRoute: Hashable, Sendable {
     case waitlist
     /// 4.1 The client's record, opened from an appointment or Home.
     case clientRecord(clientID: UUID)
+    /// 4.5 The client's health and consent, opened from an alert (a health form she sent).
+    case clientHealth(clientID: UUID)
 }

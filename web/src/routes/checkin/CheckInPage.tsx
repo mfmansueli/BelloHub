@@ -7,16 +7,18 @@ import { useRef, useState } from 'preact/hooks';
 
 import { ApiError } from '../../api/errors';
 import { api } from '../../api/client';
-import type { FormContext, SealedEnvelope } from '../../api/types';
+import type { FormContext, InboxKey, SealedEnvelope } from '../../api/types';
 import { TokenLayout } from '../../app/TokenLayout';
 import { manageRoute } from '../../app/router';
 import { SealError, type Feeling } from '../../crypto/envelope';
-import { sealInBrowser, sendEnvelope } from '../../crypto/submit';
+import { currentInboxKey, sealAndSend } from '../../crypto/submit';
 import { Button, LinkButton } from '../../components/Button';
 import { ErrorNotice, Notice, Seal } from '../../components/Feedback';
 import { TextField } from '../../components/Field';
 import { Icon } from '../../components/Icon';
 import { Footer, ProHeader, Screen, Title, useDocumentTitle } from '../../components/Layout';
+import { MessagePro } from '../../components/MessagePro';
+import { whatsAppUrl } from '../../lib/whatsapp';
 import { useI18n } from '../../i18n';
 import { ltr } from '../../lib/bidi';
 import { reencodePhoto, type EncodedPhoto } from '../../lib/image';
@@ -49,6 +51,8 @@ function CheckIn({ token, context }: { token: string; context: FormContext }): J
   const [sealFailed, setSealFailed] = useState(false);
   const [done, setDone] = useState<Feeling | null>(null);
   const envelope = useRef<SealedEnvelope | null>(null);
+  // The key the answer is sealed to: the page's, or her new one after a rotation (WEB-09).
+  const [inboxKey, setInboxKey] = useState<InboxKey | null>(context.inboxKey);
   const fileInput = useRef<HTMLInputElement>(null);
   useDocumentTitle(done === null ? t('cl5.title') : t('cl5.thanks', { name: context.client.firstName }));
 
@@ -100,32 +104,34 @@ function CheckIn({ token, context }: { token: string; context: FormContext }): J
     setFailure(null);
     setSealFailed(false);
     try {
-      if (envelope.current === null) {
-        const trimmed = note.trim();
-        const payload = {
+      const trimmed = note.trim();
+      await sealAndSend({
+        token,
+        kind: 'checkin',
+        payload: () => ({
           schema: 1 as const,
           bookingId: context.bookingId,
           feeling,
           ...(trimmed === '' ? {} : { note: trimmed }),
           ...(photo === null ? {} : { photoJpeg: photo.base64 }),
           submittedAt: new Date().toISOString(),
-        };
-        envelope.current = await sealInBrowser({ kind: 'checkin', payload, inboxKey: context.inboxKey, hasPhoto: photo !== null });
-      }
-      await sendEnvelope(token, envelope.current);
-      envelope.current = null;
+        }),
+        hasPhoto: photo !== null,
+        inboxKey,
+        sealed: envelope.current,
+        freshKey: () => currentInboxKey(pro.slug),
+        keep: (sealed, key) => {
+          envelope.current = sealed;
+          setInboxKey(key);
+        },
+      });
       setNote('');
       setPhoto(null);
       setDone(feeling);
     } catch (error) {
-      if (error instanceof SealError) setSealFailed(true);
-      else if (error instanceof ApiError && error.code === 'keyMismatch') {
-        // Her key was rotated since this page loaded: the sealed bytes are for the old key. Forget them and her
-        // cached page, so a retry seals to the key a reload brings.
-        envelope.current = null;
-        api.forgetPublicPage(pro.slug);
-        setSealFailed(true);
-      } else setFailure(error instanceof ApiError ? error : new ApiError('network'));
+      // A seal that cannot be made, or her key changed and her page does not name the new one yet.
+      if (error instanceof SealError || (error instanceof ApiError && error.code === 'keyMismatch')) setSealFailed(true);
+      else setFailure(error instanceof ApiError ? error : new ApiError('network'));
     } finally {
       setBusy(false);
     }
@@ -199,13 +205,18 @@ function CheckIn({ token, context }: { token: string; context: FormContext }): J
         {photoError ? <p class="field-error" role="alert"><Icon name="alert" /><span>{t('cl5.err.photo')}</span></p> : null}
       </div>
 
-      {sealFailed ? <Notice kind="warning" icon="alert" live="assertive" testId="seal-failed">{t('cl4.err.key', { name: pro.firstName })}</Notice> : null}
+      {sealFailed ? (
+        <div class="stack-sm">
+          <Notice kind="warning" icon="alert" live="assertive" testId="seal-failed">{t('cl4.err.key', { name: pro.firstName })}</Notice>
+          <MessagePro url={whatsAppUrl(pro.whatsappE164, t('wa.sealFailed', { name: pro.firstName }))} name={pro.firstName} variant="secondary" />
+        </div>
+      ) : null}
       <ErrorNotice error={failure} />
 
       <p class="well well-icon">
         <Icon name="lock" />
         <span>
-          {t('cl5.sealNote', { name: pro.firstName })} <span data-testid="key-id">{t('cl4.keyId', { keyId: ltr(context.inboxKey.keyId) })}</span>
+          {t('cl5.sealNote', { name: pro.firstName })} <span data-testid="key-id">{t('cl4.keyId', { keyId: ltr((inboxKey ?? context.inboxKey).keyId) })}</span>
         </span>
       </p>
     </Screen>

@@ -97,20 +97,20 @@ struct ImportPlanSummary: View {
             notice(.warning, "import.plan.outcome.nothingNew")
         case .allFree:
             let left = plan.freeLeftAfter
-            notice(.info, Text(LocalizedStringResource(
+            notice(.info, Text(spoken: LocalizedStringResource(
                 "import.plan.outcome.allFree",
                 defaultValue: "Everyone new is registered now. Free registrations left afterwards: \(left)."
-            ).localized(in: locale)))
+            ), locale: locale))
         case .partlyFree:
             notice(.warning, "import.plan.outcome.partly")
         case .needsPlan:
-            notice(.warning, Text(LocalizedStringResource(
+            notice(.warning, Text(spoken: LocalizedStringResource(
                 "import.plan.outcome.needsPlan",
                 defaultValue: """
                 Your \(limit) free registrations are used. Nobody new is saved without a plan, and nothing is \
                 charged unless you subscribe.
                 """
-            ).localized(in: locale)))
+            ), locale: locale))
         case .unlimited:
             notice(.info, "import.plan.outcome.unlimited")
         }

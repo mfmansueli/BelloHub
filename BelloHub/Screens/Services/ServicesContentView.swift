@@ -16,9 +16,14 @@ struct ServicesContentView: View {
     @Environment(\.locale) private var locale
     private let profile: ProfileService
 
-    init(repository: (any ServicesRepository)?, profile: ProfileService, locale: Locale) {
+    init(
+        repository: (any ServicesRepository)?, profile: ProfileService, locale: Locale,
+        waitlist: @escaping @MainActor () -> [WaitlistRequest] = { [] }, toasts: ToastService? = nil
+    ) {
         self.profile = profile
-        _viewModel = State(initialValue: ServicesViewModel(repository: repository, locale: locale))
+        _viewModel = State(initialValue: ServicesViewModel(
+            repository: repository, locale: locale, waitlist: waitlist, toasts: toasts
+        ))
     }
 
     var body: some View {
@@ -34,11 +39,17 @@ struct ServicesContentView: View {
             .deletionDialog(
                 $pendingDeletion,
                 title: { service in
-                    Text(LocalizedStringResource(
+                    Text(spoken: LocalizedStringResource(
                         "services.delete.title", defaultValue: "Delete “\(service.name)”?"
-                    ).localized(in: locale))
+                    ), locale: locale)
                 },
-                message: { _ in Text("services.delete.message") },
+                message: { service in
+                    ServiceDeletionText.message(
+                        upcoming: viewModel.upcomingVisitCount(for: service),
+                        waiting: viewModel.waitingCount(for: service),
+                        upcomingUnknown: viewModel.upcomingVisitsUnknown, locale: locale
+                    )
+                },
                 confirm: DeletionConfirm(title: "services.delete.confirm", identifier: "services.deleteConfirmButton"),
                 onConfirm: { service in Task { await viewModel.delete(service) } }
             )
@@ -109,12 +120,17 @@ struct ServicesContentView: View {
             if viewModel.showsSkeleton {
                 ForEach(0..<3, id: \.self) { _ in Skeleton(height: 72).listRowBackground(Palette.surface) }
             }
-            ForEach(viewModel.services) { service in
+            ForEach(Array(viewModel.services.enumerated()), id: \.element.id) { index, service in
                 Button { editor = .edit(service) } label: { ServiceRow(service: service, formatters: formatters) }
                     .buttonStyle(.plain)
                     .listRowBackground(Palette.surface)
                     .listRowInsets(EdgeInsets(top: 0, leading: Spacing.md, bottom: 0, trailing: Spacing.md))
                     .swipeActions(edge: .trailing, allowsFullSwipe: false) { swipeActions(for: service) }
+                    // The swipe's twins and Move up / down in the long-press menu: no swipe or drag needed (AX-M).
+                    .reorderActions(
+                        index: index, count: viewModel.services.count, move: { viewModel.move(from: $0, to: $1) },
+                        rowActions: { swipeActions(for: service) }
+                    )
                     .accessibilityIdentifier("services.row.\(service.id.uuidString)")
                     .accessibilityHint(Text("services.row.hint"))
             }
@@ -139,23 +155,13 @@ struct ServicesContentView: View {
         Button { viewModel.setActive(!service.isActive, for: service) } label: {
             Text(service.isActive ? "services.switchOff" : "services.switchOn")
         }
-        .tint(Palette.sage)
+        .tint(SwipePalette.positive)
         .accessibilityIdentifier("services.activeAction.\(service.id.uuidString)")
     }
 
     private var addRow: some View {
         Button { editor = .add } label: {
-            HStack(spacing: Spacing.row) {
-                // The icon follows Dynamic Type with the label (a fixed size made the row "partially unsupported").
-                Image(icon: .plus)
-                    .font(Typography.bodyStrong)
-                    .accessibilityHidden(true)
-                Text("services.add").font(Typography.bodyStrong)
-                Spacer(minLength: 0)
-            }
-            .foregroundStyle(Palette.roseText)
-            .frame(minHeight: 56)
-            .contentShape(Rectangle())
+            AddRowLabel(title: "services.add")
         }
         .buttonStyle(.plain)
         .listRowBackground(Palette.surface)
@@ -219,6 +225,8 @@ struct ServicesContentView: View {
         ToolbarItem(placement: .primaryAction) {
             Button { editor = .add } label: { Image(icon: .plus) }
                 .accessibilityLabel(Text("services.add"))
+                // Voice Control: the name as VoiceOver says it, then the short word she is likely to say (P4).
+                .accessibilityInputLabels([Text("services.add"), Text("voiceControl.add")])
                 .accessibilityIdentifier("services.addButton")
         }
     }

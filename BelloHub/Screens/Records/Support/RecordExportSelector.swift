@@ -11,7 +11,10 @@ import Foundation
 /// - the client's copy includes only photos that are shared with the client or in the portfolio;
 /// - the client's copy never includes her important note;
 /// - the photo or file of a signed paper is never included, only the label, the status and the date of each consent
-///   record (D55).
+///   record (D55);
+/// - everything else about her is in every copy (D62-3): with the health history, every health form she gave (the
+///   answers) and her patch-test log; with the treatments, her treatment plans (D62-9; the plan's notes are hers, so
+///   only where internal notes are allowed); and always what she likes and asks for.
 enum RecordExportSelector {
     static func content(
         from source: RecordExportSource, options: ExportOptions, now: Date, calendar: Calendar
@@ -35,7 +38,13 @@ enum RecordExportSelector {
             incidents: options.includeTreatments
                 ? incidents.filter { within($0.occurredAt, since: start) }.sorted { $0.occurredAt > $1.occurredAt }
                 : [],
-            photos: options.includePhotos ? visiblePhotos(photos, since: start, isDoctor: isDoctor) : []
+            photos: options.includePhotos ? visiblePhotos(photos, since: start, isDoctor: isDoctor) : [],
+            knowledge: knowledge(of: client),
+            healthForms: options.includeHealth
+                ? source.healthForms.sorted { ($0.signedAt ?? .distantPast) > ($1.signedAt ?? .distantPast) } : [],
+            patchTests: options.includeHealth ? source.patchTests.sorted { $0.testedAt > $1.testedAt } : [],
+            plans: options.includeTreatments
+                ? plans(of: source, keepsNotes: keepsNotes, calendar: calendar) : []
         )
     }
 
@@ -49,6 +58,13 @@ enum RecordExportSelector {
         return health.isEmpty ? nil : health
     }
 
+    private static func knowledge(of client: Client) -> RecordExportContent.Knowledge? {
+        let knowledge = RecordExportContent.Knowledge(
+            preferences: client.preferences, recurringRequests: client.recurringRequests
+        )
+        return knowledge.isEmpty ? nil : knowledge
+    }
+
     private static func within(_ date: Date, since start: Date?) -> Bool {
         start.map { date >= $0 } ?? true
     }
@@ -57,6 +73,24 @@ enum RecordExportSelector {
     private static let privateFieldKeys: Set<String> = [
         RecordCorrectableField.notes.rawValue, RecordCorrectableField.nextVisitReminder.rawValue
     ]
+
+    /// Every plan, ended ones too: they are part of her history with the client. The period does not cut a plan, which
+    /// spans many visits.
+    private static func plans(
+        of source: RecordExportSource, keepsNotes: Bool, calendar: Calendar
+    ) -> [RecordExportContent.Plan] {
+        let marks = source.records.map(RecordMark.init)
+        return source.plans
+            .sorted { ($0.startDate, $0.id.uuidString) > ($1.startDate, $1.id.uuidString) }
+            .map { plan in
+                var shown = plan
+                if !keepsNotes { shown.notes = nil }
+                let progress = SessionPlanProgress.make(
+                    plan: plan, appointments: source.appointments, marks: marks, calendar: calendar
+                )
+                return RecordExportContent.Plan(plan: shown, progress: progress)
+            }
+    }
 
     private static func withoutDocument(_ consent: ConsentRecord) -> ConsentRecord {
         var plain = consent

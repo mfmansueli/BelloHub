@@ -30,12 +30,15 @@ final class SignInViewModel {
     private let normalizer: PhoneNormalizer
     private let now: @Sendable () -> Date
     private let onSignedIn: @MainActor () async -> Void
+    /// "Code sent again" (toasts.md E04): the countdown restarting was the only sign; nil in previews.
+    private let toasts: ToastService?
 
     init(
         session: SessionService,
         catalog: RegionCatalog,
         initialRegion: RegionPreset,
         now: @escaping @Sendable () -> Date = { Date() },
+        toasts: ToastService? = nil,
         onSignedIn: @escaping @MainActor () async -> Void
     ) {
         self.session = session
@@ -43,6 +46,7 @@ final class SignInViewModel {
         self.regions = catalog.presetsForPicker
         self.region = initialRegion
         self.now = now
+        self.toasts = toasts
         self.onSignedIn = onSignedIn
     }
 
@@ -125,19 +129,29 @@ final class SignInViewModel {
     }
 
     func resend() {
-        guard secondsUntilResend == 0, let e164 else { return }
-        Task {
-            isWorking = true
-            defer { isWorking = false }
-            do {
-                try await session.requestCode(phoneE164: e164)
-                sentAt = now()
-                authError = nil
-            } catch let error as AuthError {
-                authError = error
-            } catch {
-                authError = .network
-            }
+        Task { await resendAsync() }
+    }
+
+    /// Asks for a new code. Success is a toast (the field stays as it was); a failure is the inline error below it.
+    func resendAsync() async {
+        guard !isWorking, secondsUntilResend == 0, let e164 else { return }
+        isWorking = true
+        defer { isWorking = false }
+        do {
+            try await session.requestCode(phoneE164: e164)
+            sentAt = now()
+            authError = nil
+            toasts?.show(Self.codeSentAgainText)
+        } catch let error as AuthError {
+            authError = error
+        } catch {
+            authError = .network
         }
+    }
+
+    // MARK: - Words
+
+    static var codeSentAgainText: String {
+        String(interface: LocalizedStringResource("toast.signIn.codeSentAgain", defaultValue: "New code sent"))
     }
 }

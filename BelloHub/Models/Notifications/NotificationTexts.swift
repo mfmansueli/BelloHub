@@ -22,6 +22,15 @@ struct NotificationTexts: Sendable {
     let recordsToWriteTitle: String
     /// "2 visits are waiting for their record".
     let recordsToWriteBody: @Sendable (Int) -> String
+    /// JOURNEY-04: the evening nudge when the day still has visits to close.
+    let closeDayTitle: String
+    /// "3 visits to close or record": visits still open and records owed, one count.
+    let closeDayBody: @Sendable (Int) -> String
+    let checkInTitle: String
+    let checkInBody: String
+    let followUpsDueTitle: String
+    /// "2 clients are due to come back".
+    let followUpsDueBody: @Sendable (Int) -> String
 
     static func localized(in locale: Locale) -> NotificationTexts {
         NotificationTexts(
@@ -60,7 +69,42 @@ struct NotificationTexts: Sendable {
                 LocalizedStringResource(
                     "notification.recordsToWrite.body", defaultValue: "\(count) visits are waiting for their record."
                 ).resolved(in: locale)
+            },
+            closeDayTitle: closeDayTitle(in: locale),
+            closeDayBody: { closeDayBody($0, in: locale) },
+            checkInTitle: checkInTitle(in: locale),
+            checkInBody: checkInBody(in: locale),
+            followUpsDueTitle: LocalizedStringResource(
+                "notification.followUpsDue.title", defaultValue: "Follow-ups due"
+            ).resolved(in: locale),
+            followUpsDueBody: { count in
+                LocalizedStringResource(
+                    "notification.followUpsDue.body", defaultValue: "\(count) clients are due to come back."
+                ).resolved(in: locale)
             }
         )
+    }
+
+    // The check-in reminder she asked for ("Remind me tomorrow" after a reaction): its own helpers keep
+    // `localized(in:)` within the function length limit.
+    private static func checkInTitle(in locale: Locale) -> String {
+        LocalizedStringResource("notification.checkIn.title", defaultValue: "Time to check in").resolved(in: locale)
+    }
+
+    // JOURNEY-04: the evening nudge when the day still has visits nobody closed.
+    private static func closeDayTitle(in locale: Locale) -> String {
+        LocalizedStringResource("notification.closeDay.title", defaultValue: "Close your day").resolved(in: locale)
+    }
+
+    private static func closeDayBody(_ count: Int, in locale: Locale) -> String {
+        LocalizedStringResource(
+            "notification.closeDay.body", defaultValue: "\(count) visits to close or record."
+        ).resolved(in: locale)
+    }
+
+    private static func checkInBody(in locale: Locale) -> String {
+        LocalizedStringResource(
+            "notification.checkIn.body", defaultValue: "You asked for a reminder to check on a client after a visit."
+        ).resolved(in: locale)
     }
 }

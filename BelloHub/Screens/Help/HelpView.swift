@@ -6,12 +6,25 @@
 import SwiftUI
 
 /// 7.10 Help and support: common questions as rows that open their answer, then the ways to reach a person (e-mail
-/// support, send feedback). No chat in v1: the prototype's "Chat with support" has no service behind it, so the
-/// row is e-mail (see the S10 notes). Presentation only: local state, no ViewModel.
+/// support, send feedback, accessibility feedback with her device and settings filled in (wave 5 AX-S), and, once
+/// the iPhone has reported a crash or a freeze, send those problem reports through the share sheet, LP-04). No chat
+/// in v1: the prototype's "Chat with support" has no service behind it, so the row is e-mail (see the S10 notes).
+/// Presentation only: local state, no ViewModel.
 struct HelpView: View {
     @Environment(\.openURL) private var openURL
     @Environment(\.locale) private var locale
+    /// Optional so the preview without the shell still builds; the app always provides it (the Clients link).
+    @Environment(MainNavigation.self) private var navigation: MainNavigation?
+    /// Her word for clients names the Clients tab; optional for the same reason.
+    @Environment(ProfileService.self) private var profile: ProfileService?
+    /// The problem reports MetricKit left on this iPhone; optional so the preview builds without it.
+    @Environment(DiagnosticsService.self) private var diagnostics: DiagnosticsService?
+    /// Says "Address copied" once the no-mail alert closes; optional so the preview builds without the root.
+    @Environment(ToastService.self) private var toasts: ToastService?
     @State private var expanded: Set<String> = []
+    /// No mail app took the address (Mail removed or no account): the alert gives her the address to copy (SET-20).
+    @State private var showsNoMail = false
+    private let clipboard: any ClipboardWriting = SystemClipboard()
 
     var body: some View {
         ScrollView {
@@ -27,6 +40,15 @@ struct HelpView: View {
         .background(Palette.bg)
         .navigationTitle(Text("help.title"))
         .navigationBarTitleDisplayMode(.inline)
+        .alert(Text("help.noMail.title"), isPresented: $showsNoMail) {
+            Button(action: copyAddress) { Text("help.noMail.copy") }
+                .accessibilityIdentifier("help.noMail.copyButton")
+            Button(role: .cancel) {} label: { Text("common.done") }
+        } message: {
+            Text(LocalizedStringResource(
+                "help.noMail.message", defaultValue: "Write to \(SupportContact.email) from any email app."
+            ).localized(in: locale))
+        }
     }
 
     // MARK: - Sections
@@ -63,8 +85,9 @@ struct HelpView: View {
                             Text(LocalizedStringKey(topic.answerKey))
                                 .font(Typography.body).foregroundStyle(Palette.ink2)
                                 .frame(maxWidth: .infinity, alignment: .leading)
-                                .padding(.bottom, Spacing.sm)
+                                .padding(.bottom, topic.destination == nil ? Spacing.sm : Spacing.xs)
                                 .accessibilityIdentifier("help.answer.\(topic.id)")
+                            if let destination = topic.destination { link(to: destination, for: topic) }
                         }
                     }
                     .padding(.horizontal, Spacing.md)
@@ -81,7 +104,7 @@ struct HelpView: View {
                     "help.mail.supportSubject"
                 ))) } label: {
                     MoreRow(icon: .mail, tint: .rose, title: Text("help.contact"),
-                            subtitle: Text(verbatim: HelpTopics.supportEmail), showsChevron: true)
+                            subtitle: Text(verbatim: SupportContact.email), showsChevron: true)
                 }
                 .accessibilityIdentifier("help.contactButton")
                 Button { mail(subject: String(interface: LocalizedStringResource(
@@ -91,16 +114,82 @@ struct HelpView: View {
                             subtitle: Text("help.feedback.subtitle"), showsChevron: true)
                 }
                 .accessibilityIdentifier("help.feedbackButton")
+                AccessibilityFeedbackRow { subject, body in mail(subject: subject, body: body) }
+                problemReports
             }
         }
     }
 
-    private func mail(subject: String) {
-        guard let url = HelpTopics.mailURL(subject: subject) else { return }
-        openURL(url)
+    /// Shown only when there is something to send (a row with nothing behind it would do nothing, D83). The share
+    /// sheet is the consent: the app never sends a report by itself, and she picks who gets it.
+    @ViewBuilder
+    private var problemReports: some View {
+        if let data = diagnostics?.exportData {
+            ShareLink(
+                item: DiagnosticsArchive(data: data),
+                preview: SharePreview(Text("help.diagnostics.preview"))
+            ) {
+                MoreRow(icon: .share, tint: .neutral, title: Text("help.diagnostics"),
+                        subtitle: Text("help.diagnostics.subtitle"), showsChevron: true)
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("help.diagnosticsButton")
+        }
+    }
+
+    /// The answer's screen, one tap away: a push inside More, or the Clients tab for a client's own screens.
+    @ViewBuilder
+    private func link(to destination: HelpTopics.Destination, for topic: HelpTopics.Topic) -> some View {
+        let label = HStack(spacing: Spacing.xs) {
+            linkText(for: topic, destination: destination).font(Typography.bodyStrong)
+            Image(icon: .forward).font(Typography.meta.weight(.semibold)).accessibilityHidden(true)
+        }
+        .foregroundStyle(Palette.roseText)
+        .frame(minHeight: Spacing.touchTarget, alignment: .leading)
+        .contentShape(Rectangle())
+        Group {
+            switch destination {
+            case .more(let route):
+                NavigationLink(value: route) { label }
+            case .clients:
+                Button { navigation?.selection = .clients } label: { label }
+            }
+        }
+        .buttonStyle(.plain)
+        .padding(.bottom, Spacing.xs)
+        .accessibilityIdentifier("help.link.\(topic.id)")
+    }
+
+    /// The tab carries her own word for clients (`ClientTerm`), so its link says the same word.
+    private func linkText(for topic: HelpTopics.Topic, destination: HelpTopics.Destination) -> Text {
+        switch destination {
+        case .clients:
+            let tab = (profile?.clientTerm ?? .client).titlePlural(in: locale)
+            return Text(LocalizedStringResource(
+                "help.topic.deleteClient.link", defaultValue: "Open \(tab)"
+            ).localized(in: locale))
+        case .more:
+            return Text(LocalizedStringKey(topic.linkKey))
+        }
+    }
+
+    /// The alert closes as she taps, so nothing on screen shows the copy: a toast says it (toasts.md S34).
+    private func copyAddress() {
+        clipboard.write(SupportContact.email)
+        toasts?.show(String(interface: LocalizedStringResource(
+            "toast.help.addressCopied", defaultValue: "Address copied"
+        )))
+    }
+
+    private func mail(subject: String, body: String? = nil) {
+        guard let url = SupportContact.mailURL(subject: subject, body: body) else { return }
+        openURL(url) { accepted in
+            if !accepted { showsNoMail = true }
+        }
     }
 }
 
 #Preview {
     NavigationStack { HelpView() }
+        .environment(ToastService())
 }
