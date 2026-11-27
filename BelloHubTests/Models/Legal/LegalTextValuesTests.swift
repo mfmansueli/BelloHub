@@ -26,8 +26,8 @@ struct LegalTextValuesTests {
         let values = LegalTextValues.forNotice(text, webBaseURL: try makeURL("https://bellohub.app"))
         let filled = LegalTextRenderer.fill(text.body, values: values, pending: .visible)
         #expect(filled.split(separator: "|") == [
-            "Appolium Labs (Iago Xavier de Lima)", "appolium.labs@gmail.com", "Via Venasca 25, 10139 Torino (TO), Italia",
-            "https://bellohub.app/x",
+            "Appolium Labs (Iago Xavier de Lima)", "appolium.labs@gmail.com",
+            "Via Venasca 25, 10139 Torino (TO), Italia", "https://bellohub.app/x",
             "outubro de 2026"
         ])
     }
