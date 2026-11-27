@@ -79,22 +79,6 @@
    "إضافة استمارة صحية"
   ],
   [
-   "health.forms.footnote",
-   "Footnote under the health forms folder (D60): her own forms, no health question in the app, sealed on the iPhone",
-   "Your own forms, filled in and signed with the client in person. The app asks no health questions; what you keep here never leaves this iPhone.",
-   "Suas próprias fichas de saúde, preenchidas e assinadas pessoalmente com o cliente. O app não faz perguntas de saúde; o que você guarda aqui nunca sai deste iPhone.",
-   "As suas próprias fichas de saúde, preenchidas e assinadas presencialmente com o cliente. A app não faz perguntas de saúde; o que guarda aqui nunca sai deste iPhone.",
-   "Tus propias fichas de salud, llenadas y firmadas en persona con el cliente. La app no hace preguntas de salud; lo que guardas aquí nunca sale de este iPhone.",
-   "Tus propias fichas de salud, rellenadas y firmadas en persona con el cliente. La app no hace preguntas de salud; lo que guardas aquí nunca sale de este iPhone.",
-   "Le tue schede sanitarie, compilate e firmate di persona all’appuntamento. L’app non fa domande sulla salute; ciò che conservi qui non lascia mai questo iPhone.",
-   "Vos propres fiches, remplies et signées en personne avec le client. L’app ne pose aucune question de santé ; ce que vous gardez ici ne quitte jamais cet iPhone.",
-   "Deine eigenen Fragebögen, beim Termin persönlich ausgefüllt und unterschrieben. Die App stellt keine Gesundheitsfragen; was du hier ablegst, verlässt dieses iPhone nie.",
-   "Kendi formlarınız, randevuda yüz yüze doldurulup imzalanır. Uygulama sağlık sorusu sormaz; burada sakladıklarınız bu iPhone’dan hiç çıkmaz.",
-   "Formulir milikmu sendiri, diisi dan ditandatangani bersamanya secara langsung. Aplikasi tidak menanyakan soal kesehatan; yang kamu simpan di sini tidak pernah keluar dari iPhone ini.",
-   "आपके अपने फ़ॉर्म, उनके साथ आमने-सामने भरे और साइन किए गए। ऐप स्वास्थ्य से जुड़े सवाल नहीं पूछता; जो आप यहाँ रखते हैं, वह इस iPhone से बाहर नहीं जाता।",
-   "استماراتك الخاصة، تُملأ وتُوقَّع معها شخصيًا. لا يطرح التطبيق أي أسئلة صحية، وما تحفظينه هنا لا يغادر هذا الـ iPhone أبدًا."
-  ],
-  [
    "consent.title.newForm",
    "Title of the record sheet when it records a new health form (D60)",
    "New health form",

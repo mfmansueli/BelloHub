@@ -86,7 +86,7 @@ data" opens the client picker, then that client's Edit (PRIV-03 🔧 81bfa079).
 ## J5 She changes iPhone
 | Step | Where | What happens | Status | Item |
 |---|---|---|---|---|
-| 1 | Quick Start transfer or iCloud / computer backup | the app's data moves with the iPhone: the sealed vault, photos, settings | ✅ | No CloudKit copy until wave 5 (D2) |
+| 1 | Quick Start transfer, iCloud / computer backup, or no backup at all | the app's data moves with the iPhone, or the vault arrives from her CloudKit copy (D102): About you says "Your records are back" → Open my workspace | 🔧 w5-lp8 | Two-iPhone check docs/14 H3 |
 | 2 | First launch | the key comes with iCloud Keychain (D63) → Locked → Face ID → Home | ✅ | Session restore from the moved Keychain: needs a device check |
 | 3 | iCloud Keychain off or another Apple ID | Locked "No key on this iPhone" → 12-word backup key | ✅ | 7.9 |
 | 4 | Plan | StoreKit entitlements follow her Apple Account (Restore on Plan if needed) | ✅ | |

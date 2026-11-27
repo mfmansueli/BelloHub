@@ -112,6 +112,12 @@ struct LaunchOptions: Equatable {
     var uiDifferentiateWithoutColor = false
     /// `-uiDiagnostics`: one sample problem report is kept, so Help shows Send problem reports (LP-04).
     var uiDiagnostics = false
+    /// `-uiSync full` (or `syncing`, `offline`, `signedOut`, `error`, `off`): the vault's iCloud status the launch
+    /// shows (docs/13 flow 19); up to date when absent.
+    var uiSync: String?
+    /// `-initCloudKitSchema`: a Debug build on her iPhone writes the vault's CloudKit schema to Development, for the
+    /// deploy to Production (docs/14 H2, `scripts/run-device.sh <iPhone> -initCloudKitSchema`).
+    var initializesCloudKitSchema = false
 
     init() {}
 
@@ -151,6 +157,8 @@ struct LaunchOptions: Equatable {
         uiDimFlashing = arguments.contains("-uiDimFlashing")
         uiDifferentiateWithoutColor = arguments.contains("-uiDifferentiateWithoutColor")
         uiDiagnostics = arguments.contains("-uiDiagnostics")
+        uiSync = Self.value(after: "-uiSync", in: arguments)
+        initializesCloudKitSchema = arguments.contains("-initCloudKitSchema")
     }
 
     private static func value(after flag: String, in arguments: [String]) -> String? {

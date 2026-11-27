@@ -109,7 +109,7 @@ struct RootView: View {
         .environment(keyManager)
         .environment(appLock)
         .environment(permissions)
-        .environment(vault)
+        .environment(vault).environment(dependencies.sync)
         .environment(profile)
         .environment(registration)
         .environment(bookingSetup)
@@ -144,6 +144,7 @@ struct RootView: View {
         .environment(\.layoutDirection, language.layoutDirection)
         .disablesAnimationsForUITests()
         .task {
+            dependencies.sync.startListening() // the iPhone's iCloud account, whoever is signed in (D102)
             #if DEBUG
             await UITestSeeding.seedIfRequested(dependencies, options: LaunchOptions.current)
             #endif
@@ -307,8 +308,8 @@ extension RootView {
                     progress: setupProgress, bookingSetup: bookingSetup, signInPhone: session.user?.phoneE164,
                     signInMethod: session.user?.method,
                     accountCheck: { [publishing] in await publishing.setupAccount(countryCode: $0, locale: $1) },
-                    toasts: toasts, onBookingSetupNotSaved: model.noteBookingSetupNotSaved,
-                    onFinished: model.didFinishSetup,
+                    toasts: toasts, iCloudSync: { [sync = dependencies.sync] in sync.status.syncsWithAccount },
+                    onBookingSetupNotSaved: model.noteBookingSetupNotSaved, onFinished: model.didFinishSetup,
                     onExit: { Task { await model.signOut() } }
                 )
             case .locked:

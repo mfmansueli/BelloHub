@@ -303,22 +303,6 @@
    "يلزم إضافة رقم هاتف أولًا"
   ],
   [
-   "toast.clients.deleted",
-   "Toast (a short pill at the top of the screen, at most about 40 characters in English, verb or result first, never a client name). Delete data (a client asked to be forgotten, D30): everything of the client left this iPhone; the booking server part is queued. Never \"deleted everywhere\" (D74).",
-   "Deleted from this iPhone",
-   "Excluído deste iPhone",
-   "Eliminado deste iPhone",
-   "Eliminado de este iPhone",
-   "Eliminado de este iPhone",
-   "Eliminato da questo iPhone",
-   "Supprimé de cet iPhone",
-   "Von diesem iPhone gelöscht",
-   "Bu iPhone’dan silindi",
-   "Dihapus dari iPhone ini",
-   "इस iPhone से हटाया गया",
-   "تم الحذف من هذا الـ iPhone"
-  ],
-  [
    "toast.clients.deletedWaiting",
    "Toast (a short pill at the top of the screen, at most about 40 characters in English, verb or result first, never a client name). Delete data: deleted on this iPhone; the booking server deletes it too once the iPhone is back online. \"the rest\" is the booking server's part (copywriter, T7: 42 characters, kept over the ~40 guide because \"here\" and \"online\" both have to stay).",
    "Deleted here · the rest once you're online",

@@ -29,8 +29,15 @@ struct CloudKitSyncMonitor: SyncEventSource {
         SyncEvent(isFinished: endDate != nil, failure: error.map(failure(for:)), date: endDate ?? Date())
     }
 
+    /// The mirroring often reports a `CKError` inside an `NSError` (`NSUnderlyingErrorKey`), and a full iCloud or a
+    /// signed-out account inside a `.partialFailure` (one error per record): both are looked through, so a full iCloud
+    /// is never shown as a generic failure.
     static func failure(for error: any Error) -> SyncFailure {
-        guard let cloudError = error as? CKError else { return .other }
+        guard let cloudError = cloudKitError(in: error) else { return .other }
+        if cloudError.code == .partialFailure {
+            let parts = (cloudError.partialErrorsByItemID ?? [:]).values.map { failure(for: $0) }
+            return [SyncFailure.quotaExceeded, .notSignedIn, .networkUnavailable].first(where: parts.contains) ?? .other
+        }
         switch cloudError.code {
         case .notAuthenticated, .accountTemporarilyUnavailable, .managedAccountRestricted:
             return .notSignedIn
@@ -41,5 +48,10 @@ struct CloudKitSyncMonitor: SyncEventSource {
         default:
             return .other
         }
+    }
+
+    private static func cloudKitError(in error: any Error) -> CKError? {
+        if let cloudError = error as? CKError { return cloudError }
+        return ((error as NSError).userInfo[NSUnderlyingErrorKey] as? any Error).flatMap(cloudKitError(in:))
     }
 }

@@ -14,6 +14,8 @@ struct AppDependencies {
     let appLock: AppLockService
     let permissions: PermissionService
     let vault: VaultService
+    /// The vault's iCloud sync (D102), for Privacy and the iCloud-full line on Home.
+    let sync: SyncStatusService
     let profile: ProfileService
     let registration: ClientRegistrationService
     let bookingSetup: BookingSetupService
@@ -42,6 +44,7 @@ struct AppDependencies {
     static func make(options: LaunchOptions = .current) -> AppDependencies {
         #if DEBUG
         if options.isUITesting { return makeForUITests(options: options).connected() }
+        if options.initializesCloudKitSchema { CloudKitSchemaInitializer.run() }
         #endif
         return makeLive().connected()
     }
@@ -87,7 +90,7 @@ struct AppDependencies {
             keyManager: keyManager,
             appLock: AppLockService(keyManager: keyManager, defaults: defaults),
             permissions: permissions,
-            vault: vault, profile: profile,
+            vault: vault, sync: .live(vault: vault), profile: profile,
             registration: .init(
                 vault: vault, subscription: subscription, allowance: KeychainRegistrationAllowanceStore(),
                 nudges: DefaultsRegistrationNudgeStore(defaults: defaults)
@@ -227,7 +230,7 @@ struct AppDependencies {
             keyManager: keyManager,
             appLock: AppLockService(keyManager: keyManager, biometrics: biometrics, defaults: defaults),
             permissions: permissions,
-            vault: vault, profile: profile,
+            vault: vault, sync: .forUITests(named: options.uiSync), profile: profile,
             registration: ClientRegistrationService(vault: vault, subscription: subscription, nudges: nudges),
             bookingSetup: BookingSetupService(vault: vault),
             appointments: appointments,

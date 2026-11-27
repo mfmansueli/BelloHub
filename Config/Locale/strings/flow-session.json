@@ -127,22 +127,6 @@
    "مسح مساحة العمل الأخرى؟"
   ],
   [
-   "otherWorkspace.erase.confirmMessage",
-   "Other workspace screen: confirmation message before erasing.",
-   "Its clients, records and photos are deleted from this iPhone for good. Signed in with this Apple Account, you cannot export them.",
-   "Os clientes, as fichas e as fotos desse espaço são apagados deste iPhone para sempre. Com esta Conta Apple, não é possível exportá-los.",
-   "Os clientes, registos e fotografias são apagados deste iPhone para sempre. Não podem ser exportados com a sua Conta Apple.",
-   "Sus clientes, registros y fotos se borran de este iPhone para siempre. No se pueden exportar con tu Cuenta de Apple.",
-   "Sus clientes, fichas y fotos se borran de este iPhone para siempre. No se pueden exportar con tu Cuenta de Apple.",
-   "I suoi clienti, dati e foto vengono cancellati da questo iPhone per sempre. Non si possono esportare con il tuo Account Apple.",
-   "Ses clients, données et photos sont effacés de cet iPhone pour toujours. Ils ne peuvent pas être exportés avec votre compte Apple.",
-   "Seine Kundschaft, Daten und Fotos werden endgültig von diesem iPhone gelöscht. Mit deinem Apple Account lassen sie sich nicht exportieren.",
-   "Müşterileri, kayıtları ve fotoğrafları bu iPhone'dan kalıcı olarak silinir. Sizin Apple Hesabınızla dışa aktarılamazlar.",
-   "Klien, catatan, dan fotonya dihapus dari iPhone ini selamanya. Semuanya tidak bisa diekspor dengan Akun Apple kamu.",
-   "उसके क्लाइंट, रिकॉर्ड और फ़ोटो इस iPhone से हमेशा के लिए मिट जाते हैं। उन्हें आपके Apple खाते से एक्सपोर्ट नहीं किया जा सकता।",
-   "يُحذف عملاؤها وسجلاتها وصورها من هذا iPhone نهائيًا. ولا يمكن تصديرها بحساب Apple الخاص بك."
-  ],
-  [
    "otherWorkspace.erase.confirm",
    "Other workspace screen: destructive confirmation button.",
    "Erase for good",

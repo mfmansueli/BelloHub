@@ -30,7 +30,7 @@ struct RepositoryWipeContractTests {
         try await repository.save(Tag(id: UUID(), name: "VIP", colorToken: "rose", position: 0))
         #expect(try await repository.registrationLedger().count == 1)
 
-        try await repository.wipeEverything()
+        try await repository.wipeEverything(.accountDeleted)
 
         #expect(try await repository.allClients().isEmpty)
         #expect(try await repository.loadAppointments(in: DateInterval(start: .distantPast, end: .distantFuture))
@@ -45,7 +45,7 @@ struct RepositoryWipeContractTests {
     func freshStart(flavor: RepositoryFlavor) async throws {
         let (repository, client) = try fixture.seeded(flavor)
         _ = try await repository.save(client)
-        try await repository.wipeEverything()
+        try await repository.wipeEverything(.accountDeleted)
 
         _ = try await repository.save(makeClient(name: "Bia"))
 

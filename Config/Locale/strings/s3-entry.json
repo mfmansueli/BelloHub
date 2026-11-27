@@ -319,22 +319,6 @@
    "إنشاء مساحة عملك."
   ],
   [
-   "onb.signIn.create.subtitle",
-   "Sign-in subtitle when creating a workspace.",
-   "We use your phone number to keep your account safe. Your clients' information stays on your iPhone.",
-   "Usamos o seu telefone para proteger a sua conta. As informações dos seus clientes ficam no seu iPhone.",
-   "Usamos o seu telefone para proteger a sua conta. As informações dos seus clientes ficam no seu iPhone.",
-   "Usamos tu teléfono para proteger tu cuenta. La información de tus clientes se queda en tu iPhone.",
-   "Usamos tu teléfono para proteger tu cuenta. La información de tus clientes se queda en tu iPhone.",
-   "Usiamo il tuo numero per proteggere il tuo account. Le informazioni dei tuoi clienti restano sul tuo iPhone.",
-   "Nous utilisons votre numéro pour protéger votre compte. Les informations de vos clients restent sur votre iPhone.",
-   "Wir nutzen deine Telefonnummer, um dein Konto zu schützen. Die Daten deiner Kundschaft bleiben auf deinem iPhone.",
-   "Telefon numaranızı hesabınızı korumak için kullanırız. Müşterilerinizin bilgileri iPhone'unuzda kalır.",
-   "Kami memakai nomor telepon kamu untuk menjaga akun tetap aman. Informasi klien kamu tetap di iPhone kamu.",
-   "हम आपके फ़ोन नंबर का उपयोग आपके खाते को सुरक्षित रखने के लिए करते हैं। आपके क्लाइंट की जानकारी आपके iPhone पर ही रहती है।",
-   "نستخدم رقم هاتفك لحماية حسابك. تبقى معلومات عملائك على جهاز iPhone الخاص بك."
-  ],
-  [
    "onb.signIn.phone.label",
    "Label of the phone field (also its accessibility label).",
    "Phone number",

@@ -19,7 +19,7 @@ struct AboutStepView: View {
         ) {
             VStack(alignment: .leading, spacing: Spacing.md) {
                 if viewModel.returningAccount != nil {
-                    WelcomeBackNotice(link: viewModel.returningLink)
+                    WelcomeBackNotice(link: viewModel.returningLink, iCloud: iCloudReturn)
                 }
                 BelloTextField(
                     title: "onb.about.name", text: nameBinding, prompt: "onb.about.namePrompt",
@@ -34,8 +34,16 @@ struct AboutStepView: View {
                 whatsAppField
             }
         }
-        // ENTRY-05: asked once per setup; offline it says nothing.
-        .task { await viewModel.checkAccountAsync() }
+        // ENTRY-05: asked once per setup; offline it says nothing. Then, D102: her records may arrive from iCloud.
+        .task {
+            await viewModel.checkAccountAsync()
+            await viewModel.watchForRecordsFromICloud()
+        }
+    }
+
+    private var iCloudReturn: WelcomeBackNotice.ICloudReturn? {
+        if viewModel.recordsFromICloud { return .found(open: viewModel.openRecordsFromICloud) }
+        return viewModel.looksForRecordsInICloud ? .looking : nil
     }
 
     /// Where she works: sets the currency, the time zone and the booking page languages. Starts from the phone's

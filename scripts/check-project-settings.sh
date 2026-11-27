@@ -93,3 +93,17 @@ if [[ "$aps" != '$(APS_ENVIRONMENT)' ]] \
     exit 1
 fi
 echo "aps-environment is production outside Debug"
+
+# iCloud sync of the vault (D102): the one entitlements file (Debug and Release) names the container the app opens
+# (VaultCloud.containerID), with CloudKit, and no configuration signs with another entitlements file.
+container_id="$(sed -nE 's/.*static let containerID = "([^"]+)".*/\1/p' "$root/BelloHub/Managers/Persistence/VaultCloud.swift")"
+# plutil -extract reads the dots of these keys as a path, so Python's plistlib reads them.
+icloud="$(python3 -c 'import plistlib, sys; p = plistlib.load(open(sys.argv[1], "rb"))
+print(",".join(p.get("com.apple.developer.icloud-container-identifiers", [])) + "|"
+      + ",".join(p.get("com.apple.developer.icloud-services", [])))' "$entitlements")"
+if [[ -z "$container_id" || "$icloud" != "$container_id|CloudKit" ]] \
+    || [[ "$(grep -cE '^CODE_SIGN_ENTITLEMENTS' "$app_config")" != 1 ]]; then
+    echo "error: BelloHub.entitlements must list the iCloud container $container_id with CloudKit, for every configuration" >&2
+    exit 1
+fi
+echo "the iCloud container $container_id is in the entitlements of every configuration"

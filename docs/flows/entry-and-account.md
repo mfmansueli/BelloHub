@@ -19,7 +19,10 @@ Audit findings of this area verified as fixed in the current code (not re-report
 - 🔧 ENTRY-ACCOUNT-09 deleting the account ends the session at once; the done sheet shows over Welcome (26d24ed).
 - 🔧 ENTRY-ACCOUNT-10 the server ending the session brings "Sign in again" over the app (ce4dbaa).
 - 🔧 ENTRY-ACCOUNT-04 / 14 no text claims an iCloud copy (347e904); the reminder was removed by D63 (e220fc8). The wording
-  about the iPhone backup now says the backup carries the sealed records: PRIV-01 (🔧 5de8acde).
+  about the iPhone backup now says the backup carries the sealed records: PRIV-01 (🔧 5de8acde). D102 (w5-lp8): iCloud
+  sync ships on, so the in-app texts now say "this iPhone and your iCloud" (Privacy, Help, deletions, Welcome back).
+- 🔧 ENTRY-05 with iCloud (w5-lp8): a new iPhone set up without a backup waits on About you for her records from
+  iCloud and offers "Open my workspace" once her profile has arrived (no second workspace).
 - 🔧 ENTRY-ACCOUNT-05 / 13 notification switches and quiet-hours copy (b07b872, SET-02).
 - 🔧 D61 the free allowance applies to online clients; Approve opens the paywall and approves by itself after a plan
   (602639f server, 42b0ed0 app).
@@ -161,7 +164,7 @@ Taps from Home: 2 (More, Privacy).
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
 | Where your data lives: On this iPhone | information | yes | 🔧 5de8acde | "Records, notes and photos, locked with Face ID" (PRIV-05) |
-| Where your data lives: No Bello Hub copy in iCloud | information | yes | 🔧 5de8acde | Says her iPhone backup carries the records, sealed, with the key in her iCloud Keychain (PRIV-01) |
+| Where your data lives: In your iCloud | information, the sync state | yes | 🔧 w5-lp8 | D102: the row's subtitle is the iCloud state (up to date, syncing, offline, signed out, full, error, off); a footnote says the copy is sealed by the app with the key in her iCloud Keychain; `ICloudSyncUITests` |
 | On Bello Hub servers / Nowhere else | information | yes | ✅ | Matches docs/06 §2 |
 | Booking form key (only while unlocked) | information, compare with the page footer | yes | ✅ | |
 | Face ID lock switch | `AppLockService.setEnabled` | yes | ✅ | Off without Face ID: reversible, so no confirmation (ruler 4) |

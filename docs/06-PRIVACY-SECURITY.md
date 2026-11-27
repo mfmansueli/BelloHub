@@ -10,7 +10,7 @@ This is the most important document after the product rules. Privacy here is **a
 
 | Class | Examples | Where it may live | Rule |
 |---|---|---|---|
-| **S · Sensitive** | health answers, consent records (status and the photo of the signed paper), treatment notes, allergies, sensitivities, incident details, photos, audio, transcripts, client habits, private notes | iPhone vault, encrypted by the app (D26), and her iPhone backup (a computer or iCloud Backup), which carries the vault sealed; no CloudKit copy while iCloud sync is off (D2: built, not switched on). In transit from a client: **sealed envelope** only | Never readable by any server, log, analytics, notification, email, WhatsApp text, crash report or third party |
+| **S · Sensitive** | health answers, consent records (status and the photo of the signed paper), treatment notes, allergies, sensitivities, incident details, photos, audio, transcripts, client habits, private notes | iPhone vault, encrypted by the app (D26); her private iCloud through CloudKit sync (D2, D102: on at launch), sealed by the app before it leaves the iPhone (§4.5); her iPhone backup (a computer or iCloud Backup), which carries the vault sealed. In transit from a client: **sealed envelope** only | Never readable by any server, log, analytics, notification, email, WhatsApp text, crash report or third party |
 | **O · Operational** | client name, phone, optional email, service, time, status, policy values, availability, busy blocks, push tokens | Firestore/Functions (D3), iPhone | Minimum necessary; deleted per D30; no PII in logs |
 | **P · Public** | business name, bio, photo, city, public credentials, services the professional chose to publish, rules text, inbox **public** key | Firestore `publicProfiles`, the web page | Only what she publishes |
 
@@ -20,7 +20,7 @@ If you are unsure which class a field is, treat it as S.
 
 | | Professional | Client | Bello servers | Apple (iCloud) | Third parties |
 |---|---|---|---|---|---|
-| Her records, photos, health, notes | ✔ | only what she sends (an export when the client asks); the portal is hidden in v1 (D62-5) | ✘ never | only inside her iPhone backup when it is iCloud Backup, sealed by the app; no CloudKit copy while sync is off (D2) | ✘ |
+| Her records, photos, health, notes | ✔ | only what she sends (an export when the client asks); the portal is hidden in v1 (D62-5) | ✘ never | her CloudKit copy (D102) and, with iCloud Backup, her iPhone backup: both hold the sensitive part sealed by the app with a key Apple does not have (§4.5) | ✘ |
 | Client's health form (while in transit) | after import | ✔ (her own input) | opaque envelope, size and timing | ✘ | ✘ |
 | Booking facts (name, phone, time, service) | ✔ | ✔ own | ✔ (operational need) | ✘ | email/SMS provider sees the code/message content they deliver (no clinical content) |
 | Voice and transcript | ✔ | ✘ | ✘ | ✘ (audio discarded) | ✘ (on-device AI) |
@@ -116,7 +116,7 @@ entropy E (128 bits, SecRandomCopyBytes)  ──▶  12-word BIP-39 phrase (Engl
 
 | Scenario | What happens |
 |---|---|
-| New iPhone, same Apple ID, iCloud Keychain on | Seed arrives with Keychain; records arrive with her iPhone backup or transfer (no CloudKit copy of the records yet); works without the 12 words. |
+| New iPhone, same Apple ID, iCloud Keychain on | Seed arrives with Keychain; records arrive from her CloudKit copy (D102) even with no backup, or with her iPhone backup or transfer; works without the 12 words. On a setup with no records, About you waits for them and offers "Open my workspace" once her profile has arrived. |
 | New iPhone, iCloud Keychain **off** or Apple ID changed | Records are encrypted and unreadable until she types the 12 words in the restore screen; then everything decrypts. Without the words the data is **unrecoverable by design**. |
 | Lost phone, recovery key saved | Restore as above. Pending envelopes still decrypt (inbox key regenerated from the same seed). |
 | No words saved and no key from iCloud Keychain | Unrecoverable. Bello cannot help; said plainly but calmly on the Backup key screen and in Help ("Bello Hub never sees this key and cannot recover it"), never as a warning in the everyday path (D61). |
@@ -131,6 +131,40 @@ entropy E (128 bits, SecRandomCopyBytes)  ──▶  12-word BIP-39 phrase (Engl
 - **The lock over the open app** (wave 5 AX-M, reviewed in SEC-2): a lock while the app is open covers it with the Locked screen in a window of its own instead of tearing it down, so a sheet she was typing in is still there after Face ID (WCAG 2.2.5). The vault keys leave memory at the lock as before (`KeyManager.lock`), the services that read the vault stop, nothing is read from the vault while locked, and the app's window is out of reach: hidden from VoiceOver, Switch Control and Speak Screen, no touch, focus or key press (Full Keyboard Access, a hardware keyboard), its keyboard put away; the Locked window is the key window. **What stays:** the text the screens under the cover already show (an open record, a list, a half-typed client) stays in the app's memory while she is in front of the Locked screen. That is accepted because it is the same exposure as the grace period, which keeps exactly that state in memory while the app is in the background: reading it needs code running inside the app's process (a jailbroken or instrumented iPhone), which would read the vault keys as well while she works. It is bounded the same way: **when the app goes to the background while Locked, the screens under the cover are released** and Face ID opens an app built again, like a cold launch (`RootGate.appWasOpen(leavingWhile:)`); a sheet left half-typed behind a lock she walked away from is lost, by design. A notification tapped while locked opens its item only after the unlock. Handoff, state restoration, Spotlight and App Intents are not used, so nothing of a screen is kept outside the process.
 - Temp files (PDF exports, share-sheet items) in a protected temp directory, deleted after use.
 - Photos never in the camera roll. The pasteboard is never used for clinical text; for sharing, use `ShareLink`/share sheet with a file.
+
+### 4.5 The iCloud copy (D102, wave 5 LP-08)
+
+The vault syncs through SwiftData's CloudKit mirroring into her **private** database of the container
+`iCloud.com.bellohub` (`VaultCloud`, one record type `CD_VaultItem`). What is in it, and who can read what:
+
+| Part of a vault item | Protection in CloudKit | Readable by Apple? | Readable by Bello Hub? |
+|---|---|---|---|
+| Sensitive part (`sealed`: health answers, consents, notes, allergies, incidents, check-ins), thumbnails | AES-256-GCM by the app with the vault key (D26), **and** a CloudKit encrypted value | No | No (nothing of hers reaches our servers) |
+| Photo bytes (`blob`) | AES-256-GCM by the app; a CloudKit asset | No | No |
+| Operational part (`plain` JSON: client name, phone, e-mail, visit time, service, status; the index columns `textKey`, `dateA`, ...) | **CloudKit encrypted values** (`@Attribute(.allowsCloudEncryption)` on every column but `blob`): end-to-end encrypted with keys kept in her iCloud Keychain, with or without Advanced Data Protection | No | No |
+| Record metadata (that the app uses CloudKit, how many records, their sizes and change times) | Apple's standard iCloud protection | Yes, as metadata | No |
+
+Why the operational part is not sealed by the app as well: it is class O (§1), which may even live on the booking
+server, and the clinical rule ("clinical data never leaves the iPhone vault or the sealed mailbox") is met because
+every class-S field is sealed by the app before it reaches the store. CloudKit's encrypted values close the remaining
+gap (names and visit times would otherwise sit in CloudKit readable by Apple without ADP) without moving the query
+columns into the app's sealed blob. The option leaves the Core Data version hash unchanged (no migration), and a
+CloudKit field cannot change its encryption after the schema is in Production, so it ships before the first deploy
+(docs/14 H2). Tests: `VaultCloudSyncTests.columnsAreEncryptedInCloudKit`, `encryptionOptionNeedsNoMigration`.
+
+Limits, said plainly in docs/14 H3 and to the texts slice: (1) the **iPhone backup** keeps the store file as the
+iPhone has it, so its operational part is protected by Apple's backup encryption (end-to-end only with Advanced Data
+Protection), as before D102; the sensitive part is sealed by the app either way. (2) If she resets her iCloud
+Keychain's end-to-end encrypted data, the CloudKit copy cannot be read; an iPhone that still has the records sends them
+again. (3) The vault syncs with **the iCloud account the iPhone is signed in to**, not with her Bello Hub account.
+
+Deleting: every wipe deletes the items one by one, so the mirroring sends each deletion to that iCloud account
+(`VaultWipeScope`). Deleting her account (7.1) also deletes the synced zone and removes the seed from her iCloud
+Keychain, so anything CloudKit has not deleted yet (offline) cannot be opened. Erasing another Apple ID's workspace on
+this iPhone (D-B) deletes its items from the iCloud this iPhone is signed in to (normally that professional's own): a
+local-only erase cannot exist while the store syncs, since the next import would bring every record back. The
+confirmation says so (`otherWorkspace.erase.confirmMessage`); the zone itself is left alone. Deleting one client's
+data deletes her items, mirrored the same way.
 
 ## 5. Authentication and sessions
 
@@ -188,7 +222,7 @@ Cross-cutting engineering requirements that follow:
 | Replay or swap of envelopes | AAD binds kind, item id, key id; item ids are single-use. |
 | Attacker with the client's link | Link grants only her own booking; no health data is ever returned by the server; token expiry; rate limits; "Find my appointment" needs a code. |
 | Stolen iPhone | Data protection + Face ID/passcode lock + app lock + blur; Find My; vault keys cleared on lock. |
-| iCloud account takeover | No CloudKit copy exists while sync is off; an iCloud Backup holds the vault sealed by the app, and the key (seed) is in her iCloud Keychain, so an attacker needs the Apple Account, its second factor and the Keychain (her iPhone passcode on a new device). Recommend Advanced Data Protection. |
+| iCloud account takeover | The CloudKit copy and an iCloud Backup hold the vault sealed by the app, and the CloudKit columns are end-to-end encrypted values (§4.5); the key (seed) is in her iCloud Keychain, so an attacker needs the Apple Account, its second factor and the Keychain (her iPhone passcode on a new device). Recommend Advanced Data Protection (it also covers the iPhone backup). |
 | Lost phone with no recovery key | The seed comes back with iCloud Keychain on a new iPhone with the same Apple ID; without Keychain and without the words it is unrecoverable by design, said on the Backup key screen and in Help (D61). |
 | Modified app bypasses the free limit or the plan (D59) | Accepted by the owner: the plan and the free allowance are decided on the iPhone (StoreKit 2 verified transactions; a Keychain count on this device only plus the vault ledger). Only revenue is at stake; no data of anyone else is exposed. |
 | Malicious browser extension or compromised client device | Out of scope; limit exposure (answers only in memory). |
@@ -209,4 +243,4 @@ Cross-cutting engineering requirements that follow:
 
 ## 12. Copy rules
 
-Allowed: "Your records stay on your iPhone." (and "in your iPhone backup"; "in your iCloud" only once iCloud sync ships, D2, and never while it is off) "Bello Hub can't read your clients' health forms." "Sealed in your browser, only <Name> can read it." Forbidden: any claim of absolute security, any claim that Apple or the professional's iCloud provider cannot ever access data (say "encrypted"), any claim of legal compliance ("GDPR compliant") before review (O8). All privacy-relevant strings are in the glossary and reviewed in S11.
+Allowed: "Your records stay on your iPhone." (and "in your iPhone backup"; "in your iCloud" / "in your private iCloud", since iCloud sync ships on, D102; "sealed by the app", "the key is in your iCloud Keychain") "Bello Hub can't read your clients' health forms." "Sealed in your browser, only <Name> can read it." Forbidden: any claim of absolute security, any claim that Apple or the professional's iCloud provider cannot ever access data (say "encrypted"), any claim of legal compliance ("GDPR compliant") before review (O8). All privacy-relevant strings are in the glossary and reviewed in S11.

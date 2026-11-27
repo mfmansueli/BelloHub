@@ -5,8 +5,8 @@
 
 /// The one quiet line Home and Calendar show when what she did has not reached the server yet (CROSS-SYSTEM-13,
 /// HOME-INBOX-15): offline, changes waiting to be sent, or her booking page not up to date. Nil when all is sent.
-/// Pure: built from the outbound queue's state and the publishing state. (The vault's iCloud `SyncStatusService` is
-/// not this: iCloud sync is off, D-C.)
+/// Pure: built from the outbound queue's state and the publishing state. (The vault's iCloud sync is not this: it is
+/// `SyncStatusService`, read through `ICloudSyncLines`.)
 enum SyncNotice: Equatable, Sendable {
     /// The phone cannot reach the server; whatever she does waits and goes out when it can.
     case offline

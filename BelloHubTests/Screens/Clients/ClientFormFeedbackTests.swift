@@ -49,6 +49,6 @@ struct ClientFormFeedbackTests {
         for feedback in ClientFormFeedback.allCases {
             #expect(!feedback.text.isEmpty && !feedback.text.hasPrefix("toast."), "\(feedback)")
         }
-        #expect(ClientFormFeedback.deleted.text == "Deleted from this iPhone")
+        #expect(ClientFormFeedback.deleted.text == "Deleted from this iPhone and iCloud")
     }
 }
