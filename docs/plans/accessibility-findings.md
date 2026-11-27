@@ -11,8 +11,6 @@ printed) and group them with `scripts/accessibility-report.py build/results/<bun
 
 Not listed here, on purpose:
 
-- **"·" and the isolate marks in composed labels** (`label.separator`, `label.isolateMarks`, about 1,000 lines a run):
-  reported as `A11Y-DEFERRED`, fixed for every screen at once when AX-V adopts `SpokenLabel` (R4).
 - **Drag-only reorder and swipe-only actions**: `scripts/check-accessibility.sh` and its baseline
   (`scripts/accessibility-baseline.txt`, 15 lines), owned by AX-M.
 - **Contrast**: measured by the palette tests, not by the Xcode audit (`.all` minus `.contrast`).
@@ -51,6 +49,20 @@ wide screen.
 | F2-17 | Import from Contacts, choose contacts | "Select all" answers in 38 x 44 pt | default, en and de | `frame(minWidth: Spacing.touchTarget)` |
 | F2-18 | Import, column mapping | Each column menu's label ("Name, Name") does not contain the column title it shows (Voice Control) | default, all five | the menu's label: the field name then the chosen column as shown |
 | F2-19 | Plan (More, Subscribe) | Terms of Use and Privacy Policy under the plans are 19 pt text buttons (hit-region audit, reach, and Dynamic Type "partially unsupported"); seen in Arabic, where they sit above the tab bar in the run, the same in every language | default, ar (all) | the plan screen's legal row: `frame(minHeight: Spacing.touchTarget)`, the text font from `Typography` |
+
+## V: "·" and isolate marks in VoiceOver labels (AX-V, w5-axv)
+
+The rules `label.separator` and `label.isolateMarks` fail everywhere since AX-V (`deferredRules` removed). Home,
+Calendar, Alerts, the inbox, the visit screens and the follow-up queue read clean labels (`Text(spoken:locale:)`,
+`SpokenLabel`). The screens below belong to AX-F2 and TS-06, which were working in parallel; each row is scoped to
+its screens, and the slice that adopts `Text(spoken:locale:)` there deletes it (plan in docs/agent-notes/w5-axv.md).
+
+| Id | Screen | Issue | Size | Where to fix |
+|---|---|---|---|---|
+| V-01 | Clients: list, new client, edit, merge, knowledge, empty list | Row and title labels read " · " or isolate marks ("Last visit · Oct 2", the clientTerm titles) | default, all five | `Screens/Clients` (`ClientRow`, the titles): `Text(spoken:locale:)` |
+| V-02 | Client profile and record (information, photos, documents) | The hero's contact line, the plan card, timeline rows and documents read " · " or isolate marks | default, all five | `Screens/Clients/Profile`, `Screens/Records`: `Text(spoken:locale:)` |
+| V-03 | Language and region, Plan, Privacy | "English (UK) · GBP", the plan choices and the inbox key row read " · " or isolate marks | default, all five | `Screens/More` (`RegionPresetRow`, `PlanContentView`, Privacy) |
+| V-04 | Recovery key | A masked word's label is "••••••" (the separator rule reads the bullets) | default, all five | the word's `accessibilityLabel`: say it is hidden |
 
 ## D: Design System components (AX-D)
 

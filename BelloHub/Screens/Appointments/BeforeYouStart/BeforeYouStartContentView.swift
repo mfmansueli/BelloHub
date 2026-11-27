@@ -156,6 +156,7 @@ struct BeforeYouStartContentView: View {
                 }
                 if let note = checklist.importantNote {
                     Text(verbatim: note).font(Typography.body).foregroundStyle(Palette.ink)
+                        .textSelection(.enabled)
                         .accessibilityIdentifier("beforeYouStart.note")
                 }
                 if !checklist.sensitivities.isEmpty {

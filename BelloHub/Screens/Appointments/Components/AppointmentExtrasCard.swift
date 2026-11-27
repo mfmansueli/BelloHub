@@ -40,6 +40,7 @@ struct AppointmentExtrasCard: View {
                         Text(verbatim: note)
                             .font(Typography.body)
                             .foregroundStyle(Palette.ink)
+                            .textSelection(.enabled)
                     }
                     .accessibilityElement(children: .combine)
                     .accessibilityIdentifier("appointment.privateNote")

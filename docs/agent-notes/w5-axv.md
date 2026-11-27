@@ -1,0 +1,99 @@
+# w5-axv: accessibility slice V, VoiceOver navigation (wave 5, R4)
+
+Branch `flow/w5-axv` from `flow-completeness` (f39f50a8). Worktree `.claude/worktrees/w5-axv`. Plan: docs/plans/wave-5.md
+row AX-V; docs/plans/accessibility-excellence.md §3 items 1-2 and §5 round 2 V; docs/agent-notes/w5-axd.md (SpokenLabel),
+w5-axa.md (the audit's deferred rules), w5-axf1.md. Nothing pushed or deployed.
+
+## Status
+
+| Item | State | Commit | Tests |
+|---|---|---|---|
+| Rotors: Appointments + Free times (Calendar day), Appointments (week grid, day and week lists, Home), Needs your answer (Alerts) | done | 9d55cc80 | CalendarRotorEntriesTests, HomeRotorEntriesTests, AlertsRotorEntriesTests |
+| Calendar read in time order (day timeline layers; week heading then its column) + day summary with free hours | done | 9d55cc80 | CalendarReadingOrderTests, CalendarVisitTextTests (daySummary, Arabic label) |
+| SpokenLabel adopted (Home, Calendar, Alerts, Inbox, visit screens, follow-up queue, shared to-close and message title) | done | 9d55cc80 | CalendarVisitTextTests; the audits (coordinator's run) |
+| Audit guards "·" and isolates (deferredRules removed; F2/TS-06 screens listed V-01..V-04) | done | 9d55cc80 | AccessibilityAuditRulesTests (unchanged rules); audits at the coordinator's run |
+| `.textSelection` on long read-only text | in progress | | build |
+| Clients and client profile rotors | plan only (AX-F2 running) | | |
+
+## What was built
+
+- **Shared rotor plumbing.** `Models/Accessibility/RotorEntry` (id + spoken label); `Screens/Shared/Accessibility/`:
+  `ScreenRotor`, `View.rotors(_:in:locale:)` (drops a rotor with no stop), `View.rotorStop(_:)` +
+  `RotorStopModifier`, and `EnvironmentValues.rotorNamespace`, so the many small views a rotor stops on (visit blocks,
+  Home rows, every `AlertCard`) need no new initializer parameter.
+- **Builders (pure, `Support/`).** `CalendarRotorEntries` (visits by start, with the day on the week; free whole
+  working hours from `CalendarDayLayout.freeHourIndices`), `HomeRotorEntries` (next visit, then the rest of today),
+  `AlertsRotorEntries` (refused moves, overlaps, booking and reschedule requests, "Is this {client}?", mailbox copy,
+  deletion and unmatched items; not the waitlist, activity, check-ins or records).
+- **Reading order.** `CalendarReadingOrder`: `accessibilitySortPriority` by minute on the day timeline (visit, then
+  band, then hour row at the same minute), the timeline's ZStack a `.contain` container; the week grid a container
+  where heading i then column i read before day i+1, each column its own container, its visits by start.
+- **Day summary.** `CalendarVisitText.daySummary`: "Thursday, November 26, 3 appointments, 2 free hours" on the week
+  heading (free hours only when there are some and the day is open). New key `calendar.week.freeHours` (plural).
+- **Spoken text.** `Text(spoken:locale:)` (a String or a `LocalizedStringResource`) and
+  `Text(verbatim:spokenAs:locale:)` in `Screens/Shared/Accessibility/Text+Spoken.swift`: the visible text keeps its
+  " · " and isolates, the accessibility label goes through `SpokenLabel.join`; a combined card reads its children's
+  labels, so the card is clean too. Durations on Home's next card, Reschedule and the visit screen are spoken wide
+  (`Formatters.spokenDuration`). `CalendarVisitText.accessibilityLabel` and `addLabel` go through
+  `SpokenLabel.clean` (the system wraps arguments in isolates in Arabic).
+- **Audit.** `AccessibilityFindings.deferredRules` and the `A11Y-DEFERRED` branch of `AuditReport` are gone:
+  `label.separator` and `label.isolateMarks` fail on every screen except the four known rows below.
+- `WeekAgendaList` is a `VStack` (was lazy): seven sections, and a rotor only reaches rows that exist.
+
+## Decisions taken (small, reversible)
+
+- **Rotor names**: "Appointments" (not "Visits": the app's glossary word, the same as the week heading's count),
+  "Free times", "Needs your answer". Revert = the three `rotor.*` values.
+- **Home has no Free times rotor**: Home draws no free time of its own (the week row only counts them); the day view has
+  them one tap away. The week grid has no Free times rotor either: its free hours are not elements (one tap gesture
+  per column, hidden from VoiceOver); its heading says how many.
+- **Needs your answer** holds only the cards that wait for her decision; the waitlist, activity news, check-ins and
+  records to write stay out (they are news or her own task, not an answer someone waits for).
+- **Free hours said only when there are some**: "0 free hours" on a past or full day is noise.
+- **Isolates in the visible text stay**: they keep names and times in order in right-to-left text; only the spoken
+  label loses them. The middle dot stays visible too (the design's separator).
+- **F2/TS-06 screens are known findings, not deferred rules** (V-01 Clients, V-02 client profile and record, V-03
+  Language and region, Plan, Privacy, V-04 the masked recovery-key words, whose "••••••" is the bullet the separator rule
+  reads): every other screen is now guarded.
+
+## Files touched outside Home, Calendar, Alerts, Inbox (one line each)
+
+- `Screens/Appointments/` (AppointmentContentView, VisitSummaryRow, RunningLateContentView, BeforeYouStartContentView,
+  MessageClientContentView): spoken lines; no F2/TS-06 folder.
+- `Screens/FollowUps/Rows/FollowUpRowCard.swift`: the reason line spoken (the queue audit reported its isolates).
+- `Screens/Shared/Agenda/ToClose/VisitsToCloseContent.swift`, `Screens/Shared/ClientMessage/ClientMessageContentView.swift`:
+  spoken message and title.
+- `BelloHubUITests/Support/Accessibility/AccessibilityFindings.swift`, `AuditReport.swift`: the deferral removed.
+
+## Clients and client profile rotors (plan, for after AX-F2 merges)
+
+- **Clients list, "Flagged clients"**: entries = the clients whose row shows one of her own flags (allergy, cancels
+  often, sensitive skin: the row's tag chips), in list order; label "Ana Costa, Allergy". Builder
+  `Screens/Clients/Support/ClientsRotorEntries.flagged(rows:)` (pure: her flags only, never a derived verdict; empty
+  when no client is flagged). The list is lazy (`List`/`LazyVStack`): use `AccessibilityRotorEntry(_:id:in:prepare:)`
+  with a `prepare` that scrolls the `ScrollViewReader` to the row, or the `entries:entryID:` form that resolves
+  `.id()` inside the scroll view.
+- **Client profile, "Records"**: entries = the record timeline's visits newest first ("Oct 22, Glow Facial, Record
+  pending"), ids = the timeline row ids; builder `ClientProfileRotorEntries.records(timeline:)`.
+- Same change: `Text(spoken:locale:)` on `ClientRow` (`clients.row.lastVisit`/`booked`), `ClientProfileHero` contact
+  line, `SessionPlanCard`, `TimelineBookingRow`, `ClientDocumentsSection`, the clientTerm titles ("Add client",
+  "Edit client", "Search clients", "No clients yet") and the important-to-know card; then delete V-01 and V-02.
+- V-03: `LanguageRegionContentView`/`RegionPresetRow` ("English (UK) · GBP"), `PlanContentView` choices, Privacy's
+  inbox key row. V-04: the masked word's label says "hidden" instead of the bullets (TS-06's lock screens or F2).
+
+## Keys for the copywriter
+
+- Added: `rotor.visits` ("Appointments"), `rotor.freeTimes` ("Free times"), `rotor.needsAnswer` ("Needs your answer"),
+  `calendar.week.freeHours` (plural, "%lld free hour(s)"; VoiceOver only). Batch `Config/Locale/strings/w5-axv.json`,
+  12 hand-written localizations (fr "Attend votre réponse": vous; ar plural as "الساعات المتاحة: %lld" like the
+  appointment count).
+- Changed, removed: none.
+
+## Test runs
+
+- `scripts/test.sh fast`: running.
+
+## Left
+
+- Clients and profile rotors (plan above), after AX-F2.
+- Device pass (H23 "rotor" step): XCUITest cannot turn the rotor; the owner checks the three rotors on the iPhone.

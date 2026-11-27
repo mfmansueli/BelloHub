@@ -37,6 +37,7 @@ struct RequestSummaryCard<Times: View>: View {
                     Text("inbox.note").font(Typography.metaStrong).foregroundStyle(Palette.ink2)
                     Text(verbatim: note)
                         .font(Typography.body).foregroundStyle(Palette.sageText)
+                        .textSelection(.enabled)
                         .padding(Spacing.md)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .background(

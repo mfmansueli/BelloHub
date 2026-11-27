@@ -114,6 +114,7 @@ entry of `AccessibilityFindings.known` that the fixing slice deletes.
 |---|---|---|---|---|---|
 | A11Y-01 | Home, Calendar, Alerts | F1-02 week-grid visit blocks 22 pt wide; F1-03 running-late "Tell her" link 119 x 19 pt | P2 | ✅ w5-axf1 1b512019 (WeekBlockGeometry 24 pt; the link's frame inside its label; both out of the known-findings baseline) | docs/plans/accessibility-findings.md |
 | A11Y-02 | Clients, records, More, onboarding | F2-01..05, F2-08..19: Dynamic Type on the timeline, knowledge footnote, registrations line and wordmark; the birthday clear button; narrow text buttons; 34 pt menu pickers; the region flags; a screen with no heading; the camera flash; unnamed tag choices; the treatment flow under 56 pt; Select all; the import mapping labels; the plan's legal links | P2 | open (AX-F2, R4) | docs/plans/accessibility-findings.md |
+| A11Y-04 | Clients, profile and record, More (language, plan, privacy), recovery key | V-01..V-04: " · " and isolate marks still read in VoiceOver labels; Clients "Flagged clients" and profile "Records" rotors not built | P3 | open (after AX-F2; plan in docs/agent-notes/w5-axv.md) | docs/plans/accessibility-findings.md |
 | A11Y-03 | Design System | D-01 the "2 left" count button 37 x 44 pt | P3 | open (AX-D) | docs/plans/accessibility-findings.md |
 
 ## Wave 5 R2 leftovers (2026-11-26)
