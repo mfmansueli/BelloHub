@@ -28,7 +28,7 @@ final class FollowUpsViewModel {
     init(
         settings: CalendarSettings, digest: AgendaDigestService, bookingSetup: BookingSetupService,
         queue: FollowUpQueueService, appointments: AppointmentService, inbox: BookingSyncService? = nil,
-        filter: FollowUpFilter = .all, prefs: any NotificationPrefsStoring = DefaultsNotificationPrefsStore(),
+        filter: FollowUpFilter = .all, prefs: any NotificationPrefsStoring = InMemoryNotificationPrefsStore(),
         toasts: ToastService? = nil, now: @escaping @Sendable () -> Date = { Date() }
     ) {
         self.settings = settings

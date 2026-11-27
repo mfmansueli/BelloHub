@@ -1251,6 +1251,15 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
 - **Calendar, day**: a day with visits that is open and not over shows "Tap a free hour to book it." (meta, `ink2`)
   above the timeline; an empty day says "Nothing booked this day." over its Add button (no tap hint there: the list at large sizes has no hours). Not shown in the accessibility-size list, which
   has its own Add button.
+- **Calendar, accessibility fixes (AX-F1, `docs/agent-notes/w5-axf1.md`)**: the toolbar's way to Week at a glance is
+  the word "This week" (`weekGlance.title`, the screen's own title), no longer a lone sparkle; a free working hour of
+  the day timeline carries a quiet "+" (13 pt, `ink3`, the 3:1 icon token; hidden from VoiceOver, whose hour row
+  already says "Add an appointment at 10:00"); a completed visit and a no-show always show their status symbol
+  (checkmark, triangle), so they differ by shape and not only by wash; the other statuses keep it for Differentiate
+  Without Color. Week-grid blocks are never under 24 pt on either side (`WeekBlockGeometry`): overlapping visits that
+  do not fit side by side at 24 pt fan out across the column, each later one drawn over the one before. Running late's
+  Open WhatsApp and Reschedule answer in their whole 44 pt frame; the calendar and week-glance arrows and the guest
+  remove button show the Large Content Viewer.
 - **Camera denied**: the text says what she wrote stays saved as a draft even if Bello Hub restarts (iOS may restart
   the app when the camera permission changes); Open Settings saves the visit first, and the permission is read again
   when she comes back, so an allowed camera opens without a relaunch.

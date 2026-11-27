@@ -13,11 +13,9 @@ import Foundation
 enum AccessibilityFindings {
     static let known: [KnownFinding] = homeCalendarAlerts + clientsRecordsOnboarding + designSystem
 
-    /// F1: Home, Calendar, Alerts and the visit screens they open.
-    private static let homeCalendarAlerts: [KnownFinding] = [
-        KnownFinding(id: "F1-02", screen: "week", rule: "reach", element: "calendar.visit."),
-        KnownFinding(id: "F1-03", screen: "running late", rule: "hitRegion|reach", element: "runningLate.tell.")
-    ]
+    /// F1: Home, Calendar, Alerts and the visit screens they open. Empty since AX-F1 (F1-02 the week grid's 24 pt
+    /// blocks, F1-03 the running-late link's 44 pt frame): the audits now guard both.
+    private static let homeCalendarAlerts: [KnownFinding] = []
 
     /// F2: Clients, the client record, More and onboarding.
     private static let clientsRecordsOnboarding: [KnownFinding] = [

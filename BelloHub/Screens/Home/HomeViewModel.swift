@@ -42,7 +42,7 @@ final class HomeViewModel {
         notifications: NotificationService? = nil, publishing: PublishingService? = nil,
         mailbox: MailboxService? = nil, registration: ClientRegistrationService? = nil,
         subscription: (any SubscriptionStatusProviding)? = nil,
-        prefs: any NotificationPrefsStoring = DefaultsNotificationPrefsStore(),
+        prefs: any NotificationPrefsStoring = InMemoryNotificationPrefsStore(),
         toasts: ToastService? = nil, settingsOpener: any SettingsOpening = SystemSettingsOpener()
     ) {
         self.toasts = toasts

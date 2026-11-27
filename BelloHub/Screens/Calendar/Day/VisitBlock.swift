@@ -12,7 +12,7 @@ import SwiftUI
 struct VisitBlock: View {
     enum Density {
         case full
-        /// The week grid: a column about 48 pt wide, so only the first name and no 44 pt minimum.
+        /// The week grid: a column about 48 pt wide, so only the first name and a 24 pt minimum instead of 44.
         case compact
     }
 
@@ -69,14 +69,18 @@ struct VisitBlock: View {
             .accessibilityIdentifier("calendar.visit.badge")
     }
 
+    private var showsSymbol: Bool {
+        CalendarVisitStyle.showsSymbol(for: appointment.status, differentiatesWithoutColor: differentiatesWithoutColor)
+    }
+
     @ViewBuilder
     private func content(_ style: StatusStyle) -> some View {
         switch density {
         case .full:
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 HStack(spacing: Spacing.xs) {
-                    // The status rides on the wash and the bar; with Differentiate Without Color it gets its shape.
-                    if differentiatesWithoutColor { statusSymbol(style) }
+                    // The status rides on the wash and the bar, and on a shape where colour alone is not enough.
+                    if showsSymbol { statusSymbol(style) }
                     Text(verbatim: text.span(appointment))
                         .font(Typography.footnoteStrong).foregroundStyle(style.foreground)
                 }
@@ -86,7 +90,7 @@ struct VisitBlock: View {
             .lineLimit(1)
         case .compact:
             VStack(alignment: .leading, spacing: 0) {
-                if differentiatesWithoutColor { statusSymbol(style) }
+                if showsSymbol { statusSymbol(style) }
                 Text(verbatim: clientName.split(separator: " ").first.map(String.init) ?? clientName)
                     .font(Typography.caption).foregroundStyle(style.foreground)
                     .lineLimit(2).minimumScaleFactor(0.6)

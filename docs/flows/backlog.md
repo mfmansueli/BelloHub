@@ -112,7 +112,7 @@ entry of `AccessibilityFindings.known` that the fixing slice deletes.
 
 | Id | Area | Item | Priority | Status | Source |
 |---|---|---|---|---|---|
-| A11Y-01 | Home, Calendar, Alerts | F1-02 week-grid visit blocks 22 pt wide; F1-03 running-late "Tell her" link 119 x 19 pt | P2 | open (AX-F1, R4) | docs/plans/accessibility-findings.md |
+| A11Y-01 | Home, Calendar, Alerts | F1-02 week-grid visit blocks 22 pt wide; F1-03 running-late "Tell her" link 119 x 19 pt | P2 | ✅ w5-axf1 1b512019 (WeekBlockGeometry 24 pt; the link's frame inside its label; both out of the known-findings baseline) | docs/plans/accessibility-findings.md |
 | A11Y-02 | Clients, records, More, onboarding | F2-01..05, F2-08..19: Dynamic Type on the timeline, knowledge footnote, registrations line and wordmark; the birthday clear button; narrow text buttons; 34 pt menu pickers; the region flags; a screen with no heading; the camera flash; unnamed tag choices; the treatment flow under 56 pt; Select all; the import mapping labels; the plan's legal links | P2 | 🔧 w5-axf2 (F2-05, 08, 12-19, the incident and correction part of 09, the add rows of 11; F2-04, 10 and onboarding 09 wait for TS-06; F2-01, 02, 03 and Record fields' part of 11 still reported) | docs/plans/accessibility-findings.md |
 | A11Y-03 | Design System | D-01 the "2 left" count button 37 x 44 pt | P3 | open (AX-D) | docs/plans/accessibility-findings.md |
 
@@ -121,7 +121,7 @@ entry of `AccessibilityFindings.known` that the fixing slice deletes.
 | Id | Item | Where | When |
 |---|---|---|---|
 | R2-01 | Flaky e2e: `display-settings.spec.ts` forced-colours axe flags `target-size` on time slots hidden under the sticky Continue bar; depends on the time of day the test runs (fails on the pre-R2 tree too) | web/test/e2e/display-settings.spec.ts:54 | R4 (AX-F2) · 🔧 w5-axf2 (the Bk-4 axe pass runs in a viewport as tall as the page, so no time is under the bar; 6 of 6 green, Chromium x3) |
-| R2-02 | Notification-settings defaults leak between UI-test launches like the FT-12 dismissals did (HomeViewModel, AlertsViewModel, FollowUpsViewModel, AgendaDigestSource read `UserDefaults.standard`) | Screens/Home, Alerts, FollowUps | R4 |
+| R2-02 | Notification-settings defaults leak between UI-test launches like the FT-12 dismissals did (HomeViewModel, AlertsViewModel, FollowUpsViewModel, AgendaDigestSource read `UserDefaults.standard`) | Screens/Home, Alerts, FollowUps | R4 · ✅ w5-axf1 1b512019 (the three screens read `NotificationSettingsService.prefsStore`, the session's defaults; `DefaultsNotificationPrefsStore` has no `.standard` fallback; previews and tests in memory; check-in reminders on the session's defaults too) |
 | R2-03 | SEC-25 CSP report endpoint (optional) | firebase/functions, web/hosting.json | R5 |
 | R2-04 | "Show Borders" (iOS 26 name) still written "Button Shapes" in DESIGN.md, the accessibility plan and code comments | DESIGN.md, docs/plans/accessibility-excellence.md | R4 · ✅ w5-axf2 (DESIGN.md, the plan, docs/14, plan.md and the comments say Show Borders; the hook `-uiButtonShapes` and `showsButtonShapes` keep their names) |
 | R2-05 | The iOS 27.2 simulator names the Settings app "System Settings" in most languages; if iOS 27 ships that, the Settings toast button and every "open Settings" line need a copy pass | toast.action.settings and friends | R6 |

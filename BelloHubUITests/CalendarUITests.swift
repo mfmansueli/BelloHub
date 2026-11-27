@@ -73,6 +73,28 @@ final class CalendarUITests: XCTestCase {
         XCTAssertEqual(app.calendarVisits.count, 1)
     }
 
+    /// AX-F1: the week grid's blocks answer in at least 24 pt on both sides (F1-02, WCAG 2.5.8), visits that overlap
+    /// included, and the toolbar's way to This week is a word, not a lone sparkle.
+    func testWeekBlocksAreAtLeast24PointsAndThisWeekHasATitle() {
+        let app = XCUIApplication.launchedForUITests(
+            arguments: ["-uiSeed", "clients", "-uiCalendar", "-uiCalendarVisits"]
+        )
+        app.openCalendarTab()
+        XCTAssertTrue(app.calendarVisits.firstMatch.waitForExistence(timeout: 10), "the day has visits")
+        let weekGlance = app.buttons["calendar.weekGlanceButton"]
+        XCTAssertTrue(weekGlance.waitForExistence(timeout: 5))
+        XCTAssertFalse(weekGlance.label.isEmpty, "This week has no name")
+        let modes = app.segmentedControls["calendar.modePicker"]
+        XCTAssertTrue(modes.waitForExistence(timeout: 5))
+        modes.buttons.element(boundBy: 1).tap()
+        XCTAssertTrue(app.calendarVisits.firstMatch.waitForExistence(timeout: 5), "the week has visits")
+        // Half a point of slack: the frames come back in floating point (23.999...), as the audit's 1 pt allows.
+        for block in app.calendarVisits.allElementsBoundByIndex where block.exists {
+            XCTAssertGreaterThanOrEqual(block.frame.width, 23.5, "\(block.identifier) is too narrow")
+            XCTAssertGreaterThanOrEqual(block.frame.height, 23.5, "\(block.identifier) is too short")
+        }
+    }
+
     /// WORK-05: with every service switched off, New appointment is not a dead end. "Open Services" opens them in the
     /// sheet; a service switched on there is offered as soon as she is back.
     /// WORK-13: a block she made is listed, opens to change and can be removed from the list.

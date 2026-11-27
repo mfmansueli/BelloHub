@@ -37,7 +37,7 @@ final class NotificationService {
 
     init(
         appointments: AppointmentService, vault: VaultService, permissions: PermissionService, profile: ProfileService,
-        prefs: any NotificationPrefsStoring = DefaultsNotificationPrefsStore(),
+        prefs: any NotificationPrefsStoring = InMemoryNotificationPrefsStore(),
         scheduler: any NotificationScheduling = UserNotificationScheduler(),
         checkIns: any CheckInReminderStoring = DefaultsCheckInReminderStore(),
         now: @escaping @Sendable () -> Date = { Date() }

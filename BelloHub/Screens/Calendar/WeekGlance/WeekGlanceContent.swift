@@ -74,6 +74,7 @@ struct WeekGlanceContent: View {
                         .frame(width: Spacing.touchTarget, height: Spacing.touchTarget)
                 }
                 .accessibilityLabel(Text("weekGlance.previousWeek"))
+                .accessibilityShowsLargeContentViewer()
                 .accessibilityIdentifier("weekGlance.previousWeek")
                 Text(verbatim: formatters.dayRange(from: week.start, to: week.end.addingTimeInterval(-1)))
                     .font(Typography.body).foregroundStyle(Palette.ink2)
@@ -84,13 +85,18 @@ struct WeekGlanceContent: View {
                         .frame(width: Spacing.touchTarget, height: Spacing.touchTarget)
                 }
                 .accessibilityLabel(Text("weekGlance.nextWeek"))
+                .accessibilityShowsLargeContentViewer()
                 .accessibilityIdentifier("weekGlance.nextWeek")
             }
             if !viewModel.isThisWeek {
-                Button { viewModel.showWeek(offset: 0) } label: { Text("weekGlance.backToThisWeek") }
-                    .font(Typography.footnoteStrong)
-                    .frame(minHeight: Spacing.touchTarget)
-                    .accessibilityIdentifier("weekGlance.thisWeekButton")
+                // The 44 pt frame inside the label, so the link answers in it and not in its text line only.
+                Button { viewModel.showWeek(offset: 0) } label: {
+                    Text("weekGlance.backToThisWeek")
+                        .frame(minHeight: Spacing.touchTarget)
+                        .contentShape(Rectangle())
+                }
+                .font(Typography.footnoteStrong)
+                .accessibilityIdentifier("weekGlance.thisWeekButton")
             }
         }
         .tint(Palette.roseDeepText)

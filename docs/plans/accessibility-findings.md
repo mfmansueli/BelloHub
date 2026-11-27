@@ -27,8 +27,8 @@ wide screen.
 
 | Id | Screen | Issue | Size | Where to fix |
 |---|---|---|---|---|
-| F1-02 | Calendar, Week grid | A visit block is 22 pt wide (under the 24 pt minimum of WCAG 2.5.8 the grid is held to) | default, all five | the week grid's column width, or a minimum block width with the overlap rule |
-| F1-03 | Running late (from a visit, and after Block time) | "Tell her" is a 119 x 19 pt text link: the hit-region audit and the 44 pt reach both fail | default, all five | `RunningLateContentView.swift:138`, `BlockTimeDoneView.swift:80`: `frame(minHeight: Spacing.touchTarget)` and `contentShape` |
+| F1-02 | Calendar, Week grid | A visit block is 22 pt wide (under the 24 pt minimum of WCAG 2.5.8 the grid is held to) | default, all five | ✅ w5-axf1 1b512019: `Calendar/Support/WeekBlockGeometry` (never under 24 pt wide or tall; overlaps fan out); entry removed from `AccessibilityFindings.known` |
+| F1-03 | Running late (from a visit, and after Block time) | "Tell her" is a 119 x 19 pt text link: the hit-region audit and the 44 pt reach both fail | default, all five | ✅ w5-axf1 1b512019: the 44 pt frame and `contentShape` moved inside the label (Open WhatsApp and Reschedule); `BlockTimeDoneView`'s line is inside its full-row button, unchanged; entry removed |
 
 ## F2: Clients, the client record, More and onboarding
 
