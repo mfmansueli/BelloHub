@@ -16,13 +16,14 @@ struct EditAppointmentView: View {
     @Environment(VaultService.self) private var vault
     @Environment(ProfileService.self) private var profile
     @Environment(ClientLinkService.self) private var clientLinks
+    @Environment(ToastService.self) private var toasts
 
     var body: some View {
         let settings = CalendarSettings(profile: profile.profile)
         EditAppointmentContent(
             viewModel: EditAppointmentViewModel(
                 appointmentID: appointmentID, appointments: appointments, vault: vault, clientLinks: clientLinks,
-                timeZoneID: settings.timeZoneID, locale: profile.profile?.appLocaleID
+                toasts: toasts, timeZoneID: settings.timeZoneID, locale: profile.profile?.appLocaleID
             ),
             settings: settings, onChangeTime: onChangeTime
         )

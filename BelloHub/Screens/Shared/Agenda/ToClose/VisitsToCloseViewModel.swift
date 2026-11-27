@@ -18,10 +18,15 @@ final class VisitsToCloseViewModel {
     private(set) var errorMessage: String?
 
     private let appointments: AppointmentService
+    private let toasts: ToastService
     private let now: @Sendable () -> Date
 
-    init(appointments: AppointmentService, now: @escaping @Sendable () -> Date = { Date() }) {
+    init(
+        appointments: AppointmentService, toasts: ToastService = ToastService(),
+        now: @escaping @Sendable () -> Date = { Date() }
+    ) {
         self.appointments = appointments
+        self.toasts = toasts
         self.now = now
     }
 
@@ -39,6 +44,8 @@ final class VisitsToCloseViewModel {
         do {
             try await appointments.complete(id: id, now: now())
             errorMessage = nil
+            // The card leaves on its own (the digest updates), so the pill says it, with Undo (W33).
+            CompletionUndo(toasts: toasts, appointments: appointments, now: now).offer(for: id)
         } catch {
             errorMessage = String(interface: LocalizedStringResource("appointment.error.action"))
         }

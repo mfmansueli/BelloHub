@@ -20,6 +20,7 @@ struct NewAppointmentView: View {
     @Environment(ProfileService.self) private var profile
     @Environment(MessageService.self) private var messages
     @Environment(ClientLinkService.self) private var clientLinks
+    @Environment(ToastService.self) private var toasts
     @Environment(\.locale) private var locale
 
     var body: some View {
@@ -30,7 +31,7 @@ struct NewAppointmentView: View {
                 firstWeekday: settings.firstWeekday, appointments: appointments, timeBlocks: timeBlocks,
                 bookingSetup: bookingSetup, vault: vault, profileService: profile, messages: messages,
                 clientLinks: clientLinks,
-                localization: AppLocalization(locale: locale)
+                localization: AppLocalization(locale: locale), toasts: toasts
             ),
             settings: settings
         )

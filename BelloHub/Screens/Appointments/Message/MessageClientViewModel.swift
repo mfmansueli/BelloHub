@@ -42,12 +42,14 @@ final class MessageClientViewModel {
     private let setup: BookingSetupService
     private let messages: MessageService
     private let links: ClientLinkService
+    private let toasts: ToastService
     private let now: @Sendable () -> Date
 
     init(
         appointmentID: UUID, suggested: BuiltInQuickReply? = nil, appointments: AppointmentService,
         vault: VaultService, profile: ProfileService, setup: BookingSetupService, messages: MessageService,
-        links: ClientLinkService, now: @escaping @Sendable () -> Date = { Date() }
+        links: ClientLinkService, toasts: ToastService = ToastService(),
+        now: @escaping @Sendable () -> Date = { Date() }
     ) {
         self.appointmentID = appointmentID
         self.suggested = suggested
@@ -57,6 +59,7 @@ final class MessageClientViewModel {
         self.setup = setup
         self.messages = messages
         self.links = links
+        self.toasts = toasts
         self.now = now
         business = AgendaBusinessContext(profile: profile.profile)
     }
@@ -174,12 +177,18 @@ final class MessageClientViewModel {
         defer { isWorking = false }
         // The sheet opened offline or the server did not answer: one more try now that she is sending.
         if showsLinkLine, linkChoice?.canRetry == true { await prepareLink(for: visit.appointment) }
-        guard let text else { return }
+        guard let text else {
+            // W32: the message could not be written (the reply or the visit went): it used to do nothing.
+            toasts.show(AgendaToast.chatFailed, kind: .problem)
+            return
+        }
         outcome = await messages.send(
             text: text, to: visit.client.id, phoneE164: visit.client.phoneE164,
             template: AppointmentMessageKind.quickReply(reply).logTemplate, preferred: business.preferredChannel,
             now: now()
         )
+        // W32: the screen says the chat is open in place; VoiceOver hears it.
+        if case .opened? = outcome { toasts.announce(AgendaToast.chatOpened, haptic: true) }
         // The reminder (the "Confirm appointment" message) was opened: "Reminders ready" now shows it as opened (D31).
         if case .opened? = outcome, reply.builtInKey == BuiltInQuickReply.confirm.rawValue,
            visit.appointment.status.holdsTime {

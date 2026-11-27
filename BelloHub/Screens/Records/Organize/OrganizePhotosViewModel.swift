@@ -20,12 +20,17 @@ final class OrganizePhotosViewModel {
     private(set) var isWorking = false
 
     private let vault: VaultService
+    private let toasts: ToastService
     private let now: @Sendable () -> Date
     private var thumbnails: [UUID: Data] = [:]
 
-    init(clientID: UUID, vault: VaultService, now: @escaping @Sendable () -> Date = { Date() }) {
+    init(
+        clientID: UUID, vault: VaultService, toasts: ToastService = ToastService(),
+        now: @escaping @Sendable () -> Date = { Date() }
+    ) {
         self.clientID = clientID
         self.vault = vault
+        self.toasts = toasts
         self.now = now
     }
 
@@ -61,7 +66,12 @@ final class OrganizePhotosViewModel {
     }
 
     func linkAsync(_ photo: Photo, to visit: VisitSummary) async {
-        guard !isWorking, let repository = vault.repository else { return }
+        guard !isWorking else { return }
+        guard let repository = vault.repository else {
+            // W63: the vault is closed; this used to do nothing.
+            toasts.show(RecordToast.photoMoveFailed, kind: .problem)
+            return
+        }
         isWorking = true
         defer { isWorking = false }
         do {
@@ -70,6 +80,9 @@ final class OrganizePhotosViewModel {
             linked.recordID = visit.id
             try await repository.save(linked, data: data)
             await loadAsync()
+            // W63: the row leaves the list; the pill says where it went. No Undo: there is no inverse, and she can
+            // move it again from the visit.
+            toasts.show(RecordToast.photoMoved)
         } catch {
             errorMessage = String(interface: LocalizedStringResource("organizePhotos.error.save"))
         }

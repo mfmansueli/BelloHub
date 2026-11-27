@@ -11,11 +11,12 @@ import Testing
 @MainActor
 struct BeforeYouStartViewModelTests {
     private func makeModel(
-        _ store: AppointmentTestStore, visitID: UUID, catalog: FakeHealthFormCatalogProvider = .init()
+        _ store: AppointmentTestStore, visitID: UUID, catalog: FakeHealthFormCatalogProvider = .init(),
+        toasts: ToastProbe = ToastProbe()
     ) -> BeforeYouStartViewModel {
         BeforeYouStartViewModel(
             appointmentID: visitID, appointments: store.appointments, vault: store.vault, profile: store.profile,
-            catalogProvider: catalog, now: { [now = store.now] in now }
+            catalogProvider: catalog, toasts: toasts.service, now: { [now = store.now] in now }
         )
     }
 
@@ -23,7 +24,8 @@ struct BeforeYouStartViewModelTests {
     func loadsTheChecklistForAVisitInProgress() async throws {
         let store = await AppointmentTestStore()
         let visit = await store.save(hoursFromNow: -0.5)
-        let model = makeModel(store, visitID: visit.id)
+        let toasts = ToastProbe()
+        let model = makeModel(store, visitID: visit.id, toasts: toasts)
 
         await model.loadAsync()
 
@@ -40,6 +42,12 @@ struct BeforeYouStartViewModelTests {
         #expect(model.didComplete)
         #expect(model.actionErrorMessage == nil)
         #expect(try await store.visit(visit.id)?.status == .completed)
+        // W22: no sheet host in a unit test, so the toast shows at once; Undo puts the visit back.
+        #expect(toasts.current?.message == AgendaToast.visitCompleted)
+        #expect(toasts.current?.action?.title == .undo)
+        toasts.tapAction()
+        #expect(await Wait.untilMain { toasts.current?.message == AgendaToast.reopened })
+        #expect(try await store.visit(visit.id)?.status == .booked)
     }
 
     @Test("A visit that has not started yet cannot be marked completed from the sheet")

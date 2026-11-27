@@ -41,7 +41,7 @@ struct TreatmentFlowHost: View {
         .confirmationDialog(
             Text("visitForm.leave.title"), isPresented: $asksAboutDraft, titleVisibility: .visible
         ) {
-            Button { close() } label: { Text("visitForm.leave.keep") }
+            Button { keepDraft() } label: { Text("visitForm.leave.keep") }
                 .accessibilityIdentifier("treatmentFlow.keepButton")
             Button(role: .destructive) { discard() } label: { Text("visitForm.leave.delete") }
                 .accessibilityIdentifier("treatmentFlow.discardButton")
@@ -114,9 +114,18 @@ struct TreatmentFlowHost: View {
         }
     }
 
+    /// W38: the flow closes and nothing beneath says the draft waits, so the pill does.
+    private func keepDraft() {
+        viewModel.toasts.showOnReturn(TreatmentToast.draftKept)
+        close()
+    }
+
+    /// W39: confirmed in the dialog, and its photos go too, so the pill has no Undo.
     private func discard() {
         Task {
-            if await viewModel.discardDraft() { close() }
+            guard await viewModel.discardDraft() else { return }
+            viewModel.toasts.showOnReturn(TreatmentToast.draftDeleted)
+            close()
         }
     }
 

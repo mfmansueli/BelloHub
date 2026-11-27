@@ -37,6 +37,7 @@ final class SessionPlanViewModel {
     private let vault: VaultService
     private let appointmentService: AppointmentService
     private let profile: ProfileService
+    private let toasts: ToastService
     private let now: @Sendable () -> Date
     private let makeID: @Sendable () -> UUID
     /// She moved the weeks stepper herself: picking a service no longer replaces them with the service's interval.
@@ -45,14 +46,15 @@ final class SessionPlanViewModel {
 
     init(
         clientID: UUID, planID: UUID? = nil, vault: VaultService, appointments: AppointmentService,
-        profile: ProfileService, now: @escaping @Sendable () -> Date = { Date() },
-        makeID: @escaping @Sendable () -> UUID = { UUID() }
+        profile: ProfileService, toasts: ToastService = ToastService(),
+        now: @escaping @Sendable () -> Date = { Date() }, makeID: @escaping @Sendable () -> UUID = { UUID() }
     ) {
         self.clientID = clientID
         self.planID = planID
         self.vault = vault
         appointmentService = appointments
         self.profile = profile
+        self.toasts = toasts
         self.now = now
         self.makeID = makeID
         business = AgendaBusinessContext(profile: profile.profile)
@@ -199,18 +201,19 @@ final class SessionPlanViewModel {
         let plan = SessionPlanRules.plan(
             from: draft, clientID: clientID, existing: existing, services: services, now: now(), id: makeID()
         )
-        await store(plan)
+        await store(plan, said: AgendaToast.planSaved)
     }
 
     /// Ends the plan: no more reminders, not offered when booking. Its visits stay where they are.
     func end(_ ending: SessionPlanEnding) {
         guard let existing else { return }
-        Task { await store(SessionPlanRules.ended(existing, as: ending, now: now())) }
+        let said = ending == .finished ? AgendaToast.planFinished : AgendaToast.planStopped
+        Task { await store(SessionPlanRules.ended(existing, as: ending, now: now()), said: said) }
     }
 
     func resume() {
         guard let existing else { return }
-        Task { await store(SessionPlanRules.resumed(existing)) }
+        Task { await store(SessionPlanRules.resumed(existing), said: AgendaToast.planResumed) }
     }
 
     func dismissSaveError() {
@@ -219,8 +222,14 @@ final class SessionPlanViewModel {
 
     // MARK: - Private
 
-    private func store(_ plan: SessionPlan) async {
-        guard !isSaving, let repository = vault.repository else { return }
+    /// `said` is what VoiceOver hears once it is stored: the label and the status notice change in place (W30, W31).
+    private func store(_ plan: SessionPlan, said: String) async {
+        guard !isSaving else { return }
+        guard let repository = vault.repository else {
+            // W30: the vault is closed; this used to do nothing.
+            toasts.show(AgendaToast.planSaveFailed, kind: .problem)
+            return
+        }
         isSaving = true
         defer { isSaving = false }
         do {
@@ -229,6 +238,7 @@ final class SessionPlanViewModel {
             draft = SessionPlanDraft(plan: plan)
             didSave = true
             saveErrorMessage = nil
+            toasts.announce(said, haptic: true)
         } catch {
             saveErrorMessage = String(interface: LocalizedStringResource("sessionPlan.error.save"))
         }

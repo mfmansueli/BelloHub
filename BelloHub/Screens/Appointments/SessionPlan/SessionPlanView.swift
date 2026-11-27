@@ -14,6 +14,7 @@ struct SessionPlanView: View {
     @Environment(VaultService.self) private var vault
     @Environment(AppointmentService.self) private var appointments
     @Environment(ProfileService.self) private var profile
+    @Environment(ToastService.self) private var toasts
 
     init(clientID: UUID, planID: UUID? = nil) {
         self.clientID = clientID
@@ -22,7 +23,8 @@ struct SessionPlanView: View {
 
     var body: some View {
         SessionPlanContentView(
-            clientID: clientID, planID: planID, vault: vault, appointments: appointments, profile: profile
+            clientID: clientID, planID: planID, vault: vault, appointments: appointments, profile: profile,
+            toasts: toasts
         )
     }
 }

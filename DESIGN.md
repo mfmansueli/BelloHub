@@ -1249,6 +1249,40 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
 - **Visits to close, Mark completed, No-show and their Undo** look the same; for a visit from her link they now reach
   the booking page too (`closeBookingByOwner`, JOURNEY-04), through the outbound queue like her other link changes.
 
+### Daily work toasts (TS-02, w5-ts2, 2026-11-26, `docs/agent-notes/w5-ts2.md`)
+
+Rows W01 to W64 of `docs/plans/toasts.md` section 2.1, with the rule of section 1.17. Words live in one owner per
+area: `AgendaToast` (Calendar, Appointment and its sheets, Visits to close), `TreatmentToast` (visit form),
+`RecordToast` (record screens). No toast names a client, a service, a time or anything from a record.
+- **Hosts**: every agenda sheet (`agendaSheet`), every record sheet (`recordSheet`), the treatment flow cover, the photo
+  viewer cover, and Visit details' "Set visit day" and correction sheets draw their own toasts
+  (`.toastHost(inPresentation: true)`); a sheet that closes on save lands its toast on the screen beneath.
+- **Pill with Undo** (6 s, 12 s with VoiceOver): "Visit completed" after Mark completed in Visits to close and Before you
+  start (Undo reopens; the 15-minute link on the appointment stays the lasting path); "Photo deleted" on the visit form
+  (Undo saves the same photo again).
+- **Pill, done**: Edit appointment "Saved" (sent, "Saved · the client gets an email", for a new service on a link
+  visit), "Kept at the current time", "Draft kept", "Draft deleted", "Photo updated" (visit form), "Saved for next
+  time", "Visit day changed", "Linked to the appointment", "Correction added", "Photo moved to the visit".
+- **Pill, sent**: undoing her cancel of a link visit ("Reopened · the client gets an email").
+- **Working, then its result** (W19, the appointment's "Try again" for a visit made by hand): "Adding it to your
+  booking page…" becomes "On your booking page" (sent), "It goes out when you're online" (waiting) or "Couldn't add it
+  to your booking page" (problem, Try again).
+- **Problem pills** replace silent failures: a blocked band that is gone, an undo link tapped too late (replaces the
+  alert), a chat that cannot open, a count that cannot restart, no phone number for online booking, a plan or a
+  correction the vault cannot take, a plan link that failed (Try again), a photo that cannot be read or changed or moved.
+- **VoiceOver only** (`announce`, success haptic) where the screen shows the result in place: Marked completed (with a
+  record), Reopened, Marked as confirmed, Marked as sent, Chat opened, Forgiven, Count starts again, Plan saved /
+  finished / stopped / resumed, Photo saved, Photo added, Reminder set for tomorrow, Photo updated (viewer, history).
+- **Not toasts**: New appointment's "Appointment booked" step gets an amber line when her booking page does not hold the
+  visit yet ("Your booking page gets it when you're online." / "It isn't on your booking page yet. Open the
+  appointment to try again."); New appointment's Cancel asks "Discard your changes?" when she chose something
+  (`discardChangesDialog`, no swipe-away); Block time's edit says "The new time is blocked, but the old block is
+  still there" only when both are really there (otherwise the new one is taken back and "Nothing was changed" is true);
+  Export record stops with "We could not read the health form questions, so nothing was exported. Try again." instead
+  of printing empty answers.
+- **False successes fixed**: Running late and Block time's "tell" rows say "Opened" only when WhatsApp or Messages
+  opened, not when the share card appeared.
+
 ## Empty, loading and error states
 
 Home, Calendar and Alerts use the shared `ScreenPhase` / `ScreenStateView` (loading skeleton, caller-defined empty

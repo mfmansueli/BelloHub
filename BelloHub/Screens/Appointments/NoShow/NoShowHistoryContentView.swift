@@ -16,11 +16,11 @@ struct NoShowHistoryContentView: View {
 
     init(
         clientID: UUID, vault: VaultService, appointments: AppointmentService, profile: ProfileService,
-        setup: BookingSetupService, onlineBooking: (any OnlineBookingSwitching)? = nil
+        setup: BookingSetupService, onlineBooking: (any OnlineBookingSwitching)? = nil, toasts: ToastService
     ) {
         _viewModel = State(initialValue: NoShowHistoryViewModel(
             clientID: clientID, vault: vault, appointments: appointments, profile: profile, setup: setup,
-            onlineBooking: onlineBooking
+            onlineBooking: onlineBooking, toasts: toasts
         ))
     }
 

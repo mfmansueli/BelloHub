@@ -15,6 +15,7 @@ struct NewAppointmentContent: View {
     /// Services opened from "No active services": the sheet is not a dead end for a new professional.
     @State private var showsServices = false
     @State private var agendaSheet: AgendaSheet?
+    @State private var asksDiscard = false
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
     @Environment(VaultService.self) private var vault
@@ -59,7 +60,8 @@ struct NewAppointmentContent: View {
                             Task { await viewModel.sendConfirmationSMS(messageText: text) }
                         },
                         onDone: { dismiss() },
-                        outcome: viewModel.confirmationOutcome
+                        outcome: viewModel.confirmationOutcome,
+                        pageRegistration: viewModel.pageRegistration
                     )
                 } else {
                     formContent
@@ -73,7 +75,7 @@ struct NewAppointmentContent: View {
                     // A key, not a String: a String would show "common.cancel" itself.
                     let cancelTitle: LocalizedStringKey = viewModel.didBook ? "common.close" : "common.cancel"
                     let cancelID = viewModel.didBook ? "newAppointment.closeButton" : "newAppointment.cancelButton"
-                    Button { dismiss() } label: { Text(cancelTitle) }
+                    Button(action: cancel) { Text(cancelTitle) }
                         .accessibilityIdentifier(cancelID)
                 }
             }
@@ -85,6 +87,15 @@ struct NewAppointmentContent: View {
         }
         .presentationDetents([.large])
         .presentationBackground(Palette.bg)
+        // W10: a half-filled form asks before it is dropped, as every editor does.
+        .discardChangesDialog(
+            isPresented: $asksDiscard, hasChanges: viewModel.hasUnsavedChoices,
+            identifier: "newAppointment.discardButton", onDiscard: { dismiss() }
+        )
+    }
+
+    private func cancel() {
+        if viewModel.hasUnsavedChoices { asksDiscard = true } else { dismiss() }
     }
 
     private var formContent: some View {

@@ -16,11 +16,11 @@ struct RunningLateContentView: View {
 
     init(
         appointmentID: UUID, appointments: AppointmentService, vault: VaultService, profile: ProfileService,
-        setup: BookingSetupService, messages: MessageService
+        setup: BookingSetupService, messages: MessageService, toasts: ToastService
     ) {
         _viewModel = State(initialValue: RunningLateViewModel(
             appointmentID: appointmentID, appointments: appointments, vault: vault, profile: profile, setup: setup,
-            messages: messages
+            messages: messages, toasts: toasts
         ))
     }
 

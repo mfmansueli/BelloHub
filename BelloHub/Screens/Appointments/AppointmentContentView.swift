@@ -17,13 +17,15 @@ struct AppointmentContentView: View {
     @Environment(\.locale) private var locale
     @Environment(ProfileService.self) private var profile
     @Environment(ClientLinkService.self) private var clientLinks
+    @Environment(ToastService.self) private var toasts
 
     init(
         appointmentID: UUID, appointments: AppointmentService, vault: VaultService, profile: ProfileService,
-        setup: BookingSetupService
+        setup: BookingSetupService, toasts: ToastService
     ) {
         _viewModel = State(initialValue: AppointmentViewModel(
-            appointmentID: appointmentID, appointments: appointments, vault: vault, profile: profile, setup: setup
+            appointmentID: appointmentID, appointments: appointments, vault: vault, profile: profile, setup: setup,
+            toasts: toasts
         ))
     }
 
@@ -208,12 +210,7 @@ struct AppointmentContentView: View {
                     style: .warning, title: "appointment.manualSync.failed.title",
                     message: "appointment.manualSync.failed.message"
                 )
-                Button("appointment.error.retry") {
-                    clientLinks.retryManualBooking(
-                        id: appointmentID, timeZoneID: CalendarSettings(profile: profile.profile).timeZoneID,
-                        locale: profile.profile?.appLocaleID
-                    )
-                }
+                Button("appointment.error.retry") { retryManualBooking(appointmentID) }
                 .buttonStyle(.belloSecondary)
                 .accessibilityIdentifier("appointment.retryManualBookingButton")
             }
@@ -366,6 +363,25 @@ extension AppointmentContentView {
     }
 
     // MARK: - Helpers
+
+    /// W19: the retry used to end in silence; the pill now works, then says what came of it.
+    private func retryManualBooking(_ id: UUID) {
+        let work = toasts.showWorking(AgendaToast.pageAdding)
+        Task {
+            let result = await clientLinks.retryManualBookingAndWait(
+                id: id, timeZoneID: CalendarSettings(profile: profile.profile).timeZoneID,
+                locale: profile.profile?.appLocaleID
+            )
+            switch result {
+            case .added: toasts.finish(work, with: AgendaToast.pageAdded, kind: .sent)
+            case .waiting: toasts.finish(work, with: AgendaToast.pageWaiting, kind: .waiting)
+            case .failed:
+                toasts.finish(work, with: AgendaToast.pageFailed, kind: .problem, action: ToastAction(.tryAgain) {
+                    retryManualBooking(id)
+                })
+            }
+        }
+    }
 
     private func serviceLine(_ appointment: Appointment, formatters: Formatters) -> String {
         "\(appointment.serviceName) · \(formatters.duration(minutes: appointment.totalMinutes))"
