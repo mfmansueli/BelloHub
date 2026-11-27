@@ -35,6 +35,7 @@ struct NoShowMarkContentView: View {
                     ToolbarItem(placement: .cancellationAction) {
                         Button { dismiss() } label: { Text("common.close") }
                             .accessibilityIdentifier("noShowMark.closeButton")
+                            .keyboardShortcut(.cancelAction)
                     }
                 }
         }

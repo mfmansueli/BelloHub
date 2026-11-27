@@ -38,7 +38,7 @@ over Welcome.
 |---|---|---|---|---|
 | Cold launch, set-up workspace | Locked, Face ID by itself (`RootViewModel.start`, `AppLockService.prepareForLaunch`) | yes | ✅ | |
 | Cold launch, setup not finished | keys prepared again; Setup resumes at its step (`OnboardingProgressStore`) | yes | 🔧 e89f868 | Missing key + clients: Locked with restore |
-| Back after the grace period | Locked (`sceneDidReturn`) | yes | ✅ | Never during the setup (57df4ae) |
+| Back after the grace period | Locked (`sceneDidReturn`) | yes | ✅ | Never during the setup (57df4ae). Over the open app in its own window: an open sheet and what she typed are still there after Face ID (w5-axm ee377a47, `LockCoverPresenter`, WCAG 2.2.5) |
 | Vault cannot open | 1.12 Storage unavailable: Try again, Write to support | yes | 🔧 31d284c2 | Try again reopens the vault; the support address is shown too (ENTRY-08) · 🔧 w5-ts6: a Try again that still fails says "Still couldn't open your records", a mail link no app takes "Couldn't open a mail app" (E12, E13) |
 | Server refuses her token | "Sign in again" sheet (Apple button, Not now = 15 min) | yes | 🔧 ce4dbaa | 🔧 w5-ts6: "Signed in again" toast once the sheet closes (E14) |
 | Another Apple ID signs in | Other workspace | yes | 🔧 d28d767 | |

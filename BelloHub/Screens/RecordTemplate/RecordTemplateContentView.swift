@@ -169,6 +169,11 @@ struct RecordTemplateContentView: View {
                     servicesAction(field)
                     answersAction(field)
                 }
+                // The swipe's twins in the long-press menu: no swipe needed (AX-M).
+                .contextMenu {
+                    servicesAction(field)
+                    answersAction(field)
+                }
             }
         } header: {
             // The count goes under the title at the accessibility text sizes, where beside it the title would break
@@ -196,7 +201,7 @@ struct RecordTemplateContentView: View {
     private func customSection(for profession: ProfessionID) -> some View {
         let custom = viewModel.customFields(for: profession)
         return Section {
-            ForEach(custom) { field in
+            ForEach(Array(custom.enumerated()), id: \.element.id) { index, field in
                 CustomFieldRow(
                     field: field,
                     isOn: Binding(get: { field.isOn }, set: { viewModel.setField(field.key, on: $0) }),
@@ -205,6 +210,11 @@ struct RecordTemplateContentView: View {
                 .listRowBackground(Palette.surface)
                 .listRowInsets(EdgeInsets())
                 .swipeActions(edge: .leading) { servicesAction(field) }
+                // The swipe's twin and Move up / down in the long-press menu: no swipe or drag needed (AX-M).
+                .reorderActions(
+                    index: index, count: custom.count, move: { viewModel.moveFields(from: $0, to: $1) },
+                    rowActions: { servicesAction(field) }
+                )
             }
             .onMove { source, destination in viewModel.moveFields(from: source, to: destination) }
             .onDelete { offsets in pendingDeletion = offsets.first.map { custom[$0] } }

@@ -51,6 +51,7 @@ struct CredentialEditorSheet: View {
                 ToolbarItem(placement: .cancellationAction) {
                     Button(action: cancel) { Text("common.cancel") }
                         .accessibilityIdentifier("credentialEditor.cancelButton")
+                        .keyboardShortcut(.cancelAction)
                 }
             }
             .safeAreaInset(edge: .bottom) { saveButton }

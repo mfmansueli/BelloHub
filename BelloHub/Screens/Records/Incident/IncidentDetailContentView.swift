@@ -44,9 +44,11 @@ struct IncidentDetailContentView: View {
                         if viewModel.isEditing {
                             Button { viewModel.cancelEditing() } label: { Text("common.cancel") }
                                 .accessibilityIdentifier("incidentDetail.edit.cancelButton")
+                                .keyboardShortcut(.cancelAction)
                         } else {
                             Button { dismiss() } label: { Text("common.close") }
                                 .accessibilityIdentifier("incidentDetail.closeButton")
+                                .keyboardShortcut(.cancelAction)
                         }
                     }
                     ToolbarItem(placement: .confirmationAction) {
@@ -54,6 +56,7 @@ struct IncidentDetailContentView: View {
                             Button { viewModel.saveEdit() } label: { Text("patch.saveChanges") }
                                 .disabled(!viewModel.canSaveEdit)
                                 .accessibilityIdentifier("incidentDetail.edit.saveButton")
+                                .keyboardShortcut(.defaultAction)
                         } else if viewModel.canEdit {
                             Button { viewModel.startEditing() } label: { Text("clientProfile.edit") }
                                 .accessibilityIdentifier("incidentDetail.editButton")

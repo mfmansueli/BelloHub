@@ -49,6 +49,7 @@ struct AccountContentView: View {
                 Button(action: viewModel.save) { Text("account.save") }
                     .disabled(!viewModel.canSave)
                     .accessibilityIdentifier("account.saveButton")
+                    .keyboardShortcut(.defaultAction)
             }
         }
         .confirmationDialog(

@@ -26,6 +26,7 @@ struct OrganizePhotosContentView: View {
                     ToolbarItem(placement: .confirmationAction) {
                         Button { dismiss() } label: { Text("common.done") }
                             .accessibilityIdentifier("organizePhotos.done")
+                            .keyboardShortcut(.defaultAction)
                     }
                 }
                 .task { await viewModel.loadAsync() }

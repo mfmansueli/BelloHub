@@ -3,6 +3,7 @@
 # Fails when a screen file does something only some people can use:
 #   reorder    .onMove (drag to reorder) without ReorderActions (Move up / Move down: WCAG 2.5.7, Switch Control, Dwell)
 #   swipe      .swipeActions without a context menu or a named accessibility action doing the same
+#              (.reorderActions counts: its long-press menu carries the row's actions before Move up / down)
 #   toggle     a custom ToggleStyle in Screens/ (the system switch carries On/Off labels and its state)
 #   sound      a sound API without a "visual twin:" comment saying what shows the same information
 #   opacity    .opacity( on a text colour in Screens/ (CLAUDE.md section 5: only the Palette text tokens)
@@ -23,10 +24,10 @@ offenders() {
     base="$(dirname "$APP")"
     local file
     while IFS= read -r file; do
-        grep -q 'ReorderActions' "$file" || echo "reorder|${file#"$base"/}"
+        grep -qE 'ReorderActions|\.reorderActions\(' "$file" || echo "reorder|${file#"$base"/}"
     done < <(grep -rl '\.onMove' "$APP" --include='*.swift' || true)
     while IFS= read -r file; do
-        grep -qE '\.contextMenu|accessibilityAction\(named:|accessibilityActions' "$file" || echo "swipe|${file#"$base"/}"
+        grep -qE '\.contextMenu|accessibilityAction\(named:|accessibilityActions|\.reorderActions\(' "$file" || echo "swipe|${file#"$base"/}"
     done < <(grep -rl '\.swipeActions' "$APP" --include='*.swift' || true)
     if [[ -d "$APP/Screens" ]]; then
         while IFS= read -r file; do
@@ -79,6 +80,8 @@ self_test() {
     if check 2> /dev/null; then echo "self-test: a drag-only reorder passed" >&2; return 1; fi
     echo 'List { }.onMove { _, _ in }.modifier(ReorderActions())' > "$sample"
     check 2> /dev/null || { echo "self-test: ReorderActions did not count" >&2; return 1; }
+    echo 'List { }.onMove { _, _ in }.reorderActions(index: 0, count: 1) { _, _ in }' > "$sample"
+    check 2> /dev/null || { echo "self-test: .reorderActions did not count" >&2; return 1; }
     echo 'Row().swipeActions { }' > "$sample"
     if check 2> /dev/null; then echo "self-test: a swipe without a twin passed" >&2; return 1; fi
     printf 'Row().swipeActions { }\n.contextMenu { }\n' > "$sample"

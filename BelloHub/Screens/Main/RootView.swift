@@ -39,6 +39,8 @@ struct RootView: View {
     @State private var timeZoneNotice: TimeZoneNoticeService
     @State private var toasts: ToastService
     @State private var model: RootViewModel
+    /// The app was open in this session, so a lock covers it instead of replacing it (`LockCoverPresenter`).
+    @State private var keepsAppUnderLock = false
     private let regions: RegionCatalog
     private let dependencies: AppDependencies
 
@@ -173,6 +175,7 @@ struct RootView: View {
         .onChange(of: model.stage) { old, stage in
             // A lock, a sign-out or the setup finishing: a toast never crosses from one stage to the next.
             toasts.clear()
+            keepsAppUnderLock = RootGate.appWasOpen(after: stage, before: keepsAppUnderLock)
             // S67: the other workspace was erased and the setup replaced it; the setup alone would not say why.
             if old == .otherWorkspace, stage == .setup { toasts.show(OtherWorkspaceViewModel.erasedToast) }
             // E11: the setup finished, but her WhatsApp number or address did not reach Booking page; Open goes there.
@@ -274,6 +277,11 @@ extension RootView {
                 await model.start()
                 return true
             }
+        } else if showsApp {
+            // A lock while the app is open covers it, sheets included, and keeps it as it was (WCAG 2.2.5): one
+            // branch for both stages, so the app is not built again on unlock. A cold launch has no app to keep and
+            // shows Locked as its own stage below.
+            app.lockCover(isPresented: model.stage == .locked) { lockedOverApp }
         } else {
             switch model.stage {
             case .loading:
@@ -314,6 +322,23 @@ extension RootView {
                 app
             }
         }
+    }
+
+    private var showsApp: Bool {
+        RootGate.showsApp(stage: model.stage, appWasOpen: keepsAppUnderLock)
+    }
+
+    /// The Locked screen in the cover's own window: the environment of this tree does not reach it, so it gets what
+    /// it reads, its own toast host and the same language, type and test settings.
+    private var lockedOverApp: some View {
+        LockedView(onSignOut: { Task { await model.signOut() } })
+            .toastHost()
+            .environment(toasts).environment(appLock).environment(recoveryKey).environment(bookingSync)
+            .environment(session).environment(\.scenePhase, scenePhase)
+            .belloLocaleTypography()
+            .environment(\.locale, language.locale)
+            .environment(\.layoutDirection, language.layoutDirection)
+            .disablesAnimationsForUITests()
     }
 
     @ViewBuilder

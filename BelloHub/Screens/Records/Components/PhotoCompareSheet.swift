@@ -45,6 +45,7 @@ struct PhotoCompareSheet: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button { dismiss() } label: { Text("common.done") }
                         .accessibilityIdentifier("photoCompare.done")
+                        .keyboardShortcut(.defaultAction)
                 }
             }
         }

@@ -33,6 +33,7 @@ struct PhotoViewerContentView: View {
                     ToolbarItem(placement: .cancellationAction) {
                         Button { dismiss() } label: { Text("common.close") }
                             .accessibilityIdentifier("photoViewer.closeButton")
+                            .keyboardShortcut(.cancelAction)
                     }
                     if let photo = viewModel.current, viewModel.canShare(photo) {
                         ToolbarItem(placement: .primaryAction) {

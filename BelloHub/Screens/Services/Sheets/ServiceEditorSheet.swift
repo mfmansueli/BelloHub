@@ -64,6 +64,7 @@ struct ServiceEditorSheet: View {
                 ToolbarItem(placement: .cancellationAction) {
                     Button(action: cancel) { Text("common.cancel") }
                         .accessibilityIdentifier("serviceEditor.cancelButton")
+                        .keyboardShortcut(.cancelAction)
                 }
             }
             .safeAreaInset(edge: .bottom) { saveButton }

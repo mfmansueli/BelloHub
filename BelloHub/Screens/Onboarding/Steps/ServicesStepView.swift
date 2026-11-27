@@ -41,26 +41,28 @@ struct ServicesStepView: View {
 
     private func firstServiceCard(_ service: SuggestedService) -> some View {
         ListCard(dividerInset: Spacing.md) {
-            row("onb.firstService.service") {
-                Picker(selection: firstServiceBinding) {
-                    ForEach(viewModel.suggestedServices) { item in
-                        Text(verbatim: item.name).tag(item.key)
-                    }
-                } label: { Text("onb.firstService.service") }
-                    .pickerStyle(.menu)
-                    .tint(Palette.ink)
-                    .accessibilityIdentifier("onboarding.services.firstMenu")
+            // F2-09: the whole row is the menu (56 pt, spoken "Service, Brow design"), not the system's 34 pt capsule.
+            MenuRow(
+                title: "onb.firstService.service", selection: firstServiceBinding, value: service.name,
+                titleFont: Typography.body, titleColor: Palette.ink2
+            ) {
+                ForEach(viewModel.suggestedServices) { item in
+                    Text(verbatim: item.name).tag(item.key)
+                }
             }
-            row("onb.service.duration") {
-                Picker(selection: minutesBinding(service)) {
-                    ForEach(durationOptions(for: service), id: \.self) { minutes in
-                        Text(verbatim: formatters.minutes(minutes)).tag(minutes)
-                    }
-                } label: { Text("onb.service.duration") }
-                    .pickerStyle(.menu)
-                    .tint(Palette.ink)
-                    .accessibilityIdentifier("onboarding.services.durationMenu")
+            .padding(.horizontal, Spacing.md)
+            .accessibilityIdentifier("onboarding.services.firstMenu")
+            MenuRow(
+                title: "onb.service.duration", selection: minutesBinding(service),
+                value: formatters.minutes(minutesBinding(service).wrappedValue),
+                titleFont: Typography.body, titleColor: Palette.ink2
+            ) {
+                ForEach(durationOptions(for: service), id: \.self) { minutes in
+                    Text(verbatim: formatters.minutes(minutes)).tag(minutes)
+                }
             }
+            .padding(.horizontal, Spacing.md)
+            .accessibilityIdentifier("onboarding.services.durationMenu")
             row("onb.firstService.price") {
                 TextField(text: $priceText, prompt: Text(verbatim: formatters.money(0)).foregroundStyle(Palette.ink2)) {
                     Text("onb.firstService.price")

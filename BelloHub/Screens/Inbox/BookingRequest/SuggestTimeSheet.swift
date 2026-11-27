@@ -35,6 +35,7 @@ struct SuggestTimeSheet: View {
                 ToolbarItem(placement: .cancellationAction) {
                     Button { dismiss() } label: { Text("common.close") }
                         .accessibilityIdentifier("bookingRequest.suggest.closeButton")
+                        .keyboardShortcut(.cancelAction)
                 }
             }
             .safeAreaInset(edge: .bottom) {

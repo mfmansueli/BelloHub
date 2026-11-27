@@ -56,4 +56,28 @@ struct RootGateTests {
     func signedInIgnoresChoice() {
         #expect(stage(.signedIn(user), setup: true, mode: .create) == .app)
     }
+
+    @Test("A lock while the app is open keeps the app under the Locked screen; a cold launch has none to keep")
+    func lockKeepsTheOpenApp() {
+        #expect(RootGate.showsApp(stage: .app, appWasOpen: false))
+        #expect(RootGate.showsApp(stage: .locked, appWasOpen: true))
+        #expect(!RootGate.showsApp(stage: .locked, appWasOpen: false))
+        #expect(!RootGate.showsApp(stage: .welcome, appWasOpen: true))
+    }
+
+    @Test("The app counts as open from its first showing until a stage other than the lock")
+    func appWasOpenFollowsTheStages() {
+        // Cold launch: locked first, nothing open yet.
+        var open = RootGate.appWasOpen(after: .locked, before: false)
+        #expect(!open)
+        open = RootGate.appWasOpen(after: .app, before: open)
+        #expect(open)
+        // The time lock or Lock now keeps it.
+        open = RootGate.appWasOpen(after: .locked, before: open)
+        #expect(open)
+        // Signing out from the Locked screen ends it, so the next session's lock is a plain Locked stage.
+        for stage in [RootStage.welcome, .signIn(.existing), .setup, .otherWorkspace, .loading] {
+            #expect(!RootGate.appWasOpen(after: stage, before: true))
+        }
+    }
 }

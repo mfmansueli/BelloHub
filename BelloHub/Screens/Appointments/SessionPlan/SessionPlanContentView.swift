@@ -173,6 +173,8 @@ struct SessionPlanContentView: View {
                 .frame(width: Spacing.touchTarget, height: Spacing.touchTarget)
         }
         .accessibilityLabel(Text("sessionPlan.menu.label"))
+        // Voice Control: the name as VoiceOver says it, then the short word she is likely to say (P4).
+        .accessibilityInputLabels([Text("sessionPlan.menu.label"), Text("voiceControl.more")])
         .accessibilityIdentifier("sessionPlan.menu")
     }
 

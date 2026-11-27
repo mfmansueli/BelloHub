@@ -24,13 +24,6 @@ enum AccessibilityFindings {
         KnownFinding(
             id: "F2-03", screen: "list", rule: "dynamicType", element: "clients.registrationLine.", locales: ["hi"]
         ),
-        KnownFinding(id: "F2-04", screen: "signIn", rule: "dynamicType", element: "hub", largestTextOnly: true),
-        // F2-09: the onboarding half waits for TS-06 (Screens/Onboarding); incident and correction are fixed (AX-F2).
-        KnownFinding(
-            id: "F2-09", screen: "first service", rule: "reach",
-            element: "onboarding.services.firstMenu|onboarding.services.durationMenu"
-        ),
-        KnownFinding(id: "F2-10", screen: "about", rule: "label.emoji"),
         KnownFinding(
             id: "F2-11", screen: "services|add-ons|products|credentials|quick replies|availability|record fields"
                 + "|stop confirmation|profile, |knowledge|recovery key",

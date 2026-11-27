@@ -36,6 +36,7 @@ struct CancelAppointmentContentView: View {
                     ToolbarItem(placement: .cancellationAction) {
                         Button { dismiss() } label: { Text("common.close") }
                             .accessibilityIdentifier("cancelAppointment.closeButton")
+                            .keyboardShortcut(.cancelAction)
                     }
                 }
         }

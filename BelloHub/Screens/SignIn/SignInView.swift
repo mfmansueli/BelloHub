@@ -15,6 +15,7 @@ struct SignInView: View {
     @State private var viewModel: SignInViewModel
     @State private var appleSignIn: AppleSignInViewModel
     @Environment(\.locale) private var locale
+    @Environment(\.dynamicTypeSize) private var typeSize
     @FocusState private var focus: Field?
 
     private enum Field: Hashable {
@@ -71,6 +72,21 @@ struct SignInView: View {
             .accessibilityLabel(Text("common.back"))
             .accessibilityIdentifier("signIn.backButton")
             Spacer()
+            brand
+        }
+    }
+
+    /// The lockup; only the mark at the accessibility text sizes (F2-04). The wordmark keeps the logo's fixed size, so
+    /// at AX5 it was a loose, unscaled "hub" beside a title that had grown; the title under it names the step.
+    @ViewBuilder
+    private var brand: some View {
+        if typeSize.isAccessibilitySize {
+            // The mark is decorative by itself; the container is the one element, named like the lockup.
+            HStack { BrandMark(size: 40) }
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(Text(verbatim: "Bello Hub"))
+                .accessibilityAddTraits(.isImage)
+        } else {
             BrandLockup(markSize: 40)
         }
     }

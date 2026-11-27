@@ -31,6 +31,7 @@ struct ExportRecordContentView: View {
                     ToolbarItem(placement: .cancellationAction) {
                         Button { dismiss() } label: { Text("common.close") }
                             .accessibilityIdentifier("exportRecord.closeButton")
+                            .keyboardShortcut(.cancelAction)
                     }
                 }
         }

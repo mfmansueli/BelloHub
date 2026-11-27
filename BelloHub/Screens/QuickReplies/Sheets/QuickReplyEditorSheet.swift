@@ -62,6 +62,7 @@ struct QuickReplyEditorSheet: View {
                 ToolbarItem(placement: .cancellationAction) {
                     Button { if hasChanges { asksDiscard = true } else { dismiss() } } label: { Text("common.close") }
                         .accessibilityIdentifier("quickReplyEditor.closeButton")
+                        .keyboardShortcut(.cancelAction)
                 }
             }
             .safeAreaInset(edge: .bottom) { saveButton }

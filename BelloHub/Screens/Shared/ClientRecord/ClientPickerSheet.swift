@@ -41,6 +41,7 @@ struct ClientPickerSheet: View {
                     ToolbarItem(placement: .cancellationAction) {
                         Button { dismiss() } label: { Text("common.cancel") }
                             .accessibilityIdentifier("clientPicker.cancelButton")
+                            .keyboardShortcut(.cancelAction)
                     }
                 }
         }

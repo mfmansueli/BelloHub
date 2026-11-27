@@ -43,6 +43,7 @@ struct RestoreKeySheet: View {
                 ToolbarItem(placement: .cancellationAction) {
                     Button { dismiss() } label: { Text("common.cancel") }
                         .accessibilityIdentifier("restoreKey.cancelButton")
+                        .keyboardShortcut(.cancelAction)
                 }
             }
             .onChange(of: viewModel.restored) { _, restored in
@@ -70,6 +71,15 @@ struct RestoreKeySheet: View {
                 .environment(\.layoutDirection, .leftToRight)
                 .accessibilityLabel(Text("restoreKey.field"))
                 .accessibilityIdentifier("restoreKey.wordsField")
+            // Twelve words typed with a tremor, Voice Control or Switch Control are a long job; the system's Paste
+            // (its own words and icon, no pasteboard prompt) puts in what she copied from where she kept them.
+            PasteButton(payloadType: String.self) { [viewModel] strings in
+                guard let pasted = strings.first else { return }
+                Task { @MainActor in viewModel.text = pasted }
+            }
+            .buttonBorderShape(.capsule)
+            .controlSize(.large)
+            .accessibilityIdentifier("restoreKey.pasteButton")
             Text(LocalizedStringResource(
                 "restoreKey.count", defaultValue: "\(viewModel.typedCount) of \(RecoveryPhrase.wordCount) words"
             ).localized(in: locale))

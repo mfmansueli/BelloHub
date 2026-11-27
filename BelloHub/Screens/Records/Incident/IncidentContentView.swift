@@ -35,6 +35,7 @@ struct IncidentContentView: View {
                     ToolbarItem(placement: .cancellationAction) {
                         Button { dismiss() } label: { Text("common.close") }
                             .accessibilityIdentifier("incident.closeButton")
+                            .keyboardShortcut(.cancelAction)
                     }
                 }
         }
