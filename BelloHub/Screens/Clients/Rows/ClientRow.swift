@@ -42,7 +42,7 @@ struct ClientRow: View {
                 .font(Typography.bodyStrong)
                 .foregroundStyle(Palette.ink)
             if let summary {
-                Text(summary)
+                Text(spoken: summary, locale: locale)
                     .font(Typography.meta)
                     .foregroundStyle(Palette.ink2)
             }

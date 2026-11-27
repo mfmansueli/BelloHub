@@ -20,6 +20,7 @@ struct ClientProfileHero: View {
     let onEdit: () -> Void
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.locale) private var locale
 
     var body: some View {
         HeroCard {
@@ -55,7 +56,7 @@ struct ClientProfileHero: View {
     private var contact: some View {
         let lines = [client.phoneE164, client.email].compactMap { $0 }.map(BidiIsolate.wrapLeftToRight)
         if !lines.isEmpty {
-            Text(verbatim: lines.joined(separator: " · "))
+            Text(spoken: lines.joined(separator: " · "), locale: locale)
                 .font(Typography.meta)
                 .foregroundStyle(HeroPalette.ink2)
                 .fixedSize(horizontal: false, vertical: true)

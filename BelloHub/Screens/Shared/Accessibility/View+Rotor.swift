@@ -16,6 +16,22 @@ extension View {
             .environment(\.rotorNamespace, namespace)
     }
 
+    /// A rotor over the rows of a lazy `List` or `LazyVStack`: each entry's `id` is the id of its row (the
+    /// `ForEach` identity or an `.id(_:)`), so VoiceOver scrolls to a row that is not drawn yet, which a namespace
+    /// stop cannot do. `isOffered` should follow data that rarely changes (does any client have an allergy at all),
+    /// not the search: switching it re-creates the list, and with it the search field's focus and the scroll position.
+    @ViewBuilder
+    func lazyRotor<Entry: Identifiable>(
+        _ title: LocalizedStringResource, entries: [Entry], label: KeyPath<Entry, String>, isOffered: Bool,
+        locale: Locale
+    ) -> some View {
+        if isOffered {
+            accessibilityRotor(Text(title.localized(in: locale)), entries: entries, entryLabel: label)
+        } else {
+            self
+        }
+    }
+
     /// This element is the stop `id` of the screen's rotors.
     func rotorStop(_ id: String) -> some View {
         modifier(RotorStopModifier(id: id))

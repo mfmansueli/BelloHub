@@ -130,7 +130,7 @@ struct ClientDocumentsSection: View {
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text("clientRecord.documents.healthForm")
                     .font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                Text(verbatim: formDetail(form))
+                Text(spoken: formDetail(form), locale: locale)
                     .font(Typography.meta).foregroundStyle(Palette.ink2)
             }
             Spacer(minLength: Spacing.sm)

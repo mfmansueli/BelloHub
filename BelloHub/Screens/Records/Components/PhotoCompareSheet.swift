@@ -52,6 +52,8 @@ struct PhotoCompareSheet: View {
     }
 
     private func title(_ photo: Photo) -> Text {
-        Text(verbatim: "\(photo.kind.title.resolved(in: locale)) · \(formatters.shortDate(photo.takenAt))")
+        Text(
+            spoken: "\(photo.kind.title.resolved(in: locale)) · \(formatters.shortDate(photo.takenAt))", locale: locale
+        )
     }
 }

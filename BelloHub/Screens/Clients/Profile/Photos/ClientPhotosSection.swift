@@ -108,7 +108,7 @@ struct ClientPhotosSection: View {
         if let visit = group.visit {
             Button { onOpenVisit(visit) } label: {
                 HStack(spacing: Spacing.xs) {
-                    Text(verbatim: groupTitle(visit))
+                    Text(spoken: groupTitle(visit), locale: locale)
                         .font(Typography.metaStrong)
                         .foregroundStyle(Palette.ink)
                         .multilineTextAlignment(.leading)

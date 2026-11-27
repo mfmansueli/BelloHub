@@ -51,7 +51,9 @@ struct IncidentRow: View {
             if let symptoms = incident.symptoms {
                 Text(verbatim: symptoms).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
             }
-            if let detail { Text(verbatim: detail).font(Typography.meta).foregroundStyle(Palette.ink2) }
+            if let detail {
+                Text(spoken: detail, locale: formatters.locale).font(Typography.meta).foregroundStyle(Palette.ink2)
+            }
             if incident.needsFollowUp {
                 StatusChip(label: "incident.followUp.pending", style: StatusPalette.pending)
             }
