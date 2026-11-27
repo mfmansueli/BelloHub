@@ -24,13 +24,17 @@ Rows with "none" in the plan need nothing (S04, S05, S14, S32, S33, S36, S38, S4
 
 ## Tests
 
-- `scripts/test.sh fast` on 452a77b9 + the lint fixes (merged head): 3317 tests, 3314 passed, 3 failed, all three
+- `scripts/test.sh fast` on the merged head (452a77b9 + lint fixes): 3317 tests, 3314 passed, 3 failed, all three
   test timing (Undo and Try again were checked before the stored write landed; the break test deleted the starter
   break): fixed in 7bf8267a.
-- `swiftc -typecheck` of the app sources and SwiftLint on every changed file: clean.
-- Batched `only` run (AvailabilityViewModelToastTests, BookingSettingsViewModelToastTests, ServicesDeleteToastUITests,
-  ServicesUITests, AccountUITests): running.
+- `scripts/test.sh only` (one run): AvailabilityViewModelToastTests, BookingSettingsViewModelToastTests,
+  ServicesDeleteToastUITests, ServicesUITests, AccountUITests: 25 passed, 2 failed (AccountUITests
+  testAccessibilityFeedbackOpensAMail and testChangingTheRegionChangesThePreviews: Home never appeared in 8 s and the
+  runner restarted); both passed on a rerun with --no-build (2/2), so a busy-simulator flake, not this slice.
+- `swiftc -typecheck` of the app sources and SwiftLint on every changed file: clean (Help's two line-length warnings
+  from copy3 fixed too).
 - `check-strings --final` green (3148 keys); `check-accessibility` green.
+- Not run (coordinator, wave end): smoke, full, audits, check-warnings.
 
 ## Left
 
