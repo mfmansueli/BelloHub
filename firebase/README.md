@@ -103,11 +103,11 @@ What is set and how to read it again (read-only commands; the owner-only steps a
    --recurrence DAILY --retention 7d` (never a retention above 7 days, or the legal window breaks).
 3. TTL policies come with the indexes file (`ttl: true` on `expiresAt` of `audit`, `bookingAttempts`, `emailCodes`,
    `emailProofs`, `holds`, `idempotency`, `items`, `lapsedLinks`, `portal`, `rate`, `trustedDevices`, `waitlist`);
-   `firebase firestore:indexes --project bello-hub` lists them. Bookings and reschedule requests have no TTL: the daily
-   `cleanupJob` deletes them at `purgeAt` (the visit's end plus 7 days, D30), and it also deletes everything the TTL
+   `firebase firestore:indexes --project bello-hub` lists them. Bookings and reschedule requests have no TTL: `cleanupJob`
+   (every 10 minutes) deletes them at `purgeAt` (the visit's end plus 7 days, D30), and it also deletes everything the TTL
    policies cover, so a missing policy never breaks a promise.
 4. Storage backstop (`storage-lifecycle.json`, `inbox/` objects after 31 days): the console steps are in docs/14 H4.
-   `cleanupJob` deletes expired envelopes and unmatched blobs every day anyway.
+   `cleanupJob` deletes expired envelopes and unmatched blobs every 10 minutes anyway.
 5. Secrets (Secret Manager): `PHONE_HASH_PEPPER` (never rotate: every stored contact is keyed by it), `EMAIL_API_KEY`
    (the Resend key, reused, D77/D106), `APPLE_SIGNIN_PRIVATE_KEY` (H22). Check by name only:
    `firebase functions:secrets:get <NAME> --project bello-hub` lists versions and states, never the value. Never run
