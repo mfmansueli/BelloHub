@@ -7,8 +7,8 @@ import XCTest
 
 /// Accessibility audit of the S10 screens (Account, Language and region, Plan, Notifications, Integrations, Privacy
 /// and security, Export all my data, Recovery key, Help) in `en` and `ar`, at the default size and at AX5. Slow, so it
-/// runs in the Audit plan and is skipped by UISmoke. Exit criterion of S10: no clipped text and every element described,
-/// right-to-left included.
+/// runs in the Audit plan and is skipped by UISmoke. Exit criterion of S10: no clipped text and every element
+/// described, right-to-left included.
 @MainActor
 final class AccountAuditUITests: XCTestCase {
     /// `TEST_RUNNER_AUDIT_LOCALES=en,ar scripts/test.sh ...` narrows the run to some localizations while iterating.

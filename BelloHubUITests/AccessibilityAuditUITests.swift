@@ -10,8 +10,8 @@ import XCTest
 /// page, Services, Clients list and profile, Calendar day and week, Record history), in the audit localizations
 /// (`AuditRun`), at the default size and at AX5, with Increase Contrast and Reduce Motion on
 /// (`-uiIncreaseContrast`, `-uiReduceMotion`).
-/// The Audit plan runs it in `en` (`BELLO_A11Y=1`, `AUDIT_PLAN_LOCALES=en` in `Audit.xctestplan`, S12: Increase Contrast
-/// and Reduce Motion in every Audit run; the per-feature audits cover pt-BR, de, ar and hi). Both languages:
+/// The Audit plan runs it in `en` (`BELLO_A11Y=1`, `AUDIT_PLAN_LOCALES=en` in `Audit.xctestplan`, S12: Increase
+/// Contrast and Reduce Motion in every Audit run; the per-feature audits cover pt-BR, de, ar and hi). Both languages:
 /// `TEST_RUNNER_BELLO_A11Y=1 TEST_RUNNER_AUDIT_LOCALES=en,pt-BR
 /// ONLY_TESTING=BelloHubUITests/AccessibilityAuditUITests scripts/test.sh full`
 /// (`TEST_RUNNER_AUDIT_LOCALES` also narrows it while iterating). The manual VoiceOver pass that complements it is

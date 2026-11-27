@@ -53,7 +53,8 @@ final class PhotoFramingUITests: XCTestCase {
         slider.adjust(toNormalizedSliderPosition: 0.9)
 
         app.flipSwitch("treatmentFlow.camera.referenceToggle")
-        XCTAssertTrue(XCUIElement.poll(timeout: 5) { toggle.value as? String == "0" }, "the reference can be turned off")
+        let off = XCUIElement.poll(timeout: 5) { toggle.value as? String == "0" }
+        XCTAssertTrue(off, "the reference can be turned off")
         XCTAssertTrue(app.waitUntilGone(slider), "the slider goes away with the reference")
 
         app.tapButton("treatmentFlow.camera.captureButton")
