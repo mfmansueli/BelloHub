@@ -330,6 +330,7 @@ Wave 1 already fixed, not repeated below: allergies kept and shown everywhere (C
 - Import internals (only its endings were re-checked; the audit found it complete).
 - Camera capture, photo editing and the before/after comparison internals.
 - No-show history, session plans and win-back screens themselves (Agenda area); only the links into them from the record.
-- VoiceOver order, Dynamic Type at the largest sizes, contrast: not measured in this pass.
+- VoiceOver order, Dynamic Type at the largest sizes, contrast: not measured in this pass. VoiceOver rotors (🔧 w5-axv):
+  "Allergies" and "Cancels often" on the list, "History" on a client's record; checked on the iPhone, not by XCUITest.
 - Copy in the 13 other localizations (only English was read).
 - Vault sync, backup and restore; behavior with thousands of clients.

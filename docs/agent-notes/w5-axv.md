@@ -14,7 +14,8 @@ w5-axa.md (the audit's deferred rules), w5-axf1.md. Nothing pushed or deployed.
 | Audit guards "·" and isolates (deferredRules removed; F2/TS-06 screens listed V-01..V-04) | done | 9d55cc80 | AccessibilityAuditRulesTests (unchanged rules); audits at the coordinator's run |
 | `.textSelection` on long read-only text (legal notices, the client's request note) | done | 267da3aa, merge | build |
 | Reschedule request times, Before you start's result: spoken | done | 0791f963 | fast |
-| Clients and client profile rotors | plan only (AX-F2 running) | | |
+| Clients rotors (Allergies, Cancels often) and client record rotor (History) | done | c51d07e6 | ClientsRotorEntriesTests, ClientHistoryRotorEntriesTests |
+| Spoken lines on Clients and the record (row, plans, hero contact, photos, documents, incident, visit plan and status, organize, compare) | done | c51d07e6 | fast; V-01/V-02 kept until an audit run proves them |
 
 ## What was built
 
@@ -71,21 +72,25 @@ w5-axa.md (the audit's deferred rules), w5-axf1.md. Nothing pushed or deployed.
   spoken message and title.
 - `BelloHubUITests/Support/Accessibility/AccessibilityFindings.swift`, `AuditReport.swift`: the deferral removed.
 
-## Clients and client profile rotors (plan, for after AX-F2 merges)
+## Clients and client record rotors (after AX-F2 merged, c51d07e6)
 
-- **Clients list, "Flagged clients"**: entries = the clients whose row shows one of her own flags (allergy, cancels
-  often, sensitive skin: the row's tag chips), in list order; label "Ana Costa, Allergy". Builder
-  `Screens/Clients/Support/ClientsRotorEntries.flagged(rows:)` (pure: her flags only, never a derived verdict; empty
-  when no client is flagged). The list is lazy (`List`/`LazyVStack`): use `AccessibilityRotorEntry(_:id:in:prepare:)`
-  with a `prepare` that scrolls the `ScrollViewReader` to the row, or the `entries:entryID:` form that resolves
-  `.id()` inside the scroll view.
-- **Client profile, "Records"**: entries = the record timeline's visits newest first ("Oct 22, Glow Facial, Record
-  pending"), ids = the timeline row ids; builder `ClientProfileRotorEntries.records(timeline:)`.
-- Same change: `Text(spoken:locale:)` on `ClientRow` (`clients.row.lastVisit`/`booked`), `ClientProfileHero` contact
-  line, `SessionPlanCard`, `TimelineBookingRow`, `ClientDocumentsSection`, the clientTerm titles ("Add client",
-  "Edit client", "Search clients", "No clients yet") and the important-to-know card; then delete V-01 and V-02.
-- V-03: `LanguageRegionContentView`/`RegionPresetRow` ("English (UK) · GBP"), `PlanContentView` choices, Privacy's
-  inbox key row. V-04: the masked word's label says "hidden" instead of the bullets (TS-06's lock screens or F2).
+- **Clients list: "Allergies" and "Cancels often"** (`ClientsRotorEntries`): the visible clients (search and filter
+  applied) with an allergy she noted ("Ana Costa, Latex, Fragrance") or that the row marks "Cancels often"
+  (`HabitsCalculator`), in list order. The list is a lazy `List`, so these use `View.lazyRotor` (the system's
+  `accessibilityRotor(_:entries:entryLabel:)`, ids = the `ForEach` row ids, VoiceOver scrolls to rows not drawn
+  yet). Offered when any client in the whole list qualifies, not the searched list: switching the modifier on or off
+  re-creates the `List` (search focus, scroll position).
+- **Client record: "History"** (`ClientHistoryRotorEntries`): the last visit, then every other line newest first
+  (visits, pending records, cancelled and missed bookings, reaction notes), past the photos and check-in cards. The
+  last-visit card has `.id(ClientTimelineEntry.visit(last).id)`; the lazy rows are found by their ForEach ids.
+  `ClientTimeline.linesAfterLastVisit` is now the one owner of "every line but the last visit".
+- **Titles reuse existing keys** (no new strings): `clientKnowledge.section.allergies` ("Allergies"),
+  `clients.badge.cancelsOften` ("Cancels often"), `clientRecord.section.history` ("History").
+- **Decision**: no "Flagged" rotor mixing her tags with allergies; tags are labels, not flags, and the two rotors say
+  what each stop is. Revert = the two `lazyRotor` calls in `ClientsView.withRotors`.
+- V-01..V-04 stay in `AccessibilityFindings.known`: the spoken lines now cover the rows and cards listed, but the
+  titles that use the client term, the knowledge sheet, More (V-03) and the recovery key (V-04) were not checked by an
+  audit run (the slice may not run the audits). The coordinator's audit run shows which entries can go.
 
 ## Keys for the copywriter
 
@@ -102,5 +107,7 @@ w5-axa.md (the audit's deferred rules), w5-axf1.md. Nothing pushed or deployed.
 
 ## Left
 
-- Clients and profile rotors (plan above), after AX-F2.
-- Device pass (H23 "rotor" step): XCUITest cannot turn the rotor; the owner checks the three rotors on the iPhone.
+- V-01..V-04 entries: delete after the coordinator's audit run shows them gone (or adopt the rest: client-term titles,
+  knowledge sheet, Language and region, Plan, Privacy, the recovery key's masked word).
+- Device pass (H23 "rotor" step): XCUITest cannot turn the rotor; the owner checks the rotors on the iPhone (Home,
+  Calendar day and week, Alerts, Clients, a client's History), especially that the lazy ones scroll to rows off screen.

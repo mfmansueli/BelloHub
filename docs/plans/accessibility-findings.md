@@ -56,6 +56,8 @@ The rules `label.separator` and `label.isolateMarks` fail everywhere since AX-V 
 Calendar, Alerts, the inbox, the visit screens and the follow-up queue read clean labels (`Text(spoken:locale:)`,
 `SpokenLabel`). The screens below belong to AX-F2 and TS-06, which were working in parallel; each row is scoped to
 its screens, and the slice that adopts `Text(spoken:locale:)` there deletes it (plan in docs/agent-notes/w5-axv.md).
+After AX-F2 merged, w5-axv (c51d07e6) adopted it on the client row, plans, the hero's contact line, photos, documents,
+the incident row and the visit plan row and status; V-01 and V-02 stay until an audit run shows those screens clean.
 
 | Id | Screen | Issue | Size | Where to fix |
 |---|---|---|---|---|

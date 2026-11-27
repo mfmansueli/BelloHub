@@ -19,7 +19,7 @@ struct ClientHistoryRotorEntriesTests {
     }
 
     @Test("History goes line to line as shown: the last visit on top, then every other line, newest first")
-    func order() {
+    func order() throws {
         let record = makeRecord(clientID: client, serviceName: "Deep Cleansing", createdAt: TestClock.days(-10))
         let pending = makeAppointment(clientID: client, daysFromNow: -2, serviceName: "Peel")
         let cancelled = makeAppointment(

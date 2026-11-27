@@ -1410,7 +1410,10 @@ states, Personalization has an empty line per list and an error alert for a dupl
   feature's `Support/`. Calendar day: **Appointments** and **Free times** (the whole working hours still free, stops
   on the hour row). Week grid, day and week lists, Home: **Appointments** (Home: the next visit, then the rest of today;
   the week says each stop's day). Alerts: **Needs your answer** (refused moves, overlaps, booking and reschedule
-  requests, "Is this {client}?", mailbox copy, deletion and unmatched items). A rotor with no stop is not offered.
+  requests, "Is this {client}?", mailbox copy, deletion and unmatched items). Clients: **Allergies** and **Cancels
+  often**; a client's record: **History** (the last visit, then every line newest first); these two are lazy lists,
+  so they use `View.lazyRotor` (stop ids = row ids, VoiceOver scrolls to rows not drawn yet). A rotor with no stop is
+  not offered.
 - **Calendar reading order (§3 item 2)**: the day timeline reads hour rows, breaks and blocks, and visits in time order
   (`CalendarReadingOrder`, `accessibilitySortPriority` inside a `.contain` container; at the same minute the visit,
   then the band, then the hour row). The week grid reads a day's heading, then its column, then the next day; the
