@@ -1361,8 +1361,8 @@ states, Personalization has an empty line per list and an error alert for a dupl
   tests can switch it (`AccessibilitySettingsUITests`), read through `EnvironmentValues` so the system setting and the
   hook both count (`AccessibilityOverrides`):
   - **Bold Text** (`-uiBoldText`): the bundled fonts step up a weight (Typography above).
-  - **Button Shapes** (`-uiButtonShapes`, `showsButtonShapes`): `belloTertiary` is underlined; a plain text link built
-    with `.buttonStyle(.plain)` adds `.buttonShapeOutline()` (a `fieldBorder` capsule, 3:1). The other variants already
+  - **Show Borders** (iOS 26's name for Button Shapes; `-uiButtonShapes`, `showsButtonShapes`): `belloTertiary` is
+    underlined; a plain text link built with `.buttonStyle(.plain)` adds `.buttonShapeOutline()` (a `fieldBorder` capsule, 3:1). The other variants already
     have a fill or a border; system styles draw their own shapes.
   - **Differentiate Without Color** (`-uiDifferentiateWithoutColor`, `differentiatesWithoutColor`): `StatusChip` swaps
     its dot for the status symbol (`StatusStyle.symbol`: confirmed `checkmark.circle`, pending `clock`, next up

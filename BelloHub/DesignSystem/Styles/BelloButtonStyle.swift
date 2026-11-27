@@ -47,7 +47,7 @@ struct BelloButtonStyle: ButtonStyle {
 
     // MARK: - Label
 
-    /// The label, with what two settings add: Button Shapes underlines the tertiary variant (the only one with no
+    /// The label, with what two settings add: Show Borders underlines the tertiary variant (the only one with no
     /// fill or border, so it would read as plain text), and Differentiate Without Color puts a check before the label
     /// of a selected chip, whose state otherwise rides on its fill and ring color.
     @ViewBuilder
