@@ -7,8 +7,9 @@ import SwiftUI
 
 /// The week as a grid: seven day columns that share one hour scale. **This is the dense exception to the 44 pt rule**
 /// (docs/03-BUILD-PLAN.md S6): a column is about 48 pt wide, so a visit shows only the client's first name, and a block
-/// is never under 24 pt on either side (`WeekBlockGeometry`, WCAG 2.5.8). What makes it usable: every visit is its own VoiceOver element with the day, time, client, service and status; a day heading
-/// opens that day in the day view; and at accessibility text sizes the screen shows `WeekAgendaList` instead.
+/// is never under 24 pt on either side (`WeekBlockGeometry`, WCAG 2.5.8). What makes it usable: every visit is its
+/// own VoiceOver element with the day, time, client, service and status; a day heading opens that day in the day
+/// view; and at accessibility text sizes the screen shows `WeekAgendaList` instead.
 struct WeekGridView: View {
     let layouts: [CalendarDayLayout]
     let appointments: [Appointment]
@@ -133,8 +134,8 @@ struct WeekGridView: View {
                 onReschedule: { onReschedule(appointment.id) }, onCancel: { onCancel(appointment.id) }
             )
             .frame(width: place.width, height: blockHeight)
-            .offset(x: place.x, y: y(placed.interval.start, in: layout))
-            .motionSettle([place.x, y(placed.interval.start, in: layout), place.width, blockHeight])
+            .offset(x: place.leading, y: y(placed.interval.start, in: layout))
+            .motionSettle([place.leading, y(placed.interval.start, in: layout), place.width, blockHeight])
             .motionRow()
         }
     }

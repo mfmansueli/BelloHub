@@ -97,10 +97,8 @@ struct AppDependencies {
             timeBlocks: timeBlocks,
             messages: MessageService(vault: vault),
             agendaDigest: AgendaDigestService(appointments: appointments, timeBlocks: timeBlocks, vault: vault),
-            notifications: NotificationService(
-                appointments: appointments, vault: vault, permissions: permissions, profile: profile,
-                prefs: DefaultsNotificationPrefsStore(defaults: defaults),
-                checkIns: DefaultsCheckInReminderStore(defaults: defaults)
+            notifications: makeNotifications(
+                appointments: appointments, vault: vault, permissions: permissions, profile: profile, defaults: defaults
             ),
             treatmentTools: TreatmentTools.make(),
             publishing: makePublishing(
@@ -135,6 +133,19 @@ struct AppDependencies {
     /// StoreKit for the purchase and the signed facts, the iPhone for the verdict (D59): nothing about a purchase goes
     /// to our server. The last proven state lives in the Keychain (SEC-33); the copy builds before it kept in
     /// UserDefaults is dropped unread, since an edited backup could have set it.
+    /// The local alerts with her switches and check-in reminders in the session's defaults (R2-02): a store left on
+    /// `.standard` wrote past the UI-test suite, so one test run's choices stayed on the simulator.
+    private static func makeNotifications(
+        appointments: AppointmentService, vault: VaultService, permissions: PermissionService, profile: ProfileService,
+        defaults: UserDefaults, scheduler: any NotificationScheduling = UserNotificationScheduler()
+    ) -> NotificationService {
+        NotificationService(
+            appointments: appointments, vault: vault, permissions: permissions, profile: profile,
+            prefs: DefaultsNotificationPrefsStore(defaults: defaults), scheduler: scheduler,
+            checkIns: DefaultsCheckInReminderStore(defaults: defaults)
+        )
+    }
+
     private static func makeLiveSubscription(defaults: UserDefaults) -> SubscriptionService {
         defaults.removeObject(forKey: DefaultsKey.legacySubscriptionSnapshot)
         return SubscriptionService(
@@ -223,10 +234,9 @@ struct AppDependencies {
             timeBlocks: timeBlocks,
             messages: MessageService(vault: vault, sender: UITestMessageSender()),
             agendaDigest: AgendaDigestService(appointments: appointments, timeBlocks: timeBlocks, vault: vault),
-            notifications: NotificationService(
+            notifications: makeNotifications(
                 appointments: appointments, vault: vault, permissions: permissions, profile: profile,
-                prefs: DefaultsNotificationPrefsStore(defaults: defaults), scheduler: UITestNotificationScheduler(),
-                checkIns: DefaultsCheckInReminderStore(defaults: defaults)
+                defaults: defaults, scheduler: UITestNotificationScheduler()
             ),
             treatmentTools: TreatmentTools.make(),
             publishing: makePublishing(

@@ -17,7 +17,8 @@ enum WeekBlockGeometry {
     static let gap: CGFloat = 2
 
     struct Placement: Equatable {
-        let x: CGFloat
+        /// From the column's leading edge.
+        let leading: CGFloat
         let width: CGFloat
     }
 
@@ -28,11 +29,11 @@ enum WeekBlockGeometry {
         let share = width / CGFloat(count)
         let natural = share - gap
         if natural >= minimumSide || count == 1 {
-            return Placement(x: share * CGFloat(column) + gap / 2, width: max(natural, 0))
+            return Placement(leading: share * CGFloat(column) + gap / 2, width: max(natural, 0))
         }
         let blockWidth = min(minimumSide, width)
         let step = (width - blockWidth) / CGFloat(count - 1)
-        return Placement(x: step * CGFloat(column), width: blockWidth)
+        return Placement(leading: step * CGFloat(column), width: blockWidth)
     }
 
     /// A block's height: the visit's length on the scale, never under the minimum side.

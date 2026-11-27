@@ -15,7 +15,7 @@ struct WeekBlockGeometryTests {
     @Test("A visit alone takes the column, less the gap")
     func alone() {
         let place = WeekBlockGeometry.placement(column: 0, of: 1, in: column)
-        #expect(place.x == 1)
+        #expect(place.leading == 1)
         #expect(place.width == column - 2)
     }
 
@@ -25,29 +25,30 @@ struct WeekBlockGeometryTests {
         let second = WeekBlockGeometry.placement(column: 1, of: 2, in: column)
         #expect(first.width >= WeekBlockGeometry.minimumSide)
         #expect(second.width >= WeekBlockGeometry.minimumSide)
-        #expect(first.x + first.width <= second.x)
-        #expect(second.x + second.width <= column + 0.001)
+        #expect(first.leading + first.width <= second.leading)
+        #expect(second.leading + second.width <= column + 0.001)
     }
 
     @Test("Three at once fan out at 24 pt, the last ending at the column's edge", arguments: [3, 4, 5])
     func fan(count: Int) {
         let places = (0..<count).map { WeekBlockGeometry.placement(column: $0, of: count, in: column) }
         #expect(places.allSatisfy { $0.width == WeekBlockGeometry.minimumSide })
-        #expect(places.first?.x == 0)
-        #expect(abs((places.last.map { $0.x + $0.width } ?? 0) - column) < 0.001)
-        #expect(zip(places, places.dropFirst()).allSatisfy { $0.x < $1.x })
+        #expect(places.first?.leading == 0)
+        #expect(abs((places.last.map { $0.leading + $0.width } ?? 0) - column) < 0.001)
+        #expect(zip(places, places.dropFirst()).allSatisfy { $0.leading < $1.leading })
     }
 
     @Test("Wide columns keep the even split")
     func wide() {
         let place = WeekBlockGeometry.placement(column: 1, of: 2, in: 200)
-        #expect(place == WeekBlockGeometry.Placement(x: 101, width: 98))
+        #expect(place == WeekBlockGeometry.Placement(leading: 101, width: 98))
     }
 
     @Test("A column narrower than 24 pt gives its whole width, and a column out of range is clamped")
     func edges() {
-        #expect(WeekBlockGeometry.placement(column: 1, of: 2, in: 20) == WeekBlockGeometry.Placement(x: 0, width: 20))
-        #expect(WeekBlockGeometry.placement(column: 5, of: 2, in: 200).x == 101)
+        let narrow = WeekBlockGeometry.placement(column: 1, of: 2, in: 20)
+        #expect(narrow == WeekBlockGeometry.Placement(leading: 0, width: 20))
+        #expect(WeekBlockGeometry.placement(column: 5, of: 2, in: 200).leading == 101)
         #expect(WeekBlockGeometry.placement(column: 0, of: 0, in: 100).width == 98)
     }
 
