@@ -9,11 +9,12 @@ import SwiftUI
 /// `ProductsContentView`, which owns the ViewModel (the same split as `ServicesView`).
 struct ProductsView: View {
     @Environment(VaultService.self) private var vault
+    @Environment(ToastService.self) private var toasts: ToastService?
 
     init() {}
 
     var body: some View {
-        ProductsContentView(repository: vault.repository)
+        ProductsContentView(repository: vault.repository, toasts: toasts)
     }
 }
 
@@ -22,5 +23,6 @@ struct ProductsView: View {
     let vault = VaultService(repository: InMemoryClientRecordRepository())
     return NavigationStack { ProductsView() }
         .environment(vault)
+        .environment(ToastService())
 }
 #endif

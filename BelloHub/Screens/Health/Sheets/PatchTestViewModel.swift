@@ -18,6 +18,9 @@ final class PatchTestViewModel: Identifiable {
     private(set) var didSave = false
 
     private let clientID: UUID
+    private let toasts: ToastService?
+    /// The draft as the sheet opened, so Close asks before dropping what she typed (C40).
+    private let initialDraft: PatchTestDraft
     private let repository: any HealthRepository
     /// The saved test she opened; nil for a new one.
     private let stored: PatchTest?
@@ -29,15 +32,22 @@ final class PatchTestViewModel: Identifiable {
         clientID: UUID,
         existing: PatchTest? = nil,
         repository: any HealthRepository,
+        toasts: ToastService? = nil,
         now: @Sendable () -> Date = { Date() },
         makeID: @Sendable () -> UUID = { UUID() }
     ) {
         self.clientID = clientID
         self.repository = repository
+        self.toasts = toasts
         self.stored = existing
-        self.draft = existing.map(PatchTestDraft.init(editing:)) ?? PatchTestDraft(testedAt: now())
+        let draft = existing.map(PatchTestDraft.init(editing:)) ?? PatchTestDraft(testedAt: now())
+        self.draft = draft
+        self.initialDraft = draft
         self.patchTestID = existing?.id ?? makeID()
     }
+
+    /// Something changed since the sheet opened: Close asks first, and a swipe down does not close it.
+    var hasChanges: Bool { !didSave && draft != initialDraft }
 
     /// She opened a saved test.
     var isEditing: Bool { stored != nil }
@@ -60,6 +70,7 @@ final class PatchTestViewModel: Identifiable {
         defer { isSaving = false }
         do {
             try await repository.save(PatchTestRules.patchTest(from: draft, clientID: clientID, id: patchTestID))
+            toasts?.showOnReturn(HealthToast.saved.text)
             didSave = true
         } catch {
             errorMessage = String(interface: LocalizedStringResource("health.error.save"))

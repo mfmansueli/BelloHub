@@ -14,8 +14,13 @@ struct ClientMergeSheet: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
 
-    init(keptID: UUID, vault: VaultService, profile: ProfileService, onMerged: @escaping () -> Void) {
-        _viewModel = State(initialValue: ClientMergeViewModel(keptID: keptID, vault: vault, profile: profile))
+    init(
+        keptID: UUID, vault: VaultService, profile: ProfileService, toasts: ToastService? = nil,
+        onMerged: @escaping () -> Void
+    ) {
+        _viewModel = State(initialValue: ClientMergeViewModel(
+            keptID: keptID, vault: vault, profile: profile, toasts: toasts
+        ))
         self.onMerged = onMerged
     }
 
@@ -34,6 +39,8 @@ struct ClientMergeSheet: View {
                     }
                 }
         }
+        // A failed merge is said here, over the step she is on (the alert used to hang under the pushed conflicts).
+        .toastHost(inPresentation: true)
         .presentationDetents([.large])
         .presentationBackground(Palette.bg)
         .task { await viewModel.load() }

@@ -14,6 +14,7 @@ struct ClientEditBookingSection: View {
     let professionalName: String
     @Environment(\.locale) private var locale
     @Environment(BookingSyncService.self) private var inbox: BookingSyncService?
+    @Environment(ToastService.self) private var toasts: ToastService?
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
@@ -72,8 +73,13 @@ struct ClientEditBookingSection: View {
         )
     }
 
+    /// The booking page knows clients by phone: with none saved, Try again has nothing to send, and says so (C11).
     private func retryOnlineBooking() {
-        guard let inbox, let saved = viewModel.original, let phone = saved.phoneE164 else { return }
+        guard let inbox, let saved = viewModel.original else { return }
+        guard let phone = saved.phoneE164 else {
+            toasts?.show(.needsPhone)
+            return
+        }
         inbox.setOnlineBookingStopped(phone: phone, stopped: saved.onlineBookingStopped)
     }
 

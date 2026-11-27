@@ -24,11 +24,15 @@ final class ClientDataDeletionService {
     }
 
     /// Her appointments, as the vault has them, for the confirmation to name the ones still to come (CLI-12): deleting
-    /// removes them too, and the client is not told. Empty when the vault cannot be read; the deletion itself says so.
-    func appointments(of clientID: UUID) async -> [Appointment] {
-        guard let repository = vault.repository else { return [] }
-        return (try? await repository.appointments(for: clientID)) ?? []
+    /// removes them too, and the client is not told. Nil when the vault cannot be read, so the confirmation says it
+    /// could not check instead of reading as "none to come" (toasts.md 4.3, C12).
+    func appointments(of clientID: UUID) async -> [Appointment]? {
+        guard let repository = vault.repository else { return nil }
+        return try? await repository.appointments(for: clientID)
     }
+
+    /// The queue already waits for the network: a server deletion queued now goes out when she is back online.
+    var waitsForNetwork: Bool { queue.waitsForNetwork }
 
     /// Deletes her on the phone, then queues the server deletion and returns the queued actions' ids (empty when the
     /// server never had her), so a data request can wait for the server's confirmation (D74). Throws when the vault

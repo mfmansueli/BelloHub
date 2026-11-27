@@ -41,6 +41,8 @@ final class ClientHealthViewModel {
     private let files: any ConsentDocumentReading
     private let localization: AppLocalization
     private let locale: Locale
+    /// Handed to the two sheets, which say what they saved once they close (toasts.md 2.4, C35 to C39).
+    private let toasts: ToastService?
     private let now: @Sendable () -> Date
     private let makeID: @Sendable () -> UUID
 
@@ -54,6 +56,7 @@ final class ClientHealthViewModel {
         photos: any PhotoProcessing = ImageIOPhotoProcessing(),
         files: any ConsentDocumentReading = SystemConsentDocumentReader(),
         locale: Locale = .current,
+        toasts: ToastService? = nil,
         now: @escaping @Sendable () -> Date = { Date() },
         makeID: @escaping @Sendable () -> UUID = { UUID() }
     ) {
@@ -67,6 +70,7 @@ final class ClientHealthViewModel {
         self.files = files
         self.locale = locale
         self.localization = AppLocalization(locale: locale)
+        self.toasts = toasts
         self.now = now
         self.makeID = makeID
     }
@@ -178,14 +182,16 @@ final class ClientHealthViewModel {
 
     func startPatchTest() {
         guard let repository, patchSheet == nil else { return }
-        patchSheet = PatchTestViewModel(clientID: clientID, repository: repository, now: now, makeID: makeID)
+        patchSheet = PatchTestViewModel(
+            clientID: clientID, repository: repository, toasts: toasts, now: now, makeID: makeID
+        )
     }
 
     /// A saved patch test opened to be changed (CLI-05): the result she read later, the date, a note.
     func open(_ patchTest: PatchTest) {
         guard let repository, patchSheet == nil else { return }
         patchSheet = PatchTestViewModel(
-            clientID: clientID, existing: patchTest, repository: repository, now: now, makeID: makeID
+            clientID: clientID, existing: patchTest, repository: repository, toasts: toasts, now: now, makeID: makeID
         )
     }
 
@@ -195,7 +201,7 @@ final class ClientHealthViewModel {
         guard let repository, consentSheet == nil else { return }
         consentSheet = ConsentRecordViewModel(
             clientID: clientID, kind: kind, repository: repository, visits: visits, photos: photos, files: files,
-            now: now, makeID: makeID
+            toasts: toasts, now: now, makeID: makeID
         )
     }
 
@@ -216,7 +222,7 @@ final class ClientHealthViewModel {
         guard let repository, consentSheet == nil else { return }
         consentSheet = ConsentRecordViewModel(
             clientID: clientID, existing: consent, repository: repository, visits: visits, photos: photos,
-            files: files, now: now, makeID: makeID
+            files: files, toasts: toasts, now: now, makeID: makeID
         )
     }
 }

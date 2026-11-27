@@ -25,6 +25,9 @@ final class ClientsViewModel {
     private(set) var archivedMatchCount = 0
     /// A row's Call could not place the call (no SIM, the simulator): the screen says so.
     private(set) var callFailed = false
+    /// The services, record marks or plans behind the row badges could not be read: the list keeps what it had and
+    /// says so (toasts.md 4.3, C03), instead of quietly missing a "Due to return".
+    private(set) var detailsFailed = false
 
     private let vault: VaultService
     private let profile: ProfileService
@@ -172,6 +175,7 @@ final class ClientsViewModel {
         visible = []
         isLoading = true
         errorMessage = nil
+        detailsFailed = false
         filter = .all
         searchText = ""
         archivedMatchCount = 0
@@ -197,7 +201,13 @@ final class ClientsViewModel {
             appointments = try await repository.loadAppointments(in: Self.everything)
             services = try await repository.services()
             marks = try await repository.recordMarks()
-            plans = (try? await repository.allSessionPlans()) ?? plans
+            // Plans only add "Due to return" for a session: a failure keeps the list and says so.
+            if let loaded = try? await repository.allSessionPlans() {
+                plans = loaded
+                detailsFailed = false
+            } else {
+                detailsFailed = true
+            }
             hasClients = true
             hasAppointments = true
             await rebuild(reloadingServices: false)
@@ -217,10 +227,12 @@ final class ClientsViewModel {
 
     private func rebuild(reloadingServices: Bool) async {
         if reloadingServices, let repository = vault.repository {
-            if let loaded = try? await repository.services() { services = loaded }
+            var failed = false
+            do { services = try await repository.services() } catch { failed = true }
             // The clients stream fires on every vault change: a record just written is read here.
-            if let loaded = try? await repository.recordMarks() { marks = loaded }
-            if let loaded = try? await repository.allSessionPlans() { plans = loaded }
+            do { marks = try await repository.recordMarks() } catch { failed = true }
+            do { plans = try await repository.allSessionPlans() } catch { failed = true }
+            detailsFailed = failed
         }
         // Wait for both first answers: a list built from clients alone would flash "New" on every client.
         guard hasClients, hasAppointments else { return }

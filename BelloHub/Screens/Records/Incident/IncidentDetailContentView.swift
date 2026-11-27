@@ -19,10 +19,12 @@ struct IncidentDetailContentView: View {
     init(
         clientID: UUID, incidentID: UUID, vault: VaultService,
         remind: (@MainActor (UUID, UUID) async -> Void)? = nil,
-        cancelReminder: (@MainActor (UUID) async -> Void)? = nil
+        cancelReminder: (@MainActor (UUID) async -> Void)? = nil,
+        toasts: ToastService? = nil
     ) {
         _viewModel = State(initialValue: IncidentDetailViewModel(
-            clientID: clientID, incidentID: incidentID, vault: vault, remind: remind, cancelReminder: cancelReminder
+            clientID: clientID, incidentID: incidentID, vault: vault, remind: remind, cancelReminder: cancelReminder,
+            toasts: toasts
         ))
     }
 
@@ -62,6 +64,8 @@ struct IncidentDetailContentView: View {
         }
         .task { await viewModel.loadAsync() }
         .agendaSheet(item: $agendaSheet)
+        // "Note saved" shows here: the sheet stays open, back in reading mode.
+        .toastHost(inPresentation: true)
         .presentationDetents([.large])
         .presentationBackground(Palette.bg)
     }

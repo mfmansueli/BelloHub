@@ -95,9 +95,12 @@ struct FollowUpRowCard: View {
             Menu {
                 if item.kind == .unfinishedVisit {
                     Button { onFinishClosing(item) } label: { Text("followUpQueue.action.finish") }
+                        .accessibilityIdentifier("followUps.finish.\(item.occurrence)")
                 } else {
                     Button { onSnooze(item) } label: { Text("followUpQueue.action.later") }
+                        .accessibilityIdentifier("followUps.later.\(item.occurrence)")
                     Button(role: .destructive) { onDismiss(item) } label: { Text("followUpQueue.action.dismiss") }
+                        .accessibilityIdentifier("followUps.dismiss.\(item.occurrence)")
                 }
             } label: {
                 Image(icon: .more)

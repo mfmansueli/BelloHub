@@ -11,6 +11,7 @@ struct ClientMessageContentView: View {
     @State private var viewModel: ClientMessageViewModel
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
+    @Environment(ToastService.self) private var toasts: ToastService?
     /// "Start the count again" asks first, as in No-show history.
     @State private var confirmsLift = false
 
@@ -39,6 +40,13 @@ struct ClientMessageContentView: View {
                 }
         }
         .task { await viewModel.loadAsync() }
+        // The sheet shows "WhatsApp is open" in place; VoiceOver hears it too, with the success haptic (C20).
+        .onChange(of: viewModel.outcome) { _, outcome in
+            guard case .opened(let channel)? = outcome else { return }
+            let opened: LocalizedStringResource = channel == .whatsapp
+                ? "appointment.opened.whatsapp" : "appointment.opened.sms"
+            toasts?.announce(String(localized: opened.localized(in: locale)), haptic: true)
+        }
         .presentationDetents([.large])
         .presentationBackground(Palette.bg)
     }

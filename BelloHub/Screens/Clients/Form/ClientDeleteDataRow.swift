@@ -20,9 +20,10 @@ struct ClientDeleteDataRow: View {
 
     @State private var confirms = false
     @State private var failed = false
-    /// Her appointments still to come, read when she taps the row.
-    @State private var upcoming: [Appointment] = []
+    /// Her appointments still to come, read when she taps the row; nil when they could not be read.
+    @State private var upcoming: [Appointment]? = []
     @Environment(ClientDataDeletionService.self) private var deletion
+    @Environment(ToastService.self) private var toasts: ToastService?
     @Environment(ProfileService.self) private var profile
     @Environment(\.locale) private var locale
 
@@ -41,6 +42,8 @@ struct ClientDeleteDataRow: View {
         }
         .alert(Text("clientEdit.deleteData.error"), isPresented: $failed) {
             Button(role: .cancel) {} label: { Text("common.close") }
+        } message: {
+            Text("clientEdit.deleteData.errorMessage")
         }
     }
 
@@ -55,8 +58,17 @@ struct ClientDeleteDataRow: View {
         let base = String(
             localized: LocalizedStringResource("clientEdit.deleteData.dialogMessage").localized(in: locale)
         )
-        guard let next = upcoming.first else { return base }
         let name = BidiIsolate.wrap(firstName)
+        guard let upcoming else {
+            let unknown = String(localized: LocalizedStringResource(
+                "clientEdit.deleteData.upcomingUnknown",
+                defaultValue: """
+                Booked appointments couldn't be checked. Any still to come are deleted too, without telling \(name).
+                """
+            ).localized(in: locale))
+            return "\(unknown)\n\n\(base)"
+        }
+        guard let next = upcoming.first else { return base }
         let day = formatters.dayAndTime(
             next.startsAt, now: Date(),
             today: LocalizedStringResource("clientProfile.today").resolved(in: locale),
@@ -80,7 +92,7 @@ struct ClientDeleteDataRow: View {
 
     private func ask() {
         Task {
-            upcoming = ClientDeletionNotice.upcoming(await deletion.appointments(of: clientID), now: Date())
+            upcoming = await deletion.appointments(of: clientID).map { ClientDeletionNotice.upcoming($0, now: Date()) }
             confirms = true
         }
     }
@@ -89,6 +101,10 @@ struct ClientDeleteDataRow: View {
         Task {
             do {
                 let serverActions = try await deletion.deleteClientData(clientID: clientID)
+                // The screen she lands on no longer has the client: the toast says what went (never Undo, D30).
+                toasts?.show(ClientFormFeedback.afterDeletion(
+                    serverActions: serverActions.count, networkWaits: deletion.waitsForNetwork
+                ))
                 onDeleted(serverActions)
             } catch {
                 failed = true

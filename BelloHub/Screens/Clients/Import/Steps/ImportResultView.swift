@@ -13,6 +13,7 @@ struct ImportResultView: View {
     let term: ClientTerm
     let onViewClients: () -> Void
     @Environment(\.locale) private var locale
+    @Environment(ToastService.self) private var toasts: ToastService?
 
     private var result: ClientImportResult { viewModel.result ?? ClientImportResult() }
 
@@ -29,6 +30,15 @@ struct ImportResultView: View {
         }
         .background(Palette.bg)
         .safeAreaInset(edge: .bottom) { actionBar }
+        .onChange(of: viewModel.restImported) { _, count in
+            guard let count, count > 0 else { return }
+            toasts?.announce(
+                String(localized: LocalizedStringResource(
+                    "toast.clients.moreImported", defaultValue: "\(count) more imported"
+                ).localized(in: locale)),
+                haptic: true
+            )
+        }
     }
 
     // MARK: - Sections

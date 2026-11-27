@@ -29,17 +29,28 @@ struct ClientEditView: View {
     @Environment(\.locale) private var locale
     @Environment(ProfileService.self) private var profile
     private let vault: VaultService
+    private let toasts: ToastService?
     private let clientID: UUID
 
+    /// - Parameters:
+    ///   - toasts: the app's toast service, read from the environment by the screen that pushes this one.
+    ///   - outbound: the booking server's queue, so a saved online-booking switch says whether it went out.
     init(
         clientID: UUID, vault: VaultService, profile: ProfileService, registrar: any ClientRegistering,
-        regions: RegionCatalog, onFinish: @escaping (ClientFormViewModel.Finish) -> Void,
+        regions: RegionCatalog, toasts: ToastService? = nil, outbound: OutboundQueue? = nil,
+        onFinish: @escaping (ClientFormViewModel.Finish) -> Void,
         onOpenExisting: @escaping (UUID) -> Void, onMerged: @escaping () -> Void,
         onDeleted: @escaping () -> Void = {}
     ) {
+        var networkWaits: (@MainActor () -> Bool)?
+        if let outbound {
+            networkWaits = { outbound.waitsForNetwork }
+        }
         _viewModel = State(initialValue: ClientFormViewModel(
-            mode: .edit(clientID: clientID), registrar: registrar, vault: vault, profile: profile, regions: regions
+            mode: .edit(clientID: clientID), registrar: registrar, vault: vault, profile: profile, regions: regions,
+            toasts: toasts, networkWaits: networkWaits
         ))
+        self.toasts = toasts
         self.vault = vault
         self.clientID = clientID
         self.onFinish = onFinish
@@ -67,12 +78,10 @@ struct ClientEditView: View {
                         .accessibilityIdentifier("clientEdit.saveButton")
                 }
             }
+            // The success haptic of a save comes with its toast (ClientFormFeedback), so none is played here.
             .task { await viewModel.load() }
-            .sensoryFeedback(.success, trigger: viewModel.finish) { _, new in
-                if case .updated = new { true } else { false }
-            }
             .sheet(isPresented: $showsMerge) {
-                ClientMergeSheet(keptID: clientID, vault: vault, profile: profile, onMerged: {
+                ClientMergeSheet(keptID: clientID, vault: vault, profile: profile, toasts: toasts, onMerged: {
                     showsMerge = false
                     onMerged()
                 })
