@@ -7,8 +7,8 @@ import XCTest
 
 extension XCUIApplication {
     /// Launches on the list of the two seeded visits (`-uiRoute appointments`), which push the real visit detail.
-    @MainActor
     /// `toastHold` keeps every toast up long enough to read it and tap its button (`-uiToastHold`).
+    @MainActor
     static func launchedOnAppointments(
         locale: String? = nil, largestText: Bool = false, toastHold: Bool = false
     ) -> XCUIApplication {
