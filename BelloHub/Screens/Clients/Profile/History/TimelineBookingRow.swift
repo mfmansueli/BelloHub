@@ -16,8 +16,7 @@ struct TimelineBookingRow: View {
     var onRecord: (() -> Void)?
     @Environment(\.locale) private var locale
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-    /// The icon column, scaled with the row's text (no AX3 cap: the row is one element, and a part that stops growing
-    /// makes the audit read it as "partially" following Dynamic Type, F2-01).
+    /// The icon column, scaled with the row's text with no AX3 cap: the icon sits in the line it belongs to.
     @ScaledMetric(relativeTo: .subheadline) private var iconColumn: CGFloat = 28
 
     var body: some View {

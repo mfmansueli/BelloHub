@@ -16,9 +16,13 @@ AX-F2; docs/plans/accessibility-findings.md F2 rows; accessibility-excellence.md
 | F2-14 the empty keyboard prediction bar (3 unnamed 134 x 44 buttons above the keys) is the system's: `AuditGeometry.isPredictionBarCell` | done | 169a95e2 | AccessibilityAuditRulesTests |
 | AX-D: swipe fills `SwipePalette` (white title 4.5:1 light and dark, 7:1 Increase Contrast); camera switch and slider sage | done | 169a95e2 | SwipePaletteContrastTests |
 | AX-D: Show Borders outline on plain text links (Plan legal, Personalization Restore); Large Content Viewer on icon-only buttons (flash; the others in my screens are toolbar items, which the system covers) | done | follow-up | build |
-| F2-01, F2-11 (part): icons inside one element follow the text (AddRowLabel, FooterNote, TimelineBookingRow); six list add rows now use AddRowLabel | done, to confirm by the report run | 169a95e2 | report run |
-| F2-02, F2-03, F2-11 (rest) | in progress: report-mode run of Clients, More, Record audits decides | | |
-| R2-01 web e2e: axe target-size on times under the sticky bar | done, to run | follow-up | display-settings.spec.ts |
+| F2-11 (part): six list add rows now use AddRowLabel; inline icons follow their text (AddRowLabel, FooterNote, TimelineBookingRow) | done | 169a95e2 | report run: the add rows of More no longer reported |
+| F2-01, F2-02, F2-03, F2-11 (Record fields) | still reported, kept in `known` (see Left) | | report run |
+| `MenuRow` moved to `Screens/Shared/Fields` (it reads `SpokenLabel` from Models; the design system must not), resource titles and string values, no deprecated `Text +` | done | 79a39157 | fast |
+| SEC-32 private visit fields are not selectable (`VisitFieldsCard`) | done | 79a39157 | fast |
+| R2-01 web e2e: axe target-size on times under the sticky bar | done (not run here: web e2e outside the agreed runs) | a876a23c | — |
+| Audit sweep on a 390 pt screen: the sheet grabber (95 x 23) and the Hindi transliteration bar (99/48 pt cells) are the system's | done | (final commit) | AccessibilityAuditRulesTests |
+| Merge of flow-completeness (T7a), two line-length warnings it brought (RecordToast, FollowUpsViewModel) | done | bb27fd4f | fast |
 
 ## Skipped on purpose (other owners)
 
@@ -56,11 +60,33 @@ shows). The flash's Large Content Viewer reuses `treatmentFlow.camera.flash`.
 
 ## Files touched outside the slice's screens (one line each)
 
-- `DesignSystem/Components/MenuRow.swift` (new), `DesignSystem/Tokens/SwipePalette.swift` (new), `Spacing.gloveTarget`,
+- `Screens/Shared/Fields/MenuRow.swift` (new), `DesignSystem/Tokens/SwipePalette.swift` (new), `Spacing.gloveTarget`,
   `BelloButtonStyle` (chip height under `.controlSize(.large)`), `AddRowLabel` and `FooterNote` (icon font): shared, F1 may
   see them in a merge.
 - `BelloHubUITests`: `AuditGeometry`, the sweep filter, `AccessibilityAuditRulesTests`, `BookingSetupAuditUITests`
   (stop confirmation option), `AccessibilityFindings` (entries removed), `CommonTasksAccessibilityUITests` (a comment).
 - `web/test/e2e/display-settings.spec.ts` (R2-01).
 
+## Tests
+
+- `scripts/test.sh fast`: 3377 passed (before the merge; rerun after it, see the final report).
+- One batched `scripts/test.sh only` in report mode (`TEST_RUNNER_AUDIT_REPORT=1`), on the **iPhone 17e** (the iPhone 17
+  was busy with another worktree's run and failed twice with "Timed out waiting for AX loaded notification"):
+  AccessibilityAuditRulesTests, ClientsUITests, MoreUITests, TreatmentFlowUITests, ClientsAudit / MoreAudit /
+  RecordAudit at the default size: 43 passed, 0 failed (build/results/test-Full-20261127-023839.xcresult).
+
 ## Left
+
+- **F2-01, F2-02, F2-03 and Record fields' part of F2-11** are still reported by Xcode's Dynamic Type audit at the
+  default size, after the inline icons stopped at AX3 were uncapped. The audit enlarges text in place, so its verdict
+  is not about the icon; their `known` entries stay. Next step: a look by hand at AX5 on those rows; if they grow,
+  the entries become a documented false positive.
+- **Only on the 390 pt iPhone 17e** (not on the iPhone 17 the suites are written for): de "Nachricht" in the profile
+  hero's actions forecast as clipped (`ClientProfileHero.heroAction`, 64 pt wide, two lines), and the de client
+  count "8 Personen" read as partially following Dynamic Type. Not fixed; worth a look when the suites run on a
+  narrower phone.
+- **TS-06**: F2-04 (sign-in wordmark), F2-09 onboarding menus (`MenuRow` is the fix), F2-10 (region flag), the lock
+  keeping an open sheet's text.
+- The visit plan picker (`visitForm.planPicker`) is still a system menu; not in the findings, a `MenuRow` would match
+  the service picker.
+- The web e2e change (R2-01) was not run here.

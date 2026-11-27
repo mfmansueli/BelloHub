@@ -113,7 +113,7 @@ entry of `AccessibilityFindings.known` that the fixing slice deletes.
 | Id | Area | Item | Priority | Status | Source |
 |---|---|---|---|---|---|
 | A11Y-01 | Home, Calendar, Alerts | F1-02 week-grid visit blocks 22 pt wide; F1-03 running-late "Tell her" link 119 x 19 pt | P2 | open (AX-F1, R4) | docs/plans/accessibility-findings.md |
-| A11Y-02 | Clients, records, More, onboarding | F2-01..05, F2-08..19: Dynamic Type on the timeline, knowledge footnote, registrations line and wordmark; the birthday clear button; narrow text buttons; 34 pt menu pickers; the region flags; a screen with no heading; the camera flash; unnamed tag choices; the treatment flow under 56 pt; Select all; the import mapping labels; the plan's legal links | P2 | open (AX-F2, R4) | docs/plans/accessibility-findings.md |
+| A11Y-02 | Clients, records, More, onboarding | F2-01..05, F2-08..19: Dynamic Type on the timeline, knowledge footnote, registrations line and wordmark; the birthday clear button; narrow text buttons; 34 pt menu pickers; the region flags; a screen with no heading; the camera flash; unnamed tag choices; the treatment flow under 56 pt; Select all; the import mapping labels; the plan's legal links | P2 | 🔧 w5-axf2 (F2-05, 08, 12-19, the incident and correction part of 09, the add rows of 11; F2-04, 10 and onboarding 09 wait for TS-06; F2-01, 02, 03 and Record fields' part of 11 still reported) | docs/plans/accessibility-findings.md |
 | A11Y-03 | Design System | D-01 the "2 left" count button 37 x 44 pt | P3 | open (AX-D) | docs/plans/accessibility-findings.md |
 
 ## Wave 5 R2 leftovers (2026-11-26)

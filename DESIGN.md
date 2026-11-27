@@ -195,8 +195,8 @@ Components, Styles) and `loose_custom_font` (Screens) keep fixed sizes and loose
 glyph stops at AX3 adds `.accessibilityShowsLargeContentViewer()` (the sheet close button and the camera's flash do);
 `InsightTile`, whose numeral stops at AX2, shows the whole tile in the Large Content Viewer. An icon that sits in a line
 of text inside one accessibility element (the plus of `AddRowLabel`, the icon of `FooterNote`, a timeline row's icon)
-takes the text's `Typography` font instead and grows with the words at every size: a part that stops at AX3 makes
-Xcode's audit read the whole element as "partially" following Dynamic Type (F2-01, F2-11).
+takes the text's `Typography` font instead and grows with the words at every size (w5-axf2; a row of words is never
+narrower than its icon, so nothing outgrows it).
 
 ## Motion
 

@@ -40,8 +40,10 @@ struct AuditGeometry: Equatable {
         guard !keyboard.isEmpty, !window.isEmpty, element.type == .button, element.identifier.isEmpty,
               element.label.isEmpty else { return false }
         let frame = element.frame
+        // Three equal cells in most languages; the Hindi keyboard draws a transliteration bar of narrower cells
+        // (99, 99, 99 and 48 pt on a 390 pt screen), so a cell is up to a third of the width, not exactly one.
         let third = window.width / 3
-        return abs(frame.width - third) <= 8 && (36...52).contains(frame.height)
+        return (40...(third + 8)).contains(frame.width) && (36...52).contains(frame.height)
             && frame.minY >= keyboard.minY - 64 && frame.maxY <= keyboard.minY + 64
     }
 

@@ -124,6 +124,8 @@ final class AccessibilityAuditRulesTests: XCTestCase {
         let cell = AuditedElement(type: .button, frame: CGRect(x: 134, y: 496, width: 134, height: 44))
         XCTAssertTrue(typing.isPredictionBarCell(cell))
         XCTAssertFalse(geometry.isPredictionBarCell(cell), "no keyboard, no prediction bar")
+        let hindi = AuditedElement(type: .button, frame: CGRect(x: 342, y: 496, width: 48, height: 44))
+        XCTAssertTrue(typing.isPredictionBarCell(hindi), "the Hindi bar's narrow last cell")
         let save = AuditedElement(
             identifier: "tagEditor.saveButton", type: .button, frame: CGRect(x: 20, y: 470, width: 362, height: 56)
         )
@@ -136,6 +138,9 @@ final class AccessibilityAuditRulesTests: XCTestCase {
         let window = CGRect(x: 0, y: 0, width: 402, height: 874)
         let grabber = CGRect(x: 151, y: 58, width: 100, height: 24)
         XCTAssertTrue(LabelSweep.isSystemDrawnShape(grabber, type: .button, identifier: "", in: window))
+        let narrow = CGRect(x: 0, y: 0, width: 390, height: 844)
+        let smallGrabber = CGRect(x: 147.5, y: 389, width: 95, height: 23)
+        XCTAssertTrue(LabelSweep.isSystemDrawnShape(smallGrabber, type: .button, identifier: "", in: narrow))
         let grip = CGRect(x: 344, y: 424, width: 27, height: 44)
         XCTAssertTrue(LabelSweep.isSystemDrawnShape(grip, type: .button, identifier: "", in: window))
         let edit = CGRect(x: 353, y: 524, width: 28, height: 44)
