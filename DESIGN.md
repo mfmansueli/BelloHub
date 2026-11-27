@@ -161,7 +161,7 @@ change use `.contentTransition(.numericText())`; times and durations use monospa
 ### Spacing, radius, elevation
 
 `Spacing`: `xxs` 2 · `xs` 4 · `sm` 8 · `row` 12 · `md` 16 · `gutter` 20 · `lg` 24 · `section` 30 · `xl` 32 ·
-`touchTarget` 44. `Radius`: `hero` 30 · `card` 24 · `tileSmall` 20 · `tile` 18 · `button` 18 · `control` 14 ·
+`touchTarget` 44 · `gloveTarget` 56 (every control of the treatment flow and the camera, used with gloves on). `Radius`: `hero` 30 · `card` 24 · `tileSmall` 20 · `tile` 18 · `button` 18 · `control` 14 ·
 `input` 14, `toast` 22 (`Radius+Toast.swift`), plus `Radius.concentric(outer:inset:)` (inner radius = outer minus padding). Sheets use the system radius.
 `Elevation` `e1`, `e2`, `sheet`: two warm shadow layers in light; in dark a 1 pt top highlight replaces the shadow.
 
@@ -174,6 +174,14 @@ against the page, a card, a well, the hero graphite and black), discs `doneDisc`
 `waitingDisc` `#F0B33C`, `problemDisc` `#FF8A7E` with a graphite `glyph` `#141414` (every disc pair 5:1 or more). The
 button is `Palette.action` with `Palette.onAction`.
 
+### Swipe action fills (`SwipePalette`, w5-axf2)
+
+The system draws a swipe action's title and icon in white on its tint, in light and in dark, so swipe actions use one
+deep fill per job instead of a text token (the light brand orange left white at 3.9:1, the dark-mode text tokens at
+1.6-2.3:1): `primary` `#BF3E0A` (Book), `positive` `#1D6638` (Message, Switch on, choose services), `calm`
+`#434A5E` (Call), `neutral` `#5E5E5B` (Archive, Answers), each deeper with Increase Contrast. White on every fill is
+4.5:1 or more, 7:1 or more with Increase Contrast (`SwipePaletteContrastTests`). Destructive actions keep the system red.
+
 ### Icons (`Icon`)
 
 The prototype's 50 icons mapped to SF Symbols in one enum (`Image(icon:)`). Directional symbols
@@ -184,8 +192,11 @@ Icons grow with the text: `.iconFont(_:weight:)` instead of `.font(.system(size:
 or column around one (`IconMetrics`: the text style closest to the icon's size, up to AX3; above AX3 the words keep
 growing and the glyph stops, so it still fits a 44 pt button). The SwiftLint rules `loose_font_size` (Screens,
 Components, Styles) and `loose_custom_font` (Screens) keep fixed sizes and loose fonts out. An icon-only control whose
-glyph stops at AX3 adds `.accessibilityShowsLargeContentViewer()` (the sheet close button does); `InsightTile`, whose
-numeral stops at AX2, shows the whole tile in the Large Content Viewer.
+glyph stops at AX3 adds `.accessibilityShowsLargeContentViewer()` (the sheet close button and the camera's flash do);
+`InsightTile`, whose numeral stops at AX2, shows the whole tile in the Large Content Viewer. An icon that sits in a line
+of text inside one accessibility element (the plus of `AddRowLabel`, the icon of `FooterNote`, a timeline row's icon)
+takes the text's `Typography` font instead and grows with the words at every size (w5-axf2; a row of words is never
+narrower than its icon, so nothing outgrows it).
 
 ## Motion
 
@@ -230,7 +241,7 @@ Generic, no business rules, in `DesignSystem/Components/` (and `Styles/`, `Backg
 
 | Component | Notes |
 |---|---|
-| `BelloButtonStyle` (+ `.belloPrimary`, `.belloSecondary`, `.belloTertiary`, `.belloOnHero`, `.belloDestructive`, `.belloChip(selected:)`) | The one button style. 56 pt high, radius 18; chips 44 pt capsules. Primary is `action` with an ivory label and a soft `Elevation.tint` lift; a selected chip is `selectionFill`, `selectionInk` label and a 1.5 pt `selectionInk` ring. Disabled is 40 % opacity |
+| `BelloButtonStyle` (+ `.belloPrimary`, `.belloSecondary`, `.belloTertiary`, `.belloOnHero`, `.belloDestructive`, `.belloChip(selected:)`) | The one button style. 56 pt high, radius 18; chips 44 pt capsules, 56 pt (`gloveTarget`) under `.controlSize(.large)`, which the treatment flow sets. Primary is `action` with an ivory label and a soft `Elevation.tint` lift; a selected chip is `selectionFill`, `selectionInk` label and a 1.5 pt `selectionInk` ring. Disabled is 40 % opacity |
 | `Avatar` + `Initials` | Gradient pair by id hash, initials in locale casing (Turkish `İ`), decorative |
 | `StatusChip` | 26 pt capsule, dot and a word |
 | `SectionHeader` | 20/600 title (heading trait), optional trailing action, 44 pt target |
@@ -242,6 +253,8 @@ Generic, no business rules, in `DesignSystem/Components/` (and `Styles/`, `Backg
 | `BelloTextField` | 52 pt, radius 14, `sunken`, 1.5 pt `fieldBorder`, 3 pt `roseText` focus ring, error text; `isSensitive` turns off autocorrection; `identifier` goes on the text field itself |
 | `InlineNotice` | `.safety` (coral), `.info` (sage), `.warning` (amber) |
 | `Skeleton`, `OfflineBanner`, `FooterNote`, `SuccessSeal` | See Motion for the seal |
+| `MenuRow` (`Screens/Shared/Fields`, w5-axf2; it reads `SpokenLabel`) | A native menu picker whose whole row is the button: title (`bodyStrong` `ink` by default), the chosen value (`body` `roseText`, or `bodyStrong` `ink` when `showsTitle` is off inside a `LabeledFieldRow`) and the up-down chevrons, at least 56 pt high; at the accessibility sizes the value goes under the title. The choices are the system menu with its check mark. Spoken and Voice Control name: the title, then the value as shown ("Lock after, 1 minute"). Every settings, record, import and treatment-flow menu uses it (`MenuPickerRow` too), never the system's 34 pt menu capsule (F2-09, F2-16, F2-18) |
+| `AddRowLabel` | The "+ New …" row that ends a list (Services, Add-ons, Products, Tags, Credentials, Record fields, Quick replies, Availability, the calendar): plus and title in `bodyStrong` `roseText`, 56 pt, the whole row answers |
 | `BrandMark`, `BrandLockup` | The app icon itself, stacked from its own two layers (`BrandMarkRelief` and `BrandMarkFront` in the asset catalog, copies of `BelloHub.icon/Assets/Relief.png` and `Front.png`) over the icon's background (`BrandPalette`: orange `#E84A10` in light and dark, like the icon; ivory "b" `#FAF5EB`) in the rounded square of the icon mask. The 2026-10-11 icon (orange background, ivory "b" with a sage relief) replaced the earlier sage tile. Used on Locked (64 pt), the privacy cover (72 pt) and the lockup. The layers come from raster cut-outs of the approved reference, not vector files. The wordmark is the brand name, never localized, and always left-to-right |
 | `ChoiceCard` | A tappable card for a profession or suggested service: selected is `surface` with a 1.5 pt `selectionInk` outline and an `action` check disc, unselected is flat `sunken`. One element for VoiceOver with the selected trait |
 | `FittingRow` | Buttons side by side only while every label fits on one line, stacked otherwise; `fillsWidth` gives equal halves side by side and full width stacked. Decides by the labels, not the text size, so a word never breaks in the middle ("appointme / nt" on an iPhone 15 Pro at a large size). Follows the reading direction |
@@ -1112,7 +1125,7 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
   open the no-show history; "Online booking stopped" and "Archived" chips open Edit; the Info "Next" tile opens the
   appointment. Each tappable chip carries a chevron and a 44 pt target; the others stay labels.
 - **Client rows (CLI-24)**: native `swipeActions` and the same buttons in a `contextMenu`: Book, Message, Call (Call only
-  with a number that dials). Archived rows have none.
+  with a number that dials). Archived rows have none. Fills from `SwipePalette` (`primary`, `positive`, `calm`).
 - **New client (CLI-18, CLI-19)**: from the Clients tab, "Save and book" (secondary, under Save) saves her and opens New
   appointment over her record. The empty list offers "Share your booking link" (tertiary). The client picker of
   Register visit starts with "New client"; saving her picks her.
@@ -1359,6 +1372,10 @@ states, Personalization has an empty line per list and an error alert for a dupl
 ## Accessibility
 
 - Icon-only buttons have `accessibilityLabel`. Cards combine their children into one element. Touch targets are at least 44×44 pt.
+  A text button answers in its frame, not in its line of text: the `frame(minWidth: Spacing.touchTarget, minHeight:
+  Spacing.touchTarget)` and a `contentShape` go on the label, inside the button (w5-axf2: "Edit", "Book", "Clear",
+  "Select all", the Plan's legal links). The treatment flow and the camera hold every control to 56 pt
+  (`Spacing.gloveTarget`, `.controlSize(.large)` on the flow; `ReachSize.glove` in its audit). Menus are `MenuRow`s.
 - Every string is localized (`SupportFiles/Localizable.xcstrings`, source language `en`, fourteen localizations, see
   `docs/07-LOCALIZATION.md`). Strings no native has read are `needs_review`.
 - Check light and dark, Dynamic Type to AX5, Increase Contrast, Reduce Motion and right-to-left before a feature is done.
@@ -1370,8 +1387,8 @@ states, Personalization has an empty line per list and an error alert for a dupl
   tests can switch it (`AccessibilitySettingsUITests`), read through `EnvironmentValues` so the system setting and the
   hook both count (`AccessibilityOverrides`):
   - **Bold Text** (`-uiBoldText`): the bundled fonts step up a weight (Typography above).
-  - **Button Shapes** (`-uiButtonShapes`, `showsButtonShapes`): `belloTertiary` is underlined; a plain text link built
-    with `.buttonStyle(.plain)` adds `.buttonShapeOutline()` (a `fieldBorder` capsule, 3:1). The other variants already
+  - **Show Borders** (iOS 26's name for Button Shapes; `-uiButtonShapes`, `showsButtonShapes`): `belloTertiary` is
+    underlined; a plain text link built with `.buttonStyle(.plain)` adds `.buttonShapeOutline()` (a `fieldBorder` capsule, 3:1). The other variants already
     have a fill or a border; system styles draw their own shapes.
   - **Differentiate Without Color** (`-uiDifferentiateWithoutColor`, `differentiatesWithoutColor`): `StatusChip` swaps
     its dot for the status symbol (`StatusStyle.symbol`: confirmed `checkmark.circle`, pending `clock`, next up

@@ -7,7 +7,8 @@ import SwiftUI
 
 /// The jobs she opens a record for most, as a client row's swipe actions and long-press menu (CLI-24): a new
 /// appointment, a message and, when the number can be dialed, a call. The same buttons serve both, so the two never
-/// drift apart.
+/// drift apart. The tints are `SwipePalette`'s: the system draws the swipe titles in white, which the brand orange and
+/// the dark-mode text tokens left under 4.5:1.
 struct ClientRowActions: View {
     let clientID: UUID
     let canCall: Bool
@@ -19,18 +20,18 @@ struct ClientRowActions: View {
         Button(action: onBook) {
             Label { Text("clients.row.book") } icon: { Image(icon: .calendar) }
         }
-        .tint(Palette.action)
+        .tint(SwipePalette.primary)
         .accessibilityIdentifier("clients.row.book.\(clientID.uuidString)")
         Button(action: onMessage) {
             Label { Text("clientProfile.message") } icon: { Image(icon: .chat) }
         }
-        .tint(Palette.sageText)
+        .tint(SwipePalette.positive)
         .accessibilityIdentifier("clients.row.message.\(clientID.uuidString)")
         if canCall {
             Button(action: onCall) {
                 Label { Text("clientProfile.call") } icon: { Image(icon: .phone) }
             }
-            .tint(Palette.peachText)
+            .tint(SwipePalette.calm)
             .accessibilityIdentifier("clients.row.call.\(clientID.uuidString)")
         }
     }

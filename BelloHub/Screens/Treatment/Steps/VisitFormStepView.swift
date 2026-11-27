@@ -193,17 +193,24 @@ struct VisitFormStepView: View {
                 Text("treatmentFlow.form.moreFields").font(Typography.bodyStrong).foregroundStyle(Palette.ink)
                 Text(verbatim: viewModel.formatters.number(fields.count))
                     .font(Typography.meta).foregroundStyle(Palette.ink2)
+                Spacer(minLength: 0)
             }
+            .frame(minHeight: Spacing.gloveTarget)
+            .contentShape(Rectangle())
             // On the label: an identifier on the group would replace the fields' own.
             .accessibilityIdentifier("treatmentFlow.form.moreFields")
         }
         .tint(Palette.ink)
     }
 
+    /// A section's disclosure title. The glove-size frame is on the label, so the whole row opens the section, not
+    /// only the line of text (F2-15, a 34 pt target).
     private func sectionLabel(_ title: LocalizedStringKey, identifier: String) -> some View {
         Text(title)
             .font(Typography.section)
             .foregroundStyle(Palette.ink)
+            .frame(maxWidth: .infinity, minHeight: Spacing.gloveTarget, alignment: .leading)
+            .contentShape(Rectangle())
             .accessibilityAddTraits(.isHeader)
             .accessibilityIdentifier(identifier)
     }

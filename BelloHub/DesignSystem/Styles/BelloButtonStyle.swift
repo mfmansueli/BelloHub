@@ -25,6 +25,8 @@ struct BelloButtonStyle: ButtonStyle {
     @Environment(\.motionPolicy) private var policy
     @Environment(\.showsButtonShapes) private var showsButtonShapes
     @Environment(\.differentiatesWithoutColor) private var differentiatesWithoutColor
+    /// `.large` and up give a chip the glove size (the treatment flow sets it, F2-15); the other variants are 56 pt.
+    @Environment(\.controlSize) private var controlSize
 
     func makeBody(configuration: Configuration) -> some View {
         let isPressed = configuration.isPressed
@@ -47,7 +49,7 @@ struct BelloButtonStyle: ButtonStyle {
 
     // MARK: - Label
 
-    /// The label, with what two settings add: Button Shapes underlines the tertiary variant (the only one with no
+    /// The label, with what two settings add: Show Borders underlines the tertiary variant (the only one with no
     /// fill or border, so it would read as plain text), and Differentiate Without Color puts a check before the label
     /// of a selected chip, whose state otherwise rides on its fill and ring color.
     @ViewBuilder
@@ -70,7 +72,8 @@ struct BelloButtonStyle: ButtonStyle {
     }
 
     private var height: CGFloat {
-        isChip ? Spacing.touchTarget : 56
+        guard isChip else { return Spacing.gloveTarget }
+        return controlSize >= .large ? Spacing.gloveTarget : Spacing.touchTarget
     }
 
     private var horizontalPadding: CGFloat {

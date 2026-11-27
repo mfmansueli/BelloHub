@@ -20,9 +20,12 @@ struct PlanLegalSection: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier("plan.legal.renewal")
             ViewThatFits(in: .horizontal) {
-                HStack(spacing: Spacing.md) { links }
+                HStack(spacing: Spacing.xs) { links }
                 VStack(alignment: .leading, spacing: 0) { links }
             }
+            // The links' inner padding (room for the Show Borders outline) reaches into the margin, so their words
+            // still line up with the renewal text above.
+            .padding(.horizontal, -Spacing.row)
             if let errorMessage {
                 Text(verbatim: errorMessage).font(Typography.footnote).foregroundStyle(Palette.coralText)
                     .accessibilityIdentifier("plan.legal.error")
@@ -38,13 +41,19 @@ struct PlanLegalSection: View {
     }
 
     private func link(_ title: LocalizedStringKey, notice: LegalNotice, identifier: String) -> some View {
+        // A plain button answers only where it draws: the shape makes the whole 44 pt frame the target, not the 19 pt
+        // line of text (F2-19).
         Button { onOpen(notice) } label: {
             Text(title)
                 .font(Typography.metaStrong)
                 .foregroundStyle(Palette.roseText)
-                .frame(minHeight: Spacing.touchTarget, alignment: .leading)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.horizontal, Spacing.row)
+                .frame(minWidth: Spacing.touchTarget, minHeight: Spacing.touchTarget, alignment: .leading)
+                .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .buttonShapeOutline()
         .accessibilityAddTraits(.isLink)
         .accessibilityIdentifier(identifier)
     }

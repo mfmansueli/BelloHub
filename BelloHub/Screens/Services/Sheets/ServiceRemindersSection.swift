@@ -46,13 +46,14 @@ struct ServiceRemindersSection: View {
     private var patchHours: some View {
         ListCard(dividerInset: Spacing.md) {
             LabeledFieldRow(label: "services.patch.hours") {
-                Picker(selection: $draft.patchTestHoursBefore) {
+                MenuRow(
+                    title: "services.patch.hours", selection: $draft.patchTestHoursBefore,
+                    value: formatters.duration(minutes: draft.patchTestHoursBefore * 60), showsTitle: false
+                ) {
                     ForEach(hourOptions, id: \.self) { hours in
                         Text(verbatim: formatters.duration(minutes: hours * 60)).tag(hours)
                     }
-                } label: { Text("services.patch.hours") }
-                .pickerStyle(.menu)
-                .tint(Palette.ink)
+                }
                 .accessibilityIdentifier("serviceEditor.patchHoursMenu")
             }
         }

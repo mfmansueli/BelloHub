@@ -120,17 +120,7 @@ struct TagsContentView: View {
                 pendingDeletion = offsets.first.map { viewModel.tags[$0] }
             }
             Button { editor = .add } label: {
-                HStack(spacing: Spacing.row) {
-                    Image(icon: .plus)
-                        .iconFont(17, weight: .semibold)
-                        .iconFrame(20)
-                        .accessibilityHidden(true)
-                    Text("tags.new").font(Typography.bodyStrong)
-                    Spacer(minLength: 0)
-                }
-                .foregroundStyle(Palette.roseText)
-                .frame(minHeight: 56)
-                .contentShape(Rectangle())
+                AddRowLabel(title: "tags.new")
             }
             .buttonStyle(.plain)
             .listRowBackground(Palette.surface)

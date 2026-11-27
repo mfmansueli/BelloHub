@@ -24,8 +24,9 @@ extension EnvironmentValues {
         accessibilityDifferentiateWithoutColor || accessibilityOverrides.differentiateWithoutColor
     }
 
-    /// Button Shapes: text-only buttons get an underline and plain link rows an outline (`BelloButtonStyle`).
-    /// `accessibilityShowBorders` is the iOS 26.1 name of the old `accessibilityShowButtonShapes`.
+    /// Show Borders (Settings > Accessibility > Display & Text Size; iOS 26 renamed Button Shapes to it): text-only
+    /// buttons get an underline and plain link rows an outline (`BelloButtonStyle`). `accessibilityShowBorders` is the
+    /// iOS 26.1 name of the old `accessibilityShowButtonShapes`; the property keeps the old name for the hook.
     var showsButtonShapes: Bool {
         accessibilityShowBorders || accessibilityOverrides.buttonShapes
     }

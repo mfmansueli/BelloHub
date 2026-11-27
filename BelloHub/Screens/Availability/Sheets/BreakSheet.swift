@@ -92,22 +92,18 @@ struct BreakSheet: View {
     // MARK: - Parts
 
     private var appliesRow: some View {
-        HStack {
-            Text("availability.breakSheet.applies").font(Typography.body).foregroundStyle(Palette.ink)
-            Spacer(minLength: Spacing.sm)
-            Picker(selection: $weekday) {
-                Text("availability.breakSheet.everyDay").tag(Int?.none)
-                ForEach(weekdays, id: \.self) { day in
-                    Text(verbatim: formatters.weekdayName(day)).tag(Int?.some(day))
-                }
-            } label: {
-                Text("availability.breakSheet.applies")
+        MenuRow(
+            title: "availability.breakSheet.applies", selection: $weekday,
+            value: weekday.map { formatters.weekdayName($0) }
+                ?? LocalizedStringResource("availability.breakSheet.everyDay").resolved(in: locale),
+            titleFont: Typography.body
+        ) {
+            Text("availability.breakSheet.everyDay").tag(Int?.none)
+            ForEach(weekdays, id: \.self) { day in
+                Text(verbatim: formatters.weekdayName(day)).tag(Int?.some(day))
             }
-            .pickerStyle(.menu)
-            .tint(Palette.roseText)
-            .accessibilityIdentifier("availability.breakSheet.appliesPicker")
         }
-        .frame(minHeight: Spacing.touchTarget)
+        .accessibilityIdentifier("availability.breakSheet.appliesPicker")
     }
 
     private func deleteButton(_ index: Int) -> some View {

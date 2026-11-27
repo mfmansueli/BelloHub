@@ -16,13 +16,15 @@ struct TimelineBookingRow: View {
     var onRecord: (() -> Void)?
     @Environment(\.locale) private var locale
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    /// The icon column, scaled with the row's text with no AX3 cap: the icon sits in the line it belongs to.
+    @ScaledMetric(relativeTo: .subheadline) private var iconColumn: CGFloat = 28
 
     var body: some View {
         HStack(alignment: .center, spacing: Spacing.row) {
             Image(icon: icon)
-                .iconFont(15, weight: .medium)
+                .font(Typography.metaStrong)
                 .foregroundStyle(iconColor)
-                .iconFrame(width: 28)
+                .frame(width: iconColumn)
                 .accessibilityHidden(true)
             // At accessibility sizes the fill-in chip goes under the text, so neither is squeezed; otherwise the chip
             // keeps its own width and the day and service wrap beside it.

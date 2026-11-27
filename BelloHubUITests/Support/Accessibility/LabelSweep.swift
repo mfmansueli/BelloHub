@@ -106,7 +106,9 @@ enum LabelSweep {
         _ frame: CGRect, type: XCUIElement.ElementType, identifier: String, in window: CGRect
     ) -> Bool {
         guard type == .button, identifier.isEmpty, !window.isEmpty else { return false }
-        let grabber = abs(frame.width - 100) < 2 && abs(frame.height - 24) < 2 && abs(frame.midX - window.midX) < 2
+        // The grabber is 100 x 24 on a 402 pt screen and 95 x 23 on the iPhone 17e (390 pt).
+        let grabber = (93...102).contains(frame.width) && (22...26).contains(frame.height)
+            && abs(frame.midX - window.midX) < 2
         let nearEdge = frame.minX - window.minX < 60 || window.maxX - frame.maxX < 60
         let grip = (20...30).contains(frame.width) && frame.height >= 43 && nearEdge
         return grabber || grip

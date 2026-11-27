@@ -71,7 +71,8 @@ struct ImportChooseView: View {
             Button { viewModel.toggleAll() } label: {
                 Text(viewModel.allSelected ? "import.clearAll" : "import.selectAll")
                     .font(Typography.metaStrong).foregroundStyle(Palette.roseText)
-                    .frame(minHeight: Spacing.touchTarget)
+                    .frame(minWidth: Spacing.touchTarget, minHeight: Spacing.touchTarget)
+                    .contentShape(Rectangle())
             }
             .accessibilityIdentifier("importClients.selectAllButton")
         }

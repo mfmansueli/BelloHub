@@ -102,13 +102,14 @@ struct AddOnEditorSheet: View {
                     .accessibilityIdentifier("addOnEditor.priceField")
                 }
                 LabeledFieldRow(label: "addOns.editor.extraTime") {
-                    Picker(selection: $draft.minutes) {
+                    MenuRow(
+                        title: "addOns.editor.extraTime", selection: $draft.minutes, value: extra(draft.minutes),
+                        showsTitle: false
+                    ) {
                         ForEach(AddOnRules.minuteOptions(including: draft.minutes), id: \.self) { minutes in
                             Text(verbatim: extra(minutes)).tag(minutes)
                         }
-                    } label: { Text("addOns.editor.extraTime") }
-                    .pickerStyle(.menu)
-                    .tint(Palette.ink)
+                    }
                     .accessibilityIdentifier("addOnEditor.minutesMenu")
                 }
             }

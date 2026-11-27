@@ -170,7 +170,11 @@ final class BookingSetupAuditUITests: XCTestCase {
         XCTAssertTrue(app.scrollUntilExists(app.buttons["bookingSettings.stopButton"]), "\(tag) stop")
         app.tapButton("bookingSettings.stopButton")
         XCTAssertTrue(app.buttons["bookingSettings.stopConfirmButton"].waitForExistence(timeout: 5), "\(tag) confirm")
-        try audit(app, "\(tag) stop confirmation")
+        // The system's confirmation dialog over the booking page: its title is the system's, drawn without a heading
+        // trait (no SwiftUI modifier reaches it), and the page under it keeps its own heading (F2-12).
+        var dialog = AuditOptions()
+        dialog.needsHeader = false
+        try audit(app, "\(tag) stop confirmation", dialog)
         app.tapButton("bookingSettings.stopConfirmButton")
         XCTAssertTrue(app.element("bookingSettings.notOnline").waitForExistence(timeout: 8), "\(tag) stopped")
     }
@@ -229,7 +233,7 @@ final class BookingSetupAuditUITests: XCTestCase {
 
     /// Every audit type but pixel contrast, the label sweep, the reach check and the header check, with the false
     /// positives every suite shares (`XCUIApplication.auditAccessibility`, `AuditIssueFilter`).
-    private func audit(_ app: XCUIApplication, _ screen: String) throws {
-        try app.auditAccessibility(screen)
+    private func audit(_ app: XCUIApplication, _ screen: String, _ options: AuditOptions = AuditOptions()) throws {
+        try app.auditAccessibility(screen, options)
     }
 }

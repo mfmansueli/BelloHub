@@ -7,7 +7,7 @@ import XCTest
 
 /// The common tasks of accessibility-excellence.md section 2.0 (T3 today and a visit, T4 a new appointment, T5
 /// reschedule, cancel and no-show, T7 a client, T9 a booking request and a waitlist offer) under each display setting
-/// the app reads through a launch hook: Bold Text, Button Shapes, Prefer Cross-Fade, Dim Flashing Lights,
+/// the app reads through a launch hook: Bold Text, Show Borders, Prefer Cross-Fade, Dim Flashing Lights,
 /// Differentiate Without Color, Increase Contrast, Reduce Motion and Dark Mode (`SupportFiles/LaunchOptions.swift`;
 /// what each hook changes belongs to the DesignSystem slice, AX-D). Each task uses only what Voice Control, Switch
 /// Control and AssistiveTouch with Dwell can do: taps, typing, menus and scrolling, never a swipe action, a drag or a

@@ -35,13 +35,14 @@ struct ServiceBasicsSection: View {
                     .accessibilityIdentifier("serviceEditor.priceField")
                 }
                 LabeledFieldRow(label: "onb.service.duration") {
-                    Picker(selection: $draft.minutes) {
+                    MenuRow(
+                        title: "onb.service.duration", selection: $draft.minutes,
+                        value: formatters.minutes(draft.minutes), showsTitle: false
+                    ) {
                         ForEach(ServiceRules.durationOptions(including: draft.minutes), id: \.self) { minutes in
                             Text(verbatim: formatters.minutes(minutes)).tag(minutes)
                         }
-                    } label: { Text("onb.service.duration") }
-                    .pickerStyle(.menu)
-                    .tint(Palette.ink)
+                    }
                     .accessibilityIdentifier("serviceEditor.durationMenu")
                 }
             }
