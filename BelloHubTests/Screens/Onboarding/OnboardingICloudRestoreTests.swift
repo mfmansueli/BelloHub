@@ -57,7 +57,7 @@ struct OnboardingICloudRestoreTests {
 
         let watching = Task { await rig.model.watchForRecordsFromICloud(every: .milliseconds(20)) }
         try await rig.repository.save(makeProfile())
-        #expect(await Wait.until { await rig.model.recordsFromICloud })
+        #expect(await Wait.untilMain { rig.model.recordsFromICloud })
         await watching.value
         #expect(!rig.model.looksForRecordsInICloud)
 
