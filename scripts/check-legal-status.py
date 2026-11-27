@@ -77,9 +77,6 @@ LEGAL_REQUIRED = {
 # Phrases a style rule of scripts/check-strings.py would flag but that are correct in a legal text.
 LEGAL_EXEMPT = {
     "pt-PT": [r"\bsalvo se\b"],  # "salvo se a lei o exigir": the legal "unless", not the pt-BR "saved"
-    # LANG-18 arrived after the hi 2026-11 texts were in force; accepted versions are not rewritten. Remove this line
-    # when the next legal version (wave 5 LG-01) says प्रतीक्षा सूची.
-    "hi": [r"वेटलिस्ट"],
 }
 OPERATOR_JSON = os.path.join(ROOT, "Config", "Legal", "operator.json")
 OPERATOR_SWIFT = os.path.join(ROOT, "BelloHub", "Models", "Legal", "LegalOperator.swift")

@@ -50,24 +50,36 @@ reviewer starts from the right places and nobody mistakes a draft for a finished
 1. **Operator identity and law.** `{{OPERATOR_NAME}}`, `{{OPERATOR_ADDRESS}}` and `{{OPERATOR_EMAIL}}` are filled from
    `Config/Legal/operator.json` (H17-operator, 2026-11-25): Appolium Labs (Iago Xavier de Lima), Italy. The governing-law
    clause points to "the place where we are established". The operator is in the EU, so no EU representative (GDPR
-   art. 27) applies; a UK representative and a data protection contact may still be required.
+   art. 27) applies. **UK (D81, 2026-11-26):** the UK opens with the booking page and no UK representative; the owner
+   accepts the risk and appoints one if UK use grows, so no text names or implies one. The address stays "Italia" (D84);
+   a full postal address is the owner's to give (it is also what a German *Impressum* needs, point 8).
 2. **Roles.** The drafts treat the professional as controller and Bello Hub as processor for client data, and Bello Hub as
    controller of the professional's account. Confirm this split, especially for the booking pages shown to clients.
 3. **Minors.** The product says clients are 18 or older; for a minor the form records the young person's name and the
    guardian's consent is collected by the professional in person (D55). Ages of digital and health consent differ by
-   country (13 to 18). Confirm the cut-off per market.
+   country (13 to 18). **Drafted in `2026-12` (D100, O14):** each privacy policy names its markets' age (UK 13, IE 16,
+   AU and NZ no fixed age, ZA 18; DE 16, AT 14, CH none, judgment; PT 13, ES 14, IT 14, FR 15 as before; BR 12 for a
+   child under the LGPD; MX, TR, ID, IN, SA 18; AE the age of majority; es-419 "most countries 18, some laws earlier"),
+   and the product rule stays: clients 18 or older, a parent or guardian books for anyone younger. Confirm each age.
 4. **Time limits we state.** 30 days for access/deletion answers (Brazil's LGPD art. 19 says 15 days for the full
    declaration; Mexico's LFPDPPP says 20 business days; both are written into those drafts), 72 hours for breach notice
-   from processor to controller, 7 days booking retention, 30 days sealed health-form retention. Confirm against local rules.
+   from processor to controller, 7 days booking retention, 30 days sealed health-form retention. **The app's "answer by" date (D99):** BR 15 days, EU/EEA and UK one month,
+   TR, SA, CH, IN and US 30 days, MX 20 business days, ID 3 days; none for AE, the other Latin American countries, AU, NZ,
+   ZA. Confirm against local rules.
 5. **Health and sensitive data.** The product design keeps clinical data off the servers, so most transfer and
    localisation rules should not bite, but check: Saudi Arabia and the UAE (health-data localisation rules), Turkey
-   (explicit consent for cross-border transfer, VERBIS registration for the professional), India (DPDP transfer
+   (since the 2024 amendment of KVKK art. 9, transfers abroad rest on the Board's standard contract, notified to the
+   Authority within five business days; the tr `2026-12` texts say so and offer to sign it with the professional on
+   request: confirm the operator is ready to sign it and who notifies; VERBIS registration for the professional), India (DPDP transfer
    restrictions), Indonesia (transfer conditions), and US state health-data laws (Washington, Nevada, Connecticut).
-6. **United States.** The `en` terms say Bello Hub is not designed to be a HIPAA business associate. Confirm, and decide
-   whether to publish a "Notice at collection" and a "Do not sell or share" statement as separate pages.
+6. **United States.** The `en` terms say Bello Hub is not designed to be a HIPAA business associate. Confirm. **Decided in `2026-12`
+   (D100):** the notice at collection is section 14 of the en privacy policy and a paragraph of the en client notice,
+   which the booking page shows where the data is collected; "Do not sell or share" is a statement there (nothing is sold
+   or shared, so there is nothing to opt out of), not a separate page.
 7. **Consumer rules for the subscription.** Apple handles billing. Check consumer-law disclosures per market (price
    including taxes, renewal and cancellation wording, the limit explainer "Your first 10 client registrations are free").
-8. **Website obligations.** Some countries require an imprint (Germany, Austria: Impressum) or a cookie notice. The
+8. **Website obligations.** Some countries require an imprint (Germany, Austria: Impressum) or a cookie notice. Not
+   written in `2026-12`: an *Impressum* needs the operator's full postal address, which the owner has not given (D84). The
    booking pages store no cookies today; check again if that changes.
 9. **Translations.** All 14 localizations were written by Claude Code, none reviewed by a native reader or a lawyer
    (owner decisions D40 and D41). Legal terms in Hindi, Arabic, Turkish and Indonesian especially need a local pass.
@@ -83,20 +95,31 @@ reviewer starts from the right places and nobody mistakes a draft for a finished
     Gmail account may not carry a data processing agreement) or move the inbox to a service that does.
 14. **Resend.** A US company, configured on its EU region. Confirm its DPA and transfer safeguards for any access from
     outside the EU.
-15. **Mexico's authority.** INAI was dissolved in 2025 and its data protection duties moved to a federal ministry; the
-    es-MX drafts do not name an authority. Confirm the current one and add it.
-16. **"Backups age out shortly after."** The texts say server backups expire soon after an account deletion. The
-    database's recovery window (point-in-time recovery, export schedules) has not been verified for the dev project;
-    confirm the number, then the texts can state it.
+15. **Mexico's authority.** INAI was dissolved in 2025 and its data protection duties moved to the Secretaría
+    Anticorrupción y Buen Gobierno; the es-MX `2026-12` texts name it (privacy policy section 12, data requests). Confirm.
+16. **Backups window.** The `2026-12` privacy policies say server backups age out within 7 days after a deletion:
+    Firestore point-in-time recovery keeps 7 days and is to be turned on in the production project (docs/14 H4; the dev
+    project has it off, so no backup exists there), and Cloud Storage's soft delete keeps 7 days by default. If scheduled
+    Firestore backups with a longer retention are ever added, the number changes with a new version.
 17. **Reply-to.** Because replies reach the operator, not the professional, Bello Hub may receive client messages it
     does not need. The texts say so and point the client to WhatsApp; confirm the role for those messages (we read them
     only to forward or answer support questions).
-18. **Indonesian and Indian answer times.** The id data-requests text says the professional answers "within the time the
-    PDP Law sets" without a number; the hi text keeps 30 days. Confirm both against local rules (DPDP Rules 2025).
+18. **Indonesian and Indian answer times.** The id `2026-12` data-requests text says 3 x 24 hours for a copy or a
+    correction (UU PDP arts. 30 and 32); the hi text keeps 30 days, inside the DPDP Rules 2025's 90 days for grievances
+    (most of the Rules apply from 2027). Confirm both.
 19. **German form of address.** The legal texts use *Sie* to the professional and to clients, as German contracts do,
     while the app speaks *du* to her. **Confirmed by the translator (2026-11-25, LEGAL-REG, docs/07 section 4.6):** every
     legal text uses the language's client address, which is also its contract register (de *Sie*, id *Anda*; the other
     languages match the app); `scripts/check-legal-status.sh` checks it. Notes: docs/agent-notes/w3-lang.md.
+
+**Wave 5 LG-01 (2026-11-27): version `2026-12` where a text in use changed (D100).** Twenty files, English first:
+the privacy policy in all fourteen localizations (the backups window as a number, 7 days; O14 ages; es-MX names the
+Secretaría Anticorrupción y Buen Gobierno; tr the KVKK standard contract; en the US notice at collection and "do not
+sell or share"; hi *प्रतीक्षा सूची*, LANG-18; pt-PT *página de marcações*, es *páginas de reservas*), the terms in pt-PT,
+es (glossary words) and tr (KVKK standard contract, section 7.11), the en client notice (notice at collection) and the
+data requests in es-MX (the authority) and id (3 x 24 hours). The other files stay `2026-11`: nothing in them changed.
+Still true to this build: records on the iPhone and in its backup, no iCloud copy (D2), the backup key optional (D63, so
+already in `2026-11`). docs/agent-notes/w5-lg1.md lists the sentences that change if iCloud sync ships.
 
 **Wave 5 AX-S (2026-11-26): `accessibility-statement`, version `2026-11`, in all fourteen localizations (D95).** The
 public statement at `bellohub.app/accessibility`: the goal (WCAG 2.2 AA, EN 301 549 as the reference, some AAA points),
@@ -110,39 +133,39 @@ language and register); the web shows it, the app does not bundle it. The terms 
 | Document | Localization | Region set | Version | Status | Framework |
 |---|---|---|---|---|---|
 | terms-dpa | pt-BR | Brazil | 2026-11 | draft | LGPD (Lei 13.709/2018) |
-| terms-dpa | pt-PT | Portugal | 2026-11 | draft | RGPD + Lei 58/2019 |
+| terms-dpa | pt-PT | Portugal | 2026-12 | draft | RGPD + Lei 58/2019 |
 | terms-dpa | es-MX | Mexico | 2026-11 | draft | LFPDPPP |
 | terms-dpa | es-419 | Latin America (AR, CO, CL, PE and others) | 2026-11 | draft | National data protection laws (Ley 25.326 AR, Ley 1581 CO, Ley 21.719 CL, Ley 29.733 PE) |
-| terms-dpa | es | Spain | 2026-11 | draft | RGPD + LOPDGDD |
+| terms-dpa | es | Spain | 2026-12 | draft | RGPD + LOPDGDD |
 | terms-dpa | en | United States | 2026-11 | draft | State privacy laws (CCPA/CPRA, Washington My Health My Data Act and others) |
 | terms-dpa | en-GB | United Kingdom, Ireland, Australia, New Zealand, South Africa | 2026-11 | draft | UK GDPR + DPA 2018; GDPR (IE); Privacy Act 1988 (AU); Privacy Act 2020 (NZ); POPIA (ZA) |
 | terms-dpa | it | Italy | 2026-11 | draft | GDPR + Codice Privacy |
 | terms-dpa | fr | France | 2026-11 | draft | RGPD + Loi Informatique et Libertés |
 | terms-dpa | de | Germany, Austria, Switzerland | 2026-11 | draft | DSGVO + BDSG (DE); DSG (AT); revDSG (CH) |
-| terms-dpa | tr | Turkey | 2026-11 | draft | KVKK (Law 6698) |
+| terms-dpa | tr | Turkey | 2026-12 | draft | KVKK (Law 6698) |
 | terms-dpa | id | Indonesia | 2026-11 | draft | PDP Law (Law 27/2022) |
 | terms-dpa | hi | India | 2026-11 | draft | DPDP Act 2023 |
 | terms-dpa | ar | Saudi Arabia, United Arab Emirates | 2026-11 | draft | PDPL (SA); Federal Decree-Law 45/2021 (AE) |
-| privacy-policy | pt-BR | Brazil | 2026-11 | draft | LGPD (Lei 13.709/2018) |
-| privacy-policy | pt-PT | Portugal | 2026-11 | draft | RGPD + Lei 58/2019 |
-| privacy-policy | es-MX | Mexico | 2026-11 | draft | LFPDPPP |
-| privacy-policy | es-419 | Latin America (AR, CO, CL, PE and others) | 2026-11 | draft | National data protection laws (Ley 25.326 AR, Ley 1581 CO, Ley 21.719 CL, Ley 29.733 PE) |
-| privacy-policy | es | Spain | 2026-11 | draft | RGPD + LOPDGDD |
-| privacy-policy | en | United States | 2026-11 | draft | State privacy laws (CCPA/CPRA, Washington My Health My Data Act and others) |
-| privacy-policy | en-GB | United Kingdom, Ireland, Australia, New Zealand, South Africa | 2026-11 | draft | UK GDPR + DPA 2018; GDPR (IE); Privacy Act 1988 (AU); Privacy Act 2020 (NZ); POPIA (ZA) |
-| privacy-policy | it | Italy | 2026-11 | draft | GDPR + Codice Privacy |
-| privacy-policy | fr | France | 2026-11 | draft | RGPD + Loi Informatique et Libertés |
-| privacy-policy | de | Germany, Austria, Switzerland | 2026-11 | draft | DSGVO + BDSG (DE); DSG (AT); revDSG (CH) |
-| privacy-policy | tr | Turkey | 2026-11 | draft | KVKK (Law 6698) |
-| privacy-policy | id | Indonesia | 2026-11 | draft | PDP Law (Law 27/2022) |
-| privacy-policy | hi | India | 2026-11 | draft | DPDP Act 2023 |
-| privacy-policy | ar | Saudi Arabia, United Arab Emirates | 2026-11 | draft | PDPL (SA); Federal Decree-Law 45/2021 (AE) |
+| privacy-policy | pt-BR | Brazil | 2026-12 | draft | LGPD (Lei 13.709/2018) |
+| privacy-policy | pt-PT | Portugal | 2026-12 | draft | RGPD + Lei 58/2019 |
+| privacy-policy | es-MX | Mexico | 2026-12 | draft | LFPDPPP |
+| privacy-policy | es-419 | Latin America (AR, CO, CL, PE and others) | 2026-12 | draft | National data protection laws (Ley 25.326 AR, Ley 1581 CO, Ley 21.719 CL, Ley 29.733 PE) |
+| privacy-policy | es | Spain | 2026-12 | draft | RGPD + LOPDGDD |
+| privacy-policy | en | United States | 2026-12 | draft | State privacy laws (CCPA/CPRA, Washington My Health My Data Act and others) |
+| privacy-policy | en-GB | United Kingdom, Ireland, Australia, New Zealand, South Africa | 2026-12 | draft | UK GDPR + DPA 2018; GDPR (IE); Privacy Act 1988 (AU); Privacy Act 2020 (NZ); POPIA (ZA) |
+| privacy-policy | it | Italy | 2026-12 | draft | GDPR + Codice Privacy |
+| privacy-policy | fr | France | 2026-12 | draft | RGPD + Loi Informatique et Libertés |
+| privacy-policy | de | Germany, Austria, Switzerland | 2026-12 | draft | DSGVO + BDSG (DE); DSG (AT); revDSG (CH) |
+| privacy-policy | tr | Turkey | 2026-12 | draft | KVKK (Law 6698) |
+| privacy-policy | id | Indonesia | 2026-12 | draft | PDP Law (Law 27/2022) |
+| privacy-policy | hi | India | 2026-12 | draft | DPDP Act 2023 |
+| privacy-policy | ar | Saudi Arabia, United Arab Emirates | 2026-12 | draft | PDPL (SA); Federal Decree-Law 45/2021 (AE) |
 | client-notice | pt-BR | Brazil | 2026-11 | draft | LGPD (Lei 13.709/2018) |
 | client-notice | pt-PT | Portugal | 2026-11 | draft | RGPD + Lei 58/2019 |
 | client-notice | es-MX | Mexico | 2026-11 | draft | LFPDPPP |
 | client-notice | es-419 | Latin America (AR, CO, CL, PE and others) | 2026-11 | draft | National data protection laws (Ley 25.326 AR, Ley 1581 CO, Ley 21.719 CL, Ley 29.733 PE) |
 | client-notice | es | Spain | 2026-11 | draft | RGPD + LOPDGDD |
-| client-notice | en | United States | 2026-11 | draft | State privacy laws (CCPA/CPRA, Washington My Health My Data Act and others) |
+| client-notice | en | United States | 2026-12 | draft | State privacy laws (CCPA/CPRA, Washington My Health My Data Act and others) |
 | client-notice | en-GB | United Kingdom, Ireland, Australia, New Zealand, South Africa | 2026-11 | draft | UK GDPR + DPA 2018; GDPR (IE); Privacy Act 1988 (AU); Privacy Act 2020 (NZ); POPIA (ZA) |
 | client-notice | it | Italy | 2026-11 | draft | GDPR + Codice Privacy |
 | client-notice | fr | France | 2026-11 | draft | RGPD + Loi Informatique et Libertés |
@@ -195,7 +218,7 @@ language and register); the web shows it, the app does not bundle it. The terms 
 | consent-guardian | ar | Saudi Arabia, United Arab Emirates | 2026-10 | draft | PDPL (SA); Federal Decree-Law 45/2021 (AE) |
 | data-requests | pt-BR | Brazil | 2026-11 | draft | LGPD (Lei 13.709/2018) |
 | data-requests | pt-PT | Portugal | 2026-11 | draft | RGPD + Lei 58/2019 |
-| data-requests | es-MX | Mexico | 2026-11 | draft | LFPDPPP |
+| data-requests | es-MX | Mexico | 2026-12 | draft | LFPDPPP |
 | data-requests | es-419 | Latin America (AR, CO, CL, PE and others) | 2026-11 | draft | National data protection laws (Ley 25.326 AR, Ley 1581 CO, Ley 21.719 CL, Ley 29.733 PE) |
 | data-requests | es | Spain | 2026-11 | draft | RGPD + LOPDGDD |
 | data-requests | en | United States | 2026-11 | draft | State privacy laws (CCPA/CPRA, Washington My Health My Data Act and others) |
@@ -204,7 +227,7 @@ language and register); the web shows it, the app does not bundle it. The terms 
 | data-requests | fr | France | 2026-11 | draft | RGPD + Loi Informatique et Libertés |
 | data-requests | de | Germany, Austria, Switzerland | 2026-11 | draft | DSGVO + BDSG (DE); DSG (AT); revDSG (CH) |
 | data-requests | tr | Turkey | 2026-11 | draft | KVKK (Law 6698) |
-| data-requests | id | Indonesia | 2026-11 | draft | PDP Law (Law 27/2022) |
+| data-requests | id | Indonesia | 2026-12 | draft | PDP Law (Law 27/2022) |
 | data-requests | hi | India | 2026-11 | draft | DPDP Act 2023 |
 | data-requests | ar | Saudi Arabia, United Arab Emirates | 2026-11 | draft | PDPL (SA); Federal Decree-Law 45/2021 (AE) |
 | accessibility-statement | pt-BR | All markets | 2026-11 | draft | WCAG 2.2 level AA (EN 301 549 V4.1.1 as the reference) |
