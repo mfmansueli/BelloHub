@@ -69,7 +69,9 @@ shows). The flash's Large Content Viewer reuses `treatmentFlow.camera.flash`.
 
 ## Tests
 
-- `scripts/test.sh fast`: 3377 passed (before the merge; rerun after it, see the final report).
+- `scripts/test.sh fast`: 3377 passed before the merges; **3391 passed, 0 warnings** after merging flow-completeness
+  (T7a and AX-F1, ece5b63a).
+- AccessibilityAuditRulesTests after the 390 pt sweep rules: 22 passed (iPhone 17e).
 - One batched `scripts/test.sh only` in report mode (`TEST_RUNNER_AUDIT_REPORT=1`), on the **iPhone 17e** (the iPhone 17
   was busy with another worktree's run and failed twice with "Timed out waiting for AX loaded notification"):
   AccessibilityAuditRulesTests, ClientsUITests, MoreUITests, TreatmentFlowUITests, ClientsAudit / MoreAudit /
