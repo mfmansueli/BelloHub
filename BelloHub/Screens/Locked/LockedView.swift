@@ -16,6 +16,9 @@ struct LockedView: View {
     @Environment(RecoveryKeyService.self) private var recoveryKey: RecoveryKeyService?
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.openURL) private var openURL
+    @Environment(ToastService.self) private var toasts: ToastService?
+    @Environment(BookingSyncService.self) private var bookingSync: BookingSyncService?
+    @Environment(SessionService.self) private var session: SessionService?
     @State private var didAutoPrompt = false
     @State private var showsRestore = false
     @State private var showsWayOut = false
@@ -45,12 +48,15 @@ struct LockedView: View {
                 .accessibilityIdentifier("locked.help.signOutButton")
             Button(role: .cancel) {} label: { Text("common.cancel") }
         } message: {
-            Text(LocalizedStringResource(
-                "locked.help.message",
-                defaultValue: """
-                    Signing out keeps your records on this iPhone, still protected. \
-                    For help, write to \(SupportContact.email).
-                    """
+            Text(verbatim: SignOutWarning.message(
+                String(interface: LocalizedStringResource(
+                    "locked.help.message",
+                    defaultValue: """
+                        Signing out keeps your records on this iPhone, still protected. \
+                        For help, write to \(SupportContact.email).
+                        """
+                )),
+                unsentChanges: unsentChanges
             ))
         }
         .task(id: scenePhase) {
@@ -145,10 +151,22 @@ struct LockedView: View {
         }
     }
 
+    /// Her changes still waiting for the server, which signing out deletes (toasts.md E16).
+    private var unsentChanges: Int {
+        guard let bookingSync, let userID = session?.user?.id else { return 0 }
+        return bookingSync.unsentChangeCount(userID: userID)
+    }
+
     private func writeToSupport() {
         let subject = String(interface: LocalizedStringResource("help.mail.supportSubject"))
-        guard let url = SupportContact.mailURL(subject: subject) else { return }
-        openURL(url)
+        guard let url = SupportContact.mailURL(subject: subject) else {
+            toasts?.show(SupportContact.mailFailedText, kind: .problem)
+            return
+        }
+        // No mail app took the link (an iPhone without Mail): the address is in the dialog's words to copy.
+        openURL(url) { accepted in
+            if !accepted { toasts?.show(SupportContact.mailFailedText, kind: .problem) }
+        }
     }
 
     private func failureNotice(_ failure: UnlockFailure) -> some View {

@@ -146,6 +146,11 @@ final class BookingSyncService: LinkVisitChangeReporting {
     }
 
     var isListening: Bool { userID != nil }
+    /// Her changes still waiting for the server, which sign-out would delete (`OutboundQueue.unsentChangeCount`).
+    func unsentChangeCount(userID: String) -> Int {
+        queue.unsentChangeCount(userID: userID)
+    }
+
     /// Sign-out: the cache and the queue of that user leave the phone.
     func clearForSignOut(userID: String) {
         defaults.removeObject(forKey: Self.key(userID))

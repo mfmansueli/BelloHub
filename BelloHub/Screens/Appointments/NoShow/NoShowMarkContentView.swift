@@ -179,6 +179,7 @@ struct NoShowMarkContentView: View {
         ScrollView {
             VStack(spacing: Spacing.lg) {
                 SuccessSeal().padding(.top, Spacing.xl)
+                    .announcesScreen(done.forgiven ? "noShowMark.done.excused" : "noShowMark.done.counted")
                 Text(done.forgiven ? "noShowMark.done.excused" : "noShowMark.done.counted")
                     .font(Typography.title).foregroundStyle(Palette.ink)
                     .multilineTextAlignment(.center)

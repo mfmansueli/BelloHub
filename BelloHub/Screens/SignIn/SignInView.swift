@@ -24,14 +24,14 @@ struct SignInView: View {
 
     init(
         mode: SignInMode, session: SessionService, regions: RegionCatalog, initialRegion: RegionPreset,
-        onSignedIn: @escaping @MainActor () async -> Void, onBack: @escaping () -> Void,
+        toasts: ToastService? = nil, onSignedIn: @escaping @MainActor () async -> Void, onBack: @escaping () -> Void,
         onSwitchMode: @escaping () -> Void
     ) {
         self.mode = mode
         self.onBack = onBack
         self.onSwitchMode = onSwitchMode
         _viewModel = State(initialValue: SignInViewModel(
-            session: session, catalog: regions, initialRegion: initialRegion, onSignedIn: onSignedIn
+            session: session, catalog: regions, initialRegion: initialRegion, toasts: toasts, onSignedIn: onSignedIn
         ))
         _appleSignIn = State(initialValue: AppleSignInViewModel(session: session, onSignedIn: onSignedIn))
     }

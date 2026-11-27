@@ -13,6 +13,8 @@ struct AccountContentView: View {
 
     @Environment(\.locale) private var locale
     @Environment(BookingSetupService.self) private var bookingSetup
+    @Environment(BookingSyncService.self) private var bookingSync: BookingSyncService?
+    @Environment(SessionService.self) private var session: SessionService?
 
     init(profile: ProfileService, account: AccountService, session: SessionService, onSignOut: @escaping () -> Void) {
         _viewModel = State(initialValue: AccountViewModel(
@@ -53,7 +55,11 @@ struct AccountContentView: View {
                 .accessibilityIdentifier("account.signOutConfirmButton")
             Button(role: .cancel) {} label: { Text("common.cancel") }
         } message: {
-            Text("more.signOut.confirmMessage")
+            // TS-06 (E16): the changes sign-out would delete are counted here; the words are `SignOutWarning`'s.
+            Text(verbatim: SignOutWarning.message(
+                String(interface: LocalizedStringResource("more.signOut.confirmMessage")),
+                unsentChanges: session?.user.map { bookingSync?.unsentChangeCount(userID: $0.id) ?? 0 } ?? 0
+            ))
         }
         .sheet(isPresented: deletionSheetBinding) {
             DeleteAccountSheet(viewModel: viewModel)

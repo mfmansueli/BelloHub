@@ -259,7 +259,11 @@ extension RootView {
     private var stage: some View {
         if !vault.isAvailable {
             // Try again (ENTRY-08): once the store opens, the launch path runs again so her profile loads from it.
-            StorageUnavailableView { if vault.reopen() { await model.start() } }
+            StorageUnavailableView {
+                guard vault.reopen() else { return false }
+                await model.start()
+                return true
+            }
         } else {
             switch model.stage {
             case .loading:
@@ -275,7 +279,7 @@ extension RootView {
                 }
             case .signIn(let mode):
                 SignInView(
-                    mode: mode, session: session, regions: regions, initialRegion: initialRegion,
+                    mode: mode, session: session, regions: regions, initialRegion: initialRegion, toasts: toasts,
                     onSignedIn: { await model.didSignIn() }, onBack: model.backToWelcome,
                     onSwitchMode: { model.choose(mode == .create ? .existing : .create) }
                 )
@@ -321,7 +325,7 @@ extension RootView {
         MainView(onSignOut: { Task { await model.signOut() } })
             .id(language.localization)
             .sheet(isPresented: expiryPromptPresented) {
-                SessionExpiredSheet(session: session, onNotNow: session.dismissExpiryPrompt)
+                SessionExpiredSheet(session: session, toasts: toasts, onNotNow: session.dismissExpiryPrompt)
             }
     }
 

@@ -23,4 +23,10 @@ enum SupportContact {
             + (body.map { [URLQueryItem(name: "body", value: $0)] } ?? [])
         return components.url
     }
+
+    /// The problem toast when no mail app took the link (an iPhone without Mail): the address stays on screen to copy
+    /// (toasts.md E13). One owner for every "Write to support" button.
+    static var mailFailedText: String {
+        String(interface: LocalizedStringResource("toast.support.mailFailed", defaultValue: "Couldn't open Mail"))
+    }
 }

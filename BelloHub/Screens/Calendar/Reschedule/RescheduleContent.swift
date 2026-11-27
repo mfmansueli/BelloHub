@@ -117,7 +117,7 @@ struct RescheduleContent: View {
     private func movedView(_ moved: Appointment) -> some View {
         VStack(spacing: Spacing.md) {
             Spacer(minLength: Spacing.lg)
-            SuccessSeal(size: 72)
+            SuccessSeal(size: 72).announcesScreen("reschedule.done.title")
             Text("reschedule.done.title")
                 .font(Typography.title).foregroundStyle(Palette.ink)
                 .accessibilityAddTraits(.isHeader)

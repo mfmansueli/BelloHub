@@ -72,7 +72,7 @@ struct BlockTimeContent: View {
     /// Edit mode: the block was removed, so the time can be booked again.
     private var removed: some View {
         VStack(spacing: Spacing.md) {
-            SuccessSeal(size: 72).padding(.top, Spacing.lg)
+            SuccessSeal(size: 72).padding(.top, Spacing.lg).announcesScreen("blockTime.removed.title")
             Text("blockTime.removed.title")
                 .font(Typography.title).foregroundStyle(Palette.ink)
                 .accessibilityAddTraits(.isHeader)

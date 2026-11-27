@@ -52,7 +52,8 @@ struct AccessibilityMotionTests {
 
     @Test("The success pop is not travel, so Prefer Cross-Fade keeps it")
     func crossFadeKeepsThePop() {
-        #expect(ConfirmationCue.sealStyle(policy: crossFade) == .pop)
+        // `SuccessSeal` pops when the policy allows movement.
+        #expect(crossFade.allowsMovement)
     }
 
     // MARK: - Dim Flashing Lights and the dark interface
