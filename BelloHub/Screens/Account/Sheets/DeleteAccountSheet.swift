@@ -40,6 +40,7 @@ struct DeleteAccountSheet: View {
                     ToolbarItem(placement: .cancellationAction) {
                         Button { viewModel.send(.cancelled) } label: { Text("account.delete.keep") }
                             .accessibilityIdentifier("deleteAccount.keepButton")
+                            .keyboardShortcut(.cancelAction)
                     }
                 }
             }

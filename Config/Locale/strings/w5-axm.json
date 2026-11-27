@@ -1,0 +1,66 @@
+{
+ "languages": [
+  "en",
+  "pt-BR",
+  "pt-PT",
+  "es-MX",
+  "es",
+  "it",
+  "fr",
+  "de",
+  "tr",
+  "id",
+  "hi",
+  "ar"
+ ],
+ "strings": [
+  [
+   "reorder.moveUp",
+   "Long-press menu item and VoiceOver / Voice Control action on a row of a reorderable list (services, add-ons, tags, record fields, saved options, client notes): moves the row one place up. The way to reorder without dragging (WCAG 2.5.7).",
+   "Move up",
+   "Mover para cima",
+   "Mover para cima",
+   "Mover arriba",
+   "Mover arriba",
+   "Sposta su",
+   "Déplacer vers le haut",
+   "Nach oben",
+   "Yukarı taşı",
+   "Pindahkan ke atas",
+   "ऊपर ले जाएँ",
+   "نقل لأعلى"
+  ],
+  [
+   "reorder.moveDown",
+   "Long-press menu item and VoiceOver / Voice Control action on a row of a reorderable list: moves the row one place down.",
+   "Move down",
+   "Mover para baixo",
+   "Mover para baixo",
+   "Mover abajo",
+   "Mover abajo",
+   "Sposta giù",
+   "Déplacer vers le bas",
+   "Nach unten",
+   "Aşağı taşı",
+   "Pindahkan ke bawah",
+   "नीचे ले जाएँ",
+   "نقل لأسفل"
+  ],
+  [
+   "reorder.moveToTop",
+   "Long-press menu item and VoiceOver / Voice Control action on a row of a reorderable list: moves the row to the first place of the list.",
+   "Move to top",
+   "Mover para o início",
+   "Mover para o início",
+   "Mover al principio",
+   "Mover al principio",
+   "Sposta in cima",
+   "Placer en tête",
+   "Ganz nach oben",
+   "En üste taşı",
+   "Pindahkan ke paling atas",
+   "सबसे ऊपर ले जाएँ",
+   "نقل إلى أول القائمة"
+  ]
+ ]
+}

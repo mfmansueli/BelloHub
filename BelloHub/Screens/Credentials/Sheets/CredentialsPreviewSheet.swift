@@ -40,6 +40,7 @@ struct CredentialsPreviewSheet: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button { dismiss() } label: { Text("credentials.preview.done") }
                         .accessibilityIdentifier("credentialsPreview.doneButton")
+                        .keyboardShortcut(.defaultAction)
                 }
             }
         }

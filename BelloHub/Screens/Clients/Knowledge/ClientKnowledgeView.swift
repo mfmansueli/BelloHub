@@ -45,11 +45,13 @@ struct ClientKnowledgeView: View {
                 ToolbarItem(placement: .cancellationAction) {
                     Button(action: cancel) { Text("common.cancel") }
                         .accessibilityIdentifier("clientKnowledge.cancelButton")
+                        .keyboardShortcut(.cancelAction)
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button { viewModel.done() } label: { Text("clientKnowledge.done") }
                         .disabled(viewModel.original == nil || viewModel.isSaving)
                         .accessibilityIdentifier("clientKnowledge.doneButton")
+                        .keyboardShortcut(.defaultAction)
                 }
             }
             .task { await viewModel.load() }
@@ -153,7 +155,8 @@ struct ClientKnowledgeView: View {
     }
 
     private func entries(of section: KnowledgeSection) -> some View {
-        ForEach(Array(viewModel.entries(in: section).enumerated()), id: \.offset) { index, _ in
+        let count = viewModel.entries(in: section).count
+        return ForEach(Array(viewModel.entries(in: section).enumerated()), id: \.offset) { index, _ in
             TextField(text: entry(index, in: section), axis: .vertical) { Text(section.title) }
                 .font(Typography.body)
                 .foregroundStyle(Palette.ink)
@@ -161,6 +164,11 @@ struct ClientKnowledgeView: View {
                 .frame(minHeight: Spacing.touchTarget)
                 .listRowBackground(Palette.surface)
                 .accessibilityIdentifier("clientKnowledge.entry.\(section.rawValue).\(index)")
+                // Move up / down as named actions only: a long press in a text field places the cursor (AX-M).
+                .reorderActions(
+                    index: index, count: count, showsMenu: false,
+                    move: { viewModel.move(from: $0, to: $1, in: section) }
+                )
         }
         .onDelete { viewModel.remove(at: $0, from: section) }
         .onMove { viewModel.move(from: $0, to: $1, in: section) }

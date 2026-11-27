@@ -47,10 +47,12 @@ struct FieldServicesSheet: View {
                 ToolbarItem(placement: .cancellationAction) {
                     Button { dismiss() } label: { Text("common.cancel") }
                         .accessibilityIdentifier("recordTemplate.services.cancel")
+                        .keyboardShortcut(.cancelAction)
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button { save() } label: { Text("recordTemplate.services.save") }
                         .accessibilityIdentifier("recordTemplate.services.save")
+                        .keyboardShortcut(.defaultAction)
                 }
             }
         }

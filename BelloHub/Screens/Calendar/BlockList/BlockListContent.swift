@@ -30,6 +30,7 @@ struct BlockListContent: View {
                     ToolbarItem(placement: .cancellationAction) {
                         Button { dismiss() } label: { Text("common.close") }
                             .accessibilityIdentifier("blockList.closeButton")
+                            .keyboardShortcut(.cancelAction)
                     }
                     ToolbarItem(placement: .primaryAction) {
                         Button { agendaSheet = .blockTime(day: nil) } label: { Image(icon: .plus) }

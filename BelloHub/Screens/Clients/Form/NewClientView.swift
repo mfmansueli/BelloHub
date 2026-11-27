@@ -71,6 +71,7 @@ struct NewClientView: View {
                 ToolbarItem(placement: .cancellationAction) {
                     Button(action: cancel) { Text("common.cancel") }
                         .accessibilityIdentifier("newClient.cancelButton")
+                        .keyboardShortcut(.cancelAction)
                 }
             }
             .safeAreaInset(edge: .bottom) { saveBar }

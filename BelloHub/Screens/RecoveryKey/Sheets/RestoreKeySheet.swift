@@ -43,6 +43,7 @@ struct RestoreKeySheet: View {
                 ToolbarItem(placement: .cancellationAction) {
                     Button { dismiss() } label: { Text("common.cancel") }
                         .accessibilityIdentifier("restoreKey.cancelButton")
+                        .keyboardShortcut(.cancelAction)
                 }
             }
             .onChange(of: viewModel.restored) { _, restored in

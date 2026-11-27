@@ -104,13 +104,19 @@ struct TagsContentView: View {
             if viewModel.showsSkeleton {
                 ForEach(0..<3, id: \.self) { _ in Skeleton(height: 44).listRowBackground(Palette.surface) }
             }
-            ForEach(viewModel.tags) { tag in
+            ForEach(Array(viewModel.tags.enumerated()), id: \.element.id) { index, tag in
                 Button { editor = .edit(tag) } label: {
                     TagRow(tag: tag, clientCount: viewModel.clientCount(for: tag))
                 }
                 .buttonStyle(.plain)
                 .listRowBackground(Palette.surface)
                 .listRowInsets(rowInsets)
+                // Delete (the swipe's twin, asked first) and Move up / down in the long-press menu (AX-M).
+                .reorderActions(
+                    index: index, count: viewModel.tags.count, move: { viewModel.move(from: $0, to: $1) }
+                ) {
+                    Button(role: .destructive) { pendingDeletion = tag } label: { Text("tags.editor.delete") }
+                }
                 .accessibilityIdentifier("tags.row.\(tag.id.uuidString)")
                 .accessibilityHint(Text("tags.row.hint"))
             }

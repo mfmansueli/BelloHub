@@ -40,6 +40,7 @@ struct LegalNoticeSheet: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button { dismiss() } label: { Text("common.close") }
                         .accessibilityIdentifier("legalNotice.closeButton")
+                        .keyboardShortcut(.defaultAction)
                 }
             }
         }

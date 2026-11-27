@@ -108,13 +108,17 @@ struct ProductsContentView: View {
                 ProductRow(product: product, onEdit: { editor = .edit(product) })
                 .listRowBackground(Palette.surface)
                 .listRowInsets(EdgeInsets(top: 0, leading: Spacing.md, bottom: 0, trailing: Spacing.md))
-                .swipeActions(edge: .trailing, allowsFullSwipe: false) {
-                    Button(role: .destructive) { pendingDeletion = product } label: { Text("products.delete.action") }
-                        .accessibilityIdentifier("products.deleteAction.\(product.id.uuidString)")
-                }
+                .swipeActions(edge: .trailing, allowsFullSwipe: false) { deleteAction(product) }
+                // The swipe's twin in the long-press menu: no swipe needed (AX-M).
+                .contextMenu { deleteAction(product) }
             }
             if viewModel.hasLoaded { newRow }
         }
+    }
+
+    private func deleteAction(_ product: Product) -> some View {
+        Button(role: .destructive) { pendingDeletion = product } label: { Text("products.delete.action") }
+            .accessibilityIdentifier("products.deleteAction.\(product.id.uuidString)")
     }
 
     private var newRow: some View {

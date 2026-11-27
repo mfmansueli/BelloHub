@@ -42,6 +42,7 @@ struct RescheduleContent: View {
                 ToolbarItem(placement: .cancellationAction) {
                     Button { dismiss() } label: { Text("common.close") }
                         .accessibilityIdentifier("reschedule.closeButton")
+                        .keyboardShortcut(.cancelAction)
                 }
             }
             .task { await viewModel.loadAsync() }

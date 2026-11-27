@@ -33,6 +33,7 @@ struct MessageClientContentView: View {
                     ToolbarItem(placement: .cancellationAction) {
                         Button { dismiss() } label: { Text("common.close") }
                             .accessibilityIdentifier("messageClient.closeButton")
+                            .keyboardShortcut(.cancelAction)
                     }
                 }
         }

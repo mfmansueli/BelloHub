@@ -52,6 +52,7 @@ struct BlockTimeContent: View {
                 ToolbarItem(placement: .cancellationAction) {
                     Button { dismiss() } label: { Text(isDone ? "common.close" : "common.cancel") }
                         .accessibilityIdentifier("blockTime.cancelButton")
+                        .keyboardShortcut(.cancelAction)
                 }
             }
             .task {

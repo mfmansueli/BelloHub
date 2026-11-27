@@ -34,6 +34,7 @@ struct RunningLateContentView: View {
                     ToolbarItem(placement: .cancellationAction) {
                         Button { dismiss() } label: { Text("common.close") }
                             .accessibilityIdentifier("runningLate.closeButton")
+                            .keyboardShortcut(.cancelAction)
                     }
                 }
         }
