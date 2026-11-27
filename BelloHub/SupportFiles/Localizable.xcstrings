@@ -10094,7 +10094,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعليم الكل كمقروء"
+            "value" : "تمييز الكل كمقروء"
           }
         },
         "de" : {
@@ -10142,7 +10142,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "सभी को देखा हुआ करें"
+            "value" : "सभी को देखे गए के रूप में चिह्नित करें"
           }
         },
         "id" : {
@@ -14606,7 +14606,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "وضع علامة كمعالَج"
+            "value" : "تمييز كمعالَج"
           }
         },
         "de" : {
@@ -14654,7 +14654,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "निपटाया हुआ मार्क करें"
+            "value" : "निपटाया गया के रूप में चिह्नित करें"
           }
         },
         "id" : {
@@ -16046,7 +16046,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "من %1$@، %2$@. يمكن الرد من هنا، ثم وضع علامة على أنه تمت معالجته."
+            "value" : "من %1$@، %2$@. يمكن الرد من هنا، ثم تمييزه كمعالَج."
           }
         },
         "de" : {
@@ -16094,7 +16094,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@, %2$@ की ओर से। यहीं जवाब दें, फिर इसे निपटाया हुआ मार्क करें।"
+            "value" : "%1$@, %2$@ की ओर से। यहीं जवाब दें, फिर इसे निपटाया गया के रूप में चिह्नित करें।"
           }
         },
         "id" : {
@@ -21086,7 +21086,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تحديد كمكتمل"
+            "value" : "تمييز كمكتمل"
           }
         },
         "de" : {
@@ -21134,7 +21134,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "पूरा हुआ चिह्नित करें"
+            "value" : "पूरा हुआ के रूप में चिह्नित करें"
           }
         },
         "id" : {
@@ -25496,7 +25496,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تحديد كمؤكَّد"
+            "value" : "تمييز كمؤكَّد"
           }
         },
         "de" : {
@@ -25544,7 +25544,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "पुष्टि हुई चिह्नित करें"
+            "value" : "पुष्टि हुई के रूप में चिह्नित करें"
           }
         },
         "id" : {
@@ -56732,7 +56732,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपको तुरंत अलर्ट मिलता है और वह समय आपकी वेटलिस्ट में चला जाता है।"
+            "value" : "आपको तुरंत अलर्ट मिलता है और वह समय आपकी प्रतीक्षा सूची में चला जाता है।"
           }
         },
         "id" : {
@@ -62684,7 +62684,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "वेटलिस्ट में"
+            "value" : "प्रतीक्षा सूची में"
           }
         },
         "id" : {
@@ -63056,7 +63056,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Approvato · il cliente riceve un'email"
+            "value" : "Approvato · il cliente riceve un’email"
           }
         },
         "pt-BR" : {
@@ -63236,7 +63236,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Preparazione dell'esportazione…"
+            "value" : "Preparazione dell’esportazione…"
           }
         },
         "pt-BR" : {
@@ -63404,7 +63404,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "संग्रहित करें"
+            "value" : "आर्काइव करें"
           }
         },
         "id" : {
@@ -63584,7 +63584,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ को संग्रहित करें?"
+            "value" : "%@ को आर्काइव करें?"
           }
         },
         "id" : {
@@ -63764,7 +63764,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ को संग्रहित करें"
+            "value" : "%@ को आर्काइव करें"
           }
         },
         "id" : {
@@ -70964,7 +70964,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "संग्रहित"
+            "value" : "आर्काइव में"
           }
         },
         "id" : {
@@ -74384,7 +74384,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "संग्रहित"
+            "value" : "आर्काइव में"
           }
         },
         "id" : {
@@ -80648,7 +80648,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "فقط الصور التي تحددينها واحدة واحدة، وفقط بموافقة تصوير موقّعة. لا يرافقها أي شيء آخر من السجل."
+            "value" : "فقط الصور التي يتم تحديدها واحدةً تلو الأخرى، وفقط بموافقة تصوير موقّعة. لا يرافقها أي شيء آخر من السجل."
           }
         },
         "de" : {
@@ -88094,7 +88094,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "संग्रहित"
+            "value" : "आर्काइव में"
           }
         },
         "id" : {
@@ -88994,7 +88994,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "संग्रहित में खोजें"
+            "value" : "आर्काइव में देखें"
           }
         },
         "id" : {
@@ -96734,7 +96734,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "संग्रहीत"
+            "value" : "आर्काइव में"
           }
         },
         "id" : {
@@ -112526,7 +112526,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعليم كمكتمل"
+            "value" : "تمييز كمكتمل"
           }
         },
         "de" : {
@@ -112574,7 +112574,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "पूरा हुआ चिह्नित करें"
+            "value" : "पूरा हुआ के रूप में चिह्नित करें"
           }
         },
         "id" : {
@@ -113336,7 +113336,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تم التعليم بأنها أُرسلت من قبلك، %@"
+            "value" : "مُيّزت كمُرسَلة من قِبلك، %@"
           }
         },
         "de" : {
@@ -113384,7 +113384,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपने भेजा हुआ चिह्नित किया, %@"
+            "value" : "आपने भेजा गया के रूप में चिह्नित किया, %@"
           }
         },
         "id" : {
@@ -131324,7 +131324,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपकी वेटलिस्ट के लिए एक समय खाली हुआ"
+            "value" : "आपकी प्रतीक्षा सूची के लिए एक समय खाली हुआ"
           }
         },
         "id" : {
@@ -139814,7 +139814,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Quell'orario è già passato. Scegline uno più tardi."
+            "value" : "Quell’orario è già passato. Scegline uno più tardi."
           }
         },
         "pt-BR" : {
@@ -141824,7 +141824,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يبقى معلَّمًا في السجل حتى إيقافه"
+            "value" : "يبقى مميَّزًا في السجل حتى إيقافه"
           }
         },
         "de" : {
@@ -157556,7 +157556,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Non è ancora sulla tua pagina di prenotazione. Apri l'appuntamento per riprovare."
+            "value" : "Non è ancora sulla tua pagina di prenotazione. Apri l’appuntamento per riprovare."
           }
         },
         "pt-BR" : {
@@ -163670,7 +163670,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "नहीं आए चिह्नित करें"
+            "value" : "नहीं आए के रूप में चिह्नित करें"
           }
         },
         "id" : {
@@ -165200,7 +165200,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "नहीं आए तभी चिह्नित किया जा सकता है जब अपॉइंटमेंट का समय शुरू हो चुका हो।"
+            "value" : "‘नहीं आए’ के रूप में तभी चिह्नित किया जा सकता है जब अपॉइंटमेंट का समय शुरू हो चुका हो।"
           }
         },
         "id" : {
@@ -165290,7 +165290,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "यह विज़िट पहले ही बंद हो चुकी है, इसलिए इसे 'नहीं आए' चिह्नित नहीं किया जा सकता।"
+            "value" : "यह विज़िट पहले ही बंद हो चुकी है, इसलिए इसे ‘नहीं आए’ के रूप में चिह्नित नहीं किया जा सकता।"
           }
         },
         "id" : {
@@ -188456,7 +188456,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आर्काइव की गईं"
+            "value" : "आर्काइव में"
           }
         },
         "id" : {
@@ -188546,7 +188546,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आर्काइव विकल्प अब सुझाए नहीं जाते। उनसे लिखा कुछ नहीं बदलता।"
+            "value" : "आर्काइव किए गए विकल्प अब सुझाए नहीं जाते। उनसे लिखा कुछ नहीं बदलता।"
           }
         },
         "id" : {
@@ -243278,7 +243278,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يمكن تعليم الخطة كمنتهية، أو إضافة جلسات إن كانت مستمرة."
+            "value" : "يمكن تمييز الخطة كمنتهية، أو إضافة جلسات إن كانت مستمرة."
           }
         },
         "de" : {
@@ -243326,7 +243326,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "प्लान को पूरा हुआ चिह्नित करें, या अगर यह जारी है तो सेशन जोड़ें।"
+            "value" : "प्लान को पूरा हुआ के रूप में चिह्नित करें, या अगर यह जारी है तो सेशन जोड़ें।"
           }
         },
         "id" : {
@@ -244448,7 +244448,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعليم كمنتهية"
+            "value" : "تمييز كمنتهية"
           }
         },
         "de" : {
@@ -244496,7 +244496,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "पूरा हुआ चिह्नित करें"
+            "value" : "पूरा हुआ के रूप में चिह्नित करें"
           }
         },
         "id" : {
@@ -260060,7 +260060,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تم تعليم الكل كمقروء"
+            "value" : "تم تمييز الكل كمقروء"
           }
         },
         "de" : {
@@ -260108,7 +260108,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "सभी देखे हुए मार्क किए गए"
+            "value" : "सभी देखे गए के रूप में चिह्नित"
           }
         },
         "id" : {
@@ -260192,7 +260192,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Déplacée dans les demandes traitées"
+            "value" : "Déplacée dans les demandes auxquelles vous avez répondu"
           }
         },
         "hi" : {
@@ -260204,13 +260204,13 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dipindah ke permintaan yang dijawab"
+            "value" : "Dipindahkan ke permintaan yang dijawab"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Spostata tra le richieste risposte"
+            "value" : "Spostata tra le richieste a cui hai risposto"
           }
         },
         "pt-BR" : {
@@ -260246,7 +260246,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Konnte nicht zur Akte hinzugefügt werden"
+            "value" : "Hinzufügen zur Akte fehlgeschlagen"
           }
         },
         "en" : {
@@ -260510,13 +260510,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّر وضع علامة كمعالَج"
+            "value" : "تعذّر التمييز كمعالَج"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Konnte nicht als erledigt markiert werden"
+            "value" : "Markieren als erledigt fehlgeschlagen"
           }
         },
         "en" : {
@@ -260558,7 +260558,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "निपटाया हुआ मार्क नहीं हो सका"
+            "value" : "निपटाया गया के रूप में चिह्नित नहीं हो सका"
           }
         },
         "id" : {
@@ -260600,7 +260600,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تم وضع علامة كمعالَج"
+            "value" : "تم التمييز كمعالَج"
           }
         },
         "de" : {
@@ -260648,7 +260648,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "निपटाया हुआ मार्क किया गया"
+            "value" : "निपटाया गया के रूप में चिह्नित"
           }
         },
         "id" : {
@@ -260690,7 +260690,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تم الاحتفاظ في السجل"
+            "value" : "تم الاحتفاظ به في السجل"
           }
         },
         "de" : {
@@ -260786,7 +260786,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Konnte nicht entfernt werden"
+            "value" : "Entfernen fehlgeschlagen"
           }
         },
         "en" : {
@@ -261554,7 +261554,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Jam tersimpan · janji tetap ada"
+            "value" : "Jam kerja tersimpan · janji temu tetap ada"
           }
         },
         "it" : {
@@ -262274,7 +262274,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nomor disembunyikan dari halaman"
+            "value" : "Nomor disembunyikan dari halamanmu"
           }
         },
         "it" : {
@@ -262538,7 +262538,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "संग्रहित किया गया"
+            "value" : "आर्काइव किया गया"
           }
         },
         "id" : {
@@ -263492,7 +263492,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Konnte nicht für das nächste Mal gespeichert werden"
+            "value" : "Speichern für das nächste Mal fehlgeschlagen"
           }
         },
         "en" : {
@@ -263564,7 +263564,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bir dahaki sefere kaydedilemedi"
+            "value" : "Bir dahaki sefer için kaydedilemedi"
           }
         }
       }
@@ -263624,7 +263624,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "जोड़ दिया गया · सूची से चुनें"
+            "value" : "जोड़ा गया · सूची से चुनें"
           }
         },
         "id" : {
@@ -264356,7 +264356,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Impossibile salvare l'attestato"
+            "value" : "Impossibile salvare l’attestato"
           }
         },
         "pt-BR" : {
@@ -264476,13 +264476,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّر التعليم كمكتمل"
+            "value" : "تعذّر التمييز كمكتمل"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Konnte nicht als erledigt markiert werden"
+            "value" : "Markieren als erledigt fehlgeschlagen"
           }
         },
         "en" : {
@@ -264524,7 +264524,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "पूरा हुआ चिह्नित नहीं हो सका"
+            "value" : "पूरा हुआ के रूप में चिह्नित नहीं हो सका"
           }
         },
         "id" : {
@@ -264566,7 +264566,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تم التعليم كمكتمل"
+            "value" : "تم التمييز كمكتمل"
           }
         },
         "de" : {
@@ -264614,7 +264614,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "पूरा हुआ चिह्नित किया गया"
+            "value" : "पूरा हुआ के रूप में चिह्नित"
           }
         },
         "id" : {
@@ -264656,7 +264656,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تم التعليم كمُرسَل"
+            "value" : "تم التمييز كمُرسَل"
           }
         },
         "de" : {
@@ -264704,7 +264704,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "भेजा गया चिह्नित किया गया"
+            "value" : "भेजा गया के रूप में चिह्नित"
           }
         },
         "id" : {
@@ -264836,13 +264836,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّر التعليم كمُرسَل"
+            "value" : "تعذّر التمييز كمُرسَل"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Konnte nicht als gesendet markiert werden"
+            "value" : "Markieren als gesendet fehlgeschlagen"
           }
         },
         "en" : {
@@ -264884,7 +264884,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "भेजा गया चिह्नित नहीं हो सका"
+            "value" : "भेजा गया के रूप में चिह्नित नहीं हो सका"
           }
         },
         "id" : {
@@ -265796,7 +265796,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Approvato · il cliente riceve un'email"
+            "value" : "Approvato · il cliente riceve un’email"
           }
         },
         "pt-BR" : {
@@ -266156,7 +266156,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rifiutato · il cliente riceve un'email"
+            "value" : "Rifiutato · il cliente riceve un’email"
           }
         },
         "pt-BR" : {
@@ -266336,7 +266336,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Appuntamento spostato · il cliente riceve un'email"
+            "value" : "Appuntamento spostato · il cliente riceve un’email"
           }
         },
         "pt-BR" : {
@@ -266966,7 +266966,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Impossibile aprire un'app di posta"
+            "value" : "Impossibile aprire un’app di posta"
           }
         },
         "pt-BR" : {
@@ -267002,7 +267002,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Zähler auf null"
+            "value" : "Zähler steht wieder auf null"
           }
         },
         "en" : {
@@ -267674,7 +267674,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आर्काइव हो गया"
+            "value" : "आर्काइव किया गया"
           }
         },
         "id" : {
@@ -268124,7 +268124,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "प्लान पूरा हुआ"
+            "value" : "ट्रीटमेंट प्लान पूरा हुआ"
           }
         },
         "id" : {
@@ -268394,7 +268394,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "प्लान फिर शुरू हुआ"
+            "value" : "ट्रीटमेंट प्लान फिर शुरू हुआ"
           }
         },
         "id" : {
@@ -268484,7 +268484,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "प्लान सहेजा नहीं जा सका"
+            "value" : "ट्रीटमेंट प्लान सहेजा नहीं जा सका"
           }
         },
         "id" : {
@@ -268574,7 +268574,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "प्लान सहेजा गया"
+            "value" : "ट्रीटमेंट प्लान सहेजा गया"
           }
         },
         "id" : {
@@ -268664,7 +268664,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "प्लान रोका गया"
+            "value" : "ट्रीटमेंट प्लान रोका गया"
           }
         },
         "id" : {
@@ -269360,25 +269360,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No se ha podido poner en línea tu página"
+            "value" : "No se ha podido poner en línea tu página de reservas"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No se pudo poner en línea tu página"
+            "value" : "No se pudo poner en línea tu página de reservas"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No se pudo poner en línea tu página"
+            "value" : "No se pudo poner en línea tu página de reservas"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Impossible de mettre votre page en ligne"
+            "value" : "Impossible de mettre votre page de réservation en ligne"
           }
         },
         "hi" : {
@@ -269396,19 +269396,19 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Impossibile mettere online la tua pagina"
+            "value" : "Impossibile mettere online la tua pagina di prenotazione"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Não foi possível colocar sua página no ar"
+            "value" : "Não foi possível colocar sua página de agendamento no ar"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Não foi possível pôr a sua página online"
+            "value" : "Não foi possível pôr a sua página de marcações online"
           }
         },
         "tr" : {
@@ -270380,7 +270380,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Layanan dihapus · janji tetap ada"
+            "value" : "Layanan dihapus · janji temu tetap ada"
           }
         },
         "it" : {
@@ -271586,7 +271586,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "بقي في الوقت الحالي"
+            "value" : "بقي الموعد في وقته"
           }
         },
         "de" : {
@@ -271628,25 +271628,25 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gardé à l’heure actuelle"
+            "value" : "Horaire maintenu"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "मौजूदा समय पर रखा गया"
+            "value" : "समय वही रखा गया"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tetap di waktu sekarang"
+            "value" : "Tetap di jam semula"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Resta all'orario attuale"
+            "value" : "Resta all’orario attuale"
           }
         },
         "pt-BR" : {
@@ -271658,7 +271658,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mantido no horário atual"
+            "value" : "Mantém-se no horário atual"
           }
         },
         "tr" : {
@@ -271676,7 +271676,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تم التحديد كمكتمل"
+            "value" : "تم التمييز كمكتمل"
           }
         },
         "de" : {
@@ -271724,7 +271724,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "पूरा हुआ चिह्नित किया गया"
+            "value" : "पूरा हुआ के रूप में चिह्नित"
           }
         },
         "id" : {
@@ -271766,7 +271766,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تم التحديد كمؤكَّد"
+            "value" : "تم التمييز كمؤكَّد"
           }
         },
         "de" : {
@@ -271814,7 +271814,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "पुष्टि हुई चिह्नित किया गया"
+            "value" : "पुष्टि हुई के रूप में चिह्नित"
           }
         },
         "id" : {
@@ -271856,7 +271856,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تم التعليم كمُرسَل"
+            "value" : "تم التمييز كمُرسَل"
           }
         },
         "de" : {
@@ -271904,7 +271904,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "भेजा गया चिह्नित किया गया"
+            "value" : "भेजा गया के रूप में चिह्नित"
           }
         },
         "id" : {
@@ -272042,7 +272042,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Wird zu deiner Buchungsseite hinzugefügt …"
+            "value" : "Wird zu deiner Buchungsseite hinzugefügt…"
           }
         },
         "en" : {
@@ -272132,7 +272132,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Konnte nicht zu deiner Buchungsseite hinzugefügt werden"
+            "value" : "Termin konnte nicht zur Buchungsseite hinzugefügt werden"
           }
         },
         "en" : {
@@ -272456,7 +272456,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Riaperta · il cliente riceve un'email"
+            "value" : "Riaperta · il cliente riceve un’email"
           }
         },
         "pt-BR" : {
@@ -272636,7 +272636,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Salvato · il cliente riceve un'email"
+            "value" : "Salvato · il cliente riceve un’email"
           }
         },
         "pt-BR" : {
@@ -272996,7 +272996,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Collegata all'appuntamento"
+            "value" : "Collegata all’appuntamento"
           }
         },
         "pt-BR" : {
@@ -273158,7 +273158,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Brouillon gardé"
+            "value" : "Brouillon conservé"
           }
         },
         "hi" : {
@@ -273170,7 +273170,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Draf disimpan"
+            "value" : "Draf tetap disimpan"
           }
         },
         "it" : {
@@ -273374,7 +273374,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fotoğraf geri geldi"
+            "value" : "Fotoğraf geri getirildi"
           }
         }
       }
@@ -273662,7 +273662,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gespeichert · konnte nicht zum Plan hinzugefügt werden"
+            "value" : "Gespeichert · nicht zum Plan hinzugefügt"
           }
         },
         "en" : {
@@ -273704,7 +273704,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "सहेजा गया · प्लान में नहीं जोड़ा जा सका"
+            "value" : "सहेजा गया · ट्रीटमेंट प्लान में नहीं जोड़ा जा सका"
           }
         },
         "id" : {
@@ -273716,7 +273716,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Salvata · impossibile collegarla al piano"
+            "value" : "Salvata · impossibile aggiungerla al piano"
           }
         },
         "pt-BR" : {
@@ -273770,19 +273770,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Recordatorio para mañana listo"
+            "value" : "Recordatorio programado para mañana"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Recordatorio para mañana listo"
+            "value" : "Recordatorio programado para mañana"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Recordatorio para mañana listo"
+            "value" : "Recordatorio programado para mañana"
           }
         },
         "fr" : {
@@ -273812,13 +273812,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lembrete para amanhã criado"
+            "value" : "Lembrete criado para amanhã"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lembrete para amanhã criado"
+            "value" : "Lembrete criado para amanhã"
           }
         },
         "tr" : {
@@ -273842,7 +273842,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Konnte nicht für das nächste Mal gespeichert werden"
+            "value" : "Speichern für das nächste Mal fehlgeschlagen"
           }
         },
         "en" : {
@@ -273914,7 +273914,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bir dahaki sefere kaydedilemedi"
+            "value" : "Bir dahaki sefer için kaydedilemedi"
           }
         }
       }
@@ -274004,7 +274004,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bir dahaki sefere kaydedildi"
+            "value" : "Bir dahaki sefer için kaydedildi"
           }
         }
       }
@@ -274478,7 +274478,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Konnte nicht von der Warteliste entfernt werden"
+            "value" : "Person konnte nicht von der Warteliste entfernt werden"
           }
         },
         "en" : {
@@ -274532,7 +274532,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Impossibile rimuovere dalla lista d'attesa"
+            "value" : "Impossibile rimuovere dalla lista d’attesa"
           }
         },
         "pt-BR" : {
@@ -274622,7 +274622,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rimosso dalla lista d'attesa"
+            "value" : "Rimosso dalla lista d’attesa"
           }
         },
         "pt-BR" : {
@@ -301070,7 +301070,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "वेटलिस्ट में"
+            "value" : "प्रतीक्षा सूची में"
           }
         },
         "id" : {

@@ -27,8 +27,8 @@
    "Als gesendet markiert",
    "Gönderildi olarak işaretlendi",
    "Ditandai terkirim",
-   "भेजा गया चिह्नित किया गया",
-   "تم التعليم كمُرسَل"
+   "भेजा गया के रूप में चिह्नित",
+   "تم التمييز كمُرسَل"
   ],
   [
    "toast.followUps.saveFailed",
@@ -40,11 +40,11 @@
    "No se ha podido marcar como enviado",
    "Impossibile segnarlo come inviato",
    "Impossible de le marquer comme envoyé",
-   "Konnte nicht als gesendet markiert werden",
+   "Markieren als gesendet fehlgeschlagen",
    "Gönderildi olarak işaretlenemedi",
    "Tidak bisa ditandai terkirim",
-   "भेजा गया चिह्नित नहीं हो सका",
-   "تعذّر التعليم كمُرسَل"
+   "भेजा गया के रूप में चिह्नित नहीं हो सका",
+   "تعذّر التمييز كمُرسَل"
   ],
   [
    "toast.followUps.setAside",
@@ -91,8 +91,8 @@
    "Als erledigt markiert",
    "Tamamlandı olarak işaretlendi",
    "Ditandai selesai",
-   "पूरा हुआ चिह्नित किया गया",
-   "تم التعليم كمكتمل"
+   "पूरा हुआ के रूप में चिह्नित",
+   "تم التمييز كمكتمل"
   ],
   [
    "toast.followUps.doneFailed",
@@ -104,11 +104,11 @@
    "No se ha podido marcar como terminado",
    "Impossibile segnarlo come completato",
    "Impossible de le marquer comme terminé",
-   "Konnte nicht als erledigt markiert werden",
+   "Markieren als erledigt fehlgeschlagen",
    "Tamamlandı olarak işaretlenemedi",
    "Tidak bisa ditandai selesai",
-   "पूरा हुआ चिह्नित नहीं हो सका",
-   "تعذّر التعليم كمكتمل"
+   "पूरा हुआ के रूप में चिह्नित नहीं हो सका",
+   "تعذّر التمييز كمكتمل"
   ],
   [
    "toast.followUps.undone",
@@ -203,7 +203,7 @@
    "Archiviert",
    "Arşivlendi",
    "Diarsipkan",
-   "संग्रहित किया गया",
+   "आर्काइव किया गया",
    "تمت الأرشفة"
   ],
   [
@@ -347,7 +347,7 @@
    "Hinzugefügt · wähle die Person aus der Liste",
    "Eklendi · listeden seçin",
    "Ditambahkan · pilih dari daftar",
-   "जोड़ दिया गया · सूची से चुनें",
+   "जोड़ा गया · सूची से चुनें",
    "تمت الإضافة · يمكن الاختيار من القائمة"
   ],
   [
@@ -360,8 +360,8 @@
    "No se ha podido guardar para la próxima vez",
    "Impossibile salvarlo per la prossima volta",
    "Impossible de l’enregistrer pour la prochaine fois",
-   "Konnte nicht für das nächste Mal gespeichert werden",
-   "Bir dahaki sefere kaydedilemedi",
+   "Speichern für das nächste Mal fehlgeschlagen",
+   "Bir dahaki sefer için kaydedilemedi",
    "Tidak bisa disimpan untuk lain kali",
    "अगली बार के लिए सहेजा नहीं जा सका",
    "تعذّر الحفظ للمرة القادمة"

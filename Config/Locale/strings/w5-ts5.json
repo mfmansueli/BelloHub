@@ -170,7 +170,7 @@
    "Horaires enregistrés · les rendez-vous restent",
    "Zeiten gespeichert · Termine bleiben",
    "Saatler kaydedildi · randevular kalıyor",
-   "Jam tersimpan · janji tetap ada",
+   "Jam kerja tersimpan · janji temu tetap ada",
    "समय सहेजा गया · बुक विज़िट बनी रहेंगी",
    "تم حفظ ساعات العمل · تبقى الزيارات المحجوزة"
   ],
@@ -250,7 +250,7 @@
    "Prestation supprimée · les rendez-vous restent",
    "Leistung gelöscht · Termine bleiben",
    "Hizmet silindi · randevular kalıyor",
-   "Layanan dihapus · janji tetap ada",
+   "Layanan dihapus · janji temu tetap ada",
    "सेवा हटाई गई · बुक विज़िट बनी रहेंगी",
    "تم حذف الخدمة · تبقى الزيارات المحجوزة"
   ],
@@ -458,7 +458,7 @@
    "Numéro masqué sur votre page",
    "Nummer auf deiner Seite ausgeblendet",
    "Numara sayfanızda gizlendi",
-   "Nomor disembunyikan dari halaman",
+   "Nomor disembunyikan dari halamanmu",
    "नंबर आपके पेज से छिपा दिया गया",
    "أُخفي الرقم من صفحتك"
   ],
@@ -518,7 +518,7 @@
    "Não foi possível guardar a formação",
    "No se pudo guardar el certificado",
    "No se ha podido guardar el certificado",
-   "Impossibile salvare l'attestato",
+   "Impossibile salvare l’attestato",
    "Impossible d’enregistrer le diplôme",
    "Zertifikat konnte nicht gespeichert werden",
    "Sertifika kaydedilemedi",
@@ -619,7 +619,7 @@
    "Archiviert",
    "Arşivlendi",
    "Diarsipkan",
-   "आर्काइव हो गया",
+   "आर्काइव किया गया",
    "تمت الأرشفة"
   ],
   [
@@ -822,7 +822,7 @@
    "Não foi possível abrir uma app de e-mail",
    "No se pudo abrir una app de correo",
    "No se ha podido abrir una app de correo",
-   "Impossibile aprire un'app di posta",
+   "Impossibile aprire un’app di posta",
    "Impossible d’ouvrir une app de messagerie",
    "Mail-App ließ sich nicht öffnen",
    "E-posta uygulaması açılamadı",

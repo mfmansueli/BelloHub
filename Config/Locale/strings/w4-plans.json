@@ -523,8 +523,8 @@
    "Als abgeschlossen markieren",
    "Bitti olarak işaretle",
    "Tandai selesai",
-   "पूरा हुआ चिह्नित करें",
-   "تعليم كمنتهية"
+   "पूरा हुआ के रूप में चिह्नित करें",
+   "تمييز كمنتهية"
   ],
   [
    "sessionPlan.stop",
@@ -667,8 +667,8 @@
    "Markiere den Plan als abgeschlossen oder füge Sitzungen hinzu, wenn er weitergeht.",
    "Planı bitti olarak işaretleyin ya da devam ediyorsa seans ekleyin.",
    "Tandai rencana selesai, atau tambah sesi jika masih berlanjut.",
-   "प्लान को पूरा हुआ चिह्नित करें, या अगर यह जारी है तो सेशन जोड़ें।",
-   "يمكن تعليم الخطة كمنتهية، أو إضافة جلسات إن كانت مستمرة."
+   "प्लान को पूरा हुआ के रूप में चिह्नित करें, या अगर यह जारी है तो सेशन जोड़ें।",
+   "يمكن تمييز الخطة كمنتهية، أو إضافة جلسات إن كانت مستمرة."
   ],
   [
    "sessionPlan.missing.title",

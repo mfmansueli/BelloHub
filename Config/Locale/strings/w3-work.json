@@ -76,7 +76,7 @@
    "Kapatana kadar dosyada işaretli kalır",
    "Tetap ditandai di berkas sampai kamu mematikannya",
    "जब तक आप बंद न करें, रिकॉर्ड में चिह्नित रहता है",
-   "يبقى معلَّمًا في السجل حتى إيقافه"
+   "يبقى مميَّزًا في السجل حتى إيقافه"
   ],
   [
    "incident.followUp.pending",
@@ -283,7 +283,7 @@
    "Im Archiv suchen",
    "Arşivdekilerde ara",
    "Cari yang diarsipkan",
-   "संग्रहित में खोजें",
+   "आर्काइव में देखें",
    "البحث في الأرشيف"
   ],
   [
@@ -395,7 +395,7 @@
    "Dieser Termin ist schon abgeschlossen und kann nicht mehr als nicht erschienen markiert werden.",
    "Bu randevu zaten kapandı, gelmedi olarak işaretlenemez.",
    "Kunjungan ini sudah selesai, jadi tidak bisa ditandai tidak hadir.",
-   "यह विज़िट पहले ही बंद हो चुकी है, इसलिए इसे 'नहीं आए' चिह्नित नहीं किया जा सकता।",
+   "यह विज़िट पहले ही बंद हो चुकी है, इसलिए इसे ‘नहीं आए’ के रूप में चिह्नित नहीं किया जा सकता।",
    "هذه الزيارة مغلقة بالفعل، لذا لا يمكن تسجيلها كعدم حضور."
   ],
   [

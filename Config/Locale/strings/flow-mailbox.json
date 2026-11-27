@@ -123,8 +123,8 @@
    "Von %1$@, %2$@. Beantworte sie hier und markiere sie dann als erledigt.",
    "Gönderen: %1$@, %2$@. Buradan yanıtlayın, ardından işlendi olarak işaretleyin.",
    "Dari %1$@, %2$@. Tanggapi di sini, lalu tandai sudah ditangani.",
-   "%1$@, %2$@ की ओर से। यहीं जवाब दें, फिर इसे निपटाया हुआ मार्क करें।",
-   "من %1$@، %2$@. يمكن الرد من هنا، ثم وضع علامة على أنه تمت معالجته."
+   "%1$@, %2$@ की ओर से। यहीं जवाब दें, फिर इसे निपटाया गया के रूप में चिह्नित करें।",
+   "من %1$@، %2$@. يمكن الرد من هنا، ثم تمييزه كمعالَج."
   ],
   [
    "alerts.mailbox.imported.added",
