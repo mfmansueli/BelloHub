@@ -57,7 +57,7 @@ BelloHub/
 │   └── SupportFiles/      BelloHubApp, AppDelegate (UIApplicationDelegateAdaptor for push), LaunchOptions, BelloHub.entitlements, PrivacyInfo.xcprivacy, Localizable.xcstrings, InfoPlist.xcstrings, Assets.xcassets
 ├── BelloHubTests/         Fakes/ (Fake*, InMemory*), mirrors the app folders, Vectors/ (crypto test vectors)
 ├── BelloHubUITests/       one file per user flow
-├── Config/                *.xcconfig (backend per configuration, D78), TestPlans/
+├── Config/                *.xcconfig (backend: bello-hub for every configuration, D106), TestPlans/
 ├── firebase/              firebase.json, firestore.rules, firestore.indexes.json, storage.rules, functions/ (TS), emulator tests
 ├── web/                   the Preact client app (src/, test/, vectors/, vite.config.ts)
 ├── scripts/               existing wrappers + e2e-local.sh, check-strings.sh, fetch-fonts.sh, fetch-wordlist.sh
