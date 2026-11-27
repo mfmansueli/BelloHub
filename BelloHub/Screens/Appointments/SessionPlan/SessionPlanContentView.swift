@@ -16,10 +16,12 @@ struct SessionPlanContentView: View {
     @Environment(\.locale) private var locale
 
     init(
-        clientID: UUID, planID: UUID?, vault: VaultService, appointments: AppointmentService, profile: ProfileService
+        clientID: UUID, planID: UUID?, vault: VaultService, appointments: AppointmentService, profile: ProfileService,
+        toasts: ToastService
     ) {
         _viewModel = State(initialValue: SessionPlanViewModel(
-            clientID: clientID, planID: planID, vault: vault, appointments: appointments, profile: profile
+            clientID: clientID, planID: planID, vault: vault, appointments: appointments, profile: profile,
+            toasts: toasts
         ))
     }
 

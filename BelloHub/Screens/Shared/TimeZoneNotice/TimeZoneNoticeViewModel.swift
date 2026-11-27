@@ -18,8 +18,14 @@ final class TimeZoneNoticeViewModel {
     private let notice: TimeZoneNoticeService
     private let profile: ProfileService
     private let bookingSetup: BookingSetupService
+    /// The app's toast (TS-04); nil in tests that do not read it.
+    private let toasts: ToastService?
 
-    init(notice: TimeZoneNoticeService, profile: ProfileService, bookingSetup: BookingSetupService) {
+    init(
+        notice: TimeZoneNoticeService, profile: ProfileService, bookingSetup: BookingSetupService,
+        toasts: ToastService? = nil
+    ) {
+        self.toasts = toasts
         self.notice = notice
         self.profile = profile
         self.bookingSetup = bookingSetup
@@ -76,5 +82,10 @@ final class TimeZoneNoticeViewModel {
             return
         }
         await bookingSetup.alignAvailability(to: zone)
+        // I32: the notice goes away, so a toast says what changed. The hours' alignment is best effort and changes
+        // nothing she sees when it fails (`BookingSetupService.alignAvailability`), so it has no failure toast.
+        toasts?.show(String(interface: LocalizedStringResource(
+            "toast.timeZone.changed", defaultValue: "Time zone changed"
+        )))
     }
 }

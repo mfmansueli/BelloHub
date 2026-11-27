@@ -90,4 +90,23 @@ struct PatchTestViewModelTests {
         #expect(saved.id == stored.id && saved.result == .noReaction && saved.notes == "Read after 48 hours")
         #expect(saved.testedAt == TestClock.now.addingTimeInterval(-86_400) && saved.area == "Inner arm")
     }
+
+    // MARK: - Toasts and Close (toasts.md 2.4, C39 and C40)
+
+    @Test("Close asks first once something was typed; a save says Saved")
+    func changesAndSavedToast() async {
+        let toasts = ToastRig()
+        let model = PatchTestViewModel(
+            clientID: UUID(), repository: FlakyHealthRepository(), toasts: toasts.service, now: { TestClock.now },
+            makeID: { UUID() }
+        )
+        #expect(!model.hasChanges)
+        model.draft.product = "Calming serum"
+        model.draft.result = .noReaction
+        #expect(model.hasChanges)
+
+        await model.saveAsync()
+
+        #expect(model.didSave && !model.hasChanges && toasts.message == "Saved")
+    }
 }

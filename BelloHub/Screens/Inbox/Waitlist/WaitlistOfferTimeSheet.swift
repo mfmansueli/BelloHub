@@ -45,6 +45,8 @@ struct WaitlistOfferTimeSheet: View {
                     .background(Palette.bg)
             }
         }
+        // The offer's toast waits for this sheet to close (showOnReturn), so it lands on 2.9.
+        .toastHost(inPresentation: true)
     }
 
     /// "For Paula, Glow Facial. The time is held for them for 3 hours once you offer it."

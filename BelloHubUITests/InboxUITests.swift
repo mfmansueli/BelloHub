@@ -132,19 +132,28 @@ final class InboxUITests: XCTestCase {
         XCTAssertTrue(app.buttons["waitlist.offer.wl-marina"].exists, "the others can still be offered")
     }
 
-    /// What clients did through the link shows under Booking activity; "Mark all as seen" clears it (HOME-INBOX-10).
+    /// What clients did through the link shows under Booking activity; "Mark all as seen" clears it (HOME-INBOX-10),
+    /// says so in a toast, and the toast's Undo brings the section back (TS-04, I18).
     func testBookingActivityIsShownAndCanBeMarkedSeen() {
-        let app = launchedOnAlerts()
+        let app = launchedOnAlerts(extra: ["-uiToastHold"])
         let allSeen = app.buttons["alerts.activity.allSeen"]
         XCTAssertTrue(app.scrollUntilExists(allSeen), "no booking activity")
         allSeen.tap()
         XCTAssertTrue(app.waitUntilGone(allSeen))
+        XCTAssertTrue(app.staticTexts["toast.message.done"].waitForExistence(timeout: 5), "no toast")
+
+        let undo = app.buttons["toast.action"]
+        XCTAssertTrue(undo.waitForExistence(timeout: 5), "the toast has no Undo")
+        undo.tap()
+        XCTAssertTrue(app.scrollUntilExists(allSeen), "Undo did not bring the activity back")
     }
 
     // MARK: - Helpers
 
-    private func launchedOnAlerts() -> XCUIApplication {
-        let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiInbox", "fixtures"])
+    private func launchedOnAlerts(extra: [String] = []) -> XCUIApplication {
+        let app = XCUIApplication.launchedForUITests(
+            arguments: ["-uiSeed", "onboarded", "-uiInbox", "fixtures"] + extra
+        )
         app.openAlertsTab()
         XCTAssertTrue(app.element("alerts.request.req-ana").waitForExistence(timeout: 10), "the inbox did not sync")
         return app

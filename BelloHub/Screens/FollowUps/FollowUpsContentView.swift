@@ -14,8 +14,6 @@ struct FollowUpsContentView: View {
     @State private var agendaSheet: AgendaSheet?
     @State private var treatment: TreatmentFlowRequest?
     @State private var recordSheet: RecordSheet?
-    /// How many messages she marked as sent while this screen was open; the confirmation watches it.
-    @State private var markedSent = 0
     @Environment(MessageService.self) private var messages
     @Environment(MainNavigation.self) private var navigation: MainNavigation?
     @Environment(\.locale) private var locale
@@ -56,7 +54,6 @@ struct FollowUpsContentView: View {
         .navigationTitle(Text("followUpQueue.title"))
         .navigationBarTitleDisplayMode(.large)
         .refreshable { await viewModel.refreshAsync() }
-        .confirmationSeal(whenIncreases: markedSent)
         .task { viewModel.start() }
         .onChange(of: messages.recentlyOpened) { viewModel.chatsChanged() }
         .agendaSheet(item: $agendaSheet)
@@ -75,8 +72,15 @@ struct FollowUpsContentView: View {
         // the filter is a different list, so it does not animate (the filter is the context).
         return VStack(alignment: .leading, spacing: Spacing.row) {
             filters(queue)
-            if let message = viewModel.errorMessage {
-                ErrorNotice(message: message).accessibilityIdentifier("followUps.error")
+            if viewModel.refreshFailed {
+                ErrorNotice(
+                    message: String(interface: LocalizedStringResource(
+                        "followUpQueue.error.refresh",
+                        defaultValue: "Some chats you opened couldn't be read, so a row may be out of date."
+                    )),
+                    actionTitle: "clientProfile.error.retry", action: viewModel.chatsChanged
+                )
+                .accessibilityIdentifier("followUps.refreshError")
             }
             if rows.isEmpty {
                 Text("followUpQueue.filterEmpty")
@@ -141,7 +145,7 @@ struct FollowUpsContentView: View {
         FollowUpRowCard(
             row: row, formatters: formatters, isSetAside: isSetAside,
             onAction: perform, onBook: { agendaSheet = FollowUpBooking.sheet(for: $0) },
-            onMarkSent: { markedSent += 1; viewModel.markSent($0) }, onSnooze: viewModel.snooze,
+            onMarkSent: viewModel.markSent, onSnooze: viewModel.snooze,
             onDismiss: viewModel.dismiss,
             onRestore: viewModel.restore, onFinishClosing: viewModel.finishClosing
         )

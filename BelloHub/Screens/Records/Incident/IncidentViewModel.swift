@@ -119,7 +119,12 @@ final class IncidentViewModel {
     }
 
     func saveAsync() async {
-        guard canSave, let repository = vault.repository else { return }
+        guard canSave else { return }
+        // A vault that is not open used to make Save do nothing at all (W58): say it where she is.
+        guard let repository = vault.repository else {
+            saveErrorMessage = String(interface: LocalizedStringResource("incident.error.save"))
+            return
+        }
         isWorking = true
         defer { isWorking = false }
         var incident = IncidentRules.incident(

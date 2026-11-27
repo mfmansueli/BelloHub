@@ -35,9 +35,18 @@ extension TreatmentFlowViewModel {
         }
         guard save else { return }
         if let context = savedContext(for: field) {
-            guard let options else { return }
+            guard let options else {
+                // W46: her saved options are not reachable here; this used to do nothing.
+                toasts.show(TreatmentToast.reuseFailed, kind: .problem)
+                return
+            }
             Task {
-                do { try await options.add(name, to: context) } catch { failure = .reuse(name) }
+                do {
+                    try await options.add(name, to: context)
+                    toasts.show(TreatmentToast.savedForNextTime)
+                } catch {
+                    failure = .reuse(name)
+                }
             }
         } else {
             saveTagInTemplate(name, field: field)
@@ -61,6 +70,7 @@ extension TreatmentFlowViewModel {
             do {
                 let existing = try await repository.products()
                 try await repository.save(Product(name: name, position: PositionRules.next(after: existing)))
+                toasts.show(TreatmentToast.savedForNextTime)
             } catch {
                 productNames.removeAll { $0 == name }
                 failure = .reuse(name)
@@ -111,6 +121,7 @@ extension TreatmentFlowViewModel {
             do {
                 try await profile.saveTemplate(template)
                 buildFieldsKeepingAnswers()
+                toasts.show(TreatmentToast.savedForNextTime)
             } catch {
                 failure = .reuse(name)
             }

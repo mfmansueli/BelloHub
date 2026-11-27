@@ -14,8 +14,8 @@ struct PhotoViewerContentView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
 
-    init(request: PhotoViewerRequest, vault: VaultService) {
-        _viewModel = State(initialValue: PhotoViewerViewModel(request: request, vault: vault))
+    init(request: PhotoViewerRequest, vault: VaultService, toasts: ToastService) {
+        _viewModel = State(initialValue: PhotoViewerViewModel(request: request, vault: vault, toasts: toasts))
     }
 
     private var formatters: Formatters {

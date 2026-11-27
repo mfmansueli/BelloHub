@@ -16,6 +16,7 @@ struct MessageClientView: View {
     @Environment(BookingSetupService.self) private var setup
     @Environment(MessageService.self) private var messages
     @Environment(ClientLinkService.self) private var links
+    @Environment(ToastService.self) private var toasts
 
     init(appointmentID: UUID, suggested: BuiltInQuickReply? = nil) {
         self.appointmentID = appointmentID
@@ -25,7 +26,7 @@ struct MessageClientView: View {
     var body: some View {
         MessageClientContentView(
             appointmentID: appointmentID, suggested: suggested, appointments: appointments, vault: vault,
-            profile: profile, setup: setup, messages: messages, links: links
+            profile: profile, setup: setup, messages: messages, links: links, toasts: toasts
         )
     }
 }

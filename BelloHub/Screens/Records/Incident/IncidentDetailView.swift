@@ -14,10 +14,12 @@ struct IncidentDetailView: View {
     @Environment(VaultService.self) private var vault
     @Environment(NotificationService.self) private var notifications: NotificationService?
     @Environment(PermissionService.self) private var permissions: PermissionService?
+    @Environment(ToastService.self) private var toasts: ToastService?
 
     var body: some View {
         IncidentDetailContentView(
-            clientID: clientID, incidentID: incidentID, vault: vault, remind: remind, cancelReminder: cancelReminder
+            clientID: clientID, incidentID: incidentID, vault: vault, remind: remind, cancelReminder: cancelReminder,
+            toasts: toasts
         )
     }
 

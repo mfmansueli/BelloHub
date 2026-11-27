@@ -38,6 +38,8 @@ extension VisitDetailViewModel {
             try await repository.save(changed)
             actionErrorMessage = nil
             await loadAsync()
+            // W52: the menu item that did it goes away; the pill says what happened.
+            toasts.show(RecordToast.linked)
             return true
         } catch {
             failAction()

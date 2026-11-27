@@ -117,11 +117,13 @@ struct BlockTimeViewModelTests {
         let visit = makeVisit(clientID: world.ana.id, start: friday("10:00"))
         try await world.appointments.book(visit)
         let sender = FakeMessageSender()
+        let toasts = ToastProbe()
         let model = BlockTimeViewModel(
             day: friday("00:00"), timeZoneID: "America/Sao_Paulo", appointments: world.appointments,
             timeBlocks: world.timeBlocks, bookingSetup: world.bookingSetup, vault: world.vault,
             messages: MessageService(vault: world.vault, sender: sender),
-            business: AgendaBusinessContext(profile: world.profile.profile), now: { TestClock.now }
+            business: AgendaBusinessContext(profile: world.profile.profile), toasts: toasts.service,
+            now: { TestClock.now }
         )
         await model.loadAsync()
         model.visitChoice = .cancelAndInvite
@@ -135,6 +137,14 @@ struct BlockTimeViewModelTests {
         await model.tellAsync(cancelled)
 
         #expect(model.opened == [visit.id])
+        #expect(toasts.lastLine == AgendaToast.chatOpened)
+
+        // W05: a client gone since (deleted, merged) gets a problem toast instead of nothing.
+        var stranger = cancelled
+        stranger.clientID = UUID()
+        await model.tellAsync(stranger)
+        #expect(toasts.current?.kind == .problem)
+        #expect(toasts.current?.message == AgendaToast.chatFailed)
     }
 
     @Test("Keeping the visits leaves them booked inside the blocked time")

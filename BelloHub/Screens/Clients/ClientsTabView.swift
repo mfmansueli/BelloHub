@@ -19,6 +19,8 @@ struct ClientsTabView: View {
     @Environment(VaultService.self) private var vault
     @Environment(ProfileService.self) private var profile
     @Environment(ClientRegistrationService.self) private var registration
+    @Environment(ToastService.self) private var toasts: ToastService?
+    @Environment(BookingSyncService.self) private var inbox: BookingSyncService?
     // A `NavigationPath`, not `[ClientsRoute]`: the stack also pushes `RecordRoute` (a visit's details) and
     // `AgendaRoute` (an appointment, a session plan), whose destinations come from `.recordDestinations()` and
     // `.agendaDestinations()`.
@@ -84,12 +86,14 @@ struct ClientsTabView: View {
         case .edit(let clientID):
             ClientEditView(
                 clientID: clientID, vault: vault, profile: profile, registrar: registration, regions: regions,
-                onFinish: didFinishEditing, onOpenExisting: { path.append(ClientsRoute.profile(clientID: $0)) },
+                toasts: toasts, outbound: inbox?.queue, onFinish: didFinishEditing,
+                onOpenExisting: { path.append(ClientsRoute.profile(clientID: $0)) },
                 onMerged: { path.removeLast() }, onDeleted: { path = NavigationPath() }
             )
         case .knowledge(let clientID):
             ClientKnowledgeView(
-                clientID: clientID, vault: vault, registrar: registration, onFinish: { path.removeLast() }
+                clientID: clientID, vault: vault, registrar: registration, toasts: toasts,
+                onFinish: { path.removeLast() }
             )
         case .health(let clientID, let formID):
             ClientHealthView(clientID: clientID, formID: formID)
@@ -100,7 +104,7 @@ struct ClientsTabView: View {
 
     private var newClient: some View {
         NewClientView(
-            vault: vault, profile: profile, registrar: registration, regions: regions,
+            vault: vault, profile: profile, registrar: registration, regions: regions, toasts: toasts,
             onFinish: didFinishAdding,
             onOpenExisting: { existingID in
                 sheet = nil

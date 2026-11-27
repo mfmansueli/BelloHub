@@ -13,12 +13,12 @@ struct SessionPlanViewModelTests {
     private let planID = UUID()
 
     private func makeModel(
-        _ store: AppointmentTestStore, clientID: UUID? = nil, planID: UUID? = nil
+        _ store: AppointmentTestStore, clientID: UUID? = nil, planID: UUID? = nil, toasts: ToastProbe = ToastProbe()
     ) -> SessionPlanViewModel {
         SessionPlanViewModel(
             clientID: clientID ?? store.client.id, planID: planID, vault: store.vault,
-            appointments: store.appointments, profile: store.profile, now: { [now = store.now] in now },
-            makeID: { [id = self.planID] in id }
+            appointments: store.appointments, profile: store.profile, toasts: toasts.service,
+            now: { [now = store.now] in now }, makeID: { [id = self.planID] in id }
         )
     }
 
@@ -104,6 +104,24 @@ struct SessionPlanViewModelTests {
         model.draft.name = "Laser legs"
 
         #expect(!model.didSave && model.canSave)
+    }
+
+    @Test("Saving, finishing and resuming are said to VoiceOver; the screen shows each in place (W30, W31)")
+    func planChangesAreAnnounced() async throws {
+        let store = await AppointmentTestStore()
+        let toasts = ToastProbe()
+        let model = makeModel(store, toasts: toasts)
+        await model.loadAsync()
+        model.draft.name = "Laser"
+
+        await model.saveAsync()
+        #expect(toasts.lastLine == AgendaToast.planSaved)
+
+        model.end(.finished)
+        #expect(await Wait.untilMain { toasts.lastLine == AgendaToast.planFinished })
+        model.resume()
+        #expect(await Wait.untilMain { toasts.lastLine == AgendaToast.planResumed })
+        #expect(toasts.current == nil, "no pill: the status shows it")
     }
 
     @Test("Saving again updates the same plan instead of adding one")

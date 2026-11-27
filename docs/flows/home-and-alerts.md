@@ -62,7 +62,7 @@ Next step shown: per card (Review, Open, Before you start, Log a reaction, Expor
 | Requests: booking request card, Review | 2.10 | yes | ✅ | 🔧 a13554ed: "Not verified" and the expiry on the card (HOME-INBOX-22, HOME-09) |
 | Requests: reschedule card, Review | 2.11 | yes | ✅ | |
 | Requests: waitlist card | 2.9 | yes | ✅ | |
-| Booking activity: booked, cancelled, moved, confirmed, running late | Open (the visit) plus Reply (late), Offer the time (a cancel the waitlist fits) or Message; Done; Mark all as seen | yes | 🔧 41c4c131 | HOME-07 |
+| Booking activity: booked, cancelled, moved, confirmed, running late | Open (the visit) plus Reply (late), Offer the time (a cancel the waitlist fits) or Message; Done; Mark all as seen (a toast with Undo, TS-04 🔧 w5-ts4 cc1102f9) | yes | 🔧 41c4c131 | HOME-07 |
 | From your clients (check-in, data request, health form, unmatched form) | their actions | yes | 🔧 b509ce8 | clients.md hand-off section; ringing: HOME-02, HOME-03; closing the loop with the client: JOURNEY-01 🔧 8f20ff80, D73 (answer-by only where verified), D74 (Tell after a confirmed deletion) |
 | Visits to close / Records to complete | sheets / visit form | yes | ✅ | Scroll target of "Records to complete" taps |
 | Coming up: Before you start | sheet | yes | ✅ | |

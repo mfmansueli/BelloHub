@@ -19,6 +19,7 @@ struct CalendarContentView: View {
     @Environment(\.locale) private var locale
     @Environment(\.motionPolicy) private var policy
     @Environment(MainNavigation.self) private var navigation: MainNavigation?
+    @Environment(ToastService.self) private var toasts
 
     init(viewModel: CalendarViewModel, settings: CalendarSettings) {
         _viewModel = State(initialValue: viewModel)
@@ -281,7 +282,11 @@ struct CalendarContentView: View {
 
     /// A tap on a blocked band opens it to change or remove (WORK-13).
     private func editBlock(_ id: UUID) {
-        guard let block = viewModel.blocks.first(where: { $0.id == id }) else { return }
+        guard let block = viewModel.blocks.first(where: { $0.id == id }) else {
+            // W02: the block went meanwhile (another tap, a sync); the band is about to leave the day.
+            toasts.show(AgendaToast.blockGone, kind: .problem)
+            return
+        }
         agendaSheet = .editBlock(block)
     }
 

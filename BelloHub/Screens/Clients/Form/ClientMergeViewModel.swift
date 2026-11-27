@@ -30,11 +30,13 @@ final class ClientMergeViewModel {
 
     private let vault: VaultService
     private let profile: ProfileService
+    private let toasts: ToastService?
 
-    init(keptID: UUID, vault: VaultService, profile: ProfileService) {
+    init(keptID: UUID, vault: VaultService, profile: ProfileService, toasts: ToastService? = nil) {
         self.keptID = keptID
         self.vault = vault
         self.profile = profile
+        self.toasts = toasts
     }
 
     // MARK: - Derived
@@ -85,19 +87,35 @@ final class ClientMergeViewModel {
         Task { await mergeAsync(other) }
     }
 
+    /// The sheet and the edit screen close on success, so the toast waits for them (`showOnReturn`). No Undo: a merge
+    /// cannot be undone (toasts.md 3.3). A failure, also a vault that is not open, is a toast over the sheet (C14).
     func mergeAsync(_ other: Client) async {
-        guard !isMerging, let repository = vault.repository else { return }
+        guard !isMerging else { return }
         isMerging = true
         errorMessage = nil
         defer { isMerging = false }
         do {
+            guard let repository = vault.repository else { throw VaultRepositoryError.unavailable }
             try await repository.mergeClient(
                 keeping: keptID, merging: other.id, takingFromMerged: takingFromMerged
             )
+            toasts?.showOnReturn(Self.text(merged: true))
             didMerge = true
         } catch {
-            errorMessage = String(interface: LocalizedStringResource("clientMerge.error.merge"))
+            if let toasts {
+                toasts.show(Self.text(merged: false), kind: .problem)
+            } else {
+                errorMessage = String(interface: LocalizedStringResource("clientMerge.error.merge"))
+            }
         }
+    }
+
+    static func text(merged: Bool) -> String {
+        merged
+            ? String(interface: LocalizedStringResource("toast.clients.merged", defaultValue: "Profiles merged"))
+            : String(interface: LocalizedStringResource(
+                "toast.clients.mergeFailed", defaultValue: "Couldn't merge them"
+            ))
     }
 
     func dismissError() {

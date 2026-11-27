@@ -10,8 +10,9 @@ import SwiftUI
 struct OrganizePhotosView: View {
     let clientID: UUID
     @Environment(VaultService.self) private var vault
+    @Environment(ToastService.self) private var toasts
 
     var body: some View {
-        OrganizePhotosContentView(clientID: clientID, vault: vault)
+        OrganizePhotosContentView(clientID: clientID, vault: vault, toasts: toasts)
     }
 }

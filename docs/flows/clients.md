@@ -141,10 +141,10 @@ Taps from Home / appointment / client: 3 / 2 / 1
 | Fields, Birthday, Tags (`:143-151`) | - | yes | ✅ | |
 | "Stop online booking for Ana" toggle + reason (`ClientEditBookingSection.swift:24-48`) | saved, then sent to the server through the outbound queue | yes | 🔧 7a0ba0c | CH-02 fixed: `OnlineBookingStatusNote` shows waiting / failed with retry / "no phone, only in the app" (`:49-53`) |
 | Reminders and follow-ups toggle (`:54-61`) | saved | yes | ✅ | |
-| Archive / Restore (`ClientEditView.swift`) | confirm, save with the form, back to the list | yes | 🔧 0b3c3a16 | With another field invalid it now says "Fix the fields marked above" instead of doing nothing (`ClientFormViewModel.swift:229-236`) (CLI-11) |
+| Archive / Restore (`ClientEditView.swift`) | confirm, save with the form, back to the list | yes | 🔧 0b3c3a16 | With another field invalid it now says "Fix the fields marked above" instead of doing nothing (`ClientFormViewModel.swift:229-236`) (CLI-11) · 🔧 w5-ts3: "Archived" toast with Undo, "Restored"; a field with a problem is a toast "Check the fields marked in red" (C09, C10) |
 | Merge with a duplicate (`:177-180`) | Merge sheet (below) | yes | ✅ | |
 | Export data | 4.10 sheet | yes | 🔧 b509ce8f | The export now holds every health form with its answers, the patch tests and her preferences (D62-3) (CLI-06) |
-| Delete data (`ClientDeleteDataRow.swift`) | confirm, `ClientDataDeletionService` (vault cascade + server) | yes | 🟡 | 🔧 700eb84f: the dialog names how many appointments are still to come and the next, and says to cancel them first to tell her (CLI-12); left: the client is not e-mailed when her online bookings go (wave 5 SV-04) |
+| Delete data (`ClientDeleteDataRow.swift`) | confirm, `ClientDataDeletionService` (vault cascade + server) | yes | 🟡 | 🔧 700eb84f: the dialog names how many appointments are still to come and the next, and says to cancel them first to tell her (CLI-12); left: the client is not e-mailed when her online bookings go (wave 5 SV-04) · 🔧 w5-ts3: "Deleted from this iPhone" toast (or the waiting form); a failed upcoming-visit read says "couldn't be checked" instead of none; the error alert has a message (C12) |
 | "Open existing profile" on a number clash | 2.2: pushes the other record · from another tab: opens the other record (`ClientRecordScreen.swift`) | yes | 🔧 09bbc339 | Opens the other client's record from any tab (CLI-04) |
 | Cancel (`:60-63`, `:232-234`) | discard dialog when dirty | yes | ✅ | |
 States: loading - skeleton ✅ · error - Try again ✅ · missing - text only (`:111-116`) 🟡 · save error - alert ✅.
@@ -155,7 +155,7 @@ Copy issues: "Export data" (here) vs "Export record" (record menu) for the same 
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
 | Search + row (`:82-102`) | confirmation dialog | yes | ✅ | Candidates are all other clients alphabetically; likely duplicates (same name, same phone) are not put first |
-| "Merge profiles" (`ClientMergeSheet.swift`) | "Choose what to keep" only on a real conflict, then `mergeClient` | yes | 🔧 e93ecbd | A phone, e-mail or birthday only one profile has is always kept; she chooses only when both differ (`Models/Client/ClientMerger.swift`) (CLI-03) |
+| "Merge profiles" (`ClientMergeSheet.swift`) | "Choose what to keep" only on a real conflict, then `mergeClient` | yes | 🔧 e93ecbd | A phone, e-mail or birthday only one profile has is always kept; she chooses only when both differ (`Models/Client/ClientMerger.swift`) (CLI-03) · 🔧 w5-ts3: "Profiles merged" toast after the sheet closes; a failure is a toast over the sheet (C14) |
 States: loading ✅ · empty "No other profiles" ✅ · error Try again ✅ · merge error alert ✅.
 
 ### 4.4 Client knowledge  (`Clients/Knowledge/ClientKnowledgeView.swift`, `ClientKnowledgeViewModel.swift`)
@@ -210,7 +210,7 @@ Copy issues: `health.forms.empty`, `health.consent.empty`, `consent.signed.subti
 Copy issues: the Save button reads "Save consent" and the delete button "Delete consent" even when the kind is "Health form" (`consent.save`, `consent.delete`); the title already follows the kind.
 
 #### 4.5b Patch test sheet  (`Health/Sheets/PatchTestSheet.swift`, `PatchTestViewModel.swift`)
-Create and edit (`PatchTestViewModel.swift`): product, area, date, hours watched, result chips, notes, Save. 🔧 30a3fdc, 8006723: the result starts unchosen and a saved test reopens here to be changed (CLI-05). 🟡 left: Close discards silently.
+Create and edit (`PatchTestViewModel.swift`): product, area, date, hours watched, result chips, notes, Save. 🔧 30a3fdc, 8006723: the result starts unchosen and a saved test reopens here to be changed (CLI-05). 🔧 w5-ts3: Close asks before dropping typed text (discardChangesDialog, C40); Save says "Saved" (C39).
 
 ### Visit details  (`Records/Visit/VisitDetailContentView.swift`, `VisitPhotosCard.swift`, `VisitFieldsCard.swift`, `VisitLinksCard.swift`, `VisitDetailViewModel*.swift`)
 Reached from: History cards, Photos group headers and tiles, and the visit form's Saved step.

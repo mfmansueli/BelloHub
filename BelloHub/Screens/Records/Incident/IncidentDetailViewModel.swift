@@ -36,12 +36,14 @@ final class IncidentDetailViewModel {
     private let vault: VaultService
     private let remind: (@MainActor (UUID, UUID) async -> Void)?
     private let cancelReminder: (@MainActor (UUID) async -> Void)?
+    private let toasts: ToastService?
     private let now: @Sendable () -> Date
 
     init(
         clientID: UUID, incidentID: UUID, vault: VaultService,
         remind: (@MainActor (UUID, UUID) async -> Void)? = nil,
         cancelReminder: (@MainActor (UUID) async -> Void)? = nil,
+        toasts: ToastService? = nil,
         now: @escaping @Sendable () -> Date = { Date() }
     ) {
         self.clientID = clientID
@@ -49,6 +51,7 @@ final class IncidentDetailViewModel {
         self.vault = vault
         self.remind = remind
         self.cancelReminder = cancelReminder
+        self.toasts = toasts
         self.now = now
     }
 
@@ -118,6 +121,8 @@ final class IncidentDetailViewModel {
             saveErrorMessage = String(interface: LocalizedStringResource("incident.error.save"))
             return
         }
+        // The switch shows it in place; VoiceOver hears it was kept (W59).
+        toasts?.announce(Self.text(isOn ? .followUpOn : .followUpOff), haptic: true)
         if isOn {
             await remind?(clientID, incidentID)
         } else {
@@ -158,6 +163,8 @@ final class IncidentDetailViewModel {
             self.incident = changed
             editDraft = nil
             saveErrorMessage = nil
+            // Back to reading: the toast says the change was kept (W60).
+            toasts?.show(Self.text(.saved))
         } catch VaultRepositoryError.recordLocked {
             editDraft = nil
             saveErrorMessage = String(interface: LocalizedStringResource("incidentDetail.edit.locked"))
@@ -168,5 +175,22 @@ final class IncidentDetailViewModel {
 
     func dismissSaveError() {
         saveErrorMessage = nil
+    }
+
+    // MARK: - Toasts
+
+    enum Message: CaseIterable {
+        case saved, followUpOn, followUpOff
+    }
+
+    /// The words of its toasts (toasts.md 2.1, W59 and W60). Never what the note says (D76).
+    static func text(_ message: Message) -> String {
+        switch message {
+        case .saved: String(interface: LocalizedStringResource("toast.incident.saved", defaultValue: "Note saved"))
+        case .followUpOn:
+            String(interface: LocalizedStringResource("toast.incident.followUpOn", defaultValue: "Follow-up on"))
+        case .followUpOff:
+            String(interface: LocalizedStringResource("toast.incident.followUpOff", defaultValue: "Follow-up off"))
+        }
     }
 }

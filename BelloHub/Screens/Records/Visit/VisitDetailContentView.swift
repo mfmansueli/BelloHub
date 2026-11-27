@@ -24,8 +24,10 @@ struct VisitDetailContentView: View {
     @Environment(ProfileService.self) private var profile
     @Environment(\.locale) private var locale
 
-    init(recordID: UUID, vault: VaultService, profile: ProfileService) {
-        _viewModel = State(initialValue: VisitDetailViewModel(recordID: recordID, vault: vault, profile: profile))
+    init(recordID: UUID, vault: VaultService, profile: ProfileService, toasts: ToastService) {
+        _viewModel = State(initialValue: VisitDetailViewModel(
+            recordID: recordID, vault: vault, profile: profile, toasts: toasts
+        ))
     }
 
     var body: some View {
@@ -41,7 +43,9 @@ struct VisitDetailContentView: View {
             }
             .task { viewModel.startListening() }
             .onDisappear { viewModel.stopListening() }
-            .sheet(item: $viewModel.draft) { _ in RecordCorrectionSheet(viewModel: viewModel) }
+            .sheet(item: $viewModel.draft) { _ in
+                RecordCorrectionSheet(viewModel: viewModel).toastHost(inPresentation: true)
+            }
             .sheet(isPresented: $isReusing, onDismiss: openPendingReuse) {
                 if let record = viewModel.values?.applied {
                     ReuseVisitSheet(record: record) { parts in
@@ -50,7 +54,7 @@ struct VisitDetailContentView: View {
                     }
                 }
             }
-            .sheet(isPresented: $isSettingDay) { VisitDaySheet(viewModel: viewModel) }
+            .sheet(isPresented: $isSettingDay) { VisitDaySheet(viewModel: viewModel).toastHost(inPresentation: true) }
             .confirmationDialog(
                 Text("visitDetail.linkBooking.title"), isPresented: $isLinkingBooking, titleVisibility: .visible
             ) {

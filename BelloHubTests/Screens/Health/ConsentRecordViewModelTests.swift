@@ -206,4 +206,24 @@ struct ConsentRecordViewModelTests {
         await rig.model.saveAsync()
         #expect(!rig.model.hasChanges, "a saved sheet closes without asking")
     }
+
+    // MARK: - Toasts (toasts.md 2.4, C35 to C37)
+
+    @Test("A file the importer could not give is a problem toast; a save says Saved")
+    func toasts() async throws {
+        let repository = FlakyHealthRepository()
+        let client = Client(name: "Ana Costa", createdAt: TestClock.days(-100))
+        try await repository.save(client)
+        let toasts = ToastRig()
+        let model = ConsentRecordViewModel(
+            clientID: client.id, repository: repository, toasts: toasts.service, now: { TestClock.now },
+            makeID: { UUID() }
+        )
+
+        await model.attachFile(.failure(CocoaError(.fileReadNoPermission)))
+        #expect(toasts.message == "Couldn't add this file" && toasts.kind == .problem && model.draft.document == nil)
+
+        await model.saveAsync()
+        #expect(model.didSave && toasts.message == "Saved")
+    }
 }

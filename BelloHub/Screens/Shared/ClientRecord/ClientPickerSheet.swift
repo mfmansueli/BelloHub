@@ -16,6 +16,7 @@ struct ClientPickerSheet: View {
     @Environment(ProfileService.self) private var profile
     @Environment(VaultService.self) private var vault
     @Environment(ClientRegistrationService.self) private var registration
+    @Environment(ToastService.self) private var toasts: ToastService?
     @Environment(\.dismiss) private var dismiss
     @State private var query = ""
     @State private var addsClient = false
@@ -43,6 +44,8 @@ struct ClientPickerSheet: View {
                     }
                 }
         }
+        // "Added · pick from the list" shows here, over the list she picks from (C23).
+        .toastHost(inPresentation: true)
         .presentationDetents([.large])
         .presentationBackground(Palette.bg)
         .sheet(isPresented: $addsClient, onDismiss: pickAdded) { newClient }
@@ -85,7 +88,7 @@ struct ClientPickerSheet: View {
 
     private var newClient: some View {
         NewClientView(
-            vault: vault, profile: profile, registrar: registration, regions: regions,
+            vault: vault, profile: profile, registrar: registration, regions: regions, toasts: toasts,
             onFinish: { finish in
                 if case .registered(let id) = finish { added = id }
                 addsClient = false
@@ -113,12 +116,21 @@ struct ClientPickerSheet: View {
         onPick(client)
     }
 
-    /// The new client is not in the digest yet when the sheet closes, so she is read from the vault.
+    /// The new client is not in the digest yet when the sheet closes, so she is read from the vault. A read that
+    /// fails leaves her saved but not picked: the toast says so, and she is in the list (C23).
     private func pickAdded() {
         guard let id = added else { return }
         added = nil
         Task {
-            guard let client = try? await vault.repository?.client(id: id) else { return }
+            guard let client = try? await vault.repository?.client(id: id) else {
+                toasts?.show(
+                    String(interface: LocalizedStringResource(
+                        "toast.clients.pickFromList", defaultValue: "Added · pick from the list"
+                    )),
+                    kind: .problem, feedback: .needsAttention
+                )
+                return
+            }
             pick(client)
         }
     }

@@ -41,6 +41,7 @@ final class VisitDetailViewModel: RecordCorrecting {
 
     let vault: VaultService
     let profile: ProfileService
+    let toasts: ToastService
     let now: @Sendable () -> Date
     let makeID: @Sendable () -> UUID
     private var thumbnails: [UUID: Data] = [:]
@@ -48,12 +49,13 @@ final class VisitDetailViewModel: RecordCorrecting {
     private let listeners = TaskBag()
 
     init(
-        recordID: UUID, vault: VaultService, profile: ProfileService, now: @escaping @Sendable () -> Date = { Date() },
-        makeID: @escaping @Sendable () -> UUID = { UUID() }
+        recordID: UUID, vault: VaultService, profile: ProfileService, toasts: ToastService = ToastService(),
+        now: @escaping @Sendable () -> Date = { Date() }, makeID: @escaping @Sendable () -> UUID = { UUID() }
     ) {
         self.recordID = recordID
         self.vault = vault
         self.profile = profile
+        self.toasts = toasts
         self.now = now
         self.makeID = makeID
     }

@@ -145,8 +145,10 @@ The paywall as a flow (D42, D61): every way a client is created meets the same g
 | Known client (same phone) | never held, never counted | n/a | ✅ | D42 (3) |
 | Plan screen | Continue with <period>, Restore, Manage, legal | yes | ✅ | "x of 10 free registrations used" under No plan yet and on the More row (SET-07, d939ba0) |
 States: checking / none / active (renews or ends on) / grace ("Payment problem") / payment failed (billing retry: Update payment, no purchase) / refunded (the plans again); pending (Ask to Buy) kept across the screen and a relaunch for a day, and failed notices (🔧 9461b028).
-Not traced: refund or expiry while the paywall is open; a lapsed plan with held online requests (the flag turns on
-again at the next count read).
+Refund while the paywall is open, billing retry with and without grace, and Ask to Buy approved and declined are
+traced against Xcode's local store (`StoreKitSubscriptionProviderTests`, QA-01, w5-qa1): the plan state follows the
+store's updates. Not traced: expiry while the paywall is open; a lapsed plan with held online requests (the flag turns
+on again at the next count read).
 
 ## Privacy and security
 

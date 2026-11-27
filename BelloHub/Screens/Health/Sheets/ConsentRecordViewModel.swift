@@ -33,6 +33,7 @@ final class ConsentRecordViewModel: Identifiable {
     private let photos: any PhotoProcessing
     private let files: any ConsentDocumentReading
     private let combiner: any ScannedPagesCombining
+    private let toasts: ToastService?
     /// The draft as the sheet opened, so Close can ask before throwing her changes away (CLI-15).
     private let initialDraft: ConsentRecordDraft
     private let now: @Sendable () -> Date
@@ -48,6 +49,7 @@ final class ConsentRecordViewModel: Identifiable {
         photos: any PhotoProcessing = ImageIOPhotoProcessing(),
         files: any ConsentDocumentReading = SystemConsentDocumentReader(),
         combiner: any ScannedPagesCombining = PDFScannedPagesCombiner(),
+        toasts: ToastService? = nil,
         now: @escaping @Sendable () -> Date = { Date() },
         makeID: @Sendable () -> UUID = { UUID() }
     ) {
@@ -58,6 +60,7 @@ final class ConsentRecordViewModel: Identifiable {
         self.photos = photos
         self.files = files
         self.combiner = combiner
+        self.toasts = toasts
         self.now = now
         self.recordID = existing?.id ?? makeID()
         let draft = existing.map { ConsentRecordRules.draft(from: $0, now: now()) }
@@ -99,7 +102,7 @@ final class ConsentRecordViewModel: Identifiable {
     /// The file importer's result. A picture chosen as a file is prepared as a photo; a PDF is kept as it is.
     func attachFile(_ outcome: Result<URL, any Error>) async {
         guard !isPreparingDocument else { return }
-        guard case .success(let url) = outcome else { return }
+        guard case .success(let url) = outcome else { return documentUnavailable() }
         isPreparingDocument = true
         errorMessage = nil
         defer { isPreparingDocument = false }
@@ -157,6 +160,11 @@ final class ConsentRecordViewModel: Identifiable {
         draft.document = nil
     }
 
+    /// The picker or the file importer gave nothing to read: nothing changed in the sheet, so the toast says it (C37).
+    func documentUnavailable() {
+        toasts?.show(HealthToast.fileFailed.text, kind: HealthToast.fileFailed.kind)
+    }
+
     // MARK: - Saving
 
     /// Fire-and-forget entry point for the button; `saveAsync()` is what tests await.
@@ -174,6 +182,7 @@ final class ConsentRecordViewModel: Identifiable {
         )
         do {
             try await repository.save(record)
+            toasts?.showOnReturn(HealthToast.saved.text)
             didSave = true
         } catch {
             errorMessage = String(interface: LocalizedStringResource("health.error.save"))
@@ -194,6 +203,7 @@ final class ConsentRecordViewModel: Identifiable {
         defer { isSaving = false }
         do {
             try await repository.deleteConsent(id: existing.id)
+            toasts?.showOnReturn(HealthToast.deleted.text)
             didSave = true
         } catch {
             errorMessage = String(interface: LocalizedStringResource("health.error.save"))

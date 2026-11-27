@@ -1294,6 +1294,40 @@ of a list she may have scrolled away from. Previews and tests without a toast se
   (`PublishChangeFailures`), and not on Booking page and Share your link, which show it in place
   (`.publishFailureShownInPlace()`).
 
+### Daily work toasts (TS-02, w5-ts2, 2026-11-26, `docs/agent-notes/w5-ts2.md`)
+
+Rows W01 to W64 of `docs/plans/toasts.md` section 2.1, with the rule of section 1.17. Words live in one owner per
+area: `AgendaToast` (Calendar, Appointment and its sheets, Visits to close), `TreatmentToast` (visit form),
+`RecordToast` (record screens). No toast names a client, a service, a time or anything from a record.
+- **Hosts**: every agenda sheet (`agendaSheet`), every record sheet (`recordSheet`), the treatment flow cover, the photo
+  viewer cover, and Visit details' "Set visit day" and correction sheets draw their own toasts
+  (`.toastHost(inPresentation: true)`); a sheet that closes on save lands its toast on the screen beneath.
+- **Pill with Undo** (6 s, 12 s with VoiceOver): "Visit completed" after Mark completed in Visits to close and Before you
+  start (Undo reopens; the 15-minute link on the appointment stays the lasting path); "Photo deleted" on the visit form
+  (Undo saves the same photo again).
+- **Pill, done**: Edit appointment "Saved" (sent, "Saved · the client gets an email", for a new service on a link
+  visit), "Kept at the current time", "Draft kept", "Draft deleted", "Photo updated" (visit form), "Saved for next
+  time", "Visit day changed", "Linked to the appointment", "Correction added", "Photo moved to the visit".
+- **Pill, sent**: undoing her cancel of a link visit ("Reopened · the client gets an email").
+- **Working, then its result** (W19, the appointment's "Try again" for a visit made by hand): "Adding it to your
+  booking page…" becomes "On your booking page" (sent), "It goes out when you're online" (waiting) or "Couldn't add it
+  to your booking page" (problem, Try again).
+- **Problem pills** replace silent failures: a blocked band that is gone, an undo link tapped too late (replaces the
+  alert), a chat that cannot open, a count that cannot restart, no phone number for online booking, a plan or a
+  correction the vault cannot take, a plan link that failed (Try again), a photo that cannot be read or changed or moved.
+- **VoiceOver only** (`announce`, success haptic) where the screen shows the result in place: Marked completed (with a
+  record), Reopened, Marked as confirmed, Marked as sent, Chat opened, Forgiven, Count starts again, Plan saved /
+  finished / stopped / resumed, Photo saved, Photo added, Reminder set for tomorrow, Photo updated (viewer, history).
+- **Not toasts**: New appointment's "Appointment booked" step gets an amber line when her booking page does not hold the
+  visit yet ("Your booking page gets it when you're online." / "It isn't on your booking page yet. Open the
+  appointment to try again."); New appointment's Cancel asks "Discard your changes?" when she chose something
+  (`discardChangesDialog`, no swipe-away); Block time's edit says "The new time is blocked, but the old block is
+  still there" only when both are really there (otherwise the new one is taken back and "Nothing was changed" is true);
+  Export record stops with "We could not read the health form questions, so nothing was exported. Try again." instead
+  of printing empty answers.
+- **False successes fixed**: Running late and Block time's "tell" rows say "Opened" only when WhatsApp or Messages
+  opened, not when the share card appeared.
+
 ## Empty, loading and error states
 
 Home, Calendar and Alerts use the shared `ScreenPhase` / `ScreenStateView` (loading skeleton, caller-defined empty
@@ -1395,3 +1429,59 @@ states, Personalization has an empty line per list and an error alert for a dupl
   **No, somebody else** (`.belloTertiary`, `.no`, moves the visit to a new client from what was typed); a failed save
   is an alert. Not counted in the badge.
 - No new tokens or components.
+
+### Toasts on Inbox, Home, Alerts and Quick access (w5-ts4, TS-04, `docs/agent-notes/w5-ts4.md`)
+
+- **2.10 and 2.11:** the wordless seal on Approve and Accept is gone. When her answer reaches the server the outcome
+  notice shows it and VoiceOver hears it with the success haptic (`RequestOutcomeAnnouncement`): "Approved · the
+  client gets an email", "Declined · …", "Visit moved · …", and without the e-mail when the client gave none. A time
+  that passed while the Suggest sheet was open says "That time has passed. Choose a later one." in the sheet. A failed
+  local count reset is a problem toast with Try again. "Message" with no WhatsApp is a problem toast.
+- **2.9 Waitlist:** Offer is announced ("Time offered", the row says Offered until); a failed offer is a problem toast
+  with Try again (the list's error line is gone; the chosen-time sheet keeps its own, because it stays open). Offer to
+  everyone ends with one sent toast ("Offered to 2 people"). The chosen-time sheet closes only once the server held
+  the time, then a sent toast lands on 2.9 (`showOnReturn`, the sheet is a toast host). Send says "Chat opened" to
+  VoiceOver only when a chat opened; the share card alone leaves Send as Send. Remove is a done toast ("Removed from
+  the waitlist"), a removal refused for good a problem toast, and no longer the request screens' error line.
+- **Alerts:** Mark all as seen is a done toast with Undo (the seen marks go back). Mark as handled says "Marked as
+  handled" (a data request "Moved to answered requests"; kept in the record "Kept in the record"), a dismissed item
+  "Removed"; an acknowledgement refused for good is a problem toast and the item comes back. A form put into a record
+  says "Added to the record"; a client chosen for an item that went says "Couldn't attach it". Deleting a data
+  request's data and Tell are announced; "told" is noted only once WhatsApp opened.
+- **Home and Quick access:** a no to notifications is a problem toast with Settings (Home's Today card and the booking
+  page's offer); hours that could not be read are an `ErrorNotice` with Try again (`home.hoursError`). The time-zone
+  notice's "Use my iPhone's time zone" ends with "Time zone changed". Copy link is announced with the success haptic;
+  Go online is announced, a failure is a problem toast with Try again; booking settings that could not be read are an
+  `ErrorNotice` over the link card (`home.quickAccess.loadError`). Quick access is a toast host.
+- **Paywall:** closing by itself after a purchase or a restore shows "Plan active" on the screen beneath.
+
+### Toasts in Clients, follow-ups, health and products, wave 5 (w5-ts3, 2026-11-26, `docs/agent-notes/w5-ts3.md`)
+
+- **Follow-ups (2.7)**: the seal is gone. Later "Set aside", Dismiss "Removed from the list" and "I sent it" (a message
+  the queue keeps) toast with **Undo** (6 s, 12 s with VoiceOver; Bring back in Set aside stays); Undo is announced
+  "Back in the list". A reminder's "I sent it" toasts only after the mark is saved, and a failure is a problem toast
+  with Try again. Mark as done says "Marked as done" or a problem. Chats or notes that could not be read show an
+  `ErrorNotice` with Try again (`followUps.refreshError`). The menu items have ids `followUps.later|dismiss|finish.<occurrence>`.
+- **Client form (4.2, 4.3)**: the words are `ClientFormFeedback`. Edit Save: "Saved"; with an online-booking change
+  "Saved · your booking page follows" (sent) or, while the outbound queue waits for the network, "Saved · it goes out
+  when you're online" (waiting). Archive: "Archived" with Undo (Restore in Archived stays). Restore: "Restored". A field
+  with a problem (maybe scrolled away) on Save, Archive or Restore: "Check the fields marked in red". New client: no
+  check on the Save button (the profile that opens is the result; the success haptic stays); the paywall closed without
+  a plan: "Not added · choose a plan to add more"; a tag that cannot be added: a problem toast (no alert). Try again on
+  the online-booking note with no phone: "Add a phone number first".
+- **Delete data**: "Deleted from this iPhone" (or "Deleted here · the booking server finishes when you're online"),
+  never Undo; the confirmation says when the booked appointments could not be checked; the failure alert has a message.
+- **Merge**: "Profiles merged" once the sheet and the edit screen close (no Undo); a failure is a problem toast over
+  the sheet. **What you know**: Done says "Saved"; "save it for next time" that fails is a problem toast. **Client
+  picker**: a new client saved but not picked says "Added · pick from the list". **Message sheet**: the "WhatsApp is
+  open" line is announced with the success haptic. **Import**: "Import the rest" is announced ("3 more imported").
+- **Clients list**: badges whose services, marks or plans could not be read show the "Couldn't refresh" notice.
+- **Health and consents (4.5)**: Saved and Deleted after the sheet closes; a photo or file the picker or importer could
+  not give: "Couldn't add this file" over the sheet. The patch test sheet's Close asks before dropping typed text
+  (`patch.discardButton`). **Client forms (6.14)**: Save is announced "Questions saved".
+- **Products (6.4)**: "Product saved" / "Product deleted" when the editor closes; a swipe delete is announced; a closed
+  vault is a problem toast.
+- **Reaction notes**: a changed note says "Note saved" in its sheet; the Follow up switch is announced; Save with a
+  closed vault shows the inline error.
+- Sheets that raise a toast while open carry `.toastHost(inPresentation: true)`: New client, Merge, Client picker,
+  Consent, Patch test, Product editor, Reaction note details.

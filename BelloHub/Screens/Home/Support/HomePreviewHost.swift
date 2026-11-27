@@ -34,6 +34,7 @@ struct HomePreviewHost<Content: View>: View {
                     .environment(FollowUpQueueService(defaults: .standard, vault: world.vault))
                     .environment(MainNavigation())
                     .environment(PublishingService.preview)
+                    .environment(ToastService())
             } else {
                 ProgressView()
             }

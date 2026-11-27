@@ -32,7 +32,8 @@ git -C "$ROOT" worktree list --porcelain | awk '/^worktree / {print $2}' | grep 
     echo "gone  $name"
 done
 run git -C "$ROOT" worktree prune
-run xcrun simctl --set testing delete all
+# Never under a running test: its clones would vanish mid-run (seen 2026-11-26 while R3 agents were testing).
+if pgrep -x xcodebuild > /dev/null; then echo "kept  simulator test clones: an xcodebuild is running"; else run xcrun simctl --set testing delete all; fi
 if [[ $dry -eq 0 ]]; then
     find "$ROOT/build/logs" -type f -mtime +0 -delete 2>/dev/null || true
     find "$ROOT/build/results" -maxdepth 1 -name "*.xcresult" -mtime +0 -exec rm -rf {} + 2>/dev/null || true

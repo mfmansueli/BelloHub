@@ -623,22 +623,6 @@
    "تمت الأرشفة"
   ],
   [
-   "toast.plan.active",
-   "VoiceOver announcement (no pill) after a purchase in Plan made her plan active; the notice on screen already thanks her. At most 40 characters in English.",
-   "Plan active",
-   "Plano ativo",
-   "Plano ativo",
-   "Plan activo",
-   "Plan activo",
-   "Piano attivo",
-   "Abonnement actif",
-   "Abo aktiv",
-   "Plan etkin",
-   "Paket aktif",
-   "प्लान सक्रिय है",
-   "الخطة مفعّلة"
-  ],
-  [
    "toast.plan.restored",
    "VoiceOver announcement (no pill) after Restore purchases in Plan brought her plan back. At most 40 characters in English.",
    "Purchases restored",

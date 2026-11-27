@@ -17,7 +17,9 @@ struct ExportRecordViewModelTests {
         let repository: any ClientRecordRepository
     }
 
-    private func makeWorld(exporterFails: Bool = false) async throws -> World {
+    private func makeWorld(
+        exporterFails: Bool = false, catalog: FakeHealthFormCatalogProvider = .init()
+    ) async throws -> World {
         let world = try await ClientsWorld.make()
         var client = makeClient(name: "Ana Costa")
         client.allergies = ["Latex"]
@@ -28,7 +30,7 @@ struct ExportRecordViewModelTests {
         exporter.fails = exporterFails
         let model = ExportRecordViewModel(
             clientID: client.id, vault: world.vault, profile: world.profile, exporter: exporter,
-            locale: Locale(identifier: "en"), now: { TestClock.now },
+            catalogProvider: catalog, locale: Locale(identifier: "en"), now: { TestClock.now },
             resolve: { $0.resolved(in: Locale(identifier: "en")) }
         )
         await model.loadAsync()
@@ -90,6 +92,28 @@ struct ExportRecordViewModelTests {
         #expect(world.model.exportErrorMessage != nil)
         world.model.dismissExportError()
         #expect(world.model.exportErrorMessage == nil)
+    }
+
+    @Test("Health questions that cannot be read stop the export instead of printing empty answers (W62)")
+    func unreadableHealthQuestionsStopTheExport() async throws {
+        let world = try await makeWorld(catalog: FakeHealthFormCatalogProvider(fails: true))
+        try await world.repository.save(makeHealthForm(clientID: world.client.id, answers: [:]))
+
+        await world.model.exportAsync()
+
+        #expect(world.model.phase == .form)
+        #expect(world.model.exportErrorMessage?.contains("nothing was exported") == true)
+        #expect(world.exporter.exported.isEmpty)
+    }
+
+    @Test("With no health form, a catalog that cannot be read does not stop the export")
+    func catalogUnneededWithoutHealthForms() async throws {
+        let world = try await makeWorld(catalog: FakeHealthFormCatalogProvider(fails: true))
+        await world.model.exportAsync()
+        guard case .ready = world.model.phase else {
+            Issue.record("expected a ready file")
+            return
+        }
     }
 
     @Test("A finished share deletes the file; a cancelled one keeps it for another try")

@@ -1,6 +1,6 @@
 # Toasts: system design, inventory and plan (wave 5, before launch)
 
-Status: **T1 built** (w5-toast1, cb8edbf2: contract, service, pill, host, catalog; decisions that differ from this plan are in docs/agent-notes/w5-toast1.md); **T5 built** (w5-ts5, docs/agent-notes/w5-ts5.md); the rest per their slices. Plan written 2026-11-26 on branch `flow/w5-toast-plan`. Wave 5 in `docs/flows/plan.md`,
+Status: **T1 built** (w5-toast1, cb8edbf2: contract, service, pill, host, catalog; decisions that differ from this plan are in docs/agent-notes/w5-toast1.md); **T2 built** (w5-ts2, daily work; decisions in docs/agent-notes/w5-ts2.md); **T5 built** (w5-ts5, settings and account; decisions in docs/agent-notes/w5-ts5.md); the rest per their slices. Plan written 2026-11-26 on branch `flow/w5-toast-plan`. Wave 5 in `docs/flows/plan.md`,
 before the launch-readiness row. Decision D76 (`docs/02-DECISIONS.md`) records the choices below. Reference app:
 Cue Studio (`DESIGN_PROJECT.md` "Avisos (toasts)", `ToastService`, `ToastView`, `ToastIcon`, `Palette.Toast`,
 `PaletteContrastTests.theToastReadsOverAnyScreen`), adapted to Bello Hub's rules, identity and privacy.

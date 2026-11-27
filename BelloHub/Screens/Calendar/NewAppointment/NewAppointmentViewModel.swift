@@ -44,6 +44,10 @@ final class NewAppointmentViewModel {
     /// How the last "Send" on the confirmation screen ended; nil before she taps.
     /// Set by `NewAppointmentViewModel+Messages`.
     var confirmationOutcome: MessageService.Outcome?
+    /// W07: the visit is booked here, but her booking page does not hold it yet; the confirmation step says so.
+    private(set) var pageRegistration: PageRegistration?
+    /// What the form held once it was ready, so Cancel asks before dropping her choices (W10).
+    var openingChoices: Choices?
 
     let days: CalendarDays
     let timeZoneID: String
@@ -55,6 +59,7 @@ final class NewAppointmentViewModel {
     let profileService: ProfileService
     let messages: MessageService
     private let clientLinks: ClientLinkService?
+    let toasts: ToastService
     private let loader: SchedulingContextLoader
     let now: @Sendable () -> Date
     private var contextGeneration = 0
@@ -66,8 +71,10 @@ final class NewAppointmentViewModel {
         vault: VaultService, profileService: ProfileService? = nil, messages: MessageService? = nil,
         clientLinks: ClientLinkService? = nil,
         catalogProvider: any HealthFormCatalogProviding = BundleHealthFormCatalogProvider(),
-        localization: AppLocalization = .en, now: @escaping @Sendable () -> Date = { Date() }
+        localization: AppLocalization = .en, toasts: ToastService = ToastService(),
+        now: @escaping @Sendable () -> Date = { Date() }
     ) {
+        self.toasts = toasts
         let days = CalendarDays(timeZone: TimeZone(identifier: timeZoneID) ?? .current, firstWeekday: firstWeekday)
         self.days = days
         self.timeZoneID = timeZoneID
@@ -99,18 +106,6 @@ final class NewAppointmentViewModel {
     var selectedClient: Client? { clients.first { $0.id == clientID } }
     var selectedService: Service? { services.first { $0.id == serviceID } }
 
-    /// The clients the list shows: the chosen one first, then those that match the search, a handful at a time.
-    var visibleClients: [Client] {
-        let query = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
-        let matches = clients.filter {
-            !$0.isArchived && (query.isEmpty || ClientSearch.matches($0, query: query, tags: []))
-        }
-        let chosen = matches.filter { $0.id == clientID }
-        let others = matches.filter { $0.id != clientID }
-        return Array((chosen + others).prefix(Self.visibleClientLimit))
-    }
-
-    static let visibleClientLimit = 6
     static let maximumGuests = 4
 
     var chosenAddOns: [AddOn] { addOns.filter { addOnIDs.contains($0.id) } }
@@ -204,6 +199,7 @@ final class NewAppointmentViewModel {
         if !services.contains(where: { $0.id == serviceID }) { serviceID = services.first?.id }
         await refreshContext()
         await loadPlans()
+        if openingChoices == nil { openingChoices = choices }
     }
 
     // MARK: - Booking
@@ -262,7 +258,11 @@ final class NewAppointmentViewModel {
             return false
         } catch BookingRepositoryError.unreachable, BookingRepositoryError.busy {
             clientLinks.retryManualBooking(id: appointment.id, timeZoneID: timeZoneID, locale: appLocale.rawValue)
-        } catch { try? await appointmentService.markManualBookingIssue(id: appointment.id, issue: .failed) }
+            pageRegistration = .waiting
+        } catch {
+            try? await appointmentService.markManualBookingIssue(id: appointment.id, issue: .failed)
+            pageRegistration = .failed
+        }
         return true
     }
 

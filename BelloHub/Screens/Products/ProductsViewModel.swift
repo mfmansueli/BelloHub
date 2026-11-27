@@ -21,10 +21,15 @@ final class ProductsViewModel {
     private(set) var saveErrorMessage: String?
 
     private let repository: (any CatalogRepository)?
+    private let toasts: ToastService?
     private let makeID: @Sendable () -> UUID
 
-    init(repository: (any CatalogRepository)?, makeID: @escaping @Sendable () -> UUID = { UUID() }) {
+    init(
+        repository: (any CatalogRepository)?, toasts: ToastService? = nil,
+        makeID: @escaping @Sendable () -> UUID = { UUID() }
+    ) {
         self.repository = repository
+        self.toasts = toasts
         self.makeID = makeID
     }
 
@@ -77,16 +82,21 @@ final class ProductsViewModel {
     // MARK: - Editing
 
     /// Adds a product, or applies the draft to the one being edited. Returns whether it was saved; a draft with an
-    /// issue returns false without touching anything (the form shows why while she types).
+    /// issue returns false without touching anything (the form shows why while she types). The editor closes on
+    /// success, so the toast waits for it (C43); a vault that is not open is a toast too, never a silent no.
     @discardableResult
     func save(_ draft: ProductDraft, editing product: Product?) async -> Bool {
-        guard let repository,
-              let built = ProductRules.build(draft, among: products, editing: product, makeID: makeID)
+        guard let repository else {
+            toasts?.show(Self.text(.saveFailed), kind: .problem)
+            return false
+        }
+        guard let built = ProductRules.build(draft, among: products, editing: product, makeID: makeID)
         else { return false }
         saveErrorMessage = nil
         do {
             try await repository.save(built)
             products = ProductRules.ordered(products.filter { $0.id != built.id } + [built])
+            toasts?.showOnReturn(Self.text(.saved))
             return true
         } catch {
             saveErrorMessage = Self.saveFailure
@@ -95,13 +105,23 @@ final class ProductsViewModel {
     }
 
     /// Deletes a product. Treatment records that mention it keep their own words. Returns whether it was deleted.
+    /// From the editor the sheet closes, so a toast says it (C44); from a swipe the row leaves in view, so only
+    /// VoiceOver hears it. No Undo: she confirmed.
     @discardableResult
-    func delete(_ product: Product) async -> Bool {
-        guard let repository else { return false }
+    func delete(_ product: Product, closingEditor: Bool = false) async -> Bool {
+        guard let repository else {
+            toasts?.show(Self.text(.deleteFailed), kind: .problem)
+            return false
+        }
         saveErrorMessage = nil
         do {
             try await repository.deleteProduct(id: product.id)
             products.removeAll { $0.id == product.id }
+            if closingEditor {
+                toasts?.showOnReturn(Self.text(.deleted))
+            } else {
+                toasts?.announce(Self.text(.deleted), haptic: true)
+            }
             return true
         } catch {
             saveErrorMessage = Self.saveFailure
@@ -124,6 +144,28 @@ final class ProductsViewModel {
     }
 
     // MARK: - Messages
+
+    enum Message: CaseIterable {
+        case saved, saveFailed, deleted, deleteFailed
+    }
+
+    /// The toasts' words (toasts.md 2.4). The product's name is hers, not a client's, but the toast stays short.
+    static func text(_ message: Message) -> String {
+        switch message {
+        case .saved:
+            String(interface: LocalizedStringResource("toast.products.saved", defaultValue: "Product saved"))
+        case .saveFailed:
+            String(interface: LocalizedStringResource(
+                "toast.products.saveFailed", defaultValue: "Couldn't save the product"
+            ))
+        case .deleted:
+            String(interface: LocalizedStringResource("toast.products.deleted", defaultValue: "Product deleted"))
+        case .deleteFailed:
+            String(interface: LocalizedStringResource(
+                "toast.products.deleteFailed", defaultValue: "Couldn't delete the product"
+            ))
+        }
+    }
 
     private static var loadFailure: String {
         String(interface: LocalizedStringResource(

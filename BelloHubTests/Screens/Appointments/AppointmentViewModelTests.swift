@@ -10,10 +10,13 @@ import Testing
 @Suite("AppointmentViewModel")
 @MainActor
 struct AppointmentViewModelTests {
-    private func makeModel(_ store: AppointmentTestStore, visitID: UUID) -> AppointmentViewModel {
+    private func makeModel(
+        _ store: AppointmentTestStore, visitID: UUID, toasts: ToastProbe = ToastProbe()
+    ) -> AppointmentViewModel {
         AppointmentViewModel(
             appointmentID: visitID, appointments: store.appointments, vault: store.vault, profile: store.profile,
-            setup: store.setup, catalogProvider: FakeHealthFormCatalogProvider(), now: { [now = store.now] in now }
+            setup: store.setup, catalogProvider: FakeHealthFormCatalogProvider(), toasts: toasts.service,
+            now: { [now = store.now] in now }
         )
     }
 
@@ -54,7 +57,8 @@ struct AppointmentViewModelTests {
     func undoesAMistakenComplete() async throws {
         let store = await AppointmentTestStore()
         let visit = await store.save(hoursFromNow: -3)
-        let model = makeModel(store, visitID: visit.id)
+        let toasts = ToastProbe()
+        let model = makeModel(store, visitID: visit.id, toasts: toasts)
         await model.refreshAsync()
         await model.completeAsync()
         #expect(model.layout?.secondary == [.undoComplete])
@@ -62,6 +66,9 @@ struct AppointmentViewModelTests {
         await model.reopenAsync()
 
         #expect(model.actionErrorMessage == nil)
+        // W15: the chip shows it; VoiceOver hears it, no pill.
+        #expect(toasts.current == nil)
+        #expect(toasts.lastLine == AgendaToast.reopened)
         #expect(try await store.visit(visit.id)?.status == .booked)
         #expect(model.layout?.primary == .complete)
         #expect(!model.offersToRegister)
@@ -73,15 +80,20 @@ struct AppointmentViewModelTests {
         let visit = await store.save(hoursFromNow: -3)
         try await store.appointments.complete(id: visit.id, now: store.now)
         let later = store.now.addingTimeInterval(AppointmentTransitions.undoWindow + 60)
+        let toasts = ToastProbe()
         let model = AppointmentViewModel(
             appointmentID: visit.id, appointments: store.appointments, vault: store.vault, profile: store.profile,
-            setup: store.setup, catalogProvider: FakeHealthFormCatalogProvider(), now: { later }
+            setup: store.setup, catalogProvider: FakeHealthFormCatalogProvider(), toasts: toasts.service,
+            now: { later }
         )
         await model.refreshAsync()
 
         await model.reopenAsync()
 
-        #expect(model.actionErrorMessage == "This can only be undone right after the change.")
+        // W15: a problem toast takes the alert's place.
+        #expect(model.actionErrorMessage == nil)
+        #expect(toasts.current?.kind == .problem)
+        #expect(toasts.current?.message == AgendaToast.undoTooLate)
         #expect(try await store.visit(visit.id)?.status == .completed)
         #expect(model.layout?.secondary.contains(.undoComplete) == false)
     }
@@ -155,11 +167,46 @@ struct AppointmentViewModelTests {
             return
         }
 
-        await model.markClientConfirmedAsync()
+        let toasts = ToastProbe()
+        let confirming = makeModel(store, visitID: visit.id, toasts: toasts)
+        await confirming.refreshAsync()
+        await confirming.markClientConfirmedAsync()
 
-        #expect(model.reminder == .confirmed(at: store.now))
+        #expect(confirming.reminder == .confirmed(at: store.now))
+        #expect(toasts.lastLine == AgendaToast.markedConfirmed)
         #expect(try await store.visit(visit.id)?.clientConfirmedAt == store.now)
         #expect(reporter.changes.last == .clientConfirmed(bookingID: "bk-7"))
     }
 
+    @Test("Undoing her cancel of a link visit says the client gets an email (W15)")
+    func undoingALinkCancelSaysTheClientIsTold() async throws {
+        let store = await AppointmentTestStore()
+        let visit = await store.save(hoursFromNow: 24, bookingID: "bk-3")
+        try await store.appointments.cancel(
+            id: visit.id, by: .professional, policy: .standard, now: store.now
+        )
+        let toasts = ToastProbe()
+        let model = makeModel(store, visitID: visit.id, toasts: toasts)
+        await model.refreshAsync()
+
+        await model.reopenAsync()
+
+        #expect(try await store.visit(visit.id)?.status == .booked)
+        #expect(toasts.current?.kind == .sent)
+        #expect(toasts.current?.message == AgendaToast.reopenedClientTold)
+    }
+
+    @Test("Keep current time clears the refused move and the pill says what stayed (W18)")
+    func keepCurrentTimeToasts() async throws {
+        let store = await AppointmentTestStore()
+        let visit = await store.save(hoursFromNow: 24)
+        let toasts = ToastProbe()
+        let model = makeModel(store, visitID: visit.id, toasts: toasts)
+        await model.refreshAsync()
+
+        await model.keepCurrentTimeAsync()
+
+        #expect(toasts.current?.kind == .done)
+        #expect(toasts.current?.message == AgendaToast.keptTime)
+    }
 }

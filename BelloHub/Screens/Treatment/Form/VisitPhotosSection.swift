@@ -71,6 +71,7 @@ struct VisitPhotosSection: View {
                 Button(role: .destructive) { Task { await viewModel.deletePhoto(photo.id) } } label: {
                     Text("treatmentFlow.photos.delete")
                 }
+                .accessibilityIdentifier("treatmentFlow.photos.deleteButton")
             }
         } label: {
             VStack(alignment: .leading, spacing: Spacing.xxs) {
@@ -102,6 +103,9 @@ struct VisitPhotosSection: View {
             viewModel.failure = .photo
             return
         }
-        await viewModel.addPhoto(data, kind: viewModel.nextPhotoKind)
+        if await viewModel.addPhoto(data, kind: viewModel.nextPhotoKind) {
+            // W42: the tile appears in place; VoiceOver hears it.
+            viewModel.toasts.announce(TreatmentToast.photoAdded, haptic: true)
+        }
     }
 }

@@ -52,6 +52,8 @@ struct ConsentRecordSheet: View {
         .scrollDismissesKeyboard(.interactively)
         .safeAreaInset(edge: .bottom) { saveBar }
         .background(Palette.bg)
+        // A file that could not be added is said here; Saved and Deleted wait for the sheet to close.
+        .toastHost(inPresentation: true)
         .presentationDetents([.large])
         .presentationDragIndicator(.visible)
         .interactiveDismissDisabled(viewModel.hasChanges)
@@ -260,7 +262,10 @@ struct ConsentRecordSheet: View {
 
     private func load(_ item: PhotosPickerItem) async {
         defer { pickedPhoto = nil }
-        guard let data = try? await item.loadTransferable(type: Data.self) else { return }
+        guard let data = try? await item.loadTransferable(type: Data.self) else {
+            viewModel.documentUnavailable()
+            return
+        }
         await viewModel.attachPhoto(data)
     }
 }

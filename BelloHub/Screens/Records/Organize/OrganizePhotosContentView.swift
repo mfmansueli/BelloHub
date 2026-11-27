@@ -12,8 +12,8 @@ struct OrganizePhotosContentView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
 
-    init(clientID: UUID, vault: VaultService) {
-        _viewModel = State(initialValue: OrganizePhotosViewModel(clientID: clientID, vault: vault))
+    init(clientID: UUID, vault: VaultService, toasts: ToastService) {
+        _viewModel = State(initialValue: OrganizePhotosViewModel(clientID: clientID, vault: vault, toasts: toasts))
     }
 
     var body: some View {

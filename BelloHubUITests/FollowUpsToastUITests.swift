@@ -1,0 +1,39 @@
+//
+//  FollowUpsToastUITests.swift
+//  BelloHubUITests
+//
+
+import XCTest
+
+/// The follow-up queue's toasts (docs/plans/toasts.md 2.4, C29): Later moves the suggestion aside with a toast whose
+/// Undo brings it back. `-uiToastHold` keeps the toast up long enough to reach its button.
+@MainActor
+final class FollowUpsToastUITests: XCTestCase {
+    override func setUp() async throws {
+        continueAfterFailure = false
+    }
+
+    func testLaterSaysSetAsideAndUndoBringsTheSuggestionBack() throws {
+        let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiHome", "-uiToastHold"])
+        XCTAssertTrue(app.staticTexts["home.greeting"].waitForExistence(timeout: 10), "Home did not open")
+        app.scrollToAndTap(prefix: "home.reachOut.open")
+        XCTAssertTrue(app.element("followUps.subtitle").waitForExistence(timeout: 5), "the queue did not open")
+
+        let menu = app.elements(prefix: "followUps.menu.").firstMatch
+        try XCTSkipUnless(menu.waitForExistence(timeout: 5), "the seed has no suggestion that can be set aside")
+        let occurrence = String(menu.identifier.dropFirst("followUps.menu.".count))
+        app.bringIntoView(menu)
+        menu.tap()
+        app.tapButton("followUps.later.\(occurrence)")
+
+        let toast = app.staticTexts["toast.message.done"]
+        XCTAssertTrue(toast.waitForExistence(timeout: 5), "Later said nothing")
+        XCTAssertTrue(app.waitUntilGone(app.element("followUps.menu.\(occurrence)")), "the row stayed in the list")
+
+        app.tapButton("toast.action")
+        XCTAssertTrue(app.waitUntilGone(toast), "Undo left the toast up")
+        XCTAssertTrue(
+            app.element("followUps.menu.\(occurrence)").waitForExistence(timeout: 5), "Undo did not bring it back"
+        )
+    }
+}

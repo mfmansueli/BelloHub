@@ -30,9 +30,9 @@ final class BlockTimeViewModel {
     private(set) var saveErrorMessage: String?
     private(set) var isSaving = false
     /// The cancelled visits whose chat she opened from the done screen.
-    private(set) var opened: Set<UUID> = []
+    var opened: Set<UUID> = []
     /// Neither WhatsApp nor Messages could open: the text waits in the share card.
-    private(set) var share: SharePayload?
+    var share: SharePayload?
 
     static let candidateDayCount = 14
     /// The longest stretch "Several days in a row" closes in one go (a long holiday, a leave).
@@ -51,20 +51,23 @@ final class BlockTimeViewModel {
     let days: CalendarDays
     private let timeBlocks: TimeBlockService
     private let appointmentService: AppointmentService
-    private let bookingSetup: BookingSetupService
+    let bookingSetup: BookingSetupService
     private let vault: VaultService
-    private let messages: MessageService?
-    private let business: AgendaBusinessContext?
+    let messages: MessageService?
+    let toasts: ToastService
+    let business: AgendaBusinessContext?
     private let timeZoneID: String
-    private let now: @Sendable () -> Date
+    let now: @Sendable () -> Date
 
     init(
         day: Date?, timeZoneID: String, firstWeekday: Int = 2,
         appointments: AppointmentService, timeBlocks: TimeBlockService, bookingSetup: BookingSetupService,
         vault: VaultService, messages: MessageService? = nil, business: AgendaBusinessContext? = nil,
-        editing: TimeBlock? = nil, now: @escaping @Sendable () -> Date = { Date() }
+        editing: TimeBlock? = nil, toasts: ToastService = ToastService(),
+        now: @escaping @Sendable () -> Date = { Date() }
     ) {
         self.editing = editing
+        self.toasts = toasts
         let days = CalendarDays(timeZone: TimeZone(identifier: timeZoneID) ?? .current, firstWeekday: firstWeekday)
         self.days = days
         self.timeZoneID = timeZoneID
@@ -240,9 +243,15 @@ final class BlockTimeViewModel {
         )
         let affected = BlockPlanner.affected(by: blocks, appointments: appointments)
         do {
-            try await timeBlocks.block(blocks)
             // The changed block replaces the one she opened: written first, so a failure never loses her time off.
-            if let editing { try await timeBlocks.removeBlock(id: editing.id) }
+            try await timeBlocks.block(blocks, replacing: editing?.id)
+        } catch TimeBlockService.ReplaceFailure.bothKept {
+            // W03: it used to say "Nothing was changed" here, while the new block was written.
+            saveErrorMessage = String(interface: LocalizedStringResource(
+                "blockTime.error.oldKept",
+                defaultValue: "The new time is blocked, but the old block is still there. Remove it in Blocked time."
+            ))
+            return false
         } catch {
             saveErrorMessage = String(interface: LocalizedStringResource(
                 "blockTime.error.save", defaultValue: "We could not block this time. Nothing was changed. Try again."
@@ -287,33 +296,6 @@ final class BlockTimeViewModel {
             saveErrorMessage = String(interface: LocalizedStringResource("calendar.block.remove.failed"))
             return false
         }
-    }
-
-    // MARK: - Telling the clients
-
-    /// The chat can open: the screen was given her messages and business.
-    var canTell: Bool { messages != nil && business != nil }
-
-    func tell(_ visit: Appointment) {
-        Task { await tellAsync(visit) }
-    }
-
-    /// Opens the chat of one cancelled client with the cancellation message ready (the same text as 3.5 Cancel); she
-    /// reads it and presses send.
-    func tellAsync(_ visit: Appointment) async {
-        guard let messages, let business, let client = clients[visit.clientID] else { return }
-        let link = bookingSetup.setup.slug.map { BookingLink(slug: $0).messageText }
-        let text = AppointmentMessageComposer.text(
-            for: .cancelled,
-            values: AppointmentMessageComposer.values(client: client, appointment: visit, link: link),
-            localization: business.localization, formatters: business.messageFormatters
-        )
-        let outcome = await messages.send(
-            text: text, to: client.id, phoneE164: client.phoneE164,
-            template: AppointmentMessageKind.cancelled.logTemplate, preferred: business.preferredChannel, now: now()
-        )
-        opened.insert(visit.id)
-        if case .needsShareSheet(let shared) = outcome { share = SharePayload(text: shared) } else { share = nil }
     }
 
     // MARK: - Private
