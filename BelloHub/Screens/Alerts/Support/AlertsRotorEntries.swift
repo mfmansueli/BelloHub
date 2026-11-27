@@ -5,7 +5,7 @@
 
 import Foundation
 
-/// The stops of the "Needs your answer" rotor on Alerts (accessibility-excellence.md section 3, item 1): the cards
+/// The stops of the "Waiting for you" rotor on Alerts (accessibility-excellence.md section 3, item 1): the cards
 /// that wait for her decision, in the order the screen shows them: a move the booking page refused, an online booking
 /// over a visit she added, booking and reschedule requests, "Is this {client}?", and the copy, deletion and unmatched
 /// items from the mailbox. News she only reads (activity, check-ins, records to write) is not in it. Each stop is the

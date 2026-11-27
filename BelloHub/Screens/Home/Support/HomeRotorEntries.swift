@@ -7,7 +7,7 @@ import Foundation
 
 /// The stops of Home's "Visits" rotor (accessibility-excellence.md section 3, item 1): the next visit on the hero
 /// card, then the rest of today, in time order, so a VoiceOver user goes visit to visit past the cards between them.
-/// Home draws no free time of its own (the week row only counts them), so its "Free times" live on the calendar's day
+/// Home draws no free time of its own (the week row only counts them), so its "Free hours" live on the calendar's day
 /// view. Pure.
 enum HomeRotorEntries {
     /// "10:00, Camila Rocha, Glow Facial"; a next visit on another day says the day first.

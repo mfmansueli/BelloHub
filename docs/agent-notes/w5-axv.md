@@ -45,7 +45,8 @@ w5-axa.md (the audit's deferred rules), w5-axf1.md. Nothing pushed or deployed.
 ## Decisions taken (small, reversible)
 
 - **Rotor names**: "Appointments" (not "Visits": the app's glossary word, the same as the week heading's count),
-  "Free times", "Needs your answer". Revert = the three `rotor.*` values.
+  "Free times", "Needs your answer". Revert = the three `rotor.*` values. (Copy pass w5-copy4: now "Free hours" and
+  "Waiting for you"; docs/agent-notes/w5-copy4.md.)
 - **Home has no Free times rotor**: Home draws no free time of its own (the week row only counts them); the day view has
   them one tap away. The week grid has no Free times rotor either: its free hours are not elements (one tap gesture
   per column, hidden from VoiceOver); its heading says how many.

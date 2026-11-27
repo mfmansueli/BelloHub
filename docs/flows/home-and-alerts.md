@@ -149,5 +149,5 @@ by flow-mailbox b509ce8, the row in clients.md still says open), ENTRY-02 (permi
 - Quick access sheet rows beyond what they open (one screen per setting, the same as More).
 - Interface-language change while an inbox screen is open; multi-device answer races beyond `InboxRequestPhase`.
 - Visual checks (Dynamic Type, dark mode, VoiceOver order, Arabic layout): nothing was run. VoiceOver (w5-axv): Home's
-  "Appointments" rotor and Alerts' "Needs your answer" rotor, clean spoken labels; the rotor itself is checked on the
+  "Appointments" rotor and Alerts' "Waiting for you" rotor, clean spoken labels; the rotor itself is checked on the
   iPhone (XCUITest cannot turn it).

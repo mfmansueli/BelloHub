@@ -1408,9 +1408,9 @@ states, Personalization has an empty line per list and an error alert for a dupl
   `label.isolateMarks`) except on the screens listed as V-01..V-04 in docs/plans/accessibility-findings.md.
 - **VoiceOver rotors (w5-axv, accessibility-excellence §3 item 1)**: `View.rotors(_:in:locale:)` with
   `View.rotorStop(_:)` on each target (`Screens/Shared/Accessibility/`); the entries come from pure builders in each
-  feature's `Support/`. Calendar day: **Appointments** and **Free times** (the whole working hours still free, stops
+  feature's `Support/`. Calendar day: **Appointments** and **Free hours** (the whole working hours still free, stops
   on the hour row). Week grid, day and week lists, Home: **Appointments** (Home: the next visit, then the rest of today;
-  the week says each stop's day). Alerts: **Needs your answer** (refused moves, overlaps, booking and reschedule
+  the week says each stop's day). Alerts: **Waiting for you** (refused moves, overlaps, booking and reschedule
   requests, "Is this {client}?", mailbox copy, deletion and unmatched items). Clients: **Allergies** and **Cancels
   often**; a client's record: **History** (the last visit, then every line newest first); these two are lazy lists,
   so they use `View.lazyRotor` (stop ids = row ids, VoiceOver scrolls to rows not drawn yet). A rotor with no stop is
