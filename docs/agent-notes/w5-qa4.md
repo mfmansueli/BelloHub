@@ -16,9 +16,13 @@ Not involved: iCloud sync (LP-08) CloudKit log lines in the unit run are the no-
 
 ## Status
 
-- done: the four fixes above, strings, DESIGN.md, docs/flows/daily-work.md row, wave-5 QA-04a row.
-- in progress: test run (fast + TreatmentPlanUITests, HealthUITests, HomeUITests in one `only` batch), queued behind the Audit run.
-- left: see the final report.
+- done: ff641853 (the four fixes, strings, DESIGN.md, flows row, wave-5 row), 2c03e423 (line length), 0040922a
+  (`HealthUITests.testNoteAConsentThenEditItToNotSigned` had the same stale-label read; it failed in the batch run).
+- tests: `scripts/test.sh only BelloHubTests BelloHubUITests/TreatmentPlanUITests BelloHubUITests/HealthUITests
+  BelloHubUITests/HomeUITests` 3490 of 3491 green (3479 unit incl. all StoreKit tests; the one failure above), then
+  `only BelloHubUITests/HealthUITests` 3 of 3 green. flow-completeness had no new commits: merge is a no-op.
+- left: the "Next day" path of the plan test only runs when today has no time left (late evening); the run at 00:28
+  booked on today. The coordinator's next late Full run exercises it.
 
 ## Decisions
 
