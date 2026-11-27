@@ -175,6 +175,13 @@ struct RootView: View {
             toasts.clear()
             // S67: the other workspace was erased and the setup replaced it; the setup alone would not say why.
             if old == .otherWorkspace, stage == .setup { toasts.show(OtherWorkspaceViewModel.erasedToast) }
+            // E11: the setup finished, but her WhatsApp number or address did not reach Booking page; Open goes there.
+            if stage == .app, model.takeBookingSetupNotice() {
+                toasts.show(.bookingSetupNotSaved, action: ToastAction(.open) { [navigation] in
+                    navigation.selection = .more
+                    navigation.morePath = [.bookingPage]
+                })
+            }
             // Her hours, policies and messages leave memory when the app locks or she signs out; her page keeps
             // publishing only while the app is open and unlocked.
             if stage == .app, let userID = session.user?.id {
@@ -292,6 +299,7 @@ extension RootView {
                     progress: setupProgress, bookingSetup: bookingSetup, signInPhone: session.user?.phoneE164,
                     signInMethod: session.user?.method,
                     accountCheck: { [publishing] in await publishing.setupAccount(countryCode: $0, locale: $1) },
+                    toasts: toasts, onBookingSetupNotSaved: model.noteBookingSetupNotSaved,
                     onFinished: model.didFinishSetup,
                     onExit: { Task { await model.signOut() } }
                 )

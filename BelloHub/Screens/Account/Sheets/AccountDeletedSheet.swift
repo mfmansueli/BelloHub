@@ -15,7 +15,7 @@ struct AccountDeletedSheet: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: Spacing.lg) {
-                    SuccessSeal(size: 64)
+                    SuccessSeal(size: 64).announcesScreen("account.delete.done.title")
                     Text("account.delete.done.title").font(Typography.title).foregroundStyle(Palette.ink)
                         .accessibilityAddTraits(.isHeader)
                         .accessibilityIdentifier("deleteAccount.doneTitle")

@@ -46,6 +46,11 @@ final class OnboardingViewModel {
     private let now: @Sendable () -> Date
     private let makeID: @Sendable () -> UUID
     private let onFinished: @MainActor () -> Void
+    /// Called before `onFinished` when the workspace saved but its booking-page part did not (E11): `RootView` says
+    /// so on Home, since the setup's own screen is gone by then.
+    private let onBookingSetupNotSaved: @MainActor () -> Void
+    /// The setup's toasts (toasts.md E07 to E11); nil in tests and previews that do not need them.
+    private let toasts: ToastService?
     /// The server account (`PublishingService.setupAccount`); nil in tests and previews that do not need it.
     let accountCheck: SetupAccountCheck?
 
@@ -62,6 +67,8 @@ final class OnboardingViewModel {
         now: @escaping @Sendable () -> Date = { Date() },
         makeID: @escaping @Sendable () -> UUID = { UUID() },
         accountCheck: SetupAccountCheck? = nil,
+        toasts: ToastService? = nil,
+        onBookingSetupNotSaved: @escaping @MainActor () -> Void = {},
         onFinished: @escaping @MainActor () -> Void
     ) {
         let saved = progress?.load()
@@ -78,6 +85,8 @@ final class OnboardingViewModel {
         self.now = now
         self.makeID = makeID
         self.onFinished = onFinished
+        self.onBookingSetupNotSaved = onBookingSetupNotSaved
+        self.toasts = toasts
         self.accountCheck = accountCheck
     }
 
@@ -165,6 +174,7 @@ final class OnboardingViewModel {
     /// it; the first service follows her first profession unless she chose one that is still offered; tags take the
     /// catalog's preselection of a profession she adds (she edits them later in More, Tags).
     func toggle(_ profession: ProfessionID) {
+        let before = draft
         let previous = draft.professions
         var updated = previous
         if let index = updated.firstIndex(of: profession) {
@@ -184,6 +194,26 @@ final class OnboardingViewModel {
         changed.professions = updated
         if let current = changed.recordProfession, !updated.contains(current) { changed.recordProfession = nil }
         draft = changed
+        // E07: turning a profession off used to drop its service picks in silence.
+        guard updated.count < previous.count,
+              !OnboardingFeedback.droppedServiceKeys(before: before, after: changed).isEmpty else { return }
+        toasts?.show(.servicesTakenOff, action: ToastAction(.undo) { [weak self] in
+            self?.undoProfessionOff(profession, before: before, after: changed)
+        })
+    }
+
+    /// Puts the profession and its picks back. With nothing changed since, the draft as it was; otherwise the
+    /// profession again and the dropped picks still offered, so a later change is never undone with it.
+    private func undoProfessionOff(_ profession: ProfessionID, before: OnboardingDraft, after: OnboardingDraft) {
+        if draft == after {
+            draft = before
+        } else {
+            if !draft.professions.contains(profession) { toggle(profession) }
+            let offered = Set(suggestedServices.map(\.key))
+            let dropped = OnboardingFeedback.droppedServiceKeys(before: before, after: after)
+            draft.selectedServiceKeys.formUnion(dropped.intersection(offered))
+        }
+        toasts?.announce(OnboardingFeedback.putBack.text)
     }
 
     // MARK: - First service
@@ -242,15 +272,30 @@ final class OnboardingViewModel {
     }
 
     /// Adds a service she typed. Returns false (and adds nothing) when the sheet's values are not valid.
+    /// The sheet stays open on false, with a problem toast over it (E09: a refused service used to vanish).
     @discardableResult
     func addCustomService(_ service: DraftService) -> Bool {
-        guard OnboardingRules.issues(in: service).isEmpty else { return false }
+        guard OnboardingRules.issues(in: service).isEmpty else {
+            toasts?.show(.serviceNotAdded)
+            return false
+        }
         draft.customServices.append(service)
         return true
     }
 
+    /// One tap removes it (E10), so the toast offers Undo: it goes back where it was.
     func removeCustomService(id: UUID) {
-        draft.customServices.removeAll { $0.id == id }
+        guard let index = draft.customServices.firstIndex(where: { $0.id == id }) else { return }
+        let removed = draft.customServices.remove(at: index)
+        toasts?.show(.serviceRemoved, action: ToastAction(.undo) { [weak self] in
+            self?.restoreCustomService(removed, at: index)
+        })
+    }
+
+    private func restoreCustomService(_ service: DraftService, at index: Int) {
+        guard !draft.customServices.contains(where: { $0.id == service.id }) else { return }
+        draft.customServices.insert(service, at: min(index, draft.customServices.count))
+        toasts?.announce(OnboardingFeedback.putBack.text)
     }
 
     // MARK: - Finish
@@ -269,15 +314,18 @@ final class OnboardingViewModel {
         let built = OnboardingBuilder.build(draft: draft, catalog: catalog, now: now(), makeID: makeID)
         do {
             try await profile.saveOnboarding(built)
-            await storeBookingSetup(timeZoneID: built.profile.timeZoneID)
+            let bookingSetupSaved = await storeBookingSetup(timeZoneID: built.profile.timeZoneID)
             result = built
             progress?.clear()
+            if !bookingSetupSaved { onBookingSetupNotSaved() }
             onFinished()
         } catch {
             errorMessage = String(interface: LocalizedStringResource(
                 "onb.ready.saveError",
                 defaultValue: "We could not save your workspace. Check that your iPhone has space and try again."
             ))
+            // The notice sits under the cards, maybe below the fold: the toast says it where she looks (E11).
+            toasts?.show(.finishFailed, action: ToastAction(.tryAgain) { [weak self] in self?.finish() })
         }
     }
 
@@ -286,18 +334,20 @@ final class OnboardingViewModel {
     /// Best effort: the workspace is saved already, and a number that did not reach the booking setup is one she sets
     /// again in More, Booking page, WhatsApp for clients; failing the whole setup over it would be worse. A returning
     /// professional's address goes in too (ENTRY-05), so Booking page shows her link and not "choose an address".
-    private func storeBookingSetup(timeZoneID: String) async {
+    /// False when there was something to store and it did not save: Home says so (E11; it used to be swallowed).
+    private func storeBookingSetup(timeZoneID: String) async -> Bool {
         let choice = clientWhatsAppChoice
         let slug = returningAccount?.slug
-        guard choice != nil || slug != nil, let bookingSetup else { return }
+        guard choice != nil || slug != nil, let bookingSetup else { return true }
         do {
             if !bookingSetup.hasLoaded { try await bookingSetup.load(timeZoneID: timeZoneID) }
             var setup = bookingSetup.setup
             if let choice { setup.clientWhatsAppE164 = choice }
             if setup.slug == nil, let slug { setup.slug = slug }
             try await bookingSetup.saveSetup(setup)
+            return true
         } catch {
-            return
+            return false
         }
     }
 

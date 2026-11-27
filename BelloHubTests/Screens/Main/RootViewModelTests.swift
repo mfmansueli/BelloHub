@@ -249,4 +249,17 @@ struct RootViewModelTests {
         #expect(rig.keys.status == .unlocked)
         #expect(rig.session.workspaceOwnerID == "fake-apple-user")
     }
+
+    // MARK: - Setup notice (E11)
+
+    @Test("E11: a booking-page part that did not save is said once on arrival, never again")
+    func bookingSetupNoticeOnce() {
+        let rig = makeRig()
+        defer { rig.defaults.removePersistentDomain(forName: rig.suite) }
+        #expect(!rig.model.takeBookingSetupNotice())
+
+        rig.model.noteBookingSetupNotSaved()
+        #expect(rig.model.takeBookingSetupNotice())
+        #expect(!rig.model.takeBookingSetupNotice())
+    }
 }
