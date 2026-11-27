@@ -504,10 +504,11 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
 - **The vault's iCloud sync (D102, wave 5 LP-08, docs/13 flow 19)**: `SyncStatusService` (environment, from launch,
   follows the iPhone's iCloud account). Privacy, Where your data lives, row "In your iCloud" (cloud icon, peach tint,
   `privacy.icloudRow`) whose subtitle is the state: *Up to date* (synced), *Syncing* (loading), *Offline. Changes
-  stay on this iPhone...* (offline), *Not syncing. Sign in to iCloud in Settings...* (signed out, restricted or a
-  password to enter again), *Your iCloud storage is full...* (full), *Couldn't sync just now...* (error, retried by
-  the system), *Not syncing. Your records are on this iPhone and in its backup* (the store could not open with
-  CloudKit). Under the card a footnote: records and photos sync sealed by the app, the key in her iCloud Keychain.
+  stay on this iPhone...* (offline), *Not syncing. In Settings, sign in to iCloud and turn it on for Bello Hub*
+  (signed out, iCloud off for the app, restricted or a password to enter again), *Your iCloud storage is full...*
+  (full), *Couldn't sync just now. Bello Hub tries again...* (error, retried by the system), *Not syncing. Your
+  records are on this iPhone and in its backup* (the store could not open with CloudKit). Under the card a footnote:
+  records and photos sync encrypted, the keys in her iCloud Keychain.
   Home only, under the server line, adds one amber `OfflineBanner` with the cloud icon for iCloud full
   (`syncNotice.iCloudFull`); Calendar's inset keeps the server line only. Signed out is said in Privacy only (no daily
   warning on Home, D63). Rule: `ICloudSyncLines` (Screens/Shared/Sync/Support). `-uiSync full|syncing|offline|

@@ -85,9 +85,9 @@ struct WelcomeBackNotice: View {
         return LocalizedStringResource(
             "onb.welcomeBack.messageWithLink",
             defaultValue: """
-                This iPhone has no records yet. They come back from iCloud once this iPhone uses the Apple Account you \
-                had before, or from a backup of the iPhone that had them. Or start again below. Your booking link \
-                \(address) stays yours.
+                This iPhone has no records yet. Sign in to iCloud with the Apple Account you used before and they come \
+                back on their own, or restore a backup of the iPhone that had them. Or start again below. Your booking \
+                link \(address) stays yours.
                 """
         ).resolved(in: locale)
     }
