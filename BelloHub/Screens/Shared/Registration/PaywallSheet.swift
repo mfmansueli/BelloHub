@@ -35,7 +35,7 @@ struct PaywallSheet: View {
         .onChange(of: subscription.hasActivePlan) { _, active in
             guard active else { return }
             toasts?.showOnReturn(String(interface: LocalizedStringResource(
-                "toast.plan.active", defaultValue: "Plan active"
+                "toast.plan.active", defaultValue: "Your plan is active"
             )))
             dismiss()
         }

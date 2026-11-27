@@ -64,7 +64,7 @@ enum ClientFormFeedback: CaseIterable, Equatable {
         case .saved: LocalizedStringResource("toast.clients.saved", defaultValue: "Saved")
         case .savedBookingPage:
             LocalizedStringResource(
-                "toast.clients.savedBookingPage", defaultValue: "Saved · your booking page follows"
+                "toast.clients.savedBookingPage", defaultValue: "Saved · updating your booking page"
             )
         case .savedWaiting:
             LocalizedStringResource(
@@ -84,7 +84,7 @@ enum ClientFormFeedback: CaseIterable, Equatable {
         case .deletedWaiting:
             LocalizedStringResource(
                 "toast.clients.deletedWaiting",
-                defaultValue: "Deleted here · the booking server finishes when you're online"
+                defaultValue: "Deleted here · the rest once you're online"
             )
         }
     }

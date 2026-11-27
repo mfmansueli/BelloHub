@@ -184,6 +184,17 @@ STYLE_RULES = [
     ("ar", "all", r"التحكم الصوتي|التمييز بدون لون", "LANG-16 ar: iOS says التحكم بالصوت and التمييز دون لون"),
     # hi accessibility is ऐक्सेसिबिलिटी, the word of iOS's own Settings; सुलभता reads as "being easy to get".
     ("hi", "all", r"सुलभता|मोशन कम करें", "LANG-16 hi: ऐक्सेसिबिलिटी and गति घटाएँ, as iOS says them"),
+    # LANG-17 (translator w5-t7a, 2026-11-27): one "Mark as" verb per language, the one iOS Mail and Podcasts use:
+    # hi "<state> के रूप में चिह्नित (करें)", never मार्क; ar تمييز كـ, never تعليم / وضع علامة / تحديد كـ.
+    ("hi", "all", r"मार्क(?=\s|$|[,।])", "LANG-17 hi: mark as is <state> के रूप में चिह्नित करें (iOS), never मार्क"),
+    ("ar", "all", r"(?:ال)?تعليم\b|وضع علامة|(?:ال)?تحديد ?كم|معلَّم",
+     "LANG-17 ar: mark as is تمييز كـ (iOS: تمييز كمقروءة), never تعليم / وضع علامة / تحديد كـ"),
+    # LANG-18 (translator w5-t7a): hi the waitlist is प्रतीक्षा सूची (iOS's word, the screen title, the booking pages).
+    ("hi", "all", r"वेटलिस्ट", "LANG-18 hi: the waitlist is प्रतीक्षा सूची (glossary)"),
+    # LANG-20 (translator w5-t7a): de never starts a failure without its subject ("Konnte nicht ..."); it names the
+    # object ("Foto konnte nicht gespeichert werden") or says "<Vorgang> fehlgeschlagen", as iOS does.
+    ("de", "all", r"^Konnte nicht|· konnte nicht",
+     "LANG-20 de: name the object (Foto konnte nicht ...) or write <Vorgang> fehlgeschlagen; never a bare Konnte nicht"),
     # LANG-14 (docs/07 §4.5): Turkish question particles and case suffixes follow the vowel of the word before them,
     # so they never sit right after a name placeholder (Ayşe mi, Burcu mu): "için mi", "adına mı", "adlı müşteri".
     ("tr", "all", r"(%(\d+\$)?@|\{\w+\}) m[iıuü]\b", "LANG-14 tr: no question particle right after a placeholder"),
@@ -218,6 +229,23 @@ CONTEXT_RULES = [
     # for what the client can see in Bello Hub ("क्लाइंट के साथ साझा") and for data that is never shared.
     (("hi",), r"^(Share\b|Shared\.$|Save or share\b)", r"(?i)\bwith (the )?clients?\b|\bwith anyone\b", r"साझा",
      "LANG-16 hi: a share-sheet action is शेयर करें (iOS); साझा is for what the client can see"),
+    # LANG-19 (translator w5-t7a, glossary "archive"): hi archive is आर्काइव, iOS's word; संग्रहित is iOS's "stored".
+    (("hi",), r"(?i)\barchiv", None, r"संग्रह(ि|ी)त", "LANG-19 hi: archive is आर्काइव (iOS); संग्रहित means stored"),
+]
+
+# Rules for one family of keys: (key pattern, localizations, pattern, must the text match it, why).
+KEY_RULES = [
+    # LANG-16 fr and LANG-21 it (translator w5-t7a): the app's apostrophe is the typographic one, as iOS writes it;
+    # the toasts are checked because the whole family was written after the rule.
+    (r"^toast\.", ("fr", "it"), r"'", False, "LANG-16/LANG-21: the app writes the typographic apostrophe ’"),
+    # LANG-22 (translator w5-t7a): a treatment-plan toast stands alone, so where the bare word is also the
+    # subscription (toast.plan.active) it says the glossary's full term.
+    (r"^toast\.(plan\.(saved|saveFailed|finished|stopped|resumed)|visitForm\.planLinkFailed)$", ("hi",),
+     r"ट्रीटमेंट प्लान", True, "LANG-22 hi: a treatment-plan toast says ट्रीटमेंट प्लान (glossary)"),
+    (r"^toast\.(plan\.(saved|saveFailed|finished|stopped|resumed)|visitForm\.planLinkFailed)$", ("tr",),
+     r"[Ss]eans plan", True, "LANG-22 tr: a treatment-plan toast says Seans planı (glossary)"),
+    (r"^toast\.(plan\.(saved|saveFailed|finished|stopped|resumed)|visitForm\.planLinkFailed)$", ("ar",),
+     r"خطة الجلسات", True, "LANG-22 ar: a treatment-plan toast says خطة الجلسات (glossary)"),
 ]
 
 
@@ -452,6 +480,15 @@ def check_style(catalog, errors):
                     match = re.search(pattern, text)
                     if match:
                         errors.append(f"style: {key} [{code}] \"{match.group(0)}\": {why}")
+        for family, codes, pattern, must, why in KEY_RULES:
+            if not re.search(family, key):
+                continue
+            for code in codes:
+                for text in lib.entry_values(entry.get("localizations", {}).get(code)).values():
+                    match = re.search(pattern, text)
+                    if bool(match) != must:
+                        found = match.group(0) if match else text
+                        errors.append(f"style: {key} [{code}] \"{found}\": {why}")
 
 
 def awaiting_reviewers():

@@ -36,13 +36,13 @@ enum TreatmentToast {
 
     /// W45: Undo put the photo back on the form.
     static var photoBack: String {
-        String(interface: LocalizedStringResource("toast.visitForm.photoBack", defaultValue: "Photo back"))
+        String(interface: LocalizedStringResource("toast.visitForm.photoBack", defaultValue: "Photo restored"))
     }
 
     /// W45: the photo could not be put back or removed.
     static var photoChangeFailed: String {
         String(interface: LocalizedStringResource(
-            "toast.visitForm.photoFailed", defaultValue: "Couldn't change the photo"
+            "toast.visitForm.photoFailed", defaultValue: "Couldn't restore the photo"
         ))
     }
 
@@ -61,7 +61,7 @@ enum TreatmentToast {
     /// W47: the record is saved, but its booking does not count for the plan yet; Try again.
     static var planLinkFailed: String {
         String(interface: LocalizedStringResource(
-            "toast.visitForm.planLinkFailed", defaultValue: "Couldn't link it to the plan"
+            "toast.visitForm.planLinkFailed", defaultValue: "Saved · couldn't add it to the plan"
         ))
     }
 

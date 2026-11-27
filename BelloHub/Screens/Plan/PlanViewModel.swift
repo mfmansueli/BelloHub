@@ -180,7 +180,7 @@ final class PlanViewModel {
     // MARK: - Texts
 
     static var activeText: String {
-        String(interface: LocalizedStringResource("toast.plan.active", defaultValue: "Plan active"))
+        String(interface: LocalizedStringResource("toast.plan.active", defaultValue: "Your plan is active"))
     }
 
     static var restoredText: String {

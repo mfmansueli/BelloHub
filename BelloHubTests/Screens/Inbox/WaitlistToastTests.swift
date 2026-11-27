@@ -129,7 +129,7 @@ struct WaitlistToastTests {
         let entry = try #require(model.board(now: TestClock.now).forThatDay.first)
         model.remove(entry)
         #expect(await Wait.untilMain(timeout: .seconds(5)) { toasts.current?.kind == .problem })
-        #expect(toasts.current?.message == "Couldn't remove from the waitlist")
+        #expect(toasts.current?.message == "Couldn't remove them from the waitlist")
         #expect(rig.sync.lastFailure == nil, "the request screens' error line is not this")
     }
 }

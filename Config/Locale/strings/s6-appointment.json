@@ -539,8 +539,8 @@
    "Als abgeschlossen markieren",
    "Tamamlandı olarak işaretle",
    "Tandai selesai",
-   "पूरा हुआ चिह्नित करें",
-   "تحديد كمكتمل"
+   "पूरा हुआ के रूप में चिह्नित करें",
+   "تمييز كمكتمل"
   ],
   [
    "appointment.action.message",
@@ -1355,7 +1355,7 @@
    "Als nicht erschienen markieren",
    "Gelmedi olarak işaretle",
    "Tandai tidak hadir",
-   "नहीं आए चिह्नित करें",
+   "नहीं आए के रूप में चिह्नित करें",
    "تسجيل عدم الحضور"
   ],
   [
@@ -1419,7 +1419,7 @@
    "Nicht erschienen kann erst markiert werden, wenn der Termin begonnen hat.",
    "Gelmedi işareti ancak randevu saati başladıktan sonra konabilir.",
    "Tidak hadir hanya bisa ditandai setelah waktu janji temu dimulai.",
-   "नहीं आए तभी चिह्नित किया जा सकता है जब अपॉइंटमेंट का समय शुरू हो चुका हो।",
+   "‘नहीं आए’ के रूप में तभी चिह्नित किया जा सकता है जब अपॉइंटमेंट का समय शुरू हो चुका हो।",
    "لا يمكن تسجيل عدم الحضور إلا بعد بدء وقت الموعد."
   ],
   [
