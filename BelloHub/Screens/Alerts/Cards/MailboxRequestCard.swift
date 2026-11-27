@@ -6,7 +6,7 @@
 import SwiftUI
 
 /// A client asked for a copy of her data or for its deletion (D30) through her link. The card says when it came and,
-/// where the deadline is verified, by when the law asks for an answer (D71, D73: `DataRequestDeadline`; elsewhere
+/// where a deadline is set, by when to answer (D71, D73, D99: `DataRequestDeadline`, per market; elsewhere
 /// "answer as soon as you can"), and walks the round trip (JOURNEY-01): export her data, for a deletion delete it here
 /// (the same row as on her edit screen, with its own confirmation), then Tell <name> (a WhatsApp chat to the client's
 /// number on file, never only the one typed on the page, SEC-04, with the answer ready; after a deletion it uses the

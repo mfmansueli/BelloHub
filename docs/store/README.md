@@ -1,7 +1,8 @@
 # docs/store: App Store Connect drafts (S12)
 
-What a human pastes into App Store Connect for H14. Engineering drafts written 2026-10-10 on `s8-leftovers` (to be
-rewritten in wave 5 ST-01 by bellohub-marketing-writer, English first); no native review yet (D41: no human language review before launch, so read them once in the languages you know).
+What a human pastes into App Store Connect for H14. Rewritten in wave 5 ST-01 (2026-11-27) by bellohub-marketing-writer,
+English first, then each market (D65 order: en, en-GB, pt-BR, then the rest; notes in `docs/agent-notes/w5-st1.md`);
+no native review yet (D41: no human language review before launch, so read them once in the languages you know).
 
 | File | Contents |
 |---|---|
@@ -11,9 +12,12 @@ rewritten in wave 5 ST-01 by bellohub-marketing-writer, English first); no nativ
 | `pt-PT.md`, `es.md`, `es-MX.md`, `it.md`, `fr.md`, `de.md`, `tr.md`, `id.md`, `hi.md`, `ar.md` | Every other storefront localization. `es-MX` is App Store Connect's "Spanish (Mexico)" and also serves Latin America (the app's `es-419` is derived from it) |
 
 Each file has the name (≤ 30 characters), subtitle (≤ 30), keywords (≤ 100, comma-separated with no spaces, words not
-repeated from the name), promotional text (≤ 170, editable without a new build), the description (≤ 4000), "What's new"
-for 1.0 and the TestFlight "What to test" notes. Every length was checked when the files were written; the counts are in
-the files. If you edit a field, recount (App Store Connect shows the counter).
+repeated from the name or subtitle, no duplicates), promotional text (≤ 170, editable without a new build), the
+description (≤ 4000), "What's new" (App Store Connect asks for it only from the first update; keep the 1.0 text for
+1.0.1 or the launch e-mail), the TestFlight "What to test" notes, the Bello Hub Pro localization (group name, display
+names ≤ 30, description ≤ 45) and seven screenshot captions. Every length was computed by script when the files were
+written; the counts are in the files. If you edit a field, recount (App Store Connect shows the counter). The keyword
+field keeps Latin commas in every language, Arabic included (App Store Connect's separator).
 
 Rules the texts follow:
 
@@ -37,8 +41,10 @@ Open before submission (updated 2026-11-26; the rewrite of the 14 files is wave 
    `https://bellohub.app/help`, **Privacy Policy URL** `https://bellohub.app/privacy`, **Accessibility URL** (the
    Nutrition Labels) `https://bellohub.app/accessibility`. Live after the next hosting deploy to dev.
 2. Screenshots per localization (`LocalizationScreenshotUITests` produces the raw material), after the final UI (R4).
-3. The 14 files predate CloudKit off, D60, D63 and D65: they still claim "your iCloud" and the 12-word key, and their
-   TestFlight notes name the preview address. bellohub-marketing-writer rewrites them, English first (ST-01).
+3. ✅ ST-01 (2026-11-27): the 13 localization files are true to the current build (records on the iPhone and in its
+   backup, no iCloud copy; no backup key as a feature, D63; health forms filled in before the visit; the link
+   `bellohub.app/<name>`; neutral keywords, LANG-01). If iCloud sync ships (LP-08), the sentences to change are listed
+   in `docs/agent-notes/w5-st1.md` §3.
 
 ## Accessibility Nutrition Labels (draft; publishing waits for the owner's yes, OW-05)
 
@@ -180,8 +186,8 @@ not shown to customers):
 > A five-minute path:
 > 1. Tap Continue with Apple, then Continue on the three setup steps (your name, a profession, a first service), then
 >    Go to Home.
-> 2. Clients tab > Add: a name, a phone number and an e-mail (each typed twice), then Save. Tap the client to open
->    her record.
+> 2. Clients tab > Add: a name and a phone number (typed twice; the e-mail is optional), then Save. Tap the client to
+>    open her record.
 > 3. Home > Register visit, choose the client: take a photo and write a note, then Finalize record.
 > 4. Calendar tab: tap + on a free time to book a visit.
 > 5. The app locks after 5 minutes in the background (Face ID or passcode). More > Lock now locks it at once.

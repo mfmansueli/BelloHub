@@ -44,9 +44,10 @@ The App Privacy answers do not change (her private CloudKit database is not read
 Only these sentences:
 
 1. `docs/store/app-privacy.md` §1 Health: "Health answers, consents, treatment notes and photos live on her iPhone,
-   encrypted with a key Bello Hub never holds; with iCloud Backup on they are inside her iPhone backup, still sealed."
-   becomes "Health answers, consents, treatment notes and photos live on her iPhone and in her own iCloud, encrypted
-   with a key Bello Hub never holds."
+   sealed by the app with a key Bello Hub never holds (the key is in her iCloud Keychain, D26, D63); with iCloud Backup
+   on they are inside her iPhone backup, still sealed. Bello Hub keeps no copy in iCloud while iCloud sync is off (D2,
+   LP-08)." becomes "Health answers, consents, treatment notes and photos live on her iPhone and in her own iCloud,
+   sealed by the app with a key Bello Hub never holds (the key is in her iCloud Keychain, D26, D63)."
 2. `docs/store/app-privacy.md` §2 Photos or Videos: "Treatment photos stay on the iPhone, encrypted, and travel only in
    her iPhone backup, sealed" becomes "Treatment photos stay on the iPhone and in her own iCloud, encrypted".
 3. `BelloHub/SupportFiles/PrivacyInfo.xcprivacy` comment: "it stays on the iPhone, encrypted with a key Bello Hub never

@@ -1,76 +1,125 @@
 # App Store metadata: English (U.S.) (`en`)
 
-App Store Connect localization: **English (U.S.)**. Markets: United States; fallback for every storefront without its own localization.
-Draft for H14 (S12). Copy rules: `docs/06-PRIVACY-SECURITY.md` section 12; terms follow `docs/strings/glossary.csv`.
-Generated and length-checked together with the other localizations (see `README.md` in this folder).
+App Store Connect localization: **English (U.S.)**. Markets: United States (wave 1, D65); fallback for every storefront without its own localization. This is the master of every other file.
+Written by bellohub-marketing-writer in wave 5 ST-01 (2026-11-27), the English master every other localization is adapted from.
+State: `needs_review` (D41: no native reader yet). True to the current build: records stay on the iPhone and in its
+backup, no iCloud copy (D2, LP-08); the backup key is not a feature (D63). Terms follow `docs/strings/glossary.csv` and
+docs/07 §4. Every count below was computed by script (characters as App Store Connect counts them); recount if you edit.
 
 | Field | Text | Length |
 |---|---|---|
 | Name | Bello Hub: Bookings & Clients | 29 / 30 |
-| Subtitle | Your agenda and client records | 30 / 30 |
-| Keywords | esthetician,salon,nails,lash,brow,barber,appointment,scheduler,booking link,health form,waitlist,PMU | 100 / 100 |
-| Promotional text | Clients book from your link in any browser. You keep every visit, photo and health form in one private record on your iPhone. | 125 / 170 |
+| Subtitle | Calendar and client records | 27 / 30 |
+| Keywords | esthetician,salon,nails,lash,brow,barber,tattoo,PMU,massage,facial,appointment,intake,form,waitlist | 99 / 100 |
+| Promotional text | “Any openings tomorrow?” Now you just send your link. Clients book in any browser, and every visit, photo and note stays in a private record on your iPhone. | 156 / 170 |
 
-## Description (2203 / 4000)
+## Description (3107 / 4000)
 
 ```text
 You're not alone anymore. Bello Hub, with you every step of the way.
 
-Bello Hub is the agenda and client record for independent beauty and aesthetic-health professionals: estheticians, hairdressers, nail techs, lash and brow artists, barbers, tattoo and PMU artists, and massage therapists.
+“Any openings tomorrow?” comes in while your hands are busy. A regular mentions an allergy you'll need to remember in six weeks. Bello Hub answers the first with your booking link and puts the second in front of you at the next visit.
 
-YOUR AGENDA
-• Day and week views of your appointments, time blocks and free slots
-• Your hours, breaks, days off and buffer time, set once
-• Ready-made WhatsApp messages for reminders and follow-ups: you tap send
+For independent beauty and aesthetics pros: estheticians, hair stylists, nail, lash and brow artists, makeup artists, barbers, tattoo and PMU artists, massage therapists.
 
-A BOOKING LINK FOR YOUR CLIENTS
-• Clients book from your link in any browser, on any phone or computer, with no app and no password
-• You decide: instant booking or your approval, cancellation rules, notice and booking window
-• The waitlist offers a freed slot to the people waiting, and no-show protection handles repeat absences
-• Share the link or its QR code wherever your clients find you
+YOUR DAY AT A GLANCE
+• Today's visits, requests to answer and reminders to send, on Home
+• Day and week views with your open slots; hours, breaks and days off set once
+• Reminders ready the evening before: each opens WhatsApp or Messages with the text written, and you tap send
+• Your visits in Apple Calendar too, names hidden if you like
+• Marked a visit done by mistake? Tap Undo
 
-A CLIENT RECORD THAT REMEMBERS
-• Visit history, notes and habits for each client
-• Before and after photos taken inside the app, never mixed with your camera roll
-• Health forms your clients fill in before the visit, and the status of each consent
-• Records lock 24 hours after the visit; later changes are kept as corrections
-• Follow-ups by service interval, and a list of clients who haven't returned
-• Export a client's record as a PDF, and all your data whenever you want
+A BOOKING LINK THAT WORKS WHILE YOU DO
+• Clients book from your link in any browser: no app, no password
+• Instant booking or your approval, with your own cancellation rules
+• Confirmation by email, and a reminder the day before
+• A waitlist for freed times, and no-show protection with a limit you set
+• Share the link or its QR code wherever clients find you
+
+A RECORD THAT REMEMBERS EVERY CLIENT
+• Before you start: what you noted, like an allergy, and the last visit, on one screen
+• Visit history, notes, habits and treatment plans
+• Before and after photos kept with the visit, never in your camera roll
+• Health forms filled in before the visit, arriving sealed on your iPhone
+• Records can be edited for 24 hours; after that, changes are added as dated corrections
+• Follow-ups by service interval, and the clients who haven't returned
+• Import from your contacts or a spreadsheet; export a record as a PDF, or all your data
 
 PRIVATE BY DESIGN
-• Your records stay on your iPhone and in your iCloud, encrypted by the app
+• Your records stay on your iPhone, encrypted by the app. Bello Hub keeps no copy in iCloud; they move to a new iPhone with your iPhone backup or transfer
 • Health forms are sealed in your client's browser: Bello Hub can't read them
-• Face ID lock and a 12-word recovery key
+• Face ID lock; the lock screen never shows a client's name
 • No ads, no tracking, no analytics
+• Bello Hub organizes what you record. It never gives medical advice
+
+FOR EVERY WAY YOU USE YOUR IPHONE
+VoiceOver with rotors, Voice Control, the largest text sizes, Bold Text, Increase Contrast, Show Borders, Reduce Motion and Dark Mode.
 
 NO MONEY IN THE MIDDLE
-Bello Hub takes no payments and keeps no invoices. Prices are optional information on your services.
+Bello Hub takes no payments and keeps no invoices. Prices on your services are optional.
 
 BELLO HUB PRO
-Your first 10 clients are free. To register more, choose Bello Hub Pro, monthly or yearly. Payment is charged to your Apple Account when you confirm the purchase. The subscription renews automatically unless you turn it off at least 24 hours before the end of the current period. Manage or cancel it in your App Store account settings.
+Your first 10 client registrations are free; deleted clients still count. After that, Bello Hub Pro, monthly or yearly, removes the limit, and nothing you already have is ever locked. Payment is charged to your Apple Account when you confirm the purchase. The subscription renews automatically unless you turn it off at least 24 hours before the end of the current period. Manage or cancel it in your App Store account settings.
 
+Help: https://bellohub.app/help
+Accessibility: https://bellohub.app/accessibility
 Terms of Use: https://bellohub.app/terms
 Privacy Policy: https://bellohub.app/privacy
 ```
 
-## What's new in 1.0 (177 / 4000)
+## What's new in 1.0 (281 / 4000)
+
+App Store Connect does not ask for release notes on a first version; keep this for the first update's notes or the launch e-mail.
 
 ```text
-Welcome to Bello Hub. This first version brings your agenda, a booking link for your clients, client records with before and after photos, sealed health forms and Bello Hub Pro.
+Welcome to Bello Hub. This first version brings your calendar, a booking link your clients use in any browser, a private record of every client with before and after photos, health forms filled in before the visit, and Bello Hub Pro once your 10 free client registrations are used.
 ```
 
-## TestFlight: what to test (930 / 4000)
+## TestFlight: what to test (1582 / 4000)
 
 ```text
-Thank you for testing Bello Hub. Please try these, in this order, and tell us where you hesitated:
+Thank you for testing Bello Hub. Please try these in order, and tell us where you hesitated or what you expected instead:
 
-1. Sign in with Apple and finish the setup: your profession, region, services and hours.
-2. Go online from More > Booking page, open your booking link in Safari (or on another phone) and book as a client.
-3. Approve or decline a booking request in Alerts; try a reschedule request and the waitlist.
-4. Add a client, take before and after photos, record a visit and look at the health form.
-5. Turn on the Face ID lock and save your recovery key.
-6. After your 10th client, buy Bello Hub Pro with your Sandbox account (TestFlight purchases are not charged).
-7. When you are done: More > Account > Delete account removes your account and its server data.
+1. Sign in with Apple and finish the setup: what you do, your region, services and hours.
+2. In More > Booking page, choose your address and go online. Open your link (bellohub.app/your-name) in Safari or on another phone and book as a client: an email code comes first, then the confirmation.
+3. In Alerts, approve or decline a booking request. Try a reschedule request and the waitlist.
+4. Add a client by hand or from your contacts. From their profile, send the health form, fill it in as the client and watch it arrive in Alerts.
+5. Open the visit: check Before you start, take before and after photos and save the record. Mark it completed, then tap Undo.
+6. Turn on the Face ID lock in More > Privacy and security, and Apple Calendar in More > Integrations.
+7. After your 10th client, subscribe to Bello Hub Pro with your Sandbox account (TestFlight purchases are not charged).
+8. If you use VoiceOver, Voice Control or large text, run a normal day with it and tell us what got in your way.
+9. When you're done, More > Account > Delete account removes your account and its server data.
 
-Known limits of this build: the booking link uses a preview address; voice notes are not in this version; messages open WhatsApp with the text ready and you send them yourself.
+Good to know about this build:
+• Sign-in is with Apple only.
+• Your records stay on this iPhone and in its backup. There is no iCloud sync in this build.
+• Messages open WhatsApp or Messages with the text ready; you send them yourself.
+• Voice notes and AI are not in this version.
+• Booking emails come from agenda@mail.bellohub.app. If one doesn't arrive, tell us.
 ```
+
+## Bello Hub Pro (subscription localization)
+
+No free trial and no introductory offer (D33, D42): the first 10 client registrations are free, then the plan.
+
+| Field | Text | Length |
+|---|---|---|
+| Group display name | Bello Hub Pro | 13 / 30 |
+| Monthly: display name | Monthly | 7 / 30 |
+| Yearly: display name | Yearly | 6 / 30 |
+| Description (both plans) | Unlimited client registrations | 30 / 45 |
+
+## Screenshot captions
+
+One line over each screenshot, in this order. The raw screens come from `LocalizationScreenshotUITests`
+(`<localization>-<screen>.png`); number 7 needs a Before you start capture the test does not take yet (ST-02).
+
+| # | Screen | Caption | Length |
+|---|---|---|---|
+| 1 | booking-page | “Any openings tomorrow?” Send your link. | 40 |
+| 2 | booking-request | Bookings come in at any hour. You decide. | 41 |
+| 3 | home | Your day at a glance | 20 |
+| 4 | calendar (week) | Every appointment, every open slot | 34 |
+| 5 | client | Remember every client | 21 |
+| 6 | privacy | Your records stay on your iPhone | 32 |
+| 7 | before you start (new capture) | What you noted, before you start | 32 |

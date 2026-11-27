@@ -20,11 +20,12 @@ Engineering draft, not legal advice (`LEGAL-REVIEW`, O8).
   `AppTrackingTransparency` prompt. The Firebase packages also resolve GoogleAppMeasurement and the Google Ads
   on-device conversion package as dependencies of the SDK, but the app links only FirebaseAuth, FirebaseCore and
   FirebaseMessaging (`project.pbxproj`, three `productName` entries), so neither is in the binary.
-- **Health data: not collected.** Health answers, consents, treatment notes and photos live on her iPhone, encrypted
-  with a key Bello Hub never holds; with iCloud Backup on they are inside her iPhone backup, still sealed. A client's
-  health form reaches the phone as a sealed envelope (HPKE) that the server stores but cannot open, and it is deleted
-  as soon as the phone acknowledges it (30 days at most). Apple's definition of "collect" is data that we or our
-  partners can access; we cannot, so the answer is "not collected". No voice in v1 (D53).
+- **Health data: not collected.** Health answers, consents, treatment notes and photos live on her iPhone, sealed by the
+  app with a key Bello Hub never holds (the key is in her iCloud Keychain, D26, D63); with iCloud Backup on they are
+  inside her iPhone backup, still sealed. Bello Hub keeps no copy in iCloud while iCloud sync is off (D2, LP-08). A
+  client's health form reaches the phone as a sealed envelope (HPKE) that the server stores but cannot open, and it is
+  deleted as soon as the phone acknowledges it (30 days at most). Apple's definition of "collect" is data that we or
+  our partners can access; we cannot, so the answer is "not collected". No voice in v1 (D53).
 - **What is collected:** only what runs her account, her booking page, her clients' visits that go through the booking
   site, and push; always linked to her account, never used for tracking, only for App Functionality.
 
@@ -113,10 +114,10 @@ is not "collected" by Apple's definition. Only the wording does. The exact sente
 
 | Where | Now (sync off) | With sync on |
 |---|---|---|
-| Section 1, Health | "Health answers, consents, treatment notes and photos live on her iPhone, encrypted with a key Bello Hub never holds; with iCloud Backup on they are inside her iPhone backup, still sealed." | "Health answers, consents, treatment notes and photos live on her iPhone and in her own iCloud, encrypted with a key Bello Hub never holds." |
+| Section 1, Health | "Health answers, consents, treatment notes and photos live on her iPhone, sealed by the app with a key Bello Hub never holds (the key is in her iCloud Keychain, D26, D63); with iCloud Backup on they are inside her iPhone backup, still sealed. Bello Hub keeps no copy in iCloud while iCloud sync is off (D2, LP-08)." | "Health answers, consents, treatment notes and photos live on her iPhone and in her own iCloud, sealed by the app with a key Bello Hub never holds (the key is in her iCloud Keychain, D26, D63)." |
 | Section 2, Photos or Videos | "Treatment photos stay on the iPhone, encrypted, and travel only in her iPhone backup, sealed" | "Treatment photos stay on the iPhone and in her own iCloud, encrypted" |
 | `PrivacyInfo.xcprivacy` comment | "it stays on the iPhone, encrypted with a key Bello Hub never holds, and travels only inside her own iPhone backup, sealed (iCloud sync of the records is off in this build, docs/02 D2)" | "it stays on the iPhone and in her own iCloud, encrypted with a key Bello Hub never holds (docs/02 D2)" |
-| docs/store/README.md, review notes | "Records stay on this iPhone (and in its backup); there is no iCloud copy in this build." | "Records stay on this iPhone and sync to the reviewer's own iCloud, encrypted; Bello Hub has no copy." |
+| docs/store/README.md, App Review notes | "client records stay on this iPhone, encrypted. There is no iCloud copy in this version: records travel only inside the iPhone's own backup." | "client records stay on this iPhone and in the reviewer's own iCloud, encrypted; Bello Hub has no copy." |
 
 ## 6. Decisions of this audit (ST-02, 2026-11-27)
 
