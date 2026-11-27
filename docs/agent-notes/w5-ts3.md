@@ -102,5 +102,9 @@ Changed: none. Removed: followUpQueue.error.save (from routine-a.json; the catal
 - f6b960d4 code, strings, unit tests; 01d6f20a UI tests, menu ids, DESIGN.md, wave-5 / plan / flow rows;
   9c002c36 Undo outlives its screen (Archive holds the form model, follow-ups hold the shared queue) and lint;
   43ed3a7b merge of flow-completeness (docs only, no conflict); 6cc6e946 previews carry `ToastService`.
-- Tests: one `scripts/test.sh only BelloHubTests ClientArchiveToastUITests FollowUpsToastUITests ClientsUITests` run
-  (queued behind other worktrees' runs, one xcodebuild at a time).
+- Tests: unit tests (BelloHubTests, 3265) pass at cd9174e8. The UI tests (ClientArchiveToastUITests,
+  FollowUpsToastUITests, ClientsUITests) could not run: the shared simulator shows a system "Sign in to Apple Account"
+  alert (left by another slice's StoreKit tests), the scene never becomes active, so the app stays on Locked and every
+  test stops at "Home did not open" (seen in the screen recording; ClientsUITests, untouched setup, fails the same way).
+  Run them again once that alert is dismissed.
+- Left: that UI run; NewAppointmentContent (T2) still builds NewClientView without `toasts`.
