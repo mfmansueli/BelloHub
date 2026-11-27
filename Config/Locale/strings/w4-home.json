@@ -1055,38 +1055,6 @@
    "مرحبًا بالعودة"
   ],
   [
-   "onb.welcomeBack.message",
-   "Setup, About you, welcome back notice (a reinstall, or a new iPhone set up without her backup): her records travel only with an iPhone backup or transfer of the iPhone that had them (iOS restores a backup only while setting the iPhone up). On a reinstall that is an earlier backup of this same iPhone, so the text names no \"other iPhone\". The setup below starts a new, empty workspace.",
-   "This iPhone has no records yet. They come back only from a backup of the iPhone that had them: restore that backup to bring them here, or start again below.",
-   "Este iPhone ainda não tem fichas. Elas só voltam com um backup do iPhone onde estavam: restaure esse backup para trazê-las para cá ou comece de novo abaixo.",
-   "Este iPhone ainda não tem fichas. Só voltam com uma cópia de segurança do iPhone onde estavam: restaure essa cópia para as trazer para aqui ou comece de novo abaixo.",
-   "Este iPhone todavía no tiene fichas. Solo vuelven con un respaldo del iPhone donde estaban: restaura ese respaldo para traerlas aquí o empieza de nuevo abajo.",
-   "Este iPhone todavía no tiene fichas. Solo vuelven con una copia de seguridad del iPhone donde estaban: restaura esa copia para traerlas aquí o empieza de nuevo abajo.",
-   "Questo iPhone non ha ancora schede. Tornano solo con un backup dell’iPhone su cui erano: ripristina quel backup per portarle qui, oppure ricomincia qui sotto.",
-   "Cet iPhone n’a encore aucun dossier. Ils ne reviennent qu’avec une sauvegarde de l’iPhone où ils étaient : restaurez cette sauvegarde pour les retrouver ici, ou recommencez ci-dessous.",
-   "Auf diesem iPhone sind noch keine Akten. Sie kommen nur mit einem Backup des iPhones zurück, auf dem sie waren: Stell dieses Backup wieder her, um sie hierher zu holen, oder fang unten neu an.",
-   "Bu iPhone’da henüz müşteri dosyası yok. Dosyalar yalnızca bulundukları iPhone’un yedeğiyle geri gelir: buraya getirmek için o yedeği geri yükleyin ya da aşağıdan yeniden başlayın.",
-   "iPhone ini belum punya berkas klien. Berkasnya hanya kembali lewat cadangan iPhone tempat berkas itu tersimpan: pulihkan cadangan itu untuk membawanya ke sini, atau mulai lagi di bawah.",
-   "इस iPhone में अभी कोई रिकॉर्ड नहीं है। वे सिर्फ़ उस iPhone के बैकअप से वापस आते हैं जिसमें वे थे: उन्हें यहाँ लाने के लिए वह बैकअप रिस्टोर करें, या नीचे फिर से शुरू करें।",
-   "لا توجد سجلات عملاء على هذا الـ iPhone بعد. لا تعود السجلات إلا بنسخة احتياطية من الـ iPhone الذي كانت عليه: يمكن استعادة تلك النسخة لنقلها إلى هنا، أو البدء من جديد أدناه."
-  ],
-  [
-   "onb.welcomeBack.messageWithLink",
-   "Setup, About you, welcome back notice, when the server has her address: %@ is the link as she reads it (bellohub.app/maria).",
-   "This iPhone has no records yet. They come back only from a backup of the iPhone that had them: restore that backup to bring them here, or start again below. Your booking link %@ stays yours.",
-   "Este iPhone ainda não tem fichas. Elas só voltam com um backup do iPhone onde estavam: restaure esse backup para trazê-las para cá ou comece de novo abaixo. Seu link de agendamento %@ continua sendo seu.",
-   "Este iPhone ainda não tem fichas. Só voltam com uma cópia de segurança do iPhone onde estavam: restaure essa cópia para as trazer para aqui ou comece de novo abaixo. O link de marcação %@ continua a ser seu.",
-   "Este iPhone todavía no tiene fichas. Solo vuelven con un respaldo del iPhone donde estaban: restaura ese respaldo para traerlas aquí o empieza de nuevo abajo. Tu enlace de reserva %@ sigue siendo tuyo.",
-   "Este iPhone todavía no tiene fichas. Solo vuelven con una copia de seguridad del iPhone donde estaban: restaura esa copia para traerlas aquí o empieza de nuevo abajo. Tu enlace de reserva %@ sigue siendo tuyo.",
-   "Questo iPhone non ha ancora schede. Tornano solo con un backup dell’iPhone su cui erano: ripristina quel backup per portarle qui, oppure ricomincia qui sotto. Il tuo link di prenotazione %@ resta tuo.",
-   "Cet iPhone n’a encore aucun dossier. Ils ne reviennent qu’avec une sauvegarde de l’iPhone où ils étaient : restaurez cette sauvegarde pour les retrouver ici, ou recommencez ci-dessous. Votre lien de réservation %@ reste le vôtre.",
-   "Auf diesem iPhone sind noch keine Akten. Sie kommen nur mit einem Backup des iPhones zurück, auf dem sie waren: Stell dieses Backup wieder her, um sie hierher zu holen, oder fang unten neu an. Dein Buchungslink %@ bleibt deiner.",
-   "Bu iPhone’da henüz müşteri dosyası yok. Dosyalar yalnızca bulundukları iPhone’un yedeğiyle geri gelir: buraya getirmek için o yedeği geri yükleyin ya da aşağıdan yeniden başlayın. Randevu bağlantınız %@ sizde kalır.",
-   "iPhone ini belum punya berkas klien. Berkasnya hanya kembali lewat cadangan iPhone tempat berkas itu tersimpan: pulihkan cadangan itu untuk membawanya ke sini, atau mulai lagi di bawah. Tautan pemesananmu %@ tetap milikmu.",
-   "इस iPhone में अभी कोई रिकॉर्ड नहीं है। वे सिर्फ़ उस iPhone के बैकअप से वापस आते हैं जिसमें वे थे: उन्हें यहाँ लाने के लिए वह बैकअप रिस्टोर करें, या नीचे फिर से शुरू करें। आपका बुकिंग लिंक %@ आपका ही रहेगा।",
-   "لا توجد سجلات عملاء على هذا الـ iPhone بعد. لا تعود السجلات إلا بنسخة احتياطية من الـ iPhone الذي كانت عليه: يمكن استعادة تلك النسخة لنقلها إلى هنا، أو البدء من جديد أدناه. يبقى رابط الحجز %@ خاصًا بهذا الحساب."
-  ],
-  [
    "onb.welcomeBack.restore",
    "Setup, welcome back notice: link to Apple's support article on restoring an iPhone from a backup.",
    "How to restore a backup",

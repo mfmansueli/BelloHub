@@ -7,8 +7,8 @@
 import Foundation
 
 extension InMemoryClientRecordRepository {
-    /// Empties every table, the ledger and the singletons.
-    func wipeEverything() {
+    /// Empties every table, the ledger and the singletons. Nothing syncs, so the scope changes nothing here.
+    func wipeEverything(_ scope: VaultWipeScope) {
         clientsByID = [:]
         appointmentsByID = [:]
         servicesByID = [:]

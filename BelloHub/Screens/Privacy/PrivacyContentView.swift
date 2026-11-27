@@ -23,6 +23,8 @@ struct PrivacyContentView: View {
     @State private var picksClient = false
     /// The data requests she answered (JOURNEY-01); optional so previews without the mailbox still build.
     @Environment(MailboxService.self) private var mailbox: MailboxService?
+    /// The vault's iCloud sync (D102); optional so previews without it still build, and then read as not syncing.
+    @Environment(SyncStatusService.self) private var iCloud: SyncStatusService?
 
     init(
         lock: AppLockService, notifications: NotificationSettingsService, localization: AppLocalization,
@@ -71,22 +73,37 @@ struct PrivacyContentView: View {
 
     private var whereData: some View {
         SettingsSection(title: "privacy.section.where") {
-            ListCard(dividerInset: 72) {
-                MoreRow(icon: .phone, tint: .sage, title: Text("privacy.where.phone"),
-                        subtitle: Text("privacy.where.phone.subtitle"))
-                MoreRow(icon: .cloud, tint: .peach, title: Text("privacy.where.icloud"),
-                        subtitle: Text("privacy.where.icloud.subtitle"))
-                MoreRow(icon: .globe, tint: .rose, title: Text("privacy.where.servers"),
-                        subtitle: Text("privacy.where.servers.subtitle"))
-                MoreRow(icon: .shield, tint: .sage, title: Text("privacy.where.analytics"),
-                        subtitle: Text("privacy.where.analytics.subtitle"))
-                if let inboxKeyID {
-                    MoreRow(icon: .lock, tint: .neutral, title: Text("privacy.inboxKey.title"),
-                            subtitle: Text(inboxKeyLine(inboxKeyID)))
-                        .accessibilityIdentifier("privacy.inboxKeyRow")
-                }
+            VStack(alignment: .leading, spacing: Spacing.row) {
+                whereCard
+                // How the iCloud copy is protected, whatever the sync is doing (D102, docs/06 section 4).
+                Text("privacy.where.icloud.note").font(Typography.footnote).foregroundStyle(Palette.ink2)
             }
         }
+    }
+
+    private var whereCard: some View {
+        ListCard(dividerInset: 72) {
+            MoreRow(icon: .phone, tint: .sage, title: Text("privacy.where.phone"),
+                    subtitle: Text("privacy.where.phone.subtitle"))
+            MoreRow(icon: .cloud, tint: .peach, title: Text("privacy.where.icloud"),
+                    subtitle: Text(iCloudLine))
+                .accessibilityIdentifier("privacy.icloudRow")
+            MoreRow(icon: .globe, tint: .rose, title: Text("privacy.where.servers"),
+                    subtitle: Text("privacy.where.servers.subtitle"))
+            MoreRow(icon: .shield, tint: .sage, title: Text("privacy.where.analytics"),
+                    subtitle: Text("privacy.where.analytics.subtitle"))
+            if let inboxKeyID {
+                MoreRow(icon: .lock, tint: .neutral, title: Text("privacy.inboxKey.title"),
+                        subtitle: Text(inboxKeyLine(inboxKeyID)))
+                    .accessibilityIdentifier("privacy.inboxKeyRow")
+            }
+        }
+    }
+
+    /// "Up to date", "Your iCloud storage is full…": the sync as it is now (docs/13 flow 19).
+    private var iCloudLine: LocalizedStringResource {
+        LocalizedStringResource(String.LocalizationValue(ICloudSyncLines.privacyKey(iCloud?.status ?? .localOnly)))
+            .localized(in: locale)
     }
 
     /// "Form key Qx9fT2mA7Hk. Your booking form shows the same code at the bottom."

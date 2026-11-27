@@ -16,19 +16,38 @@ actor SwiftDataClientRecordRepository: ModelActor, ClientRecordRepository {
     nonisolated let modelExecutor: any ModelExecutor
     let codec: VaultFieldCodec
     let clock: @Sendable () -> Date
+    /// Deletes the synced zone when her account is deleted (`wipeEverything(.accountDeleted)`).
+    let zoneEraser: any SyncedZoneErasing
     let changes = VaultChangeBroadcaster()
-    private let logger = Logger(subsystem: "app.bellohub", category: "vault")
+    /// Reloads the vault's lists when her other iPhone's changes arrive through CloudKit (nil when sync is off).
+    private let importRelay: Task<Void, Never>?
+    let logger = Logger(subsystem: "app.bellohub", category: "vault")
 
     init(
         modelContainer: ModelContainer,
         codec: VaultFieldCodec,
-        clock: @escaping @Sendable () -> Date = { Date() }
+        clock: @escaping @Sendable () -> Date = { Date() },
+        zoneEraser: any SyncedZoneErasing = CloudKitZoneEraser()
     ) {
         self.modelContainer = modelContainer
         self.modelExecutor = DefaultSerialModelExecutor(modelContext: ModelContext(modelContainer))
         self.codec = codec
         self.clock = clock
+        self.zoneEraser = zoneEraser
+        let syncs = modelContainer.configurations.contains { $0.cloudKitContainerIdentifier != nil }
+        importRelay = syncs ? CloudKitImportRelay.start(notifying: changes) : nil
     }
+
+    deinit {
+        importRelay?.cancel()
+    }
+
+    /// The CloudKit container the store mirrors to, nil when it stays on this iPhone.
+    nonisolated var cloudKitContainerID: String? {
+        modelContainer.configurations.lazy.compactMap(\.cloudKitContainerIdentifier).first
+    }
+
+    nonisolated var syncsWithICloud: Bool { cloudKitContainerID != nil }
 
     // MARK: - Generic access (used by the protocol extensions)
 

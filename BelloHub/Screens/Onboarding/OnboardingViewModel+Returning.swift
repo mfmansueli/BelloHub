@@ -20,4 +20,23 @@ extension OnboardingViewModel {
     var returningLink: String? {
         returningAccount?.slug.map { BookingLink(slug: $0).display }
     }
+
+    /// Whether About you is waiting for her records from iCloud: she is a returning professional and the vault syncs.
+    var looksForRecordsInICloud: Bool {
+        returningAccount != nil && !recordsFromICloud && iCloudSync?() == true
+    }
+
+    /// D102: on a new iPhone set up without a backup, her records arrive from iCloud while she is on About you. Looks
+    /// for her profile now and every `interval` until it is there, while the step is open (the view's `.task`
+    /// cancels it). A profile that cannot be read (this iPhone has another key) is not found, so the setup goes on.
+    func watchForRecordsFromICloud(every interval: Duration = .seconds(3)) async {
+        while !Task.isCancelled, !recordsFromICloud, returningAccount != nil, iCloudSync?() == true {
+            await profile.load()
+            if profile.profile != nil {
+                recordsFromICloud = true
+                return
+            }
+            try? await Task.sleep(for: interval)
+        }
+    }
 }

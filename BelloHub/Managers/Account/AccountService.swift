@@ -48,7 +48,7 @@ final class AccountService {
         defer { isDeleting = false }
         do {
             let outcome = try await serverOutcome(for: request)
-            try await wipeDevice(deletingSeed: true)
+            try await wipeDevice(.accountDeleted)
             defaults.set(request.userID, forKey: DefaultsKey.deletedAccountUserID)
             completedDeletion = outcome
             return outcome
@@ -79,9 +79,11 @@ final class AccountService {
     /// Erases the workspace another Apple ID left on this iPhone (D-B): the vault and the account's local settings go,
     /// her server account is not touched (the signed-in user is someone else). The seed stays in the Keychain: it is
     /// an iCloud Keychain item, and deleting it from here could remove the key of that professional's other iPhone
-    /// (ASSUMPTION-3 in docs/agent-notes/flow-session.md). Throws when the vault could not be emptied.
+    /// (ASSUMPTION-3 in docs/agent-notes/flow-session.md). With iCloud sync on (D102) the deletions also reach the
+    /// iCloud this iPhone is signed in to, as the confirmation says; the synced zone itself is not deleted
+    /// (`VaultWipeScope.workspaceErased`). Throws when the vault could not be emptied.
     func eraseWorkspaceOnThisIPhone() async throws {
-        try await wipeDevice(deletingSeed: false)
+        try await wipeDevice(.workspaceErased)
     }
 
     // MARK: - Private
@@ -101,11 +103,13 @@ final class AccountService {
         return outcome
     }
 
-    private func wipeDevice(deletingSeed: Bool) async throws {
+    /// Deleting the account also removes the seed from her iCloud Keychain, so a copy CloudKit has not deleted yet
+    /// (offline) cannot be opened by anyone.
+    private func wipeDevice(_ scope: VaultWipeScope) async throws {
         guard let repository = vault.repository else { throw VaultRepositoryError.unavailable }
-        try await repository.wipeEverything()
+        try await repository.wipeEverything(scope)
         keyManager.lock()
-        if deletingSeed { try keyStore.deleteSeed() }
+        if scope == .accountDeleted { try keyStore.deleteSeed() }
         for key in DefaultsKey.clearedOnAccountDeletion {
             defaults.removeObject(forKey: key)
         }

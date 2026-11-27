@@ -5,6 +5,7 @@
 
 import Foundation
 import Observation
+import SwiftData
 
 /// Owns the vault's one door for the app session: the repository every ViewModel reads and writes through.
 /// Created once at the root (CLAUDE.md section 2) and read with `@Environment(VaultService.self)`.
@@ -35,17 +36,32 @@ final class VaultService {
         return isAvailable
     }
 
-    /// The real vault on SwiftData. CloudKit stays off until the schema is deployed (human task H2); passing the
-    /// container id here is all that turns sync on.
-    static func live(keyManager: KeyManager, cloudKitContainerID: String? = nil) -> VaultService {
+    /// Whether the open store mirrors to her private iCloud (D102). False when sync is off for this build or the store
+    /// had to open on this iPhone only (`openContainer`), and while the vault is unavailable.
+    var syncsWithICloud: Bool {
+        (repository as? SwiftDataClientRecordRepository)?.syncsWithICloud ?? false
+    }
+
+    /// The real vault on SwiftData, synced through her private CloudKit database (D2, D102: on at launch). Passing nil
+    /// as the container keeps it on this iPhone only.
+    static func live(keyManager: KeyManager, cloudKitContainerID: String? = VaultCloud.containerID) -> VaultService {
         let open: @MainActor () -> (any ClientRecordRepository)? = {
-            guard let container = try? VaultContainerFactory.make(
-                storage: .standard, cloudKitContainerID: cloudKitContainerID
-            ) else { return nil }
+            guard let container = openContainer(cloudKitContainerID: cloudKitContainerID) else { return nil }
             return SwiftDataClientRecordRepository(
                 modelContainer: container, codec: VaultFieldCodec(keys: keyManager.keyProvider)
             )
         }
         return VaultService(repository: open(), open: open)
+    }
+
+    /// With iCloud when it can be. A store that cannot open with CloudKit (a build signed without the iCloud
+    /// entitlement) opens the same file on this iPhone only: her records must never become unreachable because sync
+    /// could not start. Privacy then says sync is off (`SyncStatus.localOnly`).
+    private static func openContainer(cloudKitContainerID: String?) -> ModelContainer? {
+        if let cloudKitContainerID,
+           let synced = try? VaultContainerFactory.make(storage: .standard, cloudKitContainerID: cloudKitContainerID) {
+            return synced
+        }
+        return try? VaultContainerFactory.make(storage: .standard)
     }
 }

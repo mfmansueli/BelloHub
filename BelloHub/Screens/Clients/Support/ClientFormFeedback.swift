@@ -80,7 +80,7 @@ enum ClientFormFeedback: CaseIterable, Equatable {
         case .restoreFailed:
             LocalizedStringResource("toast.clients.restoreFailed", defaultValue: "Couldn't restore this profile")
         case .needsPhone: LocalizedStringResource("toast.clients.needsPhone", defaultValue: "Add a phone number first")
-        case .deleted: LocalizedStringResource("toast.clients.deleted", defaultValue: "Deleted from this iPhone")
+        case .deleted: LocalizedStringResource("toast.clients.deleted", defaultValue: "Deleted from this iPhone and iCloud")
         case .deletedWaiting:
             LocalizedStringResource(
                 "toast.clients.deletedWaiting",

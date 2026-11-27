@@ -40,7 +40,7 @@ struct HomeContentView: View {
                 VStack(alignment: .leading, spacing: Spacing.lg) {
                     header(now: context.date)
                     shortcuts
-                    SyncNoticeBanner()
+                    SyncNoticeBanner(showsICloud: true)
                     if viewModel.hoursFailed {
                         ErrorNotice(
                             message: String(interface: LocalizedStringResource(

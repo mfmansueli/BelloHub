@@ -13,6 +13,7 @@ struct RootView: View {
     @State private var appLock: AppLockService
     @State private var permissions: PermissionService
     @State private var vault: VaultService
+    @State private var sync: SyncStatusService
     @State private var profile: ProfileService
     @State private var registration: ClientRegistrationService
     @State private var bookingSetup: BookingSetupService
@@ -54,6 +55,7 @@ struct RootView: View {
         _appLock = State(initialValue: dependencies.appLock)
         _permissions = State(initialValue: dependencies.permissions)
         _vault = State(initialValue: dependencies.vault)
+        _sync = State(initialValue: dependencies.sync)
         _profile = State(initialValue: dependencies.profile)
         _registration = State(initialValue: dependencies.registration)
         _bookingSetup = State(initialValue: dependencies.bookingSetup)
@@ -110,6 +112,7 @@ struct RootView: View {
         .environment(appLock)
         .environment(permissions)
         .environment(vault)
+        .environment(sync)
         .environment(profile)
         .environment(registration)
         .environment(bookingSetup)
@@ -144,6 +147,8 @@ struct RootView: View {
         .environment(\.layoutDirection, language.layoutDirection)
         .disablesAnimationsForUITests()
         .task {
+            // The vault syncs with this iPhone's iCloud account whoever is signed in, so its status is read from launch.
+            sync.startListening()
             #if DEBUG
             await UITestSeeding.seedIfRequested(dependencies, options: LaunchOptions.current)
             #endif
@@ -307,8 +312,8 @@ extension RootView {
                     progress: setupProgress, bookingSetup: bookingSetup, signInPhone: session.user?.phoneE164,
                     signInMethod: session.user?.method,
                     accountCheck: { [publishing] in await publishing.setupAccount(countryCode: $0, locale: $1) },
-                    toasts: toasts, onBookingSetupNotSaved: model.noteBookingSetupNotSaved,
-                    onFinished: model.didFinishSetup,
+                    toasts: toasts, iCloudSync: { [sync] in sync.status.syncsWithAccount },
+                    onBookingSetupNotSaved: model.noteBookingSetupNotSaved, onFinished: model.didFinishSetup,
                     onExit: { Task { await model.signOut() } }
                 )
             case .locked:

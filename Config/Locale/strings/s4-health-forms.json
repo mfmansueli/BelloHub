@@ -1307,22 +1307,6 @@
    "موافقة"
   ],
   [
-   "consent.subtitle",
-   "Subtitle of the consent sheet (D55).",
-   "For your own control. The signed paper stays with you; what you note here never leaves this iPhone.",
-   "Para o seu controle. O papel assinado fica com você; o que anotar aqui nunca sai deste iPhone.",
-   "Para o seu controlo. O papel assinado fica consigo; o que anotar aqui nunca sai deste iPhone.",
-   "Para tu control. El papel firmado se queda contigo; lo que anotes aquí nunca sale de este iPhone.",
-   "Para tu control. El papel firmado se queda contigo; lo que anotes aquí nunca sale de este iPhone.",
-   "Per il tuo controllo. Il foglio firmato resta a te; ciò che annoti qui non esce mai da questo iPhone.",
-   "Pour votre suivi. Le papier signé reste chez vous ; ce que vous notez ici ne quitte jamais cet iPhone.",
-   "Für deine eigene Übersicht. Das unterschriebene Papier bleibt bei dir; was du hier vermerkst, verlässt dieses iPhone nie.",
-   "Kendi kontrolünüz için. İmzalı kâğıt sizde kalır; buraya not ettikleriniz bu iPhone’dan asla çıkmaz.",
-   "Untuk kontrol kamu sendiri. Kertas yang ditandatangani tetap pada kamu; apa yang kamu catat di sini tidak pernah keluar dari iPhone ini.",
-   "आपके अपने नियंत्रण के लिए। हस्ताक्षरित कागज़ आपके पास रहता है; यहाँ नोट की गई बात इस iPhone से कभी बाहर नहीं जाती।",
-   "لمتابعتك الخاصة. تبقى الورقة الموقَّعة لديك؛ وما تدوّنينه هنا لا يغادر هذا الـ iPhone أبدًا."
-  ],
-  [
    "consent.kind",
    "Label of the kind chips.",
    "What it is about",
@@ -1449,22 +1433,6 @@
    "Foto atau berkas kertas yang ditandatangani",
    "हस्ताक्षरित कागज़ की फ़ोटो या फ़ाइल",
    "صورة أو ملف للورقة الموقَّعة"
-  ],
-  [
-   "consent.document.hint",
-   "Hint in the document section.",
-   "Optional. Kept encrypted on this iPhone, like a treatment photo.",
-   "Opcional. Fica criptografado neste iPhone, como uma foto de tratamento.",
-   "Opcional. Fica cifrado neste iPhone, como uma fotografia de tratamento.",
-   "Opcional. Se guarda cifrado en este iPhone, como una foto de tratamiento.",
-   "Opcional. Se guarda cifrado en este iPhone, como una foto de tratamiento.",
-   "Facoltativo. Resta cifrato su questo iPhone, come una foto del trattamento.",
-   "Facultatif. Conservé chiffré sur cet iPhone, comme une photo de soin.",
-   "Optional. Bleibt verschlüsselt auf diesem iPhone, wie ein Behandlungsfoto.",
-   "İsteğe bağlı. Bu iPhone’da şifreli olarak saklanır, bir uygulama fotoğrafı gibi.",
-   "Opsional. Disimpan terenkripsi di iPhone ini, seperti foto perawatan.",
-   "वैकल्पिक। इस iPhone पर एन्क्रिप्टेड रखा जाता है, ट्रीटमेंट की फ़ोटो की तरह।",
-   "اختياري. يُحفظ مشفّرًا على هذا الـ iPhone، مثل صورة العلاج."
   ],
   [
    "consent.document.addPhoto",

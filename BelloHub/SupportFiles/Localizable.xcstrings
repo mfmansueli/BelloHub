@@ -902,181 +902,181 @@
       }
     },
     "account.delete.done.deviceOnly" : {
-      "comment" : "Delete account, done: no server yet, only this iPhone was cleared.",
+      "comment" : "Delete account, done: no server yet, only this iPhone was cleared. (D102, wave 5 LP-08: iCloud sync on, so the text no longer says the records stay only on this iPhone.)",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تمت إزالة عملائك وسجلاتك من هذا iPhone. يغلق فريقنا جانب الحجز في حسابك بعد ذلك بوقت قصير."
+            "value" : "تمت إزالة عملائك وسجلاتك من هذا iPhone ومن iCloud الخاص بك. يغلق فريقنا جانب الحجز في حسابك بعد ذلك بوقت قصير."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Deine Kundschaft und deine Akten wurden von diesem iPhone entfernt. Den Buchungsteil deines Kontos schließt unser Team kurz darauf."
+            "value" : "Deine Kundschaft und deine Akten wurden von diesem iPhone und aus deiner iCloud entfernt. Den Buchungsteil deines Kontos schließt unser Team kurz darauf."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your clients and records were removed from this iPhone. The booking side of your account is closed by our team shortly after."
+            "value" : "Your clients and records were removed from this iPhone and your iCloud. The booking side of your account is closed by our team shortly after."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your clients and records were removed from this iPhone. The booking side of your account is closed by our team shortly after."
+            "value" : "Your clients and records were removed from this iPhone and your iCloud. The booking side of your account is closed by our team shortly after."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tus clientes y fichas se han eliminado de este iPhone. Nuestro equipo cierra la parte de reservas de tu cuenta poco después."
+            "value" : "Tus clientes y fichas se han eliminado de este iPhone y de tu iCloud. Nuestro equipo cierra la parte de reservas de tu cuenta poco después."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tus clientes y fichas se eliminaron de este iPhone. Nuestro equipo cierra la parte de reservas de tu cuenta poco después."
+            "value" : "Tus clientes y fichas se eliminaron de este iPhone y de tu iCloud. Nuestro equipo cierra la parte de reservas de tu cuenta poco después."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tus clientes y fichas se eliminaron de este iPhone. Nuestro equipo cierra la parte de reservas de tu cuenta poco después."
+            "value" : "Tus clientes y fichas se eliminaron de este iPhone y de tu iCloud. Nuestro equipo cierra la parte de reservas de tu cuenta poco después."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vos clients et vos dossiers ont été supprimés de cet iPhone. La partie réservation de votre compte est fermée par notre équipe peu après."
+            "value" : "Vos clients et vos dossiers ont été supprimés de cet iPhone et de votre iCloud. La partie réservation de votre compte est fermée par notre équipe peu après."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपके क्लाइंट और रिकॉर्ड इस iPhone से हटा दिए गए। आपके खाते का बुकिंग वाला हिस्सा हमारी टीम कुछ ही समय बाद बंद कर देती है।"
+            "value" : "आपके क्लाइंट और रिकॉर्ड इस iPhone और आपके iCloud से हटा दिए गए। आपके खाते का बुकिंग वाला हिस्सा हमारी टीम कुछ ही समय बाद बंद कर देती है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Klien dan catatan kamu telah dihapus dari iPhone ini. Bagian pemesanan akun kamu ditutup oleh tim kami tak lama setelahnya."
+            "value" : "Klien dan catatan kamu telah dihapus dari iPhone ini dan iCloud kamu. Bagian pemesanan akun kamu ditutup oleh tim kami tak lama setelahnya."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "I tuoi clienti e le schede sono stati rimossi da questo iPhone. La parte prenotazioni del tuo account viene chiusa dal nostro team poco dopo."
+            "value" : "I tuoi clienti e le schede sono stati rimossi da questo iPhone e dal tuo iCloud. La parte prenotazioni del tuo account viene chiusa dal nostro team poco dopo."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Seus clientes e fichas foram removidos deste iPhone. A parte de agendamento da sua conta é encerrada pela nossa equipe logo depois."
+            "value" : "Seus clientes e fichas foram removidos deste iPhone e do seu iCloud. A parte de agendamento da sua conta é encerrada pela nossa equipe logo depois."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Os seus clientes e fichas foram removidos deste iPhone. A parte de marcações da sua conta é encerrada pela nossa equipa pouco depois."
+            "value" : "Os seus clientes e fichas foram removidos deste iPhone e do seu iCloud. A parte de marcações da sua conta é encerrada pela nossa equipa pouco depois."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Müşterileriniz ve kayıtlarınız bu iPhone’dan kaldırıldı. Hesabınızın randevu tarafı kısa süre sonra ekibimiz tarafından kapatılır."
+            "value" : "Müşterileriniz ve kayıtlarınız bu iPhone’dan ve iCloud’unuzdan kaldırıldı. Hesabınızın randevu tarafı kısa süre sonra ekibimiz tarafından kapatılır."
           }
         }
       }
     },
     "account.delete.done.server" : {
-      "comment" : "Delete account, done: everything went, server included.",
+      "comment" : "Delete account, done: everything went, server included. (D102, wave 5 LP-08: iCloud sync on, so the text no longer says the records stay only on this iPhone.)",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تمت إزالة مساحة عملك وعملائك وسجلاتك من هذا iPhone ومن Bello Hub."
+            "value" : "تمت إزالة مساحة عملك وعملائك وسجلاتك من هذا iPhone ومن iCloud الخاص بك ومن Bello Hub."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dein Arbeitsbereich, deine Kundschaft und deine Akten wurden von diesem iPhone und aus Bello Hub entfernt."
+            "value" : "Dein Arbeitsbereich, deine Kundschaft und deine Akten wurden von diesem iPhone, aus deiner iCloud und aus Bello Hub entfernt."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your workspace, your clients and your records were removed from this iPhone and from Bello Hub."
+            "value" : "Your workspace, your clients and your records were removed from this iPhone, your iCloud and Bello Hub."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your workspace, your clients and your records were removed from this iPhone and from Bello Hub."
+            "value" : "Your workspace, your clients and your records were removed from this iPhone, your iCloud and Bello Hub."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tu espacio de trabajo, tus clientes y tus fichas se han eliminado de este iPhone y de Bello Hub."
+            "value" : "Tu espacio de trabajo, tus clientes y tus fichas se han eliminado de este iPhone, de tu iCloud y de Bello Hub."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tu espacio de trabajo, tus clientes y tus fichas se eliminaron de este iPhone y de Bello Hub."
+            "value" : "Tu espacio de trabajo, tus clientes y tus fichas se eliminaron de este iPhone, de tu iCloud y de Bello Hub."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tu espacio de trabajo, tus clientes y tus fichas se eliminaron de este iPhone y de Bello Hub."
+            "value" : "Tu espacio de trabajo, tus clientes y tus fichas se eliminaron de este iPhone, de tu iCloud y de Bello Hub."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Votre espace de travail, vos clients et vos dossiers ont été supprimés de cet iPhone et de Bello Hub."
+            "value" : "Votre espace de travail, vos clients et vos dossiers ont été supprimés de cet iPhone, de votre iCloud et de Bello Hub."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपका वर्कस्पेस, आपके क्लाइंट और आपके रिकॉर्ड इस iPhone और Bello Hub से हटा दिए गए।"
+            "value" : "आपका वर्कस्पेस, आपके क्लाइंट और आपके रिकॉर्ड इस iPhone, आपके iCloud और Bello Hub से हटा दिए गए।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ruang kerja, klien, dan catatan kamu telah dihapus dari iPhone ini dan Bello Hub."
+            "value" : "Ruang kerja, klien, dan catatan kamu telah dihapus dari iPhone ini, iCloud kamu, dan Bello Hub."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Il tuo spazio di lavoro, i tuoi clienti e le tue schede sono stati rimossi da questo iPhone e da Bello Hub."
+            "value" : "Il tuo spazio di lavoro, i tuoi clienti e le tue schede sono stati rimossi da questo iPhone, dal tuo iCloud e da Bello Hub."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Seu espaço de trabalho, seus clientes e suas fichas foram removidos deste iPhone e do Bello Hub."
+            "value" : "Seu espaço de trabalho, seus clientes e suas fichas foram removidos deste iPhone, do seu iCloud e do Bello Hub."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "O seu espaço de trabalho, os seus clientes e as suas fichas foram removidos deste iPhone e do Bello Hub."
+            "value" : "O seu espaço de trabalho, os seus clientes e as suas fichas foram removidos deste iPhone, do seu iCloud e do Bello Hub."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Çalışma alanınız, müşterileriniz ve kayıtlarınız bu iPhone’dan ve Bello Hub’dan kaldırıldı."
+            "value" : "Çalışma alanınız, müşterileriniz ve kayıtlarınız bu iPhone’dan, iCloud’unuzdan ve Bello Hub’dan kaldırıldı."
           }
         }
       }
@@ -1442,91 +1442,91 @@
       }
     },
     "account.delete.offer.message" : {
-      "comment" : "Delete account sheet, first step: what deletion removes.",
+      "comment" : "Delete account sheet, first step: what deletion removes. (D102, wave 5 LP-08: iCloud sync on, so the text no longer says the records stay only on this iPhone.)",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يؤدي هذا إلى إزالة مساحة عملك وعملائك وسجلاتك وصورك نهائيًا من هذا iPhone ومن Bello Hub. يُرجى التصدير أولًا عند الحاجة إلى نسخة."
+            "value" : "يؤدي هذا إلى إزالة مساحة عملك وعملائك وسجلاتك وصورك نهائيًا من هذا iPhone ومن iCloud الخاص بك ومن Bello Hub. يُرجى التصدير أولًا عند الحاجة إلى نسخة."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Damit werden dein Arbeitsbereich, deine Kundschaft, Akten und Fotos dauerhaft von diesem iPhone und aus Bello Hub entfernt. Exportiere sie vorher, wenn du eine Kopie brauchst."
+            "value" : "Damit werden dein Arbeitsbereich, deine Kundschaft, Akten und Fotos dauerhaft von diesem iPhone, aus deiner iCloud und aus Bello Hub entfernt. Exportiere sie vorher, wenn du eine Kopie brauchst."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This permanently removes your workspace, clients, records and photos from this iPhone and from Bello Hub. Export them first if you need a copy."
+            "value" : "This permanently removes your workspace, clients, records and photos from this iPhone, your iCloud and Bello Hub. Export them first if you need a copy."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This permanently removes your workspace, clients, records and photos from this iPhone and from Bello Hub. Export them first if you need a copy."
+            "value" : "This permanently removes your workspace, clients, records and photos from this iPhone, your iCloud and Bello Hub. Export them first if you need a copy."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esto elimina de forma permanente tu espacio de trabajo, clientes, fichas y fotos de este iPhone y de Bello Hub. Expórtalos antes si necesitas una copia."
+            "value" : "Esto elimina de forma permanente tu espacio de trabajo, clientes, fichas y fotos de este iPhone, de tu iCloud y de Bello Hub. Expórtalos antes si necesitas una copia."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esto elimina de forma permanente tu espacio de trabajo, clientes, fichas y fotos de este iPhone y de Bello Hub. Expórtalos antes si necesitas una copia."
+            "value" : "Esto elimina de forma permanente tu espacio de trabajo, clientes, fichas y fotos de este iPhone, de tu iCloud y de Bello Hub. Expórtalos antes si necesitas una copia."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esto elimina de forma permanente tu espacio de trabajo, clientes, fichas y fotos de este iPhone y de Bello Hub. Expórtalos antes si necesitas una copia."
+            "value" : "Esto elimina de forma permanente tu espacio de trabajo, clientes, fichas y fotos de este iPhone, de tu iCloud y de Bello Hub. Expórtalos antes si necesitas una copia."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cela supprime définitivement votre espace de travail, vos clients, vos dossiers et vos photos de cet iPhone et de Bello Hub. Exportez-les d’abord si vous avez besoin d’une copie."
+            "value" : "Cela supprime définitivement votre espace de travail, vos clients, vos dossiers et vos photos de cet iPhone, de votre iCloud et de Bello Hub. Exportez-les d’abord si vous avez besoin d’une copie."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "इससे आपका वर्कस्पेस, क्लाइंट, रिकॉर्ड और फ़ोटो इस iPhone और Bello Hub से हमेशा के लिए हट जाएँगे। अगर कॉपी चाहिए तो पहले एक्सपोर्ट करें।"
+            "value" : "इससे आपका वर्कस्पेस, क्लाइंट, रिकॉर्ड और फ़ोटो इस iPhone, आपके iCloud और Bello Hub से हमेशा के लिए हट जाएँगे। अगर कॉपी चाहिए तो पहले एक्सपोर्ट करें।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ini menghapus secara permanen ruang kerja, klien, catatan, dan foto kamu dari iPhone ini dan Bello Hub. Ekspor dulu jika kamu butuh salinannya."
+            "value" : "Ini menghapus secara permanen ruang kerja, klien, catatan, dan foto kamu dari iPhone ini, iCloud kamu, dan Bello Hub. Ekspor dulu jika kamu butuh salinannya."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rimuove definitivamente il tuo spazio di lavoro, i clienti, le schede e le foto da questo iPhone e da Bello Hub. Esportali prima se ti serve una copia."
+            "value" : "Rimuove definitivamente il tuo spazio di lavoro, i clienti, le schede e le foto da questo iPhone, dal tuo iCloud e da Bello Hub. Esportali prima se ti serve una copia."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Isso remove de forma permanente seu espaço de trabalho, clientes, fichas e fotos deste iPhone e do Bello Hub. Exporte antes se precisar de uma cópia."
+            "value" : "Isso remove de forma permanente seu espaço de trabalho, clientes, fichas e fotos deste iPhone, do seu iCloud e do Bello Hub. Exporte antes se precisar de uma cópia."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Isto remove de forma permanente o seu espaço de trabalho, clientes, fichas e fotos deste iPhone e do Bello Hub. Exporte antes se precisar de uma cópia."
+            "value" : "Isto remove de forma permanente o seu espaço de trabalho, clientes, fichas e fotos deste iPhone, do seu iCloud e do Bello Hub. Exporte antes se precisar de uma cópia."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bu işlem çalışma alanınızı, müşterilerinizi, kayıtlarınızı ve fotoğraflarınızı bu iPhone’dan ve Bello Hub’dan kalıcı olarak kaldırır. Bir kopyaya ihtiyacınız varsa önce dışa aktarın."
+            "value" : "Bu işlem çalışma alanınızı, müşterilerinizi, kayıtlarınızı ve fotoğraflarınızı bu iPhone’dan, iCloud’unuzdan ve Bello Hub’dan kalıcı olarak kaldırır. Bir kopyaya ihtiyacınız varsa önce dışa aktarın."
           }
         }
       }
@@ -64166,91 +64166,91 @@
       }
     },
     "clientEdit.deleteData.dialogMessage" : {
-      "comment" : "Confirmation message before deleting a client's data.",
+      "comment" : "Confirmation message before deleting a client's data. (D102, wave 5 LP-08: iCloud sync on, so the text no longer says the records stay only on this iPhone.)",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تُحذف الزيارات والسجلات والصور والاستمارات الصحية والملاحظات من هذا الـ iPhone، وينسى خادم الحجز هذا الشخص أيضًا. لا يمكن التراجع عن ذلك. صدّر البيانات أولًا إذا طُلبت نسخة."
+            "value" : "تُحذف الزيارات والسجلات والصور والاستمارات الصحية والملاحظات من هذا الـ iPhone ومن iCloud الخاص بك، وينسى خادم الحجز هذا الشخص أيضًا. لا يمكن التراجع عن ذلك. يُرجى تصدير البيانات أولًا إذا طُلبت نسخة."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Besuche, Einträge, Fotos, Gesundheitsfragebögen und Notizen verschwinden von diesem iPhone, und auch der Buchungsserver vergisst diese Person. Das lässt sich nicht rückgängig machen. Exportiere vorher, wenn eine Kopie gewünscht wurde."
+            "value" : "Besuche, Einträge, Fotos, Gesundheitsfragebögen und Notizen werden von diesem iPhone und aus deiner iCloud gelöscht, und auch der Buchungsserver vergisst diese Person. Das lässt sich nicht rückgängig machen. Exportiere vorher, wenn eine Kopie gewünscht wurde."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Visits, records, photos, health forms and notes leave this iPhone, and the booking server forgets this person too. This cannot be undone. Export first if a copy was asked for."
+            "value" : "Visits, records, photos, health forms and notes are deleted from this iPhone and your iCloud, and the booking server forgets this person too. This cannot be undone. Export first if a copy was asked for."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Visits, records, photos, health forms and notes leave this iPhone, and the booking server forgets this person too. This cannot be undone. Export first if a copy was asked for."
+            "value" : "Visits, records, photos, health forms and notes are deleted from this iPhone and your iCloud, and the booking server forgets this person too. This cannot be undone. Export first if a copy was asked for."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Visitas, registros, fotos, fichas de salud y notas salen de este iPhone, y el servidor de reservas también olvida a esta persona. No se puede deshacer. Exporta antes si te han pedido una copia."
+            "value" : "Visitas, registros, fotos, fichas de salud y notas se borran de este iPhone y de tu iCloud, y el servidor de reservas también olvida a esta persona. No se puede deshacer. Exporta antes si te han pedido una copia."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Visitas, registros, fotos, fichas de salud y notas salen de este iPhone, y el servidor de reservas también olvida a esta persona. No se puede deshacer. Exporta antes si te pidieron una copia."
+            "value" : "Visitas, registros, fotos, fichas de salud y notas se borran de este iPhone y de tu iCloud, y el servidor de reservas también olvida a esta persona. No se puede deshacer. Exporta antes si te pidieron una copia."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Visitas, registros, fotos, fichas de salud y notas salen de este iPhone, y el servidor de reservas también olvida a esta persona. No se puede deshacer. Exporta antes si te pidieron una copia."
+            "value" : "Visitas, registros, fotos, fichas de salud y notas se borran de este iPhone y de tu iCloud, y el servidor de reservas también olvida a esta persona. No se puede deshacer. Exporta antes si te pidieron una copia."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Visites, fiches, photos, fiches santé et notes quittent cet iPhone, et le serveur de réservation oublie aussi cette personne. C'est définitif. Exportez d'abord si une copie a été demandée."
+            "value" : "Visites, fiches, photos, fiches santé et notes sont effacées de cet iPhone et de votre iCloud, et le serveur de réservation oublie aussi cette personne. C'est définitif. Exportez d'abord si une copie a été demandée."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "विज़िट, रिकॉर्ड, फ़ोटो, स्वास्थ्य फ़ॉर्म और नोट्स इस iPhone से हट जाएँगे, और बुकिंग सर्वर भी इस व्यक्ति को भूल जाएगा। इसे वापस नहीं किया जा सकता। अगर कॉपी माँगी गई है तो पहले एक्सपोर्ट करें।"
+            "value" : "विज़िट, रिकॉर्ड, फ़ोटो, स्वास्थ्य फ़ॉर्म और नोट्स इस iPhone और आपके iCloud से हट जाएँगे, और बुकिंग सर्वर भी इस व्यक्ति को भूल जाएगा। इसे वापस नहीं किया जा सकता। अगर कॉपी माँगी गई है तो पहले एक्सपोर्ट करें।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kunjungan, catatan, foto, formulir kesehatan, dan catatan pribadi dihapus dari iPhone ini, dan server pemesanan juga melupakan orang ini. Tindakan ini tidak bisa dibatalkan. Ekspor dulu jika diminta salinan."
+            "value" : "Kunjungan, catatan, foto, formulir kesehatan, dan catatan pribadi dihapus dari iPhone ini dan iCloud kamu, dan server pemesanan juga melupakan orang ini. Tindakan ini tidak bisa dibatalkan. Ekspor dulu jika diminta salinan."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Visite, schede trattamento, foto, schede sanitarie e note escono da questo iPhone, e anche il server delle prenotazioni dimentica questa persona. Non si può annullare. Esporta prima se ti è stata chiesta una copia."
+            "value" : "Visite, schede trattamento, foto, schede sanitarie e note vengono cancellate da questo iPhone e dal tuo iCloud, e anche il server delle prenotazioni dimentica questa persona. Non si può annullare. Esporta prima se ti è stata chiesta una copia."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Atendimentos, registros, fotos, fichas de saúde e anotações saem deste iPhone, e o servidor de agendamento também esquece essa pessoa. Não dá para desfazer. Exporte antes se pediram uma cópia."
+            "value" : "Atendimentos, registros, fotos, fichas de saúde e anotações são apagados deste iPhone e do seu iCloud, e o servidor de agendamento também esquece essa pessoa. Não dá para desfazer. Exporte antes se pediram uma cópia."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Visitas, registos, fotografias, fichas de saúde e notas saem deste iPhone, e o servidor de marcações também esquece esta pessoa. Não é possível anular. Exporte primeiro se foi pedida uma cópia."
+            "value" : "Visitas, registos, fotografias, fichas de saúde e notas são apagados deste iPhone e do seu iCloud, e o servidor de marcações também esquece esta pessoa. Não é possível anular. Exporte primeiro se foi pedida uma cópia."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ziyaretler, kayıtlar, fotoğraflar, sağlık formları ve notlar bu iPhone'dan silinir; randevu sunucusu da bu kişiyi unutur. Bu işlem geri alınamaz. Kopya istendiyse önce dışa aktarın."
+            "value" : "Ziyaretler, kayıtlar, fotoğraflar, sağlık formları ve notlar bu iPhone’dan ve iCloud’unuzdan silinir; randevu sunucusu da bu kişiyi unutur. Bu işlem geri alınamaz. Kopya istendiyse önce dışa aktarın."
           }
         }
       }
@@ -91196,91 +91196,91 @@
       }
     },
     "consent.document.hint" : {
-      "comment" : "Hint in the document section.",
+      "comment" : "Hint in the document section. (D102, wave 5 LP-08: iCloud sync on, so the text no longer says the records stay only on this iPhone.)",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اختياري. يُحفظ مشفّرًا على هذا الـ iPhone، مثل صورة العلاج."
+            "value" : "اختياري. يُحفظ مشفّرًا، مثل صورة العلاج."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Optional. Bleibt verschlüsselt auf diesem iPhone, wie ein Behandlungsfoto."
+            "value" : "Optional. Bleibt verschlüsselt, wie ein Behandlungsfoto."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Optional. Kept encrypted on this iPhone, like a treatment photo."
+            "value" : "Optional. Kept encrypted, like a treatment photo."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Optional. Kept encrypted on this iPhone, like a treatment photo."
+            "value" : "Optional. Kept encrypted, like a treatment photo."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Opcional. Se guarda cifrado en este iPhone, como una foto de tratamiento."
+            "value" : "Opcional. Se guarda cifrado, como una foto de tratamiento."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Opcional. Se guarda cifrado en este iPhone, como una foto de tratamiento."
+            "value" : "Opcional. Se guarda cifrado, como una foto de tratamiento."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Opcional. Se guarda cifrado en este iPhone, como una foto de tratamiento."
+            "value" : "Opcional. Se guarda cifrado, como una foto de tratamiento."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Facultatif. Conservé chiffré sur cet iPhone, comme une photo de soin."
+            "value" : "Facultatif. Conservé chiffré, comme une photo de soin."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "वैकल्पिक। इस iPhone पर एन्क्रिप्टेड रखा जाता है, ट्रीटमेंट की फ़ोटो की तरह।"
+            "value" : "वैकल्पिक। ट्रीटमेंट की फ़ोटो की तरह एन्क्रिप्टेड रखा जाता है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Opsional. Disimpan terenkripsi di iPhone ini, seperti foto perawatan."
+            "value" : "Opsional. Disimpan terenkripsi, seperti foto perawatan."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Facoltativo. Resta cifrato su questo iPhone, come una foto del trattamento."
+            "value" : "Facoltativo. Resta cifrato, come una foto del trattamento."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Opcional. Fica criptografado neste iPhone, como uma foto de tratamento."
+            "value" : "Opcional. Fica criptografado, como uma foto de tratamento."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Opcional. Fica cifrado neste iPhone, como uma fotografia de tratamento."
+            "value" : "Opcional. Fica cifrado, como uma fotografia de tratamento."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "İsteğe bağlı. Bu iPhone’da şifreli olarak saklanır, bir uygulama fotoğrafı gibi."
+            "value" : "İsteğe bağlı. Bir uygulama fotoğrafı gibi şifreli olarak saklanır."
           }
         }
       }
@@ -92366,91 +92366,91 @@
       }
     },
     "consent.subtitle" : {
-      "comment" : "Subtitle of the consent sheet (D55).",
+      "comment" : "Subtitle of the consent sheet (D55). (D102, wave 5 LP-08: iCloud sync on, so the text no longer says the records stay only on this iPhone.)",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لمتابعتك الخاصة. تبقى الورقة الموقَّعة لديك؛ وما تدوّنينه هنا لا يغادر هذا الـ iPhone أبدًا."
+            "value" : "لمتابعتك الخاصة. تبقى الورقة الموقَّعة لديك؛ وما يُدوَّن هنا يبقى مختومًا في سجلاتك."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Für deine eigene Übersicht. Das unterschriebene Papier bleibt bei dir; was du hier vermerkst, verlässt dieses iPhone nie."
+            "value" : "Für deine eigene Übersicht. Das unterschriebene Papier bleibt bei dir; was du hier vermerkst, bleibt in deinen Akten versiegelt."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "For your own control. The signed paper stays with you; what you note here never leaves this iPhone."
+            "value" : "For your own control. The signed paper stays with you; what you note here stays sealed in your records."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "For your own control. The signed paper stays with you; what you note here never leaves this iPhone."
+            "value" : "For your own control. The signed paper stays with you; what you note here stays sealed in your records."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Para tu control. El papel firmado se queda contigo; lo que anotes aquí nunca sale de este iPhone."
+            "value" : "Para tu control. El papel firmado se queda contigo; lo que anotes aquí queda sellado en tus fichas."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Para tu control. El papel firmado se queda contigo; lo que anotes aquí nunca sale de este iPhone."
+            "value" : "Para tu control. El papel firmado se queda contigo; lo que anotes aquí queda sellado en tus fichas."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Para tu control. El papel firmado se queda contigo; lo que anotes aquí nunca sale de este iPhone."
+            "value" : "Para tu control. El papel firmado se queda contigo; lo que anotes aquí queda sellado en tus fichas."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pour votre suivi. Le papier signé reste chez vous ; ce que vous notez ici ne quitte jamais cet iPhone."
+            "value" : "Pour votre suivi. Le papier signé reste chez vous ; ce que vous notez ici reste scellé dans vos dossiers."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपके अपने नियंत्रण के लिए। हस्ताक्षरित कागज़ आपके पास रहता है; यहाँ नोट की गई बात इस iPhone से कभी बाहर नहीं जाती।"
+            "value" : "आपके अपने नियंत्रण के लिए। हस्ताक्षरित कागज़ आपके पास रहता है; यहाँ नोट की गई बात आपके रिकॉर्ड में सील रहती है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Untuk kontrol kamu sendiri. Kertas yang ditandatangani tetap pada kamu; apa yang kamu catat di sini tidak pernah keluar dari iPhone ini."
+            "value" : "Untuk kontrol kamu sendiri. Kertas yang ditandatangani tetap pada kamu; apa yang kamu catat di sini tetap tersegel di berkas klienmu."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Per il tuo controllo. Il foglio firmato resta a te; ciò che annoti qui non esce mai da questo iPhone."
+            "value" : "Per il tuo controllo. Il foglio firmato resta a te; ciò che annoti qui resta sigillato nelle tue schede."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Para o seu controle. O papel assinado fica com você; o que anotar aqui nunca sai deste iPhone."
+            "value" : "Para o seu controle. O papel assinado fica com você; o que anotar aqui fica selado nas suas fichas."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Para o seu controlo. O papel assinado fica consigo; o que anotar aqui nunca sai deste iPhone."
+            "value" : "Para o seu controlo. O papel assinado fica consigo; o que anotar aqui fica selado nas suas fichas."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kendi kontrolünüz için. İmzalı kâğıt sizde kalır; buraya not ettikleriniz bu iPhone’dan asla çıkmaz."
+            "value" : "Kendi kontrolünüz için. İmzalı kâğıt sizde kalır; buraya not ettikleriniz müşteri dosyalarınızda mühürlü kalır."
           }
         }
       }
@@ -120008,91 +120008,91 @@
       }
     },
     "health.forms.footnote" : {
-      "comment" : "Footnote under the health forms folder (D60): her own forms, no health question in the app, sealed on the iPhone",
+      "comment" : "Footnote under the health forms folder (D60): her own forms, no health question in the app, sealed on the iPhone (D102, wave 5 LP-08: iCloud sync on, so the text no longer says the records stay only on this iPhone.)",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "استماراتك الخاصة، تُملأ وتُوقَّع معها شخصيًا. لا يطرح التطبيق أي أسئلة صحية، وما تحفظينه هنا لا يغادر هذا الـ iPhone أبدًا."
+            "value" : "استماراتك الخاصة، تُملأ وتُوقَّع مع العميل شخصيًا. لا يطرح التطبيق أي أسئلة صحية، وما يُحفظ هنا يبقى مختومًا في سجلاتك."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Deine eigenen Fragebögen, beim Termin persönlich ausgefüllt und unterschrieben. Die App stellt keine Gesundheitsfragen; was du hier ablegst, verlässt dieses iPhone nie."
+            "value" : "Deine eigenen Fragebögen, beim Termin persönlich ausgefüllt und unterschrieben. Die App stellt keine Gesundheitsfragen; was du hier ablegst, bleibt in deinen Akten versiegelt."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your own forms, filled in and signed with the client in person. The app asks no health questions; what you keep here never leaves this iPhone."
+            "value" : "Your own forms, filled in and signed with the client in person. The app asks no health questions; what you keep here stays sealed in your records."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your own forms, filled in and signed with the client in person. The app asks no health questions; what you keep here never leaves this iPhone."
+            "value" : "Your own forms, filled in and signed with the client in person. The app asks no health questions; what you keep here stays sealed in your records."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tus propias fichas de salud, rellenadas y firmadas en persona con el cliente. La app no hace preguntas de salud; lo que guardas aquí nunca sale de este iPhone."
+            "value" : "Tus propias fichas de salud, rellenadas y firmadas en persona con el cliente. La app no hace preguntas de salud; lo que guardas aquí queda sellado en tus fichas."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tus propias fichas de salud, llenadas y firmadas en persona con el cliente. La app no hace preguntas de salud; lo que guardas aquí nunca sale de este iPhone."
+            "value" : "Tus propias fichas de salud, llenadas y firmadas en persona con el cliente. La app no hace preguntas de salud; lo que guardas aquí queda sellado en tus fichas."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tus propias fichas de salud, llenadas y firmadas en persona con el cliente. La app no hace preguntas de salud; lo que guardas aquí nunca sale de este iPhone."
+            "value" : "Tus propias fichas de salud, llenadas y firmadas en persona con el cliente. La app no hace preguntas de salud; lo que guardas aquí queda sellado en tus fichas."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vos propres fiches, remplies et signées en personne avec le client. L’app ne pose aucune question de santé ; ce que vous gardez ici ne quitte jamais cet iPhone."
+            "value" : "Vos propres fiches, remplies et signées en personne avec le client. L’app ne pose aucune question de santé ; ce que vous gardez ici reste scellé dans vos dossiers."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपके अपने फ़ॉर्म, उनके साथ आमने-सामने भरे और साइन किए गए। ऐप स्वास्थ्य से जुड़े सवाल नहीं पूछता; जो आप यहाँ रखते हैं, वह इस iPhone से बाहर नहीं जाता।"
+            "value" : "आपके अपने फ़ॉर्म, उनके साथ आमने-सामने भरे और साइन किए गए। ऐप स्वास्थ्य से जुड़े सवाल नहीं पूछता; जो आप यहाँ रखते हैं, वह आपके रिकॉर्ड में सील रहता है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Formulir milikmu sendiri, diisi dan ditandatangani bersamanya secara langsung. Aplikasi tidak menanyakan soal kesehatan; yang kamu simpan di sini tidak pernah keluar dari iPhone ini."
+            "value" : "Formulir milikmu sendiri, diisi dan ditandatangani bersamanya secara langsung. Aplikasi tidak menanyakan soal kesehatan; yang kamu simpan di sini tetap tersegel di berkas klienmu."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Le tue schede sanitarie, compilate e firmate di persona all’appuntamento. L’app non fa domande sulla salute; ciò che conservi qui non lascia mai questo iPhone."
+            "value" : "Le tue schede sanitarie, compilate e firmate di persona all’appuntamento. L’app non fa domande sulla salute; ciò che conservi qui resta sigillato nelle tue schede."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Suas próprias fichas de saúde, preenchidas e assinadas pessoalmente com o cliente. O app não faz perguntas de saúde; o que você guarda aqui nunca sai deste iPhone."
+            "value" : "Suas próprias fichas de saúde, preenchidas e assinadas pessoalmente com o cliente. O app não faz perguntas de saúde; o que você guarda aqui fica selado nas suas fichas."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "As suas próprias fichas de saúde, preenchidas e assinadas presencialmente com o cliente. A app não faz perguntas de saúde; o que guarda aqui nunca sai deste iPhone."
+            "value" : "As suas próprias fichas de saúde, preenchidas e assinadas presencialmente com o cliente. A app não faz perguntas de saúde; o que guarda aqui fica selado nas suas fichas."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kendi formlarınız, randevuda yüz yüze doldurulup imzalanır. Uygulama sağlık sorusu sormaz; burada sakladıklarınız bu iPhone’dan hiç çıkmaz."
+            "value" : "Kendi formlarınız, randevuda yüz yüze doldurulup imzalanır. Uygulama sağlık sorusu sormaz; burada sakladıklarınız müşteri dosyalarınızda mühürlü kalır."
           }
         }
       }
@@ -126770,91 +126770,91 @@
       }
     },
     "help.topic.deleteClient.answer" : {
-      "comment" : "Help: the answer to the question above.",
+      "comment" : "Help: the answer to the question above. (D102, wave 5 LP-08: iCloud sync on, so the text no longer says the records stay only on this iPhone.)",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "من ملفها الشخصي، يكفي الضغط على «تعديل»، ثم «تصدير البيانات» إذا طلبت نسخة، ثم «حذف البيانات». تُحذف الزيارات والسجل والصور والاستمارات الصحية والملاحظات من هذا الـ iPhone، وينسى خادم الحجز هذا الشخص أيضًا."
+            "value" : "من ملفها الشخصي، يكفي الضغط على «تعديل»، ثم «تصدير البيانات» إذا طلبت نسخة، ثم «حذف البيانات». تُحذف الزيارات والسجل والصور والاستمارات الصحية والملاحظات من هذا الـ iPhone ومن iCloud الخاص بك، وينسى خادم الحجز هذا الشخص أيضًا."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Öffne das Profil, tippe auf Bearbeiten, dann auf „Daten exportieren“, wenn eine Kopie gewünscht wird, und auf „Daten löschen“. Besuche, Akte, Fotos, Gesundheitsfragebögen und Notizen verschwinden von diesem iPhone, und auch der Buchungsserver vergisst diese Person."
+            "value" : "Öffne das Profil, tippe auf Bearbeiten, dann auf „Daten exportieren“, wenn eine Kopie gewünscht wird, und auf „Daten löschen“. Besuche, Akte, Fotos, Gesundheitsfragebögen und Notizen werden von diesem iPhone und aus deiner iCloud gelöscht, und auch der Buchungsserver vergisst diese Person."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Open their profile, tap Edit, then Export data if they want a copy, and Delete data. Their visits, record, photos, health forms and notes leave this iPhone, and the booking server forgets them too."
+            "value" : "Open their profile, tap Edit, then Export data if they want a copy, and Delete data. Their visits, record, photos, health forms and notes are deleted from this iPhone and your iCloud, and the booking server forgets them too."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Open their profile, tap Edit, then Export data if they want a copy, and Delete data. Their visits, record, photos, health forms and notes leave this iPhone, and the booking server forgets them too."
+            "value" : "Open their profile, tap Edit, then Export data if they want a copy, and Delete data. Their visits, record, photos, health forms and notes are deleted from this iPhone and your iCloud, and the booking server forgets them too."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Abre su perfil, toca Editar, luego Exportar datos si quiere una copia, y Eliminar datos. Sus visitas, registros, fotos, fichas de salud y notas salen de este iPhone, y el servidor de reservas también olvida a esa persona."
+            "value" : "Abre su perfil, toca Editar, luego Exportar datos si quiere una copia, y Eliminar datos. Sus visitas, registros, fotos, fichas de salud y notas se borran de este iPhone y de tu iCloud, y el servidor de reservas también olvida a esa persona."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Abre su perfil, toca Editar, luego Exportar datos si quiere una copia, y Eliminar datos. Sus visitas, registros, fotos, fichas de salud y notas salen de este iPhone, y el servidor de reservas también olvida a esa persona."
+            "value" : "Abre su perfil, toca Editar, luego Exportar datos si quiere una copia, y Eliminar datos. Sus visitas, registros, fotos, fichas de salud y notas se borran de este iPhone y de tu iCloud, y el servidor de reservas también olvida a esa persona."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Abre su perfil, toca Editar, luego Exportar datos si quiere una copia, y Eliminar datos. Sus visitas, registros, fotos, fichas de salud y notas salen de este iPhone, y el servidor de reservas también olvida a esa persona."
+            "value" : "Abre su perfil, toca Editar, luego Exportar datos si quiere una copia, y Eliminar datos. Sus visitas, registros, fotos, fichas de salud y notas se borran de este iPhone y de tu iCloud, y el servidor de reservas también olvida a esa persona."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ouvrez sa fiche, touchez Modifier, puis Exporter les données si une copie est demandée, et Supprimer les données. Visites, dossier, photos, fiches santé et notes quittent cet iPhone, et le serveur de réservation oublie aussi cette personne."
+            "value" : "Ouvrez sa fiche, touchez Modifier, puis Exporter les données si une copie est demandée, et Supprimer les données. Visites, dossier, photos, fiches santé et notes sont effacées de cet iPhone et de votre iCloud, et le serveur de réservation oublie aussi cette personne."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "उसकी प्रोफ़ाइल खोलें, संपादित करें दबाएँ, फिर अगर वह कॉपी चाहे तो डेटा एक्सपोर्ट करें, और डेटा हटाएँ। विज़िट, रिकॉर्ड, फ़ोटो, स्वास्थ्य फ़ॉर्म और नोट्स इस iPhone से हट जाते हैं, और बुकिंग सर्वर भी उसे भूल जाता है।"
+            "value" : "उसकी प्रोफ़ाइल खोलें, संपादित करें दबाएँ, फिर अगर वह कॉपी चाहे तो डेटा एक्सपोर्ट करें, और डेटा हटाएँ। विज़िट, रिकॉर्ड, फ़ोटो, स्वास्थ्य फ़ॉर्म और नोट्स इस iPhone और आपके iCloud से हट जाते हैं, और बुकिंग सर्वर भी उसे भूल जाता है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Buka profilnya, ketuk Edit, lalu Ekspor data jika ia ingin salinan, dan Hapus data. Kunjungan, berkas, foto, formulir kesehatan, dan catatannya dihapus dari iPhone ini, dan server pemesanan juga melupakannya."
+            "value" : "Buka profilnya, ketuk Edit, lalu Ekspor data jika ia ingin salinan, dan Hapus data. Kunjungan, berkas, foto, formulir kesehatan, dan catatannya dihapus dari iPhone ini dan iCloud kamu, dan server pemesanan juga melupakannya."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apri il suo profilo, tocca Modifica, poi Esporta i dati se vuole una copia, e Elimina i dati. Visite, scheda, foto, schede sanitarie e note escono da questo iPhone, e anche il server delle prenotazioni dimentica questa persona."
+            "value" : "Apri il suo profilo, tocca Modifica, poi Esporta i dati se vuole una copia, e Elimina i dati. Visite, scheda, foto, schede sanitarie e note vengono cancellate da questo iPhone e dal tuo iCloud, e anche il server delle prenotazioni dimentica questa persona."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Abra o perfil do cliente, toque em Editar, depois em Exportar dados se ele quiser uma cópia, e em Excluir dados. Atendimentos, registros, fotos, fichas de saúde e anotações saem deste iPhone, e o servidor de agendamento também esquece essa pessoa."
+            "value" : "Abra o perfil do cliente, toque em Editar, depois em Exportar dados se ele quiser uma cópia, e em Excluir dados. Atendimentos, registros, fotos, fichas de saúde e anotações são apagados deste iPhone e do seu iCloud, e o servidor de agendamento também esquece essa pessoa."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Abra o perfil do cliente, toque em Editar, depois em Exportar dados se ele quiser uma cópia, e em Eliminar dados. Visitas, registos, fotografias, fichas de saúde e notas saem deste iPhone, e o servidor de marcações também esquece essa pessoa."
+            "value" : "Abra o perfil do cliente, toque em Editar, depois em Exportar dados se ele quiser uma cópia, e em Eliminar dados. Visitas, registos, fotografias, fichas de saúde e notas são apagados deste iPhone e do seu iCloud, e o servidor de marcações também esquece essa pessoa."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Profilini açın, Düzenle’ye, kopya istiyorsa Verileri dışa aktar’a, sonra Verileri sil’e dokunun. Ziyaretleri, dosyası, fotoğrafları, sağlık formları ve notları bu iPhone’dan silinir; randevu sunucusu da bu kişiyi unutur."
+            "value" : "Profilini açın, Düzenle’ye, kopya istiyorsa Verileri dışa aktar’a, sonra Verileri sil’e dokunun. Ziyaretleri, dosyası, fotoğrafları, sağlık formları ve notları bu iPhone’dan ve iCloud’unuzdan silinir; randevu sunucusu da bu kişiyi unutur."
           }
         }
       }
@@ -127850,91 +127850,91 @@
       }
     },
     "help.topic.whereData.answer" : {
-      "comment" : "Help: the answer to the question above.",
+      "comment" : "Help: the answer to the question above. (D102, wave 5 LP-08: iCloud sync on, so the text no longer says the records stay only on this iPhone.)",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "على هذا iPhone، مختومة بحيث لا يقرؤها سواك. لا يحتفظ Bello Hub بأي نسخة في iCloud: تنتقل السجلات إلى iPhone جديد مع النسخة الاحتياطية لجهازك أو عند نقله، والمفتاح الذي يفتحها محفوظ في سلسلة مفاتيح iCloud. يمكن تصدير كل شيء في أي وقت. لا تحتفظ خوادم Bello Hub إلا بالحجوزات."
+            "value" : "على هذا الـ iPhone وفي iCloud الخاص بك، مختومة بحيث لا يقرؤها سواك. المفتاح الذي يفتحها محفوظ في سلسلة مفاتيح iCloud، لذا تعود تلقائيًا على أي iPhone جديد بحساب Apple نفسه. يمكن تصدير كل شيء في أي وقت. لا تحتفظ خوادم Bello Hub إلا بالحجوزات."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Auf diesem iPhone, versiegelt, sodass nur du sie lesen kannst. Bello Hub legt keine Kopie in iCloud ab: Sie kommen mit dem Backup oder der Übertragung deines iPhone auf ein neues iPhone, und der Schlüssel, der sie öffnet, liegt in deinem iCloud-Schlüsselbund. Du kannst jederzeit alles exportieren. Bello-Hub-Server halten nur Buchungen."
+            "value" : "Auf diesem iPhone und in deiner privaten iCloud, versiegelt, sodass nur du sie lesen kannst. Der Schlüssel dazu liegt in deinem iCloud-Schlüsselbund, deshalb kommen sie auf einem neuen iPhone mit demselben Apple Account von selbst zurück. Du kannst jederzeit alles exportieren. Bello-Hub-Server halten nur Buchungen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "On this iPhone, sealed so only you can read them. Bello Hub keeps no copy in iCloud: they move to a new iPhone with your iPhone backup or transfer, and the key that opens them is in your iCloud Keychain. You can export everything any time. Bello Hub servers hold only bookings."
+            "value" : "On this iPhone and in your private iCloud, sealed so only you can read them. The key that opens them is in your iCloud Keychain, so on a new iPhone with the same Apple Account they come back on their own. You can export everything any time. Bello Hub servers hold only bookings."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "On this iPhone, sealed so only you can read them. Bello Hub keeps no copy in iCloud: they move to a new iPhone with your iPhone backup or transfer, and the key that opens them is in your iCloud Keychain. You can export everything any time. Bello Hub servers hold only bookings."
+            "value" : "On this iPhone and in your private iCloud, sealed so only you can read them. The key that opens them is in your iCloud Keychain, so on a new iPhone with the same Apple Account they come back on their own. You can export everything any time. Bello Hub servers hold only bookings."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "En este iPhone, selladas para que solo tú las leas. Bello Hub no guarda ninguna copia en iCloud: pasan a un iPhone nuevo con la copia de seguridad o la transferencia de tu iPhone, y la clave que las abre se guarda en el Llavero de iCloud. Puedes exportar todo cuando quieras. Los servidores de Bello Hub solo guardan reservas."
+            "value" : "En este iPhone y en tu iCloud privado, selladas para que solo tú las leas. La clave que las abre está en el Llavero de iCloud, así que en un iPhone nuevo con la misma Cuenta de Apple vuelven solas. Puedes exportar todo cuando quieras. Los servidores de Bello Hub solo guardan reservas."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "En este iPhone, selladas para que solo tú las leas. Bello Hub no guarda ninguna copia en iCloud: pasan a un iPhone nuevo con el respaldo o la transferencia de tu iPhone, y la llave que las abre se guarda en el Llavero de iCloud. Puedes exportar todo cuando quieras. Los servidores de Bello Hub solo guardan reservas."
+            "value" : "En este iPhone y en tu iCloud privado, selladas para que solo tú las leas. La llave que las abre está en el Llavero de iCloud, así que en un iPhone nuevo con la misma Cuenta de Apple vuelven solas. Puedes exportar todo cuando quieras. Los servidores de Bello Hub solo guardan reservas."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "En este iPhone, selladas para que solo tú las leas. Bello Hub no guarda ninguna copia en iCloud: pasan a un iPhone nuevo con el respaldo o la transferencia de tu iPhone, y la llave que las abre se guarda en el Llavero de iCloud. Puedes exportar todo cuando quieras. Los servidores de Bello Hub solo guardan reservas."
+            "value" : "En este iPhone y en tu iCloud privado, selladas para que solo tú las leas. La llave que las abre está en el Llavero de iCloud, así que en un iPhone nuevo con la misma Cuenta de Apple vuelven solas. Puedes exportar todo cuando quieras. Los servidores de Bello Hub solo guardan reservas."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sur cet iPhone, scellés pour n’être lisibles que par vous. Bello Hub n’en garde aucune copie dans iCloud : ils passent sur un nouvel iPhone avec la sauvegarde ou le transfert de votre iPhone, et la clé qui les ouvre est gardée dans le trousseau iCloud. Vous pouvez tout exporter quand vous voulez. Les serveurs Bello Hub ne gardent que les réservations."
+            "value" : "Sur cet iPhone et dans votre iCloud privé, scellés pour n’être lisibles que par vous. La clé qui les ouvre est dans le trousseau iCloud : sur un nouvel iPhone avec le même compte Apple, ils reviennent tout seuls. Vous pouvez tout exporter quand vous voulez. Les serveurs Bello Hub ne gardent que les réservations."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "इसी iPhone पर, सील करके ताकि केवल आप पढ़ सकें। Bello Hub iCloud में कोई कॉपी नहीं रखता: रिकॉर्ड आपके iPhone के बैकअप या ट्रांसफ़र के साथ नए iPhone पर जाते हैं, और उन्हें खोलने वाली कुंजी आपके iCloud कीचेन में रहती है। सब कुछ कभी भी एक्सपोर्ट किया जा सकता है। Bello Hub सर्वर पर सिर्फ़ बुकिंग रहती हैं।"
+            "value" : "इसी iPhone पर और आपके निजी iCloud में, सील करके ताकि केवल आप पढ़ सकें। उन्हें खोलने वाली कुंजी आपके iCloud कीचेन में रहती है, इसलिए उसी Apple खाते वाले नए iPhone पर वे अपने-आप लौट आते हैं। सब कुछ कभी भी एक्सपोर्ट किया जा सकता है। Bello Hub सर्वर पर सिर्फ़ बुकिंग रहती हैं।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Di iPhone ini, disegel agar hanya kamu yang bisa membacanya. Bello Hub tidak menyimpan salinan di iCloud: catatan pindah ke iPhone baru lewat cadangan atau transfer iPhone kamu, dan kunci yang membukanya disimpan di Rantai Kunci iCloud. Kamu bisa mengekspor semuanya kapan saja. Server Bello Hub hanya menyimpan pemesanan."
+            "value" : "Di iPhone ini dan di iCloud pribadimu, disegel agar hanya kamu yang bisa membacanya. Kunci yang membukanya ada di Rantai Kunci iCloud, jadi di iPhone baru dengan Akun Apple yang sama semuanya kembali sendiri. Kamu bisa mengekspor semuanya kapan saja. Server Bello Hub hanya menyimpan pemesanan."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Su questo iPhone, sigillate perché solo tu possa leggerle. Bello Hub non ne tiene copie in iCloud: passano a un nuovo iPhone con il backup o il trasferimento del tuo iPhone, e la chiave che le apre è nel Portachiavi iCloud. Puoi esportare tutto quando vuoi. I server di Bello Hub conservano solo le prenotazioni."
+            "value" : "Su questo iPhone e nel tuo iCloud privato, sigillate perché solo tu possa leggerle. La chiave che le apre è nel Portachiavi iCloud, quindi su un nuovo iPhone con lo stesso Account Apple tornano da sole. Puoi esportare tutto quando vuoi. I server di Bello Hub conservano solo le prenotazioni."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Neste iPhone, seladas para que só você as leia. O Bello Hub não guarda cópia no iCloud: elas passam para um iPhone novo com o backup ou a transferência do seu iPhone, e a chave que as abre fica nas Chaves do iCloud. Você pode exportar tudo quando quiser. Os servidores do Bello Hub guardam apenas agendamentos."
+            "value" : "Neste iPhone e no seu iCloud privado, seladas para que só você as leia. A chave que as abre fica nas Chaves do iCloud, então num iPhone novo com a mesma Conta Apple elas voltam sozinhas. Você pode exportar tudo quando quiser. Os servidores do Bello Hub guardam apenas agendamentos."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Neste iPhone, seladas para que só possam ser lidas por si. O Bello Hub não guarda cópia em iCloud: passam para um iPhone novo com a cópia de segurança ou a transferência do seu iPhone, e a chave que as abre fica no Porta-chaves em iCloud. Pode exportar tudo quando quiser. Os servidores do Bello Hub guardam apenas marcações."
+            "value" : "Neste iPhone e no seu iCloud privado, seladas para que só possam ser lidas por si. A chave que as abre fica no Porta-chaves em iCloud, por isso num iPhone novo com a mesma Conta Apple voltam sozinhas. Pode exportar tudo quando quiser. Os servidores do Bello Hub guardam apenas marcações."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bu iPhone’da, yalnızca sizin okuyabileceğiniz şekilde mühürlü. Bello Hub iCloud’da kopya tutmaz: kayıtlar iPhone yedeğiniz veya aktarımınızla yeni iPhone’a geçer, onları açan anahtar da iCloud Anahtar Zinciri’nde durur. Her şeyi istediğiniz zaman dışa aktarabilirsiniz. Bello Hub sunucuları yalnızca randevuları tutar."
+            "value" : "Bu iPhone’da ve özel iCloud’unuzda, yalnızca sizin okuyabileceğiniz şekilde mühürlü. Onları açan anahtar iCloud Anahtar Zinciri’nde durur; aynı Apple Hesabıyla yeni bir iPhone’da kendiliğinden geri gelirler. Her şeyi istediğiniz zaman dışa aktarabilirsiniz. Bello Hub sunucuları yalnızca randevuları tutar."
           }
         }
       }
@@ -180398,91 +180398,91 @@
       }
     },
     "onb.signIn.create.subtitle" : {
-      "comment" : "Sign-in subtitle when creating a workspace.",
+      "comment" : "Sign-in subtitle when creating a workspace. (D102, wave 5 LP-08: iCloud sync on, so the text no longer says the records stay only on this iPhone.)",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "نستخدم رقم هاتفك لحماية حسابك. تبقى معلومات عملائك على جهاز iPhone الخاص بك."
+            "value" : "نستخدم رقم هاتفك لحماية حسابك. تبقى معلومات عملائك على جهاز iPhone الخاص بك وفي iCloud الخاص بك."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Wir nutzen deine Telefonnummer, um dein Konto zu schützen. Die Daten deiner Kundschaft bleiben auf deinem iPhone."
+            "value" : "Wir nutzen deine Telefonnummer, um dein Konto zu schützen. Die Daten deiner Kundschaft bleiben auf deinem iPhone und in deiner iCloud."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "We use your phone number to keep your account safe. Your clients' information stays on your iPhone."
+            "value" : "We use your phone number to keep your account safe. Your clients' information stays on your iPhone and in your iCloud."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "We use your phone number to keep your account safe. Your clients' information stays on your iPhone."
+            "value" : "We use your phone number to keep your account safe. Your clients' information stays on your iPhone and in your iCloud."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Usamos tu teléfono para proteger tu cuenta. La información de tus clientes se queda en tu iPhone."
+            "value" : "Usamos tu teléfono para proteger tu cuenta. La información de tus clientes se queda en tu iPhone y en tu iCloud."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Usamos tu teléfono para proteger tu cuenta. La información de tus clientes se queda en tu iPhone."
+            "value" : "Usamos tu teléfono para proteger tu cuenta. La información de tus clientes se queda en tu iPhone y en tu iCloud."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Usamos tu teléfono para proteger tu cuenta. La información de tus clientes se queda en tu iPhone."
+            "value" : "Usamos tu teléfono para proteger tu cuenta. La información de tus clientes se queda en tu iPhone y en tu iCloud."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nous utilisons votre numéro pour protéger votre compte. Les informations de vos clients restent sur votre iPhone."
+            "value" : "Nous utilisons votre numéro pour protéger votre compte. Les informations de vos clients restent sur votre iPhone et dans votre iCloud."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "हम आपके फ़ोन नंबर का उपयोग आपके खाते को सुरक्षित रखने के लिए करते हैं। आपके क्लाइंट की जानकारी आपके iPhone पर ही रहती है।"
+            "value" : "हम आपके फ़ोन नंबर का उपयोग आपके खाते को सुरक्षित रखने के लिए करते हैं। आपके क्लाइंट की जानकारी आपके iPhone और आपके iCloud में ही रहती है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kami memakai nomor telepon kamu untuk menjaga akun tetap aman. Informasi klien kamu tetap di iPhone kamu."
+            "value" : "Kami memakai nomor telepon kamu untuk menjaga akun tetap aman. Informasi klien kamu tetap di iPhone dan iCloud kamu."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Usiamo il tuo numero per proteggere il tuo account. Le informazioni dei tuoi clienti restano sul tuo iPhone."
+            "value" : "Usiamo il tuo numero per proteggere il tuo account. Le informazioni dei tuoi clienti restano sul tuo iPhone e nel tuo iCloud."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Usamos o seu telefone para proteger a sua conta. As informações dos seus clientes ficam no seu iPhone."
+            "value" : "Usamos o seu telefone para proteger a sua conta. As informações dos seus clientes ficam no seu iPhone e no seu iCloud."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Usamos o seu telefone para proteger a sua conta. As informações dos seus clientes ficam no seu iPhone."
+            "value" : "Usamos o seu telefone para proteger a sua conta. As informações dos seus clientes ficam no seu iPhone e no seu iCloud."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Telefon numaranızı hesabınızı korumak için kullanırız. Müşterilerinizin bilgileri iPhone'unuzda kalır."
+            "value" : "Telefon numaranızı hesabınızı korumak için kullanırız. Müşterilerinizin bilgileri iPhone'unuzda ve iCloud’unuzda kalır."
           }
         }
       }
@@ -183637,182 +183637,632 @@
         }
       }
     },
-    "onb.welcomeBack.message" : {
-      "comment" : "Setup, About you, welcome back notice (a reinstall, or a new iPhone set up without her backup): her records travel only with an iPhone backup or transfer of the iPhone that had them (iOS restores a backup only while setting the iPhone up). On a reinstall that is an earlier backup of this same iPhone, so the text names no \"other iPhone\". The setup below starts a new, empty workspace.",
+    "onb.welcomeBack.iCloud.foundMessage" : {
+      "comment" : "Setup, About you: notice text under \"Your records are back\"; the button below opens her existing workspace instead of setting up a new one.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لا توجد سجلات عملاء على هذا الـ iPhone بعد. لا تعود السجلات إلا بنسخة احتياطية من الـ iPhone الذي كانت عليه: يمكن استعادة تلك النسخة لنقلها إلى هنا، أو البدء من جديد أدناه."
+            "value" : "وصلت من iCloud الخاص بك. يمكن فتح مساحة العمل لمتابعة العمل من حيث توقف."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Auf diesem iPhone sind noch keine Akten. Sie kommen nur mit einem Backup des iPhones zurück, auf dem sie waren: Stell dieses Backup wieder her, um sie hierher zu holen, oder fang unten neu an."
+            "value" : "Sie sind aus deiner iCloud angekommen. Öffne deinen Arbeitsbereich und mach dort weiter, wo du aufgehört hast."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This iPhone has no records yet. They come back only from a backup of the iPhone that had them: restore that backup to bring them here, or start again below."
+            "value" : "They arrived from your iCloud. Open your workspace to carry on where you left off."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This iPhone has no records yet. They come back only from a backup of the iPhone that had them: restore that backup to bring them here, or start again below."
+            "value" : "They arrived from your iCloud. Open your workspace to carry on where you left off."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Este iPhone todavía no tiene fichas. Solo vuelven con una copia de seguridad del iPhone donde estaban: restaura esa copia para traerlas aquí o empieza de nuevo abajo."
+            "value" : "Han llegado desde tu iCloud. Abre tu espacio de trabajo para seguir donde lo dejaste."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Este iPhone todavía no tiene fichas. Solo vuelven con un respaldo del iPhone donde estaban: restaura ese respaldo para traerlas aquí o empieza de nuevo abajo."
+            "value" : "Llegaron desde tu iCloud. Abre tu espacio de trabajo para seguir donde te quedaste."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Este iPhone todavía no tiene fichas. Solo vuelven con un respaldo del iPhone donde estaban: restaura ese respaldo para traerlas aquí o empieza de nuevo abajo."
+            "value" : "Llegaron desde tu iCloud. Abre tu espacio de trabajo para seguir donde te quedaste."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cet iPhone n’a encore aucun dossier. Ils ne reviennent qu’avec une sauvegarde de l’iPhone où ils étaient : restaurez cette sauvegarde pour les retrouver ici, ou recommencez ci-dessous."
+            "value" : "Ils sont arrivés de votre iCloud. Ouvrez votre espace de travail pour reprendre là où vous en étiez."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "इस iPhone में अभी कोई रिकॉर्ड नहीं है। वे सिर्फ़ उस iPhone के बैकअप से वापस आते हैं जिसमें वे थे: उन्हें यहाँ लाने के लिए वह बैकअप रिस्टोर करें, या नीचे फिर से शुरू करें।"
+            "value" : "वे आपके iCloud से आ गए हैं। जहाँ छोड़ा था वहीं से जारी रखने के लिए अपना वर्कस्पेस खोलें।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "iPhone ini belum punya berkas klien. Berkasnya hanya kembali lewat cadangan iPhone tempat berkas itu tersimpan: pulihkan cadangan itu untuk membawanya ke sini, atau mulai lagi di bawah."
+            "value" : "Semuanya sudah tiba dari iCloud kamu. Buka ruang kerjamu untuk melanjutkan dari terakhir kali."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Questo iPhone non ha ancora schede. Tornano solo con un backup dell’iPhone su cui erano: ripristina quel backup per portarle qui, oppure ricomincia qui sotto."
+            "value" : "Sono arrivate dal tuo iCloud. Apri il tuo spazio di lavoro per riprendere da dove avevi lasciato."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Este iPhone ainda não tem fichas. Elas só voltam com um backup do iPhone onde estavam: restaure esse backup para trazê-las para cá ou comece de novo abaixo."
+            "value" : "Elas chegaram do seu iCloud. Abra seu espaço de trabalho para continuar de onde parou."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Este iPhone ainda não tem fichas. Só voltam com uma cópia de segurança do iPhone onde estavam: restaure essa cópia para as trazer para aqui ou comece de novo abaixo."
+            "value" : "Chegaram do seu iCloud. Abra o seu espaço de trabalho para continuar onde ficou."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bu iPhone’da henüz müşteri dosyası yok. Dosyalar yalnızca bulundukları iPhone’un yedeğiyle geri gelir: buraya getirmek için o yedeği geri yükleyin ya da aşağıdan yeniden başlayın."
+            "value" : "iCloud’unuzdan geldiler. Kaldığınız yerden devam etmek için çalışma alanınızı açın."
+          }
+        }
+      }
+    },
+    "onb.welcomeBack.iCloud.foundTitle" : {
+      "comment" : "Setup, About you: notice title once her profile has arrived from iCloud (D102).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "عادت سجلاتك"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deine Akten sind zurück"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your records are back"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Your records are back"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tus fichas han vuelto"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tus fichas volvieron"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tus fichas volvieron"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vos dossiers sont de retour"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आपके रिकॉर्ड वापस आ गए"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Berkas klienmu sudah kembali"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Le tue schede sono tornate"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Suas fichas voltaram"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "As suas fichas voltaram"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Müşteri dosyalarınız geri geldi"
+          }
+        }
+      }
+    },
+    "onb.welcomeBack.iCloud.looking" : {
+      "comment" : "Setup, About you: the line next to a spinner while the app waits for her records from iCloud (D102).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "جارٍ البحث عن سجلاتك في iCloud"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deine Akten werden in iCloud gesucht"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Looking for your records in iCloud"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Looking for your records in iCloud"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Buscando tus fichas en iCloud"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Buscando tus fichas en iCloud"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Buscando tus fichas en iCloud"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Recherche de vos dossiers dans iCloud"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "iCloud में आपके रिकॉर्ड खोजे जा रहे हैं"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mencari berkas klienmu di iCloud"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ricerca delle tue schede su iCloud"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Procurando suas fichas no iCloud"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "À procura das suas fichas em iCloud"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Müşteri dosyalarınız iCloud’da aranıyor"
+          }
+        }
+      }
+    },
+    "onb.welcomeBack.iCloud.message" : {
+      "comment" : "Setup, About you, \"Welcome back\" notice when the vault syncs with iCloud (D102): a returning professional on a new or reinstalled iPhone; her records arrive from iCloud by themselves.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تعود سجلاتك من iCloud تلقائيًا عندما يستخدم هذا الـ iPhone حساب Apple نفسه. يستغرق ذلك بضع دقائق عبر Wi-Fi؛ يُرجى إبقاء التطبيق مفتوحًا."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deine Akten kommen von selbst aus iCloud zurück, wenn dieses iPhone denselben Apple Account nutzt. Mit WLAN dauert es ein paar Minuten; lass die App geöffnet."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your records come back from iCloud on their own when this iPhone uses the same Apple Account. On Wi-Fi it takes a few minutes; keep the app open."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Your records come back from iCloud on their own when this iPhone uses the same Apple Account. On Wi-Fi it takes a few minutes; keep the app open."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tus fichas vuelven solas desde iCloud cuando este iPhone usa la misma Cuenta de Apple. Con Wi-Fi tarda unos minutos; mantén la app abierta."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tus fichas vuelven solas desde iCloud cuando este iPhone usa la misma Cuenta de Apple. Con Wi-Fi tarda unos minutos; mantén la app abierta."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tus fichas vuelven solas desde iCloud cuando este iPhone usa la misma Cuenta de Apple. Con Wi-Fi tarda unos minutos; mantén la app abierta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vos dossiers reviennent d’iCloud tout seuls quand cet iPhone utilise le même compte Apple. En Wi-Fi, cela prend quelques minutes ; gardez l’app ouverte."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "जब यह iPhone वही Apple खाता इस्तेमाल करता है, तो आपके रिकॉर्ड iCloud से अपने-आप लौट आते हैं। Wi-Fi पर कुछ मिनट लगते हैं; ऐप खुला रखें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Berkas klienmu kembali sendiri dari iCloud saat iPhone ini memakai Akun Apple yang sama. Dengan Wi-Fi butuh beberapa menit; biarkan aplikasi tetap terbuka."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Le tue schede tornano da iCloud da sole quando questo iPhone usa lo stesso Account Apple. Con il Wi-Fi ci vuole qualche minuto; tieni l’app aperta."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Suas fichas voltam do iCloud sozinhas quando este iPhone usa a mesma Conta Apple. No Wi-Fi leva alguns minutos; mantenha o app aberto."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "As suas fichas voltam de iCloud sozinhas quando este iPhone usa a mesma Conta Apple. Em Wi-Fi demora alguns minutos; mantenha a app aberta."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bu iPhone aynı Apple Hesabını kullandığında müşteri dosyalarınız iCloud’dan kendiliğinden geri gelir. Wi-Fi’da birkaç dakika sürer; uygulamayı açık tutun."
+          }
+        }
+      }
+    },
+    "onb.welcomeBack.iCloud.open" : {
+      "comment" : "Setup, About you: secondary button under \"Your records are back\"; ends the setup on the workspace that arrived from iCloud.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "فتح مساحة العمل"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Meinen Arbeitsbereich öffnen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open my workspace"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Open my workspace"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Abrir mi espacio de trabajo"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Abrir mi espacio de trabajo"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Abrir mi espacio de trabajo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ouvrir mon espace de travail"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "मेरा वर्कस्पेस खोलें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Buka ruang kerjaku"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apri il mio spazio di lavoro"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Abrir meu espaço de trabalho"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Abrir o meu espaço de trabalho"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Çalışma alanımı aç"
+          }
+        }
+      }
+    },
+    "onb.welcomeBack.message" : {
+      "comment" : "Setup, About you, welcome back notice (a reinstall, or a new iPhone set up without her backup): her records travel only with an iPhone backup or transfer of the iPhone that had them (iOS restores a backup only while setting the iPhone up). On a reinstall that is an earlier backup of this same iPhone, so the text names no \"other iPhone\". The setup below starts a new, empty workspace. (D102, wave 5 LP-08: iCloud sync on, so the text no longer says the records stay only on this iPhone.)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لا توجد سجلات عملاء على هذا الـ iPhone بعد. تعود السجلات من iCloud عندما يستخدم هذا الـ iPhone حساب Apple السابق، أو بنسخة احتياطية من الـ iPhone الذي كانت عليه. أو يمكن البدء من جديد أدناه."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Auf diesem iPhone sind noch keine Akten. Sie kommen aus iCloud zurück, sobald dieses iPhone deinen bisherigen Apple Account nutzt, oder mit einem Backup des iPhones, auf dem sie waren. Oder fang unten neu an."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This iPhone has no records yet. They come back from iCloud once this iPhone uses the Apple Account you had before, or from a backup of the iPhone that had them. Or start again below."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This iPhone has no records yet. They come back from iCloud once this iPhone uses the Apple Account you had before, or from a backup of the iPhone that had them. Or start again below."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este iPhone todavía no tiene fichas. Vuelven desde iCloud cuando este iPhone use la Cuenta de Apple de antes, o con una copia de seguridad del iPhone donde estaban. O empieza de nuevo abajo."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este iPhone todavía no tiene fichas. Vuelven desde iCloud cuando este iPhone use la Cuenta de Apple de antes, o con un respaldo del iPhone donde estaban. O empieza de nuevo abajo."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este iPhone todavía no tiene fichas. Vuelven desde iCloud cuando este iPhone use la Cuenta de Apple de antes, o con un respaldo del iPhone donde estaban. O empieza de nuevo abajo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cet iPhone n’a encore aucun dossier. Ils reviennent d’iCloud dès que cet iPhone utilise le compte Apple d’avant, ou avec une sauvegarde de l’iPhone où ils étaient. Ou recommencez ci-dessous."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "इस iPhone में अभी कोई रिकॉर्ड नहीं है। जब यह iPhone पहले वाला Apple खाता इस्तेमाल करेगा तो वे iCloud से लौट आएँगे, या उस iPhone के बैकअप से जिसमें वे थे। या नीचे फिर से शुरू करें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "iPhone ini belum punya berkas klien. Berkasnya kembali dari iCloud setelah iPhone ini memakai Akun Apple yang sebelumnya, atau dari cadangan iPhone tempat berkas itu tersimpan. Atau mulai lagi di bawah."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Questo iPhone non ha ancora schede. Tornano da iCloud quando questo iPhone usa l’Account Apple di prima, oppure con un backup dell’iPhone su cui erano. Oppure ricomincia qui sotto."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este iPhone ainda não tem fichas. Elas voltam do iCloud quando este iPhone usar a Conta Apple de antes, ou com um backup do iPhone onde estavam. Ou comece de novo abaixo."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este iPhone ainda não tem fichas. Voltam de iCloud quando este iPhone usar a Conta Apple de antes, ou com uma cópia de segurança do iPhone onde estavam. Ou comece de novo abaixo."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bu iPhone’da henüz müşteri dosyası yok. Bu iPhone önceki Apple Hesabınızı kullandığında iCloud’dan ya da bulundukları iPhone’un yedeğinden geri gelirler. Ya da aşağıdan yeniden başlayın."
           }
         }
       }
     },
     "onb.welcomeBack.messageWithLink" : {
-      "comment" : "Setup, About you, welcome back notice, when the server has her address: %@ is the link as she reads it (bellohub.app/maria).",
+      "comment" : "Setup, About you, welcome back notice, when the server has her address: %@ is the link as she reads it (bellohub.app/maria). (D102, wave 5 LP-08: iCloud sync on, so the text no longer says the records stay only on this iPhone.)",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لا توجد سجلات عملاء على هذا الـ iPhone بعد. لا تعود السجلات إلا بنسخة احتياطية من الـ iPhone الذي كانت عليه: يمكن استعادة تلك النسخة لنقلها إلى هنا، أو البدء من جديد أدناه. يبقى رابط الحجز %@ خاصًا بهذا الحساب."
+            "value" : "لا توجد سجلات عملاء على هذا الـ iPhone بعد. تعود السجلات من iCloud عندما يستخدم هذا الـ iPhone حساب Apple السابق، أو بنسخة احتياطية من الـ iPhone الذي كانت عليه. أو يمكن البدء من جديد أدناه. يبقى رابط الحجز %@ خاصًا بهذا الحساب."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Auf diesem iPhone sind noch keine Akten. Sie kommen nur mit einem Backup des iPhones zurück, auf dem sie waren: Stell dieses Backup wieder her, um sie hierher zu holen, oder fang unten neu an. Dein Buchungslink %@ bleibt deiner."
+            "value" : "Auf diesem iPhone sind noch keine Akten. Sie kommen aus iCloud zurück, sobald dieses iPhone deinen bisherigen Apple Account nutzt, oder mit einem Backup des iPhones, auf dem sie waren. Oder fang unten neu an. Dein Buchungslink %@ bleibt deiner."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This iPhone has no records yet. They come back only from a backup of the iPhone that had them: restore that backup to bring them here, or start again below. Your booking link %@ stays yours."
+            "value" : "This iPhone has no records yet. They come back from iCloud once this iPhone uses the Apple Account you had before, or from a backup of the iPhone that had them. Or start again below. Your booking link %@ stays yours."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This iPhone has no records yet. They come back only from a backup of the iPhone that had them: restore that backup to bring them here, or start again below. Your booking link %@ stays yours."
+            "value" : "This iPhone has no records yet. They come back from iCloud once this iPhone uses the Apple Account you had before, or from a backup of the iPhone that had them. Or start again below. Your booking link %@ stays yours."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Este iPhone todavía no tiene fichas. Solo vuelven con una copia de seguridad del iPhone donde estaban: restaura esa copia para traerlas aquí o empieza de nuevo abajo. Tu enlace de reserva %@ sigue siendo tuyo."
+            "value" : "Este iPhone todavía no tiene fichas. Vuelven desde iCloud cuando este iPhone use la Cuenta de Apple de antes, o con una copia de seguridad del iPhone donde estaban. O empieza de nuevo abajo. Tu enlace de reserva %@ sigue siendo tuyo."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Este iPhone todavía no tiene fichas. Solo vuelven con un respaldo del iPhone donde estaban: restaura ese respaldo para traerlas aquí o empieza de nuevo abajo. Tu enlace de reserva %@ sigue siendo tuyo."
+            "value" : "Este iPhone todavía no tiene fichas. Vuelven desde iCloud cuando este iPhone use la Cuenta de Apple de antes, o con un respaldo del iPhone donde estaban. O empieza de nuevo abajo. Tu enlace de reserva %@ sigue siendo tuyo."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Este iPhone todavía no tiene fichas. Solo vuelven con un respaldo del iPhone donde estaban: restaura ese respaldo para traerlas aquí o empieza de nuevo abajo. Tu enlace de reserva %@ sigue siendo tuyo."
+            "value" : "Este iPhone todavía no tiene fichas. Vuelven desde iCloud cuando este iPhone use la Cuenta de Apple de antes, o con un respaldo del iPhone donde estaban. O empieza de nuevo abajo. Tu enlace de reserva %@ sigue siendo tuyo."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cet iPhone n’a encore aucun dossier. Ils ne reviennent qu’avec une sauvegarde de l’iPhone où ils étaient : restaurez cette sauvegarde pour les retrouver ici, ou recommencez ci-dessous. Votre lien de réservation %@ reste le vôtre."
+            "value" : "Cet iPhone n’a encore aucun dossier. Ils reviennent d’iCloud dès que cet iPhone utilise le compte Apple d’avant, ou avec une sauvegarde de l’iPhone où ils étaient. Ou recommencez ci-dessous. Votre lien de réservation %@ reste le vôtre."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "इस iPhone में अभी कोई रिकॉर्ड नहीं है। वे सिर्फ़ उस iPhone के बैकअप से वापस आते हैं जिसमें वे थे: उन्हें यहाँ लाने के लिए वह बैकअप रिस्टोर करें, या नीचे फिर से शुरू करें। आपका बुकिंग लिंक %@ आपका ही रहेगा।"
+            "value" : "इस iPhone में अभी कोई रिकॉर्ड नहीं है। जब यह iPhone पहले वाला Apple खाता इस्तेमाल करेगा तो वे iCloud से लौट आएँगे, या उस iPhone के बैकअप से जिसमें वे थे। या नीचे फिर से शुरू करें। आपका बुकिंग लिंक %@ आपका ही रहेगा।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "iPhone ini belum punya berkas klien. Berkasnya hanya kembali lewat cadangan iPhone tempat berkas itu tersimpan: pulihkan cadangan itu untuk membawanya ke sini, atau mulai lagi di bawah. Tautan pemesananmu %@ tetap milikmu."
+            "value" : "iPhone ini belum punya berkas klien. Berkasnya kembali dari iCloud setelah iPhone ini memakai Akun Apple yang sebelumnya, atau dari cadangan iPhone tempat berkas itu tersimpan. Atau mulai lagi di bawah. Tautan pemesananmu %@ tetap milikmu."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Questo iPhone non ha ancora schede. Tornano solo con un backup dell’iPhone su cui erano: ripristina quel backup per portarle qui, oppure ricomincia qui sotto. Il tuo link di prenotazione %@ resta tuo."
+            "value" : "Questo iPhone non ha ancora schede. Tornano da iCloud quando questo iPhone usa l’Account Apple di prima, oppure con un backup dell’iPhone su cui erano. Oppure ricomincia qui sotto. Il tuo link di prenotazione %@ resta tuo."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Este iPhone ainda não tem fichas. Elas só voltam com um backup do iPhone onde estavam: restaure esse backup para trazê-las para cá ou comece de novo abaixo. Seu link de agendamento %@ continua sendo seu."
+            "value" : "Este iPhone ainda não tem fichas. Elas voltam do iCloud quando este iPhone usar a Conta Apple de antes, ou com um backup do iPhone onde estavam. Ou comece de novo abaixo. Seu link de agendamento %@ continua sendo seu."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Este iPhone ainda não tem fichas. Só voltam com uma cópia de segurança do iPhone onde estavam: restaure essa cópia para as trazer para aqui ou comece de novo abaixo. O link de marcação %@ continua a ser seu."
+            "value" : "Este iPhone ainda não tem fichas. Voltam de iCloud quando este iPhone usar a Conta Apple de antes, ou com uma cópia de segurança do iPhone onde estavam. Ou comece de novo abaixo. O link de marcação %@ continua a ser seu."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bu iPhone’da henüz müşteri dosyası yok. Dosyalar yalnızca bulundukları iPhone’un yedeğiyle geri gelir: buraya getirmek için o yedeği geri yükleyin ya da aşağıdan yeniden başlayın. Randevu bağlantınız %@ sizde kalır."
+            "value" : "Bu iPhone’da henüz müşteri dosyası yok. Bu iPhone önceki Apple Hesabınızı kullandığında iCloud’dan ya da bulundukları iPhone’un yedeğinden geri gelirler. Ya da aşağıdan yeniden başlayın. Randevu bağlantınız %@ sizde kalır."
           }
         }
       }
@@ -186428,91 +186878,91 @@
       }
     },
     "otherWorkspace.erase.confirmMessage" : {
-      "comment" : "Other workspace screen: confirmation message before erasing.",
+      "comment" : "Other workspace screen: confirmation message before erasing. (D102, wave 5 LP-08: iCloud sync on, so the text no longer says the records stay only on this iPhone.)",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يُحذف عملاؤها وسجلاتها وصورها من هذا iPhone نهائيًا. ولا يمكن تصديرها بحساب Apple الخاص بك."
+            "value" : "يُحذف عملاؤها وسجلاتها وصورها نهائيًا من هذا iPhone ومن iCloud الذي يُزامَن معه. ولا يمكن تصديرها بحساب Apple الخاص بك."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Seine Kundschaft, Daten und Fotos werden endgültig von diesem iPhone gelöscht. Mit deinem Apple Account lassen sie sich nicht exportieren."
+            "value" : "Seine Kundschaft, Daten und Fotos werden endgültig von diesem iPhone und aus der iCloud gelöscht, mit der es synchronisiert. Mit deinem Apple Account lassen sie sich nicht exportieren."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Its clients, records and photos are deleted from this iPhone for good. Signed in with this Apple Account, you cannot export them."
+            "value" : "Its clients, records and photos are deleted from this iPhone and from the iCloud it syncs with, for good. Signed in with this Apple Account, you cannot export them."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Its clients, records and photos are deleted from this iPhone for good. Signed in with this Apple Account, you cannot export them."
+            "value" : "Its clients, records and photos are deleted from this iPhone and from the iCloud it syncs with, for good. Signed in with this Apple Account, you cannot export them."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sus clientes, fichas y fotos se borran de este iPhone para siempre. No se pueden exportar con tu Cuenta de Apple."
+            "value" : "Sus clientes, fichas y fotos se borran de este iPhone y del iCloud con el que se sincroniza, para siempre. No se pueden exportar con tu Cuenta de Apple."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sus clientes, registros y fotos se borran de este iPhone para siempre. No se pueden exportar con tu Cuenta de Apple."
+            "value" : "Sus clientes, registros y fotos se borran de este iPhone y del iCloud con el que se sincroniza, para siempre. No se pueden exportar con tu Cuenta de Apple."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sus clientes, registros y fotos se borran de este iPhone para siempre. No se pueden exportar con tu Cuenta de Apple."
+            "value" : "Sus clientes, registros y fotos se borran de este iPhone y del iCloud con el que se sincroniza, para siempre. No se pueden exportar con tu Cuenta de Apple."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ses clients, données et photos sont effacés de cet iPhone pour toujours. Ils ne peuvent pas être exportés avec votre compte Apple."
+            "value" : "Ses clients, données et photos sont effacés de cet iPhone et de l’iCloud avec lequel il se synchronise, pour toujours. Ils ne peuvent pas être exportés avec votre compte Apple."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "उसके क्लाइंट, रिकॉर्ड और फ़ोटो इस iPhone से हमेशा के लिए मिट जाते हैं। उन्हें आपके Apple खाते से एक्सपोर्ट नहीं किया जा सकता।"
+            "value" : "उसके क्लाइंट, रिकॉर्ड और फ़ोटो इस iPhone से और उससे सिंक होने वाले iCloud से हमेशा के लिए मिट जाते हैं। उन्हें आपके Apple खाते से एक्सपोर्ट नहीं किया जा सकता।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Klien, catatan, dan fotonya dihapus dari iPhone ini selamanya. Semuanya tidak bisa diekspor dengan Akun Apple kamu."
+            "value" : "Klien, catatan, dan fotonya dihapus selamanya dari iPhone ini dan dari iCloud yang tersinkron dengannya. Semuanya tidak bisa diekspor dengan Akun Apple kamu."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "I suoi clienti, dati e foto vengono cancellati da questo iPhone per sempre. Non si possono esportare con il tuo Account Apple."
+            "value" : "I suoi clienti, dati e foto vengono cancellati da questo iPhone e dall’iCloud con cui si sincronizza, per sempre. Non si possono esportare con il tuo Account Apple."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Os clientes, as fichas e as fotos desse espaço são apagados deste iPhone para sempre. Com esta Conta Apple, não é possível exportá-los."
+            "value" : "Os clientes, as fichas e as fotos desse espaço são apagados deste iPhone e do iCloud com que ele sincroniza, para sempre. Com esta Conta Apple, não é possível exportá-los."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Os clientes, registos e fotografias são apagados deste iPhone para sempre. Não podem ser exportados com a sua Conta Apple."
+            "value" : "Os clientes, registos e fotografias são apagados deste iPhone e do iCloud com que sincroniza, para sempre. Não podem ser exportados com a sua Conta Apple."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Müşterileri, kayıtları ve fotoğrafları bu iPhone'dan kalıcı olarak silinir. Sizin Apple Hesabınızla dışa aktarılamazlar."
+            "value" : "Müşterileri, kayıtları ve fotoğrafları bu iPhone'dan ve eşzamanlandığı iCloud’dan kalıcı olarak silinir. Sizin Apple Hesabınızla dışa aktarılamazlar."
           }
         }
       }
@@ -199237,6 +199687,636 @@
         }
       }
     },
+    "privacy.icloud.status.error" : {
+      "comment" : "Privacy and security, \"In your iCloud\" row subtitle: a sync step failed for another reason; the system retries by itself.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تعذّرت المزامنة الآن. تُعاد المحاولة تلقائيًا"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gerade nicht synchronisiert. Es wird von selbst erneut versucht"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't sync just now. It tries again on its own"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Couldn't sync just now. It tries again on its own"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No se ha podido sincronizar ahora. Se vuelve a intentar solo"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No se pudo sincronizar ahora. Se vuelve a intentar solo"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No se pudo sincronizar ahora. Se vuelve a intentar solo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Synchronisation impossible pour le moment. Elle réessaie toute seule"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "अभी सिंक नहीं हो सका। यह अपने-आप फिर कोशिश करेगा"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Belum bisa disinkronkan. Akan dicoba lagi otomatis"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sincronizzazione non riuscita per ora. Riprova da sola"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Não foi possível sincronizar agora. Uma nova tentativa acontece sozinha"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Não foi possível sincronizar agora. Volta a tentar automaticamente"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Şu anda eşzamanlanamadı. Kendiliğinden yeniden denenir"
+          }
+        }
+      }
+    },
+    "privacy.icloud.status.full" : {
+      "comment" : "Privacy and security, \"In your iCloud\" row subtitle (docs/13 flow 19): her iCloud storage is full; the app keeps working, new changes wait on the iPhone.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "مساحة تخزين iCloud ممتلئة. تبقى التغييرات الجديدة على هذا الـ iPhone حتى تتوفر مساحة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dein iCloud-Speicher ist voll. Neue Änderungen bleiben auf diesem iPhone, bis wieder Platz ist"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your iCloud storage is full. New changes stay on this iPhone until there's space"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Your iCloud storage is full. New changes stay on this iPhone until there's space"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tu almacenamiento de iCloud está lleno. Los cambios nuevos se quedan en este iPhone hasta que haya espacio"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tu almacenamiento de iCloud está lleno. Los cambios nuevos se quedan en este iPhone hasta que haya espacio"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tu almacenamiento de iCloud está lleno. Los cambios nuevos se quedan en este iPhone hasta que haya espacio"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Votre stockage iCloud est plein. Les nouvelles modifications restent sur cet iPhone jusqu’à ce qu’il y ait de la place"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आपका iCloud स्टोरेज भर गया है। नए बदलाव जगह होने तक इस iPhone पर रहते हैं"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Penyimpanan iCloud kamu penuh. Perubahan baru tetap di iPhone ini sampai ada ruang"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lo spazio di iCloud è pieno. Le nuove modifiche restano su questo iPhone finché non c’è spazio"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Seu armazenamento do iCloud está cheio. As alterações novas ficam neste iPhone até haver espaço"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O armazenamento em iCloud está cheio. As alterações novas ficam neste iPhone até haver espaço"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "iCloud saklama alanınız dolu. Yeni değişiklikler yer açılana kadar bu iPhone’da kalır"
+          }
+        }
+      }
+    },
+    "privacy.icloud.status.off" : {
+      "comment" : "Privacy and security, \"In your iCloud\" row subtitle: this build could not turn sync on, so the records are only on the iPhone and in its iPhone backup.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لا تتم المزامنة. سجلاتك على هذا الـ iPhone وفي نسخته الاحتياطية"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Keine Synchronisierung. Deine Akten sind auf diesem iPhone und in seinem Backup"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not syncing. Your records are on this iPhone and in its backup"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Not syncing. Your records are on this iPhone and in its backup"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sin sincronizar. Tus fichas están en este iPhone y en su copia de seguridad"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sin sincronizar. Tus fichas están en este iPhone y en su respaldo"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sin sincronizar. Tus fichas están en este iPhone y en su respaldo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pas de synchronisation. Vos dossiers sont sur cet iPhone et dans sa sauvegarde"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "सिंक नहीं हो रहा। आपके रिकॉर्ड इस iPhone और उसके बैकअप में हैं"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tidak disinkronkan. Berkas klienmu ada di iPhone ini dan cadangannya"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nessuna sincronizzazione. Le tue schede sono su questo iPhone e nel suo backup"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sem sincronizar. Suas fichas estão neste iPhone e no backup dele"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sem sincronizar. As suas fichas estão neste iPhone e na cópia de segurança dele"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Eşzamanlanmıyor. Müşteri dosyalarınız bu iPhone’da ve yedeğinde"
+          }
+        }
+      }
+    },
+    "privacy.icloud.status.offline" : {
+      "comment" : "Privacy and security, \"In your iCloud\" row subtitle: no network. Nothing is lost; it syncs later.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "غير متصل. تبقى التغييرات على هذا الـ iPhone وتُزامَن عند عودة الاتصال"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Offline. Änderungen bleiben auf diesem iPhone und werden synchronisiert, sobald du wieder online bist"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Offline. Changes stay on this iPhone and sync when you're back online"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Offline. Changes stay on this iPhone and sync when you're back online"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sin conexión. Los cambios se quedan en este iPhone y se sincronizan cuando vuelva la conexión"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sin conexión. Los cambios se quedan en este iPhone y se sincronizan cuando vuelva la conexión"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sin conexión. Los cambios se quedan en este iPhone y se sincronizan cuando vuelva la conexión"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hors ligne. Les modifications restent sur cet iPhone et se synchronisent au retour de la connexion"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ऑफ़लाइन। बदलाव इस iPhone पर रहते हैं और कनेक्शन लौटने पर सिंक हो जाते हैं"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Offline. Perubahan tetap di iPhone ini dan disinkronkan saat koneksi kembali"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Offline. Le modifiche restano su questo iPhone e si sincronizzano quando torna la connessione"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sem conexão. As alterações ficam neste iPhone e sincronizam quando a conexão voltar"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sem ligação. As alterações ficam neste iPhone e sincronizam quando a ligação voltar"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Çevrimdışı. Değişiklikler bu iPhone’da kalır ve bağlantı gelince eşzamanlanır"
+          }
+        }
+      }
+    },
+    "privacy.icloud.status.signedOut" : {
+      "comment" : "Privacy and security, \"In your iCloud\" row subtitle: this iPhone is not signed in to iCloud (or iCloud is off for the app, or needs the password again), so nothing syncs. \"Settings\" is the iOS Settings app.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لا تتم المزامنة. يُرجى تسجيل الدخول إلى iCloud من الإعدادات للاحتفاظ بنسخة هناك"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Keine Synchronisierung. Melde dich in den Einstellungen bei iCloud an, um dort eine Kopie zu haben"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not syncing. Sign in to iCloud in Settings to keep a copy there"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Not syncing. Sign in to iCloud in Settings to keep a copy there"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sin sincronizar. Inicia sesión en iCloud en Ajustes para tener una copia ahí"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sin sincronizar. Inicia sesión en iCloud en Configuración para tener una copia ahí"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sin sincronizar. Inicia sesión en iCloud en Configuración para tener una copia ahí"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pas de synchronisation. Connectez-vous à iCloud dans Réglages pour y garder une copie"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "सिंक नहीं हो रहा। वहाँ कॉपी रखने के लिए सेटिंग्ज़ में iCloud में साइन इन करें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tidak disinkronkan. Masuk ke iCloud di Pengaturan agar ada salinan di sana"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nessuna sincronizzazione. Accedi a iCloud in Impostazioni per tenerne una copia lì"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sem sincronizar. Entre no iCloud em Ajustes para manter uma cópia lá"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sem sincronizar. Inicie sessão em iCloud nas Definições para manter uma cópia lá"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Eşzamanlanmıyor. Orada bir kopya tutmak için Ayarlar’da iCloud’a giriş yapın"
+          }
+        }
+      }
+    },
+    "privacy.icloud.status.synced" : {
+      "comment" : "Privacy and security, \"In your iCloud\" row subtitle (D102): the vault's iCloud sync is up to date.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "محدَّث"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Auf dem neuesten Stand"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Up to date"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Up to date"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Actualizado"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Actualizado"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Actualizado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "À jour"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "अप-टू-डेट"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sudah terbaru"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aggiornato"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Atualizado"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Atualizado"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Güncel"
+          }
+        }
+      }
+    },
+    "privacy.icloud.status.syncing" : {
+      "comment" : "Privacy and security, \"In your iCloud\" row subtitle: changes are being sent to or received from iCloud right now.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "جارٍ المزامنة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wird synchronisiert"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Syncing"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Syncing"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sincronizando"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sincronizando"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sincronizando"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Synchronisation en cours"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "सिंक हो रहा है"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Menyinkronkan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sincronizzazione in corso"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sincronizando"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A sincronizar"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Eşzamanlanıyor"
+          }
+        }
+      }
+    },
     "privacy.inboxKey.replace" : {
       "comment" : "Privacy > Advanced row title: replaces the key the booking form seals health forms to (docs/BREACH-PLAN.md section 4). 'Form key' is the same term as privacy.inboxKey.title.",
       "extractionState" : "manual",
@@ -203198,181 +204278,181 @@
       }
     },
     "privacy.where.icloud" : {
-      "comment" : "Privacy: row.",
+      "comment" : "Privacy and security, \"Where your data lives\" row title (D102): her records also live in her private iCloud. Was \"No Bello Hub copy in iCloud\".",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لا نسخة من Bello Hub في iCloud"
+            "value" : "في iCloud الخاص بك"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Keine Kopie von Bello Hub in iCloud"
+            "value" : "In deiner iCloud"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No Bello Hub copy in iCloud"
+            "value" : "In your iCloud"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No Bello Hub copy in iCloud"
+            "value" : "In your iCloud"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sin copia de Bello Hub en iCloud"
+            "value" : "En tu iCloud"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sin copia de Bello Hub en iCloud"
+            "value" : "En tu iCloud"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sin copia de Bello Hub en iCloud"
+            "value" : "En tu iCloud"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aucune copie Bello Hub dans iCloud"
+            "value" : "Dans votre iCloud"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "iCloud में Bello Hub की कोई कॉपी नहीं"
+            "value" : "आपके iCloud में"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tidak ada salinan Bello Hub di iCloud"
+            "value" : "Di iCloud kamu"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nessuna copia di Bello Hub su iCloud"
+            "value" : "Nel tuo iCloud"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nenhuma cópia do Bello Hub no iCloud"
+            "value" : "No seu iCloud"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nenhuma cópia do Bello Hub em iCloud"
+            "value" : "No seu iCloud"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "iCloud’da Bello Hub kopyası yok"
+            "value" : "iCloud’unuzda"
           }
         }
       }
     },
-    "privacy.where.icloud.subtitle" : {
-      "comment" : "Privacy: row subtitle.",
+    "privacy.where.icloud.note" : {
+      "comment" : "Privacy and security, footnote under \"Where your data lives\" (D102, docs/06 section 4): how the iCloud copy is protected. Replaces privacy.where.icloud.subtitle. Never claim Apple can never access anything (docs/06 section 12): say sealed/encrypted.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "عند تشغيل النسخ الاحتياطي على iCloud، تتضمن نسخة iPhone الاحتياطية سجلاتك مختومة. والمفتاح محفوظ في سلسلة مفاتيح iCloud"
+            "value" : "تُزامَن السجلات والصور مع iCloud الخاص بك مختومة من التطبيق. ويبقى المفتاح الذي يفتحها في سلسلة مفاتيح iCloud."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mit aktivem iCloud-Backup enthält das Backup deines iPhone deine Akten, versiegelt. Der Schlüssel liegt in deinem iCloud-Schlüsselbund"
+            "value" : "Akten und Fotos werden in deine private iCloud synchronisiert, von der App versiegelt. Der Schlüssel dazu bleibt in deinem iCloud-Schlüsselbund."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "With iCloud Backup on, your iPhone backup includes your records, sealed. The key is in your iCloud Keychain"
+            "value" : "Records and photos sync to your private iCloud sealed by the app. The key that opens them stays in your iCloud Keychain."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "With iCloud Backup on, your iPhone backup includes your records, sealed. The key is in your iCloud Keychain"
+            "value" : "Records and photos sync to your private iCloud sealed by the app. The key that opens them stays in your iCloud Keychain."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Con la copia de seguridad de iCloud activada, la copia del iPhone incluye tus fichas, selladas. La clave está en el Llavero de iCloud"
+            "value" : "Fichas y fotos se sincronizan con tu iCloud privado, selladas por la app. La clave que las abre se queda en el Llavero de iCloud."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Con el respaldo en iCloud activado, el respaldo del iPhone incluye tus fichas, selladas. La llave está en el Llavero de iCloud"
+            "value" : "Fichas y fotos se sincronizan con tu iCloud privado, selladas por la app. La llave que las abre se queda en el Llavero de iCloud."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Con el respaldo en iCloud activado, el respaldo del iPhone incluye tus fichas, selladas. La llave está en el Llavero de iCloud"
+            "value" : "Fichas y fotos se sincronizan con tu iCloud privado, selladas por la app. La llave que las abre se queda en el Llavero de iCloud."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Si la sauvegarde iCloud est activée, la sauvegarde de l’iPhone inclut vos dossiers, scellés. La clé est dans le trousseau iCloud"
+            "value" : "Dossiers et photos se synchronisent avec votre iCloud privé, scellés par l’app. La clé qui les ouvre reste dans le trousseau iCloud."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "iCloud बैकअप चालू हो तो iPhone के बैकअप में आपके रिकॉर्ड सील होकर शामिल रहते हैं। कुंजी आपके iCloud कीचेन में रहती है"
+            "value" : "रिकॉर्ड और फ़ोटो ऐप द्वारा सील होकर आपके निजी iCloud में सिंक होते हैं। उन्हें खोलने वाली कुंजी आपके iCloud कीचेन में रहती है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Jika Cadangan iCloud aktif, cadangan iPhone ikut menyimpan berkas klienmu dalam keadaan tersegel. Kuncinya ada di Rantai Kunci iCloud"
+            "value" : "Berkas klien dan foto disinkronkan ke iCloud pribadimu dalam keadaan disegel oleh aplikasi. Kunci untuk membukanya tetap di Rantai Kunci iCloud."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Con il backup iCloud attivo, il backup dell’iPhone include le tue schede, sigillate. La chiave è nel Portachiavi iCloud"
+            "value" : "Schede e foto si sincronizzano con il tuo iCloud privato, sigillate dall’app. La chiave che le apre resta nel Portachiavi iCloud."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Com o Backup do iCloud ativado, o backup do iPhone inclui suas fichas, seladas. A chave fica nas Chaves do iCloud"
+            "value" : "Fichas e fotos sincronizam com o seu iCloud privado, seladas pelo app. A chave que as abre fica nas Chaves do iCloud."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Com a Cópia de segurança em iCloud ativa, a cópia de segurança do iPhone inclui as suas fichas, seladas. A chave fica no Porta-chaves em iCloud"
+            "value" : "Fichas e fotografias sincronizam com o seu iCloud privado, seladas pela app. A chave que as abre fica no Porta-chaves em iCloud."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "iCloud Yedekleme açıksa iPhone yedeği müşteri dosyalarınızı mühürlü olarak içerir. Anahtar iCloud Anahtar Zinciri’nde durur"
+            "value" : "Müşteri dosyaları ve fotoğraflar uygulama tarafından mühürlenerek özel iCloud’unuzla eşzamanlanır. Onları açan anahtar iCloud Anahtar Zinciri’nde kalır."
           }
         }
       }
@@ -252829,6 +253909,96 @@
         }
       }
     },
+    "syncNotice.iCloudFull" : {
+      "comment" : "One-line amber banner at the top of Home (docs/13 flow 19, D102): her iCloud storage is full, so new changes are not reaching iCloud. Keep it short: one line at the default text size.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "iCloud ممتلئ: تبقى التغييرات الجديدة على هذا الـ iPhone"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "iCloud voll: Neue Änderungen bleiben auf diesem iPhone"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud is full: new changes stay on this iPhone"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "iCloud is full: new changes stay on this iPhone"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "iCloud lleno: los cambios nuevos se quedan en este iPhone"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "iCloud lleno: los cambios nuevos se quedan en este iPhone"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "iCloud lleno: los cambios nuevos se quedan en este iPhone"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "iCloud plein : les nouvelles modifications restent sur cet iPhone"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "iCloud भर गया: नए बदलाव इस iPhone पर रहते हैं"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "iCloud penuh: perubahan baru tetap di iPhone ini"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "iCloud pieno: le nuove modifiche restano su questo iPhone"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "iCloud cheio: as alterações novas ficam neste iPhone"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "iCloud cheio: as alterações novas ficam neste iPhone"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "iCloud dolu: yeni değişiklikler bu iPhone’da kalır"
+          }
+        }
+      }
+    },
     "syncNotice.offline" : {
       "comment" : "Home/Calendar banner: the phone is offline; her changes wait and are sent when the connection is back.",
       "extractionState" : "manual",
@@ -263666,91 +264836,91 @@
       }
     },
     "toast.clients.deleted" : {
-      "comment" : "Toast (a short pill at the top of the screen, at most about 40 characters in English, verb or result first, never a client name). Delete data (a client asked to be forgotten, D30): everything of the client left this iPhone; the booking server part is queued. Never \"deleted everywhere\" (D74).",
+      "comment" : "Toast (a short pill at the top of the screen, at most about 40 characters in English, verb or result first, never a client name). Delete data (a client asked to be forgotten, D30): everything of the client left this iPhone; the booking server part is queued. Never \"deleted everywhere\" (D74). (D102, wave 5 LP-08: iCloud sync on, so the text no longer says the records stay only on this iPhone.)",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تم الحذف من هذا الـ iPhone"
+            "value" : "تم الحذف من هذا الـ iPhone ومن iCloud"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Von diesem iPhone gelöscht"
+            "value" : "Von diesem iPhone und aus iCloud gelöscht"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deleted from this iPhone"
+            "value" : "Deleted from this iPhone and iCloud"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Deleted from this iPhone"
+            "value" : "Deleted from this iPhone and iCloud"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Eliminado de este iPhone"
+            "value" : "Eliminado de este iPhone y de iCloud"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Eliminado de este iPhone"
+            "value" : "Eliminado de este iPhone y de iCloud"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Eliminado de este iPhone"
+            "value" : "Eliminado de este iPhone y de iCloud"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Supprimé de cet iPhone"
+            "value" : "Supprimé de cet iPhone et d’iCloud"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "इस iPhone से हटाया गया"
+            "value" : "इस iPhone और iCloud से हटाया गया"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dihapus dari iPhone ini"
+            "value" : "Dihapus dari iPhone ini dan iCloud"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Eliminato da questo iPhone"
+            "value" : "Eliminato da questo iPhone e da iCloud"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Excluído deste iPhone"
+            "value" : "Excluído deste iPhone e do iCloud"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Eliminado deste iPhone"
+            "value" : "Eliminado deste iPhone e do iCloud"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bu iPhone’dan silindi"
+            "value" : "Bu iPhone’dan ve iCloud’dan silindi"
           }
         }
       }

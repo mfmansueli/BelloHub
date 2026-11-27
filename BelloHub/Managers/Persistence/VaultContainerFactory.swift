@@ -16,8 +16,9 @@ enum VaultContainerFactory {
     }
 
     /// - Parameters:
-    ///   - cloudKitContainerID: pass `iCloud.com.bellohub` to sync through the professional's private CloudKit
-    ///     database. Nil keeps the vault on this phone only (the default until the schema is deployed, H2).
+    ///   - cloudKitContainerID: `VaultCloud.containerID` syncs through the professional's private CloudKit database
+    ///     (what the app does, D102). Nil keeps the vault on this phone only (tests, and the fallback of
+    ///     `VaultService.live`). Never left to SwiftData's `.automatic`, which turns mirroring on by itself.
     static func make(storage: Storage, cloudKitContainerID: String? = nil) throws -> ModelContainer {
         let cloudKit: ModelConfiguration.CloudKitDatabase = cloudKitContainerID.map { .private($0) } ?? .none
         let configuration: ModelConfiguration

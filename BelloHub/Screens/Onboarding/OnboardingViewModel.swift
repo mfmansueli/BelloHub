@@ -32,8 +32,12 @@ final class OnboardingViewModel {
     var returningAccount: AccountInfo?
     /// Asked once per setup (+Returning).
     @ObservationIgnored var askedAccount = false
+    /// D102: her records arrived from iCloud during the setup (a new iPhone with the same Apple Account, no backup):
+    /// About you offers to open them instead of setting up again. Set by +Returning.
+    var recordsFromICloud = false
 
-    private let profile: ProfileService
+    /// Read by +Returning, which looks for a profile that arrived from iCloud.
+    let profile: ProfileService
     /// Where the setup stores her "WhatsApp for clients" choice (the booking setup); nil in tests that do not need it.
     /// Read by +BookingSetup.
     let bookingSetup: BookingSetupService?
@@ -54,6 +58,9 @@ final class OnboardingViewModel {
     private let toasts: ToastService?
     /// The server account (`PublishingService.setupAccount`); nil in tests and previews that do not need it.
     let accountCheck: SetupAccountCheck?
+    /// Whether the vault syncs with an iCloud account right now, so a returning professional's records can arrive
+    /// (`SyncStatus.syncsWithAccount`); nil when it never does (tests, previews). Read by +Returning.
+    let iCloudSync: (@MainActor () -> Bool)?
 
     init(
         draft: OnboardingDraft,
@@ -69,6 +76,7 @@ final class OnboardingViewModel {
         makeID: @escaping @Sendable () -> UUID = { UUID() },
         accountCheck: SetupAccountCheck? = nil,
         toasts: ToastService? = nil,
+        iCloudSync: (@MainActor () -> Bool)? = nil,
         onBookingSetupNotSaved: @escaping @MainActor () -> Void = {},
         onFinished: @escaping @MainActor () -> Void
     ) {
@@ -89,6 +97,7 @@ final class OnboardingViewModel {
         self.onBookingSetupNotSaved = onBookingSetupNotSaved
         self.toasts = toasts
         self.accountCheck = accountCheck
+        self.iCloudSync = iCloudSync
     }
 
     // MARK: - Navigation
@@ -328,6 +337,14 @@ final class OnboardingViewModel {
             // The notice sits under the cards, maybe below the fold: the toast says it where she looks (E11).
             toasts?.show(.finishFailed, action: ToastAction(.tryAgain) { [weak self] in self?.finish() })
         }
+    }
+
+    /// D102: the records that arrived from iCloud are her workspace; the setup ends without writing anything, so
+    /// nothing of hers is replaced by a second profile.
+    func openRecordsFromICloud() {
+        guard recordsFromICloud, result == nil else { return }
+        progress?.clear()
+        onFinished()
     }
 
     // MARK: - Private
