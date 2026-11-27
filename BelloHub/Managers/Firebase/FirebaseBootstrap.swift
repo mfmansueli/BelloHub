@@ -11,8 +11,8 @@ import FirebaseCore
 /// the phone through a telemetry SDK (docs/04-ARCHITECTURE.md section 8).
 enum FirebaseBootstrap {
     /// Starts the SDK with the options file this configuration names (`ServerConfig.firebaseOptionsFile`,
-    /// `BELLO_FIREBASE_OPTIONS_FILE` in Config/App.xcconfig), not the SDK's default `GoogleService-Info.plist`: each
-    /// configuration can then talk to its own project (D78). `GoogleServiceInfoTests` checks that the file exists and
+    /// `BELLO_FIREBASE_OPTIONS_FILE` in Config/App.xcconfig), not the SDK's default `GoogleService-Info.plist`: today
+    /// every configuration names bello-hub (D106), and a second project later is a build setting, not a code change. `GoogleServiceInfoTests` checks that the file exists and
     /// names the same project as `ServerConfig`.
     @MainActor
     static func configure(config: ServerConfig = .current) {

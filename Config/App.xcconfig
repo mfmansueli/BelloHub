@@ -27,22 +27,18 @@ ENABLE_PREVIEWS = YES
 LD_RUNPATH_SEARCH_PATHS = @executable_path/Frameworks
 SWIFT_EMIT_LOC_STRINGS = YES
 
-// MARK: - Backend, per configuration (read by ServerConfig and FirebaseBootstrap through Config/App-Info.plist)
-// One Firebase project per configuration: its id (the Firestore the inbox reads, under the same rules), its client
-// options file (BelloHub/SupportFiles/<name>.plist) and its functions in europe-west1. D78: every configuration, Release
-// included, stays on the dev project `bello-hub` until the owner sends the production project. The switch is then this
-// one change: set BELLO_PROD_FIREBASE_PROJECT_ID, add BelloHub/SupportFiles/GoogleService-Info-Prod.plist (downloaded
-// from that project, bundle id com.bellohub), and point the two [config=Release] lines at the PROD values.
-// PRODUCTION_PROJECT_NOT_SET is a placeholder, never a value: scripts/check-backend-config.sh (run by
-// check-project-settings.sh and test.sh) and ServerConfigTests fail while any configuration resolves to it.
-BELLO_DEV_FIREBASE_PROJECT_ID = bello-hub
-BELLO_PROD_FIREBASE_PROJECT_ID = PRODUCTION_PROJECT_NOT_SET
-BELLO_FIREBASE_PROJECT_ID = $(BELLO_DEV_FIREBASE_PROJECT_ID)
-BELLO_FIREBASE_PROJECT_ID[config=Release] = $(BELLO_DEV_FIREBASE_PROJECT_ID)
-BELLO_FIREBASE_OPTIONS_FILE = GoogleService-Info-Dev
-BELLO_FIREBASE_OPTIONS_FILE[config=Release] = GoogleService-Info-Dev
+// MARK: - Backend (read by ServerConfig and FirebaseBootstrap through Config/App-Info.plist)
+// One Firebase project for every configuration (D106): `bello-hub` is the production project, so Debug (simulator,
+// run-device.sh) and Release (TestFlight, the App Store) both read it, its client options file
+// (BelloHub/SupportFiles/GoogleService-Info-BelloHub.plist, bundle id com.bellohub) and its functions in europe-west1.
+// There is no second project and no placeholder: tests run on the emulators (scripts/test-firebase.sh), never here.
+// scripts/check-backend-config.sh (run by check-project-settings.sh and test.sh) fails if the configurations stop
+// agreeing, the options file names another project or bundle id, or the functions belong to another project. A second
+// project later is one [config=...] line on each of the two settings below plus its own options file.
+BELLO_FIREBASE_PROJECT_ID = bello-hub
+BELLO_FIREBASE_OPTIONS_FILE = GoogleService-Info-BelloHub
 // `//` starts a comment in an xcconfig, so the scheme separator is written `/$()/`. The functions follow the project
-// id. The link base is the product domain `bellohub.app` (Firebase Hosting custom domain of the dev project, connected
+// id. The link base is the product domain `bellohub.app` (Firebase Hosting custom domain of bello-hub, connected
 // 2026-10-11; D54); it moves with the domain, not with the configuration.
 BELLO_FUNCTIONS_BASE_URL = https:/$()/europe-west1-$(BELLO_FIREBASE_PROJECT_ID).cloudfunctions.net
 BELLO_WEB_BASE_URL = https:/$()/bellohub.app
