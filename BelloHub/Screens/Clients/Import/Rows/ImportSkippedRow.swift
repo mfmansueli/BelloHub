@@ -20,7 +20,7 @@ struct ImportSkippedRow: View {
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 title
                 if let issue = entry.issue {
-                    Text(issue.message.localized(in: locale)).font(Typography.footnote)
+                    Text(spoken: issue.message, locale: locale).font(Typography.footnote)
                         .foregroundStyle(Palette.coralText)
                 }
             }
@@ -40,7 +40,7 @@ struct ImportSkippedRow: View {
             Text(verbatim: BidiIsolate.wrap(entry.displayName)).font(Typography.calloutStrong)
                 .foregroundStyle(Palette.ink)
         } else if let row = entry.rowNumber {
-            Text(LocalizedStringResource("import.skipped.row", defaultValue: "Row \(row)").localized(in: locale))
+            Text(spoken: LocalizedStringResource("import.skipped.row", defaultValue: "Row \(row)"), locale: locale)
                 .font(Typography.calloutStrong).foregroundStyle(Palette.ink)
         } else {
             Text("import.skipped.unnamed").font(Typography.calloutStrong).foregroundStyle(Palette.ink)

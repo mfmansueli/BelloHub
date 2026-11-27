@@ -14,6 +14,12 @@ enum AuditIssueFilter {
         "TUIPredictionViewCell", "UIAlternativeCandidatesButton", "UIScriptSwitcherButton"
     ]
 
+    /// Lines that say a duration in full to VoiceOver ("Next up, in 31 minutes", WCAG 3.1.4) and short on screen
+    /// ("Next up · in 31 min"): the clipped-text audit measures the longer spoken label against the frame of the
+    /// shorter line, so it reports a line the screen shows whole (LocalizationScreenshotUITests looks at it in every
+    /// localization, 35bd4222). Only the identifiers listed here; any other clipped line still fails.
+    static let spokenLongerThanShown: Set<String> = ["home.next.when"]
+
     /// A pinned Continue bar covers the lower cards of a setup step while the audit enlarges the text in place, so it
     /// cannot see them grow (S12: Other, Barber, Massage on the profession step); the same cards pass at AX5.
     static let pinnedBarReach: CGFloat = 260
@@ -50,6 +56,9 @@ enum AuditIssueFilter {
         }
         if kind == .dynamicType, let top = geometry.pinnedBarTop, element.frame.maxY > top - pinnedBarReach {
             return "under the pinned Continue bar while the audit enlarges the text"
+        }
+        if kind == .clipped, spokenLongerThanShown.contains(element.identifier) {
+            return "a duration spoken in full and shown short (spokenLongerThanShown)"
         }
         if kind == .clipped, TallScript.contains(element.label), TallScript.isForecast(detail) {
             return "a forecast for Arabic or Devanagari text measured with Latin metrics (TallScript)"

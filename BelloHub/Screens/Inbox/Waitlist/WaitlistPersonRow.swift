@@ -38,10 +38,10 @@ struct WaitlistPersonRow: View {
                 Text(spoken: detail, locale: locale).font(Typography.meta).foregroundStyle(Palette.ink2)
                 if cancelsOften { CancelsOftenBadge(identifier: "waitlist.cancelsOften.\(entry.id)") }
                 if let fitsAt, result == nil, entry.isWaiting || canOfferAgain {
-                    Text(LocalizedStringResource(
+                    Text(spoken: LocalizedStringResource(
                         "waitlist.fitsAt",
                         defaultValue: "Can come \(formatters.weekdayDayMonth(fitsAt)) at \(formatters.time(fitsAt))"
-                    ).localized(in: locale))
+                    ), locale: locale)
                     .font(Typography.meta).foregroundStyle(Palette.ink2)
                 }
                 if let status { Text(status).font(Typography.metaStrong).foregroundStyle(Palette.sageText) }

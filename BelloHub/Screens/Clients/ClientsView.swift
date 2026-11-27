@@ -189,7 +189,7 @@ struct ClientsView: View {
             context: [AnyHashable(viewModel.filter), AnyHashable(viewModel.searchText)]
         )
         .refreshable { await viewModel.refreshAsync() }
-        .searchable(text: searchText, prompt: Text(searchPrompt))
+        .searchable(text: searchText, prompt: Text(verbatim: searchPrompt))
         .accessibilityIdentifier("clients.list")
     }
 
@@ -288,8 +288,12 @@ struct ClientsView: View {
         BidiIsolate.wrap(profile.clientTerm.pluralText(in: locale))
     }
 
-    private var searchPrompt: LocalizedStringResource {
-        LocalizedStringResource("clients.search.prompt", defaultValue: "Search \(termPlural)").localized(in: locale)
+    /// "Search clients", without isolate marks: the system field reads its prompt as its name, so a spoken label
+    /// cannot reach it, and a one-line prompt that ends with the term needs no isolate to stay in order.
+    private var searchPrompt: String {
+        BidiIsolate.strip(
+            LocalizedStringResource("clients.search.prompt", defaultValue: "Search \(termPlural)").resolved(in: locale)
+        )
     }
 
     private var formatters: Formatters {

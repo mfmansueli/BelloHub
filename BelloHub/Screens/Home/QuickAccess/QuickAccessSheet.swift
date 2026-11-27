@@ -74,7 +74,8 @@ struct QuickAccessSheet: View {
                 VStack(alignment: .leading, spacing: Spacing.xxs) {
                     Text(verbatim: subtitles.name).font(Typography.subtitle).foregroundStyle(Palette.ink)
                     if !subtitles.headline.isEmpty {
-                        Text(verbatim: subtitles.headline).font(Typography.meta).foregroundStyle(Palette.ink2)
+                        Text(spoken: subtitles.headline, locale: locale).font(Typography.meta)
+                            .foregroundStyle(Palette.ink2)
                     }
                     Text("more.profileCard.open").font(Typography.metaStrong).foregroundStyle(Palette.roseText)
                 }

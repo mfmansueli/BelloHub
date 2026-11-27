@@ -35,9 +35,9 @@ struct WinBackStrip: View {
                 .iconFont(17, weight: .medium)
                 .foregroundStyle(Palette.peachText)
                 .accessibilityHidden(true)
-            Text(LocalizedStringResource(
+            Text(spoken: LocalizedStringResource(
                 "clients.winBack.due", defaultValue: "Not back in 2+ months: \(BidiIsolate.wrap(counted))"
-            ).localized(in: locale))
+            ), locale: locale)
                 .font(Typography.meta)
                 .foregroundStyle(Palette.peachText)
                 .motionNumber(counted)

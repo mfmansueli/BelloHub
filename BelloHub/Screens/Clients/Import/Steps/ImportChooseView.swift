@@ -60,9 +60,9 @@ struct ImportChooseView: View {
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: Spacing.xs))
             : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: Spacing.row))
         return layout {
-            Text(LocalizedStringResource(
+            Text(spoken: LocalizedStringResource(
                 "import.choose.title", defaultValue: "Choose \(term.pluralText(in: locale))"
-            ).localized(in: locale))
+            ), locale: locale)
                 .font(Typography.metaStrong).foregroundStyle(Palette.ink2)
                 .accessibilityAddTraits(.isHeader)
                 .accessibilityIdentifier("importClients.choose.title")
@@ -87,9 +87,9 @@ struct ImportChooseView: View {
                 Button {
                     viewModel.selectTrial(size: size)
                 } label: {
-                    Text(LocalizedStringResource(
+                    Text(spoken: LocalizedStringResource(
                         "import.plan.trial.first", defaultValue: "First \(size) new"
-                    ).localized(in: locale))
+                    ), locale: locale)
                 }
                 .accessibilityIdentifier("importClients.trial.\(size)")
             }
@@ -109,9 +109,9 @@ struct ImportChooseView: View {
                     .listRowSeparatorTint(Palette.hairline)
             }
         } header: {
-            Text(LocalizedStringResource(
+            Text(spoken: LocalizedStringResource(
                 "import.skipped.title", defaultValue: "Entries skipped: \(viewModel.skippedEntries.count)"
-            ).localized(in: locale))
+            ), locale: locale)
                 .font(Typography.metaStrong).foregroundStyle(Palette.ink2).textCase(nil)
                 .accessibilityAddTraits(.isHeader)
                 .accessibilityIdentifier("importClients.skipped.title")
@@ -146,10 +146,10 @@ struct ImportChooseView: View {
     }
 
     private var selectionCount: some View {
-        Text(LocalizedStringResource(
+        Text(spoken: LocalizedStringResource(
             "import.choose.count",
             defaultValue: "Selected: \(viewModel.selection.count) of \(viewModel.readyEntries.count)"
-        ).localized(in: locale))
+        ), locale: locale)
             .font(Typography.footnoteStrong).foregroundStyle(Palette.ink2)
             .accessibilityIdentifier("importClients.selectionCount")
     }
@@ -159,7 +159,7 @@ struct ImportChooseView: View {
             if viewModel.selection.isEmpty {
                 Text("import.button.chooseOne")
             } else {
-                Text(importTitle)
+                Text(spoken: importTitle, locale: locale)
             }
         }
         .buttonStyle(.belloPrimary)

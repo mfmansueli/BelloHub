@@ -51,8 +51,11 @@ struct SettingsSubtitles {
         guard bookingSetup.hasLoaded else { return nil }
         let formatters = Formatters(locale: locale, timeZone: bookingSetup.availability.timeZone, currencyCode: "EUR")
         let firstWeekday = profile.profile?.weekConfig.firstWeekday ?? Calendar.current.firstWeekday
-        return Text(verbatim: AvailabilityText(formatters: formatters, firstWeekday: firstWeekday)
-            .weekSummary(of: bookingSetup.availability))
+        return Text(
+            spoken: AvailabilityText(formatters: formatters, firstWeekday: firstWeekday)
+                .weekSummary(of: bookingSetup.availability),
+            locale: locale
+        )
     }
 
     /// Her public name, as on her booking page.

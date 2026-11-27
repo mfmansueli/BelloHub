@@ -14,13 +14,14 @@ struct ImportPreviewRow: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.xxs) {
-            Text(verbatim: entry.displayName.isEmpty ? "–" : BidiIsolate.wrap(entry.displayName))
+            Text(spoken: entry.displayName.isEmpty ? "–" : BidiIsolate.wrap(entry.displayName), locale: locale)
                 .font(Typography.calloutStrong)
                 .foregroundStyle(Palette.ink)
             if let issue = entry.issue {
-                Text(issue.message.localized(in: locale)).font(Typography.footnote).foregroundStyle(Palette.coralText)
+                Text(spoken: issue.message, locale: locale).font(Typography.footnote)
+                    .foregroundStyle(Palette.coralText)
             } else if let phoneText {
-                Text(verbatim: phoneText).font(Typography.footnote).foregroundStyle(Palette.ink2)
+                Text(spoken: phoneText, locale: locale).font(Typography.footnote).foregroundStyle(Palette.ink2)
             } else {
                 Text("import.noPhone").font(Typography.footnote).foregroundStyle(Palette.ink2)
             }

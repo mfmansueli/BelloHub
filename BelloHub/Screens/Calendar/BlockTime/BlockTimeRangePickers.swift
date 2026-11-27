@@ -32,9 +32,9 @@ struct BlockTimeRangePickers: View {
             ) { Text("blockTime.until").font(Typography.body).foregroundStyle(Palette.ink) }
             .frame(minHeight: Spacing.touchTarget)
             .accessibilityIdentifier("blockTime.rangeUntil")
-            Text(LocalizedStringResource(
+            Text(spoken: LocalizedStringResource(
                 "blockTime.range.count", defaultValue: "\(viewModel.chosenDays.count) days"
-            ).localized(in: locale))
+            ), locale: locale)
             .font(Typography.meta).foregroundStyle(Palette.ink2)
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.vertical, Spacing.sm)

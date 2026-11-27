@@ -47,20 +47,20 @@ struct AboutStepView: View {
     }
 
     /// Where she works: sets the currency, the time zone and the booking page languages. Starts from the phone's
-    /// region. The native menu picker, so the label and the chosen value lay themselves out at every text size.
+    /// region. A `MenuRow` (the system's menu, the whole row answers): the label and the chosen value lay themselves
+    /// out at every text size, and VoiceOver reads "Where do you work?, United States, USD", without the " · " the row
+    /// shows.
     private var regionPicker: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            Picker(selection: regionBinding) {
+            MenuRow(
+                title: "onb.about.region", selection: regionBinding, value: label(of: regionBinding.wrappedValue),
+                titleFont: Typography.body, minHeight: 52
+            ) {
                 ForEach(viewModel.regions.presetsForPicker) { preset in
                     Text(verbatim: label(of: preset)).tag(preset)
                 }
-            } label: {
-                Text("onb.about.region").font(Typography.body).foregroundStyle(Palette.ink)
             }
-            .pickerStyle(.menu)
-            .tint(Palette.ink)
             .padding(.horizontal, Spacing.md)
-            .frame(minHeight: 52)
             .background(Palette.sunken, in: RoundedRectangle(cornerRadius: Radius.input, style: .continuous))
             .overlay {
                 RoundedRectangle(cornerRadius: Radius.input, style: .continuous)

@@ -89,9 +89,9 @@ struct WaitlistContentView: View {
         HeroCard {
             VStack(alignment: .leading, spacing: Spacing.sm) {
                 Label {
-                    Text(LocalizedStringResource(
+                    Text(spoken: LocalizedStringResource(
                         "waitlist.freedBy", defaultValue: "Freed by \(BidiIsolate.wrap(open.clientName))"
-                    ).localized(in: locale))
+                    ), locale: locale)
                 } icon: {
                     Image(icon: .clock)
                 }

@@ -143,7 +143,7 @@ struct BookingReadinessSection: View {
                     Text("bookingSettings.requirements.hours")
                         .font(Typography.bodyStrong)
                         .foregroundStyle(Palette.ink)
-                    Text(verbatim: hoursSummary)
+                    Text(spoken: hoursSummary, locale: locale)
                         .font(Typography.meta)
                         .foregroundStyle(Palette.ink2)
                     if viewModel.hoursAreStarter {
@@ -186,10 +186,10 @@ struct BookingReadinessSection: View {
         if viewModel.leavesServicesOut {
             InlineNotice(
                 style: .info,
-                title: Text(LocalizedStringResource(
+                title: Text(spoken: LocalizedStringResource(
                     "bookingSettings.servicesLimit",
                     defaultValue: "Your page shows \(PublishPayloads.servicesLimit) services at most"
-                ).localized(in: locale)),
+                ), locale: locale),
                 message: Text("bookingSettings.servicesLimit.message")
             )
             .accessibilityIdentifier("bookingSettings.servicesLimitNotice")

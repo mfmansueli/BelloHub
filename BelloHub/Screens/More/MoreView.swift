@@ -64,7 +64,8 @@ struct MoreView: View {
                     VStack(alignment: .leading, spacing: Spacing.xxs) {
                         Text(verbatim: name).font(Typography.subtitle).foregroundStyle(HeroPalette.ink)
                         if !subtitle.isEmpty {
-                            Text(verbatim: subtitle).font(Typography.meta).foregroundStyle(HeroPalette.ink2)
+                            Text(spoken: subtitle, locale: locale).font(Typography.meta)
+                                .foregroundStyle(HeroPalette.ink2)
                         }
                         Text("more.profileCard.open").font(Typography.metaStrong).foregroundStyle(HeroPalette.ink2)
                     }
@@ -247,16 +248,16 @@ struct MoreView: View {
     }
 
     private var tagsSubtitle: Text {
-        Text(LocalizedStringResource(
+        Text(spoken: LocalizedStringResource(
             "more.row.tags.count", defaultValue: "\(summary.tagCount) tags"
-        ).localized(in: locale))
+        ), locale: locale)
     }
 
     private var recordFieldsSubtitle: Text? {
         guard let on = summary.fieldsOn else { return nil }
-        return Text(LocalizedStringResource(
+        return Text(spoken: LocalizedStringResource(
             "more.row.recordFields.count", defaultValue: "\(on) fields on"
-        ).localized(in: locale))
+        ), locale: locale)
     }
 
     private var bookingPageSubtitle: Text? { subtitles.bookingPage() }

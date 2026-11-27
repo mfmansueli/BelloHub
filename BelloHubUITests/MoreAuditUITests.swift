@@ -93,7 +93,14 @@ final class MoreAuditUITests: XCTestCase {
         }
 
         addField.tap()
-        XCTAssertTrue(app.textFields["fieldEditor.nameField"].waitForExistence(timeout: 5), "\(tag) field sheet")
+        let nameField = app.textFields["fieldEditor.nameField"]
+        if !nameField.waitForExistence(timeout: 5) {
+            // In Arabic at AX5 the tap once found the screen unchanged (Full run 2026-11-27): the audit's re-layout
+            // was still moving the lazy list. Bring the row back and tap it once more.
+            _ = scrollTo(addField, in: app)
+            if addField.exists { addField.tap() }
+        }
+        XCTAssertTrue(nameField.waitForExistence(timeout: 5), "\(tag) field sheet")
         try audit(app, "\(tag) field sheet")
         // The second kind is "pick from options": its options input appears.
         app.tapButton("fieldEditor.kindPicker")

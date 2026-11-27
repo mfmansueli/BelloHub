@@ -70,7 +70,7 @@ struct BookingRulesSection: View {
         NavigationLink(value: MoreRoute.availability) {
             MoreRow(
                 icon: .clock, tint: .sage, title: Text("bookingSettings.rules.availability"),
-                subtitle: Text(verbatim: availabilitySummary), showsChevron: true
+                subtitle: Text(spoken: availabilitySummary, locale: locale), showsChevron: true
             )
         }
         .buttonStyle(.plain)

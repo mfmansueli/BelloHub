@@ -58,10 +58,10 @@ struct RescheduleRequestContentView: View {
         let minutes = Int(request.requestedEnd.timeIntervalSince(request.requestedStart) / 60)
         return ScrollView {
             VStack(alignment: .leading, spacing: Spacing.lg) {
-                Text(LocalizedStringResource(
+                Text(spoken: LocalizedStringResource(
                     "rescheduleRequest.subtitle",
                     defaultValue: "\(name) asked to move a visit. The current time stays booked until you say yes."
-                ).localized(in: locale))
+                ), locale: locale)
                 .font(Typography.body).foregroundStyle(Palette.ink2)
                 RequestSummaryCard(
                     clientName: request.clientName,
@@ -149,10 +149,10 @@ struct RescheduleRequestContentView: View {
         let name = BidiIsolate.wrap(request.clientName)
         return InlineNotice(
             style: .info, title: Text("rescheduleRequest.closed.title"),
-            message: Text(LocalizedStringResource(
+            message: Text(spoken: LocalizedStringResource(
                 "rescheduleRequest.closed.message",
                 defaultValue: "The visit was canceled or moved after \(name) asked, so there is nothing to answer."
-            ).localized(in: locale))
+            ), locale: locale)
         )
         .accessibilityIdentifier("rescheduleRequest.closed")
     }
@@ -177,13 +177,13 @@ struct RescheduleRequestContentView: View {
         let window = formatters.duration(minutes: (timing.freeWindowHours ?? 0) * 60)
         return InlineNotice(
             style: .warning,
-            title: Text(LocalizedStringResource(
+            title: Text(spoken: LocalizedStringResource(
                 "rescheduleRequest.timing.title", defaultValue: "Asked \(before) before the visit"
-            ).localized(in: locale)),
-            message: Text(LocalizedStringResource(
+            ), locale: locale),
+            message: Text(spoken: LocalizedStringResource(
                 "rescheduleRequest.timing.rule",
                 defaultValue: "Your rule: free changes up to \(window) before, then clients send a request."
-            ).localized(in: locale))
+            ), locale: locale)
         )
         .accessibilityIdentifier("rescheduleRequest.timing")
     }

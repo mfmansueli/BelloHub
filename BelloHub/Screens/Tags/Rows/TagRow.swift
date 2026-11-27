@@ -19,9 +19,9 @@ struct TagRow: View {
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text(verbatim: tag.name).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
                 if let clientCount {
-                    Text(LocalizedStringResource(
+                    Text(spoken: LocalizedStringResource(
                         "tags.row.count", defaultValue: "\(clientCount) people"
-                    ).localized(in: locale))
+                    ), locale: locale)
                         .font(Typography.meta).foregroundStyle(Palette.ink2)
                 }
             }

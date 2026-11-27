@@ -69,10 +69,10 @@ struct SlotPreviewSection: View {
                 .font(Typography.metaStrong).foregroundStyle(Palette.ink)
             if let visit = preview.sampleVisit {
                 let time = formatters.time(visit.start)
-                Text(LocalizedStringResource(
+                Text(spoken: LocalizedStringResource(
                     "bookingSettings.preview.booked",
                     defaultValue: "Already booked in this sample: \(visit.serviceName) at \(time)"
-                ).localized(in: locale))
+                ), locale: locale)
                     .font(Typography.meta).foregroundStyle(Palette.ink2)
             }
         }
@@ -96,10 +96,10 @@ struct SlotPreviewSection: View {
             .accessibilityLabel(Text(verbatim: formatters.list(preview.shownFirst.map { formatters.time($0) })))
             .accessibilityIdentifier("bookingSettings.preview.shownFirstTimes")
             if !preview.alsoBookable.isEmpty {
-                Text(LocalizedStringResource(
+                Text(spoken: LocalizedStringResource(
                     "bookingSettings.preview.alsoBookable",
                     defaultValue: "Also bookable, one tap away: \(alsoText(preview))"
-                ).localized(in: locale))
+                ), locale: locale)
                     .font(Typography.meta).foregroundStyle(Palette.ink2)
                     .accessibilityIdentifier("bookingSettings.preview.alsoBookable")
             }

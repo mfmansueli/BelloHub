@@ -12,11 +12,14 @@ struct ToggleRow: View {
     var subtitle: String?
     @Binding var isOn: Bool
     var identifier: String?
+    /// The title as VoiceOver and braille read it, when it differs from what is shown: a title built from a catalog
+    /// string with arguments keeps its bidi isolates on screen, and the caller passes it without them.
+    var spokenTitle: String?
 
     var body: some View {
         Toggle(isOn: $isOn) {
             VStack(alignment: .leading, spacing: Spacing.xxs) {
-                Text(verbatim: title)
+                titleText
                     .font(isOn ? Typography.bodyStrong : Typography.body)
                     .foregroundStyle(Palette.ink)
                 if let subtitle {
@@ -29,5 +32,10 @@ struct ToggleRow: View {
         .padding(.vertical, Spacing.sm)
         .frame(minHeight: 52)
         .accessibilityIdentifier(identifier ?? "")
+    }
+
+    private var titleText: Text {
+        guard let spokenTitle else { return Text(verbatim: title) }
+        return Text(verbatim: title).accessibilityLabel(Text(verbatim: spokenTitle))
     }
 }

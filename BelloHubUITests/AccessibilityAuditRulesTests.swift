@@ -53,6 +53,14 @@ final class AccessibilityAuditRulesTests: XCTestCase {
         XCTAssertNil(dismissal(.dynamicType, words))
     }
 
+    func testAListedDurationSpokenInFullMayMeasureLongerThanItsLine() {
+        let next = makeElement(identifier: "home.next.when", label: "Next up, in 31 minutes")
+        XCTAssertNotNil(dismissal(.clipped, next))
+        XCTAssertNil(dismissal(.hitRegion, next))
+        let other = makeElement(identifier: "home.next.client", label: "Camila Rocha")
+        XCTAssertNil(dismissal(.clipped, other))
+    }
+
     func testArabicAndHindiAreAuditedExceptForTheLatinMetricsForecast() {
         let line = CGRect(x: 10, y: 300, width: 200, height: 30)
         let arabic = makeElement(type: .staticText, label: "مواعيد اليوم", frame: line)
