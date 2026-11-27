@@ -17,7 +17,7 @@ O Bello Hub é operado por {{OPERATOR_NAME}}, {{OPERATOR_ADDRESS}}. Para ajuda e
 - **Operador** dos agendamentos e dos dados de clientes que o profissional mantém no Bello Hub. Nesses dados, **o profissional é o controlador** e nós tratamos os dados em nome dele, conforme as instruções do contrato de tratamento de dados dos nossos termos (art. 39 da LGPD).
 
 ## 2. O que fica no iPhone do profissional
-Tudo o que o profissional guarda sobre um cliente fica no iPhone do profissional: respostas de saúde, fichas de saúde e registros de consentimento (inclusive fotos ou arquivos das versões em papel), anotações, alergias e fotos dos atendimentos. O aplicativo criptografa as partes sensíveis com uma chave guardada nas Chaves do iCloud do profissional, nunca conosco. As fichas criptografadas também fazem parte do backup do próprio iPhone do profissional (no iCloud, com o Backup do iCloud, ou num computador); é assim que chegam a um iPhone novo. O Bello Hub não guarda nenhuma cópia delas, e nossos servidores nunca as guardam de forma legível.
+Tudo o que o profissional guarda sobre um cliente fica no iPhone do profissional: respostas de saúde, fichas de saúde e registros de consentimento (inclusive fotos ou arquivos das versões em papel), anotações, alergias e fotos dos atendimentos. O aplicativo criptografa as partes sensíveis com uma chave guardada nas Chaves do iCloud do profissional, nunca conosco. Enquanto o profissional usa o iCloud no iPhone, as fichas também são sincronizadas com o iCloud do próprio profissional (o CloudKit, da Apple), com as partes sensíveis ainda criptografadas pelo aplicativo; assim, um iPhone novo conectado à mesma Conta Apple recebe as fichas de volta. As fichas criptografadas também fazem parte do backup do próprio iPhone do profissional (no iCloud, com o Backup do iCloud, ou num computador). O Bello Hub não guarda nenhuma cópia delas, e nossos servidores nunca as guardam de forma legível.
 
 ## 3. O que fica nos nossos servidores
 - **Profissional:** o identificador do "Iniciar sessão com a Apple" e o e-mail que a Apple compartilha (pode ser um endereço privado de retransmissão); o endereço da página de agendamento, país, idioma e fuso horário; o perfil público que o profissional escolher publicar (nome, nome do negócio, foto, apresentação, cidade, formação, serviços e preços, regras, o WhatsApp para clientes e, se escolhido, o endereço); horários de trabalho e horários ocupados (só os horários, sem dados de clientes); tokens de notificação; ajustes da conta. A assinatura é verificada no iPhone, com a Apple; não recebemos dados de pagamento.
@@ -46,7 +46,7 @@ Não vendemos dados pessoais e não os compartilhamos para publicidade.
 ## 7. Com quem compartilhamos (suboperadores)
 - Google (Firebase e Google Cloud: banco de dados, funções, autenticação, hospedagem, notificações e armazenamento de arquivos), com os nossos servidores na União Europeia; e o serviço de e-mail do Google, onde fica a nossa caixa de suporte.
 - Resend, que entrega os nossos e-mails, configurado na sua região europeia.
-- Apple, para o "Iniciar sessão com a Apple", a entrega das notificações e a cobrança na App Store. As Chaves do iCloud e os backups do iPhone do profissional são serviços Apple do próprio profissional.
+- Apple, para o "Iniciar sessão com a Apple", a entrega das notificações e a cobrança na App Store. O iCloud (onde as fichas são sincronizadas), as Chaves do iCloud e os backups do iPhone do profissional são serviços Apple do próprio profissional.
 Eles tratam os dados apenas para prestar o próprio serviço e estão sujeitos a termos de tratamento de dados. Avisamos os profissionais no aplicativo antes de incluir ou trocar algum.
 
 ## 8. Transferência internacional
@@ -61,7 +61,7 @@ Nossos servidores ficam na União Europeia. Ao usar o Bello Hub no Brasil, os da
 - A impressão digital de quem volta (item 3): até o profissional excluir o cliente ou a conta.
 - Registros de segurança: cerca de 13 meses.
 - Excluir um cliente apaga os dados dele nos servidores. Excluir a conta apaga tudo em até 30 dias e, das cópias de segurança dos nossos servidores, em até 7 dias depois disso. Os registros técnicos do servidor não têm dados pessoais.
-- O profissional decide por quanto tempo guarda as fichas no iPhone, conforme as regras da profissão (art. 16 da LGPD).
+- O profissional decide por quanto tempo guarda as fichas no iPhone e no iCloud, conforme as regras da profissão (art. 16 da LGPD).
 
 ## 10. Segurança
 Os campos sensíveis são criptografados no aparelho, as conexões são criptografadas, o banco de dados recusa acesso direto e a página que sela a ficha de saúde é servida pelo nosso próprio domínio, com uma política de conteúdo rígida. Nenhum sistema é perfeitamente seguro: se o nosso servidor fosse comprometido, a página que sela a ficha poderia, em teoria, ser alterada. Reduzimos esse risco com os controles descritos nas nossas notas de segurança, mas não afirmamos que seja impossível. As notificações dizem só o que aconteceu (um novo agendamento, uma novidade de um cliente), nunca quem é o cliente nem o que enviou. Em caso de incidente de segurança que possa causar risco ou dano relevante, avisamos o profissional controlador, que comunica a ANPD e os titulares nos termos do art. 48; nos dados de que somos controladores, comunicamos nós mesmos.

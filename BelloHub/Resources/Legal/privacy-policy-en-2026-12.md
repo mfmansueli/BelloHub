@@ -15,7 +15,7 @@ Effective {{EFFECTIVE_DATE}}. This policy covers the Bello Hub app and the booki
 Bello Hub is operated by {{OPERATOR_NAME}}, {{OPERATOR_ADDRESS}}. Write to {{OPERATOR_EMAIL}} for help and for anything about your information. We have two roles. For a professional's own account, we decide how the information is used. For the bookings and client information a professional keeps with Bello Hub, **the professional decides, and we process it on the professional's behalf**.
 
 ## 2. What stays on the professional's iPhone
-Everything a professional keeps about a client lives on the professional's iPhone: health answers, health forms and consent records (including photos or files of the paper versions), notes, allergies and treatment photos. The app encrypts the sensitive parts with a key kept in the professional's iCloud Keychain, never with us. The encrypted records are also part of the professional's own iPhone backup (in iCloud, with iCloud Backup, or on a computer); that is how they reach a new iPhone. Bello Hub keeps no copy of them, and our servers never hold them in readable form.
+Everything a professional keeps about a client lives on the professional's iPhone: health answers, health forms and consent records (including photos or files of the paper versions), notes, allergies and treatment photos. The app encrypts the sensitive parts with a key kept in the professional's iCloud Keychain, never with us. While the professional uses iCloud on the iPhone, the records also sync to the professional's private iCloud (Apple's CloudKit), with the sensitive parts still encrypted by the app, so a new iPhone signed in to the same Apple Account gets them back. The encrypted records are also part of the professional's own iPhone backup (in iCloud, with iCloud Backup, or on a computer). Bello Hub keeps no copy of them, and our servers never hold them in readable form.
 
 ## 3. What our servers hold
 - **The professional:** the Sign in with Apple identifier and the email Apple shares (it may be a private relay address); the booking page address, country, language and time zone; the public profile the professional chooses to publish (name, business name, photo, bio, city, credentials, services and prices, rules, the WhatsApp number for clients and, if chosen, the address); working hours and busy times (times only, no client details); push notification tokens; account settings. The subscription is checked on the iPhone with Apple; we receive no payment details.
@@ -40,7 +40,7 @@ To run the app and the booking pages; to verify email addresses and send the ema
 ## 7. Who processes data for us
 - Google (Firebase and Google Cloud: database, functions, authentication, hosting, push messaging, file storage), with our servers in the European Union; and Google's email service, which hosts our support inbox.
 - Resend, which delivers our emails, set to its European region.
-- Apple, for Sign in with Apple, the delivery of push notifications and App Store billing. The professional's iCloud Keychain and iPhone backups are the professional's own Apple services.
+- Apple, for Sign in with Apple, the delivery of push notifications and App Store billing. The professional's iCloud (where the records sync), iCloud Keychain and iPhone backups are the professional's own Apple services.
 They process data only to provide their service.
 
 ## 8. International transfers
@@ -55,7 +55,7 @@ Our servers are in the European Union. If you use Bello Hub from elsewhere, your
 - The returning-client fingerprint (section 3): until the professional deletes that client or the account.
 - Security records: about 13 months.
 - Deleting a client removes that client's server data. Deleting the account removes everything within 30 days, and from our server backups within 7 days after that. Server logs contain no personal data.
-- The professional decides how long to keep the records on the iPhone, subject to the professional's own legal duties.
+- The professional decides how long to keep the records on the iPhone and in iCloud, subject to the professional's own legal duties.
 
 ## 10. Security
 Sensitive fields are encrypted on the device, connections are encrypted, the database refuses direct access, and the page that seals health forms is served from our own domain with a strict content policy. No system is perfectly secure: if our server were compromised, the page that seals the form could in theory be altered. We reduce this risk with the controls described in our security notes, but we cannot promise it is impossible. Notifications name the event only (a new booking, something new from a client), never a client or what they sent.

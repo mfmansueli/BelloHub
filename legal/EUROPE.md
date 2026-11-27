@@ -15,10 +15,10 @@ gdpr-core + annex XX`, a Part A and a Part B heading).
 | `de` | DE (+ AT, CH notes) | Germany, Austria, Switzerland | Land authority; DSB (AT); EDÖB (CH) | BDSG; Impressum (DDG); consumer dispute statement; DSG (AT); revDSG (CH) |
 | `en-GB` | UK (+ IE, AU, NZ, ZA notes) | United Kingdom, Ireland, Australia, New Zealand, South Africa | ICO; DPC (IE); OAIC; OPC (NZ); Information Regulator (ZA) | UK GDPR and DPA 2018; IDTA; ICO fee; Consumer Rights Act; Australian Consumer Law |
 
-## Part A, the core (same section numbers and meaning in every language, version 2026-11)
+## Part A, the core (same section numbers and meaning in every language, version 2026-12)
 
 Privacy policy: A1 who we are (controller for her account, processor for her clients' data; the operator e-mail for
-help and privacy); A2 what stays on her iPhone (no iCloud copy; part of her own iPhone backup); A3 what our servers keep
+help and privacy); A2 what stays on her iPhone (synced to her private iCloud while she uses it, sensitive parts sealed by the app, D102; part of her own iPhone backup); A3 what our servers keep
 (account, booking data, the returning-client fingerprint, sealed envelopes, security records, nothing else); A4 the
 client's browser (language, trusted-device token, tab storage, no cookies); A5 e-mails and WhatsApp (the sender, the
 day-before reminder, "not confirmed in time", replies to support, wa.me only, no SMS); A6 purposes and legal bases (Art.
@@ -26,7 +26,7 @@ day-before reminder, "not confirmed in time", replies to support, wa.me only, no
 e-mail hosting, Resend EU, Apple); A8 transfers; A9 retention; A10 security, its honest limit and event-only
 notifications; A11 AI (nothing sent to any AI service); A12 rights (one month); A13 minors; A14 changes.
 
-Terms: A1 the service (no medical advice, no payments); A2 account, iPhone backup and the optional backup key; A3 price
+Terms: A1 the service (no medical advice, no payments); A2 account, iCloud sync, iPhone backup and the optional backup key; A3 price
 and the 10 free registrations (D42, no trial); A4 her duties (no consent text from us, D55; paper records, D60); A5 health
 information; A6 messages to her clients (new in 2026-11); A7 the Art. 28 agreement (eleven points, A6 before 2026-11); A8
 IP; A9 availability; A10 ending; A11 liability; A12 changes.

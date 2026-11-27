@@ -18,7 +18,7 @@ In vigore dal {{EFFECTIVE_DATE}}. Questa informativa riguarda l'app Bello Hub e 
 Bello Hub è gestito da {{OPERATOR_NAME}}, {{OPERATOR_ADDRESS}}. Per assistenza e per qualsiasi domanda sui tuoi dati scrivi a {{OPERATOR_EMAIL}}. Abbiamo due ruoli. Per l'account del professionista siamo titolari del trattamento. Per le prenotazioni e le informazioni sui clienti che un professionista conserva in Bello Hub, **il titolare è il professionista e noi siamo responsabili del trattamento**, e agiamo secondo le sue istruzioni, in base all'accordo sul trattamento dei dati dei nostri termini.
 
 ## A2. Cosa resta sull'iPhone del professionista
-Tutto ciò che un professionista conserva su un cliente è sull'iPhone del professionista: risposte sulla salute, schede sanitarie e registrazioni dei consensi (comprese foto o file delle versioni cartacee), note, allergie e foto dei trattamenti. L'app cifra le parti sensibili con una chiave conservata nel Portachiavi iCloud del professionista, mai presso di noi. Le schede cifrate fanno anche parte del backup dell'iPhone del professionista (su iCloud, con Backup iCloud, o su un computer); è così che arrivano su un nuovo iPhone. Bello Hub non ne conserva alcuna copia e i nostri server non le hanno mai in forma leggibile.
+Tutto ciò che un professionista conserva su un cliente è sull'iPhone del professionista: risposte sulla salute, schede sanitarie e registrazioni dei consensi (comprese foto o file delle versioni cartacee), note, allergie e foto dei trattamenti. L'app cifra le parti sensibili con una chiave conservata nel Portachiavi iCloud del professionista, mai presso di noi. Finché il professionista usa iCloud sull'iPhone, le schede si sincronizzano anche con l'iCloud del professionista (CloudKit di Apple), con le parti sensibili sempre cifrate dall'app; così un nuovo iPhone con lo stesso Account Apple le ritrova. Le schede cifrate fanno anche parte del backup dell'iPhone del professionista (su iCloud, con Backup iCloud, o su un computer). Bello Hub non ne conserva alcuna copia e i nostri server non le hanno mai in forma leggibile.
 
 ## A3. Cosa conservano i nostri server
 - **Il professionista:** l'identificativo di "Accedi con Apple" e l'email condivisa da Apple (può essere un indirizzo privato di inoltro); l'indirizzo della pagina di prenotazione, il paese, la lingua e il fuso orario; il profilo pubblico che decide di pubblicare (nome, nome dell'attività, foto, presentazione, città, formazione, servizi e prezzi, regole, il WhatsApp per i clienti e, se lo sceglie, l'indirizzo); orari di lavoro e orari occupati (solo gli orari, senza dati dei clienti); token di notifica; impostazioni dell'account. L'abbonamento è verificato sull'iPhone, con Apple; non riceviamo dati di pagamento.
@@ -47,7 +47,7 @@ Non vendiamo dati personali e non li condividiamo per pubblicità.
 ## A7. Chi tratta dati per nostro conto (sub-responsabili)
 - Google (Firebase e Google Cloud: database, funzioni, autenticazione, hosting, notifiche e archiviazione di file), con i nostri server nell'Unione europea; e il servizio email di Google, che ospita la nostra casella di assistenza.
 - Resend, che recapita le nostre email, impostato sulla sua regione europea.
-- Apple, per "Accedi con Apple", la consegna delle notifiche e la fatturazione su App Store. Il Portachiavi iCloud e i backup dell'iPhone sono servizi Apple del professionista stesso.
+- Apple, per "Accedi con Apple", la consegna delle notifiche e la fatturazione su App Store. iCloud (dove si sincronizzano le schede), il Portachiavi iCloud e i backup dell'iPhone sono servizi Apple del professionista stesso.
 Trattano i dati solo per fornire il proprio servizio e sono vincolati da condizioni sul trattamento dei dati. Avvisiamo i professionisti nell'app prima di aggiungerne o sostituirne uno.
 
 ## A8. Trasferimenti fuori dall'Europa
@@ -62,7 +62,7 @@ I nostri server sono nell'Unione europea. Quando un fornitore può accedere ai d
 - L'impronta di chi torna (A3): finché il professionista non elimina quel cliente o l'account.
 - Registri di sicurezza: circa 13 mesi.
 - Eliminare un cliente cancella i suoi dati dai server. Eliminare l'account cancella tutto entro 30 giorni, e dai backup dei nostri server entro i 7 giorni successivi. I registri tecnici del server non contengono dati personali.
-- Il professionista decide per quanto tempo conservare le schede sull'iPhone, secondo le regole della propria professione.
+- Il professionista decide per quanto tempo conservare le schede sull'iPhone e su iCloud, secondo le regole della propria professione.
 
 ## A10. Sicurezza
 I campi sensibili sono cifrati sul dispositivo, le connessioni sono cifrate, il database rifiuta l'accesso diretto e la pagina che sigilla le schede sanitarie è servita dal nostro dominio con una politica dei contenuti rigorosa. Nessun sistema è perfettamente sicuro: se il nostro server fosse compromesso, la pagina che sigilla la scheda potrebbe, in teoria, essere alterata. Riduciamo questo rischio con i controlli descritti nelle nostre note di sicurezza, ma non affermiamo che sia impossibile. Le notifiche indicano solo l'evento (una nuova prenotazione, una novità da un cliente), mai chi è il cliente né cosa ha inviato.

@@ -15,7 +15,7 @@ Vigente desde {{EFFECTIVE_DATE}}. Este aviso aplica a la aplicación Bello Hub y
 Bello Hub lo opera {{OPERATOR_NAME}}, {{OPERATOR_ADDRESS}}. Para ayuda y para cualquier tema sobre tus datos, escribe a {{OPERATOR_EMAIL}}. Tenemos dos papeles. En la cuenta del propio profesional somos responsables del tratamiento. En las citas y los datos de clientes que el profesional guarda en Bello Hub, **el profesional es el responsable y nosotros somos el encargado, que trata los datos por su cuenta**.
 
 ## 2. Lo que se queda en el iPhone del profesional
-Todo lo que un profesional guarda sobre un cliente está en el iPhone del profesional: respuestas de salud, fichas de salud y registros de consentimiento (incluidas fotos o archivos de las versiones en papel), notas, alergias y fotos de los tratamientos. La app cifra las partes sensibles con una clave guardada en el Llavero de iCloud del profesional, nunca con nosotros. Las fichas cifradas también forman parte del respaldo del propio iPhone del profesional (en iCloud, con el respaldo de iCloud, o en una computadora); así llegan a un iPhone nuevo. Bello Hub no guarda ninguna copia, y nuestros servidores nunca las guardan de forma legible.
+Todo lo que un profesional guarda sobre un cliente está en el iPhone del profesional: respuestas de salud, fichas de salud y registros de consentimiento (incluidas fotos o archivos de las versiones en papel), notas, alergias y fotos de los tratamientos. La app cifra las partes sensibles con una clave guardada en el Llavero de iCloud del profesional, nunca con nosotros. Mientras el profesional usa iCloud en el iPhone, las fichas también se sincronizan con el iCloud del propio profesional (CloudKit, de Apple), con las partes sensibles cifradas por la app; así, un iPhone nuevo con la misma Cuenta de Apple las recupera. Las fichas cifradas también forman parte del respaldo del propio iPhone del profesional (en iCloud, con el respaldo de iCloud, o en una computadora). Bello Hub no guarda ninguna copia, y nuestros servidores nunca las guardan de forma legible.
 
 ## 3. Qué datos recabamos en nuestros servidores
 - **Profesional:** el identificador de "Iniciar sesión con Apple" y el correo que comparte Apple (puede ser una dirección privada de reenvío); la dirección de la página de citas, país, idioma y zona horaria; el perfil público que decida publicar (nombre, nombre del negocio, foto, presentación, ciudad, formación, servicios y precios, reglas, el WhatsApp para clientes y, si lo elige, la dirección del local); horario de trabajo y horas ocupadas (solo las horas, sin datos de clientes); tokens de notificación; ajustes de la cuenta. La suscripción se verifica en el iPhone, con Apple; no recibimos datos de pago.
@@ -41,7 +41,7 @@ Primarias: operar la app y las páginas de citas; verificar correos y enviar los
 Con proveedores que tratan los datos por nuestra cuenta:
 - Google (Firebase y Google Cloud: base de datos, funciones, autenticación, hospedaje, notificaciones y almacenamiento de archivos), con nuestros servidores en la Unión Europea; y el servicio de correo de Google, donde está nuestro buzón de soporte.
 - Resend, que entrega nuestros correos, configurado en su región europea.
-- Apple, para "Iniciar sesión con Apple", la entrega de notificaciones y el cobro en la App Store. El Llavero de iCloud y los respaldos del iPhone son servicios de Apple del propio profesional.
+- Apple, para "Iniciar sesión con Apple", la entrega de notificaciones y el cobro en la App Store. iCloud (donde se sincronizan las fichas), el Llavero de iCloud y los respaldos del iPhone son servicios de Apple del propio profesional.
 No transferimos datos a terceros para sus propios fines.
 
 ## 8. Transferencias
@@ -56,7 +56,7 @@ Nuestros servidores están en la Unión Europea, por lo que tus datos de cita se
 - La huella de quien regresa (apartado 3): hasta que el profesional borra a ese cliente o la cuenta.
 - Registros de seguridad: unos 13 meses.
 - Borrar a un cliente elimina sus datos de los servidores. Borrar la cuenta elimina todo en 30 días, y de los respaldos de nuestros servidores, a más tardar 7 días después. Los registros técnicos del servidor no contienen datos personales.
-- El profesional decide cuánto tiempo guarda las fichas en el iPhone, según las normas de su profesión.
+- El profesional decide cuánto tiempo guarda las fichas en el iPhone y en iCloud, según las normas de su profesión.
 
 ## 10. Seguridad
 Los campos sensibles se cifran en el dispositivo, las conexiones van cifradas, la base de datos rechaza el acceso directo y la página que sella las fichas de salud se sirve desde nuestro propio dominio con una política de contenido estricta. Ningún sistema es perfectamente seguro: si nuestro servidor se viera comprometido, la página que sella la ficha podría, en teoría, alterarse. Reducimos ese riesgo con los controles descritos en nuestras notas de seguridad, pero no afirmamos que sea imposible. Las notificaciones solo dicen qué pasó (una cita nueva, una novedad de un cliente), nunca quién es el cliente ni qué envió.
