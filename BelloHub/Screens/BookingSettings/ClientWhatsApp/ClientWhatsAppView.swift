@@ -10,9 +10,9 @@ import SwiftUI
 struct ClientWhatsAppView: View {
     @State private var viewModel: ClientWhatsAppViewModel
 
-    init(editor: BookingSetupEditor, regionCode: String, signInPhone: String?) {
+    init(editor: BookingSetupEditor, regionCode: String, signInPhone: String?, toasts: ToastService? = nil) {
         _viewModel = State(initialValue: ClientWhatsAppViewModel(
-            editor: editor, regionCode: regionCode, signInPhone: signInPhone
+            editor: editor, regionCode: regionCode, signInPhone: signInPhone, toasts: toasts
         ))
     }
 

@@ -139,6 +139,8 @@ struct AccountViewModelTests {
         defer { offline.defaults.removePersistentDomain(forName: offline.suite) }
         await offline.viewModel.loadDeletionPreviewAsync()
         #expect(offline.viewModel.upcomingBookingsToCancel == nil)
+        #expect(offline.viewModel.upcomingBookingsUnknown, "a failed read says it could not check, not none (S03)")
+        #expect(!world.viewModel.upcomingBookingsUnknown)
     }
 
     @Test("A failed deletion returns to the confirmation with the message, nothing wiped")

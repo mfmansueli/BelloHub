@@ -90,12 +90,12 @@ struct CalendarWriteThroughTests {
         )
         #expect(await Wait.untilMain { rig.writer.events.isEmpty })
 
-        rig.service.disconnect()
+        await rig.service.disconnect()
         #expect(await Wait.untilMain { rig.writer.removals == 1 })
         #expect(!rig.service.isEnabled)
 
         // On again: the watch resumes, so a new visit reaches the calendar without a relaunch.
-        #expect(await rig.service.connect())
+        #expect(await rig.service.connect() == .connected)
         try await rig.world.appointments.book(
             makeVisit(clientID: rig.world.ana.id, start: TestClock.date("2026-10-03 10:00"))
         )
@@ -112,7 +112,7 @@ struct CalendarWriteThroughTests {
 
         let connected = await rig.service.connect()
 
-        #expect(connected)
+        #expect(connected == .connected)
         #expect(rig.writer.events.count == 1)
     }
 

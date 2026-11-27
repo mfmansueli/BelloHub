@@ -21,12 +21,16 @@ final class ClientWhatsAppViewModel {
     private let signInPhone: String?
     private let region: RegionPreset?
     private let catalog: RegionCatalog?
+    /// The app's toasts; nil in previews and older tests. The Save label already says Saved, so a save is said to
+    /// VoiceOver only (S24).
+    private let toasts: ToastService?
 
     init(
         editor: BookingSetupEditor, regionCode: String, signInPhone: String?,
-        catalog: RegionCatalog? = try? RegionCatalog.loadBundled()
+        catalog: RegionCatalog? = try? RegionCatalog.loadBundled(), toasts: ToastService? = nil
     ) {
         self.editor = editor
+        self.toasts = toasts
         self.signInPhone = signInPhone
         self.catalog = catalog
         region = catalog?.preset(for: regionCode)
@@ -51,7 +55,14 @@ final class ClientWhatsAppViewModel {
 
     /// Checks the number in her business region and saves it in E.164; a wrong number stays in the field with why.
     func saveAsync() async {
-        guard !isSaving, let catalog, let region else { return }
+        guard !isSaving else { return }
+        guard let catalog, let region else {
+            // The phone rules of her region could not be read, so the number cannot be checked: say it was not saved
+            // instead of a button that does nothing.
+            didSave = false
+            toasts?.show(BookingSettingsToast.whatsAppNotSaved.message, kind: .problem)
+            return
+        }
         switch PhoneNormalizer(catalog: catalog).normalize(number, defaultRegion: region) {
         case .failure(let reason):
             failure = reason
@@ -61,7 +72,10 @@ final class ClientWhatsAppViewModel {
             isSaving = true
             defer { isSaving = false }
             didSave = await editor.apply { $0.clientWhatsAppE164 = e164 }
-            if didSave { number = PhoneFormatter(catalog: catalog).international(e164) }
+            if didSave {
+                number = PhoneFormatter(catalog: catalog).international(e164)
+                toasts?.announce(BookingSettingsToast.whatsAppSaved.message, haptic: true)
+            }
         }
     }
 
@@ -78,6 +92,7 @@ final class ClientWhatsAppViewModel {
         if await editor.apply({ $0.clientWhatsAppE164 = "" }) {
             number = ""
             didSave = true
+            toasts?.announce(BookingSettingsToast.whatsAppHidden.message, haptic: true)
         }
     }
 

@@ -70,6 +70,8 @@ struct ServiceEditorSheet: View {
             .task { viewModel.loadContraindicationOptions() }
             .onDisappear { viewModel.dismissSaveError() }
         }
+        // Its host makes "Service saved" wait until the sheet has closed, so it lands on the list.
+        .toastHost(inPresentation: true)
         .presentationDetents([.large])
         .presentationBackground(Palette.bg)
         .discardChangesDialog(
@@ -86,7 +88,8 @@ struct ServiceEditorSheet: View {
             message: { service in
                 ServiceDeletionText.message(
                     upcoming: viewModel.upcomingVisitCount(for: service),
-                    waiting: viewModel.waitingCount(for: service), locale: locale
+                    waiting: viewModel.waitingCount(for: service),
+                    upcomingUnknown: viewModel.upcomingVisitsUnknown, locale: locale
                 )
             },
             confirm: DeletionConfirm(title: "services.delete.confirm", identifier: "serviceEditor.deleteConfirmButton"),
@@ -183,7 +186,7 @@ struct ServiceEditorSheet: View {
 
     private func delete(_ service: Service) {
         Task {
-            if await viewModel.delete(service) { dismiss() }
+            if await viewModel.delete(service, inEditor: true) { dismiss() }
         }
     }
 
@@ -199,5 +202,6 @@ struct ServiceEditorSheet: View {
         mode: .add, viewModel: ServicesViewModel(repository: repository),
         formatters: Formatters(locale: .current, timeZone: .current, currencyCode: "BRL")
     )
+    .environment(ToastService())
 }
 #endif

@@ -14,8 +14,12 @@ struct TagEditorSheet: View {
 
     @State private var name: String
     @State private var color: TagColor
+    /// The name and color as the sheet opened, so Cancel asks before dropping what changed (SET-14, S64).
+    private let initialName: String
+    private let initialColor: TagColor
     @State private var isSaving = false
     @State private var pendingDeletion: Tag?
+    @State private var asksDiscard = false
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
     @FocusState private var isFocused: Bool
@@ -23,9 +27,15 @@ struct TagEditorSheet: View {
     init(mode: TagEditorMode, viewModel: TagsViewModel) {
         self.mode = mode
         self.viewModel = viewModel
-        _name = State(initialValue: mode.tag?.name ?? "")
-        _color = State(initialValue: mode.tag.map { TagColor(token: $0.colorToken) } ?? viewModel.suggestedColor)
+        let name = mode.tag?.name ?? ""
+        let color = mode.tag.map { TagColor(token: $0.colorToken) } ?? viewModel.suggestedColor
+        initialName = name
+        initialColor = color
+        _name = State(initialValue: name)
+        _color = State(initialValue: color)
     }
+
+    private var hasChanges: Bool { name != initialName || color != initialColor }
 
     var body: some View {
         NavigationStack {
@@ -51,7 +61,7 @@ struct TagEditorSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button { dismiss() } label: { Text("common.cancel") }
+                    Button { if hasChanges { asksDiscard = true } else { dismiss() } } label: { Text("common.cancel") }
                         .accessibilityIdentifier("tagEditor.cancelButton")
                 }
             }
@@ -62,6 +72,10 @@ struct TagEditorSheet: View {
         }
         .presentationDetents([.medium, .large])
         .presentationBackground(Palette.bg)
+        .discardChangesDialog(
+            isPresented: $asksDiscard, hasChanges: hasChanges, identifier: "tagEditor.discardButton",
+            onDiscard: { dismiss() }
+        )
         .tagDeletionDialog(
             $pendingDeletion, clientCount: viewModel.clientCount(for:), onConfirm: delete
         )

@@ -14,9 +14,12 @@ struct AccountContentView: View {
     @Environment(\.locale) private var locale
     @Environment(BookingSetupService.self) private var bookingSetup
 
-    init(profile: ProfileService, account: AccountService, session: SessionService, onSignOut: @escaping () -> Void) {
+    init(
+        profile: ProfileService, account: AccountService, session: SessionService, toasts: ToastService? = nil,
+        onSignOut: @escaping () -> Void
+    ) {
         _viewModel = State(initialValue: AccountViewModel(
-            profile: profile, account: account, session: session, signOut: onSignOut
+            profile: profile, account: account, session: session, toasts: toasts, signOut: onSignOut
         ))
     }
 

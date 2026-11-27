@@ -81,11 +81,11 @@ struct StoreKitSubscriptionProvider: SubscriptionProviding {
     }
 
     @MainActor
-    func showManageSubscriptions() async {
+    func showManageSubscriptions() async throws {
         guard let scene = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene }).first else {
-            return
+            throw SubscriptionError.manageUnavailable
         }
-        try? await AppStore.showManageSubscriptions(in: scene)
+        try await AppStore.showManageSubscriptions(in: scene)
     }
 
     // MARK: - Private

@@ -57,6 +57,8 @@ struct DayHoursSheet: View {
             .safeAreaInset(edge: .bottom) { saveButton }
             .onDisappear { viewModel.dismissSaveError() }
         }
+        // A failed save keeps the sheet open, so its problem toast is drawn on the sheet, not under it.
+        .toastHost(inPresentation: true)
         .presentationDetents([.large])
         .presentationBackground(Palette.bg)
     }
@@ -133,7 +135,7 @@ struct DayHoursSheet: View {
         Task {
             issue = await viewModel.saveStretches(of: weekday, drafts)
             isSaving = false
-            if issue == nil, viewModel.saveErrorMessage == nil { dismiss() }
+            if issue == nil, !viewModel.lastSaveFailed { dismiss() }
         }
     }
 }

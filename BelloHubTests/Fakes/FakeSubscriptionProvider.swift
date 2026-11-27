@@ -17,6 +17,7 @@ final class FakeSubscriptionProvider: SubscriptionProviding, Sendable {
         var entitlementsError: Error?
         var purchaseOutcome: PurchaseOutcome
         var purchaseError: Error?
+        var manageError: Error?
         var restoreBrings: [StoreEntitlement]
         var purchases: [PlanPeriod] = []
         var syncCount = 0
@@ -80,6 +81,12 @@ final class FakeSubscriptionProvider: SubscriptionProviding, Sendable {
         set { state.withLock { $0.purchaseError = newValue } }
     }
 
+    /// While set, the "Manage subscription" sheet cannot be shown.
+    var manageError: Error? {
+        get { state.withLock { $0.manageError } }
+        set { state.withLock { $0.manageError = newValue } }
+    }
+
     /// What `entitlements()` answers next.
     var entitlementsNow: [StoreEntitlement] {
         get { state.withLock { $0.entitlements } }
@@ -139,8 +146,11 @@ final class FakeSubscriptionProvider: SubscriptionProviding, Sendable {
         stream
     }
 
-    func showManageSubscriptions() async {
-        state.withLock { $0.manageCount += 1 }
+    func showManageSubscriptions() async throws {
+        try state.withLock { state in
+            state.manageCount += 1
+            if let error = state.manageError { throw error }
+        }
     }
 }
 

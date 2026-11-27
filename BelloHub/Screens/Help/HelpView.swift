@@ -19,6 +19,8 @@ struct HelpView: View {
     @Environment(ProfileService.self) private var profile: ProfileService?
     /// The problem reports MetricKit left on this iPhone; optional so the preview builds without it.
     @Environment(DiagnosticsService.self) private var diagnostics: DiagnosticsService?
+    /// Says "Address copied" once the no-mail alert closes; optional so the preview builds without the root.
+    @Environment(ToastService.self) private var toasts: ToastService?
     @State private var expanded: Set<String> = []
     /// No mail app took the address (Mail removed or no account): the alert gives her the address to copy (SET-20).
     @State private var showsNoMail = false
@@ -39,7 +41,7 @@ struct HelpView: View {
         .navigationTitle(Text("help.title"))
         .navigationBarTitleDisplayMode(.inline)
         .alert(Text("help.noMail.title"), isPresented: $showsNoMail) {
-            Button { clipboard.write(SupportContact.email) } label: { Text("help.noMail.copy") }
+            Button(action: copyAddress) { Text("help.noMail.copy") }
                 .accessibilityIdentifier("help.noMail.copyButton")
             Button(role: .cancel) {} label: { Text("common.done") }
         } message: {
@@ -171,6 +173,14 @@ struct HelpView: View {
         }
     }
 
+    /// The alert closes as she taps, so nothing on screen shows the copy: a toast says it (toasts.md S34).
+    private func copyAddress() {
+        clipboard.write(SupportContact.email)
+        toasts?.show(String(interface: LocalizedStringResource(
+            "toast.help.addressCopied", defaultValue: "Address copied"
+        )))
+    }
+
     private func mail(subject: String, body: String? = nil) {
         guard let url = SupportContact.mailURL(subject: subject, body: body) else { return }
         openURL(url) { accepted in
@@ -181,4 +191,5 @@ struct HelpView: View {
 
 #Preview {
     NavigationStack { HelpView() }
+        .environment(ToastService())
 }

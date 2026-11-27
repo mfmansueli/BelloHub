@@ -155,12 +155,18 @@ final class BookingSetupService {
 
     /// After the business time zone changed (Language and region, the time-zone notice): stores her hours with the new
     /// zone, so the zone saved with them matches the business again. Her hours are wall-clock hours and her days off
-    /// dates; they keep that meaning in the new zone. Best effort: every reader already reads them in the business zone
-    /// (`AvailabilitySettings.inTimeZone`), so a failure here changes nothing she sees.
-    func alignAvailability(to zone: TimeZone) async {
-        if !hasLoaded { try? await load(timeZoneID: zone.identifier) }
-        guard hasLoaded, !isStarterAvailability, availability.timeZoneID != zone.identifier else { return }
-        try? await saveAvailability(availability.inTimeZone(zone))
+    /// dates; they keep that meaning in the new zone. Returns false when the read or the write failed, so the screen
+    /// does not say "Saved" while the hours stay stored in the old zone (toasts.md S37); calling it again is safe.
+    @discardableResult
+    func alignAvailability(to zone: TimeZone) async -> Bool {
+        do {
+            if !hasLoaded { try await load(timeZoneID: zone.identifier) }
+            guard !isStarterAvailability, availability.timeZoneID != zone.identifier else { return true }
+            try await saveAvailability(availability.inTimeZone(zone))
+            return true
+        } catch {
+            return false
+        }
     }
 
     // MARK: - Helpers

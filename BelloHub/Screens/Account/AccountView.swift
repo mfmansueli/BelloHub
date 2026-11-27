@@ -13,9 +13,12 @@ struct AccountView: View {
     @Environment(ProfileService.self) private var profile
     @Environment(AccountService.self) private var account
     @Environment(SessionService.self) private var session
+    @Environment(ToastService.self) private var toasts
 
     var body: some View {
-        AccountContentView(profile: profile, account: account, session: session, onSignOut: onSignOut)
+        AccountContentView(
+            profile: profile, account: account, session: session, toasts: toasts, onSignOut: onSignOut
+        )
     }
 }
 
@@ -31,5 +34,6 @@ struct AccountView: View {
         .environment(SessionService(provider: LocalDevAuthProvider(defaults: .standard), defaults: .standard))
         .environment(DataExportService(vault: vault))
         .environment(BookingSetupService(vault: vault))
+        .environment(ToastService())
 }
 #endif

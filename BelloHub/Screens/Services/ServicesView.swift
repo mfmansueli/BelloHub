@@ -11,6 +11,7 @@ struct ServicesView: View {
     @Environment(VaultService.self) private var vault
     @Environment(ProfileService.self) private var profile
     @Environment(BookingSyncService.self) private var inbox: BookingSyncService?
+    @Environment(ToastService.self) private var toasts
     @Environment(\.locale) private var locale
 
     init() {}
@@ -18,7 +19,7 @@ struct ServicesView: View {
     var body: some View {
         ServicesContentView(
             repository: vault.repository, profile: profile, locale: locale,
-            waitlist: { [inbox] in inbox?.snapshot.waitlist ?? [] }
+            waitlist: { [inbox] in inbox?.snapshot.waitlist ?? [] }, toasts: toasts
         )
     }
 }
@@ -29,5 +30,6 @@ struct ServicesView: View {
     return NavigationStack { ServicesView() }
         .environment(vault)
         .environment(ProfileService(vault: vault))
+        .environment(ToastService())
 }
 #endif

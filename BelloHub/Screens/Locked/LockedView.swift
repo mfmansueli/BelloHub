@@ -14,6 +14,7 @@ struct LockedView: View {
 
     @Environment(AppLockService.self) private var lock
     @Environment(RecoveryKeyService.self) private var recoveryKey: RecoveryKeyService?
+    @Environment(ToastService.self) private var toasts
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.openURL) private var openURL
     @State private var didAutoPrompt = false
@@ -145,10 +146,26 @@ struct LockedView: View {
         }
     }
 
+    /// Without a mail app nothing used to happen (toasts.md S65); now she is told, and the dialog's message still
+    /// carries the address to write to from anywhere.
     private func writeToSupport() {
         let subject = String(interface: LocalizedStringResource("help.mail.supportSubject"))
-        guard let url = SupportContact.mailURL(subject: subject) else { return }
-        openURL(url)
+        guard let url = SupportContact.mailURL(subject: subject) else {
+            showMailFailed()
+            return
+        }
+        openURL(url) { accepted in
+            if !accepted { showMailFailed() }
+        }
+    }
+
+    private func showMailFailed() {
+        toasts.show(
+            String(interface: LocalizedStringResource(
+                "toast.locked.mailFailed", defaultValue: "Couldn't open a mail app"
+            )),
+            kind: .problem
+        )
     }
 
     private func failureNotice(_ failure: UnlockFailure) -> some View {
@@ -166,4 +183,5 @@ struct LockedView: View {
     LockedView(onSignOut: {})
         .environment(AppLockService(keyManager: keys))
         .environment(RecoveryKeyService(keyManager: keys))
+        .environment(ToastService())
 }

@@ -36,6 +36,15 @@ final class OtherWorkspaceViewModel {
         Task { await eraseAsync() }
     }
 
+    /// What the screen after the erase (the setup) says once (docs/plans/toasts.md S67). Never with Undo: the erase is
+    /// confirmed and cannot be reversed. `RootView` shows it after the stage change, because a toast raised here
+    /// would be cleared by that change (a toast never crosses stages).
+    static var erasedToast: String {
+        String(interface: LocalizedStringResource(
+            "toast.otherWorkspace.erased", defaultValue: "Erased · you're starting fresh"
+        ))
+    }
+
     func eraseAsync() async {
         guard !isErasing else { return }
         isErasing = true
