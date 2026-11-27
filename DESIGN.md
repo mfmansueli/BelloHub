@@ -365,7 +365,7 @@ card. Identifiers `home.pageOffline`, `home.pageOffline.button`.
 | 7.3 Plan, and the paywall (same screen in `PaywallSheet`, D42) | `Screens/Plan/` (`PlanLegalSection`; the Legal notice sheet is `Screens/Shared/Legal/LegalNoticeSheet`) | `PlanViewModel` (`PlanPresentation`) over `SubscriptionService` (plan verified on the iPhone, D59) | `plan.*` (`plan.legal.renewal`, `plan.legal.termsButton`, `plan.legal.privacyButton`, `plan.restoreButton`), `paywall.*` |
 | 7.4 NotificationSettings | `Screens/NotificationSettings/` | `NotificationSettingsViewModel` | `notificationSettings.*` |
 | 7.6 Integrations | `Screens/Integrations/` | `IntegrationsViewModel` over `CalendarIntegrationService` | `integrations.*` |
-| 7.7 Privacy (+ Legal notice sheet) | `Screens/Privacy/` | `PrivacyViewModel` (`LegalNoticeLibrary`) | `privacy.*`, `legalNotice.*`; `privacy.perClientRow` opens `ClientPickerSheet`, then that client's Edit on the Clients tab, over her profile (PRIV-03, `MainNavigation.openClientEdit`). Where your data lives says the iPhone backup carries the sealed records (PRIV-01); the names switch reads "Hide names in Apple Calendar", its only reader (PRIV-02) |
+| 7.7 Privacy (+ Legal notice sheet) | `Screens/Privacy/` | `PrivacyViewModel` (`LegalNoticeLibrary`) | `privacy.*`, `legalNotice.*`; `privacy.perClientRow` opens `ClientPickerSheet`, then that client's Edit on the Clients tab, over her profile (PRIV-03, `MainNavigation.openClientEdit`). Where your data lives: "On this iPhone", "In your iCloud" with the sync state (D102, `privacy.icloudRow`, `ICloudSyncLines`) and a footnote on how the iCloud copy is sealed (`privacy.where.icloud.note`); the names switch reads "Hide names in Apple Calendar", its only reader (PRIV-02) |
 | 7.8 ExportAll | `Screens/ExportAll/` | `ExportAllViewModel` over `DataExportService` | `exportAll.*` |
 | 7.9 Backup key, optional (+ Restore key sheet from Locked) | `Screens/RecoveryKey/` | `RecoveryKeyViewModel`, `RestoreKeyViewModel` over `RecoveryKeyService` | `recoveryKey.*`, `restoreKey.*`, `locked.restoreKeyButton` (D63: opened only from Privacy > Advanced; no status, no reminder) |
 | 7.10 Help | `Screens/Help/` | none (`HelpTopics`) | `help.*` |
@@ -501,6 +501,17 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   inset) show one `SyncNoticeBanner`, an `OfflineBanner` (amber, never blocking) for offline (`syncNotice.offline`),
   changes waiting in the queue (clock, `syncNotice.waiting`) or a live booking page that did not take her changes
   (triangle, `syncNotice.pageOutOfDate`); nothing when all is sent. Rule: `SyncNotice` (Screens/Shared/Sync/Support).
+- **The vault's iCloud sync (D102, wave 5 LP-08, docs/13 flow 19)**: `SyncStatusService` (environment, from launch,
+  follows the iPhone's iCloud account). Privacy, Where your data lives, row "In your iCloud" (cloud icon, peach tint,
+  `privacy.icloudRow`) whose subtitle is the state: *Up to date* (synced), *Syncing* (loading), *Offline. Changes
+  stay on this iPhone...* (offline), *Not syncing. Sign in to iCloud in Settings...* (signed out, restricted or a
+  password to enter again), *Your iCloud storage is full...* (full), *Couldn't sync just now...* (error, retried by
+  the system), *Not syncing. Your records are on this iPhone and in its backup* (the store could not open with
+  CloudKit). Under the card a footnote: records and photos sync sealed by the app, the key in her iCloud Keychain.
+  Home only, under the server line, adds one amber `OfflineBanner` with the cloud icon for iCloud full
+  (`syncNotice.iCloudFull`); Calendar's inset keeps the server line only. Signed out is said in Privacy only (no daily
+  warning on Home, D63). Rule: `ICloudSyncLines` (Screens/Shared/Sync/Support). `-uiSync full|syncing|offline|
+  signedOut|error|off` fixes the state in a UI-test launch.
 - **Alerts, booking site (HOME-INBOX-07, 10, 17, CALENDAR-APPOINTMENTS-08)**: "Needs your attention" also lists online
   bookings that overlap a visit she added (`alerts.overlap.<id>`, Open pushes her visit). A "Booking activity" section
   (`BookingActivityCards`) lists what clients did through the link in the last week (booked, cancelled, moved,
@@ -1242,7 +1253,12 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
 - **Export all**: two more rows say it holds health forms, consents, patch tests and reactions, and services,
   products, credentials and messages.
 - **Setup, About you**: a "Welcome back" info notice when the server knows the account, with "How to restore a
-  backup" (Apple's article).
+  backup" (Apple's article). D102: while the vault syncs with an iCloud account, the notice says the records come
+  back from iCloud on their own, with a spinner row "Looking for your records in iCloud"
+  (`onboarding.welcomeBack.looking`); once her profile has arrived, an info notice "Your records are back"
+  (`onboarding.welcomeBack.found`) and a secondary button "Open my workspace"
+  (`onboarding.welcomeBack.openRecords`) that ends the setup on that workspace without writing anything; Continue
+  stays the step's primary action. Signed out of iCloud, the notice names iCloud and a backup as the two ways back.
 - **Plan / paywall**: "Payment failed" (billing retry) with "Update payment" as the primary and no plan cards;
   "Plan refunded" with the cards again; a pending purchase keeps its notice when Plan opens again.
 

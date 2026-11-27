@@ -44,6 +44,7 @@ struct AppDependencies {
     static func make(options: LaunchOptions = .current) -> AppDependencies {
         #if DEBUG
         if options.isUITesting { return makeForUITests(options: options).connected() }
+        if options.initializesCloudKitSchema { CloudKitSchemaInitializer.run() }
         #endif
         return makeLive().connected()
     }

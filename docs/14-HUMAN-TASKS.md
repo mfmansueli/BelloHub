@@ -63,10 +63,12 @@ In order of what unblocks the most. Times are for one person who already has the
 8. **App Privacy answers (👤, 10 min, or let Claude Code drive your browser).** Apple's API has no endpoint for them.
    App Store Connect → the app → **App Privacy** → **Get Started**, answer exactly as `docs/store/app-privacy.md` says,
    then **Publish**. If you prefer, open Chrome with the Claude extension and Claude Code fills it while you watch. (H14)
-9. **CloudKit schema to Production (👤, 2 min, before the first TestFlight build).**
-   [icloud.developer.apple.com](https://icloud.developer.apple.com) → **CloudKit Database** → container
-   **iCloud.com.bellohub** → **Deploy Schema Changes…** → **Deploy**. Repeat whenever Claude Code says the model changed.
-   Without it TestFlight users' records do not sync. (H2)
+9. **CloudKit schema to Production (👤, 5 min, before the first TestFlight build; iCloud sync ships on, D102).**
+   First write the schema to Development from your iPhone: `scripts/run-device.sh "iago Lima iphone" -initCloudKitSchema`
+   (a Debug build, signed in to iCloud), wait a minute. Then [icloud.developer.apple.com](https://icloud.developer.apple.com)
+   → **CloudKit Database** → container **iCloud.com.bellohub** → **Development** → **Schema** → check the record type
+   **CD_VaultItem** is there → **Deploy Schema Changes…** → **Deploy**. Repeat whenever Claude Code says the model
+   changed. Without it TestFlight and App Store records do not sync. (H2)
 10. ⏸ **Postponed by the owner (2026-11-25): keep using bello-hub until he resumes; he started a project and will finish later.** Production Firebase: decide (👤, 2 min; 5 min more for a new project).** Either "promote `bello-hub`" (Claude Code
     turns on point-in-time recovery and delete protection and keeps it), or "new project": create it in the
     [Firebase console](https://console.firebase.google.com) (Blaze plan, your billing account; create nothing else in it) and
@@ -97,8 +99,8 @@ Everything else is either done or Claude Code's job (list at the end).
 | Id | Task | Status | Needed by |
 |---|---|---|---|
 | H1 | Xcode signing and capabilities | ✅ signing, App ID and capabilities · 👤 add Mateus (optional) · 🤖 universal links entitlement | done |
-| H2 | CloudKit schema to Production | 👤 (2 min) · ❓ current state | before TestFlight |
-| H3 | Real iPhones: sync, AI and voice checks | 👤 | after TestFlight build |
+| H2 | CloudKit schema to Production (sync ships on, D102) | 👤 (5 min) · ❓ current state | before TestFlight |
+| H3 | Two iPhones: iCloud sync, restore without backup | 👤 (1 h) | after H2, before submission |
 | H4 | Firebase: projects, billing, Auth, Storage, APNs, TTL, secrets, budgets | ✅ dev complete · 👤 prod decision · 🤖 the rest | before launch |
 | H5 | App Check providers and enforcement | 🤖 providers (post-v1) · enforcement stays off (D43) | before scaling |
 | H6 | Domain `bellohub.app`, DNS, Hosting | ✅ | done |
@@ -141,18 +143,61 @@ Everything else is either done or Claude Code's job (list at the end).
   Developer). ❓ whether he is already in: the API key of H14 settles it.
 
 ### H2 · CloudKit schema
-👤 After a build that changes the model, open [icloud.developer.apple.com](https://icloud.developer.apple.com) →
-CloudKit Database → container `iCloud.com.bellohub` → *Deploy Schema Changes to Production*. Needed before the first
-TestFlight or App Store build. ❓ Not checked: reading the Production schema needs a CloudKit management token or your
-login; the console page shows it. **Expected:** a line in `PROGRESS.md` with the date.
+👤 iCloud sync of the vault ships **on** (D102), so this is needed before the first TestFlight or App Store build, and
+again after any build that changes the vault model (it should not: one table, D2). Debug builds sync with the
+**Development** environment; TestFlight and App Store builds with **Production**, which only has what you deploy.
+1. On your iPhone, signed in to iCloud: `scripts/run-device.sh "iago Lima iphone" -initCloudKitSchema`. The Debug build
+   writes every field of the vault's record type to Development (`CloudKitSchemaInitializer`); the mirroring alone
+   would only create the fields that happen to have a value, and a field missing in Production breaks sync there.
+2. [icloud.developer.apple.com](https://icloud.developer.apple.com) → **CloudKit Database** → container
+   `iCloud.com.bellohub` → environment **Development** → **Schema → Record Types**: `CD_VaultItem` is listed, with
+   fields such as `CD_plain`, `CD_sealed`, `CD_textKey`, `CD_blob` (most of them marked *Encrypted*: that is the
+   end-to-end encryption of docs/06 §4.5; it cannot be changed after the deploy).
+3. **Deploy Schema Changes…** → review → **Deploy** to Production.
+**Expected:** a line in `PROGRESS.md` with the date and "H2 deployed". ❓ Not checked by Claude Code: reading the
+schema needs a CloudKit management token or your login.
 
-### H3 · Real devices
-👤 Two iPhones (iOS 26+, ideally one with Apple Intelligence) signed into the **same Apple ID** with iCloud Drive and
-Keychain on. Follow `docs/spikes/SPIKE-swiftdata-cloudkit.md`: create client + record + photos on A, see them on B; edit
-offline on both; fill the iCloud quota; restore on a fresh install (iCloud Keychain brings the keys back). The 12-word
-recovery key is out of the everyday path (D63, 94d512bf): test it only as the rescue path.
-Voice is unavailable in v1 (D53); when it ships, run transcription in Portuguese (Brazil) first and record results in
-`docs/spikes/VOICE-LANGUAGE-MATRIX.md`.
+### H3 · Real devices: iCloud sync on two iPhones (required before submission, D102)
+👤 About 1 hour. What you need: **two iPhones** (iOS 26+) signed in to **the same Apple Account**, with **iCloud** on
+for Bello Hub (Settings → your name → iCloud → Saved to iCloud → Bello Hub on, and **Passwords and Keychain** on), both
+on Wi-Fi. Phone **A** is the one with your workspace; phone **B** must start **without** Bello Hub (delete the app on B
+first). Use a TestFlight build after H2 (Production), or a Debug build from `scripts/run-device.sh` on both (Development:
+then run `-initCloudKitSchema` once first). Write each result (✅ or what you saw) in `docs/PROGRESS.md` or tell
+Claude Code.
+
+1. **Status on A.** More → Privacy and security → *Where your data lives*: the **In your iCloud** row says *Up to date*
+   (or *Syncing* for a moment). Expected: never *Not syncing*.
+2. **First copy (restore without a backup).** On A create a test client with a phone, a visit, a treatment record and
+   two photos. Install Bello Hub on B and sign in with the same Apple ID. Do **not** restore any backup. On *About you*
+   expect the *Welcome back* notice saying your records come back from iCloud, a spinner *Looking for your records in
+   iCloud*, then, within a few minutes, **Your records are back** with **Open my workspace**. Tap it: Home opens with
+   your profile, no setup to repeat, and Face ID is not asked for the 12 words (the key came with iCloud Keychain).
+   The client, the visit, the record and both photos are there. If B shows the setup and no notice after 10 minutes,
+   write it down and do not tap Continue (it would make a second workspace).
+3. **A to B and back.** Edit the client's note on A; within a minute it shows on B (pull to refresh or reopen the
+   screen). Add a visit on B; it shows on A.
+4. **Offline on both.** Airplane mode on A and B. Privacy shows *Offline...*. Edit a different client on each. Airplane
+   mode off: both edits are on both phones within a few minutes.
+5. **Same client on both, offline.** Edit the same client's note differently on A and B while offline, then reconnect.
+   Expected: one version wins on both phones (the last one saved), nothing is duplicated, nothing else is lost.
+6. **Delete a client.** On A: the client → Edit → Delete data. The dialog says it goes from this iPhone **and your
+   iCloud**. On B the client, the visit, the record and the photos are gone within a few minutes; the free-registration
+   count does not go down (D42).
+7. **iCloud full** (only if you have an account at its quota, or a test Apple Account with the free 5 GB filled):
+   Home shows *iCloud is full: new changes stay on this iPhone*; Privacy says the storage is full; the app keeps
+   working. Free some space: the line goes away by itself after the next sync.
+8. **Signed out of iCloud** (on B only, it asks for the Apple Account password): Privacy says *Not syncing. Sign in to
+   iCloud in Settings...*, Home says nothing. Note whether B's records stay on B (iOS may remove the synced copy from
+   an iPhone that leaves iCloud; the iCloud copy and A keep everything). Sign in again: the records come back.
+9. **Reinstall on A.** Delete the app on A and install again, sign in: as in step 2, *Your records are back* → Open
+   my workspace. The free-registration count is the same as before.
+10. **12-word key, rescue only (D63).** Only if you want to check it: on B, turn iCloud Keychain off, delete and
+    reinstall the app; the Locked screen offers *Use my 12-word backup key*; with the words the records open.
+11. **Time and space.** If you have a large test workspace: how long until B had everything, and the iCloud space
+    Bello Hub uses (Settings → your name → iCloud → Manage Storage).
+**Do not** test with two different Apple Accounts on the same Bello Hub account: the vault follows the iPhone's iCloud
+account (docs/06 §4.5). Voice is unavailable in v1 (D53); when it ships, run transcription in Portuguese (Brazil) first
+and record results in `docs/spikes/VOICE-LANGUAGE-MATRIX.md`.
 
 ### H4 · Firebase
 `bello-hub` is the dev project (D43). Checked 2026-11-25 with the Firebase CLI and read-only Google APIs:

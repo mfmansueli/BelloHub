@@ -33,7 +33,7 @@ a fallback would change one folder, `Managers/Persistence/`.
 3. **Always pass an explicit CloudKit database.** SwiftData's default `.automatic` **turns CloudKit mirroring on by
    itself when the app has the iCloud entitlement**; the first migration test (default configuration) logged
    `NSCloudKitMirroringDelegate` errors. `VaultContainerFactory` passes `.none` or `.private(...)` every time, and CloudKit
-   stays off (`.none`) until H2 (the schema deployed to Production).
+   was off (`.none`) until D102 turned it on (2026-11-27, wave 5 LP-08).
 4. **Encrypt before the store.** Sensitive properties are removed from the JSON and sealed with AES-GCM using a key that is
    never in CloudKit (D26); the associated data is `kind|id|field`, so a sealed field cannot be moved.
 5. **Reading never hides data.** A record that cannot be read is left out of a list (and logged by id and kind only), but if
@@ -53,8 +53,9 @@ a fallback would change one folder, `Managers/Persistence/`.
 
 Both phones: iOS 26 or later, the **same Apple ID**, iCloud Drive and Keychain on.
 
-1. [ ] Build with `cloudKitContainerID: "iCloud.com.bellohub"` (a flag; off by default) and open the CloudKit Dashboard:
-       the container shows one record type, `CD_VaultItem`.
+1. [ ] Sync is on in every build since D102 (`VaultCloud.containerID`); run `-initCloudKitSchema` (docs/14 H2) and open the
+       CloudKit Dashboard: the container shows one record type, `CD_VaultItem`, its fields encrypted. The owner's steps
+       are docs/14 H3.
 2. [ ] Create a client, an appointment, a record and two photos on phone A; they appear on B within a minute.
 3. [ ] Airplane mode on both; edit different records on each; reconnect: both edits survive.
 4. [ ] Edit the **same** client on both while offline; reconnect: one edit wins, nothing is lost or duplicated
