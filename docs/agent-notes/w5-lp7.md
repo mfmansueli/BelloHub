@@ -10,7 +10,7 @@ file deleted, no App Check enforcement, `bello-hub-c6f5b` never touched, no secr
 |---|---|---|---|
 | 1 PITR 7 days + delete protection | done (cloud change, 2026-11-27 11:58 UTC) | n/a (CLI) | `firestore:databases:get`: POINT_IN_TIME_RECOVERY_ENABLED, DELETE_PROTECTION_ENABLED, retention 604800s |
 | 2 TTL and Storage lifecycle vs docs/06 and legal | TTL checked (12 live = 12 in the file); bookings purge via cleanupJob at visit + 7 days; lifecycle = console step | docs commit | `firestore:indexes` read-only |
-| 3 LP-01/LP-02 for one project | done | bf0aa763 (app), 09f14432 (server) | fast; check-backend-config.sh (also proven to fail on c6f5b / diverging configs); test-firebase unit 1097 + static |
+| 3 LP-01/LP-02 for one project | done | bf0aa763 (app), 09f14432 (server), f205d6e3 + cd179265 (wording) | fast 3453 passed, 0 failed; check-backend-config.sh (also proven to fail on c6f5b / diverging configs); test-firebase unit 1097 + static |
 | 4 Monitoring | console steps written (docs/14 H4 "Monitoring") | docs commit | none (no gcloud) |
 | 5 Secrets by name | done: PHONE_HASH_PEPPER v1, EMAIL_API_KEY v1-2, APPLE_SIGNIN_PRIVATE_KEY v1-2, all ENABLED | n/a | `functions:secrets:get` (versions only) |
 | 6 APNs check | written (docs/14 H4 "Push on a TestFlight build"); key HT789D7SSF uploaded dev + prod (coordinator, owner confirmed) | docs commit | owner device check |
@@ -48,6 +48,11 @@ file deleted, no App Check enforcement, `bello-hub-c6f5b` never touched, no secr
   parse (a note says dev = prod) but now need `--yes`.
 - **Plist named after the project** (`GoogleService-Info-BelloHub`), not after an environment.
 - **Deny-all target removed**, not kept "documented as unused": with bello-hub live it is an outage button.
+
+## Merge
+
+`flow-completeness` had no new commits since 81b2a848 when this slice finished: `git merge flow-completeness` was already
+up to date, so fast was not rerun. No UI test: no screen changed.
 
 ## Left
 
