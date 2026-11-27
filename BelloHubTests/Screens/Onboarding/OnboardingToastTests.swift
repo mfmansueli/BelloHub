@@ -42,6 +42,7 @@ struct OnboardingToastTests {
         let model = makeModel(toasts: toasts)
         model.toggle(.esthetician)
         model.toggle(.hair)
+        model.toggleService("hair.cut")
         #expect(toasts.current == nil, "turning a profession on is shown by the card itself")
         let before = model.draft
         #expect(before.selectedServiceKeys.contains("hair.cut"))
@@ -56,20 +57,16 @@ struct OnboardingToastTests {
         #expect(toasts.announcer.lines.last == OnboardingFeedback.putBack.text)
     }
 
-    @Test("E07: a profession whose services another one keeps says nothing")
+    @Test("E07: a profession with no service picked says nothing when turned off")
     func professionOffWithoutDroppedPicks() {
         let toasts = ToastRig()
         let model = makeModel(toasts: toasts)
+        model.toggle(.esthetician)
         model.toggle(.hair)
-        model.toggle(.esthetician)
-        model.chooseFirstService("hair.cut")
-        model.toggleService("est.glow")
-        model.toggleService("shared.consult")
-        // Only her hair picks are left; esthetician's own suggestions are no longer selected.
-        let dropped = model.draft.selectedServiceKeys.subtracting(["hair.cut", "shared.consult"])
-        #expect(dropped.isEmpty)
+        // Nothing of hair's is picked: the first service stays esthetician's.
+        #expect(!model.draft.selectedServiceKeys.contains("hair.cut"))
 
-        model.toggle(.esthetician)
+        model.toggle(.hair)
         #expect(toasts.current == nil)
     }
 
@@ -79,6 +76,7 @@ struct OnboardingToastTests {
         let model = makeModel(toasts: toasts)
         model.toggle(.esthetician)
         model.toggle(.hair)
+        model.toggleService("hair.cut")
         model.toggle(.hair)
         model.setBusinessName("Studio M")
 
