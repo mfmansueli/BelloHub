@@ -102,8 +102,9 @@ struct NoShowMarkContentView: View {
 
     private func question(name: String) -> some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            Text(LocalizedStringResource("noShowMark.question", defaultValue: "Did \(name) miss this one?")
-                .localized(in: locale))
+            Text(spoken: LocalizedStringResource(
+                "noShowMark.question", defaultValue: "Did \(name) miss this one?"
+            ), locale: locale)
                 .font(Typography.title).foregroundStyle(Palette.ink)
                 .accessibilityAddTraits(.isHeader)
             Text("noShowMark.questionDetail").font(Typography.body).foregroundStyle(Palette.ink2)
@@ -137,7 +138,7 @@ struct NoShowMarkContentView: View {
             .frame(minHeight: Spacing.touchTarget)
             .accessibilityIdentifier("noShowMark.noteToggle")
             if viewModel.sendsNote, let preview = viewModel.notePreview {
-                Text(verbatim: preview)
+                Text(spoken: preview, locale: locale)
                     .font(Typography.meta).foregroundStyle(Palette.sageText)
                     .padding(Spacing.md)
                     .frame(maxWidth: .infinity, alignment: .leading)

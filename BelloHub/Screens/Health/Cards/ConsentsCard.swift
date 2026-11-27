@@ -87,9 +87,9 @@ struct ConsentsCard: View {
                 .accessibilityAddTraits(.isHeader)
             Spacer(minLength: Spacing.row)
             if !consents.isEmpty {
-                Text(LocalizedStringResource(
+                Text(spoken: LocalizedStringResource(
                     "health.consent.count", defaultValue: "\(consents.count) records"
-                ).localized(in: locale))
+                ), locale: locale)
                     .font(Typography.footnote)
                     .foregroundStyle(Palette.ink2)
             }

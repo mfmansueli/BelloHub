@@ -47,7 +47,7 @@ struct PatchTestRow: View {
     private var summary: some View {
         VStack(alignment: .leading, spacing: Spacing.xxs) {
             Text(verbatim: patchTest.product).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-            Text(verbatim: detail).font(Typography.meta).foregroundStyle(Palette.ink2)
+            Text(spoken: detail, locale: locale).font(Typography.meta).foregroundStyle(Palette.ink2)
         }
     }
 

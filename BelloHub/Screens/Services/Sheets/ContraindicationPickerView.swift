@@ -11,6 +11,7 @@ import SwiftUI
 struct ContraindicationPickerView: View {
     @Binding var selected: [String]
     let groups: [ContraindicationGroup]
+    @Environment(\.locale) private var locale
 
     var body: some View {
         List {
@@ -57,7 +58,7 @@ struct ContraindicationPickerView: View {
         .buttonStyle(.plain)
         .listRowBackground(Palette.surface)
         .listRowInsets(EdgeInsets(top: 0, leading: Spacing.md, bottom: 0, trailing: Spacing.md))
-        .accessibilityLabel(Text(verbatim: option.summary))
+        .accessibilityLabel(Text(verbatim: SpokenLabel.join([option.summary], locale: locale)))
         .accessibilityAddTraits(isOn ? .isSelected : [])
         .accessibilityIdentifier("contraindications.option.\(option.token)")
     }

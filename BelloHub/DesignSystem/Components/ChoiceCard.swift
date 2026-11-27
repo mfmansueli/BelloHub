@@ -8,24 +8,48 @@ import SwiftUI
 /// A card she taps to switch a choice on or off: a profession, a suggested service. Selected cards are raised with
 /// an ink outline and a check; the others sit flat. Reads as one element ("Esthetician, selected").
 struct ChoiceCard: View {
-    let title: String
-    var subtitle: String?
+    let title: Text
+    let subtitle: Text?
     /// Draws the subtitle in the accent color, for a line that says "this one is yours".
-    var emphasizesSubtitle = false
+    let emphasizesSubtitle: Bool
     let isSelected: Bool
-    var identifier: String?
+    let identifier: String?
     let action: () -> Void
+
+    init(
+        title: String, subtitle: String? = nil, emphasizesSubtitle: Bool = false, isSelected: Bool,
+        identifier: String? = nil, action: @escaping () -> Void
+    ) {
+        self.init(
+            title: Text(verbatim: title), subtitle: subtitle.map { Text(verbatim: $0) },
+            emphasizesSubtitle: emphasizesSubtitle, isSelected: isSelected, identifier: identifier, action: action
+        )
+    }
+
+    /// For a title whose spoken form differs from what it shows (a screen's `Text(spoken:locale:)`: a name read
+    /// without its bidi isolates).
+    init(
+        title: Text, subtitle: Text? = nil, emphasizesSubtitle: Bool = false, isSelected: Bool,
+        identifier: String? = nil, action: @escaping () -> Void
+    ) {
+        self.title = title
+        self.subtitle = subtitle
+        self.emphasizesSubtitle = emphasizesSubtitle
+        self.isSelected = isSelected
+        self.identifier = identifier
+        self.action = action
+    }
 
     var body: some View {
         Button(action: action) {
             HStack(spacing: Spacing.row) {
                 VStack(alignment: .leading, spacing: Spacing.xxs) {
-                    Text(verbatim: title)
+                    title
                         .font(Typography.bodyStrong)
                         .foregroundStyle(Palette.ink)
                         .multilineTextAlignment(.leading)
                     if let subtitle {
-                        Text(verbatim: subtitle)
+                        subtitle
                             .font(Typography.meta)
                             .foregroundStyle(emphasizesSubtitle ? Palette.roseText : Palette.ink2)
                             .multilineTextAlignment(.leading)

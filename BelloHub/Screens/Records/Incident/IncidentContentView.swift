@@ -200,10 +200,10 @@ struct IncidentContentView: View {
                 Text("incident.saved.title").font(Typography.title).foregroundStyle(Palette.ink)
                     .accessibilityAddTraits(.isHeader)
                     .accessibilityIdentifier("incident.saved.title")
-                Text(LocalizedStringResource(
+                Text(spoken: LocalizedStringResource(
                     "incident.saved.message",
                     defaultValue: "\(name)'s record now has this note, with today's date and time."
-                ).localized(in: locale))
+                ), locale: locale)
                     .font(Typography.meta).foregroundStyle(Palette.ink2)
                 Button {
                     agendaSheet = .newAppointment(

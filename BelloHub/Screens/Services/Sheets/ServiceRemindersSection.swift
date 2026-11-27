@@ -26,7 +26,8 @@ struct ServiceRemindersSection: View {
                 )
                 ToggleRow(
                     title: text("services.patch.title"), subtitle: patchHint,
-                    isOn: $draft.requiresPatchTest, identifier: "serviceEditor.patchTestToggle"
+                    isOn: $draft.requiresPatchTest, identifier: "serviceEditor.patchTestToggle",
+                    spokenSubtitle: SpokenLabel.join([patchHint], locale: locale)
                 )
             }
             if draft.requiresPatchTest { patchHours }

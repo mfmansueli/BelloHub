@@ -121,9 +121,9 @@ struct ExportRecordContentView: View {
             Avatar(name: name, id: viewModel.clientID.uuidString, size: 48).fixedAvatarText()
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text(verbatim: name).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                Text(LocalizedStringResource(
+                Text(spoken: LocalizedStringResource(
                     "exportRecord.summary.treatments", defaultValue: "Treatments: \(viewModel.summary.treatmentCount)"
-                ).localized(in: locale)).font(Typography.meta).foregroundStyle(Palette.ink2)
+                ), locale: locale).font(Typography.meta).foregroundStyle(Palette.ink2)
                 Text(consentLine(formatters)).font(Typography.meta).foregroundStyle(Palette.ink2)
             }
             Spacer(minLength: 0)

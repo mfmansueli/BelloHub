@@ -38,9 +38,9 @@ struct ProductsContentView: View {
             .deletionDialog(
                 $pendingDeletion,
                 title: { product in
-                    Text(LocalizedStringResource(
+                    Text(spoken: LocalizedStringResource(
                         "products.delete.title", defaultValue: "Delete “\(product.name)”?"
-                    ).localized(in: locale))
+                    ), locale: locale)
                 },
                 message: { _ in Text("products.delete.message") },
                 confirm: DeletionConfirm(title: "products.delete.confirm", identifier: "products.deleteConfirmButton"),

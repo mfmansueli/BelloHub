@@ -15,6 +15,7 @@ struct CredentialsPreviewSheet: View {
     let details: (Credential) -> String
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale) private var locale
 
     var body: some View {
         NavigationStack {
@@ -58,7 +59,7 @@ struct CredentialsPreviewSheet: View {
                     Text(verbatim: credential.title).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
                     let line = details(credential)
                     if !line.isEmpty {
-                        Text(verbatim: line).font(Typography.meta).foregroundStyle(Palette.ink2)
+                        Text(spoken: line, locale: locale).font(Typography.meta).foregroundStyle(Palette.ink2)
                     }
                 }
                 .accessibilityElement(children: .combine)

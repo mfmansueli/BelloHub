@@ -25,4 +25,13 @@ extension View {
     func buttonShapeOutline() -> some View {
         modifier(ButtonShapeOutlineModifier())
     }
+
+    /// The label of a plain text link: side padding and at least 44 x 44 pt that all answer the tap. A plain button
+    /// answers only where its label draws, so a frame without `contentShape` leaves a 19 pt tall text as the target
+    /// (the catalog's link measured 168 x 19.7 pt in the wave 5 audit; F1-03 and F2-19 were the same miss on screens).
+    func plainLinkTarget() -> some View {
+        padding(.horizontal, Spacing.row)
+            .frame(minWidth: Spacing.touchTarget, minHeight: Spacing.touchTarget)
+            .contentShape(Rectangle())
+    }
 }

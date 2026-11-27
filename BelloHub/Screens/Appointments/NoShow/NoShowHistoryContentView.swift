@@ -98,10 +98,10 @@ struct NoShowHistoryContentView: View {
                 .font(Typography.title).foregroundStyle(Palette.ink)
                 .accessibilityAddTraits(.isHeader)
                 .accessibilityIdentifier("noShowHistory.clientName")
-            Text(LocalizedStringResource(
+            Text(spoken: LocalizedStringResource(
                 "noShowCount.period",
                 defaultValue: "Counted over the last \(viewModel.policy.countingMonths) months."
-            ).localized(in: locale))
+            ), locale: locale)
                 .font(Typography.meta).foregroundStyle(Palette.ink2)
         }
     }

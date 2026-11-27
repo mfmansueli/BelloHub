@@ -42,7 +42,7 @@ struct ReviewCard: View {
 
     private var valueAndActions: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            Text(verbatim: shownText).font(Typography.body)
+            Text(spoken: shownText, locale: locale).font(Typography.body)
                 .foregroundStyle(proposal.decision == .dropped ? Palette.ink2 : Palette.ink)
                 .strikethrough(proposal.decision == .dropped)
                 .accessibilityIdentifier("\(identifier).value")

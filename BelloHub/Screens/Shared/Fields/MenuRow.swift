@@ -39,11 +39,13 @@ struct MenuRow<Selection: Hashable, Options: View>: View {
                     ? AnyLayout(VStackLayout(alignment: .leading, spacing: Spacing.xxs))
                     : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: Spacing.row))
                 layout {
+                    // Each part reads without " · " or isolate marks too: the row's own label is joined from them,
+                    // but VoiceOver still reaches the two texts one by one (the audit's label sweep reads them).
                     if showsTitle {
-                        Text(title.localized(in: locale)).font(titleFont).foregroundStyle(titleColor)
+                        Text(spoken: title, locale: locale).font(titleFont).foregroundStyle(titleColor)
                             .frame(maxWidth: .infinity, alignment: .leading)
                     }
-                    Text(verbatim: value).font(showsTitle ? Typography.body : Typography.bodyStrong)
+                    Text(spoken: value, locale: locale).font(showsTitle ? Typography.body : Typography.bodyStrong)
                         .foregroundStyle(showsTitle ? Palette.roseText : Palette.ink)
                         .multilineTextAlignment(trailsValue ? .trailing : .leading)
                         .fixedSize(horizontal: false, vertical: true)
