@@ -1024,6 +1024,19 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
   publishes it (Booking page settings "Show my photo on my booking page"), fills the hero circle (`.avatar-lg img`);
   without one the circle keeps her initials. `test/e2e/photo.spec.ts` and `test/e2e/patterns.spec.ts` drive these and
   save screenshots (pt-BR, German, Arabic, light and dark, 320 px).
+- **Home visits (HOME-1, D116, 2026-11-28)**: Bk-1 has a `meta` line under her business name (`hero-place`): a 16 px
+  `pin` and her city on a studio page, a 16 px `house` (new in `Icon.tsx`, same stroke) and "Home visits · <area>" or
+  "<city> · Home visits too"; her words sit in `<bdi>` (`Words`). Bk-2 of a both page has, under the services, a
+  `section` heading "Where?" over the shared `Segmented` ("At the studio" preselected / "At your home") and a quiet
+  info `Notice` (`where-note`) that the professional messages for the address; a home-visits-only page shows that
+  line with the `house` icon and no choice. `Segmented` is now a `radiogroup` (fieldset of native radios: one Tab stop,
+  arrows mirrored in Arabic, 44 px segments that wrap rather than cut a word, the focus ring of every choice); with
+  `labelledBy` / `describedBy` a visible heading names it and the note describes it, read once. Bk-8, Bk-10 and Bk-9
+  of a home visit show `HomeVisitCard` (`PlaceCard.tsx`) where the address card would be: the `house` icon and
+  "Where", "At your home", and a `meta` line "<Name> will message you (on WhatsApp) for your address"; never her
+  address. Identifiers `hero-place`, `where-choice`, `where-studio`, `where-home`, `where-note`, `home-visit`,
+  `home-visit-where`, `home-visit-next`. `test/e2e/home-visits.spec.ts` saves screenshots (pt-BR, en, de, light and
+  dark, 320, 390 and 1440 px; Arabic).
 
 ### Smart slots (D56)
 
