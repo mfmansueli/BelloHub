@@ -261,8 +261,11 @@ final class CreateAndDeleteUITests: XCTestCase {
         XCTAssertFalse(app.button(prefix: "quickReplies.row.", containing: "Thanks UI").exists)
     }
 
-    // MARK: - Helpers
+}
 
+// MARK: - Helpers
+
+extension CreateAndDeleteUITests {
     /// Opens New appointment from Home's quick actions.
     private func openNewAppointment(_ app: XCUIApplication) {
         XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 10))
