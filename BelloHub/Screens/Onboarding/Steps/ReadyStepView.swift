@@ -11,7 +11,6 @@ struct ReadyStepView: View {
     @Bindable var viewModel: OnboardingViewModel
     @Environment(ClientRegistrationService.self) private var registration
     @Environment(\.locale) private var locale
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var isImportPresented = false
 
     var body: some View {
@@ -53,14 +52,11 @@ struct ReadyStepView: View {
         ), locale: locale)
     }
 
-    /// Side by side at normal sizes, stacked once the text is large enough that three tiles would not fit.
-    @ViewBuilder
+    /// Side by side only while every tile's label fits a third of the width on one line; otherwise one under the other
+    /// (ROW-1). A third leaves about 75 pt for the label, and "Appointments" (85 pt) or "Agendamentos" broke inside
+    /// the word at the default size.
     private var tiles: some View {
-        if dynamicTypeSize.isAccessibilitySize {
-            VStack(spacing: Spacing.row) { tileSet }
-        } else {
-            HStack(spacing: Spacing.row) { tileSet }.fixedSize(horizontal: false, vertical: true)
-        }
+        FittingRow(spacing: Spacing.row, fillsWidth: true) { tileSet }
     }
 
     @ViewBuilder

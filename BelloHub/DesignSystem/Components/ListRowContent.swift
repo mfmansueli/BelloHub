@@ -5,7 +5,7 @@
 
 import SwiftUI
 
-/// The one layout of a row or a card row (ROW-1, D109): an optional leading picture (an avatar, an icon tile), the
+/// The one layout of a row or a card row (ROW-1, D110): an optional leading picture (an avatar, an icon tile), the
 /// title, the lines under it, the row's words (status chips, tags, badges, a small action) on their own line under
 /// those, and on the trailing side only what is short in every language: a time, a count, a price in digits, an icon,
 /// the chevron, a check.

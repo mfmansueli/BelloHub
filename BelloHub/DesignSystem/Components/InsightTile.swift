@@ -62,8 +62,8 @@ struct InsightTile: View {
                 .font(Typography.footnote)
                 .foregroundStyle(Palette.onBrandCard)
         }
-        // Fills the row's height so tiles side by side stay equal when one label wraps to two lines
-        // (the row is a `HStack` with `.fixedSize(horizontal: false, vertical: true)`).
+        // Fills the row's height so tiles side by side stay equal when one label wraps to two lines (the row is a
+        // `FittingRow` with `fillsWidth`, which offers each tile the row's height).
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .padding(Spacing.md)
         .background(tone.fill, in: RoundedRectangle(cornerRadius: Radius.tileSmall, style: .continuous))

@@ -14,7 +14,6 @@ struct ServicesStepView: View {
     @State private var showsCustomService = false
     @State private var priceText = ""
     @Environment(\.locale) private var locale
-    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         OnboardingStepLayout(
@@ -63,7 +62,7 @@ struct ServicesStepView: View {
             }
             .padding(.horizontal, Spacing.md)
             .accessibilityIdentifier("onboarding.services.durationMenu")
-            row("onb.firstService.price") {
+            LabeledFieldRow(label: "onb.firstService.price") {
                 TextField(text: $priceText, prompt: Text(verbatim: formatters.money(0)).foregroundStyle(Palette.ink2)) {
                     Text("onb.firstService.price")
                 }
@@ -75,22 +74,6 @@ struct ServicesStepView: View {
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("onboarding.services.firstCard")
-    }
-
-    /// Label beside the value; above it at the accessibility sizes, where a side label would squeeze the value.
-    private func row<Field: View>(_ label: LocalizedStringKey, @ViewBuilder field: () -> Field) -> some View {
-        let layout = typeSize.isAccessibilitySize
-            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Spacing.xs))
-            : AnyLayout(HStackLayout(spacing: Spacing.md))
-        return layout {
-            Text(label).font(Typography.body).foregroundStyle(Palette.ink2)
-                .frame(minWidth: typeSize.isAccessibilitySize ? nil : 96, alignment: .leading)
-            field().font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                .frame(maxWidth: .infinity, alignment: typeSize.isAccessibilitySize ? .leading : .trailing)
-        }
-        .padding(.horizontal, Spacing.md)
-        .padding(.vertical, Spacing.xs)
-        .frame(minHeight: 56)
     }
 
     // MARK: - Her own and the extras

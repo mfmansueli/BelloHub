@@ -68,32 +68,16 @@ struct ActionRow: View {
 
     var body: some View {
         Button(action: action) {
-            HStack(spacing: Spacing.row) {
+            // The shared row (ROW-1).
+            ListRowContent(title: title, accessories: showsChevron ? [.chevron] : []) {
                 Image(icon: icon)
                     .iconFont(17, weight: .medium)
                     .foregroundStyle(tone.ink)
                     .iconFrame(44)
                     .background(tone.wash, in: RoundedRectangle(cornerRadius: Radius.control, style: .continuous))
                     .accessibilityHidden(true)
-                VStack(alignment: .leading, spacing: Spacing.xxs) {
-                    title
-                        .font(Typography.bodyStrong)
-                        .foregroundStyle(Palette.ink)
-                        .multilineTextAlignment(.leading)
-                    if let subtitle {
-                        subtitle
-                            .font(Typography.meta)
-                            .foregroundStyle(Palette.ink2)
-                            .multilineTextAlignment(.leading)
-                    }
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                if showsChevron {
-                    Image(icon: .forward)
-                        .iconFont(14, weight: .semibold)
-                        .foregroundStyle(Palette.ink3)
-                        .accessibilityHidden(true)
-                }
+            } details: {
+                if let subtitle { subtitle }
             }
             .padding(Spacing.md)
             .frame(minHeight: 64)

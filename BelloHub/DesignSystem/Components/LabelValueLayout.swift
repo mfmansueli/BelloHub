@@ -7,7 +7,7 @@ import SwiftUI
 
 /// A label and its value (a setting and its choice, a fact and its answer, a section title and its link) on one line
 /// only while each fits on one line beside the other; otherwise the value goes under the label, starting at the
-/// same edge (ROW-1, D109). Deciding by the two texts themselves, not by the text size, is what keeps both whole:
+/// same edge (ROW-1, D110). Deciding by the two texts themselves, not by the text size, is what keeps both whole:
 /// "Fuso horário do negócio" beside "Horário da Europa Central" wrapped both into two cramped lines at the default
 /// size and the card cut the label's second line, and a German or Turkish label can be twice the English one.
 /// Follows the reading direction: side by side the value sits at the trailing edge. SwiftUI mirrors a custom

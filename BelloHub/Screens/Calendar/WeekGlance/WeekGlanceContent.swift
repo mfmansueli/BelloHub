@@ -111,7 +111,9 @@ struct WeekGlanceContent: View {
 
     private func tiles(_ summary: WeekSummary, proxy: ScrollViewProxy) -> some View {
         VStack(spacing: Spacing.row) {
-            HStack(spacing: Spacing.row) {
+            // Side by side only while both labels fit half the width on one line; otherwise one under the other, like
+            // the tiles below (ROW-1): "Atendimentos que faltam hoje" broke inside a word at the accessibility sizes.
+            FittingRow(spacing: Spacing.row, fillsWidth: true) {
                 // "Left today" is about today, so it shows on this week only.
                 if viewModel.isThisWeek {
                     Button { navigation?.openCalendar(on: viewModel.today) } label: {
@@ -130,7 +132,6 @@ struct WeekGlanceContent: View {
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("weekGlance.tile.openSlots")
             }
-            .fixedSize(horizontal: false, vertical: true)
             if waitingCount > 0 {
                 NavigationLink(value: AgendaRoute.waitlist) {
                     InsightTile(icon: .bell, value: formatters.number(waitingCount),

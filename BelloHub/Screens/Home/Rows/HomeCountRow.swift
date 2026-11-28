@@ -37,36 +37,18 @@ struct HomeCountRow: View {
     var subtitle: Text?
     var count: String?
 
+    /// The shared row (ROW-1): the count and the chevron at the end. The chevron no longer sets
+    /// `flipsForRightToLeftLayoutDirection`: `chevron.forward` already points the reading way, and flipping it again
+    /// pointed it backwards in Arabic.
     var body: some View {
-        HStack(spacing: Spacing.row) {
+        ListRowContent(title: title, accessories: (count.map { [.count($0)] } ?? []) + [.chevron]) {
             Image(icon: icon)
                 .foregroundStyle(tone.foreground)
                 .frame(width: Spacing.touchTarget, height: Spacing.touchTarget)
                 .background(tone.background, in: RoundedRectangle(cornerRadius: Radius.control, style: .continuous))
                 .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: Spacing.xxs) {
-                title.font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                    .fixedSize(horizontal: false, vertical: true)
-                if let subtitle {
-                    subtitle.font(Typography.meta).foregroundStyle(Palette.ink2)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            if let count {
-                Text(verbatim: count)
-                    .font(Typography.metaStrong)
-                    .foregroundStyle(Palette.roseDeepText)
-                    .padding(.horizontal, Spacing.sm)
-                    .frame(minWidth: 28, minHeight: 28)
-                    .background(Palette.roseWash, in: Capsule())
-                    .motionNumber(count)
-            }
-            Image(icon: .forward)
-                .iconFont(14, weight: .semibold)
-                .foregroundStyle(Palette.ink3)
-                .flipsForRightToLeftLayoutDirection(true)
-                .accessibilityHidden(true)
+        } details: {
+            if let subtitle { subtitle }
         }
         .padding(.horizontal, Spacing.md)
         .padding(.vertical, Spacing.sm)

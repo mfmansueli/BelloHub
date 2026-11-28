@@ -24,12 +24,11 @@ struct CatalogComponentsSection: View {
                 row("Julia Mendes", status: StatusPalette.completed, label: "catalog.sample.completed")
                 row("Ana Costa", status: StatusPalette.confirmed, label: "catalog.sample.confirmed")
             }
-            HStack(spacing: Spacing.sm) {
+            FittingRow(spacing: Spacing.sm, fillsWidth: true) {
                 InsightTile(icon: .calendar, value: "12", label: "catalog.sample.tile.visits", tone: .sage)
                 InsightTile(icon: .clock, value: "3", label: "catalog.sample.tile.waitlist", tone: .rose)
                 InsightTile(icon: .repeatArrows, value: "3", label: "catalog.sample.tile.winback", tone: .peach)
             }
-            .fixedSize(horizontal: false, vertical: true)
             InlineNotice(style: .safety, title: "catalog.sample.noticeTitle", message: "catalog.sample.noticeMessage")
             InlineNotice(style: .info, title: "catalog.sample.infoTitle")
             InlineNotice(style: .warning, title: "catalog.sample.warningTitle")

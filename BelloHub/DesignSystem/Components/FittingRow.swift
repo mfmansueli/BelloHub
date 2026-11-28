@@ -12,8 +12,9 @@ import SwiftUI
 /// a custom layout's x positions in right-to-left by itself, so it places from the leading edge only (ROW-1).
 struct FittingRow: Layout {
     var spacing: CGFloat = Spacing.sm
-    /// Side by side, the children share the width equally; stacked, each takes the full width. For pairs of full
-    /// buttons. Off: each child keeps its natural width (chips), stacked along the leading edge.
+    /// Side by side, the children share the width equally and are offered the row's height (tiles that fill it stay
+    /// equal when one label wraps); stacked, each takes the full width. For pairs of full buttons and rows of tiles.
+    /// Off: each child keeps its natural width (chips), stacked along the leading edge.
     var fillsWidth = false
 
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
@@ -45,7 +46,7 @@ struct FittingRow: Layout {
             for (index, subview) in subviews.enumerated() {
                 // A natural child is placed with no proposal so it keeps its measured single line: text laid out in
                 // exactly its measured width can round past it and wrap (see `FlowLayout`).
-                let proposal = fillsWidth ? ProposedViewSize(width: cell, height: nil) : .unspecified
+                let proposal = fillsWidth ? ProposedViewSize(width: cell, height: bounds.height) : .unspecified
                 let width = fillsWidth ? cell : naturals[index].width
                 let height = subview.sizeThatFits(proposal).height
                 subview.place(at: CGPoint(x: cursor, y: bounds.minY + (bounds.height - height) / 2),

@@ -15,23 +15,25 @@ struct VisitAutosaveStatus: View {
     @Environment(\.locale) private var locale
 
     var body: some View {
-        HStack(spacing: Spacing.xs) {
+        Group {
             switch state {
             case .idle:
-                Image(icon: .lock).accessibilityHidden(true)
-                Text("visitForm.autosave.idle")
+                line(icon: Image(icon: .lock), text: Text("visitForm.autosave.idle"))
             case .saving:
-                ProgressView().controlSize(.mini).accessibilityHidden(true)
-                Text("visitForm.autosave.saving")
+                HStack(spacing: Spacing.xs) {
+                    ProgressView().controlSize(.mini).accessibilityHidden(true)
+                    Text("visitForm.autosave.saving").fixedSize(horizontal: false, vertical: true)
+                }
             case .saved(let date):
-                Image(icon: .check).accessibilityHidden(true)
-                Text(spoken: savedText(date), locale: locale)
+                line(icon: Image(icon: .check), text: Text(spoken: savedText(date), locale: locale))
             case .failed:
-                Image(icon: .alert).accessibilityHidden(true)
-                Text("visitForm.autosave.failed")
-                Button(action: onRetry) { Text("treatmentFlow.retry") }
-                    .buttonStyle(.belloLink)
-                    .accessibilityIdentifier("visitForm.autosave.retry")
+                // Retry beside the line only while both fit whole; under it otherwise (ROW-1).
+                LabelValueLayout(spacing: Spacing.sm) {
+                    line(icon: Image(icon: .alert), text: Text("visitForm.autosave.failed"))
+                    Button(action: onRetry) { Text("treatmentFlow.retry") }
+                        .buttonStyle(.belloLink)
+                        .accessibilityIdentifier("visitForm.autosave.retry")
+                }
             }
         }
         .font(Typography.footnote)
@@ -39,6 +41,13 @@ struct VisitAutosaveStatus: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("visitForm.autosave")
+    }
+
+    private func line(icon: Image, text: Text) -> some View {
+        HStack(spacing: Spacing.xs) {
+            icon.accessibilityHidden(true)
+            text.fixedSize(horizontal: false, vertical: true)
+        }
     }
 
     private func savedText(_ date: Date) -> String {
