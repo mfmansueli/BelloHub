@@ -39,6 +39,9 @@ final class CalendarReviewUITests: XCTestCase {
                 )
                 _ = app.element("calendar.modePicker").waitToExist(timeout: 10)
                 _ = app.calendarVisits.firstMatch.waitToExist(timeout: 10)
+                _ = app.buttons["calendar.newButton"].waitToBeHittable(timeout: 5)
+                // The day opens an hour before now: back to its first hours, where the seeded visits are.
+                app.swipeDown()
                 save(app, "day-visits-\(mode)-\(locale)")
 
                 app.tapButton("calendar.moreMenu")

@@ -15,7 +15,7 @@ struct DayBrief: Equatable, Sendable {
         case over
         /// A day she does not work (a weekday off or a day she closed).
         case dayOff
-        /// Working time is left, but no stretch holds her shortest service.
+        /// Working time is left, but no stretch of the day holds her shortest service.
         case full
         /// Nothing booked or blocked, and the whole working day still ahead.
         case allDay
@@ -49,7 +49,12 @@ struct DayBrief: Equatable, Sendable {
         } else if let last = working.last, last.end <= now {
             free = .over
         } else if windows.isEmpty {
-            free = .full
+            // Late today, what is left of her hours may be too short for a visit while the day had room earlier: it is
+            // over for booking, not "fully booked".
+            var fromStart = input
+            fromStart.now = interval.start
+            let hadRoom = isToday && !FreeWindows.windows(on: day, fromStart, days: days).isEmpty
+            free = hadRoom ? .over : .full
         } else if clients == 0, !onDay.contains(where: { $0.status.holdsTime }),
                   !input.blocks.contains(where: { $0.interval.intersection(with: interval) != nil }),
                   let first = working.first, first.start >= now {

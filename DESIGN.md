@@ -1722,7 +1722,7 @@ One screen, native skeleton, the brand on top. From top to bottom:
   then "24 clients, almost full" (`DayBriefText.occupancy`), and offers previous/next day and week as actions.
 - **The day's line** (`CalendarDayLine`, `meta`): the count in `ink2`, then what is free in `ink`, one sentence
   (`DayBrief` + `DayBriefText`): "4 clients today · free 16:00–18:00"; two stretches listed, three or more "3 free
-  slots, first at 9:00"; "fully booked"; a past day the count only; a day off "Day off" (with visits "1 client · day
+  slots, first at 9:00"; "fully booked"; a past day the count only (today too, once what is left of her hours holds no visit); a day off "Day off" (with visits "1 client · day
   off"); nothing booked "Nothing booked yet · free all day". The count is her own word (`ClientTerm.countText`).
   VoiceOver reads it with the language's pause instead of the dot.
 - **The pages** (`CalendarPager` over `PagedScroller`): each day (or week) is a page with its own vertical scroll, so

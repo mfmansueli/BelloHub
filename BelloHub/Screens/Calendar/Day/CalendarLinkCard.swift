@@ -14,22 +14,14 @@ struct CalendarLinkCard: View {
 
     @Environment(BookingSetupService.self) private var bookingSetup
     @Environment(ProfileService.self) private var profile
-    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         let link = bookingSetup.messageLink
-        Group {
-            if typeSize.isAccessibilitySize {
-                VStack(alignment: .leading, spacing: Spacing.row) {
-                    lead(isOnline: link != nil)
-                    action(link).frame(maxWidth: .infinity, alignment: .leading)
-                }
-            } else {
-                HStack(alignment: .center, spacing: Spacing.row) {
-                    lead(isOnline: link != nil)
-                    action(link).fixedSize(horizontal: true, vertical: false)
-                }
-            }
+        // The button goes under the words at every size: beside them, the system button's width left the words a
+        // sliver and they wrapped a letter a line (first review screenshot, pt-BR).
+        VStack(alignment: .leading, spacing: Spacing.row) {
+            lead(isOnline: link != nil)
+            action(link).frame(maxWidth: .infinity, alignment: .leading)
         }
         .padding(Spacing.md)
         .belloCard()

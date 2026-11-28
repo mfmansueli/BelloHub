@@ -64,6 +64,16 @@ struct DayBriefTests {
         #expect(brief(TestClock.date("2026-10-01 00:00"), now: TestClock.date("2026-10-01 19:30")).free == .over)
     }
 
+    @Test("Late today, with room earlier and too little left for a visit, the day is over, not fully booked")
+    func lateToday() {
+        let visits = [makeVisit(start: friday("10:00"))]
+        #expect(brief(now: friday("18:30"), appointments: visits)
+            == DayBrief(clients: 1, isToday: true, free: .over))
+        // Booked from her first hour to her last, it is full whatever the time.
+        let wholeDay = [makeVisit(start: friday("09:00"), minutes: 600)]
+        #expect(brief(now: friday("18:30"), appointments: wholeDay).free == .full)
+    }
+
     @Test("Today is not free all day once it has begun: it lists what is left from now")
     func today() {
         let result = brief(TestClock.date("2026-10-01 00:00"))

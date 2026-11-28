@@ -57,6 +57,8 @@ struct CalendarMonthButton: View {
             .frame(minWidth: 320)
             .padding(Spacing.sm)
             .presentationCompactAdaptation(.popover)
+            // A solid card: through the popover's clear glass the strip's weekdays ran into the month's own.
+            .presentationBackground(Palette.surface)
             .accessibilityIdentifier("calendar.datePicker")
         }
     }
