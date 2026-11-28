@@ -37,8 +37,11 @@ struct OnboardingStepLayout<Content: View>: View {
             }
             .padding(.horizontal, Spacing.gutter)
             .padding(.top, Spacing.md)
-            .padding(.bottom, Spacing.lg)
         }
+        // A margin of the visible area, not of the content: the system scrolls a focused field only until its text
+        // line clears the Continue bar, which left the lower half of a 52 pt field and its border under the bar.
+        // As safe area it moves that line up by the same margin, so the whole field shows above the bar.
+        .safeAreaPadding(.bottom, Spacing.lg)
         .scrollDismissesKeyboard(.interactively)
         .safeAreaInset(edge: .bottom) {
             Button(action: onContinue) {

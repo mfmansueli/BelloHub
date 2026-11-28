@@ -60,7 +60,7 @@ final class BookingSetupUITests: XCTestCase {
         app.tapButton("shareLink.suggestion.maria-silva")
         XCTAssertTrue(app.buttons["shareLink.saveAddressButton"].waitToExist(timeout: 5))
         let save = app.buttons["shareLink.saveAddressButton"]
-        XCTAssertTrue(waitUntilEnabled(save), "a valid address can be saved before it can be checked")
+        XCTAssertTrue(save.waitToBeEnabled(timeout: 5), "a valid address can be saved before it can be checked")
         save.tap()
         XCTAssertTrue(app.element("shareLink.qr").waitToExist(timeout: 5))
         XCTAssertTrue(app.element("shareLink.linkText").label.hasSuffix("bellohub.app/maria-silva"))
@@ -103,7 +103,7 @@ final class BookingSetupUITests: XCTestCase {
 
         XCTAssertTrue(app.scrollUntilExists(app.buttons["workplace.saveButton"]))
         let save = app.buttons["workplace.saveButton"]
-        XCTAssertTrue(waitUntilEnabled(save))
+        XCTAssertTrue(save.waitToBeEnabled(timeout: 5))
         save.tap()
         XCTAssertTrue(waitForLabel(app.buttons["workplace.saveButton"], containing: "Saved"))
         XCTAssertTrue(app.buttons["workplace.removeButton"].exists)
@@ -222,10 +222,6 @@ final class BookingSetupUITests: XCTestCase {
 
     private func waitForLabel(_ element: XCUIElement, containing text: String, timeout: TimeInterval = 8) -> Bool {
         XCUIElement.poll(timeout: timeout) { element.exists && element.label.contains(text) }
-    }
-
-    private func waitUntilEnabled(_ element: XCUIElement, timeout: TimeInterval = 5) -> Bool {
-        XCUIElement.poll(timeout: timeout) { element.exists && element.isEnabled }
     }
 
     /// D115: "Where you see clients" has the setup's cards; home visits save the area alone, and the address search

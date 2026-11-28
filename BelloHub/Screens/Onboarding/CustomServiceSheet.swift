@@ -61,9 +61,10 @@ struct CustomServiceSheet: View {
                     .accessibilityIdentifier("customService.categoryField")
             }
             fieldRow("onb.service.price") {
-                TextField(text: $priceText, prompt: .prompt("onb.service.pricePrompt")) { Text("onb.service.price") }
-                    .keyboardType(.decimalPad)
-                    .foregroundStyle(PriceInput(priceText, locale: locale).isInvalid ? Palette.coralText : Palette.ink)
+                PriceField(
+                    text: $priceText, label: "onb.service.price", prompt: "onb.service.pricePrompt",
+                    isInvalid: PriceInput(priceText, locale: locale).isInvalid
+                )
                     .accessibilityIdentifier("customService.priceField")
             }
             fieldRow("onb.service.duration") {

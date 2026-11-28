@@ -66,11 +66,10 @@ struct ServicesStepView: View {
             .accessibilityIdentifier("onboarding.services.durationMenu")
             // "Optional", not "R$ 0,00": a zero price read as free (D115).
             LabeledFieldRow(label: "onb.firstService.priceLabel") {
-                TextField(text: $priceText, prompt: .prompt("onb.firstService.pricePrompt")) {
-                    Text("onb.firstService.price")
-                }
-                .keyboardType(.decimalPad)
-                .foregroundStyle(parsedPrice.isInvalid ? Palette.coralText : Palette.ink)
+                PriceField(
+                    text: $priceText, label: "onb.firstService.price", prompt: "onb.firstService.pricePrompt",
+                    isInvalid: parsedPrice.isInvalid
+                )
                 .onChange(of: priceText) { viewModel.setPrice(parsedPrice.amount, of: service) }
                 .accessibilityIdentifier("onboarding.services.priceField")
             }

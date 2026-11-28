@@ -85,11 +85,10 @@ struct AddOnEditorSheet: View {
                     .accessibilityIdentifier("addOnEditor.nameField")
                 }
                 LabeledFieldRow(label: "onb.service.price") {
-                    TextField(text: $draft.priceText, prompt: .prompt("onb.service.pricePrompt")) {
-                        Text("onb.service.price")
-                    }
-                    .keyboardType(.decimalPad)
-                    .foregroundStyle(isPriceInvalid ? Palette.coralText : Palette.ink)
+                    PriceField(
+                        text: $draft.priceText, label: "onb.service.price", prompt: "onb.service.pricePrompt",
+                        isInvalid: isPriceInvalid
+                    )
                     .accessibilityIdentifier("addOnEditor.priceField")
                 }
                 LabeledFieldRow(label: "addOns.editor.extraTime") {

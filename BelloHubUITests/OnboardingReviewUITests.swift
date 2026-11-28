@@ -57,6 +57,11 @@ final class OnboardingReviewUITests: XCTestCase {
             area.tap()
             XCTAssertTrue(app.keyboards.firstMatch.waitToExist(timeout: 5), "\(locale): the area field took no focus")
             area.typeText("Zona Sul")
+            // The bar's top is the button's less its 16 pt padding.
+            XCTAssertLessThanOrEqual(
+                area.frame.maxY, bar.frame.minY - 16, "\(locale): the focused area field is under the bar"
+            )
+            save(app, locale, "2c-where-typing")
             app.dismissKeyboard()
             save(app, locale, "2b-where-homes")
             app.tapButton("onboarding.workplace.mode.both")

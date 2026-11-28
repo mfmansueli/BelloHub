@@ -26,7 +26,7 @@ final class PublishUITests: XCTestCase {
         app.tapButton("bookingSettings.chooseAddressButton")
         app.tapButton("shareLink.suggestion.maria-silva")
         let save = app.buttons["shareLink.saveAddressButton"]
-        XCTAssertTrue(waitUntilEnabled(save))
+        XCTAssertTrue(save.waitToBeEnabled(timeout: 5))
         save.tap()
         XCTAssertTrue(app.element("shareLink.notOnline").waitToExist(timeout: 5))
         XCTAssertTrue(app.element("shareLink.linkText").label.hasSuffix("bellohub.app/maria-silva"))
@@ -68,7 +68,7 @@ final class PublishUITests: XCTestCase {
         app.tapButton("bookingSettings.chooseAddressButton")
         app.tapButton("shareLink.suggestion.maria-silva")
         let save = app.buttons["shareLink.saveAddressButton"]
-        XCTAssertTrue(waitUntilEnabled(save))
+        XCTAssertTrue(save.waitToBeEnabled(timeout: 5))
         save.tap()
         app.tapButton("shareLink.goOnlineButton")
         XCTAssertTrue(app.element("shareLink.online").waitToExist(timeout: 10))
@@ -87,13 +87,13 @@ final class PublishUITests: XCTestCase {
         app.tapButton("bookingSettings.chooseAddressButton")
         app.tapButton("shareLink.suggestion.maria-silva")
         let save = app.buttons["shareLink.saveAddressButton"]
-        XCTAssertTrue(waitUntilEnabled(save))
+        XCTAssertTrue(save.waitToBeEnabled(timeout: 5))
         save.tap()
         app.tapButton("shareLink.goOnlineButton")
         XCTAssertTrue(app.element("shareLink.online").waitToExist(timeout: 10))
 
         app.replaceText(inField: "shareLink.addressField", with: "maria-silva-studio")
-        XCTAssertTrue(waitUntilEnabled(save))
+        XCTAssertTrue(save.waitToBeEnabled(timeout: 5))
         save.tap()
         let confirm = app.buttons["shareLink.changeConfirmButton"].firstMatch
         XCTAssertTrue(confirm.waitToExist(timeout: 5), "a live address does not change without a word")
@@ -109,7 +109,7 @@ final class PublishUITests: XCTestCase {
         app.tapButton("bookingSettings.chooseAddressButton")
         app.tapButton("shareLink.suggestion.maria-silva")
         let save = app.buttons["shareLink.saveAddressButton"]
-        XCTAssertTrue(waitUntilEnabled(save))
+        XCTAssertTrue(save.waitToBeEnabled(timeout: 5))
         save.tap()
         XCTAssertTrue(app.element("shareLink.notOnline").waitToExist(timeout: 5))
         // No server: going online fails honestly, and the link stays a preview.
@@ -148,9 +148,5 @@ final class PublishUITests: XCTestCase {
 
     private func waitForLabel(_ element: XCUIElement, containing text: String, timeout: TimeInterval = 8) -> Bool {
         XCUIElement.poll(timeout: timeout) { element.exists && element.label.contains(text) }
-    }
-
-    private func waitUntilEnabled(_ element: XCUIElement, timeout: TimeInterval = 5) -> Bool {
-        XCUIElement.poll(timeout: timeout) { element.exists && element.isEnabled }
     }
 }
