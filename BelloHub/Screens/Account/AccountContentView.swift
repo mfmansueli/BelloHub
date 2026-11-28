@@ -39,6 +39,9 @@ struct AccountContentView: View {
                 factsSection
                 preferencesSection
                 sessionSection
+                #if DEBUG
+                SetupPreviewRow()
+                #endif
             }
             .padding(.horizontal, Spacing.gutter)
             .padding(.top, Spacing.md)
