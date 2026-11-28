@@ -47,12 +47,12 @@ final class CalendarReviewUITests: XCTestCase {
                 app.tapButton("calendar.moreMenu")
                 _ = app.buttons["calendar.blockListButton"].waitToExist(timeout: 5)
                 save(app, "menu-\(mode)-\(locale)")
-                dismissOverlay(app)
+                dismissOverlay(app, rightToLeft: locale == "ar")
 
                 app.tapButton("calendar.monthButton")
                 _ = app.datePickers.firstMatch.waitToExist(timeout: 5)
                 save(app, "month-\(mode)-\(locale)")
-                dismissOverlay(app)
+                dismissOverlay(app, rightToLeft: locale == "ar")
 
                 app.chooseSegment("calendar.modePicker", index: 1)
                 _ = app.element("calendar.week.dayViewButton").waitToExist(timeout: 8)
@@ -95,9 +95,10 @@ final class CalendarReviewUITests: XCTestCase {
 
     // MARK: - Helpers
 
-    /// A menu or a popover closes with a tap outside it: on the title, which does nothing by itself.
-    private func dismissOverlay(_ app: XCUIApplication) {
-        app.coordinate(withNormalizedOffset: CGVector(dx: 0.08, dy: 0.08)).tap()
+    /// A menu or a popover closes with a tap outside it: on the large title, which does nothing by itself. In Arabic
+    /// the title is on the right and the + on the left (a tap there opened New appointment).
+    private func dismissOverlay(_ app: XCUIApplication, rightToLeft: Bool) {
+        app.coordinate(withNormalizedOffset: CGVector(dx: rightToLeft ? 0.92 : 0.08, dy: 0.08)).tap()
         _ = app.element("calendar.modePicker").waitToExist(timeout: 3)
     }
 
