@@ -21,10 +21,20 @@ struct AppleSignInButton: View {
 
     var body: some View {
         SignInWithAppleButton(.continue, onRequest: onRequest, onCompletion: onCompletion)
-            .signInWithAppleButtonStyle(colorScheme == .dark ? .white : .black)
+            .signInWithAppleButtonStyle(Self.isWhite(in: colorScheme) ? .white : .black)
             .frame(height: BelloButtonStyle.standardHeight)
             .clipShape(Capsule())
+            // Apple's button keeps the style it was created with: when the appearance arrives after the first frame
+            // (a dark iPhone, `-uiDark`, a switch while the screen is open) it stayed black on the near-black page.
+            // A new identity per appearance rebuilds it in the right style.
+            .id(colorScheme)
             .accessibilityIdentifier(identifier)
+    }
+
+    /// Apple's rule: the white button on a dark page, the black one on a light page, so its edge always stands out
+    /// (`AppleSignInButtonTests` measures each against `Palette.bg`).
+    static func isWhite(in colorScheme: ColorScheme) -> Bool {
+        colorScheme == .dark
     }
 }
 

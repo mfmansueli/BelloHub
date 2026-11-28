@@ -69,6 +69,25 @@ struct WelcomeFitTests {
         }
     }
 
+    /// Each row's line is one line on the narrowest screen, Bold Text included (the owner's row 2 names the photos
+    /// the record would show, so it must never wrap away from them): the width a row leaves its words on an iPhone SE.
+    @Test("Each row's line holds one line on an iPhone SE, with Bold Text too", arguments: AppLocalization.allCases)
+    func rowLinesHoldOneLine(localization: AppLocalization) {
+        let width = Screen.iPhoneSE.contentWidth - Spacing.touchTarget - Spacing.row
+        for weight in [LegibilityWeight.regular, .bold] {
+            let oneLine = height(of: Text(verbatim: "Ag").font(Typography.footnote), width: width,
+                                 localization: localization, weight: weight)
+            for feature in WelcomeFeature.allCases {
+                let line = height(of: Text(feature.line).font(Typography.footnote), width: width,
+                                  localization: localization, weight: weight)
+                #expect(
+                    line < oneLine * 1.5,
+                    "\(feature.rawValue) in \(localization.rawValue)\(weight == .bold ? ", Bold Text" : ""): wraps"
+                )
+            }
+        }
+    }
+
     // MARK: - Rule
 
     @Test("The record shows only when it fits, and the spare height is shared under it and under the rows")
@@ -107,13 +126,15 @@ struct WelcomeFitTests {
     }
 
     /// The height `view` needs at `width`, at the default text size, in `localization`.
-    private func height(of view: some View, width: CGFloat, localization: AppLocalization) -> CGFloat {
+    private func height(
+        of view: some View, width: CGFloat, localization: AppLocalization, weight: LegibilityWeight = .regular
+    ) -> CGFloat {
         FontRegistry.registerAll()
         let localized = view
             .environment(\.locale, localization.locale)
             .environment(\.layoutDirection, localization == .ar ? .rightToLeft : .leftToRight)
             .environment(\.dynamicTypeSize, .large)
-            .environment(\.legibilityWeight, .regular)
+            .environment(\.legibilityWeight, weight)
         let controller = UIHostingController(rootView: localized)
         return controller.sizeThatFits(in: CGSize(width: width, height: CGFloat.infinity)).height
     }

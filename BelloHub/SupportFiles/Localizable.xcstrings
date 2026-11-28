@@ -185012,91 +185012,91 @@
       }
     },
     "onb.welcome.feature.visits.line" : {
-      "comment" : "Welcome screen (1.1, before sign-in), addressed to the professional (pt-BR você, pt-PT without você, de du, tr siz, id kamu; nothing agrees in gender with her). Feature row 2 of 4, the one secondary line under the title: each visit keeps what she did, and the app shows when the client is due back (glossary \"follow-up\": pt-BR retorno). Organizer words only: what she recorded, never a clinical judgment. DM Sans 13, ONE line in 279 pt (iPhone SE, measured by a unit test; about 40 Latin characters). Nothing the title already says.",
+      "comment" : "Welcome screen (1.1, before sign-in), addressed to the professional (pt-BR você, pt-PT without você, de du, tr siz, id kamu; nothing agrees in gender with her). Feature row 2 of 4, the one secondary line under the title: each visit keeps its photos (before and after), what she did, and the client's next follow-up (glossary \"follow-up\": pt-BR retorno). Owner: photos come first, because on an iPhone SE the sample card's photos line steps aside and this is the only mention. Organizer words only: what she recorded, never a clinical judgment. DM Sans 13, ONE line in 279 pt, also with Bold Text (iPhone SE, measured by a unit test; about 40 Latin characters). Nothing the title already says.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ما تم إنجازه وموعد المتابعة."
+            "value" : "الصور، وما تم إنجازه، وموعد المتابعة التالية."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Jede Behandlung und wann es weitergeht."
+            "value" : "Fotos, Behandlungen und Folgetermin."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "What you did and when they're due back."
+            "value" : "Photos, what you did, the next follow-up."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "What you did and when they're due back."
+            "value" : "Photos, what you did, the next follow-up."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lo que hiciste y cuándo le toca volver."
+            "value" : "Fotos, lo que hiciste y el seguimiento."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lo que hiciste y cuándo le toca volver."
+            "value" : "Fotos, lo que hiciste y el seguimiento."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lo que hiciste y cuándo le toca volver."
+            "value" : "Fotos, lo que hiciste y el seguimiento."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ce qui a été fait et le prochain suivi."
+            "value" : "Photos, soins réalisés et prochain suivi."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपने क्या किया और फ़ॉलो-अप कब है।"
+            "value" : "फ़ोटो, क्या किया गया और अगला फ़ॉलो-अप।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apa yang dikerjakan dan kapan kembali."
+            "value" : "Foto, apa yang dikerjakan, tindak lanjut."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cosa hai fatto e quando richiamare."
+            "value" : "Foto, cosa hai fatto, il prossimo richiamo."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "O que foi feito e o próximo retorno."
+            "value" : "Fotos, o que foi feito e o próximo retorno."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "O que foi feito e o próximo seguimento."
+            "value" : "Fotos, o que foi feito e o seguimento."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Yapılan işlemler ve takip zamanı."
+            "value" : "Fotoğraflar, yapılanlar ve sonraki takip."
           }
         }
       }

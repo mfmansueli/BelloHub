@@ -18,6 +18,11 @@ never redrawn.
   `BelloButtonStyle.standardHeight` (52 pt); `AppleSignInSection` (Welcome, Sign in, Session expired) and
   `DeleteAccountSheet` use it; `SolidStyle` reads the same constant.
 - **Icon**: `Icon.record` (`person.text.rectangle`).
+- **Review fixes (coordinator, 2026-11-28):** the Apple capsule is white on the dark page and black on the light one in
+  every place (it was black on the near-black page: Apple's button keeps its first style, so it now rebuilds per
+  appearance), with a 3:1 edge test against `bg`; row 2's line names photos ("Photos, what you did, the next
+  follow-up.", pt-BR "Fotos, o que foi feito e o próximo retorno.") and every row line is tested to hold one line on
+  an iPhone SE with Bold Text, in all 14 localizations.
 - **Words**: new batch `Config/Locale/strings/w5-welcome.json` (copywriter: English master and pt-BR; translator: all
   other localizations); German `onb.apple.usePhone` is now "Mit Telefonnummer anmelden" (the old one wrapped to two
   lines). Removed keys: onb.welcome.today, .pill, .tagline, .subtitle, .getStarted, .sample.service1, .lastVisit,
@@ -32,7 +37,8 @@ never redrawn.
 |---|---|---|
 | Fits on one plane, record shown, 390 x 844, 14 localizations, phone on/off | `WelcomeFitTests` | pass |
 | Rows fit without scrolling on SE, record steps aside, 14 localizations | `WelcomeFitTests` | pass |
-| Apple capsule = primary height (52 pt), with and without Reduce Transparency | `AppleSignInButtonTests` | pass |
+| Apple capsule = primary height (52 pt), with and without Reduce Transparency; white on dark, black on light, edge 3:1 vs `bg` in 4 appearances | `AppleSignInButtonTests` | pass |
+| Every row line one line on SE, regular and Bold Text, 14 localizations | `WelcomeFitTests` | pass |
 | Headline, rows, buttons on one plane in VO order; record not read; AX3 scrolls, last row clears the buttons | `WelcomeUITests` on iPhone 17e (390 x 844) | pass |
 | Accessibility audit pt-BR, en, de, ar, dark and light | `OnboardingAuditUITests/testWelcomeInDarkAndLight` | pass |
 | Apple flows still work (Welcome, Session expired, Delete account) | `AppleSignInUITests`, `SessionExpiredUITests`, `AccountUITests/testDeletingAnAppleAccountConfirmsWithApple`, `LaunchUITests` | pass |

@@ -382,8 +382,9 @@ only pick a level. No screen builds a button look by hand (no fonts, fills or ca
   `SwipeDeleteButton` (red fill, no role on the swipe, see "Swipe action fills").
 - **Chips are choices, not actions:** `.belloChip(selected:)` keeps its capsule look.
 - **Sign in with Apple (D114):** one component, `AppleSignInButton` (`Screens/Shared/AppleSignIn/`): Apple's own
-  `SignInWithAppleButton` (label, logo, localization and right to left stay the system's; black on light, white on
-  dark) clipped to a capsule at `BelloButtonStyle.standardHeight` (52 pt, the primary glass height), so it sits in the
+  `SignInWithAppleButton` (label, logo, localization and right to left stay the system's; white on the dark page,
+  black on the light one, rebuilt when the appearance changes because Apple's button keeps the style it was created
+  with; its edge is 3:1 or more against `bg` in every appearance) clipped to a capsule at `BelloButtonStyle.standardHeight` (52 pt, the primary glass height), so it sits in the
   button hierarchy as the screen's primary action. Welcome, Sign in, Session expired and Delete account use it
   (`AppleSignInSection` adds the error line under it); no screen draws its own (`AppleSignInButtonTests`).
 - The Design Catalog's Buttons section shows every level enabled, disabled, loading, at the glove size and with Reduce
@@ -1639,7 +1640,8 @@ area: `AgendaToast` (Calendar, Appointment and its sheets, Visits to close), `Tr
   `footnote` / `ink2`), the real `BrandLockup` (mark and the two-line "bello / hub", 40 pt), the headline "Your
   calendar, with each client's record." (`screenTitle`, `ink`), four `ListRowContent` rows with the Home cards' rose
   icon tile (44 pt at the default size, `Radius.control`, `roseWash` / `roseDeepText`, glyph 17 pt): Every client, remembered
-  (`Icon.record`), Visit after visit (`Icon.history`), Today's calendar (`Icon.calendar`), Clients book themselves
+  (`Icon.record`), Visit after visit with "Photos, what you did, the next follow-up." (`Icon.history`; it names the
+  photos because on an iPhone SE the record steps aside), Today's calendar (`Icon.calendar`), Clients book themselves
   (`Icon.link`); titles `bodyStrong`, lines `footnote`. Sign in with Apple (`AppleSignInButton`, the screen's one
   primary) and "Use phone number instead" (`.belloSecondary`, only when the build can send a code) are pinned under
   them on `bg` (`WelcomeActions`).
