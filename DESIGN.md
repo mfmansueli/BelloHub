@@ -403,7 +403,9 @@ only pick a level. No screen builds a button look by hand (no fonts, fills or ca
   button hierarchy as the screen's primary action. Welcome, Sign in, Session expired and Delete account use it
   (`AppleSignInSection` adds the error line under it); no screen draws its own (`AppleSignInButtonTests`). Apple's
   label cannot hold a spinner, so while the step it started works (Apple answered, the server has not yet)
-  `AppleSignInProgress` stands in its place at the same height: nothing moves, nothing can be tapped twice.
+  `AppleSignInProgress` stands in its place: the same capsule, size and color (`AppleButtonPalette`: white on dark,
+  black on light) with a spinner in the button's ink at its center (21:1, `AppleSignInButtonTests`); nothing moves,
+  nothing can be tapped twice, and the other way in on the screen ("Use phone number instead", Send, "Not now") waits.
 - The Design Catalog's Buttons section shows every level enabled, disabled, loading, at the glove size and with Reduce
   Transparency, and a shared row idle and loading.
 - **The booking pages use the same levels (D109):** `web/src/components/Button.tsx` (`Button`, `LinkButton`,

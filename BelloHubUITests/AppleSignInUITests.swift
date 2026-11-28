@@ -13,17 +13,29 @@ final class AppleSignInUITests: XCTestCase {
         continueAfterFailure = false
     }
 
-    /// Apple answered, the server has not yet (3 s here, `-uiSlowAuth`): the button gives way to a spinner at once, so
-    /// she sees it working and cannot tap twice, and the setup opens when the sign-in ends.
+    /// Apple answered, the server has not yet (3 s here, `-uiSlowAuth`): the capsule stays where it was, in its own
+    /// color, with a spinner inside, so she sees it working and cannot tap twice; the phone way in waits; the setup
+    /// opens when the sign-in ends. Dark and light.
     func testTheAppleButtonShowsItIsWorkingUntilTheSignInEnds() {
-        let app = XCUIApplication.launchedForUITests(arguments: ["-uiSlowAuth", "-uiDark"])
+        for appearance in ["dark", "light"] {
+            let app = XCUIApplication.launchedForUITests(
+                arguments: ["-uiSlowAuth"] + (appearance == "dark" ? ["-uiDark"] : [])
+            )
+            let button = app.buttons["signIn.appleButton"]
+            XCTAssertTrue(button.waitToExist(timeout: 5))
+            let before = button.frame
 
-        app.createAccountWithApple()
+            app.createAccountWithApple()
 
-        XCTAssertTrue(app.element("signIn.appleButton.progress").waitToExist(timeout: 1), "no busy state")
-        XCTAssertFalse(app.buttons["signIn.appleButton"].exists, "the button can be tapped again while it works")
-        keepScreenshot(app, named: "appleSignIn-working-dark")
-        XCTAssertTrue(app.staticTexts["onboarding.about.title"].waitToExist(timeout: 10))
+            let working = app.element("signIn.appleButton.progress")
+            XCTAssertTrue(working.waitToExist(timeout: 1), "no busy state (\(appearance))")
+            XCTAssertFalse(button.exists, "the button can be tapped again while it works")
+            XCTAssertEqual(working.frame, before, "the capsule moved or changed size (\(appearance))")
+            XCTAssertFalse(app.buttons["welcome.phoneButton"].isEnabled, "the phone way in races the Apple sign-in")
+            keepScreenshot(app, named: "appleSignIn-working-\(appearance)")
+            XCTAssertTrue(app.staticTexts["onboarding.about.title"].waitToExist(timeout: 10))
+            app.terminate()
+        }
     }
 
     func testAppleSignInPrefillsTheNameAndReachesHome() {

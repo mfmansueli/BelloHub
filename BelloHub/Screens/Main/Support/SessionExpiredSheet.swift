@@ -35,6 +35,7 @@ struct SessionExpiredSheet: View {
                     AppleSignInSection(viewModel: appleSignIn, identifier: "sessionExpired.appleButton")
                     Button(action: onNotNow) { Text("sessionExpired.notNow") }
                         .buttonStyle(.belloTertiary)
+                        .disabled(appleSignIn.isWorking)
                         .accessibilityIdentifier("sessionExpired.notNowButton")
                 }
                 .padding(Spacing.gutter)
