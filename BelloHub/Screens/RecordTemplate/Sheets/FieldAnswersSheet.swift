@@ -48,6 +48,7 @@ struct FieldAnswersSheet: View {
                                     Text("common.remove")
                                 }
                                 .tint(SwipePalette.destructive)
+                                .accessibilityIdentifier("recordTemplate.answers.removeAction.\(answer)")
                             }
                             // Remove (the swipe's twin) and Move up / down in the long-press menu (AX-M).
                             .reorderActions(

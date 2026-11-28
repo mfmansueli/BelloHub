@@ -187,7 +187,7 @@ A Delete that asks first is `SwipeDeleteButton` on every list (swipe and its lon
 destructive role, because with the role the system list drops the row before her answer and a Cancel left the list
 without a row the data still had (the next update stopped the app; `DeleteSwipeCancelUITests`). A delete that removes
 at once (a client's preferences, suggested answers) keeps the role. `check-ui-patterns.py` rule 7 fails the role on a
-swipe that asks.
+swipe that asks. The question it raises opens from the row (`anchor: .row` and `confirmationRow`, rule 8).
 
 ### Icons (`Icon`)
 
@@ -389,9 +389,22 @@ only pick a level. No screen builds a button look by hand (no fonts, fills or ca
   system ✓, `Button(role: .confirm)` in `.confirmationAction`, as Apple's apps do in iOS 26. The system gives them
   their spoken names; identifiers and keyboard shortcuts are unchanged. Toolbar icon buttons are system glass, never a
   custom background. `SheetHeader` (sheets with no navigation bar) uses the round glass close button.
-- **Destructive actions always confirm** (a `confirmationDialog` or an alert; undoable ones may use an Undo toast), and
+- **Destructive actions always confirm** (a confirmation dialog or an alert; undoable ones may use an Undo toast), and
   every destructive item in a dialog, alert or menu has `role: .destructive`; a swipe Delete that asks first is
   `SwipeDeleteButton` (red fill, no role on the swipe, see "Swipe action fills").
+- **A question opens next to what asked (owner, 2026-11-28).** On iOS 26 a confirmation dialog is a popover whose
+  arrow points at the view it is attached to; on Account it sat on the `ScrollView` and "Sign out of Bello Hub?"
+  pointed at the middle of the screen. Every question is `anchoredConfirmation` (`DesignSystem/Components`), or a
+  `...Dialog` built on it (`deletionDialog`, `discardChangesDialog`, the per-item deletion dialogs), attached to the
+  control that asks: the button or row, the toolbar button, the ellipsis `Menu` when a menu item asks, the bar's own
+  button (`RequestAnswerBar`'s Decline), `SheetHeader`'s close button (`closeQuestion:`). A question raised by a
+  swipe, a long-press item or the edit-mode minus (their button is gone when it shows) is handed down to the list
+  with `anchor: .row` (or `.row(\Item.name)` for a list keyed by words), and each row marks itself with
+  `confirmationRow(id)`, so the arrow points at the row being deleted; `ChoiceListView` marks its rows by the option's
+  id. A question that follows an action (Register the visit now? after Mark completed) opens from the button she
+  tapped. `check-ui-patterns.py` rule 8 fails a `.confirmationDialog` outside `AnchoredConfirmation.swift`, a question
+  on a screen, list, card or stack, and a swipe-Delete list whose rows are not marked; `ConfirmationAnchorUITests`
+  (`assertAnchored`) checks Sign out, a client's Delete data, Language and region's Cancel and a Services swipe.
 - **Chips are choices, not actions:** `.belloChip(selected:)` keeps its capsule look.
 - **Sign in with Apple (D114):** one component, `AppleSignInButton` (`Screens/Shared/AppleSignIn/`): Apple's own
   `SignInWithAppleButton` (label, logo, localization and right to left stay the system's; white on the dark page,

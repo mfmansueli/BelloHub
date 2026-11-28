@@ -1,7 +1,12 @@
 #!/usr/bin/env python3
 """Fails when a layout-round fix is undone anywhere in the app (owner, 2026-11-28: every improvement covers every
 screen). Each rule names the shared piece to use instead. Run by check-warnings.sh; run alone with
-scripts/check-ui-patterns.sh."""
+scripts/check-ui-patterns.sh.
+
+Rules: 1 destructive swipe tint (SwipePalette), 2 focus ring (.fieldBorder), 3 circle photo (Avatar), 4 menu picker
+(MenuRow), 5 word after a Spacer (ListRowContent / LabelValueLayout), 6 segmented picker (SegmentedChoiceRow), 7 swipe
+Delete that asks (SwipeDeleteButton), 8 question next to what asked (anchoredConfirmation, anchor: .row,
+confirmationRow)."""
 import pathlib
 import re
 import sys

@@ -61,9 +61,12 @@ final class ConfirmationAnchorUITests: XCTestCase {
         app.choose("languageRegion.region.DE", from: "languageRegion.regionRow")
         let cancel = app.buttons["languageRegion.cancelButton"]
         XCTAssertTrue(cancel.waitToExist(timeout: 5), "no Cancel after a change")
+        // The popover takes the toolbar button's place, so its frame is read before the tap.
+        waitUntilStill(cancel)
+        let cancelFrame = cancel.frame
         cancel.tap()
         XCTAssertTrue(app.buttons["languageRegion.discardButton"].firstMatch.waitToExist(timeout: 5), "no question")
-        assertAnchored(app, to: cancel, named: "anchor-discard")
+        assertAnchored(app, to: cancel, seenAt: cancelFrame, named: "anchor-discard")
     }
 
     func testDeletingAServiceBySwipeAsksFromItsRow() {
