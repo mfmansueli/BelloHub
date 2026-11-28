@@ -34,7 +34,7 @@
  "recordTemplate.required.title": "Needed to finalise",
  "recoveryKey.error.notRecognized.title": "Not recognised",
  "registration.limit.explainer": "Your first 10 client registrations are free. Deleted clients still count towards this limit.",
- "reuseVisit.intro": "Choose what to copy into the new visit. You review everything before finalising it.",
+ "reuseVisit.intro": "Choose what to copy. You review it all before finalising.",
  "services.delete.waitlist": {
   "one": "%lld person on your waiting list asked for it and stays on the list.",
   "other": "%lld people on your waiting list asked for it and stay on the list."
@@ -47,7 +47,7 @@
  "treatmentFlow.error.organize": "Your words could not be organised. They are kept as notes you can edit.",
  "treatmentFlow.organizing.title": "Organising your record",
  "treatmentFlow.review.badge": "Organised by AI, on this iPhone",
- "visitDetail.draft.message": "Everything is saved. Finalise it when you're done; the 24-hour lock starts then.",
+ "visitDetail.draft.message": "Saved. Finalise it when you're done; the 24-hour lock starts then.",
  "visitDetail.status.draft": "Draft · saved as you go, not finalised yet",
  "visitDetail.status.locked": "Finalised and locked · changes are logged corrections",
  "visitDetail.status.open": "Finalised · editable for %@",

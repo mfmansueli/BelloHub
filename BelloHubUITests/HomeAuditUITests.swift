@@ -47,7 +47,7 @@ final class HomeAuditUITests: XCTestCase {
     private func auditFollowUps(_ app: XCUIApplication, tag: String) throws {
         app.scrollToTop()
         app.scrollToAndTap(prefix: "home.reachOut.open")
-        XCTAssertTrue(app.element("followUps.subtitle").waitToExist(timeout: 10), "\(tag) queue")
+        XCTAssertTrue(app.element("followUps.screen").waitToExist(timeout: 10), "\(tag) queue")
         XCTAssertTrue(app.elements(prefix: "followUps.row.").firstMatch.waitToExist(timeout: 10),
                       "\(tag) queue has rows")
         try audit(app, "\(tag) queue")
@@ -62,7 +62,7 @@ final class HomeAuditUITests: XCTestCase {
         XCTAssertTrue(app.element("clientMessage.form").waitToExist(timeout: 10), "\(tag) client message")
         try audit(app, "\(tag) client message")
         app.tapButton("clientMessage.closeButton")
-        XCTAssertTrue(app.element("followUps.subtitle").waitToExist(timeout: 5))
+        XCTAssertTrue(app.element("followUps.screen").waitToExist(timeout: 5))
         app.goBack()
         XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 5))
     }

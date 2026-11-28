@@ -480,22 +480,6 @@
    "دون زيارة"
   ],
   [
-   "consent.visit.note",
-   "Consent sheet: under the visit picker",
-   "Optional. A visit's record never depends on a document.",
-   "Opcional. O registro de um atendimento nunca depende de um documento.",
-   "Opcional. O registo de um atendimento nunca depende de um documento.",
-   "Opcional. El registro de una visita nunca depende de un documento.",
-   "Opcional. El registro de una visita nunca depende de un documento.",
-   "Facoltativo. La scheda trattamento non dipende mai da un documento.",
-   "Facultatif. La fiche d'une visite ne dépend jamais d'un document.",
-   "Optional. Der Eintrag eines Besuchs hängt nie von einem Dokument ab.",
-   "İsteğe bağlı. Bir ziyaretin kaydı hiçbir zaman bir belgeye bağlı değildir.",
-   "Opsional. Catatan kunjungan tidak pernah bergantung pada dokumen.",
-   "वैकल्पिक। किसी विज़िट का रिकॉर्ड कभी किसी दस्तावेज़ पर निर्भर नहीं होता।",
-   "اختياري. لا يعتمد سجل الزيارة أبدًا على مستند."
-  ],
-  [
    "clientRecord.documents.sharing.withClient",
    "Documents: %lld is how many photos the client can see",
    "Photos the client can see: %lld",
@@ -562,18 +546,18 @@
   [
    "clientRecord.documents.portfolio.note",
    "Documents: rule for portfolio photos",
-   "Only photos you mark one by one, and only with a signed photo consent. Nothing else from the record goes with them.",
-   "Só as fotos que você marca uma a uma, e só com consentimento de foto assinado. Nada mais da ficha vai junto.",
-   "Só as fotografias que marca uma a uma, e só com consentimento de fotografia assinado. Nada mais da ficha vai com elas.",
-   "Solo las fotos que marcas una por una, y solo con un consentimiento de fotos firmado. Nada más de la ficha va con ellas.",
-   "Solo las fotos que marcas una por una, y solo con un consentimiento de fotos firmado. Nada más de la ficha va con ellas.",
-   "Solo le foto che segni una per una, e solo con un consenso foto firmato. Nient'altro della scheda le accompagna.",
-   "Seulement les photos que vous marquez une par une, et seulement avec un consentement photo signé. Rien d'autre du dossier ne les accompagne.",
-   "Nur Fotos, die du einzeln markierst, und nur mit unterschriebener Foto-Einwilligung. Nichts anderes aus der Akte geht mit.",
-   "Yalnızca tek tek işaretlediğiniz fotoğraflar ve yalnızca imzalı fotoğraf onamıyla. Dosyadan başka hiçbir şey onlarla gitmez.",
-   "Hanya foto yang kamu tandai satu per satu, dan hanya dengan persetujuan foto yang ditandatangani. Tidak ada isi berkas lain yang ikut.",
-   "सिर्फ़ वे फ़ोटो जिन्हें आप एक-एक करके चुनें, और सिर्फ़ हस्ताक्षरित फ़ोटो सहमति के साथ। रिकॉर्ड का और कुछ साथ नहीं जाता।",
-   "فقط الصور التي يتم تحديدها واحدةً تلو الأخرى، وفقط بموافقة تصوير موقّعة. لا يرافقها أي شيء آخر من السجل."
+   "Only photos you mark, with a signed photo consent. Nothing else from the record goes with them.",
+   "Só as fotos que você marcar, com consentimento de foto assinado. Nada mais da ficha vai junto.",
+   "Só as fotografias que marcar, com consentimento de fotografia assinado. Nada mais da ficha vai com elas.",
+   "Solo las fotos que marques, con un consentimiento de foto firmado. Nada más de la ficha va con ellas.",
+   "Solo las fotos que marques, con un consentimiento de foto firmado. Nada más de la ficha va con ellas.",
+   "Solo le foto che contrassegni, con un consenso per le foto firmato. Nient’altro della scheda le accompagna.",
+   "Uniquement les photos que vous marquez, avec un consentement pour les photos signé. Rien d’autre du dossier ne les accompagne.",
+   "Nur Fotos, die du markierst, mit unterschriebener Fotoeinwilligung. Nichts anderes aus der Akte geht mit.",
+   "Yalnızca işaretlediğiniz fotoğraflar, imzalı fotoğraf onamıyla. Dosyadan başka hiçbir şey onlarla gitmez.",
+   "Hanya foto yang kamu tandai, dengan persetujuan foto yang ditandatangani. Tidak ada isi berkas lain yang ikut.",
+   "सिर्फ़ वे फ़ोटो जिन्हें आप चुनें, फ़ोटो की हस्ताक्षरित सहमति के साथ। रिकॉर्ड का और कुछ साथ नहीं जाता।",
+   "فقط الصور المحددة، وبموافقة موقّعة على التصوير. لا يرافقها أي شيء آخر من السجل."
   ],
   [
    "visitForm.required",

@@ -278,8 +278,7 @@ struct ClientKnowledgeView: View {
         LocalizedStringResource(
             "clientKnowledge.intro",
             defaultValue: """
-            What you want to remember about \(BidiIsolate.wrap(viewModel.firstName)), in your own words. \
-            Only you see this.
+            About \(BidiIsolate.wrap(viewModel.firstName)), in your own words.
             """
         ).localized(in: locale)
     }
@@ -288,7 +287,7 @@ struct ClientKnowledgeView: View {
         LocalizedStringResource(
             "clientKnowledge.footer",
             defaultValue: """
-            Shown to you before every appointment. Never shared with \(BidiIsolate.wrap(viewModel.firstName)).
+            Shown to you before each appointment, never to \(BidiIsolate.wrap(viewModel.firstName)).
             """
         ).localized(in: locale)
     }

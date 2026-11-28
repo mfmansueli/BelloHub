@@ -89,7 +89,7 @@ struct FollowUpReasonText {
             let when = moment(at)
             return text(LocalizedStringResource(
                 "followUpQueue.delivery.opened",
-                defaultValue: "Conversation opened \(when). Opening WhatsApp does not confirm the message was sent."
+                defaultValue: "Chat opened \(when). That doesn't confirm it was sent."
             ))
         case .markedSentByHer(let at):
             let when = moment(at)

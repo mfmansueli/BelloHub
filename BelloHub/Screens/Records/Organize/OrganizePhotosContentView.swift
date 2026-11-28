@@ -46,9 +46,7 @@ struct OrganizePhotosContentView: View {
         } else {
             ScrollView {
                 VStack(alignment: .leading, spacing: Spacing.md) {
-                    Text("organizePhotos.intro")
-                        .font(Typography.meta)
-                        .foregroundStyle(Palette.ink2)
+                    ScreenIntro("organizePhotos.intro")
                     if let message = viewModel.errorMessage {
                         ErrorNotice(message: message, actionTitle: "recordHistory.error.dismiss",
                                     action: { Task { await viewModel.loadAsync() } })
