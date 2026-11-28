@@ -11,7 +11,7 @@ import SwiftUI
 /// view keeps to its own axis), and right-to-left languages lay the pages out from the right by themselves.
 /// `position` is the page at the middle of the view (setting it shows that page); `onSettle` hears the page a swipe
 /// came to rest on, once the finger is up and the page has stopped, so a swipe she takes back changes nothing.
-/// Generic: the caller gives the page ids and draws each page.
+/// Only the page shown is in the accessibility tree. Generic: the caller gives the page ids and draws each page.
 struct PagedScroller<ID: Hashable, Page: View>: View {
     let pages: [ID]
     @Binding var position: ID?
@@ -38,6 +38,9 @@ struct PagedScroller<ID: Hashable, Page: View>: View {
                 ForEach(pages, id: \.self) { id in
                     page(id)
                         .containerRelativeFrame(fillsHeight ? [.horizontal, .vertical] : .horizontal)
+                        // Only the page shown is read: VoiceOver never wanders into a neighbour drawn off screen (it
+                        // turns pages with the scroll view's three-finger swipe, or the screen's own actions).
+                        .accessibilityHidden(id != position)
                 }
             }
             .scrollTargetLayout()

@@ -143,8 +143,13 @@ final class CalendarUITests: XCTestCase {
         let picker = app.datePickers.firstMatch
         XCTAssertTrue(picker.waitToExist(timeout: 5), "the month calendar did not open")
         let day = Self.saoPaulo.component(.day, from: today) == 15 ? 16 : 15
-        let dayButton = picker.buttons.matching(NSPredicate(format: "label ENDSWITH %@", " \(day)")).firstMatch
-        XCTAssertTrue(dayButton.waitToExist(timeout: 5), "no day \(day) in the month calendar")
+        // The day's button says its date in the language's order ("Sunday, November 15", "Sunday 15 November").
+        let dayButton = picker.buttons.matching(NSPredicate(format: "label MATCHES %@", "(.*\\D)?\(day)(\\D.*)?"))
+            .firstMatch
+        XCTAssertTrue(
+            dayButton.waitToExist(timeout: 5),
+            "no day \(day) in the month calendar: \(picker.debugDescription.prefix(2_000))"
+        )
         dayButton.tap()
         XCTAssertTrue(picker.waitToVanish(timeout: 5), "the month calendar stayed open")
         XCTAssertTrue(

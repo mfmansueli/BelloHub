@@ -93,9 +93,13 @@ struct VisitBlock: View {
                     // D116: a timeline block has no room for the "Home visit" word, so its symbol (the chip's own,
                     // `StatusPalette.place`) stands after the time; the VoiceOver label says the word.
                     if appointment.isHomeVisit { homeVisitSymbol(style) }
+                    // "Remember" follows the time only where it fits whole: a narrow column (overlapping visits)
+                    // keeps the time and drops the mark, which VoiceOver still reads with the note.
                     if reminder != nil {
-                        Spacer(minLength: Spacing.xs)
-                        RememberChip()
+                        ViewThatFits(in: .horizontal) {
+                            RememberChip()
+                            Color.clear.frame(width: 0, height: 0)
+                        }
                     }
                 }
                 // The amber badge sits in the top corner: the mark keeps clear of it.
