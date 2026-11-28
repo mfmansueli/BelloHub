@@ -46052,43 +46052,43 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Deine Kundschaft sieht das Foto aus deinem Profil. Ohne Foto sieht sie deine Initialen."
+            "value" : "Deine Kundschaft sieht dein Profilfoto. Ohne Foto sieht sie deine Initialen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Clients see the photo from your avatar. Without one, they see your initials."
+            "value" : "Clients see your profile photo. Without one, they see your initials."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Clients see the photo from your avatar. Without one, they see your initials."
+            "value" : "Clients see your profile photo. Without one, they see your initials."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tus clientes ven la foto de tu perfil. Sin foto, ven tus iniciales."
+            "value" : "Tus clientes ven tu foto de perfil. Sin foto, ven tus iniciales."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tus clientes ven la foto de tu perfil. Sin foto, ven tus iniciales."
+            "value" : "Tus clientes ven tu foto de perfil. Sin foto, ven tus iniciales."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tus clientes ven la foto de tu perfil. Sin foto, ven tus iniciales."
+            "value" : "Tus clientes ven tu foto de perfil. Sin foto, ven tus iniciales."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vos clients voient la photo de votre profil. Sans photo, ils voient vos initiales."
+            "value" : "Vos clients voient votre photo de profil. Sans photo, ils voient vos initiales."
           }
         },
         "hi" : {
@@ -46106,19 +46106,19 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "I clienti vedono la foto del tuo profilo. Senza foto, vedono le tue iniziali."
+            "value" : "I clienti vedono la tua foto profilo. Senza foto, vedono le tue iniziali."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Os clientes veem a foto do seu perfil. Sem foto, veem suas iniciais."
+            "value" : "Os clientes veem sua foto de perfil. Sem foto, veem suas iniciais."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Os clientes veem a fotografia do seu perfil. Sem fotografia, veem as suas iniciais."
+            "value" : "Os clientes veem a sua fotografia de perfil. Sem fotografia, veem as suas iniciais."
           }
         },
         "tr" : {
@@ -46142,7 +46142,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mein Foto auf meiner Buchungsseite zeigen"
+            "value" : "Mein Foto auf meiner Buchungsseite anzeigen"
           }
         },
         "en" : {

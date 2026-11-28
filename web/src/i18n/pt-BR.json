@@ -62,7 +62,7 @@
     "other": "+{count} acompanhantes"
   },
   "bk2.guests.title": "Quantas pessoas vão?",
-  "bk2.noMatch": "Nenhum serviço corresponde a “{query}”.",
+  "bk2.noMatch": "Nenhum serviço encontrado para “{query}”.",
   "bk2.search": "Buscar serviços",
   "bk2.pick": "Escolha um serviço para continuar.",
   "bk2.pickError": "Escolha um serviço primeiro.",
