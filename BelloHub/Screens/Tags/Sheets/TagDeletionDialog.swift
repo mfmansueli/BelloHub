@@ -27,6 +27,7 @@ private struct TagDeletionDialog: ViewModifier {
             Button(role: .destructive) { onConfirm(tag) } label: { Text("tags.delete.confirm") }
                 .accessibilityIdentifier("tags.deleteConfirmButton")
             Button(role: .cancel) {} label: { Text("common.cancel") }
+                .accessibilityIdentifier("deletionDialog.cancelButton")
         } message: { tag in
             message(for: tag)
         }

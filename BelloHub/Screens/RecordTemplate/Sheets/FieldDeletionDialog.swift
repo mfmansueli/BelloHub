@@ -27,6 +27,7 @@ private struct FieldDeletionDialog: ViewModifier {
             Button(role: .destructive) { onConfirm(field) } label: { Text("fieldEditor.delete.confirm") }
                 .accessibilityIdentifier("recordTemplate.deleteConfirmButton")
             Button(role: .cancel) {} label: { Text("common.cancel") }
+                .accessibilityIdentifier("deletionDialog.cancelButton")
         } message: { _ in
             Text("fieldEditor.delete.message")
         }

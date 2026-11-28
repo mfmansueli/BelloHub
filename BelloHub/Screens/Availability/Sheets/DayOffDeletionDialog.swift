@@ -20,6 +20,7 @@ struct DayOffDeletionDialog: ViewModifier {
             Button(role: .destructive) { onDelete(dayOff) } label: { Text("availability.dayOffSheet.delete") }
                 .accessibilityIdentifier("availability.dayOff.deleteConfirmButton")
             Button(role: .cancel) {} label: { Text("common.cancel") }
+                .accessibilityIdentifier("deletionDialog.cancelButton")
         } message: { _ in
             Text("availability.dayOff.deleteConfirm.message")
         }
