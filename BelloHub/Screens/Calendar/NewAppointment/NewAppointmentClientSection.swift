@@ -5,7 +5,7 @@
 
 import SwiftUI
 
-/// Who the visit is for (D110): up to three recent clients as one-tap shortcuts until one is chosen, then one Client
+/// Who the visit is for (D108): up to three recent clients as one-tap shortcuts until one is chosen, then one Client
 /// row (with her avatar once chosen) that pushes the searchable list of every client, "New client" first.
 struct NewAppointmentClientSection: View {
     @Bindable var viewModel: NewAppointmentViewModel

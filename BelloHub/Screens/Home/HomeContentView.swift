@@ -263,7 +263,7 @@ struct HomeContentView: View {
                 ForEach(HomeBlockIDs.shown(digest.restOfToday, limit: HomeBlockIDs.restShown)) { visit in
                     HomeVisitRow(visit: visit, formatters: formatters).motionRow()
                 }
-                // D110: three visits at most; the whole day is Calendar's.
+                // D108: three visits at most; the whole day is Calendar's.
                 if HomeBlockIDs.showsSeeAll(count: digest.restOfToday.count, limit: HomeBlockIDs.restShown) {
                     Button { navigation?.openCalendar(on: now) } label: {
                         HomeCountRow(

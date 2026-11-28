@@ -15,7 +15,7 @@ struct EditAppointmentContent: View {
     private let settings: CalendarSettings
     private let onChangeTime: () -> Void
 
-    /// "New service" and "New add-on" on the pushed lists (D110).
+    /// "New service" and "New add-on" on the pushed lists (D108).
     @State private var addsService = false
     @State private var addsAddOn = false
     @Environment(\.dismiss) private var dismiss
@@ -97,7 +97,7 @@ struct EditAppointmentContent: View {
     private var serviceSection: some View {
         Section {
             if viewModel.canChangeService {
-                // D110: one row that pushes the list of her services, "New service" first.
+                // D108: one row that pushes the list of her services, "New service" first.
                 ChoiceLink(
                     title: LocalizedStringResource("appointmentEdit.service"), value: chosenServiceName,
                     identifier: "appointmentEdit.servicePicker", isListRow: true
@@ -145,7 +145,7 @@ struct EditAppointmentContent: View {
         if showsAddOns {
             Section {
                 if viewModel.canChangeExtras {
-                    // D110: one row with a short summary; the add-ons are ticked on their own list.
+                    // D108: one row with a short summary; the add-ons are ticked on their own list.
                     ChoiceLink(
                         title: LocalizedStringResource("newAppointment.section.addOns"), value: chosenAddOnsSummary,
                         placeholder: LocalizedStringResource("choice.none", defaultValue: "None"),
@@ -265,7 +265,7 @@ struct EditAppointmentContent: View {
     }
 }
 
-// MARK: - Choice lists (D110)
+// MARK: - Choice lists (D108)
 
 extension EditAppointmentContent {
     private var chosenServiceName: String? {

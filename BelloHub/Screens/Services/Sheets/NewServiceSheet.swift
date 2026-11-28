@@ -5,7 +5,7 @@
 
 import SwiftUI
 
-/// "New service" on any pushed service list (D110): the Services editor, opened in place over the form she is filling.
+/// "New service" on any pushed service list (D108): the Services editor, opened in place over the form she is filling.
 /// What it saves is handed back, so the caller chooses it and she never has to look for it.
 struct NewServiceSheet: View {
     let onCreated: (Service) -> Void

@@ -180,7 +180,7 @@ final class SessionPlanViewModel {
         }
     }
 
-    /// "New service" on the pushed list (D110): the service just created is offered and chosen.
+    /// "New service" on the pushed list (D108): the service just created is offered and chosen.
     func serviceWasCreated(_ service: Service) {
         if !services.contains(where: { $0.id == service.id }) { services.append(service) }
         selectService(service.id)

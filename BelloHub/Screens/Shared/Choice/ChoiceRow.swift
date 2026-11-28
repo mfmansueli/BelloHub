@@ -5,7 +5,7 @@
 
 import SwiftUI
 
-/// The form row of a choice made on its own screen (D110, DESIGN.md "Choice pattern"): the title, the current choice
+/// The form row of a choice made on its own screen (D108, DESIGN.md "Choice pattern"): the title, the current choice
 /// (or "Choose" in the secondary ink when there is none) and the forward chevron, like a row of Settings or Calendar's
 /// event form. `leading` adds the client's avatar. At the accessibility text sizes the value moves under the title.
 /// The label of `ChoiceLink`, which carries its spoken name.

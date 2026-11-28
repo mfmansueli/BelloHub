@@ -5,7 +5,7 @@
 
 import SwiftUI
 
-/// "New add-on" on any pushed add-on list (D110): the Add-ons editor, opened in place; what it saves is handed back so
+/// "New add-on" on any pushed add-on list (D108): the Add-ons editor, opened in place; what it saves is handed back so
 /// the caller adds it to the visit.
 struct NewAddOnSheet: View {
     let onCreated: (AddOn) -> Void

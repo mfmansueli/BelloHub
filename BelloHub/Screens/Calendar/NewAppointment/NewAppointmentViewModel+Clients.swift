@@ -20,7 +20,7 @@ extension NewAppointmentViewModel {
         return clients.first { $0.id == visit.clientID }?.name
     }
 
-    /// Up to three one-tap shortcuts above the Client row, only until a client is chosen (D110).
+    /// Up to three one-tap shortcuts above the Client row, only until a client is chosen (D108).
     var recentClients: [Client] {
         guard clientID == nil else { return [] }
         return RecentClients.pick(clients: clients, appointments: recentVisits, now: now())

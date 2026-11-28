@@ -5,7 +5,7 @@
 
 import SwiftUI
 
-/// Every line of "Today", pushed from "See all" on Home's card (D110): the same rows, all of them.
+/// Every line of "Today", pushed from "See all" on Home's card (D108): the same rows, all of them.
 struct HomePendingListView: View {
     let pending: HomePending
     let row: (HomePending.Item) -> HomePendingRow

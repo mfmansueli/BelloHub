@@ -9,7 +9,7 @@ import SwiftUI
 /// time of the treatment, which can be earlier than today when she writes an old visit. A future time is not offered.
 struct VisitDetailsCard: View {
     @Bindable var viewModel: TreatmentFlowViewModel
-    /// "New service" on the pushed list (D110).
+    /// "New service" on the pushed list (D108).
     @State private var addsService = false
 
     var body: some View {
@@ -54,7 +54,7 @@ struct VisitDetailsCard: View {
             .accessibilityElement(children: .combine)
             .accessibilityIdentifier("visitForm.service")
         } else {
-            // D110: one row at the flow's glove size (56 pt) that pushes her services, "New service" first.
+            // D108: one row at the flow's glove size (56 pt) that pushes her services, "New service" first.
             ChoiceLink(
                 title: LocalizedStringResource("visitForm.service"),
                 value: viewModel.service?.name ?? viewModel.names.serviceFallback,

@@ -5,7 +5,7 @@
 
 import Foundation
 
-/// What the form row of a multiple choice shows (D110): nothing chosen, the names when they are few ("Brow
+/// What the form row of a multiple choice shows (D108): nothing chosen, the names when they are few ("Brow
 /// lamination + Tint"), or only how many once the names would no longer fit one glance ("3 tags"). The caller words
 /// the count with its own plural string. Pure.
 enum ChoiceSummary: Equatable, Sendable {

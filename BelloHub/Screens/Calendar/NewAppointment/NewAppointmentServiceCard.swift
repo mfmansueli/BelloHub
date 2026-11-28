@@ -5,7 +5,7 @@
 
 import SwiftUI
 
-/// What the visit is (D110): one card of rows. Service and Add-ons push their lists ("New service" and "New add-on"
+/// What the visit is (D108): one card of rows. Service and Add-ons push their lists ("New service" and "New add-on"
 /// first, a new one comes back chosen); the visit type, three fixed options, is the native menu; the total duration
 /// closes the card.
 struct NewAppointmentServiceCard: View {

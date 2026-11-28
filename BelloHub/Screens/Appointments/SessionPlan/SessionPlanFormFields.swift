@@ -9,7 +9,7 @@ import SwiftUI
 /// before the plan, her notes and the rebook reminder. Every number is hers; the steppers only start somewhere.
 struct SessionPlanFormFields: View {
     @Bindable var viewModel: SessionPlanViewModel
-    /// "New service" on the pushed list (D110).
+    /// "New service" on the pushed list (D108).
     @State private var addsService = false
     @Environment(\.locale) private var locale
 
@@ -36,7 +36,7 @@ struct SessionPlanFormFields: View {
 
     // MARK: - Service
 
-    /// D110: one row that pushes her services ("No service" and "New service" on the list); with none yet, the list
+    /// D108: one row that pushes her services ("No service" and "New service" on the list); with none yet, the list
     /// is where she adds the first.
     private var servicePicker: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {

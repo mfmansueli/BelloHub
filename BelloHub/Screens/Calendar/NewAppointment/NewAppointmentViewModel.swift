@@ -333,12 +333,12 @@ extension NewAppointmentViewModel {
         serviceID = id
     }
 
-    /// The add-ons as the multiple choice list reads and writes them (D110).
+    /// The add-ons as the multiple choice list reads and writes them (D108).
     func setAddOns(_ ids: Set<UUID>) {
         addOnIDs = ids.intersection(Set(addOns.map(\.id)))
     }
 
-    /// "New service" on the pushed list (D110): reads the services again and chooses the one just created, if any.
+    /// "New service" on the pushed list (D108): reads the services again and chooses the one just created, if any.
     func servicesDidChange() async {
         guard let repository = vault.repository,
               let loaded = try? await repository.services().filter(\.isActive) else { return }

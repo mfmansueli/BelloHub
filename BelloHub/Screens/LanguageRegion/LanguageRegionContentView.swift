@@ -32,15 +32,15 @@ struct LanguageRegionContentView: View {
                 Text("languageRegion.subtitle").font(Typography.body).foregroundStyle(Palette.ink2)
                 notices
                 AppLanguageSection()
-                regionSection
+                RegionSection(viewModel: viewModel)
                 TimeZoneSection(options: viewModel.timeZoneOptions, selection: timeZoneBinding)
-                languageSection
+                BusinessLanguageSection(viewModel: viewModel)
                 setsSection
-                currencySection
+                CurrencySection(viewModel: viewModel)
                 weekSection
                 messagesSection
                 wordsSection
-                pageLanguagesSection
+                PageLanguagesSection(viewModel: viewModel)
             }
             .padding(.horizontal, Spacing.gutter)
             .padding(.top, Spacing.md)
@@ -94,45 +94,6 @@ struct LanguageRegionContentView: View {
         }
     }
 
-    /// The region presets as selectable rows, the chosen one ticked.
-    private var regionSection: some View {
-        SettingsSection(title: "languageRegion.section.region") {
-            ListCard(dividerInset: 72) {
-                ForEach(viewModel.presets) { preset in
-                    RegionPresetRow(preset: preset, isSelected: preset.code == viewModel.draft.regionCode) {
-                        viewModel.choose(preset)
-                    }
-                }
-            }
-        }
-    }
-
-    /// The language of her messages and page, apart from the region (a Spanish speaker in the United States).
-    private var languageSection: some View {
-        SettingsSection(
-            title: "languageRegion.section.language", subtitle: "languageRegion.section.language.subtitle"
-        ) {
-            ListCard(dividerInset: Spacing.md) {
-                HStack(spacing: Spacing.row) {
-                    Text("languageRegion.language").font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                    Picker(selection: languageBinding) {
-                        ForEach(AppLocalization.allCases) { localization in
-                            Text(verbatim: localization.nativeName).tag(localization)
-                        }
-                    } label: {
-                        Text("languageRegion.language")
-                    }
-                    .pickerStyle(.menu)
-                    .tint(Palette.roseText)
-                    .accessibilityIdentifier("languageRegion.languageMenu")
-                }
-                .padding(.horizontal, Spacing.md)
-                .padding(.vertical, Spacing.sm)
-            }
-        }
-    }
-
     private var setsSection: some View {
         SettingsSection(title: "languageRegion.section.sets") {
             ListCard(dividerInset: Spacing.md) {
@@ -148,31 +109,6 @@ struct LanguageRegionContentView: View {
                     .accessibilityElement(children: .combine)
                     .accessibilityIdentifier(row.key)
                 }
-            }
-        }
-    }
-
-    private var currencySection: some View {
-        SettingsSection(
-            title: "languageRegion.section.currency", subtitle: "languageRegion.section.currency.subtitle"
-        ) {
-            ListCard(dividerInset: Spacing.md) {
-                HStack(spacing: Spacing.row) {
-                    Text("languageRegion.currency").font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                    Picker(selection: currencyBinding) {
-                        ForEach(viewModel.currencyOptions, id: \.self) { code in
-                            Text(verbatim: currencyLabel(code)).tag(code)
-                        }
-                    } label: {
-                        Text("languageRegion.currency")
-                    }
-                    .pickerStyle(.menu)
-                    .tint(Palette.roseText)
-                    .accessibilityIdentifier("languageRegion.currencyMenu")
-                }
-                .padding(.horizontal, Spacing.md)
-                .padding(.vertical, Spacing.sm)
             }
         }
     }
@@ -237,34 +173,7 @@ struct LanguageRegionContentView: View {
         }
     }
 
-    /// Every localization as a switch; the business language is on and cannot be switched off.
-    private var pageLanguagesSection: some View {
-        SettingsSection(
-            title: "languageRegion.section.pageLanguages", subtitle: "languageRegion.section.pageLanguages.subtitle"
-        ) {
-            ListCard(dividerInset: Spacing.md) {
-                ForEach(AppLocalization.allCases) { localization in
-                    ToggleRow(
-                        title: localization.nativeName,
-                        subtitle: localization == viewModel.draft.localization
-                            ? String(interface: LocalizedStringResource("languageRegion.pageLanguage.business")) : nil,
-                        isOn: Binding(
-                            get: { viewModel.isOnPage(localization) },
-                            set: { _ in viewModel.togglePageLanguage(localization) }
-                        ),
-                        identifier: "languageRegion.pageLanguage.\(localization.rawValue)"
-                    )
-                    .disabled(localization == viewModel.draft.localization)
-                }
-            }
-        }
-    }
-
     // MARK: - Bindings
-
-    private var languageBinding: Binding<AppLocalization> {
-        Binding(get: { viewModel.draft.localization }, set: { viewModel.choose($0) })
-    }
 
     private var timeZoneBinding: Binding<String> {
         Binding(get: { viewModel.draft.timeZoneID }, set: { viewModel.setTimeZone($0) })
@@ -274,20 +183,11 @@ struct LanguageRegionContentView: View {
         Binding(get: { viewModel.draft.clientTerm }, set: { viewModel.setClientTerm($0) })
     }
 
-    private var currencyBinding: Binding<String> {
-        Binding(get: { viewModel.draft.currencyCode }, set: { viewModel.setCurrency($0) })
-    }
-
     private var weekStartBinding: Binding<Int> {
         Binding(get: { viewModel.weekConfig.firstWeekday }, set: { viewModel.setFirstWeekday($0) })
     }
 
     private var clockBinding: Binding<Bool> {
         Binding(get: { viewModel.weekConfig.use24Hour }, set: { viewModel.setUse24Hour($0) })
-    }
-
-    private func currencyLabel(_ code: String) -> String {
-        let name = locale.localizedString(forCurrencyCode: code) ?? code
-        return "\(code) · \(name)"
     }
 }

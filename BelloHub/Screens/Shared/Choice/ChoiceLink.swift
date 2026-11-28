@@ -5,7 +5,7 @@
 
 import SwiftUI
 
-/// A choice among many, or among her own growing data (D110): one `ChoiceRow` that pushes `destination` (usually a
+/// A choice among many, or among her own growing data (D108): one `ChoiceRow` that pushes `destination` (usually a
 /// `ChoiceListView`) on the stack it sits in, a sheet's own stack included. VoiceOver reads "Client, Maria Silva,
 /// button": the title, then the choice as shown, the words Voice Control answers to (WCAG 2.5.3).
 struct ChoiceLink<Leading: View, Destination: View>: View {

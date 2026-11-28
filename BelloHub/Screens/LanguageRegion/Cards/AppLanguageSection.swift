@@ -6,8 +6,9 @@
 import SwiftUI
 
 /// The first section of Language and region: the language of the app itself (routine-a item 1), apart from the
-/// language of her messages and page. Applied at once, without Save: it is a setting of this iPhone, not of the
-/// business, and every open screen follows it.
+/// language of her messages and page. One row that pushes "Same as iPhone" and the fourteen localizations (D108).
+/// Applied at once, without Save: it is a setting of this iPhone, not of the business, and every open screen
+/// follows it.
 struct AppLanguageSection: View {
     @Environment(InterfaceLanguageService.self) private var interfaceLanguage
     @Environment(\.locale) private var locale
@@ -17,34 +18,53 @@ struct AppLanguageSection: View {
             title: "languageRegion.section.appLanguage", subtitle: "languageRegion.section.appLanguage.subtitle"
         ) {
             ListCard(dividerInset: Spacing.md) {
-                MenuRow(title: "languageRegion.language", selection: selection, value: chosenName) {
-                    Text("languageRegion.appLanguage.system").tag(InterfaceLanguage.system)
-                    ForEach(AppLocalization.allCases) { localization in
-                        Text(verbatim: localization.nativeName).tag(InterfaceLanguage.fixed(localization))
-                    }
+                ChoiceLink(
+                    title: LocalizedStringResource("languageRegion.language"), value: chosenName,
+                    identifier: "languageRegion.appLanguageMenu"
+                ) {
+                    list
                 }
-                .accessibilityIdentifier("languageRegion.appLanguageMenu")
-                .padding(.horizontal, Spacing.md)
             }
             FooterNote(text: "languageRegion.appLanguage.system.note", icon: .info)
                 .padding(.top, Spacing.xs)
         }
     }
 
-    /// The chosen language as the menu lists it.
+    /// "Same as iPhone" is the list's none row: no language of its own.
+    private var list: some View {
+        ChoiceListView(
+            title: LocalizedStringResource("languageRegion.language"),
+            options: LanguageChoiceOptions.make(locale: locale),
+            selection: .single(selection),
+            idPrefix: "languageRegion.appLanguage",
+            noneTitle: systemName
+        )
+    }
+
+    private var systemName: String {
+        LocalizedStringResource("languageRegion.appLanguage.system").resolved(in: locale)
+    }
+
+    /// The chosen language as the list shows it.
     private var chosenName: String {
         switch interfaceLanguage.choice {
-        case .system: LocalizedStringResource("languageRegion.appLanguage.system").resolved(in: locale)
+        case .system: systemName
         case .fixed(let localization): localization.nativeName
         }
     }
 
-    private var selection: Binding<InterfaceLanguage> {
-        Binding(get: { interfaceLanguage.choice }, set: { interfaceLanguage.choose($0) })
+    private var selection: Binding<AppLocalization?> {
+        Binding(
+            get: {
+                if case .fixed(let localization) = interfaceLanguage.choice { return localization }
+                return nil
+            },
+            set: { localization in interfaceLanguage.choose(localization.map(InterfaceLanguage.fixed) ?? .system) }
+        )
     }
 }
 
 #Preview {
-    ScrollView { AppLanguageSection().padding() }
+    NavigationStack { ScrollView { AppLanguageSection().padding() } }
         .environment(InterfaceLanguageService(defaults: .standard, systemDefaults: nil))
 }

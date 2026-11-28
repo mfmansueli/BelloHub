@@ -5,7 +5,7 @@
 
 import SwiftUI
 
-/// The screen a `ChoiceLink` pushes (D110, DESIGN.md "Choice pattern"), like the lists Calendar and Settings push
+/// The screen a `ChoiceLink` pushes (D108, DESIGN.md "Choice pattern"), like the lists Calendar and Settings push
 /// from a form row: "New …" first when the caller can create one in place, an optional "None" row, then every option
 /// with a check mark on the chosen ones. One choice returns to the form as soon as it is made, a new item made from
 /// "New …" included; several stay until Done. The system search appears once the list is long

@@ -14,7 +14,7 @@ enum HomeBlockIDs {
     static let recordsShown = 3
     /// How many visits to close Home lists before "See all".
     static let toCloseShown = 3
-    /// How many of today's pending lines Home lists before "See all" (D110: a card never grows without end).
+    /// How many of today's pending lines Home lists before "See all" (D108: a card never grows without end).
     static let pendingShown = 3
     /// How many visits of the rest of today Home lists before "See all", which opens the day in Calendar.
     static let restShown = 3

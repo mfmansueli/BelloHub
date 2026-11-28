@@ -5,7 +5,7 @@
 
 import SwiftUI
 
-/// The body of the New appointment sheet, short and fixed (D110): the Client row (recent clients above it until one
+/// The body of the New appointment sheet, short and fixed (D108): the Client row (recent clients above it until one
 /// is chosen), the plan when she has one, the card of Service, Add-ons, Visit type and Duration, guests, when. Each
 /// choice among many pushes its own list on this sheet's stack. Warnings appear under the time; an occupied time asks
 /// her to choose another.
@@ -17,7 +17,7 @@ struct NewAppointmentContent: View {
     /// Services opened from "No active services": the sheet is not a dead end for a new professional.
     @State private var showsServices = false
     @State private var agendaSheet: AgendaSheet?
-    /// "New service" and "New add-on" on the pushed lists: the editors of Services, opened in place (D110).
+    /// "New service" and "New add-on" on the pushed lists: the editors of Services, opened in place (D108).
     @State private var addsService = false
     @State private var addsAddOn = false
     @State private var asksDiscard = false

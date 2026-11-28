@@ -8,7 +8,7 @@ import SwiftUI
 /// "What clients see" (routine item 10): the times her booking page would offer on a sample day, recomputed on the
 /// phone as she changes any rule above (`SlotPreviewBuilder`, the same `FreeSlotsCalculator` as the page; no server
 /// call). The times shown first are chips; the other bookable ones are one line, as behind "Show all times" on her
-/// page. One row pushes the list of the services previewed (D110). The chips are not buttons: nothing here books
+/// page. One row pushes the list of the services previewed (D108). The chips are not buttons: nothing here books
 /// anything.
 struct SlotPreviewSection: View {
     let viewModel: BookingSettingsViewModel

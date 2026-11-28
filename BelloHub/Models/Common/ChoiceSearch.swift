@@ -5,7 +5,7 @@
 
 import Foundation
 
-/// When a pushed choice list (`ChoiceListView`, D110) offers the system search, and what a query matches. One owner
+/// When a pushed choice list (`ChoiceListView`, D108) offers the system search, and what a query matches. One owner
 /// for every list of her own data (services, add-ons, products, tags, templates, countries); the client lists keep
 /// `ClientSearch`, which also reads phones and tags. Pure.
 enum ChoiceSearch {

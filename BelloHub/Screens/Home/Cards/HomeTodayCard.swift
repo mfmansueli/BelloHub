@@ -7,7 +7,7 @@ import SwiftUI
 
 /// "Today" on Home (routine-a item 4): what needs her today, each row one tap from its action
 /// (`HomePendingRow`). Three lines at most (`HomeBlockIDs.pendingShown`), then "See all (N)", which pushes the full
-/// list, as the records and reach-out cards do (D110).
+/// list, as the records and reach-out cards do (D108).
 struct HomeTodayCard: View {
     let pending: HomePending
     let formatters: Formatters

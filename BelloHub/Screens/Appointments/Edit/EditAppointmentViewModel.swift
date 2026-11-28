@@ -219,7 +219,7 @@ final class EditAppointmentViewModel {
         if addOnIDs.contains(id) { addOnIDs.remove(id) } else { addOnIDs.insert(id) }
     }
 
-    /// The add-ons as the pushed multiple choice list reads and writes them (D110).
+    /// The add-ons as the pushed multiple choice list reads and writes them (D108).
     func setAddOns(_ ids: Set<UUID>) {
         guard canChangeExtras else { return }
         addOnIDs = ids.intersection(Set(availableAddOns.map(\.addOnID)))
