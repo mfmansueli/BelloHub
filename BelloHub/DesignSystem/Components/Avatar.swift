@@ -23,7 +23,7 @@ struct Avatar: View {
                 colors: [pair.start, pair.end], startPoint: .topLeading, endPoint: .bottomTrailing
             ))
             if let photo {
-                photo.resizable().scaledToFill().clipShape(Circle())
+                photo.resizable().scaledToFill()
             } else {
                 Text(verbatim: Initials.make(from: name, locale: locale))
                     .font(initialsFont)
@@ -32,7 +32,13 @@ struct Avatar: View {
             }
         }
         .frame(width: size, height: size)
-        .overlay { Circle().strokeBorder(Color.white.opacity(0.7), lineWidth: 1.5).padding(1.5) }
+        // Clipped after the frame (owner, 2026-11-28): a photo scaled to fill is larger than the circle, and clipping it
+        // before the frame let a tall or wide photo spill past the circle's edge.
+        .clipShape(Circle())
+        // The inner ring belongs to the initials' gradient; on a photo it read as a second circle inside the picture.
+        .overlay {
+            if photo == nil { Circle().strokeBorder(Color.white.opacity(0.7), lineWidth: 1.5).padding(1.5) }
+        }
         .accessibilityIgnoresInvertColors()
         .accessibilityHidden(true)
     }
