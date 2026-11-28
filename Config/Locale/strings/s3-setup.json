@@ -161,18 +161,18 @@
   [
    "onb.profession.subtitle",
    "Setup step: profession subtitle.",
-   "Choose everything that applies. Bello Hub adapts to how you work.",
-   "Escolha tudo o que se aplica. O Bello Hub se adapta ao seu jeito de trabalhar.",
-   "Escolha tudo o que se aplica. O Bello Hub adapta-se à sua forma de trabalhar.",
-   "Elige todo lo que corresponda. Bello Hub se adapta a tu forma de trabajar.",
-   "Elige todo lo que corresponda. Bello Hub se adapta a tu forma de trabajar.",
-   "Scegli tutto ciò che ti riguarda. Bello Hub si adatta al tuo modo di lavorare.",
-   "Choisissez tout ce qui vous correspond. Bello Hub s'adapte à votre façon de travailler.",
-   "Wähle alles, was zutrifft. Bello Hub passt sich deiner Arbeitsweise an.",
-   "Geçerli olan her şeyi seçin. Bello Hub çalışma şeklinize uyum sağlar.",
-   "Pilih semua yang sesuai. Bello Hub menyesuaikan dengan cara kerja kamu.",
-   "जो भी लागू हो सब चुनें। Bello Hub आपके काम के तरीक़े के हिसाब से ढल जाता है।",
-   "يمكن اختيار كل ما ينطبق. يتكيّف Bello Hub مع طريقة عملك."
+   "Choose all that apply. Bello Hub adapts to your work.",
+   "Escolha tudo o que se aplica. O Bello Hub se adapta ao seu trabalho.",
+   "Escolha tudo o que se aplica. O Bello Hub adapta-se ao seu trabalho.",
+   "Elige todo lo que corresponda. Bello Hub se adapta a tu trabajo.",
+   "Elige todo lo que corresponda. Bello Hub se adapta a tu trabajo.",
+   "Scegli tutto ciò che ti riguarda. Bello Hub si adatta al tuo lavoro.",
+   "Choisissez tout ce qui vous correspond. Bello Hub s’adapte à votre métier.",
+   "Wähle alles, was zutrifft. Bello Hub passt sich deiner Arbeit an.",
+   "Geçerli olanların hepsini seçin. Bello Hub işinize uyum sağlar.",
+   "Pilih semua yang sesuai. Bello Hub menyesuaikan dengan pekerjaanmu.",
+   "जो भी लागू हो, सब चुनें। Bello Hub आपके काम के हिसाब से ढल जाता है।",
+   "يمكن اختيار كل ما ينطبق. يتكيّف Bello Hub مع عملك."
   ],
   [
    "onb.services.yourService",
@@ -785,18 +785,18 @@
   [
    "onb.ready.saveError",
    "Setup could not be saved.",
-   "We could not save your workspace. Check that your iPhone has space and try again.",
-   "Não conseguimos salvar o seu espaço. Veja se o iPhone tem espaço e tente de novo.",
-   "Não conseguimos guardar o seu espaço. Verifique se o iPhone tem espaço e tente novamente.",
-   "No pudimos guardar tu espacio. Comprueba que tu iPhone tenga espacio e inténtalo de nuevo.",
-   "No hemos podido guardar tu espacio. Comprueba que tu iPhone tenga espacio e inténtalo de nuevo.",
-   "Non siamo riusciti a salvare il tuo spazio. Controlla che l'iPhone abbia spazio e riprova.",
-   "Nous n'avons pas pu enregistrer votre espace. Vérifiez que votre iPhone a de la place et réessayez.",
-   "Dein Arbeitsbereich konnte nicht gespeichert werden. Prüfe, ob dein iPhone Speicherplatz hat, und versuche es erneut.",
-   "Çalışma alanınız kaydedilemedi. iPhone'unuzda yer olduğundan emin olup tekrar deneyin.",
-   "Ruang kerja kamu tidak dapat disimpan. Pastikan iPhone kamu punya ruang lalu coba lagi.",
-   "आपका वर्कस्पेस सहेजा नहीं जा सका। जाँचें कि iPhone में जगह है और फिर कोशिश करें।",
-   "تعذّر حفظ مساحة عملك. يُرجى التأكد من وجود مساحة على iPhone والمحاولة مرة أخرى."
+   "Couldn't save your workspace. Check your iPhone's storage and try again.",
+   "Não foi possível salvar o seu espaço. Verifique o armazenamento do iPhone e tente de novo.",
+   "Não foi possível guardar o seu espaço. Verifique o armazenamento do iPhone e tente novamente.",
+   "No se pudo guardar tu espacio. Revisa el almacenamiento de tu iPhone e inténtalo de nuevo.",
+   "No se ha podido guardar tu espacio. Revisa el almacenamiento de tu iPhone e inténtalo de nuevo.",
+   "Impossibile salvare il tuo spazio. Controlla la memoria dell’iPhone e riprova.",
+   "Impossible d’enregistrer votre espace. Vérifiez le stockage de votre iPhone et réessayez.",
+   "Dein Arbeitsbereich konnte nicht gespeichert werden. Prüfe den Speicher deines iPhones und versuche es erneut.",
+   "Çalışma alanınız kaydedilemedi. iPhone’unuzun depolama alanını kontrol edip tekrar deneyin.",
+   "Ruang kerja kamu tidak bisa disimpan. Periksa penyimpanan iPhone kamu, lalu coba lagi.",
+   "आपका वर्कस्पेस सहेजा नहीं जा सका। iPhone का स्टोरेज देखें और फिर कोशिश करें।",
+   "تعذّر حفظ مساحة عملك. يُرجى التحقق من سعة التخزين في iPhone والمحاولة مرة أخرى."
   ]
  ]
 }

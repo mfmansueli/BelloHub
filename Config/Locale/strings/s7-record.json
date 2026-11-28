@@ -31,22 +31,6 @@
    "مساعد الذكاء الاصطناعي"
   ],
   [
-   "aiSettings.subtitle",
-   "7.5 subtitle",
-   "It turns your voice into an organized record. You stay in charge.",
-   "Ele transforma sua voz em um registro organizado. Você continua no controle.",
-   "Transforma a sua voz num registo organizado. A decisão é sempre sua.",
-   "Convierte tu voz en un registro ordenado. Tú tienes el control.",
-   "Convierte tu voz en un registro ordenado. Tú tienes el control.",
-   "Trasforma la tua voce in una scheda trattamento ordinata. Hai sempre tu il controllo.",
-   "Il transforme votre voix en un dossier organisé. Vous gardez la main.",
-   "Er macht aus deiner Stimme einen geordneten Eintrag. Du behältst die Kontrolle.",
-   "Sesinizi düzenli bir kayda dönüştürür. Kontrol sizde kalır.",
-   "Mengubah suara kamu menjadi catatan yang tertata. Kamu tetap yang mengendalikan.",
-   "यह आपकी आवाज़ को व्यवस्थित रिकॉर्ड में बदलता है। नियंत्रण आपके हाथ में रहता है।",
-   "يحوّل صوتك إلى سجل منظّم. وتبقين أنتِ المتحكمة."
-  ],
-  [
    "aiSettings.where",
    "7.5 section",
    "Where it runs",
@@ -81,18 +65,18 @@
   [
    "aiSettings.device.detail",
    "7.5 row",
-   "Your voice and notes are organized on the device. Nothing is sent to a server.",
-   "Sua voz e suas anotações são organizadas no aparelho. Nada é enviado a um servidor.",
-   "A sua voz e as suas notas são organizadas no aparelho. Nada é enviado para um servidor.",
-   "Tu voz y tus notas se organizan en el dispositivo. No se envía nada a un servidor.",
-   "Tu voz y tus notas se organizan en el dispositivo. No se envía nada a un servidor.",
-   "La tua voce e le tue note vengono organizzate sul dispositivo. Non viene inviato nulla a un server.",
-   "Votre voix et vos notes sont organisées sur l'appareil. Rien n'est envoyé à un serveur.",
-   "Deine Stimme und Notizen werden auf dem Gerät geordnet. Es wird nichts an einen Server gesendet.",
-   "Sesiniz ve notlarınız cihazda düzenlenir. Hiçbir şey sunucuya gönderilmez.",
-   "Suara dan catatan kamu ditata di perangkat. Tidak ada yang dikirim ke server.",
-   "आपकी आवाज़ और नोट्स डिवाइस पर ही व्यवस्थित होते हैं। सर्वर को कुछ नहीं भेजा जाता।",
-   "يتم تنظيم صوتك وملاحظاتك على الجهاز. لا يُرسل شيء إلى أي خادم."
+   "Your voice and notes are organized here. Nothing goes to a server.",
+   "Sua voz e suas anotações são organizadas aqui. Nada vai para um servidor.",
+   "A sua voz e as suas notas são organizadas aqui. Nada vai para um servidor.",
+   "Tu voz y tus notas se organizan aquí. Nada va a un servidor.",
+   "Tu voz y tus notas se organizan aquí. Nada va a un servidor.",
+   "Voce e note vengono organizzate qui. Nulla va a un server.",
+   "Votre voix et vos notes sont organisées ici. Rien ne part vers un serveur.",
+   "Stimme und Notizen werden hier geordnet. Nichts geht an einen Server.",
+   "Sesiniz ve notlarınız burada düzenlenir. Hiçbir şey sunucuya gitmez.",
+   "Suara dan catatan kamu ditata di sini. Tidak ada yang dikirim ke server.",
+   "आपकी आवाज़ और नोट्स यहीं व्यवस्थित होते हैं। सर्वर को कुछ नहीं जाता।",
+   "يُنظَّم صوتك وملاحظاتك هنا. لا يُرسل شيء إلى أي خادم."
   ],
   [
    "aiSettings.status.ready",
@@ -193,18 +177,18 @@
   [
    "aiSettings.cloud.detail",
    "7.5 cloud row",
-   "Only if this iPhone cannot do it itself. Asks the client first and keeps nothing.",
-   "Só se este iPhone não conseguir sozinho. Pergunta ao cliente antes e não guarda nada.",
-   "Só se este iPhone não o conseguir fazer sozinho. Pergunta primeiro ao cliente e não guarda nada.",
-   "Solo si este iPhone no puede hacerlo por sí mismo. Pregunta primero al cliente y no guarda nada.",
-   "Solo si este iPhone no puede hacerlo por sí mismo. Pregunta primero al cliente y no guarda nada.",
-   "Solo se questo iPhone non riesce da solo. Chiede prima al cliente e non conserva nulla.",
-   "Seulement si cet iPhone ne peut pas le faire seul. Demande d’abord l’accord du client et ne garde rien.",
-   "Nur wenn dieses iPhone es nicht selbst kann. Fragt vorher die betreute Person und speichert nichts.",
-   "Yalnızca bu iPhone kendi başına yapamazsa. Önce müşteriye sorar ve hiçbir şey saklamaz.",
-   "Hanya jika iPhone ini tidak bisa melakukannya sendiri. Meminta izin klien lebih dulu dan tidak menyimpan apa pun.",
-   "केवल तब जब यह iPhone खुद यह न कर सके। पहले क्लाइंट से पूछता है और कुछ सहेजता नहीं।",
-   "فقط إذا لم يستطع هذا الـ iPhone القيام بذلك بنفسه. يُسأل العميل أولًا ولا يُحفظ شيء."
+   "Asks the client first and keeps nothing.",
+   "Pergunta ao cliente antes e não guarda nada.",
+   "Pergunta primeiro ao cliente e não guarda nada.",
+   "Pregunta primero al cliente y no guarda nada.",
+   "Pregunta primero al cliente y no guarda nada.",
+   "Chiede prima al cliente e non conserva nulla.",
+   "Demande d’abord l’accord du client et ne garde rien.",
+   "Fragt vorher die betreute Person und speichert nichts.",
+   "Önce müşteriye sorar ve hiçbir şey saklamaz.",
+   "Meminta izin klien lebih dulu dan tidak menyimpan apa pun.",
+   "पहले क्लाइंट से पूछता है और कुछ सहेजता नहीं।",
+   "يُسأل العميل أولًا ولا يُحفظ شيء."
   ],
   [
    "aiSettings.cloud.notYet",
@@ -225,18 +209,18 @@
   [
    "aiSettings.where.footer",
    "7.5 footer",
-   "If this iPhone cannot do it, you fill the record by hand or dictate it.",
-   "Se este iPhone não conseguir, você preenche o registro à mão ou dita.",
-   "Se este iPhone não conseguir, preenche o registo à mão ou dita-o.",
-   "Si este iPhone no puede, llenas el registro a mano o lo dictas.",
-   "Si este iPhone no puede, rellenas el registro a mano o lo dictas.",
-   "Se questo iPhone non può, compili la scheda trattamento a mano o la detti.",
-   "Si cet iPhone ne peut pas, vous remplissez le dossier à la main ou vous le dictez.",
-   "Wenn dieses iPhone es nicht kann, füllst du den Eintrag von Hand aus oder diktierst ihn.",
-   "Bu iPhone yapamazsa kaydı elle doldurur ya da dikte edersiniz.",
-   "Jika iPhone ini tidak bisa, kamu mengisi catatan secara manual atau mendiktekannya.",
-   "अगर यह iPhone न कर सके, तो आप रिकॉर्ड हाथ से भरते हैं या बोलकर लिखवाते हैं।",
-   "إذا لم يستطع هذا الـ iPhone ذلك، تملئين السجل يدويًا أو تمليه."
+   "If this iPhone can't do it, type or dictate the record yourself.",
+   "Se este iPhone não conseguir, digite ou dite o registro.",
+   "Se este iPhone não conseguir, escreva ou dite o registo.",
+   "Si este iPhone no puede, escribe o dicta el registro.",
+   "Si este iPhone no puede, escribe o dicta el registro.",
+   "Se questo iPhone non ci riesce, scrivi o detta tu la scheda trattamento.",
+   "Si cet iPhone n’y arrive pas, saisissez ou dictez vous-même la fiche de soin.",
+   "Wenn dieses iPhone es nicht kann, tipp oder diktier den Eintrag selbst.",
+   "Bu iPhone yapamazsa kaydı kendiniz yazın ya da dikte edin.",
+   "Jika iPhone ini tidak bisa, ketik atau diktekan catatannya sendiri.",
+   "अगर यह iPhone न कर सके, तो रिकॉर्ड खुद टाइप करें या बोलकर लिखवाएँ।",
+   "إذا تعذّر ذلك على هذا الـ iPhone، يمكن كتابة السجل أو إملاؤه."
   ],
   [
    "aiSettings.how",
@@ -364,7 +348,7 @@
    "Siz incelemeden hiçbir şeyi kaydetmek",
    "Menyimpan apa pun sebelum kamu memeriksanya",
    "आपकी समीक्षा से पहले कुछ भी सहेजना",
-   "حفظ أي شيء قبل أن تراجعيه"
+   "حفظ أي شيء قبل مراجعته"
   ],
   [
    "aiSettings.never.3",
@@ -460,7 +444,7 @@
    "Asistanın kayıt alanlarını söylediklerinizden doldurmasına izin verin",
    "Biarkan asisten mengisi kolom catatan dari ucapan kamu",
    "सहायक को आपकी बातों से रिकॉर्ड फ़ील्ड भरने दें",
-   "السماح للمساعد بملء حقول السجل مما قلتِه"
+   "السماح للمساعد بملء حقول السجل مما قيل"
   ],
   [
    "aiSettings.review.title",
@@ -477,22 +461,6 @@
    "Periksa sebelum menyimpan",
    "सहेजने से पहले समीक्षा",
    "المراجعة قبل الحفظ"
-  ],
-  [
-   "aiSettings.review.detail",
-   "7.5 locked toggle",
-   "Always check the draft first",
-   "Sempre confira o rascunho primeiro",
-   "Confira sempre o rascunho primeiro",
-   "Siempre revisa primero el borrador",
-   "Siempre revisa primero el borrador",
-   "Controlla sempre prima la bozza",
-   "Vérifiez toujours le brouillon d'abord",
-   "Den Entwurf immer zuerst prüfen",
-   "Önce taslağı her zaman kontrol et",
-   "Selalu periksa draf terlebih dahulu",
-   "हमेशा पहले मसौदा जाँचें",
-   "مراجعة المسودة أولًا في كل مرة"
   ],
   [
    "aiSettings.review.locked",
