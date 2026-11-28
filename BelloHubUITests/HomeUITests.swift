@@ -38,29 +38,31 @@ final class HomeUITests: XCTestCase {
         XCTAssertTrue(app.element("followUps.screen").waitToExist(timeout: 5))
     }
 
-    /// HOME-01: on a first day her page is not online; the Home card opens the booking page settings, where Go online
-    /// is, and goes away once the page is live.
+    /// HOME-01, D115: on a first day with no link the Home card says so and opens the booking page settings; once her
+    /// link is saved, the card puts the page online in one tap and goes away.
     func testPageNotOnlineCardOpensTheBookingPageAndLeavesOnceLive() {
         let app = XCUIApplication.launchedForUITests(
             arguments: ["-uiSeed", "onboarded", "-uiHome", "-uiOnline", "fake"]
         )
         XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 10), "Home did not open")
         XCTAssertTrue(app.element("home.pageOffline").waitToExist(timeout: 5), "no card while the page is offline")
-        app.tapButton("home.pageOffline.button")
+        XCTAssertTrue(app.element("home.pageOffline.message").label.contains("link"), "the missing link is not said")
+        app.tapButton("home.pageOffline.openButton")
         XCTAssertTrue(app.element("bookingSettings.notOnline").waitToExist(timeout: 8), "no booking page")
 
-        // Choose the suggested address and go online, as on the booking page settings.
+        // Choose the suggested link and save it, without going online there.
         app.tapButton("bookingSettings.chooseAddressButton")
         app.tapButton("shareLink.suggestion.maria-silva")
         let save = app.buttons["shareLink.saveAddressButton"]
         XCTAssertTrue(save.waitToExist(timeout: 5))
         save.tap()
-        app.tapButton("shareLink.goOnlineButton")
-        XCTAssertTrue(app.element("shareLink.online").waitToExist(timeout: 10))
+        XCTAssertTrue(app.element("shareLink.qr").waitToExist(timeout: 5), "the link was not saved")
 
         app.tab(0).tap()
         XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 5))
-        XCTAssertTrue(app.waitUntilGone(app.element("home.pageOffline")), "the card stayed after going online")
+        app.tapButton("home.pageOffline.button")
+        XCTAssertTrue(app.waitUntilGone(app.element("home.pageOffline"), timeout: 10),
+                      "the card stayed after going online")
     }
 
     func testNewAppointmentIsOneTapAwayAndTheQueueGroupsAClient() {

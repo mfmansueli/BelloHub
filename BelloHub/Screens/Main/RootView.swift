@@ -308,6 +308,7 @@ extension RootView {
                     progress: setupProgress, bookingSetup: bookingSetup, signInPhone: session.user?.phoneE164,
                     signInMethod: session.user?.method,
                     accountCheck: { [publishing] in await publishing.setupAccount(countryCode: $0, locale: $1) },
+                    slugCheck: { [publishing] in try await publishing.repository.isSlugAvailable($0) },
                     toasts: toasts, iCloudSync: { [sync = dependencies.sync] in sync.status.syncsWithAccount },
                     onBookingSetupNotSaved: model.noteBookingSetupNotSaved, onFinished: model.didFinishSetup,
                     onExit: { Task { await model.signOut() } }
@@ -395,6 +396,4 @@ extension RootView {
     }
 }
 
-#Preview {
-    RootView()
-}
+#Preview { RootView() }

@@ -63,8 +63,22 @@ extension XCUIApplication {
     func completeSetup(name: String = "Maria Silva", profession: String = "esthetician") {
         type(name, intoField: "onboarding.about.nameField")
         tapButton("onboarding.about.continueButton")
+        tapButton("onboarding.workplace.continueButton")
         tapButton("onboarding.profession.choice.\(profession)")
         tapButton("onboarding.profession.continueButton")
         tapButton("onboarding.services.continueButton")
+    }
+
+    /// Opens the address search of "Where do you see clients?", types a street and picks the first of the UI-test
+    /// addresses (`UITestAddressSearch`: Rua Augusta, 1200).
+    @MainActor
+    func pickFirstAddress(prefix: String = "onboarding.workplace") {
+        tapButton("\(prefix).addressSearchButton")
+        let search = searchFields.firstMatch
+        XCTAssertTrue(search.waitToExist(timeout: 5), "the address search did not open")
+        search.tap()
+        search.typeText("Rua")
+        tapButton("addressSearch.result.0")
+        XCTAssertTrue(element("\(prefix).address").waitToExist(timeout: 5), "the address was not picked")
     }
 }

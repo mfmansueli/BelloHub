@@ -93,6 +93,9 @@ final class SecondaryTextAuditUITests: XCTestCase {
             capturePages(app, "\(locale)-onboarding-2-about", pages: 2)
             app.type("Maria Silva", intoField: "onboarding.about.nameField")
             app.tapButton("onboarding.about.continueButton")
+            XCTAssertTrue(app.staticTexts["onboarding.workplace.title"].waitToExist(timeout: 5), "\(locale) where")
+            capturePages(app, "\(locale)-onboarding-2b-where", pages: 2)
+            app.tapButton("onboarding.workplace.continueButton")
             XCTAssertTrue(
                 app.buttons["onboarding.profession.choice.esthetician"].waitToExist(timeout: 5), "\(locale) profession"
             )

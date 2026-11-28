@@ -50,13 +50,7 @@ struct TeamView: View {
             ListCard(dividerInset: 72) {
                 ForEach(Self.plans) { plan in
                     HStack(spacing: Spacing.row) {
-                        Image(icon: plan.icon)
-                            .foregroundStyle(Palette.roseDeepText)
-                            .frame(width: Spacing.touchTarget, height: Spacing.touchTarget)
-                            .background(
-                                Palette.roseWash, in: RoundedRectangle(cornerRadius: Radius.control, style: .continuous)
-                            )
-                            .accessibilityHidden(true)
+                        IconTile(icon: plan.icon, tint: .rose)
                         VStack(alignment: .leading, spacing: Spacing.xxs) {
                             Text(plan.title).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
                             Text(plan.subtitle).font(Typography.meta).foregroundStyle(Palette.ink2)

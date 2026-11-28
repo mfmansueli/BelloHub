@@ -124,7 +124,7 @@ struct SignInView: View {
     private var phoneStep: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
             HStack(spacing: Spacing.row) {
-                SignInRegionMenu(region: $viewModel.region, regions: viewModel.regions)
+                CallingCodeMenu(region: $viewModel.region, regions: viewModel.regions)
                 TextField(text: $viewModel.phoneInput, prompt: .prompt("onb.signIn.phone.label")) {
                     Text("onb.signIn.phone.label")
                 }

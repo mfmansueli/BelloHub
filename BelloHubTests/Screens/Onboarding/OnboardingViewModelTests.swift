@@ -64,7 +64,9 @@ struct OnboardingViewModelTests {
 
         model.setDisplayName("Maria")
         model.goNext()
-        #expect(model.step == .profession && model.isMovingForward)
+        #expect(model.step == .workplace && model.isMovingForward)
+        model.goNext()
+        #expect(model.step == .profession, "everything on Where do you see clients is optional")
         model.goNext()
         #expect(model.step == .profession)
 
@@ -139,6 +141,8 @@ struct OnboardingViewModelTests {
         )
         first.setDisplayName("Maria")
         first.goNext()
+        first.setWorkplaceMode(.clientHomes)
+        first.goNext()
         first.toggle(.hair)
         first.goNext()
 
@@ -148,6 +152,7 @@ struct OnboardingViewModelTests {
         )
         #expect(resumed.step == .services)
         #expect(resumed.draft.displayName == "Maria" && resumed.draft.professions == [.hair])
+        #expect(resumed.workplaceMode == .clientHomes)
         #expect(resumed.firstService?.key == "hair.cut")
 
         await resumed.finishAsync()

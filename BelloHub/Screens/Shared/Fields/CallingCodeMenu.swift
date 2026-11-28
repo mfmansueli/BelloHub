@@ -1,15 +1,19 @@
 //
-//  SignInRegionMenu.swift
+//  CallingCodeMenu.swift
 //  BelloHub
 //
 
 import SwiftUI
 
-/// The country calling code next to the phone field: shows "+55" and opens a menu of the countries the product
-/// knows, each with its flag, name and code.
-struct SignInRegionMenu: View {
+/// The country calling code next to a phone field: shows "+55" and opens a menu of the countries the product knows,
+/// each with its flag, name and code. Sign-in and every "WhatsApp for clients" field share it (`PhoneNumberField`).
+struct CallingCodeMenu: View {
     @Binding var region: RegionPreset
     let regions: [RegionPreset]
+    var fill = Palette.surface
+    var identifier = "signIn.countryMenu"
+    /// The height of the field beside it: sign-in's phone field is 56 pt, `BelloTextField` 52 pt.
+    var height: CGFloat = 56
     @Environment(\.locale) private var locale
 
     var body: some View {
@@ -23,17 +27,17 @@ struct SignInRegionMenu: View {
         } label: {
             HStack(spacing: Spacing.xs) {
                 Text(verbatim: "+\(region.callingCode)").font(Typography.bodyStrong)
-                Image(systemName: "chevron.down").iconFont(11, weight: .semibold)
+                Image(icon: .chevronDown).iconFont(11, weight: .semibold)
             }
             .foregroundStyle(Palette.ink)
             .padding(.horizontal, Spacing.md)
-            .frame(minHeight: 56)
-            .background(Palette.surface, in: shape)
+            .frame(minHeight: height)
+            .background(fill, in: shape)
             .fieldBorder(focused: false, in: shape)
         }
         .accessibilityLabel(Text("onb.signIn.countryCode"))
         .accessibilityValue(Text(verbatim: "\(name(of: region.code)) +\(region.callingCode)"))
-        .accessibilityIdentifier("signIn.countryMenu")
+        .accessibilityIdentifier(identifier)
     }
 
     private var shape: RoundedRectangle {

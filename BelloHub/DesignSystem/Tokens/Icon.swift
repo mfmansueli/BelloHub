@@ -19,6 +19,8 @@ enum Icon: String, CaseIterable {
     case forward = "chevron.forward"
     case back = "chevron.backward"
     case chevronUpDown = "chevron.up.chevron.down"
+    /// The calling-code menu of a phone field.
+    case chevronDown = "chevron.down"
     case close = "xmark"
     case key = "key"
     case print = "printer"
@@ -89,6 +91,18 @@ enum Icon: String, CaseIterable {
     case moveUp = "arrow.up"
     case moveDown = "arrow.down"
     case moveToTop = "arrow.up.to.line"
+    /// Where she sees clients (D115): her own place, the client's home (she travels, so a car), or both.
+    case studio = "storefront"
+    case homeVisit = "car"
+    case bothPlaces = "arrow.left.arrow.right"
+    /// Profession tiles (D115), outline like every other symbol here; esthetician, hair and other reuse `sparkle`,
+    /// `scissors` and `ellipsis`.
+    case lash = "eye"
+    case nail = "hand.raised"
+    case makeup = "paintbrush.pointed"
+    case tattoo = "pencil.tip"
+    case barber = "mustache"
+    case massage = "leaf"
 
     var symbolName: String { rawValue }
 }

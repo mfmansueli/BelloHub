@@ -37,6 +37,12 @@ struct PublishProfileRequest: Encodable, Equatable, Sendable {
         /// Her own photo, a `data:image/jpeg;base64,` URI of at most `PagePhoto.maxCharacters` (WEB-1, D109). Nil:
         /// the page shows her initials, and a photo published before goes, because the server replaces the page.
         var photo: String?
+        /// Where she sees clients (D115, w5-onb contract): `studio`, `clientHomes` or `both`. Absent reads as studio.
+        var visitMode: String?
+        /// The area she covers for home visits, at most 80 characters. Absent: none.
+        var serviceArea: String?
+        /// The public city of her place (`BookingSetup.location?.city`); the street stays private.
+        var city: String?
     }
 
     /// The address as `BusinessLocationFormat` writes it: the server and the page print these lines and links as they

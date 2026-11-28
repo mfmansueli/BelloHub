@@ -5,15 +5,18 @@
 
 import SwiftUI
 
-/// "Where you work", pushed from Booking settings (owner, 2026-10-11: the confirmation should say where the place is).
-/// The address in four plain fields and an optional "how to find us" note, who may see it (only clients with a
-/// confirmed booking, the default, or also the booking page), and a live preview of what a client gets, with the two
-/// map links built from the text. Saved with Save, removed with Remove; both publish with her page.
+/// "Where you see clients", pushed from Booking settings (owner, 2026-10-11: the confirmation should say where the
+/// place is; D115: the same choices as the setup). Her place, home visits or both, as cards; for her place the address
+/// (searched, or typed in four plain fields) with an optional "how to find us" note, who may see it (only clients with
+/// a confirmed booking, the default, or also the booking page) and a live preview with the two map links; for home
+/// visits the area she covers. Saved with Save, the address removed with Remove; both publish with her page.
 struct WorkplaceView: View {
     @State private var viewModel: WorkplaceViewModel
     @State private var confirmsRemove = false
+    @State private var showsAddressSearch = false
 
     @Environment(\.locale) private var locale
+    @Environment(\.motionPolicy) private var policy
 
     init(editor: BookingSetupEditor, businessRegion: String, toasts: ToastService? = nil) {
         _viewModel = State(initialValue: WorkplaceViewModel(
@@ -32,19 +35,26 @@ struct WorkplaceView: View {
                     ErrorNotice(message: message, actionTitle: "bookingSetup.dismiss", action: viewModel.dismissError)
                         .accessibilityIdentifier("workplace.saveError")
                 }
-                addressSection
-                visibilitySection
-                previewSection
+                WorkplaceModeCards(selection: viewModel.mode, identifierPrefix: "workplace") { viewModel.mode = $0 }
+                if viewModel.mode.hasPlace {
+                    addressSection
+                    visibilitySection
+                    previewSection
+                }
+                if viewModel.mode.visitsHomes {
+                    ServiceAreaField(text: $viewModel.serviceArea, identifier: "workplace.areaField")
+                }
                 actions
-                FooterNote(text: "workplace.footer", icon: .lock)
+                if viewModel.mode.hasPlace { FooterNote(text: "workplace.footer", icon: .lock) }
             }
+            .animation(policy.allowsFade ? Motion.ease(Motion.Duration.fade) : nil, value: viewModel.mode)
             .padding(.horizontal, Spacing.gutter)
             .padding(.top, Spacing.md)
             .padding(.bottom, Spacing.xl)
         }
         .scrollDismissesKeyboard(.interactively)
         .background(Palette.bg)
-        .navigationTitle(Text("workplace.title"))
+        .navigationTitle(Text("workplace.where.title"))
         .navigationBarTitleDisplayMode(.inline)
         .onAppear { viewModel.appear() }
         .confirmationDialog(
@@ -56,12 +66,18 @@ struct WorkplaceView: View {
         } message: {
             Text("workplace.remove.confirmMessage")
         }
+        .sheet(isPresented: $showsAddressSearch) {
+            AddressSearchSheet(regionCode: viewModel.countryCode) { viewModel.fill($0) }
+        }
     }
 
     // MARK: - Sections
 
     private var addressSection: some View {
         SettingsSection(title: "workplace.section.address") {
+            WorkplaceAddressRow(location: nil, title: nil, note: nil, identifierPrefix: "workplace") {
+                showsAddressSearch = true
+            }
             BelloTextField(
                 title: "workplace.street", text: $viewModel.street, prompt: "workplace.street.prompt",
                 identifier: "workplace.streetField"
@@ -189,7 +205,7 @@ struct WorkplaceView: View {
             // canSave is false while saving too; the loading button keeps its color instead of greying out.
             .disabled(!viewModel.canSave && !viewModel.isSaving)
             .accessibilityIdentifier("workplace.saveButton")
-            if viewModel.stored != nil {
+            if viewModel.stored != nil && viewModel.mode.hasPlace {
                 Button(role: .destructive) { confirmsRemove = true } label: { Text("workplace.remove") }
                     .buttonStyle(.belloDestructive)
                     .accessibilityIdentifier("workplace.removeButton")

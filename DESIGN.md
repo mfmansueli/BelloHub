@@ -345,6 +345,16 @@ Screens:
   (`HomeCountRow`): Today pushes the full list (`HomePendingListView`), the rest of today opens the day in Calendar;
   records (3) and reach-out (2) were already capped. The counts live in `HomeBlockIDs`.
 
+### Setup and where she sees clients (ONB-1, D115, 2026-11-28)
+
+- **`IconTile`** (DesignSystem): the one icon tile of rows and cards: 44 pt (`compactSide` 28 pt in tile cards, beside the 28 pt check), `Radius.control` scaled, tints `rose` / `sage` / `peach` / `neutral`; SF Symbols through `Icon`, outline. `MoreRow`, Quick access, Services, Team, Products, quick replies and the Home cards use it.
+- **`ChoiceCard`** gained a leading icon tile (rose while chosen, neutral otherwise), a short trailing detail ("75 min", at the row's end; the check takes a place only while chosen), and a `.tile` layout for grids (compact tile and check on top, the title in `metaStrong` wrapping between whole words, `WordFitLayout`). Selection: `surface` + `selectionInk` outline + `action` check (scales in with movement, fades otherwise), `Motion.ease(fade)`, `.sensoryFeedback(.selection)`; press shrink from `ChoicePressStyle`.
+- **`ChecklistRow`** + **`ReadinessChecklist`**: the readiness list of Ready and of Booking page (link, where you see clients, services, hours, WhatsApp on Ready). Built on `ListRowContent`: tile (rose when missing), title, value, note; a "Check" `StatusChip` (attention) for suggested hours; the sage check when done; chevron when the row opens something.
+- **`PhoneNumberField`** (country code menu `CallingCodeMenu` + number, 52 pt, `sunken`), **`RegionChoiceRow`** (the region row of Language and region), **`WorkplaceModeCards`**, **`WorkplaceAddressRow`** (a field-like search button, then the picked address with Change), **`ServiceAreaField`** (80 characters, the travel-time line), **`AddressSearchSheet`** (system `searchable` list, Cancel, empty and offline states), **`ProfessionChoiceGrid`**, **`LinkAddressField`** (Share your link and Ready's Change sheet).
+- Setup header: the system glass back button (`.glass`, circle, 44 pt) beside the progress over the four counted steps (About, Where, Profession, Services); Ready has a `SuccessSeal` above its title and no progress.
+- Screens: 1.3a "Where do you see clients?" (new), Ready rewritten (checklist, no import, no tiles), 6.7b "Where you see clients" (cards on top; address, who sees it and the preview only for her place; the area only for home visits), 7.1b Account › Profession (cards, Save in the toolbar), Home first-day card (Put my page online in one tap with a saved link; otherwise "Choose your link…" and Open Booking page).
+- Screenshots: `OnboardingReviewUITests` (dark; `TEST_RUNNER_SCREENSHOT_LOCALES`, `TEST_RUNNER_SCREENSHOT_DIR`).
+
 ### Buttons (BTN-1, D107, 2026-11-28)
 
 One native iOS 26 hierarchy for every screen and state, owned by `BelloButtonStyle` (`DesignSystem/Styles/`); screens

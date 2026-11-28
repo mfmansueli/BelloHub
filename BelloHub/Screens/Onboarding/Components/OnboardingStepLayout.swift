@@ -14,6 +14,8 @@ struct OnboardingStepLayout<Content: View>: View {
     var canContinue = true
     var isWorking = false
     var identifier: String
+    /// The success seal above the title (Ready).
+    var showsSeal = false
     let onContinue: () -> Void
     @ViewBuilder var content: Content
 
@@ -21,6 +23,7 @@ struct OnboardingStepLayout<Content: View>: View {
         ScrollView {
             StaggeredStack(spacing: Spacing.lg) {
                 VStack(alignment: .leading, spacing: Spacing.sm) {
+                    if showsSeal { SuccessSeal(size: 56).padding(.bottom, Spacing.xs) }
                     title
                         .font(Typography.screenTitle)
                         .foregroundStyle(Palette.ink)

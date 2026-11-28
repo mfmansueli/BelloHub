@@ -88,4 +88,40 @@ struct WorkplaceViewModelTests {
         rig.model.street = String(repeating: "a", count: 121)
         #expect(rig.model.isTooLong && !rig.model.canSave)
     }
+
+    @Test("Untouched she works at her place; home visits save the mode and the area without an address (D115)")
+    func homeVisits() async throws {
+        let rig = try await make()
+        #expect(rig.model.mode == .studio && !rig.model.isSaved)
+        rig.model.mode = .clientHomes
+        rig.model.serviceArea = "  Zona Sul  "
+        #expect(rig.model.canSave)
+        #expect(await rig.model.saveAsync())
+        #expect(rig.service.setup.workplaceMode == .clientHomes)
+        #expect(rig.service.setup.serviceArea == "Zona Sul" && rig.service.setup.location == nil)
+        #expect(rig.model.isSaved && !rig.model.canSave)
+    }
+
+    @Test("The area stops at 80 characters; a started address must be finished to save")
+    func limits() async throws {
+        let rig = try await make()
+        rig.model.mode = .both
+        rig.model.serviceArea = String(repeating: "z", count: 80)
+        rig.model.serviceArea += "z"
+        #expect(rig.model.serviceArea.count == BookingSetup.serviceAreaLimit)
+        rig.model.street = "Rua Augusta"
+        #expect(!rig.model.canSave, "a street without a city is not an address yet")
+        rig.model.city = "São Paulo"
+        #expect(rig.model.canSave)
+    }
+
+    @Test("An address from the search fills the fields and keeps her note and who sees it")
+    func fillFromSearch() async throws {
+        let rig = try await make()
+        rig.model.directions = "2º andar"
+        rig.model.visibility = .bookingPage
+        rig.model.fill(BusinessLocation(street: "Rua Augusta, 1200", city: "São Paulo", countryCode: "BR"))
+        #expect(rig.model.street == "Rua Augusta, 1200" && rig.model.city == "São Paulo")
+        #expect(rig.model.directions == "2º andar" && rig.model.visibility == .bookingPage)
+    }
 }

@@ -31,7 +31,7 @@ struct AddressChangeDialog: ViewModifier {
         return LocalizedStringResource(
             "shareLink.change.message",
             defaultValue: """
-            Links and QR codes you shared keep working for \(days) days. After that, only the new address works.
+            Links and QR codes you shared keep working for \(days) days. After that, only the new link works.
             """
         ).localized(in: locale)
     }

@@ -24,6 +24,7 @@ final class AppleSignInUITests: XCTestCase {
         XCTAssertNotEqual(name.placeholderValue, name.value as? String)
 
         app.tapButton("onboarding.about.continueButton")
+        app.tapButton("onboarding.workplace.continueButton")
         app.tapButton("onboarding.profession.choice.esthetician")
         app.tapButton("onboarding.profession.continueButton")
         app.tapButton("onboarding.services.continueButton")
@@ -47,20 +48,20 @@ final class AppleSignInUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["onboarding.about.title"].exists, "a wrong number keeps her on About you")
         app.replaceText(inField: "onboarding.about.whatsAppField", with: "+5511977771234")
         app.tapButton("onboarding.about.continueButton")
+        app.tapButton("onboarding.workplace.continueButton")
         app.tapButton("onboarding.profession.choice.esthetician")
         app.tapButton("onboarding.profession.continueButton")
         app.tapButton("onboarding.services.continueButton")
-        // ENTRY-01: Ready says the page is next; with a number given, nothing about WhatsApp is left.
-        let card = app.element("onboarding.ready.linkCard")
-        XCTAssertTrue(card.waitToExist(timeout: 5))
-        XCTAssertTrue(card.label.contains("go online"), card.label)
-        XCTAssertFalse(card.label.contains("WhatsApp"), card.label)
+        // ENTRY-01, D115: Ready's checklist shows the number she gave, checked.
+        let row = app.element("onboarding.ready.whatsAppRow")
+        XCTAssertTrue(row.waitToExist(timeout: 5))
+        XCTAssertTrue(row.label.contains("97777"), row.label)
         app.tapButton("onboarding.ready.continueButton")
 
         app.openMoreRow("more.bookingPageRow")
-        let row = app.buttons["bookingSettings.whatsAppRow"]
-        XCTAssertTrue(app.scrollUntilExists(row))
-        XCTAssertTrue(row.label.contains("97777"), row.label)
+        let saved = app.buttons["bookingSettings.whatsAppRow"]
+        XCTAssertTrue(app.scrollUntilExists(saved))
+        XCTAssertTrue(saved.label.contains("97777"), saved.label)
     }
 
     func testThePhoneStepOffersAppleToo() {

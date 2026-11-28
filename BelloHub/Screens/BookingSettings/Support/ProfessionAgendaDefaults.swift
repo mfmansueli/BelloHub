@@ -15,28 +15,24 @@ struct ProfessionAgendaDefaults: Equatable, Sendable {
     let slotStepMinutes: Int
     let compactDay: Bool
 
-    static func defaults(for profession: ProfessionID) -> ProfessionAgendaDefaults {
-        switch profession {
-        case .esthetician: ProfessionAgendaDefaults(bufferMinutes: 15, slotStepMinutes: 15, compactDay: true)
-        case .hair: ProfessionAgendaDefaults(bufferMinutes: 10, slotStepMinutes: 15, compactDay: true)
-        case .lash: ProfessionAgendaDefaults(bufferMinutes: 15, slotStepMinutes: 30, compactDay: true)
-        case .nail: ProfessionAgendaDefaults(bufferMinutes: 10, slotStepMinutes: 15, compactDay: true)
-        case .makeup: ProfessionAgendaDefaults(bufferMinutes: 15, slotStepMinutes: 30, compactDay: true)
-        case .tattoo: ProfessionAgendaDefaults(bufferMinutes: 30, slotStepMinutes: 30, compactDay: true)
-        case .barber: ProfessionAgendaDefaults(bufferMinutes: 5, slotStepMinutes: 15, compactDay: true)
-        case .massage: ProfessionAgendaDefaults(bufferMinutes: 15, slotStepMinutes: 30, compactDay: true)
-        case .other:
-            ProfessionAgendaDefaults(
-                bufferMinutes: AvailabilitySettings.defaultBufferMinutes,
-                slotStepMinutes: FreeSlotsRequest.defaultStepMinutes, compactDay: true
-            )
+    /// Time between clients comes from `TimeBetweenClients`, the one owner of that rule (30 minutes when she visits
+    /// clients at home).
+    static func defaults(for profession: ProfessionID, mode: WorkplaceMode? = nil) -> ProfessionAgendaDefaults {
+        let buffer = TimeBetweenClients.suggestedMinutes(profession: profession, mode: mode)
+        let step = switch profession {
+        case .esthetician, .hair, .nail, .barber: 15
+        case .lash, .makeup, .tattoo, .massage: 30
+        case .other: FreeSlotsRequest.defaultStepMinutes
         }
+        return ProfessionAgendaDefaults(bufferMinutes: buffer, slotStepMinutes: step, compactDay: true)
     }
 
-    /// The suggestion for her first profession, or nil when she has none.
-    static func suggestion(for professions: [ProfessionID]) -> (profession: ProfessionID, defaults: Self)? {
+    /// The suggestion for her first profession and where she sees clients, or nil when she has no profession.
+    static func suggestion(
+        for professions: [ProfessionID], mode: WorkplaceMode? = nil
+    ) -> (profession: ProfessionID, defaults: Self)? {
         guard let first = professions.first else { return nil }
-        return (first, defaults(for: first))
+        return (first, defaults(for: first, mode: mode))
     }
 
     /// Whether her settings already are these values.

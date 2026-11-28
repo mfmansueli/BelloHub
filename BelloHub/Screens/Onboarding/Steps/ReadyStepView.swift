@@ -5,132 +5,63 @@
 
 import SwiftUI
 
-/// 1.10 Onb-7-Ready. The workspace is set up. Shows what it will hold, her booking link with what is left before it
-/// works and where (ENTRY-01), a shortcut to import her clients, and a button that saves everything and opens the app.
+/// 1.10 Onb-7-Ready (D115). The workspace is set up: a title, one line, and the readiness checklist Booking page shows
+/// afterwards (`ReadinessChecklist`): her link (the first suggestion from her business name, checked live; Change
+/// opens the link sheet; a returning professional keeps hers), where she sees clients, her services, the suggested
+/// hours and the WhatsApp number. No import and no zero tiles (owner, D42: she would pass the free registrations before
+/// knowing the app). "Go to Home" saves everything and opens the app.
 struct ReadyStepView: View {
     @Bindable var viewModel: OnboardingViewModel
-    @Environment(ClientRegistrationService.self) private var registration
+    @State private var showsLinkSheet = false
     @Environment(\.locale) private var locale
-    @State private var isImportPresented = false
 
     var body: some View {
         OnboardingStepLayout(
-            title: Text("onb.ready.title"), subtitle: subtitle, continueTitle: "onb.ready.go",
-            isWorking: viewModel.isSaving, identifier: "ready", onContinue: viewModel.finish
+            title: Text("onb.ready.title"), subtitle: Text("onb.ready.almost"), continueTitle: "onb.ready.go",
+            isWorking: viewModel.isSaving, identifier: "ready", showsSeal: true, onContinue: viewModel.finish
         ) {
-            VStack(alignment: .leading, spacing: Spacing.lg) {
-                SuccessSeal(size: 64).announcesScreen("onb.ready.title")
-                tiles
-                FooterNote(text: "onb.ready.later", icon: .info)
-                    .accessibilityIdentifier("onboarding.ready.later")
-                linkCard
-                importCard
+            VStack(alignment: .leading, spacing: Spacing.md) {
+                ReadinessChecklist(
+                    readiness: viewModel.readyReadiness, values: values, identifierPrefix: "onboarding.ready",
+                    opens: opens
+                )
+                .accessibilityIdentifier("onboarding.ready.checklist")
                 if let message = viewModel.errorMessage {
                     InlineNotice(style: .warning, title: LocalizedStringKey(message))
                         .accessibilityIdentifier("onboarding.ready.error")
                 }
             }
+            .announcesScreen("onb.ready.title")
         }
-        // The profile is not saved yet, so the import is told the region and the term she has just chosen.
-        .sheet(isPresented: $isImportPresented) {
-            ImportClientsView(
-                businessRegionCode: viewModel.draft.regionCode, clientTerm: viewModel.draft.clientTerm
-            )
+        .task(id: viewModel.readySlug) { await viewModel.checkReadyLinkAsync() }
+        .sheet(isPresented: $showsLinkSheet) {
+            ReadyLinkSheet(viewModel: viewModel)
         }
     }
 
-    private var subtitle: Text {
-        let draft = viewModel.draft
-        let professions = OnboardingSuggestions.pluralNames(
-            for: draft.professions, in: viewModel.catalog,
-            formatter: Formatters(locale: locale, timeZone: .current, currencyCode: draft.currencyCode)
+    private var values: ReadinessChecklist.Values {
+        let slug = viewModel.readySlug
+        let formatters = Formatters(locale: locale, timeZone: .current, currencyCode: viewModel.draft.currencyCode)
+        let hours = AvailabilityText(formatters: formatters, firstWeekday: Calendar.current.firstWeekday)
+            .weekSummary(of: .starter(timeZoneID: viewModel.draft.timeZoneID, mode: viewModel.draft.workplaceMode))
+        let whatsApp = viewModel.clientWhatsAppChoice.flatMap { $0.isEmpty ? nil : $0 }
+            ?? (viewModel.draft.clientWhatsApp == nil ? viewModel.signInPhone : nil)
+        return ReadinessChecklist.Values(
+            link: slug.isEmpty ? nil : BookingLink(slug: slug).display, linkCheck: viewModel.readyLinkCheck,
+            setup: viewModel.readySetup, serviceCount: viewModel.readyServiceCount, hours: hours,
+            whatsApp: whatsApp.map { PhoneFormatter(catalog: viewModel.regions).international($0) }
         )
-        let name = OnboardingRules.cleaned(draft.displayName).split(separator: " ").first.map(String.init) ?? ""
-        return Text(spoken: LocalizedStringResource(
-            "onb.ready.subtitle",
-            defaultValue: "\(name), your workspace is set up for \(professions). It will fill up as clients book."
-        ), locale: locale)
     }
 
-    /// Side by side only while every tile's label fits a third of the width on one line; otherwise one under the other
-    /// (ROW-1). A third leaves about 75 pt for the label, and "Appointments" (85 pt) or "Agendamentos" broke inside
-    /// the word at the default size.
-    private var tiles: some View {
-        FittingRow(spacing: Spacing.row, fillsWidth: true) { tileSet }
-    }
-
-    @ViewBuilder
-    private var tileSet: some View {
-        InsightTile(icon: .calendar, value: "0", label: "onb.ready.appointments", tone: .sage)
-        InsightTile(
-            icon: .clients, value: "\(registration.usage.used)",
-            label: LocalizedStringKey(viewModel.draft.clientTerm.titlePlural(in: locale)), tone: .rose
-        )
-        InsightTile(icon: .repeatArrows, value: "0", label: "onb.ready.followUps", tone: .peach)
-    }
-
-    private var linkCard: some View {
-        HStack(spacing: Spacing.row) {
-            Image(icon: .link)
-                .foregroundStyle(Palette.roseDeepText)
-                .frame(width: 44, height: 44)
-                .background(Palette.roseWash, in: RoundedRectangle(cornerRadius: Radius.control, style: .continuous))
-                .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: Spacing.xxs) {
-                Text("onb.ready.link").font(Typography.footnote).foregroundStyle(Palette.ink2)
-                Text("onb.ready.link.pending").font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                // What is left, and where: her page is the next step (ENTRY-01); Home takes over after Go to Home.
-                ForEach(viewModel.readyNextSteps, id: \.self) { item in
-                    Text(nextStepKey(item)).font(Typography.footnote).foregroundStyle(Palette.ink2)
-                }
-            }
-            Spacer(minLength: 0)
-        }
-        .padding(Spacing.md)
-        .belloCard()
-        .accessibilityElement(children: .combine)
-        .accessibilityIdentifier("onboarding.ready.linkCard")
-    }
-
-    private func nextStepKey(_ item: ReadyNextSteps.Item) -> LocalizedStringKey {
+    /// Each row goes back to the step that sets it; the link opens its sheet. The hours are a suggestion she checks
+    /// later in Booking page, so that row opens nothing here.
+    private func opens(_ item: BookingReadiness.Item) -> ReadinessChecklist.Opens? {
         switch item {
-        case .goOnline: "onb.ready.next.goOnline"
-        case .whatsApp: "onb.ready.next.whatsApp"
+        case .link: viewModel.keepsReturningLink ? nil : .action { showsLinkSheet = true }
+        case .place: .action { viewModel.goBack(to: .workplace) }
+        case .services: .action { viewModel.goBack(to: .services) }
+        case .whatsApp: .action { viewModel.goBack(to: .about) }
+        case .hours: nil
         }
-    }
-
-    /// The shortcut to the import (4.6): clients she already has come in from her contacts or a spreadsheet.
-    private var importCard: some View {
-        Button { isImportPresented = true } label: {
-            HStack(spacing: Spacing.row) {
-                Image(icon: .userPlus)
-                    .foregroundStyle(Palette.neutralText)
-                    .frame(width: 44, height: 44)
-                    .background(
-                        Palette.neutralWash, in: RoundedRectangle(cornerRadius: Radius.control, style: .continuous)
-                    )
-                    .accessibilityHidden(true)
-                VStack(alignment: .leading, spacing: Spacing.xxs) {
-                    Text(spoken: LocalizedStringResource(
-                        "import.title", defaultValue: "Import \(viewModel.draft.clientTerm.pluralText(in: locale))"
-                    ), locale: locale)
-                        .font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                    Text("import.entry.subtitle").font(Typography.footnote).foregroundStyle(Palette.ink2)
-                }
-                .multilineTextAlignment(.leading)
-                Spacer(minLength: 0)
-                Image(icon: .forward)
-                    .iconFont(14, weight: .semibold)
-                    .foregroundStyle(Palette.ink3)
-                    .flipsForRightToLeftLayoutDirection(true)
-                    .accessibilityHidden(true)
-            }
-            .padding(Spacing.md)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .belloCard()
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .accessibilityIdentifier("onboarding.ready.importButton")
     }
 }

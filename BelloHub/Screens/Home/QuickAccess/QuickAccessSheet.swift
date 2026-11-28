@@ -182,7 +182,7 @@ struct QuickAccessSheet: View {
         }
     }
 
-    private func tint(of item: QuickAccessItem) -> MoreRow.Tint {
+    private func tint(of item: QuickAccessItem) -> IconTile.Tint {
         switch item {
         case .services, .plan: .rose
         case .bookingPage, .availability, .recordFields, .languageRegion: .sage

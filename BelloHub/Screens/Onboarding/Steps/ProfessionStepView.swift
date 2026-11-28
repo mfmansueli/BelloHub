@@ -6,7 +6,8 @@
 import SwiftUI
 
 /// 1.3 Onb-2-Profession. She can choose more than one; the choice shapes the suggested services, tags and record
-/// fields on the next steps.
+/// fields on the next steps. The cards are the shared profession grid (D115, also Account, Profession): an icon tile
+/// per profession, two columns while every word fits, so the nine fit one screen at the default text size.
 struct ProfessionStepView: View {
     @Bindable var viewModel: OnboardingViewModel
 
@@ -15,15 +16,10 @@ struct ProfessionStepView: View {
             title: Text("onb.profession.title"), subtitle: Text("onb.profession.subtitle"),
             canContinue: viewModel.canContinue, identifier: "profession", onContinue: viewModel.goNext
         ) {
-            // Two columns while every name fits a half-width card whole; one otherwise (a long German or Turkish name).
-            FittingGrid(spacing: Spacing.row) {
-                ForEach(viewModel.availableProfessions) { entry in
-                    ChoiceCard(
-                        title: entry.name, isSelected: viewModel.isSelected(entry.id),
-                        identifier: "onboarding.profession.choice.\(entry.id.rawValue)"
-                    ) { viewModel.toggle(entry.id) }
-                }
-            }
+            ProfessionChoiceGrid(
+                entries: viewModel.availableProfessions, isSelected: viewModel.isSelected,
+                identifierPrefix: "onboarding.profession", onToggle: viewModel.toggle
+            )
         }
     }
 }

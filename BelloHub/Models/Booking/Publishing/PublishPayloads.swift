@@ -45,7 +45,8 @@ enum PublishPayloads {
     /// `previousServices` (what the server already shows) or, when this session published nothing yet, her whole
     /// catalog, because the server needs at least one service on a page; the web shows them as not bookable.
     static func profile(
-        _ inputs: PublishInputs, now: Date, previousServices: [PublishProfileRequest.Service] = []
+        _ inputs: PublishInputs, now: Date, previousServices: [PublishProfileRequest.Service] = [],
+        includesVisit: Bool = sendsVisitFields
     ) -> PublishProfileRequest {
         let profile = inputs.profile
         let business = AppLocalization(rawValue: profile.appLocaleID) ?? .en
@@ -69,6 +70,7 @@ enum PublishPayloads {
         }
 
         let formatters = Formatters(locale: business.locale, timeZone: timeZone, currencyCode: profile.currencyCode)
+        let visit = includesVisit ? visitFields(inputs.setup) : VisitFields()
         return PublishProfileRequest(profile: .init(
             displayName: clip(profile.displayName),
             businessName: profile.businessName.isEmpty ? nil : clip(profile.businessName),
@@ -84,11 +86,15 @@ enum PublishPayloads {
             rulesText: rules,
             inboxKey: inputs.inboxKey,
             intake: inputs.healthForm.flatMap { intake($0, locales: locales) },
-            location: inputs.setup.location.flatMap(location),
+            // Home visits only: her saved address stays on the phone (she may go back to her place), not on the page.
+            location: inputs.setup.resolvedWorkplaceMode.hasPlace ? inputs.setup.location.flatMap(location) : nil,
             whatsappE164: ClientWhatsApp.published(
                 stored: inputs.setup.clientWhatsAppE164, signInPhone: inputs.signInPhoneE164
             ),
-            photo: PagePhoto.published(inputs.ownPhotoJPEG, showsPhoto: page.showsPhoto)
+            photo: PagePhoto.published(inputs.ownPhotoJPEG, showsPhoto: page.showsPhoto),
+            visitMode: visit.visitMode,
+            serviceArea: visit.serviceArea,
+            city: visit.city
         ))
     }
 

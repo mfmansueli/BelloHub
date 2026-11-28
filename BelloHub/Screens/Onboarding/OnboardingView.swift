@@ -51,24 +51,30 @@ struct OnboardingView: View {
 
     private var header: some View {
         HStack(spacing: Spacing.sm) {
+            // The system's round glass back button, as a navigation bar draws it (the bar itself is hidden so the
+            // progress can sit beside it); the glyph frame plus the glass padding keeps the 44 pt target.
             Button(action: back) {
                 Image(icon: .back)
                     .iconFont(17, weight: .semibold)
                     .foregroundStyle(Palette.ink)
-                    .frame(width: Spacing.touchTarget, height: Spacing.touchTarget)
+                    .frame(width: Spacing.lg, height: Spacing.lg)
                     .flipsForRightToLeftLayoutDirection(true)
             }
+            .buttonStyle(.glass)
+            .buttonBorderShape(.circle)
+            .controlSize(.large)
+            .frame(minWidth: Spacing.touchTarget, minHeight: Spacing.touchTarget)
             .accessibilityLabel(Text("common.back"))
+            .accessibilityShowsLargeContentViewer()
             .accessibilityIdentifier("onboarding.backButton")
-            // Ready has a Back too (ENTRY-07), but no place in the bar: the three counted steps are done.
+            // Ready has a Back too (ENTRY-07), but no place in the bar: the four counted steps are done.
             if let position = viewModel.step.progressPosition {
                 StepProgressBar(current: position, total: OnboardingStep.counted.count)
             } else {
                 Spacer(minLength: 0)
             }
         }
-        .padding(.horizontal, Spacing.sm)
-        .padding(.trailing, Spacing.gutter - Spacing.sm)
+        .padding(.horizontal, Spacing.gutter)
         .padding(.top, Spacing.xs)
     }
 
@@ -82,6 +88,7 @@ struct OnboardingView: View {
     private var stepView: some View {
         switch viewModel.step {
         case .about: AboutStepView(viewModel: viewModel)
+        case .workplace: WorkplaceStepView(viewModel: viewModel)
         case .profession: ProfessionStepView(viewModel: viewModel)
         case .services: ServicesStepView(viewModel: viewModel)
         case .ready: ReadyStepView(viewModel: viewModel)

@@ -39,6 +39,17 @@ struct OnboardingDraft: Equatable, Codable, Sendable {
     /// "WhatsApp for clients" as she typed it on About you; nil while she has not touched the field (it then shows her
     /// sign-in phone). Optional, so progress saved before the field existed still reads.
     var clientWhatsApp: String?
+    /// The country of the WhatsApp number (its calling code); nil: her sign-in phone's, else her business region.
+    var clientWhatsAppRegionCode: String?
+    /// Where she sees clients (D115); nil until she chose (read as her place). Every field below is optional, so
+    /// progress saved before D115 still reads.
+    var workplaceMode: WorkplaceMode?
+    /// The address of her place, from the address search; nil until she picked one.
+    var location: BusinessLocation?
+    /// The area she covers for home visits, as she typed it.
+    var serviceArea: String?
+    /// The link address she chose on Ready ("Change"); nil: the first suggestion from her names.
+    var chosenSlug: String?
 
     init(preset: RegionPreset, timeZoneID: String, localization: AppLocalization) {
         self.regionCode = preset.code
