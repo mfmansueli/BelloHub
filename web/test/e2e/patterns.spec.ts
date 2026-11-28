@@ -35,6 +35,25 @@ test('the booking steps show at most one primary each, and Verify stays the one 
   await onePrimary(page, 'Bk-6 editing the e-mail');
 });
 
+test('a list that grows gets a search: from eight services Bk-2 filters them, ignoring case and accents', async ({ page, slugFor }) => {
+  await open(page, `/${slugFor('maria')}/service`);
+  await expect(page.getByTestId('option-brazilian')).toBeVisible();
+  await expect(page.getByTestId('service-search')).toHaveCount(0);
+
+  await open(page, `/${slugFor('maria-many')}/service`);
+  const search = page.getByTestId('service-search');
+  await search.fill('DEPILACAO');
+  await expect(page.getByTestId('option-laser')).toBeVisible();
+  await expect(page.getByTestId('option-glow')).toHaveCount(0);
+  await search.fill('zzz');
+  await expect(page.getByTestId('service-no-match')).toContainText('zzz');
+  await search.fill('');
+  await expect(page.getByTestId('option-peel')).toBeVisible();
+  await expect(page.getByTestId('option-glow')).toBeVisible();
+  await page.getByTestId('option-skin').click();
+  await expect(page.getByTestId('continue')).toBeEnabled();
+});
+
 test('a focused field shows focus on its own border, with no second ring', async ({ page, slugFor }) => {
   await chooseService(page, slugFor('maria'));
   await chooseSlot(page);
@@ -83,6 +102,12 @@ for (const [locale, scheme] of [['pt-BR', 'dark'], ['de', 'light'], ['de', 'dark
 
     test('the changed screens fit and keep the pattern', async ({ page, mock, slugFor }, testInfo) => {
       test.skip(testInfo.project.name !== 'chromium', 'screenshots once');
+      await open(page, `/${slugFor('maria-many')}/service`);
+      await page.getByTestId('service-search').fill('zzz');
+      await expect(page.getByTestId('service-no-match')).toBeVisible();
+      await noHorizontalScroll(page);
+      await page.screenshot({ path: testInfo.outputPath('service-search.png'), animations: 'disabled' });
+
       const slug = slugFor('maria');
       await open(page, `/${slug}/service`);
       await page.getByTestId('option-brazilian').click();

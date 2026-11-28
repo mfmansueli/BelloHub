@@ -120,6 +120,21 @@ export function scenarios(): Scenario[] {
     { slug: 'maria', profile: (key) => base('maria', key), knownClients: known, noShow: {} },
     { slug: 'maria-place', profile: (key) => base('maria-place', key), knownClients: known, noShow: {}, place: { location: PLACE, visibility: 'confirmed' } },
     { slug: 'maria-photo', profile: (key) => base('maria-photo', key, { photo: PHOTO }), knownClients: known, noShow: {} },
+    // D108 / D109: from eight services Bk-2 offers a search.
+    {
+      slug: 'maria-many',
+      profile: (key) => base('maria-many', key, {
+        services: [
+          ...base('maria-many', key).services,
+          { id: 'laser', name: 'Depilação a laser', durationMinutes: 30, price: { display: 'show', amount: 90 } },
+          { id: 'brows', name: 'Design de sobrancelhas', durationMinutes: 45, price: { display: 'show', amount: 60 } },
+          { id: 'skin', name: 'Limpeza de pele', durationMinutes: 60, price: { display: 'show', amount: 110 } },
+          { id: 'peel', name: 'Peeling químico', durationMinutes: 50, price: { display: 'show', amount: 150 } },
+        ],
+      }),
+      knownClients: known,
+      noShow: {},
+    },
     {
       slug: 'maria-place-public',
       profile: (key) => base('maria-place-public', key, { location: PLACE }),
