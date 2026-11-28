@@ -125,23 +125,13 @@ struct ClientMessageContentView: View {
         }
     }
 
-    /// Her quick replies that need no visit, as chips: one tap puts the reply, filled in, in the text (CLI-21).
+    /// Her quick replies that need no visit (CLI-21), one row that pushes their list (D108): the one she picks is
+    /// put, filled in, in the text below, which she can still edit.
     private var replies: some View {
-        VStack(alignment: .leading, spacing: Spacing.sm) {
-            Text("clientMessage.replies.title")
-                .font(Typography.metaStrong).foregroundStyle(Palette.ink2)
-                .accessibilityAddTraits(.isHeader)
-            FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm, wrapsLongChildren: true) {
-                ForEach(viewModel.replies) { reply in
-                    Button { viewModel.select(reply) } label: { Text(verbatim: reply.title) }
-                        .buttonStyle(.belloChip(selected: reply.id == viewModel.selectedReplyID))
-                        .accessibilityAddTraits(reply.id == viewModel.selectedReplyID ? .isSelected : [])
-                        .accessibilityIdentifier("clientMessage.reply.\(reply.id.uuidString)")
-                }
-            }
-        }
-        .accessibilityElement(children: .contain)
-        .accessibilityIdentifier("clientMessage.replies")
+        QuickReplyPicker(
+            replies: viewModel.replies, selectedID: viewModel.selectedReplyID, idPrefix: "clientMessage",
+            onSelect: viewModel.select, onClosedEditor: viewModel.adoptNewReply(since:)
+        )
     }
 
     /// JOURNEY-08: the client cannot book online now, so the text goes without her booking page; one tap starts the

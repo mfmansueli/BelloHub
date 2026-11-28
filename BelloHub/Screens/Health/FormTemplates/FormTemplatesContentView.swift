@@ -103,19 +103,23 @@ struct FormTemplatesContentView: View {
     private var reviewSection: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
             SectionHeader(title: "formTemplates.section.ask")
-            FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm) {
+            // Four fixed lengths: the native menu on one row (D108), titled by the header above it.
+            MenuRow(
+                title: "formTemplates.section.ask", selection: $viewModel.reviewMonths,
+                value: monthsLabel(viewModel.reviewMonths), showsTitle: false
+            ) {
                 ForEach(HealthFormTemplateRules.reviewOptions, id: \.self) { months in
-                    Button { viewModel.reviewMonths = months } label: {
-                        Text(spoken: LocalizedStringResource(
-                            "formTemplates.months", defaultValue: "\(months) months"
-                        ), locale: locale)
-                    }
-                    .buttonStyle(.belloChip(selected: viewModel.reviewMonths == months))
-                    .accessibilityAddTraits(viewModel.reviewMonths == months ? .isSelected : [])
-                    .accessibilityIdentifier("formTemplates.months.\(months)")
+                    Text(verbatim: monthsLabel(months)).tag(months)
                 }
             }
+            .padding(.horizontal, Spacing.md)
+            .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
+            .accessibilityIdentifier("formTemplates.monthsMenu")
         }
+    }
+
+    private func monthsLabel(_ months: Int) -> String {
+        LocalizedStringResource("formTemplates.months", defaultValue: "\(months) months").resolved(in: locale)
     }
 
     private var versionNote: some View {

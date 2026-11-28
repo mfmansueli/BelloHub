@@ -6,8 +6,9 @@
 import SwiftUI
 
 /// One person on the waitlist: name, when they asked and for what, and Offer; once the server holds the time, "Offered
-/// until …" and Send, which opens WhatsApp with the offer and its link. A swipe is not available inside a card, so
-/// Remove sits in the row's context menu and its VoiceOver actions.
+/// until …" and Send, which opens WhatsApp with the offer and its link. These are actions, so they are secondary
+/// buttons at their own width, never chips (D108). A swipe is not available inside a card, so Remove sits in the row's
+/// context menu and its VoiceOver actions.
 struct WaitlistPersonRow: View {
     let entry: WaitlistRequest
     let formatters: Formatters
@@ -53,17 +54,17 @@ struct WaitlistPersonRow: View {
                 ProgressView().frame(minWidth: Spacing.touchTarget, minHeight: Spacing.touchTarget)
             } else if canOffer, entry.isWaiting || canOfferAgain, result == nil {
                 Button(action: onOffer) { Text(canOfferAgain ? "waitlist.offerAgain" : "waitlist.offer") }
-                    .buttonStyle(.belloChip(selected: false))
+                    .buttonStyle(.belloSecondary)
                     .fixedSize()
                     .accessibilityIdentifier("waitlist.offer.\(entry.id)")
             } else if canChooseTime, !isOffered {
                 Button(action: onChooseTime) { Text("waitlist.chooseTime.action") }
-                    .buttonStyle(.belloChip(selected: false))
+                    .buttonStyle(.belloSecondary)
                     .fixedSize()
                     .accessibilityIdentifier("waitlist.chooseTime.\(entry.id)")
             } else if canSend, case .offered? = result {
                 Button(action: onSend) { Text(isSent ? "waitlist.sendAgain" : "waitlist.send") }
-                    .buttonStyle(.belloChip(selected: false))
+                    .buttonStyle(.belloSecondary)
                     .fixedSize()
                     .accessibilityHint(Text("waitlist.send.hint"))
                     .accessibilityIdentifier("waitlist.send.\(entry.id)")

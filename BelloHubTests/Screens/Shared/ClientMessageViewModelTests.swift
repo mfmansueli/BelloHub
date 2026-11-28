@@ -98,6 +98,37 @@ struct ClientMessageViewModelTests {
         #expect(!rig.model.draft.isEmpty && !rig.model.draft.contains("{name}"))
     }
 
+    @Test("A reply saved from the list's New reply comes back chosen and fills the text (D108)")
+    func adoptsNewReply() async throws {
+        let rig = try await makeRig(kind: .general)
+        await rig.model.loadAsync()
+        let before = Set(rig.world.bookingSetup.quickReplies.map(\.id))
+        let position = (rig.world.bookingSetup.quickReplies.map(\.position).max() ?? 0) + 1
+        let added = QuickReply(
+            id: UUID(), builtInKey: nil, title: "Thank you", text: "Thank you, {name}!", position: position,
+            updatedAt: TestClock.now
+        )
+        try await rig.world.bookingSetup.saveQuickReply(added)
+
+        rig.model.adoptNewReply(since: before)
+
+        #expect(rig.model.replies.contains { $0.id == added.id })
+        #expect(rig.model.selectedReplyID == added.id)
+        #expect(rig.model.draft.hasPrefix("Thank you,") && !rig.model.draft.contains("{name}"))
+    }
+
+    @Test("Closing the editor without saving keeps the reply she had")
+    func keepsReplyWithoutSave() async throws {
+        let rig = try await makeRig(kind: .general)
+        await rig.model.loadAsync()
+        let reply = try #require(rig.model.replies.first)
+        rig.model.select(reply)
+
+        rig.model.adoptNewReply(since: Set(rig.world.bookingSetup.quickReplies.map(\.id)))
+
+        #expect(rig.model.selectedReplyID == reply.id)
+    }
+
     @Test("An empty message cannot be opened")
     func emptyDraft() async throws {
         let rig = try await makeRig()

@@ -23,6 +23,21 @@ struct ChoiceLink<Leading: View, Destination: View>: View {
     @Environment(\.locale) private var locale
 
     var body: some View {
+        Group {
+            // In a Form the system style keeps its disclosure chevron and row highlight; elsewhere the row is plain.
+            if isListRow {
+                link
+            } else {
+                link.buttonStyle(.plain)
+            }
+        }
+        .accessibilityLabel(Text(verbatim: SpokenLabel.join(
+            [title.resolved(in: locale), value ?? placeholder.resolved(in: locale)], locale: locale
+        )))
+        .accessibilityIdentifier(identifier)
+    }
+
+    private var link: some View {
         NavigationLink {
             destination
         } label: {
@@ -30,11 +45,6 @@ struct ChoiceLink<Leading: View, Destination: View>: View {
                 title: title, value: value, placeholder: placeholder, isListRow: isListRow, padsEdges: padsEdges
             ) { leading }
         }
-        .buttonStyle(.plain)
-        .accessibilityLabel(Text(verbatim: SpokenLabel.join(
-            [title.resolved(in: locale), value ?? placeholder.resolved(in: locale)], locale: locale
-        )))
-        .accessibilityIdentifier(identifier)
     }
 }
 

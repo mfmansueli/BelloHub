@@ -47,20 +47,17 @@ struct AboutStepView: View {
     }
 
     /// Where she works: sets the currency, the time zone and the booking page languages. Starts from the phone's
-    /// region. A `MenuRow` (the system's menu, the whole row answers): the label and the chosen value lay themselves
-    /// out at every text size, and VoiceOver reads "Where do you work?, United States, USD", without the " · " the row
-    /// shows.
+    /// region. Twenty-four countries, so one row that pushes the list with the system search (D108), on the stack
+    /// `OnboardingView` keeps without a bar; VoiceOver reads "Where do you work?, United States, USD", without the
+    /// " · " the row shows.
     private var regionPicker: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            MenuRow(
-                title: "onb.about.region", selection: regionBinding, value: label(of: regionBinding.wrappedValue),
-                titleFont: Typography.body, minHeight: 52
+            ChoiceLink(
+                title: LocalizedStringResource("onb.about.region"), value: label(of: regionBinding.wrappedValue),
+                identifier: "onboarding.about.regionMenu"
             ) {
-                ForEach(viewModel.regions.presetsForPicker) { preset in
-                    Text(verbatim: label(of: preset)).tag(preset)
-                }
+                regionList
             }
-            .padding(.horizontal, Spacing.md)
             .background(Palette.sunken, in: RoundedRectangle(cornerRadius: Radius.input, style: .continuous))
             .overlay {
                 RoundedRectangle(cornerRadius: Radius.input, style: .continuous)
@@ -69,6 +66,20 @@ struct AboutStepView: View {
             .accessibilityIdentifier("onboarding.about.regionMenu")
             Text("onb.about.regionHint").font(Typography.footnote).foregroundStyle(Palette.ink2)
         }
+    }
+
+    private var regionList: some View {
+        ChoiceListView(
+            title: LocalizedStringResource("onb.about.region"),
+            options: viewModel.regions.presetsForPicker.map { preset in
+                ChoiceOption(id: preset, title: countryName(preset), subtitle: preset.defaultCurrency)
+            },
+            selection: .single(Binding(
+                get: { regionBinding.wrappedValue },
+                set: { preset in if let preset { regionBinding.wrappedValue = preset } }
+            )),
+            idPrefix: "onboarding.about.region"
+        )
     }
 
     /// The same field and checks as More, Booking page, WhatsApp for clients; checked in her region when she continues.
@@ -99,8 +110,11 @@ struct AboutStepView: View {
     /// "Brazil · BRL". No flag (F2-10): VoiceOver read it as "flag: Brazil" before the name, and Voice Control cannot
     /// say an emoji; the country's name is the same information in words.
     private func label(of preset: RegionPreset) -> String {
-        let name = locale.localizedString(forRegionCode: preset.code) ?? preset.code
-        return "\(name) · \(preset.defaultCurrency)"
+        "\(countryName(preset)) · \(preset.defaultCurrency)"
+    }
+
+    private func countryName(_ preset: RegionPreset) -> String {
+        locale.localizedString(forRegionCode: preset.code) ?? preset.code
     }
 
     private var nameBinding: Binding<String> {
