@@ -21,6 +21,9 @@ struct CalendarContentView: View {
     @Environment(MainNavigation.self) private var navigation: MainNavigation?
     @Environment(ToastService.self) private var toasts
 
+    /// The top of the scrolled content, where an empty or closed day opens.
+    private static let topID = "calendar.top"
+
     init(viewModel: CalendarViewModel, settings: CalendarSettings) {
         _viewModel = State(initialValue: viewModel)
         self.settings = settings
@@ -66,6 +69,7 @@ struct CalendarContentView: View {
                     .animation(MotionChange.animation(.slide, policy: policy), value: viewModel.contentKey)
                     .animation(MotionChange.animation(.fade, policy: policy), value: viewModel.isLoading)
                 }
+                .id(Self.topID)
                 .padding(.bottom, Spacing.lg)
             }
             .safeAreaInset(edge: .top, spacing: 0) {
@@ -138,7 +142,7 @@ struct CalendarContentView: View {
                     .padding(.horizontal, Spacing.gutter)
                     .accessibilityIdentifier("calendar.day.empty")
             }
-            if visits.isEmpty || layout.isClosed { addOnThisDay(day) }
+            if layout.showsNextStepAbove { addOnThisDay(day) }
             // The list at accessibility sizes has its own Add button and no hours to tap.
             if !typeSize.isAccessibilitySize, viewModel.showsFreeHourHint(on: day, now: now) {
                 Text("calendar.day.freeHourHint")
@@ -289,18 +293,14 @@ struct CalendarContentView: View {
         agendaSheet = .editBlock(block)
     }
 
-    /// Brings the part of the day she needs to the top: an hour before now today, otherwise her first visit or her
-    /// opening hour.
+    /// Brings the part of the day she needs into view (`CalendarDayLayout.opening`): an empty or closed day at its top,
+    /// where its next step is; a day with visits an hour before now today, otherwise at her first visit.
     private func scroll(_ proxy: ScrollViewProxy, now: Date) {
         guard viewModel.mode == .day, !viewModel.isLoading else { return }
         let layout = viewModel.layout(for: viewModel.selectedDay)
-        let target: Date
-        if layout.window.contains(now), viewModel.days.isSameDay(now, layout.day) {
-            target = now.addingTimeInterval(-3_600)
-        } else {
-            target = layout.visits.first?.interval.start ?? layout.workingWindows.first?.start ?? layout.window.start
+        switch layout.opening(now: now, isToday: viewModel.days.isSameDay(now, layout.day)) {
+        case .top: proxy.scrollTo(Self.topID, anchor: .top)
+        case .hour(let index): proxy.scrollTo("calendar.hour.\(index)", anchor: .top)
         }
-        let index = layout.hourMarks.lastIndex { $0 <= target } ?? 0
-        proxy.scrollTo("calendar.hour.\(index)", anchor: .top)
     }
 }
