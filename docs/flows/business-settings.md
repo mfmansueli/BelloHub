@@ -62,7 +62,7 @@ Taps from Home / appointment / client: 2.
 | Profession (105-186) | read-only | yes | ✅ | Cannot be changed after setup; templates follow it |
 | Booking link + Copy (context menu) (105-186) | clipboard | yes | ✅ | Copy hidden in a long-press menu; the Booking page card has a visible button |
 | Language and region (118) | 7.2 | yes | ✅ | |
-| Sign out (133) + confirmation (49-57) | signs out | yes | ✅ | 🔧 w5-ts6: the confirmation says how many changes are not sent yet, which signing out deletes (E16, `SignOutWarning`) |
+| Sign out (133) + confirmation (49-57) | signs out | yes | ✅ | 🔧 w5-ts6: the confirmation says how many changes are not sent yet, which signing out deletes (E16, `SignOutWarning`). 🔧 w5-busy: Welcome at once; the push unregister and the provider's sign-out finish after (it used to wait seconds with nothing moving) |
 | Delete account (140) | Delete account sheet | yes | ✅ | Sheet blocks dismiss while deleting (Account/Sheets/DeleteAccountSheet.swift:48). With a plan it says Apple bills Bello Hub Pro and offers Manage subscription (ENTRY-03, 🔧 831fdfa) |
 States: empty n/a · loading: fields filled from ProfileService · error: save error notice · offline: saved locally, published later · done: a "Saved" InlineNotice (`account.savedNotice`) under the fields.
 Friction: none left for the phone: it reads "Sign-in phone" and her clients' number is "WhatsApp for clients" in Booking page (D62-1, 🔧 1a7e010).

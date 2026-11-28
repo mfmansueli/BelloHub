@@ -217,7 +217,9 @@ struct SignInView: View {
             case .phone:
                 Button(action: viewModel.sendCode) { Text("onb.signIn.send") }
                     .buttonStyle(.belloPrimary)
-                    .disabled(!viewModel.canSend)
+                    .buttonLoading(viewModel.isWorking)
+                    // canSend is false while it works; the loading button already ignores taps, so it is not greyed.
+                    .disabled(!viewModel.canSend && !viewModel.isWorking)
                     .accessibilityIdentifier("signIn.sendButton")
                 FlowLayout(spacing: Spacing.xs, lineSpacing: 0, isCentered: true) {
                     switchPrompt
@@ -226,7 +228,8 @@ struct SignInView: View {
             case .code:
                 Button(action: viewModel.verify) { Text("onb.signIn.verify") }
                     .buttonStyle(.belloPrimary)
-                    .disabled(!viewModel.canVerify)
+                    .buttonLoading(viewModel.isWorking)
+                    .disabled(!viewModel.canVerify && !viewModel.isWorking)
                     .accessibilityIdentifier("signIn.verifyButton")
                 Button(action: viewModel.useDifferentNumber) { Text("onb.signIn.differentNumber") }
                     .buttonStyle(.belloTertiary)

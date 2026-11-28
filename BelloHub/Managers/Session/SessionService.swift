@@ -32,6 +32,13 @@ final class SessionService {
     private let provider: any AuthProvider
     private let defaults: UserDefaults
     private let now: @Sendable () -> Date
+    /// The sign-out still finishing after the app already left her session (`signOut(farewell:)`). A sign-in waits
+    /// for it, so the provider's sign-out it ends with can never end the next session.
+    @ObservationIgnored private var ending: Task<Void, Never>?
+
+    /// True only inside the farewell of a sign-out: the provider still holds her user there, so her last call to the
+    /// server gets its ID token, while every other caller already finds nobody signed in.
+    @TaskLocal private static var isFarewell = false
 
     /// After "Not now", the sign-in is offered again only when a refusal comes this long after.
     static let expiryPromptPause: TimeInterval = 15 * 60
@@ -57,12 +64,16 @@ final class SessionService {
 
     /// Reads the user the provider kept from the last launch. Call once, when the app starts.
     func restore() async {
+        await ending?.value
         let user = await provider.currentUser()
-        if let user, defaults.string(forKey: DefaultsKey.deletedAccountUserID) == user.id {
-            // The account was deleted but the app stopped before the session ended: the provider still holds it.
-            await signOut()
+        let ended = [DefaultsKey.deletedAccountUserID, DefaultsKey.endingSessionUserID]
+        if let user, ended.contains(where: { defaults.string(forKey: $0) == user.id }) {
+            // Her session ended (the account was deleted, or she signed out) but the app stopped before the provider's
+            // own sign-out: it still holds her. It ends now instead of opening her workspace again.
+            await signOut().value
             return
         }
+        defaults.removeObject(forKey: DefaultsKey.endingSessionUserID)
         state = user.map(State.signedIn) ?? .signedOut
         refreshSetupFlag()
     }
@@ -71,11 +82,13 @@ final class SessionService {
 
     /// Sends the six-digit code. Throws `AuthError`.
     func requestCode(phoneE164: String) async throws {
+        await ending?.value
         try await provider.requestCode(phoneE164: phoneE164)
     }
 
     /// Checks the code and signs in. Throws `AuthError`.
     func verify(code: String) async throws {
+        await ending?.value
         let user = try await provider.verify(code: code)
         clearExpiry()
         state = .signedIn(user)
@@ -84,6 +97,7 @@ final class SessionService {
 
     /// Signs in with the credential of the native Apple button. Throws `AuthError`.
     func signInWithApple(_ credential: AppleCredential) async throws {
+        await ending?.value
         let user = try await provider.signInWithApple(credential)
         clearExpiry()
         state = .signedIn(user)
@@ -91,9 +105,10 @@ final class SessionService {
     }
 
     /// The ID token the booking server needs, from the provider that holds the user. Throws `ServerError`
-    /// (`unauthenticated` when nobody is signed in, `network` when the token could not be refreshed offline).
+    /// (`unauthenticated` when nobody is signed in, `network` when the token could not be refreshed offline). Inside
+    /// the farewell of a sign-out it still answers with hers (`signOut(farewell:)`).
     func idToken() async throws -> String {
-        guard user != nil else { throw ServerError.unauthenticated }
+        guard user != nil || Self.isFarewell else { throw ServerError.unauthenticated }
         do {
             return try await provider.idToken()
         } catch AuthError.network {
@@ -137,12 +152,30 @@ final class SessionService {
         expiryPromptDismissedAt = nil
     }
 
-    func signOut() async {
-        try? await provider.signOut()
+    // MARK: - Sign-out
+
+    /// Ends her session on this iPhone at once: the state is signed out before this returns, so the app leaves her
+    /// workspace in the same frame. What still needs her session runs after, in the returned task: `farewell` (her last
+    /// call to the server, which still gets her ID token there and nowhere else), then the provider's own sign-out.
+    /// Why: the app used to wait for that call before it left, and the owner sat on Account for seconds with nothing
+    /// moving (up to the call's 4 s timeout offline, a cold function's start online). The farewell must keep its own
+    /// timeout: a sign-in waits for this task. A launch after the app was closed in between finishes it (`restore`).
+    @discardableResult
+    func signOut(farewell: (@MainActor () async -> Void)? = nil) -> Task<Void, Never> {
+        if let userID = user?.id { defaults.set(userID, forKey: DefaultsKey.endingSessionUserID) }
         clearExpiry()
         defaults.removeObject(forKey: DefaultsKey.deletedAccountUserID)
         state = .signedOut
         hasCompletedSetup = false
+        let previous = ending
+        let task = Task {
+            await previous?.value
+            if let farewell { await Self.$isFarewell.withValue(true) { await farewell() } }
+            try? await provider.signOut()
+            defaults.removeObject(forKey: DefaultsKey.endingSessionUserID)
+        }
+        ending = task
+        return task
     }
 
     // MARK: - Setup

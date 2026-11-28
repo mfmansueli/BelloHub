@@ -373,7 +373,10 @@ only pick a level. No screen builds a button look by hand (no fonts, fills or ca
 
 - **States.** Normal, pressed, focused and disabled are the system's own glass states (disabled: the system's dimmed
   glass). **Loading:** `.buttonLoading(isWorking)` puts a spinner in the label color inside the button, keeps its size
-  and color (it is not greyed out) and ignores taps; VoiceOver still reads the words. A spinner a screen puts in a label
+  and color (it is not greyed out) and ignores taps; VoiceOver still reads the words. It is the one busy state of the
+  app: on a shared row's button (`ListRowContent`: `MoreRow`, `ActionRow`) the spinner takes the chevron's place and
+  the row keeps its height. Any action that can take more than about 300 ms uses it on the button that started it,
+  and the screen keeps a second conflicting action from starting (its ViewModel's re-entrancy guard). A spinner a screen puts in a label
   itself takes the label color too. **Reduce Transparency:** every glass level becomes an opaque capsule (`SolidStyle`):
   `action`, `destructiveFill`, `HeroPalette.raised`, or `surface` with a `fieldBorder` edge for secondary and
   destructive (`-uiReduceTransparency` turns it on in DEBUG). **Increase Contrast:** the system adds the glass rim; the
@@ -398,9 +401,11 @@ only pick a level. No screen builds a button look by hand (no fonts, fills or ca
   black on the light one, rebuilt when the appearance changes because Apple's button keeps the style it was created
   with; its edge is 3:1 or more against `bg` in every appearance) clipped to a capsule at `BelloButtonStyle.standardHeight` (52 pt, the primary glass height), so it sits in the
   button hierarchy as the screen's primary action. Welcome, Sign in, Session expired and Delete account use it
-  (`AppleSignInSection` adds the error line under it); no screen draws its own (`AppleSignInButtonTests`).
+  (`AppleSignInSection` adds the error line under it); no screen draws its own (`AppleSignInButtonTests`). Apple's
+  label cannot hold a spinner, so while the step it started works (Apple answered, the server has not yet)
+  `AppleSignInProgress` stands in its place at the same height: nothing moves, nothing can be tapped twice.
 - The Design Catalog's Buttons section shows every level enabled, disabled, loading, at the glove size and with Reduce
-  Transparency.
+  Transparency, and a shared row idle and loading.
 - **The booking pages use the same levels (D109):** `web/src/components/Button.tsx` (`Button`, `LinkButton`,
   `ExternalLink`, `buttonClass`) with the variants `primary`, `secondary`, `tertiary`, `link`, `destructive`,
   `destructiveConfirm` (and `hero` on the portal's hero); same tokens, same one-primary rule.

@@ -90,6 +90,10 @@ struct LaunchOptions: Equatable {
     /// `-uiSessionExpired` starts with the session ended by the server, so the "Sign in again" sheet shows (the dev
     /// provider never expires by itself).
     var expiresSession = false
+    /// `-uiSlowAuth`: every sign-in step and the last server call of a sign-out take `slowAuthDelay`, as Firebase and a
+    /// cold function do on a slow network, so a UI test sees the busy states and that sign-out never waits for them.
+    var slowsAuth = false
+    static let slowAuthDelay = Duration.seconds(3)
 
     // MARK: - Wave 5 hooks (names only, CL-02)
     // Committed before the slices that give them behaviour, so the toast and accessibility slices (R2) and their UI
@@ -155,6 +159,7 @@ struct LaunchOptions: Equatable {
         showsTimeZoneNotice = arguments.contains("-uiTimeZoneNotice")
         notificationTap = Self.value(after: "-uiNotificationTap", in: arguments)
         expiresSession = arguments.contains("-uiSessionExpired")
+        slowsAuth = arguments.contains("-uiSlowAuth")
         uiToastHold = arguments.contains("-uiToastHold")
         uiBoldText = arguments.contains("-uiBoldText")
         uiButtonShapes = arguments.contains("-uiButtonShapes")

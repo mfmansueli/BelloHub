@@ -223,7 +223,7 @@ struct AppDependencies {
         let inbox = makeUITestInbox(
             options: options, keyManager: keyManager, vault: vault, appointments: appointments, defaults: defaults
         )
-        let session = SessionService(provider: LocalDevAuthProvider(defaults: defaults), defaults: defaults)
+        let session = uiTestSession(options: options, defaults: defaults)
         // The card's dismissals go to the test suite, which each launch empties: `.standard` would keep a card put
         // away in one run hidden in every later run on that simulator.
         let nudges = DefaultsRegistrationNudgeStore(defaults: defaults)
