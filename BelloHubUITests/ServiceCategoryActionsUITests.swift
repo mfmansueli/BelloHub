@@ -7,8 +7,8 @@ import XCTest
 
 /// QA-1 item 5 (owner, 2026-11-28): in Edit service, Category pushes the list of her categories (D108). A category she
 /// created ("Oi") should offer Edit and Delete like her other own rows (PICK-1: the trailing swipe and the long-press
-/// menu of `ChoiceListView`). On b90435ca the category list passes no edit or delete action, so neither appears; the
-/// check records that as an expected failure, and the test fails the day both arrive, to have the expectation removed.
+/// menu of `ChoiceListView`). On b90435ca the category list passed no edit or delete action, so neither appeared and
+/// the check was an expected failure; PICK-1 (e3bd5cb4) wired both, so it is a plain check now.
 @MainActor
 final class ServiceCategoryActionsUITests: XCTestCase {
     override func setUp() async throws {
@@ -61,10 +61,8 @@ final class ServiceCategoryActionsUITests: XCTestCase {
                 + "the press chose Oi and left the list \(pressLeftTheList)",
             named: "category-actions"
         )
-        XCTExpectFailure("ServiceCategoryList passes no onEdit or onDelete to ChoiceListView yet (QA-1, b90435ca)") {
-            XCTAssertTrue(swipeShows, "a swipe on her category shows no Delete")
-            XCTAssertTrue(menuShows.delete && menuShows.edit, "a long press on her category shows no Edit and Delete")
-        }
+        XCTAssertTrue(swipeShows, "a swipe on her category shows no Delete")
+        XCTAssertTrue(menuShows.delete && menuShows.edit, "a long press on her category shows no Edit and Delete")
     }
 
     // MARK: - Helpers

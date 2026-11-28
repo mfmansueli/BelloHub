@@ -28,10 +28,13 @@ struct ChoiceRowReading: CustomStringConvertible {
         var pool = words
         var missing: [String] = []
         // A word in both (the time zone's "Fuso horário" beside "Horário Padrão") goes to the side whose previous
-        // word is nearest: the words of one text sit together.
+        // word is nearest: the words of one text sit together. A line down counts three times a step along the line,
+        // because a text reads along its line first: with the zone under the title, the value's "Horário" sat 26 pt
+        // under "Fuso" and the title's own "horário" 52 pt beside it, and the plain distance gave the title the
+        // value's word (ROW-1 run, 2026-11-28).
         func distance(_ word: ScreenText.Word, from previous: ScreenText.Word?) -> CGFloat {
             guard let previous else { return 0 }
-            return hypot(word.frame.midX - previous.frame.midX, word.frame.midY - previous.frame.midY)
+            return hypot(word.frame.midX - previous.frame.midX, (word.frame.midY - previous.frame.midY) * 3)
         }
         func take(_ token: String, near previous: ScreenText.Word?) -> ScreenText.Word? {
             let matches = pool.indices.filter { pool[$0].folded == token }
