@@ -4,6 +4,7 @@
 //
 
 @testable import BelloHub
+import CoreGraphics
 import CryptoKit
 import Foundation
 import SwiftData

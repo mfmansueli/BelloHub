@@ -4,6 +4,7 @@
 //
 
 @testable import BelloHub
+import CoreGraphics
 import Foundation
 import Testing
 
