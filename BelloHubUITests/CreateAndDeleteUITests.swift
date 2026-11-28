@@ -16,8 +16,9 @@ final class CreateAndDeleteUITests: XCTestCase {
         continueAfterFailure = false
     }
 
+    /// In Brazilian Portuguese and dark mode: the words of the swipe and the dialog are read in the screenshot.
     func testAServiceCategoryIsCreatedAndDeletedFromItsList() {
-        let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiDark"])
+        let app = XCUIApplication.launchedForUITests(locale: "pt-BR", arguments: ["-uiSeed", "onboarded", "-uiDark"])
         app.openBusinessScreen(row: "more.servicesRow")
         let glow = app.button(prefix: "services.row.", containing: "Glow Facial")
         XCTAssertTrue(glow.waitToExist(timeout: 5))
@@ -44,7 +45,10 @@ final class CreateAndDeleteUITests: XCTestCase {
         categoryRow.tap()
         let row = app.button(prefix: "serviceEditor.category.", containing: "Lash Lift UI")
         swipeDelete(row, prefix: "serviceEditor.category.", in: app, screenshot: "category-swipe-dark")
-        app.tapButton("serviceEditor.category.deleteConfirmButton")
+        let confirm = app.buttons["serviceEditor.category.deleteConfirmButton"]
+        XCTAssertTrue(confirm.waitToExist(timeout: 5))
+        save(app, "category-confirm-dark")
+        confirm.tap()
         XCTAssertTrue(row.waitToVanish(timeout: 5), "the category left the list")
         app.goBack()
         XCTAssertTrue(categoryRow.waitToExist(timeout: 5))
