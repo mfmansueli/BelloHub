@@ -10,7 +10,8 @@ import SwiftUI
 /// her own label, signed or not and when, a note, and an optional photo or file of the real signed paper. Editing an
 /// existing record also offers to delete it. The paper can be scanned with the document camera (CLI-15), one page as a
 /// photo, several as a PDF. Close asks before throwing changes away. Sealed in the vault when she saves; the paper
-/// itself stays with her.
+/// itself stays with her. The sheet has its own stack with the bar hidden (the header is `SheetHeader`), so the Visit
+/// row can push the client's visits (D108); the pushed list shows its own bar with Back.
 struct ConsentRecordSheet: View {
     @Bindable var viewModel: ConsentRecordViewModel
     @State private var pickedPhoto: PhotosPickerItem?
@@ -22,6 +23,18 @@ struct ConsentRecordSheet: View {
     @Environment(\.locale) private var locale
 
     var body: some View {
+        NavigationStack {
+            form
+                .toolbarVisibility(.hidden, for: .navigationBar)
+        }
+        // A file that could not be added is said here; Saved and Deleted wait for the sheet to close.
+        .toastHost(inPresentation: true)
+        .presentationDetents([.large])
+        .presentationDragIndicator(.visible)
+        .interactiveDismissDisabled(viewModel.hasChanges)
+    }
+
+    private var form: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
                 SheetHeader(
@@ -30,7 +43,7 @@ struct ConsentRecordSheet: View {
                     closeIdentifier: "consent.closeButton", onClose: close
                 )
                 VStack(alignment: .leading, spacing: Spacing.lg) {
-                    kindChips
+                    kindRow
                     BelloTextField(
                         title: "consent.label", text: $viewModel.draft.label, prompt: "consent.label.prompt",
                         isSensitive: true, identifier: "consent.labelField"
@@ -52,11 +65,6 @@ struct ConsentRecordSheet: View {
         .scrollDismissesKeyboard(.interactively)
         .safeAreaInset(edge: .bottom) { saveBar }
         .background(Palette.bg)
-        // A file that could not be added is said here; Saved and Deleted wait for the sheet to close.
-        .toastHost(inPresentation: true)
-        .presentationDetents([.large])
-        .presentationDragIndicator(.visible)
-        .interactiveDismissDisabled(viewModel.hasChanges)
         .fullScreenCover(isPresented: $isScanning) {
             DocumentScannerSheet { pages in
                 isScanning = false
@@ -108,18 +116,19 @@ struct ConsentRecordSheet: View {
         }
     }
 
-    private var kindChips: some View {
-        VStack(alignment: .leading, spacing: Spacing.sm) {
-            Text("consent.kind").font(Typography.metaStrong).foregroundStyle(Palette.ink2)
-            FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm, wrapsLongChildren: true) {
-                ForEach(ConsentKind.allCases) { kind in
-                    Button { viewModel.draft.kind = kind } label: { Text(spoken: kind.title, locale: locale) }
-                        .buttonStyle(.belloChip(selected: viewModel.draft.kind == kind))
-                        .accessibilityAddTraits(viewModel.draft.kind == kind ? .isSelected : [])
-                        .accessibilityIdentifier("consent.kind.\(kind.rawValue)")
-                }
+    /// Five fixed kinds: the inline native menu on one row (D108), the whole row its button.
+    private var kindRow: some View {
+        MenuRow(
+            title: "consent.kind", selection: $viewModel.draft.kind,
+            value: viewModel.draft.kind.title.resolved(in: locale)
+        ) {
+            ForEach(ConsentKind.allCases) { kind in
+                Text(spoken: kind.title, locale: locale).tag(kind)
             }
         }
+        .accessibilityIdentifier("consent.kindPicker")
+        .padding(.horizontal, Spacing.md)
+        .belloCard(cornerRadius: Radius.tile)
     }
 
     /// The switch and, while it is on, the day. The whole card is the native toggle, so VoiceOver finds one switch.
@@ -183,33 +192,23 @@ struct ConsentRecordSheet: View {
         }
     }
 
-    /// The visit this document belongs to, if any. "No visit" is a real answer: a general consent is not tied to one.
+    /// The visit this document belongs to, if any (D108: a row that pushes the client's visits, "No visit" first).
+    /// "No visit" is a real answer: a general consent is not tied to one.
     private var visitPicker: some View {
         VStack(alignment: .leading, spacing: Spacing.xs) {
-            Picker(selection: $viewModel.draft.recordID) {
-                Text("consent.visit.none").tag(UUID?.none)
-                ForEach(viewModel.visits) { record in
-                    Text(verbatim: visitTitle(record)).tag(UUID?.some(record.id))
-                }
-                // A link saved earlier to a visit that is no longer listed stays as it is, and says so.
-                if let linked = viewModel.draft.recordID, !viewModel.visits.contains(where: { $0.id == linked }) {
-                    Text("consent.visit.unavailable").tag(UUID?.some(linked))
-                }
-            } label: {
-                Text("consent.visit")
+            ChoiceLink(
+                title: LocalizedStringResource("consent.visit"), value: chosenVisit,
+                placeholder: LocalizedStringResource("consent.visit.none"), identifier: "consent.visitPicker"
+            ) {
+                ChoiceListView(
+                    title: LocalizedStringResource("consent.visit"), options: visitOptions,
+                    selection: .single($viewModel.draft.recordID), idPrefix: "consent.visit",
+                    noneTitle: LocalizedStringResource("consent.visit.none").resolved(in: locale)
+                )
             }
-            .pickerStyle(.menu)
-            .tint(Palette.roseText)
-            .frame(minHeight: Spacing.touchTarget)
-            .accessibilityIdentifier("consent.visitPicker")
+            .belloCard(cornerRadius: Radius.tile)
             Text("consent.visit.note").font(Typography.footnote).foregroundStyle(Palette.ink2)
         }
-    }
-
-    private func visitTitle(_ record: TreatmentRecord) -> String {
-        let day = (record.performedAt ?? record.createdAt)
-            .formatted(Date.FormatStyle(date: .abbreviated, time: .omitted).locale(locale))
-        return "\(record.serviceName) · \(day)"
     }
 
     private var deleteButton: some View {
@@ -267,5 +266,42 @@ struct ConsentRecordSheet: View {
             return
         }
         await viewModel.attachPhoto(data)
+    }
+}
+
+// MARK: - Visit
+
+/// The words of the Visit row and its pushed list.
+private extension ConsentRecordSheet {
+    /// The client's visits, newest first, and a link saved earlier to a visit no longer listed, which stays as it is
+    /// and says so.
+    var visitOptions: [ChoiceOption<UUID>] {
+        var options = viewModel.visits.map { ChoiceOption(id: $0.id, title: $0.serviceName, subtitle: visitDay($0)) }
+        if let linked = unavailableVisit { options.append(ChoiceOption(id: linked, title: unavailableTitle)) }
+        return options
+    }
+
+    /// The chosen visit as the row shows it; nil reads "No visit".
+    var chosenVisit: String? {
+        if unavailableVisit != nil { return unavailableTitle }
+        return viewModel.visits.first { $0.id == viewModel.draft.recordID }
+            .map { "\($0.serviceName) · \(visitDay($0))" }
+    }
+
+    var unavailableVisit: UUID? {
+        guard let linked = viewModel.draft.recordID, !viewModel.visits.contains(where: { $0.id == linked }) else {
+            return nil
+        }
+        return linked
+    }
+
+    var unavailableTitle: String {
+        LocalizedStringResource("consent.visit.unavailable").resolved(in: locale)
+    }
+
+    /// The visit day when she noted one, else the day it was written.
+    func visitDay(_ record: TreatmentRecord) -> String {
+        (record.performedAt ?? record.createdAt)
+            .formatted(Date.FormatStyle(date: .abbreviated, time: .omitted).locale(locale))
     }
 }

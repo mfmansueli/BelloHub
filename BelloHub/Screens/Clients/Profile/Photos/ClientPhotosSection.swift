@@ -80,15 +80,18 @@ struct ClientPhotosSection: View {
                     .font(Typography.meta)
                     .foregroundStyle(Palette.ink2)
                 Spacer(minLength: Spacing.sm)
+                // Actions, not choices (D108 rule 7): secondary buttons as wide as their words.
                 Button { stopComparing() } label: { Text("common.cancel") }
-                    .buttonStyle(.belloChip(selected: false))
+                    .buttonStyle(.belloSecondary)
+                    .fixedSize(horizontal: true, vertical: false)
                     .accessibilityIdentifier("clientRecord.photos.compareCancel")
             } else {
                 Spacer(minLength: 0)
                 Button { isComparing = true } label: {
                     Label { Text("clientRecord.photos.compare") } icon: { Image(icon: .compare) }
                 }
-                .buttonStyle(.belloChip(selected: false))
+                .buttonStyle(.belloSecondary)
+                .fixedSize(horizontal: true, vertical: false)
                 .accessibilityIdentifier("clientRecord.photos.compare")
             }
         }
