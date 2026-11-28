@@ -62,6 +62,8 @@
     "other": "+{count} acompanhantes"
   },
   "bk2.guests.title": "Quantas pessoas vão?",
+  "bk2.noMatch": "Nenhum serviço corresponde a “{query}”.",
+  "bk2.search": "Buscar serviços",
   "bk2.pick": "Escolha um serviço para continuar.",
   "bk2.pickError": "Escolha um serviço primeiro.",
   "bk2.title": "Escolha um serviço",
@@ -333,6 +335,7 @@
   "cl6.messageResched": "Falar com {name} para remarcar",
   "cl6.reason.changed": "Mudei de ideia",
   "cl6.reason.conflict": "Conflito de agenda",
+  "cl6.reason.none": "Prefiro não dizer",
   "cl6.reason.other": "Outro",
   "cl6.reason.unwell": "Não estou me sentindo bem",
   "cl6.rescheduleInstead": "Remarcar em vez disso",

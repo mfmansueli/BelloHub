@@ -12,7 +12,7 @@ import { bookingStore, dispatchBooking } from '../../app/booking/store';
 import { prefetchChoice, prefetchSlots } from '../../app/booking/slotsPrefetch';
 import { priceText } from '../../app/booking/priceText';
 import { servicePrice } from '../../app/booking/summary';
-import { Button, Link } from '../../components/Button';
+import { Button, Link, LinkButton } from '../../components/Button';
 import { Icon } from '../../components/Icon';
 import { PlaceCard } from '../../components/PlaceCard';
 import { Avatar, Screen, useDocumentTitle } from '../../components/Layout';
@@ -61,9 +61,9 @@ export function BookingHome({ profile }: { profile: PublicProfile }): JSX.Elemen
   // When she cannot book here and there is no number to message, the calm line sits in the one help slot.
   const noNumber = message === null && (!accepting || pausedForYou);
   const bar = bookable && !pausedForYou ? (
-    <Link to={slugRoute(profile.slug, 'service')} class="btn btn-primary" testId="book">
+    <LinkButton to={slugRoute(profile.slug, 'service')} testId="book">
       {t('bk1.book')}
-    </Link>
+    </LinkButton>
   ) : message === null ? undefined : (
     <MessageButton url={message} name={profile.firstName} />
   );

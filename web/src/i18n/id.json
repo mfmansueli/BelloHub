@@ -59,6 +59,8 @@
     "other": "+{count} pendamping"
   },
   "bk2.guests.title": "Berapa orang yang datang?",
+  "bk2.noMatch": "Tidak ada layanan yang cocok dengan “{query}”.",
+  "bk2.search": "Cari layanan",
   "bk2.pick": "Pilih layanan untuk melanjutkan.",
   "bk2.pickError": "Pilih layanan terlebih dahulu.",
   "bk2.title": "Pilih layanan",
@@ -327,6 +329,7 @@
   "cl6.messageResched": "Kirim pesan ke {name} untuk menjadwalkan ulang",
   "cl6.reason.changed": "Saya berubah pikiran",
   "cl6.reason.conflict": "Jadwal bentrok",
+  "cl6.reason.none": "Lebih baik tidak disebutkan",
   "cl6.reason.other": "Lainnya",
   "cl6.reason.unwell": "Saya kurang sehat",
   "cl6.rescheduleInstead": "Jadwalkan ulang saja",

@@ -54,7 +54,7 @@ interface TextFieldProps {
   readonly label: string;
   readonly value: string;
   readonly onInput: (value: string) => void;
-  readonly type?: 'text' | 'email' | 'tel';
+  readonly type?: 'text' | 'email' | 'tel' | 'search';
   readonly inputMode?: 'text' | 'email' | 'tel' | 'numeric';
   readonly autoComplete?: string;
   readonly placeholder?: string;
@@ -94,6 +94,50 @@ export function TextField({ label, value, onInput, type = 'text', inputMode, aut
           onInput(event.currentTarget.value);
         }}
       />
+    </FieldFrame>
+  );
+}
+
+interface SelectFieldProps<T extends string> {
+  readonly label: string;
+  readonly value: T | '';
+  /** The first, empty choice of an optional field ("Prefer not to say"); without it a value is always chosen. */
+  readonly emptyLabel?: string;
+  readonly options: readonly { readonly value: T; readonly label: string }[];
+  readonly onChange: (value: T | '') => void;
+  readonly optional?: boolean;
+  readonly hint?: string | undefined;
+  readonly testId?: string;
+}
+
+/**
+ * Four to seven fixed choices (D108/D109, the app's menu row): the browser's own picker, which on a phone is the system
+ * wheel or list, with the chevron that says it opens.
+ */
+export function SelectField<T extends string>({ label, value, emptyLabel, options, onChange, optional, hint, testId }: SelectFieldProps<T>): JSX.Element {
+  const id = useId();
+  return (
+    <FieldFrame id={id} label={label} optional={optional ?? false} hint={hint}>
+      <span class="select-wrap">
+        <select
+          id={id}
+          class="select"
+          value={value}
+          aria-describedby={describedBy(id, undefined, hint)}
+          data-testid={testId}
+          onChange={(event) => {
+            onChange(event.currentTarget.value as T | '');
+          }}
+        >
+          {emptyLabel === undefined ? null : <option value="">{emptyLabel}</option>}
+          {options.map((option) => (
+            <option key={option.value} value={option.value}>
+              {option.label}
+            </option>
+          ))}
+        </select>
+        <Icon name="chevron" class="select-chevron" />
+      </span>
     </FieldFrame>
   );
 }

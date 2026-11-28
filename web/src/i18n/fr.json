@@ -62,6 +62,8 @@
     "other": "+{count} accompagnants"
   },
   "bk2.guests.title": "Combien de personnes viennent ?",
+  "bk2.noMatch": "Aucun service ne correspond à « {query} ».",
+  "bk2.search": "Rechercher un service",
   "bk2.pick": "Choisissez une prestation pour continuer.",
   "bk2.pickError": "Choisissez d'abord une prestation.",
   "bk2.title": "Choisissez une prestation",
@@ -333,6 +335,7 @@
   "cl6.messageResched": "Écrire à {name} pour déplacer",
   "cl6.reason.changed": "J'ai changé d'avis",
   "cl6.reason.conflict": "Conflit d'emploi du temps",
+  "cl6.reason.none": "Je préfère ne pas le dire",
   "cl6.reason.other": "Autre",
   "cl6.reason.unwell": "Je ne me sens pas bien",
   "cl6.rescheduleInstead": "Déplacer plutôt",

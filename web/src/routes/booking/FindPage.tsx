@@ -9,7 +9,7 @@ import { api } from '../../api/client';
 import type { FoundBooking, PublicProfile } from '../../api/types';
 import { useFormatter } from '../../app/context';
 import { manageRoute, slugRoute } from '../../app/router';
-import { Button, Link } from '../../components/Button';
+import { Button, Link, LinkButton } from '../../components/Button';
 import { Icon } from '../../components/Icon';
 import { ErrorNotice, StatusChip } from '../../components/Feedback';
 import { CodeField, TextField } from '../../components/Field';
@@ -161,9 +161,9 @@ function ListStep({ profile, bookings }: { profile: PublicProfile; bookings: Fou
       {bookings.length > 0 ? <p class="well well-icon"><Icon name="link" /><span>{t('bk11.keepLink')}</span></p> : null}
       {/* WEB-19: nothing found is a way to book, not a dead end. */}
       {bookings.length === 0 && profile.booking.acceptingBookings && profile.services.length > 0 ? (
-        <Link to={slugRoute(profile.slug, 'service')} class="btn btn-primary" testId="find-book">
+        <LinkButton to={slugRoute(profile.slug, 'service')} testId="find-book">
           {t('bk1.book')}
-        </Link>
+        </LinkButton>
       ) : null}
       <p class="foot-note">{t('bk11.notExpected', { name: profile.firstName })}</p>
       <LinkBack profile={profile} />
@@ -174,8 +174,8 @@ function ListStep({ profile, bookings }: { profile: PublicProfile; bookings: Fou
 function LinkBack({ profile }: { profile: PublicProfile }): JSX.Element {
   const { t } = useI18n();
   return (
-    <Link to={slugRoute(profile.slug)} class="btn btn-tertiary" testId="back-to-page">
+    <LinkButton to={slugRoute(profile.slug)} variant="tertiary" testId="back-to-page">
       {t('bk11.back', { name: profile.displayName })}
-    </Link>
+    </LinkButton>
   );
 }
