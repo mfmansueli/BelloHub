@@ -234,18 +234,16 @@ struct BlockTimeContent: View {
                     .buttonStyle(.belloDestructive)
                     .disabled(viewModel.isSaving)
                     .accessibilityIdentifier("blockTime.removeButton")
+                    .anchoredConfirmation(Text("calendar.block.remove.title"), isPresented: $asksToRemove) {
+                        Button(role: .destructive) { Task { await viewModel.removeEditedBlock() } } label: {
+                            Text("calendar.block.remove.confirm")
+                        }
+                        .accessibilityIdentifier("calendar.block.removeConfirm")
+                        Button(role: .cancel) {} label: { Text("common.cancel") }
+                    } message: {
+                        Text("calendar.block.remove.message")
+                    }
             }
-        }
-        .confirmationDialog(
-            Text("calendar.block.remove.title"), isPresented: $asksToRemove, titleVisibility: .visible
-        ) {
-            Button(role: .destructive) { Task { await viewModel.removeEditedBlock() } } label: {
-                Text("calendar.block.remove.confirm")
-            }
-            .accessibilityIdentifier("calendar.block.removeConfirm")
-            Button(role: .cancel) {} label: { Text("common.cancel") }
-        } message: {
-            Text("calendar.block.remove.message")
         }
         .padding(.horizontal, Spacing.gutter)
         .padding(.vertical, Spacing.md)

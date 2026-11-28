@@ -58,19 +58,6 @@ struct AccountContentView: View {
                     .keyboardShortcut(.defaultAction)
             }
         }
-        .confirmationDialog(
-            Text("more.signOut.confirmTitle"), isPresented: $confirmsSignOut, titleVisibility: .visible
-        ) {
-            Button(role: .destructive, action: viewModel.confirmSignOut) { Text("more.signOut.confirm") }
-                .accessibilityIdentifier("account.signOutConfirmButton")
-            Button(role: .cancel) {} label: { Text("common.cancel") }
-        } message: {
-            // TS-06 (E16): the changes sign-out would delete are counted here; the words are `SignOutWarning`'s.
-            Text(verbatim: SignOutWarning.message(
-                String(interface: LocalizedStringResource("more.signOut.confirmMessage")),
-                unsentChanges: session?.user.map { bookingSync?.unsentChangeCount(userID: $0.id) ?? 0 } ?? 0
-            ))
-        }
         .sheet(isPresented: deletionSheetBinding) {
             DeleteAccountSheet(viewModel: viewModel)
         }
@@ -168,6 +155,18 @@ struct AccountContentView: View {
                     )
                 }
                 .accessibilityIdentifier("account.signOutButton")
+                .anchoredConfirmation(Text("more.signOut.confirmTitle"), isPresented: $confirmsSignOut) {
+                    Button(role: .destructive, action: viewModel.confirmSignOut) { Text("more.signOut.confirm") }
+                        .accessibilityIdentifier("account.signOutConfirmButton")
+                    Button(role: .cancel) {} label: { Text("common.cancel") }
+                } message: {
+                    // TS-06 (E16): the changes sign-out would delete are counted here; the words are
+                    // `SignOutWarning`'s.
+                    Text(verbatim: SignOutWarning.message(
+                        String(interface: LocalizedStringResource("more.signOut.confirmMessage")),
+                        unsentChanges: session?.user.map { bookingSync?.unsentChangeCount(userID: $0.id) ?? 0 } ?? 0
+                    ))
+                }
                 Button { viewModel.send(.tappedDelete) } label: {
                     MoreRow(
                         icon: .trash, tint: .rose, title: Text("account.delete"),

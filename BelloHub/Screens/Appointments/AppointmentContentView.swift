@@ -44,16 +44,6 @@ struct AppointmentContentView: View {
             .navigationDestination(item: $healthStart) { start in
                 if let clientID = viewModel.visit?.client.id { ClientHealthView(clientID: clientID, start: start) }
             }
-            .confirmationDialog(
-                Text("appointment.register.title"), isPresented: $viewModel.offersToRegister, titleVisibility: .visible
-            ) {
-                Button { visitFlow = viewModel.visitFlowRequest } label: { Text("appointment.register.now") }
-                    .accessibilityIdentifier("appointment.registerNowButton")
-                Button(role: .cancel) {} label: { Text("appointment.register.later") }
-                    .accessibilityIdentifier("appointment.registerLaterButton")
-            } message: {
-                Text("appointment.register.message")
-            }
             .alert(Text("appointment.error.actionTitle"), isPresented: actionFailed) {
                 Button(role: .cancel) {} label: { Text("common.close") }
             } message: {
@@ -127,9 +117,12 @@ struct AppointmentContentView: View {
                 }
                 AppointmentExtrasCard(appointment: visit.appointment, formatters: formatters)
                 if let layout = viewModel.layout {
-                    AppointmentActionsSection(layout: layout, isWorking: viewModel.isWorking) {
-                        perform($0, visit: visit)
-                    }
+                    AppointmentActionsSection(
+                        layout: layout, isWorking: viewModel.isWorking,
+                        offersToRegister: $viewModel.offersToRegister,
+                        onRegisterNow: { visitFlow = viewModel.visitFlowRequest },
+                        onAction: { perform($0, visit: visit) }
+                    )
                 }
             }
             .padding(.horizontal, Spacing.gutter)

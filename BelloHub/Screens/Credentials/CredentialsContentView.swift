@@ -59,6 +59,7 @@ struct CredentialsContentView: View {
         }
         .deletionDialog(
             $pendingDeletion,
+            anchor: .row,
             title: { credential in
                 Text(spoken: LocalizedStringResource(
                     "credentials.delete.title", defaultValue: "Delete “\(credential.title)”?"
@@ -161,6 +162,7 @@ struct CredentialsContentView: View {
                 // The swipe's twin in the long-press menu: no swipe needed (AX-M).
                 .contextMenu { deleteAction(credential, place: .menu) }
                 .accessibilityIdentifier("credentials.row.\(credential.id.uuidString)")
+                .confirmationRow(credential.id)
                 .accessibilityHint(Text("credentials.row.hint"))
             }
             if viewModel.hasLoaded { addRow }

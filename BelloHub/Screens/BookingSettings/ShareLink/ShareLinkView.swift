@@ -72,9 +72,6 @@ struct ShareLinkView: View {
         .publishFailureShownInPlace()
         .onAppear { viewModel.appear() }
         .task(id: viewModel.savedLink) { renderCard() }
-        .modifier(AddressChangeDialog(isPresented: $confirmsAddressChange) {
-            Task { await viewModel.saveAddress() }
-        })
     }
 
     // MARK: - Publishing
@@ -158,6 +155,9 @@ struct ShareLinkView: View {
         .buttonLoading(viewModel.isSavingAddress)
         .disabled(!viewModel.canSaveAddress)
         .accessibilityIdentifier("shareLink.saveAddressButton")
+        .modifier(AddressChangeDialog(isPresented: $confirmsAddressChange) {
+            Task { await viewModel.saveAddress() }
+        })
     }
 
     // MARK: - Link

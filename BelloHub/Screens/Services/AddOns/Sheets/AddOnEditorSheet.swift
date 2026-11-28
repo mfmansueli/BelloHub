@@ -54,6 +54,10 @@ struct AddOnEditorSheet: View {
                     Button(role: .cancel, action: cancel)
                         .accessibilityIdentifier("addOnEditor.cancelButton")
                         .keyboardShortcut(.cancelAction)
+                        .discardChangesDialog(
+                            isPresented: $asksDiscard, identifier: "addOnEditor.discardButton",
+                            onDiscard: { dismiss() }
+                        )
                 }
             }
             .safeAreaInset(edge: .bottom) { saveButton }
@@ -65,11 +69,7 @@ struct AddOnEditorSheet: View {
         .toastHost(inPresentation: true)
         .presentationDetents([.large])
         .presentationBackground(Palette.bg)
-        .discardChangesDialog(
-            isPresented: $asksDiscard, hasChanges: draft != initialDraft, identifier: "addOnEditor.discardButton",
-            onDiscard: { dismiss() }
-        )
-        .addOnDeletionDialog($pendingDeletion, identifier: "addOnEditor.deleteConfirmButton", onConfirm: delete)
+        .interactiveDismissDisabled(draft != initialDraft)
     }
 
     // MARK: - Parts
@@ -120,6 +120,7 @@ struct AddOnEditorSheet: View {
         Button(role: .destructive) { pendingDeletion = addOn } label: { Text("addOns.editor.delete") }
             .buttonStyle(.belloDestructive)
             .accessibilityIdentifier("addOnEditor.deleteButton")
+            .addOnDeletionDialog($pendingDeletion, identifier: "addOnEditor.deleteConfirmButton", onConfirm: delete)
     }
 
     private var saveButton: some View {

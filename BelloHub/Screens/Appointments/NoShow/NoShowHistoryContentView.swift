@@ -30,15 +30,6 @@ struct NoShowHistoryContentView: View {
             .navigationTitle(Text("noShowHistory.title"))
             .navigationBarTitleDisplayMode(.inline)
             .task { await viewModel.loadAsync() }
-            .confirmationDialog(
-                Text("noShowHistory.reset.confirmTitle"), isPresented: $confirmsReset, titleVisibility: .visible
-            ) {
-                Button { viewModel.resetCount() } label: { Text("noShowHistory.reset.confirm") }
-                    .accessibilityIdentifier("noShowHistory.resetConfirmButton")
-                Button(role: .cancel) {} label: { Text("common.cancel") }
-            } message: {
-                Text("noShowHistory.reset.confirmMessage")
-            }
     }
 
     // MARK: - States
@@ -166,6 +157,13 @@ struct NoShowHistoryContentView: View {
                 .buttonStyle(.belloSecondary)
                 .disabled(viewModel.isWorking)
                 .accessibilityIdentifier("noShowHistory.resetButton")
+                .anchoredConfirmation(Text("noShowHistory.reset.confirmTitle"), isPresented: $confirmsReset) {
+                    Button { viewModel.resetCount() } label: { Text("noShowHistory.reset.confirm") }
+                        .accessibilityIdentifier("noShowHistory.resetConfirmButton")
+                    Button(role: .cancel) {} label: { Text("common.cancel") }
+                } message: {
+                    Text("noShowHistory.reset.confirmMessage")
+                }
         }
         .padding(Spacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)

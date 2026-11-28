@@ -73,6 +73,10 @@ struct NewClientView: View {
                     Button(role: .cancel, action: cancel)
                         .accessibilityIdentifier("newClient.cancelButton")
                         .keyboardShortcut(.cancelAction)
+                        .discardChangesDialog(
+                            isPresented: $confirmsDiscard, identifier: "newClient.discardButton",
+                            onDiscard: { dismiss() }
+                        )
                 }
             }
             .safeAreaInset(edge: .bottom) { saveBar }
@@ -92,13 +96,6 @@ struct NewClientView: View {
                 showsImport = false
                 onViewClients()
             })
-        }
-        .confirmationDialog(
-            Text("clientForm.discard.title"), isPresented: $confirmsDiscard, titleVisibility: .visible
-        ) {
-            Button(role: .destructive) { dismiss() } label: { Text("clientForm.discard.confirm") }
-                .accessibilityIdentifier("newClient.discardButton")
-            Button(role: .cancel) {} label: { Text("clientForm.discard.keep") }
         }
         .alert(Text("clientForm.error.title"), isPresented: errorShown) {
             Button(role: .cancel) { viewModel.dismissError() } label: { Text("common.close") }

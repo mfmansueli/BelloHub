@@ -19,7 +19,12 @@ struct PatchTestSheet: View {
                 SheetHeader(
                     title: viewModel.isEditing ? "patch.edit.title" : "health.patch.record", subtitle: "health.private",
                     closeLabel: "common.close",
-                    closeIdentifier: "patch.closeButton", onClose: close
+                    closeIdentifier: "patch.closeButton",
+                    // Close used to drop what she typed without asking (toasts.md 4.3, C40).
+                    closeQuestion: DiscardChangesDialog(
+                        isPresented: $asksDiscard, identifier: "patch.discardButton", onDiscard: { dismiss() }
+                    ),
+                    onClose: close
                 )
                 VStack(alignment: .leading, spacing: Spacing.lg) {
                     BelloTextField(
@@ -54,11 +59,7 @@ struct PatchTestSheet: View {
         .toastHost(inPresentation: true)
         .presentationDetents([.large])
         .presentationDragIndicator(.visible)
-        // Close used to drop what she typed without asking (toasts.md 4.3, C40).
-        .discardChangesDialog(
-            isPresented: $asksDiscard, hasChanges: viewModel.hasChanges, identifier: "patch.discardButton",
-            onDiscard: { dismiss() }
-        )
+        .interactiveDismissDisabled(viewModel.hasChanges)
         .onChange(of: viewModel.didSave) { _, didSave in
             if didSave { dismiss() }
         }

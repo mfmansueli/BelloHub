@@ -57,6 +57,10 @@ struct ProductEditorSheet: View {
                     Button(role: .cancel, action: cancel)
                         .accessibilityIdentifier("productEditor.cancelButton")
                         .keyboardShortcut(.cancelAction)
+                        .discardChangesDialog(
+                            isPresented: $asksDiscard, identifier: "productEditor.discardButton",
+                            onDiscard: { dismiss() }
+                        )
                 }
             }
             .safeAreaInset(edge: .bottom) { saveButton }
@@ -67,11 +71,7 @@ struct ProductEditorSheet: View {
         .toastHost(inPresentation: true)
         .presentationDetents([.large])
         .presentationBackground(Palette.bg)
-        .discardChangesDialog(
-            isPresented: $asksDiscard, hasChanges: draft != initialDraft, identifier: "productEditor.discardButton",
-            onDiscard: { dismiss() }
-        )
-        .productDeletionDialog($pendingDeletion, identifier: "productEditor.deleteConfirmButton", onConfirm: delete)
+        .interactiveDismissDisabled(draft != initialDraft)
     }
 
     // MARK: - Parts
@@ -121,6 +121,7 @@ struct ProductEditorSheet: View {
         Button { pendingDeletion = product } label: { Text("products.editor.delete") }
             .buttonStyle(.belloDestructive)
             .accessibilityIdentifier("productEditor.deleteButton")
+            .productDeletionDialog($pendingDeletion, identifier: "productEditor.deleteConfirmButton", onConfirm: delete)
     }
 
     private var saveButton: some View {

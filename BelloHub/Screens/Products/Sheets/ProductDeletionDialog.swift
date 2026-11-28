@@ -10,6 +10,7 @@ import SwiftUI
 /// records which mention it keep their own words.
 private struct ProductDeletionDialog: ViewModifier {
     @Binding var product: Product?
+    let anchor: ConfirmationAnchor
     let identifier: String
     let onConfirm: (Product) -> Void
 
@@ -18,6 +19,7 @@ private struct ProductDeletionDialog: ViewModifier {
     func body(content: Content) -> some View {
         content.deletionDialog(
             $product,
+            anchor: anchor,
             title: { product in
                 Text(spoken: LocalizedStringResource(
                     "products.delete.title", defaultValue: "Delete “\(product.name)”?"
@@ -33,11 +35,11 @@ private struct ProductDeletionDialog: ViewModifier {
 extension View {
     /// Asks before deleting `product` (set it to a product to present the dialog); calls `onConfirm` when she agrees.
     /// `identifier` is the confirm button's: `products.deleteConfirmButton` on the lists,
-    /// `productEditor.deleteConfirmButton` in the sheet.
+    /// `productEditor.deleteConfirmButton` in the sheet. `anchor`: as `deletionDialog`'s.
     func productDeletionDialog(
-        _ product: Binding<Product?>, identifier: String = "products.deleteConfirmButton",
-        onConfirm: @escaping (Product) -> Void
+        _ product: Binding<Product?>, anchor: ConfirmationAnchor = .control,
+        identifier: String = "products.deleteConfirmButton", onConfirm: @escaping (Product) -> Void
     ) -> some View {
-        modifier(ProductDeletionDialog(product: product, identifier: identifier, onConfirm: onConfirm))
+        modifier(ProductDeletionDialog(product: product, anchor: anchor, identifier: identifier, onConfirm: onConfirm))
     }
 }

@@ -23,7 +23,7 @@ struct TreatmentFlowHost: View {
 
     var body: some View {
         NavigationStack(path: $viewModel.path) {
-            VisitFormStepView(viewModel: viewModel, onCancel: cancel)
+            VisitFormStepView(viewModel: viewModel, onCancel: cancel, closeQuestions: closeQuestions(on: nil))
                 .navigationDestination(for: TreatmentFlowStep.self) { step in
                     destination(for: step)
                 }
@@ -38,30 +38,6 @@ struct TreatmentFlowHost: View {
         .onDisappear { viewModel.tearDown() }
         .agendaSheet(item: $agendaSheet)
         .recordSheet(item: $recordSheet)
-        .confirmationDialog(
-            Text("visitForm.leave.title"), isPresented: $asksAboutDraft, titleVisibility: .visible
-        ) {
-            Button { keepDraft() } label: { Text("visitForm.leave.keep") }
-                .accessibilityIdentifier("treatmentFlow.keepButton")
-            Button(role: .destructive) { discard() } label: { Text("visitForm.leave.delete") }
-                .accessibilityIdentifier("treatmentFlow.discardButton")
-            Button(role: .cancel) {} label: { Text("visitForm.leave.stay") }
-                .accessibilityIdentifier("treatmentFlow.stayButton")
-        } message: {
-            Text("visitForm.leave.message")
-        }
-        .confirmationDialog(
-            Text("visitForm.unsaved.title"), isPresented: $asksAboutUnsavedChange, titleVisibility: .visible
-        ) {
-            Button { retryThenClose() } label: { Text("treatmentFlow.retry") }
-                .accessibilityIdentifier("treatmentFlow.unsaved.retryButton")
-            Button(role: .destructive) { close() } label: { Text("visitForm.unsaved.discard") }
-                .accessibilityIdentifier("treatmentFlow.unsaved.discardButton")
-            Button(role: .cancel) {} label: { Text("visitForm.leave.stay") }
-                .accessibilityIdentifier("treatmentFlow.unsaved.stayButton")
-        } message: {
-            Text("visitForm.unsaved.message")
-        }
     }
 
     // MARK: - Destinations
@@ -73,7 +49,7 @@ struct TreatmentFlowHost: View {
         case .organizing: OrganizingStepView(viewModel: viewModel)
         case .review:
             // Her words are kept as notes before leaving, so cancelling the review never loses the dictation.
-            ReviewStepView(viewModel: viewModel, onCancel: {
+            ReviewStepView(viewModel: viewModel, closeQuestions: closeQuestions(on: .review), onCancel: {
                 viewModel.applyTranscriptAsNotes()
                 cancel()
             })
@@ -87,6 +63,17 @@ struct TreatmentFlowHost: View {
     }
 
     // MARK: - Closing
+
+    /// The questions for the close button of the screen `step` (nil: the form at the root). Only the screen on top
+    /// asks: the form under a pushed review still holds its button, and two views presenting one question would race.
+    private func closeQuestions(on step: TreatmentFlowStep?) -> CloseQuestions {
+        let asks = viewModel.path.last == step
+        return CloseQuestions(
+            asksAboutDraft: asks ? $asksAboutDraft : .constant(false),
+            asksAboutUnsavedChange: asks ? $asksAboutUnsavedChange : .constant(false),
+            onKeep: keepDraft, onDiscard: discard, onRetry: retryThenClose, onClose: close
+        )
+    }
 
     /// A draft with something in it is saved, then she chooses to keep it for later or delete it; an empty form or a
     /// finalized record closes at once. When that last save failed she chooses first (`TreatmentCloseRule`).
@@ -133,5 +120,45 @@ struct TreatmentFlowHost: View {
         viewModel.markClosingDone()
         viewModel.tearDown()
         dismiss()
+    }
+}
+
+// MARK: - Close questions
+
+extension TreatmentFlowHost {
+    /// What closing asks (`TreatmentCloseRule`): keep or delete the draft, or drop a change that could not be saved.
+    /// The screens put it on their own close button, so the question opens from the button she tapped; the host keeps
+    /// the state and the answers.
+    struct CloseQuestions: ViewModifier {
+        @Binding var asksAboutDraft: Bool
+        @Binding var asksAboutUnsavedChange: Bool
+        let onKeep: () -> Void
+        let onDiscard: () -> Void
+        let onRetry: () -> Void
+        let onClose: () -> Void
+
+        func body(content: Content) -> some View {
+            content
+                .anchoredConfirmation(Text("visitForm.leave.title"), isPresented: $asksAboutDraft) {
+                    Button(action: onKeep) { Text("visitForm.leave.keep") }
+                        .accessibilityIdentifier("treatmentFlow.keepButton")
+                    Button(role: .destructive, action: onDiscard) { Text("visitForm.leave.delete") }
+                        .accessibilityIdentifier("treatmentFlow.discardButton")
+                    Button(role: .cancel) {} label: { Text("visitForm.leave.stay") }
+                        .accessibilityIdentifier("treatmentFlow.stayButton")
+                } message: {
+                    Text("visitForm.leave.message")
+                }
+                .anchoredConfirmation(Text("visitForm.unsaved.title"), isPresented: $asksAboutUnsavedChange) {
+                    Button(action: onRetry) { Text("treatmentFlow.retry") }
+                        .accessibilityIdentifier("treatmentFlow.unsaved.retryButton")
+                    Button(role: .destructive, action: onClose) { Text("visitForm.unsaved.discard") }
+                        .accessibilityIdentifier("treatmentFlow.unsaved.discardButton")
+                    Button(role: .cancel) {} label: { Text("visitForm.leave.stay") }
+                        .accessibilityIdentifier("treatmentFlow.unsaved.stayButton")
+                } message: {
+                    Text("visitForm.unsaved.message")
+                }
+        }
     }
 }

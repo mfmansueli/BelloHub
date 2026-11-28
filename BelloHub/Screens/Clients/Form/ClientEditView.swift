@@ -72,6 +72,10 @@ struct ClientEditView: View {
                     Button(role: .cancel, action: cancel)
                         .accessibilityIdentifier("clientEdit.cancelButton")
                         .keyboardShortcut(.cancelAction)
+                        .discardChangesDialog(
+                            isPresented: $confirmsDiscard, identifier: "clientEdit.discardButton",
+                            onDiscard: { dismiss() }
+                        )
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button(role: .confirm) { viewModel.save() }
@@ -89,20 +93,6 @@ struct ClientEditView: View {
                 })
             }
             .recordSheet(item: $recordSheet)
-            .confirmationDialog(archiveTitle, isPresented: $confirmsArchive, titleVisibility: .visible) {
-                Button { viewModel.setArchived(true) } label: { Text("clientEdit.archive.confirm") }
-                    .accessibilityIdentifier("clientEdit.archiveConfirmButton")
-                Button(role: .cancel) {} label: { Text("common.cancel") }
-            } message: {
-                Text(archiveMessage)
-            }
-            .confirmationDialog(
-                Text("clientForm.discard.title"), isPresented: $confirmsDiscard, titleVisibility: .visible
-            ) {
-                Button(role: .destructive) { dismiss() } label: { Text("clientForm.discard.confirm") }
-                    .accessibilityIdentifier("clientEdit.discardButton")
-                Button(role: .cancel) {} label: { Text("clientForm.discard.keep") }
-            }
             .alert(Text("clientForm.error.title"), isPresented: errorShown) {
                 Button(role: .cancel) { viewModel.dismissError() } label: { Text("common.close") }
             } message: {
@@ -187,6 +177,13 @@ struct ClientEditView: View {
                     tone: .peach, showsChevron: false, identifier: "clientEdit.archiveRow",
                     action: { confirmsArchive = true }
                 )
+                .anchoredConfirmation(archiveTitle, isPresented: $confirmsArchive) {
+                    Button { viewModel.setArchived(true) } label: { Text("clientEdit.archive.confirm") }
+                        .accessibilityIdentifier("clientEdit.archiveConfirmButton")
+                    Button(role: .cancel) {} label: { Text("common.cancel") }
+                } message: {
+                    Text(archiveMessage)
+                }
             }
             ActionRow(
                 icon: .clients, title: "clientEdit.merge.title", subtitle: Text("clientEdit.merge.subtitle"),

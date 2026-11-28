@@ -52,6 +52,10 @@ struct CredentialEditorSheet: View {
                     Button(role: .cancel, action: cancel)
                         .accessibilityIdentifier("credentialEditor.cancelButton")
                         .keyboardShortcut(.cancelAction)
+                        .discardChangesDialog(
+                            isPresented: $asksDiscard, identifier: "credentialEditor.discardButton",
+                            onDiscard: { dismiss() }
+                        )
                 }
             }
             .safeAreaInset(edge: .bottom) { saveButton }
@@ -63,23 +67,7 @@ struct CredentialEditorSheet: View {
         .toastHost(inPresentation: true)
         .presentationDetents([.large])
         .presentationBackground(Palette.bg)
-        .discardChangesDialog(
-            isPresented: $asksDiscard, hasChanges: draft != initialDraft, identifier: "credentialEditor.discardButton",
-            onDiscard: { dismiss() }
-        )
-        .deletionDialog(
-            $pendingDeletion,
-            title: { credential in
-                Text(spoken: LocalizedStringResource(
-                    "credentials.delete.title", defaultValue: "Delete “\(credential.title)”?"
-                ), locale: locale)
-            },
-            message: { _ in Text("credentials.delete.message") },
-            confirm: DeletionConfirm(
-                title: "credentials.delete.confirm", identifier: "credentialEditor.deleteConfirmButton"
-            ),
-            onConfirm: delete
-        )
+        .interactiveDismissDisabled(draft != initialDraft)
     }
 
     // MARK: - Parts
@@ -125,6 +113,19 @@ struct CredentialEditorSheet: View {
         Button { pendingDeletion = credential } label: { Text("credentials.editor.delete") }
             .buttonStyle(.belloDestructive)
             .accessibilityIdentifier("credentialEditor.deleteButton")
+            .deletionDialog(
+                $pendingDeletion,
+                title: { credential in
+                    Text(spoken: LocalizedStringResource(
+                        "credentials.delete.title", defaultValue: "Delete “\(credential.title)”?"
+                    ), locale: locale)
+                },
+                message: { _ in Text("credentials.delete.message") },
+                confirm: DeletionConfirm(
+                    title: "credentials.delete.confirm", identifier: "credentialEditor.deleteConfirmButton"
+                ),
+                onConfirm: delete
+            )
     }
 
     private var saveButton: some View {

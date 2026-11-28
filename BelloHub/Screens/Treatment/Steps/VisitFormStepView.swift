@@ -12,6 +12,8 @@ import SwiftUI
 struct VisitFormStepView: View {
     @Bindable var viewModel: TreatmentFlowViewModel
     let onCancel: () -> Void
+    /// What closing asks, put on the close button so the question opens from it.
+    let closeQuestions: TreatmentFlowHost.CloseQuestions
 
     @Environment(\.locale) private var locale
     @State private var showsMore = false
@@ -29,6 +31,7 @@ struct VisitFormStepView: View {
                     Button(role: .close, action: onCancel)
                         .accessibilityIdentifier("treatmentFlow.register.cancelButton")
                         .keyboardShortcut(.cancelAction)
+                        .modifier(closeQuestions)
                 }
             }
     }

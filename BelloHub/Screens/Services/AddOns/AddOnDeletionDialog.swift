@@ -10,6 +10,7 @@ import SwiftUI
 /// deletes through `AddOnsViewModel.delete`.
 private struct AddOnDeletionDialog: ViewModifier {
     @Binding var addOn: AddOn?
+    let anchor: ConfirmationAnchor
     let identifier: String
     let onConfirm: (AddOn) -> Void
 
@@ -18,6 +19,7 @@ private struct AddOnDeletionDialog: ViewModifier {
     func body(content: Content) -> some View {
         content.deletionDialog(
             $addOn,
+            anchor: anchor,
             title: { addOn in
                 Text(spoken: LocalizedStringResource(
                     "addOns.delete.title", defaultValue: "Delete “\(addOn.name)”?"
@@ -32,10 +34,11 @@ private struct AddOnDeletionDialog: ViewModifier {
 
 extension View {
     /// Asks before deleting `addOn` (set it to present the dialog); `identifier` names the destructive button,
-    /// `onConfirm` runs when she agrees.
+    /// `onConfirm` runs when she agrees. `anchor`: as `deletionDialog`'s.
     func addOnDeletionDialog(
-        _ addOn: Binding<AddOn?>, identifier: String, onConfirm: @escaping (AddOn) -> Void
+        _ addOn: Binding<AddOn?>, anchor: ConfirmationAnchor = .control, identifier: String,
+        onConfirm: @escaping (AddOn) -> Void
     ) -> some View {
-        modifier(AddOnDeletionDialog(addOn: addOn, identifier: identifier, onConfirm: onConfirm))
+        modifier(AddOnDeletionDialog(addOn: addOn, anchor: anchor, identifier: identifier, onConfirm: onConfirm))
     }
 }

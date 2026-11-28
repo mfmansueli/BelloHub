@@ -11,6 +11,7 @@ import SwiftUI
 /// (`FieldAnswersSheet`) and the field's sheet do not ask, because nothing there is kept until she taps Save.
 private struct FieldOptionDeletionDialog<Item: Identifiable>: ViewModifier {
     @Binding var item: Item?
+    let anchor: ConfirmationAnchor
     let name: (Item) -> String
     let onConfirm: (Item) -> Void
 
@@ -19,6 +20,7 @@ private struct FieldOptionDeletionDialog<Item: Identifiable>: ViewModifier {
     func body(content: Content) -> some View {
         content.deletionDialog(
             $item,
+            anchor: anchor,
             title: { item in
                 Text(spoken: LocalizedStringResource(
                     "recordTemplate.option.delete.title", defaultValue: "Delete “\(name(item))”?"
@@ -40,10 +42,11 @@ private struct FieldOptionDeletionDialog<Item: Identifiable>: ViewModifier {
 
 extension View {
     /// Asks before deleting one answer or choice of a field (set `item` to present the dialog); calls `onConfirm` when
-    /// she agrees.
+    /// she agrees. `anchor`: as `deletionDialog`'s.
     func fieldOptionDeletionDialog<Item: Identifiable>(
-        _ item: Binding<Item?>, name: @escaping (Item) -> String, onConfirm: @escaping (Item) -> Void
+        _ item: Binding<Item?>, anchor: ConfirmationAnchor = .control, name: @escaping (Item) -> String,
+        onConfirm: @escaping (Item) -> Void
     ) -> some View {
-        modifier(FieldOptionDeletionDialog(item: item, name: name, onConfirm: onConfirm))
+        modifier(FieldOptionDeletionDialog(item: item, anchor: anchor, name: name, onConfirm: onConfirm))
     }
 }

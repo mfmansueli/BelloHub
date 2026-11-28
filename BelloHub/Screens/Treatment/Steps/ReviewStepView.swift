@@ -11,6 +11,8 @@ import SwiftUI
 /// that were not mentioned are listed as empty: they are not guessed.
 struct ReviewStepView: View {
     @Bindable var viewModel: TreatmentFlowViewModel
+    /// What closing asks, put on Cancel so the question opens from it.
+    let closeQuestions: TreatmentFlowHost.CloseQuestions
     let onCancel: () -> Void
 
     @Environment(\.locale) private var locale
@@ -58,6 +60,7 @@ struct ReviewStepView: View {
                 Button(role: .cancel, action: onCancel)
                     .accessibilityIdentifier("treatmentFlow.review.cancelButton")
                     .keyboardShortcut(.cancelAction)
+                    .modifier(closeQuestions)
             }
         }
         .accessibilityIdentifier("treatmentFlow.review")

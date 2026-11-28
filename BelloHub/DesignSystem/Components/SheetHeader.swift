@@ -7,13 +7,28 @@ import SwiftUI
 
 /// Title, optional subtitle and a close button for the content of a native sheet. The system draws
 /// the handle and the corner radius (`presentationDetents`, `presentationDragIndicator`).
-struct SheetHeader: View {
+struct SheetHeader<CloseQuestion: ViewModifier>: View {
     let title: LocalizedStringKey
     var subtitle: LocalizedStringKey?
     let closeLabel: LocalizedStringKey
     /// Goes on the close button, so a UI test can find it without its translated label.
     var closeIdentifier: String?
+    /// What the close button asks before closing (an editor's "Discard your changes?"). It goes on the button itself,
+    /// so the question opens from it (`anchoredConfirmation`), not from the middle of the header.
+    let closeQuestion: CloseQuestion
     let onClose: () -> Void
+
+    init(
+        title: LocalizedStringKey, subtitle: LocalizedStringKey? = nil, closeLabel: LocalizedStringKey,
+        closeIdentifier: String? = nil, closeQuestion: CloseQuestion, onClose: @escaping () -> Void
+    ) {
+        self.title = title
+        self.subtitle = subtitle
+        self.closeLabel = closeLabel
+        self.closeIdentifier = closeIdentifier
+        self.closeQuestion = closeQuestion
+        self.onClose = onClose
+    }
 
     var body: some View {
         HStack(alignment: .top, spacing: Spacing.row) {
@@ -47,8 +62,22 @@ struct SheetHeader: View {
             // Escape closes the sheet from a hardware keyboard (Full Keyboard Access), like a toolbar Cancel.
             .keyboardShortcut(.cancelAction)
             .accessibilityIdentifier(closeIdentifier ?? "")
+            .modifier(closeQuestion)
         }
         .padding(.horizontal, Spacing.gutter)
         .padding(.top, Spacing.md)
+    }
+}
+
+extension SheetHeader where CloseQuestion == EmptyModifier {
+    /// A header whose close button closes at once.
+    init(
+        title: LocalizedStringKey, subtitle: LocalizedStringKey? = nil, closeLabel: LocalizedStringKey,
+        closeIdentifier: String? = nil, onClose: @escaping () -> Void
+    ) {
+        self.init(
+            title: title, subtitle: subtitle, closeLabel: closeLabel, closeIdentifier: closeIdentifier,
+            closeQuestion: EmptyModifier(), onClose: onClose
+        )
     }
 }

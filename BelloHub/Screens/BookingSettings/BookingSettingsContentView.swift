@@ -77,15 +77,6 @@ struct BookingSettingsContentView: View {
         .sheet(isPresented: $showsPauseSheet) {
             PauseSheet(viewModel: viewModel, formatters: formatters)
         }
-        .confirmationDialog(
-            Text("publish.stop.confirmTitle"), isPresented: $confirmsStop, titleVisibility: .visible
-        ) {
-            Button("publish.stop.confirm", role: .destructive) { pagePublish.stop() }
-                .accessibilityIdentifier("bookingSettings.stopConfirmButton")
-            Button("common.cancel", role: .cancel) {}
-        } message: {
-            Text("publish.stop.confirmMessage")
-        }
     }
 
     // MARK: - Sections
@@ -139,6 +130,13 @@ struct BookingSettingsContentView: View {
         Button(role: .destructive) { confirmsStop = true } label: { Text("publish.action.stop") }
             .buttonStyle(.belloDestructive)
             .accessibilityIdentifier("bookingSettings.stopButton")
+            .anchoredConfirmation(Text("publish.stop.confirmTitle"), isPresented: $confirmsStop) {
+                Button("publish.stop.confirm", role: .destructive) { pagePublish.stop() }
+                    .accessibilityIdentifier("bookingSettings.stopConfirmButton")
+                Button("common.cancel", role: .cancel) {}
+            } message: {
+                Text("publish.stop.confirmMessage")
+            }
     }
 
     private var shareLinkScreen: some View {
