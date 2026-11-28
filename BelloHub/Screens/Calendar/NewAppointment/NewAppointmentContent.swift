@@ -5,8 +5,10 @@
 
 import SwiftUI
 
-/// The body of the New appointment sheet. Sections in the order she decides: who, what kind of visit, which service,
-/// add-ons and guests, when. Warnings appear under the time; an occupied time asks her to choose another.
+/// The body of the New appointment sheet, short and fixed (D108): the Client row (recent clients above it until one
+/// is chosen), the plan when she has one, the card of Service, Add-ons, Visit type and Duration, guests, when. Each
+/// choice among many pushes its own list on this sheet's stack. Warnings appear under the time; an occupied time asks
+/// her to choose another.
 struct NewAppointmentContent: View {
     @State private var viewModel: NewAppointmentViewModel
     private let settings: CalendarSettings
@@ -15,6 +17,9 @@ struct NewAppointmentContent: View {
     /// Services opened from "No active services": the sheet is not a dead end for a new professional.
     @State private var showsServices = false
     @State private var agendaSheet: AgendaSheet?
+    /// "New service" and "New add-on" on the pushed lists: the editors of Services, opened in place (D108).
+    @State private var addsService = false
+    @State private var addsAddOn = false
     @State private var asksDiscard = false
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
@@ -83,6 +88,12 @@ struct NewAppointmentContent: View {
             // Back from Services: a service switched on or added is offered at once.
             .sheet(isPresented: $showsServices, onDismiss: viewModel.load) { servicesSheet }
             .agendaSheet(item: $agendaSheet)
+            .sheet(isPresented: $addsService) {
+                NewServiceSheet { _ in Task { await viewModel.servicesDidChange() } }
+            }
+            .sheet(isPresented: $addsAddOn) {
+                NewAddOnSheet { _ in Task { await viewModel.addOnsDidChange() } }
+            }
         }
         .presentationDetents([.large])
         .presentationBackground(Palette.bg)
@@ -106,12 +117,11 @@ struct NewAppointmentContent: View {
                             .padding(.top, Spacing.md)
                             .accessibilityIdentifier("newAppointment.error")
                     }
-                    clientSection
+                    NewAppointmentClientSection(
+                        viewModel: viewModel, tags: profile.tags, onNewClient: { showsNewClient = true }
+                    )
                     if !viewModel.planChoices.isEmpty { NewAppointmentPlanSection(viewModel: viewModel) }
-                    visitTypeSection
                     serviceSection
-                    durationRow
-                    addOnsSection
                     guestsSection
                     timeSection.id(Self.timeSectionID)
                     warningsSection
@@ -131,96 +141,23 @@ struct NewAppointmentContent: View {
 
 extension NewAppointmentContent {
 
-    private var clientSection: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            SectionHeader(title: "newAppointment.section.client")
-            NewAppointmentClientCard(
-                clients: viewModel.visibleClients, selectedID: viewModel.clientID, hasLoaded: viewModel.hasLoaded,
-                searchText: $viewModel.searchText, onSelect: viewModel.selectClient,
-                onNewClient: { showsNewClient = true }
+    /// "No active services" leads to Services (a switched-off one is switched on there); otherwise one card of rows.
+    private var serviceSection: some View {
+        VStack(alignment: .leading, spacing: Spacing.sm) {
+            if viewModel.services.isEmpty && viewModel.hasLoaded {
+                Text("newAppointment.service.none")
+                    .font(Typography.meta).foregroundStyle(Palette.ink2)
+                    .accessibilityIdentifier("newAppointment.service.none")
+                Button { showsServices = true } label: { Text("newAppointment.service.open") }
+                    .buttonStyle(.belloSecondary)
+                    .accessibilityIdentifier("newAppointment.service.openButton")
+            }
+            NewAppointmentServiceCard(
+                viewModel: viewModel, formatters: formatters,
+                onNewService: { addsService = true }, onNewAddOn: { addsAddOn = true }
             )
         }
-    }
-
-    private var visitTypeSection: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            SectionHeader(title: "newAppointment.section.visitType")
-            FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm) {
-                ForEach(VisitType.allCases, id: \.self) { type in
-                    Button { viewModel.visitType = type } label: { Text(spoken: type.schedulingTitle, locale: locale) }
-                        .buttonStyle(.belloChip(selected: viewModel.visitType == type))
-                        .accessibilityAddTraits(viewModel.visitType == type ? .isSelected : [])
-                        .accessibilityIdentifier("newAppointment.visitType.\(type.rawValue)")
-                }
-            }
-        }
-    }
-
-    private var serviceSection: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            SectionHeader(title: "newAppointment.section.service")
-            if viewModel.services.isEmpty && viewModel.hasLoaded {
-                VStack(alignment: .leading, spacing: Spacing.sm) {
-                    Text("newAppointment.service.none")
-                        .font(Typography.meta).foregroundStyle(Palette.ink2)
-                        .accessibilityIdentifier("newAppointment.service.none")
-                    Button { showsServices = true } label: { Text("newAppointment.service.open") }
-                        .buttonStyle(.belloSecondary)
-                        .accessibilityIdentifier("newAppointment.service.openButton")
-                }
-            }
-            FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm, wrapsLongChildren: true) {
-                ForEach(Array(viewModel.services.enumerated()), id: \.element.id) { index, service in
-                    Button { viewModel.selectService(service.id) } label: { Text(verbatim: service.name) }
-                        .buttonStyle(.belloChip(selected: viewModel.serviceID == service.id))
-                        .accessibilityAddTraits(viewModel.serviceID == service.id ? .isSelected : [])
-                        .accessibilityIdentifier("newAppointment.service.\(index)")
-                }
-            }
-        }
-    }
-
-    private var durationRow: some View {
-        VStack(alignment: .leading, spacing: Spacing.xs) {
-            HStack {
-                Text("newAppointment.duration").font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                Spacer(minLength: Spacing.sm)
-                Text(verbatim: formatters.duration(minutes: viewModel.totalMinutes))
-                    .font(Typography.body).foregroundStyle(Palette.ink2)
-                    .motionNumber(viewModel.totalMinutes)
-                    .accessibilityIdentifier("newAppointment.durationValue")
-            }
-            if viewModel.exceedsMaximumDuration {
-                Text("newAppointment.duration.tooLong")
-                    .font(Typography.footnote).foregroundStyle(Palette.coralText)
-                    .accessibilityIdentifier("newAppointment.durationTooLong")
-            }
-        }
         .padding(.top, Spacing.md)
-        .accessibilityElement(children: .combine)
-    }
-
-    @ViewBuilder
-    private var addOnsSection: some View {
-        if !viewModel.addOns.isEmpty {
-            VStack(alignment: .leading, spacing: 0) {
-                SectionHeader(title: "newAppointment.section.addOns")
-                VStack(spacing: 0) {
-                    ForEach(Array(viewModel.addOns.enumerated()), id: \.element.id) { index, addOn in
-                        if index > 0 { Divider().overlay(Palette.hairline) }
-                        ToggleRow(
-                            title: addOn.name, subtitle: "+ \(formatters.minutes(addOn.minutes))",
-                            isOn: Binding(
-                                get: { viewModel.addOnIDs.contains(addOn.id) },
-                                set: { _ in viewModel.toggleAddOn(addOn.id) }
-                            ),
-                            identifier: "newAppointment.addOn.\(index)"
-                        )
-                    }
-                }
-                .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
-            }
-        }
     }
 
     private var guestsSection: some View {

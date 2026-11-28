@@ -8,7 +8,7 @@ import { useRef, useState } from 'preact/hooks';
 import type { PortalView } from '../../api/types';
 import { useFormatter } from '../../app/context';
 import type { Route } from '../../app/router';
-import { Link, LinkButton } from '../../components/Button';
+import { LinkButton } from '../../components/Button';
 import { Icon } from '../../components/Icon';
 import { StatusChip } from '../../components/Feedback';
 import { Footer, Avatar, Screen, useDocumentTitle } from '../../components/Layout';
@@ -116,9 +116,9 @@ function Appointments({ portal, rebook }: { portal: PortalView; rebook: Route | 
             <p class="meta">{t('cl2.recommended', { date: format.longDate(portal.next.recommendedDate) })}</p>
           )}
           {rebook === null ? null : (
-            <Link to={rebook} class="btn btn-hero" testId="book-again">
+            <LinkButton to={rebook} variant="hero" testId="book-again">
               {t('cl2.bookAgain')}
-            </Link>
+            </LinkButton>
           )}
         </section>
       )}

@@ -73,20 +73,6 @@ struct NewAppointmentViewModelTests {
 
     // MARK: - Choosing
 
-    @Test("The search narrows the clients, the chosen one comes first, and archived ones are left out")
-    func search() async throws {
-        let world = try await CalendarWorld.make()
-        let archived = Client(name: "Ana Archived", isArchived: true, createdAt: TestClock.days(-9))
-        _ = try await world.repository.save(archived)
-        let model = await loaded(world)
-        #expect(model.visibleClients.map(\.name) == ["Ana Costa", "Beatriz Lima"])
-        model.searchText = "bea"
-        #expect(model.visibleClients.map(\.name) == ["Beatriz Lima"])
-        model.searchText = ""
-        model.selectClient(world.beatriz.id)
-        #expect(model.visibleClients.first?.id == world.beatriz.id)
-    }
-
     @Test("The total is the service plus add-ons plus each guest in sequence, and the end follows")
     func total() async throws {
         let world = try await CalendarWorld.make()

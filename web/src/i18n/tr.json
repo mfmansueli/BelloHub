@@ -62,6 +62,8 @@
     "other": "+{count} eşlikçi"
   },
   "bk2.guests.title": "Kaç kişi geliyorsunuz?",
+  "bk2.noMatch": "“{query}” ile eşleşen hizmet yok.",
+  "bk2.search": "Hizmet ara",
   "bk2.pick": "Devam etmek için bir hizmet seçin.",
   "bk2.pickError": "Önce bir hizmet seçin.",
   "bk2.title": "Bir hizmet seçin",
@@ -333,6 +335,7 @@
   "cl6.messageResched": "Ertelemek için {name} ile yazışın",
   "cl6.reason.changed": "Fikrimi değiştirdim",
   "cl6.reason.conflict": "Programım çakışıyor",
+  "cl6.reason.none": "Belirtmek istemiyorum",
   "cl6.reason.other": "Diğer",
   "cl6.reason.unwell": "Kendimi iyi hissetmiyorum",
   "cl6.rescheduleInstead": "Bunun yerine ertele",

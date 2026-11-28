@@ -43,9 +43,8 @@ struct ServiceEditorSheet: View {
                     }
                     ServiceBasicsSection(draft: $draft, formatters: formatters, nameError: nameError)
                     ServiceTimingSection(draft: $draft, formatters: formatters)
-                    ServiceCategorySection(draft: $draft, categories: categories)
-                    priceVisibility
-                    followUp
+                    ServiceCategorySection(draft: $draft, categories: $categories)
+                    pageAndFollowUp
                     ServiceContraindicationsSection(draft: $draft, groups: viewModel.contraindicationGroups)
                     ServiceRemindersSection(draft: $draft, formatters: formatters)
                     offered
@@ -100,29 +99,37 @@ struct ServiceEditorSheet: View {
 
     // MARK: - Parts
 
-    private var priceVisibility: some View {
-        ChoiceChips(
-            title: "services.editor.priceVisibility",
-            options: PriceDisplay.allCases,
-            isSelected: { $0 == draft.priceDisplay },
-            label: { text($0.label) },
-            identifier: { "serviceEditor.priceMode.\($0.rawValue)" },
-            onSelect: { draft.priceDisplay = $0 }
-        )
-    }
-
-    private var followUp: some View {
+    /// The price on her page (four ways) and the follow-up (five lengths or none): fixed options, so the native menu
+    /// on a row each (D108).
+    private var pageAndFollowUp: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            ChoiceChips(
-                title: "onb.service.followUp",
-                options: ServiceRules.followUpOptions(including: draft.followUpWeeks),
-                isSelected: { $0 == draft.followUpWeeks },
-                label: { formatters.weeks($0) },
-                identifier: { "serviceEditor.followUp.\($0)" },
-                onSelect: { draft.followUpWeeks = draft.followUpWeeks == $0 ? nil : $0 }
-            )
+            ListCard(dividerInset: Spacing.md) {
+                MenuRow(
+                    title: "services.editor.priceVisibility", selection: $draft.priceDisplay,
+                    value: text(draft.priceDisplay.label)
+                ) {
+                    ForEach(PriceDisplay.allCases, id: \.self) { mode in
+                        Text(mode.label.localized(in: locale)).tag(mode)
+                    }
+                }
+                .padding(.horizontal, Spacing.md)
+                .accessibilityIdentifier("serviceEditor.priceModeMenu")
+                MenuRow(title: "onb.service.followUp", selection: $draft.followUpWeeks, value: followUpValue) {
+                    Text("choice.none").tag(Int?.none)
+                    ForEach(ServiceRules.followUpOptions(including: draft.followUpWeeks), id: \.self) { weeks in
+                        Text(verbatim: formatters.weeks(weeks)).tag(Int?.some(weeks))
+                    }
+                }
+                .padding(.horizontal, Spacing.md)
+                .accessibilityIdentifier("serviceEditor.followUpMenu")
+            }
             Text("onb.service.followUpHint").font(Typography.footnote).foregroundStyle(Palette.ink2)
         }
+    }
+
+    private var followUpValue: String {
+        draft.followUpWeeks.map(formatters.weeks)
+            ?? LocalizedStringResource("choice.none", defaultValue: "None").resolved(in: locale)
     }
 
     private var offered: some View {

@@ -5,9 +5,9 @@
 
 import Foundation
 
-/// Reads her profile, services, hours, policies, agenda and blocks from the vault, and her inbox key from the key
-/// manager.
-/// The agenda is read from a day back to the end of the booking window (the server drops the past itself).
+/// Reads her profile, services, hours, policies, agenda, blocks and her own avatar photo from the vault, and her inbox
+/// key from the key manager. The agenda is read from a day back to the end of the booking window (the server drops the
+/// past itself). The photo is hers only (`PagePhotoReader` takes her profile's id), and only while she shows it.
 @MainActor
 struct VaultPublishingSource: PublishingSource {
     private let vault: VaultService
@@ -15,6 +15,7 @@ struct VaultPublishingSource: PublishingSource {
     private let catalogs: any HealthFormCatalogProviding
     private let windowDays: Int
     private let signInPhone: @MainActor () -> String?
+    private let pagePhotos: PagePhotoReader
 
     /// `signInPhone` reads her sign-in phone from the session, the stand-in for her clients' WhatsApp (D62-1).
     init(
@@ -22,13 +23,15 @@ struct VaultPublishingSource: PublishingSource {
         keys: any InboxKeyProviding,
         catalogs: any HealthFormCatalogProviding = BundleHealthFormCatalogProvider(),
         windowDays: Int = 400,
-        signInPhone: @escaping @MainActor () -> String? = { nil }
+        signInPhone: @escaping @MainActor () -> String? = { nil },
+        pagePhotos: PagePhotoReader = PagePhotoReader()
     ) {
         self.vault = vault
         self.keys = keys
         self.catalogs = catalogs
         self.windowDays = windowDays
         self.signInPhone = signInPhone
+        self.pagePhotos = pagePhotos
     }
 
     func inputs(now: Date) async throws -> PublishInputs {
@@ -42,18 +45,21 @@ struct VaultPublishingSource: PublishingSource {
         }
         let range = DateInterval(start: now.addingTimeInterval(-86_400), duration: Double(windowDays) * 86_400)
         let stored = try await repository.availability()
+        let setup = try await repository.bookingSetup() ?? .starter(now: now)
         return PublishInputs(
             profile: profile,
             services: try await repository.services(),
             addOns: try await repository.addOns(),
             credentials: try await repository.credentials(),
-            setup: try await repository.bookingSetup() ?? .starter(now: now),
+            setup: setup,
             availability: stored ?? .starter(timeZoneID: profile.timeZoneID),
             appointments: try await repository.loadAppointments(in: range),
             blocks: try await repository.loadTimeBlocks(in: range),
             inboxKey: inboxKey,
             healthForm: try await healthForm(profile: profile, repository: repository, now: now),
-            signInPhoneE164: signInPhone()
+            signInPhoneE164: signInPhone(),
+            ownPhotoJPEG: setup.page.showsPhoto
+                ? try await pagePhotos.photo(profileID: profile.id, in: repository) : nil
         )
     }
 
@@ -79,6 +85,10 @@ struct VaultPublishingSource: PublishingSource {
             catalog: business, professions: profile.professions, now: now
         )
         return HealthFormPublication(template: template, catalogs: byLocale, noneLabels: noneLabels)
+    }
+
+    func forget() {
+        pagePhotos.forget()
     }
 
     func changes() -> AsyncStream<Void> {

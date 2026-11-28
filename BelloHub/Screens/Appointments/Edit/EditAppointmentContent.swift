@@ -15,6 +15,9 @@ struct EditAppointmentContent: View {
     private let settings: CalendarSettings
     private let onChangeTime: () -> Void
 
+    /// "New service" and "New add-on" on the pushed lists (D108).
+    @State private var addsService = false
+    @State private var addsAddOn = false
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
 
@@ -43,6 +46,12 @@ struct EditAppointmentContent: View {
             .navigationTitle(Text("appointmentEdit.title"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { toolbar }
+            .sheet(isPresented: $addsService) {
+                NewServiceSheet { viewModel.serviceWasCreated($0) }
+            }
+            .sheet(isPresented: $addsAddOn) {
+                NewAddOnSheet { viewModel.addOnWasCreated($0) }
+            }
         }
         .task { await viewModel.loadAsync() }
         .onChange(of: viewModel.didSave) { _, saved in if saved { dismiss() } }
@@ -88,17 +97,11 @@ struct EditAppointmentContent: View {
     private var serviceSection: some View {
         Section {
             if viewModel.canChangeService {
-                Picker(selection: $viewModel.serviceID) {
-                    if viewModel.keepsUnlistedService, let current = viewModel.appointment {
-                        Text(verbatim: current.serviceName).tag(UUID?.none)
-                    }
-                    ForEach(viewModel.services) { service in
-                        Text(verbatim: service.name).tag(Optional(service.id))
-                    }
-                } label: {
-                    Text("appointmentEdit.service")
-                }
-                .accessibilityIdentifier("appointmentEdit.servicePicker")
+                // D108: one row that pushes the list of her services, "New service" first.
+                ChoiceLink(
+                    title: LocalizedStringResource("appointmentEdit.service"), value: chosenServiceName,
+                    identifier: "appointmentEdit.servicePicker", isListRow: true
+                ) { serviceList }
             } else if let current = viewModel.appointment {
                 LabeledContent {
                     Text(verbatim: current.serviceName)
@@ -142,20 +145,12 @@ struct EditAppointmentContent: View {
         if showsAddOns {
             Section {
                 if viewModel.canChangeExtras {
-                    ForEach(viewModel.availableAddOns, id: \.addOnID) { addOn in
-                        Toggle(isOn: Binding(
-                            get: { viewModel.addOnIDs.contains(addOn.addOnID) },
-                            set: { _ in viewModel.toggleAddOn(addOn.addOnID) }
-                        )) {
-                            VStack(alignment: .leading, spacing: Spacing.xxs) {
-                                Text(verbatim: addOn.name)
-                                Text(verbatim: "+ \(formatters.minutes(addOn.minutes))")
-                                    .font(Typography.meta).foregroundStyle(Palette.ink2)
-                            }
-                        }
-                        .tint(Palette.roseText)
-                        .accessibilityIdentifier("appointmentEdit.addOn.\(addOn.addOnID.uuidString)")
-                    }
+                    // D108: one row with a short summary; the add-ons are ticked on their own list.
+                    ChoiceLink(
+                        title: LocalizedStringResource("newAppointment.section.addOns"), value: chosenAddOnsSummary,
+                        placeholder: LocalizedStringResource("choice.none", defaultValue: "None"),
+                        identifier: "appointmentEdit.addOnsRow", isListRow: true
+                    ) { addOnList }
                 } else {
                     ForEach(viewModel.appointment?.addOns ?? [], id: \.addOnID) { addOn in
                         LabeledContent {
@@ -267,5 +262,51 @@ struct EditAppointmentContent: View {
 
     private var saveFailed: Binding<Bool> {
         Binding(get: { viewModel.saveErrorMessage != nil }, set: { if !$0 { viewModel.dismissSaveError() } })
+    }
+}
+
+// MARK: - Choice lists (D108)
+
+extension EditAppointmentContent {
+    private var chosenServiceName: String? {
+        if let service = viewModel.services.first(where: { $0.id == viewModel.serviceID }) { return service.name }
+        return viewModel.keepsUnlistedService ? viewModel.appointment?.serviceName : nil
+    }
+
+    private var chosenAddOnsSummary: String? {
+        let names = viewModel.availableAddOns.filter { viewModel.addOnIDs.contains($0.addOnID) }.map(\.name)
+        return ChoiceSummary.make(names).text(locale: locale) { count in
+            LocalizedStringResource("newAppointment.addOns.count", defaultValue: "\(count) add-ons")
+        }
+    }
+
+    private var serviceList: some View {
+        ChoiceListView(
+            title: LocalizedStringResource("newAppointment.serviceList.title", defaultValue: "Choose service"),
+            options: viewModel.services.map {
+                ChoiceOption(id: $0.id, title: $0.name, subtitle: formatters.duration(minutes: $0.durationMinutes))
+            },
+            selection: .single($viewModel.serviceID),
+            idPrefix: "appointmentEdit.service",
+            // The service the visit was booked with, no longer on her list, stays a choice (keeps the visit as is).
+            noneTitle: viewModel.keepsUnlistedService ? viewModel.appointment?.serviceName : nil,
+            addTitle: "newAppointment.service.new",
+            onAdd: { addsService = true },
+            emptyTitle: "newAppointment.serviceList.empty.title",
+            emptyMessage: "newAppointment.serviceList.empty.message"
+        )
+    }
+
+    private var addOnList: some View {
+        ChoiceListView(
+            title: LocalizedStringResource("newAppointment.section.addOns"),
+            options: viewModel.availableAddOns.map {
+                ChoiceOption(id: $0.addOnID, title: $0.name, subtitle: "+ \(formatters.minutes($0.minutes))")
+            },
+            selection: .multiple(Binding(get: { viewModel.addOnIDs }, set: { viewModel.setAddOns($0) })),
+            idPrefix: "appointmentEdit.addOn",
+            addTitle: "addOns.new",
+            onAdd: { addsAddOn = true }
+        )
     }
 }

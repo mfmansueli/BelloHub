@@ -26,8 +26,8 @@ struct TimelineBookingRow: View {
                 .foregroundStyle(iconColor)
                 .frame(width: iconColumn)
                 .accessibilityHidden(true)
-            // At accessibility sizes the fill-in chip goes under the text, so neither is squeezed; otherwise the chip
-            // keeps its own width and the day and service wrap beside it.
+            // At accessibility sizes the fill-in button goes under the text, so neither is squeezed; otherwise the
+            // button keeps its own width and the day and service wrap beside it.
             let layout = dynamicTypeSize.isAccessibilitySize
                 ? AnyLayout(VStackLayout(alignment: .leading, spacing: Spacing.sm))
                 : AnyLayout(HStackLayout(alignment: .center, spacing: Spacing.row))
@@ -43,8 +43,9 @@ struct TimelineBookingRow: View {
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 if let onRecord {
+                    // An action, not a choice (D108 rule 7).
                     Button(action: onRecord) { Text("clientRecord.pending.fill") }
-                        .buttonStyle(.belloChip(selected: false))
+                        .buttonStyle(.belloSecondary)
                         .fixedSize(horizontal: true, vertical: false)
                         .accessibilityIdentifier("clientRecord.pending.fill.\(appointment.id.uuidString)")
                 }

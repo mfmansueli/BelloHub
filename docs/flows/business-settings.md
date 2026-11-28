@@ -401,7 +401,7 @@ Purpose: business region, message and page language, currency, week and clock, t
 Next step shown: Save (toolbar, LanguageRegion/LanguageRegionContentView.swift:48) - ✅
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| Region presets (75, Rows/RegionPresetRow) | draft | yes | ✅ | |
+| Region presets (75, Cards/RegionSection: a row that pushes the searchable list, D108) | draft | yes | ✅ | |
 | Message and page language (95) | page, messages | yes | ✅ | |
 | What this sets (113-125) | info | yes | ✅ | |
 | Currency (139) | prices | yes | ✅ | The settings formatters with a fixed `currencyCode: "EUR"` format dates, hours and minutes, never money (SET-24) |

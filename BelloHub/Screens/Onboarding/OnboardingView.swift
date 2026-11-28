@@ -6,7 +6,8 @@
 import SwiftUI
 
 /// The workspace setup: a back button and a progress bar on top, the current step below. The steps are separate
-/// views (`Steps/`); this one only moves between them.
+/// views (`Steps/`); this one only moves between them. It sits on a `NavigationStack` whose bar stays hidden, so the
+/// setup looks the same, only so a choice row can push its list (the country, D108) with the system bar and Back.
 struct OnboardingView: View {
     @State private var viewModel: OnboardingViewModel
     @Environment(\.motionPolicy) private var policy
@@ -20,6 +21,12 @@ struct OnboardingView: View {
     }
 
     var body: some View {
+        NavigationStack {
+            steps.toolbar(.hidden, for: .navigationBar)
+        }
+    }
+
+    private var steps: some View {
         VStack(spacing: 0) {
             header
             stepView

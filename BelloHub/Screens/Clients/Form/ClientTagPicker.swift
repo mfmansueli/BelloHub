@@ -5,8 +5,9 @@
 
 import SwiftUI
 
-/// "Tags": her tags as chips she taps to put on or take off this client, and "+ New tag" to make one on the spot. The
-/// new tag is saved in her setup (it is not private to this client) and selected here.
+/// "Tags" (D108): one row with the tags this client has ("VIP + Bridal", or "3 tags" once the names no longer fit one
+/// glance) that pushes the list of her tags to tick (`ClientTagList`), "New tag" first. A new tag is saved in her
+/// setup (it is not private to this client) and comes back ticked.
 struct ClientTagPicker: View {
     let tags: [Tag]
     let selected: [UUID]
@@ -15,37 +16,36 @@ struct ClientTagPicker: View {
     let onToggle: (UUID) -> Void
     let onCreate: (String) -> Void
 
-    @State private var showsNewTag = false
-    @State private var newTagName = ""
+    @Environment(\.locale) private var locale
 
     var body: some View {
-        VStack(alignment: .leading, spacing: Spacing.sm) {
-            Text("clientForm.tags")
-                .font(Typography.metaStrong)
-                .foregroundStyle(Palette.ink2)
-                .accessibilityAddTraits(.isHeader)
-            FlowLayout {
-                ForEach(tags) { tag in
-                    let isSelected = selected.contains(tag.id)
-                    Button { onToggle(tag.id) } label: { Text(verbatim: tag.name) }
-                        .buttonStyle(.belloChip(selected: isSelected))
-                        .accessibilityAddTraits(isSelected ? .isSelected : [])
-                        .accessibilityIdentifier("\(idPrefix).tag.\(tag.id.uuidString)")
-                }
-                Button { showsNewTag = true } label: { Text("onb.tags.new") }
-                    .buttonStyle(.belloChip(selected: false))
-                    .accessibilityIdentifier("\(idPrefix).newTagButton")
-            }
+        ChoiceLink(
+            title: LocalizedStringResource("clientForm.tags"),
+            value: summary,
+            placeholder: LocalizedStringResource("choice.none", defaultValue: "None"),
+            identifier: "\(idPrefix).tagsRow"
+        ) {
+            ClientTagList(tags: tags, selection: selection, idPrefix: "\(idPrefix).tag", onCreate: onCreate)
         }
-        .alert(Text("onb.tags.newTitle"), isPresented: $showsNewTag) {
-            TextField(text: $newTagName) { Text("onb.tags.namePrompt") }
-            Button { commit() } label: { Text("onb.tags.add") }
-            Button(role: .cancel) { newTagName = "" } label: { Text("common.cancel") }
+        .belloCard(cornerRadius: Radius.tile)
+    }
+
+    /// Her chosen tags in the order of her setup.
+    private var summary: String? {
+        let names = tags.filter { selected.contains($0.id) }.map(\.name)
+        return ChoiceSummary.make(names).text(locale: locale) { count in
+            LocalizedStringResource("clientForm.tags.count", defaultValue: "\(count) tags")
         }
     }
 
-    private func commit() {
-        onCreate(newTagName)
-        newTagName = ""
+    /// The list ticks a set; the form keeps the tags in the order she added them, so each change goes through
+    /// `onToggle`.
+    private var selection: Binding<Set<UUID>> {
+        Binding(
+            get: { Set(selected) },
+            set: { chosen in
+                for id in Set(selected).symmetricDifference(chosen) { onToggle(id) }
+            }
+        )
     }
 }

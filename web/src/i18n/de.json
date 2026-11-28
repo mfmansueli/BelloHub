@@ -62,6 +62,8 @@
     "other": "+{count} Begleitpersonen"
   },
   "bk2.guests.title": "Wie viele Personen kommen?",
+  "bk2.noMatch": "Keine Leistung passt zu „{query}“.",
+  "bk2.search": "Leistungen suchen",
   "bk2.pick": "Wählen Sie eine Leistung, um fortzufahren.",
   "bk2.pickError": "Wählen Sie zuerst eine Leistung.",
   "bk2.title": "Leistung wählen",
@@ -333,6 +335,7 @@
   "cl6.messageResched": "{name} schreiben, um zu verschieben",
   "cl6.reason.changed": "Ich habe es mir anders überlegt",
   "cl6.reason.conflict": "Terminkonflikt",
+  "cl6.reason.none": "Möchte ich nicht sagen",
   "cl6.reason.other": "Anderes",
   "cl6.reason.unwell": "Mir geht es nicht gut",
   "cl6.rescheduleInstead": "Stattdessen verschieben",

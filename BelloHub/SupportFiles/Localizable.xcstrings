@@ -3247,92 +3247,92 @@
         }
       }
     },
-    "account.photo.note" : {
-      "comment" : "Account: note under the avatar; photos come in a later version.",
+    "account.photo.onPage" : {
+      "comment" : "One footnote line under her photo circle in Account, shown only while 'Show my photo on my booking page' is on in the booking page settings: the photo she sets in this circle also shows on her public booking page (WEB-1, D109).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "في الوقت الحالي، تظهر الأحرف الأولى من اسمك بدلًا من الصورة."
+            "value" : "تظهر هذه الصورة أيضًا في صفحة الحجز."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vorerst stehen deine Initialen anstelle eines Fotos."
+            "value" : "Dieses Foto erscheint auch auf deiner Buchungsseite."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your initials stand in for a photo for now."
+            "value" : "This photo also shows on your booking page."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your initials stand in for a photo for now."
+            "value" : "This photo also shows on your booking page."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Por ahora, tus iniciales ocupan el lugar de la foto."
+            "value" : "Esta foto también aparece en tu página de reservas."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Por ahora, tus iniciales ocupan el lugar de la foto."
+            "value" : "Esta foto también aparece en tu página de reservas."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Por ahora, tus iniciales ocupan el lugar de la foto."
+            "value" : "Esta foto también aparece en tu página de reservas."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pour l’instant, vos initiales remplacent la photo."
+            "value" : "Cette photo apparaît aussi sur votre page de réservation."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "फ़िलहाल फ़ोटो की जगह आपके नाम के पहले अक्षर दिखते हैं।"
+            "value" : "यह फ़ोटो आपके बुकिंग पेज पर भी दिखती है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Untuk saat ini, inisial kamu menggantikan foto."
+            "value" : "Foto ini juga tampil di halaman pemesananmu."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Per ora le tue iniziali sostituiscono la foto."
+            "value" : "Questa foto compare anche nella tua pagina di prenotazione."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Por enquanto, suas iniciais ficam no lugar da foto."
+            "value" : "Esta foto também aparece na sua página de agendamento."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Por agora, as suas iniciais ficam no lugar da foto."
+            "value" : "Esta fotografia também aparece na sua página de marcações."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Şimdilik fotoğraf yerine baş harfleriniz görünüyor."
+            "value" : "Bu fotoğraf randevu sayfanızda da görünür."
           }
         }
       }
@@ -46755,6 +46755,276 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Müşteriler bunu sayfanızda görür ve size yazabilir. Önceden alınmış randevulara dokunulmaz."
+          }
+        }
+      }
+    },
+    "bookingSettings.photo.section" : {
+      "comment" : "Section title on the booking page settings (6.7), above the switch that shows her own avatar photo on her booking page (WEB-1, D109).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "صورتك"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dein Foto"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your photo"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Your photo"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tu foto"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tu foto"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tu foto"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Votre photo"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आपकी फ़ोटो"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fotomu"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La tua foto"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sua foto"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A sua fotografia"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fotoğrafınız"
+          }
+        }
+      }
+    },
+    "bookingSettings.photo.subtitle" : {
+      "comment" : "Line under 'Show my photo on my booking page': which photo it is and what clients see without one.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يرى العملاء صورة ملفك الشخصي. وإن لم توجد، يرون الأحرف الأولى من اسمك."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deine Kundschaft sieht dein Profilfoto. Ohne Foto sieht sie deine Initialen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clients see your profile photo. Without one, they see your initials."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Clients see your profile photo. Without one, they see your initials."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tus clientes ven tu foto de perfil. Sin foto, ven tus iniciales."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tus clientes ven tu foto de perfil. Sin foto, ven tus iniciales."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tus clientes ven tu foto de perfil. Sin foto, ven tus iniciales."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vos clients voient votre photo de profil. Sans photo, ils voient vos initiales."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "क्लाइंट आपकी प्रोफ़ाइल फ़ोटो देखते हैं। फ़ोटो न हो तो आपके नाम के पहले अक्षर दिखते हैं।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Klien melihat foto profilmu. Tanpa foto, mereka melihat inisialmu."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "I clienti vedono la tua foto profilo. Senza foto, vedono le tue iniziali."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Os clientes veem sua foto de perfil. Sem foto, veem suas iniciais."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Os clientes veem a sua fotografia de perfil. Sem fotografia, veem as suas iniciais."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Müşterileriniz profil fotoğrafınızı görür. Fotoğraf yoksa baş harflerinizi görür."
+          }
+        }
+      }
+    },
+    "bookingSettings.photo.title" : {
+      "comment" : "Switch on the booking page settings, on by default: her own avatar photo (the one she sets from her avatar) shows next to her name on her public booking page. Off: clients see her initials.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "إظهار صورتي في صفحة الحجز"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mein Foto auf meiner Buchungsseite anzeigen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show my photo on my booking page"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Show my photo on my booking page"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mostrar mi foto en mi página de reservas"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mostrar mi foto en mi página de reservas"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mostrar mi foto en mi página de reservas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Afficher ma photo sur ma page de réservation"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "मेरी फ़ोटो मेरे बुकिंग पेज पर दिखाएँ"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tampilkan fotoku di halaman pemesanan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mostra la mia foto nella pagina di prenotazione"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mostrar minha foto na página de agendamento"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mostrar a minha fotografia na página de marcações"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fotoğrafımı randevu sayfamda göster"
           }
         }
       }

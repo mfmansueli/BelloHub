@@ -13,16 +13,22 @@ import { selectedAddOns, servicePrice, totals } from '../../app/booking/summary'
 import { prefetchChoice, prefetchSlots } from '../../app/booking/slotsPrefetch';
 import { FLOW_STEPS } from '../../app/booking/machine';
 import { Button } from '../../components/Button';
-import { Chip, Option } from '../../components/Choices';
+import { Option, Segmented } from '../../components/Choices';
+import { TextField } from '../../components/Field';
 import { Screen, TopBar, Title, useDocumentTitle } from '../../components/Layout';
 import { Notice } from '../../components/Feedback';
 import { useI18n } from '../../i18n';
+import { filterChoices, SEARCH_THRESHOLD } from '../../lib/choiceSearch';
 
 export function ServiceStep({ profile }: { profile: PublicProfile }): JSX.Element {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const format = useFormatter();
   const [state, dispatch] = useBooking(profile.slug, profile.regionCode);
   const [missing, setMissing] = useState(false);
+  const [query, setQuery] = useState('');
+  // A long catalog gets a search field, as the app's lists do from eight options (D108); the chosen service stays chosen.
+  const searchable = profile.services.length >= SEARCH_THRESHOLD;
+  const shownServices = searchable ? filterChoices(profile.services, query, (candidate) => candidate.name, locale) : profile.services;
   useDocumentTitle(t('bk2.title'));
 
   const { draft } = state;
@@ -87,9 +93,18 @@ export function ServiceStep({ profile }: { profile: PublicProfile }): JSX.Elemen
         </Notice>
       ) : null}
 
+      {searchable ? (
+        <TextField label={t('bk2.search')} type="search" value={query} onInput={setQuery} autoComplete="off" testId="service-search" />
+      ) : null}
+
       <fieldset>
         <legend class="sr-only">{t('bk2.title')}</legend>
-        {profile.services.map((candidate) => (
+        {shownServices.length === 0 ? (
+          <p class="meta" role="status" data-testid="service-no-match">
+            {t('bk2.noMatch', { query: query.trim() })}
+          </p>
+        ) : null}
+        {shownServices.map((candidate) => (
           <Option
             key={candidate.id}
             type="radio"
@@ -146,19 +161,21 @@ export function ServiceStep({ profile }: { profile: PublicProfile }): JSX.Elemen
         <fieldset>
           <legend class="section">{t('bk2.guests.title')}</legend>
           <p class="lead mt-sm">{t('bk2.guests.hint', { name: profile.firstName })}</p>
-          <div class="chips mt-md" role="group" aria-label={t('bk2.guests.title')}>
-            {[0, 1, 2].filter((count) => count <= maxGuests).map((count) => (
-              <Chip
-                key={count}
-                pressed={draft.guests === count}
-                testId={`guests-${count}`}
-                onToggle={() => {
-                  dispatch({ type: 'setGuests', guests: count });
-                }}
-              >
-                {count === 0 ? t('bk2.guests.none') : t('bk2.guests.plus', { count })}
-              </Chip>
-            ))}
+          {/* Two or three short peers: segmented, as in the app (D108/D109). */}
+          <div class="mt-md">
+            <Segmented
+              name="guests"
+              legend={t('bk2.guests.title')}
+              value={String(draft.guests)}
+              options={[0, 1, 2].filter((count) => count <= maxGuests).map((count) => ({
+                value: String(count),
+                label: count === 0 ? t('bk2.guests.none') : t('bk2.guests.plus', { count }),
+              }))}
+              onChange={(value) => {
+                dispatch({ type: 'setGuests', guests: Number(value) });
+              }}
+              testId="guests"
+            />
           </div>
         </fieldset>
       )}

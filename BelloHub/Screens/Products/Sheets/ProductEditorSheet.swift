@@ -38,14 +38,7 @@ struct ProductEditorSheet: View {
                         ErrorNotice(message: message).accessibilityIdentifier("productEditor.saveError")
                     }
                     fields
-                    ChoiceChips(
-                        title: "products.editor.category",
-                        options: ProductCategory.allCases,
-                        isSelected: { $0 == draft.category },
-                        label: { String(localized: $0.label.localized(in: locale)) },
-                        identifier: { "productEditor.category.\($0.rawValue)" },
-                        onSelect: { draft.category = $0 }
-                    )
+                    categoryMenu
                     BelloNoteField(
                         title: Text("products.editor.note"), text: $draft.note, prompt: "products.editor.notePrompt",
                         identifier: "productEditor.noteField"
@@ -115,6 +108,22 @@ struct ProductEditorSheet: View {
                     .accessibilityAddTraits(.updatesFrequently)
                     .accessibilityIdentifier("productEditor.nameError")
             }
+        }
+    }
+
+    /// Five fixed kinds: the native menu on one row (D108).
+    private var categoryMenu: some View {
+        ListCard(dividerInset: Spacing.md) {
+            MenuRow(
+                title: "products.editor.category", selection: $draft.category,
+                value: draft.category.label.resolved(in: locale)
+            ) {
+                ForEach(ProductCategory.allCases) { category in
+                    Text(category.label.localized(in: locale)).tag(category)
+                }
+            }
+            .padding(.horizontal, Spacing.md)
+            .accessibilityIdentifier("productEditor.categoryMenu")
         }
     }
 

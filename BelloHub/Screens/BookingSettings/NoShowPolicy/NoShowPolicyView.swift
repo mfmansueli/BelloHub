@@ -177,11 +177,16 @@ struct NoShowPolicyView: View {
 
     private var period: some View {
         SettingsSection(title: "noShowPolicy.period.section", subtitle: "noShowPolicy.period.footer") {
-            ChipChoice(
-                options: NoShowPolicy.countingMonthOptions, selection: viewModel.policy.countingMonths,
-                label: monthsLabel,
-                identifier: { "noShowPolicy.period.\($0)" }, onSelect: viewModel.setCountingMonths
-            )
+            // Three short peers: the segmented control (D108).
+            Picker(
+                selection: Binding(get: { viewModel.policy.countingMonths }, set: viewModel.setCountingMonths)
+            ) {
+                ForEach(NoShowPolicy.countingMonthOptions, id: \.self) { months in
+                    Text(verbatim: monthsLabel(months)).tag(months)
+                }
+            } label: { Text("noShowPolicy.period.section") }
+            .pickerStyle(.segmented)
+            .accessibilityIdentifier("noShowPolicy.periodPicker")
         }
     }
 

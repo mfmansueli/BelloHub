@@ -8,7 +8,8 @@ import SwiftUI
 /// "What clients see" (routine item 10): the times her booking page would offer on a sample day, recomputed on the
 /// phone as she changes any rule above (`SlotPreviewBuilder`, the same `FreeSlotsCalculator` as the page; no server
 /// call). The times shown first are chips; the other bookable ones are one line, as behind "Show all times" on her
-/// page. A native menu picks the service previewed. The chips are not buttons: nothing here books anything.
+/// page. One row pushes the list of the services previewed (D108). The chips are not buttons: nothing here books
+/// anything.
 struct SlotPreviewSection: View {
     let viewModel: BookingSettingsViewModel
 
@@ -44,22 +45,26 @@ struct SlotPreviewSection: View {
 
     // MARK: - Parts
 
+    private var previewedID: UUID? {
+        viewModel.previewServiceID ?? SlotPreviewBuilder.defaultService(in: viewModel.services)?.id
+    }
+
+    /// No "New service" here: the list only picks which of her services the sample day shows.
     private var servicePicker: some View {
-        Picker(selection: Binding(
-            get: { viewModel.previewServiceID ?? SlotPreviewBuilder.defaultService(in: viewModel.services)?.id },
-            set: { viewModel.previewServiceID = $0 }
-        )) {
-            ForEach(viewModel.previewableServices) { service in
-                Text(verbatim: "\(service.name) · \(formatters.minutes(service.durationMinutes))")
-                    .tag(Optional(service.id))
-            }
-        } label: {
-            Text("bookingSettings.preview.service")
+        ChoiceLink(
+            title: LocalizedStringResource("bookingSettings.preview.service"),
+            value: viewModel.previewableServices.first { $0.id == previewedID }?.name,
+            identifier: "bookingSettings.preview.servicePicker", padsEdges: false
+        ) {
+            ChoiceListView(
+                title: LocalizedStringResource("bookingSettings.preview.service"),
+                options: viewModel.previewableServices.map {
+                    ChoiceOption(id: $0.id, title: $0.name, subtitle: formatters.minutes($0.durationMinutes))
+                },
+                selection: .single(Binding(get: { previewedID }, set: { viewModel.previewServiceID = $0 })),
+                idPrefix: "bookingSettings.preview.service"
+            )
         }
-        .pickerStyle(.menu)
-        .tint(Palette.roseText)
-        .frame(minHeight: Spacing.touchTarget)
-        .accessibilityIdentifier("bookingSettings.preview.servicePicker")
     }
 
     /// "Tuesday, October 13 · Haircut, 45 min. Already booked: Fringe trim at 10:00."

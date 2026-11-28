@@ -139,19 +139,20 @@ struct ClientHealthContentView: View {
         .accessibilityIdentifier("health.answers")
     }
 
+    /// A few forms that grow slowly: the inline native menu on one row (D108), the whole row its button.
     private func formPicker(_ shown: HealthForm) -> some View {
-        Picker(selection: Binding(get: { shown.id }, set: { viewModel.shownFormID = $0 })) {
+        MenuRow(
+            title: "health.answers.pick", selection: Binding(get: { shown.id }, set: { viewModel.shownFormID = $0 }),
+            value: formTitle(shown), titleFont: Typography.body
+        ) {
             ForEach(viewModel.answeredForms) { form in
                 Text(verbatim: formTitle(form)).tag(form.id)
             }
-        } label: {
-            Text("health.answers.pick")
         }
-        .pickerStyle(.menu)
-        .tint(Palette.roseText)
-        .frame(minHeight: Spacing.touchTarget)
-        .padding(.bottom, Spacing.sm)
         .accessibilityIdentifier("health.answers.picker")
+        .padding(.horizontal, Spacing.md)
+        .belloCard(cornerRadius: Radius.tile)
+        .padding(.bottom, Spacing.sm)
     }
 
     private func formTitle(_ form: HealthForm) -> String {

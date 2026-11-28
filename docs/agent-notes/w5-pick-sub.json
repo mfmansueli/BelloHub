@@ -1,0 +1,110 @@
+[
+ [
+  "clientForm.tags.count",
+  "Client form, Tags row: the value when she chose three or more tags (up to two show their names, joined by ' + '). %lld is the number, always 3 or more here.",
+  {
+   "one": "%lld tag",
+   "other": "%lld tags"
+  },
+  {
+   "one": "%lld etiqueta",
+   "other": "%lld etiquetas"
+  },
+  {
+   "one": "%lld etiqueta",
+   "other": "%lld etiquetas"
+  },
+  {
+   "one": "%lld etiqueta",
+   "other": "%lld etiquetas"
+  },
+  {
+   "one": "%lld etiqueta",
+   "other": "%lld etiquetas"
+  },
+  {
+   "one": "%lld etichetta",
+   "other": "%lld etichette"
+  },
+  {
+   "one": "%lld étiquette",
+   "other": "%lld étiquettes"
+  },
+  {
+   "one": "%lld Markierung",
+   "other": "%lld Markierungen"
+  },
+  {
+   "*": "%lld etiket"
+  },
+  {
+   "*": "%lld label"
+  },
+  {
+   "one": "%lld टैग",
+   "other": "%lld टैग"
+  },
+  {
+   "zero": "لا تصنيفات",
+   "one": "تصنيف واحد",
+   "two": "تصنيفان",
+   "few": "%lld تصنيفات",
+   "many": "%lld تصنيفًا",
+   "other": "%lld تصنيف"
+  }
+ ],
+ [
+  "languageRegion.pageLanguages.count",
+  "Language and region, Booking page languages row: the value when three or more languages are on her page (up to two show their names, joined by ' + '). %lld is the number, always 3 or more here.",
+  {
+   "one": "%lld language",
+   "other": "%lld languages"
+  },
+  {
+   "one": "%lld idioma",
+   "other": "%lld idiomas"
+  },
+  {
+   "one": "%lld idioma",
+   "other": "%lld idiomas"
+  },
+  {
+   "one": "%lld idioma",
+   "other": "%lld idiomas"
+  },
+  {
+   "one": "%lld idioma",
+   "other": "%lld idiomas"
+  },
+  {
+   "one": "%lld lingua",
+   "other": "%lld lingue"
+  },
+  {
+   "one": "%lld langue",
+   "other": "%lld langues"
+  },
+  {
+   "one": "%lld Sprache",
+   "other": "%lld Sprachen"
+  },
+  {
+   "*": "%lld dil"
+  },
+  {
+   "*": "%lld bahasa"
+  },
+  {
+   "one": "%lld भाषा",
+   "other": "%lld भाषाएँ"
+  },
+  {
+   "zero": "لا لغات",
+   "one": "لغة واحدة",
+   "two": "لغتان",
+   "few": "%lld لغات",
+   "many": "%lld لغةً",
+   "other": "%lld لغة"
+  }
+ ]
+]
