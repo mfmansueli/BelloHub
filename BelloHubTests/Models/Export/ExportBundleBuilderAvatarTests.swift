@@ -41,6 +41,22 @@ struct ExportBundleBuilderAvatarTests {
         #expect(photos.allSatisfy { $0.data == Data([0xFF, 0xD8, 1]) })
     }
 
+    @Test("The whole photo kept for reframing goes next to its square")
+    func originals() {
+        var snapshot = makeSnapshot()
+        let ana = snapshot.avatarPhotos[0].photo.ownerID
+        snapshot.avatarOriginals = [ana: Data([0xFF, 0xD8, 9])]
+
+        let entries = builder.entries(snapshot, pdf: Data(), contents: ExportContents(includesPhotos: true))
+        let photos = entries.filter { $0.name.hasPrefix("photos/") }
+
+        #expect(photos.map(\.name) == [
+            "photos/Ana Costa/profile-photo.jpg", "photos/Ana Costa/profile-photo-original.jpg",
+            "photos/profile-photo.jpg"
+        ])
+        #expect(photos[1].data == Data([0xFF, 0xD8, 9]))
+    }
+
     @Test("Without photos the archive has no avatar photo either")
     func withoutPhotos() {
         let entries = builder.entries(makeSnapshot(), pdf: Data(), contents: ExportContents(includesPhotos: false))

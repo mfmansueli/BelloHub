@@ -9,9 +9,11 @@ import Foundation
 /// Photo processing that returns the source as both sizes, or throws.
 struct FakePhotoProcessing: PhotoProcessing {
     var fails = false
+    /// Put before the full image's bytes, so a test can tell which pipeline a photo went through.
+    var marker = Data()
 
     func process(_ source: Data) async throws -> PhotoData {
         if fails { throw PhotoProcessingError.unreadable }
-        return PhotoData(image: source, thumbnail: source)
+        return PhotoData(image: marker + source, thumbnail: source)
     }
 }

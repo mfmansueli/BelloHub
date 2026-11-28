@@ -4,6 +4,7 @@
 //
 
 @testable import BelloHub
+import CoreGraphics
 import CryptoKit
 import Foundation
 import Testing
@@ -87,6 +88,26 @@ struct PagePhotoPublishingTests {
 
         await rig.repository.deleteAvatarPhoto(ownerID: rig.profile.id)
         #expect(try await publishedPhoto(rig) == nil)
+    }
+
+    @Test("The whole photo kept for reframing (PHOTO-2) never reaches the page: only her square is published")
+    func originalNeverTravels() async throws {
+        let rig = await makeRig()
+        let original = Data("her-whole-original-photo".utf8)
+        await rig.repository.saveAvatarPhoto(
+            ownerID: rig.profile.id, data: PhotoData(image: herBytes, thumbnail: herBytes),
+            original: .replace(AvatarPhotoOriginal(image: original, crop: CGRect(x: 0.2, y: 0, width: 0.6, height: 1)))
+        )
+
+        #expect(try await publishedPhoto(rig) == PagePhoto.dataURI(herBytes))
+        let body = try JSONEncoder().encode(PublishPayloads.profile(try await rig.source.inputs(now: now), now: now))
+        #expect(!(String(bytes: body, encoding: .utf8) ?? "").contains(original.base64EncodedString()))
+
+        await rig.repository.saveAvatarPhoto(
+            ownerID: rig.profile.id, data: PhotoData(image: clientBytes, thumbnail: clientBytes),
+            original: .keep(crop: CGRect(x: 0, y: 0, width: 0.5, height: 1))
+        )
+        #expect(try await publishedPhoto(rig) == PagePhoto.dataURI(clientBytes), "a reframe publishes the new square")
     }
 
     @Test("With 'Show my photo' off her photo is not even read, and the page carries none")

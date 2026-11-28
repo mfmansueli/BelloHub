@@ -130,6 +130,60 @@ struct AvatarPhotoServiceTests {
         #expect(service.thumbnail(for: owners[0]) != nil)
     }
 
+    @Test("The stored photo's bytes are read for framing it again; an owner with none has none")
+    func photoData() async throws {
+        let (service, _) = makeService()
+        let owner = UUID()
+        try await service.setPhoto(makeJPEG(side: 32), for: owner)
+
+        #expect(await service.photoData(for: owner) == makeJPEG(side: 32))
+        #expect(await service.photoData(for: UUID()) == nil)
+    }
+
+    @Test("A new photo keeps its whole photo, through the original pipeline, beside the square; a reframe keeps it")
+    func keepsTheOriginal() async throws {
+        let repository = InMemoryClientRecordRepository()
+        let keptMarker = Data("kept-".utf8)
+        let service = AvatarPhotoService(
+            vault: VaultService(repository: repository), processing: FakePhotoProcessing(),
+            originalProcessing: FakePhotoProcessing(marker: keptMarker)
+        )
+        let owner = UUID()
+        let whole = makeJPEG(side: 40)
+        let crop = CGRect(x: 0, y: 0, width: 0.5, height: 1)
+
+        try await service.setPhoto(makeJPEG(side: 20), for: owner, original: .replace(AvatarPhotoOriginal(
+            image: whole, crop: crop
+        )))
+        #expect(await service.original(for: owner) == AvatarPhotoOriginal(image: keptMarker + whole, crop: crop))
+
+        let reframed = CGRect(x: 0.5, y: 0, width: 0.5, height: 1)
+        try await service.setPhoto(makeJPEG(side: 10), for: owner, original: .keep(crop: reframed))
+        #expect(await service.original(for: owner) == AvatarPhotoOriginal(image: keptMarker + whole, crop: reframed),
+                "kept as it was, not compressed again")
+        #expect(await repository.avatarPhotoData(ownerID: owner)?.image == makeJPEG(side: 10))
+
+        try await service.removePhoto(for: owner)
+        #expect(await service.original(for: owner) == nil)
+        #expect(await repository.avatarPhotoOriginal(ownerID: owner) == nil, "removed with the square")
+    }
+
+    @Test("An original the pipeline cannot read makes the photo unusable, and nothing is saved")
+    func unusableOriginal() async {
+        let repository = InMemoryClientRecordRepository()
+        let service = AvatarPhotoService(
+            vault: VaultService(repository: repository), processing: FakePhotoProcessing(),
+            originalProcessing: FakePhotoProcessing(fails: true)
+        )
+        let owner = UUID()
+        let original = AvatarOriginalChange.replace(AvatarPhotoOriginal(image: Data([1]), crop: .zero))
+
+        await #expect(throws: AvatarPhotoFailure.unusable) {
+            try await service.setPhoto(makeJPEG(), for: owner, original: original)
+        }
+        #expect(await repository.allAvatarPhotos().isEmpty)
+    }
+
     @Test("A large circle gets the full photo scaled to its size")
     func largeImage() async throws {
         let (service, _) = makeService()

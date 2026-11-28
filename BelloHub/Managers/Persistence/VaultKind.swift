@@ -50,4 +50,7 @@ enum VaultKind: String, CaseIterable, Sendable {
     /// The photo in an avatar circle (PHOTO-1): hers, owned by her profile's id, or one client's, owned by the client.
     /// The picture is sealed in `blob` and `thumbnail`, like a treatment photo.
     case avatarPhoto
+    /// The whole photo an avatar square was framed from (PHOTO-2), owned like the square and gone with it, for Adjust
+    /// framing only. The picture is sealed in `blob`; never published.
+    case avatarOriginal
 }

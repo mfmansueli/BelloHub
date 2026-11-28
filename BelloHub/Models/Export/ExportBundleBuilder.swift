@@ -140,15 +140,18 @@ struct ExportBundleBuilder: Sendable {
         return entries
     }
 
-    /// A client's avatar photo sits in her photo folder; hers sits at the top of `photos/`. File names stay in
-    /// English, like every other name in the archive, so another app can find them.
+    /// A client's avatar photo sits in her photo folder; hers sits at the top of `photos/`. The whole photo kept for
+    /// reframing (PHOTO-2) sits next to it as `profile-photo-original.jpg`. File names stay in English, like every
+    /// other name in the archive, so another app can find them.
     private func avatarPhotoEntries(_ snapshot: ExportSnapshot, names: [UUID: String]) -> [ExportEntry] {
-        snapshot.avatarPhotos.map { photo, data in
-            if photo.ownerID == snapshot.profile?.id {
-                return ExportEntry(name: "photos/profile-photo.jpg", data: data.image)
+        snapshot.avatarPhotos.flatMap { photo, data in
+            let folder = photo.ownerID == snapshot.profile?.id
+                ? "photos" : "photos/\(Self.fileSafe(names[photo.ownerID] ?? photo.ownerID.uuidString))"
+            var entries = [ExportEntry(name: "\(folder)/profile-photo.jpg", data: data.image)]
+            if let original = snapshot.avatarOriginals[photo.ownerID] {
+                entries.append(ExportEntry(name: "\(folder)/profile-photo-original.jpg", data: original))
             }
-            let folder = Self.fileSafe(names[photo.ownerID] ?? photo.ownerID.uuidString)
-            return ExportEntry(name: "photos/\(folder)/profile-photo.jpg", data: data.image)
+            return entries
         }
     }
 

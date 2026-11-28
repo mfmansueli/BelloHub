@@ -24,6 +24,7 @@ enum Icon: String, CaseIterable {
     case print = "printer"
     case lock = "lock"
     case camera = "camera"
+    case crop = "crop"
     /// Scanning a paper with the document camera.
     case scan = "doc.viewfinder"
     case mic = "mic"

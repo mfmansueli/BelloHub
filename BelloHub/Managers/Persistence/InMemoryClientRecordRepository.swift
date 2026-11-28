@@ -28,6 +28,8 @@ actor InMemoryClientRecordRepository: ClientRecordRepository {
     // Not private: the avatar photos live in `InMemoryClientRecordRepository+AvatarPhotos.swift`.
     var avatarPhotosByOwner: [UUID: AvatarPhoto] = [:]
     var avatarDataByOwner: [UUID: PhotoData] = [:]
+    /// The kept original of each owner's photo (PHOTO-2) and its bytes.
+    var avatarOriginalsByOwner: [UUID: (entry: AvatarOriginalItem, image: Data)] = [:]
     var healthFormsByID: [UUID: HealthForm] = [:]
     var consentsByID: [UUID: ConsentRecord] = [:]
     var plansByID: [UUID: SessionPlan] = [:]
@@ -89,6 +91,7 @@ actor InMemoryClientRecordRepository: ClientRecordRepository {
         bookingSetupMemory.messageLogsByID = bookingSetupMemory.messageLogsByID.filter { $0.value.clientID != id }
         avatarPhotosByOwner[id] = nil
         avatarDataByOwner[id] = nil
+        avatarOriginalsByOwner[id] = nil
         clientsByID[id] = nil
         // The registration-ledger entry stays (D42).
         changes.notify()
