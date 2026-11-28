@@ -160,7 +160,11 @@ final class BookingSetupUITests: XCTestCase {
 
         // Cancellations: a longer free window changes what clients read.
         app.tapButton("bookingSettings.cancelRow")
-        app.tapButton("cancelPolicy.window.48")
+        // The free window is a native menu (PICK-1); its items carry the formatted length, not an identifier.
+        app.tapButton("cancelPolicy.windowMenu")
+        let fortyEight = app.buttons.matching(NSPredicate(format: "label BEGINSWITH '48'")).firstMatch
+        XCTAssertTrue(fortyEight.waitToExist(timeout: 5), "the 48-hour option is in the menu")
+        fortyEight.tap()
         XCTAssertTrue(app.scrollUntilExists(app.element("cancelPolicy.ruleText")))
         XCTAssertTrue(app.element("cancelPolicy.ruleText").label.contains("48"),
             app.element("cancelPolicy.ruleText").label)
