@@ -34,6 +34,9 @@ struct PublishProfileRequest: Encodable, Equatable, Sendable {
         var location: Location?
         /// "WhatsApp for clients" (D62-1): every "message her" button of the page opens a chat with it. Nil: none.
         var whatsappE164: String?
+        /// Her own photo, a `data:image/jpeg;base64,` URI of at most `PagePhoto.maxCharacters` (WEB-1, D109). Nil:
+        /// the page shows her initials, and a photo published before goes, because the server replaces the page.
+        var photo: String?
     }
 
     /// The address as `BusinessLocationFormat` writes it: the server and the page print these lines and links as they

@@ -8,8 +8,8 @@ import SwiftUI
 /// Opens from her avatar on Home: her profile, her booking link ready to copy or share, and the settings that keep the
 /// business running (booking page, services, hours, products, record fields, plan, notifications, language), then
 /// Lock now and All settings. A row closes the sheet and opens the same screen as in More, on the More tab: one screen
-/// per setting, so nothing here can drift from More. Under her profile, Add photo or Change photo (and Remove photo
-/// when she has one) set the photo in her avatar (PHOTO-1); it stays in her vault and never reaches her booking page.
+/// per setting, so nothing here can drift from More. Her avatar opens the photo menu (PHOTO-1); that photo also shows
+/// on her booking page while "Show my photo on my booking page" is on (D109; Account says so under its circle).
 struct QuickAccessSheet: View {
     @State private var viewModel = QuickAccessViewModel()
 

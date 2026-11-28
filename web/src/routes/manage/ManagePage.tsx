@@ -14,7 +14,7 @@ import type { BookingView } from '../../api/types';
 import { useFormatter } from '../../app/context';
 import { isStale, markChanged, wasChanged } from '../../app/staleBooking';
 import { manageRoute, slugRoute, type Route } from '../../app/router';
-import { Button, ExternalLink, Link } from '../../components/Button';
+import { Button, ExternalLink, Link, LinkButton } from '../../components/Button';
 import { CalendarSheet } from '../../components/CalendarSheet';
 import { ErrorNotice, Notice, StatusChip, type StatusKind } from '../../components/Feedback';
 import { Chip } from '../../components/Choices';
@@ -467,9 +467,9 @@ export function ManagePage({ token, booking, reload }: Props): JSX.Element {
         <section class="card stack-sm" data-testid="cancelled">
           <h2 class="strong">{booking.status === 'declined' ? t('bk9.declinedTitle') : t('bk9.cancelledTitle')}</h2>
           <p class="meta">{booking.status === 'cancelledByClient' ? t('bk9.cancelledText', { name: pro.firstName }) : t('bk9.cancelledByProText', { name: pro.firstName })}</p>
-          <Link to={manageRoute(token, 'rebook')} class="btn btn-primary" testId="book-again">
+          <LinkButton to={manageRoute(token, 'rebook')} testId="book-again">
             {t('bk9.bookAgain')}
-          </Link>
+          </LinkButton>
         </section>
       ) : null}
 
@@ -477,9 +477,9 @@ export function ManagePage({ token, booking, reload }: Props): JSX.Element {
         <section class="card stack-sm" data-testid="missed">
           <h2 class="strong">{t('bk9.missedTitle')}</h2>
           <p class="meta">{t('bk9.missedText')}</p>
-          <Link to={manageRoute(token, 'rebook')} class="btn btn-primary" testId="book-again">
+          <LinkButton to={manageRoute(token, 'rebook')} testId="book-again">
             {t('bk9.bookAgain')}
-          </Link>
+          </LinkButton>
         </section>
       ) : null}
 
@@ -503,9 +503,9 @@ export function ManagePage({ token, booking, reload }: Props): JSX.Element {
         <section class="card stack-sm" aria-labelledby="next-title" data-testid="book-next">
           <h2 id="next-title" class="strong">{t('bk9.next.title')}</h2>
           <p class="meta">{t('bk9.next.text')}</p>
-          <Link to={manageRoute(token, 'rebook')} class="btn btn-primary" testId="book-again">
+          <LinkButton to={manageRoute(token, 'rebook')} testId="book-again">
             {t('cl2.bookAgain')}
-          </Link>
+          </LinkButton>
         </section>
       ) : null}
 
@@ -522,9 +522,9 @@ export function ManagePage({ token, booking, reload }: Props): JSX.Element {
       {active ? <BookingRules policy={policy} professionalFirstName={pro.firstName} /> : null}
 
       <p class="center">
-        <Link to={manageRoute(token, 'data')} class="link-button" testId="my-data">
+        <LinkButton to={manageRoute(token, 'data')} variant="link" testId="my-data">
           {t('bk9.myData')}
-        </Link>
+        </LinkButton>
       </p>
       <ForgetDevice slug={booking.slug} />
       <CalendarSheet
@@ -556,10 +556,9 @@ function ForgetDevice({ slug }: { slug: string }): JSX.Element | null {
   return (
     <p class="center stack-sm" data-testid="forget-device-row">
       <span class="meta">{t('bk9.device.text')}</span>
-      <button
-        type="button"
-        class="link-button"
-        data-testid="forget-device"
+      <Button
+        variant="link"
+        testId="forget-device"
         onClick={() => {
           forgetDeviceLocally(slug);
           setForgotten(true);
@@ -567,7 +566,7 @@ function ForgetDevice({ slug }: { slug: string }): JSX.Element | null {
         }}
       >
         {t('bk9.device.forget')}
-      </button>
+      </Button>
     </p>
   );
 }

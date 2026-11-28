@@ -12,8 +12,8 @@ import { useFormatter } from '../../app/context';
 import { manageRoute, navigate } from '../../app/router';
 import { isStale, markChanged } from '../../app/staleBooking';
 import { Button, ExternalLink, LinkButton } from '../../components/Button';
-import { Chip } from '../../components/Choices';
 import { ErrorNotice, Notice, Seal } from '../../components/Feedback';
+import { SelectField } from '../../components/Field';
 import { Footer, Screen, Title, TopBar, useDocumentTitle } from '../../components/Layout';
 import { MessageButton, NoMessageNumber } from '../../components/MessagePro';
 import { useI18n } from '../../i18n';
@@ -122,7 +122,8 @@ export function CancelPage({ token, booking }: { token: string; booking: Booking
           {t('cl6.messageResched', { name: pro.firstName })}
         </ExternalLink>
       )}
-      <Button variant="secondary" busy={busy} onClick={() => { void cancel(); }} testId="confirm-cancel">
+      {/* D107/D109: the destructive level, never the primary; "Reschedule instead" above it is the one primary. */}
+      <Button variant="destructive" busy={busy} onClick={() => { void cancel(); }} testId="confirm-cancel">
         {mode === 'free' ? t('cl6.confirm.free') : t('cl6.confirm.late')}
       </Button>
     </>
@@ -150,17 +151,17 @@ export function CancelPage({ token, booking }: { token: string; booking: Booking
         <p class="meta tn">{`${format.weekdayDate(startsAt)} · ${format.time(startsAt)}`}</p>
       </section>
 
-      <fieldset class="stack-sm">
-        <legend class="section">{t('cl6.why')}</legend>
-        <div class="chips mt-sm" role="group" aria-label={t('cl6.why')}>
-          {REASONS.map((option) => (
-            <Chip key={option.value} pressed={reason === option.value} testId={`reason-${option.value}`} onToggle={() => { setReason(reason === option.value ? null : option.value); }}>
-              {t(option.key)}
-            </Chip>
-          ))}
-        </div>
-        <p class="foot-note">{t('cl6.whyHint', { name: pro.firstName })}</p>
-      </fieldset>
+      {/* Four fixed reasons, one optional choice: the native picker, as the app's menu rows (D108/D109). */}
+      <SelectField
+        label={t('cl6.why')}
+        value={reason ?? ''}
+        emptyLabel={t('cl6.reason.none')}
+        options={REASONS.map((option) => ({ value: option.value, label: t(option.key) }))}
+        onChange={(value) => { setReason(value === '' ? null : value); }}
+        optional
+        hint={t('cl6.whyHint', { name: pro.firstName })}
+        testId="reason"
+      />
 
       <ErrorNotice error={failure} />
     </Screen>

@@ -74,6 +74,8 @@
     "other": "+{count} مرافق"
   },
   "bk2.guests.title": "كم شخصًا سيأتون؟",
+  "bk2.noMatch": "لا توجد خدمة تطابق «{query}».",
+  "bk2.search": "البحث عن خدمة",
   "bk2.pick": "يرجى اختيار خدمة للمتابعة.",
   "bk2.pickError": "يرجى اختيار خدمة أولًا.",
   "bk2.title": "اختيار الخدمة",
@@ -357,6 +359,7 @@
   "cl6.messageResched": "مراسلة {name} لتغيير الموعد",
   "cl6.reason.changed": "غيّرت رأيي",
   "cl6.reason.conflict": "تعارض في المواعيد",
+  "cl6.reason.none": "أفضّل عدم ذكر السبب",
   "cl6.reason.other": "سبب آخر",
   "cl6.reason.unwell": "لا أشعر أنني بخير",
   "cl6.rescheduleInstead": "تغيير الموعد بدلًا من ذلك",

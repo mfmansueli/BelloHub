@@ -110,7 +110,7 @@ function MyData({ token, context }: { token: string; context: FormContext }): JS
           <Icon name="download" />
           {sent.has('copy') ? t('cl7.sentCopy', { name: pro.firstName }) : t('cl7.copy', { name: pro.firstName })}
         </Button>
-        <Button variant="tertiary" disabled={sent.has('delete')} onClick={() => { setOpen('delete'); }} testId="ask-delete">
+        <Button variant="destructive" disabled={sent.has('delete')} onClick={() => { setOpen('delete'); }} testId="ask-delete">
           {sent.has('delete') ? t('cl7.sentDelete', { name: pro.firstName }) : t('cl7.delete', { name: pro.firstName })}
         </Button>
       </div>
@@ -227,7 +227,8 @@ function RequestSheet({ kind, token, context, onClose, onSent }: SheetProps): JS
         </div>
       ) : null}
         <ErrorNotice error={failure} />
-        <Button type="submit" busy={busy} testId="send-request">{t('cl7.send')}</Button>
+        {/* Asking her to delete everything is the final step of a destructive action: the confirmation level. */}
+        <Button type="submit" variant={kind === 'delete' ? 'destructiveConfirm' : 'primary'} busy={busy} testId="send-request">{t('cl7.send')}</Button>
         <Button variant="tertiary" onClick={onClose} testId="cancel-request">{t('common.cancel')}</Button>
       </form>
     </Sheet>

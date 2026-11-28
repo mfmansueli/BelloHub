@@ -176,7 +176,7 @@ test.describe('a client and the real functions', () => {
     await page.getByTestId('cancel').click();
     await expect(page.getByTestId('confirm-cancel')).toBeVisible();
     await expect(page.getByTestId('counts-warning')).toHaveCount(0);
-    await page.getByTestId('reason-conflict').click({ force: true });
+    await page.getByTestId('reason').selectOption('conflict');
     await page.getByTestId('confirm-cancel').click();
     await expect(page.getByTestId('done-text')).toBeVisible();
 
