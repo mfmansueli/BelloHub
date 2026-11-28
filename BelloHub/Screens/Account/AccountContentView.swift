@@ -16,6 +16,7 @@ struct AccountContentView: View {
     @Environment(BookingSetupService.self) private var bookingSetup
     @Environment(BookingSyncService.self) private var bookingSync: BookingSyncService?
     @Environment(SessionService.self) private var session: SessionService?
+    @Environment(AvatarPhotoService.self) private var photos: AvatarPhotoService?
 
     init(
         profile: ProfileService, account: AccountService, session: SessionService, toasts: ToastService? = nil,
@@ -83,10 +84,12 @@ struct AccountContentView: View {
         .frame(maxWidth: .infinity)
     }
 
-    /// Only while the page shows her photo, and only once her booking settings were read (D109).
+    /// Only while the page shows her photo, once her booking settings were read (D109), and only when there is a
+    /// photo: without one the page shows her initials, so "this photo also shows" would point at nothing.
     @ViewBuilder
     private var photoOnPageNote: some View {
-        if bookingSetup.hasLoaded, bookingSetup.setup.page.showsPhoto {
+        if bookingSetup.hasLoaded, bookingSetup.setup.page.showsPhoto,
+           let id = viewModel.stored?.id, photos?.hasPhoto(id) == true {
             FooterNote(text: "account.photo.onPage", icon: .globe)
                 .accessibilityIdentifier("account.photoOnPageNote")
         }
