@@ -155,7 +155,7 @@ final class EditAppointmentViewModel {
         } catch {
             errorMessage = String(interface: LocalizedStringResource(
                 "appointmentEdit.error.load",
-                defaultValue: "We could not read this appointment. Check that your iPhone is unlocked and try again."
+                defaultValue: "Couldn't open this appointment. Unlock your iPhone and try again."
             ))
             phase = .notFound
         }

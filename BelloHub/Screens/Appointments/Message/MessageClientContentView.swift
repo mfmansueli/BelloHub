@@ -74,9 +74,10 @@ struct MessageClientContentView: View {
                     visit: visit, formatters: viewModel.business.formatters(displayLocale: locale), now: Date(),
                     identifier: "messageClient.summary"
                 )
-                Text(viewModel.hasNumber ? "messageClient.subtitle" : "messageClient.subtitle.noNumber")
-                    .font(Typography.body).foregroundStyle(Palette.ink2)
-                    .accessibilityIdentifier("messageClient.subtitle")
+                if !viewModel.hasNumber {
+                    ScreenIntro("messageClient.subtitle.noNumber")
+                        .accessibilityIdentifier("messageClient.subtitle")
+                }
                 replies
                 preview
                 outcome
@@ -133,8 +134,7 @@ struct MessageClientContentView: View {
             Text(spoken: LocalizedStringResource(
                 "messageClient.aftercare.checkInLater",
                 defaultValue: """
-                    The check-in link can go once the visit ends, at \(time). \
-                    If you send now, the message goes without it.
+                    Until the visit ends at \(time), the message goes without the check-in link.
                     """
             ), locale: locale)
         } icon: { Image(icon: .info) }

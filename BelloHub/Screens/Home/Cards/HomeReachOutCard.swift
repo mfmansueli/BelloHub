@@ -20,9 +20,6 @@ struct HomeReachOutCard: View {
             Text("home.reachOut.title")
                 .font(Typography.section).foregroundStyle(Palette.ink)
                 .accessibilityAddTraits(.isHeader)
-                .padding(.bottom, Spacing.xs)
-            Text("home.reachOut.subtitle")
-                .font(Typography.meta).foregroundStyle(Palette.ink2)
                 .padding(.bottom, Spacing.row)
             ListCard(dividerInset: Spacing.md) {
                 ForEach(reachOut.preview) { row in preview(row).motionRow() }

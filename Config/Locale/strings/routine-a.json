@@ -193,18 +193,18 @@
   [
    "home.today.requests.subtitle",
    "Under the booking requests row: they are answered in Alerts, apart from follow-ups.",
-   "They wait in Alerts for your decision.",
-   "Eles esperam sua decisão em Alertas.",
-   "Aguardam a sua decisão em Alertas.",
-   "Esperan tu decisión en Alertas.",
-   "Esperan tu decisión en Alertas.",
-   "Aspettano la tua decisione negli Avvisi.",
-   "Elles attendent votre décision dans Alertes.",
-   "Sie warten in Hinweise auf deine Entscheidung.",
-   "Uyarılar bölümünde kararınızı bekliyor.",
-   "Menunggu keputusanmu di Peringatan.",
-   "ये अलर्ट में आपके फ़ैसले का इंतज़ार कर रहे हैं।",
-   "تنتظر القرار في التنبيهات."
+   "Answer them in Alerts.",
+   "Responda em Alertas.",
+   "Responda em Alertas.",
+   "Respóndelas en Alertas.",
+   "Respóndelas en Alertas.",
+   "Rispondi negli Avvisi.",
+   "Répondez-y dans Alertes.",
+   "Antworte unter Hinweise.",
+   "Uyarılar bölümünden yanıtlayın.",
+   "Jawab di Peringatan.",
+   "अलर्ट में जवाब दें।",
+   "يمكن الرد عليها في التنبيهات."
   ],
   [
    "home.today.reminders",
@@ -253,22 +253,6 @@
    "Untuk dihubungi",
    "संपर्क करने के लिए",
    "للتواصل"
-  ],
-  [
-   "home.reachOut.subtitle",
-   "Home: under the queue card title. She decides; nothing is sent by the app.",
-   "Check-ins after visits, returns due and clients not back lately. You decide who to contact.",
-   "Contatos depois do atendimento, retornos vencidos e clientes que não voltaram. Você decide com quem falar.",
-   "Contactos depois do atendimento, seguimentos em atraso e clientes que não voltaram. Decide com quem falar.",
-   "Mensajes después de la cita, seguimientos pendientes y clientes que no han vuelto. Tú decides a quién escribir.",
-   "Mensajes después de la cita, seguimientos pendientes y clientes que no han vuelto. Tú decides a quién escribir.",
-   "Messaggi dopo l’appuntamento, richiami scaduti e clienti che non sono tornati. Decidi tu chi contattare.",
-   "Nouvelles après un rendez-vous, suivis arrivés à échéance et clients qui ne sont pas revenus. Vous décidez qui contacter.",
-   "Nachfragen nach dem Termin, fällige Folgetermine und Kundschaft, die länger nicht da war. Du entscheidest, wen du kontaktierst.",
-   "Randevu sonrası sorular, zamanı gelen takipler ve bir süredir gelmeyen müşteriler. Kiminle iletişime geçeceğinize siz karar verirsiniz.",
-   "Kabar setelah kunjungan, tindak lanjut yang jatuh tempo, dan klien yang lama tidak datang. Kamu yang memutuskan siapa yang dihubungi.",
-   "अपॉइंटमेंट के बाद हालचाल, बाकी फ़ॉलो-अप और लंबे समय से न आए क्लाइंट। किससे संपर्क करना है, यह आप तय करते हैं।",
-   "الاطمئنان بعد الموعد، ومتابعات حان وقتها، وعملاء لم يعودوا منذ فترة. قرار التواصل يعود إليك."
   ],
   [
    "home.reachOut.open",
