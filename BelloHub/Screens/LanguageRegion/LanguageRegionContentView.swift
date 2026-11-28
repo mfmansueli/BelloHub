@@ -98,12 +98,15 @@ struct LanguageRegionContentView: View {
         SettingsSection(title: "languageRegion.section.sets") {
             ListCard(dividerInset: Spacing.md) {
                 ForEach(viewModel.preview.rows) { row in
-                    HStack(alignment: .firstTextBaseline, spacing: Spacing.row) {
+                    // Side by side only while both fit whole; else the value under its label (ROW-1).
+                    LabelValueLayout {
                         Text(LocalizedStringKey(row.key)).font(Typography.meta).foregroundStyle(Palette.ink2)
-                        Spacer(minLength: Spacing.sm)
+                            .fixedSize(horizontal: false, vertical: true)
                         Text(verbatim: row.value).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                            .multilineTextAlignment(.trailing)
+                            .multilineTextAlignment(.leading)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
+                    .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.horizontal, Spacing.md)
                     .padding(.vertical, Spacing.sm)
                     .accessibilityElement(children: .combine)
@@ -152,22 +155,18 @@ struct LanguageRegionContentView: View {
         SettingsSection(title: "languageRegion.section.words", subtitle: "languageRegion.section.words.subtitle") {
             ListCard(dividerInset: Spacing.md) {
                 // Editable here since the setup no longer asks (routine-a item 3); saved with the rest on Save.
-                HStack(spacing: Spacing.row) {
-                    Text("languageRegion.clientTerm").font(Typography.meta).foregroundStyle(Palette.ink2)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                    Picker(selection: clientTermBinding) {
-                        ForEach(ClientTerm.allCases) { term in
-                            Text(verbatim: term.titlePlural(in: locale)).tag(term)
-                        }
-                    } label: {
-                        Text("languageRegion.clientTerm")
+                // The shared menu row (ROW-1): "Müşterilerinize verdiğiniz ad" and its value never squeeze each other.
+                MenuRow(
+                    title: "languageRegion.clientTerm", selection: clientTermBinding,
+                    value: viewModel.draft.clientTerm.titlePlural(in: locale),
+                    titleFont: Typography.meta, titleColor: Palette.ink2
+                ) {
+                    ForEach(ClientTerm.allCases) { term in
+                        Text(verbatim: term.titlePlural(in: locale)).tag(term)
                     }
-                    .pickerStyle(.menu)
-                    .tint(Palette.roseText)
-                    .accessibilityIdentifier("languageRegion.clientTermMenu")
                 }
+                .accessibilityIdentifier("languageRegion.clientTermMenu")
                 .padding(.horizontal, Spacing.md)
-                .padding(.vertical, Spacing.sm)
                 .accessibilityIdentifier("languageRegion.clientTermRow")
             }
         }

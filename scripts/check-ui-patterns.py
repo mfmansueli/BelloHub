@@ -8,6 +8,10 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 APP = ROOT / "BelloHub"
+# The shared row components own their own HStacks (rule 5).
+SHARED_ROWS = ("DesignSystem/Components/ListRowContent.swift", "DesignSystem/Components/LabelValueLayout.swift")
+# What counts as a word at the end of a row: a text, a status chip, a button or link with words.
+WORD_AFTER = r"\bText\(|Chip\(|\.belloLink|\.belloChip"
 
 
 def blocks(text, opener):
@@ -33,6 +37,17 @@ def check(path, text):
     if "DesignSystem/Components/Avatar.swift" not in str(rel):
         for match in re.finditer(r"scaledToFill\(\)[^\n]*clipShape\(Circle\(\)\)", text):
             yield f"{rel}:{text.count(chr(10), 0, match.start()) + 1}: photo clipped before its frame; use Avatar"
+    # 4. A menu is the shared MenuRow: the system picker's capsule beside a label wrapped both into a narrow column and
+    #    the card cut the label's second line ("Fuso horário do negócio", ROW-1).
+    for match in re.finditer(r"\.pickerStyle\(\.menu\)", text):
+        yield f"{rel}:{text.count(chr(10), 0, match.start()) + 1}: menu picker beside its label; use MenuRow"
+    # 5. A word after a Spacer beside other text is squeezed letter by letter ("Pri / mei / ra", ROW-1): a row's words
+    #    go under its title (ListRowContent), a label and its value share a line only while both fit (LabelValueLayout).
+    if not any(name in str(rel) for name in SHARED_ROWS):
+        for line, body in blocks(text, r"\bHStack(?:\([^)]*\))?\s*\{"):
+            before, spacer, after = body.partition("Spacer(")
+            if spacer and re.search(r"\bText\(", before) and re.search(WORD_AFTER, after):
+                yield f"{rel}:{line}: a word beside text after a Spacer; use ListRowContent or LabelValueLayout"
 
 
 problems = []

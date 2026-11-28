@@ -13,29 +13,23 @@ struct VisitPlanCard: View {
 
     var body: some View {
         if !viewModel.planChoices.isEmpty {
-            HStack(spacing: Spacing.row) {
-                VStack(alignment: .leading, spacing: Spacing.xxs) {
-                    Text("visitForm.plan.title").font(Typography.metaStrong).foregroundStyle(Palette.ink2)
-                    if let choice = viewModel.chosenPlan {
-                        Text(session(choice)).font(Typography.meta).foregroundStyle(Palette.sageText)
-                            .accessibilityIdentifier("visitForm.plan.session")
-                    }
-                }
-                Spacer(minLength: Spacing.sm)
-                Picker(selection: selection) {
+            // The shared menu row (ROW-1): title and plan share the line only while both fit whole.
+            VStack(alignment: .leading, spacing: Spacing.xxs) {
+                MenuRow(
+                    title: "visitForm.plan.title", selection: selection, value: chosenTitle,
+                    titleFont: Typography.metaStrong, titleColor: Palette.ink2, minHeight: Spacing.touchTarget
+                ) {
                     Text("visitForm.plan.none").tag(UUID?.none)
                     ForEach(viewModel.planChoices) { choice in
                         Text(verbatim: choice.plan.title).tag(UUID?.some(choice.id))
                     }
-                } label: {
-                    Text("visitForm.plan.title")
                 }
-                .pickerStyle(.menu)
-                .labelsHidden()
-                .tint(Palette.ink)
                 .disabled(viewModel.isLocked)
-                .frame(minHeight: Spacing.touchTarget)
                 .accessibilityIdentifier("visitForm.planPicker")
+                if let choice = viewModel.chosenPlan {
+                    Text(session(choice)).font(Typography.meta).foregroundStyle(Palette.sageText)
+                        .accessibilityIdentifier("visitForm.plan.session")
+                }
             }
             .padding(Spacing.md)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -47,6 +41,10 @@ struct VisitPlanCard: View {
 
     private var selection: Binding<UUID?> {
         Binding(get: { viewModel.sessionPlanID }, set: { viewModel.selectPlan($0) })
+    }
+
+    private var chosenTitle: String {
+        viewModel.chosenPlan?.plan.title ?? LocalizedStringResource("visitForm.plan.none").resolved(in: locale)
     }
 
     /// "Session 3 of 6".

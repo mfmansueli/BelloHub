@@ -84,13 +84,15 @@ struct FieldEditorSheet: View {
     private var kindChoice: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
             Text("fieldEditor.kind").font(Typography.metaStrong).foregroundStyle(Palette.ink2)
-            Picker(selection: $draft.kind) {
+            // The shared menu row (ROW-1): the value grows onto more lines instead of being cut.
+            MenuRow(
+                title: "fieldEditor.kind", selection: $draft.kind,
+                value: draft.kind.title.resolved(in: locale), showsTitle: false, minHeight: 52
+            ) {
                 ForEach(RecordFieldKind.allCases) { kind in
                     Text(spoken: kind.title, locale: locale).tag(kind)
                 }
-            } label: { Text("fieldEditor.kind") }
-                .pickerStyle(.menu)
-                .tint(Palette.ink)
+            }
                 .disabled(mode.field != nil)
                 .padding(.horizontal, Spacing.md)
                 .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)

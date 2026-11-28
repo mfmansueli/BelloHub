@@ -50,16 +50,16 @@ struct RecordPhotosSection: View {
             .pickerStyle(.segmented)
             .accessibilityIdentifier("recordHistory.compare.mode")
             if pairs.count > 1 {
-                Picker(selection: Binding(get: { pair.id }, set: { selectedPairID = $0 })) {
+                // The shared menu row (ROW-1): its title says what the date chooses.
+                MenuRow(
+                    title: "recordHistory.compare.visit",
+                    selection: Binding(get: { pair.id }, set: { selectedPairID = $0 }),
+                    value: formatters.shortDate(pair.after.takenAt), minHeight: Spacing.touchTarget
+                ) {
                     ForEach(pairs) { option in
                         Text(verbatim: formatters.shortDate(option.after.takenAt)).tag(option.id)
                     }
-                } label: {
-                    Text("recordHistory.compare.visit")
                 }
-                .pickerStyle(.menu)
-                .tint(Palette.roseText)
-                .frame(minHeight: Spacing.touchTarget)
                 .accessibilityIdentifier("recordHistory.compare.visit")
             }
             BeforeAfterCompareView(pair: pair, mode: mode, load: load)
