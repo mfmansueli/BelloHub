@@ -23,10 +23,14 @@ enum StatusPalette {
     static let attention = StatusStyle(
         foreground: Palette.coralText, background: Palette.coralBg, dot: Palette.coralText, symbol: .alert
     )
+    /// Where a visit happens, not how it stands (D116 "Home visit"): the slate family, so it never reads as a status.
+    static let place = StatusStyle(
+        foreground: Palette.peachText, background: Palette.peachWash, dot: Palette.peachText, symbol: .home
+    )
 
     /// Every status style, for the tests that keep their symbols apart and measure their colors.
     static let all: [(name: String, style: StatusStyle)] = [
         ("confirmed", confirmed), ("pending", pending), ("nextUp", nextUp), ("completed", completed),
-        ("attention", attention)
+        ("attention", attention), ("place", place)
     ]
 }

@@ -185,6 +185,7 @@ struct AppointmentContentView: View {
         let appointment = visit.appointment
         return FlowLayout(spacing: Spacing.row, lineSpacing: Spacing.sm, wrapsLongChildren: true) {
             AppointmentStatusChip(status: appointment.status)
+            if appointment.isHomeVisit { HomeVisitChip() }
             Text(spoken: formatters.visitWhen(
                 appointment, now: now, today: LocalizedStringResource("appointment.today").resolved(in: locale),
                 tomorrow: LocalizedStringResource("appointment.tomorrow").resolved(in: locale)

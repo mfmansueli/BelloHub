@@ -70,6 +70,9 @@ struct IncomingBooking: Identifiable, Hashable, Codable, Sendable {
     /// the server answered as for a new client. On the iPhone the booking only looks like the client with that phone
     /// until she says so (`UnprovenBookings`). Set by the server only.
     var phoneUnproven: Bool
+    /// D116: a home visit: she goes to the client. The server sets it from her page's mode and the client's choice;
+    /// it never carries an address (she asks the client for it herself). Absent on older bookings: at her place.
+    var atClientHome: Bool
     var createdAt: Date
     var updatedAt: Date
 
@@ -107,6 +110,7 @@ struct IncomingBooking: Identifiable, Hashable, Codable, Sendable {
         pendingExpiresAt: Date? = nil,
         noShowLimitReached: Bool = false,
         phoneUnproven: Bool = false,
+        atClientHome: Bool = false,
         createdAt: Date,
         updatedAt: Date? = nil
     ) {
@@ -143,6 +147,7 @@ struct IncomingBooking: Identifiable, Hashable, Codable, Sendable {
         self.pendingExpiresAt = pendingExpiresAt
         self.noShowLimitReached = noShowLimitReached
         self.phoneUnproven = phoneUnproven
+        self.atClientHome = atClientHome
         self.createdAt = createdAt
         self.updatedAt = updatedAt ?? createdAt
     }
@@ -208,6 +213,7 @@ struct IncomingBooking: Identifiable, Hashable, Codable, Sendable {
         pendingExpiresAt = try container.decodeIfPresent(Date.self, forKey: .pendingExpiresAt)
         noShowLimitReached = try container.decodeIfPresent(Bool.self, forKey: .noShowLimitReached) ?? false
         phoneUnproven = try container.decodeIfPresent(Bool.self, forKey: .phoneUnproven) ?? false
+        atClientHome = try container.decodeIfPresent(Bool.self, forKey: .atClientHome) ?? false
         createdAt = try container.decodeIfPresent(Date.self, forKey: .createdAt) ?? startsAt
         updatedAt = try container.decodeIfPresent(Date.self, forKey: .updatedAt) ?? createdAt
     }

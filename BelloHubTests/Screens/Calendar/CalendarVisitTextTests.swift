@@ -30,6 +30,15 @@ struct CalendarVisitTextTests {
         }
     }
 
+    @Test("VoiceOver hears that a visit is a home visit, which the block shows only as a house (D116)")
+    func homeVisitIsSpoken() {
+        var visit = makeVisit(start: friday("15:00"), minutes: 60)
+        let text = CalendarVisitText(formatters: formatters)
+        let plain = text.accessibilityLabel(for: visit, clientName: "Ana")
+        visit.atClientHome = true
+        #expect(text.accessibilityLabel(for: visit, clientName: "Ana") == "\(plain), Home visit")
+    }
+
     @Test("A visit whose client cannot be found is read as a client, never an empty name")
     func unknownClient() {
         let visit = makeVisit(start: friday("15:00"))

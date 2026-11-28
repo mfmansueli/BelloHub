@@ -36,11 +36,17 @@ struct CalendarVisitText {
         let status = String(localized: statusTitle(appointment.status).localized(in: formatters.locale))
         let day = formatters.weekdayDayMonth(appointment.startsAt)
         // Cleaned: in right-to-left languages the system wraps each argument in isolate marks (SpokenLabel).
-        return SpokenLabel.clean(String(localized: LocalizedStringResource(
+        let label = SpokenLabel.clean(String(localized: LocalizedStringResource(
             "calendar.visit.accessibility",
             defaultValue: "\(name), \(appointment.serviceName), \(day), \(span(appointment)), \(status)",
             locale: formatters.locale
         )))
+        // D116: the block shows a house; VoiceOver hears the chip's word.
+        guard appointment.isHomeVisit else { return label }
+        let homeVisit = String(localized: LocalizedStringResource(
+            "appointment.homeVisit.chip", defaultValue: "Home visit", locale: formatters.locale
+        ))
+        return "\(label), \(homeVisit)"
     }
 
     /// What a visit block flags with its badge (WORK-20): the booking page refused her last move, or never received or

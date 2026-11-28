@@ -1,0 +1,66 @@
+{
+ "languages": [
+  "en",
+  "pt-BR",
+  "pt-PT",
+  "es-MX",
+  "es",
+  "it",
+  "fr",
+  "de",
+  "tr",
+  "id",
+  "hi",
+  "ar"
+ ],
+ "strings": [
+  [
+   "appointment.homeVisit.chip",
+   "D116: chip on a visit row, card and the visit screen: she goes to the client (a home visit booked through her link). One or two words; also read by VoiceOver on calendar blocks.",
+   "Home visit",
+   "Em domicílio",
+   "Ao domicílio",
+   "A domicilio",
+   "A domicilio",
+   "A domicilio",
+   "À domicile",
+   "Hausbesuch",
+   "Evde hizmet",
+   "Layanan ke rumah",
+   "होम सर्विस",
+   "خدمة منزلية"
+  ],
+  [
+   "messageClient.askAddress.title",
+   "D116: name of the ready message the visit's message sheet offers first for a home visit: she asks the client for the address. At most 40 characters.",
+   "Ask for the address",
+   "Pedir o endereço",
+   "Pedir a morada",
+   "Pedir la dirección",
+   "Pedir la dirección",
+   "Chiedi l'indirizzo",
+   "Demander l'adresse",
+   "Nach der Adresse fragen",
+   "Adresi sor",
+   "Minta alamat",
+   "पता पूछें",
+   "طلب العنوان"
+  ],
+  [
+   "appointment.message.askAddress.text",
+   "D116: WhatsApp message from her to her client before a home visit, asking for the address. Keep {name} (client first name), {service}, {date}, {time}.",
+   "Hi {name}! For your {service} on {date} at {time}, could you send me your address?",
+   "Oi, {name}! Para o seu horário de {service} de {date}, às {time}, pode me mandar seu endereço?",
+   "Olá, {name}! Pode enviar-me a sua morada para a marcação de {service} de {date}, às {time}?",
+   "¡Hola, {name}! Para tu cita de {service} del {date} a las {time}, ¿me puedes mandar tu dirección?",
+   "¡Hola, {name}! Para tu cita de {service} del {date} a las {time}, ¿me puedes enviar tu dirección?",
+   "Ciao {name}! Mi mandi il tuo indirizzo? È per l'appuntamento di {service} di {date} alle {time}.",
+   "Bonjour {name} ! Pour votre {service} du {date} à {time}, pourriez-vous m'envoyer votre adresse ?",
+   "Hallo {name}! Könnten Sie mir für Ihren Termin ({service}) am {date} um {time} Ihre Adresse schicken?",
+   "Merhaba {name}! {date} günü {time} saatindeki {service} randevunuz için adresinizi gönderebilir misiniz?",
+   "Halo {name}! Untuk janji temu {service} Anda pada {date} pukul {time}, boleh kirimkan alamat Anda?",
+   "नमस्ते {name}! {date} को {time} बजे की आपकी {service} अपॉइंटमेंट के लिए क्या आप अपना पता भेज सकते हैं?",
+   "مرحبًا {name}! هل يمكنك إرسال عنوانك لموعد {service} يوم {date} الساعة {time}؟"
+  ]
+ ]
+}
