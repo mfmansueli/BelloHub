@@ -117,6 +117,45 @@ struct ClientMessageViewModelTests {
         #expect(rig.model.draft.hasPrefix("Thank you,") && !rig.model.draft.contains("{name}"))
     }
 
+    @Test("A reply deleted from the list leaves the list and the choice; the text she has stays hers")
+    func deletedReplyLeaves() async throws {
+        let rig = try await makeRig(kind: .general)
+        await rig.model.loadAsync()
+        let added = QuickReply(
+            id: UUID(), builtInKey: nil, title: "Thank you", text: "Thank you, {name}!", position: 99,
+            updatedAt: TestClock.now
+        )
+        let before = Set(rig.world.bookingSetup.quickReplies.map(\.id))
+        try await rig.world.bookingSetup.saveQuickReply(added)
+        rig.model.adoptNewReply(since: before)
+        let text = rig.model.draft
+
+        try await rig.world.bookingSetup.deleteQuickReply(id: added.id)
+        rig.model.replyDeleted(added.id)
+
+        #expect(!rig.model.replies.contains { $0.id == added.id })
+        #expect(rig.model.selectedReplyID == nil)
+        #expect(rig.model.draft == text)
+    }
+
+    @Test("Deleted from its editor, the chosen reply is dropped when the editor closes")
+    func deletedInEditor() async throws {
+        let rig = try await makeRig(kind: .general)
+        await rig.model.loadAsync()
+        let added = QuickReply(
+            id: UUID(), builtInKey: nil, title: "Thank you", text: "Thank you, {name}!", position: 99,
+            updatedAt: TestClock.now
+        )
+        let before = Set(rig.world.bookingSetup.quickReplies.map(\.id))
+        try await rig.world.bookingSetup.saveQuickReply(added)
+        rig.model.adoptNewReply(since: before)
+
+        try await rig.world.bookingSetup.deleteQuickReply(id: added.id)
+        rig.model.adoptNewReply(since: Set(rig.world.bookingSetup.quickReplies.map(\.id)).union([added.id]))
+
+        #expect(rig.model.selectedReplyID == nil)
+    }
+
     @Test("Closing the editor without saving keeps the reply she had")
     func keepsReplyWithoutSave() async throws {
         let rig = try await makeRig(kind: .general)

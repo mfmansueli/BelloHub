@@ -161,7 +161,7 @@ struct ClientEditView: View {
                 )
                 ClientTagPicker(
                     tags: viewModel.tags, selected: viewModel.draft.tagIDs, idPrefix: "clientEdit",
-                    onToggle: viewModel.toggleTag, onCreate: createTag
+                    onToggle: viewModel.toggleTag, onCreate: createTag, onDeleted: viewModel.tagDeleted
                 )
                 ClientEditBookingSection(viewModel: viewModel, professionalName: profile.profile?.firstName ?? "")
                 actions

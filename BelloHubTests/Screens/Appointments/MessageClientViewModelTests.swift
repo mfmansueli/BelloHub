@@ -248,4 +248,57 @@ struct MessageClientViewModelTests {
         #expect(late.checkInLinkFrom == nil)
         #expect(late.text?.contains("/checkin") == true)
     }
+
+    @Test("A reply of hers deleted from the list leaves the list and the choice, so Open waits for another")
+    func deletedReplyLeaves() async throws {
+        let store = await AppointmentTestStore()
+        let visit = await store.save(hoursFromNow: 48)
+        let model = makeModel(store, visitID: visit.id)
+        await model.loadAsync()
+        let added = QuickReply(
+            id: UUID(), builtInKey: nil, title: "See you", text: "See you soon, {name}!", position: 99,
+            updatedAt: store.now
+        )
+        let before = Set(store.setup.quickReplies.map(\.id))
+        try await store.setup.saveQuickReply(added)
+        model.adoptNewReply(since: before)
+        #expect(model.selectedReply?.id == added.id)
+
+        try await store.setup.deleteQuickReply(id: added.id)
+        model.replyDeleted(added.id)
+
+        #expect(!model.replies.contains { $0.id == added.id })
+        #expect(model.selectedReply == nil && model.outcome == nil)
+        await model.openAsync()
+        #expect(store.sender.opened.isEmpty)
+    }
+
+    @Test("Deleted from its editor, the chosen reply is dropped when the editor closes; another one deleted is not")
+    func deletedInEditor() async throws {
+        let store = await AppointmentTestStore()
+        let visit = await store.save(hoursFromNow: 48)
+        let model = makeModel(store, visitID: visit.id)
+        await model.loadAsync()
+        let confirm = try #require(model.selectedReply)
+        let first = QuickReply(
+            id: UUID(), builtInKey: nil, title: "See you", text: "See you soon, {name}!", position: 98,
+            updatedAt: store.now
+        )
+        let second = QuickReply(
+            id: UUID(), builtInKey: nil, title: "Thanks", text: "Thank you, {name}!", position: 99,
+            updatedAt: store.now
+        )
+        try await store.setup.saveQuickReplies([first, second])
+        let open = Set(store.setup.quickReplies.map(\.id))
+
+        try await store.setup.deleteQuickReply(id: first.id)
+        model.adoptNewReply(since: open)
+        #expect(model.selectedReply == confirm)
+
+        model.select(second)
+        try await store.setup.deleteQuickReply(id: second.id)
+        model.adoptNewReply(since: open)
+        #expect(model.selectedReply == nil)
+        #expect(!model.replies.contains { $0.id == second.id })
+    }
 }

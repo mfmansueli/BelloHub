@@ -7,7 +7,8 @@ import SwiftUI
 
 /// "Tags" (D108): one row with the tags this client has ("VIP + Bridal", or "3 tags" once the names no longer fit one
 /// glance) that pushes the list of her tags to tick (`ClientTagList`), "New tag" first. A new tag is saved in her
-/// setup (it is not private to this client) and comes back ticked.
+/// setup (it is not private to this client) and comes back ticked; a tag deleted from the list leaves the choice
+/// (`onDeleted`).
 struct ClientTagPicker: View {
     let tags: [Tag]
     let selected: [UUID]
@@ -15,6 +16,7 @@ struct ClientTagPicker: View {
     let idPrefix: String
     let onToggle: (UUID) -> Void
     let onCreate: (String) -> Void
+    var onDeleted: (UUID) -> Void = { _ in }
 
     @Environment(\.locale) private var locale
 
@@ -25,7 +27,9 @@ struct ClientTagPicker: View {
             placeholder: LocalizedStringResource("choice.none", defaultValue: "None"),
             identifier: "\(idPrefix).tagsRow"
         ) {
-            ClientTagList(tags: tags, selection: selection, idPrefix: "\(idPrefix).tag", onCreate: onCreate)
+            ClientTagList(
+                tags: tags, selection: selection, idPrefix: "\(idPrefix).tag", onCreate: onCreate, onDeleted: onDeleted
+            )
         }
         .belloCard(cornerRadius: Radius.tile)
     }

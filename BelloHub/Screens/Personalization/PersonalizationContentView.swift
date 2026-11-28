@@ -6,13 +6,15 @@
 import SwiftUI
 
 /// More → Personalization: the options she saved to reuse, list by list (techniques, preferences, sensitivities,
-/// recurring requests). Rename, drag to reorder, archive and restore; nothing is deleted, and nothing already written
-/// in a record or on a client changes. Products and her fields' choices keep their own screens, linked here.
+/// recurring requests). Rename, drag to reorder, archive and restore, and delete (asked first, owner 2026-11-28);
+/// nothing already written in a record or on a client changes. Rename and Delete are `SavedOptionEditing`, which the
+/// client knowledge lists and the visit form use too. Products and her fields' choices keep their own screens, linked
+/// here.
 struct PersonalizationContentView: View {
     @State private var viewModel: PersonalizationViewModel
     @State private var context = OptionContext.technique
     @State private var renaming: SavedOption?
-    @State private var newName = ""
+    @State private var deleting: SavedOption?
     @State private var isAdding = false
     @Environment(\.locale) private var locale
 
@@ -68,18 +70,7 @@ struct PersonalizationContentView: View {
                 viewModel.add(name, to: context)
             }
         }
-        .alert(Text("personalization.rename"), isPresented: isRenaming) {
-            TextField(text: $newName) { Text("personalization.rename") }
-            Button(role: .cancel) {} label: { Text("common.cancel") }
-            Button { rename() } label: { Text("personalization.rename.save") }
-        } message: {
-            Text("personalization.rename.message")
-        }
-        .alert(Text("personalization.error.title"), isPresented: hasError) {
-            Button(role: .cancel) {} label: { Text("common.close") }
-        } message: {
-            Text(verbatim: viewModel.errorMessage ?? "")
-        }
+        .savedOptionEditing(viewModel, renaming: $renaming, deleting: $deleting)
         .accessibilityIdentifier("personalization.list")
     }
 
@@ -93,11 +84,18 @@ struct PersonalizationContentView: View {
             }
             ForEach(Array(active.enumerated()), id: \.element.id) { index, option in
                 row(option)
-                    .swipeActions { archiveAction(option) }
-                    // The swipe's twin and Move up / down in the long-press menu: no swipe or drag needed (AX-M).
+                    .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+                        deleteAction(option)
+                        archiveAction(option)
+                    }
+                    // The swipe's twins and Move up / down in the long-press menu: no swipe or drag needed (AX-M).
                     .reorderActions(
                         index: index, count: active.count,
-                        move: { viewModel.move(in: context, from: $0, to: $1) }, rowActions: { archiveAction(option) }
+                        move: { viewModel.move(in: context, from: $0, to: $1) },
+                        rowActions: {
+                            archiveAction(option)
+                            deleteAction(option)
+                        }
                     )
             }
             .onMove { source, destination in
@@ -122,6 +120,9 @@ struct PersonalizationContentView: View {
                             .accessibilityIdentifier("personalization.restore.\(option.name)")
                     }
                     .accessibilityElement(children: .combine)
+                    // An archived word can go for good too; the swipe's twin is in the long-press menu (AX-M).
+                    .swipeActions(edge: .trailing, allowsFullSwipe: false) { deleteAction(option) }
+                    .contextMenu { deleteAction(option) }
                 }
             } header: {
                 Text("personalization.archived")
@@ -136,9 +137,17 @@ struct PersonalizationContentView: View {
             .tint(SwipePalette.neutral)
     }
 
+    /// Delete, asked first (`SavedOptionEditing`), on the readable red (`SwipePalette.destructive`).
+    private func deleteAction(_ option: SavedOption) -> some View {
+        Button(role: .destructive) { deleting = option } label: {
+            Text(LocalizedStringResource("personalization.delete", defaultValue: "Delete"))
+        }
+            .tint(SwipePalette.destructive)
+            .accessibilityIdentifier("personalization.deleteAction.\(option.name)")
+    }
+
     private func row(_ option: SavedOption) -> some View {
         Button {
-            newName = option.name
             renaming = option
         } label: {
             Text(verbatim: option.name)
@@ -148,21 +157,5 @@ struct PersonalizationContentView: View {
         }
         .accessibilityHint(Text("personalization.rename.hint"))
         .accessibilityIdentifier("personalization.option.\(option.name)")
-    }
-
-    // MARK: - Actions
-
-    private var isRenaming: Binding<Bool> {
-        Binding(get: { renaming != nil }, set: { if !$0 { renaming = nil } })
-    }
-
-    private var hasError: Binding<Bool> {
-        Binding(get: { viewModel.errorMessage != nil }, set: { if !$0 { viewModel.errorMessage = nil } })
-    }
-
-    private func rename() {
-        guard let option = renaming else { return }
-        let name = newName
-        viewModel.rename(option.id, to: name)
     }
 }

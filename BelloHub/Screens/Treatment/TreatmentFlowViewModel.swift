@@ -83,6 +83,10 @@ final class TreatmentFlowViewModel {
     var nextWeeks = NextSessionRules.fallbackWeeks
     /// The names in her product list, offered while she fills in the products used.
     var productNames: [String] = []
+    /// Her product list itself, for Edit and Delete on "Products used" (`TreatmentFlowViewModel+OptionEditing`).
+    var products: [Product] = []
+    /// The profession catalog the fields were last built from, for the template rules of Edit and Delete.
+    var formCatalog: ProfessionCatalog?
     /// How far the closing of an older visit went (routine-a item 7); only resumed, never started any more.
     var closing: VisitClosing?
     /// Her latest record of this client and service, for "Same as last visit" (routine-a item 8).
@@ -228,7 +232,8 @@ final class TreatmentFlowViewModel {
             let consent = PhotoConsentRules.latestPhotoConsent(try await repository.consents(for: loaded.id))
             hasPhotoConsent = consent != nil
             photoConsentDate = consent?.signedAt
-            productNames = ((try? await repository.products()) ?? []).map(\.name)
+            products = (try? await repository.products()) ?? []
+            productNames = products.map(\.name)
             lastVisit = LastVisitPrefill.source(
                 records: records.filter { !$0.isDraft }, serviceID: serviceID, serviceName: serviceName,
                 excluding: recordID
@@ -289,6 +294,7 @@ final class TreatmentFlowViewModel {
         let localization = AppLocalization(resolving: locale)
         let catalog = (try? ProfessionCatalog.loadBundled(localization: localization))
             ?? ProfessionCatalog(localization: localization.rawValue, status: "needs_review", entries: [])
+        formCatalog = catalog
         let template = TreatmentFormFields.resolve(
             template: profile.template, professions: profile.profile?.professions ?? [], catalog: catalog,
             notesName: names.notes, serviceID: service?.id, existingServiceIDs: knownServiceIDs

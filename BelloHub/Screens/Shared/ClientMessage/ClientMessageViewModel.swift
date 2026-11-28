@@ -144,7 +144,18 @@ final class ClientMessageViewModel {
     func adoptNewReply(since before: Set<UUID>) {
         guard case .general = request.kind else { return }
         replies = ClientMessageComposer.repliesWithoutVisit(setup.quickReplies)
-        if let added = QuickReplyChoice.newReply(in: replies, before: before) { select(added) }
+        if let added = QuickReplyChoice.newReply(in: replies, before: before) {
+            select(added)
+        } else if let selectedReplyID, !replies.contains(where: { $0.id == selectedReplyID }) {
+            replyDeleted(selectedReplyID)
+        }
+    }
+
+    /// One of her replies was deleted from the list (owner, 2026-11-28): it leaves the list and the choice. The text
+    /// it wrote stays, since she may have edited it; it is hers to send or change.
+    func replyDeleted(_ id: UUID) {
+        replies = ClientMessageComposer.repliesWithoutVisit(setup.quickReplies).filter { $0.id != id }
+        if selectedReplyID == id { selectedReplyID = nil }
     }
 
     /// The pause shows on this sheet: the kinds that would carry her booking page. The health form carries the

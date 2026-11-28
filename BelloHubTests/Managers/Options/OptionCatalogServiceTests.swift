@@ -56,6 +56,23 @@ struct OptionCatalogServiceTests {
         #expect(service.names(in: .technique) == ["Mask", "Gentle peel"])
     }
 
+    @Test("Deleting takes an option out of her list and the vault, archived or not; the same name later is a new one")
+    func delete() async throws {
+        let (service, repository) = makeService()
+        let peel = try await service.add("Peel", to: .technique)
+        let mask = try await service.add("Mask", to: .technique)
+        try await service.setArchived(mask.id, true)
+
+        try await service.delete(peel.id)
+        try await service.delete(mask.id)
+
+        #expect(service.options(in: .technique, includingArchived: true).isEmpty)
+        #expect(try await repository.savedOptions().isEmpty)
+        let again = try await service.add("peel", to: .technique)
+        #expect(again.id != peel.id)
+        #expect(service.names(in: .technique) == ["peel"])
+    }
+
     @Test("Options come back after a reload, from the vault")
     func persisted() async throws {
         let (service, repository) = makeService()

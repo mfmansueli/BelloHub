@@ -168,10 +168,25 @@ final class MessageClientViewModel {
     }
 
     /// The Quick replies editor opened from the list closed: her replies are read again, and the one she just saved
-    /// (not among `before`) is chosen. Nothing changes when she closed it without saving.
+    /// (not among `before`) is chosen. Nothing changes when she closed it without saving; a reply she deleted in it
+    /// leaves the choice.
     func adoptNewReply(since before: Set<UUID>) {
         replies = setup.quickReplies
-        if let added = QuickReplyChoice.newReply(in: replies, before: before) { select(added) }
+        if let added = QuickReplyChoice.newReply(in: replies, before: before) {
+            select(added)
+        } else if let selectedID, selectedReply == nil {
+            replyDeleted(selectedID)
+        }
+    }
+
+    /// One of her replies was deleted from the list (owner, 2026-11-28): it leaves the list and, if it was the one
+    /// chosen, the choice, so Open waits for another.
+    func replyDeleted(_ id: UUID) {
+        replies = setup.quickReplies.filter { $0.id != id }
+        if selectedID == id {
+            selectedID = nil
+            outcome = nil
+        }
     }
 
     func open() {

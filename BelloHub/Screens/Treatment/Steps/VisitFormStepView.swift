@@ -222,7 +222,8 @@ struct VisitFormStepView: View {
                 field: field, value: binding(for: field.key), suggestions: viewModel.productSuggestions(for: field),
                 hasError: viewModel.showsValidation && viewModel.issue(forNumberField: field.key),
                 choices: viewModel.choices(for: field), textSuggestions: viewModel.quickTags(for: field),
-                onAddOption: addOption(for: field), onRemoveOption: removeOption(for: field)
+                onAddOption: addOption(for: field), onRemoveOption: removeOption(for: field),
+                editing: TreatmentOptionEditing(form: viewModel, field: field)
             )
             if field.isRequired, !viewModel.isFinalized { requiredNote(field) }
         }

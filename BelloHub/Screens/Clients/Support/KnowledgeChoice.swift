@@ -40,6 +40,31 @@ enum KnowledgeChoice {
         return result
     }
 
+    /// The client's list after one of her saved words was deleted from the pushed list (owner, 2026-11-28): the word
+    /// leaves this client too, as a deleted item leaves every choice; nothing is saved until Done.
+    static func removing(_ word: String, from entries: [String]) -> [String] {
+        let wanted = key(word)
+        return entries.filter { key($0) != wanted }
+    }
+
+    /// The client's list after she renamed one of her saved words from the pushed list: the entry that said the old
+    /// word says the new one, in its place. When the client already has the new word, the old entry just goes.
+    static func renaming(_ old: String, to new: String, in entries: [String]) -> [String] {
+        let oldKey = key(old)
+        let newKey = key(new)
+        let hasNew = oldKey != newKey && entries.contains { key($0) == newKey }
+        return entries.compactMap { entry in
+            guard key(entry) == oldKey else { return entry }
+            return hasNew ? nil : new
+        }
+    }
+
+    /// The saved option a row of the list is, so Edit and Delete reach it; nil for a word only this client has.
+    static func saved(_ word: String, in options: [SavedOption]) -> SavedOption? {
+        let wanted = key(word)
+        return options.first { key($0.name) == wanted }
+    }
+
     private static func key(_ text: String) -> String {
         ClientMerger.comparisonKey(text.trimmingCharacters(in: .whitespacesAndNewlines))
     }

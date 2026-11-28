@@ -39,6 +39,26 @@ struct KnowledgeChoiceTests {
         #expect(result == ["Nickel", "Dust"])
     }
 
+    @Test("A saved word deleted from the list leaves the client's list, whatever its case or accents")
+    func removing() {
+        #expect(KnowledgeChoice.removing("Látex", from: ["latex ", "Nickel"]) == ["Nickel"])
+        #expect(KnowledgeChoice.removing("Dust", from: ["Latex"]) == ["Latex"])
+    }
+
+    @Test("A renamed saved word is renamed in its place; when the client already has the new word, the old one goes")
+    func renaming() {
+        #expect(KnowledgeChoice.renaming("Latx", to: "Latex", in: ["Nickel", "latx"]) == ["Nickel", "Latex"])
+        #expect(KnowledgeChoice.renaming("Latx", to: "Latex", in: ["Latx", "Latex"]) == ["Latex"])
+        #expect(KnowledgeChoice.renaming("latex", to: "Latex", in: ["latex"]) == ["Latex"])
+    }
+
+    @Test("A row is one of her saved words when a saved option has its name; a client's own word is not")
+    func saved() {
+        let latex = SavedOption(context: .allergy, name: "Latex", createdAt: TestClock.now)
+        #expect(KnowledgeChoice.saved(" latex", in: [latex])?.id == latex.id)
+        #expect(KnowledgeChoice.saved("Dust", in: [latex]) == nil)
+    }
+
     @Test("Nothing changed in the ticks leaves the list as it was")
     func unchanged() {
         let entries = ["Quiet room", "Fragrance-free"]

@@ -97,7 +97,8 @@ struct MessageClientContentView: View {
     private var replies: some View {
         QuickReplyPicker(
             replies: viewModel.replies, selectedID: viewModel.selectedID, idPrefix: "messageClient",
-            onSelect: viewModel.select, onClosedEditor: viewModel.adoptNewReply(since:)
+            onSelect: viewModel.select, onClosedEditor: viewModel.adoptNewReply(since:),
+            onDeleted: viewModel.replyDeleted
         )
     }
 
