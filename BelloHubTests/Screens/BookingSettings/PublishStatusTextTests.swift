@@ -42,7 +42,7 @@ struct PublishStatusTextTests {
 
     @Test("An offline or blocked page says so on the link card, never 'Preview only'")
     func linkAfterGoLive() {
-        #expect(link(.stopped) == "Offline. Clients who open the link see that you are not taking bookings.")
+        #expect(link(.stopped) == "Offline. Your link says you're not taking bookings.")
         #expect(link(.blocked(.needsService)) == "Online, but clients cannot book: no service is switched on.")
         let blocked = PublishStatusText.blocked(.needsService).resolved(in: english)
         #expect(blocked.contains("no service is switched on"))
@@ -80,7 +80,8 @@ struct PublishStatusTextTests {
         let live = PublishStatusText.failure(.offline, wasOnline: true).resolved(in: english)
         let notYet = PublishStatusText.failure(.offline, wasOnline: false).resolved(in: english)
         #expect(live != notYet)
-        #expect(live.contains("online") && notYet.contains("not online yet"))
+        // COPY-1: the live page's line says the changes reach the page later; the other offers to try again.
+        #expect(live.contains("go to your page") && notYet.contains("Try again"))
     }
 
     @Test("Try again is offered unless she has to change something first")
