@@ -1372,7 +1372,7 @@
    "Metin şu anki ile aynı. Önce değiştirin.",
    "Teksnya sama dengan sekarang. Ubah dulu.",
    "टेक्स्ट अभी जैसा ही है। पहले उसे बदलें।",
-   "النص مطابق للحالي. غيّريه أولًا."
+   "النص مطابق للحالي. يلزم تغييره أولًا."
   ],
   [
    "recordHistory.correction.reasonMissing",
@@ -1740,7 +1740,7 @@
    "Ne yaptınız",
    "Yang kamu lakukan",
    "आपने क्या किया",
-   "ما فعلتِه"
+   "ما تمّ فعله"
   ],
   [
    "incident.visit",
@@ -2140,7 +2140,7 @@
    "Doktora yönlendirdim",
    "Dirujuk ke dokter",
    "डॉक्टर के पास भेजा",
-   "أحلتُها إلى طبيب"
+   "أحلتُ العميل إلى طبيب"
   ],
   [
    "incident.saved.title",

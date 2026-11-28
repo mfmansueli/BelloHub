@@ -1212,7 +1212,7 @@
    "Şöyle bir şey diyebilirsiniz",
    "Kamu bisa mengatakan, misalnya",
    "आप कुछ ऐसा कह सकते हैं",
-   "يمكنك أن تقولي شيئًا مثل"
+   "مثال على ما يمكن قوله"
   ],
   [
    "treatmentFlow.register.heading",
@@ -1228,7 +1228,7 @@
    "Ne yaptığınızı anlatın",
    "Ceritakan apa yang kamu lakukan",
    "बताइए आपने क्या किया",
-   "قولي ما فعلتِه"
+   "الحديث عمّا تمّ فعله"
   ],
   [
    "treatmentFlow.register.heardNothing.message",
