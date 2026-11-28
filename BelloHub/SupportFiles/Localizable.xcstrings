@@ -225992,91 +225992,91 @@
       }
     },
     "recordTemplate.option.delete.message" : {
-      "comment" : "Message of the dialog before an option of her record field is deleted: next visits stop offering it, written records keep it.",
+      "comment" : "Message of the dialog before an option of her record field (a suggested answer or a choice) is deleted, from her template or the visit form's list: new visits stop showing it; records already saved keep it. One sentence.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لن تعرضه الزيارات القادمة. تحتفظ السجلات المكتوبة سابقًا بكلماتها."
+            "value" : "لن يظهر في الزيارات القادمة، ولا تتغير السجلات المحفوظة."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Die nächsten Termine bieten sie nicht mehr an. Bereits geschriebene Einträge behalten ihre Wörter."
+            "value" : "Bei neuen Terminen erscheint sie nicht mehr; gespeicherte Einträge bleiben, wie sie sind."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The next visits stop offering it. Records already written keep their words."
+            "value" : "It won't show in new visits; saved records keep it."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The next visits stop offering it. Records already written keep their words."
+            "value" : "It won't show in new visits; saved records keep it."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Las próximas visitas dejan de ofrecerla. Los registros ya escritos conservan sus palabras."
+            "value" : "Ya no aparecerá en las próximas citas; los registros guardados no cambian."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Las próximas visitas dejan de ofrecerla. Los registros ya escritos conservan sus palabras."
+            "value" : "Ya no aparecerá en las próximas citas; los registros guardados no cambian."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Las próximas visitas dejan de ofrecerla. Los registros ya escritos conservan sus palabras."
+            "value" : "Ya no aparecerá en las próximas citas; los registros guardados no cambian."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Les prochains rendez-vous ne la proposeront plus. Les fiches déjà rédigées gardent leurs mots."
+            "value" : "Les prochains rendez-vous ne la proposeront plus ; les fiches de soin enregistrées ne changent pas."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "अगली विज़िट में यह अब नहीं दिखेगा। पहले से लिखे रिकॉर्ड में उनके शब्द बने रहते हैं।"
+            "value" : "अगली विज़िट से यह नहीं दिखेगा, और सहेजे गए रिकॉर्ड नहीं बदलेंगे।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kunjungan berikutnya tidak lagi menawarkannya. Catatan yang sudah ditulis tetap menyimpan kata-katanya."
+            "value" : "Tidak muncul lagi di kunjungan berikutnya; catatan yang tersimpan tidak berubah."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Le prossime visite non la proporranno più. Le schede già scritte mantengono le loro parole."
+            "value" : "Non comparirà più nelle prossime visite; le schede trattamento salvate non cambiano."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Os próximos atendimentos deixam de oferecer. Os registros já feitos mantêm as palavras."
+            "value" : "Não aparece mais nos próximos atendimentos; os registros salvos não mudam."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "As próximas visitas deixam de a oferecer. Os registos já feitos mantêm as palavras."
+            "value" : "Deixa de aparecer nos próximos atendimentos; os registos guardados não mudam."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sonraki ziyaretlerde artık sunulmaz. Daha önce yazılmış kayıtlar kelimelerini korur."
+            "value" : "Sonraki ziyaretlerde artık görünmez; mevcut kayıtlar değişmez."
           }
         }
       }
@@ -239330,91 +239330,91 @@
       }
     },
     "serviceCategories.empty.message" : {
-      "comment" : "Categories screen: line under 'No categories yet'. A category is given in the service form (Category row).",
+      "comment" : "Categories screen: the one line under 'No categories yet'. She gives a service a category in the service form (Category row); it then shows here.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "عند إضافة فئة لخدمة في نموذجها، تظهر هنا."
+            "value" : "يمكن إضافة فئة إلى أي خدمة."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gib einer Leistung in ihrem Formular eine Kategorie, dann erscheint sie hier."
+            "value" : "Gib einer deiner Leistungen eine Kategorie."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Give a service a category in its form, and it shows here."
+            "value" : "Give any service a category."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Give a service a category in its form, and it shows here."
+            "value" : "Give any service a category."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ponle una categoría a un servicio en su formulario y aparecerá aquí."
+            "value" : "Asigna una categoría a cualquiera de tus servicios."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ponle una categoría a un servicio en su formulario y aparecerá aquí."
+            "value" : "Asigna una categoría a cualquiera de tus servicios."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ponle una categoría a un servicio en su formulario y aparecerá aquí."
+            "value" : "Asigna una categoría a cualquiera de tus servicios."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Donnez une catégorie à une prestation dans sa fiche : elle apparaîtra ici."
+            "value" : "Attribuez une catégorie à l’une de vos prestations."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "किसी सेवा के फ़ॉर्म में उसे एक श्रेणी दें, वह यहाँ दिखेगी।"
+            "value" : "अपनी किसी भी सेवा को एक श्रेणी दें।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Beri kategori pada layanan di formulirnya, lalu kategori itu muncul di sini."
+            "value" : "Beri kategori pada salah satu layananmu."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Assegna una categoria a un servizio nel suo modulo e apparirà qui."
+            "value" : "Assegna una categoria a uno dei tuoi servizi."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dê uma categoria a um serviço no formulário dele, e ela aparece aqui."
+            "value" : "Dê uma categoria a um dos seus serviços."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Atribua uma categoria a um serviço no respetivo formulário e ela aparece aqui."
+            "value" : "Atribua uma categoria a um dos seus serviços."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bir hizmetin formunda ona kategori verdiğinizde kategori burada görünür."
+            "value" : "Hizmetlerinizden birine kategori verin."
           }
         }
       }
@@ -239600,91 +239600,91 @@
       }
     },
     "serviceCategories.subtitle" : {
-      "comment" : "Categories screen: intro above the list. A category lives only on her services: renaming it renames it on every service; deleting it keeps the services, with no category.",
+      "comment" : "Categories screen (More > Services > Categories): one-line intro above the list (ScreenIntro, measured to one line). The one fact the screen does not show: deleting a category keeps its services, they just have no category. The rename alert says what a rename does.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "عند إعادة تسمية فئة، تتبعها كل الخدمات التي فيها. وعند حذف فئة، تبقى خدماتها بلا فئة."
+            "value" : "حذف فئة لا يحذف خدماتها."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Benenne eine Kategorie um, und alle Leistungen darin ziehen mit. Lösche eine, und ihre Leistungen bleiben, ohne Kategorie."
+            "value" : "Beim Löschen einer Kategorie bleiben ihre Leistungen erhalten."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rename a category and every service in it follows. Delete one and its services stay, with no category."
+            "value" : "Deleting a category doesn't delete its services."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rename a category and every service in it follows. Delete one and its services stay, with no category."
+            "value" : "Deleting a category doesn't delete its services."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cambia el nombre de una categoría y todos sus servicios lo toman. Elimina una y sus servicios se quedan, sin categoría."
+            "value" : "Eliminar una categoría no elimina sus servicios."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cambia el nombre de una categoría y todos sus servicios lo toman. Elimina una y sus servicios se quedan, sin categoría."
+            "value" : "Eliminar una categoría no elimina sus servicios."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cambia el nombre de una categoría y todos sus servicios lo toman. Elimina una y sus servicios se quedan, sin categoría."
+            "value" : "Eliminar una categoría no elimina sus servicios."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Renommez une catégorie : toutes ses prestations suivent. Supprimez-en une : ses prestations restent, sans catégorie."
+            "value" : "Supprimer une catégorie ne supprime pas ses prestations."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "किसी श्रेणी का नाम बदलें, तो उसकी सभी सेवाओं में नया नाम आ जाएगा। किसी श्रेणी को हटाएँ, तो उसकी सेवाएँ बिना श्रेणी के बनी रहेंगी।"
+            "value" : "किसी श्रेणी को हटाने से उसकी सेवाएँ नहीं हटतीं।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ganti nama kategori, dan semua layanan di dalamnya ikut berubah. Hapus kategori, dan layanannya tetap ada tanpa kategori."
+            "value" : "Menghapus kategori tidak menghapus layanannya."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rinomina una categoria e tutti i suoi servizi la seguono. Eliminane una e i suoi servizi restano, senza categoria."
+            "value" : "Eliminare una categoria non elimina i suoi servizi."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Renomeie uma categoria e todos os serviços dela acompanham. Exclua uma e os serviços dela continuam, sem categoria."
+            "value" : "Excluir uma categoria não exclui os serviços dela."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mude o nome de uma categoria e todos os serviços dela acompanham. Elimine uma e os serviços ficam, sem categoria."
+            "value" : "Eliminar uma categoria não elimina os serviços dela."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bir kategoriyi yeniden adlandırdığınızda içindeki tüm hizmetler de güncellenir. Bir kategoriyi sildiğinizde hizmetleri kategorisiz olarak kalır."
+            "value" : "Bir kategoriyi silmek, içindeki hizmetleri silmez."
           }
         }
       }
@@ -241592,91 +241592,91 @@
       }
     },
     "services.category.rename.message" : {
-      "comment" : "Service categories: message of the rename alert. Every service in the category is renamed; typing the name of another category she has merges the two.",
+      "comment" : "Service categories: message of the system alert where she types a new name for a category. Every service in the category takes the new name; typing the name of another category she has merges the two (keep that: it surprises). One sentence.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تحصل كل خدماتها على الاسم الجديد. وإذا كان الاسم مستخدمًا لفئة أخرى، تُدمج الفئتان."
+            "value" : "تتبعها كل خدماتها، وإذا كان الاسم مستخدمًا لفئة أخرى تُدمج الفئتان."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Alle Leistungen darin bekommen den neuen Namen. Ein Name, den du schon verwendest, führt beide zusammen."
+            "value" : "Alle Leistungen darin ziehen mit; gibt es den Namen schon, werden beide zusammengeführt."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Every service in it gets the new name. A name you already use joins the two."
+            "value" : "All its services follow; a name you already use merges the two."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Every service in it gets the new name. A name you already use joins the two."
+            "value" : "All its services follow; a name you already use merges the two."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Todos sus servicios toman el nuevo nombre. Si ya usas ese nombre, las dos se unen."
+            "value" : "Sus servicios se actualizan; si ya usas ese nombre, las dos se unen."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Todos sus servicios toman el nuevo nombre. Si ya usas ese nombre, las dos se unen."
+            "value" : "Sus servicios se actualizan; si ya usas ese nombre, las dos se unen."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Todos sus servicios toman el nuevo nombre. Si ya usas ese nombre, las dos se unen."
+            "value" : "Sus servicios se actualizan; si ya usas ese nombre, las dos se unen."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Toutes ses prestations prennent le nouveau nom. Un nom que vous utilisez déjà réunit les deux."
+            "value" : "Ses prestations prennent le nouveau nom ; s’il est déjà utilisé, les deux catégories fusionnent."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "इसकी हर सेवा को नया नाम मिलेगा। अगर आप यह नाम पहले से इस्तेमाल करते हैं, तो दोनों श्रेणियाँ एक हो जाएँगी।"
+            "value" : "इसकी सभी सेवाओं में नया नाम आ जाएगा, और अगर यह नाम पहले से मौजूद है, तो दोनों श्रेणियाँ एक हो जाएँगी।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Semua layanan di dalamnya mendapat nama baru. Nama yang sudah kamu pakai akan menggabungkan keduanya."
+            "value" : "Semua layanannya ikut berubah; jika nama itu sudah kamu pakai, keduanya digabungkan."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tutti i suoi servizi prendono il nuovo nome. Un nome che usi già unisce le due."
+            "value" : "I suoi servizi si aggiornano; se usi già quel nome, le due si uniscono."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Todos os serviços dela recebem o novo nome. Um nome que você já usa junta as duas."
+            "value" : "Os serviços dela mudam junto; se você já usa esse nome, as duas viram uma só."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Todos os serviços dela ficam com o novo nome. Um nome que já usa junta as duas."
+            "value" : "Os serviços dela mudam também; se já usar esse nome, as duas juntam-se numa só."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "İçindeki tüm hizmetler yeni adı alır. Zaten kullandığınız bir ad, iki kategoriyi birleştirir."
+            "value" : "İçindeki tüm hizmetler yeni adı alır; bu adı zaten kullanıyorsanız iki kategori birleşir."
           }
         }
       }
@@ -245114,91 +245114,91 @@
       }
     },
     "services.link.categories.subtitle" : {
-      "comment" : "Services screen: line under 'Categories', says what she can do on that screen.",
+      "comment" : "Services screen: short line under 'Categories', next to the Add-ons and Products lines; says what she does on that screen. 'them' = her service categories (they are made in the service form, so only rename and delete live there).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "إعادة تسمية فئات الخدمات أو حذفها"
+            "value" : "إعادة التسمية أو الحذف"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Benenne die Kategorien deiner Leistungen um oder lösche sie"
+            "value" : "Benenne sie um oder lösche sie"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rename or delete the categories of your services"
+            "value" : "Rename or delete them"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rename or delete the categories of your services"
+            "value" : "Rename or delete them"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cambia el nombre o elimina las categorías de tus servicios"
+            "value" : "Cámbiales el nombre o elimínalas"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cambia el nombre o elimina las categorías de tus servicios"
+            "value" : "Cámbiales el nombre o elimínalas"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cambia el nombre o elimina las categorías de tus servicios"
+            "value" : "Cámbiales el nombre o elimínalas"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Renommez ou supprimez les catégories de vos prestations"
+            "value" : "Renommez-les ou supprimez-les"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "अपनी सेवाओं की श्रेणियों का नाम बदलें या उन्हें हटाएँ"
+            "value" : "नाम बदलें या हटाएँ"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ganti nama atau hapus kategori layananmu"
+            "value" : "Ganti nama atau hapus kategori"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rinomina o elimina le categorie dei tuoi servizi"
+            "value" : "Rinominale o eliminale"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Renomeie ou exclua as categorias dos seus serviços"
+            "value" : "Renomeie ou exclua categorias"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mude o nome ou elimine as categorias dos seus serviços"
+            "value" : "Mude o nome ou elimine categorias"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hizmetlerinizin kategorilerini yeniden adlandırın veya silin"
+            "value" : "Yeniden adlandırın veya silin"
           }
         }
       }

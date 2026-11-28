@@ -27,7 +27,7 @@ private struct FieldOptionDeletionDialog<Item: Identifiable>: ViewModifier {
             message: { _ in
                 Text(LocalizedStringResource(
                     "recordTemplate.option.delete.message",
-                    defaultValue: "The next visits stop offering it. Records already written keep their words."
+                    defaultValue: "It won't show in new visits; saved records keep it."
                 ))
             },
             confirm: DeletionConfirm(

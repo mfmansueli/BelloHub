@@ -40,11 +40,13 @@ final class AccountUITests: XCTestCase {
         app.tapButton("languageRegion.saveButton")
         XCTAssertTrue(app.element("languageRegion.savedNotice").waitToExist(timeout: 5))
 
-        // The page languages: German is her language now and cannot be switched off; Portuguese left.
-        app.bringIntoView(app.switches["languageRegion.pageLanguage.de"])
-        XCTAssertEqual(app.switches["languageRegion.pageLanguage.de"].value as? String, "1")
-        XCTAssertFalse(app.switches["languageRegion.pageLanguage.de"].isEnabled)
-        XCTAssertEqual(app.switches["languageRegion.pageLanguage.pt-BR"].value as? String, "0")
+        // The page languages (a pushed list, D108): German is her language now, ticked, and a tap leaves it on;
+        // Portuguese left with the region.
+        app.tapButton("languageRegion.pageLanguagesRow")
+        let german = app.choiceRow("languageRegion.pageLanguage.de")
+        german.tap()
+        XCTAssertTrue(german.isSelected, "her language stays on the page")
+        XCTAssertFalse(app.choiceRow("languageRegion.pageLanguage.pt-BR").isSelected)
     }
 
     /// ENTRY-04: the delete offer step says how many online visits deleting would cancel (their clients are e-mailed),
