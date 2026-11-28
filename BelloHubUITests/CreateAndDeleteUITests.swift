@@ -162,6 +162,7 @@ final class CreateAndDeleteUITests: XCTestCase {
         swipeDelete(row, prefix: prefix, in: app, screenshot: "product-swipe")
         app.tapButton("products.deleteConfirmButton")
         XCTAssertTrue(row.waitToVanish(timeout: 5), "the product left the list")
+        endSearch(in: app)
         app.tapButton(prefix + "doneButton")
         XCTAssertTrue(productsRow.waitToExist(timeout: 5))
         XCTAssertFalse(productsRow.label.contains("Peptide Serum UI"), productsRow.label)
@@ -198,6 +199,7 @@ final class CreateAndDeleteUITests: XCTestCase {
         XCTAssertTrue(confirm.waitToExist(timeout: 5), "no delete question")
         confirm.tap()
         XCTAssertTrue(row.waitToVanish(timeout: 5), "the answer left the list")
+        endSearch(in: app)
         app.tapButton(prefix + "doneButton")
         XCTAssertTrue(answersRow.waitToExist(timeout: 5))
         XCTAssertFalse(answersRow.label.contains("Glass Skin UI"), answersRow.label)
@@ -295,6 +297,12 @@ final class CreateAndDeleteUITests: XCTestCase {
         guard field.waitToExist(timeout: 2) else { return }
         field.tap()
         field.typeText(text)
+    }
+
+    /// Closes an active search, which hides the bar's Done and Back while it is open.
+    private func endSearch(in app: XCUIApplication) {
+        let close = app.buttons.matching(NSPredicate(format: "label IN %@", ["Cancel", "Close"])).firstMatch
+        if close.waitToExist(timeout: 2), close.isHittable { close.tap() }
     }
 
     /// Leaving a form with changes asks first; this test means to leave.
