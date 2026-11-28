@@ -39,6 +39,7 @@
         "MoreAuditUITests",
         "OnboardingAuditUITests",
         "RecordAuditUITests",
+        "RowLayoutAuditUITests",
         "ServicesAuditUITests",
         "ServicesUITests/testMovingAServiceWithTheLongPressMenuKeepsTheOrder()",
         "TimeZoneNoticeAuditUITests",

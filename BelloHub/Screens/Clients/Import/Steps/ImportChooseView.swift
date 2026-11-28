@@ -16,7 +16,6 @@ struct ImportChooseView: View {
     let term: ClientTerm
     @Environment(\.locale) private var locale
 
-
     var body: some View {
         List {
             if viewModel.readyEntries.isEmpty {
