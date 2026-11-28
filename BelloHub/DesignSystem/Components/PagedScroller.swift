@@ -32,7 +32,22 @@ struct PagedScroller<ID: Hashable, Page: View>: View {
         self.page = page
     }
 
+    /// Whether a swipe is under way; a change of size re-centres the page only while nothing moves.
+    @State private var isScrolling = false
+
     var body: some View {
+        ScrollViewReader { proxy in
+            scroller
+                // A change of the space it is given (a menu or a popover over the screen on the iPhone SE) left the
+                // lazy stack on a page a year away, without a scroll to report it: the page shown is set again.
+                .onGeometryChange(for: CGSize.self, of: { $0.size }, action: { _, _ in
+                    guard !isScrolling, let position else { return }
+                    proxy.scrollTo(position, anchor: .center)
+                })
+        }
+    }
+
+    private var scroller: some View {
         ScrollView(.horizontal) {
             LazyHStack(spacing: 0) {
                 ForEach(pages, id: \.self) { id in
@@ -49,6 +64,7 @@ struct PagedScroller<ID: Hashable, Page: View>: View {
         .scrollPosition(id: $position, anchor: .center)
         .scrollIndicators(.hidden)
         .onScrollPhaseChange { _, phase in
+            isScrolling = phase != .idle
             guard phase == .idle, let position else { return }
             onSettle(position)
         }

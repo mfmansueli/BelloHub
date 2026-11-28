@@ -37,8 +37,8 @@ struct CalendarHeader: View {
             CalendarMonthButton(day: day, mode: mode, formatters: formatters, onChoose: onChooseDay, onStep: onStep)
                 .padding(.horizontal, Spacing.gutter)
                 // Its 44 pt target reaches up under the title, where the line reads as the title's subtitle.
-                .padding(.top, -Spacing.sm)
-                .padding(.bottom, -Spacing.xs)
+                .padding(.top, -Spacing.md)
+                .padding(.bottom, -Spacing.sm)
             SegmentedChoiceRow(
                 title: "calendar.mode.label", selection: $mode, options: CalendarViewModel.Mode.allCases,
                 label: { modeTitle($0) }, identifier: "calendar.modePicker", titleStyle: .menuOnly
