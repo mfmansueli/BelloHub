@@ -509,6 +509,9 @@ id *Periksa penyimpanan iPhone kamu*, never *Cek*, and failures *tidak bisa*; es
   Gesundheitsangaben, data kesehatan, स्वास्थ्य की जानकारी, البيانات الصحية), never the bare noun next to *notes*.
 - A worked example of a setting never calques *With 2 hours*: de *Bei 2 Stunden*, fr *Avec un préavis de 2 heures*,
   tr *2 saat seçiliyse*, id *Jika 2 jam*, ar *بمهلة ساعتين*.
+- *In neutral words* (a note about a client) is *em termos neutros*, *en términos neutros* (es-MX *neutrales*), *in
+  termini neutri*, *en termes neutres*; Turkish *saved* is *saklanır*, never *saklı* next to *gizli* (hidden and
+  secret).
 
 **Portuguese, Spanish, Italian, French.**
 - es, es-MX, it: a subjectless description never starts with a verb whose third person is also the tú/tu imperative
