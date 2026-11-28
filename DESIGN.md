@@ -565,7 +565,7 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
 
 ### Changes from the prototype (S10, account and settings)
 
-- **7.1 Account**: no photo (initials stand in) and no "Change photo" sheet; the email is not editable (the session has
+- **7.1 Account**: her photo is the circle at the top (`EditablePhotoAvatar`, PHOTO-1); while the booking page shows it (D109) one `FooterNote` line under the circle says "This photo also shows on your booking page." (`account.photoOnPageNote`). The email is not editable (the session has
   no email); no city field (the region row covers it). Sign out moved here from More; Delete account is a sheet that
   offers the export first, then asks "Delete everything?", then shows a done screen (the server answers first, D44).
 - **7.3 Plan**: no trial lines (D33/D42); two price cards (yearly highlighted and chosen by default, the saving read
@@ -640,6 +640,7 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
 
 ### Avatar photos (PHOTO-1, 2026-11-28, `docs/agent-notes/w5-photo.md`)
 
+- **On her booking page (WEB-1, D109):** the booking page settings have a "Your photo" section with one switch, "Show my photo on my booking page" (`bookingSettings.photoSwitch`, on by default): her own avatar photo shows in the page's circles (96 pt hero, 44 pt headers, 32 pt confirmation) instead of her initials. A client's photo never goes there.
 - **Changing a photo (owner, 2026-11-28):** always a tap on the circle itself, through `EditablePhotoAvatar` (`Screens/Shared/Avatar`): Quick access, More's profile card, Account, the client record and Edit client. The menu: View photo (when there is one), Choose from library, Take photo, Remove photo. No badge, no separate row or note.
 
 - **Where:** every circle that shows her or a client in the vault is `PhotoAvatar(name:ownerID:size:)`: the photo when
