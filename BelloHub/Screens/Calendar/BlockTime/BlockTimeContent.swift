@@ -92,8 +92,7 @@ struct BlockTimeContent: View {
     private var editing: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
-                Text("blockTime.intro")
-                    .font(Typography.body).foregroundStyle(Palette.ink2)
+                ScreenIntro("blockTime.intro")
                     .padding(.top, Spacing.sm)
                 if let message = viewModel.errorMessage {
                     ErrorNotice(message: message, actionTitle: "scheduling.tryAgain") { viewModel.load() }

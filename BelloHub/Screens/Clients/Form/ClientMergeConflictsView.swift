@@ -16,9 +16,7 @@ struct ClientMergeConflictsView: View {
     var body: some View {
         Form {
             Section {
-                Text("clientMerge.conflicts.intro")
-                    .font(Typography.meta)
-                    .foregroundStyle(Palette.ink2)
+                ScreenIntro("clientMerge.conflicts.intro")
                     .listRowBackground(Color.clear)
                     .accessibilityIdentifier("clientMerge.conflicts.intro")
             }

@@ -24,7 +24,7 @@ struct RestoreKeySheet: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: Spacing.lg) {
-                    Text("restoreKey.subtitle").font(Typography.body).foregroundStyle(Palette.ink2)
+                    ScreenIntro("restoreKey.subtitle")
                     editor
                     if let issue = viewModel.issue {
                         ErrorNotice(message: issueText(issue)).accessibilityIdentifier("restoreKey.error")

@@ -122,7 +122,7 @@ struct RecordTemplateContentView: View {
         return Section {
             Text(spoken: LocalizedStringResource(
                 "recordTemplate.subtitle",
-                defaultValue: "What you want to remember about each \(term). Start with these and adjust any time."
+                defaultValue: "What you want to remember about each \(term)."
             ), locale: locale)
                 .font(Typography.body).foregroundStyle(Palette.ink2)
                 .listRowBackground(Color.clear)

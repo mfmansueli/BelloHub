@@ -65,7 +65,7 @@ struct IncidentContentView: View {
     private var form: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.lg) {
-                Text("incident.intro").font(Typography.meta).foregroundStyle(Palette.ink2)
+                ScreenIntro("incident.intro")
                 if let message = viewModel.saveErrorMessage {
                     ErrorNotice(
                         message: message, actionTitle: "recordHistory.error.dismiss",
@@ -223,7 +223,7 @@ struct IncidentContentView: View {
                     .accessibilityIdentifier("incident.saved.title")
                 Text(spoken: LocalizedStringResource(
                     "incident.saved.message",
-                    defaultValue: "\(name)'s record now has this note, with today's date and time."
+                    defaultValue: "Added to \(name)'s record with today's date and time."
                 ), locale: locale)
                     .font(Typography.meta).foregroundStyle(Palette.ink2)
                 Button {

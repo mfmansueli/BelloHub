@@ -95,7 +95,7 @@ final class AvailabilityViewModel {
         } catch {
             errorMessage = String(interface: LocalizedStringResource(
                 "availability.error.load",
-                defaultValue: "We could not read your availability. Check that your iPhone is unlocked and try again."
+                defaultValue: "Couldn't open your availability. Unlock your iPhone and try again."
             ))
         }
     }
@@ -280,7 +280,7 @@ final class AvailabilityViewModel {
             saveErrorMessage = message == SettingsToastText.saveFailed
                 ? String(interface: LocalizedStringResource(
                     "bookingSetup.error.save",
-                    defaultValue: "We could not save this change. Check that your iPhone has space and try again."
+                    defaultValue: "Couldn't save this change. Check your iPhone's storage and try again."
                 ))
                 : message
         }

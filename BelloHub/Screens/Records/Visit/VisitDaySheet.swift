@@ -24,9 +24,7 @@ struct VisitDaySheet: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: Spacing.lg) {
-                    Text(viewModel.visitDayNeedsReason ? "visitDay.introLocked" : "visitDay.intro")
-                        .font(Typography.meta)
-                        .foregroundStyle(Palette.ink2)
+                    ScreenIntro(viewModel.visitDayNeedsReason ? "visitDay.introLocked" : "visitDay.intro")
                     DatePicker(selection: $day, in: ...Date(), displayedComponents: [.date, .hourAndMinute]) {
                         Text("visitDay.picker")
                     }

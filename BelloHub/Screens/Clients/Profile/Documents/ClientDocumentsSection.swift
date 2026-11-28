@@ -70,8 +70,6 @@ struct ClientDocumentsSection: View {
                 ForEach(forms) { form in formRow(form) }
             }
         }
-        FooterNote(text: "clientRecord.documents.fromClient.note", icon: .info)
-            .padding(.top, Spacing.sm)
     }
 
     private var photos: [Photo] { timeline.visits.flatMap(\.photos) + timeline.unlinkedPhotos }

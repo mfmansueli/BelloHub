@@ -142,7 +142,7 @@ final class RecordTemplateViewModel {
         } catch {
             errorMessage = String(interface: LocalizedStringResource(
                 "recordTemplate.error.load",
-                defaultValue: "We could not read your record fields. Check that your iPhone is unlocked and try again."
+                defaultValue: "Couldn't open your record fields. Unlock your iPhone and try again."
             ))
         }
     }
@@ -169,7 +169,7 @@ final class RecordTemplateViewModel {
             servicesErrorMessage = String(interface: LocalizedStringResource(
                 "recordTemplate.error.services",
                 defaultValue: """
-                    We could not read your services, so a field cannot be limited to some of them right now. Try again.
+                    We could not read your services, so fields can't be limited to some of them for now.
                     """
             ))
         }
@@ -379,7 +379,7 @@ extension RecordTemplateViewModel {
     static var saveFailure: String {
         String(interface: LocalizedStringResource(
             "recordTemplate.error.save",
-            defaultValue: "We could not save this change. Check that your iPhone has space and try again."
+            defaultValue: "Couldn't save this change. Check your iPhone's storage and try again."
         ))
     }
 

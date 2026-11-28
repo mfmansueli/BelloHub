@@ -23,14 +23,13 @@ struct ExportAllContentView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.lg) {
-                Text("export.subtitle").font(Typography.body).foregroundStyle(Palette.ink2)
                 if let message = viewModel.errorMessage {
                     ErrorNotice(message: message).accessibilityIdentifier("export.error")
                 }
                 include
                 delivery
                 if viewModel.fileURL == nil { prepareButton } else { ready }
-                FooterNote(text: "export.footer", icon: .lock)
+                FooterNote(text: "export.footer.keepSafe", icon: .lock)
             }
             .padding(.horizontal, Spacing.gutter)
             .padding(.top, Spacing.md)

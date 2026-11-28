@@ -27,7 +27,7 @@ struct RecoveryKeyContentView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.lg) {
-                Text("recoveryKey.subtitle").font(Typography.body).foregroundStyle(Palette.ink2)
+                ScreenIntro("recoveryKey.subtitle")
                 notices
                 wordsCard
                 if viewModel.isRevealed { exportRows }
@@ -73,8 +73,9 @@ struct RecoveryKeyContentView: View {
                 }
             }
             wordsGrid
-            Text(viewModel.isRevealed ? "recoveryKey.words.revealedNote" : "recoveryKey.words.maskedNote")
-                .font(Typography.footnote).foregroundStyle(Palette.ink2)
+            if viewModel.isRevealed {
+                Text("recoveryKey.words.revealedNote").font(Typography.footnote).foregroundStyle(Palette.ink2)
+            }
         }
         .padding(Spacing.md)
         .belloCard()
@@ -115,8 +116,7 @@ struct RecoveryKeyContentView: View {
             .disabled(fileURL == nil)
             .accessibilityIdentifier("recoveryKey.saveToFilesButton")
             Button { viewModel.printKey(locale: locale) } label: {
-                MoreRow(icon: .print, tint: .peach, title: Text("recoveryKey.print"),
-                        subtitle: Text("recoveryKey.print.subtitle"))
+                MoreRow(icon: .print, tint: .peach, title: Text("recoveryKey.print"))
             }
             .accessibilityIdentifier("recoveryKey.printButton")
         }

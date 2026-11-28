@@ -26,16 +26,14 @@ struct MoveRefusedNotice: View {
             return LocalizedStringResource(
                 "appointment.moveRefused.timeTaken",
                 defaultValue: """
-                \(attempted) was already booked online, so the visit stays at \(current). Choose another time or \
-                message the client.
+                \(attempted) was already booked online, so the visit stays at \(current).
                 """
             )
         case .refused:
             return LocalizedStringResource(
                 "appointment.moveRefused.refused",
                 defaultValue: """
-                Your booking page did not accept the move to \(attempted), so the visit stays at \(current). \
-                Choose another time or message the client.
+                Your booking page didn't accept the move to \(attempted), so the visit stays at \(current).
                 """
             )
         }

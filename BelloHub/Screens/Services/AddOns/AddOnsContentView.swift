@@ -69,8 +69,7 @@ struct AddOnsContentView: View {
     private var list: some View {
         List {
             Section {
-                Text("addOns.subtitle")
-                    .font(Typography.body).foregroundStyle(Palette.ink2)
+                ScreenIntro("addOns.subtitle")
                     .listRowBackground(Color.clear)
                     .listRowSeparator(.hidden)
                     .listRowInsets(EdgeInsets(top: 0, leading: Spacing.sm, bottom: Spacing.sm, trailing: Spacing.sm))
@@ -119,7 +118,7 @@ struct AddOnsContentView: View {
                     title: Text(spoken: LocalizedStringResource(
                         "addOns.limitNotice",
                         defaultValue: """
-                        Your booking page offers only the first \(PublishPayloads.addOnsLimit) add-ons that are on. \
+                        Your page offers only the first \(PublishPayloads.addOnsLimit). \
                         Drag the ones you want to the top.
                         """
                     ), locale: locale)

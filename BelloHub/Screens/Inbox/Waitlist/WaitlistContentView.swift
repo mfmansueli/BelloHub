@@ -26,8 +26,7 @@ struct WaitlistContentView: View {
             let board = viewModel.board(now: context.date)
             ScrollView {
                 VStack(alignment: .leading, spacing: Spacing.lg) {
-                    Text(board.openTime == nil ? "waitlist.subtitle.none" : "waitlist.subtitle")
-                        .font(Typography.body).foregroundStyle(Palette.ink2)
+                    ScreenIntro(board.openTime == nil ? "waitlist.subtitle.none" : "waitlist.subtitle")
                     if let text = viewModel.shareText {
                         ShareFallbackCard(text: text, identifier: "waitlist.shareFallback")
                     }

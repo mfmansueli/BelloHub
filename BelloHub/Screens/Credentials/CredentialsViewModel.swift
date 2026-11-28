@@ -251,14 +251,14 @@ final class CredentialsViewModel {
     private static var loadFailure: String {
         String(interface: LocalizedStringResource(
             "credentials.error.load",
-            defaultValue: "We could not read your credentials. Check that your iPhone is unlocked and try again."
+            defaultValue: "Couldn't open your credentials. Unlock your iPhone and try again."
         ))
     }
 
     private static var saveFailure: String {
         String(interface: LocalizedStringResource(
             "credentials.error.save",
-            defaultValue: "We could not save this change. Check that your iPhone has space and try again."
+            defaultValue: "Couldn't save this change. Check your iPhone's storage and try again."
         ))
     }
 }

@@ -24,7 +24,6 @@ struct IntegrationsContentView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.lg) {
-                Text("integrations.subtitle").font(Typography.body).foregroundStyle(Palette.ink2)
                 calendars
                 messaging
                 clients

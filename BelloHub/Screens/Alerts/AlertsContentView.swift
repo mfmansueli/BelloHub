@@ -66,9 +66,6 @@ struct AlertsContentView: View {
         ScrollView {
             TimelineView(.everyMinute) { context in
                 VStack(alignment: .leading, spacing: Spacing.row) {
-                    Text("alerts.subtitle")
-                        .font(Typography.body).foregroundStyle(Palette.ink2)
-                        .accessibilityIdentifier("alerts.subtitle")
                     NotificationPermissionNotice(
                         notice: viewModel.notice, onTurnOn: viewModel.turnOnNotifications,
                         onOpenSettings: viewModel.openSettings
@@ -89,6 +86,8 @@ struct AlertsContentView: View {
             .padding(.horizontal, Spacing.gutter)
             .padding(.bottom, Spacing.lg)
         }
+        // The tab's anchor for the UI tests, now that the screen has no intro line (COPY-1).
+        .accessibilityIdentifier("alerts.screen")
         .background(Palette.bg)
     }
 

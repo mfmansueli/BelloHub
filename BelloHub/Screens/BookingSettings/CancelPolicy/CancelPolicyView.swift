@@ -42,7 +42,6 @@ struct CancelPolicyView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.section) {
-                Text("cancelPolicy.subtitle").font(Typography.body).foregroundStyle(Palette.ink2)
                 InlineNotice(style: .info, title: "policy.fromBooking.note")
                     .accessibilityIdentifier("cancelPolicy.fromBookingNote")
                 if let message = viewModel.errorMessage {
@@ -122,7 +121,7 @@ struct CancelPolicyView: View {
     }
 
     private var afterWindow: some View {
-        SettingsSection(title: "cancelPolicy.after.title", subtitle: "cancelPolicy.after.subtitle") {
+        SettingsSection(title: "cancelPolicy.after.title") {
             Text("cancelPolicy.cancelling").font(Typography.bodyStrong).foregroundStyle(Palette.ink)
                 .accessibilityAddTraits(.isHeader)
             ChoiceCard(

@@ -24,7 +24,6 @@ struct AISettingsContentView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.lg) {
-                Text("aiSettings.subtitle").font(Typography.meta).foregroundStyle(Palette.ink2)
                 whereItRuns
                 howItWorks
                 settings
@@ -148,7 +147,6 @@ struct AISettingsContentView: View {
         Toggle(isOn: .constant(viewModel.preferences.reviewRequired)) {
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text("aiSettings.review.title").font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                Text("aiSettings.review.detail").font(Typography.meta).foregroundStyle(Palette.ink2)
                 Text("aiSettings.review.locked").font(Typography.metaStrong).foregroundStyle(Palette.ink2)
             }
         }

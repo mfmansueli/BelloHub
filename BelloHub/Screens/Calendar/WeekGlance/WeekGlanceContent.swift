@@ -216,7 +216,6 @@ struct WeekGlanceContent: View {
                     }
                 }
             }
-            FooterNote(text: "weekGlance.footer", icon: .info).padding(.top, Spacing.row)
         }
     }
 }

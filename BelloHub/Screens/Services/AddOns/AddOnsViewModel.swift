@@ -185,14 +185,14 @@ final class AddOnsViewModel {
     private static var loadFailure: String {
         String(interface: LocalizedStringResource(
             "addOns.error.load",
-            defaultValue: "We could not read your add-ons. Check that your iPhone is unlocked and try again."
+            defaultValue: "Couldn't open your add-ons. Unlock your iPhone and try again."
         ))
     }
 
     private static var saveFailure: String {
         String(interface: LocalizedStringResource(
             "addOns.error.save",
-            defaultValue: "We could not save this change. Check that your iPhone has space and try again."
+            defaultValue: "Couldn't save this change. Check your iPhone's storage and try again."
         ))
     }
 }

@@ -24,8 +24,7 @@ struct QuickRepliesContentView: View {
     var body: some View {
         List {
             Section {
-                Text("quickReplies.subtitle")
-                    .font(Typography.body).foregroundStyle(Palette.ink2)
+                ScreenIntro("quickReplies.subtitle")
                     .listRowBackground(Color.clear)
                     .listRowSeparator(.hidden)
                     // A little inset: at none the first letter of a wrapped line is clipped by the list's edge.

@@ -20,9 +20,7 @@ struct FormTemplatesContentView: View {
     var body: some View {
         ScrollView {
             StaggeredStack(spacing: Spacing.md) {
-                Text("formTemplates.subtitle")
-                    .font(Typography.body)
-                    .foregroundStyle(Palette.ink2)
+                ScreenIntro("formTemplates.subtitle")
                     .accessibilityIdentifier("formTemplates.subtitle")
                 content
             }

@@ -103,7 +103,7 @@ final class WeekGlanceViewModel {
         } catch {
             errorMessage = String(interface: LocalizedStringResource(
                 "weekGlance.error.load",
-                defaultValue: "We could not read your week. Check that your iPhone is unlocked and try again."
+                defaultValue: "Couldn't open your week. Unlock your iPhone and try again."
             ))
         }
     }

@@ -253,7 +253,8 @@ Generic, no business rules, in `DesignSystem/Components/` (and `Styles/`, `Backg
 | `SheetHeader` | Title, subtitle, the round system-glass close button (optional `closeIdentifier`), for native sheets that have no navigation bar |
 | `BelloTextField` | 52 pt, radius 14, `sunken`, `.fieldBorder(focused:error:)` (the field's own border: 1.5 pt `fieldBorder`, 2 pt `roseText` while focused, coral on error; no second ring), error text; `isSensitive` turns off autocorrection; `identifier` goes on the text field itself |
 | `InlineNotice` | `.safety` (coral), `.info` (sage), `.warning` (amber) |
-| `Skeleton`, `OfflineBanner`, `FooterNote`, `SuccessSeal` | See Motion for the seal |
+| `Skeleton`, `OfflineBanner`, `SuccessSeal` | See Motion for the seal |
+| `ScreenIntro`, `SettingsSection`, `FooterNote` | The three homes of secondary text (COPY-1, see Secondary text): the one short line under a screen's or a sheet's title; a titled block (20/600 heading, an optional one-line subtitle, then the content) for screens that are stacks of chips and cards rather than lists; a quiet note with its icon under a form or a list. All three in `footnote` `ink2` |
 | `MenuRow` (`Screens/Shared/Fields`, w5-axf2; it reads `SpokenLabel`) | A native menu picker whose whole row is the button: title (`bodyStrong` `ink` by default), the chosen value (`body` `roseText`, or `bodyStrong` `ink` when `showsTitle` is off inside a `LabeledFieldRow`) and the up-down chevrons, at least 56 pt high; title and value share the line only while both fit whole, otherwise the value goes under the title, left-aligned (`LabelValueLayout`, ROW-1). Every label + menu pair uses it: a `.pickerStyle(.menu)` outside it fails the build (`check-ui-patterns.py` rule 4). The choices are the system menu with its check mark. Spoken and Voice Control name: the title, then the value as shown ("Lock after, 1 minute"). Every settings, record, import and treatment-flow menu uses it (`MenuPickerRow` too), never the system's 34 pt menu capsule (F2-09, F2-16, F2-18) |
 | `ChoiceLink` + `ChoiceRow` (`Screens/Shared/Choice`, D108) | The row of a choice made on its own screen: title (`bodyStrong` `ink`), the current choice (`body` `roseText`, or "Choose" / "None" in `ink2`) at the trailing end, the forward chevron (`ink3`; `chevron.forward` already points the reading way, so the row does not flip it); `leading` takes the client's avatar. At least 56 pt (44 pt as `isListRow` inside a native `Form`, which draws its own chevron); title and value on `LabelValueLayout` (ROW-1, D110): side by side only while both fit whole on one line, otherwise the value under the title, in any language and at any text size. One element: "Client, Maria Silva, button" |
 | `ChoiceListView` (`Screens/Shared/Choice`, D108) | The list a `ChoiceLink` pushes: inset grouped `List` on `bg`, rows on `surface`; "New …" first (`AddRowLabel`), an optional "None" row, each option with an optional line under it and the avatar for clients; the chosen ones in `bodyStrong` with a `roseText` check mark and the selected trait. System search from 8 options (`ChoiceSearch`), `ContentUnavailableView.search` when nothing matches; loading, error and empty (with the add action) from `ScreenStateView` |
@@ -403,6 +404,40 @@ a `Spacer` beside text in an `HStack` outside the shared rows (rule 5). Regressi
 a long name at 375 pt (default, AX3, AX5, Arabic), "Fuso horário do negócio", "Região do negócio" beside "Itália".
 Exception: the calendar timeline's visit blocks keep one line, because their height is the visit's length; the day
 list at the accessibility sizes shows every word.
+
+### Secondary text (COPY-1, D111, owner 2026-11-28)
+
+The owner, on More > Language and region: "the descriptions are too long and the app looks cluttered; make it lighter
+and still say what's needed." Every line that explains rather than acts (a screen intro, a section subtitle, a footer
+or note, a dialog message, an empty state's line) follows one style and six rules; the bellohub-copywriter writes the
+words to them (`.claude/agents/bellohub-copywriter.md`, "Secondary text").
+
+**One style.** Screen and sheet intros (`ScreenIntro`), section subtitles (`SettingsSection`'s `subtitle`) and
+footers (`FooterNote`) render in `Typography.footnote` (DM Sans 13 pt, scaled by Dynamic Type) in `Palette.ink2`,
+only through those components: no screen sets a size or color for them. That is the footer size of iOS's own grouped
+lists, a step under the 15 pt row labels and the 20 pt section titles, so the controls carry the screen and the
+explanation stays quiet. ink2 on `bg`, `surface` and `sunken` is measured by the contrast tests (4.5:1 or more, with
+and without Increase Contrast).
+
+**Six rules.**
+1. A screen intro only if the title can't carry it; otherwise none. At most one short line.
+2. A section subtitle only when it adds what the title doesn't say; one line at the default size on an iPhone 15 Pro
+   in pt-BR (about 56 characters in English; the other languages within about 30 % of that). It never repeats the
+   title and never says "this" or "here you can".
+3. Footers and notes keep only consequences that matter (money, privacy, clinical safety, something irreversible, a
+   surprise), in one sentence. An edge case is cut.
+4. Information about privacy, clinical data, money, deletion or anything irreversible is shortened, never dropped.
+   Legal texts, the App Store, push and the messages she sends to clients are outside these rules.
+5. Plain words; nothing the control already shows (the toggle's title, the picker's value, the button); each
+   language in its own native form, not a literal translation.
+6. An empty state is a title, one short line and the action.
+
+**Measured.** One line is 353 pt (393 pt minus the two 20 pt gutters) at 13 pt: about 56 characters in English and 52
+in pt-BR. `SecondaryTextFitTests` measures every section subtitle and screen intro with the real font in every
+localization: one line in en and pt-BR, at most 1.3 lines in the others (Arabic and Hindi, drawn in the system
+fallback fonts, are checked by the screenshots). `scripts/check-strings.sh` fails when a `ScreenIntro` or a
+`SettingsSection` subtitle key in `Screens/` is missing from that test's list. `SecondaryTextAuditUITests`
+photographs the screens it touched in pt-BR, en and de.
 
 ### Design Catalog (DEBUG)
 

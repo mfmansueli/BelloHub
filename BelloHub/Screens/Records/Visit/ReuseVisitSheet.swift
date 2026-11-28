@@ -27,9 +27,7 @@ struct ReuseVisitSheet: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: Spacing.lg) {
-                    Text("reuseVisit.intro")
-                        .font(Typography.meta)
-                        .foregroundStyle(Palette.ink2)
+                    ScreenIntro("reuseVisit.intro")
                     let offered = VisitReuse.offeredParts(of: record)
                     if offered.isEmpty {
                         Text("reuseVisit.nothing")

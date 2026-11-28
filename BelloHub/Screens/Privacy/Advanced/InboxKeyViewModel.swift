@@ -58,7 +58,7 @@ final class InboxKeyViewModel {
         default:
             String(interface: LocalizedStringResource(
                 "privacy.inboxKey.replace.failed",
-                defaultValue: "Your form key could not be replaced and did not change. Try again in a moment."
+                defaultValue: "The form key wasn't replaced. Try again in a moment."
             ))
         }
     }

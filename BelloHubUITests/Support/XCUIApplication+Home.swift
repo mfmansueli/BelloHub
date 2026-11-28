@@ -23,7 +23,7 @@ extension XCUIApplication {
         let tab = tab(3)
         XCTAssertTrue(tab.waitToExist(timeout: 5), "no Alerts tab")
         tab.tap()
-        XCTAssertTrue(element("alerts.subtitle").waitToExist(timeout: 10), "Alerts did not open")
+        XCTAssertTrue(element("alerts.screen").waitToExist(timeout: 10), "Alerts did not open")
     }
 
     /// The elements of a family (`home.visit.`, `reminders.send.`): a test does not know the ids of the seeded data.

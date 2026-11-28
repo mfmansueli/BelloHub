@@ -37,6 +37,22 @@ docs/strings/glossary.csv (the single source of product terms: one term, one tra
    not a translation of the English. Brazil and Europe are the first markets. Keep placeholders, plural variants and
    format specifiers exactly; respect the length of navigation titles and buttons.
 
+## Secondary text (COPY-1, owner 2026-11-28; DESIGN.md "Secondary text")
+The owner found the descriptions too long: the app has to read light and still say what's needed. Every line that
+explains rather than acts follows these rules; an intro, a subtitle or a footer is the exception, not the default.
+1. **Screen intro** only if the title can't carry it; otherwise none. At most one short line.
+2. **Section subtitle** only when it adds what the title doesn't say; one line at the default size on an iPhone 15 Pro
+   in pt-BR (about 56 characters in English; the other languages within about 30 %). Never repeat the title; no
+   "this", no "here you can". `SecondaryTextFitTests` measures it.
+3. **Footers and notes**: only consequences that matter (money, privacy, clinical safety, something irreversible, a
+   surprise), in one sentence. An edge case is cut.
+4. **Never drop** privacy, clinical data, money, deletion or anything irreversible: shorten it. Legal texts, the App
+   Store, push and the messages she sends to clients follow their own rules.
+5. **Plain words**, nothing the control already shows (the toggle's title, the picker's value, the button); native
+   form in each language.
+6. **Empty states**: a title, one short line, the action. Dialog messages: the consequence in one short sentence (the
+   title already asks the question). Errors: what happened and the way out, in one sentence.
+
 ## Where the words live
 - App: batch files Config/Locale/strings/<batch>.json (rows: key, developer comment, then one value per language in the
   file's order). Merge with `python3 scripts/merge-strings.py` (add `--prune` when keys were removed); es-419 and en-GB

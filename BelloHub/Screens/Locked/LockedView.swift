@@ -77,7 +77,7 @@ struct LockedView: View {
                     .multilineTextAlignment(.center)
                     .accessibilityAddTraits(.isHeader)
                     .accessibilityIdentifier("locked.title")
-                Text("locked.subtitle").font(Typography.meta).foregroundStyle(Palette.ink2)
+                ScreenIntro("locked.subtitle")
                     .multilineTextAlignment(.center)
             }
             biometryTile

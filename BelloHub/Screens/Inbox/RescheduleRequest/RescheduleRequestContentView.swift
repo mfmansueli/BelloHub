@@ -60,7 +60,7 @@ struct RescheduleRequestContentView: View {
             VStack(alignment: .leading, spacing: Spacing.lg) {
                 Text(spoken: LocalizedStringResource(
                     "rescheduleRequest.subtitle",
-                    defaultValue: "\(name) asked to move a visit. The current time stays booked until you say yes."
+                    defaultValue: "\(name) asked to move a visit. Nothing changes until you say yes."
                 ), locale: locale)
                 .font(Typography.body).foregroundStyle(Palette.ink2)
                 RequestSummaryCard(
@@ -151,7 +151,7 @@ struct RescheduleRequestContentView: View {
             style: .info, title: Text("rescheduleRequest.closed.title"),
             message: Text(spoken: LocalizedStringResource(
                 "rescheduleRequest.closed.message",
-                defaultValue: "The visit was canceled or moved after \(name) asked, so there is nothing to answer."
+                defaultValue: "The visit was canceled or moved after \(name) asked."
             ), locale: locale)
         )
         .accessibilityIdentifier("rescheduleRequest.closed")
