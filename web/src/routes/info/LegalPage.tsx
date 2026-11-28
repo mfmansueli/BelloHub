@@ -3,7 +3,7 @@
 
 import type { JSX } from 'preact';
 
-import { Link } from '../../components/Button';
+import { LinkButton } from '../../components/Button';
 import { Footer, Screen, useDocumentTitle } from '../../components/Layout';
 import { LanguageChooser } from '../../components/LanguageSheet';
 import { LegalDocumentView } from '../../components/Legal';
@@ -29,7 +29,7 @@ export function LegalPage({ page }: { page: Exclude<InfoPage, 'help'> }): JSX.El
         <LegalDocumentView document={document} professionalName="Bello Hub" withTitle />
       </div>
       <p class="center">
-        <Link to="/" class="link-button">{t('landing.home')}</Link>
+        <LinkButton to="/" variant="link">{t('landing.home')}</LinkButton>
       </p>
       <InfoLinks current={page} />
       <Footer />

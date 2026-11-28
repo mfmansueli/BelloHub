@@ -122,6 +122,7 @@ final class PublishingService {
         retryTask = nil
         syncTask?.cancel()
         syncTask = nil
+        source.forget()
         userID = nil
         wantsOnline = false
         isLive = false

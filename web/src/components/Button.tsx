@@ -1,14 +1,33 @@
-// Buttons and links. One primary action per screen; destructive actions are never the visual primary.
+// Buttons and links, on the same four levels as the app (D107, DESIGN.md "Buttons"; one pattern for both, D109):
+// 1. primary, the brand action colour with the dark `on-action` label (white on the orange is under 4.5:1), at most one
+//    visible per screen or sheet; 2. secondary, the app's solid level (surface, ink label, field border), and `hero` for
+//    actions on the graphite hero; 3. tertiary (text only, full width) and `link` (text only, sized to its words);
+// 4. destructive, a neutral button with the coral label for the first step, and `destructiveConfirm` (the deepened red
+//    with a white label) only for the final confirmation. Destructive actions are never the visual primary.
 
 import type { ComponentChildren, JSX } from 'preact';
 
 import { navigate, routePath, type Route } from '../app/router';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'tertiary' | 'hero';
+export type ButtonVariant = 'primary' | 'secondary' | 'tertiary' | 'hero' | 'link' | 'destructive' | 'destructiveConfirm';
 
-function classes(variant: ButtonVariant, inline: boolean, extra?: string): string {
-  return ['btn', `btn-${variant}`, inline ? 'btn-inline' : '', extra ?? ''].filter(Boolean).join(' ');
+const VARIANT_CLASS: Record<ButtonVariant, string> = {
+  primary: 'btn btn-primary',
+  secondary: 'btn btn-secondary',
+  tertiary: 'btn btn-tertiary',
+  hero: 'btn btn-hero',
+  // The compact text level (the app's `belloLink`): no button frame, the underlined rose link, 44 px tall where it stands alone.
+  link: 'link-button',
+  destructive: 'btn btn-destructive',
+  destructiveConfirm: 'btn btn-destructive-confirm',
+};
+
+/** The class list of a level: the only way a screen gets a button look (no `btn` classes written by hand). */
+export function buttonClass(variant: ButtonVariant, inline = false, extra?: string): string {
+  return [VARIANT_CLASS[variant], inline && variant !== 'link' ? 'btn-inline' : '', extra ?? ''].filter(Boolean).join(' ');
 }
+
+const classes = buttonClass;
 
 interface ButtonProps {
   readonly variant?: ButtonVariant;
@@ -25,9 +44,12 @@ interface ButtonProps {
   readonly describedBy?: string;
   readonly testId?: string;
   readonly class?: string;
+  /** A button that shows and hides a region (a disclosure): its state and the region it controls. */
+  readonly expanded?: boolean;
+  readonly controls?: string;
 }
 
-export function Button({ variant = 'primary', inline = false, disabled = false, busy = false, onClick, onDisabledPress, children, id, type = 'button', describedBy, testId, class: extra }: ButtonProps): JSX.Element {
+export function Button({ variant = 'primary', inline = false, disabled = false, busy = false, onClick, onDisabledPress, children, id, type = 'button', describedBy, testId, class: extra, expanded, controls }: ButtonProps): JSX.Element {
   return (
     <button
       type={type}
@@ -36,6 +58,8 @@ export function Button({ variant = 'primary', inline = false, disabled = false, 
       aria-disabled={disabled || busy ? 'true' : undefined}
       aria-busy={busy ? 'true' : undefined}
       aria-describedby={describedBy}
+      aria-expanded={expanded === undefined ? undefined : expanded ? 'true' : 'false'}
+      aria-controls={controls}
       data-testid={testId}
       onClick={(event) => {
         if (disabled || busy) {

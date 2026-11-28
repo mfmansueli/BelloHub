@@ -31,10 +31,10 @@ export function PlaceCard({ location }: { readonly location: PublicLocation }): 
         </p>
       )}
       <p class="place-links">
-        <ExternalLink href={location.maps.apple} class="link-button" testId="map-apple">
+        <ExternalLink href={location.maps.apple} variant="link" testId="map-apple">
           {t('loc.appleMaps')}
         </ExternalLink>
-        <ExternalLink href={location.maps.google} class="link-button" testId="map-google">
+        <ExternalLink href={location.maps.google} variant="link" testId="map-google">
           {t('loc.googleMaps')}
         </ExternalLink>
       </p>

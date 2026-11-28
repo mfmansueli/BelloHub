@@ -8,6 +8,7 @@ import { useState } from 'preact/hooks';
 
 import type { Formatter } from '../lib/format';
 import { useT } from '../i18n';
+import { Button } from './Button';
 import { SlotList } from './Calendar';
 
 interface SlotChoicesProps {
@@ -30,9 +31,9 @@ export function SlotChoices({ slots, more, selected, formatter, onSelect, label,
     <div class="stack-sm">
       <SlotList slots={shown} selected={selected} formatter={formatter} onSelect={onSelect} label={label} taken={taken} />
       {!showsAll && more.length > 0 ? (
-        <button type="button" class="link-button slots-more" data-testid="show-all-times" onClick={() => { setOpen(true); }}>
+        <Button variant="link" class="slots-more" testId="show-all-times" onClick={() => { setOpen(true); }}>
           {t('bk4.showAll')}
-        </button>
+        </Button>
       ) : null}
     </div>
   );

@@ -77,8 +77,9 @@ test.describe('Arabic, right to left', () => {
   test('Arabic plural forms are used: one, two, few and many guests', async ({ page, slugFor }) => {
     await open(page, `/${slugFor('maria')}`);
     await page.getByTestId('service-brazilian').click();
-    await expect(page.getByTestId('guests-1')).toContainText('مرافق واحد');
-    await expect(page.getByTestId('guests-2')).toContainText('مرافقان');
+    // The guests are a segmented control (D109): the radio's label carries the words.
+    await expect(page.locator('label', { has: page.getByTestId('guests-1') })).toContainText('مرافق واحد');
+    await expect(page.locator('label', { has: page.getByTestId('guests-2') })).toContainText('مرافقان');
   });
 
   test('a booking confirmation shows the professional\'s name and times without scrambling the sentence', async ({ page, slugFor }) => {
