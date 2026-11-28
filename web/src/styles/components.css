@@ -104,7 +104,8 @@ summary { min-block-size: 44px; padding-block: 11px; box-sizing: border-box; cur
 .by { display: flex; align-items: center; justify-content: center; gap: 8px; margin-block-start: 28px; color: var(--ink-2); font-size: var(--fs-footnote); }
 .by svg { inline-size: 18px; block-size: 18px; }
 .by { flex-wrap: wrap; }
-.by-link { color: var(--ink-2); text-decoration: underline; text-underline-offset: 2px; min-block-size: 24px; display: inline-flex; align-items: center; }
+/* 44 px tall like every other control (interaction.spec): the brand line is not a sentence, so the inline exemption does not apply. */
+.by-link { color: var(--ink-2); text-decoration: underline; text-underline-offset: 2px; min-block-size: 44px; display: inline-flex; align-items: center; }
 .bm-bg { fill: var(--brand-mark); }
 .bm-fg { stroke: var(--ivory); }
 .bm-dot { fill: var(--rose); }
@@ -151,10 +152,12 @@ fieldset { border: 0; padding: 0; margin: 0; min-inline-size: 0; }
 .option .price { font-weight: 600; font-size: var(--fs-callout); text-align: end; }
 
 /* Yes/No and other short choices */
-.segmented { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; padding: 4px; background: var(--sunken); border: 1.5px solid var(--field-border); border-radius: var(--radius-tile); }
-.segmented label { position: relative; display: flex; }
+/* Segments share the row while their words fit; a long language at 320 px (German "+2 Begleitpersonen") wraps the
+   segments onto a second row instead of pushing the page sideways (WCAG 1.4.10). */
+.segmented { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; background: var(--sunken); border: 1.5px solid var(--field-border); border-radius: var(--radius-tile); }
+.segmented label { position: relative; display: flex; flex: 1 1 auto; min-inline-size: 0; }
 .segmented input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-.segmented span { display: flex; flex: 1; align-items: center; justify-content: center; min-block-size: 44px; border-radius: var(--radius-control); font-weight: 600; text-align: center; padding-inline: 8px; }
+.segmented span { display: flex; flex: 1; align-items: center; justify-content: center; min-block-size: 44px; border-radius: var(--radius-control); font-weight: 600; text-align: center; padding-inline: 8px; overflow-wrap: anywhere; }
 .segmented input:checked + span { background: var(--surface); box-shadow: 0 1px 3px rgba(46, 51, 41, 0.18); }
 .segmented input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
 .question { background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--radius-card); padding: 18px; box-shadow: var(--e1); }
