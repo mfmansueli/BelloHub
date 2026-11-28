@@ -1703,9 +1703,11 @@ area: `AgendaToast` (Calendar, Appointment and its sheets, Visits to close), `Tr
 
 One screen, native skeleton, the brand on top. From top to bottom:
 
-- **Title and month.** The large title "Calendar" (`inlineLarge`) with the month and year under it in the navigation
-  bar's own large subtitle (`ToolbarItem(placement: .largeSubtitle)`, iOS 26), `metaStrong` in `accent`
-  (`CalendarMonthButton`). A tap opens the system's month calendar (`DatePicker` `.graphical`, business zone and
+- **Title and month.** The large title "Calendar" (`inlineLarge`, sharing its row with the toolbar) with the month
+  and year right under it, the first line of the header (`CalendarMonthButton`, `metaStrong` in `accent`, a 44 pt
+  target that reaches up under the title). Not the navigation bar's large subtitle (`.largeSubtitle`): with one, the
+  iPhone SE's bar pushed the title up into the status bar (review screenshots); `.subtitle` does not show beside an
+  inline-large title. A tap opens the system's month calendar (`DatePicker` `.graphical`, business zone and
   calendar) in a popover anchored to the month; choosing a day closes it and shows the day. Why not the compact date
   picker: it would be a second date control next to the title, and the title already names the month. VoiceOver: hint
   "Opens a calendar to choose a day", and the previous/next day (or week) actions, since no arrow buttons remain.

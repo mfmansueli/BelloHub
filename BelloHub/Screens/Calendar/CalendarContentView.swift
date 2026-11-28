@@ -5,8 +5,8 @@
 
 import SwiftUI
 
-/// The Calendar tab (D118): the large title with the month under it (a tap opens the month calendar), Today, the ⋯
-/// menu and +; then Day or Week, the week strip and the day's line, which never move; then the days (or weeks) side by
+/// The Calendar tab (D118): the large title with Today, the ⋯ menu and +; then the month (a tap opens the month
+/// calendar), Day or Week, the week strip and the day's line, which never move; then the days (or weeks) side by
 /// side, swiped like pages. A swipe follows the finger; anything else that changes the day (a day of the strip,
 /// Today, the month calendar, a deep link, Day or Week) crossfades. The day view is the accessible default; the week
 /// grid is the dense exception, and at accessibility text sizes the week becomes a list. At those sizes the header
@@ -122,7 +122,8 @@ struct CalendarContentView: View {
     private func header(day: Date, now: Date, stripSwipes: Bool) -> some View {
         CalendarHeader(
             mode: modeBinding, day: day, viewModel: viewModel, now: now, formatters: formatters,
-            onSelectDay: jump(to:), onShiftWeek: shiftWeek(by:), stripSwipes: stripSwipes, term: profile.clientTerm
+            onSelectDay: jump(to:), onShiftWeek: shiftWeek(by:), onChooseDay: jump(to:), onStep: step(by:),
+            stripSwipes: stripSwipes, term: profile.clientTerm
         )
         .background(Palette.bg)
     }
@@ -141,12 +142,6 @@ struct CalendarContentView: View {
 
     @ToolbarContentBuilder
     private var toolbar: some ToolbarContent {
-        ToolbarItem(placement: .largeSubtitle) {
-            CalendarMonthButton(
-                day: viewModel.selectedDay, mode: viewModel.mode, formatters: formatters, onChoose: jump(to:),
-                onStep: step(by:)
-            )
-        }
         ToolbarItem(placement: .topBarTrailing) {
             Button { jump(to: Date()) } label: { Text("calendar.today") }
                 .disabled(viewModel.isShowingToday(now: Date()))

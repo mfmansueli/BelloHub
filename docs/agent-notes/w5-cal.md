@@ -10,7 +10,7 @@ flow/w5-anchor and flow/w5-busy (their work was not redone). Nothing pushed, mer
 |---|---|
 | Days and weeks are pages of the native paging scroll view; jumps crossfade; `DaySlide` and `MotionChange.slide` removed | `DesignSystem/Components/PagedScroller`, `Screens/Calendar/CalendarPager`, `Support/CalendarPaging` |
 | Only the page shown is in the accessibility tree (VoiceOver never wanders into a neighbour drawn off screen) | `PagedScroller` |
-| Date row removed; month under the large title opens the graphical date picker; toolbar Today, ⋯ (This week, Block time, Blocked time), + | `Header/CalendarMonthButton`, `CalendarContentView` |
+| Date row removed; the month right under the large title (header's first line; the bar's large subtitle pushed the title into the iPhone SE's status bar) opens the graphical date picker; toolbar Today, ⋯ (This week, Block time, Blocked time), + | `Header/CalendarMonthButton`, `CalendarContentView` |
 | Week strip swipes by week; up to three occupancy dots (40 % / 80 %), muted on past days, none on days off; VoiceOver value "24 clients, almost full" | `Header/CalendarWeekStrip`, `Header/CalendarStripDay`, `Support/DayOccupancy` |
 | One line under the strip: count and free time | `Header/CalendarDayLine`, `Support/DayBrief`, `Support/DayBriefText` |
 | Free time = the booking page's rule; dashed blocks book the time under the finger; "Free slots" rotor | `Support/FreeWindows`, `Day/FreeTimeBlock`, `Day/DayTimelineView`, `Day/DayAgendaList` |
