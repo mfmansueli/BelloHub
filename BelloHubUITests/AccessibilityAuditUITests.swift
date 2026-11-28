@@ -163,9 +163,8 @@ final class AccessibilityAuditUITests: XCTestCase {
 
         app.openCalendarTab()
         try audit(app, "\(tag) calendar day")
-        let modes = app.segmentedControls["calendar.modePicker"]
-        if modes.waitToExist(timeout: 5) {
-            modes.buttons.element(boundBy: 1).tap()
+        if app.segmentedChoiceForm("calendar.modePicker") != nil {
+            app.chooseSegment("calendar.modePicker", index: 1)
             try audit(app, "\(tag) calendar week")
         }
         app.terminate()

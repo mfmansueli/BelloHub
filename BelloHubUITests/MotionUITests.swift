@@ -49,11 +49,11 @@ final class MotionUITests: XCTestCase {
         XCTAssertNotEqual(second, nil)
 
         // Week and back: the week grid is the final state (its day-view button), and the day returns.
-        app.segmentedControls["calendar.modePicker"].buttons.element(boundBy: 1).tap()
+        app.chooseSegment("calendar.modePicker", index: 1)
         XCTAssertTrue(app.element("calendar.week.dayViewButton").waitToExist(timeout: 8), "no week grid")
         app.tapButton("calendar.nextButton")
         XCTAssertTrue(app.element("calendar.week.dayViewButton").waitToExist(timeout: 8), "the next week is empty")
-        app.segmentedControls["calendar.modePicker"].buttons.element(boundBy: 0).tap()
+        app.chooseSegment("calendar.modePicker", index: 0)
         let stripDay = app.elements(prefix: "calendar.stripDay.").firstMatch
         XCTAssertTrue(stripDay.waitToExist(timeout: 8), "no day strip")
     }

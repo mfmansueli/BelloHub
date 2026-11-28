@@ -101,13 +101,12 @@ struct ExportRecordContentView: View {
 
     private var audience: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            Picker(selection: Binding(get: { viewModel.options.audience }, set: viewModel.setAudience)) {
-                ForEach(ExportAudience.allCases) { Text($0.title.resolved(in: locale)).tag($0) }
-            } label: {
-                Text("exportRecord.audience")
-            }
-            .pickerStyle(.segmented)
-            .accessibilityIdentifier("exportRecord.audience")
+            SegmentedChoiceRow(
+                title: "exportRecord.audience",
+                selection: Binding(get: { viewModel.options.audience }, set: viewModel.setAudience),
+                options: ExportAudience.allCases, label: { $0.title.resolved(in: locale) },
+                identifier: "exportRecord.audience", titleStyle: .menuOnly
+            )
             Text(viewModel.options.audience == .client
                 ? "exportRecord.audience.clientHint" : "exportRecord.audience.doctorHint")
                 .font(Typography.footnote).foregroundStyle(Palette.ink2)

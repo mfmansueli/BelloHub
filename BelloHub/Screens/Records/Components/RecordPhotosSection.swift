@@ -16,6 +16,7 @@ struct RecordPhotosSection: View {
 
     @State private var mode = BeforeAfterCompareView.Mode.sideBySide
     @State private var selectedPairID: UUID?
+    @Environment(\.locale) private var locale
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
@@ -41,14 +42,11 @@ struct RecordPhotosSection: View {
 
     private func compare(_ pair: BeforeAfterPair) -> some View {
         VStack(alignment: .leading, spacing: Spacing.md) {
-            Picker(selection: $mode) {
-                Text("recordHistory.compare.sideBySide").tag(BeforeAfterCompareView.Mode.sideBySide)
-                Text("recordHistory.compare.sliderMode").tag(BeforeAfterCompareView.Mode.slider)
-            } label: {
-                Text("recordHistory.compare.mode")
-            }
-            .pickerStyle(.segmented)
-            .accessibilityIdentifier("recordHistory.compare.mode")
+            SegmentedChoiceRow(
+                title: "recordHistory.compare.mode", selection: $mode, options: BeforeAfterCompareView.Mode.allCases,
+                label: { $0.title.resolved(in: locale) }, identifier: "recordHistory.compare.mode",
+                titleStyle: .menuOnly, placement: .inset
+            )
             if pairs.count > 1 {
                 // The shared menu row (ROW-1): its title says what the date chooses.
                 MenuRow(

@@ -5,40 +5,125 @@
 
 import SwiftUI
 
-/// Two or three short peer options (D108 rule 3): the title above a native segmented control, which VoiceOver reads as
-/// one control with its selected value. At the accessibility text sizes the segments would cut their words, so the
-/// same choice becomes the inline menu row (`MenuRow`), which grows with the text (as `ClientRecordSectionPicker`
-/// does). `Value` may be optional, for a choice that starts with none made: no segment is selected then.
+/// Two to four short peer options (D108 rule 3) as the native segmented control, which VoiceOver reads as one control
+/// with its selected value, but only while every option's word fits whole in its segment at the width it has
+/// (SEG-1, D113). The system segment cuts a word that does not fit ("Wochen…", "Seman…") and keeps 13 pt text at every
+/// text size, so otherwise the same choice is the inline menu row (`MenuRow`), which grows with its words: in a long
+/// language, on a narrow card and at the accessibility sizes. The words are measured (`SegmentFitLayout`), as
+/// `LabelValueLayout` measures a label and its value: the earlier "menu only at the accessibility sizes" switch cut
+/// German, Turkish, Indonesian, Hindi and Portuguese words at the default size. Every segmented choice in the app is
+/// this view (`check-ui-patterns.py` rule 6). `Value` may be optional, for a choice that starts with none made: no
+/// segment is selected then, and the menu row reads `label(nil)` ("Choose").
+///
+/// Both forms carry `identifier`; the menu form's container also carries `<identifier>.menu`, so a UI test knows which
+/// form it met.
 struct SegmentedChoiceRow<Value: Hashable>: View {
+    /// Where the choice's name shows.
+    enum TitleStyle {
+        /// A small label over the segments (a sheet's field): `metaStrong` in `ink2`, a heading for VoiceOver.
+        case label
+        /// The row's title over the segments in a card of settings: `bodyStrong` in `ink`.
+        case rowTitle
+        /// Nothing over the segments, because the screen already says what they switch (Day and Week); the menu row
+        /// shows the name as its title, since its value alone would not say it.
+        case menuOnly
+        /// A section header right above names it, so neither form repeats it: the menu row shows only the value.
+        case header
+    }
+
+    /// Where the choice sits, which decides the frame of the menu row when the segments give way to it.
+    enum Placement {
+        /// On the page or sheet background: the menu row gets its own card.
+        case page
+        /// A row of a `ListCard`: padded like the card's other rows, and the menu row is one of them.
+        case listRow
+        /// Inside something that already pads it (a card's content, the record's switch): the bare menu row.
+        case inset
+    }
+
     let title: LocalizedStringResource
     @Binding var selection: Value
     let options: [Value]
     let label: (Value) -> String
     /// On the control (the segmented picker or the menu row).
     let identifier: String
+    var titleStyle = TitleStyle.label
+    var placement = Placement.page
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.locale) private var locale
 
     var body: some View {
+        // At the accessibility sizes the segments' 13 pt words would stay small while she asked for large text.
         if dynamicTypeSize.isAccessibilitySize {
-            MenuRow(title: title, selection: $selection, value: label(selection), titleFont: Typography.body) {
-                choices
-            }
-            .accessibilityIdentifier(identifier)
-            .padding(.horizontal, Spacing.md)
-            .belloCard(cornerRadius: Radius.tile)
+            menu
         } else {
-            VStack(alignment: .leading, spacing: Spacing.sm) {
+            ViewThatFits(in: .horizontal) {
+                segmented
+                menu
+            }
+        }
+    }
+
+    // MARK: - Segments
+
+    private var segmented: some View {
+        VStack(alignment: .leading, spacing: Spacing.sm) {
+            switch titleStyle {
+            case .label:
                 // VoiceOver reads the segments one by one ("24 hr, 1 of 3"): the title before them says what for.
-                Text(spoken: title, locale: locale).font(Typography.metaStrong).foregroundStyle(Palette.ink2)
-                    .accessibilityAddTraits(.isHeader)
+                titleText.font(Typography.metaStrong).foregroundStyle(Palette.ink2).accessibilityAddTraits(.isHeader)
+            case .rowTitle:
+                titleText.font(Typography.bodyStrong).foregroundStyle(Palette.ink)
+            case .menuOnly, .header:
+                EmptyView()
+            }
+            SegmentFitLayout {
                 Picker(selection: $selection) { choices } label: { Text(title.localized(in: locale)) }
                     .pickerStyle(.segmented)
                     .frame(minHeight: Spacing.touchTarget)
                     .accessibilityIdentifier(identifier)
+                ForEach(options, id: \.self) { option in
+                    Text(verbatim: label(option)).font(Typography.systemSegmentLabel)
+                        .hidden()
+                        .accessibilityHidden(true)
+                }
             }
         }
+        .padding(placement == .listRow ? Spacing.md : 0)
+    }
+
+    /// The title over the segments wraps in the width the segments have; its length never decides whether they fit,
+    /// so its ideal width is nothing.
+    private var titleText: some View {
+        Text(spoken: title, locale: locale)
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(minWidth: 0, idealWidth: 0, maxWidth: .infinity, alignment: .leading)
+    }
+
+    // MARK: - Menu
+
+    private var menu: some View {
+        Group {
+            switch placement {
+            case .page: menuRow.padding(.horizontal, Spacing.md).belloCard(cornerRadius: Radius.tile)
+            case .listRow: menuRow.padding(.horizontal, Spacing.md)
+            case .inset: menuRow
+            }
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("\(identifier).menu")
+    }
+
+    private var menuRow: some View {
+        MenuRow(
+            title: title, selection: $selection, value: label(selection), showsTitle: titleStyle != .header,
+            titleFont: titleStyle == .rowTitle ? Typography.bodyStrong : Typography.body,
+            minHeight: placement == .inset ? Spacing.touchTarget : Spacing.gloveTarget
+        ) {
+            choices
+        }
+        .accessibilityIdentifier(identifier)
     }
 
     private var choices: some View {

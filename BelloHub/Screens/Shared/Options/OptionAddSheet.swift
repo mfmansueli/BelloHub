@@ -111,14 +111,15 @@ struct OptionAddSheet: View {
     }
 
     private var scope: some View {
-        Picker(selection: $saveForReuse) {
-            Text("optionAdd.scope.once").tag(false)
-            Text("optionAdd.scope.save").tag(true)
-        } label: {
-            Text("optionAdd.scope")
-        }
-        .pickerStyle(.segmented)
-        .accessibilityIdentifier("optionAdd.scope")
+        SegmentedChoiceRow(
+            title: "optionAdd.scope", selection: $saveForReuse, options: [false, true],
+            label: { scopeTitle(saves: $0) }, identifier: "optionAdd.scope", titleStyle: .menuOnly
+        )
+    }
+
+    private func scopeTitle(saves: Bool) -> String {
+        let key: LocalizedStringResource = saves ? "optionAdd.scope.save" : "optionAdd.scope.once"
+        return key.resolved(in: locale)
     }
 
     // MARK: - Actions

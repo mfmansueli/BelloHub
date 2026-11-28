@@ -68,19 +68,11 @@ extension XCUIApplication {
                       file: file, line: line)
     }
 
-    /// Switches the client record to one of its sections (0 History, 1 Photos, 2 Information, 3 Documents). At the
-    /// accessibility sizes the switch is a menu, so the section is picked by its position in the menu.
+    /// Switches the client record to one of its sections (0 History, 1 Photos, 2 Information, 3 Documents). Where a
+    /// section's word does not fit its segment (a long language, a narrow iPhone, the accessibility sizes) the switch
+    /// is the menu row, so the section is picked by its position in either form (SEG-1).
     @MainActor
     func showRecordSection(_ index: Int, file: StaticString = #filePath, line: UInt = #line) {
-        let segmented = segmentedControls["clientRecord.sections"]
-        if segmented.waitToExist(timeout: 5) {
-            segmented.buttons.element(boundBy: index).tap()
-            return
-        }
-        let menu = buttons["clientRecord.sections"].firstMatch
-        XCTAssertTrue(menu.waitToExist(timeout: 5), "no section switch", file: file, line: line)
-        menu.tap()
-        // The menu lists the sections in order, as buttons of the popover's collection view.
-        collectionViews.buttons.element(boundBy: index).tap()
+        chooseSegment("clientRecord.sections", index: index, file: file, line: line)
     }
 }

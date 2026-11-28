@@ -19,6 +19,7 @@ struct CalendarHeader: View {
 
     @Namespace private var selection
     @Environment(\.motionPolicy) private var policy
+    @Environment(\.locale) private var locale
 
     private var isOnToday: Bool {
         formatters.calendar.isDate(selectedDay, inSameDayAs: now)
@@ -28,12 +29,10 @@ struct CalendarHeader: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.row) {
             dateRow
-            Picker(selection: $mode) {
-                Text("calendar.mode.day").tag(CalendarViewModel.Mode.day)
-                Text("calendar.mode.week").tag(CalendarViewModel.Mode.week)
-            } label: { Text("calendar.mode.label") }
-            .pickerStyle(.segmented)
-            .accessibilityIdentifier("calendar.modePicker")
+            SegmentedChoiceRow(
+                title: "calendar.mode.label", selection: $mode, options: CalendarViewModel.Mode.allCases,
+                label: { modeTitle($0) }, identifier: "calendar.modePicker", titleStyle: .menuOnly
+            )
             if mode == .day { weekStrip }
         }
         .padding(.horizontal, Spacing.gutter)
@@ -41,6 +40,14 @@ struct CalendarHeader: View {
     }
 
     // MARK: - Parts
+
+    private func modeTitle(_ mode: CalendarViewModel.Mode) -> String {
+        let key: LocalizedStringResource = switch mode {
+        case .day: "calendar.mode.day"
+        case .week: "calendar.mode.week"
+        }
+        return key.resolved(in: locale)
+    }
 
     /// The date with its buttons in one row, or the buttons under the date when the row does not fit. At the
     /// accessibility sizes the compact date picker alone is almost as wide as the screen ("Nov 26, 2026" is about
