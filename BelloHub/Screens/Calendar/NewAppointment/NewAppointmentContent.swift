@@ -18,8 +18,8 @@ struct NewAppointmentContent: View {
     @State private var showsServices = false
     @State private var agendaSheet: AgendaSheet?
     /// "New service" and "New add-on" on the pushed lists: the editors of Services, opened in place (D110).
-    @State private var serviceCreator: ServicesViewModel?
-    @State private var addOnCreator: AddOnsViewModel?
+    @State private var addsService = false
+    @State private var addsAddOn = false
     @State private var asksDiscard = false
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
@@ -90,23 +90,12 @@ struct NewAppointmentContent: View {
             // Back from Services: a service switched on or added is offered at once.
             .sheet(isPresented: $showsServices, onDismiss: viewModel.load) { servicesSheet }
             .agendaSheet(item: $agendaSheet)
-            .sheet(
-                isPresented: isPresenting($serviceCreator),
-                onDismiss: { Task { await viewModel.servicesDidChange() } },
-                content: {
-                    if let serviceCreator {
-                        ServiceEditorSheet(mode: .add, viewModel: serviceCreator, formatters: formatters)
-                    }
-                }
-            )
-            .sheet(
-                isPresented: isPresenting($addOnCreator), onDismiss: { Task { await viewModel.addOnsDidChange() } },
-                content: {
-                    if let addOnCreator {
-                        AddOnEditorSheet(mode: .add, viewModel: addOnCreator, formatters: formatters)
-                    }
-                }
-            )
+            .sheet(isPresented: $addsService) {
+                NewServiceSheet(formatters: formatters) { _ in Task { await viewModel.servicesDidChange() } }
+            }
+            .sheet(isPresented: $addsAddOn) {
+                NewAddOnSheet(formatters: formatters) { _ in Task { await viewModel.addOnsDidChange() } }
+            }
         }
         .presentationDetents([.large])
         .presentationBackground(Palette.bg)
@@ -166,7 +155,8 @@ extension NewAppointmentContent {
                     .accessibilityIdentifier("newAppointment.service.openButton")
             }
             NewAppointmentServiceCard(
-                viewModel: viewModel, formatters: formatters, onNewService: newService, onNewAddOn: newAddOn
+                viewModel: viewModel, formatters: formatters,
+                onNewService: { addsService = true }, onNewAddOn: { addsAddOn = true }
             )
         }
         .padding(.top, Spacing.md)
@@ -244,27 +234,6 @@ extension NewAppointmentContent {
         .padding(.horizontal, Spacing.gutter)
         .padding(.vertical, Spacing.md)
         .background(Palette.bg)
-    }
-
-    /// The Services editor, loaded first so a new service gets the category most of hers use.
-    private func newService() {
-        let model = ServicesViewModel(repository: vault.repository, locale: locale, toasts: viewModel.toasts)
-        Task {
-            await model.loadAsync()
-            serviceCreator = model
-        }
-    }
-
-    private func newAddOn() {
-        let model = AddOnsViewModel(repository: vault.repository, locale: locale, toasts: viewModel.toasts)
-        Task {
-            await model.loadAsync()
-            addOnCreator = model
-        }
-    }
-
-    private func isPresenting<Model>(_ model: Binding<Model?>) -> Binding<Bool> {
-        Binding(get: { model.wrappedValue != nil }, set: { if !$0 { model.wrappedValue = nil } })
     }
 
     private func book() {

@@ -20,7 +20,7 @@ struct ChoiceListView<ID: Hashable>: View {
     let selection: ChoiceSelection<ID>
     let idPrefix: String
     /// The row that clears a single choice ("No plan"); nil when a choice is required.
-    var noneTitle: LocalizedStringResource?
+    var noneTitle: String?
     /// "New service": the caller opens its editor; what it creates comes back chosen.
     var addTitle: LocalizedStringKey?
     var onAdd: (() -> Void)?
@@ -87,7 +87,7 @@ struct ChoiceListView<ID: Hashable>: View {
             }
             Section {
                 if let noneTitle, query.isEmpty {
-                    row(RowContent(title: noneTitle.resolved(in: locale)), isSelected: singleValue == nil,
+                    row(RowContent(title: noneTitle), isSelected: singleValue == nil,
                         identifier: "\(idPrefix).none") { choose(nil) }
                 }
                 ForEach(Array(shown.enumerated()), id: \.element.id) { index, option in

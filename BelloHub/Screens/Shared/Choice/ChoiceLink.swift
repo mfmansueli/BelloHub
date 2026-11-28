@@ -13,6 +13,8 @@ struct ChoiceLink<Leading: View, Destination: View>: View {
     let value: String?
     var placeholder = LocalizedStringResource("choice.choose", defaultValue: "Choose")
     let identifier: String
+    /// Inside a native `Form` or `List`, which draws the chevron and the insets (`ChoiceRow.isListRow`).
+    var isListRow = false
     @ViewBuilder var leading: Leading
     @ViewBuilder var destination: Destination
 
@@ -22,7 +24,7 @@ struct ChoiceLink<Leading: View, Destination: View>: View {
         NavigationLink {
             destination
         } label: {
-            ChoiceRow(title: title, value: value, placeholder: placeholder) { leading }
+            ChoiceRow(title: title, value: value, placeholder: placeholder, isListRow: isListRow) { leading }
         }
         .buttonStyle(.plain)
         .accessibilityLabel(Text(verbatim: SpokenLabel.join(
@@ -35,10 +37,11 @@ struct ChoiceLink<Leading: View, Destination: View>: View {
 extension ChoiceLink where Leading == EmptyView {
     init(
         title: LocalizedStringResource, value: String?, placeholder: LocalizedStringResource? = nil,
-        identifier: String, @ViewBuilder destination: () -> Destination
+        identifier: String, isListRow: Bool = false, @ViewBuilder destination: () -> Destination
     ) {
         self.init(
-            title: title, value: value, identifier: identifier, leading: { EmptyView() }, destination: destination
+            title: title, value: value, identifier: identifier, isListRow: isListRow, leading: { EmptyView() },
+            destination: destination
         )
         if let placeholder { self.placeholder = placeholder }
     }

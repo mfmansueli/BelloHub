@@ -14,6 +14,8 @@ struct ChoiceRow<Leading: View>: View {
     /// The chosen value as the row shows it; nil shows `placeholder`.
     let value: String?
     var placeholder = LocalizedStringResource("choice.choose", defaultValue: "Choose")
+    /// Inside a native `Form` or `List`: the system draws the chevron and the row insets, so the row does not.
+    var isListRow = false
     @ViewBuilder var leading: Leading
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -39,22 +41,27 @@ struct ChoiceRow<Leading: View>: View {
                     .frame(maxWidth: .infinity, alignment: isStacked ? .leading : .trailing)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            Image(icon: .forward)
-                .iconFont(14, weight: .semibold)
-                .foregroundStyle(Palette.ink3)
-                .flipsForRightToLeftLayoutDirection(true)
-                .accessibilityHidden(true)
+            if !isListRow {
+                Image(icon: .forward)
+                    .iconFont(14, weight: .semibold)
+                    .foregroundStyle(Palette.ink3)
+                    .flipsForRightToLeftLayoutDirection(true)
+                    .accessibilityHidden(true)
+            }
         }
-        .padding(.horizontal, Spacing.md)
+        .padding(.horizontal, isListRow ? 0 : Spacing.md)
         .padding(.vertical, Spacing.xs)
-        .frame(maxWidth: .infinity, minHeight: 56)
+        .frame(maxWidth: .infinity, minHeight: isListRow ? Spacing.touchTarget : 56)
         .contentShape(Rectangle())
     }
 }
 
 extension ChoiceRow where Leading == EmptyView {
-    init(title: LocalizedStringResource, value: String?, placeholder: LocalizedStringResource? = nil) {
-        self.init(title: title, value: value) { EmptyView() }
+    init(
+        title: LocalizedStringResource, value: String?, placeholder: LocalizedStringResource? = nil,
+        isListRow: Bool = false
+    ) {
+        self.init(title: title, value: value, isListRow: isListRow) { EmptyView() }
         if let placeholder { self.placeholder = placeholder }
     }
 }
