@@ -151,6 +151,7 @@ struct ServicesContentView: View {
     @ViewBuilder
     private func swipeActions(for service: Service) -> some View {
         Button(role: .destructive) { pendingDeletion = service } label: { Text("services.delete.action") }
+            .tint(SwipePalette.destructive)
             .accessibilityIdentifier("services.deleteAction.\(service.id.uuidString)")
         Button { viewModel.setActive(!service.isActive, for: service) } label: {
             Text(service.isActive ? "services.switchOff" : "services.switchOn")

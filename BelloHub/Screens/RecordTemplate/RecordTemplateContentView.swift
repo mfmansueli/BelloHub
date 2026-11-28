@@ -210,6 +210,11 @@ struct RecordTemplateContentView: View {
                 .listRowBackground(Palette.surface)
                 .listRowInsets(EdgeInsets())
                 .swipeActions(edge: .leading) { servicesAction(field) }
+                .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+                    Button(role: .destructive) { pendingDeletion = field } label: { Text("fieldEditor.delete") }
+                        .tint(SwipePalette.destructive)
+                        .accessibilityIdentifier("recordTemplate.deleteAction.\(field.key)")
+                }
                 // The swipe's twin and Move up / down in the long-press menu: no swipe or drag needed (AX-M).
                 .reorderActions(
                     index: index, count: custom.count, move: { viewModel.moveFields(from: $0, to: $1) },

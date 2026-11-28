@@ -165,6 +165,7 @@ struct AddOnsContentView: View {
 
     private func deleteAction(_ addOn: AddOn) -> some View {
         Button(role: .destructive) { pendingDeletion = addOn } label: { Text("addOns.delete.action") }
+            .tint(SwipePalette.destructive)
             .accessibilityIdentifier("addOns.deleteAction.\(addOn.id.uuidString)")
     }
 
