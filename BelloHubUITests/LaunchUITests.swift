@@ -14,7 +14,7 @@ final class LaunchUITests: XCTestCase {
     func testFirstLaunchShowsTheWelcome() {
         let app = XCUIApplication.launchedForUITests()
 
-        XCTAssertTrue(app.staticTexts["welcome.tagline"].waitToExist(timeout: 5))
+        XCTAssertTrue(app.staticTexts["welcome.headline"].waitToExist(timeout: 5))
         XCTAssertTrue(app.buttons["signIn.appleButton"].exists)
         XCTAssertTrue(app.buttons["welcome.phoneButton"].exists)
     }

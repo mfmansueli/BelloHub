@@ -46,6 +46,11 @@ struct BelloButtonStyle: PrimitiveButtonStyle {
 
     var variant: Variant = .primary
 
+    /// The height of a one-line glass level at the regular size (52 pt): the primary capsule, and the Sign in with
+    /// Apple capsule beside it (`AppleSignInButton`), so the two read as one hierarchy (D114). Measured by
+    /// `AppleSignInButtonTests`.
+    static let standardHeight: CGFloat = Spacing.touchTarget + Spacing.sm
+
     func makeBody(configuration: Configuration) -> some View {
         StyledButton(configuration: configuration, variant: variant)
     }

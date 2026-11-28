@@ -6,13 +6,10 @@
 import AuthenticationServices
 import SwiftUI
 
-/// The native Sign in with Apple button plus the honest message under it when sign-in failed. The system draws the
-/// button (label, logo, localization, right-to-left); black on light and white on dark keep it above 4.5:1 and
-/// match Apple's guidelines.
+/// The app's Sign in with Apple capsule (`AppleSignInButton`) plus the honest message under it when sign-in failed.
 struct AppleSignInSection: View {
     let viewModel: AppleSignInViewModel
     let identifier: String
-    @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
         VStack(spacing: Spacing.sm) {
@@ -29,11 +26,8 @@ struct AppleSignInSection: View {
     }
 
     private var button: some View {
-        SignInWithAppleButton(.continue, onRequest: viewModel.prepare, onCompletion: viewModel.complete)
-            .signInWithAppleButtonStyle(colorScheme == .dark ? .white : .black)
-            .frame(height: 56)
+        AppleSignInButton(identifier: identifier, onRequest: viewModel.prepare, onCompletion: viewModel.complete)
             .disabled(viewModel.isWorking)
-            .accessibilityIdentifier(identifier)
             #if DEBUG
             .modifier(UITestAppleOverlay(identifier: identifier, action: viewModel.signInWithDevStub))
             #endif

@@ -381,6 +381,12 @@ only pick a level. No screen builds a button look by hand (no fonts, fills or ca
   every destructive item in a dialog, alert or menu has `role: .destructive`; a swipe Delete that asks first is
   `SwipeDeleteButton` (red fill, no role on the swipe, see "Swipe action fills").
 - **Chips are choices, not actions:** `.belloChip(selected:)` keeps its capsule look.
+- **Sign in with Apple (D114):** one component, `AppleSignInButton` (`Screens/Shared/AppleSignIn/`): Apple's own
+  `SignInWithAppleButton` (label, logo, localization and right to left stay the system's; white on the dark page,
+  black on the light one, rebuilt when the appearance changes because Apple's button keeps the style it was created
+  with; its edge is 3:1 or more against `bg` in every appearance) clipped to a capsule at `BelloButtonStyle.standardHeight` (52 pt, the primary glass height), so it sits in the
+  button hierarchy as the screen's primary action. Welcome, Sign in, Session expired and Delete account use it
+  (`AppleSignInSection` adds the error line under it); no screen draws its own (`AppleSignInButtonTests`).
 - The Design Catalog's Buttons section shows every level enabled, disabled, loading, at the glove size and with Reduce
   Transparency.
 - **The booking pages use the same levels (D109):** `web/src/components/Button.tsx` (`Button`, `LinkButton`,
@@ -499,7 +505,7 @@ card. Identifiers `home.pageOffline`, `home.pageOffline.button`.
 |---|---|---|---|
 | Root (state gate) | `Screens/Main/RootView` | `RootViewModel` | none |
 | Main (five-tab shell) | `Screens/Main/MainView` | none | none (the system tab bar does not pass identifiers to its buttons; UI tests find tabs by position) |
-| 1.1 Welcome | `Screens/Welcome/WelcomeView` | none | `welcome.tagline`, `welcome.getStartedButton`, `welcome.signInButton` |
+| 1.1 Welcome | `Screens/Welcome/WelcomeView` (`WelcomeContent`, `WelcomeSampleCard`, `WelcomeIntro`, `WelcomeActions`, `Support/WelcomeFeature`, `Support/WelcomeFit`, `Support/WelcomeColumnLayout`) | `AppleSignInViewModel` | `welcome.headline`, `welcome.feature.memory` / `.visits` / `.day` / `.link`, `signIn.appleButton`, `welcome.phoneButton` |
 | 1.2 SignIn | `Screens/SignIn/SignInView` | `SignInViewModel` | `signIn.title`, `signIn.phoneField`, `signIn.countryMenu`, `signIn.sendButton`, `signIn.codeField`, `signIn.verifyButton`, `signIn.resendButton`, `signIn.differentNumberButton`, `signIn.switchModeButton`, `signIn.backButton`, `signIn.error`, `signIn.phoneError` |
 | Setup (1.3 to 1.10) | `Screens/Onboarding/OnboardingView` (+ `SetupView`) | `OnboardingViewModel` | `onboarding.<step>.title`, `onboarding.<step>.continueButton`, `onboarding.backButton` |
 | About you (new, S3) | `Steps/AboutStepView` | shared | `onboarding.about.nameField`, `onboarding.about.businessField` |
@@ -570,7 +576,7 @@ The 97 screens and their stages are in `docs/PROGRESS.md` (traceability table).
 ```
 RootView (state gate, `RootGate`: welcome → sign-in → setup → locked → app)
 ├── DesignCatalogView (DEBUG, -designCatalog)
-├── WelcomeView ── Get started / Sign in ──▶ SignInView (create | existing)
+├── WelcomeView ── Continue with Apple ──▶ setup or app | Use phone number ──▶ SignInView
 ├── SetupView → OnboardingView: About → Profession → Services (sheet: CustomService) → Terminology (sheet: AddName)
 │                → Tags → Record → Permissions → Ready
 ├── Notification taps (T1): AppDelegate -> NotificationTapService (kept while locked or on a cold start) -> MainView
@@ -810,7 +816,7 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   cannot crop.
 - **Where:** every circle that shows her or a client in the vault is `PhotoAvatar(name:ownerID:size:)`: the photo when
   there is one, else the gradient initials, same size and ring. People who are not in the vault (a booking request,
-  the waitlist, an import preview, Welcome's sample cards) keep the plain `Avatar`.
+  the waitlist, an import preview, Welcome's sample record) keep the plain `Avatar`.
 - **Sizes:** lists, agenda, Home rows and pickers keep their 36-52 pt; Home's next-visit card grows from 56 to 72 pt;
   the client record header from 56 to 100 pt. Up to 56 pt the circle uses the shared 160 px thumbnail; larger ones
   read the full photo scaled to their pixels.
@@ -1355,7 +1361,7 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
   consent can name the visit it belongs to.
 - **Record fields**: "Needed to finalize" (never blocks a draft) and "Only for…" services per field.
 - **Welcome**: "Organize your agenda. Follow every client." with a sample record card; voice and the assistant are
-  shown as optional, never as active.
+  shown as optional, never as active. Replaced by layout B (D114, "Welcome, layout B" below).
 
 ### Daily work, wave 3 (2026-11-25, `docs/agent-notes/w3-work.md`)
 
@@ -1625,6 +1631,33 @@ area: `AgendaToast` (Calendar, Appointment and its sheets, Visits to close), `Tr
   of printing empty answers.
 - **False successes fixed**: Running late and Block time's "tell" rows say "Opened" only when WhatsApp or Messages
   opened, not when the share card appeared.
+
+### Welcome, layout B (WELCOME-1, D114, 2026-11-28, `docs/agent-notes/w5-welcome.md`)
+
+- **Layout, top to bottom:** a decorative sample record (`WelcomeSampleCard`: the app's row with `Avatar` "Ana Costa",
+  "Today, 11:30 AM · Glow Facial" and a "6th visit" chip in the quiet sunken capsule; the "Remember · noted by you" note
+  as the record's Important card shows it, `roseDeepText` on `roseWash`; "Before and after · 6 private photos" in
+  `footnote` / `ink2`), the real `BrandLockup` (mark and the two-line "bello / hub", 40 pt), the headline "Your
+  calendar, with each client's record." (`screenTitle`, `ink`), four `ListRowContent` rows with the Home cards' rose
+  icon tile (44 pt at the default size, `Radius.control`, `roseWash` / `roseDeepText`, glyph 17 pt): Every client, remembered
+  (`Icon.record`), Visit after visit with "Photos, what you did, the next follow-up." (`Icon.history`; it names the
+  photos because on an iPhone SE the record steps aside), Today's calendar (`Icon.calendar`), Clients book themselves
+  (`Icon.link`); titles `bodyStrong`, lines `footnote`. Sign in with Apple (`AppleSignInButton`, the screen's one
+  primary) and "Use phone number instead" (`.belloSecondary`, only when the build can send a code) are pinned under
+  them on `bg` (`WelcomeActions`).
+- **Fit (owner's rule):** at the default text size everything is on one plane, in all 14 localizations, with and
+  without the phone button: on a 390 x 844 iPhone and taller the record shows; where it would push the rows off the
+  screen (an iPhone SE, a mini) the record steps aside and the rest is centered, never the rows (`WelcomeFit` decides,
+  `WelcomeColumnLayout` places; a `ViewThatFits` swap rebuilt the rows at each text size and lost VoiceOver's place and
+  the Dynamic Type audit). The spare height goes between the record and the lockup and under the rows. At the larger
+  sizes the content scrolls under the pinned buttons (`scrollBounceBehavior(.basedOnSize)`) and the icon tiles grow
+  with their glyphs up to AX3 (`iconFrame`); nothing is cut or shrunk. `WelcomeFitTests` lays it out in every
+  localization on both screens.
+- **Accessibility:** the record and the lockup are hidden (decorative, made-up data; the record's texts still carry
+  `Text(spoken:)` labels, because UI tests list a hidden view's texts); VoiceOver reads the headline (a header), each
+  row as one element (title, then line), then the buttons. Arrival: `motionArrival` for the record,
+  the header and the rows (off with Reduce Motion). Right to left mirrors the rows and the record; the lockup stays
+  left to right, as the brand.
 
 ## Empty, loading and error states
 

@@ -33,6 +33,8 @@ enum Icon: String, CaseIterable {
     case chat = "bubble.left"
     case clock = "clock"
     case user = "person"
+    /// One client's record (Welcome's "Every client, remembered" row): a person beside the lines of her notes.
+    case record = "person.text.rectangle"
     case userPlus = "person.badge.plus"
     case tag = "tag"
     case shield = "checkmark.shield"
