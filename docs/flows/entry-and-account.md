@@ -13,7 +13,8 @@ Audit findings of this area verified as fixed in the current code (not re-report
 - 🔧 ENTRY-ACCOUNT-01 every notification tap opens its item (7f99c60; see [home-and-alerts.md](home-and-alerts.md)).
 - 🔧 ENTRY-ACCOUNT-02 a resumed setup gets its vault keys, or Locked with restore when clients exist (e89f868).
 - 🔧 ENTRY-ACCOUNT-03 a second Apple ID meets "This iPhone holds another workspace" (d28d767, D-B).
-- 🔧 ENTRY-ACCOUNT-07 sign-out unregisters the push token while the session exists (0222c0e); server pruning of
+- 🔧 ENTRY-ACCOUNT-07 sign-out unregisters the push token while the session exists (0222c0e; since w5-busy after
+  Welcome is on screen, so the sign-out no longer waits up to 4 s for it); server pruning of
   invalid tokens exists (`firebase/functions/src/push/notifyOwner.ts:16`). Server de-dup across uids 🔧 9624cc3b (wave 5 SV-04: `registerDevice` removes the same token from any other account).
 - 🔧 ENTRY-ACCOUNT-08 Locked has "Can't open it?" (support, sign out that keeps the data) (fa7993e).
 - 🔧 ENTRY-ACCOUNT-09 deleting the account ends the session at once; the done sheet shows over Welcome (26d24ed).
@@ -117,8 +118,9 @@ it for 15 minutes; the inline "sign in again" errors of sync and publishing poin
 ## Account
 
 ### 7.1 Account  (Account/) - see [business-settings.md](business-settings.md) 7.1
-Element table there. Sign out: confirmation (kept; flow-lighter inventory lists it as a candidate to drop) → push
-token removed → Welcome; the records stay sealed on this iPhone.
+Element table there. Sign out: confirmation (kept; flow-lighter inventory lists it as a candidate to drop) → Welcome
+at once (keys out of memory, profile forgotten) → push token removed in the background, with her token for that one
+call, then the provider signs out; the records stay sealed on this iPhone (🔧 w5-busy).
 
 ### 7.1a Delete account  (Account/Sheets/DeleteAccountSheet.swift, Support/AccountDeletionFlow.swift)
 Reached from: Account, "Delete account".

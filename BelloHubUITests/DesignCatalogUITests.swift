@@ -29,7 +29,7 @@ final class DesignCatalogUITests: XCTestCase {
     /// the same height, and no tap reaching it while it works.
     func testABusyRowShowsASpinnerInPlaceOfItsChevron() {
         let app = XCUIApplication.launchedForUITests(
-            arguments: ["-designCatalog", "-catalogSection", "buttons", "-catalogDark"]
+            arguments: ["-designCatalog", "-catalogSection", "buttons", "-uiDark"]
         )
         let idle = app.buttons["catalog.row.idle"]
         let busy = app.buttons["catalog.row.loading"]
