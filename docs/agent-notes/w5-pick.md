@@ -87,7 +87,6 @@ Branch `flow/w5-pick` (worktree `.claude/worktrees/w5-pick`). Never pushed, neve
 | Zero warnings | `scripts/build.sh` (Debug, simulator) and the test builds | pass after fixing 4 (line length, two type bodies, one function body) |
 
 ## Not verified
-- `TreatmentPlanUITests.testCreateAPlanFromTheRecordAndBookSessionOne`: fails "no open time in the next days". New appointment has the date picker, not day chips (also on main), and at 14:10 no free time was left today, so its helper finds no slot. Not caused by PICK-1; not fixed.
 - Audit-plan tests that were edited (`CommonTasksAccessibilityUITests`, `CalendarAuditUITests`, `RecordAuditUITests`): not run (Audit at wave end).
 - `DeviceCheckUITests`: edited, device only, not run.
 - ChoiceRow never clipping in long languages (`ChoiceRowReviewUITests` screenshots in de, tr, hi, ar): not run.
@@ -97,10 +96,57 @@ Branch `flow/w5-pick` (worktree `.claude/worktrees/w5-pick`). Never pushed, neve
 - `check-warnings.sh` (device and Release builds) and the Full UI plan: not run.
 
 ## Left for later
-- Rule 7 / rule 3 leftovers, not done: Calendar's "add on this day" (`CalendarContentView` `.belloChip`), the follow-up
-  row's actions (`FollowUpRowCard`), the export period (`ExportRecordContentView` `ChoiceChips` -> segmented) and the
-  incident detail's severity edit (`IncidentDetailContentView` `ChoiceChips` -> segmented).
-- The other management lists (Tags, Services, Record fields, client knowledge) still put `role: .destructive` on a swipe
-  that asks first; the same early row removal may bite there on Cancel (not reproduced).
 - `personalization.delete.message` still says "Records already written keep their words." (outside the D111 five).
 - Copy of the other PICK-1 keys: drafts in all localizations, review by bellohub-copywriter before merge to main.
+
+## Leftovers round (2026-11-28, after the merge into layout-tweaks)
+
+1. **Swipe Delete that asks first** (1f9acb65, 3b686bc5). `DeleteSwipeCancelUITests` reproduced the bug before the fix:
+   Cancel took the row off the list in Services ("Glow Facial"), Tags ("Sensitive Skin") and Record fields ("Mood"),
+   while the data still had it, the state that stopped the app on the products list (0ca7f207). Fix: one shared
+   `SwipeDeleteButton` (`DesignSystem/Components`): no role on the swipe, `.destructive` in the long-press menu, always
+   `SwipePalette.destructive`. Every list that asks first uses it: Services, Tags, Record fields, Products, Add-ons,
+   Credentials, Quick replies, saved words (Personalization), Days off, Service categories, `ChoiceListView`. Deletes that
+   remove at once (a client's preferences, suggested answers) keep the role. `check-ui-patterns.py` rule 7 fails a
+   `.swipeActions` block (or a function of the same file it calls) whose `role: .destructive` button only sets state;
+   before the fix it flagged the ten lists above, after it passes. The three deletion dialogs without one got the shared
+   Cancel id `deletionDialog.cancelButton`; `XCUIApplication.cancelDeletion(confirm:)` is the one helper.
+2. **Actions are buttons, choices are segments** (27d952eb): Calendar "Add an appointment" and every follow-up action
+   (`FollowUpRowCard`: main action, Mark as sent, Book, Bring back) are `.belloSecondary`; the export period
+   (`exportRecord.periodPicker`) and the incident edit's severity (`incidentDetail.edit.severityPicker`) use
+   `SegmentedChoiceRow` as is (SEG-1's internals untouched). No `ChoiceChips` left outside the incident form's symptoms.
+3. **Treatment plan test without the clock** (016b07d7): `-uiNow <ISO 8601>` (DEBUG, `LaunchOptions.uiNow`) is the "now"
+   of New appointment; `TreatmentPlanUITests` passes next Tuesday 12:00 UTC (09:00 in the seeds' São Paulo, Mon-Fri
+   09-18, 2 h notice) and takes the first free time of that day. The day-chip loop is gone.
+4. Test helpers (a9ed1d0d): the empty-day test drags the day out from under the pinned header before the tap;
+   `typeIntoNote` taps after the last line, so text is added at the end (a center tap had typed " on the left cheek"
+   before "Swelling").
+
+### Verified (this round)
+
+| Item | How | Result |
+|---|---|---|
+| Bug reproduced before the fix | `DeleteSwipeCancelUITests` on 1f9acb65 | 3 of 4 failed: "Cancel took Glow Facial / Sensitive Skin, 0 people / Mood, Free text off the list"; screenshot shows Tags without the row |
+| Swipe Delete -> Cancel keeps the row and the app running, then Delete -> confirm removes it: Services, Tags, Record fields; a client preference goes at once | `DeleteSwipeCancelUITests` (4) on 3b686bc5 | 4/4 pass |
+| Products under search and service categories: create, swipe, Cancel, delete | `CreateAndDeleteUITests` (2 cases) | 2/2 pass |
+| Delete swipe still red in dark mode (Add-ons, Credentials, Days off, Products, Record fields, Services, Tags, client preference) | `DeleteSwipeColorUITests` (8) | 8/8 pass |
+| Rule 7 | `python3 scripts/check-ui-patterns.py` | 10 errors before the conversion, 0 after |
+| Empty or closed day: "Add an appointment" is a full-width secondary button under the notice and opens New appointment | new `CalendarUITests.testAnEmptyDayOffersAddThatOpensNewAppointment` + screenshot | pass; screenshot seen |
+| Follow-up actions as secondary buttons | `HomeUITests.testTodaysVisitsOpenAndAReminderOpensTheMessageSheet` (taps Send reminder) + screenshot of To reach out | pass; screenshot seen |
+| New appointment from Home queue | `HomeUITests.testNewAppointmentIsOneTapAwayAndTheQueueGroupsAClient` | pass |
+| Export period segmented, "Last 12 months" chosen, PDF built | `RecordUITests.testExportBuildsAClientCopyWithoutPrivateNotes` + screenshot | pass; screenshot seen |
+| Incident edit: severity changed to Severe with the segment, saved, header says Severe; text appended at the end | `RecordUITests.testIncidentFromTheProfileIsSaved` + screenshot | pass; screenshot seen |
+| All record flows after the `typeIntoNote` change | `RecordUITests` (5) | 5/5 pass |
+| Treatment plan: plan saved, session 1 booked from it on a fixed Tuesday, run on a Saturday | `TreatmentPlanUITests` | pass |
+| Unit tests | `scripts/test.sh fast` | 3664/3664 pass |
+| Zero warnings | `scripts/build.sh` and the test builds | pass after fixing 3 line lengths and one parameter count |
+
+### Not verified (this round)
+- The long-press menu Delete of the converted lists (role kept there) and Edit beside the swipe: not exercised by a UI test.
+- Quick replies, Credentials, Add-ons, saved words, Days off, Service categories: Cancel after the swipe is not exercised
+  (same component and same fix as the three that are; the colour test covers their swipe).
+- `CreateAndDeleteUITests` follow-up reminder case and `HomeAuditUITests` (they tap `followUps.action.*`, ids unchanged): not run.
+- Follow-up cards with several actions (Mark as sent + Book) at large text sizes: no screenshot.
+- `check-warnings.sh` (device and Release) and the Full plan: not run.
+- Observation, not changed: a day opens scrolled to its first hour (or an hour before now), so on an empty or closed day
+  the notice and "Add an appointment" start hidden under the pinned header until she scrolls up.
