@@ -50,19 +50,17 @@ struct VisitDaySheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button { dismiss() } label: { Text("common.cancel") }
+                    Button(role: .cancel) { dismiss() }
                         .accessibilityIdentifier("visitDay.cancel")
                         .keyboardShortcut(.cancelAction)
                 }
             }
             .safeAreaInset(edge: .bottom) {
                 FlowBottomBar {
-                    Button(action: save) {
-                        if viewModel.isWorking { ProgressView() } else { Text("visitDay.save") }
-                    }
-                    .buttonStyle(.belloPrimary)
-                    .disabled(viewModel.isWorking)
-                    .accessibilityIdentifier("visitDay.save")
+                    Button(action: save) { Text("visitDay.save") }
+                        .buttonStyle(.belloPrimary)
+                        .buttonLoading(viewModel.isWorking)
+                        .accessibilityIdentifier("visitDay.save")
                 }
             }
         }

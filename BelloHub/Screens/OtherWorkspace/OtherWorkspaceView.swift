@@ -62,15 +62,9 @@ struct OtherWorkspaceView: View {
                 .buttonStyle(.belloPrimary)
                 .disabled(viewModel.isErasing)
                 .accessibilityIdentifier("otherWorkspace.signOutButton")
-            Button(action: viewModel.askToErase) {
-                if viewModel.isErasing {
-                    ProgressView().tint(Palette.coralText)
-                } else {
-                    Text("otherWorkspace.erase")
-                }
-            }
-            .buttonStyle(.belloTertiary)
-            .disabled(viewModel.isErasing)
+            Button(role: .destructive, action: viewModel.askToErase) { Text("otherWorkspace.erase") }
+                .buttonStyle(.belloDestructive)
+                .buttonLoading(viewModel.isErasing)
             .accessibilityIdentifier("otherWorkspace.eraseButton")
         }
         .padding(.horizontal, Spacing.gutter)

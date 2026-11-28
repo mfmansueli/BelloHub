@@ -36,10 +36,8 @@ struct VisitDetailHeader: View {
             if !visitDate.isVisitDay {
                 Button(action: onSetDay) {
                     Label { Text("visitDetail.setDay") } icon: { Image(icon: .calendar) }
-                        .font(Typography.metaStrong)
-                        .foregroundStyle(Palette.roseText)
-                        .frame(minHeight: Spacing.touchTarget)
                 }
+                .buttonStyle(.belloLink)
                 .accessibilityIdentifier("visitDetail.setDayInline")
             }
         }

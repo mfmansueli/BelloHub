@@ -133,7 +133,8 @@ struct CameraStepView: View {
             }
             Button { Task { await take() } } label: { Text("treatmentFlow.camera.capture") }
                 .buttonStyle(.belloPrimary)
-                .disabled(isTaking || !isReady)
+                .buttonLoading(isTaking)
+                .disabled(!isReady)
                 .accessibilityIdentifier("treatmentFlow.camera.captureButton")
         }
         .animation(MotionChange.animation(.fade, policy: motion), value: showsReference)
@@ -200,7 +201,7 @@ struct CameraStepView: View {
             FlowBottomBar {
                 Button { Task { await save(data) } } label: { Text("treatmentFlow.camera.save") }
                     .buttonStyle(.belloPrimary)
-                    .disabled(viewModel.isProcessingPhoto)
+                    .buttonLoading(viewModel.isProcessingPhoto)
                     .accessibilityIdentifier("treatmentFlow.camera.saveButton")
                 Button { shot = nil; viewModel.failure = nil } label: { Text("treatmentFlow.camera.retake") }
                     .buttonStyle(.belloTertiary)

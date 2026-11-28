@@ -70,8 +70,9 @@ struct ChoiceListView<ID: Hashable>: View {
                 }
             }
         }
-        // A single choice returns as soon as it changes: a tap here, or the item "New …" just created.
-        .onChange(of: singleValue) { dismiss() }
+        // A single choice returns as soon as it is made: a tap here, or the item "New …" just created. A choice that
+        // goes back to none (the chosen item was deleted here) keeps the list open.
+        .onChange(of: singleValue) { _, chosen in if chosen != nil { dismiss() } }
     }
 
     // MARK: - Parts
@@ -91,7 +92,7 @@ struct ChoiceListView<ID: Hashable>: View {
                         identifier: "\(idPrefix).none") { choose(nil) }
                 }
                 ForEach(Array(shown.enumerated()), id: \.element.id) { index, option in
-                    row(RowContent(title: option.title, subtitle: option.subtitle, avatarID: option.avatarID),
+                    row(RowContent(title: option.title, subtitle: option.subtitle, avatarOwnerID: option.avatarOwnerID),
                         isSelected: isSelected(option.id), identifier: "\(idPrefix).\(index)") { choose(option.id) }
                 }
             }
@@ -116,7 +117,7 @@ struct ChoiceListView<ID: Hashable>: View {
     private struct RowContent {
         let title: String
         var subtitle: String?
-        var avatarID: String?
+        var avatarOwnerID: UUID?
     }
 
     private func row(
@@ -124,7 +125,7 @@ struct ChoiceListView<ID: Hashable>: View {
     ) -> some View {
         Button(action: action) {
             HStack(spacing: Spacing.row) {
-                if let avatarID = content.avatarID { Avatar(name: content.title, id: avatarID, size: 36) }
+                if let owner = content.avatarOwnerID { PhotoAvatar(name: content.title, ownerID: owner, size: 36) }
                 VStack(alignment: .leading, spacing: Spacing.xxs) {
                     Text(spoken: content.title, locale: locale)
                         .font(isSelected ? Typography.bodyStrong : Typography.body).foregroundStyle(Palette.ink)
@@ -167,8 +168,10 @@ struct ChoiceListView<ID: Hashable>: View {
     private func choose(_ id: ID?) {
         switch selection {
         case .single(let binding):
-            // The same choice again changes nothing, so it returns here; a new one returns through `onChange`.
-            if binding.wrappedValue == id { dismiss() } else { binding.wrappedValue = id }
+            // The same choice again, or "None", returns here; a new one returns through `onChange`.
+            let isSame = binding.wrappedValue == id
+            binding.wrappedValue = id
+            if isSame || id == nil { dismiss() }
         case .multiple(let binding):
             guard let id else {
                 binding.wrappedValue = []

@@ -77,10 +77,8 @@ struct NewAppointmentContent: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    // A key, not a String: a String would show "common.cancel" itself.
-                    let cancelTitle: LocalizedStringKey = viewModel.didBook ? "common.close" : "common.cancel"
                     let cancelID = viewModel.didBook ? "newAppointment.closeButton" : "newAppointment.cancelButton"
-                    Button(action: cancel) { Text(cancelTitle) }
+                    Button(role: viewModel.didBook ? .close : .cancel, action: cancel)
                         .accessibilityIdentifier(cancelID)
                         .keyboardShortcut(.cancelAction)
                 }
@@ -207,16 +205,16 @@ extension NewAppointmentContent {
                 ErrorNotice(message: message).accessibilityIdentifier("newAppointment.saveError")
             }
             Button(action: viewModel.hasOccupiedTime ? scrollTo : book) {
-                if viewModel.isSaving {
-                    ProgressView()
-                } else if viewModel.hasOccupiedTime {
+                if viewModel.hasOccupiedTime {
                     Text("newAppointment.chooseAnother")
                 } else {
                     Text(viewModel.hasScheduleConflict ? "newAppointment.bookAnyway" : "newAppointment.confirm")
                 }
             }
             .buttonStyle(.belloPrimary)
-            .disabled(viewModel.isSaving || (!viewModel.canBook && !viewModel.hasOccupiedTime))
+            .buttonLoading(viewModel.isSaving)
+            // canBook is false while saving; the loading button already ignores taps, so it is not greyed out too.
+            .disabled(!viewModel.isSaving && !viewModel.canBook && !viewModel.hasOccupiedTime)
             .accessibilityIdentifier("newAppointment.confirmButton")
             if viewModel.hasScheduleConflict && !viewModel.hasOccupiedTime {
                 FittingRow {
@@ -247,7 +245,7 @@ extension NewAppointmentContent {
             ServicesView()
                 .toolbar {
                     ToolbarItem(placement: .confirmationAction) {
-                        Button { showsServices = false } label: { Text("common.done") }
+                        Button(role: .confirm) { showsServices = false }
                             .accessibilityIdentifier("newAppointment.services.doneButton")
                             .keyboardShortcut(.defaultAction)
                     }

@@ -163,14 +163,13 @@ struct PlanContentView: View {
                 .accessibilityIdentifier("plan.manageButton")
             } else {
                 Button(action: viewModel.buy) {
-                    if viewModel.isBusy {
-                        ProgressView().tint(Palette.onAction)
-                    } else {
-                        Text(buyTitle).motionNumber(buyTitle)
-                    }
+                    Text(buyTitle).motionNumber(buyTitle)
                 }
                 .buttonStyle(.belloPrimary)
-                .disabled(!viewModel.canBuy)
+                .buttonLoading(viewModel.isBusy)
+                // `canBuy` is false while buying too; then the spinner says it is working, not a greyed-out button
+                // (the style ignores taps meanwhile and `buy()` checks `canBuy` again).
+                .disabled(!viewModel.canBuy && !viewModel.isBusy)
                 .accessibilityIdentifier("plan.buyButton")
             }
             Button(action: viewModel.restore) { Text("plan.restore") }

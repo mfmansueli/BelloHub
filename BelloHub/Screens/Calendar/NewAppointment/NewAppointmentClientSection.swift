@@ -24,7 +24,7 @@ struct NewAppointmentClientSection: View {
                 identifier: "newAppointment.clientRow"
             ) {
                 if let client = viewModel.selectedClient {
-                    Avatar(name: client.name, id: client.id.uuidString, size: 36)
+                    PhotoAvatar(name: client.name, ownerID: client.id, size: 36)
                 }
             } destination: {
                 clientList
@@ -45,7 +45,7 @@ struct NewAppointmentClientSection: View {
                 ForEach(Array(viewModel.recentClients.enumerated()), id: \.element.id) { index, client in
                     Button { viewModel.selectClient(client.id) } label: {
                         HStack(spacing: Spacing.sm) {
-                            Avatar(name: client.name, id: client.id.uuidString, size: 28)
+                            PhotoAvatar(name: client.name, ownerID: client.id, size: 28)
                             Text(verbatim: client.name)
                         }
                     }
@@ -63,7 +63,7 @@ struct NewAppointmentClientSection: View {
         return ChoiceListView(
             title: LocalizedStringResource("clientPicker.title"),
             options: viewModel.choosableClients.map {
-                ChoiceOption(id: $0.id, title: $0.name, avatarID: $0.id.uuidString)
+                ChoiceOption(id: $0.id, title: $0.name, avatarOwnerID: $0.id)
             },
             selection: .single(Binding(
                 get: { viewModel.clientID },

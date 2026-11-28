@@ -71,8 +71,7 @@ struct WelcomeBackNotice: View {
     private var restoreLink: some View {
         if let url = Self.restoreHelpURL {
             Link(destination: url) { Text("onb.welcomeBack.restore") }
-                .font(Typography.metaStrong).foregroundStyle(Palette.roseText)
-                .frame(minHeight: Spacing.touchTarget)
+                .buttonStyle(.belloLink)
                 .accessibilityIdentifier("onboarding.welcomeBack.restoreLink")
         }
     }

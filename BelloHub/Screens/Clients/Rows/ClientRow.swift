@@ -19,7 +19,7 @@ struct ClientRow: View {
 
     var body: some View {
         HStack(spacing: Spacing.row) {
-            Avatar(name: entry.client.name, id: entry.client.id.uuidString, size: 48).fixedAvatarText()
+            PhotoAvatar(name: entry.client.name, ownerID: entry.client.id, size: 48).fixedAvatarText()
             if dynamicTypeSize.isAccessibilitySize {
                 VStack(alignment: .leading, spacing: Spacing.xs) {
                     texts

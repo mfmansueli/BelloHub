@@ -60,8 +60,7 @@ struct ReviewCard: View {
                 }
             } else {
                 Button(action: onReopen) { Text("treatmentFlow.review.change") }
-                    .buttonStyle(.belloTertiary)
-                    .frame(minHeight: Spacing.touchTarget)
+                    .buttonStyle(.belloLink)
                     .accessibilityIdentifier("\(identifier).change")
             }
         }
@@ -81,7 +80,7 @@ struct ReviewCard: View {
                     .buttonStyle(.belloChip(selected: true))
                     .accessibilityIdentifier("\(identifier).saveEdit")
                 Button { isEditing = false } label: { Text("common.cancel") }
-                    .buttonStyle(.belloChip(selected: false))
+                    .buttonStyle(.belloLink)
                     .accessibilityIdentifier("\(identifier).cancelEdit")
             }
         }

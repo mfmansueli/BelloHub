@@ -10,24 +10,48 @@ import UniformTypeIdentifiers
 /// The default photo pipeline, on ImageIO only: it decodes the source once per output, scales it down (never up),
 /// applies the orientation to the pixels, and re-encodes as JPEG from the bare pixels, so no EXIF, GPS, TIFF or
 /// maker note from the source can survive. It does not use the photo library in any way.
+/// The defaults are the treatment photo's sizes (docs/05-DATA-MODEL.md, "Photos pipeline"); `avatar` is the smaller
+/// set for the photo in an avatar circle (PHOTO-1).
 struct ImageIOPhotoProcessing: PhotoProcessing {
     static let maximumSide = 2048
     static let thumbnailSide = 320
     /// The size the full image aims for; quality steps down until it fits, so a detailed photo is not rejected.
     static let targetBytes = 400_000
 
+    /// An avatar photo: 1024 px is sharp full screen on any iPhone (the 512 px first proposed looks soft there), and
+    /// 160 px covers a 52 pt list circle at 3x while a long list of decoded thumbnails stays small in memory.
+    static let avatar = ImageIOPhotoProcessing(longestSide: 1024, thumbnailLongestSide: 160, byteTarget: 200_000)
+
+    /// The longest side of the full image, in pixels.
+    let longestSide: Int
+    /// The longest side of the thumbnail, in pixels.
+    let thumbnailLongestSide: Int
+    let byteTarget: Int
+
+    init(
+        longestSide: Int = Self.maximumSide, thumbnailLongestSide: Int = Self.thumbnailSide,
+        byteTarget: Int = Self.targetBytes
+    ) {
+        self.longestSide = longestSide
+        self.thumbnailLongestSide = thumbnailLongestSide
+        self.byteTarget = byteTarget
+    }
+
     func process(_ source: Data) async throws -> PhotoData {
-        try await Task.detached(priority: .userInitiated) { try Self.run(source) }.value
+        let sizes = (longestSide, thumbnailLongestSide, byteTarget)
+        return try await Task.detached(priority: .userInitiated) {
+            try Self.run(source, side: sizes.0, thumbnailSide: sizes.1, targetBytes: sizes.2)
+        }.value
     }
 
     // MARK: - Private
 
     private static let qualities: [Double] = [0.85, 0.75, 0.65, 0.55, 0.45, 0.35]
 
-    private static func run(_ source: Data) throws -> PhotoData {
+    private static func run(_ source: Data, side: Int, thumbnailSide: Int, targetBytes: Int) throws -> PhotoData {
         guard let imageSource = CGImageSourceCreateWithData(source as CFData, nil),
               CGImageSourceGetCount(imageSource) > 0 else { throw PhotoProcessingError.unreadable }
-        let image = try encode(imageSource, side: maximumSide, qualities: qualities, targetBytes: targetBytes)
+        let image = try encode(imageSource, side: side, qualities: qualities, targetBytes: targetBytes)
         let thumbnail = try encode(imageSource, side: thumbnailSide, qualities: [0.7], targetBytes: .max)
         return PhotoData(image: image, thumbnail: thumbnail)
     }

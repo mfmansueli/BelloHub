@@ -6,13 +6,15 @@
 import SwiftUI
 
 /// Two or three overlapping shapes in the brand illustration fills and one symbol, a title, one line saying what to do
-/// next and at most one primary action. Every list and every screen that loads data defines this state.
+/// next and at most one action: primary by default, or the level the host gives (`actionStyle`) when the screen
+/// already shows its one primary elsewhere (BTN-1). Every list and every screen that loads data defines this state.
 struct EmptyState: View {
     let icon: Icon
     let title: Text
     let message: Text
     var actionTitle: LocalizedStringKey?
     var action: (() -> Void)?
+    var actionStyle: BelloButtonStyle = .belloPrimary
 
     init(
         icon: Icon, title: LocalizedStringKey, message: LocalizedStringKey,
@@ -30,6 +32,13 @@ struct EmptyState: View {
         self.action = action
     }
 
+    /// The same state with its action at another button level.
+    func emptyStateActionStyle(_ style: BelloButtonStyle) -> EmptyState {
+        var copy = self
+        copy.actionStyle = style
+        return copy
+    }
+
     var body: some View {
         VStack(spacing: Spacing.md) {
             illustration
@@ -44,7 +53,7 @@ struct EmptyState: View {
                 .multilineTextAlignment(.center)
             if let actionTitle, let action {
                 Button(action: action) { Text(actionTitle) }
-                    .buttonStyle(.belloPrimary)
+                    .buttonStyle(actionStyle)
                     .padding(.top, Spacing.sm)
             }
         }

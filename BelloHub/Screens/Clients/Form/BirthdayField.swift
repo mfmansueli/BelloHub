@@ -24,16 +24,11 @@ struct BirthdayField: View {
                     .accessibilityAddTraits(.isHeader)
                 Spacer(minLength: Spacing.sm)
                 if !birthday.isEmpty {
-                    // The frame and the shape are on the label: outside it they drew space that did not answer
-                    // (F2-05, a 38 x 19 pt target).
-                    Button { birthday = BirthdayInput() } label: {
-                        Text("clientForm.birthday.clear")
-                            .font(Typography.metaStrong)
-                            .foregroundStyle(Palette.roseText)
-                            .frame(minWidth: Spacing.touchTarget, minHeight: Spacing.touchTarget)
-                            .contentShape(Rectangle())
-                    }
-                    .accessibilityIdentifier("clientEdit.birthdayClearButton")
+                    // The link level puts the 44 pt frame and the tap shape on the label: outside it they drew space
+                    // that did not answer (F2-05, a 38 x 19 pt target).
+                    Button { birthday = BirthdayInput() } label: { Text("clientForm.birthday.clear") }
+                        .buttonStyle(.belloLink)
+                        .accessibilityIdentifier("clientEdit.birthdayClearButton")
                 }
             }
             let layout = dynamicTypeSize.isAccessibilitySize
@@ -89,7 +84,7 @@ struct BirthdayField: View {
             .padding(.horizontal, Spacing.md)
             .frame(maxWidth: .infinity, minHeight: 52)
             .background(Palette.sunken, in: shape)
-            .overlay { shape.strokeBorder(problem == nil ? Palette.fieldBorder : Palette.coralText, lineWidth: 1.5) }
+            .fieldBorder(focused: false, error: problem != nil, in: shape)
         }
         .accessibilityLabel(placeholder)
         .accessibilityValue(selection.wrappedValue.map { label($0) } ?? Text(placeholder))

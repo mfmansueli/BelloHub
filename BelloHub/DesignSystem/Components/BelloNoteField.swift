@@ -40,12 +40,7 @@ struct BelloNoteField: View {
                 .padding(.vertical, Spacing.row)
                 .frame(minHeight: 52, alignment: .topLeading)
                 .background(Palette.sunken, in: shape)
-                .overlay { shape.strokeBorder(Palette.fieldBorder, lineWidth: 1.5) }
-                .overlay {
-                    if isFocused {
-                        shape.strokeBorder(Palette.roseText, lineWidth: 3).padding(-3).allowsHitTesting(false)
-                    }
-                }
+                .fieldBorder(focused: isFocused, in: shape)
                 .accessibilityIdentifier(identifier ?? "")
         }
     }

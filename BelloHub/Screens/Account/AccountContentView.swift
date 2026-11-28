@@ -46,7 +46,7 @@ struct AccountContentView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .confirmationAction) {
-                Button(action: viewModel.save) { Text("account.save") }
+                Button(role: .confirm, action: viewModel.save)
                     .disabled(!viewModel.canSave)
                     .accessibilityIdentifier("account.saveButton")
                     .keyboardShortcut(.defaultAction)
@@ -73,11 +73,12 @@ struct AccountContentView: View {
     // MARK: - Sections
 
     private var header: some View {
-        HStack(spacing: Spacing.md) {
-            Avatar(name: viewModel.displayName, id: viewModel.stored?.id.uuidString ?? "", size: 72)
-            Text("account.photo.note").font(Typography.meta).foregroundStyle(Palette.ink2)
-        }
-        .accessibilityElement(children: .combine)
+        // Her photo, changed with a tap on the circle as everywhere else (`EditablePhotoAvatar`).
+        EditablePhotoAvatar(
+            name: viewModel.displayName, ownerID: viewModel.stored?.id, size: 88, identifier: "account.photo",
+            prefersFrontCamera: true
+        )
+        .frame(maxWidth: .infinity)
     }
 
     @ViewBuilder

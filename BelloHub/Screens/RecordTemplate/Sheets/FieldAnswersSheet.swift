@@ -89,15 +89,15 @@ struct FieldAnswersSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button { if hasChanges { asksDiscard = true } else { dismiss() } } label: { Text("common.cancel") }
+                    Button(role: .cancel) { if hasChanges { asksDiscard = true } else { dismiss() } }
                         .accessibilityIdentifier("recordTemplate.answers.cancel")
                         .keyboardShortcut(.cancelAction)
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button {
+                    Button(role: .confirm) {
                         onSave(answers)
                         dismiss()
-                    } label: { Text("recordTemplate.services.save") }
+                    }
                         .disabled(!hasChanges)
                         .accessibilityIdentifier("recordTemplate.answers.save")
                         .keyboardShortcut(.defaultAction)

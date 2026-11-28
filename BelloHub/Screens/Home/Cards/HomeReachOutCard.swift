@@ -55,7 +55,7 @@ struct HomeReachOutCard: View {
 
     private func previewContent(_ row: FollowUpQueue.Row) -> some View {
         HStack(alignment: .top, spacing: Spacing.row) {
-            Avatar(name: row.client.name, id: row.client.id.uuidString, size: 40)
+            PhotoAvatar(name: row.client.name, ownerID: row.client.id, size: 40)
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text(verbatim: row.client.name).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
                 Text(spoken: FollowUpReasonText(formatters: formatters).why(row.primary.reason), locale: locale)

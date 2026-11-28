@@ -29,12 +29,9 @@ struct VisitAutosaveStatus: View {
             case .failed:
                 Image(icon: .alert).accessibilityHidden(true)
                 Text("visitForm.autosave.failed")
-                Button(action: onRetry) {
-                    Text("treatmentFlow.retry").font(Typography.footnoteStrong).underline()
-                        .frame(minWidth: Spacing.gloveTarget, minHeight: Spacing.gloveTarget)
-                        .contentShape(Rectangle())
-                }
-                .accessibilityIdentifier("visitForm.autosave.retry")
+                Button(action: onRetry) { Text("treatmentFlow.retry") }
+                    .buttonStyle(.belloLink)
+                    .accessibilityIdentifier("visitForm.autosave.retry")
             }
         }
         .font(Typography.footnote)

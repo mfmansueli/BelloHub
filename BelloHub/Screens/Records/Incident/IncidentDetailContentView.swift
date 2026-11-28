@@ -42,18 +42,18 @@ struct IncidentDetailContentView: View {
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {
                         if viewModel.isEditing {
-                            Button { viewModel.cancelEditing() } label: { Text("common.cancel") }
+                            Button(role: .cancel) { viewModel.cancelEditing() }
                                 .accessibilityIdentifier("incidentDetail.edit.cancelButton")
                                 .keyboardShortcut(.cancelAction)
                         } else {
-                            Button { dismiss() } label: { Text("common.close") }
+                            Button(role: .close) { dismiss() }
                                 .accessibilityIdentifier("incidentDetail.closeButton")
                                 .keyboardShortcut(.cancelAction)
                         }
                     }
                     ToolbarItem(placement: .confirmationAction) {
                         if viewModel.isEditing {
-                            Button { viewModel.saveEdit() } label: { Text("patch.saveChanges") }
+                            Button(role: .confirm) { viewModel.saveEdit() }
                                 .disabled(!viewModel.canSaveEdit)
                                 .accessibilityIdentifier("incidentDetail.edit.saveButton")
                                 .keyboardShortcut(.defaultAction)

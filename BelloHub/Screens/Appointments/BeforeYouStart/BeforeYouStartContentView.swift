@@ -38,7 +38,7 @@ struct BeforeYouStartContentView: View {
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {
-                        Button { dismiss() } label: { Text("common.close") }
+                        Button(role: .close) { dismiss() }
                             .accessibilityIdentifier("beforeYouStart.closeButton")
                             .keyboardShortcut(.cancelAction)
                     }
@@ -125,9 +125,8 @@ struct BeforeYouStartContentView: View {
                 }
                 NavigationLink { ClientHealthView(clientID: visit.client.id) } label: {
                     Text("beforeYouStart.openHealth")
-                        .font(Typography.metaStrong).foregroundStyle(Palette.roseText)
-                        .frame(minHeight: Spacing.touchTarget, alignment: .leading)
                 }
+                .buttonStyle(.belloLink)
                 .accessibilityIdentifier("beforeYouStart.healthLink")
             }
             .padding(.horizontal, Spacing.gutter)
@@ -254,11 +253,9 @@ struct BeforeYouStartContentView: View {
     }
 
     private var completeButton: some View {
-        Button { viewModel.complete() } label: {
-            if viewModel.isWorking { ProgressView() } else { Text("appointment.action.complete") }
-        }
-        .buttonStyle(.belloPrimary)
-        .disabled(viewModel.isWorking)
-        .accessibilityIdentifier("beforeYouStart.completeButton")
+        Button { viewModel.complete() } label: { Text("appointment.action.complete") }
+            .buttonStyle(.belloPrimary)
+            .buttonLoading(viewModel.isWorking)
+            .accessibilityIdentifier("beforeYouStart.completeButton")
     }
 }

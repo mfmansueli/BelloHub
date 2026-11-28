@@ -44,7 +44,7 @@ struct LockedView: View {
         .confirmationDialog(Text("locked.help.title"), isPresented: $showsWayOut, titleVisibility: .visible) {
             Button(action: writeToSupport) { Text("help.contact") }
                 .accessibilityIdentifier("locked.help.contactButton")
-            Button(action: onSignOut) { Text("more.signOut") }
+            Button(role: .destructive, action: onSignOut) { Text("more.signOut") }
                 .accessibilityIdentifier("locked.help.signOutButton")
             Button(role: .cancel) {} label: { Text("common.cancel") }
         } message: {

@@ -56,27 +56,38 @@ struct MoreView: View {
 
     // MARK: - Sections
 
-    /// Opens her account (7.1).
+    /// Her photo is the circle itself (`EditablePhotoAvatar`, as in Quick access); the rest of the card opens her
+    /// account (7.1).
     private var profileCard: some View {
-        NavigationLink(value: MoreRoute.account) {
-            HeroCard {
-                HStack(spacing: Spacing.md) {
-                    Avatar(name: name, id: profile.profile?.id.uuidString ?? name, size: 64)
-                    VStack(alignment: .leading, spacing: Spacing.xxs) {
-                        Text(verbatim: name).font(Typography.subtitle).foregroundStyle(HeroPalette.ink)
-                        if !subtitle.isEmpty {
-                            Text(spoken: subtitle, locale: locale).font(Typography.meta)
-                                .foregroundStyle(HeroPalette.ink2)
-                        }
-                        Text("more.profileCard.open").font(Typography.metaStrong).foregroundStyle(HeroPalette.ink2)
-                    }
-                    Spacer(minLength: 0)
-                    Image(icon: .forward)
-                        .iconFont(14, weight: .semibold)
-                        .foregroundStyle(HeroPalette.ink2)
-                        .accessibilityHidden(true)
-                }
+        HeroCard {
+            HStack(spacing: Spacing.md) {
+                EditablePhotoAvatar(
+                    name: name, ownerID: profile.profile?.id, size: 64, identifier: "more.profileCard.photo",
+                    prefersFrontCamera: true
+                )
+                profileLink
             }
+        }
+    }
+
+    private var profileLink: some View {
+        NavigationLink(value: MoreRoute.account) {
+            HStack(spacing: Spacing.md) {
+                VStack(alignment: .leading, spacing: Spacing.xxs) {
+                    Text(verbatim: name).font(Typography.subtitle).foregroundStyle(HeroPalette.ink)
+                    if !subtitle.isEmpty {
+                        Text(spoken: subtitle, locale: locale).font(Typography.meta)
+                            .foregroundStyle(HeroPalette.ink2)
+                    }
+                    Text("more.profileCard.open").font(Typography.metaStrong).foregroundStyle(HeroPalette.ink2)
+                }
+                Spacer(minLength: 0)
+                Image(icon: .forward)
+                    .iconFont(14, weight: .semibold)
+                    .foregroundStyle(HeroPalette.ink2)
+                    .accessibilityHidden(true)
+            }
+            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .combine)

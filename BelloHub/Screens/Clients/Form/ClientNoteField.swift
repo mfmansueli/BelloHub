@@ -28,12 +28,7 @@ struct ClientNoteField: View {
             .padding(Spacing.md)
             .frame(maxWidth: .infinity, minHeight: 96, alignment: .topLeading)
             .background(Palette.sunken, in: shape)
-            .overlay { shape.strokeBorder(Palette.fieldBorder, lineWidth: 1.5) }
-            .overlay {
-                if isFocused {
-                    shape.strokeBorder(Palette.roseText, lineWidth: 3).padding(-3).allowsHitTesting(false)
-                }
-            }
+            .fieldBorder(focused: isFocused, in: shape)
             .accessibilityIdentifier(identifier)
             FooterNote(text: "clientForm.note.footer")
         }

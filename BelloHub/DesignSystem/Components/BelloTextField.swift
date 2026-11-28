@@ -5,8 +5,8 @@
 
 import SwiftUI
 
-/// A labeled field: 52 pt high, radius 14, `sunken` fill, 1.5 pt `fieldBorder`, and a 3 pt `roseText`
-/// focus ring outside the border. An error shows its message under the field and is spoken as the hint.
+/// A labeled field: 52 pt high, radius 14, `sunken` fill, and the shared `fieldBorder` (its own border turns orange
+/// while focused). An error shows its message under the field and is spoken as the hint.
 /// `isSensitive` turns off autocorrection, autocapitalization and spellcheck, so the keyboard never
 /// learns clinical text (docs/10-WEB-BOOKING.md section 5 has the same rule for the web).
 struct BelloTextField: View {
@@ -56,12 +56,7 @@ struct BelloTextField: View {
                 .padding(.horizontal, Spacing.md)
                 .frame(minHeight: 52)
                 .background(Palette.sunken, in: shape)
-                .overlay { shape.strokeBorder(borderColor, lineWidth: 1.5) }
-                .overlay {
-                    if isFocused {
-                        shape.strokeBorder(Palette.roseText, lineWidth: 3).padding(-3).allowsHitTesting(false)
-                    }
-                }
+                .fieldBorder(focused: isFocused, error: errorMessage != nil, in: shape)
                 .accessibilityHint(errorMessage.map { Text($0) } ?? Text(verbatim: ""))
                 .accessibilityIdentifier(identifier ?? "")
             if let errorMessage {
@@ -71,10 +66,6 @@ struct BelloTextField: View {
                     .accessibilityAddTraits(.updatesFrequently)
             }
         }
-    }
-
-    private var borderColor: Color {
-        errorMessage == nil ? Palette.fieldBorder : Palette.coralText
     }
 
     private var shape: RoundedRectangle {

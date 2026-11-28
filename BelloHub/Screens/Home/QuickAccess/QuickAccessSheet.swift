@@ -8,7 +8,8 @@ import SwiftUI
 /// Opens from her avatar on Home: her profile, her booking link ready to copy or share, and the settings that keep the
 /// business running (booking page, services, hours, products, record fields, plan, notifications, language), then
 /// Lock now and All settings. A row closes the sheet and opens the same screen as in More, on the More tab: one screen
-/// per setting, so nothing here can drift from More.
+/// per setting, so nothing here can drift from More. Under her profile, Add photo or Change photo (and Remove photo
+/// when she has one) set the photo in her avatar (PHOTO-1); it stays in her vault and never reaches her booking page.
 struct QuickAccessSheet: View {
     @State private var viewModel = QuickAccessViewModel()
 
@@ -42,7 +43,9 @@ struct QuickAccessSheet: View {
                     closeIdentifier: "home.quickAccess.closeButton", onClose: { dismiss() }
                 )
                 VStack(alignment: .leading, spacing: Spacing.lg) {
-                    profileCard
+                    VStack(spacing: Spacing.sm) {
+                        profileCard
+                    }
                     linkCard
                     section("more.section.business", items: QuickAccessItem.business)
                     section("more.section.preferences", items: QuickAccessItem.preferences)
@@ -67,32 +70,43 @@ struct QuickAccessSheet: View {
 
     // MARK: - Parts
 
+    /// Her photo is the circle itself (owner, 2026-11-28): a tap opens the photo menu; the rest opens Account.
     private var profileCard: some View {
-        Button { open([.account]) } label: {
-            HStack(spacing: Spacing.md) {
-                Avatar(name: subtitles.name, id: profile.profile?.id.uuidString ?? subtitles.name, size: 64)
-                VStack(alignment: .leading, spacing: Spacing.xxs) {
-                    Text(verbatim: subtitles.name).font(Typography.subtitle).foregroundStyle(Palette.ink)
-                    if !subtitles.headline.isEmpty {
-                        Text(spoken: subtitles.headline, locale: locale).font(Typography.meta)
-                            .foregroundStyle(Palette.ink2)
+        HStack(spacing: Spacing.md) {
+            avatarMenu
+            Button { open([.account]) } label: {
+                HStack(spacing: Spacing.md) {
+                    VStack(alignment: .leading, spacing: Spacing.xxs) {
+                        Text(verbatim: subtitles.name).font(Typography.subtitle).foregroundStyle(Palette.ink)
+                        if !subtitles.headline.isEmpty {
+                            Text(spoken: subtitles.headline, locale: locale).font(Typography.meta)
+                                .foregroundStyle(Palette.ink2)
+                        }
+                        Text("more.profileCard.open").font(Typography.metaStrong).foregroundStyle(Palette.roseText)
                     }
-                    Text("more.profileCard.open").font(Typography.metaStrong).foregroundStyle(Palette.roseText)
+                    Spacer(minLength: 0)
+                    Image(icon: .forward)
+                        .iconFont(14, weight: .semibold)
+                        .foregroundStyle(Palette.ink2)
+                        .accessibilityHidden(true)
                 }
-                Spacer(minLength: 0)
-                Image(icon: .forward)
-                    .iconFont(14, weight: .semibold)
-                    .foregroundStyle(Palette.ink2)
-                    .accessibilityHidden(true)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .contentShape(Rectangle())
             }
-            .padding(Spacing.md)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .belloCard()
-            .contentShape(Rectangle())
+            .buttonStyle(.plain)
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("home.quickAccess.profile")
         }
-        .buttonStyle(.plain)
-        .accessibilityElement(children: .combine)
-        .accessibilityIdentifier("home.quickAccess.profile")
+        .padding(Spacing.md)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .belloCard()
+    }
+
+    private var avatarMenu: some View {
+        EditablePhotoAvatar(
+            name: subtitles.name, ownerID: profile.profile?.id, size: 64, identifier: "home.quickAccess.photo",
+            prefersFrontCamera: true
+        )
     }
 
     /// The same card as on the booking page settings: the link, what it does right now, Copy and Share.

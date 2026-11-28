@@ -214,7 +214,7 @@ struct VisitDetailContentView: View {
                 }
             }
         } label: {
-            Image(icon: .ellipsis).frame(width: Spacing.touchTarget, height: Spacing.touchTarget)
+            Image(icon: .ellipsis)
         }
         .accessibilityLabel(Text("clientRecord.menu.label"))
         // Voice Control: the name as VoiceOver says it, then the short word she is likely to say (P4).

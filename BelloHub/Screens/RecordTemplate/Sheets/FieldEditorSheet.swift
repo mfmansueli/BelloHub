@@ -21,6 +21,7 @@ struct FieldEditorSheet: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
     @FocusState private var isFocused: Bool
+    @FocusState private var optionsFocused: Bool
 
     init(mode: FieldEditorMode, viewModel: RecordTemplateViewModel) {
         self.mode = mode
@@ -57,7 +58,7 @@ struct FieldEditorSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(action: cancel) { Text("common.cancel") }
+                    Button(role: .cancel, action: cancel)
                         .accessibilityIdentifier("fieldEditor.cancelButton")
                         .keyboardShortcut(.cancelAction)
                 }
@@ -94,7 +95,7 @@ struct FieldEditorSheet: View {
                 .padding(.horizontal, Spacing.md)
                 .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
                 .background(Palette.sunken, in: fieldShape)
-                .overlay { fieldShape.strokeBorder(Palette.fieldBorder, lineWidth: 1.5) }
+                .fieldBorder(focused: false, in: fieldShape)
                 .accessibilityIdentifier("fieldEditor.kindPicker")
             if mode.field != nil {
                 Text("fieldEditor.kind.locked").font(Typography.footnote).foregroundStyle(Palette.ink2)
@@ -113,10 +114,11 @@ struct FieldEditorSheet: View {
             .lineLimit(3...8)
             .font(Typography.body)
             .foregroundStyle(Palette.ink)
+            .focused($optionsFocused)
             .padding(Spacing.md)
             .frame(maxWidth: .infinity, minHeight: 52, alignment: .topLeading)
             .background(Palette.sunken, in: fieldShape)
-            .overlay { fieldShape.strokeBorder(optionsBorder, lineWidth: 1.5) }
+            .fieldBorder(focused: optionsFocused, error: optionsError != nil, in: fieldShape)
             .accessibilityHint(optionsError.map { Text($0) } ?? Text(verbatim: ""))
             .accessibilityIdentifier("fieldEditor.optionsField")
             if let optionsError {
@@ -136,7 +138,7 @@ struct FieldEditorSheet: View {
     }
 
     private func deleteButton(for field: RecordFieldSetting) -> some View {
-        Button { pendingDeletion = field } label: { Text("fieldEditor.delete") }
+        Button(role: .destructive) { pendingDeletion = field } label: { Text("fieldEditor.delete") }
             .buttonStyle(.belloDestructive)
             .padding(.top, Spacing.sm)
             .accessibilityIdentifier("fieldEditor.deleteButton")
@@ -144,14 +146,11 @@ struct FieldEditorSheet: View {
 
     private var saveButton: some View {
         Button(action: save) {
-            if isSaving {
-                ProgressView()
-            } else {
-                Text(mode.field == nil ? "fieldEditor.add" : "fieldEditor.save")
-            }
+            Text(mode.field == nil ? "fieldEditor.add" : "fieldEditor.save")
         }
         .buttonStyle(.belloPrimary)
-        .disabled(issue != nil || isSaving)
+        .buttonLoading(isSaving)
+        .disabled(issue != nil)
         .padding(.horizontal, Spacing.gutter)
         .padding(.vertical, Spacing.md)
         .background(Palette.bg)
@@ -160,10 +159,6 @@ struct FieldEditorSheet: View {
 
     private var fieldShape: RoundedRectangle {
         RoundedRectangle(cornerRadius: Radius.input, style: .continuous)
-    }
-
-    private var optionsBorder: Color {
-        optionsError == nil ? Palette.fieldBorder : Palette.coralText
     }
 
     // MARK: - Rules

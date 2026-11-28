@@ -72,26 +72,20 @@ struct TimeZoneNoticeCard: View {
     }
 
     private var usePhoneButton: some View {
-        Button(action: onUsePhoneZone) {
-            if isSaving {
-                ProgressView().frame(maxWidth: .infinity)
-            } else {
-                Text("timeZoneNotice.usePhone").frame(maxWidth: .infinity)
-            }
-        }
-        .buttonStyle(.belloSecondary)
-        .disabled(isSaving)
-        .accessibilityIdentifier("home.timeZoneNotice.usePhone")
+        Button(action: onUsePhoneZone) { Text("timeZoneNotice.usePhone") }
+            .buttonStyle(.belloSecondary)
+            .buttonLoading(isSaving)
+            .accessibilityIdentifier("home.timeZoneNotice.usePhone")
     }
 
     @ViewBuilder
     private var secondaryButtons: some View {
         Button(action: onKeep) { Text("timeZoneNotice.keep") }
-            .buttonStyle(.belloTertiary)
+            .buttonStyle(.belloLink)
             .disabled(isSaving)
             .accessibilityIdentifier("home.timeZoneNotice.keep")
         Button(action: onLanguageRegion) { Text("timeZoneNotice.languageRegion") }
-            .buttonStyle(.belloTertiary)
+            .buttonStyle(.belloLink)
             .accessibilityIdentifier("home.timeZoneNotice.languageRegion")
     }
 }

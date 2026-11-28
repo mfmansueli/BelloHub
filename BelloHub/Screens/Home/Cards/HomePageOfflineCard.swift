@@ -6,8 +6,8 @@
 import SwiftUI
 
 /// The first-day card of Home (HOME-01): her booking page is not online yet, and its one next step opens the booking
-/// page settings, where Go online and what is still missing are. The primary action of Home while it shows: nothing
-/// else on a first day moves her closer to a first online booking.
+/// page settings, where Go online and what is still missing are. Secondary: "New appointment" above it is Home's one
+/// primary action (BTN-1).
 struct HomePageOfflineCard: View {
     let onPutOnline: () -> Void
 
@@ -33,7 +33,7 @@ struct HomePageOfflineCard: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
             Button(action: onPutOnline) { Text("home.pageOffline.action") }
-                .buttonStyle(.belloPrimary)
+                .buttonStyle(.belloSecondary)
                 .accessibilityIdentifier("home.pageOffline.button")
         }
         .padding(Spacing.md)

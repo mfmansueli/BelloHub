@@ -26,7 +26,7 @@ struct FollowUpRowCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.md) {
             HStack(spacing: Spacing.row) {
-                Avatar(name: row.client.name, id: row.client.id.uuidString, size: 44)
+                PhotoAvatar(name: row.client.name, ownerID: row.client.id, size: 44)
                 Text(verbatim: row.client.name).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .accessibilityAddTraits(.isHeader)

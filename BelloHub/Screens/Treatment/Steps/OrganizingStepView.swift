@@ -43,7 +43,7 @@ struct OrganizingStepView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {
-                Button { viewModel.cancelOrganizing() } label: { Text("common.cancel") }
+                Button(role: .cancel) { viewModel.cancelOrganizing() }
                     .accessibilityIdentifier("treatmentFlow.organizing.cancelButton")
                     .keyboardShortcut(.cancelAction)
             }

@@ -47,4 +47,7 @@ enum VaultKind: String, CaseIterable, Sendable {
     case savedOption
     /// What a client sent through the check-in page, kept in the record (FT-10). Feeling and note are sealed.
     case checkin
+    /// The photo in an avatar circle (PHOTO-1): hers, owned by her profile's id, or one client's, owned by the client.
+    /// The picture is sealed in `blob` and `thumbnail`, like a treatment photo.
+    case avatarPhoto
 }

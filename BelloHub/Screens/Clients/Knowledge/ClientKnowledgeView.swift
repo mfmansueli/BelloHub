@@ -44,12 +44,12 @@ struct ClientKnowledgeView: View {
             .toolbarVisibility(.hidden, for: .tabBar)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(action: cancel) { Text("common.cancel") }
+                    Button(role: .cancel, action: cancel)
                         .accessibilityIdentifier("clientKnowledge.cancelButton")
                         .keyboardShortcut(.cancelAction)
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button { viewModel.done() } label: { Text("clientKnowledge.done") }
+                    Button(role: .confirm) { viewModel.done() }
                         .disabled(viewModel.original == nil || viewModel.isSaving)
                         .accessibilityIdentifier("clientKnowledge.doneButton")
                         .keyboardShortcut(.defaultAction)

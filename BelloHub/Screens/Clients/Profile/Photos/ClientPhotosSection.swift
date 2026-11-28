@@ -82,8 +82,7 @@ struct ClientPhotosSection: View {
                 Spacer(minLength: Spacing.sm)
                 // Actions, not choices (D108 rule 7): secondary buttons as wide as their words.
                 Button { stopComparing() } label: { Text("common.cancel") }
-                    .buttonStyle(.belloSecondary)
-                    .fixedSize(horizontal: true, vertical: false)
+                    .buttonStyle(.belloLink)
                     .accessibilityIdentifier("clientRecord.photos.compareCancel")
             } else {
                 Spacer(minLength: 0)

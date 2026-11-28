@@ -107,6 +107,8 @@ struct LaunchOptions: Equatable {
     var uiCrossFade = false
     /// `-uiDimFlashing`: runs the app as with Dim Flashing Lights on (the capture flash is skipped).
     var uiDimFlashing = false
+    /// `-uiReduceTransparency`: runs the app as with Reduce Transparency on (the glass buttons turn solid).
+    var uiReduceTransparency = false
     /// `-uiDifferentiateWithoutColor`: runs the app as with Differentiate Without Color on, so state never rides on
     /// color alone (accessibility-parity.md row 3).
     var uiDifferentiateWithoutColor = false
@@ -155,6 +157,7 @@ struct LaunchOptions: Equatable {
         uiButtonShapes = arguments.contains("-uiButtonShapes")
         uiCrossFade = arguments.contains("-uiCrossFade")
         uiDimFlashing = arguments.contains("-uiDimFlashing")
+        uiReduceTransparency = arguments.contains("-uiReduceTransparency")
         uiDifferentiateWithoutColor = arguments.contains("-uiDifferentiateWithoutColor")
         uiDiagnostics = arguments.contains("-uiDiagnostics")
         uiSync = Self.value(after: "-uiSync", in: arguments)

@@ -15,7 +15,7 @@ struct VisitDetailsCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.md) {
             HStack(spacing: Spacing.row) {
-                Avatar(name: viewModel.client?.name ?? "", id: viewModel.clientID.uuidString, size: 44)
+                PhotoAvatar(name: viewModel.client?.name ?? "", ownerID: viewModel.clientID, size: 44)
                 Text(verbatim: viewModel.client?.name ?? "")
                     .font(Typography.bodyStrong)
                     .foregroundStyle(Palette.ink)

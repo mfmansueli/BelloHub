@@ -9,7 +9,8 @@ import SwiftUI
 /// "cancels often", no-shows, "online booking stopped") and three small actions: message, call and edit. Call needs a
 /// phone number; Message is always there, since its sheet can share the text another way and says so (CLI-21). The
 /// chips that lead somewhere act (CLI-07): the no-shows open their history, "Online booking stopped" and "Archived"
-/// open Edit, where both are switched back.
+/// open Edit, where both are switched back. The avatar is 100 pt (PHOTO-1): with a photo, a tap opens it full screen
+/// with View photo, change or remove in the circle's own menu; without one, the same tap adds one.
 struct ClientProfileHero: View {
     let client: Client
     let chips: [ClientProfileChip]
@@ -30,7 +31,7 @@ struct ClientProfileHero: View {
                     ? AnyLayout(VStackLayout(alignment: .leading, spacing: Spacing.md))
                     : AnyLayout(HStackLayout(spacing: Spacing.md))
                 layout {
-                    Avatar(name: client.name, id: client.id.uuidString, size: 56).fixedAvatarText()
+                    avatar
                     VStack(alignment: .leading, spacing: Spacing.xxs) {
                         Text(verbatim: client.name)
                             .font(Typography.title)
@@ -50,6 +51,16 @@ struct ClientProfileHero: View {
             }
         }
     }
+
+    // MARK: - Photo
+
+    /// The circle itself changes the photo (`EditablePhotoAvatar`); its initials stay at one size for the hero.
+    private var avatar: some View {
+        EditablePhotoAvatar(name: client.name, ownerID: client.id, size: 100, identifier: "clientProfile.photoMenu")
+            .fixedAvatarText()
+    }
+
+    // MARK: - Contact
 
     /// Her phone and e-mail, as she typed them. Numbers stay left to right inside a right-to-left language.
     @ViewBuilder

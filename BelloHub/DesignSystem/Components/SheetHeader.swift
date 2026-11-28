@@ -29,13 +29,18 @@ struct SheetHeader: View {
                 }
             }
             Spacer(minLength: 0)
+            // The system's round glass close button, as in a toolbar (BTN-1); the glyph frame plus the glass padding
+            // keeps the 44 pt target.
             Button(action: onClose) {
                 Image(icon: .close)
                     .iconFont(15, weight: .semibold)
                     .foregroundStyle(Palette.ink)
-                    .frame(width: Spacing.touchTarget, height: Spacing.touchTarget)
-                    .background(Palette.sunken, in: Circle())
+                    .frame(width: Spacing.lg, height: Spacing.lg)
             }
+            .buttonStyle(.glass)
+            .buttonBorderShape(.circle)
+            .controlSize(.large)
+            .frame(minWidth: Spacing.touchTarget, minHeight: Spacing.touchTarget)
             .accessibilityLabel(closeLabel)
             // The glyph stops growing at AX3 (`IconMetrics`): a long press shows it with its name in the large HUD.
             .accessibilityShowsLargeContentViewer()

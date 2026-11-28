@@ -117,14 +117,9 @@ struct PersonalizationContentView: View {
                     HStack {
                         Text(verbatim: option.name).font(Typography.body).foregroundStyle(Palette.ink2)
                         Spacer(minLength: Spacing.sm)
-                        Button { viewModel.restore(option.id) } label: {
-                            Text("personalization.restore").font(Typography.metaStrong)
-                                .foregroundStyle(Palette.roseText)
-                                .plainLinkTarget()
-                        }
-                        .buttonStyle(.plain)
-                        .buttonShapeOutline()
-                        .accessibilityIdentifier("personalization.restore.\(option.name)")
+                        Button { viewModel.restore(option.id) } label: { Text("personalization.restore") }
+                            .buttonStyle(.belloLink)
+                            .accessibilityIdentifier("personalization.restore.\(option.name)")
                     }
                     .accessibilityElement(children: .combine)
                 }

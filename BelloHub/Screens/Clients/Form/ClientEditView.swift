@@ -69,12 +69,12 @@ struct ClientEditView: View {
             .toolbarVisibility(.hidden, for: .tabBar)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(action: cancel) { Text("common.cancel") }
+                    Button(role: .cancel, action: cancel)
                         .accessibilityIdentifier("clientEdit.cancelButton")
                         .keyboardShortcut(.cancelAction)
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button { viewModel.save() } label: { Text("clientForm.save") }
+                    Button(role: .confirm) { viewModel.save() }
                         .disabled(!viewModel.canSave)
                         .accessibilityIdentifier("clientEdit.saveButton")
                         .keyboardShortcut(.defaultAction)
@@ -149,7 +149,10 @@ struct ClientEditView: View {
     private var form: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.lg) {
-                Avatar(name: viewModel.draft.name, id: clientID.uuidString, size: 80).fixedAvatarText()
+                EditablePhotoAvatar(
+                    name: viewModel.draft.name, ownerID: clientID, size: 80, identifier: "clientEdit.photo"
+                )
+                    .fixedAvatarText()
                     .frame(maxWidth: .infinity)
                 ClientFormFields(viewModel: viewModel, idPrefix: "clientEdit", onOpenExisting: onOpenExisting)
                 BirthdayField(

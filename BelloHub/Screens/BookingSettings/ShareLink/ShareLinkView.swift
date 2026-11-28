@@ -36,6 +36,10 @@ struct ShareLinkView: View {
         PagePublishActions(publishing: publishing, toasts: toasts)
     }
 
+    private var isPublishing: Bool {
+        if case .publishing = publishing.state { true } else { false }
+    }
+
     /// "Your booking link", for the address's accessibility label (Text concatenation is deprecated in iOS 26).
     private var linkTitle: String {
         String(localized: LocalizedStringResource("bookingSettings.link.title").localized(in: locale))
@@ -105,10 +109,9 @@ struct ShareLinkView: View {
         } else {
             notOnlineNotice
                 .accessibilityIdentifier("shareLink.notOnline")
-            Button { pagePublish.goOnline() } label: {
-                if case .publishing = publishing.state { ProgressView() } else { Text("publish.action.goOnline") }
-            }
+            Button { pagePublish.goOnline() } label: { Text("publish.action.goOnline") }
             .buttonStyle(.belloPrimary)
+            .buttonLoading(isPublishing)
             .accessibilityIdentifier("shareLink.goOnlineButton")
         }
     }
@@ -194,13 +197,11 @@ struct ShareLinkView: View {
                 Task { await viewModel.saveAddress() }
             }
         } label: {
-            if viewModel.isSavingAddress {
-                ProgressView()
-            } else {
-                Text(viewModel.isAddressSaved ? "shareLink.address.saved" : "shareLink.address.save")
-            }
+            Text(viewModel.isAddressSaved ? "shareLink.address.saved" : "shareLink.address.save")
         }
-        .buttonStyle(.belloPrimary)
+        // The first address is the step that matters; once a link exists, going online or sharing it is (BTN-1).
+        .buttonStyle(viewModel.savedLink == nil ? .belloPrimary : .belloSecondary)
+        .buttonLoading(viewModel.isSavingAddress)
         .disabled(!viewModel.canSaveAddress)
         .accessibilityIdentifier("shareLink.saveAddressButton")
     }
@@ -239,7 +240,9 @@ struct ShareLinkView: View {
             ShareLink(item: link.url, message: Text(verbatim: texts.shareMessage)) {
                 Label { Text("shareLink.share") } icon: { Image(icon: .share) }
             }
-            .buttonStyle(.belloPrimary)
+            // Until the page is online, Go online above is the one main step; sharing a link that does not work yet
+            // comes after it (BTN-1: one primary at a time).
+            .buttonStyle(publishing.state.isLive ? .belloPrimary : .belloSecondary)
             .accessibilityIdentifier("shareLink.shareButton")
             Button { viewModel.copyLink() } label: {
                 Label {

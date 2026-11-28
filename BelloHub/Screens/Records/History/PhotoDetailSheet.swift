@@ -30,7 +30,7 @@ struct PhotoDetailSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button { dismiss() } label: { Text("common.close") }
+                    Button(role: .close) { dismiss() }
                         .accessibilityIdentifier("recordHistory.photo.closeButton")
                         .keyboardShortcut(.cancelAction)
                 }

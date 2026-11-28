@@ -81,7 +81,7 @@ struct SavedStepView: View {
             }
             Button { viewModel.completeBooking() } label: { Text("appointment.action.complete") }
                 .buttonStyle(.belloSecondary)
-                .disabled(viewModel.bookingCompletion == .working)
+                .buttonLoading(viewModel.bookingCompletion == .working)
                 .accessibilityIdentifier("treatmentFlow.saved.completeBooking")
         }
         .padding(Spacing.md)

@@ -55,13 +55,13 @@ struct LanguageRegionContentView: View {
         .toolbar {
             if viewModel.hasUnsavedChanges {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button { confirmsDiscard = true } label: { Text("common.cancel") }
+                    Button(role: .cancel) { confirmsDiscard = true }
                         .accessibilityIdentifier("languageRegion.cancelButton")
                         .keyboardShortcut(.cancelAction)
                 }
             }
             ToolbarItem(placement: .confirmationAction) {
-                Button(action: viewModel.save) { Text("languageRegion.save") }
+                Button(role: .confirm, action: viewModel.save)
                     .disabled(!viewModel.canSave)
                     .accessibilityIdentifier("languageRegion.saveButton")
                     .keyboardShortcut(.defaultAction)

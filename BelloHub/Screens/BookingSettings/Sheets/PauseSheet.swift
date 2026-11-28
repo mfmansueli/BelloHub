@@ -63,7 +63,7 @@ struct PauseSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button { dismiss() } label: { Text("common.cancel") }
+                    Button(role: .cancel) { dismiss() }
                         .accessibilityIdentifier("bookingSettings.pauseSheet.cancelButton")
                         .keyboardShortcut(.cancelAction)
                 }
@@ -85,10 +85,10 @@ struct PauseSheet: View {
                 if paused { dismiss() }
             }
         } label: {
-            if isSaving { ProgressView() } else { Text("bookingSettings.pauseSheet.confirm") }
+            Text("bookingSettings.pauseSheet.confirm")
         }
         .buttonStyle(.belloPrimary)
-        .disabled(isSaving)
+        .buttonLoading(isSaving)
         .padding(.horizontal, Spacing.gutter)
         .padding(.vertical, Spacing.md)
         .background(Palette.bg)

@@ -43,6 +43,7 @@ extension SwiftDataClientRecordRepository {
             try reassign(forms, to: keptID, owner: \.clientID)
             try reassign(consents, to: keptID, owner: \.clientID)
             try reassign(plans, to: keptID, owner: \.clientID)
+            try mergeAvatarPhotos(keeping: keptID, merging: mergedID)
             // The registration ledger is deliberately left alone (D42).
             delete([mergedItem])
             try commit()

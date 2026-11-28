@@ -67,7 +67,7 @@ struct ImportClientsFlowView: View {
         ToolbarItem(placement: .topBarLeading) {
             switch viewModel.step {
             case .sources:
-                Button { dismiss() } label: { Text("common.cancel") }
+                Button(role: .cancel) { dismiss() }
                     .accessibilityIdentifier("importClients.cancelButton")
             case .mapping, .choose:
                 Button { viewModel.back() } label: { Text("common.back") }

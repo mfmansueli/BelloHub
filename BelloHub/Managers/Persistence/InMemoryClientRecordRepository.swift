@@ -25,6 +25,9 @@ actor InMemoryClientRecordRepository: ClientRecordRepository {
     var checkinsByID: [UUID: ClientCheckin] = [:]
     var photosByID: [UUID: Photo] = [:]
     var photoDataByID: [UUID: PhotoData] = [:]
+    // Not private: the avatar photos live in `InMemoryClientRecordRepository+AvatarPhotos.swift`.
+    var avatarPhotosByOwner: [UUID: AvatarPhoto] = [:]
+    var avatarDataByOwner: [UUID: PhotoData] = [:]
     var healthFormsByID: [UUID: HealthForm] = [:]
     var consentsByID: [UUID: ConsentRecord] = [:]
     var plansByID: [UUID: SessionPlan] = [:]
@@ -84,6 +87,8 @@ actor InMemoryClientRecordRepository: ClientRecordRepository {
         patchTestsByID = patchTestsByID.filter { $0.value.clientID != id }
         plansByID = plansByID.filter { $0.value.clientID != id }
         bookingSetupMemory.messageLogsByID = bookingSetupMemory.messageLogsByID.filter { $0.value.clientID != id }
+        avatarPhotosByOwner[id] = nil
+        avatarDataByOwner[id] = nil
         clientsByID[id] = nil
         // The registration-ledger entry stays (D42).
         changes.notify()
@@ -368,6 +373,7 @@ extension InMemoryClientRecordRepository {
         healthFormsByID = reassigned(healthFormsByID, from: mergedID, to: keptID, owner: \.clientID)
         consentsByID = reassigned(consentsByID, from: mergedID, to: keptID, owner: \.clientID)
         plansByID = reassigned(plansByID, from: mergedID, to: keptID, owner: \.clientID)
+        mergeAvatarPhotos(keeping: keptID, merging: mergedID)
         clientsByID[keptID] = combined
         clientsByID[mergedID] = nil
         // Neither ledger entry is touched (D42).

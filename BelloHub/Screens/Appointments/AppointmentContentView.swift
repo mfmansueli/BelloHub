@@ -152,7 +152,7 @@ struct AppointmentContentView: View {
 
     private func headerContent(_ visit: VisitContext, formatters: Formatters) -> some View {
         HStack(spacing: Spacing.md) {
-            Avatar(name: visit.client.name, id: visit.client.id.uuidString, size: 64)
+            PhotoAvatar(name: visit.client.name, ownerID: visit.client.id, size: 64)
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text(verbatim: visit.client.name)
                     .font(Typography.title)
