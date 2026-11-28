@@ -33,82 +33,87 @@
   [
    "shareLink.change.title",
    "Share your link: title of the confirmation before she changes the booking address of a page that is (or was) online (SET-05).",
-   "Change your booking address?",
-   "Mudar o endereço da sua página?",
-   "Alterar o endereço da sua página?",
-   "¿Cambiar la dirección de tu página?",
-   "¿Cambiar la dirección de tu página?",
-   "Cambiare l’indirizzo della tua pagina?",
-   "Modifier l’adresse de votre page ?",
-   "Adresse deiner Seite ändern?",
-   "Sayfa adresiniz değiştirilsin mi?",
-   "Ubah alamat halamanmu?",
-   "अपने पेज का पता बदलें?",
-   "تغيير عنوان صفحتك؟"
+   "Change your booking link?",
+   "Mudar o link da sua página?",
+   "Alterar o link da sua página?",
+   "¿Cambiar tu enlace de reserva?",
+   "¿Cambiar tu enlace de reserva?",
+   "Cambiare il tuo link di prenotazione?",
+   "Modifier votre lien de réservation ?",
+   "Deinen Buchungslink ändern?",
+   "Randevu bağlantınız değiştirilsin mi?",
+   "Ubah tautan pemesananmu?",
+   "अपना बुकिंग लिंक बदलें?",
+   "تغيير رابط الحجز؟"
   ],
   [
    "shareLink.change.confirm",
    "Share your link: confirm button of the address change.",
-   "Change address",
-   "Mudar endereço",
-   "Alterar endereço",
-   "Cambiar dirección",
-   "Cambiar dirección",
-   "Cambia indirizzo",
-   "Modifier l’adresse",
-   "Adresse ändern",
-   "Adresi değiştir",
-   "Ubah alamat",
-   "पता बदलें",
-   "تغيير العنوان"
+   "Change link",
+   "Mudar link",
+   "Alterar link",
+   "Cambiar enlace",
+   "Cambiar enlace",
+   "Cambia link",
+   "Modifier le lien",
+   "Link ändern",
+   "Bağlantıyı değiştir",
+   "Ubah tautan",
+   "लिंक बदलें",
+   "تغيير الرابط"
   ],
   [
    "shareLink.change.message",
    "Share your link: message of the address-change confirmation. %lld is how many days the old address keeps redirecting (365). Links and printed QR codes with the old address keep working that long.",
    {
-    "one": "Links and QR codes you shared keep working for %lld day. After that, only the new address works.",
-    "other": "Links and QR codes you shared keep working for %lld days. After that, only the new address works."
+    "one": "Links and QR codes you shared keep working for %lld day. After that, only the new link works.",
+    "other": "Links and QR codes you shared keep working for %lld days. After that, only the new link works."
    },
    {
-    "one": "Links e QR codes já compartilhados funcionam por mais %lld dia. Depois, só o novo endereço funciona.",
-    "other": "Links e QR codes já compartilhados funcionam por mais %lld dias. Depois, só o novo endereço funciona."
+    "one": "Links e QR codes já compartilhados funcionam por mais %lld dia. Depois, só o novo link funciona.",
+    "other": "Links e QR codes já compartilhados funcionam por mais %lld dias. Depois, só o novo link funciona."
    },
    {
-    "one": "As ligações e os códigos QR já partilhados funcionam durante mais %lld dia. Depois, só o novo endereço funciona.",
-    "other": "As ligações e os códigos QR já partilhados funcionam durante mais %lld dias. Depois, só o novo endereço funciona."
+    "one": "Os links e os códigos QR já partilhados funcionam durante mais %lld dia. Depois, só o novo link funciona.",
+    "other": "Os links e os códigos QR já partilhados funcionam durante mais %lld dias. Depois, só o novo link funciona."
    },
    {
-    "one": "Los enlaces y códigos QR que ya compartiste funcionan %lld día más. Después, solo funciona la nueva dirección.",
-    "other": "Los enlaces y códigos QR que ya compartiste funcionan %lld días más. Después, solo funciona la nueva dirección."
+    "one": "Los enlaces y códigos QR que ya compartiste funcionan %lld día más. Después, solo funciona el nuevo enlace.",
+    "other": "Los enlaces y códigos QR que ya compartiste funcionan %lld días más. Después, solo funciona el nuevo enlace."
    },
    {
-    "one": "Los enlaces y códigos QR que ya has compartido funcionan %lld día más. Después, solo funciona la nueva dirección.",
-    "other": "Los enlaces y códigos QR que ya has compartido funcionan %lld días más. Después, solo funciona la nueva dirección."
+    "one": "Los enlaces y códigos QR que ya has compartido funcionan %lld día más. Después, solo funciona el nuevo enlace.",
+    "other": "Los enlaces y códigos QR que ya has compartido funcionan %lld días más. Después, solo funciona el nuevo enlace."
    },
    {
-    "one": "I link e i codici QR già condivisi funzionano ancora per %lld giorno. Poi funziona solo il nuovo indirizzo.",
-    "other": "I link e i codici QR già condivisi funzionano ancora per %lld giorni. Poi funziona solo il nuovo indirizzo."
+    "one": "I link e i codici QR già condivisi funzionano ancora per %lld giorno. Poi funziona solo il nuovo link.",
+    "other": "I link e i codici QR già condivisi funzionano ancora per %lld giorni. Poi funziona solo il nuovo link."
    },
    {
-    "one": "Les liens et QR codes déjà partagés fonctionnent encore %lld jour. Ensuite, seule la nouvelle adresse fonctionne.",
-    "other": "Les liens et QR codes déjà partagés fonctionnent encore %lld jours. Ensuite, seule la nouvelle adresse fonctionne."
+    "one": "Les liens et QR codes déjà partagés fonctionnent encore %lld jour. Ensuite, seul le nouveau lien fonctionne.",
+    "other": "Les liens et QR codes déjà partagés fonctionnent encore %lld jours. Ensuite, seul le nouveau lien fonctionne."
    },
    {
-    "one": "Geteilte Links und QR-Codes funktionieren noch %lld Tag lang. Danach nur noch die neue Adresse.",
-    "other": "Geteilte Links und QR-Codes funktionieren noch %lld Tage lang. Danach nur noch die neue Adresse."
+    "one": "Geteilte Links und QR-Codes funktionieren noch %lld Tag lang. Danach nur noch der neue Link.",
+    "other": "Geteilte Links und QR-Codes funktionieren noch %lld Tage lang. Danach nur noch der neue Link."
    },
    {
-    "*": "Paylaştığınız bağlantılar ve QR kodları %lld gün daha çalışır. Sonrasında yalnızca yeni adres çalışır."
+    "*": "Paylaştığınız bağlantılar ve QR kodları %lld gün daha çalışır. Sonrasında yalnızca yeni bağlantı çalışır."
    },
    {
-    "*": "Tautan dan kode QR yang sudah dibagikan tetap berfungsi %lld hari. Setelah itu, hanya alamat baru yang berfungsi."
+    "*": "Tautan dan kode QR yang sudah dibagikan tetap berfungsi %lld hari. Setelah itu, hanya tautan baru yang berfungsi."
    },
    {
-    "one": "शेयर किए गए लिंक और QR कोड %lld दिन तक काम करेंगे। उसके बाद सिर्फ़ नया पता काम करेगा।",
-    "other": "शेयर किए गए लिंक और QR कोड %lld दिन तक काम करेंगे। उसके बाद सिर्फ़ नया पता काम करेगा।"
+    "one": "शेयर किए गए लिंक और QR कोड %lld दिन तक काम करेंगे। उसके बाद सिर्फ़ नया लिंक काम करेगा।",
+    "other": "शेयर किए गए लिंक और QR कोड %lld दिन तक काम करेंगे। उसके बाद सिर्फ़ नया लिंक काम करेगा।"
    },
    {
-    "*": "تبقى الروابط ورموز QR المشارَكة صالحة لمدة %lld يومًا. بعد ذلك يعمل العنوان الجديد فقط."
+    "zero": "تبقى الروابط ورموز QR المشارَكة صالحة لمدة %lld يوم. بعد ذلك يعمل الرابط الجديد فقط.",
+    "one": "تبقى الروابط ورموز QR المشارَكة صالحة لمدة يوم واحد. بعد ذلك يعمل الرابط الجديد فقط.",
+    "two": "تبقى الروابط ورموز QR المشارَكة صالحة لمدة يومين. بعد ذلك يعمل الرابط الجديد فقط.",
+    "few": "تبقى الروابط ورموز QR المشارَكة صالحة لمدة %lld أيام. بعد ذلك يعمل الرابط الجديد فقط.",
+    "many": "تبقى الروابط ورموز QR المشارَكة صالحة لمدة %lld يومًا. بعد ذلك يعمل الرابط الجديد فقط.",
+    "other": "تبقى الروابط ورموز QR المشارَكة صالحة لمدة %lld يوم. بعد ذلك يعمل الرابط الجديد فقط."
    }
   ],
   [
@@ -274,18 +279,18 @@
   [
    "onb.ready.next.goOnline",
    "Setup, Ready, booking link card: the next step after the setup (ENTRY-01). 'More, Booking page' is where it is done.",
-   "Next: choose your address and go online in More, Booking page.",
-   "Próximo passo: escolha seu endereço e coloque a página no ar em Mais, Página de agendamento.",
-   "Próximo passo: escolha o seu endereço e ponha a página online em Mais, Página de marcações.",
-   "Siguiente paso: elige tu dirección y publica tu página en Más, Página de reservas.",
-   "Siguiente paso: elige tu dirección y publica tu página en Más, Página de reservas.",
-   "Prossimo passo: scegli il tuo indirizzo e metti online la pagina in Altro, Pagina di prenotazione.",
-   "Prochaine étape : choisissez votre adresse et mettez votre page en ligne dans Plus, Page de réservation.",
-   "Nächster Schritt: Wähle deine Adresse und stell deine Seite unter Mehr, Buchungsseite online.",
-   "Sonraki adım: Daha fazla, Randevu sayfası bölümünden adresinizi seçin ve sayfanızı yayına alın.",
-   "Berikutnya: pilih alamatmu dan aktifkan halaman di Lainnya, Halaman pemesanan.",
-   "अगला कदम: और, बुकिंग पेज में अपना पता चुनें और पेज ऑनलाइन करें।",
-   "الخطوة التالية: اختيار العنوان ونشر الصفحة من المزيد، صفحة الحجز."
+   "Next: choose your link and go online in More, Booking page.",
+   "Próximo passo: escolha seu link e coloque a página no ar em Mais, Página de agendamento.",
+   "Próximo passo: escolha o seu link e ponha a página online em Mais, Página de marcações.",
+   "Siguiente paso: elige tu enlace y publica tu página en Más, Página de reservas.",
+   "Siguiente paso: elige tu enlace y publica tu página en Más, Página de reservas.",
+   "Prossimo passo: scegli il tuo link e metti online la pagina in Altro, Pagina di prenotazione.",
+   "Prochaine étape : choisissez votre lien et mettez votre page en ligne dans Plus, Page de réservation.",
+   "Nächster Schritt: Wähle deinen Link und stell deine Seite unter Mehr, Buchungsseite online.",
+   "Sonraki adım: Daha fazla, Randevu sayfası bölümünden bağlantınızı seçin ve sayfanızı yayına alın.",
+   "Berikutnya: pilih tautanmu dan aktifkan halaman di Lainnya, Halaman pemesanan.",
+   "अगला कदम: और, बुकिंग पेज में अपना लिंक चुनें और पेज ऑनलाइन करें।",
+   "الخطوة التالية: اختيار الرابط ونشر الصفحة من المزيد، صفحة الحجز."
   ],
   [
    "onb.ready.next.whatsApp",
