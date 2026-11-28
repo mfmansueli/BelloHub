@@ -2,7 +2,7 @@
 
 Branch `flow/w5-pick` (worktree `.claude/worktrees/w5-pick`). Never pushed, never deployed. Decision D108
 (`docs/02-DECISIONS.md`), with the owner's additions of 2026-11-28. `layout-tweaks` merged in last at 7beaee4d
-(COPY-1 / D111 included). The full list of converted choices is `docs/flows/choices-map.md` (no "to do" rows left).
+(COPY-1 / D111 included), and again at ad4d60d0 (ROW-1, PHOTO-2). The full list of converted choices is `docs/flows/choices-map.md` (no "to do" rows left).
 
 ## What changed
 
@@ -82,6 +82,8 @@ Branch `flow/w5-pick` (worktree `.claude/worktrees/w5-pick`). Never pushed, neve
 | Strings in every localization | `scripts/check-strings.sh --final` | pass (3306 keys) |
 | D111 one-line intros incl. `serviceCategories.subtitle` | `SecondaryTextFitTests` in `test.sh fast` | pass |
 | Unit tests (delete rules, Home caps, categories, catalog changes) | `scripts/test.sh fast` | 3615/3616; the one failure (`StoreKitSubscriptionProviderTests.billingRetryWithGrace`, 30 s wait under load) passed alone on rerun |
+| After the last `layout-tweaks` merge (ad4d60d0): CreateAndDeleteUITests + the Account region case | `scripts/test.sh only` | 7/7 pass |
+| After that merge: unit tests | `scripts/test.sh fast` | 3664/3664 pass |
 | Zero warnings | `scripts/build.sh` (Debug, simulator) and the test builds | pass after fixing 4 (line length, two type bodies, one function body) |
 
 ## Not verified
