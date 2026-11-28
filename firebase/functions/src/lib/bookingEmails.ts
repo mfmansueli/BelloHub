@@ -51,9 +51,16 @@ export async function sendBookingEmail(deps: Deps, input: BookingEmailInput): Pr
   try {
     // Where she works, by the one visibility rule (lib/location.ts): a request still waiting for her shows it only
     // when she put it on her page.
-    const place = PLACE_TEMPLATES.has(input.template)
-      ? shownLocation(await loadLocation(deps.db, booking.ownerUid).catch(() => undefined), booking.status)
+    const placed = PLACE_TEMPLATES.has(input.template);
+    const place = placed
+      ? shownLocation(await loadLocation(deps.db, booking.ownerUid).catch(() => undefined), booking)
       : undefined;
+    // D116: a home visit says instead that she will message the client for the address (on WhatsApp when her page
+    // has a number). Read only for home visits, so a studio booking costs no extra read.
+    const homeVisit =
+      placed && booking.atClientHome
+        ? { onWhatsApp: Boolean((await profileFor(plainReader, deps.db, booking.slug).catch(() => undefined))?.whatsappE164) }
+        : undefined;
     await deps.messenger.sendEmail({
       template: input.template,
       to,
@@ -66,6 +73,7 @@ export async function sendBookingEmail(deps: Deps, input: BookingEmailInput): Pr
         link
       },
       place,
+      homeVisit,
       manageLink: toManage ? link : undefined
     });
     deps.log.info('email.sent', { template: input.template });

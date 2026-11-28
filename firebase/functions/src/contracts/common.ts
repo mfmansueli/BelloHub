@@ -25,6 +25,19 @@ export const text = (max: number, multiline = false) =>
     .transform((value) => cleanText(value, multiline))
     .pipe(z.string().min(1).max(max));
 
+/**
+ * Like `text` but optional, and a blank string means absent: a field she cleared in the app is simply not published
+ * (D116: the city and the area she covers).
+ */
+export const optionalText = (max: number) =>
+  z
+    .string()
+    .max(max * 4)
+    .transform((value) => cleanText(value, false))
+    .pipe(z.string().max(max))
+    .transform((value) => (value === '' ? undefined : value))
+    .optional();
+
 /** Like `text` but an empty string is allowed. */
 export const looseText = (max: number, multiline = false) =>
   z

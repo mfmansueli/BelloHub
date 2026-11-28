@@ -4,6 +4,7 @@
 import type { Timestamp } from 'firebase-admin/firestore';
 
 import type { LocaleId } from '../contracts/common.js';
+import type { VisitMode } from '../contracts/profile.js';
 import type { NotificationPrefsDoc } from './notificationPrefs.js';
 import type { CancellationPolicy, NoShowAction, NoShowMark, NoShowPolicy, PendingReason, PlanState } from './rules.js';
 
@@ -142,6 +143,10 @@ export interface PublicProfileDoc {
   businessName?: string;
   bio?: string;
   city?: string;
+  /** D116: absent reads as `studio`. */
+  visitMode?: VisitMode;
+  /** D116: only with `clientHomes` or `both`. */
+  serviceArea?: string;
   regionCode: string;
   photo?: string;
   timeZoneID: string;
@@ -300,6 +305,11 @@ export interface BookingDoc extends TimingFields {
    * so the app can tell her. Written once at creation, never `false` (absent otherwise).
    */
   noShowLimitReached?: true;
+  /**
+   * D116: a home visit (she goes to the client). Set once at creation from the page's mode and the client's choice;
+   * absent: at her place. No client address is ever sent or stored with it: she asks the client for it herself.
+   */
+  atClientHome?: true;
   /** The last thing the CLIENT did (set only by client-initiated updates). The booking trigger pushes on a change of it. */
   lastClientAction?: { kind: 'rescheduled' | 'confirmed' | 'late' | 'cancelled'; at: Timestamp };
   createdAt: Timestamp;

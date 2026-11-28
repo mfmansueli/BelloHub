@@ -40,6 +40,7 @@ export const createBooking = defineUseCase({
       startsAt: instantMs(input.startsAt),
       client: input.client,
       note: input.note === '' ? undefined : input.note,
+      atClientHome: input.atClientHome,
       idempotencyKey: input.idempotencyKey,
       holdKey: input.holdKey,
       origin: 'bookingLink',

@@ -44,7 +44,7 @@ export async function handleIcs(
     if (!ACTIVE_BOOKING_STATUSES.includes(booking.data.status)) return failure(410);
     const r = refs(deps.db);
     const profile = await profileFor(plainReader, deps.db, booking.data.slug);
-    const place = shownLocation(dataOf<BusinessLocationDoc>(await r.businessLocation(booking.data.ownerUid).get()), booking.data.status);
+    const place = shownLocation(dataOf<BusinessLocationDoc>(await r.businessLocation(booking.data.ownerUid).get()), booking.data);
     const parsed = LocaleSchema.safeParse(query.locale);
     const locale: LocaleId = parsed.success ? parsed.data : booking.data.client.locale;
     const body = buildIcs({
@@ -52,6 +52,7 @@ export async function handleIcs(
       serviceName: booking.data.serviceName,
       professionalName: profile?.displayName ?? '',
       city: profile?.city,
+      atClientHome: booking.data.atClientHome === true,
       address: place ? oneLine(place) : undefined,
       mapUrl: place?.maps.google,
       startsAt: ms(booking.data.startsAt),

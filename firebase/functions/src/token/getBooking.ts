@@ -47,7 +47,7 @@ export const getBooking = defineUseCase({
     const confirmedAt = msOpt(booking.clientConfirmedAt);
     const intakePublished = dataOf<IntakeFormDoc>(intakeSnap) !== undefined;
     // Where she works: for a confirmed booking, or for anyone when she put it on her page (lib/location.ts).
-    const location = shownLocation(dataOf<BusinessLocationDoc>(locationSnap), booking.status);
+    const location = shownLocation(dataOf<BusinessLocationDoc>(locationSnap), booking);
 
     return {
       bookingId: id,
@@ -92,6 +92,7 @@ export const getBooking = defineUseCase({
         : {}),
       intakeRequired: intakePublished && !intakeIsCurrent(msOpt(contact?.lastIntakeAt), now),
       ...(location ? { location } : {}),
+      ...(booking.atClientHome ? { atClientHome: true as const } : {}),
       tokenExpiresAt: iso(ms(booking.purgeAt))
     };
   }

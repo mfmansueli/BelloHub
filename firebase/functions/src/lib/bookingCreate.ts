@@ -26,7 +26,7 @@ import { consumeRate, consumeRates } from './rateLimit.js';
 import { newReference, requestExpiry, verifiedRequestExpiry } from './unverifiedRequests.js';
 import { issueTrustedDevice, peekTrustedDevice, useTrustedDevice } from './trustedDevices.js';
 import type { NoShowPolicy } from './rules.js';
-import { approvalReason, approvalShown, isPausedFor, purgeAtFor } from './rules.js';
+import { approvalReason, approvalShown, homeVisitFor, isPausedFor, purgeAtFor } from './rules.js';
 import { dataOf, ms, msOpt, refs, ts, txReader } from './store.js';
 import { runTransaction } from './tx.js';
 
@@ -58,6 +58,8 @@ export interface CreateBookingRequest {
   startsAt: number;
   client: BookingClient;
   note?: string | undefined;
+  /** D116: the client's "At your home" choice (a `both` page), or an earlier booking's on Book again. */
+  atClientHome?: boolean | undefined;
   idempotencyKey: string;
   holdKey?: string | undefined;
   origin: BookingDoc['origin'];
@@ -81,6 +83,7 @@ export type BookingOutcome =
       approval?: 'newClient' | 'personal';
       deviceToken?: string;
       deviceTokenExpiresAt?: string;
+      atClientHome?: true;
     }
   | { status: 'slotTaken'; alternatives: string[] }
   | { status: 'paused'; pausedUntil?: string; cause?: 'noShows' };
@@ -130,7 +133,9 @@ export async function createBookingCore(deps: Deps, request: CreateBookingReques
       [...(request.offer.addOnIds ?? [])].sort(),
       request.offer.guests ?? 0,
       request.startsAt,
-      request.client.phone
+      request.client.phone,
+      // D116: only when asked, so a key made before home visits keeps its fingerprint.
+      ...(request.atClientHome === true ? ['atClientHome'] : [])
     ])
   );
   const holdHash = request.holdKey ? holdKeyHash(request.holdKey) : undefined;
@@ -165,6 +170,8 @@ export async function createBookingCore(deps: Deps, request: CreateBookingReques
 
     const { profile, availability, account } = calendar;
     const offer = resolveOffer(profile, request.offer);
+    const homeVisit = homeVisitFor(profile.visitMode, request.atClientHome, request.origin === 'rebook');
+    if (homeVisit === 'refused') throw new AppError('INVALID_ARGUMENT', { fields: ['atClientHome'] });
     const noShowPolicy = availability?.noShow ?? NO_NO_SHOW_POLICY;
 
     // ---- who this is (D82, SEC-05): a typed phone is a hint, never an identity ----
@@ -288,6 +295,8 @@ export async function createBookingCore(deps: Deps, request: CreateBookingReques
       phoneHash,
       ...(request.client.email ? { emailHash: emailHashOf(deps.pepper, request.client.email) } : {}),
       ...(request.note ? { note: request.note } : {}),
+      // D116: only the fact; she asks the client for the address herself, so no address is ever stored.
+      ...(homeVisit ? { atClientHome: true as const } : {}),
       manageTokenHashes: [tokenHash(manageToken)],
       // Booking through a link she sent from the waitlist is a waitlist booking.
       // A waitlist offer makes a waitlist booking; a suggested time (no waitlist entry) keeps the request's origin.
@@ -400,7 +409,8 @@ export async function createBookingCore(deps: Deps, request: CreateBookingReques
       ? { requestExpiresAt: iso(ms(booking.pendingExpiresAt)) }
       : {}),
     ...(booking.pendingReason && booking.status === 'pendingApproval' ? { approval: approvalShown(booking.pendingReason) } : {}),
-    ...(device ? { deviceToken: device.token, deviceTokenExpiresAt: iso(device.expiresAt) } : {})
+    ...(device ? { deviceToken: device.token, deviceTokenExpiresAt: iso(device.expiresAt) } : {}),
+    ...(booking.atClientHome ? { atClientHome: true as const } : {})
   };
 }
 

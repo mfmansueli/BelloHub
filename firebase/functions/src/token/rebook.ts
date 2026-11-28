@@ -20,6 +20,8 @@ interface Identity {
   addOnIds: string[];
   guests: number;
   phoneUnproven?: boolean;
+  /** D116: the earlier booking was a home visit; Book again repeats the choice while the page still offers it. */
+  atClientHome?: boolean;
 }
 
 /**
@@ -50,6 +52,7 @@ export const rebook = defineUseCase({
       },
       startsAt: instantMs(input.startsAt),
       client: identity.client,
+      atClientHome: identity.atClientHome,
       idempotencyKey: input.idempotencyKey,
       origin: 'rebook',
       proof: { kind: 'token', ...(identity.phoneUnproven ? { phoneUnproven: true } : {}) },
@@ -80,6 +83,7 @@ async function identify(deps: Deps, token: string, now: number): Promise<Identit
     addOnIds: booking.data.addOns.map((addOn) => addOn.id),
     guests: booking.data.guestCount,
     // D82: a link of a booking whose phone nobody proved proves no more than that booking did.
-    ...(booking.data.phoneUnproven ? { phoneUnproven: true } : {})
+    ...(booking.data.phoneUnproven ? { phoneUnproven: true } : {}),
+    ...(booking.data.atClientHome ? { atClientHome: true } : {})
   };
 }

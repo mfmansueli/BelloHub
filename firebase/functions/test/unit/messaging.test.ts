@@ -171,6 +171,28 @@ describe('ClientMessenger', () => {
     expect(sent?.html).not.toContain(`>${link}<`);
   });
 
+  it('a home visit (D116) says she will message for the address under "Where", with no address and no map link', async () => {
+    const provider = new FakeEmailProvider();
+    const messenger = new ProviderClientMessenger(provider, new DisabledWhatsAppProvider(), true);
+    const vars = { professional: 'Maria', service: 'Facial', when: 'Saturday', link: 'https://bellohub.app/m/AbCdEfGhIjKlMnOpQrStUv' };
+
+    await messenger.sendEmail({ template: 'bookingConfirmed', to: 'ana@example.com', locale: 'en', vars, homeVisit: { onWhatsApp: true } });
+    await messenger.sendEmail({ template: 'bookingConfirmed', to: 'ana@example.com', locale: 'en', vars, homeVisit: { onWhatsApp: false } });
+
+    const labels = emailLabelsFor('en');
+    const [withNumber, without] = provider.sent;
+    expect(withNumber?.text.split('\n\n')[1]).toBe(`Where\n${fillTemplate(labels.homeVisit, vars, 'en')}`);
+    expect(without?.text.split('\n\n')[1]).toBe(`Where\n${fillTemplate(labels.homeVisitNoWhatsApp, vars, 'en')}`);
+    expect(withNumber?.text).toContain('Maria');
+    expect(withNumber?.text).not.toMatch(/Maps/);
+    expect(withNumber?.html).not.toMatch(/maps\.apple|google\.com\/maps/);
+  });
+
+  it.each(LOCALES)('%s has both home-visit lines, each naming her once', (locale) => {
+    const labels = emailLabelsFor(locale);
+    for (const line of [labels.homeVisit, labels.homeVisitNoWhatsApp]) expect(placeholders(line)).toEqual(['professional']);
+  });
+
   it('sends no place and no button when there is none to send', async () => {
     const provider = new FakeEmailProvider();
     const messenger = new ProviderClientMessenger(provider, new DisabledWhatsAppProvider(), true);

@@ -195,7 +195,10 @@ type PublicProfile = {
   displayName: string;                // <= 80
   businessName?: string;              // <= 80
   bio?: string;                       // <= 600, plain text with line breaks
-  city?: string;                      // <= 80
+  city?: string;                      // <= 80; the public city (never the street); a blank one is absent
+  visitMode?: "studio" | "clientHomes" | "both";   // D116: where she sees clients; absent = "studio" (pages before D116)
+  serviceArea?: string;               // D116: <= 80, the area she covers for home visits, in her words; blank = absent;
+                                      // kept only with "clientHomes" or "both" (dropped on a studio page)
   regionCode: string;                 // ISO 3166-1 alpha-2
   photo?: string;                     // "data:image/jpeg;base64,..." <= 120 KB
   timeZoneID: string;                 // IANA id
@@ -337,6 +340,7 @@ req: {
   client: { name: string /* <= 80 */; phone: E164; email?: string; locale: LocaleId };   // nothing else about her: no first-visit answers (D45)
   guests?: 0 | 1 | 2;                             // a COUNT; guest names are never sent or stored (D48)
   note?: string;                                  // <= 300, shown only to the professional; the only free text
+  atClientHome?: boolean;                         // D116: "At your home" on a "both" page (below)
   verification: { method: "phone"; idToken: string }
               | { method: "email"; proof: string }         // requires client.email = the verified one
               | { method: "device"; token: Token }         // trusted device: same page, same client.email (below)
@@ -349,7 +353,8 @@ res: { status: "confirmed" | "pendingApproval"; bookingId: string; manageToken: 
        reference?: string;                 // "whatsapp" only: 5 characters from 23456789ABCDEFGHJKMNPQRSTUVWXYZ
        requestExpiresAt?: Instant;         // "whatsapp" only: when the request is released if she has not answered
        approval?: "newClient" | "personal"; // a request only (JOURNEY-06): her first booking, or she confirms this client's bookings personally; never a count, never the plan (D42)
-       deviceToken?: Token; deviceTokenExpiresAt?: Instant }   // confirmed + "email" only: a trusted-device token
+       deviceToken?: Token; deviceTokenExpiresAt?: Instant;    // confirmed + "email" only: a trusted-device token
+       atClientHome?: true }                                    // D116: the booking is a home visit
    | { status: "slotTaken"; alternatives: Instant[] }          // -> Bk-4 with "That time was just taken. Here are the next ones"
    | { status: "paused"; pausedUntil?: Instant; cause?: "noShows" } // -> Bk-1 notice, or Bk-10 "online booking is paused for now" when it is about her; cause: the no-show limit (JOURNEY-20)
 ```
@@ -406,6 +411,15 @@ res: { status: "confirmed" | "pendingApproval"; bookingId: string; manageToken: 
   still carries `noShowLimitReached` when the phone is at her limit, a phone already registered is never counted again
   (it waits as `newClient`, never behind the plan), and the no-show marks keep counting per phone. A `whatsapp` request
   proves nothing, so it is always answered this way.
+- **Home visits (D116, lite).** The page's `visitMode` decides: `clientHomes` makes every booking a home visit
+  (`atClientHome` true whatever was sent); `both` takes the client's choice (`true` = at her home, absent or `false` =
+  at the professional's place); `studio` or no mode refuses `atClientHome: true` with `INVALID_ARGUMENT`
+  (`fields: ["atClientHome"]`). A home visit is stored with `atClientHome: true` (section 8) and answered with it.
+  **No client address is sent, accepted or stored anywhere**: the professional messages the client for it. Her own
+  address is never shown for a home visit (`getBooking.location`, the e-mails, `getIcs`); the e-mails say instead,
+  under "Where", that she will message the client for the address (on WhatsApp when her page has a number). Book again
+  (5.13) repeats an earlier home visit while the page still offers it and drops the choice when it no longer does.
+  The idempotency fingerprint includes `atClientHome: true`, so a retry that changes the place is `CONFLICT`.
 Errors: `INVALID_ARGUMENT`, `NOT_FOUND`, `NOT_ALLOWED` (`whatsapp` without her number), `VERIFICATION_FAILED`,
 `VERIFICATION_REQUIRED` (`device` only), `CONFLICT` (idempotency key reused with a different request), `RATE_LIMITED`.
 
@@ -460,7 +474,8 @@ res: {
   clientConfirmedAt?: Instant; lateByMinutes?: number; rescheduleCount: number;
   pendingReschedule?: { requestedStart: Instant; status: "pending" | "declined" };
   intakeRequired: boolean;            // first visit, or the last sealed form is older than 12 months
-  location?: PublicLocation;          // where she works: a confirmed booking, or any booking when she made it public (6.2)
+  location?: PublicLocation;          // where she works: a confirmed booking, or any booking when she made it public (6.2); never a home visit
+  atClientHome?: true;                // D116: a home visit; she messages the client for the address (none is stored)
   tokenExpiresAt: Instant;            // visit end + 7 days
 }
 ```
@@ -555,7 +570,7 @@ Errors: `NOT_FOUND`, `TOKEN_EXPIRED` (a revoked or idle portal; once the cleanup
 `Cache-Control: no-store`, `Referrer-Policy: no-referrer`. One `VEVENT` in UTC, `UID` stable per booking,
 `SUMMARY`/`DESCRIPTION` in the client's locale (bidi isolates in Arabic), reminder 24 h before. `URL` and the
 description carry her public booking page, never the manage link (D50); `LOCATION` is her address on one line (and the
-description adds its Google Maps link) when the booking may see it (6.2), else the page's city. Errors are plain
+description adds its Google Maps link) when the booking may see it (6.2), else the page's city; a home visit (D116) has no `LOCATION` and no map link. Errors are plain
 `404`/`410`/`429` with an empty body.
 
 ### 5.18 `forgetDevice`  (public)
@@ -650,7 +665,7 @@ The address always goes to the function-only `businessLocations/{uid}` (no clien
 `visibility` also goes into `publicProfiles/{slug}.location`. A publish without `location` removes both. **Who sees it**
 (`lib/location.ts`, one rule): with `public` everybody; with `confirmed` only a booking whose status is `confirmed`
 (`getBooking.location`, the confirmation, approval and change e-mails, `getIcs`), so a request still waiting for her
-never reveals what may be her home. Account deletion removes it.
+never reveals what may be her home. Account deletion removes it. A home visit (D116) never shows it.
 
 She must have claimed a slug. The server validates and size-limits everything (whole document <= 700 KB), strips
 control characters, checks that `inboxKey.keyId` matches `pub`, registers a **changed** key in the account keyring
@@ -951,7 +966,7 @@ Authenticated owner, own data only; **no client write anywhere except `devices` 
 | `accounts/{uid}` | owner | `phone?` (phone sign-in only; absent for Sign in with Apple, D44), `slug`, `countryCode`, `locale`, `dataRegion`, `registrations {count, freeLimit}`, `plan {state, expiresAt, source}`, `holdNewClients?`, `holdNewClientsAt?` (D61, set by her iPhone through `setHoldNewClients`), `notificationPrefs? {newBookings, cancellations, quietHours?, timeZoneID, updatedAt}` (SET-02, `setNotificationPrefs`), `inboxKeyring[] {keyId, pub, createdAt, retiredAt?, compromisedAt?}`, `inboxKeyringPruneAt?`, `deletion {requestedAt}` |
 | `accounts/{uid}/registrations/{clientId}` | owner | `registeredAt` (the ledger, ids and dates only) |
 | `publicProfiles/{slug}` | anyone | the published profile (section 4) |
-| `bookings/{id}` | owner (query `ownerUid == uid`) | `status`, `serviceId`, `serviceName`, `durationMinutes`, `addOns`, `guestCount`, `startsAt`, `endsAt`, `timeZoneID`, `client {name, phone, email?, locale}`, `note?`, `pendingReason? ("newClient" \| "freeRegistrationsUsed" \| "noShowLimit")`, `origin`, `policy`, `rulesText?`, `noShowPolicy? {isOn, limit, lateCancelCounts}` (D47 snapshot), `clientConfirmedAt?`, `lateByMinutes?`, `rescheduleCount`, `isLateCancellation?`, `cancelReason?`, `intakeSubmittedAt?`, `verification? ("whatsapp": the client's contact is NOT verified, 5.8)`, `reference?`, `pendingExpiresAt?`, `expiredAt?` (an unverified request released unanswered), `noShowLimitReached?: true` (JOURNEY-07, SV-03: the client had reached her no-show limit when the booking was made, her policy on, any action; written once, absent otherwise), `phoneUnproven?: true` (D82: no SMS code and no address proven for that phone; ask her before filing it under a client with that number), `createdAt`, `updatedAt`, `purgeAt` |
+| `bookings/{id}` | owner (query `ownerUid == uid`) | `status`, `serviceId`, `serviceName`, `durationMinutes`, `addOns`, `guestCount`, `startsAt`, `endsAt`, `timeZoneID`, `client {name, phone, email?, locale}`, `note?`, `pendingReason? ("newClient" \| "freeRegistrationsUsed" \| "noShowLimit")`, `origin`, `policy`, `rulesText?`, `noShowPolicy? {isOn, limit, lateCancelCounts}` (D47 snapshot), `clientConfirmedAt?`, `lateByMinutes?`, `rescheduleCount`, `isLateCancellation?`, `cancelReason?`, `intakeSubmittedAt?`, `verification? ("whatsapp": the client's contact is NOT verified, 5.8)`, `reference?`, `pendingExpiresAt?`, `expiredAt?` (an unverified request released unanswered), `noShowLimitReached?: true` (JOURNEY-07, SV-03: the client had reached her no-show limit when the booking was made, her policy on, any action; written once, absent otherwise), `phoneUnproven?: true` (D82: no SMS code and no address proven for that phone; ask her before filing it under a client with that number), `atClientHome?: true` (D116: a home visit; no client address is ever stored), `createdAt`, `updatedAt`, `purgeAt` |
 | `inbox/{uid}/items/{itemId}` | owner | `kind`, `bookingId`, `createdAt`, `expiresAt`, `sizeBytes`, `keyId`, `envelope?` (inline when <= 200 KB) or `storagePath` |
 | `rescheduleRequests/{id}` | owner (query `ownerUid == uid`) | `bookingId`, `clientName`, `serviceName`, `currentStart`, `currentEnd`, `requestedStart`, `requestedEnd`, `note?`, `status`, `createdAt` |
 | `waitlist/{id}` | owner (query `ownerUid == uid`) | `name`, `phone`, `serviceId?`, `serviceName?`, `dayFrom`, `dayTo`, `status` (`waiting` \| `offered` \| `booked`), `createdAt`, `offeredAt?` |

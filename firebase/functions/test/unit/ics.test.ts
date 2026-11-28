@@ -19,6 +19,15 @@ const base = {
 const lines = (text: string): string[] => text.split('\r\n');
 
 describe('buildIcs', () => {
+  it('a home visit (D116) has no LOCATION, not even the city, and no map link', () => {
+    const ics = buildIcs({ ...base, address: 'Rua Augusta 1200, São Paulo', mapUrl: 'https://www.google.com/maps/search/?api=1&query=x', atClientHome: true });
+
+    expect(ics).not.toContain('LOCATION');
+    expect(ics).not.toContain('Sao Paulo');
+    expect(ics).not.toContain('google.com/maps');
+    expect(ics).toContain('URL:https://bellohub.app/maria');
+  });
+
   it('is a calendar with one event, CRLF line endings and the times in UTC', () => {
     const ics = buildIcs(base);
 

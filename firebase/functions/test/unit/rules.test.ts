@@ -7,6 +7,7 @@ import {
   countedNoShows,
   decideCancellation,
   envelopeExpiresAt,
+  homeVisitFor,
   intakeIsCurrent,
   isLateCancellation,
   isPausedFor,
@@ -213,5 +214,26 @@ describe('approvalShown (JOURNEY-06, D42)', () => {
     expect(approvalShown('noShowLimit')).toBe('personal');
     expect(approvalShown('newClient')).toBe('newClient');
     expect(approvalShown('freeRegistrationsUsed')).toBe('newClient');
+  });
+});
+
+describe('homeVisitFor (D116)', () => {
+  it.each([
+    ['clientHomes', undefined, false, true],
+    ['clientHomes', false, false, true],
+    ['clientHomes', true, false, true],
+    ['both', true, false, true],
+    ['both', false, false, false],
+    ['both', undefined, false, false],
+    ['studio', false, false, false],
+    ['studio', undefined, false, false],
+    ['studio', true, false, 'refused'],
+    [undefined, true, false, 'refused'],
+    [undefined, undefined, false, false],
+    ['studio', true, true, false],
+    [undefined, true, true, false],
+    ['both', true, true, true]
+  ] as const)('mode %s, asked %s, lenient %s -> %s', (mode, asked, lenient, expected) => {
+    expect(homeVisitFor(mode, asked, lenient)).toBe(expected);
   });
 });

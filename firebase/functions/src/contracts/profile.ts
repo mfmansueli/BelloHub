@@ -21,6 +21,7 @@ import {
   Uuid,
   Weekday,
   looseText,
+  optionalText,
   text
 } from './common.js';
 
@@ -103,11 +104,22 @@ export const IntakePublishSchema = z.strictObject({
   template: z.record(z.string(), z.unknown())
 });
 
+/**
+ * D116: where she sees clients. `studio` (also when absent: pages published before D116) at her place,
+ * `clientHomes` only at the client's home, `both` either, the client choosing when she books. Public, like the city.
+ */
+export const VisitModeSchema = z.enum(['studio', 'clientHomes', 'both']);
+export type VisitMode = z.infer<typeof VisitModeSchema>;
+
 const profileFields = {
   displayName: text(80),
   businessName: text(80).optional(),
   bio: text(600, true).optional(),
-  city: text(80).optional(),
+  /** The public city (never the street, which stays in `location` under its own visibility). */
+  city: optionalText(80),
+  visitMode: VisitModeSchema.optional(),
+  /** D116: the area she covers for home visits, in her words ("Zona Sul e Centro"). Dropped on a studio-only page. */
+  serviceArea: optionalText(80),
   regionCode: CountryCode,
   // 120 KB of image is about 165,000 characters of base64.
   photo: z
