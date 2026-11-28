@@ -47,22 +47,18 @@ struct TimeZoneSection: View {
         }
     }
 
+    /// The shared menu row, not the system picker's capsule beside a label: the capsule wrapped "Central European
+    /// Time" into a narrow column and cut the label off (owner, 2026-11-28); the row grows with its words instead.
     private var menu: some View {
-        HStack(spacing: Spacing.row) {
-            Text("languageRegion.timeZone").font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                .frame(maxWidth: .infinity, alignment: .leading)
-            Picker(selection: $selection) {
-                ForEach(options, id: \.self) { identifier in
-                    Text(verbatim: TimeZoneLabel.text(identifier, locale: locale)).tag(identifier)
-                }
-            } label: {
-                Text("languageRegion.timeZone")
+        MenuRow(
+            title: "languageRegion.timeZone", selection: $selection,
+            value: TimeZoneLabel.text(selection, locale: locale)
+        ) {
+            ForEach(options, id: \.self) { identifier in
+                Text(verbatim: TimeZoneLabel.text(identifier, locale: locale)).tag(identifier)
             }
-            .pickerStyle(.menu)
-            .tint(Palette.roseText)
-            .accessibilityIdentifier("languageRegion.timeZoneMenu")
         }
         .padding(.horizontal, Spacing.md)
-        .padding(.vertical, Spacing.sm)
+        .accessibilityIdentifier("languageRegion.timeZoneMenu")
     }
 }
