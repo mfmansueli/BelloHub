@@ -43,11 +43,11 @@ struct AppointmentReminderRow: View {
             .fixedSize(horizontal: false, vertical: true)
             // The client answered on WhatsApp or in person: one tap ends "No answer yet".
             link("appointment.reminder.sheConfirmed", identifier: "appointment.sheConfirmedButton", action: onConfirmed)
-            HStack(spacing: Spacing.row) {
+            // Side by side only while both fit whole, otherwise one under the other (ROW-1).
+            FittingRow(spacing: Spacing.row) {
                 if state.isOpened {
                     link("followUpQueue.action.sent", identifier: "appointment.reminderSentButton", action: onMarkSent)
                 }
-                Spacer(minLength: Spacing.sm)
                 link("appointment.reminder.remind", identifier: "appointment.remindAgainButton", action: onRemind)
             }
         }

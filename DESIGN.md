@@ -245,9 +245,9 @@ Generic, no business rules, in `DesignSystem/Components/` (and `Styles/`, `Backg
 | `BelloButtonStyle` (+ `.belloPrimary`, `.belloSecondary`, `.belloTertiary`, `.belloLink`, `.belloOnHero`, `.belloDestructive`, `.belloDestructiveConfirm`, `.belloChip(selected:)`) | The one button style and the single owner of the button hierarchy (D107, BTN-1; see Buttons below): a `PrimitiveButtonStyle` that wraps the system's `.glassProminent` / `.glass` styles. Chips stay 44 pt capsules, 56 pt (`gloveTarget`) under `.controlSize(.large)`, which the treatment flow sets; a selected chip is `selectionFill`, `selectionInk` label and a 1.5 pt `selectionInk` ring. A chip label sits in `OneLineFit`: it keeps one line whenever the room holds it (within a point of pixel rounding, so "12 hr" never breaks) and wraps only in really narrower room |
 | `Avatar` + `Initials` | Gradient pair by id hash, initials in locale casing (Turkish `İ`), decorative. Shows `photo` instead of the initials when there is one; screens pass it through `PhotoAvatar` (`Screens/Shared/Avatar/`, PHOTO-1), never by hand |
 | `StatusChip` | 26 pt capsule, dot and a word |
-| `SectionHeader` | 20/600 title (heading trait), optional trailing action, 44 pt target |
+| `SectionHeader` | 20/600 title (heading trait), optional action (`actionIdentifier`), 44 pt target; the title and the action share the line only while both fit whole, otherwise the action goes under the title (`LabelValueLayout`, ROW-1) |
 | `ListCard` + `belloCard()` | Surface, hairline, `e1`, radius 24; inset dividers start at the text edge (72 pt) |
-| `InsightTile` | Solid brand fill (`sageFill`, `peachFill`, `roseFill`), a family badge with the family accent icon, `onBrandCard` numeral and label, Fraunces numeral (capped before AX3), one accessibility element; put tiles in an `HStack` with `.fixedSize(horizontal: false, vertical: true)` so heights match |
+| `InsightTile` | Solid brand fill (`sageFill`, `peachFill`, `roseFill`), a family badge with the family accent icon, `onBrandCard` numeral and label, Fraunces numeral (capped before AX3), one accessibility element; put tiles in a `FittingRow` with `fillsWidth`: side by side only while every label fits its share on one line (a third of the width left 75 pt and "Appointments" broke inside the word), heights matched, one under the other otherwise (ROW-1) |
 | `HeroCard` + `HeroSurface` | Graphite with an orange glow, radius 30, `e2`; one per key screen |
 | `EmptyState` | Composed shapes in the illustration fills (`roseFill`, `sageFill`, `peachFill`), title, next action, optional primary button |
 | `SheetHeader` | Title, subtitle, the round system-glass close button (optional `closeIdentifier`), for native sheets that have no navigation bar |
@@ -255,15 +255,17 @@ Generic, no business rules, in `DesignSystem/Components/` (and `Styles/`, `Backg
 | `InlineNotice` | `.safety` (coral), `.info` (sage), `.warning` (amber) |
 | `Skeleton`, `OfflineBanner`, `SuccessSeal` | See Motion for the seal |
 | `ScreenIntro`, `SettingsSection`, `FooterNote` | The three homes of secondary text (COPY-1, see Secondary text): the one short line under a screen's or a sheet's title; a titled block (20/600 heading, an optional one-line subtitle, then the content) for screens that are stacks of chips and cards rather than lists; a quiet note with its icon under a form or a list. All three in `footnote` `ink2` |
-| `MenuRow` (`Screens/Shared/Fields`, w5-axf2; it reads `SpokenLabel`) | A native menu picker whose whole row is the button: title (`bodyStrong` `ink` by default), the chosen value (`body` `roseText`, or `bodyStrong` `ink` when `showsTitle` is off inside a `LabeledFieldRow`) and the up-down chevrons, at least 56 pt high; at the accessibility sizes the value goes under the title. The choices are the system menu with its check mark. Spoken and Voice Control name: the title, then the value as shown ("Lock after, 1 minute"). Every settings, record, import and treatment-flow menu uses it (`MenuPickerRow` too), never the system's 34 pt menu capsule (F2-09, F2-16, F2-18) |
-| `ChoiceLink` + `ChoiceRow` (`Screens/Shared/Choice`, D108) | The row of a choice made on its own screen: title (`bodyStrong` `ink`), the current choice (`body` `roseText`, or "Choose" / "None" in `ink2`) at the trailing end, the forward chevron (`ink3`, flips in RTL); `leading` takes the client's avatar. At least 56 pt (44 pt as `isListRow` inside a native `Form`, which draws its own chevron); at the accessibility sizes the value goes under the title. One element: "Client, Maria Silva, button" |
+| `MenuRow` (`Screens/Shared/Fields`, w5-axf2; it reads `SpokenLabel`) | A native menu picker whose whole row is the button: title (`bodyStrong` `ink` by default), the chosen value (`body` `roseText`, or `bodyStrong` `ink` when `showsTitle` is off inside a `LabeledFieldRow`) and the up-down chevrons, at least 56 pt high; title and value share the line only while both fit whole, otherwise the value goes under the title, left-aligned (`LabelValueLayout`, ROW-1). Every label + menu pair uses it: a `.pickerStyle(.menu)` outside it fails the build (`check-ui-patterns.py` rule 4). The choices are the system menu with its check mark. Spoken and Voice Control name: the title, then the value as shown ("Lock after, 1 minute"). Every settings, record, import and treatment-flow menu uses it (`MenuPickerRow` too), never the system's 34 pt menu capsule (F2-09, F2-16, F2-18) |
+| `ChoiceLink` + `ChoiceRow` (`Screens/Shared/Choice`, D108) | The row of a choice made on its own screen: title (`bodyStrong` `ink`), the current choice (`body` `roseText`, or "Choose" / "None" in `ink2`) at the trailing end, the forward chevron (`ink3`; `chevron.forward` already points the reading way, so the row does not flip it); `leading` takes the client's avatar. At least 56 pt (44 pt as `isListRow` inside a native `Form`, which draws its own chevron); title and value on `LabelValueLayout` (ROW-1, D110): side by side only while both fit whole on one line, otherwise the value under the title, in any language and at any text size. One element: "Client, Maria Silva, button" |
 | `ChoiceListView` (`Screens/Shared/Choice`, D108) | The list a `ChoiceLink` pushes: inset grouped `List` on `bg`, rows on `surface`; "New …" first (`AddRowLabel`), an optional "None" row, each option with an optional line under it and the avatar for clients; the chosen ones in `bodyStrong` with a `roseText` check mark and the selected trait. System search from 8 options (`ChoiceSearch`), `ContentUnavailableView.search` when nothing matches; loading, error and empty (with the add action) from `ScreenStateView` |
 | `AddRowLabel` | The "+ New …" row that ends a list (Services, Add-ons, Products, Tags, Credentials, Record fields, Quick replies, Availability, the calendar): plus and title in `bodyStrong` `roseText`, 56 pt, the whole row answers |
 | `BrandMark`, `BrandLockup` | The app icon itself, stacked from its own two layers (`BrandMarkRelief` and `BrandMarkFront` in the asset catalog, copies of `BelloHub.icon/Assets/Relief.png` and `Front.png`) over the icon's background (`BrandPalette`: orange `#E84A10` in light and dark, like the icon; ivory "b" `#FAF5EB`) in the rounded square of the icon mask. The 2026-10-11 icon (orange background, ivory "b" with a sage relief) replaced the earlier sage tile. Used on Locked (64 pt), the privacy cover (72 pt) and the lockup. The layers come from raster cut-outs of the approved reference, not vector files. The wordmark is the brand name, never localized, and always left-to-right |
 | `ChoiceCard` | A tappable card for a profession or suggested service: selected is `surface` with a 1.5 pt `selectionInk` outline and an `action` check disc, unselected is flat `sunken`. One element for VoiceOver with the selected trait. Title and line can be `Text`, for a screen's `Text(spoken:locale:)` |
-| `FittingRow` | Buttons side by side only while every label fits on one line, stacked otherwise; `fillsWidth` gives equal halves side by side and full width stacked. Decides by the labels, not the text size, so a word never breaks in the middle ("appointme / nt" on an iPhone 15 Pro at a large size). Follows the reading direction |
+| `ListRowContent` (ROW-1, D110) | The one row layout: an optional leading picture (avatar, icon tile, thumbnail), the title (wraps between whole words), the lines under it, the row's words (status chips, tags, badges, a small action) on their own line under those in a wrapping `FlowLayout`, and at the end only an `Accessory`: `.figure` (a time, a price in digits), `.count` (the rose capsule), `.icon`, `.chevron`, `.check`; there is no case for a word. At the accessibility sizes the figure and the count move under the title. Client, Home visit and count rows, More rows, action rows, consent, patch test, incident, week glance days, waitlist, no-show, session plan steps and the rest use it. See Row text layout below |
+| `LabelValueLayout` (ROW-1, D110) | A label and its value (a setting and its choice, a fact and its answer, a title and its link) on one line only while both fit whole on one line; otherwise the value under the label, at the same edge. `labelColumn` is the form-row variant (`LabeledFieldRow`, 96 pt): the field beside the label while the label fits the column. `MenuRow`, `SectionHeader`, `LabeledFieldRow`, health answers, habits, client info and every card header with a chip or a link use it |
+| `FittingRow` | Buttons side by side only while every label fits on one line, stacked otherwise; `fillsWidth` gives equal shares side by side (offered the row's height, so tiles match) and full width stacked. Decides by the labels, not the text size, so a word never breaks in the middle ("appointme / nt" on an iPhone 15 Pro at a large size). Follows the reading direction |
 | `FittingGrid` | Cards in equal columns while every label fits its column on one line, one per row otherwise (profession cards, tag colors) |
-| `FlowLayout` | Wraps chips into rows and follows the reading direction (rows start on the right in Arabic); `wrapsLongChildren` lets a chip with a long label wrap instead of overflowing |
+| `FlowLayout` | Wraps chips into rows and follows the reading direction (rows start on the right in Arabic; SwiftUI mirrors a custom layout by itself, so it places leading to trailing only, ROW-1); `wrapsLongChildren` lets a chip with a long label wrap instead of overflowing |
 | `OneLineFit` | One-child layout around a chip label: one line while the offered width is within 1 pt of it (reports the line rounded up to whole points), wrapped below that (LS-1) |
 | `StepProgressBar` | One 4 pt segment per step, filled in `action` up to the current one (`hairline` after it); spoken as "Step n of m" |
 | `ToggleRow` | Title, optional line, the native `Toggle` tinted `sage`. `spokenTitle` and `spokenSubtitle` give what VoiceOver reads when it differs from what is shown (an argument's bidi isolates) |
@@ -319,7 +321,8 @@ Rules every pushed list follows:
   name, phone and tag (`ClientSearch`), the rest by title and the line under it, ignoring case and accents.
 - **States:** loading (skeleton rows), error with Try again, empty with the add action as the primary button.
 - **The row never clips:** `ChoiceRow` keeps the value beside the title only while each fits on one line; in any
-  language where they don't (and at the accessibility sizes) the value goes under the title and the row grows.
+  language where they don't (and at the accessibility sizes) the value goes under the title and the row grows
+  (`LabelValueLayout`, the rule every label + value row shares, Row text layout).
 
 Screens:
 
@@ -371,6 +374,36 @@ only pick a level. No screen builds a button look by hand (no fonts, fills or ca
 - **The booking pages use the same levels (D109):** `web/src/components/Button.tsx` (`Button`, `LinkButton`,
   `ExternalLink`, `buttonClass`) with the variants `primary`, `secondary`, `tertiary`, `link`, `destructive`,
   `destructiveConfirm` (and `hero` on the portal's hero); same tokens, same one-primary rule.
+
+### Row text layout (ROW-1, D110, 2026-11-28)
+
+The owner's screenshot: "Primeira visita" beside a long client name broke into one syllable per line. The same
+happened wherever a word shared a row with a title (status chips, "Today", "Tell", "Fill in", "Move", "Offer") and
+wherever a label and a value split the width ("Região do negócio" beside "Itália", "Fuso horário do negócio" beside
+its zone). One rule for every row and card, in every language and at every text size:
+
+1. **The end of a row holds only what is short in every language:** a time, a count, a price in digits, an icon,
+   the chevron, a toggle, a check (`ListRowContent.Accessory` has no case for a word).
+2. **Every word goes under the title:** chips, tags, badges, status words and small actions sit on their own line
+   under the title and its lines, in a `FlowLayout` that wraps them whole; they start at the leading edge.
+3. **A label and a value share a line only while both fit whole on one line** (`LabelValueLayout`); otherwise the
+   value goes under the label, left-aligned. The rule measures the two texts, not the text size: a fixed "stack at
+   the accessibility sizes" switch let words break at the larger default sizes and in German, Turkish or Hindi.
+4. **Words are never squeezed, truncated or broken letter by letter;** titles wrap between whole words. A row never
+   has a fixed height: it grows (`minHeight`), so no line is clipped.
+5. **Groups of buttons or tiles** sit side by side only while every label fits its share on one line
+   (`FittingRow`, `FittingGrid`).
+6. **Right to left:** SwiftUI mirrors a custom `Layout` by itself, so every layout places from the leading edge
+   only. The earlier manual flips in `FlowLayout`, `FittingRow` and `FittingGrid` mirrored twice and put
+   Arabic chips at the left (ROW-1 tests in `FittingLayoutTests`, `ListRowContentTests`).
+
+Components: `ListRowContent` (rows), `LabelValueLayout` (pairs), `MenuRow`, `ChoiceRow`, `LabeledFieldRow`,
+`SectionHeader`.
+`scripts/check-ui-patterns.py` fails the build on a `.pickerStyle(.menu)` beside a label (rule 4) and on a word after
+a `Spacer` beside text in an `HStack` outside the shared rows (rule 5). Regression tests: a long German badge beside
+a long name at 375 pt (default, AX3, AX5, Arabic), "Fuso horário do negócio", "Região do negócio" beside "Itália".
+Exception: the calendar timeline's visit blocks keep one line, because their height is the visit's length; the day
+list at the accessibility sizes shows every word.
 
 ### Secondary text (COPY-1, D111, owner 2026-11-28)
 
@@ -731,8 +764,24 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
 ### Avatar photos (PHOTO-1, 2026-11-28, `docs/agent-notes/w5-photo.md`)
 
 - **On her booking page (WEB-1, D109):** the booking page settings have a "Your photo" section with one switch, "Show my photo on my booking page" (`bookingSettings.photoSwitch`, on by default): her own avatar photo shows in the page's circles (96 pt hero, 44 pt headers, 32 pt confirmation) instead of her initials. A client's photo never goes there.
-- **Changing a photo (owner, 2026-11-28):** always a tap on the circle itself, through `EditablePhotoAvatar` (`Screens/Shared/Avatar`): Quick access, More's profile card, Account, the client record and Edit client. The menu: View photo (when there is one), Choose from library, Take photo, Remove photo. No badge, no separate row or note.
-
+- **Changing a photo (owner, 2026-11-28):** always a tap on the circle itself, through `EditablePhotoAvatar` (`Screens/Shared/Avatar`): Quick access, More's profile card, Account, the client record and Edit client. The menu: View photo and Crop photo (when there is one; one line in every language), Choose from library, Take photo, Remove photo. No badge, no separate row or note.
+- **Move and scale (PHOTO-2, 2026-11-28, `docs/agent-notes/w5-crop.md`, D112):** every new photo, from the library or the
+  camera, and Crop photo on the one she has, opens one full-screen step before anything is saved, as in Contacts:
+  the photo under a circle as large as the safe area allows (16 pt margins), the rest of the photo dimmed
+  (`FramingPalette.scrim`, black 62 %, 80 % with Increase Contrast) with a 1 pt white ring on the circle's edge; pinch
+  to zoom around the fingers, drag to move, double tap to zoom in to 2.5x where tapped and back; the photo can never
+  leave an empty corner in the circle's square, and zoom stops where the saved square would fall under 512 px of the
+  kept original (at most 4x). System bar: inline title "Move and scale", ✕ (`role: .cancel`) and ✓ Choose
+  (`role: .confirm`). Choose closes the step at once and saves exactly the framed square (the circle shows the saving
+  spinner) with the whole photo kept beside it (2048 px at most, no metadata, sealed; never on the booking page).
+  Crop photo opens that whole photo where she left it, so she can zoom out and move past the old square; reframing
+  without a change saves nothing. Dark in both appearances, like the system's photo editors; the canvas stays left to
+  right in Arabic (a photo is never mirrored). VoiceOver: the step announces its title; the photo is one adjustable
+  element ("Photo in the circle", value "Zoom 100%"): swipe up or down zooms, actions Move up / down / left / right
+  (offered only while the photo can move that way); zoom steps and double taps animate only without Reduce Motion.
+  Loading (a photo still coming from iCloud, the vault) is a spinner with ✕ live and ✓ disabled; an unreadable photo
+  closes the step with "Couldn't use this photo". The one custom screen of the photo flow: the native `PhotosPicker`
+  cannot crop.
 - **Where:** every circle that shows her or a client in the vault is `PhotoAvatar(name:ownerID:size:)`: the photo when
   there is one, else the gradient initials, same size and ring. People who are not in the vault (a booking request,
   the waitlist, an import preview, Welcome's sample cards) keep the plain `Avatar`.
@@ -745,8 +794,8 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   photo / Remove photo. Without a photo the circle and its badge are one menu, "Add photo". A spinner sits on the
   circle while a photo is prepared.
 - **Pickers:** the native `PhotosPicker` (out of process, no library permission) and the system camera
-  (`UIImagePickerController` with its square crop; hidden where there is no camera). Nothing is written to the camera
-  roll.
+  (`UIImagePickerController` without its own square editing, which would repeat Move and scale; hidden where there is
+  no camera). The camera and Move and scale share one full-screen cover. Nothing is written to the camera roll.
 - **Feedback:** saved / removed are VoiceOver announcements (the circle changes in place); "Couldn't use this photo",
   "Couldn't save the photo" and "Couldn't remove the photo" are problem toasts. No toast or push ever shows a photo or
   a name for it.

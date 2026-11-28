@@ -18,6 +18,8 @@ struct ExportSnapshot: Sendable {
     var photos: [(photo: Photo, data: PhotoData)] = []
     /// The photos in the avatar circles, hers and her clients' (PHOTO-1), with the other photos when she asks for them.
     var avatarPhotos: [(photo: AvatarPhoto, data: PhotoData)] = []
+    /// The whole photo kept beside each avatar square (PHOTO-2), by owner: it is hers and her clients' data too.
+    var avatarOriginals: [UUID: Data] = [:]
     var healthForms: [HealthForm] = []
     /// The answers of each health form, by form id, in the export's language.
     var formLines: [UUID: [ExportFormLine]] = [:]

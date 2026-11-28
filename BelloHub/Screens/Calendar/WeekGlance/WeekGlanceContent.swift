@@ -111,7 +111,9 @@ struct WeekGlanceContent: View {
 
     private func tiles(_ summary: WeekSummary, proxy: ScrollViewProxy) -> some View {
         VStack(spacing: Spacing.row) {
-            HStack(spacing: Spacing.row) {
+            // Side by side only while both labels fit half the width on one line; otherwise one under the other, like
+            // the tiles below (ROW-1): "Atendimentos que faltam hoje" broke inside a word at the accessibility sizes.
+            FittingRow(spacing: Spacing.row, fillsWidth: true) {
                 // "Left today" is about today, so it shows on this week only.
                 if viewModel.isThisWeek {
                     Button { navigation?.openCalendar(on: viewModel.today) } label: {
@@ -130,7 +132,6 @@ struct WeekGlanceContent: View {
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("weekGlance.tile.openSlots")
             }
-            .fixedSize(horizontal: false, vertical: true)
             if waitingCount > 0 {
                 NavigationLink(value: AgendaRoute.waitlist) {
                     InsightTile(icon: .bell, value: formatters.number(waitingCount),
@@ -167,17 +168,13 @@ struct WeekGlanceContent: View {
             .weekday(.abbreviated).month(.abbreviated).day())
         return Button { navigation?.openCalendar(on: row.day) } label: {
             VStack(alignment: .leading, spacing: Spacing.sm) {
-                HStack {
-                    Text(verbatim: name).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
+                // "Today" under the day, never beside it; the count and the chevron at the end (ROW-1).
+                ListRowContent(title: Text(verbatim: name), accessories: [.figure(label), .chevron]) {
+                    EmptyView()
+                } badges: {
                     if row.isToday {
                         Text("weekGlance.today").font(Typography.footnoteStrong).foregroundStyle(Palette.roseDeepText)
                     }
-                    Spacer(minLength: Spacing.sm)
-                    Text(verbatim: label).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                        .motionNumber(label)
-                    Image(icon: .forward).iconFont(13, weight: .semibold)
-                        .foregroundStyle(Palette.ink3).flipsForRightToLeftLayoutDirection(true)
-                        .accessibilityHidden(true)
                 }
                 ProgressView(value: row.fraction).tint(Palette.sage).accessibilityHidden(true)
                     .motionSettle(row.fraction)

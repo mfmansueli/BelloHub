@@ -21,12 +21,14 @@ struct VisitTimelineCard: View {
     var body: some View {
         Button(action: onOpen) {
             VStack(alignment: .leading, spacing: Spacing.sm) {
-                HStack(alignment: .firstTextBaseline, spacing: Spacing.sm) {
+                // The day and the state share the line only while both fit whole (ROW-1).
+                LabelValueLayout(spacing: Spacing.sm, lineSpacing: Spacing.xs) {
                     Text(verbatim: VisitDateLabel.text(visit.visitDate, formatters: formatters, now: now,
                                                        locale: locale))
                         .font(Typography.footnoteStrong)
                         .foregroundStyle(Palette.ink2)
-                    Spacer(minLength: Spacing.sm)
+                        .multilineTextAlignment(.leading)
+                        .fixedSize(horizontal: false, vertical: true)
                     VisitStateChip(state: visit.state)
                 }
                 Text(verbatim: visit.record.serviceName)

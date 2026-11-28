@@ -22,13 +22,11 @@ struct BookingActivityCards: View {
     @Environment(\.locale) private var locale
 
     var body: some View {
-        HStack(alignment: .firstTextBaseline) {
-            SectionHeader(title: "alerts.section.activity")
-            Spacer(minLength: Spacing.sm)
-            Button(action: onAllSeen) { Text("alerts.activity.allSeen") }
-                .buttonStyle(.belloLink)
-                .accessibilityIdentifier("alerts.activity.allSeen")
-        }
+        // "Mark all as seen" under the title when both do not fit whole (ROW-1).
+        SectionHeader(
+            title: "alerts.section.activity", actionTitle: "alerts.activity.allSeen", action: onAllSeen,
+            actionIdentifier: "alerts.activity.allSeen"
+        )
         .motionRow()
         ForEach(activity.items) { item in card(item).motionRow() }
         if activity.moreCount > 0 {

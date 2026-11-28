@@ -124,23 +124,15 @@ struct ClientDocumentsSection: View {
     }
 
     private func formRowLabel(_ form: HealthForm) -> some View {
-        HStack(spacing: Spacing.row) {
-            VStack(alignment: .leading, spacing: Spacing.xxs) {
-                Text("clientRecord.documents.healthForm")
-                    .font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                Text(spoken: formDetail(form), locale: locale)
-                    .font(Typography.meta).foregroundStyle(Palette.ink2)
-            }
-            Spacer(minLength: Spacing.sm)
+        // The chip under the text, never beside it (ROW-1).
+        ListRowContent(title: Text("clientRecord.documents.healthForm"), accessories: [.chevron]) {
+            Text(spoken: formDetail(form), locale: locale)
+        } badges: {
             if form.signedAt != nil {
                 StatusChip(label: "health.consent.status.signed", style: StatusPalette.confirmed)
             } else {
                 StatusChip(label: "health.consent.status.notSigned", style: StatusPalette.pending)
             }
-            Image(icon: .forward)
-                .iconFont(13, weight: .semibold)
-                .foregroundStyle(Palette.ink2)
-                .accessibilityHidden(true)
         }
         .padding(Spacing.md)
         .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)

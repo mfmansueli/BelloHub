@@ -60,10 +60,11 @@ struct RecoveryKeyContentView: View {
 
     private var wordsCard: some View {
         VStack(alignment: .leading, spacing: Spacing.md) {
-            HStack(alignment: .firstTextBaseline) {
+            // The title and "Show with Face ID" share the line only while both fit whole (ROW-1).
+            LabelValueLayout(spacing: Spacing.sm) {
                 Text("recoveryKey.words.title").font(Typography.section).foregroundStyle(Palette.ink)
+                    .fixedSize(horizontal: false, vertical: true)
                     .accessibilityAddTraits(.isHeader)
-                Spacer(minLength: Spacing.sm)
                 if !viewModel.isRevealed {
                     Button(action: viewModel.reveal) { Text(revealTitle) }
                         .buttonStyle(.belloLink)

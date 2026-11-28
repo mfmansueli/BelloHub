@@ -15,8 +15,10 @@ import UIKit
 /// `AgendaDigestService`.
 ///
 /// Setting a photo runs it through `PhotoProcessing` first (`ImageIOPhotoProcessing.avatar`: 1024 px, a 160 px
-/// thumbnail, re-encoded from bare pixels so no EXIF or location survives), then the vault seals it. Nothing here
-/// talks to a server: the photos stay on the iPhone and in her private iCloud (D2, D102).
+/// thumbnail, re-encoded from bare pixels so no EXIF or location survives), then the vault seals it. The whole photo
+/// the square was framed from goes through the same kind of pipeline (`ImageIOPhotoProcessing.avatarOriginal`, at most
+/// 2048 px, no metadata) and is sealed beside it, only so Adjust framing can zoom out past the square (PHOTO-2, D112).
+/// Nothing here talks to a server: the photos stay on the iPhone and in her private iCloud (D2, D102).
 ///
 /// Read with `@Environment(AvatarPhotoService.self)`, optional in screens and previews that run without it.
 @MainActor
@@ -32,6 +34,7 @@ final class AvatarPhotoService {
     @ObservationIgnored private var loading: Set<UUID> = []
     private let vault: VaultService
     private let processing: any PhotoProcessing
+    private let originalProcessing: any PhotoProcessing
     private let thumbnailLimit: Int
     private let listeners = TaskBag()
     private var isListening = false
@@ -39,10 +42,12 @@ final class AvatarPhotoService {
     /// `thumbnailLimit` bounds the decoded thumbnails kept at once (about 100 KB each), the least recently shown going
     /// first.
     init(
-        vault: VaultService, processing: any PhotoProcessing = ImageIOPhotoProcessing.avatar, thumbnailLimit: Int = 150
+        vault: VaultService, processing: any PhotoProcessing = ImageIOPhotoProcessing.avatar,
+        originalProcessing: any PhotoProcessing = ImageIOPhotoProcessing.avatarOriginal, thumbnailLimit: Int = 150
     ) {
         self.vault = vault
         self.processing = processing
+        self.originalProcessing = originalProcessing
         self.thumbnailLimit = thumbnailLimit
     }
 
@@ -111,29 +116,54 @@ final class AvatarPhotoService {
     /// The full photo, scaled down to `maxPixelSide` on its longest side when given (a large circle), or as stored
     /// (the full-screen view). Not kept: the caller holds it while it is on screen.
     func image(for ownerID: UUID, maxPixelSide: CGFloat? = nil) async -> Image? {
-        guard versions[ownerID] != nil, let repository = vault.repository,
-              let data = try? await repository.avatarPhotoData(ownerID: ownerID)?.image else { return nil }
+        guard let data = await photoData(for: ownerID) else { return nil }
         let decoded = await Self.decode(data, maxPixelSide: maxPixelSide)
         return decoded.map { Image(uiImage: $0) }
     }
 
+    /// The stored square's bytes, decrypted into memory: what the Move and scale step reframes when no original was
+    /// kept (a photo saved before PHOTO-2 kept them). Not kept: the step holds them while it is open.
+    func photoData(for ownerID: UUID) async -> Data? {
+        guard versions[ownerID] != nil, let repository = vault.repository else { return nil }
+        return try? await repository.avatarPhotoData(ownerID: ownerID)?.image
+    }
+
+    /// The whole photo the owner's square was framed from, and where the square sits in it, decrypted into memory for
+    /// Adjust framing (PHOTO-2); nil when there is no photo or no original was kept. Not kept here either.
+    func original(for ownerID: UUID) async -> AvatarPhotoOriginal? {
+        guard versions[ownerID] != nil, let repository = vault.repository else { return nil }
+        return try? await repository.avatarPhotoOriginal(ownerID: ownerID)
+    }
+
     // MARK: - Changing
 
-    /// Prepares the picked or taken photo and saves it as the owner's, in place of any earlier one. The circle shows
-    /// it at once. Throws `AvatarPhotoFailure`.
-    func setPhoto(_ source: Data, for ownerID: UUID) async throws(AvatarPhotoFailure) {
+    /// Prepares the framed photo and saves it as the owner's, in place of any earlier one, with the whole photo it was
+    /// framed from (`original`; a `.replace` is prepared here too, so its bytes may be the full-size source). The
+    /// circle shows it at once. Throws `AvatarPhotoFailure`.
+    func setPhoto(
+        _ source: Data, for ownerID: UUID, original: AvatarOriginalChange? = nil
+    ) async throws(AvatarPhotoFailure) {
         guard let repository = vault.repository else { throw .notSaved }
         saving.insert(ownerID)
         defer { saving.remove(ownerID) }
         let prepared: PhotoData
+        var change = original
         do {
             prepared = try await processing.process(source)
+            if case .replace(let whole) = original {
+                let kept = try await originalProcessing.process(whole.image).image
+                change = .replace(AvatarPhotoOriginal(image: kept, crop: whole.crop))
+            }
         } catch {
             throw .unusable
         }
         let photo: AvatarPhoto
         do {
-            photo = try await repository.saveAvatarPhoto(ownerID: ownerID, data: prepared)
+            if let change {
+                photo = try await repository.saveAvatarPhoto(ownerID: ownerID, data: prepared, original: change)
+            } else {
+                photo = try await repository.saveAvatarPhoto(ownerID: ownerID, data: prepared)
+            }
         } catch {
             throw .notSaved
         }
@@ -143,7 +173,7 @@ final class AvatarPhotoService {
         }
     }
 
-    /// Removes the owner's photo; the circle goes back to the initials.
+    /// Removes the owner's photo and the original kept with it; the circle goes back to the initials.
     func removePhoto(for ownerID: UUID) async throws(AvatarPhotoFailure) {
         guard let repository = vault.repository else { throw .notRemoved }
         do {

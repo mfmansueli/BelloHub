@@ -32,43 +32,14 @@ struct WaitlistPersonRow: View {
     @Environment(\.locale) private var locale
 
     var body: some View {
-        HStack(spacing: Spacing.row) {
+        // The row's layout (ROW-1): the action under the text, never a column that squeezed the name.
+        HStack(alignment: .top, spacing: Spacing.row) {
             Avatar(name: entry.name, id: entry.id)
-            VStack(alignment: .leading, spacing: Spacing.xxs) {
-                Text(verbatim: entry.name).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                Text(spoken: detail, locale: locale).font(Typography.meta).foregroundStyle(Palette.ink2)
-                if cancelsOften { CancelsOftenBadge(identifier: "waitlist.cancelsOften.\(entry.id)") }
-                if let fitsAt, result == nil, entry.isWaiting || canOfferAgain {
-                    Text(spoken: LocalizedStringResource(
-                        "waitlist.fitsAt",
-                        defaultValue: "Can come \(formatters.weekdayDayMonth(fitsAt)) at \(formatters.time(fitsAt))"
-                    ), locale: locale)
-                    .font(Typography.meta).foregroundStyle(Palette.ink2)
-                }
-                if let status { Text(status).font(Typography.metaStrong).foregroundStyle(Palette.sageText) }
+            VStack(alignment: .leading, spacing: Spacing.sm) {
+                texts
+                action
             }
-            .accessibilityElement(children: .combine)
-            .accessibilityIdentifier("waitlist.person.\(entry.id)")
-            Spacer(minLength: Spacing.sm)
-            if isOffering {
-                ProgressView().frame(minWidth: Spacing.touchTarget, minHeight: Spacing.touchTarget)
-            } else if canOffer, entry.isWaiting || canOfferAgain, result == nil {
-                Button(action: onOffer) { Text(canOfferAgain ? "waitlist.offerAgain" : "waitlist.offer") }
-                    .buttonStyle(.belloSecondary)
-                    .fixedSize()
-                    .accessibilityIdentifier("waitlist.offer.\(entry.id)")
-            } else if canChooseTime, !isOffered {
-                Button(action: onChooseTime) { Text("waitlist.chooseTime.action") }
-                    .buttonStyle(.belloSecondary)
-                    .fixedSize()
-                    .accessibilityIdentifier("waitlist.chooseTime.\(entry.id)")
-            } else if canSend, case .offered? = result {
-                Button(action: onSend) { Text(isSent ? "waitlist.sendAgain" : "waitlist.send") }
-                    .buttonStyle(.belloSecondary)
-                    .fixedSize()
-                    .accessibilityHint(Text("waitlist.send.hint"))
-                    .accessibilityIdentifier("waitlist.send.\(entry.id)")
-            }
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
         .padding(Spacing.md)
         .contextMenu {
@@ -77,6 +48,48 @@ struct WaitlistPersonRow: View {
             }
         }
         .accessibilityAction(named: Text("waitlist.remove"), onRemove)
+    }
+
+    private var texts: some View {
+        VStack(alignment: .leading, spacing: Spacing.xxs) {
+            Text(verbatim: entry.name).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
+            Text(spoken: detail, locale: locale).font(Typography.meta).foregroundStyle(Palette.ink2)
+            if cancelsOften { CancelsOftenBadge(identifier: "waitlist.cancelsOften.\(entry.id)") }
+            if let fitsAt, result == nil, entry.isWaiting || canOfferAgain {
+                Text(spoken: LocalizedStringResource(
+                    "waitlist.fitsAt",
+                    defaultValue: "Can come \(formatters.weekdayDayMonth(fitsAt)) at \(formatters.time(fitsAt))"
+                ), locale: locale)
+                .font(Typography.meta).foregroundStyle(Palette.ink2)
+            }
+            if let status { Text(status).font(Typography.metaStrong).foregroundStyle(Palette.sageText) }
+        }
+        .fixedSize(horizontal: false, vertical: true)
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("waitlist.person.\(entry.id)")
+    }
+
+    @ViewBuilder
+    private var action: some View {
+        if isOffering {
+            ProgressView().frame(minWidth: Spacing.touchTarget, minHeight: Spacing.touchTarget)
+        } else if canOffer, entry.isWaiting || canOfferAgain, result == nil {
+            Button(action: onOffer) { Text(canOfferAgain ? "waitlist.offerAgain" : "waitlist.offer") }
+                .buttonStyle(.belloSecondary)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("waitlist.offer.\(entry.id)")
+        } else if canChooseTime, !isOffered {
+            Button(action: onChooseTime) { Text("waitlist.chooseTime.action") }
+                .buttonStyle(.belloSecondary)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("waitlist.chooseTime.\(entry.id)")
+        } else if canSend, case .offered? = result {
+            Button(action: onSend) { Text(isSent ? "waitlist.sendAgain" : "waitlist.send") }
+                .buttonStyle(.belloSecondary)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityHint(Text("waitlist.send.hint"))
+                .accessibilityIdentifier("waitlist.send.\(entry.id)")
+        }
     }
 
     private var isOffered: Bool {

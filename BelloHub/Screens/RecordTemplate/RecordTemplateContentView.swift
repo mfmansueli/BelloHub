@@ -18,7 +18,6 @@ struct RecordTemplateContentView: View {
     /// A catalog field whose quick answers she is trimming (SET-23).
     @State private var editingAnswers: RecordFieldSetting?
     @Environment(\.locale) private var locale
-    @Environment(\.dynamicTypeSize) private var typeSize
 
     init(profile: ProfileService, services: (any AgendaRepository)? = nil, toasts: ToastService? = nil) {
         let catalog = Self.catalog(for: InterfaceLocale.localization)
@@ -176,14 +175,11 @@ struct RecordTemplateContentView: View {
                 }
             }
         } header: {
-            // The count goes under the title at the accessibility text sizes, where beside it the title would break
-            // in the middle of a word.
-            let layout = typeSize.isAccessibilitySize
-                ? AnyLayout(VStackLayout(alignment: .leading, spacing: Spacing.xs))
-                : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: Spacing.row))
-            layout {
+            // The count goes under the title whenever both do not fit whole on one line (ROW-1): beside it the title
+            // broke in the middle of a word.
+            LabelValueLayout(lineSpacing: Spacing.xs) {
                 sectionTitle("onb.record.fields")
-                if !typeSize.isAccessibilitySize { Spacer(minLength: 0) }
+                    .fixedSize(horizontal: false, vertical: true)
                 Text(spoken: LocalizedStringResource(
                     "onb.record.count", defaultValue: "\(counts.on) of \(counts.total) on"
                 ), locale: locale)

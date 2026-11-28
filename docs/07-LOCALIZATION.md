@@ -430,6 +430,15 @@ scripts/check-strings.py (the second COPY-01 rule included) plus its `CLIENT_ADD
 id Anda, tr siz) that the booking pages are checked with too. In e-mails the professional is the subject of third-person
 verbs (*ألغى {professional}*): Arabic's masculine generic there, as for the client (§4.3).
 
+**Menu items fit one line (owner, 2026-11-28, PHOTO-2).** The owner rejects any word broken across lines. An item of a
+system context menu fits one line at the default text size in every localization: at most 137.5 pt at 17 pt (measured:
+the line that held "Ajustar enquadra-" before it broke), no word long enough to be hyphenated. When only the bare verb
+fits, drop the object, as Apple does (pt-PT *Recortar*, de *Zuschneiden*, fr *Recadrer*). The avatar framing step uses
+Apple's Contacts words in each language (title "Move and Scale", button "Choose"); a VoiceOver hint names actions with
+VoiceOver's own word in that language (hi *क्रियाएँ*, *क्रियाओं* after a postposition); swipe is VoiceOver's word too (id
+*gesek*, never *geser*, which is move; ar *السحب*, not *التمرير*, which is scrolling). `AvatarFramingUITests` checks the
+reframe item in all fourteen.
+
 ### 4.6 Legal texts: address and register (LEGAL-REG, decided 2026-11-25)
 
 The terms are a contract with a business and carry the data processing agreement; the privacy policy is read by

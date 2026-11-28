@@ -64,15 +64,12 @@ struct BlockTimeDoneView: View {
 
     private func row(_ visit: Appointment, index: Int) -> some View {
         Button { onMessage(visit) } label: {
-            HStack(spacing: Spacing.row) {
+            // "Tell" or "Opened" under the name, never beside it (ROW-1).
+            ListRowContent(title: Text(verbatim: clientName(visit))) {
                 PhotoAvatar(name: clientName(visit), ownerID: visit.clientID, size: 40)
-                VStack(alignment: .leading, spacing: Spacing.xxs) {
-                    Text(verbatim: clientName(visit))
-                        .font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                    Text(verbatim: formatters.dateTime(visit.startsAt))
-                        .font(Typography.meta).foregroundStyle(Palette.ink2)
-                }
-                Spacer(minLength: Spacing.sm)
+            } details: {
+                Text(verbatim: formatters.dateTime(visit.startsAt))
+            } badges: {
                 if opened.contains(visit.id) {
                     Label { Text("runningLate.opened") } icon: { Image(icon: .check) }
                         .font(Typography.metaStrong).foregroundStyle(Palette.sageText)

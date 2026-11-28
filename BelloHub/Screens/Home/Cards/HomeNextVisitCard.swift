@@ -16,7 +16,6 @@ struct HomeNextVisitCard: View {
     /// The visit is today (`AgendaDigest.nextIsToday`): being late for a visit days away is not news yet.
     var showsRunningLate = true
     @Environment(\.locale) private var locale
-    @Environment(\.dynamicTypeSize) private var typeSize
 
     private var appointment: Appointment { visit.appointment }
     private var clientName: String { visit.clientName }
@@ -48,20 +47,18 @@ struct HomeNextVisitCard: View {
 
     // MARK: - Parts
 
+    /// "Next up · in 25 min" and the time on one line only while both fit whole; otherwise the time under it (ROW-1).
     private var header: some View {
-        let layout = typeSize.isAccessibilitySize
-            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Spacing.sm))
-            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: Spacing.sm))
-        return layout {
+        LabelValueLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm) {
             HStack(spacing: Spacing.sm) {
                 Circle().fill(HeroPalette.glowRose).frame(width: 8, height: 8).accessibilityHidden(true)
                 label
                     .font(Typography.metaStrong)
                     .foregroundStyle(HeroPalette.ink2)
+                    .fixedSize(horizontal: false, vertical: true)
                     .motionNumber(digest.minutesUntilNext, countsDown: true)
                     .accessibilityIdentifier("home.next.when")
             }
-            Spacer(minLength: Spacing.sm)
             Text(verbatim: formatters.time(appointment.startsAt))
                 .font(Typography.title)
                 .foregroundStyle(HeroPalette.ink)

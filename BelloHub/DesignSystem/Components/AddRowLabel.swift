@@ -18,7 +18,10 @@ struct AddRowLabel: View {
             Image(icon: .plus)
                 .font(Typography.bodyStrong)
                 .accessibilityHidden(true)
+            // Wraps between words instead of truncating (ROW-1).
             Text(title).font(Typography.bodyStrong)
+                .multilineTextAlignment(.leading)
+                .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
         }
         .foregroundStyle(Palette.roseText)

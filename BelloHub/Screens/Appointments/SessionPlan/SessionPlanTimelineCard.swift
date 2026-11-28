@@ -14,10 +14,11 @@ struct SessionPlanTimelineCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            HStack(alignment: .firstTextBaseline) {
+            // The title and "2 of 6 done" share the line only while both fit whole (ROW-1).
+            LabelValueLayout(spacing: Spacing.sm) {
                 Text("sessionPlan.timeline").font(Typography.section).foregroundStyle(Palette.ink)
+                    .fixedSize(horizontal: false, vertical: true)
                     .accessibilityAddTraits(.isHeader)
-                Spacer(minLength: Spacing.sm)
                 Text(summary).font(Typography.metaStrong).foregroundStyle(Palette.ink2)
                     .accessibilityIdentifier("sessionPlan.summary")
             }
@@ -47,20 +48,18 @@ struct SessionPlanTimelineCard: View {
     }
 
     private func row(_ step: SessionPlanProgress.Step) -> some View {
-        HStack(spacing: Spacing.row) {
+        // The state's word under the session, never beside it (ROW-1).
+        ListRowContent(title: Text(spoken: LocalizedStringResource(
+            "sessionPlan.step", defaultValue: "Session \(step.number)"
+        ), locale: locale)) {
             Image(icon: icon(of: step.state))
                 .iconFont(14, weight: .semibold)
                 .foregroundStyle(color(of: step.state))
                 .iconFrame(width: 24)
                 .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: Spacing.xxs) {
-                Text(spoken: LocalizedStringResource(
-                    "sessionPlan.step", defaultValue: "Session \(step.number)"
-                ), locale: locale)
-                    .font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                detail(step).font(Typography.meta).foregroundStyle(Palette.ink2)
-            }
-            Spacer(minLength: Spacing.sm)
+        } details: {
+            detail(step)
+        } badges: {
             Text(label(of: step.state)).font(Typography.metaStrong).foregroundStyle(color(of: step.state))
         }
         .padding(.vertical, Spacing.row)

@@ -46,13 +46,15 @@ struct VisitDetailsCard: View {
     @ViewBuilder
     private var service: some View {
         if viewModel.appointment != nil || viewModel.services.isEmpty || viewModel.isLocked {
-            HStack {
+            // Side by side only while both fit whole; otherwise the service under its label (ROW-1).
+            LabelValueLayout {
                 Text("visitForm.service").font(Typography.meta).foregroundStyle(Palette.ink2)
-                Spacer(minLength: Spacing.sm)
+                    .fixedSize(horizontal: false, vertical: true)
                 Text(verbatim: viewModel.serviceName).font(Typography.body).foregroundStyle(Palette.ink)
-                    .multilineTextAlignment(.trailing)
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
             }
-            .frame(minHeight: Spacing.touchTarget)
+            .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)
             .accessibilityElement(children: .combine)
             .accessibilityIdentifier("visitForm.service")
         } else {

@@ -80,19 +80,25 @@ struct ServiceTimingSection: View {
     }
 
     private func menuRow(
-        _ title: LocalizedStringKey, selection: Binding<Int>, options: [Int], identifier: String,
+        _ title: LocalizedStringResource, selection: Binding<Int>, options: [Int], identifier: String,
         zero: LocalizedStringResource = "services.timing.none"
     ) -> some View {
-        LabeledFieldRow(label: title) {
-            Picker(selection: selection) {
+        // The shared menu row (ROW-1), as the service's other timing rows: "Keine" or a long length wraps.
+        LabeledFieldRow(label: LocalizedStringKey(title.key)) {
+            MenuRow(
+                title: title, selection: selection, value: label(selection.wrappedValue, zero: zero), showsTitle: false
+            ) {
                 ForEach(options, id: \.self) { minutes in
-                    Text(verbatim: minutes == 0 ? text(zero) : formatters.minutes(minutes)).tag(minutes)
+                    Text(verbatim: label(minutes, zero: zero)).tag(minutes)
                 }
-            } label: { Text(title) }
-            .pickerStyle(.menu)
-            .tint(Palette.ink)
+            }
             .accessibilityIdentifier(identifier)
         }
+    }
+
+    /// "None", "Now" or "15 min".
+    private func label(_ minutes: Int, zero: LocalizedStringResource) -> String {
+        minutes == 0 ? text(zero) : formatters.minutes(minutes)
     }
 
     private func text(_ key: LocalizedStringResource) -> String {

@@ -227,11 +227,15 @@ struct BookingSettingsContentView: View {
 
     @ViewBuilder
     private var noReturnDateRow: some View {
-        HStack {
+        // Side by side only while both fit whole; else "Not sure yet" under its label (ROW-1).
+        LabelValueLayout {
             Text("bookingSettings.backOn").font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-            Spacer(minLength: Spacing.sm)
+                .fixedSize(horizontal: false, vertical: true)
             Text("bookingSettings.backOn.none").font(Typography.body).foregroundStyle(Palette.ink2)
+                .multilineTextAlignment(.leading)
+                .fixedSize(horizontal: false, vertical: true)
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("bookingSettings.noReturnDate")
         Button {

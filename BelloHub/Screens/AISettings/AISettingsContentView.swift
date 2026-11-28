@@ -44,13 +44,11 @@ struct AISettingsContentView: View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
             sectionTitle("aiSettings.where")
             ListCard(dividerInset: Spacing.md) {
-                VStack(alignment: .leading, spacing: Spacing.sm) {
-                    HStack(alignment: .firstTextBaseline) {
-                        Text("aiSettings.device.title").font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                        Spacer(minLength: Spacing.sm)
-                        status
-                    }
-                    Text("aiSettings.device.detail").font(Typography.meta).foregroundStyle(Palette.ink2)
+                // The status under the text, never beside it (ROW-1): "Sprache nicht unterstützt" is long.
+                ListRowContent(title: Text("aiSettings.device.title")) {
+                    Text("aiSettings.device.detail")
+                } badges: {
+                    status
                 }
                 .padding(Spacing.md)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -161,14 +159,11 @@ struct AISettingsContentView: View {
     }
 
     private var languageRow: some View {
-        HStack(alignment: .firstTextBaseline, spacing: Spacing.row) {
-            VStack(alignment: .leading, spacing: Spacing.xxs) {
-                Text("aiSettings.language.title").font(Typography.body).foregroundStyle(Palette.ink)
-                Text("aiSettings.language.detail").font(Typography.meta).foregroundStyle(Palette.ink2)
-            }
-            Spacer(minLength: Spacing.sm)
+        // The language under the text (ROW-1): "Deutsch (Deutschland)" beside two lines squeezed both.
+        ListRowContent(title: Text("aiSettings.language.title"), titleFont: Typography.body) {
+            Text("aiSettings.language.detail")
             Text(verbatim: locale.localizedString(forIdentifier: locale.identifier) ?? locale.identifier)
-                .font(Typography.meta).foregroundStyle(Palette.ink2)
+                .font(Typography.metaStrong).foregroundStyle(Palette.ink)
         }
         .padding(.horizontal, Spacing.md)
         .padding(.vertical, Spacing.sm)

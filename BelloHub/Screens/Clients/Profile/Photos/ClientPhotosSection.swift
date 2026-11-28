@@ -72,25 +72,28 @@ struct ClientPhotosSection: View {
 
     @ViewBuilder
     private var compareBar: some View {
-        HStack(spacing: Spacing.sm) {
+        Group {
             if isComparing {
-                Text(LocalizedStringResource(
-                    "clientRecord.photos.pickTwo", defaultValue: "Pick two photos (\(picked.count) of 2)"
-                ).localized(in: locale))
-                    .font(Typography.meta)
-                    .foregroundStyle(Palette.ink2)
-                Spacer(minLength: Spacing.sm)
-                // Actions, not choices (D108 rule 7): secondary buttons as wide as their words.
-                Button { stopComparing() } label: { Text("common.cancel") }
-                    .buttonStyle(.belloLink)
-                    .accessibilityIdentifier("clientRecord.photos.compareCancel")
+                // The hint and Cancel share the line only while both fit whole (ROW-1).
+                LabelValueLayout(spacing: Spacing.sm) {
+                    Text(LocalizedStringResource(
+                        "clientRecord.photos.pickTwo", defaultValue: "Pick two photos (\(picked.count) of 2)"
+                    ).localized(in: locale))
+                        .font(Typography.meta)
+                        .foregroundStyle(Palette.ink2)
+                        .fixedSize(horizontal: false, vertical: true)
+                    // Actions, not choices (D108 rule 7): secondary buttons as wide as their words.
+                    Button { stopComparing() } label: { Text("common.cancel") }
+                        .buttonStyle(.belloLink)
+                        .accessibilityIdentifier("clientRecord.photos.compareCancel")
+                }
             } else {
-                Spacer(minLength: 0)
                 Button { isComparing = true } label: {
                     Label { Text("clientRecord.photos.compare") } icon: { Image(icon: .compare) }
                 }
                 .buttonStyle(.belloSecondary)
                 .fixedSize(horizontal: true, vertical: false)
+                .frame(maxWidth: .infinity, alignment: .trailing)
                 .accessibilityIdentifier("clientRecord.photos.compare")
             }
         }

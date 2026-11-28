@@ -13,7 +13,6 @@ struct HabitsCard: View {
     let source: ClientSource
     var clientID: UUID?
     @Environment(\.locale) private var locale
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         ListCard(dividerInset: Spacing.md) {
@@ -57,18 +56,12 @@ struct HabitsCard: View {
         Text(verbatim: value.formatted(.number.locale(locale)))
     }
 
-    /// Label and value side by side; stacked at the accessibility sizes, where two columns would squeeze both.
+    /// Label and value side by side only while both fit whole; otherwise the value under its label (ROW-1): the
+    /// usual service or "Every ~6 weeks" squeezed the label at the default size.
     private func row(_ label: LocalizedStringKey, value: Text) -> some View {
-        Group {
-            if dynamicTypeSize.isAccessibilitySize {
-                VStack(alignment: .leading, spacing: Spacing.xxs) { labelText(label); valueText(value) }
-            } else {
-                HStack(alignment: .firstTextBaseline, spacing: Spacing.md) {
-                    labelText(label)
-                    Spacer(minLength: Spacing.sm)
-                    valueText(value).multilineTextAlignment(.trailing)
-                }
-            }
+        LabelValueLayout(spacing: Spacing.md) {
+            labelText(label)
+            valueText(value)
         }
         .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)
         .padding(.horizontal, Spacing.md)
@@ -78,9 +71,13 @@ struct HabitsCard: View {
 
     private func labelText(_ label: LocalizedStringKey) -> some View {
         Text(label).font(Typography.body).foregroundStyle(Palette.ink2)
+            .multilineTextAlignment(.leading)
+            .fixedSize(horizontal: false, vertical: true)
     }
 
     private func valueText(_ value: Text) -> some View {
         value.font(Typography.bodyStrong).foregroundStyle(Palette.ink)
+            .multilineTextAlignment(.leading)
+            .fixedSize(horizontal: false, vertical: true)
     }
 }

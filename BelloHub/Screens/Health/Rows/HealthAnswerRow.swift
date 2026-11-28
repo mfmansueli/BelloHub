@@ -5,29 +5,18 @@
 
 import SwiftUI
 
-/// One answer of the health form: the question on one side, the answer on the other. At accessibility sizes the two
-/// stack, so a long choice never squeezes the question. One element for VoiceOver ("Allergies, Fragrance").
+/// One answer of the health form: the question and the answer side by side only while both fit whole; otherwise the
+/// answer under the question (`LabelValueLayout`, ROW-1), so a long answer never squeezes the question. One element
+/// for VoiceOver ("Allergies, Fragrance").
 struct HealthAnswerRow: View {
     let name: String
     let value: String
     var isAnswered = true
     let identifier: String
-    @Environment(\.dynamicTypeSize) private var typeSize
-
     var body: some View {
-        Group {
-            if typeSize.isAccessibilitySize {
-                VStack(alignment: .leading, spacing: Spacing.xxs) {
-                    label
-                    answer
-                }
-            } else {
-                HStack(alignment: .firstTextBaseline, spacing: Spacing.md) {
-                    label
-                    Spacer(minLength: Spacing.md)
-                    answer.multilineTextAlignment(.trailing)
-                }
-            }
+        LabelValueLayout(spacing: Spacing.md) {
+            label
+            answer
         }
         .padding(.horizontal, Spacing.md)
         .padding(.vertical, Spacing.row)
@@ -38,12 +27,15 @@ struct HealthAnswerRow: View {
 
     private var label: some View {
         Text(verbatim: name).font(Typography.body).foregroundStyle(Palette.ink2)
+            .fixedSize(horizontal: false, vertical: true)
     }
 
     private var answer: some View {
         Text(verbatim: value)
             .font(isAnswered ? Typography.bodyStrong : Typography.body)
             .foregroundStyle(isAnswered ? Palette.ink : Palette.ink2)
+            .multilineTextAlignment(.leading)
+            .fixedSize(horizontal: false, vertical: true)
     }
 }
 

@@ -4,6 +4,7 @@
 //
 
 @testable import BelloHub
+import CoreGraphics
 import CryptoKit
 import Foundation
 import SwiftData
@@ -336,6 +337,27 @@ extension VaultEncryptionTests {
 
         #expect(!files.contains { $0.range(of: marker) != nil })
         #expect(try await repository.avatarPhotoData(ownerID: owner) == PhotoData(image: image, thumbnail: thumbnail))
+    }
+
+    @Test("The whole photo kept beside an avatar square (PHOTO-2) is sealed too: no marker on disk, read back whole")
+    func avatarOriginalBytesAreSealed() async throws {
+        let scratch = try Scratch()
+        defer { scratch.remove() }
+        let (repository, _) = try makeRepository(at: scratch.store, key: SymmetricKey(size: .bits256))
+        let marker = Data("ORIGINAL-MARKER-0123456789".utf8)
+        let whole = AvatarPhotoOriginal(
+            image: marker + Data((0..<8_000).map { UInt8($0 % 251) }), crop: CGRect(x: 0.1, y: 0, width: 0.5, height: 1)
+        )
+        let owner = UUID()
+        try await repository.saveAvatarPhoto(
+            ownerID: owner, data: PhotoData(image: Data("square".utf8), thumbnail: Data("thumb".utf8)),
+            original: .replace(whole)
+        )
+
+        let files = try scratch.allBytes()
+
+        #expect(!files.contains { $0.range(of: marker) != nil })
+        #expect(try await repository.avatarPhotoOriginal(ownerID: owner) == whole)
     }
 }
 

@@ -40,29 +40,17 @@ struct MoreRow: View {
     var subtitle: Text?
     var showsChevron = false
 
+    /// The shared row (ROW-1). The title and the subtitle grow to every line they need: a long subtitle (the form key)
+    /// must never be cut.
     var body: some View {
-        HStack(spacing: Spacing.row) {
+        ListRowContent(title: title, accessories: showsChevron ? [.chevron] : []) {
             Image(icon: icon)
                 .foregroundStyle(tint.foreground)
                 .frame(width: Spacing.touchTarget, height: Spacing.touchTarget)
                 .background(tint.background, in: RoundedRectangle(cornerRadius: Radius.control, style: .continuous))
                 .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: Spacing.xxs) {
-                // Both grow to every line they need: a long subtitle (the form key) must never be cut.
-                title.font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                    .fixedSize(horizontal: false, vertical: true)
-                if let subtitle {
-                    subtitle.font(Typography.meta).foregroundStyle(Palette.ink2)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            if showsChevron {
-                Image(icon: .forward)
-                    .iconFont(14, weight: .semibold)
-                    .foregroundStyle(Palette.ink3)
-                    .accessibilityHidden(true)
-            }
+        } details: {
+            if let subtitle { subtitle }
         }
         .padding(.horizontal, Spacing.md)
         .padding(.vertical, Spacing.sm)

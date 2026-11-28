@@ -38,6 +38,7 @@
         "MoreAuditUITests",
         "OnboardingAuditUITests",
         "RecordAuditUITests",
+        "RowLayoutAuditUITests",
         "ServicesAuditUITests",
         "ServicesDeleteToastUITests",
         "ServicesUITests/testMovingAServiceWithTheLongPressMenuKeepsTheOrder()",

@@ -46,6 +46,37 @@ struct FittingLayoutTests {
         #expect(size(of: row, width: 300).width == 300)
     }
 
+    @Test("Right to left: the first child sits at the row's right edge, side by side and stacked (ROW-1)",
+          arguments: [CGFloat(300), 150])
+    func rowRightToLeft(width: CGFloat) throws {
+        let probe = LayoutProbe()
+        let row = FittingRow(spacing: 8) {
+            box().probe("first", in: probe)
+            box().probe("second", in: probe)
+        }
+        // Measured against the row itself: where the row sits is its container's alignment, not the row's rule.
+        probe.render(row.probe("row", in: probe).environment(\.layoutDirection, .rightToLeft), width: width)
+        let first = try #require(probe.frames["first"])
+        let second = try #require(probe.frames["second"])
+        let bounds = try #require(probe.frames["row"])
+        #expect(abs(first.maxX - bounds.maxX) < 0.5)
+        #expect(first.minX >= second.maxX || first.maxY <= second.minY)
+    }
+
+    @Test("Right to left: chips start at the right edge (ROW-1)")
+    func flowRightToLeft() throws {
+        let probe = LayoutProbe()
+        let flow = FlowLayout(spacing: 8) {
+            box(width: 60).probe("first", in: probe)
+            box(width: 60).probe("second", in: probe)
+        }
+        probe.render(flow.environment(\.layoutDirection, .rightToLeft), width: 300)
+        let first = try #require(probe.frames["first"])
+        let second = try #require(probe.frames["second"])
+        #expect(abs(first.maxX - 300) < 0.5)
+        #expect(second.maxX <= first.minX)
+    }
+
     @Test("Two columns while every card fits half the width")
     func gridTwoColumns() {
         let grid = FittingGrid(spacing: 8) { box(); box(); box(); box() }

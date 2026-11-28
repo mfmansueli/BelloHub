@@ -42,10 +42,12 @@ struct IncidentRow: View {
 
     private var summary: some View {
         VStack(alignment: .leading, spacing: Spacing.xs) {
-            HStack(alignment: .firstTextBaseline, spacing: Spacing.row) {
+            // The time and the severity share the line only while both fit whole (ROW-1).
+            LabelValueLayout(spacing: Spacing.row, lineSpacing: Spacing.xs) {
                 Text(verbatim: formatters.dateTime(incident.occurredAt))
                     .font(Typography.footnote).foregroundStyle(Palette.ink2)
-                Spacer(minLength: Spacing.sm)
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
                 IncidentSeverityChip(severity: incident.severity)
             }
             if let symptoms = incident.symptoms {

@@ -59,17 +59,16 @@ struct VisitLinksCard: View {
     }
 
     private func documentRow(_ document: ConsentRecord) -> some View {
-        HStack(spacing: Spacing.row) {
+        // The chip under the text, never beside it (ROW-1).
+        ListRowContent(
+            title: Text(verbatim: document.displayLabel(kindTitle: document.kind.title.resolved(in: locale)))
+        ) {
             Image(icon: document.document == nil ? .document : .paperclip)
                 .foregroundStyle(Palette.ink2)
                 .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: Spacing.xxs) {
-                Text(verbatim: document.displayLabel(kindTitle: document.kind.title.resolved(in: locale)))
-                    .font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                Text(verbatim: formatters.shortDate(document.effectiveDate))
-                    .font(Typography.meta).foregroundStyle(Palette.ink2)
-            }
-            Spacer(minLength: Spacing.sm)
+        } details: {
+            Text(verbatim: formatters.shortDate(document.effectiveDate))
+        } badges: {
             if document.isSigned {
                 StatusChip(label: "health.consent.status.signed", style: StatusPalette.confirmed)
             } else {

@@ -155,12 +155,10 @@ struct NoShowPolicyView: View {
     }
 
     private var missedRow: some View {
-        HStack(spacing: Spacing.row) {
-            VStack(alignment: .leading, spacing: Spacing.xxs) {
-                Text("noShowPolicy.counts.missed.title").font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                Text("noShowPolicy.counts.missed.subtitle").font(Typography.meta).foregroundStyle(Palette.ink2)
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
+        // The badge under the text (ROW-1): "Her zaman sayılır" beside the title squeezed both.
+        ListRowContent(title: Text("noShowPolicy.counts.missed.title")) {
+            Text("noShowPolicy.counts.missed.subtitle")
+        } badges: {
             Text("noShowPolicy.counts.missed.badge")
                 .font(Typography.caption).foregroundStyle(Palette.sageText)
                 .padding(.horizontal, Spacing.row).padding(.vertical, Spacing.xs)

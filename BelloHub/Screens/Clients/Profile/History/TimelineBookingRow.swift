@@ -15,7 +15,6 @@ struct TimelineBookingRow: View {
     /// Present for a completed booking with no record: opens the visit flow for it.
     var onRecord: (() -> Void)?
     @Environment(\.locale) private var locale
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     /// The icon column, scaled with the row's text with no AX3 cap: the icon sits in the line it belongs to.
     @ScaledMetric(relativeTo: .subheadline) private var iconColumn: CGFloat = 28
 
@@ -26,12 +25,9 @@ struct TimelineBookingRow: View {
                 .foregroundStyle(iconColor)
                 .frame(width: iconColumn)
                 .accessibilityHidden(true)
-            // At accessibility sizes the fill-in button goes under the text, so neither is squeezed; otherwise the
-            // button keeps its own width and the day and service wrap beside it.
-            let layout = dynamicTypeSize.isAccessibilitySize
-                ? AnyLayout(VStackLayout(alignment: .leading, spacing: Spacing.sm))
-                : AnyLayout(HStackLayout(alignment: .center, spacing: Spacing.row))
-            layout {
+            // The fill-in button goes under the text at every size (ROW-1): beside it, "Preencher" or "Ausfüllen"
+            // squeezed the day and the service into a narrow column.
+            VStack(alignment: .leading, spacing: Spacing.sm) {
                 VStack(alignment: .leading, spacing: Spacing.xxs) {
                     Text(verbatim: "\(formatters.recentDate(appointment.startsAt, now: now)) · "
                         + appointment.serviceName)
@@ -41,12 +37,11 @@ struct TimelineBookingRow: View {
                         .font(Typography.metaStrong)
                         .foregroundStyle(ink)
                 }
-                .frame(maxWidth: .infinity, alignment: .leading)
+                .fixedSize(horizontal: false, vertical: true)
                 if let onRecord {
                     // An action, not a choice (D108 rule 7).
                     Button(action: onRecord) { Text("clientRecord.pending.fill") }
                         .buttonStyle(.belloSecondary)
-                        .fixedSize(horizontal: true, vertical: false)
                         .accessibilityIdentifier("clientRecord.pending.fill.\(appointment.id.uuidString)")
                 }
             }

@@ -15,9 +15,6 @@ struct ImportChooseView: View {
     let viewModel: ImportClientsViewModel
     let term: ClientTerm
     @Environment(\.locale) private var locale
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-
-    private var isLarge: Bool { dynamicTypeSize.isAccessibilitySize }
 
     var body: some View {
         List {
@@ -56,23 +53,24 @@ struct ImportChooseView: View {
     // MARK: - Sections
 
     private var chooseHeader: some View {
-        let layout = isLarge
-            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Spacing.xs))
-            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: Spacing.row))
-        return layout {
+        // The title and its two links share the line only while all fit whole; the links under it otherwise, side by
+        // side while both fit (ROW-1).
+        LabelValueLayout(lineSpacing: Spacing.xs) {
             Text(spoken: LocalizedStringResource(
                 "import.choose.title", defaultValue: "Choose \(term.pluralText(in: locale))"
             ), locale: locale)
                 .font(Typography.metaStrong).foregroundStyle(Palette.ink2)
                 .accessibilityAddTraits(.isHeader)
+                .fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier("importClients.choose.title")
-            if !isLarge { Spacer(minLength: Spacing.sm) }
-            if !viewModel.trialChoices.isEmpty { trialMenu }
-            Button { viewModel.toggleAll() } label: {
-                Text(viewModel.allSelected ? "import.clearAll" : "import.selectAll")
+            FittingRow(spacing: Spacing.row) {
+                if !viewModel.trialChoices.isEmpty { trialMenu }
+                Button { viewModel.toggleAll() } label: {
+                    Text(viewModel.allSelected ? "import.clearAll" : "import.selectAll")
+                }
+                .buttonStyle(.belloLink)
+                .accessibilityIdentifier("importClients.selectAllButton")
             }
-            .buttonStyle(.belloLink)
-            .accessibilityIdentifier("importClients.selectAllButton")
         }
         .textCase(nil)
     }

@@ -56,9 +56,10 @@ struct NewAppointmentServiceCard: View {
 
     private var durationRow: some View {
         VStack(alignment: .leading, spacing: Spacing.xs) {
-            HStack {
+            // Side by side only while both fit whole; otherwise the length under its label (ROW-1).
+            LabelValueLayout {
                 Text("newAppointment.duration").font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                Spacer(minLength: Spacing.sm)
+                    .fixedSize(horizontal: false, vertical: true)
                 Text(verbatim: formatters.duration(minutes: viewModel.totalMinutes))
                     .font(Typography.body).foregroundStyle(Palette.ink2)
                     .motionNumber(viewModel.totalMinutes)

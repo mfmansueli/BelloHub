@@ -21,6 +21,9 @@ struct ImageIOPhotoProcessing: PhotoProcessing {
     /// An avatar photo: 1024 px is sharp full screen on any iPhone (the 512 px first proposed looks soft there), and
     /// 160 px covers a 52 pt list circle at 3x while a long list of decoded thumbnails stays small in memory.
     static let avatar = ImageIOPhotoProcessing(longestSide: 1024, thumbnailLongestSide: 160, byteTarget: 200_000)
+    /// The whole photo kept beside an avatar square so she can reframe it (PHOTO-2, `AvatarPhotoOriginal`). Only the
+    /// full image is kept; the thumbnail this pipeline also makes is dropped.
+    static let avatarOriginal = ImageIOPhotoProcessing(longestSide: AvatarPhotoOriginal.longestSide)
 
     /// The longest side of the full image, in pixels.
     let longestSide: Int

@@ -44,12 +44,13 @@ struct PatchTestCard: View {
     /// The section title with the number of records on its trailing side. The count is a plural, so each language
     /// writes it its own way ("1 record", "2 records").
     private var header: some View {
-        HStack(alignment: .firstTextBaseline) {
+        // The title and the count share the line only while both fit whole (ROW-1).
+        LabelValueLayout(spacing: Spacing.row) {
             Text("health.section.patchTests")
                 .font(Typography.section)
                 .foregroundStyle(Palette.ink)
+                .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
-            Spacer(minLength: Spacing.row)
             if !patchTests.isEmpty {
                 Text(spoken: LocalizedStringResource(
                     "health.patch.count", defaultValue: "\(patchTests.count) records"

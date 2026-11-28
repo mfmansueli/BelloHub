@@ -9,7 +9,8 @@ import SwiftUI
 /// (or "Choose" in the secondary ink when there is none) and the forward chevron, like a row of Settings or Calendar's
 /// event form. `leading` adds the client's avatar. The value sits beside the title only while each fits on one line;
 /// otherwise (long words in pt-BR, de, tr, hi or ar, or the accessibility text sizes) it moves under the title, so the
-/// row grows instead of cutting or squeezing either one.
+/// row grows instead of cutting or squeezing either one. The rule is `LabelValueLayout`'s (ROW-1, D110), the one every
+/// label + value row shares; this row only adds the avatar and the chevron.
 /// The label of `ChoiceLink`, which carries its spoken name.
 struct ChoiceRow<Leading: View>: View {
     let title: LocalizedStringResource
@@ -22,29 +23,23 @@ struct ChoiceRow<Leading: View>: View {
     var padsEdges = true
     @ViewBuilder var leading: Leading
 
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.locale) private var locale
 
     var body: some View {
         HStack(spacing: Spacing.row) {
             leading
-            Group {
-                if dynamicTypeSize.isAccessibilitySize {
-                    stacked
-                } else {
-                    // The first layout whose one-line width fits wins: side by side, else stacked.
-                    ViewThatFits(in: .horizontal) {
-                        sideBySide
-                        stacked
-                    }
-                }
+            LabelValueLayout {
+                titleText.fixedSize(horizontal: false, vertical: true)
+                valueText.fixedSize(horizontal: false, vertical: true)
             }
+            // A link's label centers a wrapped line by default; the second line starts under the first.
+            .multilineTextAlignment(.leading)
             .frame(maxWidth: .infinity, alignment: .leading)
             if !isListRow {
+                // `chevron.forward` already points the reading way; flipping it again pointed it back in Arabic.
                 Image(icon: .forward)
                     .iconFont(14, weight: .semibold)
                     .foregroundStyle(Palette.ink3)
-                    .flipsForRightToLeftLayoutDirection(true)
                     .accessibilityHidden(true)
             }
         }
@@ -55,24 +50,6 @@ struct ChoiceRow<Leading: View>: View {
     }
 
     // MARK: - Parts
-
-    /// Title and value each on one line, the value at the trailing end: only offered when both fit whole.
-    private var sideBySide: some View {
-        HStack(alignment: .firstTextBaseline, spacing: Spacing.row) {
-            titleText.lineLimit(1).fixedSize()
-            Spacer(minLength: Spacing.row)
-            valueText.lineLimit(1).fixedSize()
-        }
-    }
-
-    /// The value under the title, both wrapping as long as they need.
-    private var stacked: some View {
-        VStack(alignment: .leading, spacing: Spacing.xxs) {
-            titleText.fixedSize(horizontal: false, vertical: true)
-            valueText.multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-    }
 
     private var titleText: some View {
         Text(spoken: title, locale: locale).font(Typography.bodyStrong).foregroundStyle(Palette.ink)

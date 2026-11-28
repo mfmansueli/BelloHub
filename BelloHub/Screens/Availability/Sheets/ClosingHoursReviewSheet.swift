@@ -70,21 +70,23 @@ struct ClosingHoursReviewSheet: View {
     // MARK: - Parts
 
     private func row(_ visit: Appointment) -> some View {
-        HStack(spacing: Spacing.row) {
+        // The row's layout (ROW-1): the text, then its action under it, never a column squeezing the name.
+        VStack(alignment: .leading, spacing: Spacing.xxs) {
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text(verbatim: viewModel.clientName(of: visit))
                     .font(Typography.bodyStrong).foregroundStyle(Palette.ink)
                 Text(verbatim: detail(of: visit)).font(Typography.meta).foregroundStyle(Palette.ink2)
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
+            .fixedSize(horizontal: false, vertical: true)
             .accessibilityElement(children: .combine)
             Button { agendaSheet = .reschedule(appointmentID: visit.id) } label: {
                 Text("availability.review.move")
             }
             .buttonStyle(.belloLink)
-            .fixedSize()
             .accessibilityIdentifier("availability.review.move.\(visit.id.uuidString)")
         }
+        .padding(.vertical, Spacing.xs)
+        .frame(maxWidth: .infinity, alignment: .leading)
         .frame(minHeight: 56)
         .listRowBackground(Palette.surface)
         // A container of its own, so the row's id does not cover the Move button's (found by the UI test).

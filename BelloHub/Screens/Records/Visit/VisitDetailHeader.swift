@@ -18,12 +18,13 @@ struct VisitDetailHeader: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            HStack(alignment: .firstTextBaseline, spacing: Spacing.sm) {
+            // The day and the state share the line only while both fit whole (ROW-1).
+            LabelValueLayout(spacing: Spacing.sm, lineSpacing: Spacing.xs) {
                 Text(verbatim: dayText)
                     .font(Typography.metaStrong)
                     .foregroundStyle(Palette.ink2)
+                    .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("visitDetail.day")
-                Spacer(minLength: Spacing.sm)
                 VisitStateChip(state: state, showsFinalized: true)
                     .accessibilityIdentifier("visitDetail.state")
             }

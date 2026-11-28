@@ -5,12 +5,13 @@
 
 import SwiftUI
 
-/// The items of a photo menu (PHOTO-1): Choose from library, Take photo (when the iPhone has a camera) and, when there
-/// is a photo and the screen does not show Remove on its own, Remove photo. Goes inside a system `Menu`; the screen
-/// carries the choice out with `.avatarPhotoPicker(ownerID:action:)`.
+/// The items of a photo menu (PHOTO-1): View photo and Adjust framing (PHOTO-2) when there is a photo, Choose from
+/// library, Take photo (when the iPhone has a camera) and, when there is a photo and the screen does not show Remove on
+/// its own, Remove photo. Goes inside a system `Menu`; the screen carries the choice out with
+/// `.avatarPhotoPicker(ownerID:action:)`.
 struct AvatarPhotoMenuItems: View {
     let hasPhoto: Bool
-    /// "home.quickAccess.photo" makes "home.quickAccess.photo.library", ".camera" and ".remove".
+    /// "home.quickAccess.photo" makes "home.quickAccess.photo.library", ".camera", ".adjust" and ".remove".
     let identifierPrefix: String
     var includesRemove = true
     /// Opens the photo full screen; the menu's first item when there is a photo (the circle itself opens the menu).
@@ -23,6 +24,12 @@ struct AvatarPhotoMenuItems: View {
                 Label { Text("avatarPhoto.open") } icon: { Image(systemName: "arrow.up.left.and.arrow.down.right") }
             }
             .accessibilityIdentifier("\(identifierPrefix).view")
+        }
+        if hasPhoto {
+            Button { onChoose(.adjust) } label: {
+                Label { Text("avatarPhoto.adjust") } icon: { Image(icon: .crop) }
+            }
+            .accessibilityIdentifier("\(identifierPrefix).adjust")
         }
         Button { onChoose(.library) } label: {
             Label { Text("avatarPhoto.library") } icon: { Image(icon: .image) }

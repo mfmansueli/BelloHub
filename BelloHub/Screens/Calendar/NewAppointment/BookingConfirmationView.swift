@@ -96,10 +96,11 @@ struct BookingConfirmationView: View {
                 Divider().overlay(Palette.hairline)
                 VStack(alignment: .leading, spacing: Spacing.xs) {
                     ForEach(addOns, id: \.id) { addOn in
-                        HStack(spacing: Spacing.sm) {
+                        // The add-on and its minutes share the line only while both fit whole (ROW-1).
+                        LabelValueLayout(spacing: Spacing.sm) {
                             Text("+ \(addOn.name)")
                                 .font(Typography.body).foregroundStyle(Palette.ink)
-                            Spacer(minLength: Spacing.sm)
+                                .fixedSize(horizontal: false, vertical: true)
                             Text(verbatim: formatters.minutes(addOn.minutes))
                                 .font(Typography.meta).foregroundStyle(Palette.ink2)
                         }
@@ -191,7 +192,8 @@ struct BookingConfirmationView: View {
                 .accessibilityIdentifier("newAppointment.booked.messagePreview")
             VStack(spacing: Spacing.sm) {
                 if client.phoneE164 != nil {
-                    HStack(spacing: Spacing.sm) {
+                    // Side by side only while both labels fit whole; otherwise one under the other (ROW-1).
+                    FittingRow(spacing: Spacing.sm, fillsWidth: true) {
                         Button(action: onSendWhatsApp) {
                             Label {
                                 Text(

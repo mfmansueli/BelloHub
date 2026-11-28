@@ -14,18 +14,15 @@ struct NewAppointmentPlanSection: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             SectionHeader(title: "newAppointment.section.plan")
-            Picker(selection: selection) {
+            // The shared menu row (ROW-1): a long plan name wraps instead of being cut.
+            MenuRow(
+                title: "newAppointment.section.plan", selection: selection, value: chosenLabel, showsTitle: false
+            ) {
                 Text("newAppointment.plan.none").tag(UUID?.none)
                 ForEach(viewModel.planChoices) { choice in
                     Text(verbatim: label(choice)).tag(UUID?.some(choice.id))
                 }
-            } label: {
-                Text("newAppointment.section.plan")
             }
-            .pickerStyle(.menu)
-            .labelsHidden()
-            .tint(Palette.ink)
-            .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)
             .padding(.horizontal, Spacing.md)
             .belloCard(cornerRadius: Radius.tile)
             .accessibilityIdentifier("newAppointment.planPicker")
@@ -34,6 +31,13 @@ struct NewAppointmentPlanSection: View {
 
     private var selection: Binding<UUID?> {
         Binding(get: { viewModel.chosenPlanID }, set: { viewModel.selectPlan($0) })
+    }
+
+    private var chosenLabel: String {
+        guard let choice = viewModel.planChoices.first(where: { $0.id == viewModel.chosenPlanID }) else {
+            return LocalizedStringResource("newAppointment.plan.none").resolved(in: locale)
+        }
+        return label(choice)
     }
 
     /// "Legs, spring · session 3 of 6".

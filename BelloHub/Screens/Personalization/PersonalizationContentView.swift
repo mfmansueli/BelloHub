@@ -25,15 +25,15 @@ struct PersonalizationContentView: View {
     var body: some View {
         List {
             Section {
-                Picker(selection: $context) {
+                // The shared menu row (ROW-1): the list's name goes under "List" when both do not fit whole.
+                MenuRow(
+                    title: "personalization.list", selection: $context,
+                    value: context.title.resolved(in: locale), minHeight: Spacing.touchTarget
+                ) {
                     ForEach(OptionContext.allCases) { context in
                         Text(context.title.localized(in: locale)).tag(context)
                     }
-                } label: {
-                    Text("personalization.list")
                 }
-                .pickerStyle(.menu)
-                .tint(Palette.roseText)
                 .accessibilityIdentifier("personalization.context")
             } footer: {
                 ScreenIntro("personalization.intro")
@@ -112,9 +112,10 @@ struct PersonalizationContentView: View {
         if !archived.isEmpty {
             Section {
                 ForEach(archived) { option in
-                    HStack {
+                    // The name and Restore share the line only while both fit whole (ROW-1).
+                    LabelValueLayout {
                         Text(verbatim: option.name).font(Typography.body).foregroundStyle(Palette.ink2)
-                        Spacer(minLength: Spacing.sm)
+                            .fixedSize(horizontal: false, vertical: true)
                         Button { viewModel.restore(option.id) } label: { Text("personalization.restore") }
                             .buttonStyle(.belloLink)
                             .accessibilityIdentifier("personalization.restore.\(option.name)")

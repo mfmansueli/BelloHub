@@ -15,7 +15,6 @@ struct ClientInfoSection: View {
     let onEditDetails: () -> Void
     let onBook: () -> Void
     @Environment(\.locale) private var locale
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -92,12 +91,13 @@ struct ClientInfoSection: View {
     }
 
     private var habitsHeader: some View {
-        HStack(alignment: .firstTextBaseline) {
+        // The title and "Private" share the line only while both fit whole (ROW-1).
+        LabelValueLayout {
             Text("clientProfile.habits.title")
                 .font(Typography.section)
                 .foregroundStyle(Palette.ink)
+                .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
-            Spacer(minLength: Spacing.row)
             Label { Text("clientProfile.habits.private") } icon: { Image(icon: .lock) }
                 .font(Typography.footnote)
                 .foregroundStyle(Palette.ink2)
@@ -108,36 +108,23 @@ struct ClientInfoSection: View {
 
     // MARK: - Pieces
 
-    /// A section title with its action. Not a `SectionHeader`, because that one carries no identifier on its action.
+    /// A section title with its action, on the shared header (its action carries the identifier).
     private func header(
-        _ title: LocalizedStringKey, action: LocalizedStringKey, identifier: String, perform: @escaping () -> Void
+        _ title: LocalizedStringKey, action: LocalizedStringResource, identifier: String,
+        perform: @escaping () -> Void
     ) -> some View {
-        HStack(alignment: .firstTextBaseline) {
-            Text(title)
-                .font(Typography.section)
-                .foregroundStyle(Palette.ink)
-                .accessibilityAddTraits(.isHeader)
-            Spacer(minLength: Spacing.row)
-            // The link level keeps it at least 44 pt wide too: "Edit" and "Book" are shorter than that in English and
-            // Arabic (F2-08).
-            Button(action: perform) { Text(action) }
-                .buttonStyle(.belloLink)
-                .accessibilityIdentifier(identifier)
-        }
-        .padding(.top, Spacing.section)
-        .padding(.bottom, Spacing.row)
+        SectionHeader(title: title, actionTitle: action, action: perform, actionIdentifier: identifier)
     }
 
-    /// Label and value side by side; stacked at the accessibility sizes, where two columns would squeeze both.
+    /// Label and value side by side only while both fit whole; otherwise the value under its label (ROW-1): an
+    /// e-mail or "12 de setembro de 1990" squeezed the label at the default size.
     private func row(_ label: LocalizedStringKey, value: String) -> some View {
-        let layout = dynamicTypeSize.isAccessibilitySize
-            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Spacing.xxs))
-            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: Spacing.md))
-        return layout {
+        LabelValueLayout(spacing: Spacing.md) {
             Text(label).font(Typography.meta).foregroundStyle(Palette.ink2)
-            if !dynamicTypeSize.isAccessibilitySize { Spacer(minLength: Spacing.sm) }
+                .fixedSize(horizontal: false, vertical: true)
             Text(verbatim: value).font(Typography.body).foregroundStyle(Palette.ink)
-                .multilineTextAlignment(dynamicTypeSize.isAccessibilitySize ? .leading : .trailing)
+                .multilineTextAlignment(.leading)
+                .fixedSize(horizontal: false, vertical: true)
                 .textSelection(.enabled)
                 // Selectable text stays its own accessibility element; the identifier names it for the audit.
                 .accessibilityIdentifier("clientRecord.info.value")

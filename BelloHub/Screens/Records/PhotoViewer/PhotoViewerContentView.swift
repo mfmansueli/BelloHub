@@ -108,11 +108,14 @@ struct PhotoViewerContentView: View {
 
     private func details(_ photo: Photo) -> some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            HStack(alignment: .firstTextBaseline) {
+            // The kind and the time share the line only while both fit whole (ROW-1).
+            LabelValueLayout {
                 Text(photo.kind.title).font(Typography.section).foregroundStyle(Palette.ink)
-                Spacer(minLength: Spacing.sm)
+                    .fixedSize(horizontal: false, vertical: true)
                 Text(verbatim: formatters.dateTime(photo.takenAt)).font(Typography.meta).foregroundStyle(Palette.ink2)
+                    .fixedSize(horizontal: false, vertical: true)
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityElement(children: .combine)
             .accessibilityIdentifier("photoViewer.details")
             if let message = viewModel.errorMessage {
@@ -121,18 +124,16 @@ struct PhotoViewerContentView: View {
                 )
                     .accessibilityIdentifier("photoViewer.errorNotice")
             }
-            Picker(selection: Binding(
-                get: { photo.visibility }, set: { viewModel.setVisibility($0, of: photo) }
-            )) {
+            // The shared menu row (ROW-1).
+            MenuRow(
+                title: "recordHistory.photo.visibility",
+                selection: Binding(get: { photo.visibility }, set: { viewModel.setVisibility($0, of: photo) }),
+                value: photo.visibility.title.resolved(in: locale), minHeight: Spacing.touchTarget
+            ) {
                 ForEach(viewModel.visibilityOptions(for: photo), id: \.self) { option in
                     Text(option.title).tag(option)
                 }
-            } label: {
-                Text("recordHistory.photo.visibility")
             }
-            .pickerStyle(.menu)
-            .tint(Palette.roseText)
-            .frame(minHeight: Spacing.touchTarget)
             .disabled(viewModel.isWorking)
             .accessibilityIdentifier("photoViewer.visibility")
             if !viewModel.hasPhotoConsent {
