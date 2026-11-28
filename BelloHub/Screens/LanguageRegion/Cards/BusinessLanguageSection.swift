@@ -13,9 +13,7 @@ struct BusinessLanguageSection: View {
     @Environment(\.locale) private var locale
 
     var body: some View {
-        SettingsSection(
-            title: "languageRegion.section.language", subtitle: "languageRegion.section.language.subtitle"
-        ) {
+        SettingsSection(title: "languageRegion.section.language") {
             ListCard(dividerInset: Spacing.md) {
                 ChoiceLink(
                     title: LocalizedStringResource("languageRegion.language"),

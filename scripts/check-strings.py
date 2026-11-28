@@ -26,7 +26,7 @@ KEY_RE = re.compile(r"^[a-z][A-Za-z0-9]*(\.[A-Za-z0-9]+)+$")
 SOURCE_DIRS = ["BelloHub"]
 # Call sites whose first string argument is a localization key.
 KEY_CALLS = re.compile(
-    r"""(?:Text|LocalizedStringKey|LocalizedStringResource|String\(localized:|Label|Button|Toggle|Section|
+    r"""(?:Text|ScreenIntro|LocalizedStringKey|LocalizedStringResource|String\(localized:|Label|Button|Toggle|Section|
         navigationTitle|accessibilityLabel|accessibilityHint)\(\s*(?:localized:\s*)?"([^"\\]+)"|
         (?:title|label|message|actionTitle|prompt|subtitle|closeLabel|placeholder|text)\s*:\s*"([^"\\]+)"
     """, re.VERBOSE)
@@ -44,15 +44,21 @@ COPY_PENDING: set[str] = set()
 # lists the exact before/after). Empty it as they are rewritten; never add new keys.
 LANG_PENDING: set[str] = set()
 # Dictated-note examples quote one real person, so a gendered pronoun is part of the example (LANG-01 exemption).
-LANG_EXAMPLES = {"treatmentFlow.register.example.text"}
+LANG_EXAMPLES: set[str] = set()
 # Strings that speak to the professional and quote what a client reads, so both addresses appear in them.
-MIXED_ADDRESS = {"clientEdit.stop.hint"}
+MIXED_ADDRESS: set[str] = set()
 # The polite address of every client text (the booking pages, the e-mails and the CLIENT_FACING keys): one owner, used
 # by check_web_style and scripts/check-client-texts.py.
 CLIENT_ADDRESS = [("de", r"\b(du|dich|dir|dein\w*)\b"), ("id", r"\bkamu\b"), ("tr", r"\b(sen|senin|sana|seni)\b")]
 ARABIC = "ء-ْ"  # hamza to sukun: the letters and harakat, so a match is a whole word
 COPY01_MASCULINE = (rf"(?<![{ARABIC}])[وف]?(استخدم(?![{ARABIC}])(?!\s*(\{{|%))|احتفظ(?=\s+ب(هذ|ال)))"
                     rf"|هل\s+(تحتاج|تريد)(?![{ARABIC}])")
+# COPY-01, what the two patterns below miss (COPY-1 found them in records and help): the feminine past with a kasra
+# before a pronoun suffix (قلتِه, كتبتِه), the feminine command قولي, a command with a pronoun suffix (احفظيه, أنهيه)
+# and the masculine احصل. The kasra only: an unvoweled تـ ending is also the first person (أحلتُ is written with a damma),
+# and not after an alef: the voweled legal texts write the plural ـاتِ with its case ending.
+COPY01_FEMININE = (rf"[ء-ي](?<!ا)تِ(ه|ها|هم|هن|ك|ني|نا)?(?![{ARABIC}])"
+                   rf"|(?<![{ARABIC}])[وف]?(ت?قولي|احصل|تراجعيه|تملئين|أنهيه|احفظيه|شاركيه|غيّ?ريه)(?![{ARABIC}])")
 # (localization, pattern, why). Applied to every value of the localization; `app` rules skip client-facing keys,
 # `client` rules apply only to them.
 # LANG-01 pt: a feminine word that agrees with "cliente(s)" meaning the client in general: an article or determiner
@@ -93,6 +99,7 @@ STYLE_RULES = [
     # questions هل تحتاج / هل تريد. Not تجاهل (unvoweled it is also the verbal noun the buttons use), not "احتفظ به %@"
     # and not "استخدم {name}" / "استخدم %@" (the past: "that {name} used / held").
     ("ar", "all", COPY01_MASCULINE, "COPY-01 neutral Arabic: verbal noun or يُرجى/يمكن + verbal noun, no masculine command"),
+    ("ar", "all", COPY01_FEMININE, "COPY-01 neutral Arabic: a passive or a verbal noun, no feminine past or command"),
     # COPY-02 (glossary "client record" / "treatment record"): pt-BR ficha is the client's whole record, registro one
     # visit's record or a log entry; never the clinical "prontuário"; sealed is "selado".
     ("pt-BR", "all", r"\bprontuários?\b", "COPY-02 pt-BR: the client record is ficha, never prontuário"),
@@ -596,6 +603,47 @@ def check_navigation_titles(errors):
                                   "NavigationTitleFitTests")
 
 
+SECONDARY_KEY = re.compile(r'"([a-z][A-Za-z0-9]*(?:\.[A-Za-z0-9]+)+)"')
+
+
+def secondary_text_keys():
+    """The keys of every screen intro and section subtitle in Screens/ (COPY-1, DESIGN.md "Secondary text"): the
+    argument of `ScreenIntro(`, and the `subtitle:` of a `SettingsSection(` or an `OnboardingStepLayout(` (within
+    the three lines a call takes at most)."""
+    found = {}
+    for path in swift_files("BelloHub/Screens"):
+        with open(path, encoding="utf-8") as handle:
+            lines = handle.read().split("\n")
+        for index, line in enumerate(lines):
+            segments = []
+            if "ScreenIntro(" in line:
+                segments.append(line.split("ScreenIntro(", 1)[1])
+            if "SettingsSection(" in line or "OnboardingStepLayout(" in line:
+                window = " ".join(lines[index:index + 3])
+                if "subtitle:" in window:
+                    segments.append(re.split(r"\)\s*\{|,\s*[a-zA-Z]+:", window.split("subtitle:", 1)[1])[0])
+            for segment in segments:
+                for key in SECONDARY_KEY.findall(segment):
+                    found.setdefault(key, os.path.relpath(path, lib.ROOT))
+    return found
+
+
+def check_secondary_text(errors):
+    """Every screen intro and section subtitle is measured by BelloHubTests SecondaryTextFitTests (one line on an
+    iPhone 15 Pro), and the test lists no key the screens no longer show that way."""
+    test = os.path.join(lib.ROOT, "BelloHubTests", "DesignSystem", "SecondaryTextFitTests.swift")
+    with open(test, encoding="utf-8") as handle:
+        block = re.search(r"oneLineKeys = \[(.*?)\]", handle.read(), re.S)
+    listed = set(re.findall(r'"([^"]+)"', block.group(1) if block else ""))
+    found = secondary_text_keys()
+    for key, path in sorted(found.items()):
+        if key not in listed:
+            errors.append(f"{path}: {key} is a screen intro or section subtitle; list it in oneLineKeys in "
+                          "SecondaryTextFitTests")
+    for key in sorted(listed - set(found)):
+        errors.append(f"SecondaryTextFitTests lists {key}, which no ScreenIntro or section subtitle shows")
+
+
 def namespaces(keys):
     return {key.split(".")[0] for key in keys}
 
@@ -633,6 +681,7 @@ def main():
     check_docs_strings(errors)
     check_web_style(errors)
     check_navigation_titles(errors)
+    check_secondary_text(errors)
     if os.path.exists(lib.INFOPLIST_CATALOG):
         check_style(lib.load_catalog(lib.INFOPLIST_CATALOG), errors)
     if "--final" in sys.argv:

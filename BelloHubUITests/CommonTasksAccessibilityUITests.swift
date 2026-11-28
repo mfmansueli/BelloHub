@@ -139,7 +139,7 @@ final class CommonTasksAccessibilityUITests: XCTestCase {
             app.tapButton("bookingRequest.acceptButton")
             XCTAssertTrue(app.element("bookingRequest.outcome").waitToExist(timeout: 10), "\(name(hook)): answer")
             app.goBack()
-            XCTAssertTrue(app.element("alerts.subtitle").waitToExist(timeout: 5), name(hook))
+            XCTAssertTrue(app.element("alerts.screen").waitToExist(timeout: 5), name(hook))
             app.scrollToAndTap(prefix: "alerts.waitlist.action")
             XCTAssertTrue(app.element("waitlist.openTime").waitToExist(timeout: 8), "\(name(hook)): no offer")
             app.tapButton("waitlist.offer.wl-paula")

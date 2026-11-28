@@ -332,7 +332,7 @@ final class OnboardingViewModel {
         } catch {
             errorMessage = String(interface: LocalizedStringResource(
                 "onb.ready.saveError",
-                defaultValue: "We could not save your workspace. Check that your iPhone has space and try again."
+                defaultValue: "Couldn't save your workspace. Check your iPhone's storage and try again."
             ))
             // The notice sits under the cards, maybe below the fold: the toast says it where she looks (E11).
             toasts?.show(.finishFailed, action: ToastAction(.tryAgain) { [weak self] in self?.finish() })

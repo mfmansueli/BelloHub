@@ -103,9 +103,10 @@ struct ClientMessageContentView: View {
                 if viewModel.hasNoFormLink {
                     noFormLink
                 } else {
-                    Text(viewModel.hasNumber ? "clientMessage.subtitle" : "clientMessage.subtitle.noNumber")
-                        .font(Typography.body).foregroundStyle(Palette.ink2)
-                        .accessibilityIdentifier("clientMessage.subtitle")
+                    if !viewModel.hasNumber {
+                        ScreenIntro("clientMessage.subtitle.noNumber")
+                            .accessibilityIdentifier("clientMessage.subtitle")
+                    }
                     if viewModel.showsPause, let pause = viewModel.pause { pauseNotice(pause, client: client) }
                     if !viewModel.replies.isEmpty { replies }
                     BelloNoteField(

@@ -138,8 +138,9 @@ final class LargerTextUITests: XCTestCase {
         let greeting = app.staticTexts["home.greeting"]
         if greeting.waitToExist(timeout: 10) { heights["home.greeting"] = greeting.frame.height }
         app.openAlertsTab()
-        let subtitle = app.element("alerts.subtitle")
-        if subtitle.waitToExist(timeout: 10) { heights["alerts.subtitle"] = subtitle.frame.height }
+        // The Alerts tab has no intro line since COPY-1; its first text (a section title or the empty state) stands in.
+        let alertsText = app.element("alerts.screen").staticTexts.firstMatch
+        if alertsText.waitToExist(timeout: 10) { heights["alerts.firstText"] = alertsText.frame.height }
         app.terminate()
         return heights
     }

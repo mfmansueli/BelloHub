@@ -250,14 +250,14 @@ final class ServicesViewModel {
     private static var loadFailure: String {
         String(interface: LocalizedStringResource(
             "services.error.load",
-            defaultValue: "We could not read your services. Check that your iPhone is unlocked and try again."
+            defaultValue: "Couldn't open your services. Unlock your iPhone and try again."
         ))
     }
 
     private static var saveFailure: String {
         String(interface: LocalizedStringResource(
             "services.error.save",
-            defaultValue: "We could not save this change. Check that your iPhone has space and try again."
+            defaultValue: "Couldn't save this change. Check your iPhone's storage and try again."
         ))
     }
 }

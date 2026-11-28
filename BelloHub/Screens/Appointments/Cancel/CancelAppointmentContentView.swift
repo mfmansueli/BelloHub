@@ -149,16 +149,14 @@ struct CancelAppointmentContentView: View {
             return Text(spoken: LocalizedStringResource(
                 "cancelAppointment.notice.lateCounts",
                 defaultValue: """
-                This is less than \(window) before the visit. It is saved as a late cancellation and counts \
-                toward \(name)'s limit.
+                Less than \(window) before the visit: saved as a late cancellation that counts toward \(name)'s limit.
                 """
             ), locale: locale)
         }
         return Text(spoken: LocalizedStringResource(
             "cancelAppointment.notice.late",
             defaultValue: """
-            This is less than \(window) before the visit. It is saved as a late cancellation, and your rule \
-            does not count it toward \(name)'s limit.
+            Less than \(window) before the visit: saved as a late cancellation, not counted toward \(name)'s limit.
             """
         ), locale: locale)
     }

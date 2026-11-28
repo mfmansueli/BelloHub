@@ -42,7 +42,7 @@ struct MailboxLikelyClient: View {
         return LocalizedStringResource(
             "alerts.mailbox.likely",
             defaultValue: """
-                Looks like \(name). Only the phone number or the name matches: check it's the right client first.
+                Looks like \(name). Only the number or the name matches, so check first.
                 """
         ).resolved(in: locale)
     }

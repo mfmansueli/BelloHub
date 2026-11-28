@@ -32,10 +32,10 @@ struct FollowUpReasonTextTests {
         #expect(sentence.contains("nothing is booked"))
     }
 
-    @Test("Opened is never sent: the line says WhatsApp does not confirm it; her mark is called hers")
+    @Test("Opened is never sent: the line says opening the chat doesn't confirm it; her mark is called hers")
     func delivery() {
         let opened = text().delivery(.conversationOpened(at: TestClock.now))
-        #expect(opened.contains("does not confirm"))
+        #expect(opened.contains("doesn't confirm it was sent"))
         #expect(text().delivery(.markedSentByHer(at: TestClock.now)).hasPrefix("Marked as sent by you"))
         #expect(text().delivery(.readyToSend) == "Ready to send")
     }

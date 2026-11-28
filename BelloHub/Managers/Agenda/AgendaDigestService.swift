@@ -55,7 +55,7 @@ final class AgendaDigestService {
         guard vault.isAvailable, let repository = vault.repository else {
             errorMessage = String(interface: LocalizedStringResource(
                 "calendar.error.unavailable",
-                defaultValue: "Your calendar is not available. Check that your iPhone is unlocked and try again."
+                defaultValue: "Couldn't open your calendar. Unlock your iPhone and try again."
             ))
             isLoading = false
             return

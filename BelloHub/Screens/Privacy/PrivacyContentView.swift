@@ -42,7 +42,6 @@ struct PrivacyContentView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.lg) {
-                Text("privacy.subtitle").font(Typography.body).foregroundStyle(Palette.ink2)
                 whereData
                 lockSection
                 photosAndNames
@@ -166,8 +165,7 @@ struct PrivacyContentView: View {
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("privacy.exportAllRow")
                     Button { picksClient = true } label: {
-                        MoreRow(icon: .user, tint: .neutral, title: Text("privacy.perClient"),
-                                subtitle: Text("privacy.perClient.subtitle"), showsChevron: true)
+                        MoreRow(icon: .user, tint: .neutral, title: Text("privacy.perClient"), showsChevron: true)
                     }
                     .buttonStyle(.plain)
                     .disabled(navigation == nil)

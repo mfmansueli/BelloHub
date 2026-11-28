@@ -39,7 +39,7 @@ struct ImportMappingView: View {
                 .accessibilityIdentifier("importClients.mapping.title")
             Text(spoken: fileSummary, locale: locale).font(Typography.metaStrong).foregroundStyle(Palette.ink)
                 .accessibilityIdentifier("importClients.mapping.file")
-            Text("import.mapping.subtitle").font(Typography.body).foregroundStyle(Palette.ink2)
+            ScreenIntro("import.mapping.subtitle")
         }
     }
 

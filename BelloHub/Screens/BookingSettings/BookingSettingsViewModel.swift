@@ -220,7 +220,7 @@ final class BookingSettingsViewModel {
             errorMessage = String(interface: LocalizedStringResource(
                 "bookingSetup.error.load",
                 defaultValue: """
-                We could not read your booking settings. Check that your iPhone is unlocked and try again.
+                Couldn't open your booking settings. Unlock your iPhone and try again.
                 """
             ))
         }
@@ -357,7 +357,7 @@ final class BookingSettingsViewModel {
             } else {
                 availabilityErrorMessage = String(interface: LocalizedStringResource(
                     "bookingSetup.error.save",
-                    defaultValue: "We could not save this change. Check that your iPhone has space and try again."
+                    defaultValue: "Couldn't save this change. Check your iPhone's storage and try again."
                 ))
             }
         }

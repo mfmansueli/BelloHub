@@ -224,7 +224,7 @@ final class BlockTimeViewModel {
         } catch {
             errorMessage = String(interface: LocalizedStringResource(
                 "blockTime.error.load",
-                defaultValue: "We could not read your calendar. Check that your iPhone is unlocked and try again."
+                defaultValue: "Couldn't open your calendar. Unlock your iPhone and try again."
             ))
         }
     }

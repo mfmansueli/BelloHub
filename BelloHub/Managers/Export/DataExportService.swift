@@ -57,7 +57,7 @@ final class DataExportService {
         } catch {
             errorMessage = String(interface: LocalizedStringResource(
                 "export.error",
-                defaultValue: "We could not prepare the export. Check that your iPhone has space and try again."
+                defaultValue: "Couldn't prepare the export. Check your iPhone's storage and try again."
             ))
             return nil
         }

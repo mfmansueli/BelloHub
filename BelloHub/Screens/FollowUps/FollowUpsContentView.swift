@@ -28,9 +28,6 @@ struct FollowUpsContentView: View {
         ScrollView {
             TimelineView(.everyMinute) { context in
                 VStack(alignment: .leading, spacing: Spacing.row) {
-                    Text("followUpQueue.subtitle")
-                        .font(Typography.body).foregroundStyle(Palette.ink2)
-                        .accessibilityIdentifier("followUps.subtitle")
                     requests(
                         count: viewModel.requestCount(now: context.date),
                         route: viewModel.requestRoute(now: context.date)
@@ -50,6 +47,8 @@ struct FollowUpsContentView: View {
             .padding(.horizontal, Spacing.gutter)
             .padding(.bottom, Spacing.lg)
         }
+        // What UI tests wait on to know the queue is open; it was on the intro line, which went (COPY-1).
+        .accessibilityIdentifier("followUps.screen")
         .background(Palette.bg)
         .navigationTitle(Text("followUpQueue.title"))
         .navigationBarTitleDisplayMode(.inline)

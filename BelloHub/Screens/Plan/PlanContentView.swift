@@ -70,7 +70,7 @@ struct PlanContentView: View {
             InlineNotice(style: .info, title: "paywall.reassurance")
                 .accessibilityIdentifier("paywall.reassurance")
         } else {
-            Text("plan.subtitle").font(Typography.body).foregroundStyle(Palette.ink2)
+            ScreenIntro("plan.subtitle")
         }
     }
 
