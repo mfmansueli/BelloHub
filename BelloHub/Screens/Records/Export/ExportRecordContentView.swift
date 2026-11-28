@@ -74,7 +74,7 @@ struct ExportRecordContentView: View {
     private var form: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.lg) {
-                Text("exportRecord.intro").font(Typography.meta).foregroundStyle(Palette.ink2)
+                ScreenIntro("exportRecord.intro")
                 if let message = viewModel.exportErrorMessage {
                     ErrorNotice(
                         message: message, actionTitle: "recordHistory.error.dismiss",
@@ -179,7 +179,7 @@ struct ExportRecordContentView: View {
         let allowed = viewModel.options.allowsInternalNotes
         return ToggleRow(
             title: text("exportRecord.notes"),
-            subtitle: allowed ? text("exportRecord.notes.detail") : text("exportRecord.notes.clientCopy"),
+            subtitle: allowed ? nil : text("exportRecord.notes.clientCopy"),
             isOn: Binding(
                 get: { viewModel.options.effectiveIncludesInternalNotes },
                 set: { viewModel.options.includeInternalNotes = $0 }

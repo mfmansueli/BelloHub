@@ -56,8 +56,8 @@ struct WaitlistOfferTimeSheet: View {
         return LocalizedStringResource(
             "waitlist.chooseTime.message",
             defaultValue: """
-            \(BidiIsolate.wrap(first)) asked for \(BidiIsolate.wrap(entry.serviceName ?? "")). Choose a time: it is \
-            held for them for 3 hours once you offer it.
+            \(BidiIsolate.wrap(first)) asked for \(BidiIsolate.wrap(entry.serviceName ?? "")). The time you offer is \
+            held for them for 3 hours.
             """
         ).localized(in: locale)
     }

@@ -39,7 +39,7 @@ struct ImportSourcesView: View {
                 .foregroundStyle(Palette.ink)
                 .accessibilityAddTraits(.isHeader)
                 .accessibilityIdentifier("importClients.sources.title")
-            Text("import.sources.subtitle").font(Typography.body).foregroundStyle(Palette.ink2)
+            ScreenIntro("import.sources.subtitle")
         }
     }
 

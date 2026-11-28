@@ -133,10 +133,8 @@ struct ClientMergeSheet: View {
     private var intro: LocalizedStringResource {
         let kept = viewModel.kept
         let name = BidiIsolate.wrap(kept?.name ?? "")
-        let first = BidiIsolate.wrap(kept?.name.split(separator: " ").first.map(String.init) ?? "")
         return LocalizedStringResource(
-            "clientMerge.intro",
-            defaultValue: "Choose the profile to combine into \(name). Records, photos and notes move to \(first)."
+            "clientMerge.pickIntro", defaultValue: "Choose the profile to merge into \(name)."
         ).localized(in: locale)
     }
 

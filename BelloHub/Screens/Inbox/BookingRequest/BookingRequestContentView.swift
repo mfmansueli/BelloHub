@@ -222,8 +222,8 @@ struct BookingRequestContentView: View {
                 message: Text(spoken: LocalizedStringResource(
                     "bookingRequest.reason.planNeeded.message",
                     defaultValue: """
-                    Bello Hub Pro lets you accept \(name) and every new client from now on. \
-                    Tap Approve to see the plan; once you subscribe, the request is approved.
+                    With Bello Hub Pro you can accept \(name) and every new client. Approve opens the plan; once you \
+                    subscribe, it's approved.
                     """
                 ), locale: locale)
             )
@@ -250,15 +250,15 @@ struct BookingRequestContentView: View {
             Text(spoken: LocalizedStringResource(
                 "bookingRequest.unverified.message",
                 defaultValue: """
-                The client could not receive the code. Check that the WhatsApp message came from \(phone) \
-                and quotes the reference \(reference).
+                The client didn't get the code. Check that the WhatsApp came from \(phone) with the reference \
+                \(reference).
                 """
             ), locale: locale)
         } else {
             Text(spoken: LocalizedStringResource(
                 "bookingRequest.unverified.messageNoReference",
                 defaultValue: """
-                The client could not receive the code. Check that the WhatsApp message came from \(phone).
+                The client didn't get the code. Check that the WhatsApp came from \(phone).
                 """
             ), locale: locale)
         }

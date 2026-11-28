@@ -98,9 +98,9 @@ struct SignInView: View {
                 .foregroundStyle(Palette.ink)
                 .accessibilityAddTraits(.isHeader)
                 .accessibilityIdentifier("signIn.title")
-            Text(subtitle)
-                .font(Typography.body)
-                .foregroundStyle(Palette.ink2)
+            if let subtitle {
+                ScreenIntro(subtitle)
+            }
         }
     }
 
@@ -111,9 +111,10 @@ struct SignInView: View {
         }
     }
 
-    private var subtitle: LocalizedStringKey {
+    /// None on the code step: its title already says what to do (COPY-1).
+    private var subtitle: LocalizedStringKey? {
         switch viewModel.step {
-        case .code: "onb.signIn.code.subtitle"
+        case .code: nil
         case .phone: mode == .create ? "onb.signIn.create.subtitle" : "onb.signIn.subtitle"
         }
     }

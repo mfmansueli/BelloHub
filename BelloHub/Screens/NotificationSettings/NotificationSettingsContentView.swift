@@ -22,7 +22,6 @@ struct NotificationSettingsContentView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.lg) {
-                Text("notificationSettings.subtitle").font(Typography.body).foregroundStyle(Palette.ink2)
                 permissionNotice
                 if let message = viewModel.errorMessage {
                     ErrorNotice(message: message).accessibilityIdentifier("notificationSettings.error")
@@ -79,7 +78,7 @@ struct NotificationSettingsContentView: View {
             ListCard(dividerInset: Spacing.md) {
                 toggle("notificationSettings.newBookings", "notificationSettings.newBookings.subtitle",
                        \.newBookings, "notificationSettings.newBookingsSwitch")
-                toggle("notificationSettings.cancellations", "notificationSettings.cancellations.subtitle",
+                toggle("notificationSettings.cancellations", nil,
                        \.cancellations, "notificationSettings.cancellationsSwitch")
                 Text("notificationSettings.fromPage")
                     .font(Typography.meta).foregroundStyle(Palette.ink2)
@@ -93,7 +92,7 @@ struct NotificationSettingsContentView: View {
                        \.followUpsDue, "notificationSettings.followUpsSwitch")
                 toggle("notificationSettings.birthdays", "notificationSettings.birthdays.subtitle",
                        \.birthdays, "notificationSettings.birthdaysSwitch")
-                toggle("notificationSettings.dailySummary", "notificationSettings.dailySummary.subtitle",
+                toggle("notificationSettings.dailySummary", nil,
                        \.dailySummary, "notificationSettings.dailySummarySwitch")
                 toggle("notificationSettings.recordsToWrite", "notificationSettings.recordsToWrite.subtitle",
                        \.recordsToWrite, "notificationSettings.recordsToWriteSwitch")
@@ -149,11 +148,11 @@ struct NotificationSettingsContentView: View {
     // MARK: - Parts
 
     private func toggle(
-        _ title: LocalizedStringResource, _ subtitle: LocalizedStringResource,
+        _ title: LocalizedStringResource, _ subtitle: LocalizedStringResource?,
         _ keyPath: WritableKeyPath<NotificationPrefs, Bool>, _ identifier: String
     ) -> some View {
         ToggleRow(
-            title: title.resolved(in: locale), subtitle: subtitle.resolved(in: locale),
+            title: title.resolved(in: locale), subtitle: subtitle?.resolved(in: locale),
             isOn: Binding(
                 get: { viewModel.prefs[keyPath: keyPath] },
                 set: { value in viewModel.update { $0[keyPath: keyPath] = value } }

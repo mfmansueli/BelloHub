@@ -29,7 +29,6 @@ struct LanguageRegionContentView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.lg) {
-                Text("languageRegion.subtitle").font(Typography.body).foregroundStyle(Palette.ink2)
                 notices
                 AppLanguageSection()
                 RegionSection(viewModel: viewModel)

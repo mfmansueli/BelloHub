@@ -191,22 +191,6 @@
    "إكمال العناصر المعلقة قبل النشر"
   ],
   [
-   "bookingSettings.requirements.pendingMessage",
-   "Notice message: what is still needed before the page can go online; the workplace address is optional (home-visit professionals).",
-   "Choose your link and switch on at least one service to go online. Your workplace address is optional.",
-   "Escolha seu link e ative pelo menos um serviço para ficar online. O endereço do seu espaço é opcional.",
-   "Escolha o seu link e ative pelo menos um serviço para ficar online. A morada do seu espaço é opcional.",
-   "Elige tu enlace y activa al menos un servicio para publicar tu página. La dirección de tu negocio es opcional.",
-   "Elige tu enlace y activa al menos un servicio para publicar tu página. La dirección de tu centro es opcional.",
-   "Scegli il tuo link e attiva almeno un servizio per andare online. L'indirizzo del tuo locale è facoltativo.",
-   "Choisissez votre lien et activez au moins un service pour passer en ligne. L’adresse de votre salon est facultative.",
-   "Wähle deinen Link und aktiviere mindestens eine Leistung, um online zu gehen. Die Adresse deines Geschäfts ist optional.",
-   "Çevrimiçi olmak için bağlantınızı seçin ve en az bir hizmeti etkinleştirin. İşletme adresi isteğe bağlıdır.",
-   "Pilih link kamu dan aktifkan setidaknya satu layanan untuk online. Alamat tempat usahamu opsional.",
-   "ऑनलाइन जाने के लिए अपना लिंक चुनें और कम से कम एक सेवा चालू करें। कार्यस्थल का पता वैकल्पिक है।",
-   "لتفعيل الصفحة، يلزم اختيار الرابط وتفعيل خدمة واحدة على الأقل. عنوان مكان العمل اختياري."
-  ],
-  [
    "bookingSettings.requirements.readyTitle",
    "Notice title when all requirements are met.",
    "Ready to go online",
@@ -221,22 +205,6 @@
    "Siap untuk online",
    "ऑनलाइन जाने के लिए तैयार",
    "جاهز للنشر على الإنترنت"
-  ],
-  [
-   "bookingSettings.requirements.readyMessage",
-   "Notice message when all requirements are met.",
-   "Your page has everything it needs. Go online whenever you're ready.",
-   "Sua página tem tudo o que precisa. Entre no ar quando quiser.",
-   "A sua página tem tudo o que precisa. Fique online quando quiser.",
-   "Tu página tiene todo lo necesario. Ponla en línea cuando quieras.",
-   "Tu página tiene todo lo necesario. Ponla en línea cuando quieras.",
-   "La tua pagina ha tutto ciò che serve. Vai online quando vuoi.",
-   "Votre page a tout ce qu’il faut. Passez en ligne quand vous voulez.",
-   "Deine Seite hat alles, was sie braucht. Geh online, wann du willst.",
-   "Sayfanızda gereken her şey var. Hazır olduğunuzda çevrimiçi olun.",
-   "Halamanmu sudah lengkap. Mulai online kapan pun kamu siap.",
-   "आपके पेज में ज़रूरी सब कुछ है। जब चाहें ऑनलाइन करें।",
-   "صفحتك فيها كل ما تحتاجه. يمكن تفعيلها في أي وقت."
   ]
  ]
 }

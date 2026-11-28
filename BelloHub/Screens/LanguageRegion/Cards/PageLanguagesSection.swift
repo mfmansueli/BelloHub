@@ -14,17 +14,14 @@ struct PageLanguagesSection: View {
     @Environment(\.locale) private var locale
 
     var body: some View {
-        VStack(alignment: .leading, spacing: Spacing.xs) {
-            ListCard(dividerInset: Spacing.md) {
-                ChoiceLink(
-                    title: LocalizedStringResource("languageRegion.section.pageLanguages"),
-                    value: summary,
-                    identifier: "languageRegion.pageLanguagesRow"
-                ) {
-                    list
-                }
+        ListCard(dividerInset: Spacing.md) {
+            ChoiceLink(
+                title: LocalizedStringResource("languageRegion.section.pageLanguages"),
+                value: summary,
+                identifier: "languageRegion.pageLanguagesRow"
+            ) {
+                list
             }
-            FooterNote(text: "languageRegion.section.pageLanguages.subtitle", icon: .info)
         }
     }
 

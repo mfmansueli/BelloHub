@@ -490,6 +490,66 @@ LEGAL-FACT phrases above (the minor's form, and the section 7.3 clause it requir
 professional may have accepted and are never rewritten, so they are not checked.
 
 
+### 4.7 Secondary text: native rules (COPY-1, decided 2026-11-28)
+
+COPY-1 shortened the intros, section subtitles, footers and errors (DESIGN.md "Secondary text", D111). The native pass
+over the fourteen localizations settled these rules; new text follows them.
+
+**The error pattern (every language).** A load or save error says what failed and the way out in one sentence:
+*Couldn't open your services. Unlock your iPhone and try again.* / *Couldn't save this change. Check your iPhone's
+storage and try again.* pt-BR *Não foi possível abrir… Desbloqueie o iPhone e tente de novo.*; pt-PT keeps *tente de
+novo* after Unlock and *tente novamente* after storage; de *versuche es erneut*, never the clipped *versuch es erneut*;
+id *Periksa penyimpanan iPhone kamu*, never *Cek*, and failures *tidak bisa*; es (Spain) *No se ha podido…*, es-MX
+*No se pudo…*.
+
+**Every language.**
+- Records or clients that stay usable are *available* (disponíveis, disponibles, disponibili, accessibles, verfügbar,
+  erişilebilir, bisa dibuka, उपलब्ध, متاحة), never the literal *open* about a person.
+- *Health* that stays private is health data (dados de saúde, datos de salud, dati sulla salute, données de santé,
+  Gesundheitsangaben, data kesehatan, स्वास्थ्य की जानकारी, البيانات الصحية), never the bare noun next to *notes*.
+- A worked example of a setting never calques *With 2 hours*: de *Bei 2 Stunden*, fr *Avec un préavis de 2 heures*,
+  tr *2 saat seçiliyse*, id *Jika 2 jam*, ar *بمهلة ساعتين*.
+- *In neutral words* (a note about a client) is *em termos neutros*, *en términos neutros* (es-MX *neutrales*), *in
+  termini neutri*, *en termes neutres*; Turkish *saved* is *saklanır*, never *saklı* next to *gizli* (hidden and
+  secret).
+
+**Portuguese, Spanish, Italian, French.**
+- es, es-MX, it: a subjectless description never starts with a verb whose third person is also the tú/tu imperative
+  (es *Define*, *Elimina*, *Solo llena*; it *Imposta*, *Compila solo*): it reads as an order. Write *Así se definen…*,
+  *Solo se llenan…*, *Così si impostano…*, *Vengono compilati solo…*.
+- *X follow your profession*: se baseiam na / baseiam-se na / se basan en / si basano sulla / sont adaptés à, never
+  seguem / siguen / suivent (to pursue a career).
+- *Nothing to do* as reassurance: pt-BR *Tudo certo:* or *Você não precisa fazer nada:*, pt-PT *Não precisa de fazer
+  nada:*, fr *Vous n'avez rien à faire :*; never *Nada a fazer* / *Rien à faire* alone.
+- What is left unchanged continues: pt-BR *continua (valendo)* / *não muda*, es *se mantiene* / *sigue como está*, it
+  *resta com'è*; never the bare *fica* / *se queda*.
+- pt-BR: a moved photo goes *no atendimento certo*, not *no seu atendimento* (her own visit).
+- es, es-MX: *until you tap* takes the subjunctive (*hasta que toques*). es (Spain) puts a recent event in the perfect
+  (*ha reservado*, *no se ha encontrado*); es-MX keeps the simple past (*reservó*). es-MX hair-colour processing time is
+  *reposo* (es *pose*, it *posa*, pt *pausa*, fr *pose*, de *Einwirkzeit*); es-MX *agregar*.
+- it: *il messaggio WhatsApp*, never *il WhatsApp*; *add one* is *Aggiungine uno*.
+- fr: clock times in running text are *9 h, 9 h 15*, never *9 h 00*.
+
+**German.** Imperatives take the full form with -e (*Ziehe*, *Wische*, *versuche*). Never start a sentence with *sie*
+for a thing: it reads as the formal *Sie*; repeat the noun (*Die Nummer steht…*). A slot someone else took is
+*inzwischen gebucht*; a request *wird angenommen*, she *sagt zu*.
+
+**Turkish.** Before the More tab's name, *later* is *sonradan*. Saved records are *mevcut kayıtlar*; the client's whole
+record in running text is *müşteri dosyası*, never bare *kayıt* (one visit, §4.4). Counting toward a limit is *sınıra
+dahil edilir / edilmez*; *still go in the history* is *geçmişe kaydedilir*, never *geçmişte kalır*.
+
+**Hindi.** The Privacy and security screen is *निजता और सुरक्षा* everywhere (गोपनीयता stays for the privacy policy,
+*गोपनीयता नीति*). *माँग*, not *मांग*. The iOS Settings app is *सेटिंग* (as iOS names it), never *सेटिंग्स*. A message is
+*संदेश*. The oblique plural of प्रोफ़ेशनल is *प्रोफ़ेशनलों*, never *प्रोफ़ेशनल्स*.
+
+**Arabic.** COPY-01 (§4.1) also covers what the first checks missed, and `scripts/check-strings.py` now catches the
+first three: the feminine past with a kasra before a pronoun suffix (*قلتِه*, *كتبتِه*), the commands *قولي*, *احفظيه*,
+*أنهيه* and the masculine *احصل*. Unvoweled second-person imperfects (*تختاره*, *تضعه*, *حتى توافق*) read as masculine
+and are not caught: use a participle, a passive or a verbal noun (*الوقت المختار*, *الحد المحدَّد*, *قبل موافقتك*).
+A scan is *ممسوح ضوئيًا* (bare *ممسوح* is erased); a switch that is off is *غير مفعّل / غير مفعّلة*, never *متوقف*.
+Warnings are *التحذيرات* (*التنبيهات* is the Alerts tab). Shared photos are *الصور التي تمت مشاركتها*; original entries
+*الإدخالات الأصلية*. *This iPhone* is *هذا الـ iPhone*, with the space iOS writes.
+
 ## 5. Profession catalog
 
 `Resources/Professions/professions-<localization>.json` (flat in the bundle, so the name carries the language): per profession the localized name, suggested services (name, default minutes), suggested tags, default record fields, default follow-up weeks, default contraindications, and terminology options. The prototype's English lists (`Onb-2…Onb-6b`) are the **seed**; write each language natively (Brazil in `16-MARKETS.md` §4; Spain: *esteticista, peluquería, manicura, cejas y pestañas, barbería, micropigmentación y tatuaje, masajista*), not as literal translations. `es-419` and `en-GB` are copies of `es-MX` and `en` with a few names replaced (S3 wrote them in full: the app loads one file per language and never merges). `scripts/check-professions.sh` requires every file to have the same professions, keys, minutes, follow-ups and defaults as English, so a translation can never change behavior; when a language genuinely needs different services, relax that check for it and say why. Mark generated copy `needs_review` for a human native reader (H10). Data, not code: adding a profession never changes Swift. Professions and services that are culturally different are allowed to differ by language (for example henna brows in `hi`/`ar`/`id`, hammam-style massage in `tr`, threading in `hi`); do not add a profession that has no screen support, only catalog entries.

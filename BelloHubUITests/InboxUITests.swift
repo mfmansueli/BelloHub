@@ -36,7 +36,7 @@ final class InboxUITests: XCTestCase {
 
         // Back on Alerts, the request is gone from the list.
         app.goBack()
-        XCTAssertTrue(app.element("alerts.subtitle").waitToExist(timeout: 5))
+        XCTAssertTrue(app.element("alerts.screen").waitToExist(timeout: 5))
         XCTAssertTrue(
             app.waitUntilGone(app.element("alerts.request.req-ana"), timeout: 8), "the answered request is still listed"
         )

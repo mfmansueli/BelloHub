@@ -27,7 +27,7 @@ struct OnboardingStepLayout<Content: View>: View {
                         .accessibilityAddTraits(.isHeader)
                         .accessibilityIdentifier("onboarding.\(identifier).title")
                     if let subtitle {
-                        subtitle.font(Typography.body).foregroundStyle(Palette.ink2)
+                        ScreenIntro(subtitle)
                     }
                 }
                 content

@@ -226,7 +226,7 @@ struct MailboxRequestCard: View {
         return LocalizedStringResource(
             "alerts.mailbox.request.noClient",
             defaultValue: """
-                From \(who), \(number). No visit on this iPhone links it to a client: choose the client to answer.
+                From \(who), \(number). No visit here links it to a client: choose one to answer.
                 """
         ).resolved(in: locale)
     }

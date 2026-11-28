@@ -207,7 +207,6 @@ struct ConsentRecordSheet: View {
                 )
             }
             .belloCard(cornerRadius: Radius.tile)
-            Text("consent.visit.note").font(Typography.footnote).foregroundStyle(Palette.ink2)
         }
     }
 
