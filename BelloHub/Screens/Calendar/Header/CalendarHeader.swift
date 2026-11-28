@@ -31,14 +31,17 @@ struct CalendarHeader: View {
     var term: ClientTerm = .client
 
     @Environment(\.locale) private var locale
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.row) {
             CalendarMonthButton(day: day, mode: mode, formatters: formatters, onChoose: onChooseDay, onStep: onStep)
                 .padding(.horizontal, Spacing.gutter)
-                // Its 44 pt target reaches up under the title, where the line reads as the title's subtitle.
-                .padding(.top, -Spacing.md)
-                .padding(.bottom, -Spacing.sm)
+                // Its 44 pt target reaches up under the large title, where the line reads as the title's subtitle.
+                // At the accessibility sizes the title is inline and the header opens the page: no reach, or the
+                // month slid under the bar.
+                .padding(.top, typeSize.isAccessibilitySize ? 0 : -Spacing.md)
+                .padding(.bottom, typeSize.isAccessibilitySize ? 0 : -Spacing.sm)
             SegmentedChoiceRow(
                 title: "calendar.mode.label", selection: $mode, options: CalendarViewModel.Mode.allCases,
                 label: { modeTitle($0) }, identifier: "calendar.modePicker", titleStyle: .menuOnly

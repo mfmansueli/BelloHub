@@ -37,6 +37,8 @@ struct CalendarStripDay: View {
             VStack(spacing: Spacing.xs) {
                 Text(verbatim: weekdayShort).font(Typography.footnote).foregroundStyle(Palette.ink2)
                     .lineLimit(1).minimumScaleFactor(0.7)
+                    // Arabic weekdays shrunk to fill the column ran into each other: a hair of space each side.
+                    .padding(.horizontal, Spacing.xxs)
                 Text(verbatim: number)
                     .font(Typography.bodyStrong)
                     .foregroundStyle(numberColor)

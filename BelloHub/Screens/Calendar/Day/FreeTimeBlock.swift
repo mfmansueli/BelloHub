@@ -7,7 +7,7 @@ import SwiftUI
 
 /// A free stretch of the day timeline (`FreeWindow`): a dashed outline, "Free · 16:00–18:00" at its top, and the
 /// whole block books at a tap (the timeline turns the tapped point into the nearest start it can book). A wholly free
-/// day says "Free all day" and how to book in its middle instead. The dashed border is `ink3`, the 3:1 token for a
+/// day says "Free all day" and how to book at its top, centred: in the middle of nine hours it sat under the tab bar. The dashed border is `ink3`, the 3:1 token for a
 /// part she must see; its text is `ink2` on the page. One element for VoiceOver: "Free, 16:00 to 18:00", with the
 /// hint "Add an appointment at 16:00" and that action.
 struct FreeTimeBlock: View {
@@ -29,7 +29,7 @@ struct FreeTimeBlock: View {
     }
 
     var body: some View {
-        ZStack(alignment: isWholeDay ? .center : .topLeading) {
+        ZStack(alignment: isWholeDay ? .top : .topLeading) {
             RoundedRectangle(cornerRadius: Radius.control, style: .continuous)
                 .strokeBorder(Palette.ink3, style: StrokeStyle(lineWidth: 1.5, dash: [6, 4]))
             if isWholeDay { wholeDay } else { label }

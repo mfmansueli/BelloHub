@@ -57,6 +57,17 @@ flow/w5-anchor and flow/w5-busy (their work was not redone). Nothing pushed, mer
 - Largest text: the week strip broke weekdays and dates a letter per line; a strip day now stops growing at the first
   accessibility size, shrinks to one line, and shows large on a long press.
 - Week grid: a name in a narrow block broke mid-word ("Juli" / "a"); one line, or the first letter under 32 pt.
+
+## Fixed after the confirm shots (batch 2: SE and iPhone 17, pt-BR, en, de, ar, dark and light, default and AX5)
+
+- Largest text, day off: "Book anyway" held to its words was wider than the page, so the page slid half a screen
+  sideways (both phones, every language); it now hugs its words only while they fit.
+- Largest text: the month's reach under the large title slid it under the inline bar; no reach at those sizes.
+- Arabic weekdays shrunk to fill their column ran into each other; a hair of space each side.
+- "Free all day" sat in the middle of nine hours, under the tab bar; now at the block's top.
+- English with AM/PM: the day's line broke inside a stretch ("12:00 PM–" / "6:00 PM"); word joiners keep each
+  stretch whole.
+
 - Review tool: menus and popovers close with a tap low on the screen (at the largest text the menu covered the title);
   a shot after a swipe waits for the page to rest.
 

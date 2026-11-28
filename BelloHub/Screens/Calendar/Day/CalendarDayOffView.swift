@@ -47,10 +47,12 @@ struct CalendarDayOffView: View {
             }
             .multilineTextAlignment(.center)
             .fixedSize(horizontal: false, vertical: true)
-            Button(action: onBookAnyway) { Text("calendar.dayOff.bookAnyway") }
-                .buttonStyle(.belloSecondary)
-                .fixedSize(horizontal: true, vertical: false)
-                .accessibilityIdentifier("calendar.dayOff.bookAnyway")
+            // As wide as its words, until they do not fit: at the largest text a button held to its words was wider
+            // than the page, and the whole page slid half a screen sideways.
+            ViewThatFits(in: .horizontal) {
+                bookAnyway.fixedSize(horizontal: true, vertical: false)
+                bookAnyway
+            }
             changeButton
         }
         .frame(maxWidth: .infinity)
@@ -77,6 +79,12 @@ struct CalendarDayOffView: View {
         .padding(.horizontal, Spacing.gutter)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("calendar.dayOff")
+    }
+
+    private var bookAnyway: some View {
+        Button(action: onBookAnyway) { Text("calendar.dayOff.bookAnyway") }
+            .buttonStyle(.belloSecondary)
+            .accessibilityIdentifier("calendar.dayOff.bookAnyway")
     }
 
     private var changeButton: some View {

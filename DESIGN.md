@@ -1753,15 +1753,17 @@ One screen, native skeleton, the brand on top. From top to bottom:
   (`DayBrief` + `DayBriefText`): "4 clients today · free 16:00–18:00"; two stretches listed, three or more "3 free
   slots, first at 9:00"; "fully booked"; a past day the count only (today too, once what is left of her hours holds no visit); a day off "Day off" (with visits "1 client · day
   off"); nothing booked "Nothing booked yet · free all day". The count is her own word (`ClientTerm.countText`).
-  VoiceOver reads it with the language's pause instead of the dot.
+  VoiceOver reads it with the language's pause instead of the dot. A long line wraps between stretches, never at a
+  stretch's dash (`DayBriefText.unbroken`, word joiners).
 - **The pages** (`CalendarPager` over `PagedScroller`): each day (or week) is a page with its own vertical scroll, so
   the two axes never fight. The header above never moves; at accessibility sizes it sits at the top of each page
   instead (the strip then does not swipe: one swipe on one thing).
 - **Free time** (`FreeTimeBlock`): each free stretch of `FreeWindows` (the booking page's rule: her shortest active
   service, hours, breaks, blocks, the time between clients with the 30 minutes of a home visit, extra and processing
   time; from now on today) is a dashed outline (1.5 pt, dash 6/4, `ink3`, ≥ 3:1 on `bg`), "Free · 16:00–18:00" in
-  `meta` `ink2`; a wholly free day says "Free all day / Tap a time to book it." in its middle. A tap opens New
-  appointment on that day at the bookable start under the finger. VoiceOver: "Free, 16:00 to 18:00", hint "Add an
+  `meta` `ink2`; a wholly free day says "Free all day / Tap a time to book it." at its top, centred (in the middle
+  of nine hours it sat under the tab bar). A tap opens New appointment on that day at the bookable start under the
+  finger. VoiceOver: "Free, 16:00 to 18:00", hint "Add an
   appointment at 16:00"; the **Free slots** rotor stops on each block. At accessibility sizes the list shows the same
   stretches as dashed rows.
 - **"Remember"** (`RememberChip`, `caption`, `roseDeepText` on `roseDeepWash`): on a visit whose client's last
@@ -1773,8 +1775,8 @@ One screen, native skeleton, the brand on top. From top to bottom:
   message (`ShareTexts(profile:link:)`); while her page is not online the card says so and offers Open Booking page.
 - **Day off** (`CalendarDayOffView`): neutral, never green: a 64 pt neutral `IconTile` (moon), "Your day off" (a
   weekday she does not work) or "You're closed this day" (a date she closed), "Clients can't book this day from your
-  link.", Book anyway (secondary, her first working time or 9:00) and Change working days / Change days off (link,
-  More › Availability). No empty grid. With visits on that day it shrinks to a card above them.
+  link.", Book anyway (secondary, her first working time or 9:00; as wide as its words until they do not fit, then
+  the page's width) and Change working days / Change days off (link, More › Availability). No empty grid. With visits on that day it shrinks to a card above them.
 - **States**: loading is the three skeletons per page (`CalendarSkeleton`; the weeks on each side are read with the
   one shown, so a swipe rarely meets it); error is the `ErrorNotice` with Try again; the week keeps "No appointments
   this week" and "Prefer a larger view? Open the day view.".

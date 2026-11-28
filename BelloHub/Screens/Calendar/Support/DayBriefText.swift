@@ -26,6 +26,12 @@ struct DayBriefText {
         parts(brief).joined(separator: " · ")
     }
 
+    /// `part` as the line shows it: a stretch of time never breaks at its dash ("12:00 PM–" over "6:00 PM"), so a
+    /// long line wraps between the stretches. Word joiners: nothing to see, nothing to hear.
+    static func unbroken(_ part: String) -> String {
+        part.replacingOccurrences(of: "–", with: "\u{2060}–\u{2060}")
+    }
+
     /// The same line as VoiceOver reads it: the parts joined with the language's own pause.
     func spoken(_ brief: DayBrief) -> String {
         SpokenLabel.join(parts(brief), locale: locale)
