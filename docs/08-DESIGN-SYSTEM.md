@@ -101,7 +101,7 @@ Custom (documented with a "why" comment): `HeroCard` surface, status chips, avat
 
 ## 6. Components (generic, in `DesignSystem/Components/`)
 
-- **`BelloButtonStyle(variant:)`**: `.primary` (56 pt high, radius 18, fill `ink`, text `inkOnFill` 17/600, soft shadow `0 10 20 −10 rgba(36,35,33,.5)`), `.secondary` (surface, 1 pt `fieldBorder`), `.tertiary` (text, `roseText`), `.onHero` (cream pill on graphite), `.destructive` (coral). Disabled = 40 % opacity **and** a different shape cue is not needed, but VoiceOver says "dimmed". Chips are `ChipStyle(selected:)`: 40–44 pt high capsule, selected fill `ink`, unselected `surface` + border.
+- **`BelloButtonStyle(variant:)`**: superseded by D107 (BTN-1, 2026-11-28): the native iOS 26 hierarchy, primary prominent glass in `action`, secondary neutral glass, tertiary and link as `roseText` text, destructive neutral glass with a red label and a red prominent final confirmation. DESIGN.md, "Buttons", is the reference. Chips keep their capsule (`ChipStyle(selected:)`).
 - **`Avatar`**: 44 pt circle with a 145° gradient from one of four wash pairs (rose `#F6E4E8→#E8C6CF`, sage `#E6ECE0→#C9D6C0`, sand `#F3E7DA→#E2CDB6`, peach `#FBE9DD→#EDC7B2`), initials 15/600 in the pair's deep text colour, inner 1.5 pt ring white 70 %. Pair chosen by a stable hash of the id. Shows a photo when present.
 - **`StatusChip`**: 26 pt capsule, 6 pt dot, 12.5/600 label. Confirmed = sage; Pending = amber; Next up = rose; Completed = neutral; Needs attention = coral. **Always a word, never colour alone.**
 - **`SectionHeader`**: baseline-aligned title (20/600) + trailing action (14/600 `roseText`), margins 30 top, 12 bottom.

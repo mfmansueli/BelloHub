@@ -16,7 +16,6 @@ extension BelloButtonStyle {
         func makeBody(configuration: Configuration) -> some View {
             configuration.label
                 .underline(showsButtonShapes)
-                .padding(.horizontal, Spacing.row)
                 .contentShape(Rectangle())
                 .opacity(configuration.isPressed ? 0.5 : 1)
                 .animation(policy.allowsFade ? Motion.ease(Motion.Duration.press) : nil, value: configuration.isPressed)

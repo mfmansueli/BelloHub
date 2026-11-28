@@ -205,7 +205,7 @@ One motion layer (D20), in `DesignSystem/Motion/` and `Tokens/Motion.swift`; no 
 - `Motion.ease` (ease-out quint) for nearly everything, `Motion.soft` (one overshoot) only for the success circle.
 - **Arrival:** `StaggeredStack` assigns `motionArrival(index:)` to its children: opacity and 14 pt rise, 0.04 s apart for
   the first nine, 0.36 s for the rest, once per screen presentation. **Bottom bar:** `motionBar()`, last, after 0.18 s.
-- **Press:** `BelloButtonStyle` scales to 0.97 with a light haptic (`.selection` on chips, `.warning` on destructive).
+- **Press:** the glass button levels use the system's own interactive glass response (and respect Reduce Motion by themselves) with a light haptic on the tap; chips scale to 0.97 with the `.selection` haptic; the text levels dim.
 - **`SuccessSeal`:** circle pop with one overshoot, check drawn, one ring, success haptic.
 - **`HeroSurface`:** slow glow drift (28 s period), one sheen crossing, and on an animated hero (Home "next up") an orange "mist": a second fainter orange cloud (peak `HeroPalette.mistOpacity` 0.16) that roams on two periods (19 s across, 13 s up and down) and breathes (9 s). Runs only while on screen and active, stops after 60 s where it is, and never with Reduce Motion or Low Power Mode. Text on the hero is measured where the glow and the mist overlap (`HeroPalette.worstGlowOpacity`).
 - **`MotionPolicy`** (pure, tested): Reduce Motion removes movement, loops, overshoot, sheen and ring and keeps a
@@ -242,7 +242,7 @@ Generic, no business rules, in `DesignSystem/Components/` (and `Styles/`, `Backg
 
 | Component | Notes |
 |---|---|
-| `BelloButtonStyle` (+ `.belloPrimary`, `.belloSecondary`, `.belloTertiary`, `.belloOnHero`, `.belloDestructive`, `.belloChip(selected:)`) | The one button style. 56 pt high, radius 18; chips 44 pt capsules, 56 pt (`gloveTarget`) under `.controlSize(.large)`, which the treatment flow sets. Primary is `action` with an ivory label and a soft `Elevation.tint` lift; a selected chip is `selectionFill`, `selectionInk` label and a 1.5 pt `selectionInk` ring. A chip label sits in `OneLineFit`: it keeps one line whenever the room holds it (within a point of pixel rounding, so "12 hr" never breaks) and wraps only in really narrower room. Disabled is 40 % opacity |
+| `BelloButtonStyle` (+ `.belloPrimary`, `.belloSecondary`, `.belloTertiary`, `.belloLink`, `.belloOnHero`, `.belloDestructive`, `.belloDestructiveConfirm`, `.belloChip(selected:)`) | The one button style and the single owner of the button hierarchy (D107, BTN-1; see Buttons below): a `PrimitiveButtonStyle` that wraps the system's `.glassProminent` / `.glass` styles. Chips stay 44 pt capsules, 56 pt (`gloveTarget`) under `.controlSize(.large)`, which the treatment flow sets; a selected chip is `selectionFill`, `selectionInk` label and a 1.5 pt `selectionInk` ring. A chip label sits in `OneLineFit`: it keeps one line whenever the room holds it (within a point of pixel rounding, so "12 hr" never breaks) and wraps only in really narrower room |
 | `Avatar` + `Initials` | Gradient pair by id hash, initials in locale casing (Turkish `İ`), decorative |
 | `StatusChip` | 26 pt capsule, dot and a word |
 | `SectionHeader` | 20/600 title (heading trait), optional trailing action, 44 pt target |
@@ -250,7 +250,7 @@ Generic, no business rules, in `DesignSystem/Components/` (and `Styles/`, `Backg
 | `InsightTile` | Solid brand fill (`sageFill`, `peachFill`, `roseFill`), a family badge with the family accent icon, `onBrandCard` numeral and label, Fraunces numeral (capped before AX3), one accessibility element; put tiles in an `HStack` with `.fixedSize(horizontal: false, vertical: true)` so heights match |
 | `HeroCard` + `HeroSurface` | Graphite with an orange glow, radius 30, `e2`; one per key screen |
 | `EmptyState` | Composed shapes in the illustration fills (`roseFill`, `sageFill`, `peachFill`), title, next action, optional primary button |
-| `SheetHeader` | Title, subtitle, close button (optional `closeIdentifier`), for native sheets |
+| `SheetHeader` | Title, subtitle, the round system-glass close button (optional `closeIdentifier`), for native sheets that have no navigation bar |
 | `BelloTextField` | 52 pt, radius 14, `sunken`, 1.5 pt `fieldBorder`, 3 pt `roseText` focus ring, error text; `isSensitive` turns off autocorrection; `identifier` goes on the text field itself |
 | `InlineNotice` | `.safety` (coral), `.info` (sage), `.warning` (amber) |
 | `Skeleton`, `OfflineBanner`, `FooterNote`, `SuccessSeal` | See Motion for the seal |
@@ -276,6 +276,45 @@ Strings with arguments use a semantic key plus a default value, never `Text("key
 `key %@`): `LocalizedStringResource("home.greeting", defaultValue: "Good morning, \(name)")`, with
 `.localized(in: locale)` where the environment locale must apply.
 
+### Buttons (BTN-1, D107, 2026-11-28)
+
+One native iOS 26 hierarchy for every screen and state, owned by `BelloButtonStyle` (`DesignSystem/Styles/`); screens
+only pick a level. No screen builds a button look by hand (no fonts, fills or capsules on a plain button's label).
+
+| Level | Helper | Look | Use |
+|---|---|---|---|
+| 1. Primary | `.belloPrimary` | Prominent glass (`.glassProminent`) tinted `Palette.action`, `onAction` label (near-black; white with Increase Contrast in light) | The one main next step. **At most one visible per screen or sheet** (mutually exclusive states may each have theirs) |
+| 2. Secondary | `.belloSecondary` | Neutral glass (`.glass`), `ink` label, no border | Every other action with words |
+| 2. on the hero | `.belloOnHero` | Neutral glass kept dark, `HeroPalette.ink` label | Actions on the graphite hero (Home next visit, booking link card) |
+| 3. Tertiary | `.belloTertiary` | Text only, `roseText` `calloutStrong`, full width, 56 pt | Skip, Not now, Keep this time: the light line under a primary |
+| 3. Link | `.belloLink` | Text only, `roseText` `metaStrong`, sized to its words, at least 44 x 44 pt (56 pt under `.controlSize(.large)`) | See all in a `SectionHeader`, a link in a row or card, legal links |
+| 4. Destructive | `.belloDestructive` + `Button(role: .destructive)` | Neutral glass, `coralText` label | The first step: it opens the confirmation |
+| 4. Confirmation | `.belloDestructiveConfirm` | Prominent glass in `destructiveFill` (the system red deepened so white reads on it), white label | Only the final in-body confirmation (Delete account's last step) |
+
+- **States.** Normal, pressed, focused and disabled are the system's own glass states (disabled: the system's dimmed
+  glass). **Loading:** `.buttonLoading(isWorking)` puts a spinner in the label color inside the button, keeps its size
+  and color (it is not greyed out) and ignores taps; VoiceOver still reads the words. A spinner a screen puts in a label
+  itself takes the label color too. **Reduce Transparency:** every glass level becomes an opaque capsule (`SolidStyle`):
+  `action`, `destructiveFill`, `HeroPalette.raised`, or `surface` with a `fieldBorder` edge for secondary and
+  destructive (`-uiReduceTransparency` turns it on in DEBUG). **Increase Contrast:** the system adds the glass rim; the
+  label tokens switch to their enhanced pairs (7:1). **Dynamic Type:** labels are full width, centered and wrap to as
+  many lines as they need up to AX5 (never truncated). **RTL:** labels and icons follow the reading direction.
+  **Targets:** every level is 44 pt or taller, 56 pt or taller under `.controlSize(.large)` (`BelloButtonStyleTests`).
+- **Contrast.** `ButtonContrastTests` measures every label on what is behind it (the page and a card for the glass
+  levels, the solid fills for Reduce Transparency, the hero), in light, dark and both with Increase Contrast. White on
+  the brand orange is 3.9:1, so the primary label stays `onAction` (4.75:1 light, 6.5:1 dark; 7:1 or more with
+  Increase Contrast).
+- **Toolbars and sheets.** Close and cancel are the system ✕: `Button(role: .cancel)` (discards edits) or
+  `Button(role: .close)` (just closes) with no label, in `.cancellationAction`; confirm, save, done and add are the
+  system ✓, `Button(role: .confirm)` in `.confirmationAction`, as Apple's apps do in iOS 26. The system gives them
+  their spoken names; identifiers and keyboard shortcuts are unchanged. Toolbar icon buttons are system glass, never a
+  custom background. `SheetHeader` (sheets with no navigation bar) uses the round glass close button.
+- **Destructive actions always confirm** (a `confirmationDialog` or an alert; undoable ones may use an Undo toast), and
+  every destructive item in a dialog, alert, menu or swipe action has `role: .destructive`.
+- **Chips are choices, not actions:** `.belloChip(selected:)` keeps its capsule look.
+- The Design Catalog's Buttons section shows every level enabled, disabled, loading, at the glove size and with Reduce
+  Transparency.
+
 ### Design Catalog (DEBUG)
 
 `-designCatalog` shows every token and component, with a menu for language (all fourteen, including right-to-left
@@ -293,8 +332,9 @@ the catalog): `TEST_RUNNER_SCREENSHOT_DIR=$PWD/build/screenshots ONLY_TESTING=Be
 scripts/test.sh full` (skipped in every plan otherwise). `-uiDark` runs the whole app in dark, because the iOS 27
 simulator's appearance switch does not reach apps.
 
-Home's two starts, "New booking" and "Register visit", sit side by side under the greeting as `belloSecondary` buttons
-(stacked at the accessibility sizes); the next visit card keeps the screen's one primary action.
+Home's two starts sit side by side under the greeting (stacked at the accessibility sizes): "New appointment" is the
+screen's one primary (`belloPrimary`, BTN-1) and "Register visit" is `belloSecondary`; the next visit card keeps its two
+`belloOnHero` buttons and every other card on Home uses the secondary level or below.
 
 While her booking page is not online yet (never published, or a first publish running or failed; rule
 `HomePageOffer`), Home leads its sections with `HomePageOfflineCard` (HOME-01): a `belloCard()` with a rose globe tile,
@@ -1411,10 +1451,12 @@ states, Personalization has an empty line per list and an error alert for a dupl
   tests can switch it (`AccessibilitySettingsUITests`), read through `EnvironmentValues` so the system setting and the
   hook both count (`AccessibilityOverrides`):
   - **Bold Text** (`-uiBoldText`): the bundled fonts step up a weight (Typography above).
-  - **Show Borders** (iOS 26's name for Button Shapes; `-uiButtonShapes`, `showsButtonShapes`): `belloTertiary` is
-    underlined; a plain text link built with `.buttonStyle(.plain)` adds `.buttonShapeOutline()` (a `fieldBorder` capsule, 3:1). The other variants already
-    have a fill or a border; system styles draw their own shapes. Its label takes `.plainLinkTarget()` (side padding,
-    44 x 44 pt minimum and `contentShape`), because a plain button answers only where its label draws.
+  - **Show Borders** (iOS 26's name for Button Shapes; `-uiButtonShapes`, `showsButtonShapes`): `belloTertiary` and
+    `belloLink` are underlined; the glass levels draw their own shapes. Text links are `belloLink` (BTN-1), which
+    answers on 44 x 44 pt or more with a `contentShape`, so the old `.plainLinkTarget()` and `.buttonShapeOutline()`
+    helpers for hand-built plain links are gone.
+  - **Reduce Transparency** (`-uiReduceTransparency`, `reducesTransparency`): the glass button levels turn into
+    opaque fills (Buttons above).
   - **Differentiate Without Color** (`-uiDifferentiateWithoutColor`, `differentiatesWithoutColor`): `StatusChip` swaps
     its dot for the status symbol (`StatusStyle.symbol`: confirmed `checkmark.circle`, pending `clock`, next up
     `arrow.forward.circle`, completed `checkmark`, attention `exclamationmark.triangle`), a selected chip gets a check

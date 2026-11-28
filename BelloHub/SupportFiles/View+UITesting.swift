@@ -13,7 +13,8 @@ extension View {
     /// animations on for the UI tests that walk the animated paths (`MotionUITests`).
     ///
     /// The wave-5 hooks (CL-02, owned by AX-D) stand in for the settings a test cannot switch on the simulator:
-    /// `-uiBoldText`, `-uiDifferentiateWithoutColor`, `-uiButtonShapes`, `-uiCrossFade`, `-uiDimFlashing`, `-uiReduceTransparency`
+    /// `-uiBoldText`, `-uiDifferentiateWithoutColor`, `-uiButtonShapes`, `-uiCrossFade`, `-uiDimFlashing`,
+    /// `-uiReduceTransparency`
     /// (`AccessibilityOverrides`, read through `EnvironmentValues.typographyLegibilityWeight`,
     /// `differentiatesWithoutColor` and their siblings). Each only turns a setting on.
     /// Compiled out of Release builds: test hooks must not ship.

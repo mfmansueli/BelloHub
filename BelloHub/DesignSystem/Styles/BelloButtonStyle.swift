@@ -11,7 +11,8 @@ import SwiftUI
 ///
 /// 1. **Primary** (`.belloPrimary`): prominent glass (`.glassProminent`) in `Palette.action` with the `onAction` label.
 ///    At most one per screen or sheet.
-/// 2. **Secondary** (`.belloSecondary`; `.belloOnHero` on the dark hero): neutral glass (`.glass`), ink label, no border.
+/// 2. **Secondary** (`.belloSecondary`; `.belloOnHero` on the dark hero): neutral glass (`.glass`), ink label, no
+///    border.
 /// 3. **Tertiary** (`.belloTertiary`, full width under a primary; `.belloLink`, compact, inline in a row or a header):
 ///    text only in `roseText`, for light actions (See all, Skip, Not now, links).
 /// 4. **Destructive**: `.belloDestructive` is neutral glass with the red label for the first step (the button that
@@ -119,6 +120,9 @@ extension BelloButtonStyle {
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(minWidth: minLabelWidth, maxWidth: variant == .link ? nil : .infinity, minHeight: minLabelHeight)
+                // The system's extra-large glass is 52 pt with one line; 2 pt more on each side reach the 56 pt glove
+                // size of the treatment flow (measured by `BelloButtonStyleTests`).
+                .padding(.vertical, isGloveGlass ? Spacing.xxs : 0)
                 .overlay {
                     if isLoading { ProgressView().tint(foreground) }
                 }
@@ -134,6 +138,10 @@ extension BelloButtonStyle {
 
         // MARK: - Metrics
 
+        private var isGloveGlass: Bool {
+            controlSize >= .large && variant != .tertiary && variant != .link
+        }
+
         private var isProminent: Bool {
             variant == .primary || variant == .destructiveConfirm
         }
@@ -144,7 +152,8 @@ extension BelloButtonStyle {
         private var minLabelHeight: CGFloat? {
             switch variant {
             case .tertiary: Spacing.gloveTarget
-            case .link: Spacing.touchTarget
+            // A link in the treatment flow keeps the glove size of every control there.
+            case .link: controlSize >= .large ? Spacing.gloveTarget : Spacing.touchTarget
             default: nil
             }
         }

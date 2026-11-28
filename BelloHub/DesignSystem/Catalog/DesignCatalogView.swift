@@ -32,7 +32,6 @@ struct DesignCatalogView: View {
             ScrollViewReader { proxy in
                 ScrollView {
                     StaggeredStack {
-                        CatalogButtonsCompareSection().id("buttonsCompare")
                         CatalogColorsSection().id("colors")
                         CatalogTypographySection().id("typography")
                         CatalogButtonsSection().id("buttons")
