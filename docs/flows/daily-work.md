@@ -23,34 +23,37 @@ Wave 1 fixes verified in the current code (not re-reported as open):
 ### 2.3 Calendar  (Calendar/)
 Reached from: the Calendar tab; the daily-summary notification (opens the tab at its root, `docs/agent-notes/flow-session.md` T1).
 Purpose: see her day or week at a glance and act on a visit or a free hour.
-Next step shown: toolbar "+" New appointment (`CalendarContentView.swift:236`); a free hour is tappable and, on a day with visits, the hint line and a "+" on each free working hour say so - ✅ w5-axf1
+Next step shown: the line under the strip says the day ("4 clients today · free 16:00–18:00") and each free stretch is a dashed block that books at a tap; an empty working day offers "Fill this day" (Send link / Open Booking page); a day off offers Book anyway and Change working days; toolbar "+" - ✅ w5-cal (D118)
 Taps from Home / appointment / client: 1 (tab) / back / not linked from the client (no "see in calendar")
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| Date picker (compact) | jump to any day (`CalendarHeader.swift:47`) | yes | ✅ | |
-| Today | back to today, shown only off today (`CalendarHeader.swift:56`) | yes | ✅ | |
-| Previous / Next | day or week step (`CalendarHeader.swift:63-64`) | yes | ✅ | |
-| Day / Week segmented | mode (`CalendarHeader.swift:31`) | yes | ✅ | |
-| Week strip day | selects the day (`CalendarHeader.swift:93`) | yes | ✅ | |
-| Toolbar "This week" | 2.6 This week (`CalendarContentView.swift:223`) | yes | ✅ w5-axf1 | was a sparkle icon with a VoiceOver-only label; now the word "This week" (the screen's title) |
-| Toolbar ... > Block time | 6.6 Block time sheet on the selected day (`CalendarContentView.swift:227`) | yes | 🟡 | one item hidden in a menu; the only way to close time from the calendar |
-| Toolbar + | 3.1 New appointment, no time (`CalendarContentView.swift:236`) | yes | ✅ | |
-| Hour row tap (day) | New appointment at the tapped minute (`Day/DayTimelineView.swift:77-79`) | yes | ✅ | the exact tapped minute (e.g. 10:37), not rounded to her slot step |
+| Month under the title | the month calendar in a popover; a day chosen there is shown (`Header/CalendarMonthButton.swift`) | yes | ✅ w5-cal | D118: replaces the compact date picker; VoiceOver previous/next day or week actions |
+| Toolbar Today | back to today, disabled on today's page (`CalendarContentView.swift` toolbar) | yes | ✅ w5-cal | |
+| Swipe the day (or week) | the next or previous day (week), following the finger (`CalendarPager.swift`) | yes | ✅ w5-cal | D118: replaces Previous / Next |
+| Day / Week segmented | mode (`Header/CalendarHeader.swift`) | yes | ✅ | |
+| Week strip day / swipe | selects the day; a swipe moves a week on the same weekday (`Header/CalendarWeekStrip.swift`) | yes | ✅ w5-cal | up to three dots for how full a day is; VoiceOver "24 clients, almost full", previous/next actions |
+| Line under the strip | informs: clients and free time (`Header/CalendarDayLine.swift`, `Support/DayBrief.swift`) | informs | ✅ w5-cal | |
+| Toolbar ⋯ > This week / Block time / Blocked time | 2.6 This week, 6.6 Block time on the selected day, the blocks list (`CalendarContentView.swift` toolbar) | yes | ✅ w5-cal | This week moved into ⋯ (one toolbar row: Today, ⋯, +) |
+| Toolbar + | 3.1 New appointment, no time (`CalendarContentView.swift` toolbar) | yes | ✅ | |
+| Free block tap (day) | New appointment at the bookable start under the finger (`Day/FreeTimeBlock.swift`, `Day/DayTimelineView.swift`) | yes | ✅ w5-cal | the booking page's rule (`FreeWindows`) |
+| Hour row tap (day) | New appointment at the tapped time (`Day/DayTimelineView.swift`) | yes | ✅ | past hours and busy ones; free time answers through its dashed block |
+| "Fill this day" card (empty working day) | share sheet with her link; Booking page while offline (`Day/CalendarLinkCard.swift`) | yes | ✅ w5-cal | |
+| Day off: Book anyway / Change working days | New appointment at 9:00 or her first working time; More › Availability (`Day/CalendarDayOffView.swift`) | yes | ✅ w5-cal | |
 | Week column tap | New appointment at the tapped time (`Week/WeekGridView.swift:95-97`) | yes | ✅ | |
 | Week heading | opens that day in Day mode (`Week/WeekGridView.swift:52`) | yes | ✅ | |
 | Visit block / row | 3.2 Appointment push (`Day/VisitBlock.swift:27`, `Day/VisitListRow.swift:20`) | yes | ✅ | |
 | Visit long-press > Reschedule / Cancel | sheets, only for open visits (`Day/VisitBlock.swift:47-53`) | yes | 🔧 | 51dd3d9 (CA-01). No Message, Mark completed or No-show in the menu for a past visit |
 | Blocked band tap | "Remove this block?" confirmation (`Day/DayTimelineView.swift:97`, `CalendarContentView.swift:41-51`) | partly | 🔧 9a340801 | a block cannot be edited (hours, reason, days), only removed; and only in Day mode (week bands are inert, `Week/WeekGridView.swift:103-108`) (w4-work: a tap on a band (day, list, week) opens Block time on that block: change or remove it) |
-| Accessibility sizes: "Add an appointment" row | New appointment at the first working time (`Day/DayAgendaList.swift:61`, `CalendarContentView.swift:249-252`) | yes | ✅ | |
-| "Prefer a larger view? Open the day view." (week) | Day mode (`CalendarContentView.swift:207`) | yes | ✅ | |
+| Accessibility sizes: free rows (day), "Add an appointment" (week list) | New appointment at the free stretch's first time, or the day's first working time (`Day/DayAgendaList.swift`, `Week/WeekAgendaList.swift`) | yes | ✅ w5-cal | |
+| "Prefer a larger view? Open the day view." (week) | Day mode (`CalendarWeekPage.swift`) | yes | ✅ | |
 | Time-zone notice row | use phone zone / keep / Language and region (`CalendarContentView.swift:107`) | yes | ✅ | |
 | Sync banner | shows what has not reached the server (`CalendarView.swift:29`) | informs | 🔧 | 4abd555; no action from the banner |
-States: loading - three skeletons (`CalendarContentView.swift:126`); error - "Your calendar is not available..." with Try again (`:113`); empty day - text "Nothing booked this day. Tap a free hour..." (`:146`), no button; empty week - nothing (`CalendarViewModel.swift:115` `selectedWeekIsEmpty` and the strings `calendar.empty.title/message` are unused); closed day - info notice "You do not work this day" with no action (`:175`); offline - the calendar is local, the sync banner says what waits.
-Friction: every push away (Appointment) runs `stopListening()` on disappear, which empties the week, and the return shows the skeleton again (`CalendarContentView.swift:56`, `CalendarViewModel.swift:160-168`) - CA-12 still open. A visit with a sync problem or a refused move looks like any other block: the badge part of CA-08 is open. No drag to move (improvement). The visit status is shown by colour wash only on the block; a no-show and a completed visit differ only by colour in the week grid (✅ w5-axf1: both always draw their status symbol, checkmark and triangle; the open statuses with Differentiate Without Color). VoiceOver (🔧 w5-axv): the day reads hour rows, breaks and visits in time order, with "Appointments" and "Free hours" rotors; the week reads each day's heading ("…, 3 appointments, 2 free hours") then its column, with an "Appointments" rotor.
-Copy issues: `calendar.day.empty` says "Tap a free hour" but the hours have no visible affordance (✅ w5-axf1: a "+" on each free working hour; 🔧 w5-japp1 f89e2638: a day with visits now says "Tap a free hour to book it.", `calendar.day.freeHourHint`); `calendar.closed.message` ("You can still add an appointment if you need to") gives no button; the sparkle toolbar item has no visible title (✅ w5-axf1: "This week"). Status 2026-11-26: the "Tap a free hour" hint is drafted for the copywriter and J-app1 (docs/agent-notes/w5-c0.md CP-04).
+States: loading - three skeletons per page (`CalendarSkeleton.swift`; the weeks on each side are read with the shown one); error - "Couldn't open your calendar..." with Try again; empty working day - "Fill this day" card and a dashed "Free all day" block; empty week - "No appointments this week"; day off - neutral view with Book anyway and Change working days (a closed date: "You're closed this day", Change days off); offline - the calendar is local, the sync banner says what waits. (✅ w5-cal, D118)
+Friction: every push away (Appointment) runs `stopListening()` on disappear, which empties the week, and the return shows the skeleton again (`CalendarContentView.swift:56`, `CalendarViewModel.swift:160-168`) - CA-12 still open. A visit with a sync problem or a refused move looks like any other block: the badge part of CA-08 is open. No drag to move (improvement). The visit status is shown by colour wash only on the block; a no-show and a completed visit differ only by colour in the week grid (✅ w5-axf1: both always draw their status symbol, checkmark and triangle; the open statuses with Differentiate Without Color). VoiceOver (🔧 w5-axv, ✅ w5-cal): the day reads hour rows, breaks, free blocks and visits in time order, with "Appointments" and "Free slots" rotors; the week reads each day's heading ("Friday, October 2, 4 clients, free 16:00 to 18:00") then its column, with an "Appointments" rotor; a visit with a note reads "…, Remember, <note>".
+Copy issues: closed by D118 (w5-cal): the hint lines (`calendar.day.empty`, `calendar.day.freeHourHint`, `calendar.closed.message`) and the free-hour "+" are gone; the dashed free blocks, the line under the strip and the day-off view carry the next step.
 
 ### 2.6 This week  (Calendar/WeekGlance/)
-Reached from: Calendar toolbar "This week" (was a sparkle); Home (`AgendaRoute.weekGlance`).
+Reached from: Calendar toolbar ⋯ > This week (D118; was a sparkle, then a toolbar word); Home (`AgendaRoute.weekGlance`).
 Purpose: how full the week is, where the open slots are, who has not come back.
 Next step shown: an open slot row opens New appointment (`WeekGlance/WeekGlanceContent.swift:138`) - ✅
 Taps from Home / appointment / client: 1-2 / - / -
@@ -67,7 +70,7 @@ Friction: only the current week (`WeekGlanceViewModel.swift:41`); on Saturday th
 Copy issues: tile labels are lower-case fragments ("left today", "haven't returned") read as a sentence with the number; check in all locales. Status 2026-11-26: drafted for the copywriter (docs/agent-notes/w5-c0.md CP-04).
 
 ### 6.6 Block time  (Calendar/BlockTime/)
-Reached from: Calendar toolbar ... > Block time (`CalendarContentView.swift:227`); New appointment "Block time instead" (`NewAppointment/NewAppointmentContent.swift:266`).
+Reached from: Calendar toolbar ⋯ > Block time (`CalendarContentView.swift` toolbar); New appointment "Block time instead" (`NewAppointment/NewAppointmentContent.swift:266`).
 Purpose: close time she cannot work, and deal with the visits already booked in it.
 Next step shown: "Block time" / "Block and cancel N visits" (`BlockTime/BlockTimeContent.swift:218-236`) - ✅
 Taps from Home / appointment / client: 3 (Calendar, ..., Block time) / - / -

@@ -73,6 +73,7 @@ Forward push slides in from the trailing edge, back from the leading edge, tab s
 - Error banners: rise 14 pt + fade, 0.28 s.
 - Photo capture: a white flash at 20 % opacity for 0.12 s and `.impact(.medium)`.
 - Before/after slider: handle follows the finger 1:1; on release it settles with `ease(0.3)`; announces its value to VoiceOver.
+- Calendar days and weeks (D118, section 8.5): the content is a row of pages (`PagedScroller`) that follows the finger 1:1 and settles one page at a time with the system's paging; every other change of the day crossfades in place (`MotionChange` `.fade`).
 - Waveform in `Tx-2-Listening`: bars driven by `AVAudioEngine` input level at ≤ 30 fps; with Reduce Motion show a static level meter.
 
 ## 4. Implementation notes (SwiftUI)
@@ -94,7 +95,7 @@ The client web app has the same motion language (CSS custom properties `--ease`,
 | Reduce Motion | No offset/scale animations, no overshoot, no ambient loops, no sheen, no ring. Content appears at once or with a ≤ 0.2 s crossfade. The success check shows drawn. Haptics unaffected. |
 | Reduce Transparency | Solid `surface` instead of materials; no blur. |
 | Low Power Mode | Ambient loops off. |
-| Prefer Cross-Fade Transitions | Every travel becomes a fade (`MotionPolicy.allowsTravel`): the day and week slide, the arrival rise, the bottom bar rise, rows entering from above, rolling digits, the onboarding step slide, the hero sheen, the offline banner drop and the toast drop. Presses, the success pop and the loops stay (nothing travels in them). `-uiCrossFade` (DEBUG). |
+| Prefer Cross-Fade Transitions | Every travel becomes a fade (`MotionPolicy.allowsTravel`): the arrival rise, the bottom bar rise, rows entering from above, rolling digits, the onboarding step slide, the hero sheen, the offline banner drop and the toast drop. Presses, the success pop and the loops stay (nothing travels in them). A swipe of the Calendar's pages still follows her finger (she moves it; nothing moves by itself), and the Calendar's jumps are already fades. `-uiCrossFade` (DEBUG). |
 | Dim Flashing Lights | No capture flash (the haptic stays), `MotionPolicy.allowsFlash`. `-uiDimFlashing` (DEBUG). |
 | Dark appearance | The capture flash is half as bright (10 % white), so the Dark Interface label holds (no bright flash in a common task). |
 | `-uiTesting` | All animations off (DEBUG). |
@@ -107,7 +108,7 @@ Unit-test the pure parts (stagger delay function, phase timing table, "should an
 
 Five additions to the kit, all through the same tokens and `MotionPolicy` (`DesignSystem/Motion/MotionChange.swift` holds
 every decision, pure and tested; the modifiers only read it). Values added to `Motion`: `Duration.change` 0.3 s,
-`Duration.reducedFade` 0.2 s, `Duration.flash` 0.12 s, `slideOffset` 24 pt, `flashOpacity` 0.2. The soft overshoot is
+`Duration.reducedFade` 0.2 s, `Duration.flash` 0.12 s, `flashOpacity` 0.2 (`slideOffset` went with the day slide, D118). The soft overshoot is
 still used only by the success circle.
 
 | Setting | What these additions do |
@@ -160,12 +161,19 @@ with `ease(0.3)` on an end or on the middle when it is within 6 % of an end or 4
 where she left it otherwise.
 
 ### 8.5 Calendar
-Changing the day or the week (arrows, strip, "Today", the date picker) brings the new content in from the side of travel:
-24 pt and a fade in 0.3 s, the old content fades (`DaySlide`, `.motionDaySlide(travel:)`; forward comes from the
-trailing edge, backward from the leading one, so Arabic mirrors through `Directional`; a mode switch has no direction and
-only crossfades). The skeleton to content swap crossfades (0.28 s). The selected-day chip is one indicator that slides
-between the days (`matchedGeometryEffect`, `ease(0.3)`); the "now" line (day and week) glides to its new place each minute; a visit
-that is rescheduled glides to its new slot and a visit whose neighbour left widens (`motionSettle`, `ease(0.3)`, the
-soft overshoot is not used). There is no drag-to-move gesture in the app (moving is the Reschedule sheet), so there is
-nothing to follow the finger; if one is added it must call the same settle. Time-of-day rules and business-zone logic are
-untouched (`docs/agent-notes/fix-reschedule-day.md`): only presentation changed.
+Rewritten 2026-11-28 (D118, `docs/agent-notes/w5-cal.md`). The days (in the week mode, the weeks) are pages of the
+system's paging scroll view (`PagedScroller`, `CalendarPager`): a horizontal swipe follows the finger 1:1, the next
+page is already drawn (its visits too: the weeks on each side are read with the one shown), and on release it settles
+one page with the system's own paging; a swipe taken back changes nothing (`onSettle` acts only once the scroll is
+idle). Each page scrolls vertically on its own, so the two axes never fight. The order of the pages follows the
+reading direction, so Arabic swipes the other way by itself. The header (Day/Week, the week strip, the day's line)
+never moves. Every other change of the day (a day of the strip, Today, the month calendar, a day another tab opens,
+VoiceOver's previous and next, Day or Week) is a jump: the pager is built again on the new page and the two crossfade
+in place (`MotionChange` `.fade`, 0.28 s; 0.2 s with Reduce Motion or Prefer Cross-Fade; none in UI tests), so
+nothing travels across days she did not ask to see. The week strip is a pager of weeks too: swiping it moves a week
+(the same weekday) and the content crossfades; when the day pages into another week the strip glides there with
+`ease(0.3)` (straight there with Reduce Motion). The selected-day indicator still slides between the days
+(`matchedGeometryEffect`, `ease(0.3)`); the "now" line glides each minute; a rescheduled visit glides to its new
+slot and a visit whose neighbour left widens (`motionSettle`). The skeleton to content swap crossfades. `DaySlide`
+and `MotionChange.Kind.slide` are gone. There is no drag-to-move gesture (moving is the Reschedule sheet). Time-of-day
+rules and business-zone logic are untouched (`docs/agent-notes/fix-reschedule-day.md`).
