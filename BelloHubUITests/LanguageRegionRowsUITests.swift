@@ -30,6 +30,9 @@ final class LanguageRegionRowsUITests: XCTestCase {
         // Her region, Italy (not saved: the test never taps Save).
         choose("Itália", from: "languageRegion.regionRow", prefix: "languageRegion.region.", in: app)
         check("languageRegion.regionRow", title: "Região do negócio", in: app, named: "region-Italia")
+        // Italy has at most five zones, so the time zone is the menu row (`MenuRow`), not the pushed list Brazil's
+        // many zones get: both paths keep the title and the zone whole.
+        check("languageRegion.timeZoneMenu", title: "Fuso horário do negócio", in: app, named: "timeZone-Italia")
         check("languageRegion.languageMenu", title: "Idioma", in: app, named: "businessLanguage-Italia")
     }
 
