@@ -49,7 +49,7 @@ struct CredentialEditorSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(action: cancel) { Text("common.cancel") }
+                    Button(role: .cancel, action: cancel)
                         .accessibilityIdentifier("credentialEditor.cancelButton")
                         .keyboardShortcut(.cancelAction)
                 }

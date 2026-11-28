@@ -26,7 +26,7 @@ struct VisitFormStepView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(action: onCancel) { Text("common.close") }
+                    Button(role: .close, action: onCancel)
                         .accessibilityIdentifier("treatmentFlow.register.cancelButton")
                         .keyboardShortcut(.cancelAction)
                 }

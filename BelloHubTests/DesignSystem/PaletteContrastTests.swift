@@ -25,6 +25,8 @@ struct PaletteContrastTests {
         text("ink2 on surface", Palette.ink2, on: Palette.surface),
         text("ink2 on sunken", Palette.ink2, on: Palette.sunken),
         text("onAction on action (primary button)", Palette.onAction, on: Palette.action),
+        text("onDestructive on destructiveFill (final destructive confirmation)", Palette.onDestructive,
+             on: Palette.destructiveFill),
         text("selectionInk on selectionFill (selected chip, day, option)", Palette.selectionInk,
              on: Palette.selectionFill),
         text("onBrandCard on sageFill", Palette.onBrandCard, on: Palette.sageFill),

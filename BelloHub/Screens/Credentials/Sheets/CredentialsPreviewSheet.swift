@@ -39,7 +39,7 @@ struct CredentialsPreviewSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button { dismiss() } label: { Text("credentials.preview.done") }
+                    Button(role: .confirm) { dismiss() }
                         .accessibilityIdentifier("credentialsPreview.doneButton")
                         .keyboardShortcut(.defaultAction)
                 }

@@ -24,7 +24,7 @@ struct PaywallSheet: View {
             PlanView(mode: mode)
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {
-                        Button { dismiss() } label: { Text("common.close") }
+                        Button(role: .close) { dismiss() }
                             .accessibilityIdentifier("paywall.closeButton")
                             .keyboardShortcut(.cancelAction)
                     }

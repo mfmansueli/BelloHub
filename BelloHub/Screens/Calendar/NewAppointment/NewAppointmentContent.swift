@@ -72,10 +72,8 @@ struct NewAppointmentContent: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    // A key, not a String: a String would show "common.cancel" itself.
-                    let cancelTitle: LocalizedStringKey = viewModel.didBook ? "common.close" : "common.cancel"
                     let cancelID = viewModel.didBook ? "newAppointment.closeButton" : "newAppointment.cancelButton"
-                    Button(action: cancel) { Text(cancelTitle) }
+                    Button(role: viewModel.didBook ? .close : .cancel, action: cancel)
                         .accessibilityIdentifier(cancelID)
                         .keyboardShortcut(.cancelAction)
                 }
@@ -310,7 +308,7 @@ extension NewAppointmentContent {
             ServicesView()
                 .toolbar {
                     ToolbarItem(placement: .confirmationAction) {
-                        Button { showsServices = false } label: { Text("common.done") }
+                        Button(role: .confirm) { showsServices = false }
                             .accessibilityIdentifier("newAppointment.services.doneButton")
                             .keyboardShortcut(.defaultAction)
                     }

@@ -43,7 +43,7 @@ struct PhotoCompareSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button { dismiss() } label: { Text("common.done") }
+                    Button(role: .confirm) { dismiss() }
                         .accessibilityIdentifier("photoCompare.done")
                         .keyboardShortcut(.defaultAction)
                 }

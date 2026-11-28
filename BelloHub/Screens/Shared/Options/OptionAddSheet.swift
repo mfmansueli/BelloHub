@@ -47,12 +47,12 @@ struct OptionAddSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button { dismiss() } label: { Text("common.cancel") }
+                    Button(role: .cancel) { dismiss() }
                         .accessibilityIdentifier("optionAdd.cancel")
                         .keyboardShortcut(.cancelAction)
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(action: confirm) { Text("optionAdd.add") }
+                    Button(role: .confirm, action: confirm)
                         .disabled(!OptionNameRules.isValid(text))
                         .accessibilityIdentifier("optionAdd.confirm")
                         .keyboardShortcut(.defaultAction)

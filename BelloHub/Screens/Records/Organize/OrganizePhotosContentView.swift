@@ -24,7 +24,7 @@ struct OrganizePhotosContentView: View {
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .confirmationAction) {
-                        Button { dismiss() } label: { Text("common.done") }
+                        Button(role: .confirm) { dismiss() }
                             .accessibilityIdentifier("organizePhotos.done")
                             .keyboardShortcut(.defaultAction)
                     }

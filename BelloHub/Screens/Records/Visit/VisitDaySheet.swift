@@ -50,7 +50,7 @@ struct VisitDaySheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button { dismiss() } label: { Text("common.cancel") }
+                    Button(role: .cancel) { dismiss() }
                         .accessibilityIdentifier("visitDay.cancel")
                         .keyboardShortcut(.cancelAction)
                 }

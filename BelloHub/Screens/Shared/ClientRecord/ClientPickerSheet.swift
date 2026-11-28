@@ -39,7 +39,7 @@ struct ClientPickerSheet: View {
                 .searchable(text: $query, prompt: Text("clientPicker.search"))
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {
-                        Button { dismiss() } label: { Text("common.cancel") }
+                        Button(role: .cancel) { dismiss() }
                             .accessibilityIdentifier("clientPicker.cancelButton")
                             .keyboardShortcut(.cancelAction)
                     }

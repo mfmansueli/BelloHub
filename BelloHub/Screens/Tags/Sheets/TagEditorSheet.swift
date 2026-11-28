@@ -61,7 +61,7 @@ struct TagEditorSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button { if hasChanges { asksDiscard = true } else { dismiss() } } label: { Text("common.cancel") }
+                    Button(role: .cancel) { if hasChanges { asksDiscard = true } else { dismiss() } }
                         .accessibilityIdentifier("tagEditor.cancelButton")
                         .keyboardShortcut(.cancelAction)
                 }

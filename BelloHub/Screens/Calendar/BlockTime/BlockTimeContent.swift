@@ -50,7 +50,7 @@ struct BlockTimeContent: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button { dismiss() } label: { Text(isDone ? "common.close" : "common.cancel") }
+                    Button(role: isDone ? .close : .cancel) { dismiss() }
                         .accessibilityIdentifier("blockTime.cancelButton")
                         .keyboardShortcut(.cancelAction)
                 }

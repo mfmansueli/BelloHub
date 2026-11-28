@@ -63,7 +63,7 @@ struct PauseSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button { dismiss() } label: { Text("common.cancel") }
+                    Button(role: .cancel) { dismiss() }
                         .accessibilityIdentifier("bookingSettings.pauseSheet.cancelButton")
                         .keyboardShortcut(.cancelAction)
                 }

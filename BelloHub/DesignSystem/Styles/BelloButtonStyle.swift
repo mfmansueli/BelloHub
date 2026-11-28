@@ -5,163 +5,195 @@
 
 import SwiftUI
 
-/// The one button style (docs/08-DESIGN-SYSTEM.md section 6). Screens pick a variant through the static
-/// helpers (`.belloPrimary`, `.belloSecondary`, ...) and never build a style by hand. One primary
-/// action per screen. Pressing scales to 0.97 and gives a light haptic; both respect Reduce Motion
-/// (the system turns haptics off by itself when the user asks).
-struct BelloButtonStyle: ButtonStyle {
+/// The one button style and the single owner of the button hierarchy (D107, BTN-1: the native iOS 26 look). Screens
+/// pick a level through the static helpers (`.belloPrimary`, `.belloSecondary`, ...) and never build a button look by
+/// hand:
+///
+/// 1. **Primary** (`.belloPrimary`): prominent glass (`.glassProminent`) in `Palette.action` with the `onAction` label.
+///    At most one per screen or sheet.
+/// 2. **Secondary** (`.belloSecondary`; `.belloOnHero` on the dark hero): neutral glass (`.glass`), ink label, no border.
+/// 3. **Tertiary** (`.belloTertiary`, full width under a primary; `.belloLink`, compact, inline in a row or a header):
+///    text only in `roseText`, for light actions (See all, Skip, Not now, links).
+/// 4. **Destructive**: `.belloDestructive` is neutral glass with the red label for the first step (the button that
+///    opens the confirmation); `.belloDestructiveConfirm` is the prominent red glass of the final confirmation only.
+///
+/// Chips (`.belloChip(selected:)`) are choices, not actions, and keep their own look.
+///
+/// Why a primitive style wrapping the system's glass styles instead of drawing glass by hand: the system draws the
+/// press, focus and disabled states, the Increase Contrast rim and the interactive glass exactly as Apple's apps do, so
+/// the app gets them for free and keeps getting them when iOS changes. What the system does not give us is added here:
+/// the full-width label that wraps at every text size (never truncated, AX5 included), the 56 pt glove size under
+/// `.controlSize(.large)` (the treatment flow), the measured label colors (the system's white on the brand orange is
+/// 3.9:1), a spinner inside the button while it works (`.buttonLoading(_:)`), the light tap haptic, and an opaque
+/// fallback when Reduce Transparency is on (glass falls back to solid fills measured by `PaletteContrastTests`).
+struct BelloButtonStyle: PrimitiveButtonStyle {
     enum Variant: Equatable {
         case primary
         case secondary
         case tertiary
+        /// The tertiary level sized to its words (at least 44 x 44 pt): a "See all" in a header, a link in a row.
+        case link
+        /// Secondary on the dark hero surface: neutral glass kept dark in both appearances, hero ink label.
         case onHero
+        /// First step of a destructive action: neutral glass, red label.
         case destructive
+        /// Final confirmation of a destructive action: prominent red glass, white label.
+        case destructiveConfirm
         /// Filter chip. `selected` gives it the selection fill, label and ring.
         case chip(selected: Bool)
     }
 
     var variant: Variant = .primary
-    @Environment(\.isEnabled) private var isEnabled
-    @Environment(\.motionPolicy) private var policy
-    @Environment(\.showsButtonShapes) private var showsButtonShapes
-    @Environment(\.differentiatesWithoutColor) private var differentiatesWithoutColor
-    /// `.large` and up give a chip the glove size (the treatment flow sets it, F2-15); the other variants are 56 pt.
-    @Environment(\.controlSize) private var controlSize
 
     func makeBody(configuration: Configuration) -> some View {
-        let isPressed = configuration.isPressed
-        return fitted(label(configuration))
-            .font(font)
-            .foregroundStyle(foreground)
-            .multilineTextAlignment(.center)
-            .padding(.horizontal, horizontalPadding)
-            .frame(maxWidth: isChip ? nil : .infinity, minHeight: height)
-            .background(background, in: shape)
-            .overlay { border }
-            .shadow(color: shadowColor, radius: 10, x: 0, y: 10)
-            .contentShape(shape)
-            .scaleEffect(isPressed && policy.allowsMovement ? Motion.pressScale : 1)
-            .opacity(isPressed && policy.allowsFade ? 0.97 : 1)
-            .animation(policy.allowsMovement ? Motion.ease(Motion.Duration.press) : nil, value: isPressed)
-            .opacity(isEnabled ? 1 : 0.4)
-            .sensoryFeedback(feedback, trigger: isPressed) { _, pressed in pressed }
-    }
-
-    // MARK: - Label
-
-    /// The label, with what two settings add: Show Borders underlines the tertiary variant (the only one with no
-    /// fill or border, so it would read as plain text), and Differentiate Without Color puts a check before the label
-    /// of a selected chip, whose state otherwise rides on its fill and ring color.
-    @ViewBuilder
-    private func label(_ configuration: Configuration) -> some View {
-        if case .chip(selected: true) = variant, differentiatesWithoutColor {
-            HStack(spacing: Spacing.xs) {
-                Image(icon: .check).accessibilityHidden(true)
-                configuration.label
-            }
-        } else {
-            configuration.label.underline(variant == .tertiary && showsButtonShapes)
-        }
-    }
-
-    /// A chip's label keeps one line whenever the room holds it and wraps only when it does not (`OneLineFit`).
-    @ViewBuilder
-    private func fitted(_ content: some View) -> some View {
-        if isChip {
-            OneLineFit { content }
-        } else {
-            content
-        }
-    }
-
-    // MARK: - Metrics
-
-    private var isChip: Bool {
-        if case .chip = variant { return true }
-        return false
-    }
-
-    private var height: CGFloat {
-        guard isChip else { return Spacing.gloveTarget }
-        return controlSize >= .large ? Spacing.gloveTarget : Spacing.touchTarget
-    }
-
-    private var horizontalPadding: CGFloat {
-        isChip ? Spacing.md : Spacing.lg
-    }
-
-    private var shape: AnyShape {
-        isChip ? AnyShape(Capsule()) : AnyShape(RoundedRectangle(cornerRadius: Radius.button, style: .continuous))
-    }
-
-    private var font: TypographyToken {
-        switch variant {
-        case .tertiary: Typography.calloutStrong
-        case .chip: Typography.metaStrong
-        default: Typography.bodyStrong
-        }
-    }
-
-    private var feedback: SensoryFeedback {
-        switch variant {
-        case .chip: .selection
-        case .destructive: .warning
-        default: .impact(weight: .light)
-        }
-    }
-
-    // MARK: - Colors
-
-    private var foreground: Color {
-        switch variant {
-        case .primary: Palette.onAction
-        case .secondary: Palette.ink
-        case .tertiary: Palette.roseText
-        case .onHero: HeroPalette.ink
-        case .destructive: Palette.coralText
-        case .chip(let selected): selected ? Palette.selectionInk : Palette.ink
-        }
-    }
-
-    private var background: Color {
-        switch variant {
-        case .primary: Palette.action
-        case .secondary: Palette.surface
-        case .tertiary: .clear
-        case .onHero: HeroPalette.raised
-        case .destructive: Palette.coralBg
-        case .chip(let selected): selected ? Palette.selectionFill : Palette.surface
-        }
-    }
-
-    @ViewBuilder
-    private var border: some View {
-        switch variant {
-        case .secondary:
-            RoundedRectangle(cornerRadius: Radius.button, style: .continuous)
-                .strokeBorder(Palette.fieldBorder, lineWidth: 1)
-        case .chip(selected: false):
-            Capsule().strokeBorder(Palette.fieldBorder, lineWidth: 1)
-        case .chip(selected: true):
-            // Why a ring: the selection fill is only 1.4:1 against the page in light, so the 1.5 pt ring in the label
-            // color is what makes the selected state perceivable (WCAG 1.4.11).
-            Capsule().strokeBorder(Palette.selectionInk, lineWidth: 1.5)
-        default:
-            EmptyView()
-        }
-    }
-
-    private var shadowColor: Color {
-        // A soft lift in the neutral shadow tint; the old graphite at 50 % was heavy under a sage fill.
-        variant == .primary && isEnabled ? Elevation.tint.opacity(0.22) : .clear
+        StyledButton(configuration: configuration, variant: variant)
     }
 }
 
-extension ButtonStyle where Self == BelloButtonStyle {
+extension PrimitiveButtonStyle where Self == BelloButtonStyle {
     static var belloPrimary: BelloButtonStyle { BelloButtonStyle(variant: .primary) }
     static var belloSecondary: BelloButtonStyle { BelloButtonStyle(variant: .secondary) }
     static var belloTertiary: BelloButtonStyle { BelloButtonStyle(variant: .tertiary) }
+    static var belloLink: BelloButtonStyle { BelloButtonStyle(variant: .link) }
     static var belloOnHero: BelloButtonStyle { BelloButtonStyle(variant: .onHero) }
     static var belloDestructive: BelloButtonStyle { BelloButtonStyle(variant: .destructive) }
+    static var belloDestructiveConfirm: BelloButtonStyle { BelloButtonStyle(variant: .destructiveConfirm) }
     static func belloChip(selected: Bool) -> BelloButtonStyle { BelloButtonStyle(variant: .chip(selected: selected)) }
+}
+
+// MARK: - Styled button
+
+extension BelloButtonStyle {
+    /// The button a variant draws. A view, not the style itself, so it can read the environment and keep the tap count
+    /// the haptic follows.
+    struct StyledButton: View {
+        let configuration: Configuration
+        let variant: Variant
+
+        @State private var taps = 0
+        @Environment(\.isEnabled) private var isEnabled
+        @Environment(\.controlSize) private var controlSize
+        @Environment(\.reducesTransparency) private var reduceTransparency
+        @Environment(\.belloButtonLoading) private var isLoading
+
+        var body: some View {
+            switch variant {
+            case .chip(let selected):
+                Button(role: configuration.role, action: tap) { configuration.label }
+                    .buttonStyle(ChipStyle(selected: selected))
+            case .tertiary, .link:
+                Button(role: configuration.role, action: tap) { label }
+                    .buttonStyle(TextStyle())
+            default:
+                glass
+            }
+        }
+
+        // MARK: - Glass levels
+
+        @ViewBuilder
+        private var glass: some View {
+            let button = Button(role: configuration.role, action: tap) { label }
+                .allowsHitTesting(!isLoading)
+                .controlSize(controlSize >= .large ? .extraLarge : .large)
+                .buttonBorderShape(.capsule)
+            if reduceTransparency {
+                button.buttonStyle(SolidStyle(fill: solidFill, border: solidBorder))
+            } else if isProminent {
+                button.buttonStyle(.glassProminent).tint(prominentTint)
+            } else if variant == .onHero {
+                // Glass takes its look from what is behind it and from the appearance; the hero is dark in both
+                // appearances, so the glass is kept dark too and the white hero ink stays readable on it.
+                button.buttonStyle(.glass).environment(\.colorScheme, .dark)
+            } else {
+                button.buttonStyle(.glass)
+            }
+        }
+
+        /// The label every level shares: full width, centered, wrapping instead of truncating at the large text sizes,
+        /// the level's measured color, and a spinner over it while the action runs (the words stay for VoiceOver).
+        private var label: some View {
+            configuration.label
+                .font(font)
+                .foregroundStyle(isLoading ? AnyShapeStyle(.clear) : AnyShapeStyle(foreground))
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(minWidth: minLabelWidth, maxWidth: variant == .link ? nil : .infinity, minHeight: minLabelHeight)
+                .overlay {
+                    if isLoading { ProgressView().tint(foreground) }
+                }
+                // A spinner a screen puts in the label itself takes the label color, never the fill's tint.
+                .tint(foreground)
+        }
+
+        private func tap() {
+            guard !isLoading else { return }
+            taps += 1
+            configuration.trigger()
+        }
+
+        // MARK: - Metrics
+
+        private var isProminent: Bool {
+            variant == .primary || variant == .destructiveConfirm
+        }
+
+        /// The tertiary text button keeps the 56 pt row it always had under a primary; the glass levels get their
+        /// height from the system's `.large` / `.extraLarge` sizes (`BelloButtonStyleTests` measures 44 pt and up,
+        /// 56 pt and up for the glove size).
+        private var minLabelHeight: CGFloat? {
+            switch variant {
+            case .tertiary: Spacing.gloveTarget
+            case .link: Spacing.touchTarget
+            default: nil
+            }
+        }
+
+        private var minLabelWidth: CGFloat? {
+            variant == .link ? Spacing.touchTarget : nil
+        }
+
+        private var font: TypographyToken {
+            switch variant {
+            case .tertiary: Typography.calloutStrong
+            case .link: Typography.metaStrong
+            default: Typography.bodyStrong
+            }
+        }
+
+        // MARK: - Colors
+
+        private var foreground: Color {
+            switch variant {
+            case .primary: Palette.onAction
+            case .secondary, .chip: Palette.ink
+            case .tertiary, .link: Palette.roseText
+            case .onHero: HeroPalette.ink
+            case .destructive: Palette.coralText
+            case .destructiveConfirm: Palette.onDestructive
+            }
+        }
+
+        private var prominentTint: Color {
+            variant == .destructiveConfirm ? Palette.destructiveFill : Palette.action
+        }
+
+        /// Reduce Transparency: the glass levels become opaque fills, each pair measured by the contrast tests.
+        private var solidFill: Color {
+            switch variant {
+            case .primary: Palette.action
+            case .destructiveConfirm: Palette.destructiveFill
+            case .onHero: HeroPalette.raised
+            default: Palette.surface
+            }
+        }
+
+        /// A surface-colored button on the page needs its edge drawn to be seen (3:1, WCAG 1.4.11).
+        private var solidBorder: Color? {
+            switch variant {
+            case .secondary, .destructive: Palette.fieldBorder
+            default: nil
+            }
+        }
+    }
 }

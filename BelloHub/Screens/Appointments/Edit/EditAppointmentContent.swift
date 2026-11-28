@@ -56,13 +56,13 @@ struct EditAppointmentContent: View {
     @ToolbarContentBuilder
     private var toolbar: some ToolbarContent {
         ToolbarItem(placement: .cancellationAction) {
-            Button { dismiss() } label: { Text("common.cancel") }
+            Button(role: .cancel) { dismiss() }
                 .accessibilityIdentifier("appointmentEdit.cancelButton")
                 .keyboardShortcut(.cancelAction)
         }
         if viewModel.phase == .editing {
             ToolbarItem(placement: .confirmationAction) {
-                Button { viewModel.save() } label: { Text("appointmentEdit.save") }
+                Button(role: .confirm) { viewModel.save() }
                     .disabled(!viewModel.canSave)
                     .accessibilityIdentifier("appointmentEdit.saveButton")
                     .keyboardShortcut(.defaultAction)

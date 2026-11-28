@@ -31,7 +31,7 @@ struct MessageClientContentView: View {
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {
-                        Button { dismiss() } label: { Text("common.close") }
+                        Button(role: .close) { dismiss() }
                             .accessibilityIdentifier("messageClient.closeButton")
                             .keyboardShortcut(.cancelAction)
                     }

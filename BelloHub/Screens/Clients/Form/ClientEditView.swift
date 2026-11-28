@@ -69,12 +69,12 @@ struct ClientEditView: View {
             .toolbarVisibility(.hidden, for: .tabBar)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(action: cancel) { Text("common.cancel") }
+                    Button(role: .cancel, action: cancel)
                         .accessibilityIdentifier("clientEdit.cancelButton")
                         .keyboardShortcut(.cancelAction)
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button { viewModel.save() } label: { Text("clientForm.save") }
+                    Button(role: .confirm) { viewModel.save() }
                         .disabled(!viewModel.canSave)
                         .accessibilityIdentifier("clientEdit.saveButton")
                         .keyboardShortcut(.defaultAction)

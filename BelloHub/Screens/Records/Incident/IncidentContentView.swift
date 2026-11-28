@@ -33,7 +33,7 @@ struct IncidentContentView: View {
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {
-                        Button { dismiss() } label: { Text("common.close") }
+                        Button(role: .close) { dismiss() }
                             .accessibilityIdentifier("incident.closeButton")
                             .keyboardShortcut(.cancelAction)
                     }

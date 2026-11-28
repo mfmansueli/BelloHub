@@ -45,12 +45,12 @@ struct FieldServicesSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button { dismiss() } label: { Text("common.cancel") }
+                    Button(role: .cancel) { dismiss() }
                         .accessibilityIdentifier("recordTemplate.services.cancel")
                         .keyboardShortcut(.cancelAction)
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button { save() } label: { Text("recordTemplate.services.save") }
+                    Button(role: .confirm) { save() }
                         .accessibilityIdentifier("recordTemplate.services.save")
                         .keyboardShortcut(.defaultAction)
                 }

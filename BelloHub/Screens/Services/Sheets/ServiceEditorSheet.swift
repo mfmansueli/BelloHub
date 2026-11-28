@@ -62,7 +62,7 @@ struct ServiceEditorSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(action: cancel) { Text("common.cancel") }
+                    Button(role: .cancel, action: cancel)
                         .accessibilityIdentifier("serviceEditor.cancelButton")
                         .keyboardShortcut(.cancelAction)
                 }

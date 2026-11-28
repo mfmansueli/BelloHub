@@ -41,7 +41,7 @@ struct RestoreKeySheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button { dismiss() } label: { Text("common.cancel") }
+                    Button(role: .cancel) { dismiss() }
                         .accessibilityIdentifier("restoreKey.cancelButton")
                         .keyboardShortcut(.cancelAction)
                 }
