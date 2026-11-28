@@ -148,5 +148,19 @@ Branch `flow/w5-pick` (worktree `.claude/worktrees/w5-pick`). Never pushed, neve
 - `CreateAndDeleteUITests` follow-up reminder case and `HomeAuditUITests` (they tap `followUps.action.*`, ids unchanged): not run.
 - Follow-up cards with several actions (Mark as sent + Book) at large text sizes: no screenshot.
 - `check-warnings.sh` (device and Release) and the Full plan: not run.
-- Observation, not changed: a day opens scrolled to its first hour (or an hour before now), so on an empty or closed day
-  the notice and "Add an appointment" start hidden under the pinned header until she scrolls up.
+
+## Empty or closed day: the next step in view (2026-11-28)
+
+`CalendarDayLayout.opening(now:isToday:)` (Support, pure, one owner with `showsNextStepAbove` for "the button shows
+above the hours") opens an empty or closed day at the top of the scroll content (`calendar.top`), so the closed notice
+or "Nothing booked this day" and "Add an appointment" sit right under the pinned header; a day with visits keeps an hour
+before now today, otherwise its first visit. It runs on the first load, on a new day and on Day/Week.
+
+| Item | How | Result |
+|---|---|---|
+| Opening rule: empty, closed (with or without a visit), visits today / another day / before the hours, only a cancelled visit | `CalendarDayLayoutOpeningTests` (4) | 4/4 pass |
+| Closed day (today, Saturday, as the tab opens) and empty working day (Friday, picked on the strip): notice and Add whole between the header and the tab bar without scrolling; Add opens New appointment | `CalendarUITests.testAnEmptyOrClosedDayOpensWithAddInViewAndAddOpensNewAppointment` + two screenshots | pass; both screenshots seen |
+| The other calendar flows (book from a free hour, reschedule, blocks, week, moved visits across zones) | `CalendarUITests` (7) | 7/7 pass |
+
+Not verified: accessibility text sizes (the header scrolls with the content there; the day opens at the very top) and
+week mode (unchanged: it does not scroll on its own).
