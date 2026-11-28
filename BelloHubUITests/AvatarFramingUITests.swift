@@ -81,7 +81,15 @@ final class AvatarFramingUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 8), "no Home")
         app.tab(4).tap()
         app.tapButton("more.profileCard.photo")
-        XCTAssertTrue(app.buttons["more.profileCard.photo.adjust"].waitToExist(timeout: 5), "no Adjust framing")
+        let adjust = app.buttons["more.profileCard.photo.adjust"]
+        XCTAssertTrue(adjust.waitToExist(timeout: 5), "no Adjust framing")
+        // The menu grows in from the circle; a screenshot taken before it settles is a blur.
+        var frame = CGRect.null
+        _ = waitUntil {
+            let now = adjust.frame
+            defer { frame = now }
+            return now == frame
+        }
     }
 
     private func openFraming(_ app: XCUIApplication) -> XCUIElement {
