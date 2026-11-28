@@ -15,10 +15,11 @@ import SwiftUI
 /// The first child is the control, the rest are the measured words (give them `.hidden()`); with a width offered the
 /// control takes all of it, as a segmented control does.
 struct SegmentFitLayout: Layout {
-    /// The room iOS 26 keeps on each side of a segment's word: the control's own fitted width is the widest word plus
-    /// 9 pt on each side, times the number of segments (measured, `SegmentedChoiceRowTests`). The word itself is cut
-    /// only a few points later, so keeping the fitted width also keeps the words clear of the segment's edges.
-    static let wordInset: CGFloat = 9
+    /// The room kept on each side of a segment's word. iOS 26 cuts a word once it comes within about 3.7 pt of its
+    /// segment's edges, and its own fitted width keeps 9 pt (both measured, `SegmentedChoiceRowTests`). 6 pt keeps
+    /// every word clear of the edge and of the chosen segment's glass, Bold Text included, while the four English
+    /// sections still fit a 375 pt iPhone ("Documents" needs 356 pt at 9 pt, 332 pt at 6 pt).
+    static let wordInset: CGFloat = 6
 
     /// The narrowest width at which every word of these one-line widths fits its segment whole. The segments share the
     /// width equally, so the widest word decides. Widths round up: a word of 60.2 pt never gets 60.

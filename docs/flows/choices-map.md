@@ -5,7 +5,7 @@ Every place in the app where she chooses something, measured against the owner's
 
 1. **Grows, single** → one `ChoiceLink` row → pushed list (search from 8, "New …" first, returns on pick).
 2. **Grows, multi** → pushed list with ✓ and Done, a summary in the row ("A + B" / "3 tags"), "New …" first.
-3. **2–3 peer options** → segmented.
+3. **2–4 short peer options** → segmented (`SegmentedChoiceRow`), only while every word fits whole in its segment; otherwise the menu row (SEG-1, D113).
 4. **4–7 fixed options** → the inline menu on the row (`MenuRow`).
 5. **Yes/no** → toggle.
 6. **Chips** only for filters and one-tap quick picks (client and follow-up filters, free time slots, minutes late,
@@ -54,7 +54,8 @@ row in the same commit that changes the screen.
 | Edit appointment | add-ons | multi | grows | a switch per add-on | row → multi list | done | yes | yes | |
 | Block time | days | multi | 14 dates | chips + date range | same | already right | n.a. | n.a. | quick picks |
 | Block time | reason | single | fixed 6 | chips | `MenuRow` with None | done | n.a. | n.a. | |
-| Block time | scope | single | 2 | segmented | same | already right | n.a. | n.a. | |
+| Block time | scope | single | 2 | segmented | `SegmentedChoiceRow` (menu row when a word does not fit, SEG-1) | done | n.a. | n.a. | |
+| Calendar | Day / Week | single | 2 | segmented | `SegmentedChoiceRow` (menu row when a word does not fit, SEG-1) | done | n.a. | n.a. | |
 | Running late | minutes | single | fixed 5 | chips | same | already right | n.a. | n.a. | quick pick |
 
 ## Visit / treatment flow
@@ -65,6 +66,7 @@ row in the same commit that changes the screen.
 | Visit details | date and time | – | – | date picker | same | already right | n.a. | n.a. | |
 | Visit form | products used | multi | grows | field + suggestion chips + "+ Add" | row → multi list with search | done | yes (New product, saved) | yes | answer still stored as lines |
 | Visit form | template field options | single / multi | grows | chips | chips up to 6 with "+ Add"; above 6 row → list | done | yes (saved to her template) | yes (list swipe; up to 6 chips: Record fields → the field) | `TreatmentChoiceLayout.chipLimit`; a field with choices keeps two |
+| Add option sheet | only this time / save to reuse | single | 2 | segmented | `SegmentedChoiceRow` (menu row when a word does not fit, SEG-1) | done | n.a. | n.a. | menu row on a 375 pt iPhone in tr |
 | Visit form | saved quick answers | multi | grows | chips | same 6 rule | done | yes | yes (list swipe; management: Record fields → Suggested answers, Personalization) | |
 | Visit form | yes/no fields | single | 3 states | chips | same | already right | n.a. | n.a. | yes / no / not answered: a toggle would lose "not answered" |
 | Visit form | result | single | fixed 4 | chips | `MenuRow` with "Not recorded" | done | n.a. | n.a. | review screen too |
@@ -80,18 +82,20 @@ row in the same commit that changes the screen.
 |---|---|---|---|---|---|---|---|---|---|
 | New / Edit client | tags | multi | grows | open chips + "New tag" chip | Tags row → multi list | done | yes (New tag) | yes ("on N clients" confirm) | management: Tags |
 | Clients list | filter | single | grows | chips | same | already right | n.a. | n.a. | a filter (rule 6) |
-| Client record | section | single | 4 | segmented (menu at AX sizes) | same | already right | n.a. | n.a. | |
+| Client record | section | single | 4 | segmented (menu at AX sizes) | `SegmentedChoiceRow` (menu row when a word does not fit, SEG-1) | done | n.a. | n.a. | menu row on a 375 pt iPhone in pt, es, de |
+| Export record | copy for (the client / a health professional) | single | 2 | segmented | `SegmentedChoiceRow` (menu row when a word does not fit, SEG-1) | done | n.a. | n.a. | menu row on a 375 pt iPhone in de, it, fr |
 | Client knowledge | allergies, sensitivities, preferences, requests | multi | grows | chips + "+ Add" | per list a row → multi list | done | yes (New …, saved to her list) | yes (list swipe; management: Personalization) | |
 | Photos | kind filter | single | fixed | chips | same | already right | n.a. | n.a. | a filter |
 | Photos / timeline | Compare, Fill in | – | actions | chips | buttons | done | n.a. | n.a. | rule 7 |
+| Photos / compare | side by side / slider | single | 2 | segmented | `SegmentedChoiceRow` (menu row when a word does not fit, SEG-1) | done | n.a. | n.a. | record and compare sheet |
 | Treatment plan | service | single | grows | menu | row → list ("No service") | done | yes | yes | |
 | Treatment plan | sessions, interval | – | numbers | steppers | same | already right | n.a. | n.a. | |
 | Consent | kind | single | fixed 5 | chips | `MenuRow` | done | n.a. | n.a. | |
 | Consent | signed | yes/no | 2 | toggle | same | already right | n.a. | n.a. | |
 | Consent | linked visit | single | grows | menu | row → list ("No visit") | done | n.a. | n.a. | |
-| Patch test | hours, result | single | fixed 3 | chips | segmented (menu at AX sizes) | done | n.a. | n.a. | |
+| Patch test | hours, result | single | fixed 3 | chips | segmented (`SegmentedChoiceRow`; menu row when a word does not fit, SEG-1) | done | n.a. | n.a. | result: menu row on a 375 pt iPhone in de, it, fr, id |
 | Incident | linked visit | single | grows | `MenuRow` | row → list | done | n.a. | n.a. | |
-| Incident | severity | single | fixed 3 | chips | segmented (`SegmentedChoiceRow`; menu at AX sizes) | done | n.a. | n.a. | none chosen for her (CLI-05) |
+| Incident | severity | single | fixed 3 | chips | segmented (`SegmentedChoiceRow`; menu row when a word does not fit, SEG-1) | done | n.a. | n.a. | none chosen for her (CLI-05) |
 | Incident | affected area | single, optional | fixed 5 | chips | `MenuRow` with None | done | n.a. | n.a. | |
 | Incident | symptoms, what she did | multi | fixed 5 / 4 | chips | same | already right | n.a. | n.a. | fixed multi up to six: one-tap quick picks (rule 6) |
 | Health | answered form | single | few | menu | `MenuRow` | done | n.a. | n.a. | |
@@ -104,7 +108,7 @@ row in the same commit that changes the screen.
 |---|---|---|---|---|---|---|---|---|---|
 | Booking rules | start times, buffer, notice, window | single | fixed | `MenuPickerRow` | same | already right | n.a. | n.a. | |
 | Cancel policy | free window, grace, reschedule times | single | fixed 4–5 | chips | `MenuRow` | done | n.a. | n.a. | |
-| No-show policy | counting period | single | 3 | chips | segmented | done | n.a. | n.a. | |
+| No-show policy | counting period | single | 3 | chips | segmented (`SegmentedChoiceRow`, SEG-1) | done | n.a. | n.a. | |
 | Policies | which policy | single | 2–3 | `ChoiceCard`s | same | already right | n.a. | n.a. | |
 | Booking preview | service previewed | single | grows | menu | row → list | done | n.a. (only picks the sample) | n.a. | |
 | Where you work | country | single | ~250 | `MenuRow` | row → searchable list | done | n.a. | n.a. | |
@@ -126,7 +130,8 @@ row in the same commit that changes the screen.
 | Language and region | page languages | multi | 14 | 14 switches | row → multi list; her language always on | done | n.a. | n.a. | |
 | Language and region | currency | single | 18 | menu | row → list | done | n.a. | n.a. | |
 | Language and region | time zone | single | the region's zones | menu | row → list above 5, menu up to 5 | done | n.a. | n.a. | |
-| Language and region | client term, week start, clock | single | fixed | menus | same | already right | n.a. | n.a. | |
+| Language and region | client term | single | fixed | menus | same | already right | n.a. | n.a. | |
+| Language and region | week start, clock | single | 3, 2 | segmented | `SegmentedChoiceRow` (menu row when a word does not fit, SEG-1) | done | n.a. | n.a. | segments in every language on a 375 pt iPhone (pt-BR "segunda-feira" needs 297 of 303 pt) |
 | Message a client (both sheets) | quick reply | single | grows | open cards / chips | "Quick reply" row → list with a text preview | done | yes (New reply, saved) | yes | management: Quick replies |
 | Quick reply editor | insert variable | – | fixed | chips | same | already right | n.a. | n.a. | quick pick |
 | Privacy, notifications, personalization, plan | toggles, fixed menus | – | fixed | toggles / menus | same | already right | n.a. | n.a. | |

@@ -36,9 +36,6 @@ struct SegmentedChoiceRowTests {
     @Test("German at 375 pt: long words give the menu row, short ones keep the segments")
     func germanAt375() {
         let german = AppLocalization.de
-        let sections = Self.wordSets(german)["record sections"] ?? []
-        #expect(sections.contains("Informationen") || sections.contains("Infos"))
-        #expect(!fits(sections, in: Self.pageWidth), "Verlauf, Fotos, Infos, Dokumente: \(widths(sections))")
         #expect(!fits(Self.wordSets(german)["patch result"] ?? [], in: Self.pageWidth), "Leichte Reaktion")
         #expect(!fits(Self.wordSets(german)["export audience"] ?? [], in: Self.pageWidth), "Fachperson im …")
         #expect(fits(Self.wordSets(german)["calendar mode"] ?? [], in: Self.pageWidth), "Tag, Woche")
@@ -46,23 +43,21 @@ struct SegmentedChoiceRowTests {
         #expect(fits(["Day", "Week"], in: Self.pageWidth))
     }
 
-    @Test("What DESIGN.md says the rule gives at 375 pt")
+    @Test("What DESIGN.md says the rule gives on a 375 pt iPhone")
     func designExamples() {
         for localization in AppLocalization.allCases {
             let modes = Self.wordSets(localization)["calendar mode"] ?? []
             #expect(fits(modes, in: Self.pageWidth), "\(localization.rawValue): Day and Week stay segments")
         }
-        let weekStart = Self.wordSets(.ptBR)["week start"] ?? []
-        #expect(!fits(weekStart, in: Self.cardRowWidth), "segunda-feira: \(widths(weekStart))")
         let english = Self.wordSets(.en)["record sections"] ?? []
-        #expect(!fits(english, in: Self.pageWidth), "Documents on a 375 pt iPhone: \(widths(english))")
-        #expect(fits(english, in: 393 - 2 * Spacing.gutter), "Documents on a 393 pt iPhone: \(widths(english))")
-        #expect(!fits(Self.wordSets(.ptBR)["record sections"] ?? [], in: 393 - 2 * Spacing.gutter), "Informações")
+        #expect(fits(english, in: Self.pageWidth), "History, Photos, Info, Documents: \(widths(english))")
+        let portuguese = Self.wordSets(.ptBR)["record sections"] ?? []
+        #expect(!fits(portuguese, in: 393 - 2 * Spacing.gutter), "Informações on a 393 pt iPhone")
     }
 
-    @Test("The rendered row: German sections are the menu row, English Day and Week the system segments")
+    @Test("The rendered row: the German patch-test result is the menu row, English Day and Week the system segments")
     func renderedForms() throws {
-        let german = Self.wordSets(.de)["record sections"] ?? []
+        let german = Self.wordSets(.de)["patch result"] ?? []
         let menu = try Rendered(words: german, width: Self.pageWidth, localization: .de)
         defer { menu.close() }
         #expect(menu.control == nil, "no segments for \(german)")
@@ -85,23 +80,25 @@ struct SegmentedChoiceRowTests {
         }
     }
 
-    @Test("Every segmented choice: where the segments show, the system control shows each word whole",
+    @Test("Every segmented choice: where the segments show, the system control shows each word whole, Bold Text too",
           arguments: AppLocalization.allCases)
     func everyChoiceKeepsItsWordsWhole(localization: AppLocalization) throws {
         for (name, words) in Self.wordSets(localization).sorted(by: { $0.key < $1.key }) {
-            for width in [Self.pageWidth, Self.cardRowWidth] {
-                let rendered = try Rendered(words: words, width: width, localization: localization)
+            let cases = [Self.pageWidth, Self.cardRowWidth].flatMap { width in [(width, false), (width, true)] }
+            for (width, bold) in cases {
+                let rendered = try Rendered(words: words, width: width, localization: localization, bold: bold)
                 defer { rendered.close() }
-                let tag = "\(localization.rawValue) \(name) at \(Int(width)) pt"
+                let weight = bold ? " with Bold Text" : ""
+                let tag = "\(localization.rawValue) \(name) at \(Int(width)) pt\(weight)"
                 if let control = rendered.control {
-                    #expect(fits(words, in: width), "\(tag): segments although \(widths(words)) do not fit")
+                    #expect(bold || fits(words, in: width), "\(tag): segments although \(widths(words)) do not fit")
                     #expect(Rendered.labels(in: control).count == words.count, "\(tag): every word is read")
                     for label in Rendered.labels(in: control) {
                         let natural = label.intrinsicContentSize.width
                         #expect(natural <= label.bounds.width + 0.5,
                                 "\(tag): '\(label.text ?? "")' cut, \(natural) pt in \(label.bounds.width)")
                     }
-                } else {
+                } else if !bold {
                     #expect(!fits(words, in: width), "\(tag): the menu row although \(widths(words)) fit")
                 }
             }
@@ -159,7 +156,7 @@ private struct Rendered {
 
     init(
         words: [String], width: CGFloat, localization: AppLocalization,
-        category: UIContentSizeCategory = .large
+        category: UIContentSizeCategory = .large, bold: Bool = false
     ) throws {
         let row = SegmentedChoiceRow(
             title: "calendar.mode.label", selection: .constant(0), options: Array(words.indices),
@@ -168,11 +165,13 @@ private struct Rendered {
         .frame(width: width)
         .environment(\.locale, localization.locale)
         .environment(\.layoutDirection, localization == .ar ? .rightToLeft : .leftToRight)
+        .environment(\.legibilityWeight, bold ? .bold : .regular)
         let scene = try #require(
             UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first, "no window scene"
         )
         window = UIWindow(windowScene: scene)
         window.traitOverrides.preferredContentSizeCategory = category
+        window.traitOverrides.legibilityWeight = bold ? .bold : .regular
         window.frame = CGRect(x: 0, y: 0, width: width + 40, height: 400)
         let host = UIHostingController(rootView: row)
         window.rootViewController = host

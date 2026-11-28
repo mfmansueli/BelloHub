@@ -43,7 +43,11 @@ final class MotionUITests: XCTestCase {
         // Back again, then a tap on a day of the strip.
         app.tapButton("calendar.previousButton")
         XCTAssertTrue(waitUntil { self.selectedDayLabel(app) == first }, "the previous day did not come back")
-        let strip = app.elements(prefix: "calendar.stripDay.").allElementsBoundByIndex.last
+        // A day other than the selected one: on the strip's last day (a Saturday, with Sunday first) the last day
+        // of the strip is the selected one, and tapping it changes nothing.
+        let strip = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "identifier BEGINSWITH 'calendar.stripDay.' AND selected == false"))
+            .allElementsBoundByIndex.last
         strip?.tap()
         XCTAssertTrue(waitUntil { self.selectedDayLabel(app) != first }, "a day of the strip was not selected")
         XCTAssertNotEqual(second, nil)
