@@ -12,6 +12,8 @@ enum ServicesToast: CaseIterable {
     case deleted
     /// Deleted, and the visits still to come that used it stay booked with its name.
     case deletedVisitsStay
+    /// A category deleted (PICK-2): its row leaves the Categories list; its services stay, with no category.
+    case categoryDeleted
 
     var message: String {
         switch self {
@@ -22,6 +24,10 @@ enum ServicesToast: CaseIterable {
         case .deletedVisitsStay:
             String(interface: LocalizedStringResource(
                 "toast.services.deletedVisitsStay", defaultValue: "Service deleted · booked visits stay"
+            ))
+        case .categoryDeleted:
+            String(interface: LocalizedStringResource(
+                "toast.services.categoryDeleted", defaultValue: "Category deleted"
             ))
         }
     }

@@ -239,6 +239,64 @@ final class ServicesViewModel {
         }
     }
 
+    // MARK: - Categories
+
+    /// Her categories in the order they first appear (`ServiceRules.categories`): the rows of the Categories screen.
+    var categories: [String] { ServiceRules.categories(among: services) }
+
+    /// How many of her services are in `category`: a row of the Categories screen and "N services will have no
+    /// category".
+    func serviceCount(in category: String) -> Int {
+        ServiceCategoryRules.count(of: category, among: services)
+    }
+
+    /// Renames `category` on every service in it, in one write (PICK-2). A name of another category (of `names`,
+    /// her categories by default) joins the two under that one's spelling. Returns the name the category has now; nil
+    /// when nothing changed (an empty or identical name, or a write that failed, which says so). A category only the
+    /// service form knows yet has no service to rewrite, so it is renamed without a write.
+    @discardableResult
+    func renameCategory(_ category: String, to raw: String, among names: [String]? = nil) async -> String? {
+        guard let name = ServiceCategoryRules.newName(renaming: category, to: raw, among: names ?? categories)
+        else { return nil }
+        let changed = ServiceCategoryRules.renaming(category, to: name, among: services)
+        let written = await writeCategoryChange(changed) { [weak self] in
+            _ = await self?.renameCategory(category, to: raw, among: names)
+        }
+        return written ? name : nil
+    }
+
+    /// Deletes `category`: its services stay, with no category, written together. Returns whether it was done. She
+    /// confirmed it first, so the toast has no Undo.
+    @discardableResult
+    func deleteCategory(_ category: String) async -> Bool {
+        let changed = ServiceCategoryRules.clearing(category, among: services)
+        let written = await writeCategoryChange(changed) { [weak self] in _ = await self?.deleteCategory(category) }
+        if written { toasts?.show(ServicesToast.categoryDeleted.message) }
+        return written
+    }
+
+    /// Writes the services a category change touched, in one write, and shows them once the vault confirms. Nothing
+    /// to write is a success.
+    private func writeCategoryChange(
+        _ changed: [Service], retry: @escaping @MainActor () async -> Void
+    ) async -> Bool {
+        guard !changed.isEmpty else { return true }
+        guard let repository else {
+            saveErrorMessage = Self.saveFailure
+            return false
+        }
+        saveErrorMessage = nil
+        do {
+            try await repository.save(changed)
+            let ids = Set(changed.map(\.id))
+            services = ServiceRules.ordered(services.filter { !ids.contains($0.id) } + changed)
+            return true
+        } catch {
+            report(retry: retry)
+            return false
+        }
+    }
+
     /// A change from the list failed: a problem toast whose Try again repeats it (the notice above the list in
     /// previews and older tests, where there is no toast service).
     private func report(retry: @escaping @MainActor () async -> Void) {

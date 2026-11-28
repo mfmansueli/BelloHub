@@ -36,21 +36,8 @@ struct ServicesContentView: View {
             .sheet(item: $editor) { mode in
                 ServiceEditorSheet(mode: mode, viewModel: viewModel, formatters: formatters)
             }
-            .deletionDialog(
-                $pendingDeletion,
-                title: { service in
-                    Text(spoken: LocalizedStringResource(
-                        "services.delete.title", defaultValue: "Delete “\(service.name)”?"
-                    ), locale: locale)
-                },
-                message: { service in
-                    ServiceDeletionText.message(
-                        upcoming: viewModel.upcomingVisitCount(for: service),
-                        waiting: viewModel.waitingCount(for: service),
-                        upcomingUnknown: viewModel.upcomingVisitsUnknown, locale: locale
-                    )
-                },
-                confirm: DeletionConfirm(title: "services.delete.confirm", identifier: "services.deleteConfirmButton"),
+            .serviceDeletionDialog(
+                $pendingDeletion, viewModel: viewModel, identifier: "services.deleteConfirmButton",
                 onConfirm: { service in Task { await viewModel.delete(service) } }
             )
     }
@@ -172,10 +159,21 @@ struct ServicesContentView: View {
 
     // MARK: - The other two screens
 
-    /// Add-ons and products, reached from here as in the prototype (and products from More as well). Each is a row of
+    /// Her categories (PICK-2: renamed and deleted there, made in the service form), once she has a service; then
+    /// add-ons and products, reached from here as in the prototype (and products from More as well). Each is a row of
     /// the list with its own link: two links inside one row would both fire on a tap.
     private var otherScreens: some View {
         Section {
+            if !viewModel.services.isEmpty {
+                NavigationLink { ServiceCategoriesView(viewModel: viewModel) } label: {
+                    linkRow(
+                        icon: .tag, title: Text("services.link.categories"),
+                        subtitle: Text("services.link.categories.subtitle")
+                    )
+                }
+                .listRowBackground(Palette.surface)
+                .accessibilityIdentifier("services.categoriesLink")
+            }
             NavigationLink { AddOnsView() } label: {
                 linkRow(
                     icon: .sparkle, title: Text("services.link.addOns"), subtitle: Text("services.link.addOns.subtitle")

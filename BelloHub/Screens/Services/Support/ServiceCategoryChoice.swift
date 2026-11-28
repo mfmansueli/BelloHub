@@ -5,9 +5,10 @@
 
 import Foundation
 
-/// The service form's category list (D108): what "New category" does with the name she typed, and which row of the
-/// list carries the check mark. A category is the same one ignoring case and accents, as `ServiceRules.categories`
-/// reads them, so typing "facial" when "Facial" exists chooses "Facial" instead of adding a twin. Pure.
+/// The service form's category list (D108): what "New category" does with the name she typed, which row of the
+/// list carries the check mark, and what the list and the form hold after she renames or deletes a category there
+/// (PICK-2). A category is the same one ignoring case and accents (`ServiceCategoryRules.isSame`), so typing
+/// "facial" when "Facial" exists chooses "Facial" instead of adding a twin. Pure.
 enum ServiceCategoryChoice {
     /// The list after adding `raw` and the category the form takes: the new name at the end, or the existing one it
     /// matches. Nil for a name that is empty once cleaned.
@@ -20,8 +21,25 @@ enum ServiceCategoryChoice {
 
     /// The row of `categories` that `current` names, ignoring case and accents; nil when it names none of them.
     static func chosen(_ current: String, among categories: [String]) -> String? {
-        let key = OnboardingRules.comparisonKey(OnboardingRules.cleaned(current))
-        guard !key.isEmpty else { return nil }
-        return categories.first { OnboardingRules.comparisonKey(OnboardingRules.cleaned($0)) == key }
+        categories.first { ServiceCategoryRules.isSame($0, current) }
+    }
+
+    /// The list after `category` became `newName`: the new name in its place, once (a rename onto another of her
+    /// categories leaves one row of the two).
+    static func renaming(_ category: String, to newName: String, in categories: [String]) -> [String] {
+        var seen: Set<String> = []
+        return categories.map { ServiceCategoryRules.isSame($0, category) ? newName : $0 }
+            .filter { seen.insert(ServiceCategoryRules.key($0)).inserted }
+    }
+
+    /// The list without `category`.
+    static func removing(_ category: String, from categories: [String]) -> [String] {
+        categories.filter { !ServiceCategoryRules.isSame($0, category) }
+    }
+
+    /// The form's category after `category` became `replacement` (a new name, or "" once deleted): the
+    /// replacement when the form was in it, the form's own otherwise.
+    static func current(_ current: String, after category: String, becomes replacement: String) -> String {
+        ServiceCategoryRules.isSame(current, category) ? replacement : current
     }
 }

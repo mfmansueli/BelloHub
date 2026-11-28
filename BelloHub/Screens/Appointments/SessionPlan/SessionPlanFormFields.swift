@@ -11,6 +11,8 @@ struct SessionPlanFormFields: View {
     @Bindable var viewModel: SessionPlanViewModel
     /// "New service" on the pushed list (D108).
     @State private var addsService = false
+    /// Edit or Delete asked on a row of the service list (PICK-2).
+    @State private var serviceRequest: CatalogChoiceRequest?
     @Environment(\.locale) private var locale
 
     var body: some View {
@@ -58,13 +60,19 @@ struct SessionPlanFormFields: View {
     private var serviceList: some View {
         ChoiceListView(
             title: LocalizedStringResource("newAppointment.serviceList.title", defaultValue: "Choose service"),
-            options: viewModel.services.map { ChoiceOption(id: $0.id, title: $0.name) },
+            options: viewModel.services.map { ChoiceOption(id: $0.id, title: $0.name, isEditable: true) },
             selection: .single(serviceSelection),
             idPrefix: "sessionPlan.service",
             noneTitle: LocalizedStringResource("sessionPlan.service.none").resolved(in: locale),
             addTitle: "newAppointment.service.new",
-            onAdd: { addsService = true }
+            onAdd: { addsService = true },
+            onEdit: { serviceRequest = .edit($0) },
+            onDelete: { serviceRequest = .delete($0) }
         )
+        // Read again after an edit or a deletion: a chosen service that is gone goes back to "No service".
+        .serviceChoiceActions($serviceRequest, idPrefix: "sessionPlan.service") {
+            Task { await viewModel.servicesDidChange() }
+        }
     }
 
     private var serviceSelection: Binding<UUID?> {

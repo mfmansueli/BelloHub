@@ -6,14 +6,18 @@
 import SwiftUI
 
 /// What the visit is (D108): one card of rows. Service and Add-ons push their lists ("New service" and "New add-on"
-/// first, a new one comes back chosen); the visit type, three fixed options, is the native menu; the total duration
-/// closes the card.
+/// first, a new one comes back chosen; her own rows offer Edit and Delete, PICK-2); the visit type, three fixed
+/// options, is the native menu; the total duration closes the card.
 struct NewAppointmentServiceCard: View {
     @Bindable var viewModel: NewAppointmentViewModel
     let formatters: Formatters
     let onNewService: () -> Void
     let onNewAddOn: () -> Void
 
+    /// Edit or Delete asked on a row of the service list (PICK-2).
+    @State private var serviceRequest: CatalogChoiceRequest?
+    /// Edit or Delete asked on a row of the add-on list (PICK-2).
+    @State private var addOnRequest: CatalogChoiceRequest?
     @Environment(\.locale) private var locale
 
     var body: some View {
@@ -75,7 +79,10 @@ struct NewAppointmentServiceCard: View {
         ChoiceListView(
             title: LocalizedStringResource("newAppointment.serviceList.title", defaultValue: "Choose service"),
             options: viewModel.services.map {
-                ChoiceOption(id: $0.id, title: $0.name, subtitle: formatters.duration(minutes: $0.durationMinutes))
+                ChoiceOption(
+                    id: $0.id, title: $0.name, subtitle: formatters.duration(minutes: $0.durationMinutes),
+                    isEditable: true
+                )
             },
             selection: .single(Binding(
                 get: { viewModel.serviceID },
@@ -89,15 +96,23 @@ struct NewAppointmentServiceCard: View {
             emptyMessage: "newAppointment.serviceList.empty.message",
             isLoading: !viewModel.hasLoaded,
             errorMessage: viewModel.errorMessage,
-            retry: viewModel.load
+            retry: viewModel.load,
+            onEdit: { serviceRequest = .edit($0) },
+            onDelete: { serviceRequest = .delete($0) }
         )
+        // Read again after an edit or a deletion: a chosen service that is gone or switched off is dropped.
+        .serviceChoiceActions($serviceRequest, idPrefix: "newAppointment.service") {
+            Task { await viewModel.servicesDidChange() }
+        }
     }
 
     private var addOnList: some View {
         ChoiceListView(
             title: LocalizedStringResource("newAppointment.section.addOns"),
             options: viewModel.addOns.map {
-                ChoiceOption(id: $0.id, title: $0.name, subtitle: "+ \(formatters.minutes($0.minutes))")
+                ChoiceOption(
+                    id: $0.id, title: $0.name, subtitle: "+ \(formatters.minutes($0.minutes))", isEditable: true
+                )
             },
             selection: .multiple(Binding(get: { viewModel.addOnIDs }, set: { viewModel.setAddOns($0) })),
             idPrefix: "newAppointment.addOn",
@@ -105,7 +120,13 @@ struct NewAppointmentServiceCard: View {
             onAdd: onNewAddOn,
             isLoading: !viewModel.hasLoaded,
             errorMessage: viewModel.errorMessage,
-            retry: viewModel.load
+            retry: viewModel.load,
+            onEdit: { addOnRequest = .edit($0) },
+            onDelete: { addOnRequest = .delete($0) }
         )
+        // Read again after an edit or a deletion: an add-on that is gone or switched off leaves the visit.
+        .addOnChoiceActions($addOnRequest, idPrefix: "newAppointment.addOn") {
+            Task { await viewModel.addOnsDidChange() }
+        }
     }
 }

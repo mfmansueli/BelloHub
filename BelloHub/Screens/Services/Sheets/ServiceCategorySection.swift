@@ -8,11 +8,13 @@ import SwiftUI
 /// The category of the service (D108): one row with the chosen category that pushes the list of the ones she uses
 /// (`ServiceCategoryList`), "New category" first. The category is optional, so the list starts with "None". A new
 /// name joins her categories at once and comes back chosen; it is kept with the service when she saves, which is
-/// where her categories live (`ServiceRules.categories`), so every later form lists it.
+/// where her categories live (`ServiceRules.categories`), so every later form lists it. Renaming or deleting one
+/// there rewrites her services through the ViewModel first (PICK-2); the list and this form follow once it is stored.
 struct ServiceCategorySection: View {
     @Binding var draft: ServiceDraft
     /// The categories she uses, plus any she named in this form.
     @Binding var categories: [String]
+    let viewModel: ServicesViewModel
 
     var body: some View {
         ChoiceLink(
@@ -21,7 +23,10 @@ struct ServiceCategorySection: View {
             placeholder: LocalizedStringResource("choice.none", defaultValue: "None"),
             identifier: "serviceEditor.categoryRow"
         ) {
-            ServiceCategoryList(categories: categories, selection: selection, onCreate: create)
+            ServiceCategoryList(
+                categories: categories, selection: selection, onCreate: create,
+                serviceCount: viewModel.serviceCount(in:), onRename: rename, onDelete: delete
+            )
         }
         .belloCard(cornerRadius: Radius.tile)
     }
@@ -37,5 +42,21 @@ struct ServiceCategorySection: View {
         guard let added = ServiceCategoryChoice.adding(name, to: categories) else { return }
         categories = added.categories
         draft.category = added.chosen
+    }
+
+    private func rename(_ category: String, to raw: String) {
+        Task {
+            guard let name = await viewModel.renameCategory(category, to: raw, among: categories) else { return }
+            categories = ServiceCategoryChoice.renaming(category, to: name, in: categories)
+            draft.category = ServiceCategoryChoice.current(draft.category, after: category, becomes: name)
+        }
+    }
+
+    private func delete(_ category: String) {
+        Task {
+            guard await viewModel.deleteCategory(category) else { return }
+            categories = ServiceCategoryChoice.removing(category, from: categories)
+            draft.category = ServiceCategoryChoice.current(draft.category, after: category, becomes: "")
+        }
     }
 }
