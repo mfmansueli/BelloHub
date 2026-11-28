@@ -34,8 +34,8 @@ struct SecondaryTextFitTests {
         "onb.about.subtitle", "onb.firstService.subtitle", "onb.profession.subtitle", "organizePhotos.intro",
         "personalization.intro", "plan.sameFeatures", "plan.subtitle", "products.subtitle", "quickReplies.subtitle",
         "recordHistory.correction.intro", "recordHistory.edit.intro", "recoveryKey.subtitle", "restoreKey.subtitle",
-        "reuseVisit.intro", "runningLate.subtitle", "sessionPlan.subtitle", "visitDay.intro", "visitDay.introLocked",
-        "waitlist.subtitle", "waitlist.subtitle.none"
+        "reuseVisit.intro", "runningLate.subtitle", "serviceCategories.subtitle", "sessionPlan.subtitle",
+        "visitDay.intro", "visitDay.introLocked", "waitlist.subtitle", "waitlist.subtitle.none"
     ]
 
     @Test("Screen intros and section subtitles hold one line", arguments: AppLocalization.allCases)
