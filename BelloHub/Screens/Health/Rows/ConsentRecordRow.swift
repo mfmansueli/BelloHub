@@ -7,32 +7,25 @@ import SwiftUI
 
 /// One consent record: her label (or the kind's title), signed or not as a chip with a word (never color alone),
 /// the date, and whether a note or a document is kept with it. Tapping it opens the record. One element for
-/// VoiceOver, with a hint that says what the tap does. At accessibility sizes the chip drops under the text.
+/// VoiceOver, with a hint that says what the tap does. The chip sits under the text (`ListRowContent`, ROW-1).
 struct ConsentRecordRow: View {
     let record: ConsentRecord
     let formatters: Formatters
     let identifier: String
     let action: () -> Void
-    @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.locale) private var locale
 
     var body: some View {
         Button(action: action) {
-            HStack(spacing: Spacing.row) {
-                if typeSize.isAccessibilitySize {
-                    VStack(alignment: .leading, spacing: Spacing.sm) {
-                        summary
-                        chip
-                    }
-                } else {
-                    summary
-                    Spacer(minLength: Spacing.sm)
-                    chip
+            ListRowContent(
+                title: Text(verbatim: record.displayLabel(kindTitle: text(record.kind.title))), accessories: [.chevron]
+            ) {
+                Text(spoken: detail, locale: locale)
+                if !extras.isEmpty {
+                    Text(verbatim: extras).font(Typography.footnote)
                 }
-                Image(icon: .forward)
-                    .iconFont(13, weight: .semibold)
-                    .foregroundStyle(Palette.ink3)
-                    .accessibilityHidden(true)
+            } badges: {
+                chip
             }
             .padding(Spacing.md)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -45,17 +38,6 @@ struct ConsentRecordRow: View {
     }
 
     // MARK: - Parts
-
-    private var summary: some View {
-        VStack(alignment: .leading, spacing: Spacing.xxs) {
-            Text(verbatim: record.displayLabel(kindTitle: text(record.kind.title)))
-                .font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-            Text(spoken: detail, locale: locale).font(Typography.meta).foregroundStyle(Palette.ink2)
-            if !extras.isEmpty {
-                Text(verbatim: extras).font(Typography.footnote).foregroundStyle(Palette.ink2)
-            }
-        }
-    }
 
     @ViewBuilder
     private var chip: some View {

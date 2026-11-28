@@ -120,13 +120,10 @@ struct IncidentDetailContentView: View {
     }
 
     private func header(_ incident: Incident) -> some View {
-        HStack(alignment: .firstTextBaseline, spacing: Spacing.row) {
-            VStack(alignment: .leading, spacing: Spacing.xxs) {
-                Text(verbatim: viewModel.client?.name ?? "").font(Typography.subtitle).foregroundStyle(Palette.ink)
-                Text(verbatim: formatters.dateTime(incident.occurredAt))
-                    .font(Typography.meta).foregroundStyle(Palette.ink2)
-            }
-            Spacer(minLength: Spacing.sm)
+        // The severity under the name and the time, never beside them (ROW-1).
+        ListRowContent(title: Text(verbatim: viewModel.client?.name ?? ""), titleFont: Typography.subtitle) {
+            Text(verbatim: formatters.dateTime(incident.occurredAt))
+        } badges: {
             IncidentSeverityChip(severity: incident.severity)
         }
         .accessibilityElement(children: .combine)
