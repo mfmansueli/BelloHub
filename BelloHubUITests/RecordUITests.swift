@@ -71,9 +71,12 @@ final class RecordUITests: XCTestCase {
         app.tapButton("incidentDetail.editButton")
         XCTAssertTrue(app.element("incidentDetail.editForm").waitToExist(timeout: 5))
         app.typeIntoNote(" on the left cheek", identifier: "incidentDetail.edit.whatField")
+        app.selectSegment(2, in: "incidentDetail.edit.severityPicker") // severe
         app.tapButton("incidentDetail.edit.saveButton")
         XCTAssertTrue(app.element("incidentDetail.what").waitToExist(timeout: 10))
         XCTAssertTrue(app.element("incidentDetail.what").label.contains("left cheek"))
+        let header = app.element("incidentDetail.header")
+        XCTAssertTrue(header.label.contains("Severe"), "the new severity was not kept: \(header.label)")
         XCTAssertTrue(app.keyboards.firstMatch.waitToVanish(timeout: 5), "the keyboard stays after Save")
         let toggle = app.switches["incidentDetail.followUpToggle"]
         XCTAssertEqual(toggle.value as? String, "1")
@@ -117,6 +120,7 @@ final class RecordUITests: XCTestCase {
         audience.buttons.element(boundBy: 0).tap()
         XCTAssertFalse(notes.isEnabled)
         XCTAssertEqual(notes.value as? String, "0")
+        app.selectSegment(1, in: "exportRecord.periodPicker") // the last 12 months
 
         app.tapButton("exportRecord.exportButton")
         XCTAssertTrue(app.element("exportRecord.ready").waitToExist(timeout: 20))

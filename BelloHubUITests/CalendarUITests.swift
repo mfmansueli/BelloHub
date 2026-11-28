@@ -75,6 +75,21 @@ final class CalendarUITests: XCTestCase {
 
     /// AX-F1: the week grid's blocks answer in at least 24 pt on both sides (F1-02, WCAG 2.5.8), visits that overlap
     /// included, and the toolbar's way to This week is a word, not a lone sparkle.
+    /// WORK-25 and D108 rule 7: a day with no visits offers "Add an appointment" as a button (an action, not a chip),
+    /// and it opens New appointment on that day.
+    func testAnEmptyDayOffersAddThatOpensNewAppointment() {
+        let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
+        XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 10))
+        app.openCalendarTab()
+        let add = app.buttons["calendar.day.addButton"]
+        XCTAssertTrue(add.waitToExist(timeout: 5), "an empty day has no Add an appointment")
+        app.scrollAboveBottomBar(add)
+        add.tap()
+        XCTAssertTrue(
+            app.element("newAppointment.confirmButton").waitToExist(timeout: 5), "New appointment did not open"
+        )
+    }
+
     func testWeekBlocksAreAtLeast24PointsAndThisWeekHasATitle() {
         let app = XCUIApplication.launchedForUITests(
             arguments: ["-uiSeed", "clients", "-uiCalendar", "-uiCalendarVisits"]

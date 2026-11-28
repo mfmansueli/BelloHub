@@ -85,10 +85,12 @@ struct ExportRecordContentView: View {
                 audience
                 clientCard
                 includes
-                ChoiceChips(
-                    title: "exportRecord.period", options: ExportPeriod.allCases,
-                    isSelected: { viewModel.options.period == $0 }, label: { $0.title.resolved(in: locale) },
-                    identifier: { "exportRecord.period.\($0.rawValue)" }, onSelect: { viewModel.options.period = $0 }
+                // Two peers (D108 rule 3).
+                SegmentedChoiceRow(
+                    title: "exportRecord.period",
+                    selection: Binding(get: { viewModel.options.period }, set: { viewModel.options.period = $0 }),
+                    options: ExportPeriod.allCases, label: { $0.title.resolved(in: locale) },
+                    identifier: "exportRecord.periodPicker"
                 )
                 FooterNote(text: "exportRecord.footer", icon: .lock)
             }

@@ -159,11 +159,12 @@ struct IncidentDetailContentView: View {
     private var editForm: some View {
         if let draft = viewModel.editDraft {
             VStack(alignment: .leading, spacing: Spacing.lg) {
-                ChoiceChips(
-                    title: "incident.severity", options: IncidentSeverity.allCases,
-                    isSelected: { draft.severity == $0 }, label: { $0.title.resolved(in: locale) },
-                    identifier: { "incidentDetail.edit.severity.\($0.rawValue)" },
-                    onSelect: { viewModel.editDraft?.severity = $0 }
+                // Three peers (D108 rule 3), as on the incident form.
+                SegmentedChoiceRow(
+                    title: "incident.severity",
+                    selection: Binding(get: { draft.severity }, set: { viewModel.editDraft?.severity = $0 }),
+                    options: IncidentSeverity.allCases, label: { $0.title.resolved(in: locale) },
+                    identifier: "incidentDetail.edit.severityPicker"
                 )
                 BelloNoteField(
                     title: Text("incident.what"), text: draftText(\.what), isSensitive: true,

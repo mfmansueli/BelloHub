@@ -175,7 +175,8 @@ struct CalendarContentView: View {
         Button { agendaSheet = .newAppointment(clientID: nil, startsAt: addTime(on: day)) } label: {
             Label { Text("calendar.day.add") } icon: { Image(icon: .plus) }
         }
-        .buttonStyle(.belloChip(selected: false))
+        // An action, so a button, never a chip (D108 rule 7).
+        .buttonStyle(.belloSecondary)
         .padding(.horizontal, Spacing.gutter)
         .accessibilityIdentifier("calendar.day.addButton")
     }
