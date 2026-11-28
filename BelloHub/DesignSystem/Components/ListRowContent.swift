@@ -23,7 +23,8 @@ import SwiftUI
 struct ListRowContent<Leading: View, Details: View, Badges: View>: View {
     /// What may sit at the end of a row: short in every language, never a word.
     enum Accessory {
-        /// A time, a price or a duration in digits ("10:30", "€45"), `bodyStrong` `ink`.
+        /// A time, a price, a duration or a short count phrase in digits ("10:30", "€45", "3 of 8"), `bodyStrong`
+        /// `ink`.
         case figure(String)
         /// A count in a small capsule (Home's rows).
         case count(String)
@@ -109,6 +110,7 @@ struct ListRowContent<Leading: View, Details: View, Badges: View>: View {
                 .font(Typography.bodyStrong)
                 .foregroundStyle(Palette.ink)
                 .fixedSize()
+                .motionNumber(text)
         case .count(let text):
             Text(verbatim: text)
                 .font(Typography.metaStrong)

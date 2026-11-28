@@ -167,17 +167,13 @@ struct WeekGlanceContent: View {
             .weekday(.abbreviated).month(.abbreviated).day())
         return Button { navigation?.openCalendar(on: row.day) } label: {
             VStack(alignment: .leading, spacing: Spacing.sm) {
-                HStack {
-                    Text(verbatim: name).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
+                // "Today" under the day, never beside it; the count and the chevron at the end (ROW-1).
+                ListRowContent(title: Text(verbatim: name), accessories: [.figure(label), .chevron]) {
+                    EmptyView()
+                } badges: {
                     if row.isToday {
                         Text("weekGlance.today").font(Typography.footnoteStrong).foregroundStyle(Palette.roseDeepText)
                     }
-                    Spacer(minLength: Spacing.sm)
-                    Text(verbatim: label).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                        .motionNumber(label)
-                    Image(icon: .forward).iconFont(13, weight: .semibold)
-                        .foregroundStyle(Palette.ink3).flipsForRightToLeftLayoutDirection(true)
-                        .accessibilityHidden(true)
                 }
                 ProgressView(value: row.fraction).tint(Palette.sage).accessibilityHidden(true)
                     .motionSettle(row.fraction)

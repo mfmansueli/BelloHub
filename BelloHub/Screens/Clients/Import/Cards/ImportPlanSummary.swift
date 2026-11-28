@@ -14,7 +14,6 @@ struct ImportPlanSummary: View {
     let limit: Int
 
     @Environment(\.locale) private var locale
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.row) {
@@ -47,22 +46,12 @@ struct ImportPlanSummary: View {
 
     // MARK: - Parts
 
-    /// One figure: the label on the leading side, the number on the trailing side; stacked at accessibility sizes so a
-    /// long German label never squeezes the number.
+    /// One figure: the label and the number side by side only while both fit whole, otherwise the number under the
+    /// label (`LabelValueLayout`, ROW-1), so a long German label never squeezes the number or itself.
     private func figure(_ label: LocalizedStringKey, value: String, identifier: String) -> some View {
-        Group {
-            if dynamicTypeSize.isAccessibilitySize {
-                VStack(alignment: .leading, spacing: Spacing.xxs) {
-                    figureLabel(label)
-                    figureValue(value)
-                }
-            } else {
-                HStack(alignment: .firstTextBaseline, spacing: Spacing.sm) {
-                    figureLabel(label)
-                    Spacer(minLength: Spacing.sm)
-                    figureValue(value)
-                }
-            }
+        LabelValueLayout(spacing: Spacing.sm) {
+            figureLabel(label)
+            figureValue(value)
         }
         .padding(.horizontal, Spacing.md)
         .padding(.vertical, Spacing.row)

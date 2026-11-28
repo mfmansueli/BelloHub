@@ -111,21 +111,17 @@ struct RunningLateContentView: View {
     private func row(_ recipient: RunningLateViewModel.Recipient) -> some View {
         let formatters = viewModel.business.formatters(displayLocale: locale)
         let isOpened = viewModel.opened.contains(recipient.id)
-        return HStack(spacing: Spacing.row) {
+        // Tell and Reschedule under the name, never in a column beside it (ROW-1).
+        return ListRowContent(title: Text(verbatim: recipient.client.name)) {
             PhotoAvatar(name: recipient.client.name, ownerID: recipient.client.id, size: 44)
-            VStack(alignment: .leading, spacing: Spacing.xxs) {
-                Text(verbatim: recipient.client.name).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                Text(
-                    spoken: "\(formatters.time(recipient.appointment.startsAt)) · " + recipient.appointment.serviceName,
-                    locale: locale
-                )
-                    .font(Typography.meta).foregroundStyle(Palette.ink2)
-            }
-            Spacer(minLength: Spacing.sm)
-            VStack(alignment: .trailing, spacing: 0) {
-                tellButton(recipient, isOpened: isOpened)
-                if viewModel.showsLongWaitHint { rescheduleButton(recipient) }
-            }
+        } details: {
+            Text(
+                spoken: "\(formatters.time(recipient.appointment.startsAt)) · " + recipient.appointment.serviceName,
+                locale: locale
+            )
+        } badges: {
+            tellButton(recipient, isOpened: isOpened)
+            if viewModel.showsLongWaitHint { rescheduleButton(recipient) }
         }
         .padding(.horizontal, Spacing.md)
         .padding(.vertical, Spacing.sm)

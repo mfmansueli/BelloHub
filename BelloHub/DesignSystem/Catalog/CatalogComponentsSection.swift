@@ -65,9 +65,8 @@ struct CatalogComponentsSection: View {
     private var hero: some View {
         HeroCard(isAnimated: true) {
             VStack(alignment: .leading, spacing: Spacing.row) {
-                HStack {
+                LabelValueLayout {
                     Text("catalog.sample.nextUp").font(Typography.meta).foregroundStyle(HeroPalette.ink2)
-                    Spacer()
                     Text(verbatim: "11:30").font(Typography.moment).foregroundStyle(HeroPalette.ink)
                 }
                 HStack(spacing: Spacing.row) {
@@ -84,10 +83,12 @@ struct CatalogComponentsSection: View {
     }
 
     private func row(_ name: String, status: StatusStyle, label: LocalizedStringKey) -> some View {
-        HStack(spacing: Spacing.row) {
+        // The app's row (ROW-1): the chip under the name.
+        ListRowContent(title: Text(verbatim: name)) {
             Avatar(name: name, id: name)
-            Text(verbatim: name).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-            Spacer(minLength: Spacing.sm)
+        } details: {
+            EmptyView()
+        } badges: {
             StatusChip(label: label, style: status)
         }
         .padding(Spacing.md)

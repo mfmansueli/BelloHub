@@ -46,7 +46,7 @@ struct FittingLayoutTests {
         #expect(size(of: row, width: 300).width == 300)
     }
 
-    @Test("Right to left: the first child sits at the right edge, side by side and stacked (ROW-1)",
+    @Test("Right to left: the first child sits at the row's right edge, side by side and stacked (ROW-1)",
           arguments: [CGFloat(300), 150])
     func rowRightToLeft(width: CGFloat) throws {
         let probe = LayoutProbe()
@@ -54,12 +54,12 @@ struct FittingLayoutTests {
             box().probe("first", in: probe)
             box().probe("second", in: probe)
         }
-        // Leading is the right edge in Arabic.
-        probe.render(row.frame(maxWidth: .infinity, alignment: .leading).environment(\.layoutDirection, .rightToLeft),
-                     width: width)
+        // Measured against the row itself: where the row sits is its container's alignment, not the row's rule.
+        probe.render(row.probe("row", in: probe).environment(\.layoutDirection, .rightToLeft), width: width)
         let first = try #require(probe.frames["first"])
         let second = try #require(probe.frames["second"])
-        #expect(abs(first.maxX - width) < 0.5)
+        let bounds = try #require(probe.frames["row"])
+        #expect(abs(first.maxX - bounds.maxX) < 0.5)
         #expect(first.minX >= second.maxX || first.maxY <= second.minY)
     }
 

@@ -29,14 +29,11 @@ struct WelcomePreviewCards: View {
     }
 
     private func row(name: String, service: LocalizedStringKey, time: String) -> some View {
-        HStack(spacing: Spacing.row) {
+        // The app's own row (ROW-1): the time at the end, the service under the name.
+        ListRowContent(title: Text(verbatim: name), accessories: [.figure(time)]) {
             Avatar(name: name, id: name, size: 40)
-            VStack(alignment: .leading, spacing: 0) {
-                Text(verbatim: name).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                Text(service).font(Typography.footnote).foregroundStyle(Palette.ink2)
-            }
-            Spacer(minLength: 0)
-            Text(verbatim: time).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
+        } details: {
+            Text(service).font(Typography.footnote)
         }
     }
 

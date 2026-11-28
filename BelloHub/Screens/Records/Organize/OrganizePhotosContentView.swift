@@ -64,13 +64,12 @@ struct OrganizePhotosContentView: View {
     }
 
     private func row(_ photo: Photo) -> some View {
-        HStack(spacing: Spacing.row) {
+        // "Place in a visit" under the photo's words, never beside them (ROW-1).
+        ListRowContent(title: Text(photo.kind.title)) {
             RecordThumbnail(photo: photo, size: 64, load: viewModel.thumbnail(for:))
-            VStack(alignment: .leading, spacing: Spacing.xxs) {
-                Text(photo.kind.title).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                Text(verbatim: formatters.shortDate(photo.takenAt)).font(Typography.meta).foregroundStyle(Palette.ink2)
-            }
-            Spacer(minLength: Spacing.sm)
+        } details: {
+            Text(verbatim: formatters.shortDate(photo.takenAt))
+        } badges: {
             Menu {
                 ForEach(viewModel.visits) { visit in
                     Button { viewModel.link(photo, to: visit) } label: {

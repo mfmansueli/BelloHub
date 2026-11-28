@@ -130,15 +130,11 @@ struct NoShowHistoryContentView: View {
     private func row(_ entry: NoShowHistoryEntry) -> some View {
         let formatters = viewModel.business.formatters(displayLocale: locale)
         return VStack(alignment: .leading, spacing: Spacing.sm) {
-            HStack(alignment: .firstTextBaseline, spacing: Spacing.row) {
-                VStack(alignment: .leading, spacing: Spacing.xxs) {
-                    Text(verbatim: formatters.shortDate(entry.startsAt))
-                        .font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                    Text(verbatim: entry.serviceName).font(Typography.meta).foregroundStyle(Palette.ink2)
-                    Text(entry.kind == .noShow ? "noShowHistory.kind.noShow" : "noShowHistory.kind.lateCancel")
-                        .font(Typography.meta).foregroundStyle(Palette.ink2)
-                }
-                Spacer(minLength: Spacing.sm)
+            // Where it stands under the visit, never beside it (ROW-1): "Nicht gezählt" is long.
+            ListRowContent(title: Text(verbatim: formatters.shortDate(entry.startsAt))) {
+                Text(verbatim: entry.serviceName)
+                Text(entry.kind == .noShow ? "noShowHistory.kind.noShow" : "noShowHistory.kind.lateCancel")
+            } badges: {
                 standing(entry.standing)
             }
             if entry.canForgive {

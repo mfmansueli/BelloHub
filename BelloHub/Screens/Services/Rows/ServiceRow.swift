@@ -13,7 +13,6 @@ struct ServiceRow: View {
     let formatters: Formatters
 
     @Environment(\.locale) private var locale
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
@@ -31,31 +30,26 @@ struct ServiceRow: View {
 
     // MARK: - Parts
 
-    /// At the accessibility sizes the price moves under the name instead of squeezing it.
-    @ViewBuilder
+    /// The name and the price side by side only while both fit whole; otherwise the price under the name
+    /// (`LabelValueLayout`, ROW-1): "On request" or "Sesuai permintaan" squeezed a long name at the default size.
     private var titleLine: some View {
-        if dynamicTypeSize.isAccessibilitySize {
-            VStack(alignment: .leading, spacing: Spacing.xxs) {
-                name
-                price
-            }
-        } else {
-            HStack(alignment: .firstTextBaseline, spacing: Spacing.sm) {
-                name
-                Spacer(minLength: Spacing.sm)
-                price
-            }
+        LabelValueLayout(spacing: Spacing.sm) {
+            name
+            price
         }
     }
 
     private var name: some View {
-        Text(verbatim: service.name).font(Typography.bodyStrong).foregroundStyle(Palette.ink).layoutPriority(1)
+        Text(verbatim: service.name).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
+            .fixedSize(horizontal: false, vertical: true)
     }
 
     @ViewBuilder
     private var price: some View {
         if let text = priceText {
             text.font(Typography.bodyStrong).foregroundStyle(Palette.ink)
+                .multilineTextAlignment(.leading)
+                .fixedSize(horizontal: false, vertical: true)
         }
     }
 

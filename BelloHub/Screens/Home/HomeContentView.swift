@@ -247,11 +247,12 @@ struct HomeContentView: View {
 
     private func restOfToday(_ digest: AgendaDigest, now: Date) -> some View {
         VStack(alignment: .leading, spacing: 0) {
-            HStack(alignment: .firstTextBaseline) {
+            // The title and the count share the line only while both fit whole (ROW-1).
+            LabelValueLayout(spacing: Spacing.row) {
                 Text("home.rest.title")
                     .font(Typography.section).foregroundStyle(Palette.ink)
+                    .fixedSize(horizontal: false, vertical: true)
                     .accessibilityAddTraits(.isHeader)
-                Spacer(minLength: Spacing.row)
                 Text(LocalizedStringResource("home.rest.left", defaultValue: "\(restLeft(digest)) left")
                     .localized(in: locale))
                     .font(Typography.metaStrong).foregroundStyle(Palette.roseDeepText)

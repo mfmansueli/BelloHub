@@ -80,12 +80,13 @@ struct ConsentsCard: View {
     // MARK: - Parts
 
     private var header: some View {
-        HStack(alignment: .firstTextBaseline) {
+        // The title and the count share the line only while both fit whole (ROW-1).
+        LabelValueLayout(spacing: Spacing.row) {
             Text(folder.title)
                 .font(Typography.section)
                 .foregroundStyle(Palette.ink)
+                .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
-            Spacer(minLength: Spacing.row)
             if !consents.isEmpty {
                 Text(spoken: LocalizedStringResource(
                     "health.consent.count", defaultValue: "\(consents.count) records"
