@@ -9,7 +9,8 @@ import Foundation
 /// What `-uiCalendar` adds before the app starts: a working week of every day from 09:00 to 18:00 with no breaks, so
 /// whatever day and hour a UI test runs there is a free hour to tap and a day with free times to move a visit to.
 /// `-uiCalendarVisits` adds two clients, three visits (two of them overlapping, to draw columns) and a block, relative
-/// to today, so the audit walks a calendar with something in it.
+/// to today, so the audit walks a calendar with something in it; Camila's last visit, a month ago, left a note to
+/// remember, so her visits carry "Remember" (D118).
 /// It goes straight to the vault and does not depend on `-uiSeed` (which brings the clients and the services of the
 /// workspace). DEBUG only.
 enum CalendarUITestSeeding {
@@ -56,6 +57,12 @@ enum CalendarUITestSeeding {
         let julia = Client(name: "Julia Mendes", createdAt: now)
         _ = try? await repository.save(camila)
         _ = try? await repository.save(julia)
+        let monthAgo = now.addingTimeInterval(-30 * 86_400)
+        var lastVisit = TreatmentRecord(
+            clientID: camila.id, serviceName: "Glow Facial", createdAt: monthAgo, performedAt: monthAgo
+        )
+        lastVisit.nextVisitReminder = "Lighter pressure near the eyes"
+        try? await repository.save(lastVisit)
         struct Entry {
             let client: Client
             let dayOffset: Int

@@ -16,14 +16,14 @@ struct MotionChangeTests {
     // MARK: - Which animation
 
     @Test("Under UI testing nothing animates, whatever the kind", arguments: [
-        MotionChange.Kind.number, .rows, .settle, .fade, .slide
+        MotionChange.Kind.number, .rows, .settle, .fade
     ])
     func uiTestingIsInstant(kind: MotionChange.Kind) {
         #expect(MotionChange.animation(kind, policy: testing) == nil)
     }
 
     @Test("Normally every change animates", arguments: [
-        MotionChange.Kind.number, .rows, .settle, .fade, .slide
+        MotionChange.Kind.number, .rows, .settle, .fade
     ])
     func normalAnimates(kind: MotionChange.Kind) {
         #expect(MotionChange.animation(kind, policy: normal) != nil)
@@ -34,7 +34,7 @@ struct MotionChangeTests {
         #expect(MotionChange.animation(.settle, policy: reduced) == nil)
         #expect(MotionChange.animation(.number, policy: reduced) != nil)
         #expect(MotionChange.animation(.rows, policy: reduced) != nil)
-        #expect(MotionChange.animation(.slide, policy: reduced) != nil)
+        #expect(MotionChange.animation(.fade, policy: reduced) != nil)
     }
 
     @Test("The change duration is in the band and the reduced fade is at most 0.2 s")

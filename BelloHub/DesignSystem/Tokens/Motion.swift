@@ -52,8 +52,6 @@ enum Motion {
     static let barDelay = 0.18
     static let pressScale: CGFloat = 0.97
     static let pressScaleRow: CGFloat = 0.985
-    /// How far the content of a new day travels while it slides in (the direction of travel; mirrors in Arabic).
-    static let slideOffset: CGFloat = 24
     /// Peak opacity of the white capture flash.
     static let flashOpacity = 0.2
     /// How many times the unread dot pulses after it appears, then it rests (decided 2026-11-26: at most twice, 5 s).

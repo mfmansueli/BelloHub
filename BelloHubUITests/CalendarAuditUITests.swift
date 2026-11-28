@@ -36,9 +36,10 @@ final class CalendarAuditUITests: XCTestCase {
             let tag = "\(locale)\(largestText ? " AX5" : "")"
             app.openCalendarTab()
             XCTAssertTrue(app.calendarVisits.firstMatch.waitToExist(timeout: 10), "\(tag) day has visits")
-            // At AX5 in English the date row once made the tab ~90 pt wider than the iPhone (Next half off screen).
-            let next = app.buttons["calendar.nextButton"]
-            XCTAssertTrue(app.windows.firstMatch.frame.contains(next.frame), "\(tag) Next lies on the screen")
+            // At AX5 in English the old date row once made the tab ~90 pt wider than the iPhone (w4-calfix): the
+            // header's widest part, the mode control, must lie on the screen.
+            let mode = app.element("calendar.modePicker")
+            XCTAssertTrue(app.windows.firstMatch.frame.contains(mode.frame), "\(tag) Day and Week lie on the screen")
             try audit(app, "\(tag) day")
             try auditWeek(app, tag: tag, largestText: largestText)
             try auditWeekGlance(app, tag: tag)
@@ -79,6 +80,7 @@ final class CalendarAuditUITests: XCTestCase {
     }
 
     private func auditWeekGlance(_ app: XCUIApplication, tag: String) throws {
+        app.tapButton("calendar.moreMenu")
         app.tapButton("calendar.weekGlanceButton")
         XCTAssertTrue(app.element("weekGlance.subtitle").waitToExist(timeout: 10), "\(tag) week glance")
         XCTAssertTrue(app.element("weekGlance.tile.leftToday").waitToExist(timeout: 10), "\(tag) week glance data")

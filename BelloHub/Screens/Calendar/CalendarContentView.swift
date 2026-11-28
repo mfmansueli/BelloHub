@@ -5,24 +5,27 @@
 
 import SwiftUI
 
-/// The Calendar tab: the header (date, Day/Week, week strip), then the day timeline or the week. The day view is the
-/// accessible default; the week grid is the dense exception, and at accessibility text sizes the week becomes a list.
-/// The header is pinned except at those sizes, where it scrolls with the content so the schedule is not squeezed.
+/// The Calendar tab (D118): the large title with the month under it (a tap opens the month calendar), Today, the ⋯
+/// menu and +; then Day or Week, the week strip and the day's line, which never move; then the days (or weeks) side by
+/// side, swiped like pages. A swipe follows the finger; anything else that changes the day (a day of the strip,
+/// Today, the month calendar, a deep link, Day or Week) crossfades. The day view is the accessible default; the week
+/// grid is the dense exception, and at accessibility text sizes the week becomes a list. At those sizes the header
+/// sits at the top of each page instead, so the schedule is not squeezed under it.
 struct CalendarContentView: View {
     @State private var viewModel: CalendarViewModel
     private let settings: CalendarSettings
 
     @State private var agendaSheet: AgendaSheet?
+    /// Grows with every change that is not a swipe: the pager is built again on the new page and the two crossfade.
+    @State private var jumps = 0
     @ScaledMetric(relativeTo: .body) private var dayHourHeight: CGFloat = 64
     @ScaledMetric(relativeTo: .caption) private var weekHourHeight: CGFloat = 36
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.locale) private var locale
     @Environment(\.motionPolicy) private var policy
     @Environment(MainNavigation.self) private var navigation: MainNavigation?
+    @Environment(ProfileService.self) private var profile
     @Environment(ToastService.self) private var toasts
-
-    /// The top of the scrolled content, where an empty or closed day opens.
-    private static let topID = "calendar.top"
 
     init(viewModel: CalendarViewModel, settings: CalendarSettings) {
         _viewModel = State(initialValue: viewModel)
@@ -30,6 +33,22 @@ struct CalendarContentView: View {
     }
 
     private var formatters: Formatters { settings.formatters(locale: locale) }
+
+    /// The pager's identity: a new one for every jump and for each mode.
+    private var pagerID: String { "\(viewModel.mode.rawValue)-\(jumps)" }
+
+    private var actions: CalendarActions {
+        CalendarActions(
+            book: { agendaSheet = .newAppointment(clientID: nil, startsAt: $0) },
+            reschedule: { agendaSheet = .reschedule(appointmentID: $0) },
+            cancel: { agendaSheet = .cancel(appointmentID: $0) },
+            editBlock: editBlock,
+            openDay: openDay,
+            openBookingPage: { navigation?.openMore(QuickAccessItem.bookingPage.path) },
+            openHours: { navigation?.openMore(QuickAccessItem.availability.path) },
+            showDayView: { viewModel.mode = .day }
+        )
+    }
 
     var body: some View {
         TimelineView(.everyMinute) { context in
@@ -51,48 +70,61 @@ struct CalendarContentView: View {
     // MARK: - Screen
 
     private func screen(now: Date) -> some View {
-        ScrollViewReader { proxy in
-            ScrollView {
-                VStack(alignment: .leading, spacing: 0) {
-                    if typeSize.isAccessibilitySize {
-                        header(now: now)
-                        timeZoneNotice(now: now)
-                    }
-                    // The content slides in the direction of travel when the day or the week changes, and crossfades
-                    // when the visits replace the skeleton (docs/09-MOTION.md section 3.10). Stacked, so the old and
-                    // the new content share one place while they cross.
-                    ZStack(alignment: .top) {
-                        content(now: now)
-                            .id(viewModel.contentKey)
-                            .motionDaySlide(travel: viewModel.travel)
-                    }
-                    .animation(MotionChange.animation(.slide, policy: policy), value: viewModel.contentKey)
-                    .animation(MotionChange.animation(.fade, policy: policy), value: viewModel.isLoading)
-                }
-                .id(Self.topID)
-                .padding(.bottom, Spacing.lg)
+        VStack(spacing: 0) {
+            if !typeSize.isAccessibilitySize {
+                header(day: viewModel.selectedDay, now: now, stripSwipes: true)
+                timeZoneNotice(now: now)
             }
-            .safeAreaInset(edge: .top, spacing: 0) {
-                if !typeSize.isAccessibilitySize {
-                    VStack(spacing: 0) {
-                        header(now: now)
-                        timeZoneNotice(now: now)
-                    }
-                    .background(Palette.bg)
+            if let message = viewModel.errorMessage {
+                ErrorNotice(message: message, actionTitle: "scheduling.tryAgain") { viewModel.startListening() }
+                    .padding(Spacing.gutter)
+                    .accessibilityIdentifier("calendar.error")
+                Spacer(minLength: 0)
+            } else {
+                // Stacked, so the old pager and the new one share one place while they cross.
+                ZStack {
+                    pager(now: now)
+                        .id(pagerID)
+                        .transition(.opacity)
                 }
+                .animation(MotionChange.animation(.fade, policy: policy), value: pagerID)
             }
-            .onChange(of: viewModel.selectedDay) { scroll(proxy, now: now) }
-            .onChange(of: viewModel.isLoading) { scroll(proxy, now: now) }
-            .onChange(of: viewModel.mode) { scroll(proxy, now: now) }
         }
     }
 
-    private func header(now: Date) -> some View {
+    private func pager(now: Date) -> some View {
+        CalendarPager(viewModel: viewModel) { page in
+            switch viewModel.mode {
+            case .day:
+                CalendarDayPage(
+                    day: page, viewModel: viewModel, now: now, formatters: formatters, hourHeight: dayHourHeight,
+                    actions: actions, top: pageTop(day: page, now: now)
+                )
+            case .week:
+                CalendarWeekPage(
+                    weekStart: page, viewModel: viewModel, now: now, formatters: formatters,
+                    term: profile.clientTerm, hourHeight: weekHourHeight, actions: actions,
+                    top: pageTop(day: page, now: now)
+                )
+            }
+        }
+    }
+
+    /// At the accessibility sizes the header and the zone notice open each page, on that page's own day.
+    @ViewBuilder
+    private func pageTop(day: Date, now: Date) -> some View {
+        if typeSize.isAccessibilitySize {
+            header(day: viewModel.mode == .day ? day : viewModel.selectedDay, now: now, stripSwipes: false)
+            timeZoneNotice(now: now)
+        }
+    }
+
+    private func header(day: Date, now: Date, stripSwipes: Bool) -> some View {
         CalendarHeader(
-            mode: $viewModel.mode, selectedDay: viewModel.selectedDay, weekDays: viewModel.weekDays, now: now,
-            formatters: formatters, onSelectDay: viewModel.select, onStep: viewModel.step,
-            onToday: { viewModel.goToToday(now: now) }
+            mode: modeBinding, day: day, viewModel: viewModel, now: now, formatters: formatters,
+            onSelectDay: jump(to:), onShiftWeek: shiftWeek(by:), stripSwipes: stripSwipes, term: profile.clientTerm
         )
+        .background(Palette.bg)
     }
 
     /// Which zone these times are in, when the iPhone is in another one (tz-mismatch-notice). It travels with the
@@ -101,149 +133,32 @@ struct CalendarContentView: View {
         TimeZoneNoticeView(placement: .row, formatters: formatters, now: now)
     }
 
-    @ViewBuilder
-    private func content(now: Date) -> some View {
-        if let message = viewModel.errorMessage {
-            ErrorNotice(message: message, actionTitle: "scheduling.tryAgain") { viewModel.startListening() }
-                .padding(Spacing.gutter)
-                .accessibilityIdentifier("calendar.error")
-        } else if viewModel.isLoading {
-            loading
-        } else if viewModel.mode == .day {
-            dayContent(now: now)
-        } else {
-            weekContent(now: now)
-        }
+    private var modeBinding: Binding<CalendarViewModel.Mode> {
+        Binding(get: { viewModel.mode }, set: { viewModel.mode = $0 })
     }
 
-    private var loading: some View {
-        VStack(spacing: Spacing.row) {
-            Skeleton(height: 72, cornerRadius: Radius.control)
-            Skeleton(height: 72, cornerRadius: Radius.control)
-            Skeleton(height: 72, cornerRadius: Radius.control)
-        }
-        .padding(Spacing.gutter)
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text("scheduling.loading"))
-        .accessibilityIdentifier("calendar.loading")
-    }
-
-    // MARK: - Day
-
-    private func dayContent(now: Date) -> some View {
-        let day = viewModel.selectedDay
-        let layout = viewModel.layout(for: day)
-        let visits = viewModel.visits(on: day)
-        return VStack(alignment: .leading, spacing: Spacing.sm) {
-            if layout.isClosed { closedNotice(layout) }
-            if visits.isEmpty && !layout.isClosed {
-                Text("calendar.day.empty")
-                    .font(Typography.meta).foregroundStyle(Palette.ink2)
-                    .padding(.horizontal, Spacing.gutter)
-                    .accessibilityIdentifier("calendar.day.empty")
-            }
-            if layout.showsNextStepAbove { addOnThisDay(day) }
-            // The list at accessibility sizes has its own Add button and no hours to tap.
-            if !typeSize.isAccessibilitySize, viewModel.showsFreeHourHint(on: day, now: now) {
-                Text("calendar.day.freeHourHint")
-                    .font(Typography.meta).foregroundStyle(Palette.ink2)
-                    .padding(.horizontal, Spacing.gutter)
-                    .accessibilityIdentifier("calendar.day.freeHourHint")
-            }
-            if typeSize.isAccessibilitySize {
-                DayAgendaList(
-                    layout: layout, appointments: visits, blocks: viewModel.blocks,
-                    clientName: viewModel.clientName(of:), formatters: formatters,
-                    onAdd: { agendaSheet = .newAppointment(clientID: nil, startsAt: addTime(on: day)) },
-                    onReschedule: { agendaSheet = .reschedule(appointmentID: $0) },
-                    onCancel: { agendaSheet = .cancel(appointmentID: $0) }, onEditBlock: editBlock
-                )
-                .padding(.top, Spacing.sm)
-            } else {
-                DayTimelineView(
-                    layout: layout, appointments: visits, blocks: viewModel.blocks,
-                    clientName: viewModel.clientName(of:), now: now, formatters: formatters,
-                    hourHeight: dayHourHeight,
-                    onTapSlot: { agendaSheet = .newAppointment(clientID: nil, startsAt: $0) },
-                    onReschedule: { agendaSheet = .reschedule(appointmentID: $0) },
-                    onCancel: { agendaSheet = .cancel(appointmentID: $0) }, onEditBlock: editBlock
-                )
-                .padding(.top, Spacing.sm)
-            }
-        }
-    }
-
-    /// An empty or closed day says what she can do and gives the button for it, not only the hint to tap an hour
-    /// (WORK-25): a closed day has no free hour to tap at all.
-    private func addOnThisDay(_ day: Date) -> some View {
-        Button { agendaSheet = .newAppointment(clientID: nil, startsAt: addTime(on: day)) } label: {
-            Label { Text("calendar.day.add") } icon: { Image(icon: .plus) }
-        }
-        // An action, so a button, never a chip (D108 rule 7).
-        .buttonStyle(.belloSecondary)
-        .padding(.horizontal, Spacing.gutter)
-        .accessibilityIdentifier("calendar.day.addButton")
-    }
-
-    private func closedNotice(_ layout: CalendarDayLayout) -> some View {
-        let title: LocalizedStringKey = layout.dayOff == nil ? "calendar.closed.weekday" : "calendar.closed.dayOff"
-        return InlineNotice(style: .info, title: title, message: "calendar.closed.message")
-            .padding(.horizontal, Spacing.gutter)
-            .accessibilityIdentifier("calendar.closedNotice")
-    }
-
-    // MARK: - Week
-
-    @ViewBuilder
-    private func weekContent(now: Date) -> some View {
-        if typeSize.isAccessibilitySize {
-            WeekAgendaList(
-                days: viewModel.weekDays, visits: viewModel.visits(on:), clientName: viewModel.clientName(of:),
-                now: now, formatters: formatters, onSelectDay: openDay,
-                onAdd: { agendaSheet = .newAppointment(clientID: nil, startsAt: addTime(on: $0)) },
-                onReschedule: { agendaSheet = .reschedule(appointmentID: $0) },
-                onCancel: { agendaSheet = .cancel(appointmentID: $0) }
-            )
-        } else {
-            let scale = viewModel.scale
-            let layouts = viewModel.weekDays.map { day in
-                CalendarDayLayout.make(
-                    day: day, appointments: viewModel.visits(on: day), blocks: viewModel.blocks, scale: scale
-                )
-            }
-            VStack(alignment: .leading, spacing: Spacing.sm) {
-                if viewModel.selectedWeekIsEmpty {
-                    Text("calendar.week.empty")
-                        .font(Typography.meta).foregroundStyle(Palette.ink2)
-                        .padding(.horizontal, Spacing.gutter)
-                        .accessibilityIdentifier("calendar.week.empty")
-                    addOnThisDay(viewModel.selectedDay)
-                }
-                WeekGridView(
-                    layouts: layouts, appointments: viewModel.appointments, clientName: viewModel.clientName(of:),
-                    now: now, formatters: formatters, hourHeight: weekHourHeight, onSelectDay: openDay,
-                    onTapSlot: { agendaSheet = .newAppointment(clientID: nil, startsAt: $0) },
-                    onReschedule: { agendaSheet = .reschedule(appointmentID: $0) },
-                    onCancel: { agendaSheet = .cancel(appointmentID: $0) }, onEditBlock: editBlock
-                )
-                Button { viewModel.mode = .day } label: { Text("calendar.week.useDayView") }
-                    .buttonStyle(.belloLink)
-                    .padding(.horizontal, Spacing.gutter)
-                .accessibilityIdentifier("calendar.week.dayViewButton")
-            }
-        }
-    }
-
-    // MARK: - Toolbar and actions
+    // MARK: - Toolbar
 
     @ToolbarContentBuilder
     private var toolbar: some ToolbarContent {
+        ToolbarItem(placement: .largeSubtitle) {
+            CalendarMonthButton(
+                day: viewModel.selectedDay, mode: viewModel.mode, formatters: formatters, onChoose: jump(to:),
+                onStep: step(by:)
+            )
+        }
+        ToolbarItem(placement: .topBarTrailing) {
+            Button { jump(to: Date()) } label: { Text("calendar.today") }
+                .disabled(viewModel.isShowingToday(now: Date()))
+                .accessibilityIdentifier("calendar.todayButton")
+        }
+        ToolbarSpacer(.fixed, placement: .topBarTrailing)
         ToolbarItemGroup(placement: .topBarTrailing) {
-            // The screen's title as the visible word: a sparkle alone did not say "this week" (daily-work 2.3), and
-            // Voice Control users say what they see.
-            NavigationLink(value: AgendaRoute.weekGlance) { Text("weekGlance.title") }
-                .accessibilityIdentifier("calendar.weekGlanceButton")
             Menu {
+                Button { navigation?.calendarPath.append(AgendaRoute.weekGlance) } label: {
+                    Label { Text("weekGlance.title") } icon: { Image(icon: .sparkle) }
+                }
+                .accessibilityIdentifier("calendar.weekGlanceButton")
                 Button { agendaSheet = .blockTime(day: viewModel.selectedDay) } label: {
                     Label { Text("calendar.toolbar.blockTime") } icon: { Image(icon: .lock) }
                 }
@@ -253,7 +168,7 @@ struct CalendarContentView: View {
                 }
                 .accessibilityIdentifier("calendar.blockListButton")
             } label: {
-                Image(systemName: "ellipsis")
+                Image(icon: .ellipsis)
             }
             .accessibilityLabel(Text("calendar.toolbar.more"))
             .accessibilityIdentifier("calendar.moreMenu")
@@ -263,24 +178,36 @@ struct CalendarContentView: View {
         }
     }
 
+    // MARK: - Actions
+
+    /// Shows `day` by a jump: the content crossfades (a swipe never comes here).
+    private func jump(to day: Date) {
+        guard viewModel.select(day: day) != .none else { return }
+        jumps += 1
+    }
+
+    private func shiftWeek(by weeks: Int) {
+        viewModel.shiftWeek(by: weeks)
+        jumps += 1
+    }
+
+    /// VoiceOver's previous and next, by the mode's page.
+    private func step(by steps: Int) {
+        viewModel.step(by: steps)
+        jumps += 1
+    }
+
     /// A heading in the week opens that day in the day view.
     private func openDay(_ day: Date) {
-        viewModel.select(day: day)
         viewModel.mode = .day
+        jump(to: day)
     }
 
-    /// The time "Add" on a day of the agenda list offers: the day's first working time, or nine o'clock.
-    private func addTime(on day: Date) -> Date {
-        let layout = viewModel.layout(for: day)
-        return layout.workingWindows.first?.start ?? viewModel.days.date(on: day, minutes: 9 * 60)
-    }
-
-    /// A day another tab asked for (This week's rows): shown on the day view, then forgotten.
+    /// A day another tab asked for (This week's rows, a notification): shown on the day view, then forgotten.
     private func showAskedDay() {
         guard let day = navigation?.calendarDay else { return }
         navigation?.calendarDay = nil
-        viewModel.mode = .day
-        viewModel.select(day: day)
+        openDay(day)
     }
 
     /// A tap on a blocked band opens it to change or remove (WORK-13).
@@ -291,16 +218,5 @@ struct CalendarContentView: View {
             return
         }
         agendaSheet = .editBlock(block)
-    }
-
-    /// Brings the part of the day she needs into view (`CalendarDayLayout.opening`): an empty or closed day at its top,
-    /// where its next step is; a day with visits an hour before now today, otherwise at her first visit.
-    private func scroll(_ proxy: ScrollViewProxy, now: Date) {
-        guard viewModel.mode == .day, !viewModel.isLoading else { return }
-        let layout = viewModel.layout(for: viewModel.selectedDay)
-        switch layout.opening(now: now, isToday: viewModel.days.isSameDay(now, layout.day)) {
-        case .top: proxy.scrollTo(Self.topID, anchor: .top)
-        case .hour(let index): proxy.scrollTo("calendar.hour.\(index)", anchor: .top)
-        }
     }
 }

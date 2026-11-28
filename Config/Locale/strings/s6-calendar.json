@@ -786,19 +786,19 @@
   ],
   [
    "calendar.toolbar.more",
-   "Calendar: accessibility label of the toolbar menu with more actions.",
-   "More",
-   "Mais",
-   "Mais",
-   "Más",
-   "Más",
-   "Altro",
-   "Plus",
-   "Mehr",
-   "Daha fazla",
-   "Lainnya",
-   "और",
-   "المزيد"
+   "Calendar: VoiceOver label of the toolbar's ⋯ menu, which holds This week, Block time and Blocked time. Not 'More' alone: the app also has a tab named More (main.tab.more). Voice Control keeps the system's name for a ⋯ button (voiceControl.more). Short.",
+   "More actions",
+   "Mais ações",
+   "Mais ações",
+   "Más acciones",
+   "Más acciones",
+   "Altre azioni",
+   "Autres actions",
+   "Weitere Aktionen",
+   "Diğer işlemler",
+   "Tindakan lainnya",
+   "और क्रियाएँ",
+   "إجراءات أخرى"
   ],
   [
    "calendar.toolbar.blockTime",
@@ -833,68 +833,20 @@
    "موعد جديد"
   ],
   [
-   "calendar.day.empty",
-   "Calendar: day view, line when nothing is booked that day. The Add an appointment button sits right under it (and at large text sizes there are no hours to tap), so the line names the state only; calendar.day.freeHourHint covers days with visits.",
-   "Nothing booked this day.",
-   "Nada marcado neste dia.",
-   "Nada marcado neste dia.",
-   "Nada agendado este día.",
-   "Nada reservado este día.",
-   "Niente in programma in questo giorno.",
-   "Rien de prévu ce jour.",
-   "An diesem Tag ist nichts gebucht.",
-   "Bu gün için randevu yok.",
-   "Hari ini belum ada janji temu.",
-   "इस दिन कुछ बुक नहीं है।",
-   "لا شيء محجوز في هذا اليوم."
-  ],
-  [
-   "calendar.closed.weekday",
-   "Calendar: notice title on a weekday she does not work.",
-   "You do not work this day",
-   "Você não trabalha neste dia",
-   "Não trabalha neste dia",
-   "No trabajas este día",
-   "No trabajas este día",
-   "Non lavori in questo giorno",
-   "Vous ne travaillez pas ce jour-là",
-   "An diesem Tag arbeitest du nicht",
-   "Bu gün çalışmıyorsunuz",
-   "Kamu tidak bekerja di hari ini",
-   "आप इस दिन काम नहीं करते",
-   "لا تعمل في هذا اليوم"
-  ],
-  [
    "calendar.closed.dayOff",
-   "Calendar: notice title on a day she closed (day off, vacation or block).",
-   "This day is closed",
-   "Este dia está fechado",
-   "Este dia está fechado",
-   "Este día está cerrado",
-   "Este día está cerrado",
-   "Questo giorno è chiuso",
-   "Ce jour est fermé",
-   "Dieser Tag ist geschlossen",
-   "Bu gün kapalı",
-   "Hari ini ditutup",
-   "यह दिन बंद है",
-   "هذا اليوم مغلق"
-  ],
-  [
-   "calendar.closed.message",
-   "Calendar: notice message under the closed-day title.",
-   "You can still add an appointment.",
-   "Você ainda pode adicionar um agendamento.",
-   "Ainda pode adicionar uma marcação.",
-   "Aún puedes agregar una cita.",
-   "Aún puedes añadir una cita.",
-   "Puoi comunque aggiungere un appuntamento.",
-   "Vous pouvez quand même ajouter un rendez-vous.",
-   "Du kannst trotzdem einen Termin hinzufügen.",
-   "Yine de randevu ekleyebilirsiniz.",
-   "Kamu tetap bisa menambahkan janji temu.",
-   "आप फिर भी अपॉइंटमेंट जोड़ सकते हैं।",
-   "لا يزال بإمكانك إضافة موعد."
+   "Calendar, day view: centered title on a specific date she closed (a holiday, a vacation, a whole-day block) when it has no visits; a weekday she does not work says calendar.dayOff.title ('Your day off') instead. Says she closed this date herself. Neutral, not a warning; no period.",
+   "You're closed this day",
+   "Agenda fechada neste dia",
+   "Agenda fechada neste dia",
+   "Agenda cerrada este día",
+   "Agenda cerrada este día",
+   "Agenda chiusa in questo giorno",
+   "Agenda fermé ce jour-là",
+   "An diesem Tag hast du geschlossen",
+   "Bu gün kapalısınız",
+   "Kamu tutup pada tanggal ini",
+   "इस दिन आपने काम बंद रखा है",
+   "هذا اليوم مغلق في تقويمك"
   ],
   [
    "calendar.slot.add",
@@ -1087,54 +1039,6 @@
    "Mau tampilan lebih besar? Buka tampilan harian.",
    "बड़ा दृश्य चाहिए? दिन का दृश्य खोलें।",
    "عرض أكبر؟ عرض اليوم متاح."
-  ],
-  [
-   "calendar.week.visitCount",
-   "Calendar: VoiceOver, how many appointments a day of the week has. %lld is the count.",
-   {
-    "one": "%lld appointment",
-    "other": "%lld appointments"
-   },
-   {
-    "one": "%lld agendamento",
-    "other": "%lld agendamentos"
-   },
-   {
-    "one": "%lld marcação",
-    "other": "%lld marcações"
-   },
-   {
-    "one": "%lld cita",
-    "other": "%lld citas"
-   },
-   {
-    "one": "%lld cita",
-    "other": "%lld citas"
-   },
-   {
-    "one": "%lld appuntamento",
-    "other": "%lld appuntamenti"
-   },
-   {
-    "one": "%lld rendez-vous",
-    "other": "%lld rendez-vous"
-   },
-   {
-    "one": "%lld Termin",
-    "other": "%lld Termine"
-   },
-   {
-    "*": "%lld randevu"
-   },
-   {
-    "*": "%lld janji temu"
-   },
-   {
-    "*": "%lld अपॉइंटमेंट"
-   },
-   {
-    "*": "المواعيد: %lld"
-   }
   ],
   [
    "calendar.agenda.noVisits",

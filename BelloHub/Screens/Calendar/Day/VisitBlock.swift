@@ -8,7 +8,9 @@ import SwiftUI
 /// A visit drawn on the timeline: its time, the client and the service, on the wash of its status with a bar on the
 /// leading edge. One button, one VoiceOver element that reads client, service, day, time and status. The same block
 /// serves the day view (full text) and the week grid (the client's name only, because a column is narrow). A visit the
-/// booking page refused or never received carries a badge (WORK-20), said in its VoiceOver label too.
+/// booking page refused or never received carries a badge (WORK-20), said in its VoiceOver label too. A visit with
+/// something to remember from the client's last visit carries "Remember" in the day view (D118); VoiceOver reads the
+/// note itself.
 struct VisitBlock: View {
     enum Density {
         case full
@@ -20,6 +22,8 @@ struct VisitBlock: View {
     let clientName: String
     let density: Density
     let text: CalendarVisitText
+    /// What she wrote to remember for this visit at the client's previous one (`VisitRemindersReader`).
+    var reminder: String?
     let onReschedule: () -> Void
     let onCancel: () -> Void
     @Environment(\.differentiatesWithoutColor) private var differentiatesWithoutColor
@@ -46,7 +50,9 @@ struct VisitBlock: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel(
-            Text(verbatim: text.accessibilityLabel(withAttentionFor: appointment, clientName: clientName))
+            Text(verbatim: text.accessibilityLabel(
+                withAttentionFor: appointment, clientName: clientName, reminder: reminder
+            ))
         )
         .accessibilityIdentifier("calendar.visit.\(appointment.id.uuidString)")
         .rotorStop(appointment.id.uuidString)
@@ -87,7 +93,13 @@ struct VisitBlock: View {
                     // D116: a timeline block has no room for the "Home visit" word, so its symbol (the chip's own,
                     // `StatusPalette.place`) stands after the time; the VoiceOver label says the word.
                     if appointment.isHomeVisit { homeVisitSymbol(style) }
+                    if reminder != nil {
+                        Spacer(minLength: Spacing.xs)
+                        RememberChip()
+                    }
                 }
+                // The amber badge sits in the top corner: the mark keeps clear of it.
+                .padding(.trailing, reminder != nil && CalendarVisitText.attention(of: appointment) != nil ? 20 : 0)
                 Text(verbatim: clientName).font(Typography.bodyStrong).foregroundStyle(style.foreground)
                 Text(verbatim: appointment.serviceName).font(Typography.meta).foregroundStyle(style.foreground)
             }

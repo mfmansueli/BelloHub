@@ -32,19 +32,19 @@
   ],
   [
    "rotor.freeTimes",
-   "VoiceOver rotor name on the calendar day: it moves to each whole working hour that is still free (where a tap adds an appointment). The same words as the day's hint ('Tap a free hour…') and the week heading ('2 free hours'). One to three words, a plural noun.",
-   "Free hours",
-   "Horas livres",
-   "Horas livres",
-   "Horas libres",
-   "Horas libres",
-   "Ore libere",
-   "Heures libres",
-   "Freie Stunden",
-   "Boş saatler",
-   "Jam kosong",
-   "खाली घंटे",
-   "ساعات متاحة"
+   "VoiceOver rotor name on the calendar day: it moves to each free stretch of the day where her shortest service fits (the dashed 'Free' blocks, read as '4:00 to 6:00 PM'); a tap there adds an appointment. The same words as the day line's calendar.summary.freeMany ('3 free slots'). 'Free' as in available, never 'free of charge'. One to three words, a plural noun. ar: indefinite, like iOS's own rotor names (روابط، عناوين).",
+   "Free slots",
+   "Horários livres",
+   "Horários livres",
+   "Horarios libres",
+   "Horarios libres",
+   "Orari liberi",
+   "Créneaux libres",
+   "Freie Zeitfenster",
+   "Boş aralıklar",
+   "Slot kosong",
+   "खाली स्लॉट",
+   "فترات متاحة"
   ],
   [
    "rotor.needsAnswer",
@@ -61,55 +61,6 @@
    "Menunggu kamu",
    "आपका इंतज़ार",
    "بانتظارك"
-  ],
-  [
-   "calendar.week.freeHours",
-   "Calendar week: VoiceOver only, after the day and its appointment count (\"Thursday, November 26, 3 appointments, 2 free hours\"). %lld is how many whole working hours of that day are still free.",
-   {
-    "one": "%lld free hour",
-    "other": "%lld free hours"
-   },
-   {
-    "one": "%lld hora livre",
-    "other": "%lld horas livres"
-   },
-   {
-    "one": "%lld hora livre",
-    "other": "%lld horas livres"
-   },
-   {
-    "one": "%lld hora libre",
-    "other": "%lld horas libres"
-   },
-   {
-    "one": "%lld hora libre",
-    "other": "%lld horas libres"
-   },
-   {
-    "one": "%lld ora libera",
-    "other": "%lld ore libere"
-   },
-   {
-    "one": "%lld heure libre",
-    "other": "%lld heures libres"
-   },
-   {
-    "one": "%lld freie Stunde",
-    "other": "%lld freie Stunden"
-   },
-   {
-    "*": "%lld boş saat"
-   },
-   {
-    "*": "%lld jam kosong"
-   },
-   {
-    "one": "%lld खाली घंटा",
-    "other": "%lld खाली घंटे"
-   },
-   {
-    "*": "الساعات المتاحة: %lld"
-   }
   ]
  ]
 }

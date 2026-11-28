@@ -67,13 +67,12 @@ struct CalendarViewModelTests {
     func stepping() async throws {
         let world = try await CalendarWorld.make()
         let model = await started(world)
-        model.step(forward: true)
+        model.step(by: 1)
         #expect(model.selectedDay == friday("00:00"))
-        model.step(forward: false)
-        model.step(forward: false)
+        model.step(by: -2)
         #expect(model.selectedDay == TestClock.date("2026-09-30 00:00"))
         model.mode = .week
-        model.step(forward: true)
+        model.step(by: 1)
         #expect(model.selectedDay == TestClock.date("2026-10-07 00:00"))
         let nextWeek = makeVisit(clientID: world.ana.id, start: TestClock.date("2026-10-08 10:00"))
         try await world.appointments.book(nextWeek)
@@ -106,18 +105,59 @@ struct CalendarViewModelTests {
         #expect(model.visits(on: day).map(\.id) == [missed.id])
     }
 
-    @Test("The free-hour hint shows under a day with visits that is not over, never on an empty or past day")
-    func freeHourHint() async throws {
+    @Test("The weeks on each side are read with the one shown, so a swipe lands on a ready page")
+    func neighboursReady() async throws {
         let world = try await CalendarWorld.make()
-        try await world.appointments.book(makeVisit(start: TestClock.date("2026-10-01 15:00")))
-        try await world.appointments.book(makeVisit(start: TestClock.date("2026-09-30 15:00")))
         let model = await started(world)
-        await Wait.untilMain { model.appointments.count == 2 }
-
-        #expect(model.showsFreeHourHint(on: TestClock.date("2026-10-01 00:00"), now: TestClock.now))
-        #expect(!model.showsFreeHourHint(on: TestClock.date("2026-10-02 00:00"), now: TestClock.now), "empty day")
-        #expect(!model.showsFreeHourHint(on: TestClock.date("2026-09-30 00:00"), now: TestClock.now), "day is over")
+        #expect(model.isLoaded(TestClock.date("2026-10-08 00:00")), "next week")
+        #expect(model.isLoaded(TestClock.date("2026-09-24 00:00")), "last week")
+        #expect(!model.isLoaded(TestClock.date("2026-10-15 00:00")), "two weeks away")
+        model.select(day: TestClock.date("2026-10-08 00:00"))
+        #expect(!model.isLoading, "the next week shows at once, without the skeleton")
+        #expect(await Wait.untilMain { model.isLoaded(TestClock.date("2026-10-15 00:00")) })
         model.stopListening()
+    }
+
+    @Test("The day's line, free time and dots come from the visits, her hours and her shortest service")
+    func dayReading() async throws {
+        let world = try await CalendarWorld.make(availability: makeAvailability(breaks: [], bufferMinutes: 0))
+        try await world.appointments.book(makeVisit(clientID: world.ana.id, start: TestClock.date("2026-10-01 15:00")))
+        let model = await started(world)
+        await Wait.untilMain { model.appointments.count == 1 && model.services.count == 2 }
+        let today = TestClock.date("2026-10-01 00:00")
+        let brief = model.brief(for: today, now: TestClock.now)
+        #expect(brief.count == 1 && brief.isToday)
+        let windows = model.freeWindows(on: today, now: TestClock.now)
+        #expect(windows.map(\.interval.end).contains(TestClock.date("2026-10-01 15:00")))
+        #expect(windows.last?.interval.start == TestClock.date("2026-10-01 16:00"))
+        #expect(model.occupancy(weekOf: today, now: TestClock.now)[today]?.level == .low)
+        #expect(model.works(on: today) && !model.works(on: TestClock.date("2026-10-05 00:00")))
+        model.stopListening()
+    }
+
+    @Test("A visit shows what she wrote to remember at the client's last visit")
+    func reminders() async throws {
+        let world = try await CalendarWorld.make()
+        var earlier = TreatmentRecord(clientID: world.ana.id, serviceName: "Glow", createdAt: TestClock.days(-30),
+                                      performedAt: TestClock.days(-30))
+        earlier.nextVisitReminder = "Lighter pressure near the eyes"
+        try await world.repository.save(earlier)
+        let visit = makeVisit(clientID: world.ana.id, start: TestClock.date("2026-10-01 15:00"))
+        let other = makeVisit(clientID: world.beatriz.id, start: TestClock.date("2026-10-01 16:00"))
+        try await world.appointments.book(visit)
+        try await world.appointments.book(other)
+        let model = await started(world)
+        #expect(await Wait.untilMain { model.reminder(for: visit) == "Lighter pressure near the eyes" })
+        #expect(model.reminder(for: other) == nil)
+        model.stopListening()
+    }
+
+    @Test("A whole-day booking starts at her first working time, or nine o'clock on a day off")
+    func bookingStart() async throws {
+        let world = try await CalendarWorld.make(availability: makeAvailability(startMinutes: 10 * 60))
+        let model = makeModel(world)
+        #expect(model.bookingStart(on: friday("00:00")) == friday("10:00"))
+        #expect(model.bookingStart(on: TestClock.date("2026-10-05 00:00")) == TestClock.date("2026-10-05 09:00"))
     }
 
     @Test("The visible hours are the same for every day of the week, so the week grid lines up")
@@ -179,55 +219,68 @@ struct CalendarViewModelTests {
         let layout = model.layout(for: zones.day)
         #expect(layout.day == zones.day)
         #expect(layout.workingWindows == [DateInterval(start: zones.at("09:00"), end: zones.at("18:00"))])
-        #expect(model.visibleMinutes == CalendarDayLayout.VisibleMinutes(start: 9 * 60, end: 18 * 60))
+        #expect(model.visibleMinutes(forWeekOf: zones.day) == CalendarDayLayout.VisibleMinutes(start: 9 * 60, end: 18 * 60))
     }
 
-    // MARK: - Direction of travel (motion)
+    // MARK: - Pages (D118)
 
-    @Test("Stepping forward travels forward, stepping back travels back, and a mode switch has no direction")
-    func travel() async throws {
+    @Test("A day next to the shown one is a page turn, the same day nothing, any other a jump")
+    func selectChanges() async throws {
         let world = try await CalendarWorld.make()
         let model = makeModel(world)
-        #expect(model.travel == .none)
+        #expect(model.select(day: model.selectedDay) == .none)
+        #expect(model.select(day: friday("09:00")) == .page(forward: true))
+        #expect(model.select(day: TestClock.date("2026-10-01 00:00")) == .page(forward: false))
+        #expect(model.select(day: TestClock.date("2026-10-06 00:00")) == .jump)
+    }
 
-        model.step(forward: true)
-        #expect(model.travel == .forward)
-        model.step(forward: false)
-        model.step(forward: false)
-        #expect(model.travel == .backward)
+    @Test("The pages stay built around their anchor until a day lands beyond them")
+    func pageAnchor() async throws {
+        let world = try await CalendarWorld.make()
+        let model = makeModel(world)
+        let anchor = model.pageAnchor
+        model.select(day: TestClock.date("2026-11-20 00:00"))
+        #expect(model.pageAnchor == anchor)
+        #expect(model.pages.contains(model.selectedPage))
+        model.select(day: TestClock.date("2028-02-01 00:00"))
+        #expect(model.pageAnchor == TestClock.date("2028-02-01 00:00"))
+        #expect(model.pages.contains(model.selectedPage))
+    }
 
+    @Test("A page is the day in the day mode and the week's first day in the week mode")
+    func selectedPage() async throws {
+        let world = try await CalendarWorld.make()
+        let model = makeModel(world)
+        #expect(model.selectedPage == TestClock.date("2026-10-01 00:00"))
         model.mode = .week
-        #expect(model.travel == .none)
+        #expect(model.selectedPage == TestClock.date("2026-09-28 00:00"))
+        #expect(model.select(day: TestClock.date("2026-10-03 00:00")) == .none, "same week, same page")
+        #expect(model.selectedPage == TestClock.date("2026-09-28 00:00"))
     }
 
-    @Test("Choosing the same day again changes nothing, and a jump to a later day is forward")
-    func travelToADay() async throws {
+    @Test("A swipe to the next week keeps the weekday; in the day mode it shows that day")
+    func showPage() async throws {
         let world = try await CalendarWorld.make()
         let model = makeModel(world)
+        model.showPage(friday("00:00"))
+        #expect(model.selectedDay == friday("00:00"))
+        model.mode = .week
+        model.showPage(TestClock.date("2026-10-05 00:00"))
+        #expect(model.selectedDay == TestClock.date("2026-10-09 00:00"))
+        model.shiftWeek(by: -1)
+        #expect(model.selectedDay == friday("00:00"))
+    }
 
-        model.select(day: model.selectedDay)
-        #expect(model.travel == .none)
-
-        model.select(day: TestClock.date("2026-10-06 00:00"))
-        #expect(model.travel == .forward)
+    @Test("Today has nothing to do while today's page is shown")
+    func showingToday() async throws {
+        let world = try await CalendarWorld.make()
+        let model = makeModel(world)
+        #expect(model.isShowingToday(now: TestClock.now))
+        model.step(by: 1)
+        #expect(!model.isShowingToday(now: TestClock.now))
+        model.mode = .week
+        #expect(model.isShowingToday(now: TestClock.now), "Friday is in today's week")
         model.goToToday(now: TestClock.now)
-        #expect(model.travel == .backward)
-    }
-
-    @Test("The content key changes with the day in the day mode and with the week in the week mode only")
-    func contentKey() async throws {
-        let world = try await CalendarWorld.make()
-        let model = makeModel(world)
-        let thursday = model.contentKey
-
-        model.step(forward: true)
-        #expect(model.contentKey != thursday)
-
-        model.mode = .week
-        let week = model.contentKey
-        model.select(day: TestClock.date("2026-10-03 00:00"))
-        #expect(model.contentKey == week)
-        model.step(forward: true)
-        #expect(model.contentKey != week)
+        #expect(model.selectedDay == TestClock.date("2026-10-01 00:00"))
     }
 }
