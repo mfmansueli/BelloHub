@@ -29,7 +29,7 @@ struct SignInRegionMenu: View {
             .padding(.horizontal, Spacing.md)
             .frame(minHeight: 56)
             .background(Palette.surface, in: shape)
-            .overlay { shape.strokeBorder(Palette.fieldBorder, lineWidth: 1.5) }
+            .fieldBorder(focused: false, in: shape)
         }
         .accessibilityLabel(Text("onb.signIn.countryCode"))
         .accessibilityValue(Text(verbatim: "\(name(of: region.code)) +\(region.callingCode)"))

@@ -12,8 +12,6 @@ import SwiftUI
 /// when she has one) set the photo in her avatar (PHOTO-1); it stays in her vault and never reaches her booking page.
 struct QuickAccessSheet: View {
     @State private var viewModel = QuickAccessViewModel()
-    @State private var photoAction: AvatarPhotoAction?
-    @State private var showsPhoto = false
 
     @Environment(ProfileService.self) private var profile
     @Environment(BookingSetupService.self) private var bookingSetup
@@ -22,7 +20,6 @@ struct QuickAccessSheet: View {
     @Environment(AppLockService.self) private var lock
     @Environment(MainNavigation.self) private var navigation: MainNavigation?
     @Environment(ToastService.self) private var toasts: ToastService?
-    @Environment(AvatarPhotoService.self) private var photos: AvatarPhotoService?
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
 
@@ -105,29 +102,11 @@ struct QuickAccessSheet: View {
         .belloCard()
     }
 
-    @ViewBuilder
     private var avatarMenu: some View {
-        let avatar = PhotoAvatar(name: subtitles.name, ownerID: profile.profile?.id, size: 64)
-        if let ownerID = profile.profile?.id, let photos {
-            let hasPhoto = photos.hasPhoto(ownerID)
-            Menu {
-                AvatarPhotoMenuItems(
-                    hasPhoto: hasPhoto, identifierPrefix: "home.quickAccess.photo",
-                    onView: { showsPhoto = true }, onChoose: { photoAction = $0 }
-                )
-            } label: {
-                avatar.overlay { if photos.isSaving(ownerID) { ProgressView() } }
-            }
-            .disabled(photos.isSaving(ownerID))
-            .accessibilityLabel(Text(hasPhoto ? "avatarPhoto.change" : "avatarPhoto.add"))
-            .accessibilityIdentifier("home.quickAccess.photo")
-            .avatarPhotoPicker(ownerID: ownerID, prefersFrontCamera: true, action: $photoAction)
-            .fullScreenCover(isPresented: $showsPhoto) {
-                AvatarPhotoViewer(ownerID: ownerID, name: subtitles.name)
-            }
-        } else {
-            avatar
-        }
+        EditablePhotoAvatar(
+            name: subtitles.name, ownerID: profile.profile?.id, size: 64, identifier: "home.quickAccess.photo",
+            prefersFrontCamera: true
+        )
     }
 
     /// The same card as on the booking page settings: the link, what it does right now, Copy and Share.

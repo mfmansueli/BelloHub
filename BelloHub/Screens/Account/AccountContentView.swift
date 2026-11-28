@@ -73,11 +73,12 @@ struct AccountContentView: View {
     // MARK: - Sections
 
     private var header: some View {
-        HStack(spacing: Spacing.md) {
-            PhotoAvatar(name: viewModel.displayName, ownerID: viewModel.stored?.id, size: 72)
-            Text("account.photo.note").font(Typography.meta).foregroundStyle(Palette.ink2)
-        }
-        .accessibilityElement(children: .combine)
+        // Her photo, changed with a tap on the circle as everywhere else (`EditablePhotoAvatar`).
+        EditablePhotoAvatar(
+            name: viewModel.displayName, ownerID: viewModel.stored?.id, size: 88, identifier: "account.photo",
+            prefersFrontCamera: true
+        )
+        .frame(maxWidth: .infinity)
     }
 
     @ViewBuilder
