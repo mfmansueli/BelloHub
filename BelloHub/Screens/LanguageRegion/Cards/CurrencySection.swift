@@ -31,7 +31,7 @@ struct CurrencySection: View {
     private var list: some View {
         ChoiceListView(
             title: LocalizedStringResource("languageRegion.currency"),
-            options: viewModel.currencyOptions.map { ChoiceOption(id: $0, title: name($0), subtitle: $0) },
+            options: viewModel.currencyOptions.map { ChoiceOption(id: $0, title: name($0), subtitle: $0, identifier: $0) },
             selection: .single(Binding(
                 get: { viewModel.draft.currencyCode },
                 set: { code in if let code { viewModel.setCurrency(code) } }

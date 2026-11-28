@@ -158,8 +158,14 @@ final class CreateAndDeleteUITests: XCTestCase {
         search("Peptide Serum UI", in: app)
         XCTAssertTrue(row.waitToExist(timeout: 5), "the new product is on the list")
 
-        // Deleted from the same list with the Products question.
+        // Cancel keeps it: the row is still there and still counted (a swipe Delete with the destructive role took the
+        // row out before the answer, and the list's next update stopped the app).
         swipeDelete(row, prefix: prefix, in: app, screenshot: "product-swipe")
+        cancelDeletion(in: app)
+        XCTAssertTrue(row.waitToExist(timeout: 3), "Cancel kept the product on the list")
+
+        // Deleted from the same list with the Products question.
+        swipeDelete(row, prefix: prefix, in: app, screenshot: "product-swipe-again")
         app.tapButton("products.deleteConfirmButton")
         XCTAssertTrue(row.waitToVanish(timeout: 5), "the product left the list")
         endSearch(in: app)
@@ -288,6 +294,23 @@ final class CreateAndDeleteUITests: XCTestCase {
         XCTAssertTrue(delete.waitToExist(timeout: 5), "no Delete on the swipe")
         save(app, screenshot)
         delete.tap()
+    }
+
+    /// Answers Cancel to the deletion question: its Cancel button, or a tap outside where the system shows the question
+    /// as a popover without one.
+    private func cancelDeletion(in app: XCUIApplication) {
+        let cancel = app.buttons["deletionDialog.cancelButton"]
+        if cancel.waitToExist(timeout: 3), cancel.isHittable {
+            cancel.tap()
+        } else {
+            let outside = app.otherElements["PopoverDismissRegion"]
+            if outside.exists {
+                outside.tap()
+            } else {
+                app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.08)).tap()
+            }
+        }
+        XCTAssertTrue(app.buttons["products.deleteConfirmButton"].waitToVanish(timeout: 3), "the question closed")
     }
 
     /// Narrows a long list with its system search, so the row is in view (a list builds only the rows near the screen,

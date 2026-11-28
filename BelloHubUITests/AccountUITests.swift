@@ -31,7 +31,7 @@ final class AccountUITests: XCTestCase {
         XCTAssertFalse(app.buttons["languageRegion.saveButton"].isEnabled, "nothing changed yet")
 
         // Germany: the currency, the privacy law and the message previews follow, and the page offers German.
-        app.tapButton("languageRegion.region.DE")
+        chooseRegion("DE", in: app)
         XCTAssertTrue(waitUntil { currency.label != currencyBefore }, "currency row: \(currency.label)")
         XCTAssertTrue(currency.label.contains("€"), currency.label)
         XCTAssertTrue(privacyLaw.label.contains("GDPR"), privacyLaw.label)
@@ -73,7 +73,7 @@ final class AccountUITests: XCTestCase {
             || app.element("languageRegion.timeZoneMenu").waitToExist(timeout: 2), "the time zone is shown")
         XCTAssertFalse(app.buttons["languageRegion.cancelButton"].exists, "nothing changed: the system Back")
 
-        app.tapButton("languageRegion.region.DE")
+        chooseRegion("DE", in: app)
         app.tapButton("languageRegion.cancelButton")
         app.tapButton("languageRegion.discardButton")
         XCTAssertTrue(app.buttons["account.languageRegionRow"].waitToExist(timeout: 5), "back on Account")
@@ -299,6 +299,16 @@ final class AccountUITests: XCTestCase {
     }
 
     // MARK: - Helpers
+
+    /// The region is a pushed list (D108): opens it and picks `code`, which returns to Language and region.
+    private func chooseRegion(_ code: String, in app: XCUIApplication) {
+        app.tapButton("languageRegion.regionRow")
+        XCTAssertTrue(app.element("languageRegion.region.list").waitToExist(timeout: 5), "no region list")
+        let row = app.buttons["languageRegion.region.\(code)"]
+        XCTAssertTrue(app.scrollUntilVisible(row), "region \(code) not in view")
+        row.tap()
+        XCTAssertTrue(app.buttons["languageRegion.regionRow"].waitToExist(timeout: 5), "back on Language and region")
+    }
 
     private func openMore(_ app: XCUIApplication) {
         XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 8))

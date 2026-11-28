@@ -26,9 +26,11 @@ struct TreatmentOptionEditing {
         owners[OptionNameRules.key(name)].map { TreatmentOptionTarget(name: name, owner: $0) }
     }
 
-    /// Whether the list needs her product list's model (some row is one of her products), and so on.
-    var hasProducts: Bool { owners.values.contains { if case .product = $0 { true } else { false } } }
-    var hasSavedWords: Bool { owners.values.contains { if case .saved = $0 { true } else { false } } }
+    /// Whether the list needs her product list's model: a products field, even one where none of the rows is hers
+    /// yet, since "New product" on the list makes one she can then edit or delete there.
+    var keepsProducts: Bool { field.input == .products }
+    /// Whether the list needs her saved words' model: a written field, for the same reason.
+    var keepsSavedWords: Bool { field.input == .text }
     var hasTemplateOptions: Bool {
         owners.values.contains { owner in
             switch owner {

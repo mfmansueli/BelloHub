@@ -81,12 +81,14 @@ struct TreatmentOptionActions: ViewModifier {
     // MARK: - Actions
 
     /// The models the list's rows need: her product list (read now, for the sheet's name check) and her saved words.
+    /// Made by the field, not by its rows: the first product she makes with "New product" had no model to delete it
+    /// with, so its Delete asked and then did nothing (seen 2026-11-28).
     private func prepare() async {
         guard let editing else { return }
-        if editing.hasSavedWords, savedWords == nil, let options {
+        if editing.keepsSavedWords, savedWords == nil, let options {
             savedWords = PersonalizationViewModel(options: options, toasts: toasts)
         }
-        if editing.hasProducts, products == nil, let vault {
+        if editing.keepsProducts, products == nil, let vault {
             let made = ProductsViewModel(repository: vault.repository, toasts: toasts)
             products = made
             await made.loadAsync()
@@ -98,7 +100,11 @@ struct TreatmentOptionActions: ViewModifier {
         switch target.owner {
         case .product(let product):
             guard let products else { return }
-            productEditor = .edit(products.products.first { $0.id == product.id } ?? product)
+            // Read again first: a product made on this list since it opened is in the sheet's name check.
+            Task {
+                await products.loadAsync()
+                productEditor = .edit(products.products.first { $0.id == product.id } ?? product)
+            }
         case .saved(let option):
             renaming = option
         case .answer(let setting):
