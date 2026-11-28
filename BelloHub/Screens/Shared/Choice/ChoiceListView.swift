@@ -50,10 +50,16 @@ struct ChoiceListView<ID: Hashable>: View {
         )
     }
 
+    /// Each id once: the system list counts its rows by id, and two rows with one id break its updates.
+    private var distinct: [ChoiceOption<ID>] {
+        var seen = Set<ID>()
+        return options.filter { seen.insert($0.id).inserted }
+    }
+
     private var shown: [ChoiceOption<ID>] {
         let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !trimmed.isEmpty else { return options }
-        return options.filter { matches($0, trimmed) }
+        guard !trimmed.isEmpty else { return distinct }
+        return distinct.filter { matches($0, trimmed) }
     }
 
     var body: some View {
@@ -109,6 +115,9 @@ struct ChoiceListView<ID: Hashable>: View {
         }
         .listStyle(.insetGrouped)
         .scrollContentBackground(.hidden)
+        // A new list when the search opens or closes, not an animated update: a row deleted while searching, then
+        // the search closed, made the system list count its rows wrong and stop the app (seen 2026-11-28, products).
+        .id(query.isEmpty)
         .overlay {
             if shown.isEmpty && !query.isEmpty { ContentUnavailableView.search(text: query) }
         }
