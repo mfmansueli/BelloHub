@@ -122,9 +122,9 @@ final class CalendarUITests: XCTestCase {
         XCTAssertTrue(app.element("blockList.empty").waitToExist(timeout: 8), "the list still shows the block")
     }
 
-    /// No service switched on: the pushed service list offers none of the switched-off ones, and its empty state offers
-    /// New service, so the list is never a dead end (D108).
-    func testNoActiveServicesOffersNewServiceInNewAppointment() {
+    /// No service switched on: New appointment says so and leads to Services, where one is switched on; back on the
+    /// form the pushed service list offers it (D108). The empty list itself offers New service.
+    func testNoActiveServicesOpensServicesFromNewAppointment() {
         let app = XCUIApplication.launchedForUITests(
             arguments: ["-uiSeed", "clients", "-uiCalendar", "-uiNoActiveServices"]
         )
@@ -133,11 +133,27 @@ final class CalendarUITests: XCTestCase {
         let slot = app.firstTappableSlot()
         XCTAssertNotNil(slot, "no free hour could be tapped")
         slot?.tap()
+        XCTAssertTrue(app.element("newAppointment.service.none").waitToExist(timeout: 5))
         app.tapButton("newAppointment.serviceRow")
         let empty = app.element("newAppointment.service.empty")
         XCTAssertTrue(empty.waitToExist(timeout: 5), "the empty service list")
         XCTAssertFalse(app.buttons["newAppointment.service.0"].exists, "a switched-off service was offered")
         XCTAssertTrue(empty.buttons.firstMatch.exists, "no New service on the empty list")
+        app.navigationBars.buttons.firstMatch.tap()
+
+        app.swipeUp()
+        app.tapButton("newAppointment.service.openButton")
+        let row = app.element(withPrefix: "services.row.")
+        XCTAssertTrue(row.waitToExist(timeout: 5), "Services did not open")
+        row.swipeLeft()
+        let switchOn = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "services.activeAction."))
+            .firstMatch
+        XCTAssertTrue(switchOn.waitToExist(timeout: 5), "no switch-on action on the service")
+        switchOn.tap()
+        app.tapButton("newAppointment.services.doneButton")
+
+        XCTAssertTrue(app.element("newAppointment.service.none").waitToVanish(timeout: 5))
+        app.choose("newAppointment.service.0", from: "newAppointment.serviceRow")
     }
 
     // MARK: - Business time zone (fix-reschedule-day)
