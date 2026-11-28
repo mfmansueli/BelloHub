@@ -177284,7 +177284,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Stattdessen Telefonnummer verwenden"
+            "value" : "Mit Telefonnummer anmelden"
           }
         },
         "en" : {
@@ -184471,92 +184471,722 @@
         }
       }
     },
-    "onb.welcome.getStarted" : {
-      "comment" : "Welcome screen primary button.",
+    "onb.welcome.feature.day.line" : {
+      "comment" : "Welcome screen (1.1, before sign-in), addressed to the professional (pt-BR você, pt-PT without você, de du, tr siz, id kamu; nothing agrees in gender with her). Feature row 3 of 4, the one secondary line under the title: who is coming today and which times are still free. DM Sans 13, ONE line in 279 pt (iPhone SE, measured by a unit test; about 40 Latin characters). Nothing the title already says.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "البدء"
+            "value" : "من سيحضر والأوقات المتاحة."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Los geht's"
+            "value" : "Wer kommt und was noch frei ist."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Get started"
+            "value" : "Who's coming and what's still free."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Get started"
+            "value" : "Who's coming and what's still free."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Empezar"
+            "value" : "Quién viene y qué queda libre."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Empezar"
+            "value" : "Quién viene y qué queda libre."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Empezar"
+            "value" : "Quién viene y qué queda libre."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Commencer"
+            "value" : "Qui vient et ce qui reste libre."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "शुरू करें"
+            "value" : "कौन आ रहा है और कौन-सा समय खाली है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mulai"
+            "value" : "Siapa datang dan jam yang masih kosong."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Inizia"
+            "value" : "Chi viene e cosa resta libero."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Começar"
+            "value" : "Quem vem e os horários livres."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Começar"
+            "value" : "Quem vem e os horários livres."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Başla"
+            "value" : "Kim geliyor, hangi saatler boş."
+          }
+        }
+      }
+    },
+    "onb.welcome.feature.day.title" : {
+      "comment" : "Welcome screen (1.1, before sign-in), addressed to the professional (pt-BR você, pt-PT without você, de du, tr siz, id kamu; nothing agrees in gender with her). Feature row 3 of 4, title: her calendar for today (glossary \"calendar (tab)\"). DM Sans 17 semibold, ONE line in 279 pt (iPhone SE, measured by a unit test; about 28 Latin characters). Sentence case, no period.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تقويم اليوم"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Heute im Kalender"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Today's calendar"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Today's calendar"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La agenda de hoy"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La agenda de hoy"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La agenda de hoy"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "L’agenda du jour"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आज का कैलेंडर"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kalender hari ini"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "L'agenda di oggi"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A agenda do dia"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A agenda do dia"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bugünkü takviminiz"
+          }
+        }
+      }
+    },
+    "onb.welcome.feature.link.line" : {
+      "comment" : "Welcome screen (1.1, before sign-in), addressed to the professional (pt-BR você, pt-PT without você, de du, tr siz, id kamu; nothing agrees in gender with her). Feature row 4 of 4, the one secondary line under the title: they book from her booking link (glossary \"booking link\"; \"your link\" is enough here), even while she is with another client. DM Sans 13, ONE line in 279 pt (iPhone SE, measured by a unit test; about 40 Latin characters). Nothing the title already says.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "عبر رابطك، حتى أثناء عملك."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Über deinen Link, auch bei der Arbeit."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "From your link, even while you work."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "From your link, even while you work."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Desde tu enlace, mientras atiendes."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Desde tu enlace, mientras atiendes."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Desde tu enlace, mientras atiendes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Via votre lien, même pendant un soin."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आपके लिंक से, काम के बीच भी।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lewat tautanmu, sambil kamu bekerja."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dal tuo link, anche mentre lavori."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pelo seu link, enquanto você atende."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pelo seu link, mesmo enquanto atende."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bağlantınızdan, siz çalışırken bile."
+          }
+        }
+      }
+    },
+    "onb.welcome.feature.link.title" : {
+      "comment" : "Welcome screen (1.1, before sign-in), addressed to the professional (pt-BR você, pt-PT without você, de du, tr siz, id kamu; nothing agrees in gender with her). Feature row 4 of 4, title: clients book their visits themselves, without messaging her. Clients in the grammatical generic (glossary \"client\"; de Kundschaft). DM Sans 17 semibold, ONE line in 279 pt (iPhone SE, measured by a unit test; about 28 Latin characters). Sentence case, no period.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "العملاء يحجزون بأنفسهم"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kundschaft bucht selbst"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clients book themselves"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Clients book themselves"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Los clientes reservan solos"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Los clientes agendan solos"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Los clientes agendan solos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Les clients réservent seuls"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "क्लाइंट ख़ुद बुक करते हैं"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Klien memesan sendiri"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "I clienti prenotano da soli"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O cliente agenda sozinho"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O cliente marca sozinho"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Randevuyu müşteri alır"
+          }
+        }
+      }
+    },
+    "onb.welcome.feature.memory.line" : {
+      "comment" : "Welcome screen (1.1, before sign-in), addressed to the professional (pt-BR você, pt-PT without você, de du, tr siz, id kamu; nothing agrees in gender with her). Feature row 1 of 4, the one secondary line under the title: what she notes once comes back by itself at the client's next visit (Before you start shows it). Her own notes, never advice from the app. DM Sans 13, ONE line in 279 pt (iPhone SE, measured by a unit test; about 40 Latin characters). Nothing the title already says.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ما يُدوَّن مرة يظهر في الزيارة التالية."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Einmal notiert, beim nächsten Mal da."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Note it once, see it next visit."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Note it once, see it next visit."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lo apuntas una vez y sale en la próxima."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¿Lo anotaste? Sale en la próxima cita."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¿Lo anotaste? Sale en la próxima cita."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Noté une fois, présent à chaque visite."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "एक बार नोट करें, अगली विज़िट पर दिखेगा।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Catat sekali, muncul saat dia datang."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lo annoti e lo ritrovi alla prossima."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Anotou uma vez? Aparece na próxima."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Anotou uma vez? Aparece na próxima."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bir kez not edin, sonra hep karşınızda."
+          }
+        }
+      }
+    },
+    "onb.welcome.feature.memory.title" : {
+      "comment" : "Welcome screen (1.1, before sign-in), addressed to the professional (pt-BR você, pt-PT without você, de du, tr siz, id kamu; nothing agrees in gender with her). Feature row 1 of 4, title: the app keeps what she noted about each client. Clients in the grammatical generic (glossary \"client\"). DM Sans 17 semibold, ONE line in 279 pt (iPhone SE, measured by a unit test; about 28 Latin characters). Sentence case, no period.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لا يُنسى أي عميل"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jede Person im Blick"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Every client, remembered"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Every client, remembered"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ningún cliente olvidado"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ningún cliente olvidado"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ningún cliente olvidado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aucun client oublié"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "हर क्लाइंट याद रहता है"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tak ada klien yang terlupa"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nessun cliente dimenticato"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cada cliente na memória"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cada cliente na memória"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hiçbir müşteri unutulmaz"
+          }
+        }
+      }
+    },
+    "onb.welcome.feature.visits.line" : {
+      "comment" : "Welcome screen (1.1, before sign-in), addressed to the professional (pt-BR você, pt-PT without você, de du, tr siz, id kamu; nothing agrees in gender with her). Feature row 2 of 4, the one secondary line under the title: each visit keeps what she did, and the app shows when the client is due back (glossary \"follow-up\": pt-BR retorno). Organizer words only: what she recorded, never a clinical judgment. DM Sans 13, ONE line in 279 pt (iPhone SE, measured by a unit test; about 40 Latin characters). Nothing the title already says.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ما تم إنجازه وموعد المتابعة."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jede Behandlung und wann es weitergeht."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What you did and when they're due back."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "What you did and when they're due back."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lo que hiciste y cuándo le toca volver."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lo que hiciste y cuándo le toca volver."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lo que hiciste y cuándo le toca volver."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ce qui a été fait et le prochain suivi."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आपने क्या किया और फ़ॉलो-अप कब है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apa yang dikerjakan dan kapan kembali."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cosa hai fatto e quando richiamare."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O que foi feito e o próximo retorno."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O que foi feito e o próximo seguimento."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yapılan işlemler ve takip zamanı."
+          }
+        }
+      }
+    },
+    "onb.welcome.feature.visits.title" : {
+      "comment" : "Welcome screen (1.1, before sign-in), addressed to the professional (pt-BR você, pt-PT without você, de du, tr siz, id kamu; nothing agrees in gender with her). Feature row 2 of 4, title: she follows each client over time, one visit after another (pt-BR visit = atendimento). DM Sans 17 semibold, ONE line in 279 pt (iPhone SE, measured by a unit test; about 28 Latin characters). Sentence case, no period.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "زيارة بعد زيارة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Besuch für Besuch"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Visit after visit"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Visit after visit"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Visita tras visita"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Visita tras visita"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Visita tras visita"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Visite après visite"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "विज़िट दर विज़िट"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kunjungan demi kunjungan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Visita dopo visita"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Atendimento a atendimento"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Visita após visita"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ziyaretten ziyarete"
           }
         }
       }
@@ -184651,272 +185281,92 @@
         }
       }
     },
-    "onb.welcome.pill" : {
-      "comment" : "Welcome screen tagline pill.",
+    "onb.welcome.headline" : {
+      "comment" : "Welcome screen (1.1, before sign-in), addressed to the professional (pt-BR você, pt-PT without você, de du, tr siz, id kamu; nothing agrees in gender with her). The headline, under the sample card and the Bello Hub lockup. Fraunces 34 pt, AT MOST 2 LINES in 335 pt (iPhone SE, measured by a unit test; about 36 to 38 Latin characters). Owner rule: it names BOTH the calendar (glossary \"calendar (tab)\") and the client record (glossary \"client record\": pt ficha, es ficha, it scheda cliente, fr dossier, de Akte, tr müşteri dosyası, id berkas klien). en-GB keeps \"calendar\", not \"diary\".",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "نتذكّر نيابةً عنك"
+            "value" : "تقويمك وسجل كل عميل."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gemerkt, damit du es nicht musst"
+            "value" : "Dein Kalender mit allen Akten."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Remembered, so you don't have to"
+            "value" : "Your calendar, with each client's record."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Remembered, so you don't have to"
+            "value" : "Your calendar, with each client's record."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Recordado, para que no tengas que hacerlo"
+            "value" : "Tu agenda y la ficha de cada cliente."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Recordado, para que tú no tengas que hacerlo"
+            "value" : "Tu agenda y la ficha de cada cliente."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Recordado, para que tú no tengas que hacerlo"
+            "value" : "Tu agenda y la ficha de cada cliente."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Retenu, pour que vous n'ayez pas à le faire"
+            "value" : "Votre agenda et vos dossiers clients."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "याद रखा, ताकि आपको न रखना पड़े"
+            "value" : "आपका कैलेंडर और हर क्लाइंट का रिकॉर्ड।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Diingat, supaya kamu tak perlu"
+            "value" : "Kalendermu dan berkas setiap klien."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ricordato, così non devi farlo tu"
+            "value" : "L'agenda e la scheda di ogni cliente."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lembrado, para você não precisar"
+            "value" : "Sua agenda e a ficha de cada cliente."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lembrado, para não ter de o fazer"
+            "value" : "A agenda e a ficha de cada cliente."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hatırlandı, siz hatırlamak zorunda kalmayın"
-          }
-        }
-      }
-    },
-    "onb.welcome.sample.important" : {
-      "comment" : "Welcome sample: label of an important note.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "مهم"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Wichtig"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Important"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Important"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Importante"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Importante"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Importante"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Important"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "ज़रूरी"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Penting"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Importante"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Importante"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Importante"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Önemli"
-          }
-        }
-      }
-    },
-    "onb.welcome.sample.lastVisit" : {
-      "comment" : "Welcome sample: the last visit line of a client card. Made-up content.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "آخر زيارة 30 أغسطس · فيشال التوهج"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Letzter Besuch 30. Aug. · Glow-Facial"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Last visit Aug 30 · Glow Facial"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Last visit Aug 30 · Glow Facial"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Última visita 30 ago · Facial Glow"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Última visita 30 ago · Facial Glow"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Última visita 30 ago · Facial Glow"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Dernière visite 30 août · Soin éclat"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "आख़िरी विज़िट 30 अग. · ग्लो फ़ेशियल"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Kunjungan terakhir 30 Agu · Glow Facial"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ultima visita 30 ago · Glow Facial"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Última visita 30 ago · Glow Facial"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Última visita 30 ago · Glow Facial"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Son ziyaret 30 Ağu · Glow Cilt Bakımı"
+            "value" : "Takviminiz ve her müşterinin dosyası."
           }
         }
       }
@@ -185011,182 +185461,182 @@
         }
       }
     },
-    "onb.welcome.sample.photos" : {
-      "comment" : "Welcome sample card: the client's private photos",
+    "onb.welcome.sample.photosPrivate" : {
+      "comment" : "Welcome sample card at the top of the screen: one made-up client's record (decorative, VoiceOver skips it). The photos line: this client's before and after photos (glossary \"before and after\"), 6 of them in the sample, kept private inside the app. DM Sans 13, ONE line in 255 pt.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "صور قبل وبعد، خاصة"
+            "value" : "قبل وبعد · ست صور خاصة"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vorher-nachher-Fotos, privat"
+            "value" : "Vorher und nachher · 6 private Fotos"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Before and after photos, private"
+            "value" : "Before and after · 6 private photos"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Before and after photos, private"
+            "value" : "Before and after · 6 private photos"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fotos de antes y después, privadas"
+            "value" : "Antes y después · 6 fotos privadas"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fotos de antes y después, privadas"
+            "value" : "Antes y después · 6 fotos privadas"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fotos de antes y después, privadas"
+            "value" : "Antes y después · 6 fotos privadas"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Photos avant et après, privées"
+            "value" : "Avant et après · 6 photos privées"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "पहले और बाद की फ़ोटो, निजी"
+            "value" : "पहले और बाद · 6 निजी फ़ोटो"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Foto sebelum dan sesudah, pribadi"
+            "value" : "Sebelum dan sesudah · 6 foto pribadi"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Foto prima e dopo, private"
+            "value" : "Prima e dopo · 6 foto private"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fotos de antes e depois, privadas"
+            "value" : "Antes e depois · 6 fotos privadas"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fotografias de antes e depois, privadas"
+            "value" : "Antes e depois · 6 fotos privadas"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Öncesi ve sonrası fotoğraflar, özel"
+            "value" : "Öncesi ve sonrası · 6 özel fotoğraf"
           }
         }
       }
     },
-    "onb.welcome.sample.service1" : {
-      "comment" : "Welcome sample: a service name.",
+    "onb.welcome.sample.remember" : {
+      "comment" : "Welcome sample card at the top of the screen: one made-up client's record (decorative, VoiceOver skips it). The label over the professional's own note (\"Sensitive skin · fragrance-free products\"): something she wrote to remember, never a verdict by the app; \"noted by you\" as in Before you start (beforeYouStart.noted). DM Sans 13 semibold, ONE line in 280 pt.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تنظيف عميق للبشرة"
+            "value" : "للتذكّر · دوّنتها بنفسك"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tiefenreinigung"
+            "value" : "Dran denken · von dir notiert"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deep Cleansing"
+            "value" : "Remember · noted by you"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Deep Cleansing"
+            "value" : "Remember · noted by you"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Limpieza facial profunda"
+            "value" : "Para recordar · anotado por ti"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Limpieza profunda"
+            "value" : "Para recordar · anotado por ti"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Limpieza profunda"
+            "value" : "Para recordar · anotado por ti"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nettoyage de peau profond"
+            "value" : "À retenir · noté par vous"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "डीप क्लींज़िंग"
+            "value" : "याद रखें · आपके द्वारा दर्ज"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pembersihan Mendalam"
+            "value" : "Perlu diingat · dicatat oleh kamu"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pulizia profonda del viso"
+            "value" : "Da ricordare · annotato da te"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Limpeza de pele profunda"
+            "value" : "Para lembrar · anotado por você"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Limpeza de pele profunda"
+            "value" : "Para lembrar · anotado por si"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Derin Temizlik"
+            "value" : "Unutmayın · sizin notunuz"
           }
         }
       }
@@ -185281,6 +185731,186 @@
         }
       }
     },
+    "onb.welcome.sample.visitCount" : {
+      "comment" : "Welcome sample card at the top of the screen: one made-up client's record (decorative, VoiceOver skips it). The chip: this is the client's sixth visit. Written out, with no number formatter, so the ordinal agrees with the word for visit (pt-BR 6ª visita, de 6. Besuch). DM Sans 12, AT MOST about 12 characters.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الزيارة السادسة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "6. Besuch"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "6th visit"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "6th visit"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "6.ª visita"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "6.ª visita"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "6.ª visita"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "6e visite"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "छठी विज़िट"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kunjungan ke-6"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "6ª visita"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "6ª visita"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "6.ª visita"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "6. ziyaret"
+          }
+        }
+      }
+    },
+    "onb.welcome.sample.when" : {
+      "comment" : "Welcome sample card at the top of the screen: one made-up client's record (decorative, VoiceOver skips it). The line under the client's name: her visit today. %1$@ is a time already formatted for the language (11:30, 11:30 AM); %2$@ is the sample service (onb.welcome.sample.service2, \"Glow Facial\"). Keep both placeholders. DM Sans 13, ONE line in 230 pt.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "اليوم، %1$@ · %2$@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Heute, %1$@ · %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Today, %1$@ · %2$@"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Today, %1$@ · %2$@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hoy, %1$@ · %2$@"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hoy, %1$@ · %2$@"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hoy, %1$@ · %2$@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aujourd’hui, %1$@ · %2$@"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आज, %1$@ · %2$@"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hari ini, %1$@ · %2$@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Oggi, %1$@ · %2$@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hoje, %1$@ · %2$@"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hoje, %1$@ · %2$@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bugün %1$@ · %2$@"
+          }
+        }
+      }
+    },
     "onb.welcome.signIn" : {
       "comment" : "Link that opens sign-in.",
       "extractionState" : "manual",
@@ -185367,276 +185997,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Giriş yap"
-          }
-        }
-      }
-    },
-    "onb.welcome.subtitle" : {
-      "comment" : "Welcome screen subtitle.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "زيارات كل عميل وصوره، في سجل خاص واحد."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Verlauf und Fotos jeder Person in einer privaten Akte."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Each client's history and photos, in one private record."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Each client's history and photos, in one private record."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "El historial y las fotos de cada cliente, en una ficha privada."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "El historial y las fotos de cada cliente, en una ficha privada."
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "El historial y las fotos de cada cliente, en una ficha privada."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "L’historique et les photos de chaque client, dans un dossier privé."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "हर क्लाइंट का इतिहास और फ़ोटो, एक निजी रिकॉर्ड में।"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Riwayat dan foto setiap klien, dalam satu berkas pribadi."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Storico e foto di ogni cliente, in una scheda privata."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Histórico e fotos de cada cliente, numa ficha privada."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Histórico e fotografias de cada cliente, numa ficha privada."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Her müşterinin geçmişi ve fotoğrafları tek bir özel dosyada."
-          }
-        }
-      }
-    },
-    "onb.welcome.tagline" : {
-      "comment" : "Welcome screen headline: three words, one per area of the app.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "مواعيدك منظّمة. وعملاؤك في متابعة دائمة."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Organisiere deinen Kalender. Begleite deine ganze Kundschaft."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Organize your agenda. Follow every client."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Organise your diary. Follow every client."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Organiza tu agenda. Acompaña a cada cliente."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Organiza tu agenda. Acompaña a cada cliente."
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Organiza tu agenda. Acompaña a cada cliente."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Organisez votre agenda. Suivez chaque client."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "अपना अपॉइंटमेंट कैलेंडर व्यवस्थित करें। हर क्लाइंट का ध्यान रखें।"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Atur agendamu. Ikuti setiap klien."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Organizza l'agenda. Segui ogni cliente."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Organize sua agenda. Acompanhe cada cliente."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Organize a sua agenda. Acompanhe cada cliente."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ajandanızı düzenleyin. Her müşteriyi takip edin."
-          }
-        }
-      }
-    },
-    "onb.welcome.today" : {
-      "comment" : "Welcome screen sample card title.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "اليوم"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Heute"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Today"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Today"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Hoy"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Hoy"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Hoy"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Aujourd'hui"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "आज"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Hari ini"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Oggi"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Hoje"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Hoje"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Bugün"
           }
         }
       }

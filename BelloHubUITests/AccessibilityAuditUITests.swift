@@ -69,7 +69,7 @@ final class AccessibilityAuditUITests: XCTestCase {
 
     private func walkOnboarding(locale: String, largestText: Bool, tag: String) throws {
         let app = launch(locale: locale, largestText: largestText, arguments: [])
-        XCTAssertTrue(app.staticTexts["welcome.tagline"].waitToExist(timeout: 10), "\(tag) welcome")
+        XCTAssertTrue(app.staticTexts["welcome.headline"].waitToExist(timeout: 10), "\(tag) welcome")
         try audit(app, "\(tag) welcome")
         app.tapButton("welcome.phoneButton")
         XCTAssertTrue(app.staticTexts["signIn.title"].waitToExist(timeout: 5), "\(tag) sign in")
