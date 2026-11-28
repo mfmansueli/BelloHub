@@ -1,0 +1,198 @@
+//
+//  ChoiceListView.swift
+//  BelloHub
+//
+
+import SwiftUI
+
+/// The screen a `ChoiceLink` pushes (D110, DESIGN.md "Choice pattern"), like the lists Calendar and Settings push
+/// from a form row: "New …" first when the caller can create one in place, an optional "None" row, then every option
+/// with a check mark on the chosen ones. One choice returns to the form as soon as it is made, a new item made from
+/// "New …" included; several stay until Done. The system search appears once the list is long
+/// (`ChoiceSearch.threshold`). Loading, error and empty states are `ScreenStateView`'s; the empty state offers the
+/// add action, so the list is never a dead end.
+///
+/// Identifiers: `<idPrefix>.list`, rows `<idPrefix>.<index>` (in the order shown), `<idPrefix>.none`,
+/// `<idPrefix>.newButton`, `<idPrefix>.doneButton`, `<idPrefix>.empty`, `<idPrefix>.loading`, `<idPrefix>.error`.
+struct ChoiceListView<ID: Hashable>: View {
+    let title: LocalizedStringResource
+    let options: [ChoiceOption<ID>]
+    let selection: ChoiceSelection<ID>
+    let idPrefix: String
+    /// The row that clears a single choice ("No plan"); nil when a choice is required.
+    var noneTitle: LocalizedStringResource?
+    /// "New service": the caller opens its editor; what it creates comes back chosen.
+    var addTitle: LocalizedStringKey?
+    var onAdd: (() -> Void)?
+    var emptyIcon = Icon.sparkle
+    var emptyTitle: LocalizedStringKey = "choice.empty.title"
+    var emptyMessage: LocalizedStringKey = "choice.empty.message"
+    var isLoading = false
+    var errorMessage: String?
+    var retry: (() -> Void)?
+    /// What a query matches; by default the title and the line under it (`ChoiceSearch`).
+    var matches: (ChoiceOption<ID>, String) -> Bool = { option, query in
+        ChoiceSearch.matches([option.title, option.subtitle ?? ""], query: query)
+    }
+
+    @State private var query = ""
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale) private var locale
+
+    private var phase: ScreenPhase {
+        ScreenPhase.resolve(
+            isLoading: isLoading && options.isEmpty, errorMessage: errorMessage, isEmpty: options.isEmpty
+        )
+    }
+
+    private var shown: [ChoiceOption<ID>] {
+        let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return options }
+        return options.filter { matches($0, trimmed) }
+    }
+
+    var body: some View {
+        ScreenStateView(phase: phase, prefix: idPrefix, retry: retry) {
+            emptyState
+        } content: {
+            list
+        }
+        .frame(maxHeight: .infinity, alignment: .top)
+        .background(Palette.bg)
+        .navigationTitle(Text(title.localized(in: locale)))
+        .navigationBarTitleDisplayMode(.inline)
+        .modifier(ChoiceSearchable(isOn: ChoiceSearch.showsSearch(optionCount: options.count), query: $query))
+        .toolbar {
+            if case .multiple = selection {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button { dismiss() } label: { Text("common.done") }
+                        .accessibilityIdentifier("\(idPrefix).doneButton")
+                }
+            }
+        }
+        // A single choice returns as soon as it changes: a tap here, or the item "New …" just created.
+        .onChange(of: singleValue) { dismiss() }
+    }
+
+    // MARK: - Parts
+
+    private var list: some View {
+        List {
+            if let addTitle, let onAdd {
+                Section {
+                    Button(action: onAdd) { AddRowLabel(title: addTitle) }
+                        .listRowBackground(Palette.surface)
+                        .accessibilityIdentifier("\(idPrefix).newButton")
+                }
+            }
+            Section {
+                if let noneTitle, query.isEmpty {
+                    row(RowContent(title: noneTitle.resolved(in: locale)), isSelected: singleValue == nil,
+                        identifier: "\(idPrefix).none") { choose(nil) }
+                }
+                ForEach(Array(shown.enumerated()), id: \.element.id) { index, option in
+                    row(RowContent(title: option.title, subtitle: option.subtitle, avatarID: option.avatarID),
+                        isSelected: isSelected(option.id), identifier: "\(idPrefix).\(index)") { choose(option.id) }
+                }
+            }
+        }
+        .listStyle(.insetGrouped)
+        .scrollContentBackground(.hidden)
+        .overlay {
+            if shown.isEmpty && !query.isEmpty { ContentUnavailableView.search(text: query) }
+        }
+        .accessibilityIdentifier("\(idPrefix).list")
+    }
+
+    private var emptyState: some View {
+        EmptyState(icon: emptyIcon, title: emptyTitle, message: emptyMessage, actionTitle: addTitle, action: onAdd)
+            .padding(.horizontal, Spacing.gutter)
+            .padding(.top, Spacing.xl)
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier("\(idPrefix).empty")
+    }
+
+    /// What one row shows: an option, or the "None" row.
+    private struct RowContent {
+        let title: String
+        var subtitle: String?
+        var avatarID: String?
+    }
+
+    private func row(
+        _ content: RowContent, isSelected: Bool, identifier: String, action: @escaping () -> Void
+    ) -> some View {
+        Button(action: action) {
+            HStack(spacing: Spacing.row) {
+                if let avatarID = content.avatarID { Avatar(name: content.title, id: avatarID, size: 36) }
+                VStack(alignment: .leading, spacing: Spacing.xxs) {
+                    Text(spoken: content.title, locale: locale)
+                        .font(isSelected ? Typography.bodyStrong : Typography.body).foregroundStyle(Palette.ink)
+                    if let subtitle = content.subtitle, !subtitle.isEmpty {
+                        Text(spoken: subtitle, locale: locale).font(Typography.meta).foregroundStyle(Palette.ink2)
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                if isSelected {
+                    Image(icon: .check)
+                        .font(Typography.bodyStrong)
+                        .foregroundStyle(Palette.roseText)
+                        .accessibilityHidden(true)
+                }
+            }
+            .frame(minHeight: Spacing.touchTarget)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .listRowBackground(Palette.surface)
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
+        .accessibilityIdentifier(identifier)
+    }
+
+    // MARK: - Choosing
+
+    private var singleValue: ID? {
+        if case .single(let binding) = selection { return binding.wrappedValue }
+        return nil
+    }
+
+    private func isSelected(_ id: ID) -> Bool {
+        switch selection {
+        case .single(let binding): binding.wrappedValue == id
+        case .multiple(let binding): binding.wrappedValue.contains(id)
+        }
+    }
+
+    private func choose(_ id: ID?) {
+        switch selection {
+        case .single(let binding):
+            // The same choice again changes nothing, so it returns here; a new one returns through `onChange`.
+            if binding.wrappedValue == id { dismiss() } else { binding.wrappedValue = id }
+        case .multiple(let binding):
+            guard let id else {
+                binding.wrappedValue = []
+                return
+            }
+            if binding.wrappedValue.contains(id) {
+                binding.wrappedValue.remove(id)
+            } else {
+                binding.wrappedValue.insert(id)
+            }
+        }
+    }
+}
+
+/// The system search on a choice list, only once the list is long enough to need it (`ChoiceSearch.threshold`).
+private struct ChoiceSearchable: ViewModifier {
+    let isOn: Bool
+    @Binding var query: String
+
+    func body(content: Content) -> some View {
+        if isOn {
+            content.searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always))
+        } else {
+            content
+        }
+    }
+}
