@@ -33,10 +33,17 @@ private struct FieldBorderModifier<S: InsettableShape>: ViewModifier {
         return isFocused ? Palette.roseText : Palette.fieldBorder
     }
 
+    // The animation sits on the border alone. On the whole field it also animated the text field's own layout as it
+    // took focus, and the first tap then read as a double tap: the word under the finger was selected and the
+    // suggestions bar opened (owner, 2026-11-28).
     func body(content: Content) -> some View {
         content
-            .overlay { shape.strokeBorder(color, lineWidth: isFocused ? 2 : 1.5).allowsHitTesting(false) }
-            .animation(reduceMotion ? nil : .easeOut(duration: 0.15), value: isFocused)
-            .animation(reduceMotion ? nil : .easeOut(duration: 0.15), value: hasError)
+            .overlay {
+                shape.strokeBorder(color, lineWidth: isFocused ? 2 : 1.5)
+                    .animation(reduceMotion ? nil : .easeOut(duration: 0.15), value: isFocused)
+                    .animation(reduceMotion ? nil : .easeOut(duration: 0.15), value: hasError)
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(true)
+            }
     }
 }
