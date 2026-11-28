@@ -31,10 +31,7 @@ final class TreatmentPlanUITests: XCTestCase {
         // New appointment opens for Ana, inside the plan.
         XCTAssertTrue(app.element("newAppointment.confirmButton").waitToExist(timeout: 10))
         XCTAssertTrue(app.element("newAppointment.planPicker").waitToExist(timeout: 10), "the plan is not chosen")
-        let serviceRow = app.buttons["newAppointment.serviceRow"]
-        if serviceRow.waitToExist(timeout: 3), serviceRow.label.contains("None") {
-            app.choose("newAppointment.service.0", from: "newAppointment.serviceRow")
-        }
+        app.choose("newAppointment.service.0", from: "newAppointment.serviceRow")
         XCTAssertTrue(chooseFirstOpenTime(in: app), "no open time in the next days")
         let confirm = app.buttons["newAppointment.confirmButton"]
         app.scrollAboveBottomBar(confirm)

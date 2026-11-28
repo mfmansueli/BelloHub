@@ -44,8 +44,14 @@ extension XCUIApplication {
     /// Types into a multi-line note field (a vertical `TextField`), replacing nothing: the cursor goes to the end.
     @MainActor
     func typeIntoNote(_ text: String, identifier: String, file: StaticString = #filePath, line: UInt = #line) {
-        let field = descendants(matching: .any).matching(identifier: identifier).firstMatch
-        XCTAssertTrue(field.waitToExist(timeout: 10), "no note field \(identifier)", file: file, line: line)
+        // The field's frame and its text view can share the identifier; typing goes to the one that takes focus.
+        let matches = descendants(matching: .any).matching(identifier: identifier)
+        let editable = matches.matching(NSPredicate(
+            format: "elementType IN %@",
+            [XCUIElement.ElementType.textView.rawValue, XCUIElement.ElementType.textField.rawValue]
+        )).firstMatch
+        let field = editable.waitToExist(timeout: 10) ? editable : matches.firstMatch
+        XCTAssertTrue(field.waitToExist(timeout: 2), "no note field \(identifier)", file: file, line: line)
         scrollAboveBottomBar(field)
         field.tap()
         field.typeText(text)

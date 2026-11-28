@@ -124,7 +124,8 @@ final class HomeUITests: XCTestCase {
         XCTAssertTrue(app.buttons["newAppointment.cancelButton"].waitToExist(timeout: 10), "no New appointment")
         let serviceRow = app.buttons["newAppointment.serviceRow"]
         XCTAssertTrue(serviceRow.waitToExist(timeout: 5), "no service row")
-        XCTAssertFalse(serviceRow.label.contains("None"), "no service chosen: \(serviceRow.label)")
+        // The row reads "Service, Choose" until one is chosen.
+        XCTAssertFalse(serviceRow.label.contains("Choose"), "no service chosen: \(serviceRow.label)")
     }
 
     // MARK: - Helpers
