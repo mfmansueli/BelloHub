@@ -111,21 +111,32 @@ struct IncidentContentView: View {
         )
     }
 
+    /// Three peers (D108 rule 3): segmented; the inline menu at the accessibility text sizes.
     private var severity: some View {
-        ChoiceChips(
-            title: "incident.severity", options: IncidentSeverity.allCases,
-            isSelected: { viewModel.draft.severity == $0 }, label: { $0.title.resolved(in: locale) },
-            identifier: { "incident.severity.\($0.rawValue)" }, onSelect: { viewModel.draft.severity = $0 }
+        // None is chosen for her (CLI-05): no segment is on until she picks one; the menu row reads "Choose".
+        SegmentedChoiceRow(
+            title: "incident.severity", selection: $viewModel.draft.severity,
+            options: IncidentSeverity.allCases.map(Optional.some),
+            label: { $0?.title.resolved(in: locale) ?? LocalizedStringResource("choice.choose").resolved(in: locale) },
+            identifier: "incident.severityPicker"
         )
     }
 
+    /// Five fixed places, optional (D108 rule 4): the inline menu, "None" first.
     private var area: some View {
-        ChoiceChips(
-            title: "incident.area", options: IncidentArea.allCases,
-            isSelected: { viewModel.draft.area == $0 }, label: { $0.title.resolved(in: locale) },
-            identifier: { "incident.area.\($0.rawValue)" },
-            onSelect: { viewModel.draft.area = viewModel.draft.area == $0 ? nil : $0 }
-        )
+        MenuRow(
+            title: "incident.area", selection: $viewModel.draft.area,
+            value: viewModel.draft.area?.title.resolved(in: locale)
+                ?? LocalizedStringResource("choice.none", defaultValue: "None").resolved(in: locale)
+        ) {
+            Text("choice.none").tag(IncidentArea?.none)
+            ForEach(IncidentArea.allCases) { place in
+                Text(place.title.localized(in: locale)).tag(IncidentArea?.some(place))
+            }
+        }
+        .padding(.horizontal, Spacing.md)
+        .belloCard(cornerRadius: Radius.tile)
+        .accessibilityIdentifier("incident.areaPicker")
     }
 
     private var actions: some View {

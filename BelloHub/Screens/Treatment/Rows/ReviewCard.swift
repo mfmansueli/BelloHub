@@ -47,15 +47,16 @@ struct ReviewCard: View {
                 .strikethrough(proposal.decision == .dropped)
                 .accessibilityIdentifier("\(identifier).value")
             if proposal.isPending {
-                FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm, wrapsLongChildren: true) {
+                // Actions, not choices (D108 rule 7): buttons side by side while their words fit, stacked otherwise.
+                FittingRow {
                     Button(action: onKeep) { Text("treatmentFlow.review.keep") }
-                        .buttonStyle(.belloChip(selected: true))
+                        .buttonStyle(.belloSecondary)
                         .accessibilityIdentifier("\(identifier).keep")
                     Button(action: startEditing) { Text("treatmentFlow.review.edit") }
-                        .buttonStyle(.belloChip(selected: false))
+                        .buttonStyle(.belloSecondary)
                         .accessibilityIdentifier("\(identifier).edit")
                     Button(action: onDrop) { Text("treatmentFlow.review.drop") }
-                        .buttonStyle(.belloChip(selected: false))
+                        .buttonStyle(.belloSecondary)
                         .accessibilityIdentifier("\(identifier).drop")
                 }
             } else {
@@ -72,12 +73,12 @@ struct ReviewCard: View {
                 field: proposal.field, value: $editedValue, suggestions: suggestions,
                 idPrefix: "treatmentFlow.review"
             )
-            FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm, wrapsLongChildren: true) {
+            FittingRow {
                 Button {
                     onEdit(editedValue)
                     isEditing = false
                 } label: { Text("treatmentFlow.review.saveEdit") }
-                    .buttonStyle(.belloChip(selected: true))
+                    .buttonStyle(.belloSecondary)
                     .accessibilityIdentifier("\(identifier).saveEdit")
                 Button { isEditing = false } label: { Text("common.cancel") }
                     .buttonStyle(.belloLink)
