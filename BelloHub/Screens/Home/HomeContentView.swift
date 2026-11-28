@@ -182,7 +182,7 @@ struct HomeContentView: View {
                 )
                 .motionRow()
             }
-            if !digest.restOfToday.isEmpty { restOfToday(digest).motionRow() }
+            if !digest.restOfToday.isEmpty { restOfToday(digest, now: now).motionRow() }
             if let registrationCard {
                 HomeRegistrationCard(
                     card: registrationCard, limit: viewModel.registrationLimit, onSeePlans: { showsPlan = true },
@@ -245,7 +245,7 @@ struct HomeContentView: View {
         }
     }
 
-    private func restOfToday(_ digest: AgendaDigest) -> some View {
+    private func restOfToday(_ digest: AgendaDigest, now: Date) -> some View {
         VStack(alignment: .leading, spacing: 0) {
             HStack(alignment: .firstTextBaseline) {
                 Text("home.rest.title")
@@ -260,8 +260,19 @@ struct HomeContentView: View {
             }
             .padding(.bottom, Spacing.row)
             ListCard(dividerInset: 76) {
-                ForEach(digest.restOfToday) { visit in
+                ForEach(HomeBlockIDs.shown(digest.restOfToday, limit: HomeBlockIDs.restShown)) { visit in
                     HomeVisitRow(visit: visit, formatters: formatters).motionRow()
+                }
+                // D110: three visits at most; the whole day is Calendar's.
+                if HomeBlockIDs.showsSeeAll(count: digest.restOfToday.count, limit: HomeBlockIDs.restShown) {
+                    Button { navigation?.openCalendar(on: now) } label: {
+                        HomeCountRow(
+                            icon: .calendar, tone: .sage, title: Text("home.seeAll"),
+                            count: formatters.number(digest.restOfToday.count)
+                        )
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("home.rest.seeAll")
                 }
             }
         }
