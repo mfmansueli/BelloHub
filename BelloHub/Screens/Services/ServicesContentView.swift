@@ -108,7 +108,7 @@ struct ServicesContentView: View {
                     // The swipe's twins and Move up / down in the long-press menu: no swipe or drag needed (AX-M).
                     .reorderActions(
                         index: index, count: viewModel.services.count, move: { viewModel.move(from: $0, to: $1) },
-                        rowActions: { swipeActions(for: service) }
+                        rowActions: { swipeActions(for: service, place: .menu) }
                     )
                     .accessibilityIdentifier("services.row.\(service.id.uuidString)")
                     .accessibilityHint(Text("services.row.hint"))
@@ -128,10 +128,11 @@ struct ServicesContentView: View {
     }
 
     @ViewBuilder
-    private func swipeActions(for service: Service) -> some View {
-        Button(role: .destructive) { pendingDeletion = service } label: { Text("services.delete.action") }
-            .tint(SwipePalette.destructive)
-            .accessibilityIdentifier("services.deleteAction.\(service.id.uuidString)")
+    private func swipeActions(for service: Service, place: SwipeDeleteButton.Place = .swipe) -> some View {
+        SwipeDeleteButton(
+            title: Text("services.delete.action"), place: place,
+            identifier: "services.deleteAction.\(service.id.uuidString)"
+        ) { pendingDeletion = service }
         Button { viewModel.setActive(!service.isActive, for: service) } label: {
             Text(service.isActive ? "services.switchOff" : "services.switchOn")
         }

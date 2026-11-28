@@ -101,7 +101,9 @@ struct ServiceCategoriesView: View {
         .listRowBackground(Palette.surface)
         // Rename and Delete by swipe, and the same two in the long-press menu: no swipe needed (AX-M).
         .swipeActions(edge: .trailing, allowsFullSwipe: false) { actions(for: category, identifier: identifier) }
-        .contextMenu { actions(for: category, identifier: identifier) }
+        .contextMenu {
+            actions(for: category, identifier: identifier, place: .menu)
+        }
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(.isButton)
         .accessibilityHint(Text("serviceCategories.row.hint"))
@@ -109,12 +111,10 @@ struct ServiceCategoriesView: View {
     }
 
     @ViewBuilder
-    private func actions(for category: String, identifier: String) -> some View {
-        Button(role: .destructive) { pendingDeletion = category } label: {
-            Label { Text("choice.action.delete") } icon: { Image(icon: .trash) }
-        }
-        .tint(SwipePalette.destructive)
-        .accessibilityIdentifier("\(identifier).deleteAction")
+    private func actions(for category: String, identifier: String, place: SwipeDeleteButton.Place = .swipe) -> some View {
+        SwipeDeleteButton(
+            title: Text("choice.action.delete"), icon: .trash, place: place, identifier: "\(identifier).deleteAction"
+        ) { pendingDeletion = category }
         Button { renaming = category } label: {
             Label { Text("services.category.rename.action") } icon: { Image(icon: .pencil) }
         }

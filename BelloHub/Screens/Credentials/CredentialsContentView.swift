@@ -159,7 +159,7 @@ struct CredentialsContentView: View {
                 .listRowInsets(EdgeInsets(top: 0, leading: Spacing.md, bottom: 0, trailing: Spacing.md))
                 .swipeActions(edge: .trailing, allowsFullSwipe: false) { deleteAction(credential) }
                 // The swipe's twin in the long-press menu: no swipe needed (AX-M).
-                .contextMenu { deleteAction(credential) }
+                .contextMenu { deleteAction(credential, place: .menu) }
                 .accessibilityIdentifier("credentials.row.\(credential.id.uuidString)")
                 .accessibilityHint(Text("credentials.row.hint"))
             }
@@ -172,10 +172,11 @@ struct CredentialsContentView: View {
         }
     }
 
-    private func deleteAction(_ credential: Credential) -> some View {
-        Button(role: .destructive) { pendingDeletion = credential } label: { Text("credentials.delete.action") }
-            .tint(SwipePalette.destructive)
-            .accessibilityIdentifier("credentials.deleteAction.\(credential.id.uuidString)")
+    private func deleteAction(_ credential: Credential, place: SwipeDeleteButton.Place = .swipe) -> some View {
+        SwipeDeleteButton(
+            title: Text("credentials.delete.action"), place: place,
+            identifier: "credentials.deleteAction.\(credential.id.uuidString)"
+        ) { pendingDeletion = credential }
     }
 
     private var addRow: some View {

@@ -58,7 +58,7 @@ struct QuickRepliesContentView: View {
                         // Only her own replies can go; a built-in one goes back to the original in its sheet. The
                         // swipe's twin is in the long-press menu (AX-M).
                         .swipeActions(edge: .trailing, allowsFullSwipe: false) { deleteAction(reply) }
-                        .contextMenu { deleteAction(reply) }
+                        .contextMenu { deleteAction(reply, place: .menu) }
                 }
                 if viewModel.hasLoaded && viewModel.errorMessage == nil {
                     Button { editor = .add } label: { AddRowLabel(title: "quickReplies.new") }
@@ -88,11 +88,12 @@ struct QuickRepliesContentView: View {
     }
 
     @ViewBuilder
-    private func deleteAction(_ reply: QuickReply) -> some View {
+    private func deleteAction(_ reply: QuickReply, place: SwipeDeleteButton.Place = .swipe) -> some View {
         if reply.builtIn == nil {
-            Button(role: .destructive) { pendingDeletion = reply } label: { Text("quickReplies.editor.delete") }
-                .tint(SwipePalette.destructive)
-                .accessibilityIdentifier("quickReplies.deleteAction.\(reply.id.uuidString)")
+            SwipeDeleteButton(
+                title: Text("quickReplies.editor.delete"), place: place,
+                identifier: "quickReplies.deleteAction.\(reply.id.uuidString)"
+            ) { pendingDeletion = reply }
         }
     }
 }

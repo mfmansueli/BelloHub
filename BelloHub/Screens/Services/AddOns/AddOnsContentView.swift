@@ -146,7 +146,7 @@ struct AddOnsContentView: View {
                 // The swipe's twin and Move up / down in the long-press menu: no swipe or drag needed (AX-M).
                 .reorderActions(
                     index: index, count: viewModel.addOns.count, move: { viewModel.move(from: $0, to: $1) },
-                    rowActions: { deleteAction(addOn) }
+                    rowActions: { deleteAction(addOn, place: .menu) }
                 )
             }
             .onMove { source, destination in viewModel.move(from: source, to: destination) }
@@ -155,10 +155,10 @@ struct AddOnsContentView: View {
         }
     }
 
-    private func deleteAction(_ addOn: AddOn) -> some View {
-        Button(role: .destructive) { pendingDeletion = addOn } label: { Text("addOns.delete.action") }
-            .tint(SwipePalette.destructive)
-            .accessibilityIdentifier("addOns.deleteAction.\(addOn.id.uuidString)")
+    private func deleteAction(_ addOn: AddOn, place: SwipeDeleteButton.Place = .swipe) -> some View {
+        SwipeDeleteButton(
+            title: Text("addOns.delete.action"), place: place, identifier: "addOns.deleteAction.\(addOn.id.uuidString)"
+        ) { pendingDeletion = addOn }
     }
 
     private var newRow: some View {

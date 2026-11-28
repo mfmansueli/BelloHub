@@ -82,35 +82,27 @@ final class DeleteSwipeCancelUITests: XCTestCase {
 
     /// Delete, Cancel: the row is still there and the app runs. Delete, confirm: the row is gone and the app runs (with
     /// the old swipe this second delete is the list update that stopped the app).
-    private func cancelThenDelete(
-        _ row: XCUIElement, action prefix: String, confirm: String, in app: XCUIApplication,
-        file: StaticString = #filePath, line: UInt = #line
-    ) {
-        XCTAssertTrue(row.waitToExist(timeout: 5), "no row", file: file, line: line)
+    private func cancelThenDelete(_ row: XCUIElement, action prefix: String, confirm: String, in app: XCUIApplication) {
+        XCTAssertTrue(row.waitToExist(timeout: 5), "no row")
         app.bringIntoView(row)
         let name = row.label
-        openDelete(row, action: prefix, confirm: confirm, in: app, file: file, line: line)
-        app.cancelDeletion(confirm: confirm, file: file, line: line)
-        XCTAssertEqual(app.state, .runningForeground, "the app stopped after Cancel", file: file, line: line)
-        XCTAssertTrue(row.waitToExist(timeout: 3), "Cancel took \(name) off the list", file: file, line: line)
+        openDelete(row, action: prefix, confirm: confirm, in: app)
+        app.cancelDeletion(confirm: confirm)
+        XCTAssertEqual(app.state, .runningForeground, "the app stopped after Cancel")
+        XCTAssertTrue(row.waitToExist(timeout: 3), "Cancel took \(name) off the list")
 
-        openDelete(row, action: prefix, confirm: confirm, in: app, file: file, line: line)
-        app.tapButton(confirm, file: file, line: line)
-        XCTAssertTrue(row.waitToVanish(timeout: 5), "\(name) stayed after Delete", file: file, line: line)
-        XCTAssertEqual(app.state, .runningForeground, "the app stopped after Delete", file: file, line: line)
+        openDelete(row, action: prefix, confirm: confirm, in: app)
+        app.tapButton(confirm)
+        XCTAssertTrue(row.waitToVanish(timeout: 5), "\(name) stayed after Delete")
+        XCTAssertEqual(app.state, .runningForeground, "the app stopped after Delete")
     }
 
-    private func openDelete(
-        _ row: XCUIElement, action prefix: String, confirm: String, in app: XCUIApplication,
-        file: StaticString, line: UInt
-    ) {
+    private func openDelete(_ row: XCUIElement, action prefix: String, confirm: String, in app: XCUIApplication) {
         row.swipeLeft()
         let delete = app.button(withPrefix: prefix)
-        XCTAssertTrue(delete.waitToExist(timeout: 5), "no Delete on the swipe", file: file, line: line)
+        XCTAssertTrue(delete.waitToExist(timeout: 5), "no Delete on the swipe")
         delete.tap()
-        XCTAssertTrue(
-            app.buttons[confirm].waitToExist(timeout: 5), "no question before deleting", file: file, line: line
-        )
+        XCTAssertTrue(app.buttons[confirm].waitToExist(timeout: 5), "no question before deleting")
     }
 
     private func openMore(_ app: XCUIApplication, row identifier: String) {

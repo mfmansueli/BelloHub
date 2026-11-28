@@ -180,7 +180,13 @@ The system draws a swipe action's title and icon in white on its tint, in light 
 deep fill per job instead of a text token (the light brand orange left white at 3.9:1, the dark-mode text tokens at
 1.6-2.3:1): `primary` `#BF3E0A` (Book), `positive` `#1D6638` (Message, Switch on, choose services), `calm`
 `#434A5E` (Call), `neutral` `#5E5E5B` (Archive, Answers), each deeper with Increase Contrast. White on every fill is
-4.5:1 or more, 7:1 or more with Increase Contrast (`SwipePaletteContrastTests`). Destructive actions keep the system red.
+4.5:1 or more, 7:1 or more with Increase Contrast (`SwipePaletteContrastTests`). Delete is `destructive` `#B42318`.
+
+A Delete that asks first is `SwipeDeleteButton` on every list (swipe and its long-press twin): on the swipe it has no
+destructive role, because with the role the system list drops the row before her answer and a Cancel left the list
+without a row the data still had (the next update stopped the app; `DeleteSwipeCancelUITests`). A delete that removes
+at once (a client's preferences, suggested answers) keeps the role. `check-ui-patterns.py` rule 7 fails the role on a
+swipe that asks.
 
 ### Icons (`Icon`)
 
@@ -367,7 +373,8 @@ only pick a level. No screen builds a button look by hand (no fonts, fills or ca
   their spoken names; identifiers and keyboard shortcuts are unchanged. Toolbar icon buttons are system glass, never a
   custom background. `SheetHeader` (sheets with no navigation bar) uses the round glass close button.
 - **Destructive actions always confirm** (a `confirmationDialog` or an alert; undoable ones may use an Undo toast), and
-  every destructive item in a dialog, alert, menu or swipe action has `role: .destructive`.
+  every destructive item in a dialog, alert or menu has `role: .destructive`; a swipe Delete that asks first is
+  `SwipeDeleteButton` (red fill, no role on the swipe, see "Swipe action fills").
 - **Chips are choices, not actions:** `.belloChip(selected:)` keeps its capsule look.
 - The Design Catalog's Buttons section shows every level enabled, disabled, loading, at the glove size and with Reduce
   Transparency.

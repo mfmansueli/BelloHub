@@ -211,9 +211,9 @@ struct RecordTemplateContentView: View {
                     answersAction(field)
                 }
                 .swipeActions(edge: .trailing, allowsFullSwipe: false) {
-                    Button(role: .destructive) { pendingDeletion = field } label: { Text("fieldEditor.delete") }
-                        .tint(SwipePalette.destructive)
-                        .accessibilityIdentifier("recordTemplate.deleteAction.\(field.key)")
+                    SwipeDeleteButton(
+                        title: Text("fieldEditor.delete"), identifier: "recordTemplate.deleteAction.\(field.key)"
+                    ) { pendingDeletion = field }
                 }
                 // The swipe's twin and Move up / down in the long-press menu: no swipe or drag needed (AX-M).
                 .reorderActions(

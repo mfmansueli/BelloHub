@@ -106,15 +106,15 @@ struct TagsContentView: View {
                 // Its own Delete swipe, on the readable red (`SwipePalette.destructive`); the system one took the tab
                 // tint. `onDelete` below still serves the edit-mode minus.
                 .swipeActions(edge: .trailing, allowsFullSwipe: false) {
-                    Button(role: .destructive) { pendingDeletion = tag } label: { Text("tags.editor.delete") }
-                        .tint(SwipePalette.destructive)
-                        .accessibilityIdentifier("tags.deleteAction.\(tag.id.uuidString)")
+                    SwipeDeleteButton(
+                        title: Text("tags.editor.delete"), identifier: "tags.deleteAction.\(tag.id.uuidString)"
+                    ) { pendingDeletion = tag }
                 }
                 // Delete (the swipe's twin, asked first) and Move up / down in the long-press menu (AX-M).
                 .reorderActions(
                     index: index, count: viewModel.tags.count, move: { viewModel.move(from: $0, to: $1) },
                     rowActions: {
-                        Button(role: .destructive) { pendingDeletion = tag } label: { Text("tags.editor.delete") }
+                        SwipeDeleteButton(title: Text("tags.editor.delete"), place: .menu) { pendingDeletion = tag }
                     }
                 )
                 .accessibilityIdentifier("tags.row.\(tag.id.uuidString)")

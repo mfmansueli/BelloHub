@@ -24,12 +24,39 @@ def blocks(text, opener):
         yield text.count("\n", 0, match.start()) + 1, text[start:i]
 
 
+def functions(text):
+    """Each `func name(...) { ... }` of the file by name: a swipe often builds its buttons in a function of its own."""
+    found = {}
+    for match in re.finditer(r"\bfunc\s+(\w+)\s*(?:<[^>]*>)?\(", text):
+        brace = text.find("{", match.end())
+        if brace < 0:
+            continue
+        depth, i = 1, brace + 1
+        while i < len(text) and depth:
+            depth += {"{": 1, "}": -1}.get(text[i], 0)
+            i += 1
+        found.setdefault(match.group(1), text[brace:i])
+    return found
+
+
+# A destructive button whose action only sets what to delete: the dialog that state presents asks first.
+ASKING_DESTRUCTIVE = re.compile(r"role:\s*\.destructive\s*\)\s*\{\s*[\w.]+\s*=(?!=)")
+
+
 def check(path, text):
     rel = path.relative_to(ROOT)
     # 1. A destructive swipe without its own tint takes the tab bar's tint: white on near-white in dark mode.
     for line, body in blocks(text, r"\.swipeActions\([^)]*\)\s*\{"):
         if "role: .destructive" in body and "SwipePalette" not in body:
             yield f"{rel}:{line}: destructive swipe without .tint(SwipePalette.destructive)"
+    # 7. A swipe Delete that asks first is SwipeDeleteButton, with no destructive role: with the role the system list
+    #    drops the row before her answer, so a Cancel left a row the data still had off the list and the list's next
+    #    update stopped the app (0ca7f207, DeleteSwipeCancelUITests). A delete that removes at once may keep the role.
+    funcs = functions(text)
+    for line, body in blocks(text, r"\.swipeActions(?:\([^)]*\))?\s*\{"):
+        called = [funcs[name] for name in re.findall(r"\b(\w+)\(", body) if name in funcs]
+        if any(ASKING_DESTRUCTIVE.search(part) for part in [body] + called):
+            yield f"{rel}:{line}: a swipe Delete that asks first has the destructive role; use SwipeDeleteButton"
     # 2. Focus shows on the field's own border (.fieldBorder), never a second ring outside it.
     for match in re.finditer(r"\.padding\(-3\)", text):
         yield f"{rel}:{text.count(chr(10), 0, match.start()) + 1}: focus ring outside the field; use .fieldBorder"

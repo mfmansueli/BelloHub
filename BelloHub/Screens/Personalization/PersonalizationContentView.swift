@@ -94,7 +94,7 @@ struct PersonalizationContentView: View {
                         move: { viewModel.move(in: context, from: $0, to: $1) },
                         rowActions: {
                             archiveAction(option)
-                            deleteAction(option)
+                            deleteAction(option, place: .menu)
                         }
                     )
             }
@@ -123,7 +123,7 @@ struct PersonalizationContentView: View {
                     .accessibilityElement(children: .combine)
                     // An archived word can go for good too; the swipe's twin is in the long-press menu (AX-M).
                     .swipeActions(edge: .trailing, allowsFullSwipe: false) { deleteAction(option) }
-                    .contextMenu { deleteAction(option) }
+                    .contextMenu { deleteAction(option, place: .menu) }
                 }
             } header: {
                 Text("personalization.archived")
@@ -139,12 +139,11 @@ struct PersonalizationContentView: View {
     }
 
     /// Delete, asked first (`SavedOptionEditing`), on the readable red (`SwipePalette.destructive`).
-    private func deleteAction(_ option: SavedOption) -> some View {
-        Button(role: .destructive) { deleting = option } label: {
-            Text(LocalizedStringResource("personalization.delete", defaultValue: "Delete"))
-        }
-            .tint(SwipePalette.destructive)
-            .accessibilityIdentifier("personalization.deleteAction.\(option.name)")
+    private func deleteAction(_ option: SavedOption, place: SwipeDeleteButton.Place = .swipe) -> some View {
+        SwipeDeleteButton(
+            title: Text(LocalizedStringResource("personalization.delete", defaultValue: "Delete")), place: place,
+            identifier: "personalization.deleteAction.\(option.name)"
+        ) { deleting = option }
     }
 
     private func row(_ option: SavedOption) -> some View {

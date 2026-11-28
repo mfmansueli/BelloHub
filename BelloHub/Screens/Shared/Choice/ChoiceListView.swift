@@ -206,11 +206,7 @@ struct ChoiceListView<ID: Hashable>: View {
 
 /// Edit and Delete on one of her own rows: the trailing swipe (Delete in `SwipePalette.destructive`, never the tab
 /// tint) and the same two in the long-press menu, so neither needs a swipe (AX-M). Fixed options get neither.
-///
-/// The swipe's Delete has no destructive role: with it the system list takes the row out at once, before she answers
-/// the confirmation, so a Cancel (or a delete that failed) left a row the list no longer counted, and the next update
-/// stopped the app (UICollectionView "invalid number of items", seen 2026-11-28). The red tint says it instead; the
-/// long-press menu keeps the role, which only colors the item.
+/// Delete is `SwipeDeleteButton` (a question follows, so the swipe has no destructive role).
 private struct ChoiceRowActions: ViewModifier {
     let isOn: Bool
     let identifier: String
@@ -220,21 +216,20 @@ private struct ChoiceRowActions: ViewModifier {
     func body(content: Content) -> some View {
         if isOn && (onEdit != nil || onDelete != nil) {
             content
-                .swipeActions(edge: .trailing, allowsFullSwipe: false) { actions(deleteRole: nil) }
-                .contextMenu { actions(deleteRole: .destructive) }
+                .swipeActions(edge: .trailing, allowsFullSwipe: false) { actions(place: .swipe) }
+                .contextMenu { actions(place: .menu) }
         } else {
             content
         }
     }
 
     @ViewBuilder
-    private func actions(deleteRole: ButtonRole?) -> some View {
+    private func actions(place: SwipeDeleteButton.Place) -> some View {
         if let onDelete {
-            Button(role: deleteRole, action: onDelete) {
-                Label { Text("choice.action.delete") } icon: { Image(icon: .trash) }
-            }
-            .tint(SwipePalette.destructive)
-            .accessibilityIdentifier("\(identifier).deleteAction")
+            SwipeDeleteButton(
+                title: Text("choice.action.delete"), icon: .trash, place: place,
+                identifier: "\(identifier).deleteAction", action: onDelete
+            )
         }
         if let onEdit {
             Button(action: onEdit) {
