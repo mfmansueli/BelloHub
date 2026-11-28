@@ -74,7 +74,11 @@ struct ChoiceCard: View {
                 case .tile: tileContent
                 }
             }
-            .frame(maxWidth: .infinity, minHeight: layout == .row ? 64 : nil, alignment: .leading)
+            // A tile takes its grid row's height (`FittingGrid` proposes it), so the cards of a row line up.
+            .frame(
+                maxWidth: .infinity, minHeight: layout == .row ? 64 : nil,
+                maxHeight: layout == .tile ? .infinity : nil, alignment: layout == .tile ? .topLeading : .leading
+            )
             .background(isSelected ? Palette.surface : Palette.sunken, in: shape)
             .overlay { shape.strokeBorder(Palette.selectionInk, lineWidth: 1.5).opacity(isSelected ? 1 : 0) }
             .contentShape(shape)
@@ -124,12 +128,12 @@ struct ChoiceCard: View {
             }
             WordFitLayout {
                 title
-                    .font(Typography.bodyStrong)
+                    .font(Typography.metaStrong)
                     .foregroundStyle(Palette.ink)
                     .multilineTextAlignment(.leading)
                     .fixedSize(horizontal: false, vertical: true)
                 ForEach(Array(words.enumerated()), id: \.offset) { _, word in
-                    Text(verbatim: word).font(Typography.bodyStrong).fixedSize().hidden()
+                    Text(verbatim: word).font(Typography.metaStrong).fixedSize().hidden()
                 }
             }
         }

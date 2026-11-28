@@ -45,7 +45,7 @@ struct ChecklistRow: View {
             if let note { note.foregroundStyle(noteColor) }
         } badges: {
             if status == .attention {
-                StatusChip(label: "checklist.check", style: StatusPalette.attention)
+                StatusChip(label: "checklist.check", style: StatusPalette.pending)
             }
         }
         .padding(.horizontal, Spacing.md)

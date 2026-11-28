@@ -66,6 +66,9 @@ final class OnboardingAuditUITests: XCTestCase {
         try audit(app, "\(tag) about")
         app.type("Maria Silva", intoField: "onboarding.about.nameField")
         app.tapButton("onboarding.about.continueButton")
+        XCTAssertTrue(app.staticTexts["onboarding.workplace.title"].waitToExist(timeout: 5), "\(tag) where")
+        app.tapButton("onboarding.workplace.mode.both")
+        try audit(app, "\(tag) where")
         app.tapButton("onboarding.workplace.continueButton")
 
         app.tapButton("onboarding.profession.choice.esthetician")

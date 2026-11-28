@@ -14,6 +14,10 @@ import XCTest
 @MainActor
 final class OnboardingReviewUITests: XCTestCase {
     private var folder: URL?
+    /// The band above Continue that its bar's background covers.
+    private static let barClearance: CGFloat = 24
+    /// The screen height the Profession step must fit without scrolling (the canvas iPhone).
+    private static let fitHeight: CGFloat = 844
 
     private static let locales: [String] = {
         ProcessInfo.processInfo.environment["SCREENSHOT_LOCALES"]?.split(separator: ",").map(String.init) ?? ["en"]
@@ -44,7 +48,15 @@ final class OnboardingReviewUITests: XCTestCase {
             app.pickFirstAddress()
             save(app, locale, "2-where-place")
             app.tapButton("onboarding.workplace.mode.clientHomes")
-            app.type("Zona Sul", intoField: "onboarding.workplace.areaField")
+            let area = app.textFields["onboarding.workplace.areaField"]
+            XCTAssertTrue(area.waitToExist(timeout: 5))
+            // On a small iPhone the field sits under the Continue bar until the step scrolls.
+            let bar = app.buttons["onboarding.workplace.continueButton"]
+            if area.frame.maxY > bar.frame.minY - Self.barClearance { app.swipeUp() }
+            area.waitToBeHittable(timeout: 5)
+            area.tap()
+            XCTAssertTrue(app.keyboards.firstMatch.waitToExist(timeout: 5), "\(locale): the area field took no focus")
+            area.typeText("Zona Sul")
             app.dismissKeyboard()
             save(app, locale, "2b-where-homes")
             app.tapButton("onboarding.workplace.mode.both")
@@ -55,8 +67,11 @@ final class OnboardingReviewUITests: XCTestCase {
             app.tapButton("onboarding.profession.choice.lash")
             let other = app.buttons["onboarding.profession.choice.other"]
             let next = app.buttons["onboarding.profession.continueButton"]
-            XCTAssertTrue(other.isHittable && other.frame.maxY <= next.frame.minY,
-                          "\(locale): every profession fits above Continue without scrolling")
+            // The canvas size (390 × 844) and larger; an iPhone SE scrolls the last row.
+            if app.frame.height >= Self.fitHeight {
+                XCTAssertTrue(other.isHittable && other.frame.maxY <= next.frame.minY,
+                              "\(locale): every profession fits above Continue without scrolling")
+            }
             save(app, locale, "3-profession")
             app.tapButton("onboarding.profession.continueButton")
 

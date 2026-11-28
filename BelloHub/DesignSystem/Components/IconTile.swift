@@ -41,7 +41,7 @@ struct IconTile: View {
     static let side = Spacing.touchTarget
     /// The tile of a card in a grid of choices (professions), where five rows of cards must fit one iPhone screen at
     /// the default text size: same radius ratio, wash and weight, a smaller square.
-    static let compactSide: CGFloat = 32
+    static let compactSide: CGFloat = 28
 
     let icon: Icon
     var tint = Tint.rose

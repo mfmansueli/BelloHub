@@ -60,6 +60,8 @@ final class OnboardingUITests: XCTestCase {
         app.tapButton("onboarding.profession.choice.hair")
 
         app.tapButton("onboarding.backButton")
+        XCTAssertTrue(app.staticTexts["onboarding.workplace.title"].waitToExist(timeout: 5))
+        app.tapButton("onboarding.backButton")
 
         let name = app.textFields["onboarding.about.nameField"]
         XCTAssertTrue(name.waitToExist(timeout: 5))
@@ -133,6 +135,7 @@ final class OnboardingUITests: XCTestCase {
             second.tapButton("locked.unlockButton")
         }
         XCTAssertTrue(second.staticTexts["onboarding.services.title"].waitToExist(timeout: 5))
+        second.tapButton("onboarding.backButton")
         second.tapButton("onboarding.backButton")
         second.tapButton("onboarding.backButton")
         let name = second.textFields["onboarding.about.nameField"]

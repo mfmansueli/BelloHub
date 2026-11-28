@@ -56,7 +56,7 @@ final class HomeUITests: XCTestCase {
         let save = app.buttons["shareLink.saveAddressButton"]
         XCTAssertTrue(save.waitToExist(timeout: 5))
         save.tap()
-        XCTAssertTrue(app.waitUntilGone(save))
+        XCTAssertTrue(app.element("shareLink.qr").waitToExist(timeout: 5), "the link was not saved")
 
         app.tab(0).tap()
         XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 5))
