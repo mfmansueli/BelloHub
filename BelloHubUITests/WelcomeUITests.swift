@@ -19,7 +19,7 @@ final class WelcomeUITests: XCTestCase {
         let app = XCUIApplication.launchedForUITests(locale: "en")
         let headline = app.staticTexts["welcome.headline"]
         XCTAssertTrue(headline.waitToExist(timeout: 5))
-        let apple = app.buttons["signIn.appleButton"]
+        let apple = app.buttons["signIn.appleButton"].firstMatch
         let phone = app.buttons["welcome.phoneButton"]
         XCTAssertTrue(apple.exists && phone.exists)
         var above = headline.frame
@@ -30,7 +30,7 @@ final class WelcomeUITests: XCTestCase {
             above = row.frame
         }
         XCTAssertLessThanOrEqual(above.maxY, apple.frame.minY, "the last row is not above Sign in with Apple")
-        XCTAssertTrue(apple.isHittable && phone.isHittable)
+        XCTAssertTrue(appleCanBeTapped(app) && phone.isHittable)
         XCTAssertEqual(apple.frame.height, phone.frame.height, accuracy: 1, "the Apple capsule is not button height")
         let sample = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", "Ana Costa"))
         XCTAssertEqual(sample.count, 0, "VoiceOver reads the decorative sample record")
@@ -44,14 +44,22 @@ final class WelcomeUITests: XCTestCase {
             locale: "en", arguments: ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityL"]
         )
         XCTAssertTrue(app.staticTexts["welcome.headline"].waitToExist(timeout: 5))
-        let apple = app.buttons["signIn.appleButton"]
-        XCTAssertTrue(apple.isHittable)
+        XCTAssertTrue(appleCanBeTapped(app))
         keepScreenshot(app, named: "welcome-en-AX3-top")
         let last = app.element("welcome.feature.link")
-        XCTAssertTrue(last.exists)
-        app.bringIntoView(last, clearOf: app.buttons["welcome.phoneButton"])
-        XCTAssertLessThanOrEqual(last.frame.maxY, app.buttons["welcome.phoneButton"].frame.minY)
+        XCTAssertTrue(app.scrollUntilExists(last), "the last row never came into the tree")
+        let apple = app.buttons["signIn.appleButton"].firstMatch
+        app.bringIntoView(last, clearOf: apple)
+        XCTAssertLessThanOrEqual(last.frame.maxY, apple.frame.minY, "the last row stays under the buttons")
         XCTAssertGreaterThanOrEqual(last.frame.minY, 0)
         keepScreenshot(app, named: "welcome-en-AX3-end")
+    }
+
+    // MARK: - Helpers
+
+    /// In a UI-test launch a transparent button with the same identifier covers Apple's (`UITestAppleOverlay`), and
+    /// only that one answers taps.
+    private func appleCanBeTapped(_ app: XCUIApplication) -> Bool {
+        app.buttons.matching(identifier: "signIn.appleButton").allElementsBoundByIndex.contains(where: \.isHittable)
     }
 }

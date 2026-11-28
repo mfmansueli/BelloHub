@@ -11,7 +11,7 @@ import Testing
 /// headline and the four rows sit above Sign in with Apple in every localization, with the phone button and without
 /// it; on an iPhone SE the four rows always fit, and the sample record steps aside when there is no room for it, never
 /// the rows. Laid out by SwiftUI with the app's fonts and each language's own fallback fonts (Arabic, Devanagari), in
-/// the same views the screen shows.
+/// the same views the screen shows, and decided by `WelcomeFit`, the rule the screen's layout uses.
 @MainActor
 @Suite("Welcome fit")
 struct WelcomeFitTests {
@@ -22,6 +22,7 @@ struct WelcomeFitTests {
         let safeBottom: CGFloat
 
         var description: String { name }
+        var contentWidth: CGFloat { size.width - 2 * Spacing.gutter }
 
         static let iPhoneSE = Screen(
             name: "iPhone SE", size: CGSize(width: 375, height: 667), safeTop: 20, safeBottom: 0
@@ -35,31 +36,58 @@ struct WelcomeFitTests {
     func recordAndRowsFit(localization: AppLocalization) {
         for offersPhone in [false, true] {
             let room = room(on: .iPhone390, localization: localization, offersPhone: offersPhone)
-            let content = contentHeight(showsCard: true, on: .iPhone390, localization: localization)
+            let card = height(of: WelcomeSampleCard(), width: Screen.iPhone390.contentWidth, localization: localization)
+            let rest = height(of: WelcomeIntro(), width: Screen.iPhone390.contentWidth, localization: localization)
             #expect(
-                content <= room,
-                "\(localization.rawValue), phone \(offersPhone): \(Int(content)) pt in \(Int(room)) pt"
+                WelcomeFit.showsCard(card: card, rest: rest, room: room),
+                "\(localization.rawValue), phone \(offersPhone): \(Int(card)) + \(Int(rest)) pt in \(Int(room)) pt"
             )
+            #expect(WelcomeFit.height(card: card, rest: rest, room: room) == room, "it would scroll")
         }
     }
 
-    @Test("An iPhone SE shows the four rows, with or without the sample record", arguments: AppLocalization.allCases)
+    @Test("An iPhone SE shows the four rows without scrolling", arguments: AppLocalization.allCases)
     func rowsFitOnTheSmallestScreen(localization: AppLocalization) {
         for offersPhone in [false, true] {
             let room = room(on: .iPhoneSE, localization: localization, offersPhone: offersPhone)
-            let content = contentHeight(showsCard: false, on: .iPhoneSE, localization: localization)
+            let card = height(of: WelcomeSampleCard(), width: Screen.iPhoneSE.contentWidth, localization: localization)
+            let rest = height(of: WelcomeIntro(), width: Screen.iPhoneSE.contentWidth, localization: localization)
             #expect(
-                content <= room,
-                "\(localization.rawValue), phone \(offersPhone): \(Int(content)) pt in \(Int(room)) pt"
+                WelcomeFit.height(card: card, rest: rest, room: room) == room,
+                "\(localization.rawValue), phone \(offersPhone): \(Int(rest)) pt of rows in \(Int(room)) pt"
             )
         }
     }
 
-    @Test("The sample record is what steps aside: it is taller than nothing and the rows stay")
-    func recordStepsAsideNotTheRows() {
-        let with = contentHeight(showsCard: true, on: .iPhoneSE, localization: .en)
-        let without = contentHeight(showsCard: false, on: .iPhoneSE, localization: .en)
-        #expect(with > without + Spacing.touchTarget)
+    @Test("The screen's column is as tall as the room at the default size, on both screens")
+    func columnFillsTheRoom() {
+        for screen in [Screen.iPhoneSE, .iPhone390] {
+            let room = room(on: screen, localization: .en, offersPhone: true)
+            let column = height(of: WelcomeContent(room: room), width: screen.size.width, localization: .en)
+            // The hosting controller rounds to whole points.
+            #expect(abs(column - room) < 1, "\(screen): \(column) pt for \(room) pt")
+        }
+    }
+
+    // MARK: - Rule
+
+    @Test("The record shows only when it fits, and the spare height is shared under it and under the rows")
+    func placementWithTheRecord() {
+        let fitting = WelcomeFit.top + 200 + WelcomeFit.afterCard + 400 + WelcomeFit.bottom
+        #expect(WelcomeFit.showsCard(card: 200, rest: 400, room: fitting))
+        #expect(!WelcomeFit.showsCard(card: 200, rest: 400, room: fitting - 1))
+        let placement = WelcomeFit.placement(card: 200, rest: 400, room: fitting + 40)
+        #expect(placement == WelcomeFit.Placement(cardY: WelcomeFit.top, restY: WelcomeFit.top + 200 + 16 + 20))
+    }
+
+    @Test("Without the record the rows are centered, and past the room the column grows and scrolls")
+    func placementWithoutTheRecord() {
+        let rest: CGFloat = 400
+        let room = WelcomeFit.top + rest + WelcomeFit.bottom + 60
+        let placement = WelcomeFit.placement(card: 300, rest: rest, room: room)
+        #expect(placement == WelcomeFit.Placement(cardY: nil, restY: WelcomeFit.top + 30))
+        #expect(WelcomeFit.height(card: 300, rest: 900, room: room) == WelcomeFit.top + 900 + WelcomeFit.bottom)
+        #expect(!WelcomeFit.showsCard(card: 0, rest: 0, room: 1000), "nothing measured yet: no record")
     }
 
     // MARK: - Helpers
@@ -78,12 +106,7 @@ struct WelcomeFitTests {
         return screen.size.height - screen.safeTop - screen.safeBottom - actions
     }
 
-    private func contentHeight(showsCard: Bool, on screen: Screen, localization: AppLocalization) -> CGFloat {
-        height(of: WelcomeContent(showsCard: showsCard), width: screen.size.width, localization: localization)
-    }
-
-    /// The height `view` needs at `width`, at the default text size, in `localization`: what `ViewThatFits` compares
-    /// with the height the screen has.
+    /// The height `view` needs at `width`, at the default text size, in `localization`.
     private func height(of view: some View, width: CGFloat, localization: AppLocalization) -> CGFloat {
         FontRegistry.registerAll()
         let localized = view

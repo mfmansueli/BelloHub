@@ -9,7 +9,8 @@ import SwiftUI
 /// visit, how many visits she has had, the note to remember and her private before and after photos, so the
 /// headline's "each client's record" is seen before it is read. Decorative: the name, time and counts are made up, so
 /// VoiceOver skips the card and reads the headline and the rows instead. It steps aside where the screen is too short
-/// for it (`WelcomeView`); the rows never do.
+/// for it (`WelcomeFit`); the rows never do. Its texts still say "·" only on screen (`Text(spoken:locale:)`): UI tests
+/// and the label audit read a hidden view's texts too.
 struct WelcomeSampleCard: View {
     @Environment(\.locale) private var locale
 
@@ -17,18 +18,22 @@ struct WelcomeSampleCard: View {
     /// 11:30, written in the reader's clock by `Formatters` (the zone only has to match the formatter's).
     private static let sampleTime = Date(timeIntervalSinceReferenceDate: 11.5 * 3600)
 
-    private var when: LocalizedStringResource {
+    private var when: String {
         let time = Formatters(locale: locale, timeZone: .gmt, currencyCode: "USD").time(Self.sampleTime)
         let service = LocalizedStringResource("onb.welcome.sample.service2").resolved(in: locale)
         return LocalizedStringResource("onb.welcome.sample.when", defaultValue: "Today, \(time) · \(service)")
-            .localized(in: locale)
+            .resolved(in: locale)
     }
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.row) {
             client
             note
-            Label { Text("onb.welcome.sample.photosPrivate") } icon: { Image(icon: .photoStack) }
+            Label {
+                Text(spoken: LocalizedStringResource("onb.welcome.sample.photosPrivate"), locale: locale)
+            } icon: {
+                Image(icon: .photoStack)
+            }
                 .font(Typography.footnote)
                 .foregroundStyle(Palette.ink2)
         }
@@ -44,7 +49,7 @@ struct WelcomeSampleCard: View {
         ListRowContent(title: Text(verbatim: Self.name)) {
             Avatar(name: Self.name, id: Self.name, size: Spacing.touchTarget)
         } details: {
-            Text(when).font(Typography.footnote)
+            Text(spoken: when, locale: locale).font(Typography.footnote)
         } badges: {
             Text("onb.welcome.sample.visitCount")
                 .font(Typography.caption)
@@ -59,8 +64,10 @@ struct WelcomeSampleCard: View {
     /// `roseDeepText` on the rose wash, the pair measured for it.
     private var note: some View {
         VStack(alignment: .leading, spacing: Spacing.xxs) {
-            Text("onb.welcome.sample.remember").font(Typography.footnoteStrong)
-            Text("onb.welcome.sample.note").font(Typography.footnote)
+            Text(spoken: LocalizedStringResource("onb.welcome.sample.remember"), locale: locale)
+                .font(Typography.footnoteStrong)
+            Text(spoken: LocalizedStringResource("onb.welcome.sample.note"), locale: locale)
+                .font(Typography.footnote)
         }
         .foregroundStyle(Palette.roseDeepText)
         .padding(.horizontal, Spacing.row)
