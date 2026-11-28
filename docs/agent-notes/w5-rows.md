@@ -80,22 +80,23 @@ clean (exit 0).
 - `BelloHubUITests/RowLayoutAuditUITests.swift` (Audit plan): pt-BR and de sweep of Home, week glance, Clients,
   a client, Services, Personalization, Record fields, Language and region; pt-BR at AX3; clipped-text audit and PNGs.
 
-## For flow/w5-pick (not touched here)
+## flow/w5-pick and flow/w5-qa merged
 
-- Language and region, default size: the `ChoiceLink` rows split the width in two and wrap the title beside a short
-  value ("Região do / negócio" beside "Brasil", "Region des / Geschäfts" beside "Brasilien"; screenshots below).
-  flow/w5-pick's 6a6017c2 (not in layout-tweaks yet) fixes it with its own `ViewThatFits` plus an accessibility-size
-  switch in `ChoiceRow`: the same rule as `LabelValueLayout`, written a second time. Once PICK-1 is in
-  layout-tweaks, ChoiceRow, ChoiceLink and `SegmentedChoiceRow` should move to `LabelValueLayout` so the rule has one
-  owner (planned here: merge, then convert ChoiceRow, ReviewCard, VisitDetailsCard, EditAppointment and the
-  NewAppointmentServiceCard rows). Both branches moved the time-zone row to `MenuRow`: expect a small conflict in
-  TimeZoneSection.
-- layout-tweaks already holds part of PICK-1 (merge b90435ca) whose strings are still only in flow/w5-pick's
-  `w5-pick.json`: `scripts/test.sh fast` stops at check-strings on layout-tweaks and on this branch (12 keys such as
-  `home.seeAll`, `newAppointment.recent.title`, plus the inline title `home.today.title` for NavigationTitleFitTests).
-  New appointment in pt-BR shows the raw key "newAppointment.recent.title" and the English "Choose" until they land.
-- Segmented controls with long words (choice controls): OptionAddSheet, RecordPhotosSection mode, PhotoCompareSheet,
-  ExportRecord, BlockTime, Calendar Day/Week.
+- flow/w5-pick merged (87e04b6b). `ChoiceRow` (and so every `ChoiceLink`: app language, region, page languages,
+  time zone with many zones, every pushed choice) now lays out title and value with `LabelValueLayout`; its own
+  `ViewThatFits` and accessibility-size switch are gone (b5295f58). Its chevron set
+  `flipsForRightToLeftLayoutDirection` on `chevron.forward`, which already points the reading way; it no longer
+  flips (Arabic screenshot: the chevrons point left).
+- flow/w5-qa merged (fe8c010b). `LanguageRegionRowsUITests` also reads the time zone on the menu path (Italy, at
+  most five zones), not only the pushed list (Brazil). Its reader (`ChoiceRowReading`) gave the title the value's
+  "Horário" when the zone sat under the title (the words were right on screen); a line down now weighs three times a
+  step along the line. `ServiceCategoryActionsUITests` was an expected failure until PICK-1 (e3bd5cb4) wired Edit and
+  Delete; it is a plain check now (2048ec3f).
+- Still for pick: `SegmentedChoiceRow` and `ClientRecordSectionPicker` switch to a menu row at the accessibility sizes
+  only; a segmented control with long words (OptionAddSheet, RecordPhotosSection mode, PhotoCompareSheet,
+  ExportRecord, BlockTime, Calendar Day/Week) can still cut its words at the default size in German or Turkish.
+- For copy: the time zone shows the zone's city from its identifier in English ("Sao Paulo", "Rome") in every
+  language (`TimeZoneLabel`).
 
 ## Verified (2026-11-28)
 
@@ -108,7 +109,9 @@ by the UI tests (`ROW_SHOTS_DIR`, `SCREENSHOT_DIR`).
 | Clients at AX3 | RowLayoutAuditUITests.testRowsKeepWordsWholeAtAX3, pt-BR | Pass: names and details wrap between words, no clipped text |
 | Language and region: time zone row | pt-BR, de and pt-BR AX3 screenshots | Pass: "Fuso horário do negócio" / "Zeitzone des Geschäfts" whole, the zone under it; at AX3 the title's second line starts at the edge (it was indented before f119cd69) |
 | Language and region: client term menu, region sets ("Nachrichten / WhatsApp", "Datenschutzgesetz / LGPD"), currency | de screenshots | Pass: side by side on one line, both whole |
-| Language and region: region and language rows (`ChoiceLink`, flow/w5-pick) | pt-BR and de screenshots | Not fixed here: the title wraps beside a short value (see "For flow/w5-pick") |
+| Language and region: region and language rows (`ChoiceLink` on `LabelValueLayout`, after the pick merge) | RowLayoutAuditUITests pt-BR, de, pt-BR AX3 and ar screenshots; LanguageRegionRowsUITests (Vision reads each row) | Pass: "Região do negócio / Brasil", "Região do negócio / Itália", "Region des Geschäfts / Brasilien" on one line; "Idiomas da página de agendamento" with "Português (Brasil) + English (US)" under it; at AX3 the value under the title; in Arabic the chevron points left. Before the merge the title wrapped beside the value |
+| Time zone, both paths | LanguageRegionRowsUITests: Brazil (pushed list, many zones) and Italy (menu, at most five) | QA_TZ |
+| Service category Edit and Delete (QA-1 item 5) | ServiceCategoryActionsUITests | QA_CAT |
 | "Região do negócio" beside "Itália" on one line; "Fuso horário do negócio" stacked | LabelValueLayoutTests | Pass |
 | Services (badges, price, "Leistung hinzufügen") | de and pt-BR screenshots, clipped-text audit | Pass after f119cd69 (the audit flagged the add row's label; it now wraps instead of truncating) |
 | Record fields (toggles, "8 von 8 an" header) | de and pt-BR screenshots | Pass |
@@ -119,9 +122,9 @@ by the UI tests (`ROW_SHOTS_DIR`, `SCREENSHOT_DIR`).
 | New appointment (duration, menus) | pt-BR and de screenshots | Pass for the rows; the raw key and English "Choose" are flow/w5-pick's strings |
 | Client profile (habits, info rows) | pt-BR and de screenshots | Pass |
 | Recovery key header, cancellation policy menu row | de screenshots | Pass: "Deine 12 Wörter / Mit Face ID anzeigen" and "Wie oft pro Termin / 2 Mal" each on one line |
-| Arabic mirroring | LocalizationScreenshotUITests (ar client profile); RTL tests in FittingLayoutTests, ListRowContentTests, LabelValueLayoutTests | Pass: chips and buttons start at the right (the double flip is gone) |
+| Arabic mirroring | RowLayoutAuditUITests.testLanguageRegionRowsMirrorInArabic; LocalizationScreenshotUITests (ar client profile); RTL tests in FittingLayoutTests, ListRowContentTests, LabelValueLayoutTests | Pass: chips and buttons start at the right (the double flip is gone) |
 | check-ui-patterns rules 4 and 5 | probe file reported by both rules (exit 1), deleted, tree clean (exit 0) | Pass |
-| Unit tests | `scripts/test.sh only BelloHubTests` (fast stops at the inherited check-strings failure above) | Pass: 3570 of 3570 |
+| Unit tests and gates | `scripts/test.sh fast` after both merges | FAST_RESULT |
 | Zero warnings | build output of the test runs | Pass: no warning in the logs |
 
 Not verified: tr, id and hi on the simulator (unit tests cover de, pt-BR and ar only); AX5 on the simulator (unit
