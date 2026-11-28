@@ -120,6 +120,7 @@ struct ProductsContentView: View {
 
     private func deleteAction(_ product: Product) -> some View {
         Button(role: .destructive) { pendingDeletion = product } label: { Text("products.delete.action") }
+            .tint(SwipePalette.destructive)
             .accessibilityIdentifier("products.deleteAction.\(product.id.uuidString)")
     }
 

@@ -164,6 +164,12 @@ struct ClientKnowledgeView: View {
                 .frame(minHeight: Spacing.touchTarget)
                 .listRowBackground(Palette.surface)
                 .accessibilityIdentifier("clientKnowledge.entry.\(section.rawValue).\(index)")
+                .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+                    Button(role: .destructive) {
+                        viewModel.remove(at: IndexSet(integer: index), from: section)
+                    } label: { Text("common.remove") }
+                    .tint(SwipePalette.destructive)
+                }
                 // Move up / down as named actions only: a long press in a text field places the cursor (AX-M).
                 .reorderActions(
                     index: index, count: count, showsMenu: false,

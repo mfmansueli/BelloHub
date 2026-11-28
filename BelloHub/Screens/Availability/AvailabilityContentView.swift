@@ -226,6 +226,7 @@ struct AvailabilityContentView: View {
 
     private func deleteDayOffAction(_ dayOff: DayOff) -> some View {
         Button(role: .destructive) { dayOffToDelete = dayOff } label: { Text("availability.dayOffSheet.delete") }
+            .tint(SwipePalette.destructive)
     }
 }
 

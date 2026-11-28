@@ -175,6 +175,7 @@ struct CredentialsContentView: View {
 
     private func deleteAction(_ credential: Credential) -> some View {
         Button(role: .destructive) { pendingDeletion = credential } label: { Text("credentials.delete.action") }
+            .tint(SwipePalette.destructive)
             .accessibilityIdentifier("credentials.deleteAction.\(credential.id.uuidString)")
     }
 

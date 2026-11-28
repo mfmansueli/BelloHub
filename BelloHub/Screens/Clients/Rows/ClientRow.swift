@@ -5,9 +5,10 @@
 
 import SwiftUI
 
-/// One client in the list: avatar, name, when she was last seen (or what is booked) and one word at the end. Reads as
-/// one VoiceOver element: "Ana Costa, Glow Facial, Aug 30, Sensitive skin". At the accessibility text sizes the word
-/// moves under the name instead of squeezing it.
+/// One client in the list: avatar, then the name, when she was last seen (or what is booked) and her one word (First
+/// visit, a tag) stacked under it. Reads as one VoiceOver element: "Ana Costa, Glow Facial, Aug 30, Sensitive skin".
+/// The word always sits under the name (owner, 2026-11-28): beside a long name it was squeezed into a column one
+/// syllable wide ("Pri / mei / ra"), and in German or Turkish even short names left it no room.
 struct ClientRow: View {
     let entry: ClientListEntry
     let badge: ClientRowBadge
@@ -15,21 +16,15 @@ struct ClientRow: View {
     let now: Date
 
     @Environment(\.locale) private var locale
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         HStack(spacing: Spacing.row) {
             PhotoAvatar(name: entry.client.name, ownerID: entry.client.id, size: 48).fixedAvatarText()
-            if dynamicTypeSize.isAccessibilitySize {
-                VStack(alignment: .leading, spacing: Spacing.xs) {
-                    texts
-                    badgeView
-                }
-            } else {
+            VStack(alignment: .leading, spacing: Spacing.xxs) {
                 texts
-                Spacer(minLength: Spacing.sm)
                 badgeView
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
         .padding(.vertical, Spacing.xs)
         .frame(minHeight: Spacing.touchTarget)
@@ -47,8 +42,6 @@ struct ClientRow: View {
                     .foregroundStyle(Palette.ink2)
             }
         }
-        // Why: the name and the date come first; a long tag may wrap, but never squeezes them.
-        .layoutPriority(1)
     }
 
     @ViewBuilder

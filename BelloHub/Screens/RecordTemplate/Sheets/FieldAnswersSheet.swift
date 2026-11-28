@@ -43,6 +43,12 @@ struct FieldAnswersSheet: View {
                             .font(Typography.body).foregroundStyle(Palette.ink)
                             .frame(minHeight: Spacing.touchTarget, alignment: .leading)
                             .listRowBackground(Palette.surface)
+                            .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+                                Button(role: .destructive) { answers.remove(at: index) } label: {
+                                    Text("common.remove")
+                                }
+                                .tint(SwipePalette.destructive)
+                            }
                             // Remove (the swipe's twin) and Move up / down in the long-press menu (AX-M).
                             .reorderActions(
                                 index: index, count: answers.count,
