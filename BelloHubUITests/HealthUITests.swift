@@ -72,9 +72,11 @@ final class HealthUITests: XCTestCase {
         XCTAssertFalse(app.buttons["patch.saveButton"].isEnabled, "nothing changed yet")
         app.selectChip("patch.result.noReaction")
         app.tapButton("patch.saveButton")
-        XCTAssertTrue(app.element(withPrefix: "health.patchTest.").waitToExist(timeout: 20))
+        // The row was already there with the old result: wait for its label, not for the row (QA-04a: the label was
+        // read a moment before it changed).
         let edited = app.element(withPrefix: "health.patchTest.")
-        XCTAssertTrue(edited.label.contains("No reaction"), edited.label)
+        XCTAssertTrue(XCUIElement.poll(timeout: 20) { edited.exists && edited.label.contains("No reaction") },
+                      edited.label)
         XCTAssertEqual(app.descendants(matching: .any).matching(
             NSPredicate(format: "identifier BEGINSWITH 'health.patchTest.'")
         ).count, 1, "the same test, not a second one")
@@ -130,9 +132,10 @@ final class HealthUITests: XCTestCase {
         app.setSwitch("consent.signedToggle", on: false)
         XCTAssertFalse(app.element("consent.datePicker").exists)
         app.tapButton("consent.saveButton")
+        // The row stays while it changes: wait for its label, not for the row (QA-04a).
         let edited = app.button(withPrefix: "health.consent.")
-        XCTAssertTrue(edited.waitToExist(timeout: 20))
-        XCTAssertTrue(edited.label.contains("Not signed"), edited.label)
+        XCTAssertTrue(XCUIElement.poll(timeout: 20) { edited.exists && edited.label.contains("Not signed") },
+                      edited.label)
         let rows = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'health.consent.'"))
         XCTAssertEqual(rows.count, 1, "editing updates the same record")
     }

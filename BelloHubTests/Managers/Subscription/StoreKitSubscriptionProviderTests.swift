@@ -143,7 +143,7 @@ struct StoreKitSubscriptionProviderTests {
 
         try session.forceRenewalOfSubscription(productIdentifier: products.monthly)
 
-        #expect(await Wait.untilMain(timeout: .seconds(30)) { service.state == .paymentIssue })
+        #expect(await refreshed(service) { $0.state == .paymentIssue })
         #expect(!service.hasActivePlan)
         #expect(!service.state.canSubscribe)
 
@@ -165,8 +165,8 @@ struct StoreKitSubscriptionProviderTests {
 
         try session.forceRenewalOfSubscription(productIdentifier: products.monthly)
 
-        #expect(await Wait.untilMain(timeout: .seconds(30)) {
-            if case .inGracePeriod = service.state { return true }
+        #expect(await refreshed(service) {
+            if case .inGracePeriod = $0.state { return true }
             return false
         })
         guard case .inGracePeriod(.monthly, let graceEnd) = service.state else {
@@ -202,15 +202,17 @@ struct StoreKitSubscriptionProviderTests {
         _ = try await session.buyProduct(identifier: products.productID(for: period))
     }
 
-    /// Reads the store again until `condition` holds: a fixed billing issue is not always sent as an update.
-    private func refreshed(_ service: SubscriptionService, _ condition: (SubscriptionService) -> Bool) async -> Bool {
-        let deadline = ContinuousClock.now + .seconds(30)
-        while ContinuousClock.now < deadline {
+    /// Reads the store again until `condition` holds. A renewal that fails into billing retry or grace, and a fixed
+    /// billing issue, change the subscription's status without a new transaction, so `Transaction.updates` does not
+    /// always say so (QA-04a: waiting on the updates alone timed out now and then); the app reads the store again when
+    /// it returns to the foreground, which is what this does.
+    private func refreshed(
+        _ service: SubscriptionService, _ condition: @escaping @MainActor @Sendable (SubscriptionService) -> Bool
+    ) async -> Bool {
+        await Wait.until(timeout: .seconds(30)) {
             await service.refreshState()
-            if condition(service) { return true }
-            try? await Task.sleep(for: .milliseconds(200))
+            return await condition(service)
         }
-        return false
     }
 
     /// The purchase waiting for a parent's answer, once the store has recorded it (`buyProduct` skips Ask to Buy, so

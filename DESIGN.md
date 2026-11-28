@@ -1136,7 +1136,9 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
 - **New appointment and Reschedule** (`SchedulingTimeSection`): the chips are the suggested times (her slot interval,
   the extra and processing time of each visit, the compact day); a "Show all times" text button
   (`<prefix>.showAllTimesButton`, rose text, 44 pt tall, VoiceOver hint) reveals the other free times in place and
-  closes again on another day. "Another time" (any minute, with warnings) is unchanged.
+  closes again on another day. "Another time" (any minute, with warnings) is unchanged. When the day picked with the
+  date picker has no free time left ("No free times this day", late in the evening or a full day), a "Next day" text
+  button (`<prefix>.nextDayButton`, same rose text style, 44 pt tall) moves to the next day (w5-qa4).
 - **New appointment confirmation** (`BookingConfirmationView`): upon saving an appointment booked by the professional,
   the sheet transitions to a confirmation screen showing `SuccessSeal`, full appointment details (client name, service,
   date, start/end time, duration, add-ons, guests, workplace address), a preview of the ready-to-send confirmation
