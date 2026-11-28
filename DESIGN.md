@@ -283,28 +283,48 @@ Strings with arguments use a semantic key plus a default value, never `Text("key
 
 ### Choice pattern (D108, PICK-1, owner 2026-11-28)
 
-One way to choose everywhere, the one Calendar, Settings and Reminders teach. The living map of every choice in the
-app, with its status, is `docs/flows/choices-map.md`.
+One way to choose everywhere, the one Calendar, Settings and Reminders teach, in the owner's seven rules. The living
+map of every choice in the app, with its status, is `docs/flows/choices-map.md`.
 
-- **Many options, or her own data that grows** (clients, services, add-ons, products, tags, templates, countries,
-  languages, time zones, visits): one `ChoiceLink` row in the form, never an open list. Tapping it pushes a
-  `ChoiceListView` on the stack the form sits in (a sheet's own `NavigationStack` included).
-  - **One choice** returns to the form as soon as it is tapped (tapping the chosen one returns too).
-  - **Several** (add-ons, tags, page languages): check marks on every chosen one and Done in the bar; the row shows a
-    short summary, up to two names joined with " + " ("Brow lamination + Tint"), then a plural count ("3 tags")
-    (`ChoiceSummary`), or "None".
-  - **"New …" first** on every list of her data ("New client", "New service", "New add-on", "New tag"): it opens the
-    existing editor in place (`NewClientView`, `NewServiceSheet`, `NewAddOnSheet`, the tag alert) and comes back with
-    the new item already chosen (a single choice also returns to the form).
-  - **Search:** the system `.searchable`, always visible, from 8 options (`ChoiceSearch.threshold`); clients search
-    by name, phone and tag (`ClientSearch`), the rest by title and the line under it, ignoring case and accents.
-  - **States:** loading (skeleton rows), error with Try again, empty with the add action as the primary button.
-- **2 to 5 short fixed options:** the inline native picker: segmented for 2 or 3 short peers, `MenuRow` otherwise
-  (New appointment's visit type, three long labels, is a menu). Short fixed chips stay where every option must be
-  seen at once (incident symptoms, patch-test hours, block reasons).
-- **Yes/no:** `ToggleRow`. **Dates and times:** the native `DatePicker`; generated time suggestions stay chips.
-- **Filters on a list** (Clients by tag, Follow-ups) stay chips: they narrow what the screen shows and save nothing.
-- **New appointment** is short and fixed: up to three recent clients as chips with the avatar (`RecentClients`: seen
+1. **Grows, one choice** (clients, services, products, quick replies, service categories, visits, countries,
+   languages, time zones): one `ChoiceLink` row in the form, never an open list. Tapping it pushes a `ChoiceListView`
+   on the stack the form sits in (a sheet's own `NavigationStack` included); the choice returns to the form as soon
+   as it is tapped (tapping the chosen one returns too).
+2. **Grows, several** (add-ons, tags, products used, her saved words, page languages): the same pushed list with check
+   marks and Done in the bar; the row shows a short summary, up to two names joined with " + " ("Brow lamination +
+   Tint"), then a plural count ("3 tags") (`ChoiceSummary`), or "None".
+3. **2–3 short peers** (visit result at a glance, patch-test hours and result, incident severity, record sections):
+   segmented (`SegmentedChoiceRow`), which turns into the menu row at the accessibility sizes.
+4. **4–7 fixed options** (next session, block reason, affected area, cancel window, product kind, visit type with its
+   long labels): the inline menu row (`MenuRow`), "None" first when the choice is optional.
+5. **Yes/no:** `ToggleRow`. **Dates and times:** the native `DatePicker`.
+6. **Chips** only for filters (Clients by tag, Follow-ups, photo kinds) and one-tap quick picks (free time slots,
+   minutes late, insert-variable, incident symptoms and actions); a template field's options are chips up to six
+   (`TreatmentChoiceLayout.chipLimit`), a pushed list above six.
+7. **Actions are never chips:** Compare, Add photo, Report incident, Keep / Edit / Drop, Offer, Send are
+   `.belloSecondary` buttons (D107).
+
+Rules every pushed list follows:
+
+- **"New …" first** on every list of her data ("New client", "New service", "New add-on", "New tag", "New product",
+  "New reply", "New category"): it opens the existing editor in place (`NewClientView`, `NewServiceSheet`,
+  `NewAddOnSheet`, the tag alert, `OptionAddSheet`, `QuickReplyEditorSheet`), saves the item so it is offered next
+  time everywhere, and comes back with it chosen (a single choice also returns to the form). Fixed system lists have
+  no New row.
+- **Edit and Delete on her own rows** (`ChoiceOption.isEditable`): the trailing swipe (Delete always tinted
+  `SwipePalette.destructive`, Edit `SwipePalette.neutral`, never the tab tint) and the same two in the long-press
+  menu. Delete asks with the same words and runs the same Service call as the item's management screen, and the form's
+  choice drops it; a single choice that goes back to none keeps the list open. Everything she can create also has a
+  management screen with edit and delete.
+- **Search:** the system `.searchable`, always visible, from 8 options (`ChoiceSearch.threshold`); clients search by
+  name, phone and tag (`ClientSearch`), the rest by title and the line under it, ignoring case and accents.
+- **States:** loading (skeleton rows), error with Try again, empty with the add action as the primary button.
+- **The row never clips:** `ChoiceRow` keeps the value beside the title only while each fits on one line; in any
+  language where they don't (and at the accessibility sizes) the value goes under the title and the row grows.
+
+Screens:
+
+- **New appointment** is short and fixed: up to three recent clients as chips with the photo (`RecentClients`: seen
   last, then added last; only before a client is chosen), the Client row, the plan menu when she has one, one card
   with Service, Add-ons, Visit type and Duration, guests, date and time.
 - **Home caps:** "Today" and the rest of today show three rows at most, then a "See all" row with the total
@@ -450,7 +470,7 @@ card. Identifiers `home.pageOffline`, `home.pageOffline.button`.
 | 4.4 ClientKnowledge | `Clients/Knowledge/ClientKnowledgeView` | `ClientKnowledgeViewModel` | `clientKnowledge.*` |
 | 4.5 ClientHealth "Health and consents", a folder (+ patch test and record sheets; the record sheet keeps health forms and consents) | `Screens/Health/ClientHealthView`, `Health/Sheets/` | `ClientHealthViewModel`, `PatchTestViewModel`, `ConsentRecordViewModel` | `health.*`, `patch.*`, `consent.*` (D55, D60) |
 | 4.6 ImportClients (sheet: sources, contacts, column mapping, result) | `Clients/Import/ImportClientsView` | `ImportClientsViewModel` | `importClients.*`, `onboarding.ready.importButton` |
-| 6.1 Services (+ 6.2 ServiceEdit sheet, 6.3 AddOns pushed) | `Screens/Services/ServicesView` -> `ServicesContentView`, `AddOns/` | `ServicesViewModel`, `AddOnsViewModel` | `services.*`, `serviceEditor.*`, `addOns.*` |
+| 6.1 Services (+ 6.2 ServiceEdit sheet, 6.3 AddOns pushed, Categories pushed) | `Screens/Services/ServicesView` -> `ServicesContentView`, `AddOns/`, `Categories/ServiceCategoriesView` | `ServicesViewModel`, `AddOnsViewModel` | `services.*`, `serviceEditor.*`, `addOns.*`, `serviceCategories.*` |
 | 6.4 Products | `Screens/Products/ProductsView` | `ProductsViewModel` | `products.*` |
 | 6.10 Credentials (+ preview sheet) | `Screens/Credentials/CredentialsView` | `CredentialsViewModel` | `credentials.*` |
 | 6.11 Team (static, D5) | `Screens/Team/TeamView` | none | `team.*` |
@@ -512,7 +532,7 @@ RootView (state gate, `RootGate`: welcome → sign-in → setup → locked → a
     │                MessageClient, NoShowMark, RunningLate, ClientMessage)
     ├── Alerts    → AlertsView → BookingRequest (sheet: Paywall; → NoShowHistory) · RescheduleRequest · Waitlist;
     │                Records to complete → visit form (fullScreenCover)
-    └── More      → MoreTab → MoreView: Business (Services → Add-ons, Products, Booking page → Share link · Where you work · Cancel policy · No-show policy, Availability, Credentials; S5; Team hidden until teams exist, D62-13),
+    └── More      → MoreTab → MoreView: Business (Services → Categories, Add-ons, Products, Booking page → Share link · Where you work · Cancel policy · No-show policy, Availability, Credentials; S5; Team hidden until teams exist, D62-13),
                      Clients (Record fields → Services sheet, Forms, Tags, Personalization), Messages (Quick replies; S5),
                      Preferences (Plan, Notifications, Integrations, Privacy → Export all · Backup key (optional) · Legal notice,
                      AI assistant, Help; S10), Account (profile card or row → Account → Language and region,

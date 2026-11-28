@@ -77,6 +77,28 @@ struct ClientKnowledgeViewModelTests {
         #expect(model.isDirty)
     }
 
+    @Test("A saved word deleted from the pushed list leaves this client's list too, and only that list")
+    func savedWordDeleted() async throws {
+        let world = try await ClientsWorld.make()
+        let (model, _) = try await loadedModel(world, registrar: FakeClientRegistrar())
+
+        model.savedWordDeleted("fragrance-free", in: .preferences)
+
+        #expect(model.entries(in: .preferences).isEmpty)
+        #expect(model.entries(in: .sensitivities) == ["Cheeks", "Eyes"])
+        #expect(model.isDirty, "Done saves it; Cancel puts it back")
+    }
+
+    @Test("A saved word renamed from the pushed list is renamed on this client, in its place")
+    func savedWordRenamed() async throws {
+        let world = try await ClientsWorld.make()
+        let (model, _) = try await loadedModel(world, registrar: FakeClientRegistrar())
+
+        model.savedWordRenamed(from: "Cheeks", to: "Cheekbones", in: .sensitivities)
+
+        #expect(model.entries(in: .sensitivities) == ["Cheekbones", "Eyes"])
+    }
+
     @Test("Removing and reordering change only that list")
     func removeAndMove() async throws {
         let world = try await ClientsWorld.make()

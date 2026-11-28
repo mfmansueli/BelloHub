@@ -114,6 +114,19 @@ final class ClientKnowledgeViewModel {
         duplicateIn = nil
     }
 
+    /// One of her saved words was deleted from the pushed list of `section` (owner, 2026-11-28): it leaves this
+    /// client's list too (`KnowledgeChoice.removing`). Done saves that; Cancel brings it back.
+    func savedWordDeleted(_ word: String, in section: KnowledgeSection) {
+        lists[section] = KnowledgeChoice.removing(word, from: entries(in: section))
+        duplicateIn = nil
+    }
+
+    /// She renamed one of her saved words from the pushed list: this client's entry follows
+    /// (`KnowledgeChoice.renaming`).
+    func savedWordRenamed(from old: String, to new: String, in section: KnowledgeSection) {
+        lists[section] = KnowledgeChoice.renaming(old, to: new, in: entries(in: section))
+    }
+
     /// She fixed an entry in place (CLI-17). Kept as typed while she edits; Done trims it and drops it if emptied or
     /// now saying the same as another entry.
     func edit(_ text: String, at index: Int, in section: KnowledgeSection) {

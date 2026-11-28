@@ -186,6 +186,14 @@ final class SessionPlanViewModel {
         selectService(service.id)
     }
 
+    /// Edit or Delete on the pushed service list (PICK-2): reads her services again (the active ones, plus the stored
+    /// plan's own). A chosen service that is gone, or switched off and not the plan's own, goes back to "No service".
+    func servicesDidChange() async {
+        guard let all = try? await vault.repository?.services() else { return }
+        services = all.filter { $0.isActive || $0.id == existing?.serviceID }
+        if let id = draft.serviceID, !services.contains(where: { $0.id == id }) { draft.serviceID = nil }
+    }
+
     func setIntervalWeeks(_ weeks: Int) {
         intervalChosen = true
         draft.intervalWeeks = weeks

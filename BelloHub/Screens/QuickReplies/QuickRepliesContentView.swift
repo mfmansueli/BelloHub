@@ -5,11 +5,13 @@
 
 import SwiftUI
 
-/// The list of her quick replies: tap one to read, edit or put back its message; "New reply" adds one of her own. A
-/// native `List`, with the loading, error and save-error states the other lists have.
+/// The list of her quick replies: tap one to read, edit or put back its message; "New reply" adds one of her own, and
+/// a reply of her own is deleted from its sheet or by a swipe (asked first, `quickReplyDeletionDialog`). A native
+/// `List`, with the loading, error and save-error states the other lists have.
 struct QuickRepliesContentView: View {
     @State private var viewModel: QuickRepliesViewModel
     @State private var editor: QuickReplyEditorMode?
+    @State private var pendingDeletion: QuickReply?
 
     init(service: BookingSetupService, profile: ProfessionalProfile?, toasts: ToastService? = nil) {
         _viewModel = State(initialValue: QuickRepliesViewModel(service: service, profile: profile, toasts: toasts))
@@ -54,6 +56,10 @@ struct QuickRepliesContentView: View {
                         .listRowInsets(rowInsets)
                         .accessibilityHint(Text("quickReplies.row.hint"))
                         .accessibilityIdentifier("quickReplies.row.\(reply.id.uuidString)")
+                        // Only her own replies can go; a built-in one goes back to the original in its sheet. The
+                        // swipe's twin is in the long-press menu (AX-M).
+                        .swipeActions(edge: .trailing, allowsFullSwipe: false) { deleteAction(reply) }
+                        .contextMenu { deleteAction(reply) }
                 }
                 if viewModel.hasLoaded && viewModel.errorMessage == nil {
                     Button { editor = .add } label: { AddRowLabel(title: "quickReplies.new") }
@@ -78,6 +84,16 @@ struct QuickRepliesContentView: View {
         .task { await viewModel.loadAsync() }
         .sheet(item: $editor) { mode in
             QuickReplyEditorSheet(mode: mode, viewModel: viewModel)
+        }
+        .quickReplyDeletionDialog($pendingDeletion) { reply in Task { await viewModel.delete(reply) } }
+    }
+
+    @ViewBuilder
+    private func deleteAction(_ reply: QuickReply) -> some View {
+        if reply.builtIn == nil {
+            Button(role: .destructive) { pendingDeletion = reply } label: { Text("quickReplies.editor.delete") }
+                .tint(SwipePalette.destructive)
+                .accessibilityIdentifier("quickReplies.deleteAction.\(reply.id.uuidString)")
         }
     }
 }

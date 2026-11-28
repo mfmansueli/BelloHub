@@ -71,17 +71,7 @@ struct ProductEditorSheet: View {
             isPresented: $asksDiscard, hasChanges: draft != initialDraft, identifier: "productEditor.discardButton",
             onDiscard: { dismiss() }
         )
-        .deletionDialog(
-            $pendingDeletion,
-            title: { product in
-                Text(spoken: LocalizedStringResource(
-                    "products.delete.title", defaultValue: "Delete “\(product.name)”?"
-                ), locale: locale)
-            },
-            message: { _ in Text("products.delete.message") },
-            confirm: DeletionConfirm(title: "products.delete.confirm", identifier: "productEditor.deleteConfirmButton"),
-            onConfirm: delete
-        )
+        .productDeletionDialog($pendingDeletion, identifier: "productEditor.deleteConfirmButton", onConfirm: delete)
     }
 
     // MARK: - Parts

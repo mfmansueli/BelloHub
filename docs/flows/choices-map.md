@@ -1,123 +1,140 @@
 # Choices map (living, PICK-1 / D108)
 
-Every place in the app where she chooses something, measured against one rule (D108, DESIGN.md "Choice pattern"):
+Every place in the app where she chooses something, measured against the owner's seven rules (D108, DESIGN.md
+"Choice pattern"):
 
-- **Many options, or her own data that grows** (clients, services, add-ons, products, tags, templates, countries,
-  languages, time zones, visits): one row with the title and the current choice that **pushes a list** (check marks,
-  system search from 8 options, "New …" first on lists of her data, comes back chosen; several: Done, and the row shows
-  "A + B" or "3 tags").
-- **2 to 5 short fixed options:** inline native picker (segmented, or the menu row `MenuRow`); short fixed chips are
-  tolerated where all options must be visible at once.
-- **Yes/no:** toggle. **Dates and times:** native date picker (generated time suggestions stay chips).
-- **Filters on a list** (not a form) stay chips: they change what the list shows, one tap each, and are not saved.
+1. **Grows, single** → one `ChoiceLink` row → pushed list (search from 8, "New …" first, returns on pick).
+2. **Grows, multi** → pushed list with ✓ and Done, a summary in the row ("A + B" / "3 tags"), "New …" first.
+3. **2–3 peer options** → segmented.
+4. **4–7 fixed options** → the inline menu on the row (`MenuRow`).
+5. **Yes/no** → toggle.
+6. **Chips** only for filters and one-tap quick picks (client and follow-up filters, free time slots, minutes late,
+   insert-variable); template field options: chips up to 6, a pushed list above 6.
+7. **Actions are never chips** → `.belloSecondary` buttons.
 
-Status: **done** (converted in PICK-1) · **to do** (breaks the rule, not converted yet) · **already right** (follows
-the rule before PICK-1). Update the row in the same commit that changes the screen.
+**She can add new:** "New …" first on the pushed list (or "+ Add" on chips up to 6); it saves the item, so it is
+offered next time everywhere that list is used, and it comes back chosen. **She can delete:** every row of her own
+data in a pushed list has the trailing swipe (Delete in `SwipePalette.destructive`, Edit) and the same two in the
+long-press menu; Delete asks with the same words and runs the same call as the item's management screen, and the
+form's choice drops it. n.a. = a fixed system list or not her data.
+
+Status: **done** (converted in PICK-1) · **to do** · **already right** (followed the rule before PICK-1). Update the
+row in the same commit that changes the screen.
 
 ## Onboarding
 
-| Screen | What she chooses | Single/multi | How many | Before PICK-1 | Now / proposed | Status | Note |
-|---|---|---|---|---|---|---|---|
-| 1.3 Profession | her professions | multi | fixed, ~10 | `ChoiceCard`s | same | already right | a step screen whose content is the choice, not a form |
-| 1.2 About you | country | single | 24 presets | `MenuRow` (menu, no search) | pushed list with search | in progress | |
-| 1.4 First service | first service | single | catalog per profession | `MenuRow` | pushed list | to do | catalog suggestions, a step screen |
-| 1.4 First service | extra services | multi | catalog, ~10 | open `ChoiceCard` list | pushed multi list | to do | "Add custom" opens `CustomServiceSheet` |
-| 1.4 First service / custom service | duration, follow-up weeks | single | fixed (5–7) | menu / chips | same | already right | |
-| Sign in | phone country | single | 24 presets | menu, no search | pushed list with search | to do | sits beside the phone field |
+| Screen | What she chooses | Single/multi | How many | Before PICK-1 | Now | Status | She can add new | She can delete | Note |
+|---|---|---|---|---|---|---|---|---|---|
+| 1.2 About you | country | single | 24 presets | `MenuRow` | pushed list with search | done | n.a. | n.a. | the step sits in a stack with a hidden bar |
+| 1.3 Profession | her professions | multi | fixed, ~10 | `ChoiceCard`s | same | already right | n.a. | n.a. | a step whose content is the choice |
+| 1.4 First service | first service, extras | single / multi | catalog per profession | `MenuRow` / `ChoiceCard`s | same | already right | yes ("Add custom") | yes (Services, later) | a step whose content is the choice |
+| Custom service | duration, follow-up weeks | single | fixed 5–7 | menu / chips | `MenuRow` | done | n.a. | n.a. | |
+| Sign in | phone country | single | 24 | menu next to the field | same | kept (decision) | n.a. | n.a. | the calling code sits inside the phone field, as in Phone and Contacts; sign-in has no stack to push on, and v1 signs in by e-mail |
 
 ## Home
 
-| Screen | What she chooses | Single/multi | How many | Before PICK-1 | Now / proposed | Status | Note |
-|---|---|---|---|---|---|---|---|
-| 2.1 Home, Today card | which pending line to open | – | grows (up to 5 kinds) | every line | 3 lines + "See all (N)" → full list | done | counts in `HomeBlockIDs` |
-| 2.1 Home, rest of today | which visit | – | grows | every visit | 3 visits + "See all (N)" → the day in Calendar | done | |
-| 2.1 Home, records / reach-out | which record / client | – | grows | 3 / 2 + "See all" | same | already right | |
-| Register visit | client | single | grows | searchable `ClientPickerSheet`, "New client" first | same | already right | |
+| Screen | What she chooses | Single/multi | How many | Before PICK-1 | Now | Status | She can add new | She can delete | Note |
+|---|---|---|---|---|---|---|---|---|---|
+| Today card | which pending line | – | up to 5 kinds | every line | 3 + "See all (N)" → full list | done | n.a. | n.a. | `HomeBlockIDs.pendingShown` |
+| Rest of today | which visit | – | grows | every visit | 3 + "See all (N)" → the day in Calendar | done | n.a. | n.a. | `HomeBlockIDs.restShown` |
+| Records, reach-out | which record / client | – | grows | 3 / 2 + "See all" | same | already right | n.a. | n.a. | |
+| Register visit | client | single | grows | searchable sheet, "New client" first | same | already right | yes | yes (client record: archive, delete data) | |
 
-## Calendar, New appointment, Reschedule, Block time
+## Calendar, New appointment, Edit, Reschedule, Block time
 
-| Screen | What she chooses | Single/multi | How many | Before PICK-1 | Now / proposed | Status | Note |
-|---|---|---|---|---|---|---|---|
-| 3.1 New appointment | client | single | grows | inline search field + 6 rows | 3 recent shortcuts + Client row → searchable list, "New client" first | done | avatar on the row |
-| 3.1 New appointment | service | single | grows | open chips | Service row → list, "New service" first | done | "No active services" still leads to Services |
-| 3.1 New appointment | add-ons | multi | grows | one switch per add-on | Add-ons row ("A + B" / "3 add-ons") → multi list, "New add-on" first, Done | done | |
-| 3.1 New appointment | visit type | single | fixed 3 | chips | menu row | done | labels too long for segmented |
-| 3.1 New appointment | treatment plan | single | client's few plans | menu | same | already right | |
-| 3.1 New appointment | guests | – | up to 4 | name fields | same | already right | |
-| 3.1 / Reschedule | day, time | single | generated | day chips + date picker, time chips (12 + "Show all") + picker | same | already right | generated times, not her data |
-| Edit appointment | service | single | grows | Form picker (menu) | row → list, "New service" first; the booked service no longer on her list stays the first choice | done | |
-| Edit appointment | add-ons | multi | grows | one switch per add-on | row → multi list, "New add-on" first | done | |
-| Edit appointment | plan | single | few | picker | same | already right | |
-| Block time | days | multi | 14 generated days | chips + date range picker | same | already right | dates |
-| Block time | reason, scope | single | fixed 6 / 2 | chips / segmented | same | already right | |
-| Running late | delay | single | fixed 5 | chips | same | already right | |
+| Screen | What she chooses | Single/multi | How many | Before PICK-1 | Now | Status | She can add new | She can delete | Note |
+|---|---|---|---|---|---|---|---|---|---|
+| New appointment | client | single | grows | inline search + 6 rows | 3 recent shortcuts + Client row → searchable list | done | yes (New client) | n.a. here (client record) | photo on the row |
+| New appointment | service | single | grows | open chips | Service row → list | done | yes (New service) | yes | "No active services" still leads to Services |
+| New appointment | add-ons | multi | grows | a switch per add-on | Add-ons row → multi list, Done | done | yes (New add-on) | yes | |
+| New appointment | visit type | single | fixed 3, long labels | chips | `MenuRow` | done | n.a. | n.a. | too long for segmented |
+| New appointment / Edit | treatment plan | single | the client's few | menu | same | already right | n.a. | n.a. | |
+| New appointment / Reschedule | day, time | single | generated | day chips + picker, time chips + "Show all" + picker | same | already right | n.a. | n.a. | quick picks (rule 6) |
+| Edit appointment | service | single | grows | Form picker | row → list; the booked service not on her list stays first | done | yes | yes | |
+| Edit appointment | add-ons | multi | grows | a switch per add-on | row → multi list | done | yes | yes | |
+| Block time | days | multi | 14 dates | chips + date range | same | already right | n.a. | n.a. | quick picks |
+| Block time | reason | single | fixed 6 | chips | `MenuRow` with None | done | n.a. | n.a. | |
+| Block time | scope | single | 2 | segmented | same | already right | n.a. | n.a. | |
+| Running late | minutes | single | fixed 5 | chips | same | already right | n.a. | n.a. | quick pick |
 
 ## Visit / treatment flow
 
-| Screen | What she chooses | Single/multi | How many | Before PICK-1 | Now / proposed | Status | Note |
-|---|---|---|---|---|---|---|---|
-| Visit form, details | service (visit with no booking) | single | grows | `MenuRow` | row → list, "Treatment" (no service) and "New service" | done | glove-size row |
-| Visit form, details | date and time | – | – | date picker | same | already right | |
-| Visit form | treatment plan, booking link | single | few | menu / chips | same | already right | |
-| Visit form, fields | products used | multi | grows (her products) | field + suggestion chips, "+ Add" | row → multi list with search, "New product" | to do | answer stored as text lines; glove speed to keep |
-| Visit form, fields | her template's choices | single/multi | grows via "+ Add" | chips | row → list when more than 5, chips up to 5 | to do | one tap with gloves matters here |
-| Visit form, fields | saved quick answers | multi | grows | chips | same as above | to do | |
-| Visit form | result, photo kind, who sees, next session weeks | single | fixed 3–7 | chips / segmented | same | already right | |
+| Screen | What she chooses | Single/multi | How many | Before PICK-1 | Now | Status | She can add new | She can delete | Note |
+|---|---|---|---|---|---|---|---|---|---|
+| Visit details | service (no booking) | single | grows | `MenuRow` | row → list ("Treatment" = none) | done | yes | yes | 56 pt rows |
+| Visit details | date and time | – | – | date picker | same | already right | n.a. | n.a. | |
+| Visit form | products used | multi | grows | field + suggestion chips + "+ Add" | row → multi list with search | done | yes (New product, saved) | yes | answer still stored as lines |
+| Visit form | template field options | single / multi | grows | chips | chips up to 6 with "+ Add"; above 6 row → list | done | yes (saved to her template) | yes (list swipe; up to 6 chips: Record fields → the field) | `TreatmentChoiceLayout.chipLimit`; a field with choices keeps two |
+| Visit form | saved quick answers | multi | grows | chips | same 6 rule | done | yes | yes (list swipe; management: Record fields → Suggested answers, Personalization) | |
+| Visit form | yes/no fields | single | 3 states | chips | same | already right | n.a. | n.a. | yes / no / not answered: a toggle would lose "not answered" |
+| Visit form | result | single | fixed 4 | chips | `MenuRow` with "Not recorded" | done | n.a. | n.a. | review screen too |
+| Visit form | next session weeks | single | fixed 7 | chips | `MenuRow` with None | done | n.a. | n.a. | |
+| Visit form | plan, booking link | single | the client's few | menu / chips | same | already right | n.a. | n.a. | |
+| Visit form | Dictate, Same as last visit, Take photo, Library, Compare, Add photo, Report incident | – | actions | chips | `.belloSecondary` buttons | done | n.a. | n.a. | rule 7 |
+| Review | Keep / Edit / Drop, Save / Cancel | – | actions | chips | `.belloSecondary` buttons in a `FittingRow` | done | n.a. | n.a. | rule 7 |
+| Camera | who sees, photo kind | single | fixed | menus | same | already right | n.a. | n.a. | |
 
 ## Clients, record, health
 
-| Screen | What she chooses | Single/multi | How many | Before PICK-1 | Now / proposed | Status | Note |
-|---|---|---|---|---|---|---|---|
-| New client / Edit client | tags | multi | grows | open chips + "New tag" chip (alert) | Tags row ("VIP + Bridal" / "3 tags") → multi list, "New tag" first | in progress | |
-| Clients list | filter (all, tags, archived) | single | grows (one chip per tag) | chips | same | already right | a filter, not a form |
-| Client record | section | single | fixed 4 | segmented | same | already right | |
-| Merge clients | client | single | grows | searchable sheet | same | already right | |
-| Treatment plan (4.8) | service | single | grows | menu | row → list, "No service" and "New service" | done | |
-| Treatment plan | sessions, interval, before | – | numbers | steppers | same | already right | |
-| Consent record | linked visit | single | grows | menu | row → list, "No visit" first | in progress | |
-| Consent record | kind | single | fixed 5 | chips | same | already right | |
-| Patch test | hours, result | single | fixed | chips | same | already right | |
-| Incident | linked visit | single | grows | `MenuRow` | row → list, "No visit" first | in progress | |
-| Incident | symptom, severity, area, action | single | fixed 3–5 | chips | same | already right | |
-| Health (client) | which answered form | single | few, grows slowly | menu | same for now | to do (low) | |
-| Record correction | field | single | slowly grows | `MenuRow` | same for now | to do (low) | |
-| Photos | before/after pair | single | grows slowly | menu | same for now | to do (low) | |
-| Import | column for each field | single | file's columns | `MenuRow` | same for now | to do (low) | |
+| Screen | What she chooses | Single/multi | How many | Before PICK-1 | Now | Status | She can add new | She can delete | Note |
+|---|---|---|---|---|---|---|---|---|---|
+| New / Edit client | tags | multi | grows | open chips + "New tag" chip | Tags row → multi list | done | yes (New tag) | yes ("on N clients" confirm) | management: Tags |
+| Clients list | filter | single | grows | chips | same | already right | n.a. | n.a. | a filter (rule 6) |
+| Client record | section | single | 4 | segmented (menu at AX sizes) | same | already right | n.a. | n.a. | |
+| Client knowledge | allergies, sensitivities, preferences, requests | multi | grows | chips + "+ Add" | per list a row → multi list | done | yes (New …, saved to her list) | yes (list swipe; management: Personalization) | |
+| Photos | kind filter | single | fixed | chips | same | already right | n.a. | n.a. | a filter |
+| Photos / timeline | Compare, Fill in | – | actions | chips | buttons | done | n.a. | n.a. | rule 7 |
+| Treatment plan | service | single | grows | menu | row → list ("No service") | done | yes | yes | |
+| Treatment plan | sessions, interval | – | numbers | steppers | same | already right | n.a. | n.a. | |
+| Consent | kind | single | fixed 5 | chips | `MenuRow` | done | n.a. | n.a. | |
+| Consent | signed | yes/no | 2 | toggle | same | already right | n.a. | n.a. | |
+| Consent | linked visit | single | grows | menu | row → list ("No visit") | done | n.a. | n.a. | |
+| Patch test | hours, result | single | fixed 3 | chips | segmented (menu at AX sizes) | done | n.a. | n.a. | |
+| Incident | linked visit | single | grows | `MenuRow` | row → list | done | n.a. | n.a. | |
+| Incident | severity | single | fixed 3 | chips | segmented (`SegmentedChoiceRow`; menu at AX sizes) | done | n.a. | n.a. | none chosen for her (CLI-05) |
+| Incident | affected area | single, optional | fixed 5 | chips | `MenuRow` with None | done | n.a. | n.a. | |
+| Incident | symptoms, what she did | multi | fixed 5 / 4 | chips | same | already right | n.a. | n.a. | fixed multi up to six: one-tap quick picks (rule 6) |
+| Health | answered form | single | few | menu | `MenuRow` | done | n.a. | n.a. | |
+| Merge clients | client | single | grows | searchable sheet | same | already right | n.a. | n.a. | |
+| Record correction, import column | field / column | single | slowly grows | `MenuRow` | same | already right | n.a. | n.a. | |
 
-## Booking page settings
+## Booking page settings and catalog
 
-| Screen | What she chooses | Single/multi | How many | Before PICK-1 | Now / proposed | Status | Note |
-|---|---|---|---|---|---|---|---|
-| Booking settings, rules | start times, buffer, notice… | single | fixed | `MenuPickerRow` / toggles | same | already right | |
-| Booking settings, preview | service previewed | single | grows | menu | row → list | done | no "New service": it only picks the sample |
-| Cancel / no-show policy | policy | single | fixed 2–3 | `ChoiceCard`s | same | already right | |
-| Where you work | country | single | ~250 | `MenuRow`, no search | row → searchable list | in progress | |
-| Where you work | who sees it | single | fixed 2 | `ChoiceCard`s | same | already right | |
-| Services editor | category | single | grows slowly | chips + "+ New" inline field | chips while few; row → list past 5 | to do | |
-| Services editor | contraindications | multi | catalog | pushed check-mark list | same | already right | the model of the pattern |
-| Services editor | price shown, follow-up, duration, timing | single | fixed | chips / menus | same | already right | |
-| Product editor | category | single | fixed 5 | chips | same | already right | |
-| Add-on editor | minutes | single | fixed | menu | same | already right | |
-| Record template | profession, field toggles | – | few / management list | chips / toggles | same | already right | the screen is the list |
+| Screen | What she chooses | Single/multi | How many | Before PICK-1 | Now | Status | She can add new | She can delete | Note |
+|---|---|---|---|---|---|---|---|---|---|
+| Booking rules | start times, buffer, notice, window | single | fixed | `MenuPickerRow` | same | already right | n.a. | n.a. | |
+| Cancel policy | free window, grace, reschedule times | single | fixed 4–5 | chips | `MenuRow` | done | n.a. | n.a. | |
+| No-show policy | counting period | single | 3 | chips | segmented | done | n.a. | n.a. | |
+| Policies | which policy | single | 2–3 | `ChoiceCard`s | same | already right | n.a. | n.a. | |
+| Booking preview | service previewed | single | grows | menu | row → list | done | n.a. (only picks the sample) | n.a. | |
+| Where you work | country | single | ~250 | `MenuRow` | row → searchable list | done | n.a. | n.a. | |
+| Where you work | who sees it | single | 2 | `ChoiceCard`s | same | already right | n.a. | n.a. | |
+| Service editor | category | single | grows | chips + "+ New" field | row → list ("None") | done | yes (New category) | yes (rename, delete; in use → no category) | management: Services → Categories (`ServiceCategoriesView`) |
+| Service editor | price shown, follow-up | single | fixed 4 / 6 | chips | `MenuRow`s | done | n.a. | n.a. | |
+| Service editor | duration, timing | single | fixed | menus | same | already right | n.a. | n.a. | |
+| Service editor | contraindications | multi | catalog | pushed ✓ list | same | already right | n.a. | n.a. | |
+| Product editor | kind | single | fixed 5 | chips | `MenuRow` | done | n.a. | n.a. | |
+| Form templates | ask again every | single | fixed 4 | chips | `MenuRow` | done | n.a. | n.a. | one versioned template (D60): nothing else to pick |
+| Record template | profession, fields | – | few / the list itself | chips / toggles | same | already right | yes | yes | a management screen |
 
-## More, settings
+## More, settings, messages
 
-| Screen | What she chooses | Single/multi | How many | Before PICK-1 | Now / proposed | Status | Note |
-|---|---|---|---|---|---|---|---|
-| Language and region | region | single | 24 presets | open list of rows | row → searchable list | in progress | |
-| Language and region | business language | single | 14 | menu | row → list | in progress | |
-| Language and region | page languages | multi | 14 | 14 switches | row → multi list (her business language always on) | in progress | |
-| Language and region | time zone | single | the region's zones | menu | row → list when more than 5 | in progress | |
-| Language and region | currency | single | one per preset | menu | same if 5 or fewer | in progress | |
-| App language | app language | single | system + 14 | `MenuRow` | row → list | in progress | |
-| Language and region | client term, week start, clock | single | fixed | menus | same | already right | |
-| Privacy, notifications, personalization, plan | toggles and fixed menus | – | fixed | toggles / menus | same | already right | |
-| Quick replies, message a client | which template | single | grows | open cards / chips | to do: row → list with the text previewed | to do | the template list is most of that screen |
+| Screen | What she chooses | Single/multi | How many | Before PICK-1 | Now | Status | She can add new | She can delete | Note |
+|---|---|---|---|---|---|---|---|---|---|
+| Language and region | region | single | 24 | open list of rows | row → searchable list | done | n.a. | n.a. | market order kept |
+| Language and region | business language, app language | single | 14 / 15 | menus | rows → lists | done | n.a. | n.a. | native name + translated line |
+| Language and region | page languages | multi | 14 | 14 switches | row → multi list; her language always on | done | n.a. | n.a. | |
+| Language and region | currency | single | 18 | menu | row → list | done | n.a. | n.a. | |
+| Language and region | time zone | single | the region's zones | menu | row → list above 5, menu up to 5 | done | n.a. | n.a. | |
+| Language and region | client term, week start, clock | single | fixed | menus | same | already right | n.a. | n.a. | |
+| Message a client (both sheets) | quick reply | single | grows | open cards / chips | "Quick reply" row → list with a text preview | done | yes (New reply, saved) | yes | management: Quick replies |
+| Quick reply editor | insert variable | – | fixed | chips | same | already right | n.a. | n.a. | quick pick |
+| Privacy, notifications, personalization, plan | toggles, fixed menus | – | fixed | toggles / menus | same | already right | n.a. | n.a. | |
 
 ## Alerts, waitlist, inbox
 
-| Screen | What she chooses | Single/multi | How many | Before PICK-1 | Now / proposed | Status | Note |
-|---|---|---|---|---|---|---|---|
-| Follow-ups | filter | single | fixed 6 | chips | same | already right | a filter |
-| Booking request | accept options | – | – | toggle | same | already right | |
-| Suggest a time / waitlist offer | day and time | – | – | date picker | same | already right | |
+| Screen | What she chooses | Single/multi | How many | Before PICK-1 | Now | Status | She can add new | She can delete | Note |
+|---|---|---|---|---|---|---|---|---|---|
+| Follow-ups | filter | single | fixed 6 | chips | same | already right | n.a. | n.a. | a filter |
+| Waitlist | Offer, Choose time, Send | – | actions | chips | `.belloSecondary` buttons | done | n.a. | n.a. | rule 7 |
+| Booking request, suggest a time | accept, day and time | – | – | toggle / date picker | same | already right | n.a. | n.a. | |

@@ -16,7 +16,7 @@ struct QuickReplyEditorSheet: View {
     @State private var text: String
     @State private var justSaved = false
     @State private var isWorking = false
-    @State private var confirmsDelete = false
+    @State private var pendingDeletion: QuickReply?
     @State private var asksDiscard = false
     @Environment(\.dismiss) private var dismiss
 
@@ -69,15 +69,7 @@ struct QuickReplyEditorSheet: View {
             .onChange(of: text) { _, _ in justSaved = false }
             .onChange(of: title) { _, _ in justSaved = false }
             .onDisappear { viewModel.dismissSaveError() }
-            .confirmationDialog(
-                Text("quickReplies.editor.deleteTitle"), isPresented: $confirmsDelete, titleVisibility: .visible
-            ) {
-                Button(role: .destructive) { delete() } label: { Text("quickReplies.editor.delete") }
-                    .accessibilityIdentifier("quickReplyEditor.deleteConfirmButton")
-                Button(role: .cancel) {} label: { Text("common.cancel") }
-            } message: {
-                Text("quickReplies.editor.deleteMessage")
-            }
+            .quickReplyDeletionDialog($pendingDeletion) { _ in delete() }
         }
         .presentationDetents([.large])
         .presentationBackground(Palette.bg)
@@ -155,7 +147,7 @@ struct QuickReplyEditorSheet: View {
                 .accessibilityIdentifier("quickReplyEditor.resetButton")
         }
         if let current, current.builtIn == nil {
-            Button { confirmsDelete = true } label: { Text("quickReplies.editor.delete") }
+            Button { pendingDeletion = current } label: { Text("quickReplies.editor.delete") }
                 .buttonStyle(.belloDestructive)
                 .accessibilityIdentifier("quickReplyEditor.deleteButton")
         }

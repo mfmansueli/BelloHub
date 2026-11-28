@@ -9,7 +9,8 @@ import SwiftUI
 /// its unit, one or several of her options, yes or no, or the products row. Her options are chips while they are few
 /// and one row that pushes the list past `TreatmentChoiceLayout.chipLimit` (D108); the quick answers under a written
 /// field follow the same rule. Used by the manual form and by the review's edit, so a value is always edited the same
-/// way. The answer is the stored string (`TreatmentDraft`).
+/// way. The answer is the stored string (`TreatmentDraft`). On the form, the pushed lists offer Edit and Delete on her
+/// own options (`editing`, owner 2026-11-28).
 struct TreatmentFieldInput: View {
     let field: TreatmentFormField
     @Binding var value: String
@@ -25,6 +26,8 @@ struct TreatmentFieldInput: View {
     var onAddOption: ((String, Bool) -> Void)?
     /// A saved word tapped again on a text field: takes its line out.
     var onRemoveOption: ((String) -> Void)?
+    /// Who keeps her own options, for the pushed lists' Edit and Delete; nil offers neither (the review cards).
+    var editing: TreatmentOptionEditing?
 
     @Environment(\.locale) private var locale
     @State private var isAdding = false
@@ -50,7 +53,8 @@ struct TreatmentFieldInput: View {
         case .yesNo: yesNoInput
         case .products:
             TreatmentProductsInput(
-                title: field.name, value: $value, suggestions: suggestions, idPrefix: identifier, onAdd: onAddOption
+                title: field.name, value: $value, suggestions: suggestions, idPrefix: identifier, onAdd: onAddOption,
+                editing: editing
             )
         }
     }
@@ -78,7 +82,7 @@ struct TreatmentFieldInput: View {
                 TreatmentOptionPicker(
                     title: field.name, options: textSuggestions, selection: .multiple(quickAnswerSelection),
                     identifier: "\(identifier).options", listPrefix: "\(identifier).option",
-                    addSheetTitle: addSheetTitle, onAdd: onAddOption
+                    addSheetTitle: addSheetTitle, onAdd: onAddOption, editing: editing
                 )
             }
         }
@@ -154,7 +158,7 @@ struct TreatmentFieldInput: View {
                     get: { value.isEmpty ? nil : value }, set: { value = $0 ?? "" }
                 )),
                 identifier: identifier, listPrefix: "\(identifier).option", addSheetTitle: addSheetTitle,
-                onAdd: onAddOption
+                onAdd: onAddOption, editing: editing
             )
         }
     }
@@ -179,7 +183,7 @@ struct TreatmentFieldInput: View {
                     }
                 )),
                 identifier: identifier, listPrefix: "\(identifier).option", addSheetTitle: addSheetTitle,
-                onAdd: onAddOption
+                onAdd: onAddOption, editing: editing
             )
         }
     }

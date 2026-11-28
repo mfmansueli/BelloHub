@@ -205,7 +205,11 @@ struct RecordTemplateContentView: View {
                 )
                 .listRowBackground(Palette.surface)
                 .listRowInsets(EdgeInsets())
-                .swipeActions(edge: .leading) { servicesAction(field) }
+                // Her own written field's answers too: what she saved with "Save to reuse" on a visit lives there.
+                .swipeActions(edge: .leading) {
+                    servicesAction(field)
+                    answersAction(field)
+                }
                 .swipeActions(edge: .trailing, allowsFullSwipe: false) {
                     Button(role: .destructive) { pendingDeletion = field } label: { Text("fieldEditor.delete") }
                         .tint(SwipePalette.destructive)
@@ -214,7 +218,10 @@ struct RecordTemplateContentView: View {
                 // The swipe's twin and Move up / down in the long-press menu: no swipe or drag needed (AX-M).
                 .reorderActions(
                     index: index, count: custom.count, move: { viewModel.moveFields(from: $0, to: $1) },
-                    rowActions: { servicesAction(field) }
+                    rowActions: {
+                        servicesAction(field)
+                        answersAction(field)
+                    }
                 )
             }
             .onMove { source, destination in viewModel.moveFields(from: source, to: destination) }
@@ -249,8 +256,8 @@ struct RecordTemplateContentView: View {
         }
     }
 
-    /// The swipe action that opens a written catalog field's quick answers, to remove the ones she does not use
-    /// (SET-23). Hidden for a field that has none to offer and never had.
+    /// The swipe action that opens a written field's quick answers, to remove the ones she does not use (SET-23): the
+    /// catalog's, and the ones she saved on her own fields. Hidden for a field that has none to offer and never had.
     @ViewBuilder
     private func answersAction(_ field: RecordFieldSetting) -> some View {
         if field.kind == .text, !viewModel.catalogTags(of: field).isEmpty || viewModel.hasOwnAnswers(field) {

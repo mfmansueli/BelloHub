@@ -19,6 +19,8 @@ struct TreatmentOptionPicker: View {
     var addTitle: LocalizedStringKey = "treatmentFlow.choice.new"
     var addSheetTitle: Text?
     var onAdd: ((String, Bool) -> Void)?
+    /// Who keeps her own options, for the list's Edit and Delete; nil offers neither.
+    var editing: TreatmentOptionEditing?
     /// The value once three or more are chosen ("3 options").
     var count: (Int) -> LocalizedStringResource = { count in
         LocalizedStringResource("treatmentFlow.choice.count", defaultValue: "\(count) options")
@@ -59,7 +61,8 @@ struct TreatmentOptionPicker: View {
         ) {
             TreatmentOptionList(
                 title: title, options: options, selection: selection, idPrefix: listPrefix,
-                noneTitle: isSingle ? noneText : nil, addTitle: addTitle, addSheetTitle: addSheetTitle, onAdd: onAdd
+                noneTitle: isSingle ? noneText : nil, addTitle: addTitle, addSheetTitle: addSheetTitle, onAdd: onAdd,
+                editing: editing
             )
         }
         .belloCard(cornerRadius: Radius.tile)

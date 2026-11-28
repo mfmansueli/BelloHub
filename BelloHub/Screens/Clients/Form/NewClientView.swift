@@ -55,7 +55,8 @@ struct NewClientView: View {
                     ClientFormFields(viewModel: viewModel, idPrefix: "newClient", onOpenExisting: onOpenExisting)
                     ClientTagPicker(
                         tags: viewModel.tags, selected: viewModel.draft.tagIDs, idPrefix: "newClient",
-                        onToggle: viewModel.toggleTag, onCreate: createTag
+                        onToggle: viewModel.toggleTag, onCreate: createTag,
+                        onDeleted: viewModel.tagDeleted
                     )
                     ClientNoteField(text: $model.draft.importantNote, identifier: "newClient.noteField")
                     RegistrationLimitNote(usage: viewModel.usage)

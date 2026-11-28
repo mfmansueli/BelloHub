@@ -338,22 +338,26 @@ extension NewAppointmentViewModel {
         addOnIDs = ids.intersection(Set(addOns.map(\.id)))
     }
 
-    /// "New service" on the pushed list (D108): reads the services again and chooses the one just created, if any.
+    /// "New service", Edit or Delete on the pushed list (D108, PICK-2): reads the services again, chooses the one just
+    /// created, if any, and drops a choice that is gone or switched off (she chooses again).
     func servicesDidChange() async {
         guard let repository = vault.repository,
               let loaded = try? await repository.services().filter(\.isActive) else { return }
         let known = Set(services.map(\.id))
         services = loaded
         if let created = loaded.first(where: { !known.contains($0.id) }) { serviceID = created.id }
+        if !loaded.contains(where: { $0.id == serviceID }) { serviceID = nil }
     }
 
-    /// "New add-on" on the pushed list: reads the offered add-ons again and adds the ones just created to the visit.
+    /// "New add-on", Edit or Delete on the pushed list: reads the offered add-ons again, adds the ones just created to
+    /// the visit and takes out the ones that are gone or switched off.
     func addOnsDidChange() async {
         guard let repository = vault.repository,
               let loaded = try? await repository.addOns().filter(\.isOffered) else { return }
         let known = Set(addOns.map(\.id))
         addOns = loaded
-        addOnIDs.formUnion(loaded.map(\.id).filter { !known.contains($0) })
+        let offered = Set(loaded.map(\.id))
+        addOnIDs = addOnIDs.intersection(offered).union(offered.subtracting(known))
     }
 
     func toggleAddOn(_ id: UUID) {

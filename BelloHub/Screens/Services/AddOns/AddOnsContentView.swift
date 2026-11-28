@@ -44,15 +44,8 @@ struct AddOnsContentView: View {
             .sheet(item: $editor) { mode in
                 AddOnEditorSheet(mode: mode, viewModel: viewModel, formatters: formatters)
             }
-            .deletionDialog(
-                $pendingDeletion,
-                title: { addOn in
-                    Text(spoken: LocalizedStringResource(
-                        "addOns.delete.title", defaultValue: "Delete “\(addOn.name)”?"
-                    ), locale: locale)
-                },
-                message: { _ in Text("addOns.delete.message") },
-                confirm: DeletionConfirm(title: "addOns.delete.confirm", identifier: "addOns.deleteConfirmButton"),
+            .addOnDeletionDialog(
+                $pendingDeletion, identifier: "addOns.deleteConfirmButton",
                 onConfirm: { addOn in Task { await viewModel.delete(addOn) } }
             )
     }

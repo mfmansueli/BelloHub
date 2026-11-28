@@ -231,18 +231,6 @@ struct ClientKnowledgeView: View {
 
     private static let pickTitle = LocalizedStringResource("clientKnowledge.pick.title", defaultValue: "From your list")
 
-    private func choiceList(for section: KnowledgeSection) -> some View {
-        let saved = options?.names(in: section.optionContext) ?? []
-        return KnowledgeChoiceList(
-            section: section, entries: viewModel.entries(in: section), saved: saved, canSave: options != nil,
-            onChoose: { viewModel.choose($0, among: $1, in: section) },
-            onAdd: { name, save in
-                viewModel.add(name, to: section)
-                if save, let options { viewModel.saveOption(name, to: section.optionContext, in: options) }
-            }
-        )
-    }
-
     private func header(_ key: LocalizedStringKey) -> some View {
         Text(key)
             .font(Typography.metaStrong)
@@ -295,6 +283,25 @@ struct ClientKnowledgeView: View {
 
     private func cancel() {
         if viewModel.isDirty { confirmsDiscard = true } else { dismiss() }
+    }
+}
+
+// MARK: - Pushed list
+
+extension ClientKnowledgeView {
+    /// Her saved words of `section` to tick (D108). A saved word renamed or deleted there follows on this client.
+    private func choiceList(for section: KnowledgeSection) -> some View {
+        let saved = options?.names(in: section.optionContext) ?? []
+        return KnowledgeChoiceList(
+            section: section, entries: viewModel.entries(in: section), saved: saved, canSave: options != nil,
+            onChoose: { viewModel.choose($0, among: $1, in: section) },
+            onAdd: { name, save in
+                viewModel.add(name, to: section)
+                if save, let options { viewModel.saveOption(name, to: section.optionContext, in: options) }
+            },
+            onRenamed: { viewModel.savedWordRenamed(from: $0, to: $1, in: section) },
+            onDeleted: { viewModel.savedWordDeleted($0, in: section) }
+        )
     }
 }
 

@@ -11,6 +11,8 @@ struct VisitDetailsCard: View {
     @Bindable var viewModel: TreatmentFlowViewModel
     /// "New service" on the pushed list (D108).
     @State private var addsService = false
+    /// Edit or Delete asked on a row of the service list (PICK-2).
+    @State private var serviceRequest: CatalogChoiceRequest?
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.md) {
@@ -76,13 +78,18 @@ struct VisitDetailsCard: View {
     private var serviceList: some View {
         ChoiceListView(
             title: LocalizedStringResource("newAppointment.serviceList.title", defaultValue: "Choose service"),
-            options: viewModel.services.map { ChoiceOption(id: $0.id, title: $0.name) },
+            options: viewModel.services.map { ChoiceOption(id: $0.id, title: $0.name, isEditable: true) },
             selection: .single(Binding(get: { viewModel.service?.id }, set: { viewModel.selectService($0) })),
             idPrefix: "visitForm.service",
             // No service of hers: the visit keeps the generic name ("Treatment").
             noneTitle: viewModel.names.serviceFallback,
             addTitle: "newAppointment.service.new",
-            onAdd: { addsService = true }
+            onAdd: { addsService = true },
+            onEdit: { serviceRequest = .edit($0) },
+            onDelete: { serviceRequest = .delete($0) }
         )
+        .serviceChoiceActions($serviceRequest, idPrefix: "visitForm.service") {
+            Task { await viewModel.servicesDidChange() }
+        }
     }
 }

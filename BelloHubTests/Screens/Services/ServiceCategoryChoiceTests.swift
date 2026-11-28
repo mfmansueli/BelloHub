@@ -35,4 +35,31 @@ struct ServiceCategoryChoiceTests {
         #expect(ServiceCategoryChoice.chosen("", among: ["Facial"]) == nil)
         #expect(ServiceCategoryChoice.chosen("Nails", among: ["Facial"]) == nil)
     }
+
+    // MARK: - Rename and delete (PICK-2)
+
+    @Test("A renamed category keeps its place in the list")
+    func renamesInPlace() {
+        let list = ServiceCategoryChoice.renaming("facial", to: "Skin", in: ["Brows", "Facial", "Nails"])
+        #expect(list == ["Brows", "Skin", "Nails"])
+    }
+
+    @Test("A rename onto another category leaves one row of the two")
+    func renameMerges() {
+        #expect(ServiceCategoryChoice.renaming("Face", to: "Facial", in: ["Facial", "Face"]) == ["Facial"])
+        let merged = ServiceCategoryChoice.renaming("Face", to: "Facial", in: ["Face", "Brows", "Facial"])
+        #expect(merged == ["Facial", "Brows"])
+    }
+
+    @Test("A deleted category leaves the list")
+    func removes() {
+        #expect(ServiceCategoryChoice.removing("FACIAL", from: ["Facial", "Brows"]) == ["Brows"])
+    }
+
+    @Test("The form follows a rename or a deletion only when it was in that category")
+    func formFollows() {
+        #expect(ServiceCategoryChoice.current("facial", after: "Facial", becomes: "Skin") == "Skin")
+        #expect(ServiceCategoryChoice.current("Facial", after: "Facial", becomes: "").isEmpty, "deleted: no category")
+        #expect(ServiceCategoryChoice.current("Brows", after: "Facial", becomes: "") == "Brows")
+    }
 }

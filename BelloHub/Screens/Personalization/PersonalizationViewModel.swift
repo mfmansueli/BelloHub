@@ -6,9 +6,11 @@
 import Foundation
 import Observation
 
-/// Actions of Personalization: add, rename, reorder, archive and restore her saved options, through
+/// Actions of Personalization: add, rename, reorder, archive, restore and delete her saved options, through
 /// `OptionCatalogService`, with one plain message when a change could not be saved. An archive leaves the list she is
 /// looking at, so it says "Archived" with Undo (toasts.md S42); Restore in the Archived section stays the lasting way.
+/// A delete is confirmed first (`SavedOptionEditing`), so its toast has no Undo. The client knowledge lists and the
+/// visit form rename and delete a saved word through this same model (owner, 2026-11-28: one rule per item).
 @MainActor
 @Observable
 final class PersonalizationViewModel {
@@ -41,6 +43,11 @@ final class PersonalizationViewModel {
         options.names(in: context)
     }
 
+    /// The option with this id as the catalog holds it now (after a rename, its new name).
+    func option(id: UUID) -> SavedOption? {
+        options.options.first { $0.id == id }
+    }
+
     // MARK: - Changes
 
     func add(_ name: String, to context: OptionContext) {
@@ -48,7 +55,13 @@ final class PersonalizationViewModel {
     }
 
     func rename(_ id: UUID, to name: String) {
-        Task { await perform { [options] in try await options.rename(id, to: name) } }
+        Task { await renameAsync(id, to: name) }
+    }
+
+    /// Returns whether the new name was saved; a duplicate or a failed write is said in the alert.
+    @discardableResult
+    func renameAsync(_ id: UUID, to name: String) async -> Bool {
+        await perform { [options] in try await options.rename(id, to: name) }
     }
 
     func move(in context: OptionContext, from source: IndexSet, to destination: Int) {
@@ -81,6 +94,19 @@ final class PersonalizationViewModel {
         await perform { [options] in try await options.setArchived(id, false) }
     }
 
+    func delete(_ id: UUID) {
+        Task { await deleteAsync(id) }
+    }
+
+    /// Deletes the option from her list; what she wrote with it stays. Confirmed first, so "Deleted" has no Undo.
+    /// Returns whether it was deleted.
+    @discardableResult
+    func deleteAsync(_ id: UUID) async -> Bool {
+        guard await perform({ [options] in try await options.delete(id) }) else { return false }
+        toasts?.show(Self.deletedText)
+        return true
+    }
+
     // MARK: - Private
 
     /// Runs a change and says plainly when it could not be saved. Returns whether it was saved.
@@ -103,5 +129,9 @@ final class PersonalizationViewModel {
 
     static var archivedText: String {
         String(interface: LocalizedStringResource("toast.personalization.archived", defaultValue: "Archived"))
+    }
+
+    static var deletedText: String {
+        String(interface: LocalizedStringResource("toast.personalization.deleted", defaultValue: "Deleted"))
     }
 }

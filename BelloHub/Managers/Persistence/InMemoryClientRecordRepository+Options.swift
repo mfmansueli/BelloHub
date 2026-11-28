@@ -20,5 +20,10 @@ extension InMemoryClientRecordRepository {
         options.forEach { optionsByID[$0.id] = $0 }
         changes.notify()
     }
+
+    func deleteSavedOption(id: UUID) {
+        optionsByID[id] = nil
+        changes.notify()
+    }
 }
 #endif

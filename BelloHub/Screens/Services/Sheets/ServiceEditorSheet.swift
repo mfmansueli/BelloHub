@@ -43,7 +43,7 @@ struct ServiceEditorSheet: View {
                     }
                     ServiceBasicsSection(draft: $draft, formatters: formatters, nameError: nameError)
                     ServiceTimingSection(draft: $draft, formatters: formatters)
-                    ServiceCategorySection(draft: $draft, categories: $categories)
+                    ServiceCategorySection(draft: $draft, categories: $categories, viewModel: viewModel)
                     pageAndFollowUp
                     ServiceContraindicationsSection(draft: $draft, groups: viewModel.contraindicationGroups)
                     ServiceRemindersSection(draft: $draft, formatters: formatters)
@@ -78,22 +78,8 @@ struct ServiceEditorSheet: View {
             isPresented: $asksDiscard, hasChanges: draft != initialDraft, identifier: "serviceEditor.discardButton",
             onDiscard: { dismiss() }
         )
-        .deletionDialog(
-            $pendingDeletion,
-            title: { service in
-                Text(spoken: LocalizedStringResource(
-                    "services.delete.title", defaultValue: "Delete “\(service.name)”?"
-                ), locale: locale)
-            },
-            message: { service in
-                ServiceDeletionText.message(
-                    upcoming: viewModel.upcomingVisitCount(for: service),
-                    waiting: viewModel.waitingCount(for: service),
-                    upcomingUnknown: viewModel.upcomingVisitsUnknown, locale: locale
-                )
-            },
-            confirm: DeletionConfirm(title: "services.delete.confirm", identifier: "serviceEditor.deleteConfirmButton"),
-            onConfirm: delete
+        .serviceDeletionDialog(
+            $pendingDeletion, viewModel: viewModel, identifier: "serviceEditor.deleteConfirmButton", onConfirm: delete
         )
     }
 

@@ -18,6 +18,10 @@ struct EditAppointmentContent: View {
     /// "New service" and "New add-on" on the pushed lists (D108).
     @State private var addsService = false
     @State private var addsAddOn = false
+    /// Edit or Delete asked on a row of the service list (PICK-2).
+    @State private var serviceRequest: CatalogChoiceRequest?
+    /// Edit or Delete asked on a row of the add-on list (PICK-2).
+    @State private var addOnRequest: CatalogChoiceRequest?
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
 
@@ -284,7 +288,10 @@ extension EditAppointmentContent {
         ChoiceListView(
             title: LocalizedStringResource("newAppointment.serviceList.title", defaultValue: "Choose service"),
             options: viewModel.services.map {
-                ChoiceOption(id: $0.id, title: $0.name, subtitle: formatters.duration(minutes: $0.durationMinutes))
+                ChoiceOption(
+                    id: $0.id, title: $0.name, subtitle: formatters.duration(minutes: $0.durationMinutes),
+                    isEditable: true
+                )
             },
             selection: .single($viewModel.serviceID),
             idPrefix: "appointmentEdit.service",
@@ -293,20 +300,35 @@ extension EditAppointmentContent {
             addTitle: "newAppointment.service.new",
             onAdd: { addsService = true },
             emptyTitle: "newAppointment.serviceList.empty.title",
-            emptyMessage: "newAppointment.serviceList.empty.message"
+            emptyMessage: "newAppointment.serviceList.empty.message",
+            onEdit: { serviceRequest = .edit($0) },
+            onDelete: { serviceRequest = .delete($0) }
         )
+        // Read again after an edit or a deletion: a chosen service that is gone goes back to the visit's own.
+        .serviceChoiceActions($serviceRequest, idPrefix: "appointmentEdit.service") {
+            Task { await viewModel.servicesDidChange() }
+        }
     }
 
     private var addOnList: some View {
         ChoiceListView(
             title: LocalizedStringResource("newAppointment.section.addOns"),
             options: viewModel.availableAddOns.map {
-                ChoiceOption(id: $0.addOnID, title: $0.name, subtitle: "+ \(formatters.minutes($0.minutes))")
+                ChoiceOption(
+                    id: $0.addOnID, title: $0.name, subtitle: "+ \(formatters.minutes($0.minutes))",
+                    // The visit's own add-ons that are no longer on her list stay as booked: nothing to edit.
+                    isEditable: viewModel.offeredAddOnIDs.contains($0.addOnID)
+                )
             },
             selection: .multiple(Binding(get: { viewModel.addOnIDs }, set: { viewModel.setAddOns($0) })),
             idPrefix: "appointmentEdit.addOn",
             addTitle: "addOns.new",
-            onAdd: { addsAddOn = true }
+            onAdd: { addsAddOn = true },
+            onEdit: { addOnRequest = .edit($0) },
+            onDelete: { addOnRequest = .delete($0) }
         )
+        .addOnChoiceActions($addOnRequest, idPrefix: "appointmentEdit.addOn") {
+            Task { await viewModel.addOnsDidChange() }
+        }
     }
 }

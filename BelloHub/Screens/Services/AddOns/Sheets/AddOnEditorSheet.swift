@@ -69,17 +69,7 @@ struct AddOnEditorSheet: View {
             isPresented: $asksDiscard, hasChanges: draft != initialDraft, identifier: "addOnEditor.discardButton",
             onDiscard: { dismiss() }
         )
-        .deletionDialog(
-            $pendingDeletion,
-            title: { addOn in
-                Text(spoken: LocalizedStringResource(
-                    "addOns.delete.title", defaultValue: "Delete “\(addOn.name)”?"
-                ), locale: locale)
-            },
-            message: { _ in Text("addOns.delete.message") },
-            confirm: DeletionConfirm(title: "addOns.delete.confirm", identifier: "addOnEditor.deleteConfirmButton"),
-            onConfirm: delete
-        )
+        .addOnDeletionDialog($pendingDeletion, identifier: "addOnEditor.deleteConfirmButton", onConfirm: delete)
     }
 
     // MARK: - Parts
