@@ -436,7 +436,7 @@ card. Identifiers `home.pageOffline`, `home.pageOffline.button`.
 | 4.4 ClientKnowledge | `Clients/Knowledge/ClientKnowledgeView` | `ClientKnowledgeViewModel` | `clientKnowledge.*` |
 | 4.5 ClientHealth "Health and consents", a folder (+ patch test and record sheets; the record sheet keeps health forms and consents) | `Screens/Health/ClientHealthView`, `Health/Sheets/` | `ClientHealthViewModel`, `PatchTestViewModel`, `ConsentRecordViewModel` | `health.*`, `patch.*`, `consent.*` (D55, D60) |
 | 4.6 ImportClients (sheet: sources, contacts, column mapping, result) | `Clients/Import/ImportClientsView` | `ImportClientsViewModel` | `importClients.*`, `onboarding.ready.importButton` |
-| 6.1 Services (+ 6.2 ServiceEdit sheet, 6.3 AddOns pushed) | `Screens/Services/ServicesView` -> `ServicesContentView`, `AddOns/` | `ServicesViewModel`, `AddOnsViewModel` | `services.*`, `serviceEditor.*`, `addOns.*` |
+| 6.1 Services (+ 6.2 ServiceEdit sheet, 6.3 AddOns pushed, Categories pushed) | `Screens/Services/ServicesView` -> `ServicesContentView`, `AddOns/`, `Categories/ServiceCategoriesView` | `ServicesViewModel`, `AddOnsViewModel` | `services.*`, `serviceEditor.*`, `addOns.*`, `serviceCategories.*` |
 | 6.4 Products | `Screens/Products/ProductsView` | `ProductsViewModel` | `products.*` |
 | 6.10 Credentials (+ preview sheet) | `Screens/Credentials/CredentialsView` | `CredentialsViewModel` | `credentials.*` |
 | 6.11 Team (static, D5) | `Screens/Team/TeamView` | none | `team.*` |
@@ -498,7 +498,7 @@ RootView (state gate, `RootGate`: welcome → sign-in → setup → locked → a
     │                MessageClient, NoShowMark, RunningLate, ClientMessage)
     ├── Alerts    → AlertsView → BookingRequest (sheet: Paywall; → NoShowHistory) · RescheduleRequest · Waitlist;
     │                Records to complete → visit form (fullScreenCover)
-    └── More      → MoreTab → MoreView: Business (Services → Add-ons, Products, Booking page → Share link · Where you work · Cancel policy · No-show policy, Availability, Credentials; S5; Team hidden until teams exist, D62-13),
+    └── More      → MoreTab → MoreView: Business (Services → Categories, Add-ons, Products, Booking page → Share link · Where you work · Cancel policy · No-show policy, Availability, Credentials; S5; Team hidden until teams exist, D62-13),
                      Clients (Record fields → Services sheet, Forms, Tags, Personalization), Messages (Quick replies; S5),
                      Preferences (Plan, Notifications, Integrations, Privacy → Export all · Backup key (optional) · Legal notice,
                      AI assistant, Help; S10), Account (profile card or row → Account → Language and region,
