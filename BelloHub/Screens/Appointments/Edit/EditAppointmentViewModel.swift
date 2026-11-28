@@ -219,6 +219,28 @@ final class EditAppointmentViewModel {
         if addOnIDs.contains(id) { addOnIDs.remove(id) } else { addOnIDs.insert(id) }
     }
 
+    /// The add-ons as the pushed multiple choice list reads and writes them (D110).
+    func setAddOns(_ ids: Set<UUID>) {
+        guard canChangeExtras else { return }
+        addOnIDs = ids.intersection(Set(availableAddOns.map(\.addOnID)))
+    }
+
+    /// "New service" on the pushed list: the service just created is offered and chosen.
+    func serviceWasCreated(_ service: Service) {
+        guard canChangeService, service.isActive else { return }
+        if !services.contains(where: { $0.id == service.id }) { services.append(service) }
+        serviceID = service.id
+    }
+
+    /// "New add-on" on the pushed list: the add-on just created is offered and added to the visit.
+    func addOnWasCreated(_ addOn: AddOn) {
+        guard canChangeExtras, addOn.isOffered else { return }
+        if !availableAddOns.contains(where: { $0.addOnID == addOn.id }) {
+            availableAddOns.append(AppointmentAddOn(addOnID: addOn.id, name: addOn.name, minutes: addOn.minutes))
+        }
+        addOnIDs.insert(addOn.id)
+    }
+
     func addGuest() {
         guard canAddGuest else { return }
         guestNames.append("")

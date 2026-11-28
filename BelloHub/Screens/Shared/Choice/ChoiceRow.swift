@@ -16,6 +16,8 @@ struct ChoiceRow<Leading: View>: View {
     var placeholder = LocalizedStringResource("choice.choose", defaultValue: "Choose")
     /// Inside a native `Form` or `List`: the system draws the chevron and the row insets, so the row does not.
     var isListRow = false
+    /// Off inside a card that already pads its content (the visit form's details card).
+    var padsEdges = true
     @ViewBuilder var leading: Leading
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -49,7 +51,7 @@ struct ChoiceRow<Leading: View>: View {
                     .accessibilityHidden(true)
             }
         }
-        .padding(.horizontal, isListRow ? 0 : Spacing.md)
+        .padding(.horizontal, isListRow || !padsEdges ? 0 : Spacing.md)
         .padding(.vertical, Spacing.xs)
         .frame(maxWidth: .infinity, minHeight: isListRow ? Spacing.touchTarget : 56)
         .contentShape(Rectangle())

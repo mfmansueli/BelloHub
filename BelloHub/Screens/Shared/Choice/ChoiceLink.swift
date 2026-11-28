@@ -15,6 +15,8 @@ struct ChoiceLink<Leading: View, Destination: View>: View {
     let identifier: String
     /// Inside a native `Form` or `List`, which draws the chevron and the insets (`ChoiceRow.isListRow`).
     var isListRow = false
+    /// Off inside a card that already pads its content (`ChoiceRow.padsEdges`).
+    var padsEdges = true
     @ViewBuilder var leading: Leading
     @ViewBuilder var destination: Destination
 
@@ -24,7 +26,9 @@ struct ChoiceLink<Leading: View, Destination: View>: View {
         NavigationLink {
             destination
         } label: {
-            ChoiceRow(title: title, value: value, placeholder: placeholder, isListRow: isListRow) { leading }
+            ChoiceRow(
+                title: title, value: value, placeholder: placeholder, isListRow: isListRow, padsEdges: padsEdges
+            ) { leading }
         }
         .buttonStyle(.plain)
         .accessibilityLabel(Text(verbatim: SpokenLabel.join(
@@ -37,11 +41,12 @@ struct ChoiceLink<Leading: View, Destination: View>: View {
 extension ChoiceLink where Leading == EmptyView {
     init(
         title: LocalizedStringResource, value: String?, placeholder: LocalizedStringResource? = nil,
-        identifier: String, isListRow: Bool = false, @ViewBuilder destination: () -> Destination
+        identifier: String, isListRow: Bool = false, padsEdges: Bool = true,
+        @ViewBuilder destination: () -> Destination
     ) {
         self.init(
-            title: title, value: value, identifier: identifier, isListRow: isListRow, leading: { EmptyView() },
-            destination: destination
+            title: title, value: value, identifier: identifier, isListRow: isListRow, padsEdges: padsEdges,
+            leading: { EmptyView() }, destination: destination
         )
         if let placeholder { self.placeholder = placeholder }
     }

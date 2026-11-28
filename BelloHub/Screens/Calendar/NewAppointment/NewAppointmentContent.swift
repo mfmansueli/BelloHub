@@ -91,10 +91,10 @@ struct NewAppointmentContent: View {
             .sheet(isPresented: $showsServices, onDismiss: viewModel.load) { servicesSheet }
             .agendaSheet(item: $agendaSheet)
             .sheet(isPresented: $addsService) {
-                NewServiceSheet(formatters: formatters) { _ in Task { await viewModel.servicesDidChange() } }
+                NewServiceSheet { _ in Task { await viewModel.servicesDidChange() } }
             }
             .sheet(isPresented: $addsAddOn) {
-                NewAddOnSheet(formatters: formatters) { _ in Task { await viewModel.addOnsDidChange() } }
+                NewAddOnSheet { _ in Task { await viewModel.addOnsDidChange() } }
             }
         }
         .presentationDetents([.large])

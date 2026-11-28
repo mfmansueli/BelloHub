@@ -8,14 +8,17 @@ import SwiftUI
 /// "New service" on any pushed service list (D110): the Services editor, opened in place over the form she is filling.
 /// What it saves is handed back, so the caller chooses it and she never has to look for it.
 struct NewServiceSheet: View {
-    let formatters: Formatters
     let onCreated: (Service) -> Void
 
     @State private var model: ServicesViewModel?
     @State private var known: Set<UUID> = []
     @Environment(VaultService.self) private var vault
+    @Environment(ProfileService.self) private var profile
     @Environment(ToastService.self) private var toasts: ToastService?
     @Environment(\.locale) private var locale
+
+    /// Prices and minutes in her business region, as on the Services screens.
+    private var formatters: Formatters { CalendarSettings(profile: profile.profile).formatters(locale: locale) }
 
     var body: some View {
         Group {
