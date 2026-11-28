@@ -87,7 +87,8 @@ struct FreeWindowsTests {
         #expect(windows(on: TestClock.date("2026-09-30 00:00")).isEmpty, "past")
         #expect(windows(on: TestClock.date("2026-10-05 00:00")).isEmpty, "Monday")
         let closed = makeAvailability(
-            breaks: [], daysOff: [DayOff(id: UUID(), startDate: friday("00:00"), endDate: friday("00:00"), kind: .vacation)],
+            breaks: [],
+            daysOff: [DayOff(id: UUID(), startDate: friday("00:00"), endDate: friday("00:00"), kind: .vacation)],
             bufferMinutes: 0
         )
         #expect(windows(settings: closed).isEmpty, "a closed date")

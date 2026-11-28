@@ -28,20 +28,20 @@ struct DayBrief: Equatable, Sendable {
     /// The most free stretches the line lists; more are summarized.
     static let listedStretches = 2
 
-    let count: Int
+    /// The visits that count (This week's rule), named for what the line says: her clients.
+    let clients: Int
     let isToday: Bool
     let free: Free
 
-    static func make(
-        day: Date, windows: [FreeWindow], appointments: [Appointment], blocks: [TimeBlock],
-        settings: AvailabilitySettings, now: Date, days: CalendarDays
-    ) -> DayBrief {
+    /// `windows` are the day's `FreeWindows` for the same `input`.
+    static func make(day: Date, windows: [FreeWindow], _ input: FreeWindows.Input, days: CalendarDays) -> DayBrief {
+        let now = input.now
         let interval = days.interval(of: day)
-        let onDay = appointments.filter { $0.interval.intersection(with: interval) != nil }
-        let count = onDay.filter(WeekSummary.isCounted).count
+        let onDay = input.appointments.filter { $0.interval.intersection(with: interval) != nil }
+        let clients = onDay.filter(WeekSummary.isCounted).count
         let isToday = days.isSameDay(day, now)
         let working = FreeSlotsCalculator.workingWindows(
-            on: day, settings: settings.inTimeZone(days.calendar.timeZone)
+            on: day, settings: input.settings.inTimeZone(days.calendar.timeZone)
         )
         let free: Free
         if working.isEmpty {
@@ -50,8 +50,8 @@ struct DayBrief: Equatable, Sendable {
             free = .over
         } else if windows.isEmpty {
             free = .full
-        } else if count == 0, !onDay.contains(where: { $0.status.holdsTime }),
-                  !blocks.contains(where: { $0.interval.intersection(with: interval) != nil }),
+        } else if clients == 0, !onDay.contains(where: { $0.status.holdsTime }),
+                  !input.blocks.contains(where: { $0.interval.intersection(with: interval) != nil }),
                   let first = working.first, first.start >= now {
             free = .allDay
         } else if windows.count <= listedStretches {
@@ -59,6 +59,6 @@ struct DayBrief: Equatable, Sendable {
         } else {
             free = .many(count: windows.count, firstStart: windows[0].interval.start)
         }
-        return DayBrief(count: count, isToday: isToday, free: free)
+        return DayBrief(clients: clients, isToday: isToday, free: free)
     }
 }

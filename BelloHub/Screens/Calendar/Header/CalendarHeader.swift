@@ -40,7 +40,10 @@ struct CalendarHeader: View {
                 )
                 Group {
                     if viewModel.isLoaded(day) {
-                        CalendarDayLine(brief: viewModel.brief(for: day, now: now), text: DayBriefText(formatters: formatters, term: term))
+                        CalendarDayLine(
+                            brief: viewModel.brief(for: day, now: now),
+                            text: DayBriefText(formatters: formatters, term: term)
+                        )
                     } else {
                         // Keeps the line's height while the visits load, so the pages under it do not jump.
                         Text(verbatim: " ").font(Typography.meta).hidden()

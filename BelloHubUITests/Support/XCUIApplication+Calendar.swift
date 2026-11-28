@@ -16,12 +16,24 @@ extension XCUIApplication {
     }
 
     /// A visit is identified by `calendar.visit.<id>`; a test does not know the id, so it asks for the prefix. The
-    /// menu of a visit uses `calendar.visit.menu.`, which is left out.
+    /// menu of a visit uses `calendar.visit.menu.` and its "Remember" chip `calendar.visit.remember`, which are left
+    /// out. The days on each side of the one shown are pages already drawn off screen (D118): `calendarVisitsOnScreen`
+    /// keeps the shown day's.
     @MainActor
     var calendarVisits: XCUIElementQuery {
         descendants(matching: .any).matching(NSPredicate(
             format: "identifier BEGINSWITH 'calendar.visit.' AND NOT identifier BEGINSWITH 'calendar.visit.menu.'"
+                + " AND identifier != 'calendar.visit.remember'"
         ))
+    }
+
+    /// The visits of the page on screen.
+    @MainActor
+    var calendarVisitsOnScreen: [XCUIElement] {
+        let screen = windows.firstMatch.frame
+        return calendarVisits.allElementsBoundByIndex.filter {
+            screen.contains(CGPoint(x: $0.frame.midX, y: screen.midY))
+        }
     }
 
     /// The times of the day view that book at a tap: the hour rows (`calendar.slot.<hour>`) and the dashed free blocks
@@ -89,7 +101,7 @@ extension XCUIApplication {
     /// content under the header, in the reading direction (`rightToLeft` for Arabic).
     @MainActor
     func swipeCalendar(forward: Bool, rightToLeft: Bool = false) {
-        dragAcross(atY: windows.firstMatch.frame.minY + windows.firstMatch.frame.height * 0.7, forward: forward,
+        dragAcross(atHeight: windows.firstMatch.frame.minY + windows.firstMatch.frame.height * 0.7, forward: forward,
                    rightToLeft: rightToLeft)
     }
 
@@ -101,16 +113,16 @@ extension XCUIApplication {
             .matching(NSPredicate(format: "identifier BEGINSWITH 'calendar.stripDay.'")).allElementsBoundByIndex
             .first { screen.contains($0.frame) }
         XCTAssertNotNil(day, "no week strip on screen")
-        dragAcross(atY: day?.frame.midY ?? screen.midY, forward: forward, rightToLeft: rightToLeft)
+        dragAcross(atHeight: day?.frame.midY ?? screen.midY, forward: forward, rightToLeft: rightToLeft)
     }
 
     @MainActor
-    private func dragAcross(atY y: CGFloat, forward: Bool, rightToLeft: Bool) {
+    private func dragAcross(atHeight height: CGFloat, forward: Bool, rightToLeft: Bool) {
         let width = windows.firstMatch.frame.width
         let towardsStart = forward != rightToLeft
         let origin = coordinate(withNormalizedOffset: .zero)
-        let from = origin.withOffset(CGVector(dx: width * (towardsStart ? 0.88 : 0.12), dy: y))
-        let to = origin.withOffset(CGVector(dx: width * (towardsStart ? 0.12 : 0.88), dy: y))
+        let from = origin.withOffset(CGVector(dx: width * (towardsStart ? 0.88 : 0.12), dy: height))
+        let to = origin.withOffset(CGVector(dx: width * (towardsStart ? 0.12 : 0.88), dy: height))
         from.press(forDuration: 0.05, thenDragTo: to, withVelocity: .fast, thenHoldForDuration: 0)
     }
 

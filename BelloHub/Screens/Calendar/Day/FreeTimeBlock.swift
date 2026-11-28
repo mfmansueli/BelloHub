@@ -23,7 +23,9 @@ struct FreeTimeBlock: View {
     }
 
     private var freeWord: String {
-        String(localized: LocalizedStringResource("calendar.free.title", defaultValue: "Free", locale: formatters.locale))
+        String(localized: LocalizedStringResource(
+            "calendar.free.title", defaultValue: "Free", locale: formatters.locale
+        ))
     }
 
     var body: some View {

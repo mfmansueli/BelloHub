@@ -26,8 +26,9 @@ struct FreeWindow: Equatable, Identifiable, Sendable {
 /// breaks and her blocks, kept only where at least one start of her **shortest active service** is free by the same
 /// rule as her booking page (`OpenTimes`, D56: the time between clients, with the 30 minutes of a home visit, each
 /// visit's extra and processing time, "Keep my day compact"). Each starts at its first bookable start (after the time
-/// between clients, and from now on today); a day that is over has none. The line under the week strip says them ("free 16:00–18:00") and the day timeline draws
-/// them as dashed blocks that book at a tap, so a time shown free is one she can book. As in `OpenTimes`, the two
+/// between clients, and from now on today); a day that is over has none. The line under the week strip says them
+/// ("free 16:00–18:00") and the day timeline draws them as dashed blocks that book at a tap, so a time shown free is
+/// one she can book. As in `OpenTimes`, the two
 /// limits that only protect her from clients (minimum notice, how far ahead) do not apply to her own agenda. Pure.
 enum FreeWindows {
     struct Input: Sendable {

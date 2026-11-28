@@ -7,10 +7,10 @@ import SwiftUI
 
 /// A row of full-width pages that follow the finger and settle one page at a time: the system's paging scroll view
 /// (`scrollTargetBehavior(.paging)`) over a lazy stack, so only the pages near the one shown exist and the neighbours
-/// are drawn as they come into view. A vertical scroll inside a page never fights the horizontal swipe (each scroll view
-/// keeps to its own axis), and right-to-left languages lay the pages out from the right by themselves. `position` is
-/// the page at the middle of the view (setting it shows that page); `onSettle` hears the page a swipe came to rest on,
-/// once the finger is up and the page has stopped, so a swipe she takes back changes nothing. Generic: the caller
+/// are drawn as they come into view. A vertical scroll inside a page never fights the horizontal swipe (each scroll
+/// view keeps to its own axis), and right-to-left languages lay the pages out from the right by themselves.
+/// `position` is the page at the middle of the view (setting it shows that page); `onSettle` hears the page a swipe
+/// came to rest on, once the finger is up and the page has stopped, so a swipe she takes back changes nothing. Generic: the caller
 /// gives the page ids and draws each page.
 struct PagedScroller<ID: Hashable, Page: View>: View {
     let pages: [ID]

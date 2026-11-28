@@ -126,7 +126,7 @@ struct CalendarViewModelTests {
         await Wait.untilMain { model.appointments.count == 1 && model.services.count == 2 }
         let today = TestClock.date("2026-10-01 00:00")
         let brief = model.brief(for: today, now: TestClock.now)
-        #expect(brief.count == 1 && brief.isToday)
+        #expect(brief.clients == 1 && brief.isToday)
         let windows = model.freeWindows(on: today, now: TestClock.now)
         #expect(windows.map(\.interval.end).contains(TestClock.date("2026-10-01 15:00")))
         #expect(windows.last?.interval.start == TestClock.date("2026-10-01 16:00"))
@@ -219,7 +219,9 @@ struct CalendarViewModelTests {
         let layout = model.layout(for: zones.day)
         #expect(layout.day == zones.day)
         #expect(layout.workingWindows == [DateInterval(start: zones.at("09:00"), end: zones.at("18:00"))])
-        #expect(model.visibleMinutes(forWeekOf: zones.day) == CalendarDayLayout.VisibleMinutes(start: 9 * 60, end: 18 * 60))
+        #expect(
+            model.visibleMinutes(forWeekOf: zones.day) == CalendarDayLayout.VisibleMinutes(start: 9 * 60, end: 18 * 60)
+        )
     }
 
     // MARK: - Pages (D118)

@@ -78,6 +78,8 @@ struct CalendarPagingTests {
         let next = pages[CalendarPaging.dayRadius + 1]
         #expect(zone.calendar.component(.hour, from: next) == 0)
         #expect(next.timeIntervalSince(zone.midnight) == TimeInterval(zone.dayHours * 3_600))
-        #expect(CalendarPaging.change(from: zone.midnight, to: next, mode: .day, days: zoneDays) == .page(forward: true))
+        #expect(
+            CalendarPaging.change(from: zone.midnight, to: next, mode: .day, days: zoneDays) == .page(forward: true)
+        )
     }
 }

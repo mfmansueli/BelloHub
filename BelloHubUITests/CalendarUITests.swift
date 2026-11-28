@@ -274,8 +274,11 @@ final class CalendarUITests: XCTestCase {
         checkMovedVisitShowsOnTheChosenDay(phoneTimeZone: "Pacific/Honolulu")
     }
 
-    // MARK: - Helpers
+}
 
+// MARK: - Helpers
+
+extension CalendarUITests {
     private func checkMovedVisitShowsOnTheChosenDay(
         phoneTimeZone: String, file: StaticString = #filePath, line: UInt = #line
     ) {
@@ -331,11 +334,13 @@ final class CalendarUITests: XCTestCase {
         return String(dateTime[..<comma.lowerBound])
     }
 
-    /// The spoken label of the day selected in the week strip ("Tuesday, October 13").
+    /// The date of the day selected in the week strip ("Tuesday, October 13"); today's label starts with "Today, ",
+    /// which the visits do not say.
     private func selectedStripDay(_ app: XCUIApplication) -> String? {
-        app.descendants(matching: .any)
+        guard let label = app.descendants(matching: .any)
             .matching(NSPredicate(format: "identifier BEGINSWITH 'calendar.stripDay.' AND selected == true"))
-            .allElementsBoundByIndex.first?.label
+            .allElementsBoundByIndex.first?.label else { return nil }
+        return label.hasPrefix("Today, ") ? String(label.dropFirst("Today, ".count)) : label
     }
 
     /// Every visit the day shows is spoken with that day's date: a calendar that cuts its days in another zone than
@@ -347,7 +352,7 @@ final class CalendarUITests: XCTestCase {
             XCTFail("no day is selected in the week strip", file: file, line: line)
             return
         }
-        for visit in app.calendarVisits.allElementsBoundByIndex {
+        for visit in app.calendarVisitsOnScreen {
             XCTAssertTrue(visit.label.contains(day), "\(visit.label) is shown under \(day)", file: file, line: line)
         }
     }

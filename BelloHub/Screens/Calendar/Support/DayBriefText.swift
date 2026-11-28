@@ -15,7 +15,8 @@ struct DayBriefText {
 
     private var locale: Locale { formatters.locale }
 
-    /// The heading VoiceOver reads for a day of the week grid: "Wednesday, November 25, 4 clients, free 16:00 to 18:00".
+    /// The heading VoiceOver reads for a day of the week grid:
+    /// "Wednesday, November 25, 4 clients, free 16:00 to 18:00".
     func heading(_ day: Date, brief: DayBrief) -> String {
         SpokenLabel.join([formatters.weekdayDayMonth(day)] + parts(brief), locale: locale)
     }
@@ -33,10 +34,10 @@ struct DayBriefText {
     /// A day of the week strip after its date: how many clients and how full ("24 clients, almost full"), "Day off",
     /// or the count alone for a day that is over.
     func occupancy(_ brief: DayBrief, reading: DayOccupancy.Reading?) -> String {
-        if brief.free == .dayOff, brief.count == 0 { return resolve(dayOffAlone) }
+        if brief.free == .dayOff, brief.clients == 0 { return resolve(dayOffAlone) }
         let level: String? = switch (brief.free, reading?.level) {
         case (.over, _), (.dayOff, _), (_, nil), (_, .some(.empty)): nil
-        case (_, .some(.full)): reading?.noRoom == true ? resolve(full) : resolve(LocalizedStringResource(
+        case (_, .some(.full)): resolve(reading?.noRoom == true ? full : LocalizedStringResource(
             "calendar.occupancy.almostFull", defaultValue: "almost full", locale: locale
         ))
         case (_, .some(.half)): resolve(LocalizedStringResource(
@@ -54,14 +55,14 @@ struct DayBriefText {
 
     /// The line's parts in order: the count, then what is free (or "Day off" alone).
     func parts(_ brief: DayBrief) -> [String] {
-        if brief.free == .dayOff, brief.count == 0 { return [resolve(dayOffAlone)] }
+        if brief.free == .dayOff, brief.clients == 0 { return [resolve(dayOffAlone)] }
         // Nothing booked and no room (a day she blocked whole): "fully booked" would contradict the count.
-        if brief.free == .full, brief.count == 0 { return [count(brief)] }
+        if brief.free == .full, brief.clients == 0 { return [count(brief)] }
         return [count(brief), free(brief.free)].compactMap { $0 }
     }
 
     private func count(_ brief: DayBrief) -> String {
-        let count = brief.count
+        let count = brief.clients
         if count == 0 {
             // Without her word for clients: "Nothing booked yet" reads right for patients and students too.
             return brief.free == .over

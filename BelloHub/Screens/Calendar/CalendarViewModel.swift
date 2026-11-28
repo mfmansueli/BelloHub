@@ -137,10 +137,8 @@ final class CalendarViewModel {
 
     /// What the line under the week strip says about `day`.
     func brief(for day: Date, now: Date) -> DayBrief {
-        DayBrief.make(
-            day: day, windows: freeWindows(on: day, now: now), appointments: appointments, blocks: blocks,
-            settings: availability, now: now, days: days
-        )
+        let input = freeInput(now: now)
+        return DayBrief.make(day: day, windows: FreeWindows.windows(on: day, input, days: days), input, days: days)
     }
 
     /// How full each day of the week containing `day` is (the strip's dots).
