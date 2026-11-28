@@ -111,7 +111,9 @@ struct ServiceCategoriesView: View {
     }
 
     @ViewBuilder
-    private func actions(for category: String, identifier: String, place: SwipeDeleteButton.Place = .swipe) -> some View {
+    private func actions(
+        for category: String, identifier: String, place: SwipeDeleteButton.Place = .swipe
+    ) -> some View {
         SwipeDeleteButton(
             title: Text("choice.action.delete"), icon: .trash, place: place, identifier: "\(identifier).deleteAction"
         ) { pendingDeletion = category }
