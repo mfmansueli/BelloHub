@@ -32,6 +32,11 @@ struct AppleSignInButtonTests {
         )
         #expect(apple == BelloButtonStyle.standardHeight)
         #expect(abs(apple - primary) < 1, "Apple \(apple) pt, primary \(primary) pt")
+        // The stand-in of a working sign-in takes the same room: the swap moves nothing.
+        let working = height(
+            of: AppleSignInProgress(identifier: "test.apple.progress"), reduceTransparency: reduceTransparency
+        )
+        #expect(working == apple, "working \(working) pt, Apple \(apple) pt")
     }
 
     @Test("White on the dark page, black on the light one, its edge 3:1 against the page", arguments: Appearance.all)
@@ -43,5 +48,27 @@ struct AppleSignInButtonTests {
         let pair = ContrastPair(name: "Apple button on bg", foreground: fill, background: Palette.bg, minimum: 3)
         let ratio = pair.ratio(in: appearance)
         #expect(ratio >= pair.minimum, "\(pair.name) is \(ratio):1 in \(appearance.testDescription)")
+    }
+
+    @Test("While it works, the stand-in is Apple's color and its spinner reads on it", arguments: Appearance.all)
+    func workingCapsuleKeepsTheLook(appearance: Appearance) {
+        let scheme: ColorScheme = appearance.isDark ? .dark : .light
+        let appleFill: Color = AppleSignInButton.isWhite(in: scheme) ? .white : .black
+        // Same color as Apple's capsule: a ratio of 1 between them.
+        let same = ContrastPair(
+            name: "capsule vs Apple", foreground: AppleButtonPalette.fill, background: appleFill, minimum: 1
+        )
+        #expect(abs(same.ratio(in: appearance) - 1) < 0.01, "not Apple's color in \(appearance.testDescription)")
+        // The spinner is a graphic that says something: 3:1 at least (WCAG 1.4.11); white on black is 21:1.
+        let spinner = ContrastPair(
+            name: "spinner on capsule", foreground: AppleButtonPalette.ink, background: AppleButtonPalette.fill,
+            minimum: 3
+        )
+        let ratio = spinner.ratio(in: appearance)
+        #expect(ratio >= spinner.minimum, "\(spinner.name) is \(ratio):1 in \(appearance.testDescription)")
+        let edge = ContrastPair(
+            name: "capsule on bg", foreground: AppleButtonPalette.fill, background: Palette.bg, minimum: 3
+        )
+        #expect(edge.ratio(in: appearance) >= edge.minimum, "\(edge.name) in \(appearance.testDescription)")
     }
 }

@@ -372,7 +372,7 @@ only pick a level. No screen builds a button look by hand (no fonts, fills or ca
 | 4. Confirmation | `.belloDestructiveConfirm` | Prominent glass in `destructiveFill` (the system red deepened so white reads on it), white label | Only the final in-body confirmation (Delete account's last step) |
 
 - **States.** Normal, pressed, focused and disabled are the system's own glass states (disabled: the system's dimmed
-  glass). **Loading:** `.buttonLoading(isWorking)` puts a spinner in the label color inside the button, keeps its size
+  glass, and the label at 40% like every other level, since the measured label color would otherwise stay full ink). **Loading:** `.buttonLoading(isWorking)` puts a spinner in the label color inside the button, keeps its size
   and color (it is not greyed out) and ignores taps; VoiceOver still reads the words. It is the one busy state of the
   app: on a shared row's button (`ListRowContent`: `MoreRow`, `ActionRow`) the spinner takes the chevron's place and
   the row keeps its height. Any action that can take more than about 300 ms uses it on the button that started it,
@@ -403,7 +403,9 @@ only pick a level. No screen builds a button look by hand (no fonts, fills or ca
   button hierarchy as the screen's primary action. Welcome, Sign in, Session expired and Delete account use it
   (`AppleSignInSection` adds the error line under it); no screen draws its own (`AppleSignInButtonTests`). Apple's
   label cannot hold a spinner, so while the step it started works (Apple answered, the server has not yet)
-  `AppleSignInProgress` stands in its place at the same height: nothing moves, nothing can be tapped twice.
+  `AppleSignInProgress` stands in its place: the same capsule, size and color (`AppleButtonPalette`: white on dark,
+  black on light) with a spinner in the button's ink at its center (21:1, `AppleSignInButtonTests`); nothing moves,
+  nothing can be tapped twice, and the other way in on the screen ("Use phone number instead", Send, "Not now") waits.
 - The Design Catalog's Buttons section shows every level enabled, disabled, loading, at the glove size and with Reduce
   Transparency, and a shared row idle and loading.
 - **The booking pages use the same levels (D109):** `web/src/components/Button.tsx` (`Button`, `LinkButton`,

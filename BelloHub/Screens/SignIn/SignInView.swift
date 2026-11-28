@@ -219,7 +219,8 @@ struct SignInView: View {
                     .buttonStyle(.belloPrimary)
                     .buttonLoading(viewModel.isWorking)
                     // canSend is false while it works; the loading button already ignores taps, so it is not greyed.
-                    .disabled(!viewModel.canSend && !viewModel.isWorking)
+                    // While the Apple sign-in works, the phone path waits: two ways in at once would race.
+                    .disabled((!viewModel.canSend && !viewModel.isWorking) || appleSignIn.isWorking)
                     .accessibilityIdentifier("signIn.sendButton")
                 FlowLayout(spacing: Spacing.xs, lineSpacing: 0, isCentered: true) {
                     switchPrompt
