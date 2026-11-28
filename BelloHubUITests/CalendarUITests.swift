@@ -83,7 +83,14 @@ final class CalendarUITests: XCTestCase {
         app.openCalendarTab()
         let add = app.buttons["calendar.day.addButton"]
         XCTAssertTrue(add.waitToExist(timeout: 5), "an empty day has no Add an appointment")
-        app.scrollAboveBottomBar(add)
+        // The day opens at its first hour (or an hour before now), so the button sits above, under the pinned header:
+        // drag the schedule down to its top.
+        let strip = app.element(withPrefix: "calendar.stripDay.")
+        for _ in 0..<6 where add.frame.minY < strip.frame.maxY {
+            app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.45))
+                .press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.85)))
+        }
+        XCTAssertGreaterThanOrEqual(add.frame.minY, strip.frame.maxY, "Add an appointment stays under the header")
         add.tap()
         XCTAssertTrue(
             app.element("newAppointment.confirmButton").waitToExist(timeout: 5), "New appointment did not open"

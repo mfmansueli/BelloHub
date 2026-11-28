@@ -56,7 +56,9 @@ extension XCUIApplication {
         let field = editable.waitToExist(timeout: 10) ? editable : matches.firstMatch
         XCTAssertTrue(field.waitToExist(timeout: 2), "no note field \(identifier)", file: file, line: line)
         scrollAboveBottomBar(field)
-        field.tap()
+        // A tap at the center put the cursor before the text ("on the left cheekSwelling"); a tap in the empty space
+        // after the last line puts it at the end.
+        field.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.9)).tap()
         field.typeText(text)
         dismissKeyboard()
     }
