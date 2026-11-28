@@ -7,8 +7,8 @@ import XCTest
 
 /// Not a check: a review tool that saves screenshots of the Calendar tab (D118) to compare with the approved boards: a
 /// day with visits (the line under the strip, the dots, a free block, "Remember"), the ⋯ menu, the month calendar, the
-/// week, an empty working day (the card that sends her link) and a day off, in dark and light. It only runs when a
-/// folder is given, so every plan skips it:
+/// week (and its end), an empty working day (the card that sends her link) and a day off, in dark and light. It only
+/// runs when a folder is given, so every plan skips it:
 /// `TEST_RUNNER_SCREENSHOT_DIR=$PWD/build/screenshots TEST_RUNNER_SCREENSHOT_LOCALES=pt-BR,en,de,ar
 /// scripts/test.sh only BelloHubUITests/CalendarReviewUITests`. `TEST_RUNNER_SCREENSHOT_LARGEST_TEXT=1` shoots the same
 /// screens at the largest text size (AX5), named with `-ax5`.
@@ -60,6 +60,9 @@ final class CalendarReviewUITests: XCTestCase {
                 app.chooseSegment("calendar.modePicker", index: 1)
                 _ = app.element("calendar.week.dayViewButton").waitToExist(timeout: 8)
                 save(app, "week-\(mode)-\(locale)")
+                // The end of the week, scrolled up: the way back to the day view clears the tab bar.
+                app.swipeUp()
+                save(app, "week-end-\(mode)-\(locale)")
 
                 // Tomorrow Camila comes alone: her block has room for "Remember", the note from her last visit.
                 app.chooseSegment("calendar.modePicker", index: 0)
