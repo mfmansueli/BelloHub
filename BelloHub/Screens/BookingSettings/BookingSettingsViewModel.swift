@@ -244,6 +244,11 @@ final class BookingSettingsViewModel {
         change { $0.page.confirmNewClients = value }
     }
 
+    /// "Show my photo on my booking page" (D109): the page shows her own avatar photo, or her initials.
+    func setShowsPhoto(_ value: Bool) {
+        change { $0.page.showsPhoto = value }
+    }
+
     func setMaxGuests(_ value: Int) {
         let range = BookingPageSettings.guestRange
         let guests = min(max(value, range.lowerBound), range.upperBound)

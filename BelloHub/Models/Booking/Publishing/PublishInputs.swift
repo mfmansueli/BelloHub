@@ -24,4 +24,7 @@ struct PublishInputs: Equatable, Sendable {
     var healthForm: HealthFormPublication?
     /// The phone she signs in with: her clients' WhatsApp until she chooses another number (`ClientWhatsApp`).
     var signInPhoneE164: String?
+    /// HER OWN avatar photo as the page's square JPEG (`PagePhotoReader`), read only while "Show my photo on my
+    /// booking page" is on; nil when she has none. Never a client's photo: the reader takes only her profile's id.
+    var ownPhotoJPEG: Data?
 }
