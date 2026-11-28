@@ -173,7 +173,7 @@ struct AvatarFramingTests {
 
         #expect(circle.width == 361 && circle.height == 361)
         #expect(circle.minX == 16)
-        #expect(circle.minY == 100 + (718 - 361) / 2)
+        #expect(circle.minY == 278.5, "100 of bar, then (718 - 361) / 2 above the circle")
     }
 
     @Test("The framed square maps to whole pixels inside the image, square")
