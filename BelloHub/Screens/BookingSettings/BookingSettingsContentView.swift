@@ -169,8 +169,7 @@ struct BookingSettingsContentView: View {
             ListCard(dividerInset: Spacing.md) {
                 ToggleRow(
                     title: text("bookingSettings.accepting.title"),
-                    subtitle: text(viewModel.isAccepting
-                                   ? "bookingSettings.accepting.subtitle" : "bookingSettings.accepting.pausedSubtitle"),
+                    subtitle: viewModel.isAccepting ? nil : text("bookingSettings.accepting.pausedSubtitle"),
                     isOn: Binding(
                         get: { viewModel.isAccepting },
                         set: { open in

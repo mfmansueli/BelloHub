@@ -87,8 +87,7 @@ struct AvailabilityContentView: View {
 
     private var introSection: some View {
         Section {
-            Text("availability.subtitle")
-                .font(Typography.body).foregroundStyle(Palette.ink2)
+            ScreenIntro("availability.subtitle")
                 .listRowBackground(Color.clear)
                 .listRowSeparator(.hidden)
                 // A little inset: at none the first letter of a wrapped line is clipped by the list's edge.

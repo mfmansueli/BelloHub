@@ -66,49 +66,49 @@
    "shareLink.change.message",
    "Share your link: message of the address-change confirmation. %lld is how many days the old address keeps redirecting (365). Links and printed QR codes with the old address keep working that long.",
    {
-    "one": "Links and QR codes you already shared keep working for %lld day and take clients to your new address. After that, only the new address works.",
-    "other": "Links and QR codes you already shared keep working for %lld days and take clients to your new address. After that, only the new address works."
+    "one": "Links and QR codes you shared keep working for %lld day. After that, only the new address works.",
+    "other": "Links and QR codes you shared keep working for %lld days. After that, only the new address works."
    },
    {
-    "one": "Os links e QR codes que você já compartilhou continuam funcionando por %lld dia e levam os clientes ao novo endereço. Depois disso, só o novo endereço funciona.",
-    "other": "Os links e QR codes que você já compartilhou continuam funcionando por %lld dias e levam os clientes ao novo endereço. Depois disso, só o novo endereço funciona."
+    "one": "Links e QR codes já compartilhados funcionam por mais %lld dia. Depois, só o novo endereço funciona.",
+    "other": "Links e QR codes já compartilhados funcionam por mais %lld dias. Depois, só o novo endereço funciona."
    },
    {
-    "one": "As ligações e os códigos QR que já partilhou continuam a funcionar durante %lld dia e levam os clientes ao novo endereço. Depois disso, só o novo endereço funciona.",
-    "other": "As ligações e os códigos QR que já partilhou continuam a funcionar durante %lld dias e levam os clientes ao novo endereço. Depois disso, só o novo endereço funciona."
+    "one": "As ligações e os códigos QR já partilhados funcionam durante mais %lld dia. Depois, só o novo endereço funciona.",
+    "other": "As ligações e os códigos QR já partilhados funcionam durante mais %lld dias. Depois, só o novo endereço funciona."
    },
    {
-    "one": "Los enlaces y códigos QR que ya compartiste siguen funcionando %lld día y llevan a tu clientela a la nueva dirección. Después, solo funciona la nueva.",
-    "other": "Los enlaces y códigos QR que ya compartiste siguen funcionando %lld días y llevan a tu clientela a la nueva dirección. Después, solo funciona la nueva."
+    "one": "Los enlaces y códigos QR que ya compartiste funcionan %lld día más. Después, solo funciona la nueva dirección.",
+    "other": "Los enlaces y códigos QR que ya compartiste funcionan %lld días más. Después, solo funciona la nueva dirección."
    },
    {
-    "one": "Los enlaces y códigos QR que ya has compartido siguen funcionando %lld día y llevan a tu clientela a la nueva dirección. Después, solo funciona la nueva.",
-    "other": "Los enlaces y códigos QR que ya has compartido siguen funcionando %lld días y llevan a tu clientela a la nueva dirección. Después, solo funciona la nueva."
+    "one": "Los enlaces y códigos QR que ya has compartido funcionan %lld día más. Después, solo funciona la nueva dirección.",
+    "other": "Los enlaces y códigos QR que ya has compartido funcionan %lld días más. Después, solo funciona la nueva dirección."
    },
    {
-    "one": "I link e i codici QR che hai già condiviso funzionano ancora per %lld giorno e portano la clientela al nuovo indirizzo. Poi funziona solo quello nuovo.",
-    "other": "I link e i codici QR che hai già condiviso funzionano ancora per %lld giorni e portano la clientela al nuovo indirizzo. Poi funziona solo quello nuovo."
+    "one": "I link e i codici QR già condivisi funzionano ancora per %lld giorno. Poi funziona solo il nuovo indirizzo.",
+    "other": "I link e i codici QR già condivisi funzionano ancora per %lld giorni. Poi funziona solo il nuovo indirizzo."
    },
    {
-    "one": "Les liens et les QR codes déjà partagés fonctionnent encore pendant %lld jour et mènent votre clientèle à la nouvelle adresse. Ensuite, seule la nouvelle adresse fonctionne.",
-    "other": "Les liens et les QR codes déjà partagés fonctionnent encore pendant %lld jours et mènent votre clientèle à la nouvelle adresse. Ensuite, seule la nouvelle adresse fonctionne."
+    "one": "Les liens et QR codes déjà partagés fonctionnent encore %lld jour. Ensuite, seule la nouvelle adresse fonctionne.",
+    "other": "Les liens et QR codes déjà partagés fonctionnent encore %lld jours. Ensuite, seule la nouvelle adresse fonctionne."
    },
    {
-    "one": "Links und QR-Codes, die du schon geteilt hast, funktionieren noch %lld Tag lang und führen deine Kundschaft zur neuen Adresse. Danach funktioniert nur noch die neue.",
-    "other": "Links und QR-Codes, die du schon geteilt hast, funktionieren noch %lld Tage lang und führen deine Kundschaft zur neuen Adresse. Danach funktioniert nur noch die neue."
+    "one": "Geteilte Links und QR-Codes funktionieren noch %lld Tag lang. Danach nur noch die neue Adresse.",
+    "other": "Geteilte Links und QR-Codes funktionieren noch %lld Tage lang. Danach nur noch die neue Adresse."
    },
    {
-    "*": "Daha önce paylaştığınız bağlantılar ve QR kodları %lld gün daha çalışır ve müşterileri yeni adresinize yönlendirir. Sonrasında yalnızca yeni adres çalışır."
+    "*": "Paylaştığınız bağlantılar ve QR kodları %lld gün daha çalışır. Sonrasında yalnızca yeni adres çalışır."
    },
    {
-    "*": "Tautan dan kode QR yang sudah kamu bagikan tetap berfungsi selama %lld hari dan membawa klien ke alamat barumu. Setelah itu, hanya alamat baru yang berfungsi."
+    "*": "Tautan dan kode QR yang sudah dibagikan tetap berfungsi %lld hari. Setelah itu, hanya alamat baru yang berfungsi."
    },
    {
-    "one": "आपके पहले से शेयर किए गए लिंक और QR कोड %lld दिन तक काम करते रहेंगे और क्लाइंट को नए पते पर ले जाएँगे। उसके बाद सिर्फ़ नया पता काम करेगा।",
-    "other": "आपके पहले से शेयर किए गए लिंक और QR कोड %lld दिन तक काम करते रहेंगे और क्लाइंट को नए पते पर ले जाएँगे। उसके बाद सिर्फ़ नया पता काम करेगा।"
+    "one": "शेयर किए गए लिंक और QR कोड %lld दिन तक काम करेंगे। उसके बाद सिर्फ़ नया पता काम करेगा।",
+    "other": "शेयर किए गए लिंक और QR कोड %lld दिन तक काम करेंगे। उसके बाद सिर्फ़ नया पता काम करेगा।"
    },
    {
-    "*": "تبقى الروابط ورموز QR التي سبقت مشاركتها صالحة لمدة %lld يومًا وتنقل العملاء إلى العنوان الجديد. بعد ذلك يعمل العنوان الجديد فقط."
+    "*": "تبقى الروابط ورموز QR المشارَكة صالحة لمدة %lld يومًا. بعد ذلك يعمل العنوان الجديد فقط."
    }
   ],
   [
@@ -130,18 +130,18 @@
   [
    "availability.dayOff.deleteConfirm.message",
    "Availability: what deleting a day off changes. Her booking page offers times on those days again.",
-   "These days open for booking again, within your working hours.",
-   "Esse período volta a ficar livre para agendamento, dentro do seu horário de trabalho.",
-   "Esse período volta a ficar disponível para marcações, dentro do seu horário de trabalho.",
-   "Estos días vuelven a estar disponibles para citas, dentro de tu horario de trabajo.",
-   "Estos días vuelven a estar disponibles para citas, dentro de tu horario de trabajo.",
-   "Questi giorni tornano prenotabili nei tuoi orari di lavoro.",
-   "Ces jours sont de nouveau ouverts aux réservations, selon vos horaires de travail.",
-   "Diese Tage sind wieder buchbar, innerhalb deiner Arbeitszeiten.",
-   "Bu günler, çalışma saatleriniz içinde yeniden randevuya açılır.",
-   "Hari-hari ini bisa dipesan lagi, sesuai jam kerjamu.",
-   "ये दिन आपके काम के घंटों में फिर से बुकिंग के लिए खुल जाएँगे।",
-   "تُتاح هذه الأيام للحجز من جديد ضمن ساعات العمل."
+   "Clients can book these days again.",
+   "Os clientes voltam a poder agendar nesses dias.",
+   "Os clientes voltam a poder marcar nesses dias.",
+   "Tus clientes podrán volver a reservar esos días.",
+   "Tus clientes podrán volver a reservar esos días.",
+   "I clienti potranno di nuovo prenotare in questi giorni.",
+   "Vos clients pourront de nouveau réserver ces jours-là.",
+   "Diese Tage sind wieder buchbar.",
+   "Bu günler yeniden randevuya açılır.",
+   "Klien bisa memesan di hari-hari ini lagi.",
+   "क्लाइंट इन दिनों में फिर से बुकिंग कर सकेंगे।",
+   "يمكن للعملاء الحجز في هذه الأيام من جديد."
   ],
   [
    "languageRegion.section.timeZone",
@@ -162,18 +162,18 @@
   [
    "languageRegion.section.timeZone.subtitle",
    "Language and region: what the business time zone sets. Hours, reminders and the booking page read the clock in it.",
-   "Your working hours, reminders and booking page use this time zone.",
-   "Seu horário de trabalho, seus lembretes e sua página de agendamento usam este fuso horário.",
-   "O seu horário de trabalho, os lembretes e a sua página de marcações usam este fuso horário.",
-   "Tu horario de trabajo, tus recordatorios y tu página de reservas usan esta zona horaria.",
-   "Tu horario de trabajo, tus recordatorios y tu página de reservas usan esta zona horaria.",
-   "I tuoi orari di lavoro, i promemoria e la pagina di prenotazione usano questo fuso orario.",
-   "Vos horaires de travail, vos rappels et votre page de réservation suivent ce fuseau horaire.",
-   "Deine Arbeitszeiten, Erinnerungen und deine Buchungsseite richten sich nach dieser Zeitzone.",
-   "Çalışma saatleriniz, hatırlatıcılar ve randevu sayfanız bu saat dilimini kullanır.",
-   "Jam kerja, pengingat, dan halaman pemesananmu memakai zona waktu ini.",
-   "आपके काम के घंटे, रिमाइंडर और बुकिंग पेज इसी समय क्षेत्र के हिसाब से चलते हैं।",
-   "تعتمد ساعات العمل والتذكيرات وصفحة الحجز هذه المنطقة الزمنية."
+   "Your hours, reminders and booking page follow it.",
+   "Seus horários, lembretes e sua página seguem este fuso.",
+   "O seu horário, os lembretes e a sua página seguem este fuso.",
+   "Tu horario, tus recordatorios y tu página siguen esta zona.",
+   "Tu horario, tus recordatorios y tu página siguen esta zona.",
+   "Orari, promemoria e pagina di prenotazione seguono questo fuso.",
+   "Vos horaires, rappels et page de réservation suivent ce fuseau.",
+   "Arbeitszeiten, Erinnerungen und Buchungsseite richten sich danach.",
+   "Çalışma saatleriniz, hatırlatıcılar ve sayfanız buna göre işler.",
+   "Jam kerja, pengingat, dan halamanmu mengikuti zona ini.",
+   "आपके काम के घंटे, रिमाइंडर और बुकिंग पेज इसी के हिसाब से चलते हैं।",
+   "تتبعها ساعات العمل والتذكيرات وصفحة الحجز."
   ],
   [
    "languageRegion.timeZone",
@@ -322,18 +322,18 @@
   [
    "bookingSettings.servicesLimit.message",
    "Booking page, under the services-limit notice (SET-15): which services the page lists (the first ones in her services list that are switched on) and how she chooses them (reorder with Edit in More, Services).",
-   "Clients see the first ones on your list. To choose which ones, move them up in More, Services.",
-   "Os clientes veem os primeiros da sua lista. Para escolher quais, mova-os para cima em Mais, Serviços.",
-   "Os clientes veem os primeiros da sua lista. Para escolher quais, mova-os para cima em Mais, Serviços.",
-   "Tus clientes ven los primeros de tu lista. Para elegir cuáles, súbelos en Más, Servicios.",
-   "Tus clientes ven los primeros de tu lista. Para elegir cuáles, súbelos en Más, Servicios.",
-   "I clienti vedono i primi della tua lista. Per scegliere quali, spostali in alto in Altro, Servizi.",
-   "Vos clients voient les premières de votre liste. Pour choisir lesquelles, remontez-les dans Plus, Prestations.",
-   "Deine Kundschaft sieht die ersten deiner Liste. Um sie auszuwählen, schieb sie unter Mehr, Leistungen nach oben.",
-   "Müşteriler listenizdeki ilk hizmetleri görür. Hangilerinin görüneceğini seçmek için Daha fazla, Hizmetler bölümünde onları yukarı taşıyın.",
-   "Klien melihat layanan teratas di daftarmu. Untuk memilih yang tampil, pindahkan ke atas di Lainnya, Layanan.",
-   "क्लाइंट आपकी सूची की पहली सेवाएँ देखते हैं। कौन-सी दिखें, यह चुनने के लिए उन्हें और, सेवाएँ में ऊपर ले जाएँ।",
-   "يرى العملاء الخدمات الأولى في قائمتك. لاختيار ما يظهر منها، يمكن نقلها إلى الأعلى من المزيد، الخدمات."
+   "Clients see the first ones on your list. Reorder it in More, Services.",
+   "Os clientes veem os primeiros da sua lista. Reordene em Mais, Serviços.",
+   "Os clientes veem os primeiros da sua lista. Reordene-a em Mais, Serviços.",
+   "Tus clientes ven los primeros de tu lista. Ordénala en Más, Servicios.",
+   "Tus clientes ven los primeros de tu lista. Ordénala en Más, Servicios.",
+   "I clienti vedono i primi della tua lista. Riordinala in Altro, Servizi.",
+   "Vos clients voient les premières de votre liste. Réorganisez-la dans Plus, Prestations.",
+   "Deine Kundschaft sieht die ersten auf deiner Liste. Sortiere sie unter Mehr, Leistungen.",
+   "Müşteriler listenizdeki ilk hizmetleri görür. Sırayı Daha fazla, Hizmetler bölümünde değiştirin.",
+   "Klien melihat layanan teratas di daftarmu. Ubah urutannya di Lainnya, Layanan.",
+   "क्लाइंट आपकी सूची की पहली सेवाएँ देखते हैं। क्रम बदलने के लिए और, सेवाएँ खोलें।",
+   "يرى العملاء الخدمات الأولى في قائمتك. يمكن تغيير ترتيبها من المزيد، الخدمات."
   ],
   [
    "help.noMail.title",

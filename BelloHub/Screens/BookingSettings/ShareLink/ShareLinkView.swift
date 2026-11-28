@@ -48,7 +48,6 @@ struct ShareLinkView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.section) {
-                Text("shareLink.subtitle").font(Typography.body).foregroundStyle(Palette.ink2)
                 if let message = viewModel.errorMessage {
                     ErrorNotice(message: message, actionTitle: "bookingSetup.dismiss", action: viewModel.dismissError)
                         .accessibilityIdentifier("shareLink.saveError")
@@ -93,7 +92,7 @@ struct ShareLinkView: View {
                 .accessibilityIdentifier("shareLink.publishBlocked")
         }
         if publishing.state.isLive {
-            InlineNotice(style: .info, title: "shareLink.online.title", message: "shareLink.online.message")
+            InlineNotice(style: .info, title: "shareLink.online.title")
                 .accessibilityIdentifier("shareLink.online")
             // The page just went online: the first booking request should not arrive without a sound (ENTRY-02).
             NotificationOfferSection(isPageLive: true, identifier: "shareLink.notificationOffer")

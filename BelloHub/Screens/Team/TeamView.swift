@@ -28,11 +28,9 @@ struct TeamView: View {
     var body: some View {
         ScrollView {
             StaggeredStack(spacing: Spacing.lg) {
-                Text("team.subtitle").font(Typography.body).foregroundStyle(Palette.ink2)
                 InlineNotice(style: .info, title: "team.later.title", message: "team.later.message")
                     .accessibilityIdentifier("team.later")
                 plansSection
-                FooterNote(text: "team.footer", icon: .info)
             }
             .padding(.horizontal, Spacing.gutter)
             .padding(.top, Spacing.sm)
