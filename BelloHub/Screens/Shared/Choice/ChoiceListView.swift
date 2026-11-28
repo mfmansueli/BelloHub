@@ -30,6 +30,11 @@ struct ChoiceListView<ID: Hashable>: View {
     var isLoading = false
     var errorMessage: String?
     var retry: (() -> Void)?
+    /// Her own rows (`ChoiceOption.isEditable`): Edit opens the item's own editor; Delete asks first with the same
+    /// words as the item's management screen and deletes through the same Service call (the caller owns both, one rule
+    /// per item). After a deletion the caller drops the item from the choice.
+    var onEdit: ((ID) -> Void)?
+    var onDelete: ((ID) -> Void)?
     /// What a query matches; by default the title and the line under it (`ChoiceSearch`).
     var matches: (ChoiceOption<ID>, String) -> Bool = { option, query in
         ChoiceSearch.matches([option.title, option.subtitle ?? ""], query: query)
@@ -94,6 +99,11 @@ struct ChoiceListView<ID: Hashable>: View {
                 ForEach(Array(shown.enumerated()), id: \.element.id) { index, option in
                     row(RowContent(title: option.title, subtitle: option.subtitle, avatarOwnerID: option.avatarOwnerID),
                         isSelected: isSelected(option.id), identifier: "\(idPrefix).\(index)") { choose(option.id) }
+                        .modifier(ChoiceRowActions(
+                            isOn: option.isEditable, identifier: "\(idPrefix).\(index)",
+                            onEdit: onEdit.map { edit in { edit(option.id) } },
+                            onDelete: onDelete.map { delete in { delete(option.id) } }
+                        ))
                 }
             }
         }
@@ -182,6 +192,43 @@ struct ChoiceListView<ID: Hashable>: View {
             } else {
                 binding.wrappedValue.insert(id)
             }
+        }
+    }
+}
+
+/// Edit and Delete on one of her own rows: the trailing swipe (Delete in `SwipePalette.destructive`, never the tab
+/// tint) and the same two in the long-press menu, so neither needs a swipe (AX-M). Fixed options get neither.
+private struct ChoiceRowActions: ViewModifier {
+    let isOn: Bool
+    let identifier: String
+    let onEdit: (() -> Void)?
+    let onDelete: (() -> Void)?
+
+    func body(content: Content) -> some View {
+        if isOn && (onEdit != nil || onDelete != nil) {
+            content
+                .swipeActions(edge: .trailing, allowsFullSwipe: false) { actions }
+                .contextMenu { actions }
+        } else {
+            content
+        }
+    }
+
+    @ViewBuilder
+    private var actions: some View {
+        if let onDelete {
+            Button(role: .destructive, action: onDelete) {
+                Label { Text("choice.action.delete") } icon: { Image(icon: .trash) }
+            }
+            .tint(SwipePalette.destructive)
+            .accessibilityIdentifier("\(identifier).deleteAction")
+        }
+        if let onEdit {
+            Button(action: onEdit) {
+                Label { Text("choice.action.edit") } icon: { Image(icon: .pencil) }
+            }
+            .tint(SwipePalette.neutral)
+            .accessibilityIdentifier("\(identifier).editAction")
         }
     }
 }
