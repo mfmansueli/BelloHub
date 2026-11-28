@@ -13,6 +13,19 @@ final class AppleSignInUITests: XCTestCase {
         continueAfterFailure = false
     }
 
+    /// Apple answered, the server has not yet (3 s here, `-uiSlowAuth`): the button gives way to a spinner at once, so
+    /// she sees it working and cannot tap twice, and the setup opens when the sign-in ends.
+    func testTheAppleButtonShowsItIsWorkingUntilTheSignInEnds() {
+        let app = XCUIApplication.launchedForUITests(arguments: ["-uiSlowAuth", "-uiDark"])
+
+        app.createAccountWithApple()
+
+        XCTAssertTrue(app.element("signIn.appleButton.progress").waitToExist(timeout: 1), "no busy state")
+        XCTAssertFalse(app.buttons["signIn.appleButton"].exists, "the button can be tapped again while it works")
+        keepScreenshot(app, named: "appleSignIn-working-dark")
+        XCTAssertTrue(app.staticTexts["onboarding.about.title"].waitToExist(timeout: 10))
+    }
+
     func testAppleSignInPrefillsTheNameAndReachesHome() {
         let app = XCUIApplication.launchedForUITests()
 

@@ -47,6 +47,8 @@ struct CatalogButtonsSection: View {
             caption("Loading")
             Button {} label: { Text("catalog.sample.primary") }.buttonStyle(.belloPrimary).buttonLoading(true)
             Button {} label: { Text("catalog.sample.secondary") }.buttonStyle(.belloSecondary).buttonLoading(true)
+            caption("A shared row (MoreRow, ActionRow): idle, then loading")
+            rows
             caption("Glove size (treatment flow)")
             Button {} label: { Text("catalog.sample.primary") }.buttonStyle(.belloPrimary).controlSize(.large)
             caption("Reduce Transparency: solid fills")
@@ -68,6 +70,22 @@ struct CatalogButtonsSection: View {
                 StatusChip(label: "catalog.sample.nextUp", style: StatusPalette.nextUp)
                 StatusChip(label: "catalog.sample.completed", style: StatusPalette.completed)
                 StatusChip(label: "catalog.sample.attention", style: StatusPalette.attention)
+            }
+        }
+    }
+
+    /// The same row twice: the chevron while idle, the spinner in its place while its action runs.
+    private var rows: some View {
+        ListCard {
+            ForEach([false, true], id: \.self) { isLoading in
+                Button {} label: {
+                    ListRowContent(title: Text("catalog.sample.secondary"), accessories: [.chevron]) { EmptyView() }
+                        .padding(Spacing.md)
+                        .contentShape(.rect)
+                }
+                .buttonStyle(.plain)
+                .buttonLoading(isLoading)
+                .accessibilityIdentifier(isLoading ? "catalog.row.loading" : "catalog.row.idle")
             }
         }
     }

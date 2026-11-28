@@ -19,9 +19,12 @@ final class LocalDevAuthProvider: AuthProvider, Sendable {
 
     private let defaults: UserDefaultsBox
     private let pendingPhone = OSAllocatedUnfairLock<String?>(initialState: nil)
+    /// `-uiSlowAuth`: each sign-in step waits this long first, as Firebase does on a slow network.
+    private let delay: Duration?
 
-    init(defaults: UserDefaults = .standard) {
+    init(defaults: UserDefaults = .standard, delay: Duration? = nil) {
         self.defaults = UserDefaultsBox(defaults)
+        self.delay = delay
     }
 
     func currentUser() async -> AuthUser? {
@@ -30,11 +33,13 @@ final class LocalDevAuthProvider: AuthProvider, Sendable {
     }
 
     func requestCode(phoneE164: String) async throws {
+        await wait()
         guard phoneE164.hasPrefix("+"), phoneE164.count >= 9 else { throw AuthError.invalidPhone }
         pendingPhone.withLock { $0 = phoneE164 }
     }
 
     func verify(code: String) async throws -> AuthUser {
+        await wait()
         guard let phone = pendingPhone.withLock({ $0 }) else { throw AuthError.invalidCode }
         guard code == Self.fixedCode else { throw AuthError.invalidCode }
         let user = AuthUser(id: "dev-\(phone.dropFirst())", method: .phone, phoneE164: phone)
@@ -44,6 +49,7 @@ final class LocalDevAuthProvider: AuthProvider, Sendable {
 
     /// Accepts any credential, so a DEBUG build on a device still works; UI tests use `AppleCredential.devStub`.
     func signInWithApple(_ credential: AppleCredential) async throws -> AuthUser {
+        await wait()
         let user = AuthUser(id: "dev-apple-\(credential.userID)", method: .apple, displayName: credential.fullName)
         defaults.value.set(try? JSONEncoder().encode(user), forKey: DefaultsKey.localDevUser)
         return user
@@ -61,6 +67,11 @@ final class LocalDevAuthProvider: AuthProvider, Sendable {
     func signOut() async throws {
         defaults.value.removeObject(forKey: DefaultsKey.localDevUser)
         pendingPhone.withLock { $0 = nil }
+    }
+
+    private func wait() async {
+        guard let delay else { return }
+        try? await Task.sleep(for: delay)
     }
 }
 

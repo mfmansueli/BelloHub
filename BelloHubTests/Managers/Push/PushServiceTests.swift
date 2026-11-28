@@ -144,7 +144,7 @@ struct PushServiceTests {
         #expect(rig.push.registeredToken == nil)
     }
 
-    @Test("Before the session ends the token is unregistered at once, even though the queue is wiped right after")
+    @Test("The token read before the session ends is unregistered after, though the queue was wiped in between")
     func unregisterBeforeSignOut() async {
         let rig = makeRig()
         defer { rig.cleanUp() }
@@ -153,11 +153,23 @@ struct PushServiceTests {
         let repository = rig.repository
         #expect(await Wait.until { await repository.writes.count == 1 })
 
-        await rig.push.unregisterBeforeSignOut(userID: InboxRig.userID)
+        let unregister = rig.push.unregisterBeforeSignOut(userID: InboxRig.userID)
+        // The session ends on screen first (RootView): the token is forgotten and the queue wiped.
+        rig.push.clearForSignOut(userID: InboxRig.userID)
         rig.inbox.queue.clearForSignOut(userID: InboxRig.userID)
+        await unregister?()
 
         #expect(await repository.writes.last == "unregisterDevice:fcm-token-1")
         #expect(rig.inbox.defaults.string(forKey: DefaultsKey.pushRegisteredToken + "." + InboxRig.userID) == nil)
+    }
+
+    @Test("No token registered for her: nothing to send at sign-out")
+    func noTokenNoFarewell() async {
+        let rig = makeRig()
+        defer { rig.cleanUp() }
+        await rig.start()
+
+        #expect(rig.push.unregisterBeforeSignOut(userID: InboxRig.userID) == nil)
     }
 
     // MARK: - Incoming pushes

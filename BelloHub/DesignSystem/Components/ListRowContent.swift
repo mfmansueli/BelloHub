@@ -20,6 +20,9 @@ import SwiftUI
 ///
 /// The caller makes the row one element for VoiceOver (its `Button`, `NavigationLink` or
 /// `.accessibilityElement(children: .combine)`), as before.
+///
+/// A row whose action is running (`.buttonLoading(true)` on its button, as on a `BelloButtonStyle` button) shows a
+/// spinner in place of its end icons, keeps its size and ignores taps until the action ends.
 struct ListRowContent<Leading: View, Details: View, Badges: View>: View {
     /// What may sit at the end of a row: short in every language, never a word.
     enum Accessory {
@@ -56,6 +59,7 @@ struct ListRowContent<Leading: View, Details: View, Badges: View>: View {
     @ViewBuilder var badges: Badges
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.belloButtonLoading) private var isLoading
 
     private var stacksFigures: Bool { dynamicTypeSize.isAccessibilitySize }
 
@@ -87,8 +91,12 @@ struct ListRowContent<Leading: View, Details: View, Badges: View>: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             if !stacksFigures { figures }
-            ForEach(Array(accessories.enumerated()), id: \.offset) { _, accessory in
-                if !accessory.movesUnderTitle { view(for: accessory) }
+            if isLoading {
+                ProgressView().tint(Palette.ink2)
+            } else {
+                ForEach(Array(accessories.enumerated()), id: \.offset) { _, accessory in
+                    if !accessory.movesUnderTitle { view(for: accessory) }
+                }
             }
         }
     }

@@ -13,6 +13,7 @@ struct RootViewModelTests {
     private struct Rig {
         let model: RootViewModel
         let session: SessionService
+        let provider: FakeAuthProvider
         let keys: KeyManager
         let store: InMemoryKeyStore
         let lock: AppLockService
@@ -29,25 +30,24 @@ struct RootViewModelTests {
     /// in memory, as after a cold launch.
     private func makeRig(
         userID: String? = "pro-a", seed: Data? = Self.seed,
-        beforeSignOut: @escaping @MainActor (String) async -> Void = { _ in }
+        farewell: @escaping @MainActor (String) -> (@MainActor () async -> Void)? = { _ in nil }
     ) -> Rig {
         let suite = "test.root.\(UUID().uuidString)"
         let defaults = UserDefaults(suiteName: suite) ?? .standard
         let store = InMemoryKeyStore(seed: seed)
         let keys = KeyManager(store: store)
         let lock = AppLockService(keyManager: keys, biometrics: FakeBiometrics([.success]), defaults: defaults)
-        let session = SessionService(
-            provider: FakeAuthProvider(user: userID.map { AuthUser(id: $0, method: .apple) }), defaults: defaults
-        )
+        let provider = FakeAuthProvider(user: userID.map { AuthUser(id: $0, method: .apple) })
+        let session = SessionService(provider: provider, defaults: defaults)
         let repository = InMemoryClientRecordRepository()
         let vault = VaultService(repository: repository)
         let model = RootViewModel(
             session: session, appLock: lock, keyManager: keys, profile: ProfileService(vault: vault), vault: vault,
-            beforeSignOut: beforeSignOut
+            farewell: farewell
         )
         return Rig(
-            model: model, session: session, keys: keys, store: store, lock: lock, repository: repository,
-            defaults: defaults, suite: suite
+            model: model, session: session, provider: provider, keys: keys, store: store, lock: lock,
+            repository: repository, defaults: defaults, suite: suite
         )
     }
 
@@ -135,7 +135,7 @@ struct RootViewModelTests {
         await rig.model.start()
         #expect(rig.model.stage == .locked)
 
-        await rig.model.signOut()
+        await rig.model.signOut().value
 
         #expect(rig.model.stage == .welcome)
         #expect(await rig.repository.allClients().count == 1)
@@ -152,7 +152,7 @@ struct RootViewModelTests {
         rig.defaults.set("fake-apple-user", forKey: DefaultsKey.setupCompletedUserID)
         await rig.model.start()
         #expect(rig.model.stage == .locked)
-        await rig.model.signOut()
+        await rig.model.signOut().value
         rig.defaults.removeObject(forKey: DefaultsKey.setupCompletedUserID)
         rig.defaults.removeObject(forKey: DefaultsKey.workspaceOwnerUserID)
         rig.session.reloadWorkspaceFlags()
@@ -163,19 +163,60 @@ struct RootViewModelTests {
         #expect(rig.model.stage == .setup)
     }
 
-    @Test("Sign-out hands her id to the push unregister while the session still exists")
-    func signOutUnregistersFirst() async {
+    @Test("Sign-out reads her id for the push unregister while her session still exists")
+    func signOutPreparesTheFarewellFirst() async {
         var seen: [(String, Bool)] = []
         var session: SessionService?
-        let rig = makeRig(userID: "pro-a") { id in seen.append((id, session?.user != nil)) }
+        let rig = makeRig(userID: "pro-a") { id in
+            seen.append((id, session?.user != nil))
+            return nil
+        }
         session = rig.session
         defer { rig.cleanUp() }
         await rig.model.start()
 
-        await rig.model.signOut()
+        await rig.model.signOut().value
 
         #expect(seen.map(\.0) == ["pro-a"])
-        #expect(seen.first?.1 == true, "still signed in when the push token leaves the server")
+        #expect(seen.first?.1 == true, "still signed in when the push token is read")
+    }
+
+    @Test("Sign-out leaves at once: Welcome and the sealed vault first, her last server call and the provider after")
+    func signOutFlipsTheStageBeforeTheFarewell() async throws {
+        let gate = Gate()
+        var tokenInFarewell: String?
+        var session: SessionService?
+        let rig = makeRig(userID: "fake-apple-user") { _ in
+            return {
+                // Her last call still gets her token, although the app already shows Welcome.
+                tokenInFarewell = try? await session?.idToken()
+                await gate.wait()
+            }
+        }
+        session = rig.session
+        defer { rig.cleanUp() }
+        rig.defaults.set("fake-apple-user", forKey: DefaultsKey.setupCompletedUserID)
+        await rig.model.start()
+        await rig.lock.unlock()
+        #expect(rig.model.stage == .app)
+        #expect(rig.keys.status == .unlocked)
+
+        let ending = rig.model.signOut()
+
+        // In the same turn of the main actor: nothing waited on the server.
+        #expect(rig.model.stage == .welcome)
+        #expect(rig.keys.status == .locked, "the vault keys are still in memory")
+        await #expect(throws: ServerError.unauthenticated) { try await rig.session.idToken() }
+        #expect(await Wait.untilMain { gate.hasWaiter })
+        #expect(tokenInFarewell == "fake-id-token")
+        #expect(!rig.provider.didSignOut, "the provider ended before her last call")
+
+        gate.open()
+        await ending.value
+
+        #expect(rig.provider.didSignOut)
+        #expect(rig.defaults.string(forKey: DefaultsKey.endingSessionUserID) == nil)
+        #expect(rig.model.stage == .welcome)
     }
 
     // MARK: - Another Apple ID (ENTRY-ACCOUNT-03, D-B)

@@ -131,8 +131,11 @@ final class LockUITests: XCTestCase {
         XCTAssertFalse(app.textFields["newClient.nameField"].exists, "the app under the lock outlived the lock")
     }
 
-    func testSigningOutReturnsToTheWelcome() {
-        let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
+    /// The owner sat on Account for seconds after confirming, with nothing moving: the app waited for its last call to
+    /// the server. Welcome now comes at once although that call takes 3 s here (`-uiSlowAuth`), and the next sign-in
+    /// waits for it to end, with its button working meanwhile, and opens the same workspace.
+    func testSigningOutReturnsToTheWelcomeAtOnce() {
+        let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiSlowAuth", "-uiDark"])
         XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 5))
 
         // Sign out lives in Account (7.1) since S10.
@@ -142,6 +145,17 @@ final class LockUITests: XCTestCase {
         app.tapButton("account.signOutButton")
         app.tapButton("account.signOutConfirmButton")
 
-        XCTAssertTrue(app.buttons["signIn.appleButton"].waitToExist(timeout: 5))
+        XCTAssertTrue(app.buttons["signIn.appleButton"].waitToExist(timeout: 1.5), "sign-out waited for the server")
+        keepScreenshot(app, named: "signOut-welcome-dark")
+
+        app.tapButton("welcome.phoneButton")
+        app.type("+5511987654321", intoField: "signIn.phoneField")
+        app.tapButton("signIn.sendButton")
+        keepScreenshot(app, named: "signIn-send-working-dark")
+        let code = app.textFields["signIn.codeField"]
+        XCTAssertTrue(code.waitToExist(timeout: 10), "the code step never came")
+        code.tap()
+        code.typeText("123456")
+        XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 10), "her workspace did not open")
     }
 }

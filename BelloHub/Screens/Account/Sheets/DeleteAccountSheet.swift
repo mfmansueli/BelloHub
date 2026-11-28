@@ -145,10 +145,10 @@ struct DeleteAccountSheet: View {
             Text("account.delete.apple.message").font(Typography.body).foregroundStyle(Palette.ink2)
                 .accessibilityIdentifier("deleteAccount.appleMessage")
             if viewModel.isDeleting {
-                ProgressView().tint(Palette.coralText)
-                    .frame(maxWidth: .infinity, minHeight: BelloButtonStyle.standardHeight)
-                    .accessibilityLabel(Text("account.delete.apple.deleting"))
-                    .accessibilityIdentifier("deleteAccount.appleProgress")
+                AppleSignInProgress(
+                    label: Text("account.delete.apple.deleting"), identifier: "deleteAccount.appleProgress",
+                    tint: Palette.coralText
+                )
             } else {
                 AppleSignInButton(
                     identifier: "deleteAccount.appleButton", onRequest: viewModel.prepareAppleReauthorization,

@@ -6,7 +6,8 @@
 import AuthenticationServices
 import SwiftUI
 
-/// The app's Sign in with Apple capsule (`AppleSignInButton`) plus the honest message under it when sign-in failed.
+/// The app's Sign in with Apple capsule (`AppleSignInButton`) plus the honest message under it when sign-in failed;
+/// while the sign-in works, `AppleSignInProgress` in its place.
 struct AppleSignInSection: View {
     let viewModel: AppleSignInViewModel
     let identifier: String
@@ -25,12 +26,17 @@ struct AppleSignInSection: View {
         }
     }
 
+    /// While the sign-in works (Apple answered, the server has not yet) the spinner takes the capsule's place.
+    @ViewBuilder
     private var button: some View {
-        AppleSignInButton(identifier: identifier, onRequest: viewModel.prepare, onCompletion: viewModel.complete)
-            .disabled(viewModel.isWorking)
-            #if DEBUG
-            .modifier(UITestAppleOverlay(identifier: identifier, action: viewModel.signInWithDevStub))
-            #endif
+        if viewModel.isWorking {
+            AppleSignInProgress(identifier: "\(identifier).progress")
+        } else {
+            AppleSignInButton(identifier: identifier, onRequest: viewModel.prepare, onCompletion: viewModel.complete)
+                #if DEBUG
+                .modifier(UITestAppleOverlay(identifier: identifier, action: viewModel.signInWithDevStub))
+                #endif
+        }
     }
 
     private func message(for error: AuthError) -> LocalizedStringKey {
