@@ -27,15 +27,29 @@ struct ChoiceRowReading: CustomStringConvertible {
         }
         var pool = words
         var missing: [String] = []
-        func take(_ token: String) -> ScreenText.Word? {
-            if let index = pool.firstIndex(where: { $0.folded == token }) { return pool.remove(at: index) }
+        // A word in both (the time zone's "Fuso horário" beside "Horário Padrão") goes to the side whose previous
+        // word is nearest: the words of one text sit together.
+        func distance(_ word: ScreenText.Word, from previous: ScreenText.Word?) -> CGFloat {
+            guard let previous else { return 0 }
+            return hypot(word.frame.midX - previous.frame.midX, word.frame.midY - previous.frame.midY)
+        }
+        func take(_ token: String, near previous: ScreenText.Word?) -> ScreenText.Word? {
+            let matches = pool.indices.filter { pool[$0].folded == token }
+            let nearest = matches.min { distance(pool[$0], from: previous) < distance(pool[$1], from: previous) }
+            if let index = nearest {
+                return pool.remove(at: index)
+            }
             // Vision sometimes glues two words ("Brasília·São"): the word that holds it counts.
             if let glued = pool.first(where: { $0.folded.contains(token) }) { return glued }
             missing.append(token)
             return nil
         }
-        titleWords = titleTokens.compactMap(take)
-        valueWords = valueTokens.compactMap(take)
+        var titleWords: [ScreenText.Word] = []
+        for token in titleTokens { if let word = take(token, near: titleWords.last) { titleWords.append(word) } }
+        var valueWords: [ScreenText.Word] = []
+        for token in valueTokens { if let word = take(token, near: valueWords.last) { valueWords.append(word) } }
+        self.titleWords = titleWords
+        self.valueWords = valueWords
         self.missing = missing
         self.rowFrame = rowFrame
         room = rowFrame.width - 16 * 2 - 12 - 26

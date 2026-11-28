@@ -37,6 +37,11 @@ final class ServiceCategoryActionsUITests: XCTestCase {
         let swipeShows = swipeDelete.waitToExist(timeout: 3)
         keepScreenshot(app, named: "category-swipe")
         if swipeShows { mine.swipeRight() }
+        // Run 3: the swipe landed as a tap on the row, chose Oi and went back to the form. The list is opened again
+        // for the long press.
+        let swipeLeftTheList = app.element("serviceEditor.category.list").waitToVanish(timeout: 2)
+        if swipeLeftTheList { openCategories(app) }
+        XCTAssertTrue(mine.waitToExist(timeout: 5), "Oi is not in the category list for the long press")
 
         mine.press(forDuration: 1.2)
         let menuDelete = action("deleteAction", label: "Delete", in: app)
@@ -44,7 +49,8 @@ final class ServiceCategoryActionsUITests: XCTestCase {
         let menuShows = (delete: menuDelete.waitToExist(timeout: 3), edit: menuEdit.exists)
         keepScreenshot(app, named: "category-longPress")
         keepNote(
-            "Oi: swipe shows Delete \(swipeShows); long press shows Delete \(menuShows.delete), Edit \(menuShows.edit)",
+            "Oi: swipe shows Delete \(swipeShows), the swipe chose Oi and left the list \(swipeLeftTheList); "
+                + "long press shows Delete \(menuShows.delete), Edit \(menuShows.edit)",
             named: "category-actions"
         )
         XCTExpectFailure("ServiceCategoryList passes no onEdit or onDelete to ChoiceListView yet (QA-1, b90435ca)") {
