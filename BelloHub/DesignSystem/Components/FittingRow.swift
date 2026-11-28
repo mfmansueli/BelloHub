@@ -8,7 +8,8 @@ import SwiftUI
 /// Buttons side by side only while every label fits on one line; otherwise one under the other. Deciding by the
 /// labels themselves, not by the text size, is what keeps a word whole: a fixed "stack at accessibility sizes" rule
 /// let "New appointment" break as "appointme / nt" on an iPhone 15 Pro at a large (not accessibility) size, and a
-/// German or Turkish label can be twice as long at the default size. Follows the reading direction.
+/// German or Turkish label can be twice as long at the default size. Follows the reading direction: SwiftUI mirrors
+/// a custom layout's x positions in right-to-left by itself, so it places from the leading edge only (ROW-1).
 struct FittingRow: Layout {
     var spacing: CGFloat = Spacing.sm
     /// Side by side, the children share the width equally; stacked, each takes the full width. For pairs of full
@@ -37,21 +38,19 @@ struct FittingRow: Layout {
 
     func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
         guard !subviews.isEmpty else { return }
-        let isRightToLeft = subviews.layoutDirection == .rightToLeft
         let naturals = subviews.map { $0.sizeThatFits(.unspecified) }
         if neededWidth(naturals) <= bounds.width {
             let cell = cellWidth(in: bounds.width, count: subviews.count)
-            var cursor = isRightToLeft ? bounds.maxX : bounds.minX
+            var cursor = bounds.minX
             for (index, subview) in subviews.enumerated() {
                 // A natural child is placed with no proposal so it keeps its measured single line: text laid out in
                 // exactly its measured width can round past it and wrap (see `FlowLayout`).
                 let proposal = fillsWidth ? ProposedViewSize(width: cell, height: nil) : .unspecified
                 let width = fillsWidth ? cell : naturals[index].width
                 let height = subview.sizeThatFits(proposal).height
-                let originX = isRightToLeft ? cursor - width : cursor
-                subview.place(at: CGPoint(x: originX, y: bounds.minY + (bounds.height - height) / 2),
+                subview.place(at: CGPoint(x: cursor, y: bounds.minY + (bounds.height - height) / 2),
                               proposal: proposal)
-                cursor += isRightToLeft ? -(width + spacing) : width + spacing
+                cursor += width + spacing
             }
             return
         }
@@ -59,8 +58,9 @@ struct FittingRow: Layout {
         for subview in subviews {
             let proposal = ProposedViewSize(width: bounds.width, height: nil)
             let size = subview.sizeThatFits(proposal)
-            let originX = isRightToLeft ? bounds.maxX - size.width : bounds.minX
-            subview.place(at: CGPoint(x: originX, y: top), proposal: ProposedViewSize(width: size.width, height: nil))
+            subview.place(
+                at: CGPoint(x: bounds.minX, y: top), proposal: ProposedViewSize(width: size.width, height: nil)
+            )
             top += size.height + spacing
         }
     }

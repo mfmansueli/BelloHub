@@ -6,7 +6,9 @@
 import SwiftUI
 
 /// Places its children in rows and wraps to a new row when one does not fit: tag chips. Follows the reading
-/// direction, so in Arabic the rows start on the right.
+/// direction, so in Arabic the rows start on the right: SwiftUI mirrors a custom layout's x positions in
+/// right-to-left by itself, so the layout places from the leading edge only. (It used to mirror them as well, which
+/// put Arabic chips back on the left; `ListRowContentTests` caught it, ROW-1.)
 struct FlowLayout: Layout {
     var spacing: CGFloat = Spacing.sm
     var lineSpacing: CGFloat = Spacing.sm
@@ -27,16 +29,13 @@ struct FlowLayout: Layout {
     }
 
     func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
-        let isRightToLeft = subviews.layoutDirection == .rightToLeft
         var rowTop = bounds.minY
         for row in arrange(width: bounds.width, subviews: subviews) {
             let slack = isCentered ? max(bounds.width - row.width, 0) / 2 : 0
-            var cursor = isRightToLeft ? bounds.maxX - slack : bounds.minX + slack
+            var cursor = bounds.minX + slack
             for item in row.items {
-                let size = item.size
-                let originX = isRightToLeft ? cursor - size.width : cursor
-                subviews[item.index].place(at: CGPoint(x: originX, y: rowTop), proposal: item.proposal)
-                cursor += isRightToLeft ? -(size.width + spacing) : size.width + spacing
+                subviews[item.index].place(at: CGPoint(x: cursor, y: rowTop), proposal: item.proposal)
+                cursor += item.size.width + spacing
             }
             rowTop += row.height + lineSpacing
         }

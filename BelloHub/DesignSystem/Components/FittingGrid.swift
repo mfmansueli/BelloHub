@@ -23,15 +23,14 @@ struct FittingGrid: Layout {
 
     func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
         guard !subviews.isEmpty else { return }
-        let isRightToLeft = subviews.layoutDirection == .rightToLeft
+        // SwiftUI mirrors these x positions in right-to-left by itself (ROW-1), so cards start at the leading edge.
         let widest = subviews.map { $0.sizeThatFits(.unspecified).width.rounded(.up) }.max() ?? 0
         var top = bounds.minY
         for row in arrange(width: bounds.width, widest: widest, subviews: subviews) {
             for (position, index) in row.indices.enumerated() {
                 let offset = CGFloat(position) * (row.cell + spacing)
-                let originX = isRightToLeft ? bounds.maxX - offset - row.cell : bounds.minX + offset
                 // Every card of a row takes the row's height, so the cards line up.
-                subviews[index].place(at: CGPoint(x: originX, y: top),
+                subviews[index].place(at: CGPoint(x: bounds.minX + offset, y: top),
                                       proposal: ProposedViewSize(width: row.cell, height: row.height))
             }
             top += row.height + spacing
