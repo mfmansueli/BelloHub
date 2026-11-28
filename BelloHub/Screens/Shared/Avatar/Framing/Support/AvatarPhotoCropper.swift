@@ -6,7 +6,6 @@
 import CoreGraphics
 import Foundation
 import ImageIO
-import UniformTypeIdentifiers
 
 /// The image work of the Move and scale step (PHOTO-2), on ImageIO only and off the main actor: it reads a photo for
 /// the step (its upright size and a preview), and cuts the framed square out of the source. The square then goes
@@ -25,7 +24,9 @@ enum AvatarPhotoCropper {
             guard let imageSource = CGImageSourceCreateWithData(source as CFData, nil),
                   CGImageSourceGetCount(imageSource) > 0,
                   let pixelSize = uprightPixelSize(of: imageSource),
-                  let preview = decode(imageSource, maxPixelSide: previewSide) else { return nil }
+                  let preview = ImageIOPhotoProcessing.scaledImage(imageSource, side: previewSide) else {
+                return nil
+            }
             return AvatarFramingPhoto(source: source, preview: preview, pixelSize: pixelSize)
         }.value
     }
@@ -50,11 +51,12 @@ enum AvatarPhotoCropper {
         let longest = max(pixelSize.width, pixelSize.height)
         let framedSide = max(1, rect.width * pixelSize.width)
         let decodedSide = min(longest, (longest * CGFloat(side) / framedSide).rounded(.up))
-        guard let image = decode(imageSource, maxPixelSide: Int(decodedSide)) else {
+        guard let image = ImageIOPhotoProcessing.scaledImage(imageSource, side: max(1, Int(decodedSide))) else {
             throw PhotoProcessingError.unreadable
         }
         let pixels = AvatarFraming.pixelRect(for: rect, in: CGSize(width: image.width, height: image.height))
-        guard let square = image.cropping(to: pixels), let data = jpeg(square) else {
+        guard let square = image.cropping(to: pixels),
+              let data = ImageIOPhotoProcessing.jpeg(square, quality: quality) else {
             throw PhotoProcessingError.encodingFailed
         }
         return data
@@ -71,26 +73,4 @@ enum AvatarPhotoCropper {
             ? CGSize(width: height, height: width) : CGSize(width: width, height: height)
     }
 
-    /// The photo upright with its longest side at most `maxPixelSide` (never larger than the photo);
-    /// `kCGImageSourceCreateThumbnailWithTransform` bakes the orientation into the pixels.
-    private static func decode(_ source: CGImageSource, maxPixelSide: Int) -> CGImage? {
-        let options: [CFString: Any] = [
-            kCGImageSourceCreateThumbnailFromImageAlways: true,
-            kCGImageSourceCreateThumbnailWithTransform: true,
-            kCGImageSourceShouldCacheImmediately: true,
-            kCGImageSourceThumbnailMaxPixelSize: max(1, maxPixelSide)
-        ]
-        return CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary)
-    }
-
-    /// JPEG bytes of the bare pixels: the destination is given only the compression quality, no metadata.
-    private static func jpeg(_ image: CGImage) -> Data? {
-        let data = NSMutableData()
-        guard let destination = CGImageDestinationCreateWithData(data, UTType.jpeg.identifier as CFString, 1, nil)
-        else { return nil }
-        let options: [CFString: Any] = [kCGImageDestinationLossyCompressionQuality: quality]
-        CGImageDestinationAddImage(destination, image, options as CFDictionary)
-        guard CGImageDestinationFinalize(destination) else { return nil }
-        return data as Data
-    }
 }
