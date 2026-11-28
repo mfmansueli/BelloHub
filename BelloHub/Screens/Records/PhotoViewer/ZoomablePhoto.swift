@@ -5,74 +5,16 @@
 
 import SwiftUI
 
-/// One page of the photo viewer: the photo fitted to the screen, pinched to zoom (1x to 4x) and dragged while zoomed;
-/// a double tap goes to 2x and back. With Reduce Motion the zoom jumps instead of animating. Leaving the page resets
-/// it.
+/// One page of the photo viewer: the record photo in `ZoomableContainer` (pinch, drag, double tap). Leaving the page
+/// resets the zoom.
 struct ZoomablePhoto: View {
     let photo: Photo
     let label: Text
     let load: (Photo) async -> PhotoData?
 
-    @State private var scale: CGFloat = 1
-    @State private var lastScale: CGFloat = 1
-    @State private var offset: CGSize = .zero
-    @State private var lastOffset: CGSize = .zero
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-
     var body: some View {
-        RecordPhotoImage(photo: photo, useThumbnail: false, fit: true, load: load)
-            .scaleEffect(scale)
-            .offset(offset)
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .contentShape(Rectangle())
-            .clipped()
-            .gesture(magnify)
-            .simultaneousGesture(scale > 1 ? pan : nil)
-            .onTapGesture(count: 2) { toggleZoom() }
-            .onDisappear { reset() }
-            .accessibilityElement(children: .ignore)
-            .accessibilityLabel(label)
-            .accessibilityAddTraits(.isImage)
-            .accessibilityAction(named: Text("photoViewer.zoom")) { toggleZoom() }
-            .accessibilityIdentifier("photoViewer.photo.\(photo.id.uuidString)")
-    }
-
-    private var magnify: some Gesture {
-        MagnifyGesture()
-            .onChanged { value in scale = PhotoViewerRules.clampedScale(lastScale * value.magnification) }
-            .onEnded { _ in
-                lastScale = scale
-                if scale == 1 { reset() }
-            }
-    }
-
-    private var pan: some Gesture {
-        DragGesture()
-            .onChanged { value in
-                offset = CGSize(
-                    width: lastOffset.width + value.translation.width,
-                    height: lastOffset.height + value.translation.height
-                )
-            }
-            .onEnded { _ in lastOffset = offset }
-    }
-
-    private func toggleZoom() {
-        let next = PhotoViewerRules.toggledScale(scale)
-        withAnimation(reduceMotion ? nil : .snappy) {
-            scale = next
-            lastScale = next
-            if next == 1 {
-                offset = .zero
-                lastOffset = .zero
-            }
+        ZoomableContainer(label: label, identifier: "photoViewer.photo.\(photo.id.uuidString)") {
+            RecordPhotoImage(photo: photo, useThumbnail: false, fit: true, load: load)
         }
-    }
-
-    private func reset() {
-        scale = 1
-        lastScale = 1
-        offset = .zero
-        lastOffset = .zero
     }
 }

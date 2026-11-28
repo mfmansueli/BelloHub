@@ -87,7 +87,8 @@ struct HomeNextVisitCard: View {
 
     private var clientRow: some View {
         HStack(spacing: Spacing.row) {
-            Avatar(name: clientName, id: appointment.clientID.uuidString, size: 56)
+            // 72 pt: the one hero card shows her client's face clearly (PHOTO-1).
+            PhotoAvatar(name: clientName, ownerID: appointment.clientID, size: 72)
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text(verbatim: clientName)
                     .font(Typography.subtitle)

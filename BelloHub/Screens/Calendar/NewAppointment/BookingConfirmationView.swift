@@ -59,7 +59,7 @@ struct BookingConfirmationView: View {
         VStack(alignment: .leading, spacing: 0) {
             // Client
             HStack(spacing: Spacing.row) {
-                Avatar(name: client.name, id: client.id.uuidString, size: 44)
+                PhotoAvatar(name: client.name, ownerID: client.id, size: 44)
                 VStack(alignment: .leading, spacing: Spacing.xxs) {
                     Text(verbatim: client.name)
                         .font(Typography.subtitle).foregroundStyle(Palette.ink)

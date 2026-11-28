@@ -146,7 +146,7 @@ struct RescheduleContent: View {
 
     private func visitCard(_ appointment: Appointment) -> some View {
         HStack(spacing: Spacing.row) {
-            Avatar(name: viewModel.client?.name ?? "", id: appointment.clientID.uuidString, size: 48)
+            PhotoAvatar(name: viewModel.client?.name ?? "", ownerID: appointment.clientID, size: 48)
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text(verbatim: viewModel.client?.name ?? "")
                     .font(Typography.bodyStrong).foregroundStyle(Palette.ink)

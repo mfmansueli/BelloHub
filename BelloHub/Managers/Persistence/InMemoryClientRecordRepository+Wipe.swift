@@ -22,6 +22,8 @@ extension InMemoryClientRecordRepository {
         checkinsByID = [:]
         photosByID = [:]
         photoDataByID = [:]
+        avatarPhotosByOwner = [:]
+        avatarDataByOwner = [:]
         healthFormsByID = [:]
         consentsByID = [:]
         plansByID = [:]

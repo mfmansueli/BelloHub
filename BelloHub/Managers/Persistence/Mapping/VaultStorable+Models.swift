@@ -86,6 +86,14 @@ extension Photo: VaultStorable {
     }
 }
 
+extension AvatarPhoto: VaultStorable {
+    static var kind: VaultKind { .avatarPhoto }
+
+    var index: VaultIndex {
+        VaultIndex(ownerID: ownerID, dateA: updatedAt)
+    }
+}
+
 extension HealthForm: VaultStorable {
     static var kind: VaultKind { .healthForm }
     static var sensitiveKeys: Set<String> { ["answers", "minorName"] }

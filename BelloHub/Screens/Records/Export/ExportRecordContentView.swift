@@ -118,7 +118,7 @@ struct ExportRecordContentView: View {
         let formatters = viewModel.business.formatters(displayLocale: locale)
         let name = viewModel.client?.name ?? ""
         return HStack(spacing: Spacing.md) {
-            Avatar(name: name, id: viewModel.clientID.uuidString, size: 48).fixedAvatarText()
+            PhotoAvatar(name: name, ownerID: viewModel.clientID, size: 48).fixedAvatarText()
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text(verbatim: name).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
                 Text(spoken: LocalizedStringResource(

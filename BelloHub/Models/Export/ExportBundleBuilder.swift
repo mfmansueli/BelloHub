@@ -135,8 +135,21 @@ struct ExportBundleBuilder: Sendable {
                     name: "photos/\(folder)/\(stamp)-\(photo.kind.rawValue).jpg", data: data.image
                 ))
             }
+            entries += avatarPhotoEntries(snapshot, names: names)
         }
         return entries
+    }
+
+    /// A client's avatar photo sits in her photo folder; hers sits at the top of `photos/`. File names stay in
+    /// English, like every other name in the archive, so another app can find them.
+    private func avatarPhotoEntries(_ snapshot: ExportSnapshot, names: [UUID: String]) -> [ExportEntry] {
+        snapshot.avatarPhotos.map { photo, data in
+            if photo.ownerID == snapshot.profile?.id {
+                return ExportEntry(name: "photos/profile-photo.jpg", data: data.image)
+            }
+            let folder = Self.fileSafe(names[photo.ownerID] ?? photo.ownerID.uuidString)
+            return ExportEntry(name: "photos/\(folder)/profile-photo.jpg", data: data.image)
+        }
     }
 
     /// `bellohub-export-2026-10-09.zip`.

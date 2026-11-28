@@ -320,6 +320,23 @@ extension VaultEncryptionTests {
         #expect(try await repository.photoData(id: photo.id).thumbnail == Data("thumb".utf8))
         #expect(try await repository.photoData(id: photo.id).image == image)
     }
+
+    @Test("Avatar photo bytes (PHOTO-1) are sealed like treatment photos: no marker on disk, both sizes read back")
+    func avatarPhotoBytesAreSealed() async throws {
+        let scratch = try Scratch()
+        defer { scratch.remove() }
+        let (repository, _) = try makeRepository(at: scratch.store, key: SymmetricKey(size: .bits256))
+        let marker = Data("AVATAR-MARKER-0123456789".utf8)
+        let image = marker + Data((0..<8_000).map { UInt8($0 % 256) })
+        let thumbnail = marker + Data("thumb".utf8)
+        let owner = UUID()
+        try await repository.saveAvatarPhoto(ownerID: owner, data: PhotoData(image: image, thumbnail: thumbnail))
+
+        let files = try scratch.allBytes()
+
+        #expect(!files.contains { $0.range(of: marker) != nil })
+        #expect(try await repository.avatarPhotoData(ownerID: owner) == PhotoData(image: image, thumbnail: thumbnail))
+    }
 }
 
 /// Test-only shorthand for parsing recovery words.

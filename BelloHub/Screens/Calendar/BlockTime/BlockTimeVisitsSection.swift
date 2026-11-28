@@ -51,7 +51,7 @@ struct BlockTimeVisitsSection: View {
 
     private func visitRow(_ visit: Appointment, index: Int) -> some View {
         HStack(spacing: Spacing.row) {
-            Avatar(name: viewModel.clientName(for: visit), id: visit.clientID.uuidString, size: 40)
+            PhotoAvatar(name: viewModel.clientName(for: visit), ownerID: visit.clientID, size: 40)
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text(verbatim: viewModel.clientName(for: visit))
                     .font(Typography.bodyStrong).foregroundStyle(Palette.ink)

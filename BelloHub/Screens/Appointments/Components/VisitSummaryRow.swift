@@ -15,7 +15,7 @@ struct VisitSummaryRow: View {
 
     var body: some View {
         HStack(spacing: Spacing.row) {
-            Avatar(name: visit.client.name, id: visit.client.id.uuidString, size: 52)
+            PhotoAvatar(name: visit.client.name, ownerID: visit.client.id, size: 52)
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text(verbatim: visit.client.name)
                     .font(Typography.subtitle)

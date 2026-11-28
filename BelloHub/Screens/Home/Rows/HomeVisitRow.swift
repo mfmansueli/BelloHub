@@ -18,7 +18,7 @@ struct HomeVisitRow: View {
         NavigationLink(value: AgendaRoute.appointment(id: appointment.id)) {
             layout {
                 HStack(spacing: Spacing.row) {
-                    Avatar(name: visit.clientName, id: appointment.clientID.uuidString, size: 52)
+                    PhotoAvatar(name: visit.clientName, ownerID: appointment.clientID, size: 52)
                     VStack(alignment: .leading, spacing: Spacing.xxs) {
                         Text(verbatim: visit.clientName)
                             .font(Typography.bodyStrong).foregroundStyle(Palette.ink)

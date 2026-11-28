@@ -9,7 +9,8 @@ import SwiftUI
 /// "cancels often", no-shows, "online booking stopped") and three small actions: message, call and edit. Call needs a
 /// phone number; Message is always there, since its sheet can share the text another way and says so (CLI-21). The
 /// chips that lead somewhere act (CLI-07): the no-shows open their history, "Online booking stopped" and "Archived"
-/// open Edit, where both are switched back.
+/// open Edit, where both are switched back. The avatar is 100 pt (PHOTO-1): with a photo, a tap opens it full screen
+/// with the system zoom, and the camera badge changes or removes it; without one, a tap on either adds one.
 struct ClientProfileHero: View {
     let client: Client
     let chips: [ClientProfileChip]
@@ -19,8 +20,14 @@ struct ClientProfileHero: View {
     let onMessage: () -> Void
     let onEdit: () -> Void
 
+    @State private var photoAction: AvatarPhotoAction?
+    @State private var showsPhoto = false
+    @Namespace private var photoTransition
+    @Environment(AvatarPhotoService.self) private var photos: AvatarPhotoService?
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.locale) private var locale
+
+    private var hasPhoto: Bool { photos?.hasPhoto(client.id) ?? false }
 
     var body: some View {
         HeroCard {
@@ -30,7 +37,7 @@ struct ClientProfileHero: View {
                     ? AnyLayout(VStackLayout(alignment: .leading, spacing: Spacing.md))
                     : AnyLayout(HStackLayout(spacing: Spacing.md))
                 layout {
-                    Avatar(name: client.name, id: client.id.uuidString, size: 56).fixedAvatarText()
+                    avatar
                     VStack(alignment: .leading, spacing: Spacing.xxs) {
                         Text(verbatim: client.name)
                             .font(Typography.title)
@@ -50,6 +57,65 @@ struct ClientProfileHero: View {
             }
         }
     }
+
+    // MARK: - Photo
+
+    private var avatar: some View {
+        avatarControl
+            .avatarPhotoPicker(ownerID: client.id, action: $photoAction)
+    }
+
+    /// With a photo: the circle opens it and the badge is its own menu (two controls, two names for VoiceOver).
+    /// Without one: one menu, the badge only drawn on it.
+    @ViewBuilder
+    private var avatarControl: some View {
+        if hasPhoto {
+            Button { showsPhoto = true } label: { circle }
+                .buttonStyle(.plain)
+                .matchedTransitionSource(id: client.id, in: photoTransition)
+                .accessibilityLabel(Text("avatarPhoto.open"))
+                .accessibilityIdentifier("clientProfile.photo")
+                .overlay(alignment: .bottomTrailing) {
+                    Menu { menuItems } label: { badge }
+                        .accessibilityLabel(Text("avatarPhoto.change"))
+                        .accessibilityIdentifier("clientProfile.photoMenu")
+                }
+                .fullScreenCover(isPresented: $showsPhoto) {
+                    AvatarPhotoViewer(ownerID: client.id, name: client.name)
+                        .navigationTransition(.zoom(sourceID: client.id, in: photoTransition))
+                }
+        } else {
+            Menu { menuItems } label: { circle.overlay(alignment: .bottomTrailing) { badge } }
+                .accessibilityLabel(Text("avatarPhoto.add"))
+                .accessibilityIdentifier("clientProfile.photoMenu")
+        }
+    }
+
+    private var circle: some View {
+        PhotoAvatar(name: client.name, ownerID: client.id, size: 100)
+            .fixedAvatarText()
+            .overlay {
+                if photos?.isSaving(client.id) == true { ProgressView().tint(HeroPalette.ink) }
+            }
+    }
+
+    private var menuItems: some View {
+        AvatarPhotoMenuItems(hasPhoto: hasPhoto, identifierPrefix: "clientProfile.photoMenu") { photoAction = $0 }
+    }
+
+    /// A camera on the circle's edge; the touch area is the full 44 pt around it.
+    private var badge: some View {
+        Image(icon: .camera)
+            .iconFont(13, weight: .semibold)
+            .foregroundStyle(HeroPalette.ink)
+            .frame(width: 30, height: 30)
+            .background(HeroPalette.raised, in: Circle())
+            .frame(width: Spacing.touchTarget, height: Spacing.touchTarget)
+            .contentShape(Rectangle())
+            .accessibilityHidden(true)
+    }
+
+    // MARK: - Contact
 
     /// Her phone and e-mail, as she typed them. Numbers stay left to right inside a right-to-left language.
     @ViewBuilder
