@@ -33500,91 +33500,91 @@
       }
     },
     "avatarFraming.photo.hint" : {
-      "comment" : "VoiceOver hint of the photo area of the Move and scale step: a one-finger swipe up zooms in, down zooms out; the Move up / down / left / right actions (rotor) move the photo.",
+      "comment" : "VoiceOver hint of the photo area of the Move and scale step, read after its label (avatarFraming.photo) and value (avatarFraming.zoom): a one-finger swipe up zooms in, down zooms out; the Move up / down / left / right actions (rotor, avatarFraming.moveUp etc.) move the photo. Name the actions with VoiceOver's own word in each language (hi क्रियाएँ; ar starts with يمكن, docs/07 §4.1). D111: one short line.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يمكن التمرير لأعلى أو لأسفل للتكبير أو التصغير، واستخدام الإجراءات لتحريك الصورة."
+            "value" : "يمكن السحب لأعلى أو لأسفل للتكبير أو التصغير، وتحريك الصورة بالإجراءات."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Wische nach oben oder unten zum Zoomen. Verschiebe das Foto mit den Aktionen."
+            "value" : "Wische nach oben oder unten zum Zoomen; Aktionen verschieben das Foto."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Swipe up or down to zoom. Use actions to move the photo."
+            "value" : "Swipe up or down to zoom; actions move the photo."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Swipe up or down to zoom. Use actions to move the photo."
+            "value" : "Swipe up or down to zoom; actions move the photo."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Desliza hacia arriba o hacia abajo para ajustar el zoom. Usa las acciones para mover la foto."
+            "value" : "Desliza hacia arriba o hacia abajo para ajustar el zoom; las acciones mueven la foto."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Desliza hacia arriba o hacia abajo para ajustar el zoom. Usa las acciones para mover la foto."
+            "value" : "Desliza hacia arriba o hacia abajo para ajustar el zoom; las acciones mueven la foto."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Desliza hacia arriba o hacia abajo para ajustar el zoom. Usa las acciones para mover la foto."
+            "value" : "Desliza hacia arriba o hacia abajo para ajustar el zoom; las acciones mueven la foto."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Balayez vers le haut ou le bas pour zoomer. Utilisez les actions pour déplacer la photo."
+            "value" : "Balayez vers le haut ou le bas pour zoomer ; les actions déplacent la photo."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ज़ूम करने के लिए ऊपर या नीचे स्वाइप करें। फ़ोटो मूव करने के लिए क्रियाएँ इस्तेमाल करें।"
+            "value" : "ज़ूम के लिए ऊपर या नीचे स्वाइप करें, क्रियाओं से फ़ोटो मूव करें।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Geser ke atas atau ke bawah untuk memperbesar atau memperkecil. Gunakan tindakan untuk memindahkan foto."
+            "value" : "Gesek ke atas atau ke bawah untuk mengatur zoom; tindakan memindahkan foto."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Scorri verso l’alto o verso il basso per regolare lo zoom. Usa le azioni per spostare la foto."
+            "value" : "Scorri verso l’alto o il basso per regolare lo zoom; le azioni spostano la foto."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Deslize para cima ou para baixo para ajustar o zoom. Use as ações para mover a foto."
+            "value" : "Deslize para cima ou para baixo para ajustar o zoom; as ações movem a foto."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Deslize para cima ou para baixo para ajustar o zoom. Use as ações para mover a fotografia."
+            "value" : "Deslize para cima ou para baixo para ajustar o zoom; as ações movem a fotografia."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Yakınlaştırmak veya uzaklaştırmak için yukarı ya da aşağı kaydırın. Fotoğrafı taşımak için eylemleri kullanın."
+            "value" : "Yakınlaştırıp uzaklaştırmak için yukarı veya aşağı kaydırın; eylemler fotoğrafı taşır."
           }
         }
       }
