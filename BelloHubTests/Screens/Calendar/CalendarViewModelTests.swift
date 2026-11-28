@@ -77,7 +77,7 @@ struct CalendarViewModelTests {
         let nextWeek = makeVisit(clientID: world.ana.id, start: TestClock.date("2026-10-08 10:00"))
         try await world.appointments.book(nextWeek)
         #expect(await Wait.untilMain { model.appointments.map(\.id) == [nextWeek.id] })
-        model.goToToday(now: TestClock.now)
+        model.select(day: TestClock.now)
         #expect(model.selectedDay == TestClock.date("2026-10-01 00:00"))
         model.stopListening()
     }
@@ -282,7 +282,7 @@ struct CalendarViewModelTests {
         #expect(!model.isShowingToday(now: TestClock.now))
         model.mode = .week
         #expect(model.isShowingToday(now: TestClock.now), "Friday is in today's week")
-        model.goToToday(now: TestClock.now)
+        model.select(day: TestClock.now)
         #expect(model.selectedDay == TestClock.date("2026-10-01 00:00"))
     }
 }

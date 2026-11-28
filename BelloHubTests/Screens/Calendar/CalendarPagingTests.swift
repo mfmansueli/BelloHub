@@ -50,7 +50,10 @@ struct CalendarPagingTests {
         #expect(CalendarPaging.change(from: thursday, to: day("2026-10-04"), mode: .week, days: days) == .none)
         #expect(CalendarPaging.change(from: thursday, to: day("2026-10-05"), mode: .week, days: days)
             == .page(forward: true))
-        #expect(CalendarPaging.change(from: thursday, to: day("2026-09-21"), mode: .week, days: days) == .jump)
+        #expect(CalendarPaging.change(from: thursday, to: day("2026-09-21"), mode: .week, days: days)
+            == .page(forward: false))
+        // The Sunday that ends the week before that one is two pages away.
+        #expect(CalendarPaging.change(from: thursday, to: day("2026-09-20"), mode: .week, days: days) == .jump)
     }
 
     @Test("A day near the anchor keeps the pages; one at their edge or beyond them needs a new anchor")

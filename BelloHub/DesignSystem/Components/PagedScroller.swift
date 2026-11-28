@@ -10,8 +10,8 @@ import SwiftUI
 /// are drawn as they come into view. A vertical scroll inside a page never fights the horizontal swipe (each scroll
 /// view keeps to its own axis), and right-to-left languages lay the pages out from the right by themselves.
 /// `position` is the page at the middle of the view (setting it shows that page); `onSettle` hears the page a swipe
-/// came to rest on, once the finger is up and the page has stopped, so a swipe she takes back changes nothing. Generic: the caller
-/// gives the page ids and draws each page.
+/// came to rest on, once the finger is up and the page has stopped, so a swipe she takes back changes nothing.
+/// Generic: the caller gives the page ids and draws each page.
 struct PagedScroller<ID: Hashable, Page: View>: View {
     let pages: [ID]
     @Binding var position: ID?

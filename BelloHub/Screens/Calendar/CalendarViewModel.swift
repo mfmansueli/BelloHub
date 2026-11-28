@@ -70,8 +70,8 @@ final class CalendarViewModel {
     /// they were saved in another zone (`AvailabilitySettings.inTimeZone`).
     var availability: AvailabilitySettings { bookingSetup.availability.inTimeZone(days.calendar.timeZone) }
 
-    /// True until the visits of the shown day have arrived once.
-    var isLoading: Bool { !isLoaded(selectedDay) }
+    /// True until the visits of the shown page have arrived once; never while the calendar cannot open (the error).
+    var isLoading: Bool { errorMessage == nil && !isLoaded(selectedDay) }
 
     /// Whether the visits of the page showing `day` (that day, or its week in the week mode) have arrived.
     func isLoaded(_ day: Date) -> Bool {
