@@ -48,12 +48,12 @@ struct LanguageRegionTimeZoneTests {
             .timeZoneID == "Europe/Lisbon")
     }
 
-    @Test("A zone reads with its name and its city")
+    @Test("A zone reads with its name, and its city only beside another zone of that name (TimeZoneLabelTests)")
     func label() {
         let english = Locale(identifier: "en_US")
-        #expect(TimeZoneLabel.text("America/Sao_Paulo", locale: english).contains("Sao Paulo"))
-        #expect(TimeZoneLabel.text("America/New_York", locale: english).contains("New York"))
-        #expect(TimeZoneLabel.text("America/New_York", locale: english).contains("Eastern"))
+        let usa = ["America/New_York", "America/Chicago", "America/Detroit"]
+        #expect(TimeZoneLabel.text("America/Chicago", among: usa, locale: english) == "Central Time")
+        #expect(TimeZoneLabel.text("America/New_York", among: usa, locale: english) == "Eastern Time · New York")
     }
 
     @Test("Saving a new zone writes it to the profile and moves her stored hours to it; until then Back asks")
