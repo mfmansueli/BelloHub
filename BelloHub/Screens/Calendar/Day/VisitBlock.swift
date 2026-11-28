@@ -88,16 +88,19 @@ struct VisitBlock: View {
                 HStack(spacing: Spacing.xs) {
                     // The status rides on the wash and the bar, and on a shape where colour alone is not enough.
                     if showsSymbol { statusSymbol(style) }
+                    // The time comes first: the marks after it take what is left (Arabic once cut it to "11:0…").
                     Text(verbatim: text.span(appointment))
                         .font(Typography.footnoteStrong).foregroundStyle(style.foreground)
+                        .layoutPriority(1)
                     // D116: a timeline block has no room for the "Home visit" word, so its symbol (the chip's own,
                     // `StatusPalette.place`) stands after the time; the VoiceOver label says the word.
                     if appointment.isHomeVisit { homeVisitSymbol(style) }
-                    // "Remember" follows the time only where it fits whole: a narrow column (overlapping visits)
-                    // keeps the time and drops the mark, which VoiceOver still reads with the note.
+                    // "Remember" follows the time where the word fits whole; a narrow column (visits side by side)
+                    // shows its symbol; VoiceOver reads the note with the visit either way.
                     if reminder != nil {
                         ViewThatFits(in: .horizontal) {
                             RememberChip()
+                            RememberChip(isCompact: true)
                             Color.clear.frame(width: 0, height: 0)
                         }
                     }

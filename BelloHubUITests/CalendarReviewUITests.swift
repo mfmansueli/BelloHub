@@ -57,6 +57,13 @@ final class CalendarReviewUITests: XCTestCase {
                 app.chooseSegment("calendar.modePicker", index: 1)
                 _ = app.element("calendar.week.dayViewButton").waitToExist(timeout: 8)
                 save(app, "week-\(mode)-\(locale)")
+
+                // Tomorrow Camila comes alone: her block has room for "Remember", the note from her last visit.
+                app.chooseSegment("calendar.modePicker", index: 0)
+                app.swipeCalendar(forward: true, rightToLeft: locale == "ar")
+                _ = app.calendarVisits.firstMatch.waitToExist(timeout: 8)
+                app.swipeDown()
+                save(app, "day-remember-\(mode)-\(locale)")
                 app.terminate()
             }
         }
