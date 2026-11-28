@@ -35,7 +35,9 @@ struct ProductsContentView: View {
             .sheet(item: $editor) { mode in
                 ProductEditorSheet(mode: mode, viewModel: viewModel)
             }
-            .productDeletionDialog($pendingDeletion) { product in Task { await viewModel.delete(product) } }
+            .productDeletionDialog($pendingDeletion, anchor: .row) { product in
+                Task { await viewModel.delete(product) }
+            }
     }
 
     // MARK: - States
@@ -97,6 +99,7 @@ struct ProductsContentView: View {
             }
             ForEach(viewModel.products) { product in
                 ProductRow(product: product, onEdit: { editor = .edit(product) })
+                .confirmationRow(product.id)
                 .listRowBackground(Palette.surface)
                 .listRowInsets(EdgeInsets(top: 0, leading: Spacing.md, bottom: 0, trailing: Spacing.md))
                 .swipeActions(edge: .trailing, allowsFullSwipe: false) { deleteAction(product) }

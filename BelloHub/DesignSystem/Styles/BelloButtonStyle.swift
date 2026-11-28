@@ -133,6 +133,11 @@ extension BelloButtonStyle {
                 }
                 // A spinner a screen puts in the label itself takes the label color, never the fill's tint.
                 .tint(foreground)
+                // The system dims a disabled glass only through its own label color, which the measured color above
+                // replaces, so a disabled glass button kept full-ink words and looked tappable ("Use phone number
+                // instead" while Apple works). The same dimming as `SolidStyle`, `ChipStyle` and `TextStyle`; an
+                // inactive control is outside WCAG's contrast minimum.
+                .opacity(isEnabled ? 1 : 0.4)
         }
 
         private func tap() {

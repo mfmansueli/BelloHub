@@ -6,10 +6,13 @@
 import SwiftUI
 
 /// The buttons of a visit's detail, laid out as `AppointmentActionRules` says: one main button, a row of tiles and the
-/// text links under them. It decides nothing: it draws the layout it is given and reports the tap.
+/// text links under them. It decides nothing: it draws the layout it is given, reports the tap, and asks "Register
+/// the visit now?" when the screen says so after Mark completed.
 struct AppointmentActionsSection: View {
     let layout: AppointmentActionLayout
     let isWorking: Bool
+    @Binding var offersToRegister: Bool
+    let onRegisterNow: () -> Void
     let onAction: (AppointmentAction) -> Void
 
     var body: some View {
@@ -21,6 +24,16 @@ struct AppointmentActionsSection: View {
                 .buttonStyle(.belloPrimary)
                 .disabled(isWorking)
                 .accessibilityIdentifier("appointment.\(primary.rawValue)Button")
+                // Asked from the main button: a Mark completed tile is gone once the visit is completed, and this
+                // button stays in place and now reads Register visit, the step the question offers.
+                .anchoredConfirmation(Text("appointment.register.title"), isPresented: $offersToRegister) {
+                    Button(action: onRegisterNow) { Text("appointment.register.now") }
+                        .accessibilityIdentifier("appointment.registerNowButton")
+                    Button(role: .cancel) {} label: { Text("appointment.register.later") }
+                        .accessibilityIdentifier("appointment.registerLaterButton")
+                } message: {
+                    Text("appointment.register.message")
+                }
             }
             if !layout.quick.isEmpty { quickTiles }
             if !layout.secondary.isEmpty { secondaryLinks }

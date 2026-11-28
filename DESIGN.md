@@ -187,7 +187,7 @@ A Delete that asks first is `SwipeDeleteButton` on every list (swipe and its lon
 destructive role, because with the role the system list drops the row before her answer and a Cancel left the list
 without a row the data still had (the next update stopped the app; `DeleteSwipeCancelUITests`). A delete that removes
 at once (a client's preferences, suggested answers) keeps the role. `check-ui-patterns.py` rule 7 fails the role on a
-swipe that asks.
+swipe that asks. The question it raises opens from the row (`anchor: .row` and `confirmationRow`, rule 8).
 
 ### Icons (`Icon`)
 
@@ -376,8 +376,11 @@ only pick a level. No screen builds a button look by hand (no fonts, fills or ca
 | 4. Confirmation | `.belloDestructiveConfirm` | Prominent glass in `destructiveFill` (the system red deepened so white reads on it), white label | Only the final in-body confirmation (Delete account's last step) |
 
 - **States.** Normal, pressed, focused and disabled are the system's own glass states (disabled: the system's dimmed
-  glass). **Loading:** `.buttonLoading(isWorking)` puts a spinner in the label color inside the button, keeps its size
-  and color (it is not greyed out) and ignores taps; VoiceOver still reads the words. A spinner a screen puts in a label
+  glass, and the label at 40% like every other level, since the measured label color would otherwise stay full ink). **Loading:** `.buttonLoading(isWorking)` puts a spinner in the label color inside the button, keeps its size
+  and color (it is not greyed out) and ignores taps; VoiceOver still reads the words. It is the one busy state of the
+  app: on a shared row's button (`ListRowContent`: `MoreRow`, `ActionRow`) the spinner takes the chevron's place and
+  the row keeps its height. Any action that can take more than about 300 ms uses it on the button that started it,
+  and the screen keeps a second conflicting action from starting (its ViewModel's re-entrancy guard). A spinner a screen puts in a label
   itself takes the label color too. **Reduce Transparency:** every glass level becomes an opaque capsule (`SolidStyle`):
   `action`, `destructiveFill`, `HeroPalette.raised`, or `surface` with a `fieldBorder` edge for secondary and
   destructive (`-uiReduceTransparency` turns it on in DEBUG). **Increase Contrast:** the system adds the glass rim; the
@@ -393,18 +396,35 @@ only pick a level. No screen builds a button look by hand (no fonts, fills or ca
   system ✓, `Button(role: .confirm)` in `.confirmationAction`, as Apple's apps do in iOS 26. The system gives them
   their spoken names; identifiers and keyboard shortcuts are unchanged. Toolbar icon buttons are system glass, never a
   custom background. `SheetHeader` (sheets with no navigation bar) uses the round glass close button.
-- **Destructive actions always confirm** (a `confirmationDialog` or an alert; undoable ones may use an Undo toast), and
+- **Destructive actions always confirm** (a confirmation dialog or an alert; undoable ones may use an Undo toast), and
   every destructive item in a dialog, alert or menu has `role: .destructive`; a swipe Delete that asks first is
   `SwipeDeleteButton` (red fill, no role on the swipe, see "Swipe action fills").
+- **A question opens next to what asked (owner, 2026-11-28).** On iOS 26 a confirmation dialog is a popover whose
+  arrow points at the view it is attached to; on Account it sat on the `ScrollView` and "Sign out of Bello Hub?"
+  pointed at the middle of the screen. Every question is `anchoredConfirmation` (`DesignSystem/Components`), or a
+  `...Dialog` built on it (`deletionDialog`, `discardChangesDialog`, the per-item deletion dialogs), attached to the
+  control that asks: the button or row, the toolbar button, the ellipsis `Menu` when a menu item asks, the bar's own
+  button (`RequestAnswerBar`'s Decline), `SheetHeader`'s close button (`closeQuestion:`). A question raised by a
+  swipe, a long-press item or the edit-mode minus (their button is gone when it shows) is handed down to the list
+  with `anchor: .row` (or `.row(\Item.name)` for a list keyed by words), and each row marks itself with
+  `confirmationRow(id)`, so the arrow points at the row being deleted; `ChoiceListView` marks its rows by the option's
+  id. A question that follows an action (Register the visit now? after Mark completed) opens from the button she
+  tapped. `check-ui-patterns.py` rule 8 fails a `.confirmationDialog` outside `AnchoredConfirmation.swift`, a question
+  on a screen, list, card or stack, and a swipe-Delete list whose rows are not marked; `ConfirmationAnchorUITests`
+  (`assertAnchored`) checks Sign out, a client's Delete data, Language and region's Cancel and a Services swipe.
 - **Chips are choices, not actions:** `.belloChip(selected:)` keeps its capsule look.
 - **Sign in with Apple (D114):** one component, `AppleSignInButton` (`Screens/Shared/AppleSignIn/`): Apple's own
   `SignInWithAppleButton` (label, logo, localization and right to left stay the system's; white on the dark page,
   black on the light one, rebuilt when the appearance changes because Apple's button keeps the style it was created
   with; its edge is 3:1 or more against `bg` in every appearance) clipped to a capsule at `BelloButtonStyle.standardHeight` (52 pt, the primary glass height), so it sits in the
   button hierarchy as the screen's primary action. Welcome, Sign in, Session expired and Delete account use it
-  (`AppleSignInSection` adds the error line under it); no screen draws its own (`AppleSignInButtonTests`).
+  (`AppleSignInSection` adds the error line under it); no screen draws its own (`AppleSignInButtonTests`). Apple's
+  label cannot hold a spinner, so while the step it started works (Apple answered, the server has not yet)
+  `AppleSignInProgress` stands in its place: the same capsule, size and color (`AppleButtonPalette`: white on dark,
+  black on light) with a spinner in the button's ink at its center (21:1, `AppleSignInButtonTests`); nothing moves,
+  nothing can be tapped twice, and the other way in on the screen ("Use phone number instead", Send, "Not now") waits.
 - The Design Catalog's Buttons section shows every level enabled, disabled, loading, at the glove size and with Reduce
-  Transparency.
+  Transparency, and a shared row idle and loading.
 - **The booking pages use the same levels (D109):** `web/src/components/Button.tsx` (`Button`, `LinkButton`,
   `ExternalLink`, `buttonClass`) with the variants `primary`, `secondary`, `tertiary`, `link`, `destructive`,
   `destructiveConfirm` (and `hero` on the portal's hero); same tokens, same one-primary rule.
@@ -1120,7 +1140,9 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
 - **New appointment and Reschedule** (`SchedulingTimeSection`): the chips are the suggested times (her slot interval,
   the extra and processing time of each visit, the compact day); a "Show all times" text button
   (`<prefix>.showAllTimesButton`, rose text, 44 pt tall, VoiceOver hint) reveals the other free times in place and
-  closes again on another day. "Another time" (any minute, with warnings) is unchanged.
+  closes again on another day. "Another time" (any minute, with warnings) is unchanged. When the day picked with the
+  date picker has no free time left ("No free times this day", late in the evening or a full day), a "Next day" text
+  button (`<prefix>.nextDayButton`, same rose text style, 44 pt tall) moves to the next day (w5-qa4).
 - **New appointment confirmation** (`BookingConfirmationView`): upon saving an appointment booked by the professional,
   the sheet transitions to a confirmation screen showing `SuccessSeal`, full appointment details (client name, service,
   date, start/end time, duration, add-ons, guests, workplace address), a preview of the ready-to-send confirmation

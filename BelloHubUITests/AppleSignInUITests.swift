@@ -13,6 +13,35 @@ final class AppleSignInUITests: XCTestCase {
         continueAfterFailure = false
     }
 
+    /// Apple answered, the server has not yet (3 s here, `-uiSlowAuth`): the capsule stays where it was, in its own
+    /// color, with a spinner inside, so she sees it working and cannot tap twice; the phone way in waits; the setup
+    /// opens when the sign-in ends. Dark and light.
+    func testTheAppleButtonShowsItIsWorkingUntilTheSignInEnds() {
+        for appearance in ["dark", "light"] {
+            let app = XCUIApplication.launchedForUITests(
+                arguments: ["-uiSlowAuth"] + (appearance == "dark" ? ["-uiDark"] : [])
+            )
+            // The Apple control and its UI-test overlay share the identifier (`UITestAppleOverlay`).
+            let button = app.buttons["signIn.appleButton"].firstMatch
+            XCTAssertTrue(button.waitToExist(timeout: 5))
+            let before = button.frame
+
+            app.createAccountWithApple()
+
+            let working = app.element("signIn.appleButton.progress")
+            XCTAssertTrue(working.waitToExist(timeout: 1), "no busy state (\(appearance))")
+            XCTAssertFalse(button.exists, "the button can be tapped again while it works")
+            let frame = working.frame
+            XCTAssertEqual(frame.minY, before.minY, accuracy: 1, "the capsule moved (\(appearance))")
+            XCTAssertEqual(frame.height, before.height, accuracy: 1, "the capsule changed height (\(appearance))")
+            XCTAssertEqual(frame.width, before.width, accuracy: 1, "the capsule changed width (\(appearance))")
+            XCTAssertFalse(app.buttons["welcome.phoneButton"].isEnabled, "the phone way in races the Apple sign-in")
+            keepScreenshot(app, named: "appleSignIn-working-\(appearance)")
+            XCTAssertTrue(app.staticTexts["onboarding.about.title"].waitToExist(timeout: 10))
+            app.terminate()
+        }
+    }
+
     func testAppleSignInPrefillsTheNameAndReachesHome() {
         let app = XCUIApplication.launchedForUITests()
 

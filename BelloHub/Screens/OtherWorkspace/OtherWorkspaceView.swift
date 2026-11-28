@@ -43,15 +43,6 @@ struct OtherWorkspaceView: View {
         }
         .background(Palette.bg)
         .safeAreaInset(edge: .bottom) { actions }
-        .confirmationDialog(
-            Text("otherWorkspace.erase.confirmTitle"), isPresented: $viewModel.isConfirmingErase,
-            titleVisibility: .visible
-        ) {
-            Button(role: .destructive, action: viewModel.erase) { Text("otherWorkspace.erase.confirm") }
-                .accessibilityIdentifier("otherWorkspace.eraseConfirmButton")
-        } message: {
-            Text("otherWorkspace.erase.confirmMessage")
-        }
     }
 
     // MARK: - Parts
@@ -65,7 +56,15 @@ struct OtherWorkspaceView: View {
             Button(role: .destructive, action: viewModel.askToErase) { Text("otherWorkspace.erase") }
                 .buttonStyle(.belloDestructive)
                 .buttonLoading(viewModel.isErasing)
-            .accessibilityIdentifier("otherWorkspace.eraseButton")
+                .accessibilityIdentifier("otherWorkspace.eraseButton")
+                .anchoredConfirmation(
+                    Text("otherWorkspace.erase.confirmTitle"), isPresented: $viewModel.isConfirmingErase
+                ) {
+                    Button(role: .destructive, action: viewModel.erase) { Text("otherWorkspace.erase.confirm") }
+                        .accessibilityIdentifier("otherWorkspace.eraseConfirmButton")
+                } message: {
+                    Text("otherWorkspace.erase.confirmMessage")
+                }
         }
         .padding(.horizontal, Spacing.gutter)
         .padding(.vertical, Spacing.md)

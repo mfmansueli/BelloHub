@@ -63,20 +63,20 @@ struct QuickReplyEditorSheet: View {
                     Button(role: .close) { if hasChanges { asksDiscard = true } else { dismiss() } }
                         .accessibilityIdentifier("quickReplyEditor.closeButton")
                         .keyboardShortcut(.cancelAction)
+                        .discardChangesDialog(
+                            isPresented: $asksDiscard, identifier: "quickReplyEditor.discardButton",
+                            onDiscard: { dismiss() }
+                        )
                 }
             }
             .safeAreaInset(edge: .bottom) { saveButton }
             .onChange(of: text) { _, _ in justSaved = false }
             .onChange(of: title) { _, _ in justSaved = false }
             .onDisappear { viewModel.dismissSaveError() }
-            .quickReplyDeletionDialog($pendingDeletion) { _ in delete() }
         }
         .presentationDetents([.large])
         .presentationBackground(Palette.bg)
-        .discardChangesDialog(
-            isPresented: $asksDiscard, hasChanges: hasChanges, identifier: "quickReplyEditor.discardButton",
-            onDiscard: { dismiss() }
-        )
+        .interactiveDismissDisabled(hasChanges)
     }
 
     // MARK: - Parts
@@ -150,6 +150,7 @@ struct QuickReplyEditorSheet: View {
             Button { pendingDeletion = current } label: { Text("quickReplies.editor.delete") }
                 .buttonStyle(.belloDestructive)
                 .accessibilityIdentifier("quickReplyEditor.deleteButton")
+                .quickReplyDeletionDialog($pendingDeletion) { _ in delete() }
         }
     }
 

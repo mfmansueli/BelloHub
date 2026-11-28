@@ -61,6 +61,10 @@ struct FieldEditorSheet: View {
                     Button(role: .cancel, action: cancel)
                         .accessibilityIdentifier("fieldEditor.cancelButton")
                         .keyboardShortcut(.cancelAction)
+                        .discardChangesDialog(
+                            isPresented: $asksDiscard, identifier: "fieldEditor.discardButton",
+                            onDiscard: { dismiss() }
+                        )
                 }
             }
             .safeAreaInset(edge: .bottom) { saveButton }
@@ -69,11 +73,7 @@ struct FieldEditorSheet: View {
         }
         .presentationDetents([.large])
         .presentationBackground(Palette.bg)
-        .discardChangesDialog(
-            isPresented: $asksDiscard, hasChanges: draft != initialDraft, identifier: "fieldEditor.discardButton",
-            onDiscard: { dismiss() }
-        )
-        .fieldDeletionDialog($pendingDeletion, name: viewModel.name(of:), onConfirm: delete)
+        .interactiveDismissDisabled(draft != initialDraft)
     }
 
     // MARK: - Parts
@@ -144,6 +144,7 @@ struct FieldEditorSheet: View {
             .buttonStyle(.belloDestructive)
             .padding(.top, Spacing.sm)
             .accessibilityIdentifier("fieldEditor.deleteButton")
+            .fieldDeletionDialog($pendingDeletion, name: viewModel.name(of:), onConfirm: delete)
     }
 
     private var saveButton: some View {

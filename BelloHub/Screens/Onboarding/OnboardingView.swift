@@ -35,16 +35,6 @@ struct OnboardingView: View {
         }
         .background(Palette.bg)
         .animation(policy.allowsFade ? Motion.ease(Motion.Duration.fade) : nil, value: viewModel.step)
-        .confirmationDialog(
-            Text(viewModel.signInMethod == .apple ? "onb.leave.apple.title" : "onb.leave.phone.title"),
-            isPresented: $confirmsLeave, titleVisibility: .visible
-        ) {
-            Button(role: .destructive, action: onExit) { Text("more.signOut") }
-                .accessibilityIdentifier("onboarding.leaveConfirmButton")
-            Button(role: .cancel) {} label: { Text("common.cancel") }
-        } message: {
-            Text("onb.leave.message")
-        }
     }
 
     // MARK: - Header
@@ -67,6 +57,16 @@ struct OnboardingView: View {
             .accessibilityLabel(Text("common.back"))
             .accessibilityShowsLargeContentViewer()
             .accessibilityIdentifier("onboarding.backButton")
+            .anchoredConfirmation(
+                Text(viewModel.signInMethod == .apple ? "onb.leave.apple.title" : "onb.leave.phone.title"),
+                isPresented: $confirmsLeave
+            ) {
+                Button(role: .destructive, action: onExit) { Text("more.signOut") }
+                    .accessibilityIdentifier("onboarding.leaveConfirmButton")
+                Button(role: .cancel) {} label: { Text("common.cancel") }
+            } message: {
+                Text("onb.leave.message")
+            }
             // Ready has a Back too (ENTRY-07), but no place in the bar: the four counted steps are done.
             if let position = viewModel.step.progressPosition {
                 StepProgressBar(current: position, total: OnboardingStep.counted.count)

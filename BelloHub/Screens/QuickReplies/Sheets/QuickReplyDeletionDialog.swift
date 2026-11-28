@@ -10,11 +10,13 @@ import SwiftUI
 /// offered for deletion; it can only go back to the original.
 private struct QuickReplyDeletionDialog: ViewModifier {
     @Binding var reply: QuickReply?
+    let anchor: ConfirmationAnchor
     let onConfirm: (QuickReply) -> Void
 
     func body(content: Content) -> some View {
         content.deletionDialog(
             $reply,
+            anchor: anchor,
             title: { _ in Text("quickReplies.editor.deleteTitle") },
             message: { _ in Text("quickReplies.editor.deleteMessage") },
             confirm: DeletionConfirm(
@@ -27,9 +29,10 @@ private struct QuickReplyDeletionDialog: ViewModifier {
 
 extension View {
     /// Asks before deleting `reply` (set it to a reply to present the dialog); calls `onConfirm` when she agrees.
+    /// `anchor`: as `deletionDialog`'s.
     func quickReplyDeletionDialog(
-        _ reply: Binding<QuickReply?>, onConfirm: @escaping (QuickReply) -> Void
+        _ reply: Binding<QuickReply?>, anchor: ConfirmationAnchor = .control, onConfirm: @escaping (QuickReply) -> Void
     ) -> some View {
-        modifier(QuickReplyDeletionDialog(reply: reply, onConfirm: onConfirm))
+        modifier(QuickReplyDeletionDialog(reply: reply, anchor: anchor, onConfirm: onConfirm))
     }
 }

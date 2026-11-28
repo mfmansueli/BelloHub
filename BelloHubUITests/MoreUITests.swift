@@ -112,7 +112,7 @@ final class MoreUITests: XCTestCase {
         let oily = app.element("recordTemplate.answers.row.Oily")
         XCTAssertTrue(oily.waitToExist(timeout: 5), "the profession's answers")
         oily.swipeLeft()
-        app.buttons.matching(NSPredicate(format: "label == 'Delete'")).firstMatch.tap()
+        app.tapButton("recordTemplate.answers.removeAction.Oily")
         XCTAssertTrue(waitForNonExistence(oily))
         app.tapButton("recordTemplate.answers.save")
 

@@ -64,6 +64,9 @@ struct TagEditorSheet: View {
                     Button(role: .cancel) { if hasChanges { asksDiscard = true } else { dismiss() } }
                         .accessibilityIdentifier("tagEditor.cancelButton")
                         .keyboardShortcut(.cancelAction)
+                        .discardChangesDialog(
+                            isPresented: $asksDiscard, identifier: "tagEditor.discardButton", onDiscard: { dismiss() }
+                        )
                 }
             }
             .safeAreaInset(edge: .bottom) { saveButton }
@@ -77,13 +80,7 @@ struct TagEditorSheet: View {
         // 2026-11-27).
         .presentationDetents([.large])
         .presentationBackground(Palette.bg)
-        .discardChangesDialog(
-            isPresented: $asksDiscard, hasChanges: hasChanges, identifier: "tagEditor.discardButton",
-            onDiscard: { dismiss() }
-        )
-        .tagDeletionDialog(
-            $pendingDeletion, clientCount: viewModel.clientCount(for:), onConfirm: delete
-        )
+        .interactiveDismissDisabled(hasChanges)
     }
 
     // MARK: - Parts
@@ -135,6 +132,7 @@ struct TagEditorSheet: View {
             .buttonStyle(.belloDestructive)
             .padding(.top, Spacing.sm)
             .accessibilityIdentifier("tagEditor.deleteButton")
+            .tagDeletionDialog($pendingDeletion, clientCount: viewModel.clientCount(for:), onConfirm: delete)
     }
 
     private var saveButton: some View {

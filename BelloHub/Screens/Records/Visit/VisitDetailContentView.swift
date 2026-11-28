@@ -55,14 +55,6 @@ struct VisitDetailContentView: View {
                 }
             }
             .sheet(isPresented: $isSettingDay) { VisitDaySheet(viewModel: viewModel).toastHost(inPresentation: true) }
-            .confirmationDialog(
-                Text("visitDetail.linkBooking.title"), isPresented: $isLinkingBooking, titleVisibility: .visible
-            ) {
-                ForEach(viewModel.bookingCandidates) { booking in
-                    Button(bookingLabel(booking)) { Task { await viewModel.linkBooking(booking) } }
-                        .accessibilityIdentifier("visitDetail.linkBooking.\(booking.id.uuidString)")
-                }
-            }
             .sheet(item: $comparing) { pair in
                 PhotoCompareSheet(first: pair.first, second: pair.second, formatters: formatters,
                                   load: viewModel.fullPhoto(for:))
@@ -220,6 +212,14 @@ struct VisitDetailContentView: View {
         // Voice Control: the name as VoiceOver says it, then the short word she is likely to say (P4).
         .accessibilityInputLabels([Text("clientRecord.menu.label"), Text("voiceControl.more")])
         .accessibilityIdentifier("visitDetail.menu")
+        // On the menu, not its item: the item is gone once the menu closes, so the question opens from the button
+        // she opened the menu with.
+        .anchoredConfirmation(Text("visitDetail.linkBooking.title"), isPresented: $isLinkingBooking) {
+            ForEach(viewModel.bookingCandidates) { booking in
+                Button(bookingLabel(booking)) { Task { await viewModel.linkBooking(booking) } }
+                    .accessibilityIdentifier("visitDetail.linkBooking.\(booking.id.uuidString)")
+            }
+        }
     }
 
     // MARK: - Actions

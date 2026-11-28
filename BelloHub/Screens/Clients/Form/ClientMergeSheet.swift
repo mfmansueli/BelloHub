@@ -45,15 +45,6 @@ struct ClientMergeSheet: View {
         .presentationDetents([.large])
         .presentationBackground(Palette.bg)
         .task { await viewModel.load() }
-        .confirmationDialog(
-            confirmTitle, isPresented: chosenShown, titleVisibility: .visible, presenting: viewModel.chosen
-        ) { other in
-            Button(role: .destructive) { viewModel.merge(other) } label: { Text("clientMerge.confirm") }
-                .accessibilityIdentifier("clientMerge.confirmButton")
-            Button(role: .cancel) {} label: { Text("common.cancel") }
-        } message: { other in
-            Text(confirmMessage(other))
-        }
         .alert(Text("clientForm.error.title"), isPresented: errorShown) {
             Button(role: .cancel) { viewModel.dismissError() } label: { Text("common.close") }
         } message: {
@@ -96,6 +87,7 @@ struct ClientMergeSheet: View {
                     Button { viewModel.chosen = client } label: { row(client) }
                         .listRowBackground(Palette.surface)
                         .accessibilityIdentifier("clientMerge.row.\(client.id.uuidString)")
+                        .confirmationRow(client.id)
                 }
             } header: {
                 Text(intro)
@@ -107,6 +99,14 @@ struct ClientMergeSheet: View {
         }
         .listStyle(.insetGrouped)
         .scrollContentBackground(.hidden)
+        // Every row can pick, so the question opens from the row she picked.
+        .anchoredConfirmation(confirmTitle, item: plainChoice, anchor: .row) { other in
+            Button(role: .destructive) { viewModel.merge(other) } label: { Text("clientMerge.confirm") }
+                .accessibilityIdentifier("clientMerge.confirmButton")
+            Button(role: .cancel) {} label: { Text("common.cancel") }
+        } message: { other in
+            Text(confirmMessage(other))
+        }
         .searchable(text: $viewModel.searchText, prompt: Text("clientMerge.search"))
         .accessibilityIdentifier("clientMerge.list")
     }
@@ -154,11 +154,11 @@ struct ClientMergeSheet: View {
         ).localized(in: locale)
     }
 
-    /// The plain confirmation: nothing to choose between the two profiles.
-    private var chosenShown: Binding<Bool> {
+    /// The profile she picked, for the plain confirmation: nothing to choose between the two profiles.
+    private var plainChoice: Binding<Client?> {
         Binding(
-            get: { viewModel.chosen != nil && viewModel.conflicts.isEmpty },
-            set: { if !$0 { viewModel.chosen = nil } }
+            get: { viewModel.conflicts.isEmpty ? viewModel.chosen : nil },
+            set: { if $0 == nil { viewModel.chosen = nil } }
         )
     }
 

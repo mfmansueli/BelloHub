@@ -72,6 +72,10 @@ enum DefaultsKey {
     /// keys on purpose: an app killed before the session ended finds it at launch and signs out instead of opening the
     /// onboarding for an account that no longer exists (ENTRY-ACCOUNT-09). Removed at sign-out.
     static let deletedAccountUserID = "account.deletedUserID"
+    /// The user id whose sign-out is still finishing (`SessionService.signOut`): the app already left her session, the
+    /// provider still holds it for her last call to the server. A launch that finds it (the app was closed in between)
+    /// ends the provider's session instead of opening hers again. Removed once the sign-out finished.
+    static let endingSessionUserID = "session.endingUserID"
     /// Prefix of the per-user queue of writes waiting for the server (`OutboundQueue`, JSON): `<prefix>.<userID>`.
     static let outboundQueue = "inbox.outbound"
     /// Prefix of the per-user `InboxSnapshot` (`BookingSyncService`, JSON): `<prefix>.<userID>`.

@@ -94,7 +94,7 @@ struct RootView: View {
         _model = State(initialValue: RootViewModel(
             session: dependencies.session, appLock: dependencies.appLock, keyManager: dependencies.keyManager,
             profile: dependencies.profile, vault: dependencies.vault,
-            beforeSignOut: { await dependencies.inbox.push.unregisterBeforeSignOut(userID: $0) }
+            farewell: { dependencies.signOutFarewell(userID: $0) }
         ))
         self.regions = regions
     }
@@ -311,13 +311,13 @@ extension RootView {
                     slugCheck: { [publishing] in try await publishing.repository.isSlugAvailable($0) },
                     toasts: toasts, iCloudSync: { [sync = dependencies.sync] in sync.status.syncsWithAccount },
                     onBookingSetupNotSaved: model.noteBookingSetupNotSaved, onFinished: model.didFinishSetup,
-                    onExit: { Task { await model.signOut() } }
+                    onExit: { model.signOut() }
                 )
             case .locked:
-                LockedView(onSignOut: { Task { await model.signOut() } })
+                LockedView(onSignOut: { model.signOut() })
             case .otherWorkspace:
                 OtherWorkspaceView(
-                    account: account, onUseAnotherAppleID: { Task { await model.signOut() } },
+                    account: account, onUseAnotherAppleID: { model.signOut() },
                     onErased: { await model.didEraseOtherWorkspace() }
                 )
             case .app:
@@ -333,7 +333,7 @@ extension RootView {
     /// The Locked screen in the cover's own window: the environment of this tree does not reach it, so it gets what
     /// it reads, its own toast host and the same language, type and test settings.
     private var lockedOverApp: some View {
-        LockedView(onSignOut: { Task { await model.signOut() } })
+        LockedView(onSignOut: { model.signOut() })
             .toastHost()
             .environment(toasts).environment(appLock).environment(recoveryKey).environment(bookingSync)
             .environment(session).environment(\.scenePhase, scenePhase)
@@ -360,7 +360,7 @@ extension RootView {
     /// names, toolbars) change with the content; `MainNavigation` keeps the tab and the More stack, so she stays where
     /// she was.
     private var mainView: some View {
-        MainView(onSignOut: { Task { await model.signOut() } })
+        MainView(onSignOut: { model.signOut() })
             .id(language.localization)
             .sheet(isPresented: expiryPromptPresented) {
                 SessionExpiredSheet(session: session, toasts: toasts, onNotNow: session.dismissExpiryPrompt)

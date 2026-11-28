@@ -81,6 +81,11 @@ struct NewAppointmentContent: View {
                     Button(role: viewModel.didBook ? .close : .cancel, action: cancel)
                         .accessibilityIdentifier(cancelID)
                         .keyboardShortcut(.cancelAction)
+                        // W10: a half-filled form asks before it is dropped, as every editor does.
+                        .discardChangesDialog(
+                            isPresented: $asksDiscard, identifier: "newAppointment.discardButton",
+                            onDiscard: { dismiss() }
+                        )
                 }
             }
             .task { await viewModel.loadAsync() }
@@ -97,11 +102,7 @@ struct NewAppointmentContent: View {
         }
         .presentationDetents([.large])
         .presentationBackground(Palette.bg)
-        // W10: a half-filled form asks before it is dropped, as every editor does.
-        .discardChangesDialog(
-            isPresented: $asksDiscard, hasChanges: viewModel.hasUnsavedChoices,
-            identifier: "newAppointment.discardButton", onDiscard: { dismiss() }
-        )
+        .interactiveDismissDisabled(viewModel.hasUnsavedChoices)
     }
 
     private func cancel() {

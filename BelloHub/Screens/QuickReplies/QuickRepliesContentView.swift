@@ -55,6 +55,7 @@ struct QuickRepliesContentView: View {
                         .listRowInsets(rowInsets)
                         .accessibilityHint(Text("quickReplies.row.hint"))
                         .accessibilityIdentifier("quickReplies.row.\(reply.id.uuidString)")
+                        .confirmationRow(reply.id)
                         // Only her own replies can go; a built-in one goes back to the original in its sheet. The
                         // swipe's twin is in the long-press menu (AX-M).
                         .swipeActions(edge: .trailing, allowsFullSwipe: false) { deleteAction(reply) }
@@ -84,7 +85,7 @@ struct QuickRepliesContentView: View {
         .sheet(item: $editor) { mode in
             QuickReplyEditorSheet(mode: mode, viewModel: viewModel)
         }
-        .quickReplyDeletionDialog($pendingDeletion) { reply in Task { await viewModel.delete(reply) } }
+        .quickReplyDeletionDialog($pendingDeletion, anchor: .row) { reply in Task { await viewModel.delete(reply) } }
     }
 
     @ViewBuilder

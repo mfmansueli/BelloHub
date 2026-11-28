@@ -10,19 +10,19 @@ import SwiftUI
 /// action safe to confirm.
 private struct TagDeletionDialog: ViewModifier {
     @Binding var tag: Tag?
+    let anchor: ConfirmationAnchor
     let clientCount: (Tag) -> Int?
     let onConfirm: (Tag) -> Void
 
     @Environment(\.locale) private var locale
 
     func body(content: Content) -> some View {
-        content.confirmationDialog(
+        content.anchoredConfirmation(
             Text(LocalizedStringResource(
                 "tags.delete.title", defaultValue: "Delete “\(tag?.name ?? "")”?"
             ).localized(in: locale)),
-            isPresented: Binding(get: { tag != nil }, set: { if !$0 { tag = nil } }),
-            titleVisibility: .visible,
-            presenting: tag
+            item: $tag,
+            anchor: anchor
         ) { tag in
             Button(role: .destructive) { onConfirm(tag) } label: { Text("tags.delete.confirm") }
                 .accessibilityIdentifier("tags.deleteConfirmButton")
@@ -49,9 +49,11 @@ private struct TagDeletionDialog: ViewModifier {
 
 extension View {
     /// Asks before deleting `tag` (set it to a tag to present the dialog); calls `onConfirm` when she agrees.
+    /// `anchor`: as `deletionDialog`'s.
     func tagDeletionDialog(
-        _ tag: Binding<Tag?>, clientCount: @escaping (Tag) -> Int?, onConfirm: @escaping (Tag) -> Void
+        _ tag: Binding<Tag?>, anchor: ConfirmationAnchor = .control, clientCount: @escaping (Tag) -> Int?,
+        onConfirm: @escaping (Tag) -> Void
     ) -> some View {
-        modifier(TagDeletionDialog(tag: tag, clientCount: clientCount, onConfirm: onConfirm))
+        modifier(TagDeletionDialog(tag: tag, anchor: anchor, clientCount: clientCount, onConfirm: onConfirm))
     }
 }

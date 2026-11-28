@@ -11,6 +11,7 @@ import SwiftUI
 /// modifier rather than `deletionDialog`, because a category is a name, not an `Identifiable` item.
 private struct ServiceCategoryDeletionDialog: ViewModifier {
     @Binding var category: String?
+    let anchor: ConfirmationAnchor
     let serviceCount: (String) -> Int
     let identifier: String
     let onConfirm: (String) -> Void
@@ -18,18 +19,22 @@ private struct ServiceCategoryDeletionDialog: ViewModifier {
     @Environment(\.locale) private var locale
 
     func body(content: Content) -> some View {
-        content.confirmationDialog(
+        content.anchoredConfirmation(
             category.map(title) ?? Text(verbatim: ""),
-            isPresented: Binding(get: { category != nil }, set: { if !$0 { category = nil } }),
-            titleVisibility: .visible,
-            presenting: category
-        ) { category in
-            Button(role: .destructive) { onConfirm(category) } label: { Text("services.category.delete.confirm") }
+            item: Binding(get: { category.map(Name.init) }, set: { category = $0?.id }),
+            anchor: anchor
+        ) { name in
+            Button(role: .destructive) { onConfirm(name.id) } label: { Text("services.category.delete.confirm") }
                 .accessibilityIdentifier(identifier)
             Button(role: .cancel) {} label: { Text("common.cancel") }
-        } message: { category in
-            message(count: serviceCount(category))
+        } message: { name in
+            message(count: serviceCount(name.id))
         }
+    }
+
+    /// A category is its name; the shared question asks about an `Identifiable` item.
+    private struct Name: Identifiable {
+        let id: String
     }
 
     private func title(_ category: String) -> Text {
@@ -49,13 +54,14 @@ private struct ServiceCategoryDeletionDialog: ViewModifier {
 
 extension View {
     /// Asks before deleting `category` (set it to present the dialog); `serviceCount` says how many services are in
-    /// it, `identifier` names the destructive button, `onConfirm` runs when she agrees.
+    /// it, `identifier` names the destructive button, `onConfirm` runs when she agrees. `anchor`: as
+    /// `deletionDialog`'s.
     func serviceCategoryDeletionDialog(
-        _ category: Binding<String?>, serviceCount: @escaping (String) -> Int, identifier: String,
-        onConfirm: @escaping (String) -> Void
+        _ category: Binding<String?>, anchor: ConfirmationAnchor = .control, serviceCount: @escaping (String) -> Int,
+        identifier: String, onConfirm: @escaping (String) -> Void
     ) -> some View {
         modifier(ServiceCategoryDeletionDialog(
-            category: category, serviceCount: serviceCount, identifier: identifier, onConfirm: onConfirm
+            category: category, anchor: anchor, serviceCount: serviceCount, identifier: identifier, onConfirm: onConfirm
         ))
     }
 }

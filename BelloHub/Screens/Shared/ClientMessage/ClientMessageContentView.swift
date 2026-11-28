@@ -155,9 +155,7 @@ struct ClientMessageContentView: View {
             .buttonStyle(.belloSecondary)
             .disabled(viewModel.isWorking)
             .accessibilityIdentifier("clientMessage.paused.liftButton")
-            .confirmationDialog(
-                Text("noShowHistory.reset.confirmTitle"), isPresented: $confirmsLift, titleVisibility: .visible
-            ) {
+            .anchoredConfirmation(Text("noShowHistory.reset.confirmTitle"), isPresented: $confirmsLift) {
                 Button { viewModel.liftPause() } label: { Text("noShowHistory.reset.confirm") }
                     .accessibilityIdentifier("clientMessage.paused.liftConfirmButton")
                 Button(role: .cancel) {} label: { Text("common.cancel") }

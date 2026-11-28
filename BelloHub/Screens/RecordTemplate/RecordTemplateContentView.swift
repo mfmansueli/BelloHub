@@ -57,7 +57,7 @@ struct RecordTemplateContentView: View {
                 )
             }
             .fieldDeletionDialog(
-                $pendingDeletion, name: viewModel.name(of:),
+                $pendingDeletion, anchor: .row, name: viewModel.name(of:),
                 onConfirm: { field in Task { await viewModel.deleteField(field.key) } }
             )
     }
@@ -203,6 +203,7 @@ struct RecordTemplateContentView: View {
                     isOn: Binding(get: { field.isOn }, set: { viewModel.setField(field.key, on: $0) }),
                     onEdit: { editor = .edit(field) }
                 )
+                .confirmationRow(field.id)
                 .listRowBackground(Palette.surface)
                 .listRowInsets(EdgeInsets())
                 // Her own written field's answers too: what she saved with "Save to reuse" on a visit lives there.

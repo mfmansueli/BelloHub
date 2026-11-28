@@ -34,17 +34,6 @@ struct BookingRequestContentView: View {
             .sheet(isPresented: $viewModel.isPaywallPresented, onDismiss: viewModel.paywallClosed) { PaywallSheet() }
             .onChange(of: viewModel.hasActivePlan) { viewModel.planChanged() }
             .agendaSheet(item: $agendaSheet)
-            .confirmationDialog(
-                Text(declineTitle), isPresented: $viewModel.confirmsDecline, titleVisibility: .visible
-            ) {
-                Button(role: .destructive, action: viewModel.decline) { Text("inbox.decline") }
-                    .accessibilityIdentifier("bookingRequest.declineConfirmButton")
-                Button(action: viewModel.suggestInsteadOfDeclining) { Text("bookingRequest.decline.suggestInstead") }
-                    .accessibilityIdentifier("bookingRequest.declineSuggestButton")
-                Button(role: .cancel) {} label: { Text("common.cancel") }
-            } message: {
-                Text(declineMessage)
-            }
             .sheet(isPresented: $viewModel.isSuggestSheetPresented) {
                 SuggestTimeSheet(
                     viewModel: viewModel, clientName: viewModel.booking?.client.name ?? "",
@@ -114,12 +103,26 @@ struct BookingRequestContentView: View {
             .padding(.horizontal, Spacing.gutter)
             .padding(.bottom, Spacing.lg)
         }
-        .safeAreaInset(edge: .bottom) {
-            if viewModel.phase.canAnswer {
-                RequestAnswerBar(
-                    primaryTitle: Text("bookingRequest.approve"), identifierPrefix: "bookingRequest",
-                    onDecline: viewModel.askToDecline, onAccept: viewModel.approve
-                )
+        .safeAreaInset(edge: .bottom) { answerBar }
+    }
+
+    /// Approve and Decline while the request can be answered. The question goes on the bar's Decline button, so it
+    /// opens from Decline, not from the whole bar.
+    @ViewBuilder
+    private var answerBar: some View {
+        if viewModel.phase.canAnswer {
+            RequestAnswerBar(
+                primaryTitle: Text("bookingRequest.approve"), identifierPrefix: "bookingRequest",
+                onDecline: viewModel.askToDecline, onAccept: viewModel.approve,
+                declineTitle: Text(declineTitle), confirmsDecline: $viewModel.confirmsDecline
+            ) {
+                Button(role: .destructive, action: viewModel.decline) { Text("inbox.decline") }
+                    .accessibilityIdentifier("bookingRequest.declineConfirmButton")
+                Button(action: viewModel.suggestInsteadOfDeclining) { Text("bookingRequest.decline.suggestInstead") }
+                    .accessibilityIdentifier("bookingRequest.declineSuggestButton")
+                Button(role: .cancel) {} label: { Text("common.cancel") }
+            } declineMessage: {
+                Text(declineMessage)
             }
         }
     }

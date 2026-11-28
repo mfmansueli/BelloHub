@@ -47,6 +47,10 @@ struct ClientKnowledgeView: View {
                     Button(role: .cancel, action: cancel)
                         .accessibilityIdentifier("clientKnowledge.cancelButton")
                         .keyboardShortcut(.cancelAction)
+                        .discardChangesDialog(
+                            isPresented: $confirmsDiscard, identifier: "clientKnowledge.discardButton",
+                            onDiscard: { dismiss() }
+                        )
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button(role: .confirm) { viewModel.done() }
@@ -60,13 +64,6 @@ struct ClientKnowledgeView: View {
             .navigationDestination(item: $choosing) { section in
                 // The lists above are held in edit mode; the pushed list is a plain list of rows to tick.
                 choiceList(for: section).environment(\.editMode, .constant(.inactive))
-            }
-            .confirmationDialog(
-                Text("clientForm.discard.title"), isPresented: $confirmsDiscard, titleVisibility: .visible
-            ) {
-                Button(role: .destructive) { dismiss() } label: { Text("clientForm.discard.confirm") }
-                    .accessibilityIdentifier("clientKnowledge.discardButton")
-                Button(role: .cancel) {} label: { Text("clientForm.discard.keep") }
             }
             .alert(Text("clientForm.error.title"), isPresented: saveErrorShown) {
                 Button(role: .cancel) { viewModel.dismissError() } label: { Text("common.close") }

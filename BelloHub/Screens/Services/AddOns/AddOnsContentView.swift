@@ -45,7 +45,7 @@ struct AddOnsContentView: View {
                 AddOnEditorSheet(mode: mode, viewModel: viewModel, formatters: formatters)
             }
             .addOnDeletionDialog(
-                $pendingDeletion, identifier: "addOns.deleteConfirmButton",
+                $pendingDeletion, anchor: .row, identifier: "addOns.deleteConfirmButton",
                 onConfirm: { addOn in Task { await viewModel.delete(addOn) } }
             )
     }
@@ -140,6 +140,7 @@ struct AddOnsContentView: View {
                     addOn: addOn, formatters: formatters, onEdit: { editor = .edit(addOn) },
                     onToggle: { viewModel.setOffered($0, for: addOn) }
                 )
+                .confirmationRow(addOn.id)
                 .listRowBackground(Palette.surface)
                 .listRowInsets(EdgeInsets(top: 0, leading: Spacing.md, bottom: 0, trailing: Spacing.md))
                 .swipeActions(edge: .trailing, allowsFullSwipe: false) { deleteAction(addOn) }

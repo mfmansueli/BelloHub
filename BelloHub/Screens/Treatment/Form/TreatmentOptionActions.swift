@@ -46,7 +46,8 @@ struct TreatmentOptionActions: ViewModifier {
             .sheet(item: $productEditor, onDismiss: productsChanged) { mode in
                 if let products { ProductEditorSheet(mode: mode, viewModel: products) }
             }
-            .productDeletionDialog($productDeletion, onConfirm: deleteProduct)
+            // The list's rows are keyed by the option's words, so each question finds its row by name.
+            .productDeletionDialog($productDeletion, anchor: .row(\Product.name), onConfirm: deleteProduct)
             .savedOptionEditing(
                 savedWords, renaming: $renaming, deleting: $savedDeletion,
                 onRenamed: { option, name in
@@ -62,7 +63,10 @@ struct TreatmentOptionActions: ViewModifier {
             .sheet(item: $fieldEditor) { mode in
                 if let template { FieldEditorSheet(mode: mode, viewModel: template) }
             }
-            .fieldOptionDeletionDialog($templateDeletion, name: \.name, onConfirm: deleteFromTemplate)
+            .fieldOptionDeletionDialog(
+                $templateDeletion, anchor: .row(\TreatmentOptionTarget.name), name: \.name,
+                onConfirm: deleteFromTemplate
+            )
     }
 
     // MARK: - Parts

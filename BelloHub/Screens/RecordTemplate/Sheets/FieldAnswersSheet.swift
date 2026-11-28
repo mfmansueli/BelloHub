@@ -48,6 +48,7 @@ struct FieldAnswersSheet: View {
                                     Text("common.remove")
                                 }
                                 .tint(SwipePalette.destructive)
+                                .accessibilityIdentifier("recordTemplate.answers.removeAction.\(answer)")
                             }
                             // Remove (the swipe's twin) and Move up / down in the long-press menu (AX-M).
                             .reorderActions(
@@ -98,6 +99,10 @@ struct FieldAnswersSheet: View {
                     Button(role: .cancel) { if hasChanges { asksDiscard = true } else { dismiss() } }
                         .accessibilityIdentifier("recordTemplate.answers.cancel")
                         .keyboardShortcut(.cancelAction)
+                        .discardChangesDialog(
+                            isPresented: $asksDiscard, identifier: "recordTemplate.answers.discard",
+                            onDiscard: { dismiss() }
+                        )
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button(role: .confirm) {
@@ -117,9 +122,6 @@ struct FieldAnswersSheet: View {
         }
         .presentationDetents([.medium, .large])
         .presentationBackground(Palette.bg)
-        .discardChangesDialog(
-            isPresented: $asksDiscard, hasChanges: hasChanges, identifier: "recordTemplate.answers.discard",
-            onDiscard: { dismiss() }
-        )
+        .interactiveDismissDisabled(hasChanges)
     }
 }

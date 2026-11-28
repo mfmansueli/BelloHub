@@ -11,7 +11,7 @@ import SwiftUI
 struct AvailabilityContentView: View {
     @State private var viewModel: AvailabilityViewModel
     @State private var editor: AvailabilityEditorMode?
-    /// A day off she swiped to delete, waiting for her yes (`DayOffDeletionDialog`).
+    /// A day off she swiped to delete, waiting for her yes (`dayOffDeletionDialog`).
     @State private var dayOffToDelete: DayOff?
     /// A change that leaves booked visits outside her hours, shown once no editor sheet is up (SET-06).
     @State private var reviewing: AvailabilityViewModel.PendingChange?
@@ -78,9 +78,9 @@ struct AvailabilityContentView: View {
         }
         // A weekday switched off has no editor sheet: the review comes up at once.
         .onChange(of: viewModel.pendingChange?.id) { if editor == nil { reviewPendingChange() } }
-        .modifier(DayOffDeletionDialog(dayOff: $dayOffToDelete) { dayOff in
+        .dayOffDeletionDialog($dayOffToDelete, anchor: .row) { dayOff in
             Task { await viewModel.deleteDayOff(id: dayOff.id) }
-        })
+        }
     }
 
     // MARK: - Sections
@@ -204,6 +204,7 @@ struct AvailabilityContentView: View {
                 // The swipe's twin in the long-press menu: no swipe needed (AX-M).
                 .contextMenu { deleteDayOffAction(dayOff, place: .menu) }
                 .accessibilityIdentifier("availability.dayOff.\(dayOff.id.uuidString)")
+                .confirmationRow(dayOff.id)
             }
             if viewModel.upcomingDaysOff.isEmpty && viewModel.hasLoaded {
                 Text("availability.daysOff.empty")

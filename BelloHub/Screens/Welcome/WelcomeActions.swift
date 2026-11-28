@@ -19,6 +19,8 @@ struct WelcomeActions: View {
             if offersPhone {
                 Button(action: onUsePhone) { Text("onb.apple.usePhone") }
                     .buttonStyle(.belloSecondary)
+                    // A second way in while the Apple sign-in still works would race it.
+                    .disabled(appleSignIn.isWorking)
                     .accessibilityIdentifier("welcome.phoneButton")
             }
         }

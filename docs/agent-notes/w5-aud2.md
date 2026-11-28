@@ -80,6 +80,8 @@ separate functions.
   TreatmentFlowAuditUITests, HealthAuditUITests, ServicesAuditUITests, DesignCatalogAuditUITests,
   AccessibilityAuditRulesTests --parallel 2 (at f8fcae8d): 38 passed, 0 failed in 2422 s
   (test-Full-20261127-193007); every audit test of the six classes passed first time, so no rerun.
+- `scripts/test.sh fast` at the last commit (ToggleRow newline, notes): 3478 passed, 0 failed, no warning
+  (test-Fast-20261127-201935).
 
 ## Left
 

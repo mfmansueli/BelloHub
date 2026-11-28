@@ -54,7 +54,7 @@ struct ServiceCategoryList: View {
         }
         .serviceCategoryRenameAlert($renaming, idPrefix: idPrefix, onRename: onRename)
         .serviceCategoryDeletionDialog(
-            $pendingDeletion, serviceCount: serviceCount, identifier: "\(idPrefix).deleteConfirmButton",
+            $pendingDeletion, anchor: .row, serviceCount: serviceCount, identifier: "\(idPrefix).deleteConfirmButton",
             onConfirm: onDelete
         )
     }
