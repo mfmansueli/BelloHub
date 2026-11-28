@@ -43,10 +43,10 @@ final class AccountUITests: XCTestCase {
         // The page languages (a pushed list, D108): German is her language now, ticked, and a tap leaves it on;
         // Portuguese left with the region.
         app.tapButton("languageRegion.pageLanguagesRow")
+        XCTAssertFalse(app.choiceRow("languageRegion.pageLanguage.pt-BR").isSelected)
         let german = app.choiceRow("languageRegion.pageLanguage.de")
         german.tap()
         XCTAssertTrue(german.isSelected, "her language stays on the page")
-        XCTAssertFalse(app.choiceRow("languageRegion.pageLanguage.pt-BR").isSelected)
     }
 
     /// ENTRY-04: the delete offer step says how many online visits deleting would cancel (their clients are e-mailed),
