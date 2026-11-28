@@ -20,14 +20,8 @@ struct ClientProfileHero: View {
     let onMessage: () -> Void
     let onEdit: () -> Void
 
-    @State private var photoAction: AvatarPhotoAction?
-    @State private var showsPhoto = false
-    @Namespace private var photoTransition
-    @Environment(AvatarPhotoService.self) private var photos: AvatarPhotoService?
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.locale) private var locale
-
-    private var hasPhoto: Bool { photos?.hasPhoto(client.id) ?? false }
 
     var body: some View {
         HeroCard {
@@ -60,37 +54,10 @@ struct ClientProfileHero: View {
 
     // MARK: - Photo
 
+    /// The circle itself changes the photo (`EditablePhotoAvatar`); its initials stay at one size for the hero.
     private var avatar: some View {
-        avatarControl
-            .avatarPhotoPicker(ownerID: client.id, action: $photoAction)
-    }
-
-    /// The circle is the one control (owner, 2026-11-28): a tap opens the photo menu, which starts with View photo
-    /// when there is one. No badge or extra button beside it.
-    private var avatarControl: some View {
-        Menu { menuItems } label: { circle }
-            .matchedTransitionSource(id: client.id, in: photoTransition)
-            .accessibilityLabel(Text(hasPhoto ? "avatarPhoto.change" : "avatarPhoto.add"))
-            .accessibilityIdentifier("clientProfile.photoMenu")
-            .fullScreenCover(isPresented: $showsPhoto) {
-                AvatarPhotoViewer(ownerID: client.id, name: client.name)
-                    .navigationTransition(.zoom(sourceID: client.id, in: photoTransition))
-            }
-    }
-
-    private var circle: some View {
-        PhotoAvatar(name: client.name, ownerID: client.id, size: 100)
+        EditablePhotoAvatar(name: client.name, ownerID: client.id, size: 100, identifier: "clientProfile.photoMenu")
             .fixedAvatarText()
-            .overlay {
-                if photos?.isSaving(client.id) == true { ProgressView().tint(HeroPalette.ink) }
-            }
-    }
-
-    private var menuItems: some View {
-        AvatarPhotoMenuItems(
-            hasPhoto: hasPhoto, identifierPrefix: "clientProfile.photoMenu",
-            onView: { showsPhoto = true }, onChoose: { photoAction = $0 }
-        )
     }
 
     // MARK: - Contact

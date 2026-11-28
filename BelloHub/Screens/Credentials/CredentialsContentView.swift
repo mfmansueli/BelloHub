@@ -206,10 +206,7 @@ struct CredentialsContentView: View {
                     .padding(.horizontal, Spacing.md)
                     .frame(minHeight: 52)
                     .background(Palette.sunken, in: RoundedRectangle(cornerRadius: Radius.input, style: .continuous))
-                    .overlay {
-                        RoundedRectangle(cornerRadius: Radius.input, style: .continuous)
-                            .strokeBorder(Palette.fieldBorder, lineWidth: 1.5)
-                    }
+                    .fieldBorder(focused: isRegistrationFocused, error: !viewModel.isRegistrationValid)
                     .accessibilityIdentifier("credentials.registrationField")
                 if !viewModel.isRegistrationValid {
                     Text("credentials.registration.tooLong")

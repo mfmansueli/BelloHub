@@ -135,7 +135,7 @@ struct SignInView: View {
                     .padding(.horizontal, Spacing.md)
                     .frame(minHeight: 56)
                     .background(Palette.surface, in: fieldShape)
-                    .overlay { fieldShape.strokeBorder(phoneBorder, lineWidth: 1.5) }
+                    .fieldBorder(focused: focus == .phone, error: phoneHasError, in: fieldShape)
                     .accessibilityIdentifier("signIn.phoneField")
             }
             if let problem = viewModel.phoneProblem {
@@ -183,7 +183,7 @@ struct SignInView: View {
                 .foregroundStyle(Palette.ink)
                 .frame(minHeight: 64)
                 .background(Palette.surface, in: fieldShape)
-                .overlay { fieldShape.strokeBorder(codeBorder, lineWidth: 1.5) }
+                .fieldBorder(focused: focus == .code, error: viewModel.authError != nil, in: fieldShape)
                 .accessibilityLabel(Text("onb.signIn.code.label"))
                 .accessibilityIdentifier("signIn.codeField")
             if let error = viewModel.authError { errorText(error) }
@@ -258,12 +258,8 @@ struct SignInView: View {
         RoundedRectangle(cornerRadius: Radius.input, style: .continuous)
     }
 
-    private var phoneBorder: Color {
-        viewModel.phoneProblem == nil && viewModel.authError == nil ? Palette.fieldBorder : Palette.coralText
-    }
-
-    private var codeBorder: Color {
-        viewModel.authError == nil ? Palette.fieldBorder : Palette.coralText
+    private var phoneHasError: Bool {
+        viewModel.phoneProblem != nil || viewModel.authError != nil
     }
 
     private var codeBinding: Binding<String> {

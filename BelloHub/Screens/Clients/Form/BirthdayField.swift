@@ -84,7 +84,7 @@ struct BirthdayField: View {
             .padding(.horizontal, Spacing.md)
             .frame(maxWidth: .infinity, minHeight: 52)
             .background(Palette.sunken, in: shape)
-            .overlay { shape.strokeBorder(problem == nil ? Palette.fieldBorder : Palette.coralText, lineWidth: 1.5) }
+            .fieldBorder(focused: false, error: problem != nil, in: shape)
         }
         .accessibilityLabel(placeholder)
         .accessibilityValue(selection.wrappedValue.map { label($0) } ?? Text(placeholder))

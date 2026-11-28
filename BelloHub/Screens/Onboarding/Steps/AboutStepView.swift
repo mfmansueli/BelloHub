@@ -62,10 +62,7 @@ struct AboutStepView: View {
             }
             .padding(.horizontal, Spacing.md)
             .background(Palette.sunken, in: RoundedRectangle(cornerRadius: Radius.input, style: .continuous))
-            .overlay {
-                RoundedRectangle(cornerRadius: Radius.input, style: .continuous)
-                    .strokeBorder(Palette.fieldBorder, lineWidth: 1.5)
-            }
+            .fieldBorder(focused: false)
             .accessibilityIdentifier("onboarding.about.regionMenu")
             Text("onb.about.regionHint").font(Typography.footnote).foregroundStyle(Palette.ink2)
         }

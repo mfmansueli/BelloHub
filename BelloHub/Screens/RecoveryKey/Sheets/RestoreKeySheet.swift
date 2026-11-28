@@ -9,6 +9,7 @@ import SwiftUI
 /// count of words typed, the parse error by position, and Restore.
 struct RestoreKeySheet: View {
     @State private var viewModel: RestoreKeyViewModel
+    @FocusState private var isEditorFocused: Bool
     let onRestored: () -> Void
 
     @Environment(\.dismiss) private var dismiss
@@ -62,9 +63,8 @@ struct RestoreKeySheet: View {
                 .frame(minHeight: 120)
                 .padding(Spacing.sm)
                 .background(Palette.sunken, in: RoundedRectangle(cornerRadius: Radius.input, style: .continuous))
-                .overlay(
-                    RoundedRectangle(cornerRadius: Radius.input, style: .continuous).stroke(Palette.fieldBorder)
-                )
+                .fieldBorder(focused: isEditorFocused)
+                .focused($isEditorFocused)
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
                 .privacySensitive()
