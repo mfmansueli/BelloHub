@@ -32,8 +32,8 @@ struct Avatar: View {
             }
         }
         .frame(width: size, height: size)
-        // Clipped after the frame (owner, 2026-11-28): a photo scaled to fill is larger than the circle, and clipping it
-        // before the frame let a tall or wide photo spill past the circle's edge.
+        // Clipped after the frame (owner, 2026-11-28): a photo scaled to fill is larger than the circle, and clipping
+        // it before the frame let a tall or wide photo spill past the circle's edge.
         .clipShape(Circle())
         // The inner ring belongs to the initials' gradient; on a photo it read as a second circle inside the picture.
         .overlay {
