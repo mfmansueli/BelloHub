@@ -29,9 +29,12 @@ extension XCUIApplication {
 
     /// Launches on the app with Ana Costa's records seeded and opens her client record from the Clients tab.
     @MainActor
-    static func launchedOnSeededProfile(locale: String? = nil, largestText: Bool = false) -> XCUIApplication {
+    static func launchedOnSeededProfile(
+        locale: String? = nil, largestText: Bool = false, arguments: [String] = []
+    ) -> XCUIApplication {
         let app = launchedForUITests(
-            locale: locale, largestText: largestText, arguments: ["-uiSeed", "clientWithHealth", "-uiRecords"]
+            locale: locale, largestText: largestText,
+            arguments: ["-uiSeed", "clientWithHealth", "-uiRecords"] + arguments
         )
         app.openClientsTab()
         let row = app.clientRows.firstMatch

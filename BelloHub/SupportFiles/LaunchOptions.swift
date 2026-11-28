@@ -117,6 +117,9 @@ struct LaunchOptions: Equatable {
     /// `-uiSync full` (or `syncing`, `offline`, `signedOut`, `error`, `off`): the vault's iCloud status the launch
     /// shows (docs/13 flow 19); up to date when absent.
     var uiSync: String?
+    /// `-uiNow <ISO 8601>`: New appointment counts from this moment instead of the clock, so a UI test that books
+    /// lands on a working day with free times whatever day it runs (on a Saturday the seeded week had none).
+    var uiNow: Date?
     /// `-initCloudKitSchema`: a Debug build on her iPhone writes the vault's CloudKit schema to Development, for the
     /// deploy to Production (docs/14 H2, `scripts/run-device.sh <iPhone> -initCloudKitSchema`).
     var initializesCloudKitSchema = false
@@ -161,6 +164,7 @@ struct LaunchOptions: Equatable {
         uiDifferentiateWithoutColor = arguments.contains("-uiDifferentiateWithoutColor")
         uiDiagnostics = arguments.contains("-uiDiagnostics")
         uiSync = Self.value(after: "-uiSync", in: arguments)
+        uiNow = Self.value(after: "-uiNow", in: arguments).flatMap { try? Date($0, strategy: .iso8601) }
         initializesCloudKitSchema = arguments.contains("-initCloudKitSchema")
     }
 
