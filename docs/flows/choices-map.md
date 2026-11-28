@@ -29,7 +29,7 @@ row in the same commit that changes the screen.
 | 1.3 Profession | her professions | multi | fixed, ~10 | `ChoiceCard`s | same | already right | n.a. | n.a. | a step whose content is the choice |
 | 1.4 First service | first service, extras | single / multi | catalog per profession | `MenuRow` / `ChoiceCard`s | same | already right | yes ("Add custom") | yes (Services, later) | a step whose content is the choice |
 | Custom service | duration, follow-up weeks | single | fixed 5–7 | menu / chips | `MenuRow` | done | n.a. | n.a. | |
-| Sign in | phone country | single | 24 | menu next to the field | same | to do | n.a. | n.a. | sits inside the phone field; a pushed list would leave the sign-in sheet |
+| Sign in | phone country | single | 24 | menu next to the field | same | kept (decision) | n.a. | n.a. | the calling code sits inside the phone field, as in Phone and Contacts; sign-in has no stack to push on, and v1 signs in by e-mail |
 
 ## Home
 
@@ -64,14 +64,14 @@ row in the same commit that changes the screen.
 | Visit details | service (no booking) | single | grows | `MenuRow` | row → list ("Treatment" = none) | done | yes | yes | 56 pt rows |
 | Visit details | date and time | – | – | date picker | same | already right | n.a. | n.a. | |
 | Visit form | products used | multi | grows | field + suggestion chips + "+ Add" | row → multi list with search | done | yes (New product, saved) | yes | answer still stored as lines |
-| Visit form | template field options | single / multi | grows | chips | chips up to 6 with "+ Add"; above 6 row → list | done | yes (saved to her template) | yes | `TreatmentChoiceLayout.chipLimit` |
-| Visit form | saved quick answers | multi | grows | chips | same 6 rule | done | yes | yes | |
+| Visit form | template field options | single / multi | grows | chips | chips up to 6 with "+ Add"; above 6 row → list | done | yes (saved to her template) | yes (list swipe; up to 6 chips: Record fields → the field) | `TreatmentChoiceLayout.chipLimit`; a field with choices keeps two |
+| Visit form | saved quick answers | multi | grows | chips | same 6 rule | done | yes | yes (list swipe; management: Record fields → Suggested answers, Personalization) | |
 | Visit form | yes/no fields | single | 3 states | chips | same | already right | n.a. | n.a. | yes / no / not answered: a toggle would lose "not answered" |
 | Visit form | result | single | fixed 4 | chips | `MenuRow` with "Not recorded" | done | n.a. | n.a. | review screen too |
 | Visit form | next session weeks | single | fixed 7 | chips | `MenuRow` with None | done | n.a. | n.a. | |
 | Visit form | plan, booking link | single | the client's few | menu / chips | same | already right | n.a. | n.a. | |
 | Visit form | Dictate, Same as last visit, Take photo, Library, Compare, Add photo, Report incident | – | actions | chips | `.belloSecondary` buttons | done | n.a. | n.a. | rule 7 |
-| Review | Keep / Edit / Drop, Save / Cancel | – | actions | chips | `.belloSecondary` buttons | to do | n.a. | n.a. | rule 7 |
+| Review | Keep / Edit / Drop, Save / Cancel | – | actions | chips | `.belloSecondary` buttons in a `FittingRow` | done | n.a. | n.a. | rule 7 |
 | Camera | who sees, photo kind | single | fixed | menus | same | already right | n.a. | n.a. | |
 
 ## Clients, record, health
@@ -81,7 +81,7 @@ row in the same commit that changes the screen.
 | New / Edit client | tags | multi | grows | open chips + "New tag" chip | Tags row → multi list | done | yes (New tag) | yes ("on N clients" confirm) | management: Tags |
 | Clients list | filter | single | grows | chips | same | already right | n.a. | n.a. | a filter (rule 6) |
 | Client record | section | single | 4 | segmented (menu at AX sizes) | same | already right | n.a. | n.a. | |
-| Client knowledge | allergies, sensitivities, preferences, requests | multi | grows | chips + "+ Add" | per list a row → multi list | done | yes (New …, saved to her list) | yes | |
+| Client knowledge | allergies, sensitivities, preferences, requests | multi | grows | chips + "+ Add" | per list a row → multi list | done | yes (New …, saved to her list) | yes (list swipe; management: Personalization) | |
 | Photos | kind filter | single | fixed | chips | same | already right | n.a. | n.a. | a filter |
 | Photos / timeline | Compare, Fill in | – | actions | chips | buttons | done | n.a. | n.a. | rule 7 |
 | Treatment plan | service | single | grows | menu | row → list ("No service") | done | yes | yes | |
@@ -91,7 +91,9 @@ row in the same commit that changes the screen.
 | Consent | linked visit | single | grows | menu | row → list ("No visit") | done | n.a. | n.a. | |
 | Patch test | hours, result | single | fixed 3 | chips | segmented (menu at AX sizes) | done | n.a. | n.a. | |
 | Incident | linked visit | single | grows | `MenuRow` | row → list | done | n.a. | n.a. | |
-| Incident | symptom, severity, area, action | single | fixed 3–5 | chips | same | to do | n.a. | n.a. | 4–5 options should become menus (rule 4); 3 → segmented |
+| Incident | severity | single | fixed 3 | chips | segmented (`SegmentedChoiceRow`; menu at AX sizes) | done | n.a. | n.a. | none chosen for her (CLI-05) |
+| Incident | affected area | single, optional | fixed 5 | chips | `MenuRow` with None | done | n.a. | n.a. | |
+| Incident | symptoms, what she did | multi | fixed 5 / 4 | chips | same | already right | n.a. | n.a. | fixed multi up to six: one-tap quick picks (rule 6) |
 | Health | answered form | single | few | menu | `MenuRow` | done | n.a. | n.a. | |
 | Merge clients | client | single | grows | searchable sheet | same | already right | n.a. | n.a. | |
 | Record correction, import column | field / column | single | slowly grows | `MenuRow` | same | already right | n.a. | n.a. | |
@@ -107,7 +109,7 @@ row in the same commit that changes the screen.
 | Booking preview | service previewed | single | grows | menu | row → list | done | n.a. (only picks the sample) | n.a. | |
 | Where you work | country | single | ~250 | `MenuRow` | row → searchable list | done | n.a. | n.a. | |
 | Where you work | who sees it | single | 2 | `ChoiceCard`s | same | already right | n.a. | n.a. | |
-| Service editor | category | single | grows | chips + "+ New" field | row → list ("None") | done | yes (New category) | yes (rename, delete; in use → no category) | management on Services |
+| Service editor | category | single | grows | chips + "+ New" field | row → list ("None") | done | yes (New category) | yes (rename, delete; in use → no category) | management: Services → Categories (`ServiceCategoriesView`) |
 | Service editor | price shown, follow-up | single | fixed 4 / 6 | chips | `MenuRow`s | done | n.a. | n.a. | |
 | Service editor | duration, timing | single | fixed | menus | same | already right | n.a. | n.a. | |
 | Service editor | contraindications | multi | catalog | pushed ✓ list | same | already right | n.a. | n.a. | |
