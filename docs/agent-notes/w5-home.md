@@ -18,6 +18,9 @@ theirs was edited here.
   `VaultStorable` sensitive keys); `HomeVisitChip` (StatusChip + `StatusPalette.place`) on Home rows and next card, day
   list, visit screen; house glyph + spoken words on the calendar block; "Ask for the address" first in the message sheet
   of a home visit still ahead (`AddressRequestReply`). UI-test hook `-uiInbox homeVisit`.
+- **Review fixes** (coordinator, 2026-11-28): the "Home visit" chip shows the house in place of the dot
+  (`StatusStyle.leadsWithSymbol`, same chip metrics) everywhere it appears; the visit screen's time is on its own line
+  under the chips for every visit and language (it sat beside them, off-centre, in pt-BR and de).
 - **Docs**: D116, docs/05 (sealed field), docs/06 §1 (no client address anywhere), docs/07 §4.5, glossary row
   `home visit`, DESIGN.md (StatusPalette.place, Home visit).
 
@@ -44,5 +47,3 @@ Screenshots: `scratchpad/w5-home/app/` (app, dark) and `scratchpad/w5-home/web/`
 - A waiting-list offer link skips Bk-2, so on a both page that booking is always at the studio.
 - The record has no client address, so "Ask for the address" shows for every home visit still ahead, even when she
   already knows it.
-- The visit screen's status row places the time beside the chips when it fits (pt-BR, de), a little above their centre;
-  that is the existing FlowLayout row, not changed here.

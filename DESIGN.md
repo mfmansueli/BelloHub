@@ -251,7 +251,7 @@ Generic, no business rules, in `DesignSystem/Components/` (and `Styles/`, `Backg
 |---|---|
 | `BelloButtonStyle` (+ `.belloPrimary`, `.belloSecondary`, `.belloTertiary`, `.belloLink`, `.belloOnHero`, `.belloDestructive`, `.belloDestructiveConfirm`, `.belloChip(selected:)`) | The one button style and the single owner of the button hierarchy (D107, BTN-1; see Buttons below): a `PrimitiveButtonStyle` that wraps the system's `.glassProminent` / `.glass` styles. Chips stay 44 pt capsules, 56 pt (`gloveTarget`) under `.controlSize(.large)`, which the treatment flow sets; a selected chip is `selectionFill`, `selectionInk` label and a 1.5 pt `selectionInk` ring. A chip label sits in `OneLineFit`: it keeps one line whenever the room holds it (within a point of pixel rounding, so "12 hr" never breaks) and wraps only in really narrower room |
 | `Avatar` + `Initials` | Gradient pair by id hash, initials in locale casing (Turkish `İ`), decorative. Shows `photo` instead of the initials when there is one; screens pass it through `PhotoAvatar` (`Screens/Shared/Avatar/`, PHOTO-1), never by hand |
-| `StatusChip` | 26 pt capsule, dot and a word |
+| `StatusChip` | 26 pt capsule, dot and a word; a style that is not a status (`leadsWithSymbol`: `StatusPalette.place`) shows its symbol in place of the dot, same size and capsule |
 | `SectionHeader` | 20/600 title (heading trait), optional action (`actionIdentifier`), 44 pt target; the title and the action share the line only while both fit whole, otherwise the action goes under the title (`LabelValueLayout`, ROW-1) |
 | `ListCard` + `belloCard()` | Surface, hairline, `e1`, radius 24; inset dividers start at the text edge (72 pt) |
 | `InsightTile` | Solid brand fill (`sageFill`, `peachFill`, `roseFill`), a family badge with the family accent icon, `onBrandCard` numeral and label, Fraunces numeral (capped before AX3), one accessibility element; put tiles in a `FittingRow` with `fillsWidth`: side by side only while every label fits its share on one line (a third of the width left 75 pt and "Appointments" broke inside the word), heights matched, one under the other otherwise (ROW-1) |
@@ -1278,9 +1278,11 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
   link on lines of their own; without an address the word and its line disappear. The built-in "Confirm appointment"
   and "Reschedule" carry it and end with the link on its own line.
 - **Home visit (HOME-1, D116, 2026-11-28).** A visit booked as a home visit carries `HomeVisitChip` (the shared
-  `StatusChip`, `StatusPalette.place`, "Home visit", `appointment.homeVisitChip`) next to its status chip: Home's
+  `StatusChip`, `StatusPalette.place` with the `home` symbol in place of the dot, "Home visit",
+  `appointment.homeVisitChip`) next to its status chip: Home's
   visit rows and next-visit card (status and place chips in one `FlowLayout`), the day list rows (under the service)
-  and the visit screen's status row. The calendar block shows the `home` symbol after the time
+  and the visit screen's status row (chips on one wrapping line, the time on its own line under them, for every
+  visit and language). The calendar block shows the `home` symbol after the time
   (`calendar.visit.homeVisit`) and VoiceOver reads "…, Home visit". While a home visit is ahead, the message sheet
   preselects "Ask for the address" (`AddressRequestReply`, first on the Quick replies list, not editable, never stored
   as hers): the record keeps no client address, so asking is her next step. Never in a lock-screen push, widget or toast.

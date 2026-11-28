@@ -58,8 +58,10 @@ final class HomeVisitUITests: XCTestCase {
             let app = try launchedWithBiancaNext(locale: locale)
             app.tapButton("home.next.open")
             XCTAssertTrue(app.element("appointment.detail").waitToExist(timeout: 10), "the visit did not open")
-            XCTAssertTrue(app.staticTexts.matching(identifier: "appointment.homeVisitChip").firstMatch
-                .waitToExist(timeout: 5), "\(locale): no Home visit chip")
+            let chip = app.staticTexts.matching(identifier: "appointment.homeVisitChip").firstMatch
+            XCTAssertTrue(chip.waitToExist(timeout: 5), "\(locale): no Home visit chip")
+            let when = app.staticTexts["appointment.when"]
+            XCTAssertGreaterThanOrEqual(when.frame.minY, chip.frame.maxY, "\(locale): the time is not under the chips")
             keepScreenshot(app, named: "home-visit-detail-dark-\(locale)")
             app.scrollToAndTap("appointment.messageButton")
             XCTAssertTrue(app.element("messageClient.form").waitToExist(timeout: 8))

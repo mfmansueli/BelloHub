@@ -23,9 +23,11 @@ enum StatusPalette {
     static let attention = StatusStyle(
         foreground: Palette.coralText, background: Palette.coralBg, dot: Palette.coralText, symbol: .alert
     )
-    /// Where a visit happens, not how it stands (D116 "Home visit"): the slate family, so it never reads as a status.
+    /// Where a visit happens, not how it stands (D116 "Home visit"): the slate family and the house in place of the
+    /// dot, so it never reads as a status.
     static let place = StatusStyle(
-        foreground: Palette.peachText, background: Palette.peachWash, dot: Palette.peachText, symbol: .home
+        foreground: Palette.peachText, background: Palette.peachWash, dot: Palette.peachText, symbol: .home,
+        leadsWithSymbol: true
     )
 
     /// Every status style, for the tests that keep their symbols apart and measure their colors.

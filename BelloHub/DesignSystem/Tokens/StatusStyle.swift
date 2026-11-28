@@ -6,7 +6,8 @@
 import SwiftUI
 
 /// Foreground, background and dot color of a status chip, and the symbol that stands in for the dot with
-/// Differentiate Without Color. Always paired with a word, never color alone.
+/// Differentiate Without Color (or always, for a chip that is not a status). Always paired with a word, never color
+/// alone.
 struct StatusStyle {
     let foreground: Color
     let background: Color
@@ -14,4 +15,7 @@ struct StatusStyle {
     /// A shape per status (check, clock, arrow, warning), so the state survives without its color: shown instead of
     /// the dot when Differentiate Without Color is on. Every status has its own (`StatusPaletteTests`).
     let symbol: Icon
+    /// The symbol always leads instead of the dot: a chip that says where or what (D116 "Home visit"), not how a visit
+    /// stands, so it never looks like one of the status dots.
+    var leadsWithSymbol = false
 }
