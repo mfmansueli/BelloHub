@@ -55,6 +55,7 @@ struct BookingSettingsContentView: View {
                 )
                 readinessSection
                 takingBookings
+                PagePhotoSection(viewModel: viewModel)
                 ClientWhatsAppSection(viewModel: viewModel, signInPhone: signInPhone)
                 WorkplaceRowSection(viewModel: viewModel)
                 BookingRulesSection(viewModel: viewModel)

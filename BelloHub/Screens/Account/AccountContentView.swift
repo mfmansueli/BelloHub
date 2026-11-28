@@ -6,7 +6,8 @@
 import SwiftUI
 
 /// Her profile (name, business name, phone, profession, region and booking link), Language and region, sign-out and
-/// the delete-account flow. The avatar shows her initials: v1 has no profile photo (see the S10 notes).
+/// the delete-account flow. Her photo is the circle at the top (`EditablePhotoAvatar`); while the booking page settings
+/// show it ("Show my photo on my booking page", D109) one line under the circle says it is on her booking page too.
 struct AccountContentView: View {
     @State private var viewModel: AccountViewModel
     @State private var confirmsSignOut = false
@@ -31,6 +32,7 @@ struct AccountContentView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.lg) {
                 header
+                photoOnPageNote
                 notices
                 profileSection
                 factsSection
@@ -79,6 +81,15 @@ struct AccountContentView: View {
             prefersFrontCamera: true
         )
         .frame(maxWidth: .infinity)
+    }
+
+    /// Only while the page shows her photo, and only once her booking settings were read (D109).
+    @ViewBuilder
+    private var photoOnPageNote: some View {
+        if bookingSetup.hasLoaded, bookingSetup.setup.page.showsPhoto {
+            FooterNote(text: "account.photo.onPage", icon: .globe)
+                .accessibilityIdentifier("account.photoOnPageNote")
+        }
     }
 
     @ViewBuilder

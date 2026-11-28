@@ -10,8 +10,9 @@ import Foundation
 /// publisher
 /// knows a change would publish nothing new. This type is the one owner of what leaves the phone about her page.
 ///
-/// What it never includes: a client, a note, a reason for a block, a private note, or an appointment that came from the
-/// link (the server already holds those, and counting them twice would double-block a time).
+/// What it never includes: a client, a note, a reason for a block, a private note, a client's photo, or an appointment
+/// that came from the link (the server already holds those, and counting them twice would double-block a time). The
+/// only photo is her own, when she chose to show it (`PagePhoto`, D109).
 enum PublishPayloads {
     static let nameLimit = 80
     static let busyLimit = 600
@@ -86,22 +87,9 @@ enum PublishPayloads {
             location: inputs.setup.location.flatMap(location),
             whatsappE164: ClientWhatsApp.published(
                 stored: inputs.setup.clientWhatsAppE164, signInPhone: inputs.signInPhoneE164
-            )
+            ),
+            photo: PagePhoto.published(inputs.ownPhotoJPEG, showsPhoto: page.showsPhoto)
         ))
-    }
-
-    /// Her address for the server, only when it is complete and short enough to be accepted; anything else publishes no
-    /// address rather than a refused page.
-    static func location(_ location: BusinessLocation) -> PublishProfileRequest.Location? {
-        guard BusinessLocationFormat.isComplete(location), !BusinessLocationFormat.tooLong(location),
-              let apple = BusinessLocationFormat.appleMapsURL(location),
-              let google = BusinessLocationFormat.googleMapsURL(location) else { return nil }
-        let directions = BusinessLocationFormat.clean(location.directions)
-        return PublishProfileRequest.Location(
-            lines: BusinessLocationFormat.lines(location), directions: directions.isEmpty ? nil : directions,
-            maps: .init(apple: apple.absoluteString, google: google.absoluteString),
-            visibility: location.visibility.wireValue
-        )
     }
 
     /// The business language first, then the others she offers, each once, at most six, only ones the product speaks.

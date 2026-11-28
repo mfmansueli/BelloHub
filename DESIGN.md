@@ -347,6 +347,9 @@ only pick a level. No screen builds a button look by hand (no fonts, fills or ca
 - **Chips are choices, not actions:** `.belloChip(selected:)` keeps its capsule look.
 - The Design Catalog's Buttons section shows every level enabled, disabled, loading, at the glove size and with Reduce
   Transparency.
+- **The booking pages use the same levels (D109):** `web/src/components/Button.tsx` (`Button`, `LinkButton`,
+  `ExternalLink`, `buttonClass`) with the variants `primary`, `secondary`, `tertiary`, `link`, `destructive`,
+  `destructiveConfirm` (and `hero` on the portal's hero); same tokens, same one-primary rule.
 
 ### Design Catalog (DEBUG)
 
@@ -597,7 +600,7 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
 
 ### Changes from the prototype (S10, account and settings)
 
-- **7.1 Account**: no photo (initials stand in) and no "Change photo" sheet; the email is not editable (the session has
+- **7.1 Account**: her photo is the circle at the top (`EditablePhotoAvatar`, PHOTO-1); while the booking page shows it (D109) one `FooterNote` line under the circle says "This photo also shows on your booking page." (`account.photoOnPageNote`). The email is not editable (the session has
   no email); no city field (the region row covers it). Sign out moved here from More; Delete account is a sheet that
   offers the export first, then asks "Delete everything?", then shows a done screen (the server answers first, D44).
 - **7.3 Plan**: no trial lines (D33/D42); two price cards (yearly highlighted and chosen by default, the saving read
@@ -672,6 +675,7 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
 
 ### Avatar photos (PHOTO-1, 2026-11-28, `docs/agent-notes/w5-photo.md`)
 
+- **On her booking page (WEB-1, D109):** the booking page settings have a "Your photo" section with one switch, "Show my photo on my booking page" (`bookingSettings.photoSwitch`, on by default): her own avatar photo shows in the page's circles (96 pt hero, 44 pt headers, 32 pt confirmation) instead of her initials. A client's photo never goes there.
 - **Changing a photo (owner, 2026-11-28):** always a tap on the circle itself, through `EditablePhotoAvatar` (`Screens/Shared/Avatar`): Quick access, More's profile card, Account, the client record and Edit client. The menu: View photo (when there is one), Choose from library, Take photo, Remove photo. No badge, no separate row or note.
 
 - **Where:** every circle that shows her or a client in the vault is `PhotoAvatar(name:ownerID:size:)`: the photo when
@@ -879,6 +883,17 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
   scrolls a focused field clear of the sticky bar, and the focus ring is 3:1 on every surface (hero ink on the hero).
   E-mails: light and dark schemes from the web tokens, 14 px minimum, buttons instead of bare addresses ("Change or
   cancel", "Choose a time").
+- **One pattern with the app (WEB-1, D109, 2026-11-28, `docs/agent-notes/w5-web.md`)**: buttons on the D107 levels
+  (see Buttons): one primary per screen or sheet, Cancel appointment and Ask to delete are the destructive first step,
+  "Send request" to delete is the red confirmation, the small text actions (Show all times, I didn't get the code, Open
+  in Maps, Forget this device, legal links) are `link` buttons of 44 px or more. Choices on the PICK-1 rules (D108):
+  Bk-2 guests is a segmented control (wraps to a second row in long languages at 320 px), Bk-2 gets "Search services"
+  (`service-search`, accent- and case-insensitive, locale-aware) from 8 services with a "No service matches" status
+  line (`service-no-match`); the Cl-6 reason is a native select (`reason`, optional, "Prefer not to say" first).
+  Fields show focus on their own border (`--focus`, 2 px), no outer ring. **Bk-1 photo:** her avatar photo, when she
+  publishes it (Booking page settings "Show my photo on my booking page"), fills the hero circle (`.avatar-lg img`);
+  without one the circle keeps her initials. `test/e2e/photo.spec.ts` and `test/e2e/patterns.spec.ts` drive these and
+  save screenshots (pt-BR, German, Arabic, light and dark, 320 px).
 
 ### Smart slots (D56)
 
