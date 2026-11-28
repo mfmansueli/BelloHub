@@ -16,6 +16,8 @@ This is the most important document after the product rules. Privacy here is **a
 
 If you are unsure which class a field is, treat it as S.
 
+**Home visits (D116).** Her `visitMode`, `serviceArea` and `city` are P (she publishes them). A booking's `atClientHome` is O on the server (the booking needs it) and S on the iPhone (`Appointment.atClientHome` is sealed in the vault: it says where a client is seen). **No client address is asked, sent or stored anywhere**: not on the booking page, the server, the e-mail, the calendar entry (no LOCATION for a home visit) or the app's record; she asks for it herself in WhatsApp. "Home visit" never appears in a lock-screen push, a widget or a toast.
+
 ## 2. What each party can see
 
 | | Professional | Client | Bello servers | Apple (iCloud) | Third parties |

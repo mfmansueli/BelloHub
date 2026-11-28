@@ -75,7 +75,8 @@ family, `sage…` the green, `peach…` the slate**, `sand` a neutral grey.
 Every text token also has an Increase Contrast value (darker in light, lighter in dark). `onAction` turns pure black
 with Increase Contrast; the `action` fill stays put, because a darker orange would lower the label's ratio.
 
-Area namespaces: `StatusPalette` (`confirmed`, `pending`, `nextUp`, `completed`, `attention`; foreground,
+Area namespaces: `StatusPalette` (`confirmed`, `pending`, `nextUp`, `completed`, `attention`, and `place` for where a
+visit happens, D116, in the slate `peach` family with the house symbol so it never reads as a status; foreground,
 background and dot), `AvatarPalette` (four gradient pairs chosen by a stable FNV-1a hash of the id; the ends are the
 brand card fills, initials the deep family accent), `HeroPalette` (the hero surface, a neutral graphite `#262626` to
 `#141414` in both appearances with an orange `#FF5A1F` glow at 34 % and a faint warm one, white text, `#D6D6D3`
@@ -1276,6 +1277,13 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
 - **Quick replies.** A sixth word chip, `{address}`: her address lines, the "how to find us" note and a Google Maps
   link on lines of their own; without an address the word and its line disappear. The built-in "Confirm appointment"
   and "Reschedule" carry it and end with the link on its own line.
+- **Home visit (HOME-1, D116, 2026-11-28).** A visit booked as a home visit carries `HomeVisitChip` (the shared
+  `StatusChip`, `StatusPalette.place`, "Home visit", `appointment.homeVisitChip`) next to its status chip: Home's
+  visit rows and next-visit card (status and place chips in one `FlowLayout`), the day list rows (under the service)
+  and the visit screen's status row. The calendar block shows the `home` symbol after the time
+  (`calendar.visit.homeVisit`) and VoiceOver reads "…, Home visit". While a home visit is ahead, the message sheet
+  preselects "Ask for the address" (`AddressRequestReply`, first on the Quick replies list, not editable, never stored
+  as hers): the record keeps no client address, so asking is her next step. Never in a lock-screen push, widget or toast.
 - **2.9 Waitlist.** Once the server holds the time for a person, the row shows "Send" (`belloChip`, `waitlist.send.<id>`,
   "Send again" after the chat opened) that opens WhatsApp with the offer and its one-time link; the share-sheet card
   (`ShareFallbackCard`, `waitlist.shareFallback`) when no chat app opens.

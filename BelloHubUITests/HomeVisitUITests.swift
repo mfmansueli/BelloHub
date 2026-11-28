@@ -52,17 +52,34 @@ final class HomeVisitUITests: XCTestCase {
         keepScreenshot(app, named: "home-visit-calendar-dark")
     }
 
+    /// The chip and the ready message in Portuguese and German (the owner's review languages), dark.
+    func testTheHomeVisitWordsInPortugueseAndGerman() throws {
+        for locale in ["pt-BR", "de"] {
+            let app = try launchedWithBiancaNext(locale: locale)
+            app.tapButton("home.next.open")
+            XCTAssertTrue(app.element("appointment.detail").waitToExist(timeout: 10), "the visit did not open")
+            XCTAssertTrue(app.staticTexts.matching(identifier: "appointment.homeVisitChip").firstMatch
+                .waitToExist(timeout: 5), "\(locale): no Home visit chip")
+            keepScreenshot(app, named: "home-visit-detail-dark-\(locale)")
+            app.scrollToAndTap("appointment.messageButton")
+            XCTAssertTrue(app.element("messageClient.form").waitToExist(timeout: 8))
+            XCTAssertTrue(app.staticTexts["messageClient.preview"].waitToExist(timeout: 5))
+            keepScreenshot(app, named: "home-visit-message-dark-\(locale)")
+            app.terminate()
+        }
+    }
+
     // MARK: - Helpers
 
-    /// Home in English and dark with Bianca's home visit next. Skipped in the last 40 minutes before midnight in the
-    /// business zone, when her visit would be tomorrow's.
-    private func launchedWithBiancaNext() throws -> XCUIApplication {
+    /// Home in `locale` (English by default) and dark with Bianca's home visit next. Skipped in the last 40 minutes
+    /// before midnight in the business zone, when her visit would be tomorrow's.
+    private func launchedWithBiancaNext(locale: String = "en") throws -> XCUIApplication {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = TimeZone(identifier: "America/Sao_Paulo") ?? .current
         let minutes = calendar.component(.hour, from: Date()) * 60 + calendar.component(.minute, from: Date())
         if minutes >= 23 * 60 + 20 { throw XCTSkip("Bianca's visit would be tomorrow in São Paulo") }
         let app = XCUIApplication.launchedForUITests(
-            locale: "en", arguments: ["-uiSeed", "onboarded", "-uiInbox", "homeVisit", "-uiDark"]
+            locale: locale, arguments: ["-uiSeed", "onboarded", "-uiInbox", "homeVisit", "-uiDark"]
         )
         let next = app.staticTexts.matching(identifier: "home.next.client").firstMatch
         XCTAssertTrue(next.waitToExist(timeout: 20), "the link booking did not reach Home")

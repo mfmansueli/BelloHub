@@ -466,6 +466,15 @@ says *Untuk dipakai lagi*; the clock is tr *Saat biçimi*, id *Format waktu*, ar
 preposition, since the value may sit under it: ar *المستلم* for "Copy for" (not *نسخة لـ*). "View" is one noun per
 language for Calendar and the photo comparison (pt-PT *Visualização*, as iOS's *Opções de visualização*).
 
+**Home visits (HOME-1, D116, 2026-11-28).** One term per language for a home visit (hero, chip, notes, e-mail; glossary
+row `home visit`): pt-BR *em domicílio*, pt-PT *ao domicílio*, es / es-MX / es-419 / it *a domicilio*, fr *à domicile*, de
+*Hausbesuch(e)*, tr *evde hizmet*, id *layanan ke rumah* (salons and MUAs; *kunjungan rumah* is a doctor's visit), hi
+*होम सर्विस* (as parlours advertise it; *होम विज़िट* reads medical), ar *خدمة منزلية*. The address is pt-PT *morada*, never
+*endereço*. The professional's {name} never takes an article or an agreeing verb (*{name} te chama*); ar puts the client
+as the receiver (*تصلك رسالة من {name}*). Without WhatsApp the lines say "get in touch" natively instead of "message".
+The app's "Ask for the address" message is client-facing (key `appointment.message.askAddress.text`), so it keeps the
+polite address (de *Sie*, id *Anda*, tr *siz*).
+
 ### 4.6 Legal texts: address and register (LEGAL-REG, decided 2026-11-25)
 
 The terms are a contract with a business and carry the data processing agreement; the privacy policy is read by
