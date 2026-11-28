@@ -52,7 +52,7 @@ struct AvatarFramingView: View {
         }
         .preferredColorScheme(.dark)
         .onChange(of: photo?.id, initial: true) {
-            framing = photo.map { AvatarFraming(pixelSize: $0.pixelSize) }
+            framing = photo?.framing
         }
         // The step can replace the camera inside the same cover, where VoiceOver would not notice a new screen.
         .announcesScreen("avatarFraming.title")

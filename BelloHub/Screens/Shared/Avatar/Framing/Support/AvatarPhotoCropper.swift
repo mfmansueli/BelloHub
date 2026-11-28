@@ -19,7 +19,7 @@ enum AvatarPhotoCropper {
     static let quality = 0.95
 
     /// The photo for the step, or nil when the bytes are not an image the system can read.
-    static func prepare(_ source: Data) async -> AvatarFramingPhoto? {
+    static func prepare(_ source: Data, origin: AvatarFramingPhoto.Origin = .new) async -> AvatarFramingPhoto? {
         await Task.detached(priority: .userInitiated) { () -> AvatarFramingPhoto? in
             guard let imageSource = CGImageSourceCreateWithData(source as CFData, nil),
                   CGImageSourceGetCount(imageSource) > 0,
@@ -27,7 +27,7 @@ enum AvatarPhotoCropper {
                   let preview = ImageIOPhotoProcessing.scaledImage(imageSource, side: previewSide) else {
                 return nil
             }
-            return AvatarFramingPhoto(source: source, preview: preview, pixelSize: pixelSize)
+            return AvatarFramingPhoto(source: source, preview: preview, pixelSize: pixelSize, origin: origin)
         }.value
     }
 

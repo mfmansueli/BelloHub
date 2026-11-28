@@ -17,7 +17,9 @@ struct DataExportServiceAvatarTests {
         let ana = Client(name: "Ana Costa", createdAt: TestClock.now)
         await repository.save(ana)
         let bytes = PhotoData(image: Data([1, 2]), thumbnail: Data([3]))
-        await repository.saveAvatarPhoto(ownerID: ana.id, data: bytes)
+        await repository.saveAvatarPhoto(
+            ownerID: ana.id, data: bytes, original: .replace(AvatarPhotoOriginal(image: Data([7]), crop: .zero))
+        )
         await repository.saveAvatarPhoto(ownerID: UUID(), data: bytes)
         let vault = VaultService(repository: repository)
 
@@ -27,5 +29,7 @@ struct DataExportServiceAvatarTests {
         #expect(withPhotos.avatarPhotos.count == 2)
         #expect(withPhotos.avatarPhotos.allSatisfy { $0.data == bytes })
         #expect(without.avatarPhotos.isEmpty)
+        #expect(withPhotos.avatarOriginals == [ana.id: Data([7])], "the kept original too (PHOTO-2)")
+        #expect(without.avatarOriginals.isEmpty)
     }
 }

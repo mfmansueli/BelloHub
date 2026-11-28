@@ -53,8 +53,6 @@ struct AvatarFraming: Equatable {
     /// The saved square is never zoomed into below this many source pixels: the record's 100 pt circle needs 300 px
     /// at 3x, and a smaller square would look soft full screen.
     static let smallestSavedSide: CGFloat = 512
-    /// The deepest zoom on a large photo; more is rarely a face any more.
-    static let zoomCeiling: CGFloat = 5
     /// Where a double tap zooms to (or the deepest zoom, when the photo allows less).
     static let doubleTapZoom: CGFloat = 2.5
     /// One VoiceOver swipe up or down.
@@ -66,12 +64,26 @@ struct AvatarFraming: Equatable {
         self.pixelSize = CGSize(width: max(1, pixelSize.width), height: max(1, pixelSize.height))
     }
 
+    /// The photo framed as `crop` (a `cropRect` saved earlier) frames it, so Adjust framing opens where she left it;
+    /// centred at zoom 1 without one. A crop this photo cannot show exactly (deeper than `maximumZoom`) comes as close
+    /// as the rules allow.
+    init(pixelSize: CGSize, crop: CGRect?) {
+        self.init(pixelSize: pixelSize)
+        guard let crop, crop.width > 0, crop.height > 0 else { return }
+        zoom = min(max(shorterSide / (crop.width * self.pixelSize.width), 1), maximumZoom)
+        let photo = size
+        offset = CGSize(width: photo.width * (0.5 - crop.midX), height: photo.height * (0.5 - crop.midY))
+        self = clamped()
+    }
+
     // MARK: - Reading
 
-    /// How far this photo can zoom: until the framed square would be `smallestSavedSide` pixels, at most
-    /// `zoomCeiling`; 1 (no zoom) when the photo is already that small.
+    /// How far this photo can zoom: until the framed square would be `smallestSavedSide` pixels of the original as it
+    /// is kept (`AvatarPhotoOriginal.longestSide`), so the framing she chooses can always be shown again by Adjust
+    /// framing; 1 (no zoom) when the photo is already that small. At most 4x (a square photo kept at 2048 px).
     var maximumZoom: CGFloat {
-        min(Self.zoomCeiling, max(1, shorterSide / Self.smallestSavedSide))
+        let kept = min(1, CGFloat(AvatarPhotoOriginal.longestSide) / max(pixelSize.width, pixelSize.height))
+        return max(1, shorterSide * kept / Self.smallestSavedSide)
     }
 
     /// The photo's size on screen, in diameters.
@@ -153,10 +165,10 @@ struct AvatarFraming: Equatable {
 
     // MARK: - Pixels
 
-    /// Whether `rect` (a `cropRect`) is the whole photo: reframing a square photo she did not move saves nothing.
-    static func isWholePhoto(_ rect: CGRect) -> Bool {
-        abs(rect.minX) < tolerance && abs(rect.minY) < tolerance
-            && abs(rect.width - 1) < tolerance && abs(rect.height - 1) < tolerance
+    /// Whether two `cropRect`s frame the same square: reframing she did not change saves nothing.
+    static func isSameCrop(_ lhs: CGRect, _ rhs: CGRect) -> Bool {
+        abs(lhs.minX - rhs.minX) < tolerance && abs(lhs.minY - rhs.minY) < tolerance
+            && abs(lhs.width - rhs.width) < tolerance && abs(lhs.height - rhs.height) < tolerance
     }
 
     /// `rect` (a `cropRect`) in the pixels of an upright image of `pixelSize`: whole pixels, square, inside the image.

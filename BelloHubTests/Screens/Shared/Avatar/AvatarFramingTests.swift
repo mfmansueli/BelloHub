@@ -48,13 +48,14 @@ struct AvatarFramingTests {
         #expect(isInsidePhoto(left.cropRect) && isInsidePhoto(right.cropRect))
     }
 
-    @Test("Zoom stays between the whole circle and the photo's deepest zoom")
+    @Test("Zoom stays between the whole circle and the deepest zoom the kept original allows")
     func zoomIsBounded() {
         let framing = makeFraming()
 
         #expect(framing.zoomed(by: 0.2).zoom == 1)
-        #expect(framing.zoomed(by: 100).zoom == AvatarFraming.zoomCeiling)
-        #expect(framing.maximumZoom == 5)
+        #expect(framing.zoomed(by: 100).zoom == framing.maximumZoom)
+        #expect(framing.maximumZoom == 3, "kept at 2048 x 1536, the shorter side holds three 512 px squares")
+        #expect(AvatarFraming(pixelSize: CGSize(width: 8000, height: 8000)).maximumZoom == 4)
     }
 
     @Test("A small photo zooms less, so the saved square keeps at least 512 px", arguments: [
@@ -192,12 +193,39 @@ struct AvatarFramingTests {
         #expect(rounded == CGRect(x: 100, y: 50, width: 100, height: 100))
     }
 
-    @Test("A square photo left as it is counts as the whole photo, so reframing it saves nothing")
-    func wholePhoto() {
+    @Test("Two crops a thousandth apart frame the same square; a zoom or a move does not")
+    func sameCrop() {
         let square = AvatarFraming(pixelSize: CGSize(width: 1024, height: 1024))
+        let nudged = CGRect(x: 0.0004, y: 0, width: 0.9996, height: 1)
 
-        #expect(AvatarFraming.isWholePhoto(square.cropRect))
-        #expect(!AvatarFraming.isWholePhoto(square.zoomed(to: 1.5).cropRect))
-        #expect(!AvatarFraming.isWholePhoto(makeFraming().cropRect))
+        #expect(AvatarFraming.isSameCrop(square.cropRect, nudged))
+        #expect(!AvatarFraming.isSameCrop(square.cropRect, square.zoomed(to: 1.5).cropRect))
+        #expect(!AvatarFraming.isSameCrop(makeFraming().cropRect, makeFraming().moved(.left).cropRect))
+    }
+
+    @Test("A saved crop opens where she left it: zoom and position come back, so the crop is the same")
+    func restoresASavedCrop() {
+        let saved = makeFraming().zoomed(to: 2.2, around: CGPoint(x: 0.3, y: -0.2))
+            .moved(by: CGSize(width: 0, height: 9))
+
+        let reopened = AvatarFraming(pixelSize: CGSize(width: 4000, height: 3000), crop: saved.cropRect)
+
+        #expect(isClose(reopened.zoom, saved.zoom))
+        #expect(isClose(reopened.offset.width, saved.offset.width))
+        #expect(isClose(reopened.offset.height, saved.offset.height))
+        #expect(AvatarFraming.isSameCrop(reopened.cropRect, saved.cropRect))
+        #expect(reopened.zoomed(to: 1).zoom == 1, "she can zoom out past the square, to the whole photo")
+        #expect(AvatarFraming(pixelSize: CGSize(width: 4000, height: 3000), crop: nil) == makeFraming())
+    }
+
+    @Test("A framing chosen on a new photo opens the same on the original kept at 2048 px")
+    func sameFramingOnTheKeptOriginal() {
+        let chosen = makeFraming().zoomed(by: 100, around: CGPoint(x: -0.4, y: 0.3))
+            .moved(by: CGSize(width: -1, height: 1))
+
+        let kept = AvatarFraming(pixelSize: CGSize(width: 2048, height: 1536), crop: chosen.cropRect)
+
+        #expect(AvatarFraming.isSameCrop(kept.cropRect, chosen.cropRect))
+        #expect(kept.cropRect.width * 2048 >= AvatarFraming.smallestSavedSide - 1, "still 512 px of the kept photo")
     }
 }

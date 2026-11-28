@@ -10,9 +10,10 @@ import SwiftUI
 /// `PhotosPicker` (it runs outside the app, so no photo-library permission is asked), the system camera full screen,
 /// reframing the photo she has, or removing it. A photo from the library or the camera, and the one she reframes, go
 /// through the same Move and scale step (`AvatarFramingView`, PHOTO-2) before anything is saved; the camera and the
-/// step share one full-screen cover, so a photo she took slides straight into framing. A photo that cannot be used,
-/// saved or removed says so in a toast with no picture and no name in it; a saved or removed one is announced to
-/// VoiceOver, since the circle changes in place.
+/// step share one full-screen cover, so a photo she took slides straight into framing. The whole photo is kept beside
+/// the square (`AvatarPhotoOriginal`), so reframing opens it where she left it and can zoom out past the square. A
+/// photo that cannot be used, saved or removed says so in a toast with no picture and no name in it; a saved or removed
+/// one is announced to VoiceOver, since the circle changes in place.
 struct AvatarPhotoPicker: ViewModifier {
     let ownerID: UUID?
     var prefersFrontCamera = false
@@ -56,7 +57,7 @@ struct AvatarPhotoPicker: ViewModifier {
             }
             .ignoresSafeArea()
         case .framing(let source):
-            AvatarFramingView(photo: prepared, onCancel: close) { rect in choose(rect, source: source) }
+            AvatarFramingView(photo: prepared, onCancel: close, onChoose: choose)
                 .task(id: source) { await prepare(source) }
         case nil:
             EmptyView()
@@ -77,14 +78,17 @@ struct AvatarPhotoPicker: ViewModifier {
     /// never reopens it.
     private func prepare(_ source: Source) async {
         prepared = nil
-        var data: Data?
-        switch source {
-        case .picked(let item): data = try? await item.loadTransferable(type: Data.self)
-        case .taken(let bytes): data = bytes
-        case .stored: if let ownerID { data = await photos?.photoData(for: ownerID) }
-        }
         var photo: AvatarFramingPhoto?
-        if let data { photo = await AvatarPhotoCropper.prepare(data) }
+        switch source {
+        case .picked(let item):
+            if let data = try? await item.loadTransferable(type: Data.self) {
+                photo = await AvatarPhotoCropper.prepare(data)
+            }
+        case .taken(let bytes):
+            photo = await AvatarPhotoCropper.prepare(bytes)
+        case .stored:
+            photo = await storedPhoto()
+        }
         guard !Task.isCancelled else { return }
         guard let photo else {
             close()
@@ -94,19 +98,29 @@ struct AvatarPhotoPicker: ViewModifier {
         prepared = photo
     }
 
-    /// Closes the step at once and saves the framed square; the circle shows the saving spinner meanwhile.
-    /// Reframing the photo she has without moving it saves nothing, so the photo is not compressed again for no
-    /// change.
-    private func choose(_ rect: CGRect, source: Source) {
+    /// Her kept original, framed where she left it; the square itself for a photo saved before originals were kept.
+    private func storedPhoto() async -> AvatarFramingPhoto? {
+        guard let ownerID, let photos else { return nil }
+        if let original = await photos.original(for: ownerID) {
+            return await AvatarPhotoCropper.prepare(original.image, origin: .savedOriginal(crop: original.crop))
+        }
+        guard let square = await photos.photoData(for: ownerID) else { return nil }
+        return await AvatarPhotoCropper.prepare(square, origin: .savedSquare)
+    }
+
+    /// Closes the step at once and saves the framed square with the photo it was framed from; the circle shows the
+    /// saving spinner meanwhile. Reframing the photo she has without changing it saves nothing
+    /// (`AvatarFramingPhoto.originalChange`).
+    private func choose(_ rect: CGRect) {
         guard let photo = prepared else { return }
         close()
-        if source == .stored && AvatarFraming.isWholePhoto(rect) { return }
+        guard let original = photo.originalChange(choosing: rect) else { return }
         Task {
             guard let square = try? await AvatarPhotoCropper.crop(photo.source, to: rect) else {
                 toasts?.show(AvatarPhotoFailure.unusable.message, kind: .problem)
                 return
             }
-            await save(square)
+            await save(square, original: original)
         }
     }
 
@@ -117,10 +131,10 @@ struct AvatarPhotoPicker: ViewModifier {
 
     // MARK: - Saving
 
-    private func save(_ data: Data) async {
+    private func save(_ data: Data, original: AvatarOriginalChange) async {
         guard let ownerID, let photos else { return }
         do {
-            try await photos.setPhoto(data, for: ownerID)
+            try await photos.setPhoto(data, for: ownerID, original: original)
             toasts?.announce(
                 String(interface: LocalizedStringResource("toast.avatarPhoto.saved", defaultValue: "Photo saved")),
                 haptic: true
@@ -156,7 +170,7 @@ struct AvatarPhotoPicker: ViewModifier {
     private enum Source: Equatable {
         case picked(PhotosPickerItem)
         case taken(Data)
-        /// The photo she already has (Adjust framing).
+        /// The photo she already has (Adjust framing): its kept original, or the square.
         case stored
     }
 }

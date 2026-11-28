@@ -128,6 +128,9 @@ final class DataExportService {
         for photo in try await repository.allAvatarPhotos() {
             guard let data = try await repository.avatarPhotoData(ownerID: photo.ownerID) else { continue }
             snapshot.avatarPhotos.append((photo, data))
+            if let original = try await repository.avatarPhotoOriginal(ownerID: photo.ownerID) {
+                snapshot.avatarOriginals[photo.ownerID] = original.image
+            }
         }
         return snapshot
     }

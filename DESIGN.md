@@ -676,22 +676,24 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
 ### Avatar photos (PHOTO-1, 2026-11-28, `docs/agent-notes/w5-photo.md`)
 
 - **On her booking page (WEB-1, D109):** the booking page settings have a "Your photo" section with one switch, "Show my photo on my booking page" (`bookingSettings.photoSwitch`, on by default): her own avatar photo shows in the page's circles (96 pt hero, 44 pt headers, 32 pt confirmation) instead of her initials. A client's photo never goes there.
-- **Changing a photo (owner, 2026-11-28):** always a tap on the circle itself, through `EditablePhotoAvatar` (`Screens/Shared/Avatar`): Quick access, More's profile card, Account, the client record and Edit client. The menu: View photo and Adjust framing (when there is one), Choose from library, Take photo, Remove photo. No badge, no separate row or note.
+- **Changing a photo (owner, 2026-11-28):** always a tap on the circle itself, through `EditablePhotoAvatar` (`Screens/Shared/Avatar`): Quick access, More's profile card, Account, the client record and Edit client. The menu: View photo and Crop photo (when there is one; one line in every language), Choose from library, Take photo, Remove photo. No badge, no separate row or note.
 - **Move and scale (PHOTO-2, 2026-11-28, `docs/agent-notes/w5-crop.md`, D112):** every new photo, from the library or the
-  camera, and Adjust framing on the one she has, opens one full-screen step before anything is saved, as in Contacts:
+  camera, and Crop photo on the one she has, opens one full-screen step before anything is saved, as in Contacts:
   the photo under a circle as large as the safe area allows (16 pt margins), the rest of the photo dimmed
   (`FramingPalette.scrim`, black 62 %, 80 % with Increase Contrast) with a 1 pt white ring on the circle's edge; pinch
   to zoom around the fingers, drag to move, double tap to zoom in to 2.5x where tapped and back; the photo can never
-  leave an empty corner in the circle's square, and zoom stops where the saved square would fall under 512 px (at most
-  5x). System bar: inline title "Move and scale", ✕ (`role: .cancel`) and ✓ Choose (`role: .confirm`). Choose closes
-  the step at once and saves exactly the framed square (the circle shows the saving spinner); reframing without a
-  change saves nothing. Dark in both appearances, like the system's photo editors; the canvas stays left to right in
-  Arabic (a photo is never mirrored). VoiceOver: the step announces its title; the photo is one adjustable element
-  ("Photo in the circle", value "Zoom 100%"): swipe up or down zooms, actions Move up / down / left / right (offered only
-  while the photo can move that way); zoom steps and double taps animate only without Reduce Motion. Loading (a photo
-  still coming from iCloud, the vault) is a spinner with ✕ live and ✓ disabled; an unreadable photo closes the step
-  with "Couldn't use this photo". The one custom screen of the photo flow: the native `PhotosPicker` cannot crop.
-
+  leave an empty corner in the circle's square, and zoom stops where the saved square would fall under 512 px of the
+  kept original (at most 4x). System bar: inline title "Move and scale", ✕ (`role: .cancel`) and ✓ Choose
+  (`role: .confirm`). Choose closes the step at once and saves exactly the framed square (the circle shows the saving
+  spinner) with the whole photo kept beside it (2048 px at most, no metadata, sealed; never on the booking page).
+  Crop photo opens that whole photo where she left it, so she can zoom out and move past the old square; reframing
+  without a change saves nothing. Dark in both appearances, like the system's photo editors; the canvas stays left to
+  right in Arabic (a photo is never mirrored). VoiceOver: the step announces its title; the photo is one adjustable
+  element ("Photo in the circle", value "Zoom 100%"): swipe up or down zooms, actions Move up / down / left / right
+  (offered only while the photo can move that way); zoom steps and double taps animate only without Reduce Motion.
+  Loading (a photo still coming from iCloud, the vault) is a spinner with ✕ live and ✓ disabled; an unreadable photo
+  closes the step with "Couldn't use this photo". The one custom screen of the photo flow: the native `PhotosPicker`
+  cannot crop.
 - **Where:** every circle that shows her or a client in the vault is `PhotoAvatar(name:ownerID:size:)`: the photo when
   there is one, else the gradient initials, same size and ring. People who are not in the vault (a booking request,
   the waitlist, an import preview, Welcome's sample cards) keep the plain `Avatar`.
