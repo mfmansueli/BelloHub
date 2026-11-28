@@ -64,11 +64,8 @@ struct SchedulingTimeSection: View {
     }
 
     private var showAllButton: some View {
-        Button { showsAllTimes = true } label: {
-            Text("scheduling.time.showAll")
-                .font(Typography.metaStrong).foregroundStyle(Palette.roseText)
-                .frame(minHeight: Spacing.touchTarget, alignment: .leading)
-        }
+        Button { showsAllTimes = true } label: { Text("scheduling.time.showAll") }
+        .buttonStyle(.belloLink)
         .accessibilityHint(Text("scheduling.time.showAllHint"))
         .accessibilityIdentifier("\(idPrefix).showAllTimesButton")
     }
@@ -109,11 +106,8 @@ struct SchedulingTimeSection: View {
 
     private var customTime: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            Button { showsCustomTime.toggle() } label: {
-                Text("scheduling.time.another")
-                    .font(Typography.metaStrong).foregroundStyle(Palette.roseText)
-                    .frame(minHeight: Spacing.touchTarget, alignment: .leading)
-            }
+            Button { showsCustomTime.toggle() } label: { Text("scheduling.time.another") }
+            .buttonStyle(.belloLink)
             .accessibilityAddTraits(.isButton)
             .accessibilityIdentifier("\(idPrefix).anotherTimeButton")
             if showsCustomTime {

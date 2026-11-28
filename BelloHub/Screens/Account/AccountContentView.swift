@@ -46,7 +46,7 @@ struct AccountContentView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .confirmationAction) {
-                Button(action: viewModel.save) { Text("account.save") }
+                Button(role: .confirm, action: viewModel.save)
                     .disabled(!viewModel.canSave)
                     .accessibilityIdentifier("account.saveButton")
                     .keyboardShortcut(.defaultAction)

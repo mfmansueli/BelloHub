@@ -32,7 +32,7 @@ struct RunningLateContentView: View {
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {
-                        Button { dismiss() } label: { Text("common.close") }
+                        Button(role: .close) { dismiss() }
                             .accessibilityIdentifier("runningLate.closeButton")
                             .keyboardShortcut(.cancelAction)
                     }
@@ -133,23 +133,18 @@ struct RunningLateContentView: View {
         .accessibilityIdentifier("runningLate.row.\(recipient.id.uuidString)")
     }
 
-    /// The 44 pt frame and its shape sit inside the label: on the button itself they only grew the layout, and the
-    /// link answered in its 19 pt line (F1-03).
+    /// The link level gives the 44 pt target (F1-03). Once opened, the words turn sage with a check: that color is the
+    /// state, not a hand-made link look.
     private func tellButton(_ recipient: RunningLateViewModel.Recipient, isOpened: Bool) -> some View {
         Button { viewModel.tell(recipient) } label: {
-            Group {
-                if isOpened {
-                    Label { Text("runningLate.opened") } icon: { Image(icon: .check) }
-                } else {
-                    Text("runningLate.tell")
-                }
+            if isOpened {
+                Label { Text("runningLate.opened") } icon: { Image(icon: .check) }
+                    .foregroundStyle(Palette.sageText)
+            } else {
+                Text("runningLate.tell")
             }
-            .padding(.horizontal, Spacing.sm)
-            .frame(minWidth: Spacing.touchTarget, minHeight: Spacing.touchTarget)
-            .contentShape(Rectangle())
         }
-        .font(Typography.metaStrong)
-        .foregroundStyle(isOpened ? Palette.sageText : Palette.roseText)
+        .buttonStyle(.belloLink)
         .disabled(viewModel.isWorking)
         .accessibilityIdentifier("runningLate.tell.\(recipient.id.uuidString)")
     }
@@ -159,12 +154,8 @@ struct RunningLateContentView: View {
     private func rescheduleButton(_ recipient: RunningLateViewModel.Recipient) -> some View {
         Button { sheet = .reschedule(appointmentID: recipient.appointment.id) } label: {
             Text("runningLate.reschedule")
-                .padding(.horizontal, Spacing.sm)
-                .frame(minWidth: Spacing.touchTarget, minHeight: Spacing.touchTarget)
-                .contentShape(Rectangle())
         }
-        .font(Typography.metaStrong)
-        .foregroundStyle(Palette.ink2)
+        .buttonStyle(.belloLink)
         .disabled(viewModel.isWorking)
         .accessibilityIdentifier("runningLate.reschedule.\(recipient.id.uuidString)")
     }

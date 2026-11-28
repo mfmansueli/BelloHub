@@ -23,7 +23,7 @@ struct RecordCorrectionSheet<Model: RecordCorrecting>: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button { viewModel.cancelCorrection() } label: { Text("common.cancel") }
+                    Button(role: .cancel) { viewModel.cancelCorrection() }
                         .accessibilityIdentifier("recordHistory.correction.cancelButton")
                         .keyboardShortcut(.cancelAction)
                 }
@@ -122,14 +122,10 @@ struct RecordCorrectionSheet<Model: RecordCorrecting>: View {
     private var saveBar: some View {
         FlowBottomBar {
             Button { viewModel.saveCorrection() } label: {
-                if viewModel.isWorking {
-                    ProgressView()
-                } else {
-                    Text(isCorrection ? "recordHistory.correction.save" : "recordHistory.edit.save")
-                }
+                Text(isCorrection ? "recordHistory.correction.save" : "recordHistory.edit.save")
             }
             .buttonStyle(.belloPrimary)
-            .disabled(viewModel.isWorking)
+            .buttonLoading(viewModel.isWorking)
             .accessibilityIdentifier("recordHistory.correction.saveButton")
         }
     }

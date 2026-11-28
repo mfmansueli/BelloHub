@@ -29,7 +29,7 @@ struct ExportRecordContentView: View {
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {
-                        Button { dismiss() } label: { Text("common.close") }
+                        Button(role: .close) { dismiss() }
                             .accessibilityIdentifier("exportRecord.closeButton")
                             .keyboardShortcut(.cancelAction)
                     }
@@ -191,15 +191,13 @@ struct ExportRecordContentView: View {
 
     private var exportBar: some View {
         FlowBottomBar {
+            // No `.disabled`: the bar shows only on the form, where the one thing that stops an export is the export
+            // already running, and the loading button ignores taps without looking greyed out.
             Button { viewModel.export() } label: {
-                if viewModel.isWorking {
-                    ProgressView()
-                } else {
-                    Label { Text("exportRecord.export") } icon: { Image(icon: .download) }
-                }
+                Label { Text("exportRecord.export") } icon: { Image(icon: .download) }
             }
             .buttonStyle(.belloPrimary)
-            .disabled(!viewModel.canExport)
+            .buttonLoading(viewModel.isWorking)
             .accessibilityIdentifier("exportRecord.exportButton")
         }
     }

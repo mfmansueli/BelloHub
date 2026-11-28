@@ -63,7 +63,7 @@ struct DayOffSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button { dismiss() } label: { Text("common.cancel") }
+                    Button(role: .cancel) { dismiss() }
                         .accessibilityIdentifier("availability.dayOffSheet.cancelButton")
                         .keyboardShortcut(.cancelAction)
                 }
@@ -103,7 +103,7 @@ struct DayOffSheet: View {
     }
 
     private func deleteButton(_ dayOff: DayOff) -> some View {
-        Button {
+        Button(role: .destructive) {
             Task {
                 await viewModel.deleteDayOff(id: dayOff.id, offersUndo: true)
                 if !viewModel.lastSaveFailed { dismiss() }
@@ -115,10 +115,10 @@ struct DayOffSheet: View {
 
     private var saveButton: some View {
         Button(action: save) {
-            if isSaving { ProgressView() } else { Text("availability.dayOffSheet.save") }
+            Text("availability.dayOffSheet.save")
         }
         .buttonStyle(.belloPrimary)
-        .disabled(isSaving)
+        .buttonLoading(isSaving)
         .padding(.horizontal, Spacing.gutter)
         .padding(.vertical, Spacing.md)
         .background(Palette.bg)

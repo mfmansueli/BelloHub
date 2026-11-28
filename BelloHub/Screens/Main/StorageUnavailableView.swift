@@ -25,10 +25,10 @@ struct StorageUnavailableView: View {
                 Button {
                     Task { await retry(onRetry) }
                 } label: {
-                    if isRetrying { ProgressView() } else { Text("bookingSetup.retry") }
+                    Text("bookingSetup.retry")
                 }
                 .buttonStyle(.belloPrimary)
-                .disabled(isRetrying)
+                .buttonLoading(isRetrying)
                 .accessibilityIdentifier("storage.retryButton")
             }
             VStack(spacing: Spacing.xs) {

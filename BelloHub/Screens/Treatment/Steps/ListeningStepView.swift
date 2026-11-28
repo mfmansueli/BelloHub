@@ -45,7 +45,7 @@ struct ListeningStepView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {
-                Button { viewModel.cancelListening() } label: { Text("common.cancel") }
+                Button(role: .cancel) { viewModel.cancelListening() }
                     .accessibilityIdentifier("treatmentFlow.listening.cancelButton")
                     .keyboardShortcut(.cancelAction)
             }

@@ -46,15 +46,14 @@ struct AppointmentActionsSection: View {
         }
     }
 
+    /// No-show and cancel are the first step of a destructive action (their sheets confirm): the destructive level.
+    /// The rest are light actions: links.
     private var secondaryLinks: some View {
         FlowLayout(spacing: Spacing.md, lineSpacing: Spacing.xs, wrapsLongChildren: true) {
             ForEach(layout.secondary, id: \.self) { action in
-                Button { onAction(action) } label: {
-                    Text(title(of: action))
-                        .font(Typography.calloutStrong)
-                        .foregroundStyle([.noShow, .cancel].contains(action) ? Palette.coralText : Palette.ink)
-                        .frame(minHeight: Spacing.touchTarget)
-                }
+                let isDestructive = [.noShow, .cancel].contains(action)
+                Button(role: isDestructive ? .destructive : nil) { onAction(action) } label: { Text(title(of: action)) }
+                .buttonStyle(isDestructive ? .belloDestructive : .belloLink)
                 .accessibilityIdentifier("appointment.\(action.rawValue)Button")
             }
         }

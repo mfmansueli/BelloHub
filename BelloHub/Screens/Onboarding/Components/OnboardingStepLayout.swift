@@ -39,10 +39,11 @@ struct OnboardingStepLayout<Content: View>: View {
         .scrollDismissesKeyboard(.interactively)
         .safeAreaInset(edge: .bottom) {
             Button(action: onContinue) {
-                if isWorking { ProgressView() } else { Text(continueTitle) }
+                Text(continueTitle)
             }
             .buttonStyle(.belloPrimary)
-            .disabled(!canContinue || isWorking)
+            .buttonLoading(isWorking)
+            .disabled(!canContinue)
             .padding(.horizontal, Spacing.gutter)
             .padding(.vertical, Spacing.md)
             .background(Palette.bg)

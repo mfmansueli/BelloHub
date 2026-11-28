@@ -34,7 +34,7 @@ struct CustomServiceSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button { dismiss() } label: { Text("common.cancel") }
+                    Button(role: .cancel) { dismiss() }
                         .accessibilityIdentifier("customService.cancelButton")
                         .keyboardShortcut(.cancelAction)
                 }

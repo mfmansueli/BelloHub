@@ -118,15 +118,11 @@ struct ClientInfoSection: View {
                 .foregroundStyle(Palette.ink)
                 .accessibilityAddTraits(.isHeader)
             Spacer(minLength: Spacing.row)
-            // At least 44 pt wide too: "Edit" and "Book" are shorter than that in English and Arabic (F2-08).
-            Button(action: perform) {
-                Text(action)
-                    .font(Typography.metaStrong)
-                    .foregroundStyle(Palette.roseText)
-                    .frame(minWidth: Spacing.touchTarget, minHeight: Spacing.touchTarget)
-                    .contentShape(Rectangle())
-            }
-            .accessibilityIdentifier(identifier)
+            // The link level keeps it at least 44 pt wide too: "Edit" and "Book" are shorter than that in English and
+            // Arabic (F2-08).
+            Button(action: perform) { Text(action) }
+                .buttonStyle(.belloLink)
+                .accessibilityIdentifier(identifier)
         }
         .padding(.top, Spacing.section)
         .padding(.bottom, Spacing.row)

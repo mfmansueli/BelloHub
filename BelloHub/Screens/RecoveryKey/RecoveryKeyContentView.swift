@@ -66,7 +66,7 @@ struct RecoveryKeyContentView: View {
                 Spacer(minLength: Spacing.sm)
                 if !viewModel.isRevealed {
                     Button(action: viewModel.reveal) { Text(revealTitle) }
-                        .buttonStyle(.belloTertiary)
+                        .buttonStyle(.belloLink)
                         .disabled(viewModel.isRevealing)
                         .accessibilityIdentifier("recoveryKey.revealButton")
                 }

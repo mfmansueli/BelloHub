@@ -245,9 +245,8 @@ struct SignInView: View {
     private var switchLink: some View {
         Button(action: onSwitchMode) {
             Text(mode == .create ? "onb.welcome.signIn" : "onb.signIn.create")
-                .font(Typography.metaStrong).foregroundStyle(Palette.roseText)
-                .frame(minHeight: Spacing.touchTarget)
         }
+        .buttonStyle(.belloLink)
         .accessibilityIdentifier("signIn.switchModeButton")
     }
 

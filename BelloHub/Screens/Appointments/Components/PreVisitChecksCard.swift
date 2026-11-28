@@ -85,9 +85,8 @@ struct PreVisitChecksCard: View {
     ) -> some View {
         Button { onRecord(action) } label: {
             Text(action == .consent ? "health.consent.add" : "health.patch.record")
-                .font(Typography.metaStrong).foregroundStyle(Palette.roseText)
-                .frame(minHeight: Spacing.touchTarget, alignment: .leading)
         }
+        .buttonStyle(.belloLink)
         .padding(.leading, 20 + Spacing.row)
         .accessibilityIdentifier("preVisit.action.\(action.rawValue)")
     }

@@ -50,7 +50,7 @@ struct BlockTimeContent: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button { dismiss() } label: { Text(isDone ? "common.close" : "common.cancel") }
+                    Button(role: isDone ? .close : .cancel) { dismiss() }
                         .accessibilityIdentifier("blockTime.cancelButton")
                         .keyboardShortcut(.cancelAction)
                 }
@@ -211,15 +211,15 @@ struct BlockTimeContent: View {
             if let message = viewModel.saveErrorMessage {
                 ErrorNotice(message: message).accessibilityIdentifier("blockTime.saveError")
             }
-            Button { Task { await viewModel.saveAsync(reasonText: reasonText) } } label: {
-                if viewModel.isSaving { ProgressView() } else { saveTitle }
-            }
+            Button { Task { await viewModel.saveAsync(reasonText: reasonText) } } label: { saveTitle }
             .buttonStyle(.belloPrimary)
-            .disabled(!viewModel.canSave)
+            .buttonLoading(viewModel.isSaving)
+            // canSave is false while saving; the loading button already ignores taps, so it is not greyed out too.
+            .disabled(!viewModel.isSaving && !viewModel.canSave)
             .accessibilityIdentifier("blockTime.saveButton")
             if viewModel.editing != nil {
                 Button(role: .destructive) { asksToRemove = true } label: { Text("calendar.block.remove.confirm") }
-                    .buttonStyle(.belloTertiary)
+                    .buttonStyle(.belloDestructive)
                     .disabled(viewModel.isSaving)
                     .accessibilityIdentifier("blockTime.removeButton")
             }

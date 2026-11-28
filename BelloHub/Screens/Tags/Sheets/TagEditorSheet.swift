@@ -61,7 +61,7 @@ struct TagEditorSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button { if hasChanges { asksDiscard = true } else { dismiss() } } label: { Text("common.cancel") }
+                    Button(role: .cancel) { if hasChanges { asksDiscard = true } else { dismiss() } }
                         .accessibilityIdentifier("tagEditor.cancelButton")
                         .keyboardShortcut(.cancelAction)
                 }
@@ -139,14 +139,11 @@ struct TagEditorSheet: View {
 
     private var saveButton: some View {
         Button(action: save) {
-            if isSaving {
-                ProgressView()
-            } else {
-                Text(mode.tag == nil ? "tags.editor.add" : "tags.editor.save")
-            }
+            Text(mode.tag == nil ? "tags.editor.add" : "tags.editor.save")
         }
         .buttonStyle(.belloPrimary)
-        .disabled(!canSave || isSaving)
+        .buttonLoading(isSaving)
+        .disabled(!canSave)
         .padding(.horizontal, Spacing.gutter)
         .padding(.vertical, Spacing.md)
         .background(Palette.bg)

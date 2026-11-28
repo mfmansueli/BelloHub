@@ -39,10 +39,10 @@ struct LegalNoticeSheet: View {
             .navigationTitle(Text(text.notice.title))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button { dismiss() } label: { Text("common.close") }
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(role: .close) { dismiss() }
                         .accessibilityIdentifier("legalNotice.closeButton")
-                        .keyboardShortcut(.defaultAction)
+                        .keyboardShortcut(.cancelAction)
                 }
             }
         }

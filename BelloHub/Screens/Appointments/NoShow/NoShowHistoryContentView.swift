@@ -142,11 +142,8 @@ struct NoShowHistoryContentView: View {
                 standing(entry.standing)
             }
             if entry.canForgive {
-                Button { viewModel.forgive(entry) } label: {
-                    Text("noShowHistory.forgive")
-                        .font(Typography.metaStrong).foregroundStyle(Palette.roseText)
-                        .frame(minHeight: Spacing.touchTarget, alignment: .leading)
-                }
+                Button { viewModel.forgive(entry) } label: { Text("noShowHistory.forgive") }
+                .buttonStyle(.belloLink)
                 .disabled(viewModel.isWorking)
                 .accessibilityIdentifier("noShowHistory.forgive.\(entry.id.uuidString)")
             }

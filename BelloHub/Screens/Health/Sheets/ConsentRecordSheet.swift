@@ -216,7 +216,7 @@ struct ConsentRecordSheet: View {
         Button(role: .destructive) { viewModel.isConfirmingDelete = true } label: {
             Label { Text(deleteLabel) } icon: { Image(icon: .trash) }
         }
-        .buttonStyle(.belloTertiary)
+        .buttonStyle(.belloDestructive)
         .accessibilityIdentifier("consent.deleteButton")
     }
 
@@ -229,11 +229,11 @@ struct ConsentRecordSheet: View {
                     .accessibilityAddTraits(.updatesFrequently)
                     .accessibilityIdentifier("consent.error")
             }
-            Button { viewModel.save() } label: {
-                if viewModel.isSaving { ProgressView() } else { Text(isForm ? "consent.save.form" : "consent.save") }
-            }
+            Button { viewModel.save() } label: { Text(isForm ? "consent.save.form" : "consent.save") }
             .buttonStyle(.belloPrimary)
-            .disabled(!viewModel.canSave)
+            .buttonLoading(viewModel.isSaving)
+            // `canSave` is false while saving too: the spinner says it works, not a greyed-out button.
+            .disabled(!viewModel.canSave && !viewModel.isSaving)
             .accessibilityIdentifier("consent.saveButton")
         }
         .padding(.horizontal, Spacing.gutter)

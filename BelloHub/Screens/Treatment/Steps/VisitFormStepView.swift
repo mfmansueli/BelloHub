@@ -26,7 +26,7 @@ struct VisitFormStepView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(action: onCancel) { Text("common.close") }
+                    Button(role: .close, action: onCancel)
                         .accessibilityIdentifier("treatmentFlow.register.cancelButton")
                         .keyboardShortcut(.cancelAction)
                 }
@@ -272,14 +272,13 @@ struct VisitFormStepView: View {
         } else {
             FlowBottomBar {
                 Button { viewModel.finalizeTapped() } label: {
-                    if viewModel.isSaving && viewModel.autosave != .saving {
-                        ProgressView()
-                    } else {
-                        Text(viewModel.isFinalized ? "visitForm.saveChanges" : "visitForm.finalize")
-                    }
+                    Text(viewModel.isFinalized ? "visitForm.saveChanges" : "visitForm.finalize")
                 }
                 .buttonStyle(.belloPrimary)
-                .disabled(viewModel.isSaving)
+                // The spinner is for her own finalize; while a draft autosaves the button only waits, so a tap never
+                // races that save.
+                .buttonLoading(viewModel.isSaving && viewModel.autosave != .saving)
+                .disabled(viewModel.isSaving && viewModel.autosave == .saving)
                 .accessibilityIdentifier("treatmentFlow.form.saveButton")
                 Text("visitForm.finalize.hint")
                     .font(Typography.footnote).foregroundStyle(Palette.ink2)

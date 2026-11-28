@@ -89,14 +89,9 @@ struct WeekGlanceContent: View {
                 .accessibilityIdentifier("weekGlance.nextWeek")
             }
             if !viewModel.isThisWeek {
-                // The 44 pt frame inside the label, so the link answers in it and not in its text line only.
-                Button { viewModel.showWeek(offset: 0) } label: {
-                    Text("weekGlance.backToThisWeek")
-                        .frame(minHeight: Spacing.touchTarget)
-                        .contentShape(Rectangle())
-                }
-                .font(Typography.footnoteStrong)
-                .accessibilityIdentifier("weekGlance.thisWeekButton")
+                Button { viewModel.showWeek(offset: 0) } label: { Text("weekGlance.backToThisWeek") }
+                    .buttonStyle(.belloLink)
+                    .accessibilityIdentifier("weekGlance.thisWeekButton")
             }
         }
         .tint(Palette.roseDeepText)

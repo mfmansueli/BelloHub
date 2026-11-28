@@ -94,7 +94,7 @@ struct HomeContentView: View {
                 Label { Text("home.quick.newAppointment") } icon: { Image(icon: .plus) }
                     .frame(maxWidth: .infinity)
             }
-            .buttonStyle(.belloSecondary)
+            .buttonStyle(.belloPrimary)
             .accessibilityIdentifier("home.quick.newAppointment")
             Button { picksClient = true } label: {
                 Label { Text("home.quick.registerVisit") } icon: { Image(icon: .compose) }

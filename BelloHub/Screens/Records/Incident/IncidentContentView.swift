@@ -33,7 +33,7 @@ struct IncidentContentView: View {
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {
-                        Button { dismiss() } label: { Text("common.close") }
+                        Button(role: .close) { dismiss() }
                             .accessibilityIdentifier("incident.closeButton")
                             .keyboardShortcut(.cancelAction)
                     }
@@ -178,12 +178,12 @@ struct IncidentContentView: View {
 
     private var saveBar: some View {
         FlowBottomBar {
-            Button { viewModel.save() } label: {
-                if viewModel.isWorking { ProgressView() } else { Text("incident.save") }
-            }
-            .buttonStyle(.belloPrimary)
-            .disabled(!viewModel.canSave)
-            .accessibilityIdentifier("incident.saveButton")
+            Button { viewModel.save() } label: { Text("incident.save") }
+                .buttonStyle(.belloPrimary)
+                .buttonLoading(viewModel.isWorking)
+                // The choices only: while it saves, the loading button ignores taps without looking greyed out.
+                .disabled(!IncidentRules.canSave(viewModel.draft))
+                .accessibilityIdentifier("incident.saveButton")
             if !IncidentRules.canSave(viewModel.draft) {
                 Text("incident.needsChoices").font(Typography.footnote).foregroundStyle(Palette.ink2)
             }

@@ -141,12 +141,9 @@ struct HelpView: View {
     @ViewBuilder
     private func link(to destination: HelpTopics.Destination, for topic: HelpTopics.Topic) -> some View {
         let label = HStack(spacing: Spacing.xs) {
-            linkText(for: topic, destination: destination).font(Typography.bodyStrong)
-            Image(icon: .forward).font(Typography.meta.weight(.semibold)).accessibilityHidden(true)
+            linkText(for: topic, destination: destination)
+            Image(icon: .forward).accessibilityHidden(true)
         }
-        .foregroundStyle(Palette.roseText)
-        .frame(minHeight: Spacing.touchTarget, alignment: .leading)
-        .contentShape(Rectangle())
         Group {
             switch destination {
             case .more(let route):
@@ -155,7 +152,7 @@ struct HelpView: View {
                 Button { navigation?.selection = .clients } label: { label }
             }
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.belloLink)
         .padding(.bottom, Spacing.xs)
         .accessibilityIdentifier("help.link.\(topic.id)")
     }

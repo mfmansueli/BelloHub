@@ -20,12 +20,8 @@ struct SectionHeader: View {
                 .accessibilityAddTraits(.isHeader)
             Spacer(minLength: Spacing.row)
             if let actionTitle, let action {
-                Button(action: action) {
-                    Text(actionTitle)
-                        .font(Typography.metaStrong)
-                        .foregroundStyle(Palette.roseText)
-                        .frame(minHeight: Spacing.touchTarget)
-                }
+                Button(action: action) { Text(actionTitle) }
+                    .buttonStyle(.belloLink)
             }
         }
         .padding(.top, Spacing.section)

@@ -25,11 +25,9 @@ struct BookingActivityCards: View {
         HStack(alignment: .firstTextBaseline) {
             SectionHeader(title: "alerts.section.activity")
             Spacer(minLength: Spacing.sm)
-            Button(action: onAllSeen) {
-                Text("alerts.activity.allSeen").font(Typography.metaStrong).foregroundStyle(Palette.roseText)
-                    .frame(minHeight: Spacing.touchTarget)
-            }
-            .accessibilityIdentifier("alerts.activity.allSeen")
+            Button(action: onAllSeen) { Text("alerts.activity.allSeen") }
+                .buttonStyle(.belloLink)
+                .accessibilityIdentifier("alerts.activity.allSeen")
         }
         .motionRow()
         ForEach(activity.items) { item in card(item).motionRow() }

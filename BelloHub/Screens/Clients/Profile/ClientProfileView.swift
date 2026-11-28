@@ -265,7 +265,6 @@ struct ClientProfileView: View {
             .accessibilityIdentifier("clientRecord.menu.export")
         } label: {
             Image(icon: .ellipsis)
-                .frame(width: Spacing.touchTarget, height: Spacing.touchTarget)
         }
         .accessibilityLabel(Text("clientRecord.menu.label"))
         .accessibilityIdentifier("clientRecord.menu")

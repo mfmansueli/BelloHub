@@ -31,7 +31,7 @@ struct MessageClientContentView: View {
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {
-                        Button { dismiss() } label: { Text("common.close") }
+                        Button(role: .close) { dismiss() }
                             .accessibilityIdentifier("messageClient.closeButton")
                             .keyboardShortcut(.cancelAction)
                     }
@@ -81,9 +81,8 @@ struct MessageClientContentView: View {
                 outcome
                 NavigationLink { QuickRepliesView() } label: {
                     Text("messageClient.editTemplates")
-                        .font(Typography.metaStrong).foregroundStyle(Palette.roseText)
-                        .frame(minHeight: Spacing.touchTarget, alignment: .leading)
                 }
+                .buttonStyle(.belloLink)
                 .accessibilityIdentifier("messageClient.editTemplatesLink")
             }
             .padding(.horizontal, Spacing.gutter)
@@ -233,14 +232,11 @@ struct MessageClientContentView: View {
 
     private var openButton: some View {
         Button { viewModel.open() } label: {
-            if viewModel.isWorking {
-                ProgressView()
-            } else {
-                Text(viewModel.hasNumber ? "messageClient.open" : "messageClient.share")
-            }
+            Text(viewModel.hasNumber ? "messageClient.open" : "messageClient.share")
         }
         .buttonStyle(.belloPrimary)
-        .disabled(viewModel.selectedReply == nil || viewModel.isWorking || viewModel.isPreparingLink)
+        .buttonLoading(viewModel.isWorking)
+        .disabled(viewModel.selectedReply == nil || viewModel.isPreparingLink)
         .padding(.horizontal, Spacing.gutter)
         .padding(.vertical, Spacing.md)
         .background(Palette.bg)

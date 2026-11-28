@@ -34,7 +34,7 @@ struct ClientMessageContentView: View {
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {
-                        Button { dismiss() } label: { Text("common.close") }
+                        Button(role: .close) { dismiss() }
                             .accessibilityIdentifier("clientMessage.closeButton")
                             .keyboardShortcut(.cancelAction)
                     }
@@ -209,14 +209,12 @@ struct ClientMessageContentView: View {
 
     private var openButton: some View {
         Button { viewModel.open() } label: {
-            if viewModel.isWorking {
-                ProgressView()
-            } else {
-                Text(viewModel.hasNumber ? "messageClient.open" : "messageClient.share")
-            }
+            Text(viewModel.hasNumber ? "messageClient.open" : "messageClient.share")
         }
         .buttonStyle(.belloPrimary)
-        .disabled(!viewModel.canOpen)
+        .buttonLoading(viewModel.isWorking)
+        // canOpen is false while working too; the loading button keeps its color instead of greying out.
+        .disabled(!viewModel.canOpen && !viewModel.isWorking)
         .padding(.horizontal, Spacing.gutter)
         .padding(.vertical, Spacing.md)
         .background(Palette.bg)

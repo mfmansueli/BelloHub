@@ -81,7 +81,7 @@ struct ClientPhotosSection: View {
                     .foregroundStyle(Palette.ink2)
                 Spacer(minLength: Spacing.sm)
                 Button { stopComparing() } label: { Text("common.cancel") }
-                    .buttonStyle(.belloChip(selected: false))
+                    .buttonStyle(.belloLink)
                     .accessibilityIdentifier("clientRecord.photos.compareCancel")
             } else {
                 Spacer(minLength: 0)

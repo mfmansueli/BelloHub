@@ -33,7 +33,7 @@ struct SuggestTimeSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button { dismiss() } label: { Text("common.close") }
+                    Button(role: .close) { dismiss() }
                         .accessibilityIdentifier("bookingRequest.suggest.closeButton")
                         .keyboardShortcut(.cancelAction)
                 }
@@ -42,7 +42,7 @@ struct SuggestTimeSheet: View {
                 if !viewModel.isSuggested {
                     Button(action: viewModel.suggest) { Text("bookingRequest.suggest.send") }
                         .buttonStyle(.belloPrimary)
-                        .disabled(viewModel.isSuggesting)
+                        .buttonLoading(viewModel.isSuggesting)
                         .accessibilityIdentifier("bookingRequest.suggest.sendButton")
                         .padding(.horizontal, Spacing.gutter)
                         .padding(.vertical, Spacing.md)

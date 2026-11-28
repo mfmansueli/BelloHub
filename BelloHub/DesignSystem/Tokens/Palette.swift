@@ -118,6 +118,13 @@ enum Palette {
     /// the brand orange.
     static let coralText = Color(light: 0xAE2419, dark: 0xFF9C92, lightIncreased: 0x8A1A11, darkIncreased: 0xFFC0B8)
     static let coralBg = Color(light: 0xFDE2E0, dark: 0x3A1816)
+    /// Fill of the final confirmation of a destructive action (`.belloDestructiveConfirm`): the system red deepened
+    /// until white reads on it (the system's own red leaves white at 3.6:1).
+    static let destructiveFill = Color(
+        light: 0xC4281C, dark: 0xCC3328, lightIncreased: 0x8A1A11, darkIncreased: 0x9A1C12
+    )
+    /// Label on `destructiveFill`.
+    static let onDestructive = Color(hex: 0xFFFFFF)
 
     // MARK: Neutral
 
