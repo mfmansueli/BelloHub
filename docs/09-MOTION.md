@@ -174,7 +174,6 @@ nothing travels across days she did not ask to see. The week strip is a pager of
 (the same weekday) and the content crossfades; when the day pages into another week the strip glides there with
 `ease(0.3)` (straight there with Reduce Motion). The selected-day indicator still slides between the days
 (`matchedGeometryEffect`, `ease(0.3)`); the "now" line glides each minute; a rescheduled visit glides to its new
-slot and a visit whose neighbour left widens (`motionSettle`). The skeleton to content swap crossfades. A change of
-the space the pages get (a menu or a popover on the iPhone SE) sets the page shown again without motion. `DaySlide`
+slot and a visit whose neighbour left widens (`motionSettle`). The skeleton to content swap crossfades. `DaySlide`
 and `MotionChange.Kind.slide` are gone. There is no drag-to-move gesture (moving is the Reschedule sheet). Time-of-day
 rules and business-zone logic are untouched (`docs/agent-notes/fix-reschedule-day.md`).

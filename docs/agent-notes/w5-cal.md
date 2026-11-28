@@ -43,3 +43,17 @@ flow/w5-anchor and flow/w5-busy (their work was not redone). Nothing pushed, mer
 - Translator notes: Arabic feminine imperatives in `record.field.nextVisitReminder` and
   `beforeYouStart.rememberToday`; Indonesian "hari ini" in 9 older rows; week-glance slot titles in de, tr and ar.
 - At accessibility sizes the header lives inside each page (one swipe on one thing), so it moves with the page.
+- iPhone SE (iOS 27.0), dark review run: on launch the day pager sometimes rested on a page far from the selected day
+  (skeleton cards under "Heute 2 Personen"); light runs and every iPhone 17 run were right. Re-centring the pager fixed
+  the picture, but any `ScrollViewReader` around the paging scroll view made the toolbar ⋯ menu ignore the tap on
+  "Block time" (CalendarUITests.testABlockIsListedOpenedAndRemoved, reproduced 4 times, isolated to the reader alone),
+  so it was reverted. Next try: re-set `position` through the binding when `onScrollTargetVisibilityChange` reports
+  a page at rest that is not `position`.
+- The "crashed or ran past its time allowance" line in test.sh after a failed UI test is xcodebuild relaunching the
+  runner, not an app crash.
+
+## Verification
+
+- `scripts/test.sh fast`: 3778 passed. CalendarUITests, MotionUITests calendar tests, CalendarAuditUITests (default and
+  largest size) passed. `check-ui-patterns.sh` and `check-strings.sh --final` pass.
+- Screenshots (CalendarReviewUITests, dark and light): iPhone 17 in pt-BR, en, de, ar; iPhone SE in en, de.
