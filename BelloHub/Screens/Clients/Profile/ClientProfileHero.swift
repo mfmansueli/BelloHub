@@ -10,7 +10,7 @@ import SwiftUI
 /// phone number; Message is always there, since its sheet can share the text another way and says so (CLI-21). The
 /// chips that lead somewhere act (CLI-07): the no-shows open their history, "Online booking stopped" and "Archived"
 /// open Edit, where both are switched back. The avatar is 100 pt (PHOTO-1): with a photo, a tap opens it full screen
-/// with the system zoom, and the camera badge changes or removes it; without one, a tap on either adds one.
+/// with View photo, change or remove in the circle's own menu; without one, the same tap adds one.
 struct ClientProfileHero: View {
     let client: Client
     let chips: [ClientProfileChip]
@@ -65,30 +65,17 @@ struct ClientProfileHero: View {
             .avatarPhotoPicker(ownerID: client.id, action: $photoAction)
     }
 
-    /// With a photo: the circle opens it and the badge is its own menu (two controls, two names for VoiceOver).
-    /// Without one: one menu, the badge only drawn on it.
-    @ViewBuilder
+    /// The circle is the one control (owner, 2026-11-28): a tap opens the photo menu, which starts with View photo
+    /// when there is one. No badge or extra button beside it.
     private var avatarControl: some View {
-        if hasPhoto {
-            Button { showsPhoto = true } label: { circle }
-                .buttonStyle(.plain)
-                .matchedTransitionSource(id: client.id, in: photoTransition)
-                .accessibilityLabel(Text("avatarPhoto.open"))
-                .accessibilityIdentifier("clientProfile.photo")
-                .overlay(alignment: .bottomTrailing) {
-                    Menu { menuItems } label: { badge }
-                        .accessibilityLabel(Text("avatarPhoto.change"))
-                        .accessibilityIdentifier("clientProfile.photoMenu")
-                }
-                .fullScreenCover(isPresented: $showsPhoto) {
-                    AvatarPhotoViewer(ownerID: client.id, name: client.name)
-                        .navigationTransition(.zoom(sourceID: client.id, in: photoTransition))
-                }
-        } else {
-            Menu { menuItems } label: { circle.overlay(alignment: .bottomTrailing) { badge } }
-                .accessibilityLabel(Text("avatarPhoto.add"))
-                .accessibilityIdentifier("clientProfile.photoMenu")
-        }
+        Menu { menuItems } label: { circle }
+            .matchedTransitionSource(id: client.id, in: photoTransition)
+            .accessibilityLabel(Text(hasPhoto ? "avatarPhoto.change" : "avatarPhoto.add"))
+            .accessibilityIdentifier("clientProfile.photoMenu")
+            .fullScreenCover(isPresented: $showsPhoto) {
+                AvatarPhotoViewer(ownerID: client.id, name: client.name)
+                    .navigationTransition(.zoom(sourceID: client.id, in: photoTransition))
+            }
     }
 
     private var circle: some View {
@@ -100,19 +87,10 @@ struct ClientProfileHero: View {
     }
 
     private var menuItems: some View {
-        AvatarPhotoMenuItems(hasPhoto: hasPhoto, identifierPrefix: "clientProfile.photoMenu") { photoAction = $0 }
-    }
-
-    /// A camera on the circle's edge; the touch area is the full 44 pt around it.
-    private var badge: some View {
-        Image(icon: .camera)
-            .iconFont(13, weight: .semibold)
-            .foregroundStyle(HeroPalette.ink)
-            .frame(width: 30, height: 30)
-            .background(HeroPalette.raised, in: Circle())
-            .frame(width: Spacing.touchTarget, height: Spacing.touchTarget)
-            .contentShape(Rectangle())
-            .accessibilityHidden(true)
+        AvatarPhotoMenuItems(
+            hasPhoto: hasPhoto, identifierPrefix: "clientProfile.photoMenu",
+            onView: { showsPhoto = true }, onChoose: { photoAction = $0 }
+        )
     }
 
     // MARK: - Contact

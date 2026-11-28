@@ -13,9 +13,17 @@ struct AvatarPhotoMenuItems: View {
     /// "home.quickAccess.photo" makes "home.quickAccess.photo.library", ".camera" and ".remove".
     let identifierPrefix: String
     var includesRemove = true
+    /// Opens the photo full screen; the menu's first item when there is a photo (the circle itself opens the menu).
+    var onView: (() -> Void)?
     let onChoose: (AvatarPhotoAction) -> Void
 
     var body: some View {
+        if hasPhoto, let onView {
+            Button(action: onView) {
+                Label { Text("avatarPhoto.open") } icon: { Image(systemName: "arrow.up.left.and.arrow.down.right") }
+            }
+            .accessibilityIdentifier("\(identifierPrefix).view")
+        }
         Button { onChoose(.library) } label: {
             Label { Text("avatarPhoto.library") } icon: { Image(icon: .image) }
         }

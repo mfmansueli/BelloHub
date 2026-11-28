@@ -13,6 +13,7 @@ import SwiftUI
 struct QuickAccessSheet: View {
     @State private var viewModel = QuickAccessViewModel()
     @State private var photoAction: AvatarPhotoAction?
+    @State private var showsPhoto = false
 
     @Environment(ProfileService.self) private var profile
     @Environment(BookingSetupService.self) private var bookingSetup
@@ -47,7 +48,6 @@ struct QuickAccessSheet: View {
                 VStack(alignment: .leading, spacing: Spacing.lg) {
                     VStack(spacing: Spacing.sm) {
                         profileCard
-                        photoRows
                     }
                     linkCard
                     section("more.section.business", items: QuickAccessItem.business)
@@ -73,61 +73,60 @@ struct QuickAccessSheet: View {
 
     // MARK: - Parts
 
+    /// Her photo is the circle itself (owner, 2026-11-28): a tap opens the photo menu; the rest opens Account.
     private var profileCard: some View {
-        Button { open([.account]) } label: {
-            HStack(spacing: Spacing.md) {
-                PhotoAvatar(name: subtitles.name, ownerID: profile.profile?.id, size: 64)
-                VStack(alignment: .leading, spacing: Spacing.xxs) {
-                    Text(verbatim: subtitles.name).font(Typography.subtitle).foregroundStyle(Palette.ink)
-                    if !subtitles.headline.isEmpty {
-                        Text(spoken: subtitles.headline, locale: locale).font(Typography.meta)
-                            .foregroundStyle(Palette.ink2)
+        HStack(spacing: Spacing.md) {
+            avatarMenu
+            Button { open([.account]) } label: {
+                HStack(spacing: Spacing.md) {
+                    VStack(alignment: .leading, spacing: Spacing.xxs) {
+                        Text(verbatim: subtitles.name).font(Typography.subtitle).foregroundStyle(Palette.ink)
+                        if !subtitles.headline.isEmpty {
+                            Text(spoken: subtitles.headline, locale: locale).font(Typography.meta)
+                                .foregroundStyle(Palette.ink2)
+                        }
+                        Text("more.profileCard.open").font(Typography.metaStrong).foregroundStyle(Palette.roseText)
                     }
-                    Text("more.profileCard.open").font(Typography.metaStrong).foregroundStyle(Palette.roseText)
+                    Spacer(minLength: 0)
+                    Image(icon: .forward)
+                        .iconFont(14, weight: .semibold)
+                        .foregroundStyle(Palette.ink2)
+                        .accessibilityHidden(true)
                 }
-                Spacer(minLength: 0)
-                Image(icon: .forward)
-                    .iconFont(14, weight: .semibold)
-                    .foregroundStyle(Palette.ink2)
-                    .accessibilityHidden(true)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .contentShape(Rectangle())
             }
-            .padding(Spacing.md)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .belloCard()
-            .contentShape(Rectangle())
+            .buttonStyle(.plain)
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("home.quickAccess.profile")
         }
-        .buttonStyle(.plain)
-        .accessibilityElement(children: .combine)
-        .accessibilityIdentifier("home.quickAccess.profile")
+        .padding(Spacing.md)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .belloCard()
     }
 
-    /// Her own photo: a menu to choose or take one, and Remove beside it when there is one. Hidden until her profile
-    /// exists, since the photo belongs to it.
     @ViewBuilder
-    private var photoRows: some View {
+    private var avatarMenu: some View {
+        let avatar = PhotoAvatar(name: subtitles.name, ownerID: profile.profile?.id, size: 64)
         if let ownerID = profile.profile?.id, let photos {
             let hasPhoto = photos.hasPhoto(ownerID)
-            ListCard(dividerInset: 72) {
-                Menu {
-                    AvatarPhotoMenuItems(
-                        hasPhoto: hasPhoto, identifierPrefix: "home.quickAccess.photo", includesRemove: false
-                    ) { photoAction = $0 }
-                } label: {
-                    let title: LocalizedStringKey = hasPhoto ? "avatarPhoto.change" : "avatarPhoto.add"
-                    MoreRow(icon: .camera, tint: .rose, title: Text(title))
-                }
-                .buttonStyle(.plain)
-                .disabled(photos.isSaving(ownerID))
-                .accessibilityIdentifier("home.quickAccess.photo")
-                if hasPhoto {
-                    Button { photoAction = .remove } label: {
-                        MoreRow(icon: .trash, tint: .neutral, title: Text("avatarPhoto.remove"))
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityIdentifier("home.quickAccess.photo.remove")
-                }
+            Menu {
+                AvatarPhotoMenuItems(
+                    hasPhoto: hasPhoto, identifierPrefix: "home.quickAccess.photo",
+                    onView: { showsPhoto = true }, onChoose: { photoAction = $0 }
+                )
+            } label: {
+                avatar.overlay { if photos.isSaving(ownerID) { ProgressView() } }
             }
+            .disabled(photos.isSaving(ownerID))
+            .accessibilityLabel(Text(hasPhoto ? "avatarPhoto.change" : "avatarPhoto.add"))
+            .accessibilityIdentifier("home.quickAccess.photo")
             .avatarPhotoPicker(ownerID: ownerID, prefersFrontCamera: true, action: $photoAction)
+            .fullScreenCover(isPresented: $showsPhoto) {
+                AvatarPhotoViewer(ownerID: ownerID, name: subtitles.name)
+            }
+        } else {
+            avatar
         }
     }
 
