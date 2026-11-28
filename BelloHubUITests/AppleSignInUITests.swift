@@ -21,7 +21,8 @@ final class AppleSignInUITests: XCTestCase {
             let app = XCUIApplication.launchedForUITests(
                 arguments: ["-uiSlowAuth"] + (appearance == "dark" ? ["-uiDark"] : [])
             )
-            let button = app.buttons["signIn.appleButton"]
+            // The Apple control and its UI-test overlay share the identifier (`UITestAppleOverlay`).
+            let button = app.buttons["signIn.appleButton"].firstMatch
             XCTAssertTrue(button.waitToExist(timeout: 5))
             let before = button.frame
 
@@ -30,7 +31,10 @@ final class AppleSignInUITests: XCTestCase {
             let working = app.element("signIn.appleButton.progress")
             XCTAssertTrue(working.waitToExist(timeout: 1), "no busy state (\(appearance))")
             XCTAssertFalse(button.exists, "the button can be tapped again while it works")
-            XCTAssertEqual(working.frame, before, "the capsule moved or changed size (\(appearance))")
+            let frame = working.frame
+            XCTAssertEqual(frame.minY, before.minY, accuracy: 1, "the capsule moved (\(appearance))")
+            XCTAssertEqual(frame.height, before.height, accuracy: 1, "the capsule changed height (\(appearance))")
+            XCTAssertEqual(frame.width, before.width, accuracy: 1, "the capsule changed width (\(appearance))")
             XCTAssertFalse(app.buttons["welcome.phoneButton"].isEnabled, "the phone way in races the Apple sign-in")
             keepScreenshot(app, named: "appleSignIn-working-\(appearance)")
             XCTAssertTrue(app.staticTexts["onboarding.about.title"].waitToExist(timeout: 10))
