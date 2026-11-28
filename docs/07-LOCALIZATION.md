@@ -435,9 +435,22 @@ system context menu fits one line at the default text size in every localization
 the line that held "Ajustar enquadra-" before it broke), no word long enough to be hyphenated. When only the bare verb
 fits, drop the object, as Apple does (pt-PT *Recortar*, de *Zuschneiden*, fr *Recadrer*). The avatar framing step uses
 Apple's Contacts words in each language (title "Move and Scale", button "Choose"); a VoiceOver hint names actions with
-VoiceOver's own word in that language (hi *क्रियाएँ*, *क्रियाओं* after a postposition); swipe is VoiceOver's word too (id
-*gesek*, never *geser*, which is move; ar *السحب*, not *التمرير*, which is scrolling). `AvatarFramingUITests` checks the
-reframe item in all fourteen.
+VoiceOver's own word in that language (hi *क्रियाएँ*, *क्रियाओं* after a postposition); swipe is iOS's own word too, in
+VoiceOver hints and visible text alike (ar *السحب*, not *التمرير*, which is scrolling). Indonesian (SEG-1, 2026-11-28):
+the swipe gesture is *gesek* everywhere (*Gesek untuk menghapus…*, *Gesek ke atas…*, as iOS writes *Gesek ke atas untuk
+membuka*), never *geser*; *geser* stays only where iOS itself uses it for moving or sliding something: the Move and
+Scale step *Geser dan ubah skala* (iOS *Geser dan Ubah Skala*) and a slider, *penggeser* (iOS *Penggeser*). Drag is
+*seret*, move one place is *pindahkan*. `AvatarFramingUITests` checks the reframe item in all fourteen.
+
+**Time zone names (SEG-1, 2026-11-28).** The time zone menu shows CLDR's generic name in the reader's language with its
+first letter capitalized in her locale (es, fr: CLDR writes *hora de Europa central*, *heure d’Europe centrale* for use
+inside a sentence; the rest stays as CLDR writes it; tr capitalizes *i* as *İ*; hi and ar have no case). When two offered
+zones share a name, CLDR's city in her language follows after " · ", which Apple uses as a separator in every one of
+these languages, ar and hi included; in ar both parts are Arabic, so the line reads name, then city, right to left. Open:
+CLDR's fallback for a zone with no shared name (Europe/London, Europe/Dublin; in it also Istanbul and Rio Branco) is not
+native in pt, es, fr and it (*Horário Reino Unido*, *Hora de Reino Unido*, *Heure : Royaume-Uni*, *Ora Regno Unito*):
+those zones need their own catalog names (*Horário do Reino Unido*, *Hora do Reino Unido*, *Hora del Reino Unido*,
+*Heure du Royaume-Uni*, *Ora del Regno Unito*).
 
 ### 4.6 Legal texts: address and register (LEGAL-REG, decided 2026-11-25)
 
