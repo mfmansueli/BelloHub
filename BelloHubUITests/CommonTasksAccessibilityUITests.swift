@@ -63,8 +63,8 @@ final class CommonTasksAccessibilityUITests: XCTestCase {
             }
             slot.tap()
             XCTAssertTrue(app.element("newAppointment.confirmButton").waitToExist(timeout: 5), name(hook))
-            app.tapButton("newAppointment.client.0")
-            app.tapButton("newAppointment.service.0")
+            app.choose("newAppointment.client.0", from: "newAppointment.clientRow")
+            app.choose("newAppointment.service.0", from: "newAppointment.serviceRow")
             app.tapButton("newAppointment.confirmButton")
             XCTAssertTrue(app.element("newAppointment.booked.title").waitToExist(timeout: 8), name(hook))
             app.tapButton("newAppointment.booked.doneButton")

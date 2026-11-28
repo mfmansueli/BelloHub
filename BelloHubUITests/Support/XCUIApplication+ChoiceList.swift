@@ -17,6 +17,19 @@ extension XCUIApplication {
         XCTAssertTrue(buttons[link].waitToExist(timeout: 5), "back on the form", file: file, line: line)
     }
 
+    /// Picks a segment of a segmented choice (`SegmentedChoiceRow`, rule 3 of D108) by its position: the system draws
+    /// the segments and does not pass them identifiers.
+    @MainActor
+    func selectSegment(_ index: Int, in identifier: String, file: StaticString = #filePath, line: UInt = #line) {
+        let control = segmentedControls[identifier].firstMatch
+        XCTAssertTrue(control.waitToExist(timeout: 10), "no segmented \(identifier)", file: file, line: line)
+        dismissKeyboard()
+        scrollAboveBottomBar(control)
+        let segment = control.buttons.element(boundBy: index)
+        segment.tap()
+        XCTAssertTrue(segment.isSelected, "segment \(index) of \(identifier) not chosen", file: file, line: line)
+    }
+
     /// A row of the open choice list, scrolled into view (a list builds only the rows near the screen). It scrolls
     /// down only, so ask for rows in the list's order.
     @MainActor

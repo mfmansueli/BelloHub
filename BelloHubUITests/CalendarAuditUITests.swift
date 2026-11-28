@@ -94,7 +94,7 @@ final class CalendarAuditUITests: XCTestCase {
         let confirm = app.element("newAppointment.confirmButton")
         XCTAssertTrue(confirm.waitToExist(timeout: 5), "\(tag) new appointment")
         try audit(app, "\(tag) new appointment")
-        app.tapButton("newAppointment.client.0")
+        app.choose("newAppointment.client.0", from: "newAppointment.clientRow")
         app.swipeUp()
         try audit(app, "\(tag) new appointment, lower half")
         app.tapButton("newAppointment.cancelButton")
