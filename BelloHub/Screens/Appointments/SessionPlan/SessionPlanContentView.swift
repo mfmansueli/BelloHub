@@ -170,7 +170,6 @@ struct SessionPlanContentView: View {
             }
         } label: {
             Image(icon: .ellipsis)
-                .frame(width: Spacing.touchTarget, height: Spacing.touchTarget)
         }
         .accessibilityLabel(Text("sessionPlan.menu.label"))
         // Voice Control: the name as VoiceOver says it, then the short word she is likely to say (P4).
@@ -204,16 +203,16 @@ struct SessionPlanContentView: View {
 
     private var saveButton: some View {
         Button { viewModel.save() } label: {
-            if viewModel.isSaving {
-                ProgressView()
-            } else if viewModel.didSave, !viewModel.hasChanges {
+            if viewModel.didSave, !viewModel.hasChanges {
                 Text("sessionPlan.saved")
             } else {
                 Text(viewModel.isNew ? "sessionPlan.save" : "sessionPlan.saveChanges")
             }
         }
         .buttonStyle(.belloPrimary)
-        .disabled(!viewModel.canSave)
+        .buttonLoading(viewModel.isSaving)
+        // canSave is false while saving; the loading button already ignores taps, so it is not greyed out too.
+        .disabled(!viewModel.isSaving && !viewModel.canSave)
         .accessibilityIdentifier("sessionPlan.saveButton")
     }
 }

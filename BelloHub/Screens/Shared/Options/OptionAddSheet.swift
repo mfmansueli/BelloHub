@@ -105,10 +105,8 @@ struct OptionAddSheet: View {
             } icon: {
                 Image(icon: .plus)
             }
-            .font(Typography.bodyStrong)
-            .foregroundStyle(Palette.roseText)
-            .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)
         }
+        .buttonStyle(.belloLink)
         .accessibilityIdentifier("optionAdd.create")
     }
 

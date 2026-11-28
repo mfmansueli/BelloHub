@@ -42,7 +42,7 @@ struct SuggestTimeSheet: View {
                 if !viewModel.isSuggested {
                     Button(action: viewModel.suggest) { Text("bookingRequest.suggest.send") }
                         .buttonStyle(.belloPrimary)
-                        .disabled(viewModel.isSuggesting)
+                        .buttonLoading(viewModel.isSuggesting)
                         .accessibilityIdentifier("bookingRequest.suggest.sendButton")
                         .padding(.horizontal, Spacing.gutter)
                         .padding(.vertical, Spacing.md)

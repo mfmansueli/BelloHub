@@ -135,21 +135,18 @@ struct ServiceEditorSheet: View {
     }
 
     private func deleteButton(for service: Service) -> some View {
-        Button { pendingDeletion = service } label: { Text("services.editor.delete") }
+        Button(role: .destructive) { pendingDeletion = service } label: { Text("services.editor.delete") }
             .buttonStyle(.belloDestructive)
             .accessibilityIdentifier("serviceEditor.deleteButton")
     }
 
     private var saveButton: some View {
         Button(action: save) {
-            if isSaving {
-                ProgressView()
-            } else {
-                Text("services.editor.save")
-            }
+            Text("services.editor.save")
         }
         .buttonStyle(.belloPrimary)
-        .disabled(!canSave || isSaving)
+        .buttonLoading(isSaving)
+        .disabled(!canSave)
         .padding(.horizontal, Spacing.gutter)
         .padding(.vertical, Spacing.md)
         .background(Palette.bg)

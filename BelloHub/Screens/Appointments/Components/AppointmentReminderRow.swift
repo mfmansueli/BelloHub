@@ -58,12 +58,8 @@ struct AppointmentReminderRow: View {
     }
 
     private func link(_ title: LocalizedStringKey, identifier: String, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            Text(title)
-                .font(Typography.metaStrong)
-                .foregroundStyle(Palette.roseText)
-                .frame(minHeight: Spacing.touchTarget)
-        }
-        .accessibilityIdentifier(identifier)
+        Button(action: action) { Text(title) }
+            .buttonStyle(.belloLink)
+            .accessibilityIdentifier(identifier)
     }
 }

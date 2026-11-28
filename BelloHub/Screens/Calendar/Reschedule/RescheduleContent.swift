@@ -204,16 +204,18 @@ struct RescheduleContent: View {
                     Task { await viewModel.confirmAsync() }
                 }
             } label: {
-                if viewModel.isSaving {
-                    ProgressView()
-                } else if viewModel.hasOccupiedTime {
+                if viewModel.hasOccupiedTime {
                     Text("newAppointment.chooseAnother")
                 } else {
                     Text(viewModel.hasScheduleConflict ? "reschedule.confirmAnyway" : "reschedule.confirm")
                 }
             }
             .buttonStyle(.belloPrimary)
-            .disabled(!viewModel.hasOccupiedTime && (!viewModel.canConfirm || !viewModel.changesTime))
+            .buttonLoading(viewModel.isSaving)
+            // canConfirm is false while saving; the loading button already ignores taps, so it is not greyed out too.
+            .disabled(
+                !viewModel.isSaving && !viewModel.hasOccupiedTime && (!viewModel.canConfirm || !viewModel.changesTime)
+            )
             .accessibilityIdentifier("reschedule.confirmButton")
         }
         .padding(.horizontal, Spacing.gutter)

@@ -57,12 +57,10 @@ struct VisitDaySheet: View {
             }
             .safeAreaInset(edge: .bottom) {
                 FlowBottomBar {
-                    Button(action: save) {
-                        if viewModel.isWorking { ProgressView() } else { Text("visitDay.save") }
-                    }
-                    .buttonStyle(.belloPrimary)
-                    .disabled(viewModel.isWorking)
-                    .accessibilityIdentifier("visitDay.save")
+                    Button(action: save) { Text("visitDay.save") }
+                        .buttonStyle(.belloPrimary)
+                        .buttonLoading(viewModel.isWorking)
+                        .accessibilityIdentifier("visitDay.save")
                 }
             }
         }

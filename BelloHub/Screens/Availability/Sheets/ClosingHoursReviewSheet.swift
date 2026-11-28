@@ -81,7 +81,7 @@ struct ClosingHoursReviewSheet: View {
             Button { agendaSheet = .reschedule(appointmentID: visit.id) } label: {
                 Text("availability.review.move")
             }
-            .buttonStyle(.belloTertiary)
+            .buttonStyle(.belloLink)
             .fixedSize()
             .accessibilityIdentifier("availability.review.move.\(visit.id.uuidString)")
         }
@@ -107,10 +107,10 @@ struct ClosingHoursReviewSheet: View {
                 if saved { dismiss() }
             }
         } label: {
-            if isSaving { ProgressView() } else { Text("availability.review.save") }
+            Text("availability.review.save")
         }
         .buttonStyle(.belloPrimary)
-        .disabled(isSaving)
+        .buttonLoading(isSaving)
         .padding(.horizontal, Spacing.gutter)
         .padding(.vertical, Spacing.md)
         .background(Palette.bg)

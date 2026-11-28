@@ -74,11 +74,9 @@ struct CalendarHeader: View {
     @ViewBuilder
     private var stepButtons: some View {
         if !isOnToday {
-            Button(action: onToday) {
-                Text("calendar.today").font(Typography.metaStrong).foregroundStyle(Palette.roseText)
-                    .frame(minHeight: Spacing.touchTarget)
-            }
-            .accessibilityIdentifier("calendar.todayButton")
+            Button(action: onToday) { Text("calendar.today") }
+                .buttonStyle(.belloLink)
+                .accessibilityIdentifier("calendar.todayButton")
         }
         stepButton(forward: false)
         stepButton(forward: true)

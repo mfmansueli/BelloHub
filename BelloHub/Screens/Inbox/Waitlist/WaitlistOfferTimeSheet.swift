@@ -39,7 +39,7 @@ struct WaitlistOfferTimeSheet: View {
             .safeAreaInset(edge: .bottom) {
                 Button(action: viewModel.offerChosenTime) { Text("waitlist.offer") }
                     .buttonStyle(.belloPrimary)
-                    .disabled(viewModel.offering.contains(entry.id))
+                    .buttonLoading(viewModel.offering.contains(entry.id))
                     .accessibilityIdentifier("waitlist.chooseTime.offerButton")
                     .padding(.horizontal, Spacing.gutter)
                     .padding(.vertical, Spacing.md)

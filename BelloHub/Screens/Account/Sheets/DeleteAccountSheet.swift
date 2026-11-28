@@ -94,7 +94,7 @@ struct DeleteAccountSheet: View {
             Button { showsExport = true } label: { Text("account.delete.exportFirst") }
                 .buttonStyle(.belloSecondary)
                 .accessibilityIdentifier("deleteAccount.exportButton")
-            Button { viewModel.send(.proceeded) } label: { Text("account.delete.continue") }
+            Button(role: .destructive) { viewModel.send(.proceeded) } label: { Text("account.delete.continue") }
                 .buttonStyle(.belloDestructive)
                 .accessibilityIdentifier("deleteAccount.continueButton")
         }
@@ -129,15 +129,12 @@ struct DeleteAccountSheet: View {
             if viewModel.requiresAppleReauthorization {
                 appleConfirmation
             } else {
-                Button { Task { await viewModel.deleteAccountAsync() } } label: {
-                    if viewModel.isDeleting {
-                        ProgressView().tint(Palette.coralText)
-                    } else {
-                        Text("account.delete.confirm.action")
-                    }
+                // The final step: she chose to delete on the step before, so this button erases (prominent red).
+                Button(role: .destructive) { Task { await viewModel.deleteAccountAsync() } } label: {
+                    Text("account.delete.confirm.action")
                 }
-                .buttonStyle(.belloDestructive)
-                .disabled(viewModel.isDeleting)
+                .buttonStyle(.belloDestructiveConfirm)
+                .buttonLoading(viewModel.isDeleting)
                 .accessibilityIdentifier("deleteAccount.confirmButton")
             }
         }

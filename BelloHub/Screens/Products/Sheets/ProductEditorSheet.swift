@@ -126,14 +126,11 @@ struct ProductEditorSheet: View {
 
     private var saveButton: some View {
         Button(action: save) {
-            if isSaving {
-                ProgressView()
-            } else {
-                Text(mode.product == nil ? "products.editor.add" : "products.editor.save")
-            }
+            Text(mode.product == nil ? "products.editor.add" : "products.editor.save")
         }
         .buttonStyle(.belloPrimary)
-        .disabled(!canSave || isSaving)
+        .buttonLoading(isSaving)
+        .disabled(!canSave)
         .padding(.horizontal, Spacing.gutter)
         .padding(.vertical, Spacing.md)
         .background(Palette.bg)

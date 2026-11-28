@@ -135,8 +135,8 @@ struct BookingSettingsContentView: View {
     }
 
     private var stopButton: some View {
-        Button { confirmsStop = true } label: { Text("publish.action.stop") }
-            .buttonStyle(.belloSecondary)
+        Button(role: .destructive) { confirmsStop = true } label: { Text("publish.action.stop") }
+            .buttonStyle(.belloDestructive)
             .accessibilityIdentifier("bookingSettings.stopButton")
     }
 
@@ -198,11 +198,9 @@ struct BookingSettingsContentView: View {
         VStack(alignment: .leading, spacing: Spacing.row) {
             if let returnDate = viewModel.returnDate {
                 datePickerRow(returnDate)
-                Button { Task { await viewModel.setReturnDate(nil) } } label: {
-                    Text("bookingSettings.backOn.clear").font(Typography.metaStrong).foregroundStyle(Palette.roseText)
-                        .frame(minHeight: Spacing.touchTarget)
-                }
-                .accessibilityIdentifier("bookingSettings.clearReturnDateButton")
+                Button { Task { await viewModel.setReturnDate(nil) } } label: { Text("bookingSettings.backOn.clear") }
+                    .buttonStyle(.belloLink)
+                    .accessibilityIdentifier("bookingSettings.clearReturnDateButton")
             } else {
                 noReturnDateRow
             }
@@ -240,9 +238,9 @@ struct BookingSettingsContentView: View {
             let week = formatters.calendar.date(byAdding: .day, value: 7, to: viewModel.earliestReturnDate)
             Task { await viewModel.setReturnDate(week) }
         } label: {
-            Text("bookingSettings.pauseSheet.chooseDate").font(Typography.metaStrong)
-                .foregroundStyle(Palette.roseText).frame(minHeight: Spacing.touchTarget)
+            Text("bookingSettings.pauseSheet.chooseDate")
         }
+        .buttonStyle(.belloLink)
         .accessibilityIdentifier("bookingSettings.chooseReturnDateButton")
     }
 

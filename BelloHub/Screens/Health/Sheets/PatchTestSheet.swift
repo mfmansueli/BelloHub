@@ -126,15 +126,11 @@ struct PatchTestSheet: View {
                     .accessibilityAddTraits(.updatesFrequently)
                     .accessibilityIdentifier("patch.error")
             }
-            Button { viewModel.save() } label: {
-                if viewModel.isSaving {
-                    ProgressView()
-                } else {
-                    Text(saveTitle)
-                }
-            }
+            Button { viewModel.save() } label: { Text(saveTitle) }
             .buttonStyle(.belloPrimary)
-            .disabled(!viewModel.canSave)
+            .buttonLoading(viewModel.isSaving)
+            // `canSave` is false while saving too: the spinner says it works, not a greyed-out button.
+            .disabled(!viewModel.canSave && !viewModel.isSaving)
             .accessibilityIdentifier("patch.saveButton")
         }
         .padding(.horizontal, Spacing.gutter)

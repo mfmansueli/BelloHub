@@ -268,16 +268,16 @@ extension NewAppointmentContent {
                 ErrorNotice(message: message).accessibilityIdentifier("newAppointment.saveError")
             }
             Button(action: viewModel.hasOccupiedTime ? scrollTo : book) {
-                if viewModel.isSaving {
-                    ProgressView()
-                } else if viewModel.hasOccupiedTime {
+                if viewModel.hasOccupiedTime {
                     Text("newAppointment.chooseAnother")
                 } else {
                     Text(viewModel.hasScheduleConflict ? "newAppointment.bookAnyway" : "newAppointment.confirm")
                 }
             }
             .buttonStyle(.belloPrimary)
-            .disabled(viewModel.isSaving || (!viewModel.canBook && !viewModel.hasOccupiedTime))
+            .buttonLoading(viewModel.isSaving)
+            // canBook is false while saving; the loading button already ignores taps, so it is not greyed out too.
+            .disabled(!viewModel.isSaving && !viewModel.canBook && !viewModel.hasOccupiedTime)
             .accessibilityIdentifier("newAppointment.confirmButton")
             if viewModel.hasScheduleConflict && !viewModel.hasOccupiedTime {
                 FittingRow {

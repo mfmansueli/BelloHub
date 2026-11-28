@@ -141,7 +141,7 @@ struct NotificationSettingsContentView: View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
             Text("notificationSettings.privacy.note").font(Typography.footnote).foregroundStyle(Palette.ink2)
             NavigationLink(value: MoreRoute.privacy) { Text("notificationSettings.privacy.open") }
-                .buttonStyle(.belloTertiary)
+                .buttonStyle(.belloLink)
                 .accessibilityIdentifier("notificationSettings.openPrivacyButton")
         }
     }

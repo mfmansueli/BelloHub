@@ -128,21 +128,18 @@ struct AddOnEditorSheet: View {
     }
 
     private func deleteButton(for addOn: AddOn) -> some View {
-        Button { pendingDeletion = addOn } label: { Text("addOns.editor.delete") }
+        Button(role: .destructive) { pendingDeletion = addOn } label: { Text("addOns.editor.delete") }
             .buttonStyle(.belloDestructive)
             .accessibilityIdentifier("addOnEditor.deleteButton")
     }
 
     private var saveButton: some View {
         Button(action: save) {
-            if isSaving {
-                ProgressView()
-            } else {
-                Text(mode.addOn == nil ? "addOns.editor.add" : "addOns.editor.save")
-            }
+            Text(mode.addOn == nil ? "addOns.editor.add" : "addOns.editor.save")
         }
         .buttonStyle(.belloPrimary)
-        .disabled(!canSave || isSaving)
+        .buttonLoading(isSaving)
+        .disabled(!canSave)
         .padding(.horizontal, Spacing.gutter)
         .padding(.vertical, Spacing.md)
         .background(Palette.bg)

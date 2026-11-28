@@ -32,8 +32,9 @@ struct MailboxUnmatchedCard: View {
                         .buttonStyle(.belloSecondary)
                         .accessibilityIdentifier("alerts.mailbox.\(id).chooseClient")
                     }
-                    Button { confirmsDismiss = true } label: { Text("alerts.mailbox.dismiss") }
-                        .buttonStyle(isForm ? .belloTertiary : .belloSecondary)
+                    // The first step of a deletion for good: the dialog below is the confirmation.
+                    Button(role: .destructive) { confirmsDismiss = true } label: { Text("alerts.mailbox.dismiss") }
+                        .buttonStyle(.belloDestructive)
                         .accessibilityIdentifier("alerts.mailbox.\(id).action")
                 }
             }

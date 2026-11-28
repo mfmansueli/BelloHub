@@ -54,7 +54,7 @@ struct RegistrationCounterLine: View {
 
     private var button: some View {
         Button { showsPlan = true } label: { Text("registration.nudge.seePlans") }
-            .buttonStyle(.belloTertiary)
+            .buttonStyle(.belloLink)
             .fixedSize()
             .accessibilityIdentifier("clients.registrationLine.plansButton")
     }

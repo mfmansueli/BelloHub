@@ -69,18 +69,12 @@ struct ExportAllContentView: View {
     }
 
     private var prepareButton: some View {
+        // The words change too while it works: the spinner covers them, and VoiceOver reads "Preparing".
         Button { viewModel.prepare(locale: locale) } label: {
-            if viewModel.isPreparing {
-                HStack(spacing: Spacing.sm) {
-                    ProgressView().tint(Palette.onAction)
-                    Text("export.preparing")
-                }
-            } else {
-                Text("export.prepare")
-            }
+            Text(viewModel.isPreparing ? "export.preparing" : "export.prepare")
         }
         .buttonStyle(.belloPrimary)
-        .disabled(viewModel.isPreparing)
+        .buttonLoading(viewModel.isPreparing)
         .accessibilityIdentifier("export.prepareButton")
     }
 
@@ -95,7 +89,6 @@ struct ExportAllContentView: View {
                         Image(icon: .share).accessibilityHidden(true)
                         Text("export.share")
                     }
-                    .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.belloPrimary)
                 .accessibilityIdentifier("export.shareButton")

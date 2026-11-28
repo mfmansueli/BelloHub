@@ -28,7 +28,7 @@ struct VisitBookingLinkCard: View {
                 .font(Typography.body).foregroundStyle(Palette.ink)
             if viewModel.canChangeBooking {
                 Button { viewModel.chooseBooking(nil) } label: { Text("treatmentFlow.booking.unlink") }
-                    .buttonStyle(.belloTertiary)
+                    .buttonStyle(.belloLink)
                     .accessibilityIdentifier("treatmentFlow.booking.unlink")
             }
         }

@@ -200,12 +200,11 @@ struct CancelAppointmentContentView: View {
 
     private var buttons: some View {
         VStack(spacing: Spacing.sm) {
-            Button { viewModel.confirm() } label: {
-                if viewModel.isWorking { ProgressView() } else { Text("cancelAppointment.confirm") }
-            }
-            .buttonStyle(.belloPrimary)
-            .disabled(viewModel.isWorking)
-            .accessibilityIdentifier("cancelAppointment.confirmButton")
+            // The sheet is the confirmation (opened from the destructive first step): this button cancels the visit.
+            Button(role: .destructive) { viewModel.confirm() } label: { Text("cancelAppointment.confirm") }
+                .buttonStyle(.belloDestructiveConfirm)
+                .buttonLoading(viewModel.isWorking)
+                .accessibilityIdentifier("cancelAppointment.confirmButton")
             if let onReschedule {
                 // A client who asks to move often lands here first: the move keeps her visit (WORK-09).
                 Button(action: onReschedule) { Text("cancelAppointment.rescheduleInstead") }

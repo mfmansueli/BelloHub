@@ -159,15 +159,13 @@ struct WorkplaceView: View {
     private var mapLinkButtons: some View {
         if let apple = viewModel.appleMapsURL {
             Link(destination: apple) { Text("workplace.map.apple") }
-                .font(Typography.metaStrong).foregroundStyle(Palette.roseText)
-                .frame(minHeight: Spacing.touchTarget)
+                .buttonStyle(.belloLink)
                 .accessibilityHint(Text("workplace.map.hint"))
                 .accessibilityIdentifier("workplace.map.apple")
         }
         if let google = viewModel.googleMapsURL {
             Link(destination: google) { Text("workplace.map.google") }
-                .font(Typography.metaStrong).foregroundStyle(Palette.roseText)
-                .frame(minHeight: Spacing.touchTarget)
+                .buttonStyle(.belloLink)
                 .accessibilityHint(Text("workplace.map.hint"))
                 .accessibilityIdentifier("workplace.map.google")
         }
@@ -176,18 +174,16 @@ struct WorkplaceView: View {
     private var actions: some View {
         VStack(spacing: Spacing.row) {
             Button { viewModel.save() } label: {
-                if viewModel.isSaving {
-                    ProgressView()
-                } else {
-                    Text(viewModel.isSaved ? "workplace.saved" : "workplace.save")
-                }
+                Text(viewModel.isSaved ? "workplace.saved" : "workplace.save")
             }
             .buttonStyle(.belloPrimary)
-            .disabled(!viewModel.canSave)
+            .buttonLoading(viewModel.isSaving)
+            // canSave is false while saving too; the loading button keeps its color instead of greying out.
+            .disabled(!viewModel.canSave && !viewModel.isSaving)
             .accessibilityIdentifier("workplace.saveButton")
             if viewModel.stored != nil {
                 Button(role: .destructive) { confirmsRemove = true } label: { Text("workplace.remove") }
-                    .buttonStyle(.belloSecondary)
+                    .buttonStyle(.belloDestructive)
                     .accessibilityIdentifier("workplace.removeButton")
             }
         }

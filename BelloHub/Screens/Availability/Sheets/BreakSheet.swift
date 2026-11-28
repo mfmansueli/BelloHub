@@ -108,7 +108,7 @@ struct BreakSheet: View {
     }
 
     private func deleteButton(_ index: Int) -> some View {
-        Button {
+        Button(role: .destructive) {
             Task {
                 await viewModel.deleteBreak(at: index)
                 if !viewModel.lastSaveFailed { dismiss() }
@@ -120,10 +120,10 @@ struct BreakSheet: View {
 
     private var saveButton: some View {
         Button(action: save) {
-            if isSaving { ProgressView() } else { Text("availability.breakSheet.save") }
+            Text("availability.breakSheet.save")
         }
         .buttonStyle(.belloPrimary)
-        .disabled(isSaving)
+        .buttonLoading(isSaving)
         .padding(.horizontal, Spacing.gutter)
         .padding(.vertical, Spacing.md)
         .background(Palette.bg)

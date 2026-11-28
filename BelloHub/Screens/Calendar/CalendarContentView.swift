@@ -221,12 +221,9 @@ struct CalendarContentView: View {
                     onReschedule: { agendaSheet = .reschedule(appointmentID: $0) },
                     onCancel: { agendaSheet = .cancel(appointmentID: $0) }, onEditBlock: editBlock
                 )
-                Button { viewModel.mode = .day } label: {
-                    Text("calendar.week.useDayView")
-                        .font(Typography.metaStrong).foregroundStyle(Palette.roseText)
-                        .frame(minHeight: Spacing.touchTarget)
-                }
-                .padding(.horizontal, Spacing.gutter)
+                Button { viewModel.mode = .day } label: { Text("calendar.week.useDayView") }
+                    .buttonStyle(.belloLink)
+                    .padding(.horizontal, Spacing.gutter)
                 .accessibilityIdentifier("calendar.week.dayViewButton")
             }
         }

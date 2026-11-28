@@ -55,10 +55,8 @@ struct MoveRefusedNotice: View {
                     .buttonStyle(.belloSecondary)
                     .accessibilityIdentifier("appointment.moveRefused.message")
             }
-            Button(action: onKeep) {
-                Text("appointment.moveRefused.keep").font(Typography.metaStrong).foregroundStyle(Palette.roseText)
-                    .frame(minHeight: Spacing.touchTarget)
-            }
+            Button(action: onKeep) { Text("appointment.moveRefused.keep") }
+            .buttonStyle(.belloTertiary)
             .accessibilityIdentifier("appointment.moveRefused.keep")
         }
     }

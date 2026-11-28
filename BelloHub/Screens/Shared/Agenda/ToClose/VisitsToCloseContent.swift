@@ -78,8 +78,9 @@ struct VisitsToCloseContent: View {
                 Button { onNoShow(visit.id) } label: { Text("appointment.action.noShow") }
                     .buttonStyle(.belloSecondary)
                     .accessibilityIdentifier("toClose.visit.\(id).noShow")
-                Button { onCancel(visit.id) } label: { Text("appointment.action.cancel") }
-                    .buttonStyle(.belloTertiary)
+                // The first step: the cancel sheet the host opens asks before anything changes.
+                Button(role: .destructive) { onCancel(visit.id) } label: { Text("appointment.action.cancel") }
+                    .buttonStyle(.belloDestructive)
                     .accessibilityIdentifier("toClose.visit.\(id).cancel")
             }
             .disabled(isClosing)

@@ -163,14 +163,11 @@ struct QuickReplyEditorSheet: View {
 
     private var saveButton: some View {
         Button(action: save) {
-            if isWorking {
-                ProgressView()
-            } else {
-                Text(justSaved ? "quickReplies.editor.saved" : "quickReplies.editor.save")
-            }
+            Text(justSaved ? "quickReplies.editor.saved" : "quickReplies.editor.save")
         }
         .buttonStyle(.belloPrimary)
-        .disabled(issue != nil || justSaved || isWorking)
+        .buttonLoading(isWorking)
+        .disabled(issue != nil || justSaved)
         .padding(.horizontal, Spacing.gutter)
         .padding(.vertical, Spacing.md)
         .background(Palette.bg)

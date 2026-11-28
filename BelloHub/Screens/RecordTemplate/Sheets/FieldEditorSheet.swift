@@ -136,7 +136,7 @@ struct FieldEditorSheet: View {
     }
 
     private func deleteButton(for field: RecordFieldSetting) -> some View {
-        Button { pendingDeletion = field } label: { Text("fieldEditor.delete") }
+        Button(role: .destructive) { pendingDeletion = field } label: { Text("fieldEditor.delete") }
             .buttonStyle(.belloDestructive)
             .padding(.top, Spacing.sm)
             .accessibilityIdentifier("fieldEditor.deleteButton")
@@ -144,14 +144,11 @@ struct FieldEditorSheet: View {
 
     private var saveButton: some View {
         Button(action: save) {
-            if isSaving {
-                ProgressView()
-            } else {
-                Text(mode.field == nil ? "fieldEditor.add" : "fieldEditor.save")
-            }
+            Text(mode.field == nil ? "fieldEditor.add" : "fieldEditor.save")
         }
         .buttonStyle(.belloPrimary)
-        .disabled(issue != nil || isSaving)
+        .buttonLoading(isSaving)
+        .disabled(issue != nil)
         .padding(.horizontal, Spacing.gutter)
         .padding(.vertical, Spacing.md)
         .background(Palette.bg)

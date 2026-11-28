@@ -160,12 +160,10 @@ struct NoShowMarkContentView: View {
 
     private var buttons: some View {
         VStack(spacing: Spacing.sm) {
-            Button { viewModel.confirm() } label: {
-                if viewModel.isWorking { ProgressView() } else { Text("noShowMark.confirm") }
-            }
-            .buttonStyle(.belloPrimary)
-            .disabled(viewModel.isWorking)
-            .accessibilityIdentifier("noShowMark.confirmButton")
+            Button { viewModel.confirm() } label: { Text("noShowMark.confirm") }
+                .buttonStyle(.belloPrimary)
+                .buttonLoading(viewModel.isWorking)
+                .accessibilityIdentifier("noShowMark.confirmButton")
             Button { dismiss() } label: { Text("noShowMark.notNow") }
                 .buttonStyle(.belloTertiary)
                 .accessibilityIdentifier("noShowMark.notNowButton")

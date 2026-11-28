@@ -85,10 +85,10 @@ struct PauseSheet: View {
                 if paused { dismiss() }
             }
         } label: {
-            if isSaving { ProgressView() } else { Text("bookingSettings.pauseSheet.confirm") }
+            Text("bookingSettings.pauseSheet.confirm")
         }
         .buttonStyle(.belloPrimary)
-        .disabled(isSaving)
+        .buttonLoading(isSaving)
         .padding(.horizontal, Spacing.gutter)
         .padding(.vertical, Spacing.md)
         .background(Palette.bg)
