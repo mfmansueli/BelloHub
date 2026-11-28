@@ -63,7 +63,7 @@ struct RunningLateContentView: View {
     private var form: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.lg) {
-                Text("runningLate.subtitle").font(Typography.body).foregroundStyle(Palette.ink2)
+                ScreenIntro("runningLate.subtitle")
                 delay
                 if viewModel.showsLongWaitHint {
                     InlineNotice(style: .warning, title: "runningLate.longWait")

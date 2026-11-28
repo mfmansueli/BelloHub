@@ -86,7 +86,7 @@ final class MotionUITests: XCTestCase {
         XCTAssertTrue(app.element("bookingRequest.outcome").waitToExist(timeout: 10), "no outcome")
         // The brief seal never takes the touch: the way back is tappable at once.
         app.goBack()
-        XCTAssertTrue(app.element("alerts.subtitle").waitToExist(timeout: 8))
+        XCTAssertTrue(app.element("alerts.screen").waitToExist(timeout: 8))
         XCTAssertTrue(
             app.waitUntilGone(app.element("alerts.request.req-ana"), timeout: 10),
             "the answered request is still listed"
@@ -101,7 +101,7 @@ final class MotionUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 10), "Home did not open")
         XCTAssertTrue(app.element("home.next").waitToExist(timeout: 10), "the next visit is not on Home")
         app.scrollToAndTap(prefix: "home.reachOut.open")
-        XCTAssertTrue(app.element("followUps.subtitle").waitToExist(timeout: 8), "the queue did not open")
+        XCTAssertTrue(app.element("followUps.screen").waitToExist(timeout: 8), "the queue did not open")
         app.tapButton("followUps.filter.birthdays")
         let reasons = app.elements(prefix: "followUps.reason.birthday:")
         XCTAssertTrue(reasons.firstMatch.waitToExist(timeout: 8), "no birthday in the queue")

@@ -83,7 +83,7 @@ final class TagsViewModel {
         } catch {
             errorMessage = String(interface: LocalizedStringResource(
                 "tags.error.load",
-                defaultValue: "We could not read your tags. Check that your iPhone is unlocked and try again."
+                defaultValue: "Couldn't open your tags. Unlock your iPhone and try again."
             ))
         }
     }
@@ -159,7 +159,7 @@ final class TagsViewModel {
     private static var saveFailure: String {
         String(interface: LocalizedStringResource(
             "tags.error.save",
-            defaultValue: "We could not save this change. Check that your iPhone has space and try again."
+            defaultValue: "Couldn't save this change. Check your iPhone's storage and try again."
         ))
     }
 }

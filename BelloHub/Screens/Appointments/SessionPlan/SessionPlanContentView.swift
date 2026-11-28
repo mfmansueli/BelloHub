@@ -79,7 +79,7 @@ struct SessionPlanContentView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.lg) {
                 if viewModel.isNew {
-                    Text("sessionPlan.subtitle").font(Typography.body).foregroundStyle(Palette.ink2)
+                    ScreenIntro("sessionPlan.subtitle")
                 }
                 statusNotice
                 if let message = viewModel.saveErrorMessage {

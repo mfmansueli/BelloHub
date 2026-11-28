@@ -29,7 +29,6 @@ struct HelpView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.lg) {
-                Text("help.subtitle").font(Typography.body).foregroundStyle(Palette.ink2)
                 questions
                 contact
             }

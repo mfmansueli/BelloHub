@@ -163,7 +163,7 @@ struct ClientEditView: View {
                     tags: viewModel.tags, selected: viewModel.draft.tagIDs, idPrefix: "clientEdit",
                     onToggle: viewModel.toggleTag, onCreate: createTag
                 )
-                ClientEditBookingSection(viewModel: viewModel, professionalName: profile.profile?.firstName ?? "")
+                ClientEditBookingSection(viewModel: viewModel)
                 actions
             }
             .padding(.horizontal, Spacing.gutter)
@@ -231,8 +231,8 @@ struct ClientEditView: View {
         LocalizedStringResource(
             "clientEdit.archive.dialogMessage",
             defaultValue: """
-            \(BidiIsolate.wrap(viewModel.firstName)) disappears from your lists and from booking suggestions. \
-            The record is kept and you can restore it any time.
+            \(BidiIsolate.wrap(viewModel.firstName)) leaves your lists and booking suggestions. \
+            The record is kept; restore it any time.
             """
         ).localized(in: locale)
     }

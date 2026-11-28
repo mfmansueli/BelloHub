@@ -49,18 +49,18 @@
   [
    "treatmentFlow.camera.denied.message",
    "Camera denied: explanation. iOS may restart the app when the camera permission changes in Settings; the visit form is saved before Settings opens (RT-13). No \"draft\": a finalized record still in its edit window is saved as a record.",
-   "To take photos here, allow the camera in Settings. What you wrote is saved before Settings opens, so nothing is lost if Bello Hub restarts. You can also add a photo from your library.",
-   "Para tirar fotos aqui, permita a câmera em Ajustes. O que você escreveu é salvo antes de abrir os Ajustes, então nada se perde se o Bello Hub reiniciar. Você também pode adicionar uma foto da sua galeria.",
-   "Para tirar fotografias aqui, permita a câmara em Definições. O que escreveu é guardado antes de abrir as Definições, por isso nada se perde se o Bello Hub reiniciar. Também pode adicionar uma fotografia da sua biblioteca.",
-   "Para tomar fotos aquí, permite la cámara en Ajustes. Lo que escribiste se guarda antes de abrir Ajustes, así que no se pierde nada si Bello Hub se reinicia. También puedes agregar una foto de tu biblioteca.",
-   "Para hacer fotos aquí, permite la cámara en Ajustes. Lo que has escrito se guarda antes de abrir Ajustes, así que no se pierde nada si Bello Hub se reinicia. También puedes añadir una foto de tu biblioteca.",
-   "Per scattare foto qui, consenti la fotocamera in Impostazioni. Quello che hai scritto viene salvato prima di aprire Impostazioni, quindi non perdi nulla se Bello Hub si riavvia. Puoi anche aggiungere una foto dalla libreria.",
-   "Pour prendre des photos ici, autorisez l’appareil photo dans Réglages. Ce que vous avez écrit est enregistré avant l’ouverture de Réglages : rien n’est perdu si Bello Hub redémarre. Vous pouvez aussi ajouter une photo depuis votre photothèque.",
-   "Um hier Fotos aufzunehmen, erlaube die Kamera in den Einstellungen. Was du geschrieben hast, wird vor dem Öffnen der Einstellungen gespeichert, damit nichts verloren geht, wenn Bello Hub neu startet. Du kannst auch ein Foto aus deiner Mediathek hinzufügen.",
-   "Burada fotoğraf çekmek için Ayarlar’dan kameraya izin verin. Yazdıklarınız Ayarlar açılmadan önce kaydedilir; Bello Hub yeniden başlasa bile hiçbir şey kaybolmaz. Kitaplığınızdan da fotoğraf ekleyebilirsiniz.",
-   "Untuk mengambil foto di sini, izinkan kamera di Pengaturan. Yang sudah kamu tulis disimpan sebelum Pengaturan dibuka, jadi tidak ada yang hilang meski Bello Hub dimulai ulang. Kamu juga bisa menambahkan foto dari pustaka.",
-   "यहाँ फ़ोटो लेने के लिए सेटिंग्स में कैमरे की अनुमति दें। सेटिंग्स खुलने से पहले आपने जो लिखा है वह सहेज लिया जाता है, इसलिए Bello Hub दोबारा शुरू होने पर भी कुछ नहीं खोता। आप लाइब्रेरी से भी फ़ोटो जोड़ सकते हैं।",
-   "لالتقاط الصور هنا، يمكن السماح بالكاميرا من الإعدادات. يُحفظ ما كُتب قبل فتح الإعدادات، فلا يضيع شيء إذا أُعيد تشغيل Bello Hub. ويمكن أيضًا إضافة صورة من المكتبة."
+   "Allow the camera in Settings; what you wrote is saved first. Or go back and add a photo from your library.",
+   "Permita o acesso à câmera nos Ajustes; o que você escreveu é salvo antes. Ou volte e adicione uma foto da galeria.",
+   "Permita a câmara nas Definições; o que escreveu é guardado antes. Ou volte e adicione uma fotografia da biblioteca.",
+   "Permite la cámara en Configuración; lo que escribiste se guarda antes. O vuelve y agrega una foto de tu biblioteca.",
+   "Permite la cámara en Ajustes; lo que has escrito se guarda antes. O vuelve y añade una foto de tu biblioteca.",
+   "Consenti l’accesso alla fotocamera in Impostazioni; quello che hai scritto viene salvato prima. Oppure torna indietro e aggiungi una foto dalla libreria.",
+   "Autorisez l’accès à l’appareil photo dans Réglages. Ce que vous avez écrit est enregistré avant. Vous pouvez aussi revenir et ajouter une photo de votre photothèque.",
+   "Erlaube den Kamerazugriff in den Einstellungen; was du geschrieben hast, wird vorher gespeichert. Oder geh zurück und füge ein Foto aus deiner Mediathek hinzu.",
+   "Ayarlar’dan kameraya izin verin; yazdıklarınız önce kaydedilir. Ya da geri dönüp kitaplığınızdan fotoğraf ekleyin.",
+   "Izinkan kamera di Pengaturan; yang sudah kamu tulis disimpan dulu. Atau kembali dan tambahkan foto dari pustaka.",
+   "सेटिंग में कैमरे की अनुमति दें; आपने जो लिखा है, वह पहले सहेज लिया जाता है। या वापस जाकर लाइब्रेरी से फ़ोटो जोड़ें।",
+   "يمكن السماح بالكاميرا من الإعدادات، ويُحفظ ما كُتب قبل ذلك. أو العودة وإضافة صورة من المكتبة."
   ],
   [
    "treatmentFlow.camera.denied.settings",
@@ -113,18 +113,18 @@
   [
    "treatmentFlow.camera.needsConsent",
    "Camera review: photo consent missing",
-   "Sharing with the client or using it in a portfolio needs the client’s photo consent, which is not signed yet.",
-   "Compartilhar com o cliente ou usar no portfólio exige o consentimento de fotos do cliente, que ainda não foi assinado.",
-   "Partilhar com o cliente ou usar no portefólio exige o consentimento de fotografias do cliente, que ainda não foi assinado.",
-   "Compartir con el cliente o usar en el portafolio requiere su consentimiento de fotos, que aún no está firmado.",
-   "Compartir con el cliente o usar en el porfolio requiere su consentimiento de fotos, que aún no está firmado.",
-   "Condividere con il cliente o usare nel portfolio richiede il suo consenso alle foto, non ancora firmato.",
-   "Partager avec le client ou utiliser dans un portfolio demande son consentement aux photos, pas encore signé.",
-   "Das Teilen mit der Person oder die Nutzung im Portfolio setzt eine Foto-Einwilligung voraus, die noch nicht unterschrieben ist.",
-   "Müşteriyle paylaşmak veya portfolyoda kullanmak için müşterinin fotoğraf onamı gerekir; henüz imzalanmadı.",
-   "Membagikan ke klien atau memakainya di portofolio memerlukan persetujuan foto klien, yang belum ditandatangani.",
-   "क्लाइंट के साथ साझा करने या पोर्टफ़ोलियो में उपयोग करने के लिए क्लाइंट की फ़ोटो सहमति चाहिए, जो अभी हस्ताक्षरित नहीं है।",
-   "المشاركة مع العميل أو استخدام الصورة في معرض الأعمال تتطلب موافقته على التصوير، وهي غير موقّعة بعد."
+   "No photo consent signed yet, so it can't be shared or used in a portfolio.",
+   "Ainda não há consentimento de foto assinado, então ela não pode ser compartilhada nem usada no portfólio.",
+   "Ainda não há consentimento de fotografia assinado, por isso não pode ser partilhada nem usada no portefólio.",
+   "Aún no hay consentimiento de foto firmado, así que no se puede compartir ni usar en el portafolio.",
+   "Aún no hay consentimiento de foto firmado, así que no se puede compartir ni usar en el porfolio.",
+   "Nessun consenso per le foto firmato: non può essere condivisa né usata nel portfolio.",
+   "Aucun consentement pour les photos signé : elle ne peut être ni partagée ni utilisée dans un portfolio.",
+   "Noch keine Fotoeinwilligung unterschrieben, daher lässt sich das Foto weder teilen noch im Portfolio nutzen.",
+   "Henüz imzalı fotoğraf onamı yok; bu yüzden paylaşılamaz ve portfolyoda kullanılamaz.",
+   "Belum ada persetujuan foto yang ditandatangani, jadi foto tidak bisa dibagikan atau dipakai di portofolio.",
+   "फ़ोटो की सहमति पर अभी हस्ताक्षर नहीं हुए, इसलिए इसे साझा या पोर्टफ़ोलियो में इस्तेमाल नहीं किया जा सकता।",
+   "لا توجد موافقة موقّعة على التصوير بعد، لذا لا يمكن مشاركتها أو استخدامها في معرض الأعمال."
   ],
   [
    "treatmentFlow.camera.preview",
@@ -209,18 +209,18 @@
   [
    "treatmentFlow.camera.unavailable.message",
    "No camera on this device",
-   "The camera is not available on this device. Add a photo from your library instead.",
-   "A câmera não está disponível neste aparelho. Adicione uma foto da sua galeria.",
-   "A câmara não está disponível neste aparelho. Adicione uma fotografia da sua biblioteca.",
-   "La cámara no está disponible en este dispositivo. Agrega una foto de tu biblioteca.",
-   "La cámara no está disponible en este dispositivo. Añade una foto de tu biblioteca.",
-   "La fotocamera non è disponibile su questo dispositivo. Aggiungi una foto dalla libreria.",
-   "L’appareil photo n’est pas disponible ici. Ajoutez plutôt une photo depuis votre photothèque.",
-   "Die Kamera ist auf diesem Gerät nicht verfügbar. Füge stattdessen ein Foto aus deiner Mediathek hinzu.",
-   "Bu cihazda kamera kullanılamıyor. Bunun yerine kitaplığınızdan bir fotoğraf ekleyin.",
-   "Kamera tidak tersedia di perangkat ini. Tambahkan foto dari pustaka.",
-   "इस डिवाइस पर कैमरा उपलब्ध नहीं है। इसके बजाय लाइब्रेरी से फ़ोटो जोड़ें।",
-   "الكاميرا غير متاحة على هذا الجهاز. يمكن إضافة صورة من المكتبة بدلًا من ذلك."
+   "Add a photo from your library instead.",
+   "Adicione uma foto da sua galeria.",
+   "Adicione uma fotografia da sua biblioteca.",
+   "Agrega una foto de tu biblioteca.",
+   "Añade una foto de tu biblioteca.",
+   "Aggiungi una foto dalla libreria.",
+   "Ajoutez plutôt une photo depuis votre photothèque.",
+   "Füge stattdessen ein Foto aus deiner Mediathek hinzu.",
+   "Bunun yerine kitaplığınızdan bir fotoğraf ekleyin.",
+   "Tambahkan foto dari pustaka.",
+   "इसके बजाय लाइब्रेरी से फ़ोटो जोड़ें।",
+   "يمكن إضافة صورة من المكتبة بدلًا من ذلك."
   ],
   [
    "treatmentFlow.camera.unavailable.title",
@@ -285,22 +285,6 @@
    "Lanjut mengedit",
    "संपादन जारी रखें",
    "متابعة التحرير"
-  ],
-  [
-   "treatmentFlow.discard.message",
-   "Discard dialog: message",
-   "What you wrote or said for this visit has not been saved.",
-   "O que você escreveu ou falou nesta visita ainda não foi salvo.",
-   "O que escreveu ou disse nesta visita ainda não foi guardado.",
-   "Lo que escribiste o dijiste en esta visita aún no se guardó.",
-   "Lo que escribiste o dijiste en esta visita aún no se ha guardado.",
-   "Ciò che hai scritto o detto per questa visita non è stato salvato.",
-   "Ce que vous avez écrit ou dit pour cette visite n’est pas enregistré.",
-   "Was du für diesen Besuch geschrieben oder gesagt hast, ist noch nicht gesichert.",
-   "Bu ziyaret için yazdıklarınız veya söyledikleriniz henüz kaydedilmedi.",
-   "Yang kamu tulis atau ucapkan untuk kunjungan ini belum disimpan.",
-   "इस विज़िट के लिए आपने जो लिखा या कहा, वह अभी सहेजा नहीं गया है।",
-   "ما كتبتِه أو قلتِه لهذه الزيارة لم يُحفظ بعد."
   ],
   [
    "treatmentFlow.discard.title",
@@ -461,22 +445,6 @@
    "Kolom untuk keahlianmu",
    "आपके काम के लिए फ़ील्ड",
    "حقول مناسبة لمهنتك"
-  ],
-  [
-   "treatmentFlow.form.hint",
-   "Form: hint under the heading",
-   "Anything you leave empty stays empty. Nothing is guessed or filled in for you.",
-   "O que você deixar vazio fica vazio. Nada é adivinhado nem preenchido por você.",
-   "O que deixar vazio fica vazio. Nada é adivinhado nem preenchido por si.",
-   "Lo que dejes vacío queda vacío. Nada se adivina ni se completa por ti.",
-   "Lo que dejes vacío queda vacío. Nada se adivina ni se rellena por ti.",
-   "Ciò che lasci vuoto resta vuoto. Nulla viene indovinato o compilato al posto tuo.",
-   "Ce que vous laissez vide reste vide. Rien n’est deviné ni rempli à votre place.",
-   "Was du leer lässt, bleibt leer. Nichts wird geraten oder für dich ausgefüllt.",
-   "Boş bıraktığınız alan boş kalır. Hiçbir şey tahmin edilmez ya da sizin yerinize doldurulmaz.",
-   "Yang kamu kosongkan tetap kosong. Tidak ada yang ditebak atau diisi untukmu.",
-   "जो आप खाली छोड़ेंगे वह खाली ही रहेगा। कुछ भी अंदाज़े से या आपकी जगह नहीं भरा जाता।",
-   "الحقل الفارغ يبقى فارغًا. لا يُخمَّن أي شيء ولا يُملأ نيابةً عنك."
   ],
   [
    "treatmentFlow.form.products.add",
@@ -892,7 +860,7 @@
    "Her şey bu iPhone’da kalır. Siz incelemeden hiçbir şey kaydedilmez.",
    "Semua tetap di iPhone ini. Tidak ada yang disimpan sebelum kamu meninjaunya.",
    "सब कुछ इसी iPhone पर रहता है। आपके जाँचने से पहले कुछ भी सहेजा नहीं जाता।",
-   "كل شيء يبقى على هذا الـ iPhone. لا يُحفظ شيء قبل أن تراجعيه."
+   "كل شيء يبقى على هذا الـ iPhone. لا يُحفظ شيء قبل مراجعته."
   ],
   [
    "treatmentFlow.organizing.title",
@@ -924,7 +892,7 @@
    "Söyledikleriniz yazıya döküldü",
    "Ucapanmu sudah ditulis",
    "आपने जो कहा वह लिख लिया गया",
-   "تمت كتابة ما قلتِه"
+   "تمت كتابة ما قيل"
   ],
   [
    "treatmentFlow.organizing.working",
@@ -989,22 +957,6 @@
    "Foto tetap pribadi untukmu",
    "फ़ोटो सिर्फ़ आपके पास रहती हैं",
    "تبقى الصور خاصة بك"
-  ],
-  [
-   "treatmentFlow.photos.consent.noneMessage",
-   "Photos: no photo consent signed, explanation",
-   "The client has not signed a photo consent, so photos cannot be shared or used in a portfolio.",
-   "O cliente não assinou o consentimento de fotos, então as fotos não podem ser compartilhadas nem usadas no portfólio.",
-   "O cliente não assinou o consentimento de fotografias, por isso as fotografias não podem ser partilhadas nem usadas no portefólio.",
-   "El cliente no firmó el consentimiento de fotos, así que las fotos no se pueden compartir ni usar en el portafolio.",
-   "El cliente no ha firmado el consentimiento de fotos, así que las fotos no se pueden compartir ni usar en el porfolio.",
-   "Il cliente non ha firmato il consenso alle foto, quindi le foto non possono essere condivise né usate nel portfolio.",
-   "Aucun consentement aux photos n’est signé : elles ne peuvent être ni partagées ni utilisées dans un portfolio.",
-   "Es liegt keine unterschriebene Foto-Einwilligung vor, daher können Fotos weder geteilt noch im Portfolio verwendet werden.",
-   "Müşteri fotoğraf onamını imzalamadı; bu yüzden fotoğraflar paylaşılamaz veya portfolyoda kullanılamaz.",
-   "Klien belum menandatangani persetujuan foto, jadi foto tidak bisa dibagikan atau dipakai di portofolio.",
-   "क्लाइंट ने फ़ोटो सहमति पर हस्ताक्षर नहीं किए हैं, इसलिए फ़ोटो साझा नहीं की जा सकतीं या पोर्टफ़ोलियो में उपयोग नहीं हो सकतीं।",
-   "لم يوقّع العميل على الموافقة على التصوير، لذا لا يمكن مشاركة الصور أو استخدامها في معرض الأعمال."
   ],
   [
    "treatmentFlow.photos.consent.signed",
@@ -1103,22 +1055,6 @@
    "خيارات الصورة"
   ],
   [
-   "treatmentFlow.photos.private",
-   "Photos: footer reassurance",
-   "Private by default. Photos stay linked to the client, the date and this visit, and are never used as marketing unless you choose.",
-   "Privadas por padrão. As fotos ficam ligadas ao cliente, à data e a esta visita, e nunca viram divulgação a menos que você escolha.",
-   "Privadas por defeito. As fotografias ficam ligadas ao cliente, à data e a esta visita, e nunca são usadas em divulgação a menos que escolha.",
-   "Privadas por defecto. Las fotos quedan ligadas al cliente, la fecha y esta visita, y nunca se usan como publicidad a menos que lo decidas.",
-   "Privadas por defecto. Las fotos quedan ligadas al cliente, la fecha y esta visita, y nunca se usan como publicidad salvo que tú lo decidas.",
-   "Private per impostazione predefinita. Le foto restano legate al cliente, alla data e a questa visita e non diventano mai materiale promozionale se non lo decidi tu.",
-   "Privées par défaut. Les photos restent liées au client, à la date et à cette visite, et ne servent jamais au marketing sauf si vous le décidez.",
-   "Standardmäßig privat. Fotos bleiben mit der Person, dem Datum und diesem Besuch verknüpft und werden nie für Werbung genutzt, es sei denn, du entscheidest es.",
-   "Varsayılan olarak özel. Fotoğraflar müşteriye, tarihe ve bu ziyarete bağlı kalır; siz seçmedikçe asla tanıtımda kullanılmaz.",
-   "Pribadi secara bawaan. Foto tetap terkait dengan klien, tanggal, dan kunjungan ini, dan tidak pernah dipakai untuk pemasaran kecuali kamu memilihnya.",
-   "डिफ़ॉल्ट रूप से निजी। फ़ोटो क्लाइंट, तारीख़ और इस विज़िट से जुड़ी रहती हैं, और आपके चुने बिना कभी मार्केटिंग में इस्तेमाल नहीं होतीं।",
-   "خاصة افتراضيًا. تبقى الصور مرتبطة بالعميل والتاريخ وهذه الزيارة، ولا تُستخدم أبدًا في التسويق إلا باختيارك."
-  ],
-  [
    "treatmentFlow.photos.processing",
    "Photos: a photo is being prepared",
    "Preparing the photo",
@@ -1149,22 +1085,6 @@
    "Perkembangan",
    "प्रगति",
    "تقدّم"
-  ],
-  [
-   "treatmentFlow.photos.slot.empty",
-   "Photos: VoiceOver value of an empty before/after slot",
-   "No photo yet",
-   "Ainda sem foto",
-   "Ainda sem fotografia",
-   "Aún sin foto",
-   "Aún sin foto",
-   "Ancora nessuna foto",
-   "Pas encore de photo",
-   "Noch kein Foto",
-   "Henüz fotoğraf yok",
-   "Belum ada foto",
-   "अभी कोई फ़ोटो नहीं",
-   "لا توجد صورة بعد"
   ],
   [
    "treatmentFlow.photos.slot.filled",
@@ -1279,22 +1199,6 @@
    "أنا فقط"
   ],
   [
-   "treatmentFlow.register.example.text",
-   "Register: example of what to say",
-   "“Brazilian Glow. Reduced intensity on the cheeks. Calming serum. She responded well.”",
-   "“Brazilian Glow. Reduzi a intensidade nas bochechas. Sérum calmante. Respondeu bem.”",
-   "“Brazilian Glow. Reduzi a intensidade nas bochechas. Sérum calmante. Respondeu bem.”",
-   "“Brazilian Glow. Reduje la intensidad en las mejillas. Sérum calmante. Respondió bien.”",
-   "“Brazilian Glow. Reduje la intensidad en las mejillas. Sérum calmante. Respondió bien.”",
-   "“Brazilian Glow. Ho ridotto l’intensità sulle guance. Siero calmante. Ha risposto bene.”",
-   "« Brazilian Glow. Intensité réduite sur les joues. Sérum apaisant. Elle a bien réagi. »",
-   "„Brazilian Glow. Intensität an den Wangen reduziert. Beruhigendes Serum. Sie hat gut reagiert.“",
-   "“Brazilian Glow. Yanaklarda yoğunluğu azalttım. Yatıştırıcı serum. İyi tepki verdi.”",
-   "“Brazilian Glow. Intensitas di pipi dikurangi. Serum penenang. Responsnya baik.”",
-   "“ब्राज़ीलियन ग्लो। गालों पर तीव्रता कम की। शांत करने वाला सीरम। उन्होंने अच्छी प्रतिक्रिया दी।”",
-   "«برازيليان غلو. خفّفت الشدة على الخدين. سيروم مهدّئ. استجابت جيدًا.»"
-  ],
-  [
    "treatmentFlow.register.example.title",
    "Register: title of the example card",
    "You can say something like",
@@ -1308,7 +1212,7 @@
    "Şöyle bir şey diyebilirsiniz",
    "Kamu bisa mengatakan, misalnya",
    "आप कुछ ऐसा कह सकते हैं",
-   "يمكنك أن تقولي شيئًا مثل"
+   "مثال على ما يمكن قوله"
   ],
   [
    "treatmentFlow.register.heading",
@@ -1324,7 +1228,7 @@
    "Ne yaptığınızı anlatın",
    "Ceritakan apa yang kamu lakukan",
    "बताइए आपने क्या किया",
-   "قولي ما فعلتِه"
+   "الحديث عمّا تمّ فعله"
   ],
   [
    "treatmentFlow.register.heardNothing.message",
@@ -1391,70 +1295,6 @@
    "كتابة سجل هذه الزيارة"
   ],
   [
-   "treatmentFlow.register.manualNote",
-   "Register: footer",
-   "Private to you, on this iPhone.",
-   "Só seu, neste iPhone.",
-   "Só seu, neste iPhone.",
-   "Solo tuyo, en este iPhone.",
-   "Solo tuyo, en este iPhone.",
-   "Solo tuo, su questo iPhone.",
-   "Privé, sur cet iPhone.",
-   "Nur für dich, auf diesem iPhone.",
-   "Yalnızca size özel, bu iPhone’da.",
-   "Pribadi untukmu, di iPhone ini.",
-   "सिर्फ़ आपके लिए, इसी iPhone पर।",
-   "خاص بك، على هذا الـ iPhone."
-  ],
-  [
-   "treatmentFlow.register.reason.denied",
-   "Register: voice off because the microphone is not allowed",
-   "Microphone access is off. You can turn it on in Settings. The form is a complete way to register this visit.",
-   "O acesso ao microfone está desativado. Você pode ativá-lo em Ajustes. O formulário é um jeito completo de registrar este atendimento.",
-   "O acesso ao microfone está desativado. Pode ativá-lo em Definições. O formulário é uma forma completa de registar este atendimento.",
-   "El acceso al micrófono está desactivado. Puedes activarlo en Ajustes. El formulario es una forma completa de registrar esta visita.",
-   "El acceso al micrófono está desactivado. Puedes activarlo en Ajustes. El formulario es una forma completa de registrar esta visita.",
-   "L'accesso al microfono è disattivato. Puoi attivarlo in Impostazioni. Il modulo è un modo completo per registrare questa visita.",
-   "L’accès au micro est désactivé. Vous pouvez l’activer dans Réglages. Le formulaire est une façon complète d’enregistrer cette visite.",
-   "Der Mikrofonzugriff ist aus. Du kannst ihn in den Einstellungen einschalten. Mit dem Formular erfasst du diesen Besuch genauso vollständig.",
-   "Mikrofon erişimi kapalı. Ayarlar’dan açabilirsiniz. Form, bu ziyareti kaydetmenin eksiksiz bir yoludur.",
-   "Akses mikrofon nonaktif. Kamu bisa menyalakannya di Pengaturan. Formulir adalah cara lengkap untuk mencatat kunjungan ini.",
-   "माइक्रोफ़ोन की अनुमति बंद है। आप इसे सेटिंग्स में चालू कर सकते हैं। फ़ॉर्म इस विज़िट को दर्ज करने का पूरा तरीका है।",
-   "الوصول إلى الميكروفون متوقف. يمكن تشغيله من الإعدادات. النموذج طريقة كاملة لتسجيل هذه الزيارة."
-  ],
-  [
-   "treatmentFlow.register.reason.language",
-   "Register: voice off because the language is not supported",
-   "Voice input is not available in your language. The form is a complete way to register this visit.",
-   "O registro por voz não está disponível no seu idioma. O formulário é um jeito completo de registrar este atendimento.",
-   "O registo por voz não está disponível no seu idioma. O formulário é uma forma completa de registar este atendimento.",
-   "El registro por voz no está disponible en tu idioma. El formulario es una forma completa de registrar esta visita.",
-   "El registro por voz no está disponible en tu idioma. El formulario es una forma completa de registrar esta visita.",
-   "La registrazione vocale non è disponibile nella tua lingua. Il modulo è un modo completo per registrare questa visita.",
-   "La saisie vocale n’est pas disponible dans votre langue. Le formulaire est une façon complète d’enregistrer cette visite.",
-   "Spracheingabe gibt es für deine Sprache nicht. Mit dem Formular erfasst du diesen Besuch genauso vollständig.",
-   "Sesle kayıt dilinizde kullanılamıyor. Form, bu ziyareti kaydetmenin eksiksiz bir yoludur.",
-   "Pencatatan lewat suara tidak tersedia di bahasamu. Formulir adalah cara lengkap untuk mencatat kunjungan ini.",
-   "आपकी भाषा में आवाज़ से दर्ज करना उपलब्ध नहीं है। फ़ॉर्म इस विज़िट को दर्ज करने का पूरा तरीका है।",
-   "الإدخال الصوتي غير متاح بلغتك. النموذج طريقة كاملة لتسجيل هذه الزيارة."
-  ],
-  [
-   "treatmentFlow.register.reason.notAvailable",
-   "Register: voice off because it does not exist in this version yet",
-   "Voice input is not available in this version. The form is a complete way to register this visit, and it is private to you.",
-   "O registro por voz não está disponível nesta versão. O formulário é um jeito completo de registrar este atendimento, e é só seu.",
-   "O registo por voz não está disponível nesta versão. O formulário é uma forma completa de registar este atendimento, e é só seu.",
-   "El registro por voz no está disponible en esta versión. El formulario es una forma completa de registrar esta visita, y es solo tuyo.",
-   "El registro por voz no está disponible en esta versión. El formulario es una forma completa de registrar esta visita, y es solo tuyo.",
-   "La registrazione vocale non è disponibile in questa versione. Il modulo è un modo completo per registrare questa visita ed è solo tuo.",
-   "La saisie vocale n’est pas disponible dans cette version. Le formulaire est une façon complète d’enregistrer cette visite, et il reste privé.",
-   "Spracheingabe gibt es in dieser Version nicht. Mit dem Formular erfasst du diesen Besuch genauso vollständig, und es gehört nur dir.",
-   "Sesle kayıt bu sürümde yok. Form, bu ziyareti kaydetmenin eksiksiz bir yoludur ve yalnızca size özeldir.",
-   "Pencatatan lewat suara tidak tersedia di versi ini. Formulir adalah cara lengkap untuk mencatat kunjungan ini, dan bersifat pribadi untukmu.",
-   "इस वर्ज़न में आवाज़ से दर्ज करना उपलब्ध नहीं है। फ़ॉर्म इस विज़िट को दर्ज करने का पूरा तरीका है, और सिर्फ़ आपके लिए है।",
-   "الإدخال الصوتي غير متاح في هذا الإصدار. النموذج طريقة كاملة لتسجيل هذه الزيارة، وهو خاص بك."
-  ],
-  [
    "treatmentFlow.register.start",
    "Register: open the form",
    "Open the form",
@@ -1501,22 +1341,6 @@
    "Mulai merekam dengan suara",
    "आवाज़ से रिकॉर्डिंग शुरू करें",
    "بدء التسجيل بالصوت"
-  ],
-  [
-   "treatmentFlow.register.voiceIntro",
-   "Register: explanation under the heading",
-   "Tap the microphone and tell me about the visit. You will review everything before it is saved.",
-   "Toque no microfone e conte como foi a visita. Você revisa tudo antes de salvar.",
-   "Toque no microfone e conte como foi a visita. Reve tudo antes de guardar.",
-   "Toca el micrófono y cuéntame cómo fue la visita. Revisarás todo antes de guardar.",
-   "Toca el micrófono y cuéntame cómo fue la visita. Revisarás todo antes de guardar.",
-   "Tocca il microfono e raccontami la visita. Controllerai tutto prima di salvare.",
-   "Touchez le micro et racontez-moi la visite. Vous relirez tout avant l’enregistrement.",
-   "Tippe auf das Mikrofon und erzähl mir vom Besuch. Du prüfst alles, bevor es gesichert wird.",
-   "Mikrofona dokunun ve ziyareti anlatın. Kaydedilmeden önce her şeyi inceleyeceksiniz.",
-   "Ketuk mikrofon dan ceritakan kunjungannya. Kamu akan meninjau semuanya sebelum disimpan.",
-   "माइक्रोफ़ोन पर टैप करें और विज़िट के बारे में बताइए। सहेजने से पहले आप सब कुछ जाँचेंगे।",
-   "بالضغط على الميكروفون يمكن الحديث عن الزيارة. تتم مراجعة كل شيء قبل الحفظ."
   ],
   [
    "treatmentFlow.result.good",
@@ -1935,22 +1759,6 @@
    "تم"
   ],
   [
-   "treatmentFlow.saved.empty",
-   "Saved: the record has no text",
-   "Nothing written in this record.",
-   "Nada escrito neste registro.",
-   "Nada escrito neste registo.",
-   "No hay nada escrito en este registro.",
-   "No hay nada escrito en este registro.",
-   "Nulla scritto in questa scheda trattamento.",
-   "Rien d’écrit dans cette fiche.",
-   "In diesem Eintrag steht nichts.",
-   "Bu kayıtta yazılı bir şey yok.",
-   "Tidak ada tulisan di catatan ini.",
-   "इस रिकॉर्ड में कुछ लिखा नहीं है।",
-   "لا شيء مكتوب في هذا السجل."
-  ],
-  [
    "treatmentFlow.saved.fullRecord",
    "Saved: link to the record history",
    "See the full record",
@@ -1965,38 +1773,6 @@
    "Lihat catatan lengkap",
    "पूरा रिकॉर्ड देखें",
    "عرض السجل الكامل"
-  ],
-  [
-   "treatmentFlow.saved.fullRecord.detail",
-   "Saved: link detail",
-   "Edit trail and corrections",
-   "Histórico de edições e correções",
-   "Histórico de edições e correções",
-   "Historial de ediciones y correcciones",
-   "Historial de ediciones y correcciones",
-   "Storico modifiche e correzioni",
-   "Historique des modifications et corrections",
-   "Änderungsverlauf und Korrekturen",
-   "Düzenleme geçmişi ve düzeltmeler",
-   "Riwayat perubahan dan koreksi",
-   "संपादन इतिहास और सुधार",
-   "سجل التعديلات والتصحيحات"
-  ],
-  [
-   "treatmentFlow.saved.lock.message",
-   "Saved: the 24-hour lock, in plain words",
-   "You can still edit this record for 24 hours. After that it locks, and corrections stay in an edit trail.",
-   "Você ainda pode editar este registro por 24 horas. Depois ele trava, e as correções ficam em um histórico de edições.",
-   "Ainda pode editar este registo durante 24 horas. Depois fica bloqueado, e as correções ficam num histórico de edições.",
-   "Aún puedes editar este registro durante 24 horas. Después se bloquea y las correcciones quedan en un historial de ediciones.",
-   "Aún puedes editar este registro durante 24 horas. Después se bloquea y las correcciones quedan en un historial de ediciones.",
-   "Puoi ancora modificare questa scheda trattamento per 24 ore. Poi si blocca e le correzioni restano in uno storico delle modifiche.",
-   "Vous pouvez encore modifier cette fiche pendant 24 heures. Ensuite elle se verrouille, et les corrections restent dans un historique.",
-   "Du kannst diesen Eintrag noch 24 Stunden lang bearbeiten. Danach wird er gesperrt, und Korrekturen bleiben in einem Änderungsverlauf.",
-   "Bu kaydı 24 saat daha düzenleyebilirsiniz. Sonra kilitlenir ve düzeltmeler bir düzenleme geçmişinde kalır.",
-   "Kamu masih bisa mengubah catatan ini selama 24 jam. Setelah itu terkunci, dan koreksi tersimpan di riwayat perubahan.",
-   "आप इस रिकॉर्ड को अभी 24 घंटे तक संपादित कर सकते हैं। उसके बाद यह लॉक हो जाता है, और सुधार संपादन इतिहास में रहते हैं।",
-   "ما زال بإمكانك تعديل هذا السجل خلال 24 ساعة. بعدها يُقفل، وتبقى التصحيحات في سجل التعديلات."
   ],
   [
    "treatmentFlow.saved.lock.title",

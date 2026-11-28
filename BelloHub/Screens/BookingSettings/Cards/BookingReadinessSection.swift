@@ -171,15 +171,13 @@ struct BookingReadinessSection: View {
         if !viewModel.isReadyToGoOnline {
             InlineNotice(
                 style: .warning,
-                title: "bookingSettings.requirements.pendingTitle",
-                message: "bookingSettings.requirements.pendingMessage"
+                title: "bookingSettings.requirements.pendingTitle"
             )
             .accessibilityIdentifier("bookingSettings.requirements.pendingNotice")
         } else {
             InlineNotice(
                 style: .info,
-                title: "bookingSettings.requirements.readyTitle",
-                message: "bookingSettings.requirements.readyMessage"
+                title: "bookingSettings.requirements.readyTitle"
             )
             .accessibilityIdentifier("bookingSettings.requirements.readyNotice")
         }

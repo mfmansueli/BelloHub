@@ -42,7 +42,6 @@ struct NoShowPolicyView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.section) {
-                Text("noShowPolicy.subtitle").font(Typography.body).foregroundStyle(Palette.ink2)
                 if let message = viewModel.errorMessage {
                     ErrorNotice(message: message, actionTitle: "bookingSetup.dismiss", action: viewModel.dismissError)
                         .accessibilityIdentifier("noShowPolicy.saveError")
@@ -94,7 +93,6 @@ struct NoShowPolicyView: View {
                 ) {
                     VStack(alignment: .leading, spacing: Spacing.xxs) {
                         Text("noShowPolicy.limit.title").font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                        Text("noShowPolicy.limit.subtitle").font(Typography.meta).foregroundStyle(Palette.ink2)
                         Text(verbatim: formatters.number(viewModel.policy.limit))
                             .font(Typography.numeral).foregroundStyle(Palette.ink)
                     }
@@ -120,7 +118,7 @@ struct NoShowPolicyView: View {
             ListCard(dividerInset: Spacing.md) {
                 missedRow
                 ToggleRow(
-                    title: lateTitle, subtitle: text("noShowPolicy.counts.late.subtitle"),
+                    title: lateTitle,
                     isOn: Binding(get: { viewModel.policy.lateCancelCounts }, set: viewModel.setLateCancelCounts),
                     identifier: "noShowPolicy.lateSwitch", spokenTitle: SpokenLabel.clean(lateTitle)
                 )

@@ -41,8 +41,7 @@ struct RecordCorrectionSheet<Model: RecordCorrecting>: View {
     private func form(_ draft: RecordCorrectionDraft) -> some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.lg) {
-                Text(isCorrection ? "recordHistory.correction.intro" : "recordHistory.edit.intro")
-                    .font(Typography.meta).foregroundStyle(Palette.ink2)
+                ScreenIntro(isCorrection ? "recordHistory.correction.intro" : "recordHistory.edit.intro")
                 if let message = viewModel.actionErrorMessage {
                     ErrorNotice(
                         message: message, actionTitle: "recordHistory.error.dismiss",

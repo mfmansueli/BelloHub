@@ -102,7 +102,7 @@ final class QuickRepliesViewModel {
         } catch {
             errorMessage = String(interface: LocalizedStringResource(
                 "quickReplies.error.load",
-                defaultValue: "We could not read your quick replies. Check that your iPhone is unlocked and try again."
+                defaultValue: "Couldn't open your quick replies. Unlock your iPhone and try again."
             ))
         }
     }
@@ -199,7 +199,7 @@ final class QuickRepliesViewModel {
     private static var saveFailure: String {
         String(interface: LocalizedStringResource(
             "bookingSetup.error.save",
-            defaultValue: "We could not save this change. Check that your iPhone has space and try again."
+            defaultValue: "Couldn't save this change. Check your iPhone's storage and try again."
         ))
     }
 }

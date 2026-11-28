@@ -66,7 +66,7 @@ struct ImportResultView: View {
                 Text(spoken: LocalizedStringResource(
                     "import.result.subtitle",
                     defaultValue: """
-                    Your \(term.pluralText(in: locale)) list is up to date. Add tags and notes whenever you like.
+                    Your \(term.pluralText(in: locale)) list is up to date.
                     """
                 ), locale: locale)
                     .font(Typography.body).foregroundStyle(Palette.ink2)

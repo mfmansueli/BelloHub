@@ -59,14 +59,6 @@ struct ServicesContentView: View {
 
     private var list: some View {
         List {
-            Section {
-                Text("services.subtitle")
-                    .font(Typography.body).foregroundStyle(Palette.ink2)
-                    .listRowBackground(Color.clear)
-                    .listRowSeparator(.hidden)
-                    // A little inset: at none the first letter of a wrapped line is clipped by the list's edge.
-                    .listRowInsets(EdgeInsets(top: 0, leading: Spacing.sm, bottom: Spacing.sm, trailing: Spacing.sm))
-            }
             notices
             servicesSection
             otherScreens

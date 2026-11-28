@@ -65,18 +65,18 @@
   [
    "clientKnowledge.allergies.footer",
    "Client knowledge: footer under the allergies list.",
-   "Shown as a warning on the client's profile, before every appointment and in the export.",
+   "Flagged on the profile, before each appointment and in the export.",
    "Aparece como alerta no perfil, antes de cada atendimento e na exportação.",
    "Aparece como alerta no perfil, antes de cada marcação e na exportação.",
-   "Aparece como alerta en su perfil, antes de cada cita y en la exportación.",
-   "Aparece como aviso en su perfil, antes de cada cita y en la exportación.",
-   "Compare come avviso sul suo profilo, prima di ogni appuntamento e nell'esportazione.",
-   "Affiché comme alerte sur son profil, avant chaque rendez-vous et dans l'export.",
-   "Wird als Warnung in ihrem Profil, vor jedem Termin und im Export angezeigt.",
-   "Profilinde, her randevudan önce ve dışa aktarımda uyarı olarak gösterilir.",
-   "Ditampilkan sebagai peringatan di profilnya, sebelum setiap janji temu, dan di ekspor.",
-   "उसकी प्रोफ़ाइल पर, हर अपॉइंटमेंट से पहले और एक्सपोर्ट में चेतावनी के रूप में दिखता है।",
-   "تظهر كتحذير في ملفها، وقبل كل موعد، وفي التصدير."
+   "Aparece como alerta en el perfil, antes de cada cita y en la exportación.",
+   "Aparece como aviso en el perfil, antes de cada cita y en la exportación.",
+   "Compare come avviso sul profilo, prima di ogni appuntamento e nell’esportazione.",
+   "Signalées sur le profil, avant chaque rendez-vous et dans l’export.",
+   "Als Warnung im Profil, vor jedem Termin und im Export.",
+   "Profilde, her randevudan önce ve dışa aktarımda uyarı olarak çıkar.",
+   "Muncul sebagai peringatan di profil, sebelum setiap janji temu, dan di ekspor.",
+   "प्रोफ़ाइल पर, हर अपॉइंटमेंट से पहले और एक्सपोर्ट में चेतावनी के रूप में दिखती हैं।",
+   "تظهر كتحذير في الملف، وقبل كل موعد، وفي التصدير."
   ],
   [
    "toClose.title",

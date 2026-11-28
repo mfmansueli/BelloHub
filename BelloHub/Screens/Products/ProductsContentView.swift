@@ -67,8 +67,7 @@ struct ProductsContentView: View {
     private var list: some View {
         List {
             Section {
-                Text("products.subtitle")
-                    .font(Typography.body).foregroundStyle(Palette.ink2)
+                ScreenIntro("products.subtitle")
                     .listRowBackground(Color.clear)
                     .listRowSeparator(.hidden)
                     .listRowInsets(EdgeInsets(top: 0, leading: Spacing.sm, bottom: Spacing.sm, trailing: Spacing.sm))

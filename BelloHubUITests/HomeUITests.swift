@@ -29,13 +29,13 @@ final class HomeUITests: XCTestCase {
         // "Today" lists the reminder that is ready; the queue opens on its reminders, and "Send reminder" opens the
         // message sheet. She presses send in WhatsApp herself; the row then says the chat was opened, not sent.
         app.scrollToAndTap(prefix: "home.today.reminders")
-        XCTAssertTrue(app.element("followUps.subtitle").waitToExist(timeout: 5), "the queue did not open")
+        XCTAssertTrue(app.element("followUps.screen").waitToExist(timeout: 5), "the queue did not open")
         XCTAssertTrue(app.elements(prefix: "followUps.reason.reminder:").firstMatch.waitToExist(timeout: 5))
         app.scrollToAndTap(prefix: "followUps.action.reminder:")
         XCTAssertTrue(app.element("messageClient.form").waitToExist(timeout: 5),
                       "the message sheet did not open")
         app.tapButton("messageClient.closeButton")
-        XCTAssertTrue(app.element("followUps.subtitle").waitToExist(timeout: 5))
+        XCTAssertTrue(app.element("followUps.screen").waitToExist(timeout: 5))
     }
 
     /// HOME-01: on a first day her page is not online; the Home card opens the booking page settings, where Go online
@@ -67,7 +67,7 @@ final class HomeUITests: XCTestCase {
         let app = XCUIApplication.launchedOnHome()
         XCTAssertTrue(app.buttons["home.quick.newAppointment"].isHittable, "New appointment is not one tap away")
         app.scrollToAndTap(prefix: "home.reachOut.open")
-        XCTAssertTrue(app.element("followUps.subtitle").waitToExist(timeout: 5))
+        XCTAssertTrue(app.element("followUps.screen").waitToExist(timeout: 5))
         XCTAssertTrue(app.elements(prefix: "followUps.reason.").firstMatch.waitToExist(timeout: 5),
                       "every suggestion says why it is there")
         app.tapButton("followUps.filter.birthdays")

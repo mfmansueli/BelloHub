@@ -17,7 +17,7 @@ final class FollowUpsToastUITests: XCTestCase {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiHome", "-uiToastHold"])
         XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 10), "Home did not open")
         app.scrollToAndTap(prefix: "home.reachOut.open")
-        XCTAssertTrue(app.element("followUps.subtitle").waitToExist(timeout: 5), "the queue did not open")
+        XCTAssertTrue(app.element("followUps.screen").waitToExist(timeout: 5), "the queue did not open")
 
         let menu = app.elements(prefix: "followUps.menu.").firstMatch
         try XCTSkipUnless(menu.waitToExist(timeout: 5), "the seed has no suggestion that can be set aside")

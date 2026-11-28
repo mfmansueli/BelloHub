@@ -34,7 +34,7 @@ struct PersonalizationContentView: View {
                 .tint(Palette.roseText)
                 .accessibilityIdentifier("personalization.context")
             } footer: {
-                Text("personalization.intro").font(Typography.footnote).foregroundStyle(Palette.ink2)
+                ScreenIntro("personalization.intro")
             }
             activeSection
             archivedSection

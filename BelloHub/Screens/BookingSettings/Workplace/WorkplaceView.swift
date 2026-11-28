@@ -28,8 +28,6 @@ struct WorkplaceView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.section) {
-                Text("workplace.subtitle").font(Typography.body).foregroundStyle(Palette.ink2)
-                    .fixedSize(horizontal: false, vertical: true)
                 if let message = viewModel.errorMessage {
                     ErrorNotice(message: message, actionTitle: "bookingSetup.dismiss", action: viewModel.dismissError)
                         .accessibilityIdentifier("workplace.saveError")
@@ -125,7 +123,7 @@ struct WorkplaceView: View {
     }
 
     private var previewSection: some View {
-        SettingsSection(title: "workplace.section.preview", subtitle: "workplace.preview.subtitle") {
+        SettingsSection(title: "workplace.section.preview") {
             VStack(alignment: .leading, spacing: Spacing.sm) {
                 if let lines = viewModel.previewLines {
                     Label {

@@ -143,7 +143,7 @@ final class ExportRecordViewModel {
         } catch ExportFailure.healthQuestions {
             exportErrorMessage = String(interface: LocalizedStringResource(
                 "exportRecord.error.healthQuestions",
-                defaultValue: "We could not read the health form questions, so nothing was exported. Try again."
+                defaultValue: "Couldn't read the health form questions, so nothing was exported. Try again."
             ))
         } catch {
             exportErrorMessage = String(interface: LocalizedStringResource("exportRecord.error.export"))

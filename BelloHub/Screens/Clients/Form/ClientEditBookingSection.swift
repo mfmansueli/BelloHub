@@ -10,8 +10,6 @@ import SwiftUI
 /// touches her existing appointments. The words are neutral: no "she", so they read right for every client term.
 struct ClientEditBookingSection: View {
     @Bindable var viewModel: ClientFormViewModel
-    /// The professional's first name, who the booking page tells the client to message.
-    let professionalName: String
     @Environment(\.locale) private var locale
     @Environment(BookingSyncService.self) private var inbox: BookingSyncService?
     @Environment(ToastService.self) private var toasts: ToastService?
@@ -37,13 +35,7 @@ struct ClientEditBookingSection: View {
                     prompt: "clientEdit.stop.reasonPrompt", isSensitive: true, identifier: "clientEdit.stopReasonField"
                 )
                 .padding(.top, Spacing.sm)
-                Text(text(LocalizedStringResource(
-                    "clientEdit.stop.hint",
-                    defaultValue: """
-                    On your booking page the message reads: Please message \(BidiIsolate.wrap(professionalName)) \
-                    to book. Existing appointments are not touched.
-                    """
-                )))
+                Text(text(LocalizedStringResource("clientEdit.stop.pageNote")))
                     .font(Typography.footnote)
                     .foregroundStyle(Palette.ink2)
             }
