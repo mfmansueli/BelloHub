@@ -16,4 +16,12 @@ extension XCUIApplication {
         option.tap()
         XCTAssertTrue(buttons[link].waitToExist(timeout: 5), "back on the form", file: file, line: line)
     }
+
+    /// A row of the open choice list, scrolled into view (a list builds only the rows near the screen).
+    @MainActor
+    func choiceRow(_ identifier: String, file: StaticString = #filePath, line: UInt = #line) -> XCUIElement {
+        let row = buttons[identifier]
+        XCTAssertTrue(scrollUntilVisible(row), "no row \(identifier)", file: file, line: line)
+        return row
+    }
 }
