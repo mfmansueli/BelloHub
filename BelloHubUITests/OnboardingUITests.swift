@@ -56,6 +56,7 @@ final class OnboardingUITests: XCTestCase {
         app.createAccount()
         app.type("Maria", intoField: "onboarding.about.nameField")
         app.tapButton("onboarding.about.continueButton")
+        app.tapButton("onboarding.workplace.continueButton")
         app.tapButton("onboarding.profession.choice.hair")
 
         app.tapButton("onboarding.backButton")
@@ -78,6 +79,7 @@ final class OnboardingUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["onboarding.about.title"].exists, "a tap outside keeps her in the setup")
 
         app.tapButton("onboarding.about.continueButton")
+        app.tapButton("onboarding.workplace.continueButton")
         app.tapButton("onboarding.profession.choice.esthetician")
         app.tapButton("onboarding.profession.continueButton")
         app.tapButton("onboarding.services.continueButton")
@@ -92,6 +94,7 @@ final class OnboardingUITests: XCTestCase {
         app.createAccount()
         app.type("Maria", intoField: "onboarding.about.nameField")
         app.tapButton("onboarding.about.continueButton")
+        app.tapButton("onboarding.workplace.continueButton")
         app.tapButton("onboarding.profession.choice.hair")
         app.tapButton("onboarding.profession.continueButton")
         app.tapButton("onboarding.services.addCustomButton")
@@ -118,6 +121,7 @@ final class OnboardingUITests: XCTestCase {
         first.createAccount()
         first.type("Maria", intoField: "onboarding.about.nameField")
         first.tapButton("onboarding.about.continueButton")
+        first.tapButton("onboarding.workplace.continueButton")
         first.tapButton("onboarding.profession.choice.hair")
         first.tapButton("onboarding.profession.continueButton")
         XCTAssertTrue(first.buttons["onboarding.services.firstMenu"].waitToExist(timeout: 5))

@@ -21,6 +21,9 @@ struct PhoneNumberField: View {
 
     @FocusState private var isFocused: Bool
 
+    /// `BelloTextField`'s height, for the menu and the number alike.
+    private static let height: CGFloat = 52
+
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
             Text(title)
@@ -29,7 +32,8 @@ struct PhoneNumberField: View {
                 .accessibilityHidden(true)
             HStack(spacing: Spacing.sm) {
                 CallingCodeMenu(
-                    region: $region, regions: regions, fill: Palette.sunken, identifier: "\(identifier).countryMenu"
+                    region: $region, regions: regions, fill: Palette.sunken, identifier: "\(identifier).countryMenu",
+                    height: Self.height
                 )
                 TextField(text: $number, prompt: prompt.map { Text.prompt($0) }) { Text(title) }
                     .keyboardType(.phonePad)
@@ -38,7 +42,7 @@ struct PhoneNumberField: View {
                     .foregroundStyle(Palette.ink)
                     .focused($isFocused)
                     .padding(.horizontal, Spacing.md)
-                    .frame(minHeight: 52)
+                    .frame(minHeight: Self.height)
                     .background(Palette.sunken, in: shape)
                     .fieldBorder(focused: isFocused, error: errorMessage != nil, in: shape)
                     .accessibilityHint(errorMessage.map { Text($0) } ?? Text(verbatim: ""))

@@ -133,56 +133,11 @@ struct ShareLinkView: View {
 
     private var address: some View {
         SettingsSection(title: "shareLink.address.title") {
-            VStack(alignment: .leading, spacing: Spacing.sm) {
-                Text(verbatim: "\(viewModel.host)/").font(Typography.metaStrong).foregroundStyle(Palette.ink2)
-                    .environment(\.layoutDirection, .leftToRight)
-                    // The field below is labeled "Booking address"; the host in front of it is decoration.
-                    .accessibilityHidden(true)
-                BelloTextField(
-                    title: "shareLink.address.field",
-                    text: Binding(get: { viewModel.draft }, set: viewModel.updateDraft),
-                    prompt: "shareLink.address.prompt", errorMessage: nil, isSensitive: true,
-                    identifier: "shareLink.addressField"
-                )
-                statusLine
-            }
-            if !viewModel.suggestions.isEmpty && viewModel.draft.isEmpty {
-                Text("shareLink.address.suggestions").font(Typography.metaStrong).foregroundStyle(Palette.ink2)
-                FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm, wrapsLongChildren: true) {
-                    ForEach(viewModel.suggestions, id: \.self) { slug in
-                        Button { viewModel.useSuggestion(slug) } label: { Text(verbatim: slug) }
-                            .buttonStyle(.belloChip(selected: false))
-                            .accessibilityIdentifier("shareLink.suggestion.\(slug)")
-                    }
-                }
-            }
+            LinkAddressField(
+                checker: viewModel.checker, host: viewModel.host, suggestions: viewModel.suggestions,
+                identifierPrefix: "shareLink"
+            )
             saveButton
-        }
-    }
-
-    @ViewBuilder
-    private var statusLine: some View {
-        switch viewModel.status {
-        case .idle:
-            Text("shareLink.address.hint").font(Typography.footnote).foregroundStyle(Palette.ink2)
-        case .checking:
-            Text("shareLink.address.checking").font(Typography.footnote).foregroundStyle(Palette.ink2)
-                .accessibilityIdentifier("shareLink.addressStatus")
-        case .available:
-            Text("shareLink.address.available").font(Typography.footnoteStrong).foregroundStyle(Palette.sageText)
-                .accessibilityIdentifier("shareLink.addressStatus")
-        case .taken:
-            Text("shareLink.address.taken").font(Typography.footnote).foregroundStyle(Palette.coralText)
-                .accessibilityIdentifier("shareLink.addressStatus")
-        case .reserved:
-            Text("shareLink.address.reserved").font(Typography.footnote).foregroundStyle(Palette.coralText)
-                .accessibilityIdentifier("shareLink.addressStatus")
-        case .invalid(let issue):
-            Text(issueText(issue)).font(Typography.footnote).foregroundStyle(Palette.coralText)
-                .accessibilityIdentifier("shareLink.addressStatus")
-        case .unchecked:
-            Text("shareLink.address.offline").font(Typography.footnote).foregroundStyle(Palette.ink2)
-                .accessibilityIdentifier("shareLink.addressStatus")
         }
     }
 
@@ -281,17 +236,6 @@ struct ShareLinkView: View {
 // MARK: - Words and drawing
 
 extension ShareLinkView {
-    private func issueText(_ issue: SlugIssue) -> LocalizedStringKey {
-        switch issue {
-        case .tooShort: "shareLink.address.issue.tooShort"
-        case .tooLong: "shareLink.address.issue.tooLong"
-        case .characters: "shareLink.address.issue.characters"
-        case .hyphenEdges: "shareLink.address.issue.hyphenEdges"
-        case .doubleHyphen: "shareLink.address.issue.doubleHyphen"
-        case .reserved: "shareLink.address.issue.reserved"
-        }
-    }
-
     private func renderCard() {
         guard let link = viewModel.savedLink, let texts = viewModel.texts, let qr = viewModel.qrImage else {
             cardImage = nil

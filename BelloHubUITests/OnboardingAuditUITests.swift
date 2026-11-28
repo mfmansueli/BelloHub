@@ -66,6 +66,7 @@ final class OnboardingAuditUITests: XCTestCase {
         try audit(app, "\(tag) about")
         app.type("Maria Silva", intoField: "onboarding.about.nameField")
         app.tapButton("onboarding.about.continueButton")
+        app.tapButton("onboarding.workplace.continueButton")
 
         app.tapButton("onboarding.profession.choice.esthetician")
         try audit(app, "\(tag) profession")

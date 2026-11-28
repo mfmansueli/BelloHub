@@ -20,9 +20,11 @@ final class ShareLinkViewModel {
         case whatsApp
     }
 
+    /// The address field: what she typed and what the server said (`LinkAddressChecker`, shared with the setup).
+    let checker: LinkAddressChecker
     /// What she typed in the address field, always already clean (lowercase, no accents, hyphens for spaces).
-    private(set) var draft: String
-    private(set) var status = AddressStatus.idle
+    var draft: String { checker.draft }
+    var status: AddressStatus { checker.status }
     private(set) var copied: Copied?
     private(set) var isSavingAddress = false
     /// The QR code of the saved link, drawn once per address (making one is not free), or nil without an address.
@@ -36,12 +38,10 @@ final class ShareLinkViewModel {
     private let booking: any BookingRepository
     private let clipboard: any ClipboardWriting
     private let baseURL: URL
-    private let debounce: Duration
     private let copiedDuration: Duration
     /// The app's toasts; nil in previews and older tests. Every result here shows in place (Saved, Copied), so it is
     /// said to VoiceOver only (S16, S25).
     private let toasts: ToastService?
-    private var checkTask: Task<Void, Never>?
     private var copiedTask: Task<Void, Never>?
 
     init(
@@ -62,11 +62,12 @@ final class ShareLinkViewModel {
         self.booking = booking
         self.clipboard = clipboard
         self.baseURL = baseURL
-        self.debounce = debounce
         self.copiedDuration = copiedDuration
         professionalName = displayName.split(separator: " ").first.map(String.init) ?? displayName
         suggestions = BookingSlug.suggestions(displayName: displayName, businessName: businessName)
-        draft = editor.setup.slug ?? ""
+        checker = LinkAddressChecker(draft: editor.setup.slug ?? "", debounce: debounce) { [booking] slug in
+            try await booking.isSlugAvailable(slug)
+        }
         refreshQR()
     }
 
@@ -94,11 +95,7 @@ final class ShareLinkViewModel {
 
     /// Whether the text in the field can be saved: valid, different from what is saved, and not known to be taken.
     var canSaveAddress: Bool {
-        guard BookingSlug.validate(draft) == nil, draft != editor.setup.slug else { return false }
-        switch status {
-        case .taken, .reserved, .invalid, .checking: return false
-        case .idle, .available, .unchecked: return true
-        }
+        checker.isUsable && draft != editor.setup.slug
     }
 
     /// The saved address is the one in the field: the Save button turns into "Saved".
@@ -112,30 +109,13 @@ final class ShareLinkViewModel {
 
     func appear() {
         editor.adoptStored()
-        if draft.isEmpty, let slug = editor.setup.slug { draft = slug }
+        if draft.isEmpty, let slug = editor.setup.slug { checker.show(slug) }
         refreshQR()
     }
 
     /// Called as she types: cleans the text, and checks it after a short pause.
     func updateDraft(_ raw: String) {
-        let cleaned = BookingSlug.sanitizedWhileTyping(raw)
-        draft = cleaned
-        checkTask?.cancel()
-        guard !cleaned.isEmpty else {
-            status = .idle
-            return
-        }
-        if let issue = BookingSlug.validate(cleaned) {
-            // A trailing hyphen is how she separates words: not an error while she may still be typing.
-            status = issue == .hyphenEdges && cleaned.hasSuffix("-") ? .idle : .invalid(issue)
-            return
-        }
-        status = .checking
-        checkTask = Task { [debounce] in
-            try? await Task.sleep(for: debounce)
-            guard !Task.isCancelled else { return }
-            await checkAddress(cleaned)
-        }
+        checker.update(raw)
     }
 
     func useSuggestion(_ slug: String) {
@@ -144,23 +124,7 @@ final class ShareLinkViewModel {
 
     /// Asks the server whether `slug` is free. Used by the typing pause and by tests.
     func checkAddress(_ slug: String) async {
-        do {
-            let result = try await booking.isSlugAvailable(slug)
-            guard slug == draft else { return }
-            switch result {
-            case .available: status = .available
-            case .taken: status = .taken
-            case .reserved: status = .reserved
-            case .invalid: status = BookingSlug.validate(slug).map(AddressStatus.invalid) ?? .reserved
-            }
-        } catch BookingRepositoryError.notPublishedYet {
-            guard slug == draft else { return }
-            status = .unchecked
-        } catch {
-            guard slug == draft else { return }
-            // The network failed: the address is valid, it just could not be checked.
-            status = .unchecked
-        }
+        await checker.checkNow(slug)
     }
 
     /// Saves the address in the field. Returns whether it was saved.

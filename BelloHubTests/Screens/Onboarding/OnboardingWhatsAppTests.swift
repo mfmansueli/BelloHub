@@ -42,12 +42,25 @@ struct OnboardingWhatsAppTests {
             == "+5511977771234")
     }
 
-    @Test("Ready says the page is next, and the WhatsApp number when the setup ends with none (ENTRY-01)")
-    func readyNextSteps() {
-        #expect(ReadyNextSteps.items(whatsAppChoice: nil, signInPhone: "+5511987654321") == [.goOnline])
-        #expect(ReadyNextSteps.items(whatsAppChoice: "+5511977771234", signInPhone: nil) == [.goOnline])
-        #expect(ReadyNextSteps.items(whatsAppChoice: nil, signInPhone: nil) == [.goOnline, .whatsApp])
-        #expect(ReadyNextSteps.items(whatsAppChoice: "", signInPhone: "+5511987654321") == [.goOnline, .whatsApp])
+    @Test("Ready's checklist marks the WhatsApp number done only when the page will show one (ENTRY-01, D115)")
+    func readyWhatsApp() throws {
+        #expect(try makeRig(signInPhone: "+5511987654321").model.readyReadiness.state(of: .whatsApp) == .done)
+        let apple = try makeRig()
+        #expect(apple.model.readyReadiness.state(of: .whatsApp) == .open)
+        apple.model.setClientWhatsApp("+5511977771234")
+        #expect(apple.model.readyReadiness.state(of: .whatsApp) == .done)
+    }
+
+    @Test("The code menu starts in her sign-in phone's country and the field holds the national number")
+    func countryCode() throws {
+        let rig = try makeRig(signInPhone: "+351912345678")
+        #expect(rig.model.whatsAppRegion?.code == "PT")
+        #expect(!rig.model.clientWhatsAppText.hasPrefix("+"))
+        let apple = try makeRig()
+        let pt = try #require(apple.model.regions.preset(for: "PT"))
+        apple.model.setWhatsAppRegion(pt)
+        apple.model.setClientWhatsApp("912 345 678")
+        #expect(apple.model.clientWhatsAppChoice == "+351912345678")
     }
 
     @Test("With a phone sign-in the field starts with her number; with Apple it starts empty")
@@ -67,7 +80,7 @@ struct OnboardingWhatsAppTests {
         model.setClientWhatsApp("")
         #expect(model.clientWhatsAppFailure == nil)
         model.goNext()
-        #expect(model.step == .profession, "the field is optional")
+        #expect(model.step == .workplace, "the field is optional")
     }
 
     @Test("The number she typed is stored in her booking setup with the workspace")

@@ -12,6 +12,8 @@ struct CallingCodeMenu: View {
     let regions: [RegionPreset]
     var fill = Palette.surface
     var identifier = "signIn.countryMenu"
+    /// The height of the field beside it: sign-in's phone field is 56 pt, `BelloTextField` 52 pt.
+    var height: CGFloat = 56
     @Environment(\.locale) private var locale
 
     var body: some View {
@@ -29,7 +31,7 @@ struct CallingCodeMenu: View {
             }
             .foregroundStyle(Palette.ink)
             .padding(.horizontal, Spacing.md)
-            .frame(minHeight: 56)
+            .frame(minHeight: height)
             .background(fill, in: shape)
             .fieldBorder(focused: false, in: shape)
         }

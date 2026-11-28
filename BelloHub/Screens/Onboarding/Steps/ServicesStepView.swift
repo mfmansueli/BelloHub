@@ -24,9 +24,11 @@ struct ServicesStepView: View {
                 if let first = viewModel.firstService { firstServiceCard(first) }
                 customServices
                 if !viewModel.otherServices.isEmpty { extras }
-                Button { showsCustomService = true } label: { Text("onb.services.addCustom") }
-                    .buttonStyle(.belloSecondary)
-                    .accessibilityIdentifier("onboarding.services.addCustomButton")
+                Button { showsCustomService = true } label: {
+                    Label { Text("onb.services.addOwn") } icon: { Image(icon: .plus) }
+                }
+                .buttonStyle(.belloSecondary)
+                .accessibilityIdentifier("onboarding.services.addCustomButton")
             }
         }
         .sheet(isPresented: $showsCustomService) {
@@ -62,8 +64,9 @@ struct ServicesStepView: View {
             }
             .padding(.horizontal, Spacing.md)
             .accessibilityIdentifier("onboarding.services.durationMenu")
-            LabeledFieldRow(label: "onb.firstService.price") {
-                TextField(text: $priceText, prompt: Text(verbatim: formatters.money(0)).foregroundStyle(Palette.ink2)) {
+            // "Optional", not "R$ 0,00": a zero price read as free (D115).
+            LabeledFieldRow(label: "onb.firstService.priceLabel") {
+                TextField(text: $priceText, prompt: .prompt("onb.firstService.pricePrompt")) {
                     Text("onb.firstService.price")
                 }
                 .keyboardType(.decimalPad)
@@ -94,8 +97,9 @@ struct ServicesStepView: View {
             Text("onb.firstService.more").font(Typography.metaStrong).foregroundStyle(Palette.ink2)
                 .accessibilityAddTraits(.isHeader)
             ForEach(viewModel.otherServices) { service in
+                // The duration at the card's end: digits, short in every language (ROW-1).
                 ChoiceCard(
-                    title: service.name, subtitle: formatters.minutes(service.minutes),
+                    title: service.name, detail: formatters.minutes(service.minutes),
                     isSelected: viewModel.isServiceSelected(service.key),
                     identifier: "onboarding.services.choice.\(service.key)"
                 ) { viewModel.toggleService(service.key) }

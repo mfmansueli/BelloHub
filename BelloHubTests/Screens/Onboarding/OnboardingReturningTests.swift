@@ -68,14 +68,15 @@ struct OnboardingReturningTests {
         #expect(rig.model.returningAccount != nil && rig.model.returningLink == nil)
     }
 
-    @Test("A first day, or no answer from the server, says nothing and stores no address")
+    @Test("A first day, or no answer from the server, says nothing and stores Ready's suggested link (D115)")
     func firstDaySaysNothing() async throws {
         for answer in [makeAccount(slug: nil, registrations: 0), nil] as [AccountInfo?] {
             let rig = try makeRig(answer: answer)
             await rig.model.checkAccountAsync()
             #expect(rig.model.returningAccount == nil)
+            #expect(!rig.model.keepsReturningLink)
             await rig.model.finishAsync()
-            #expect(rig.bookingSetup.setup.slug == nil)
+            #expect(rig.bookingSetup.setup.slug == rig.model.readySlug)
         }
     }
 }

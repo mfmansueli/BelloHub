@@ -107,7 +107,9 @@ struct ChoiceCard: View {
             if let detail {
                 detail.font(Typography.meta).foregroundStyle(Palette.ink2).fixedSize()
             }
-            check
+            // A detail ("75 min") sits at the row's end, so the check only takes a place while chosen; without one
+            // its place is kept, so a subtitle never rewraps under her finger.
+            if detail == nil || isSelected { check }
         }
         .padding(.horizontal, Spacing.md)
         .padding(.vertical, Spacing.row)
