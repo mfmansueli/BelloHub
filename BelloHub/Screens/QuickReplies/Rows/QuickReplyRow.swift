@@ -13,11 +13,7 @@ struct QuickReplyRow: View {
 
     var body: some View {
         HStack(spacing: Spacing.row) {
-            Image(icon: .chat)
-                .foregroundStyle(Palette.sageText)
-                .frame(width: Spacing.touchTarget, height: Spacing.touchTarget)
-                .background(Palette.sageWash, in: RoundedRectangle(cornerRadius: Radius.control, style: .continuous))
-                .accessibilityHidden(true)
+            IconTile(icon: .chat, tint: .sage)
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text(verbatim: reply.title).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
                 Text(verbatim: reply.text).font(Typography.meta).foregroundStyle(Palette.ink2).lineLimit(1)

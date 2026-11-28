@@ -14,13 +14,7 @@ struct HomePageOfflineCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
             HStack(alignment: .top, spacing: Spacing.row) {
-                Image(icon: .globe)
-                    .foregroundStyle(Palette.roseDeepText)
-                    .frame(width: Spacing.touchTarget, height: Spacing.touchTarget)
-                    .background(
-                        Palette.roseWash, in: RoundedRectangle(cornerRadius: Radius.control, style: .continuous)
-                    )
-                    .accessibilityHidden(true)
+                IconTile(icon: .globe, tint: .rose)
                 VStack(alignment: .leading, spacing: Spacing.xxs) {
                     Text("home.pageOffline.title")
                         .font(Typography.bodyStrong).foregroundStyle(Palette.ink)

@@ -176,7 +176,7 @@ final class BookingSettingsViewModel {
 
     /// The agenda values that suit her profession, when hers differ from them; nil once they match.
     var professionSuggestion: (profession: ProfessionID, defaults: ProfessionAgendaDefaults)? {
-        guard let suggestion = ProfessionAgendaDefaults.suggestion(for: professions),
+        guard let suggestion = ProfessionAgendaDefaults.suggestion(for: professions, mode: setup.workplaceMode),
               !suggestion.defaults.matches(availability) else { return nil }
         return suggestion
     }

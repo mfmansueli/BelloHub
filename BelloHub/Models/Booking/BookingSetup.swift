@@ -27,7 +27,18 @@ struct BookingSetup: Identifiable, Hashable, Codable, Sendable {
     /// one (her sign-in phone stands in, `ClientWhatsApp`); empty when she chose to show none. Added later, so a setup
     /// stored before it reads as nil.
     var clientWhatsAppE164: String?
+    /// Where she sees clients (D115): nil until she chose, read as `studio` (`WorkplaceMode.resolved`). Added later,
+    /// so a setup stored before it reads as nil.
+    var workplaceMode: WorkplaceMode?
+    /// The area she covers for home visits ("South Side and downtown"), plain text, public, at most
+    /// `serviceAreaLimit` characters. Nil or empty: none. Added later, like `workplaceMode`.
+    var serviceArea: String?
     var updatedAt: Date
+
+    static let serviceAreaLimit = 80
+
+    /// The mode she chose, `studio` when she never chose.
+    var resolvedWorkplaceMode: WorkplaceMode { WorkplaceMode.resolved(workplaceMode) }
 
     init(
         page: BookingPageSettings = .standard,
@@ -36,6 +47,8 @@ struct BookingSetup: Identifiable, Hashable, Codable, Sendable {
         slug: String? = nil,
         location: BusinessLocation? = nil,
         clientWhatsAppE164: String? = nil,
+        workplaceMode: WorkplaceMode? = nil,
+        serviceArea: String? = nil,
         updatedAt: Date
     ) {
         self.id = Self.singletonID
@@ -45,6 +58,8 @@ struct BookingSetup: Identifiable, Hashable, Codable, Sendable {
         self.slug = slug
         self.location = location
         self.clientWhatsAppE164 = clientWhatsAppE164
+        self.workplaceMode = workplaceMode
+        self.serviceArea = serviceArea
         self.updatedAt = updatedAt
     }
 
