@@ -315,6 +315,9 @@ only pick a level. No screen builds a button look by hand (no fonts, fills or ca
 - **Chips are choices, not actions:** `.belloChip(selected:)` keeps its capsule look.
 - The Design Catalog's Buttons section shows every level enabled, disabled, loading, at the glove size and with Reduce
   Transparency.
+- **The booking pages use the same levels (D109):** `web/src/components/Button.tsx` (`Button`, `LinkButton`,
+  `ExternalLink`, `buttonClass`) with the variants `primary`, `secondary`, `tertiary`, `link`, `destructive`,
+  `destructiveConfirm` (and `hero` on the portal's hero); same tokens, same one-primary rule.
 
 ### Design Catalog (DEBUG)
 
@@ -848,6 +851,17 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
   scrolls a focused field clear of the sticky bar, and the focus ring is 3:1 on every surface (hero ink on the hero).
   E-mails: light and dark schemes from the web tokens, 14 px minimum, buttons instead of bare addresses ("Change or
   cancel", "Choose a time").
+- **One pattern with the app (WEB-1, D109, 2026-11-28, `docs/agent-notes/w5-web.md`)**: buttons on the D107 levels
+  (see Buttons): one primary per screen or sheet, Cancel appointment and Ask to delete are the destructive first step,
+  "Send request" to delete is the red confirmation, the small text actions (Show all times, I didn't get the code, Open
+  in Maps, Forget this device, legal links) are `link` buttons of 44 px or more. Choices on the PICK-1 rules (D108):
+  Bk-2 guests is a segmented control (wraps to a second row in long languages at 320 px), Bk-2 gets "Search services"
+  (`service-search`, accent- and case-insensitive, locale-aware) from 8 services with a "No service matches" status
+  line (`service-no-match`); the Cl-6 reason is a native select (`reason`, optional, "Prefer not to say" first).
+  Fields show focus on their own border (`--focus`, 2 px), no outer ring. **Bk-1 photo:** her avatar photo, when she
+  publishes it (Booking page settings "Show my photo on my booking page"), fills the hero circle (`.avatar-lg img`);
+  without one the circle keeps her initials. `test/e2e/photo.spec.ts` and `test/e2e/patterns.spec.ts` drive these and
+  save screenshots (pt-BR, German, Arabic, light and dark, 320 px).
 
 ### Smart slots (D56)
 

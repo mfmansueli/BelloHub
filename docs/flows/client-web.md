@@ -58,6 +58,7 @@ Taps from her page / her link: 0 / -
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
 | Bar "Book appointment" (`:43`) | Bk-2 | yes | ✅ | |
+| Her circle (hero) | read only | yes | 🔧 WEB-1 | Her own avatar photo when she publishes it from the app (D109, switch in Booking page settings, on by default); else her initials |
 | Service row (`:105-121`) | Bk-2 with that service preselected | yes | ✅ | Disabled while paused, with no explanation on the row |
 | Bar "Message {name} on WhatsApp" when paused | `wa.me` | yes | 🔧 5f9e935 | Shown with her published number (1a7e0100); without one, the calm no-number line (WEB-01) |
 | Credentials (`:86`, sheet `:150`) | sheet | yes | ✅ | |
@@ -77,7 +78,8 @@ Taps from her page: 1
 |---|---|---|---|---|
 | Service options | selection | yes | ✅ | |
 | Add-ons ("Add to your visit") | selection | yes | ✅ | |
-| Guests chips "Just me / +1 / +2" | count | yes | ✅ | Hidden when she allows none; +2 is the most the contract allows (`maxGuests` 0-2), kept by decision in WEB-19 |
+| Guests segmented "Just me / +1 / +2" | count | yes | 🔧 WEB-1 | Segmented since D109 (wraps in long languages at 320 px); hidden when she allows none; +2 is the most the contract allows (`maxGuests` 0-2), kept by decision in WEB-19 |
+| "Search services" (from 8 services) | filters the list | yes | 🔧 WEB-1 | Accent- and case-insensitive; "No service matches" line when empty (D109) |
 | Summary (`:35`) | read only | yes | ✅ | Totals aligned with the server (🔧 e034e8d) |
 | "Continue" | Bk-4 | yes | 🔧 4eb12ef2 | Dimmed until a service is chosen; a tap on it shows "Choose a service first" (WEB-17) |
 States: nothing to load (page data already there) ✅.
@@ -224,7 +226,7 @@ Purpose: cancel, knowing the cost.
 Next step shown: "Cancel appointment" / "Cancel anyway" (`:117-119`), with "Reschedule instead" / "Ask to reschedule instead" first (`:104-111`) - ✅
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| Reason chips (`:145-155`) | optional key | yes | ✅ | |
+| Reason select (native, optional) | optional key | yes | 🔧 WEB-1 | Was chips; a native select since D109, "Prefer not to say" first; Cancel appointment is the destructive first step under "Reschedule instead" |
 | Reschedule instead (`:104-111`) | Cl-9 | yes | ✅ | |
 | "Message {name} to reschedule" | `wa.me` | yes | 🔧 1a7e0100 | Shown with her published number when she cannot reschedule herself |
 | Confirm (`:117`) | done "Your appointment was cancelled" + "Book another time" → Cl-3 (`:67-85`) | yes | ✅ | |
