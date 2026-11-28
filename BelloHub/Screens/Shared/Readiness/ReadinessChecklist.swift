@@ -114,16 +114,7 @@ struct ReadinessChecklist: View {
     }
 
     /// Her place, the area she covers, or both, by her mode ("Rua Augusta 1200, São Paulo · Zona Sul").
-    private var placeValue: String? {
-        let setup = values.setup
-        let mode = setup.resolvedWorkplaceMode
-        let address = mode.hasPlace ? setup.location.flatMap { location in
-            BusinessLocationFormat.isComplete(location) ? BusinessLocationFormat.oneLine(location) : nil
-        } : nil
-        let area = mode.visitsHomes ? setup.serviceArea.flatMap { $0.isEmpty ? nil : $0 } : nil
-        let parts = [address, area].compactMap { $0 }
-        return parts.isEmpty ? nil : parts.joined(separator: " · ")
-    }
+    private var placeValue: String? { values.setup.placeSummary }
 
     static func placeHint(_ mode: WorkplaceMode) -> LocalizedStringKey {
         switch mode {

@@ -35,6 +35,8 @@ enum MoreRoute: Hashable, Sendable {
     case account
     /// 7.2 LanguageRegion.
     case languageRegion
+    /// 7.1b Account, Profession (D115).
+    case profession
     /// 7.3 Plan.
     case plan
     /// 7.4 NotificationSettings.
@@ -66,7 +68,7 @@ enum MoreRoute: Hashable, Sendable {
         case .tags, .recordTemplate, .formTemplates, .personalization: .clients
         case .quickReplies: .messages
         case .plan, .notifications, .aiSettings, .integrations, .privacy, .exportAll, .recoveryKey, .help: .preferences
-        case .account, .languageRegion: .account
+        case .account, .languageRegion, .profession: .account
         }
     }
 }

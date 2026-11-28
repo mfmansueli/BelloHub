@@ -155,7 +155,7 @@ struct HomeContentView: View {
         // leaves where she can see it (docs/09-MOTION.md section 3.10). The loading and the first list never animate.
         VStack(alignment: .leading, spacing: Spacing.lg) {
             // First day: nothing brings a first online booking closer than putting her page online (HOME-01).
-            if showsPageOffer { HomePageOfflineCard(onPutOnline: openBookingPage).motionRow() }
+            if showsPageOffer { pageOfferCard }
             lead(digest)
             if !pending.isEmpty {
                 HomeTodayCard(
@@ -217,6 +217,13 @@ struct HomeContentView: View {
         case .resumeVisit(let request): visitFlow = request
         case .record(let sheet): recordSheet = sheet
         }
+    }
+
+    private var pageOfferCard: some View {
+        HomePageOfflineCard(
+            step: viewModel.pageOfferStep, onGoOnline: viewModel.goOnline, onOpenBookingPage: openBookingPage
+        )
+        .motionRow()
     }
 
     /// The booking page settings, on the More tab (the one screen of that setting), where Go online is.

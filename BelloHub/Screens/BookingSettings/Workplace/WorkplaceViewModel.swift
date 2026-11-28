@@ -6,9 +6,11 @@
 import Foundation
 import Observation
 
-/// State and actions of "Where you work" (Booking settings): the address she types, who may see it, and a live preview
-/// of what a client gets. Nothing is saved until she taps Save, so the page is not republished on every letter; it is
-/// saved through the shared `BookingSetupEditor` and published with her page (`PublishPayloads.location`).
+/// State and actions of "Where you see clients" (Booking settings, D115): her place, home visits or both (the same
+/// choice as the setup), the address of her place (typed, or filled from the address search), who may see it, a live
+/// preview of what a client gets, and the area she covers for home visits. Nothing is saved until she taps Save, so the
+/// page is not republished on every letter; it is saved through the shared `BookingSetupEditor` and published with
+/// her page (`PublishPayloads.location`).
 @MainActor
 @Observable
 final class WorkplaceViewModel {
@@ -18,6 +20,10 @@ final class WorkplaceViewModel {
     var countryCode: String
     var directions: String
     var visibility: LocationVisibility
+    var mode: WorkplaceMode
+    var serviceArea: String {
+        didSet { if serviceArea.count > BookingSetup.serviceAreaLimit { serviceArea = oldValue } }
+    }
     private(set) var isSaving = false
 
     let editor: BookingSetupEditor
@@ -37,6 +43,8 @@ final class WorkplaceViewModel {
         countryCode = stored?.countryCode ?? businessRegion
         directions = stored?.directions ?? ""
         visibility = stored?.visibility ?? .confirmedClients
+        mode = editor.setup.resolvedWorkplaceMode
+        serviceArea = editor.setup.serviceArea ?? ""
     }
 
     // MARK: - Reading
@@ -56,12 +64,32 @@ final class WorkplaceViewModel {
 
     var isTooLong: Bool { BusinessLocationFormat.tooLong(draft) }
 
-    var hasChanges: Bool { stored != draft }
+    /// Nothing typed in the address fields: her place can be saved without an address (it is optional, D115).
+    var addressIsEmpty: Bool { draft.street.isEmpty && draft.postalCode.isEmpty && draft.city.isEmpty }
 
-    var canSave: Bool { isComplete && !isTooLong && hasChanges && !isSaving }
+    /// The address that would be saved: none while the fields are empty or her place is not chosen.
+    private var locationToSave: BusinessLocation? {
+        mode.hasPlace && !addressIsEmpty ? draft : stored
+    }
 
-    /// The saved address is what the fields show.
-    var isSaved: Bool { stored != nil && !hasChanges }
+    var cleanedArea: String? {
+        let area = serviceArea.trimmingCharacters(in: .whitespacesAndNewlines)
+        return area.isEmpty ? nil : area
+    }
+
+    var hasChanges: Bool {
+        locationToSave != stored || editor.setup.resolvedWorkplaceMode != mode
+            || editor.setup.serviceArea != cleanedArea
+    }
+
+    /// A started address must be complete; an empty one is fine. Home visits alone never need an address.
+    var canSave: Bool {
+        let addressReady = !mode.hasPlace || addressIsEmpty || isComplete
+        return addressReady && !isTooLong && hasChanges && !isSaving
+    }
+
+    /// What the screen shows is what is saved.
+    var isSaved: Bool { (stored != nil || editor.setup.workplaceMode != nil) && !hasChanges }
 
     /// What a client sees, from the fields as they are now; nil until street and city are filled.
     var previewLines: [String]? {
@@ -94,10 +122,24 @@ final class WorkplaceViewModel {
         guard canSave else { return false }
         isSaving = true
         defer { isSaving = false }
-        let location = draft
-        let saved = await editor.apply { $0.location = location }
+        let location = locationToSave
+        let mode = mode
+        let area = cleanedArea
+        let saved = await editor.apply { setup in
+            setup.location = location
+            setup.workplaceMode = mode
+            setup.serviceArea = area
+        }
         if saved { toasts?.announce(BookingSettingsToast.workplaceSaved.message, haptic: true) }
         return saved
+    }
+
+    /// The address picked in the search fills the fields; what she typed in "how to find us" and who sees it stay.
+    func fill(_ location: BusinessLocation) {
+        street = location.street
+        postalCode = location.postalCode
+        city = location.city
+        countryCode = location.countryCode
     }
 
     func remove() {

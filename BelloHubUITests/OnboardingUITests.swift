@@ -175,4 +175,57 @@ final class OnboardingUITests: XCTestCase {
             first.element("onboarding.welcomeBack").waitToExist(timeout: 3), "a first day is welcomed back"
         )
     }
+
+    /// D115, her place: the address from the search goes to Booking page with her mode; Ready lists it and the link.
+    func testMyPlacePathKeepsTheAddressInBookingPage() {
+        let app = XCUIApplication.launchedForUITests()
+        app.createAccount()
+        app.type("Maria Silva", intoField: "onboarding.about.nameField")
+        app.tapButton("onboarding.about.continueButton")
+        app.tapButton("onboarding.workplace.mode.studio")
+        app.pickFirstAddress()
+        XCTAssertFalse(app.textFields["onboarding.workplace.areaField"].exists, "no area for her place alone")
+        app.tapButton("onboarding.workplace.continueButton")
+        app.tapButton("onboarding.profession.choice.esthetician")
+        app.tapButton("onboarding.profession.continueButton")
+        app.tapButton("onboarding.services.continueButton")
+
+        let place = app.element("onboarding.ready.placeRow")
+        XCTAssertTrue(place.waitToExist(timeout: 5))
+        XCTAssertTrue(place.label.contains("Rua Augusta"), place.label)
+        XCTAssertTrue(app.element("onboarding.ready.linkRow").label.contains("maria-silva"))
+        app.tapButton("onboarding.ready.continueButton")
+
+        app.openMoreRow("more.bookingPageRow")
+        let row = app.buttons["bookingSettings.workplaceRow"]
+        XCTAssertTrue(app.scrollUntilExists(row))
+        XCTAssertTrue(row.label.contains("Rua Augusta"), row.label)
+    }
+
+    /// D115, home visits: the area she covers reaches Ready and Booking page, with no address asked.
+    func testHomeVisitsPathKeepsTheArea() {
+        let app = XCUIApplication.launchedForUITests()
+        app.createAccount()
+        app.type("Maria Silva", intoField: "onboarding.about.nameField")
+        app.tapButton("onboarding.about.continueButton")
+        app.tapButton("onboarding.workplace.mode.clientHomes")
+        XCTAssertFalse(app.buttons["onboarding.workplace.addressSearchButton"].exists, "no address for home visits")
+        app.type("Zona Sul", intoField: "onboarding.workplace.areaField")
+        app.tapButton("onboarding.workplace.continueButton")
+        app.tapButton("onboarding.profession.choice.esthetician")
+        app.tapButton("onboarding.profession.continueButton")
+        app.tapButton("onboarding.services.continueButton")
+
+        let place = app.element("onboarding.ready.placeRow")
+        XCTAssertTrue(place.waitToExist(timeout: 5))
+        XCTAssertTrue(place.label.contains("Zona Sul"), place.label)
+        app.tapButton("onboarding.ready.continueButton")
+
+        app.openMoreRow("more.bookingPageRow")
+        app.tapButton("bookingSettings.workplaceRow")
+        let area = app.textFields["workplace.areaField"]
+        XCTAssertTrue(area.waitToExist(timeout: 5))
+        XCTAssertEqual(area.value as? String, "Zona Sul")
+        XCTAssertFalse(app.textFields["workplace.streetField"].exists, "home visits show no address fields")
+    }
 }

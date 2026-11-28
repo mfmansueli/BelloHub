@@ -86,7 +86,8 @@ enum PublishPayloads {
             rulesText: rules,
             inboxKey: inputs.inboxKey,
             intake: inputs.healthForm.flatMap { intake($0, locales: locales) },
-            location: inputs.setup.location.flatMap(location),
+            // Home visits only: her saved address stays on the phone (she may go back to her place), not on the page.
+            location: inputs.setup.resolvedWorkplaceMode.hasPlace ? inputs.setup.location.flatMap(location) : nil,
             whatsappE164: ClientWhatsApp.published(
                 stored: inputs.setup.clientWhatsAppE164, signInPhone: inputs.signInPhoneE164
             ),

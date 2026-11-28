@@ -223,4 +223,37 @@ final class BookingSetupUITests: XCTestCase {
     private func waitUntilEnabled(_ element: XCUIElement, timeout: TimeInterval = 5) -> Bool {
         XCUIElement.poll(timeout: timeout) { element.exists && element.isEnabled }
     }
+
+    /// D115: "Where you see clients" has the setup's cards; home visits save the area alone, and the address search
+    /// fills the fields of her place.
+    func testWhereYouSeeClientsHomeVisitsAndSearch() {
+        let app = XCUIApplication.launchedOnBookingSetup()
+        app.openMoreRow("more.bookingPageRow")
+        let row = app.buttons["bookingSettings.workplaceRow"]
+        XCTAssertTrue(app.scrollUntilExists(row))
+        app.tapButton("bookingSettings.workplaceRow")
+
+        app.tapButton("workplace.mode.clientHomes")
+        XCTAssertTrue(app.waitUntilGone(app.textFields["workplace.streetField"]), "home visits ask no address")
+        app.type("Zona Sul", intoField: "workplace.areaField")
+        app.dismissKeyboard()
+        XCTAssertTrue(app.scrollUntilExists(app.buttons["workplace.saveButton"]))
+        app.tapButton("workplace.saveButton")
+        XCTAssertTrue(waitForLabel(app.buttons["workplace.saveButton"], containing: "Saved"))
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(app.scrollUntilExists(row))
+        XCTAssertTrue(waitForLabel(row, containing: "Zona Sul"), row.label)
+
+        app.tapButton("bookingSettings.workplaceRow")
+        app.tapButton("workplace.mode.both")
+        app.tapButton("workplace.addressSearchButton")
+        let search = app.searchFields.firstMatch
+        XCTAssertTrue(search.waitToExist(timeout: 5))
+        search.tap()
+        search.typeText("Rua")
+        app.tapButton("addressSearch.result.1")
+        let street = app.textFields["workplace.streetField"]
+        XCTAssertTrue(street.waitToExist(timeout: 5))
+        XCTAssertEqual(street.value as? String, "Avenida Paulista, 900")
+    }
 }

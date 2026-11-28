@@ -62,4 +62,21 @@ struct BookingSettingsReadinessTests {
 
         #expect(!model.hoursAreStarter)
     }
+
+    @Test("The checklist is the setup's: link, where she sees clients (by her mode), services and hours (D115)")
+    func sharedChecklist() async throws {
+        let (model, _) = try await makeModel(services: [makeService()])
+        #expect(model.readiness.entries.map(\.item) == [.link, .place, .services, .hours])
+        #expect(model.readiness.state(of: .link) == .missing && model.readiness.state(of: .services) == .done)
+        #expect(model.readiness.state(of: .place) == .open)
+
+        await model.editor.apply {
+            $0.slug = "maria-silva"
+            $0.workplaceMode = .clientHomes
+            $0.serviceArea = "Zona Sul"
+        }
+        #expect(model.readiness.state(of: .link) == .done)
+        #expect(model.readiness.state(of: .place) == .done, "home visits are set by the area alone")
+        #expect(model.readiness.canGoOnline)
+    }
 }

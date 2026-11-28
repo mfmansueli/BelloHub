@@ -10,6 +10,24 @@ import Foundation
 /// (never published, a first publish running or failed) and goes away once the link works for clients. A page she
 /// took offline herself (`stopped`) shows no card: she chose it, and More says it is offline. Pure.
 enum HomePageOffer {
+    /// What the card offers (D115): one tap puts the page online when her link is saved; without a link it says so and
+    /// opens Booking page; a publish under way shows the button working; a failed one sends her to Booking page, which
+    /// says why.
+    enum Step: Equatable {
+        case goOnline
+        case working
+        case needsLink
+        case failed
+    }
+
+    static func step(_ state: PublishState, slug: String?) -> Step {
+        switch state {
+        case .publishing: .working
+        case .error: .failed
+        case .notOnline, .online, .paused, .blocked, .stopped: (slug ?? "").isEmpty ? .needsLink : .goOnline
+        }
+    }
+
     static func shows(_ state: PublishState) -> Bool {
         switch state {
         case .notOnline: true

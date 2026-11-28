@@ -126,14 +126,15 @@ struct AccountContentView: View {
         }
     }
 
-    /// What she cannot change here: her phone (sign-in; none with Apple), profession (setup) and the booking address.
+    /// Her phone (sign-in; none with Apple) and the booking link, which she cannot change here, and her profession,
+    /// which opens the same cards as the setup (D115).
     private var factsSection: some View {
         SettingsSection(title: "account.section.details") {
             ListCard(dividerInset: Spacing.md) {
                 if viewModel.showsSignInPhone {
                     factRow("account.field.phone", value: phoneText, identifier: "account.phoneRow")
                 }
-                factRow("account.field.profession", value: professionText, identifier: "account.professionRow")
+                professionRow
                 bookingLinkRow
             }
         }
@@ -176,6 +177,26 @@ struct AccountContentView: View {
     }
 
     // MARK: - Parts
+
+    private var professionRow: some View {
+        NavigationLink(value: MoreRoute.profession) {
+            HStack(spacing: Spacing.row) {
+                VStack(alignment: .leading, spacing: Spacing.xxs) {
+                    Text("account.field.profession").font(Typography.meta).foregroundStyle(Palette.ink2)
+                    Text(verbatim: professionText.isEmpty ? "—" : professionText)
+                        .font(Typography.body).foregroundStyle(Palette.ink)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                Image(icon: .forward).foregroundStyle(Palette.ink3).accessibilityHidden(true)
+            }
+            .padding(.horizontal, Spacing.md)
+            .padding(.vertical, Spacing.sm)
+            .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("account.professionRow")
+    }
 
     private func factRow(_ title: LocalizedStringKey, value: String, identifier: String) -> some View {
         VStack(alignment: .leading, spacing: Spacing.xxs) {

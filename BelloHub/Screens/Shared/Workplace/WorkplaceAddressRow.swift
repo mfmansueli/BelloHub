@@ -10,7 +10,8 @@ import SwiftUI
 /// page share it.
 struct WorkplaceAddressRow: View {
     let location: BusinessLocation?
-    var title: LocalizedStringKey = "workplace.address.optional"
+    /// The label above; nil when a section header already names it (Booking page).
+    var title: LocalizedStringKey? = "workplace.address.optional"
     /// The line under it (who sees the address); nil hides it.
     var note: LocalizedStringKey? = "workplace.address.note"
     let identifierPrefix: String
@@ -18,10 +19,12 @@ struct WorkplaceAddressRow: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            Text(title)
-                .font(Typography.metaStrong)
-                .foregroundStyle(Palette.ink2)
-                .accessibilityAddTraits(.isHeader)
+            if let title {
+                Text(title)
+                    .font(Typography.metaStrong)
+                    .foregroundStyle(Palette.ink2)
+                    .accessibilityAddTraits(.isHeader)
+            }
             if let location, BusinessLocationFormat.isComplete(location) {
                 chosen(location)
             } else {

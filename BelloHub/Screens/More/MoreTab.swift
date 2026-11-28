@@ -15,6 +15,7 @@ struct MoreTab: View {
     /// Optional so a preview of the shell that does not inject a vault still builds; the app always provides one.
     @Environment(VaultService.self) private var vault: VaultService?
     @Environment(MainNavigation.self) private var navigation
+    @Environment(ToastService.self) private var toasts
 
     var body: some View {
         @Bindable var navigation = navigation
@@ -78,6 +79,7 @@ struct MoreTab: View {
     private func accountDestination(for route: MoreRoute) -> some View {
         switch route {
         case .languageRegion: LanguageRegionView()
+        case .profession: ProfessionEditView(profile: profile, toasts: toasts)
         default: AccountView(onSignOut: onSignOut)
         }
     }

@@ -93,6 +93,16 @@ final class HomeViewModel {
         publishing.map { HomePageOffer.shows($0.state) } ?? false
     }
 
+    var pageOfferStep: HomePageOffer.Step {
+        HomePageOffer.step(publishing?.state ?? .notOnline, slug: bookingSetup.setup.slug)
+    }
+
+    /// The card's one tap (D115): her link is saved, so the page goes online from Home.
+    func goOnline() {
+        guard let publishing else { return }
+        PagePublishActions(publishing: publishing, toasts: toasts).goOnline()
+    }
+
     /// The free-registration card (`RegistrationNudge.homeCard`), or nil: with a plan, before the plan is known, with
     /// more than 3 free registrations left, or put away for this count (the dismissals are the service's, kept in the
     /// session's defaults).
