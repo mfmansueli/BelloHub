@@ -9,6 +9,8 @@ import SwiftUI
 /// time of the treatment, which can be earlier than today when she writes an old visit. A future time is not offered.
 struct VisitDetailsCard: View {
     @Bindable var viewModel: TreatmentFlowViewModel
+    /// "New service" on the pushed list (D108).
+    @State private var addsService = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.md) {
@@ -52,19 +54,33 @@ struct VisitDetailsCard: View {
             .accessibilityElement(children: .combine)
             .accessibilityIdentifier("visitForm.service")
         } else {
-            // The whole row is the menu, at the flow's glove size (F2-15; the system capsule was 34 pt).
-            MenuRow(
-                title: "visitForm.service",
-                selection: Binding(get: { viewModel.service?.id }, set: { viewModel.selectService($0) }),
+            // D108: one row at the flow's glove size (56 pt) that pushes her services, "New service" first.
+            ChoiceLink(
+                title: LocalizedStringResource("visitForm.service"),
                 value: viewModel.service?.name ?? viewModel.names.serviceFallback,
-                titleFont: Typography.meta, titleColor: Palette.ink2, minHeight: Spacing.gloveTarget
-            ) {
-                Text(verbatim: viewModel.names.serviceFallback).tag(UUID?.none)
-                ForEach(viewModel.services) { service in
-                    Text(verbatim: service.name).tag(UUID?.some(service.id))
+                identifier: "visitForm.servicePicker", padsEdges: false
+            ) { serviceList }
+            .sheet(isPresented: $addsService) {
+                NewServiceSheet { created in
+                    if !viewModel.services.contains(where: { $0.id == created.id }) {
+                        viewModel.services.append(created)
+                    }
+                    viewModel.selectService(created.id)
                 }
             }
-            .accessibilityIdentifier("visitForm.servicePicker")
         }
+    }
+
+    private var serviceList: some View {
+        ChoiceListView(
+            title: LocalizedStringResource("newAppointment.serviceList.title", defaultValue: "Choose service"),
+            options: viewModel.services.map { ChoiceOption(id: $0.id, title: $0.name) },
+            selection: .single(Binding(get: { viewModel.service?.id }, set: { viewModel.selectService($0) })),
+            idPrefix: "visitForm.service",
+            // No service of hers: the visit keeps the generic name ("Treatment").
+            noneTitle: viewModel.names.serviceFallback,
+            addTitle: "newAppointment.service.new",
+            onAdd: { addsService = true }
+        )
     }
 }

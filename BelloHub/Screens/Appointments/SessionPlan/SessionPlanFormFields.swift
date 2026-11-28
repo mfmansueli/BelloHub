@@ -9,6 +9,8 @@ import SwiftUI
 /// before the plan, her notes and the rebook reminder. Every number is hers; the steppers only start somewhere.
 struct SessionPlanFormFields: View {
     @Bindable var viewModel: SessionPlanViewModel
+    /// "New service" on the pushed list (D108).
+    @State private var addsService = false
     @Environment(\.locale) private var locale
 
     var body: some View {
@@ -34,30 +36,35 @@ struct SessionPlanFormFields: View {
 
     // MARK: - Service
 
-    @ViewBuilder
+    /// D108: one row that pushes her services ("No service" and "New service" on the list); with none yet, the list
+    /// is where she adds the first.
     private var servicePicker: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            Text("sessionPlan.service").font(Typography.metaStrong).foregroundStyle(Palette.ink2)
             if viewModel.services.isEmpty {
                 Text("sessionPlan.service.empty").font(Typography.meta).foregroundStyle(Palette.ink2)
                     .accessibilityIdentifier("sessionPlan.service.empty")
-            } else {
-                Picker(selection: serviceSelection) {
-                    Text("sessionPlan.service.none").tag(UUID?.none)
-                    ForEach(viewModel.services) { service in
-                        Text(verbatim: service.name).tag(UUID?.some(service.id))
-                    }
-                } label: {
-                    Text("sessionPlan.service")
-                }
-                .pickerStyle(.menu)
-                .tint(Palette.ink)
-                .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)
-                .padding(.horizontal, Spacing.md)
-                .belloCard(cornerRadius: Radius.tile)
-                .accessibilityIdentifier("sessionPlan.servicePicker")
             }
+            ChoiceLink(
+                title: LocalizedStringResource("sessionPlan.service"),
+                value: viewModel.selectedService?.name ?? LocalizedStringResource("sessionPlan.service.none")
+                    .resolved(in: locale),
+                identifier: "sessionPlan.servicePicker"
+            ) { serviceList }
+            .belloCard(cornerRadius: Radius.tile)
         }
+        .sheet(isPresented: $addsService) { NewServiceSheet { viewModel.serviceWasCreated($0) } }
+    }
+
+    private var serviceList: some View {
+        ChoiceListView(
+            title: LocalizedStringResource("newAppointment.serviceList.title", defaultValue: "Choose service"),
+            options: viewModel.services.map { ChoiceOption(id: $0.id, title: $0.name) },
+            selection: .single(serviceSelection),
+            idPrefix: "sessionPlan.service",
+            noneTitle: LocalizedStringResource("sessionPlan.service.none").resolved(in: locale),
+            addTitle: "newAppointment.service.new",
+            onAdd: { addsService = true }
+        )
     }
 
     private var serviceSelection: Binding<UUID?> {

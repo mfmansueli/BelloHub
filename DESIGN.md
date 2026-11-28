@@ -255,6 +255,8 @@ Generic, no business rules, in `DesignSystem/Components/` (and `Styles/`, `Backg
 | `InlineNotice` | `.safety` (coral), `.info` (sage), `.warning` (amber) |
 | `Skeleton`, `OfflineBanner`, `FooterNote`, `SuccessSeal` | See Motion for the seal |
 | `MenuRow` (`Screens/Shared/Fields`, w5-axf2; it reads `SpokenLabel`) | A native menu picker whose whole row is the button: title (`bodyStrong` `ink` by default), the chosen value (`body` `roseText`, or `bodyStrong` `ink` when `showsTitle` is off inside a `LabeledFieldRow`) and the up-down chevrons, at least 56 pt high; at the accessibility sizes the value goes under the title. The choices are the system menu with its check mark. Spoken and Voice Control name: the title, then the value as shown ("Lock after, 1 minute"). Every settings, record, import and treatment-flow menu uses it (`MenuPickerRow` too), never the system's 34 pt menu capsule (F2-09, F2-16, F2-18) |
+| `ChoiceLink` + `ChoiceRow` (`Screens/Shared/Choice`, D108) | The row of a choice made on its own screen: title (`bodyStrong` `ink`), the current choice (`body` `roseText`, or "Choose" / "None" in `ink2`) at the trailing end, the forward chevron (`ink3`, flips in RTL); `leading` takes the client's avatar. At least 56 pt (44 pt as `isListRow` inside a native `Form`, which draws its own chevron); at the accessibility sizes the value goes under the title. One element: "Client, Maria Silva, button" |
+| `ChoiceListView` (`Screens/Shared/Choice`, D108) | The list a `ChoiceLink` pushes: inset grouped `List` on `bg`, rows on `surface`; "New …" first (`AddRowLabel`), an optional "None" row, each option with an optional line under it and the avatar for clients; the chosen ones in `bodyStrong` with a `roseText` check mark and the selected trait. System search from 8 options (`ChoiceSearch`), `ContentUnavailableView.search` when nothing matches; loading, error and empty (with the add action) from `ScreenStateView` |
 | `AddRowLabel` | The "+ New …" row that ends a list (Services, Add-ons, Products, Tags, Credentials, Record fields, Quick replies, Availability, the calendar): plus and title in `bodyStrong` `roseText`, 56 pt, the whole row answers |
 | `BrandMark`, `BrandLockup` | The app icon itself, stacked from its own two layers (`BrandMarkRelief` and `BrandMarkFront` in the asset catalog, copies of `BelloHub.icon/Assets/Relief.png` and `Front.png`) over the icon's background (`BrandPalette`: orange `#E84A10` in light and dark, like the icon; ivory "b" `#FAF5EB`) in the rounded square of the icon mask. The 2026-10-11 icon (orange background, ivory "b" with a sage relief) replaced the earlier sage tile. Used on Locked (64 pt), the privacy cover (72 pt) and the lockup. The layers come from raster cut-outs of the approved reference, not vector files. The wordmark is the brand name, never localized, and always left-to-right |
 | `ChoiceCard` | A tappable card for a profession or suggested service: selected is `surface` with a 1.5 pt `selectionInk` outline and an `action` check disc, unselected is flat `sunken`. One element for VoiceOver with the selected trait. Title and line can be `Text`, for a screen's `Text(spoken:locale:)` |
@@ -276,6 +278,36 @@ Generic, no business rules, in `DesignSystem/Components/` (and `Styles/`, `Backg
 Strings with arguments use a semantic key plus a default value, never `Text("key \(arg)")` (which looks up the key
 `key %@`): `LocalizedStringResource("home.greeting", defaultValue: "Good morning, \(name)")`, with
 `.localized(in: locale)` where the environment locale must apply.
+
+### Choice pattern (D108, PICK-1, owner 2026-11-28)
+
+One way to choose everywhere, the one Calendar, Settings and Reminders teach. The living map of every choice in the
+app, with its status, is `docs/flows/choices-map.md`.
+
+- **Many options, or her own data that grows** (clients, services, add-ons, products, tags, templates, countries,
+  languages, time zones, visits): one `ChoiceLink` row in the form, never an open list. Tapping it pushes a
+  `ChoiceListView` on the stack the form sits in (a sheet's own `NavigationStack` included).
+  - **One choice** returns to the form as soon as it is tapped (tapping the chosen one returns too).
+  - **Several** (add-ons, tags, page languages): check marks on every chosen one and Done in the bar; the row shows a
+    short summary, up to two names joined with " + " ("Brow lamination + Tint"), then a plural count ("3 tags")
+    (`ChoiceSummary`), or "None".
+  - **"New …" first** on every list of her data ("New client", "New service", "New add-on", "New tag"): it opens the
+    existing editor in place (`NewClientView`, `NewServiceSheet`, `NewAddOnSheet`, the tag alert) and comes back with
+    the new item already chosen (a single choice also returns to the form).
+  - **Search:** the system `.searchable`, always visible, from 8 options (`ChoiceSearch.threshold`); clients search
+    by name, phone and tag (`ClientSearch`), the rest by title and the line under it, ignoring case and accents.
+  - **States:** loading (skeleton rows), error with Try again, empty with the add action as the primary button.
+- **2 to 5 short fixed options:** the inline native picker: segmented for 2 or 3 short peers, `MenuRow` otherwise
+  (New appointment's visit type, three long labels, is a menu). Short fixed chips stay where every option must be
+  seen at once (incident symptoms, patch-test hours, block reasons).
+- **Yes/no:** `ToggleRow`. **Dates and times:** the native `DatePicker`; generated time suggestions stay chips.
+- **Filters on a list** (Clients by tag, Follow-ups) stay chips: they narrow what the screen shows and save nothing.
+- **New appointment** is short and fixed: up to three recent clients as chips with the avatar (`RecentClients`: seen
+  last, then added last; only before a client is chosen), the Client row, the plan menu when she has one, one card
+  with Service, Add-ons, Visit type and Duration, guests, date and time.
+- **Home caps:** "Today" and the rest of today show three rows at most, then a "See all" row with the total
+  (`HomeCountRow`): Today pushes the full list (`HomePendingListView`), the rest of today opens the day in Calendar;
+  records (3) and reach-out (2) were already capped. The counts live in `HomeBlockIDs`.
 
 ### Buttons (BTN-1, D107, 2026-11-28)
 
@@ -402,7 +434,7 @@ card. Identifiers `home.pageOffline`, `home.pageOffline.button`.
 | 4.7 RecordHistory (pushed, `RecordRoute.history`), 4.9 Incident and 4.10 ExportRecord (sheets, `RecordSheet`) | `Screens/Records/` | history, incident and export view models | `recordHistory.*`, `incident.*`, `exportRecord.*` |
 | 7.5 AISettings | `Screens/AISettings/` | one screen | `aiSettings.*` (no More row in v1, D83; DEBUG `-uiRoute aiSettings`) |
 | 7.1 Account (+ Delete account sheet) | `Screens/Account/` | `AccountViewModel` (the sheet runs on it; `AccountDeletionFlow`, `AccountRules` pure) | `account.*` (`account.signOutButton`, `account.languageRegionRow`, `account.nameField`) |
-| 7.2 LanguageRegion | `Screens/LanguageRegion/` (`RegionPresetRow`, `WeekClockCard`) | `LanguageRegionViewModel` (`LanguageRegionRules`, `LanguageRegionDraft`) | `languageRegion.*` |
+| 7.2 LanguageRegion | `Screens/LanguageRegion/` (`RegionSection`, `BusinessLanguageSection`, `PageLanguagesSection`, `CurrencySection`, `TimeZoneSection`, `WeekClockCard`; choice rows push lists, D108) | `LanguageRegionViewModel` (`LanguageRegionRules`, `LanguageRegionDraft`) | `languageRegion.*` |
 | 7.3 Plan, and the paywall (same screen in `PaywallSheet`, D42) | `Screens/Plan/` (`PlanLegalSection`; the Legal notice sheet is `Screens/Shared/Legal/LegalNoticeSheet`) | `PlanViewModel` (`PlanPresentation`) over `SubscriptionService` (plan verified on the iPhone, D59) | `plan.*` (`plan.legal.renewal`, `plan.legal.termsButton`, `plan.legal.privacyButton`, `plan.restoreButton`), `paywall.*` |
 | 7.4 NotificationSettings | `Screens/NotificationSettings/` | `NotificationSettingsViewModel` | `notificationSettings.*` |
 | 7.6 Integrations | `Screens/Integrations/` | `IntegrationsViewModel` over `CalendarIntegrationService` | `integrations.*` |
@@ -613,7 +645,7 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   it" step and no saved status anywhere. Restore lives on the Locked screen, as a tertiary action under the note that
   the key usually arrives on its own.
 - **7.10 Help**: six questions as rows, "Write to support" and "Send feedback" as `mailto:` links; no chat.
-- Feature-local components (not Design System): `RegionPresetRow`, `WeekClockCard`, the 12-word grid, the preview
+- Feature-local components (not Design System): `RegionSection` (a choice row that pushes the searchable list of region presets, D108; was `RegionPresetRow`), `WeekClockCard`, the 12-word grid, the preview
   bubbles. No new tokens, colors or fonts.
 
 ### Visit form: specialized by niche, with suggested answers

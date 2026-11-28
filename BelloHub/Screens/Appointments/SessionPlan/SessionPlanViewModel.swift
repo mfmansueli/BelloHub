@@ -180,6 +180,12 @@ final class SessionPlanViewModel {
         }
     }
 
+    /// "New service" on the pushed list (D108): the service just created is offered and chosen.
+    func serviceWasCreated(_ service: Service) {
+        if !services.contains(where: { $0.id == service.id }) { services.append(service) }
+        selectService(service.id)
+    }
+
     func setIntervalWeeks(_ weeks: Int) {
         intervalChosen = true
         draft.intervalWeeks = weeks

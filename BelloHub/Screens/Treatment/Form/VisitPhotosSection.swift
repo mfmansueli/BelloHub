@@ -38,12 +38,12 @@ struct VisitPhotosSection: View {
                 Button { viewModel.path.append(.camera(viewModel.nextPhotoKind)) } label: {
                     Label { Text("treatmentFlow.photos.take") } icon: { Image(icon: .camera) }
                 }
-                .buttonStyle(.belloChip(selected: false))
+                .buttonStyle(.belloSecondary)
                 .accessibilityIdentifier("treatmentFlow.photos.takeButton")
                 PhotosPicker(selection: $picked, matching: .images) {
                     Label { Text("treatmentFlow.photos.library") } icon: { Image(icon: .image) }
                 }
-                .buttonStyle(.belloChip(selected: false))
+                .buttonStyle(.belloSecondary)
                 .accessibilityIdentifier("treatmentFlow.photos.libraryButton")
             }
             Text(viewModel.hasPhotoConsent ? "treatmentFlow.photos.consent.signed" : "visitForm.photos.private")

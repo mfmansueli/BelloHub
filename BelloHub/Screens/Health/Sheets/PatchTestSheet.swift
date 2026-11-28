@@ -36,8 +36,8 @@ struct PatchTestSheet: View {
                     .tint(Palette.roseText)
                     .frame(minHeight: Spacing.touchTarget)
                     .accessibilityIdentifier("patch.datePicker")
-                    hoursChips
-                    resultChips
+                    hoursPicker
+                    resultPicker
                     BelloNoteField(
                         title: Text("patch.notes"), text: $viewModel.draft.notes, prompt: "healthForm.optional",
                         isSensitive: true, identifier: "patch.notesField"
@@ -73,30 +73,22 @@ struct PatchTestSheet: View {
     /// A key, not a String: a ternary of literals would be a String and show the key itself.
     private var saveTitle: LocalizedStringKey { viewModel.isEditing ? "patch.saveChanges" : "patch.save" }
 
-    private var hoursChips: some View {
-        VStack(alignment: .leading, spacing: Spacing.sm) {
-            Text("patch.hours").font(Typography.metaStrong).foregroundStyle(Palette.ink2)
-            FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm) {
-                ForEach(PatchTest.observationOptions, id: \.self) { hours in
-                    Button { viewModel.draft.observedHours = hours } label: {
-                        Text(verbatim: duration(hours))
-                    }
-                    .buttonStyle(.belloChip(selected: viewModel.draft.observedHours == hours))
-                    .accessibilityAddTraits(viewModel.draft.observedHours == hours ? .isSelected : [])
-                    .accessibilityIdentifier("patch.hours.\(hours)")
-                }
-            }
-        }
+    /// Three fixed watch times: a segmented control (D108 rule 3).
+    private var hoursPicker: some View {
+        SegmentedChoiceRow(
+            title: "patch.hours", selection: $viewModel.draft.observedHours, options: PatchTest.observationOptions,
+            label: { duration($0) }, identifier: "patch.hoursPicker"
+        )
     }
 
-    private var resultChips: some View {
+    /// Three results, none chosen for her (CLI-05): a segmented control with no segment on until she picks one.
+    private var resultPicker: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            Text("patch.result").font(Typography.metaStrong).foregroundStyle(Palette.ink2)
-            FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm, wrapsLongChildren: true) {
-                resultChip("health.patch.result.none", result: .noReaction)
-                resultChip("health.patch.result.mild", result: .mildReaction)
-                resultChip("health.patch.result.reaction", result: .reaction)
-            }
+            SegmentedChoiceRow(
+                title: "patch.result", selection: $viewModel.draft.result,
+                options: Self.results, label: { resultTitle($0) },
+                identifier: "patch.resultPicker"
+            )
             if viewModel.draft.result == nil {
                 Text("patch.result.choose")
                     .font(Typography.meta).foregroundStyle(Palette.ink2)
@@ -105,11 +97,18 @@ struct PatchTestSheet: View {
         }
     }
 
-    private func resultChip(_ title: LocalizedStringKey, result: PatchTestResult) -> some View {
-        Button { viewModel.draft.result = result } label: { Text(title) }
-            .buttonStyle(.belloChip(selected: viewModel.draft.result == result))
-            .accessibilityAddTraits(viewModel.draft.result == result ? .isSelected : [])
-            .accessibilityIdentifier("patch.result.\(result.rawValue)")
+    /// In the order the sheet offers them, as optionals: the draft starts with none.
+    private static let results: [PatchTestResult?] = [.noReaction, .mildReaction, .reaction]
+
+    /// The result as the control shows it; "Choose" while none is picked (only the menu row at large text shows it).
+    private func resultTitle(_ result: PatchTestResult?) -> String {
+        let key: LocalizedStringResource = switch result {
+        case .noReaction: "health.patch.result.none"
+        case .mildReaction: "health.patch.result.mild"
+        case .reaction: "health.patch.result.reaction"
+        case nil: LocalizedStringResource("choice.choose", defaultValue: "Choose")
+        }
+        return key.resolved(in: locale)
     }
 
     /// "24 hr": the hours the skin was watched, in the reader's language.

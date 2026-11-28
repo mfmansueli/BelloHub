@@ -72,11 +72,20 @@ struct CancelPolicyView: View {
 
     private var freeWindow: some View {
         SettingsSection(title: "cancelPolicy.free.title", subtitle: "cancelPolicy.free.subtitle") {
-            ChipChoice(
-                options: CancellationPolicy.freeWindowOptions, selection: viewModel.policy.freeWindowHours,
-                label: { formatters.hours($0) }, identifier: { "cancelPolicy.window.\($0)" },
-                onSelect: viewModel.setFreeWindow
-            )
+            // Five fixed lengths: the native menu on one row (D108), titled by the section above it.
+            ListCard(dividerInset: Spacing.md) {
+                MenuRow(
+                    title: "cancelPolicy.free.title",
+                    selection: Binding(get: { viewModel.policy.freeWindowHours }, set: viewModel.setFreeWindow),
+                    value: formatters.hours(viewModel.policy.freeWindowHours), showsTitle: false
+                ) {
+                    ForEach(CancellationPolicy.freeWindowOptions, id: \.self) { hours in
+                        Text(verbatim: formatters.hours(hours)).tag(hours)
+                    }
+                }
+                .padding(.horizontal, Spacing.md)
+                .accessibilityIdentifier("cancelPolicy.windowMenu")
+            }
         }
     }
 
@@ -92,18 +101,24 @@ struct CancelPolicyView: View {
                     ),
                     identifier: "cancelPolicy.rescheduleSwitch"
                 )
-            }
-            if viewModel.policy.clientCanReschedule {
-                Text("cancelPolicy.reschedule.times")
-                    .font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                    .accessibilityAddTraits(.isHeader)
-                ChipChoice(
-                    options: CancelPolicyViewModel.rescheduleOptions, selection: viewModel.policy.maxReschedules,
-                    label: timesLabel, identifier: { "cancelPolicy.times.\($0.map(String.init) ?? "unlimited")" },
-                    onSelect: viewModel.setMaxReschedules
-                )
+                if viewModel.policy.clientCanReschedule { timesRow }
             }
         }
+    }
+
+    /// "How many times per visit": four fixed answers, the native menu under the switch it depends on (D108).
+    private var timesRow: some View {
+        MenuRow(
+            title: "cancelPolicy.reschedule.times",
+            selection: Binding(get: { viewModel.policy.maxReschedules }, set: viewModel.setMaxReschedules),
+            value: timesLabel(viewModel.policy.maxReschedules)
+        ) {
+            ForEach(CancelPolicyViewModel.rescheduleOptions, id: \.self) { times in
+                Text(verbatim: timesLabel(times)).tag(times)
+            }
+        }
+        .padding(.horizontal, Spacing.md)
+        .accessibilityIdentifier("cancelPolicy.timesMenu")
     }
 
     private var afterWindow: some View {
@@ -159,11 +174,19 @@ struct CancelPolicyView: View {
 
     private var lateArrivals: some View {
         SettingsSection(title: "cancelPolicy.grace.title", subtitle: "cancelPolicy.grace.subtitle") {
-            ChipChoice(
-                options: CancelPolicyViewModel.graceOptions, selection: viewModel.policy.graceMinutes,
-                label: { formatters.minutes($0) }, identifier: { "cancelPolicy.grace.\($0)" },
-                onSelect: viewModel.setGraceMinutes
-            )
+            ListCard(dividerInset: Spacing.md) {
+                MenuRow(
+                    title: "cancelPolicy.grace.title",
+                    selection: Binding(get: { viewModel.policy.graceMinutes }, set: viewModel.setGraceMinutes),
+                    value: formatters.minutes(viewModel.policy.graceMinutes), showsTitle: false
+                ) {
+                    ForEach(CancelPolicyViewModel.graceOptions, id: \.self) { minutes in
+                        Text(verbatim: formatters.minutes(minutes)).tag(minutes)
+                    }
+                }
+                .padding(.horizontal, Spacing.md)
+                .accessibilityIdentifier("cancelPolicy.graceMenu")
+            }
         }
     }
 

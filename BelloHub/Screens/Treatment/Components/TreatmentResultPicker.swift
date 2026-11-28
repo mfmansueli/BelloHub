@@ -5,8 +5,8 @@
 
 import SwiftUI
 
-/// "How did it go?": one of four chips, optional (tap the chosen one again to clear it). The words describe the visit,
-/// never the client.
+/// "How did it go?": one of four fixed results in the native menu row (D108: four to seven fixed options), optional
+/// ("Not recorded" clears it, and is what no choice reads as). The words describe the visit, never the client.
 struct TreatmentResultPicker: View {
     @Binding var result: RecordResult?
     var idPrefix = "treatmentFlow.form"
@@ -14,20 +14,18 @@ struct TreatmentResultPicker: View {
     @Environment(\.locale) private var locale
 
     var body: some View {
-        VStack(alignment: .leading, spacing: Spacing.sm) {
-            Text("treatmentFlow.result.title").font(Typography.metaStrong).foregroundStyle(Palette.ink2)
-                .accessibilityAddTraits(.isHeader)
-            FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm, wrapsLongChildren: true) {
-                ForEach(RecordResult.choices, id: \.self) { option in
-                    Button { result = result == option ? nil : option } label: {
-                        Text(spoken: option.title, locale: locale)
-                    }
-                    .buttonStyle(.belloChip(selected: result == option))
-                    .accessibilityAddTraits(result == option ? .isSelected : [])
-                    .accessibilityIdentifier("\(idPrefix).result.\(option.rawValue)")
-                }
+        MenuRow(
+            title: "treatmentFlow.result.title", selection: $result,
+            value: (result ?? .notRecorded).title.resolved(in: locale), minHeight: Spacing.gloveTarget
+        ) {
+            Text(RecordResult.notRecorded.title.localized(in: locale)).tag(RecordResult?.none)
+            ForEach(RecordResult.choices, id: \.self) { option in
+                Text(option.title.localized(in: locale)).tag(RecordResult?.some(option))
             }
         }
+        .padding(.horizontal, Spacing.md)
+        .belloCard(cornerRadius: Radius.tile)
+        .accessibilityIdentifier("\(idPrefix).result")
     }
 }
 
