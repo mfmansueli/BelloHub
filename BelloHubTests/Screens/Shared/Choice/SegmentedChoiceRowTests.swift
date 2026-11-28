@@ -46,6 +46,20 @@ struct SegmentedChoiceRowTests {
         #expect(fits(["Day", "Week"], in: Self.pageWidth))
     }
 
+    @Test("What DESIGN.md says the rule gives at 375 pt")
+    func designExamples() {
+        for localization in AppLocalization.allCases {
+            let modes = Self.wordSets(localization)["calendar mode"] ?? []
+            #expect(fits(modes, in: Self.pageWidth), "\(localization.rawValue): Day and Week stay segments")
+        }
+        let weekStart = Self.wordSets(.ptBR)["week start"] ?? []
+        #expect(!fits(weekStart, in: Self.cardRowWidth), "segunda-feira: \(widths(weekStart))")
+        let english = Self.wordSets(.en)["record sections"] ?? []
+        #expect(!fits(english, in: Self.pageWidth), "Documents on a 375 pt iPhone: \(widths(english))")
+        #expect(fits(english, in: 393 - 2 * Spacing.gutter), "Documents on a 393 pt iPhone: \(widths(english))")
+        #expect(!fits(Self.wordSets(.ptBR)["record sections"] ?? [], in: 393 - 2 * Spacing.gutter), "Informações")
+    }
+
     @Test("The rendered row: German sections are the menu row, English Day and Week the system segments")
     func renderedForms() throws {
         let german = Self.wordSets(.de)["record sections"] ?? []

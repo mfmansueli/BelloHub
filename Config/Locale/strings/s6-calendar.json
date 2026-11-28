@@ -674,7 +674,7 @@
   ],
   [
    "calendar.mode.label",
-   "Calendar: accessibility label of the Day/Week control.",
+   "Calendar: name of the Day / Week control. VoiceOver reads it; when Day and Week do not fit whole in their segments it is also the visible title of a menu row, beside the chosen view (\"View   Week\"). A short noun, the same word as recordHistory.compare.mode.",
    "View",
    "Visualização",
    "Visualização",

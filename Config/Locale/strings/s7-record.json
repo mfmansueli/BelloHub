@@ -1440,10 +1440,10 @@
   ],
   [
    "recordHistory.compare.mode",
-   "4.7 compare picker label",
+   "Photo comparison (4.7): name of the Side by side / Slider control. VoiceOver reads it; when the segments do not fit whole it is also the visible title of a menu row, beside the chosen mode (\"View   Slider\"). A short noun, the same word as calendar.mode.label.",
    "View",
    "Visualização",
-   "Vista",
+   "Visualização",
    "Vista",
    "Vista",
    "Vista",
@@ -2240,7 +2240,7 @@
   ],
   [
    "exportRecord.audience",
-   "4.10 picker label",
+   "Export record (4.10): name of the The client / A health professional control. VoiceOver reads it; when the segments do not fit whole it is also the visible title of a menu row, beside the chosen recipient (\"Copy for   A health professional\"), and the value may sit under it, so no dangling preposition.",
    "Copy for",
    "Cópia para",
    "Cópia para",
@@ -2252,7 +2252,7 @@
    "Kopya kimin için",
    "Salinan untuk",
    "प्रति किसके लिए",
-   "نسخة لـ"
+   "المستلم"
   ],
   [
    "exportRecord.audience.client",

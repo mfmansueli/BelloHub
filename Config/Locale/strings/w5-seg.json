@@ -1,0 +1,82 @@
+{
+ "languages": [
+  "en",
+  "pt-BR",
+  "pt-PT",
+  "es-MX",
+  "es",
+  "it",
+  "fr",
+  "de",
+  "tr",
+  "id",
+  "hi",
+  "ar"
+ ],
+ "strings": [
+  [
+   "timeZone.name.unitedKingdom",
+   "Europe/London, the UK's time all year (GMT in winter, BST in summer). Language and region, time zone menu: a menu item and the chosen value of the Business time zone row, standing alone, listed with the system's (CLDR) names of the other zones in her language (\"Central European Time\", \"Horário Padrão de Brasília\", \"Mitteleuropäische Zeit\", \"Hora de Europa central\"), so it follows their style and starts with a capital. CLDR builds this zone's name from the country or the city, which reads wrong in pt, es, fr and it; where CLDR's name is already right the value keeps it. One line of about 300 pt at 17 pt where possible (it may wrap).",
+   "United Kingdom Time",
+   "Horário do Reino Unido",
+   "Hora do Reino Unido",
+   "Hora del Reino Unido",
+   "Hora del Reino Unido",
+   "Ora del Regno Unito",
+   "Heure du Royaume-Uni",
+   "Britische Zeit",
+   "Birleşik Krallık Saati",
+   "Waktu Inggris Raya",
+   "यूनाइटेड किंगडम समय",
+   "توقيت المملكة المتحدة"
+  ],
+  [
+   "timeZone.name.ireland",
+   "Europe/Dublin, Ireland's time all year. Language and region, time zone menu: a menu item and the chosen value of the Business time zone row, standing alone, listed with the system's (CLDR) names of the other zones in her language (\"Central European Time\", \"Horário Padrão de Brasília\", \"Mitteleuropäische Zeit\", \"Hora de Europa central\"), so it follows their style and starts with a capital. CLDR builds this zone's name from the country or the city, which reads wrong in pt, es, fr and it; where CLDR's name is already right the value keeps it. One line of about 300 pt at 17 pt where possible (it may wrap).",
+   "Ireland Time",
+   "Horário da Irlanda",
+   "Hora da Irlanda",
+   "Hora de Irlanda",
+   "Hora de Irlanda",
+   "Ora dell’Irlanda",
+   "Heure de l’Irlande",
+   "Irische Zeit",
+   "İrlanda Saati",
+   "Waktu Irlandia",
+   "आयरलैंड समय",
+   "توقيت أيرلندا"
+  ],
+  [
+   "timeZone.name.turkey",
+   "Europe/Istanbul, Türkiye's time (one zone, no daylight saving). Language and region, time zone menu: a menu item and the chosen value of the Business time zone row, standing alone, listed with the system's (CLDR) names of the other zones in her language (\"Central European Time\", \"Horário Padrão de Brasília\", \"Mitteleuropäische Zeit\", \"Hora de Europa central\"), so it follows their style and starts with a capital. CLDR builds this zone's name from the country or the city, which reads wrong in pt, es, fr and it; where CLDR's name is already right the value keeps it. One line of about 300 pt at 17 pt where possible (it may wrap).",
+   "Türkiye Standard Time",
+   "Horário Padrão da Turquia",
+   "Hora padrão da Turquia",
+   "Hora estándar de Turquía",
+   "Hora estándar de Turquía",
+   "Ora della Turchia",
+   "Heure normale de Turquie",
+   "Türkische Normalzeit",
+   "Türkiye Standart Saati",
+   "Waktu Standar Turki",
+   "तुर्किये समय",
+   "توقيت تركيا"
+  ],
+  [
+   "timeZone.name.acre",
+   "America/Rio_Branco, the time of the Brazilian state of Acre, one of Brazil's four zones beside Brasília, Amazonas and Fernando de Noronha (hi and ar name it by its capital, Rio Branco, as CLDR does). Language and region, time zone menu: a menu item and the chosen value of the Business time zone row, standing alone, listed with the system's (CLDR) names of the other zones in her language (\"Central European Time\", \"Horário Padrão de Brasília\", \"Mitteleuropäische Zeit\", \"Hora de Europa central\"), so it follows their style and starts with a capital. CLDR builds this zone's name from the country or the city, which reads wrong in pt, es, fr and it; where CLDR's name is already right the value keeps it. One line of about 300 pt at 17 pt where possible (it may wrap).",
+   "Acre Standard Time",
+   "Horário Padrão do Acre",
+   "Hora padrão do Acre",
+   "Hora estándar de Acre",
+   "Hora estándar de Acre",
+   "Ora standard dell’Acre",
+   "Heure normale de l’Acre",
+   "Acre-Normalzeit",
+   "Acre Standart Saati",
+   "Waktu Standar Acre",
+   "रियो ब्रांको समय",
+   "توقيت ريو برانكو"
+  ]
+ ]
+}

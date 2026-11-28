@@ -192,19 +192,19 @@
   ],
   [
    "optionAdd.scope",
-   "Add option sheet: label of the choice between this visit only and saving",
+   "Add option sheet: name of the Only this time / Save to reuse control (how the new option is kept; iOS's \"Keep Messages\" verb). VoiceOver reads it; when the segments do not fit whole it is also the visible title of a menu row, beside the chosen value (\"Keep it   Save to reuse\"), so it never repeats the verb of a value.",
    "Keep it",
-   "Guardar",
-   "Guardar",
-   "Guardar",
-   "Guardar",
+   "Manter",
+   "Manter",
+   "Conservar",
+   "Conservar",
    "Conserva",
    "Conserver",
    "Behalten",
-   "Saklama",
+   "Sakla",
    "Simpan",
    "रखें",
-   "الحفظ"
+   "الاحتفاظ"
   ],
   [
    "optionAdd.scope.once",
@@ -224,7 +224,7 @@
   ],
   [
    "optionAdd.scope.save",
-   "Add option sheet segment: save the new option to reuse",
+   "Add option sheet segment: save the new option to reuse. Also the value of the menu row titled optionAdd.scope (\"Keep it   Save to reuse\") when the segments do not fit, so it does not repeat that title's verb (id Simpan).",
    "Save to reuse",
    "Salvar para reutilizar",
    "Guardar para reutilizar",
@@ -234,7 +234,7 @@
    "Garder pour plus tard",
    "Zum Wiederverwenden",
    "Tekrar kullanmak için kaydet",
-   "Simpan untuk dipakai lagi",
+   "Untuk dipakai lagi",
    "दोबारा इस्तेमाल के लिए सहेजें",
    "حفظ لإعادة الاستخدام"
   ],

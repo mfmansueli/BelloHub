@@ -74,6 +74,22 @@ struct TimeZoneLabelTests {
         #expect(TimeZoneLabel.city("Europe/Lisbon", locale: AppLocalization.tr.locale) == "Lizbon")
     }
 
+    @Test("The four zones CLDR names from a country or a city read from the catalog, in every language",
+          arguments: AppLocalization.allCases)
+    func catalogNames(localization: AppLocalization) {
+        let zones = ["Europe/London", "Europe/Dublin", "Europe/Istanbul", "America/Rio_Branco"]
+        for zone in zones {
+            let text = label(zone, among: [zone], localization)
+            #expect(text == TimeZoneLabel.catalogName(zone)?.resolved(in: localization.locale))
+            #expect(!text.hasPrefix("timeZone."), "\(localization.rawValue): \(zone) has no catalog name")
+        }
+        let wrong = [
+            "Horário Reino Unido", "Hora de Reino Unido", "Heure : Royaume-Uni", "Ora Turchia", "Ora Rio Branco"
+        ]
+        let names = zones.map { label($0, among: [$0], localization) }
+        #expect(names.allSatisfy { !wrong.contains($0) }, "\(localization.rawValue): \(names)")
+    }
+
     @Test("A name starts with a capital, as a menu item does")
     func capital() {
         #expect(label("Europe/Madrid", among: ["Europe/Madrid"], .es) == "Hora de Europa central")

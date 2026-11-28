@@ -1040,10 +1040,10 @@
   ],
   [
    "languageRegion.weekStart",
-   "Language and region: label of the week-start picker.",
+   "Language and region: title of the week-start choice, above the Sunday / Monday / Saturday segments or, when a weekday does not fit whole, the title of a menu row beside the chosen day (\"Week starts on   Monday\"; the weekday is lower case where the language writes it so). It must read with any of the three days after it: no preposition or article that agrees with one day (pt na segunda-feira, no domingo).",
    "Week starts on",
-   "Semana começa em",
-   "Semana começa a",
+   "Início da semana",
+   "Início da semana",
    "La semana empieza el",
    "La semana empieza el",
    "La settimana inizia di",
@@ -1056,7 +1056,7 @@
   ],
   [
    "languageRegion.clock",
-   "Language and region: label of the clock picker.",
+   "Language and region: title of the clock choice, above the 24-hour / 12-hour segments or, when they do not fit whole, the title of a menu row beside the chosen format (\"Clock   24-hour\"). It names the setting; where the bare word for clock is the value's word (tr saat, id jam, ar ساعة), it says the format instead.",
    "Clock",
    "Relógio",
    "Relógio",
@@ -1065,10 +1065,10 @@
    "Orologio",
    "Horloge",
    "Uhr",
-   "Saat",
-   "Jam",
+   "Saat biçimi",
+   "Format waktu",
    "घड़ी",
-   "الساعة"
+   "نظام الساعة"
   ],
   [
    "languageRegion.clock.24",
