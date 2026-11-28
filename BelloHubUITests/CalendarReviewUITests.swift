@@ -70,11 +70,11 @@ final class CalendarReviewUITests: XCTestCase {
                 _ = app.element("calendar.modePicker").waitToExist(timeout: 10)
                 let isArabic = rightToLeft.contains(locale)
                 // The seeds work Monday to Friday in São Paulo: the next working day, then the next day off.
-                let working = Self.nextDay(working: true)
+                let working = SeedWorkingDays.next(working: true).offset
                 for _ in 0..<working { app.swipeCalendar(forward: true, rightToLeft: isArabic) }
                 _ = app.element("calendar.linkCard").waitToExist(timeout: 5)
                 save(app, "empty-day-\(mode)-\(locale)")
-                let off = Self.nextDay(working: false, after: working)
+                let off = SeedWorkingDays.next(working: false, after: working).offset
                 for _ in 0..<(off - working) { app.swipeCalendar(forward: true, rightToLeft: isArabic) }
                 _ = app.element("calendar.dayOff").waitToExist(timeout: 5)
                 save(app, "day-off-\(mode)-\(locale)")
@@ -84,18 +84,6 @@ final class CalendarReviewUITests: XCTestCase {
     }
 
     // MARK: - Helpers
-
-    /// Days from today to the next day that is (or is not) a working day of the seeds (Monday to Friday).
-    private static func nextDay(working: Bool, after: Int = 0) -> Int {
-        var calendar = Calendar(identifier: .gregorian)
-        calendar.timeZone = TimeZone(identifier: "America/Sao_Paulo") ?? .current
-        let today = calendar.startOfDay(for: Date())
-        for offset in (after + 1)...(after + 8) {
-            guard let day = calendar.date(byAdding: .day, value: offset, to: today) else { continue }
-            if (2...6).contains(calendar.component(.weekday, from: day)) == working { return offset }
-        }
-        return after
-    }
 
     /// A menu or a popover closes with a tap outside it: on the title, which does nothing by itself.
     private func dismissOverlay(_ app: XCUIApplication) {

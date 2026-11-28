@@ -130,6 +130,8 @@ final class CalendarAuditUITests: XCTestCase {
         XCTAssertTrue(app.element("blockTime.saveButton").waitToExist(timeout: 5), "\(tag) block time")
         try audit(app, "\(tag) block time")
         XCTAssertNotNil(app.segmentedChoiceForm("blockTime.scopePicker"), "\(tag) scope picker")
+        // At the largest sizes the scope sits under the day chips, below the sheet's first screen.
+        app.bringIntoView(app.descendants(matching: .any)["blockTime.scopePicker"])
         app.chooseSegment("blockTime.scopePicker", index: 1)
         app.swipeUp()
         try audit(app, "\(tag) block time, lower half")

@@ -83,7 +83,7 @@ final class CalendarUITests: XCTestCase {
         app.openCalendarTab()
 
         // The next working day after today: all of it is ahead, whatever time the test runs.
-        let working = Self.nextDay(working: true)
+        let working = SeedWorkingDays.next(working: true)
         for _ in 0..<working.offset { app.swipeCalendar(forward: true) }
         XCTAssertTrue(app.waitForSelectedStripDay(working.date), "the pager did not reach the next working day")
         let card = app.element("calendar.linkCard")
@@ -102,7 +102,7 @@ final class CalendarUITests: XCTestCase {
         XCTAssertTrue(app.element("calendar.modePicker").waitToExist(timeout: 5))
 
         // A day off: the neutral view with its two ways on.
-        let off = Self.nextDay(working: false, after: working.offset)
+        let off = SeedWorkingDays.next(working: false, after: working.offset)
         for _ in 0..<(off.offset - working.offset) { app.swipeCalendar(forward: true) }
         XCTAssertTrue(app.waitForSelectedStripDay(off.date), "the pager did not reach the day off")
         let dayOff = app.element("calendar.dayOff")
@@ -122,19 +122,19 @@ final class CalendarUITests: XCTestCase {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "clients", "-uiCalendar"])
         XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 10))
         app.openCalendarTab()
-        let today = Self.saoPaulo.startOfDay(for: Date())
+        let today = SeedWorkingDays.saoPaulo.startOfDay(for: Date())
         XCTAssertTrue(app.waitForSelectedStripDay(today), "today is not selected")
         XCTAssertFalse(app.buttons["calendar.todayButton"].isEnabled, "Today is active on today")
 
         app.swipeCalendar(forward: true)
-        let tomorrow = Self.saoPaulo.date(byAdding: .day, value: 1, to: today) ?? today
+        let tomorrow = SeedWorkingDays.saoPaulo.date(byAdding: .day, value: 1, to: today) ?? today
         XCTAssertTrue(app.waitForSelectedStripDay(tomorrow), "a swipe did not show the next day")
         XCTAssertTrue(app.buttons["calendar.todayButton"].isEnabled, "Today is not offered away from today")
         app.swipeCalendar(forward: false)
         XCTAssertTrue(app.waitForSelectedStripDay(today), "a swipe back did not show today")
 
         app.swipeStrip(forward: true)
-        let nextWeek = Self.saoPaulo.date(byAdding: .day, value: 7, to: today) ?? today
+        let nextWeek = SeedWorkingDays.saoPaulo.date(byAdding: .day, value: 7, to: today) ?? today
         XCTAssertTrue(app.waitForSelectedStripDay(nextWeek), "the strip did not move a week on the same weekday")
         app.tapButton("calendar.todayButton")
         XCTAssertTrue(app.waitForSelectedStripDay(today), "Today did not come back to today")
@@ -142,7 +142,7 @@ final class CalendarUITests: XCTestCase {
         app.tapButton("calendar.monthButton")
         let picker = app.datePickers.firstMatch
         XCTAssertTrue(picker.waitToExist(timeout: 5), "the month calendar did not open")
-        let day = Self.saoPaulo.component(.day, from: today) == 15 ? 16 : 15
+        let day = SeedWorkingDays.saoPaulo.component(.day, from: today) == 15 ? 16 : 15
         // The day's button says its date in the language's order ("Sunday, November 15", "Sunday 15 November").
         let dayButton = picker.buttons.matching(NSPredicate(format: "label MATCHES %@", "(.*\\D)?\(day)(\\D.*)?"))
             .firstMatch
@@ -366,27 +366,6 @@ extension CalendarUITests {
 // MARK: - Empty days and days off
 
 private extension CalendarUITests {
-    static var saoPaulo: Calendar {
-        var calendar = Calendar(identifier: .gregorian)
-        calendar.timeZone = TimeZone(identifier: "America/Sao_Paulo") ?? .current
-        return calendar
-    }
-
-    /// Whether she works that day in the seeds: Monday to Friday in São Paulo (`AvailabilitySettings.starter`).
-    static func isWorkingDay(_ date: Date) -> Bool {
-        (2...6).contains(saoPaulo.component(.weekday, from: date))
-    }
-
-    /// The first day after today (and after `after` days) that is, or is not, a working day, and how many days away.
-    static func nextDay(working: Bool, after: Int = 0) -> (date: Date, offset: Int) {
-        let today = saoPaulo.startOfDay(for: Date())
-        for offset in (after + 1)...(after + 8) {
-            guard let day = saoPaulo.date(byAdding: .day, value: offset, to: today) else { continue }
-            if isWorkingDay(day) == working { return (day, offset) }
-        }
-        return (today, 0)
-    }
-
     /// The element lies whole between the header (the line under the strip) and the tab bar: in view without
     /// scrolling.
     func assertInView(_ element: XCUIElement, in app: XCUIApplication, line: UInt = #line) {
