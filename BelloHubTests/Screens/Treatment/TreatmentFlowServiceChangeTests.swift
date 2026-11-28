@@ -14,8 +14,9 @@ struct TreatmentFlowServiceChangeTests {
     private let peelID = UUID()
 
     private func makeWorld() async throws -> TreatmentFlowWorld {
-        try await TreatmentFlowWorld.make(seed: { [peelID] repository, _ in
-            try await repository.save(Service(id: peelID, name: "Peel", durationMinutes: 30))
+        let id = peelID
+        return try await TreatmentFlowWorld.make(seed: { repository, _ in
+            try await repository.save(Service(id: id, name: "Peel", durationMinutes: 30))
         })
     }
 
