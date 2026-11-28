@@ -49,6 +49,8 @@ struct MenuRow<Selection: Hashable, Options: View>: View {
                         valueText
                     }
                 }
+                // A menu label centers a wrapped line by default; the title's second line starts under its first.
+                .multilineTextAlignment(.leading)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 Image(icon: .chevronUpDown)
                     .font(Typography.footnoteStrong)

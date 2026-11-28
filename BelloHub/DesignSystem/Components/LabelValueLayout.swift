@@ -14,8 +14,9 @@ import SwiftUI
 /// layout's x positions in right-to-left by itself, so the layout places in leading-to-trailing terms only.
 ///
 /// The first child is the label, the second the value; any other count is stacked. Each text keeps every line it
-/// needs (the row grows, nothing is clipped); give the value `.multilineTextAlignment(.leading)`, which is right in
-/// both arrangements because side by side it is one line.
+/// needs (the row grows, nothing is clipped); give both texts `.multilineTextAlignment(.leading)`, which is right in
+/// both arrangements because side by side each is one line, and which a `Button` or `Menu` label would otherwise set
+/// to centered (a wrapped title's second line started indented at AX3).
 struct LabelValueLayout: Layout {
     var spacing: CGFloat = Spacing.row
     /// Between the label and the value when the value is under it.

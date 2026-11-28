@@ -41,6 +41,7 @@ struct ServiceRow: View {
 
     private var name: some View {
         Text(verbatim: service.name).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
+            .multilineTextAlignment(.leading)
             .fixedSize(horizontal: false, vertical: true)
     }
 

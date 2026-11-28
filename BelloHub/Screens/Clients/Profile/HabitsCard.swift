@@ -71,6 +71,7 @@ struct HabitsCard: View {
 
     private func labelText(_ label: LocalizedStringKey) -> some View {
         Text(label).font(Typography.body).foregroundStyle(Palette.ink2)
+            .multilineTextAlignment(.leading)
             .fixedSize(horizontal: false, vertical: true)
     }
 

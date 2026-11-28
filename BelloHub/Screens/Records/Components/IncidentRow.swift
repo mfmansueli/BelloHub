@@ -46,6 +46,7 @@ struct IncidentRow: View {
             LabelValueLayout(spacing: Spacing.row, lineSpacing: Spacing.xs) {
                 Text(verbatim: formatters.dateTime(incident.occurredAt))
                     .font(Typography.footnote).foregroundStyle(Palette.ink2)
+                    .multilineTextAlignment(.leading)
                     .fixedSize(horizontal: false, vertical: true)
                 IncidentSeverityChip(severity: incident.severity)
             }
