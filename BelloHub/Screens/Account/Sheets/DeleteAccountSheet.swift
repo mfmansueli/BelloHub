@@ -3,7 +3,6 @@
 //  BelloHub
 //
 
-import AuthenticationServices
 import SwiftUI
 
 /// The delete-account flow (7.1): first the offer to export, then the explicit confirmation, then the result. The
@@ -13,7 +12,6 @@ struct DeleteAccountSheet: View {
     @Bindable var viewModel: AccountViewModel
 
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.colorScheme) private var colorScheme
     @Environment(\.locale) private var locale
     /// Optional so previews without a store still build; the app always provides one.
     @Environment(SubscriptionService.self) private var subscription: SubscriptionService?
@@ -140,25 +138,22 @@ struct DeleteAccountSheet: View {
         }
     }
 
-    /// The system draws the button (label, logo, localization, right-to-left); black on light and white on dark
-    /// keep it above 4.5:1, as on Welcome. Deleting starts the moment Apple answers: the code is single-use.
+    /// The app's Sign in with Apple capsule (`AppleSignInButton`), as on Welcome. Deleting starts the moment Apple
+    /// answers: the code is single-use.
     private var appleConfirmation: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
             Text("account.delete.apple.message").font(Typography.body).foregroundStyle(Palette.ink2)
                 .accessibilityIdentifier("deleteAccount.appleMessage")
             if viewModel.isDeleting {
                 ProgressView().tint(Palette.coralText)
-                    .frame(maxWidth: .infinity, minHeight: 56)
+                    .frame(maxWidth: .infinity, minHeight: BelloButtonStyle.standardHeight)
                     .accessibilityLabel(Text("account.delete.apple.deleting"))
                     .accessibilityIdentifier("deleteAccount.appleProgress")
             } else {
-                SignInWithAppleButton(
-                    .continue, onRequest: viewModel.prepareAppleReauthorization,
+                AppleSignInButton(
+                    identifier: "deleteAccount.appleButton", onRequest: viewModel.prepareAppleReauthorization,
                     onCompletion: viewModel.completeAppleReauthorization
                 )
-                .signInWithAppleButtonStyle(colorScheme == .dark ? .white : .black)
-                .frame(height: 56)
-                .accessibilityIdentifier("deleteAccount.appleButton")
                 #if DEBUG
                 .modifier(UITestAppleOverlay(
                     identifier: "deleteAccount.appleButton", action: viewModel.deleteWithDevStub

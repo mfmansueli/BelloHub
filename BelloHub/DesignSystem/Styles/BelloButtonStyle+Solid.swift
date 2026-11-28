@@ -18,7 +18,7 @@ extension BelloButtonStyle {
             configuration.label
                 .padding(.horizontal, Spacing.lg)
                 .padding(.vertical, Spacing.row)
-                .frame(minHeight: controlSize >= .extraLarge ? Spacing.gloveTarget : Spacing.touchTarget + Spacing.sm)
+                .frame(minHeight: controlSize >= .extraLarge ? Spacing.gloveTarget : BelloButtonStyle.standardHeight)
                 .background(fill, in: Capsule())
                 .overlay {
                     if let border { Capsule().strokeBorder(border, lineWidth: 1) }
