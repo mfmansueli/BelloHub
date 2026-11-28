@@ -57,15 +57,6 @@ struct WorkplaceView: View {
         .navigationTitle(Text("workplace.where.title"))
         .navigationBarTitleDisplayMode(.inline)
         .onAppear { viewModel.appear() }
-        .confirmationDialog(
-            Text("workplace.remove.confirmTitle"), isPresented: $confirmsRemove, titleVisibility: .visible
-        ) {
-            Button("workplace.remove.confirm", role: .destructive) { viewModel.remove() }
-                .accessibilityIdentifier("workplace.removeConfirmButton")
-            Button("common.cancel", role: .cancel) {}
-        } message: {
-            Text("workplace.remove.confirmMessage")
-        }
         .sheet(isPresented: $showsAddressSearch) {
             AddressSearchSheet(regionCode: viewModel.countryCode) { viewModel.fill($0) }
         }
@@ -209,6 +200,13 @@ struct WorkplaceView: View {
                 Button(role: .destructive) { confirmsRemove = true } label: { Text("workplace.remove") }
                     .buttonStyle(.belloDestructive)
                     .accessibilityIdentifier("workplace.removeButton")
+                    .anchoredConfirmation(Text("workplace.remove.confirmTitle"), isPresented: $confirmsRemove) {
+                        Button("workplace.remove.confirm", role: .destructive) { viewModel.remove() }
+                            .accessibilityIdentifier("workplace.removeConfirmButton")
+                        Button("common.cancel", role: .cancel) {}
+                    } message: {
+                        Text("workplace.remove.confirmMessage")
+                    }
             }
         }
     }

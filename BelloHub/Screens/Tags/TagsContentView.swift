@@ -28,7 +28,7 @@ struct TagsContentView: View {
                 TagEditorSheet(mode: mode, viewModel: viewModel)
             }
             .tagDeletionDialog(
-                $pendingDeletion, clientCount: viewModel.clientCount(for:),
+                $pendingDeletion, anchor: .row, clientCount: viewModel.clientCount(for:),
                 onConfirm: { tag in Task { await viewModel.delete(tag) } }
             )
     }
@@ -118,6 +118,7 @@ struct TagsContentView: View {
                     }
                 )
                 .accessibilityIdentifier("tags.row.\(tag.id.uuidString)")
+                .confirmationRow(tag.id)
                 .accessibilityHint(Text("tags.row.hint"))
             }
             .onMove { source, destination in viewModel.move(from: source, to: destination) }

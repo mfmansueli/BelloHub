@@ -43,14 +43,6 @@ struct SessionPlanContentView: View {
             }
             .onDisappear { viewModel.stopListening() }
             .agendaSheet(item: $agendaSheet)
-            .confirmationDialog(Text("sessionPlan.stop.confirm.title"), isPresented: $confirmsStop,
-                                titleVisibility: .visible) {
-                Button(role: .destructive) { viewModel.end(.stopped) } label: { Text("sessionPlan.stop") }
-                    .accessibilityIdentifier("sessionPlan.stop.confirmButton")
-                Button(role: .cancel) {} label: { Text("common.cancel") }
-            } message: {
-                Text("sessionPlan.stop.confirm.message")
-            }
     }
 
     // MARK: - States
@@ -175,6 +167,14 @@ struct SessionPlanContentView: View {
         // Voice Control: the name as VoiceOver says it, then the short word she is likely to say (P4).
         .accessibilityInputLabels([Text("sessionPlan.menu.label"), Text("voiceControl.more")])
         .accessibilityIdentifier("sessionPlan.menu")
+        // On the menu, not its Stop item: the item is gone once the menu closes, the ellipsis button stays.
+        .anchoredConfirmation(Text("sessionPlan.stop.confirm.title"), isPresented: $confirmsStop) {
+            Button(role: .destructive) { viewModel.end(.stopped) } label: { Text("sessionPlan.stop") }
+                .accessibilityIdentifier("sessionPlan.stop.confirmButton")
+            Button(role: .cancel) {} label: { Text("common.cancel") }
+        } message: {
+            Text("sessionPlan.stop.confirm.message")
+        }
     }
 
     // MARK: - Bottom bar

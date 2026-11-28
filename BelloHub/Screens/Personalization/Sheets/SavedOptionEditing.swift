@@ -37,8 +37,10 @@ private struct SavedOptionEditing: ViewModifier {
                 Text("personalization.rename.message")
             }
             .onChange(of: renaming) { _, option in name = option?.name ?? "" }
+            // Every list that offers a saved word shows it by its words: the question opens from that row.
             .deletionDialog(
                 $deleting,
+                anchor: .row(\SavedOption.name),
                 title: { option in
                     Text(spoken: LocalizedStringResource(
                         "personalization.delete.title", defaultValue: "Delete “\(option.name)”?"

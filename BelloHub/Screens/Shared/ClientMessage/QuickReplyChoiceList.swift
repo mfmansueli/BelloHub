@@ -54,7 +54,7 @@ struct QuickReplyChoiceList: View {
         .sheet(item: $editorMode, onDismiss: closedEditor) { mode in
             if let editor { QuickReplyEditorSheet(mode: mode, viewModel: editor) }
         }
-        .quickReplyDeletionDialog($pendingDeletion, onConfirm: delete)
+        .quickReplyDeletionDialog($pendingDeletion, anchor: .row, onConfirm: delete)
     }
 
     private func reply(_ id: UUID) -> QuickReply? {

@@ -112,6 +112,8 @@ struct ChoiceListView<ID: Hashable>: View {
                             onEdit: onEdit.map { edit in { edit(option.id) } },
                             onDelete: onDelete.map { delete in { delete(option.id) } }
                         ))
+                        // The caller's Delete question opens from this row (`anchor: .row` keyed by the option's id).
+                        .confirmationRow(option.id)
                 }
             }
         }

@@ -64,6 +64,10 @@ struct ServiceEditorSheet: View {
                     Button(role: .cancel, action: cancel)
                         .accessibilityIdentifier("serviceEditor.cancelButton")
                         .keyboardShortcut(.cancelAction)
+                        .discardChangesDialog(
+                            isPresented: $asksDiscard, identifier: "serviceEditor.discardButton",
+                            onDiscard: { dismiss() }
+                        )
                 }
             }
             .safeAreaInset(edge: .bottom) { saveButton }
@@ -74,13 +78,7 @@ struct ServiceEditorSheet: View {
         .toastHost(inPresentation: true)
         .presentationDetents([.large])
         .presentationBackground(Palette.bg)
-        .discardChangesDialog(
-            isPresented: $asksDiscard, hasChanges: draft != initialDraft, identifier: "serviceEditor.discardButton",
-            onDiscard: { dismiss() }
-        )
-        .serviceDeletionDialog(
-            $pendingDeletion, viewModel: viewModel, identifier: "serviceEditor.deleteConfirmButton", onConfirm: delete
-        )
+        .interactiveDismissDisabled(draft != initialDraft)
     }
 
     // MARK: - Parts
@@ -131,6 +129,10 @@ struct ServiceEditorSheet: View {
         Button(role: .destructive) { pendingDeletion = service } label: { Text("services.editor.delete") }
             .buttonStyle(.belloDestructive)
             .accessibilityIdentifier("serviceEditor.deleteButton")
+            .serviceDeletionDialog(
+                $pendingDeletion, viewModel: viewModel, identifier: "serviceEditor.deleteConfirmButton",
+                onConfirm: delete
+            )
     }
 
     private var saveButton: some View {

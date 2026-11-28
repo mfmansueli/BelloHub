@@ -10,19 +10,19 @@ import SwiftUI
 /// switch as the way to pause a field without deleting it.
 private struct FieldDeletionDialog: ViewModifier {
     @Binding var field: RecordFieldSetting?
+    let anchor: ConfirmationAnchor
     let name: (RecordFieldSetting) -> String
     let onConfirm: (RecordFieldSetting) -> Void
 
     @Environment(\.locale) private var locale
 
     func body(content: Content) -> some View {
-        content.confirmationDialog(
+        content.anchoredConfirmation(
             Text(LocalizedStringResource(
                 "fieldEditor.delete.title", defaultValue: "Delete “\(field.map(name) ?? "")”?"
             ).localized(in: locale)),
-            isPresented: Binding(get: { field != nil }, set: { if !$0 { field = nil } }),
-            titleVisibility: .visible,
-            presenting: field
+            item: $field,
+            anchor: anchor
         ) { field in
             Button(role: .destructive) { onConfirm(field) } label: { Text("fieldEditor.delete.confirm") }
                 .accessibilityIdentifier("recordTemplate.deleteConfirmButton")
@@ -36,10 +36,11 @@ private struct FieldDeletionDialog: ViewModifier {
 
 extension View {
     /// Asks before deleting `field` (set it to a field to present the dialog); calls `onConfirm` when she agrees.
+    /// `anchor`: as `deletionDialog`'s.
     func fieldDeletionDialog(
-        _ field: Binding<RecordFieldSetting?>, name: @escaping (RecordFieldSetting) -> String,
-        onConfirm: @escaping (RecordFieldSetting) -> Void
+        _ field: Binding<RecordFieldSetting?>, anchor: ConfirmationAnchor = .control,
+        name: @escaping (RecordFieldSetting) -> String, onConfirm: @escaping (RecordFieldSetting) -> Void
     ) -> some View {
-        modifier(FieldDeletionDialog(field: field, name: name, onConfirm: onConfirm))
+        modifier(FieldDeletionDialog(field: field, anchor: anchor, name: name, onConfirm: onConfirm))
     }
 }

@@ -44,7 +44,7 @@ private struct ServiceChoiceActions: ViewModifier {
                 if let model { ServiceEditorSheet(mode: mode, viewModel: model, formatters: formatters) }
             }
             .serviceDeletionDialog(
-                $pendingDeletion, viewModel: model, identifier: "\(idPrefix).deleteConfirmButton",
+                $pendingDeletion, anchor: .row, viewModel: model, identifier: "\(idPrefix).deleteConfirmButton",
                 onConfirm: { service in Task { await model?.delete(service) } }
             )
     }

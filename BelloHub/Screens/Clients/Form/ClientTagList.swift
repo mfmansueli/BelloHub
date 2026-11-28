@@ -63,7 +63,9 @@ struct ClientTagList: View {
         .sheet(item: $editor, onDismiss: editorClosed) { mode in
             if let manager { TagEditorSheet(mode: mode, viewModel: manager) }
         }
-        .tagDeletionDialog($pendingDeletion, clientCount: { manager?.clientCount(for: $0) }, onConfirm: delete)
+        .tagDeletionDialog(
+            $pendingDeletion, anchor: .row, clientCount: { manager?.clientCount(for: $0) }, onConfirm: delete
+        )
     }
 
     private func tag(_ id: UUID) -> Tag? {

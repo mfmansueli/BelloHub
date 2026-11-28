@@ -41,24 +41,6 @@ struct LockedView: View {
                 }
             }
         }
-        .confirmationDialog(Text("locked.help.title"), isPresented: $showsWayOut, titleVisibility: .visible) {
-            Button(action: writeToSupport) { Text("help.contact") }
-                .accessibilityIdentifier("locked.help.contactButton")
-            Button(role: .destructive, action: onSignOut) { Text("more.signOut") }
-                .accessibilityIdentifier("locked.help.signOutButton")
-            Button(role: .cancel) {} label: { Text("common.cancel") }
-        } message: {
-            Text(verbatim: SignOutWarning.message(
-                String(interface: LocalizedStringResource(
-                    "locked.help.message",
-                    defaultValue: """
-                        Signing out keeps your records on this iPhone, still protected. \
-                        For help, write to \(SupportContact.email).
-                        """
-                )),
-                unsentChanges: unsentChanges
-            ))
-        }
         .task(id: scenePhase) {
             // One automatic prompt per appearance, only while the app is in front: the system sheet cannot show
             // over an app that is going to the background.
@@ -138,6 +120,24 @@ struct LockedView: View {
                 .buttonStyle(.belloTertiary)
                 .disabled(lock.isAuthenticating)
                 .accessibilityIdentifier("locked.helpButton")
+                .anchoredConfirmation(Text("locked.help.title"), isPresented: $showsWayOut) {
+                    Button(action: writeToSupport) { Text("help.contact") }
+                        .accessibilityIdentifier("locked.help.contactButton")
+                    Button(role: .destructive, action: onSignOut) { Text("more.signOut") }
+                        .accessibilityIdentifier("locked.help.signOutButton")
+                    Button(role: .cancel) {} label: { Text("common.cancel") }
+                } message: {
+                    Text(verbatim: SignOutWarning.message(
+                        String(interface: LocalizedStringResource(
+                            "locked.help.message",
+                            defaultValue: """
+                                Signing out keeps your records on this iPhone, still protected. \
+                                For help, write to \(SupportContact.email).
+                                """
+                        )),
+                        unsentChanges: unsentChanges
+                    ))
+                }
         }
         .padding(.bottom, Spacing.md)
     }

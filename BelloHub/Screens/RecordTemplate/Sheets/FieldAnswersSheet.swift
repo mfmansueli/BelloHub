@@ -98,6 +98,10 @@ struct FieldAnswersSheet: View {
                     Button(role: .cancel) { if hasChanges { asksDiscard = true } else { dismiss() } }
                         .accessibilityIdentifier("recordTemplate.answers.cancel")
                         .keyboardShortcut(.cancelAction)
+                        .discardChangesDialog(
+                            isPresented: $asksDiscard, identifier: "recordTemplate.answers.discard",
+                            onDiscard: { dismiss() }
+                        )
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button(role: .confirm) {
@@ -117,9 +121,6 @@ struct FieldAnswersSheet: View {
         }
         .presentationDetents([.medium, .large])
         .presentationBackground(Palette.bg)
-        .discardChangesDialog(
-            isPresented: $asksDiscard, hasChanges: hasChanges, identifier: "recordTemplate.answers.discard",
-            onDiscard: { dismiss() }
-        )
+        .interactiveDismissDisabled(hasChanges)
     }
 }

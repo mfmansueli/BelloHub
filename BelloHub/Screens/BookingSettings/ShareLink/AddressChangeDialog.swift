@@ -7,6 +7,7 @@ import SwiftUI
 
 /// "Change your booking address?" before the address of a published page changes (SET-05, `AddressChangeRule`): old
 /// links and printed QR codes keep working for `AddressChangeRule.redirectDays` and take clients to the new address.
+/// It goes on the Save button that asks, so the question opens from it (`anchoredConfirmation`).
 struct AddressChangeDialog: ViewModifier {
     @Binding var isPresented: Bool
     let onConfirm: () -> Void
@@ -14,9 +15,7 @@ struct AddressChangeDialog: ViewModifier {
     @Environment(\.locale) private var locale
 
     func body(content: Content) -> some View {
-        content.confirmationDialog(
-            Text("shareLink.change.title"), isPresented: $isPresented, titleVisibility: .visible
-        ) {
+        content.anchoredConfirmation(Text("shareLink.change.title"), isPresented: $isPresented) {
             Button("shareLink.change.confirm", action: onConfirm)
                 .accessibilityIdentifier("shareLink.changeConfirmButton")
             Button("common.cancel", role: .cancel) {}

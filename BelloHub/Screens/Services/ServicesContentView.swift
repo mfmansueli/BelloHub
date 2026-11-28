@@ -37,7 +37,7 @@ struct ServicesContentView: View {
                 ServiceEditorSheet(mode: mode, viewModel: viewModel, formatters: formatters)
             }
             .serviceDeletionDialog(
-                $pendingDeletion, viewModel: viewModel, identifier: "services.deleteConfirmButton",
+                $pendingDeletion, anchor: .row, viewModel: viewModel, identifier: "services.deleteConfirmButton",
                 onConfirm: { service in Task { await viewModel.delete(service) } }
             )
     }
@@ -111,6 +111,7 @@ struct ServicesContentView: View {
                         rowActions: { swipeActions(for: service, place: .menu) }
                     )
                     .accessibilityIdentifier("services.row.\(service.id.uuidString)")
+                    .confirmationRow(service.id)
                     .accessibilityHint(Text("services.row.hint"))
             }
             .onMove { source, destination in viewModel.move(from: source, to: destination) }

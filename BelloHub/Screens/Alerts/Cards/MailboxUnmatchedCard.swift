@@ -32,22 +32,20 @@ struct MailboxUnmatchedCard: View {
                         .buttonStyle(.belloSecondary)
                         .accessibilityIdentifier("alerts.mailbox.\(id).chooseClient")
                     }
-                    // The first step of a deletion for good: the dialog below is the confirmation.
+                    // The first step of a deletion for good: the dialog on it is the confirmation.
                     Button(role: .destructive) { confirmsDismiss = true } label: { Text("alerts.mailbox.dismiss") }
                         .buttonStyle(.belloDestructive)
                         .accessibilityIdentifier("alerts.mailbox.\(id).action")
+                        .anchoredConfirmation(Text("alerts.mailbox.dismiss.title"), isPresented: $confirmsDismiss) {
+                            Button(role: .destructive) { onAction(.resolve(item)) } label: {
+                                Text("alerts.mailbox.dismiss.confirm")
+                            }
+                            .accessibilityIdentifier("alerts.mailbox.\(id).dismissConfirm")
+                            Button(role: .cancel) {} label: { Text("common.cancel") }
+                        } message: {
+                            Text("alerts.mailbox.dismiss.message")
+                        }
                 }
-            }
-            .confirmationDialog(
-                Text("alerts.mailbox.dismiss.title"), isPresented: $confirmsDismiss, titleVisibility: .visible
-            ) {
-                Button(role: .destructive) { onAction(.resolve(item)) } label: {
-                    Text("alerts.mailbox.dismiss.confirm")
-                }
-                .accessibilityIdentifier("alerts.mailbox.\(id).dismissConfirm")
-                Button(role: .cancel) {} label: { Text("common.cancel") }
-            } message: {
-                Text("alerts.mailbox.dismiss.message")
             }
         }
     }

@@ -40,7 +40,12 @@ struct ConsentRecordSheet: View {
                 SheetHeader(
                     title: title,
                     subtitle: "consent.subtitle", closeLabel: "common.close",
-                    closeIdentifier: "consent.closeButton", onClose: close
+                    closeIdentifier: "consent.closeButton",
+                    closeQuestion: DiscardChangesDialog(
+                        isPresented: $confirmsDiscard, identifier: "consent.discardConfirmButton",
+                        onDiscard: { dismiss() }
+                    ),
+                    onClose: close
                 )
                 VStack(alignment: .leading, spacing: Spacing.lg) {
                     kindRow
@@ -72,13 +77,6 @@ struct ConsentRecordSheet: View {
             }
             .ignoresSafeArea()
         }
-        .confirmationDialog(
-            Text("clientForm.discard.title"), isPresented: $confirmsDiscard, titleVisibility: .visible
-        ) {
-            Button(role: .destructive) { dismiss() } label: { Text("clientForm.discard.confirm") }
-                .accessibilityIdentifier("consent.discardConfirmButton")
-            Button(role: .cancel) {} label: { Text("clientForm.discard.keep") }
-        }
         .onChange(of: viewModel.didSave) { _, didSave in
             if didSave { dismiss() }
         }
@@ -88,14 +86,6 @@ struct ConsentRecordSheet: View {
         }
         .fileImporter(isPresented: $isImportingFile, allowedContentTypes: viewModel.allowedFileTypes) { outcome in
             Task { await viewModel.attachFile(outcome) }
-        }
-        .confirmationDialog(
-            Text(isForm ? "consent.delete.confirm.form" : "consent.delete.confirm"),
-            isPresented: $viewModel.isConfirmingDelete, titleVisibility: .visible
-        ) {
-            Button(role: .destructive) { viewModel.delete() } label: { Text(deleteLabel) }
-                .accessibilityIdentifier("consent.deleteConfirmButton")
-            Button(role: .cancel) {} label: { Text("common.cancel") }
         }
     }
 
@@ -216,6 +206,14 @@ struct ConsentRecordSheet: View {
         }
         .buttonStyle(.belloDestructive)
         .accessibilityIdentifier("consent.deleteButton")
+        .anchoredConfirmation(
+            Text(isForm ? "consent.delete.confirm.form" : "consent.delete.confirm"),
+            isPresented: $viewModel.isConfirmingDelete
+        ) {
+            Button(role: .destructive) { viewModel.delete() } label: { Text(deleteLabel) }
+                .accessibilityIdentifier("consent.deleteConfirmButton")
+            Button(role: .cancel) {} label: { Text("common.cancel") }
+        }
     }
 
     private var saveBar: some View {

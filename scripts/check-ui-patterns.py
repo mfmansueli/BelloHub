@@ -15,6 +15,14 @@ WORD_AFTER = r"\bText\(|Chip\(|\.belloLink|\.belloChip"
 # The one segmented control, which measures its words (rule 6).
 SEGMENTED_OWNER = "Screens/Shared/Choice/SegmentedChoiceRow.swift"
 SEGMENTED = r"\.pickerStyle\(\s*(?:\.segmented|SegmentedPickerStyle\(\))\s*\)"
+# The one owner of the system question, which opens it next to what asked (rule 8).
+CONFIRMATION_OWNER = "DesignSystem/Components/AnchoredConfirmation.swift"
+SWIPE_DELETE_OWNER = "DesignSystem/Components/SwipeDeleteButton.swift"
+# Views that hold a whole screen, a list or a group of controls: a question on one points at its middle (rule 8).
+CONTAINERS = {"ScrollView", "List", "Form", "VStack", "LazyVStack", "HStack", "LazyHStack", "ZStack", "Group",
+              "NavigationStack", "NavigationSplitView", "TabView", "GeometryReader", "ScrollViewReader", "Section",
+              "ForEach", "Grid", "LazyVGrid", "LazyHGrid", "ViewThatFits", "if", "switch"}
+CONTAINER_SUFFIXES = ("View", "Card", "Section", "Content", "Stack", "Grid")
 
 
 def blocks(text, opener):
@@ -44,6 +52,94 @@ def functions(text):
 
 # A destructive button whose action only sets what to delete: the dialog that state presents asks first.
 ASKING_DESTRUCTIVE = re.compile(r"role:\s*\.destructive\s*\)\s*\{\s*[\w.]+\s*=(?!=)")
+
+
+def without_comments(text):
+    """The text with each `// ...` comment blanked (same length), so a word in a comment is not read as code."""
+    return re.sub(r"(^|[ \t])//[^\n]*", lambda m: m.group(1) + " " * (len(m.group(0)) - len(m.group(1))), text,
+                  flags=re.M)
+
+
+def back_over_group(text, close):
+    """The index of the opener of the group that ends at `close` (a `)`, `}` or `]`)."""
+    pairs = {")": "(", "}": "{", "]": "["}
+    depth, i = 0, close
+    while i >= 0:
+        if text[i] in pairs:
+            depth += 1
+        elif text[i] in pairs.values():
+            depth -= 1
+            if depth == 0:
+                return i
+        i -= 1
+    return 0
+
+
+def chain_head(text, dot):
+    """The first word of the expression a `.modifier(` at `dot` is chained on: `ScrollView` for
+    `ScrollView { ... }.padding().modifier(`, `list` for `list.modifier(`; None when it cannot tell."""
+    i = dot
+    while True:
+        j = i - 1
+        while j >= 0 and text[j] in " \t\n":
+            j -= 1
+        if j < 0:
+            return None
+        if text[j] in ")}]":
+            i = back_over_group(text, j)
+            continue
+        if text[j] == ":":
+            # A labelled trailing closure (`} label: {`): step over the label to the call it belongs to.
+            j -= 1
+            while j >= 0 and (text[j].isalnum() or text[j] == "_"):
+                j -= 1
+            i = j + 1
+            continue
+        k = j
+        while k >= 0 and (text[k].isalnum() or text[k] in "_$"):
+            k -= 1
+        word = text[k + 1:j + 1]
+        if not word:
+            return None
+        if k >= 0 and text[k] == ".":
+            i = k
+            continue
+        return word
+
+
+def first_word_of_property(text, name):
+    """The first word of the body of `var name: some View { ... }` in the file, or None."""
+    match = re.search(rf"\bvar\s+{re.escape(name)}\s*:\s*some\s+View\s*\{{\s*(?:return\s+)?(\w+)", text)
+    return match.group(1) if match else None
+
+
+def is_container(text, head):
+    if head is None:
+        return False
+    if head[0].islower() and head not in CONTAINERS:
+        head = first_word_of_property(text, head) or ""
+    return head in CONTAINERS or head.endswith(CONTAINER_SUFFIXES)
+
+
+def call_arguments(text, open_paren):
+    """The text between `(` at `open_paren` and its `)`."""
+    depth, i = 0, open_paren
+    while i < len(text):
+        depth += {"(": 1, ")": -1}.get(text[i], 0)
+        if depth == 0:
+            return text[open_paren + 1:i]
+        i += 1
+    return text[open_paren + 1:]
+
+
+def question_names(texts):
+    """The ways to ask: the shared `anchoredConfirmation` and every helper built on it, named `...Dialog` (a View
+    extension, or a ViewModifier given to `.modifier(`) or `...Questions`."""
+    names, modifiers = {"anchoredConfirmation"}, set()
+    for text in texts:
+        names.update(re.findall(r"\bfunc\s+(\w+Dialog)\s*[<(]", text))
+        modifiers.update(re.findall(r"\bstruct\s+(\w+(?:Dialog|Questions))\b[^{]*:\s*ViewModifier", text))
+    return names, modifiers
 
 
 def check(path, text):
@@ -84,11 +180,38 @@ def check(path, text):
     if SEGMENTED_OWNER not in str(rel):
         for match in re.finditer(SEGMENTED, text):
             yield f"{rel}:{text.count(chr(10), 0, match.start()) + 1}: segmented picker; use SegmentedChoiceRow"
+    # 8. A question opens next to what asked: on iOS 26 a confirmation dialog is a popover pointing at the view it is
+    #    on, and on Account's ScrollView "Sign out of Bello Hub?" pointed at the middle of the screen (owner,
+    #    2026-11-28). Every question goes through `anchoredConfirmation` (or a `...Dialog` built on it), on the
+    #    control that asks, never on a screen, a list, a card or a stack; a question a swipe or a menu asks is handed
+    #    down to the rows (`anchor: .row`), and a list with a swipe Delete marks its rows (`confirmationRow`).
+    code = without_comments(text)
+    if CONFIRMATION_OWNER not in str(rel):
+        for match in re.finditer(r"\.confirmationDialog\(", code):
+            yield (f"{rel}:{code.count(chr(10), 0, match.start()) + 1}: .confirmationDialog; use anchoredConfirmation "
+                   "on the control that asks")
+    names, modifiers = QUESTIONS
+    calls = [rf"\.({'|'.join(sorted(names))})\(", rf"\.modifier\(\s*(?:\w+\.)?({'|'.join(sorted(modifiers))})\("]
+    for pattern in calls:
+        for match in re.finditer(pattern, code):
+            arguments = call_arguments(code, code.index("(", match.start()))
+            if re.search(r"\banchor:\s*\.row\b", arguments) or match.group(1) == "anchoredConfirmation" and \
+                    code[max(0, match.start() - 7):match.start()] == "content":
+                continue
+            head = chain_head(code, match.start())
+            if is_container(code, head):
+                yield (f"{rel}:{code.count(chr(10), 0, match.start()) + 1}: question on {head}, which points at its "
+                       "middle; put it on the control that asks (or anchor: .row for a swipe or a menu)")
+    if SWIPE_DELETE_OWNER not in str(rel) and "SwipeDeleteButton(" in code and ".confirmationRow(" not in code:
+        yield (f"{rel}:1: a swipe Delete whose rows are not marked: add .confirmationRow(id) so its question opens "
+               "from the row")
 
 
+SOURCES = {path: path.read_text(encoding="utf-8") for path in sorted(APP.rglob("*.swift"))}
+QUESTIONS = question_names(without_comments(text) for text in SOURCES.values())
 problems = []
-for path in sorted(APP.rglob("*.swift")):
-    problems.extend(check(path, path.read_text(encoding="utf-8")))
+for path, source in SOURCES.items():
+    problems.extend(check(path, source))
 for problem in problems:
     print(f"error: {problem}")
 sys.exit(1 if problems else 0)

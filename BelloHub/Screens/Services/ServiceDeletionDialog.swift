@@ -12,6 +12,7 @@ import SwiftUI
 /// could not check instead of saying none.
 private struct ServiceDeletionDialog: ViewModifier {
     @Binding var service: Service?
+    let anchor: ConfirmationAnchor
     let viewModel: ServicesViewModel?
     let identifier: String
     let onConfirm: (Service) -> Void
@@ -21,6 +22,7 @@ private struct ServiceDeletionDialog: ViewModifier {
     func body(content: Content) -> some View {
         content.deletionDialog(
             $service,
+            anchor: anchor,
             title: { service in
                 Text(spoken: LocalizedStringResource(
                     "services.delete.title", defaultValue: "Delete “\(service.name)”?"
@@ -41,13 +43,14 @@ private struct ServiceDeletionDialog: ViewModifier {
 
 extension View {
     /// Asks before deleting `service` (set it to present the dialog); `viewModel` gives the counts, `identifier`
-    /// names the destructive button, `onConfirm` runs when she agrees.
+    /// names the destructive button, `onConfirm` runs when she agrees. `anchor`: as
+    /// `deletionDialog`'s.
     func serviceDeletionDialog(
-        _ service: Binding<Service?>, viewModel: ServicesViewModel?, identifier: String,
-        onConfirm: @escaping (Service) -> Void
+        _ service: Binding<Service?>, anchor: ConfirmationAnchor = .control, viewModel: ServicesViewModel?,
+        identifier: String, onConfirm: @escaping (Service) -> Void
     ) -> some View {
         modifier(ServiceDeletionDialog(
-            service: service, viewModel: viewModel, identifier: identifier, onConfirm: onConfirm
+            service: service, anchor: anchor, viewModel: viewModel, identifier: identifier, onConfirm: onConfirm
         ))
     }
 }

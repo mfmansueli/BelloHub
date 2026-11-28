@@ -46,18 +46,6 @@ struct BeforeYouStartContentView: View {
         }
         .task { await viewModel.loadAsync() }
         .onChange(of: viewModel.didComplete) { _, completed in if completed { dismiss() } }
-        .confirmationDialog(
-            Text("appointment.register.title"), isPresented: $viewModel.offersToRegister, titleVisibility: .visible
-        ) {
-            Button { visitFlow = viewModel.visitFlowRequest } label: { Text("appointment.register.now") }
-                .accessibilityIdentifier("beforeYouStart.registerNowButton")
-            Button(role: .cancel) { viewModel.finishAfterCompleting() } label: {
-                Text("appointment.register.later")
-            }
-            .accessibilityIdentifier("beforeYouStart.registerLaterButton")
-        } message: {
-            Text("appointment.register.message")
-        }
         .treatmentFlow(item: $visitFlow)
         .agendaSheet(item: $agendaSheet)
         // Back from the visit form opened after completing: the sheet's job is done.
@@ -252,10 +240,21 @@ struct BeforeYouStartContentView: View {
         .accessibilityIdentifier("beforeYouStart.startButton")
     }
 
+    /// The sheet keeps its loaded visit until it closes, so this button stays while it asks to register the visit.
     private var completeButton: some View {
         Button { viewModel.complete() } label: { Text("appointment.action.complete") }
             .buttonStyle(.belloPrimary)
             .buttonLoading(viewModel.isWorking)
             .accessibilityIdentifier("beforeYouStart.completeButton")
+            .anchoredConfirmation(Text("appointment.register.title"), isPresented: $viewModel.offersToRegister) {
+                Button { visitFlow = viewModel.visitFlowRequest } label: { Text("appointment.register.now") }
+                    .accessibilityIdentifier("beforeYouStart.registerNowButton")
+                Button(role: .cancel) { viewModel.finishAfterCompleting() } label: {
+                    Text("appointment.register.later")
+                }
+                .accessibilityIdentifier("beforeYouStart.registerLaterButton")
+            } message: {
+                Text("appointment.register.message")
+            }
     }
 }

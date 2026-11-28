@@ -83,7 +83,7 @@ struct MailboxCheckinCard: View {
         Button { confirmsHandled = true } label: { Text("alerts.mailbox.handled") }
             .buttonStyle(.belloTertiary)
             .accessibilityIdentifier("alerts.mailbox.\(id).action")
-            .confirmationDialog(handledTitle(who), isPresented: $confirmsHandled, titleVisibility: .visible) {
+            .anchoredConfirmation(handledTitle(who), isPresented: $confirmsHandled) {
                 if who != nil {
                     Button { onAction(.keepCheckin(item)) } label: { Text("alerts.mailbox.checkin.keep") }
                         .accessibilityIdentifier("alerts.mailbox.\(id).keep")

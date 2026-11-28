@@ -64,9 +64,7 @@ struct PrivacyAdvancedSection: View {
         .buttonStyle(.plain)
         .disabled(model.isReplacing)
         .accessibilityIdentifier("privacy.replaceInboxKeyRow")
-        .confirmationDialog(
-            Text("privacy.inboxKey.replace.confirm.title"), isPresented: $confirmsReplace, titleVisibility: .visible
-        ) {
+        .anchoredConfirmation(Text("privacy.inboxKey.replace.confirm.title"), isPresented: $confirmsReplace) {
             Button(role: .destructive) { model.replace() } label: { Text("privacy.inboxKey.replace.confirm.button") }
                 .accessibilityIdentifier("privacy.replaceInboxKeyConfirmButton")
             Button(role: .cancel) {} label: { Text("common.cancel") }

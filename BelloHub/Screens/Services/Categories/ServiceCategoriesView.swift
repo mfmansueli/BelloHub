@@ -33,7 +33,7 @@ struct ServiceCategoriesView: View {
                 Task { await viewModel.renameCategory(category, to: name) }
             }
             .serviceCategoryDeletionDialog(
-                $pendingDeletion, serviceCount: viewModel.serviceCount(in:),
+                $pendingDeletion, anchor: .row, serviceCount: viewModel.serviceCount(in:),
                 identifier: "\(idPrefix).deleteConfirmButton",
                 onConfirm: { category in Task { await viewModel.deleteCategory(category) } }
             )
@@ -98,6 +98,7 @@ struct ServiceCategoriesView: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .confirmationRow(category)
         .listRowBackground(Palette.surface)
         // Rename and Delete by swipe, and the same two in the long-press menu: no swipe needed (AX-M).
         .swipeActions(edge: .trailing, allowsFullSwipe: false) { actions(for: category, identifier: identifier) }

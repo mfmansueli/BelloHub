@@ -33,7 +33,7 @@ struct ClientDeleteDataRow: View {
             tone: .coral, showsChevron: false, identifier: identifier, action: ask
         )
         .disabled(deletion.isDeleting)
-        .confirmationDialog(dialogTitle, isPresented: $confirms, titleVisibility: .visible) {
+        .anchoredConfirmation(dialogTitle, isPresented: $confirms) {
             Button(role: .destructive, action: delete) { Text("clientEdit.deleteData.confirm") }
                 .accessibilityIdentifier("clientEdit.deleteDataConfirmButton")
             Button(role: .cancel) {} label: { Text("common.cancel") }

@@ -42,7 +42,7 @@ private struct AddOnChoiceActions: ViewModifier {
                 if let model { AddOnEditorSheet(mode: mode, viewModel: model, formatters: formatters) }
             }
             .addOnDeletionDialog(
-                $pendingDeletion, identifier: "\(idPrefix).deleteConfirmButton",
+                $pendingDeletion, anchor: .row, identifier: "\(idPrefix).deleteConfirmButton",
                 onConfirm: { addOn in Task { await model?.delete(addOn) } }
             )
     }

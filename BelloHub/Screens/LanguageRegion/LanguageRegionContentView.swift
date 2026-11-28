@@ -57,6 +57,10 @@ struct LanguageRegionContentView: View {
                     Button(role: .cancel) { confirmsDiscard = true }
                         .accessibilityIdentifier("languageRegion.cancelButton")
                         .keyboardShortcut(.cancelAction)
+                        .discardChangesDialog(
+                            isPresented: $confirmsDiscard, identifier: "languageRegion.discardButton",
+                            onDiscard: { dismiss() }
+                        )
                 }
             }
             ToolbarItem(placement: .confirmationAction) {
@@ -65,13 +69,6 @@ struct LanguageRegionContentView: View {
                     .accessibilityIdentifier("languageRegion.saveButton")
                     .keyboardShortcut(.defaultAction)
             }
-        }
-        .confirmationDialog(
-            Text("clientForm.discard.title"), isPresented: $confirmsDiscard, titleVisibility: .visible
-        ) {
-            Button(role: .destructive) { dismiss() } label: { Text("clientForm.discard.confirm") }
-                .accessibilityIdentifier("languageRegion.discardButton")
-            Button(role: .cancel) {} label: { Text("clientForm.discard.keep") }
         }
         .task { await viewModel.loadPolicies() }
     }

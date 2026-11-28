@@ -84,6 +84,8 @@ struct PersonalizationContentView: View {
             }
             ForEach(Array(active.enumerated()), id: \.element.id) { index, option in
                 row(option)
+                    // Delete asks from this row (`savedOptionEditing` keys its question by the word).
+                    .confirmationRow(option.name)
                     .swipeActions(edge: .trailing, allowsFullSwipe: false) {
                         deleteAction(option)
                         archiveAction(option)
@@ -121,6 +123,7 @@ struct PersonalizationContentView: View {
                             .accessibilityIdentifier("personalization.restore.\(option.name)")
                     }
                     .accessibilityElement(children: .combine)
+                    .confirmationRow(option.name)
                     // An archived word can go for good too; the swipe's twin is in the long-press menu (AX-M).
                     .swipeActions(edge: .trailing, allowsFullSwipe: false) { deleteAction(option) }
                     .contextMenu { deleteAction(option, place: .menu) }
