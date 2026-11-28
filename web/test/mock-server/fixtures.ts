@@ -107,6 +107,9 @@ function base(slug: string, inboxKey: InboxKey, overrides: Partial<WireProfile> 
   };
 }
 
+/** WEB-1 / D109: her own photo as the app publishes it (a small square JPEG data URI, no metadata). */
+export const PHOTO = 'data:image/jpeg;base64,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';
+
 function withoutWhatsApp(profile: WireProfile): WireProfile {
   return Object.fromEntries(Object.entries(profile).filter(([key]) => key !== 'whatsappE164')) as unknown as WireProfile;
 }
@@ -116,6 +119,22 @@ export function scenarios(): Scenario[] {
   return [
     { slug: 'maria', profile: (key) => base('maria', key), knownClients: known, noShow: {} },
     { slug: 'maria-place', profile: (key) => base('maria-place', key), knownClients: known, noShow: {}, place: { location: PLACE, visibility: 'confirmed' } },
+    { slug: 'maria-photo', profile: (key) => base('maria-photo', key, { photo: PHOTO }), knownClients: known, noShow: {} },
+    // D108 / D109: from eight services Bk-2 offers a search.
+    {
+      slug: 'maria-many',
+      profile: (key) => base('maria-many', key, {
+        services: [
+          ...base('maria-many', key).services,
+          { id: 'laser', name: 'Depilação a laser', durationMinutes: 30, price: { display: 'show', amount: 90 } },
+          { id: 'brows', name: 'Design de sobrancelhas', durationMinutes: 45, price: { display: 'show', amount: 60 } },
+          { id: 'skin', name: 'Limpeza de pele', durationMinutes: 60, price: { display: 'show', amount: 110 } },
+          { id: 'peel', name: 'Peeling químico', durationMinutes: 50, price: { display: 'show', amount: 150 } },
+        ],
+      }),
+      knownClients: known,
+      noShow: {},
+    },
     {
       slug: 'maria-place-public',
       profile: (key) => base('maria-place-public', key, { location: PLACE }),

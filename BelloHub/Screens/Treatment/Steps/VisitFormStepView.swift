@@ -109,7 +109,7 @@ struct VisitFormStepView: View {
         Button { viewModel.startListening() } label: {
             Label { Text("visitForm.dictate") } icon: { Image(icon: .mic) }
         }
-        .buttonStyle(.belloChip(selected: false))
+        .buttonStyle(.belloSecondary)
         .accessibilityIdentifier("treatmentFlow.register.voiceButton")
     }
 
@@ -170,7 +170,7 @@ struct VisitFormStepView: View {
             Button(action: viewModel.applyLastVisit) {
                 Label { Text(lastVisitTitle) } icon: { Image(icon: .repeatArrows) }
             }
-            .buttonStyle(.belloChip(selected: false))
+            .buttonStyle(.belloSecondary)
             .accessibilityIdentifier("treatmentFlow.form.sameAsLastButton")
             Text("treatmentFlow.form.sameAsLast.hint").font(Typography.footnote).foregroundStyle(Palette.ink2)
         }

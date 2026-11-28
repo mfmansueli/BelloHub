@@ -173,9 +173,9 @@ export function YouStep({ profile }: { profile: PublicProfile }): JSX.Element | 
 
       <p class="foot-note">
         {t('bk5.privacy', { name: profile.displayName })}{' '}
-        <button type="button" class="link-button" onClick={() => { setNoticeOpen(true); }} data-testid="notice-open">
+        <Button variant="link" onClick={() => { setNoticeOpen(true); }} testId="notice-open">
           {t('legal.noticeLink')}
-        </button>
+        </Button>
       </p>
       <Sheet open={noticeOpen} onClose={() => { setNoticeOpen(false); }} title={t('legal.noticeLink')} testId="notice-sheet">
         <LegalDocumentView document="client-notice" professionalName={profile.displayName} />

@@ -138,6 +138,15 @@ final class ClientMessageViewModel {
         )
     }
 
+    /// The Quick replies editor opened from the list closed: her replies are read again, and the one she just saved
+    /// (not among `before`) is chosen, which writes it in the text. A reply that needs a visit is not offered here,
+    /// so it is not chosen either.
+    func adoptNewReply(since before: Set<UUID>) {
+        guard case .general = request.kind else { return }
+        replies = ClientMessageComposer.repliesWithoutVisit(setup.quickReplies)
+        if let added = QuickReplyChoice.newReply(in: replies, before: before) { select(added) }
+    }
+
     /// The pause shows on this sheet: the kinds that would carry her booking page. The health form carries the
     /// client's own link, which a pause does not close.
     var showsPause: Bool {

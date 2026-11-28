@@ -30,6 +30,17 @@ describe('focus ring', () => {
     expect(width).toBeGreaterThanOrEqual(2);
   });
 
+  it('a field shows focus on its own border (rose-text, 2 px), with no second ring around it', () => {
+    const components = css('components.css');
+    const rule = /\.input:focus, \.textarea:focus, \.select:focus \{([^}]*)\}/.exec(components)?.[1] ?? '';
+    expect(rule).toMatch(/outline:\s*none/);
+    expect(rule).toMatch(/border-color:\s*var\(--focus\)/);
+    expect(rule).toMatch(/box-shadow:\s*inset 0 0 0 0\.5px var\(--focus\)/);
+    // 1.5 px border + 0.5 px inset = 2 px; forced colours get the system outline instead.
+    expect(components).toMatch(/\.input, \.textarea, \.select \{[^}]*border:\s*1\.5px solid/);
+    expect(components).toMatch(/forced-colors[\s\S]*\.input:focus, \.textarea:focus, \.select:focus \{\s*outline:\s*2px solid Highlight/);
+  });
+
   it('turns to the hero ink on the graphite hero', () => {
     expect(css('components.css')).toMatch(/\.hero\s*\{\s*--focus:\s*var\(--hero-ink\)/);
   });

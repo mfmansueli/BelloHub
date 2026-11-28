@@ -4,7 +4,7 @@
 
 import type { JSX } from 'preact';
 
-import { Link } from '../../components/Button';
+import { LinkButton } from '../../components/Button';
 import { useI18n, useT } from '../../i18n';
 import { hasLegal } from '../../legal';
 import type { LocaleId } from '../../lib/locales';
@@ -31,9 +31,9 @@ export function InfoLinks({ current }: { current?: InfoPage }): JSX.Element {
   return (
     <nav class="center" aria-label={t('info.nav.label')} data-testid="info-links">
       {PAGES.filter(({ page }) => page !== current && offersInfoPage(page, locale)).map(({ page, key }) => (
-        <Link key={page} to={{ kind: page }} class="link-button" testId={`info-link-${page}`}>
+        <LinkButton key={page} to={{ kind: page }} variant="link" testId={`info-link-${page}`}>
           {t(key)}
-        </Link>
+        </LinkButton>
       ))}
     </nav>
   );

@@ -70,9 +70,10 @@ struct ImageIOPhotoProcessing: PhotoProcessing {
         return result
     }
 
-    /// The image with its longest side at most `side` pixels, upright. `kCGImageSourceCreateThumbnailWithTransform`
-    /// bakes the EXIF orientation into the pixels, so the orientation tag does not need to be written back.
-    private static func scaledImage(_ source: CGImageSource, side: Int) -> CGImage? {
+    /// The image with its longest side at most `side` pixels, upright (also the booking page photo's first step).
+    /// `kCGImageSourceCreateThumbnailWithTransform` bakes the EXIF orientation into the pixels, so the orientation tag
+    /// does not need to be written back.
+    static func scaledImage(_ source: CGImageSource, side: Int) -> CGImage? {
         let longest = longestSide(of: source) ?? side
         let options: [CFString: Any] = [
             kCGImageSourceCreateThumbnailFromImageAlways: true,
@@ -90,8 +91,9 @@ struct ImageIOPhotoProcessing: PhotoProcessing {
         return max(width, height)
     }
 
-    /// JPEG bytes of the bare pixels: the destination is given no metadata, only the compression quality.
-    private static func jpeg(_ image: CGImage, quality: Double) -> Data? {
+    /// JPEG bytes of the bare pixels: the destination is given no metadata, only the compression quality. Shared with
+    /// the booking page photo (`ImageIOPagePhotoEncoding`).
+    static func jpeg(_ image: CGImage, quality: Double) -> Data? {
         let data = NSMutableData()
         guard let destination = CGImageDestinationCreateWithData(data, UTType.jpeg.identifier as CFString, 1, nil)
         else { return nil }

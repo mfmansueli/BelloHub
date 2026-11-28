@@ -63,10 +63,10 @@ export function ReviewStep({ profile }: { profile: PublicProfile }): JSX.Element
           <p class="lead" data-testid="blocked-text">{t('bk10.blocked.text', { name: profile.firstName })}</p>
         </div>
         <div class="stack-sm">
-          <button type="button" class="btn btn-secondary" aria-expanded={why ? 'true' : 'false'} aria-controls="why" onClick={() => { setWhy((value) => !value); }} data-testid="why">
+          <Button variant="secondary" expanded={why} controls="why" onClick={() => { setWhy((value) => !value); }} testId="why">
             {t('bk10.why')}
             <Icon name="chevron" />
-          </button>
+          </Button>
           {why ? (
             <div id="why" class="well stack-sm" data-testid="why-text">
               {/* JOURNEY-20: missed appointments are named only when they are the cause (not when she stopped it by hand). */}

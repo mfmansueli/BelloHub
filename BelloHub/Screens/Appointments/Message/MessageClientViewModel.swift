@@ -167,6 +167,13 @@ final class MessageClientViewModel {
         outcome = nil
     }
 
+    /// The Quick replies editor opened from the list closed: her replies are read again, and the one she just saved
+    /// (not among `before`) is chosen. Nothing changes when she closed it without saving.
+    func adoptNewReply(since before: Set<UUID>) {
+        replies = setup.quickReplies
+        if let added = QuickReplyChoice.newReply(in: replies, before: before) { select(added) }
+    }
+
     func open() {
         Task { await openAsync() }
     }

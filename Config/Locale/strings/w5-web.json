@@ -1,0 +1,82 @@
+{
+ "languages": [
+  "en",
+  "pt-BR",
+  "pt-PT",
+  "es-MX",
+  "es",
+  "it",
+  "fr",
+  "de",
+  "tr",
+  "id",
+  "hi",
+  "ar"
+ ],
+ "strings": [
+  [
+   "bookingSettings.photo.section",
+   "Section title on the booking page settings (6.7), above the switch that shows her own avatar photo on her booking page (WEB-1, D109).",
+   "Your photo",
+   "Sua foto",
+   "A sua fotografia",
+   "Tu foto",
+   "Tu foto",
+   "La tua foto",
+   "Votre photo",
+   "Dein Foto",
+   "Fotoğrafınız",
+   "Fotomu",
+   "आपकी फ़ोटो",
+   "صورتك"
+  ],
+  [
+   "bookingSettings.photo.title",
+   "Switch on the booking page settings, on by default: her own avatar photo (the one she sets from her avatar) shows next to her name on her public booking page. Off: clients see her initials.",
+   "Show my photo on my booking page",
+   "Mostrar minha foto na página de agendamento",
+   "Mostrar a minha fotografia na página de marcações",
+   "Mostrar mi foto en mi página de reservas",
+   "Mostrar mi foto en mi página de reservas",
+   "Mostra la mia foto nella pagina di prenotazione",
+   "Afficher ma photo sur ma page de réservation",
+   "Mein Foto auf meiner Buchungsseite anzeigen",
+   "Fotoğrafımı randevu sayfamda göster",
+   "Tampilkan fotoku di halaman pemesanan",
+   "मेरी फ़ोटो मेरे बुकिंग पेज पर दिखाएँ",
+   "إظهار صورتي في صفحة الحجز"
+  ],
+  [
+   "bookingSettings.photo.subtitle",
+   "Line under 'Show my photo on my booking page': which photo it is and what clients see without one.",
+   "Clients see your profile photo. Without one, they see your initials.",
+   "Os clientes veem sua foto de perfil. Sem foto, veem suas iniciais.",
+   "Os clientes veem a sua fotografia de perfil. Sem fotografia, veem as suas iniciais.",
+   "Tus clientes ven tu foto de perfil. Sin foto, ven tus iniciales.",
+   "Tus clientes ven tu foto de perfil. Sin foto, ven tus iniciales.",
+   "I clienti vedono la tua foto profilo. Senza foto, vedono le tue iniziali.",
+   "Vos clients voient votre photo de profil. Sans photo, ils voient vos initiales.",
+   "Deine Kundschaft sieht dein Profilfoto. Ohne Foto sieht sie deine Initialen.",
+   "Müşterileriniz profil fotoğrafınızı görür. Fotoğraf yoksa baş harflerinizi görür.",
+   "Klien melihat foto profilmu. Tanpa foto, mereka melihat inisialmu.",
+   "क्लाइंट आपकी प्रोफ़ाइल फ़ोटो देखते हैं। फ़ोटो न हो तो आपके नाम के पहले अक्षर दिखते हैं।",
+   "يرى العملاء صورة ملفك الشخصي. وإن لم توجد، يرون الأحرف الأولى من اسمك."
+  ],
+  [
+   "account.photo.onPage",
+   "One footnote line under her photo circle in Account, shown only while 'Show my photo on my booking page' is on in the booking page settings: the photo she sets in this circle also shows on her public booking page (WEB-1, D109).",
+   "This photo also shows on your booking page.",
+   "Esta foto também aparece na sua página de agendamento.",
+   "Esta fotografia também aparece na sua página de marcações.",
+   "Esta foto también aparece en tu página de reservas.",
+   "Esta foto también aparece en tu página de reservas.",
+   "Questa foto compare anche nella tua pagina di prenotazione.",
+   "Cette photo apparaît aussi sur votre page de réservation.",
+   "Dieses Foto erscheint auch auf deiner Buchungsseite.",
+   "Bu fotoğraf randevu sayfanızda da görünür.",
+   "Foto ini juga tampil di halaman pemesananmu.",
+   "यह फ़ोटो आपके बुकिंग पेज पर भी दिखती है।",
+   "تظهر هذه الصورة أيضًا في صفحة الحجز."
+  ]
+ ]
+}

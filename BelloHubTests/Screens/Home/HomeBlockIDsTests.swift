@@ -77,4 +77,40 @@ struct HomeBlockIDsTests {
 
         #expect(change == .init(inserted: 0, removed: 1, isReorder: false))
     }
+
+    // MARK: - Caps (D110)
+
+    @Test("A capped card shows its first rows and adds See all only when rows are left out")
+    func capping() {
+        #expect(HomeBlockIDs.shown([1, 2, 3, 4, 5], limit: 3) == [1, 2, 3])
+        #expect(HomeBlockIDs.shown([1, 2], limit: 3) == [1, 2])
+        #expect(!HomeBlockIDs.showsSeeAll(count: 3, limit: 3))
+        #expect(HomeBlockIDs.showsSeeAll(count: 4, limit: 3))
+        #expect(HomeBlockIDs.pendingShown == 3 && HomeBlockIDs.restShown == 3)
+    }
+
+    @Test("Today lists three pending lines, then See all")
+    func pendingCapped() {
+        let pending = HomePending(items: [
+            .bookingRequests(count: 1), .waitlist(count: 2), .reminders(count: 3), .unfinishedVisits(count: 1)
+        ])
+
+        let ids = HomeBlockIDs.make(digest: digest([], clients: []), pending: pending, reachOut: noReachOut)
+
+        #expect(ids == ["empty", "today.bookingRequests", "today.waitlist", "today.reminders", "today.seeAll"])
+    }
+
+    @Test("The rest of today lists three visits, then See all")
+    func restCapped() {
+        let ana = makeClient(name: "Ana Costa")
+        let hours = ["13:00", "14:00", "15:00", "16:00", "17:00"]
+        let visits = hours.map { makeVisit(clientID: ana.id, start: TestClock.date("2026-10-01 \($0)")) }
+
+        let ids = HomeBlockIDs.make(digest: digest(visits, clients: [ana]), pending: noPending, reachOut: noReachOut)
+
+        let rest = ids.filter { $0.hasPrefix("rest.") }
+        #expect(rest.count == HomeBlockIDs.restShown + 1)
+        #expect(rest.last == "rest.seeAll")
+        #expect(rest.dropLast() == visits.dropFirst().prefix(3).map { "rest.\($0.id.uuidString)" })
+    }
 }

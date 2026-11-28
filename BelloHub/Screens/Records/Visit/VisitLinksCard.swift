@@ -40,7 +40,7 @@ struct VisitLinksCard: View {
             Button(action: onReportIncident) {
                 Label { Text("visitDetail.incidents.add") } icon: { Image(icon: .alert) }
             }
-            .buttonStyle(.belloChip(selected: false))
+            .buttonStyle(.belloSecondary)
             .accessibilityIdentifier("visitDetail.reportIncident")
             if !documents.isEmpty {
                 Text("visitDetail.documents")

@@ -87,18 +87,28 @@ struct WorkplaceView: View {
         }
     }
 
+    /// About 250 countries (D108): a row that pushes the searchable list, her business region first.
     private var countryRow: some View {
-        MenuRow(
-            title: "workplace.country", selection: $viewModel.countryCode,
-            value: WorkplaceCountries.name(viewModel.countryCode, locale: locale)
+        ChoiceLink(
+            title: LocalizedStringResource("workplace.country"),
+            value: WorkplaceCountries.name(viewModel.countryCode, locale: locale),
+            identifier: "workplace.countryPicker"
         ) {
-            ForEach(countries, id: \.self) { code in
-                Text(verbatim: WorkplaceCountries.name(code, locale: locale)).tag(code)
-            }
+            countryList
         }
-        .accessibilityIdentifier("workplace.countryPicker")
-        .padding(.horizontal, Spacing.md)
         .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
+    }
+
+    private var countryList: some View {
+        ChoiceListView(
+            title: LocalizedStringResource("workplace.country"),
+            options: countries.map { ChoiceOption(id: $0, title: WorkplaceCountries.name($0, locale: locale)) },
+            selection: .single(Binding(
+                get: { viewModel.countryCode },
+                set: { code in if let code { viewModel.countryCode = code } }
+            )),
+            idPrefix: "workplace.country"
+        )
     }
 
     private var visibilitySection: some View {

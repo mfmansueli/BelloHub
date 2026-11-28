@@ -112,7 +112,7 @@ struct BlockTimeContent: View {
                 SectionHeader(title: "blockTime.section.reason")
                 Text("blockTime.reason.private")
                     .font(Typography.meta).foregroundStyle(Palette.ink2).padding(.bottom, Spacing.sm)
-                reasonChips
+                reasonMenu
                 if !viewModel.affectedVisits.isEmpty {
                     BlockTimeVisitsSection(viewModel: viewModel, formatters: formatters)
                 }
@@ -192,18 +192,23 @@ struct BlockTimeContent: View {
         .accessibilityIdentifier(identifier)
     }
 
-    private var reasonChips: some View {
-        FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm, wrapsLongChildren: true) {
+    /// Six fixed reasons, optional: the native menu on one row (D108), "None" first so a reason can be taken back.
+    private var reasonMenu: some View {
+        MenuRow(
+            title: "blockTime.section.reason", selection: $viewModel.reason, value: reasonValue, showsTitle: false
+        ) {
+            Text("choice.none").tag(BlockReason?.none)
             ForEach(BlockReason.allCases) { option in
-                let selected = viewModel.reason == option
-                Button { viewModel.reason = selected ? nil : option } label: {
-                    Text(spoken: option.title, locale: locale)
-                }
-                .buttonStyle(.belloChip(selected: selected))
-                .accessibilityAddTraits(selected ? .isSelected : [])
-                .accessibilityIdentifier("blockTime.reason.\(option.rawValue)")
+                Text(option.title.localized(in: locale)).tag(BlockReason?.some(option))
             }
         }
+        .padding(.horizontal, Spacing.md)
+        .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
+        .accessibilityIdentifier("blockTime.reasonMenu")
+    }
+
+    private var reasonValue: String {
+        (viewModel.reason?.title ?? LocalizedStringResource("choice.none", defaultValue: "None")).resolved(in: locale)
     }
 
     private var saveBar: some View {
@@ -250,7 +255,7 @@ struct BlockTimeContent: View {
         ), locale: locale)
     }
 
-    /// A block opened to change shows its reason chip again: the text was stored in her words, so it is matched back.
+    /// A block opened to change shows its reason again: the text was stored in her words, so it is matched back.
     private func adoptReason() {
         guard viewModel.reason == nil, let stored = viewModel.editing?.reason else { return }
         viewModel.reason = BlockReason.allCases.first { String(localized: $0.title.localized(in: locale)) == stored }

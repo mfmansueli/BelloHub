@@ -136,33 +136,43 @@ struct IncidentContentView: View {
         )
     }
 
-    /// The visit the note belongs to. "No visit" is a real choice: a reaction can be reported by phone days later.
+    /// The visit the note belongs to (D108: a row that pushes her visits of this client). "No visit" is a real
+    /// choice: a reaction can be reported by phone days later.
     private var visit: some View {
-        MenuRow(
-            title: "incident.visit", selection: $viewModel.draft.recordID, value: chosenVisit,
-            titleFont: Typography.body
+        ChoiceLink(
+            title: LocalizedStringResource("incident.visit"), value: chosenVisit,
+            placeholder: LocalizedStringResource("incident.visit.none"), identifier: "incident.visitPicker"
         ) {
-            Text("incident.visit.none").tag(UUID?.none)
-            ForEach(viewModel.visits) { record in
-                Text(verbatim: visitTitle(record)).tag(UUID?.some(record.id))
-            }
+            visitList
         }
-        .accessibilityIdentifier("incident.visitPicker")
+        .belloCard(cornerRadius: Radius.tile)
     }
 
-    /// The chosen visit as the menu lists it, or "No visit".
-    private var chosenVisit: String {
-        guard let record = viewModel.visits.first(where: { $0.id == viewModel.draft.recordID }) else {
-            return LocalizedStringResource("incident.visit.none").resolved(in: locale)
-        }
-        return visitTitle(record)
+    private var visitList: some View {
+        ChoiceListView(
+            title: LocalizedStringResource("incident.visit"),
+            options: viewModel.visits.map {
+                ChoiceOption(id: $0.id, title: $0.serviceName, subtitle: visitDay($0))
+            },
+            selection: .single($viewModel.draft.recordID),
+            idPrefix: "incident.visit",
+            noneTitle: LocalizedStringResource("incident.visit.none").resolved(in: locale)
+        )
+    }
+
+    /// The chosen visit as the list shows it; nil reads "No visit".
+    private var chosenVisit: String? {
+        viewModel.visits.first { $0.id == viewModel.draft.recordID }.map(visitTitle)
     }
 
     private func visitTitle(_ record: TreatmentRecord) -> String {
-        // The visit day when she noted one, else the day it was written.
-        let day = record.performedAt ?? record.createdAt
-        let date = day.formatted(Date.FormatStyle(date: .abbreviated, time: .omitted).locale(locale))
-        return "\(record.serviceName) · \(date)"
+        "\(record.serviceName) · \(visitDay(record))"
+    }
+
+    /// The visit day when she noted one, else the day it was written.
+    private func visitDay(_ record: TreatmentRecord) -> String {
+        (record.performedAt ?? record.createdAt)
+            .formatted(Date.FormatStyle(date: .abbreviated, time: .omitted).locale(locale))
     }
 
     private var followUp: some View {

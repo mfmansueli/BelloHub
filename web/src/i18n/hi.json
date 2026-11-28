@@ -62,6 +62,8 @@
     "other": "+{count} साथी"
   },
   "bk2.guests.title": "कितने लोग आ रहे हैं?",
+  "bk2.noMatch": "“{query}” से मेल खाती कोई सेवा नहीं मिली।",
+  "bk2.search": "सेवाएँ खोजें",
   "bk2.pick": "आगे बढ़ने के लिए एक सेवा चुनें।",
   "bk2.pickError": "पहले एक सेवा चुनें।",
   "bk2.title": "एक सेवा चुनें",
@@ -333,6 +335,7 @@
   "cl6.messageResched": "समय बदलने के लिए {name} को संदेश भेजें",
   "cl6.reason.changed": "मेरा मन बदल गया",
   "cl6.reason.conflict": "समय का टकराव",
+  "cl6.reason.none": "बताना नहीं चाहेंगे",
   "cl6.reason.other": "अन्य",
   "cl6.reason.unwell": "तबीयत ठीक नहीं है",
   "cl6.rescheduleInstead": "इसके बजाय समय बदलें",

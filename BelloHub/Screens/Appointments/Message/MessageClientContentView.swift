@@ -5,7 +5,8 @@
 
 import SwiftUI
 
-/// The body of 3.6: her quick replies, the one she picked filled in for this visit, and the button that opens the chat.
+/// The body of 3.6: the quick reply she picked (a row that pushes the list of them), filled in for this visit, and the
+/// button that opens the chat.
 /// She always reads the text before it opens (D14: the app never sends by itself).
 struct MessageClientContentView: View {
     @State private var viewModel: MessageClientViewModel
@@ -92,18 +93,12 @@ struct MessageClientContentView: View {
         .safeAreaInset(edge: .bottom) { openButton }
     }
 
+    /// Her replies grow, so one row that pushes their list (D108); the text, filled in, stays on the sheet below.
     private var replies: some View {
-        VStack(alignment: .leading, spacing: Spacing.sm) {
-            Text("messageClient.replies")
-                .font(Typography.metaStrong).foregroundStyle(Palette.ink2)
-                .accessibilityAddTraits(.isHeader)
-            ForEach(viewModel.replies) { reply in
-                ChoiceCard(
-                    title: reply.title, isSelected: reply.id == viewModel.selectedID,
-                    identifier: "messageClient.reply.\(reply.id.uuidString)"
-                ) { viewModel.select(reply) }
-            }
-        }
+        QuickReplyPicker(
+            replies: viewModel.replies, selectedID: viewModel.selectedID, idPrefix: "messageClient",
+            onSelect: viewModel.select, onClosedEditor: viewModel.adoptNewReply(since:)
+        )
     }
 
     @ViewBuilder

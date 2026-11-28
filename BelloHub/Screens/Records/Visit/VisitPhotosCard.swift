@@ -37,13 +37,13 @@ struct VisitPhotosCard: View {
                 Button(action: onAdd) {
                     Label { Text("visitDetail.photos.add") } icon: { Image(icon: .camera) }
                 }
-                .buttonStyle(.belloChip(selected: false))
+                .buttonStyle(.belloSecondary)
                 .accessibilityIdentifier("visitDetail.addPhoto")
                 if let pair = PhotoComparisonRules.pairs(photos).first {
                     Button { onCompare(pair.before, pair.after) } label: {
                         Label { Text("visitDetail.photos.compare") } icon: { Image(icon: .compare) }
                     }
-                    .buttonStyle(.belloChip(selected: false))
+                    .buttonStyle(.belloSecondary)
                     .accessibilityIdentifier("visitDetail.comparePhotos")
                 }
             }

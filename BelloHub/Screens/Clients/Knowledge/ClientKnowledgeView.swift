@@ -8,7 +8,8 @@ import SwiftUI
 /// 4.4 ClientKnowledge. What she wants to remember about a client, in her own words: the private "important to know"
 /// note and four lists (allergies, sensitivities, preferences, recurring requests). A native `List` held in edit mode,
 /// so removing and reordering entries are the system's own controls, always on screen and spoken by VoiceOver. Each
-/// entry is its own text field, so a typo is fixed in place (CLI-17); an entry emptied is dropped on Done.
+/// entry is its own text field, so a typo is fixed in place (CLI-17); an entry emptied is dropped on Done. Under each
+/// list, "From your list" pushes her saved words to tick, "New …" first (D108, `KnowledgeChoiceList`).
 /// Nothing is saved until Done.
 ///
 /// Pushed on the Clients stack with its back button replaced by Cancel, which asks before throwing changes away.
@@ -17,8 +18,8 @@ struct ClientKnowledgeView: View {
 
     @State private var viewModel: ClientKnowledgeViewModel
     @State private var confirmsDiscard = false
-    /// The list whose "+ Add" sheet is open.
-    @State private var addingTo: KnowledgeSection?
+    /// The list whose saved words are pushed (D108).
+    @State private var choosing: KnowledgeSection?
     @Environment(OptionCatalogService.self) private var options: OptionCatalogService?
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
@@ -56,12 +57,9 @@ struct ClientKnowledgeView: View {
             }
             .task { await viewModel.load() }
             .task { await options?.loadIfNeeded() }
-            .sheet(item: $addingTo) { section in
-                OptionAddSheet(title: Text(section.title), existing: options?.names(in: section.optionContext) ?? [],
-                               canSave: options != nil) { name, save in
-                    viewModel.add(name, to: section)
-                    if save, let options { viewModel.saveOption(name, to: section.optionContext, in: options) }
-                }
+            .navigationDestination(item: $choosing) { section in
+                // The lists above are held in edit mode; the pushed list is a plain list of rows to tick.
+                choiceList(for: section).environment(\.editMode, .constant(.inactive))
             }
             .confirmationDialog(
                 Text("clientForm.discard.title"), isPresented: $confirmsDiscard, titleVisibility: .visible
@@ -135,6 +133,7 @@ struct ClientKnowledgeView: View {
                 Section {
                     entries(of: section)
                     addRow(for: section)
+                    pickRow(for: section)
                 } header: {
                     header(section.title)
                 } footer: {
@@ -193,11 +192,12 @@ struct ClientKnowledgeView: View {
                 .autocorrectionDisabled()
                 .frame(minHeight: Spacing.touchTarget)
                 .accessibilityIdentifier("clientKnowledge.addField.\(section.rawValue)")
+                // An action, not a choice (D108 rule 7): the secondary button, as wide as its word.
                 Button { viewModel.add(to: section) } label: { Text("clients.add") }
-                    .buttonStyle(.belloChip(selected: true))
+                    .buttonStyle(.belloSecondary)
+                    .fixedSize(horizontal: true, vertical: false)
                     .accessibilityIdentifier("clientKnowledge.addButton.\(section.rawValue)")
             }
-            savedOptions(for: section)
             if viewModel.duplicateIn == section {
                 Text("clientKnowledge.duplicate").font(Typography.footnote).foregroundStyle(Palette.coralText)
             }
@@ -208,18 +208,39 @@ struct ClientKnowledgeView: View {
         .moveDisabled(true)
     }
 
-    /// Her saved words for this list that the client does not have yet, one tap away, and "+ Add".
-    private func savedOptions(for section: KnowledgeSection) -> some View {
-        let saved = (options?.names(in: section.optionContext) ?? []).filter { viewModel.offers($0, in: section) }
-        return FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm, wrapsLongChildren: true) {
-            ForEach(saved, id: \.self) { name in
-                Button { viewModel.add(name, to: section) } label: { Text(verbatim: name) }
-                    .buttonStyle(.belloChip(selected: false))
-                    .accessibilityIdentifier("clientKnowledge.option.\(section.rawValue).\(name)")
-            }
-            AddOptionChip(identifier: "clientKnowledge.addOption.\(section.rawValue)") { addingTo = section }
+    /// "From your list": the client's entries in short ("Latex + Nickel", "3 entries") and the chevron; it pushes her
+    /// saved words for this list (D108). A button that pushes, not a `NavigationLink`: a link row does not answer
+    /// while the list is held in edit mode.
+    private func pickRow(for section: KnowledgeSection) -> some View {
+        let value = ChoiceSummary.make(viewModel.entries(in: section)).text(locale: locale) { count in
+            LocalizedStringResource("clientKnowledge.pick.count", defaultValue: "\(count) entries")
         }
-        .padding(.vertical, Spacing.xs)
+        let none = LocalizedStringResource("choice.none", defaultValue: "None")
+        return Button { choosing = section } label: {
+            ChoiceRow(title: Self.pickTitle, value: value, placeholder: none, padsEdges: false) { EmptyView() }
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(Text(verbatim: SpokenLabel.join(
+            [Self.pickTitle.resolved(in: locale), value ?? none.resolved(in: locale)], locale: locale
+        )))
+        .accessibilityIdentifier("clientKnowledge.pick.\(section.rawValue)")
+        .listRowBackground(Palette.surface)
+        .deleteDisabled(true)
+        .moveDisabled(true)
+    }
+
+    private static let pickTitle = LocalizedStringResource("clientKnowledge.pick.title", defaultValue: "From your list")
+
+    private func choiceList(for section: KnowledgeSection) -> some View {
+        let saved = options?.names(in: section.optionContext) ?? []
+        return KnowledgeChoiceList(
+            section: section, entries: viewModel.entries(in: section), saved: saved, canSave: options != nil,
+            onChoose: { viewModel.choose($0, among: $1, in: section) },
+            onAdd: { name, save in
+                viewModel.add(name, to: section)
+                if save, let options { viewModel.saveOption(name, to: section.optionContext, in: options) }
+            }
+        )
     }
 
     private func header(_ key: LocalizedStringKey) -> some View {
