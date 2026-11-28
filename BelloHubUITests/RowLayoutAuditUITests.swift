@@ -47,6 +47,14 @@ final class RowLayoutAuditUITests: XCTestCase {
         languageRegion(app, "pt-BR-AX3")
     }
 
+    /// Arabic: the choice and menu rows mirror (the title at the right, the value and the chevron at the left, the
+    /// chevron pointing left). Saved as screenshots only: the clipped-text audit reads Arabic with Latin metrics.
+    func testLanguageRegionRowsMirrorInArabic() throws {
+        let app = XCUIApplication.launchedForUITests(locale: "ar", arguments: ["-uiSeed", "onboarded", "-uiHome"])
+        XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 10), "ar home")
+        languageRegion(app, "ar")
+    }
+
     // MARK: - Screens
 
     private func weekGlance(_ app: XCUIApplication, _ locale: String) {
@@ -95,8 +103,8 @@ final class RowLayoutAuditUITests: XCTestCase {
         }
     }
 
-    /// Language and region: the region, currency, time zone and client-term menus (`MenuRow`), each value beside its
-    /// label only while both fit whole.
+    /// Language and region: the region, app language and page language rows (`ChoiceRow`), the currency, time zone
+    /// and client-term menus (`MenuRow`), each value beside its label only while both fit whole.
     private func languageRegion(_ app: XCUIApplication, _ locale: String) {
         app.tab(4).tap()
         let account = app.buttons["more.accountRow"]
@@ -121,6 +129,7 @@ final class RowLayoutAuditUITests: XCTestCase {
     /// not measured here (the audit reads their fallback fonts with Latin metrics, see LocalizationScreenshotUITests).
     private func check(_ app: XCUIApplication, _ locale: String, _ screen: String) {
         save(app, "\(locale)-\(screen)")
+        guard !locale.hasPrefix("ar") else { return }
         try? app.performAccessibilityAudit(for: [.textClipped]) { issue in
             guard let element = issue.element else { return true }
             let editors: [XCUIElement.ElementType] = [.textView, .textField, .searchField]

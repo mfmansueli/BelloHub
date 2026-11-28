@@ -255,7 +255,7 @@ Generic, no business rules, in `DesignSystem/Components/` (and `Styles/`, `Backg
 | `InlineNotice` | `.safety` (coral), `.info` (sage), `.warning` (amber) |
 | `Skeleton`, `OfflineBanner`, `FooterNote`, `SuccessSeal` | See Motion for the seal |
 | `MenuRow` (`Screens/Shared/Fields`, w5-axf2; it reads `SpokenLabel`) | A native menu picker whose whole row is the button: title (`bodyStrong` `ink` by default), the chosen value (`body` `roseText`, or `bodyStrong` `ink` when `showsTitle` is off inside a `LabeledFieldRow`) and the up-down chevrons, at least 56 pt high; title and value share the line only while both fit whole, otherwise the value goes under the title, left-aligned (`LabelValueLayout`, ROW-1). Every label + menu pair uses it: a `.pickerStyle(.menu)` outside it fails the build (`check-ui-patterns.py` rule 4). The choices are the system menu with its check mark. Spoken and Voice Control name: the title, then the value as shown ("Lock after, 1 minute"). Every settings, record, import and treatment-flow menu uses it (`MenuPickerRow` too), never the system's 34 pt menu capsule (F2-09, F2-16, F2-18) |
-| `ChoiceLink` + `ChoiceRow` (`Screens/Shared/Choice`, D108) | The row of a choice made on its own screen: title (`bodyStrong` `ink`), the current choice (`body` `roseText`, or "Choose" / "None" in `ink2`) at the trailing end, the forward chevron (`ink3`, flips in RTL); `leading` takes the client's avatar. At least 56 pt (44 pt as `isListRow` inside a native `Form`, which draws its own chevron); at the accessibility sizes the value goes under the title. One element: "Client, Maria Silva, button" |
+| `ChoiceLink` + `ChoiceRow` (`Screens/Shared/Choice`, D108) | The row of a choice made on its own screen: title (`bodyStrong` `ink`), the current choice (`body` `roseText`, or "Choose" / "None" in `ink2`) at the trailing end, the forward chevron (`ink3`; `chevron.forward` already points the reading way, so the row does not flip it); `leading` takes the client's avatar. At least 56 pt (44 pt as `isListRow` inside a native `Form`, which draws its own chevron); title and value on `LabelValueLayout` (ROW-1, D110): side by side only while both fit whole on one line, otherwise the value under the title, in any language and at any text size. One element: "Client, Maria Silva, button" |
 | `ChoiceListView` (`Screens/Shared/Choice`, D108) | The list a `ChoiceLink` pushes: inset grouped `List` on `bg`, rows on `surface`; "New …" first (`AddRowLabel`), an optional "None" row, each option with an optional line under it and the avatar for clients; the chosen ones in `bodyStrong` with a `roseText` check mark and the selected trait. System search from 8 options (`ChoiceSearch`), `ContentUnavailableView.search` when nothing matches; loading, error and empty (with the add action) from `ScreenStateView` |
 | `AddRowLabel` | The "+ New …" row that ends a list (Services, Add-ons, Products, Tags, Credentials, Record fields, Quick replies, Availability, the calendar): plus and title in `bodyStrong` `roseText`, 56 pt, the whole row answers |
 | `BrandMark`, `BrandLockup` | The app icon itself, stacked from its own two layers (`BrandMarkRelief` and `BrandMarkFront` in the asset catalog, copies of `BelloHub.icon/Assets/Relief.png` and `Front.png`) over the icon's background (`BrandPalette`: orange `#E84A10` in light and dark, like the icon; ivory "b" `#FAF5EB`) in the rounded square of the icon mask. The 2026-10-11 icon (orange background, ivory "b" with a sage relief) replaced the earlier sage tile. Used on Locked (64 pt), the privacy cover (72 pt) and the lockup. The layers come from raster cut-outs of the approved reference, not vector files. The wordmark is the brand name, never localized, and always left-to-right |
@@ -320,7 +320,8 @@ Rules every pushed list follows:
   name, phone and tag (`ClientSearch`), the rest by title and the line under it, ignoring case and accents.
 - **States:** loading (skeleton rows), error with Try again, empty with the add action as the primary button.
 - **The row never clips:** `ChoiceRow` keeps the value beside the title only while each fits on one line; in any
-  language where they don't (and at the accessibility sizes) the value goes under the title and the row grows.
+  language where they don't (and at the accessibility sizes) the value goes under the title and the row grows
+  (`LabelValueLayout`, the rule every label + value row shares, Row text layout).
 
 Screens:
 
@@ -395,7 +396,8 @@ its zone). One rule for every row and card, in every language and at every text 
    only. The earlier manual flips in `FlowLayout`, `FittingRow` and `FittingGrid` mirrored twice and put
    Arabic chips at the left (ROW-1 tests in `FittingLayoutTests`, `ListRowContentTests`).
 
-Components: `ListRowContent` (rows), `LabelValueLayout` (pairs), `MenuRow`, `LabeledFieldRow`, `SectionHeader`.
+Components: `ListRowContent` (rows), `LabelValueLayout` (pairs), `MenuRow`, `ChoiceRow`, `LabeledFieldRow`,
+`SectionHeader`.
 `scripts/check-ui-patterns.py` fails the build on a `.pickerStyle(.menu)` beside a label (rule 4) and on a word after
 a `Spacer` beside text in an `HStack` outside the shared rows (rule 5). Regression tests: a long German badge beside
 a long name at 375 pt (default, AX3, AX5, Arabic), "Fuso horário do negócio", "Região do negócio" beside "Itália".

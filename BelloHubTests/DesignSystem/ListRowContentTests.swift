@@ -7,7 +7,7 @@
 import SwiftUI
 import Testing
 
-/// ROW-1 (D109): a row's word sits under its title, never squeezed beside it. The owner's case: "Primeira visita"
+/// ROW-1 (D110): a row's word sits under its title, never squeezed beside it. The owner's case: "Primeira visita"
 /// beside a long client name broke as "Pri / mei / ra / visi / ta". Rendered at 375 pt, the narrowest iPhone the app
 /// supports, with a long name and a long German badge.
 @MainActor

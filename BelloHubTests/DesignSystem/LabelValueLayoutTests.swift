@@ -7,7 +7,7 @@
 import SwiftUI
 import Testing
 
-/// ROW-1 (D109): a label and its value share a line only while both fit on it whole; otherwise the value goes under
+/// ROW-1 (D110): a label and its value share a line only while both fit on it whole; otherwise the value goes under
 /// the label at the same edge and the row grows. The owner's case: Language and region, "Fuso horário do negócio"
 /// beside "Horário Padrão da Europa Central", where both wrapped and the card cut the label's second line.
 @MainActor
