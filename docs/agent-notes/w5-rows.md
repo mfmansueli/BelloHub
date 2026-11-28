@@ -100,8 +100,10 @@ clean (exit 0).
 
 ## Verified (2026-11-28)
 
-Simulator runs through `scripts/test.sh` (a 402 pt wide iPhone; the unit tests measure at 375 pt), screenshots saved
-by the UI tests (`ROW_SHOTS_DIR`, `SCREENSHOT_DIR`).
+Simulator runs through `scripts/test.sh` (iPhone 17, 402 pt; the unit tests measure at 375 pt). Screenshots come from
+`ROW_SHOTS_DIR` / `SCREENSHOT_DIR` and the result bundles' kept attachments. The final run came after merging
+flow/w5-pick, flow/w5-qa and layout-tweaks (COPY-1): fast, then LanguageRegionRowsUITests, ServiceCategoryActionsUITests
+and RowLayoutAuditUITests, 5 of 5.
 
 | Item | How | Result |
 |---|---|---|
@@ -110,8 +112,8 @@ by the UI tests (`ROW_SHOTS_DIR`, `SCREENSHOT_DIR`).
 | Language and region: time zone row | pt-BR, de and pt-BR AX3 screenshots | Pass: "Fuso horário do negócio" / "Zeitzone des Geschäfts" whole, the zone under it; at AX3 the title's second line starts at the edge (it was indented before f119cd69) |
 | Language and region: client term menu, region sets ("Nachrichten / WhatsApp", "Datenschutzgesetz / LGPD"), currency | de screenshots | Pass: side by side on one line, both whole |
 | Language and region: region and language rows (`ChoiceLink` on `LabelValueLayout`, after the pick merge) | RowLayoutAuditUITests pt-BR, de, pt-BR AX3 and ar screenshots; LanguageRegionRowsUITests (Vision reads each row) | Pass: "Região do negócio / Brasil", "Região do negócio / Itália", "Region des Geschäfts / Brasilien" on one line; "Idiomas da página de agendamento" with "Português (Brasil) + English (US)" under it; at AX3 the value under the title; in Arabic the chevron points left. Before the merge the title wrapped beside the value |
-| Time zone, both paths | LanguageRegionRowsUITests: Brazil (pushed list, many zones) and Italy (menu, at most five) | QA_TZ |
-| Service category Edit and Delete (QA-1 item 5) | ServiceCategoryActionsUITests | QA_CAT |
+| Time zone, both paths | LanguageRegionRowsUITests: Brazil (pushed list, many zones) and Italy (menu, at most five) | Pass: on both paths the title is on one line and the zone is whole under it ("Horário Padrão de Brasília · Sao Paulo", "Horário da Europa Central · Rome"). Rerun after the layout-tweaks (COPY-1) merge: pass |
+| Service category Edit and Delete (QA-1 item 5) | ServiceCategoryActionsUITests | Pass: swipe Delete, long-press Edit and Delete on her own category "Oi" |
 | "Região do negócio" beside "Itália" on one line; "Fuso horário do negócio" stacked | LabelValueLayoutTests | Pass |
 | Services (badges, price, "Leistung hinzufügen") | de and pt-BR screenshots, clipped-text audit | Pass after f119cd69 (the audit flagged the add row's label; it now wraps instead of truncating) |
 | Record fields (toggles, "8 von 8 an" header) | de and pt-BR screenshots | Pass |
@@ -124,7 +126,7 @@ by the UI tests (`ROW_SHOTS_DIR`, `SCREENSHOT_DIR`).
 | Recovery key header, cancellation policy menu row | de screenshots | Pass: "Deine 12 Wörter / Mit Face ID anzeigen" and "Wie oft pro Termin / 2 Mal" each on one line |
 | Arabic mirroring | RowLayoutAuditUITests.testLanguageRegionRowsMirrorInArabic; LocalizationScreenshotUITests (ar client profile); RTL tests in FittingLayoutTests, ListRowContentTests, LabelValueLayoutTests | Pass: chips and buttons start at the right (the double flip is gone) |
 | check-ui-patterns rules 4 and 5 | probe file reported by both rules (exit 1), deleted, tree clean (exit 0) | Pass |
-| Unit tests and gates | `scripts/test.sh fast` after both merges | FAST_RESULT |
+| Unit tests and gates | `scripts/test.sh fast` after both merges | Pass: 3628 of 3628, every gate including check-strings --final and the one-line secondary-text test; no compiler or SwiftLint warning |
 | Zero warnings | build output of the test runs | Pass: no warning in the logs |
 
 Not verified: tr, id and hi on the simulator (unit tests cover de, pt-BR and ar only); AX5 on the simulator (unit
