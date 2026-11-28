@@ -153,6 +153,7 @@ final class CalendarUITests: XCTestCase {
         app.tapButton("newAppointment.services.doneButton")
 
         XCTAssertTrue(app.element("newAppointment.service.none").waitToVanish(timeout: 5))
+        app.swipeDown()
         app.choose("newAppointment.service.0", from: "newAppointment.serviceRow")
     }
 

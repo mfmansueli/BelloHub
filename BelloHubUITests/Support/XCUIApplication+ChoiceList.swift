@@ -17,6 +17,15 @@ extension XCUIApplication {
         XCTAssertTrue(buttons[link].waitToExist(timeout: 5), "back on the form", file: file, line: line)
     }
 
+    /// Types into the open list's system search, when the list is long enough to have one (8 options or more).
+    @MainActor
+    func searchList(_ text: String) {
+        let search = searchFields.firstMatch
+        guard search.waitToExist(timeout: 3) else { return }
+        search.tap()
+        search.typeText(text)
+    }
+
     /// Picks a segment of a segmented choice (`SegmentedChoiceRow`, rule 3 of D108) by its position: the system draws
     /// the segments and does not pass them identifiers.
     @MainActor
