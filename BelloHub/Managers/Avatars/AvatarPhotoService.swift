@@ -111,10 +111,16 @@ final class AvatarPhotoService {
     /// The full photo, scaled down to `maxPixelSide` on its longest side when given (a large circle), or as stored
     /// (the full-screen view). Not kept: the caller holds it while it is on screen.
     func image(for ownerID: UUID, maxPixelSide: CGFloat? = nil) async -> Image? {
-        guard versions[ownerID] != nil, let repository = vault.repository,
-              let data = try? await repository.avatarPhotoData(ownerID: ownerID)?.image else { return nil }
+        guard let data = await photoData(for: ownerID) else { return nil }
         let decoded = await Self.decode(data, maxPixelSide: maxPixelSide)
         return decoded.map { Image(uiImage: $0) }
+    }
+
+    /// The stored photo's bytes, decrypted into memory, for the Move and scale step that frames it again (PHOTO-2).
+    /// Not kept: the step holds them while it is open.
+    func photoData(for ownerID: UUID) async -> Data? {
+        guard versions[ownerID] != nil, let repository = vault.repository else { return nil }
+        return try? await repository.avatarPhotoData(ownerID: ownerID)?.image
     }
 
     // MARK: - Changing

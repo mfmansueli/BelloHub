@@ -130,6 +130,16 @@ struct AvatarPhotoServiceTests {
         #expect(service.thumbnail(for: owners[0]) != nil)
     }
 
+    @Test("The stored photo's bytes are read for framing it again; an owner with none has none")
+    func photoData() async throws {
+        let (service, _) = makeService()
+        let owner = UUID()
+        try await service.setPhoto(makeJPEG(side: 32), for: owner)
+
+        #expect(await service.photoData(for: owner) == makeJPEG(side: 32))
+        #expect(await service.photoData(for: UUID()) == nil)
+    }
+
     @Test("A large circle gets the full photo scaled to its size")
     func largeImage() async throws {
         let (service, _) = makeService()

@@ -6,10 +6,11 @@
 import SwiftUI
 import UIKit
 
-/// The system camera for an avatar photo (UIKit only through a representable, CLAUDE.md section 1), with the system's
-/// square crop. The photo comes back as JPEG bytes and goes straight to `AvatarPhotoService`; it is never written to
-/// the camera roll or a file (docs/05, "Photos pipeline"). The treatment flow keeps its own in-app camera: this one is
-/// the familiar Contacts-style capture, which fits a portrait and needs no screen of ours.
+/// The system camera for an avatar photo (UIKit only through a representable, CLAUDE.md section 1). The photo comes
+/// back as JPEG bytes, whole: the app's Move and scale step (`AvatarFramingView`, PHOTO-2) frames it next, as it frames
+/// a photo from the library, so the system's own square editing (`allowsEditing`) is off and the step is not done
+/// twice. It is never written to the camera roll or a file (docs/05, "Photos pipeline"). The treatment flow keeps its
+/// own in-app camera: this one is the familiar Contacts-style capture, which fits a portrait.
 struct CameraPhotoPicker: UIViewControllerRepresentable {
     /// Her own photo opens on the front camera; a client's on the back one.
     var prefersFrontCamera = false
@@ -25,7 +26,7 @@ struct CameraPhotoPicker: UIViewControllerRepresentable {
         let picker = UIImagePickerController()
         picker.sourceType = .camera
         picker.cameraCaptureMode = .photo
-        picker.allowsEditing = true
+        picker.allowsEditing = false
         if prefersFrontCamera, UIImagePickerController.isCameraDeviceAvailable(.front) {
             picker.cameraDevice = .front
         }
@@ -50,7 +51,7 @@ struct CameraPhotoPicker: UIViewControllerRepresentable {
             _ picker: UIImagePickerController,
             didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey: Any]
         ) {
-            let image = (info[.editedImage] ?? info[.originalImage]) as? UIImage
+            let image = info[.originalImage] as? UIImage
             onFinish(image?.jpegData(compressionQuality: 0.9))
         }
 
