@@ -50,6 +50,7 @@ struct ScreenPixels {
     private let bytes: [UInt8]
 
     /// `screenWidth` is the screen's width in points (`app.windows.firstMatch.frame.width`): it gives the scale.
+    @MainActor
     init?(_ screenshot: XCUIScreenshot, screenWidth: CGFloat) {
         guard let image = screenshot.image.cgImage, screenWidth > 0,
               let space = CGColorSpace(name: CGColorSpace.sRGB) else { return nil }

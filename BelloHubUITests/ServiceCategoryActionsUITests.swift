@@ -71,7 +71,8 @@ final class ServiceCategoryActionsUITests: XCTestCase {
         let target = field.exists ? field : alertField
         target.tap()
         target.typeText(name)
-        let add = app.buttons["serviceEditor.category.addButton"]
+        // The alert's Add button is reported twice (a button inside a button), so it is taken by its first match.
+        let add = app.buttons["serviceEditor.category.addButton"].firstMatch
         (add.exists ? add : app.alerts.buttons["Add"]).tap()
     }
 

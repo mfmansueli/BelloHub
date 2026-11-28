@@ -76,8 +76,11 @@ final class LanguageRegionRowsUITests: XCTestCase {
         let shot = keepScreenshot(app, named: "languageRegion-ptBR-\(name)")
         keepScreenshot(of: row, named: "languageRegion-ptBR-\(name)-row")
         let screen = app.windows.firstMatch.frame
-        let words = ScreenText.words(in: row.frame, of: shot, screenWidth: screen.width, languages: ["pt-BR"])
-        let reading = ChoiceRowReading(words: words, title: title, label: row.label, rowFrame: row.frame)
+        // The card's whole width at the element's height: the time zone menu's element is only its value (run 2 read
+        // 159 pt of it), while the title sits beside it on the same card.
+        let card = CGRect(x: screen.minX + 20, y: row.frame.minY, width: screen.width - 40, height: row.frame.height)
+        let words = ScreenText.words(in: card, of: shot, screenWidth: screen.width, languages: ["pt-BR"])
+        let reading = ChoiceRowReading(words: words, title: title, label: row.label, rowFrame: card)
         let note = "\(name) ('\(row.label)'): \(reading)"
         keepNote(note, named: "languageRegion-ptBR-\(name)-measures")
         XCTAssertTrue(row.frame.minX >= screen.minX && row.frame.maxX <= screen.maxX, "\(note)", file: file, line: line)

@@ -25,6 +25,7 @@ enum ScreenText {
 
     /// The words Vision reads inside `region` (screen points) of `screenshot`, in reading order (top to bottom, then
     /// leading to trailing). `languages` are Vision's ids (`"pt-BR"`, `"de-DE"`, `"en-US"`).
+    @MainActor
     static func words(
         in region: CGRect, of screenshot: XCUIScreenshot, screenWidth: CGFloat, languages: [String]
     ) -> [Word] {

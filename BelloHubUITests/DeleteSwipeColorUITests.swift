@@ -145,15 +145,22 @@ final class DeleteSwipeColorUITests: XCTestCase {
         app.tapButton(identifier)
     }
 
-    /// The red minus a list in edit mode puts before a row: the button on the row's line, before its text.
+    /// The red minus a list in edit mode puts before a row: the button on the row's line, before its text. The list
+    /// does not always expose it as a button (run 2 found none among the screen's buttons), so the tap then goes to
+    /// where it is drawn, 28 pt before the entry's text on the entry's line.
     private func tapEditModeMinus(beside entry: XCUIElement, in app: XCUIApplication) {
         let line = entry.frame
         let minus = app.buttons.allElementsBoundByIndex.first { button in
             let frame = button.frame
             return frame.maxX <= line.minX + 4 && abs(frame.midY - line.midY) < line.height / 2 && frame.width < 80
         }
-        keepNote("edit-mode minus: \(minus.map { "\($0.label) \($0.frame)" } ?? "none")", named: "minus")
-        minus?.tap()
+        let found = minus.map { "\($0.label) \($0.frame)" } ?? "not a button; tapped 28 pt before the entry \(line)"
+        keepNote("the swipe opened nothing; edit-mode minus: \(found)", named: "clientPreferences-minus")
+        if let minus {
+            minus.tap()
+        } else {
+            entry.coordinate(withNormalizedOffset: CGVector(dx: 0, dy: 0.5)).withOffset(CGVector(dx: -28, dy: 0)).tap()
+        }
     }
 
     /// The Delete button exists, sits still, and is filled with `SwipePalette.destructive` rather than near white. The
