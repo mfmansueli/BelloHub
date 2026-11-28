@@ -32,13 +32,13 @@ struct TimeZoneSection: View {
     private var link: some View {
         ChoiceLink(
             title: LocalizedStringResource("languageRegion.timeZone"),
-            value: TimeZoneLabel.text(selection, locale: locale),
+            value: label(selection),
             identifier: "languageRegion.timeZoneMenu"
         ) {
             ChoiceListView(
                 title: LocalizedStringResource("languageRegion.timeZone"),
                 options: options.map {
-                    ChoiceOption(id: $0, title: TimeZoneLabel.text($0, locale: locale), identifier: $0)
+                    ChoiceOption(id: $0, title: label($0), identifier: $0)
                 },
                 selection: .single(Binding(
                     get: { selection },
@@ -54,13 +54,18 @@ struct TimeZoneSection: View {
     private var menu: some View {
         MenuRow(
             title: "languageRegion.timeZone", selection: $selection,
-            value: TimeZoneLabel.text(selection, locale: locale)
+            value: label(selection)
         ) {
             ForEach(options, id: \.self) { identifier in
-                Text(verbatim: TimeZoneLabel.text(identifier, locale: locale)).tag(identifier)
+                Text(verbatim: label(identifier)).tag(identifier)
             }
         }
         .padding(.horizontal, Spacing.md)
         .accessibilityIdentifier("languageRegion.timeZoneMenu")
+    }
+
+    /// The zone in her language, with its city only when another zone on offer has the same name (SEG-1).
+    private func label(_ identifier: String) -> String {
+        TimeZoneLabel.text(identifier, among: options, locale: locale)
     }
 }

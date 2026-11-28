@@ -173,16 +173,14 @@ struct NoShowPolicyView: View {
 
     private var period: some View {
         SettingsSection(title: "noShowPolicy.period.section", subtitle: "noShowPolicy.period.footer") {
-            // Three short peers: the segmented control (D108).
-            Picker(
-                selection: Binding(get: { viewModel.policy.countingMonths }, set: viewModel.setCountingMonths)
-            ) {
-                ForEach(NoShowPolicy.countingMonthOptions, id: \.self) { months in
-                    Text(verbatim: monthsLabel(months)).tag(months)
-                }
-            } label: { Text("noShowPolicy.period.section") }
-            .pickerStyle(.segmented)
-            .accessibilityIdentifier("noShowPolicy.periodPicker")
+            // Three short peers: the segmented control while the words fit, else the menu row (D108, SEG-1); the
+            // section's title above names it.
+            SegmentedChoiceRow(
+                title: "noShowPolicy.period.section",
+                selection: Binding(get: { viewModel.policy.countingMonths }, set: viewModel.setCountingMonths),
+                options: NoShowPolicy.countingMonthOptions, label: { monthsLabel($0) },
+                identifier: "noShowPolicy.periodPicker", titleStyle: .header
+            )
         }
     }
 

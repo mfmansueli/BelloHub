@@ -50,12 +50,12 @@ final class CalendarAuditUITests: XCTestCase {
     }
 
     private func auditWeek(_ app: XCUIApplication, tag: String, largestText: Bool) throws {
-        let modes = app.segmentedControls["calendar.modePicker"]
-        XCTAssertTrue(modes.waitToExist(timeout: 5), "\(tag) mode picker")
+        XCTAssertNotNil(app.segmentedChoiceForm("calendar.modePicker"), "\(tag) mode picker")
         // The segments come in the picker's order (Day, Week) in every language: in Arabic Day is drawn on the right
         // but is still element 0. Swapping them for right-to-left left `ar` on the week after this step, so the
-        // reschedule step long-pressed a row of the week (docs/agent-notes/w4-calfix.md).
-        modes.buttons.element(boundBy: 1).tap()
+        // reschedule step long-pressed a row of the week (docs/agent-notes/w4-calfix.md). At the accessibility sizes
+        // the choice is the menu row, whose items come in the same order (SEG-1).
+        app.chooseSegment("calendar.modePicker", index: 1)
         // At accessibility sizes the week is a list of days, so today's visit may be below the fold.
         var scrolls = 0
         while !app.calendarVisits.firstMatch.waitToExist(timeout: 2), scrolls < 8 {
@@ -74,7 +74,7 @@ final class CalendarAuditUITests: XCTestCase {
             XCTAssertTrue(app.calendarVisits.firstMatch.waitToExist(timeout: 5), "\(tag) back on the week")
         }
         try audit(app, "\(tag) week")
-        modes.buttons.element(boundBy: 0).tap()
+        app.chooseSegment("calendar.modePicker", index: 0)
         XCTAssertTrue(app.element("calendar.modePicker").waitToExist(timeout: 5))
     }
 
@@ -127,9 +127,8 @@ final class CalendarAuditUITests: XCTestCase {
         app.tapButton("calendar.blockTimeButton")
         XCTAssertTrue(app.element("blockTime.saveButton").waitToExist(timeout: 5), "\(tag) block time")
         try audit(app, "\(tag) block time")
-        let scope = app.segmentedControls["blockTime.scopePicker"]
-        XCTAssertTrue(scope.waitToExist(timeout: 5), "\(tag) scope picker")
-        scope.buttons.element(boundBy: 1).tap()
+        XCTAssertNotNil(app.segmentedChoiceForm("blockTime.scopePicker"), "\(tag) scope picker")
+        app.chooseSegment("blockTime.scopePicker", index: 1)
         app.swipeUp()
         try audit(app, "\(tag) block time, lower half")
         app.tapButton("blockTime.cancelButton")

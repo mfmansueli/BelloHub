@@ -43,17 +43,21 @@ final class MotionUITests: XCTestCase {
         // Back again, then a tap on a day of the strip.
         app.tapButton("calendar.previousButton")
         XCTAssertTrue(waitUntil { self.selectedDayLabel(app) == first }, "the previous day did not come back")
-        let strip = app.elements(prefix: "calendar.stripDay.").allElementsBoundByIndex.last
+        // A day other than the selected one: on the strip's last day (a Saturday, with Sunday first) the last day
+        // of the strip is the selected one, and tapping it changes nothing.
+        let strip = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "identifier BEGINSWITH 'calendar.stripDay.' AND selected == false"))
+            .allElementsBoundByIndex.last
         strip?.tap()
         XCTAssertTrue(waitUntil { self.selectedDayLabel(app) != first }, "a day of the strip was not selected")
         XCTAssertNotEqual(second, nil)
 
         // Week and back: the week grid is the final state (its day-view button), and the day returns.
-        app.segmentedControls["calendar.modePicker"].buttons.element(boundBy: 1).tap()
+        app.chooseSegment("calendar.modePicker", index: 1)
         XCTAssertTrue(app.element("calendar.week.dayViewButton").waitToExist(timeout: 8), "no week grid")
         app.tapButton("calendar.nextButton")
         XCTAssertTrue(app.element("calendar.week.dayViewButton").waitToExist(timeout: 8), "the next week is empty")
-        app.segmentedControls["calendar.modePicker"].buttons.element(boundBy: 0).tap()
+        app.chooseSegment("calendar.modePicker", index: 0)
         let stripDay = app.elements(prefix: "calendar.stripDay.").firstMatch
         XCTAssertTrue(stripDay.waitToExist(timeout: 8), "no day strip")
     }

@@ -106,9 +106,7 @@ final class CalendarUITests: XCTestCase {
         let weekGlance = app.buttons["calendar.weekGlanceButton"]
         XCTAssertTrue(weekGlance.waitToExist(timeout: 5))
         XCTAssertFalse(weekGlance.label.isEmpty, "This week has no name")
-        let modes = app.segmentedControls["calendar.modePicker"]
-        XCTAssertTrue(modes.waitToExist(timeout: 5))
-        modes.buttons.element(boundBy: 1).tap()
+        app.chooseSegment("calendar.modePicker", index: 1)
         XCTAssertTrue(app.calendarVisits.firstMatch.waitToExist(timeout: 5), "the week has visits")
         // Half a point of slack: the frames come back in floating point (23.999...), as the audit's 1 pt allows.
         for block in app.calendarVisits.allElementsBoundByIndex where block.exists {

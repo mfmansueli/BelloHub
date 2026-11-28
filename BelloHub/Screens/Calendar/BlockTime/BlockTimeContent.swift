@@ -147,12 +147,12 @@ struct BlockTimeContent: View {
 
     private var scopeSection: some View {
         VStack(alignment: .leading, spacing: Spacing.row) {
-            Picker(selection: $viewModel.scope) {
-                Text("blockTime.scope.wholeDay").tag(BlockTimeViewModel.ScopeChoice.wholeDay)
-                Text("blockTime.scope.someHours").tag(BlockTimeViewModel.ScopeChoice.someHours)
-            } label: { Text("blockTime.section.how") }
-            .pickerStyle(.segmented)
-            .accessibilityIdentifier("blockTime.scopePicker")
+            // The section header above names it ("How long"), so neither form repeats it.
+            SegmentedChoiceRow(
+                title: "blockTime.section.how", selection: $viewModel.scope,
+                options: BlockTimeViewModel.ScopeChoice.allCases, label: { scopeTitle($0) },
+                identifier: "blockTime.scopePicker", titleStyle: .header
+            )
             if viewModel.scope == .someHours {
                 VStack(spacing: 0) {
                     timeRow("blockTime.from", minutes: viewModel.startMinutes, identifier: "blockTime.fromPicker") {
@@ -204,6 +204,14 @@ struct BlockTimeContent: View {
         .padding(.horizontal, Spacing.md)
         .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
         .accessibilityIdentifier("blockTime.reasonMenu")
+    }
+
+    private func scopeTitle(_ scope: BlockTimeViewModel.ScopeChoice) -> String {
+        let key: LocalizedStringResource = switch scope {
+        case .wholeDay: "blockTime.scope.wholeDay"
+        case .someHours: "blockTime.scope.someHours"
+        }
+        return key.resolved(in: locale)
     }
 
     private var reasonValue: String {

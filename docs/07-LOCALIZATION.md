@@ -435,9 +435,36 @@ system context menu fits one line at the default text size in every localization
 the line that held "Ajustar enquadra-" before it broke), no word long enough to be hyphenated. When only the bare verb
 fits, drop the object, as Apple does (pt-PT *Recortar*, de *Zuschneiden*, fr *Recadrer*). The avatar framing step uses
 Apple's Contacts words in each language (title "Move and Scale", button "Choose"); a VoiceOver hint names actions with
-VoiceOver's own word in that language (hi *क्रियाएँ*, *क्रियाओं* after a postposition); swipe is VoiceOver's word too (id
-*gesek*, never *geser*, which is move; ar *السحب*, not *التمرير*, which is scrolling). `AvatarFramingUITests` checks the
-reframe item in all fourteen.
+VoiceOver's own word in that language (hi *क्रियाएँ*, *क्रियाओं* after a postposition); swipe is iOS's own word too, in
+VoiceOver hints and visible text alike (ar *السحب*, not *التمرير*, which is scrolling). Indonesian (SEG-1, 2026-11-28):
+the swipe gesture is *gesek* everywhere (*Gesek untuk menghapus…*, *Gesek ke atas…*, as iOS writes *Gesek ke atas untuk
+membuka*), never *geser*; *geser* stays only where iOS itself uses it for moving or sliding something: the Move and
+Scale step *Geser dan ubah skala* (iOS *Geser dan Ubah Skala*) and a slider, *penggeser* (iOS *Penggeser*). Drag is
+*seret*, move one place is *pindahkan*. `AvatarFramingUITests` checks the reframe item in all fourteen.
+
+**Time zone names (SEG-1, 2026-11-28).** The time zone menu shows CLDR's generic name in the reader's language with its
+first letter capitalized in her locale (es, fr: CLDR writes *hora de Europa central*, *heure d’Europe centrale* for use
+inside a sentence; the rest stays as CLDR writes it; tr capitalizes *i* as *İ*; hi and ar have no case). When two offered
+zones share a name, CLDR's city in her language follows after " · ", which Apple uses as a separator in every one of
+these languages, ar and hi included; in ar both parts are Arabic, so the line reads name, then city, right to left. CLDR
+builds the name of four offered zones from the country or the city, which is not native in pt, es, fr and it (*Horário
+Reino Unido*, *Hora de Reino Unido*, *Heure : Royaume-Uni*, *Ora Turchia*, *Ora Rio Branco*), so the catalog names them
+(`timeZone.name.*`, Config/Locale/strings/w5-seg.json), in the style of each language's other CLDR names and with a
+capital: pt-BR *Horário do Reino Unido, Horário da Irlanda*; pt-PT *Hora do Reino Unido, Hora da Irlanda, Hora padrão da
+Turquia* (lower-case *padrão*, as its other names); es *Hora del Reino Unido*; it *Ora del Regno Unito, Ora dell’Irlanda,
+Ora della Turchia, Ora standard dell’Acre*; fr *Heure du Royaume-Uni, Heure de l’Irlande*; de *Britische Zeit, Irische
+Zeit* (adjective + *Zeit*, as *Mitteleuropäische Zeit*, not CLDR's fallback *Vereinigtes Königreich (Ortszeit)*); ar
+*توقيت ريو برانكو* (CLDR joins the city as *ريوبرانكو*). Every other value is CLDR's own name.
+
+**Menu row titles (SEG-1, 2026-11-28).** A segmented choice becomes the menu row when a segment's word does not fit
+whole, so its name, until then only spoken, is read beside each of its values. The title never repeats a value's word:
+"Keep it" is pt *Manter*, es *Conservar*, tr *Sakla* (bare *Saklama* also reads as "don't keep"), ar *الاحتفاظ*, iOS's
+Keep Messages verbs, beside *Salvar / Guardar para reutilizar* and *حفظ لإعادة الاستخدام*; id keeps *Simpan* and its value
+says *Untuk dipakai lagi*; the clock is tr *Saat biçimi*, id *Format waktu*, ar *نظام الساعة* beside *24 saat, 24 jam, 24
+ساعة*. It reads with every value after it, so no preposition or article that agrees with one value: pt-BR and pt-PT
+*Início da semana* (*começa em / a* needed *na segunda-feira, no domingo, à segunda-feira*). It never ends on a dangling
+preposition, since the value may sit under it: ar *المستلم* for "Copy for" (not *نسخة لـ*). "View" is one noun per
+language for Calendar and the photo comparison (pt-PT *Visualização*, as iOS's *Opções de visualização*).
 
 ### 4.6 Legal texts: address and register (LEGAL-REG, decided 2026-11-25)
 

@@ -262,6 +262,7 @@ Generic, no business rules, in `DesignSystem/Components/` (and `Styles/`, `Backg
 | `Skeleton`, `OfflineBanner`, `SuccessSeal` | See Motion for the seal |
 | `ScreenIntro`, `SettingsSection`, `FooterNote` | The three homes of secondary text (COPY-1, see Secondary text): the one short line under a screen's or a sheet's title; a titled block (20/600 heading, an optional one-line subtitle, then the content) for screens that are stacks of chips and cards rather than lists; a quiet note with its icon under a form or a list. All three in `footnote` `ink2` |
 | `MenuRow` (`Screens/Shared/Fields`, w5-axf2; it reads `SpokenLabel`) | A native menu picker whose whole row is the button: title (`bodyStrong` `ink` by default), the chosen value (`body` `roseText`, or `bodyStrong` `ink` when `showsTitle` is off inside a `LabeledFieldRow`) and the up-down chevrons, at least 56 pt high; title and value share the line only while both fit whole, otherwise the value goes under the title, left-aligned (`LabelValueLayout`, ROW-1). Every label + menu pair uses it: a `.pickerStyle(.menu)` outside it fails the build (`check-ui-patterns.py` rule 4). The choices are the system menu with its check mark. Spoken and Voice Control name: the title, then the value as shown ("Lock after, 1 minute"). Every settings, record, import and treatment-flow menu uses it (`MenuPickerRow` too), never the system's 34 pt menu capsule (F2-09, F2-16, F2-18) |
+| `SegmentedChoiceRow` (`Screens/Shared/Choice`, D108, SEG-1 D113) | The one segmented control: the native `Picker(.segmented)` while every option's word fits whole in its segment (`SegmentFitLayout` inside a `ViewThatFits`), otherwise the shared `MenuRow` with the same binding; always the menu row at the accessibility sizes, because the system segments keep 13 pt words. `titleStyle`: `.label` (`metaStrong` `ink2` over the segments, a heading), `.rowTitle` (`bodyStrong` `ink`, in a settings card), `.menuOnly` (no title over the segments; the menu row shows it), `.header` (a section header above names it; the menu row shows only the value). `placement`: `.page` (the menu row in its own tile card), `.listRow` (a row of a `ListCard`), `.inset` (already padded: the bare 44 pt menu row). Both forms carry the control's identifier; the menu form's container also `<identifier>.menu`. A `.pickerStyle(.segmented)` outside it fails the build (`check-ui-patterns.py` rule 6) |
 | `ChoiceLink` + `ChoiceRow` (`Screens/Shared/Choice`, D108) | The row of a choice made on its own screen: title (`bodyStrong` `ink`), the current choice (`body` `roseText`, or "Choose" / "None" in `ink2`) at the trailing end, the forward chevron (`ink3`; `chevron.forward` already points the reading way, so the row does not flip it); `leading` takes the client's avatar. At least 56 pt (44 pt as `isListRow` inside a native `Form`, which draws its own chevron); title and value on `LabelValueLayout` (ROW-1, D110): side by side only while both fit whole on one line, otherwise the value under the title, in any language and at any text size. One element: "Client, Maria Silva, button" |
 | `ChoiceListView` (`Screens/Shared/Choice`, D108) | The list a `ChoiceLink` pushes: inset grouped `List` on `bg`, rows on `surface`; "New …" first (`AddRowLabel`), an optional "None" row, each option with an optional line under it and the avatar for clients; the chosen ones in `bodyStrong` with a `roseText` check mark and the selected trait. System search from 8 options (`ChoiceSearch`), `ContentUnavailableView.search` when nothing matches; loading, error and empty (with the add action) from `ScreenStateView` |
 | `AddRowLabel` | The "+ New …" row that ends a list (Services, Add-ons, Products, Tags, Credentials, Record fields, Quick replies, Availability, the calendar): plus and title in `bodyStrong` `roseText`, 56 pt, the whole row answers |
@@ -269,6 +270,7 @@ Generic, no business rules, in `DesignSystem/Components/` (and `Styles/`, `Backg
 | `ChoiceCard` | A tappable card for a profession or suggested service: selected is `surface` with a 1.5 pt `selectionInk` outline and an `action` check disc, unselected is flat `sunken`. One element for VoiceOver with the selected trait. Title and line can be `Text`, for a screen's `Text(spoken:locale:)` |
 | `ListRowContent` (ROW-1, D110) | The one row layout: an optional leading picture (avatar, icon tile, thumbnail), the title (wraps between whole words), the lines under it, the row's words (status chips, tags, badges, a small action) on their own line under those in a wrapping `FlowLayout`, and at the end only an `Accessory`: `.figure` (a time, a price in digits), `.count` (the rose capsule), `.icon`, `.chevron`, `.check`; there is no case for a word. At the accessibility sizes the figure and the count move under the title. Client, Home visit and count rows, More rows, action rows, consent, patch test, incident, week glance days, waitlist, no-show, session plan steps and the rest use it. See Row text layout below |
 | `LabelValueLayout` (ROW-1, D110) | A label and its value (a setting and its choice, a fact and its answer, a title and its link) on one line only while both fit whole on one line; otherwise the value under the label, at the same edge. `labelColumn` is the form-row variant (`LabeledFieldRow`, 96 pt): the field beside the label while the label fits the column. `MenuRow`, `SectionHeader`, `LabeledFieldRow`, health answers, habits, client info and every card header with a chip or a link use it |
+| `SegmentFitLayout` (SEG-1, D113) | Holds a segmented control and a hidden copy of each segment's word in `Typography.systemSegmentLabel` (the system control's own 13 pt San Francisco, medium, which does not follow Dynamic Type), and reports as its ideal width the segment count times the widest word plus 6 pt on each side (iOS cuts a word within about 3.7 pt of its segment's edge; its own fitted width keeps 9 pt): `ViewThatFits` keeps the segments only within it. `requiredWidth` and `fits` are pure and tested |
 | `FittingRow` | Buttons side by side only while every label fits on one line, stacked otherwise; `fillsWidth` gives equal shares side by side (offered the row's height, so tiles match) and full width stacked. Decides by the labels, not the text size, so a word never breaks in the middle ("appointme / nt" on an iPhone 15 Pro at a large size). Follows the reading direction |
 | `FittingGrid` | Cards in equal columns while every label fits its column on one line, one per row otherwise (profession cards, tag colors) |
 | `FlowLayout` | Wraps chips into rows and follows the reading direction (rows start on the right in Arabic; SwiftUI mirrors a custom layout by itself, so it places leading to trailing only, ROW-1); `wrapsLongChildren` lets a chip with a long label wrap instead of overflowing |
@@ -300,8 +302,11 @@ map of every choice in the app, with its status, is `docs/flows/choices-map.md`.
 2. **Grows, several** (add-ons, tags, products used, her saved words, page languages): the same pushed list with check
    marks and Done in the bar; the row shows a short summary, up to two names joined with " + " ("Brow lamination +
    Tint"), then a plural count ("3 tags") (`ChoiceSummary`), or "None".
-3. **2–3 short peers** (visit result at a glance, patch-test hours and result, incident severity, record sections):
-   segmented (`SegmentedChoiceRow`), which turns into the menu row at the accessibility sizes.
+3. **2–4 short peers** (Calendar Day / Week, visit result at a glance, patch-test hours and result, incident severity,
+   record sections, week start and clock, no-show period, photo compare mode, export audience, Add option scope,
+   Block time scope): segmented (`SegmentedChoiceRow`) only while every option's word fits whole in its segment at
+   the width it has; otherwise, and at the accessibility sizes, the same choice is the menu row (SEG-1, D113; Row
+   text layout rule 7).
 4. **4–7 fixed options** (next session, block reason, affected area, cancel window, product kind, visit type with its
    long labels): the inline menu row (`MenuRow`), "None" first when the choice is optional.
 5. **Yes/no:** `ToggleRow`. **Dates and times:** the native `DatePicker`.
@@ -403,11 +408,25 @@ its zone). One rule for every row and card, in every language and at every text 
 6. **Right to left:** SwiftUI mirrors a custom `Layout` by itself, so every layout places from the leading edge
    only. The earlier manual flips in `FlowLayout`, `FittingRow` and `FittingGrid` mirrored twice and put
    Arabic chips at the left (ROW-1 tests in `FittingLayoutTests`, `ListRowContentTests`).
+7. **Segments show only while every word fits whole** (SEG-1, D113, owner 2026-11-28): the system segmented control
+   cuts a word that does not fit its equal share ("Wochen…", "Seman…") and keeps its 13 pt words at every text
+   size, so `SegmentedChoiceRow` measures each word (`SegmentFitLayout`) and shows the segments only while the
+   widest word plus 6 pt on each side fits its share of the width; otherwise the same choice is the menu row. iOS
+   cuts a word within about 3.7 pt of its segment's edge, so 6 pt keeps every word clear, Bold Text included
+   (tested in every localization on the real control). The earlier "menu at the accessibility sizes" switch cut
+   German, Turkish, Indonesian, Hindi and Portuguese words at the default size. What the rule gives on a 375 pt
+   iPhone (335 pt on the page, 303 pt in a card row): Day / Week, the week start and the clock stay segments in
+   every language; the record's four sections are the menu row in Portuguese, Spanish and German (English
+   "Documents" fits at 332 pt); the export audience in German, Italian and French; the patch-test result in German,
+   Italian, French and Indonesian; Add option's scope in Turkish.
 
 Components: `ListRowContent` (rows), `LabelValueLayout` (pairs), `MenuRow`, `ChoiceRow`, `LabeledFieldRow`,
-`SectionHeader`.
-`scripts/check-ui-patterns.py` fails the build on a `.pickerStyle(.menu)` beside a label (rule 4) and on a word after
-a `Spacer` beside text in an `HStack` outside the shared rows (rule 5). Regression tests: a long German badge beside
+`SectionHeader`, `SegmentedChoiceRow` with `SegmentFitLayout` (segments).
+`scripts/check-ui-patterns.py` fails the build on a `.pickerStyle(.menu)` beside a label (rule 4), on a word after
+a `Spacer` beside text in an `HStack` outside the shared rows (rule 5) and on a `.pickerStyle(.segmented)` outside
+`SegmentedChoiceRow` (rule 6). `SegmentedChoiceRowTests` draws every segmented choice of the app in all fourteen
+localizations at 335 and 303 pt and checks that the real `UISegmentedControl` shows each word whole wherever the
+rule keeps the segments; `SegmentedChoiceUITests` reads them back from screenshots in German and Portuguese. Regression tests: a long German badge beside
 a long name at 375 pt (default, AX3, AX5, Arabic), "Fuso horário do negócio", "Região do negócio" beside "Itália".
 Exception: the calendar timeline's visit blocks keep one line, because their height is the visit's length; the day
 list at the accessibility sizes shows every word.
@@ -1037,7 +1056,10 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
   none. Share your link: saving a new address for a published page asks first (365-day redirect). The two policy
   screens go back to each other instead of stacking. Swiping a day off asks first. More's clients section has
   "Import contacts" (`more.importRow`); Integrations' Instagram row opens Share your link. Language and region has a
-  "Time zone" section (native menu, `languageRegion.timeZoneMenu`) and, with unsaved changes, Cancel with a
+  "Time zone" section (native menu, `languageRegion.timeZoneMenu`; each zone by its CLDR name in her language,
+  first letter capitalized, with its CLDR city in her language after " · " only when another offered zone has the
+  same name, and the catalog's own name for London, Dublin, Istanbul and Rio Branco, `TimeZoneLabel`, SEG-1) and,
+  with unsaved changes, Cancel with a
   discard dialog in place of Back. With a plan, the delete-account sheet says Apple bills Bello Hub Pro and offers
   Manage subscription (`deleteAccount.subscriptionNotice`, `deleteAccount.manageSubscriptionButton`). When
   confirmed online visits are still to come, the offer step says how many will be cancelled and that each client
@@ -1268,8 +1290,9 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
 
 - **Client record** (4.1) is the center of a client: a hero with name, contact and compact message, call and edit
   actions; allergies, sensitivities and her important note in one highlighted card; the screen's one primary action,
-  "Register visit"; a compact session-plan card; then four sections in a segmented control (a menu at the
-  accessibility sizes): History (default), Photos, Information, Documents. Export, booking, incident and edit live in
+  "Register visit"; a compact session-plan card; then four sections in a segmented control (the menu row whenever a
+  section's word would not fit whole: German, Portuguese, a 375 pt iPhone, the accessibility sizes; SEG-1): History
+  (default), Photos, Information, Documents. Export, booking, incident and edit live in
   the actions menu.
 - **History** is a timeline of `VisitTimelineCard`s: the real visit day (`RecordVisitDate`: the visit day she noted,
   else the linked booking's start, else "written on"), service, a short summary, photo thumbnails and the state chip

@@ -12,6 +12,9 @@ APP = ROOT / "BelloHub"
 SHARED_ROWS = ("DesignSystem/Components/ListRowContent.swift", "DesignSystem/Components/LabelValueLayout.swift")
 # What counts as a word at the end of a row: a text, a status chip, a button or link with words.
 WORD_AFTER = r"\bText\(|Chip\(|\.belloLink|\.belloChip"
+# The one segmented control, which measures its words (rule 6).
+SEGMENTED_OWNER = "Screens/Shared/Choice/SegmentedChoiceRow.swift"
+SEGMENTED = r"\.pickerStyle\(\s*(?:\.segmented|SegmentedPickerStyle\(\))\s*\)"
 
 
 def blocks(text, opener):
@@ -75,6 +78,12 @@ def check(path, text):
             before, spacer, after = body.partition("Spacer(")
             if spacer and re.search(r"\bText\(", before) and re.search(WORD_AFTER, after):
                 yield f"{rel}:{line}: a word beside text after a Spacer; use ListRowContent or LabelValueLayout"
+    # 6. A segmented control is the shared SegmentedChoiceRow: the system segment cuts a word that does not fit
+    #    ("Wochen…", "Seman…") at the default size; the shared row measures every word and becomes the menu row when
+    #    one would not fit whole (SEG-1).
+    if SEGMENTED_OWNER not in str(rel):
+        for match in re.finditer(SEGMENTED, text):
+            yield f"{rel}:{text.count(chr(10), 0, match.start()) + 1}: segmented picker; use SegmentedChoiceRow"
 
 
 problems = []

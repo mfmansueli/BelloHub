@@ -43,6 +43,14 @@ enum Typography {
     /// Tracking for Fraunces at display sizes, as a fraction of the font size (-0.015 em).
     static let displayTracking: CGFloat = -0.015
 
+    // MARK: System controls (measuring only)
+
+    /// The words of the system segmented control as iOS 26 draws them: San Francisco 13 pt, medium in the chosen
+    /// segment and regular (narrower) in the others, at every text size, because the control does not follow Dynamic
+    /// Type (measured against `UISegmentedControl` in `SegmentedChoiceRowTests`). Only `SegmentFitLayout` uses it,
+    /// to measure whether a word fits its segment; it never draws text, so it stays outside the type scale.
+    static let systemSegmentLabel = Font.system(size: 13, weight: .medium)
+
     // MARK: Scripts without bundled glyphs
 
     /// Languages whose system fallback fonts need more line height than the Latin fonts.

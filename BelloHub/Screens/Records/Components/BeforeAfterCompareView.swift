@@ -13,6 +13,13 @@ struct BeforeAfterCompareView: View {
         case slider
 
         var id: String { rawValue }
+
+        var title: LocalizedStringResource {
+            switch self {
+            case .sideBySide: "recordHistory.compare.sideBySide"
+            case .slider: "recordHistory.compare.sliderMode"
+            }
+        }
     }
 
     let pair: BeforeAfterPair

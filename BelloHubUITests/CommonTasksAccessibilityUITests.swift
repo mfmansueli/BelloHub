@@ -42,10 +42,9 @@ final class CommonTasksAccessibilityUITests: XCTestCase {
             XCTAssertTrue(app.element("appointment.detail").waitToExist(timeout: 8), "\(name(hook)): no visit")
             app.goBack()
             app.openCalendarTab()
-            let modes = app.segmentedControls["calendar.modePicker"]
-            XCTAssertTrue(modes.waitToExist(timeout: 5), "\(name(hook)): no day and week")
-            modes.buttons.element(boundBy: 1).tap()
-            modes.buttons.element(boundBy: 0).tap()
+            XCTAssertNotNil(app.segmentedChoiceForm("calendar.modePicker"), "\(name(hook)): no day and week")
+            app.chooseSegment("calendar.modePicker", index: 1)
+            app.chooseSegment("calendar.modePicker", index: 0)
             XCTAssertTrue(app.calendarSlots.firstMatch.waitToExist(timeout: 5), "\(name(hook)): no day")
             app.terminate()
         }

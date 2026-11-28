@@ -53336,7 +53336,7 @@
       }
     },
     "calendar.mode.label" : {
-      "comment" : "Calendar: accessibility label of the Day/Week control.",
+      "comment" : "Calendar: name of the Day / Week control. VoiceOver reads it; when Day and Week do not fit whole in their segments it is also the visible title of a menu row, beside the chosen view (\"View   Week\"). A short noun, the same word as recordHistory.compare.mode.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -87140,7 +87140,7 @@
       }
     },
     "clientRecord.section.label" : {
-      "comment" : "Client record: label of the switch between History, Photos, Information and Documents",
+      "comment" : "Client record: name of the History / Photos / Info / Documents switch. VoiceOver reads it; when the four segments do not fit whole it is also the visible title of a menu row, beside the chosen section (\"Section   History\"). A short noun.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -106778,13 +106778,13 @@
       }
     },
     "exportRecord.audience" : {
-      "comment" : "4.10 picker label",
+      "comment" : "Export record (4.10): name of the The client / A health professional control. VoiceOver reads it; when the segments do not fit whole it is also the visible title of a menu row, beside the chosen recipient (\"Copy for   A health professional\"), and the value may sit under it, so no dangling preposition.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "نسخة لـ"
+            "value" : "المستلم"
           }
         },
         "de" : {
@@ -148676,13 +148676,13 @@
       }
     },
     "languageRegion.clock" : {
-      "comment" : "Language and region: label of the clock picker.",
+      "comment" : "Language and region: title of the clock choice, above the 24-hour / 12-hour segments or, when they do not fit whole, the title of a menu row beside the chosen format (\"Clock   24-hour\"). It names the setting; where the bare word for clock is the value's word (tr saat, id jam, ar ساعة), it says the format instead.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "الساعة"
+            "value" : "نظام الساعة"
           }
         },
         "de" : {
@@ -148736,7 +148736,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Jam"
+            "value" : "Format waktu"
           }
         },
         "it" : {
@@ -148760,7 +148760,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Saat"
+            "value" : "Saat biçimi"
           }
         }
       }
@@ -151922,7 +151922,7 @@
       }
     },
     "languageRegion.weekStart" : {
-      "comment" : "Language and region: label of the week-start picker.",
+      "comment" : "Language and region: title of the week-start choice, above the Sunday / Monday / Saturday segments or, when a weekday does not fit whole, the title of a menu row beside the chosen day (\"Week starts on   Monday\"; the weekday is lower case where the language writes it so). It must read with any of the three days after it: no preposition or article that agrees with one day (pt na segunda-feira, no domingo).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -151994,13 +151994,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Semana começa em"
+            "value" : "Início da semana"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Semana começa a"
+            "value" : "Início da semana"
           }
         },
         "tr" : {
@@ -187082,13 +187082,13 @@
       }
     },
     "optionAdd.scope" : {
-      "comment" : "Add option sheet: label of the choice between this visit only and saving",
+      "comment" : "Add option sheet: name of the Only this time / Save to reuse control (how the new option is kept; iOS's \"Keep Messages\" verb). VoiceOver reads it; when the segments do not fit whole it is also the visible title of a menu row, beside the chosen value (\"Keep it   Save to reuse\"), so it never repeats the verb of a value.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "الحفظ"
+            "value" : "الاحتفاظ"
           }
         },
         "de" : {
@@ -187112,19 +187112,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Guardar"
+            "value" : "Conservar"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Guardar"
+            "value" : "Conservar"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Guardar"
+            "value" : "Conservar"
           }
         },
         "fr" : {
@@ -187154,19 +187154,19 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Guardar"
+            "value" : "Manter"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Guardar"
+            "value" : "Manter"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Saklama"
+            "value" : "Sakla"
           }
         }
       }
@@ -187262,7 +187262,7 @@
       }
     },
     "optionAdd.scope.save" : {
-      "comment" : "Add option sheet segment: save the new option to reuse",
+      "comment" : "Add option sheet segment: save the new option to reuse. Also the value of the menu row titled optionAdd.scope (\"Keep it   Save to reuse\") when the segments do not fit, so it does not repeat that title's verb (id Simpan).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -187322,7 +187322,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Simpan untuk dipakai lagi"
+            "value" : "Untuk dipakai lagi"
           }
         },
         "it" : {
@@ -219512,7 +219512,7 @@
       }
     },
     "recordHistory.compare.mode" : {
-      "comment" : "4.7 compare picker label",
+      "comment" : "Photo comparison (4.7): name of the Side by side / Slider control. VoiceOver reads it; when the segments do not fit whole it is also the visible title of a menu row, beside the chosen mode (\"View   Slider\"). A short noun, the same word as calendar.mode.label.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -219590,7 +219590,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vista"
+            "value" : "Visualização"
           }
         },
         "tr" : {
@@ -225242,7 +225242,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Geser untuk menghapus yang tidak kamu pakai. Catatan yang tersimpan tidak berubah."
+            "value" : "Gesek untuk menghapus yang tidak kamu pakai. Catatan yang tersimpan tidak berubah."
           }
         },
         "it" : {
@@ -263967,6 +263967,366 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "öğrenci"
+          }
+        }
+      }
+    },
+    "timeZone.name.acre" : {
+      "comment" : "America/Rio_Branco, the time of the Brazilian state of Acre, one of Brazil's four zones beside Brasília, Amazonas and Fernando de Noronha (hi and ar name it by its capital, Rio Branco, as CLDR does). Language and region, time zone menu: a menu item and the chosen value of the Business time zone row, standing alone, listed with the system's (CLDR) names of the other zones in her language (\"Central European Time\", \"Horário Padrão de Brasília\", \"Mitteleuropäische Zeit\", \"Hora de Europa central\"), so it follows their style and starts with a capital. CLDR builds this zone's name from the country or the city, which reads wrong in pt, es, fr and it; where CLDR's name is already right the value keeps it. One line of about 300 pt at 17 pt where possible (it may wrap).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "توقيت ريو برانكو"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Acre-Normalzeit"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acre Standard Time"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Acre Standard Time"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hora estándar de Acre"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hora estándar de Acre"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hora estándar de Acre"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Heure normale de l’Acre"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "रियो ब्रांको समय"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Waktu Standar Acre"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ora standard dell’Acre"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Horário Padrão do Acre"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hora padrão do Acre"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Acre Standart Saati"
+          }
+        }
+      }
+    },
+    "timeZone.name.ireland" : {
+      "comment" : "Europe/Dublin, Ireland's time all year. Language and region, time zone menu: a menu item and the chosen value of the Business time zone row, standing alone, listed with the system's (CLDR) names of the other zones in her language (\"Central European Time\", \"Horário Padrão de Brasília\", \"Mitteleuropäische Zeit\", \"Hora de Europa central\"), so it follows their style and starts with a capital. CLDR builds this zone's name from the country or the city, which reads wrong in pt, es, fr and it; where CLDR's name is already right the value keeps it. One line of about 300 pt at 17 pt where possible (it may wrap).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "توقيت أيرلندا"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Irische Zeit"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ireland Time"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ireland Time"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hora de Irlanda"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hora de Irlanda"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hora de Irlanda"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Heure de l’Irlande"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आयरलैंड समय"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Waktu Irlandia"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ora dell’Irlanda"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Horário da Irlanda"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hora da Irlanda"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "İrlanda Saati"
+          }
+        }
+      }
+    },
+    "timeZone.name.turkey" : {
+      "comment" : "Europe/Istanbul, Türkiye's time (one zone, no daylight saving). Language and region, time zone menu: a menu item and the chosen value of the Business time zone row, standing alone, listed with the system's (CLDR) names of the other zones in her language (\"Central European Time\", \"Horário Padrão de Brasília\", \"Mitteleuropäische Zeit\", \"Hora de Europa central\"), so it follows their style and starts with a capital. CLDR builds this zone's name from the country or the city, which reads wrong in pt, es, fr and it; where CLDR's name is already right the value keeps it. One line of about 300 pt at 17 pt where possible (it may wrap).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "توقيت تركيا"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Türkische Normalzeit"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Türkiye Standard Time"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Türkiye Standard Time"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hora estándar de Turquía"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hora estándar de Turquía"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hora estándar de Turquía"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Heure normale de Turquie"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "तुर्किये समय"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Waktu Standar Turki"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ora della Turchia"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Horário Padrão da Turquia"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hora padrão da Turquia"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Türkiye Standart Saati"
+          }
+        }
+      }
+    },
+    "timeZone.name.unitedKingdom" : {
+      "comment" : "Europe/London, the UK's time all year (GMT in winter, BST in summer). Language and region, time zone menu: a menu item and the chosen value of the Business time zone row, standing alone, listed with the system's (CLDR) names of the other zones in her language (\"Central European Time\", \"Horário Padrão de Brasília\", \"Mitteleuropäische Zeit\", \"Hora de Europa central\"), so it follows their style and starts with a capital. CLDR builds this zone's name from the country or the city, which reads wrong in pt, es, fr and it; where CLDR's name is already right the value keeps it. One line of about 300 pt at 17 pt where possible (it may wrap).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "توقيت المملكة المتحدة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Britische Zeit"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "United Kingdom Time"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "United Kingdom Time"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hora del Reino Unido"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hora del Reino Unido"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hora del Reino Unido"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Heure du Royaume-Uni"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "यूनाइटेड किंगडम समय"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Waktu Inggris Raya"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ora del Regno Unito"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Horário do Reino Unido"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hora do Reino Unido"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Birleşik Krallık Saati"
           }
         }
       }

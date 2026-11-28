@@ -113,11 +113,9 @@ final class RecordUITests: XCTestCase {
         XCTAssertTrue(notes.waitToExist(timeout: 5))
         XCTAssertFalse(notes.isEnabled)
         XCTAssertEqual(notes.value as? String, "0")
-        let audience = app.segmentedControls["exportRecord.audience"]
-        XCTAssertTrue(audience.waitToExist(timeout: 5))
-        audience.buttons.element(boundBy: 1).tap()
+        app.chooseSegment("exportRecord.audience", index: 1)
         XCTAssertTrue(notes.isEnabled)
-        audience.buttons.element(boundBy: 0).tap()
+        app.chooseSegment("exportRecord.audience", index: 0)
         XCTAssertFalse(notes.isEnabled)
         XCTAssertEqual(notes.value as? String, "0")
         app.selectSegment(1, in: "exportRecord.periodPicker") // the last 12 months

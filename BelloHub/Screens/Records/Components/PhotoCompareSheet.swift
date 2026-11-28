@@ -21,14 +21,11 @@ struct PhotoCompareSheet: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: Spacing.md) {
-                    Picker(selection: $mode) {
-                        Text("recordHistory.compare.sideBySide").tag(BeforeAfterCompareView.Mode.sideBySide)
-                        Text("recordHistory.compare.sliderMode").tag(BeforeAfterCompareView.Mode.slider)
-                    } label: {
-                        Text("recordHistory.compare.mode")
-                    }
-                    .pickerStyle(.segmented)
-                    .accessibilityIdentifier("photoCompare.mode")
+                    SegmentedChoiceRow(
+                        title: "recordHistory.compare.mode", selection: $mode,
+                        options: BeforeAfterCompareView.Mode.allCases, label: { $0.title.resolved(in: locale) },
+                        identifier: "photoCompare.mode", titleStyle: .menuOnly
+                    )
                     BeforeAfterCompareView(
                         pair: BeforeAfterPair(before: first, after: second), mode: mode, load: load,
                         leadingTitle: title(first), trailingTitle: title(second)
