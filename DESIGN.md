@@ -1376,7 +1376,10 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
 - **Running late**: from 30 minutes each row has "Reschedule" (opens 3.4 over the sheet).
 - **No-show done**: "Book a new time" (primary), "See no-show history" (secondary), Done (tertiary). A closed visit
   says it is already closed.
-- **Calendar**: an empty or closed day and an empty week show "Add an appointment" (chip).
+- **Calendar**: an empty or closed day and an empty week show "Add an appointment" (secondary, never a chip). An empty
+  or closed day opens at its top, so the notice ("No visits" or "You do not work this day") and the button are in view
+  under the pinned header without scrolling; a day with visits opens an hour before now today, otherwise at its first
+  visit (`CalendarDayLayout.opening`).
 - **Visit form, locked**: "Open visit details" (secondary) under the locked notice.
 - **Clients, no matches**: "Look in Archived" (when archived clients match the search), "Clear search", or "Show all"
   on a chip that leaves no one.

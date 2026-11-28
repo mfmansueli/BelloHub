@@ -75,23 +75,23 @@ final class CalendarUITests: XCTestCase {
 
     /// AX-F1: the week grid's blocks answer in at least 24 pt on both sides (F1-02, WCAG 2.5.8), visits that overlap
     /// included, and the toolbar's way to This week is a word, not a lone sparkle.
-    /// WORK-25 and D108 rule 7: a day with no visits offers "Add an appointment" as a button (an action, not a chip),
-    /// and it opens New appointment on that day.
-    func testAnEmptyDayOffersAddThatOpensNewAppointment() {
+    /// WORK-25, D108 rule 7 and the owner's rule that the next step is in view without scrolling: an empty working day
+    /// and a day she does not work open at their top, "No visits" or the closed notice and "Add an appointment" (a
+    /// button, not a chip) whole between the pinned header and the tab bar; Add opens New appointment.
+    func testAnEmptyOrClosedDayOpensWithAddInViewAndAddOpensNewAppointment() {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
         XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 10))
         app.openCalendarTab()
-        let add = app.buttons["calendar.day.addButton"]
-        XCTAssertTrue(add.waitToExist(timeout: 5), "an empty day has no Add an appointment")
-        // The day opens at its first hour (or an hour before now), so the button sits above, under the pinned header:
-        // drag the schedule down to its top.
-        let strip = app.element(withPrefix: "calendar.stripDay.")
-        for _ in 0..<6 where add.frame.minY < strip.frame.maxY {
-            app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.45))
-                .press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.85)))
-        }
-        XCTAssertGreaterThanOrEqual(add.frame.minY, strip.frame.maxY, "Add an appointment stays under the header")
-        add.tap()
+
+        // Today as the tab opens it (a working day or not, by the clock), then a day of the other kind on the strip.
+        let todayWorks = Self.isWorkingDay(Date())
+        assertNextStepInView(onWorkingDay: todayWorks, in: app)
+        let other = stripDay(working: !todayWorks, in: app)
+        XCTAssertTrue(other.exists, "no \(todayWorks ? "closed" : "working") day on this week's strip")
+        other.tap()
+        assertNextStepInView(onWorkingDay: !todayWorks, in: app)
+
+        app.tapButton("calendar.day.addButton")
         XCTAssertTrue(
             app.element("newAppointment.confirmButton").waitToExist(timeout: 5), "New appointment did not open"
         )
@@ -266,6 +266,53 @@ final class CalendarUITests: XCTestCase {
         }
         for visit in app.calendarVisits.allElementsBoundByIndex {
             XCTAssertTrue(visit.label.contains(day), "\(visit.label) is shown under \(day)", file: file, line: line)
+        }
+    }
+}
+
+// MARK: - Empty and closed days
+
+private extension CalendarUITests {
+    static var saoPaulo: Calendar {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "America/Sao_Paulo") ?? .current
+        return calendar
+    }
+
+    /// Whether she works that day in the seeds: Monday to Friday in São Paulo (`AvailabilitySettings.starter`).
+    static func isWorkingDay(_ date: Date) -> Bool {
+        (2...6).contains(saoPaulo.component(.weekday, from: date))
+    }
+
+    /// The nearest day of this week's strip that is (or is not) a working day: the strip holds the week of today,
+    /// whatever day it starts on, so a day number that is on it is in that week.
+    func stripDay(working: Bool, in app: XCUIApplication) -> XCUIElement {
+        let calendar = Self.saoPaulo
+        for offset in [1, -1, 2, -2, 3, -3, 4, -4, 5, -5, 6, -6] {
+            guard let day = calendar.date(byAdding: .day, value: offset, to: Date()),
+                  Self.isWorkingDay(day) == working else { continue }
+            let element = app.element("calendar.stripDay.\(calendar.component(.day, from: day))")
+            if element.exists { return element }
+        }
+        return app.element("calendar.stripDay.none")
+    }
+
+    /// "No visits" (a working day) or the closed notice, and Add, sit whole between the pinned header and the tab bar
+    /// as the day opens: she sees the next step without scrolling.
+    func assertNextStepInView(onWorkingDay working: Bool, in app: XCUIApplication, line: UInt = #line) {
+        let notice = app.element(working ? "calendar.day.empty" : "calendar.closedNotice")
+        let add = app.buttons["calendar.day.addButton"]
+        XCTAssertTrue(notice.waitToExist(timeout: 5), "no \(working ? "No visits" : "closed notice")", line: line)
+        XCTAssertTrue(add.waitToExist(timeout: 5), "no Add an appointment", line: line)
+        let headerBottom = app.element(withPrefix: "calendar.stripDay.").frame.maxY
+        let tabBar = app.tabBars.firstMatch
+        let bottom = tabBar.exists ? tabBar.frame.minY : app.windows.firstMatch.frame.maxY - 100
+        for element in [notice, add] {
+            XCTAssertTrue(
+                XCUIElement.poll(timeout: 3) { element.frame.minY >= headerBottom && element.frame.maxY <= bottom },
+                "\(element.identifier) is not in view: \(element.frame), header to \(headerBottom), bar from \(bottom)",
+                line: line
+            )
         }
     }
 }
