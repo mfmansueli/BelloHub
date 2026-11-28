@@ -46,11 +46,19 @@ final class ServiceCategoryActionsUITests: XCTestCase {
         mine.press(forDuration: 1.2)
         let menuDelete = action("deleteAction", label: "Delete", in: app)
         let menuEdit = action("editAction", label: "Edit", in: app)
-        let menuShows = (delete: menuDelete.waitToExist(timeout: 3), edit: menuEdit.exists)
+        // Run 4: the press chose Oi like a tap and went back to the form, where a button of the screen under the
+        // sheet answered to "Edit". An action counts only while her list is still on screen.
+        let list = app.element("serviceEditor.category.list")
+        let pressLeftTheList = list.waitToVanish(timeout: 2)
+        let menuShows = (
+            delete: !pressLeftTheList && menuDelete.waitToExist(timeout: 3),
+            edit: !pressLeftTheList && menuEdit.exists
+        )
         keepScreenshot(app, named: "category-longPress")
         keepNote(
             "Oi: swipe shows Delete \(swipeShows), the swipe chose Oi and left the list \(swipeLeftTheList); "
-                + "long press shows Delete \(menuShows.delete), Edit \(menuShows.edit)",
+                + "long press shows Delete \(menuShows.delete), Edit \(menuShows.edit), "
+                + "the press chose Oi and left the list \(pressLeftTheList)",
             named: "category-actions"
         )
         XCTExpectFailure("ServiceCategoryList passes no onEdit or onDelete to ChoiceListView yet (QA-1, b90435ca)") {
