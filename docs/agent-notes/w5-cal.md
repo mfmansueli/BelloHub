@@ -43,14 +43,22 @@ flow/w5-anchor and flow/w5-busy (their work was not redone). Nothing pushed, mer
 - Translator notes: Arabic feminine imperatives in `record.field.nextVisitReminder` and
   `beforeYouStart.rememberToday`; Indonesian "hari ini" in 9 older rows; week-glance slot titles in de, tr and ar.
 - At accessibility sizes the header lives inside each page (one swipe on one thing), so it moves with the page.
-- iPhone SE (iOS 27.0), dark review run: on launch the day pager sometimes rested on a page far from the selected day
-  (skeleton cards under "Heute 2 Personen"); light runs and every iPhone 17 run were right. Re-centring the pager fixed
-  the picture, but any `ScrollViewReader` around the paging scroll view made the toolbar ⋯ menu ignore the tap on
-  "Block time" (CalendarUITests.testABlockIsListedOpenedAndRemoved, reproduced 4 times, isolated to the reader alone),
-  so it was reverted. Next try: re-set `position` through the binding when `onScrollTargetVisibilityChange` reports
-  a page at rest that is not `position`.
 - The "crashed or ran past its time allowance" line in test.sh after a failed UI test is xcodebuild relaunching the
   runner, not an app crash.
+
+## Fixed after the review shots (batch 1: iPhone SE, de and ar, dark and light, default and largest text)
+
+- The day pager sometimes opened a year away from the selected day (skeleton pages under "2 clients today"): one launch
+  in eight on the iPhone SE (probe of 8 launches, 1 miss). `PagedScroller` now gives the position again when the page
+  at rest is not the one asked for (`onScrollTargetVisibilityChange`); 48 probe launches after it, no miss. A
+  `ScrollViewReader` (the first attempt) made the toolbar ⋯ menu ignore "Block time" (isolated by experiment).
+- The month in the navigation bar's large subtitle pushed the large title into the iPhone SE's status bar: the month is
+  now the header's first line.
+- Largest text: the week strip broke weekdays and dates a letter per line; a strip day now stops growing at the first
+  accessibility size, shrinks to one line, and shows large on a long press.
+- Week grid: a name in a narrow block broke mid-word ("Juli" / "a"); one line, or the first letter under 32 pt.
+- Review tool: menus and popovers close with a tap low on the screen (at the largest text the menu covered the title);
+  a shot after a swipe waits for the page to rest.
 
 ## Verification
 

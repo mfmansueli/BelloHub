@@ -1601,7 +1601,9 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
   is a dashed block since D118 (the "+" on free hours is gone); a completed visit and a no-show always show their status symbol
   (checkmark, triangle), so they differ by shape and not only by wash; the other statuses keep it for Differentiate
   Without Color. Week-grid blocks are never under 24 pt on either side (`WeekBlockGeometry`): overlapping visits that
-  do not fit side by side at 24 pt fan out across the column, each later one drawn over the one before. Running late's
+  do not fit side by side at 24 pt fan out across the column, each later one drawn over the one before. A block says
+  the client's first name on one line (shrinking to 70 % at most), or its first letter when it is under 32 pt wide
+  (visits sharing a column): a name wrapped there broke mid-word ("Juli" over "a"). Running late's
   Open WhatsApp and Reschedule answer in their whole 44 pt frame; the week-glance arrows and the guest remove button
   show the Large Content Viewer (the calendar has no arrows since D118).
 - **Camera denied**: the text says what she wrote stays saved as a draft even if Bello Hub restarts (iOS may restart
@@ -1744,6 +1746,9 @@ One screen, native skeleton, the brand on top. From top to bottom:
   client. Dots are `accent`, `ink3` on a day that is over; a day she does not work has its date in `ink2` and no
   dots. The selected day keeps the sliding fill and ring; today's number is `roseText`. VoiceOver reads the date,
   then "24 clients, almost full" (`DayBriefText.occupancy`), and offers previous/next day and week as actions.
+  Seven days share the width, so a day stops growing at the first accessibility size (past it the weekdays and dates
+  broke a letter per line on the iPhone SE); the weekday and the date shrink to fit one line, and a long press shows
+  the day large (large content viewer, as the tab bar).
 - **The day's line** (`CalendarDayLine`, `meta`): the count in `ink2`, then what is free in `ink`, one sentence
   (`DayBrief` + `DayBriefText`): "4 clients today · free 16:00–18:00"; two stretches listed, three or more "3 free
   slots, first at 9:00"; "fully booked"; a past day the count only (today too, once what is left of her hours holds no visit); a day off "Day off" (with visits "1 client · day

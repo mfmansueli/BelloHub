@@ -5,7 +5,7 @@
 
 import SwiftUI
 
-/// The month and year under the large "Calendar" title (the navigation bar's own subtitle place, iOS 26), in the accent
+/// The month and year right under the large "Calendar" title (the first line of `CalendarHeader`), in the accent
 /// colour: a tap opens the system's month calendar (the graphical date picker) in a popover anchored to it, the same
 /// calendar the compact date picker opens, so any day is two taps away. The date row with its pill and arrows is gone
 /// (D118): swiping the day, the week strip and Today cover the rest.

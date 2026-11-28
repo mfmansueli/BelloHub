@@ -10,7 +10,8 @@ import XCTest
 /// week, an empty working day (the card that sends her link) and a day off, in dark and light. It only runs when a
 /// folder is given, so every plan skips it:
 /// `TEST_RUNNER_SCREENSHOT_DIR=$PWD/build/screenshots TEST_RUNNER_SCREENSHOT_LOCALES=pt-BR,en,de,ar
-/// scripts/test.sh only BelloHubUITests/CalendarReviewUITests`.
+/// scripts/test.sh only BelloHubUITests/CalendarReviewUITests`. `TEST_RUNNER_SCREENSHOT_LARGEST_TEXT=1` shoots the same
+/// screens at the largest text size (AX5), named with `-ax5`.
 @MainActor
 final class CalendarReviewUITests: XCTestCase {
     private var folder = URL(fileURLWithPath: NSTemporaryDirectory(), isDirectory: true)
@@ -19,6 +20,8 @@ final class CalendarReviewUITests: XCTestCase {
     }
 
     private static let modes = ["dark", "light"]
+
+    private var largestText: Bool { ProcessInfo.processInfo.environment["SCREENSHOT_LARGEST_TEXT"] == "1" }
 
     override func setUp() async throws {
         continueAfterFailure = true
@@ -33,7 +36,7 @@ final class CalendarReviewUITests: XCTestCase {
         for locale in locales {
             for mode in Self.modes {
                 let app = XCUIApplication.launchedForUITests(
-                    locale: locale,
+                    locale: locale, largestText: largestText,
                     arguments: ["-uiSeed", "clients", "-uiCalendar", "-uiCalendarVisits", "-uiTab", "calendar"]
                         + (mode == "dark" ? ["-uiDark"] : [])
                 )
@@ -47,12 +50,12 @@ final class CalendarReviewUITests: XCTestCase {
                 app.tapButton("calendar.moreMenu")
                 _ = app.buttons["calendar.blockListButton"].waitToExist(timeout: 5)
                 save(app, "menu-\(mode)-\(locale)")
-                dismissOverlay(app, rightToLeft: locale == "ar")
+                dismissOverlay(app)
 
                 app.tapButton("calendar.monthButton")
                 _ = app.datePickers.firstMatch.waitToExist(timeout: 5)
                 save(app, "month-\(mode)-\(locale)")
-                dismissOverlay(app, rightToLeft: locale == "ar")
+                dismissOverlay(app)
 
                 app.chooseSegment("calendar.modePicker", index: 1)
                 _ = app.element("calendar.week.dayViewButton").waitToExist(timeout: 8)
@@ -74,7 +77,7 @@ final class CalendarReviewUITests: XCTestCase {
         for locale in locales {
             for mode in Self.modes {
                 let app = XCUIApplication.launchedForUITests(
-                    locale: locale,
+                    locale: locale, largestText: largestText,
                     arguments: ["-uiSeed", "onboarded", "-uiTab", "calendar"] + (mode == "dark" ? ["-uiDark"] : [])
                 )
                 _ = app.element("calendar.modePicker").waitToExist(timeout: 10)
@@ -83,10 +86,12 @@ final class CalendarReviewUITests: XCTestCase {
                 let working = SeedWorkingDays.next(working: true).offset
                 for _ in 0..<working { app.swipeCalendar(forward: true, rightToLeft: isArabic) }
                 _ = app.element("calendar.linkCard").waitToExist(timeout: 5)
+                waitToRest(app.element("calendar.linkCard"), in: app)
                 save(app, "empty-day-\(mode)-\(locale)")
                 let off = SeedWorkingDays.next(working: false, after: working).offset
                 for _ in 0..<(off - working) { app.swipeCalendar(forward: true, rightToLeft: isArabic) }
                 _ = app.element("calendar.dayOff").waitToExist(timeout: 5)
+                waitToRest(app.element("calendar.dayOff"), in: app)
                 save(app, "day-off-\(mode)-\(locale)")
                 app.terminate()
             }
@@ -95,14 +100,24 @@ final class CalendarReviewUITests: XCTestCase {
 
     // MARK: - Helpers
 
-    /// A menu or a popover closes with a tap outside it: on the large title, which does nothing by itself. In Arabic
-    /// the title is on the right and the + on the left (a tap there opened New appointment).
-    private func dismissOverlay(_ app: XCUIApplication, rightToLeft: Bool) {
-        app.coordinate(withNormalizedOffset: CGVector(dx: rightToLeft ? 0.92 : 0.08, dy: 0.08)).tap()
+    /// A menu or a popover closes with a tap outside it, which does nothing else: low on the screen, above the tab bar.
+    /// Not on the title: at the largest text the ⋯ menu covers it, and the tap landed in the menu.
+    private func dismissOverlay(_ app: XCUIApplication) {
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.84)).tap()
         _ = app.element("calendar.modePicker").waitToExist(timeout: 3)
     }
 
+    /// Waits until `element` lies across the screen, so a shot taken after a swipe never catches two pages.
+    private func waitToRest(_ element: XCUIElement, in app: XCUIApplication) {
+        let screen = app.windows.firstMatch.frame
+        let rested = XCUIElement.poll(timeout: 4) {
+            element.exists && element.frame.minX >= screen.minX - 1 && element.frame.maxX <= screen.maxX + 1
+        }
+        XCTAssertTrue(rested, "\(element.identifier) did not come to rest on the screen")
+    }
+
     private func save(_ app: XCUIApplication, _ name: String) {
-        try? app.screenshot().pngRepresentation.write(to: folder.appendingPathComponent("\(name).png"))
+        let file = largestText ? "\(name)-ax5" : name
+        try? app.screenshot().pngRepresentation.write(to: folder.appendingPathComponent("\(file).png"))
     }
 }

@@ -19,6 +19,19 @@ struct WeekBlockGeometryTests {
         #expect(place.width == column - 2)
     }
 
+    @Test("A block alone says the first name; one sharing its column says the first letter, never half a name")
+    func shortName() {
+        let alone = WeekBlockGeometry.placement(column: 0, of: 1, in: column)
+        let shared = WeekBlockGeometry.placement(column: 0, of: 2, in: column)
+        // The iPhone SE's column: (375 - 16 - 44) / 7.
+        let aloneOnSE = WeekBlockGeometry.placement(column: 0, of: 1, in: 315.0 / 7)
+        #expect(WeekBlockGeometry.shortName("Julia Mendes", width: alone.width) == "Julia")
+        #expect(WeekBlockGeometry.shortName("Julia Mendes", width: aloneOnSE.width) == "Julia")
+        #expect(WeekBlockGeometry.shortName("Julia Mendes", width: shared.width) == "J")
+        #expect(WeekBlockGeometry.shortName("Camila", width: shared.width) == "C")
+        #expect(WeekBlockGeometry.shortName("", width: shared.width).isEmpty)
+    }
+
     @Test("Two visits at once are each at least 24 pt wide and do not cover each other")
     func pair() {
         let first = WeekBlockGeometry.placement(column: 0, of: 2, in: column)

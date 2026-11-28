@@ -24,6 +24,8 @@ struct VisitBlock: View {
     let text: CalendarVisitText
     /// What she wrote to remember for this visit at the client's previous one (`VisitRemindersReader`).
     var reminder: String?
+    /// The block's width in the week grid, which decides how much of the name it shows (`WeekBlockGeometry`).
+    var compactWidth: CGFloat = .infinity
     let onReschedule: () -> Void
     let onCancel: () -> Void
     @Environment(\.differentiatesWithoutColor) private var differentiatesWithoutColor
@@ -114,9 +116,10 @@ struct VisitBlock: View {
         case .compact:
             VStack(alignment: .leading, spacing: 0) {
                 if showsSymbol { statusSymbol(style) }
-                Text(verbatim: clientName.split(separator: " ").first.map(String.init) ?? clientName)
+                // One line: a name wrapped in a narrow block broke mid-word.
+                Text(verbatim: WeekBlockGeometry.shortName(clientName, width: compactWidth))
                     .font(Typography.caption).foregroundStyle(style.foreground)
-                    .lineLimit(2).minimumScaleFactor(0.6)
+                    .lineLimit(1).minimumScaleFactor(0.7)
             }
         }
     }

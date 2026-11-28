@@ -156,7 +156,8 @@ struct WeekGridView: View {
             let blockHeight = WeekBlockGeometry.height(height(of: placed.interval, in: layout))
             VisitBlock(
                 appointment: appointment, clientName: clientName(appointment), density: .compact, text: text,
-                onReschedule: { onReschedule(appointment.id) }, onCancel: { onCancel(appointment.id) }
+                compactWidth: place.width, onReschedule: { onReschedule(appointment.id) },
+                onCancel: { onCancel(appointment.id) }
             )
             .frame(width: place.width, height: blockHeight)
             .offset(x: place.leading, y: y(placed.interval.start, in: layout))

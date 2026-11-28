@@ -8,7 +8,9 @@ import SwiftUI
 /// One day of the week strip: the weekday, the date in a ring when it is the one shown, and up to three dots for how
 /// full the day is (`DayOccupancy`), never one per client. A day she does not work has its date in `ink2` and no
 /// dots; the dots of a day that is over are muted. The selection fill slides from day to day (one indicator), with the
-/// ring carrying the state, because the fill alone is 1.4:1 on the page in light.
+/// ring carrying the state, because the fill alone is 1.4:1 on the page in light. Seven days share the width, so the
+/// day stops growing at the first accessibility size (past it the weekdays and dates broke a letter per line on the
+/// iPhone SE) and a long press shows it large, as the tab bar does; VoiceOver reads the whole date.
 struct CalendarStripDay: View {
     let day: Date
     let isSelected: Bool
@@ -34,9 +36,11 @@ struct CalendarStripDay: View {
         Button(action: onSelect) {
             VStack(spacing: Spacing.xs) {
                 Text(verbatim: weekdayShort).font(Typography.footnote).foregroundStyle(Palette.ink2)
-                Text(verbatim: formatters.number(formatters.calendar.component(.day, from: day)))
+                    .lineLimit(1).minimumScaleFactor(0.7)
+                Text(verbatim: number)
                     .font(Typography.bodyStrong)
                     .foregroundStyle(numberColor)
+                    .lineLimit(1).minimumScaleFactor(0.7)
                     .frame(minWidth: 36, minHeight: 36)
                     .background {
                         if isSelected {
@@ -60,8 +64,12 @@ struct CalendarStripDay: View {
             }
             .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget)
             .contentShape(Rectangle())
+            .dynamicTypeSize(...DynamicTypeSize.accessibility1)
         }
         .buttonStyle(.plain)
+        .accessibilityShowsLargeContentViewer {
+            Text(verbatim: "\(weekdayShort) \(number)")
+        }
         .accessibilityLabel(Text(verbatim: label))
         .accessibilityValue(Text(verbatim: value ?? ""))
         .accessibilityAddTraits(isSelected ? .isSelected : [])
@@ -74,6 +82,10 @@ struct CalendarStripDay: View {
         guard isToday else { return date }
         let today = String(localized: LocalizedStringResource("calendar.today", locale: formatters.locale))
         return SpokenLabel.join([today, date], locale: formatters.locale)
+    }
+
+    private var number: String {
+        formatters.number(formatters.calendar.component(.day, from: day))
     }
 
     private var numberColor: Color {
