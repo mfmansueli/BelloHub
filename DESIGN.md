@@ -372,7 +372,7 @@ only pick a level. No screen builds a button look by hand (no fonts, fills or ca
 | 4. Confirmation | `.belloDestructiveConfirm` | Prominent glass in `destructiveFill` (the system red deepened so white reads on it), white label | Only the final in-body confirmation (Delete account's last step) |
 
 - **States.** Normal, pressed, focused and disabled are the system's own glass states (disabled: the system's dimmed
-  glass). **Loading:** `.buttonLoading(isWorking)` puts a spinner in the label color inside the button, keeps its size
+  glass, and the label at 40% like every other level, since the measured label color would otherwise stay full ink). **Loading:** `.buttonLoading(isWorking)` puts a spinner in the label color inside the button, keeps its size
   and color (it is not greyed out) and ignores taps; VoiceOver still reads the words. It is the one busy state of the
   app: on a shared row's button (`ListRowContent`: `MoreRow`, `ActionRow`) the spinner takes the chevron's place and
   the row keeps its height. Any action that can take more than about 300 ms uses it on the button that started it,
