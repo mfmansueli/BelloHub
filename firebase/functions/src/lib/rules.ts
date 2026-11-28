@@ -205,6 +205,22 @@ export function totalMinutes(serviceMinutes: number, addOnMinutes: readonly numb
  * when she booked, with no-show protection on. A booking with no frozen rule (made before D47) never counts. The one
  * owner of this answer: getBooking tells the page, cancelBooking records the mark.
  */
+/**
+ * D116: whether a booking is a home visit. A `clientHomes` page only visits homes, so the visit is one whatever was sent;
+ * `both` takes the client's choice (absent means at her place); a page that works only at her place (`studio`, or no
+ * mode: pages published before D116) refuses a home visit (`refused`: a stale page or a crafted call). `lenient`
+ * (Book again, which repeats an earlier booking's choice) drops a choice the page no longer offers instead of refusing.
+ */
+export function homeVisitFor(
+  mode: 'studio' | 'clientHomes' | 'both' | undefined,
+  asked: boolean | undefined,
+  lenient = false
+): boolean | 'refused' {
+  if (mode === 'clientHomes') return true;
+  if (mode === 'both') return asked === true;
+  return asked === true && !lenient ? 'refused' : false;
+}
+
 export function lateCancelCounts(noShowPolicy: { isOn: boolean; lateCancelCounts: boolean } | undefined): boolean {
   return noShowPolicy !== undefined && noShowPolicy.isOn && noShowPolicy.lateCancelCounts;
 }

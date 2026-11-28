@@ -12,6 +12,7 @@ import { bookingStore, dispatchBooking } from '../../app/booking/store';
 import { prefetchChoice, prefetchSlots } from '../../app/booking/slotsPrefetch';
 import { priceText } from '../../app/booking/priceText';
 import { servicePrice } from '../../app/booking/summary';
+import { heroPlace } from '../../app/booking/where';
 import { Button, Link, LinkButton } from '../../components/Button';
 import { Icon } from '../../components/Icon';
 import { PlaceCard } from '../../components/PlaceCard';
@@ -22,6 +23,7 @@ import { LegalDocumentView } from '../../components/Legal';
 import { RuleList, useRules } from '../../components/RuleList';
 import { Sheet } from '../../components/Sheet';
 import { MessageButton, NoMessageNumber } from '../../components/MessagePro';
+import { Words } from '../../components/Words';
 import { useI18n } from '../../i18n';
 import { whatsAppUrl } from '../../lib/whatsapp';
 import { useBookingGate } from './bookingGate';
@@ -51,6 +53,8 @@ export function BookingHome({ profile }: { profile: PublicProfile }): JSX.Elemen
     if (choice !== null) prefetchSlots(profile, choice, draft);
   }, [profile]);
   const credentials = profile.credentials;
+  // D116: her city, or that she visits clients at home (and where); one rule owns the wording (where.ts).
+  const place = heroPlace(profile);
 
   const pauseText =
     profile.booking.pausedUntil === undefined
@@ -80,6 +84,12 @@ export function BookingHome({ profile }: { profile: PublicProfile }): JSX.Elemen
         {profile.businessName === undefined ? null : (
           <p class="lead">
             <bdi>{profile.businessName}</bdi>
+          </p>
+        )}
+        {place === null ? null : (
+          <p class="meta hero-place" data-testid="hero-place">
+            <Icon name={place.icon} />
+            <span>{place.key === null ? <bdi>{place.params['city']}</bdi> : <Words id={place.key} params={place.params} />}</span>
           </p>
         )}
         {profile.bio === undefined || profile.bio === '' ? null : (

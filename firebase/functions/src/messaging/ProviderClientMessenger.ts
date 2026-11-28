@@ -42,7 +42,13 @@ export class ProviderClientMessenger implements ClientMessenger {
             { label: labels.googleMaps, url: request.place.maps.google }
           ]
         }
-      : undefined;
+      : request.homeVisit
+        ? {
+            title: labels.place,
+            lines: [fillTemplate(request.homeVisit.onWhatsApp ? labels.homeVisit : labels.homeVisitNoWhatsApp, request.vars, request.locale)],
+            links: []
+          }
+        : undefined;
     const action = request.manageLink ? { label: labels.changeOrCancel, url: request.manageLink } : undefined;
     await this.email.send({
       to: request.to,

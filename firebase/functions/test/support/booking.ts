@@ -24,6 +24,7 @@ export interface BookingResult {
   approval?: 'newClient' | 'personal';
   deviceToken?: string;
   deviceTokenExpiresAt?: string;
+  atClientHome?: true;
 }
 
 export type Outcome = BookingResult | { status: 'slotTaken'; alternatives: string[] } | { status: 'paused'; pausedUntil?: string };
@@ -37,6 +38,8 @@ export interface BookOptions {
   idempotencyKey?: string;
   holdKey?: string;
   note?: string;
+  /** D116: "At your home" on a `both` page. */
+  atClientHome?: boolean;
   slug?: string;
   verification?:
     | { method: 'phone'; idToken: string }
@@ -57,6 +60,7 @@ export async function book(env: TestEnv, pro: Professional, options: BookOptions
     startsAt: options.startsAt ?? FRIDAY_10,
     client: { name: client.name, phone: client.phone, ...(client.email ? { email: client.email } : {}), locale: 'pt-BR' },
     ...(options.note ? { note: options.note } : {}),
+    ...(options.atClientHome !== undefined ? { atClientHome: options.atClientHome } : {}),
     verification: options.verification ?? { method: 'phone', idToken: env.phoneToken(client.phone) },
     idempotencyKey: options.idempotencyKey ?? randomUUID(),
     ...(options.holdKey ? { holdKey: options.holdKey } : {})

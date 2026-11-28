@@ -33,7 +33,7 @@ Layer A is reached **only** through `ClientRecordRepository`; layer B **only** t
 | `ClientCheckin` | `feeling`, `note` |
 | `Client` | `importantNote`, `allergies`, `sensitivities`, `preferences`, `recurringRequests`, `stopReason` |
 | `Photo` | `image`, `thumbnail` (encrypted file bytes in `externalStorage`) |
-| `Appointment` | `privateNote` (if present), `cancellationReason` (her private reason for a cancel, WORK-09) |
+| `Appointment` | `privateNote` (if present), `cancellationReason` (her private reason for a cancel, WORK-09), `atClientHome` (a home visit booked through her link, D116: it says where a client is seen) |
 | `TimeBlock` | `reason` |
 | `SavedOption` | `name` (a saved sensitivity can be health information) |
 | `SessionPlan` | `name` (her name for a plan can say what it treats), `notes` |

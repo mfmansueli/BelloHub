@@ -66,6 +66,12 @@ export interface PublicLocation {
   readonly maps: { readonly apple: string; readonly google: string };
 }
 
+/**
+ * D116: where she sees clients. `studio` at her place (also when absent: pages published before D116), `clientHomes`
+ * only at the client's home, `both` either, the client choosing on Bk-2.
+ */
+export type VisitMode = 'studio' | 'clientHomes' | 'both';
+
 /** `PublicProfile` of API.md section 4, as published by her app. */
 export interface WireProfile {
   readonly schemaVersion: 1;
@@ -74,6 +80,9 @@ export interface WireProfile {
   readonly businessName?: string;
   readonly bio?: string;
   readonly city?: string;
+  readonly visitMode?: VisitMode;
+  /** D116: the area she covers for home visits, in her words (<= 80). Never on a studio page. */
+  readonly serviceArea?: string;
   readonly regionCode: string;
   readonly photo?: string;
   readonly timeZoneID: string;
@@ -185,6 +194,11 @@ export interface CreateBookingRequest {
     readonly locale: LocaleId;
   };
   readonly note?: string;
+  /**
+   * D116: "At your home" on a `both` page. Never sent on a studio page (the server refuses it) nor on a `clientHomes`
+   * page (the server forces it). No address travels with it: she asks the client herself.
+   */
+  readonly atClientHome?: boolean;
   readonly verification: BookingProof;
   /** New for each attempt the user starts; reused only to retry the SAME request. */
   readonly idempotencyKey: string;
@@ -209,6 +223,8 @@ export interface BookedResult {
   /** A confirmed, code-verified booking: the trusted-device token for this page and address. */
   readonly deviceToken?: string;
   readonly deviceTokenExpiresAt?: string;
+  /** D116: the booking is a home visit (absent: at her place). The pages decide "home visit" from this, never the draft. */
+  readonly atClientHome?: true;
 }
 
 /** What `createBooking` and `rebook` answer. The page learns only a coarse reason a booking waits (never the plan, D42). */
@@ -304,8 +320,10 @@ export interface WireBooking {
   readonly pendingReschedule?: { readonly requestedStart: string; readonly status: 'pending' | 'declined' };
   /** First visit, or the last sealed form is older than 12 months. */
   readonly intakeRequired: boolean;
-  /** Where she works: for a confirmed booking, or always when she put it on her page. */
+  /** Where she works: for a confirmed booking, or always when she put it on her page. Never for a home visit. */
   readonly location?: PublicLocation;
+  /** D116: a home visit; she messages the client for the address (none is stored). */
+  readonly atClientHome?: true;
   readonly tokenExpiresAt: string;
 }
 
@@ -417,6 +435,10 @@ export interface ProfessionalLite {
   readonly timeZoneID: string;
   readonly currencyCode: string;
   readonly city?: string;
+  /** D116: set by `professionalLite` (an absent or unknown mode reads as `studio`, as `visitModeOf` says). */
+  readonly visitMode?: VisitMode;
+  /** D116: only with `clientHomes` or `both`. */
+  readonly serviceArea?: string;
 }
 
 export interface PublicProfile extends ProfessionalLite {

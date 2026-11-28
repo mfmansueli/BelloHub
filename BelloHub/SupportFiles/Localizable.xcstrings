@@ -22609,6 +22609,96 @@
         }
       }
     },
+    "appointment.homeVisit.chip" : {
+      "comment" : "D116: chip on a visit row, card and the visit screen: she goes to the client (a home visit booked through her link). One or two words; also read by VoiceOver on calendar blocks.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "خدمة منزلية"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hausbesuch"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Home visit"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Home visit"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A domicilio"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A domicilio"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A domicilio"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "À domicile"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "होम सर्विस"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Layanan ke rumah"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A domicilio"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Em domicílio"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ao domicílio"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Evde hizmet"
+          }
+        }
+      }
+    },
     "appointment.late.chip" : {
       "comment" : "Chip on a visit: the client said she is running late. The minutes are shown next to it.",
       "extractionState" : "manual",
@@ -23145,6 +23235,96 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Randevu sayfanızda yok"
+          }
+        }
+      }
+    },
+    "appointment.message.askAddress.text" : {
+      "comment" : "D116: WhatsApp message from her to her client before a home visit, asking for the address. Keep {name} (client first name), {service}, {date}, {time}.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "مرحبًا {name}! هل يمكنك إرسال عنوانك لموعد {service} يوم {date} الساعة {time}؟"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hallo {name}! Könnten Sie mir für Ihren Termin ({service}) am {date} um {time} Ihre Adresse schicken?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hi {name}! For your {service} on {date} at {time}, could you send me your address?"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hi {name}! For your {service} on {date} at {time}, could you send me your address?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¡Hola, {name}! Para tu cita de {service} del {date} a las {time}, ¿me puedes enviar tu dirección?"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¡Hola, {name}! Para tu cita de {service} del {date} a las {time}, ¿me puedes mandar tu dirección?"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¡Hola, {name}! Para tu cita de {service} del {date} a las {time}, ¿me puedes mandar tu dirección?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bonjour {name} ! Pour votre {service} du {date} à {time}, pourriez-vous m'envoyer votre adresse ?"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "नमस्ते {name}! {date} को {time} बजे की आपकी {service} अपॉइंटमेंट के लिए क्या आप अपना पता भेज सकते हैं?"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Halo {name}! Untuk janji temu {service} Anda pada {date} pukul {time}, boleh kirimkan alamat Anda?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ciao {name}! Mi mandi il tuo indirizzo? È per l'appuntamento di {service} di {date} alle {time}."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Oi, {name}! Para o seu horário de {service} de {date}, às {time}, pode me mandar seu endereço?"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Olá, {name}! Pode enviar-me a sua morada para a marcação de {service} de {date}, às {time}?"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Merhaba {name}! {date} günü {time} saatindeki {service} randevunuz için adresinizi gönderebilir misiniz?"
           }
         }
       }
@@ -153987,6 +154167,96 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Bu hizmetin bakım şablonu yok, bu yüzden mesajda bakım önerisi yok. Hizmetler bölümünden ekleyin."
+          }
+        }
+      }
+    },
+    "messageClient.askAddress.title" : {
+      "comment" : "D116: name of the ready message the visit's message sheet offers first for a home visit: she asks the client for the address. At most 40 characters.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "طلب العنوان"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nach der Adresse fragen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ask for the address"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ask for the address"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pedir la dirección"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pedir la dirección"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pedir la dirección"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Demander l'adresse"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "पता पूछें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Minta alamat"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Chiedi l'indirizzo"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pedir o endereço"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pedir a morada"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Adresi sor"
           }
         }
       }

@@ -53,7 +53,8 @@ struct PaletteContrastTests {
         text("StatusPalette.pending", StatusPalette.pending.foreground, on: StatusPalette.pending.background),
         text("StatusPalette.nextUp", StatusPalette.nextUp.foreground, on: StatusPalette.nextUp.background),
         text("StatusPalette.completed", StatusPalette.completed.foreground, on: StatusPalette.completed.background),
-        text("StatusPalette.attention", StatusPalette.attention.foreground, on: StatusPalette.attention.background)
+        text("StatusPalette.attention", StatusPalette.attention.foreground, on: StatusPalette.attention.background),
+        text("StatusPalette.place", StatusPalette.place.foreground, on: StatusPalette.place.background)
     ]
 
     /// Parts of the interface and informative icons need 3:1 (WCAG 1.4.11). `ink3` is icons only.

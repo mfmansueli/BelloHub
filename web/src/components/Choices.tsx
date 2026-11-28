@@ -62,18 +62,28 @@ export function Chip({ pressed, onToggle, children, testId, disabled = false }: 
 
 interface SegmentedProps<T extends string> {
   readonly name: string;
+  /** The group's name for screen readers; not shown (a visible heading or legend sits above it). */
   readonly legend: string;
+  /** A visible heading that already names the group: it is used instead of the hidden legend, so it is read once. */
+  readonly labelledBy?: string;
+  /** A line that explains the choice (read after the group's name). */
+  readonly describedBy?: string;
   readonly value: T | null;
   readonly options: readonly { readonly value: T; readonly label: string }[];
   readonly onChange: (value: T) => void;
   readonly testId?: string;
 }
 
-/** Two or three exclusive choices (Yes / No) as radios in a fieldset. */
-export function Segmented<T extends string>({ name, legend, value, options, onChange, testId }: SegmentedProps<T>): JSX.Element {
+/**
+ * Two or three exclusive choices (Yes / No, At the studio / At your home) as native radios in a fieldset: the browser
+ * gives the radio role, the checked state, Tab into the chosen one and the arrow keys between them (mirrored in
+ * right-to-left). `radiogroup` names the set as one choice. Each segment is at least 44 px tall and wraps onto a
+ * second row rather than cutting a word (long languages, 200% text).
+ */
+export function Segmented<T extends string>({ name, legend, labelledBy, describedBy, value, options, onChange, testId }: SegmentedProps<T>): JSX.Element {
   return (
-    <fieldset>
-      <legend class="sr-only">{legend}</legend>
+    <fieldset role="radiogroup" aria-labelledby={labelledBy} aria-describedby={describedBy}>
+      {labelledBy === undefined ? <legend class="sr-only">{legend}</legend> : null}
       <div class="segmented">
         {options.map((option) => (
           <label key={option.value}>

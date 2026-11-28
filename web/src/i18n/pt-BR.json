@@ -495,5 +495,16 @@
   "wa.sealFailed": "Oi, {name}! Tentei te enviar uma coisa pela sua página de agendamento, mas não deu certo.",
   "common.noMessageNumber": "Esta página não tem um número para mandar mensagem para {name}. Fale com {name} como de costume.",
   "bk9.declinedMove": "{name} não conseguiu mudar o seu horário para {when}. Fica valendo o horário abaixo.",
-  "bk2.patchTest": "Para clientes novos, {name} pede um teste de alergia pelo menos {hours} antes do primeiro atendimento. Você pode agendar agora e combinar o teste com {name}."
+  "bk2.patchTest": "Para clientes novos, {name} pede um teste de alergia pelo menos {hours} antes do primeiro atendimento. Você pode agendar agora e combinar o teste com {name}.",
+  "where.hero.homeVisits": "Atendimento em domicílio",
+  "where.hero.homeVisitsArea": "Em domicílio · {area}",
+  "where.hero.both": "{city} · Também em domicílio",
+  "where.hero.bothNoCity": "Também em domicílio",
+  "where.title": "Onde vai ser?",
+  "where.studio": "No espaço",
+  "where.home": "Em domicílio",
+  "where.homeNote": "Em domicílio, {name} te chama no WhatsApp para pegar o endereço.",
+  "where.homeNoteNoWhatsApp": "Em domicílio, {name} entra em contato para pegar o endereço.",
+  "where.addressNext": "{name} vai te chamar no WhatsApp para pegar o endereço.",
+  "where.addressNextNoWhatsApp": "{name} vai entrar em contato para pegar o endereço."
 }

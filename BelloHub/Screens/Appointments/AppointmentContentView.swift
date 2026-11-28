@@ -181,25 +181,28 @@ struct AppointmentContentView: View {
         .contentShape(Rectangle())
     }
 
+    /// The time on its own line under the chips: beside them it sat off-centre and moved by language (HOME-1).
     private func statusRow(_ visit: VisitContext, formatters: Formatters, now: Date) -> some View {
         let appointment = visit.appointment
-        return FlowLayout(spacing: Spacing.row, lineSpacing: Spacing.sm, wrapsLongChildren: true) {
-            AppointmentStatusChip(status: appointment.status)
+        return VStack(alignment: .leading, spacing: Spacing.sm) {
+            FlowLayout(spacing: Spacing.row, lineSpacing: Spacing.sm, wrapsLongChildren: true) {
+                AppointmentStatusChip(status: appointment.status)
+                if appointment.isHomeVisit { HomeVisitChip() }
+                if let late = appointment.lateByMinutes, late > 0, appointment.status.holdsTime {
+                    HStack(spacing: Spacing.sm) {
+                        StatusChip(label: "appointment.late.chip", style: StatusPalette.pending)
+                        Text(verbatim: formatters.minutes(late)).font(Typography.meta).foregroundStyle(Palette.ink2)
+                    }
+                    .accessibilityElement(children: .combine)
+                    .accessibilityIdentifier("appointment.lateChip")
+                }
+            }
             Text(spoken: formatters.visitWhen(
                 appointment, now: now, today: LocalizedStringResource("appointment.today").resolved(in: locale),
                 tomorrow: LocalizedStringResource("appointment.tomorrow").resolved(in: locale)
             ), locale: locale)
-            .font(Typography.meta)
-            .foregroundStyle(Palette.ink2)
+            .font(Typography.meta).foregroundStyle(Palette.ink2)
             .accessibilityIdentifier("appointment.when")
-            if let late = appointment.lateByMinutes, late > 0, appointment.status.holdsTime {
-                HStack(spacing: Spacing.sm) {
-                    StatusChip(label: "appointment.late.chip", style: StatusPalette.pending)
-                    Text(verbatim: formatters.minutes(late)).font(Typography.meta).foregroundStyle(Palette.ink2)
-                }
-                .accessibilityElement(children: .combine)
-                .accessibilityIdentifier("appointment.lateChip")
-            }
         }
     }
 

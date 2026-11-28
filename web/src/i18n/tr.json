@@ -495,5 +495,16 @@
   "wa.sealFailed": "Merhaba {name}, randevu sayfanız üzerinden size bir şey göndermeye çalıştım ama gitmedi.",
   "common.noMessageNumber": "Bu sayfada {name} ile mesajlaşmak için bir numara yok. Lütfen {name} ile her zamanki yoldan iletişime geçin.",
   "bk9.declinedMove": "{name}, randevunuzu {when} saatine taşıyamadı. Randevunuz aşağıdaki saatte kalıyor.",
-  "bk2.patchTest": "{name}, yeni müşterilerden ilk randevudan en az {hours} önce alerji testi ister. Şimdi randevu alabilir, testi {name} ile ayarlayabilirsiniz."
+  "bk2.patchTest": "{name}, yeni müşterilerden ilk randevudan en az {hours} önce alerji testi ister. Şimdi randevu alabilir, testi {name} ile ayarlayabilirsiniz.",
+  "where.hero.homeVisits": "Evde hizmet",
+  "where.hero.homeVisitsArea": "Evde hizmet · {area}",
+  "where.hero.both": "{city} · Evde hizmet de var",
+  "where.hero.bothNoCity": "Evde hizmet de var",
+  "where.title": "Nerede olsun?",
+  "where.studio": "Salonda",
+  "where.home": "Evinizde",
+  "where.homeNote": "Evde hizmette {name}, adresinizi öğrenmek için size WhatsApp'tan yazar.",
+  "where.homeNoteNoWhatsApp": "Evde hizmette {name}, adresinizi öğrenmek için sizinle iletişime geçer.",
+  "where.addressNext": "{name}, adresinizi öğrenmek için size WhatsApp'tan yazacak.",
+  "where.addressNextNoWhatsApp": "{name}, adresinizi öğrenmek için sizinle iletişime geçecek."
 }

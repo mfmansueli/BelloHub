@@ -102,6 +102,8 @@ export interface CalendarDetails {
   readonly professional: { readonly displayName: string; readonly city?: string | undefined };
   /** Where she works, when this booking may see it: LOCATION and a map link in the description. */
   readonly place?: PublicLocation | undefined;
+  /** D116: a home visit. The entry has no LOCATION at all (not even her city) and no map link: it is at the client's. */
+  readonly atClientHome?: boolean;
 }
 
 /**
@@ -109,8 +111,9 @@ export interface CalendarDetails {
  * portal link, so a shared calendar or a synced device cannot hand the booking to someone else.
  */
 export function calendarEvent(booking: CalendarDetails, pageUrl: string, t: (key: string, params?: Record<string, string>) => string, language: string): CalendarEvent {
-  const place = booking.place;
-  const location = place === undefined ? booking.professional.city : place.lines.join(', ');
+  const home = booking.atClientHome === true;
+  const place = home ? undefined : booking.place;
+  const location = home ? undefined : place === undefined ? booking.professional.city : place.lines.join(', ');
   const description = [t('ics.page', { link: pageUrl }), ...(place === undefined ? [] : [t('ics.map', { link: place.maps.google })])].join('\n');
   return {
     uid: booking.bookingId,

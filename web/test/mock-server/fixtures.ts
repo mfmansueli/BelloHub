@@ -231,6 +231,30 @@ export function scenarios(): Scenario[] {
       knownClients: known,
       noShow: {},
     },
+    // D116, home visits: one page per mode. `maria` itself is a page from before D116 (no visitMode: a studio).
+    { slug: 'maria-studio', profile: (key) => base('maria-studio', key, { visitMode: 'studio' }), knownClients: known, noShow: {} },
+    {
+      slug: 'maria-home',
+      profile: (key) => base('maria-home', key, { visitMode: 'clientHomes', serviceArea: 'Zona Sul e Centro' }),
+      knownClients: known,
+      noShow: {},
+      // Even with her address public, a home visit never shows it.
+      place: { location: PLACE, visibility: 'public' },
+    },
+    {
+      slug: 'maria-both',
+      profile: (key) => base('maria-both', key, { visitMode: 'both', serviceArea: 'Zona Sul', location: PLACE }),
+      knownClients: known,
+      noShow: {},
+      place: { location: PLACE, visibility: 'public' },
+    },
+    {
+      slug: 'maria-both-approval',
+      profile: (key) => base('maria-both-approval', key, { visitMode: 'both', booking: { acceptingBookings: true, requiresApproval: true, maxGuests: 1, maxDaysAhead: 60 } }),
+      knownClients: known,
+      noShow: {},
+    },
+    { slug: 'maria-both-nowa', profile: (key) => withoutWhatsApp(base('maria-both-nowa', key, { visitMode: 'both' })), knownClients: known, noShow: {} },
     {
       slug: 'maria-done',
       profile: (key) => base('maria-done', key),

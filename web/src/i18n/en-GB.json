@@ -495,5 +495,16 @@
   "wa.sealFailed": "Hi {name}, I tried to send you something through your booking page, but it did not go through.",
   "common.noMessageNumber": "This page has no number to message {name}. Please contact {name} the way you usually do.",
   "bk9.declinedMove": "{name} could not move your appointment to {when}. It stays at the time below.",
-  "bk2.patchTest": "For new clients, {name} asks for a patch test at least {hours} before the first visit. You can book now and plan the test with {name}."
+  "bk2.patchTest": "For new clients, {name} asks for a patch test at least {hours} before the first visit. You can book now and plan the test with {name}.",
+  "where.hero.homeVisits": "Home visits",
+  "where.hero.homeVisitsArea": "Home visits · {area}",
+  "where.hero.both": "{city} · Home visits too",
+  "where.hero.bothNoCity": "Home visits too",
+  "where.title": "Where?",
+  "where.studio": "At the studio",
+  "where.home": "At your home",
+  "where.homeNote": "For a home visit, {name} will message you on WhatsApp for your address.",
+  "where.homeNoteNoWhatsApp": "For a home visit, {name} will message you for your address.",
+  "where.addressNext": "{name} will message you on WhatsApp for your address.",
+  "where.addressNextNoWhatsApp": "{name} will message you for your address."
 }

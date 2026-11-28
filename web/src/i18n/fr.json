@@ -495,5 +495,16 @@
   "wa.sealFailed": "Bonjour {name}, j’ai essayé de vous envoyer quelque chose depuis votre page de réservation, mais cela n’a pas fonctionné.",
   "common.noMessageNumber": "Cette page n’a pas de numéro pour écrire à {name}. Contactez {name} comme d’habitude.",
   "bk9.declinedMove": "{name} n’a pas pu déplacer votre rendez-vous au {when}. Il reste à l’horaire ci-dessous.",
-  "bk2.patchTest": "Pour les nouveaux clients, {name} demande un test cutané au moins {hours} avant le premier rendez-vous. Vous pouvez réserver dès maintenant et convenir du test avec {name}."
+  "bk2.patchTest": "Pour les nouveaux clients, {name} demande un test cutané au moins {hours} avant le premier rendez-vous. Vous pouvez réserver dès maintenant et convenir du test avec {name}.",
+  "where.hero.homeVisits": "À domicile",
+  "where.hero.homeVisitsArea": "À domicile · {area}",
+  "where.hero.both": "{city} · Aussi à domicile",
+  "where.hero.bothNoCity": "Aussi à domicile",
+  "where.title": "Où préférez-vous ?",
+  "where.studio": "Sur place",
+  "where.home": "À domicile",
+  "where.homeNote": "Pour une prestation à domicile, {name} vous écrira sur WhatsApp pour vous demander votre adresse.",
+  "where.homeNoteNoWhatsApp": "Pour une prestation à domicile, {name} vous contactera pour vous demander votre adresse.",
+  "where.addressNext": "{name} vous écrira sur WhatsApp pour vous demander votre adresse.",
+  "where.addressNextNoWhatsApp": "{name} vous contactera pour vous demander votre adresse."
 }

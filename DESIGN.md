@@ -75,7 +75,8 @@ family, `sage…` the green, `peach…` the slate**, `sand` a neutral grey.
 Every text token also has an Increase Contrast value (darker in light, lighter in dark). `onAction` turns pure black
 with Increase Contrast; the `action` fill stays put, because a darker orange would lower the label's ratio.
 
-Area namespaces: `StatusPalette` (`confirmed`, `pending`, `nextUp`, `completed`, `attention`; foreground,
+Area namespaces: `StatusPalette` (`confirmed`, `pending`, `nextUp`, `completed`, `attention`, and `place` for where a
+visit happens, D116, in the slate `peach` family with the house symbol so it never reads as a status; foreground,
 background and dot), `AvatarPalette` (four gradient pairs chosen by a stable FNV-1a hash of the id; the ends are the
 brand card fills, initials the deep family accent), `HeroPalette` (the hero surface, a neutral graphite `#262626` to
 `#141414` in both appearances with an orange `#FF5A1F` glow at 34 % and a faint warm one, white text, `#D6D6D3`
@@ -250,7 +251,7 @@ Generic, no business rules, in `DesignSystem/Components/` (and `Styles/`, `Backg
 |---|---|
 | `BelloButtonStyle` (+ `.belloPrimary`, `.belloSecondary`, `.belloTertiary`, `.belloLink`, `.belloOnHero`, `.belloDestructive`, `.belloDestructiveConfirm`, `.belloChip(selected:)`) | The one button style and the single owner of the button hierarchy (D107, BTN-1; see Buttons below): a `PrimitiveButtonStyle` that wraps the system's `.glassProminent` / `.glass` styles. Chips stay 44 pt capsules, 56 pt (`gloveTarget`) under `.controlSize(.large)`, which the treatment flow sets; a selected chip is `selectionFill`, `selectionInk` label and a 1.5 pt `selectionInk` ring. A chip label sits in `OneLineFit`: it keeps one line whenever the room holds it (within a point of pixel rounding, so "12 hr" never breaks) and wraps only in really narrower room |
 | `Avatar` + `Initials` | Gradient pair by id hash, initials in locale casing (Turkish `İ`), decorative. Shows `photo` instead of the initials when there is one; screens pass it through `PhotoAvatar` (`Screens/Shared/Avatar/`, PHOTO-1), never by hand |
-| `StatusChip` | 26 pt capsule, dot and a word |
+| `StatusChip` | 26 pt capsule, dot and a word; a style that is not a status (`leadsWithSymbol`: `StatusPalette.place`) shows its symbol in place of the dot, same size and capsule |
 | `SectionHeader` | 20/600 title (heading trait), optional action (`actionIdentifier`), 44 pt target; the title and the action share the line only while both fit whole, otherwise the action goes under the title (`LabelValueLayout`, ROW-1) |
 | `ListCard` + `belloCard()` | Surface, hairline, `e1`, radius 24; inset dividers start at the text edge (72 pt) |
 | `InsightTile` | Solid brand fill (`sageFill`, `peachFill`, `roseFill`), a family badge with the family accent icon, `onBrandCard` numeral and label, Fraunces numeral (capped before AX3), one accessibility element; put tiles in a `FittingRow` with `fillsWidth`: side by side only while every label fits its share on one line (a third of the width left 75 pt and "Appointments" broke inside the word), heights matched, one under the other otherwise (ROW-1) |
@@ -1030,6 +1031,19 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
   publishes it (Booking page settings "Show my photo on my booking page"), fills the hero circle (`.avatar-lg img`);
   without one the circle keeps her initials. `test/e2e/photo.spec.ts` and `test/e2e/patterns.spec.ts` drive these and
   save screenshots (pt-BR, German, Arabic, light and dark, 320 px).
+- **Home visits (HOME-1, D116, 2026-11-28)**: Bk-1 has a `meta` line under her business name (`hero-place`): a 16 px
+  `pin` and her city on a studio page, a 16 px `house` (new in `Icon.tsx`, same stroke) and "Home visits · <area>" or
+  "<city> · Home visits too"; her words sit in `<bdi>` (`Words`). Bk-2 of a both page has, under the services, a
+  `section` heading "Where?" over the shared `Segmented` ("At the studio" preselected / "At your home") and a quiet
+  info `Notice` (`where-note`) that the professional messages for the address; a home-visits-only page shows that
+  line with the `house` icon and no choice. `Segmented` is now a `radiogroup` (fieldset of native radios: one Tab stop,
+  arrows mirrored in Arabic, 44 px segments that wrap rather than cut a word, the focus ring of every choice); with
+  `labelledBy` / `describedBy` a visible heading names it and the note describes it, read once. Bk-8, Bk-10 and Bk-9
+  of a home visit show `HomeVisitCard` (`PlaceCard.tsx`) where the address card would be: the `house` icon and
+  "Where", "At your home", and a `meta` line "<Name> will message you (on WhatsApp) for your address"; never her
+  address. Identifiers `hero-place`, `where-choice`, `where-studio`, `where-home`, `where-note`, `home-visit`,
+  `home-visit-where`, `home-visit-next`. `test/e2e/home-visits.spec.ts` saves screenshots (pt-BR, en, de, light and
+  dark, 320, 390 and 1440 px; Arabic).
 
 ### Smart slots (D56)
 
@@ -1269,6 +1283,15 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
 - **Quick replies.** A sixth word chip, `{address}`: her address lines, the "how to find us" note and a Google Maps
   link on lines of their own; without an address the word and its line disappear. The built-in "Confirm appointment"
   and "Reschedule" carry it and end with the link on its own line.
+- **Home visit (HOME-1, D116, 2026-11-28).** A visit booked as a home visit carries `HomeVisitChip` (the shared
+  `StatusChip`, `StatusPalette.place` with the `home` symbol in place of the dot, "Home visit",
+  `appointment.homeVisitChip`) next to its status chip: Home's
+  visit rows and next-visit card (status and place chips in one `FlowLayout`), the day list rows (under the service)
+  and the visit screen's status row (chips on one wrapping line, the time on its own line under them, for every
+  visit and language). The calendar block shows the `home` symbol after the time
+  (`calendar.visit.homeVisit`) and VoiceOver reads "…, Home visit". While a home visit is ahead, the message sheet
+  preselects "Ask for the address" (`AddressRequestReply`, first on the Quick replies list, not editable, never stored
+  as hers): the record keeps no client address, so asking is her next step. Never in a lock-screen push, widget or toast.
 - **2.9 Waitlist.** Once the server holds the time for a person, the row shows "Send" (`belloChip`, `waitlist.send.<id>`,
   "Send again" after the chat opened) that opens WhatsApp with the offer and its one-time link; the share-sheet card
   (`ShareFallbackCard`, `waitlist.shareFallback`) when no chat app opens.

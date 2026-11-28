@@ -120,6 +120,11 @@ export const createBooking = {
     startsAt: Instant,
     client: ClientSchema,
     note: looseText(300, true).optional(),
+    /**
+     * D116: "At your home" on a `both` page. Forced true on a `clientHomes` page; true on a studio page is refused
+     * (`INVALID_ARGUMENT`, field `atClientHome`). No address goes with it: she asks the client herself.
+     */
+    atClientHome: z.boolean().optional(),
     verification: BookingVerificationSchema,
     idempotencyKey: Uuid,
     holdKey: HoldKey.optional()
@@ -149,7 +154,9 @@ export const createBooking = {
       approval: z.enum(['newClient', 'personal']).optional(),
       /** Only on a confirmed booking verified by an e-mail code: a trusted-device token for this page and this e-mail. */
       deviceToken: Token.optional(),
-      deviceTokenExpiresAt: Instant.optional()
+      deviceTokenExpiresAt: Instant.optional(),
+      /** D116: the booking is a home visit (absent: at her place). */
+      atClientHome: z.literal(true).optional()
     }),
     SlotResultAlternatives,
     z.strictObject({
@@ -261,8 +268,10 @@ export const getBooking = {
       .strictObject({ requestedStart: Instant, status: z.enum(['pending', 'declined']) })
       .optional(),
     intakeRequired: z.boolean(),
-    /** Where she works: for a confirmed booking, or always when she put it on her booking page. */
+    /** Where she works: for a confirmed booking, or always when she put it on her booking page. Never for a home visit. */
     location: PublicLocationSchema.optional(),
+    /** D116: a home visit: she messages the client for the address (no address is stored). */
+    atClientHome: z.literal(true).optional(),
     tokenExpiresAt: Instant
   })
 };

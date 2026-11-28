@@ -875,21 +875,25 @@ export interface EmailLabels {
   changeOrCancel: string;
   /** The button to the booking page (a time to choose), in place of its address in the HTML part. */
   chooseTime: string;
+  /** D116: under "Where" for a home visit, when her page has a WhatsApp number. `{professional}` is her name. */
+  homeVisit: string;
+  /** D116: the same without a WhatsApp number on her page. */
+  homeVisitNoWhatsApp: string;
 }
 
 export const EMAIL_LABELS: Record<WrittenLocale, EmailLabels> = {
-  'pt-BR': { place: 'Onde', appleMaps: 'Mapas da Apple', googleMaps: 'Google Maps', changeOrCancel: 'Remarcar ou cancelar', chooseTime: 'Escolher um horário' },
-  'pt-PT': { place: 'Onde', appleMaps: 'Mapas da Apple', googleMaps: 'Google Maps', changeOrCancel: 'Alterar ou desmarcar', chooseTime: 'Escolher um horário' },
-  'es-MX': { place: 'Dónde', appleMaps: 'Mapas de Apple', googleMaps: 'Google Maps', changeOrCancel: 'Cambiar o cancelar', chooseTime: 'Elegir un horario' },
-  es: { place: 'Dónde', appleMaps: 'Mapas de Apple', googleMaps: 'Google Maps', changeOrCancel: 'Cambiar o cancelar', chooseTime: 'Elegir una hora' },
-  en: { place: 'Where', appleMaps: 'Apple Maps', googleMaps: 'Google Maps', changeOrCancel: 'Change or cancel', chooseTime: 'Choose a time' },
-  it: { place: 'Dove', appleMaps: 'Mappe di Apple', googleMaps: 'Google Maps', changeOrCancel: 'Sposta o annulla', chooseTime: 'Scegli un orario' },
-  fr: { place: 'Où', appleMaps: "Plans d'Apple", googleMaps: 'Google Maps', changeOrCancel: 'Déplacer ou annuler', chooseTime: 'Choisir un créneau' },
-  de: { place: 'Wo', appleMaps: 'Apple Karten', googleMaps: 'Google Maps', changeOrCancel: 'Verschieben oder absagen', chooseTime: 'Termin wählen' },
-  tr: { place: 'Nerede', appleMaps: 'Apple Haritalar', googleMaps: 'Google Haritalar', changeOrCancel: 'Ertele veya iptal et', chooseTime: 'Saat seç' },
-  id: { place: 'Lokasi', appleMaps: 'Apple Maps', googleMaps: 'Google Maps', changeOrCancel: 'Jadwalkan ulang atau batalkan', chooseTime: 'Pilih waktu' },
-  hi: { place: 'कहाँ', appleMaps: 'Apple Maps', googleMaps: 'Google Maps', changeOrCancel: 'बदलें या रद्द करें', chooseTime: 'समय चुनें' },
-  ar: { place: 'المكان', appleMaps: 'خرائط Apple', googleMaps: 'خرائط Google', changeOrCancel: 'تغيير الموعد أو إلغاؤه', chooseTime: 'اختيار موعد' }
+  'pt-BR': { place: 'Onde', appleMaps: 'Mapas da Apple', googleMaps: 'Google Maps', changeOrCancel: 'Remarcar ou cancelar', chooseTime: 'Escolher um horário', homeVisit: 'Em domicílio. {professional} vai te chamar no WhatsApp para pegar o endereço.', homeVisitNoWhatsApp: 'Em domicílio. {professional} vai entrar em contato para pegar o endereço.' },
+  'pt-PT': { place: 'Onde', appleMaps: 'Mapas da Apple', googleMaps: 'Google Maps', changeOrCancel: 'Alterar ou desmarcar', chooseTime: 'Escolher um horário', homeVisit: 'Ao domicílio. {professional} vai enviar-lhe uma mensagem no WhatsApp a pedir a morada.', homeVisitNoWhatsApp: 'Ao domicílio. {professional} vai entrar em contacto consigo para pedir a morada.' },
+  'es-MX': { place: 'Dónde', appleMaps: 'Mapas de Apple', googleMaps: 'Google Maps', changeOrCancel: 'Cambiar o cancelar', chooseTime: 'Elegir un horario', homeVisit: 'A domicilio. {professional} te escribirá por WhatsApp para pedirte la dirección.', homeVisitNoWhatsApp: 'A domicilio. {professional} te contactará para pedirte la dirección.' },
+  es: { place: 'Dónde', appleMaps: 'Mapas de Apple', googleMaps: 'Google Maps', changeOrCancel: 'Cambiar o cancelar', chooseTime: 'Elegir una hora', homeVisit: 'A domicilio. {professional} te escribirá por WhatsApp para pedirte la dirección.', homeVisitNoWhatsApp: 'A domicilio. {professional} se pondrá en contacto contigo para pedirte la dirección.' },
+  en: { place: 'Where', appleMaps: 'Apple Maps', googleMaps: 'Google Maps', changeOrCancel: 'Change or cancel', chooseTime: 'Choose a time', homeVisit: 'At your home. {professional} will message you on WhatsApp for your address.', homeVisitNoWhatsApp: 'At your home. {professional} will message you for your address.' },
+  it: { place: 'Dove', appleMaps: 'Mappe di Apple', googleMaps: 'Google Maps', changeOrCancel: 'Sposta o annulla', chooseTime: 'Scegli un orario', homeVisit: 'A domicilio. {professional} ti scriverà su WhatsApp per chiederti l\'indirizzo.', homeVisitNoWhatsApp: 'A domicilio. {professional} ti contatterà per chiederti l\'indirizzo.' },
+  fr: { place: 'Où', appleMaps: "Plans d'Apple", googleMaps: 'Google Maps', changeOrCancel: 'Déplacer ou annuler', chooseTime: 'Choisir un créneau', homeVisit: 'À domicile. {professional} vous écrira sur WhatsApp pour vous demander votre adresse.', homeVisitNoWhatsApp: 'À domicile. {professional} vous contactera pour vous demander votre adresse.' },
+  de: { place: 'Wo', appleMaps: 'Apple Karten', googleMaps: 'Google Maps', changeOrCancel: 'Verschieben oder absagen', chooseTime: 'Termin wählen', homeVisit: 'Bei Ihnen zu Hause. {professional} fragt Sie per WhatsApp noch nach Ihrer Adresse.', homeVisitNoWhatsApp: 'Bei Ihnen zu Hause. {professional} fragt Sie noch nach Ihrer Adresse.' },
+  tr: { place: 'Nerede', appleMaps: 'Apple Haritalar', googleMaps: 'Google Haritalar', changeOrCancel: 'Ertele veya iptal et', chooseTime: 'Saat seç', homeVisit: 'Evinizde. {professional}, adresinizi öğrenmek için size WhatsApp\'tan yazacak.', homeVisitNoWhatsApp: 'Evinizde. {professional}, adresinizi öğrenmek için sizinle iletişime geçecek.' },
+  id: { place: 'Lokasi', appleMaps: 'Apple Maps', googleMaps: 'Google Maps', changeOrCancel: 'Jadwalkan ulang atau batalkan', chooseTime: 'Pilih waktu', homeVisit: 'Di rumah Anda. {professional} akan menanyakan alamat Anda lewat WhatsApp.', homeVisitNoWhatsApp: 'Di rumah Anda. {professional} akan menghubungi Anda untuk menanyakan alamat.' },
+  hi: { place: 'कहाँ', appleMaps: 'Apple Maps', googleMaps: 'Google Maps', changeOrCancel: 'बदलें या रद्द करें', chooseTime: 'समय चुनें', homeVisit: 'आपके घर पर। {professional} WhatsApp पर आपका पता पूछेंगे।', homeVisitNoWhatsApp: 'आपके घर पर। {professional} आपसे संपर्क करके पता पूछेंगे।' },
+  ar: { place: 'المكان', appleMaps: 'خرائط Apple', googleMaps: 'خرائط Google', changeOrCancel: 'تغيير الموعد أو إلغاؤه', chooseTime: 'اختيار موعد', homeVisit: 'في منزلك. ستصلك رسالة من {professional} عبر واتساب لطلب عنوانك.', homeVisitNoWhatsApp: 'في منزلك. ستصلك رسالة من {professional} لطلب عنوانك.' }
 };
 
 export function emailLabelsFor(locale: LocaleId): EmailLabels {
@@ -901,7 +905,9 @@ export function emailLabelsFor(locale: LocaleId): EmailLabels {
     appleMaps: labels.appleMaps,
     googleMaps: labels.googleMaps,
     changeOrCancel: britishSpelling(labels.changeOrCancel),
-    chooseTime: britishSpelling(labels.chooseTime)
+    chooseTime: britishSpelling(labels.chooseTime),
+    homeVisit: britishSpelling(labels.homeVisit),
+    homeVisitNoWhatsApp: britishSpelling(labels.homeVisitNoWhatsApp)
   };
 }
 

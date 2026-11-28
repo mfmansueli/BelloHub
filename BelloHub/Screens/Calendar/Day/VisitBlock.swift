@@ -84,6 +84,9 @@ struct VisitBlock: View {
                     if showsSymbol { statusSymbol(style) }
                     Text(verbatim: text.span(appointment))
                         .font(Typography.footnoteStrong).foregroundStyle(style.foreground)
+                    // D116: a timeline block has no room for the "Home visit" word, so its symbol (the chip's own,
+                    // `StatusPalette.place`) stands after the time; the VoiceOver label says the word.
+                    if appointment.isHomeVisit { homeVisitSymbol(style) }
                 }
                 Text(verbatim: clientName).font(Typography.bodyStrong).foregroundStyle(style.foreground)
                 Text(verbatim: appointment.serviceName).font(Typography.meta).foregroundStyle(style.foreground)
@@ -97,6 +100,14 @@ struct VisitBlock: View {
                     .lineLimit(2).minimumScaleFactor(0.6)
             }
         }
+    }
+
+    private func homeVisitSymbol(_ style: StatusStyle) -> some View {
+        Image(icon: StatusPalette.place.symbol)
+            .font(Typography.caption)
+            .foregroundStyle(style.foreground)
+            .accessibilityHidden(true)
+            .accessibilityIdentifier("calendar.visit.homeVisit")
     }
 
     private func statusSymbol(_ style: StatusStyle) -> some View {

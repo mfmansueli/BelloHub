@@ -488,5 +488,16 @@
   "wa.sealFailed": "Halo {name}, saya mencoba mengirim sesuatu lewat halaman pemesanan Anda, tetapi tidak berhasil.",
   "common.noMessageNumber": "Halaman ini tidak memiliki nomor untuk mengirim pesan ke {name}. Silakan hubungi {name} seperti biasa.",
   "bk9.declinedMove": "{name} belum bisa memindahkan janji temu Anda ke {when}. Janji temu tetap pada waktu di bawah.",
-  "bk2.patchTest": "Untuk klien baru, {name} meminta uji alergi paling lambat {hours} sebelum kunjungan pertama. Anda bisa memesan sekarang dan mengatur ujinya dengan {name}."
+  "bk2.patchTest": "Untuk klien baru, {name} meminta uji alergi paling lambat {hours} sebelum kunjungan pertama. Anda bisa memesan sekarang dan mengatur ujinya dengan {name}.",
+  "where.hero.homeVisits": "Layanan ke rumah",
+  "where.hero.homeVisitsArea": "Layanan ke rumah · {area}",
+  "where.hero.both": "{city} · Juga bisa ke rumah",
+  "where.hero.bothNoCity": "Juga bisa ke rumah",
+  "where.title": "Di mana?",
+  "where.studio": "Di studio",
+  "where.home": "Di rumah Anda",
+  "where.homeNote": "Untuk layanan ke rumah, {name} akan menanyakan alamat Anda lewat WhatsApp.",
+  "where.homeNoteNoWhatsApp": "Untuk layanan ke rumah, {name} akan menghubungi Anda untuk menanyakan alamat.",
+  "where.addressNext": "{name} akan menanyakan alamat Anda lewat WhatsApp.",
+  "where.addressNextNoWhatsApp": "{name} akan menghubungi Anda untuk menanyakan alamat."
 }

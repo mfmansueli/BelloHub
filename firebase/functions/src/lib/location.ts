@@ -9,8 +9,13 @@ import { dataOf, refs } from './store.js';
  * (it is on her page anyway); with `confirmed`, the default, only a client whose booking is confirmed (or a visit she closed as
  * completed, JOURNEY-04), so a request still waiting for her never reveals what may be her home. Pure.
  */
-export function shownLocation(stored: BusinessLocationDoc | undefined, status: BookingStatus): PublicLocation | undefined {
-  if (!stored) return undefined;
+export function shownLocation(
+  stored: BusinessLocationDoc | undefined,
+  booking: { status: BookingStatus; atClientHome?: true | undefined }
+): PublicLocation | undefined {
+  // D116: she goes to the client, so her own address is not where the visit is.
+  if (!stored || booking.atClientHome) return undefined;
+  const { status } = booking;
   return stored.visibility === 'public' || status === 'confirmed' || status === 'completed' ? stored.location : undefined;
 }
 

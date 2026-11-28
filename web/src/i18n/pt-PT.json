@@ -495,5 +495,16 @@
   "wa.sealFailed": "Olá, {name}. Tentei enviar-lhe algo pela sua página de marcações, mas não consegui.",
   "common.noMessageNumber": "Esta página não tem um número para enviar mensagem a {name}. Contacte {name} da forma habitual.",
   "bk9.declinedMove": "{name} não conseguiu passar a sua marcação para {when}. Mantém-se na hora abaixo.",
-  "bk2.patchTest": "Para clientes novos, {name} pede um teste de alergia pelo menos {hours} antes da primeira visita. Pode marcar já e combinar o teste com {name}."
+  "bk2.patchTest": "Para clientes novos, {name} pede um teste de alergia pelo menos {hours} antes da primeira visita. Pode marcar já e combinar o teste com {name}.",
+  "where.hero.homeVisits": "Serviço ao domicílio",
+  "where.hero.homeVisitsArea": "Ao domicílio · {area}",
+  "where.hero.both": "{city} · Também ao domicílio",
+  "where.hero.bothNoCity": "Também ao domicílio",
+  "where.title": "Onde prefere?",
+  "where.studio": "No espaço",
+  "where.home": "Ao domicílio",
+  "where.homeNote": "Se for ao domicílio, {name} envia-lhe uma mensagem no WhatsApp a pedir a morada.",
+  "where.homeNoteNoWhatsApp": "Se for ao domicílio, {name} entra em contacto consigo para pedir a morada.",
+  "where.addressNext": "{name} vai enviar-lhe uma mensagem no WhatsApp a pedir a morada.",
+  "where.addressNextNoWhatsApp": "{name} vai entrar em contacto consigo para pedir a morada."
 }

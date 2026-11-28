@@ -155,11 +155,25 @@ struct VaultEncryptionTests {
         #expect(try VaultCoding.split(client).sensitive != nil)
     }
 
+    @Test("A home visit's place is sealed with the visit's private part and comes back the same (D116)")
+    func homeVisitIsSealed() throws {
+        let start = Date(timeIntervalSince1970: 1_790_000_000)
+        var visit = Appointment(clientID: UUID(), serviceName: "Glow", startsAt: start,
+                                endsAt: start.addingTimeInterval(3600), createdAt: start)
+        visit.atClientHome = true
+
+        let split = try VaultCoding.split(visit)
+        let plain = try #require(try JSONSerialization.jsonObject(with: split.plain) as? [String: Any])
+        #expect(plain["atClientHome"] == nil)
+        #expect(split.sensitive != nil)
+        #expect(try VaultCoding.merge(Appointment.self, plain: split.plain, sensitive: split.sensitive).isHomeVisit)
+    }
+
     @Test("The sensitive keys are exactly the ones docs/05-DATA-MODEL.md section 1 lists")
     func sensitiveKeysMatchTheDataModel() {
         #expect(Client.sensitiveKeys == ["importantNote", "allergies", "sensitivities", "preferences",
                                          "recurringRequests", "stopReason"])
-        #expect(Appointment.sensitiveKeys == ["cancellationReason", "privateNote"])
+        #expect(Appointment.sensitiveKeys == ["cancellationReason", "privateNote", "atClientHome"])
         #expect(TreatmentRecord.sensitiveKeys == ["notes", "technique", "productsUsed", "resultDetail", "reaction",
                                                   "aftercare", "nextSessionSuggestion", "nextVisitReminder",
                                                   "fieldEntries"])

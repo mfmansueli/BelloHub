@@ -39,7 +39,8 @@ struct QuickReplyChoiceList: View {
             options: replies.map { reply in
                 ChoiceOption(
                     id: reply.id, title: reply.title, subtitle: QuickReplyChoice.preview(reply.text),
-                    isEditable: reply.builtIn == nil
+                    // Built-in ones and the visit's own "Ask for the address" (D116) are not hers to edit or delete.
+                    isEditable: reply.builtInKey == nil
                 )
             },
             selection: .single(selection),

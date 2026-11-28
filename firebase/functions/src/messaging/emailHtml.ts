@@ -138,7 +138,7 @@ function placeHtml(place: EmailPlace): string {
     place.directions
       ? `<p class="bh-ink2" style="margin:4px 0 0;font-size:14px;line-height:1.5;color:${EMAIL_COLORS.ink2}">${escapeHtml(place.directions)}</p>`
       : '',
-    `<p style="margin:8px 0 0;font-size:15px;line-height:1.6">${links}</p>`,
+    links === '' ? '' : `<p style="margin:8px 0 0;font-size:15px;line-height:1.6">${links}</p>`,
     '</div>'
   ].join('');
 }

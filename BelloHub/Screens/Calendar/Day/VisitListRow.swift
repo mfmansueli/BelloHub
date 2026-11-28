@@ -22,6 +22,7 @@ struct VisitListRow: View {
                 Text(verbatim: text.span(appointment)).font(Typography.footnoteStrong)
                 Text(verbatim: clientName).font(Typography.bodyStrong)
                 Text(verbatim: appointment.serviceName).font(Typography.meta)
+                if appointment.isHomeVisit { HomeVisitChip().padding(.top, Spacing.xxs) }
             }
             .foregroundStyle(style.foreground)
             .padding(Spacing.md)

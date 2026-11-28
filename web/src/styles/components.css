@@ -101,6 +101,9 @@ summary { min-block-size: 44px; padding-block: 11px; box-sizing: border-box; cur
 .brand-head { display: flex; align-items: center; gap: var(--space-row); font-weight: 600; font-size: var(--fs-callout); }
 .hero-head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; }
 .hero-head .lead { max-inline-size: 310px; }
+/* D116: her city, or that she visits clients at home, under her name. */
+.hero-head .hero-place { display: flex; align-items: center; justify-content: center; gap: var(--space-xs); max-inline-size: 310px; }
+.hero-place .icon { inline-size: 16px; block-size: 16px; }
 .by { display: flex; align-items: center; justify-content: center; gap: 8px; margin-block-start: 28px; color: var(--ink-2); font-size: var(--fs-footnote); }
 .by svg { inline-size: 18px; block-size: 18px; }
 .by { flex-wrap: wrap; }

@@ -386,6 +386,9 @@
           "type": "string",
           "maxLength": 1200
         },
+        "atClientHome": {
+          "type": "boolean"
+        },
         "verification": {
           "oneOf": [
             {
@@ -538,6 +541,10 @@
             "deviceTokenExpiresAt": {
               "type": "string",
               "format": "date-time"
+            },
+            "atClientHome": {
+              "type": "boolean",
+              "const": true
             }
           },
           "required": [
@@ -1384,6 +1391,10 @@
           ],
           "additionalProperties": false
         },
+        "atClientHome": {
+          "type": "boolean",
+          "const": true
+        },
         "tokenExpiresAt": {
           "type": "string",
           "format": "date-time"
@@ -1900,11 +1911,16 @@
               "minLength": 1,
               "maxLength": 600
             },
-            "city": {
+            "city": {},
+            "visitMode": {
               "type": "string",
-              "minLength": 1,
-              "maxLength": 80
+              "enum": [
+                "studio",
+                "clientHomes",
+                "both"
+              ]
             },
+            "serviceArea": {},
             "regionCode": {
               "type": "string",
               "pattern": "^[A-Z]{2}$"
@@ -3550,6 +3566,18 @@
               "type": "string",
               "maxLength": 320
             },
+            "visitMode": {
+              "type": "string",
+              "enum": [
+                "studio",
+                "clientHomes",
+                "both"
+              ]
+            },
+            "serviceArea": {
+              "type": "string",
+              "maxLength": 320
+            },
             "regionCode": {
               "type": "string",
               "pattern": "^[A-Z]{2}$"
@@ -4115,6 +4143,10 @@
             "deviceTokenExpiresAt": {
               "type": "string",
               "format": "date-time"
+            },
+            "atClientHome": {
+              "type": "boolean",
+              "const": true
             }
           },
           "required": [

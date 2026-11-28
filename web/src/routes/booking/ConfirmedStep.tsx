@@ -16,6 +16,7 @@ import { dispatchBooking, useBooking } from '../../app/booking/store';
 import { useRecall } from '../../app/booking/recall';
 import { priceText } from '../../app/booking/priceText';
 import { selectedAddOns, totals } from '../../app/booking/summary';
+import { isHomeVisit } from '../../app/booking/where';
 import { BookingRules } from '../../components/BookingRules';
 import { CalendarSheet } from '../../components/CalendarSheet';
 import { Button, Link, LinkButton } from '../../components/Button';
@@ -23,7 +24,7 @@ import { Icon } from '../../components/Icon';
 import { Avatar, Footer, Screen, Title, useDocumentTitle } from '../../components/Layout';
 import { Notice, Seal } from '../../components/Feedback';
 import { PersonalLink } from '../../components/PersonalLink';
-import { PlaceCard } from '../../components/PlaceCard';
+import { HomeVisitCard, PlaceCard } from '../../components/PlaceCard';
 import { useI18n } from '../../i18n';
 import { linkBase, pageUrl } from '../../lib/config';
 import type { PolicyValues } from '../../lib/policy';
@@ -40,8 +41,10 @@ export function ConfirmedStep({ profile }: { profile: PublicProfile }): JSX.Elem
   // docs/10 section 3: the health-form card is for a first visit or after 12 months; the server's `intakeRequired`
   // says which (a flag, no content). Until the booking is read back the card is not shown rather than guessed.
   const [intakeRequired, setIntakeRequired] = useState(false);
+  // D116: a home visit is the server's answer; her address is never shown for one, not even the public one.
+  const home = state.result?.status === 'confirmed' && isHomeVisit(state.result);
   // Where she works comes back with the booking (a confirmed booking may see it); a public address is on the page anyway.
-  const [place, setPlace] = useState<PublicLocation | undefined>(profile.location);
+  const [place, setPlace] = useState<PublicLocation | undefined>(home ? undefined : profile.location);
   const bookedToken = state.result?.status === 'confirmed' ? state.result.manageToken : null;
   useEffect(() => {
     if (bookedToken === null) return;
@@ -51,7 +54,7 @@ export function ConfirmedStep({ profile }: { profile: PublicProfile }): JSX.Elem
         if (!current) return;
         setSnapshot(booking.policy);
         setIntakeRequired(booking.intakeRequired);
-        if (booking.location !== undefined) setPlace(booking.location);
+        if (booking.location !== undefined && !home && booking.atClientHome !== true) setPlace(booking.location);
       },
       () => {
         if (current) setSnapshot(null);
@@ -126,7 +129,7 @@ export function ConfirmedStep({ profile }: { profile: PublicProfile }): JSX.Elem
         </div>
       </section>
 
-      {place === undefined ? null : <PlaceCard location={place} />}
+      {home ? <HomeVisitCard professional={profile} /> : place === undefined ? null : <PlaceCard location={place} />}
 
       <div class="stack-sm">
         <LinkButton to={manageRoute(manageToken)} testId="view-appointment">
@@ -179,7 +182,7 @@ export function ConfirmedStep({ profile }: { profile: PublicProfile }): JSX.Elem
       <CalendarSheet
         open={calendarOpen}
         onClose={() => { setCalendarOpen(false); }}
-        booking={{ bookingId: result.bookingId, startsAt: result.startsAt, endsAt: result.endsAt, serviceNames, professional: { displayName: profile.displayName, city: profile.city }, place }}
+        booking={{ bookingId: result.bookingId, startsAt: result.startsAt, endsAt: result.endsAt, serviceNames, professional: { displayName: profile.displayName, city: profile.city }, place: home ? undefined : place, atClientHome: home }}
         pageUrl={pageUrl(profile.slug)}
       />
     </Screen>

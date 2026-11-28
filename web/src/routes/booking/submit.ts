@@ -21,6 +21,7 @@ import { normalizePhone, phoneRegion } from '../../lib/phone';
 import { forgetDeviceLocally, rememberDevice } from '../../lib/trustedDevice';
 import { EMPTY_FIRST_VISIT } from '../../app/booking/machine';
 import { keepResult } from '../../app/booking/recall';
+import { atClientHomeField } from '../../app/booking/where';
 
 /** The server keeps `note` only (<= 300 chars). */
 export const NOTE_MAX_LENGTH = 300;
@@ -48,6 +49,8 @@ export function buildCreateRequest(
     startsAt: draft.startsAt,
     client: { name: draft.name.trim(), phone: phone.e164, ...(email === '' ? {} : { email }), locale },
     ...(note === '' ? {} : { note }),
+    // D116: only "At your home" on a `both` page travels; no address ever does.
+    ...atClientHomeField(profile, draft.atClientHome),
     verification: proof,
     idempotencyKey: draft.idempotencyKey,
     holdKey: draft.holdKey,

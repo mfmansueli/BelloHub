@@ -24,6 +24,7 @@ struct HomeVisitRow: View {
                 Text(verbatim: appointment.serviceName)
             } badges: {
                 AppointmentStatusChip(status: appointment.status)
+                if appointment.isHomeVisit { HomeVisitChip() }
             }
             .padding(Spacing.md)
             .frame(minHeight: 72)

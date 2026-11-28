@@ -128,6 +128,16 @@ final class MessageClientViewModel {
         setup.messageLink
     }
 
+    /// D116: "Ask for the address" for a home visit still ahead (`AddressRequestReply`); nil otherwise.
+    private var addressRequest: QuickReply? {
+        visit.flatMap { AddressRequestReply.reply(for: $0.appointment, in: business.localization, now: now()) }
+    }
+
+    /// Her replies, after the visit's own "Ask for the address" when there is one.
+    private var offeredReplies: [QuickReply] {
+        (addressRequest.map { [$0] } ?? []) + setup.quickReplies
+    }
+
     // MARK: - Actions
 
     func load() {
@@ -146,10 +156,12 @@ final class MessageClientViewModel {
             try await setup.loadQuickReplies(localization: business.localization)
             if !setup.hasLoaded { try? await setup.load(timeZoneID: business.timeZone.identifier) }
             visit = loaded
-            replies = setup.quickReplies
+            replies = offeredReplies
             serviceAftercare = await aftercareText(of: loaded.appointment)
             if selectedID == nil || selectedReply == nil {
+                // D116: before a home visit, asking for the address comes first.
                 let picked = suggested.flatMap { builtIn in replies.first { $0.builtIn == builtIn } }
+                    ?? addressRequest
                     ?? MessageSuggestion.reply(for: loaded.appointment, among: replies, now: now())
                 selectedID = picked?.id
             }
@@ -171,7 +183,7 @@ final class MessageClientViewModel {
     /// (not among `before`) is chosen. Nothing changes when she closed it without saving; a reply she deleted in it
     /// leaves the choice.
     func adoptNewReply(since before: Set<UUID>) {
-        replies = setup.quickReplies
+        replies = offeredReplies
         if let added = QuickReplyChoice.newReply(in: replies, before: before) {
             select(added)
         } else if let selectedID, selectedReply == nil {
@@ -182,7 +194,7 @@ final class MessageClientViewModel {
     /// One of her replies was deleted from the list (owner, 2026-11-28): it leaves the list and, if it was the one
     /// chosen, the choice, so Open waits for another.
     func replyDeleted(_ id: UUID) {
-        replies = setup.quickReplies.filter { $0.id != id }
+        replies = offeredReplies.filter { $0.id != id }
         if selectedID == id {
             selectedID = nil
             outcome = nil

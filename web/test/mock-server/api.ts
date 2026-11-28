@@ -103,6 +103,8 @@ interface StoredBooking {
   reference?: string;
   /** JOURNEY-06: why a request waits, as createBooking tells the page. */
   approval?: 'newClient' | 'personal';
+  /** D116: a home visit (no client address is ever stored). */
+  atClientHome?: true;
 }
 
 /** A trusted-device token (API.md 5.8 `device`): one page, one address, 90 days. */
@@ -415,7 +417,9 @@ export class MockApi {
       ...(booking.pendingReschedule === undefined ? {} : { pendingReschedule: booking.pendingReschedule }),
       intakeRequired: booking.intakeSubmittedAt === undefined && scenario.intakeCompleted !== true,
       // Where she works, by the server's rule: a confirmed booking, or anyone when it is public.
-      ...(scenario.place !== undefined && (scenario.place.visibility === 'public' || booking.status === 'confirmed' || booking.status === 'completed') ? { location: scenario.place.location } : {}),
+      // D116: never for a home visit.
+      ...(booking.atClientHome !== true && scenario.place !== undefined && (scenario.place.visibility === 'public' || booking.status === 'confirmed' || booking.status === 'completed') ? { location: scenario.place.location } : {}),
+      ...(booking.atClientHome === true ? { atClientHome: true as const } : {}),
       tokenExpiresAt: iso(booking.endsAt + 7 * DAY),
     };
   }
@@ -436,6 +440,7 @@ export class MockApi {
       // CROSS-SYSTEM-12: a verified request is released after 48 hours too.
       ...(booking.reference === undefined && booking.status === 'pendingApproval' ? { requestExpiresAt: iso(Math.min(booking.startsAt, Date.now() + 2 * DAY)) } : {}),
       ...(booking.approval === undefined || booking.status !== 'pendingApproval' ? {} : { approval: booking.approval }),
+      ...(booking.atClientHome === true ? { atClientHome: true as const } : {}),
     };
   }
 
@@ -639,6 +644,7 @@ export class MockApi {
     }
     const verification = this.bookingVerification(input['verification'], slug, email, now);
     if (verification === 'whatsapp' && profile.whatsappE164 === undefined) throw new MockError('NOT_ALLOWED');
+    const atClientHome = this.homeVisit(profile, input['atClientHome']);
 
     let result: BookingOutcome;
     // D82: a WhatsApp request proves no phone, so the page answers as for anyone (the server keeps the match for her).
@@ -679,6 +685,7 @@ export class MockApi {
           durationMinutes: minutes,
           client: { name, phone, locale, ...(email === undefined || email === '' ? {} : { email }) },
           ...(typeof note === 'string' && note !== '' ? { note } : {}),
+          ...(atClientHome ? { atClientHome: true as const } : {}),
           policy: profile.policy,
           rescheduleCount: 0,
         };
@@ -697,6 +704,19 @@ export class MockApi {
     }
     if (result.status !== 'slotTaken') this.idempotent.set(idempotencyKey, { request: fingerprint, result });
     return result;
+  }
+
+  /**
+   * D116 (API.md 5.8): `clientHomes` makes every booking a home visit; `both` takes the client's choice; a studio
+   * page (or no mode) refuses `atClientHome: true`. Anything but a boolean is refused like the server's strict schema.
+   */
+  private homeVisit(profile: WireProfile, sent: unknown): boolean {
+    if (sent !== undefined && typeof sent !== 'boolean') throw new MockError('INVALID_ARGUMENT', { fields: ['atClientHome'] });
+    const mode = profile.visitMode ?? 'studio';
+    if (mode === 'clientHomes') return true;
+    if (mode === 'both') return sent === true;
+    if (sent === true) throw new MockError('INVALID_ARGUMENT', { fields: ['atClientHome'] });
+    return false;
   }
 
   joinWaitlist(input: Json): Json {
@@ -871,6 +891,7 @@ export class MockApi {
     let serviceId: string;
     let addOnIds: string[];
     let guests = 0;
+    let wasHome = false;
     let mode: Portal['mode'] | 'stopped';
     if (portal !== undefined) {
       slug = portal.slug;
@@ -887,6 +908,7 @@ export class MockApi {
       const sameAddOns = addOnIds.length === base.addOnIds.length &&
         addOnIds.every((id) => base.addOnIds.includes(id));
       guests = serviceId === base.serviceId && sameAddOns ? base.guests : 0;
+      wasHome = base.atClientHome === true;
       const action = this.scenario(slug).noShow[client.phone];
       mode = action === 'pauseOnline' ? 'paused' : action === 'stopped' ? 'stopped' : action === 'approveNewBookings' ? 'approval' : 'direct';
     }
@@ -916,6 +938,8 @@ export class MockApi {
           endsAt: start + minutes * MINUTE,
           durationMinutes: minutes,
           client,
+          // D116: Book again repeats a home visit while the page still offers one.
+          ...((profile.visitMode === 'clientHomes' || (profile.visitMode === 'both' && wasHome)) ? { atClientHome: true as const } : {}),
           policy: profile.policy,
           rescheduleCount: 0,
           intakeSubmittedAt: iso(now - 30 * DAY),
@@ -985,7 +1009,7 @@ export class MockApi {
   // MARK: Test controls
 
   seedBooking(
-    input: { slug: string; startsInMinutes: number; status?: BookingStatus; serviceId?: string; phone?: string; email?: string; name?: string; rescheduleCount?: number; intake?: 'pending' | 'done'; guests?: number; policy?: Partial<PolicyValues>; declinedMoveMinutes?: number; noShow?: { limit: number; lateCancelCounts: boolean } },
+    input: { slug: string; startsInMinutes: number; status?: BookingStatus; serviceId?: string; phone?: string; email?: string; name?: string; rescheduleCount?: number; intake?: 'pending' | 'done'; guests?: number; policy?: Partial<PolicyValues>; declinedMoveMinutes?: number; noShow?: { limit: number; lateCancelCounts: boolean }; atClientHome?: boolean },
     now = Date.now(),
   ): { token: string; bookingId: string; portalToken: string } {
     const profile = this.profile(input.slug);
@@ -1007,6 +1031,7 @@ export class MockApi {
       client: { name: input.name ?? 'Helena Duarte', phone: input.phone ?? '+5511987654321', email: input.email ?? 'helena@example.com', locale: 'en' },
       policy: { ...profile.policy, ...input.policy },
       ...(input.noShow === undefined ? {} : { noShow: input.noShow }),
+      ...(input.atClientHome === true ? { atClientHome: true as const } : {}),
       rescheduleCount: input.rescheduleCount ?? 0,
       ...(input.intake === 'done' ? { intakeSubmittedAt: iso(now - 20 * DAY) } : {}),
       // CROSS-SYSTEM-09: a change she was asked for and declined, that many minutes after the current start.
@@ -1035,6 +1060,7 @@ export class MockApi {
         note: booking.note ?? null,
         verification: booking.verification ?? null,
         reference: booking.reference ?? null,
+        atClientHome: booking.atClientHome === true,
         rescheduleCount: booking.rescheduleCount,
         clientConfirmedAt: booking.clientConfirmedAt ?? null,
         lateByMinutes: booking.lateByMinutes ?? null,

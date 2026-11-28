@@ -14,6 +14,8 @@ export interface IcsInput {
   address?: string | undefined;
   /** A map link for the address, added to the description. */
   mapUrl?: string | undefined;
+  /** D116: a home visit. The event has no LOCATION (she asks the client for the address), not even the city. */
+  atClientHome?: boolean | undefined;
   startsAt: number;
   endsAt: number;
   /** A booking still waiting for the professional is TENTATIVE. */
@@ -63,8 +65,9 @@ export function foldLine(line: string): string[] {
 export function buildIcs(input: IcsInput): string {
   const isolate = (value: string): string => (input.locale === 'ar' ? `${FSI}${value}${PDI}` : value);
   const summary = `${isolate(input.serviceName)} - ${isolate(input.professionalName)}`;
-  const description = [summary, input.link, ...(input.mapUrl ? [input.mapUrl] : [])].join('\n');
-  const place = input.address ?? input.city;
+  const mapUrl = input.atClientHome ? undefined : input.mapUrl;
+  const description = [summary, input.link, ...(mapUrl ? [mapUrl] : [])].join('\n');
+  const place = input.atClientHome ? undefined : (input.address ?? input.city);
   const content: string[] = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',

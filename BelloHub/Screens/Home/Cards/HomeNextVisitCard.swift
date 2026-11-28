@@ -26,7 +26,10 @@ struct HomeNextVisitCard: View {
             VStack(alignment: .leading, spacing: Spacing.md) {
                 header
                 clientRow
-                AppointmentStatusChip(status: appointment.status)
+                FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.xs, wrapsLongChildren: true) {
+                    AppointmentStatusChip(status: appointment.status)
+                    if appointment.isHomeVisit { HomeVisitChip() }
+                }
                 actions
                 if showsRunningLate, visit.client != nil {
                     Button(action: onRunningLate) {
