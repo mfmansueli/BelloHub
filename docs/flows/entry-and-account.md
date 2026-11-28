@@ -70,13 +70,13 @@ setup; for the goal the booking-link card says what is left and Home shows "Put 
 Taps from Welcome to Home: Apple sheet + 3 steps + Ready = about 5 taps when she keeps the suggestions.
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| About: name (prefilled from Apple once), business name, region menu | draft | yes | ✅ | Region sets currency, time zone, page languages (`AboutStepView.swift:34-57`) |
+| About: name (prefilled from Apple once), business name, WhatsApp for clients with a country code | draft | yes | 🔧 ONB-1 | The region row moved to Where (D115) |
+| Where do you see clients?: Country, My place / Home visits / Both, address search, area | draft → booking setup on Go to Home | yes | 🔧 ONB-1 | All optional; Continue always works (D115) |
 | Back on About | asks "Use another Apple ID?" / "Use another phone number?", then signs out | yes | 🔧 178b8f0 | ENTRY-07 |
 | Profession | draft; tags, words and record fields follow it | yes | ✅ | 🔧 w5-ts6: turning one off that drops its service picks says so, with Undo (E07) |
 | Services: first service, duration, price (optional), extras, Add your own | draft | yes | ✅ | No hours step: the starter week goes online as is, flagged in 6.7 (SET-03) · 🔧 w5-ts6: removing her own service (one tap) is a toast with Undo (E10); a refused service keeps the sheet open with a problem toast (E09) |
-| Ready: tiles, "Change them anytime in More" note | information | yes | ✅ | |
-| Ready: booking-link card "Ready once you go online" | says what is left: go online in More, Booking page; WhatsApp for clients when none | yes | 🔧 450fa13 | ENTRY-01 (Home takes over: HOME-01, w3-entry) |
-| Ready: Import clients | 4.6 Import sheet (region and term from the draft) | yes | 🔧 e89f868 | Works on a resumed setup now (keys installed) |
+| Ready: readiness checklist (link checked live, where, services, suggested hours, WhatsApp) | each row back to its step; link → Change sheet | yes | 🔧 ONB-1 | Same list as Booking page (D115) |
+| Ready: Import clients | removed (owner: no import before she knows the app, D42) | - | 🔧 ONB-1 | Import stays in Clients |
 | Ready: Go to Home | saves the workspace → App (Home) | yes | ✅ | Error inline: "We could not save your workspace..." with the button still there · 🔧 w5-ts6: also a problem toast with Try again (E11); a WhatsApp number or address that did not reach Booking page is a toast on Home with Open (it was swallowed); Ready announces its title to VoiceOver |
 | Ready: Back | Your first service | yes | 🔧 178b8f0 | ENTRY-07 |
 States: saving (button busy), save error inline (`onb.ready.saveError`); catalog missing → Storage unavailable.

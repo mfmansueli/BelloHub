@@ -53,10 +53,10 @@ final class ProfessionEditViewModel {
         updated.professions = selection
         do {
             try await profile.saveProfile(updated)
-            toasts?.show(String(localized: "profession.saved"))
+            toasts?.show(String(interface: "profession.saved"))
             return true
         } catch {
-            errorMessage = String(localized: "profession.saveError")
+            errorMessage = String(interface: "profession.saveError")
             return false
         }
     }

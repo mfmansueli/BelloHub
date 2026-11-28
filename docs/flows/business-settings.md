@@ -177,6 +177,7 @@ Taps from Home / appointment / client: 2.
 | Booking rules (47; Cards/BookingRulesSection.swift) | see below | yes | ✅ | |
 | What clients see preview (48; Cards/SlotPreviewSection.swift) | sample | yes | ✅ | Footnote says notice and window are not applied |
 States: empty n/a · loading: skeleton then settings · error: load and save notices ✅ · offline: `publish.error.offline` / `offlineLive` ✅ · done: autosave footer ✅.
+Readiness (🔧 ONB-1, D115): the same checklist as the setup's Ready (link, where you see clients by mode, services, hours).
 Friction: the readiness section disappears once live (BookingReadinessSection.swift:23), so a page that later loses its services shows only the blocked notice (fine). Long screen: link, readiness, taking bookings, workplace, rules, preview.
 Copy issues: `bookingSettings.requirements.readyMessage` says "Your store has all required information": "store" for a solo professional; `bookingSettings.requirements.workplace` "Store location" vs Workplace screen "Where you work". `bookingSettings.accepting.pausedSubtitle` and `bookingSettings.pauseSheet.message` say "can write to you": on the web there is no button to write to her (BS-03).
 
@@ -218,12 +219,16 @@ States: empty: no address yet ✅ · loading: Checking… ✅ · error: save err
 Friction: none beyond the address change.
 Copy issues: none found.
 
-### Where you work  (BookingSettings/Workplace/WorkplaceView.swift)
+### Where you see clients  (BookingSettings/Workplace/WorkplaceView.swift; was "Where you work")
 Reached from: 6.7 Workplace row and readiness row.
-Purpose: the address shown in confirmations, calendar files and messages.
-Next step shown: Save (182) - ✅
+Purpose: whether she sees clients at her place, at their homes or both; the address shown in confirmations, calendar
+files and messages; the area she covers (D115).
+Next step shown: Save - ✅
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
+| My place / Home visits / Both cards | saved with Save | yes | 🔧 ONB-1 | Same cards as the setup (D115) |
+| Search for your address | fills street, postal code, city, country | yes | 🔧 ONB-1 | Her place only |
+| Area you cover | saved | yes | 🔧 ONB-1 | Home visits only; 80 characters |
 | Street, postal code, city, directions (65-79) | saved | yes | ✅ | Too-long note (82) |
 | Country picker (92) | saved | yes | ✅ | |
 | Visibility section (109) | page | yes | ✅ | |
