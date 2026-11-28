@@ -12,7 +12,8 @@ import SwiftUI
 /// (`ChoiceSearch.threshold`). Loading, error and empty states are `ScreenStateView`'s; the empty state offers the
 /// add action, so the list is never a dead end.
 ///
-/// Identifiers: `<idPrefix>.list`, rows `<idPrefix>.<index>` (in the order shown), `<idPrefix>.none`,
+/// Identifiers: `<idPrefix>.list`, rows `<idPrefix>.<identifier>` when the option has a stable one (a region's
+/// code) and `<idPrefix>.<index>` (in the order shown) otherwise, `<idPrefix>.none`,
 /// `<idPrefix>.newButton`, `<idPrefix>.doneButton`, `<idPrefix>.empty`, `<idPrefix>.loading`, `<idPrefix>.error`.
 struct ChoiceListView<ID: Hashable>: View {
     let title: LocalizedStringResource
@@ -50,10 +51,16 @@ struct ChoiceListView<ID: Hashable>: View {
         )
     }
 
+    /// Each id once: the system list counts its rows by id, and two rows with one id break its updates.
+    private var distinct: [ChoiceOption<ID>] {
+        var seen = Set<ID>()
+        return options.filter { seen.insert($0.id).inserted }
+    }
+
     private var shown: [ChoiceOption<ID>] {
         let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !trimmed.isEmpty else { return options }
-        return options.filter { matches($0, trimmed) }
+        guard !trimmed.isEmpty else { return distinct }
+        return distinct.filter { matches($0, trimmed) }
     }
 
     var body: some View {
@@ -97,10 +104,11 @@ struct ChoiceListView<ID: Hashable>: View {
                         identifier: "\(idPrefix).none") { choose(nil) }
                 }
                 ForEach(Array(shown.enumerated()), id: \.element.id) { index, option in
+                    let identifier = "\(idPrefix).\(option.identifier ?? String(index))"
                     row(RowContent(title: option.title, subtitle: option.subtitle, avatarOwnerID: option.avatarOwnerID),
-                        isSelected: isSelected(option.id), identifier: "\(idPrefix).\(index)") { choose(option.id) }
+                        isSelected: isSelected(option.id), identifier: identifier) { choose(option.id) }
                         .modifier(ChoiceRowActions(
-                            isOn: option.isEditable, identifier: "\(idPrefix).\(index)",
+                            isOn: option.isEditable, identifier: identifier,
                             onEdit: onEdit.map { edit in { edit(option.id) } },
                             onDelete: onDelete.map { delete in { delete(option.id) } }
                         ))
@@ -198,6 +206,11 @@ struct ChoiceListView<ID: Hashable>: View {
 
 /// Edit and Delete on one of her own rows: the trailing swipe (Delete in `SwipePalette.destructive`, never the tab
 /// tint) and the same two in the long-press menu, so neither needs a swipe (AX-M). Fixed options get neither.
+///
+/// The swipe's Delete has no destructive role: with it the system list takes the row out at once, before she answers
+/// the confirmation, so a Cancel (or a delete that failed) left a row the list no longer counted, and the next update
+/// stopped the app (UICollectionView "invalid number of items", seen 2026-11-28). The red tint says it instead; the
+/// long-press menu keeps the role, which only colors the item.
 private struct ChoiceRowActions: ViewModifier {
     let isOn: Bool
     let identifier: String
@@ -207,17 +220,17 @@ private struct ChoiceRowActions: ViewModifier {
     func body(content: Content) -> some View {
         if isOn && (onEdit != nil || onDelete != nil) {
             content
-                .swipeActions(edge: .trailing, allowsFullSwipe: false) { actions }
-                .contextMenu { actions }
+                .swipeActions(edge: .trailing, allowsFullSwipe: false) { actions(deleteRole: nil) }
+                .contextMenu { actions(deleteRole: .destructive) }
         } else {
             content
         }
     }
 
     @ViewBuilder
-    private var actions: some View {
+    private func actions(deleteRole: ButtonRole?) -> some View {
         if let onDelete {
-            Button(role: .destructive, action: onDelete) {
+            Button(role: deleteRole, action: onDelete) {
                 Label { Text("choice.action.delete") } icon: { Image(icon: .trash) }
             }
             .tint(SwipePalette.destructive)

@@ -1,0 +1,19 @@
+//
+//  XCUIApplication+ChoiceList.swift
+//  BelloHubUITests
+//
+
+import XCTest
+
+extension XCUIApplication {
+    /// Picks one row of a pushed choice list (D108): taps the form's row `link`, scrolls the list to `row` and taps
+    /// it. A single choice returns to the form, so this waits for `link` again.
+    @MainActor
+    func choose(_ row: String, from link: String, file: StaticString = #filePath, line: UInt = #line) {
+        tapButton(link, file: file, line: line)
+        let option = buttons[row]
+        XCTAssertTrue(scrollUntilVisible(option), "no row \(row)", file: file, line: line)
+        option.tap()
+        XCTAssertTrue(buttons[link].waitToExist(timeout: 5), "back on the form", file: file, line: line)
+    }
+}

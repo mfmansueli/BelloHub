@@ -37,7 +37,9 @@ struct TimeZoneSection: View {
         ) {
             ChoiceListView(
                 title: LocalizedStringResource("languageRegion.timeZone"),
-                options: options.map { ChoiceOption(id: $0, title: TimeZoneLabel.text($0, locale: locale)) },
+                options: options.map {
+                    ChoiceOption(id: $0, title: TimeZoneLabel.text($0, locale: locale), identifier: $0)
+                },
                 selection: .single(Binding(
                     get: { selection },
                     set: { identifier in if let identifier { selection = identifier } }

@@ -11,7 +11,10 @@ import Foundation
 enum LanguageChoiceOptions {
     static func make(locale: Locale) -> [ChoiceOption<AppLocalization>] {
         AppLocalization.allCases.map { localization in
-            ChoiceOption(id: localization, title: localization.nativeName, subtitle: translated(localization, locale))
+            ChoiceOption(
+                id: localization, title: localization.nativeName, subtitle: translated(localization, locale),
+                identifier: localization.rawValue
+            )
         }
     }
 

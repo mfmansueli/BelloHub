@@ -31,7 +31,7 @@ final class AccountUITests: XCTestCase {
         XCTAssertFalse(app.buttons["languageRegion.saveButton"].isEnabled, "nothing changed yet")
 
         // Germany: the currency, the privacy law and the message previews follow, and the page offers German.
-        app.tapButton("languageRegion.region.DE")
+        app.choose("languageRegion.region.DE", from: "languageRegion.regionRow")
         XCTAssertTrue(waitUntil { currency.label != currencyBefore }, "currency row: \(currency.label)")
         XCTAssertTrue(currency.label.contains("€"), currency.label)
         XCTAssertTrue(privacyLaw.label.contains("GDPR"), privacyLaw.label)
@@ -73,7 +73,7 @@ final class AccountUITests: XCTestCase {
             || app.element("languageRegion.timeZoneMenu").waitToExist(timeout: 2), "the time zone is shown")
         XCTAssertFalse(app.buttons["languageRegion.cancelButton"].exists, "nothing changed: the system Back")
 
-        app.tapButton("languageRegion.region.DE")
+        app.choose("languageRegion.region.DE", from: "languageRegion.regionRow")
         app.tapButton("languageRegion.cancelButton")
         app.tapButton("languageRegion.discardButton")
         XCTAssertTrue(app.buttons["account.languageRegionRow"].waitToExist(timeout: 5), "back on Account")

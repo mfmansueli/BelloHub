@@ -39,7 +39,7 @@ struct PageLanguagesSection: View {
         let business = String(interface: LocalizedStringResource("languageRegion.pageLanguage.business"))
         return LanguageChoiceOptions.make(locale: locale).map { option in
             guard option.id == viewModel.draft.localization else { return option }
-            return ChoiceOption(id: option.id, title: option.title, subtitle: business)
+            return ChoiceOption(id: option.id, title: option.title, subtitle: business, identifier: option.identifier)
         }
     }
 

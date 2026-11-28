@@ -25,6 +25,7 @@ private struct DeletionDialog<Item: Identifiable>: ViewModifier {
             Button(role: .destructive) { onConfirm(item) } label: { Text(confirm.title) }
                 .accessibilityIdentifier(confirm.identifier)
             Button(role: .cancel) {} label: { Text("common.cancel") }
+                .accessibilityIdentifier("deletionDialog.cancelButton")
         } message: { item in
             message(item)
         }

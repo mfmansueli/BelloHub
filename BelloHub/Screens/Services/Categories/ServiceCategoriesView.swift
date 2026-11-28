@@ -57,8 +57,7 @@ struct ServiceCategoriesView: View {
     private var list: some View {
         List {
             Section {
-                Text("serviceCategories.subtitle")
-                    .font(Typography.body).foregroundStyle(Palette.ink2)
+                ScreenIntro("serviceCategories.subtitle")
                     .listRowBackground(Color.clear)
                     .listRowSeparator(.hidden)
                     // A little inset: at none the first letter of a wrapped line is clipped by the list's edge.

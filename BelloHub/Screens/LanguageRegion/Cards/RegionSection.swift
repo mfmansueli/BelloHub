@@ -29,7 +29,7 @@ struct RegionSection: View {
         ChoiceListView(
             title: LocalizedStringResource("languageRegion.section.region"),
             options: viewModel.presets.map {
-                ChoiceOption(id: $0.code, title: name($0.code), subtitle: subtitle($0))
+                ChoiceOption(id: $0.code, title: name($0.code), subtitle: subtitle($0), identifier: $0.code)
             },
             selection: .single(Binding(
                 get: { viewModel.draft.regionCode },
