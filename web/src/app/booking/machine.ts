@@ -21,6 +21,8 @@ export interface Draft {
   readonly serviceId: string | null;
   readonly addOnIds: readonly string[];
   readonly guests: number;
+  /** D116, a `both` page only: "At your home" chosen on Bk-2 (false: at her place, the default). */
+  readonly atClientHome: boolean;
   readonly startsAt: string | null;
   /** The browser's own key for its soft hold (API.md 5.3): the same key renews the hold, and converts it on booking. */
   readonly holdKey: string;
@@ -51,6 +53,8 @@ export type BookingEvent =
   | { readonly type: 'setAddOns'; readonly addOnIds: readonly string[] }
   | { readonly type: 'chooseService'; readonly serviceId: string; readonly addOnIds: readonly string[] }
   | { readonly type: 'setGuests'; readonly guests: number }
+  /** D116: "Where?" on Bk-2. The time stays: the place does not change how long the visit takes. */
+  | { readonly type: 'setWhere'; readonly atClientHome: boolean }
   | { readonly type: 'chooseSlot'; readonly startsAt: string; readonly holdExpiresAt: string | null }
   | { readonly type: 'slotTaken'; readonly alternatives: readonly string[] }
   /** She opened a waiting-list offer: the professional already holds this time under `holdKey` (API.md 5.4). */
@@ -111,6 +115,7 @@ export function emptyDraft(slug: string, defaultCountry: string, idempotencyKey:
     serviceId: null,
     addOnIds: [],
     guests: 0,
+    atClientHome: false,
     startsAt: null,
     holdKey,
     holdExpiresAt: null,
@@ -167,6 +172,8 @@ export function reduce(state: BookingState, event: BookingEvent): BookingState {
         },
       };
     }
+    case 'setWhere':
+      return draft.atClientHome === event.atClientHome ? state : { ...state, draft: { ...draft, atClientHome: event.atClientHome } };
     case 'chooseSlot':
       return {
         ...state,

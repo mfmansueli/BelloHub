@@ -19,12 +19,14 @@ import { manageRoute, navigate, slugRoute } from '../../app/router';
 import { allowedStep } from '../../app/booking/machine';
 import { dispatchBooking, useBooking } from '../../app/booking/store';
 import { useRecall } from '../../app/booking/recall';
+import { isHomeVisit } from '../../app/booking/where';
 import { Button, ExternalLink, LinkButton } from '../../components/Button';
 import { Icon } from '../../components/Icon';
 import { Notice, Seal } from '../../components/Feedback';
 import { Footer, ProHeader, Screen, Title, useDocumentTitle } from '../../components/Layout';
 import { MessageButton, NoMessageNumber } from '../../components/MessagePro';
 import { PersonalLink } from '../../components/PersonalLink';
+import { HomeVisitCard } from '../../components/PlaceCard';
 import { useI18n } from '../../i18n';
 import { linkBase } from '../../lib/config';
 import { whatsAppUrl } from '../../lib/whatsapp';
@@ -134,6 +136,8 @@ export function ReviewStep({ profile }: { profile: PublicProfile }): JSX.Element
           <p class="meta tn">{`${format.longDate(result.startsAt)} · ${format.time(result.startsAt)}`}</p>
         </section>
 
+        {isHomeVisit(result) ? <HomeVisitCard professional={profile} /> : null}
+
         {result.requestExpiresAt === undefined ? null : (
           <Notice kind="quiet" icon="clock" testId="request-expires">
             {t('bk10.wa.expires', { name: profile.firstName, date: format.longDate(result.requestExpiresAt), time: format.time(result.requestExpiresAt) })}
@@ -167,6 +171,9 @@ export function ReviewStep({ profile }: { profile: PublicProfile }): JSX.Element
           <p class="meta tn">{`${format.longDate(draft.startsAt)} · ${format.time(draft.startsAt)}`}</p>
         </section>
       )}
+
+      {/* D116: the server's answer says it is a home visit (on a home-visits-only page the draft never chose it). */}
+      {result.status === 'pendingApproval' && isHomeVisit(result) ? <HomeVisitCard professional={profile} /> : null}
 
       <Notice kind="info" icon="check" live="polite" title={t('bk10.sent')} testId="request-sent">
         {t('bk10.sentText', { name: profile.firstName })}

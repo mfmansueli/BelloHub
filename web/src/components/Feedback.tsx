@@ -19,11 +19,13 @@ interface NoticeProps {
   /** Errors and countdowns announce themselves politely; a message that must interrupt uses `alert`. */
   readonly live?: 'polite' | 'assertive';
   readonly testId?: string;
+  /** For a control that points at this text (`aria-describedby`). */
+  readonly id?: string;
 }
 
-export function Notice({ kind = 'quiet', icon, title, children, live, testId }: NoticeProps): JSX.Element {
+export function Notice({ kind = 'quiet', icon, title, children, live, testId, id }: NoticeProps): JSX.Element {
   return (
-    <div class={`notice notice-${kind}`} role={live === 'assertive' ? 'alert' : live === 'polite' ? 'status' : undefined} data-testid={testId}>
+    <div id={id} class={`notice notice-${kind}`} role={live === 'assertive' ? 'alert' : live === 'polite' ? 'status' : undefined} data-testid={testId}>
       {icon === undefined ? null : <Icon name={icon} />}
       <div class="grow">
         {title === undefined ? null : <span class="strong">{title}</span>}

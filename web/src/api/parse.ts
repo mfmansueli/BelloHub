@@ -24,6 +24,7 @@ import type {
   RulesByLocale,
   SendCodeResponse,
   SlotsResponse,
+  VisitMode,
   WireBooking,
   WireFormContext,
   WireHoldResponse,
@@ -96,9 +97,30 @@ export function parseLocation(raw: unknown): PublicLocation | undefined {
   return { lines, ...(directions === undefined ? {} : { directions }), maps: { apple, google } };
 }
 
+/** D116: an absent or unknown mode is a studio page (pages published before D116, a newer value this page does not know). */
+export function visitModeOf(raw: unknown): VisitMode {
+  return raw === 'clientHomes' || raw === 'both' ? raw : 'studio';
+}
+
+/** Her own short text (city, service area): trimmed, and absent when blank. */
+function ownWords(raw: unknown): string | undefined {
+  if (typeof raw !== 'string') return undefined;
+  const value = raw.trim();
+  return value === '' ? undefined : value;
+}
+
+/** D116: `atClientHome` is `true` or absent; anything else is read as absent (a visit at her place). */
+function homeFlag(raw: unknown): { atClientHome?: true } {
+  return raw === true ? { atClientHome: true } : {};
+}
+
 export function professionalLite(profile: WireProfile): ProfessionalLite {
   const offered = profile.locales.filter(isLocaleId);
   const locales: readonly LocaleId[] = offered.length > 0 ? offered : [DEFAULT_LOCALE];
+  const visitMode = visitModeOf(profile.visitMode);
+  const city = ownWords(profile.city);
+  // The server drops the area on a studio page; the page does not show one there either.
+  const serviceArea = visitMode === 'studio' ? undefined : ownWords(profile.serviceArea);
   return {
     slug: profile.slug,
     displayName: profile.displayName,
@@ -111,7 +133,9 @@ export function professionalLite(profile: WireProfile): ProfessionalLite {
     regionCode: profile.regionCode,
     timeZoneID: profile.timeZoneID,
     currencyCode: profile.currencyCode,
-    ...(profile.city === undefined ? {} : { city: profile.city }),
+    ...(city === undefined ? {} : { city }),
+    visitMode,
+    ...(serviceArea === undefined ? {} : { serviceArea }),
   };
 }
 
@@ -219,7 +243,8 @@ export function parseBookingOutcome(raw: unknown): BookingOutcome {
       text(value['startsAt']);
       text(value['endsAt']);
       text(value['serviceName']);
-      return value as unknown as BookedResult;
+      const { atClientHome, ...rest } = value;
+      return { ...(rest as unknown as BookedResult), ...homeFlag(atClientHome) };
     }
     case 'slotTaken':
       return { status: 'slotTaken', alternatives: list(value['alternatives']).map(text) };
@@ -268,7 +293,8 @@ export function parseWireBooking(raw: unknown): WireBooking {
   record(value['policy']);
   record(value['actions']);
   text(record(value['client'])['name']);
-  return value as unknown as WireBooking;
+  const { atClientHome, ...rest } = value;
+  return { ...(rest as unknown as WireBooking), ...homeFlag(atClientHome) };
 }
 
 /** JOURNEY-15: the booking's policy with its no-show rule, which the server sends next to it, folded in. */
@@ -281,7 +307,8 @@ export function bookingView(wire: WireBooking, professional: ProfessionalLite): 
   // `lateCancelCounts` and `noShowLimit` ride along in `rest` unread: the pages read them inside `policy`.
   const { professional: header, rulesText, client, location: rawLocation, ...rest } = wire;
   const businessName = header.businessName ?? professional.businessName;
-  const location = parseLocation(rawLocation);
+  // D116: her address is never shown for a home visit, even if a server sent one.
+  const location = wire.atClientHome === true ? undefined : parseLocation(rawLocation);
   return {
     ...rest,
     policy: bookingPolicy(wire),

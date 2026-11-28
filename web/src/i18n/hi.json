@@ -495,5 +495,16 @@
   "wa.sealFailed": "नमस्ते {name}, मैंने आपके बुकिंग पेज से कुछ भेजने की कोशिश की, लेकिन वह नहीं पहुँचा।",
   "common.noMessageNumber": "इस पेज पर {name} को संदेश भेजने के लिए कोई नंबर नहीं है। कृपया {name} से वैसे ही संपर्क करें जैसे आप आमतौर पर करते हैं।",
   "bk9.declinedMove": "{name} आपकी अपॉइंटमेंट {when} पर नहीं बदल सके। यह नीचे दिए समय पर ही रहेगी।",
-  "bk2.patchTest": "नए क्लाइंट के लिए {name} पहली विज़िट से कम से कम {hours} पहले एलर्जी टेस्ट माँगते हैं। आप अभी बुक कर सकते हैं और टेस्ट का समय {name} के साथ तय कर सकते हैं।"
+  "bk2.patchTest": "नए क्लाइंट के लिए {name} पहली विज़िट से कम से कम {hours} पहले एलर्जी टेस्ट माँगते हैं। आप अभी बुक कर सकते हैं और टेस्ट का समय {name} के साथ तय कर सकते हैं।",
+  "where.hero.homeVisits": "होम सर्विस",
+  "where.hero.homeVisitsArea": "होम सर्विस · {area}",
+  "where.hero.both": "{city} · होम सर्विस भी",
+  "where.hero.bothNoCity": "होम सर्विस भी",
+  "where.title": "कहाँ चाहिए?",
+  "where.studio": "स्टूडियो में",
+  "where.home": "आपके घर पर",
+  "where.homeNote": "होम सर्विस के लिए {name} WhatsApp पर आपका पता पूछेंगे।",
+  "where.homeNoteNoWhatsApp": "होम सर्विस के लिए {name} आपसे संपर्क करके पता पूछेंगे।",
+  "where.addressNext": "{name} WhatsApp पर आपका पता पूछेंगे।",
+  "where.addressNextNoWhatsApp": "{name} आपसे संपर्क करके पता पूछेंगे।"
 }

@@ -12,6 +12,7 @@ import { priceText } from '../../app/booking/priceText';
 import { selectedAddOns, servicePrice, totals } from '../../app/booking/summary';
 import { prefetchChoice, prefetchSlots } from '../../app/booking/slotsPrefetch';
 import { FLOW_STEPS } from '../../app/booking/machine';
+import { homeNoteKey, mentionsHomeVisits, offersWhereChoice } from '../../app/booking/where';
 import { Button } from '../../components/Button';
 import { Option, Segmented } from '../../components/Choices';
 import { TextField } from '../../components/Field';
@@ -130,6 +131,41 @@ export function ServiceStep({ profile }: { profile: PublicProfile }): JSX.Elemen
             {t('bk2.patchTest', { name: profile.firstName, hours: format.hours(hours) })}
           </Notice>
         ))(profile.services.find((candidate) => candidate.id === draft.serviceId)?.patchTestHoursBefore)}
+
+      {/* D116: "Where?" only on a page that offers both; a home-visits-only page just says how the address is asked. */}
+      {offersWhereChoice(profile) ? (
+        <section aria-labelledby="where-title" data-testid="where-choice">
+          <h2 id="where-title" class="section">
+            {t('where.title')}
+          </h2>
+          <div class="mt-md">
+            <Segmented
+              name="where"
+              legend={t('where.title')}
+              labelledBy="where-title"
+              describedBy="where-note"
+              value={draft.atClientHome ? 'home' : 'studio'}
+              options={[
+                { value: 'studio', label: t('where.studio') },
+                { value: 'home', label: t('where.home') },
+              ]}
+              onChange={(value) => {
+                dispatch({ type: 'setWhere', atClientHome: value === 'home' });
+              }}
+              testId="where"
+            />
+          </div>
+          <div class="mt-sm">
+            <Notice kind="quiet" icon="info" testId="where-note" id="where-note">
+              {t(homeNoteKey(profile), { name: profile.firstName })}
+            </Notice>
+          </div>
+        </section>
+      ) : mentionsHomeVisits(profile) ? (
+        <Notice kind="quiet" icon="house" testId="where-note">
+          {t(homeNoteKey(profile), { name: profile.firstName })}
+        </Notice>
+      ) : null}
 
       {profile.addOns.length === 0 ? null : (
         <fieldset>

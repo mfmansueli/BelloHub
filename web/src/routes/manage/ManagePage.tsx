@@ -20,7 +20,8 @@ import { ErrorNotice, Notice, StatusChip, type StatusKind } from '../../componen
 import { Chip } from '../../components/Choices';
 import { Icon } from '../../components/Icon';
 import { Screen, Title, TopBar, Avatar, useDocumentTitle } from '../../components/Layout';
-import { PlaceCard } from '../../components/PlaceCard';
+import { HomeVisitCard, PlaceCard } from '../../components/PlaceCard';
+import { isHomeVisit } from '../../app/booking/where';
 import { BookingRules } from '../../components/BookingRules';
 import { PhoneField, TextField } from '../../components/Field';
 import { useI18n } from '../../i18n';
@@ -130,6 +131,8 @@ export function ManagePage({ token, booking, reload }: Props): JSX.Element {
   const gone = booking.status === 'cancelledByClient' || booking.status === 'cancelledByPro' || booking.status === 'declined';
   // WEB-06: a visit that is over (done or missed) leads to the next one, with her details kept (Cl-3).
   const missed = booking.status === 'noShow';
+  // D116: the server says it is a home visit; then her address never shows here, nor in the calendar entry.
+  const home = isHomeVisit(booking);
   const place = pro.city ?? pro.timeZoneID.split('/').at(-1)?.replace(/_/g, ' ') ?? pro.timeZoneID;
 
   const { actions } = booking;
@@ -345,7 +348,7 @@ export function ManagePage({ token, booking, reload }: Props): JSX.Element {
         </section>
       ) : null}
 
-      {booking.location === undefined || gone ? null : <PlaceCard location={booking.location} />}
+      {gone ? null : home ? <HomeVisitCard professional={pro} /> : booking.location === undefined ? null : <PlaceCard location={booking.location} />}
 
       {booking.status === 'pendingApproval' ? (
         <Notice kind="warning" icon="clock" title={t('bk10.title', { name: pro.firstName })} testId="pending">
@@ -530,7 +533,7 @@ export function ManagePage({ token, booking, reload }: Props): JSX.Element {
       <CalendarSheet
         open={calendarOpen}
         onClose={() => { setCalendarOpen(false); }}
-        booking={{ bookingId: booking.bookingId, startsAt: booking.startsAt, endsAt: booking.endsAt, serviceNames: [booking.service.name, ...booking.addOns.map((addOn) => addOn.name)], professional: { displayName: pro.displayName, city: pro.city }, place: booking.location }}
+        booking={{ bookingId: booking.bookingId, startsAt: booking.startsAt, endsAt: booking.endsAt, serviceNames: [booking.service.name, ...booking.addOns.map((addOn) => addOn.name)], professional: { displayName: pro.displayName, city: pro.city }, place: home ? undefined : booking.location, atClientHome: home }}
         pageUrl={pageUrl(pro.slug)}
       />
     </Screen>

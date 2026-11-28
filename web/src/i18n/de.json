@@ -495,5 +495,16 @@
   "wa.sealFailed": "Hallo {name}, ich wollte Ihnen über Ihre Buchungsseite etwas schicken, aber es hat nicht geklappt.",
   "common.noMessageNumber": "Auf dieser Seite gibt es keine Nummer für Nachrichten an {name}. Bitte erreichen Sie {name} wie gewohnt.",
   "bk9.declinedMove": "{name} konnte Ihren Termin nicht auf {when} verschieben. Er bleibt zur unten genannten Zeit.",
-  "bk2.patchTest": "Bei neuer Kundschaft bittet {name} um einen Allergietest mindestens {hours} vor dem ersten Termin. Sie können jetzt buchen und den Test mit {name} vereinbaren."
+  "bk2.patchTest": "Bei neuer Kundschaft bittet {name} um einen Allergietest mindestens {hours} vor dem ersten Termin. Sie können jetzt buchen und den Test mit {name} vereinbaren.",
+  "where.hero.homeVisits": "Hausbesuche",
+  "where.hero.homeVisitsArea": "Hausbesuche · {area}",
+  "where.hero.both": "{city} · Auch Hausbesuche",
+  "where.hero.bothNoCity": "Auch Hausbesuche",
+  "where.title": "Wo soll der Termin stattfinden?",
+  "where.studio": "Im Studio",
+  "where.home": "Hausbesuch",
+  "where.homeNote": "Bei einem Hausbesuch fragt {name} Sie per WhatsApp nach Ihrer Adresse.",
+  "where.homeNoteNoWhatsApp": "Bei einem Hausbesuch fragt {name} Sie nach Ihrer Adresse.",
+  "where.addressNext": "{name} fragt Sie per WhatsApp noch nach Ihrer Adresse.",
+  "where.addressNextNoWhatsApp": "{name} fragt Sie noch nach Ihrer Adresse."
 }

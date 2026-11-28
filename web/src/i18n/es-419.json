@@ -495,5 +495,16 @@
   "wa.sealFailed": "Hola, {name}. Intenté enviarte algo desde tu página de reservas, pero no se pudo.",
   "common.noMessageNumber": "Esta página no tiene un número para enviarle mensajes a {name}. Comunícate con {name} como siempre lo haces.",
   "bk9.declinedMove": "{name} no pudo cambiar tu cita al {when}. Sigue en el horario de abajo.",
-  "bk2.patchTest": "Para clientes nuevos, {name} pide una prueba de alergia al menos {hours} antes de la primera cita. Puedes reservar ahora y acordar la prueba con {name}."
+  "bk2.patchTest": "Para clientes nuevos, {name} pide una prueba de alergia al menos {hours} antes de la primera cita. Puedes reservar ahora y acordar la prueba con {name}.",
+  "where.hero.homeVisits": "Servicio a domicilio",
+  "where.hero.homeVisitsArea": "A domicilio · {area}",
+  "where.hero.both": "{city} · También a domicilio",
+  "where.hero.bothNoCity": "También a domicilio",
+  "where.title": "¿Dónde prefieres?",
+  "where.studio": "En el local",
+  "where.home": "A domicilio",
+  "where.homeNote": "Si es a domicilio, {name} te escribirá por WhatsApp para pedirte la dirección.",
+  "where.homeNoteNoWhatsApp": "Si es a domicilio, {name} te contactará para pedirte la dirección.",
+  "where.addressNext": "{name} te escribirá por WhatsApp para pedirte la dirección.",
+  "where.addressNextNoWhatsApp": "{name} te contactará para pedirte la dirección."
 }

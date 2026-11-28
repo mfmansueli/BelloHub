@@ -31,6 +31,8 @@ export interface SeedInput {
   readonly declinedMoveMinutes?: number;
   /** D47: the no-show rule frozen on the booking (sent beside the policy, JOURNEY-15). */
   readonly noShow?: { readonly limit: number; readonly lateCancelCounts: boolean };
+  /** D116: a home visit. */
+  readonly atClientHome?: boolean;
 }
 
 export interface Seeded {
@@ -52,6 +54,8 @@ export interface StoredBookingView {
   /** "Confirm on WhatsApp": `whatsapp` and the reference; null for a verified booking. */
   readonly verification: string | null;
   readonly reference: string | null;
+  /** D116: the booking is a home visit. */
+  readonly atClientHome: boolean;
   readonly rescheduleCount: number;
   readonly clientConfirmedAt: string | null;
   readonly lateByMinutes: number | null;
