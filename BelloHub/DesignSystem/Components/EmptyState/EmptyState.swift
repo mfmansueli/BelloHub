@@ -13,31 +13,52 @@ import SwiftUI
 /// every empty state in the app lines up the same way. An optional footnote (an address she can copy) closes the block.
 /// When the state is the whole screen, the host puts it in `CenteredScreen` (`.centeredOnScreen()`).
 struct EmptyState: View {
+    /// What sits above the title.
+    enum Artwork {
+        /// The brand's composed shapes: an empty list, a missing record, an error.
+        case brand
+        /// One neutral tile, for news that is neither good nor bad (the Calendar's day off, D118).
+        case neutral
+    }
+
     let icon: Icon
     let title: Text
     let message: Text
+    var artwork: Artwork
     var actions: [EmptyStateAction]
     var footnote: Text?
 
+    @ScaledMetric(relativeTo: .title) private var tileSide: CGFloat = 64
+
     init(
-        icon: Icon, title: LocalizedStringKey, message: LocalizedStringKey, actions: [EmptyStateAction] = [],
-        footnote: Text? = nil
+        icon: Icon, title: LocalizedStringKey, message: LocalizedStringKey, artwork: Artwork = .brand,
+        actions: [EmptyStateAction] = [], footnote: Text? = nil
     ) {
-        self.init(icon: icon, title: Text(title), message: Text(message), actions: actions, footnote: footnote)
+        self.init(
+            icon: icon, title: Text(title), message: Text(message), artwork: artwork, actions: actions,
+            footnote: footnote
+        )
     }
 
     /// For a title or a message with an argument (`Text(LocalizedStringResource(...))`), which a key cannot carry.
-    init(icon: Icon, title: Text, message: Text, actions: [EmptyStateAction] = [], footnote: Text? = nil) {
+    init(
+        icon: Icon, title: Text, message: Text, artwork: Artwork = .brand, actions: [EmptyStateAction] = [],
+        footnote: Text? = nil
+    ) {
         self.icon = icon
         self.title = title
         self.message = message
+        self.artwork = artwork
         self.actions = actions
         self.footnote = footnote
     }
 
     var body: some View {
         VStack(spacing: Spacing.md) {
-            illustration
+            switch artwork {
+            case .brand: illustration
+            case .neutral: IconTile(icon: icon, tint: .neutral, side: tileSide).accessibilityHidden(true)
+            }
             VStack(spacing: Spacing.md) {
                 title
                     .font(Typography.section)

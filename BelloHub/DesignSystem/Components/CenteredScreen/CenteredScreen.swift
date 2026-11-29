@@ -14,6 +14,7 @@ import SwiftUI
 /// state inside a section of a longer screen stays where it is.
 struct CenteredScreen<Content: View>: View {
     private let spacing: CGFloat
+    private let margin: CGFloat
     private let centers: Bool
     private let content: Content
 
@@ -22,9 +23,14 @@ struct CenteredScreen<Content: View>: View {
     private static var verticalPadding: CGFloat { Spacing.md }
 
     /// `centers` off gives a plain top-aligned scroll stack, so a screen can keep one container while its content
-    /// switches between the block and a list.
-    init(spacing: CGFloat = Spacing.row, centers: Bool = true, @ViewBuilder content: () -> Content) {
+    /// switches between the block and a list. `margin` is the side margin; 0 for a header that brings its own (the
+    /// Calendar's day header), the block then pads itself.
+    init(
+        spacing: CGFloat = Spacing.row, margin: CGFloat = Spacing.gutter, centers: Bool = true,
+        @ViewBuilder content: () -> Content
+    ) {
         self.spacing = spacing
+        self.margin = margin
         self.centers = centers
         self.content = content()
     }
@@ -36,7 +42,7 @@ struct CenteredScreen<Content: View>: View {
             ) {
                 content
             }
-            .padding(.horizontal, Spacing.gutter)
+            .padding(.horizontal, margin)
             .padding(.vertical, Self.verticalPadding)
         }
         // The height she sees: the scroll view less the bars over it (the content insets carry the safe area).

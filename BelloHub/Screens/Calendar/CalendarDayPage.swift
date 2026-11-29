@@ -25,6 +25,23 @@ struct CalendarDayPage<Top: View>: View {
     private static var topID: String { "calendar.top" }
 
     var body: some View {
+        if isDayOffAlone {
+            // A day off with nothing booked is the whole page: its state sits in the middle, under the header.
+            CenteredScreen(spacing: Spacing.sm, margin: 0) {
+                top
+                dayOffView(visits: []).padding(.horizontal, Spacing.gutter)
+            }
+            .accessibilityIdentifier("calendar.page.\(formatters.calendar.component(.day, from: day))")
+        } else {
+            scrollingPage
+        }
+    }
+
+    private var isDayOffAlone: Bool {
+        viewModel.isLoaded(day) && viewModel.layout(for: day).isClosed && viewModel.visits(on: day).isEmpty
+    }
+
+    private var scrollingPage: some View {
         ScrollViewReader { proxy in
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
@@ -64,20 +81,23 @@ struct CalendarDayPage<Top: View>: View {
 
     @ViewBuilder
     private func dayOff(_ layout: CalendarDayLayout, visits: [Appointment]) -> some View {
-        let reason: CalendarDayOffView.Reason = layout.dayOff == nil ? .weekday : .closedDate
-        let view = CalendarDayOffView(
-            reason: reason, isCompact: !visits.isEmpty,
-            onBookAnyway: { actions.book(viewModel.bookingStart(on: day)) }, onChangeHours: actions.openHours
-        )
         if visits.isEmpty {
-            view
+            dayOffView(visits: visits)
         } else {
             // Visits she booked on her day off stay in view, under the card.
             VStack(alignment: .leading, spacing: Spacing.md) {
-                view
+                dayOffView(visits: visits)
                 schedule(layout, visits: visits, windows: [])
             }
         }
+    }
+
+    private func dayOffView(visits: [Appointment]) -> CalendarDayOffView {
+        let reason: CalendarDayOffView.Reason = viewModel.layout(for: day).dayOff == nil ? .weekday : .closedDate
+        return CalendarDayOffView(
+            reason: reason, isCompact: !visits.isEmpty,
+            onBookAnyway: { actions.book(viewModel.bookingStart(on: day)) }, onChangeHours: actions.openHours
+        )
     }
 
     @ViewBuilder
