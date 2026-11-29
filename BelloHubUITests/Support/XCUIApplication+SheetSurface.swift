@@ -7,7 +7,9 @@ import XCTest
 
 extension XCUIApplication {
     /// `Palette.bg`, the one background of every screen and sheet, in each theme.
-    static let screenBackground = ["dark": ScreenPixels.RGB(hex: 0x0E0E0E), "light": ScreenPixels.RGB(hex: 0xF4F4F3)]
+    static let screenBackground = [
+        "dark": ScreenPixels.RGB(hex: 0x0E0E0E), "light": ScreenPixels.RGB(hex: 0xF4F4F3)
+    ]
 
     /// The edges ("leading", "trailing") where a strip of another color than `Palette.bg` runs down most of the screen's
     /// body, from below the navigation bar (or `top`) to above the bottom bars: the sheet's grey beside a narrower
