@@ -21,6 +21,7 @@ PACKAGES="$SHARED/SourcePackages"
 LOCK_DIR="$SHARED/xcodebuild.lock"
 LAST_LOG=""
 LOCK_HELD=0
+BOOTED_SIMULATOR=""
 CLONES_BEFORE=""
 
 # Xcode's App Intents extractor prints "warning: Metadata extraction skipped" for every target of
@@ -45,6 +46,7 @@ for devices in listing.get("devices", {}).values():
             subprocess.run(["xcrun", "simctl", "--set", "testing", "delete", device["udid"]], capture_output=True)
 PY
     fi
+    if [[ -n "$BOOTED_SIMULATOR" ]]; then xcrun simctl shutdown "$BOOTED_SIMULATOR" > /dev/null 2>&1 || true; fi
     if [[ "$LOCK_HELD" == 1 ]]; then rm -rf "$LOCK_DIR"; fi
 }
 trap cleanup EXIT
@@ -122,6 +124,55 @@ if found:
         exit 1
     fi
     echo "platform=iOS Simulator,id=$udid"
+}
+
+# settle_simulator <udid>: boots the simulator and waits until it is quiet, before a UI test touches it. Left to itself,
+# xcodebuild boots a shut-down simulator and starts the tests at once, while the simulator's own services still take
+# 300-600% CPU for about a minute (measured 2026-11-29: 5 s to "booted", ~60 s more to go quiet). In that minute UIKit's
+# system gesture gate times out on a tap and the tap is lost: the first UI test of a run saw a menu item that never fired
+# (CalendarUITests testABlockIsListedOpenedAndRemoved, 4 of 11 runs on a fresh boot, 0 of 8 on a quiet simulator).
+# Quiet = this simulator's processes under 50% CPU for three samples in a row, two seconds apart; at most 180 s.
+# A simulator this run booted is shut down when it ends (cleanup), as xcodebuild does with the ones it boots.
+settle_simulator() {
+    local udid="$1" state quiet=0 started=$SECONDS cpu
+    state="$(xcrun simctl list devices | grep -F "$udid" || true)"
+    if [[ "$state" != *"(Booted)"* ]]; then
+        xcrun simctl boot "$udid" > /dev/null 2>&1 || true
+        BOOTED_SIMULATOR="$udid"
+        echo "Booting the simulator and waiting for it to go quiet (about a minute)..."
+    fi
+    xcrun simctl bootstatus "$udid" -b > /dev/null 2>&1 || true
+    while true; do
+        cpu="$(simulator_cpu "$udid")"
+        if (( cpu < 50 )); then quiet=$((quiet + 1)); else quiet=0; fi
+        (( quiet >= 3 || SECONDS - started >= 180 )) && break
+        sleep 2
+    done
+}
+
+# simulator_cpu <udid>: the CPU percentage of the processes of that simulator (everything under its launchd_sim).
+simulator_cpu() {
+    ps -A -o pid=,ppid=,%cpu=,command= | python3 -I -c '
+import sys
+udid = sys.argv[1]
+rows, root = [], None
+for line in sys.stdin:
+    parts = line.split(None, 3)
+    if len(parts) < 4:
+        continue
+    pid, ppid, cpu, command = int(parts[0]), int(parts[1]), float(parts[2]), parts[3]
+    rows.append((pid, ppid, cpu))
+    if command.startswith("launchd_sim") and f"/Devices/{udid}/" in command:
+        root = pid
+inside, total, grew = {root}, 0.0, True
+while grew:
+    grew = False
+    for pid, ppid, _ in rows:
+        if ppid in inside and pid not in inside:
+            inside.add(pid)
+            grew = True
+print(int(sum(cpu for pid, _, cpu in rows if pid in inside and pid != root)) if root else 0)
+' "$1"
 }
 
 # acquire_lock: takes the Mac-wide xcodebuild lock for the rest of this script, waiting while another checkout holds it.

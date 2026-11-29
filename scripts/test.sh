@@ -142,6 +142,12 @@ run_tests() {
     local name="$1" what="$2"
     shift 2
     local bundle="$RESULTS_DIR/$name-$stamp.xcresult"
+    # One simulator: booted and quiet first (settle_simulator), under the lock so no other run shuts it down meanwhile.
+    # Clones are copied from a shut-down simulator, so a parallel run leaves the booting to xcodebuild.
+    if [[ "$mode" != device && ${#parallel[@]} -eq 0 ]]; then
+        acquire_lock
+        settle_simulator "${destination##*id=}"
+    fi
     run_xcodebuild "$name" "$what" -scheme BelloHub -testPlan "$plan" -destination "$destination" \
         "${diagnostics[@]}" -resultBundlePath "$bundle" "$@" || status=1
     summarize "$bundle"
