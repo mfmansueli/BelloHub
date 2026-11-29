@@ -16,6 +16,7 @@ struct PlanPeriodTile: View {
     let saving: String?
     let isSelected: Bool
     var verticalPadding = Spacing.row
+    var priceFont = Typography.section
     let identifier: String
     let action: () -> Void
 
@@ -31,7 +32,7 @@ struct PlanPeriodTile: View {
             HStack(alignment: .bottom, spacing: Spacing.sm) {
                 VStack(alignment: .leading, spacing: Spacing.xxs) {
                     Text(verbatim: title).font(Typography.metaStrong).foregroundStyle(Palette.ink)
-                    Text(verbatim: price).font(Typography.section).foregroundStyle(Palette.ink)
+                    Text(verbatim: price).font(priceFont).foregroundStyle(Palette.ink)
                     Text(verbatim: perPeriod).font(Typography.footnote).foregroundStyle(Palette.ink2)
                 }
                 .multilineTextAlignment(.leading)
@@ -95,8 +96,10 @@ struct PlanPeriodTile: View {
                 .padding(.horizontal, Spacing.sm)
                 .padding(.vertical, Spacing.xxs)
                 .background(Palette.action, in: Capsule())
-                .alignmentGuide(.top) { dimensions in dimensions[VerticalAlignment.center] }
                 .padding(.trailing, Spacing.row)
+                // Half of it stands above the edge. An alignment guide does not reach the overlay through the padding
+                // (the tab sat inside the tile and covered the name), so it moves by its scaled half height.
+                .offset(y: -badgeOverlap)
         }
     }
 

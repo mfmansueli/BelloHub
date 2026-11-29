@@ -12,14 +12,14 @@ import SwiftUI
 struct PlanHero: View {
     let state: SubscriptionState
     let allowance: PlanAllowance?
-    /// A small iPhone: no "Bello Hub Pro" line and a tighter inset (`PlanLayout`).
-    let isCompact: Bool
+    /// A small iPhone: no "Bello Hub Pro" line, a smaller title and a tighter inset (`PlanLayout`).
+    let density: PlanLayout.Density
 
     @Environment(\.locale) private var locale
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
-        HeroCard(isAnimated: true, showsSheen: false, padding: PlanLayout.heroPadding(isCompact: isCompact)) {
+        HeroCard(isAnimated: true, showsSheen: false, padding: PlanLayout.heroPadding(density)) {
             layout {
                 texts.frame(maxWidth: .infinity, alignment: .leading)
                 if let allowance {
@@ -40,14 +40,14 @@ struct PlanHero: View {
 
     private var texts: some View {
         VStack(alignment: .leading, spacing: Spacing.xs) {
-            if !isCompact {
+            if PlanLayout.showsEyebrow(density, state: state) {
                 HStack(spacing: Spacing.xs) {
                     Image(icon: .star).accessibilityHidden(true)
                     Text(verbatim: PlanProducts.groupName).font(Typography.metaStrong)
                 }
                 .foregroundStyle(HeroPalette.ink2)
             }
-            Text(title).font(PlanLayout.titleFont(isCompact: isCompact)).foregroundStyle(HeroPalette.ink)
+            Text(title).font(PlanLayout.titleFont(density)).foregroundStyle(HeroPalette.ink)
                 .fixedSize(horizontal: false, vertical: true)
             if let allowance {
                 Text(allowance.captionText.localized(in: locale))
@@ -106,9 +106,9 @@ struct PlanHero: View {
                 usage: RegistrationUsage(quota: RegistrationQuota(ledgerCount: 4, hasActivePlan: false)),
                 state: .none, mode: .plan
             ),
-            isCompact: false
+            density: .regular
         )
-        PlanHero(state: .active(period: .yearly, expiresAt: nil, willRenew: true), allowance: nil, isCompact: false)
+        PlanHero(state: .active(period: .yearly, expiresAt: nil, willRenew: true), allowance: nil, density: .regular)
     }
     .padding()
     .background(Palette.bg)

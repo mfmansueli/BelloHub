@@ -13,8 +13,9 @@ struct PlanPeriodChoice: View {
     let isLoading: Bool
     let choice: PlanPeriod
     let savingsPercent: Int?
-    /// A page that must fit on a small screen (`PlanLayout`): tighter tiles.
-    var isCompact = false
+    /// A page that must fit on a small screen (`PlanLayout`): tighter tiles, and no "Both include everything" line
+    /// on the smallest.
+    var density = PlanLayout.Density.regular
     let onChoose: (PlanPeriod) -> Void
 
     @Environment(\.locale) private var locale
@@ -40,12 +41,14 @@ struct PlanPeriodChoice: View {
                 // Room for the saving's tab, which stands half above the yearly tile.
                 .padding(.top, savingsPercent == nil ? 0 : Spacing.sm)
             }
-            Text("plan.sameFeatures")
-                .font(Typography.footnote)
-                .foregroundStyle(Palette.ink2)
-                .multilineTextAlignment(.center)
-                .fixedSize(horizontal: false, vertical: true)
-                .frame(maxWidth: .infinity)
+            if PlanLayout.showsSameFeaturesLine(density) {
+                Text("plan.sameFeatures")
+                    .font(Typography.footnote)
+                    .foregroundStyle(Palette.ink2)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity)
+            }
         }
     }
 
@@ -62,7 +65,8 @@ struct PlanPeriodChoice: View {
             perPeriod: String(localized: offer.period.perPeriod.localized(in: locale)),
             saving: saving(for: offer.period),
             isSelected: choice == offer.period,
-            verticalPadding: PlanLayout.tileVerticalPadding(isCompact: isCompact),
+            verticalPadding: PlanLayout.tileVerticalPadding(density),
+            priceFont: PlanLayout.priceFont(density),
             identifier: "plan.choice.\(offer.period.rawValue)"
         ) { onChoose(offer.period) }
     }

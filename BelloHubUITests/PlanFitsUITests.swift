@@ -5,9 +5,10 @@
 
 import XCTest
 
-/// Plan fits on one page at the default text size (owner, 2026-11-29): from More, with 0, 4 and 10 free registrations
-/// used, the hero says how many are left, and the purchase button and the row of links (Restore, Terms, Privacy) can
-/// be tapped where they are, above the tab bar, without scrolling. Sized for an iPhone 17; skipped on a smaller screen.
+/// Plan fits on one page at the default text size (owner, 2026-11-29), on an iPhone 17 and on a 375 x 667 SE: from
+/// More, with 0, 4 and 10 free registrations used, the hero says how many are left, and the purchase button and the
+/// row of links (Restore, Terms, Privacy) end above the tab bar, without scrolling; the paywall sheet the same above
+/// the bottom of the screen. German is the longest language, so it runs too.
 @MainActor
 final class PlanFitsUITests: XCTestCase {
     private static let reachable = [
@@ -18,47 +19,73 @@ final class PlanFitsUITests: XCTestCase {
         continueAfterFailure = false
     }
 
-    func testPlanFitsOnOnePageAtEveryCount() throws {
+    func testPlanFitsOnOnePageAtEveryCount() {
         let cases = [
             (used: 0, caption: "10 free client registrations to use"),
             (used: 4, caption: "6 of 10 free registrations left"),
             (used: 10, caption: "You've used all 10 free registrations")
         ]
-        for (index, entry) in cases.enumerated() {
-            let app = XCUIApplication.launchedForUITests(
-                arguments: ["-uiSeed", "onboarded", "-uiPlan", "none", "-uiRegisteredClients", "\(entry.used)"]
-            )
-            if index == 0 { try skipOnSmallScreens(app) }
-            app.openMoreRow("more.planRow")
+        for entry in cases {
+            let app = openPlan(locale: "en", used: entry.used)
             let status = app.element("plan.status")
-            XCTAssertTrue(status.waitToExist(timeout: 5), "Plan did not open")
             XCTAssertTrue(waitUntil { status.label.contains(entry.caption) }, "\(entry.used) used: \(status.label)")
-            XCTAssertTrue(app.buttons["plan.choice.yearly"].waitToExist(timeout: 5), "the offers")
-            for identifier in Self.reachable {
-                assertReachableWithoutScrolling(app, app.buttons[identifier], "\(identifier) at \(entry.used) used")
-            }
+            assertFits(app, "en, \(entry.used) used")
             keepScreenshot(app, named: "plan-\(entry.used)-used")
+            app.terminate()
+        }
+    }
+
+    func testPlanFitsInGerman() {
+        let app = openPlan(locale: "de", used: 4)
+        assertFits(app, "de")
+        app.terminate()
+    }
+
+    func testPaywallFits() {
+        for locale in ["en", "de"] {
+            let app = XCUIApplication.launchedForUITests(locale: locale, arguments: [
+                "-uiSeed", "onboarded", "-uiInbox", "newClientHeld", "-uiRegisteredClients", "10", "-uiPlan", "none"
+            ])
+            app.openAlertsTab()
+            XCTAssertTrue(app.element("alerts.request.req-lara").waitToExist(timeout: 10), "the held request")
+            app.scrollToAndTap(prefix: "alerts.request.req-lara.action")
+            app.tapButton("bookingRequest.acceptButton")
+            XCTAssertTrue(app.staticTexts["paywall.title"].waitToExist(timeout: 5), "the paywall")
+            XCTAssertTrue(app.buttons["plan.choice.yearly"].waitToExist(timeout: 5), "the offers")
+            assertFits(app, "paywall \(locale)", insideSheet: true)
+            keepScreenshot(app, named: "paywall-\(locale)")
             app.terminate()
         }
     }
 
     // MARK: - Helpers
 
-    /// On the page as it opened: hittable, and above the tab bar.
-    private func assertReachableWithoutScrolling(_ app: XCUIApplication, _ element: XCUIElement, _ name: String) {
-        XCTAssertTrue(element.waitToExist(timeout: 5), "\(name) missing")
-        XCTAssertTrue(element.isHittable, "\(name) is not hittable without scrolling")
-        let tabBar = app.tabBars.firstMatch
-        if tabBar.exists {
-            XCTAssertLessThanOrEqual(element.frame.maxY, tabBar.frame.minY + 1, "\(name) sits under the tab bar")
-        }
-        XCTAssertLessThanOrEqual(element.frame.maxY, app.windows.firstMatch.frame.maxY, "\(name) is off screen")
+    private func openPlan(locale: String, used: Int) -> XCUIApplication {
+        let app = XCUIApplication.launchedForUITests(
+            locale: locale, arguments: ["-uiSeed", "onboarded", "-uiPlan", "none", "-uiRegisteredClients", "\(used)"]
+        )
+        app.openMoreRow("more.planRow")
+        XCTAssertTrue(app.element("plan.status").waitToExist(timeout: 5), "Plan did not open")
+        XCTAssertTrue(app.buttons["plan.choice.yearly"].waitToExist(timeout: 5), "the offers")
+        return app
     }
 
-    private func skipOnSmallScreens(_ app: XCUIApplication) throws {
-        let height = app.windows.firstMatch.frame.height
-        guard height >= 850 else {
-            throw XCTSkip("Plan's one-page check is sized for an iPhone 17 (874 pt); this screen is \(Int(height)) pt")
+    /// Every element ends where she can see it as the page opened: above the tab bar (whose glass would otherwise show
+    /// it through), or, in the sheet, above the home indicator. Being hittable alone is not proof: an element under
+    /// the tab bar's glass still is.
+    private func assertFits(_ app: XCUIApplication, _ name: String, insideSheet: Bool = false) {
+        let window = app.windows.firstMatch.frame
+        let tabBar = app.tabBars.firstMatch
+        // XCUITest has no safe area: a Face ID iPhone (812 pt or taller) keeps 34 pt for the home indicator.
+        let homeIndicator: CGFloat = window.height >= 812 ? 34 : 0
+        let bottom = insideSheet || !tabBar.exists ? window.maxY - homeIndicator : tabBar.frame.minY
+        for identifier in Self.reachable {
+            let element = app.buttons[identifier]
+            XCTAssertTrue(element.waitToExist(timeout: 5), "\(identifier) missing (\(name))")
+            XCTAssertTrue(element.isHittable, "\(identifier) is not hittable (\(name))")
+            XCTAssertLessThanOrEqual(
+                element.frame.maxY, bottom, "\(identifier) ends at \(element.frame.maxY), under \(bottom) (\(name))"
+            )
         }
     }
 

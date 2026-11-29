@@ -28,31 +28,31 @@ struct PlanContentView: View {
         self.registrations = registrations
     }
 
-    private var isCompact: Bool { PlanLayout.isCompact(visibleHeight: visibleHeight, mode: viewModel.mode) }
+    private var density: PlanLayout.Density { PlanLayout.density(visibleHeight: visibleHeight, mode: viewModel.mode) }
 
     // MARK: - Body
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: PlanLayout.sectionSpacing(isCompact: isCompact)) {
+            VStack(alignment: .leading, spacing: PlanLayout.sectionSpacing(density)) {
                 if viewModel.mode == .paywall { paywallIntro }
                 notices
                 if viewModel.mode == .plan {
                     PlanHero(
                         state: viewModel.state,
                         allowance: PlanAllowance(usage: registrations, state: viewModel.state, mode: viewModel.mode),
-                        isCompact: isCompact
+                        density: density
                     )
                 }
                 features
                 if viewModel.presentation.showsChoice {
                     PlanPeriodChoice(
                         offers: viewModel.offers, isLoading: viewModel.isLoadingOffers, choice: viewModel.choice,
-                        savingsPercent: viewModel.presentation.savingsPercent, isCompact: isCompact,
+                        savingsPercent: viewModel.presentation.savingsPercent, density: density,
                         onChoose: viewModel.choose
                     )
                 }
-                VStack(spacing: PlanLayout.actionSpacing(isCompact: isCompact)) {
+                VStack(spacing: PlanLayout.actionSpacing(density)) {
                     primaryAction
                     PlanLegalSection(
                         errorMessage: viewModel.legalErrorMessage, isBusy: viewModel.isBusy,
@@ -64,7 +64,7 @@ struct PlanContentView: View {
                 #endif
             }
             .padding(.horizontal, Spacing.gutter)
-            .padding(.top, PlanLayout.topPadding(isCompact: isCompact))
+            .padding(.top, PlanLayout.topPadding(density))
             .padding(.bottom, Spacing.sm)
         }
         // The container is the page between the bars (the insets are already outside it).
@@ -88,15 +88,17 @@ struct PlanContentView: View {
     @ViewBuilder
     private var paywallIntro: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            Text("paywall.title").font(PlanLayout.titleFont(isCompact: isCompact)).foregroundStyle(Palette.ink)
+            Text("paywall.title").font(PlanLayout.titleFont(density)).foregroundStyle(Palette.ink)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
                 .accessibilityIdentifier("paywall.title")
-            Text("paywall.message").font(Typography.body).foregroundStyle(Palette.ink2)
-                .fixedSize(horizontal: false, vertical: true)
-                .accessibilityIdentifier("paywall.message")
+            if PlanLayout.showsPaywallMessage(density) {
+                Text("paywall.message").font(Typography.body).foregroundStyle(Palette.ink2)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("paywall.message")
+            }
         }
-        InlineNotice(style: .info, title: "paywall.reassurance", isCompact: isCompact)
+        InlineNotice(style: .info, title: "paywall.reassurance", isCompact: PlanLayout.usesCompactNotice(density))
             .accessibilityIdentifier("paywall.reassurance")
     }
 
@@ -115,11 +117,11 @@ struct PlanContentView: View {
     /// What every plan includes: one short line each, with the confirmed-green check; no card and no title, so the
     /// page fits.
     private var features: some View {
-        VStack(alignment: .leading, spacing: PlanLayout.featureSpacing(isCompact: isCompact)) {
+        VStack(alignment: .leading, spacing: PlanLayout.featureSpacing(density)) {
             ForEach(PlanPresentation.features, id: \.self) { key in
                 HStack(alignment: .firstTextBaseline, spacing: Spacing.row) {
                     Image(icon: .check).foregroundStyle(Palette.sageText).accessibilityHidden(true)
-                    Text(LocalizedStringKey(key)).font(PlanLayout.featureFont(isCompact: isCompact))
+                    Text(LocalizedStringKey(key)).font(PlanLayout.featureFont(density))
                         .foregroundStyle(Palette.ink)
                         .fixedSize(horizontal: false, vertical: true)
                 }

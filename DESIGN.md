@@ -779,9 +779,13 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   purchases · Terms · Privacy" (`belloLink`, 44 pt, stacked by `ViewThatFits` when the row does not fit), the
   last two opening the bundled texts in the Legal notice sheet. With a plan the button is Manage subscription and the
   tiles are hidden. Paywall form: the D42 headline, its message and the reassurance notice in place of the hero.
-  `PlanLayout` tightens the page under a measured height (Plan under 620 pt, the paywall under 760 pt: the iPhone 17
-  sheet and every SE page): no eyebrow, a smaller hero inset and title, the included lines a size smaller, closer
-  sections, a compact notice (`InlineNotice(isCompact:)`).
+  `PlanLayout.Density` tightens the page from its measured height. Compact (the paywall under 760 pt: the iPhone 17
+  sheet): no eyebrow, a smaller hero inset and title, the included lines a size smaller, closer sections, a compact
+  notice (`InlineNotice(isCompact:)`). Tight (Plan under 620 pt and the paywall under 640 pt: a 375 x 667 SE): also
+  no "Both include everything" line, no paywall message under its headline (the headline says it), the included lines
+  in `footnote`, the prices in `bodyStrong`, the closest spacing; the billing paragraph, Restore, Terms and Privacy
+  always stay, ending above the tab bar (`PlanFitsUITests` measures each frame against it, on both iPhones). The
+  eyebrow never shows when the title already is the plan's name (an active plan).
 - **7.6 Integrations**: Apple Calendar is a switch, one way. Google Calendar has no row until it is built (H9, D83).
 - **7.10 Help, Send problem reports** (LP-04): under Write to support and Send feedback, a `MoreRow` (`.share`,
   neutral tint) that is a `ShareLink` for the JSON file of the problem reports MetricKit left on this iPhone
