@@ -48,6 +48,33 @@ struct OpticalCenterLayoutTests {
         #expect(isClose(block.minY - screen.minY, 62 + 438 * 0.4), "block at \(block.minY - screen.minY)")
     }
 
+    @Test("With a probe first, its height is the minimum and it takes no place in the stack")
+    func probeSetsTheHeight() throws {
+        let probe = LayoutProbe()
+        let layout = OpticalCenterLayout(spacing: 12, measuresWithFirst: true) {
+            box(height: 600)
+            box(height: 100).probe("block", in: probe)
+        }
+        probe.render(layout.probe("screen", in: probe), width: 300)
+        let screen = try #require(probe.frames["screen"])
+        let block = try #require(probe.frames["block"])
+        #expect(screen.height == 600)
+        #expect(isClose(block.minY - screen.minY, 200), "block at \(block.minY - screen.minY)")
+    }
+
+    @Test("A header with nothing to show takes no gap, as in a stack")
+    func emptyHeaderTakesNoGap() throws {
+        let probe = LayoutProbe()
+        let layout = OpticalCenterLayout(minHeight: 600, spacing: 12, centersLast: false) {
+            box(height: 0).probe("header", in: probe)
+            box(height: 100).probe("block", in: probe)
+        }
+        probe.render(layout.probe("screen", in: probe), width: 300)
+        let screen = try #require(probe.frames["screen"])
+        let block = try #require(probe.frames["block"])
+        #expect(block.minY == screen.minY, "block at \(block.minY - screen.minY)")
+    }
+
     @Test("Taller than the screen (the largest text sizes): a plain stack, so the scroll view scrolls")
     func tallContentStacks() throws {
         let probe = LayoutProbe()

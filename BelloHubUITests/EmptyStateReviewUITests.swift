@@ -239,8 +239,25 @@ final class EmptyStateReviewUITests: XCTestCase {
     }
 
     private func save(_ app: XCUIApplication, _ run: Run, _ name: String) {
+        // The shot waits until the screen is still: just after a push the toolbar's glass is drawn before its glyph
+        // fades in, so a shot taken at once showed Add-ons' + as an empty circle (2026-11-29).
+        var last = app.screenshot().pngRepresentation
+        _ = waitUntil(timeout: 3) {
+            let now = app.screenshot().pngRepresentation
+            defer { last = now }
+            return now == last
+        }
         let shot = keepScreenshot(app, named: "\(run.name)-\(name)")
         guard let folder else { return }
         try? shot.pngRepresentation.write(to: folder.appendingPathComponent("\(run.name)-\(name).png"))
+    }
+
+    private func waitUntil(timeout: TimeInterval, _ condition: () -> Bool) -> Bool {
+        let deadline = Date().addingTimeInterval(timeout)
+        while Date() < deadline {
+            if condition() { return true }
+            RunLoop.current.run(until: Date().addingTimeInterval(0.1))
+        }
+        return condition()
     }
 }

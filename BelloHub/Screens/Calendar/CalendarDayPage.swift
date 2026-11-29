@@ -25,36 +25,23 @@ struct CalendarDayPage<Top: View>: View {
     private static var topID: String { "calendar.top" }
 
     var body: some View {
-        if isDayOffAlone {
-            // A day off with nothing booked is the whole page: its state sits in the middle, under the header.
-            CenteredScreen(spacing: Spacing.sm, margin: 0) {
-                top
-                dayOffView(visits: []).padding(.horizontal, Spacing.gutter)
-            }
-            .accessibilityIdentifier("calendar.page.\(formatters.calendar.component(.day, from: day))")
-        } else {
-            scrollingPage
-        }
-    }
-
-    private var isDayOffAlone: Bool {
-        viewModel.isLoaded(day) && viewModel.layout(for: day).isClosed && viewModel.visits(on: day).isEmpty
-    }
-
-    private var scrollingPage: some View {
+        // One scroll container for every state of the day: the day-off view is centered only when it is the whole page,
+        // so a day that loads or closes keeps its scroll view and its place in the pager.
         ScrollViewReader { proxy in
-            ScrollView {
-                VStack(alignment: .leading, spacing: 0) {
-                    top
-                    content.padding(.top, Spacing.sm)
-                }
-                .id(Self.topID)
-                .padding(.bottom, Spacing.lg)
+            CenteredScreen(spacing: 0, margin: 0, centers: isDayOffAlone) {
+                // Where an empty or closed day opens (`scroll(_:)`); no height, so it takes no gap.
+                Color.clear.frame(height: 0).id(Self.topID)
+                top
+                content.padding(.top, Spacing.sm)
             }
             .onAppear { scroll(proxy) }
             .onChange(of: viewModel.isLoaded(day)) { scroll(proxy) }
         }
         .accessibilityIdentifier("calendar.page.\(formatters.calendar.component(.day, from: day))")
+    }
+
+    private var isDayOffAlone: Bool {
+        viewModel.isLoaded(day) && viewModel.layout(for: day).isClosed && viewModel.visits(on: day).isEmpty
     }
 
     @ViewBuilder
@@ -82,7 +69,7 @@ struct CalendarDayPage<Top: View>: View {
     @ViewBuilder
     private func dayOff(_ layout: CalendarDayLayout, visits: [Appointment]) -> some View {
         if visits.isEmpty {
-            dayOffView(visits: visits)
+            dayOffView(visits: visits).padding(.horizontal, Spacing.gutter)
         } else {
             // Visits she booked on her day off stay in view, under the card.
             VStack(alignment: .leading, spacing: Spacing.md) {
