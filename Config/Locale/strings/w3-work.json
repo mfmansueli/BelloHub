@@ -399,22 +399,6 @@
    "هذه الزيارة مغلقة بالفعل، لذا لا يمكن تسجيلها كعدم حضور."
   ],
   [
-   "calendar.day.add",
-   "Calendar day view, under the empty-day line or the closed-day notice: opens New appointment on that day.",
-   "Add an appointment",
-   "Adicionar agendamento",
-   "Adicionar marcação",
-   "Agregar una cita",
-   "Añadir una cita",
-   "Aggiungi un appuntamento",
-   "Ajouter un rendez-vous",
-   "Termin hinzufügen",
-   "Randevu ekle",
-   "Tambah janji temu",
-   "अपॉइंटमेंट जोड़ें",
-   "إضافة موعد"
-  ],
-  [
    "calendar.week.empty",
    "Calendar week view, above the grid when nothing is booked in the shown week.",
    "Nothing booked this week.",

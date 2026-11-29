@@ -606,6 +606,32 @@ A scan is *ممسوح ضوئيًا* (bare *ممسوح* is erased); a switch that
 Warnings are *التحذيرات* (*التنبيهات* is the Alerts tab). Shared photos are *الصور التي تمت مشاركتها*; original entries
 *الإدخالات الأصلية*. *This iPhone* is *هذا الـ iPhone*, with the space iOS writes.
 
+**Calendar day line and free time (CAL-1, D118, translator w5-cal, 2026-11-28).**
+- *Free* on the Calendar is available time, one word per language: pt *livre*, es *libre*, it *libero*, fr *libre*, de
+  *frei*, tr *boş*, id *kosong*, hi *खाली*, ar *متاح*; never the word for free of charge. It starts lower case mid-line.
+- A counted free stretch (calendar.summary.freeMany, and the rotor rotor.freeTimes in the same words) is a slot: pt
+  *horário(s) livre(s)*, es *horario(s) libre(s)*, it *orari liberi*, fr *créneaux libres*, id *slot kosong*, hi *खाली
+  स्लॉट*, as the week glance says; de ***freie Zeitfenster***, tr ***boş aralık***, ar ***فترات متاحة***, because *freie
+  Stunden / boş saat / jam kosong / खाली घंटे* already count free hours (calendar.week.freeHours). de and id say the first
+  start with *ab* / *mulai pukul*, which is true of every slot after it and keeps the line short.
+- "Today" comes first where the language puts it there: de *Heute %@*, tr *Bugün %@*, hi *आज %@*; the others keep the
+  count first (*%@ hoje / hoy / oggi / aujourd’hui / hari ini / اليوم*).
+- The occupancy scale, mostly free → about half full → almost full → fully booked: pt-BR, pt-PT *bastante tempo livre,
+  ocupado pela metade, quase lotado, lotado* (*meio ocupado* reads as "kind of busy"); es-MX *casi libre, a medio
+  llenar, casi lleno, lleno*; es *casi libre, a medio llenar, casi completo, completo*; it *quasi libero, pieno a metà,
+  quasi al completo, al completo*; fr *plutôt libre, à moitié rempli, presque complet, complet*; de *noch viel frei, etwa
+  halb voll, fast ausgebucht, ausgebucht*; tr *çoğunlukla boş, yarı yarıya dolu, neredeyse dolu, tamamen dolu*; id *masih
+  banyak kosong, setengah penuh, hampir penuh, penuh*; hi *ज़्यादातर खाली, लगभग आधा बुक, लगभग पूरा बुक, पूरा बुक*; ar *معظمه
+  متاح، نصفه محجوز تقريبًا، شبه مكتمل، مكتمل الحجز*. Every word agrees with the day, never with her.
+- A day with no visits says the app's word for a visit (*atendimento, visita, visite, Besuch, ziyaret, kunjungan,
+  विज़िट, زيارة*); "Nothing booked yet" says the appointment or booking word, never the client's.
+- A date she closed never takes an adjective that agrees with her: pt *Agenda fechada neste dia*, es *Agenda cerrada este
+  día*, it *Agenda chiusa in questo giorno*, fr *Agenda fermé ce jour-là*; de *An diesem Tag hast du geschlossen*.
+- **id "this day" is *tanggal ini***, and tr *bu gün*: *hari ini* and *bugün* are only today, and the calendar shows any
+  day (*Klien tidak bisa memesan tanggal ini lewat tautanmu*). Older id rows that still say *hari ini* for "this day"
+  change when they are touched.
+- it the Calendar's whole free day is *Tutto libero* (*giornata libera* would read as a day off).
+
 ## 5. Profession catalog
 
 `Resources/Professions/professions-<localization>.json` (flat in the bundle, so the name carries the language): per profession the localized name, suggested services (name, default minutes), suggested tags, default record fields, default follow-up weeks, default contraindications, and terminology options. The prototype's English lists (`Onb-2…Onb-6b`) are the **seed**; write each language natively (Brazil in `16-MARKETS.md` §4; Spain: *esteticista, peluquería, manicura, cejas y pestañas, barbería, micropigmentación y tatuaje, masajista*), not as literal translations. `es-419` and `en-GB` are copies of `es-MX` and `en` with a few names replaced (S3 wrote them in full: the app loads one file per language and never merges). `scripts/check-professions.sh` requires every file to have the same professions, keys, minutes, follow-ups and defaults as English, so a translation can never change behavior; when a language genuinely needs different services, relax that check for it and say why. Mark generated copy `needs_review` for a human native reader (H10). Data, not code: adding a profession never changes Swift. Professions and services that are culturally different are allowed to differ by language (for example henna brows in `hi`/`ar`/`id`, hammam-style massage in `tr`, threading in `hi`); do not add a profession that has no screen support, only catalog entries.

@@ -36,6 +36,18 @@ enum WeekBlockGeometry {
         return Placement(leading: step * CGFloat(column), width: blockWidth)
     }
 
+    /// The narrowest block that still says the client's first name; a narrower one (visits sharing a column) says its
+    /// first letter, since a name squeezed there broke mid-word ("Juli" over "a"). VoiceOver always reads the whole
+    /// visit.
+    static let nameWidth: CGFloat = 32
+
+    /// What a block `width` wide shows of `clientName`: the first name, or its first letter.
+    static func shortName(_ clientName: String, width: CGFloat) -> String {
+        let first = clientName.split(separator: " ").first.map(String.init) ?? clientName
+        guard width < nameWidth, let letter = first.first else { return first }
+        return String(letter)
+    }
+
     /// A block's height: the visit's length on the scale, never under the minimum side.
     static func height(_ natural: CGFloat) -> CGFloat {
         max(natural, minimumSide)

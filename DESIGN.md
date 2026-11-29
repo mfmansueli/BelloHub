@@ -239,8 +239,11 @@ One motion layer (D20), in `DesignSystem/Motion/` and `Tokens/Motion.swift`; no 
     direction, the clock's hands turn once, or the "!" shakes pinned at its foot (-12°, 9°, -4°, 0° over 0.4 s); all
     over by 0.65 s. The result's haptic plays as the glyph lands (0.2 s). Reduce Motion: a 0.2 s fade and a still,
     finished icon; `-uiTesting`: no motion; Low Power Mode changes nothing (one-shot).
-  - **Calendar:** the day or week slides in from the side of travel (24 pt, `DaySlide`, mirrors in Arabic), the selected
-    day chip slides between days, the now line and a moved visit glide (`motionSettle`).
+  - **Calendar (D118):** the days (and the weeks) are pages of the system's paging scroll view (`PagedScroller`): a
+    swipe follows the finger and settles a page at a time, the neighbours are drawn already, the order mirrors in Arabic;
+    anything else that changes the day (a day of the strip, Today, the month calendar, a deep link, Day or Week)
+    crossfades in place (`MotionChange` `.fade`); the strip glides to the next week when the day pages into it, and
+    its selection slides between days; the now line and a moved visit glide (`motionSettle`).
 
 ## Components
 
@@ -262,6 +265,7 @@ Generic, no business rules, in `DesignSystem/Components/` (and `Styles/`, `Backg
 | `BelloTextField` | 52 pt, radius 14, `sunken`, `.fieldBorder(focused:error:)` (the field's own border: 1.5 pt `fieldBorder`, 2 pt `roseText` while focused, coral on error; no second ring), error text; `isSensitive` turns off autocorrection; `identifier` goes on the text field itself |
 | `InlineNotice` | `.safety` (coral), `.info` (sage), `.warning` (amber) |
 | `Skeleton`, `OfflineBanner`, `SuccessSeal` | See Motion for the seal |
+| `PagedScroller` (D118) | Full-width pages that follow the finger and settle one at a time: the system's paging scroll view (`scrollTargetBehavior(.paging)`) over a lazy stack, `position` bound to the page in the middle, `onSettle` once a swipe comes to rest; when it first appears and comes to rest on another page than `position` (one launch in eight on the iPhone SE), it is sent there again. Mirrors in Arabic by itself; a vertical scroll inside a page never fights it. The Calendar's days and weeks and its week strip |
 | `ScreenIntro`, `SettingsSection`, `FooterNote` | The three homes of secondary text (COPY-1, see Secondary text): the one short line under a screen's or a sheet's title; a titled block (20/600 heading, an optional one-line subtitle, then the content) for screens that are stacks of chips and cards rather than lists; a quiet note with its icon under a form or a list. All three in `footnote` `ink2` |
 | `MenuRow` (`Screens/Shared/Fields`, w5-axf2; it reads `SpokenLabel`) | A native menu picker whose whole row is the button: title (`bodyStrong` `ink` by default), the chosen value (`body` `roseText`, or `bodyStrong` `ink` when `showsTitle` is off inside a `LabeledFieldRow`) and the up-down chevrons, at least 56 pt high; title and value share the line only while both fit whole, otherwise the value goes under the title, left-aligned (`LabelValueLayout`, ROW-1). Every label + menu pair uses it: a `.pickerStyle(.menu)` outside it fails the build (`check-ui-patterns.py` rule 4). The choices are the system menu with its check mark. Spoken and Voice Control name: the title, then the value as shown ("Lock after, 1 minute"). Every settings, record, import and treatment-flow menu uses it (`MenuPickerRow` too), never the system's 34 pt menu capsule (F2-09, F2-16, F2-18) |
 | `SegmentedChoiceRow` (`Screens/Shared/Choice`, D108, SEG-1 D113) | The one segmented control: the native `Picker(.segmented)` while every option's word fits whole in its segment (`SegmentFitLayout` inside a `ViewThatFits`), otherwise the shared `MenuRow` with the same binding; always the menu row at the accessibility sizes, because the system segments keep 13 pt words. `titleStyle`: `.label` (`metaStrong` `ink2` over the segments, a heading), `.rowTitle` (`bodyStrong` `ink`, in a settings card), `.menuOnly` (no title over the segments; the menu row shows it), `.header` (a section header above names it; the menu row shows only the value). `placement`: `.page` (the menu row in its own tile card), `.listRow` (a row of a `ListCard`), `.inset` (already padded: the bare 44 pt menu row). Both forms carry the control's identifier; the menu form's container also `<identifier>.menu`. A `.pickerStyle(.segmented)` outside it fails the build (`check-ui-patterns.py` rule 6) |
@@ -582,7 +586,7 @@ card. Identifiers `home.pageOffline`, `home.pageOffline.button`.
 | 6.12 Tags (+ tag sheet) | `Screens/Tags/TagsView` | `TagsViewModel` | `tags.*`, `tagEditor.*` |
 | 6.13 RecordTemplate (+ field sheet, services sheet) | `Screens/RecordTemplate/RecordTemplateView` (`FieldServicesSheet`) | `RecordTemplateViewModel` | `recordTemplate.*` (`.required.<key>`, `.services.action.<key>`, `.services.<id>`, `.services.all`), `fieldEditor.*` |
 | 6.14 FormTemplates | `Screens/Health/FormTemplates/FormTemplatesView` | `FormTemplatesViewModel` | `formTemplates.*` |
-| 2.3 Calendar (day timeline + list, week grid + agenda), 2.6 WeekGlance, 3.1 NewAppointment, 3.4 Reschedule, 6.6 BlockTime | `Screens/Calendar/` (rules in `Calendar/Support/`) | one view model per screen; `TimeBlockService` | `calendar.*`, `newAppointment.*`, `reschedule.*`, `blockTime.*` |
+| 2.3 Calendar (header with month, strip and day line, day and week pages: day timeline + list, week grid + agenda; D118), 2.6 WeekGlance, 3.1 NewAppointment, 3.4 Reschedule, 6.6 BlockTime | `Screens/Calendar/` (`Header/`, `Day/`, `Week/`; rules in `Calendar/Support/`: `CalendarPaging`, `DayBrief`, `DayOccupancy`, `FreeWindows`) | one view model per screen; `TimeBlockService` | `calendar.*`, `newAppointment.*`, `reschedule.*`, `blockTime.*` |
 | 3.2 Appointment (pushed, `AgendaRoute.appointment`; the client's name opens her record, `AgendaRoute.clientRecord`; previous visit card; Register visit / Continue record / Open record), 3.3 BeforeYouStart (last visit with photos, "Remember today", what was written; complete then "Register now" or "Later"), 3.5 Cancel, 3.6 MessageClient, 3.7 NoShowMark, 2.12 RunningLate, Edit appointment (toolbar "Edit" while the visit holds its time, D62-7; the service changes on a link visit too, with a footer that the booking page and the client hear of it, WORK-07; "Undo cancellation" also for her own cancel of a link visit, WORK-06) (sheets), 4.8 SessionPlan, 4.11 NoShowHistory (pushed) | `Screens/Appointments/` | one view model per screen; `MessageService` behind `MessageSending` | `appointment.*` and one prefix per sheet |
 | 2.4 Alerts | `Screens/Alerts/` (`AlertsContentView`, `AlertCard`, `RecordPendingAlertCards`, `NotificationPermissionNotice`) | `AlertsViewModel` (`AlertsList`, `InboxAlerts` and `RecordPending` are pure) | `alerts.*`, `alerts.request.<bookingId>[.action]`, `alerts.reschedule.<requestId>[.action]`, `alerts.waitlist[.action]`, `alerts.records.<kind>:<id>[.action]` |
 | 2.10 BookingRequest, 2.11 RescheduleRequest, 2.9 Waitlist (pushed, `AgendaRoute.bookingRequest` / `.rescheduleRequest` / `.waitlist`) | `Screens/Inbox/` (`RequestSummaryCard`, `RequestAnswerBar`, `RequestOutcomeNotice`, `WaitlistPersonRow`) | one per screen over `BookingSyncService` (`InboxRequestPhase`, `RescheduleTiming` pure; `WaitlistBoard` in `Models/Inbox`) | `bookingRequest.*`, `rescheduleRequest.*` (`.client`, `.note`, `.time` / `.current` / `.requested`, `.reason`, `.unverified`, `.resetCountToggle`, `.acceptButton`, `.declineButton`, `.declineConfirmButton`, `.declineSuggestButton`, `.outcome`, `.next.openVisit`, `.next.message`, `.reason.planNeeded`, `.historyButton`, `.timing`, `.slotTaken`, `.missing`), `waitlist.*` (`.openTime`, `.person.<id>`, `.offer.<id>`, `.offerAllButton`, `.slotTaken`, `.empty`, `.error`) |
@@ -1439,10 +1443,13 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
 - **Running late**: from 30 minutes each row has "Reschedule" (opens 3.4 over the sheet).
 - **No-show done**: "Book a new time" (primary), "See no-show history" (secondary), Done (tertiary). A closed visit
   says it is already closed.
-- **Calendar**: an empty or closed day and an empty week show "Add an appointment" (secondary, never a chip). An empty
-  or closed day opens at its top, so the notice ("No visits" or "You do not work this day") and the button are in view
-  under the pinned header without scrolling; a day with visits opens an hour before now today, otherwise at its first
-  visit (`CalendarDayLayout.opening`).
+- **Calendar (D118)**: an empty working day shows "Fill this day" (`CalendarLinkCard`: Send link, the share sheet
+  with her share message; Open Booking page while her page is not online) above its free time, drawn as one dashed
+  block "Free all day" that books at a tap. A day off shows the day-off view (`CalendarDayOffView`): Book anyway
+  (secondary) and Change working days (link, More › Availability). Both open at their top, so the next step is in view
+  under the header without scrolling; a day with visits opens an hour before now today, otherwise at its first visit
+  (`CalendarDayLayout.opening`). "Add an appointment" and "Nothing booked this day" are gone: the free blocks and +
+  cover them.
 - **Visit form, locked**: "Open visit details" (secondary) under the locked notice.
 - **Clients, no matches**: "Look in Archived" (when archived clients match the search), "Clear search", or "Show all"
   on a chip that leaves no one.
@@ -1587,18 +1594,19 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
   appointment's ("No plan" first; "Legs, spring · session 3 of 6"). Shown when the client has a running plan or the
   visit is in one (an ended plan stays offered while the visit is in it). Choosing a plan does not change the booked
   service; the link stays on the iPhone and the booking page never hears of it.
-- **Calendar, day**: a day with visits that is open and not over shows "Tap a free hour to book it." (meta, `ink2`)
-  above the timeline; an empty day says "Nothing booked this day." over its Add button (no tap hint there: the list at large sizes has no hours). Not shown in the accessibility-size list, which
-  has its own Add button.
-- **Calendar, accessibility fixes (AX-F1, `docs/agent-notes/w5-axf1.md`)**: the toolbar's way to Week at a glance is
-  the word "This week" (`weekGlance.title`, the screen's own title), no longer a lone sparkle; a free working hour of
-  the day timeline carries a quiet "+" (13 pt, `ink3`, the 3:1 icon token; hidden from VoiceOver, whose hour row
-  already says "Add an appointment at 10:00"); a completed visit and a no-show always show their status symbol
+- **Calendar, day (D118)**: the line under the week strip says the day (`DayBrief`, `CalendarDayLine`): the count in
+  `ink2` and what is free in `ink` ("4 clients today · free 16:00–18:00"); its free stretches are dashed blocks on the
+  timeline (`FreeTimeBlock`) that book the time under the finger. The old hint line and the "+" on free hours are gone.
+- **Calendar, accessibility fixes (AX-F1, `docs/agent-notes/w5-axf1.md`)**: the way to Week at a glance is the word
+  "This week" (`weekGlance.title`, the screen's own title; in the ⋯ menu since D118), no longer a lone sparkle; free time
+  is a dashed block since D118 (the "+" on free hours is gone); a completed visit and a no-show always show their status symbol
   (checkmark, triangle), so they differ by shape and not only by wash; the other statuses keep it for Differentiate
   Without Color. Week-grid blocks are never under 24 pt on either side (`WeekBlockGeometry`): overlapping visits that
-  do not fit side by side at 24 pt fan out across the column, each later one drawn over the one before. Running late's
-  Open WhatsApp and Reschedule answer in their whole 44 pt frame; the calendar and week-glance arrows and the guest
-  remove button show the Large Content Viewer.
+  do not fit side by side at 24 pt fan out across the column, each later one drawn over the one before. A block says
+  the client's first name on one line (shrinking to 70 % at most), or its first letter when it is under 32 pt wide
+  (visits sharing a column): a name wrapped there broke mid-word ("Juli" over "a"). Running late's
+  Open WhatsApp and Reschedule answer in their whole 44 pt frame; the week-glance arrows and the guest remove button
+  show the Large Content Viewer (the calendar has no arrows since D118).
 - **Camera denied**: the text says what she wrote stays saved as a draft even if Bello Hub restarts (iOS may restart
   the app when the camera permission changes); Open Settings saves the visit first, and the permission is read again
   when she comes back, so an allowed camera opens without a relaunch.
@@ -1716,6 +1724,64 @@ area: `AgendaToast` (Calendar, Appointment and its sheets, Visits to close), `Tr
   the header and the rows (off with Reduce Motion). Right to left mirrors the rows and the record; the lockup stays
   left to right, as the brand.
 
+### Calendar tab (CAL-1, D118, owner approved the canvas 2026-11-28, `docs/agent-notes/w5-cal.md`)
+
+One screen, native skeleton, the brand on top. From top to bottom:
+
+- **Title and month.** The large title "Calendar" (`inlineLarge`, sharing its row with the toolbar) with the month
+  and year right under it, the first line of the header (`CalendarMonthButton`, `metaStrong` in `accent`, a 44 pt
+  target that reaches up under the title). Not the navigation bar's large subtitle (`.largeSubtitle`): with one, the
+  iPhone SE's bar pushed the title up into the status bar (review screenshots); `.subtitle` does not show beside an
+  inline-large title. A tap opens the system's month calendar (`DatePicker` `.graphical`, business zone and
+  calendar) in a popover anchored to the month; choosing a day closes it and shows the day. Why not the compact date
+  picker: it would be a second date control next to the title, and the title already names the month. VoiceOver: hint
+  "Opens a calendar to choose a day", and the previous/next day (or week) actions, since no arrow buttons remain.
+- **Toolbar.** "Today" (a word, disabled while today's page is shown), a fixed spacer, then ⋯ (`calendar.moreMenu`,
+  VoiceOver "More actions": This week, Block time, Blocked time) and + (New appointment). The date row with its pill,
+  Today and the arrows is gone.
+- **Day / Week.** The native segmented control (`SegmentedChoiceRow`), unchanged.
+- **Week strip** (day mode, `CalendarWeekStrip` + `CalendarStripDay`). A `PagedScroller` of weeks: swipe for the
+  week before or after, the same weekday is shown (as the iPhone's Calendar). Under each date up to three 5 pt dots for
+  how full the day is (`DayOccupancy`: share of booked against booked plus what still fits, `WeekSummary`'s
+  numbers with the whole working day counted; one dot below 40 %, two from 40 %, three from 80 %), never one per
+  client. Dots are `accent`, `ink3` on a day that is over; a day she does not work has its date in `ink2` and no
+  dots. The selected day keeps the sliding fill and ring; today's number is `roseText`. VoiceOver reads the date,
+  then "24 clients, almost full" (`DayBriefText.occupancy`), and offers previous/next day and week as actions.
+  Seven days share the width, so a day stops growing at the first accessibility size (past it the weekdays and dates
+  broke a letter per line on the iPhone SE); the weekday and the date shrink to fit one line, and a long press shows
+  the day large (large content viewer, as the tab bar).
+- **The day's line** (`CalendarDayLine`, `meta`): the count in `ink2`, then what is free in `ink`, one sentence
+  (`DayBrief` + `DayBriefText`): "4 clients today · free 16:00–18:00"; two stretches listed, three or more "3 free
+  slots, first at 9:00"; "fully booked"; a past day the count only (today too, once what is left of her hours holds no visit); a day off "Day off" (with visits "1 client · day
+  off"); nothing booked "Nothing booked yet · free all day". The count is her own word (`ClientTerm.countText`).
+  VoiceOver reads it with the language's pause instead of the dot. A long line wraps between stretches, never at a
+  stretch's dash (`DayBriefText.unbroken`, word joiners).
+- **The pages** (`CalendarPager` over `PagedScroller`): each day (or week) is a page with its own vertical scroll, so
+  the two axes never fight. The header above never moves; at accessibility sizes it sits at the top of each page
+  instead (the strip then does not swipe: one swipe on one thing).
+- **Free time** (`FreeTimeBlock`): each free stretch of `FreeWindows` (the booking page's rule: her shortest active
+  service, hours, breaks, blocks, the time between clients with the 30 minutes of a home visit, extra and processing
+  time; from now on today) is a dashed outline (1.5 pt, dash 6/4, `ink3`, ≥ 3:1 on `bg`), "Free · 16:00–18:00" in
+  `meta` `ink2`; a wholly free day says "Free all day / Tap a time to book it." at its top, centred (in the middle
+  of nine hours it sat under the tab bar). A tap opens New appointment on that day at the bookable start under the
+  finger. VoiceOver: "Free, 16:00 to 18:00", hint "Add an
+  appointment at 16:00"; the **Free slots** rotor stops on each block. At accessibility sizes the list shows the same
+  stretches as dashed rows.
+- **"Remember"** (`RememberChip`, `caption`, `roseDeepText` on `roseDeepWash`): on a visit whose client's last
+  finished visit left a "Remember next time" note (`AppointmentRecords.rememberToday`, read by
+  `VisitRemindersReader`, the same rule as Before you start). An organizer's mark, never clinical; the note stays on
+  the iPhone and VoiceOver reads it after the visit ("…, Remember, Lighter pressure near the eyes").
+- **Empty working day**: "Fill this day" card (`CalendarLinkCard`, `belloCard`, rose `IconTile` with the link
+  symbol) above the dashed whole-day block. Send link (secondary) opens the share sheet with her link and her share
+  message (`ShareTexts(profile:link:)`); while her page is not online the card says so and offers Open Booking page.
+- **Day off** (`CalendarDayOffView`): neutral, never green: a 64 pt neutral `IconTile` (moon), "Your day off" (a
+  weekday she does not work) or "You're closed this day" (a date she closed), "Clients can't book this day from your
+  link.", Book anyway (secondary, her first working time or 9:00; as wide as its words until they do not fit, then
+  the page's width) and Change working days / Change days off (link, More › Availability). No empty grid. With visits on that day it shrinks to a card above them.
+- **States**: loading is the three skeletons per page (`CalendarSkeleton`; the weeks on each side are read with the
+  one shown, so a swipe rarely meets it); error is the `ErrorNotice` with Try again; the week keeps "No appointments
+  this week" and "Prefer a larger view? Open the day view.".
+
 ## Empty, loading and error states
 
 Home, Calendar and Alerts use the shared `ScreenPhase` / `ScreenStateView` (loading skeleton, caller-defined empty
@@ -1784,8 +1850,8 @@ states, Personalization has an empty line per list and an error alert for a dupl
   `label.isolateMarks`) except on the screens listed as V-01..V-04 in docs/plans/accessibility-findings.md.
 - **VoiceOver rotors (w5-axv, accessibility-excellence §3 item 1)**: `View.rotors(_:in:locale:)` with
   `View.rotorStop(_:)` on each target (`Screens/Shared/Accessibility/`); the entries come from pure builders in each
-  feature's `Support/`. Calendar day: **Appointments** and **Free hours** (the whole working hours still free, stops
-  on the hour row). Week grid, day and week lists, Home: **Appointments** (Home: the next visit, then the rest of today;
+  feature's `Support/`. Calendar day: **Appointments** and **Free slots** (the day's free stretches from now on, stops on
+  each dashed block, D118). Week grid, day and week lists, Home: **Appointments** (Home: the next visit, then the rest of today;
   the week says each stop's day). Alerts: **Waiting for you** (refused moves, overlaps, booking and reschedule
   requests, "Is this {client}?", mailbox copy, deletion and unmatched items). Clients: **Allergies** and **Cancels
   often**; a client's record: **History** (the last visit, then every line newest first); these two are lazy lists,

@@ -8,7 +8,9 @@ import SwiftUI
 /// A visit drawn on the timeline: its time, the client and the service, on the wash of its status with a bar on the
 /// leading edge. One button, one VoiceOver element that reads client, service, day, time and status. The same block
 /// serves the day view (full text) and the week grid (the client's name only, because a column is narrow). A visit the
-/// booking page refused or never received carries a badge (WORK-20), said in its VoiceOver label too.
+/// booking page refused or never received carries a badge (WORK-20), said in its VoiceOver label too. A visit with
+/// something to remember from the client's last visit carries "Remember" in the day view (D118); VoiceOver reads the
+/// note itself.
 struct VisitBlock: View {
     enum Density {
         case full
@@ -20,6 +22,10 @@ struct VisitBlock: View {
     let clientName: String
     let density: Density
     let text: CalendarVisitText
+    /// What she wrote to remember for this visit at the client's previous one (`VisitRemindersReader`).
+    var reminder: String?
+    /// The block's width in the week grid, which decides how much of the name it shows (`WeekBlockGeometry`).
+    var compactWidth: CGFloat = .infinity
     let onReschedule: () -> Void
     let onCancel: () -> Void
     @Environment(\.differentiatesWithoutColor) private var differentiatesWithoutColor
@@ -46,7 +52,9 @@ struct VisitBlock: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel(
-            Text(verbatim: text.accessibilityLabel(withAttentionFor: appointment, clientName: clientName))
+            Text(verbatim: text.accessibilityLabel(
+                withAttentionFor: appointment, clientName: clientName, reminder: reminder
+            ))
         )
         .accessibilityIdentifier("calendar.visit.\(appointment.id.uuidString)")
         .rotorStop(appointment.id.uuidString)
@@ -82,12 +90,25 @@ struct VisitBlock: View {
                 HStack(spacing: Spacing.xs) {
                     // The status rides on the wash and the bar, and on a shape where colour alone is not enough.
                     if showsSymbol { statusSymbol(style) }
+                    // The time comes first: the marks after it take what is left (Arabic once cut it to "11:0…").
                     Text(verbatim: text.span(appointment))
                         .font(Typography.footnoteStrong).foregroundStyle(style.foreground)
+                        .layoutPriority(1)
                     // D116: a timeline block has no room for the "Home visit" word, so its symbol (the chip's own,
                     // `StatusPalette.place`) stands after the time; the VoiceOver label says the word.
                     if appointment.isHomeVisit { homeVisitSymbol(style) }
+                    // "Remember" follows the time where the word fits whole; a narrow column (visits side by side)
+                    // shows its symbol; VoiceOver reads the note with the visit either way.
+                    if reminder != nil {
+                        ViewThatFits(in: .horizontal) {
+                            RememberChip()
+                            RememberChip(isCompact: true)
+                            Color.clear.frame(width: 0, height: 0)
+                        }
+                    }
                 }
+                // The amber badge sits in the top corner: the mark keeps clear of it.
+                .padding(.trailing, reminder != nil && CalendarVisitText.attention(of: appointment) != nil ? 20 : 0)
                 Text(verbatim: clientName).font(Typography.bodyStrong).foregroundStyle(style.foreground)
                 Text(verbatim: appointment.serviceName).font(Typography.meta).foregroundStyle(style.foreground)
             }
@@ -95,9 +116,10 @@ struct VisitBlock: View {
         case .compact:
             VStack(alignment: .leading, spacing: 0) {
                 if showsSymbol { statusSymbol(style) }
-                Text(verbatim: clientName.split(separator: " ").first.map(String.init) ?? clientName)
+                // One line: a name wrapped in a narrow block broke mid-word.
+                Text(verbatim: WeekBlockGeometry.shortName(clientName, width: compactWidth))
                     .font(Typography.caption).foregroundStyle(style.foreground)
-                    .lineLimit(2).minimumScaleFactor(0.6)
+                    .lineLimit(1).minimumScaleFactor(0.7)
             }
         }
     }

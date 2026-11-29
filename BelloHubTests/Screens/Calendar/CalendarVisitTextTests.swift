@@ -61,19 +61,14 @@ struct CalendarVisitTextTests {
         #expect(CalendarVisitText.attention(of: visit) == nil, "a closed visit needs nothing")
     }
 
-    @Test("A week heading says the day, its appointments and its free hours (accessibility-excellence §3 item 2)")
-    func daySummary() {
-        let day = CalendarDayLayout.make(
-            day: TestClock.date("2026-10-02 00:00"), appointments: [makeVisit(start: friday("10:30"), minutes: 30)],
-            blocks: [], scale: CalendarDayLayout.Scale(
-                settings: makeAvailability(), visible: CalendarDayLayout.VisibleMinutes(start: 8 * 60, end: 20 * 60),
-                days: CalendarDays(timeZone: TestClock.saoPaulo)
-            )
-        )
-        let summary = CalendarVisitText(formatters: formatters).daySummary(day, now: TestClock.now)
-        #expect(summary == "Friday, October 2, 1 appointment, 7 free hours")
-        let past = CalendarVisitText(formatters: formatters).daySummary(day, now: friday("21:00"))
-        #expect(past == "Friday, October 2, 1 appointment", "no free hour left: not said")
+    @Test("VoiceOver hears the note to remember after the visit and any warning; no note adds nothing (D118)")
+    func reminderIsSpoken() {
+        let visit = makeVisit(start: friday("15:00"))
+        let text = CalendarVisitText(formatters: formatters)
+        let plain = text.accessibilityLabel(withAttentionFor: visit, clientName: "Ana")
+        #expect(plain == text.accessibilityLabel(for: visit, clientName: "Ana"))
+        let withNote = text.accessibilityLabel(withAttentionFor: visit, clientName: "Ana", reminder: "Lighter pressure")
+        #expect(withNote == "\(plain), Remember, Lighter pressure")
     }
 
     @Test("In Arabic the visit's spoken label carries no isolate marks the system put around its parts")

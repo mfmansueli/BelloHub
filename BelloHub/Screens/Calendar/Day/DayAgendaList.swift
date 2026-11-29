@@ -5,15 +5,19 @@
 
 import SwiftUI
 
-/// The day as a list in time order: the visits, her breaks and the time she blocked. It replaces the timeline at
-/// accessibility text sizes, where two visits side by side or an hour of 60 minutes cannot hold readable text.
+/// The day as a list in time order: the visits, her breaks, the time she blocked and her free stretches (dashed, each a
+/// button that books its first time, as the free blocks of the timeline do). It replaces the timeline at accessibility
+/// text sizes, where two visits side by side or an hour of 60 minutes cannot hold readable text.
 struct DayAgendaList: View {
     let layout: CalendarDayLayout
     let appointments: [Appointment]
     let blocks: [TimeBlock]
+    /// The free stretches from now on (`FreeWindows`).
+    let freeWindows: [FreeWindow]
     let clientName: (Appointment) -> String
+    let reminder: (Appointment) -> String?
     let formatters: Formatters
-    let onAdd: () -> Void
+    let onBook: (Date) -> Void
     let onReschedule: (UUID) -> Void
     let onCancel: (UUID) -> Void
     let onEditBlock: (UUID) -> Void
@@ -22,11 +26,13 @@ struct DayAgendaList: View {
     private enum Item: Identifiable {
         case visit(Appointment)
         case band(CalendarDayLayout.Band)
+        case free(FreeWindow, index: Int)
 
         var id: String {
             switch self {
             case .visit(let appointment): appointment.id.uuidString
             case .band(let band): band.id
+            case .free(let window, _): "free-\(window.interval.start.timeIntervalSince1970)"
             }
         }
 
@@ -34,6 +40,7 @@ struct DayAgendaList: View {
             switch self {
             case .visit(let appointment): appointment.startsAt
             case .band(let band): band.interval.start
+            case .free(let window, _): window.interval.start
             }
         }
     }
@@ -43,7 +50,8 @@ struct DayAgendaList: View {
     private var text: CalendarVisitText { CalendarVisitText(formatters: formatters) }
 
     private var items: [Item] {
-        (appointments.map(Item.visit) + layout.bands.map(Item.band)).sorted { $0.start < $1.start }
+        let free = freeWindows.enumerated().map { Item.free($0.element, index: $0.offset) }
+        return (appointments.map(Item.visit) + layout.bands.map(Item.band) + free).sorted { $0.start < $1.start }
     }
 
     var body: some View {
@@ -53,15 +61,16 @@ struct DayAgendaList: View {
                 case .visit(let appointment):
                     VisitListRow(
                         appointment: appointment, clientName: clientName(appointment), text: text,
+                        reminder: reminder(appointment),
                         onReschedule: { onReschedule(appointment.id) }, onCancel: { onCancel(appointment.id) }
                     )
                     .motionRow()
                 case .band(let band):
                     bandRow(band).motionRow()
+                case .free(let window, let index):
+                    freeRow(window, index: index).motionRow()
                 }
             }
-            Button(action: onAdd) { AddRowLabel(title: "calendar.agenda.add") }
-                .accessibilityIdentifier("calendar.agenda.add")
         }
         .motionRows(ids: items.map(\.id), context: layout.day)
         .padding(.horizontal, Spacing.gutter)
@@ -71,8 +80,23 @@ struct DayAgendaList: View {
                 entries: CalendarRotorEntries.visits(
                     appointments, clientName: clientName, formatters: formatters, withDay: false
                 )
+            ),
+            ScreenRotor(
+                title: LocalizedStringResource("rotor.freeTimes", defaultValue: "Free slots"),
+                entries: CalendarRotorEntries.freeTimes(freeWindows, formatters: formatters)
             )
         ], in: rotorSpace, locale: formatters.locale)
+    }
+
+    /// A free stretch: "Free · 16:00–18:00" in a dashed outline, booking its first time.
+    private func freeRow(_ window: FreeWindow, index: Int) -> some View {
+        Button { onBook(window.firstStart) } label: {
+            FreeTimeBlock(window: window, isWholeDay: false, formatters: formatters)
+                .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)
+        }
+        .buttonStyle(.plain)
+        .rotorStop(CalendarRotorEntries.freeID(index))
+        .accessibilityIdentifier("calendar.free.\(index)")
     }
 
     @ViewBuilder

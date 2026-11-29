@@ -214,12 +214,7 @@ struct QuickAccessSheet: View {
 
     /// "Book with Maria", in the language of her messages, as the booking page settings share it.
     private var shareMessage: String {
-        let localization = profile.profile.flatMap { AppLocalization(rawValue: $0.appLocaleID) } ?? .en
-        let name = profile.profile?.displayName ?? ""
-        return ShareTexts(
-            localization: localization, professionalName: name.split(separator: " ").first.map(String.init) ?? name,
-            displayLink: link?.display ?? ""
-        ).shareMessage
+        ShareTexts(profile: profile.profile, link: link).shareMessage
     }
 
     // MARK: - Navigation
@@ -227,9 +222,7 @@ struct QuickAccessSheet: View {
     /// Closes the sheet and opens `path` on the More tab; an empty path opens More itself.
     private func open(_ path: [MoreRoute]) {
         dismiss()
-        guard let navigation else { return }
-        navigation.morePath = path
-        navigation.selection = .more
+        navigation?.openMore(path)
     }
 }
 

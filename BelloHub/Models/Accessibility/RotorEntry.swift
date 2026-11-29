@@ -5,7 +5,7 @@
 
 import Foundation
 
-/// One stop of a custom VoiceOver rotor ("Appointments", "Free hours", "Waiting for you"): the identity of the
+/// One stop of a custom VoiceOver rotor ("Appointments", "Free slots", "Waiting for you"): the identity of the
 /// element it moves to and the words the rotor says for it. The screens build their entries with pure builders in
 /// `Support/` (`CalendarRotorEntries`, `HomeRotorEntries`, `AlertsRotorEntries`), so the order and the words are
 /// tested without VoiceOver; the view only marks each element with `rotorStop(_:)` under the same id.

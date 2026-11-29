@@ -7,3 +7,4 @@ Branch layout-tweaks: WELCOME-1, HOME-1, ONB-1 merged (HEAD 518fa5a3 + merges), 
 - Canvas: https://claude.ai/artifact/Bx7297aE73oAoYDZuTQx4i (pages Refinada, Agenda).
 - Round end: full + audit + check-warnings, clean-worktrees, PR layout-tweaks → main only when the owner says.
 - Owner approved (2026-11-28): after CAL-1 merges, build a fast component-snapshot harness (ImageRenderer in unit tests: cards/rows across locale × theme × Dynamic Type × SE width, seconds instead of simulator shots); full screens with system bars/sheets stay as UI-test shots. Agents batch defects: worst cases first (SE + de + ar + largest type), fix all, verify once.
+- EMPTY-1 (a307700f24a9b1f8b, flow/w5-empty, started 2026-11-29 00:28, ETA ~1h30): owner chose canvas page "Clientes vazio" Proposal A — EmptyState gets same-width primary/secondary/tertiary actions app-wide, full-screen empty states centered, Clients: "Add client"/"Import clients" with ClientTerm, toolbar only + while empty.

@@ -228,9 +228,7 @@ struct HomeContentView: View {
 
     /// The booking page settings, on the More tab (the one screen of that setting), where Go online is.
     private func openBookingPage() {
-        guard let navigation else { return }
-        navigation.morePath = QuickAccessItem.bookingPage.path
-        navigation.selection = .more
+        navigation?.openMore(QuickAccessItem.bookingPage.path)
     }
 
     /// The clear day, or the next visit on the hero card.
@@ -297,7 +295,7 @@ struct HomeContentView: View {
         ListCard(dividerInset: 72) {
             NavigationLink(value: AgendaRoute.weekGlance) {
                 HomeCountRow(
-                    icon: .calendar, tone: .sage, title: Text("home.quick.weekGlance"),
+                    icon: .calendar, tone: .sage, title: Text("weekGlance.title"),
                     subtitle: Text("weekGlance.tile.openSlots"), count: formatters.number(digest.week.openSlotCount)
                 )
             }

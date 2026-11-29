@@ -47,6 +47,14 @@ struct WeekSummary: Equatable, Sendable {
         /// A day of the week to summarize (WORK-21: the weeks before and after); nil is the week of `now`. Open
         /// slots still start after `now`, so a past week has none.
         var weekOf: Date?
+        /// Her services: the extra and processing time of each visit, as on her booking page (`OpenTimes`).
+        var services: [Service] = []
+    }
+
+    /// Whether a visit counts as one of the day's clients: it holds its time or was done. A cancelled visit and a
+    /// no-show do not. The one rule for This week, the week strip and the line under it (`DayBrief`).
+    static func isCounted(_ appointment: Appointment) -> Bool {
+        appointment.status.holdsTime || appointment.status == .completed
     }
 
     static func make(_ input: Input, days: CalendarDays) -> WeekSummary {
@@ -54,11 +62,11 @@ struct WeekSummary: Equatable, Sendable {
         // Her hours are read in the zone the days are cut in, whatever zone they were saved in.
         input.settings = input.settings.inTimeZone(days.calendar.timeZone)
         let week = days.week(containing: input.weekOf ?? input.now)
-        let held = input.appointments.filter { $0.status.holdsTime || $0.status == .completed }
+        let held = input.appointments.filter(isCounted)
         let duration = max(input.shortestServiceMinutes, 15)
         let request = OpenTimes.Request(
             durationMinutes: duration, settings: input.settings, appointments: input.appointments,
-            blocks: input.blocks, now: input.now, stepMinutes: 15
+            blocks: input.blocks, now: input.now, stepMinutes: 15, services: input.services
         )
         var rows: [DayRow] = []
         var openTotal = 0
