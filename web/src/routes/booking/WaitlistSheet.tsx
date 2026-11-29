@@ -56,7 +56,7 @@ export function WaitlistSheet({ open, onClose, profile, serviceId }: Props): JSX
   };
 
   return (
-    <Sheet open={open} onClose={onClose} title={done ? t('bk4.waitJoined') : t('wait.title')} testId="waitlist-sheet" closeButton={done}>
+    <Sheet open={open} onClose={() => { if (!busy) onClose(); }} title={done ? t('bk4.waitJoined') : t('wait.title')} testId="waitlist-sheet" closeButton={done}>
       {done ? (
         <Notice kind="info" icon="check" live="polite" testId="waitlist-done">
           {t('bk4.waitJoinedSub', { name: profile.firstName })}
@@ -95,7 +95,7 @@ export function WaitlistSheet({ open, onClose, profile, serviceId }: Props): JSX
           <Button busy={busy} type="submit" testId="wait-submit">
             {t('wait.submit')}
           </Button>
-          <Button variant="tertiary" onClick={onClose}>
+          <Button variant="tertiary" disabled={busy} onClick={onClose}>
             {t('common.cancel')}
           </Button>
         </form>

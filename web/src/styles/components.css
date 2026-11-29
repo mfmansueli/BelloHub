@@ -42,7 +42,7 @@ summary { min-block-size: 44px; padding-block: 11px; box-sizing: border-box; cur
 .btn[aria-disabled='true'], .btn:disabled { opacity: 0.4; cursor: not-allowed; box-shadow: none; }
 .btn .spinner { inline-size: 18px; block-size: 18px; border: 2.5px solid currentColor; border-inline-end-color: transparent; border-radius: 50%; }
 @media (prefers-reduced-motion: no-preference) {
-  .btn .spinner { animation: spin 0.8s linear infinite; }
+  .btn .spinner, .chip .spinner { animation: spin 0.8s linear infinite; }
 }
 @keyframes spin { to { transform: rotate(360deg); } }
 
@@ -50,7 +50,8 @@ summary { min-block-size: 44px; padding-block: 11px; box-sizing: border-box; cur
 .chips { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
 .chip { display: inline-flex; align-items: center; justify-content: center; min-block-size: 44px; padding-inline: 16px; border-radius: 22px; background: var(--surface); color: var(--ink); border: 1.5px solid var(--field-border); font-size: var(--fs-meta); font-weight: 600; }
 /* Selected: the selection fill is 1.4:1 on the page in light, so the ring in the selection ink carries the state. */
-.chip:disabled { cursor: progress; }
+.chip[aria-disabled='true'] { cursor: progress; }
+.chip .spinner { inline-size: 14px; block-size: 14px; margin-inline-end: 6px; border: 2px solid currentColor; border-inline-end-color: transparent; border-radius: 50%; }
 .chip[aria-pressed='true'], .chip[aria-checked='true'] { background: var(--selection-fill); color: var(--selection-ink); border-color: var(--selection-ink); }
 .pill { display: inline-flex; align-items: center; min-block-size: 30px; padding-inline: 12px; border-radius: 15px; background: var(--sunken); color: var(--neutral-text); font-size: var(--fs-footnote); font-weight: 600; }
 

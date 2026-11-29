@@ -125,7 +125,7 @@ Taps from her page: 3
 | Name, WhatsApp number + confirm, e-mail + confirm (`:120-142`) | validation | yes | ✅ | Double entry kept on purpose |
 | Guest total line (`:153`) | read only | yes | ✅ | 🔧 e034e8d |
 | Notice (`:176-180`) | sheet | yes | ✅ | |
-| "Send verification code" (`:102`) | Bk-6; a trusted device skips straight to Bk-7 / the result | yes | ✅ | |
+| "Send verification code" | Bk-6 once the code is out (or with its error); a trusted device skips straight to Bk-7 / the result | yes | 🔧 WEB-2 | D120: busy from the tap (spinner, `aria-busy`, "Loading…" status after 1 s) while `sendEmailCode` runs here; Bk-6 opens with the answer and sends no second e-mail; e2e `busy.spec.ts` |
 States: field errors inline ✅ · rate limited / network via the error notice ✅.
 Copy issues: none.
 
@@ -137,12 +137,12 @@ Next step shown: "Verify" (`:129`) - ✅
 |---|---|---|---|---|
 | Code + "Verify" (`:129`) | Bk-7 (first visit) or the result | yes | ✅ | |
 | "Change email" (`:140-160`) | inline edit, "Send the code to this email" | yes | ✅ | |
-| "Send a new code" / countdown | resend | yes | ✅ | |
+| "Send a new code" / countdown | resend | yes | 🔧 WEB-2 | Busy while a code is on its way, one request at a time (it was live during the first send, so a tap sent a second e-mail); Enter on the code cannot verify twice (D120) |
 | "I didn't get the code" → sheet | spam hint, Change email, and "Confirm with {name} on WhatsApp" with her number, else the calm no-number line | yes | 🔧 5f9e935 | Her number comes from Booking page (1a7e0100); without one the client is told to reach her as usual (WEB-04) |
 States: invalid / expired / too many tries ✅ · sending ✅.
 
 ### Bk-7 First visit  (`routes/booking/FirstVisitStep.tsx`)
-Optional preferences note with the "no health details here" warning, "Confirm appointment" (`:58`) and "Skip for now" (`:61`). Both send the booking (`submit.ts:68-76`) ✅. Rules acceptance line ✅.
+Optional preferences note with the "no health details here" warning, "Confirm appointment" (`:58`) and "Skip for now" (`:61`). Both send the booking (`submit.ts:68-76`) ✅; while one is busy the other waits (WEB-2, D120). Rules acceptance line ✅.
 
 ### Bk-8 You're booked  (`routes/booking/ConfirmedStep.tsx`)
 Reached from: a confirmed result.
@@ -175,7 +175,7 @@ Purpose: get back in without the link.
 Next step shown: "Send code" (`:62`) → "Find my appointment" (`:112`) - ✅
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| E-mail → code → list (`:57-135`) | each row "Confirm, reschedule or cancel" → Bk-9 with a fresh token | yes | ✅ | Upcoming only: a finished visit (check-in, book again) cannot be found |
+| E-mail → code → list (`:57-135`) | each row "Confirm, reschedule or cancel" → Bk-9 with a fresh token | yes | ✅ | Upcoming only: a finished visit (check-in, book again) cannot be found. "Send code" is busy until the code is out and the code step opens with the answer; "Send a new code" (`resend`) is busy while one is on its way (WEB-2, D120) |
 | "Nothing found" | "Book appointment" → Bk-2 | yes | 🔧 dba8b44a | The Book button shows while she takes bookings and has services (WEB-19) |
 | "Message {name}" | `wa.me` | yes | 🔧 1a7e0100 | Shown with her published number; without one there is no button (WEB-01) |
 | "Back to {name}'s page" (`:167`) | Bk-1 | yes | ✅ | |

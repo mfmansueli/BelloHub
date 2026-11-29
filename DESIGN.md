@@ -1115,6 +1115,12 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
   (`BrandMark`, 18 px): the "b" in `--action`, the relief in `--sage`, `CanvasText` in forced colours; the
   favicon is the same mark (`public/favicon.svg`, dark-tab tokens in a `prefers-color-scheme` block). Shots: `bk1-*` and
   `footer-*` (en, pt-BR, de, ar; 390 px and desktop; light and dark) from WEB-2.
+- **Busy from the tap (WEB-2, D120, 2026-11-29)**: every action that waits on the server uses the shared `Button`
+  `busy` from the tap until the next step or an error shows: same words, the spinner, `aria-busy`, taps ignored, and after
+  1 s a hidden `role="status"` line "Loading…" (`<testId>-waiting`). Bk-5 "Send verification code" and Bk-11 "Send
+  code" wait for the code to go out, then the code step opens with the answer. A running-late chip shows the same
+  spinner (14 px) and keeps focus; the waitlist and data-request sheets stay open while they send; slots are fixed
+  while their request is on its way. e2e `busy.spec.ts` holds each request and checks the state.
 - **Home visits (HOME-1, D116, 2026-11-28)**: Bk-1 has a `meta` line under the name lines (`hero-place`): a 16 px
   `pin` and her city on a studio page, a 16 px `house` (new in `Icon.tsx`, same stroke) and "Home visits · <area>" or
   "<city> · Home visits too"; her words sit in `<bdi>` (`Words`). Bk-2 of a both page has, under the services, a

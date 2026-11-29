@@ -113,6 +113,8 @@ export function ManagePage({ token, booking, reload }: Props): JSX.Element {
   const known = booking.contact ?? { hasEmail: false, hasPhone: false };
   const [late, setLate] = useState<number | null>(booking.lateByMinutes ?? null);
   const [busy, setBusy] = useState(false);
+  // The late chip whose report is on its way (its spinner); the others wait with it.
+  const [sendingLate, setSendingLate] = useState<number | null>(null);
   const [failure, setFailure] = useState<unknown>(null);
   // WEB-18: an action here or on Cl-6 / Cl-9 found the booking changed; the page shows it as it is now.
   const [changed, setChanged] = useState(() => wasChanged(token));
@@ -208,6 +210,7 @@ export function ManagePage({ token, booking, reload }: Props): JSX.Element {
     // WEB-19: one report at a time, and the time she already sent is not sent again.
     if (busy || minutes === late) return;
     setBusy(true);
+    setSendingLate(minutes);
     setFailure(null);
     try {
       const response = await api.reportLate(token, minutes);
@@ -216,6 +219,7 @@ export function ManagePage({ token, booking, reload }: Props): JSX.Element {
       if (!stale(error)) setFailure(error);
     } finally {
       setBusy(false);
+      setSendingLate(null);
     }
   };
 
@@ -456,7 +460,7 @@ export function ManagePage({ token, booking, reload }: Props): JSX.Element {
           </p>
           <div class="chips" role="group" aria-label={t('bk9.late.title')}>
             {LATE_MINUTES.map((minutes) => (
-              <Chip key={minutes} pressed={late === minutes} disabled={busy} testId={`late-${minutes}`} onToggle={() => { void reportLate(minutes); }}>
+              <Chip key={minutes} pressed={late === minutes} disabled={busy} busy={sendingLate === minutes} testId={`late-${minutes}`} onToggle={() => { void reportLate(minutes); }}>
                 {format.minutes(minutes)}
               </Chip>
             ))}
