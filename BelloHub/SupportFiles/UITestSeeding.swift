@@ -65,6 +65,10 @@ enum UITestSeeding {
         if seed == "clients", let repository = dependencies.vault.repository {
             _ = try? await ClientsFixtures.seed(into: repository, now: Date())
         }
+        if options.uiInbox == UITestInboxRepository.Scenario.newClientHeld.rawValue {
+            // The service the held requests ask for, priced, so Home and Plan say what they are worth (D61).
+            try? await dependencies.vault.repository?.save([UITestInboxFixtures.heldService])
+        }
         await TreatmentFlowUITestSeeding.seedIfRequested(dependencies)
         await RecordUITestSeeding.seedIfRequested(dependencies)
         await PerformanceUITestSeeding.seedIfRequested(dependencies)

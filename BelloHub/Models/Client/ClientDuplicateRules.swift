@@ -16,6 +16,12 @@ enum ClientDuplicateRules {
         return clients.first { normalized($0.phoneE164) == phone }
     }
 
+    /// Her client with this phone, if any: whether a booking request comes from someone she already has (D61, 2.10).
+    static func client(withPhone phone: String, in clients: [Client]) -> Client? {
+        guard let phone = normalized(phone) else { return nil }
+        return clients.first { normalized($0.phoneE164) == phone }
+    }
+
     /// Splits a batch into the rows to add and the rows to skip: a row is skipped when it matches an existing client
     /// or an earlier row of the batch. Order is kept. Ids and phones are looked up in sets, so a batch of thousands of
     /// rows against thousands of clients stays linear (the rule is the same as `existing(matching:in:)`).

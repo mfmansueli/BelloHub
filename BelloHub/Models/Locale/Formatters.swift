@@ -72,6 +72,17 @@ struct Formatters: Sendable {
         amount.formatted(Decimal.FormatStyle.Currency(code: currencyCode).locale(locale))
     }
 
+    /// "R$ 240" for a whole amount, "R$ 240,50" otherwise: a sum shown in a sentence, where ",00" is only noise.
+    func moneyTotal(_ amount: Decimal) -> String {
+        var rounded = Decimal()
+        var value = amount
+        NSDecimalRound(&rounded, &value, 0, .plain)
+        guard rounded == amount else { return money(amount) }
+        return amount.formatted(
+            Decimal.FormatStyle.Currency(code: currencyCode).precision(.fractionLength(0)).locale(locale)
+        )
+    }
+
     /// "Ana, Bia and Carla", with the locale's conjunction and punctuation.
     func list(_ items: [String]) -> String {
         items.formatted(.list(type: .and, width: .standard).locale(locale))

@@ -53,7 +53,7 @@ struct HomeRegistrationCard: View {
             LocalizedStringResource(
                 "registration.nudge.fewLeft.title", defaultValue: "\(remaining) free registrations left"
             ).localized(in: locale)
-        case .usedUp:
+        case .usedUp, .held:
             LocalizedStringResource(
                 "registration.nudge.usedUp.title", defaultValue: "You've used your \(limit) free registrations"
             ).localized(in: locale)
@@ -63,7 +63,7 @@ struct HomeRegistrationCard: View {
     private var message: LocalizedStringResource {
         switch card {
         case .fewLeft: "registration.nudge.fewLeft.message"
-        case .usedUp: "registration.nudge.usedUp.message"
+        case .usedUp, .held: "registration.nudge.usedUp.message"
         }
     }
 }

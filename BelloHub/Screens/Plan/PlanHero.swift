@@ -50,7 +50,7 @@ struct PlanHero: View {
             Text(title).font(PlanLayout.titleFont(density)).foregroundStyle(HeroPalette.ink)
                 .fixedSize(horizontal: false, vertical: true)
             if let allowance {
-                Text(allowance.captionText.localized(in: locale))
+                Text(allowance.captionText(locale: locale).localized(in: locale))
                     .font(Typography.metaStrong).foregroundStyle(HeroPalette.ink)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("plan.registrations")

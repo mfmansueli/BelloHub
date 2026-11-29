@@ -13,10 +13,21 @@ struct PlanView: View {
     @Environment(SubscriptionService.self) private var subscription
     @Environment(ClientRegistrationService.self) private var registration: ClientRegistrationService?
     @Environment(ToastService.self) private var toasts
+    /// For the new clients waiting for the plan (D61, `HeldNewClients`); missing in previews.
+    @Environment(BookingSyncService.self) private var inbox: BookingSyncService?
+    @Environment(AgendaDigestService.self) private var digest: AgendaDigestService?
+    @Environment(ProfileService.self) private var profile: ProfileService?
 
     var body: some View {
-        PlanContentView(subscription: subscription, mode: mode, registrations: registration?.usage, toasts: toasts)
-            .task { await registration?.refreshUsage() }
+        PlanContentView(
+            subscription: subscription, mode: mode, registrations: registration?.usage, held: held, toasts: toasts
+        )
+        .task { await registration?.refreshUsage() }
+    }
+
+    private var held: HeldNewClients? {
+        HeldNewClientsSource(inbox: inbox, digest: digest, registration: registration, subscription: subscription)
+            .read(settings: CalendarSettings(profile: profile?.profile), now: Date())
     }
 }
 
