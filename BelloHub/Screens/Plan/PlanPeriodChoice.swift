@@ -20,6 +20,8 @@ struct PlanPeriodChoice: View {
 
     @Environment(\.locale) private var locale
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    /// How far the saving's tab stands above the yearly tile (`PlanPeriodTile.badgeOverlap`).
+    @ScaledMetric(relativeTo: .caption) private var badgeOverlap: CGFloat = 11
 
     private static let skeletonHeight: CGFloat = 88
 
@@ -54,7 +56,9 @@ struct PlanPeriodChoice: View {
 
     private var layout: AnyLayout {
         dynamicTypeSize.isAccessibilitySize
-            ? AnyLayout(VStackLayout(spacing: Spacing.md))
+            // Stacked, the yearly tile's tab stands in the gap: the gap holds it, so it never covers the monthly tile's
+            // check (SNAP-1 sheets, German at accessibility3).
+            ? AnyLayout(VStackLayout(spacing: badgeOverlap + Spacing.sm))
             : AnyLayout(HStackLayout(spacing: Spacing.row))
     }
 

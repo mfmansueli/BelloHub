@@ -183,13 +183,7 @@ struct HomeContentView: View {
                 .motionRow()
             }
             if !digest.restOfToday.isEmpty { restOfToday(digest, now: now).motionRow() }
-            if let registrationCard {
-                HomeRegistrationCard(
-                    card: registrationCard, limit: viewModel.registrationLimit, onSeePlans: { showsPlan = true },
-                    onDismiss: { viewModel.dismissRegistrationCard(registrationCard, now: now) }
-                )
-                .motionRow()
-            }
+            if let registrationCard { registrationCardView(registrationCard, now: now).motionRow() }
             if !reachOut.isEmpty {
                 HomeReachOutCard(reachOut: reachOut, formatters: formatters, onAction: perform).motionRow()
             }
@@ -334,5 +328,35 @@ private extension HomeContentView {
             title: LocalizedStringResource("rotor.visits", defaultValue: "Appointments"),
             entries: HomeRotorEntries.visits(digest, formatters: formatters)
         )
+    }
+}
+
+// MARK: - Registration card
+
+private extension HomeContentView {
+    /// The free-registration card, or the held new clients' card in its place (D61).
+    @ViewBuilder
+    func registrationCardView(_ card: RegistrationNudge.Card, now: Date) -> some View {
+        if case .held(let held) = card {
+            HomeHeldClientsCard(
+                held: held, term: profile.clientTerm, onSeePlans: { showsPlan = true },
+                onSeeRequests: { openHeldRequests(held) },
+                onDismiss: { viewModel.dismissRegistrationCard(card, now: now) }
+            )
+        } else {
+            HomeRegistrationCard(
+                card: card, limit: viewModel.registrationLimit, onSeePlans: { showsPlan = true },
+                onDismiss: { viewModel.dismissRegistrationCard(card, now: now) }
+            )
+        }
+    }
+
+    /// The one held request opens itself; several are on Alerts, with the other requests.
+    func openHeldRequests(_ held: HeldNewClients) {
+        if let id = held.singleRequestID {
+            navigation?.homePath.append(AgendaRoute.bookingRequest(id: id))
+        } else {
+            navigation?.selection = .alerts
+        }
     }
 }

@@ -131,7 +131,7 @@ final class BookingRequestViewModel {
             checkedGate = booking != nil
             return
         }
-        historyClientID = clients.first { $0.phoneE164?.trimmingCharacters(in: .whitespaces) == phone }?.id
+        historyClientID = ClientDuplicateRules.client(withPhone: phone, in: clients)?.id
         await readGate()
         guard let clientID = historyClientID, let visits = try? await repository.appointments(for: clientID),
               let zone = booking.flatMap({ TimeZone(identifier: $0.timeZoneID) }) else { return }

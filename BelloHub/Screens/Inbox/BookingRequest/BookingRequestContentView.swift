@@ -13,11 +13,14 @@ struct BookingRequestContentView: View {
     @State private var viewModel: BookingRequestViewModel
     @State private var agendaSheet: AgendaSheet?
     let settings: CalendarSettings
+    /// What she calls the people she serves, for the plan notice (`HeldClientsTexts`).
+    let term: ClientTerm
     @Environment(\.locale) private var locale
 
-    init(viewModel: BookingRequestViewModel, settings: CalendarSettings) {
+    init(viewModel: BookingRequestViewModel, settings: CalendarSettings, term: ClientTerm = .client) {
         _viewModel = State(initialValue: viewModel)
         self.settings = settings
+        self.term = term
     }
 
     private var formatters: Formatters { settings.formatters(locale: locale) }
@@ -219,14 +222,8 @@ struct BookingRequestContentView: View {
         case .planNeeded:
             // Says what Approve does now: it opens the plan, and the approval follows once she has it.
             InlineNotice(
-                style: .warning, title: Text("bookingRequest.reason.planNeeded.title"),
-                message: Text(spoken: LocalizedStringResource(
-                    "bookingRequest.reason.planNeeded.message",
-                    defaultValue: """
-                    With Bello Hub Pro you can accept \(name) and every new client. Approve opens the plan; once you \
-                    subscribe, it's approved.
-                    """
-                ), locale: locale)
+                style: .warning, title: Text(HeldClientsTexts.planNeededTitle(term: term).localized(in: locale)),
+                message: Text(spoken: HeldClientsTexts.planNeededMessage(name: name, term: term), locale: locale)
             )
             .accessibilityIdentifier("bookingRequest.reason.planNeeded")
         case .heldForPlan:

@@ -70,6 +70,31 @@ final class LocalizationScreenshotUITests: XCTestCase {
         save(app, "ar-mirrored-client-profile")
     }
 
+    /// D61 (w5-waiting): Home's card of new clients waiting for the plan and Plan's caption, light and dark, in the
+    /// languages that stretch them most (pt-BR, en, de, ar; `SCREENSHOT_LOCALES` overrides), with no clipped text.
+    func testHeldClientsCardAndPlanCaption() throws {
+        let chosen = ProcessInfo.processInfo.environment["SCREENSHOT_LOCALES"]?.split(separator: ",").map(String.init)
+        for locale in chosen ?? ["pt-BR", "en", "de", "ar"] {
+            for dark in [false, true] {
+                let look = dark ? "dark" : "light"
+                var arguments = [
+                    "-uiSeed", "onboarded", "-uiInbox", "newClientHeld", "-uiRegisteredClients", "10", "-uiPlan", "none"
+                ]
+                if dark { arguments.append("-uiDark") }
+                let app = XCUIApplication.launchedForUITests(locale: locale, arguments: arguments)
+                let card = app.element("home.heldClientsCard")
+                XCTAssertTrue(card.waitToExist(timeout: 10), "\(locale) \(look) held card")
+                app.bringIntoView(app.buttons["home.heldClientsCard.dismissButton"])
+                try check(app, locale, "home-held-\(look)")
+                app.openMoreRow("more.planRow")
+                XCTAssertTrue(app.element("plan.registrations").waitToExist(timeout: 8), "\(locale) \(look) caption")
+                XCTAssertTrue(app.buttons["plan.choice.yearly"].waitToExist(timeout: 5), "\(locale) offers")
+                try check(app, locale, "plan-held-\(look)")
+                app.terminate()
+            }
+        }
+    }
+
     /// Every string doubled (`NSDoubleLocalizedStrings`, Xcode's long-string pseudolanguage): the primary actions
     /// must still be on screen and reachable, so no layout depends on English being short.
     func testDoubleLengthPseudoLanguageKeepsPrimaryActions() throws {

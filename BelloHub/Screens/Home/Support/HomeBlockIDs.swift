@@ -29,6 +29,12 @@ enum HomeBlockIDs {
         count > limit
     }
 
+    /// The registration card's block: a count, or "held" once new clients wait for the plan.
+    static func registrationID(_ card: RegistrationNudge.Card) -> String {
+        if case .held = card { return "registration.held" }
+        return "registration.\(card.remaining)"
+    }
+
     static func make(
         digest: AgendaDigest, pending: HomePending, records: RecordPending = .empty, reachOut: HomeReachOut,
         toClose: [Appointment] = [], showsPageOffer: Bool = false, registrationCard: RegistrationNudge.Card? = nil
@@ -43,7 +49,7 @@ enum HomeBlockIDs {
         ids += records.items.prefix(HomeBlockIDs.recordsShown).map { "records.\($0.id)" }
         ids += shown(digest.restOfToday, limit: restShown).map { "rest.\($0.id.uuidString)" }
         if showsSeeAll(count: digest.restOfToday.count, limit: restShown) { ids.append("rest.seeAll") }
-        if let registrationCard { ids.append("registration.\(registrationCard.remaining)") }
+        if let registrationCard { ids.append(registrationID(registrationCard)) }
         ids += reachOut.preview.map { "reachOut.\($0.client.id.uuidString)" }
         return ids
     }

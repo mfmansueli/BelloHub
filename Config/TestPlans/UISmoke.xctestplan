@@ -29,6 +29,8 @@
         "DesignCatalogAuditUITests",
         "HealthAuditUITests",
         "HealthMinorUITests",
+        "HeldClientsUITests/testNoCardWithAPlan()",
+        "HeldClientsUITests/testPlanSaysWhatWaitsUnderNoPlanYet()",
         "HomeAuditUITests",
         "IPadCompatibilityUITests",
         "ImportAuditUITests",

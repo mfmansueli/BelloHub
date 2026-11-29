@@ -17,8 +17,9 @@ struct HomeRegistrationCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            HStack(alignment: .top, spacing: Spacing.row) {
+            IconBesideText {
                 IconTile(icon: .userPlus, tint: .rose)
+            } words: {
                 VStack(alignment: .leading, spacing: Spacing.xxs) {
                     Text(title)
                         .font(Typography.bodyStrong).foregroundStyle(Palette.ink)
@@ -29,7 +30,6 @@ struct HomeRegistrationCard: View {
                         .font(Typography.meta).foregroundStyle(Palette.ink2)
                         .fixedSize(horizontal: false, vertical: true)
                 }
-                .frame(maxWidth: .infinity, alignment: .leading)
             }
             FittingRow(fillsWidth: true) {
                 Button(action: onSeePlans) { Text("registration.nudge.seePlans").frame(maxWidth: .infinity) }
@@ -53,18 +53,20 @@ struct HomeRegistrationCard: View {
             LocalizedStringResource(
                 "registration.nudge.fewLeft.title", defaultValue: "\(remaining) free registrations left"
             ).localized(in: locale)
-        case .usedUp:
+        case .usedUp, .held:
             LocalizedStringResource(
                 "registration.nudge.usedUp.title", defaultValue: "You've used your \(limit) free registrations"
             ).localized(in: locale)
         }
     }
 
+    /// In the interface language like the title (`Text` of a resource alone reads the system's).
     private var message: LocalizedStringResource {
-        switch card {
+        let resource: LocalizedStringResource = switch card {
         case .fewLeft: "registration.nudge.fewLeft.message"
-        case .usedUp: "registration.nudge.usedUp.message"
+        case .usedUp, .held: "registration.nudge.usedUp.message"
         }
+        return resource.localized(in: locale)
     }
 }
 

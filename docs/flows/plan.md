@@ -78,3 +78,16 @@ Wave 5 Plan card (2026-11-29, branch flow/w5-plancard, owner-approved canvas opt
   of links (Restore purchases, Terms, Privacy). `RegistrationUsage.isKnown`: a read 0 shows the full ring; More's
   plan row keeps "No plan yet" until the first registration. Tests: PlanAllowance, PlanLayout, ShineBand, CountRing,
   RegistrationUsage, Plan/Shine/Hero contrast, PlanFitsUITests.
+- w5-waiting (2026-11-29, branch flow/w5-waiting, owner-approved): the money waiting for the plan made visible (D61).
+  `HeldNewClients` (one pure rule: new phones, free registrations used, no plan, plan known; value = the requested
+  services' catalog prices in her currency, "from" counts its base, a guest adds the service again, add-ons left out)
+  feeds Home's `HomeHeldClientsCard` (in the place of the used-up card; See plans, See requests, Not now until a new
+  request is held) and Plan's hero caption ("2 new clients waiting for approval · R$ 240"). Tests: HeldNewClients,
+  RegistrationNudge (held dismissals), PlanAllowance, HeldClientsUITests, PlanFitsUITests (held caption, en and de).
+  Review fixes: the texts follow her ClientTerm (`HeldClientsTexts`, 21 per-term keys, also the 2.10 planNeeded
+  notice), See request/See requests by count, Arabic prices keep "R$" in order (Formatters.money and web
+  Formatter.money isolate a Latin symbol; `BidiVisualOrder` tests), the card's bottom inset matches its top.
+  SNAP-1 fixes in the same branch: tile prices stay on one line (shrink to 70 %), the saving tab shrinks instead of
+  being cut and has room between stacked tiles, the hero's ring goes under the words from xxxLarge and its title is
+  the smaller serif at AX sizes (fr "d'abonnement"); held card and caption swept in all 14 localizations
+  (`HomeCardsSnapshotTests.heldClients`, `PlanSnapshotTests.hero`), no known issues left.

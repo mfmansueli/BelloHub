@@ -29,17 +29,23 @@ struct PlanPeriodTile: View {
 
     var body: some View {
         Button(action: action) {
-            HStack(alignment: .bottom, spacing: Spacing.sm) {
-                VStack(alignment: .leading, spacing: Spacing.xxs) {
-                    Text(verbatim: title).font(Typography.metaStrong).foregroundStyle(Palette.ink)
-                    Text(verbatim: price).font(priceFont).foregroundStyle(Palette.ink)
-                    Text(verbatim: perPeriod).font(Typography.footnote).foregroundStyle(Palette.ink2)
-                }
-                .multilineTextAlignment(.leading)
-                .fixedSize(horizontal: false, vertical: true)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                check
+            // The price has the tile's whole width and one line: a number split in two ("₺3.499,|99" on an SE, SNAP-1)
+            // reads as two numbers, so a long one shrinks a little instead (`PlanLayout.priceMinimumScale`). The check
+            // sits at the end of the "a month" line without adding to the tile's height (the page fits an SE).
+            VStack(alignment: .leading, spacing: Spacing.xxs) {
+                Text(verbatim: title).font(Typography.metaStrong).foregroundStyle(Palette.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+                Text(verbatim: price).font(priceFont).foregroundStyle(Palette.ink)
+                    .lineLimit(1)
+                    .minimumScaleFactor(PlanLayout.priceMinimumScale)
+                Text(verbatim: perPeriod).font(Typography.footnote).foregroundStyle(Palette.ink2)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.trailing, Self.checkSide + Spacing.sm)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .overlay(alignment: .trailing) { check }
             }
+            .multilineTextAlignment(.leading)
+            .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, Spacing.md)
             // Both tiles keep the same room under the saving's tab, so their names line up beside each other and
             // the tab never covers a name.
@@ -93,6 +99,8 @@ struct PlanPeriodTile: View {
                 .font(Typography.caption)
                 .foregroundStyle(Palette.onAction)
                 .lineLimit(1)
+                // "Économisez 17 %" at xxxLarge is wider than the tile's tab room: it shrinks, never "Économ…".
+                .minimumScaleFactor(PlanLayout.badgeMinimumScale)
                 .padding(.horizontal, Spacing.sm)
                 .padding(.vertical, Spacing.xxs)
                 .background(Palette.action, in: Capsule())
