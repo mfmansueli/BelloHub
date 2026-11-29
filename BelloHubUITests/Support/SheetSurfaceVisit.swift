@@ -12,6 +12,9 @@ struct SheetSurfaceVisit {
     var arguments: [String] = ["-uiSeed", "onboarded"]
     /// Content that is meant to reach the edges (a photo on black), so the edges are not read.
     var reachesEdges = false
+    /// A sheet that opens at a partial height: the screen behind it shows above, so the edges are read from the
+    /// `ready` element down.
+    var isPartial = false
     let ready: String
     let open: @MainActor (XCUIApplication) -> Void
 }

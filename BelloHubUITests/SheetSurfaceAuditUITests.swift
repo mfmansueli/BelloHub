@@ -12,7 +12,8 @@ import XCTest
 /// `Palette.bg`. XCUITest reports no colors, so the pixels come from the screenshot (`ScreenPixels`).
 ///
 /// `TEST_RUNNER_SCREENSHOT_DIR=<folder>` also saves `<theme>-<name>.png` and `table.md` (presentation, strips yes or
-/// no); `TEST_RUNNER_SHEET_THEMES=dark,light` picks the themes (dark by default). Long: it is in the Audit plan.
+/// no); `TEST_RUNNER_SHEET_THEMES=dark,light` picks the themes (dark by default), `TEST_RUNNER_SHEET_ONLY` the screens.
+/// Long: it is in the Audit plan.
 @MainActor
 final class SheetSurfaceAuditUITests: XCTestCase {
     private var folder: URL?
@@ -32,7 +33,7 @@ final class SheetSurfaceAuditUITests: XCTestCase {
             .split(separator: ",").map(String.init)
         table = ["| theme | presentation | screen | strips or narrow column |", "|---|---|---|---|"]
         for theme in themes {
-            for visit in Self.sheets + Self.covers + Self.pushes {
+            for visit in Self.sheets + Self.covers + Self.pushes where Self.isChosen(visit) {
                 look(at: visit, theme: theme)
             }
         }
@@ -47,6 +48,13 @@ final class SheetSurfaceAuditUITests: XCTestCase {
     }
 
     // MARK: - Helpers
+
+    /// `TEST_RUNNER_SHEET_ONLY=import,new-client` narrows a run to the screens whose names start with those words (the
+    /// small-iPhone pass); every screen by default.
+    private static func isChosen(_ visit: SheetSurfaceVisit) -> Bool {
+        guard let only = ProcessInfo.processInfo.environment["SHEET_ONLY"], !only.isEmpty else { return true }
+        return only.split(separator: ",").contains { visit.name.hasPrefix($0) }
+    }
 
     private func look(at visit: SheetSurfaceVisit, theme: String) {
         let app = XCUIApplication.launchedForUITests(arguments: visit.arguments + (theme == "dark" ? ["-uiDark"] : []))
@@ -64,9 +72,13 @@ final class SheetSurfaceAuditUITests: XCTestCase {
             app.terminate()
             return
         }
-        let strips = visit.reachesEdges ? [] : app.stripSides(in: shot, theme: theme)
+        // A sheet at a partial height floats inside the screen's edges with the screen behind it above, so its own
+        // edges are read, from the ready element down; the system draws it narrower than the screen on purpose.
+        let top = visit.isPartial ? app.element(visit.ready).frame.minY : 150
+        let inset: CGFloat = visit.isPartial ? 14 : 1
+        let strips = visit.reachesEdges ? [] : app.stripSides(in: shot, theme: theme, from: top, inset: inset)
         var problems = strips.map { "strip on the \($0) edge" }
-        if app.mainScrollViewIsNarrow { problems.append("scroll view narrower than the screen") }
+        if !visit.isPartial, app.mainScrollViewIsNarrow { problems.append("scroll view narrower than the screen") }
         let verdict = visit.reachesEdges ? "edge content" : problems.isEmpty ? "no" : problems.joined(separator: ", ")
         table.append("| \(theme) | \(visit.kind.rawValue) | \(visit.name) | \(verdict) |")
         if !problems.isEmpty {

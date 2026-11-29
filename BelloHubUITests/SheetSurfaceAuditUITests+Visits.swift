@@ -121,7 +121,7 @@ extension SheetSurfaceAuditUITests {
         },
         SheetSurfaceVisit(
             name: "suggest-time", kind: .sheet, arguments: ["-uiSeed", "onboarded", "-uiInbox", "fixtures"],
-            ready: "bookingRequest.suggest.picker"
+            isPartial: true, ready: "bookingRequest.suggest.picker"
         ) { app in
             app.openAlertsTab()
             app.scrollToAndTap(prefix: "alerts.request.req-ana.action")
@@ -132,7 +132,7 @@ extension SheetSurfaceAuditUITests {
         },
         SheetSurfaceVisit(
             name: "session-expired", kind: .sheet, arguments: ["-uiSeed", "onboarded", "-uiSessionExpired"],
-            ready: "sessionExpired.title"
+            isPartial: true, ready: "sessionExpired.title"
         ) { _ in }
     ]
 
@@ -172,7 +172,7 @@ extension SheetSurfaceAuditUITests {
             app.openMoreRow("more.recordFieldsRow")
             app.tapButton("recordTemplate.addFieldButton")
         },
-        SheetSurfaceVisit(name: "option-add", kind: .sheet, ready: "optionAdd.field") { app in
+        SheetSurfaceVisit(name: "option-add", kind: .sheet, isPartial: true, ready: "optionAdd.field") { app in
             app.openMoreRow("more.personalizationRow")
             app.tapButton("personalization.addButton")
         },

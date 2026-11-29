@@ -11,15 +11,15 @@ extension XCUIApplication {
 
     /// The edges ("leading", "trailing") whose column is not `Palette.bg` over most of the screen's body: from below
     /// the navigation bar to above the bottom bars (an action bar, the tab bar), where only the screen's own background
-    /// may be. A sheet's grey showing beside a narrower column is a strip (SHEET-1).
+    /// may be. A sheet's grey showing beside a narrower column is a strip (SHEET-1). `inset` moves the columns in from
+    /// the screen's edges: a sheet at a partial height floats a little inside them.
     @MainActor
-    func stripSides(in shot: XCUIScreenshot, theme: String) -> [String] {
+    func stripSides(in shot: XCUIScreenshot, theme: String, from top: CGFloat = 150, inset: CGFloat = 1) -> [String] {
         let screen = windows.firstMatch.frame
         guard let pixels = ScreenPixels(shot, screenWidth: screen.width),
               let background = Self.screenBackground[theme] else { return ["unreadable"] }
-        let top: CGFloat = 150
         let height = screen.height - top - 140
-        let sides = [("leading", CGFloat(1)), ("trailing", screen.width - 5)]
+        let sides = [("leading", inset), ("trailing", screen.width - inset - 4)]
         return sides.compactMap { side, xPosition in
             let band = CGRect(x: xPosition, y: top, width: 4, height: height)
             let share = pixels.share(in: band, step: 3) { $0.distance(to: background) < 10 }
