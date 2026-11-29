@@ -46,6 +46,8 @@ extension View {
 
     /// Presents the treatment flow full screen.
     func treatmentFlow(item: Binding<TreatmentFlowRequest?>) -> some View {
-        belloFullScreenCover(item: item) { request in TreatmentFlowView(request: request).toastHost(inPresentation: true) }
+        belloFullScreenCover(item: item) { request in
+            TreatmentFlowView(request: request).toastHost(inPresentation: true)
+        }
     }
 }

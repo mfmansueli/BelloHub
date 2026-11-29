@@ -265,6 +265,7 @@ Generic, no business rules, in `DesignSystem/Components/` (and `Styles/`, `Backg
 | `EmptyState` | Composed shapes in the illustration fills (`roseFill`, `sageFill`, `peachFill`), title, next action, and its buttons as `EmptyStateAction` values (`.primary`, `.secondary`, `.tertiary`, `.share`): the state lays them out itself, every glass button at the full content width (the host's margin, 20 pt gutter), primary first, 12 pt apart, the tertiary text actions under them, then an optional footnote (an address to copy). Artwork: the brand's composed shapes, or `.neutral` (one neutral `IconTile`, 64 pt growing with the text up to 88 pt) for neutral news. No host stacks its own buttons beside a state. A button says what it does with its noun ("Add client", "New tag"); a bare verb only for system and escape actions (Try again, Close, Go back, Open Settings) |
 | `CenteredScreen` (`.centeredOnScreen()`) + `OpticalCenterLayout` | A screen that is one block (a full-screen empty, missing or error state): the block sits a touch above the middle between the navigation bar and the tab bar (40 % of the free height above it, 60 % below), measured inside the layout by a `containerRelativeFrame` probe as the scroll view's visible height, which is the space between the bars on a tab, a pushed screen, a sheet and the Calendar's day page (never through a `@State`: a `GeometryReader` or `onScrollGeometryChange` feeding one, on the Calendar's day pages, left its toolbar menu dead about one time in three; the safe-area and content insets name the bars again, so subtracting them put the block 80 pt high); `centers: false` is the same container as a plain top-aligned stack, so a screen whose content switches (the Calendar's day page) keeps one scroll view, a notice or intro before it stays on top, and it is a scroll view, so it scrolls at the largest text sizes and keeps pull to refresh. Every full-screen state uses it; an empty state inside a section of a longer screen (Home's clear day, a profile's history or photos, an import list, a search sheet) stays inline |
 | `SheetHeader` | Title, subtitle, the round system-glass close button (optional `closeIdentifier`), for native sheets that have no navigation bar |
+| `belloSheet`, `belloFullScreenCover` (`BelloSheet.swift`, SHEET-1) | The only way to present a sheet or a cover: the sheet's own background is `Palette.bg`, edge to edge; `systemSheet` / `systemFullScreenCover` for the share sheet, Safari and the scanner |
 | `BelloTextField` | 52 pt, radius 14, `sunken`, `.fieldBorder(focused:error:)` (the field's own border: 1.5 pt `fieldBorder`, 2 pt `roseText` while focused, coral on error; no second ring), error text; `isSensitive` turns off autocorrection; `identifier` goes on the text field itself |
 | `InlineNotice` | `.safety` (coral), `.info` (sage), `.warning` (amber). At the accessibility text sizes the icon sits above the title, so the words keep the card's width and never break inside a word (SNAP-1) |
 | `Skeleton`, `OfflineBanner`, `SuccessSeal` | See Motion for the seal |
@@ -400,6 +401,15 @@ only pick a level. No screen builds a button look by hand (no fonts, fills or ca
   system ✓, `Button(role: .confirm)` in `.confirmationAction`, as Apple's apps do in iOS 26. The system gives them
   their spoken names; identifiers and keyboard shortcuts are unchanged. Toolbar icon buttons are system glass, never a
   custom background. `SheetHeader` (sheets with no navigation bar) uses the round glass close button.
+- **Sheets are one surface (SHEET-1, owner 2026-11-29).** Every sheet and full-screen cover is presented with
+  `belloSheet` / `belloFullScreenCover` (`DesignSystem/Components/BelloSheet.swift`), which set the sheet's own
+  background to `Palette.bg` once, as the system does with its own sheets: a view narrower than the sheet can never
+  leave the system's grey in strips beside it. No screen sets `presentationBackground` by hand. A system screen in a
+  sheet (the share sheet, Safari, the document scanner) keeps the system's background through `systemSheet` /
+  `systemFullScreenCover`. `StaggeredStack` takes the whole width it is offered (a scroll view whose content was
+  narrower shrank to a column: the import result with nothing under its title). `check-ui-patterns.sh` rule 9 and
+  `SheetSurfaceAuditUITests` (every reachable sheet, cover and pushed screen, edge pixels and the scroll view's
+  width) hold the rule.
 - **Destructive actions always confirm** (a confirmation dialog or an alert; undoable ones may use an Undo toast), and
   every destructive item in a dialog, alert or menu has `role: .destructive`; a swipe Delete that asks first is
   `SwipeDeleteButton` (red fill, no role on the swipe, see "Swipe action fills").

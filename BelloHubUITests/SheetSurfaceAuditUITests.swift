@@ -50,6 +50,8 @@ final class SheetSurfaceAuditUITests: XCTestCase {
 
     private func look(at visit: SheetSurfaceVisit, theme: String) {
         let app = XCUIApplication.launchedForUITests(arguments: visit.arguments + (theme == "dark" ? ["-uiDark"] : []))
+        // Home builds its quick actions after the greeting; a tap before that found a button with no frame yet.
+        if visit.arguments.contains("-uiHome") { _ = app.staticTexts["home.greeting"].waitToExist(timeout: 10) }
         visit.open(app)
         let reached = app.element(visit.ready).waitToExist(timeout: 10)
         let shot = app.screenshot()

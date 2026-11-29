@@ -54,7 +54,9 @@ struct VisitDetailContentView: View {
                     }
                 }
             }
-            .belloSheet(isPresented: $isSettingDay) { VisitDaySheet(viewModel: viewModel).toastHost(inPresentation: true) }
+            .belloSheet(isPresented: $isSettingDay) {
+                VisitDaySheet(viewModel: viewModel).toastHost(inPresentation: true)
+            }
             .belloSheet(item: $comparing) { pair in
                 PhotoCompareSheet(first: pair.first, second: pair.second, formatters: formatters,
                                   load: viewModel.fullPhoto(for:))
