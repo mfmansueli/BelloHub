@@ -3,7 +3,7 @@
 // returning browser) for this client only.
 
 import type { JSX } from 'preact';
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 
 import type { PublicProfile } from '../../api/types';
 import { useFormatter } from '../../app/context';
@@ -13,6 +13,7 @@ import { prefetchChoice, prefetchSlots } from '../../app/booking/slotsPrefetch';
 import { priceText } from '../../app/booking/priceText';
 import { servicePrice } from '../../app/booking/summary';
 import { heroPlace } from '../../app/booking/where';
+import { pageIdentity } from '../../app/booking/identity';
 import { Button, Link, LinkButton } from '../../components/Button';
 import { Icon } from '../../components/Icon';
 import { PlaceCard } from '../../components/PlaceCard';
@@ -24,6 +25,7 @@ import { RuleList, useRules } from '../../components/RuleList';
 import { Sheet } from '../../components/Sheet';
 import { MessageButton, NoMessageNumber } from '../../components/MessagePro';
 import { Words } from '../../components/Words';
+import { useFitTitle } from '../../components/useFitTitle';
 import { useI18n } from '../../i18n';
 import { whatsAppUrl } from '../../lib/whatsapp';
 import { useBookingGate } from './bookingGate';
@@ -34,7 +36,13 @@ export function BookingHome({ profile }: { profile: PublicProfile }): JSX.Elemen
   const [credentialsOpen, setCredentialsOpen] = useState(false);
   const [noticeOpen, setNoticeOpen] = useState(false);
   const rules = useRules(profile.rules, profile);
-  useDocumentTitle(profile.displayName);
+  // D119: the business name leads when she has one (identity.ts owns the order).
+  const identity = pageIdentity(profile);
+  useDocumentTitle(identity.documentTitle);
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const subtitleRef = useRef<HTMLParagraphElement>(null);
+  useFitTitle(titleRef, identity.title);
+  useFitTitle(subtitleRef, identity.subtitle ?? '');
 
   const accepting = profile.booking.acceptingBookings;
   // WEB-19: a page with no service to book shows that calmly, with a way to message her, never an empty list.
@@ -78,12 +86,12 @@ export function BookingHome({ profile }: { profile: PublicProfile }): JSX.Elemen
 
       <div class="hero-head">
         <Avatar name={profile.displayName} photo={profile.photo} size="lg" />
-        <h1 id="page-title" class="title" tabIndex={-1}>
-          <bdi>{profile.displayName}</bdi>
+        <h1 ref={titleRef} id="page-title" class="title" tabIndex={-1}>
+          <bdi>{identity.title}</bdi>
         </h1>
-        {profile.businessName === undefined ? null : (
-          <p class="lead">
-            <bdi>{profile.businessName}</bdi>
+        {identity.subtitle === null ? null : (
+          <p ref={subtitleRef} class="lead hero-sub" data-testid="hero-subtitle">
+            <bdi>{identity.subtitle}</bdi>
           </p>
         )}
         {place === null ? null : (

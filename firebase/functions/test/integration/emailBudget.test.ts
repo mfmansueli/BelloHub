@@ -136,3 +136,26 @@ describe('her free text in e-mails (SEC-01)', () => {
     expect(env.mail.sent[1]?.text).toContain(`https: evil${LEADER}example/pay`);
   });
 });
+
+describe('the code counters in one transaction (WEB-2)', () => {
+  it('spends no counter for a refused code, so the caller keeps the rest of her allowance', async () => {
+    const ip = '198.51.100.40';
+    // Five codes to one address (each after the 30 s resend wait), then a sixth that the address limit refuses.
+    for (let index = 0; index < 5; index += 1) {
+      await code('same@example.com', ip);
+      env.clock.advance(31_000);
+    }
+    await expect(code('same@example.com', ip)).rejects.toMatchObject({ code: 'RATE_LIMITED' });
+    // The refused one did not count against the caller: five more addresses still reach her ten an hour.
+    for (let index = 0; index < 5; index += 1) await code(`other${index}@example.com`, ip);
+    await expect(code('eleventh@example.com', ip)).rejects.toMatchObject({ code: 'RATE_LIMITED' });
+  });
+
+  it('says the project day is used up when that is what refused the code', async () => {
+    // The confirmation e-mail of beforeEach spent one of the two.
+    env.deps.settings.emailDailyBudget = 2;
+    await code('first@example.com');
+    await expect(code('second@example.com', '198.51.100.41')).rejects.toMatchObject({ code: 'RATE_LIMITED' });
+    expect(logged('email.budgetReached').map((entry) => entry.fields)).toEqual([{ kind: 'code' }]);
+  });
+});

@@ -36,6 +36,8 @@ export function FirstVisitStep({ profile }: { profile: PublicProfile }): JSX.Ele
   const service = profile.services.find((candidate) => candidate.id === state.draft.serviceId);
 
   const finish = async (withAnswers: boolean): Promise<void> => {
+    // One booking request at a time: the other button waits too.
+    if (busy !== null) return;
     setBusy(withAnswers ? 'confirm' : 'skip');
     setFailure(null);
     try {
@@ -55,10 +57,10 @@ export function FirstVisitStep({ profile }: { profile: PublicProfile }): JSX.Ele
           <p class="bar-note" lang={rules.lang}>
             {t('bk7.agree', { name: profile.firstName, line: '' }).trim()}
           </p>
-          <Button busy={busy === 'confirm'} onClick={() => { void finish(true); }} testId="confirm">
+          <Button busy={busy === 'confirm'} disabled={busy === 'skip'} onClick={() => { void finish(true); }} testId="confirm">
             {t('bk7.confirm')}
           </Button>
-          <Button variant="tertiary" busy={busy === 'skip'} onClick={() => { void finish(false); }} testId="skip">
+          <Button variant="tertiary" busy={busy === 'skip'} disabled={busy === 'confirm'} onClick={() => { void finish(false); }} testId="skip">
             {t('bk7.skip')}
           </Button>
         </>

@@ -208,7 +208,7 @@ export function ReschedulePage({ token, booking }: { token: string; booking: Boo
             {load.status === 'loading' ? (
               <div class="skeleton skeleton-block" aria-busy="true" />
             ) : (
-              <SlotChoices key={day ?? ''} slots={slots} more={moreSlots} selected={pick} formatter={format} onSelect={setPick} label={t('cl9.time')} />
+              <SlotChoices key={day ?? ''} slots={slots} more={moreSlots} selected={pick} formatter={format} onSelect={(slot) => { if (!busy) setPick(slot); }} label={t('cl9.time')} />
             )}
           </div>
         </>

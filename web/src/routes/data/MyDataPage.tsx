@@ -207,7 +207,7 @@ function RequestSheet({ kind, token, context, onClose, onSent }: SheetProps): JS
   };
 
   return (
-    <Sheet open onClose={onClose} title={kind === 'delete' ? t('cl7.form.title.delete', { name: pro.firstName }) : t('cl7.form.title.copy', { name: pro.firstName })} testId="request-sheet" closeButton={false}>
+    <Sheet open onClose={() => { if (!busy) onClose(); }} title={kind === 'delete' ? t('cl7.form.title.delete', { name: pro.firstName }) : t('cl7.form.title.copy', { name: pro.firstName })} testId="request-sheet" closeButton={false}>
       <form
         class="stack mt-md"
         noValidate
@@ -229,7 +229,7 @@ function RequestSheet({ kind, token, context, onClose, onSent }: SheetProps): JS
         <ErrorNotice error={failure} />
         {/* Asking her to delete everything is the final step of a destructive action: the confirmation level. */}
         <Button type="submit" variant={kind === 'delete' ? 'destructiveConfirm' : 'primary'} busy={busy} testId="send-request">{t('cl7.send')}</Button>
-        <Button variant="tertiary" onClick={onClose} testId="cancel-request">{t('common.cancel')}</Button>
+        <Button variant="tertiary" disabled={busy} onClick={onClose} testId="cancel-request">{t('common.cancel')}</Button>
       </form>
     </Sheet>
   );

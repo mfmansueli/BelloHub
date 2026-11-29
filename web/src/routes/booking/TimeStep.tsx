@@ -128,6 +128,8 @@ export function TimeStep({ profile }: { profile: PublicProfile }): JSX.Element |
   const place = profile.city ?? zone.split('/').at(-1)?.replace(/_/g, ' ') ?? zone;
 
   const selectSlot = (slot: string): void => {
+    // The time on its way to the hold stays chosen until the answer (WEB-2).
+    if (holding) return;
     setPick(slot);
     setDay(zonedDateKey(Date.parse(slot), zone));
     setMissing(false);

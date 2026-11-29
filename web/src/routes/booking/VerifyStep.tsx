@@ -118,7 +118,7 @@ export function VerifyStep({ profile }: { profile: PublicProfile }): JSX.Element
         {t('bk6.resendIn', { time: ltr(format.countdown(verification.seconds)) })}
       </p>
     ) : (
-      <Button variant="tertiary" inline onClick={verification.send} testId={buttonId}>
+      <Button variant="tertiary" inline busy={verification.status === 'sending'} onClick={verification.send} testId={buttonId}>
         {t('bk6.resend')}
       </Button>
     );

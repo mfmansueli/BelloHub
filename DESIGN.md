@@ -66,7 +66,7 @@ family, `sage…` the green, `peach…` the slate**, `sand` a neutral grey.
 | `sageWash` / `sageDeepWash` | `#E4F2E8` / `#D2EADA` | `#14291B` / `#1C3826` | Quiet tinted surfaces: chips, notices, icon squares |
 | `roseWash` / `roseDeepWash` | `#FFECE2` / `#FFDCC9` | `#3A1D10` / `#4A2414` | Quiet tinted surfaces |
 | `peachWash` | `#ECEDF3` | `#1F2230` | Win-back strip, slate icon squares |
-| `rose`, `sage`, `ivory`, `brandMark` | `#FF5A1F`, `#2F8F5A`, `#FAFAF9`, `#6E8266` | `#FF5A1F`, `#4CC27A`, `#FAFAF9`, `#344B3C` | Brand identity: the logo orange (dots, glows), the confirmed green (switch track, success graphics), the mark |
+| `rose`, `sage`, `ivory`, `brandMark` | `#FF5A1F`, `#2F8F5A`, `#FAFAF9`, `#E84A10` | `#FF5A1F`, `#4CC27A`, `#FAFAF9`, `#E84A10` | Brand identity: the logo orange (dots, glows), the confirmed green (switch track, success graphics), the icon tile behind the app's mark (`BrandPalette.tile`; the web mark has no tile, D119) |
 | `peach` | `#8C95B3` | `#8C95B3` | Tag dot (slate) |
 | `amberText` / `amberBg` | `#7A5C16` / `#F6ECD6` | `#E8CD85` / `#3B3118` | Pending, warnings (status only) |
 | `coralText` / `coralBg` | `#AE2419` / `#FDE2E0` | `#FF9C92` / `#3A1816` | Needs attention, allergies, contraindications, destructive (status only); a clear red, never the brand orange |
@@ -1092,7 +1092,7 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
   messaging stays in the bar only when it is the page's primary action. Bk-4 has a foot-note under the times saying the
   time is kept for a few minutes and nothing typed is lost (`hold-note`, no countdown). Forced colours: chosen chips,
   slots, days, options and segments use Highlight / HighlightText, disabled ones GrayText, every choice keeps a border;
-  the brand mark keeps its colours. Reduce Transparency: the sheet backdrop is a solid scrim with no blur. The page
+  the brand mark is one `CanvasText` silhouette (D119). Reduce Transparency: the sheet backdrop is a solid scrim with no blur. The page
   scrolls a focused field clear of the sticky bar, and the focus ring is 3:1 on every surface (hero ink on the hero).
   E-mails: light and dark schemes from the web tokens, 14 px minimum, buttons instead of bare addresses ("Change or
   cancel", "Choose a time").
@@ -1107,7 +1107,21 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
   publishes it (Booking page settings "Show my photo on my booking page"), fills the hero circle (`.avatar-lg img`);
   without one the circle keeps her initials. `test/e2e/photo.spec.ts` and `test/e2e/patterns.spec.ts` drive these and
   save screenshots (pt-BR, German, Arabic, light and dark, 320 px).
-- **Home visits (HOME-1, D116, 2026-11-28)**: Bk-1 has a `meta` line under her business name (`hero-place`): a 16 px
+- **Header and brand mark (WEB-2, D119, 2026-11-29)**: Bk-1's hero is the avatar, then her business name as the
+  `h1` with her name under it (`hero-subtitle`, `lead`), or her name alone when she has no business name; the tab title
+  follows the same order (`app/booking/identity.ts`). A name's longest word stays whole: the title and the line under it
+  step down to 72 % at most (`useFitTitle`, `--fit-scale`), past that the word breaks in the column; no automatic
+  hyphenation. The footer brand line's mark is the app icon's "b" with its relief and no tile, traced inline SVG
+  (`BrandMark`, 18 px): the "b" in `--action`, the relief in `--sage`, `CanvasText` in forced colours; the
+  favicon is the same mark (`public/favicon.svg`, dark-tab tokens in a `prefers-color-scheme` block). Shots: `bk1-*` and
+  `footer-*` (en, pt-BR, de, ar; 390 px and desktop; light and dark) from WEB-2.
+- **Busy from the tap (WEB-2, D120, 2026-11-29)**: every action that waits on the server uses the shared `Button`
+  `busy` from the tap until the next step or an error shows: same words, the spinner, `aria-busy`, taps ignored, and after
+  1 s a hidden `role="status"` line "Loading…" (`<testId>-waiting`). Bk-5 "Send verification code" and Bk-11 "Send
+  code" wait for the code to go out, then the code step opens with the answer. A running-late chip shows the same
+  spinner (14 px) and keeps focus; the waitlist and data-request sheets stay open while they send; slots are fixed
+  while their request is on its way. e2e `busy.spec.ts` holds each request and checks the state.
+- **Home visits (HOME-1, D116, 2026-11-28)**: Bk-1 has a `meta` line under the name lines (`hero-place`): a 16 px
   `pin` and her city on a studio page, a 16 px `house` (new in `Icon.tsx`, same stroke) and "Home visits · <area>" or
   "<city> · Home visits too"; her words sit in `<bdi>` (`Words`). Bk-2 of a both page has, under the services, a
   `section` heading "Where?" over the shared `Segmented` ("At the studio" preselected / "At your home") and a quiet

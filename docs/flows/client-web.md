@@ -59,6 +59,7 @@ Taps from her page / her link: 0 / -
 |---|---|---|---|---|
 | Bar "Book appointment" (`:43`) | Bk-2 | yes | ✅ | |
 | Her circle (hero) | read only | yes | 🔧 WEB-1 | Her own avatar photo when she publishes it from the app (D109, switch in Booking page settings, on by default); else her initials |
+| Name lines (hero `h1` + `hero-subtitle`) | read only | yes | 🔧 WEB-2 | D119: her business name is the title and her name the line under it; without a business name her name alone; tab title in the same order (`app/booking/identity.ts`); long words stay whole down to 72 % (`useFitTitle`); e2e `identity.spec.ts` |
 | Service row (`:105-121`) | Bk-2 with that service preselected | yes | ✅ | Disabled while paused, with no explanation on the row |
 | Bar "Message {name} on WhatsApp" when paused | `wa.me` | yes | 🔧 5f9e935 | Shown with her published number (1a7e0100); without one, the calm no-number line (WEB-01) |
 | Credentials (`:86`, sheet `:150`) | sheet | yes | ✅ | |
@@ -124,7 +125,7 @@ Taps from her page: 3
 | Name, WhatsApp number + confirm, e-mail + confirm (`:120-142`) | validation | yes | ✅ | Double entry kept on purpose |
 | Guest total line (`:153`) | read only | yes | ✅ | 🔧 e034e8d |
 | Notice (`:176-180`) | sheet | yes | ✅ | |
-| "Send verification code" (`:102`) | Bk-6; a trusted device skips straight to Bk-7 / the result | yes | ✅ | |
+| "Send verification code" | Bk-6 once the code is out (or with its error); a trusted device skips straight to Bk-7 / the result | yes | 🔧 WEB-2 | D120: busy from the tap (spinner, `aria-busy`, "Loading…" status after 1 s) while `sendEmailCode` runs here; Bk-6 opens with the answer and sends no second e-mail; e2e `busy.spec.ts` |
 States: field errors inline ✅ · rate limited / network via the error notice ✅.
 Copy issues: none.
 
@@ -136,12 +137,12 @@ Next step shown: "Verify" (`:129`) - ✅
 |---|---|---|---|---|
 | Code + "Verify" (`:129`) | Bk-7 (first visit) or the result | yes | ✅ | |
 | "Change email" (`:140-160`) | inline edit, "Send the code to this email" | yes | ✅ | |
-| "Send a new code" / countdown | resend | yes | ✅ | |
+| "Send a new code" / countdown | resend | yes | 🔧 WEB-2 | Busy while a code is on its way, one request at a time (it was live during the first send, so a tap sent a second e-mail); Enter on the code cannot verify twice (D120) |
 | "I didn't get the code" → sheet | spam hint, Change email, and "Confirm with {name} on WhatsApp" with her number, else the calm no-number line | yes | 🔧 5f9e935 | Her number comes from Booking page (1a7e0100); without one the client is told to reach her as usual (WEB-04) |
 States: invalid / expired / too many tries ✅ · sending ✅.
 
 ### Bk-7 First visit  (`routes/booking/FirstVisitStep.tsx`)
-Optional preferences note with the "no health details here" warning, "Confirm appointment" (`:58`) and "Skip for now" (`:61`). Both send the booking (`submit.ts:68-76`) ✅. Rules acceptance line ✅.
+Optional preferences note with the "no health details here" warning, "Confirm appointment" (`:58`) and "Skip for now" (`:61`). Both send the booking (`submit.ts:68-76`) ✅; while one is busy the other waits (WEB-2, D120). Rules acceptance line ✅.
 
 ### Bk-8 You're booked  (`routes/booking/ConfirmedStep.tsx`)
 Reached from: a confirmed result.
@@ -174,7 +175,7 @@ Purpose: get back in without the link.
 Next step shown: "Send code" (`:62`) → "Find my appointment" (`:112`) - ✅
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| E-mail → code → list (`:57-135`) | each row "Confirm, reschedule or cancel" → Bk-9 with a fresh token | yes | ✅ | Upcoming only: a finished visit (check-in, book again) cannot be found |
+| E-mail → code → list (`:57-135`) | each row "Confirm, reschedule or cancel" → Bk-9 with a fresh token | yes | ✅ | Upcoming only: a finished visit (check-in, book again) cannot be found. "Send code" is busy until the code is out and the code step opens with the answer; "Send a new code" (`resend`) is busy while one is on its way (WEB-2, D120) |
 | "Nothing found" | "Book appointment" → Bk-2 | yes | 🔧 dba8b44a | The Book button shows while she takes bookings and has services (WEB-19) |
 | "Message {name}" | `wa.me` | yes | 🔧 1a7e0100 | Shown with her published number; without one there is no button (WEB-01) |
 | "Back to {name}'s page" (`:167`) | Bk-1 | yes | ✅ | |
@@ -304,7 +305,7 @@ Friction: none left: in the app the request card leads to that client's Export o
 | `/legal/terms`, `/legal/privacy` | the terms and the privacy policy | yes | 🔧 bfcc9d79 | The first store drafts' addresses keep working |
 | `/impressum` | `legal/impressum/de` (DDG § 5, ECG § 5, MedienG § 25): operator, full postal address, e-mail | yes | 🔧 w5-imp 73c1a941 | German only; on another language's page the text is marked `lang="de"`; linked from the brand line and `info-links` on German pages; e2e `info-pages.spec.ts` (de footer, axe) |
 | Links between the pages (`info-links`), also on the landing page | the other three pages | yes | 🔧 bfcc9d79 | e2e `info-pages.spec.ts` (axe en and ar, 320 px, links) |
-| Booking pages' footer (brand line) | `/accessibility`, and `/impressum` on German pages | yes | 🔧 c4889617, w5-imp 73c1a941 | `footer-accessibility`, `footer-impressum` (`components/Layout.tsx`) |
+| Booking pages' footer (brand line) | `/accessibility`, and `/impressum` on German pages | yes | 🔧 c4889617, w5-imp 73c1a941 | `footer-accessibility`, `footer-impressum` (`components/Layout.tsx`); the mark is the app icon's "b" with no tile (WEB-2, D119; it rendered on a black square before), e2e `identity.spec.ts` |
 
 ### Whole-page states  (`app/TokenLayout.tsx`, `components/Feedback.tsx`, `app/App.tsx`)
 | State | What the client sees | Way out | Status |

@@ -49,12 +49,26 @@ interface ChipProps {
   readonly testId?: string;
   /** While its action is on its way (WEB-19): no second tap. */
   readonly disabled?: boolean;
+  /** This chip's own action is on its way: the spinner and aria-busy, like the shared Button (WEB-2). */
+  readonly busy?: boolean;
 }
 
 /** A toggle chip. `aria-pressed` carries the state; the fill is only the visual. */
-export function Chip({ pressed, onToggle, children, testId, disabled = false }: ChipProps): JSX.Element {
+export function Chip({ pressed, onToggle, children, testId, disabled = false, busy = false }: ChipProps): JSX.Element {
+  // aria-disabled, not disabled: the chip keeps keyboard focus while its report is on its way.
   return (
-    <button type="button" class="chip" aria-pressed={pressed ? 'true' : 'false'} disabled={disabled} data-testid={testId} onClick={onToggle}>
+    <button
+      type="button"
+      class="chip"
+      aria-pressed={pressed ? 'true' : 'false'}
+      aria-disabled={disabled || busy ? 'true' : undefined}
+      aria-busy={busy ? 'true' : undefined}
+      data-testid={testId}
+      onClick={() => {
+        if (!disabled && !busy) onToggle();
+      }}
+    >
+      {busy ? <span class="spinner" aria-hidden="true" /> : null}
       {children}
     </button>
   );

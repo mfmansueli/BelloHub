@@ -6,8 +6,10 @@
 //    with a white label) only for the final confirmation. Destructive actions are never the visual primary.
 
 import type { ComponentChildren, JSX } from 'preact';
+import { useEffect, useState } from 'preact/hooks';
 
 import { navigate, routePath, type Route } from '../app/router';
+import { useT } from '../i18n';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'tertiary' | 'hero' | 'link' | 'destructive' | 'destructiveConfirm';
 
@@ -49,8 +51,37 @@ interface ButtonProps {
   readonly controls?: string;
 }
 
+/** How long a wait goes unannounced: past it a screen reader hears the loading line (aria-busy alone is rarely read). */
+export const BUSY_ANNOUNCE_MS = 1000;
+
+/** True once `busy` has lasted BUSY_ANNOUNCE_MS; false again as soon as the wait ends. */
+function useLongWait(busy: boolean): boolean {
+  const [long, setLong] = useState(false);
+  useEffect(() => {
+    if (!busy) {
+      setLong(false);
+      return;
+    }
+    const timer = window.setTimeout(() => {
+      setLong(true);
+    }, BUSY_ANNOUNCE_MS);
+    return () => {
+      window.clearTimeout(timer);
+    };
+  }, [busy]);
+  return busy && long;
+}
+
+/**
+ * The one button. `busy` is the wait for the server (WEB-2 audit, 2026-11-29): the screen sets it in the tap itself,
+ * before its first await, and keeps it until the next step shows or an error does. The button keeps its words, shows
+ * the spinner, carries aria-busy and ignores taps; past a second a hidden status line says "Loading…".
+ */
 export function Button({ variant = 'primary', inline = false, disabled = false, busy = false, onClick, onDisabledPress, children, id, type = 'button', describedBy, testId, class: extra, expanded, controls }: ButtonProps): JSX.Element {
+  const t = useT();
+  const longWait = useLongWait(busy);
   return (
+    <>
     <button
       type={type}
       id={id}
@@ -73,6 +104,12 @@ export function Button({ variant = 'primary', inline = false, disabled = false, 
       {busy ? <span class="spinner" aria-hidden="true" /> : null}
       {children}
     </button>
+    {longWait ? (
+      <span class="sr-only" role="status" data-testid={testId === undefined ? undefined : `${testId}-waiting`}>
+        {t('common.loading')}
+      </span>
+    ) : null}
+    </>
   );
 }
 
