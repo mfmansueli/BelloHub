@@ -55,10 +55,10 @@ struct WelcomeFitTests {
                 let room = room(on: .iPhoneSE, localization: localization, offersPhone: offersPhone, weight: weight)
                 let card = height(of: WelcomeSampleCard(), width: width, localization: localization, weight: weight)
                 let rest = height(of: WelcomeIntro(), width: width, localization: localization, weight: weight)
+                let bold = weight == .bold ? ", Bold Text" : ""
                 #expect(
                     WelcomeFit.height(card: card, rest: rest, room: room) == room,
-                    "\(localization.rawValue), phone \(offersPhone)\(weight == .bold ? ", Bold Text" : ""): "
-                        + "\(Int(rest)) pt of rows in \(Int(room)) pt"
+                    "\(localization.rawValue), phone \(offersPhone)\(bold): \(Int(rest)) pt of rows in \(Int(room)) pt"
                 )
             }
         }
