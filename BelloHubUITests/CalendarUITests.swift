@@ -299,7 +299,8 @@ extension CalendarUITests {
 
         // Move today's first visit to the third day offered, at its first free time.
         app.chooseVisitMenuItem(
-            "calendar.visit.menu.reschedule", englishLabel: "Reschedule", on: app.calendarVisits.firstMatch
+            "calendar.visit.menu.reschedule", englishLabel: "Reschedule", on: app.firstCalendarVisitOnScreen,
+            file: file, line: line
         )
         XCTAssertTrue(app.element("reschedule.visit").waitToExist(timeout: 5), file: file, line: line)
         let offeredDays = app.chips(prefix: "reschedule.day.")

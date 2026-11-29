@@ -36,6 +36,14 @@ extension XCUIApplication {
         }
     }
 
+    /// The first visit of the page on screen, found again by its identifier at every look: `calendarVisits.firstMatch`
+    /// can be a visit of a neighbouring page drawn off screen, and an element bound by index can move to another page.
+    @MainActor
+    var firstCalendarVisitOnScreen: XCUIElement {
+        guard let identifier = calendarVisitsOnScreen.first?.identifier else { return calendarVisits.firstMatch }
+        return descendants(matching: .any).matching(identifier: identifier).firstMatch
+    }
+
     /// The times of the day view that book at a tap: the hour rows (`calendar.slot.<hour>`) and the dashed free blocks
     /// laid over the free ones (`calendar.free.<index>`, D118).
     @MainActor
@@ -140,23 +148,17 @@ extension XCUIApplication {
         }
     }
 
-    /// Opens the menu of a visit with a long press and chooses an item by its identifier, or by its English label when
-    /// the system does not carry identifiers into the menu.
+    /// Opens the menu of a visit with a long press and chooses an item (`chooseContextMenuItem`), after bringing the
+    /// visit clear of the pinned header.
     @MainActor
     func chooseVisitMenuItem(
         _ identifier: String, englishLabel: String, on visit: XCUIElement, file: StaticString = #filePath,
         line: UInt = #line
     ) {
-        bringClearOfCalendarHeader(visit)
-        visit.press(forDuration: 1.2)
-        let byIdentifier = buttons[identifier]
-        if byIdentifier.waitToExist(timeout: 3) {
-            byIdentifier.tap()
-            return
-        }
-        let byLabel = buttons[englishLabel]
-        XCTAssertTrue(byLabel.waitToExist(timeout: 3), "no menu item \(identifier)", file: file, line: line)
-        byLabel.tap()
+        chooseContextMenuItem(
+            identifier, englishLabel: englishLabel, on: visit, before: { self.bringClearOfCalendarHeader(visit) },
+            file: file, line: line
+        )
     }
 
     /// Scrolls the day until the whole visit lies between the pinned header and the lower quarter of the screen. The

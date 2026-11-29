@@ -64,6 +64,7 @@ struct VisitBlock: View {
                 Button(action: onReschedule) { Text("calendar.visit.reschedule") }
                     .accessibilityIdentifier("calendar.visit.menu.reschedule")
                 Button(role: .destructive, action: onCancel) { Text("calendar.visit.cancel") }
+                    .accessibilityIdentifier("calendar.visit.menu.cancel")
             }
         }
     }
