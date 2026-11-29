@@ -7,7 +7,7 @@ import SwiftUI
 
 /// The `SyncNotice` line on Home and Calendar, as an `OfflineBanner`: it informs and never blocks. Reads the inbox and
 /// the publisher from the environment (both optional, so previews without them show nothing). The server lines only:
-/// iCloud full is a badge on her avatar and a line in her profile card (`ICloudFullLine`, HOME-2, D119), not a banner
+/// iCloud full is a badge on her avatar and a line in her profile card (`ICloudFullLine`, HOME-2, D120), not a banner
 /// above her day.
 struct SyncNoticeBanner: View {
     @Environment(BookingSyncService.self) private var inbox: BookingSyncService?

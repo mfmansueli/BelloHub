@@ -7,7 +7,7 @@ import SwiftUI
 
 /// The body of Home (2.1, routine-a item 4). Under the greeting (and the rare server lines: offline, waiting, page out
 /// of date) the day leads: the first-day page offer if any, then the next visit (or the clear day), then the two
-/// everyday starts, "New appointment" and "Register visit", as two tiles in one row (HOME-2, D119: owner 2026-11-29,
+/// everyday starts, "New appointment" and "Register visit", as two tiles in one row (HOME-2, D120: owner 2026-11-29,
 /// "the card at the top and then the buttons, side by side"). Then today's pending items, the records to follow up,
 /// the rest of today, one secondary card for everyone to reach out to, and the week. iCloud full is a badge on her
 /// avatar, not a banner. While the day loads or fails, the starts sit under that state, so they are never missing.

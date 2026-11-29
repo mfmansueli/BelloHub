@@ -9,8 +9,8 @@ import Testing
 
 /// Home's cards in every snapshot cell (`ComponentSnapshot`): Today with every kind of line (`HomeCountRow` on
 /// `ListRowContent`) and its See all, the booking page offer, the free registrations card and the new clients waiting
-/// card (`HomeHeldClientsCard`, with each market's longest sums), and the next visit (`HomeNextVisitCard`, its two action
-/// tiles in one row, HOME-2), in their states.
+/// card (`HomeHeldClientsCard`, with each market's longest sums), and the next visit (`HomeNextVisitCard`, its two
+/// action tiles in one row, HOME-2), in their states.
 @MainActor
 @Suite("Home cards snapshots")
 struct HomeCardsSnapshotTests {

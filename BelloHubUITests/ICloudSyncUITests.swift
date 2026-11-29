@@ -7,7 +7,7 @@ import XCTest
 
 /// docs/13 flow 19 (D102): the vault's iCloud sync as she sees it. iCloud full is a badge on her avatar on Home, a line
 /// in her profile card in Quick access and More that opens Privacy and security, and Privacy's "In your iCloud" line
-/// (HOME-2, D119: no banner on Home); every other state only in Privacy. `-uiSync` fixes the state of the launch.
+/// (HOME-2, D120: no banner on Home); every other state only in Privacy. `-uiSync` fixes the state of the launch.
 @MainActor
 final class ICloudSyncUITests: XCTestCase {
     override func setUp() async throws {

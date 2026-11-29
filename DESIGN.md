@@ -269,6 +269,8 @@ Generic, no business rules, in `DesignSystem/Components/` (and `Styles/`, `Backg
 | `BelloTextField` | 52 pt, radius 14, `sunken`, `.fieldBorder(focused:error:)` (the field's own border: 1.5 pt `fieldBorder`, 2 pt `roseText` while focused, coral on error; no second ring), error text; `isSensitive` turns off autocorrection; `identifier` goes on the text field itself |
 | `InlineNotice` | `.safety` (coral), `.info` (sage), `.warning` (amber). At the accessibility text sizes the icon sits above the title, so the words keep the card's width and never break inside a word (SNAP-1) |
 | `IconBesideText` | A card's icon tile beside its words, above them at the accessibility text sizes (the `InlineNotice` rule for cards that are not notices): Home's booking page, free registrations and new clients waiting cards (SNAP-1) |
+| `TileLabel` (HOME-2, D120) | The label of the tile button levels: icon over the words, centered, wrapping between whole words only, asking a `FittingRow` for its longest word's width (`WordFitLayout`) |
+| `WarningBadge` (`.warningBadge(_:isShown:)`) | A 22 pt amber disc with an icon at a picture's top corner, ringed in `bg`: Home's avatar while iCloud is full (D120). Hidden from VoiceOver; the view carrying it says the same in its value |
 | `Skeleton`, `OfflineBanner`, `SuccessSeal` | See Motion for the seal |
 | `PagedScroller` (D118) | Full-width pages that follow the finger and settle one at a time (the page asked for is put at rest again when the pages are rebuilt): the system's paging scroll view (`scrollTargetBehavior(.paging)`) over a lazy stack, `position` bound to the page in the middle, `onSettle` once a swipe comes to rest; when it first appears and comes to rest on another page than `position` (one launch in eight on the iPhone SE), it is sent there again. Mirrors in Arabic by itself; a vertical scroll inside a page never fights it. The Calendar's days and weeks and its week strip |
 | `ScreenIntro`, `SettingsSection`, `FooterNote` | The three homes of secondary text (COPY-1, see Secondary text): the one short line under a screen's or a sheet's title; a titled block (20/600 heading, an optional one-line subtitle, then the content) for screens that are stacks of chips and cards rather than lists; a quiet note with its icon under a form or a list. All three in `footnote` `ink2` |
@@ -375,7 +377,8 @@ only pick a level. No screen builds a button look by hand (no fonts, fills or ca
 |---|---|---|---|
 | 1. Primary | `.belloPrimary` | Prominent glass (`.glassProminent`) tinted `Palette.action`, `onAction` label (near-black; white with Increase Contrast in light) | The one main next step. **At most one visible per screen or sheet** (mutually exclusive states may each have theirs) |
 | 2. Secondary | `.belloSecondary` | Neutral glass (`.glass`), `ink` label, no border | Every other action with words |
-| 2. on the hero | `.belloOnHero` | Neutral glass kept dark, `HeroPalette.ink` label | Actions on the graphite hero (Home next visit, booking link card) |
+| 2. on the hero | `.belloOnHero` | Neutral glass kept dark, `HeroPalette.ink` label | Actions on the graphite hero (booking link card) |
+| Tiles (HOME-2, D120) | `.belloPrimaryTile`, `.belloSecondaryTile`, `.belloOnHeroTile` | The primary, secondary and on-hero glass as a `Radius.tile` rounded rectangle, the icon (20 pt) over a `calloutStrong` label of one or two lines (`TileLabel`: wraps between words, asks for its longest word's width); takes the row's height so a pair stays equal | Two actions side by side in a `FittingRow(fillsWidth: true)`: Home's two starts, the next visit's Before you start / Open |
 | 3. Tertiary | `.belloTertiary` | Text only, `roseText` `calloutStrong`, full width, 56 pt | Skip, Not now, Keep this time: the light line under a primary |
 | 3. Link | `.belloLink` | Text only, `roseText` `metaStrong`, sized to its words, at least 44 x 44 pt (56 pt under `.controlSize(.large)`) | See all in a `SectionHeader`, a link in a row or card, legal links |
 | 4. Destructive | `.belloDestructive` + `Button(role: .destructive)` | Neutral glass, `coralText` label | The first step: it opens the confirmation |
@@ -541,9 +544,12 @@ the catalog): `TEST_RUNNER_SCREENSHOT_DIR=$PWD/build/screenshots ONLY_TESTING=Be
 scripts/test.sh full` (skipped in every plan otherwise). `-uiDark` runs the whole app in dark, because the iOS 27
 simulator's appearance switch does not reach apps.
 
-Home's two starts sit side by side under the greeting (stacked at the accessibility sizes): "New appointment" is the
-screen's one primary (`belloPrimary`, BTN-1) and "Register visit" is `belloSecondary`; the next visit card keeps its two
-`belloOnHero` buttons and every other card on Home uses the secondary level or below.
+Home leads with the day (HOME-2, D120): under the greeting and the rare server lines come the first-day page offer, the
+next visit (or the clear day), then the two starts as two equal tiles in one row (stacked only when a word cannot fit
+half the row, in practice the accessibility sizes): "New appointment" is the screen's one primary
+(`belloPrimaryTile`, BTN-1) and "Register visit" is `belloSecondaryTile`; the next visit card's "Before you start" and
+"Open" are two `belloOnHeroTile` tiles in one row, "Running late? Tell <name>" the link under them, and every other card
+on Home uses the secondary level or below.
 
 While her booking page is not online yet (never published, or a first publish running or failed; rule
 `HomePageOffer`), Home leads its sections with `HomePageOfflineCard` (HOME-01): a `belloCard()` with a rose globe tile,
@@ -746,7 +752,7 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   waits for a connection (clock icon, footnote), when the booking page refused it (`ErrorNotice` with Try again), or that
   a client without a phone is only stopped in the app. Identifiers `clientEdit.onlineBookingStatus`,
   `noShowHistory.onlineBookingStatus`.
-- **What has not reached the server (CROSS-SYSTEM-13, HOME-INBOX-15)**: Home (under the shortcuts) and Calendar (top
+- **What has not reached the server (CROSS-SYSTEM-13, HOME-INBOX-15)**: Home (under the greeting) and Calendar (top
   inset) show one `SyncNoticeBanner`, an `OfflineBanner` (amber, never blocking) for offline (`syncNotice.offline`),
   changes waiting in the queue (clock, `syncNotice.waiting`) or a live booking page that did not take her changes
   (triangle, `syncNotice.pageOutOfDate`); nothing when all is sent. Rule: `SyncNotice` (Screens/Shared/Sync/Support).
@@ -758,8 +764,10 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   (full), *Couldn't sync just now. Bello Hub tries again...* (error, retried by the system), *Not syncing. Your
   records are on this iPhone and in its backup* (the store could not open with CloudKit). Under the card a footnote:
   records and photos sync encrypted, the keys in her iCloud Keychain.
-  Home only, under the server line, adds one amber `OfflineBanner` with the cloud icon for iCloud full
-  (`syncNotice.iCloudFull`); Calendar's inset keeps the server line only. Signed out is said in Privacy only (no daily
+  iCloud full (HOME-2, D120) is no banner: Home's avatar carries an amber cloud `WarningBadge` (accessibility value
+  `syncNotice.iCloudFull`), and her profile card in Quick access and on More shows `ICloudFullLine` (Screens/Shared/
+  Sync: cloud, `syncNotice.iCloudFull`, chevron, amberText on amberBg, `home.quickAccess.iCloudFull` /
+  `more.profileCard.iCloudFull`), which opens Privacy and security. Signed out is said in Privacy only (no daily
   warning on Home, D63). Rule: `ICloudSyncLines` (Screens/Shared/Sync/Support). `-uiSync full|syncing|offline|
   signedOut|error|off` fixes the state in a UI-test launch.
 - **Alerts, booking site (HOME-INBOX-07, 10, 17, CALENDAR-APPOINTMENTS-08)**: "Needs your attention" also lists online
@@ -861,7 +869,8 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
 ### Quick access (Home avatar)
 
 - Her avatar on Home is a button (44 pt at accessibility sizes, never hidden) that opens the **Quick access** sheet:
-  her profile card (avatar, name, profession · region, "Open account"), the booking link card shared with the booking
+  her profile card (avatar, name, profession · region, "Open account"; while iCloud is full the `ICloudFullLine` under
+  them, which opens Privacy and security, D120), the booking link card shared with the booking
   page settings (`BookingLinkCard`: link, status, Copy and Share, or "Choose your address"), "Business" (booking page,
   services, availability, products, record fields), "Preferences" (plan, notifications, language and region), then
   Lock now and All settings. A row closes the sheet and opens the same screen on the More tab (`QuickAccessItem.path`),

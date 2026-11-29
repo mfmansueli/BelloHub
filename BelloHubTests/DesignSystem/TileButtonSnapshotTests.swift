@@ -7,7 +7,7 @@
 import SwiftUI
 import Testing
 
-/// The tile levels of `BelloButtonStyle` (HOME-2, D119) in every snapshot cell (`ComponentSnapshot`): Home's two starts
+/// The tile levels of `BelloButtonStyle` (HOME-2, D120) in every snapshot cell (`ComponentSnapshot`): Home's two starts
 /// on the page and the next visit's two actions on the hero, side by side in a `FittingRow` with no word cut or split.
 @MainActor
 @Suite("Tile button snapshots")

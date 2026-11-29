@@ -20,7 +20,7 @@ import SwiftUI
 ///
 /// Tiles (`.belloPrimaryTile`, `.belloSecondaryTile`, `.belloOnHeroTile`) are the primary, secondary and on-hero
 /// levels drawn as equal rounded tiles with the icon over the words (`TileLabel`), for two actions side by side in a
-/// `FittingRow` (Home's two starts, the next visit's actions; HOME-2, D119).
+/// `FittingRow` (Home's two starts, the next visit's actions; HOME-2, D120).
 ///
 /// Chips (`.belloChip(selected:)`) are choices, not actions, and keep their own look.
 ///
