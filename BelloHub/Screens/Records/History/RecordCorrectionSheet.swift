@@ -30,7 +30,6 @@ struct RecordCorrectionSheet<Model: RecordCorrecting>: View {
             }
         }
         .presentationDetents([.large])
-        .presentationBackground(Palette.bg)
         .interactiveDismissDisabled(viewModel.isWorking)
     }
 

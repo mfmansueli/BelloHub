@@ -48,10 +48,10 @@ struct ClientHealthContentView: View {
             }
         }
         .refreshable { await viewModel.load() }
-        .sheet(item: $model.patchSheet, onDismiss: viewModel.reload) { sheet in
+        .belloSheet(item: $model.patchSheet, onDismiss: viewModel.reload) { sheet in
             PatchTestSheet(viewModel: sheet)
         }
-        .sheet(item: $model.consentSheet, onDismiss: viewModel.reload) { sheet in
+        .belloSheet(item: $model.consentSheet, onDismiss: viewModel.reload) { sheet in
             ConsentRecordSheet(viewModel: sheet)
         }
     }

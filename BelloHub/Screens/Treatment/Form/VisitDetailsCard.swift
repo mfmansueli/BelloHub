@@ -64,7 +64,7 @@ struct VisitDetailsCard: View {
                 value: viewModel.service?.name ?? viewModel.names.serviceFallback,
                 identifier: "visitForm.servicePicker", padsEdges: false
             ) { serviceList }
-            .sheet(isPresented: $addsService) {
+            .belloSheet(isPresented: $addsService) {
                 NewServiceSheet { created in
                     if !viewModel.services.contains(where: { $0.id == created.id }) {
                         viewModel.services.append(created)

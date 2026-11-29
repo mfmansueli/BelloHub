@@ -31,7 +31,7 @@ struct ServicesStepView: View {
                 .accessibilityIdentifier("onboarding.services.addCustomButton")
             }
         }
-        .sheet(isPresented: $showsCustomService) {
+        .belloSheet(isPresented: $showsCustomService) {
             CustomServiceSheet(currencyCode: viewModel.draft.currencyCode) { viewModel.addCustomService($0) }
         }
         .onAppear(perform: showStoredPrice)

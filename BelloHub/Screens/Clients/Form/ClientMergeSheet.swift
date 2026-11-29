@@ -43,7 +43,6 @@ struct ClientMergeSheet: View {
         // A failed merge is said here, over the step she is on (the alert used to hang under the pushed conflicts).
         .toastHost(inPresentation: true)
         .presentationDetents([.large])
-        .presentationBackground(Palette.bg)
         .task { await viewModel.load() }
         .alert(Text("clientForm.error.title"), isPresented: errorShown) {
             Button(role: .cancel) { viewModel.dismissError() } label: { Text("common.close") }

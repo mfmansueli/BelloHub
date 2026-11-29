@@ -60,7 +60,7 @@ struct ClientTagList: View {
             // The counts, for "N people will lose this tag".
             await manager?.loadAsync()
         }
-        .sheet(item: $editor, onDismiss: editorClosed) { mode in
+        .belloSheet(item: $editor, onDismiss: editorClosed) { mode in
             if let manager { TagEditorSheet(mode: mode, viewModel: manager) }
         }
         .tagDeletionDialog(

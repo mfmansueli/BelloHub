@@ -71,6 +71,11 @@ final class ImportClientsUITests: XCTestCase {
         XCTAssertTrue(title.waitToExist(timeout: 5))
         XCTAssertTrue(title.label.contains("3"), "three registered: \(title.label)")
         XCTAssertFalse(app.element("importClients.result.blocked").exists, "the trial fits the free registrations")
+        // SHEET-1: with nothing under the title, the result shrank to a column in the middle, its title off the
+        // gutter and the sheet's grey in strips down both sides (owner, 2026-11-29).
+        XCTAssertLessThan(title.frame.minX, 28, "the title sits on the gutter, not in a narrower column")
+        XCTAssertFalse(app.mainScrollViewIsNarrow, "the result takes the sheet's whole width")
+        XCTAssertEqual(app.stripSides(in: app.screenshot(), theme: "light"), [], "one surface from edge to edge")
     }
 
     func testASpreadsheetIsMappedValidatedAndImported() {

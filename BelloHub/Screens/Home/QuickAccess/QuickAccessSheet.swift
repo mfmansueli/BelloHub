@@ -229,7 +229,7 @@ struct QuickAccessSheet: View {
 #if DEBUG
 #Preview {
     let vault = VaultService(repository: nil)
-    Color.clear.sheet(isPresented: .constant(true)) { QuickAccessSheet() }
+    Color.clear.belloSheet(isPresented: .constant(true)) { QuickAccessSheet() }
         .environment(ProfileService(vault: vault))
         .environment(BookingSetupService(vault: vault))
         .environment(PublishingService.preview)

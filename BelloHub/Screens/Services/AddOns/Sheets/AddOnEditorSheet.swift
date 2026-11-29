@@ -68,7 +68,6 @@ struct AddOnEditorSheet: View {
         // Its host makes "Add-on saved" wait until the sheet has closed, so it lands on the list.
         .toastHost(inPresentation: true)
         .presentationDetents([.large])
-        .presentationBackground(Palette.bg)
         .interactiveDismissDisabled(draft != initialDraft)
     }
 

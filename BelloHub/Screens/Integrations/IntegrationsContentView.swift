@@ -36,7 +36,7 @@ struct IntegrationsContentView: View {
         .navigationTitle(Text("integrations.title"))
         .navigationBarTitleDisplayMode(.inline)
         .onAppear(perform: viewModel.refresh)
-        .sheet(isPresented: Binding(get: { viewModel.showsImport }, set: viewModel.presentImport)) {
+        .belloSheet(isPresented: Binding(get: { viewModel.showsImport }, set: viewModel.presentImport)) {
             ImportClientsView(
                 businessRegionCode: profile.profile?.regionCode, clientTerm: profile.clientTerm,
                 onViewClients: { viewModel.presentImport(false) }

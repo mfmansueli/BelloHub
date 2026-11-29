@@ -34,7 +34,7 @@ struct ReadyStepView: View {
             .announcesScreen("onb.ready.title")
         }
         .task(id: viewModel.readySlug) { await viewModel.checkReadyLinkAsync() }
-        .sheet(isPresented: $showsLinkSheet) {
+        .belloSheet(isPresented: $showsLinkSheet) {
             ReadyLinkSheet(viewModel: viewModel)
         }
     }

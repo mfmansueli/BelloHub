@@ -77,7 +77,6 @@ struct ServiceEditorSheet: View {
         // Its host makes "Service saved" wait until the sheet has closed, so it lands on the list.
         .toastHost(inPresentation: true)
         .presentationDetents([.large])
-        .presentationBackground(Palette.bg)
         .interactiveDismissDisabled(draft != initialDraft)
     }
 

@@ -49,7 +49,6 @@ struct ClientMessageContentView: View {
             toasts?.announce(String(localized: opened.localized(in: locale)), haptic: true)
         }
         .presentationDetents([.large])
-        .presentationBackground(Palette.bg)
     }
 
     private var title: Text {

@@ -53,7 +53,7 @@ struct ClientsTabView: View {
         .onChange(of: navigation?.clientsRecordSheet) { showRequestedRecordSheet() }
         .agendaSheet(item: $agendaSheet)
         .treatmentFlow(item: $visitFlow)
-        .sheet(item: $sheet, onDismiss: openPendingBooking) { sheet in
+        .belloSheet(item: $sheet, onDismiss: openPendingBooking) { sheet in
             switch sheet {
             case .newClient: newClient
             case .importClients: ImportClientsView(onViewClients: { self.sheet = nil })

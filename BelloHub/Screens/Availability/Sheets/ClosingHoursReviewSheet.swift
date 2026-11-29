@@ -59,7 +59,6 @@ struct ClosingHoursReviewSheet: View {
         // A failed save keeps the sheet open, so its problem toast is drawn on the sheet, not under it.
         .toastHost(inPresentation: true)
         .presentationDetents([.large])
-        .presentationBackground(Palette.bg)
         .agendaSheet(item: $agendaSheet)
         .onChange(of: agendaSheet) { _, sheet in
             // Back from Reschedule: the visit she moved leaves the list when it now fits her new hours.

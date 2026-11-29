@@ -51,7 +51,6 @@ struct BeforeYouStartContentView: View {
         // Back from the visit form opened after completing: the sheet's job is done.
         .onChange(of: visitFlow) { old, new in if old != nil, new == nil { viewModel.finishAfterCompleting() } }
         .presentationDetents([.large])
-        .presentationBackground(Palette.bg)
     }
 
     // MARK: - States

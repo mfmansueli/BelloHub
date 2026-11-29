@@ -62,7 +62,6 @@ struct BlockTimeContent: View {
             .agendaSheet(item: $agendaSheet)
         }
         .presentationDetents([.large])
-        .presentationBackground(Palette.bg)
     }
 
     private var isDone: Bool {

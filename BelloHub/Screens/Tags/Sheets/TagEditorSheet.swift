@@ -79,7 +79,6 @@ struct TagEditorSheet: View {
         // so the audit read the field's error and the long color names ("Verde-sálvia") as clipped (Full run
         // 2026-11-27).
         .presentationDetents([.large])
-        .presentationBackground(Palette.bg)
         .interactiveDismissDisabled(hasChanges)
     }
 

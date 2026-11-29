@@ -49,7 +49,7 @@ struct AlertsContentView: View {
         .agendaSheet(item: $agendaSheet)
         .recordSheet(item: $recordSheet)
         .treatmentFlow(item: $visitFlow)
-        .sheet(item: $clientChoice) { choice in
+        .belloSheet(item: $clientChoice) { choice in
             ClientPickerSheet { client in
                 viewModel.choose(clientID: client.id, for: choice.itemID, isForm: choice.isForm)
             }

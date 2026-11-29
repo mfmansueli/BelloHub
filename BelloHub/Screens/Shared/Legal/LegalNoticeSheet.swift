@@ -46,7 +46,6 @@ struct LegalNoticeSheet: View {
                 }
             }
         }
-        .presentationBackground(Palette.bg)
     }
 
     // MARK: - Blocks

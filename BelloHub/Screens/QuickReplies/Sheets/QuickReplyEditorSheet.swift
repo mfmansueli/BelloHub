@@ -75,7 +75,6 @@ struct QuickReplyEditorSheet: View {
             .onDisappear { viewModel.dismissSaveError() }
         }
         .presentationDetents([.large])
-        .presentationBackground(Palette.bg)
         .interactiveDismissDisabled(hasChanges)
     }
 

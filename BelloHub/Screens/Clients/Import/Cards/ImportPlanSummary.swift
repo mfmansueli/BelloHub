@@ -17,9 +17,12 @@ struct ImportPlanSummary: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.row) {
+            // Inset like the card's own labels: on the row's edge the list's clip cut the first letter ("ɜefore you
+            // import", SHEET-1 sweep 2026-11-29).
             Text("import.plan.title")
                 .font(Typography.metaStrong).foregroundStyle(Palette.ink2)
                 .accessibilityAddTraits(.isHeader)
+                .padding(.horizontal, Spacing.md)
             ListCard(dividerInset: Spacing.md) {
                 figure("import.plan.new", value: count(plan.newClients), identifier: "importClients.plan.new")
                 if plan.alreadyInList > 0 {
@@ -39,6 +42,7 @@ struct ImportPlanSummary: View {
             outcome
             if !plan.checkedDuplicates {
                 Text("import.plan.unchecked").font(Typography.footnote).foregroundStyle(Palette.ink2)
+                    .padding(.horizontal, Spacing.md)
                     .accessibilityIdentifier("importClients.plan.unchecked")
             }
         }

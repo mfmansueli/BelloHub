@@ -70,7 +70,6 @@ struct ProductEditorSheet: View {
         // Saved and Deleted wait for the sheet to close (`showOnReturn`), so they land on the list.
         .toastHost(inPresentation: true)
         .presentationDetents([.large])
-        .presentationBackground(Palette.bg)
         .interactiveDismissDisabled(draft != initialDraft)
     }
 

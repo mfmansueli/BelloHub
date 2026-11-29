@@ -291,7 +291,7 @@ extension RootView {
                 WelcomeView(
                     session: session, onSignedIn: { await model.didSignIn() }, onUsePhone: { model.choose(.create) }
                 )
-                .sheet(isPresented: deletionDonePresented) {
+                .belloSheet(isPresented: deletionDonePresented) {
                     if let outcome = account.completedDeletion {
                         AccountDeletedSheet(outcome: outcome, onDone: account.acknowledgeDeletion)
                     }
@@ -362,7 +362,7 @@ extension RootView {
     private var mainView: some View {
         MainView(onSignOut: { model.signOut() })
             .id(language.localization)
-            .sheet(isPresented: expiryPromptPresented) {
+            .belloSheet(isPresented: expiryPromptPresented) {
                 SessionExpiredSheet(session: session, toasts: toasts, onNotNow: session.dismissExpiryPrompt)
             }
     }

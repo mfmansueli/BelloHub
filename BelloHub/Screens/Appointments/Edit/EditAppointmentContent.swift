@@ -50,10 +50,10 @@ struct EditAppointmentContent: View {
             .navigationTitle(Text("appointmentEdit.title"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { toolbar }
-            .sheet(isPresented: $addsService) {
+            .belloSheet(isPresented: $addsService) {
                 NewServiceSheet { viewModel.serviceWasCreated($0) }
             }
-            .sheet(isPresented: $addsAddOn) {
+            .belloSheet(isPresented: $addsAddOn) {
                 NewAddOnSheet { viewModel.addOnWasCreated($0) }
             }
         }

@@ -48,10 +48,10 @@ struct CredentialsContentView: View {
             if !isFocused { viewModel.commitRegistration() }
         }
         .onDisappear { viewModel.commitRegistration() }
-        .sheet(item: $editor) { mode in
+        .belloSheet(item: $editor) { mode in
             CredentialEditorSheet(mode: mode, viewModel: viewModel)
         }
-        .sheet(isPresented: $showsPreview) {
+        .belloSheet(isPresented: $showsPreview) {
             CredentialsPreviewSheet(
                 trainings: viewModel.trainings, registration: viewModel.registration,
                 showsOnPage: viewModel.showsOnPage, details: viewModel.details(of:)

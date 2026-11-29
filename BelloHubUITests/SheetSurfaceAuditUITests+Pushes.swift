@@ -1,0 +1,67 @@
+//
+//  SheetSurfaceAuditUITests+Pushes.swift
+//  BelloHubUITests
+//
+
+import XCTest
+
+extension SheetSurfaceAuditUITests {
+    /// Pushed screens that paint their own background under a scroll view or a bottom bar: the same strips would show
+    /// there against the navigation container.
+    static let pushes: [SheetSurfaceVisit] = [
+        "more.accountRow", "more.availabilityRow", "more.bookingPageRow", "more.credentialsRow", "more.formsRow",
+        "more.helpRow", "more.integrationsRow", "more.notificationsRow", "more.personalizationRow", "more.planRow",
+        "more.privacyRow", "more.productsRow", "more.quickRepliesRow", "more.recordFieldsRow", "more.servicesRow",
+        "more.tagsRow"
+    ].map { row in
+        SheetSurfaceVisit(
+            name: "push-" + row.replacingOccurrences(of: "more.", with: ""), kind: .push, ready: "BackButton"
+        ) { app in
+            app.openMoreRow(row)
+        }
+    } + [
+        SheetSurfaceVisit(
+            name: "push-client-profile", kind: .push, arguments: ["-uiSeed", "clientWithHealth", "-uiRecords"],
+            ready: "clientProfile.name"
+        ) { app in
+            openAna(app)
+        },
+        SheetSurfaceVisit(
+            name: "push-health", kind: .push, arguments: ["-uiSeed", "clientWithHealth", "-uiRoute", "health"],
+            ready: "health.recordPatchTestButton"
+        ) { _ in },
+        SheetSurfaceVisit(
+            name: "push-record-history", kind: .push,
+            arguments: ["-uiSeed", "clientWithHealth", "-uiRecords", "-uiRoute", "recordHistory"],
+            ready: "recordHistory.change.\(ana)"
+        ) { _ in },
+        SheetSurfaceVisit(
+            name: "push-appointment", kind: .push, arguments: ["-uiSeed", "appointments", "-uiRoute", "appointments"],
+            ready: "appointment.editButton"
+        ) { app in
+            app.tapButton("debugAppointments.upcoming")
+        },
+        SheetSurfaceVisit(
+            name: "push-booking-request", kind: .push, arguments: ["-uiSeed", "onboarded", "-uiInbox", "fixtures"],
+            ready: "bookingRequest.suggestButton"
+        ) { app in
+            app.openAlertsTab()
+            app.scrollToAndTap(prefix: "alerts.request.req-ana.action")
+        },
+        SheetSurfaceVisit(
+            name: "push-follow-ups", kind: .push, arguments: ["-uiSeed", "onboarded", "-uiHome"],
+            ready: "followUps.screen"
+        ) { app in
+            app.tapButton("home.today.reminders")
+        }
+    ]
+
+    /// Ana Costa's record, from the Clients tab.
+    static func openAna(_ app: XCUIApplication) {
+        app.openClientsTab()
+        let row = app.clientRows.firstMatch
+        _ = row.waitToExist(timeout: 8)
+        row.tap()
+        _ = app.staticTexts["clientProfile.name"].waitToExist(timeout: 5)
+    }
+}

@@ -43,10 +43,10 @@ struct VisitDetailContentView: View {
             }
             .task { viewModel.startListening() }
             .onDisappear { viewModel.stopListening() }
-            .sheet(item: $viewModel.draft) { _ in
+            .belloSheet(item: $viewModel.draft) { _ in
                 RecordCorrectionSheet(viewModel: viewModel).toastHost(inPresentation: true)
             }
-            .sheet(isPresented: $isReusing, onDismiss: openPendingReuse) {
+            .belloSheet(isPresented: $isReusing, onDismiss: openPendingReuse) {
                 if let record = viewModel.values?.applied {
                     ReuseVisitSheet(record: record) { parts in
                         pendingReuse = viewModel.reuseRequest(parts: parts)
@@ -54,12 +54,12 @@ struct VisitDetailContentView: View {
                     }
                 }
             }
-            .sheet(isPresented: $isSettingDay) { VisitDaySheet(viewModel: viewModel).toastHost(inPresentation: true) }
-            .sheet(item: $comparing) { pair in
+            .belloSheet(isPresented: $isSettingDay) { VisitDaySheet(viewModel: viewModel).toastHost(inPresentation: true) }
+            .belloSheet(item: $comparing) { pair in
                 PhotoCompareSheet(first: pair.first, second: pair.second, formatters: formatters,
                                   load: viewModel.fullPhoto(for:))
             }
-            .fullScreenCover(item: $viewingPhotos, onDismiss: viewModel.load) { PhotoViewerView(request: $0) }
+            .belloFullScreenCover(item: $viewingPhotos, onDismiss: viewModel.load) { PhotoViewerView(request: $0) }
             .recordSheet(item: $recordSheet)
             .treatmentFlow(item: $visitFlow)
     }

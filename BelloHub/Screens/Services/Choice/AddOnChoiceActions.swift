@@ -38,7 +38,7 @@ private struct AddOnChoiceActions: ViewModifier {
             .onChange(of: model?.addOns.map(\.id) ?? []) { before, after in
                 if !Set(before).subtracting(after).isEmpty { onChange() }
             }
-            .sheet(item: $editor, onDismiss: onChange) { mode in
+            .belloSheet(item: $editor, onDismiss: onChange) { mode in
                 if let model { AddOnEditorSheet(mode: mode, viewModel: model, formatters: formatters) }
             }
             .addOnDeletionDialog(

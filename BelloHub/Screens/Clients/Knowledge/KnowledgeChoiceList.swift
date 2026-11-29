@@ -67,7 +67,7 @@ struct KnowledgeChoiceList: View {
             if kept.isEmpty { kept = shown }
             if editor == nil, let options { editor = PersonalizationViewModel(options: options, toasts: toasts) }
         }
-        .sheet(isPresented: $isAdding) {
+        .belloSheet(isPresented: $isAdding) {
             OptionAddSheet(title: Text(section.title), existing: saved, canSave: canSave, onAdd: onAdd)
         }
         .savedOptionEditing(

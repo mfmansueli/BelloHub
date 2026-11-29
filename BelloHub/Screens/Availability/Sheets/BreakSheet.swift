@@ -87,7 +87,6 @@ struct BreakSheet: View {
         // A failed save keeps the sheet open, so its problem toast is drawn on the sheet, not under it.
         .toastHost(inPresentation: true)
         .presentationDetents([.large])
-        .presentationBackground(Palette.bg)
     }
 
     // MARK: - Parts

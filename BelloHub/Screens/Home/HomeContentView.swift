@@ -77,9 +77,9 @@ struct HomeContentView: View {
         .recordSheet(item: $recordSheet)
         // The note may have turned its follow-up off (JOURNEY-14): read the queue again.
         .onChange(of: recordSheet) { _, sheet in if sheet == nil { viewModel.retry() } }
-        .sheet(isPresented: $showsQuickAccess) { QuickAccessSheet() }
-        .sheet(isPresented: $showsPlan) { PaywallSheet(mode: .plan) }
-        .sheet(isPresented: $picksClient) {
+        .belloSheet(isPresented: $showsQuickAccess) { QuickAccessSheet() }
+        .belloSheet(isPresented: $showsPlan) { PaywallSheet(mode: .plan) }
+        .belloSheet(isPresented: $picksClient) {
             ClientPickerSheet { client in visitFlow = TreatmentFlowRequest(clientID: client.id) }
         }
     }

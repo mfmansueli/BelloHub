@@ -42,7 +42,6 @@ struct IncidentContentView: View {
         .task { await viewModel.loadAsync() }
         .agendaSheet(item: $agendaSheet)
         .presentationDetents([.large])
-        .presentationBackground(Palette.bg)
         .interactiveDismissDisabled(viewModel.isWorking)
     }
 

@@ -30,7 +30,6 @@ struct PaywallSheet: View {
                     }
                 }
         }
-        .presentationBackground(Palette.bg)
         // I38: the sheet closes by itself after a purchase or a restore; the toast lands on the screen beneath.
         .toastHost(inPresentation: true)
         .onChange(of: subscription.hasActivePlan) { _, active in

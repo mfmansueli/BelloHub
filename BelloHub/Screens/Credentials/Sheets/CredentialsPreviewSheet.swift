@@ -46,7 +46,6 @@ struct CredentialsPreviewSheet: View {
             }
         }
         .presentationDetents([.large])
-        .presentationBackground(Palette.bg)
     }
 
     /// The card the booking page draws: a heading, each course, then the registration.

@@ -42,7 +42,6 @@ struct CancelAppointmentContentView: View {
         }
         .task { await viewModel.loadAsync() }
         .presentationDetents([.large])
-        .presentationBackground(Palette.bg)
     }
 
     // MARK: - States

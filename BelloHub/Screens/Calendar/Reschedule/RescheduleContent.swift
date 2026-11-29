@@ -49,7 +49,6 @@ struct RescheduleContent: View {
             .agendaSheet(item: $agendaSheet)
         }
         .presentationDetents([.large])
-        .presentationBackground(Palette.bg)
     }
 
     // MARK: - Phases

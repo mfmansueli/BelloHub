@@ -57,7 +57,6 @@ struct FieldServicesSheet: View {
             }
         }
         .presentationDetents([.medium, .large])
-        .presentationBackground(Palette.bg)
     }
 
     /// `isOff`: a switched-off service the field is set for (FT-03), said under its name so she knows why it is here.

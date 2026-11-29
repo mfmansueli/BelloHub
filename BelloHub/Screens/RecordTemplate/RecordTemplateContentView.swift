@@ -40,16 +40,16 @@ struct RecordTemplateContentView: View {
             .navigationBarTitleDisplayMode(.inline)
             .task { await viewModel.loadAsync() }
             .onChange(of: locale) { _, new in viewModel.useCatalog(Self.catalog(for: AppLocalization(resolving: new))) }
-            .sheet(item: $editor) { mode in
+            .belloSheet(item: $editor) { mode in
                 FieldEditorSheet(mode: mode, viewModel: viewModel)
             }
-            .sheet(item: $choosingServices) { field in
+            .belloSheet(item: $choosingServices) { field in
                 FieldServicesSheet(
                     fieldName: viewModel.name(of: field), services: viewModel.sheetServices(for: field),
                     selected: field.serviceIDs
                 ) { ids in viewModel.setServices(field.key, ids) }
             }
-            .sheet(item: $editingAnswers) { field in
+            .belloSheet(item: $editingAnswers) { field in
                 FieldAnswersSheet(
                     fieldName: viewModel.name(of: field), answers: viewModel.quickAnswers(of: field),
                     suggested: viewModel.catalogTags(of: field), isOwn: viewModel.hasOwnAnswers(field),

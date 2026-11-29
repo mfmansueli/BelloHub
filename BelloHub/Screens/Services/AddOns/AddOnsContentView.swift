@@ -41,7 +41,7 @@ struct AddOnsContentView: View {
                 }
             }
             .task { await viewModel.loadAsync() }
-            .sheet(item: $editor) { mode in
+            .belloSheet(item: $editor) { mode in
                 AddOnEditorSheet(mode: mode, viewModel: viewModel, formatters: formatters)
             }
             .addOnDeletionDialog(

@@ -51,7 +51,6 @@ struct RestoreKeySheet: View {
                 if restored { onRestored() }
             }
         }
-        .presentationBackground(Palette.bg)
     }
 
     private var editor: some View {

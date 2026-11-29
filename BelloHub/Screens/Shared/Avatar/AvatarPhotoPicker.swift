@@ -29,7 +29,7 @@ struct AvatarPhotoPicker: ViewModifier {
     func body(content: Content) -> some View {
         content
             .photosPicker(isPresented: isPickingFromLibrary, selection: $picked, matching: .images)
-            .fullScreenCover(isPresented: isShowingCover) { cover }
+            .belloFullScreenCover(isPresented: isShowingCover) { cover }
             .onChange(of: picked) { _, item in
                 guard let item else { return }
                 picked = nil

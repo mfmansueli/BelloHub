@@ -82,7 +82,7 @@ struct QuickRepliesContentView: View {
         .navigationBarTitleDisplayMode(.inline)
         .refreshable { await viewModel.loadAsync() }
         .task { await viewModel.loadAsync() }
-        .sheet(item: $editor) { mode in
+        .belloSheet(item: $editor) { mode in
             QuickReplyEditorSheet(mode: mode, viewModel: viewModel)
         }
         .quickReplyDeletionDialog($pendingDeletion, anchor: .row) { reply in Task { await viewModel.delete(reply) } }
