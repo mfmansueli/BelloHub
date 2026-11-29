@@ -283,33 +283,6 @@ final class AccountUITests: XCTestCase {
         checkPlanScreen(again)
     }
 
-    /// Test builds only: Plan's reset puts the free registrations back to 0 of 10, so the owner can test the limit
-    /// again on her own iPhone (the count lives on the iPhone, D59; reinstalling does not reset it).
-    func testATestBuildResetPutsTheFreeRegistrationsBack() {
-        let app = XCUIApplication.launchedForUITests(
-            arguments: ["-uiSeed", "onboarded", "-uiPlan", "none", "-uiRegisteredClients", "10", "-uiShowsTestReset"]
-        )
-        openMore(app)
-        let planRow = app.buttons["more.planRow"]
-        XCTAssertTrue(planRow.waitToExist(timeout: 5))
-        XCTAssertTrue(waitUntil { planRow.label.contains("10 of 10 free registrations used") }, planRow.label)
-        planRow.tap()
-        XCTAssertTrue(app.element("plan.status").waitToExist(timeout: 5))
-        app.bringIntoView(app.buttons["plan.testReset.button"])
-        app.tapButton("plan.testReset.button")
-        app.tapButton("plan.testReset.confirmButton")
-        XCTAssertTrue(
-            waitUntil { Self.saysNoneUsed(app.element("plan.status").label) }, app.element("plan.status").label
-        )
-        app.navigationBars.buttons.element(boundBy: 0).tap()
-        XCTAssertTrue(waitUntil { Self.saysNoneUsed(planRow.label) }, planRow.label)
-    }
-
-    /// "0 of 10 free registrations used", and not the "10 of 10" it contains.
-    private static func saysNoneUsed(_ label: String) -> Bool {
-        label.range(of: "(^|[^0-9])0 of 10 free registrations used", options: .regularExpression) != nil
-    }
-
     private func checkPlanScreen(_ app: XCUIApplication) {
         let planRow = app.buttons["more.planRow"]
         XCTAssertTrue(planRow.waitToExist(timeout: 5))

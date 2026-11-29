@@ -101,13 +101,6 @@ actor InMemoryClientRecordRepository: ClientRecordRepository {
         ledger.values.sorted { ($0.registeredAt, $0.clientID.uuidString) < ($1.registeredAt, $1.clientID.uuidString) }
     }
 
-    #if DEBUG
-    func clearRegistrationLedger() {
-        ledger.removeAll()
-        changes.notify()
-    }
-    #endif
-
     func healthForms(for clientID: UUID) -> [HealthForm] {
         healthFormsByID.values.filter { $0.clientID == clientID }
             .sorted { ($0.signedAt ?? .distantPast) > ($1.signedAt ?? .distantPast) }

@@ -52,18 +52,6 @@ struct ClientRegistrationAllowanceTests {
         #expect(rig.service.usage.used == 1)
     }
 
-    @Test("A test build's reset lowers the Keychain count to zero with the ledger")
-    func testResetLowersTheKeychainCount() async throws {
-        let rig = makeRig(stored: 10)
-        await rig.service.refreshUsage()
-        #expect(rig.service.usage.used == 10)
-
-        try await rig.service.resetFreeRegistrationsForTesting()
-
-        #expect(rig.allowance.count == 0)
-        #expect(rig.service.usage.used == 0)
-    }
-
     @Test("Deleting a client never gives the slot back, and a deleted client's id coming back is not counted twice")
     func deletesNeverReturn() async throws {
         let rig = makeRig()

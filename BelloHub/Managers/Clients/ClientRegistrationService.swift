@@ -147,9 +147,10 @@ final class ClientRegistrationService: ClientRegistering {
     // MARK: - Test builds
 
     #if DEBUG
-    /// Test builds only, never in Release: puts the free registrations back to 0 of 10 on this iPhone, so the owner can
-    /// try the limit again with the account she already has (2026-11-29). Reinstalling cannot do it, since the count
-    /// lives on this iPhone (D59), so both halves are cleared: the vault ledger and the Keychain count. Her clients stay.
+    /// Test builds only, never in Release: puts the free registrations back to 0 of 10 on this iPhone, so the owner
+    /// can try the limit again with the account she already has (2026-11-29). Reinstalling cannot do it, since the
+    /// count lives on this iPhone (D59), so both halves are cleared: the vault ledger and the Keychain count. Her
+    /// clients stay.
     func resetFreeRegistrationsForTesting() async throws {
         try await openRepository().clearRegistrationLedger()
         // The one place the count goes down: `quota` and `count(newClients:before:)` only ever raise it.

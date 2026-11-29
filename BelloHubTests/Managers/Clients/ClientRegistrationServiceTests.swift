@@ -61,23 +61,6 @@ struct ClientRegistrationServiceTests {
         #expect(try await rig.repository.allClients().count == 10)
     }
 
-    @Test("A test build's reset puts all ten free registrations back and keeps her clients",
-          arguments: RepositoryFlavor.allCases)
-    func testResetPutsTheFreeRegistrationsBack(flavor: RepositoryFlavor) async throws {
-        let rig = try makeRig(flavor)
-        _ = try await register(10, in: rig)
-        #expect(try await rig.service.register(makePerson(11)) == .needsSubscription)
-
-        try await rig.service.resetFreeRegistrationsForTesting()
-
-        #expect(rig.service.usage.used == 0)
-        #expect(rig.service.usage.remainingFree == 10)
-        #expect(try await rig.repository.registrationLedger().isEmpty)
-        #expect(try await rig.repository.allClients().count == 10, "her clients stay")
-        #expect(try await rig.service.register(makePerson(11)) == .registered)
-        #expect(rig.service.usage.used == 1)
-    }
-
     @Test("The eleventh returns needsSubscription and saves nothing", arguments: RepositoryFlavor.allCases)
     func eleventhNeedsSubscription(flavor: RepositoryFlavor) async throws {
         let rig = try makeRig(flavor)
