@@ -61,12 +61,12 @@ struct HeldClientsTextsTests {
         #expect(resolve(HeldClientsTexts.title(count: 3, term: .patient), english).contains("3 new patients"))
     }
 
-    @Test("See request for the one request, See requests for several, the Arabic dual for two")
+    @Test("See request for the one request, See requests for several")
     func seeRequestsByCount() {
         let english = Locale(identifier: "en")
         #expect(resolve(HeldClientsTexts.seeRequests(count: 1), english) == "See request")
         #expect(resolve(HeldClientsTexts.seeRequests(count: 3), english) == "See requests")
         #expect(resolve(HeldClientsTexts.seeRequests(count: 1), Locale(identifier: "pt_BR")) == "Ver pedido")
-        #expect(resolve(HeldClientsTexts.seeRequests(count: 2), Locale(identifier: "ar")) == "عرض الطلبين")
+        #expect(resolve(HeldClientsTexts.seeRequests(count: 2), Locale(identifier: "ar")) == "عرض الطلبات")
     }
 }

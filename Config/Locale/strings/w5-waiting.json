@@ -363,59 +363,36 @@
    "بانتظار موافقتك. مع Bello Hub Pro يمكنك الموافقة على كل الضيوف الجدد."
   ],
   [
+   "home.heldClients.seeRequest",
+   "Home held clients card button when exactly one request waits: opens that request (2.10). Singular of home.heldClients.seeRequests (Apple requires separate keys when the number is not shown). Short, at most about 14 characters.",
+   "See request",
+   "Ver pedido",
+   "Ver pedido",
+   "Ver solicitud",
+   "Ver solicitud",
+   "Vedi richiesta",
+   "Voir la demande",
+   "Anfrage ansehen",
+   "Talebi gör",
+   "Lihat permintaan",
+   "अनुरोध देखें",
+   "عرض الطلب"
+  ],
+  [
    "home.heldClients.seeRequests",
-   "Home card secondary button: opens the waiting booking requests (the one request, or the Alerts list). %lld is how many requests wait (1 or more); it only picks the singular or the plural and is never shown, so no form contains it. Same for every ClientTerm. Short, at most about 14 characters.",
-   {
-    "one": "See request",
-    "other": "See requests"
-   },
-   {
-    "one": "Ver pedido",
-    "other": "Ver pedidos"
-   },
-   {
-    "one": "Ver pedido",
-    "other": "Ver pedidos"
-   },
-   {
-    "one": "Ver solicitud",
-    "other": "Ver solicitudes"
-   },
-   {
-    "one": "Ver solicitud",
-    "other": "Ver solicitudes"
-   },
-   {
-    "one": "Vedi richiesta",
-    "other": "Vedi richieste"
-   },
-   {
-    "one": "Voir la demande",
-    "other": "Voir les demandes"
-   },
-   {
-    "one": "Anfrage ansehen",
-    "other": "Anfragen ansehen"
-   },
-   {
-    "one": "Talebi gör",
-    "other": "Talepleri gör"
-   },
-   {
-    "other": "Lihat permintaan"
-   },
-   {
-    "one": "अनुरोध देखें",
-    "other": "अनुरोध देखें"
-   },
-   {
-    "zero": "عرض الطلبات",
-    "one": "عرض الطلب",
-    "two": "عرض الطلبين",
-    "few": "عرض الطلبات",
-    "many": "عرض الطلبات",
-    "other": "عرض الطلبات"
-   }
+   "Home held clients card button when several requests wait: opens Alerts with the requests. Plural of home.heldClients.seeRequest (separate keys: the number is not shown). Short, at most about 14 characters.",
+   "See requests",
+   "Ver pedidos",
+   "Ver pedidos",
+   "Ver solicitudes",
+   "Ver solicitudes",
+   "Vedi richieste",
+   "Voir les demandes",
+   "Anfragen ansehen",
+   "Talepleri gör",
+   "Lihat permintaan",
+   "अनुरोध देखें",
+   "عرض الطلبات"
   ],
   [
    "plan.registrations.held",

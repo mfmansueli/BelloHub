@@ -123,12 +123,10 @@ enum HeldClientsTexts {
         }
     }
 
-    /// "See request" when the card opens the one request, "See requests" when it opens Alerts. The count only picks the
-    /// form and no form shows it, so the English draft cannot be the catalog's words ("See requests") as check-strings
-    /// asks of a literal default: the draft is kept apart for that reason.
+    /// "See request" when the card opens the one request, "See requests" when it opens Alerts. Two keys, not a plural:
+    /// the number is not shown, and a String Catalog plural must show it (Xcode refuses the build).
     static func seeRequests(count: Int) -> LocalizedStringResource {
-        let draft: String.LocalizationValue = "See \(count) requests"
-        return LocalizedStringResource("home.heldClients.seeRequests", defaultValue: draft)
+        count == 1 ? "home.heldClients.seeRequest" : "home.heldClients.seeRequests"
     }
 
     /// The 2.10 notice's title when approving a new client needs the plan.
