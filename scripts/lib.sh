@@ -238,7 +238,7 @@ run_xcodebuild() {
         if [[ "$size" != "$last_size" ]]; then
             last_size="$size"
             idle_since=$SECONDS
-        elif (( SECONDS - idle_since >= 30 )) && test_run_finished "$LAST_LOG"; then
+        elif (( SECONDS - idle_since >= $(idle_limit "$LAST_LOG") )) && test_run_finished "$LAST_LOG"; then
             hung=1
             kill "$build_pid" 2>/dev/null || true
             break
@@ -272,6 +272,18 @@ run_xcodebuild() {
 }
 
 # test_run_finished <log>: true when Swift Testing or XCTest has printed its final summary.
+# idle_limit <log>: how long a quiet log means a finished run is hanging. XCTest prints "Selected tests passed" before
+# Swift Testing starts, so while Swift Testing tests are still running (started, no "Test run with" line) the quiet can
+# be a long silent test (a snapshot sweep draws for 30 s and more under load; SNAP-1) and gets 5 minutes, which still
+# stops a stuck await (QA-01).
+idle_limit() {
+    if grep -q "◇ Test run started" "$1" && ! grep -qE "(✔|✘) Test run with [0-9]+ tests?" "$1"; then
+        echo 300
+    else
+        echo 30
+    fi
+}
+
 test_run_finished() {
     grep -qE "^(✔|✘) Test run with [0-9]+ tests?|^Test Suite '(All|Selected) tests' (passed|failed)" "$1"
 }

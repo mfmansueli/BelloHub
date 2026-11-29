@@ -85,3 +85,7 @@ Wave 5 Plan card (2026-11-29, branch flow/w5-plancard, owner-approved canvas opt
   request is held) and Plan's hero caption ("2 new clients waiting for approval · R$ 240"). Tests: HeldNewClients,
   RegistrationNudge (held dismissals), PlanAllowance, HeldClientsUITests, PlanFitsUITests (held caption, en and de).
   Left: the cards say "client" whatever term she chose in onboarding (same as bookingRequest.reason.planNeeded.*).
+  SNAP-1 fixes in the same branch: tile prices stay on one line (shrink to 70 %), the saving tab shrinks instead of
+  being cut and has room between stacked tiles, the hero's ring goes under the words from xxxLarge and its title is
+  the smaller serif at AX sizes (fr "d'abonnement"); held card and caption swept in all 14 localizations
+  (`HomeCardsSnapshotTests.heldClients`, `PlanSnapshotTests.hero`), no known issues left.
