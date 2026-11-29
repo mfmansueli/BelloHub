@@ -27,12 +27,12 @@ struct AddOnsContentView: View {
             .navigationTitle(Text("addOns.title"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                // One group, with Edit inside it: a toolbar item that comes and goes before + (an `if` in the toolbar
-                // builder) left + as an empty glass circle on iOS 26 (seen 2026-11-29 on the empty list).
-                ToolbarItemGroup(placement: .primaryAction) {
-                    if viewModel.addOns.count > 1 {
+                if viewModel.addOns.count > 1 {
+                    ToolbarItem(placement: .topBarTrailing) {
                         EditButton().accessibilityIdentifier("addOns.editButton")
                     }
+                }
+                ToolbarItem(placement: .primaryAction) {
                     Button { editor = .add } label: { Image(icon: .plus) }
                         .accessibilityLabel(Text("addOns.new"))
                         // Voice Control: the name as VoiceOver says it, then the short word she is likely to say (P4).
