@@ -12,8 +12,8 @@ extension XCUIApplication {
     ]
 
     /// The edges ("leading", "trailing") where a strip of another color than `Palette.bg` runs down most of the
-    /// screen's body, from below the navigation bar (or `top`) to above the bottom bars: the sheet's grey beside a narrower
-    /// column (SHEET-1, the owner's case: about 30 pt of one flat grey down the whole body). A row counts when the
+    /// screen's body, from below the navigation bar (or `top`) to above the bottom bars: the sheet's grey beside a
+    /// narrower column (SHEET-1, the owner's case: about 30 pt of one flat grey down the whole body). A row counts when the
     /// edge is not `Palette.bg` and stays one flat color over 9 pt inward; a card's shadow reaching the edge in light
     /// fades across that width, so it does not count. `inset` moves the columns in from the screen's edges: a sheet
     /// at a partial height floats a little inside them.

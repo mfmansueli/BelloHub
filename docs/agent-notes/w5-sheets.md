@@ -70,4 +70,18 @@ own system grey showed beside it. The spreadsheet fixture of the UI tests always
 | ExportRecord:40, PhotoViewer:49 (share sheet), SafariView:47, ConsentRecordSheet:73 (scanner) | System screens | system UI, keeps the system background | - | `systemSheet` / `systemFullScreenCover` |
 | Pushed screens: the 16 More rows, client profile, health, record history, appointment, booking request, follow-ups | Screens with a scroll view or a bottom bar | sweep push-* | no | (S where they use StaggeredStack) |
 
-RESULTS_PLACEHOLDER
+## Results (2026-11-29)
+
+| Run | Screens checked | Strips | Notes |
+|---|---|---|---|
+| Before the fix, iPhone 17, dark (`sheet-sweep-before/`) | 68 (+3 paths fixed afterwards, 1 photo cover not read) | **1**: import result with nothing under the title | the owner's case; every other screen was one surface |
+| After, iPhone 17, dark + light (`sheet-sweep-after/`, 78 entries x 2) | 152 (+4 photo covers not read) | **0** | `SheetSurfaceAuditUITests` 1/1 |
+| After, iPhone SE density ("Cue v10 iPhone SE", 750x1334), dark + light (`sheet-sweep-se/`) | 30 | **0** | app uninstalled, simulator shut down |
+
+Also: `ImportClientsUITests` 3/3, `ContactsImportUITests`, `MoreUITests`, `SuggestTimeUITests`, `SessionExpiredUITests`,
+`PublishUITests`, `AvatarFramingUITests` 19/19 (+1 device-only skip); Fast 3843/3843; `check-ui-patterns.sh` clean.
+
+Lessons for the sweep itself: a sheet's content exists while the sheet still slides up (the shot now waits for the
+ready element to keep its place), partial-height sheets float inside the screen's edges (read inside them), and in
+light a card's shadow reaches the edges (a strip is a flat band, a shadow fades).
+
