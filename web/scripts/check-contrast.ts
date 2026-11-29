@@ -78,7 +78,8 @@ const PAIRS: readonly Pair[] = [
   { role: 'ui', foreground: 'sage', background: 'surface', why: 'success graphics' },
   { role: 'ui', foreground: 'selectionInk', background: 'surface', why: 'selected radio, option outline, chip and slot ring' },
   { role: 'ui', foreground: 'selectionInk', background: 'bg', why: 'selected day ring on the page' },
-  { role: 'ui', foreground: 'action', background: 'bg', why: 'filled progress segments' },
+  { role: 'ui', foreground: 'action', background: 'bg', why: 'filled progress segments; the brand mark "b" in the footer (D119)' },
+  { role: 'ui', foreground: 'sage', background: 'bg', why: 'the brand mark relief in the footer (D119)' },
 ];
 
 interface Result {

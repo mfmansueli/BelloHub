@@ -59,6 +59,7 @@ Taps from her page / her link: 0 / -
 |---|---|---|---|---|
 | Bar "Book appointment" (`:43`) | Bk-2 | yes | ✅ | |
 | Her circle (hero) | read only | yes | 🔧 WEB-1 | Her own avatar photo when she publishes it from the app (D109, switch in Booking page settings, on by default); else her initials |
+| Name lines (hero `h1` + `hero-subtitle`) | read only | yes | 🔧 WEB-2 | D119: her business name is the title and her name the line under it; without a business name her name alone; tab title in the same order (`app/booking/identity.ts`); long words stay whole down to 72 % (`useFitTitle`); e2e `identity.spec.ts` |
 | Service row (`:105-121`) | Bk-2 with that service preselected | yes | ✅ | Disabled while paused, with no explanation on the row |
 | Bar "Message {name} on WhatsApp" when paused | `wa.me` | yes | 🔧 5f9e935 | Shown with her published number (1a7e0100); without one, the calm no-number line (WEB-01) |
 | Credentials (`:86`, sheet `:150`) | sheet | yes | ✅ | |
@@ -304,7 +305,7 @@ Friction: none left: in the app the request card leads to that client's Export o
 | `/legal/terms`, `/legal/privacy` | the terms and the privacy policy | yes | 🔧 bfcc9d79 | The first store drafts' addresses keep working |
 | `/impressum` | `legal/impressum/de` (DDG § 5, ECG § 5, MedienG § 25): operator, full postal address, e-mail | yes | 🔧 w5-imp 73c1a941 | German only; on another language's page the text is marked `lang="de"`; linked from the brand line and `info-links` on German pages; e2e `info-pages.spec.ts` (de footer, axe) |
 | Links between the pages (`info-links`), also on the landing page | the other three pages | yes | 🔧 bfcc9d79 | e2e `info-pages.spec.ts` (axe en and ar, 320 px, links) |
-| Booking pages' footer (brand line) | `/accessibility`, and `/impressum` on German pages | yes | 🔧 c4889617, w5-imp 73c1a941 | `footer-accessibility`, `footer-impressum` (`components/Layout.tsx`) |
+| Booking pages' footer (brand line) | `/accessibility`, and `/impressum` on German pages | yes | 🔧 c4889617, w5-imp 73c1a941 | `footer-accessibility`, `footer-impressum` (`components/Layout.tsx`); the mark is the app icon's "b" with no tile (WEB-2, D119; it rendered on a black square before), e2e `identity.spec.ts` |
 
 ### Whole-page states  (`app/TokenLayout.tsx`, `components/Feedback.tsx`, `app/App.tsx`)
 | State | What the client sees | Way out | Status |

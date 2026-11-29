@@ -101,6 +101,12 @@ summary { min-block-size: 44px; padding-block: 11px; box-sizing: border-box; cur
 .brand-head { display: flex; align-items: center; gap: var(--space-row); font-weight: 600; font-size: var(--fs-callout); }
 .hero-head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; }
 .hero-head .lead { max-inline-size: 310px; }
+/* D119: her business name or her own name can be one long word (German compounds): useFitTitle steps the size down
+   until the longest word fits (to 72 %), and only a word longer than that breaks inside the column. No automatic
+   hyphenation: the page's dictionary is not the name's language (pt-BR split "Schö-nheits"). */
+.hero-head .title, .hero-head .lead { max-inline-size: min(100%, 310px); overflow-wrap: anywhere; }
+.hero-head .title { max-inline-size: 100%; font-size: calc(var(--fs-screen-title) * var(--fit-scale, 1)); }
+.hero-head .hero-sub { font-size: calc(var(--fs-body) * var(--fit-scale, 1)); }
 /* D116: her city, or that she visits clients at home, under her name. */
 .hero-head .hero-place { display: flex; align-items: center; justify-content: center; gap: var(--space-xs); max-inline-size: 310px; }
 .hero-place .icon { inline-size: 16px; block-size: 16px; }
@@ -109,9 +115,10 @@ summary { min-block-size: 44px; padding-block: 11px; box-sizing: border-box; cur
 .by { flex-wrap: wrap; }
 /* 44 px tall like every other control (interaction.spec): the brand line is not a sentence, so the inline exemption does not apply. */
 .by-link { color: var(--ink-2); text-decoration: underline; text-underline-offset: 2px; min-block-size: 44px; display: inline-flex; align-items: center; }
-.bm-bg { fill: var(--brand-mark); }
-.bm-fg { stroke: var(--ivory); }
-.bm-dot { fill: var(--rose); }
+/* The mark has no tile (D119): the "b" in the action orange, its relief in sage, both at least 3:1 on the page
+   (check-contrast.ts). */
+.bm-front { fill: var(--action); }
+.bm-relief { fill: var(--sage); }
 
 /* Form fields */
 .field { display: block; }
@@ -329,5 +336,7 @@ dialog.sheet::backdrop { background: rgba(46, 51, 41, 0.38); -webkit-backdrop-fi
   /* Forced colours repaint the border in one system colour, so a focused field gets the system outline instead. */
   .input:focus, .textarea:focus, .select:focus { outline: 2px solid Highlight; outline-offset: -2px; }
   :focus-visible, .option:has(input:focus-visible), .segmented input:focus-visible + span { outline-color: Highlight; }
+  /* One silhouette in the text colour: the letter stays readable on any forced background. */
   .brand-mark { forced-color-adjust: none; }
+  .bm-front, .bm-relief { fill: CanvasText; }
 }
