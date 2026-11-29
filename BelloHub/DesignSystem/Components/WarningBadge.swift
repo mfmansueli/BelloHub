@@ -13,7 +13,7 @@ struct WarningBadge: ViewModifier {
     let icon: Icon
     let isShown: Bool
 
-    private static let overhang: CGFloat = 6
+    nonisolated private static let overhang: CGFloat = 6
 
     func body(content: Content) -> some View {
         content.overlay(alignment: .topTrailing) {

@@ -74,7 +74,8 @@ final class HomeUITests: XCTestCase {
         let registerVisit = app.buttons["home.quick.registerVisit"]
         XCTAssertTrue(next.waitToExist(timeout: 10), "the next visit is not on Home")
         XCTAssertTrue(newAppointment.waitToExist(timeout: 5))
-        XCTAssertGreaterThanOrEqual(newAppointment.frame.minY, next.frame.maxY, "the starts are not under the visit")
+        let open = app.buttons["home.next.open"]
+        XCTAssertGreaterThan(newAppointment.frame.minY, open.frame.maxY, "the starts are not under the next visit")
         XCTAssertEqual(newAppointment.frame.minY, registerVisit.frame.minY, accuracy: 1, "the starts are not one row")
         if !newAppointment.isHittable { app.swipeUp() }
         XCTAssertTrue(newAppointment.isHittable, "New appointment is not within one swipe")

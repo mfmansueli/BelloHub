@@ -98,11 +98,13 @@ struct HomeCardsSnapshotTests {
     @Test("The next visit card fits in every language, theme, text size and width, today and on another day")
     func nextVisit() async {
         await ComponentSnapshot("HomeNextVisitCard")
+            // The hero's glow drifts with time: still, as under UI testing, so the drawing with and without its texts
+            // differ only by the texts (the harness tells the tile labels' hidden word copies from drawn words so).
             .state("today, running late") { context in
-                Self.nextVisitCard(daysFromNow: 0, context)
+                Self.nextVisitCard(daysFromNow: 0, context).environment(\.isMotionDisabled, true)
             }
             .state("another day") { context in
-                Self.nextVisitCard(daysFromNow: 3, context)
+                Self.nextVisitCard(daysFromNow: 3, context).environment(\.isMotionDisabled, true)
             }
             .sweep()
     }
