@@ -34,9 +34,10 @@ struct PagedScroller<ID: Hashable, Page: View>: View {
 
     /// Whether a swipe (or a glide to a page) is under way: the page at rest is put right only while nothing moves.
     @State private var isScrolling = false
-    /// How many times in a row the page at rest was put right, so a scroll view that cannot get there is not asked
-    /// forever.
+    /// How many times the page at rest was put right, so a scroll view that cannot get there is not asked forever.
     @State private var corrections = 0
+    /// True once the page asked for has been seen at rest: from then on only a swipe moves the pages.
+    @State private var hasShownPosition = false
 
     var body: some View {
         ScrollView(.horizontal) {
@@ -56,17 +57,22 @@ struct PagedScroller<ID: Hashable, Page: View>: View {
         .scrollIndicators(.hidden)
         .onScrollPhaseChange { _, phase in
             isScrolling = phase != .idle
-            if isScrolling { corrections = 0 }
             guard phase == .idle, let position else { return }
             onSettle(position)
         }
-        // At launch the lazy stack now and then came to rest a year away from `position` (skeleton pages under a
-        // loaded day, about one launch in eight on the iPhone SE), with no scroll to report it. When the page at rest
-        // is not the one asked for, the position is given again, and the scroll view goes there. Not through a
-        // ScrollViewReader: with one around this scroll view the toolbar's ⋯ menu stopped answering a tap on its rows.
+        // When it first appears, the lazy stack now and then came to rest a year away from `position` (skeleton
+        // pages under a loaded day, about one launch in eight on the iPhone SE), with no scroll to report it. Until
+        // the page asked for has been seen, a page at rest that is not it gets the position again, and the scroll
+        // view goes there. Only until then: a correction later on (a long press lifting a visit into its menu
+        // changes what is visible) cancelled the menu and opened the visit instead. Not through a ScrollViewReader:
+        // with one around this scroll view the toolbar's ⋯ menu stopped answering a tap on its rows.
         .onScrollTargetVisibilityChange(idType: ID.self, threshold: 0.5) { shown in
-            guard !isScrolling, corrections < 3, let wanted = position, !shown.isEmpty, !shown.contains(wanted)
-            else { return }
+            guard !hasShownPosition, let wanted = position, !shown.isEmpty else { return }
+            if shown.contains(wanted) {
+                hasShownPosition = true
+                return
+            }
+            guard !isScrolling, corrections < 3 else { return }
             corrections += 1
             position = nil
             Task { position = wanted }

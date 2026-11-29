@@ -161,9 +161,11 @@ extension XCUIApplication {
 
     /// Scrolls the day until the whole visit lies between the pinned header and the lower quarter of the screen. The
     /// day view opens one hour before now, so late in the day a morning visit sits under the header, where it still
-    /// reports `isHittable` but a long press lands on the week strip (found at 18:50 São Paulo, 2026-10-11).
+    /// reports `isHittable` but a long press lands on the week strip (found at 18:50 São Paulo, 2026-10-11). Sixteen
+    /// drags at most: at the largest text Saturday's visit sits at the end of the week list, eight drags down, and
+    /// the month's own line (D118) took a ninth, so the press landed short of the menu and opened the visit.
     @MainActor
-    func bringClearOfCalendarHeader(_ element: XCUIElement, attempts: Int = 8) {
+    func bringClearOfCalendarHeader(_ element: XCUIElement, attempts: Int = 16) {
         let window = windows.firstMatch.frame
         let lowest = window.minY + window.height * 0.75
         for _ in 0..<attempts {

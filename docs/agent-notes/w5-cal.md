@@ -67,6 +67,11 @@ flow/w5-anchor and flow/w5-busy (their work was not redone). Nothing pushed, mer
 - "Free all day" sat in the middle of nine hours, under the tab bar; now at the block's top.
 - English with AM/PM: the day's line broke inside a stretch ("12:00 PM–" / "6:00 PM"); word joiners keep each
   stretch whole.
+- The pager's correction runs only until the page asked for has been seen once (a later one could fire while a
+  visit lifts into its menu). Probe after it: 32 SE launches, no miss.
+- CalendarAuditUITests at the largest size: the month's own line made Saturday's visit one drag further down the
+  week list, and the header-clearance helper gave up after eight drags, so the press opened the visit instead of its
+  menu. The helper now drags up to sixteen times (the app was right: a visible row shows its menu).
 
 - Review tool: menus and popovers close with a tap low on the screen (at the largest text the menu covered the title);
   a shot after a swipe waits for the page to rest.
