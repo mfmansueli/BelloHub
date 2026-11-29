@@ -119,7 +119,7 @@
   ],
   [
    "plan.registrations.held",
-   "Plan hero caption next to the empty ring of free registrations (all 10 used, no plan) when new clients who booked online wait for her approval (D61). %1$lld is how many new clients (plural variants), %2$@ the summed price of their visits, already formatted (\"R$ 240\"). EVERY plural variant must contain both %1$lld and %2$@. Must fit at most 2 lines of about 30 characters (the screen must fit an iPhone SE with no scrolling). ar zero/one/two use the label form (عدد العملاء الجدد …: %1$lld) so the number still shows; the app isolates %2$@ itself (BidiIsolate.wrap), so a Latin price such as \"R$ 240\" keeps its order in RTL; no marks in the strings.",
+   "Plan hero caption next to the empty ring of free registrations (all 10 used, no plan) when new clients who booked online wait for her approval (D61). %1$lld is how many new clients (plural variants), %2$@ the summed price of their visits, already formatted (\"R$ 240\"). EVERY plural variant must contain both %1$lld and %2$@. Must fit at most 2 lines of about 30 characters (the screen must fit an iPhone SE with no scrolling). ar zero/one/two use the label form (عملاء جدد بانتظار الموافقة: %1$lld) so the number still shows; ar joins the price with \"، بقيمة\" instead of \" · \", which next to Arabic-Indic digits reads as a zero; the app isolates %2$@ itself (no bidi marks in the string).",
    {
     "one": "%1$lld new client waiting for approval · %2$@",
     "other": "%1$lld new clients waiting for approval · %2$@"
@@ -164,12 +164,12 @@
     "other": "%1$lld नए क्लाइंट मंज़ूरी के इंतज़ार में · %2$@"
    },
    {
-    "zero": "عدد العملاء الجدد بانتظار الموافقة: %1$lld · %2$@",
-    "one": "عدد العملاء الجدد بانتظار الموافقة: %1$lld · %2$@",
-    "two": "عدد العملاء الجدد بانتظار الموافقة: %1$lld · %2$@",
-    "few": "%1$lld عملاء جدد بانتظار الموافقة · %2$@",
-    "many": "%1$lld عميلًا جديدًا بانتظار الموافقة · %2$@",
-    "other": "%1$lld عميل جديد بانتظار الموافقة · %2$@"
+    "zero": "عملاء جدد بانتظار الموافقة: %1$lld، بقيمة %2$@",
+    "one": "عملاء جدد بانتظار الموافقة: %1$lld، بقيمة %2$@",
+    "two": "عملاء جدد بانتظار الموافقة: %1$lld، بقيمة %2$@",
+    "few": "%1$lld عملاء جدد بانتظار الموافقة، بقيمة %2$@",
+    "many": "%1$lld عميلًا جديدًا بانتظار الموافقة، بقيمة %2$@",
+    "other": "%1$lld عميل جديد بانتظار الموافقة، بقيمة %2$@"
    }
   ],
   [

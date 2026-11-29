@@ -33,18 +33,20 @@ struct HomeHeldClientsCard: View {
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
-            // Home's one primary action is "New appointment": the card keeps the registration card's styles.
+            // Home's one primary action is "New appointment": the card keeps the registration card's styles, the plan
+            // first and full width, the two quieter ways out side by side under it (a third button alone on its row
+            // left a band of empty card, w5-waiting screenshots).
+            Button(action: onSeePlans) { Text("registration.nudge.seePlans").frame(maxWidth: .infinity) }
+                .buttonStyle(.belloSecondary)
+                .accessibilityIdentifier("home.heldClientsCard.plansButton")
             FittingRow(fillsWidth: true) {
-                Button(action: onSeePlans) { Text("registration.nudge.seePlans").frame(maxWidth: .infinity) }
-                    .buttonStyle(.belloSecondary)
-                    .accessibilityIdentifier("home.heldClientsCard.plansButton")
                 Button(action: onSeeRequests) { Text("home.heldClients.seeRequests").frame(maxWidth: .infinity) }
                     .buttonStyle(.belloTertiary)
                     .accessibilityIdentifier("home.heldClientsCard.requestsButton")
+                Button(action: onDismiss) { Text("registration.nudge.notNow").frame(maxWidth: .infinity) }
+                    .buttonStyle(.belloTertiary)
+                    .accessibilityIdentifier("home.heldClientsCard.dismissButton")
             }
-            Button(action: onDismiss) { Text("registration.nudge.notNow").frame(maxWidth: .infinity) }
-                .buttonStyle(.belloTertiary)
-                .accessibilityIdentifier("home.heldClientsCard.dismissButton")
         }
         .padding(Spacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)

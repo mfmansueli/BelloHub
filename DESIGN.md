@@ -1940,9 +1940,9 @@ states, Personalization has an empty line per list and an error alert for a dupl
 - **New clients waiting for the plan (D61, owner 2026-11-29)**: once all free registrations are used and new clients
   who booked online wait for her approval, Home's card is `HomeHeldClientsCard` (`home.heldClientsCard`) in the place
   of the used-up card: the count as its title (`home.heldClients.title`, plural), what the visits are worth in her
-  currency (`home.heldClients.message.value`; `.message` with no known price), See plans (`.belloSecondary`, opens
-  Plan), See requests (`.belloTertiary`: the one request, or Alerts) and Not now (`.belloTertiary`, full width under
-  them). Not now keeps it away until a request that was not there arrives; the used-up card does not step in. The
+  currency (`home.heldClients.message.value`; `.message` with no known price), See plans (`.belloSecondary`, full width, opens
+  Plan), then See requests (`.belloTertiary`: the one request, or Alerts) and Not now (`.belloTertiary`) side by side
+  under it (stacked when a label does not fit). Not now keeps it away until a request that was not there arrives; the used-up card does not step in. The
   count and the sum come from one pure rule (`HeldNewClients`); never a client's name. Same card surface and text
   tokens as the registration card (`ink` / `ink2` on `belloCard`), so no new contrast pair.
 - **Check-ins (FT-10)**: Mark as handled asks first (confirmation dialog): Keep in the record, Delete without keeping
