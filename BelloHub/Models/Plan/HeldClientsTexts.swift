@@ -38,8 +38,10 @@ enum HeldClientsTexts {
         case .client:
             LocalizedStringResource(
                 "home.heldClients.message.value",
-                defaultValue:
-                    "\(value) in visits waiting for your approval. With Bello Hub Pro, you can approve every new client."
+                defaultValue: """
+                \(value) in visits waiting for your approval. With Bello Hub Pro, you can approve every new \
+                client.
+                """
             )
         case .patient:
             LocalizedStringResource(
