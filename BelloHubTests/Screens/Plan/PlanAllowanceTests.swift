@@ -9,6 +9,8 @@ import Testing
 
 @Suite("PlanAllowance")
 struct PlanAllowanceTests {
+    private let locale = Locale(identifier: "pt_BR")
+
     private func makeUsage(_ used: Int, plan: Bool = false) -> RegistrationUsage {
         RegistrationUsage(quota: RegistrationQuota(ledgerCount: used, hasActivePlan: plan))
     }
@@ -25,7 +27,7 @@ struct PlanAllowanceTests {
         #expect(allowance.remaining == 10 && allowance.limit == 10)
         #expect(allowance.fraction == 1)
         #expect(allowance.caption == .unused)
-        #expect(allowance.captionText.key == "plan.registrations.unused")
+        #expect(allowance.captionText(locale: locale).key == "plan.registrations.unused")
     }
 
     @Test("Some used: the ring shows what is left", arguments: [(1, 9), (4, 6), (9, 1)])
@@ -34,7 +36,7 @@ struct PlanAllowanceTests {
         #expect(allowance.remaining == left)
         #expect(abs(allowance.fraction - Double(left) / 10) < 0.000_1)
         #expect(allowance.caption == .left)
-        #expect(allowance.captionText.key == "plan.registrations.left")
+        #expect(allowance.captionText(locale: locale).key == "plan.registrations.left")
     }
 
     @Test("All used, or more (registered before the limit existed): an empty ring and 'you've used all'")
@@ -43,7 +45,7 @@ struct PlanAllowanceTests {
             let allowance = try #require(makeAllowance(used))
             #expect(allowance.remaining == 0 && allowance.fraction == 0)
             #expect(allowance.caption == .usedUp)
-            #expect(allowance.captionText.key == "plan.registrations.usedUp")
+            #expect(allowance.captionText(locale: locale).key == "plan.registrations.usedUp")
         }
     }
 
@@ -64,5 +66,37 @@ struct PlanAllowanceTests {
         for state in states {
             #expect(makeAllowance(4, state: state) == nil, "\(state)")
         }
+    }
+
+    // MARK: - Held new clients (D61)
+
+    private func makeHeld(value: Decimal?) -> HeldNewClients {
+        HeldNewClients(requestIDs: ["req-1", "req-2"], count: 2, value: value, currencyCode: "BRL")
+    }
+
+    @Test("All used with new clients waiting: the caption says how many and what they are worth")
+    func heldWithValue() throws {
+        let held = makeHeld(value: 240)
+        let allowance = try #require(PlanAllowance(usage: makeUsage(10), state: .none, mode: .plan, held: held))
+        #expect(allowance.caption == .held(held))
+        let caption = allowance.captionText(locale: locale)
+        #expect(caption.key == "plan.registrations.held")
+        #expect(String(localized: caption).contains("240"))
+    }
+
+    @Test("Waiting clients with no price known: the caption has the count and no value")
+    func heldWithoutValue() throws {
+        let allowance = try #require(
+            PlanAllowance(usage: makeUsage(10), state: .none, mode: .plan, held: makeHeld(value: nil))
+        )
+        #expect(allowance.captionText(locale: locale).key == "plan.registrations.held.noValue")
+    }
+
+    @Test("Free registrations still left: the held clients never replace the count")
+    func heldNeedsAllUsed() throws {
+        let allowance = try #require(
+            PlanAllowance(usage: makeUsage(9), state: .none, mode: .plan, held: makeHeld(value: 240))
+        )
+        #expect(allowance.caption == .left)
     }
 }

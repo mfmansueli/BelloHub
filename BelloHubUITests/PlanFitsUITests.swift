@@ -35,6 +35,23 @@ final class PlanFitsUITests: XCTestCase {
         }
     }
 
+    /// D61: with new clients waiting for the plan the caption is the longest one; it still fits, in English and German.
+    func testPlanFitsWithClientsWaiting() {
+        for locale in ["en", "de"] {
+            let app = XCUIApplication.launchedForUITests(locale: locale, arguments: [
+                "-uiSeed", "onboarded", "-uiInbox", "newClientHeld", "-uiRegisteredClients", "10", "-uiPlan", "none"
+            ])
+            XCTAssertTrue(app.element("home.heldClientsCard").waitToExist(timeout: 10), "the inbox did not sync")
+            app.openMoreRow("more.planRow")
+            let status = app.element("plan.status")
+            XCTAssertTrue(waitUntil { status.label.contains("240") }, "\(locale): \(status.label)")
+            XCTAssertTrue(app.buttons["plan.choice.yearly"].waitToExist(timeout: 5), "the offers")
+            assertFits(app, "held \(locale)")
+            keepScreenshot(app, named: "plan-held-\(locale)")
+            app.terminate()
+        }
+    }
+
     func testPlanFitsInGerman() {
         let app = openPlan(locale: "de", used: 4)
         assertFits(app, "de")

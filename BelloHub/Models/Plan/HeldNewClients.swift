@@ -64,8 +64,11 @@ struct HeldNewClients: Equatable, Sendable {
     /// The one request when there is only one, for "See requests"; nil sends her to the list.
     var singleRequestID: String? { requestIDs.count == 1 ? requestIDs.first : nil }
 
-    /// "R$ 240" in her currency and the reader's number style; nil with no value.
+    /// "R$ 240" in her currency and the reader's number style, isolated so it keeps its order inside Arabic text
+    /// (docs/07 section 2.5); nil with no value.
     func valueText(locale: Locale) -> String? {
-        value.map { Formatters(locale: locale, timeZone: .gmt, currencyCode: currencyCode).moneyTotal($0) }
+        value.map { amount in
+            BidiIsolate.wrap(Formatters(locale: locale, timeZone: .gmt, currencyCode: currencyCode).moneyTotal(amount))
+        }
     }
 }

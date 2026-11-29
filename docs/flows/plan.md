@@ -78,3 +78,10 @@ Wave 5 Plan card (2026-11-29, branch flow/w5-plancard, owner-approved canvas opt
   of links (Restore purchases, Terms, Privacy). `RegistrationUsage.isKnown`: a read 0 shows the full ring; More's
   plan row keeps "No plan yet" until the first registration. Tests: PlanAllowance, PlanLayout, ShineBand, CountRing,
   RegistrationUsage, Plan/Shine/Hero contrast, PlanFitsUITests.
+- w5-waiting (2026-11-29, branch flow/w5-waiting, owner-approved): the money waiting for the plan made visible (D61).
+  `HeldNewClients` (one pure rule: new phones, free registrations used, no plan, plan known; value = the requested
+  services' catalog prices in her currency, "from" counts its base, a guest adds the service again, add-ons left out)
+  feeds Home's `HomeHeldClientsCard` (in the place of the used-up card; See plans, See requests, Not now until a new
+  request is held) and Plan's hero caption ("2 new clients waiting for approval · R$ 240"). Tests: HeldNewClients,
+  RegistrationNudge (held dismissals), PlanAllowance, HeldClientsUITests, PlanFitsUITests (held caption, en and de).
+  Left: the cards say "client" whatever term she chose in onboarding (same as bookingRequest.reason.planNeeded.*).

@@ -767,7 +767,10 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   bar and the tab bar of an iPhone 17 at the default text size, in every language (de the longest), and in the paywall
   sheet; larger text sizes scroll. Top to bottom: no intro; the hero (`PlanHero`: "★ Bello Hub Pro", her status,
   one caption line and, without a plan, the `CountRing` of free registrations left: full with 10 left, partial,
-  empty with a dimmed 0; captions `plan.registrations.unused` / `.left` / `.usedUp`; with a plan, grace, payment
+  empty with a dimmed 0; captions `plan.registrations.unused` / `.left` / `.usedUp`, and once new clients who
+  booked online wait for the plan (D61, `HeldNewClients`) `plan.registrations.held` ("2 new clients waiting for
+  approval · R$ 240"; `.held.noValue` when no requested service has a price) in place of `.usedUp`, same two-line
+  limit, measured by PlanFitsUITests in en and de; with a plan, grace, payment
   issue, refund or while checking, today's words and no ring); its effect is the living surface (the mist) and the ring
   drawing in; it does not shine. Then the five included lines (sage check, one line each, no card, no title); Monthly
   and Yearly side by side (`PlanPeriodChoice`, `PlanPeriodTile`: name, the store's price, "a month"/"a year"; the
@@ -1934,6 +1937,14 @@ states, Personalization has an empty line per list and an error alert for a dupl
   (`HomeRegistrationCard`, `home.registrationCard`) when 3 or fewer are left ("2 free registrations left") and when
   all are used, with See plans (`.belloSecondary`) and Not now. Not now puts it away for that count; the used-up card
   comes back after 30 days. Both open Plan as a sheet. Nothing shows with a plan or before the plan is known.
+- **New clients waiting for the plan (D61, owner 2026-11-29)**: once all free registrations are used and new clients
+  who booked online wait for her approval, Home's card is `HomeHeldClientsCard` (`home.heldClientsCard`) in the place
+  of the used-up card: the count as its title (`home.heldClients.title`, plural), what the visits are worth in her
+  currency (`home.heldClients.message.value`; `.message` with no known price), See plans (`.belloSecondary`, opens
+  Plan), See requests (`.belloTertiary`: the one request, or Alerts) and Not now (`.belloTertiary`, full width under
+  them). Not now keeps it away until a request that was not there arrives; the used-up card does not step in. The
+  count and the sum come from one pure rule (`HeldNewClients`); never a client's name. Same card surface and text
+  tokens as the registration card (`ink` / `ink2` on `belloCard`), so no new contrast pair.
 - **Check-ins (FT-10)**: Mark as handled asks first (confirmation dialog): Keep in the record, Delete without keeping
   (destructive) or Cancel; with no client, Delete. Kept, the check-in is listed in the record's History
   (`ClientCheckinsCard`, `clientRecord.history.checkins`) with its date, feeling and the client's words; the photo is

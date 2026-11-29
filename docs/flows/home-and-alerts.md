@@ -27,6 +27,7 @@ Taps from Home: 0.
 |---|---|---|---|---|
 | New appointment | 3.1 (`HomeContentView.swift:72`) | yes | ✅ | daily-work.md 3.1 |
 | Register visit | client picker → visit form (`:78`) | yes | 🔧 49baca1 | The hero glow no longer takes the taps |
+| New clients waiting card (D61, w5-waiting): See plans / See requests / Not now | Plan sheet / the one request (2.10) or Alerts / away until a new held request | yes | 🔧 w5-waiting | All free registrations used and no plan: "2 new clients want to book", "R$ 240 in visits waiting for your approval" (`HeldNewClients`, never a name), in the place of the used-up card |
 | Avatar | Quick access sheet: profile, booking-link card (Copy, Share, Go online, Choose an address), 8 settings rows, Lock now, All settings | yes | ✅ | While the page is not live, the Home card "Put my page online" leads there too (HOME-01, dddcdb95) |
 | Sync banner | what has not reached the server | informs | 🔧 4abd555 | |
 | Time-zone notice | use the phone zone / keep / Language and region | yes | ✅ | 🔧 a13554ed: Language and region opens on the More stack, one Back path (HOME-09) |

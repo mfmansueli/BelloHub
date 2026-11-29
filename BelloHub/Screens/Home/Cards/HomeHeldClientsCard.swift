@@ -63,7 +63,8 @@ struct HomeHeldClientsCard: View {
         guard let value = held.valueText(locale: locale) else { return "home.heldClients.message" }
         return LocalizedStringResource(
             "home.heldClients.message.value",
-            defaultValue: "\(value) in visits waiting for your approval. With Bello Hub Pro you approve them all."
+            defaultValue:
+                "\(value) in visits waiting for your approval. With Bello Hub Pro, you can approve every new client."
         ).localized(in: locale)
     }
 }
