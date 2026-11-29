@@ -40,6 +40,9 @@ struct PlanContentView: View {
                 PlanLegalSection(
                     errorMessage: viewModel.legalErrorMessage, onOpen: viewModel.open
                 )
+                #if DEBUG
+                if viewModel.mode == .plan { PlanTestResetSection() }
+                #endif
             }
             .padding(.horizontal, Spacing.gutter)
             .padding(.top, Spacing.md)

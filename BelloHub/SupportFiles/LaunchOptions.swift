@@ -127,6 +127,9 @@ struct LaunchOptions: Equatable {
     /// `-initCloudKitSchema`: a Debug build on her iPhone writes the vault's CloudKit schema to Development, for the
     /// deploy to Production (docs/14 H2, `scripts/run-device.sh <iPhone> -initCloudKitSchema`).
     var initializesCloudKitSchema = false
+    /// `-uiShowsTestReset`: a UI-test launch shows Plan's test-build reset of the free registrations, which UI tests
+    /// otherwise hide so screenshots and audits show the screen as it ships.
+    var showsTestReset = false
 
     init() {}
 
@@ -171,6 +174,7 @@ struct LaunchOptions: Equatable {
         uiSync = Self.value(after: "-uiSync", in: arguments)
         uiNow = Self.value(after: "-uiNow", in: arguments).flatMap { try? Date($0, strategy: .iso8601) }
         initializesCloudKitSchema = arguments.contains("-initCloudKitSchema")
+        showsTestReset = arguments.contains("-uiShowsTestReset")
     }
 
     private static func value(after flag: String, in arguments: [String]) -> String? {

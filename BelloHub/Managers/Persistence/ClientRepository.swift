@@ -41,6 +41,13 @@ protocol ClientRepository: Sendable {
     /// Every client id ever registered, with the day. Includes deleted clients.
     func registrationLedger() async throws -> [RegistrationLedgerEntry]
 
+    #if DEBUG
+    /// Test builds only (Plan's reset, `PlanTestResetSection`): removes every registration-ledger entry, so the free
+    /// registrations can be tried again on her own iPhone and account. Her clients are not touched. Never in Release:
+    /// in the shipped app the ledger only grows (D42).
+    func clearRegistrationLedger() async throws
+    #endif
+
     func healthForms(for clientID: UUID) async throws -> [HealthForm]
     func save(_ form: HealthForm) async throws
     /// Stores a form that arrived from the sealed mailbox, **once per mailbox item**: importing the same
