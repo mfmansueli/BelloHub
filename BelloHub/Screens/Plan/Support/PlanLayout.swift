@@ -54,6 +54,13 @@ enum PlanLayout {
         return density == .regular
     }
 
+    /// How far a tile's price may shrink to stay on one line: a price split inside the number reads as two numbers
+    /// ("₺3.499,|99" on an SE at the default size, "Rp169.|000" at xxxLarge; SNAP-1).
+    static let priceMinimumScale: CGFloat = 0.7
+
+    /// How far the yearly tile's saving tab may shrink before it would be cut ("Économisez 17 %" at xxxLarge).
+    static let badgeMinimumScale: CGFloat = 0.75
+
     /// "Both include everything" under the tiles.
     static func showsSameFeaturesLine(_ density: Density) -> Bool {
         density != .tight
@@ -93,9 +100,10 @@ enum PlanLayout {
         }
     }
 
-    /// The hero's inset.
-    static func heroPadding(_ density: Density) -> CGFloat {
-        switch density {
+    /// The hero's inset; at the accessibility text sizes the tight one, so the title keeps the width.
+    static func heroPadding(_ density: Density, accessibilitySize: Bool = false) -> CGFloat {
+        if accessibilitySize { return Spacing.row }
+        return switch density {
         case .regular: Spacing.lg
         case .compact: Spacing.md
         case .tight: Spacing.row
@@ -126,8 +134,9 @@ enum PlanLayout {
         density == .tight ? Typography.bodyStrong : Typography.section
     }
 
-    /// The hero's status and the paywall's headline.
-    static func titleFont(_ density: Density) -> TypographyToken {
-        density == .regular ? Typography.title : Typography.subtitle
+    /// The hero's status and the paywall's headline. At the accessibility text sizes always the smaller serif: the
+    /// larger one left French "d'abonnement" no room on an SE at accessibility3 and it broke inside the word (SNAP-1).
+    static func titleFont(_ density: Density, accessibilitySize: Bool = false) -> TypographyToken {
+        density == .regular && !accessibilitySize ? Typography.title : Typography.subtitle
     }
 }

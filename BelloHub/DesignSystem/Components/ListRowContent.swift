@@ -16,7 +16,8 @@ import SwiftUI
 /// words wrap onto a new line together (`FlowLayout`), and the title wraps between whole words. `Accessory` has no case
 /// for a word, so a row cannot put one at the end. At the accessibility text sizes the figures (time, count) move under
 /// the title too, and the leading picture moves above it, so the title keeps the width (beside a 44 pt icon tile
-/// German "Terminanfragen" broke inside the word; SNAP-1's snapshots); the icons and the chevron stay at the end.
+/// German "Terminanfragen" broke inside the word; SNAP-1's snapshots), with the icons and the chevron at the end of
+/// that top line.
 /// Nothing is ever cut: every text takes all the lines it needs and the row grows. Follows the reading direction.
 ///
 /// The caller makes the row one element for VoiceOver (its `Button`, `NavigationLink` or
@@ -68,7 +69,7 @@ struct ListRowContent<Leading: View, Details: View, Badges: View>: View {
         HStack(spacing: Spacing.row) {
             if !stacksFigures { leading }
             VStack(alignment: .leading, spacing: Spacing.xs) {
-                if stacksFigures { leading }
+                if stacksFigures { topLine }
                 VStack(alignment: .leading, spacing: Spacing.xxs) {
                     title
                         .font(titleFont)
@@ -92,13 +93,31 @@ struct ListRowContent<Leading: View, Details: View, Badges: View>: View {
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            if !stacksFigures { figures }
-            if isLoading {
-                ProgressView().tint(Palette.ink2)
-            } else {
-                ForEach(Array(accessories.enumerated()), id: \.offset) { _, accessory in
-                    if !accessory.movesUnderTitle { view(for: accessory) }
-                }
+            if !stacksFigures {
+                figures
+                endIcons
+            }
+        }
+    }
+
+    /// At the accessibility text sizes: the leading picture, and the end icons and the chevron at the trailing side of
+    /// the same line, above the title, so the title has the row's whole width (beside the chevron German
+    /// "Terminanfragen" still broke inside the word on an SE; SNAP-1's snapshots).
+    private var topLine: some View {
+        HStack(spacing: Spacing.row) {
+            leading
+            Spacer(minLength: 0)
+            endIcons
+        }
+    }
+
+    @ViewBuilder
+    private var endIcons: some View {
+        if isLoading {
+            ProgressView().tint(Palette.ink2)
+        } else {
+            ForEach(Array(accessories.enumerated()), id: \.offset) { _, accessory in
+                if !accessory.movesUnderTitle { view(for: accessory) }
             }
         }
     }

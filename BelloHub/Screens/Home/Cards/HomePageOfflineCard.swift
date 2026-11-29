@@ -15,8 +15,9 @@ struct HomePageOfflineCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            HStack(alignment: .top, spacing: Spacing.row) {
+            IconBesideText {
                 IconTile(icon: .globe, tint: .rose)
+            } words: {
                 VStack(alignment: .leading, spacing: Spacing.xxs) {
                     Text("home.pageOffline.title")
                         .font(Typography.bodyStrong).foregroundStyle(Palette.ink)
@@ -27,7 +28,6 @@ struct HomePageOfflineCard: View {
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityIdentifier("home.pageOffline.message")
                 }
-                .frame(maxWidth: .infinity, alignment: .leading)
             }
             button
         }

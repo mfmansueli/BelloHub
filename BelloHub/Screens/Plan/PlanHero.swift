@@ -19,7 +19,8 @@ struct PlanHero: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
-        HeroCard(isAnimated: true, showsSheen: false, padding: PlanLayout.heroPadding(density)) {
+        let padding = PlanLayout.heroPadding(density, accessibilitySize: isLarge)
+        HeroCard(isAnimated: true, showsSheen: false, padding: padding) {
             layout {
                 texts.frame(maxWidth: .infinity, alignment: .leading)
                 if let allowance {
@@ -31,9 +32,12 @@ struct PlanHero: View {
         .accessibilityIdentifier("plan.status")
     }
 
-    /// The ring sits beside the words; at the accessibility text sizes it goes under them, so the words keep the width.
+    private var isLarge: Bool { dynamicTypeSize.isAccessibilitySize }
+
+    /// The ring sits beside the words; from xxxLarge it goes under them, so the words keep the width (beside it French
+    /// "d'abonnement" broke inside the word at xxxLarge on an SE; SNAP-1).
     private var layout: AnyLayout {
-        dynamicTypeSize.isAccessibilitySize
+        dynamicTypeSize >= .xxxLarge
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: Spacing.md))
             : AnyLayout(HStackLayout(alignment: .center, spacing: Spacing.md))
     }
@@ -47,7 +51,7 @@ struct PlanHero: View {
                 }
                 .foregroundStyle(HeroPalette.ink2)
             }
-            Text(title).font(PlanLayout.titleFont(density)).foregroundStyle(HeroPalette.ink)
+            Text(title).font(PlanLayout.titleFont(density, accessibilitySize: isLarge)).foregroundStyle(HeroPalette.ink)
                 .fixedSize(horizontal: false, vertical: true)
             if let allowance {
                 Text(allowance.captionText(locale: locale).localized(in: locale))

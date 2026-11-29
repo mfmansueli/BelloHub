@@ -8,14 +8,11 @@ import SwiftUI
 import Testing
 
 /// Home's cards in every snapshot cell (`ComponentSnapshot`): Today with every kind of line (`HomeCountRow` on
-/// `ListRowContent`) and its See all, the booking page offer and the free registrations card, in their states.
+/// `ListRowContent`) and its See all, the booking page offer, the free registrations card and the new clients waiting
+/// card (`HomeHeldClientsCard`, with each market's longest sums), in their states.
 @MainActor
 @Suite("Home cards snapshots")
 struct HomeCardsSnapshotTests {
-    /// Defects in Home's own files, reported to their owner (WAIT-1) and kept visible until fixed (SNAP-1).
-    private static let homeLayout = "Home card: the icon column keeps the words narrow at AX sizes (reported, SNAP-1)"
-    private static let homeButton = "Home notifications button: its glass label needs the whole line (reported, SNAP-1)"
-
     @Test("Today fits in every language, theme, text size and width")
     func today() async {
         let pending = HomePending(items: [
@@ -35,8 +32,6 @@ struct HomeCardsSnapshotTests {
                     onBookingRequests: {}, onTurnOnNotifications: {}
                 )
             }
-            .knownIssue("Terminanfragen", because: Self.homeLayout)
-            .knownIssue("notificaciones", because: Self.homeButton)
             .sweep()
     }
 
@@ -48,7 +43,6 @@ struct HomeCardsSnapshotTests {
                 HomePageOfflineCard(step: .needsLink, onGoOnline: {}, onOpenBookingPage: {})
             }
             .state("failed") { _ in HomePageOfflineCard(step: .failed, onGoOnline: {}, onOpenBookingPage: {}) }
-            .knownIssue("Buchungsseite", because: Self.homeLayout)
             .sweep()
     }
 
@@ -61,7 +55,65 @@ struct HomeCardsSnapshotTests {
             .state("used up") { _ in
                 HomeRegistrationCard(card: .usedUp, limit: 10, onSeePlans: {}, onDismiss: {})
             }
-            .knownIssue("Registrierungen", because: Self.homeLayout)
             .sweep()
+    }
+
+    @Test("The new clients waiting card fits in every language, theme, text size and width, with 1, 2 and 5 clients")
+    func heldClients() async {
+        await ComponentSnapshot("HomeHeldClientsCard")
+            .state("1 client, one visit") { context in
+                HomeHeldClientsCard(
+                    held: Self.held(count: 1, value: Self.market(context).visit, context), onSeePlans: {},
+                    onSeeRequests: {}, onDismiss: {}
+                )
+            }
+            .state("2 clients, a large sum") { context in
+                HomeHeldClientsCard(
+                    held: Self.held(count: 2, value: Self.market(context).large, context), onSeePlans: {},
+                    onSeeRequests: {}, onDismiss: {}
+                )
+            }
+            .state("5 clients, no price") { context in
+                HomeHeldClientsCard(
+                    held: Self.held(count: 5, value: nil, context), onSeePlans: {}, onSeeRequests: {}, onDismiss: {}
+                )
+            }
+            .sweep()
+    }
+
+    // MARK: - Helpers
+
+    static func held(count: Int, value: Decimal?, _ context: SnapshotContext) -> HeldNewClients {
+        HeldNewClients(
+            requestIDs: (0..<count).map { "req-\($0)" }, count: count, value: value,
+            currencyCode: market(context).currencyCode
+        )
+    }
+
+    /// A market's currency, one visit's price and a large sum of waiting visits (the longest amounts to draw).
+    struct Market {
+        let currencyCode: String
+        let visit: Decimal
+        let large: Decimal
+
+        init(_ currencyCode: String, _ visit: Decimal, _ large: Decimal) {
+            self.currencyCode = currencyCode
+            self.visit = visit
+            self.large = large
+        }
+    }
+
+    static func market(_ context: SnapshotContext) -> Market {
+        switch context.localization {
+        case .ptBR: Market("BRL", 120, 12_480)
+        case .esMX: Market("MXN", 650, 24_950.5)
+        case .en, .es419: Market("USD", 85, 4_280)
+        case .enGB: Market("GBP", 70, 3_640)
+        case .tr: Market("TRY", 1_250, 34_999.99)
+        case .id: Market("IDR", 350_000, 12_480_000)
+        case .hi: Market("INR", 1_800, 94_500)
+        case .ar: Market("SAR", 250, 12_480)
+        case .ptPT, .es, .it, .fr, .de: Market("EUR", 65, 3_480.5)
+        }
     }
 }

@@ -81,6 +81,7 @@ extension BelloButtonStyle {
         @Environment(\.controlSize) private var controlSize
         @Environment(\.reducesTransparency) private var reduceTransparency
         @Environment(\.belloButtonLoading) private var isLoading
+        @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
         var body: some View {
             switch variant {
@@ -102,7 +103,7 @@ extension BelloButtonStyle {
             let button = Button(role: configuration.role, action: tap) { label }
                 .allowsHitTesting(!isLoading)
                 .controlSize(controlSize >= .large ? .extraLarge : .large)
-                .buttonBorderShape(.capsule)
+                .buttonBorderShape(borderShape)
             if reduceTransparency {
                 button.buttonStyle(SolidStyle(fill: solidFill, border: solidBorder))
             } else if isProminent {
@@ -128,6 +129,7 @@ extension BelloButtonStyle {
                 // The system's extra-large glass is 52 pt with one line; 2 pt more on each side reach the 56 pt glove
                 // size of the treatment flow (measured by `BelloButtonStyleTests`).
                 .padding(.vertical, isGloveGlass ? Spacing.xxs : 0)
+                .padding(.horizontal, labelOutset)
                 .overlay {
                     if isLoading { ProgressView().tint(foreground) }
                 }
@@ -147,6 +149,21 @@ extension BelloButtonStyle {
         }
 
         // MARK: - Metrics
+
+        /// A capsule, and a rounded rectangle at the accessibility text sizes: a capsule keeps its words clear of its
+        /// round ends, so a label of two or three lines lost a third of the width and broke inside a word
+        /// ("Buchungsseit|e öffnen", "notificacione|s" on an SE at accessibility3; SNAP-1's snapshots).
+        private var borderShape: ButtonBorderShape {
+            dynamicTypeSize.isAccessibilitySize ? .roundedRectangle(radius: Radius.card) : .capsule
+        }
+
+        /// The glass keeps a capsule's side inset (about 34 pt) even with the rounded rectangle; at the accessibility
+        /// sizes the label takes 16 pt of it back on each side, which the long words above need, and still clears the
+        /// corners.
+        private var labelOutset: CGFloat {
+            let isGlassLevel = variant != .tertiary && variant != .link
+            return isGlassLevel && !reduceTransparency && dynamicTypeSize.isAccessibilitySize ? -Spacing.md : 0
+        }
 
         private var isGloveGlass: Bool {
             controlSize >= .large && variant != .tertiary && variant != .link

@@ -13,10 +13,6 @@ import Testing
 @MainActor
 @Suite("Plan snapshots")
 struct PlanSnapshotTests {
-    /// Defects in Plan's own files, reported to their owner and kept visible until fixed (SNAP-1).
-    private static let hero = "Plan hero: the ring narrows the title at AX sizes (reported, SNAP-1)"
-    private static let tiles = "Plan tiles: prices break inside the number, the saving badge is cut (reported, SNAP-1)"
-
     @Test("The hero fits in every language, theme, text size and width")
     func hero() async {
         await ComponentSnapshot("PlanHero")
@@ -32,7 +28,18 @@ struct PlanSnapshotTests {
                     density: .regular
                 )
             }
-            .knownIssue("abonnement", because: Self.hero)
+            .state("no plan, 1 new client waiting") { context in
+                PlanHero(state: .none, allowance: Self.allowance(used: 10, held: 1, context), density: .regular)
+            }
+            .state("no plan, 5 new clients and a large sum, tight") { context in
+                PlanHero(state: .none, allowance: Self.allowance(used: 10, held: 5, context), density: .tight)
+            }
+            .state("no plan, 2 new clients, no price") { context in
+                PlanHero(
+                    state: .none, allowance: Self.allowance(used: 10, held: 2, priced: false, context),
+                    density: .regular
+                )
+            }
             .sweep()
     }
 
@@ -51,7 +58,6 @@ struct PlanSnapshotTests {
                     density: .tight, onChoose: { _ in }
                 )
             }
-            .knownIssue("PlanPeriodChoice ·", because: Self.tiles)
             .sweep()
     }
 
@@ -63,6 +69,18 @@ struct PlanSnapshotTests {
         PlanAllowance(
             usage: RegistrationUsage(quota: RegistrationQuota(ledgerCount: used, hasActivePlan: false)),
             state: .none, mode: .plan
+        )
+    }
+
+    /// All used and `held` new clients waiting (D61): one visit's price for one, the market's large sum for more.
+    private static func allowance(
+        used: Int, held: Int, priced: Bool = true, _ context: SnapshotContext
+    ) -> PlanAllowance? {
+        let market = HomeCardsSnapshotTests.market(context)
+        let value: Decimal? = priced ? (held == 1 ? market.visit : market.large) : nil
+        return PlanAllowance(
+            usage: RegistrationUsage(quota: RegistrationQuota(ledgerCount: used, hasActivePlan: false)),
+            state: .none, mode: .plan, held: HomeCardsSnapshotTests.held(count: held, value: value, context)
         )
     }
 

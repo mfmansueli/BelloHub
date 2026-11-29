@@ -13,19 +13,28 @@ extension BelloButtonStyle {
         let border: Color?
         @Environment(\.isEnabled) private var isEnabled
         @Environment(\.controlSize) private var controlSize
+        @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
         func makeBody(configuration: Configuration) -> some View {
             configuration.label
-                .padding(.horizontal, Spacing.lg)
+                .padding(.horizontal, isLarge ? Spacing.row : Spacing.lg)
                 .padding(.vertical, Spacing.row)
                 .frame(minHeight: controlSize >= .extraLarge ? Spacing.gloveTarget : BelloButtonStyle.standardHeight)
-                .background(fill, in: Capsule())
+                .background(fill, in: shape)
                 .overlay {
-                    if let border { Capsule().strokeBorder(border, lineWidth: 1) }
+                    if let border { shape.strokeBorder(border, lineWidth: 1) }
                 }
-                .contentShape(Capsule())
+                .contentShape(shape)
                 .opacity(configuration.isPressed ? 0.85 : 1)
                 .opacity(isEnabled ? 1 : 0.4)
+        }
+
+        private var isLarge: Bool { dynamicTypeSize.isAccessibilitySize }
+
+        /// The glass levels' shape (`StyledButton.borderShape`): a rounded rectangle at the accessibility sizes, so a
+        /// wrapped label keeps the width.
+        private var shape: ButtonBorderShape {
+            isLarge ? .roundedRectangle(radius: Radius.card) : .capsule
         }
     }
 }

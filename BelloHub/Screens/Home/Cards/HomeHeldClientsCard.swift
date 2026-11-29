@@ -18,8 +18,9 @@ struct HomeHeldClientsCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            HStack(alignment: .top, spacing: Spacing.row) {
+            IconBesideText {
                 IconTile(icon: .userPlus, tint: .rose)
+            } words: {
                 VStack(alignment: .leading, spacing: Spacing.xxs) {
                     Text(title)
                         .font(Typography.bodyStrong).foregroundStyle(Palette.ink)
@@ -31,7 +32,6 @@ struct HomeHeldClientsCard: View {
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityIdentifier("home.heldClientsCard.message")
                 }
-                .frame(maxWidth: .infinity, alignment: .leading)
             }
             // Home's one primary action is "New appointment": the card keeps the registration card's styles, the plan
             // first and full width, the two quieter ways out side by side under it (a third button alone on its row
@@ -62,7 +62,9 @@ struct HomeHeldClientsCard: View {
     }
 
     private var message: LocalizedStringResource {
-        guard let value = held.valueText(locale: locale) else { return "home.heldClients.message" }
+        guard let value = held.valueText(locale: locale) else {
+            return LocalizedStringResource("home.heldClients.message").localized(in: locale)
+        }
         return LocalizedStringResource(
             "home.heldClients.message.value",
             defaultValue:
