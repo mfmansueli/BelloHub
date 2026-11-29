@@ -56,7 +56,7 @@ extension ClientFlowsTourUITests {
         shot(app, "tags")
         if tap(app, "tags.newButton", scroll: false) {
             shot(app, "tag-editor-new")
-            app.typeIntoField("VIP", identifier: "tagEditor.nameField")
+            softType(app, "tagEditor.nameField", "VIP")
             app.dismissKeyboard()
             tap(app, prefix: "tagEditor.color.", timeout: 2)
             shot(app, "tag-editor-filled")

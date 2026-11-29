@@ -23,17 +23,6 @@ extension ClientFlowsTourUITests {
             shot(app, "section-\(name)")
             scrollShots(app, "section-\(name)", pages: 2)
         }
-        for _ in 0..<6 { app.swipeDown() }
-        app.showRecordSection(1)
-        if tap(app, "clientRecord.photos.compare", timeout: 3) {
-            shot(app, "photos-compare-mode")
-            tap(app, "clientRecord.photos.compareCancel", timeout: 2)
-        }
-        if tap(app, prefix: "clientRecord.photos.filter.", timeout: 3) { shot(app, "photos-filter") }
-        if tap(app, prefix: "clientRecord.photos.photo.", timeout: 3) {
-            shot(app, "photos-viewer")
-            close(app, ["photoViewer.closeButton"])
-        }
         if tap(app, "clientRecord.unlinked.organize", timeout: 2) {
             shot(app, "organize-photos")
             close(app)
@@ -43,11 +32,12 @@ extension ClientFlowsTourUITests {
 
     func walkRecordCards() {
         let app = launchProfile()
-        if tap(app, "clientProfile.important", timeout: 5) {
+        app.showRecordSection(2)
+        if tap(app, "clientProfile.important", timeout: 3) {
             shot(app, "important-note")
             close(app, ["clientKnowledge.cancelButton"])
         }
-        if tap(app, "clientProfile.knowledge", timeout: 5) {
+        if tap(app, "clientProfile.knowledgeEditButton", timeout: 5) {
             shot(app, "knowledge-editor")
             scrollShots(app, "knowledge-editor", pages: 2)
             if tap(app, prefix: "clientKnowledge.addButton.", timeout: 3) { shot(app, "knowledge-add") }
@@ -61,19 +51,55 @@ extension ClientFlowsTourUITests {
             shot(app, "habits")
             close(app)
         }
-        if tap(app, prefix: "clientProfile.plan.", timeout: 3) {
-            shot(app, "session-plan")
-            app.goBack()
-        }
-        app.showRecordSection(2)
-        if tap(app, "clientProfile.knowledgeEditButton", timeout: 3) {
-            shot(app, "knowledge-editor-from-info")
-            close(app, ["clientKnowledge.cancelButton"])
-        }
+        for _ in 0..<6 { app.swipeDown() }
         app.showRecordSection(3)
         if tap(app, "clientRecord.documents.manage", timeout: 3) {
             shot(app, "documents-manage-health")
             app.goBack()
+        }
+        app.terminate()
+    }
+
+    /// A visit with a before and an after photo registered from the record, so its Photos section has content.
+    func walkRecordPhotos() {
+        let app = launchProfile()
+        guard tap(app, "clientRecord.registerButton"), wait(app, "treatmentFlow.form", timeout: 15) else {
+            app.terminate()
+            return
+        }
+        takePhoto(app)
+        takePhoto(app)
+        app.typeNotes("Pele calma.")
+        tap(app, "treatmentFlow.form.saveButton", scroll: false)
+        if wait(app, "treatmentFlow.saved", timeout: 15) { tap(app, "treatmentFlow.saved.doneButton", scroll: false) }
+        _ = app.staticTexts["clientProfile.name"].waitToExist(timeout: 10)
+        shot(app, "history-with-photos")
+        app.showRecordSection(1)
+        shot(app, "photos-with-content")
+        if tap(app, "clientRecord.photos.filter.before", timeout: 3) { shot(app, "photos-filter-before") }
+        tap(app, "clientRecord.photos.filter.all", timeout: 2)
+        if tap(app, "clientRecord.photos.compare", timeout: 3) {
+            shot(app, "photos-compare-mode")
+            let tiles = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'clientRecord.photos.photo.'"))
+            if tiles.count >= 2 {
+                _ = tapSafely(app, tiles.element(boundBy: 0), "tile 1")
+                shot(app, "photos-compare-one-picked")
+                _ = tapSafely(app, tiles.element(boundBy: 1), "tile 2")
+                if wait(app, "photoCompare.done") {
+                    shot(app, "photos-compare-sheet")
+                    app.chooseSegment("photoCompare.mode", index: 1)
+                    shot(app, "photos-compare-slider")
+                    close(app, ["photoCompare.done"])
+                }
+            }
+        }
+        if tap(app, prefix: "clientRecord.photos.photo.", timeout: 3) {
+            if wait(app, "photoViewer.pages") { shot(app, "photos-viewer") }
+            if tap(app, "photoViewer.visibility", timeout: 2, scroll: false) {
+                shot(app, "photos-viewer-visibility")
+                app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.06)).tap()
+            }
+            close(app, ["photoViewer.closeButton"])
         }
         app.terminate()
     }

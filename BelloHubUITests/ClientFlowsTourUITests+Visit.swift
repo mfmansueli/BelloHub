@@ -25,12 +25,8 @@ extension ClientFlowsTourUITests {
     func walkVisitWithPhoto() {
         let flow = launchFlow()
         guard wait(flow, "treatmentFlow.form", timeout: 30) else { return }
-        tap(flow, "treatmentFlow.photos.takeButton")
-        if wait(flow, "treatmentFlow.camera.captureButton", timeout: 15) {
-            tap(flow, "treatmentFlow.camera.captureButton", scroll: false)
-            tap(flow, "treatmentFlow.camera.saveButton", scroll: false)
-        }
-        _ = flow.element(withPrefix: "treatmentFlow.photos.row.").waitToExist(timeout: 20)
+        takePhoto(flow)
+        takePhoto(flow)
         flow.typeNotes("Pele calma.")
         tap(flow, "treatmentFlow.form.saveButton", scroll: false)
         guard wait(flow, "treatmentFlow.saved", timeout: 15), tap(flow, "treatmentFlow.saved.historyButton"),

@@ -101,22 +101,18 @@ extension ClientFlowsTourUITests {
         let add = app.buttons.matching(NSPredicate(format: "identifier ENDSWITH '.addOption'")).firstMatch
         if add.waitToExist(timeout: 5) {
             app.scrollAboveBottomBar(add)
-            add.tap()
+            _ = tapSafely(app, add, "addOption")
             shot(app, "add-option-sheet")
-            let field = app.textFields.firstMatch
-            if field.waitToExist(timeout: 3) {
-                field.tap()
-                field.typeText("Teste")
-                shot(app, "add-option-typed")
-            }
-            close(app)
+            softType(app, "optionAdd.field", "Tipo VII")
+            shot(app, "add-option-typed-new")
+            close(app, ["optionAdd.cancel"])
         } else {
             miss("add option chip")
         }
         let option = app.buttons.matching(NSPredicate(format: "identifier CONTAINS '.option.'")).firstMatch
         if option.waitToExist(timeout: 5) {
             app.scrollAboveBottomBar(option)
-            option.tap()
+            _ = tapSafely(app, option, "option chip")
             shot(app, "option-selected")
             option.press(forDuration: 1.2)
             shot(app, "option-long-press")
@@ -125,16 +121,19 @@ extension ClientFlowsTourUITests {
             miss("option chip")
         }
         for _ in 0..<5 { app.swipeDown() }
-        if tap(app, "visitForm.service") {
-            shot(app, "service-picker")
-            let other = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'visitForm.servicePicker.'"))
-                .element(boundBy: 1)
-            if other.waitToExist(timeout: 3) {
-                other.tap()
+        if tap(app, "visitForm.servicePicker") {
+            shot(app, "service-list")
+            if tap(app, "visitForm.service.1", timeout: 3, scroll: false) {
+                _ = app.element("treatmentFlow.form").waitToExist(timeout: 5)
                 shot(app, "service-changed")
+            } else {
+                app.goBack()
             }
-            close(app)
-            shot(app, "form-after-service-change")
+        }
+        let options = app.buttons.matching(NSPredicate(format: "identifier ENDSWITH '.options'")).firstMatch
+        if options.waitToExist(timeout: 3), tapSafely(app, options, "options row") {
+            shot(app, "option-list")
+            app.goBack()
         }
     }
 

@@ -51,6 +51,7 @@ final class ClientFlowsTourUITests: XCTestCase {
         begin("record")
         walkRecordSections()
         walkRecordCards()
+        walkRecordPhotos()
         walkRecordMenu()
         walkHealth()
         finish()
@@ -135,14 +136,58 @@ extension ClientFlowsTourUITests {
     @discardableResult
     func tap(_ app: XCUIApplication, _ identifier: String, timeout: TimeInterval = 8, scroll: Bool = true) -> Bool {
         let any = app.descendants(matching: .any)[identifier].firstMatch
-        guard any.waitToExist(timeout: timeout) else {
+        guard any.waitToExist(timeout: min(timeout, 3)) || (scroll && app.scrollUntilExists(any, limit: 6))
+            || any.waitToExist(timeout: max(timeout - 3, 0)) else {
             miss("no \(identifier) to tap")
             return false
         }
         let element = find(app, identifier)
         if scroll { app.scrollAboveBottomBar(element) }
-        element.tap()
+        return tapSafely(app, element, identifier)
+    }
+
+    /// Taps only what can be tapped: a tap on an element off the screen makes XCUITest try to scroll it into view,
+    /// and when that fails the whole test stops (the add-option field behind a sheet, run 1).
+    func tapSafely(_ app: XCUIApplication, _ element: XCUIElement, _ name: String) -> Bool {
+        if element.isHittable {
+            element.tap()
+            return true
+        }
+        let screen = app.windows.firstMatch.frame
+        let frame = element.frame
+        guard !frame.isEmpty, screen.contains(CGPoint(x: frame.midX, y: frame.midY)) else {
+            miss("\(name) not on screen")
+            return false
+        }
+        element.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
         return true
+    }
+
+    /// Types into a text field or view when it is on screen; notes it otherwise.
+    func softType(_ app: XCUIApplication, _ identifier: String, _ text: String) {
+        let field = app.descendants(matching: .any).matching(NSPredicate(
+            format: "identifier == %@ AND (elementType == %d OR elementType == %d)", identifier,
+            XCUIElement.ElementType.textField.rawValue, XCUIElement.ElementType.textView.rawValue
+        )).firstMatch
+        guard field.waitToExist(timeout: 5) else {
+            miss("no field \(identifier)")
+            return
+        }
+        if field.value(forKey: "hasKeyboardFocus") as? Bool != true {
+            guard tapSafely(app, field, identifier) else { return }
+        }
+        field.typeText(text)
+    }
+
+    /// Takes one photo with the scripted camera and comes back to the form.
+    func takePhoto(_ app: XCUIApplication) {
+        guard tap(app, "treatmentFlow.photos.takeButton"), wait(app, "treatmentFlow.camera.captureButton") else {
+            return
+        }
+        tap(app, "treatmentFlow.camera.captureButton", scroll: false)
+        _ = app.element("treatmentFlow.camera.reviewScreen").waitToExist(timeout: 10)
+        tap(app, "treatmentFlow.camera.saveButton", scroll: false)
+        _ = app.element("treatmentFlow.form").waitToExist(timeout: 10)
     }
 
     /// Taps the first element whose identifier starts with `prefix`.
@@ -154,8 +199,7 @@ extension ClientFlowsTourUITests {
             return false
         }
         app.scrollAboveBottomBar(element)
-        element.tap()
-        return true
+        return tapSafely(app, element, prefix)
     }
 
     /// Scrolls down `pages` times, a shot after each.
