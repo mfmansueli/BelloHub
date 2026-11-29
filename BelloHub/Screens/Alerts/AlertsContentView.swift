@@ -336,4 +336,3 @@ private extension AlertsContentView {
         )
     }
 }
-
