@@ -20,8 +20,9 @@ enum AuditIssueFilter {
     /// localization, 35bd4222). Only the identifiers listed here; any other clipped line still fails.
     /// `appointment.service` ("Brazilian Glow · 1 h 30 min", read "1 hour, 30 minutes"; AUD-2): 185 x 20 pt at the
     /// default size and 220 x 172 pt at AX5 in the wave 5 Full run, narrower than the ~255 pt its row leaves and with
-    /// no line limit, so the drawn line had room.
-    static let spokenLongerThanShown: Set<String> = ["home.next.when", "appointment.service"]
+    /// no line limit, so the drawn line had room. `reschedule.service` (the same line on Reschedule's visit card, "Glow
+    /// Facial · 1 h" read "1 hora"; w5-cal): 107 x 20 pt in pt-BR at the default size, wrapped whole at AX5.
+    static let spokenLongerThanShown: Set<String> = ["home.next.when", "appointment.service", "reschedule.service"]
 
     /// A pinned Continue bar covers the lower cards of a setup step while the audit enlarges the text in place, so it
     /// cannot see them grow (S12: Other, Barber, Massage on the profession step); the same cards pass at AX5.

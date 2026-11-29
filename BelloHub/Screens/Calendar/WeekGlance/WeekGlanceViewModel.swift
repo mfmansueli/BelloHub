@@ -92,7 +92,8 @@ final class WeekGlanceViewModel {
                 WeekSummary.Input(
                     now: now(), settings: bookingSetup.availability.inTimeZone(days.calendar.timeZone),
                     appointments: visits, blocks: blocks,
-                    shortestServiceMinutes: vaultData.shortestServiceMinutes, weekOf: shownDay
+                    shortestServiceMinutes: vaultData.shortestServiceMinutes, weekOf: shownDay,
+                    services: vaultData.services
                 ),
                 days: days
             )

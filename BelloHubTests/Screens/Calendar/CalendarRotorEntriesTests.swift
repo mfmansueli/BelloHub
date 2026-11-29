@@ -58,21 +58,21 @@ struct CalendarRotorEntriesTests {
         #expect(entry.label.contains("Glow Facial"))
     }
 
-    @Test("Free hours are the whole working hours still free, in order, each the hour row's id")
+    @Test("Free slots are the day's free stretches, in order, each the dashed block's id with its span")
     func freeTimes() {
-        let visit = makeVisit(start: friday("10:30"), minutes: 30)
-        let result = layout(appointments: [visit])
-        let entries = CalendarRotorEntries.freeTimes(result, now: TestClock.now, formatters: formatters)
-        // 08:00 is outside her hours, 10:00 has the visit, 12:00 and 13:00 touch lunch.
-        #expect(entries.map(\.id) == [9, 11, 14, 15, 16, 17, 18].map { CalendarRotorEntries.hourID($0 - 8) })
-        #expect(entries.first?.label.hasPrefix("9:00") == true)
+        let windows = [
+            FreeWindow(interval: DateInterval(start: friday("09:00"), end: friday("10:30")), starts: [friday("09:00")]),
+            FreeWindow(interval: DateInterval(start: friday("16:00"), end: friday("18:00")), starts: [friday("16:00")])
+        ]
+        let entries = CalendarRotorEntries.freeTimes(windows, formatters: formatters)
+        #expect(entries.map(\.id) == [CalendarRotorEntries.freeID(0), CalendarRotorEntries.freeID(1)])
+        #expect(entries[0].label.contains("9:00") && entries[0].label.contains("10:30"))
+        #expect(entries[1].label.contains("4:00") && entries[1].label.contains("6:00"))
     }
 
-    @Test("An empty, closed or past day has no free time to offer")
+    @Test("A day with no free stretch has no free slot to offer, and no visit gives no visit stop")
     func noFreeTimes() {
-        #expect(CalendarRotorEntries.freeTimes(layout(day: "2026-10-04"), now: TestClock.now, formatters: formatters)
-            .isEmpty)
-        #expect(CalendarRotorEntries.freeTimes(layout(), now: friday("21:00"), formatters: formatters).isEmpty)
+        #expect(CalendarRotorEntries.freeTimes([], formatters: formatters).isEmpty)
         #expect(CalendarRotorEntries.visits([], clientName: { _ in "" }, formatters: formatters, withDay: true).isEmpty)
     }
 }

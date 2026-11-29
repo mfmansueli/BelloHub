@@ -5,15 +5,22 @@
 
 import SwiftUI
 
-/// One day as a timeline: hour labels on the leading side, hour lines, her breaks and blocks, the visits in columns
-/// where they overlap, and the current-time marker. It is the **accessible default**: every size is a multiple of
-/// `hourHeight` (which grows with Dynamic Type), every visit is at least 44 pt tall, and each hour is a button that
-/// says "Add an appointment at 10:00", so VoiceOver reaches a free time without the grid; a free hour shows a "+".
+/// One day as a timeline: hour labels on the leading side, hour lines, her breaks and blocks, her free stretches as
+/// dashed blocks (`FreeTimeBlock`, D118), the visits in columns where they overlap, and the current-time marker. It is
+/// the **accessible default**: every size is a multiple of `hourHeight` (which grows with Dynamic Type), every visit
+/// and free block is at least 44 pt tall, and each hour is a button that says "Add an appointment at 10:00", so
+/// VoiceOver reaches any time without the grid.
 struct DayTimelineView: View {
     let layout: CalendarDayLayout
     let appointments: [Appointment]
     let blocks: [TimeBlock]
+    /// The free stretches drawn as dashed blocks (`FreeWindows`), from now on.
+    let freeWindows: [FreeWindow]
+    /// The whole working day is free: its block says so in its middle.
+    let isWholeDayFree: Bool
     let clientName: (Appointment) -> String
+    /// What she wrote to remember for a visit (`VisitRemindersReader`).
+    let reminder: (Appointment) -> String?
     let now: Date
     let formatters: Formatters
     let hourHeight: CGFloat
@@ -32,7 +39,7 @@ struct DayTimelineView: View {
 
     private func y(_ date: Date) -> CGFloat { CGFloat(layout.fraction(of: date)) * totalHeight }
 
-    /// "Appointments" and "Free hours" (`CalendarRotorEntries`): visit to visit, or free hour to free hour.
+    /// "Appointments" and "Free time" (`CalendarRotorEntries`): visit to visit, or free stretch to free stretch.
     private var rotors: [ScreenRotor] {
         let shown = appointments.filter { visit in layout.visits.contains { $0.id == visit.id } }
         return [
@@ -43,8 +50,8 @@ struct DayTimelineView: View {
                 )
             ),
             ScreenRotor(
-                title: LocalizedStringResource("rotor.freeTimes", defaultValue: "Free hours"),
-                entries: CalendarRotorEntries.freeTimes(layout, now: now, formatters: formatters)
+                title: LocalizedStringResource("rotor.freeTimes", defaultValue: "Free slots"),
+                entries: CalendarRotorEntries.freeTimes(freeWindows, formatters: formatters)
             )
         ]
     }
@@ -60,6 +67,9 @@ struct DayTimelineView: View {
                 ZStack(alignment: .topLeading) {
                     hourRows
                     ForEach(layout.bands) { band in bandView(band, width: proxy.size.width) }
+                    ForEach(Array(freeWindows.enumerated()), id: \.element.id) { index, window in
+                        freeView(window, index: index, width: proxy.size.width)
+                    }
                     ForEach(layout.visits) { placed in visitView(placed, width: proxy.size.width) }
                     if layout.window.contains(now) { nowMarker }
                 }
@@ -67,7 +77,11 @@ struct DayTimelineView: View {
                 .accessibilityElement(children: .contain)
                 // A visit that is booked, confirmed, cancelled or removed enters from above or leaves; one that is
                 // moved glides to its slot. The first day shown never animates (docs/09-MOTION.md section 3.10).
-                .motionRows(ids: layout.visits.map { $0.id.uuidString } + layout.bands.map(\.id), context: layout.day)
+                .motionRows(
+                    ids: layout.visits.map { $0.id.uuidString } + layout.bands.map(\.id)
+                        + freeWindows.map { "free-\($0.interval.start.timeIntervalSince1970)" },
+                    context: layout.day
+                )
             }
             .frame(height: totalHeight)
         }
@@ -95,18 +109,15 @@ struct DayTimelineView: View {
         .accessibilityHidden(true)
     }
 
-    /// One row per hour, each a button. Real stacked rows (not offsets), so the screen can scroll to an hour by id. A
-    /// free hour carries a quiet "+" (`CalendarDayLayout.freeHourIndices`): the row already says "Add an appointment
-    /// at 10:00" to VoiceOver, so the mark is for the eye only.
+    /// One row per hour, each a button. Real stacked rows (not offsets), so the screen can scroll to an hour by id. The
+    /// free stretches lie over them as dashed blocks, which answer a tap first.
     private var hourRows: some View {
-        let free = layout.freeHourIndices(now: now)
-        return VStack(spacing: 0) {
+        VStack(spacing: 0) {
             ForEach(Array(layout.hourMarks.enumerated()), id: \.offset) { index, mark in
                 let top = CGFloat(index) * hourHeight
                 Color.clear
                     .frame(height: hourHeight)
                     .overlay(alignment: .top) { Rectangle().fill(Palette.hairline).frame(height: 1) }
-                    .overlay(alignment: .leading) { if free.contains(index) { freeMark } }
                     .contentShape(Rectangle())
                     .gesture(SpatialTapGesture().onEnded { value in
                         onTapSlot(layout.time(atFraction: Double((top + value.location.y) / totalHeight)))
@@ -123,13 +134,23 @@ struct DayTimelineView: View {
         }
     }
 
-    private var freeMark: some View {
-        Image(icon: .plus)
-            .iconFont(13, weight: .semibold)
-            .foregroundStyle(Palette.ink3)
-            .padding(.leading, Spacing.row)
-            .allowsHitTesting(false)
-            .accessibilityHidden(true)
+    /// A free stretch: a tap books the start nearest the tapped point (`FreeWindow.start(near:)`).
+    private func freeView(_ window: FreeWindow, index: Int, width: CGFloat) -> some View {
+        let top = y(window.interval.start)
+        let height = max(y(window.interval.end) - top, Spacing.touchTarget)
+        return FreeTimeBlock(window: window, isWholeDay: isWholeDayFree, formatters: formatters)
+            .frame(width: max(width - Self.columnGap, 0), height: height)
+            .gesture(SpatialTapGesture().onEnded { value in
+                let fraction = Double((top + value.location.y) / max(totalHeight, 1))
+                onTapSlot(window.start(near: layout.time(atFraction: fraction, stepMinutes: 5)))
+            })
+            .accessibilityAction { onTapSlot(window.firstStart) }
+            .offset(x: 0, y: top)
+            .motionSettle([top, height])
+            .motionRow()
+            .rotorStop(CalendarRotorEntries.freeID(index))
+            .accessibilitySortPriority(order(window.interval.start, .band))
+            .accessibilityIdentifier("calendar.free.\(index)")
     }
 
     private func bandView(_ band: CalendarDayLayout.Band, width: CGFloat) -> some View {
@@ -188,6 +209,7 @@ struct DayTimelineView: View {
             let height = max(y(placed.interval.end) - y(placed.interval.start), Spacing.touchTarget)
             VisitBlock(
                 appointment: appointment, clientName: clientName(appointment), density: .full, text: text,
+                reminder: reminder(appointment),
                 onReschedule: { onReschedule(appointment.id) }, onCancel: { onCancel(appointment.id) }
             )
             .frame(width: max(columnWidth - Self.columnGap, 0), height: height)

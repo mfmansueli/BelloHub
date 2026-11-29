@@ -17,10 +17,9 @@ enum MotionChange {
         case rows
         /// A block that moves to its new place.
         case settle
-        /// A short fade, for an element that appears or goes.
+        /// A short fade, for an element that appears or goes (and the Calendar's content when the day changes by
+        /// anything but a swipe, D118: a swipe moves the pages under the finger, so nothing slides on its own).
         case fade
-        /// The content of a day or a week that slides in the direction of travel.
-        case slide
     }
 
     /// The animation for a change of `kind`, or nil when nothing should animate: `-uiTesting` is instant; Reduce
@@ -33,7 +32,7 @@ enum MotionChange {
             return kind == .settle ? nil : .easeOut(duration: Motion.Duration.reducedFade)
         }
         switch kind {
-        case .number, .rows, .settle, .slide: return Motion.ease(Motion.Duration.change)
+        case .number, .rows, .settle: return Motion.ease(Motion.Duration.change)
         case .fade: return Motion.ease(Motion.Duration.fade)
         }
     }

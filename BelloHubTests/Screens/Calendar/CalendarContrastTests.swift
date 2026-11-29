@@ -41,7 +41,22 @@ struct CalendarContrastTests {
         ContrastPair(name: "week summary tiles: onBrandCard on peachFill", foreground: Palette.onBrandCard,
                      background: Palette.peachFill, minimum: 4.5),
         ContrastPair(name: "week summary tiles: onBrandCard on roseFill", foreground: Palette.onBrandCard,
-                     background: Palette.roseFill, minimum: 4.5)
+                     background: Palette.roseFill, minimum: 4.5),
+        // D118, the redesigned tab.
+        ContrastPair(name: "month under the title: accent on the screen", foreground: Palette.accent,
+                     background: Palette.bg, minimum: 4.5),
+        ContrastPair(name: "the day's line: ink on the screen", foreground: Palette.ink, background: Palette.bg,
+                     minimum: 4.5),
+        ContrastPair(name: "the day's count and the strip's weekdays: ink2 on the screen", foreground: Palette.ink2,
+                     background: Palette.bg, minimum: 4.5),
+        ContrastPair(name: "free block: ink2 on the screen", foreground: Palette.ink2, background: Palette.bg,
+                     minimum: 4.5),
+        ContrastPair(name: "Remember: roseDeepText on roseDeepWash", foreground: Palette.roseDeepText,
+                     background: Palette.roseDeepWash, minimum: 4.5),
+        ContrastPair(name: "link card and compact day off: ink on the card", foreground: Palette.ink,
+                     background: Palette.surface, minimum: 4.5),
+        ContrastPair(name: "link card and compact day off: ink2 on the card", foreground: Palette.ink2,
+                     background: Palette.surface, minimum: 4.5)
     ]
 
     private static let parts: [ContrastPair] = [
@@ -50,6 +65,15 @@ struct CalendarContrastTests {
         ContrastPair(name: "progress bar: sage on the list row", foreground: Palette.sage,
                      background: Palette.surface, minimum: 3),
         ContrastPair(name: "selected day ring: selectionInk on the screen", foreground: Palette.selectionInk,
+                     background: Palette.bg, minimum: 3),
+        // D118: the dashed outline of free time is the only thing that draws it, so it is a UI part (3:1).
+        ContrastPair(name: "free block's dashed outline: ink3 on the screen", foreground: Palette.ink3,
+                     background: Palette.bg, minimum: 3),
+        ContrastPair(name: "free row's dashed outline at large sizes: ink3 on the screen", foreground: Palette.ink3,
+                     background: Palette.surface, minimum: 3),
+        ContrastPair(name: "occupancy dots: accent on the screen", foreground: Palette.accent, background: Palette.bg,
+                     minimum: 3),
+        ContrastPair(name: "occupancy dots of a past day: ink3 on the screen", foreground: Palette.ink3,
                      background: Palette.bg, minimum: 3)
     ]
 

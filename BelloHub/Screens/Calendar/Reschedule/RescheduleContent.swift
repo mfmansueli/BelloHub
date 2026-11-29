@@ -156,6 +156,7 @@ struct RescheduleContent: View {
                     locale: locale
                 )
                     .font(Typography.meta).foregroundStyle(Palette.ink2)
+                    .accessibilityIdentifier("reschedule.service")
                 Text(
                     spoken: LocalizedStringResource(
                         "reschedule.now", defaultValue: "Now: \(formatters.dateTime(appointment.startsAt))"

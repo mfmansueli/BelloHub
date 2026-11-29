@@ -16,18 +16,33 @@ extension XCUIApplication {
     }
 
     /// A visit is identified by `calendar.visit.<id>`; a test does not know the id, so it asks for the prefix. The
-    /// menu of a visit uses `calendar.visit.menu.`, which is left out.
+    /// menu of a visit uses `calendar.visit.menu.` and its "Remember" chip `calendar.visit.remember`, which are left
+    /// out. The days on each side of the one shown are pages already drawn off screen (D118): `calendarVisitsOnScreen`
+    /// keeps the shown day's.
     @MainActor
     var calendarVisits: XCUIElementQuery {
         descendants(matching: .any).matching(NSPredicate(
             format: "identifier BEGINSWITH 'calendar.visit.' AND NOT identifier BEGINSWITH 'calendar.visit.menu.'"
+                + " AND identifier != 'calendar.visit.remember'"
         ))
     }
 
-    /// The free hours of the day view are `calendar.slot.<hour>`.
+    /// The visits of the page on screen.
+    @MainActor
+    var calendarVisitsOnScreen: [XCUIElement] {
+        let screen = windows.firstMatch.frame
+        return calendarVisits.allElementsBoundByIndex.filter {
+            screen.contains(CGPoint(x: $0.frame.midX, y: screen.midY))
+        }
+    }
+
+    /// The times of the day view that book at a tap: the hour rows (`calendar.slot.<hour>`) and the dashed free blocks
+    /// laid over the free ones (`calendar.free.<index>`, D118).
     @MainActor
     var calendarSlots: XCUIElementQuery {
-        descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'calendar.slot.'"))
+        descendants(matching: .any).matching(NSPredicate(
+            format: "identifier BEGINSWITH 'calendar.slot.' OR identifier BEGINSWITH 'calendar.free.'"
+        ))
     }
 
     /// The hour of a `calendar.slot.<hour>` element.
@@ -68,13 +83,61 @@ extension XCUIApplication {
         return nil
     }
 
-    /// The bottom of the pinned calendar header: the week strip in the day mode, else the Day/Week control.
+    /// The bottom of the pinned calendar header: the line under the week strip in the day mode, else the Day/Week
+    /// control. Only the strip's days on screen count: the strip pages by week, so the weeks beside it are in the tree.
     @MainActor
     private var calendarHeaderBottom: CGFloat {
+        let screen = windows.firstMatch.frame
         let strip = descendants(matching: .any)
             .matching(NSPredicate(format: "identifier BEGINSWITH 'calendar.stripDay.'")).allElementsBoundByIndex
+            .filter { screen.contains($0.frame) }
+        let summary = element("calendar.summary")
         let bottoms = strip.map(\.frame.maxY) + [element("calendar.modePicker").frame.maxY]
+            + (summary.exists ? [summary.frame.maxY] : [])
         return bottoms.max() ?? 0
+    }
+
+    /// Swipes the day (or the week) to the next or the previous one, as her finger does: a horizontal drag across the
+    /// content under the header, in the reading direction (`rightToLeft` for Arabic).
+    @MainActor
+    func swipeCalendar(forward: Bool, rightToLeft: Bool = false) {
+        dragAcross(atHeight: windows.firstMatch.frame.minY + windows.firstMatch.frame.height * 0.7, forward: forward,
+                   rightToLeft: rightToLeft)
+    }
+
+    /// Swipes the week strip to the next or the previous week.
+    @MainActor
+    func swipeStrip(forward: Bool, rightToLeft: Bool = false) {
+        let screen = windows.firstMatch.frame
+        let day = descendants(matching: .any)
+            .matching(NSPredicate(format: "identifier BEGINSWITH 'calendar.stripDay.'")).allElementsBoundByIndex
+            .first { screen.contains($0.frame) }
+        XCTAssertNotNil(day, "no week strip on screen")
+        dragAcross(atHeight: day?.frame.midY ?? screen.midY, forward: forward, rightToLeft: rightToLeft)
+    }
+
+    @MainActor
+    private func dragAcross(atHeight height: CGFloat, forward: Bool, rightToLeft: Bool) {
+        let width = windows.firstMatch.frame.width
+        let towardsStart = forward != rightToLeft
+        let origin = coordinate(withNormalizedOffset: .zero)
+        let from = origin.withOffset(CGVector(dx: width * (towardsStart ? 0.88 : 0.12), dy: height))
+        let to = origin.withOffset(CGVector(dx: width * (towardsStart ? 0.12 : 0.88), dy: height))
+        from.press(forDuration: 0.05, thenDragTo: to, withVelocity: .fast, thenHoldForDuration: 0)
+    }
+
+    /// Waits until the week strip shows `day` (a start of day in São Paulo, the seeds' zone) as the selected one.
+    @MainActor
+    func waitForSelectedStripDay(_ day: Date, timeout: TimeInterval = 5) -> Bool {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "America/Sao_Paulo") ?? .current
+        let number = calendar.component(.day, from: day)
+        let screen = windows.firstMatch.frame
+        return XCUIElement.poll(timeout: timeout) {
+            self.descendants(matching: .any)
+                .matching(NSPredicate(format: "identifier == %@ AND selected == true", "calendar.stripDay.\(number)"))
+                .allElementsBoundByIndex.contains { screen.contains($0.frame) }
+        }
     }
 
     /// Opens the menu of a visit with a long press and chooses an item by its identifier, or by its English label when
@@ -98,9 +161,11 @@ extension XCUIApplication {
 
     /// Scrolls the day until the whole visit lies between the pinned header and the lower quarter of the screen. The
     /// day view opens one hour before now, so late in the day a morning visit sits under the header, where it still
-    /// reports `isHittable` but a long press lands on the week strip (found at 18:50 São Paulo, 2026-10-11).
+    /// reports `isHittable` but a long press lands on the week strip (found at 18:50 São Paulo, 2026-10-11). Sixteen
+    /// drags at most: at the largest text Saturday's visit sits at the end of the week list, eight drags down, and
+    /// the month's own line (D118) took a ninth, so the press landed short of the menu and opened the visit.
     @MainActor
-    func bringClearOfCalendarHeader(_ element: XCUIElement, attempts: Int = 8) {
+    func bringClearOfCalendarHeader(_ element: XCUIElement, attempts: Int = 16) {
         let window = windows.firstMatch.frame
         let lowest = window.minY + window.height * 0.75
         for _ in 0..<attempts {

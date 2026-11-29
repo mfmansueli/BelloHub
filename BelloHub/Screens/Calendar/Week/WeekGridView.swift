@@ -17,6 +17,8 @@ struct WeekGridView: View {
     let now: Date
     let formatters: Formatters
     let hourHeight: CGFloat
+    /// What VoiceOver reads for a day's heading (`DayBriefText.heading`): the date, its clients and its free time.
+    let headingLabel: (Date) -> String
     let onSelectDay: (Date) -> Void
     let onTapSlot: (Date) -> Void
     let onReschedule: (UUID) -> Void
@@ -89,7 +91,7 @@ struct WeekGridView: View {
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel(Text(verbatim: text.daySummary(layout, now: now)))
+                .accessibilityLabel(Text(verbatim: headingLabel(layout.day)))
                 .accessibilityAddTraits(.isHeader)
                 .accessibilityHint(Text("calendar.week.dayHint"))
                 .accessibilityIdentifier("calendar.week.day.\(formatters.calendar.component(.day, from: layout.day))")
@@ -154,7 +156,8 @@ struct WeekGridView: View {
             let blockHeight = WeekBlockGeometry.height(height(of: placed.interval, in: layout))
             VisitBlock(
                 appointment: appointment, clientName: clientName(appointment), density: .compact, text: text,
-                onReschedule: { onReschedule(appointment.id) }, onCancel: { onCancel(appointment.id) }
+                compactWidth: place.width, onReschedule: { onReschedule(appointment.id) },
+                onCancel: { onCancel(appointment.id) }
             )
             .frame(width: place.width, height: blockHeight)
             .offset(x: place.leading, y: y(placed.interval.start, in: layout))
