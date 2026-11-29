@@ -1,5 +1,45 @@
 # RESUME HERE (2026-11-28 evening)
 
+## RESUME HERE (2026-11-30 00:10, owner's tokens nearly out)
+
+DONE this session (all on layout-tweaks unless noted): SHEET-1 merged + installed + owner-verified; PROTO-1 prototype
+passes 1-3 published (https://claude.ai/artifact/DA3Pcuk6yLE8tmpbXB4oWA, seq 5; source saved in
+design/prototype/clientes-2026-11/); D121, D122 recorded.
+
+OWNER APPROVED the prototype ("adorei o protótipo novo") with one condition: NOTICE-1 below. Implementation of the
+Clients / records / forms / Registrar atendimento / Mais › Clientes redesign may start after NOTICE-1's levels page is
+approved (the redesign uses those levels).
+
+NEXT, in order:
+1. Collect the running agents' results (they keep working in their worktrees; if a session ended, read their branches):
+   - HOME-2 (flow/w5-home2, .claude/worktrees/w5-home2): Home lead card first, starts as two tiles in one row,
+     next-visit actions in one row, iCloud full = avatar badge + line in Quick access/More profile card. Review shots,
+     merge, fast + HomeUITests + ICloudSyncUITests, install on both iPhones (scripts/run-device.sh).
+   - WEB-2 (flow/w5-web2, .claude/worktrees/w5-web2): business name as the booking page title (her name under it),
+     current brand mark without the dark tile (+ favicon, e-mails), busy state at tap on every server-bound web button,
+     cause of the slow "Send verification code". Review shots, merge, web quick, deploy to bello-hub from a clean
+     temporary worktree (owner's untracked .codex/, reports/, research_notes/ stay untouched). minInstances only if
+     the owner says (costs money).
+   - CAP-1 (flow/w5-tour, .claude/worktrees/w5-tour): real screenshots of today's client flows. Then the prototype's
+     "Hoje" accuracy pass (copy design/prototype/clientes-2026-11/index.html to the scratchpad, fix, republish the same
+     artifact with its url).
+2. NOTICE-1 (owner, 2026-11-30): too many notices and alerts take space and make her look everywhere. Keep them, but
+   quieter, smaller, spaced, by priority, consistent across the app AND the booking site:
+   - Level 1, status line: small icon + one line, no box (draft saved, syncing, iCloud full).
+   - Level 2, line with action: one line, colored dot, "Ver" at the end (link without answer, new answers, page out
+     of date).
+   - Level 3, card as today: only what blocks or is risky (offline and the page not taking bookings, allergies in
+     "Importante saber", an error that prevents saving).
+   - One at a time ("2 avisos" line that opens), placed where it matters (not always on top of Home), gone when
+     resolved; contrast stays WCAG AA (smaller, not fainter).
+   Steps: inventory every notice (OfflineBanner, ErrorNotice, TimeZoneNoticeView, card notices, web Notice components),
+   classify into the three levels, publish a before/after page for the owner, then implement through the shared
+   components (one change everywhere) + DESIGN.md + tests.
+3. Then the Clients redesign implementation from the approved prototype (copy through bellohub-copywriter and
+   bellohub-translator; Forms Pro gate per D121; templates per D122).
+4. Round end: full + audit + check-warnings, scripts/clean-worktrees.sh layout-tweaks, PR layout-tweaks → main only
+   when the owner says.
+
 Branch layout-tweaks: WELCOME-1, HOME-1, ONB-1 merged (HEAD 518fa5a3 + merges), installed on iago Lima iphone and Mansuelli iPhone 18 Pro Max. Fast plan 3743 passed; targeted UI tests passed.
 - Home-visit server/web (HOME-1) NOT deployed: needs the owner's OK; then set PublishPayloads.sendsVisitFields = true and update the payload test schema.
 - Owner feedback queued: booking page "Requirements to go online" title misleads (only link + 1 active service block); proposal: "Before going online", mark place/hours optional/check. Owner said "entendi"; do it with the next batch (copywriter).

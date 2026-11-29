@@ -2,6 +2,8 @@
 
 This file is the memory across context resets. Read it first in every session; update it at the end of every stage and whenever something notable happens. Humans read it to see what happened while they were away.
 
+**Latest resume point: `docs/agent-notes/w5-resume.md` (RESUME HERE block at the top).**
+
 ## Open questions for humans (top = most urgent)
 Updated 2026-11-26 (wave 5, DC-03). The owner's list of what only he can do is `docs/14-HUMAN-TASKS.md` ("What is
 left for you"); the launch questions and his answers of 2026-11-26 are in `docs/plans/wave-5.md` §7 (D77-D81).
