@@ -193,6 +193,17 @@ STYLE_RULES = [
     # booking request is Terminanfrage, a guardian sorgeberechtigt (the word of the guardian consent text).
     ("de", "all", r"(?i)buchungsanfrage", "LANG-25 de: a booking request is Terminanfrage (glossary)"),
     ("de", "all", r"(?i)erziehungsberechtigt", "LANG-25 de: a guardian is sorgeberechtigt (glossary)"),
+    # LANG-26 (translator w5-left, glossary "booking request"): one term for a client's request from the booking page,
+    # in the Inbox card, the request screen, Home, the Alerts empty state and the push alike.
+    ("pt-BR", "all", r"(?i)\bpedidos? de reserva\b", "LANG-26 pt-BR: a booking request is pedido de agendamento (glossary)"),
+    *[(code, "all", r"(?i)\bsolicitud(es)? de reserva\b", f"LANG-26 {code}: a booking request is solicitud de cita (glossary)")
+      for code in ("es-MX", "es")],
+    ("it", "all", r"(?i)\brichiest[ae] di appuntament[oi]\b", "LANG-26 it: a booking request is richiesta di prenotazione (glossary)"),
+    ("fr", "all", r"(?i)\bdemandes? de rendez-vous\b", "LANG-26 fr: a booking request is demande de réservation (glossary)"),
+    ("tr", "all", r"(?i)\brandevu iste[kğ]", "LANG-26 tr: a booking request is randevu talebi (glossary)"),
+    ("id", "all", r"(?i)\bpermintaan (janji temu|pemesanan)\b", "LANG-26 id: a booking request is permintaan booking (glossary)"),
+    ("hi", "all", r"अपॉइंटमेंट (अनुरोध|रिक्वेस्ट)", "LANG-26 hi: a booking request is बुकिंग अनुरोध (glossary)"),
+    ("ar", "all", r"طلبات مواعيد", "LANG-26 ar: booking requests are طلبات الحجز / طلبات حجز (glossary)"),
     # LANG-15 (glossary "booking link" / "booking page", copywriter 2026-11-26): the link carries the page's word.
     ("id", "all", r"(?i)\btautan janji temu", "LANG-15 id: tautan pemesanan (glossary)"),
     # On the client pages "halaman janji temu" is the client's own appointment page (Bk-9), another page.

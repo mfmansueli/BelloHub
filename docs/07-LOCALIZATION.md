@@ -419,6 +419,8 @@ placeholder). A `KEY_RULES` rule fails on a tr value of these keys that starts w
   and *Bedingungen* (374 pt) break it; *AGB* is the label German buyers expect next to a purchase, and the document it
   opens keeps its title *Nutzungsbedingungen*. fr *CGU* likewise opens the *Conditions d'utilisation*.
 
+**LANG-26 (decided 2026-11-29, translator w5-left): one term for the booking request** (glossary "booking request"), on the Inbox card, the request screen, Home's row, the Alerts empty state and the push: pt-BR *pedido de agendamento*, pt-PT *pedido de marcação*, es/es-MX *solicitud de cita*, it *richiesta di prenotazione*, fr *demande de réservation*, de *Terminanfrage*, tr *randevu talebi*, id *permintaan booking*, hi *बुकिंग अनुरोध*, ar *طلب حجز* (*طلبات الحجز*). `LANG-26` rules in scripts/check-strings.py fail on the variants that had crept in (*pedido de reserva, solicitud de reserva, richiesta di appuntamento, demande de rendez-vous, randevu isteği, permintaan janji temu / pemesanan, अपॉइंटमेंट अनुरोध, طلبات مواعيد*). The client's own e-mails and pages say just *pedido / solicitud / richiesta / demande*, the same head noun.
+
 **LANG-25 (decided 2026-11-29, translator w5-snap): no word wider than its line at the largest text size.** SwiftUI
 cannot hyphenate (it ignores soft hyphens), so at accessibility3 on the 375 pt iPhone SE a word wider than its column
 breaks letter by letter with no hyphen (*Buchungsanfrag|e*). The component snapshots measured about 13 letters per word

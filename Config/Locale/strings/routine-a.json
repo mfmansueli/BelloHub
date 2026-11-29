@@ -182,13 +182,13 @@
    "Pedidos de marcação para responder",
    "Solicitudes de cita por responder",
    "Solicitudes de cita por responder",
-   "Richieste di appuntamento da gestire",
-   "Demandes de rendez-vous à traiter",
+   "Richieste di prenotazione da gestire",
+   "Demandes de réservation à traiter",
    "Terminanfragen zum Beantworten",
    "Yanıt bekleyen randevu talepleri",
-   "Permintaan janji temu untuk dijawab",
-   "जवाब देने वाले अपॉइंटमेंट अनुरोध",
-   "طلبات مواعيد بانتظار الرد"
+   "Permintaan booking untuk dijawab",
+   "जवाब के इंतज़ार में बुकिंग अनुरोध",
+   "طلبات حجز بانتظار الرد"
   ],
   [
    "home.today.requests.subtitle",

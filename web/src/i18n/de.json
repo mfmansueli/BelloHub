@@ -290,7 +290,7 @@
   "cl4.keyHelp": "Ihre Antworten werden auf Ihrem Gerät mit einem Schlüssel versiegelt, den nur {name} besitzt. Bello Hub kann sie nicht lesen.",
   "cl4.keyId": "Formularschlüssel {keyId}",
   "cl4.minor.name": "Name der jungen Person",
-  "cl4.minor.text": "Ein Elternteil oder die gesetzliche Vertretung antwortet an seiner Stelle und begleitet den Besuch.",
+  "cl4.minor.text": "Ein Elternteil oder eine sorgeberechtigte Person antwortet für sie und kommt mit zum Termin.",
   "cl4.minor.title": "Gilt dieser Besuch einer Person unter 18 Jahren?",
   "cl4.redo": "Erneut senden",
   "cl4.sealed": "Ihre Antworten wurden versiegelt und gesendet. Nur {name} kann sie lesen. Der Bogen wird 12 Monate lang nicht erneut abgefragt.",

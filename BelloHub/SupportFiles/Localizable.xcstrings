@@ -11750,19 +11750,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Las solicitudes de reserva y los recordatorios aparecerán aquí."
+            "value" : "Las solicitudes de cita y los recordatorios aparecerán aquí."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Las solicitudes de reserva y los recordatorios aparecerán aquí."
+            "value" : "Las solicitudes de cita y los recordatorios aparecerán aquí."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Las solicitudes de reserva y los recordatorios aparecerán aquí."
+            "value" : "Las solicitudes de cita y los recordatorios aparecerán aquí."
           }
         },
         "fr" : {
@@ -11780,7 +11780,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Permintaan pemesanan dan pengingat akan muncul di sini."
+            "value" : "Permintaan booking dan pengingat akan muncul di sini."
           }
         },
         "it" : {
@@ -11804,7 +11804,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Randevu istekleri ve hatırlatmalar burada görünecek."
+            "value" : "Randevu talepleri ve hatırlatmalar burada görünecek."
           }
         }
       }
@@ -134978,7 +134978,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "طلبات مواعيد بانتظار الرد"
+            "value" : "طلبات حجز بانتظار الرد"
           }
         },
         "de" : {
@@ -135020,25 +135020,25 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Demandes de rendez-vous à traiter"
+            "value" : "Demandes de réservation à traiter"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "जवाब देने वाले अपॉइंटमेंट अनुरोध"
+            "value" : "जवाब के इंतज़ार में बुकिंग अनुरोध"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Permintaan janji temu untuk dijawab"
+            "value" : "Permintaan booking untuk dijawab"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Richieste di appuntamento da gestire"
+            "value" : "Richieste di prenotazione da gestire"
           }
         },
         "pt-BR" : {
@@ -216698,7 +216698,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Novo pedido de reserva aguardando sua aprovação"
+            "value" : "Novo pedido de agendamento aguardando sua aprovação"
           }
         },
         "pt-PT" : {
