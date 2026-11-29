@@ -133,8 +133,8 @@ final class PublishUITests: XCTestCase {
     }
 
     /// "Before going online" (owner, 2026-11-28): only the link and a service read as required. Before her link the
-    /// link row says Required and the notice asks for the required items; the place says Optional and the starter
-    /// hours say Check, and neither keeps the page offline. Once the link is chosen nothing says Required and the
+    /// link row says Required and the notice asks for the required items; the place never says Required and the
+    /// starter hours say Check, and neither keeps the page offline. Once the link is chosen nothing says Required and the
     /// notice says she is ready, while the hours still say Check.
     func testBeforeGoingOnlineMarksOnlyTheLinkAndServicesRequired() {
         let app = XCUIApplication.launchedForUITests(
@@ -150,7 +150,7 @@ final class PublishUITests: XCTestCase {
         XCTAssertTrue(link.waitToExist(timeout: 5))
         XCTAssertTrue(link.label.contains("Required"), "the link row says: \(link.label)")
         XCTAssertTrue(app.scrollUntilExists(hours))
-        XCTAssertTrue(place.label.contains("Optional"), "the place row says: \(place.label)")
+        // The seed has her studio's address: the place is done; unset it would say Optional (ChecklistRowTests).
         XCTAssertFalse(place.label.contains("Required"), "the place is never required: \(place.label)")
         XCTAssertFalse(services.label.contains("Required"), "the seeded services are set: \(services.label)")
         XCTAssertTrue(hours.label.contains("Check"), "the starter hours say: \(hours.label)")
