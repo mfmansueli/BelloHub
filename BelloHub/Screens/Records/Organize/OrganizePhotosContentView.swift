@@ -31,7 +31,6 @@ struct OrganizePhotosContentView: View {
                 }
                 .task { await viewModel.loadAsync() }
         }
-        .presentationBackground(Palette.bg)
     }
 
     @ViewBuilder

@@ -6,7 +6,7 @@ scripts/check-ui-patterns.sh.
 Rules: 1 destructive swipe tint (SwipePalette), 2 focus ring (.fieldBorder), 3 circle photo (Avatar), 4 menu picker
 (MenuRow), 5 word after a Spacer (ListRowContent / LabelValueLayout), 6 segmented picker (SegmentedChoiceRow), 7 swipe
 Delete that asks (SwipeDeleteButton), 8 question next to what asked (anchoredConfirmation, anchor: .row,
-confirmationRow)."""
+confirmationRow), 9 every sheet and full-screen cover one surface edge to edge (belloSheet, belloFullScreenCover)."""
 import pathlib
 import re
 import sys
@@ -23,6 +23,9 @@ SEGMENTED = r"\.pickerStyle\(\s*(?:\.segmented|SegmentedPickerStyle\(\))\s*\)"
 # The one owner of the system question, which opens it next to what asked (rule 8).
 CONFIRMATION_OWNER = "DesignSystem/Components/AnchoredConfirmation.swift"
 SWIPE_DELETE_OWNER = "DesignSystem/Components/SwipeDeleteButton.swift"
+# The one owner of the sheet presentation, which gives every sheet the app's background (rule 9).
+SHEET_OWNER = "DesignSystem/Components/BelloSheet.swift"
+BARE_PRESENTATION = re.compile(r"(?<!\w)\.?(sheet|fullScreenCover)\(\s*(?:isPresented|item)\s*:")
 # Views that hold a whole screen, a list or a group of controls: a question on one points at its middle (rule 8).
 CONTAINERS = {"ScrollView", "List", "Form", "VStack", "LazyVStack", "HStack", "LazyHStack", "ZStack", "Group",
               "NavigationStack", "NavigationSplitView", "TabView", "GeometryReader", "ScrollViewReader", "Section",
@@ -207,6 +210,18 @@ def check(path, text):
             if is_container(code, head):
                 yield (f"{rel}:{code.count(chr(10), 0, match.start()) + 1}: question on {head}, which points at its "
                        "middle; put it on the control that asks (or anchor: .row for a swipe or a menu)")
+    # 9. A sheet is one surface from edge to edge: the import result showed the sheet's grey in strips down both sides
+    #    of a narrower column (owner, 2026-11-29, SHEET-1). Every sheet and full-screen cover goes through
+    #    belloSheet / belloFullScreenCover, which set the sheet's own background to Palette.bg once (a system screen
+    #    such as the share sheet: systemSheet / systemFullScreenCover); no screen sets it by hand.
+    if SHEET_OWNER not in str(rel):
+        for match in BARE_PRESENTATION.finditer(code):
+            kind = match.group(1)
+            yield (f"{rel}:{code.count(chr(10), 0, match.start()) + 1}: bare .{kind}; use bello{kind[0].upper()}"
+                   f"{kind[1:]} (or system{kind[0].upper()}{kind[1:]} for a system screen)")
+        for match in re.finditer(r"\.presentationBackground\(\s*Palette\.bg\s*\)", code):
+            yield (f"{rel}:{code.count(chr(10), 0, match.start()) + 1}: sheet background set by hand; belloSheet "
+                   "sets it for every sheet")
     if SWIPE_DELETE_OWNER not in str(rel) and "SwipeDeleteButton(" in code and ".confirmationRow(" not in code:
         yield (f"{rel}:1: a swipe Delete whose rows are not marked: add .confirmationRow(id) so its question opens "
                "from the row")

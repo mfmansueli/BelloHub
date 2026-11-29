@@ -51,7 +51,7 @@ struct EditablePhotoAvatar: View {
             .accessibilityLabel(Text(hasPhoto ? "avatarPhoto.change" : "avatarPhoto.add"))
             .accessibilityIdentifier(identifier)
             .avatarPhotoPicker(ownerID: ownerID, prefersFrontCamera: prefersFrontCamera, action: $action)
-            .fullScreenCover(isPresented: $showsPhoto) {
+            .belloFullScreenCover(isPresented: $showsPhoto) {
                 AvatarPhotoViewer(ownerID: ownerID, name: name)
                     .navigationTransition(.zoom(sourceID: ownerID, in: transition))
             }

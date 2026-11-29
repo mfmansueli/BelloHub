@@ -42,14 +42,13 @@ struct DeleteAccountSheet: View {
                     }
                 }
             }
-            .sheet(
+            .belloSheet(
                 isPresented: $showsExport, onDismiss: { viewModel.send(.exportFinished) },
                 content: { NavigationStack { ExportAllView() } }
             )
         }
         // Manage subscriptions can fail while the sheet stays open: its problem toast is drawn here (S03).
         .toastHost(inPresentation: true)
-        .presentationBackground(Palette.bg)
         .interactiveDismissDisabled(viewModel.isDeleting || isDone)
     }
 

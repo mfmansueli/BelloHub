@@ -23,7 +23,7 @@ struct SetupPreviewRow: View {
             .buttonStyle(.plain)
             .accessibilityIdentifier("account.previewSetupButton")
         }
-        .fullScreenCover(isPresented: $isPresented) {
+        .belloFullScreenCover(isPresented: $isPresented) {
             SetupPreviewView()
         }
     }

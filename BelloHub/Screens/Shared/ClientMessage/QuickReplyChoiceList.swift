@@ -51,7 +51,7 @@ struct QuickReplyChoiceList: View {
             onEdit: { id in if let reply = reply(id) { open(.edit(reply)) } },
             onDelete: { id in pendingDeletion = reply(id) }
         )
-        .sheet(item: $editorMode, onDismiss: closedEditor) { mode in
+        .belloSheet(item: $editorMode, onDismiss: closedEditor) { mode in
             if let editor { QuickReplyEditorSheet(mode: mode, viewModel: editor) }
         }
         .quickReplyDeletionDialog($pendingDeletion, anchor: .row, onConfirm: delete)

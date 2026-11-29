@@ -61,7 +61,6 @@ struct OptionAddSheet: View {
             .onAppear { isFocused = true }
         }
         .presentationDetents([.medium, .large])
-        .presentationBackground(Palette.bg)
     }
 
     // MARK: - Parts

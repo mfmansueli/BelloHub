@@ -42,7 +42,6 @@ struct CustomServiceSheet: View {
             .safeAreaInset(edge: .bottom) { addButton }
         }
         .presentationDetents([.large])
-        .presentationBackground(Palette.bg)
         .toastHost(inPresentation: true)
     }
 

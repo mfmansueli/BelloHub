@@ -70,7 +70,7 @@ struct ConsentRecordSheet: View {
         .scrollDismissesKeyboard(.interactively)
         .safeAreaInset(edge: .bottom) { saveBar }
         .background(Palette.bg)
-        .fullScreenCover(isPresented: $isScanning) {
+        .systemFullScreenCover(isPresented: $isScanning) {
             DocumentScannerSheet { pages in
                 isScanning = false
                 if let pages { Task { await viewModel.attachScan(pages) } }

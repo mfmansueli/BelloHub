@@ -121,7 +121,6 @@ struct FieldAnswersSheet: View {
             }
         }
         .presentationDetents([.medium, .large])
-        .presentationBackground(Palette.bg)
         .interactiveDismissDisabled(hasChanges)
     }
 }

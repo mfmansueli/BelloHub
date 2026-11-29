@@ -55,11 +55,11 @@ struct ClientProfileView: View {
                 }
             }
             .task { viewModel.startListening() }
-            .sheet(item: $comparing) { pair in
+            .belloSheet(item: $comparing) { pair in
                 PhotoCompareSheet(first: pair.first, second: pair.second, formatters: formatters,
                                   load: viewModel.fullPhoto(for:))
             }
-            .fullScreenCover(item: $viewingPhotos) { request in PhotoViewerView(request: request) }
+            .belloFullScreenCover(item: $viewingPhotos) { request in PhotoViewerView(request: request) }
             .alert(Text("clientProfile.call.failedTitle"), isPresented: callFailed) {
                 Button(role: .cancel) {} label: { Text("common.close") }
             } message: {

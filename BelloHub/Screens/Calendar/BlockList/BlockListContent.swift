@@ -42,7 +42,6 @@ struct BlockListContent: View {
         }
         .task { viewModel.startListening() }
         .presentationDetents([.large])
-        .presentationBackground(Palette.bg)
     }
 
     @ViewBuilder

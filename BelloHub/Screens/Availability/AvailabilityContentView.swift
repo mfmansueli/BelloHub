@@ -72,8 +72,8 @@ struct AvailabilityContentView: View {
         .navigationBarTitleDisplayMode(.inline)
         .refreshable { await viewModel.loadAsync() }
         .task { await viewModel.loadAsync() }
-        .sheet(item: $editor, onDismiss: reviewPendingChange) { mode in sheet(for: mode) }
-        .sheet(item: $reviewing, onDismiss: viewModel.discardPendingChange) { _ in
+        .belloSheet(item: $editor, onDismiss: reviewPendingChange) { mode in sheet(for: mode) }
+        .belloSheet(item: $reviewing, onDismiss: viewModel.discardPendingChange) { _ in
             ClosingHoursReviewSheet(viewModel: viewModel, formatters: formatters)
         }
         // A weekday switched off has no editor sheet: the review comes up at once.

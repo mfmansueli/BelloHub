@@ -48,7 +48,7 @@ struct CatalogComponentsSection: View {
             Button { showsSheet = true } label: { Text("catalog.sample.sheetTitle") }
                 .buttonStyle(.belloSecondary)
         }
-        .sheet(isPresented: $showsSheet) {
+        .belloSheet(isPresented: $showsSheet) {
             VStack(alignment: .leading) {
                 SheetHeader(title: "catalog.sample.sheetTitle", closeLabel: "catalog.sample.closeLabel") {
                     showsSheet = false

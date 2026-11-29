@@ -281,6 +281,8 @@ Only inside 4.2 / 4.3: chips + "+ New tag" alert (`:35-44`). ✅ works. 💡 no 
 ### 4.6 Import clients  (`Clients/Import/`)
 Re-checked only for the endings (the audit found it complete): result "View clients" closes both sheets (`ClientsTabView.swift:50`, `NewClientView.swift:76-79`) ✅; paywall in the middle resumes with "Import the rest" ✅; "Send my booking link" after an import is still missing (CH-14, 💡); "Other booking apps, Coming soon" is removed before App Review (LP-03, D83, 🔧 69271df9).
 
+Result sheet strips (owner, 2026-11-29, SHEET-1): with nothing under the title (no skipped rows, nothing waiting for a plan) the result's scroll view shrank to the width of its title, so the text sat off the gutter and the sheet's grey showed down both sides. 🔧 flow/w5-sheets: every sheet through `belloSheet` (sheet background `Palette.bg`), `StaggeredStack` fills the width; `ImportClientsUITests.testASmallGroupCanBeTriedFirst` asserts the gutter and the edge pixels. The choose step's "Before you import" lost its first letter on the list row's edge: inset like the card's labels.
+
 Phone contacts (owner bug 2026-11-26, CLI-26): tapping Done in the system picker closed the whole import, so nothing was ever imported. 🔧 flow/w5-importfix: the picker is presented from a hidden UIKit host (`Managers/Import/ContactPickerHost.swift`), so its own dismissal closes only the picker; Cancel keeps the import open and the picker opens again. `ContactsImportUITests` drives the real picker (the `-uiContacts` fixture never showed it, which is why no test caught it).
 
 ### Hand-off from the client web into the record (Alerts "From your clients", `Alerts/Cards/MailboxAlertCards.swift`)

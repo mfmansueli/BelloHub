@@ -72,7 +72,6 @@ struct FieldEditorSheet: View {
             .onDisappear { viewModel.dismissError() }
         }
         .presentationDetents([.large])
-        .presentationBackground(Palette.bg)
         .interactiveDismissDisabled(draft != initialDraft)
     }
 

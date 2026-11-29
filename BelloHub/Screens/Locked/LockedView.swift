@@ -33,7 +33,7 @@ struct LockedView: View {
             .scrollBounceBehavior(.basedOnSize)
         }
         .background { GlowBackdrop() }
-        .sheet(isPresented: $showsRestore) {
+        .belloSheet(isPresented: $showsRestore) {
             if let recoveryKey {
                 RestoreKeySheet(service: recoveryKey) {
                     showsRestore = false

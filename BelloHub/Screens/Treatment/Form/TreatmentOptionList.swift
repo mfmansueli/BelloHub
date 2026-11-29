@@ -53,7 +53,7 @@ struct TreatmentOptionList: View {
             onDelete: { name in deleteTarget = editing?.target(name) }
         )
         .environment(\.defaultMinListRowHeight, Spacing.gloveTarget)
-        .sheet(isPresented: $isAdding, onDismiss: applyPending) {
+        .belloSheet(isPresented: $isAdding, onDismiss: applyPending) {
             OptionAddSheet(title: addSheetTitle ?? Text(verbatim: title), existing: options) { name, save in
                 pending = Pending(name: name, save: save)
             }

@@ -54,7 +54,7 @@ struct SessionPlanFormFields: View {
             ) { serviceList }
             .belloCard(cornerRadius: Radius.tile)
         }
-        .sheet(isPresented: $addsService) { NewServiceSheet { viewModel.serviceWasCreated($0) } }
+        .belloSheet(isPresented: $addsService) { NewServiceSheet { viewModel.serviceWasCreated($0) } }
     }
 
     private var serviceList: some View {

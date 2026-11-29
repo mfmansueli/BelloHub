@@ -86,7 +86,7 @@ struct ClientEditView: View {
             }
             // The success haptic of a save comes with its toast (ClientFormFeedback), so none is played here.
             .task { await viewModel.load() }
-            .sheet(isPresented: $showsMerge) {
+            .belloSheet(isPresented: $showsMerge) {
                 ClientMergeSheet(keptID: clientID, vault: vault, profile: profile, toasts: toasts, onMerged: {
                     showsMerge = false
                     onMerged()

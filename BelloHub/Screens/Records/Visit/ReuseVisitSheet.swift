@@ -64,7 +64,6 @@ struct ReuseVisitSheet: View {
                 }
             }
         }
-        .presentationBackground(Palette.bg)
     }
 
     // MARK: - Parts

@@ -40,7 +40,6 @@ struct MessageClientContentView: View {
         }
         .task { await viewModel.loadAsync() }
         .presentationDetents([.large])
-        .presentationBackground(Palette.bg)
     }
 
     private var title: Text {

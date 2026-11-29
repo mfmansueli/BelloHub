@@ -43,7 +43,7 @@ struct MoreView: View {
         // Her booking page and hours show under their rows; a failed read leaves the rows without a subtitle.
         .task { try? await bookingSetup.load(timeZoneID: profile.profile?.timeZoneID ?? TimeZone.current.identifier) }
         .task { await registration?.refreshUsage() }
-        .sheet(isPresented: $showsImport) {
+        .belloSheet(isPresented: $showsImport) {
             ImportClientsView(
                 businessRegionCode: profile.profile?.regionCode, clientTerm: profile.clientTerm,
                 onViewClients: {

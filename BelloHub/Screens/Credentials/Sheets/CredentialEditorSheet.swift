@@ -66,7 +66,6 @@ struct CredentialEditorSheet: View {
         // deleted credential's toast waits for the sheet to close and lands on the list.
         .toastHost(inPresentation: true)
         .presentationDetents([.large])
-        .presentationBackground(Palette.bg)
         .interactiveDismissDisabled(draft != initialDraft)
     }
 

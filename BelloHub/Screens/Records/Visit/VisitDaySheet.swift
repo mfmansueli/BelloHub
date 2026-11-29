@@ -62,7 +62,6 @@ struct VisitDaySheet: View {
                 }
             }
         }
-        .presentationBackground(Palette.bg)
         .interactiveDismissDisabled(viewModel.isWorking)
     }
 

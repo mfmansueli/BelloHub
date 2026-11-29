@@ -64,7 +64,7 @@ struct PersonalizationContentView: View {
             }
         }
         .task { await viewModel.load() }
-        .sheet(isPresented: $isAdding) {
+        .belloSheet(isPresented: $isAdding) {
             OptionAddSheet(title: Text(context.title.localized(in: locale)),
                            existing: viewModel.names(in: context), canSave: false) { name, _ in
                 viewModel.add(name, to: context)

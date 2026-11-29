@@ -74,7 +74,7 @@ struct BookingSettingsContentView: View {
         .refreshable { await viewModel.loadAsync() }
         .task { await viewModel.loadAsync() }
         .onAppear { viewModel.appear() }
-        .sheet(isPresented: $showsPauseSheet) {
+        .belloSheet(isPresented: $showsPauseSheet) {
             PauseSheet(viewModel: viewModel, formatters: formatters)
         }
     }

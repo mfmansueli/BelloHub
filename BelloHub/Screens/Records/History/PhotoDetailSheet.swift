@@ -39,7 +39,6 @@ struct PhotoDetailSheet: View {
             }
         }
         .presentationDetents([.large])
-        .presentationBackground(Palette.bg)
     }
 
     private func content(_ photo: Photo) -> some View {

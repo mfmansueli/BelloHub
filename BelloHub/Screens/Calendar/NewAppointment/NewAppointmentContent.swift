@@ -89,19 +89,18 @@ struct NewAppointmentContent: View {
                 }
             }
             .task { await viewModel.loadAsync() }
-            .sheet(isPresented: $showsNewClient) { newClientSheet }
+            .belloSheet(isPresented: $showsNewClient) { newClientSheet }
             // Back from Services: a service switched on or added is offered at once.
-            .sheet(isPresented: $showsServices, onDismiss: viewModel.load) { servicesSheet }
+            .belloSheet(isPresented: $showsServices, onDismiss: viewModel.load) { servicesSheet }
             .agendaSheet(item: $agendaSheet)
-            .sheet(isPresented: $addsService) {
+            .belloSheet(isPresented: $addsService) {
                 NewServiceSheet { _ in Task { await viewModel.servicesDidChange() } }
             }
-            .sheet(isPresented: $addsAddOn) {
+            .belloSheet(isPresented: $addsAddOn) {
                 NewAddOnSheet { _ in Task { await viewModel.addOnsDidChange() } }
             }
         }
         .presentationDetents([.large])
-        .presentationBackground(Palette.bg)
         .interactiveDismissDisabled(viewModel.hasUnsavedChoices)
     }
 

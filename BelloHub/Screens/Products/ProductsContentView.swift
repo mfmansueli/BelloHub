@@ -32,7 +32,7 @@ struct ProductsContentView: View {
                 }
             }
             .task { await viewModel.loadAsync() }
-            .sheet(item: $editor) { mode in
+            .belloSheet(item: $editor) { mode in
                 ProductEditorSheet(mode: mode, viewModel: viewModel)
             }
             .productDeletionDialog($pendingDeletion, anchor: .row) { product in

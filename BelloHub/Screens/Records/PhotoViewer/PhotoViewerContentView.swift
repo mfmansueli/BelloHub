@@ -46,7 +46,7 @@ struct PhotoViewerContentView: View {
                 }
         }
         .task { await viewModel.loadAsync() }
-        .sheet(isPresented: sharingBinding, onDismiss: viewModel.shareFinished) {
+        .systemSheet(isPresented: sharingBinding, onDismiss: viewModel.shareFinished) {
             if let file = viewModel.sharing {
                 ActivityShareSheet(url: file.url, excluded: [.saveToCameraRoll]) { _ in viewModel.shareFinished() }
                     .presentationDetents([.medium, .large])

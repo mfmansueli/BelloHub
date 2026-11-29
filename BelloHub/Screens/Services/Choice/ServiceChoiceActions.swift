@@ -40,7 +40,7 @@ private struct ServiceChoiceActions: ViewModifier {
             .onChange(of: model?.services.map(\.id) ?? []) { before, after in
                 if !Set(before).subtracting(after).isEmpty { onChange() }
             }
-            .sheet(item: $editor, onDismiss: onChange) { mode in
+            .belloSheet(item: $editor, onDismiss: onChange) { mode in
                 if let model { ServiceEditorSheet(mode: mode, viewModel: model, formatters: formatters) }
             }
             .serviceDeletionDialog(

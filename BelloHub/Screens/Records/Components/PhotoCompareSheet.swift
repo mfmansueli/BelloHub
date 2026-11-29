@@ -46,7 +46,6 @@ struct PhotoCompareSheet: View {
                 }
             }
         }
-        .presentationBackground(Palette.bg)
     }
 
     private func title(_ photo: Photo) -> Text {

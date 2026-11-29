@@ -58,7 +58,7 @@ struct AccountContentView: View {
                     .keyboardShortcut(.defaultAction)
             }
         }
-        .sheet(isPresented: deletionSheetBinding) {
+        .belloSheet(isPresented: deletionSheetBinding) {
             DeleteAccountSheet(viewModel: viewModel)
         }
     }

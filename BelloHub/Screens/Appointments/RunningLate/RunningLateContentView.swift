@@ -41,7 +41,6 @@ struct RunningLateContentView: View {
         .task { await viewModel.loadAsync() }
         .agendaSheet(item: $sheet)
         .presentationDetents([.large])
-        .presentationBackground(Palette.bg)
     }
 
     // MARK: - States

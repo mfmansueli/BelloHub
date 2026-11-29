@@ -33,7 +33,7 @@ struct ServicesContentView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { toolbar }
             .task { await viewModel.loadAsync() }
-            .sheet(item: $editor) { mode in
+            .belloSheet(item: $editor) { mode in
                 ServiceEditorSheet(mode: mode, viewModel: viewModel, formatters: formatters)
             }
             .serviceDeletionDialog(

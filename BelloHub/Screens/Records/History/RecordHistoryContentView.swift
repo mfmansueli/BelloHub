@@ -25,10 +25,10 @@ struct RecordHistoryContentView: View {
             .navigationSubtitle(Text(verbatim: viewModel.client?.name ?? ""))
             .navigationBarTitleDisplayMode(.inline)
             .task { await viewModel.loadAsync() }
-            .sheet(item: $viewModel.draft) { _ in
+            .belloSheet(item: $viewModel.draft) { _ in
                 RecordCorrectionSheet(viewModel: viewModel).toastHost(inPresentation: true)
             }
-            .sheet(item: $openPhoto) { PhotoDetailSheet(photoID: $0.id, viewModel: viewModel) }
+            .belloSheet(item: $openPhoto) { PhotoDetailSheet(photoID: $0.id, viewModel: viewModel) }
     }
 
     // MARK: - States

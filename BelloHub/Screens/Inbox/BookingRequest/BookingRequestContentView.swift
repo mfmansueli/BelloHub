@@ -34,10 +34,12 @@ struct BookingRequestContentView: View {
             // TS-04: the outcome notice shows the answer; VoiceOver hears it once it reached the server.
             .onChange(of: viewModel.phase) { old, new in viewModel.phaseChanged(from: old, to: new) }
             .task { await viewModel.loadAsync() }
-            .sheet(isPresented: $viewModel.isPaywallPresented, onDismiss: viewModel.paywallClosed) { PaywallSheet() }
+            .belloSheet(isPresented: $viewModel.isPaywallPresented, onDismiss: viewModel.paywallClosed) {
+                PaywallSheet()
+            }
             .onChange(of: viewModel.hasActivePlan) { viewModel.planChanged() }
             .agendaSheet(item: $agendaSheet)
-            .sheet(isPresented: $viewModel.isSuggestSheetPresented) {
+            .belloSheet(isPresented: $viewModel.isSuggestSheetPresented) {
                 SuggestTimeSheet(
                     viewModel: viewModel, clientName: viewModel.booking?.client.name ?? "",
                     timeZone: settings.timeZone

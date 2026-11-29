@@ -56,10 +56,10 @@ struct PrivacyContentView: View {
         .background(Palette.bg)
         .navigationTitle(Text("privacy.title"))
         .navigationBarTitleDisplayMode(.inline)
-        .sheet(isPresented: $picksClient) {
+        .belloSheet(isPresented: $picksClient) {
             ClientPickerSheet { client in navigation?.openClientEdit(client.id) }
         }
-        .sheet(isPresented: Binding(
+        .belloSheet(isPresented: Binding(
             get: { viewModel.openedNotice != nil }, set: { if !$0 { viewModel.closeNotice() } }
         )) {
             if let notice = viewModel.openedNotice {

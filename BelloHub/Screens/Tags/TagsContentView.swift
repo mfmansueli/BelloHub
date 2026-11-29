@@ -24,7 +24,7 @@ struct TagsContentView: View {
             .navigationTitle(Text("tags.title"))
             .navigationBarTitleDisplayMode(.inline)
             .task { await viewModel.loadAsync() }
-            .sheet(item: $editor) { mode in
+            .belloSheet(item: $editor) { mode in
                 TagEditorSheet(mode: mode, viewModel: viewModel)
             }
             .tagDeletionDialog(

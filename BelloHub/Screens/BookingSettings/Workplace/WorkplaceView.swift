@@ -57,7 +57,7 @@ struct WorkplaceView: View {
         .navigationTitle(Text("workplace.where.title"))
         .navigationBarTitleDisplayMode(.inline)
         .onAppear { viewModel.appear() }
-        .sheet(isPresented: $showsAddressSearch) {
+        .belloSheet(isPresented: $showsAddressSearch) {
             AddressSearchSheet(regionCode: viewModel.countryCode) { viewModel.fill($0) }
         }
     }

@@ -37,7 +37,7 @@ struct ExportRecordContentView: View {
         }
         .task { await viewModel.loadAsync() }
         .onDisappear { viewModel.discardFile() }
-        .sheet(isPresented: $isSharing) {
+        .systemSheet(isPresented: $isSharing) {
             if case .ready(let file) = viewModel.phase {
                 ActivityShareSheet(url: file.url) { completed in
                     isSharing = false
@@ -47,7 +47,6 @@ struct ExportRecordContentView: View {
             }
         }
         .presentationDetents([.large])
-        .presentationBackground(Palette.bg)
         .interactiveDismissDisabled(viewModel.isWorking)
     }
 

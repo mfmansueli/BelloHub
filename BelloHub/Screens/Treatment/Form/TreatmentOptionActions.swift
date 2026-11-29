@@ -43,7 +43,7 @@ struct TreatmentOptionActions: ViewModifier {
             .onChange(of: deleteTarget) { _, target in if let target { delete(target) } }
             // Suggested answers and the field's sheet save through her template: the form's fields follow it.
             .onChange(of: profile?.template) { _, _ in editing?.form.buildFieldsKeepingAnswers() }
-            .sheet(item: $productEditor, onDismiss: productsChanged) { mode in
+            .belloSheet(item: $productEditor, onDismiss: productsChanged) { mode in
                 if let products { ProductEditorSheet(mode: mode, viewModel: products) }
             }
             // The list's rows are keyed by the option's words, so each question finds its row by name.
@@ -59,8 +59,8 @@ struct TreatmentOptionActions: ViewModifier {
                     editing.form.optionDeleted(option.name, field: editing.field)
                 }
             )
-            .sheet(item: $answers) { setting in answersSheet(setting) }
-            .sheet(item: $fieldEditor) { mode in
+            .belloSheet(item: $answers) { setting in answersSheet(setting) }
+            .belloSheet(item: $fieldEditor) { mode in
                 if let template { FieldEditorSheet(mode: mode, viewModel: template) }
             }
             .fieldOptionDeletionDialog(

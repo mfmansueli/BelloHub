@@ -70,7 +70,6 @@ struct IncidentDetailContentView: View {
         // "Note saved" shows here: the sheet stays open, back in reading mode.
         .toastHost(inPresentation: true)
         .presentationDetents([.large])
-        .presentationBackground(Palette.bg)
     }
 
     // MARK: - States

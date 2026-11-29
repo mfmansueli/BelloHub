@@ -46,6 +46,7 @@
         "SecondaryTextAuditUITests",
         "ServicesAuditUITests",
         "ServicesUITests/testMovingAServiceWithTheLongPressMenuKeepsTheOrder()",
+        "SheetSurfaceAuditUITests",
         "TimeZoneNoticeAuditUITests",
         "TreatmentFlowAuditUITests"
       ],

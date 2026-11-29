@@ -72,7 +72,6 @@ struct PauseSheet: View {
             .onDisappear { viewModel.dismissSaveError() }
         }
         .presentationDetents([.large])
-        .presentationBackground(Palette.bg)
     }
 
     private var confirmButton: some View {

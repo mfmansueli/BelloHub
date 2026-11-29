@@ -43,7 +43,6 @@ struct SessionExpiredSheet: View {
             .background(Palette.bg)
         }
         .presentationDetents([.medium, .large])
-        .presentationBackground(Palette.bg)
         .toastHost(inPresentation: true)
     }
 }

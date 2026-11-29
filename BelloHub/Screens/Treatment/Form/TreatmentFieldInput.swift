@@ -36,7 +36,7 @@ struct TreatmentFieldInput: View {
 
     var body: some View {
         content
-            .sheet(isPresented: $isAdding) {
+            .belloSheet(isPresented: $isAdding) {
                 OptionAddSheet(title: addSheetTitle, existing: existingOptions) { name, save in
                     onAddOption?(name, save)
                 }

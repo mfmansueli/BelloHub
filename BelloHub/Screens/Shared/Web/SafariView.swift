@@ -44,7 +44,7 @@ struct SafariView: UIViewControllerRepresentable {
 extension View {
     /// Shows `url` in the in-app browser while `isPresented` is true.
     func safariCover(isPresented: Binding<Bool>, url: URL?) -> some View {
-        fullScreenCover(isPresented: isPresented) {
+        systemFullScreenCover(isPresented: isPresented) {
             if let url { SafariView(url: url).ignoresSafeArea() }
         }
     }

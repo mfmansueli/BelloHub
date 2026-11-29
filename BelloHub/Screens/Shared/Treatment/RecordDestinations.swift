@@ -29,7 +29,7 @@ extension View {
 
     /// Presents the sheet a `RecordSheet` names.
     func recordSheet(item: Binding<RecordSheet?>) -> some View {
-        sheet(item: item) { sheet in recordSheetContent(sheet).toastHost(inPresentation: true) }
+        belloSheet(item: item) { sheet in recordSheetContent(sheet).toastHost(inPresentation: true) }
     }
 
     @ViewBuilder
@@ -46,6 +46,8 @@ extension View {
 
     /// Presents the treatment flow full screen.
     func treatmentFlow(item: Binding<TreatmentFlowRequest?>) -> some View {
-        fullScreenCover(item: item) { request in TreatmentFlowView(request: request).toastHost(inPresentation: true) }
+        belloFullScreenCover(item: item) { request in
+            TreatmentFlowView(request: request).toastHost(inPresentation: true)
+        }
     }
 }

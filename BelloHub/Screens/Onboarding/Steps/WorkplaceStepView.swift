@@ -43,7 +43,7 @@ struct WorkplaceStepView: View {
             }
             .animation(policy.allowsFade ? Motion.ease(Motion.Duration.fade) : nil, value: viewModel.workplaceMode)
         }
-        .sheet(isPresented: $showsAddressSearch) {
+        .belloSheet(isPresented: $showsAddressSearch) {
             AddressSearchSheet(regionCode: viewModel.draft.regionCode) { viewModel.setLocation($0) }
         }
     }

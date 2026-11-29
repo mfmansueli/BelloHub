@@ -48,8 +48,7 @@ struct ClientPickerSheet: View {
         // "Added · pick from the list" shows here, over the list she picks from (C23).
         .toastHost(inPresentation: true)
         .presentationDetents([.large])
-        .presentationBackground(Palette.bg)
-        .sheet(isPresented: $addsClient, onDismiss: pickAdded) { newClient }
+        .belloSheet(isPresented: $addsClient, onDismiss: pickAdded) { newClient }
     }
 
     @ViewBuilder
