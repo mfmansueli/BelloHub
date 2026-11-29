@@ -31,14 +31,16 @@ struct HomeRegistrationCard: View {
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
-            FittingRow(fillsWidth: true) {
-                Button(action: onSeePlans) { Text("registration.nudge.seePlans").frame(maxWidth: .infinity) }
-                    .buttonStyle(.belloSecondary)
-                    .accessibilityIdentifier("home.registrationCard.plansButton")
-                Button(action: onDismiss) { Text("registration.nudge.notNow").frame(maxWidth: .infinity) }
-                    .buttonStyle(.belloTertiary)
-                    .accessibilityIdentifier("home.registrationCard.dismissButton")
-            }
+            // The held clients card's structure, which takes this card's place once new clients wait: the plan full
+            // width, then the quiet way out under it. Side by side, the pair stacked in German and "Not now" alone at
+            // the end left a taller band under its words than the card's top (w5-waiting review).
+            Button(action: onSeePlans) { Text("registration.nudge.seePlans").frame(maxWidth: .infinity) }
+                .buttonStyle(.belloSecondary)
+                .accessibilityIdentifier("home.registrationCard.plansButton")
+            Button(action: onDismiss) { Text("registration.nudge.notNow").frame(maxWidth: .infinity) }
+                .buttonStyle(.belloTertiary)
+                .accessibilityIdentifier("home.registrationCard.dismissButton")
+                .textButtonsAtCardEnd()
         }
         .padding(Spacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)
