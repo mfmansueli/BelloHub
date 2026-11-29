@@ -28,11 +28,12 @@ final class PlanTestResetUITests: XCTestCase {
         app.bringIntoView(app.buttons["plan.testReset.button"])
         app.tapButton("plan.testReset.button")
         app.tapButton("plan.testReset.confirmButton")
+        // At 0 used the screens show no counter, as for a new account (RegistrationUsage reads 0 as nothing yet).
         XCTAssertTrue(
-            waitUntil { Self.saysNoneUsed(app.element("plan.status").label) }, app.element("plan.status").label
+            waitUntil { Self.showsNoCount(app.element("plan.status").label) }, app.element("plan.status").label
         )
         app.navigationBars.buttons.element(boundBy: 0).tap()
-        XCTAssertTrue(waitUntil { Self.saysNoneUsed(planRow.label) }, planRow.label)
+        XCTAssertTrue(waitUntil { Self.showsNoCount(planRow.label) }, planRow.label)
     }
 
     // MARK: - Helpers
@@ -46,8 +47,8 @@ final class PlanTestResetUITests: XCTestCase {
         return condition()
     }
 
-    /// "0 of 10 free registrations used", and not the "10 of 10" that contains it.
-    private static func saysNoneUsed(_ label: String) -> Bool {
-        label.range(of: "(^|[^0-9])0 of 10 free registrations used", options: .regularExpression) != nil
+    /// No "N of 10 free registrations used" left: the count is back at zero.
+    private static func showsNoCount(_ label: String) -> Bool {
+        !label.contains("of 10 free registrations used")
     }
 }
