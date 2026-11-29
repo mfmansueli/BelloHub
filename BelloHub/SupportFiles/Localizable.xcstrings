@@ -11732,7 +11732,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Buchungsanfragen und Erinnerungen erscheinen hier."
+            "value" : "Terminanfragen und Erinnerungen erscheinen hier."
           }
         },
         "en" : {
@@ -18752,7 +18752,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Buchungsanfrage"
+            "value" : "Terminanfrage"
           }
         },
         "en" : {
@@ -42980,7 +42980,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Buchungsanfrage"
+            "value" : "Terminanfrage"
           }
         },
         "en" : {
@@ -122816,7 +122816,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Einwilligung der Erziehungsberechtigten"
+            "value" : "Einwilligung der Sorgeberechtigten"
           }
         },
         "en" : {
@@ -124436,7 +124436,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ein Elternteil oder eine erziehungsberechtigte Person hat geantwortet. Vermerke die Einwilligung in der Liste der Einwilligungen."
+            "value" : "Ein Elternteil oder eine sorgeberechtigte Person hat geantwortet. Vermerke die Einwilligung in der Liste der Einwilligungen."
           }
         },
         "en" : {
@@ -217178,7 +217178,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Neue Buchungsanfrage wartet auf deine Freigabe"
+            "value" : "Neue Terminanfrage wartet auf deine Freigabe"
           }
         },
         "en" : {
