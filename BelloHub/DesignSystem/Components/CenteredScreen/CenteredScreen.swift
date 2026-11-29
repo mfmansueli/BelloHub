@@ -34,13 +34,12 @@ struct CenteredScreen<Content: View>: View {
     }
 
     var body: some View {
-        // The height she sees: the reader's size less the safe area it still carries. On a tab or a pushed screen the
-        // reader already sits between the bars; under a parent that reaches under them (the Calendar's pager) the
-        // insets name the bars. The scroll view's own geometry (container less content insets) was tried first and
-        // matched the bars on no host: the block sat up to 165 pt high on the tabs and ran under the tab bar on the
-        // Calendar's day page.
+        // The height she sees is the reader's own height: measured on a tab, a pushed screen, a sheet and the
+        // Calendar's day page, it is always the space between the bars. Its safe-area insets (and the scroll view's
+        // content insets) still name the bars as distances from the window's edges, so subtracting them counted the
+        // bars twice and put the block 80 pt above its place (2026-11-29 review).
         GeometryReader { proxy in
-            let visible = proxy.size.height - proxy.safeAreaInsets.top - proxy.safeAreaInsets.bottom
+            let visible = proxy.size.height
             ScrollView {
                 OpticalCenterLayout(
                     minHeight: max(0, visible - 2 * Self.verticalPadding), spacing: spacing, centersLast: centers
