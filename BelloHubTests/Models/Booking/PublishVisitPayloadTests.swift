@@ -7,9 +7,9 @@
 import Foundation
 import Testing
 
-/// Where she sees clients on the page (D115, w5-onb contract: `visitMode`, `serviceArea`, `city`). The server takes
-/// the fields once HOME-1's schema is deployed (`PublishPayloads.sendsVisitFields`); until then the request carries
-/// none of them and still matches today's contract.
+/// Where she sees clients on the page (D115, w5-onb contract: `visitMode`, `serviceArea`, `city`). Sent since
+/// HOME-1's server took them (deployed 2026-11-29); the request must match the server's contract, which refuses unknown
+/// keys.
 @Suite("PublishPayloads: where she sees clients")
 struct PublishVisitPayloadTests {
     private func inputs(mode: WorkplaceMode?, area: String? = nil, city: String = "São Paulo") -> PublishInputs {
@@ -43,7 +43,7 @@ struct PublishVisitPayloadTests {
     @Test("Encoded under the contract's field names")
     func encoding() throws {
         let request = PublishPayloads.profile(
-            inputs(mode: .both, area: "Zona Sul"), now: TestClock.now, includesVisit: true
+            inputs(mode: .both, area: "Zona Sul"), now: TestClock.now
         )
         let text = String(bytes: try JSONEncoder().encode(request), encoding: .utf8) ?? ""
         #expect(text.contains("\"visitMode\":\"both\""))
@@ -51,14 +51,20 @@ struct PublishVisitPayloadTests {
         #expect(text.contains("\"city\":\"São Paulo\""))
     }
 
-    @Test("Until the server takes them, nothing is sent and the request matches today's contract")
-    func gated() throws {
-        let request = PublishPayloads.profile(inputs(mode: .both, area: "Zona Sul"), now: TestClock.now)
-        if !PublishPayloads.sendsVisitFields {
-            #expect(request.profile.visitMode == nil)
-            #expect(request.profile.serviceArea == nil)
-            #expect(request.profile.city == nil)
+    @Test("Every mode's request, with the three fields, matches the server's contract")
+    func matchesTheContract() throws {
+        for mode in [WorkplaceMode.studio, .clientHomes, .both] {
+            try expectContract(PublishPayloads.profile(inputs(mode: mode, area: "Zona Sul"), now: TestClock.now))
         }
+        let both = PublishPayloads.profile(inputs(mode: .both, area: "Zona Sul"), now: TestClock.now)
+        #expect(both.profile.visitMode == "both")
+        #expect(both.profile.serviceArea == "Zona Sul")
+        #expect(both.profile.city == "São Paulo")
+    }
+
+    // MARK: - Helpers
+
+    private func expectContract(_ request: PublishProfileRequest) throws {
         let body = try CallableJSON.encoder.encode(request)
         for problem in try ServerContract.violations(of: body, for: "publishProfile") {
             Issue.record(Comment(rawValue: problem))

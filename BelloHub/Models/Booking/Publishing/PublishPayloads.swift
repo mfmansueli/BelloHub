@@ -45,8 +45,7 @@ enum PublishPayloads {
     /// `previousServices` (what the server already shows) or, when this session published nothing yet, her whole
     /// catalog, because the server needs at least one service on a page; the web shows them as not bookable.
     static func profile(
-        _ inputs: PublishInputs, now: Date, previousServices: [PublishProfileRequest.Service] = [],
-        includesVisit: Bool = sendsVisitFields
+        _ inputs: PublishInputs, now: Date, previousServices: [PublishProfileRequest.Service] = []
     ) -> PublishProfileRequest {
         let profile = inputs.profile
         let business = AppLocalization(rawValue: profile.appLocaleID) ?? .en
@@ -70,7 +69,9 @@ enum PublishPayloads {
         }
 
         let formatters = Formatters(locale: business.locale, timeZone: timeZone, currencyCode: profile.currencyCode)
-        let visit = includesVisit ? visitFields(inputs.setup) : VisitFields()
+        // Sent since HOME-1's server took the three fields (deployed 2026-11-29): `publishProfile` refuses
+        // unknown keys, so an app that sent them before that deploy would have had its whole page refused.
+        let visit = visitFields(inputs.setup)
         return PublishProfileRequest(profile: .init(
             displayName: clip(profile.displayName),
             businessName: profile.businessName.isEmpty ? nil : clip(profile.businessName),
