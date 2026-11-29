@@ -76,7 +76,7 @@ Taps from Welcome to Home: Apple sheet + 3 steps + Ready = about 5 taps when she
 | Back on About | asks "Use another Apple ID?" / "Use another phone number?", then signs out | yes | 🔧 178b8f0 | ENTRY-07 |
 | Profession | draft; tags, words and record fields follow it | yes | ✅ | 🔧 w5-ts6: turning one off that drops its service picks says so, with Undo (E07) |
 | Services: first service, duration, price (optional), extras, Add your own | draft | yes | ✅ | No hours step: the starter week goes online as is, flagged in 6.7 (SET-03) · 🔧 w5-ts6: removing her own service (one tap) is a toast with Undo (E10); a refused service keeps the sheet open with a problem toast (E09) |
-| Ready: readiness checklist (link checked live, where, services, suggested hours, WhatsApp) | each row back to its step; link → Change sheet | yes | 🔧 ONB-1 | Same list as Booking page (D115) |
+| Ready: readiness checklist (link checked live, where, services, suggested hours, WhatsApp) | each row back to its step; link → Change sheet | yes | 🔧 ONB-1, w5-left | Same list as Booking page (D115); Required / Optional / Check chips until a row is done |
 | Ready: Import clients | removed (owner: no import before she knows the app, D42) | - | 🔧 ONB-1 | Import stays in Clients |
 | Ready: Go to Home | saves the workspace → App (Home) | yes | ✅ | Error inline: "We could not save your workspace..." with the button still there · 🔧 w5-ts6: also a problem toast with Try again (E11); a WhatsApp number or address that did not reach Booking page is a toast on Home with Open (it was swallowed); Ready announces its title to VoiceOver |
 | Ready: Back | Your first service | yes | 🔧 178b8f0 | ENTRY-07 |

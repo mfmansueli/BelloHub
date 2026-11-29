@@ -8,8 +8,9 @@ import SwiftUI
 /// One row of a "what your page needs" list: an icon tile, the requirement, what she has for it, an optional note, and
 /// at its end a check when it is done. Under the words a chip says how much the row matters until it is done: a missing
 /// requirement says "Required" in coral (and turns its tile rose), an optional one not set says "Optional" in grey, and
-/// a suggestion she should look at says "Check" in amber (owner, 2026-11-28: only what blocks may read as required). The same row on the setup's Ready step and on Booking page (D115), so the
-/// list reads the same before and after the setup. The label of the caller's `Button` or `NavigationLink`, which
+/// a suggestion she should look at says "Check" in amber (owner, 2026-11-28: only what blocks may read as required).
+/// The same row on the setup's Ready step and on Booking page (D115), so the list reads the same before and after the
+/// setup. The label of the caller's `Button` or `NavigationLink`, which
 /// carries the identifier; it reads as one element ("Your link, bellohub.app/ana, Available, Done").
 struct ChecklistRow: View {
     enum Status: Equatable, Sendable {
