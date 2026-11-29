@@ -5,38 +5,65 @@
 
 import SwiftUI
 
-/// What App Review 3.1.2 asks next to an auto-renewing subscription, on the Plan screen and the paywall: that the plan
-/// renews automatically at the price shown until she cancels, and links to the Terms of Use and the Privacy Policy
-/// (the texts bundled with the app, in her language; the same pages as on the website).
+/// The small print at the bottom of Plan and the paywall: one centered paragraph with what App Review 3.1.2 asks next
+/// to an auto-renewing subscription (billed by Apple, renews automatically at the price shown until she cancels, how
+/// and when to cancel), then one row of links: Restore purchases, the Terms of Use and the Privacy Policy (the texts
+/// bundled with the app, in her language; the same pages as on the website). The row stacks when it does not fit.
 struct PlanLegalSection: View {
     let errorMessage: String?
+    /// While a purchase or a restore runs, Restore waits.
+    let isBusy: Bool
+    let onRestore: () -> Void
     let onOpen: (LegalNotice) -> Void
 
+    private static let dotSide: CGFloat = 3
+
     var body: some View {
-        VStack(alignment: .leading, spacing: Spacing.sm) {
-            Text("plan.legal.renewal")
+        VStack(spacing: Spacing.xs) {
+            Text("plan.legal.billing")
                 .font(Typography.footnote)
                 .foregroundStyle(Palette.ink2)
+                .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity)
                 .accessibilityIdentifier("plan.legal.renewal")
             ViewThatFits(in: .horizontal) {
-                HStack(spacing: Spacing.xs) { links }
-                VStack(alignment: .leading, spacing: 0) { links }
+                HStack(spacing: Spacing.xs) {
+                    restore
+                    dot
+                    terms
+                    dot
+                    privacy
+                }
+                VStack(spacing: 0) {
+                    restore
+                    terms
+                    privacy
+                }
             }
-            // The links' inner padding (room for the Show Borders outline) reaches into the margin, so their words
-            // still line up with the renewal text above.
-            .padding(.horizontal, -Spacing.row)
             if let errorMessage {
                 Text(verbatim: errorMessage).font(Typography.footnote).foregroundStyle(Palette.coralText)
+                    .multilineTextAlignment(.center)
                     .accessibilityIdentifier("plan.legal.error")
             }
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
+        .frame(maxWidth: .infinity)
     }
 
-    @ViewBuilder
-    private var links: some View {
+    // MARK: - Links
+
+    private var restore: some View {
+        Button(action: onRestore) { Text("plan.restore") }
+            .buttonStyle(.belloLink)
+            .disabled(isBusy)
+            .accessibilityIdentifier("plan.restoreButton")
+    }
+
+    private var terms: some View {
         link("plan.legal.terms", notice: .termsAndDPA, identifier: "plan.legal.termsButton")
+    }
+
+    private var privacy: some View {
         link("plan.legal.privacy", notice: .privacyPolicy, identifier: "plan.legal.privacyButton")
     }
 
@@ -46,10 +73,17 @@ struct PlanLegalSection: View {
             .accessibilityAddTraits(.isLink)
             .accessibilityIdentifier(identifier)
     }
+
+    /// The separator between two links: decoration, so VoiceOver skips it.
+    private var dot: some View {
+        Circle().fill(Palette.ink3).frame(width: Self.dotSide, height: Self.dotSide).accessibilityHidden(true)
+    }
 }
 
 #if DEBUG
 #Preview {
-    PlanLegalSection(errorMessage: nil, onOpen: { _ in }).padding().background(Palette.bg)
+    PlanLegalSection(errorMessage: nil, isBusy: false, onRestore: {}, onOpen: { _ in })
+        .padding()
+        .background(Palette.bg)
 }
 #endif

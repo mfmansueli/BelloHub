@@ -164,17 +164,6 @@ struct ChoiceCard: View {
     }
 }
 
-/// The press feedback every choice card shares: a slight shrink while held (none with Reduce Motion).
-private struct ChoicePressStyle: ButtonStyle {
-    @Environment(\.motionPolicy) private var policy
-
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .scaleEffect(configuration.isPressed && policy.allowsMovement ? Motion.pressScaleRow : 1)
-            .animation(policy.allowsMovement ? Motion.ease(Motion.Duration.press) : nil, value: configuration.isPressed)
-    }
-}
-
 #Preview {
     VStack(spacing: Spacing.row) {
         ChoiceCard(

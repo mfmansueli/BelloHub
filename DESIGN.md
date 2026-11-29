@@ -214,7 +214,9 @@ One motion layer (D20), in `DesignSystem/Motion/` and `Tokens/Motion.swift`; no 
   the first nine, 0.36 s for the rest, once per screen presentation. **Bottom bar:** `motionBar()`, last, after 0.18 s.
 - **Press:** the glass button levels use the system's own interactive glass response (and respect Reduce Motion by themselves) with a light haptic on the tap; chips scale to 0.97 with the `.selection` haptic; the text levels dim.
 - **`SuccessSeal`:** circle pop with one overshoot, check drawn, one ring, success haptic.
-- **`HeroSurface`:** slow glow drift (28 s period), one sheen crossing, and on an animated hero (Home "next up") an orange "mist": a second fainter orange cloud (peak `HeroPalette.mistOpacity` 0.16) that roams on two periods (19 s across, 13 s up and down) and breathes (9 s). Runs only while on screen and active, stops after 60 s where it is, and never with Reduce Motion or Low Power Mode. Text on the hero is measured where the glow and the mist overlap (`HeroPalette.worstGlowOpacity`).
+- **`HeroSurface`:** slow glow drift (28 s period), one sheen crossing, and on an animated hero (Home "next up") an orange "mist": a second fainter orange cloud (peak `HeroPalette.mistOpacity` 0.16) that roams on two periods (19 s across, 13 s up and down) and breathes (9 s). Runs only while on screen and active, stops after 60 s where it is, and never with Reduce Motion or Low Power Mode. Text on the hero is measured where the glow and the mist overlap (`HeroPalette.worstGlowOpacity`). `HeroCard(showsSheen: false)` keeps the drift and the mist without the sheen where another element is the screen's one shining element (Plan, 2026-11-29); `padding:` takes a tighter inset on a page that must fit (Plan on a small iPhone).
+- **`CountRing`** (Plan's hero, 2026-11-29): a count out of a total as a 76 pt ring (scales with Dynamic Type, stroke 7, round caps) on the hero: an orange arc (`HeroPalette.ringStart` #FF8A5C to `ringEnd` #FFB48A, 3:1 or more over the glow and the mist at their peaks) on a faint track (`ringTrack`), the count in the middle (`numeral`, hero ink; dimmed to ink2 at 0) and a small word under it (`caption`, ink2). On appear the arc draws in from empty while the number counts up to its value (`Motion.Duration.gauge` 0.9 s, ease-out, from `Motion.gaugeDelay` 0.2 s); a later change moves the same way. Reduce Motion and UI tests: the value at once. Fills in the reading direction (counter-clockwise in Arabic). Hidden from VoiceOver: the caption beside it says the same in words.
+- **`.shineSweep(isActive:)`** (`ShineSweep`, `ShineBand`; ported from Cue Studio at the owner's request, 2026-11-29): a band of light 70 pt wide, tilted 15°, peak 35 % white, crosses a primary button in 0.8 s every 3.6 s, the first 1.2 s after it appears (`Motion.shineInterval`, `shineFirstDelay`, `shinePeakOpacity`, `Duration.shineSweep`), and stops after `Motion.ambientLimit` (60 s, like the hero's drift). Composited with the overlay blend, so it lights the orange and leaves the dark label dark (a plain white band greyed the label to 2.9:1); `ShineContrastTests` measures the label at the band's brightest point in the four appearances. One `Canvas`, clipped to the capsule, never hit-testable, hidden from VoiceOver. Not drawn with Reduce Motion, Prefer Cross-Fade Transitions, Low Power Mode, in UI tests, while the scene is inactive, or while the button is busy or disabled. At most one shining element per screen: today only Plan's purchase button.
 - **`MotionPolicy`** (pure, tested): Reduce Motion removes movement, loops, overshoot, sheen and ring and keeps a
   0.2 s fade; Low Power Mode stops loops; `-uiTesting` stops everything (the root sets `isMotionDisabled`).
 - Horizontal motion goes through `Directional` so it flips in Arabic.
@@ -258,7 +260,8 @@ Generic, no business rules, in `DesignSystem/Components/` (and `Styles/`, `Backg
 | `SectionHeader` | 20/600 title (heading trait), optional action (`actionIdentifier`), 44 pt target; the title and the action share the line only while both fit whole, otherwise the action goes under the title (`LabelValueLayout`, ROW-1) |
 | `ListCard` + `belloCard()` | Surface, hairline, `e1`, radius 24; inset dividers start at the text edge (72 pt) |
 | `InsightTile` | Solid brand fill (`sageFill`, `peachFill`, `roseFill`), a family badge with the family accent icon, `onBrandCard` numeral and label, Fraunces numeral (capped before AX3), one accessibility element; put tiles in a `FittingRow` with `fillsWidth`: side by side only while every label fits its share on one line (a third of the width left 75 pt and "Appointments" broke inside the word), heights matched, one under the other otherwise (ROW-1) |
-| `HeroCard` + `HeroSurface` | Graphite with an orange glow, radius 30, `e2`; one per key screen |
+| `HeroCard` + `HeroSurface` | Graphite with an orange glow, radius 30, `e2`; one per key screen; `showsSheen` and `padding` for a one-page screen |
+| `CountRing` | A count out of a total as a ring on the hero, drawing in on appear (Plan's free registrations left) |
 | `EmptyState` | Composed shapes in the illustration fills (`roseFill`, `sageFill`, `peachFill`), title, next action, and its buttons as `EmptyStateAction` values (`.primary`, `.secondary`, `.tertiary`, `.share`): the state lays them out itself, every glass button at the full content width (the host's margin, 20 pt gutter), primary first, 12 pt apart, the tertiary text actions under them, then an optional footnote (an address to copy). Artwork: the brand's composed shapes, or `.neutral` (one neutral `IconTile`, 64 pt growing with the text up to 88 pt) for neutral news. No host stacks its own buttons beside a state. A button says what it does with its noun ("Add client", "New tag"); a bare verb only for system and escape actions (Try again, Close, Go back, Open Settings) |
 | `CenteredScreen` (`.centeredOnScreen()`) + `OpticalCenterLayout` | A screen that is one block (a full-screen empty, missing or error state): the block sits a touch above the middle between the navigation bar and the tab bar (40 % of the free height above it, 60 % below), measured inside the layout by a `containerRelativeFrame` probe as the scroll view's visible height, which is the space between the bars on a tab, a pushed screen, a sheet and the Calendar's day page (never through a `@State`: a `GeometryReader` or `onScrollGeometryChange` feeding one, on the Calendar's day pages, left its toolbar menu dead about one time in three; the safe-area and content insets name the bars again, so subtracting them put the block 80 pt high); `centers: false` is the same container as a plain top-aligned stack, so a screen whose content switches (the Calendar's day page) keeps one scroll view, a notice or intro before it stays on top, and it is a scroll view, so it scrolls at the largest text sizes and keeps pull to refresh. Every full-screen state uses it; an empty state inside a section of a longer screen (Home's clear day, a profile's history or photos, an import list, a search sheet) stays inline |
 | `SheetHeader` | Title, subtitle, the round system-glass close button (optional `closeIdentifier`), for native sheets that have no navigation bar |
@@ -595,7 +598,7 @@ card. Identifiers `home.pageOffline`, `home.pageOffline.button`.
 | 7.5 AISettings | `Screens/AISettings/` | one screen | `aiSettings.*` (no More row in v1, D83; DEBUG `-uiRoute aiSettings`) |
 | 7.1 Account (+ Delete account sheet) | `Screens/Account/` | `AccountViewModel` (the sheet runs on it; `AccountDeletionFlow`, `AccountRules` pure) | `account.*` (`account.signOutButton`, `account.languageRegionRow`, `account.nameField`) |
 | 7.2 LanguageRegion | `Screens/LanguageRegion/` (`RegionSection`, `BusinessLanguageSection`, `PageLanguagesSection`, `CurrencySection`, `TimeZoneSection`, `WeekClockCard`; choice rows push lists, D108) | `LanguageRegionViewModel` (`LanguageRegionRules`, `LanguageRegionDraft`) | `languageRegion.*` |
-| 7.3 Plan, and the paywall (same screen in `PaywallSheet`, D42) | `Screens/Plan/` (`PlanLegalSection`; the Legal notice sheet is `Screens/Shared/Legal/LegalNoticeSheet`) | `PlanViewModel` (`PlanPresentation`) over `SubscriptionService` (plan verified on the iPhone, D59) | `plan.*` (`plan.legal.renewal`, `plan.legal.termsButton`, `plan.legal.privacyButton`, `plan.restoreButton`), `paywall.*` |
+| 7.3 Plan, and the paywall (same screen in `PaywallSheet`, D42) | `Screens/Plan/` (`PlanHero`, `PlanPeriodChoice`, `PlanPeriodTile`, `PlanLegalSection`; the Legal notice sheet is `Screens/Shared/Legal/LegalNoticeSheet`) | `PlanViewModel` (`PlanPresentation`, `PlanAllowance`, `PlanLayout`) over `SubscriptionService` (plan verified on the iPhone, D59) | `plan.*` (`plan.status`, `plan.registrations`, `plan.features`, `plan.choice.monthly`, `plan.choice.yearly`, `plan.loading`, `plan.buyButton`, `plan.manageButton`, `plan.legal.renewal` (the billing paragraph), `plan.legal.termsButton`, `plan.legal.privacyButton`, `plan.restoreButton`), `paywall.*` |
 | 7.4 NotificationSettings | `Screens/NotificationSettings/` | `NotificationSettingsViewModel` | `notificationSettings.*` |
 | 7.6 Integrations | `Screens/Integrations/` | `IntegrationsViewModel` over `CalendarIntegrationService` | `integrations.*` |
 | 7.7 Privacy (+ Legal notice sheet) | `Screens/Privacy/` | `PrivacyViewModel` (`LegalNoticeLibrary`) | `privacy.*`, `legalNotice.*`; `privacy.perClientRow` opens `ClientPickerSheet`, then that client's Edit on the Clients tab, over her profile (PRIV-03, `MainNavigation.openClientEdit`). Where your data lives: "On this iPhone", "In your iCloud" with the sync state (D102, `privacy.icloudRow`, `ICloudSyncLines`) and a footnote on how the iCloud copy is sealed (`privacy.where.icloud.note`); the names switch reads "Hide names in Apple Calendar", its only reader (PRIV-02) |
@@ -760,11 +763,29 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
 - **7.1 Account**: her photo is the circle at the top (`EditablePhotoAvatar`, PHOTO-1); while the booking page shows it (D109) one `FooterNote` line under the circle says "This photo also shows on your booking page." (`account.photoOnPageNote`). The email is not editable (the session has
   no email); no city field (the region row covers it). Sign out moved here from More; Delete account is a sheet that
   offers the export first, then asks "Delete everything?", then shows a done screen (the server answers first, D44).
-- **7.3 Plan**: no trial lines (D33/D42); two price cards (yearly highlighted and chosen by default, the saving read
-  from the store's prices). The paywall is this screen in a sheet with the D42 headline.
-  D59 (2026-10-12): under the buttons, the auto-renewal sentence and "Terms of Use" / "Privacy Policy" links
-  (`roseText`, 44 pt, side by side or stacked by `ViewThatFits`) that open the bundled texts in the Legal notice sheet
-  (App Review 3.1.2); Restore purchases stays on both screens.
+- **7.3 Plan** (one page, owner-approved canvas option A "anel", 2026-11-29): everything fits between the navigation
+  bar and the tab bar of an iPhone 17 at the default text size, in every language (de the longest), and in the paywall
+  sheet; larger text sizes scroll. Top to bottom: no intro; the hero (`PlanHero`: "★ Bello Hub Pro", her status,
+  one caption line and, without a plan, the `CountRing` of free registrations left: full with 10 left, partial,
+  empty with a dimmed 0; captions `plan.registrations.unused` / `.left` / `.usedUp`; with a plan, grace, payment
+  issue, refund or while checking, today's words and no ring); its effect is the living surface (the mist) and the ring
+  drawing in; it does not shine. Then the five included lines (sage check, one line each, no card, no title); Monthly
+  and Yearly side by side (`PlanPeriodChoice`, `PlanPeriodTile`: name, the store's price, "a month"/"a year"; the
+  chosen one raised on `surface` with a 2 pt `action` outline and a filled check, the other flat on `sunken` with an
+  empty circle; "Save N%" as a tab on the yearly tile's top edge; stacked at the accessibility sizes); one centered
+  line "Both include everything"; the purchase button with `.shineSweep` (the screen's one shining element); one
+  centered paragraph `plan.legal.billing` (billed by Apple, renews automatically at the price shown until cancelled,
+  cancel 24 h before the period ends in the App Store subscriptions: App Review 3.1.2); one row of links "Restore
+  purchases · Terms · Privacy" (`belloLink`, 44 pt, stacked by `ViewThatFits` when the row does not fit), the
+  last two opening the bundled texts in the Legal notice sheet. With a plan the button is Manage subscription and the
+  tiles are hidden. Paywall form: the D42 headline, its message and the reassurance notice in place of the hero.
+  `PlanLayout.Density` tightens the page from its measured height. Compact (the paywall under 760 pt: the iPhone 17
+  sheet): no eyebrow, a smaller hero inset and title, the included lines a size smaller, closer sections, a compact
+  notice (`InlineNotice(isCompact:)`). Tight (Plan under 620 pt and the paywall under 640 pt: a 375 x 667 SE): also
+  no "Both include everything" line, no paywall message under its headline (the headline says it), the included lines
+  in `footnote`, the prices in `bodyStrong`, the closest spacing; the billing paragraph, Restore, Terms and Privacy
+  always stay, ending above the tab bar (`PlanFitsUITests` measures each frame against it, on both iPhones). The
+  eyebrow never shows when the title already is the plan's name (an active plan).
 - **7.6 Integrations**: Apple Calendar is a switch, one way. Google Calendar has no row until it is built (H9, D83).
 - **7.10 Help, Send problem reports** (LP-04): under Write to support and Send feedback, a `MoreRow` (`.share`,
   neutral tint) that is a `ShareLink` for the JSON file of the problem reports MetricKit left on this iPhone
@@ -1131,8 +1152,10 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
   trailing swipe "Answers" (`recordTemplate.answers.action.<key>`) on a profession field opens Suggested answers
   (`FieldAnswersSheet`: swipe to delete, Edit to reorder, "Put back the suggested answers"); the empty state has Try
   again. Add-ons and Credentials show an info notice past 30 and 20 (`addOns.limitNotice`, `credentials.limitNotice`).
-  Help answers end with a link to their screen (`help.link.<topic>`). Without a plan, the Plan hero and More's plan
-  row read "x of 10 free registrations used" (`plan.registrations`); a plan bought in the paywall closes it. A
+  Help answers end with a link to their screen (`help.link.<topic>`). Without a plan, More's plan
+  row reads "x of 10 free registrations used" from the first registration ("No plan yet" while none is used) and the
+  Plan hero shows the ring of what is left with its caption (`plan.registrations`, 2026-11-29; a read 0 is known, not
+  "nothing yet": `RegistrationUsage.isKnown`); a plan bought in the paywall closes it. A
   message or a quick-reply preview without a page online carries no link and says so (`messageClient.linkNote.none`,
   `quickReplyEditor.noLinkNote`).
 - **Booking settings, "Booking rules"** (since routine item 10 both under "More options", see below): a "Start times" menu row (`bookingSettings.slotStepPicker`:

@@ -197702,85 +197702,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "صفحة حجز عبر الإنترنت ورمز QR"
+            "value" : "صفحة حجز ورمز QR"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Online-Buchungsseite und QR-Code"
+            "value" : "Buchungsseite und QR-Code"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Online booking page and QR code"
+            "value" : "Booking page and QR code"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Online booking page and QR code"
+            "value" : "Booking page and QR code"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Página de reservas online y código QR"
+            "value" : "Página de reservas y código QR"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Página de reservas en línea y código QR"
+            "value" : "Página de reservas y código QR"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Página de reservas en línea y código QR"
+            "value" : "Página de reservas y código QR"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Page de réservation en ligne et code QR"
+            "value" : "Page de réservation et code QR"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ऑनलाइन बुकिंग पेज और QR कोड"
+            "value" : "बुकिंग पेज और QR कोड"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Halaman pemesanan online dan kode QR"
+            "value" : "Halaman pemesanan dan kode QR"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pagina di prenotazione online e codice QR"
+            "value" : "Pagina di prenotazione e codice QR"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Página de agendamento online e QR code"
+            "value" : "Página de agendamento e QR code"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Página de marcações online e código QR"
+            "value" : "Página de marcações e código QR"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Çevrimiçi randevu sayfası ve QR kodu"
+            "value" : "Randevu sayfası ve QR kodu"
           }
         }
       }
@@ -197816,7 +197816,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Seguimientos, lista de espera y respuestas tras la visita"
+            "value" : "Seguimientos, lista de espera y respuestas"
           }
         },
         "es-419" : {
@@ -197864,13 +197864,13 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Seguimentos, lista de espera e notícias dos clientes"
+            "value" : "Seguimentos, lista de espera e notícias"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Takipler, bekleme listesi ve durum bildirimleri"
+            "value" : "Takip, bekleme listesi ve durum bildirimleri"
           }
         }
       }
@@ -197888,7 +197888,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Private Fotos und Einwilligungsvermerke"
+            "value" : "Private Fotos und Einwilligungen"
           }
         },
         "en" : {
@@ -197906,25 +197906,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fotos privadas y registros de consentimiento"
+            "value" : "Fotos privadas y consentimientos"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fotos privadas y registros de consentimiento"
+            "value" : "Fotos privadas y consentimientos"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fotos privadas y registros de consentimiento"
+            "value" : "Fotos privadas y consentimientos"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Photos privées et suivi des consentements"
+            "value" : "Photos privées et consentements"
           }
         },
         "hi" : {
@@ -197936,25 +197936,25 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Foto pribadi dan catatan persetujuan"
+            "value" : "Foto pribadi dan persetujuan"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Foto private e registro dei consensi"
+            "value" : "Foto private e consensi"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fotos privadas e registros de consentimento"
+            "value" : "Fotos privadas e consentimentos"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fotografias privadas e registos de consentimento"
+            "value" : "Fotografias privadas e consentimentos"
           }
         },
         "tr" : {
@@ -197978,85 +197978,85 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Akten deiner Kundschaft mit Besuchsverlauf und Fotos"
+            "value" : "Akten mit Besuchsverlauf und Fotos"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Client records with visit history and photos"
+            "value" : "Records with visit history and photos"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Client records with visit history and photos"
+            "value" : "Records with visit history and photos"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fichas de clientes con historial de visitas y fotos"
+            "value" : "Fichas con historial y fotos"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fichas de clientes con historial de visitas y fotos"
+            "value" : "Fichas con historial y fotos"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fichas de clientes con historial de visitas y fotos"
+            "value" : "Fichas con historial y fotos"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dossiers clients avec historique des visites et photos"
+            "value" : "Dossiers clients avec historique et photos"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "विज़िट इतिहास और फ़ोटो के साथ क्लाइंट रिकॉर्ड"
+            "value" : "इतिहास और फ़ोटो के साथ क्लाइंट रिकॉर्ड"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Berkas klien dengan riwayat kunjungan dan foto"
+            "value" : "Berkas klien dengan riwayat dan foto"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Schede clienti con storico delle visite e foto"
+            "value" : "Schede clienti con storico e foto"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fichas de clientes com histórico de atendimentos e fotos"
+            "value" : "Fichas com histórico e fotos"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fichas de clientes com histórico de atendimentos e fotos"
+            "value" : "Fichas com histórico e fotografias"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ziyaret geçmişi ve fotoğraflarla müşteri dosyaları"
+            "value" : "Geçmiş ve fotoğraflarla müşteri dosyaları"
           }
         }
       }
     },
     "plan.feature.unlimited" : {
-      "comment" : "Plan feature.",
+      "comment" : "Plan: one 'what's included' line with a check, no section title. One line at 15-16 pt on about 330 pt (about 36 characters in English).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -198068,7 +198068,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Unbegrenzt Kundschaft und Termine"
+            "value" : "Kundschaft und Termine ohne Limit"
           }
         },
         "en" : {
@@ -198145,362 +198145,272 @@
         }
       }
     },
-    "plan.footer" : {
-      "comment" : "Plan: footer note.",
+    "plan.legal.billing" : {
+      "comment" : "Plan and paywall: the one small paragraph under the buy button (replaces plan.footer and plan.legal.renewal). App Review 3.1.2: billed by Apple, renews automatically at the price shown until cancelled, cancel at least 24 hours before the period ends in the App Store subscriptions. At most 3 lines at 13 pt on a 362 pt column (de 4).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تتولى Apple الفوترة. الأسعار بعملة App Store لديك."
+            "value" : "تتولى Apple الفوترة. يتجدد الاشتراك تلقائيًا بالسعر المعروض، كل شهر أو كل سنة، حتى إلغائه. يلزم الإلغاء قبل انتهاء الفترة بـ24 ساعة على الأقل من اشتراكات App Store."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Abrechnung durch Apple. Preise in der Währung deines App Stores."
+            "value" : "Abrechnung über Apple. Das Abo verlängert sich automatisch zum angezeigten Preis, monatlich oder jährlich, bis du kündigst. Kündige spätestens 24 Stunden vor Ende des Zeitraums in deinen App-Store-Abos."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Billed by Apple. Prices are in your App Store currency."
+            "value" : "Billed by Apple. Renews automatically at the price shown, monthly or yearly, until you cancel. Cancel at least 24 hours before the period ends in App Store subscriptions."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Billed by Apple. Prices are in your App Store currency."
+            "value" : "Billed by Apple. Renews automatically at the price shown, monthly or yearly, until you cancel. Cancel at least 24 hours before the period ends in App Store subscriptions."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apple realiza el cobro. Los precios están en la moneda de tu App Store."
+            "value" : "Lo cobra Apple. Se renueva automáticamente al precio indicado, cada mes o año, hasta que canceles. Cancela al menos 24 h antes de que acabe el periodo, en tus suscripciones del App Store."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apple hace el cobro. Los precios están en la moneda de tu App Store."
+            "value" : "Lo cobra Apple. Se renueva automáticamente al precio mostrado, cada mes o año, hasta que canceles. Cancela al menos 24 h antes de que termine el periodo, en tus suscripciones del App Store."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apple hace el cobro. Los precios están en la moneda de tu App Store."
+            "value" : "Lo cobra Apple. Se renueva automáticamente al precio mostrado, cada mes o año, hasta que canceles. Cancela al menos 24 h antes de que termine el periodo, en tus suscripciones del App Store."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Facturé par Apple. Les prix sont dans la devise de votre App Store."
+            "value" : "Facturé par Apple. Renouvellement automatique au prix indiqué, chaque mois ou chaque année, sauf annulation au moins 24 h avant la fin de la période, dans vos abonnements App Store."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apple द्वारा बिल किया जाता है। क़ीमतें आपके App Store की मुद्रा में हैं।"
+            "value" : "बिलिंग Apple करता है। जब तक आप रद्द न करें, प्लान दिखाए गए मूल्य पर हर महीने या हर साल अपने आप रिन्यू होता है। अवधि खत्म होने से कम से कम 24 घंटे पहले App Store सदस्यताओं में रद्द करें।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ditagih oleh Apple. Harga dalam mata uang App Store kamu."
+            "value" : "Ditagih oleh Apple. Diperpanjang otomatis dengan harga yang ditampilkan, tiap bulan atau tahun, sampai dibatalkan. Batalkan paling lambat 24 jam sebelum periode berakhir di langganan App Store."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Addebitato da Apple. I prezzi sono nella valuta del tuo App Store."
+            "value" : "Addebito tramite Apple. Rinnovo automatico al prezzo indicato, ogni mese o anno, finché non annulli. Annulla almeno 24 ore prima della fine del periodo, negli abbonamenti App Store."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cobrado pela Apple, com preços na moeda da sua App Store."
+            "value" : "Cobrado pela Apple. Renova automaticamente pelo preço mostrado, todo mês ou todo ano, até você cancelar. Cancele até 24 h antes do fim do período, nas assinaturas da App Store."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cobrado pela Apple, com preços na moeda da sua App Store."
+            "value" : "Cobrado pela Apple. Renova-se automaticamente ao preço apresentado, todos os meses ou anos, até cancelar. Cancele pelo menos 24 h antes do fim do período, nas subscrições da App Store."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apple tarafından faturalandırılır. Fiyatlar App Store’unuzun para birimindedir."
+            "value" : "Ücreti Apple tahsil eder. İptal edene kadar her ay veya her yıl gösterilen fiyattan otomatik yenilenir. Dönem bitmeden en az 24 saat önce App Store aboneliklerinizden iptal edin."
           }
         }
       }
     },
     "plan.legal.privacy" : {
-      "comment" : "Plan and paywall: link to the Privacy Policy",
+      "comment" : "Plan and paywall: inline link in the row 'Restore purchases · Terms · Privacy'; opens the Privacy Policy. Keep it one short word.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "سياسة الخصوصية"
+            "value" : "الخصوصية"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Datenschutzerklärung"
+            "value" : "Datenschutz"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Privacy Policy"
+            "value" : "Privacy"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Privacy Policy"
+            "value" : "Privacy"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Política de privacidad"
+            "value" : "Privacidad"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Política de privacidad"
+            "value" : "Privacidad"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Política de privacidad"
+            "value" : "Privacidad"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Politique de confidentialité"
+            "value" : "Confidentialité"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "गोपनीयता नीति"
+            "value" : "गोपनीयता"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kebijakan Privasi"
+            "value" : "Privasi"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Informativa sulla privacy"
+            "value" : "Privacy"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Política de Privacidade"
+            "value" : "Privacidade"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Política de Privacidade"
+            "value" : "Privacidade"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gizlilik Politikası"
-          }
-        }
-      }
-    },
-    "plan.legal.renewal" : {
-      "comment" : "Plan and paywall: App Review 3.1.2 auto-renewal statement, under the purchase buttons",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "يتجدد Bello Hub Pro تلقائيًا بالسعر المعروض، كل شهر أو كل سنة، حتى إلغاء الاشتراك. يجب الإلغاء قبل انتهاء الفترة بـ24 ساعة على الأقل من اشتراكات App Store."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Bello Hub Pro verlängert sich automatisch zum angezeigten Preis, jeden Monat oder jedes Jahr, bis du kündigst. Kündige mindestens 24 Stunden vor Ende des Zeitraums in deinen App-Store-Abos."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bello Hub Pro renews automatically at the price shown, every month or every year, until you cancel. Cancel at least 24 hours before the period ends in your App Store subscriptions."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Bello Hub Pro renews automatically at the price shown, every month or every year, until you cancel. Cancel at least 24 hours before the period ends in your App Store subscriptions."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Bello Hub Pro se renueva automáticamente al precio mostrado, cada mes o cada año, hasta que lo canceles. Cancela al menos 24 horas antes de que termine el periodo en tus suscripciones del App Store."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Bello Hub Pro se renueva automáticamente al precio mostrado, cada mes o cada año, hasta que lo canceles. Cancela al menos 24 horas antes de que termine el periodo en tus suscripciones del App Store."
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Bello Hub Pro se renueva automáticamente al precio mostrado, cada mes o cada año, hasta que lo canceles. Cancela al menos 24 horas antes de que termine el periodo en tus suscripciones del App Store."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Bello Hub Pro se renouvelle automatiquement au prix indiqué, chaque mois ou chaque année, jusqu'à ce que vous annuliez. Annulez au moins 24 heures avant la fin de la période dans vos abonnements App Store."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Bello Hub Pro दिखाए गए मूल्य पर हर महीने या हर साल अपने आप रिन्यू होता है, जब तक आप रद्द न करें। अवधि खत्म होने से कम से कम 24 घंटे पहले App Store सदस्यताओं में रद्द करें।"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Bello Hub Pro diperpanjang otomatis dengan harga yang ditampilkan, setiap bulan atau setiap tahun, sampai kamu membatalkannya. Batalkan paling lambat 24 jam sebelum periode berakhir di langganan App Store."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Bello Hub Pro si rinnova automaticamente al prezzo indicato, ogni mese o ogni anno, finché non annulli. Annulla almeno 24 ore prima della fine del periodo negli abbonamenti dell'App Store."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "O Bello Hub Pro renova automaticamente pelo preço mostrado, todo mês ou todo ano, até você cancelar. Cancele pelo menos 24 horas antes do fim do período nas assinaturas da App Store."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "O Bello Hub Pro renova automaticamente pelo preço apresentado, todos os meses ou todos os anos, até cancelar. Cancele pelo menos 24 horas antes do fim do período nas subscrições da App Store."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Bello Hub Pro, siz iptal edene kadar her ay veya her yıl gösterilen fiyattan otomatik olarak yenilenir. Dönem bitmeden en az 24 saat önce App Store aboneliklerinizden iptal edin."
+            "value" : "Gizlilik"
           }
         }
       }
     },
     "plan.legal.terms" : {
-      "comment" : "Plan and paywall: link to the Terms of Use",
+      "comment" : "Plan and paywall: inline link in the row 'Restore purchases · Terms · Privacy'; opens the Terms of Use. Keep it one short word.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "شروط الاستخدام"
+            "value" : "الشروط"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nutzungsbedingungen"
+            "value" : "AGB"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Terms of Use"
+            "value" : "Terms"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Terms of Use"
+            "value" : "Terms"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Términos de uso"
+            "value" : "Términos"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Términos de uso"
+            "value" : "Términos"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Términos de uso"
+            "value" : "Términos"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Conditions d'utilisation"
+            "value" : "CGU"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "उपयोग की शर्तें"
+            "value" : "शर्तें"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ketentuan Penggunaan"
+            "value" : "Ketentuan"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Termini d'uso"
+            "value" : "Termini"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Termos de Uso"
+            "value" : "Termos"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Termos de Utilização"
+            "value" : "Termos"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kullanım Koşulları"
+            "value" : "Koşullar"
           }
         }
       }
@@ -199315,8 +199225,278 @@
         }
       }
     },
+    "plan.registrations.left" : {
+      "comment" : "Plan hero caption next to the ring when some free client registrations are used (D42). %1$lld is how many are left (1 to 9), %2$lld the free limit (10). Grammatical for every value without plural variants. At most 2 lines of about 30 characters.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "التسجيلات المجانية المتبقية: %1$lld من %2$lld"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Noch %1$lld von %2$lld kostenlosen Registrierungen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld of %2$lld free registrations left"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$lld of %2$lld free registrations left"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$lld de %2$lld registros gratuitos disponibles"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$lld de %2$lld registros gratis disponibles"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$lld de %2$lld registros gratis disponibles"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dossiers gratuits restants : %1$lld sur %2$lld"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%2$lld में से %1$lld मुफ़्त रजिस्ट्रेशन बाक़ी"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sisa %1$lld dari %2$lld pendaftaran gratis"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$lld di %2$lld registrazioni gratuite rimaste"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$lld de %2$lld cadastros grátis restantes"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$lld de %2$lld registos gratuitos por usar"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%2$lld ücretsiz kayıttan %1$lld tanesi kaldı"
+          }
+        }
+      }
+    },
+    "plan.registrations.unused" : {
+      "comment" : "Plan hero caption next to the ring when no free client registration is used yet (D42). %lld is the free limit (always 10). At most 2 lines of about 30 characters.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld تسجيلات عملاء مجانية متاحة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld kostenlose Registrierungen verfügbar"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld free client registrations to use"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld free client registrations to use"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tienes %lld registros gratuitos de clientes"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tienes %lld registros gratis de clientes"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tienes %lld registros gratis de clientes"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld dossiers gratuits à utiliser"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आपके पास %lld मुफ़्त क्लाइंट रजिस्ट्रेशन हैं"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld pendaftaran klien gratis siap dipakai"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld registrazioni clienti gratuite da usare"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Você tem %lld cadastros grátis de clientes"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld registos gratuitos de clientes por usar"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld ücretsiz müşteri kaydı hakkınız var"
+          }
+        }
+      }
+    },
+    "plan.registrations.usedUp" : {
+      "comment" : "Plan hero caption next to the ring when all free client registrations are used (D42). %lld is the free limit (10). Quieter than paywall.title; at most 2 lines of about 30 characters.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "استُخدمت تسجيلاتك المجانية الـ%lld كلها"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alle %lld kostenlosen Registrierungen genutzt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You've used all %lld free registrations"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "You've used all %lld free registrations"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ya has usado los %lld registros gratuitos"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ya usaste los %lld registros gratis"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ya usaste los %lld registros gratis"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vos %lld dossiers gratuits sont utilisés"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आपने सभी %lld मुफ़्त रजिस्ट्रेशन इस्तेमाल कर लिए"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Semua %lld pendaftaran gratis sudah terpakai"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hai usato tutte le %lld registrazioni gratuite"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Você usou os %lld cadastros grátis"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Já usou os %lld registos gratuitos"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld ücretsiz kaydın hepsini kullandınız"
+          }
+        }
+      }
+    },
     "plan.restore" : {
-      "comment" : "Plan: restore purchases button.",
+      "comment" : "Plan: restore purchases, a link in the row 'Restore purchases · Terms · Privacy'.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -199495,92 +199675,182 @@
         }
       }
     },
-    "plan.sameFeatures" : {
-      "comment" : "D33: both options include the same features",
+    "plan.ring.free" : {
+      "comment" : "Plan hero ring: the tiny word under the big number (0 to 10, the free client registrations LEFT; the number is a separate text). Invariant: must read right after any count. At most about 8 characters, caption size inside a 60 pt circle.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تشمل الخطتان كل شيء. يختلف التحصيل فقط."
+            "value" : "مجانًا"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Beide Varianten enthalten alles. Nur die Abrechnung unterscheidet sich."
+            "value" : "gratis"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Both plans include everything. Only the billing differs."
+            "value" : "free"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Both plans include everything. Only the billing differs."
+            "value" : "free"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Los dos planes incluyen todo. Solo cambia la facturación."
+            "value" : "gratis"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Los dos planes incluyen todo. Solo cambia el cobro."
+            "value" : "gratis"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Los dos planes incluyen todo. Solo cambia el cobro."
+            "value" : "gratis"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Les deux formules incluent tout. Seule la facturation change."
+            "value" : "gratis"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "दोनों प्लान में सब कुछ शामिल है। सिर्फ़ बिलिंग अलग है।"
+            "value" : "मुफ़्त"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kedua paket mencakup semuanya. Hanya penagihannya yang berbeda."
+            "value" : "gratis"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Entrambi i piani includono tutto. Cambia solo la fatturazione."
+            "value" : "gratis"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Os dois planos incluem tudo. Só muda a cobrança."
+            "value" : "grátis"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Os dois planos incluem tudo. Só muda a faturação."
+            "value" : "grátis"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "İki plan da her şeyi içerir. Yalnızca faturalandırma farklıdır."
+            "value" : "ücretsiz"
+          }
+        }
+      }
+    },
+    "plan.sameFeatures" : {
+      "comment" : "Plan: one centered line under the Monthly and Yearly tiles; both options include the same features (D33).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تشمل الخطتان كل شيء. يختلف الدفع فقط."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gleicher Umfang, nur andere Abrechnung."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Both include everything. Only billing differs."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Both include everything. Only billing differs."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Los dos incluyen todo. Solo cambia el cobro."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Los dos incluyen todo. Solo cambia el cobro."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Los dos incluyen todo. Solo cambia el cobro."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Même contenu. Seule la facturation change."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "दोनों में सब कुछ शामिल है। सिर्फ़ बिलिंग अलग है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Isi keduanya sama. Hanya penagihannya berbeda."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Entrambi includono tutto. Cambia solo l’addebito."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Os dois incluem tudo. Só muda a cobrança."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Os dois incluem tudo. Só muda a faturação."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "İkisi de her şeyi içerir, sadece ödeme farklı."
           }
         }
       }
@@ -199671,186 +199941,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "%%%lld tasarruf edin"
-          }
-        }
-      }
-    },
-    "plan.section.choose" : {
-      "comment" : "Plan: header of the two plan cards.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "اختيار طريقة الدفع"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Wähle die Zahlweise"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Choose how to pay"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Choose how to pay"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Elige cómo pagar"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Elige cómo pagar"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Elige cómo pagar"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Choisissez votre formule"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "भुगतान का तरीक़ा चुनें"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Pilih cara membayar"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Scegli come pagare"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Escolha como pagar"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Escolha como pagar"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ödeme şeklini seçin"
-          }
-        }
-      }
-    },
-    "plan.section.included" : {
-      "comment" : "Plan: header of the feature list.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "ما الذي تتضمنه"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Was enthalten ist"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "What is included"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "What is included"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Qué incluye"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Qué incluye"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Qué incluye"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ce qui est inclus"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "क्या शामिल है"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Yang termasuk"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Cosa è incluso"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "O que está incluso"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "O que está incluído"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Neler dahil"
           }
         }
       }
@@ -201021,96 +201111,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Plan artık etkin değil. Müşteri dosyalarınız olduğu gibi kalır; aşağıdan yeniden abone olabilirsiniz."
-          }
-        }
-      }
-    },
-    "plan.subtitle" : {
-      "comment" : "Plan: intro under the title.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "اشتراكك منفصل عمّا يدفعه لك العملاء."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Es ist unabhängig von dem, was deine Kundschaft dir zahlt."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your subscription, separate from what clients pay you."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Your subscription, separate from what clients pay you."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tu suscripción, aparte de lo que te pagan tus clientes."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tu suscripción, aparte de lo que te pagan tus clientes."
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tu suscripción, aparte de lo que te pagan tus clientes."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Il est indépendant de ce que vos clients vous paient."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "आपकी सदस्यता, जो क्लाइंट से मिलने वाले भुगतान से अलग है।"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Langgananmu, terpisah dari pembayaran klien kepadamu."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Il tuo abbonamento, separato da ciò che ti pagano i clienti."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Sua assinatura, separada do que você cobra dos clientes."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "A sua subscrição, à parte do que os clientes lhe pagam."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Aboneliğiniz, müşterilerinizin size ödediklerinden ayrıdır."
           }
         }
       }

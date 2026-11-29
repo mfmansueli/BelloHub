@@ -175,6 +175,14 @@ STYLE_RULES = [
     ("it", "all", r"(?i)\bclienti gratuiti\b", "LANG-12 it: registrazioni gratuite (glossary)"),
     ("hi", "app", r"मुफ़्त पंजीकरण", "LANG-12 hi: मुफ़्त रजिस्ट्रेशन in the app (glossary); पंजीकरण stays for a licence and in legal texts"),
     ("es", "all", r"(?i)\bregistros? gratis\b", "LANG-12 es: registros gratuitos in Spain (glossary); gratis is es-MX's word"),
+    # LANG-24 (translator w5-plancard): the free word goes with the registration, never with the clients ("clientes
+    # grátis" reads as clients who are free), and auto-renewal is said with automatically ("se renueva solo" also reads
+    # "only renews at the price", "renova sozinho" is too loose for App Review's renewal statement).
+    *[(code, "all", r"(?i)\bclientes (grátis|gratis|gratuitos)\b", f"LANG-24 {code}: registros/cadastros grátis de clientes")
+      for code in ("pt-BR", "pt-PT", "es-MX", "es")],
+    ("fr", "all", r"(?i)\bclients gratuits\b", "LANG-24 fr: dossiers clients gratuits (the free word goes with the dossier)"),
+    *[(code, "all", r"(?i)\bse renuevan? solos?\b", f"LANG-24 {code}: se renueva automáticamente") for code in ("es-MX", "es")],
+    *[(code, "all", r"(?i)\brenova(m)? sozinh", f"LANG-24 {code}: renova(-se) automaticamente") for code in ("pt-BR", "pt-PT")],
     # LANG-15 (glossary "booking link" / "booking page", copywriter 2026-11-26): the link carries the page's word.
     ("id", "all", r"(?i)\btautan janji temu", "LANG-15 id: tautan pemesanan (glossary)"),
     # On the client pages "halaman janji temu" is the client's own appointment page (Bk-9), another page.
@@ -257,6 +265,13 @@ KEY_RULES = [
     # never leaves the plural term as a bare object, which would need the accusative after the placeholder (LANG-14).
     (r"^clients\.(addClient|importClients)$", ("tr",), r"^%(\d+\$)?@", False,
      "LANG-23 tr: write Yeni %@ ekle / İçe aktar: %@ (no lowercase start, no suffix after the term)"),
+    # LANG-24 (translator w5-plancard): the ring's word sits under any count from 0 to 10 with no plural variants, so
+    # it is the invariant grátis / gratis, never an adjective that agrees with one number (gratuito, gratuits, kostenlose).
+    (r"^plan\.ring\.free$", ("pt-BR", "pt-PT", "es-MX", "es", "it", "fr", "de"), r"(?i)gratuit|kostenlos", False,
+     "LANG-24: the ring word is the invariant grátis / gratis"),
+    # LANG-24 de: the Plan and paywall link row must fit one line; "Nutzungsbedingungen" does not, AGB is the label
+    # German buyers expect there (the opened document keeps its title).
+    (r"^plan\.legal\.terms$", ("de",), r"^AGB$", True, "LANG-24 de: the Terms link in the Plan row is AGB"),
 ]
 
 

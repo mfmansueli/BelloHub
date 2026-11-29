@@ -286,11 +286,11 @@ final class AccountUITests: XCTestCase {
     private func checkPlanScreen(_ app: XCUIApplication) {
         let planRow = app.buttons["more.planRow"]
         XCTAssertTrue(planRow.waitToExist(timeout: 5))
-        // SET-07: without a plan the row and the Plan screen say how many free registrations are used.
+        // SET-07: without a plan the row says how many free registrations are used, the Plan hero how many are left.
         XCTAssertTrue(waitUntil { planRow.label.contains("4 of 10 free registrations used") }, planRow.label)
         planRow.tap()
         XCTAssertTrue(app.element("plan.status").waitToExist(timeout: 5))
-        XCTAssertTrue(app.element("plan.status").label.contains("4 of 10 free registrations used"))
+        XCTAssertTrue(app.element("plan.status").label.contains("6 of 10 free registrations left"))
         XCTAssertTrue(app.buttons["plan.choice.yearly"].waitToExist(timeout: 5))
         app.bringIntoView(app.buttons["plan.buyButton"])
         app.tapButton("plan.buyButton")

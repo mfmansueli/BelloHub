@@ -5,16 +5,19 @@
 
 import SwiftUI
 
-/// The one plan (D33): a hero with her status, the monthly and yearly choice (the yearly highlighted with its
-/// saving), what is included, the purchase button, restore and manage, then what App Review 3.1.2 asks next to a
-/// subscription: that it renews automatically until cancelled, and the Terms and the Privacy Policy. Prices are the
-/// store's `displayPrice`, never typed here. In paywall form the headline explains the limit and reminds her that
-/// nothing is lost.
+/// The one plan (D33) on one page (owner, 2026-11-29: nothing to scroll at the default text size, `PlanLayout`): the
+/// hero with her status and, without a plan, the ring of free registrations left; what is included; monthly and yearly
+/// side by side; the purchase button, the screen's one shining element; then the small print App Review 3.1.2 asks
+/// next to a subscription and the row of links (Restore purchases, Terms, Privacy). Prices are the store's
+/// `displayPrice`, never typed here. In paywall form a headline explains the limit and reminds her that nothing is
+/// lost, in place of the hero.
 struct PlanContentView: View {
     @State private var viewModel: PlanViewModel
+    /// The page's height between the bars, for `PlanLayout`.
+    @State private var visibleHeight: CGFloat = 0
 
     @Environment(\.locale) private var locale
-    /// Her free registrations, for "4 of 10 free registrations used" in the hero without a plan (SET-07).
+    /// Her free registrations, for the hero's ring without a plan (`PlanAllowance`).
     private let registrations: RegistrationUsage?
 
     init(
@@ -25,28 +28,48 @@ struct PlanContentView: View {
         self.registrations = registrations
     }
 
+    private var density: PlanLayout.Density { PlanLayout.density(visibleHeight: visibleHeight, mode: viewModel.mode) }
+
     // MARK: - Body
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: Spacing.lg) {
-                intro
+            VStack(alignment: .leading, spacing: PlanLayout.sectionSpacing(density)) {
+                if viewModel.mode == .paywall { paywallIntro }
                 notices
-                hero
-                if viewModel.presentation.showsChoice { choice }
+                if viewModel.mode == .plan {
+                    PlanHero(
+                        state: viewModel.state,
+                        allowance: PlanAllowance(usage: registrations, state: viewModel.state, mode: viewModel.mode),
+                        density: density
+                    )
+                }
                 features
-                actions
-                FooterNote(text: "plan.footer", icon: .info)
-                PlanLegalSection(
-                    errorMessage: viewModel.legalErrorMessage, onOpen: viewModel.open
-                )
+                if viewModel.presentation.showsChoice {
+                    PlanPeriodChoice(
+                        offers: viewModel.offers, isLoading: viewModel.isLoadingOffers, choice: viewModel.choice,
+                        savingsPercent: viewModel.presentation.savingsPercent, density: density,
+                        onChoose: viewModel.choose
+                    )
+                }
+                VStack(spacing: PlanLayout.actionSpacing(density)) {
+                    primaryAction
+                    PlanLegalSection(
+                        errorMessage: viewModel.legalErrorMessage, isBusy: viewModel.isBusy,
+                        onRestore: viewModel.restore, onOpen: viewModel.open
+                    )
+                }
                 #if DEBUG
                 if viewModel.mode == .plan { PlanTestResetSection() }
                 #endif
             }
             .padding(.horizontal, Spacing.gutter)
-            .padding(.top, Spacing.md)
-            .padding(.bottom, Spacing.xl)
+            .padding(.top, PlanLayout.topPadding(density))
+            .padding(.bottom, Spacing.sm)
+        }
+        // The container is the page between the bars (the insets are already outside it).
+        .onScrollGeometryChange(for: CGFloat.self) { geometry in geometry.containerSize.height } action: { _, height in
+            visibleHeight = height
         }
         .background(Palette.bg)
         .navigationTitle(Text("plan.title"))
@@ -63,18 +86,20 @@ struct PlanContentView: View {
     // MARK: - Sections
 
     @ViewBuilder
-    private var intro: some View {
-        if viewModel.mode == .paywall {
-            Text("paywall.title").font(Typography.title).foregroundStyle(Palette.ink)
+    private var paywallIntro: some View {
+        VStack(alignment: .leading, spacing: Spacing.sm) {
+            Text("paywall.title").font(PlanLayout.titleFont(density)).foregroundStyle(Palette.ink)
+                .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
                 .accessibilityIdentifier("paywall.title")
-            Text("paywall.message").font(Typography.body).foregroundStyle(Palette.ink2)
-                .accessibilityIdentifier("paywall.message")
-            InlineNotice(style: .info, title: "paywall.reassurance")
-                .accessibilityIdentifier("paywall.reassurance")
-        } else {
-            ScreenIntro("plan.subtitle")
+            if PlanLayout.showsPaywallMessage(density) {
+                Text("paywall.message").font(Typography.body).foregroundStyle(Palette.ink2)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("paywall.message")
+            }
         }
+        InlineNotice(style: .info, title: "paywall.reassurance", isCompact: PlanLayout.usesCompactNotice(density))
+            .accessibilityIdentifier("paywall.reassurance")
     }
 
     @ViewBuilder
@@ -89,152 +114,49 @@ struct PlanContentView: View {
         }
     }
 
-    private var hero: some View {
-        HeroCard {
-            VStack(alignment: .leading, spacing: Spacing.sm) {
-                HStack(spacing: Spacing.xs) {
-                    Image(icon: .star).accessibilityHidden(true)
-                    Text(verbatim: PlanProducts.groupName).font(Typography.metaStrong)
-                }
-                .foregroundStyle(HeroPalette.ink2)
-                Text(heroTitle).font(Typography.title).foregroundStyle(HeroPalette.ink)
-                Text(heroSubtitle).font(Typography.meta).foregroundStyle(HeroPalette.ink2)
-                if let usage = shownUsage {
-                    Text(RegistrationLimitNote.counter(usage).localized(in: locale))
-                        .font(Typography.metaStrong).foregroundStyle(HeroPalette.ink)
-                        .motionNumber(usage.used)
-                        .accessibilityIdentifier("plan.registrations")
-                }
-            }
-        }
-        .accessibilityElement(children: .combine)
-        .accessibilityIdentifier("plan.status")
-    }
-
-    /// Monthly and yearly as choice cards; the yearly one carries the saving computed from the store's prices.
-    private var choice: some View {
-        SettingsSection(title: "plan.section.choose", subtitle: "plan.sameFeatures") {
-            if viewModel.isLoadingOffers && viewModel.offers.isEmpty {
-                VStack(spacing: Spacing.row) {
-                    Skeleton(height: 64)
-                    Skeleton(height: 64)
-                }
-                .accessibilityIdentifier("plan.loading")
-            } else {
-                VStack(spacing: Spacing.row) {
-                    ForEach(PlanPeriod.allCases) { period in
-                        if let offer = viewModel.offers.first(where: { $0.period == period }) {
-                            ChoiceCard(
-                                title: cardTitle(offer), subtitle: cardSubtitle(offer),
-                                emphasizesSubtitle: period == viewModel.presentation.highlighted,
-                                isSelected: viewModel.choice == period,
-                                identifier: "plan.choice.\(period.rawValue)"
-                            ) { viewModel.choose(period) }
-                        }
-                    }
-                }
-            }
-        }
-    }
-
+    /// What every plan includes: one short line each, with the confirmed-green check; no card and no title, so the
+    /// page fits.
     private var features: some View {
-        SettingsSection(title: "plan.section.included") {
-            ListCard(dividerInset: Spacing.md) {
-                ForEach(PlanPresentation.features, id: \.self) { key in
-                    HStack(spacing: Spacing.row) {
-                        Image(icon: .check).foregroundStyle(Palette.sageText).accessibilityHidden(true)
-                        Text(LocalizedStringKey(key)).font(Typography.body).foregroundStyle(Palette.ink)
-                        Spacer(minLength: 0)
-                    }
-                    .padding(.horizontal, Spacing.md)
-                    .padding(.vertical, Spacing.sm)
-                    .frame(minHeight: 52)
-                    .accessibilityElement(children: .combine)
+        VStack(alignment: .leading, spacing: PlanLayout.featureSpacing(density)) {
+            ForEach(PlanPresentation.features, id: \.self) { key in
+                HStack(alignment: .firstTextBaseline, spacing: Spacing.row) {
+                    Image(icon: .check).foregroundStyle(Palette.sageText).accessibilityHidden(true)
+                    Text(LocalizedStringKey(key)).font(PlanLayout.featureFont(density))
+                        .foregroundStyle(Palette.ink)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
+                .accessibilityElement(children: .combine)
             }
         }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("plan.features")
     }
 
-    private var actions: some View {
-        VStack(spacing: Spacing.sm) {
-            if viewModel.presentation.managesSubscription {
-                // A payment issue is fixed in her Apple Account (Manage subscription), not by buying again.
-                Button(action: viewModel.manage) {
-                    Text(viewModel.state == .paymentIssue ? "plan.updatePayment" : "plan.manage")
-                }
-                .buttonStyle(.belloPrimary)
-                .accessibilityIdentifier("plan.manageButton")
-            } else {
-                Button(action: viewModel.buy) {
-                    Text(buyTitle).motionNumber(buyTitle)
-                }
-                .buttonStyle(.belloPrimary)
-                .buttonLoading(viewModel.isBusy)
-                // `canBuy` is false while buying too; then the spinner says it is working, not a greyed-out button
-                // (the style ignores taps meanwhile and `buy()` checks `canBuy` again).
-                .disabled(!viewModel.canBuy && !viewModel.isBusy)
-                .accessibilityIdentifier("plan.buyButton")
+    @ViewBuilder
+    private var primaryAction: some View {
+        if viewModel.presentation.managesSubscription {
+            // A payment issue is fixed in her Apple Account (Manage subscription), not by buying again.
+            Button(action: viewModel.manage) {
+                Text(viewModel.state == .paymentIssue ? "plan.updatePayment" : "plan.manage")
             }
-            Button(action: viewModel.restore) { Text("plan.restore") }
-                .buttonStyle(.belloSecondary)
-                .disabled(viewModel.isBusy)
-                .accessibilityIdentifier("plan.restoreButton")
+            .buttonStyle(.belloPrimary)
+            .accessibilityIdentifier("plan.manageButton")
+        } else {
+            Button(action: viewModel.buy) {
+                Text(buyTitle).motionNumber(buyTitle)
+            }
+            .buttonStyle(.belloPrimary)
+            .buttonLoading(viewModel.isBusy)
+            // `canBuy` is false while buying too; then the spinner says it is working, not a greyed-out button
+            // (the style ignores taps meanwhile and `buy()` checks `canBuy` again).
+            .disabled(!viewModel.canBuy && !viewModel.isBusy)
+            .accessibilityIdentifier("plan.buyButton")
+            // The screen's one shining element (owner, 2026-11-29); still while it cannot be tapped or works.
+            .shineSweep(isActive: viewModel.canBuy)
         }
     }
 
     // MARK: - Texts
-
-    /// The count under "No plan yet" on the Plan screen; the paywall's headline already says all 10 are used.
-    private var shownUsage: RegistrationUsage? {
-        guard viewModel.mode == .plan, case .none = viewModel.state, let usage = registrations,
-              usage != .unknown, !usage.isUnlimited else { return nil }
-        return usage
-    }
-
-    private var heroTitle: LocalizedStringKey {
-        switch viewModel.state {
-        case .unknown: "plan.status.checking"
-        case .none: "plan.status.none"
-        case .active: "plan.status.active"
-        case .inGracePeriod: "plan.status.grace"
-        case .paymentIssue: "plan.status.paymentIssue"
-        case .revoked: "plan.status.revoked"
-        }
-    }
-
-    private var heroSubtitle: String {
-        switch viewModel.state {
-        case .unknown: return String(interface: LocalizedStringResource("plan.status.checking.subtitle"))
-        case .none: return String(interface: LocalizedStringResource("plan.status.none.subtitle"))
-        case .active(let period, let expiresAt, let willRenew):
-            let formatters = Formatters(locale: locale, timeZone: .current, currencyCode: "EUR")
-            let periodName = String(localized: period.label.localized(in: locale))
-            guard let expiresAt else { return periodName }
-            let day = formatters.shortDate(expiresAt)
-            return willRenew
-                ? String(localized: LocalizedStringResource(
-                    "plan.status.renews", defaultValue: "\(periodName) · renews on \(day)"
-                ).localized(in: locale))
-                : String(localized: LocalizedStringResource(
-                    "plan.status.endsOn", defaultValue: "\(periodName) · ends on \(day)"
-                ).localized(in: locale))
-        case .inGracePeriod: return String(interface: LocalizedStringResource("plan.status.grace.subtitle"))
-        case .paymentIssue: return String(interface: LocalizedStringResource("plan.status.paymentIssue.subtitle"))
-        case .revoked: return String(interface: LocalizedStringResource("plan.status.revoked.subtitle"))
-        }
-    }
-
-    private func cardTitle(_ offer: PlanOffer) -> String {
-        let period = String(localized: offer.period.label.localized(in: locale))
-        let per = String(localized: offer.period.perPeriod.localized(in: locale))
-        return "\(period) · \(offer.displayPrice) \(per)"
-    }
-
-    private func cardSubtitle(_ offer: PlanOffer) -> String? {
-        guard offer.period == .yearly, let percent = viewModel.presentation.savingsPercent else { return nil }
-        return String(localized: LocalizedStringResource("plan.saving", defaultValue: "Save \(percent)%")
-            .localized(in: locale))
-    }
 
     private var buyTitle: String {
         guard let offer = viewModel.chosenOffer else { return String(interface: LocalizedStringResource(
