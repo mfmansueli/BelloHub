@@ -25,30 +25,37 @@ struct FollowUpsContentView: View {
     private var formatters: Formatters { viewModel.settings.formatters(locale: locale) }
 
     var body: some View {
-        ScrollView {
-            TimelineView(.everyMinute) { context in
-                VStack(alignment: .leading, spacing: Spacing.row) {
-                    requests(
-                        count: viewModel.requestCount(now: context.date),
-                        route: viewModel.requestRoute(now: context.date)
-                    )
-                    ScreenStateView(
-                        phase: viewModel.phase(now: context.date), prefix: "followUps", retry: viewModel.retry
-                    ) {
-                        EmptyState(
-                            icon: .repeatArrows, title: "followUps.empty.title", message: "followUps.empty.message"
-                        )
+        // With nobody to follow up, the empty state is the screen and sits in its middle (`CenteredScreen`), under
+        // the booking requests row when there are requests.
+        TimelineView(.everyMinute) { context in
+            let phase = viewModel.phase(now: context.date)
+            let requestsRow = requests(
+                count: viewModel.requestCount(now: context.date), route: viewModel.requestRoute(now: context.date)
+            )
+            if phase == .empty {
+                CenteredScreen {
+                    requestsRow
+                    EmptyState(icon: .repeatArrows, title: "followUps.empty.title", message: "followUps.empty.message")
                         .accessibilityIdentifier("followUps.empty")
-                    } content: {
-                        sections(viewModel.queue(now: context.date))
-                    }
                 }
+                // What UI tests wait on to know the queue is open; it was on the intro line, which went (COPY-1).
+                .accessibilityIdentifier("followUps.screen")
+            } else {
+                ScrollView {
+                    VStack(alignment: .leading, spacing: Spacing.row) {
+                        requestsRow
+                        ScreenStateView(phase: phase, prefix: "followUps", retry: viewModel.retry) {
+                            EmptyView()
+                        } content: {
+                            sections(viewModel.queue(now: context.date))
+                        }
+                    }
+                    .padding(.horizontal, Spacing.gutter)
+                    .padding(.bottom, Spacing.lg)
+                }
+                .accessibilityIdentifier("followUps.screen")
             }
-            .padding(.horizontal, Spacing.gutter)
-            .padding(.bottom, Spacing.lg)
         }
-        // What UI tests wait on to know the queue is open; it was on the intro line, which went (COPY-1).
-        .accessibilityIdentifier("followUps.screen")
         .background(Palette.bg)
         .navigationTitle(Text("followUpQueue.title"))
         .navigationBarTitleDisplayMode(.inline)

@@ -113,15 +113,15 @@ struct ClientEditView: View {
             EmptyState(
                 icon: .user, title: Text("clientProfile.missing.title"), message: Text("clientProfile.missing.message")
             )
-            .frame(maxHeight: .infinity)
             .accessibilityIdentifier("clientEdit.missing")
+            .centeredOnScreen()
         } else if viewModel.errorMessage != nil {
             EmptyState(
                 icon: .alert, title: Text("clientProfile.error.title"), message: Text(viewModel.errorMessage ?? ""),
-                actionTitle: "clientProfile.error.retry", action: { Task { await viewModel.load() } }
+                actions: [.primary(Text("clientProfile.error.retry"), id: "clientEdit.retryButton", action: { Task { await viewModel.load() } })]
             )
-            .frame(maxHeight: .infinity)
             .accessibilityIdentifier("clientEdit.error")
+            .centeredOnScreen()
         } else {
             VStack(spacing: Spacing.md) {
                 Skeleton(height: 52)

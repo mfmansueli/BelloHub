@@ -218,23 +218,22 @@ struct CameraStepView: View {
             message: "treatmentFlow.camera.unavailable.message"
         )
         .accessibilityIdentifier("treatmentFlow.camera.unavailable")
+        .centeredOnScreen()
     }
 
     private var denied: some View {
-        VStack(spacing: Spacing.lg) {
-            EmptyState(
-                icon: .camera, title: "treatmentFlow.camera.denied.title",
-                message: "treatmentFlow.camera.denied.message"
-            )
-            Button { openSettings() } label: { Text("treatmentFlow.camera.denied.settings") }
-                .buttonStyle(.belloPrimary)
-                .padding(.horizontal, Spacing.gutter)
-                .accessibilityIdentifier("treatmentFlow.camera.settingsButton")
-            Button { dismiss() } label: { Text("treatmentFlow.camera.denied.back") }
-                .buttonStyle(.belloTertiary)
-                .accessibilityIdentifier("treatmentFlow.camera.backButton")
-        }
+        EmptyState(
+            icon: .camera, title: "treatmentFlow.camera.denied.title",
+            message: "treatmentFlow.camera.denied.message",
+            actions: [
+                .primary(Text("treatmentFlow.camera.denied.settings"), id: "treatmentFlow.camera.settingsButton") {
+                    openSettings()
+                },
+                .tertiary(Text("treatmentFlow.camera.denied.back"), id: "treatmentFlow.camera.backButton") { dismiss() }
+            ]
+        )
         .accessibilityIdentifier("treatmentFlow.camera.denied")
+        .centeredOnScreen()
     }
 
     // MARK: - Actions

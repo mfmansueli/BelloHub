@@ -43,11 +43,9 @@ struct RescheduleRequestContentView: View {
             ScrollView { ListLoadingView(rows: 2).padding(Spacing.gutter) }
                 .accessibilityIdentifier("rescheduleRequest.loading")
         case .missing:
-            ScrollView {
-                EmptyState(icon: .bell, title: "inbox.missing.title", message: "inbox.missing.message")
-                    .padding(Spacing.gutter)
-                    .accessibilityIdentifier("rescheduleRequest.missing")
-            }
+            EmptyState(icon: .bell, title: "inbox.missing.title", message: "inbox.missing.message")
+                .accessibilityIdentifier("rescheduleRequest.missing")
+                .centeredOnScreen()
         default:
             if let request = viewModel.request { details(request) }
         }

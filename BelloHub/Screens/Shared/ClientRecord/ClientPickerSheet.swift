@@ -55,22 +55,18 @@ struct ClientPickerSheet: View {
     @ViewBuilder
     private var content: some View {
         if clients.isEmpty {
-            VStack(spacing: Spacing.md) {
-                EmptyState(
-                    icon: .user,
-                    title: query.isEmpty ? "clientPicker.empty.title" : "clientPicker.noMatch.title",
-                    message: query.isEmpty ? "clientPicker.empty.message" : "clientPicker.noMatch.message"
-                )
-                Button { addsClient = true } label: {
-                    Label { Text("newAppointment.client.new") } icon: { Image(icon: .plus) }
-                }
-                .buttonStyle(.belloPrimary)
-                .accessibilityIdentifier("clientPicker.newClientButton")
-            }
-            .padding(.horizontal, Spacing.gutter)
-            .frame(maxHeight: .infinity)
-            .accessibilityElement(children: .contain)
+            EmptyState(
+                icon: .user,
+                title: query.isEmpty ? "clientPicker.empty.title" : "clientPicker.noMatch.title",
+                message: query.isEmpty ? "clientPicker.empty.message" : "clientPicker.noMatch.message",
+                actions: [
+                    .primary(Text("newAppointment.client.new"), icon: .plus, id: "clientPicker.newClientButton") {
+                        addsClient = true
+                    }
+                ]
+            )
             .accessibilityIdentifier("clientPicker.empty")
+            .centeredOnScreen()
         } else {
             List {
                 Button { addsClient = true } label: { AddRowLabel(title: "newAppointment.client.new") }

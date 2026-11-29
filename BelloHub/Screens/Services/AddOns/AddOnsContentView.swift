@@ -57,10 +57,10 @@ struct AddOnsContentView: View {
         if viewModel.showsEmptyState {
             EmptyState(
                 icon: .sparkle, title: "addOns.empty.title", message: "addOns.empty.message",
-                actionTitle: "addOns.new", action: { editor = .add }
+                actions: [.primary(Text("addOns.new"), id: "addOns.empty.addButton") { editor = .add }]
             )
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
             .accessibilityIdentifier("addOns.empty")
+            .centeredOnScreen()
         } else {
             list
         }

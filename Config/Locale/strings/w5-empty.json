@@ -1,0 +1,50 @@
+{
+ "languages": [
+  "en",
+  "pt-BR",
+  "pt-PT",
+  "es-MX",
+  "es",
+  "it",
+  "fr",
+  "de",
+  "tr",
+  "id",
+  "hi",
+  "ar"
+ ],
+ "strings": [
+  [
+   "clients.addClient",
+   "Clients tab: primary button of the empty state (no clients yet) and the VoiceOver / large-content label of the toolbar + button. %@ is the singular word she chose for the people she serves (client, patient, student, guest; term.*.singular), as written inside a sentence. Write it so no article or adjective has to agree with that noun's gender (German singular is always \"Person\" or \"Gast\"). Full-width button that may wrap; keep it a short verb + noun, it is also read aloud by VoiceOver.",
+   "Add %@",
+   "Adicionar %@",
+   "Adicionar %@",
+   "Agregar %@",
+   "Añadir %@",
+   "Aggiungi %@",
+   "Ajouter un %@",
+   "%@ hinzufügen",
+   "Yeni %@ ekle",
+   "Tambah %@",
+   "%@ जोड़ें",
+   "إضافة %@"
+  ],
+  [
+   "clients.importClients",
+   "Clients tab: secondary button of the empty state (no clients yet) and the label of the toolbar import icon (shown once the list has clients); opens the import of her existing client list. %@ is the plural word she chose (clients, patients, students, guests; term.*.plural), as written inside a sentence. No article or adjective that agrees with the noun's gender. Full-width button that may wrap; short verb + noun, also a VoiceOver label.",
+   "Import %@",
+   "Importar %@",
+   "Importar %@",
+   "Importar %@",
+   "Importar %@",
+   "Importa %@",
+   "Importer des %@",
+   "%@ importieren",
+   "İçe aktar: %@",
+   "Impor %@",
+   "%@ इंपोर्ट करें",
+   "استيراد %@"
+  ]
+ ]
+}

@@ -19,14 +19,14 @@ struct RecordStateView: View {
                 icon: .user, title: Text("recordHistory.missing.title"), message: Text("recordHistory.missing.message")
             )
             .accessibilityIdentifier("\(prefix).missing")
-            .frame(maxHeight: .infinity)
+            .centeredOnScreen()
         } else if let errorMessage {
             EmptyState(
                 icon: .alert, title: Text("recordHistory.error.title"), message: Text(verbatim: errorMessage),
-                actionTitle: "recordHistory.error.retry", action: retry
+                actions: [.primary(Text("recordHistory.error.retry"), id: "\(prefix).retryButton", action: retry)]
             )
             .accessibilityIdentifier("\(prefix).error")
-            .frame(maxHeight: .infinity)
+            .centeredOnScreen()
         } else {
             VStack(spacing: Spacing.md) {
                 Skeleton(height: 72, cornerRadius: Radius.card)

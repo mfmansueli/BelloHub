@@ -42,14 +42,14 @@ struct RecordHistoryContentView: View {
                 icon: .user, title: Text("recordHistory.missing.title"), message: Text("recordHistory.missing.message")
             )
             .accessibilityIdentifier("recordHistory.missing")
-            .frame(maxHeight: .infinity)
+            .centeredOnScreen()
         } else if let message = viewModel.errorMessage {
             EmptyState(
                 icon: .alert, title: Text("recordHistory.error.title"), message: Text(message),
-                actionTitle: "recordHistory.error.retry", action: viewModel.load
+                actions: [.primary(Text("recordHistory.error.retry"), id: "recordHistory.retryButton", action: viewModel.load)]
             )
             .accessibilityIdentifier("recordHistory.error")
-            .frame(maxHeight: .infinity)
+            .centeredOnScreen()
         } else {
             VStack(spacing: Spacing.md) {
                 Skeleton(height: 90, cornerRadius: Radius.card)

@@ -58,15 +58,16 @@ struct BlockListContent: View {
                 .frame(maxHeight: .infinity, alignment: .top)
                 .accessibilityIdentifier("blockList.loading")
         } else if viewModel.blocks.isEmpty {
-            VStack(spacing: Spacing.md) {
-                EmptyState(icon: .lock, title: "blockList.empty.title", message: "blockList.empty.message")
-                Button { agendaSheet = .blockTime(day: nil) } label: { Text("calendar.toolbar.blockTime") }
-                    .buttonStyle(.belloPrimary)
-                    .accessibilityIdentifier("blockList.emptyAddButton")
-            }
-            .padding(Spacing.gutter)
-            .frame(maxHeight: .infinity, alignment: .top)
+            EmptyState(
+                icon: .lock, title: "blockList.empty.title", message: "blockList.empty.message",
+                actions: [
+                    .primary(Text("calendar.toolbar.blockTime"), id: "blockList.emptyAddButton") {
+                        agendaSheet = .blockTime(day: nil)
+                    }
+                ]
+            )
             .accessibilityIdentifier("blockList.empty")
+            .centeredOnScreen()
         } else {
             ScrollView {
                 ListCard(dividerInset: Spacing.md) {

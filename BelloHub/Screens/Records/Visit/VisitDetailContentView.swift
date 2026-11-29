@@ -73,12 +73,14 @@ struct VisitDetailContentView: View {
         } else if viewModel.isMissing {
             EmptyState(icon: .document, title: "visitDetail.missing.title", message: "visitDetail.missing.message")
                 .accessibilityIdentifier("visitDetail.missing")
-                .frame(maxHeight: .infinity)
+                .centeredOnScreen()
         } else if let message = viewModel.errorMessage {
-            EmptyState(icon: .alert, title: Text("visitDetail.error.title"), message: Text(message),
-                       actionTitle: "clientProfile.error.retry", action: viewModel.load)
-                .accessibilityIdentifier("visitDetail.error")
-                .frame(maxHeight: .infinity)
+            EmptyState(
+                icon: .alert, title: Text("visitDetail.error.title"), message: Text(message),
+                actions: [.primary(Text("clientProfile.error.retry"), id: "visitDetail.retryButton", action: viewModel.load)]
+            )
+            .accessibilityIdentifier("visitDetail.error")
+            .centeredOnScreen()
         } else {
             VStack(spacing: Spacing.md) {
                 Skeleton(height: 110, cornerRadius: Radius.card)

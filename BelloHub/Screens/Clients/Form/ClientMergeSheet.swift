@@ -66,15 +66,19 @@ struct ClientMergeSheet: View {
             EmptyState(
                 icon: .clients, title: Text("clientMerge.empty.title"), message: Text("clientMerge.empty.message")
             )
-            .frame(maxHeight: .infinity)
             .accessibilityIdentifier("clientMerge.empty")
+            .centeredOnScreen()
         } else if viewModel.kept == nil {
             EmptyState(
                 icon: .alert, title: Text("clientProfile.error.title"), message: Text(viewModel.errorMessage ?? ""),
-                actionTitle: "clientProfile.error.retry", action: { Task { await viewModel.load() } }
+                actions: [
+                    .primary(Text("clientProfile.error.retry"), id: "clientMerge.retryButton") {
+                        Task { await viewModel.load() }
+                    }
+                ]
             )
-            .frame(maxHeight: .infinity)
             .accessibilityIdentifier("clientMerge.error")
+            .centeredOnScreen()
         } else {
             list
         }

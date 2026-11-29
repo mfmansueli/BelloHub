@@ -36,8 +36,10 @@ struct CatalogComponentsSection: View {
             BelloTextField(title: "catalog.sample.fieldLabel", text: .constant("A"),
                            errorMessage: "catalog.sample.fieldError")
             OfflineBanner(message: "catalog.sample.offline")
-            EmptyState(icon: .calendar, title: "catalog.sample.emptyTitle", message: "catalog.sample.emptyMessage",
-                       actionTitle: "catalog.sample.emptyAction") {}
+            EmptyState(
+                icon: .calendar, title: "catalog.sample.emptyTitle", message: "catalog.sample.emptyMessage",
+                actions: [.primary(Text("catalog.sample.emptyAction"), id: "catalog.sample.emptyAction") {}]
+            )
             VStack(spacing: Spacing.sm) {
                 Skeleton(height: 18)
                 Skeleton(height: 18)

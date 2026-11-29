@@ -83,7 +83,7 @@ struct ServicesContentView: View {
             Section {
                 EmptyState(
                     icon: .scissors, title: "services.empty.title", message: "services.empty.message",
-                    actionTitle: "services.add", action: { editor = .add }
+                    actions: [.primary(Text("services.add"), id: "services.empty.addButton") { editor = .add }]
                 )
                 .accessibilityIdentifier("services.empty")
                 .listRowBackground(Color.clear)

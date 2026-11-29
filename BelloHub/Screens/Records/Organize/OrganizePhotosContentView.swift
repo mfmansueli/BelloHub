@@ -42,7 +42,7 @@ struct OrganizePhotosContentView: View {
         } else if viewModel.photos.isEmpty {
             EmptyState(icon: .checkCircle, title: "organizePhotos.done.title", message: "organizePhotos.done.message")
                 .accessibilityIdentifier("organizePhotos.empty")
-                .frame(maxHeight: .infinity)
+                .centeredOnScreen()
         } else {
             ScrollView {
                 VStack(alignment: .leading, spacing: Spacing.md) {

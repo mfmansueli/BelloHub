@@ -126,11 +126,14 @@ struct ChoiceListView<ID: Hashable>: View {
     }
 
     private var emptyState: some View {
-        EmptyState(icon: emptyIcon, title: emptyTitle, message: emptyMessage, actionTitle: addTitle, action: onAdd)
-            .padding(.horizontal, Spacing.gutter)
-            .padding(.top, Spacing.xl)
-            .accessibilityElement(children: .contain)
+        EmptyState(icon: emptyIcon, title: emptyTitle, message: emptyMessage, actions: emptyActions)
             .accessibilityIdentifier("\(idPrefix).empty")
+            .centeredOnScreen()
+    }
+
+    private var emptyActions: [EmptyStateAction] {
+        guard let addTitle, let onAdd else { return [] }
+        return [.primary(Text(addTitle), id: "\(idPrefix).empty.newButton", action: onAdd)]
     }
 
     /// What one row shows: an option, or the "None" row.

@@ -45,10 +45,8 @@ struct ServiceCategoriesView: View {
     private var content: some View {
         if viewModel.categories.isEmpty {
             EmptyState(icon: .tag, title: "serviceCategories.empty.title", message: "serviceCategories.empty.message")
-                .padding(.horizontal, Spacing.gutter)
-                .padding(.top, Spacing.xl)
-                .accessibilityElement(children: .contain)
                 .accessibilityIdentifier("\(idPrefix).empty")
+                .centeredOnScreen()
         } else {
             list
         }

@@ -77,17 +77,17 @@ struct ClientProfileView: View {
             // A deleted or merged client leaves nothing to do here: the one step is back where she came from (FT-11).
             EmptyState(
                 icon: .user, title: Text("clientProfile.missing.title"), message: Text("clientProfile.missing.message"),
-                actionTitle: "clientProfile.missing.back", action: { dismiss() }
+                actions: [.primary(Text("clientProfile.missing.back"), id: "clientProfile.missing.backButton") { dismiss() }]
             )
             .accessibilityIdentifier("clientProfile.missing")
-            .frame(maxHeight: .infinity)
+            .centeredOnScreen()
         } else if let message = viewModel.errorMessage {
             EmptyState(
                 icon: .alert, title: Text("clientProfile.error.title"), message: Text(message),
-                actionTitle: "clientProfile.error.retry", action: viewModel.refresh
+                actions: [.primary(Text("clientProfile.error.retry"), id: "clientProfile.retryButton", action: viewModel.refresh)]
             )
             .accessibilityIdentifier("clientProfile.error")
-            .frame(maxHeight: .infinity)
+            .centeredOnScreen()
         } else {
             VStack(spacing: Spacing.md) {
                 Skeleton(height: 180, cornerRadius: Radius.hero)

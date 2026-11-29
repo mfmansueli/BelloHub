@@ -253,6 +253,10 @@ KEY_RULES = [
      r"[Ss]eans plan", True, "LANG-22 tr: a treatment-plan toast says Seans planı (glossary)"),
     (r"^toast\.(plan\.(saved|saveFailed|finished|stopped|resumed)|visitForm\.planLinkFailed)$", ("ar",),
      r"خطة الجلسات", True, "LANG-22 ar: a treatment-plan toast says خطة الجلسات (glossary)"),
+    # LANG-23 (translator w5-empty): a tr button built on the chosen term never starts with the lowercase term and
+    # never leaves the plural term as a bare object, which would need the accusative after the placeholder (LANG-14).
+    (r"^clients\.(addClient|importClients)$", ("tr",), r"^%(\d+\$)?@", False,
+     "LANG-23 tr: write Yeni %@ ekle / İçe aktar: %@ (no lowercase start, no suffix after the term)"),
 ]
 
 

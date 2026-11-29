@@ -24,26 +24,14 @@ struct WaitlistContentView: View {
     var body: some View {
         TimelineView(.everyMinute) { context in
             let board = viewModel.board(now: context.date)
-            ScrollView {
-                VStack(alignment: .leading, spacing: Spacing.lg) {
-                    ScreenIntro(board.openTime == nil ? "waitlist.subtitle.none" : "waitlist.subtitle")
-                    if let text = viewModel.shareText {
-                        ShareFallbackCard(text: text, identifier: "waitlist.shareFallback")
-                    }
+            if board.isEmpty && !viewModel.isLoading {
+                // Nobody waiting: the empty state is the screen and sits in its middle, under the intro.
+                CenteredScreen(spacing: Spacing.lg) {
+                    intro(board)
                     states(board, now: context.date)
                 }
-                // A person who is offered, sent or removed leaves the list where she can see it; the first list
-                // never animates (docs/09-MOTION.md section 3.10).
-                .motionRows(
-                    ids: (board.forThatDay + board.others).map(\.id), isReady: !viewModel.isLoading
-                )
-                .padding(.horizontal, Spacing.gutter)
-                .padding(.bottom, Spacing.lg)
-            }
-            .safeAreaInset(edge: .bottom) {
-                if board.offerable.contains(where: { viewModel.match(for: $0, now: context.date) != nil }) {
-                    offerAllBar
-                }
+            } else {
+                list(board, now: context.date)
             }
         }
         .background(Palette.bg)
@@ -52,6 +40,35 @@ struct WaitlistContentView: View {
         .refreshable { await viewModel.refreshAsync() }
         .task { await viewModel.loadHabits() }
         .sheet(item: $viewModel.choosingTimeFor) { entry in WaitlistOfferTimeSheet(viewModel: viewModel, entry: entry) }
+    }
+
+    @ViewBuilder
+    private func intro(_ board: WaitlistBoard) -> some View {
+        ScreenIntro(board.openTime == nil ? "waitlist.subtitle.none" : "waitlist.subtitle")
+        if let text = viewModel.shareText {
+            ShareFallbackCard(text: text, identifier: "waitlist.shareFallback")
+        }
+    }
+
+    private func list(_ board: WaitlistBoard, now: Date) -> some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: Spacing.lg) {
+                intro(board)
+                states(board, now: now)
+            }
+            // A person who is offered, sent or removed leaves the list where she can see it; the first list
+            // never animates (docs/09-MOTION.md section 3.10).
+            .motionRows(
+                ids: (board.forThatDay + board.others).map(\.id), isReady: !viewModel.isLoading
+            )
+            .padding(.horizontal, Spacing.gutter)
+            .padding(.bottom, Spacing.lg)
+        }
+        .safeAreaInset(edge: .bottom) {
+            if board.offerable.contains(where: { viewModel.match(for: $0, now: now) != nil }) {
+                offerAllBar
+            }
+        }
     }
 
     // MARK: - States

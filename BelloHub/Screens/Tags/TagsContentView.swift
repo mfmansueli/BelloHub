@@ -37,11 +37,11 @@ struct TagsContentView: View {
     private var content: some View {
         if viewModel.showsEmptyState {
             EmptyState(
-                icon: .tag, title: "tags.empty.title", message: "tags.empty.message", actionTitle: "tags.new",
-                action: { editor = .add }
+                icon: .tag, title: "tags.empty.title", message: "tags.empty.message",
+                actions: [.primary(Text("tags.new"), id: "tags.empty.addButton") { editor = .add }]
             )
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
             .accessibilityIdentifier("tags.empty")
+            .centeredOnScreen()
         } else {
             list
         }

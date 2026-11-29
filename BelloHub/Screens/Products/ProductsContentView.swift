@@ -47,10 +47,10 @@ struct ProductsContentView: View {
         if viewModel.showsEmptyState {
             EmptyState(
                 icon: .box, title: "products.empty.title", message: "products.empty.message",
-                actionTitle: "products.new", action: { editor = .add }
+                actions: [.primary(Text("products.new"), id: "products.empty.addButton") { editor = .add }]
             )
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
             .accessibilityIdentifier("products.empty")
+            .centeredOnScreen()
         } else {
             list
         }
