@@ -41,6 +41,8 @@ struct PlanTestResetSection: View {
                         .accessibilityIdentifier("plan.testReset.error")
                 }
             }
+            // A container, so the button keeps its own identifier (an identifier on a plain stack goes to each child).
+            .accessibilityElement(children: .contain)
             .accessibilityIdentifier("plan.testReset")
         }
     }
