@@ -129,7 +129,7 @@
 "InboxUITests/testApprovingABookingRequestWithTheCountReset":31.6,
 "CalendarUITests/testNoActiveServicesOpensServicesFromNewAppointment":31.5,
 "NotificationSettingsUITests/testBookingAlertSwitchesKeepHerChoice":31.4,
-"HomeUITests/testNewAppointmentIsOneTapAwayAndTheQueueGroupsAClient":31.2,
+"HomeUITests/testTheStartsSitUnderTheNextVisitAndTheQueueGroupsAClient":31.2,
 "BookingStatusUITests/testAMoveTheBookingSiteRefusesIsShownOnTheVisit":30.8,
 "MailboxFlowUITests/testADeletionRequestLeadsToTheExport":30.5,
 "InboxKeyRotationUITests/testReplacingTheFormKeyAsksOnceAndShowsTheNewKey":30.3,

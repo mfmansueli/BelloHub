@@ -115,7 +115,7 @@ struct HomeCardsSnapshotTests {
         let start = TestClock.now.addingTimeInterval(TimeInterval(daysFromNow * 86_400 + 2 * 3_600))
         let visit = Appointment(
             clientID: client.id, serviceName: "Glow Facial", startsAt: start, endsAt: start.addingTimeInterval(3_600),
-            status: .confirmed
+            status: .confirmed, createdAt: TestClock.now
         )
         let digest = AgendaDigest.make(
             AgendaDigest.Input(

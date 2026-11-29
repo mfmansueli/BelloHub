@@ -40,16 +40,27 @@ final class HomeLayoutReviewUITests: XCTestCase {
     private func shoot(locale: String, size: String, mode: String) {
         let app = launch(locale: locale, size: size, mode: mode, arguments: ["-uiHome", "-uiSync", "full"])
         let tag = "\(locale)-\(size)-\(mode)-\(Int(app.windows.firstMatch.frame.width))pt"
-        _ = app.element("home.next").waitToExist(timeout: 10)
+        let next = app.element("home.next")
+        _ = next.waitToExist(timeout: 10)
         save(app, "home-next-\(tag)")
+        // The next visit and the two starts under it, as she sees them after one swipe on a small iPhone.
+        app.swipeUp()
+        _ = waitUntilStill(next)
+        save(app, "home-next-scrolled-\(tag)")
+        app.scrollToTop()
         app.buttons["home.avatarButton"].tap()
-        _ = app.element("home.quickAccess.iCloudFull").waitToExist(timeout: 5)
+        let line = app.element("home.quickAccess.iCloudFull")
+        _ = line.waitToExist(timeout: 5)
+        _ = waitUntilStill(line)
         save(app, "quickAccess-iCloudFull-\(tag)")
         app.terminate()
 
         let clear = launch(locale: locale, size: size, mode: mode, arguments: [])
         _ = clear.element("home.empty").waitToExist(timeout: 10)
         save(clear, "home-clear-\(tag)")
+        clear.swipeUp()
+        _ = waitUntilStill(clear.element("home.empty"))
+        save(clear, "home-clear-scrolled-\(tag)")
         clear.terminate()
     }
 

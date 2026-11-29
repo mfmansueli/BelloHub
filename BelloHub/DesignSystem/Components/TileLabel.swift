@@ -32,9 +32,13 @@ struct TileLabel: View {
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
                     .frame(maxWidth: .infinity)
-                ForEach(Array(words.enumerated()), id: \.offset) { _, word in
-                    Text(verbatim: word).fixedSize().hidden().accessibilityHidden(true)
-                }
+                // One hidden copy with a word per line: its width is the widest word. One copy, not one per word, so
+                // the snapshot harness can tell it is not drawn (copies stacked at one origin hid each other there).
+                // Zero height, drawn above its origin: never on the label's own words, even when they wrap one per line.
+                Text(verbatim: words.joined(separator: "\n")).fixedSize()
+                    .frame(height: 0, alignment: .bottom)
+                    .hidden()
+                    .accessibilityHidden(true)
             }
         }
     }

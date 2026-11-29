@@ -13,6 +13,8 @@ struct WarningBadge: ViewModifier {
     let icon: Icon
     let isShown: Bool
 
+    private static let overhang: CGFloat = 6
+
     func body(content: Content) -> some View {
         content.overlay(alignment: .topTrailing) {
             if isShown {
@@ -22,6 +24,10 @@ struct WarningBadge: ViewModifier {
                     .iconFrame(22)
                     .background(Palette.amberBg, in: Circle())
                     .overlay { Circle().strokeBorder(Palette.bg, lineWidth: 2) }
+                    // A third of the disc past the picture's corner, so it covers less of the initials or the face;
+                    // guides, not an offset, so right-to-left mirrors it.
+                    .alignmentGuide(.top) { $0[.top] + Self.overhang }
+                    .alignmentGuide(.trailing) { $0[.trailing] - Self.overhang }
                     .accessibilityHidden(true)
             }
         }

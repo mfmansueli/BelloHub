@@ -6,8 +6,8 @@
 import XCTest
 
 /// The Home flow (routine-a item 4): the seeded visits are on Home, one of them opens the visit detail, today's
-/// reminders open the follow-up queue and its message sheet (nothing is sent by the app itself), and "New
-/// appointment" is in the navigation bar.
+/// reminders open the follow-up queue and its message sheet (nothing is sent by the app itself), and the two starts
+/// ("New appointment", "Register visit") sit side by side right under the next visit (HOME-2, D120).
 @MainActor
 final class HomeUITests: XCTestCase {
     override func setUp() async throws {
@@ -67,9 +67,17 @@ final class HomeUITests: XCTestCase {
                       "the card stayed after going online")
     }
 
-    func testNewAppointmentIsOneTapAwayAndTheQueueGroupsAClient() {
+    func testTheStartsSitUnderTheNextVisitAndTheQueueGroupsAClient() {
         let app = XCUIApplication.launchedOnHome()
-        XCTAssertTrue(app.buttons["home.quick.newAppointment"].isHittable, "New appointment is not one tap away")
+        let next = app.element("home.next")
+        let newAppointment = app.buttons["home.quick.newAppointment"]
+        let registerVisit = app.buttons["home.quick.registerVisit"]
+        XCTAssertTrue(next.waitToExist(timeout: 10), "the next visit is not on Home")
+        XCTAssertTrue(newAppointment.waitToExist(timeout: 5))
+        XCTAssertGreaterThanOrEqual(newAppointment.frame.minY, next.frame.maxY, "the starts are not under the visit")
+        XCTAssertEqual(newAppointment.frame.minY, registerVisit.frame.minY, accuracy: 1, "the starts are not one row")
+        if !newAppointment.isHittable { app.swipeUp() }
+        XCTAssertTrue(newAppointment.isHittable, "New appointment is not within one swipe")
         app.scrollToAndTap(prefix: "home.reachOut.open")
         XCTAssertTrue(app.element("followUps.screen").waitToExist(timeout: 5))
         XCTAssertTrue(app.elements(prefix: "followUps.reason.").firstMatch.waitToExist(timeout: 5),
@@ -77,6 +85,8 @@ final class HomeUITests: XCTestCase {
         app.tapButton("followUps.filter.birthdays")
         XCTAssertTrue(app.elements(prefix: "followUps.reason.birthday:").firstMatch.waitToExist(timeout: 5))
         app.goBack()
+        app.scrollToTop()
+        if !newAppointment.isHittable { app.swipeUp() }
         app.tapButton("home.quick.newAppointment")
         XCTAssertTrue(app.buttons["newAppointment.cancelButton"].waitToExist(timeout: 5))
     }
@@ -90,6 +100,7 @@ final class HomeUITests: XCTestCase {
         app.tapButton("treatmentFlow.register.cancelButton")
 
         app.scrollToTop()
+        if !app.buttons["home.quick.registerVisit"].isHittable { app.swipeUp() }
         app.tapButton("home.quick.registerVisit")
         XCTAssertTrue(app.element("clientPicker.list").waitToExist(timeout: 5), "no client picker")
         app.tapButton("clientPicker.client.\(Self.julia)")
