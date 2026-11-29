@@ -169,20 +169,24 @@ final class CalendarUITests: XCTestCase {
         let weekGlance = app.buttons["calendar.weekGlanceButton"]
         XCTAssertTrue(weekGlance.waitToExist(timeout: 5), "no This week in the menu")
         XCTAssertFalse(weekGlance.label.isEmpty, "This week has no name")
-        weekGlance.tap()
-        XCTAssertTrue(app.element("weekGlance.subtitle").waitToExist(timeout: 10), "This week did not open")
+        app.chooseMenuItem(
+            "calendar.weekGlanceButton", englishLabel: "This week", from: "calendar.moreMenu",
+            opens: app.element("weekGlance.subtitle"), timeout: 10
+        )
         app.goBack()
         XCTAssertTrue(app.element("calendar.modePicker").waitToExist(timeout: 5))
 
-        app.tapButton("calendar.moreMenu")
-        app.tapButton("calendar.blockTimeButton")
-        XCTAssertTrue(app.element("blockTime.saveButton").waitToExist(timeout: 5), "Block time did not open")
+        app.chooseMenuItem(
+            "calendar.blockTimeButton", englishLabel: "Block time", from: "calendar.moreMenu",
+            opens: app.element("blockTime.saveButton")
+        )
         app.tapButton("blockTime.cancelButton")
         XCTAssertTrue(app.element("calendar.modePicker").waitToExist(timeout: 5))
 
-        app.tapButton("calendar.moreMenu")
-        app.tapButton("calendar.blockListButton")
-        XCTAssertTrue(app.element("blockList.empty").waitToExist(timeout: 8), "Blocked time did not open")
+        app.chooseMenuItem(
+            "calendar.blockListButton", englishLabel: "Blocked time", from: "calendar.moreMenu",
+            opens: app.element("blockList.empty"), timeout: 8
+        )
     }
 
     /// AX-F1: the week grid's blocks answer in at least 24 pt on both sides (F1-02, WCAG 2.5.8), visits that overlap
@@ -210,16 +214,18 @@ final class CalendarUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 10))
         app.openCalendarTab()
 
-        app.tapButton("calendar.moreMenu")
-        app.tapButton("calendar.blockTimeButton")
-        XCTAssertTrue(app.element("blockTime.saveButton").waitToExist(timeout: 5))
+        app.chooseMenuItem(
+            "calendar.blockTimeButton", englishLabel: "Block time", from: "calendar.moreMenu",
+            opens: app.element("blockTime.saveButton")
+        )
         app.tapButton("blockTime.saveButton")
         XCTAssertTrue(app.element("blockTime.done").waitToExist(timeout: 8), "the block was not saved")
         app.tapButton("blockTime.done.backButton")
 
-        app.tapButton("calendar.moreMenu")
-        app.tapButton("calendar.blockListButton")
-        XCTAssertTrue(app.element("blockList.row.0").waitToExist(timeout: 8), "the block is not listed")
+        app.chooseMenuItem(
+            "calendar.blockListButton", englishLabel: "Blocked time", from: "calendar.moreMenu",
+            opens: app.element("blockList.row.0"), timeout: 8
+        )
         app.tapButton("blockList.row.0")
         XCTAssertTrue(app.element("blockTime.removeButton").waitToExist(timeout: 8), "the block did not open")
         app.tapButton("blockTime.removeButton")

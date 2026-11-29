@@ -134,8 +134,8 @@ final class PublishUITests: XCTestCase {
 
     /// "Before going online" (owner, 2026-11-28): only the link and a service read as required. Before her link the
     /// link row says Required and the notice asks for the required items; the place never says Required and the
-    /// starter hours say Check, and neither keeps the page offline. Once the link is chosen nothing says Required and the
-    /// notice says she is ready, while the hours still say Check.
+    /// starter hours say Check, and neither keeps the page offline. Once the link is chosen nothing says Required and
+    /// the notice says she is ready, while the hours still say Check.
     func testBeforeGoingOnlineMarksOnlyTheLinkAndServicesRequired() {
         let app = XCUIApplication.launchedForUITests(
             locale: "en", arguments: ["-uiSeed", "onboarded", "-uiOnline", "fake"]

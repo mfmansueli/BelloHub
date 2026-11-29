@@ -158,8 +158,10 @@ final class EmptyStateReviewUITests: XCTestCase {
     }
 
     private func blockList(_ app: XCUIApplication, run: Run) {
-        app.tapButton("calendar.moreMenu")
-        app.tapButton("calendar.blockListButton")
+        app.chooseMenuItem(
+            "calendar.blockListButton", englishLabel: "Blocked time", from: "calendar.moreMenu",
+            opens: app.element("blockList.empty"), timeout: 8
+        )
         checkState(
             app, state: "blockList.empty", button: "blockList.emptyAddButton", run: run, name: "6-blocklist",
             inSheet: true

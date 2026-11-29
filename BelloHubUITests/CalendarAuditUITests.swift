@@ -80,9 +80,10 @@ final class CalendarAuditUITests: XCTestCase {
     }
 
     private func auditWeekGlance(_ app: XCUIApplication, tag: String) throws {
-        app.tapButton("calendar.moreMenu")
-        app.tapButton("calendar.weekGlanceButton")
-        XCTAssertTrue(app.element("weekGlance.subtitle").waitToExist(timeout: 10), "\(tag) week glance")
+        app.chooseMenuItem(
+            "calendar.weekGlanceButton", englishLabel: "This week", from: "calendar.moreMenu",
+            opens: app.element("weekGlance.subtitle"), timeout: 10
+        )
         XCTAssertTrue(app.element("weekGlance.tile.leftToday").waitToExist(timeout: 10), "\(tag) week glance data")
         try audit(app, "\(tag) week glance")
         app.swipeUp()
@@ -125,9 +126,10 @@ final class CalendarAuditUITests: XCTestCase {
     }
 
     private func auditBlockTime(_ app: XCUIApplication, tag: String) throws {
-        app.tapButton("calendar.moreMenu")
-        app.tapButton("calendar.blockTimeButton")
-        XCTAssertTrue(app.element("blockTime.saveButton").waitToExist(timeout: 5), "\(tag) block time")
+        app.chooseMenuItem(
+            "calendar.blockTimeButton", englishLabel: "Block time", from: "calendar.moreMenu",
+            opens: app.element("blockTime.saveButton")
+        )
         try audit(app, "\(tag) block time")
         XCTAssertNotNil(app.segmentedChoiceForm("blockTime.scopePicker"), "\(tag) scope picker")
         // At the largest sizes the scope sits under the day chips, below the sheet's first screen; the drag starts

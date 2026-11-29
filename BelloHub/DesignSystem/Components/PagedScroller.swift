@@ -77,6 +77,13 @@ struct PagedScroller<ID: Hashable, Page: View>: View {
             position = nil
             Task { position = wanted }
         }
+        // New pages (the calendar cuts its days again once her business time zone is read, after the first frame
+        // with the iPhone's zone: TZ=Pacific/Honolulu, 2026-11-29) keep the scroll offset, which is now another
+        // page, often a skeleton a year away: the page asked for must be seen at rest again.
+        .onChange(of: pages) { _, _ in
+            hasShownPosition = false
+            corrections = 0
+        }
         .fixedSize(horizontal: false, vertical: !fillsHeight)
     }
 }

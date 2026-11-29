@@ -20,6 +20,25 @@ extension XCUIApplication {
         )).firstMatch
     }
 
+    /// Opens the menu behind the `trigger` button, chooses an item and waits for what it opens. A tap that lands while the
+    /// menu is still growing out of its button does nothing (CalendarUITests, 2026-11-29: the ⋯ menu stayed open over
+    /// "Block time" after the tap), so a menu still showing the item is tapped again and a closed one opened again,
+    /// three tries at most.
+    @MainActor
+    func chooseMenuItem(
+        _ identifier: String, englishLabel: String, from trigger: String, opens target: XCUIElement,
+        timeout: TimeInterval = 5, file: StaticString = #filePath, line: UInt = #line
+    ) {
+        let item = menuItem(identifier, englishLabel: englishLabel)
+        for _ in 0 ..< 3 {
+            if !item.exists { tapButton(trigger, file: file, line: line) }
+            guard item.waitToBeHittable(timeout: 5) else { continue }
+            item.tap()
+            if target.waitToExist(timeout: timeout) { return }
+        }
+        XCTFail("\(identifier) from \(trigger) did not open \(target.identifier)", file: file, line: line)
+    }
+
     /// Long-presses `target` until its context menu offers the item, then chooses it. The press is tried twice: a press
     /// that lands while the page is still settling (the day pager, a scroll that just ended) opens no menu.
     @MainActor
