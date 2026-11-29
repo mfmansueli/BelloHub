@@ -36,7 +36,7 @@ Taps from Home / appointment / client: 1 / - / -
 | Row (`ClientsView.swift:154-163`) | 4.1 record | yes | ✅ | Row shows last visit or "Booked for …" and one badge |
 | Row swipe / long press (`ClientsView.swift:195-202`, `Rows/ClientRowActions.swift`) | Book, Message, Call | yes | 🔧 17e705ff | Native `swipeActions` and `contextMenu` with Book, Message and Call; archived rows have none (CLI-24) |
 | Pull to refresh (`ClientsView.swift:149`) | `refreshAsync` | yes | ✅ | |
-States: loading - six skeleton rows ✅ · empty - "No clients yet" + Add + Import + "Share your booking link" when she has a link (`ClientsView.swift:97-123`) 🔧 f3ac4c15 (CLI-18) · error with nothing loaded - "Try again" (`:125-134`) restarts the vault watch 🔧 8087b878 (CLI-16) · error with data - inline warning above the list ✅ · no matches - "Look in Archived", "Clear search" or "Show all" (`:223-248`) 🔧 b90544f1 (CLI-22) · offline - not relevant (vault is local) ✅.
+States: loading - six skeleton rows ✅ · empty - "No clients yet" + "Add client" + "Import clients" (her term, same width, the block centered on the screen; the toolbar keeps only the +) + "Share your booking link" when she has a link (`ClientsView.swift` `emptyState`) 🔧 f3ac4c15 (CLI-18), w5-empty (owner Proposal A, 2026-11-29) · error with nothing loaded - "Try again" (`:125-134`) restarts the vault watch 🔧 8087b878 (CLI-16) · error with data - inline warning above the list ✅ · no matches - "Look in Archived", "Clear search" or "Show all" (`:223-248`) 🔧 b90544f1 (CLI-22) · offline - not relevant (vault is local) ✅.
 Friction: none on the main path.
 Copy issues: "Due to return" chip and "Not back in 2+ months" strip name the same idea twice in different words; "No one fits this filter." gives no next step.
 

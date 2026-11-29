@@ -84,7 +84,10 @@ struct OpticalCenterLayoutTests {
         probe.render(layout.probe("screen", in: probe).environment(\.layoutDirection, .rightToLeft), width: 300)
         let screen = try #require(probe.frames["screen"])
         let header = try #require(probe.frames["header"])
-        #expect(header.maxX == screen.maxX, "header at \(header.minX)...\(header.maxX) in \(screen.minX)...\(screen.maxX)")
+        #expect(
+            header.maxX == screen.maxX,
+            "header at \(header.minX)...\(header.maxX) in \(screen.minX)...\(screen.maxX)"
+        )
     }
 
     @Test("No free height leaves no offset", arguments: [CGFloat(-40), 0])

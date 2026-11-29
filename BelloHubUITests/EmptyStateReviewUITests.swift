@@ -1,0 +1,192 @@
+//
+//  EmptyStateReviewUITests.swift
+//  BelloHubUITests
+//
+
+import XCTest
+
+/// The full-screen empty states (owner's Proposal A for the Clients tab, 2026-11-29): every button of a state at the
+/// full content width, Add and Import the same width on Clients with no Import in the toolbar while the list is empty,
+/// and the block in the middle of the space between the bars instead of at the top. Clients, Alerts, Products, Tags,
+/// Add-ons and the block list, each kept as an attachment.
+/// `TEST_RUNNER_SCREENSHOT_DIR=<folder>` also saves `<localization>-<theme>[-ax5]-<screen>.png`;
+/// `TEST_RUNNER_SCREENSHOT_LOCALES=pt-BR,en,de,ar`, `TEST_RUNNER_SCREENSHOT_THEMES=light,dark` and
+/// `TEST_RUNNER_SCREENSHOT_SIZES=regular,largest` pick the runs (English, light, both sizes by default, so Full stays
+/// fast). On an iPhone SE: `SIM_NAME="Cue v10 iPhone SE"`.
+@MainActor
+final class EmptyStateReviewUITests: XCTestCase {
+    private var folder: URL?
+
+    /// The screen margin the state's buttons reach (`Spacing.gutter`).
+    private static let gutter: CGFloat = 20
+
+    private static func list(_ key: String, default value: [String]) -> [String] {
+        ProcessInfo.processInfo.environment[key]?.split(separator: ",").map(String.init) ?? value
+    }
+
+    private static let locales = list("SCREENSHOT_LOCALES", default: ["en"])
+    private static let themes = list("SCREENSHOT_THEMES", default: ["light"])
+    private static let sizes = list("SCREENSHOT_SIZES", default: ["regular", "largest"])
+
+    override func setUp() async throws {
+        continueAfterFailure = true
+        if let path = ProcessInfo.processInfo.environment["SCREENSHOT_DIR"], !path.isEmpty {
+            let url = URL(fileURLWithPath: path, isDirectory: true)
+            try FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
+            folder = url
+        }
+    }
+
+    func testFullScreenEmptyStates() {
+        for locale in Self.locales {
+            for theme in Self.themes {
+                for size in Self.sizes {
+                    review(locale: locale, theme: theme, largest: size == "largest")
+                }
+            }
+        }
+    }
+
+    // MARK: - Screens
+
+    private func review(locale: String, theme: String, largest: Bool) {
+        let run = "\(locale)-\(theme)\(largest ? "-ax5" : "")"
+        let app = XCUIApplication.launchedForUITests(
+            locale: locale, largestText: largest,
+            arguments: ["-uiSeed", "onboarded"] + (theme == "dark" ? ["-uiDark"] : [])
+        )
+        XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 10), "\(run): Home did not open")
+        clients(app, run: run, largest: largest)
+        alerts(app, run: run, largest: largest)
+        moreScreens(app, run: run, largest: largest)
+        blockList(app, run: run, largest: largest)
+        app.terminate()
+    }
+
+    private func clients(_ app: XCUIApplication, run: String, largest: Bool) {
+        app.openClientsTab()
+        let state = app.element("clients.empty")
+        XCTAssertTrue(state.waitToExist(timeout: 8), "\(run): no Clients empty state")
+        let add = app.buttons["clients.empty.addButton"]
+        let importButton = app.buttons["clients.empty.importButton"]
+        XCTAssertTrue(add.waitToExist(timeout: 5), "\(run): no Add client")
+        XCTAssertTrue(app.buttons["clients.addButton"].exists, "\(run): the toolbar lost its +")
+        XCTAssertFalse(app.buttons["clients.importButton"].exists, "\(run): the toolbar repeats Import while empty")
+        save(app, run, "1-clients")
+        if largest {
+            XCTAssertTrue(app.scrollUntilVisible(importButton), "\(run): Import clients cannot be reached")
+            save(app, run, "1b-clients-scrolled")
+        } else {
+            assertCentered(state, in: app, run: run, screen: "Clients")
+        }
+        XCTAssertTrue(importButton.exists, "\(run): no Import clients")
+        XCTAssertEqual(add.frame.width, importButton.frame.width, accuracy: 1, "\(run): Add and Import differ in width")
+        assertFullWidth(add, in: app, run: run)
+    }
+
+    private func alerts(_ app: XCUIApplication, run: String, largest: Bool) {
+        app.openAlertsTab()
+        let state = app.element("alerts.empty")
+        XCTAssertTrue(state.waitToExist(timeout: 8), "\(run): no Alerts empty state")
+        if !largest { assertCentered(state, in: app, run: run, screen: "Alerts") }
+        save(app, run, "2-alerts")
+    }
+
+    /// Products, Tags and Add-ons, each pushed from More.
+    private func moreScreens(_ app: XCUIApplication, run: String, largest: Bool) {
+        app.tab(4).tap()
+        for (row, state, button, name) in [
+            ("more.productsRow", "products.empty", "products.empty.addButton", "3-products"),
+            ("more.tagsRow", "tags.empty", "tags.empty.addButton", "4-tags")
+        ] {
+            let link = app.buttons[row]
+            XCTAssertTrue(link.waitToExist(timeout: 5), "\(run): no \(row)")
+            app.scrollUntilVisible(link)
+            link.tap()
+            checkState(app, state: state, button: button, run: run, name: name, largest: largest)
+            app.goBack()
+        }
+        let services = app.buttons["more.servicesRow"]
+        app.scrollUntilVisible(services)
+        services.tap()
+        let addOns = app.buttons["services.addOnsLink"]
+        XCTAssertTrue(addOns.waitToExist(timeout: 5), "\(run): no Add-ons link")
+        app.scrollUntilVisible(addOns)
+        addOns.tap()
+        checkState(
+            app, state: "addOns.empty", button: "addOns.empty.addButton", run: run, name: "5-addons", largest: largest
+        )
+        app.goBack()
+        app.goBack()
+    }
+
+    private func blockList(_ app: XCUIApplication, run: String, largest: Bool) {
+        app.openCalendarTab()
+        app.tapButton("calendar.moreMenu")
+        app.tapButton("calendar.blockListButton")
+        checkState(
+            app, state: "blockList.empty", button: "blockList.emptyAddButton", run: run, name: "6-blocklist",
+            largest: largest
+        )
+    }
+
+    /// A state that may not be empty in the seed (a default tag, say): then it is noted, not failed.
+    private func checkState(
+        _ app: XCUIApplication, state identifier: String, button: String, run: String, name: String, largest: Bool
+    ) {
+        let state = app.element(identifier)
+        guard state.waitToExist(timeout: 8) else {
+            keepNote("\(identifier) is not empty in this seed", named: "\(run)-\(name)")
+            save(app, run, name)
+            return
+        }
+        save(app, run, name)
+        let action = app.buttons[button]
+        if largest {
+            XCTAssertTrue(app.scrollUntilVisible(action), "\(run): \(button) cannot be reached")
+            save(app, run, "\(name)-scrolled")
+        } else {
+            assertCentered(state, in: app, run: run, screen: identifier)
+        }
+        assertFullWidth(action, in: app, run: run)
+    }
+
+    // MARK: - Helpers
+
+    /// The block's middle sits in the upper half of the space between the bars, and not against the top.
+    private func assertCentered(
+        _ block: XCUIElement, in app: XCUIApplication, run: String, screen: String,
+        file: StaticString = #filePath, line: UInt = #line
+    ) {
+        let bar = app.navigationBars.firstMatch
+        let tabs = app.tabBars.firstMatch
+        let top = bar.exists ? bar.frame.maxY : app.frame.minY
+        let bottom = tabs.exists ? tabs.frame.minY : app.frame.maxY
+        let free = bottom - top
+        let middle = block.frame.midY
+        keepNote(
+            "\(screen): bars \(top)...\(bottom), block \(block.frame.minY)...\(block.frame.maxY)",
+            named: "\(run)-\(screen)"
+        )
+        XCTAssertLessThanOrEqual(
+            middle, top + free / 2 + 2, "\(run) \(screen): below the middle", file: file, line: line
+        )
+        XCTAssertGreaterThan(middle, top + free * 0.3, "\(run) \(screen): hugs the top", file: file, line: line)
+    }
+
+    private func assertFullWidth(
+        _ button: XCUIElement, in app: XCUIApplication, run: String, file: StaticString = #filePath, line: UInt = #line
+    ) {
+        guard button.exists else { return }
+        XCTAssertEqual(
+            button.frame.width, app.frame.width - 2 * Self.gutter, accuracy: 2,
+            "\(run): \(button.identifier) is not at the full content width", file: file, line: line
+        )
+    }
+
+    private func save(_ app: XCUIApplication, _ run: String, _ name: String) {
+        let shot = keepScreenshot(app, named: "\(run)-\(name)")
+        guard let folder else { return }
+        try? shot.pngRepresentation.write(to: folder.appendingPathComponent("\(run)-\(name).png"))
+    }
+}

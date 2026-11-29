@@ -70,7 +70,9 @@ struct RecordTemplateContentView: View {
             // Only while her workspace is not read yet (no profession): reading again is the one thing to do here.
             EmptyState(
                 icon: .sliders, title: "recordTemplate.empty.title", message: "recordTemplate.empty.message",
-                actions: [.primary(Text("bookingSetup.retry"), id: "recordTemplate.empty.retryButton", action: viewModel.load)]
+                actions: [
+                    .primary(Text("bookingSetup.retry"), id: "recordTemplate.empty.retryButton", action: viewModel.load)
+                ]
             )
             .accessibilityIdentifier("recordTemplate.empty")
             .centeredOnScreen()

@@ -77,7 +77,9 @@ struct VisitDetailContentView: View {
         } else if let message = viewModel.errorMessage {
             EmptyState(
                 icon: .alert, title: Text("visitDetail.error.title"), message: Text(message),
-                actions: [.primary(Text("clientProfile.error.retry"), id: "visitDetail.retryButton", action: viewModel.load)]
+                actions: [
+                    .primary(Text("clientProfile.error.retry"), id: "visitDetail.retryButton", action: viewModel.load)
+                ]
             )
             .accessibilityIdentifier("visitDetail.error")
             .centeredOnScreen()

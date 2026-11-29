@@ -75,7 +75,9 @@ struct ClientMessageContentView: View {
         } else if let message = viewModel.errorMessage {
             EmptyState(
                 icon: .alert, title: Text("appointment.error.title"), message: Text(verbatim: message),
-                actions: [.primary(Text("appointment.error.retry"), id: "clientMessage.retryButton", action: viewModel.load)]
+                actions: [
+                    .primary(Text("appointment.error.retry"), id: "clientMessage.retryButton", action: viewModel.load)
+                ]
             )
             .accessibilityIdentifier("clientMessage.error")
             .centeredOnScreen()

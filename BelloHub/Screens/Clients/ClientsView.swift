@@ -299,7 +299,9 @@ struct ClientsView: View {
     }
 
     private var importClientsTitle: Text {
-        Text(LocalizedStringResource("clients.importClients", defaultValue: "Import \(termPlural)").localized(in: locale))
+        Text(
+            LocalizedStringResource("clients.importClients", defaultValue: "Import \(termPlural)").localized(in: locale)
+        )
     }
 
     /// "Search clients", without isolate marks: the system field reads its prompt as its name, so a spoken label

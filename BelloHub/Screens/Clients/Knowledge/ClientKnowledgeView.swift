@@ -90,7 +90,11 @@ struct ClientKnowledgeView: View {
         } else if viewModel.errorMessage != nil {
             EmptyState(
                 icon: .alert, title: Text("clientProfile.error.title"), message: Text(viewModel.errorMessage ?? ""),
-                actions: [.primary(Text("clientProfile.error.retry"), id: "clientKnowledge.retryButton", action: viewModel.retry)]
+                actions: [
+                    .primary(
+                        Text("clientProfile.error.retry"), id: "clientKnowledge.retryButton", action: viewModel.retry
+                    )
+                ]
             )
             .accessibilityIdentifier("clientKnowledge.error")
             .centeredOnScreen()

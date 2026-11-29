@@ -42,7 +42,9 @@ struct EmptyStateAction: Identifiable {
     static func primary(
         _ title: Text, icon: Icon? = nil, id: String, isLoading: Bool = false, action: @escaping @MainActor () -> Void
     ) -> EmptyStateAction {
-        EmptyStateAction(level: .primary, title: title, icon: icon, identifier: id, isLoading: isLoading, kind: .perform(action))
+        EmptyStateAction(
+            level: .primary, title: title, icon: icon, identifier: id, isLoading: isLoading, kind: .perform(action)
+        )
     }
 
     static func secondary(

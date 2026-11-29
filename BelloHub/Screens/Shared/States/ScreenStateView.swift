@@ -26,7 +26,7 @@ struct ScreenStateView<Empty: View, Content: View>: View {
             // above the state (Home's New appointment) still shows only one (BTN-1).
             EmptyState(
                 icon: .alert, title: Text("appointment.error.title"), message: Text(verbatim: message),
-                actions: retry.map { [.secondary(Text("scheduling.tryAgain"), id: "\(prefix).retryButton", action: $0)] } ?? []
+                actions: retryActions
             )
             .accessibilityIdentifier("\(prefix).error")
         case .empty:
@@ -34,5 +34,10 @@ struct ScreenStateView<Empty: View, Content: View>: View {
         case .content:
             content
         }
+    }
+
+    private var retryActions: [EmptyStateAction] {
+        guard let retry else { return [] }
+        return [.secondary(Text("scheduling.tryAgain"), id: "\(prefix).retryButton", action: retry)]
     }
 }

@@ -46,7 +46,9 @@ struct RecordHistoryContentView: View {
         } else if let message = viewModel.errorMessage {
             EmptyState(
                 icon: .alert, title: Text("recordHistory.error.title"), message: Text(message),
-                actions: [.primary(Text("recordHistory.error.retry"), id: "recordHistory.retryButton", action: viewModel.load)]
+                actions: [
+                    .primary(Text("recordHistory.error.retry"), id: "recordHistory.retryButton", action: viewModel.load)
+                ]
             )
             .accessibilityIdentifier("recordHistory.error")
             .centeredOnScreen()
