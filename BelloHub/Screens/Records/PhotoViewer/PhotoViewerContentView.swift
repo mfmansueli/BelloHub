@@ -80,6 +80,7 @@ struct PhotoViewerContentView: View {
                 message: Text("recordHistory.photo.missing.message")
             )
             .accessibilityIdentifier("photoViewer.empty")
+            .centeredOnScreen()
         case .failed:
             RecordStateView(
                 prefix: "photoViewer", isMissing: false,

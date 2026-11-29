@@ -23,8 +23,6 @@ struct CalendarDayOffView: View {
     let onBookAnyway: () -> Void
     let onChangeHours: () -> Void
 
-    @ScaledMetric(relativeTo: .title) private var tileSide: CGFloat = 64
-
     private var title: LocalizedStringKey {
         reason == .weekday ? "calendar.dayOff.title" : "calendar.closed.dayOff"
     }
@@ -37,28 +35,16 @@ struct CalendarDayOffView: View {
         if isCompact { compact } else { full }
     }
 
+    /// The whole page: the app's one empty state, with its neutral tile, so its buttons have the widths and gaps of
+    /// every other empty state. Book anyway stays secondary: fitting a client in on a day off is allowed, not urged.
     private var full: some View {
-        VStack(spacing: Spacing.md) {
-            IconTile(icon: .moon, tint: .neutral, side: tileSide)
-            VStack(spacing: Spacing.sm) {
-                Text(title).font(Typography.section).foregroundStyle(Palette.ink)
-                    .accessibilityAddTraits(.isHeader)
-                Text("calendar.dayOff.message").font(Typography.meta).foregroundStyle(Palette.ink2)
-            }
-            .multilineTextAlignment(.center)
-            .fixedSize(horizontal: false, vertical: true)
-            // As wide as its words, until they do not fit: at the largest text a button held to its words was wider
-            // than the page, and the whole page slid half a screen sideways.
-            ViewThatFits(in: .horizontal) {
-                bookAnyway.fixedSize(horizontal: true, vertical: false)
-                bookAnyway
-            }
-            changeButton
-        }
-        .frame(maxWidth: .infinity)
-        .padding(.horizontal, Spacing.xl)
-        .padding(.top, Spacing.xl)
-        .accessibilityElement(children: .contain)
+        EmptyState(
+            icon: .moon, title: Text(title), message: Text("calendar.dayOff.message"), artwork: .neutral,
+            actions: [
+                .secondary(Text("calendar.dayOff.bookAnyway"), id: "calendar.dayOff.bookAnyway", action: onBookAnyway),
+                .tertiary(Text(changeTitle), id: "calendar.dayOff.changeHours", action: onChangeHours)
+            ]
+        )
         .accessibilityIdentifier("calendar.dayOff")
     }
 
@@ -79,12 +65,6 @@ struct CalendarDayOffView: View {
         .padding(.horizontal, Spacing.gutter)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("calendar.dayOff")
-    }
-
-    private var bookAnyway: some View {
-        Button(action: onBookAnyway) { Text("calendar.dayOff.bookAnyway") }
-            .buttonStyle(.belloSecondary)
-            .accessibilityIdentifier("calendar.dayOff.bookAnyway")
     }
 
     private var changeButton: some View {

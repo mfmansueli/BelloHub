@@ -380,6 +380,17 @@ Plan / خطة* is also the subscription (*आपका प्लान सक्
 as the English master does (*Plano salvo*, *Piano salvato*; fr *Programme*), because there the subscription toast says
 *Seu plano / Il tuo piano* with a possessive. `KEY_RULES` rules require the full term in the plan toasts.
 
+**LANG-23 (decided 2026-11-29, translator w5-empty): a button built on her chosen term works for all four nouns.**
+clients.addClient ("Add %@", term.*.singular) and clients.importClients ("Import %@", term.*.plural) take the term
+as written inside a sentence, so: no article, adjective or participle that agrees with it, except fr, which needs the
+article and uses the masculine generic of §4.3 (*Ajouter un %@*: un client, un patient, un élève, un invité;
+*Importer des %@*); de puts the verb last and the term is already capitalised (*Person hinzufügen, Gast hinzufügen,
+Kundschaft importieren*); es-MX (and es-419) *Agregar*, es *Añadir*; hi and id need nothing. **tr never starts such a
+button with the term** (it is lowercase: *müşteri ekle*) and never leaves the plural term as a bare object, which needs
+an accusative that cannot follow a placeholder (*müşterileri / hastaları*, LANG-14): *Yeni %@ ekle* and *İçe aktar: %@*.
+ar keeps the indefinite verbal-noun idafa (*إضافة %@، استيراد %@*), robust for every term (no ال glued to the
+placeholder). A `KEY_RULES` rule fails on a tr value of these keys that starts with the placeholder.
+
 **Toasts: one voice per language (translator w5-t7a, 2026-11-27).** The English pattern of
 docs/agent-notes/w5-t7a.md ("thing + participle", "Couldn't <verb> <object>", "outcome · what happens next") reads like
 this in each language, and every toast of the family follows it:

@@ -71,14 +71,16 @@ struct ClientMessageContentView: View {
                 icon: .user, title: Text("clientMessage.missing.title"), message: Text("clientMessage.missing.message")
             )
             .accessibilityIdentifier("clientMessage.missing")
-            .frame(maxHeight: .infinity)
+            .centeredOnScreen()
         } else if let message = viewModel.errorMessage {
             EmptyState(
                 icon: .alert, title: Text("appointment.error.title"), message: Text(verbatim: message),
-                actionTitle: "appointment.error.retry", action: viewModel.load
+                actions: [
+                    .primary(Text("appointment.error.retry"), id: "clientMessage.retryButton", action: viewModel.load)
+                ]
             )
             .accessibilityIdentifier("clientMessage.error")
-            .frame(maxHeight: .infinity)
+            .centeredOnScreen()
         } else {
             ListLoadingView(rows: 3)
                 .padding(Spacing.gutter)

@@ -23,6 +23,8 @@ struct PhotoDetailSheet: View {
                         icon: .image, title: Text("recordHistory.photo.missing.title"),
                         message: Text("recordHistory.photo.missing.message")
                     )
+                    .accessibilityIdentifier("recordHistory.photo.missing")
+                    .centeredOnScreen()
                 }
             }
             .background(Palette.bg)

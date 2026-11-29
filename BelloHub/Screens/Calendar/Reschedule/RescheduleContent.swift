@@ -74,18 +74,18 @@ struct RescheduleContent: View {
             .frame(maxHeight: .infinity, alignment: .top)
     }
 
+    @ViewBuilder
     private var notFound: some View {
-        VStack(spacing: Spacing.md) {
-            if let message = viewModel.errorMessage {
-                ErrorNotice(message: message, actionTitle: "scheduling.tryAgain") { viewModel.load() }
-                    .accessibilityIdentifier("reschedule.error")
-            } else {
-                EmptyState(icon: .calendar, title: "reschedule.notFound.title", message: "reschedule.notFound.message")
-                    .accessibilityIdentifier("reschedule.notFound")
-            }
+        if let message = viewModel.errorMessage {
+            ErrorNotice(message: message, actionTitle: "scheduling.tryAgain") { viewModel.load() }
+                .accessibilityIdentifier("reschedule.error")
+                .padding(Spacing.gutter)
+                .frame(maxHeight: .infinity, alignment: .top)
+        } else {
+            EmptyState(icon: .calendar, title: "reschedule.notFound.title", message: "reschedule.notFound.message")
+                .accessibilityIdentifier("reschedule.notFound")
+                .centeredOnScreen()
         }
-        .padding(Spacing.gutter)
-        .frame(maxHeight: .infinity, alignment: .top)
     }
 
     private static let timeAnchor = "reschedule.timeSection"

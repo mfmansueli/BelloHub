@@ -85,15 +85,19 @@ struct ClientKnowledgeView: View {
             EmptyState(
                 icon: .user, title: Text("clientProfile.missing.title"), message: Text("clientProfile.missing.message")
             )
-            .frame(maxHeight: .infinity)
             .accessibilityIdentifier("clientKnowledge.missing")
+            .centeredOnScreen()
         } else if viewModel.errorMessage != nil {
             EmptyState(
                 icon: .alert, title: Text("clientProfile.error.title"), message: Text(viewModel.errorMessage ?? ""),
-                actionTitle: "clientProfile.error.retry", action: viewModel.retry
+                actions: [
+                    .primary(
+                        Text("clientProfile.error.retry"), id: "clientKnowledge.retryButton", action: viewModel.retry
+                    )
+                ]
             )
-            .frame(maxHeight: .infinity)
             .accessibilityIdentifier("clientKnowledge.error")
+            .centeredOnScreen()
         } else {
             ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
                 .accessibilityIdentifier("clientKnowledge.loading")

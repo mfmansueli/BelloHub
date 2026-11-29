@@ -50,6 +50,7 @@ struct AvatarPhotoViewer: View {
                 message: Text("recordHistory.photo.missing.message")
             )
             .accessibilityIdentifier("avatarPhoto.viewer.empty")
+            .centeredOnScreen()
         } else {
             ProgressView()
                 .accessibilityLabel(Text("avatarPhoto.viewer.loading"))

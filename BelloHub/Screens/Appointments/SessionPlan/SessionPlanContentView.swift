@@ -57,7 +57,7 @@ struct SessionPlanContentView: View {
                 message: Text("sessionPlan.missing.message")
             )
             .accessibilityIdentifier("sessionPlan.missing")
-            .frame(maxHeight: .infinity)
+            .centeredOnScreen()
         } else {
             VisitStateView(
                 prefix: "sessionPlan", isMissing: false, errorMessage: viewModel.errorMessage, retry: viewModel.load

@@ -51,11 +51,9 @@ struct BookingRequestContentView: View {
             ScrollView { ListLoadingView(rows: 2).padding(Spacing.gutter) }
                 .accessibilityIdentifier("bookingRequest.loading")
         case .missing:
-            ScrollView {
-                EmptyState(icon: .bell, title: "inbox.missing.title", message: "inbox.missing.message")
-                    .padding(Spacing.gutter)
-                    .accessibilityIdentifier("bookingRequest.missing")
-            }
+            EmptyState(icon: .bell, title: "inbox.missing.title", message: "inbox.missing.message")
+                .accessibilityIdentifier("bookingRequest.missing")
+                .centeredOnScreen()
         default:
             if let booking = viewModel.booking { request(booking) }
         }

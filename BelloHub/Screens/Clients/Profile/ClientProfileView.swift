@@ -77,17 +77,23 @@ struct ClientProfileView: View {
             // A deleted or merged client leaves nothing to do here: the one step is back where she came from (FT-11).
             EmptyState(
                 icon: .user, title: Text("clientProfile.missing.title"), message: Text("clientProfile.missing.message"),
-                actionTitle: "clientProfile.missing.back", action: { dismiss() }
+                actions: [
+                    .primary(Text("clientProfile.missing.back"), id: "clientProfile.missing.backButton") { dismiss() }
+                ]
             )
             .accessibilityIdentifier("clientProfile.missing")
-            .frame(maxHeight: .infinity)
+            .centeredOnScreen()
         } else if let message = viewModel.errorMessage {
             EmptyState(
                 icon: .alert, title: Text("clientProfile.error.title"), message: Text(message),
-                actionTitle: "clientProfile.error.retry", action: viewModel.refresh
+                actions: [
+                    .primary(
+                        Text("clientProfile.error.retry"), id: "clientProfile.retryButton", action: viewModel.refresh
+                    )
+                ]
             )
             .accessibilityIdentifier("clientProfile.error")
-            .frame(maxHeight: .infinity)
+            .centeredOnScreen()
         } else {
             VStack(spacing: Spacing.md) {
                 Skeleton(height: 180, cornerRadius: Radius.hero)
@@ -233,8 +239,31 @@ struct ClientProfileView: View {
         }
     }
 
+    // MARK: - Helpers
+
+    private func openVisit(_ visit: VisitSummary) {
+        onRecord(.visit(recordID: visit.id))
+    }
+
+    private func hasImportantNote(_ client: Client) -> Bool {
+        client.importantNote != nil || !client.allergies.isEmpty || !client.sensitivities.isEmpty
+    }
+
+    private var callFailed: Binding<Bool> {
+        Binding(get: { viewModel.callFailed }, set: { if !$0 { viewModel.dismissCallFailure() } })
+    }
+
+    private var formatters: Formatters {
+        let timeZone = profile.profile.flatMap { TimeZone(identifier: $0.timeZoneID) } ?? .current
+        return Formatters(locale: locale, timeZone: timeZone, currencyCode: profile.profile?.currencyCode ?? "USD")
+    }
+}
+
+// MARK: - Actions menu
+
+private extension ClientProfileView {
     /// Edit, an incident without a visit, export: what she does to the record as a whole, out of the way.
-    private var actionsMenu: some View {
+    var actionsMenu: some View {
         let clientID = viewModel.clientID
         return Menu {
             Button { onOpen(.edit(clientID: clientID)) } label: {
@@ -268,25 +297,6 @@ struct ClientProfileView: View {
         }
         .accessibilityLabel(Text("clientRecord.menu.label"))
         .accessibilityIdentifier("clientRecord.menu")
-    }
-
-    // MARK: - Helpers
-
-    private func openVisit(_ visit: VisitSummary) {
-        onRecord(.visit(recordID: visit.id))
-    }
-
-    private func hasImportantNote(_ client: Client) -> Bool {
-        client.importantNote != nil || !client.allergies.isEmpty || !client.sensitivities.isEmpty
-    }
-
-    private var callFailed: Binding<Bool> {
-        Binding(get: { viewModel.callFailed }, set: { if !$0 { viewModel.dismissCallFailure() } })
-    }
-
-    private var formatters: Formatters {
-        let timeZone = profile.profile.flatMap { TimeZone(identifier: $0.timeZoneID) } ?? .current
-        return Formatters(locale: locale, timeZone: timeZone, currencyCode: profile.profile?.currencyCode ?? "USD")
     }
 }
 

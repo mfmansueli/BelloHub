@@ -49,9 +49,9 @@ struct ImportClientsView: View {
         EmptyState(
             icon: .alert, title: "import.problem.unavailable.title", message: "import.problem.unavailable.message"
         )
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Palette.bg)
         .accessibilityIdentifier("importClients.unavailable")
+        .centeredOnScreen()
+        .background(Palette.bg)
     }
 
     /// Built once the environment is readable (a view cannot read it in `init`).

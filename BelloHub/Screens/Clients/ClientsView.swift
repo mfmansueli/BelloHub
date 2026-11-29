@@ -70,7 +70,7 @@ struct ClientsView: View {
         }
     }
 
-    /// Add and Import are always one tap away once the list has loaded, empty or not.
+    /// Add is always one tap away once the list has loaded, empty or not; Import too (in the body while it is empty).
     private var showsToolbar: Bool {
         !viewModel.isLoading
     }
@@ -95,43 +95,40 @@ struct ClientsView: View {
         .accessibilityIdentifier("clients.loading")
     }
 
+    /// The empty list is the screen: its block sits in the middle with Add and Import named after her word for them
+    /// (owner, 2026-11-29), so the toolbar keeps only the + while the body offers Import.
     private var emptyState: some View {
-        ScrollView {
-            VStack(spacing: Spacing.md) {
-                EmptyState(
-                    icon: .clients,
-                    title: Text(LocalizedStringResource(
-                        "clients.empty.title", defaultValue: "No \(termPlural) yet"
-                    ).localized(in: locale)),
-                    message: Text("clients.empty.message"),
-                    actionTitle: "clients.add", action: onAdd
-                )
-                Button(action: onImport) { Text("clients.import") }
-                    .buttonStyle(.belloSecondary)
-                    .accessibilityIdentifier("clients.empty.importButton")
-                // New clients also come from the link: sharing it is the other way to fill this list.
-                if let link = bookingSetup?.setup.slug.map({ BookingLink(slug: $0) }) {
-                    ShareLink(item: link.url) {
-                        Label { Text("clients.empty.shareLink") } icon: { Image(icon: .share) }
-                    }
-                    .buttonStyle(.belloTertiary)
-                    .accessibilityIdentifier("clients.empty.shareLinkButton")
-                }
-            }
-            .padding(.horizontal, Spacing.gutter)
-        }
+        EmptyState(
+            icon: .clients,
+            title: Text(LocalizedStringResource(
+                "clients.empty.title", defaultValue: "No \(termPlural) yet"
+            ).localized(in: locale)),
+            message: Text("clients.empty.message"),
+            actions: emptyActions
+        )
         .accessibilityIdentifier("clients.empty")
+        .centeredOnScreen()
+    }
+
+    private var emptyActions: [EmptyStateAction] {
+        var actions: [EmptyStateAction] = [
+            .primary(addClientTitle, id: "clients.empty.addButton", action: onAdd),
+            .secondary(importClientsTitle, id: "clients.empty.importButton", action: onImport)
+        ]
+        // New clients also come from the link: sharing it is the other way to fill this list.
+        if let link = bookingSetup?.setup.slug.map({ BookingLink(slug: $0) }) {
+            actions.append(.share(Text("clients.empty.shareLink"), url: link.url, id: "clients.empty.shareLinkButton"))
+        }
+        return actions
     }
 
     private var errorState: some View {
-        ScrollView {
-            EmptyState(
-                icon: .alert, title: Text("clients.error.title"), message: Text(viewModel.errorMessage ?? ""),
-                actionTitle: "clients.error.retry", action: viewModel.retry
-            )
-            .padding(.horizontal, Spacing.gutter)
-        }
+        EmptyState(
+            icon: .alert, title: Text("clients.error.title"), message: Text(viewModel.errorMessage ?? ""),
+            actions: [.primary(Text("clients.error.retry"), id: "clients.error.retryButton", action: viewModel.retry)]
+        )
         .accessibilityIdentifier("clients.error")
+        .centeredOnScreen()
     }
 
     // MARK: - List
@@ -257,24 +254,6 @@ struct ClientsView: View {
         .listRowBackground(Palette.surface)
     }
 
-    // MARK: - Toolbar
-
-    @ToolbarContentBuilder
-    private var toolbar: some ToolbarContent {
-        ToolbarItem(placement: .topBarTrailing) {
-            Button(action: onImport) {
-                Label { Text("clients.import") } icon: { Image(icon: .download) }
-            }
-            .accessibilityIdentifier("clients.importButton")
-        }
-        ToolbarItem(placement: .topBarTrailing) {
-            Button(action: onAdd) {
-                Label { Text("clients.add") } icon: { Image(icon: .plus) }
-            }
-            .accessibilityIdentifier("clients.addButton")
-        }
-    }
-
     // MARK: - Helpers
 
     private var callFailed: Binding<Bool> {
@@ -320,6 +299,44 @@ private extension ClientsView {
                 "clients.badge.cancelsOften", entries: ClientsRotorEntries.cancelsOften(visible, locale: locale),
                 label: \.label, isOffered: all.contains(where: \.habits.cancelsOften), locale: locale
             )
+    }
+}
+
+// MARK: - Toolbar and button titles
+
+private extension ClientsView {
+    /// Import moves into the body while the list is empty, so the bar does not repeat it; the + stays everywhere.
+    @ToolbarContentBuilder
+    var toolbar: some ToolbarContent {
+        if !viewModel.isEmpty {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button(action: onImport) {
+                    Label { importClientsTitle } icon: { Image(icon: .download) }
+                }
+                .accessibilityIdentifier("clients.importButton")
+            }
+        }
+        ToolbarItem(placement: .topBarTrailing) {
+            Button(action: onAdd) {
+                Label { addClientTitle } icon: { Image(icon: .plus) }
+            }
+            .accessibilityIdentifier("clients.addButton")
+        }
+    }
+
+    var termSingular: String {
+        BidiIsolate.wrap(profile.clientTerm.singularText(in: locale))
+    }
+
+    /// "Add client", "Add patient": the + and the empty list's first button say what they add.
+    var addClientTitle: Text {
+        Text(LocalizedStringResource("clients.addClient", defaultValue: "Add \(termSingular)").localized(in: locale))
+    }
+
+    var importClientsTitle: Text {
+        Text(
+            LocalizedStringResource("clients.importClients", defaultValue: "Import \(termPlural)").localized(in: locale)
+        )
     }
 }
 
