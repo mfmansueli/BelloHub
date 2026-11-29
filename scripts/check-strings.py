@@ -189,6 +189,10 @@ STYLE_RULES = [
     ("fr", "all", r"(?i)\bclients gratuits\b", "LANG-24 fr: dossiers clients gratuits (the free word goes with the dossier)"),
     *[(code, "all", r"(?i)\bse renuevan? solos?\b", f"LANG-24 {code}: se renueva automáticamente") for code in ("es-MX", "es")],
     *[(code, "all", r"(?i)\brenova(m)? sozinh", f"LANG-24 {code}: renova(-se) automaticamente") for code in ("pt-BR", "pt-PT")],
+    # LANG-25 (translator w5-snap): no word wider than its line at accessibility3, and one term for each idea. de a
+    # booking request is Terminanfrage, a guardian sorgeberechtigt (the word of the guardian consent text).
+    ("de", "all", r"(?i)buchungsanfrage", "LANG-25 de: a booking request is Terminanfrage (glossary)"),
+    ("de", "all", r"(?i)erziehungsberechtigt", "LANG-25 de: a guardian is sorgeberechtigt (glossary)"),
     # LANG-15 (glossary "booking link" / "booking page", copywriter 2026-11-26): the link carries the page's word.
     ("id", "all", r"(?i)\btautan janji temu", "LANG-15 id: tautan pemesanan (glossary)"),
     # On the client pages "halaman janji temu" is the client's own appointment page (Bk-9), another page.

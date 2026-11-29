@@ -419,6 +419,21 @@ placeholder). A `KEY_RULES` rule fails on a tr value of these keys that starts w
   and *Bedingungen* (374 pt) break it; *AGB* is the label German buyers expect next to a purchase, and the document it
   opens keeps its title *Nutzungsbedingungen*. fr *CGU* likewise opens the *Conditions d'utilisation*.
 
+**LANG-25 (decided 2026-11-29, translator w5-snap): no word wider than its line at the largest text size.** SwiftUI
+cannot hyphenate (it ignores soft hyphens), so at accessibility3 on the 375 pt iPhone SE a word wider than its column
+breaks letter by letter with no hyphen (*Buchungsanfrag|e*). The component snapshots measured about 13 letters per word
+for a bold card title, 16 for regular body text and 12 for a bold full-width button. A long compound is replaced by
+the market's own shorter word with the same meaning, never by an abbreviation, and the English master stays as it is:
+- **de a booking request is *Terminanfrage*** (13), everywhere: the alert card, the request screen, the Home row, the
+  empty Alerts line and the push (glossary "booking request"). It is what salons and studios in Germany say, and the Home
+  row already said it; *Buchungsanfrage* (15) is gone from the app. A reschedule request stays *Anfrage zum Verschieben*.
+- **de a guardian is *sorgeberechtigt*** (*eine sorgeberechtigte Person*, 16; *die Sorgeberechtigten*), the holder of
+  parental custody who consents to a minor's treatment and the word of the guardian consent text; never
+  *erziehungsberechtigt* (21). The privacy policy 2026-10-2 keeps its published wording until its next version.
+- **es, es-MX, es-419 keep *Permitir notificaciones*** (onb.permissions.notifications.allow) although *notificaciones*
+  (14) is longer than the button's 12: it is the word iOS uses in Settings and in the permission alert that follows
+  the button, and *avisos* or *alertas* would name something else; the button's layout must give it the line instead.
+
 `scripts/check-strings.py` fails on pt/es *clientes grátis/gratis/gratuitos*, fr *clients gratuits*, es *se renueva
 solo*, pt *renova sozinho*, an agreeing ring word (`KEY_RULES`), and a de plan.legal.terms other than *AGB*.
 

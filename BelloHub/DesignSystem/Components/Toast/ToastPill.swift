@@ -13,7 +13,8 @@ import SwiftUI
 ///
 /// Generic: it knows nothing of the service that decides when it shows (`ToastHost` does). Identifiers
 /// `toast.message.<kind>` on the words and `toast.action` on the button, never on a container. At accessibility text
-/// sizes a toast with a button gives the words the whole width and puts the button under them, trailing.
+/// sizes, or when a long button would leave the words a narrow column, the words get the whole width and the button
+/// goes under them, trailing.
 struct ToastPill: View {
     /// The kind's round icon; one per `ToastKind`.
     enum Glyph: String, CaseIterable, Sendable {
@@ -36,6 +37,9 @@ struct ToastPill: View {
     var onFocusChange: (Bool) -> Void = { _ in }
 
     @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.isStaticRendering) private var isStaticRendering
+    /// The narrowest column the words keep beside a button; narrower, the button goes under them.
+    @ScaledMetric(relativeTo: .subheadline) private var minimumWordsWidth: CGFloat = 140
     @AccessibilityFocusState private var focus: Element?
     @State private var dragOffset: CGFloat = 0
 
@@ -48,10 +52,6 @@ struct ToastPill: View {
     private enum Element: Hashable {
         case message
         case action
-    }
-
-    private var stacksAction: Bool {
-        typeSize.isAccessibilitySize && actionTitle != nil
     }
 
     var body: some View {
@@ -77,22 +77,38 @@ struct ToastPill: View {
         RoundedRectangle(cornerRadius: Radius.toast, style: .continuous)
     }
 
+    /// The button sits beside the words while they keep a readable column, and under them otherwise: always at the
+    /// accessibility sizes, and below them when a long button leaves the words too little room (German "Erneut
+    /// versuchen" at xxxLarge on an SE left them 70 pt, and "Angaben" broke inside the word; SNAP-1's snapshots).
     @ViewBuilder
     private var layout: some View {
-        if stacksAction {
-            VStack(alignment: .trailing, spacing: Spacing.sm) {
-                HStack(alignment: .top, spacing: Spacing.row) {
-                    ToastGlyph(glyph: glyph).id(glyph)
-                    words.frame(maxWidth: .infinity, alignment: .leading)
-                }
-                actionButton
-            }
+        if actionTitle == nil {
+            beside(keeping: 0)
+        } else if typeSize.isAccessibilitySize {
+            stacked
         } else {
-            HStack(spacing: Spacing.row) {
+            ViewThatFits(in: .horizontal) {
+                beside(keeping: minimumWordsWidth)
+                stacked
+            }
+        }
+    }
+
+    private var stacked: some View {
+        VStack(alignment: .trailing, spacing: Spacing.sm) {
+            HStack(alignment: .top, spacing: Spacing.row) {
                 ToastGlyph(glyph: glyph).id(glyph)
                 words.frame(maxWidth: .infinity, alignment: .leading)
-                actionButton
             }
+            actionButton
+        }
+    }
+
+    private func beside(keeping minimum: CGFloat) -> some View {
+        HStack(spacing: Spacing.row) {
+            ToastGlyph(glyph: glyph).id(glyph)
+            words.frame(minWidth: minimum, idealWidth: minimum, maxWidth: .infinity, alignment: .leading)
+            actionButton
         }
     }
 
@@ -104,7 +120,7 @@ struct ToastPill: View {
             .foregroundStyle(ToastPalette.ink)
             .fixedSize(horizontal: false, vertical: true)
             .accessibilityIdentifier("\(identifierPrefix).message.\(glyph.rawValue)")
-            .accessibilityFocused($focus, equals: .message)
+            .focusTarget($focus, equals: .message, unless: isStaticRendering)
             .accessibilityAction(.escape, onDismiss)
     }
 
@@ -126,7 +142,7 @@ struct ToastPill: View {
             .buttonStyle(.plain)
             .fixedSize()
             .accessibilityIdentifier("\(identifierPrefix).action")
-            .accessibilityFocused($focus, equals: .action)
+            .focusTarget($focus, equals: .action, unless: isStaticRendering)
             .accessibilityAction(.escape, onDismiss)
         }
     }
@@ -141,6 +157,21 @@ struct ToastPill: View {
                     dragOffset = 0
                 }
             }
+    }
+}
+
+private extension View {
+    /// `.accessibilityFocused`, left out while the pill is drawn into a picture (`isStaticRendering`), where it would
+    /// take the words out of the drawing.
+    @ViewBuilder
+    func focusTarget<Value: Hashable>(
+        _ binding: AccessibilityFocusState<Value?>.Binding, equals value: Value, unless isStatic: Bool
+    ) -> some View {
+        if isStatic {
+            self
+        } else {
+            accessibilityFocused(binding, equals: value)
+        }
     }
 }
 

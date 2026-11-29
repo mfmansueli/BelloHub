@@ -15,8 +15,9 @@ import SwiftUI
 /// no room. Under the title a word has the whole width of the text column, so it never breaks inside itself, the
 /// words wrap onto a new line together (`FlowLayout`), and the title wraps between whole words. `Accessory` has no case
 /// for a word, so a row cannot put one at the end. At the accessibility text sizes the figures (time, count) move under
-/// the title too, so the title keeps the width; the icons and the chevron stay at the end. Nothing is ever cut: every
-/// text takes all the lines it needs and the row grows. Follows the reading direction.
+/// the title too, and the leading picture moves above it, so the title keeps the width (beside a 44 pt icon tile
+/// German "Terminanfragen" broke inside the word; SNAP-1's snapshots); the icons and the chevron stay at the end.
+/// Nothing is ever cut: every text takes all the lines it needs and the row grows. Follows the reading direction.
 ///
 /// The caller makes the row one element for VoiceOver (its `Button`, `NavigationLink` or
 /// `.accessibilityElement(children: .combine)`), as before.
@@ -65,8 +66,9 @@ struct ListRowContent<Leading: View, Details: View, Badges: View>: View {
 
     var body: some View {
         HStack(spacing: Spacing.row) {
-            leading
+            if !stacksFigures { leading }
             VStack(alignment: .leading, spacing: Spacing.xs) {
+                if stacksFigures { leading }
                 VStack(alignment: .leading, spacing: Spacing.xxs) {
                     title
                         .font(titleFont)

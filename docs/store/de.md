@@ -75,14 +75,14 @@ App Store Connect does not ask for release notes on a first version; keep this f
 Willkommen bei Bello Hub. Die erste Version bringt deinen Kalender, einen Buchungslink, den deine Kundschaft in jedem Browser öffnet, eine private Akte für jede Person mit Vorher-nachher-Fotos, den Gesundheitsfragebogen vor dem Termin und Bello Hub Pro, sobald deine 10 kostenlosen Registrierungen aufgebraucht sind.
 ```
 
-## TestFlight: what to test (1945 / 4000)
+## TestFlight: what to test (1943 / 4000)
 
 ```text
 Danke, dass du Bello Hub testest. Geh diese Schritte der Reihe nach durch und sag uns, wo du gezögert hast oder was du erwartet hättest:
 
 1. Melde dich mit Apple an und schließ die Einrichtung ab: was du machst, Region, Leistungen und Arbeitszeiten.
 2. Wähle unter Mehr > Buchungsseite deine Adresse und tippe auf Online gehen. Öffne deinen Link (bellohub.app/dein-name) in Safari oder auf einem anderen Handy und buche als Kundschaft: Zuerst kommt ein Code per E-Mail, dann die Bestätigung.
-3. Nimm unter Hinweise eine Buchungsanfrage an oder lehne sie ab. Probier eine Verschiebungsanfrage und die Warteliste aus.
+3. Nimm unter Hinweise eine Terminanfrage an oder lehne sie ab. Probier eine Verschiebungsanfrage und die Warteliste aus.
 4. Leg eine Person von Hand oder aus deinen Kontakten an. Tippe in ihrer Akte auf Gesundheitsfragebogen senden, füll ihn als Kundschaft aus und sieh zu, wie er unter Hinweise ankommt.
 5. Öffne den Termin: Schau dir Vor dem Start an, mach Vorher-nachher-Fotos und speichere den Eintrag. Markier ihn als erledigt und tippe dann auf Rückgängig.
 6. Schalte die Face-ID-Sperre unter Mehr > Datenschutz und Sicherheit ein und den Apple Kalender unter Mehr > Integrationen.
