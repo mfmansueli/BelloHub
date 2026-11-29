@@ -6,7 +6,8 @@
 import SwiftUI
 
 /// A tinted card inside a screen: `.safety` (coral: allergies, contraindications, reactions),
-/// `.info` (sage) or `.warning` (amber). The icon is decorative; the title carries the meaning.
+/// `.info` (sage) or `.warning` (amber). The icon is decorative; the title carries the meaning. `isCompact` sets the
+/// title a size smaller in a tighter card, for a screen that must fit on one page (the paywall on a small screen).
 struct InlineNotice: View {
     enum Style {
         case safety
@@ -40,9 +41,11 @@ struct InlineNotice: View {
     let style: Style
     let title: Text
     var message: Text?
+    var isCompact = false
 
-    init(style: Style, title: LocalizedStringKey, message: LocalizedStringKey? = nil) {
+    init(style: Style, title: LocalizedStringKey, message: LocalizedStringKey? = nil, isCompact: Bool = false) {
         self.init(style: style, title: Text(title), message: message.map { Text($0) })
+        self.isCompact = isCompact
     }
 
     /// For a title or a message with an argument (`Text(LocalizedStringResource(...))`), which a key cannot carry.
@@ -59,14 +62,14 @@ struct InlineNotice: View {
                 .foregroundStyle(style.foreground)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: Spacing.xs) {
-                title.font(Typography.bodyStrong).foregroundStyle(style.foreground)
+                title.font(isCompact ? Typography.metaStrong : Typography.bodyStrong).foregroundStyle(style.foreground)
                 if let message {
                     message.font(Typography.meta).foregroundStyle(style.foreground)
                 }
             }
             Spacer(minLength: 0)
         }
-        .padding(Spacing.md)
+        .padding(isCompact ? Spacing.row : Spacing.md)
         .background(style.background, in: RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
         .accessibilityElement(children: .combine)
     }

@@ -13,6 +13,8 @@ struct PlanPeriodChoice: View {
     let isLoading: Bool
     let choice: PlanPeriod
     let savingsPercent: Int?
+    /// A page that must fit on a small screen (`PlanLayout`): tighter tiles.
+    var isCompact = false
     let onChoose: (PlanPeriod) -> Void
 
     @Environment(\.locale) private var locale
@@ -60,6 +62,7 @@ struct PlanPeriodChoice: View {
             perPeriod: String(localized: offer.period.perPeriod.localized(in: locale)),
             saving: saving(for: offer.period),
             isSelected: choice == offer.period,
+            verticalPadding: PlanLayout.tileVerticalPadding(isCompact: isCompact),
             identifier: "plan.choice.\(offer.period.rawValue)"
         ) { onChoose(offer.period) }
     }

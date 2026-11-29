@@ -391,6 +391,37 @@ an accusative that cannot follow a placeholder (*müşterileri / hastaları*, LA
 ar keeps the indefinite verbal-noun idafa (*إضافة %@، استيراد %@*), robust for every term (no ال glued to the
 placeholder). A `KEY_RULES` rule fails on a tr value of these keys that starts with the placeholder.
 
+**LANG-24 (decided 2026-11-29, translator w5-plancard): the Plan screen's counts, renewal line and link row.**
+- **The ring word** (plan.ring.free) sits under a bare count from 0 to 10 with no plural variants, so it is invariant:
+  pt *grátis*, es-MX, es, it, fr, de, id *gratis*, tr *ücretsiz*, hi *मुफ़्त*, ar *مجانًا*. Never an adjective that
+  agrees with one number (*gratuito(s)*, *gratuits*, *gratuite*, *kostenlose*). In Spain *gratis* stays here only: in a
+  noun phrase LANG-12 still asks *registros gratuitos*.
+- **The free word goes with the registration, never after "clients"**: *clientes grátis / clientes gratuitos / clients
+  gratuits* read as clients who are free. pt-BR *cadastros grátis de clientes*, pt-PT *registos gratuitos de clientes*,
+  es-MX *registros gratis de clientes*, es *registros gratuitos de clientes*, fr *dossiers gratuits* (the dossier is
+  already the client's, LANG-02); it *registrazioni clienti gratuite* is fine (*gratuite* can only agree with
+  *registrazioni*).
+- **The hero captions say what she has in the language's own idiom**, not "to use": pt-BR *Você tem…*, es *Tienes…*, tr
+  *… hakkınız var* (the word for a quota), hi *आपके पास … हैं*; pt-PT keeps *por usar*, it *da usare*, fr *à utiliser*,
+  id *siap dipakai*, which are native. de stays telegraphic in all three captions (*10 kostenlose Registrierungen
+  verfügbar*, *Noch 3 von 10 …*, *Alle 10 … genutzt*). A count that can be 1 is written so that it needs no plural
+  form (*3 de 10 … restantes*, *Dossiers gratuits restants : 3 sur 10*, *10 ücretsiz kayıttan 3 tanesi kaldı*,
+  *التسجيلات المجانية المتبقية: 3 من 10*), never *Restam 3 / Te quedan 3*.
+- **Auto-renewal is said with "automatically"** (App Review 3.1.2): es *se renueva automáticamente*, never *se renueva
+  solo* (it also reads "only renews at the price shown"); pt-BR *renova automaticamente*, pt-PT *renova-se
+  automaticamente*, never *sozinho*. de names the subject (*Das Abo verlängert sich automatisch…*); hi says *प्लान*,
+  not a bare *यह*; id *sampai dibatalkan*.
+- **The link row "Restore purchases · Terms · Privacy" is one line**, so each link is one short word: pt *Termos*, es
+  *Términos*, it *Termini*, fr ***CGU***, de ***AGB***, tr *Koşullar*, id *Ketentuan*, hi *शर्तें*, ar *الشروط*;
+  privacy pt *Privacidade*, es *Privacidad*, it *Privacy*, fr *Confidentialité*, de *Datenschutz*, hi *गोपनीयता* (the
+  policy's word, §4.7), ar *الخصوصية*. **de AGB, not Nutzungsbedingungen**: measured at 15 pt semibold, *Käufe
+  wiederherstellen · AGB · Datenschutz* is about 311 pt and fits the ~360 pt row, while *Nutzungsbedingungen* (443 pt)
+  and *Bedingungen* (374 pt) break it; *AGB* is the label German buyers expect next to a purchase, and the document it
+  opens keeps its title *Nutzungsbedingungen*. fr *CGU* likewise opens the *Conditions d'utilisation*.
+
+`scripts/check-strings.py` fails on pt/es *clientes grátis/gratis/gratuitos*, fr *clients gratuits*, es *se renueva
+solo*, pt *renova sozinho*, an agreeing ring word (`KEY_RULES`), and a de plan.legal.terms other than *AGB*.
+
 **Toasts: one voice per language (translator w5-t7a, 2026-11-27).** The English pattern of
 docs/agent-notes/w5-t7a.md ("thing + participle", "Couldn't <verb> <object>", "outcome · what happens next") reads like
 this in each language, and every toast of the family follows it:

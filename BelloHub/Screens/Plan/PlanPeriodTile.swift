@@ -15,10 +15,14 @@ struct PlanPeriodTile: View {
     let perPeriod: String
     let saving: String?
     let isSelected: Bool
+    var verticalPadding = Spacing.row
     let identifier: String
     let action: () -> Void
 
     @Environment(\.motionPolicy) private var policy
+    /// Half the saving tab's height, which stands inside the tile's top edge: the tile keeps that much room above its
+    /// name at every text size.
+    @ScaledMetric(relativeTo: .caption) private var badgeOverlap: CGFloat = 11
 
     private static let checkSide: CGFloat = 24
 
@@ -36,7 +40,10 @@ struct PlanPeriodTile: View {
                 check
             }
             .padding(.horizontal, Spacing.md)
-            .padding(.vertical, Spacing.row)
+            // Both tiles keep the same room under the saving's tab, so their names line up beside each other and
+            // the tab never covers a name.
+            .padding(.top, badgeOverlap + Spacing.xs)
+            .padding(.bottom, verticalPadding)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             .background { surface }
             .overlay { shape.strokeBorder(Palette.action, lineWidth: 2).opacity(isSelected ? 1 : 0) }

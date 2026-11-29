@@ -28,7 +28,7 @@ struct PlanContentView: View {
         self.registrations = registrations
     }
 
-    private var isCompact: Bool { PlanLayout.isCompact(visibleHeight: visibleHeight) }
+    private var isCompact: Bool { PlanLayout.isCompact(visibleHeight: visibleHeight, mode: viewModel.mode) }
 
     // MARK: - Body
 
@@ -48,10 +48,11 @@ struct PlanContentView: View {
                 if viewModel.presentation.showsChoice {
                     PlanPeriodChoice(
                         offers: viewModel.offers, isLoading: viewModel.isLoadingOffers, choice: viewModel.choice,
-                        savingsPercent: viewModel.presentation.savingsPercent, onChoose: viewModel.choose
+                        savingsPercent: viewModel.presentation.savingsPercent, isCompact: isCompact,
+                        onChoose: viewModel.choose
                     )
                 }
-                VStack(spacing: Spacing.row) {
+                VStack(spacing: PlanLayout.actionSpacing(isCompact: isCompact)) {
                     primaryAction
                     PlanLegalSection(
                         errorMessage: viewModel.legalErrorMessage, isBusy: viewModel.isBusy,
@@ -63,12 +64,11 @@ struct PlanContentView: View {
                 #endif
             }
             .padding(.horizontal, Spacing.gutter)
-            .padding(.top, Spacing.sm)
-            .padding(.bottom, Spacing.md)
+            .padding(.top, PlanLayout.topPadding(isCompact: isCompact))
+            .padding(.bottom, Spacing.sm)
         }
-        .onScrollGeometryChange(for: CGFloat.self) { geometry in
-            geometry.containerSize.height - geometry.contentInsets.top - geometry.contentInsets.bottom
-        } action: { _, height in
+        // The container is the page between the bars (the insets are already outside it).
+        .onScrollGeometryChange(for: CGFloat.self) { geometry in geometry.containerSize.height } action: { _, height in
             visibleHeight = height
         }
         .background(Palette.bg)
@@ -88,7 +88,7 @@ struct PlanContentView: View {
     @ViewBuilder
     private var paywallIntro: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            Text("paywall.title").font(Typography.title).foregroundStyle(Palette.ink)
+            Text("paywall.title").font(PlanLayout.titleFont(isCompact: isCompact)).foregroundStyle(Palette.ink)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
                 .accessibilityIdentifier("paywall.title")
@@ -96,7 +96,7 @@ struct PlanContentView: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier("paywall.message")
         }
-        InlineNotice(style: .info, title: "paywall.reassurance")
+        InlineNotice(style: .info, title: "paywall.reassurance", isCompact: isCompact)
             .accessibilityIdentifier("paywall.reassurance")
     }
 
@@ -119,7 +119,8 @@ struct PlanContentView: View {
             ForEach(PlanPresentation.features, id: \.self) { key in
                 HStack(alignment: .firstTextBaseline, spacing: Spacing.row) {
                     Image(icon: .check).foregroundStyle(Palette.sageText).accessibilityHidden(true)
-                    Text(LocalizedStringKey(key)).font(Typography.callout).foregroundStyle(Palette.ink)
+                    Text(LocalizedStringKey(key)).font(PlanLayout.featureFont(isCompact: isCompact))
+                        .foregroundStyle(Palette.ink)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 .accessibilityElement(children: .combine)

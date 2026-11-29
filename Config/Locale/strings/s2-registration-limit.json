@@ -210,19 +210,19 @@
   ],
   [
    "plan.sameFeatures",
-   "D33: both options include the same features",
-   "Both plans include everything. Only the billing differs.",
-   "Os dois planos incluem tudo. Só muda a cobrança.",
-   "Os dois planos incluem tudo. Só muda a faturação.",
-   "Los dos planes incluyen todo. Solo cambia el cobro.",
-   "Los dos planes incluyen todo. Solo cambia la facturación.",
-   "Entrambi i piani includono tutto. Cambia solo la fatturazione.",
-   "Les deux formules incluent tout. Seule la facturation change.",
-   "Beide Varianten enthalten alles. Nur die Abrechnung unterscheidet sich.",
-   "İki plan da her şeyi içerir. Yalnızca faturalandırma farklıdır.",
-   "Kedua paket mencakup semuanya. Hanya penagihannya yang berbeda.",
-   "दोनों प्लान में सब कुछ शामिल है। सिर्फ़ बिलिंग अलग है।",
-   "تشمل الخطتان كل شيء. يختلف التحصيل فقط."
+   "Plan: one centered line under the Monthly and Yearly tiles; both options include the same features (D33).",
+   "Both include everything. Only billing differs.",
+   "Os dois incluem tudo. Só muda a cobrança.",
+   "Os dois incluem tudo. Só muda a faturação.",
+   "Los dos incluyen todo. Solo cambia el cobro.",
+   "Los dos incluyen todo. Solo cambia el cobro.",
+   "Entrambi includono tutto. Cambia solo l’addebito.",
+   "Même contenu. Seule la facturation change.",
+   "Gleicher Umfang, nur andere Abrechnung.",
+   "İkisi de her şeyi içerir, sadece ödeme farklı.",
+   "Isi keduanya sama. Hanya penagihannya berbeda.",
+   "दोनों में सब कुछ शामिल है। सिर्फ़ बिलिंग अलग है।",
+   "تشمل الخطتان كل شيء. يختلف الدفع فقط."
   ]
  ]
 }

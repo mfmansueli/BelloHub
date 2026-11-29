@@ -6,6 +6,7 @@
 @testable import BelloHub
 import Testing
 
+@MainActor
 @Suite("CountRing")
 struct CountRingTests {
     @Test("The arc follows the count, clamped to an empty and a full ring")

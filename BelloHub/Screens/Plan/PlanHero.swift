@@ -47,7 +47,7 @@ struct PlanHero: View {
                 }
                 .foregroundStyle(HeroPalette.ink2)
             }
-            Text(title).font(Typography.title).foregroundStyle(HeroPalette.ink)
+            Text(title).font(PlanLayout.titleFont(isCompact: isCompact)).foregroundStyle(HeroPalette.ink)
                 .fixedSize(horizontal: false, vertical: true)
             if let allowance {
                 Text(allowance.captionText.localized(in: locale))

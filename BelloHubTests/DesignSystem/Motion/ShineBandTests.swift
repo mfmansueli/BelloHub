@@ -7,6 +7,7 @@
 import CoreGraphics
 import Testing
 
+@MainActor
 @Suite("ShineBand")
 struct ShineBandTests {
     @Test("Between crossings the band is out of sight; during one it enters and leaves beyond the edges")

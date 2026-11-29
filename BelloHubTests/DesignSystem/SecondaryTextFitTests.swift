@@ -33,7 +33,7 @@ struct SecondaryTextFitTests {
         "messageClient.subtitle.noNumber", "noShowPolicy.action.tell.subtitle", "noShowPolicy.period.footer",
         "onb.about.subtitle", "onb.firstService.subtitle", "onb.profession.subtitle", "onb.ready.almost",
         "onb.workplace.subtitle", "organizePhotos.intro",
-        "personalization.intro", "plan.sameFeatures", "products.subtitle", "quickReplies.subtitle",
+        "personalization.intro", "products.subtitle", "quickReplies.subtitle",
         "recordHistory.correction.intro", "recordHistory.edit.intro", "recoveryKey.subtitle", "restoreKey.subtitle",
         "reuseVisit.intro", "runningLate.subtitle", "serviceCategories.subtitle", "sessionPlan.subtitle",
         "visitDay.intro", "visitDay.introLocked", "waitlist.subtitle", "waitlist.subtitle.none"
