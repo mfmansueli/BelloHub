@@ -339,7 +339,8 @@ private extension HomeContentView {
     func registrationCardView(_ card: RegistrationNudge.Card, now: Date) -> some View {
         if case .held(let held) = card {
             HomeHeldClientsCard(
-                held: held, onSeePlans: { showsPlan = true }, onSeeRequests: { openHeldRequests(held) },
+                held: held, term: profile.clientTerm, onSeePlans: { showsPlan = true },
+                onSeeRequests: { openHeldRequests(held) },
                 onDismiss: { viewModel.dismissRegistrationCard(card, now: now) }
             )
         } else {

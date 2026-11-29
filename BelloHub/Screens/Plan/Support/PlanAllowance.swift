@@ -46,8 +46,8 @@ struct PlanAllowance: Equatable, Sendable {
         return held.map(Caption.held) ?? .usedUp
     }
 
-    /// The caption in `locale` (the held value is formatted in it).
-    func captionText(locale: Locale) -> LocalizedStringResource {
+    /// The caption in `locale` (the held value is formatted in it), the held one in her word for the people she serves.
+    func captionText(locale: Locale, term: ClientTerm = .client) -> LocalizedStringResource {
         switch caption {
         case .unused:
             LocalizedStringResource(
@@ -62,15 +62,7 @@ struct PlanAllowance: Equatable, Sendable {
                 "plan.registrations.usedUp", defaultValue: "You've used all \(limit) free registrations"
             )
         case .held(let held):
-            if let value = held.valueText(locale: locale) {
-                LocalizedStringResource(
-                    "plan.registrations.held", defaultValue: "\(held.count) new clients waiting for approval · \(value)"
-                )
-            } else {
-                LocalizedStringResource(
-                    "plan.registrations.held.noValue", defaultValue: "\(held.count) new clients waiting for approval"
-                )
-            }
+            HeldClientsTexts.caption(count: held.count, value: held.valueText(locale: locale), term: term)
         }
     }
 }

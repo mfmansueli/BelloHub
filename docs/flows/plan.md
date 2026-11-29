@@ -84,7 +84,9 @@ Wave 5 Plan card (2026-11-29, branch flow/w5-plancard, owner-approved canvas opt
   feeds Home's `HomeHeldClientsCard` (in the place of the used-up card; See plans, See requests, Not now until a new
   request is held) and Plan's hero caption ("2 new clients waiting for approval · R$ 240"). Tests: HeldNewClients,
   RegistrationNudge (held dismissals), PlanAllowance, HeldClientsUITests, PlanFitsUITests (held caption, en and de).
-  Left: the cards say "client" whatever term she chose in onboarding (same as bookingRequest.reason.planNeeded.*).
+  Review fixes: the texts follow her ClientTerm (`HeldClientsTexts`, 21 per-term keys, also the 2.10 planNeeded
+  notice), See request/See requests by count, Arabic prices keep "R$" in order (Formatters.money and web
+  Formatter.money isolate a Latin symbol; `BidiVisualOrder` tests), the card's bottom inset matches its top.
   SNAP-1 fixes in the same branch: tile prices stay on one line (shrink to 70 %), the saving tab shrinks instead of
   being cut and has room between stacked tiles, the hero's ring goes under the words from xxxLarge and its title is
   the smaller serif at AX sizes (fr "d'abonnement"); held card and caption swept in all 14 localizations

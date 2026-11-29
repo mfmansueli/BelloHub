@@ -99,4 +99,31 @@ struct PlanAllowanceTests {
         )
         #expect(allowance.caption == .left)
     }
+
+    @Test("The held caption in Arabic draws the Brazilian real as R$, beside its number")
+    func heldCaptionArabicOrder() throws {
+        let arabic = Locale(identifier: "ar")
+        let allowance = try #require(
+            PlanAllowance(usage: makeUsage(10), state: .none, mode: .plan, held: makeHeld(value: 240))
+        )
+        let caption = String(localized: allowance.captionText(locale: arabic).localized(in: arabic))
+        let line = BidiVisualOrder.rightToLeftLine(caption)
+        #expect(line.contains("R$"), "\(line)")
+        #expect(!line.contains("$R"), "\(line)")
+    }
+
+    @Test("The held caption says her own word for the people she serves", arguments: ClientTerm.allCases)
+    func heldCaptionUsesHerTerm(term: ClientTerm) throws {
+        let english = Locale(identifier: "en")
+        let allowance = try #require(
+            PlanAllowance(usage: makeUsage(10), state: .none, mode: .plan, held: makeHeld(value: 240))
+        )
+        let caption = String(localized: allowance.captionText(locale: english, term: term).localized(in: english))
+        #expect(caption.contains(term.pluralText(in: english)), "\(caption)")
+        let noValue = try #require(
+            PlanAllowance(usage: makeUsage(10), state: .none, mode: .plan, held: makeHeld(value: nil))
+        )
+        let plain = String(localized: noValue.captionText(locale: english, term: term).localized(in: english))
+        #expect(plain.contains(term.pluralText(in: english)), "\(plain)")
+    }
 }

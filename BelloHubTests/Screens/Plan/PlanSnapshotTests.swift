@@ -34,6 +34,17 @@ struct PlanSnapshotTests {
             .state("no plan, 5 new clients and a large sum, tight") { context in
                 PlanHero(state: .none, allowance: Self.allowance(used: 10, held: 5, context), density: .tight)
             }
+            .state("no plan, 2 new guests, Brazilian reais") { _ in
+                PlanHero(
+                    state: .none,
+                    allowance: PlanAllowance(
+                        usage: RegistrationUsage(quota: RegistrationQuota(ledgerCount: 10, hasActivePlan: false)),
+                        state: .none, mode: .plan,
+                        held: HeldNewClients(requestIDs: ["a", "b"], count: 2, value: 12_480, currencyCode: "BRL")
+                    ),
+                    density: .tight, term: .guest
+                )
+            }
             .state("no plan, 2 new clients, no price") { context in
                 PlanHero(
                     state: .none, allowance: Self.allowance(used: 10, held: 2, priced: false, context),

@@ -41527,6 +41527,276 @@
         }
       }
     },
+    "bookingRequest.reason.planNeeded.message.guest" : {
+      "comment" : "2.10 notice under bookingRequest.reason.planNeeded.title (D61). %@ is the client's name. 'Approve' must match the bookingRequest.approve button. Approve opens the plan; once she subscribes, the approval goes out by itself (the notice says so, so she knows there is no second step). Variant for ClientTerm.guest (what she calls the people she serves). de: the chosen plural noun.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "مع Bello Hub Pro يمكنك قبول %@ وكل الضيوف الجدد. يفتح زر «موافقة» صفحة الاشتراك، وبمجرد الاشتراك تتم الموافقة على الطلب."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mit Bello Hub Pro kannst du %@ und alle weiteren neuen Gäste annehmen. Zusagen öffnet das Abo; sobald es aktiv ist, wird die Anfrage angenommen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "With Bello Hub Pro you can accept %@ and every new guest. Approve opens the plan; once you subscribe, it's approved."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "With Bello Hub Pro you can accept %@ and every new guest. Approve opens the plan; once you subscribe, it's approved."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Con Bello Hub Pro puedes aceptar a %@ y a todos los invitados nuevos. Aprobar abre el plan: al suscribirte, la solicitud queda aprobada."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Con Bello Hub Pro puedes aceptar a %@ y a todos los invitados nuevos. Aprobar abre el plan: al suscribirte, la solicitud queda aprobada."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Con Bello Hub Pro puedes aceptar a %@ y a todos los invitados nuevos. Aprobar abre el plan: al suscribirte, la solicitud queda aprobada."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Avec Bello Hub Pro, vous pouvez accepter %@ et tous vos nouveaux invités. Accepter ouvre l’abonnement : dès qu’il est actif, la demande est acceptée."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bello Hub Pro के साथ आप %@ और सभी नए मेहमान स्वीकार कर सकते हैं। ‘मंज़ूर करें’ से प्लान खुलता है; सदस्यता लेते ही अनुरोध मंज़ूर हो जाएगा।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dengan Bello Hub Pro kamu bisa menerima %@ dan semua tamu baru. Setujui membuka paketnya; begitu kamu berlangganan, permintaannya disetujui."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Con Bello Hub Pro puoi accettare %@ e tutti i nuovi ospiti. Approva apre il piano: appena ti abboni, la richiesta viene approvata."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Com o Bello Hub Pro você aceita %@ e todos os novos convidados. Aprovar abre o plano: ao assinar, o pedido é aprovado."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Com o Bello Hub Pro pode aceitar %@ e todos os novos convidados. Aprovar abre o plano: ao subscrever, o pedido fica aprovado."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bello Hub Pro ile %@ ve tüm yeni misafirleri kabul edebilirsiniz. Onayla planı açar; abone olduğunuzda talep onaylanır."
+          }
+        }
+      }
+    },
+    "bookingRequest.reason.planNeeded.message.patient" : {
+      "comment" : "2.10 notice under bookingRequest.reason.planNeeded.title (D61). %@ is the client's name. 'Approve' must match the bookingRequest.approve button. Approve opens the plan; once she subscribes, the approval goes out by itself (the notice says so, so she knows there is no second step). Variant for ClientTerm.patient (what she calls the people she serves). de: the chosen plural noun.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "مع Bello Hub Pro يمكنك قبول %@ وكل المرضى الجدد. يفتح زر «موافقة» صفحة الاشتراك، وبمجرد الاشتراك تتم الموافقة على الطلب."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mit Bello Hub Pro kannst du %@ und alle weiteren neuen Patienten annehmen. Zusagen öffnet das Abo; sobald es aktiv ist, wird die Anfrage angenommen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "With Bello Hub Pro you can accept %@ and every new patient. Approve opens the plan; once you subscribe, it's approved."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "With Bello Hub Pro you can accept %@ and every new patient. Approve opens the plan; once you subscribe, it's approved."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Con Bello Hub Pro puedes aceptar a %@ y a todos los pacientes nuevos. Aprobar abre el plan: al suscribirte, la solicitud queda aprobada."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Con Bello Hub Pro puedes aceptar a %@ y a todos los pacientes nuevos. Aprobar abre el plan: al suscribirte, la solicitud queda aprobada."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Con Bello Hub Pro puedes aceptar a %@ y a todos los pacientes nuevos. Aprobar abre el plan: al suscribirte, la solicitud queda aprobada."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Avec Bello Hub Pro, vous pouvez accepter %@ et tous vos nouveaux patients. Accepter ouvre l’abonnement : dès qu’il est actif, la demande est acceptée."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bello Hub Pro के साथ आप %@ और सभी नए मरीज़ स्वीकार कर सकते हैं। ‘मंज़ूर करें’ से प्लान खुलता है; सदस्यता लेते ही अनुरोध मंज़ूर हो जाएगा।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dengan Bello Hub Pro kamu bisa menerima %@ dan semua pasien baru. Setujui membuka paketnya; begitu kamu berlangganan, permintaannya disetujui."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Con Bello Hub Pro puoi accettare %@ e tutti i nuovi pazienti. Approva apre il piano: appena ti abboni, la richiesta viene approvata."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Com o Bello Hub Pro você aceita %@ e todos os novos pacientes. Aprovar abre o plano: ao assinar, o pedido é aprovado."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Com o Bello Hub Pro pode aceitar %@ e todos os novos pacientes. Aprovar abre o plano: ao subscrever, o pedido fica aprovado."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bello Hub Pro ile %@ ve tüm yeni hastaları kabul edebilirsiniz. Onayla planı açar; abone olduğunuzda talep onaylanır."
+          }
+        }
+      }
+    },
+    "bookingRequest.reason.planNeeded.message.student" : {
+      "comment" : "2.10 notice under bookingRequest.reason.planNeeded.title (D61). %@ is the client's name. 'Approve' must match the bookingRequest.approve button. Approve opens the plan; once she subscribes, the approval goes out by itself (the notice says so, so she knows there is no second step). Variant for ClientTerm.student (what she calls the people she serves). de: the chosen plural noun.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "مع Bello Hub Pro يمكنك قبول %@ وكل الطلاب الجدد. يفتح زر «موافقة» صفحة الاشتراك، وبمجرد الاشتراك تتم الموافقة على الطلب."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mit Bello Hub Pro kannst du %@ und alle weiteren neuen Schüler annehmen. Zusagen öffnet das Abo; sobald es aktiv ist, wird die Anfrage angenommen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "With Bello Hub Pro you can accept %@ and every new student. Approve opens the plan; once you subscribe, it's approved."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "With Bello Hub Pro you can accept %@ and every new student. Approve opens the plan; once you subscribe, it's approved."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Con Bello Hub Pro puedes aceptar a %@ y a todos los alumnos nuevos. Aprobar abre el plan: al suscribirte, la solicitud queda aprobada."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Con Bello Hub Pro puedes aceptar a %@ y a todos los alumnos nuevos. Aprobar abre el plan: al suscribirte, la solicitud queda aprobada."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Con Bello Hub Pro puedes aceptar a %@ y a todos los alumnos nuevos. Aprobar abre el plan: al suscribirte, la solicitud queda aprobada."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Avec Bello Hub Pro, vous pouvez accepter %@ et tous vos nouveaux élèves. Accepter ouvre l’abonnement : dès qu’il est actif, la demande est acceptée."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bello Hub Pro के साथ आप %@ और सभी नए विद्यार्थी स्वीकार कर सकते हैं। ‘मंज़ूर करें’ से प्लान खुलता है; सदस्यता लेते ही अनुरोध मंज़ूर हो जाएगा।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dengan Bello Hub Pro kamu bisa menerima %@ dan semua murid baru. Setujui membuka paketnya; begitu kamu berlangganan, permintaannya disetujui."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Con Bello Hub Pro puoi accettare %@ e tutti i nuovi allievi. Approva apre il piano: appena ti abboni, la richiesta viene approvata."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Com o Bello Hub Pro você aceita %@ e todos os novos alunos. Aprovar abre o plano: ao assinar, o pedido é aprovado."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Com o Bello Hub Pro pode aceitar %@ e todos os novos alunos. Aprovar abre o plano: ao subscrever, o pedido fica aprovado."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bello Hub Pro ile %@ ve tüm yeni öğrencileri kabul edebilirsiniz. Onayla planı açar; abone olduğunuzda talep onaylanır."
+          }
+        }
+      }
+    },
     "bookingRequest.reason.planNeeded.title" : {
       "comment" : "2.10 notice title (D61): a new client asks online after the first 10 free clients, and she has no Bello Hub Pro plan. Approve opens the plan.",
       "extractionState" : "manual",
@@ -41613,6 +41883,276 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "İlk 10 müşteriniz ücretsizdi"
+          }
+        }
+      }
+    },
+    "bookingRequest.reason.planNeeded.title.guest" : {
+      "comment" : "2.10 notice title (D61): a new client asks online after the first 10 free clients, and she has no Bello Hub Pro plan. Approve opens the plan. Variant for ClientTerm.guest (what she calls the people she serves). de: the chosen plural noun (the client base says Registrierungen).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "كان أول 10 ضيوف مجانًا"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deine ersten 10 Gäste waren kostenlos"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your first 10 guests were free"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Your first 10 guests were free"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tus primeros 10 invitados fueron gratuitos"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tus primeros 10 invitados fueron gratis"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tus primeros 10 invitados fueron gratis"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vos 10 premiers invités étaient gratuits"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आपके पहले 10 मेहमान मुफ़्त थे"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "10 tamu pertamamu gratis"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "I tuoi primi 10 ospiti erano gratuiti"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Seus 10 primeiros convidados foram grátis"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Os seus primeiros 10 convidados foram gratuitos"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "İlk 10 misafiriniz ücretsizdi"
+          }
+        }
+      }
+    },
+    "bookingRequest.reason.planNeeded.title.patient" : {
+      "comment" : "2.10 notice title (D61): a new client asks online after the first 10 free clients, and she has no Bello Hub Pro plan. Approve opens the plan. Variant for ClientTerm.patient (what she calls the people she serves). de: the chosen plural noun (the client base says Registrierungen).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "كان أول 10 مرضى مجانًا"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deine ersten 10 Patienten waren kostenlos"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your first 10 patients were free"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Your first 10 patients were free"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tus primeros 10 pacientes fueron gratuitos"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tus primeros 10 pacientes fueron gratis"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tus primeros 10 pacientes fueron gratis"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vos 10 premiers patients étaient gratuits"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आपके पहले 10 मरीज़ मुफ़्त थे"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "10 pasien pertamamu gratis"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "I tuoi primi 10 pazienti erano gratuiti"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Seus 10 primeiros pacientes foram grátis"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Os seus primeiros 10 pacientes foram gratuitos"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "İlk 10 hastanız ücretsizdi"
+          }
+        }
+      }
+    },
+    "bookingRequest.reason.planNeeded.title.student" : {
+      "comment" : "2.10 notice title (D61): a new client asks online after the first 10 free clients, and she has no Bello Hub Pro plan. Approve opens the plan. Variant for ClientTerm.student (what she calls the people she serves). de: the chosen plural noun (the client base says Registrierungen).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "كان أول 10 طلاب مجانًا"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deine ersten 10 Schüler waren kostenlos"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your first 10 students were free"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Your first 10 students were free"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tus primeros 10 alumnos fueron gratuitos"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tus primeros 10 alumnos fueron gratis"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tus primeros 10 alumnos fueron gratis"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vos 10 premiers élèves étaient gratuits"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आपके पहले 10 विद्यार्थी मुफ़्त थे"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "10 murid pertamamu gratis"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "I tuoi primi 10 allievi erano gratuiti"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Seus 10 primeiros alunos foram grátis"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Os seus primeiros 10 alunos foram gratuitos"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "İlk 10 öğrenciniz ücretsizdi"
           }
         }
       }
@@ -132985,6 +133525,276 @@
         }
       }
     },
+    "home.heldClients.message.guest" : {
+      "comment" : "Home card text under home.heldClients.title when none of the requested services has a price. Count-neutral (1 client or several). Bello Hub Pro is the product name. Same second sentence as home.heldClients.message.value. Variant for ClientTerm.guest (what she calls the people she serves). de: the chosen plural noun.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "بانتظار موافقتك. مع Bello Hub Pro يمكنك الموافقة على كل الضيوف الجدد."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deine Zusage steht noch aus. Mit Bello Hub Pro kannst du alle neuen Gäste annehmen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waiting for your approval. With Bello Hub Pro, you can approve every new guest."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Waiting for your approval. With Bello Hub Pro, you can approve every new guest."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A la espera de tu aprobación. Con Bello Hub Pro puedes aprobar a todos los invitados nuevos."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Esperando tu aprobación. Con Bello Hub Pro puedes aprobar a todos los invitados nuevos."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Esperando tu aprobación. Con Bello Hub Pro puedes aprobar a todos los invitados nuevos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "En attente de votre accord. Avec Bello Hub Pro, vous pouvez accepter tous vos nouveaux invités."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आपकी मंज़ूरी का इंतज़ार है। Bello Hub Pro के साथ आप सभी नए मेहमान मंज़ूर कर सकते हैं।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Menunggu persetujuanmu. Dengan Bello Hub Pro kamu bisa menyetujui semua tamu baru."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "In attesa della tua approvazione. Con Bello Hub Pro puoi approvare tutti i nuovi ospiti."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aguardando sua aprovação. Com o Bello Hub Pro, você aprova todos os convidados novos."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "À espera da sua aprovação. Com o Bello Hub Pro, aprova todos os novos convidados."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Onayınızı bekliyor. Bello Hub Pro ile tüm yeni misafirleri onaylayabilirsiniz."
+          }
+        }
+      }
+    },
+    "home.heldClients.message.patient" : {
+      "comment" : "Home card text under home.heldClients.title when none of the requested services has a price. Count-neutral (1 client or several). Bello Hub Pro is the product name. Same second sentence as home.heldClients.message.value. Variant for ClientTerm.patient (what she calls the people she serves). de: the chosen plural noun.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "بانتظار موافقتك. مع Bello Hub Pro يمكنك الموافقة على كل المرضى الجدد."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deine Zusage steht noch aus. Mit Bello Hub Pro kannst du alle neuen Patienten annehmen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waiting for your approval. With Bello Hub Pro, you can approve every new patient."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Waiting for your approval. With Bello Hub Pro, you can approve every new patient."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A la espera de tu aprobación. Con Bello Hub Pro puedes aprobar a todos los pacientes nuevos."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Esperando tu aprobación. Con Bello Hub Pro puedes aprobar a todos los pacientes nuevos."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Esperando tu aprobación. Con Bello Hub Pro puedes aprobar a todos los pacientes nuevos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "En attente de votre accord. Avec Bello Hub Pro, vous pouvez accepter tous vos nouveaux patients."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आपकी मंज़ूरी का इंतज़ार है। Bello Hub Pro के साथ आप सभी नए मरीज़ मंज़ूर कर सकते हैं।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Menunggu persetujuanmu. Dengan Bello Hub Pro kamu bisa menyetujui semua pasien baru."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "In attesa della tua approvazione. Con Bello Hub Pro puoi approvare tutti i nuovi pazienti."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aguardando sua aprovação. Com o Bello Hub Pro, você aprova todos os pacientes novos."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "À espera da sua aprovação. Com o Bello Hub Pro, aprova todos os novos pacientes."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Onayınızı bekliyor. Bello Hub Pro ile tüm yeni hastaları onaylayabilirsiniz."
+          }
+        }
+      }
+    },
+    "home.heldClients.message.student" : {
+      "comment" : "Home card text under home.heldClients.title when none of the requested services has a price. Count-neutral (1 client or several). Bello Hub Pro is the product name. Same second sentence as home.heldClients.message.value. Variant for ClientTerm.student (what she calls the people she serves). de: the chosen plural noun.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "بانتظار موافقتك. مع Bello Hub Pro يمكنك الموافقة على كل الطلاب الجدد."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deine Zusage steht noch aus. Mit Bello Hub Pro kannst du alle neuen Schüler annehmen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waiting for your approval. With Bello Hub Pro, you can approve every new student."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Waiting for your approval. With Bello Hub Pro, you can approve every new student."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A la espera de tu aprobación. Con Bello Hub Pro puedes aprobar a todos los alumnos nuevos."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Esperando tu aprobación. Con Bello Hub Pro puedes aprobar a todos los alumnos nuevos."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Esperando tu aprobación. Con Bello Hub Pro puedes aprobar a todos los alumnos nuevos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "En attente de votre accord. Avec Bello Hub Pro, vous pouvez accepter tous vos nouveaux élèves."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आपकी मंज़ूरी का इंतज़ार है। Bello Hub Pro के साथ आप सभी नए विद्यार्थी मंज़ूर कर सकते हैं।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Menunggu persetujuanmu. Dengan Bello Hub Pro kamu bisa menyetujui semua murid baru."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "In attesa della tua approvazione. Con Bello Hub Pro puoi approvare tutti i nuovi allievi."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aguardando sua aprovação. Com o Bello Hub Pro, você aprova todos os alunos novos."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "À espera da sua aprovação. Com o Bello Hub Pro, aprova todos os novos alunos."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Onayınızı bekliyor. Bello Hub Pro ile tüm yeni öğrencileri onaylayabilirsiniz."
+          }
+        }
+      }
+    },
     "home.heldClients.message.value" : {
       "comment" : "Home card text under home.heldClients.title. %@ is the summed price of the waiting visits in her currency, already formatted (\"R$ 240\", \"€85\"). Count-neutral (the title carries the count; it must read right for 1 client or several). Motivates the subscription without urgency or countdown. Bello Hub Pro is the product name, keep it. The second sentence speaks of every new client (true of the plan), so it reads right for one or several. The app isolates %@ itself (BidiIsolate.wrap), so a Latin price keeps its order in RTL; no marks in the strings.",
       "extractionState" : "manual",
@@ -133075,92 +133885,548 @@
         }
       }
     },
-    "home.heldClients.seeRequests" : {
-      "comment" : "Home card secondary button: opens the waiting booking requests (the one request, or the Alerts list). Short, at most about 14 characters.",
+    "home.heldClients.message.value.guest" : {
+      "comment" : "Home card text under home.heldClients.title. %@ is the summed price of the waiting visits in her currency, already formatted (\"R$ 240\", \"€85\"). Count-neutral (the title carries the count; it must read right for 1 client or several). Motivates the subscription without urgency or countdown. Bello Hub Pro is the product name, keep it. The second sentence speaks of every new client (true of the plan), so it reads right for one or several. The app isolates %@ itself (BidiIsolate.wrap), so a Latin price keeps its order in RTL; no marks in the strings. Variant for ClientTerm.guest (what she calls the people she serves). de: the chosen plural noun.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "عرض الطلبات"
+            "value" : "مواعيد بقيمة %@ بانتظار موافقتك. مع Bello Hub Pro يمكنك الموافقة على كل الضيوف الجدد."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Anfragen ansehen"
+            "value" : "Termine im Wert von %@ warten auf deine Zusage. Mit Bello Hub Pro kannst du alle neuen Gäste annehmen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "See requests"
+            "value" : "%@ in visits waiting for your approval. With Bello Hub Pro, you can approve every new guest."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "See requests"
+            "value" : "%@ in visits waiting for your approval. With Bello Hub Pro, you can approve every new guest."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ver solicitudes"
+            "value" : "%@ en citas a la espera de tu aprobación. Con Bello Hub Pro puedes aprobar a todos los invitados nuevos."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ver solicitudes"
+            "value" : "%@ en citas esperando tu aprobación. Con Bello Hub Pro puedes aprobar a todos los invitados nuevos."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ver solicitudes"
+            "value" : "%@ en citas esperando tu aprobación. Con Bello Hub Pro puedes aprobar a todos los invitados nuevos."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Voir les demandes"
+            "value" : "%@ de rendez-vous en attente de votre accord. Avec Bello Hub Pro, vous pouvez accepter tous vos nouveaux invités."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "अनुरोध देखें"
+            "value" : "%@ की बुकिंग आपकी मंज़ूरी का इंतज़ार कर रही है। Bello Hub Pro के साथ आप सभी नए मेहमान मंज़ूर कर सकते हैं।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lihat permintaan"
+            "value" : "Ada kunjungan senilai %@ yang menunggu persetujuanmu. Dengan Bello Hub Pro kamu bisa menyetujui semua tamu baru."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vedi richieste"
+            "value" : "%@ di appuntamenti in attesa della tua approvazione. Con Bello Hub Pro puoi approvare tutti i nuovi ospiti."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ver pedidos"
+            "value" : "%@ em atendimentos aguardando sua aprovação. Com o Bello Hub Pro, você aprova todos os convidados novos."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ver pedidos"
+            "value" : "%@ em marcações à espera da sua aprovação. Com o Bello Hub Pro, aprova todos os novos convidados."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Talepleri gör"
+            "value" : "Onayınızı bekleyen %@ tutarında randevu var. Bello Hub Pro ile tüm yeni misafirleri onaylayabilirsiniz."
+          }
+        }
+      }
+    },
+    "home.heldClients.message.value.patient" : {
+      "comment" : "Home card text under home.heldClients.title. %@ is the summed price of the waiting visits in her currency, already formatted (\"R$ 240\", \"€85\"). Count-neutral (the title carries the count; it must read right for 1 client or several). Motivates the subscription without urgency or countdown. Bello Hub Pro is the product name, keep it. The second sentence speaks of every new client (true of the plan), so it reads right for one or several. The app isolates %@ itself (BidiIsolate.wrap), so a Latin price keeps its order in RTL; no marks in the strings. Variant for ClientTerm.patient (what she calls the people she serves). de: the chosen plural noun.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "مواعيد بقيمة %@ بانتظار موافقتك. مع Bello Hub Pro يمكنك الموافقة على كل المرضى الجدد."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Termine im Wert von %@ warten auf deine Zusage. Mit Bello Hub Pro kannst du alle neuen Patienten annehmen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ in visits waiting for your approval. With Bello Hub Pro, you can approve every new patient."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ in visits waiting for your approval. With Bello Hub Pro, you can approve every new patient."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ en citas a la espera de tu aprobación. Con Bello Hub Pro puedes aprobar a todos los pacientes nuevos."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ en citas esperando tu aprobación. Con Bello Hub Pro puedes aprobar a todos los pacientes nuevos."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ en citas esperando tu aprobación. Con Bello Hub Pro puedes aprobar a todos los pacientes nuevos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ de rendez-vous en attente de votre accord. Avec Bello Hub Pro, vous pouvez accepter tous vos nouveaux patients."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ की बुकिंग आपकी मंज़ूरी का इंतज़ार कर रही है। Bello Hub Pro के साथ आप सभी नए मरीज़ मंज़ूर कर सकते हैं।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ada kunjungan senilai %@ yang menunggu persetujuanmu. Dengan Bello Hub Pro kamu bisa menyetujui semua pasien baru."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ di appuntamenti in attesa della tua approvazione. Con Bello Hub Pro puoi approvare tutti i nuovi pazienti."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ em atendimentos aguardando sua aprovação. Com o Bello Hub Pro, você aprova todos os pacientes novos."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ em marcações à espera da sua aprovação. Com o Bello Hub Pro, aprova todos os novos pacientes."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Onayınızı bekleyen %@ tutarında randevu var. Bello Hub Pro ile tüm yeni hastaları onaylayabilirsiniz."
+          }
+        }
+      }
+    },
+    "home.heldClients.message.value.student" : {
+      "comment" : "Home card text under home.heldClients.title. %@ is the summed price of the waiting visits in her currency, already formatted (\"R$ 240\", \"€85\"). Count-neutral (the title carries the count; it must read right for 1 client or several). Motivates the subscription without urgency or countdown. Bello Hub Pro is the product name, keep it. The second sentence speaks of every new client (true of the plan), so it reads right for one or several. The app isolates %@ itself (BidiIsolate.wrap), so a Latin price keeps its order in RTL; no marks in the strings. Variant for ClientTerm.student (what she calls the people she serves). de: the chosen plural noun.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "مواعيد بقيمة %@ بانتظار موافقتك. مع Bello Hub Pro يمكنك الموافقة على كل الطلاب الجدد."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Termine im Wert von %@ warten auf deine Zusage. Mit Bello Hub Pro kannst du alle neuen Schüler annehmen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ in visits waiting for your approval. With Bello Hub Pro, you can approve every new student."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ in visits waiting for your approval. With Bello Hub Pro, you can approve every new student."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ en citas a la espera de tu aprobación. Con Bello Hub Pro puedes aprobar a todos los alumnos nuevos."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ en citas esperando tu aprobación. Con Bello Hub Pro puedes aprobar a todos los alumnos nuevos."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ en citas esperando tu aprobación. Con Bello Hub Pro puedes aprobar a todos los alumnos nuevos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ de rendez-vous en attente de votre accord. Avec Bello Hub Pro, vous pouvez accepter tous vos nouveaux élèves."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ की बुकिंग आपकी मंज़ूरी का इंतज़ार कर रही है। Bello Hub Pro के साथ आप सभी नए विद्यार्थी मंज़ूर कर सकते हैं।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ada kunjungan senilai %@ yang menunggu persetujuanmu. Dengan Bello Hub Pro kamu bisa menyetujui semua murid baru."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ di appuntamenti in attesa della tua approvazione. Con Bello Hub Pro puoi approvare tutti i nuovi allievi."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ em atendimentos aguardando sua aprovação. Com o Bello Hub Pro, você aprova todos os alunos novos."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ em marcações à espera da sua aprovação. Com o Bello Hub Pro, aprova todos os novos alunos."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Onayınızı bekleyen %@ tutarında randevu var. Bello Hub Pro ile tüm yeni öğrencileri onaylayabilirsiniz."
+          }
+        }
+      }
+    },
+    "home.heldClients.seeRequests" : {
+      "comment" : "Home card secondary button: opens the waiting booking requests (the one request, or the Alerts list). %lld is how many requests wait (1 or more); it only picks the singular or the plural and is never shown, so no form contains it. Same for every ClientTerm. Short, at most about 14 characters.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "عرض الطلبات"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "عرض الطلبات"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "عرض الطلب"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "عرض الطلبات"
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "عرض الطلبين"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "عرض الطلبات"
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Anfrage ansehen"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Anfragen ansehen"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "See request"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "See requests"
+                }
+              }
+            }
+          }
+        },
+        "en-GB" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "See request"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "See requests"
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Ver solicitud"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Ver solicitudes"
+                }
+              }
+            }
+          }
+        },
+        "es-419" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Ver solicitud"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Ver solicitudes"
+                }
+              }
+            }
+          }
+        },
+        "es-MX" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Ver solicitud"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Ver solicitudes"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Voir la demande"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Voir les demandes"
+                }
+              }
+            }
+          }
+        },
+        "hi" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "अनुरोध देखें"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "अनुरोध देखें"
+                }
+              }
+            }
+          }
+        },
+        "id" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Lihat permintaan"
+                }
+              }
+            }
+          }
+        },
+        "it" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Vedi richiesta"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Vedi richieste"
+                }
+              }
+            }
+          }
+        },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Ver pedido"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Ver pedidos"
+                }
+              }
+            }
+          }
+        },
+        "pt-PT" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Ver pedido"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Ver pedidos"
+                }
+              }
+            }
+          }
+        },
+        "tr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Talebi gör"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Talepleri gör"
+                }
+              }
+            }
           }
         }
       }
@@ -133434,6 +134700,834 @@
                 "stringUnit" : {
                   "state" : "needs_review",
                   "value" : "%lld yeni müşteri randevu istiyor"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "home.heldClients.title.guest" : {
+      "comment" : "Home card title (D61). New clients who booked online are waiting for her approval because her 10 free client registrations are used and she has no plan. %lld is how many new clients (1 or more; plural variants). Never a client name. One line if possible, at most 2 lines of about 32 characters. Uses the generic client noun of each language (de: Person/Personen). Variant for ClientTerm.guest (what she calls the people she serves). de: the catalog's term.guest words, \"neuer Gast\" / \"neue Gäste\" (der Gast is generic for anyone, so no \"Person\" is needed as it is for Patient and Schüler).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld ضيوف جدد يرغبون في الحجز"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld ضيفًا جديدًا يرغبون في الحجز"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "ضيف جديد يرغب في الحجز"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld ضيف جديد يرغبون في الحجز"
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "ضيفان جديدان يرغبان في الحجز"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "لا ضيوف جدد يرغبون في الحجز"
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld neuer Gast möchte buchen"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld neue Gäste möchten buchen"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld new guest wants to book"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld new guests want to book"
+                }
+              }
+            }
+          }
+        },
+        "en-GB" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld new guest wants to book"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld new guests want to book"
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld invitado nuevo pide cita"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld invitados nuevos piden cita"
+                }
+              }
+            }
+          }
+        },
+        "es-419" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld invitado nuevo quiere agendar"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld invitados nuevos quieren agendar"
+                }
+              }
+            }
+          }
+        },
+        "es-MX" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld invitado nuevo quiere agendar"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld invitados nuevos quieren agendar"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld nouvel invité veut réserver"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld nouveaux invités veulent réserver"
+                }
+              }
+            }
+          }
+        },
+        "hi" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld नया मेहमान बुकिंग करना चाहता है"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld नए मेहमान बुकिंग करना चाहते हैं"
+                }
+              }
+            }
+          }
+        },
+        "id" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld tamu baru ingin memesan"
+                }
+              }
+            }
+          }
+        },
+        "it" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld nuovo ospite vuole prenotare"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld nuovi ospiti vogliono prenotare"
+                }
+              }
+            }
+          }
+        },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld convidado novo quer agendar"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld convidados novos querem agendar"
+                }
+              }
+            }
+          }
+        },
+        "pt-PT" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld novo convidado quer marcar"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld novos convidados querem marcar"
+                }
+              }
+            }
+          }
+        },
+        "tr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld yeni misafir randevu istiyor"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld yeni misafir randevu istiyor"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "home.heldClients.title.patient" : {
+      "comment" : "Home card title (D61). New clients who booked online are waiting for her approval because her 10 free client registrations are used and she has no plan. %lld is how many new clients (1 or more; plural variants). Never a client name. One line if possible, at most 2 lines of about 32 characters. Uses the generic client noun of each language (de: Person/Personen). Variant for ClientTerm.patient (what she calls the people she serves). de: one is \"neue Person\" (die Person, docs/07 §4.3), several are the chosen plural noun.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld مرضى جدد يرغبون في الحجز"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld مريضًا جديدًا يرغبون في الحجز"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "مريض جديد يرغب في الحجز"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld مريض جديد يرغبون في الحجز"
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "مريضان جديدان يرغبان في الحجز"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "لا مرضى جدد يرغبون في الحجز"
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld neue Person möchte buchen"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld neue Patienten möchten buchen"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld new patient wants to book"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld new patients want to book"
+                }
+              }
+            }
+          }
+        },
+        "en-GB" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld new patient wants to book"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld new patients want to book"
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld paciente nuevo pide cita"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld pacientes nuevos piden cita"
+                }
+              }
+            }
+          }
+        },
+        "es-419" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld paciente nuevo quiere agendar"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld pacientes nuevos quieren agendar"
+                }
+              }
+            }
+          }
+        },
+        "es-MX" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld paciente nuevo quiere agendar"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld pacientes nuevos quieren agendar"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld nouveau patient veut réserver"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld nouveaux patients veulent réserver"
+                }
+              }
+            }
+          }
+        },
+        "hi" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld नया मरीज़ बुकिंग करना चाहता है"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld नए मरीज़ बुकिंग करना चाहते हैं"
+                }
+              }
+            }
+          }
+        },
+        "id" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld pasien baru ingin memesan"
+                }
+              }
+            }
+          }
+        },
+        "it" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld nuovo paziente vuole prenotare"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld nuovi pazienti vogliono prenotare"
+                }
+              }
+            }
+          }
+        },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld paciente novo quer agendar"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld pacientes novos querem agendar"
+                }
+              }
+            }
+          }
+        },
+        "pt-PT" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld novo paciente quer marcar"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld novos pacientes querem marcar"
+                }
+              }
+            }
+          }
+        },
+        "tr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld yeni hasta randevu istiyor"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld yeni hasta randevu istiyor"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "home.heldClients.title.student" : {
+      "comment" : "Home card title (D61). New clients who booked online are waiting for her approval because her 10 free client registrations are used and she has no plan. %lld is how many new clients (1 or more; plural variants). Never a client name. One line if possible, at most 2 lines of about 32 characters. Uses the generic client noun of each language (de: Person/Personen). Variant for ClientTerm.student (what she calls the people she serves). de: one is \"neue Person\" (die Person, docs/07 §4.3), several are the chosen plural noun.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld طلاب جدد يرغبون في الحجز"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld طالبًا جديدًا يرغبون في الحجز"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "طالب جديد يرغب في الحجز"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld طالب جديد يرغبون في الحجز"
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "طالبان جديدان يرغبان في الحجز"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "لا طلاب جدد يرغبون في الحجز"
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld neue Person möchte buchen"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld neue Schüler möchten buchen"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld new student wants to book"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld new students want to book"
+                }
+              }
+            }
+          }
+        },
+        "en-GB" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld new student wants to book"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld new students want to book"
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld alumno nuevo pide cita"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld alumnos nuevos piden cita"
+                }
+              }
+            }
+          }
+        },
+        "es-419" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld alumno nuevo quiere agendar"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld alumnos nuevos quieren agendar"
+                }
+              }
+            }
+          }
+        },
+        "es-MX" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld alumno nuevo quiere agendar"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld alumnos nuevos quieren agendar"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld nouvel élève veut réserver"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld nouveaux élèves veulent réserver"
+                }
+              }
+            }
+          }
+        },
+        "hi" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld नया विद्यार्थी बुकिंग करना चाहता है"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld नए विद्यार्थी बुकिंग करना चाहते हैं"
+                }
+              }
+            }
+          }
+        },
+        "id" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld murid baru ingin memesan"
+                }
+              }
+            }
+          }
+        },
+        "it" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld nuovo allievo vuole prenotare"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld nuovi allievi vogliono prenotare"
+                }
+              }
+            }
+          }
+        },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld aluno novo quer agendar"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld alunos novos querem agendar"
+                }
+              }
+            }
+          }
+        },
+        "pt-PT" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld novo aluno quer marcar"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld novos alunos querem marcar"
+                }
+              }
+            }
+          }
+        },
+        "tr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld yeni öğrenci randevu istiyor"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld yeni öğrenci randevu istiyor"
                 }
               }
             }
@@ -200047,6 +202141,282 @@
         }
       }
     },
+    "plan.registrations.held.guest" : {
+      "comment" : "Plan hero caption next to the empty ring of free registrations (all 10 used, no plan) when new clients who booked online wait for her approval (D61). %1$lld is how many new clients (plural variants), %2$@ the summed price of their visits, already formatted (\"R$ 240\"). EVERY plural variant must contain both %1$lld and %2$@. Must fit at most 2 lines of about 30 characters (the screen must fit an iPhone SE with no scrolling). ar zero/one/two use the label form (عملاء جدد بانتظار الموافقة: %1$lld) so the number still shows; ar joins the price with \"، بقيمة\" instead of \" · \", which next to Arabic-Indic digits reads as a zero; the app isolates %2$@ itself (no bidi marks in the string). Variant for ClientTerm.guest (what she calls the people she serves). de: the catalog's term.guest words, \"neuer Gast\" / \"neue Gäste\" (der Gast is generic for anyone, so no \"Person\" is needed as it is for Patient and Schüler).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld ضيوف جدد بانتظار الموافقة، بقيمة %2$@"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld ضيفًا جديدًا بانتظار الموافقة، بقيمة %2$@"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "ضيوف جدد بانتظار الموافقة: %1$lld، بقيمة %2$@"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld ضيف جديد بانتظار الموافقة، بقيمة %2$@"
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "ضيوف جدد بانتظار الموافقة: %1$lld، بقيمة %2$@"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "ضيوف جدد بانتظار الموافقة: %1$lld، بقيمة %2$@"
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld neuer Gast wartet auf deine Zusage · %2$@"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld neue Gäste warten auf deine Zusage · %2$@"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$lld new guest waiting for approval · %2$@"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$lld new guests waiting for approval · %2$@"
+                }
+              }
+            }
+          }
+        },
+        "en-GB" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld new guest waiting for approval · %2$@"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld new guests waiting for approval · %2$@"
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld invitado nuevo espera tu aprobación · %2$@"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld invitados nuevos esperan tu aprobación · %2$@"
+                }
+              }
+            }
+          }
+        },
+        "es-419" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld invitado nuevo espera tu aprobación · %2$@"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld invitados nuevos esperan tu aprobación · %2$@"
+                }
+              }
+            }
+          }
+        },
+        "es-MX" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld invitado nuevo espera tu aprobación · %2$@"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld invitados nuevos esperan tu aprobación · %2$@"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld nouvel invité attend votre accord · %2$@"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld nouveaux invités attendent votre accord · %2$@"
+                }
+              }
+            }
+          }
+        },
+        "hi" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld नया मेहमान मंज़ूरी के इंतज़ार में · %2$@"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld नए मेहमान मंज़ूरी के इंतज़ार में · %2$@"
+                }
+              }
+            }
+          }
+        },
+        "id" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld tamu baru menunggu persetujuan · %2$@"
+                }
+              }
+            }
+          }
+        },
+        "it" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld nuovo ospite in attesa di approvazione · %2$@"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld nuovi ospiti in attesa di approvazione · %2$@"
+                }
+              }
+            }
+          }
+        },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld convidado novo aguardando aprovação · %2$@"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld convidados novos aguardando aprovação · %2$@"
+                }
+              }
+            }
+          }
+        },
+        "pt-PT" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld novo convidado à espera de aprovação · %2$@"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld novos convidados à espera de aprovação · %2$@"
+                }
+              }
+            }
+          }
+        },
+        "tr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Onay bekleyen %1$lld yeni misafir · %2$@"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Onay bekleyen %1$lld yeni misafir · %2$@"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "plan.registrations.held.noValue" : {
       "comment" : "Same caption as plan.registrations.held when none of the requested services has a price. %lld is how many new clients (plural variants). At most 2 lines of about 30 characters. Same words as plan.registrations.held without the price. ar zero/one/two spell the number in the noun (عميل جديد, عميلان جديدان) and omit %lld.",
       "extractionState" : "manual",
@@ -200316,6 +202686,1386 @@
                 "stringUnit" : {
                   "state" : "needs_review",
                   "value" : "Onay bekleyen %lld yeni müşteri"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "plan.registrations.held.noValue.guest" : {
+      "comment" : "Same caption as plan.registrations.held when none of the requested services has a price. %lld is how many new clients (plural variants). At most 2 lines of about 30 characters. Same words as plan.registrations.held without the price. ar zero/one/two spell the number in the noun (عميل جديد, عميلان جديدان) and omit %lld. Variant for ClientTerm.guest (what she calls the people she serves). de: the catalog's term.guest words, \"neuer Gast\" / \"neue Gäste\" (der Gast is generic for anyone, so no \"Person\" is needed as it is for Patient and Schüler).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld ضيوف جدد بانتظار الموافقة"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld ضيفًا جديدًا بانتظار الموافقة"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "ضيف جديد بانتظار الموافقة"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld ضيف جديد بانتظار الموافقة"
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "ضيفان جديدان بانتظار الموافقة"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "لا ضيوف جدد بانتظار الموافقة"
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld neuer Gast wartet auf deine Zusage"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld neue Gäste warten auf deine Zusage"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld new guest waiting for approval"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld new guests waiting for approval"
+                }
+              }
+            }
+          }
+        },
+        "en-GB" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld new guest waiting for approval"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld new guests waiting for approval"
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld invitado nuevo espera tu aprobación"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld invitados nuevos esperan tu aprobación"
+                }
+              }
+            }
+          }
+        },
+        "es-419" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld invitado nuevo espera tu aprobación"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld invitados nuevos esperan tu aprobación"
+                }
+              }
+            }
+          }
+        },
+        "es-MX" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld invitado nuevo espera tu aprobación"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld invitados nuevos esperan tu aprobación"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld nouvel invité attend votre accord"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld nouveaux invités attendent votre accord"
+                }
+              }
+            }
+          }
+        },
+        "hi" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld नया मेहमान मंज़ूरी के इंतज़ार में"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld नए मेहमान मंज़ूरी के इंतज़ार में"
+                }
+              }
+            }
+          }
+        },
+        "id" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld tamu baru menunggu persetujuan"
+                }
+              }
+            }
+          }
+        },
+        "it" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld nuovo ospite in attesa di approvazione"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld nuovi ospiti in attesa di approvazione"
+                }
+              }
+            }
+          }
+        },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld convidado novo aguardando aprovação"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld convidados novos aguardando aprovação"
+                }
+              }
+            }
+          }
+        },
+        "pt-PT" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld novo convidado à espera de aprovação"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld novos convidados à espera de aprovação"
+                }
+              }
+            }
+          }
+        },
+        "tr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Onay bekleyen %lld yeni misafir"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Onay bekleyen %lld yeni misafir"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "plan.registrations.held.noValue.patient" : {
+      "comment" : "Same caption as plan.registrations.held when none of the requested services has a price. %lld is how many new clients (plural variants). At most 2 lines of about 30 characters. Same words as plan.registrations.held without the price. ar zero/one/two spell the number in the noun (عميل جديد, عميلان جديدان) and omit %lld. Variant for ClientTerm.patient (what she calls the people she serves). de: one is \"neue Person\" (die Person, docs/07 §4.3), several are the chosen plural noun.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld مرضى جدد بانتظار الموافقة"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld مريضًا جديدًا بانتظار الموافقة"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "مريض جديد بانتظار الموافقة"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld مريض جديد بانتظار الموافقة"
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "مريضان جديدان بانتظار الموافقة"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "لا مرضى جدد بانتظار الموافقة"
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld neue Person wartet auf deine Zusage"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld neue Patienten warten auf deine Zusage"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld new patient waiting for approval"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld new patients waiting for approval"
+                }
+              }
+            }
+          }
+        },
+        "en-GB" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld new patient waiting for approval"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld new patients waiting for approval"
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld paciente nuevo espera tu aprobación"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld pacientes nuevos esperan tu aprobación"
+                }
+              }
+            }
+          }
+        },
+        "es-419" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld paciente nuevo espera tu aprobación"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld pacientes nuevos esperan tu aprobación"
+                }
+              }
+            }
+          }
+        },
+        "es-MX" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld paciente nuevo espera tu aprobación"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld pacientes nuevos esperan tu aprobación"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld nouveau patient attend votre accord"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld nouveaux patients attendent votre accord"
+                }
+              }
+            }
+          }
+        },
+        "hi" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld नया मरीज़ मंज़ूरी के इंतज़ार में"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld नए मरीज़ मंज़ूरी के इंतज़ार में"
+                }
+              }
+            }
+          }
+        },
+        "id" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld pasien baru menunggu persetujuan"
+                }
+              }
+            }
+          }
+        },
+        "it" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld nuovo paziente in attesa di approvazione"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld nuovi pazienti in attesa di approvazione"
+                }
+              }
+            }
+          }
+        },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld paciente novo aguardando aprovação"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld pacientes novos aguardando aprovação"
+                }
+              }
+            }
+          }
+        },
+        "pt-PT" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld novo paciente à espera de aprovação"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld novos pacientes à espera de aprovação"
+                }
+              }
+            }
+          }
+        },
+        "tr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Onay bekleyen %lld yeni hasta"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Onay bekleyen %lld yeni hasta"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "plan.registrations.held.noValue.student" : {
+      "comment" : "Same caption as plan.registrations.held when none of the requested services has a price. %lld is how many new clients (plural variants). At most 2 lines of about 30 characters. Same words as plan.registrations.held without the price. ar zero/one/two spell the number in the noun (عميل جديد, عميلان جديدان) and omit %lld. Variant for ClientTerm.student (what she calls the people she serves). de: one is \"neue Person\" (die Person, docs/07 §4.3), several are the chosen plural noun.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld طلاب جدد بانتظار الموافقة"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld طالبًا جديدًا بانتظار الموافقة"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "طالب جديد بانتظار الموافقة"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld طالب جديد بانتظار الموافقة"
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "طالبان جديدان بانتظار الموافقة"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "لا طلاب جدد بانتظار الموافقة"
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld neue Person wartet auf deine Zusage"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld neue Schüler warten auf deine Zusage"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld new student waiting for approval"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld new students waiting for approval"
+                }
+              }
+            }
+          }
+        },
+        "en-GB" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld new student waiting for approval"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld new students waiting for approval"
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld alumno nuevo espera tu aprobación"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld alumnos nuevos esperan tu aprobación"
+                }
+              }
+            }
+          }
+        },
+        "es-419" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld alumno nuevo espera tu aprobación"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld alumnos nuevos esperan tu aprobación"
+                }
+              }
+            }
+          }
+        },
+        "es-MX" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld alumno nuevo espera tu aprobación"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld alumnos nuevos esperan tu aprobación"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld nouvel élève attend votre accord"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld nouveaux élèves attendent votre accord"
+                }
+              }
+            }
+          }
+        },
+        "hi" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld नया विद्यार्थी मंज़ूरी के इंतज़ार में"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld नए विद्यार्थी मंज़ूरी के इंतज़ार में"
+                }
+              }
+            }
+          }
+        },
+        "id" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld murid baru menunggu persetujuan"
+                }
+              }
+            }
+          }
+        },
+        "it" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld nuovo allievo in attesa di approvazione"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld nuovi allievi in attesa di approvazione"
+                }
+              }
+            }
+          }
+        },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld aluno novo aguardando aprovação"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld alunos novos aguardando aprovação"
+                }
+              }
+            }
+          }
+        },
+        "pt-PT" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld novo aluno à espera de aprovação"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld novos alunos à espera de aprovação"
+                }
+              }
+            }
+          }
+        },
+        "tr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Onay bekleyen %lld yeni öğrenci"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Onay bekleyen %lld yeni öğrenci"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "plan.registrations.held.patient" : {
+      "comment" : "Plan hero caption next to the empty ring of free registrations (all 10 used, no plan) when new clients who booked online wait for her approval (D61). %1$lld is how many new clients (plural variants), %2$@ the summed price of their visits, already formatted (\"R$ 240\"). EVERY plural variant must contain both %1$lld and %2$@. Must fit at most 2 lines of about 30 characters (the screen must fit an iPhone SE with no scrolling). ar zero/one/two use the label form (عملاء جدد بانتظار الموافقة: %1$lld) so the number still shows; ar joins the price with \"، بقيمة\" instead of \" · \", which next to Arabic-Indic digits reads as a zero; the app isolates %2$@ itself (no bidi marks in the string). Variant for ClientTerm.patient (what she calls the people she serves). de: one is \"neue Person\" (die Person, docs/07 §4.3), several are the chosen plural noun.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld مرضى جدد بانتظار الموافقة، بقيمة %2$@"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld مريضًا جديدًا بانتظار الموافقة، بقيمة %2$@"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "مرضى جدد بانتظار الموافقة: %1$lld، بقيمة %2$@"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld مريض جديد بانتظار الموافقة، بقيمة %2$@"
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "مرضى جدد بانتظار الموافقة: %1$lld، بقيمة %2$@"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "مرضى جدد بانتظار الموافقة: %1$lld، بقيمة %2$@"
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld neue Person wartet auf deine Zusage · %2$@"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld neue Patienten warten auf deine Zusage · %2$@"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$lld new patient waiting for approval · %2$@"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$lld new patients waiting for approval · %2$@"
+                }
+              }
+            }
+          }
+        },
+        "en-GB" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld new patient waiting for approval · %2$@"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld new patients waiting for approval · %2$@"
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld paciente nuevo espera tu aprobación · %2$@"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld pacientes nuevos esperan tu aprobación · %2$@"
+                }
+              }
+            }
+          }
+        },
+        "es-419" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld paciente nuevo espera tu aprobación · %2$@"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld pacientes nuevos esperan tu aprobación · %2$@"
+                }
+              }
+            }
+          }
+        },
+        "es-MX" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld paciente nuevo espera tu aprobación · %2$@"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld pacientes nuevos esperan tu aprobación · %2$@"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld nouveau patient attend votre accord · %2$@"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld nouveaux patients attendent votre accord · %2$@"
+                }
+              }
+            }
+          }
+        },
+        "hi" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld नया मरीज़ मंज़ूरी के इंतज़ार में · %2$@"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld नए मरीज़ मंज़ूरी के इंतज़ार में · %2$@"
+                }
+              }
+            }
+          }
+        },
+        "id" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld pasien baru menunggu persetujuan · %2$@"
+                }
+              }
+            }
+          }
+        },
+        "it" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld nuovo paziente in attesa di approvazione · %2$@"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld nuovi pazienti in attesa di approvazione · %2$@"
+                }
+              }
+            }
+          }
+        },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld paciente novo aguardando aprovação · %2$@"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld pacientes novos aguardando aprovação · %2$@"
+                }
+              }
+            }
+          }
+        },
+        "pt-PT" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld novo paciente à espera de aprovação · %2$@"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld novos pacientes à espera de aprovação · %2$@"
+                }
+              }
+            }
+          }
+        },
+        "tr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Onay bekleyen %1$lld yeni hasta · %2$@"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Onay bekleyen %1$lld yeni hasta · %2$@"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "plan.registrations.held.student" : {
+      "comment" : "Plan hero caption next to the empty ring of free registrations (all 10 used, no plan) when new clients who booked online wait for her approval (D61). %1$lld is how many new clients (plural variants), %2$@ the summed price of their visits, already formatted (\"R$ 240\"). EVERY plural variant must contain both %1$lld and %2$@. Must fit at most 2 lines of about 30 characters (the screen must fit an iPhone SE with no scrolling). ar zero/one/two use the label form (عملاء جدد بانتظار الموافقة: %1$lld) so the number still shows; ar joins the price with \"، بقيمة\" instead of \" · \", which next to Arabic-Indic digits reads as a zero; the app isolates %2$@ itself (no bidi marks in the string). Variant for ClientTerm.student (what she calls the people she serves). de: one is \"neue Person\" (die Person, docs/07 §4.3), several are the chosen plural noun.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld طلاب جدد بانتظار الموافقة، بقيمة %2$@"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld طالبًا جديدًا بانتظار الموافقة، بقيمة %2$@"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "طلاب جدد بانتظار الموافقة: %1$lld، بقيمة %2$@"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld طالب جديد بانتظار الموافقة، بقيمة %2$@"
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "طلاب جدد بانتظار الموافقة: %1$lld، بقيمة %2$@"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "طلاب جدد بانتظار الموافقة: %1$lld، بقيمة %2$@"
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld neue Person wartet auf deine Zusage · %2$@"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld neue Schüler warten auf deine Zusage · %2$@"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$lld new student waiting for approval · %2$@"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$lld new students waiting for approval · %2$@"
+                }
+              }
+            }
+          }
+        },
+        "en-GB" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld new student waiting for approval · %2$@"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld new students waiting for approval · %2$@"
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld alumno nuevo espera tu aprobación · %2$@"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld alumnos nuevos esperan tu aprobación · %2$@"
+                }
+              }
+            }
+          }
+        },
+        "es-419" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld alumno nuevo espera tu aprobación · %2$@"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld alumnos nuevos esperan tu aprobación · %2$@"
+                }
+              }
+            }
+          }
+        },
+        "es-MX" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld alumno nuevo espera tu aprobación · %2$@"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld alumnos nuevos esperan tu aprobación · %2$@"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld nouvel élève attend votre accord · %2$@"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld nouveaux élèves attendent votre accord · %2$@"
+                }
+              }
+            }
+          }
+        },
+        "hi" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld नया विद्यार्थी मंज़ूरी के इंतज़ार में · %2$@"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld नए विद्यार्थी मंज़ूरी के इंतज़ार में · %2$@"
+                }
+              }
+            }
+          }
+        },
+        "id" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld murid baru menunggu persetujuan · %2$@"
+                }
+              }
+            }
+          }
+        },
+        "it" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld nuovo allievo in attesa di approvazione · %2$@"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld nuovi allievi in attesa di approvazione · %2$@"
+                }
+              }
+            }
+          }
+        },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld aluno novo aguardando aprovação · %2$@"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld alunos novos aguardando aprovação · %2$@"
+                }
+              }
+            }
+          }
+        },
+        "pt-PT" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld novo aluno à espera de aprovação · %2$@"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld novos alunos à espera de aprovação · %2$@"
+                }
+              }
+            }
+          }
+        },
+        "tr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Onay bekleyen %1$lld yeni öğrenci · %2$@"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Onay bekleyen %1$lld yeni öğrenci · %2$@"
                 }
               }
             }

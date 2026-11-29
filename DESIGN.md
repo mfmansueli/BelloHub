@@ -1950,7 +1950,12 @@ states, Personalization has an empty line per list and an error alert for a dupl
   Plan), then See requests (`.belloTertiary`: the one request, or Alerts) and Not now (`.belloTertiary`) side by side
   under it (stacked when a label does not fit). Not now keeps it away until a request that was not there arrives; the used-up card does not step in. The
   count and the sum come from one pure rule (`HeldNewClients`); never a client's name. Same card surface and text
-  tokens as the registration card (`ink` / `ink2` on `belloCard`), so no new contrast pair.
+  tokens as the registration card (`ink` / `ink2` on `belloCard`), so no new contrast pair. The words use her own
+  term (`ClientTerm`: one key per term, `HeldClientsTexts`, like Plan's caption and the 2.10 plan notice); See
+  request is singular when it opens the one request. The text buttons' row ends the card with
+  `.textButtonsAtCardEnd()`, which gives back the empty half of their 56 pt targets so the space under the last
+  words matches the card's top inset. Prices in Arabic keep a Latin symbol in its order ("R$ ٢٤٠", never "$R"):
+  `Formatters.money` isolates it left to right, and the booking site's `Formatter.money` does the same.
 - **Check-ins (FT-10)**: Mark as handled asks first (confirmation dialog): Keep in the record, Delete without keeping
   (destructive) or Cancel; with no client, Delete. Kept, the check-in is listed in the record's History
   (`ClientCheckinsCard`, `clientRecord.history.checkins`) with its date, feeling and the client's words; the photo is

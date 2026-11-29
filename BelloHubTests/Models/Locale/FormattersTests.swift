@@ -135,4 +135,24 @@ struct FormattersTests {
 
         #expect(formatters.calendar.firstWeekday == 2)
     }
+
+    // MARK: - Right to left
+
+    @Test("In Arabic a Latin currency symbol reads in its own order beside the number (R$, US$, Rp), never $R",
+          arguments: [("BRL", "R$"), ("USD", "US$"), ("IDR", "IDR")])
+    func latinSymbolKeepsItsOrderInArabic(currency: String, symbol: String) {
+        let formatters = Self.formatters("ar", currency: currency)
+        for price in [formatters.money(240), formatters.moneyTotal(240), formatters.moneyTotal(240.5)] {
+            let line = BidiVisualOrder.rightToLeftLine("مواعيد بقيمة \(BidiIsolate.wrap(price)) بانتظار موافقتك")
+            #expect(line.contains(symbol), "\(line)")
+            #expect(!line.contains("$R") && !line.contains("$SU"), "\(line)")
+        }
+    }
+
+    @Test("A symbol with no Latin letters and left-to-right languages are left as Foundation writes them")
+    func symbolIsolationOnlyWhereNeeded() {
+        let riyal = Decimal(250).formatted(Decimal.FormatStyle.Currency(code: "SAR").locale(Locale(identifier: "ar")))
+        #expect(Self.formatters("ar", currency: "SAR").money(250) == riyal)
+        #expect(!Self.formatters("pt_BR").money(240).unicodeScalars.contains("\u{2066}"))
+    }
 }

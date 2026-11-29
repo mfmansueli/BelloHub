@@ -14,6 +14,8 @@ struct PlanHero: View {
     let allowance: PlanAllowance?
     /// A small iPhone: no "Bello Hub Pro" line, a smaller title and a tighter inset (`PlanLayout`).
     let density: PlanLayout.Density
+    /// What she calls the people she serves, for the held caption (`HeldClientsTexts`).
+    var term = ClientTerm.client
 
     @Environment(\.locale) private var locale
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -54,7 +56,7 @@ struct PlanHero: View {
             Text(title).font(PlanLayout.titleFont(density, accessibilitySize: isLarge)).foregroundStyle(HeroPalette.ink)
                 .fixedSize(horizontal: false, vertical: true)
             if let allowance {
-                Text(allowance.captionText(locale: locale).localized(in: locale))
+                Text(allowance.captionText(locale: locale, term: term).localized(in: locale))
                     .font(Typography.metaStrong).foregroundStyle(HeroPalette.ink)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("plan.registrations")

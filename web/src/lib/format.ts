@@ -2,7 +2,8 @@
 // (docs/07-LOCALIZATION.md sections 2.4 and 7). Dates and times use the reader's language in the PROFESSIONAL's
 // time zone; money uses the business currency; the week start and the clock follow the business region (D25).
 
-import type { LocaleId } from './locales';
+import { isolateLtr } from './bidi';
+import { directionOf, type LocaleId } from './locales';
 import { instantFromZoned, parseDateKey, regionClock, type DateKey, type RegionClock } from './datetime';
 
 export interface FormatContext {
@@ -178,12 +179,18 @@ export class Formatter {
   /** `R$70`, `R$70,50`, `€14,99`: whole amounts have no decimals, like the prototype. */
   money(amount: number, currency: string = this.context.currency): string {
     const whole = Number.isInteger(amount);
-    return new Intl.NumberFormat(this.tag, {
+    const parts = new Intl.NumberFormat(this.tag, {
       style: 'currency',
       currency,
       minimumFractionDigits: whole ? 0 : 2,
       maximumFractionDigits: whole ? 0 : 2,
-    }).format(amount);
+    }).formatToParts(amount);
+    // In Arabic a symbol in Latin letters ("R$", "US$") follows the number inside the right-to-left run, which
+    // reverses it to "$R"; it is isolated as left-to-right, the same rule as the app's Formatters.money.
+    const rtl = directionOf(this.context.localeId) === 'rtl';
+    return parts
+      .map((part) => (rtl && part.type === 'currency' && /[A-Za-z]/.test(part.value) ? isolateLtr(part.value) : part.value))
+      .join('');
   }
 
   /** `0:24`, with the digits of the language. */

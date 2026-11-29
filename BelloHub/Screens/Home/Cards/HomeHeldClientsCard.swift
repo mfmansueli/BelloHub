@@ -11,6 +11,8 @@ import SwiftUI
 /// now", which puts it away until a new request is held. Never a client's name: the count and the sum only.
 struct HomeHeldClientsCard: View {
     let held: HeldNewClients
+    /// What she calls the people she serves (`HeldClientsTexts`).
+    var term = ClientTerm.client
     let onSeePlans: () -> Void
     let onSeeRequests: () -> Void
     let onDismiss: () -> Void
@@ -40,13 +42,14 @@ struct HomeHeldClientsCard: View {
                 .buttonStyle(.belloSecondary)
                 .accessibilityIdentifier("home.heldClientsCard.plansButton")
             FittingRow(fillsWidth: true) {
-                Button(action: onSeeRequests) { Text("home.heldClients.seeRequests").frame(maxWidth: .infinity) }
+                Button(action: onSeeRequests) { Text(seeRequests).frame(maxWidth: .infinity) }
                     .buttonStyle(.belloTertiary)
                     .accessibilityIdentifier("home.heldClientsCard.requestsButton")
                 Button(action: onDismiss) { Text("registration.nudge.notNow").frame(maxWidth: .infinity) }
                     .buttonStyle(.belloTertiary)
                     .accessibilityIdentifier("home.heldClientsCard.dismissButton")
             }
+            .textButtonsAtCardEnd()
         }
         .padding(Spacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -56,20 +59,16 @@ struct HomeHeldClientsCard: View {
     }
 
     private var title: LocalizedStringResource {
-        LocalizedStringResource(
-            "home.heldClients.title", defaultValue: "\(held.count) new clients want to book"
-        ).localized(in: locale)
+        HeldClientsTexts.title(count: held.count, term: term).localized(in: locale)
     }
 
     private var message: LocalizedStringResource {
-        guard let value = held.valueText(locale: locale) else {
-            return LocalizedStringResource("home.heldClients.message").localized(in: locale)
-        }
-        return LocalizedStringResource(
-            "home.heldClients.message.value",
-            defaultValue:
-                "\(value) in visits waiting for your approval. With Bello Hub Pro, you can approve every new client."
-        ).localized(in: locale)
+        HeldClientsTexts.message(value: held.valueText(locale: locale), term: term).localized(in: locale)
+    }
+
+    /// "See request" when it opens the one request, "See requests" when it opens Alerts.
+    private var seeRequests: LocalizedStringResource {
+        HeldClientsTexts.seeRequests(count: held.requestIDs.count).localized(in: locale)
     }
 }
 

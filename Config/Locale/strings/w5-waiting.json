@@ -70,6 +70,171 @@
    }
   ],
   [
+   "home.heldClients.title.patient",
+   "Home card title (D61). New clients who booked online are waiting for her approval because her 10 free client registrations are used and she has no plan. %lld is how many new clients (1 or more; plural variants). Never a client name. One line if possible, at most 2 lines of about 32 characters. Uses the generic client noun of each language (de: Person/Personen). Variant for ClientTerm.patient (what she calls the people she serves). de: one is \"neue Person\" (die Person, docs/07 §4.3), several are the chosen plural noun.",
+   {
+    "one": "%lld new patient wants to book",
+    "other": "%lld new patients want to book"
+   },
+   {
+    "one": "%lld paciente novo quer agendar",
+    "other": "%lld pacientes novos querem agendar"
+   },
+   {
+    "one": "%lld novo paciente quer marcar",
+    "other": "%lld novos pacientes querem marcar"
+   },
+   {
+    "one": "%lld paciente nuevo quiere agendar",
+    "other": "%lld pacientes nuevos quieren agendar"
+   },
+   {
+    "one": "%lld paciente nuevo pide cita",
+    "other": "%lld pacientes nuevos piden cita"
+   },
+   {
+    "one": "%lld nuovo paziente vuole prenotare",
+    "other": "%lld nuovi pazienti vogliono prenotare"
+   },
+   {
+    "one": "%lld nouveau patient veut réserver",
+    "other": "%lld nouveaux patients veulent réserver"
+   },
+   {
+    "one": "%lld neue Person möchte buchen",
+    "other": "%lld neue Patienten möchten buchen"
+   },
+   {
+    "one": "%lld yeni hasta randevu istiyor",
+    "other": "%lld yeni hasta randevu istiyor"
+   },
+   {
+    "other": "%lld pasien baru ingin memesan"
+   },
+   {
+    "one": "%lld नया मरीज़ बुकिंग करना चाहता है",
+    "other": "%lld नए मरीज़ बुकिंग करना चाहते हैं"
+   },
+   {
+    "zero": "لا مرضى جدد يرغبون في الحجز",
+    "one": "مريض جديد يرغب في الحجز",
+    "two": "مريضان جديدان يرغبان في الحجز",
+    "few": "%lld مرضى جدد يرغبون في الحجز",
+    "many": "%lld مريضًا جديدًا يرغبون في الحجز",
+    "other": "%lld مريض جديد يرغبون في الحجز"
+   }
+  ],
+  [
+   "home.heldClients.title.student",
+   "Home card title (D61). New clients who booked online are waiting for her approval because her 10 free client registrations are used and she has no plan. %lld is how many new clients (1 or more; plural variants). Never a client name. One line if possible, at most 2 lines of about 32 characters. Uses the generic client noun of each language (de: Person/Personen). Variant for ClientTerm.student (what she calls the people she serves). de: one is \"neue Person\" (die Person, docs/07 §4.3), several are the chosen plural noun.",
+   {
+    "one": "%lld new student wants to book",
+    "other": "%lld new students want to book"
+   },
+   {
+    "one": "%lld aluno novo quer agendar",
+    "other": "%lld alunos novos querem agendar"
+   },
+   {
+    "one": "%lld novo aluno quer marcar",
+    "other": "%lld novos alunos querem marcar"
+   },
+   {
+    "one": "%lld alumno nuevo quiere agendar",
+    "other": "%lld alumnos nuevos quieren agendar"
+   },
+   {
+    "one": "%lld alumno nuevo pide cita",
+    "other": "%lld alumnos nuevos piden cita"
+   },
+   {
+    "one": "%lld nuovo allievo vuole prenotare",
+    "other": "%lld nuovi allievi vogliono prenotare"
+   },
+   {
+    "one": "%lld nouvel élève veut réserver",
+    "other": "%lld nouveaux élèves veulent réserver"
+   },
+   {
+    "one": "%lld neue Person möchte buchen",
+    "other": "%lld neue Schüler möchten buchen"
+   },
+   {
+    "one": "%lld yeni öğrenci randevu istiyor",
+    "other": "%lld yeni öğrenci randevu istiyor"
+   },
+   {
+    "other": "%lld murid baru ingin memesan"
+   },
+   {
+    "one": "%lld नया विद्यार्थी बुकिंग करना चाहता है",
+    "other": "%lld नए विद्यार्थी बुकिंग करना चाहते हैं"
+   },
+   {
+    "zero": "لا طلاب جدد يرغبون في الحجز",
+    "one": "طالب جديد يرغب في الحجز",
+    "two": "طالبان جديدان يرغبان في الحجز",
+    "few": "%lld طلاب جدد يرغبون في الحجز",
+    "many": "%lld طالبًا جديدًا يرغبون في الحجز",
+    "other": "%lld طالب جديد يرغبون في الحجز"
+   }
+  ],
+  [
+   "home.heldClients.title.guest",
+   "Home card title (D61). New clients who booked online are waiting for her approval because her 10 free client registrations are used and she has no plan. %lld is how many new clients (1 or more; plural variants). Never a client name. One line if possible, at most 2 lines of about 32 characters. Uses the generic client noun of each language (de: Person/Personen). Variant for ClientTerm.guest (what she calls the people she serves). de: the catalog's term.guest words, \"neuer Gast\" / \"neue Gäste\" (der Gast is generic for anyone, so no \"Person\" is needed as it is for Patient and Schüler).",
+   {
+    "one": "%lld new guest wants to book",
+    "other": "%lld new guests want to book"
+   },
+   {
+    "one": "%lld convidado novo quer agendar",
+    "other": "%lld convidados novos querem agendar"
+   },
+   {
+    "one": "%lld novo convidado quer marcar",
+    "other": "%lld novos convidados querem marcar"
+   },
+   {
+    "one": "%lld invitado nuevo quiere agendar",
+    "other": "%lld invitados nuevos quieren agendar"
+   },
+   {
+    "one": "%lld invitado nuevo pide cita",
+    "other": "%lld invitados nuevos piden cita"
+   },
+   {
+    "one": "%lld nuovo ospite vuole prenotare",
+    "other": "%lld nuovi ospiti vogliono prenotare"
+   },
+   {
+    "one": "%lld nouvel invité veut réserver",
+    "other": "%lld nouveaux invités veulent réserver"
+   },
+   {
+    "one": "%lld neuer Gast möchte buchen",
+    "other": "%lld neue Gäste möchten buchen"
+   },
+   {
+    "one": "%lld yeni misafir randevu istiyor",
+    "other": "%lld yeni misafir randevu istiyor"
+   },
+   {
+    "other": "%lld tamu baru ingin memesan"
+   },
+   {
+    "one": "%lld नया मेहमान बुकिंग करना चाहता है",
+    "other": "%lld नए मेहमान बुकिंग करना चाहते हैं"
+   },
+   {
+    "zero": "لا ضيوف جدد يرغبون في الحجز",
+    "one": "ضيف جديد يرغب في الحجز",
+    "two": "ضيفان جديدان يرغبان في الحجز",
+    "few": "%lld ضيوف جدد يرغبون في الحجز",
+    "many": "%lld ضيفًا جديدًا يرغبون في الحجز",
+    "other": "%lld ضيف جديد يرغبون في الحجز"
+   }
+  ],
+  [
    "home.heldClients.message.value",
    "Home card text under home.heldClients.title. %@ is the summed price of the waiting visits in her currency, already formatted (\"R$ 240\", \"€85\"). Count-neutral (the title carries the count; it must read right for 1 client or several). Motivates the subscription without urgency or countdown. Bello Hub Pro is the product name, keep it. The second sentence speaks of every new client (true of the plan), so it reads right for one or several. The app isolates %@ itself (BidiIsolate.wrap), so a Latin price keeps its order in RTL; no marks in the strings.",
    "%@ in visits waiting for your approval. With Bello Hub Pro, you can approve every new client.",
@@ -84,6 +249,54 @@
    "Ada kunjungan senilai %@ yang menunggu persetujuanmu. Dengan Bello Hub Pro kamu bisa menyetujui semua klien baru.",
    "%@ की बुकिंग आपकी मंज़ूरी का इंतज़ार कर रही है। Bello Hub Pro के साथ आप सभी नए क्लाइंट मंज़ूर कर सकते हैं।",
    "مواعيد بقيمة %@ بانتظار موافقتك. مع Bello Hub Pro يمكنك الموافقة على كل العملاء الجدد."
+  ],
+  [
+   "home.heldClients.message.value.patient",
+   "Home card text under home.heldClients.title. %@ is the summed price of the waiting visits in her currency, already formatted (\"R$ 240\", \"€85\"). Count-neutral (the title carries the count; it must read right for 1 client or several). Motivates the subscription without urgency or countdown. Bello Hub Pro is the product name, keep it. The second sentence speaks of every new client (true of the plan), so it reads right for one or several. The app isolates %@ itself (BidiIsolate.wrap), so a Latin price keeps its order in RTL; no marks in the strings. Variant for ClientTerm.patient (what she calls the people she serves). de: the chosen plural noun.",
+   "%@ in visits waiting for your approval. With Bello Hub Pro, you can approve every new patient.",
+   "%@ em atendimentos aguardando sua aprovação. Com o Bello Hub Pro, você aprova todos os pacientes novos.",
+   "%@ em marcações à espera da sua aprovação. Com o Bello Hub Pro, aprova todos os novos pacientes.",
+   "%@ en citas esperando tu aprobación. Con Bello Hub Pro puedes aprobar a todos los pacientes nuevos.",
+   "%@ en citas a la espera de tu aprobación. Con Bello Hub Pro puedes aprobar a todos los pacientes nuevos.",
+   "%@ di appuntamenti in attesa della tua approvazione. Con Bello Hub Pro puoi approvare tutti i nuovi pazienti.",
+   "%@ de rendez-vous en attente de votre accord. Avec Bello Hub Pro, vous pouvez accepter tous vos nouveaux patients.",
+   "Termine im Wert von %@ warten auf deine Zusage. Mit Bello Hub Pro kannst du alle neuen Patienten annehmen.",
+   "Onayınızı bekleyen %@ tutarında randevu var. Bello Hub Pro ile tüm yeni hastaları onaylayabilirsiniz.",
+   "Ada kunjungan senilai %@ yang menunggu persetujuanmu. Dengan Bello Hub Pro kamu bisa menyetujui semua pasien baru.",
+   "%@ की बुकिंग आपकी मंज़ूरी का इंतज़ार कर रही है। Bello Hub Pro के साथ आप सभी नए मरीज़ मंज़ूर कर सकते हैं।",
+   "مواعيد بقيمة %@ بانتظار موافقتك. مع Bello Hub Pro يمكنك الموافقة على كل المرضى الجدد."
+  ],
+  [
+   "home.heldClients.message.value.student",
+   "Home card text under home.heldClients.title. %@ is the summed price of the waiting visits in her currency, already formatted (\"R$ 240\", \"€85\"). Count-neutral (the title carries the count; it must read right for 1 client or several). Motivates the subscription without urgency or countdown. Bello Hub Pro is the product name, keep it. The second sentence speaks of every new client (true of the plan), so it reads right for one or several. The app isolates %@ itself (BidiIsolate.wrap), so a Latin price keeps its order in RTL; no marks in the strings. Variant for ClientTerm.student (what she calls the people she serves). de: the chosen plural noun.",
+   "%@ in visits waiting for your approval. With Bello Hub Pro, you can approve every new student.",
+   "%@ em atendimentos aguardando sua aprovação. Com o Bello Hub Pro, você aprova todos os alunos novos.",
+   "%@ em marcações à espera da sua aprovação. Com o Bello Hub Pro, aprova todos os novos alunos.",
+   "%@ en citas esperando tu aprobación. Con Bello Hub Pro puedes aprobar a todos los alumnos nuevos.",
+   "%@ en citas a la espera de tu aprobación. Con Bello Hub Pro puedes aprobar a todos los alumnos nuevos.",
+   "%@ di appuntamenti in attesa della tua approvazione. Con Bello Hub Pro puoi approvare tutti i nuovi allievi.",
+   "%@ de rendez-vous en attente de votre accord. Avec Bello Hub Pro, vous pouvez accepter tous vos nouveaux élèves.",
+   "Termine im Wert von %@ warten auf deine Zusage. Mit Bello Hub Pro kannst du alle neuen Schüler annehmen.",
+   "Onayınızı bekleyen %@ tutarında randevu var. Bello Hub Pro ile tüm yeni öğrencileri onaylayabilirsiniz.",
+   "Ada kunjungan senilai %@ yang menunggu persetujuanmu. Dengan Bello Hub Pro kamu bisa menyetujui semua murid baru.",
+   "%@ की बुकिंग आपकी मंज़ूरी का इंतज़ार कर रही है। Bello Hub Pro के साथ आप सभी नए विद्यार्थी मंज़ूर कर सकते हैं।",
+   "مواعيد بقيمة %@ بانتظار موافقتك. مع Bello Hub Pro يمكنك الموافقة على كل الطلاب الجدد."
+  ],
+  [
+   "home.heldClients.message.value.guest",
+   "Home card text under home.heldClients.title. %@ is the summed price of the waiting visits in her currency, already formatted (\"R$ 240\", \"€85\"). Count-neutral (the title carries the count; it must read right for 1 client or several). Motivates the subscription without urgency or countdown. Bello Hub Pro is the product name, keep it. The second sentence speaks of every new client (true of the plan), so it reads right for one or several. The app isolates %@ itself (BidiIsolate.wrap), so a Latin price keeps its order in RTL; no marks in the strings. Variant for ClientTerm.guest (what she calls the people she serves). de: the chosen plural noun.",
+   "%@ in visits waiting for your approval. With Bello Hub Pro, you can approve every new guest.",
+   "%@ em atendimentos aguardando sua aprovação. Com o Bello Hub Pro, você aprova todos os convidados novos.",
+   "%@ em marcações à espera da sua aprovação. Com o Bello Hub Pro, aprova todos os novos convidados.",
+   "%@ en citas esperando tu aprobación. Con Bello Hub Pro puedes aprobar a todos los invitados nuevos.",
+   "%@ en citas a la espera de tu aprobación. Con Bello Hub Pro puedes aprobar a todos los invitados nuevos.",
+   "%@ di appuntamenti in attesa della tua approvazione. Con Bello Hub Pro puoi approvare tutti i nuovi ospiti.",
+   "%@ de rendez-vous en attente de votre accord. Avec Bello Hub Pro, vous pouvez accepter tous vos nouveaux invités.",
+   "Termine im Wert von %@ warten auf deine Zusage. Mit Bello Hub Pro kannst du alle neuen Gäste annehmen.",
+   "Onayınızı bekleyen %@ tutarında randevu var. Bello Hub Pro ile tüm yeni misafirleri onaylayabilirsiniz.",
+   "Ada kunjungan senilai %@ yang menunggu persetujuanmu. Dengan Bello Hub Pro kamu bisa menyetujui semua tamu baru.",
+   "%@ की बुकिंग आपकी मंज़ूरी का इंतज़ार कर रही है। Bello Hub Pro के साथ आप सभी नए मेहमान मंज़ूर कर सकते हैं।",
+   "مواعيد بقيمة %@ بانتظار موافقتك. مع Bello Hub Pro يمكنك الموافقة على كل الضيوف الجدد."
   ],
   [
    "home.heldClients.message",
@@ -102,20 +315,107 @@
    "بانتظار موافقتك. مع Bello Hub Pro يمكنك الموافقة على كل العملاء الجدد."
   ],
   [
+   "home.heldClients.message.patient",
+   "Home card text under home.heldClients.title when none of the requested services has a price. Count-neutral (1 client or several). Bello Hub Pro is the product name. Same second sentence as home.heldClients.message.value. Variant for ClientTerm.patient (what she calls the people she serves). de: the chosen plural noun.",
+   "Waiting for your approval. With Bello Hub Pro, you can approve every new patient.",
+   "Aguardando sua aprovação. Com o Bello Hub Pro, você aprova todos os pacientes novos.",
+   "À espera da sua aprovação. Com o Bello Hub Pro, aprova todos os novos pacientes.",
+   "Esperando tu aprobación. Con Bello Hub Pro puedes aprobar a todos los pacientes nuevos.",
+   "A la espera de tu aprobación. Con Bello Hub Pro puedes aprobar a todos los pacientes nuevos.",
+   "In attesa della tua approvazione. Con Bello Hub Pro puoi approvare tutti i nuovi pazienti.",
+   "En attente de votre accord. Avec Bello Hub Pro, vous pouvez accepter tous vos nouveaux patients.",
+   "Deine Zusage steht noch aus. Mit Bello Hub Pro kannst du alle neuen Patienten annehmen.",
+   "Onayınızı bekliyor. Bello Hub Pro ile tüm yeni hastaları onaylayabilirsiniz.",
+   "Menunggu persetujuanmu. Dengan Bello Hub Pro kamu bisa menyetujui semua pasien baru.",
+   "आपकी मंज़ूरी का इंतज़ार है। Bello Hub Pro के साथ आप सभी नए मरीज़ मंज़ूर कर सकते हैं।",
+   "بانتظار موافقتك. مع Bello Hub Pro يمكنك الموافقة على كل المرضى الجدد."
+  ],
+  [
+   "home.heldClients.message.student",
+   "Home card text under home.heldClients.title when none of the requested services has a price. Count-neutral (1 client or several). Bello Hub Pro is the product name. Same second sentence as home.heldClients.message.value. Variant for ClientTerm.student (what she calls the people she serves). de: the chosen plural noun.",
+   "Waiting for your approval. With Bello Hub Pro, you can approve every new student.",
+   "Aguardando sua aprovação. Com o Bello Hub Pro, você aprova todos os alunos novos.",
+   "À espera da sua aprovação. Com o Bello Hub Pro, aprova todos os novos alunos.",
+   "Esperando tu aprobación. Con Bello Hub Pro puedes aprobar a todos los alumnos nuevos.",
+   "A la espera de tu aprobación. Con Bello Hub Pro puedes aprobar a todos los alumnos nuevos.",
+   "In attesa della tua approvazione. Con Bello Hub Pro puoi approvare tutti i nuovi allievi.",
+   "En attente de votre accord. Avec Bello Hub Pro, vous pouvez accepter tous vos nouveaux élèves.",
+   "Deine Zusage steht noch aus. Mit Bello Hub Pro kannst du alle neuen Schüler annehmen.",
+   "Onayınızı bekliyor. Bello Hub Pro ile tüm yeni öğrencileri onaylayabilirsiniz.",
+   "Menunggu persetujuanmu. Dengan Bello Hub Pro kamu bisa menyetujui semua murid baru.",
+   "आपकी मंज़ूरी का इंतज़ार है। Bello Hub Pro के साथ आप सभी नए विद्यार्थी मंज़ूर कर सकते हैं।",
+   "بانتظار موافقتك. مع Bello Hub Pro يمكنك الموافقة على كل الطلاب الجدد."
+  ],
+  [
+   "home.heldClients.message.guest",
+   "Home card text under home.heldClients.title when none of the requested services has a price. Count-neutral (1 client or several). Bello Hub Pro is the product name. Same second sentence as home.heldClients.message.value. Variant for ClientTerm.guest (what she calls the people she serves). de: the chosen plural noun.",
+   "Waiting for your approval. With Bello Hub Pro, you can approve every new guest.",
+   "Aguardando sua aprovação. Com o Bello Hub Pro, você aprova todos os convidados novos.",
+   "À espera da sua aprovação. Com o Bello Hub Pro, aprova todos os novos convidados.",
+   "Esperando tu aprobación. Con Bello Hub Pro puedes aprobar a todos los invitados nuevos.",
+   "A la espera de tu aprobación. Con Bello Hub Pro puedes aprobar a todos los invitados nuevos.",
+   "In attesa della tua approvazione. Con Bello Hub Pro puoi approvare tutti i nuovi ospiti.",
+   "En attente de votre accord. Avec Bello Hub Pro, vous pouvez accepter tous vos nouveaux invités.",
+   "Deine Zusage steht noch aus. Mit Bello Hub Pro kannst du alle neuen Gäste annehmen.",
+   "Onayınızı bekliyor. Bello Hub Pro ile tüm yeni misafirleri onaylayabilirsiniz.",
+   "Menunggu persetujuanmu. Dengan Bello Hub Pro kamu bisa menyetujui semua tamu baru.",
+   "आपकी मंज़ूरी का इंतज़ार है। Bello Hub Pro के साथ आप सभी नए मेहमान मंज़ूर कर सकते हैं।",
+   "بانتظار موافقتك. مع Bello Hub Pro يمكنك الموافقة على كل الضيوف الجدد."
+  ],
+  [
    "home.heldClients.seeRequests",
-   "Home card secondary button: opens the waiting booking requests (the one request, or the Alerts list). Short, at most about 14 characters.",
-   "See requests",
-   "Ver pedidos",
-   "Ver pedidos",
-   "Ver solicitudes",
-   "Ver solicitudes",
-   "Vedi richieste",
-   "Voir les demandes",
-   "Anfragen ansehen",
-   "Talepleri gör",
-   "Lihat permintaan",
-   "अनुरोध देखें",
-   "عرض الطلبات"
+   "Home card secondary button: opens the waiting booking requests (the one request, or the Alerts list). %lld is how many requests wait (1 or more); it only picks the singular or the plural and is never shown, so no form contains it. Same for every ClientTerm. Short, at most about 14 characters.",
+   {
+    "one": "See request",
+    "other": "See requests"
+   },
+   {
+    "one": "Ver pedido",
+    "other": "Ver pedidos"
+   },
+   {
+    "one": "Ver pedido",
+    "other": "Ver pedidos"
+   },
+   {
+    "one": "Ver solicitud",
+    "other": "Ver solicitudes"
+   },
+   {
+    "one": "Ver solicitud",
+    "other": "Ver solicitudes"
+   },
+   {
+    "one": "Vedi richiesta",
+    "other": "Vedi richieste"
+   },
+   {
+    "one": "Voir la demande",
+    "other": "Voir les demandes"
+   },
+   {
+    "one": "Anfrage ansehen",
+    "other": "Anfragen ansehen"
+   },
+   {
+    "one": "Talebi gör",
+    "other": "Talepleri gör"
+   },
+   {
+    "other": "Lihat permintaan"
+   },
+   {
+    "one": "अनुरोध देखें",
+    "other": "अनुरोध देखें"
+   },
+   {
+    "zero": "عرض الطلبات",
+    "one": "عرض الطلب",
+    "two": "عرض الطلبين",
+    "few": "عرض الطلبات",
+    "many": "عرض الطلبات",
+    "other": "عرض الطلبات"
+   }
   ],
   [
    "plan.registrations.held",
@@ -173,6 +473,171 @@
    }
   ],
   [
+   "plan.registrations.held.patient",
+   "Plan hero caption next to the empty ring of free registrations (all 10 used, no plan) when new clients who booked online wait for her approval (D61). %1$lld is how many new clients (plural variants), %2$@ the summed price of their visits, already formatted (\"R$ 240\"). EVERY plural variant must contain both %1$lld and %2$@. Must fit at most 2 lines of about 30 characters (the screen must fit an iPhone SE with no scrolling). ar zero/one/two use the label form (عملاء جدد بانتظار الموافقة: %1$lld) so the number still shows; ar joins the price with \"، بقيمة\" instead of \" · \", which next to Arabic-Indic digits reads as a zero; the app isolates %2$@ itself (no bidi marks in the string). Variant for ClientTerm.patient (what she calls the people she serves). de: one is \"neue Person\" (die Person, docs/07 §4.3), several are the chosen plural noun.",
+   {
+    "one": "%1$lld new patient waiting for approval · %2$@",
+    "other": "%1$lld new patients waiting for approval · %2$@"
+   },
+   {
+    "one": "%1$lld paciente novo aguardando aprovação · %2$@",
+    "other": "%1$lld pacientes novos aguardando aprovação · %2$@"
+   },
+   {
+    "one": "%1$lld novo paciente à espera de aprovação · %2$@",
+    "other": "%1$lld novos pacientes à espera de aprovação · %2$@"
+   },
+   {
+    "one": "%1$lld paciente nuevo espera tu aprobación · %2$@",
+    "other": "%1$lld pacientes nuevos esperan tu aprobación · %2$@"
+   },
+   {
+    "one": "%1$lld paciente nuevo espera tu aprobación · %2$@",
+    "other": "%1$lld pacientes nuevos esperan tu aprobación · %2$@"
+   },
+   {
+    "one": "%1$lld nuovo paziente in attesa di approvazione · %2$@",
+    "other": "%1$lld nuovi pazienti in attesa di approvazione · %2$@"
+   },
+   {
+    "one": "%1$lld nouveau patient attend votre accord · %2$@",
+    "other": "%1$lld nouveaux patients attendent votre accord · %2$@"
+   },
+   {
+    "one": "%1$lld neue Person wartet auf deine Zusage · %2$@",
+    "other": "%1$lld neue Patienten warten auf deine Zusage · %2$@"
+   },
+   {
+    "one": "Onay bekleyen %1$lld yeni hasta · %2$@",
+    "other": "Onay bekleyen %1$lld yeni hasta · %2$@"
+   },
+   {
+    "other": "%1$lld pasien baru menunggu persetujuan · %2$@"
+   },
+   {
+    "one": "%1$lld नया मरीज़ मंज़ूरी के इंतज़ार में · %2$@",
+    "other": "%1$lld नए मरीज़ मंज़ूरी के इंतज़ार में · %2$@"
+   },
+   {
+    "zero": "مرضى جدد بانتظار الموافقة: %1$lld، بقيمة %2$@",
+    "one": "مرضى جدد بانتظار الموافقة: %1$lld، بقيمة %2$@",
+    "two": "مرضى جدد بانتظار الموافقة: %1$lld، بقيمة %2$@",
+    "few": "%1$lld مرضى جدد بانتظار الموافقة، بقيمة %2$@",
+    "many": "%1$lld مريضًا جديدًا بانتظار الموافقة، بقيمة %2$@",
+    "other": "%1$lld مريض جديد بانتظار الموافقة، بقيمة %2$@"
+   }
+  ],
+  [
+   "plan.registrations.held.student",
+   "Plan hero caption next to the empty ring of free registrations (all 10 used, no plan) when new clients who booked online wait for her approval (D61). %1$lld is how many new clients (plural variants), %2$@ the summed price of their visits, already formatted (\"R$ 240\"). EVERY plural variant must contain both %1$lld and %2$@. Must fit at most 2 lines of about 30 characters (the screen must fit an iPhone SE with no scrolling). ar zero/one/two use the label form (عملاء جدد بانتظار الموافقة: %1$lld) so the number still shows; ar joins the price with \"، بقيمة\" instead of \" · \", which next to Arabic-Indic digits reads as a zero; the app isolates %2$@ itself (no bidi marks in the string). Variant for ClientTerm.student (what she calls the people she serves). de: one is \"neue Person\" (die Person, docs/07 §4.3), several are the chosen plural noun.",
+   {
+    "one": "%1$lld new student waiting for approval · %2$@",
+    "other": "%1$lld new students waiting for approval · %2$@"
+   },
+   {
+    "one": "%1$lld aluno novo aguardando aprovação · %2$@",
+    "other": "%1$lld alunos novos aguardando aprovação · %2$@"
+   },
+   {
+    "one": "%1$lld novo aluno à espera de aprovação · %2$@",
+    "other": "%1$lld novos alunos à espera de aprovação · %2$@"
+   },
+   {
+    "one": "%1$lld alumno nuevo espera tu aprobación · %2$@",
+    "other": "%1$lld alumnos nuevos esperan tu aprobación · %2$@"
+   },
+   {
+    "one": "%1$lld alumno nuevo espera tu aprobación · %2$@",
+    "other": "%1$lld alumnos nuevos esperan tu aprobación · %2$@"
+   },
+   {
+    "one": "%1$lld nuovo allievo in attesa di approvazione · %2$@",
+    "other": "%1$lld nuovi allievi in attesa di approvazione · %2$@"
+   },
+   {
+    "one": "%1$lld nouvel élève attend votre accord · %2$@",
+    "other": "%1$lld nouveaux élèves attendent votre accord · %2$@"
+   },
+   {
+    "one": "%1$lld neue Person wartet auf deine Zusage · %2$@",
+    "other": "%1$lld neue Schüler warten auf deine Zusage · %2$@"
+   },
+   {
+    "one": "Onay bekleyen %1$lld yeni öğrenci · %2$@",
+    "other": "Onay bekleyen %1$lld yeni öğrenci · %2$@"
+   },
+   {
+    "other": "%1$lld murid baru menunggu persetujuan · %2$@"
+   },
+   {
+    "one": "%1$lld नया विद्यार्थी मंज़ूरी के इंतज़ार में · %2$@",
+    "other": "%1$lld नए विद्यार्थी मंज़ूरी के इंतज़ार में · %2$@"
+   },
+   {
+    "zero": "طلاب جدد بانتظار الموافقة: %1$lld، بقيمة %2$@",
+    "one": "طلاب جدد بانتظار الموافقة: %1$lld، بقيمة %2$@",
+    "two": "طلاب جدد بانتظار الموافقة: %1$lld، بقيمة %2$@",
+    "few": "%1$lld طلاب جدد بانتظار الموافقة، بقيمة %2$@",
+    "many": "%1$lld طالبًا جديدًا بانتظار الموافقة، بقيمة %2$@",
+    "other": "%1$lld طالب جديد بانتظار الموافقة، بقيمة %2$@"
+   }
+  ],
+  [
+   "plan.registrations.held.guest",
+   "Plan hero caption next to the empty ring of free registrations (all 10 used, no plan) when new clients who booked online wait for her approval (D61). %1$lld is how many new clients (plural variants), %2$@ the summed price of their visits, already formatted (\"R$ 240\"). EVERY plural variant must contain both %1$lld and %2$@. Must fit at most 2 lines of about 30 characters (the screen must fit an iPhone SE with no scrolling). ar zero/one/two use the label form (عملاء جدد بانتظار الموافقة: %1$lld) so the number still shows; ar joins the price with \"، بقيمة\" instead of \" · \", which next to Arabic-Indic digits reads as a zero; the app isolates %2$@ itself (no bidi marks in the string). Variant for ClientTerm.guest (what she calls the people she serves). de: the catalog's term.guest words, \"neuer Gast\" / \"neue Gäste\" (der Gast is generic for anyone, so no \"Person\" is needed as it is for Patient and Schüler).",
+   {
+    "one": "%1$lld new guest waiting for approval · %2$@",
+    "other": "%1$lld new guests waiting for approval · %2$@"
+   },
+   {
+    "one": "%1$lld convidado novo aguardando aprovação · %2$@",
+    "other": "%1$lld convidados novos aguardando aprovação · %2$@"
+   },
+   {
+    "one": "%1$lld novo convidado à espera de aprovação · %2$@",
+    "other": "%1$lld novos convidados à espera de aprovação · %2$@"
+   },
+   {
+    "one": "%1$lld invitado nuevo espera tu aprobación · %2$@",
+    "other": "%1$lld invitados nuevos esperan tu aprobación · %2$@"
+   },
+   {
+    "one": "%1$lld invitado nuevo espera tu aprobación · %2$@",
+    "other": "%1$lld invitados nuevos esperan tu aprobación · %2$@"
+   },
+   {
+    "one": "%1$lld nuovo ospite in attesa di approvazione · %2$@",
+    "other": "%1$lld nuovi ospiti in attesa di approvazione · %2$@"
+   },
+   {
+    "one": "%1$lld nouvel invité attend votre accord · %2$@",
+    "other": "%1$lld nouveaux invités attendent votre accord · %2$@"
+   },
+   {
+    "one": "%1$lld neuer Gast wartet auf deine Zusage · %2$@",
+    "other": "%1$lld neue Gäste warten auf deine Zusage · %2$@"
+   },
+   {
+    "one": "Onay bekleyen %1$lld yeni misafir · %2$@",
+    "other": "Onay bekleyen %1$lld yeni misafir · %2$@"
+   },
+   {
+    "other": "%1$lld tamu baru menunggu persetujuan · %2$@"
+   },
+   {
+    "one": "%1$lld नया मेहमान मंज़ूरी के इंतज़ार में · %2$@",
+    "other": "%1$lld नए मेहमान मंज़ूरी के इंतज़ार में · %2$@"
+   },
+   {
+    "zero": "ضيوف جدد بانتظار الموافقة: %1$lld، بقيمة %2$@",
+    "one": "ضيوف جدد بانتظار الموافقة: %1$lld، بقيمة %2$@",
+    "two": "ضيوف جدد بانتظار الموافقة: %1$lld، بقيمة %2$@",
+    "few": "%1$lld ضيوف جدد بانتظار الموافقة، بقيمة %2$@",
+    "many": "%1$lld ضيفًا جديدًا بانتظار الموافقة، بقيمة %2$@",
+    "other": "%1$lld ضيف جديد بانتظار الموافقة، بقيمة %2$@"
+   }
+  ],
+  [
    "plan.registrations.held.noValue",
    "Same caption as plan.registrations.held when none of the requested services has a price. %lld is how many new clients (plural variants). At most 2 lines of about 30 characters. Same words as plan.registrations.held without the price. ar zero/one/two spell the number in the noun (عميل جديد, عميلان جديدان) and omit %lld.",
    {
@@ -226,6 +691,267 @@
     "many": "%lld عميلًا جديدًا بانتظار الموافقة",
     "other": "%lld عميل جديد بانتظار الموافقة"
    }
+  ],
+  [
+   "plan.registrations.held.noValue.patient",
+   "Same caption as plan.registrations.held when none of the requested services has a price. %lld is how many new clients (plural variants). At most 2 lines of about 30 characters. Same words as plan.registrations.held without the price. ar zero/one/two spell the number in the noun (عميل جديد, عميلان جديدان) and omit %lld. Variant for ClientTerm.patient (what she calls the people she serves). de: one is \"neue Person\" (die Person, docs/07 §4.3), several are the chosen plural noun.",
+   {
+    "one": "%lld new patient waiting for approval",
+    "other": "%lld new patients waiting for approval"
+   },
+   {
+    "one": "%lld paciente novo aguardando aprovação",
+    "other": "%lld pacientes novos aguardando aprovação"
+   },
+   {
+    "one": "%lld novo paciente à espera de aprovação",
+    "other": "%lld novos pacientes à espera de aprovação"
+   },
+   {
+    "one": "%lld paciente nuevo espera tu aprobación",
+    "other": "%lld pacientes nuevos esperan tu aprobación"
+   },
+   {
+    "one": "%lld paciente nuevo espera tu aprobación",
+    "other": "%lld pacientes nuevos esperan tu aprobación"
+   },
+   {
+    "one": "%lld nuovo paziente in attesa di approvazione",
+    "other": "%lld nuovi pazienti in attesa di approvazione"
+   },
+   {
+    "one": "%lld nouveau patient attend votre accord",
+    "other": "%lld nouveaux patients attendent votre accord"
+   },
+   {
+    "one": "%lld neue Person wartet auf deine Zusage",
+    "other": "%lld neue Patienten warten auf deine Zusage"
+   },
+   {
+    "one": "Onay bekleyen %lld yeni hasta",
+    "other": "Onay bekleyen %lld yeni hasta"
+   },
+   {
+    "other": "%lld pasien baru menunggu persetujuan"
+   },
+   {
+    "one": "%lld नया मरीज़ मंज़ूरी के इंतज़ार में",
+    "other": "%lld नए मरीज़ मंज़ूरी के इंतज़ार में"
+   },
+   {
+    "zero": "لا مرضى جدد بانتظار الموافقة",
+    "one": "مريض جديد بانتظار الموافقة",
+    "two": "مريضان جديدان بانتظار الموافقة",
+    "few": "%lld مرضى جدد بانتظار الموافقة",
+    "many": "%lld مريضًا جديدًا بانتظار الموافقة",
+    "other": "%lld مريض جديد بانتظار الموافقة"
+   }
+  ],
+  [
+   "plan.registrations.held.noValue.student",
+   "Same caption as plan.registrations.held when none of the requested services has a price. %lld is how many new clients (plural variants). At most 2 lines of about 30 characters. Same words as plan.registrations.held without the price. ar zero/one/two spell the number in the noun (عميل جديد, عميلان جديدان) and omit %lld. Variant for ClientTerm.student (what she calls the people she serves). de: one is \"neue Person\" (die Person, docs/07 §4.3), several are the chosen plural noun.",
+   {
+    "one": "%lld new student waiting for approval",
+    "other": "%lld new students waiting for approval"
+   },
+   {
+    "one": "%lld aluno novo aguardando aprovação",
+    "other": "%lld alunos novos aguardando aprovação"
+   },
+   {
+    "one": "%lld novo aluno à espera de aprovação",
+    "other": "%lld novos alunos à espera de aprovação"
+   },
+   {
+    "one": "%lld alumno nuevo espera tu aprobación",
+    "other": "%lld alumnos nuevos esperan tu aprobación"
+   },
+   {
+    "one": "%lld alumno nuevo espera tu aprobación",
+    "other": "%lld alumnos nuevos esperan tu aprobación"
+   },
+   {
+    "one": "%lld nuovo allievo in attesa di approvazione",
+    "other": "%lld nuovi allievi in attesa di approvazione"
+   },
+   {
+    "one": "%lld nouvel élève attend votre accord",
+    "other": "%lld nouveaux élèves attendent votre accord"
+   },
+   {
+    "one": "%lld neue Person wartet auf deine Zusage",
+    "other": "%lld neue Schüler warten auf deine Zusage"
+   },
+   {
+    "one": "Onay bekleyen %lld yeni öğrenci",
+    "other": "Onay bekleyen %lld yeni öğrenci"
+   },
+   {
+    "other": "%lld murid baru menunggu persetujuan"
+   },
+   {
+    "one": "%lld नया विद्यार्थी मंज़ूरी के इंतज़ार में",
+    "other": "%lld नए विद्यार्थी मंज़ूरी के इंतज़ार में"
+   },
+   {
+    "zero": "لا طلاب جدد بانتظار الموافقة",
+    "one": "طالب جديد بانتظار الموافقة",
+    "two": "طالبان جديدان بانتظار الموافقة",
+    "few": "%lld طلاب جدد بانتظار الموافقة",
+    "many": "%lld طالبًا جديدًا بانتظار الموافقة",
+    "other": "%lld طالب جديد بانتظار الموافقة"
+   }
+  ],
+  [
+   "plan.registrations.held.noValue.guest",
+   "Same caption as plan.registrations.held when none of the requested services has a price. %lld is how many new clients (plural variants). At most 2 lines of about 30 characters. Same words as plan.registrations.held without the price. ar zero/one/two spell the number in the noun (عميل جديد, عميلان جديدان) and omit %lld. Variant for ClientTerm.guest (what she calls the people she serves). de: the catalog's term.guest words, \"neuer Gast\" / \"neue Gäste\" (der Gast is generic for anyone, so no \"Person\" is needed as it is for Patient and Schüler).",
+   {
+    "one": "%lld new guest waiting for approval",
+    "other": "%lld new guests waiting for approval"
+   },
+   {
+    "one": "%lld convidado novo aguardando aprovação",
+    "other": "%lld convidados novos aguardando aprovação"
+   },
+   {
+    "one": "%lld novo convidado à espera de aprovação",
+    "other": "%lld novos convidados à espera de aprovação"
+   },
+   {
+    "one": "%lld invitado nuevo espera tu aprobación",
+    "other": "%lld invitados nuevos esperan tu aprobación"
+   },
+   {
+    "one": "%lld invitado nuevo espera tu aprobación",
+    "other": "%lld invitados nuevos esperan tu aprobación"
+   },
+   {
+    "one": "%lld nuovo ospite in attesa di approvazione",
+    "other": "%lld nuovi ospiti in attesa di approvazione"
+   },
+   {
+    "one": "%lld nouvel invité attend votre accord",
+    "other": "%lld nouveaux invités attendent votre accord"
+   },
+   {
+    "one": "%lld neuer Gast wartet auf deine Zusage",
+    "other": "%lld neue Gäste warten auf deine Zusage"
+   },
+   {
+    "one": "Onay bekleyen %lld yeni misafir",
+    "other": "Onay bekleyen %lld yeni misafir"
+   },
+   {
+    "other": "%lld tamu baru menunggu persetujuan"
+   },
+   {
+    "one": "%lld नया मेहमान मंज़ूरी के इंतज़ार में",
+    "other": "%lld नए मेहमान मंज़ूरी के इंतज़ार में"
+   },
+   {
+    "zero": "لا ضيوف جدد بانتظار الموافقة",
+    "one": "ضيف جديد بانتظار الموافقة",
+    "two": "ضيفان جديدان بانتظار الموافقة",
+    "few": "%lld ضيوف جدد بانتظار الموافقة",
+    "many": "%lld ضيفًا جديدًا بانتظار الموافقة",
+    "other": "%lld ضيف جديد بانتظار الموافقة"
+   }
+  ],
+  [
+   "bookingRequest.reason.planNeeded.title.patient",
+   "2.10 notice title (D61): a new client asks online after the first 10 free clients, and she has no Bello Hub Pro plan. Approve opens the plan. Variant for ClientTerm.patient (what she calls the people she serves). de: the chosen plural noun (the client base says Registrierungen).",
+   "Your first 10 patients were free",
+   "Seus 10 primeiros pacientes foram grátis",
+   "Os seus primeiros 10 pacientes foram gratuitos",
+   "Tus primeros 10 pacientes fueron gratis",
+   "Tus primeros 10 pacientes fueron gratuitos",
+   "I tuoi primi 10 pazienti erano gratuiti",
+   "Vos 10 premiers patients étaient gratuits",
+   "Deine ersten 10 Patienten waren kostenlos",
+   "İlk 10 hastanız ücretsizdi",
+   "10 pasien pertamamu gratis",
+   "आपके पहले 10 मरीज़ मुफ़्त थे",
+   "كان أول 10 مرضى مجانًا"
+  ],
+  [
+   "bookingRequest.reason.planNeeded.title.student",
+   "2.10 notice title (D61): a new client asks online after the first 10 free clients, and she has no Bello Hub Pro plan. Approve opens the plan. Variant for ClientTerm.student (what she calls the people she serves). de: the chosen plural noun (the client base says Registrierungen).",
+   "Your first 10 students were free",
+   "Seus 10 primeiros alunos foram grátis",
+   "Os seus primeiros 10 alunos foram gratuitos",
+   "Tus primeros 10 alumnos fueron gratis",
+   "Tus primeros 10 alumnos fueron gratuitos",
+   "I tuoi primi 10 allievi erano gratuiti",
+   "Vos 10 premiers élèves étaient gratuits",
+   "Deine ersten 10 Schüler waren kostenlos",
+   "İlk 10 öğrenciniz ücretsizdi",
+   "10 murid pertamamu gratis",
+   "आपके पहले 10 विद्यार्थी मुफ़्त थे",
+   "كان أول 10 طلاب مجانًا"
+  ],
+  [
+   "bookingRequest.reason.planNeeded.title.guest",
+   "2.10 notice title (D61): a new client asks online after the first 10 free clients, and she has no Bello Hub Pro plan. Approve opens the plan. Variant for ClientTerm.guest (what she calls the people she serves). de: the chosen plural noun (the client base says Registrierungen).",
+   "Your first 10 guests were free",
+   "Seus 10 primeiros convidados foram grátis",
+   "Os seus primeiros 10 convidados foram gratuitos",
+   "Tus primeros 10 invitados fueron gratis",
+   "Tus primeros 10 invitados fueron gratuitos",
+   "I tuoi primi 10 ospiti erano gratuiti",
+   "Vos 10 premiers invités étaient gratuits",
+   "Deine ersten 10 Gäste waren kostenlos",
+   "İlk 10 misafiriniz ücretsizdi",
+   "10 tamu pertamamu gratis",
+   "आपके पहले 10 मेहमान मुफ़्त थे",
+   "كان أول 10 ضيوف مجانًا"
+  ],
+  [
+   "bookingRequest.reason.planNeeded.message.patient",
+   "2.10 notice under bookingRequest.reason.planNeeded.title (D61). %@ is the client's name. 'Approve' must match the bookingRequest.approve button. Approve opens the plan; once she subscribes, the approval goes out by itself (the notice says so, so she knows there is no second step). Variant for ClientTerm.patient (what she calls the people she serves). de: the chosen plural noun.",
+   "With Bello Hub Pro you can accept %@ and every new patient. Approve opens the plan; once you subscribe, it's approved.",
+   "Com o Bello Hub Pro você aceita %@ e todos os novos pacientes. Aprovar abre o plano: ao assinar, o pedido é aprovado.",
+   "Com o Bello Hub Pro pode aceitar %@ e todos os novos pacientes. Aprovar abre o plano: ao subscrever, o pedido fica aprovado.",
+   "Con Bello Hub Pro puedes aceptar a %@ y a todos los pacientes nuevos. Aprobar abre el plan: al suscribirte, la solicitud queda aprobada.",
+   "Con Bello Hub Pro puedes aceptar a %@ y a todos los pacientes nuevos. Aprobar abre el plan: al suscribirte, la solicitud queda aprobada.",
+   "Con Bello Hub Pro puoi accettare %@ e tutti i nuovi pazienti. Approva apre il piano: appena ti abboni, la richiesta viene approvata.",
+   "Avec Bello Hub Pro, vous pouvez accepter %@ et tous vos nouveaux patients. Accepter ouvre l’abonnement : dès qu’il est actif, la demande est acceptée.",
+   "Mit Bello Hub Pro kannst du %@ und alle weiteren neuen Patienten annehmen. Zusagen öffnet das Abo; sobald es aktiv ist, wird die Anfrage angenommen.",
+   "Bello Hub Pro ile %@ ve tüm yeni hastaları kabul edebilirsiniz. Onayla planı açar; abone olduğunuzda talep onaylanır.",
+   "Dengan Bello Hub Pro kamu bisa menerima %@ dan semua pasien baru. Setujui membuka paketnya; begitu kamu berlangganan, permintaannya disetujui.",
+   "Bello Hub Pro के साथ आप %@ और सभी नए मरीज़ स्वीकार कर सकते हैं। ‘मंज़ूर करें’ से प्लान खुलता है; सदस्यता लेते ही अनुरोध मंज़ूर हो जाएगा।",
+   "مع Bello Hub Pro يمكنك قبول %@ وكل المرضى الجدد. يفتح زر «موافقة» صفحة الاشتراك، وبمجرد الاشتراك تتم الموافقة على الطلب."
+  ],
+  [
+   "bookingRequest.reason.planNeeded.message.student",
+   "2.10 notice under bookingRequest.reason.planNeeded.title (D61). %@ is the client's name. 'Approve' must match the bookingRequest.approve button. Approve opens the plan; once she subscribes, the approval goes out by itself (the notice says so, so she knows there is no second step). Variant for ClientTerm.student (what she calls the people she serves). de: the chosen plural noun.",
+   "With Bello Hub Pro you can accept %@ and every new student. Approve opens the plan; once you subscribe, it's approved.",
+   "Com o Bello Hub Pro você aceita %@ e todos os novos alunos. Aprovar abre o plano: ao assinar, o pedido é aprovado.",
+   "Com o Bello Hub Pro pode aceitar %@ e todos os novos alunos. Aprovar abre o plano: ao subscrever, o pedido fica aprovado.",
+   "Con Bello Hub Pro puedes aceptar a %@ y a todos los alumnos nuevos. Aprobar abre el plan: al suscribirte, la solicitud queda aprobada.",
+   "Con Bello Hub Pro puedes aceptar a %@ y a todos los alumnos nuevos. Aprobar abre el plan: al suscribirte, la solicitud queda aprobada.",
+   "Con Bello Hub Pro puoi accettare %@ e tutti i nuovi allievi. Approva apre il piano: appena ti abboni, la richiesta viene approvata.",
+   "Avec Bello Hub Pro, vous pouvez accepter %@ et tous vos nouveaux élèves. Accepter ouvre l’abonnement : dès qu’il est actif, la demande est acceptée.",
+   "Mit Bello Hub Pro kannst du %@ und alle weiteren neuen Schüler annehmen. Zusagen öffnet das Abo; sobald es aktiv ist, wird die Anfrage angenommen.",
+   "Bello Hub Pro ile %@ ve tüm yeni öğrencileri kabul edebilirsiniz. Onayla planı açar; abone olduğunuzda talep onaylanır.",
+   "Dengan Bello Hub Pro kamu bisa menerima %@ dan semua murid baru. Setujui membuka paketnya; begitu kamu berlangganan, permintaannya disetujui.",
+   "Bello Hub Pro के साथ आप %@ और सभी नए विद्यार्थी स्वीकार कर सकते हैं। ‘मंज़ूर करें’ से प्लान खुलता है; सदस्यता लेते ही अनुरोध मंज़ूर हो जाएगा।",
+   "مع Bello Hub Pro يمكنك قبول %@ وكل الطلاب الجدد. يفتح زر «موافقة» صفحة الاشتراك، وبمجرد الاشتراك تتم الموافقة على الطلب."
+  ],
+  [
+   "bookingRequest.reason.planNeeded.message.guest",
+   "2.10 notice under bookingRequest.reason.planNeeded.title (D61). %@ is the client's name. 'Approve' must match the bookingRequest.approve button. Approve opens the plan; once she subscribes, the approval goes out by itself (the notice says so, so she knows there is no second step). Variant for ClientTerm.guest (what she calls the people she serves). de: the chosen plural noun.",
+   "With Bello Hub Pro you can accept %@ and every new guest. Approve opens the plan; once you subscribe, it's approved.",
+   "Com o Bello Hub Pro você aceita %@ e todos os novos convidados. Aprovar abre o plano: ao assinar, o pedido é aprovado.",
+   "Com o Bello Hub Pro pode aceitar %@ e todos os novos convidados. Aprovar abre o plano: ao subscrever, o pedido fica aprovado.",
+   "Con Bello Hub Pro puedes aceptar a %@ y a todos los invitados nuevos. Aprobar abre el plan: al suscribirte, la solicitud queda aprobada.",
+   "Con Bello Hub Pro puedes aceptar a %@ y a todos los invitados nuevos. Aprobar abre el plan: al suscribirte, la solicitud queda aprobada.",
+   "Con Bello Hub Pro puoi accettare %@ e tutti i nuovi ospiti. Approva apre il piano: appena ti abboni, la richiesta viene approvata.",
+   "Avec Bello Hub Pro, vous pouvez accepter %@ et tous vos nouveaux invités. Accepter ouvre l’abonnement : dès qu’il est actif, la demande est acceptée.",
+   "Mit Bello Hub Pro kannst du %@ und alle weiteren neuen Gäste annehmen. Zusagen öffnet das Abo; sobald es aktiv ist, wird die Anfrage angenommen.",
+   "Bello Hub Pro ile %@ ve tüm yeni misafirleri kabul edebilirsiniz. Onayla planı açar; abone olduğunuzda talep onaylanır.",
+   "Dengan Bello Hub Pro kamu bisa menerima %@ dan semua tamu baru. Setujui membuka paketnya; begitu kamu berlangganan, permintaannya disetujui.",
+   "Bello Hub Pro के साथ आप %@ और सभी नए मेहमान स्वीकार कर सकते हैं। ‘मंज़ूर करें’ से प्लान खुलता है; सदस्यता लेते ही अनुरोध मंज़ूर हो जाएगा।",
+   "مع Bello Hub Pro يمكنك قبول %@ وكل الضيوف الجدد. يفتح زر «موافقة» صفحة الاشتراك، وبمجرد الاشتراك تتم الموافقة على الطلب."
   ]
  ]
 }

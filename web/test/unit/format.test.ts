@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
+import { LRI, PDI, stripIsolates } from '../../src/lib/bidi';
 import { Formatter, intlTag, type FormatContext } from '../../src/lib/format';
 import { LOCALE_IDS, type LocaleId } from '../../src/lib/locales';
 
@@ -23,8 +24,8 @@ describe('Formatter, every localization', () => {
       expect(f.longDate(INSTANT)).toBe(
         new Intl.DateTimeFormat(tag, { timeZone: 'America/Sao_Paulo', weekday: 'long', month: 'long', day: 'numeric' }).format(INSTANT),
       );
-      expect(f.money(120)).toBe(new Intl.NumberFormat(tag, { style: 'currency', currency: 'BRL', minimumFractionDigits: 0, maximumFractionDigits: 0 }).format(120));
-      expect(f.money(70.5)).toBe(new Intl.NumberFormat(tag, { style: 'currency', currency: 'BRL', minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(70.5));
+      expect(stripIsolates(f.money(120))).toBe(new Intl.NumberFormat(tag, { style: 'currency', currency: 'BRL', minimumFractionDigits: 0, maximumFractionDigits: 0 }).format(120));
+      expect(stripIsolates(f.money(70.5))).toBe(new Intl.NumberFormat(tag, { style: 'currency', currency: 'BRL', minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(70.5));
       expect(f.minutes(90)).toBe(new Intl.NumberFormat(tag, { style: 'unit', unit: 'minute', unitDisplay: 'short' }).format(90));
       expect(f.list(['A', 'B', 'C'])).toBe(new Intl.ListFormat(tag, { style: 'long', type: 'conjunction' }).format(['A', 'B', 'C']));
       expect(f.weekdayHeaders(0)).toHaveLength(7);
@@ -33,6 +34,13 @@ describe('Formatter, every localization', () => {
 });
 
 describe('Formatter, hand-verified quirks', () => {
+  it('isolates a Latin currency symbol in Arabic so it never reads $R; other languages and symbols stay as Intl writes them', () => {
+    expect(new Formatter(context('ar')).money(240)).toContain(LRI + 'R$' + PDI);
+    expect(new Formatter(context('ar', { currency: 'USD' })).money(240)).toContain(LRI + 'US$' + PDI);
+    expect(new Formatter(context('ar', { currency: 'EUR' })).money(240)).not.toContain(LRI);
+    expect(new Formatter(context('pt-BR')).money(240)).not.toContain(LRI);
+  });
+
   it('shows the business clock, not the device clock: 15:00 for São Paulo whatever the reader language', () => {
     expect(new Formatter(context('en')).time(INSTANT)).toBe('15:00');
     expect(new Formatter(context('pt-BR')).time(INSTANT)).toBe('15:00');

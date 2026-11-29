@@ -20,7 +20,8 @@ struct PlanView: View {
 
     var body: some View {
         PlanContentView(
-            subscription: subscription, mode: mode, registrations: registration?.usage, held: held, toasts: toasts
+            subscription: subscription, mode: mode, registrations: registration?.usage, held: held,
+            term: profile?.clientTerm ?? .client, toasts: toasts
         )
         .task { await registration?.refreshUsage() }
     }

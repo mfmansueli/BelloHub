@@ -78,6 +78,19 @@ struct HomeCardsSnapshotTests {
                     held: Self.held(count: 5, value: nil, context), onSeePlans: {}, onSeeRequests: {}, onDismiss: {}
                 )
             }
+            // A Latin symbol in every language: Arabic once drew "$R" (w5-waiting review).
+            .state("2 patients, Brazilian reais") { _ in
+                HomeHeldClientsCard(
+                    held: HeldNewClients(requestIDs: ["a", "b"], count: 2, value: 12_480, currencyCode: "BRL"),
+                    term: .patient, onSeePlans: {}, onSeeRequests: {}, onDismiss: {}
+                )
+            }
+            .state("1 student, one request") { context in
+                HomeHeldClientsCard(
+                    held: Self.held(count: 1, value: Self.market(context).visit, context), term: .student,
+                    onSeePlans: {}, onSeeRequests: {}, onDismiss: {}
+                )
+            }
             .sweep()
     }
 

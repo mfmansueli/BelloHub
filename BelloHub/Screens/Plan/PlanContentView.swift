@@ -21,14 +21,17 @@ struct PlanContentView: View {
     private let registrations: RegistrationUsage?
     /// New clients who booked online and wait for the plan (D61), for the ring's caption once all are used.
     private let held: HeldNewClients?
+    /// What she calls the people she serves, for the held caption.
+    private let term: ClientTerm
 
     init(
         subscription: SubscriptionService, mode: PlanViewModel.Mode, registrations: RegistrationUsage? = nil,
-        held: HeldNewClients? = nil, toasts: ToastService? = nil
+        held: HeldNewClients? = nil, term: ClientTerm = .client, toasts: ToastService? = nil
     ) {
         _viewModel = State(initialValue: PlanViewModel(subscription: subscription, mode: mode, toasts: toasts))
         self.registrations = registrations
         self.held = held
+        self.term = term
     }
 
     private var density: PlanLayout.Density { PlanLayout.density(visibleHeight: visibleHeight, mode: viewModel.mode) }
@@ -46,7 +49,7 @@ struct PlanContentView: View {
                         allowance: PlanAllowance(
                             usage: registrations, state: viewModel.state, mode: viewModel.mode, held: held
                         ),
-                        density: density
+                        density: density, term: term
                     )
                 }
                 features

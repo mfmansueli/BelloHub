@@ -69,7 +69,7 @@ struct Formatters: Sendable {
 
     /// "R$ 1.234,50": the business currency in the reader's number style.
     func money(_ amount: Decimal) -> String {
-        amount.formatted(Decimal.FormatStyle.Currency(code: currencyCode).locale(locale))
+        isolatingLatinSymbol(amount.formatted(Decimal.FormatStyle.Currency(code: currencyCode).locale(locale)))
     }
 
     /// "R$ 240" for a whole amount, "R$ 240,50" otherwise: a sum shown in a sentence, where ",00" is only noise.
@@ -78,9 +78,24 @@ struct Formatters: Sendable {
         var value = amount
         NSDecimalRound(&rounded, &value, 0, .plain)
         guard rounded == amount else { return money(amount) }
-        return amount.formatted(
+        return isolatingLatinSymbol(amount.formatted(
             Decimal.FormatStyle.Currency(code: currencyCode).precision(.fractionLength(0)).locale(locale)
-        )
+        ))
+    }
+
+    /// In a right-to-left language a currency symbol written in Latin letters ("R$", "US$", "Rp") follows the number
+    /// in the right-to-left run, which reverses its letters and its sign: Arabic showed "$R ٢٤٠" (w5-waiting review).
+    /// The symbol is isolated as left-to-right, so it reads "R$" wherever the price goes (a sentence, a row).
+    private func isolatingLatinSymbol(_ text: String) -> String {
+        guard locale.language.characterDirection == .rightToLeft else { return text }
+        let formatter = NumberFormatter()
+        formatter.locale = locale
+        formatter.numberStyle = .currency
+        formatter.currencyCode = currencyCode
+        let symbol = formatter.currencySymbol ?? ""
+        guard symbol.unicodeScalars.contains(where: { $0.isASCII && $0.properties.isAlphabetic }),
+              text.contains(symbol) else { return text }
+        return text.replacingOccurrences(of: symbol, with: BidiIsolate.wrapLeftToRight(symbol))
     }
 
     /// "Ana, Bia and Carla", with the locale's conjunction and punctuation.
