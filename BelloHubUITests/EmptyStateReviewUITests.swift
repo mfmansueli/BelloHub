@@ -19,6 +19,7 @@ final class EmptyStateReviewUITests: XCTestCase {
     private struct Run {
         let name: String
         let largest: Bool
+        let rightToLeft: Bool
     }
 
     private var folder: URL?
@@ -56,7 +57,7 @@ final class EmptyStateReviewUITests: XCTestCase {
     // MARK: - Screens
 
     private func review(locale: String, theme: String, largest: Bool) {
-        let run = Run(name: "\(locale)-\(theme)\(largest ? "-ax5" : "")", largest: largest)
+        let run = Run(name: "\(locale)-\(theme)\(largest ? "-ax5" : "")", largest: largest, rightToLeft: locale == "ar")
         let app = XCUIApplication.launchedForUITests(
             locale: locale, largestText: largest,
             arguments: ["-uiSeed", "onboarded"] + (theme == "dark" ? ["-uiDark"] : [])
@@ -65,6 +66,7 @@ final class EmptyStateReviewUITests: XCTestCase {
         clients(app, run: run)
         alerts(app, run: run)
         moreScreens(app, run: run)
+        dayOff(app, run: run)
         blockList(app, run: run)
         app.terminate()
     }
@@ -124,8 +126,35 @@ final class EmptyStateReviewUITests: XCTestCase {
         app.goBack()
     }
 
-    private func blockList(_ app: XCUIApplication, run: Run) {
+    /// The Calendar's next day off (the seeds work Monday to Friday): centered in the day's page, under the strip.
+    private func dayOff(_ app: XCUIApplication, run: Run) {
         app.openCalendarTab()
+        let off = SeedWorkingDays.next(working: false).offset
+        for _ in 0..<off { app.swipeCalendar(forward: true, rightToLeft: run.rightToLeft) }
+        let state = app.element("calendar.dayOff")
+        XCTAssertTrue(state.waitToExist(timeout: 8), "\(run.name): no day-off state")
+        _ = waitUntilStill(state)
+        save(app, run, "7-dayoff")
+        let bookAnyway = app.buttons["calendar.dayOff.bookAnyway"]
+        if run.largest {
+            XCTAssertTrue(app.scrollUntilVisible(bookAnyway), "\(run.name): Book anyway cannot be reached")
+            save(app, run, "7-dayoff-scrolled")
+        } else {
+            let page = app.descendants(matching: .any)
+                .matching(NSPredicate(format: "identifier BEGINSWITH 'calendar.page.'"))
+                .allElementsBoundByIndex.first { $0.frame.minX >= 0 && $0.frame.minX < app.frame.width / 2 }
+            let tabs = app.tabBars.firstMatch
+            if let page {
+                assertCentered(
+                    state, top: page.frame.minY, bottom: tabs.exists ? tabs.frame.minY : page.frame.maxY, run: run,
+                    screen: "dayOff"
+                )
+            }
+        }
+        assertFullWidth(bookAnyway, in: app, run: run)
+    }
+
+    private func blockList(_ app: XCUIApplication, run: Run) {
         app.tapButton("calendar.moreMenu")
         app.tapButton("calendar.blockListButton")
         checkState(app, state: "blockList.empty", button: "blockList.emptyAddButton", run: run, name: "6-blocklist")
@@ -159,8 +188,16 @@ final class EmptyStateReviewUITests: XCTestCase {
     ) {
         let bar = app.navigationBars.firstMatch
         let tabs = app.tabBars.firstMatch
-        let top = bar.exists ? bar.frame.maxY : app.frame.minY
-        let bottom = tabs.exists ? tabs.frame.minY : app.frame.maxY
+        assertCentered(
+            block, top: bar.exists ? bar.frame.maxY : app.frame.minY,
+            bottom: tabs.exists ? tabs.frame.minY : app.frame.maxY, run: run, screen: screen, file: file, line: line
+        )
+    }
+
+    private func assertCentered(
+        _ block: XCUIElement, top: CGFloat, bottom: CGFloat, run: Run, screen: String,
+        file: StaticString = #filePath, line: UInt = #line
+    ) {
         let free = bottom - top
         let middle = block.frame.midY
         keepNote(
