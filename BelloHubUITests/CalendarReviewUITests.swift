@@ -63,6 +63,8 @@ final class CalendarReviewUITests: XCTestCase {
                 // The end of the week, scrolled up: the way back to the day view clears the tab bar.
                 app.swipeUp()
                 save(app, "week-end-\(mode)-\(locale)")
+                // Back to the top: at the largest text Day or Week scrolls away with the page.
+                app.swipeDown()
 
                 // Tomorrow Camila comes alone: her block has room for "Remember", the note from her last visit.
                 app.chooseSegment("calendar.modePicker", index: 0)
