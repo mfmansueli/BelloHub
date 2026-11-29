@@ -26,7 +26,10 @@ final class ContactsImportUITests: XCTestCase {
         app.createAccount()
         app.completeSetup()
         XCTAssertTrue(app.staticTexts["onboarding.ready.title"].waitToExist(timeout: 5))
-        app.tapButton("onboarding.ready.importButton")
+        // Ready no longer offers Import (ONB-1): she reaches it from the empty Clients tab.
+        app.tapButton("onboarding.ready.continueButton")
+        app.openClientsTab()
+        app.tapButton("clients.empty.importButton")
         XCTAssertTrue(app.staticTexts["importClients.sources.title"].waitToExist(timeout: 5))
 
         // Cancelling the picker keeps the import open, and the picker opens again.
