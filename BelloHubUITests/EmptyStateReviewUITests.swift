@@ -160,11 +160,16 @@ final class EmptyStateReviewUITests: XCTestCase {
     private func blockList(_ app: XCUIApplication, run: Run) {
         app.tapButton("calendar.moreMenu")
         app.tapButton("calendar.blockListButton")
-        checkState(app, state: "blockList.empty", button: "blockList.emptyAddButton", run: run, name: "6-blocklist")
+        checkState(
+            app, state: "blockList.empty", button: "blockList.emptyAddButton", run: run, name: "6-blocklist",
+            inSheet: true
+        )
     }
 
     /// A state that may not be empty in the seed (a default tag, say): then it is noted, not failed.
-    private func checkState(_ app: XCUIApplication, state identifier: String, button: String, run: Run, name: String) {
+    private func checkState(
+        _ app: XCUIApplication, state identifier: String, button: String, run: Run, name: String, inSheet: Bool = false
+    ) {
         let state = app.element(identifier)
         guard state.waitToExist(timeout: 8) else {
             keepNote("\(identifier) is not empty in this seed", named: "\(run.name)-\(name)")
@@ -177,7 +182,7 @@ final class EmptyStateReviewUITests: XCTestCase {
             XCTAssertTrue(app.scrollUntilVisible(action), "\(run.name): \(button) cannot be reached")
             save(app, run, "\(name)-scrolled")
         } else {
-            assertCentered(state, in: app, run: run, screen: identifier)
+            assertCentered(state, in: app, run: run, screen: identifier, inSheet: inSheet)
         }
         assertFullWidth(action, in: app, run: run)
     }
@@ -185,17 +190,19 @@ final class EmptyStateReviewUITests: XCTestCase {
     // MARK: - Helpers
 
     /// The block's middle sits in the upper half of the space between the bars (or under `below`, a view kept above
-    /// it), and not against the top.
+    /// it, plus the screen's 12 pt spacing), and not against the top. A sheet ends at the window's bottom: the tab bar
+    /// under it still exists for the query.
     private func assertCentered(
         _ block: XCUIElement, in app: XCUIApplication, run: Run, screen: String, below: XCUIElement? = nil,
-        file: StaticString = #filePath, line: UInt = #line
+        inSheet: Bool = false, file: StaticString = #filePath, line: UInt = #line
     ) {
         let bar = app.navigationBars.firstMatch
         let tabs = app.tabBars.firstMatch
         let barBottom = bar.exists ? bar.frame.maxY : app.frame.minY
         assertCentered(
-            block, top: max(barBottom, below?.frame.maxY ?? barBottom),
-            bottom: tabs.exists ? tabs.frame.minY : app.frame.maxY, run: run, screen: screen, file: file, line: line
+            block, top: max(barBottom, below.map { $0.frame.maxY + 12 } ?? barBottom),
+            bottom: tabs.exists && !inSheet ? tabs.frame.minY : app.frame.maxY, run: run, screen: screen,
+            file: file, line: line
         )
     }
 
