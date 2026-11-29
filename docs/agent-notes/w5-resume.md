@@ -43,3 +43,4 @@ Branch layout-tweaks: WELCOME-1, HOME-1, ONB-1 merged (HEAD 518fa5a3 + merges), 
   - Owner still to decide on PROTO-1: approve the prototype; Pro-ending rule; templates with ready ranges or not; "Criar formulário" as last row.
 - 2026-11-29 23:57: PROTO-1 wording batch done and republished (seq 4): "Necessário" everywhere (as the app), "Não usar" in dictation review, "com pontos", full-width "Usar como base". PROTO-1 waits for CAP-1 shots for the Hoje accuracy pass.
 - 2026-11-30 00:00: Owner approved D121 (Pro ends: nothing disappears; only create/edit/send ask for Pro) and D122 (templates: neutral ranges, empty texts). Sent to PROTO-1 to reflect both.
+- 2026-11-30 00:05: PROTO-1 D121/D122 reflected and republished (seq 5). Waits for CAP-1 shots (Hoje accuracy pass).
