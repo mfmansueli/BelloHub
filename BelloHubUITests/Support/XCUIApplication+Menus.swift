@@ -20,10 +20,10 @@ extension XCUIApplication {
         )).firstMatch
     }
 
-    /// Opens the menu behind the `trigger` button, chooses an item and waits for what it opens. A tap that lands while the
-    /// menu is still growing out of its button does nothing (CalendarUITests, 2026-11-29: the ⋯ menu stayed open over
-    /// "Block time" after the tap), so a menu still showing the item is tapped again and a closed one opened again,
-    /// three tries at most.
+    /// Opens the menu behind the `trigger` button, chooses an item and waits for what it opens. A tap that lands while
+    /// the menu is still growing out of its button does nothing (CalendarUITests, 2026-11-29: the ⋯ menu stayed open
+    /// over "Block time" after the tap), so a menu still showing the item is tapped again and a closed one opened
+    /// again, three tries at most.
     @MainActor
     func chooseMenuItem(
         _ identifier: String, englishLabel: String, from trigger: String, opens target: XCUIElement,
