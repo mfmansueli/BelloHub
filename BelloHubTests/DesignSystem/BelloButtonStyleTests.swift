@@ -15,7 +15,7 @@ import Testing
 struct BelloButtonStyleTests {
     private static let levels: [BelloButtonStyle] = [
         .belloPrimary, .belloSecondary, .belloTertiary, .belloLink, .belloOnHero, .belloDestructive,
-        .belloDestructiveConfirm
+        .belloDestructiveConfirm, .belloPrimaryTile, .belloSecondaryTile, .belloOnHeroTile
     ]
 
     private func makeButton(
@@ -60,6 +60,28 @@ struct BelloButtonStyleTests {
             let long = size(of: makeButton(style, title: title, typeSize: .accessibility5))
             #expect(long.width <= 320, "\(style.variant) grew to \(long.width) pt")
             #expect(long.height > short.height, "\(style.variant) did not wrap (\(long.height) pt)")
+        }
+    }
+
+    /// HOME-2: Home's two starts take about one row, not two, in every localization on an iPhone SE (335 pt between the
+    /// gutters), up to xxxLarge; side by side, the pair is lower than two one-line tiles stacked.
+    @Test("Home's two start tiles sit side by side up to xxxLarge on an iPhone SE", arguments: AppLocalization.allCases)
+    func startTilesShareARow(localization: AppLocalization) {
+        for typeSize in [DynamicTypeSize.large, .xxxLarge] {
+            let pair = FittingRow(fillsWidth: true) {
+                Button {} label: { TileLabel("home.quick.newAppointment", icon: .plus) }
+                    .buttonStyle(.belloPrimaryTile)
+                Button {} label: { TileLabel("home.quick.registerVisit", icon: .compose) }
+                    .buttonStyle(.belloSecondaryTile)
+            }
+            let one = Button {} label: { TileLabel("home.next.open", icon: .nextUp) }
+                .buttonStyle(.belloPrimaryTile)
+            let row = size(of: pair.environment(\.locale, localization.locale).dynamicTypeSize(typeSize), width: 335)
+            let tile = size(of: one.environment(\.locale, localization.locale).dynamicTypeSize(typeSize), width: 335)
+            #expect(
+                row.height < tile.height * 2,
+                "\(localization.rawValue) at \(typeSize): \(row.height) pt for the pair, \(tile.height) pt for one tile"
+            )
         }
     }
 

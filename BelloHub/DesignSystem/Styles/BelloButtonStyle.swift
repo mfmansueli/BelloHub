@@ -18,6 +18,10 @@ import SwiftUI
 /// 4. **Destructive**: `.belloDestructive` is neutral glass with the red label for the first step (the button that
 ///    opens the confirmation); `.belloDestructiveConfirm` is the prominent red glass of the final confirmation only.
 ///
+/// Tiles (`.belloPrimaryTile`, `.belloSecondaryTile`, `.belloOnHeroTile`) are the primary, secondary and on-hero
+/// levels drawn as equal rounded tiles with the icon over the words (`TileLabel`), for two actions side by side in a
+/// `FittingRow` (Home's two starts, the next visit's actions; HOME-2, D119).
+///
 /// Chips (`.belloChip(selected:)`) are choices, not actions, and keep their own look.
 ///
 /// Why a primitive style wrapping the system's glass styles instead of drawing glass by hand: the system draws the
@@ -42,6 +46,17 @@ struct BelloButtonStyle: PrimitiveButtonStyle {
         case destructiveConfirm
         /// Filter chip. `selected` gives it the selection fill, label and ring.
         case chip(selected: Bool)
+        /// The primary level as a tile: prominent glass in `Palette.action`, the icon over a label of one or two lines.
+        case primaryTile
+        /// The secondary level as a tile: neutral glass, ink label.
+        case secondaryTile
+        /// The on-hero level as a tile: dark neutral glass, hero ink label.
+        case onHeroTile
+
+        /// Drawn as a tile: a rounded rectangle that takes the height its row offers, the label centered in it.
+        var isTile: Bool {
+            self == .primaryTile || self == .secondaryTile || self == .onHeroTile
+        }
     }
 
     var variant: Variant = .primary
@@ -65,6 +80,9 @@ extension PrimitiveButtonStyle where Self == BelloButtonStyle {
     static var belloDestructive: BelloButtonStyle { BelloButtonStyle(variant: .destructive) }
     static var belloDestructiveConfirm: BelloButtonStyle { BelloButtonStyle(variant: .destructiveConfirm) }
     static func belloChip(selected: Bool) -> BelloButtonStyle { BelloButtonStyle(variant: .chip(selected: selected)) }
+    static var belloPrimaryTile: BelloButtonStyle { BelloButtonStyle(variant: .primaryTile) }
+    static var belloSecondaryTile: BelloButtonStyle { BelloButtonStyle(variant: .secondaryTile) }
+    static var belloOnHeroTile: BelloButtonStyle { BelloButtonStyle(variant: .onHeroTile) }
 }
 
 // MARK: - Styled button
@@ -105,10 +123,10 @@ extension BelloButtonStyle {
                 .controlSize(controlSize >= .large ? .extraLarge : .large)
                 .buttonBorderShape(borderShape)
             if reduceTransparency {
-                button.buttonStyle(SolidStyle(fill: solidFill, border: solidBorder))
+                button.buttonStyle(SolidStyle(fill: solidFill, border: solidBorder, isTile: variant.isTile))
             } else if isProminent {
                 button.buttonStyle(.glassProminent).tint(prominentTint)
-            } else if variant == .onHero {
+            } else if variant == .onHero || variant == .onHeroTile {
                 // Glass takes its look from what is behind it and from the appearance; the hero is dark in both
                 // appearances, so the glass is kept dark too and the white hero ink stays readable on it.
                 button.buttonStyle(.glass).environment(\.colorScheme, .dark)
@@ -125,10 +143,16 @@ extension BelloButtonStyle {
                 .foregroundStyle(isLoading ? AnyShapeStyle(.clear) : AnyShapeStyle(foreground))
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
-                .frame(minWidth: minLabelWidth, maxWidth: variant == .link ? nil : .infinity, minHeight: minLabelHeight)
+                .frame(
+                    minWidth: minLabelWidth, maxWidth: variant == .link ? nil : .infinity, minHeight: minLabelHeight,
+                    // A tile takes the height its row offers (`FittingRow` proposes it), so a pair stays equal when
+                    // one label takes two lines.
+                    maxHeight: variant.isTile ? .infinity : nil
+                )
                 // The system's extra-large glass is 52 pt with one line; 2 pt more on each side reach the 56 pt glove
                 // size of the treatment flow (measured by `BelloButtonStyleTests`).
                 .padding(.vertical, isGloveGlass ? Spacing.xxs : 0)
+                .padding(.vertical, variant.isTile ? Spacing.sm : 0)
                 .padding(.horizontal, labelOutset)
                 .overlay {
                     if isLoading { ProgressView().tint(foreground) }
@@ -154,15 +178,18 @@ extension BelloButtonStyle {
         /// round ends, so a label of two or three lines lost a third of the width and broke inside a word
         /// ("Buchungsseit|e öffnen", "notificacione|s" on an SE at accessibility3; SNAP-1's snapshots).
         private var borderShape: ButtonBorderShape {
-            dynamicTypeSize.isAccessibilitySize ? .roundedRectangle(radius: Radius.card) : .capsule
+            if variant.isTile { return .roundedRectangle(radius: Radius.tile) }
+            return dynamicTypeSize.isAccessibilitySize ? .roundedRectangle(radius: Radius.card) : .capsule
         }
 
         /// The glass keeps a capsule's side inset (about 34 pt) even with the rounded rectangle; at the accessibility
         /// sizes the label takes 16 pt of it back on each side, which the long words above need, and still clears the
-        /// corners.
+        /// corners. A tile is a rounded rectangle at every size, so it always takes them back: a half-width tile needs
+        /// the room for a word such as "appuntamento" at the larger text sizes.
         private var labelOutset: CGFloat {
             let isGlassLevel = variant != .tertiary && variant != .link
-            return isGlassLevel && !reduceTransparency && dynamicTypeSize.isAccessibilitySize ? -Spacing.md : 0
+            let takesInsetBack = dynamicTypeSize.isAccessibilitySize || variant.isTile
+            return isGlassLevel && !reduceTransparency && takesInsetBack ? -Spacing.md : 0
         }
 
         private var isGloveGlass: Bool {
@@ -170,7 +197,7 @@ extension BelloButtonStyle {
         }
 
         private var isProminent: Bool {
-            variant == .primary || variant == .destructiveConfirm
+            variant == .primary || variant == .primaryTile || variant == .destructiveConfirm
         }
 
         /// The tertiary text button keeps the 56 pt row it always had under a primary; the glass levels get their
@@ -191,7 +218,8 @@ extension BelloButtonStyle {
 
         private var font: TypographyToken {
             switch variant {
-            case .tertiary: Typography.calloutStrong
+            // A tile's words sit under its icon in half the width: one step smaller than a full-width button's.
+            case .tertiary, .primaryTile, .secondaryTile, .onHeroTile: Typography.calloutStrong
             case .link: Typography.metaStrong
             default: Typography.bodyStrong
             }
@@ -201,10 +229,10 @@ extension BelloButtonStyle {
 
         private var foreground: Color {
             switch variant {
-            case .primary: Palette.onAction
-            case .secondary, .chip: Palette.ink
+            case .primary, .primaryTile: Palette.onAction
+            case .secondary, .secondaryTile, .chip: Palette.ink
             case .tertiary, .link: Palette.roseText
-            case .onHero: HeroPalette.ink
+            case .onHero, .onHeroTile: HeroPalette.ink
             case .destructive: Palette.coralText
             case .destructiveConfirm: Palette.onDestructive
             }
@@ -217,9 +245,9 @@ extension BelloButtonStyle {
         /// Reduce Transparency: the glass levels become opaque fills, each pair measured by the contrast tests.
         private var solidFill: Color {
             switch variant {
-            case .primary: Palette.action
+            case .primary, .primaryTile: Palette.action
             case .destructiveConfirm: Palette.destructiveFill
-            case .onHero: HeroPalette.raised
+            case .onHero, .onHeroTile: HeroPalette.raised
             default: Palette.surface
             }
         }
@@ -227,7 +255,7 @@ extension BelloButtonStyle {
         /// A surface-colored button on the page needs its edge drawn to be seen (3:1, WCAG 1.4.11).
         private var solidBorder: Color? {
             switch variant {
-            case .secondary, .destructive: Palette.fieldBorder
+            case .secondary, .secondaryTile, .destructive: Palette.fieldBorder
             default: nil
             }
         }

@@ -267428,7 +267428,7 @@
       }
     },
     "syncNotice.iCloudFull" : {
-      "comment" : "One-line amber banner at the top of Home (docs/13 flow 19, D102): her iCloud storage is full, so new changes are not reaching iCloud. Keep it short: one line at the default text size.",
+      "comment" : "Her iCloud storage is full, so new changes are not reaching iCloud (docs/13 flow 19, D102). Shown as the accessibility value of her avatar on Home and as a tappable amber line in her profile card (Quick access sheet, More tab) that opens Privacy and security (HOME-2). Keep it short: one line at the default text size.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -267513,6 +267513,96 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "iCloud dolu: yeni değişiklikler bu iPhone’da kalır"
+          }
+        }
+      }
+    },
+    "syncNotice.iCloudFull.hint" : {
+      "comment" : "VoiceOver hint of the amber iCloud-full line in her profile card (Quick access sheet and More tab, HOME-2): tapping it opens Privacy and security. Use the screen's title (privacy.title).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يفتح شاشة «الخصوصية والأمان»."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Öffnet Datenschutz und Sicherheit."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens Privacy and security."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Opens Privacy and security."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Abre Privacidad y seguridad."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Abre Privacidad y seguridad."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Abre Privacidad y seguridad."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ouvre Confidentialité et sécurité."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "निजता और सुरक्षा खोलता है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Membuka Privasi dan keamanan."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apre Privacy e sicurezza."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Abre Privacidade e segurança."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Abre Privacidade e segurança."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gizlilik ve güvenlik ekranını açar."
           }
         }
       }

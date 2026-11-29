@@ -29,6 +29,6 @@ struct ICloudSyncLinesTests {
 
     @Test("Home speaks only when iCloud is full", arguments: statuses)
     func homeNotice(status: SyncStatus) {
-        #expect(ICloudSyncLines.showsHomeNotice(status) == (status == .iCloudFull))
+        #expect(ICloudSyncLines.showsFullNotice(status) == (status == .iCloudFull))
     }
 }

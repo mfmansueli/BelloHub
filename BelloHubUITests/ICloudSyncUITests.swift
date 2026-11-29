@@ -5,33 +5,45 @@
 
 import XCTest
 
-/// docs/13 flow 19 (D102): the vault's iCloud sync as she sees it. iCloud full shows on Home and in Privacy and
-/// security; every other state only in Privacy's "In your iCloud" line. `-uiSync` fixes the state of the launch.
+/// docs/13 flow 19 (D102): the vault's iCloud sync as she sees it. iCloud full is a badge on her avatar on Home, a line
+/// in her profile card in Quick access and More that opens Privacy and security, and Privacy's "In your iCloud" line
+/// (HOME-2, D119: no banner on Home); every other state only in Privacy. `-uiSync` fixes the state of the launch.
 @MainActor
 final class ICloudSyncUITests: XCTestCase {
     override func setUp() async throws {
         continueAfterFailure = false
     }
 
-    func testICloudFullShowsOnHomeAndInPrivacy() {
+    func testICloudFullShowsOnTheAvatarInTheProfileCardsAndInPrivacy() {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiSync", "full"])
         XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 8))
-        let banner = app.element("syncNotice.iCloudFull")
-        XCTAssertTrue(banner.waitToExist(timeout: 5), "Home does not say iCloud is full")
-        XCTAssertTrue(banner.label.contains("iCloud is full"), banner.label)
+        XCTAssertFalse(app.element("syncNotice.iCloudFull").exists, "Home has no iCloud banner any more")
+        let avatar = app.buttons["home.avatarButton"]
+        XCTAssertTrue(avatar.waitToExist(timeout: 5))
+        XCTAssertTrue(avatarValue(avatar).contains("iCloud is full"), "the avatar does not say iCloud is full")
 
-        let row = openPrivacyICloudRow(app)
+        avatar.tap()
+        let line = app.element("home.quickAccess.iCloudFull")
+        XCTAssertTrue(line.waitToExist(timeout: 5), "Quick access does not say iCloud is full")
+        XCTAssertTrue(line.label.contains("new changes stay on this iPhone"), line.label)
+        line.tap()
+        let row = app.element("privacy.icloudRow")
+        XCTAssertTrue(row.waitToExist(timeout: 5), "the line does not open Privacy and security")
         XCTAssertTrue(row.label.contains("In your iCloud"), row.label)
         XCTAssertTrue(row.label.contains("storage is full"), row.label)
         XCTAssertTrue(row.label.contains("stay on this iPhone"), row.label)
+
+        app.goBack()
+        XCTAssertTrue(app.element("more.profileCard.iCloudFull").waitToExist(timeout: 5), "More does not say it")
     }
 
     func testUpToDateSaysSoInPrivacyAndNothingOnHome() {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
         XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 8))
-        XCTAssertFalse(app.element("syncNotice.iCloudFull").exists)
+        XCTAssertFalse(avatarValue(app.buttons["home.avatarButton"]).contains("iCloud"))
 
         let row = openPrivacyICloudRow(app)
+        XCTAssertFalse(app.element("more.profileCard.iCloudFull").exists)
         XCTAssertTrue(row.label.contains("Up to date"), row.label)
         XCTAssertFalse(row.label.contains("No Bello Hub copy"), "the old no-iCloud wording is gone")
     }
@@ -39,7 +51,8 @@ final class ICloudSyncUITests: XCTestCase {
     func testSignedOutOfICloudIsSaidInPrivacyOnly() {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiSync", "signedOut"])
         XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 8))
-        XCTAssertFalse(app.element("syncNotice.iCloudFull").exists, "Home does not nag about iCloud being off")
+        XCTAssertFalse(avatarValue(app.buttons["home.avatarButton"]).contains("iCloud"),
+                       "Home does not nag about iCloud being off")
 
         let row = openPrivacyICloudRow(app)
         XCTAssertTrue(row.label.contains("sign in to iCloud"), row.label)
@@ -70,6 +83,10 @@ final class ICloudSyncUITests: XCTestCase {
     }
 
     // MARK: - Helpers
+
+    private func avatarValue(_ avatar: XCUIElement) -> String {
+        avatar.value as? String ?? ""
+    }
 
     private func openPrivacyICloudRow(_ app: XCUIApplication) -> XCUIElement {
         app.openMoreRow("more.privacyRow")

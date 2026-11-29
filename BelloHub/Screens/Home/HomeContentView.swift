@@ -5,11 +5,14 @@
 
 import SwiftUI
 
-/// The body of Home (2.1, routine-a item 4). The two everyday starts, "New booking" and "Register visit", sit under the
-/// greeting, one tap away without scrolling. Then the next visit (or the clear day), today's pending items, the records
-/// to follow up, the rest of today, one secondary card for everyone to reach out to, and the week. The digest is
-/// rebuilt every minute (`TimelineView`), so "in 1 h 20 min" and the visits that have already passed stay true while
-/// the screen is open. Empty, loading and error states are `ScreenStateView`'s.
+/// The body of Home (2.1, routine-a item 4). Under the greeting (and the rare server lines: offline, waiting, page out
+/// of date) the day leads: the first-day page offer if any, then the next visit (or the clear day), then the two
+/// everyday starts, "New appointment" and "Register visit", as two tiles in one row (HOME-2, D119: owner 2026-11-29,
+/// "the card at the top and then the buttons, side by side"). Then today's pending items, the records to follow up,
+/// the rest of today, one secondary card for everyone to reach out to, and the week. iCloud full is a badge on her
+/// avatar, not a banner. While the day loads or fails, the starts sit under that state, so they are never missing.
+/// The digest is rebuilt every minute (`TimelineView`), so "in 1 h 20 min" and the visits that have already passed
+/// stay true while the screen is open. Empty, loading and error states are `ScreenStateView`'s.
 struct HomeContentView: View {
     @State private var viewModel: HomeViewModel
     private let settings: CalendarSettings
@@ -23,6 +26,7 @@ struct HomeContentView: View {
     @State private var showsPlan = false
     @Environment(ProfileService.self) private var profile
     @Environment(MainNavigation.self) private var navigation: MainNavigation?
+    @Environment(SyncStatusService.self) private var iCloud: SyncStatusService?
     @Environment(\.locale) private var locale
     @Environment(\.dynamicTypeSize) private var typeSize
     @Namespace private var rotorSpace
@@ -39,8 +43,7 @@ struct HomeContentView: View {
             TimelineView(.everyMinute) { context in
                 VStack(alignment: .leading, spacing: Spacing.lg) {
                     header(now: context.date)
-                    shortcuts
-                    SyncNoticeBanner(showsICloud: true)
+                    SyncNoticeBanner()
                     if viewModel.hoursFailed {
                         ErrorNotice(
                             message: String(interface: LocalizedStringResource(
@@ -59,6 +62,7 @@ struct HomeContentView: View {
                         sections(digest, now: context.date)
                             .rotors([visitsRotor(digest)], in: rotorSpace, locale: locale)
                     }
+                    if viewModel.phase != .content { shortcuts }
                 }
             }
             .padding(.horizontal, Spacing.gutter)
@@ -87,20 +91,19 @@ struct HomeContentView: View {
     // MARK: - Shortcuts
 
     /// The two ways a day starts: booking someone, or writing down a visit that just happened (a walk-in, a visit
-    /// with no booking). Side by side while both labels fit whole; stacked otherwise, so no word is ever cut.
+    /// with no booking). Two equal tiles side by side while every word fits half the row (`TileLabel`); stacked
+    /// otherwise, so no word is ever cut (HOME-2).
     private var shortcuts: some View {
         FittingRow(fillsWidth: true) {
             Button { agendaSheet = .newAppointment(clientID: nil, startsAt: nil) } label: {
-                Label { Text("home.quick.newAppointment") } icon: { Image(icon: .plus) }
-                    .frame(maxWidth: .infinity)
+                TileLabel("home.quick.newAppointment", icon: .plus)
             }
-            .buttonStyle(.belloPrimary)
+            .buttonStyle(.belloPrimaryTile)
             .accessibilityIdentifier("home.quick.newAppointment")
             Button { picksClient = true } label: {
-                Label { Text("home.quick.registerVisit") } icon: { Image(icon: .compose) }
-                    .frame(maxWidth: .infinity)
+                TileLabel("home.quick.registerVisit", icon: .compose)
             }
-            .buttonStyle(.belloSecondary)
+            .buttonStyle(.belloSecondaryTile)
             .accessibilityIdentifier("home.quick.registerVisit")
         }
     }
@@ -126,17 +129,24 @@ struct HomeContentView: View {
     }
 
     /// Her avatar opens the quick access sheet: profile, booking link and the settings she reaches for most. Smaller
-    /// at the largest text sizes, never hidden, so the sheet is always one tap away.
+    /// at the largest text sizes, never hidden, so the sheet is always one tap away. While iCloud is full it carries
+    /// the amber cloud badge, and VoiceOver says so; the sheet's profile card has the line that opens Privacy (HOME-2).
     private func quickAccessButton(_ person: ProfessionalProfile) -> some View {
         Button { showsQuickAccess = true } label: {
             PhotoAvatar(name: person.displayName, ownerID: person.id, size: typeSize.isAccessibilitySize ? 44 : 48)
+                .warningBadge(.cloud, isShown: iCloudIsFull)
                 .frame(minWidth: Spacing.touchTarget, minHeight: Spacing.touchTarget)
                 .contentShape(Circle())
         }
         .buttonStyle(.plain)
         .accessibilityLabel(Text("quickAccess.title"))
+        .accessibilityValue(iCloudIsFull ? Text("syncNotice.iCloudFull") : Text(verbatim: ""))
         .accessibilityHint(Text("quickAccess.hint"))
         .accessibilityIdentifier("home.avatarButton")
+    }
+
+    private var iCloudIsFull: Bool {
+        iCloud.map { ICloudSyncLines.showsFullNotice($0.status) } ?? false
     }
 
     // MARK: - Sections
@@ -157,6 +167,7 @@ struct HomeContentView: View {
             // First day: nothing brings a first online booking closer than putting her page online (HOME-01).
             if showsPageOffer { pageOfferCard }
             lead(digest)
+            shortcuts
             if !pending.isEmpty {
                 HomeTodayCard(
                     pending: pending, formatters: formatters,

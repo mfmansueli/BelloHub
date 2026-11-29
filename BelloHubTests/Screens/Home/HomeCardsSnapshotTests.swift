@@ -9,7 +9,8 @@ import Testing
 
 /// Home's cards in every snapshot cell (`ComponentSnapshot`): Today with every kind of line (`HomeCountRow` on
 /// `ListRowContent`) and its See all, the booking page offer, the free registrations card and the new clients waiting
-/// card (`HomeHeldClientsCard`, with each market's longest sums), in their states.
+/// card (`HomeHeldClientsCard`, with each market's longest sums), and the next visit (`HomeNextVisitCard`, its two action
+/// tiles in one row, HOME-2), in their states.
 @MainActor
 @Suite("Home cards snapshots")
 struct HomeCardsSnapshotTests {
@@ -94,7 +95,41 @@ struct HomeCardsSnapshotTests {
             .sweep()
     }
 
+    @Test("The next visit card fits in every language, theme, text size and width, today and on another day")
+    func nextVisit() async {
+        await ComponentSnapshot("HomeNextVisitCard")
+            .state("today, running late") { context in
+                Self.nextVisitCard(daysFromNow: 0, context)
+            }
+            .state("another day") { context in
+                Self.nextVisitCard(daysFromNow: 3, context)
+            }
+            .sweep()
+    }
+
     // MARK: - Helpers
+
+    /// A booked visit of Ana Costa, today at a later hour or `daysFromNow` days ahead (no Running late then).
+    static func nextVisitCard(daysFromNow: Int, _ context: SnapshotContext) -> some View {
+        let client = makeClient(name: "Ana Costa")
+        let start = TestClock.now.addingTimeInterval(TimeInterval(daysFromNow * 86_400 + 2 * 3_600))
+        let visit = Appointment(
+            clientID: client.id, serviceName: "Glow Facial", startsAt: start, endsAt: start.addingTimeInterval(3_600),
+            status: .confirmed
+        )
+        let digest = AgendaDigest.make(
+            AgendaDigest.Input(
+                appointments: [visit], clients: [client], services: [], blocks: [], availability: makeAvailability(),
+                prefs: .standard, now: TestClock.now
+            ),
+            days: CalendarDays(timeZone: TestClock.saoPaulo, firstWeekday: 2)
+        )
+        return HomeNextVisitCard(
+            digest: digest, visit: AgendaDigest.Visit(appointment: visit, client: client),
+            formatters: context.formatters, onBeforeYouStart: {}, onRunningLate: {},
+            showsRunningLate: daysFromNow == 0
+        )
+    }
 
     static func held(count: Int, value: Decimal?, _ context: SnapshotContext) -> HeldNewClients {
         HeldNewClients(
