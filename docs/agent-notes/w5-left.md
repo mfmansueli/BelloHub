@@ -28,6 +28,16 @@ Words: bellohub-copywriter (English master, pt-BR), bellohub-translator (the res
 - Screenshots looked at (build/screenshots/left): readiness pending and ready, pt-BR, en, de, ar, dark and light; the
   setup's Ready step in the four.
 
+## Added during the run (coordinator, 2026-11-29)
+
+- Merged `layout-tweaks` (SNAP-1) in: 5a38fedd.
+- LEFT-02: `PagedScroller` re-corrects after the pages change (business time zone read late); `chooseMenuItem` for the ⋯
+  menu. CalendarUITests + readiness, --repeat 3: 10 tests × 3, 0 failures.
+- LANG-26 booking request: one term per language, app and push (pt-BR "pedido de agendamento", es "solicitud de cita",
+  it, fr, tr, id, hi, ar aligned; 10 strings); check-strings fails on the losing variants. eee5f02f.
+- de guardian on the booking page: "eine sorgeberechtigte Person" (web cl4.minor.text).
+- de privacy policy: wording for the next legal version in `w5-left-legal-de-sorgeberechtigt.md` (not applied, D100).
+
 ## Follow-ups
 
 - No seed has a place without an address, so "Optional" is covered by ChecklistRowTests and the preview, not a shot.
