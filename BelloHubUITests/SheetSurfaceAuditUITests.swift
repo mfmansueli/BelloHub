@@ -62,6 +62,7 @@ final class SheetSurfaceAuditUITests: XCTestCase {
         if visit.arguments.contains("-uiHome") { _ = app.staticTexts["home.greeting"].waitToExist(timeout: 10) }
         visit.open(app)
         let reached = app.element(visit.ready).waitToExist(timeout: 10)
+        if reached { waitUntilSettled(app.element(visit.ready)) }
         let shot = app.screenshot()
         let name = "\(theme)-\(visit.name)"
         if let folder { try? shot.pngRepresentation.write(to: folder.appendingPathComponent("\(name).png")) }
@@ -86,6 +87,19 @@ final class SheetSurfaceAuditUITests: XCTestCase {
             XCTFail("\(visit.name) (\(theme)): \(problems.joined(separator: ", "))")
         }
         app.terminate()
+    }
+
+    /// A sheet's content exists while the sheet still slides up, and a screenshot then caught the screen behind above
+    /// it (quick access, a quick reply): the shot waits until the element has kept its place for two looks in a row.
+    private func waitUntilSettled(_ element: XCUIElement) {
+        var last = CGRect.null
+        var steady = 0
+        _ = XCUIElement.poll(timeout: 3) {
+            let now = element.frame
+            steady = now == last ? steady + 1 : 0
+            last = now
+            return steady >= 2
+        }
     }
 
     private func keep(_ shot: XCUIScreenshot, _ name: String) {
