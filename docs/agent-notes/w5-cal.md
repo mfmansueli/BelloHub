@@ -76,8 +76,15 @@ flow/w5-anchor and flow/w5-busy (their work was not redone). Nothing pushed, mer
 - Review tool: menus and popovers close with a tap low on the screen (at the largest text the menu covered the title);
   a shot after a swipe waits for the page to rest.
 
-## Verification
+## Verification (final, 2026-11-29)
 
-- `scripts/test.sh fast`: 3778 passed. CalendarUITests, MotionUITests calendar tests, CalendarAuditUITests (default and
-  largest size) passed. `check-ui-patterns.sh` and `check-strings.sh --final` pass.
-- Screenshots (CalendarReviewUITests, dark and light): iPhone 17 in pt-BR, en, de, ar; iPhone SE in en, de.
+- Merged `layout-tweaks` (1ccecb89) into the branch first; `check-ui-patterns.sh` (rule 8 included) and
+  `check-strings.sh --final` pass on the merged tree.
+- `scripts/test.sh fast`: 3787 passed. CalendarUITests (9), MotionUITests calendar tests (2), CalendarAuditUITests at
+  the default and the largest size: passed. No compiler or SwiftLint warning in the runs.
+- Review shots (CalendarReviewUITests), batch method: worst cases first (iPhone SE, de and ar, dark and light, default
+  and AX5), all defects fixed together, then the full matrix (iPhone 17 and SE; pt-BR, en, de, ar; dark and light;
+  AX5 in de and ar), then a last confirm. Every shot looked at.
+- SE launch probe: 1 miss in 8 before the pager fix; 0 in 80 after (48 with the first form, 32 with the final one).
+- Not done here (another worktree's xcodebuild was running): `scripts/clean-worktrees.sh` and the simulator test
+  clones cleanup.
