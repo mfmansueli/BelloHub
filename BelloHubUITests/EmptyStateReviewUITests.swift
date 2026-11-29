@@ -15,6 +15,12 @@ import XCTest
 /// fast). On an iPhone SE: `SIM_NAME="Cue v10 iPhone SE"`.
 @MainActor
 final class EmptyStateReviewUITests: XCTestCase {
+    /// One launch: a localization, a theme and a text size.
+    private struct Run {
+        let name: String
+        let largest: Bool
+    }
+
     private var folder: URL?
 
     /// The screen margin the state's buttons reach (`Spacing.gutter`).
@@ -50,100 +56,93 @@ final class EmptyStateReviewUITests: XCTestCase {
     // MARK: - Screens
 
     private func review(locale: String, theme: String, largest: Bool) {
-        let run = "\(locale)-\(theme)\(largest ? "-ax5" : "")"
+        let run = Run(name: "\(locale)-\(theme)\(largest ? "-ax5" : "")", largest: largest)
         let app = XCUIApplication.launchedForUITests(
             locale: locale, largestText: largest,
             arguments: ["-uiSeed", "onboarded"] + (theme == "dark" ? ["-uiDark"] : [])
         )
-        XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 10), "\(run): Home did not open")
-        clients(app, run: run, largest: largest)
-        alerts(app, run: run, largest: largest)
-        moreScreens(app, run: run, largest: largest)
-        blockList(app, run: run, largest: largest)
+        XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 10), "\(run.name): Home did not open")
+        clients(app, run: run)
+        alerts(app, run: run)
+        moreScreens(app, run: run)
+        blockList(app, run: run)
         app.terminate()
     }
 
-    private func clients(_ app: XCUIApplication, run: String, largest: Bool) {
+    private func clients(_ app: XCUIApplication, run: Run) {
         app.openClientsTab()
         let state = app.element("clients.empty")
-        XCTAssertTrue(state.waitToExist(timeout: 8), "\(run): no Clients empty state")
+        XCTAssertTrue(state.waitToExist(timeout: 8), "\(run.name): no Clients empty state")
         let add = app.buttons["clients.empty.addButton"]
         let importButton = app.buttons["clients.empty.importButton"]
-        XCTAssertTrue(add.waitToExist(timeout: 5), "\(run): no Add client")
-        XCTAssertTrue(app.buttons["clients.addButton"].exists, "\(run): the toolbar lost its +")
-        XCTAssertFalse(app.buttons["clients.importButton"].exists, "\(run): the toolbar repeats Import while empty")
+        XCTAssertTrue(add.waitToExist(timeout: 5), "\(run.name): no Add client")
+        XCTAssertTrue(app.buttons["clients.addButton"].exists, "\(run.name): the toolbar lost its +")
+        XCTAssertFalse(app.buttons["clients.importButton"].exists, "\(run.name): the toolbar repeats Import")
         save(app, run, "1-clients")
-        if largest {
-            XCTAssertTrue(app.scrollUntilVisible(importButton), "\(run): Import clients cannot be reached")
+        if run.largest {
+            XCTAssertTrue(app.scrollUntilVisible(importButton), "\(run.name): Import clients cannot be reached")
             save(app, run, "1b-clients-scrolled")
         } else {
             assertCentered(state, in: app, run: run, screen: "Clients")
         }
-        XCTAssertTrue(importButton.exists, "\(run): no Import clients")
-        XCTAssertEqual(add.frame.width, importButton.frame.width, accuracy: 1, "\(run): Add and Import differ in width")
+        XCTAssertTrue(importButton.exists, "\(run.name): no Import clients")
+        XCTAssertEqual(add.frame.width, importButton.frame.width, accuracy: 1, "\(run.name): Add and Import differ")
         assertFullWidth(add, in: app, run: run)
     }
 
-    private func alerts(_ app: XCUIApplication, run: String, largest: Bool) {
+    private func alerts(_ app: XCUIApplication, run: Run) {
         app.openAlertsTab()
         let state = app.element("alerts.empty")
-        XCTAssertTrue(state.waitToExist(timeout: 8), "\(run): no Alerts empty state")
-        if !largest { assertCentered(state, in: app, run: run, screen: "Alerts") }
+        XCTAssertTrue(state.waitToExist(timeout: 8), "\(run.name): no Alerts empty state")
+        if !run.largest { assertCentered(state, in: app, run: run, screen: "Alerts") }
         save(app, run, "2-alerts")
     }
 
     /// Products, Tags and Add-ons, each pushed from More.
-    private func moreScreens(_ app: XCUIApplication, run: String, largest: Bool) {
+    private func moreScreens(_ app: XCUIApplication, run: Run) {
         app.tab(4).tap()
         for (row, state, button, name) in [
             ("more.productsRow", "products.empty", "products.empty.addButton", "3-products"),
             ("more.tagsRow", "tags.empty", "tags.empty.addButton", "4-tags")
         ] {
             let link = app.buttons[row]
-            XCTAssertTrue(link.waitToExist(timeout: 5), "\(run): no \(row)")
+            XCTAssertTrue(link.waitToExist(timeout: 5), "\(run.name): no \(row)")
             app.scrollUntilVisible(link)
             link.tap()
-            checkState(app, state: state, button: button, run: run, name: name, largest: largest)
+            checkState(app, state: state, button: button, run: run, name: name)
             app.goBack()
         }
         let services = app.buttons["more.servicesRow"]
         app.scrollUntilVisible(services)
         services.tap()
         let addOns = app.buttons["services.addOnsLink"]
-        XCTAssertTrue(addOns.waitToExist(timeout: 5), "\(run): no Add-ons link")
+        XCTAssertTrue(addOns.waitToExist(timeout: 5), "\(run.name): no Add-ons link")
         app.scrollUntilVisible(addOns)
         addOns.tap()
-        checkState(
-            app, state: "addOns.empty", button: "addOns.empty.addButton", run: run, name: "5-addons", largest: largest
-        )
+        checkState(app, state: "addOns.empty", button: "addOns.empty.addButton", run: run, name: "5-addons")
         app.goBack()
         app.goBack()
     }
 
-    private func blockList(_ app: XCUIApplication, run: String, largest: Bool) {
+    private func blockList(_ app: XCUIApplication, run: Run) {
         app.openCalendarTab()
         app.tapButton("calendar.moreMenu")
         app.tapButton("calendar.blockListButton")
-        checkState(
-            app, state: "blockList.empty", button: "blockList.emptyAddButton", run: run, name: "6-blocklist",
-            largest: largest
-        )
+        checkState(app, state: "blockList.empty", button: "blockList.emptyAddButton", run: run, name: "6-blocklist")
     }
 
     /// A state that may not be empty in the seed (a default tag, say): then it is noted, not failed.
-    private func checkState(
-        _ app: XCUIApplication, state identifier: String, button: String, run: String, name: String, largest: Bool
-    ) {
+    private func checkState(_ app: XCUIApplication, state identifier: String, button: String, run: Run, name: String) {
         let state = app.element(identifier)
         guard state.waitToExist(timeout: 8) else {
-            keepNote("\(identifier) is not empty in this seed", named: "\(run)-\(name)")
+            keepNote("\(identifier) is not empty in this seed", named: "\(run.name)-\(name)")
             save(app, run, name)
             return
         }
         save(app, run, name)
         let action = app.buttons[button]
-        if largest {
-            XCTAssertTrue(app.scrollUntilVisible(action), "\(run): \(button) cannot be reached")
+        if run.largest {
+            XCTAssertTrue(app.scrollUntilVisible(action), "\(run.name): \(button) cannot be reached")
             save(app, run, "\(name)-scrolled")
         } else {
             assertCentered(state, in: app, run: run, screen: identifier)
@@ -155,7 +154,7 @@ final class EmptyStateReviewUITests: XCTestCase {
 
     /// The block's middle sits in the upper half of the space between the bars, and not against the top.
     private func assertCentered(
-        _ block: XCUIElement, in app: XCUIApplication, run: String, screen: String,
+        _ block: XCUIElement, in app: XCUIApplication, run: Run, screen: String,
         file: StaticString = #filePath, line: UInt = #line
     ) {
         let bar = app.navigationBars.firstMatch
@@ -166,27 +165,27 @@ final class EmptyStateReviewUITests: XCTestCase {
         let middle = block.frame.midY
         keepNote(
             "\(screen): bars \(top)...\(bottom), block \(block.frame.minY)...\(block.frame.maxY)",
-            named: "\(run)-\(screen)"
+            named: "\(run.name)-\(screen)"
         )
         XCTAssertLessThanOrEqual(
-            middle, top + free / 2 + 2, "\(run) \(screen): below the middle", file: file, line: line
+            middle, top + free / 2 + 2, "\(run.name) \(screen): below the middle", file: file, line: line
         )
-        XCTAssertGreaterThan(middle, top + free * 0.3, "\(run) \(screen): hugs the top", file: file, line: line)
+        XCTAssertGreaterThan(middle, top + free * 0.3, "\(run.name) \(screen): hugs the top", file: file, line: line)
     }
 
     private func assertFullWidth(
-        _ button: XCUIElement, in app: XCUIApplication, run: String, file: StaticString = #filePath, line: UInt = #line
+        _ button: XCUIElement, in app: XCUIApplication, run: Run, file: StaticString = #filePath, line: UInt = #line
     ) {
         guard button.exists else { return }
         XCTAssertEqual(
             button.frame.width, app.frame.width - 2 * Self.gutter, accuracy: 2,
-            "\(run): \(button.identifier) is not at the full content width", file: file, line: line
+            "\(run.name): \(button.identifier) is not at the full content width", file: file, line: line
         )
     }
 
-    private func save(_ app: XCUIApplication, _ run: String, _ name: String) {
-        let shot = keepScreenshot(app, named: "\(run)-\(name)")
+    private func save(_ app: XCUIApplication, _ run: Run, _ name: String) {
+        let shot = keepScreenshot(app, named: "\(run.name)-\(name)")
         guard let folder else { return }
-        try? shot.pngRepresentation.write(to: folder.appendingPathComponent("\(run)-\(name).png"))
+        try? shot.pngRepresentation.write(to: folder.appendingPathComponent("\(run.name)-\(name).png"))
     }
 }

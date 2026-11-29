@@ -62,47 +62,6 @@ struct AlertsContentView: View {
         }
     }
 
-    /// With nothing to show, the empty state is the screen and sits in its middle (`CenteredScreen`), under the
-    /// permission strip when there is one.
-    private var list: some View {
-        TimelineView(.everyMinute) { context in
-            let phase = viewModel.phase(now: context.date)
-            if phase == .empty {
-                CenteredScreen {
-                    permissionNotice
-                    EmptyState(icon: .bell, title: "alerts.empty.title", message: "alerts.empty.message")
-                        .accessibilityIdentifier("alerts.empty")
-                }
-                .accessibilityIdentifier("alerts.screen")
-            } else {
-                ScrollView {
-                    VStack(alignment: .leading, spacing: Spacing.row) {
-                        permissionNotice
-                        ScreenStateView(phase: phase, prefix: "alerts", retry: viewModel.retry) {
-                            EmptyView()
-                        } content: {
-                            sections(
-                                viewModel.list(now: context.date), inbox: viewModel.inboxAlerts(now: context.date),
-                                now: context.date
-                            )
-                        }
-                    }
-                    .padding(.horizontal, Spacing.gutter)
-                    .padding(.bottom, Spacing.lg)
-                }
-                // The tab's anchor for the UI tests, now that the screen has no intro line (COPY-1).
-                .accessibilityIdentifier("alerts.screen")
-            }
-        }
-        .background(Palette.bg)
-    }
-
-    private var permissionNotice: some View {
-        NotificationPermissionNotice(
-            notice: viewModel.notice, onTurnOn: viewModel.turnOnNotifications, onOpenSettings: viewModel.openSettings
-        )
-    }
-
     // MARK: - Sections
 
     private func sections(_ list: AlertsList, inbox: InboxAlerts, now: Date) -> some View {
@@ -332,3 +291,49 @@ private extension AlertsContentView {
         }
     }
 }
+
+// MARK: - Screen
+
+private extension AlertsContentView {
+    /// With nothing to show, the empty state is the screen and sits in its middle (`CenteredScreen`), under the
+    /// permission strip when there is one.
+    var list: some View {
+        TimelineView(.everyMinute) { context in
+            let phase = viewModel.phase(now: context.date)
+            if phase == .empty {
+                CenteredScreen {
+                    permissionNotice
+                    EmptyState(icon: .bell, title: "alerts.empty.title", message: "alerts.empty.message")
+                        .accessibilityIdentifier("alerts.empty")
+                }
+                .accessibilityIdentifier("alerts.screen")
+            } else {
+                ScrollView {
+                    VStack(alignment: .leading, spacing: Spacing.row) {
+                        permissionNotice
+                        ScreenStateView(phase: phase, prefix: "alerts", retry: viewModel.retry) {
+                            EmptyView()
+                        } content: {
+                            sections(
+                                viewModel.list(now: context.date), inbox: viewModel.inboxAlerts(now: context.date),
+                                now: context.date
+                            )
+                        }
+                    }
+                    .padding(.horizontal, Spacing.gutter)
+                    .padding(.bottom, Spacing.lg)
+                }
+                // The tab's anchor for the UI tests, now that the screen has no intro line (COPY-1).
+                .accessibilityIdentifier("alerts.screen")
+            }
+        }
+        .background(Palette.bg)
+    }
+
+    var permissionNotice: some View {
+        NotificationPermissionNotice(
+            notice: viewModel.notice, onTurnOn: viewModel.turnOnNotifications, onOpenSettings: viewModel.openSettings
+        )
+    }
+}
+

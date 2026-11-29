@@ -254,27 +254,6 @@ struct ClientsView: View {
         .listRowBackground(Palette.surface)
     }
 
-    // MARK: - Toolbar
-
-    /// Import moves into the body while the list is empty, so the bar does not repeat it; the + stays everywhere.
-    @ToolbarContentBuilder
-    private var toolbar: some ToolbarContent {
-        if !viewModel.isEmpty {
-            ToolbarItem(placement: .topBarTrailing) {
-                Button(action: onImport) {
-                    Label { importClientsTitle } icon: { Image(icon: .download) }
-                }
-                .accessibilityIdentifier("clients.importButton")
-            }
-        }
-        ToolbarItem(placement: .topBarTrailing) {
-            Button(action: onAdd) {
-                Label { addClientTitle } icon: { Image(icon: .plus) }
-            }
-            .accessibilityIdentifier("clients.addButton")
-        }
-    }
-
     // MARK: - Helpers
 
     private var callFailed: Binding<Bool> {
@@ -287,21 +266,6 @@ struct ClientsView: View {
 
     private var termPlural: String {
         BidiIsolate.wrap(profile.clientTerm.pluralText(in: locale))
-    }
-
-    private var termSingular: String {
-        BidiIsolate.wrap(profile.clientTerm.singularText(in: locale))
-    }
-
-    /// "Add client", "Add patient": the + and the empty list's first button say what they add.
-    private var addClientTitle: Text {
-        Text(LocalizedStringResource("clients.addClient", defaultValue: "Add \(termSingular)").localized(in: locale))
-    }
-
-    private var importClientsTitle: Text {
-        Text(
-            LocalizedStringResource("clients.importClients", defaultValue: "Import \(termPlural)").localized(in: locale)
-        )
     }
 
     /// "Search clients", without isolate marks: the system field reads its prompt as its name, so a spoken label
@@ -335,6 +299,44 @@ private extension ClientsView {
                 "clients.badge.cancelsOften", entries: ClientsRotorEntries.cancelsOften(visible, locale: locale),
                 label: \.label, isOffered: all.contains(where: \.habits.cancelsOften), locale: locale
             )
+    }
+}
+
+// MARK: - Toolbar and button titles
+
+private extension ClientsView {
+    /// Import moves into the body while the list is empty, so the bar does not repeat it; the + stays everywhere.
+    @ToolbarContentBuilder
+    var toolbar: some ToolbarContent {
+        if !viewModel.isEmpty {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button(action: onImport) {
+                    Label { importClientsTitle } icon: { Image(icon: .download) }
+                }
+                .accessibilityIdentifier("clients.importButton")
+            }
+        }
+        ToolbarItem(placement: .topBarTrailing) {
+            Button(action: onAdd) {
+                Label { addClientTitle } icon: { Image(icon: .plus) }
+            }
+            .accessibilityIdentifier("clients.addButton")
+        }
+    }
+
+    var termSingular: String {
+        BidiIsolate.wrap(profile.clientTerm.singularText(in: locale))
+    }
+
+    /// "Add client", "Add patient": the + and the empty list's first button say what they add.
+    var addClientTitle: Text {
+        Text(LocalizedStringResource("clients.addClient", defaultValue: "Add \(termSingular)").localized(in: locale))
+    }
+
+    var importClientsTitle: Text {
+        Text(
+            LocalizedStringResource("clients.importClients", defaultValue: "Import \(termPlural)").localized(in: locale)
+        )
     }
 }
 

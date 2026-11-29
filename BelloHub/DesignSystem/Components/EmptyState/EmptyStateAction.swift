@@ -18,7 +18,7 @@ struct EmptyStateAction: Identifiable {
     }
 
     enum Kind {
-        case perform(@MainActor () -> Void)
+        case perform(() -> Void)
         /// The system share sheet with this link (the Clients tab's "Share your booking link").
         case share(URL)
     }
@@ -40,7 +40,7 @@ struct EmptyStateAction: Identifiable {
     }
 
     static func primary(
-        _ title: Text, icon: Icon? = nil, id: String, isLoading: Bool = false, action: @escaping @MainActor () -> Void
+        _ title: Text, icon: Icon? = nil, id: String, isLoading: Bool = false, action: @escaping () -> Void
     ) -> EmptyStateAction {
         EmptyStateAction(
             level: .primary, title: title, icon: icon, identifier: id, isLoading: isLoading, kind: .perform(action)
@@ -48,13 +48,13 @@ struct EmptyStateAction: Identifiable {
     }
 
     static func secondary(
-        _ title: Text, icon: Icon? = nil, id: String, action: @escaping @MainActor () -> Void
+        _ title: Text, icon: Icon? = nil, id: String, action: @escaping () -> Void
     ) -> EmptyStateAction {
         EmptyStateAction(level: .secondary, title: title, icon: icon, identifier: id, kind: .perform(action))
     }
 
     static func tertiary(
-        _ title: Text, icon: Icon? = nil, id: String, action: @escaping @MainActor () -> Void
+        _ title: Text, icon: Icon? = nil, id: String, action: @escaping () -> Void
     ) -> EmptyStateAction {
         EmptyStateAction(level: .tertiary, title: title, icon: icon, identifier: id, kind: .perform(action))
     }
