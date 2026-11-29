@@ -30,4 +30,10 @@ enum HeroPalette {
     static let ink2 = Color(hex: 0xD6D6D3)
     /// Quiet chips and secondary buttons on the hero (a lighter graphite).
     static let raised = Color(hex: 0x3A3A3A)
+    /// The faint track of a count ring on the hero (`CountRing`). Decorative: the filled arc and the number carry it.
+    static let ringTrack = Color(hex: 0x3A3A3A)
+    /// The filled arc of a count ring, from its start to its end: a lighter orange than the glow, so the arc keeps 3:1
+    /// over the glow and the mist at their peaks (the logo orange there is 2.5:1; `HeroContrastTests`).
+    static let ringStart = Color(hex: 0xFF8A5C)
+    static let ringEnd = Color(hex: 0xFFB48A)
 }

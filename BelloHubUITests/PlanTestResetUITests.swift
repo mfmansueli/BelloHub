@@ -28,9 +28,11 @@ final class PlanTestResetUITests: XCTestCase {
         app.bringIntoView(app.buttons["plan.testReset.button"])
         app.tapButton("plan.testReset.button")
         app.tapButton("plan.testReset.confirmButton")
-        // At 0 used the screens show no counter, as for a new account (RegistrationUsage reads 0 as nothing yet).
+        // At 0 used the hero shows the full ring, as for a new account (a read 0 is known, not "nothing yet"); More's
+        // row goes back to "No plan yet", which it says while none is used.
         XCTAssertTrue(
-            waitUntil { Self.showsNoCount(app.element("plan.status").label) }, app.element("plan.status").label
+            waitUntil { app.element("plan.status").label.contains("10 free client registrations to use") },
+            app.element("plan.status").label
         )
         app.navigationBars.buttons.element(boundBy: 0).tap()
         XCTAssertTrue(waitUntil { Self.showsNoCount(planRow.label) }, planRow.label)

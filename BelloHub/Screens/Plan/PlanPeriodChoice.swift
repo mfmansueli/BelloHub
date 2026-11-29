@@ -1,0 +1,72 @@
+//
+//  PlanPeriodChoice.swift
+//  BelloHub
+//
+
+import SwiftUI
+
+/// Monthly and yearly side by side (`PlanPeriodTile`), the yearly one with its saving computed from the store's
+/// prices, then one line saying both include everything. Two skeleton tiles while the store answers. At the
+/// accessibility text sizes the tiles stack, so a price never squeezes.
+struct PlanPeriodChoice: View {
+    let offers: [PlanOffer]
+    let isLoading: Bool
+    let choice: PlanPeriod
+    let savingsPercent: Int?
+    let onChoose: (PlanPeriod) -> Void
+
+    @Environment(\.locale) private var locale
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    private static let skeletonHeight: CGFloat = 88
+
+    var body: some View {
+        VStack(spacing: Spacing.sm) {
+            if isLoading && offers.isEmpty {
+                layout {
+                    Skeleton(height: Self.skeletonHeight, cornerRadius: Radius.tile)
+                    Skeleton(height: Self.skeletonHeight, cornerRadius: Radius.tile)
+                }
+                .accessibilityIdentifier("plan.loading")
+            } else {
+                layout {
+                    ForEach(PlanPeriod.allCases) { period in
+                        if let offer = offers.first(where: { $0.period == period }) { tile(offer) }
+                    }
+                }
+                .fixedSize(horizontal: false, vertical: true)
+                // Room for the saving's tab, which stands half above the yearly tile.
+                .padding(.top, savingsPercent == nil ? 0 : Spacing.sm)
+            }
+            Text("plan.sameFeatures")
+                .font(Typography.footnote)
+                .foregroundStyle(Palette.ink2)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity)
+        }
+    }
+
+    private var layout: AnyLayout {
+        dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(spacing: Spacing.md))
+            : AnyLayout(HStackLayout(spacing: Spacing.row))
+    }
+
+    private func tile(_ offer: PlanOffer) -> some View {
+        PlanPeriodTile(
+            title: String(localized: offer.period.label.localized(in: locale)),
+            price: offer.displayPrice,
+            perPeriod: String(localized: offer.period.perPeriod.localized(in: locale)),
+            saving: saving(for: offer.period),
+            isSelected: choice == offer.period,
+            identifier: "plan.choice.\(offer.period.rawValue)"
+        ) { onChoose(offer.period) }
+    }
+
+    private func saving(for period: PlanPeriod) -> String? {
+        guard period == .yearly, let savingsPercent else { return nil }
+        return String(localized: LocalizedStringResource("plan.saving", defaultValue: "Save \(savingsPercent)%")
+            .localized(in: locale))
+    }
+}

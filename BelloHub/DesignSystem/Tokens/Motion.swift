@@ -39,6 +39,10 @@ enum Motion {
         /// One beat of the unread dot's ring. Two of them fit the 5 s that WCAG 2.2.2 allows moving information
         /// before it must stop (`UnreadPulse`).
         static let dotPulse = 2.5
+        /// A count ring drawing in from empty to its value while its number counts up (`CountRing`, Plan's hero).
+        static let gauge = 0.9
+        /// One crossing of the shine band over a primary button (`ShineSweep`).
+        static let shineSweep = 0.8
     }
 
     /// How far a block travels while it fades in.
@@ -58,6 +62,15 @@ enum Motion {
     static let dotPulseCount = 2
     /// The longest any information may move by itself before it stops (WCAG 2.2.2 Pause, Stop, Hide).
     static let ambientInformationBudget = 5.0
+    /// A count ring starts drawing this long after it appears, once the screen has arrived.
+    static let gaugeDelay = 0.2
+    /// Seconds from the start of one shine crossing to the next, and before the first (the button arrives first).
+    static let shineInterval = 3.6
+    static let shineFirstDelay = 1.2
+    /// Peak opacity of the shine band; the label under its brightest point is measured (`ShineContrastTests`).
+    static let shinePeakOpacity = 0.35
+    /// Decoration that repeats by itself (the hero's drift, the shine) stops after this long on screen.
+    static let ambientLimit: TimeInterval = 60
 
     /// Delay for the block at `index` of a screen's top-level blocks.
     static func arrivalDelay(index: Int) -> Double {
