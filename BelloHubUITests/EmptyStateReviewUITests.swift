@@ -96,7 +96,10 @@ final class EmptyStateReviewUITests: XCTestCase {
         app.openAlertsTab()
         let state = app.element("alerts.empty")
         XCTAssertTrue(state.waitToExist(timeout: 8), "\(run.name): no Alerts empty state")
-        if !run.largest { assertCentered(state, in: app, run: run, screen: "Alerts") }
+        // The notifications notice stays at the top; the block is centered in the space under it.
+        let notice = ["alerts.permission.turnOn", "alerts.permission.settings"].map { app.buttons[$0] }
+            .first { $0.exists }
+        if !run.largest { assertCentered(state, in: app, run: run, screen: "Alerts", below: notice) }
         save(app, run, "2-alerts")
     }
 
@@ -117,9 +120,9 @@ final class EmptyStateReviewUITests: XCTestCase {
         let services = app.buttons["more.servicesRow"]
         app.scrollUntilVisible(services)
         services.tap()
+        // Under the services list, so at the largest sizes it exists only once scrolled to.
         let addOns = app.buttons["services.addOnsLink"]
-        XCTAssertTrue(addOns.waitToExist(timeout: 5), "\(run.name): no Add-ons link")
-        app.scrollUntilVisible(addOns)
+        XCTAssertTrue(app.scrollUntilVisible(addOns), "\(run.name): no Add-ons link")
         addOns.tap()
         checkState(app, state: "addOns.empty", button: "addOns.empty.addButton", run: run, name: "5-addons")
         app.goBack()
@@ -181,15 +184,17 @@ final class EmptyStateReviewUITests: XCTestCase {
 
     // MARK: - Helpers
 
-    /// The block's middle sits in the upper half of the space between the bars, and not against the top.
+    /// The block's middle sits in the upper half of the space between the bars (or under `below`, a view kept above
+    /// it), and not against the top.
     private func assertCentered(
-        _ block: XCUIElement, in app: XCUIApplication, run: Run, screen: String,
+        _ block: XCUIElement, in app: XCUIApplication, run: Run, screen: String, below: XCUIElement? = nil,
         file: StaticString = #filePath, line: UInt = #line
     ) {
         let bar = app.navigationBars.firstMatch
         let tabs = app.tabBars.firstMatch
+        let barBottom = bar.exists ? bar.frame.maxY : app.frame.minY
         assertCentered(
-            block, top: bar.exists ? bar.frame.maxY : app.frame.minY,
+            block, top: max(barBottom, below?.frame.maxY ?? barBottom),
             bottom: tabs.exists ? tabs.frame.minY : app.frame.maxY, run: run, screen: screen, file: file, line: line
         )
     }
@@ -204,6 +209,12 @@ final class EmptyStateReviewUITests: XCTestCase {
             "\(screen): bars \(top)...\(bottom), block \(block.frame.minY)...\(block.frame.maxY)",
             named: "\(run.name)-\(screen)"
         )
+        // No room to move (the day off on an iPhone SE; 80 is the screen's and the state's own vertical padding): it
+        // starts at the top and scrolls.
+        guard block.frame.height + 80 < free else {
+            XCTAssertLessThan(block.frame.minY, top + 50, "\(run.name) \(screen): a tall block not at the top")
+            return
+        }
         XCTAssertLessThanOrEqual(
             middle, top + free / 2 + 2, "\(run.name) \(screen): below the middle", file: file, line: line
         )

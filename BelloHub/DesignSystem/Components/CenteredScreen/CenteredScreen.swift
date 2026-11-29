@@ -18,8 +18,6 @@ struct CenteredScreen<Content: View>: View {
     private let centers: Bool
     private let content: Content
 
-    @State private var visibleHeight: CGFloat = 0
-
     private static var verticalPadding: CGFloat { Spacing.md }
 
     /// `centers` off gives a plain top-aligned scroll stack, so a screen can keep one container while its content
@@ -36,20 +34,22 @@ struct CenteredScreen<Content: View>: View {
     }
 
     var body: some View {
-        ScrollView {
-            OpticalCenterLayout(
-                minHeight: max(0, visibleHeight - 2 * Self.verticalPadding), spacing: spacing, centersLast: centers
-            ) {
-                content
+        // The height she sees: the reader's size less the safe area it still carries. On a tab or a pushed screen the
+        // reader already sits between the bars; under a parent that reaches under them (the Calendar's pager) the
+        // insets name the bars. The scroll view's own geometry (container less content insets) was tried first and
+        // matched the bars on no host: the block sat up to 165 pt high on the tabs and ran under the tab bar on the
+        // Calendar's day page.
+        GeometryReader { proxy in
+            let visible = proxy.size.height - proxy.safeAreaInsets.top - proxy.safeAreaInsets.bottom
+            ScrollView {
+                OpticalCenterLayout(
+                    minHeight: max(0, visible - 2 * Self.verticalPadding), spacing: spacing, centersLast: centers
+                ) {
+                    content
+                }
+                .padding(.horizontal, margin)
+                .padding(.vertical, Self.verticalPadding)
             }
-            .padding(.horizontal, margin)
-            .padding(.vertical, Self.verticalPadding)
-        }
-        // The height she sees: the scroll view less the bars over it (the content insets carry the safe area).
-        .onScrollGeometryChange(for: CGFloat.self) { geometry in
-            geometry.containerSize.height - geometry.contentInsets.top - geometry.contentInsets.bottom
-        } action: { _, height in
-            visibleHeight = max(0, height)
         }
     }
 }

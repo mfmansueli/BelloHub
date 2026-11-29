@@ -30,6 +30,10 @@ struct EmptyState: View {
 
     @ScaledMetric(relativeTo: .title) private var tileSide: CGFloat = 64
 
+    /// The neutral tile grows with the text up to here: at the largest sizes it reached 125 pt, bigger than the brand
+    /// art and pushing the title and buttons off the screen.
+    private static let maxTileSide: CGFloat = 88
+
     init(
         icon: Icon, title: LocalizedStringKey, message: LocalizedStringKey, artwork: Artwork = .brand,
         actions: [EmptyStateAction] = [], footnote: Text? = nil
@@ -57,7 +61,8 @@ struct EmptyState: View {
         VStack(spacing: Spacing.md) {
             switch artwork {
             case .brand: illustration
-            case .neutral: IconTile(icon: icon, tint: .neutral, side: tileSide).accessibilityHidden(true)
+            case .neutral:
+                IconTile(icon: icon, tint: .neutral, side: min(tileSide, Self.maxTileSide)).accessibilityHidden(true)
             }
             VStack(spacing: Spacing.md) {
                 title
