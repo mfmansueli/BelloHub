@@ -764,7 +764,7 @@
    "Atla",
    "Lewati",
    "छोड़ें",
-   "تخطّي"
+   "تخطٍّ"
   ],
   [
    "treatmentFlow.next.title",
@@ -780,7 +780,7 @@
    "%1$@ %2$@ için ne zaman geri gelmeli?",
    "Kapan %1$@ sebaiknya kembali untuk %2$@?",
    "%1$@ को %2$@ के लिए कब वापस आना चाहिए?",
-   "متى يجب أن تعود %1$@ لجلسة %2$@؟"
+   "متى موعد عودة %1$@ لجلسة %2$@؟"
   ],
   [
    "treatmentFlow.no",
@@ -1596,7 +1596,7 @@
    "Devam etmek için %lld alan için daha karar verin.",
    "Putuskan %lld lagi untuk melanjutkan.",
    "आगे बढ़ने के लिए %lld पर और फ़ैसला करें।",
-   "قرّري بشأن %lld أخرى للمتابعة."
+   "يلزم البتّ في %lld أخرى للمتابعة."
   ],
   [
    "treatmentFlow.review.rejected",

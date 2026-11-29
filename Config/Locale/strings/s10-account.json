@@ -2220,7 +2220,7 @@
    "Takvim erişimi kapalı. Ayarlar’dan izin verin.",
    "Akses kalender mati. Izinkan di Pengaturan.",
    "कैलेंडर एक्सेस बंद है। सेटिंग्स में अनुमति दें।",
-   "الوصول إلى التقويم متوقف. اسمحي به من الإعدادات."
+   "الوصول إلى التقويم غير مفعّل. يمكن السماح به من الإعدادات."
   ],
   [
    "integrations.section.messaging",
@@ -3836,7 +3836,7 @@
    "iPhone’unuzda oluşturuldu. Kişisel ve sağlık verileri içerir: güvende tutun.",
    "Dibuat di iPhone kamu. Berisi data pribadi dan kesehatan: simpan dengan aman.",
    "आपके iPhone पर बना। इसमें निजी और स्वास्थ्य डेटा है: सुरक्षित रखें।",
-   "أُنشئ على iPhone. يحتوي على بيانات شخصية وصحية: احتفظي به في مكان آمن."
+   "أُنشئ على iPhone. يحتوي على بيانات شخصية وصحية: يُرجى الاحتفاظ به في مكان آمن."
   ],
   [
    "recoveryKey.title",

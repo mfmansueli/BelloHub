@@ -28,7 +28,7 @@
    "Randevunuzu aldıktan sonra onay sayfasında ve e-postayla kişisel bir bağlantı alırsınız. İptal etmek veya ertelemek için istediğiniz zaman kullanın. Uygulama ya da şifre gerekmez.",
    "Setelah memesan, Anda mendapat tautan pribadi di halaman konfirmasi dan lewat email. Gunakan kapan saja untuk membatalkan atau menjadwalkan ulang. Tanpa aplikasi atau kata sandi.",
    "बुकिंग के बाद आपको कन्फ़र्मेशन पेज पर और ईमेल से एक निजी लिंक मिलता है। रद्द करने या समय बदलने के लिए इसे कभी भी इस्तेमाल करें। न ऐप चाहिए, न पासवर्ड।",
-   "بعد الحجز تحصل على رابط شخصي في صفحة التأكيد وعلى بريدك الإلكتروني. استخدمه في أي وقت لإلغاء الموعد أو إعادة جدولته. دون تطبيق أو كلمة مرور."
+   "بعد الحجز يصل رابط شخصي في صفحة التأكيد وعلى بريدك الإلكتروني. يمكن استخدامه في أي وقت لإلغاء الموعد أو إعادة جدولته. دون تطبيق أو كلمة مرور."
   ],
   [
    "policy.rule.free",
@@ -299,12 +299,12 @@
     "other": "देर होने पर {professional} आपका समय %lld मिनट तक रोककर रखते हैं। इसी पेज से बता दें।"
    },
    {
-    "zero": "إذا تأخرت، يبقى موعدك محفوظًا لدى {professional} لمدة %lld دقيقة. أبلغ بذلك من هذه الصفحة.",
-    "one": "إذا تأخرت، يبقى موعدك محفوظًا لدى {professional} لمدة دقيقة واحدة. أبلغ بذلك من هذه الصفحة.",
-    "two": "إذا تأخرت، يبقى موعدك محفوظًا لدى {professional} لمدة دقيقتين. أبلغ بذلك من هذه الصفحة.",
-    "few": "إذا تأخرت، يبقى موعدك محفوظًا لدى {professional} لمدة %lld دقائق. أبلغ بذلك من هذه الصفحة.",
-    "many": "إذا تأخرت، يبقى موعدك محفوظًا لدى {professional} لمدة %lld دقيقة. أبلغ بذلك من هذه الصفحة.",
-    "other": "إذا تأخرت، يبقى موعدك محفوظًا لدى {professional} لمدة %lld دقيقة. أبلغ بذلك من هذه الصفحة."
+    "zero": "عند التأخر، يبقى موعدك محفوظًا لدى {professional} لمدة %lld دقيقة. ويمكن الإبلاغ بذلك من هذه الصفحة.",
+    "one": "عند التأخر، يبقى موعدك محفوظًا لدى {professional} لمدة دقيقة واحدة. ويمكن الإبلاغ بذلك من هذه الصفحة.",
+    "two": "عند التأخر، يبقى موعدك محفوظًا لدى {professional} لمدة دقيقتين. ويمكن الإبلاغ بذلك من هذه الصفحة.",
+    "few": "عند التأخر، يبقى موعدك محفوظًا لدى {professional} لمدة %lld دقائق. ويمكن الإبلاغ بذلك من هذه الصفحة.",
+    "many": "عند التأخر، يبقى موعدك محفوظًا لدى {professional} لمدة %lld دقيقة. ويمكن الإبلاغ بذلك من هذه الصفحة.",
+    "other": "عند التأخر، يبقى موعدك محفوظًا لدى {professional} لمدة %lld دقيقة. ويمكن الإبلاغ بذلك من هذه الصفحة."
    }
   ],
   [
@@ -1583,7 +1583,7 @@
    "QR kod ve nereye koyacağınız",
    "Kode QR dan tempat menaruhnya",
    "QR कोड और उसे कहाँ लगाएँ",
-   "رمز QR وأين تضعه"
+   "رمز QR وأين يُوضع"
   ],
   [
    "bookingSettings.section.taking",
@@ -2660,7 +2660,7 @@
    "Nereye koymalı",
    "Tempat menaruhnya",
    "इसे कहाँ लगाएँ",
-   "أين تضعه"
+   "أين يُوضع"
   ],
   [
    "shareLink.instagram.title",
@@ -3163,7 +3163,7 @@
    "Siz onaylayana kadar mevcut saatleri ayrılmış kalır.",
    "Waktu mereka saat ini tetap terpesan sampai kamu menyetujui.",
    "आपके हाँ कहने तक उनका मौजूदा समय बुक रहता है।",
-   "يبقى موعدهم الحالي محجوزًا إلى أن توافق."
+   "يبقى موعدهم الحالي محجوزًا إلى حين موافقتك."
   ],
   [
    "cancelPolicy.move.message.title",
@@ -3698,7 +3698,7 @@
    "Müşteri bir saat talep edebilir. Siz onaylar ya da reddedersiniz.",
    "Klien dapat meminta waktu. Kamu mengonfirmasi atau menolak.",
    "क्लाइंट समय माँग सकते हैं। आप पुष्टि करते हैं या मना कर देते हैं।",
-   "يمكن للعملاء طلب موعد. تؤكده أنت أو ترفضه."
+   "يمكن للعملاء طلب موعد، والقرار لك بالتأكيد أو الرفض."
   ],
   [
    "noShowPolicy.action.pause.title",
@@ -3734,24 +3734,24 @@
   ],
   [
    "noShowPolicy.messages.title",
-   "Row that opens the quick replies.",
-   "Ready-made messages",
-   "Mensagens prontas",
-   "Mensagens prontas",
-   "Mensajes listos para usar",
-   "Mensajes listos para usar",
-   "Messaggi pronti",
-   "Messages prêts à l'emploi",
-   "Fertige Nachrichten",
-   "Hazır mesajlar",
-   "Pesan siap pakai",
-   "तैयार संदेश",
-   "رسائل جاهزة"
+   "Booking page row that opens the Quick replies screen: exactly each language's quickReplies.title (glossary \"quick replies\", LANG-08).",
+   "Quick replies",
+   "Respostas rápidas",
+   "Respostas rápidas",
+   "Respuestas rápidas",
+   "Respuestas rápidas",
+   "Risposte rapide",
+   "Réponses rapides",
+   "Schnellantworten",
+   "Hızlı yanıtlar",
+   "Balasan cepat",
+   "त्वरित जवाब",
+   "ردود سريعة"
   ],
   [
    "noShowPolicy.messages.subtitle",
-   "Subtitle of the quick replies row.",
-   "Edit the notes you send",
+   "Subtitle of the Quick replies row: she edits the ready-made messages she sends. \"Messages\", never \"notes\" (notes are what she records about a client).",
+   "Edit the messages you send",
    "Edite as mensagens que você envia",
    "Edite as mensagens que envia",
    "Edita los mensajes que envías",
@@ -4210,7 +4210,7 @@
    "Yanıta bir ad verin.",
    "Beri nama pada balasan.",
    "जवाब को एक नाम दें।",
-   "أعطِ الرد اسمًا."
+   "يُرجى تسمية الرد."
   ],
   [
    "quickReplies.editor.error.tooLong",

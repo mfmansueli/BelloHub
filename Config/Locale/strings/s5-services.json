@@ -1859,7 +1859,7 @@
    "Sağlık formu eşleştiğinde bir uyarı görürsünüz. Randevuyu asla engellemez.",
    "Kamu melihat peringatan saat formulir kesehatan klien cocok. Pemesanan tidak pernah dihentikan.",
    "क्लाइंट का स्वास्थ्य फ़ॉर्म मेल खाने पर आपको चेतावनी दिखती है। यह बुकिंग को कभी नहीं रोकती।",
-   "ترى تحذيرًا عندما يتطابق نموذج الصحة. لا يمنع ذلك أي حجز أبدًا."
+   "يظهر تحذير عندما يتطابق نموذج الصحة. لا يمنع ذلك أي حجز أبدًا."
   ],
   [
    "services.contra.minor",
@@ -2051,7 +2051,7 @@
    "İstediğiniz adı verin",
    "Beri nama sesuka kamu",
    "अपनी पसंद का नाम दें",
-   "سمّها كما تشاء"
+   "اسم من اختيارك"
   ],
   [
    "services.editor.offered",
@@ -2291,7 +2291,7 @@
    "Kullandığınız ve önerdiğiniz ürünler",
    "Yang kamu pakai dan rekomendasikan",
    "जो आप इस्तेमाल करते हैं और सुझाते हैं",
-   "ما تستخدمه وتوصي به"
+   "المنتجات المستخدمة والموصى بها"
   ],
   [
    "services.patch.hint",

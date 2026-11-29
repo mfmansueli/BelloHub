@@ -891,7 +891,7 @@
    "Geri gelir",
    "Kembali",
    "वापस आते हैं",
-   "تعود"
+   "يعود"
   ],
   [
    "clientProfile.habits.everyWeeks",
@@ -1344,7 +1344,7 @@
    "Gizli kalır. “Başlamadan önce” ekranının en üstünde görünür.",
    "Tetap pribadi. Muncul di bagian atas “Sebelum mulai”.",
    "यह निजी रहता है। यह “शुरू करने से पहले” स्क्रीन में सबसे ऊपर दिखता है।",
-   "تبقى خاصة. تظهر في أعلى شاشة «قبل أن تبدأ»."
+   "تبقى خاصة. تظهر في أعلى شاشة «قبل البدء»."
   ],
   [
    "clientForm.duplicate.title",
@@ -1680,7 +1680,7 @@
    "Neden (yalnızca siz görürsünüz)",
    "Alasan (hanya kamu yang melihat)",
    "कारण (सिर्फ़ आप देखते हैं)",
-   "السبب (تراه أنت فقط)"
+   "السبب (لا يراه سواك)"
   ],
   [
    "clientEdit.stop.reasonPrompt",

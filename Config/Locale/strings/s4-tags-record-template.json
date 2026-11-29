@@ -1112,7 +1112,7 @@
    "Nasıl doldurursunuz?",
    "Bagaimana kamu mengisinya?",
    "आप इसे कैसे भरते हैं?",
-   "كيف تملؤه؟"
+   "طريقة التعبئة؟"
   ],
   [
    "fieldEditor.kind.locked",
@@ -1288,7 +1288,7 @@
    "Mevcut kayıtlar yazdıklarınızı korur. Yalnızca duraklatmak için kapatın.",
    "Catatan yang tersimpan tetap berisi tulisanmu. Untuk menjedanya, matikan saja.",
    "सहेजे गए रिकॉर्ड में आपका लिखा हुआ बना रहेगा। रोकने के लिए इसे बंद कर दें।",
-   "تحتفظ السجلات المحفوظة بما كتبته. ولإيقافه مؤقتًا يمكن إيقاف تشغيله بدلًا من حذفه."
+   "تحتفظ السجلات المحفوظة بما كُتب فيها. ولإيقافه مؤقتًا يمكن إيقاف تشغيله بدلًا من حذفه."
   ],
   [
    "fieldEditor.delete.confirm",

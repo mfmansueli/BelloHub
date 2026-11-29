@@ -46,16 +46,21 @@ struct WelcomeFitTests {
         }
     }
 
-    @Test("An iPhone SE shows the four rows without scrolling", arguments: AppLocalization.allCases)
+    /// Bold Text too: its heavier strokes are wider, and the rows must still never scroll at the default size.
+    @Test("An iPhone SE shows the four rows without scrolling, with Bold Text too", arguments: AppLocalization.allCases)
     func rowsFitOnTheSmallestScreen(localization: AppLocalization) {
-        for offersPhone in [false, true] {
-            let room = room(on: .iPhoneSE, localization: localization, offersPhone: offersPhone)
-            let card = height(of: WelcomeSampleCard(), width: Screen.iPhoneSE.contentWidth, localization: localization)
-            let rest = height(of: WelcomeIntro(), width: Screen.iPhoneSE.contentWidth, localization: localization)
-            #expect(
-                WelcomeFit.height(card: card, rest: rest, room: room) == room,
-                "\(localization.rawValue), phone \(offersPhone): \(Int(rest)) pt of rows in \(Int(room)) pt"
-            )
+        let width = Screen.iPhoneSE.contentWidth
+        for weight in [LegibilityWeight.regular, .bold] {
+            for offersPhone in [false, true] {
+                let room = room(on: .iPhoneSE, localization: localization, offersPhone: offersPhone, weight: weight)
+                let card = height(of: WelcomeSampleCard(), width: width, localization: localization, weight: weight)
+                let rest = height(of: WelcomeIntro(), width: width, localization: localization, weight: weight)
+                #expect(
+                    WelcomeFit.height(card: card, rest: rest, room: room) == room,
+                    "\(localization.rawValue), phone \(offersPhone)\(weight == .bold ? ", Bold Text" : ""): "
+                        + "\(Int(rest)) pt of rows in \(Int(room)) pt"
+                )
+            }
         }
     }
 
@@ -112,7 +117,9 @@ struct WelcomeFitTests {
     // MARK: - Helpers
 
     /// The height left for the content: the screen minus its safe areas and the pinned buttons.
-    private func room(on screen: Screen, localization: AppLocalization, offersPhone: Bool) -> CGFloat {
+    private func room(
+        on screen: Screen, localization: AppLocalization, offersPhone: Bool, weight: LegibilityWeight = .regular
+    ) -> CGFloat {
         let defaults = UserDefaults(suiteName: "WelcomeFitTests.\(UUID().uuidString)") ?? .standard
         let session = SessionService(provider: FakeAuthProvider(), defaults: defaults)
         let appleSignIn = AppleSignInViewModel(
@@ -120,7 +127,7 @@ struct WelcomeFitTests {
         )
         let actions = height(
             of: WelcomeActions(appleSignIn: appleSignIn, offersPhone: offersPhone, onUsePhone: {}),
-            width: screen.size.width, localization: localization
+            width: screen.size.width, localization: localization, weight: weight
         )
         return screen.size.height - screen.safeTop - screen.safeBottom - actions
     }

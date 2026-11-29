@@ -524,7 +524,7 @@
    "Başlamadan önce",
    "Sebelum mulai",
    "शुरू करने से पहले",
-   "قبل أن تبدأ"
+   "قبل البدء"
   ],
   [
    "appointment.action.complete",
@@ -1324,7 +1324,7 @@
    "Kaydettikten sonra WhatsApp'ta. Önce siz okursunuz.",
    "Di WhatsApp, setelah kamu menyimpan. Kamu membacanya dulu.",
    "सहेजने के बाद WhatsApp में। पहले आप इसे पढ़ेंगे।",
-   "في واتساب بعد الحفظ. تقرؤها أولًا."
+   "في واتساب بعد الحفظ، وتُعرض عليك قبل الإرسال."
   ],
   [
    "noShowMark.confirm",
@@ -1857,7 +1857,7 @@
    "Sayaç sıfırlansın mı?",
    "Mulai hitungan dari nol?",
    "गिनती शून्य से शुरू करें?",
-   "هل تبدأ العدّ من الصفر؟"
+   "بدء العدّ من الصفر؟"
   ],
   [
    "noShowHistory.reset.confirmMessage",
@@ -1921,7 +1921,7 @@
    "Bunu yalnızca siz görürsünüz. Müşteri kuralınızı rezervasyon sayfanızdan bilir ve gözden geçirmenizi isteyebilir.",
    "Hanya kamu yang melihat ini. Klien tahu aturan kamu dari halaman pemesanan dan dapat meminta kamu meninjaunya.",
    "इसे सिर्फ़ आप देखते हैं। क्लाइंट को आपके नियम की जानकारी आपके बुकिंग पेज पर मिलती है, और वह आपसे उसकी समीक्षा करने को कह सकता है।",
-   "أنت وحدك ترى هذا. يعرف العميل قاعدتك من صفحة الحجز، ويمكنه أن يطلب منك مراجعتها."
+   "لا يرى هذا سواك. يعرف العميل قاعدتك من صفحة الحجز، ويمكنه أن يطلب منك مراجعتها."
   ],
   [
    "noShowHistory.error.load",
@@ -2017,7 +2017,7 @@
    "Kime haber verilecek",
    "Siapa yang diberi tahu",
    "किसे बताना है",
-   "من تُبلغ"
+   "من يلزم إبلاغه"
   ],
   [
    "runningLate.longWait",
@@ -2113,7 +2113,7 @@
    "Başlamadan önce",
    "Sebelum mulai",
    "शुरू करने से पहले",
-   "قبل أن تبدأ"
+   "قبل البدء"
   ],
   [
    "beforeYouStart.important",

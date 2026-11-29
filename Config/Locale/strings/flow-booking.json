@@ -79,22 +79,6 @@
    "الصفحة متصلة، لكن لا توجد خدمة مفعّلة فلا يمكن الحجز."
   ],
   [
-   "bookingSettings.requirements.workplaceOptional",
-   "Readiness checklist: the workplace address is not set; it is optional to go online.",
-   "Optional. Add it if clients come to you.",
-   "Opcional. Adicione se os clientes forem até você.",
-   "Opcional. Adicione-a se os clientes vierem até si.",
-   "Opcional. Agrégala si tu clientela va a tu local.",
-   "Opcional. Añádela si tu clientela va a tu centro.",
-   "Facoltativo. Aggiungilo se la clientela viene da te.",
-   "Facultatif. Ajoutez-la si votre clientèle vient chez vous.",
-   "Optional. Füge sie hinzu, wenn deine Kundschaft zu dir kommt.",
-   "İsteğe bağlı. Müşterileriniz size geliyorsa ekleyin.",
-   "Opsional. Tambahkan jika klien datang ke tempatmu.",
-   "वैकल्पिक। अगर क्लाइंट आपके पास आते हैं तो जोड़ें।",
-   "اختياري. يمكن إضافته إذا كان العملاء يأتون إلى مكان العمل."
-  ],
-  [
    "appointment.moveRefused.title",
    "Visit detail notice title: the booking site refused the move she made to this link visit.",
    "The new time was not saved",

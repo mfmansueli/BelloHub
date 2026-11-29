@@ -51,14 +51,20 @@ MIXED_ADDRESS: set[str] = set()
 # by check_web_style and scripts/check-client-texts.py.
 CLIENT_ADDRESS = [("de", r"\b(du|dich|dir|dein\w*)\b"), ("id", r"\bkamu\b"), ("tr", r"\b(sen|senin|sana|seni)\b")]
 ARABIC = "ء-ْ"  # hamza to sukun: the letters and harakat, so a match is a whole word
+H = "[ً-ْ]*"  # any harakat (shadda included) between two letters
 COPY01_MASCULINE = (rf"(?<![{ARABIC}])[وف]?(استخدم(?![{ARABIC}])(?!\s*(\{{|%))|احتفظ(?=\s+ب(هذ|ال)))"
-                    rf"|هل\s+(تحتاج|تريد)(?![{ARABIC}])")
+                    rf"|هل\s+(تحتاج|تريد)(?![{ARABIC}])"
+                    # w5-left (docs/07 §4.7): "Before you start" is قبل البدء; the client "if you are late" is عند التأخر.
+                    rf"|قبل\s+أن\s+تبدأ(?![{ARABIC}])|إذا\s+تأخرت(?![{ARABIC}])")
 # COPY-01, what the two patterns below miss (COPY-1 found them in records and help): the feminine past with a kasra
 # before a pronoun suffix (قلتِه, كتبتِه), the feminine command قولي, a command with a pronoun suffix (احفظيه, أنهيه)
 # and the masculine احصل. The kasra only: an unvoweled تـ ending is also the first person (أحلتُ is written with a damma),
 # and not after an alef: the voweled legal texts write the plural ـاتِ with its case ending.
 COPY01_FEMININE = (rf"[ء-ي](?<!ا)تِ(ه|ها|هم|هن|ك|ني|نا)?(?![{ARABIC}])"
-                   rf"|(?<![{ARABIC}])[وف]?(ت?قولي|احصل|تراجعيه|تملئين|أنهيه|احفظيه|شاركيه|غيّ?ريه)(?![{ARABIC}])")
+                   rf"|(?<![{ARABIC}])[وف]?(ت?قولي|احصل|تراجعيه|تملئين|أنهيه|احفظيه|شاركيه|غيّ?ريه)(?![{ARABIC}])"
+                   # w5-left: the feminine commands that were in the catalog (تذكّري, احتفظي, دوّني, اسمحي, قرّري), with or
+                   # without shadda and harakat, so they cannot come back.
+                   rf"|(?<![{ARABIC}])[وف]?(تذك{H}ر{H}ي|احتفظ{H}ي|دو{H}ن{H}ي|اسمح{H}ي|قر{H}ر{H}ي)(?![{ARABIC}])")
 # (localization, pattern, why). Applied to every value of the localization; `app` rules skip client-facing keys,
 # `client` rules apply only to them.
 # LANG-01 pt: a feminine word that agrees with "cliente(s)" meaning the client in general: an article or determiner

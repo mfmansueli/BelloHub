@@ -6,8 +6,9 @@
 import SwiftUI
 
 /// One row of a "what your page needs" list: an icon tile, the requirement, what she has for it, an optional note, and
-/// at its end a check when it is done. A suggestion she should look at says "Check" in an amber chip under the words;
-/// a missing requirement turns its tile rose. The same row on the setup's Ready step and on Booking page (D115), so the
+/// at its end a check when it is done. Under the words a chip says how much the row matters until it is done: a missing
+/// requirement says "Required" in coral (and turns its tile rose), an optional one not set says "Optional" in grey, and
+/// a suggestion she should look at says "Check" in amber (owner, 2026-11-28: only what blocks may read as required). The same row on the setup's Ready step and on Booking page (D115), so the
 /// list reads the same before and after the setup. The label of the caller's `Button` or `NavigationLink`, which
 /// carries the identifier; it reads as one element ("Your link, bellohub.app/ana, Available, Done").
 struct ChecklistRow: View {
@@ -16,9 +17,9 @@ struct ChecklistRow: View {
         case done
         /// Set, but only as a suggestion she should look at (the starter hours): an amber "Check" chip.
         case attention
-        /// Required and not set: a rose tile.
+        /// Required and not set: a rose tile and a coral "Required" chip.
         case missing
-        /// Optional and not set: nothing at the end.
+        /// Optional and not set: a grey "Optional" chip, nothing at the end.
         case open
     }
 
@@ -44,8 +45,8 @@ struct ChecklistRow: View {
             if let value { value.foregroundStyle(Palette.ink) }
             if let note { note.foregroundStyle(noteColor) }
         } badges: {
-            if status == .attention {
-                StatusChip(label: "checklist.check", style: StatusPalette.pending)
+            if let chip = Self.chip(for: status) {
+                StatusChip(label: chip.label, style: chip.style)
             }
         }
         .padding(.horizontal, Spacing.md)
@@ -57,7 +58,17 @@ struct ChecklistRow: View {
         .accessibilityValue(spokenStatus)
     }
 
-    /// The check and the rose tile are drawn, not written: VoiceOver hears the state in words.
+    /// The chip a status shows under the words; none once it is done (the check says it).
+    static func chip(for status: Status) -> (label: LocalizedStringKey, style: StatusStyle)? {
+        switch status {
+        case .done: nil
+        case .attention: ("checklist.check", StatusPalette.pending)
+        case .missing: ("checklist.required", StatusPalette.attention)
+        case .open: ("checklist.optional", StatusPalette.completed)
+        }
+    }
+
+    /// The check and the rose tile are drawn, not written: VoiceOver hears the state in words (the chips are read).
     private var spokenStatus: Text {
         switch status {
         case .done: Text("checklist.done")
@@ -78,6 +89,10 @@ struct ChecklistRow: View {
             note: Text(verbatim: "Check them before you share your link"), status: .attention
         )
         ChecklistRow(icon: .scissors, title: Text(verbatim: "Services"), status: .missing)
+        ChecklistRow(
+            icon: .mapPin, title: Text(verbatim: "Where you see clients"), note: Text(verbatim: "Add your address."),
+            status: .open
+        )
     }
     .padding()
     .background(Palette.bg)

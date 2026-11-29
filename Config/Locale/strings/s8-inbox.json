@@ -27,8 +27,8 @@
    "Keine Verbindung. Du siehst den Stand der letzten Synchronisierung.",
    "Bağlantı yok. Gördükleriniz son eşitlemeden.",
    "Tidak ada koneksi. Yang kamu lihat berasal dari sinkronisasi terakhir.",
-   "कनेक्शन नहीं है। आप जो देख रही हैं वह पिछली सिंक का है।",
-   "لا يوجد اتصال. ما تراه من آخر مزامنة."
+   "कनेक्शन नहीं है। आप जो देख रहे हैं वह पिछली सिंक का है।",
+   "لا يوجد اتصال. المعروض من آخر مزامنة."
   ],
   [
    "inbox.error.busy",
@@ -428,7 +428,7 @@
    "%@ bu saati istedi. Siz onaylayana kadar hiçbir şey ayrılmaz.",
    "%@ meminta waktu ini. Belum ada yang dipesan sampai kamu setuju.",
    "%@ ने यह समय माँगा है। आपकी हाँ के बिना कुछ बुक नहीं होता।",
-   "طلب %@ هذا الموعد. لا يُحجز شيء حتى توافق."
+   "طلب %@ هذا الموعد. لا يُحجز شيء قبل موافقتك."
   ],
   [
    "bookingRequest.reason.noShowLimit.title",
@@ -796,7 +796,7 @@
    "Bir saat boşaldı. İsteyenlere teklif edin.",
    "Ada waktu yang kosong. Tawarkan kepada yang meminta.",
    "एक समय खाली हुआ। जिन्होंने माँगा था उन्हें पेशकश करें।",
-   "أصبح موعد متاحًا. اعرضه على من طلبوا."
+   "أصبح موعد متاحًا. يمكن عرضه على من طلبوه."
   ],
   [
    "waitlist.subtitle.none",
@@ -858,7 +858,7 @@
    "En attente pour ce jour",
    "Warten auf diesen Tag",
    "Bu gün için bekleyenler",
-   "Menunggu hari ini",
+   "Menunggu tanggal ini",
    "इस दिन का इंतज़ार",
    "بانتظار هذا اليوم"
   ],

@@ -166,9 +166,10 @@ Taps from Home / appointment / client: 2.
 | Share your link row (112) | 6.8 | yes | ✅ | |
 | Take page offline (118-126) + confirmation (64-72) | stop | yes | 🔧 308dfd9 | Works with no active service now |
 | Readiness: Booking link address row (Cards/BookingReadinessSection.swift:39) | 6.8 | yes | ✅ | |
-| Readiness: Store location row (69) | Workplace | yes | 🔧 8577195 | Optional now |
+| Readiness: Store location row (69) | Workplace | yes | 🔧 8577195, w5-left | Optional now; "Optional" chip while not set |
 | Readiness: Offered services row (98-121) | none | no | 🔧 1a7e010 | Opens Services; new "Your hours" row opens Availability (says "Suggested hours" for the starter week) |
-| Readiness: hours | 6.5 Availability | yes | 🔧 1a7e010 | The "Your hours" row says "Suggested hours" for the unconfirmed starter week; it does not block going online (BS-18, SET-03) |
+| Readiness: hours | 6.5 Availability | yes | 🔧 1a7e010, w5-left | The "Your hours" row says "Suggested hours" for the unconfirmed starter week, with a "Check" chip; it does not block going online (BS-18, SET-03) |
+| Readiness section title | none | yes | 🔧 w5-left | "Before going online" (was "Requirements to go online", which made the place and hours read as blockers; owner 2026-11-28). The link and services rows say "Required" while missing; the notice says "Add the required items to go online", then "Ready to go online" |
 | Accepting bookings toggle (153-164) | PauseSheet | yes | ✅ | |
 | Pause details: return date, clear, choose date, Open bookings again (206-256) | publish | yes | ✅ | |
 | Confirm new clients first (166) | approvals in Inbox | yes | ✅ | |
@@ -179,7 +180,7 @@ Taps from Home / appointment / client: 2.
 States: empty n/a · loading: skeleton then settings · error: load and save notices ✅ · offline: `publish.error.offline` / `offlineLive` ✅ · done: autosave footer ✅.
 Readiness (🔧 ONB-1, D115): the same checklist as the setup's Ready (link, where you see clients by mode, services, hours).
 Friction: the readiness section disappears once live (BookingReadinessSection.swift:23), so a page that later loses its services shows only the blocked notice (fine). Long screen: link, readiness, taking bookings, workplace, rules, preview.
-Copy issues: `bookingSettings.requirements.readyMessage` says "Your store has all required information": "store" for a solo professional; `bookingSettings.requirements.workplace` "Store location" vs Workplace screen "Where you work". `bookingSettings.accepting.pausedSubtitle` and `bookingSettings.pauseSheet.message` say "can write to you": on the web there is no button to write to her (BS-03).
+Copy issues: the old `bookingSettings.requirements.readyMessage` ("Your store has ...") and `.workplace` ("Store location") rows are gone (w5-left pruned the eight unused requirement keys). `bookingSettings.accepting.pausedSubtitle` and `bookingSettings.pauseSheet.message` say "can write to you": on the web there is no button to write to her (BS-03).
 
 #### Booking rules  (BookingSettings/Cards/BookingRulesSection.swift)
 | Element | Leads to | Reaches purpose? | Status | Note |

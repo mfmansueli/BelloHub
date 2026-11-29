@@ -156,7 +156,7 @@
    "Eklediğiniz veya çevrimiçi randevu alan herkes burada görünecek.",
    "Semua orang yang kamu tambahkan, atau yang memesan online, akan muncul di sini.",
    "आप जिन्हें जोड़ते हैं या जो ऑनलाइन बुकिंग करते हैं, वे सब यहाँ दिखेंगे।",
-   "كل من تضيفه أو يحجز عبر الإنترنت سيظهر هنا."
+   "كل من يُضاف أو يحجز عبر الإنترنت سيظهر هنا."
   ],
   [
    "alerts.empty.title",
@@ -428,7 +428,7 @@
    "Şimdi kilitle",
    "Kunci sekarang",
    "अभी लॉक करें",
-   "اقفل الآن"
+   "القفل الآن"
   ],
   [
    "more.signOut",

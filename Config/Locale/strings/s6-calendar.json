@@ -364,7 +364,7 @@
    "Randevular kalır. Sonra karar verirsiniz.",
    "Janji temu tetap ada. Kamu memutuskan nanti.",
    "अपॉइंटमेंट बुक रहते हैं। आप बाद में तय करें।",
-   "تبقى المواعيد محجوزة. تقرر لاحقًا."
+   "تبقى المواعيد محجوزة، ويمكن اتخاذ القرار لاحقًا."
   ],
   [
    "blockTime.save",
@@ -1020,7 +1020,7 @@
    "Ouvre ce jour dans la vue par jour",
    "Öffnet diesen Tag in der Tagesansicht",
    "Bu günü gün görünümünde açar",
-   "Membuka hari ini di tampilan harian",
+   "Membuka tanggal ini di tampilan harian",
    "इस दिन को दिन के दृश्य में खोलता है",
    "يفتح هذا اليوم في عرض اليوم"
   ],
@@ -1822,7 +1822,7 @@
    "Bugün kalan randevular",
    "Janji temu tersisa hari ini",
    "आज बाकी अपॉइंटमेंट",
-   "مواعيد متبقية اليوم"
+   "المواعيد المتبقية اليوم"
   ],
   [
    "weekGlance.tile.openSlots",
@@ -1838,7 +1838,7 @@
    "Boş saatler",
    "Slot kosong",
    "खाली स्लॉट",
-   "أوقات متاحة"
+   "الأوقات المتاحة"
   ],
   [
    "weekGlance.tile.notReturned",
@@ -1996,7 +1996,7 @@
    "Aucun créneau libre ce jour. Choisissez un autre jour ou un autre horaire.",
    "Keine freie Zeit an diesem Tag. Wähle einen anderen Tag oder eine andere Zeit.",
    "Bu gün boş saat yok. Başka bir gün veya saat seçin.",
-   "Tidak ada waktu kosong hari ini. Pilih hari atau waktu lain.",
+   "Tidak ada waktu kosong di tanggal ini. Pilih hari atau waktu lain.",
    "इस दिन कोई खाली समय नहीं है। दूसरा दिन या समय चुनें।",
    "لا توجد أوقات متاحة في هذا اليوم. يمكن اختيار يوم أو وقت آخر."
   ],
@@ -2188,7 +2188,7 @@
    "Ce jour est fermé.",
    "Dieser Tag ist geschlossen.",
    "Bu gün kapalı.",
-   "Hari ini ditutup.",
+   "Tanggal ini libur.",
    "यह दिन बंद है।",
    "هذا اليوم مغلق."
   ],
@@ -2220,9 +2220,9 @@
    "Vous ne travaillez pas ce jour-là.",
    "An diesem Tag arbeitest du nicht.",
    "Bu gün çalışmıyorsunuz.",
-   "Kamu tidak bekerja di hari ini.",
+   "Kamu tidak bekerja pada tanggal ini.",
    "आप इस दिन काम नहीं करते।",
-   "لا تعمل في هذا اليوم."
+   "هذا اليوم ليس من أيام العمل."
   ],
   [
    "scheduling.warning.closedDay.message",
@@ -2366,7 +2366,7 @@
    "Randevular arasında %@ bırakmayı seviyorsunuz.",
    "Kamu suka memberi jeda %@ di antara janji temu.",
    "आप अपॉइंटमेंट के बीच %@ रखना पसंद करते हैं।",
-   "تفضّل ترك %@ بين المواعيد."
+   "الفاصل المفضّل لديك بين المواعيد: %@."
   ],
   [
    "scheduling.warning.patchTest.title",

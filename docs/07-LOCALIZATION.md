@@ -636,6 +636,14 @@ and are not caught: use a participle, a passive or a verbal noun (*الوقت ا
 A scan is *ممسوح ضوئيًا* (bare *ممسوح* is erased); a switch that is off is *غير مفعّل / غير مفعّلة*, never *متوقف*.
 Warnings are *التحذيرات* (*التنبيهات* is the Alerts tab). Shared photos are *الصور التي تمت مشاركتها*; original entries
 *الإدخالات الأصلية*. *This iPhone* is *هذا الـ iPhone*, with the space iOS writes.
+The w5-left sweep (2026-11-29) applied the same to the rows that still gave her a command or a second-person verb:
+*Before you start* is ***قبل البدء*** (never *قبل أن تبدأ*); "Running late? Tell %@" is *هل من تأخير؟ إبلاغ %@*; "only you
+see it" is *لا يراه سواك*; "until you say yes" is *قبل موافقتك / إلى حين موافقتك*; "You do not work this day" is *هذا
+اليوم ليس من أيام العمل*; Skip is the verbal noun *تخطٍّ*. A choice in her own voice addressed to the app keeps the
+first-person form iOS itself uses (*ذكّرني لاحقًا*): *ذكّرني بالتقاطها*, *أبلغني فقط*. About the client, a name takes the
+masculine generic or a verbal noun (*يعود*, *متى موعد عودة %1$@*), never a feminine verb. Client texts too: *عند التأخر*,
+*يمكن استخدامه*, *عند تأكيده*, never *إذا تأخرت / استخدمه / إذا أكدته*. The second `COPY-01` rule now also fails on
+*قبل أن تبدأ* and *إذا تأخرت*.
 
 **Calendar day line and free time (CAL-1, D118, translator w5-cal, 2026-11-28).**
 - *Free* on the Calendar is available time, one word per language: pt *livre*, es *libre*, it *libero*, fr *libre*, de
@@ -659,8 +667,9 @@ Warnings are *التحذيرات* (*التنبيهات* is the Alerts tab). Shar
 - A date she closed never takes an adjective that agrees with her: pt *Agenda fechada neste dia*, es *Agenda cerrada este
   día*, it *Agenda chiusa in questo giorno*, fr *Agenda fermé ce jour-là*; de *An diesem Tag hast du geschlossen*.
 - **id "this day" is *tanggal ini***, and tr *bu gün*: *hari ini* and *bugün* are only today, and the calendar shows any
-  day (*Klien tidak bisa memesan tanggal ini lewat tautanmu*). Older id rows that still say *hari ini* for "this day"
-  change when they are touched.
+  day (*Klien tidak bisa memesan tanggal ini lewat tautanmu*). Every id row now follows it (w5-left, 2026-11-29: calendar.week.dayHint,
+  weekGlance.day.hint, scheduling.*, bookingSettings.preview.noTimes, waitlist.section.thatDay); "these days" is
+  *tanggal tersebut*.
 - it the Calendar's whole free day is *Tutto libero* (*giornata libera* would read as a day off).
 
 ## 5. Profession catalog

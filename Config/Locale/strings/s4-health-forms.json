@@ -371,7 +371,7 @@
    "Bir ebeveyn veya veli yanıtladı. Onamını Onamlar listesine not edin.",
    "Orang tua atau wali yang menjawab. Catat persetujuannya di daftar persetujuan.",
    "माता-पिता या अभिभावक ने उत्तर दिया। उनकी सहमति सहमतियों की सूची में नोट करें।",
-   "أجاب أحد الوالدين أو ولي الأمر. دوّني موافقته في قائمة الموافقات."
+   "أجاب أحد الوالدين أو ولي الأمر. يُرجى تدوين موافقته في قائمة الموافقات."
   ],
   [
    "health.minor.name",
@@ -1041,7 +1041,7 @@
    "En az bir soruyu açık bırakın.",
    "Biarkan setidaknya satu pertanyaan aktif.",
    "कम से कम एक सवाल चालू रखें।",
-   "أبقِ سؤالًا واحدًا على الأقل مفعّلًا."
+   "يلزم إبقاء سؤال واحد على الأقل مفعّلًا."
   ],
   [
    "formTemplates.error.load",

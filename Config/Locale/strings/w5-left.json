@@ -1,0 +1,7 @@
+{
+ "languages": ["en", "pt-BR", "pt-PT", "es-MX", "es", "it", "fr", "de", "tr", "id", "hi", "ar"],
+ "strings": [
+  ["checklist.required","Readiness checklist: coral chip under the link and services rows while they are missing (only these keep the page offline). Max ~12 chars, one or two words, must never wrap.","Required","Obrigatório","Obrigatório","Obligatorio","Obligatorio","Obbligatorio","Obligatoire","Pflicht","Zorunlu","Wajib","ज़रूरी","مطلوب"],
+  ["checklist.optional","Readiness checklist: grey chip under the place row (and WhatsApp on the setup's Ready step) while not set. Max ~12 chars, must never wrap.","Optional","Opcional","Opcional","Opcional","Opcional","Facoltativo","Facultatif","Optional","İsteğe bağlı","Opsional","वैकल्पिक","اختياري"]
+ ]
+}

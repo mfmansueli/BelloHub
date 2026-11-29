@@ -7574,7 +7574,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ينظّم ما تقوله في حقول السجل"
+            "value" : "ينظّم ما يُقال في حقول السجل"
           }
         },
         "de" : {
@@ -20546,7 +20546,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "قبل أن تبدأ"
+            "value" : "قبل البدء"
           }
         },
         "de" : {
@@ -29510,7 +29510,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Klien bisa memesan di hari-hari ini lagi."
+            "value" : "Klien bisa kembali memesan di tanggal tersebut."
           }
         },
         "it" : {
@@ -35306,7 +35306,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تذكّري اليوم"
+            "value" : "تذكير لليوم"
           }
         },
         "de" : {
@@ -35486,7 +35486,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "قبل أن تبدأ"
+            "value" : "قبل البدء"
           }
         },
         "de" : {
@@ -36116,7 +36116,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تبقى المواعيد محجوزة. تقرر لاحقًا."
+            "value" : "تبقى المواعيد محجوزة، ويمكن اتخاذ القرار لاحقًا."
           }
         },
         "de" : {
@@ -37562,7 +37562,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تم حظر الوقت الجديد، لكن الحظر القديم ما زال موجودًا. احذفه من الأوقات المحظورة."
+            "value" : "تم حظر الوقت الجديد، لكن الحظر القديم ما زال موجودًا. يمكن حذفه من الأوقات المحظورة."
           }
         },
         "de" : {
@@ -41804,7 +41804,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "طلب %@ هذا الموعد. لا يُحجز شيء حتى توافق."
+            "value" : "طلب %@ هذا الموعد. لا يُحجز شيء قبل موافقتك."
           }
         },
         "de" : {
@@ -43244,7 +43244,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "إذا لم تردّ، يصبح الموعد متاحًا من جديد في %@."
+            "value" : "إذا لم يُردّ على الطلب، يصبح الموعد متاحًا من جديد في %@."
           }
         },
         "de" : {
@@ -44960,7 +44960,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "رمز QR وأين تضعه"
+            "value" : "رمز QR وأين يُوضع"
           }
         },
         "de" : {
@@ -47270,7 +47270,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tidak ada waktu kosong di hari ini untuk layanan ini. Cek jam kerja dan jeda kamu."
+            "value" : "Tidak ada waktu kosong di tanggal ini untuk layanan ini. Cek jam kerja dan jeda kamu."
           }
         },
         "it" : {
@@ -47749,470 +47749,110 @@
         }
       }
     },
-    "bookingSettings.requirements.hours" : {
-      "comment" : "Readiness checklist row: her weekly hours (opens Availability). Never blocks going online.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "ساعات عملك"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Deine Zeiten"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your hours"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Your hours"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tu horario"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tus horarios"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tus horarios"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Vos horaires"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "आपके काम के घंटे"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Jam kerjamu"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "I tuoi orari"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Seus horários"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "O seu horário"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Çalışma saatleriniz"
-          }
-        }
-      }
-    },
-    "bookingSettings.requirements.hoursStarter" : {
-      "comment" : "Readiness checklist: under her hours while they are still the suggested starter week she never changed.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "ساعات مقترحة. يُرجى مراجعتها قبل أن يبدأ العملاء بالحجز."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Vorgeschlagene Zeiten. Prüfe sie, bevor jemand bucht."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Suggested hours. Check them before clients book."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Suggested hours. Check them before clients book."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Horario sugerido. Revísalo antes de que te reserven."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Horarios sugeridos. Revísalos antes de que te reserven."
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Horarios sugeridos. Revísalos antes de que te reserven."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Horaires suggérés. Vérifiez-les avant les premières réservations."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "सुझाए गए समय। क्लाइंट के बुक करने से पहले इन्हें देख लें।"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Jam yang disarankan. Cek dulu sebelum klien booking."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Orari suggeriti. Controllali prima che la clientela prenoti."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Horários sugeridos. Confira antes que os clientes agendem."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Horário sugerido. Confirme-o antes de os clientes marcarem."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Önerilen saatler. Müşteriler randevu almadan önce kontrol edin."
-          }
-        }
-      }
-    },
-    "bookingSettings.requirements.link" : {
-      "comment" : "Label for the booking link address requirement.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "رابطك"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Dein Link"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your link"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Your link"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tu enlace"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tu enlace"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tu enlace"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Votre lien"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "आपका लिंक"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tautanmu"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Il tuo link"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Seu link"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "O seu link"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Bağlantınız"
-          }
-        }
-      }
-    },
-    "bookingSettings.requirements.linkMissing" : {
-      "comment" : "Subtitle when booking link has not been claimed.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "اختيار رابطك"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Wähle deinen Link"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Choose your link"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Choose your link"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Elige tu enlace"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Elige tu enlace"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Elige tu enlace"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Choisissez votre lien"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "अपना लिंक चुनें"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Pilih tautanmu"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Scegli il tuo link"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Escolha seu link"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Escolha o seu link"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Bağlantınızı seçin"
-          }
-        }
-      }
-    },
     "bookingSettings.requirements.pendingTitle" : {
-      "comment" : "Notice title when requirements are incomplete.",
+      "comment" : "Booking page checklist: notice title while the link, an active service or both are missing (only these keep the page offline). \"Required\" is the same word as the Required chip (checklist.required); the verb is the publish button's (publish.action.goOnline).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "إكمال العناصر المعلقة قبل النشر"
+            "value" : "يلزم إكمال العناصر المطلوبة لتفعيل الصفحة"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Schließe die ausstehenden Punkte ab"
+            "value" : "Ergänze die Pflichtangaben, um online zu gehen"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Complete items before going online"
+            "value" : "Add the required items to go online"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Complete items before going online"
+            "value" : "Add the required items to go online"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Completa los datos pendientes"
+            "value" : "Completa los datos obligatorios para ponerte en línea"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Completa los datos pendientes"
+            "value" : "Completa los datos obligatorios para ponerte en línea"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Completa los datos pendientes"
+            "value" : "Completa los datos obligatorios para ponerte en línea"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Complétez les éléments manquants"
+            "value" : "Complétez les éléments obligatoires pour passer en ligne"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ऑनलाइन होने से पहले जानकारी पूरी करें"
+            "value" : "ऑनलाइन करने के लिए ज़रूरी जानकारी पूरी करें"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lengkapi informasi yang belum diisi"
+            "value" : "Lengkapi yang wajib untuk mulai online"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Completa gli elementi mancanti"
+            "value" : "Completa gli elementi obbligatori per andare online"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Preencha os itens pendentes"
+            "value" : "Preencha os itens obrigatórios para entrar no ar"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Preencha os itens pendentes"
+            "value" : "Preencha os itens obrigatórios para ficar online"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Eksik bilgileri tamamlayın"
+            "value" : "Çevrimiçi olmak için zorunlu adımları tamamlayın"
           }
         }
       }
     },
     "bookingSettings.requirements.readyTitle" : {
-      "comment" : "Notice title when all requirements are met.",
+      "comment" : "Booking page checklist: notice title when the link and an active service are set. Shows even while Hours still has its Check chip (a hint, not a block). Same verb as the publish button (publish.action.goOnline). Nothing agrees in gender with her. Max ~35 chars.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "جاهز للنشر على الإنترنت"
+            "value" : "كل شيء جاهز لتفعيل الصفحة"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bereit für den Onlinemodus"
+            "value" : "Alles bereit, um online zu gehen"
           }
         },
         "en" : {
@@ -48230,37 +47870,37 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Listo para publicar"
+            "value" : "Todo listo para ponerte en línea"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Listo para publicar"
+            "value" : "Todo listo para ponerte en línea"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Listo para publicar"
+            "value" : "Todo listo para ponerte en línea"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Prêt pour la mise en ligne"
+            "value" : "Tout est prêt pour passer en ligne"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ऑनलाइन जाने के लिए तैयार"
+            "value" : "ऑनलाइन करने के लिए सब तैयार है"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Siap untuk online"
+            "value" : "Siap mulai online"
           }
         },
         "it" : {
@@ -48272,199 +47912,19 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tudo pronto para ir online"
+            "value" : "Tudo pronto para entrar no ar"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tudo pronto para ir online"
+            "value" : "Tudo pronto para ficar online"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Çevrimiçi olmaya hazır"
-          }
-        }
-      }
-    },
-    "bookingSettings.requirements.services" : {
-      "comment" : "Label for active offered services requirement.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "الخدمات المقدمة"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Angebotene Leistungen"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Offered services"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Offered services"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Servicios disponibles"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Servicios disponibles"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Servicios disponibles"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Prestations proposées"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "उपलब्ध सेवाएं"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Layanan yang ditawarkan"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Servizi offerti"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Serviços disponíveis"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Serviços disponíveis"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Sunulan hizmetler"
-          }
-        }
-      }
-    },
-    "bookingSettings.requirements.servicesActive" : {
-      "comment" : "Subtitle when active services are ready.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "الخدمات النشطة جاهزة"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Aktive Leistungen bereit"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Active services ready"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Active services ready"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Servicios activos listos"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Servicios activos listos"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Servicios activos listos"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Prestations actives prêtes"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "सक्रिय सेवाएं तैयार हैं"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Layanan aktif siap"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Servizi attivi pronti"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Serviços ativos cadastrados"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Serviços ativos registados"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Aktif hizmetler hazır"
+            "value" : "Her şey çevrimiçi olmaya hazır"
           }
         }
       }
@@ -48560,271 +48020,91 @@
       }
     },
     "bookingSettings.requirements.title" : {
-      "comment" : "Section title: requirements needed before putting booking page online.",
+      "comment" : "Booking page, section title above the \"Before going online\" checklist: what must be set before the page can go online. Only the link and one active service block it; the place is optional and the hours are a review hint. Uses the publish button's verb (publish.action.goOnline). Max ~30 chars, one line.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "متطلبات النشر على الإنترنت"
+            "value" : "قبل تفعيل الصفحة"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Voraussetzungen für den Onlinemodus"
+            "value" : "Bevor du online gehst"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Requirements to go online"
+            "value" : "Before going online"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Requirements to go online"
+            "value" : "Before going online"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Requisitos para publicar"
+            "value" : "Antes de ponerte en línea"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Requisitos para publicar"
+            "value" : "Antes de ponerte en línea"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Requisitos para publicar"
+            "value" : "Antes de ponerte en línea"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Conditions requises pour publier"
+            "value" : "Avant de passer en ligne"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ऑनलाइन होने के लिए आवश्यकताएं"
+            "value" : "ऑनलाइन करने से पहले"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Syarat untuk online"
+            "value" : "Sebelum mulai online"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Requisiti per andare online"
+            "value" : "Prima di andare online"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Requisitos para colocar online"
+            "value" : "Antes de entrar no ar"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Requisitos para colocar online"
+            "value" : "Antes de ficar online"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Çevrimiçi olma gereksinimleri"
-          }
-        }
-      }
-    },
-    "bookingSettings.requirements.workplace" : {
-      "comment" : "Readiness checklist row: where she works (the address shown to clients; optional).",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "مكان عملك"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Wo du arbeitest"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Where you work"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Where you work"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Dónde atiendes"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Dónde atiendes"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Dónde atiendes"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Votre lieu de travail"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "आपके काम की जगह"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tempat kamu bekerja"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Dove lavori"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Onde você atende"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Onde atende"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Çalıştığınız yer"
-          }
-        }
-      }
-    },
-    "bookingSettings.requirements.workplaceOptional" : {
-      "comment" : "Readiness checklist: the workplace address is not set; it is optional to go online.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "اختياري. يمكن إضافته إذا كان العملاء يأتون إلى مكان العمل."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Optional. Füge sie hinzu, wenn deine Kundschaft zu dir kommt."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Optional. Add it if clients come to you."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Optional. Add it if clients come to you."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Opcional. Añádela si tu clientela va a tu centro."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Opcional. Agrégala si tu clientela va a tu local."
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Opcional. Agrégala si tu clientela va a tu local."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Facultatif. Ajoutez-la si votre clientèle vient chez vous."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "वैकल्पिक। अगर क्लाइंट आपके पास आते हैं तो जोड़ें।"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Opsional. Tambahkan jika klien datang ke tempatmu."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Facoltativo. Aggiungilo se la clientela viene da te."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Opcional. Adicione se os clientes forem até você."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Opcional. Adicione-a se os clientes vierem até si."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "İsteğe bağlı. Müşterileriniz size geliyorsa ekleyin."
+            "value" : "Çevrimiçi olmadan önce"
           }
         }
       }
@@ -57542,7 +56822,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Membuka hari ini di tampilan harian"
+            "value" : "Membuka tanggal ini di tampilan harian"
           }
         },
         "it" : {
@@ -61274,7 +60554,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يبقى موعدهم الحالي محجوزًا إلى أن توافق."
+            "value" : "يبقى موعدهم الحالي محجوزًا إلى حين موافقتك."
           }
         },
         "de" : {
@@ -64970,7 +64250,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "قبل أن تبدأ"
+            "value" : "قبل البدء"
           }
         },
         "de" : {
@@ -65606,7 +64886,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "في حال التأخر، أخطِر %@"
+            "value" : "هل من تأخير؟ إبلاغ %@"
           }
         },
         "de" : {
@@ -66500,7 +65780,7 @@
       }
     },
     "checklist.check" : {
-      "comment" : "Readiness checklist (D115): amber chip under a requirement that is only a suggestion she should look at (the starter hours). One short verb.",
+      "comment" : "Readiness checklist (D115): amber chip under a requirement that is only a suggestion she should look at (the starter hours). One short word, read as one family with checklist.required and checklist.optional (it Verifica, tr Kontrol: nouns, as the chips beside them are adjectives; never the tr sen-form \"Kontrol et\").",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -66566,7 +65846,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Controlla"
+            "value" : "Verifica"
           }
         },
         "pt-BR" : {
@@ -66584,7 +65864,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kontrol et"
+            "value" : "Kontrol"
           }
         }
       }
@@ -66765,6 +66045,186 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Henüz ayarlanmadı"
+          }
+        }
+      }
+    },
+    "checklist.optional" : {
+      "comment" : "Readiness checklist: grey chip under the place row (and WhatsApp on the setup's Ready step) while not set. Max ~12 chars, must never wrap.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "اختياري"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Optional"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Optional"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Optional"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Opcional"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Opcional"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Opcional"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Facultatif"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "वैकल्पिक"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Opsional"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Facoltativo"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Opcional"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Opcional"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "İsteğe bağlı"
+          }
+        }
+      }
+    },
+    "checklist.required" : {
+      "comment" : "Readiness checklist: coral chip under the link and services rows while they are missing (only these keep the page offline). Max ~12 chars, one or two words, must never wrap.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "مطلوب"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pflicht"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Required"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Required"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Obligatorio"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Obligatorio"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Obligatorio"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Obligatoire"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ज़रूरी"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wajib"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Obbligatorio"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Obrigatório"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Obrigatório"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zorunlu"
           }
         }
       }
@@ -69476,7 +68936,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "السبب (تراه أنت فقط)"
+            "value" : "السبب (لا يراه سواك)"
           }
         },
         "de" : {
@@ -72896,7 +72356,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تبقى خاصة. تظهر في أعلى شاشة «قبل أن تبدأ»."
+            "value" : "تبقى خاصة. تظهر في أعلى شاشة «قبل البدء»."
           }
         },
         "de" : {
@@ -75788,7 +75248,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ما تتذكره"
+            "value" : "ما في ذاكرتك"
           }
         },
         "de" : {
@@ -80294,7 +79754,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعود"
+            "value" : "يعود"
           }
         },
         "de" : {
@@ -81830,7 +81290,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ما تتذكره"
+            "value" : "ما في ذاكرتك"
           }
         },
         "de" : {
@@ -92108,7 +91568,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "كل من تضيفه أو يحجز عبر الإنترنت سيظهر هنا."
+            "value" : "كل من يُضاف أو يحجز عبر الإنترنت سيظهر هنا."
           }
         },
         "de" : {
@@ -108038,7 +107498,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أُنشئ على iPhone. يحتوي على بيانات شخصية وصحية: احتفظي به في مكان آمن."
+            "value" : "أُنشئ على iPhone. يحتوي على بيانات شخصية وصحية: يُرجى الاحتفاظ به في مكان آمن."
           }
         },
         "de" : {
@@ -114968,7 +114428,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تحتفظ السجلات المحفوظة بما كتبته. ولإيقافه مؤقتًا يمكن إيقاف تشغيله بدلًا من حذفه."
+            "value" : "تحتفظ السجلات المحفوظة بما كُتب فيها. ولإيقافه مؤقتًا يمكن إيقاف تشغيله بدلًا من حذفه."
           }
         },
         "de" : {
@@ -115868,7 +115328,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "كيف تملؤه؟"
+            "value" : "طريقة التعبئة؟"
           }
         },
         "de" : {
@@ -120914,7 +120374,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أبقِ سؤالًا واحدًا على الأقل مفعّلًا."
+            "value" : "يلزم إبقاء سؤال واحد على الأقل مفعّلًا."
           }
         },
         "de" : {
@@ -124430,7 +123890,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أجاب أحد الوالدين أو ولي الأمر. دوّني موافقته في قائمة الموافقات."
+            "value" : "أجاب أحد الوالدين أو ولي الأمر. يُرجى تدوين موافقته في قائمة الموافقات."
           }
         },
         "de" : {
@@ -133352,7 +132812,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "هل ستتأخر؟ أبلغ %@"
+            "value" : "هل من تأخير؟ إبلاغ %@"
           }
         },
         "de" : {
@@ -143636,7 +143096,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أحضر %@ معك."
+            "value" : "إحضار %@ معك."
           }
         },
         "de" : {
@@ -144176,7 +143636,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لا يوجد اتصال. ما تراه من آخر مزامنة."
+            "value" : "لا يوجد اتصال. المعروض من آخر مزامنة."
           }
         },
         "de" : {
@@ -144224,7 +143684,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "कनेक्शन नहीं है। आप जो देख रही हैं वह पिछली सिंक का है।"
+            "value" : "कनेक्शन नहीं है। आप जो देख रहे हैं वह पिछली सिंक का है।"
           }
         },
         "id" : {
@@ -149396,7 +148856,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "الوصول إلى التقويم متوقف. اسمحي به من الإعدادات."
+            "value" : "الوصول إلى التقويم غير مفعّل. يمكن السماح به من الإعدادات."
           }
         },
         "de" : {
@@ -158042,7 +157502,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اقفل الآن"
+            "value" : "القفل الآن"
           }
         },
         "de" : {
@@ -167426,7 +166886,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أنت وحدك ترى هذا. يعرف العميل قاعدتك من صفحة الحجز، ويمكنه أن يطلب منك مراجعتها."
+            "value" : "لا يرى هذا سواك. يعرف العميل قاعدتك من صفحة الحجز، ويمكنه أن يطلب منك مراجعتها."
           }
         },
         "de" : {
@@ -168146,7 +167606,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "هل تبدأ العدّ من الصفر؟"
+            "value" : "بدء العدّ من الصفر؟"
           }
         },
         "de" : {
@@ -170036,7 +169496,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "في واتساب بعد الحفظ. تقرؤها أولًا."
+            "value" : "في واتساب بعد الحفظ، وتُعرض عليك قبل الإرسال."
           }
         },
         "de" : {
@@ -170666,7 +170126,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يمكن للعملاء طلب موعد. تؤكده أنت أو ترفضه."
+            "value" : "يمكن للعملاء طلب موعد، والقرار لك بالتأكيد أو الرفض."
           }
         },
         "de" : {
@@ -172280,7 +171740,7 @@
       }
     },
     "noShowPolicy.messages.subtitle" : {
-      "comment" : "Subtitle of the quick replies row.",
+      "comment" : "Subtitle of the Quick replies row: she edits the ready-made messages she sends. \"Messages\", never \"notes\" (notes are what she records about a client).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -172298,13 +171758,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Edit the notes you send"
+            "value" : "Edit the messages you send"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Edit the notes you send"
+            "value" : "Edit the messages you send"
           }
         },
         "es" : {
@@ -172370,91 +171830,91 @@
       }
     },
     "noShowPolicy.messages.title" : {
-      "comment" : "Row that opens the quick replies.",
+      "comment" : "Booking page row that opens the Quick replies screen: exactly each language's quickReplies.title (glossary \"quick replies\", LANG-08).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "رسائل جاهزة"
+            "value" : "ردود سريعة"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fertige Nachrichten"
+            "value" : "Schnellantworten"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ready-made messages"
+            "value" : "Quick replies"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ready-made messages"
+            "value" : "Quick replies"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mensajes listos para usar"
+            "value" : "Respuestas rápidas"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mensajes listos para usar"
+            "value" : "Respuestas rápidas"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mensajes listos para usar"
+            "value" : "Respuestas rápidas"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Messages prêts à l'emploi"
+            "value" : "Réponses rapides"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "तैयार संदेश"
+            "value" : "त्वरित जवाब"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pesan siap pakai"
+            "value" : "Balasan cepat"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Messaggi pronti"
+            "value" : "Risposte rapide"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mensagens prontas"
+            "value" : "Respostas rápidas"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mensagens prontas"
+            "value" : "Respostas rápidas"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hazır mesajlar"
+            "value" : "Hızlı yanıtlar"
           }
         }
       }
@@ -179162,7 +178622,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أين تعمل؟"
+            "value" : "أين مكان عملك؟"
           }
         },
         "de" : {
@@ -182108,7 +181568,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fica pronto quando você ficar online"
+            "value" : "Fica pronto quando você entrar no ar"
           }
         },
         "pt-PT" : {
@@ -188618,7 +188078,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dein Kalender mit allen Akten."
+            "value" : "Dein Kalender, die Akte jeder Person."
           }
         },
         "en" : {
@@ -202121,37 +201581,37 @@
               "few" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "إذا تأخرت، يبقى موعدك محفوظًا لدى {professional} لمدة %lld دقائق. أبلغ بذلك من هذه الصفحة."
+                  "value" : "عند التأخر، يبقى موعدك محفوظًا لدى {professional} لمدة %lld دقائق. ويمكن الإبلاغ بذلك من هذه الصفحة."
                 }
               },
               "many" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "إذا تأخرت، يبقى موعدك محفوظًا لدى {professional} لمدة %lld دقيقة. أبلغ بذلك من هذه الصفحة."
+                  "value" : "عند التأخر، يبقى موعدك محفوظًا لدى {professional} لمدة %lld دقيقة. ويمكن الإبلاغ بذلك من هذه الصفحة."
                 }
               },
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "إذا تأخرت، يبقى موعدك محفوظًا لدى {professional} لمدة دقيقة واحدة. أبلغ بذلك من هذه الصفحة."
+                  "value" : "عند التأخر، يبقى موعدك محفوظًا لدى {professional} لمدة دقيقة واحدة. ويمكن الإبلاغ بذلك من هذه الصفحة."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "إذا تأخرت، يبقى موعدك محفوظًا لدى {professional} لمدة %lld دقيقة. أبلغ بذلك من هذه الصفحة."
+                  "value" : "عند التأخر، يبقى موعدك محفوظًا لدى {professional} لمدة %lld دقيقة. ويمكن الإبلاغ بذلك من هذه الصفحة."
                 }
               },
               "two" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "إذا تأخرت، يبقى موعدك محفوظًا لدى {professional} لمدة دقيقتين. أبلغ بذلك من هذه الصفحة."
+                  "value" : "عند التأخر، يبقى موعدك محفوظًا لدى {professional} لمدة دقيقتين. ويمكن الإبلاغ بذلك من هذه الصفحة."
                 }
               },
               "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "إذا تأخرت، يبقى موعدك محفوظًا لدى {professional} لمدة %lld دقيقة. أبلغ بذلك من هذه الصفحة."
+                  "value" : "عند التأخر، يبقى موعدك محفوظًا لدى {professional} لمدة %lld دقيقة. ويمكن الإبلاغ بذلك من هذه الصفحة."
                 }
               }
             }
@@ -203306,7 +202766,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "بعد الحجز تحصل على رابط شخصي في صفحة التأكيد وعلى بريدك الإلكتروني. استخدمه في أي وقت لإلغاء الموعد أو إعادة جدولته. دون تطبيق أو كلمة مرور."
+            "value" : "بعد الحجز يصل رابط شخصي في صفحة التأكيد وعلى بريدك الإلكتروني. يمكن استخدامه في أي وقت لإلغاء الموعد أو إعادة جدولته. دون تطبيق أو كلمة مرور."
           }
         },
         "de" : {
@@ -220592,7 +220052,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أعطِ الرد اسمًا."
+            "value" : "يُرجى تسمية الرد."
           }
         },
         "de" : {
@@ -223016,271 +222476,271 @@
       }
     },
     "readiness.place.hint.both" : {
-      "comment" : "Readiness checklist (D115): note when she does both and has neither street address nor area yet.",
+      "comment" : "Readiness checklist (D115): note when she does both and has neither street address nor area yet. The row shows an Optional chip (checklist.optional), so the note does not say \"optional\".",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اختياري. يمكن إضافة عنوانك أو منطقة الخدمة."
+            "value" : "يمكن إضافة عنوانك أو منطقة الخدمة."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Optional. Füge deine Adresse oder dein Gebiet hinzu."
+            "value" : "Füge deine Adresse oder dein Gebiet hinzu."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Optional. Add your address or area."
+            "value" : "Add your address or area."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Optional. Add your address or area."
+            "value" : "Add your address or area."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Opcional. Añade tu dirección o tu zona."
+            "value" : "Añade tu dirección o tu zona."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Opcional. Agrega tu dirección o tu zona."
+            "value" : "Agrega tu dirección o tu zona."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Opcional. Agrega tu dirección o tu zona."
+            "value" : "Agrega tu dirección o tu zona."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Facultatif. Ajoutez votre adresse ou votre zone."
+            "value" : "Ajoutez votre adresse ou votre zone."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "वैकल्पिक। अपना पता या इलाका जोड़ें।"
+            "value" : "अपना पता या इलाका जोड़ें।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Opsional. Tambahkan alamat atau areamu."
+            "value" : "Tambahkan alamat atau areamu."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Facoltativo. Aggiungi indirizzo o zona."
+            "value" : "Aggiungi indirizzo o zona."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Opcional. Adicione seu endereço ou a região."
+            "value" : "Adicione seu endereço ou a região."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Opcional. Adicione a sua morada ou a zona."
+            "value" : "Adicione a sua morada ou a zona."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "İsteğe bağlı. Adresinizi veya bölgenizi ekleyin."
+            "value" : "Adresinizi veya bölgenizi ekleyin."
           }
         }
       }
     },
     "readiness.place.hint.clientHomes" : {
-      "comment" : "Readiness checklist (D115): note when she does home visits and has not said the area yet.",
+      "comment" : "Readiness checklist (D115): note when she does home visits and has not said the area yet. The row shows an Optional chip (checklist.optional), so the note does not say \"optional\".",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اختياري. يمكن إضافة منطقة الخدمة."
+            "value" : "يمكن إضافة منطقة الخدمة."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Optional. Füge dein Einsatzgebiet hinzu."
+            "value" : "Füge dein Einsatzgebiet hinzu."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Optional. Add the area you cover."
+            "value" : "Add the area you cover."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Optional. Add the area you cover."
+            "value" : "Add the area you cover."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Opcional. Añade la zona que cubres."
+            "value" : "Añade la zona que cubres."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Opcional. Agrega la zona que cubres."
+            "value" : "Agrega la zona que cubres."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Opcional. Agrega la zona que cubres."
+            "value" : "Agrega la zona que cubres."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Facultatif. Ajoutez votre zone d’intervention."
+            "value" : "Ajoutez votre zone d’intervention."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "वैकल्पिक। अपना सेवा क्षेत्र जोड़ें।"
+            "value" : "अपना सेवा क्षेत्र जोड़ें।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Opsional. Tambahkan area layananmu."
+            "value" : "Tambahkan area layananmu."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Facoltativo. Aggiungi la zona in cui ti sposti."
+            "value" : "Aggiungi la zona in cui ti sposti."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Opcional. Adicione a região que você atende."
+            "value" : "Adicione a região que você atende."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Opcional. Adicione a zona onde atende."
+            "value" : "Adicione a zona onde atende."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "İsteğe bağlı. Hizmet verdiğiniz bölgeyi ekleyin."
+            "value" : "Hizmet verdiğiniz bölgeyi ekleyin."
           }
         }
       }
     },
     "readiness.place.hint.studio" : {
-      "comment" : "Readiness checklist (D115): note when she sees clients at her place and has no street address yet.",
+      "comment" : "Readiness checklist (D115): note when she sees clients at her place and has no street address yet. The row shows an Optional chip (checklist.optional), so the note does not say \"optional\".",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اختياري. يمكن إضافة عنوانك."
+            "value" : "يمكن إضافة عنوانك."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Optional. Füge deine Adresse hinzu."
+            "value" : "Füge deine Adresse hinzu."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Optional. Add your address."
+            "value" : "Add your address."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Optional. Add your address."
+            "value" : "Add your address."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Opcional. Añade tu dirección."
+            "value" : "Añade tu dirección."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Opcional. Agrega tu dirección."
+            "value" : "Agrega tu dirección."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Opcional. Agrega tu dirección."
+            "value" : "Agrega tu dirección."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Facultatif. Ajoutez votre adresse."
+            "value" : "Ajoutez votre adresse."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "वैकल्पिक। अपना पता जोड़ें।"
+            "value" : "अपना पता जोड़ें।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Opsional. Tambahkan alamatmu."
+            "value" : "Tambahkan alamatmu."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Facoltativo. Aggiungi il tuo indirizzo."
+            "value" : "Aggiungi il tuo indirizzo."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Opcional. Adicione seu endereço."
+            "value" : "Adicione seu endereço."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Opcional. Adicione a sua morada."
+            "value" : "Adicione a sua morada."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "İsteğe bağlı. Adresinizi ekleyin."
+            "value" : "Adresinizi ekleyin."
           }
         }
       }
@@ -223652,91 +223112,91 @@
       }
     },
     "readiness.whatsApp.optional" : {
-      "comment" : "Readiness checklist (D115): note when she shows no WhatsApp number.",
+      "comment" : "Readiness checklist (D115): note when she shows no WhatsApp number. The row shows an Optional chip (checklist.optional), so the note does not say \"optional\".",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اختياري. يمكن للعملاء مراسلتك عليه."
+            "value" : "يمكن للعملاء مراسلتك عليه."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Optional. Deine Kundschaft kann dir dort schreiben."
+            "value" : "Deine Kundschaft kann dir dort schreiben."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Optional. Clients can message you there."
+            "value" : "Clients can message you there."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Optional. Clients can message you there."
+            "value" : "Clients can message you there."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Opcional. Tus clientes pueden escribirte por ahí."
+            "value" : "Tus clientes pueden escribirte por ahí."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Opcional. Tus clientes pueden escribirte ahí."
+            "value" : "Tus clientes pueden escribirte ahí."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Opcional. Tus clientes pueden escribirte ahí."
+            "value" : "Tus clientes pueden escribirte ahí."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Facultatif. Vos clients peuvent vous y écrire."
+            "value" : "Vos clients peuvent vous y écrire."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "वैकल्पिक। क्लाइंट वहाँ आपको संदेश भेज सकते हैं।"
+            "value" : "क्लाइंट वहाँ आपको संदेश भेज सकते हैं।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Opsional. Klien bisa mengirim pesan kepadamu di sana."
+            "value" : "Klien bisa mengirim pesan kepadamu di sana."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Facoltativo. I clienti possono scriverti lì."
+            "value" : "I clienti possono scriverti lì."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Opcional. Os clientes falam com você por lá."
+            "value" : "Os clientes falam com você por lá."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Opcional. Os clientes podem escrever-lhe por lá."
+            "value" : "Os clientes podem escrever-lhe por lá."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "İsteğe bağlı. Müşterileriniz size oradan yazabilir."
+            "value" : "Müşterileriniz size oradan yazabilir."
           }
         }
       }
@@ -224108,7 +223568,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تذكّري في المرة القادمة"
+            "value" : "تذكير للمرة القادمة"
           }
         },
         "de" : {
@@ -241850,7 +241310,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "من تُبلغ"
+            "value" : "من يلزم إبلاغه"
           }
         },
         "de" : {
@@ -242444,7 +241904,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tidak ada waktu kosong hari ini. Pilih hari atau waktu lain."
+            "value" : "Tidak ada waktu kosong di tanggal ini. Pilih hari atau waktu lain."
           }
         },
         "it" : {
@@ -243200,7 +242660,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تفضّل ترك %@ بين المواعيد."
+            "value" : "الفاصل المفضّل لديك بين المواعيد: %@."
           }
         },
         "de" : {
@@ -243650,7 +243110,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لا تعمل في هذا اليوم."
+            "value" : "هذا اليوم ليس من أيام العمل."
           }
         },
         "de" : {
@@ -243704,7 +243164,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kamu tidak bekerja di hari ini."
+            "value" : "Kamu tidak bekerja pada tanggal ini."
           }
         },
         "it" : {
@@ -244154,7 +243614,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hari ini ditutup."
+            "value" : "Tanggal ini libur."
           }
         },
         "it" : {
@@ -248528,7 +247988,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ترى تحذيرًا عندما يتطابق نموذج الصحة. لا يمنع ذلك أي حجز أبدًا."
+            "value" : "يظهر تحذير عندما يتطابق نموذج الصحة. لا يمنع ذلك أي حجز أبدًا."
           }
         },
         "de" : {
@@ -250250,7 +249710,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "سمّها كما تشاء"
+            "value" : "اسم من اختيارك"
           }
         },
         "de" : {
@@ -251780,7 +251240,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ما تستخدمه وتوصي به"
+            "value" : "المنتجات المستخدمة والموصى بها"
           }
         },
         "de" : {
@@ -262226,7 +261686,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أين تضعه"
+            "value" : "أين يُوضع"
           }
         },
         "de" : {
@@ -294506,7 +293966,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تخطّي"
+            "value" : "تخطٍّ"
           }
         },
         "de" : {
@@ -294596,7 +294056,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "متى يجب أن تعود %1$@ لجلسة %2$@؟"
+            "value" : "متى موعد عودة %1$@ لجلسة %2$@؟"
           }
         },
         "de" : {
@@ -299462,7 +298922,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "قرّري بشأن %lld أخرى للمتابعة."
+            "value" : "يلزم البتّ في %lld أخرى للمتابعة."
           }
         },
         "de" : {
@@ -310802,7 +310262,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "مرحبًا %1$@! توفر وقت لـ %2$@ يوم %3$@ الساعة %4$@. الموعد لك إذا أكدته قبل %5$@:"
+            "value" : "مرحبًا %1$@! توفر وقت لـ %2$@ يوم %3$@ الساعة %4$@. الموعد لك عند تأكيده قبل %5$@:"
           }
         },
         "de" : {
@@ -311396,7 +310856,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Menunggu hari ini"
+            "value" : "Menunggu tanggal ini"
           }
         },
         "it" : {
@@ -311882,7 +311342,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أصبح موعد متاحًا. اعرضه على من طلبوا."
+            "value" : "أصبح موعد متاحًا. يمكن عرضه على من طلبوه."
           }
         },
         "de" : {
@@ -312476,7 +311936,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Membuka hari ini di Kalender."
+            "value" : "Membuka tanggal ini di Kalender."
           }
         },
         "it" : {
@@ -313052,7 +312512,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "مواعيد متبقية اليوم"
+            "value" : "المواعيد المتبقية اليوم"
           }
         },
         "de" : {
@@ -313232,7 +312692,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أوقات متاحة"
+            "value" : "الأوقات المتاحة"
           }
         },
         "de" : {

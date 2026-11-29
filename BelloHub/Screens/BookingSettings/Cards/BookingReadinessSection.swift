@@ -5,12 +5,13 @@
 
 import SwiftUI
 
-/// Shows the professional what her booking page needs to go online (the rule is
-/// `PublishPayloads.firstPublishBlocker`), as the shared `ReadinessChecklist` the setup's Ready step shows (D115):
-/// 1. Her link, required
-/// 2. Where she sees clients: the address of her place, the area she covers, or both, never required (D-D)
-/// 3. At least one active service, required
-/// 4. Her hours, never blocking, but flagged while they are still the suggested starter week (BS-18)
+/// "Before going online": what her booking page needs to go online (the rule is `PublishPayloads.firstPublishBlocker`),
+/// as the shared `ReadinessChecklist` the setup's Ready step shows (D115). Only what blocks reads as required (owner,
+/// 2026-11-28: "Requirements to go online" made the place and the hours look like blockers):
+/// 1. Her link, "Required" until chosen
+/// 2. Where she sees clients: the address of her place, the area she covers, or both, "Optional" (D-D)
+/// 3. At least one active service, "Required" until there is one
+/// 4. Her hours, never blocking, "Check" while they are still the suggested starter week (BS-18)
 /// Only displayed when her page is not yet online. Every row opens the screen that fixes it (SET-03): the services and
 /// hours rows push their `MoreRoute` on the More stack.
 struct BookingReadinessSection: View {

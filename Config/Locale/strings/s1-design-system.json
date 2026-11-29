@@ -172,7 +172,7 @@
    "Başlamadan önce",
    "Sebelum mulai",
    "शुरू करने से पहले",
-   "قبل أن تبدأ"
+   "قبل البدء"
   ],
   [
    "catalog.sample.secondary",
@@ -204,7 +204,7 @@
    "Geç mi kalacaksınız? %@ kişisine haber verin",
    "Akan terlambat? Beri tahu %@",
    "देर हो रही है? %@ को बताएँ",
-   "في حال التأخر، أخطِر %@"
+   "هل من تأخير؟ إبلاغ %@"
   ],
   [
    "catalog.sample.destructive",
