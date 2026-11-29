@@ -9,6 +9,7 @@ Tests are written **with** the feature (`CLAUDE.md` §6). This document adds the
 | Pure rules | Swift Testing, table-driven | `RecordLockPolicy`, `HabitsCalculator`, `FollowUpPlanner`, `FreeSlotsCalculator`, `CancellationEvaluator`, `NoShowEvaluator`, `QuietHours`, `WaitlistMatcher`, `SessionPlanProgress`, `Pricing`, formatters, grounding check, chunk-merge | `Fast` |
 | Repositories and services | Swift Testing with fakes | Contract tests run against `InMemory…` **and** `SwiftData…` repositories; vault; mailbox; queue; sync; sessions | `Fast` |
 | ViewModels | Swift Testing | State transitions, error and empty paths, re-entrancy guards, injected clocks | `Fast` |
+| Component snapshots | Swift Testing + `ImageRenderer` (`ComponentSnapshot`) | Cards and rows in every localization, theme, text size and width: cut text, words split by a line break, overlaps, overflow (section below) | `Fast` (everyday sweep), `scripts/test.sh snapshots` (full) |
 | UI flows | XCUITest via `launchedForUITests()` | One test per user flow (list below), launch arguments for state | `UISmoke` |
 | Unit and functional UI | | Unit + every functional UI test, under an hour on 2 clones | `Full` (default) |
 | Heavy suites | XCUITest | The `*AuditUITests`, `CommonTasksAccessibilityUITests`, `LargerTextUITests`, `LocalizationScreenshotUITests`, `IPadCompatibilityUITests` and the long-press reorder: hours, once at the end of a wave (`scripts/test.sh audit`) | `Audit` |
@@ -19,6 +20,34 @@ Tests are written **with** the feature (`CLAUDE.md` §6). This document adds the
 Test names are sentences (`@Test("A record is editable until 24h and needs a correction after")`). Build data with `makeX()` factories. Inject `now`. Wait on conditions (`Wait.until`), never sleep. Isolate `UserDefaults` per test.
 
 UI tests wait with `waitToExist(timeout:)`, `waitToVanish(timeout:)`, `waitToBeHittable(timeout:)` and `XCUIElement.poll` (`BelloHubUITests/Support/XCUIElement+Wait.swift`): XCTest's `waitForExistence` and `XCTNSPredicateExpectation` look once a second, which cost about 2,300 s of a 5,800 s functional UI run (SPD-1, 2026-11-27); SwiftLint's `slow_ui_wait` flags them. Every plan keeps attachments only for failures, as screenshots (`systemAttachmentLifetime` and `userAttachmentLifetime` `deleteOnSuccess`, `preferredScreenCaptureFormat` `screenshots`): the screen recordings of 30 failing audit tests made one bundle 14 GB. A test that records on purpose (`.keepAlways`, the iPad pass, the device check) still keeps its attachments. `Full` skips exactly what `Audit` runs, and every `*AuditUITests` class is in `Audit` (`scripts/check-project-settings.sh`); `scripts/test.sh only` sends an id of the Audit plan to that plan. Every run prints how many tests it will run and the time they took last (`build/logs/durations.json`, or `Config/TestPlans/durations-baseline.json` from the 2026-11-27 run), then keeps `build/logs/progress.txt` current (`<done>/<total> tests, <failed> failed, elapsed, ETA`) and prints that line every 5 minutes (`scripts/test-progress.py`, called from `run_xcodebuild`).
+
+### Component snapshots (SNAP-1)
+
+Cards and rows are checked in seconds, without a simulator screen, by `ComponentSnapshot` (`BelloHubTests/Support/Snapshot/`). Each state of a component is laid out with `ImageRenderer` in every cell of a sweep: the fourteen localizations (Arabic right to left) x light, dark and Increase Contrast x the default size, xxxLarge and accessibility3 x 375 (SE), 402 and 440 pt wide (minus the host's gutters), worst first (SE, accessibility3, German, Arabic). Every cell is held to `SnapshotLayoutCheck`:
+
+- **Cut text**: `Text.Layout.isTruncated`. SwiftUI publishes every drawn text's final layout (`Text.LayoutKey`), with its own answer to "did it fit". Comparing a text's ideal size with its laid-out size, or drawing with and without a width limit, only guesses: a text that wraps is narrower than its ideal and fine, and a text a point narrower than its ideal can still fit.
+- **A word split by a line break**: the lines' characters (each line wraps a TextKit `NSTextLineFragment`, read through `Mirror`; `SnapshotTextReader`) show a line that ends inside a word. A word that a line of the component's width would hold is a layout defect (`brokenWord`: an icon or a button beside the words takes their room); a word wider than the whole component at that size is a copy defect (`wordTooLong`): the translator picks a shorter word (SwiftUI's `Text` does not hyphenate and ignores a soft hyphen, `SnapshotHarnessTests.softHyphen`; measured limits in docs/07-LOCALIZATION.md §4.5).
+- **Overlap**: two texts' line boxes crossing by more than 1.5 pt. Hidden copies (`.hidden()`, the measured words of `SegmentFitLayout`) publish layouts too; a cell with findings is drawn again with every text blank, and a text whose own pixels did not change is set aside.
+- **Overflow**: a text past the component's edges, or a component that takes more than its width.
+
+A finding is one test issue naming the cells it shows in and a PNG under `build/snapshots/<Component>/` (never in the result bundle) with the texts boxed in red. Only layout is computed unless something is found, so a component's everyday sweep takes about a second.
+
+- **Run**: `scripts/test.sh fast` runs the everyday sweep (126 cells: every localization, size and width, the themes taking turns, since a theme changes colors and never the layout). `scripts/test.sh snapshots [Suite...]` runs every `*SnapshotTests` suite (or the named ones) over the full sweep (378 cells); `--sheets` also writes `build/snapshots/<Component>/sheet-<Component>.png`, every state in six review cells, to look at. One suite: `scripts/test.sh only BelloHubTests/InlineNoticeSnapshotTests` (everyday sweep).
+- **Add a component**: a `<Component>SnapshotTests` suite next to the component's other tests, one `async` test per component:
+
+  ```swift
+  @Test("Every notice fits in every language, theme, text size and width")
+  func sweep() async {
+      await ComponentSnapshot("InlineNotice")
+          .state("warning") { context in
+              InlineNotice(style: .warning, title: Text(verbatim: context.string("health.error.load")))
+          }
+          .sweep()
+  }
+  ```
+
+  Build each state with the app's real words in the cell's language (`context.string("key")` fails on a key the catalog lacks; `context.formatters` for dates and prices), choosing the longest of any localization, and the states that change the layout. `inset:` is the host's margin (`Spacing.gutter` by default). What `ImageRenderer` cannot draw stays with the UI tests' screenshots: UIKit-backed views (a `NavigationStack`, a segmented control, a menu picker, a `List`), sheets and system bars. Each sweep first draws every state in English at the default size on a 402 pt iPhone and fails a state that draws no text there, so a component the harness cannot see never passes by checking nothing.
+- **Defects owned elsewhere**: `.knownIssue("Buchungsseite", because: "…")` records the findings whose message contains that text as known issues (`withKnownIssue`): the image and the message stay in every run, the run stays green, and every other finding still fails it. Remove it in the change that fixes the defect.
 
 ## 2. UI flows (one XCUITest file each)
 

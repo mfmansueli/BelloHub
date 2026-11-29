@@ -36,6 +36,7 @@ struct ToastPill: View {
     var onFocusChange: (Bool) -> Void = { _ in }
 
     @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.isStaticRendering) private var isStaticRendering
     @AccessibilityFocusState private var focus: Element?
     @State private var dragOffset: CGFloat = 0
 
@@ -104,7 +105,7 @@ struct ToastPill: View {
             .foregroundStyle(ToastPalette.ink)
             .fixedSize(horizontal: false, vertical: true)
             .accessibilityIdentifier("\(identifierPrefix).message.\(glyph.rawValue)")
-            .accessibilityFocused($focus, equals: .message)
+            .focusTarget($focus, equals: .message, unless: isStaticRendering)
             .accessibilityAction(.escape, onDismiss)
     }
 
@@ -126,7 +127,7 @@ struct ToastPill: View {
             .buttonStyle(.plain)
             .fixedSize()
             .accessibilityIdentifier("\(identifierPrefix).action")
-            .accessibilityFocused($focus, equals: .action)
+            .focusTarget($focus, equals: .action, unless: isStaticRendering)
             .accessibilityAction(.escape, onDismiss)
         }
     }
@@ -141,6 +142,21 @@ struct ToastPill: View {
                     dragOffset = 0
                 }
             }
+    }
+}
+
+private extension View {
+    /// `.accessibilityFocused`, left out while the pill is drawn into a picture (`isStaticRendering`), where it would
+    /// take the words out of the drawing.
+    @ViewBuilder
+    func focusTarget<Value: Hashable>(
+        _ binding: AccessibilityFocusState<Value?>.Binding, equals value: Value, unless isStatic: Bool
+    ) -> some View {
+        if isStatic {
+            self
+        } else {
+            accessibilityFocused(binding, equals: value)
+        }
     }
 }
 

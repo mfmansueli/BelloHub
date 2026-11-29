@@ -8,6 +8,8 @@ import SwiftUI
 /// A tinted card inside a screen: `.safety` (coral: allergies, contraindications, reactions),
 /// `.info` (sage) or `.warning` (amber). The icon is decorative; the title carries the meaning. `isCompact` sets the
 /// title a size smaller in a tighter card, for a screen that must fit on one page (the paywall on a small screen).
+/// At the accessibility text sizes the icon sits above the words, so they keep the card's whole width: beside them it
+/// took about 30 pt, and long words broke inside themselves ("consentimento|s", "überschneid|et"; SNAP-1's snapshots).
 struct InlineNotice: View {
     enum Style {
         case safety
@@ -43,6 +45,8 @@ struct InlineNotice: View {
     var message: Text?
     var isCompact = false
 
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
     init(style: Style, title: LocalizedStringKey, message: LocalizedStringKey? = nil, isCompact: Bool = false) {
         self.init(style: style, title: Text(title), message: message.map { Text($0) })
         self.isCompact = isCompact
@@ -56,7 +60,7 @@ struct InlineNotice: View {
     }
 
     var body: some View {
-        HStack(alignment: .top, spacing: Spacing.row) {
+        layout {
             Image(icon: style.icon)
                 .iconFont(17, weight: .semibold)
                 .foregroundStyle(style.foreground)
@@ -67,10 +71,16 @@ struct InlineNotice: View {
                     message.font(Typography.meta).foregroundStyle(style.foreground)
                 }
             }
-            Spacer(minLength: 0)
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
         .padding(isCompact ? Spacing.row : Spacing.md)
         .background(style.background, in: RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
         .accessibilityElement(children: .combine)
+    }
+
+    private var layout: AnyLayout {
+        dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Spacing.sm))
+            : AnyLayout(HStackLayout(alignment: .top, spacing: Spacing.row))
     }
 }

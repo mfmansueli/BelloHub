@@ -13,6 +13,10 @@ import Testing
 @MainActor
 @Suite("Plan snapshots")
 struct PlanSnapshotTests {
+    /// Defects in Plan's own files, reported to their owner and kept visible until fixed (SNAP-1).
+    private static let hero = "Plan hero: the ring narrows the title at AX sizes (reported, SNAP-1)"
+    private static let tiles = "Plan tiles: prices break inside the number, the saving badge is cut (reported, SNAP-1)"
+
     @Test("The hero fits in every language, theme, text size and width")
     func hero() async {
         await ComponentSnapshot("PlanHero")
@@ -28,6 +32,7 @@ struct PlanSnapshotTests {
                     density: .regular
                 )
             }
+            .knownIssue("abonnement", because: Self.hero)
             .sweep()
     }
 
@@ -46,6 +51,7 @@ struct PlanSnapshotTests {
                     density: .tight, onChoose: { _ in }
                 )
             }
+            .knownIssue("PlanPeriodChoice ·", because: Self.tiles)
             .sweep()
     }
 

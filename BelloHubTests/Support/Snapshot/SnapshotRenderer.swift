@@ -58,6 +58,7 @@ enum SnapshotRenderer {
         .environment(\._colorSchemeContrast, configuration.contrast)
         // Still frames: the hero's mist and every entrance hold their resting state.
         .environment(\.isMotionDisabled, true)
+        .environment(\.isStaticRendering, true)
         let renderer = ImageRenderer(content: root)
         renderer.scale = scale
         renderer.proposedSize = ProposedViewSize(width: configuration.screenWidth, height: nil)

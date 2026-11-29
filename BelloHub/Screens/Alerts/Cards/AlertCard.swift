@@ -38,9 +38,11 @@ struct AlertCard<Action: View>: View {
     let identifier: String
     @ViewBuilder var action: Action
 
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.row) {
-            HStack(alignment: .top, spacing: Spacing.row) {
+            header {
                 Image(icon: icon)
                     .iconFont(16, weight: .medium)
                     .foregroundStyle(tone.accent)
@@ -54,7 +56,7 @@ struct AlertCard<Action: View>: View {
                     message.font(Typography.meta).foregroundStyle(Palette.ink2)
                         .fixedSize(horizontal: false, vertical: true)
                 }
-                Spacer(minLength: 0)
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
             .accessibilityElement(children: .combine)
             .accessibilityIdentifier(identifier)
@@ -65,5 +67,14 @@ struct AlertCard<Action: View>: View {
         .padding(Spacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)
         .belloCard()
+    }
+
+    /// The icon beside the words; at the accessibility text sizes above them, so the words keep the card's width:
+    /// beside them the 36 pt circle left German "Buchungsanfrage" a column too narrow, and it broke inside the word
+    /// (SNAP-1's snapshots).
+    private var header: AnyLayout {
+        dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Spacing.sm))
+            : AnyLayout(HStackLayout(alignment: .top, spacing: Spacing.row))
     }
 }

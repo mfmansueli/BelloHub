@@ -47,16 +47,15 @@ struct SnapshotHarnessTests {
         #expect(defects(capture).contains { $0.kind.tag == "brokenWord" })
     }
 
-    @Test("A soft hyphen is where a long word may break, with a hyphen, and is not a cut")
+    /// Why a word too long for its line needs a shorter word and not a soft hyphen: SwiftUI's `Text` does not
+    /// hyphenate, so it ignores U+00AD and still cuts the word wherever the line ends.
+    @Test("A soft hyphen does not make SwiftUI break there: the word is still cut")
     func softHyphen() throws {
         let word = Text(verbatim: "Termin\u{00AD}erinnerungen").font(Typography.title)
-        let capture = draw(word.frame(width: 200))
-        let text = try #require(capture.texts.first)
+        let text = try #require(draw(word.frame(width: 200)).texts.first)
         #expect(text.lines.count == 2)
-        #expect(text.brokenWords.isEmpty)
-        let plain = try #require(draw(Text(verbatim: "Terminerinnerungen").font(Typography.title).frame(width: 200))
-            .texts.first)
-        #expect(!plain.brokenWords.isEmpty, "without the soft hyphen the same word is cut")
+        #expect(!text.brokenWords.isEmpty)
+        #expect(!text.brokenWords.contains { $0.word.hasPrefix("Termin|") })
     }
 
     @Test("Two texts drawn over each other overlap")
@@ -71,7 +70,9 @@ struct SnapshotHarnessTests {
         let capture = draw(view)
         #expect(capture.texts.count == 2)
         #expect(!defects(capture).isEmpty)
-        let bare = SnapshotRenderer.capture(AnyView(view), in: Self.english, inset: Spacing.gutter, hidesText: true)
+        let bare = SnapshotRenderer.capture(
+            AnyView(view), in: Self.english, inset: Spacing.gutter, drawsImage: true, hidesText: true
+        )
         #expect(SnapshotRenderer.invisibleTexts(in: capture, bare: bare) == [1])
     }
 
@@ -115,7 +116,7 @@ struct SnapshotHarnessTests {
         _ view: some View, in configuration: SnapshotConfiguration = english
     ) -> SnapshotRenderer.Capture {
         FontRegistry.registerAll()
-        return SnapshotRenderer.capture(AnyView(view), in: configuration, inset: Spacing.gutter)
+        return SnapshotRenderer.capture(AnyView(view), in: configuration, inset: Spacing.gutter, drawsImage: true)
     }
 
     private func defects(_ capture: SnapshotRenderer.Capture) -> [SnapshotDefect] {

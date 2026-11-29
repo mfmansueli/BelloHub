@@ -158,6 +158,7 @@ Create a subfolder only when there is a file for it. A small feature can be just
   helpers under `// MARK: - Helpers`; launch through one helper that disables animations; wait on conditions (`waitForExistence`), not `sleep`.
 - UI tests wait with `waitToExist(timeout:)` / `waitToVanish(timeout:)` (`BelloHubUITests/Support/XCUIElement+Wait.swift`), never XCTest's
   `waitForExistence`, which looks once a second and so costs a second even when the element is there (SwiftLint `slow_ui_wait`).
+- Cards and rows get a component snapshot suite (`ComponentSnapshot`, docs/13-TESTING-QUALITY.md "Component snapshots"): every localization, theme, text size and width in seconds, no cut text, split word, overlap or overflow; `scripts/test.sh snapshots` runs the full sweep.
 - Test plans: Fast (unit only), UISmoke (one UI test per flow), Full (unit + functional UI tests, the default; under an hour),
   Audit (the `*AuditUITests`, `CommonTasksAccessibilityUITests`, `LargerTextUITests`, `LocalizationScreenshotUITests`,
   `IPadCompatibilityUITests`: hours, run once at the end of a wave). Full skips exactly what Audit runs (`check-project-settings.sh`).

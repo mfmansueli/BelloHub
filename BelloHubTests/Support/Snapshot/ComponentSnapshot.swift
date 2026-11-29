@@ -45,11 +45,23 @@ struct ComponentSnapshot {
         let duration: Duration
     }
 
+    /// A finding already reported to the owner of the component, recorded as a known issue until it is fixed.
+    struct KnownIssue {
+        /// Text the finding's message contains (a word, a quoted string).
+        let match: String
+        /// Who owns the fix and where it is tracked.
+        let reason: String
+    }
+
+    /// The cell where every component must draw words: English, the default size, a 402 pt iPhone.
+    static let canary = SnapshotConfiguration(localization: .en, theme: .light, typeSize: .large, screenWidth: 402)
+
     /// At most this many finding images per component: the first ones say enough, and the disk stays small.
     static let maxImages = 24
 
     let component: String
     private(set) var states: [State] = []
+    private(set) var knownIssues: [KnownIssue] = []
 
     init(_ component: String) {
         self.component = component
@@ -62,6 +74,14 @@ struct ComponentSnapshot {
     ) -> ComponentSnapshot {
         var copy = self
         copy.states.append(State(name: name, inset: inset) { AnyView(make($0)) })
+        return copy
+    }
+
+    /// Records findings whose message contains `match` as known issues (`withKnownIssue`), so a defect reported to
+    /// another owner keeps its image and its message without failing the run; every other finding still fails it.
+    func knownIssue(_ match: String, because reason: String) -> ComponentSnapshot {
+        var copy = self
+        copy.knownIssues.append(KnownIssue(match: match, reason: reason))
         return copy
     }
 
@@ -80,6 +100,7 @@ struct ComponentSnapshot {
         var findings: [String: Finding] = [:]
         var order: [String] = []
         var drawings = 0
+        requireText(in: Self.canary, sourceLocation: sourceLocation)
         for configuration in configurations {
             let context = SnapshotContext(configuration: configuration)
             for state in states {
@@ -111,6 +132,27 @@ struct ComponentSnapshot {
     }
 
     // MARK: - Checking
+
+    /// A state whose words `ImageRenderer` cannot see or draw (a UIKit-backed control such as a segmented picker
+    /// or a menu) would pass every cell while checking nothing, so each state must draw at least one of its texts.
+    /// Hidden copies (`SegmentFitLayout`'s measured labels) are fine beside a drawn text.
+    private func requireText(in configuration: SnapshotConfiguration, sourceLocation: SourceLocation) {
+        for state in states {
+            let view = state.make(SnapshotContext(configuration: configuration))
+            let drawn = SnapshotRenderer.capture(view, in: configuration, inset: state.inset, drawsImage: true)
+            let bare = SnapshotRenderer.capture(
+                view, in: configuration, inset: state.inset, drawsImage: true, hidesText: true
+            )
+            let invisible = SnapshotRenderer.invisibleTexts(in: drawn, bare: bare)
+            if invisible.count == drawn.texts.count {
+                let names = drawn.texts.map(\.name)
+                let what = names.isEmpty ? "no text" : names.joined(separator: ", ") + " not drawn"
+                let message = "\(component) · \(state.name): \(what) in \(configuration); the harness checks nothing "
+                    + "it cannot draw (docs/13-TESTING-QUALITY.md, \"Component snapshots\")"
+                Issue.record(Comment(rawValue: message), sourceLocation: sourceLocation)
+            }
+        }
+    }
 
     /// The problems of one drawing. A drawing with problems is drawn once more without its texts, so a hidden copy
     /// (which publishes a layout like any text) is set aside before anything is reported.
@@ -172,7 +214,13 @@ struct ComponentSnapshot {
             let image = finding.image.map { " Image: \($0.path(percentEncoded: false))" } ?? ""
             let message = "\(component) · \(finding.state): \(finding.defect.message), in \(finding.cells.count) of "
                 + "\(cellCount) cells: \(first)\(more).\(image)"
-            Issue.record(Comment(rawValue: message), sourceLocation: sourceLocation)
+            if let known = knownIssues.first(where: { message.contains($0.match) }) {
+                withKnownIssue(Comment(rawValue: known.reason)) {
+                    Issue.record(Comment(rawValue: message), sourceLocation: sourceLocation)
+                }
+            } else {
+                Issue.record(Comment(rawValue: message), sourceLocation: sourceLocation)
+            }
         }
     }
 

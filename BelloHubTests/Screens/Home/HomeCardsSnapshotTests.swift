@@ -12,6 +12,10 @@ import Testing
 @MainActor
 @Suite("Home cards snapshots")
 struct HomeCardsSnapshotTests {
+    /// Defects in Home's own files, reported to their owner (WAIT-1) and kept visible until fixed (SNAP-1).
+    private static let homeLayout = "Home card: the icon column keeps the words narrow at AX sizes (reported, SNAP-1)"
+    private static let homeButton = "Home notifications button: its glass label needs the whole line (reported, SNAP-1)"
+
     @Test("Today fits in every language, theme, text size and width")
     func today() async {
         let pending = HomePending(items: [
@@ -31,6 +35,8 @@ struct HomeCardsSnapshotTests {
                     onBookingRequests: {}, onTurnOnNotifications: {}
                 )
             }
+            .knownIssue("Terminanfragen", because: Self.homeLayout)
+            .knownIssue("notificaciones", because: Self.homeButton)
             .sweep()
     }
 
@@ -42,6 +48,7 @@ struct HomeCardsSnapshotTests {
                 HomePageOfflineCard(step: .needsLink, onGoOnline: {}, onOpenBookingPage: {})
             }
             .state("failed") { _ in HomePageOfflineCard(step: .failed, onGoOnline: {}, onOpenBookingPage: {}) }
+            .knownIssue("Buchungsseite", because: Self.homeLayout)
             .sweep()
     }
 
@@ -54,6 +61,7 @@ struct HomeCardsSnapshotTests {
             .state("used up") { _ in
                 HomeRegistrationCard(card: .usedUp, limit: 10, onSeePlans: {}, onDismiss: {})
             }
+            .knownIssue("Registrierungen", because: Self.homeLayout)
             .sweep()
     }
 }
