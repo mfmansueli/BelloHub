@@ -34,6 +34,7 @@ struct SuccessSeal: View {
                 .trim(from: 0, to: checkProgress)
                 .stroke(checkColor, style: StrokeStyle(lineWidth: size * 0.046, lineCap: .round, lineJoin: .round))
                 .frame(width: size * 0.5, height: size * 0.5)
+                .environment(\.layoutDirection, .leftToRight)
         }
         .frame(width: size, height: size)
         .sensoryFeedback(.success, trigger: circleShown) { _, shown in shown }
