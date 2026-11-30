@@ -174806,13 +174806,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nomes e telefones bastam. A ficha cresce a cada atendimento."
+            "value" : "Só nome e telefone. A ficha cresce a cada atendimento."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nomes e telefones bastam. A ficha cresce a cada atendimento."
+            "value" : "Só nome e telefone. A ficha cresce a cada atendimento."
           }
         },
         "tr" : {
