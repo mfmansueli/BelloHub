@@ -99,7 +99,7 @@ struct ImportantToKnow: Hashable, Sendable {
         var hidden = 0
         func fits(_ part: Part) -> Bool {
             let cost = Self.text(of: part, in: locale).count + (shown.isEmpty ? 0 : Self.separator.count)
-            return shown.isEmpty || used + cost <= maxLength
+            return used + cost <= maxLength
         }
         func add(_ part: Part) {
             used += Self.text(of: part, in: locale).count + (shown.isEmpty ? 0 : Self.separator.count)
@@ -118,7 +118,8 @@ struct ImportantToKnow: Hashable, Sendable {
                 if taken > 0 { add(make(Array(names.prefix(taken)))) }
                 hidden += names.count - taken
             case .field, .note:
-                if fits(part) { add(part) } else { hidden += 1 }
+                // The first thing shows even when it is longer than the line; the header wraps it.
+                if fits(part) || shown.isEmpty { add(part) } else { hidden += 1 }
             }
         }
         return (shown, hidden)
