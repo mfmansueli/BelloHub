@@ -19,7 +19,8 @@ const token = (list: readonly ColorToken[], name: string): ColorToken => {
   return found;
 };
 
-// The containers a focusable control sits in: the page, cards and sheets, wells and inputs, and the three notices.
+// The containers a focusable control sits in: the page, cards and sheets, wells and inputs, and the two notice cards
+// (D125: a level 1 status line has no box, so it sits on the page or the card). The sage wash stays measured for chips.
 const SURFACES = ['bg', 'surface', 'sunken', 'amberBg', 'coralBg', 'sageWash'] as const;
 
 describe('focus ring', () => {

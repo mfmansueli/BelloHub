@@ -7,7 +7,7 @@ import type { JSX } from 'preact';
 
 import { useT } from '../i18n';
 import { ExternalLink, type ButtonVariant } from './Button';
-import { Notice } from './Feedback';
+import { StatusLine } from './Feedback';
 
 interface MessageProps {
   /** `whatsAppUrl(...)`: null when she published no number. */
@@ -33,9 +33,9 @@ export function MessageButton({ url, name, variant = 'primary', testId = 'messag
 export function NoMessageNumber({ name, testId = 'no-number' }: { readonly name: string; readonly testId?: string }): JSX.Element {
   const t = useT();
   return (
-    <Notice kind="quiet" icon="info" testId={testId}>
+    <StatusLine icon="info" testId={testId}>
       {t('common.noMessageNumber', { name })}
-    </Notice>
+    </StatusLine>
   );
 }
 

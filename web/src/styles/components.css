@@ -82,13 +82,20 @@ summary { min-block-size: 44px; padding-block: 11px; box-sizing: border-box; cur
 .check-list > li + li { margin-block-start: 8px; }
 .check-list .icon { color: var(--sage-text); margin-block-start: 2px; inline-size: 16px; block-size: 16px; stroke-width: 2.4; }
 
-/* Notices */
-.notice { display: flex; gap: var(--space-row); align-items: flex-start; border-radius: var(--radius-tile); padding: 14px 16px; font-size: var(--fs-meta); line-height: 1.45; }
-.notice .strong { display: block; font-size: var(--fs-callout); }
-.notice-info { background: var(--sage-wash); color: var(--sage-text); }
+/* Notices by level (D125). Level 1, the status line: no box, the secondary ink (AA on every surface: smaller, never
+   fainter), the icon carries the tone. Level 3, the card: a tinted box only for what blocks or is risky, as small as
+   the line's type (the title no longer grows to callout size). */
+.status-line { display: flex; gap: 8px; align-items: flex-start; color: var(--ink-2); font-size: var(--fs-meta); line-height: 1.45; }
+/* The icon follows the text size (em), so at 200 % text it does not shrink beside the words. */
+.status-line .icon { inline-size: 1.2em; block-size: 1.2em; margin-block-start: 0.1em; }
+.status-line .strong { display: block; color: var(--ink); }
+.status-line-success .icon { color: var(--sage-text); }
+.status-line-warning .icon { color: var(--amber-text); }
+.notice { display: flex; gap: 10px; align-items: flex-start; border-radius: var(--radius-tile); padding: 12px 14px; font-size: var(--fs-meta); line-height: 1.45; }
+.notice .icon { inline-size: 1.2em; block-size: 1.2em; margin-block-start: 0.1em; }
+.notice .strong { display: block; }
 .notice-warning { background: var(--amber-bg); color: var(--amber-text); }
 .notice-safety { background: var(--coral-bg); color: var(--coral-text); }
-.notice-quiet { background: var(--sunken); color: var(--ink-2); }
 
 /* Brand and avatar */
 .avatar { display: inline-flex; align-items: center; justify-content: center; flex: none; inline-size: 44px; block-size: 44px; border-radius: 50%; background: var(--action); color: var(--on-action); font-weight: 600; font-size: var(--fs-meta); letter-spacing: -0.02em; overflow: hidden; }
