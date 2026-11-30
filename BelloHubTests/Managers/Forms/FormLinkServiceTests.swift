@@ -29,6 +29,7 @@ struct FormLinkServiceTests {
             repository: inbox, defaults: UserDefaults(suiteName: suite) ?? .standard, now: { formsNow },
             retryDelays: [.seconds(600)], sleeper: { try await Task.sleep(for: $0) }
         )
+        queue.start(userID: "pro-1")
         let forms = FakeFormVersions(hasPro: hasPro)
         let service = FormLinkService(vault: vault, inbox: inbox, queue: queue, now: { formsNow })
         service.forms = forms
