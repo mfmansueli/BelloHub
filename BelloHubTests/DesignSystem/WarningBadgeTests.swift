@@ -17,7 +17,7 @@ struct WarningBadgeTests {
     /// The distance from the avatar's center to the nearest point of the badge's disc, and how far the disc reaches
     /// past the avatar's corner on each axis.
     private func placement(diameter: CGFloat, typeSize: DynamicTypeSize) -> (inner: CGFloat, overhang: CGFloat) {
-        let badge = IconMetrics.scaled(22, for: min(typeSize, WarningBadge.largestSize))
+        let badge = WarningBadge.side(for: typeSize)
         let center = diameter - badge / 2 + WarningBadge.shift(diameter: diameter, badge: badge)
         let centerDistance = (center - diameter / 2) * 2.squareRoot()
         return (centerDistance - badge / 2, center + badge / 2 - diameter)
