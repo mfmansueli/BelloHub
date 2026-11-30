@@ -30,14 +30,17 @@ final class AppointmentUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["appointment.statusChip"].waitToExist(timeout: 8))
     }
 
-    /// D127: what Before you start showed sits on the appointment: Important to know in the client header, then the
-    /// "Before you start" part with the checks, which ends in the way into Health and consents.
+    /// D127: what Before you start showed sits on the appointment: Important to know as its own card under the client
+    /// header (RECORD-3, `ImportantNoteCard`), then the "Before you start" part with the checks, which ends in the way
+    /// into Health and consents.
     func testBeforeYouStartIsPartOfTheAppointment() {
         let app = XCUIApplication.launchedOnAppointments()
         app.tapButton("debugAppointments.upcoming")
         let header = app.buttons["appointment.clientRecordLink"]
         XCTAssertTrue(header.waitToExist(timeout: 20))
-        XCTAssertTrue(header.label.contains("Fragrance"), "no Important to know in the header: \(header.label)")
+        let important = app.element("appointment.clientRecordLink.important")
+        XCTAssertTrue(important.waitToExist(timeout: 5), "no Important to know card under the header")
+        XCTAssertTrue(important.label.contains("Fragrance"), "the card leaves out the allergy: \(important.label)")
         XCTAssertFalse(app.element("appointment.allergyNotice").exists, "the allergy shows twice")
         let section = app.element("appointment.beforeYouStart")
         for _ in 0 ..< 4 where !section.exists { app.swipeUp() }
