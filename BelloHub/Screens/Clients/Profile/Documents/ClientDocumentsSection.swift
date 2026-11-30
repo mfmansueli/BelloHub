@@ -172,7 +172,7 @@ struct ClientDocumentsSection: View {
                 Text(spoken: formDetail(form), locale: locale)
             } badges: {
                 if newFormIDs.contains(form.id) {
-                    StatusChip(label: "clientRecord.timeline.toSee", style: StatusPalette.attention)
+                    StatusChip(label: "clientRecord.timeline.toSee", style: StatusPalette.pending)
                 }
                 if form.signedAt != nil {
                     StatusChip(label: "health.consent.status.signed", style: StatusPalette.confirmed)
@@ -218,7 +218,7 @@ struct ClientDocumentsSection: View {
                 Text(verbatim: "\(formatters.shortDate(answer.at)) · \(detail)")
             } badges: {
                 if !answer.isReviewed {
-                    StatusChip(label: "clientRecord.timeline.toReview", style: StatusPalette.attention)
+                    StatusChip(label: "clientRecord.timeline.toReview", style: StatusPalette.pending)
                 }
             }
             .padding(Spacing.md)

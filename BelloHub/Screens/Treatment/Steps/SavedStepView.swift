@@ -74,7 +74,7 @@ struct SavedStepView: View {
             FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.xs, wrapsLongChildren: true) {
                 StatusChip(label: "record.status.finalized", style: StatusPalette.completed)
                 if let until = editableUntil {
-                    StatusChip(label: "visitForm.saved.editableUntil \(until)", style: StatusPalette.nextUp)
+                    StatusChip(label: "visitForm.saved.editableUntil \(until)", style: StatusPalette.info)
                         .accessibilityIdentifier("treatmentFlow.saved.lock")
                 }
             }
@@ -124,8 +124,8 @@ struct SavedStepView: View {
                 ))
             }
         case .markDone:
-            SavedStepRow(icon: .calendarCheck, tint: .sage, title: Text("appointment.action.complete"),
-                    subtitle: bookingDetail, identifier: "treatmentFlow.saved.completeBooking") {
+            SavedStepRow(icon: .calendarCheck, tint: .sage, title: markDoneTitle, subtitle: nil,
+                    identifier: "treatmentFlow.saved.completeBooking") {
                 viewModel.completeBooking()
             }
             .buttonLoading(viewModel.bookingCompletion == .working)
@@ -156,12 +156,14 @@ struct SavedStepView: View {
         return Text(spoken: detail, locale: locale)
     }
 
-    /// "Booking at 16:00".
-    private var bookingDetail: Text? {
-        guard let booking = viewModel.appointment else { return nil }
+    /// "Mark the 16:00 appointment as completed" (the approved prototype, D135: "concluído" in pt-BR), one line that
+    /// says which booking; "Mark as completed" when the booking is not loaded.
+    private var markDoneTitle: Text {
+        guard let booking = viewModel.appointment else { return Text("appointment.action.complete") }
         let time = BidiIsolate.wrapLeftToRight(viewModel.formatters.time(booking.startsAt))
-        let detail = LocalizedStringResource("visitForm.next.markDone.detail", defaultValue: "Appointment at \(time)")
-        return Text(spoken: detail, locale: locale)
+        return Text(spoken: LocalizedStringResource(
+            "visitForm.next.markDone.title", defaultValue: "Mark the \(time) appointment as completed"
+        ), locale: locale)
     }
 
     /// "Remind me tomorrow to talk to Marina".

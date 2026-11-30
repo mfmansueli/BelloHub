@@ -33,7 +33,7 @@ struct RecordEventCard: View {
 
         var style: StatusStyle {
             switch self {
-            case .toSee, .toReview: StatusPalette.attention
+            case .toSee, .toReview: StatusPalette.pending
             case .reviewed: StatusPalette.completed
             }
         }

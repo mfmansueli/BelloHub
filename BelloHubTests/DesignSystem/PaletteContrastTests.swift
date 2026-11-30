@@ -52,6 +52,7 @@ struct PaletteContrastTests {
         text("StatusPalette.confirmed", StatusPalette.confirmed.foreground, on: StatusPalette.confirmed.background),
         text("StatusPalette.pending", StatusPalette.pending.foreground, on: StatusPalette.pending.background),
         text("StatusPalette.nextUp", StatusPalette.nextUp.foreground, on: StatusPalette.nextUp.background),
+        text("StatusPalette.info", StatusPalette.info.foreground, on: StatusPalette.info.background),
         text("StatusPalette.completed", StatusPalette.completed.foreground, on: StatusPalette.completed.background),
         text("StatusPalette.attention", StatusPalette.attention.foreground, on: StatusPalette.attention.background),
         text("StatusPalette.place", StatusPalette.place.foreground, on: StatusPalette.place.background)

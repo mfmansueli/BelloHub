@@ -64,10 +64,10 @@ struct RecordHistoryCard: View {
     @ViewBuilder
     private var lockChip: some View {
         if item.isLocked {
-            StatusChip(label: "recordHistory.lock.locked", style: StatusPalette.confirmed)
+            StatusChip(label: "recordHistory.lock.locked", style: StatusPalette.completed)
                 .accessibilityIdentifier("recordHistory.lock.\(item.id.uuidString)")
         } else {
-            StatusChip(label: "recordHistory.lock.open", style: StatusPalette.pending)
+            StatusChip(label: "recordHistory.lock.open", style: StatusPalette.info)
                 .accessibilityIdentifier("recordHistory.lock.\(item.id.uuidString)")
         }
     }

@@ -18,7 +18,7 @@ struct VisitStateChip: View {
         case .open:
             if showsFinalized { StatusChip(label: "record.status.finalized", style: StatusPalette.completed) }
         case .locked:
-            if showsFinalized { StatusChip(label: "recordHistory.lock.locked", style: StatusPalette.confirmed) }
+            if showsFinalized { StatusChip(label: "recordHistory.lock.locked", style: StatusPalette.completed) }
         }
     }
 }
