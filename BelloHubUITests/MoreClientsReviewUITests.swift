@@ -117,7 +117,7 @@ final class MoreClientsReviewUITests: XCTestCase {
                     app.buttons["savedAnswers.edit.cancelButton"].tap()
                 }
                 if app.buttons["savedAnswers.edit.discardButton"].waitToExist(timeout: 2) {
-                    app.buttons["savedAnswers.edit.discardButton"].tap()
+                    app.buttons["savedAnswers.edit.discardButton"].firstMatch.tap()
                 }
             }
             goBack(app)

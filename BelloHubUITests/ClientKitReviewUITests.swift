@@ -84,7 +84,7 @@ final class ClientKitReviewUITests: XCTestCase {
                 save(app, "rename-\(mode)-\(locale)")
                 app.tapButton("savedAnswers.edit.cancelButton")
                 if app.buttons["savedAnswers.edit.discardButton"].waitToExist(timeout: 2) {
-                    app.buttons["savedAnswers.edit.discardButton"].tap()
+                    app.buttons["savedAnswers.edit.discardButton"].firstMatch.tap()
                 }
 
                 _ = option.waitToExist(timeout: 5)
