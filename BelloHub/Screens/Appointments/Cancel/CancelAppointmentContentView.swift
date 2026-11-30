@@ -161,19 +161,14 @@ struct CancelAppointmentContentView: View {
 
     private func messageCard(_ visit: VisitContext) -> some View {
         let name = firstName(visit.client)
+        let title = LocalizedStringResource("messageClient.title", defaultValue: "Message \(name)").resolved(in: locale)
         return VStack(alignment: .leading, spacing: Spacing.sm) {
-            Toggle(isOn: $viewModel.sendsMessage) {
-                VStack(alignment: .leading, spacing: Spacing.xxs) {
-                    Text(spoken: LocalizedStringResource(
-                        "messageClient.title", defaultValue: "Message \(name)"
-                    ), locale: locale)
-                        .font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                    Text("cancelAppointment.message.detail").font(Typography.meta).foregroundStyle(Palette.ink2)
-                }
-            }
-            .tint(Palette.sage)
-            .frame(minHeight: Spacing.touchTarget)
-            .accessibilityIdentifier("cancelAppointment.messageToggle")
+            ToggleRow(
+                title: title,
+                subtitle: LocalizedStringResource("cancelAppointment.message.detail").resolved(in: locale),
+                isOn: $viewModel.sendsMessage, identifier: "cancelAppointment.messageToggle",
+                spokenTitle: SpokenLabel.clean(title), insetsContent: false
+            )
             if viewModel.sendsMessage, let preview = viewModel.messagePreview {
                 Text(spoken: preview, locale: locale)
                     .font(Typography.meta).foregroundStyle(Palette.sageText)

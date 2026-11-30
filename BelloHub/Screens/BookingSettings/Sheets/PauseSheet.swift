@@ -16,6 +16,7 @@ struct PauseSheet: View {
     @State private var returnDate: Date
     @State private var isSaving = false
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale) private var locale
 
     init(viewModel: BookingSettingsViewModel, formatters: Formatters) {
         self.viewModel = viewModel
@@ -32,13 +33,13 @@ struct PauseSheet: View {
                     Text("bookingSettings.pauseSheet.message").font(Typography.body).foregroundStyle(Palette.ink2)
                     if let message = viewModel.saveErrorMessage { ErrorNotice(message: message) }
                     VStack(spacing: 0) {
-                        Toggle(isOn: $choosesDate) {
-                            Text("bookingSettings.pauseSheet.chooseDate").font(Typography.bodyStrong)
-                                .foregroundStyle(Palette.ink)
-                        }
-                        .tint(Palette.sage)
+                        ToggleRow(
+                            title: LocalizedStringResource("bookingSettings.pauseSheet.chooseDate")
+                                .resolved(in: locale),
+                            isOn: $choosesDate, identifier: "bookingSettings.pauseSheet.dateSwitch",
+                            insetsContent: false
+                        )
                         .frame(minHeight: 56)
-                        .accessibilityIdentifier("bookingSettings.pauseSheet.dateSwitch")
                         if choosesDate {
                             Divider().overlay(Palette.hairline)
                             DatePicker(

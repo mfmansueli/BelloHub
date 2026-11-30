@@ -8,7 +8,7 @@ Rules: 1 destructive swipe tint (SwipePalette), 2 focus ring (.fieldBorder), 3 c
 Delete that asks (SwipeDeleteButton), 8 question next to what asked (anchoredConfirmation, anchor: .row,
 confirmationRow), 9 every sheet and full-screen cover one surface edge to edge (belloSheet, belloFullScreenCover),
 10 a label and its value or a title and its end only through the shared rows (LabeledValueRow, SectionHeader,
-FieldHeader, CardMetaLine, LineWithAction), 11 a section title only through SectionHeader (D139a), 12 a stepper row only through StepperRow (D139m)."""
+FieldHeader, CardMetaLine, LineWithAction), 11 a section title only through SectionHeader (D139a), 12 a stepper row only through StepperRow (D139m), 13 a switch row only through ToggleRow (D139n)."""
 import pathlib
 import re
 import sys
@@ -25,6 +25,12 @@ SEGMENTED = r"\.pickerStyle\(\s*(?:\.segmented|SegmentedPickerStyle\(\))\s*\)"
 # The one owner of the system question, which opens it next to what asked (rule 8).
 CONFIRMATION_OWNER = "DesignSystem/Components/AnchoredConfirmation.swift"
 SWIPE_DELETE_OWNER = "DesignSystem/Components/SwipeDeleteButton.swift"
+# Raw switches a screen may keep (rule 13), each with why: a row with two controls (the words open an editor, the
+# switch is its own control), which stacks the switch under the words at the accessibility sizes itself.
+TOGGLE_ALLOWED = {
+    "Screens/Services/AddOns/Rows/AddOnRow.swift": "two controls; stacks at the accessibility sizes",
+    "Screens/Availability/Rows/WeekdayRow.swift": "two controls; stacks at the accessibility sizes",
+}
 # The shared rows that may lay out a pair themselves (rule 10, D139a); everything else under Screens/ uses them. Two
 # exceptions, each one of a kind: Home's next-visit hero puts a display-size time beside its label, and a service row's
 # price may be a word ("On request") beside the name, which no shared row draws.
@@ -249,6 +255,13 @@ def check(path, text):
         for match in re.finditer(r"\bStepper\(", code):
             if ".labelsHidden()" not in code[match.end():match.end() + 200]:
                 yield (f"{rel}:{code.count(chr(10), 0, match.start()) + 1}: a Stepper with its words; use StepperRow")
+    # 13. A switch with its words is ToggleRow, which puts the switch under the words at the accessibility sizes: beside
+    #     it "Acompanhantes por agendamento" broke inside a word at AX3 (D139n). A button-style toggle (the camera's
+    #     flash) is an icon button, not a row.
+    if str(rel).startswith("BelloHub/Screens/") and not any(owner in str(rel) for owner in TOGGLE_ALLOWED):
+        for match in re.finditer(r"\bToggle\(", code):
+            if ".toggleStyle(.button)" not in code[match.end():match.end() + 400]:
+                yield (f"{rel}:{code.count(chr(10), 0, match.start()) + 1}: a raw Toggle row; use ToggleRow")
     if SWIPE_DELETE_OWNER not in str(rel) and "SwipeDeleteButton(" in code and ".confirmationRow(" not in code:
         yield (f"{rel}:1: a swipe Delete whose rows are not marked: add .confirmationRow(id) so its question opens "
                "from the row")

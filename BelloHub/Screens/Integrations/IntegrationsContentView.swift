@@ -12,6 +12,7 @@ struct IntegrationsContentView: View {
     @State private var viewModel: IntegrationsViewModel
 
     @Environment(ProfileService.self) private var profile
+    @Environment(\.locale) private var locale
 
     init(calendar: CalendarIntegrationService, messagingChannel: MessagingChannel?, toasts: ToastService? = nil) {
         _viewModel = State(initialValue: IntegrationsViewModel(
@@ -66,20 +67,16 @@ struct IntegrationsContentView: View {
             }
             .accessibilityIdentifier("integrations.appleSettingsButton")
         default:
-            HStack(spacing: Spacing.row) {
-                SettingsRow(
-                    icon: .calendar, tint: .sage, title: Text("integrations.apple"),
-                    subtitle: Text(viewModel.appleCalendarOn ? "integrations.apple.on" : "integrations.apple.subtitle")
-                )
-                Toggle(isOn: Binding(get: { viewModel.appleCalendarOn }, set: { viewModel.setAppleCalendar(on: $0) })) {
-                    Text("integrations.apple")
-                }
-                .labelsHidden()
-                .tint(Palette.sage)
-                .disabled(viewModel.isConnecting)
-                .padding(.trailing, Spacing.md)
-                .accessibilityIdentifier("integrations.appleSwitch")
-            }
+            ToggleRow(
+                title: LocalizedStringResource("integrations.apple").resolved(in: locale),
+                subtitle: (viewModel.appleCalendarOn
+                    ? LocalizedStringResource("integrations.apple.on")
+                    : LocalizedStringResource("integrations.apple.subtitle")).resolved(in: locale),
+                isOn: Binding(get: { viewModel.appleCalendarOn }, set: { viewModel.setAppleCalendar(on: $0) }),
+                identifier: "integrations.appleSwitch", icon: .calendar
+            )
+            .frame(minHeight: 64)
+            .disabled(viewModel.isConnecting)
         }
     }
 

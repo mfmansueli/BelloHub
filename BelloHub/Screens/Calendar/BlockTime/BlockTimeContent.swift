@@ -135,13 +135,11 @@ struct BlockTimeContent: View {
 
     /// A holiday longer than the fourteen chips, or a stretch months ahead (WORK-13).
     private var rangeToggle: some View {
-        Toggle(isOn: $viewModel.usesRange) {
-            Text("blockTime.range.toggle").font(Typography.body).foregroundStyle(Palette.ink)
-        }
-        .tint(Palette.sage)
-        .frame(minHeight: Spacing.touchTarget)
+        ToggleRow(
+            title: LocalizedStringResource("blockTime.range.toggle").resolved(in: locale), isOn: $viewModel.usesRange,
+            identifier: "blockTime.rangeToggle", insetsContent: false
+        )
         .padding(.bottom, Spacing.sm)
-        .accessibilityIdentifier("blockTime.rangeToggle")
     }
 
     private var scopeSection: some View {

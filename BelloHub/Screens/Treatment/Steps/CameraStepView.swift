@@ -179,16 +179,12 @@ struct CameraStepView: View {
     /// Native switch and slider.
     @ViewBuilder
     private var referenceControls: some View {
-        Toggle(isOn: $showsReference) {
-            VStack(alignment: .leading, spacing: Spacing.xxs) {
-                Text("treatmentFlow.camera.reference.toggle").font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                Text("treatmentFlow.camera.reference.why").font(Typography.meta).foregroundStyle(Palette.ink2)
-            }
-        }
-        // Sage like every switch of the app (`ToggleRow`): on the brand orange the white knob was under 3:1 in dark.
-        .tint(Palette.sage)
+        ToggleRow(
+            title: LocalizedStringResource("treatmentFlow.camera.reference.toggle").resolved(in: locale),
+            subtitle: LocalizedStringResource("treatmentFlow.camera.reference.why").resolved(in: locale),
+            isOn: $showsReference, identifier: "treatmentFlow.camera.referenceToggle", insetsContent: false
+        )
         .frame(minHeight: Spacing.gloveTarget)
-        .accessibilityIdentifier("treatmentFlow.camera.referenceToggle")
         if showsReference {
             HStack(spacing: Spacing.row) {
                 Text("treatmentFlow.camera.reference.opacity").font(Typography.meta).foregroundStyle(Palette.ink2)
