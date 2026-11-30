@@ -60,12 +60,10 @@ struct AppointmentSnapshotTests {
     func titleBlock() async {
         await ComponentSnapshot("AppointmentTitleBlock")
             .state("home visit, late, plan") { context in
-                NavigationStack {
-                    AppointmentTitleBlock(
-                        appointment: Self.makeVisit(home: true), clientID: UUID(), plan: Self.makePlan(),
-                        formatters: context.formatters, now: TestClock.now
-                    )
-                }
+                AppointmentTitleBlock(
+                    appointment: Self.makeVisit(home: true), clientID: UUID(), plan: Self.makePlan(),
+                    formatters: context.formatters, now: TestClock.now
+                )
             }
             .sweep()
     }
