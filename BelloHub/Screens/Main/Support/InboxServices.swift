@@ -25,6 +25,8 @@ struct InboxServices {
     let clientDeletion: ClientDataDeletionService
     /// The client's own link to change or cancel, for the messages she sends.
     let clientLinks: ClientLinkService
+    /// D132: her individual form links and the answers they brought.
+    let formLinks: FormLinkService
     private let manualBookings: ManualBookingDependencies
 
     /// Wires the Services over one inbox server. The defaults are the live ones; UI tests pass short retry delays, no
@@ -65,13 +67,15 @@ struct InboxServices {
             repository: repository, keys: keys, vault: vault, queue: queue, bookings: bookings, notifier: notifier,
             delivered: deliveredAlerts, defaults: defaults
         )
+        let formLinks = FormLinkService(vault: vault, inbox: repository, queue: queue)
+        mailbox.formLinkAnswered = { [weak formLinks] in formLinks?.reload() }
         let push = PushService(
             provider: pushProvider, queue: queue, bookings: bookings, mailbox: mailbox, defaults: defaults
         )
         return InboxServices(
             queue: queue, bookings: bookings, mailbox: mailbox, push: push,
             clientDeletion: ClientDataDeletionService(vault: vault, queue: queue),
-            clientLinks: clientLinks, manualBookings: manualBooking
+            clientLinks: clientLinks, formLinks: formLinks, manualBookings: manualBooking
         )
     }
 

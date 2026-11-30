@@ -43,6 +43,8 @@ actor InMemoryClientRecordRepository: ClientRecordRepository {
     var bookingSetupMemory = BookingSetupMemory()
     // Not private: the time blocks live in `InMemoryClientRecordRepository+TimeBlocks.swift`.
     var timeBlocksByID: [UUID: TimeBlock] = [:]
+    // Not private: the form links live in `InMemoryClientRecordRepository+FormLinks.swift`.
+    var formLinkMemory = FormLinkMemory()
     let changes = VaultChangeBroadcaster()
 
     init(clock: @escaping @Sendable () -> Date = { Date() }) {
@@ -92,6 +94,7 @@ actor InMemoryClientRecordRepository: ClientRecordRepository {
         avatarPhotosByOwner[id] = nil
         avatarDataByOwner[id] = nil
         avatarOriginalsByOwner[id] = nil
+        formLinkMemory.removeClient(id)
         clientsByID[id] = nil
         // The registration-ledger entry stays (D42).
         changes.notify()
@@ -377,6 +380,7 @@ extension InMemoryClientRecordRepository {
         consentsByID = reassigned(consentsByID, from: mergedID, to: keptID, owner: \.clientID)
         plansByID = reassigned(plansByID, from: mergedID, to: keptID, owner: \.clientID)
         mergeAvatarPhotos(keeping: keptID, merging: mergedID)
+        formLinkMemory.moveClient(from: mergedID, to: keptID)
         clientsByID[keptID] = combined
         clientsByID[mergedID] = nil
         // Neither ledger entry is touched (D42).

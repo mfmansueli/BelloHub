@@ -190,6 +190,16 @@ actor UITestInboxRepository: InboxRepository {
         return .suggested(holdKey: "suggest-\(bookingId)", expiresAt: Date().addingTimeInterval(3 * 3_600))
     }
 
+    /// A fixed 22-character token per form link, so a UI test can find the exact link in the message (D132).
+    func createFormLink(linkId: String, form: PublicForm?) async throws -> FormLinkAddress {
+        let letters = linkId.filter { $0.isLetter || $0.isNumber }
+        let token = String(("Form" + letters + String(repeating: "x", count: 22)).prefix(22))
+        let url = BookingLink.defaultBaseURL.appending(path: "f").appending(path: token)
+        return FormLinkAddress(url: url, expiresAt: Date().addingTimeInterval(FormLinkRules.lifetime))
+    }
+
+    func cancelFormLink(linkId: String) async throws {}
+
     /// A fixed 22-character token per booking, so a UI test can find the exact link in the message.
     func mintManageLink(bookingId: String) async throws -> ClientManageLink {
         guard let booking = bookings.first(where: { $0.id == bookingId }), booking.status.holdsTime else {

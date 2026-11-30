@@ -53,4 +53,9 @@ enum VaultKind: String, CaseIterable, Sendable {
     /// The whole photo an avatar square was framed from (PHOTO-2), owned like the square and gone with it, for Adjust
     /// framing only. The picture is sealed in `blob`; never published.
     case avatarOriginal
+    /// An individual form link she made for one client and one form version (D132). Which client it is for lives
+    /// only here, never on the server.
+    case formLink
+    /// A client's answers to one version of one of her forms (D132), opened from the sealed mailbox. Answers sealed.
+    case formResponse
 }

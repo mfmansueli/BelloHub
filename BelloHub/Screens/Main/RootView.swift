@@ -123,6 +123,7 @@ struct RootView: View {
         .environment(push)
         .environment(clientDeletion)
         .environment(dependencies.inbox.clientLinks)
+        .environment(dependencies.inbox.formLinks)
         .treatmentTools(dependencies.treatmentTools)
         .environment(publishing)
         .environment(subscription)
@@ -202,6 +203,7 @@ struct RootView: View {
                 followUpQueue.start(userID: userID)
                 timeZoneNotice.start(userID: userID)
                 Task { await options.reload() }
+                Task { await dependencies.inbox.formLinks.load() }
             } else if stage != .app {
                 followUpQueue.stop()
                 timeZoneNotice.stop()
@@ -215,6 +217,7 @@ struct RootView: View {
                 mailbox.stopListening()
                 bookingSync.stopListening()
                 dependencies.inbox.clientLinks.clear()
+                dependencies.inbox.formLinks.clear()
             }
             // Nothing of hers stays scheduled once she signs out (a lock only pauses the observation).
             if stage.isSignedOut {

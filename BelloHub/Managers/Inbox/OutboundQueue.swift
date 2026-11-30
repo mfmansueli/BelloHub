@@ -265,6 +265,8 @@ final class OutboundQueue {
             try await repository.unregisterDevice(fcmToken: fcmToken)
         case .deleteClientServerData(let phone, let bookingIds):
             try await repository.deleteClientServerData(phone: phone, bookingIds: bookingIds)
+        case .cancelFormLink(let linkId):
+            try await repository.cancelFormLink(linkId: linkId)
         default:
             break
         }

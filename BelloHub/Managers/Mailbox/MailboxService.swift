@@ -62,6 +62,12 @@ final class MailboxService {
     @ObservationIgnored private var syncTask: Task<Void, Never>?
     /// The queue's outcomes, observed while listening, so a refused server deletion reaches its data request (D74).
     @ObservationIgnored private var queueToken: UUID?
+    /// D132: an answer came through a form link (her own form or the health form) and was filed: the link service
+    /// reads the links and the new answers again. Wired by `InboxServices`.
+    @ObservationIgnored var formLinkAnswered: (@MainActor () -> Void)?
+    /// Her own forms (`FormsService`), for the version an answer was given to; set by `AppDependencies`. Without it
+    /// an answer waits, unmatched, and is tried again on the next sync.
+    @ObservationIgnored weak var forms: (any FormVersionProviding)?
 
     init(
         repository: any InboxRepository,
@@ -189,6 +195,8 @@ final class MailboxService {
         switch kind {
         case .intake:
             await processIntake(plaintext, item: item)
+        case .form:
+            await processFormAnswer(plaintext, item: item)
         case .checkin, .datarequest:
             guard var message = MailboxMessage.decode(
                 plaintext, kind: kind, id: item.id, bookingId: item.bookingId, receivedAt: item.createdAt
@@ -218,6 +226,7 @@ final class MailboxService {
     private func processIntake(_ plaintext: Data, item: MailboxItem) async {
         guard let payload = try? IntakePayload.decode(plaintext) else { return record(item, .badPayload) }
         guard vault.repository != nil else { return }
+        if item.formLinkId != nil || payload.linkId != nil { return await processLinkedIntake(payload, item: item) }
         guard payload.bookingId.isEmpty || payload.bookingId == item.bookingId else { return record(item, .unmatched) }
         do {
             let finding = try await resolver.find(bookingID: item.bookingId, name: payload.clientName)
@@ -232,7 +241,9 @@ final class MailboxService {
 
     /// Writes the form into `clientID`'s record once, acknowledges it and announces it. True when it is in the record.
     @discardableResult
-    private func importIntake(_ payload: IntakePayload, item: MailboxItem, clientID: UUID) async -> Bool {
+    private func importIntake(
+        _ payload: IntakePayload, item: MailboxItem, clientID: UUID, link: FormLink? = nil
+    ) async -> Bool {
         guard let repository = vault.repository else { return false }
         do {
             let version: Int
@@ -247,6 +258,7 @@ final class MailboxService {
                 importedFromItemID: item.id, answers: payload.answers, minorName: payload.minorName
             )
             let imported = try await repository.importHealthForm(form)
+            if let link { try await answer(link, with: form.id, at: payload.submittedAt ?? item.createdAt) }
             forget(item.id)
             queue.enqueue(.acknowledgeMailboxItem(itemId: item.id))
             guard imported else { return true }
@@ -261,6 +273,69 @@ final class MailboxService {
             errorMessage = BookingSyncService.text(for: error)
             return false
         }
+    }
+
+    // MARK: - Form links (D132)
+
+    /// The link the server tied to the item, as this iPhone made it. SEC-03 again: the link id inside the envelope
+    /// must be the one the server bound the item to, and only a link she made names the client. Nil (and the item
+    /// waits as unmatched, retried on every sync) when the link is not on this phone yet (another iPhone made it and
+    /// the vault has not synced) or was cancelled.
+    private func link(for item: MailboxItem, payloadLinkID: String?) async -> FormLink? {
+        guard let bound = item.formLinkId?.lowercased(), payloadLinkID?.lowercased() == bound,
+              let id = UUID(uuidString: bound), let repository = vault.repository,
+              let links = try? await repository.formLinks()
+        else { return nil }
+        return links.first { $0.id == id }
+    }
+
+    /// A health form sent through a form link: filed into the client the link was made for.
+    private func processLinkedIntake(_ payload: IntakePayload, item: MailboxItem) async {
+        guard let link = await link(for: item, payloadLinkID: payload.linkId), link.target.isHealth else {
+            return record(item, .unmatched)
+        }
+        if await importIntake(payload, item: item, clientID: link.clientID, link: link) { formLinkAnswered?() }
+    }
+
+    /// Her own form answered through its link: kept sealed with the client, against the version it was given on.
+    /// An answer to a version this iPhone does not have waits as unmatched (the vault may not have synced it yet).
+    private func processFormAnswer(_ plaintext: Data, item: MailboxItem) async {
+        guard let payload = try? FormAnswersPayload.decode(plaintext) else { return record(item, .badPayload) }
+        guard let repository = vault.repository else { return }
+        guard let link = await link(for: item, payloadLinkID: payload.linkID.uuidString),
+              link.target == .custom(formID: payload.formID, version: payload.version)
+        else { return record(item, .unmatched) }
+        do {
+            if let forms, forms.version(payload.version, of: payload.formID) == nil { try? await forms.load() }
+            guard let form = forms?.version(payload.version, of: payload.formID) else {
+                return record(item, .unmatched)
+            }
+            let submittedAt = payload.submittedAt ?? item.createdAt
+            let response = FormResponse(
+                clientID: link.clientID, formID: payload.formID, version: payload.version,
+                answers: FormResponseRules.kept(payload.answers, for: form), linkID: link.id,
+                sourceItemID: item.id, localeID: payload.localeID, submittedAt: submittedAt, receivedAt: now()
+            )
+            let imported = try await repository.importFormResponse(response)
+            try await answer(link, with: response.id, at: submittedAt)
+            forget(item.id)
+            queue.enqueue(.acknowledgeMailboxItem(itemId: item.id))
+            formLinkAnswered?()
+            guard imported, ringsLocally(for: item.id) else { return }
+            await notifier.post(MailboxNotification.formAnswer(
+                itemID: item.id, clientID: link.clientID, prefs: prefs.load(), now: now(), calendar: .current
+            ))
+        } catch {
+            errorMessage = BookingSyncService.text(for: error)
+        }
+    }
+
+    /// Records on the link that it brought its answer (once: a second answer never replaces the first).
+    private func answer(_ link: FormLink, with answerID: UUID, at date: Date) async throws {
+        guard let repository = vault.repository else { return }
+        let answered = FormLinkRules.answered(link, answerID: answerID, at: date)
+        guard answered != link else { return }
+        try await repository.save(answered)
     }
 
     /// Messages that arrived before their visit or client was on the phone are matched again on every sync.

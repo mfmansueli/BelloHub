@@ -35,6 +35,7 @@ extension InMemoryClientRecordRepository {
         healthFormTemplatesByVersion = [:]
         patchTestsByID = [:]
         bookingSetupMemory = BookingSetupMemory()
+        formLinkMemory = FormLinkMemory()
         changes.notify()
     }
 }

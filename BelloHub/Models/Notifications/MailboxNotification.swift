@@ -29,6 +29,24 @@ enum MailboxNotification {
         )
     }
 
+    /// D132: a client answered one of her forms through its link. Generic like the server's ("You received an
+    /// answer"): never the client's name, the form's title or an answer. A tap opens the client's record, where the
+    /// answer waits under "Para ver".
+    static func formAnswer(itemID: String, clientID: UUID, prefs: NotificationPrefs, now: Date, calendar: Calendar)
+        -> LocalAlert {
+        LocalAlert(
+            id: "bello.mailbox.\(itemID)", threadID: threadID,
+            title: String(interface: LocalizedStringResource(
+                "push.mailbox.formAnswer.title", defaultValue: "You received an answer"
+            )),
+            body: String(interface: LocalizedStringResource(
+                "push.mailbox.formAnswer.body", defaultValue: "Open Bello Hub to see it."
+            )),
+            userInfo: NotificationRoute.userInfo(local: NotificationRoute.formAnswerKind, id: clientID.uuidString),
+            deliverAt: deliveryDate(.formReceived, prefs: prefs, now: now, calendar: calendar)
+        )
+    }
+
     /// Nil when her "Client check-ins" switch is off: the check-in then waits on Alerts without a sound.
     static func checkIn(itemID: String, prefs: NotificationPrefs, now: Date, calendar: Calendar) -> LocalAlert? {
         guard prefs.clientCheckIns else { return nil }

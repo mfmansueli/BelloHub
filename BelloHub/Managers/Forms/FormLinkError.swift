@@ -1,0 +1,18 @@
+//
+//  FormLinkError.swift
+//  BelloHub
+//
+
+/// Why a form link could not be made, shared again or cancelled (D132).
+enum FormLinkError: Error, Equatable, Sendable {
+    /// Her own forms need Bello Hub Pro to send (D121); the health form never does.
+    case needsPro
+    /// The form version is not stored on this iPhone (or has no questions to send).
+    case formUnavailable
+    /// She has no health form published yet (Mais › Clientes › Ficha de saúde).
+    case noHealthForm
+    /// The vault could not be read.
+    case vaultUnavailable
+    /// The server could not be reached or refused; the words come from `BookingSyncService.text(for:)`.
+    case server(BookingRepositoryError)
+}

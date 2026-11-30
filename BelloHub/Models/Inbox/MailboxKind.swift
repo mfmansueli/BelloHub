@@ -12,6 +12,8 @@ enum MailboxKind: String, PersistedEnum {
     case checkin
     /// A copy or deletion request (D30).
     case datarequest
+    /// A client's answers to one of her own forms, through an individual link (D132).
+    case form
 
     static let fallback = MailboxKind.intake
 }
