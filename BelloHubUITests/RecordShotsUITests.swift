@@ -71,7 +71,6 @@ final class RecordShotsUITests: XCTestCase {
     }
 
     private func save(_ app: XCUIApplication, _ name: String) {
-        let data = app.screenshot().pngRepresentation
-        try? data.write(to: folder.appendingPathComponent("\(name).png"))
+        app.savePages(name, in: folder)
     }
 }
