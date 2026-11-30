@@ -205,6 +205,7 @@ struct SavedStepView: View {
                         .accessibilityIdentifier("treatmentFlow.saved.summary.\(row.id)")
                     }
                 }
+                .accessibilityElement(children: .contain)
                 .accessibilityIdentifier("treatmentFlow.saved.summary")
             }
         }

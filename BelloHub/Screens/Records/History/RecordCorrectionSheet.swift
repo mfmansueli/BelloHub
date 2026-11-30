@@ -43,6 +43,8 @@ struct RecordCorrectionSheet<Model: RecordCorrecting>: View {
             onConfirm: { viewModel.saveCorrection() }, onClose: { viewModel.cancelCorrection() },
             content: { content(draft) }
         )
+        // Contain, then name: an identifier on a plain group replaces the ones inside it (close, save).
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("recordHistory.correction.form")
     }
 

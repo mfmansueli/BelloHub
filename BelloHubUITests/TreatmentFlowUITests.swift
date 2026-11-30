@@ -72,7 +72,8 @@ final class TreatmentFlowUITests: XCTestCase {
         app.typeNotes("Calm skin.")
 
         app.tapButton("treatmentFlow.register.cancelButton")
-        let stay = app.buttons["treatmentFlow.stayButton"]
+        // The dialog's button and its label carry the identifier: the first is the button.
+        let stay = app.buttons["treatmentFlow.stayButton"].firstMatch
         XCTAssertTrue(stay.waitToExist(timeout: 5), "Keep writing is not drawn")
         stay.tap()
         XCTAssertTrue(stay.waitToVanish(timeout: 5))
