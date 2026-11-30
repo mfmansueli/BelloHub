@@ -44,23 +44,59 @@ struct LabeledValueRow<Value: View>: View {
     var combines = true
     @ViewBuilder var value: Value
 
+    @Environment(\.labeledValueRowsStack) private var cardStacks
+
     var body: some View {
-        LabelValueLayout(spacing: Spacing.md) {
-            label
-                .font(style == .fact ? Typography.body : Typography.bodyStrong)
-                .foregroundStyle(style == .fact ? Palette.ink2 : Palette.ink)
-                .multilineTextAlignment(.leading)
-                .fixedSize(horizontal: false, vertical: true)
-            value
-                .font(Typography.body)
-                .foregroundStyle(Palette.ink)
-                .multilineTextAlignment(.leading)
-                .fixedSize(horizontal: false, vertical: true)
+        arranged
+            .padding(.vertical, Spacing.sm)
+            .padding(.horizontal, horizontalPadding)
+            .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)
+            .background { fitProbe }
+            .accessibilityElement(children: combines ? .combine : .contain)
+    }
+
+    private var horizontalPadding: CGFloat { placement == .cardRow ? Spacing.md : 0 }
+
+    /// Side by side while both fit whole (`LabelValueLayout`), unless a row of the same card had to stack: then every
+    /// row of the card stacks, so one card never mixes the two (record › Remember at AX3, owner 2026-11-30, D139l).
+    @ViewBuilder
+    private var arranged: some View {
+        if cardStacks {
+            VStack(alignment: .leading, spacing: Spacing.xxs) { styledLabel; styledValue }
+        } else {
+            LabelValueLayout(spacing: Spacing.md) { styledLabel; styledValue }
         }
-        .padding(.vertical, Spacing.sm)
-        .padding(.horizontal, placement == .cardRow ? Spacing.md : 0)
-        .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)
-        .accessibilityElement(children: combines ? .combine : .contain)
+    }
+
+    /// Tells the card whether this pair fits whole on one line, measured apart from how the row is drawn, so the
+    /// card's decision never feeds back into it.
+    private var fitProbe: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: Spacing.md) { styledLabel; styledValue }
+                .fixedSize()
+                .preference(key: LabeledValueStacksKey.self, value: false)
+            Color.clear.preference(key: LabeledValueStacksKey.self, value: true)
+        }
+        .padding(.horizontal, horizontalPadding)
+        .hidden()
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+    }
+
+    private var styledLabel: some View {
+        label
+            .font(style == .fact ? Typography.body : Typography.bodyStrong)
+            .foregroundStyle(style == .fact ? Palette.ink2 : Palette.ink)
+            .multilineTextAlignment(.leading)
+            .fixedSize(horizontal: false, vertical: true)
+    }
+
+    private var styledValue: some View {
+        value
+            .font(Typography.body)
+            .foregroundStyle(Palette.ink)
+            .multilineTextAlignment(.leading)
+            .fixedSize(horizontal: false, vertical: true)
     }
 }
 
@@ -79,6 +115,40 @@ extension LabeledValueRow where Value == Text {
     /// A value shown as written (a phone number, a name, a count already formatted).
     init(_ label: LocalizedStringKey, verbatim value: String, style: Style = .fact, placement: Placement = .cardRow) {
         self.init(label: Text(label), style: style, placement: placement) { Text(verbatim: value) }
+    }
+}
+
+// MARK: - One arrangement per card
+
+/// Whether any `LabeledValueRow` below cannot keep its pair on one line.
+struct LabeledValueStacksKey: PreferenceKey {
+    static let defaultValue = false
+    static func reduce(value: inout Bool, nextValue: () -> Bool) { value = value || nextValue() }
+}
+
+extension EnvironmentValues {
+    /// Set by the card: every `LabeledValueRow` in it stacks.
+    @Entry var labeledValueRowsStack = false
+}
+
+extension View {
+    /// The rows inside decide their arrangement together: if one must stack, all stack (D139l). Every card
+    /// (`belloCard`) applies it.
+    func labeledValueRowsDecideTogether() -> some View {
+        modifier(LabeledValueGroup())
+    }
+}
+
+private struct LabeledValueGroup: ViewModifier {
+    @State private var stacks = false
+
+    func body(content: Content) -> some View {
+        let binding = $stacks
+        return content
+            .environment(\.labeledValueRowsStack, stacks)
+            .onPreferenceChange(LabeledValueStacksKey.self) { binding.wrappedValue = $0 }
+            // A card's decision is its own: a card around it decides from its own rows.
+            .transformPreference(LabeledValueStacksKey.self) { $0 = false }
     }
 }
 

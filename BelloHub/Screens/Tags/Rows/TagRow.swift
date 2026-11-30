@@ -13,7 +13,7 @@ struct TagRow: View {
     let countText: String?
 
     var body: some View {
-        ListRowContent(title: Text(verbatim: tag.name), accessories: [.chevron]) {
+        ListRowContent(title: Text(verbatim: tag.name), accessories: [.chevron], leadingIsGlyph: true) {
             TagDot(color: TagColor(token: tag.colorToken), size: 16)
                 .frame(width: 40, height: 40)
                 .background(Palette.sunken, in: RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))

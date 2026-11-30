@@ -170,6 +170,10 @@ weight, the label in the secondary ink) decided the row pair: the record's Detai
 is `LabeledValueRow`, a title with its end `SectionHeader` / `FieldHeader`, a card's first line `CardMetaLine`), and
 rule 11 a `Typography.section` there (a section title is `SectionHeader`).
 
+**Fields and questions at the accessibility sizes (D139h–l).** A prompt wraps whole and never repeats the label;
+a one-line field grows to four lines; a question is the system alert; a row's small glyph stays beside its title;
+a card stacks all its label · value rows when one must; edit mode hides chevrons.
+
 **Value colors in a form (D139f).** A value that opens a picker or a menu is the accent (`roseText`: `MenuRow`,
 `ChoiceRow`); a value that only reads is `ink` (`LabeledValueRow` `.setting`, "Duration  1 h" under the service in New
 appointment). An empty value waiting for a choice is `ink2` (the placeholder). Every form follows it: new

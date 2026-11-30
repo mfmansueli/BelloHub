@@ -18,8 +18,9 @@ struct InlineTextField: View {
     @FocusState private var isFocused: Bool
 
     var body: some View {
-        TextField(text: $text, prompt: prompt, axis: axis) { label }
+        TextField(text: $text, prompt: prompt?.foregroundStyle(Color.clear) ?? Text(verbatim: ""), axis: axis) { label }
             .lineLimit(axis == .vertical ? 2...6 : 1...1)
+            .wrappingPrompt(prompt, isShown: text.isEmpty)
             .font(Typography.body)
             .foregroundStyle(Palette.ink)
             .focused($isFocused)

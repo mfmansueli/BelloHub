@@ -63,6 +63,7 @@ struct OtherWorkspaceView: View {
                 ) {
                     Button(role: .destructive, action: viewModel.erase) { Text("otherWorkspace.erase.confirm") }
                         .accessibilityIdentifier("otherWorkspace.eraseConfirmButton")
+                    Button(role: .cancel) {} label: { Text("common.cancel") }
                 } message: {
                     Text("otherWorkspace.erase.confirmMessage")
                 }

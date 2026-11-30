@@ -22,5 +22,6 @@ extension View {
     /// A card: `surface` fill, 1 pt hairline and the warm elevation. Cards on `bg` use all three.
     func belloCard(cornerRadius: CGFloat = Radius.card, elevation: Elevation = .e1) -> some View {
         modifier(BelloCardModifier(cornerRadius: cornerRadius, elevation: elevation))
+            .labeledValueRowsDecideTogether()
     }
 }

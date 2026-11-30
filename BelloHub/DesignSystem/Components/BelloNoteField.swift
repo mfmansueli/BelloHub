@@ -29,8 +29,9 @@ struct BelloNoteField: View {
                     .foregroundStyle(Palette.ink2)
                     .accessibilityHidden(true)
             }
-            TextField(text: $text, prompt: prompt.map { Text.prompt($0) }, axis: .vertical) { title }
+            TextField(text: $text, prompt: Text.spokenPrompt(prompt), axis: .vertical) { title }
                 .lineLimit(3...8)
+                .wrappingPrompt(prompt.map { Text($0) }, isShown: text.isEmpty)
                 .font(Typography.body)
                 .foregroundStyle(Palette.ink)
                 .focused($isFocused)
