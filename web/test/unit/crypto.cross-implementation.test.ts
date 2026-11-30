@@ -60,6 +60,20 @@ describe('the browser seals, Python opens', () => {
       { name: 'random-intake', kind: 'intake' as const, payload: { schema: 1, bookingId: 'bk_x', clientName: 'Zoë Ñandú', answers: { anythingElse: 'sin perfumes — الحساسية 🌿' }, submittedAt: submitted } },
       { name: 'random-checkin', kind: 'checkin' as const, payload: { schema: 1, bookingId: 'bk_x', feeling: 'good', submittedAt: submitted } },
       { name: 'random-request', kind: 'datarequest' as const, payload: { schema: 1, request: 'delete', name: 'Zoë', phone: '+5511999999999', submittedAt: submitted } },
+      // FORMS-B: her own form through a form link, every answer shape.
+      {
+        name: 'random-form',
+        kind: 'form' as const,
+        payload: {
+          schema: 1, linkId: '6f1c2d3e-4b5a-4c6d-8e7f-90a1b2c3d4e5', formID: '0b9a8c7d-6e5f-4a3b-9c2d-1e0f2a3b4c5d', version: 3, localeId: 'ar',
+          answers: [
+            { questionID: 'q1', value: { choices: ['F0F00000-0000-4000-8000-000000000001'] } },
+            { questionID: 'q2', value: { number: 2.5 } },
+            { questionID: 'q3', value: { text: 'سيروم فيتامين سي — Zoë 🌿' } },
+          ],
+          submittedAt: submitted,
+        },
+      },
     ];
     const cases = [];
     for (const request of requests) {
@@ -77,7 +91,7 @@ describe('the browser seals, Python opens', () => {
         file,
         JSON.stringify({ recipients: { k: { privateKey: encodeBase64Url(seed), publicKey: key.publicKey.pub, keyId: key.publicKey.keyId } }, cases }),
       );
-      expect(verify(file)).toContain('3/3 envelopes opened');
+      expect(verify(file)).toContain(`${String(requests.length)}/${String(requests.length)} envelopes opened`);
     } finally {
       rmSync(temporary, { recursive: true, force: true });
     }

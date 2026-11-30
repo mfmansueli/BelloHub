@@ -42,6 +42,8 @@ export function refs(db: Firestore) {
     rate: (key: string) => db.collection(C.rate).doc(key),
     audits: () => db.collection(C.audit),
     lapsedLink: (tokenHash: string) => db.collection(C.lapsedLinks).doc(tokenHash),
+    formLinks: () => db.collection(C.formLinks),
+    formLink: (linkId: string) => db.collection(C.formLinks).doc(linkId),
     bookingAttempts: () => db.collection(C.bookingAttempts),
     bookingAttempt: (id: string) => db.collection(C.bookingAttempts).doc(id)
   };

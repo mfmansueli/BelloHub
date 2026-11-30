@@ -36,6 +36,7 @@ extension InMemoryClientRecordRepository {
         patchTestsByID = [:]
         customFormsByID = [:]
         bookingSetupMemory = BookingSetupMemory()
+        formLinkMemory = FormLinkMemory()
         changes.notify()
     }
 }

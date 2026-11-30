@@ -1,0 +1,201 @@
+import { Timestamp } from 'firebase-admin/firestore';
+import { describe, expect, it } from 'vitest';
+
+import { FORM } from '../../src/config/limits.js';
+import { NO_OPTION_ID, PublicFormSchema, YES_OPTION_ID } from '../../src/contracts/forms.js';
+import { createFormLink } from '../../src/contracts/owner.js';
+import { submitSealed } from '../../src/contracts/public.js';
+import { canonicalJson, envelopeKindFor, formLinkTimes, formLinkToken, formLinkTokenHash, isSameFormLink } from '../../src/lib/formLinks.js';
+import { pushDelivery } from '../../src/lib/notificationPrefs.js';
+import { buildFcmMessage } from '../../src/push/fcmMessage.js';
+
+// FORMS-B (docs/plans/forms-link-contract.md): the published form the page gets is checked strictly, so a points
+// form can never leak its values, indicators or ranges to the client, and the link's pure rules.
+
+const DAY = 86_400_000;
+const FORM_ID = '6A1B2C3D-4E5F-4A6B-8C7D-8E9F0A1B2C3D';
+
+function makeForm(overrides: Record<string, unknown> = {}) {
+  return {
+    formID: FORM_ID,
+    version: 2,
+    title: 'Skin check',
+    details: 'A few questions before your visit.',
+    questions: [
+      { id: 'A0000000-0000-4000-8000-000000000001', text: 'How does your skin feel?', kind: 'text', isRequired: true, options: [] },
+      {
+        id: 'A0000000-0000-4000-8000-000000000002',
+        text: 'Skin type',
+        kind: 'single',
+        isRequired: false,
+        options: [
+          { id: 'B0000000-0000-4000-8000-000000000001', text: 'Dry' },
+          { id: 'B0000000-0000-4000-8000-000000000002', text: 'Oily' }
+        ]
+      },
+      {
+        id: 'a0000000-0000-4000-8000-000000000003',
+        text: 'Any allergies?',
+        kind: 'yesNo',
+        isRequired: true,
+        options: [
+          { id: YES_OPTION_ID, text: '' },
+          { id: NO_OPTION_ID, text: '' }
+        ]
+      },
+      { id: 'a0000000-0000-4000-8000-000000000004', text: 'Hours of sleep', kind: 'number', isRequired: false, options: [] }
+    ],
+    ...overrides
+  };
+}
+
+const parse = (value: unknown) => PublicFormSchema.safeParse(value);
+const question = (index: number) => makeForm().questions[index] as Record<string, unknown>;
+
+describe('PublicFormWire (the published form)', () => {
+  it('accepts the JSON of the app\'s PublicForm, with UUIDs in either case, and keeps the ids as sent', () => {
+    const parsed = parse(makeForm());
+
+    expect(parsed.success).toBe(true);
+    expect(parsed.data?.formID).toBe(FORM_ID);
+    expect(parsed.data?.questions[2]?.id).toBe('a0000000-0000-4000-8000-000000000003');
+  });
+
+  it('accepts the fixed yes/no ids in lower case too', () => {
+    const lower = makeForm({
+      questions: [{ ...question(2), options: [{ id: YES_OPTION_ID.toLowerCase(), text: '' }, { id: NO_OPTION_ID.toLowerCase(), text: '' }] }]
+    });
+
+    expect(parse(lower).success).toBe(true);
+  });
+
+  it.each([
+    ['values on an option', { questions: [{ ...question(1), options: [{ id: 'B0000000-0000-4000-8000-000000000001', text: 'Dry', values: [{ indicatorID: FORM_ID, points: 3 }] }, { id: 'B0000000-0000-4000-8000-000000000002', text: 'Oily' }] }] }],
+    ['indicators on the form', { indicators: [{ id: FORM_ID, name: 'Total', ranges: [] }] }],
+    ['ranges on the form', { ranges: [{ start: 0, name: 'Low' }] }],
+    ['a result on the form', { result: 'High' }],
+    ['scoresPoints on the form', { scoresPoints: true }],
+    ['an extra key on a question', { questions: [{ ...question(0), points: 3 }] }]
+  ])('refuses %s', (_label, overrides) => {
+    expect(parse(makeForm(overrides)).success).toBe(false);
+  });
+
+  it('refuses ids that are not UUIDs and a version below 1', () => {
+    expect(parse(makeForm({ formID: 'form-1' })).success).toBe(false);
+    expect(parse(makeForm({ version: 0 })).success).toBe(false);
+    expect(parse(makeForm({ version: 1.5 })).success).toBe(false);
+  });
+
+  it('holds the limits of the contract: 80, 400, 240 and 120 characters, 50 questions, 20 options', () => {
+    expect(parse(makeForm({ title: 'x'.repeat(FORM.titleChars) })).success).toBe(true);
+    expect(parse(makeForm({ title: 'x'.repeat(FORM.titleChars + 1) })).success).toBe(false);
+    expect(parse(makeForm({ title: '' })).success).toBe(false);
+    expect(parse(makeForm({ details: '' })).success).toBe(true);
+    expect(parse(makeForm({ details: 'x'.repeat(FORM.detailsChars + 1) })).success).toBe(false);
+    expect(parse(makeForm({ questions: [{ ...question(0), text: 'x'.repeat(FORM.questionChars + 1) }] })).success).toBe(false);
+    const options = (count: number, text = 'x') =>
+      Array.from({ length: count }, (_, index) => ({ id: `C0000000-0000-4000-8000-${String(index).padStart(12, '0')}`, text }));
+    expect(parse(makeForm({ questions: [{ ...question(1), options: options(FORM.options) }] })).success).toBe(true);
+    expect(parse(makeForm({ questions: [{ ...question(1), options: options(FORM.options + 1) }] })).success).toBe(false);
+    expect(parse(makeForm({ questions: [{ ...question(1), options: options(2, 'x'.repeat(FORM.optionChars + 1)) }] })).success).toBe(false);
+    const questions = (count: number) =>
+      Array.from({ length: count }, (_, index) => ({ ...question(0), id: `D0000000-0000-4000-8000-${String(index).padStart(12, '0')}` }));
+    expect(parse(makeForm({ questions: questions(FORM.questions) })).success).toBe(true);
+    expect(parse(makeForm({ questions: questions(FORM.questions + 1) })).success).toBe(false);
+    expect(parse(makeForm({ questions: [] })).success).toBe(false);
+  });
+
+  it('refuses options where the kind has none, a yes/no without the fixed ids, and a choice with one option', () => {
+    expect(parse(makeForm({ questions: [{ ...question(0), options: [{ id: YES_OPTION_ID, text: 'Yes' }] }] })).success).toBe(false);
+    expect(parse(makeForm({ questions: [{ ...question(3), options: [{ id: YES_OPTION_ID, text: '' }] }] })).success).toBe(false);
+    expect(parse(makeForm({ questions: [{ ...question(2), options: [{ id: YES_OPTION_ID, text: 'Yes' }, { id: NO_OPTION_ID, text: 'No' }] }] })).success).toBe(false);
+    expect(parse(makeForm({ questions: [{ ...question(2), options: [{ id: NO_OPTION_ID, text: '' }, { id: YES_OPTION_ID, text: '' }] }] })).success).toBe(false);
+    expect(parse(makeForm({ questions: [{ ...question(1), options: [{ id: 'B0000000-0000-4000-8000-000000000001', text: 'Dry' }] }] })).success).toBe(false);
+    expect(parse(makeForm({ questions: [{ ...question(1), kind: 'scale' }] })).success).toBe(false);
+  });
+
+  it('refuses two questions, or two options, with one id', () => {
+    expect(parse(makeForm({ questions: [question(0), { ...question(3), id: String(question(0).id).toLowerCase() }] })).success).toBe(false);
+    const option = { id: 'B0000000-0000-4000-8000-000000000001', text: 'Dry' };
+    expect(parse(makeForm({ questions: [{ ...question(1), options: [option, { ...option, text: 'Oily' }] }] })).success).toBe(false);
+  });
+
+  it('is what createFormLink takes (or nothing, for the health form), with a lower-case link id', () => {
+    const linkId = 'E1E2E3E4-0000-4000-8000-000000000001';
+    expect(createFormLink.input.parse({ linkId, form: makeForm() }).linkId).toBe(linkId.toLowerCase());
+    expect(createFormLink.input.safeParse({ linkId }).success).toBe(true);
+    expect(createFormLink.input.safeParse({ linkId, form: makeForm(), clientName: 'Ana' }).success).toBe(false);
+  });
+});
+
+describe('submitSealed input (FORMS-B)', () => {
+  const envelope = {
+    v: 1, suite: 'hpke-x25519-hkdf-sha256-chacha20poly1305', keyId: 'abcdefghijk', kind: 'form',
+    itemId: 'E1E2E3E4-0000-4000-8000-000000000002', enc: 'a'.repeat(43), ct: 'b'.repeat(40)
+  };
+
+  it('takes the kind "form" and an optional link of "booking" or "form"', () => {
+    const token = 'c'.repeat(22);
+    expect(submitSealed.input.safeParse({ token, envelope }).success).toBe(true);
+    expect(submitSealed.input.safeParse({ token, envelope, link: 'form' }).success).toBe(true);
+    expect(submitSealed.input.safeParse({ token, envelope, link: 'booking' }).success).toBe(true);
+    expect(submitSealed.input.safeParse({ token, envelope, link: 'portal' }).success).toBe(false);
+  });
+});
+
+describe('the form link rules', () => {
+  it('derives one 22-character token per link id, stable, and stores only a hash that is not a manage-token hash', () => {
+    const token = formLinkToken('pepper', 'e1e2e3e4-0000-4000-8000-000000000001');
+
+    expect(token).toMatch(/^[A-Za-z0-9_-]{22}$/);
+    expect(formLinkToken('pepper', 'e1e2e3e4-0000-4000-8000-000000000001')).toBe(token);
+    expect(formLinkToken('pepper', 'e1e2e3e4-0000-4000-8000-000000000002')).not.toBe(token);
+    expect(formLinkToken('other pepper', 'e1e2e3e4-0000-4000-8000-000000000001')).not.toBe(token);
+    expect(formLinkTokenHash(token)).toMatch(/^[0-9a-f]{64}$/);
+    expect(formLinkTokenHash(token)).not.toContain(token);
+  });
+
+  it('expires a link thirty days after it was made and purges it seven days later (D132)', () => {
+    const made = Date.UTC(2026, 10, 30, 12, 0);
+
+    expect(formLinkTimes(made)).toEqual({ expiresAt: made + 30 * DAY, purgeAt: made + 37 * DAY });
+  });
+
+  it('takes a sealed "form" for her own form and a sealed "intake" for the health form', () => {
+    expect(envelopeKindFor('custom')).toBe('form');
+    expect(envelopeKindFor('health')).toBe('intake');
+  });
+
+  it('compares two forms by content, whatever the order of their keys', () => {
+    const form = PublicFormSchema.parse(makeForm());
+    const shuffled = Object.fromEntries(Object.entries(form).reverse()) as typeof form;
+
+    expect(canonicalJson(shuffled)).toBe(canonicalJson(form));
+    expect(isSameFormLink({ ownerUid: 'pro', kind: 'custom', form }, 'pro', shuffled)).toBe(true);
+    expect(isSameFormLink({ ownerUid: 'pro', kind: 'custom', form }, 'pro', { ...form, title: 'Another' })).toBe(false);
+    expect(isSameFormLink({ ownerUid: 'pro', kind: 'custom', form }, 'other', form)).toBe(false);
+    expect(isSameFormLink({ ownerUid: 'pro', kind: 'custom', form }, 'pro', undefined)).toBe(false);
+    expect(isSameFormLink({ ownerUid: 'pro', kind: 'health' }, 'pro', undefined)).toBe(true);
+    expect(isSameFormLink({ ownerUid: 'pro', kind: 'health' }, 'pro', form)).toBe(false);
+  });
+});
+
+describe('the push for an answer through a form link', () => {
+  const night = {
+    newBookings: true, cancellations: true, clientCheckIns: false, quietHours: { fromMinutes: 22 * 60, untilMinutes: 7 * 60 },
+    timeZoneID: 'America/Sao_Paulo', updatedAt: Timestamp.fromMillis(0)
+  };
+  const noonInSaoPaulo = Date.UTC(2026, 9, 1, 15, 0);
+
+  it('rings like a health form: her check-in switch does not silence it, her quiet hours do', () => {
+    expect(pushDelivery(night, { kind: 'mailbox', id: 'i1' }, noonInSaoPaulo, { mailboxKind: 'form' })).toBe('alert');
+    expect(pushDelivery(night, { kind: 'mailbox', id: 'i1' }, noonInSaoPaulo + 11 * 3_600_000, { mailboxKind: 'form' })).toBe('passive');
+  });
+
+  it('carries the same generic alert as every mailbox item: no client, no form', () => {
+    const message = buildFcmMessage('t'.repeat(40), { kind: 'mailbox', id: 'i1' });
+
+    expect(message.apns?.payload?.aps).toEqual({ alert: { locKey: 'push.mailbox.new' }, sound: 'default', contentAvailable: true });
+    expect(message.data).toEqual({ kind: 'mailbox', id: 'i1', alerted: '1' });
+  });
+});

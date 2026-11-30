@@ -204,7 +204,8 @@ struct RemoteInboxRepository: InboxRepository {
         rows.compactMap { try? CallableJSON.decoder.decode(Row.self, from: $0) }
     }
 
-    private func perform<Request: Encodable, Response: Decodable>(
+    /// Internal for +FormLinks.
+    func perform<Request: Encodable, Response: Decodable>(
         _ function: String, _ request: Request
     ) async throws -> Response {
         do {

@@ -235,11 +235,11 @@ extension SheetSurfaceAuditUITests {
             app.chooseRecordMenuItem("clientRecord.menu.export", expecting: "exportRecord.form")
         },
         SheetSurfaceVisit(
-            name: "client-message", kind: .sheet, arguments: ["-uiSeed", "clientWithHealth", "-uiRecords"],
-            ready: "clientMessage.form"
+            name: "form-send", kind: .sheet, arguments: ["-uiSeed", "clientWithHealth", "-uiRecords"],
+            ready: "formSend.choose"
         ) { app in
             openAna(app)
-            app.chooseRecordMenuItem("clientRecord.menu.sendForm", expecting: "clientMessage.form")
+            app.chooseRecordMenuItem("clientRecord.menu.sendForm", expecting: "formSend.choose")
         },
         SheetSurfaceVisit(
             name: "record-correction", kind: .sheet,

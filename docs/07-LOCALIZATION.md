@@ -724,6 +724,21 @@ masculine generic or a verbal noun (*يعود*, *متى موعد عودة %1$@*)
   *tanggal tersebut*.
 - it the Calendar's whole free day is *Tutto libero* (*giornata libera* would read as a day off).
 
+
+### 4.8 Form links (FORMS-B, D132, decided 2026-11-30)
+
+- **Stopping a link:** pt *desativar*, es *desactivar*, it *disattivare*, fr *désactiver*, de *deaktivieren*, id
+  *nonaktifkan*, tr *iptal et*, hi *रद्द करें*, ar *إلغاء*. English keeps *cancel* (en-GB *cancelled* by derivation).
+  The appointment *cancel* row of the glossary does not apply to a link (in pt-PT *Cancelar* is also the button that
+  closes a dialog).
+- **Arabic, attached preposition before a placeholder:** written with the tatweel and a space (*بـ %@*, *لـ %@*), so a
+  Latin name never fuses to it. Older strings that attach it with no space (`clientEdit.stop.title`,
+  `clientMessage.paused.title`, `followUpQueue.reason.*`) are to be aligned when next touched.
+- **The "To" section header** of a sheet that sends something: it *Destinatario*, fr *Destinataire*; the other
+  languages use their Mail word (tr *Kime*, id *Kepada*, hi *प्रति*, de *An*).
+- **"Optional" next to a question** on the client's form page is its own key (`cl10.optional`) so it agrees with
+  "question" (it *facoltativa*, fr *facultative*); `common.optional` stays the field label.
+
 ## 5. Profession catalog
 
 `Resources/Professions/professions-<localization>.json` (flat in the bundle, so the name carries the language): per profession the localized name, suggested services (name, default minutes), suggested tags, default record fields, default follow-up weeks, default contraindications, and terminology options. The prototype's English lists (`Onb-2…Onb-6b`) are the **seed**; write each language natively (Brazil in `16-MARKETS.md` §4; Spain: *esteticista, peluquería, manicura, cejas y pestañas, barbería, micropigmentación y tatuaje, masajista*), not as literal translations. `es-419` and `en-GB` are copies of `es-MX` and `en` with a few names replaced (S3 wrote them in full: the app loads one file per language and never merges). `scripts/check-professions.sh` requires every file to have the same professions, keys, minutes, follow-ups and defaults as English, so a translation can never change behavior; when a language genuinely needs different services, relax that check for it and say why. Mark generated copy `needs_review` for a human native reader (H10). Data, not code: adding a profession never changes Swift. Professions and services that are culturally different are allowed to differ by language (for example henna brows in `hi`/`ar`/`id`, hammam-style massage in `tr`, threading in `hi`); do not add a profession that has no screen support, only catalog entries.

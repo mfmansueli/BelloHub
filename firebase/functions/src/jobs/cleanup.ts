@@ -24,6 +24,8 @@ export interface CleanupReport {
   movedSlugs: number;
   /** WEB-05: personal links of purged bookings, released after LAPSED_LINK_DAYS. */
   lapsedLinks: number;
+  /** FORMS-B: form links past `purgeAt` (expiry + 7 days). */
+  formLinks: number;
   blobs: number;
   accounts: number;
   /** Key rings that lost retired keys nobody can need any more (D51). */
@@ -56,7 +58,8 @@ export async function runCleanup(deps: Deps, now: number = deps.now()): Promise<
     portals: temporary.portals,
     movedSlugs: temporary.movedSlugs,
     lapsedLinks: temporary.lapsedLinks,
-    attempts: temporary.attempts
+    attempts: temporary.attempts,
+    formLinks: temporary.formLinks
   });
   return report;
 }

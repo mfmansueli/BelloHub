@@ -244,6 +244,33 @@
   "cal.prevMonth": "Mes anterior",
   "cal.saved": "Archivo de calendario guardado.",
   "cal.unavailable": "{date}, no disponible",
+  "cl10.answered.text": "{name} ya tiene tus respuestas a este formulario. No hay nada más que hacer.",
+  "cl10.answered.title": "Ya respondiste",
+  "cl10.change": "Cambiar",
+  "cl10.close": "Ya puedes cerrar esta página.",
+  "cl10.done.text": "Tus respuestas se sellaron y se enviaron. Solo {name} puede leerlas.",
+  "cl10.done.title": "Respuestas enviadas",
+  "cl10.err.number": "Escribe un número, como {example}.",
+  "cl10.err.required": "Responde esta pregunta para continuar.",
+  "cl10.expired.text": "Los enlaces de formulario duran 30 días. Pide uno nuevo a quien te lo envió.",
+  "cl10.gone.text": "Es posible que se haya desactivado. Pide un enlace nuevo a quien te lo envió.",
+  "cl10.gone.title": "Este enlace ya no funciona.",
+  "cl10.justYou": "Este enlace se creó solo para ti.",
+  "cl10.minutes": {
+    "one": "alrededor de {count} minuto",
+    "other": "alrededor de {count} minutos"
+  },
+  "cl10.notAnswered": "Sin respuesta",
+  "cl10.questions": {
+    "one": "{count} pregunta",
+    "other": "{count} preguntas"
+  },
+  "cl10.required": "obligatoria",
+  "cl10.review.title": "Revisa tus respuestas",
+  "cl10.sealedNote": "Tus respuestas se sellan en este dispositivo antes de salir. Solo {name} puede leerlas.",
+  "cl10.send": "Enviar respuestas",
+  "cl10.start": "Empezar",
+  "cl10.step": "Pregunta {current} de {total}",
   "cl2.after": "Después de tu {service} · {date}",
   "cl2.bookAgain": "Reservar de nuevo",
   "cl2.careEmpty": "{name} todavía no compartió cuidados posteriores.",
@@ -506,5 +533,6 @@
   "where.homeNote": "Si es a domicilio, {name} te escribirá por WhatsApp para pedirte la dirección.",
   "where.homeNoteNoWhatsApp": "Si es a domicilio, {name} te contactará para pedirte la dirección.",
   "where.addressNext": "{name} te escribirá por WhatsApp para pedirte la dirección.",
-  "where.addressNextNoWhatsApp": "{name} te contactará para pedirte la dirección."
+  "where.addressNextNoWhatsApp": "{name} te contactará para pedirte la dirección.",
+  "cl10.optional": "opcional"
 }

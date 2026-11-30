@@ -100,8 +100,14 @@ service cloud.firestore {
         && (!('locale' in request.resource.data) || isLocale(request.resource.data.locale));
     }
 
+    // FORMS-B (D132): her individual form links. Function-only even for her: a link holds the hash of a token that opens
+    // a form page, and the app keeps what it needs (which client, which version) in its own vault.
+    match /formLinks/{linkId} {
+      allow read, write: if false;
+    }
+
     // No client access, ever: slugs, availability, intakeForms, businessLocations, holds, portal, contacts, calendarLocks, emailCodes,
-    // emailProofs, trustedDevices, idempotency, rate, audit. They fall under the default deny above and are listed here so a
+    // emailProofs, trustedDevices, idempotency, rate, audit, formLinks. They fall under the default deny above and are listed here so a
     // reader (and the test) sees that the omission is on purpose.
   }
 }

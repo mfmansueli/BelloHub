@@ -9,6 +9,7 @@ import { createTransport, type Transport } from './transport';
 import {
   bookingView,
   formContext,
+  formLinkView,
   parseBookingOutcome,
   parseCancelled,
   parseConfirmed,
@@ -25,6 +26,7 @@ import {
   parseSlots,
   parseWireBooking,
   parseWireFormContext,
+  parseWireFormLink,
   parseWirePortal,
   portalView,
 } from './parse';
@@ -37,6 +39,7 @@ import type {
   CreateBookingRequest,
   FindBookingsRequest,
   FormContext,
+  FormLinkContext,
   FoundBooking,
   HoldRequest,
   HoldResponse,
@@ -88,7 +91,10 @@ export interface Api {
   getPortal(token: string): Promise<PortalView>;
   /** The booking, her profile and the published form (absent when she published none) in one context. */
   getFormContext(token: string): Promise<FormContext>;
-  submitSealed(token: string, envelope: SealedEnvelope): Promise<void>;
+  /** FORMS-B: what a form link (`/f/{token}`) opens, with her profile from her page. */
+  getFormLinkContext(token: string): Promise<FormLinkContext>;
+  /** `link: 'form'` when the token is a form link's; a booking's token sends no `link` (the server's default). */
+  submitSealed(token: string, envelope: SealedEnvelope, link?: 'booking' | 'form'): Promise<void>;
 }
 
 export function createApi(transport: Transport): Api {
@@ -161,8 +167,13 @@ export function createApi(transport: Transport): Api {
       return formContext(booking, form, profile.inboxKey);
     },
 
-    submitSealed: async (token, envelope) => {
-      await transport.call('submitSealed', { token, envelope });
+    getFormLinkContext: async (token) => {
+      const wire = parseWireFormLink(await transport.call('getFormLinkContext', { token }));
+      return formLinkView(wire, await getPublicPage(wire.slug));
+    },
+
+    submitSealed: async (token, envelope, link) => {
+      await transport.call('submitSealed', { token, envelope, ...(link === 'form' ? { link } : {}) });
     },
   };
 }

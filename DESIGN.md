@@ -1947,6 +1947,29 @@ One screen, native skeleton, the brand on top. From top to bottom:
   one shown, so a swipe rarely meets it); error is the `ErrorNotice` with Try again; the week keeps "No appointments
   this week" and "Prefer a larger view? Open the day view.".
 
+### Send form and link status (FORMS-B, D132, `Screens/Shared/FormLink/`)
+
+- **Entry:** the record's ⋯ menu "Send form" (`RecordSheet.sendForm`), one sheet for the health form and her own
+  forms. RECORD-1 opens the same `FormSendSheet(clientID:linkID:)` from Information/Documents and, with `linkID`, from
+  the record's "Link shared · no answer yet" line (`FormLinkService.status(for:)` → `ClientFormsStatus`).
+- **Choosing** (prototype `sendLink`, `sendFree`): `ScreenIntro`; "To" (the client, fixed); "Form": one `ChoiceCard` per
+  form ("N questions · version V"; "Pro" detail when her plan cannot send it), then the "Create new form" row (plus
+  tile, `roseText` title, "Pro" chip without Pro; it opens the FORMS-A builder and comes back with the form chosen);
+  the level-1 `StatusLine` (lock) "The client answers in the browser…" (D125: it only informs); one primary "Create link" in the bottom inset, busy while the server
+  answers. A form she cannot send opens the Pro sheet (`PaywallSheet`), never a dead button.
+- **Link status** (`linkCreated`, `linkShared`): sage link `IconTile`, the state as title, "form · version · for
+  client", a `StatusChip` (No answer yet / Answered / Expired); the address card (monospaced, left-to-right in RTL,
+  selectable) with Copy (`belloLink`); "Individual: just for <first name>'s answer."; the history (created, shared by
+  channel, waiting / answered / expired, each an `IconTile` row combined for VoiceOver); the footnote that creating the
+  link sends nothing and Bello Hub cannot know if it was delivered or read. Bottom: "Share link" / "Share again"
+  (`belloPrimary`, system share sheet through `FormLinkShareSheet`) and "Cancel link" (`belloDestructive`, anchored
+  confirmation); after an answer or expiry, "Send another form" (`belloSecondary`).
+- **States:** loading (`ListLoadingView`), client gone (`EmptyState`), no form to send (info notice), server error in
+  place (`StatusLine` attention tone, never a client's name), link gone on another iPhone (`EmptyState`). Toasts: "Link copied",
+  "Link cancelled".
+- **Client page** (`web/src/routes/form/`, Cl-10 in `docs/flows/client-web.md`): intro, one question per step,
+  review with Change, Send with the shared busy `Button`, done page; never a result.
+
 ## Empty, loading and error states
 
 Home, Calendar and Alerts use the shared `ScreenPhase` / `ScreenStateView` (loading skeleton, caller-defined empty

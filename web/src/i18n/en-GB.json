@@ -244,6 +244,33 @@
   "cal.prevMonth": "Previous month",
   "cal.saved": "Calendar file saved.",
   "cal.unavailable": "{date}, unavailable",
+  "cl10.answered.text": "{name} already has your answers to this form. There is nothing more to do.",
+  "cl10.answered.title": "Already answered",
+  "cl10.change": "Change",
+  "cl10.close": "You can close this page.",
+  "cl10.done.text": "Your answers were sealed and sent. Only {name} can read them.",
+  "cl10.done.title": "Answers sent",
+  "cl10.err.number": "Enter a number, like {example}.",
+  "cl10.err.required": "Answer this question to continue.",
+  "cl10.expired.text": "Form links work for 30 days. Ask the person who sent it for a new one.",
+  "cl10.gone.text": "It may have been cancelled. Ask the person who sent it for a new link.",
+  "cl10.gone.title": "This link no longer works.",
+  "cl10.justYou": "This link was made just for you.",
+  "cl10.minutes": {
+    "one": "about {count} minute",
+    "other": "about {count} minutes"
+  },
+  "cl10.notAnswered": "Not answered",
+  "cl10.questions": {
+    "one": "{count} question",
+    "other": "{count} questions"
+  },
+  "cl10.required": "required",
+  "cl10.review.title": "Check your answers",
+  "cl10.sealedNote": "Your answers are sealed on this device before they leave. Only {name} can read them.",
+  "cl10.send": "Send answers",
+  "cl10.start": "Start",
+  "cl10.step": "Question {current} of {total}",
   "cl2.after": "After your {service} · {date}",
   "cl2.bookAgain": "Book again",
   "cl2.careEmpty": "{name} has not shared aftercare yet.",
@@ -506,5 +533,6 @@
   "where.homeNote": "For a home visit, {name} will message you on WhatsApp for your address.",
   "where.homeNoteNoWhatsApp": "For a home visit, {name} will message you for your address.",
   "where.addressNext": "{name} will message you on WhatsApp for your address.",
-  "where.addressNextNoWhatsApp": "{name} will message you for your address."
+  "where.addressNextNoWhatsApp": "{name} will message you for your address.",
+  "cl10.optional": "optional"
 }

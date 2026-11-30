@@ -32,7 +32,8 @@ export const getMailboxItem = defineUseCase({
     return {
       itemId: input.itemId,
       kind: item.kind,
-      bookingId: item.bookingId,
+      ...(item.bookingId === undefined ? {} : { bookingId: item.bookingId }),
+      ...(item.formLinkId === undefined ? {} : { formLinkId: item.formLinkId }),
       createdAt: iso(ms(item.createdAt)),
       envelope
     };

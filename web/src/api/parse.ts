@@ -11,6 +11,7 @@ import type {
   BookingView,
   PublicLocation,
   FormContext,
+  FormLinkContext,
   FormQuestion,
   FoundBooking,
   HoldResponse,
@@ -19,6 +20,9 @@ import type {
   OfferedHold,
   PortalView,
   ProfessionalLite,
+  PublicForm,
+  PublicFormQuestion,
+  PublicFormQuestionKind,
   PublicProfile,
   QuestionKind,
   RulesByLocale,
@@ -27,6 +31,7 @@ import type {
   VisitMode,
   WireBooking,
   WireFormContext,
+  WireFormLinkContext,
   WireHoldResponse,
   WirePortal,
   WireProfile,
@@ -430,6 +435,88 @@ export function questionsOf(template: unknown): FormQuestion[] {
     });
   }
   return out;
+}
+
+// MARK: - Form links (FORMS-B, forms-link-contract.md)
+
+const PUBLIC_KINDS: readonly PublicFormQuestionKind[] = ['text', 'single', 'multiple', 'number', 'yesNo'];
+/** The fixed option ids of a yes/no question (contract section 4); the page says Yes and No in the reader's language. */
+export const YES_OPTION_ID = 'F0F00000-0000-4000-8000-000000000001';
+export const NO_OPTION_ID = 'F0F00000-0000-4000-8000-000000000002';
+
+function formOptions(raw: unknown): { id: string; text: string }[] {
+  if (!Array.isArray(raw)) return [];
+  return raw.flatMap((option) => {
+    if (typeof option !== 'object' || option === null) return [];
+    const entry = option as Record<string, unknown>;
+    return typeof entry['id'] === 'string' && entry['id'] !== '' && typeof entry['text'] === 'string' ? [{ id: entry['id'], text: entry['text'] }] : [];
+  });
+}
+
+/**
+ * Her own form as the link publishes it. A question the page cannot show (a kind from a newer app, a choice with no
+ * option) is left out rather than breaking the form; a yes/no always offers its two fixed ids.
+ */
+export function parsePublicForm(raw: unknown): PublicForm {
+  const value = record(raw);
+  const questions: PublicFormQuestion[] = [];
+  for (const item of list(value['questions'])) {
+    if (typeof item !== 'object' || item === null) continue;
+    const entry = item as Record<string, unknown>;
+    const kind = entry['kind'];
+    if (typeof entry['id'] !== 'string' || typeof entry['text'] !== 'string' || entry['text'].trim() === '') continue;
+    if (typeof kind !== 'string' || !(PUBLIC_KINDS as readonly string[]).includes(kind)) continue;
+    const typed = kind as PublicFormQuestionKind;
+    const given = formOptions(entry['options']);
+    const options =
+      typed === 'yesNo'
+        ? [YES_OPTION_ID, NO_OPTION_ID].map((fixed) => ({ id: given.find((option) => option.id.toUpperCase() === fixed)?.id ?? fixed, text: '' }))
+        : typed === 'single' || typed === 'multiple'
+          ? given.filter((option) => option.text.trim() !== '')
+          : [];
+    if ((typed === 'single' || typed === 'multiple') && options.length === 0) continue;
+    questions.push({ id: entry['id'], text: entry['text'], kind: typed, isRequired: entry['isRequired'] === true, options });
+  }
+  return {
+    formID: text(value['formID']),
+    version: whole(value['version']),
+    title: text(value['title']),
+    details: typeof value['details'] === 'string' ? value['details'] : '',
+    questions,
+  };
+}
+
+export function parseWireFormLink(raw: unknown): WireFormLinkContext {
+  const value = record(raw);
+  text(value['linkId']);
+  text(value['slug']);
+  text(value['expiresAt']);
+  if (typeof value['answered'] !== 'boolean') bad();
+  record(value['professional']);
+  const key = record(value['inboxKey']);
+  text(key['keyId']);
+  text(key['pub']);
+  const content = record(value['content']);
+  if (content['kind'] === 'custom') record(content['form']);
+  else if (content['kind'] === 'health') record(content['template']);
+  else bad();
+  return value as unknown as WireFormLinkContext;
+}
+
+/** The link's view: her profile from her page (languages, photo), the link's key, and the form it opens. */
+export function formLinkView(wire: WireFormLinkContext, profile: ProfessionalLite): FormLinkContext {
+  const header = wire.professional;
+  return {
+    linkId: wire.linkId,
+    professional: { ...profile, displayName: header.displayName || profile.displayName, firstName: firstNameOf(header.displayName || profile.displayName) },
+    inboxKey: wire.inboxKey,
+    expiresAt: wire.expiresAt,
+    answered: wire.answered,
+    content:
+      wire.content.kind === 'custom'
+        ? { kind: 'custom', form: parsePublicForm(wire.content.form) }
+        : { kind: 'health', formVersion: String(wire.content.formVersion), questions: questionsOf(wire.content.template) },
+  };
 }
 
 /** Everything the sealed pages need: the booking (who, which visit), her profile (the key is on both), the form. */

@@ -1,6 +1,7 @@
 import type { Timestamp } from 'firebase-admin/firestore';
 
 import type { PushMessage } from '../push/PushSender.js';
+import type { MailboxKind } from './docs.js';
 import { localDateOf, offsetMinutesAt } from './time.js';
 
 /**
@@ -31,7 +32,7 @@ export type PushDelivery = 'skip' | 'alert' | 'passive' | 'silent';
 /** What the caller knows about the push beyond its kind: a visit today, the kind of a new mailbox item. */
 export interface PushContext {
   today?: boolean;
-  mailboxKind?: 'intake' | 'checkin' | 'datarequest';
+  mailboxKind?: MailboxKind;
 }
 
 /** Minutes from local midnight of the instant `ms` in `timeZone`. */
