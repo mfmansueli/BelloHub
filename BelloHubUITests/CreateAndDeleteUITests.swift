@@ -155,8 +155,9 @@ final class CreateAndDeleteUITests: XCTestCase {
         let chip = app.buttons[field + ".Peptide Serum UI"]
         XCTAssertTrue(chip.waitToExist(timeout: 5), "the new product is not a chip on the form")
         XCTAssertTrue(chip.isSelected, "the new product is not chosen")
+        // Leave keeping the draft: the product is already on her list.
         app.tapButton("treatmentFlow.register.cancelButton")
-        dismissDiscardIfAsked(app)
+        app.tapButton("treatmentFlow.keepButton")
 
         // Cancel keeps it: the row is still there (a swipe Delete with the destructive role took the row out before
         // the answer, and the list's next update stopped the app).
