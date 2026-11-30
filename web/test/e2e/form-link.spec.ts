@@ -193,7 +193,7 @@ test.describe('her own form through a form link (Cl-10)', () => {
     await next(page);
     await page.getByTestId('cl10-answer-number').fill('two');
     await next(page);
-    await expect(alert).toHaveText('Type a number, like 1.5.');
+    await expect(alert).toHaveText('Enter a number, like 1.5.');
     await expect(page.getByTestId('cl10-answer-number')).toHaveAttribute('aria-invalid', 'true');
     await page.getByTestId('cl10-answer-number').fill('');
     await next(page);
