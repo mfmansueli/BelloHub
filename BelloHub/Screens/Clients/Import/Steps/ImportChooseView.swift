@@ -56,9 +56,7 @@ struct ImportChooseView: View {
         // The title and its two links share the line only while all fit whole; the links under it otherwise, side by
         // side while both fit (ROW-1).
         LabelValueLayout(lineSpacing: Spacing.xs) {
-            Text(spoken: LocalizedStringResource(
-                "import.choose.title", defaultValue: "Choose \(term.pluralText(in: locale))"
-            ), locale: locale)
+            Text("import.choose.title")
                 .font(Typography.metaStrong).foregroundStyle(Palette.ink2)
                 .accessibilityAddTraits(.isHeader)
                 .fixedSize(horizontal: false, vertical: true)

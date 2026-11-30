@@ -49,6 +49,9 @@ final class TagsViewModel {
     /// Whether to draw placeholder rows: the first read is running and there is nothing to show yet.
     var showsSkeleton: Bool { isLoading && !hasLoaded && tags.isEmpty }
 
+    /// What she calls the people she serves, for "2 clientes".
+    var clientTerm: ClientTerm { profile.clientTerm }
+
     /// How many clients carry `tag`, or nil while that is not known.
     func clientCount(for tag: Tag) -> Int? { clientCounts[tag.id] }
 

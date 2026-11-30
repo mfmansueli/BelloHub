@@ -624,22 +624,6 @@
    "تُحفظ المسودات حتى دون هذه الحقول."
   ],
   [
-   "recordTemplate.services.title",
-   "Record fields: sheet title to choose the services a field is asked for (inline, keep short)",
-   "Services",
-   "Serviços",
-   "Serviços",
-   "Servicios",
-   "Servicios",
-   "Servizi",
-   "Prestations",
-   "Leistungen",
-   "Hizmetler",
-   "Layanan",
-   "सेवाएँ",
-   "الخدمات"
-  ],
-  [
    "recordTemplate.services.all",
    "Record fields: the field is asked at every service",
    "Every service",

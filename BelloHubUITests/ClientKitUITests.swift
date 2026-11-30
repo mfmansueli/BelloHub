@@ -30,7 +30,10 @@ final class ClientKitUITests: XCTestCase {
     func testRenamingASavedAnswerShowsBeforeAndAfter() {
         let app = XCUIApplication.launchedOnHome()
         app.openSettingsRow("more.personalizationRow")
-        app.tapButton("personalization.addButton")
+        _ = app.scrollUntilExists(app.buttons["savedAnswers.list.saved.technique"])
+        app.tapButton("savedAnswers.list.saved.technique")
+        // The list starts empty, so its add button is the empty state's "New option".
+        app.tapButton("savedAnswers.empty.addButton")
         app.type("Kit Word UI", intoField: "optionAdd.field")
         app.tapButton("optionAdd.confirm")
         let option = app.buttons["personalization.option.Kit Word UI"]

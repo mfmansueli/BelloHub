@@ -95,38 +95,6 @@
    "لاحقًا"
   ],
   [
-   "more.row.personalization",
-   "More: row that opens Personalization",
-   "Personalization",
-   "Personalização",
-   "Personalização",
-   "Personalización",
-   "Personalización",
-   "Personalizzazione",
-   "Personnalisation",
-   "Personalisierung",
-   "Kişiselleştirme",
-   "Personalisasi",
-   "पर्सनलाइज़ेशन",
-   "التخصيص"
-  ],
-  [
-   "more.row.personalization.subtitle",
-   "More: subtitle of the Personalization row",
-   "Your saved techniques and preferences",
-   "Suas técnicas e preferências salvas",
-   "As suas técnicas e preferências guardadas",
-   "Tus técnicas y preferencias guardadas",
-   "Tus técnicas y preferencias guardadas",
-   "Le tue tecniche e preferenze salvate",
-   "Vos techniques et préférences enregistrées",
-   "Deine gespeicherten Techniken und Vorlieben",
-   "Kaydettiğiniz teknikler ve tercihler",
-   "Teknik dan preferensi yang kamu simpan",
-   "आपकी सहेजी गई तकनीकें और पसंद",
-   "تقنياتك وتفضيلاتك المحفوظة"
-  ],
-  [
    "optionAdd.chip",
    "Chip at the end of a row of option chips, after a plus icon; also the VoiceOver label of the add button. Opens the sheet that searches or creates an option. Short, at most about 14 characters (prototype words table: Nova opção).",
    "New option",

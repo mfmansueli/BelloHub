@@ -622,7 +622,7 @@ card. Identifiers `home.pageOffline`, `home.pageOffline.button`.
 | Visit details (pushed, `RecordRoute.visit`; sheets: Use as base, Visit day) | `Screens/Records/Visit/` (`VisitDetailHeader`, `VisitPhotosCard`, `VisitFieldsCard`, `VisitLinksCard`, `ReuseVisitSheet`, `VisitDaySheet`) | `VisitDetailViewModel` (+ corrections, visit day; `RecordCurrentValues`, `VisitReuse`, `RecordTrailBuilder` pure) | `visitDetail.*`, `reuseVisit.*`, `visitDay.*` |
 | Organize photos (sheet, `RecordSheet.organizePhotos`) | `Screens/Records/Organize/` | `OrganizePhotosViewModel` | `organizePhotos.*` |
 | Compare photos (sheet) | `Screens/Records/Components/PhotoCompareSheet` | none | `photoCompare.*` |
-| Personalization (More, Clients) | `Screens/Personalization/PersonalizationView` | none (reads `OptionCatalogService`) | `personalization.*` |
+| Respostas salvas (More, Clients; D130) | `Screens/Personalization/PersonalizationView` → `SavedAnswersContentView` (index) and `SavedAnswerListView` (one list), `SavedAnswerEditSheet` | `SavedAnswersViewModel` (`SavedAnswerGroups`, `AnswerUsage`, `FieldAnswerRules` pure) | `savedAnswers.*`, `personalization.option.<name>`, `personalization.archiveAction.<name>`, `personalization.deleteAction.<name>`, `personalization.restore.<name>`, `personalization.addButton`, `personalization.renameField`, `personalization.renameSaveButton` |
 | Add option (sheet from "+ Add") | `Screens/Shared/Options/OptionAddSheet`, `AddOptionChip` | none (`OptionNameRules` pure) | `optionAdd.*` |
 | 4.2 NewClient (sheet) | `Clients/Form/NewClientView` | `ClientFormViewModel` | `clientForm.*` (inline "already saved" notice, D42 counter) |
 | 4.3 ClientEdit (+ merge sheet, "Choose what to keep" step) | `Clients/Form/ClientEditView`, `ClientMergeSheet`, `ClientMergeConflictsView` | `ClientFormViewModel`, `ClientMergeViewModel` | `clientEdit.*`, `clientMerge.*` |
@@ -744,12 +744,24 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   text sheet were removed by D55; see below.)
 - **Forms (6.14)**: "Ask again every" offers 3, 6, 12 and 24 months; "Preview as client" waits for S9. No
   "draft" wording in the app (`legal/STATUS.md`). (S4's consent text rows and preview were removed by D55.)
-- **Import (4.6)**: a column-mapping screen, a "can't be imported" list, a partial-import notice and an "n more need a
+- **Import (4.6)**: the sources step is the bar's title, one intro line, two rows (Contatos do iPhone sage, Planilha (CSV)
+  peach) and the usage line (D130); a column-mapping screen led by the file, a "can't be imported" list, a partial-import notice and an "n more need a
   plan" card (D42); contacts come from the system picker (no permission flow); CSV only (the row says so; Excel and
   Numbers export CSV); no booking-link invitation in the result yet.
-- **Record fields (6.13)** save as she goes (no "Save changes" bar); her own fields can be renamed, reordered and
-  switched off, and keep the data they hold.
-- **Tags (6.12)**: four named colors (never color alone), delete inside the sheet and on swipe, counts in people.
+- **Ficha e atendimento (6.13, D130)** save as she goes (no "Save changes" bar). Tabs "Ficha do cliente" (her client
+  fields, "Antes do primeiro atendimento") and "Atendimento" ("Em uso", "Desligados"). Rows: icon tile (pencil/peach
+  for hers, list/sage for the profession's), name, one detail line "type · N respostas · necessário · criado por
+  você" (or "em Importante saber"), and "só <services>" on a line of its own (her service names are often in another
+  script than the app's, and a mixed line that wraps breaks badly at AX sizes); tap opens the one field editor (`FieldEditorSheet`: name, type
+  chips locked after creation, answers list, Necessário, "Mais opções"); swipe Desligar/Ligar and Delete; Edit
+  reorders; "+ Adicionar campo" ends each list. Ids `recordTemplate.tabs`, `recordTemplate.field.<key>`,
+  `recordTemplate.switchAction.<key>`, `recordTemplate.addFieldButton`, `recordTemplate.addClientFieldButton`,
+  `fieldEditor.kind.<raw>`, `fieldEditor.answer.<n>`.
+- **Respostas salvas (D130)**: index by "Do atendimento", "Da ficha", "Outras listas"; one list per field with the
+  usage under each answer, Arquivadas with Restaurar, swipe Archive/Delete with the one confirmation (`removalDialog`),
+  every rename shows `BeforeAfterView` (plus "their records keep the old words" when records use it); empty state "Nada salvo ainda" with "Nova opção".
+- **Tags (6.12)**: intro line, four named colors (never color alone) as chips in the editor, dot tile and the count in
+  her client term per row, delete under "Mais opções" in the sheet and on swipe.
 
 ### Changes from the prototype (S6 to S8)
 

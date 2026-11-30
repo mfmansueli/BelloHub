@@ -33,10 +33,10 @@ Taps from Home / appointment / client: 1 (tab).
 | Availability (126) | 6.5 Availability | yes | ✅ | Subtitle sums her hours |
 | Credentials (132) | 6.10 Credentials | yes | ✅ | |
 | Team (135) | 6.11 Team (static "later") | no, honest deferral | 🔧 3500a6b | Row hidden until teams exist (D62-13); TeamView stays |
-| Record fields (160) | 6.13 Record template | yes | ✅ | |
+| Ficha e atendimento (160) | 6.13 Record template | yes | 🔧 MORE-1 | Renamed, second in the clients section after Formulários; subtitle "N on the record · N at visits" (D130) |
 | Forms (166) | 6.14 Forms library (her forms, templates, health form; FORMS-A) | yes | ✅ | Create / Use / Edit open the Pro sheet without a plan (D121) |
-| Personalization (172) | Personalization (option lists) | yes | ✅ | |
-| Tags (178) | 6.12 Tags | yes | ✅ | |
+| Respostas salvas (172) | Saved answers, one list per field | yes | 🔧 MORE-1 | Renamed from Personalization (D130) |
+| Tags (178) | 6.12 Tags | yes | ✅ | Then "Importar clientes" (4.6), last in the section (MORE-1) |
 | Quick replies (147) | 6.9 Quick replies | yes | ✅ | |
 | Plan (75) | 7.3 Plan | yes | 🔧 d939ba0 | Without a plan the subtitle says "x of 10 free registrations used" (SET-07) |
 | Notifications (81) | 7.4 | yes | 🔧 782fa3b | Every switch acts (see 7.4) |
@@ -297,30 +297,22 @@ Copy issues: none found.
 
 ## Clients and messages setup
 
-### 6.13 Record fields  (RecordTemplate/)
-Reached from: More, Record fields; Personalization "Record fields" (Personalization/PersonalizationView.swift:41); AI settings "Record fields" (AISettings/AISettingsContentView.swift:144-150).
-Purpose: which fields a visit record asks, per profession, which are required, and her own fields.
-Next step shown: none; toggles save at once - ✅
+### 6.13 Ficha e atendimento  (RecordTemplate/, D130)
+Reached from: More, Ficha e atendimento (second in the clients section); Respostas salvas has no link to it any more; AI settings "Record fields".
+Purpose: what the client record holds about the person (client fields, before the first visit) and what a visit record asks, per profession.
+Next step shown: "+ Adicionar campo" ends each list; changes save at once - ✅
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| Profession chips (RecordTemplate/RecordTemplateView.swift:119) | switches template | yes | ✅ | |
-| Field switches (138) | record form | yes | ✅ | Off note (164) ✅ |
-| Swipe "Services" (145, 181, 230) | Field services sheet | yes | 🔧 b0aa7d4 | AI settings now passes her services too (SET-17) |
-| Add your own field (198) | Field editor sheet | yes | ✅ | Limit note (192) |
-| Field editor: name, kind, options, unit, delete, save (RecordTemplate/Sheets/FieldEditorSheet.swift) | saved | yes | 🔧 5a9f92b | With changes, Cancel asks "Discard your changes?" (SET-14) |
-| Needed to finalize switches (247-258) | finalize rule | yes | ✅ | |
-| Intake switches (267-280) | intake | yes | ✅ | |
-| Edit forms (287) | 6.14 | yes | ✅ | |
-| Edit (reorder) (92) | order | yes | ✅ | also Move up / Move down / Move to top in each row's long-press menu and as VoiceOver actions, no drag (w5-axm a2bbc1d4) |
-States: empty: "Nothing to set up yet" with Try again, only while the workspace is not read yet (🔧 073778f, SET-23) · loading · error: dismiss notice (74) · offline local.
-Friction: none; catalog quick answers can be removed too (SET-23, 🔧 073778f7).
-Copy issues: none found.
-
-### 6.14 Forms library  (Screens/Forms/, FORMS-A)
-Reached from: More, Forms. Next step shown: "+ Create form" (New form sheet: Blank or a template → builder), "Use" on a template (builder with her copy), her form (builder; read-only without Pro), health form row (6.14b). Builder: Save (toast Form created / Saved / Saved as version N, back to the library), View as client (preview sheet). Sending, the web form and the review are FORMS-B and FORMS-C. ✅ f769f349
-
-### 6.14b Health form  (Health/FormTemplates/)
-Reached from: More › Forms › Health form; Record fields "Edit forms".
+| Tabs Ficha do cliente / Atendimento (`recordTemplate.tabs`) | the half shown | yes | 🔧 MORE-1 | SegmentedChoiceRow (FIX-1 makes it wrap) |
+| Profession chips | switches template | yes | ✅ | only with two or more professions |
+| Client tab: Campos da ficha rows, "+ Adicionar campo" (`recordTemplate.addClientFieldButton`) | field editor (client) | yes | 🔧 MORE-1 | "Mostrar em Importante saber" under Mais opções; values belong to RECORD-1 |
+| Client tab: Antes do primeiro atendimento switches | intake | yes | ✅ | |
+| Visit tab: Em uso / Desligados rows (`recordTemplate.field.<key>`) | field editor (visit) | yes | 🔧 MORE-1 | leading swipe Desligar / Ligar, trailing Delete for hers, Edit reorders |
+| Field editor: name (catalog name read-only), type chips locked after creation, Respostas list, Necessário, Mais opções (Em uso, Aparece em, unit, restore the profession's answers, delete) | saved | yes | 🔧 MORE-1 | replaces the Required section, the answers and services swipes and the forms row; Cancel with changes asks (SET-14) |
+States: empty "Nothing to set up yet" with Try again · loading · errors one at a time (NoticeStack: save, then services) · offline local.
+Friction: none known.
+### 6.14 Client forms  (Health/FormTemplates/)
+Reached from: More, Forms; Record fields "Edit forms".
 Purpose: the health form questions asked before a first visit and how often to ask again.
 Next step shown: Save changes (Health/FormTemplates/FormTemplatesContentView.swift:152) - ✅
 | Element | Leads to | Reaches purpose? | Status | Note |
@@ -333,23 +325,20 @@ Next step shown: Save changes (Health/FormTemplates/FormTemplatesContentView.swi
 States: loading (65) ✅ · error + Try again (70-73) ✅ · save error (150) ✅ · done: Saved ✅.
 Copy issues: `formTemplates.placeholder.*` ("Your health form questions will be edited here.") has no caller: unused strings to remove.
 
-### Personalization  (Personalization/PersonalizationView.swift)
-Reached from: More, Personalization.
-Purpose: rename, reorder or archive the option lists the app offers (per context).
-Next step shown: + toolbar (55) - ✅
+### Respostas salvas  (Personalization/, D130)
+Reached from: More, Respostas salvas.
+Purpose: the answers each field and list suggests, one list per field: rename, reorder, archive, restore, delete.
+Next step shown: the index of lists; in a list "+ Nova opção" - ✅
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| List picker (23) | context | yes | ✅ | Menu picker, native |
-| + (56) | New option sheet (✕, the list's name over the field, Keep for next time, Add) | yes | 🔧 KIT-1 | D126 |
-| Option row (136) | rename sheet with before → after (`ChangeConfirmSheet`); Save only once the name changes | yes | 🔧 KIT-1 | D126: was an alert |
-| Swipe / menu Delete | the one removal confirmation (`removalDialog`: Delete, Cancel) on the row | yes | 🔧 KIT-1 | D126 |
-| Swipe Archive (94) / Restore (117) | archived section | yes | ✅ | |
-| Edit (54) | reorder | yes | ✅ | also Move up / Move down / Move to top in each row's long-press menu and as VoiceOver actions, no drag (w5-axm a2bbc1d4) |
-| Products (39), Record fields (41) | 6.4, 6.13 | yes | ✅ | |
-States: empty text (89) ✅ · error alert (75) ✅ · duplicate name error ✅.
-Friction: the list in use is chosen from a menu at the top; the More subtitle "Your saved techniques and preferences" names them ✅.
-Copy issues: none found.
-
+| Index rows (`savedAnswers.list.<id>`): Do atendimento, Da ficha, Outras listas | one list | yes | 🔧 MORE-1 | "N opções · N arquivadas · profissão" |
+| Answer row (`personalization.option.<name>`) with "Usada em N registros" | edit sheet: name, before → after with "they keep the old words" (`BeforeAfterView`), Mais opções Archive / Delete | yes | 🔧 MORE-1 | counted on the iPhone (`AnswerUsage`) |
+| Swipe / menu Archive, Delete | the one removal confirmation (`removalDialog`) | yes | 🔧 MORE-1 | a choice field keeps two answers |
+| Arquivadas: Restaurar | back in the list | yes | ✅ | |
+| Edit | reorder | yes | ✅ | Move up / down in the menu |
+| Products | 6.4 | yes | ✅ | |
+States: empty "Nada salvo ainda" with Nova opção ✅ · error alert ✅ · duplicate name error ✅.
+Friction: none known.
 ### 6.12 Tags  (Tags/)
 Reached from: More, Tags.
 Purpose: labels to find clients faster.

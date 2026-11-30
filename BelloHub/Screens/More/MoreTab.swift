@@ -57,6 +57,7 @@ struct MoreTab: View {
         case .recordTemplate: RecordTemplateView(profile: profile, services: vault?.repository)
         case .formTemplates: FormsLibraryView()
         case .personalization: PersonalizationView()
+        case .savedAnswerList(let list): PersonalizationView(list: list)
         default: TagsView(profile: profile, clients: vault?.repository)
         }
     }

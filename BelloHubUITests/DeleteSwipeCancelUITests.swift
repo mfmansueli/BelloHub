@@ -37,12 +37,12 @@ final class DeleteSwipeCancelUITests: XCTestCase {
     func testRecordFieldCancelKeepsTheRowAndDeleteRemovesIt() {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
         openMore(app, row: "more.recordFieldsRow")
-        XCTAssertTrue(app.scrollUntilExists(app.buttons["recordTemplate.addFieldButton"]))
-        app.tapButton("recordTemplate.addFieldButton")
+        XCTAssertTrue(app.scrollUntilExists(app.buttons["recordTemplate.addClientFieldButton"]))
+        app.tapButton("recordTemplate.addClientFieldButton")
         app.type("Mood", intoField: "fieldEditor.nameField")
         app.tapButton("fieldEditor.saveButton")
         cancelThenDelete(
-            app.button(prefix: "recordTemplate.custom.edit.", containing: "Mood"),
+            app.button(prefix: "recordTemplate.field.custom-", containing: "Mood"),
             action: "recordTemplate.deleteAction.", confirm: "recordTemplate.deleteConfirmButton", in: app
         )
     }
