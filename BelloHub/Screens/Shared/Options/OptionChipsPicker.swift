@@ -117,9 +117,9 @@ struct OptionChipsPicker: View {
                     }
                     .accessibilityIdentifier("optionChips.deleteButton")
                 }
-                // The screens ask "Delete …?" from the row whose key is the option's name (anchor: .removalRow): without
-                // this mark no chip carried the question, so Delete from the long-press menu did nothing (owner,
-                // 2026-11-30, on the iPhone).
+                // The screens ask "Delete …?" from the row whose key is the option's name (anchor: .removalRow):
+                // without this mark no chip carried the question, so Delete from the long-press menu did nothing
+                // (owner, 2026-11-30, on the iPhone).
                 .confirmationRow(option)
                 .accessibilityAction(named: Text("personalization.rename")) { manage.onRename(option) }
                 .accessibilityAction(named: Text("optionChips.deleteFromList")) { manage.onDelete(option) }

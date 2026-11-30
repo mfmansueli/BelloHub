@@ -42,7 +42,6 @@ struct VisitLinksCard: View {
         .accessibilityIdentifier("visitDetail.links")
     }
 
-
     private func documentRow(_ document: ConsentRecord) -> some View {
         // The chip under the text, never beside it (ROW-1).
         ListRowContent(
