@@ -124,26 +124,16 @@ struct CredentialsContentView: View {
     // MARK: - Page switch
 
     private var pageSwitch: some View {
-        Toggle(isOn: Binding(get: { viewModel.showsOnPage }, set: { viewModel.setShowsOnPage($0) })) {
-            HStack(spacing: Spacing.row) {
-                Image(icon: .globe)
-                    .foregroundStyle(Palette.sageText)
-                    .frame(width: Spacing.touchTarget, height: Spacing.touchTarget)
-                    .background(
-                        Palette.sageWash, in: RoundedRectangle(cornerRadius: Radius.control, style: .continuous)
-                    )
-                    .accessibilityHidden(true)
-                VStack(alignment: .leading, spacing: Spacing.xxs) {
-                    Text("credentials.show.title").font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                    Text(viewModel.showsOnPage ? "credentials.show.on" : "credentials.show.off")
-                        .font(Typography.meta).foregroundStyle(Palette.ink2)
-                }
-            }
-        }
-        .tint(Palette.sage)
+        ToggleRow(
+            title: LocalizedStringResource("credentials.show.title").resolved(in: locale),
+            subtitle: (viewModel.showsOnPage
+                ? LocalizedStringResource("credentials.show.on") : LocalizedStringResource("credentials.show.off"))
+                .resolved(in: locale),
+            isOn: Binding(get: { viewModel.showsOnPage }, set: { viewModel.setShowsOnPage($0) }),
+            identifier: "credentials.showToggle", icon: .globe, insetsContent: false
+        )
         .frame(minHeight: 64)
         .listRowBackground(Palette.surface)
-        .accessibilityIdentifier("credentials.showToggle")
     }
 
     // MARK: - Credentials

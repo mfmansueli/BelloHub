@@ -127,15 +127,11 @@ struct NoShowMarkContentView: View {
 
     private func note(name: String) -> some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            Toggle(isOn: $viewModel.sendsNote) {
-                VStack(alignment: .leading, spacing: Spacing.xxs) {
-                    Text("noShowMark.note.title").font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                    Text("noShowMark.note.detail").font(Typography.meta).foregroundStyle(Palette.ink2)
-                }
-            }
-            .tint(Palette.sage)
-            .frame(minHeight: Spacing.touchTarget)
-            .accessibilityIdentifier("noShowMark.noteToggle")
+            ToggleRow(
+                title: LocalizedStringResource("noShowMark.note.title").resolved(in: locale),
+                subtitle: LocalizedStringResource("noShowMark.note.detail").resolved(in: locale),
+                isOn: $viewModel.sendsNote, identifier: "noShowMark.noteToggle", insetsContent: false
+            )
             if viewModel.sendsNote, let preview = viewModel.notePreview {
                 Text(spoken: preview, locale: locale)
                     .font(Typography.meta).foregroundStyle(Palette.sageText)

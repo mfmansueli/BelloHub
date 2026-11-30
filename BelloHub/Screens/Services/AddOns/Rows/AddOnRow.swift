@@ -15,9 +15,18 @@ struct AddOnRow: View {
     let onToggle: (Bool) -> Void
 
     @Environment(\.locale) private var locale
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    /// Beside each other, and at the accessibility sizes the switch under the words, as `ToggleRow` does (D139n): a long
+    /// name beside the switch broke inside a word at AX3.
+    private var layout: AnyLayout {
+        dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Spacing.sm))
+            : AnyLayout(HStackLayout(spacing: Spacing.row))
+    }
 
     var body: some View {
-        HStack(spacing: Spacing.row) {
+        layout {
             Button(action: onEdit) {
                 HStack(spacing: Spacing.row) {
                     Image(icon: .sparkle)

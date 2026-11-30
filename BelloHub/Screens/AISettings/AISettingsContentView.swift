@@ -74,13 +74,11 @@ struct AISettingsContentView: View {
     /// Shown, off and unavailable on purpose (D23): the row tells her what it would be, and that it is not there yet.
     private var cloudRow: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            Toggle(isOn: .constant(false)) {
-                VStack(alignment: .leading, spacing: Spacing.xxs) {
-                    Text("aiSettings.cloud.title").font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                    Text("aiSettings.cloud.detail").font(Typography.meta).foregroundStyle(Palette.ink2)
-                }
-            }
-            .tint(Palette.sage)
+            ToggleRow(
+                title: LocalizedStringResource("aiSettings.cloud.title").resolved(in: locale),
+                subtitle: LocalizedStringResource("aiSettings.cloud.detail").resolved(in: locale),
+                isOn: .constant(false), insetsContent: false
+            )
             .disabled(true)
             Text("aiSettings.cloud.notYet").font(Typography.metaStrong).foregroundStyle(Palette.ink2)
         }
@@ -144,18 +142,12 @@ struct AISettingsContentView: View {
 
     /// On and disabled: D23 makes the check before saving a rule, not a preference.
     private var reviewRow: some View {
-        Toggle(isOn: .constant(viewModel.preferences.reviewRequired)) {
-            VStack(alignment: .leading, spacing: Spacing.xxs) {
-                Text("aiSettings.review.title").font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                Text("aiSettings.review.locked").font(Typography.metaStrong).foregroundStyle(Palette.ink2)
-            }
-        }
-        .tint(Palette.sage)
+        ToggleRow(
+            title: LocalizedStringResource("aiSettings.review.title").resolved(in: locale),
+            subtitle: LocalizedStringResource("aiSettings.review.locked").resolved(in: locale),
+            isOn: .constant(viewModel.preferences.reviewRequired), identifier: "aiSettings.reviewToggle"
+        )
         .disabled(true)
-        .padding(.horizontal, Spacing.md)
-        .padding(.vertical, Spacing.sm)
-        .frame(minHeight: 52)
-        .accessibilityIdentifier("aiSettings.reviewToggle")
     }
 
     private var languageRow: some View {
