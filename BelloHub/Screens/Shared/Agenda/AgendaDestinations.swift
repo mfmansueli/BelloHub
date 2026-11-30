@@ -62,7 +62,6 @@ extension View {
     @ViewBuilder
     private func otherAgendaSheet(_ sheet: AgendaSheet) -> some View {
         switch sheet {
-        case .beforeYouStart(let id): BeforeYouStartView(appointmentID: id)
         case .runningLate(let id): RunningLateView(appointmentID: id)
         case .blockTime(let day): BlockTimeView(day: day)
         case .editBlock(let block): BlockTimeView(day: nil, editing: block)

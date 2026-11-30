@@ -15,7 +15,7 @@
  ],
  "strings": [
   [
-   "beforeYouStart.rememberToday",
+   "appointment.rememberToday",
    "Before you start: the note left on the previous visit for this one",
    "Remember today",
    "Lembrar para hoje",
@@ -31,7 +31,7 @@
    "تذكير لليوم"
   ],
   [
-   "beforeYouStart.result",
+   "appointment.lastVisit.result",
    "Before you start: label of the result of the last visit",
    "Result",
    "Resultado",

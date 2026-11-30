@@ -8,7 +8,9 @@ import SwiftUI
 /// The checks before a visit as lines with an icon: the service against the health form, the health form, the consent
 /// and the patch test. Every line says its meaning in words; the icon and color only repeat it. It informs and never
 /// blocks (D16), and it shows no answer of the health form, only whether a warning applies. With `onRecord`, a missing
-/// consent or patch test offers the step that records it (WORK-15).
+/// consent or patch test offers the step that records it (WORK-15); with `onSendHealthForm` the health-form line offers
+/// to send the form (D62-6, on the line it answers since D127); with `onOpenHealth` the card ends with the way into
+/// Health and consents. A patch-test line that only says the service asks for none is not shown (D127).
 struct PreVisitChecksCard: View {
     let checklist: PreVisitChecklist
     let serviceName: String
@@ -16,6 +18,10 @@ struct PreVisitChecksCard: View {
     let now: Date
     /// Opens Health and consents on the form for what is missing; nil shows the lines only.
     var onRecord: ((ClientHealthStart) -> Void)?
+    /// Sends the client her health-form link, when it is time to ask (`HealthFormRequestRule`); nil offers nothing.
+    var onSendHealthForm: (() -> Void)?
+    /// Opens Health and consents; nil ends the card at its last line.
+    var onOpenHealth: (() -> Void)?
     @Environment(\.locale) private var locale
 
     private enum Tone {
@@ -40,12 +46,17 @@ struct PreVisitChecksCard: View {
         }
     }
 
+    /// The step a line offers for what it misses.
+    private enum LineAction {
+        case record(ClientHealthStart)
+        case sendHealthForm
+    }
+
     private struct Line: Identifiable {
         let id: String
         let tone: Tone
         let text: Text
-        /// The step that records what this line misses.
-        var action: ClientHealthStart?
+        var action: LineAction?
     }
 
     var body: some View {
@@ -68,8 +79,9 @@ struct PreVisitChecksCard: View {
                 .padding(.vertical, Spacing.row)
                 .accessibilityElement(children: .combine)
                 .accessibilityIdentifier("preVisit.line.\(line.id)")
-                if let action = line.action, let onRecord { actionButton(action, onRecord: onRecord) }
+                if let action = line.action { actionButton(action) }
             }
+            if let onOpenHealth { openHealthLink(onOpenHealth) }
         }
         .padding(.horizontal, Spacing.md)
         .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
@@ -80,15 +92,35 @@ struct PreVisitChecksCard: View {
         .accessibilityIdentifier("preVisit.checks")
     }
 
-    private func actionButton(
-        _ action: ClientHealthStart, onRecord: @escaping (ClientHealthStart) -> Void
-    ) -> some View {
-        Button { onRecord(action) } label: {
-            Text(action == .consent ? "health.consent.add" : "health.patch.record")
+    @ViewBuilder
+    private func actionButton(_ action: LineAction) -> some View {
+        switch action {
+        case .record(let start):
+            if let onRecord {
+                Button { onRecord(start) } label: {
+                    Text(start == .consent ? "health.consent.add" : "health.patch.record")
+                }
+                .buttonStyle(.belloLink)
+                .padding(.leading, 20 + Spacing.row)
+                .accessibilityIdentifier("preVisit.action.\(start.rawValue)")
+            }
+        case .sendHealthForm:
+            if let onSendHealthForm {
+                Button(action: onSendHealthForm) { Text("appointment.sendHealthForm") }
+                    .buttonStyle(.belloLink)
+                    .padding(.leading, 20 + Spacing.row)
+                    .accessibilityIdentifier("appointment.sendHealthFormButton")
+            }
         }
-        .buttonStyle(.belloLink)
-        .padding(.leading, 20 + Spacing.row)
-        .accessibilityIdentifier("preVisit.action.\(action.rawValue)")
+    }
+
+    private func openHealthLink(_ open: @escaping () -> Void) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Rectangle().fill(Palette.hairline).frame(height: 1).accessibilityHidden(true)
+            Button(action: open) { Text("appointment.openHealth") }
+                .buttonStyle(.belloLink)
+                .accessibilityIdentifier("appointment.healthLink")
+        }
     }
 
     // MARK: - Lines
@@ -122,38 +154,37 @@ struct PreVisitChecksCard: View {
     }
 
     private var healthFormLine: Line {
+        let send: LineAction? = onSendHealthForm == nil ? nil : .sendHealthForm
         guard let signed = checklist.healthFormSignedAt else {
-            return Line(id: "healthForm", tone: .neutral, text: Text("preVisit.form.none"))
+            return Line(id: "healthForm", tone: .neutral, text: Text("preVisit.form.none"), action: send)
         }
         let date = formatters.recentDate(signed, now: now)
         if checklist.healthFormReviewDue {
             return Line(id: "healthForm", tone: .warning, text: text(
                 "preVisit.form.due", "Health form filled in \(date). It is time to ask for a review."
-            ))
+            ), action: send)
         }
         return Line(id: "healthForm", tone: .good, text: text("preVisit.form.signed", "Health form filled in \(date)."))
     }
 
     private var consentLine: Line {
         guard let signed = checklist.consentSignedAt else {
-            return Line(id: "consent", tone: .neutral, text: Text("preVisit.consent.none"), action: .consent)
+            return Line(id: "consent", tone: .neutral, text: Text("preVisit.consent.none"), action: .record(.consent))
         }
         let date = formatters.recentDate(signed, now: now)
         return Line(id: "consent", tone: .good, text: text("preVisit.consent.signed", "Consent signed \(date)."))
     }
 
-    private var patchTestLine: Line {
+    private var patchTestLine: Line? {
         let service = serviceName
+        guard AppointmentDetailRules.showsPatchTestLine(checklist.patchTest) else { return nil }
         switch checklist.patchTest {
         case .notRequired:
-            // Neutral, not green: "the service does not ask for one" is a fact of her catalog, never a clearance.
-            return Line(id: "patchTest", tone: .neutral, text: text(
-                "preVisit.patch.notRequired", "\(service) does not ask for a patch test."
-            ))
+            return nil
         case .missing:
             return Line(id: "patchTest", tone: .warning, text: text(
                 "preVisit.patch.missing", "No patch test on record. \(service) asks for one."
-            ), action: .patchTest)
+            ), action: .record(.patchTest))
         case .stillObserving(let until):
             let when = formatters.dateTime(until)
             return Line(id: "patchTest", tone: .warning, text: text(

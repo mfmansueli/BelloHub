@@ -116,9 +116,7 @@ struct MessageClientContentView: View {
                     .background(Palette.sageWash, in: RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
                     .accessibilityIdentifier("messageClient.preview")
                 if viewModel.lacksServiceAftercare {
-                    Label { Text("messageClient.aftercare.none") } icon: { Image(icon: .info) }
-                        .font(Typography.meta).foregroundStyle(Palette.ink2)
-                        .accessibilityElement(children: .combine)
+                    StatusLine(text: Text("messageClient.aftercare.none"), icon: .info)
                         .accessibilityIdentifier("messageClient.aftercareNone")
                 }
                 if let from = viewModel.checkInLinkFrom { checkInLater(from) }
@@ -130,17 +128,13 @@ struct MessageClientContentView: View {
     /// JOURNEY-13: before the booked end the check-in link cannot go yet; she sees when it can.
     private func checkInLater(_ from: Date) -> some View {
         let time = viewModel.business.formatters(displayLocale: locale).time(from)
-        return Label {
-            Text(spoken: LocalizedStringResource(
-                "messageClient.aftercare.checkInLater",
-                defaultValue: """
-                    Until the visit ends at \(time), the message goes without the check-in link.
-                    """
-            ), locale: locale)
-        } icon: { Image(icon: .info) }
-            .font(Typography.meta).foregroundStyle(Palette.ink2)
-            .accessibilityElement(children: .combine)
-            .accessibilityIdentifier("messageClient.checkInLater")
+        return StatusLine(text: Text(spoken: LocalizedStringResource(
+            "messageClient.aftercare.checkInLater",
+            defaultValue: """
+                Until the visit ends at \(time), the message goes without the check-in link.
+                """
+        ), locale: locale), icon: .info)
+        .accessibilityIdentifier("messageClient.checkInLater")
     }
 
     /// Which link the message carries, said quietly: her client's own link to change or cancel, or her booking page and
@@ -148,23 +142,14 @@ struct MessageClientContentView: View {
     @ViewBuilder
     private var linkNote: some View {
         if viewModel.isPreparingLink {
-            HStack(spacing: Spacing.sm) {
-                ProgressView()
-                Text("messageClient.link.preparing")
-            }
-            .font(Typography.meta).foregroundStyle(Palette.ink2)
-            .accessibilityElement(children: .combine)
-            .accessibilityIdentifier("messageClient.linkNote.preparing")
+            StatusLine(text: Text("messageClient.link.preparing"), isBusy: true)
+                .accessibilityIdentifier("messageClient.linkNote.preparing")
         } else if let choice = viewModel.linkChoice, choice.link == nil {
             // SET-08: no client link and her page is not online, so the message goes without one.
-            Label { Text("messageClient.link.none") } icon: { Image(icon: .info) }
-                .font(Typography.meta).foregroundStyle(Palette.ink2)
-                .accessibilityElement(children: .combine)
+            StatusLine(text: Text("messageClient.link.none"), icon: .info)
                 .accessibilityIdentifier("messageClient.linkNote.none")
         } else if let choice = viewModel.linkChoice {
-            Label { Text(linkNoteText(choice)) } icon: { Image(icon: choice.source == .manageLink ? .check : .link) }
-                .font(Typography.meta).foregroundStyle(Palette.ink2)
-                .accessibilityElement(children: .combine)
+            StatusLine(text: Text(linkNoteText(choice)), icon: choice.source == .manageLink ? .check : .link)
                 .accessibilityIdentifier("messageClient.linkNote.\(linkNoteID(choice))")
         }
     }
