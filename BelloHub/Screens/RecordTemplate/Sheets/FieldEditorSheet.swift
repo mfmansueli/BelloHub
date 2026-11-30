@@ -156,7 +156,7 @@ struct FieldEditorSheet: View {
     @ViewBuilder
     private var moreOptions: some View {
         if hasMoreOptions {
-            DisclosureGroup(isExpanded: $showsMore) {
+            MoreOptionsDisclosure(isExpanded: $showsMore, identifier: "fieldEditor.moreButton") {
                 VStack(alignment: .leading, spacing: Spacing.md) {
                     placeOptions
                     if draft.kind == .number { unitField }
@@ -169,12 +169,7 @@ struct FieldEditorSheet: View {
                     if let field, field.isCustom { deleteButton(for: field) }
                 }
                 .padding(.top, Spacing.sm)
-            } label: {
-                Text("fieldEditor.more").font(Typography.bodyStrong).foregroundStyle(Palette.roseText)
-                    .frame(minHeight: Spacing.touchTarget, alignment: .leading)
             }
-            .tint(Palette.roseText)
-            .accessibilityIdentifier("fieldEditor.moreButton")
         }
     }
 

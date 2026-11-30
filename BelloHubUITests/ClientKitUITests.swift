@@ -30,6 +30,7 @@ final class ClientKitUITests: XCTestCase {
     func testRenamingASavedAnswerShowsBeforeAndAfter() {
         let app = XCUIApplication.launchedOnHome()
         app.openSettingsRow("more.personalizationRow")
+        _ = app.scrollUntilExists(app.buttons["savedAnswers.list.saved.technique"])
         app.tapButton("savedAnswers.list.saved.technique")
         app.tapButton("personalization.addButton")
         app.type("Kit Word UI", intoField: "optionAdd.field")

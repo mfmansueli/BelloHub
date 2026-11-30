@@ -99,7 +99,7 @@ struct SavedAnswerEditSheet: View {
     }
 
     private var moreOptions: some View {
-        DisclosureGroup(isExpanded: $showsMore) {
+        MoreOptionsDisclosure(isExpanded: $showsMore, identifier: "savedAnswers.edit.moreButton") {
             VStack(spacing: Spacing.sm) {
                 Button { removal = .archive(SavedAnswerItem(name: answer)) } label: {
                     Text("personalization.archive")
@@ -124,12 +124,7 @@ struct SavedAnswerEditSheet: View {
                 )
             }
             .padding(.top, Spacing.sm)
-        } label: {
-            Text("fieldEditor.more").font(Typography.bodyStrong).foregroundStyle(Palette.roseText)
-                .frame(minHeight: Spacing.touchTarget, alignment: .leading)
         }
-        .tint(Palette.roseText)
-        .accessibilityIdentifier("savedAnswers.edit.moreButton")
     }
 
     private func save() {

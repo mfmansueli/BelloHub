@@ -109,18 +109,13 @@ struct TagEditorSheet: View {
 
     /// "Mais opções": deleting, folded away (native disclosure).
     private func moreOptions(for tag: Tag) -> some View {
-        DisclosureGroup(isExpanded: $showsMore) {
+        MoreOptionsDisclosure(isExpanded: $showsMore, identifier: "tagEditor.moreButton") {
             Button { pendingDeletion = tag } label: { Text("tags.editor.delete") }
                 .buttonStyle(.belloDestructive)
                 .padding(.top, Spacing.sm)
                 .accessibilityIdentifier("tagEditor.deleteButton")
                 .tagDeletionDialog($pendingDeletion, clientCount: viewModel.clientCount(for:), onConfirm: delete)
-        } label: {
-            Text("fieldEditor.more").font(Typography.bodyStrong).foregroundStyle(Palette.roseText)
-                .frame(minHeight: Spacing.touchTarget, alignment: .leading)
         }
-        .tint(Palette.roseText)
-        .accessibilityIdentifier("tagEditor.moreButton")
     }
 
     private var saveButton: some View {

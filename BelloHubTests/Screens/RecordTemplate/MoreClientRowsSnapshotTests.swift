@@ -19,7 +19,7 @@ struct MoreClientRowsSnapshotTests {
             .state("hers, every detail") { _ in
                 TemplateFieldRow(
                     name: "Products and actives used during the session",
-                    details: [.kind(.multiChoice), .answers(12), .required, .mine, .onlyFor("Peel, Microneedling")],
+                    details: [.kind(.multiChoice), .answers(12), .required, .mine, .onlyFor("Peel, Lash lift")],
                     isMine: true
                 )
             }

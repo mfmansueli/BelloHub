@@ -174,6 +174,7 @@ extension SheetSurfaceAuditUITests {
         },
         SheetSurfaceVisit(name: "option-add", kind: .sheet, isPartial: true, ready: "optionAdd.field") { app in
             app.openSettingsRow("more.personalizationRow")
+            _ = app.scrollUntilExists(app.buttons["savedAnswers.list.saved.technique"])
             app.tapButton("savedAnswers.list.saved.technique")
             app.tapButton("personalization.addButton")
         },

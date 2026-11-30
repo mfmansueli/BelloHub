@@ -15,8 +15,6 @@ struct RecordTemplateContentView: View {
     @State var viewModel: RecordTemplateViewModel
     @State var tab: RecordTemplateTab
     @State var editor: FieldEditorMode?
-    /// Where the field the editor adds goes.
-    @State var editorPlace = RecordFieldPlace.visit
     @State var pendingDeletion: RecordFieldSetting?
     @Environment(\.locale) var locale
 
@@ -46,7 +44,9 @@ struct RecordTemplateContentView: View {
             .task { await viewModel.loadAsync() }
             .onChange(of: locale) { _, new in viewModel.useCatalog(Self.catalog(for: AppLocalization(resolving: new))) }
             .belloSheet(item: $editor) { mode in
-                FieldEditorSheet(mode: mode, viewModel: viewModel, place: editorPlace)
+                // A new field goes to the open tab (its add row is only there); an edited one stays where it is. Read
+                // from the item and the tab, not a separate @State, which the sheet's closure could see stale.
+                FieldEditorSheet(mode: mode, viewModel: viewModel, place: mode.field?.place ?? tab.place)
             }
             .fieldDeletionDialog(
                 $pendingDeletion, anchor: .row, name: viewModel.name(of:),
@@ -207,7 +207,6 @@ struct RecordTemplateContentView: View {
     /// "+ Adicionar campo", the last row of a list of fields.
     func addFieldRow(place: RecordFieldPlace) -> some View {
         Button {
-            editorPlace = place
             editor = .add
         } label: {
             AddRowLabel(title: "recordTemplate.addField")
@@ -239,7 +238,6 @@ struct RecordTemplateContentView: View {
     }
 
     private func open(_ field: RecordFieldSetting) {
-        editorPlace = field.place
         editor = .edit(field)
     }
 }
