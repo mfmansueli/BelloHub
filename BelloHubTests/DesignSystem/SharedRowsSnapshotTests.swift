@@ -19,8 +19,8 @@ struct SharedRowsSnapshotTests {
         await ComponentSnapshot("SharedRows")
             .state("labeled value rows in a card") { context in
                 ListCard(dividerInset: Spacing.md) {
-                    LabeledValueRow(label: Text(verbatim: context.string("clientRecord.info.email"))) {
-                        Text(verbatim: "marina.costa@exemplo.com")
+                    LabeledValueRow(label: Text(verbatim: context.string("clientRecord.info.phone"))) {
+                        Text(verbatim: "+55 11 98765-4321")
                     }
                     LabeledValueRow(label: Text(verbatim: context.string("clientProfile.habits.lateCancellations"))) {
                         Text(verbatim: "2")
@@ -35,6 +35,12 @@ struct SharedRowsSnapshotTests {
                     }
                 }
             }
+            .sweep()
+    }
+
+    @Test("Every shared header and line fits in every language, theme, text size and width")
+    func headersAndLines() async {
+        await ComponentSnapshot("SharedHeaders")
             .state("section header with an action") { context in
                 SectionHeader(
                     title: Text(verbatim: context.string("clientRecord.remember.title")),

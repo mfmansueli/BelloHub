@@ -60,7 +60,6 @@ struct ImportPlanSummary: View {
         .accessibilityIdentifier(identifier)
     }
 
-
     /// What confirming does, in one sentence. Amber when part of the group waits for a plan, so it is never missed.
     @ViewBuilder
     private var outcome: some View {
