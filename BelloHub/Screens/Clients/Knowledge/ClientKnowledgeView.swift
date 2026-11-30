@@ -18,6 +18,10 @@ struct ClientKnowledgeView: View {
 
     @State private var viewModel: ClientKnowledgeViewModel
     @State private var confirmsDiscard = false
+    /// Her saved words' rename and delete from a long press on a chip (D137, the kit's `savedOptionEditing`).
+    @State private var savedWords: PersonalizationViewModel?
+    @State private var renaming: SavedOption?
+    @State private var deleting: SavedOption?
     /// The list whose saved words are pushed (D108).
     @Environment(OptionCatalogService.self) private var options: OptionCatalogService?
     @Environment(\.dismiss) private var dismiss
@@ -59,7 +63,21 @@ struct ClientKnowledgeView: View {
                 }
             }
             .task { await viewModel.load() }
-            .task { await options?.loadIfNeeded() }
+            .task {
+                await options?.loadIfNeeded()
+                if savedWords == nil, let options { savedWords = PersonalizationViewModel(options: options, toasts: nil) }
+            }
+            .savedOptionEditing(
+                savedWords, renaming: $renaming, deleting: $deleting,
+                onRenamed: { option, name in
+                    guard let section = Self.section(of: option) else { return }
+                    viewModel.savedWordRenamed(from: option.name, to: name, in: section)
+                },
+                onDeleted: { option in
+                    guard let section = Self.section(of: option) else { return }
+                    viewModel.savedWordDeleted(option.name, in: section)
+                }
+            )
             .alert(Text("clientForm.error.title"), isPresented: saveErrorShown) {
                 Button(role: .cancel) { viewModel.dismissError() } label: { Text("common.close") }
             } message: {
@@ -145,6 +163,11 @@ struct ClientKnowledgeView: View {
                 let next = chosen.contains(word) ? chosen.subtracting([word]) : chosen.union([word])
                 viewModel.choose(next, among: shown, in: section)
             },
+            manage: OptionChipsPicker.Manage(
+                canManage: { saved.contains($0) },
+                onRename: { renaming = savedOption($0, in: section) },
+                onDelete: { deleting = savedOption($0, in: section) }
+            ),
             newOption: OptionChipsPicker.NewOption(
                 sheetTitle: Text(section.title), existing: saved, canSave: options != nil,
                 identifier: "clientKnowledge.newOption.\(section.rawValue)"
@@ -173,6 +196,14 @@ struct ClientKnowledgeView: View {
             Shown to you before each appointment, never to \(BidiIsolate.wrap(viewModel.firstName)).
             """
         ).localized(in: locale)
+    }
+
+    private func savedOption(_ name: String, in section: KnowledgeSection) -> SavedOption? {
+        options?.options(in: section.optionContext).first { $0.name == name }
+    }
+
+    private static func section(of option: SavedOption) -> KnowledgeSection? {
+        KnowledgeSection.allCases.first { $0.optionContext == option.context }
     }
 
     private func cancel() {
