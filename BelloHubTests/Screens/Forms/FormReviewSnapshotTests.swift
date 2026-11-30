@@ -13,11 +13,12 @@ import Testing
 @MainActor
 @Suite("Form review snapshots")
 struct FormReviewSnapshotTests {
-    private static func longForm() -> CustomForm {
+    /// Version 2 adds question 60; version 1 is the same form without it.
+    private static func longForm(version: Int = 2) -> CustomForm {
         var ranges = makeRanges([0, 4, 8])
         ranges[1].name = "Skin asking for hydration"
         ranges[1].note = "Start with a facial hydration at the next visit and check the cheeks again."
-        var form = makeSkinFormV2()
+        var form = version == 2 ? makeSkinFormV2() : makeSkinForm(version: 1)
         form.indicators = [FormIndicator(id: totalID, name: "Total", ranges: ranges)]
         form.questions[0].text = "How has your skin felt during the day since the last session?"
         return form
@@ -28,9 +29,7 @@ struct FormReviewSnapshotTests {
             reviewedAnswers + makeAnswers([(40, .text("Started a vitamin C serum every morning")), (60, choices(61))]),
             version: 2
         )
-        var older = longForm()
-        older.version = 1
-        older.questions.removeLast()
+        let older = longForm(version: 1)
         return FormReviewContent.make(
             response: current, form: longForm(), previous: (makeAnswer(earlierAnswers), older), words: reviewWords
         )

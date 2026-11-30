@@ -56,7 +56,6 @@ struct FormFieldUpdateSheet: View {
         }
         .onAppear { choose(selected) }
         .presentationDetents([.large])
-        .accessibilityIdentifier("formReview.update")
     }
 
     // MARK: - Sections

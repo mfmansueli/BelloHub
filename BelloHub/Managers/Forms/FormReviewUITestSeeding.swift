@@ -48,8 +48,8 @@ enum FormReviewUITestSeeding {
             sourceItemID: "ui-form-answer-new", submittedAt: now.addingTimeInterval(-600),
             receivedAt: now.addingTimeInterval(-600)
         )
-        try? await repository.importFormResponse(old)
-        try? await repository.importFormResponse(new)
+        _ = try? await repository.importFormResponse(old)
+        _ = try? await repository.importFormResponse(new)
         await dependencies.inbox.formLinks.load()
     }
 

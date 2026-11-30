@@ -52,6 +52,7 @@ struct FormResponseReviewContentView: View {
                     header(response, form: form)
                     if !content.results.isEmpty { results(content) }
                     if let comparison = content.comparison {
+                        SectionHeader(title: "formReview.compare.title")
                         FormComparisonCard(
                             comparison: comparison, showsIndicatorNames: content.showsIndicatorNames,
                             formatters: formatters
@@ -70,7 +71,6 @@ struct FormResponseReviewContentView: View {
                 Text(viewModel.isNew ? "formReview.finish" : "formReview.saveNote"),
                 identifier: "formReview.finish", isLoading: viewModel.isSaving, action: viewModel.finish
             )
-            .accessibilityIdentifier("formReview")
         } else if let message = viewModel.errorMessage {
             ErrorNotice(message: message, actionTitle: "clientProfile.error.retry", action: viewModel.load)
                 .padding(Spacing.gutter)

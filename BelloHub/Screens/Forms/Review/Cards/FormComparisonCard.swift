@@ -17,7 +17,6 @@ struct FormComparisonCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.row) {
-            SectionHeader(title: "formReview.compare.title")
             previousRow
             if !comparison.coversWholeForm { partialNote }
             ForEach(comparison.indicators) { indicator in
