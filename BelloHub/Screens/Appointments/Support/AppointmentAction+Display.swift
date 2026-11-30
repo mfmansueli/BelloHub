@@ -1,0 +1,39 @@
+//
+//  AppointmentAction+Display.swift
+//  BelloHub
+//
+
+import SwiftUI
+
+/// The words and the icon of each action, one table for the pinned main button and the buttons under the visit.
+extension AppointmentAction {
+    @MainActor var title: LocalizedStringKey {
+        Self.titles[self] ?? "appointment.action.message"
+    }
+
+    var icon: Icon {
+        Self.icons[self] ?? .chat
+    }
+
+    /// No-show and Cancel open a sheet that confirms a destructive step.
+    var isDestructive: Bool {
+        self == .noShow || self == .cancel
+    }
+
+    // Tables rather than switches, so adding an action stays one line each (SwiftLint's complexity limit).
+    @MainActor private static let titles: [AppointmentAction: LocalizedStringKey] = [
+        .complete: "appointment.action.complete", .message: "appointment.action.message",
+        .runningLate: "appointment.action.runningLate", .reschedule: "appointment.action.reschedule",
+        .noShow: "appointment.action.noShow", .cancel: "appointment.action.cancel",
+        .registerVisit: "clientRecord.register", .continueRecord: "visitDetail.draft.continue",
+        .openRecord: "visitForm.saved.open", .bookAgain: "appointment.action.bookAgain",
+        .undoComplete: "appointment.action.undoComplete", .undoNoShow: "appointment.action.undoNoShow",
+        .undoCancel: "appointment.action.undoCancel"
+    ]
+
+    private static let icons: [AppointmentAction: Icon] = [
+        .complete: .check, .message: .chat, .runningLate: .clock, .reschedule: .calendar, .noShow: .alert,
+        .cancel: .close, .registerVisit: .compose, .continueRecord: .compose, .openRecord: .document,
+        .bookAgain: .calendar, .undoComplete: .history, .undoNoShow: .history, .undoCancel: .history
+    ]
+}

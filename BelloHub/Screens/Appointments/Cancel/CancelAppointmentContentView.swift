@@ -82,7 +82,8 @@ struct CancelAppointmentContentView: View {
                     reasonField
                     if viewModel.offersMessage { messageCard(visit) }
                 } else {
-                    InlineNotice(style: .info, title: "cancelAppointment.closed")
+                    // Level 1 (D125): it explains a closed screen.
+                    StatusLine(text: Text("cancelAppointment.closed"), icon: .info)
                         .accessibilityIdentifier("cancelAppointment.closed")
                 }
             }
@@ -120,24 +121,22 @@ struct CancelAppointmentContentView: View {
         let formatters = viewModel.business.formatters(displayLocale: locale)
         switch viewModel.notice {
         case .byProfessional:
-            InlineNotice(style: .info, title: Text(spoken: LocalizedStringResource(
+            StatusLine(text: Text(spoken: LocalizedStringResource(
                 "cancelAppointment.notice.professional",
                 defaultValue: "Canceled by you, so it does not count against \(name)."
-            ), locale: locale))
+            ), locale: locale), icon: .info)
             .accessibilityIdentifier("cancelAppointment.notice")
         case .clientInTime(let hours):
             let window = formatters.hours(hours)
-            InlineNotice(style: .info, title: Text(spoken: LocalizedStringResource(
+            StatusLine(text: Text(spoken: LocalizedStringResource(
                 "cancelAppointment.notice.inTime",
                 defaultValue: "\(name) is canceling in time (free up to \(window) before). Nothing is noted."
-            ), locale: locale))
+            ), locale: locale), icon: .info)
             .accessibilityIdentifier("cancelAppointment.notice")
         case .clientLate(let hours, let counts):
-            InlineNotice(
-                style: .warning,
-                title: lateText(window: formatters.hours(hours), counts: counts, name: name)
-            )
-            .accessibilityIdentifier("cancelAppointment.notice")
+            // Level 1 (D125): it says a consequence; nothing is blocked.
+            StatusLine(text: lateText(window: formatters.hours(hours), counts: counts, name: name), icon: .alert)
+                .accessibilityIdentifier("cancelAppointment.notice")
         case nil:
             EmptyView()
         }

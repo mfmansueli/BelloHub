@@ -23,7 +23,7 @@ enum AgendaToast {
 
     /// W13, W48: the chip and the undo link show it; VoiceOver hears it.
     static var markedCompleted: String {
-        String(interface: LocalizedStringResource("toast.visit.markedCompleted", defaultValue: "Marked completed"))
+        String(interface: LocalizedStringResource("toast.visit.markedCompleted", defaultValue: "Marked as completed"))
     }
 
     /// W22, W33: the sheet closed or the card left, so the pill says it, with Undo.
