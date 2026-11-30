@@ -243,7 +243,6 @@ struct HomeContentView: View {
         } else if let next = digest.nextVisit {
             HomeNextVisitCard(
                 digest: digest, visit: next, formatters: formatters,
-                onBeforeYouStart: { agendaSheet = .beforeYouStart(appointmentID: next.appointment.id) },
                 onRunningLate: { agendaSheet = .runningLate(appointmentID: next.appointment.id) },
                 // Late is for today only (JOURNEY-05): the next visit can be days away.
                 showsRunningLate: digest.nextIsToday && next.appointment.status.holdsTime

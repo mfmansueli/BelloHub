@@ -14,6 +14,9 @@ struct VisitTimelineCard: View {
     let now: Date
     /// The newest visit, on top: a stronger card.
     var isHighlighted = false
+    /// False where the full details are shown right under the card (the appointment's last visit, D127), so the
+    /// two-line summary does not repeat them cut short.
+    var showsSummary = true
     let loadThumbnail: (Photo) async -> Data?
     let onOpen: () -> Void
     @Environment(\.locale) private var locale
@@ -35,7 +38,7 @@ struct VisitTimelineCard: View {
                     .font(isHighlighted ? Typography.section : Typography.bodyStrong)
                     .foregroundStyle(Palette.ink)
                     .multilineTextAlignment(.leading)
-                if let summary = visit.summary {
+                if showsSummary, let summary = visit.summary {
                     Text(verbatim: summary)
                         .font(Typography.meta)
                         .foregroundStyle(Palette.ink2)
@@ -78,7 +81,7 @@ struct VisitTimelineCard: View {
         var parts = [VisitDateLabel.text(visit.visitDate, formatters: formatters, now: now, locale: locale),
                      visit.record.serviceName]
         if visit.state == .draft { parts.append(RecordStatus.draft.title.resolved(in: locale)) }
-        if let summary = visit.summary { parts.append(summary) }
+        if showsSummary, let summary = visit.summary { parts.append(summary) }
         if !visit.photos.isEmpty {
             parts.append(LocalizedStringResource(
                 "clientRecord.visit.photoCount", defaultValue: "\(visit.photos.count) photos"

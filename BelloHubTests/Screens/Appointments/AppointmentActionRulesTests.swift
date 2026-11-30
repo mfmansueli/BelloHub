@@ -42,18 +42,18 @@ struct AppointmentActionRulesTests {
     }
 
     private static let rows: [Row] = [
-        Row(name: "booked, ahead", status: .booked, minutes: -120, primary: .beforeYouStart,
+        Row(name: "booked, ahead", status: .booked, minutes: -120, primary: nil,
             quick: [.message, .runningLate], secondary: [.reschedule, .cancel]),
-        Row(name: "confirmed, ahead", status: .confirmed, minutes: -1, primary: .beforeYouStart,
-            quick: [.registerVisit, .message, .runningLate], secondary: [.reschedule, .cancel]),
-        Row(name: "booked, an hour ahead", status: .booked, minutes: -60, primary: .beforeYouStart,
-            quick: [.registerVisit, .message, .runningLate], secondary: [.reschedule, .cancel]),
-        Row(name: "booked, just over an hour ahead", status: .booked, minutes: -61, primary: .beforeYouStart,
+        Row(name: "confirmed, ahead", status: .confirmed, minutes: -1, primary: .registerVisit,
+            quick: [.message, .runningLate], secondary: [.reschedule, .cancel]),
+        Row(name: "booked, an hour ahead", status: .booked, minutes: -60, primary: .registerVisit,
+            quick: [.message, .runningLate], secondary: [.reschedule, .cancel]),
+        Row(name: "booked, just over an hour ahead", status: .booked, minutes: -61, primary: nil,
             quick: [.message, .runningLate], secondary: [.reschedule, .cancel]),
         Row(name: "booked, starts exactly now", status: .booked, minutes: 0, primary: .registerVisit,
-            quick: [.complete, .beforeYouStart, .message], secondary: [.runningLate, .reschedule, .noShow, .cancel]),
+            quick: [.complete, .message], secondary: [.runningLate, .reschedule, .noShow, .cancel]),
         Row(name: "confirmed, in progress", status: .confirmed, minutes: 45, primary: .registerVisit,
-            quick: [.complete, .beforeYouStart, .message], secondary: [.runningLate, .reschedule, .noShow, .cancel]),
+            quick: [.complete, .message], secondary: [.runningLate, .reschedule, .noShow, .cancel]),
         Row(name: "booked, ended but not closed", status: .booked, minutes: 90, primary: .complete,
             quick: [.registerVisit, .message], secondary: [.noShow, .reschedule, .cancel]),
         Row(name: "completed, no record", status: .completed, minutes: 200, primary: .registerVisit,
@@ -95,9 +95,10 @@ struct AppointmentActionRulesTests {
 
     @Test("A draft started before the visit stays one tap away; completing never needs a record")
     func draftBeforeTheStart() {
+        // Three hours ahead, outside the hour the record opens early: the draft still leads (D127).
         let ahead = AppointmentActionRules.layout(for: visit(.booked), record: .draft,
-                                                  now: start.addingTimeInterval(-600))
-        #expect(ahead.quick.first == .continueRecord)
+                                                  now: start.addingTimeInterval(-3 * 3600))
+        #expect(ahead.primary == .continueRecord)
         let ended = AppointmentActionRules.layout(for: visit(.booked), record: .none,
                                                   now: start.addingTimeInterval(100 * 60))
         #expect(ended.primary == .complete)

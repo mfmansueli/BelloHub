@@ -77,7 +77,7 @@ final class CommonTasksAccessibilityUITests: XCTestCase {
         for hook in Self.hooks {
             let app = launch(["-uiSeed", "appointments", "-uiRoute", "appointments"], hook: hook)
             app.tapButton("debugAppointments.upcoming")
-            XCTAssertTrue(app.staticTexts["appointment.clientName"].waitToExist(timeout: 20), name(hook))
+            XCTAssertTrue(app.buttons["appointment.clientRecordLink"].waitToExist(timeout: 20), name(hook))
             app.scrollToAndTap("appointment.rescheduleButton")
             XCTAssertTrue(app.element("reschedule.visit").waitToExist(timeout: 8), "\(name(hook)): no move")
             app.chips(prefix: "reschedule.slot.").last?.tap()
@@ -93,7 +93,7 @@ final class CommonTasksAccessibilityUITests: XCTestCase {
             app.goBack()
 
             app.tapButton("debugAppointments.missed")
-            XCTAssertTrue(app.staticTexts["appointment.clientName"].waitToExist(timeout: 20), name(hook))
+            XCTAssertTrue(app.buttons["appointment.clientRecordLink"].waitToExist(timeout: 20), name(hook))
             app.scrollToAndTap("appointment.noShowButton")
             app.tapButton("noShowMark.confirmButton")
             XCTAssertTrue(app.element("noShowMark.done").waitToExist(timeout: 10), "\(name(hook)): no-show")

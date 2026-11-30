@@ -32,13 +32,11 @@ final class AppointmentAuditUITests: XCTestCase {
             let app = XCUIApplication.launchedOnAppointments(locale: locale, largestText: largestText)
             let tag = "\(locale)\(largestText ? " AX5" : "")"
             app.tapButton("debugAppointments.upcoming")
-            XCTAssertTrue(app.staticTexts["appointment.clientName"].waitToExist(timeout: 20), "\(tag) detail")
+            XCTAssertTrue(app.buttons["appointment.clientRecordLink"].waitToExist(timeout: 20), "\(tag) detail")
             try audit(app, "\(tag) detail")
             app.swipeUp()
             try audit(app, "\(tag) detail, lower half")
 
-            try walkSheet(app, button: "appointment.beforeYouStartButton", ready: "beforeYouStart.overview",
-                          close: "beforeYouStart.closeButton", tag: "\(tag) before you start")
             try walkSheet(app, button: "appointment.messageButton", ready: "messageClient.form",
                           close: "messageClient.closeButton", tag: "\(tag) message")
             try walkSheet(app, button: "appointment.runningLateButton", ready: "runningLate.form",
@@ -56,7 +54,7 @@ final class AppointmentAuditUITests: XCTestCase {
         XCTAssertTrue(app.element(ready).waitToExist(timeout: 10), tag)
         try audit(app, tag)
         app.tapButton(close)
-        _ = app.staticTexts["appointment.clientName"].waitToExist(timeout: 5)
+        _ = app.buttons["appointment.clientRecordLink"].waitToExist(timeout: 5)
     }
 
     /// Every audit type but pixel contrast, the label sweep, the reach check and the header check, with the false
