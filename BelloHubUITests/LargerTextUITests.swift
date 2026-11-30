@@ -76,7 +76,7 @@ final class LargerTextUITests: XCTestCase {
         for locale in Self.locales {
             let app = XCUIApplication.launchedOnAppointments(locale: locale, largestText: true)
             app.tapButton("debugAppointments.upcoming")
-            XCTAssertTrue(app.staticTexts["appointment.clientName"].waitToExist(timeout: 20), "\(locale) visit")
+            XCTAssertTrue(app.buttons["appointment.clientRecordLink"].waitToExist(timeout: 20), "\(locale) visit")
             reachAfterScrolling(app, "appointment.cancelButton", "\(locale) Cancel visit")
             app.terminate()
         }

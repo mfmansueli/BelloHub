@@ -86,6 +86,11 @@ final class AppointmentViewModel {
         return data
     }
 
+    /// "Remember today": the note she left for this visit on the client's last one.
+    var rememberToday: String? {
+        AppointmentRecords(record: record, previousVisit: previousVisit).rememberToday
+    }
+
     var reminder: AppointmentReminder {
         visit.map { AppointmentReminder.make(for: $0.appointment) } ?? .notSent
     }
