@@ -38,6 +38,8 @@ final class TreatmentFlowViewModel {
 
     let request: TreatmentFlowRequest
     var path: [TreatmentFlowStep] = []
+    /// The camera, full screen over the form, for a photo of this kind; nil while it is closed.
+    var cameraKind: PhotoKind?
     var loadState = LoadState.loading
     var client: Client?
     var service: Service?
@@ -203,9 +205,6 @@ final class TreatmentFlowViewModel {
 
     var canFinalize: Bool { !isSaving && issues.isEmpty && !isLocked }
 
-    /// Where each field goes on the form.
-    var sections: VisitFormSections { VisitFormSections.split(fields, draft: draft) }
-
     // MARK: - Loading
 
     /// Reads the client, the visit, her services, the photo consent and her template; then opens the record she is
@@ -370,4 +369,11 @@ extension TreatmentFlowViewModel {
         knownServiceIDs = Set(all.map(\.id))
         return all
     }
+}
+
+// MARK: - Form layout
+
+extension TreatmentFlowViewModel {
+    /// Where each field goes on the form.
+    var sections: VisitFormSections { VisitFormSections.split(fields, draft: draft) }
 }

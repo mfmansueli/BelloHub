@@ -26,7 +26,7 @@ struct VisitPhotosSection: View {
             // sits where the photos go. They wrap onto new lines instead of scrolling sideways, so none hides.
             FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm) {
                 ForEach(viewModel.photos) { photo in tile(photo) }
-                Button { viewModel.path.append(.camera(viewModel.nextPhotoKind)) } label: {
+                Button { viewModel.cameraKind = viewModel.nextPhotoKind } label: {
                     AddTile(icon: .camera, title: "treatmentFlow.photos.take")
                 }
                 .buttonStyle(ChoicePressStyle())

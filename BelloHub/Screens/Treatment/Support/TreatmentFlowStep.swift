@@ -15,8 +15,6 @@ enum TreatmentFlowStep: Hashable, Sendable {
     case review
     /// The compact confirmation after "Finalize record".
     case saved
-    /// 5.8 Camera, for a before, an after or a progress photo.
-    case camera(PhotoKind)
     /// The finalized visit's full details.
     case record
 }
