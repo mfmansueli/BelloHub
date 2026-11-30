@@ -7,7 +7,7 @@ import Foundation
 
 /// A client of the professional (docs/05-DATA-MODEL.md). Lives only in the vault (iPhone and her iCloud). The names,
 /// phone and dates are stored in the clear so lists, search and notifications work; `importantNote`, `allergies`,
-/// `sensitivities`, `preferences`, `recurringRequests` and `stopReason` are encrypted by the repository.
+/// `sensitivities`, `preferences`, `recurringRequests`, `stopReason` and `fieldEntries` are encrypted by the repository.
 struct Client: Identifiable, Hashable, Codable, Sendable {
     let id: UUID
     var name: String
@@ -32,6 +32,10 @@ struct Client: Identifiable, Hashable, Codable, Sendable {
     var preferences: [String]
     var recurringRequests: [String]
     var stopReason: String?
+    /// Her answers to her own client-level record fields (D128, MORE-1's `RecordFieldPlace.client`): one per field,
+    /// keyed by the template field's `key` with the field's name when saved, like a visit's entries. Nil for a client
+    /// saved before client fields existed, which reads as none.
+    var fieldEntries: [RecordFieldEntry]?
 
     init(
         id: UUID = UUID(),
@@ -52,7 +56,8 @@ struct Client: Identifiable, Hashable, Codable, Sendable {
         sensitivities: [String] = [],
         preferences: [String] = [],
         recurringRequests: [String] = [],
-        stopReason: String? = nil
+        stopReason: String? = nil,
+        fieldEntries: [RecordFieldEntry]? = nil
     ) {
         self.id = id
         self.name = name
@@ -73,5 +78,6 @@ struct Client: Identifiable, Hashable, Codable, Sendable {
         self.preferences = preferences
         self.recurringRequests = recurringRequests
         self.stopReason = stopReason
+        self.fieldEntries = fieldEntries
     }
 }

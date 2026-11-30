@@ -42,6 +42,42 @@ struct ClientProfileViewModelTests {
         #expect(!model.isLoading && !model.isMissing && model.errorMessage == nil)
     }
 
+    @Test("Para ver with several things opens History with every line, new first, until she picks a chip (D128)")
+    func newFirstUntilAChip() async throws {
+        let world = try await ClientsWorld.make()
+        let ana = makeListedClient(name: "Ana Costa")
+        let model = makeModel(world, client: ana)
+        model.section = .photos
+        model.chooseFilter(.visits)
+
+        model.showNewFirst()
+        #expect(model.section == .history && model.timelineFilter == .all && model.showsNewFirst)
+        model.chooseFilter(.checkins)
+        #expect(model.timelineFilter == .checkins && !model.showsNewFirst)
+    }
+
+    @Test("A client field answer is kept on the client, and an emptied one is removed (D128)")
+    func savesAClientField() async throws {
+        let world = try await ClientsWorld.make()
+        let ana = makeListedClient(name: "Ana Costa")
+        try await world.repository.save(ana)
+        let model = makeModel(world, client: ana)
+        model.startListening()
+        defer { model.stopListening() }
+        #expect(await loaded(model))
+
+        let entry = RecordFieldEntry(key: "skin", name: "Skin type", kind: .text, value: "Oily")
+        await model.saveFieldAsync(entry)
+        #expect(await Wait.untilMain { model.snapshot?.client.fieldEntries?.first?.value == "Oily" })
+        #expect(try await world.repository.client(id: ana.id)?.fieldEntries?.map(\.key) == ["skin"])
+
+        var emptied = entry
+        emptied.value = " "
+        await model.saveFieldAsync(emptied)
+        #expect(await Wait.untilMain { model.snapshot?.client.fieldEntries?.isEmpty == true })
+        #expect(!model.fieldSaveFailed)
+    }
+
     @Test("An edit shows at once: the profile follows the client record")
     func followsTheClient() async throws {
         let world = try await ClientsWorld.make()

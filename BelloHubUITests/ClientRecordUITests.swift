@@ -31,6 +31,31 @@ final class ClientRecordUITests: XCTestCase {
         XCTAssertTrue(app.buttons["clientRecord.pending.fill.\(pendingAppointmentID)"].exists)
     }
 
+    /// D128: Documents holds Health and consents. A patch test is recorded right on the record and lands in its list;
+    /// Information opens on "What to remember", with a way in on every empty row.
+    @MainActor
+    func testDocumentsRecordAPatchTestAndInformationOpensOnWhatToRemember() {
+        let app = XCUIApplication.launchedOnSeededProfile()
+        XCTAssertTrue(app.element("clientRecord.history").waitToExist(timeout: 10))
+
+        app.showRecordSection(3)
+        let record = app.buttons["clientRecord.documents.recordPatchTest"]
+        XCTAssertTrue(app.scrollUntilExists(record))
+        app.scrollUntilHittable(record)
+        record.tap()
+        XCTAssertTrue(app.buttons["patch.saveButton"].waitToExist(timeout: 15))
+        app.typeIntoField("Calming serum", identifier: "patch.productField")
+        app.selectChip("patch.result.noReaction")
+        app.tapButton("patch.saveButton")
+        XCTAssertTrue(app.element("patch.saveButton").waitToVanish(timeout: 10))
+        let saved = app.element(withPrefix: "clientRecord.documents.patchTest.")
+        XCTAssertTrue(app.scrollUntilExists(saved), "the patch test is not on the record")
+
+        app.showRecordSection(2)
+        XCTAssertTrue(app.element("clientProfile.knowledge").waitToExist(timeout: 10))
+        XCTAssertTrue(app.buttons["clientProfile.knowledgeEditButton"].exists)
+    }
+
     @MainActor
     func testVisitDetailsShowEveryFieldAndTheChangeHistory() {
         let app = XCUIApplication.launchedOnSeededProfile()

@@ -15,6 +15,8 @@ struct ClientListEntry: Identifiable, Equatable, Sendable {
     let isDueToReturn: Bool
     /// She has not had a completed visit yet.
     let isNew: Bool
+    /// What arrived for her and she has not looked at (check-ins, health forms, answers), from the mailbox (D128).
+    var news: Set<ClientNewsItem.Kind> = []
 
     var id: UUID { client.id }
 }

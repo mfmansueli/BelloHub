@@ -51,7 +51,7 @@ struct NavigationTitleFitTests {
         "followUpQueue.title", "quickReplies.title", "aiSettings.title", "plan.title", "notificationSettings.title",
         "tags.title", "integrations.title", "team.title", "availability.title", "shareLink.title", "account.title",
         "languageRegion.title", "services.title", "addOns.title", "recordTemplate.title", "home.today.title",
-        "serviceCategories.title"
+        "serviceCategories.title", "clientRecord.fillField.title"
     ]
 
     @Test("Large titles fit at 34 pt in every localization", arguments: AppLocalization.allCases)

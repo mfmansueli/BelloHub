@@ -19,6 +19,8 @@ struct ClientsView: View {
 
     @State private var viewModel: ClientsViewModel
     @Environment(ProfileService.self) private var profile
+    /// Check-ins and health forms not looked at yet, for "To review" and the rows' badges; nil in previews.
+    @Environment(MailboxService.self) private var mailbox: MailboxService?
     /// Her booking link for the empty list's "Share your booking link" (CLI-18); nil in previews.
     @Environment(BookingSetupService.self) private var bookingSetup: BookingSetupService?
     @Environment(\.locale) private var locale
@@ -48,6 +50,7 @@ struct ClientsView: View {
                 try? await bookingSetup.load(timeZoneID: profile.profile?.timeZoneID ?? TimeZone.current.identifier)
             }
             .onChange(of: profile.tags) { viewModel.tagsChanged() }
+            .onChange(of: clientNews, initial: true) { viewModel.setNews(clientNews) }
             .alert(Text("clientProfile.call.failedTitle"), isPresented: callFailed) {
                 Button(role: .cancel) {} label: { Text("common.close") }
             } message: {
@@ -153,7 +156,7 @@ struct ClientsView: View {
                     .listRowSeparator(.hidden)
                 ClientFilterChips(
                     chips: viewModel.chips, selected: viewModel.filter, tagsByID: viewModel.tagsByID,
-                    onSelect: viewModel.select
+                    onSelect: viewModel.select, reviewCount: viewModel.reviewCount
                 )
                 .listRowInsets(EdgeInsets())
                 .listRowBackground(Color.clear)
@@ -168,6 +171,11 @@ struct ClientsView: View {
                 }
             }
             Section {
+                if viewModel.filter == .toReview {
+                    FooterNote(text: "clients.toReview.footnote", icon: .bell)
+                        .listRowBackground(Color.clear)
+                        .listRowSeparator(.hidden)
+                }
                 if viewModel.hasNoMatches {
                     noMatches
                 } else {
@@ -305,6 +313,11 @@ private extension ClientsView {
 // MARK: - Toolbar and button titles
 
 private extension ClientsView {
+    /// Who has something new she has not looked at, from the mailbox (D128).
+    var clientNews: [UUID: Set<ClientNewsItem.Kind>] {
+        ClientNews.clientsWithNews(messages: mailbox?.messages ?? [], imports: mailbox?.imports ?? [])
+    }
+
     /// Import moves into the body while the list is empty, so the bar does not repeat it; the + stays everywhere.
     @ToolbarContentBuilder
     var toolbar: some ToolbarContent {
