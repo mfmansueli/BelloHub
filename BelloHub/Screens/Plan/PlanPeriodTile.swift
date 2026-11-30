@@ -16,7 +16,7 @@ struct PlanPeriodTile: View {
     let saving: String?
     let isSelected: Bool
     var verticalPadding = Spacing.row
-    var priceFont = Typography.section
+    var priceFont = Typography.emphasis
     let identifier: String
     let action: () -> Void
 

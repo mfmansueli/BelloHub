@@ -33,13 +33,14 @@ struct FieldServicesSheet: View {
                             identifier: "recordTemplate.services.\(service.id.uuidString)") { toggle(service.id) }
                     }
                 } header: {
-                    Text(verbatim: fieldName).font(Typography.section).foregroundStyle(Palette.ink).textCase(nil)
+                    SectionHeader(title: Text(verbatim: fieldName), placement: .inline)
                 } footer: {
                     Text("recordTemplate.services.footer").font(Typography.footnote).foregroundStyle(Palette.ink2)
                 }
             }
             .listStyle(.insetGrouped)
             .scrollContentBackground(.hidden)
+            .fitsSheetToContent()
             .background(Palette.bg)
             .navigationTitle(Text("recordTemplate.services.title"))
             .navigationBarTitleDisplayMode(.inline)
@@ -56,7 +57,6 @@ struct FieldServicesSheet: View {
                 }
             }
         }
-        .presentationDetents([.medium, .large])
     }
 
     /// `isOff`: a switched-off service the field is set for (FT-03), said under its name so she knows why it is here.

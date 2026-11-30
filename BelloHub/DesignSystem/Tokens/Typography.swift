@@ -27,7 +27,11 @@ enum Typography {
 
     // MARK: DM Sans (interface)
 
+    /// A section's title: only `SectionHeader` uses it (D139a; `check-ui-patterns.py` rule 11).
     static let section = sans(20, relativeTo: .title3, weight: .semibold)
+    /// The one line of a card or a sheet that stands out at the section's size without being a header: a price in a
+    /// plan tile, the highlighted visit's service, a read-only name at the top of a sheet (D139a).
+    static let emphasis = sans(20, relativeTo: .title3, weight: .semibold)
     static let body = sans(17, relativeTo: .body)
     static let bodyStrong = sans(17, relativeTo: .body, weight: .semibold)
     static let callout = sans(16, relativeTo: .callout)
@@ -50,6 +54,11 @@ enum Typography {
     /// Type (measured against `UISegmentedControl` in `SegmentedChoiceRowTests`). Only `SegmentFitLayout` uses it,
     /// to measure whether a word fits its segment; it never draws text, so it stays outside the type scale.
     static let systemSegmentLabel = Font.system(size: 13, weight: .medium)
+    /// The same words drawn by `SegmentGrid`, the segments' second form, so both forms read alike (D139c): San
+    /// Francisco 13 pt at the default size, regular and medium when chosen, following Dynamic Type up to the size the
+    /// row allows (the system font, so Bold Text bolds it by itself).
+    static let segmentLabel = Font.system(.footnote)
+    static let segmentLabelChosen = Font.system(.footnote, weight: .medium)
 
     // MARK: Scripts without bundled glyphs
 

@@ -40,9 +40,9 @@ struct SessionExpiredSheet: View {
                 }
                 .padding(Spacing.gutter)
             }
+            .fitsSheetToContent()
             .background(Palette.bg)
         }
-        .presentationDetents([.medium, .large])
         .toastHost(inPresentation: true)
     }
 }

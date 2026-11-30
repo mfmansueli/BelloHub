@@ -128,17 +128,14 @@ struct SavedAnswerListView: View {
         Section {
             ForEach(archived, id: \.self) { answer in
                 // The name and Restore share the line only while both fit whole (ROW-1).
-                LabelValueLayout {
+                LineWithAction(action: .button(
+                    Text("personalization.restore"), identifier: "personalization.restore.\(answer)"
+                ) { Task { await viewModel.restore(answer, in: list) } }) {
                     VStack(alignment: .leading, spacing: Spacing.xxs) {
                         Text(verbatim: answer).font(Typography.body).foregroundStyle(Palette.ink)
                         Text("savedAnswers.archived.detail").font(Typography.meta).foregroundStyle(Palette.ink2)
                     }
                     .fixedSize(horizontal: false, vertical: true)
-                    Button { Task { await viewModel.restore(answer, in: list) } } label: {
-                        Text("personalization.restore")
-                    }
-                    .buttonStyle(.belloLink)
-                    .accessibilityIdentifier("personalization.restore.\(answer)")
                 }
                 .accessibilityElement(children: .combine)
                 .listRowBackground(Palette.surface)
@@ -204,9 +201,6 @@ struct SavedAnswerListView: View {
     }
 
     private func sectionTitle(_ key: LocalizedStringKey) -> some View {
-        Text(key)
-            .font(Typography.section).foregroundStyle(Palette.ink)
-            .textCase(nil)
-            .accessibilityAddTraits(.isHeader)
+        SectionHeader(title: Text(key), placement: .inline)
     }
 }

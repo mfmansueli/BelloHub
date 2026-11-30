@@ -21,6 +21,7 @@ struct BelloTextField: View {
     /// Goes on the text field itself: an identifier on the surrounding stack would overwrite its children's.
     var identifier: String?
     @FocusState private var isFocused: Bool
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     init(
         title: LocalizedStringKey, text: Binding<String>, prompt: LocalizedStringKey? = nil,
@@ -55,7 +56,8 @@ struct BelloTextField: View {
                     .font(Typography.metaStrong)
                     .foregroundStyle(Palette.ink2)
             }
-            TextField(text: $text, prompt: prompt.map { Text.prompt($0) }) { title }
+            field
+                .wrappingPrompt(prompt.map { Text($0) }, isShown: text.isEmpty)
                 .font(Typography.body)
                 .foregroundStyle(Palette.ink)
                 .focused($isFocused)
@@ -73,6 +75,23 @@ struct BelloTextField: View {
                     .foregroundStyle(Palette.coralText)
                     .accessibilityAddTraits(.updatesFrequently)
             }
+        }
+    }
+
+    /// One line, except at the accessibility sizes: there a title one line could not hold showed "…" (owner,
+    /// 2026-11-30), so the field grows to four lines (D139i); the prompt wraps whole at every size (`wrappingPrompt`).
+    /// A field there still holds one line of text: a return is taken out as she types.
+    @ViewBuilder
+    private var field: some View {
+        if dynamicTypeSize.isAccessibilitySize {
+            TextField(text: $text, prompt: Text.spokenPrompt(prompt), axis: .vertical) { title }
+                .lineLimit(1...4)
+                .padding(.vertical, Spacing.row)
+                .onChange(of: text) { _, new in
+                    if new.contains("\n") { text = new.replacingOccurrences(of: "\n", with: " ") }
+                }
+        } else {
+            TextField(text: $text, prompt: Text.spokenPrompt(prompt)) { title }
         }
     }
 

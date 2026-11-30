@@ -164,6 +164,16 @@ ficha" for the visit fields, it *scheda del trattamento* / "Campi della scheda",
 fiche", de "Felder der Akte", id *rekam*, a form called *ficha / scheda / fiche*); hi *उपचार* in any form is a `LANG-03`
 rule (§4.5).
 
+**One word for the visit (LANG-12, decided 2026-11-30).** The visit itself (the treatment done and its record: the
+Incident sheet's link, a summary, "at this visit", the visit fields) uses the word of `visitDetail.title` and nothing
+else: pt-BR/pt-PT *atendimento* (masculine: *Sem atendimento vinculado/associado*, *o primeiro atendimento*), es/es-MX
+*visita*, it *visita*, fr *visite*, de *Besuch*, tr *ziyaret*, id *kunjungan*, hi *विज़िट*, ar *الزيارة*. Never the
+booking word (pt *agendamento*/*marcação*, es *cita*, it *appuntamento*, fr *rendez-vous*, de *Termin*, tr *randevu*,
+hi *अपॉइंटमेंट*, ar *موعد*) and never *sessão/séance* (a session is one visit of a series). The English master says
+"visit" for both; the localization picks by meaning: what was booked or moved is the appointment, what was done and
+written down is the visit. A visit to come back for is the follow-up (pt-BR *retorno*). Kept on purpose: the glossary's
+badge "Primeira visita" (LANG-10) and home visit (D116).
+
 ### 4.5 Native review of every localization (2026-11-25)
 
 | Language | Address: professional / clients | Register and trade words (what a professional there really says) |
@@ -421,7 +431,7 @@ placeholder). A `KEY_RULES` rule fails on a tr value of these keys that starts w
 
 **LANG-26 (decided 2026-11-29, translator w5-left): one term for the booking request** (glossary "booking request"), on the Inbox card, the request screen, Home's row, the Alerts empty state and the push: pt-BR *pedido de agendamento*, pt-PT *pedido de marcação*, es/es-MX *solicitud de cita*, it *richiesta di prenotazione*, fr *demande de réservation*, de *Terminanfrage*, tr *randevu talebi*, id *permintaan booking*, hi *बुकिंग अनुरोध*, ar *طلب حجز* (*طلبات الحجز*). `LANG-26` rules in scripts/check-strings.py fail on the variants that had crept in (*pedido de reserva, solicitud de reserva, richiesta di appuntamento, demande de rendez-vous, randevu isteği, permintaan janji temu / pemesanan, अपॉइंटमेंट अनुरोध, طلبات مواعيد*). The client's own e-mails and pages say just *pedido / solicitud / richiesta / demande*, the same head noun.
 
-**LANG-27 (decided 2026-11-30, translator w5-appt, D127): marking a booking done.** The appointment's button is never a bare *Concluir* (in iOS it only closes a screen; the prototype's words table): pt-BR *Marcar como feito* / *Marcado como feito* / undo *Marcar como não feito*; pt-PT *Marcar como concluída* / *Marcada como concluída* / undo *Anular conclusão* (never *feita*: *fazer uma marcação* is booking it); es and es-MX undo *Marcar como no completada*, fr *Marquer comme non terminé*. pt-BR and pt-PT never use *desmarcar* for an undo: it reads as cancelling the appointment. en *Mark as completed* / *Marked as completed* (the glossary's "Mark as"; *Done* closes screens). The status chip keeps *Concluído* / *Concluída*.
+**LANG-27 (decided 2026-11-30, translator w5-appt, D127): marking a booking done.** The appointment's button is never a bare *Concluir* (in iOS it only closes a screen; the prototype's words table): pt-BR *Marcar como concluído* / *Marcado como concluído* / undo *Marcar como não concluído* (D135a, owner 2026-11-30, replacing the prototype's *feito*); pt-PT *Marcar como concluída* / *Marcada como concluída* / undo *Anular conclusão* (never *feita*: *fazer uma marcação* is booking it); es and es-MX undo *Marcar como no completada*, fr *Marquer comme non terminé*. pt-BR and pt-PT never use *desmarcar* for an undo: it reads as cancelling the appointment. en *Mark as completed* / *Marked as completed* (the glossary's "Mark as"; *Done* closes screens). The status chip keeps *Concluído* / *Concluída*. **D135a:** in pt-BR (and pt-PT) the completion state of an appointment or of a plan session is always *concluído/concluída* (*Sessões já concluídas*, *3 de 6 concluídas*, chip *Concluída*), never *feito/feita*; *feito* stays only where it means done in general or booked (*O que foi feito*, *agendamentos já feitos*).
 
 **LANG-28 (decided 2026-11-30, translator w5-appt): de the health form is the *Anamnesebogen*** (13 letters, the word German Kosmetikstudios print on their own form and clients know from any practice), not *Gesundheitsfragebogen* (21), which broke letter by letter at accessibility3 (LANG-25) in preVisit.form.none and appointment.sendHealthForm; first applied to those two keys, to become the glossary term (health form) and replace every other de use.
 

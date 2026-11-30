@@ -4496,7 +4496,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Os clientes deixam de o poder adicionar. As visitas passadas não mudam."
+            "value" : "Os clientes deixam de o poder adicionar. Os atendimentos passados não mudam."
           }
         },
         "tr" : {
@@ -7850,7 +7850,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Schreibt eine kurze Zusammenfassung des Termins zum Prüfen"
+            "value" : "Schreibt eine kurze Zusammenfassung des Besuchs zum Prüfen"
           }
         },
         "en" : {
@@ -7886,7 +7886,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rédige un court résumé de la séance à vérifier"
+            "value" : "Rédige un court résumé de la visite à vérifier"
           }
         },
         "hi" : {
@@ -7916,7 +7916,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Escreve um breve resumo da visita para confirmar"
+            "value" : "Escreve um breve resumo do atendimento para confirmar"
           }
         },
         "tr" : {
@@ -13868,7 +13868,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Notícias depois da visita"
+            "value" : "Notícias depois do atendimento"
           }
         },
         "tr" : {
@@ -20810,7 +20810,7 @@
       }
     },
     "appointment.action.complete" : {
-      "comment" : "Button on the appointment screen: she marks the booking as done (it never finalizes the visit record). The words table of the approved prototype: pt-BR Marcar como feito, never a bare Concluir, which only closes a screen (D127).",
+      "comment" : "Button on the appointment screen: she marks the booking as completed (it never finalizes the visit record). pt-BR Marcar como concluído, never feito (D135a) and never a bare Concluir, which only closes a screen (D127); pt-PT concluída, matching the chip Concluída.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -20882,7 +20882,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Marcar como feito"
+            "value" : "Marcar como concluído"
           }
         },
         "pt-PT" : {
@@ -21350,7 +21350,7 @@
       }
     },
     "appointment.action.undoComplete" : {
-      "comment" : "Visit detail: link shown for 15 minutes after she marked the visit completed, in case it was a mistaken tap. Puts the visit back to booked (or confirmed); a record she wrote stays.",
+      "comment" : "Visit detail: link shown for 15 minutes after she marked the visit completed, in case it was a mistaken tap. Puts the visit back to booked (or confirmed); a record she wrote stays. pt-BR Marcar como não concluído, never feito (D135a); pt-PT Anular conclusão; never desmarcar (cancelling).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -21422,7 +21422,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Marcar como não feito"
+            "value" : "Marcar como não concluído"
           }
         },
         "pt-PT" : {
@@ -24842,7 +24842,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@: todas as sessões feitas"
+            "value" : "%@: todas as sessões concluídas"
           }
         },
         "pt-PT" : {
@@ -66319,92 +66319,92 @@
         }
       }
     },
-    "changeConfirm.reason.prompt" : {
-      "comment" : "Placeholder of the Reason field (changeConfirm.reason) in a correction sheet: says the field is optional and what goes in it. Short, at most about 28 characters in English; must not repeat the label's word.",
+    "changeConfirm.reason.why" : {
+      "comment" : "Correction sheet for a locked visit record, addressed to the professional (pt-BR você, pt-PT without você, es/es-MX tú, it tu, fr vous, de du, tr siz, id kamu, hi आप, ar neutral §4.1). Placeholder inside the Reason field (changeConfirm.reason): what goes in it. The reason is REQUIRED here, so never say optional; quick-reason chips under the field fill it. Must not repeat the label's word. At most about 28 characters in English.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اختياري: لماذا تغيّر"
+            "value" : "لماذا تغيّر"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Optional: warum es sich geändert hat"
+            "value" : "Warum es sich geändert hat"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Optional: why it changed"
+            "value" : "Why it changed"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Optional: why it changed"
+            "value" : "Why it changed"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Opcional: por qué ha cambiado"
+            "value" : "Por qué ha cambiado"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Opcional: por qué cambió"
+            "value" : "Por qué cambió"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Opcional: por qué cambió"
+            "value" : "Por qué cambió"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Facultatif : pourquoi ce changement"
+            "value" : "Pourquoi ce changement"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "वैकल्पिक: यह क्यों बदला"
+            "value" : "यह क्यों बदला"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Opsional: mengapa berubah"
+            "value" : "Mengapa berubah"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Facoltativo: perché è cambiato"
+            "value" : "Perché è cambiato"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Opcional: por que mudou"
+            "value" : "Por que mudou"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Opcional: porque mudou"
+            "value" : "Porque mudou"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "İsteğe bağlı: değişikliğin nedeni"
+            "value" : "Değişikliğin nedeni"
           }
         }
       }
@@ -68108,7 +68108,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Visitas, registos, fotografias, fichas de saúde e notas são apagados deste iPhone e do seu iCloud, e o servidor de marcações também esquece esta pessoa. Não é possível anular. Exporte primeiro se foi pedida uma cópia."
+            "value" : "Atendimentos, registos, fotografias, fichas de saúde e notas são apagados deste iPhone e do seu iCloud, e o servidor de marcações também esquece esta pessoa. Não é possível anular. Exporte primeiro se foi pedida uma cópia."
           }
         },
         "tr" : {
@@ -76400,7 +76400,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Visitas, registos, fotografias e notas dos dois perfis são reunidos. Não é possível anular."
+            "value" : "Atendimentos, registos, fotografias e notas dos dois perfis são reunidos. Não é possível anular."
           }
         },
         "tr" : {
@@ -81446,13 +81446,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Visitas"
+            "value" : "Atendimentos"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Visitas"
+            "value" : "Atendimentos"
           }
         },
         "tr" : {
@@ -82076,13 +82076,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Última visita"
+            "value" : "Último atendimento"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Última visita"
+            "value" : "Último atendimento"
           }
         },
         "tr" : {
@@ -83246,13 +83246,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Todas as %lld sessões feitas"
+            "value" : "Todas as %lld sessões concluídas"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Todas as %lld sessões feitas"
+            "value" : "Todas as %lld sessões concluídas"
           }
         },
         "tr" : {
@@ -83606,13 +83606,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ · %2$lld de %3$lld feitas"
+            "value" : "%1$@ · %2$lld de %3$lld concluídas"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ · %2$lld de %3$lld feitas"
+            "value" : "%1$@ · %2$lld de %3$lld concluídas"
           }
         },
         "tr" : {
@@ -87572,7 +87572,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Notícias depois das visitas"
+            "value" : "Notícias depois dos atendimentos"
           }
         },
         "tr" : {
@@ -90369,6 +90369,96 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Randevu bağlantısını gönder"
+          }
+        }
+      }
+    },
+    "clientRecord.next.suggestedReturn" : {
+      "comment" : "Small line under the client record's buttons Book next visit / Register visit: the date by which the client should come back, from the 'Come back in N weeks' she chose at the last visit or the service's return interval. A suggestion, never a verdict. %@ formatted date (\"Dec 10, 2026\").",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "العودة المقترحة بحلول %@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vorgeschlagener Folgetermin bis %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suggested return by %@"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Suggested return by %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Próxima visita sugerida antes del %@"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Regreso sugerido antes del %@"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Regreso sugerido antes del %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Retour suggéré d'ici le %@"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ तक दोबारा आने का सुझाव"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Disarankan kembali paling lambat %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ritorno suggerito entro il %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Retorno sugerido até %@"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Próxima visita sugerida até %@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Önerilen dönüş: %@ tarihine kadar"
           }
         }
       }
@@ -109274,13 +109364,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Última visita"
+            "value" : "Último atendimento"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Última visita"
+            "value" : "Último atendimento"
           }
         },
         "tr" : {
@@ -112064,13 +112154,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Visitas"
+            "value" : "Atendimentos"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Visitas"
+            "value" : "Atendimentos"
           }
         },
         "tr" : {
@@ -116048,13 +116138,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "مُلئت خلال موعد."
+            "value" : "مُلئت خلال زيارة."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bei einem Termin ausgefüllt."
+            "value" : "Bei einem Besuch ausgefüllt."
           }
         },
         "en" : {
@@ -116072,31 +116162,31 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rellenada en una cita."
+            "value" : "Rellenada en una visita."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Llenada en una cita."
+            "value" : "Llenada en una visita."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Llenada en una cita."
+            "value" : "Llenada en una visita."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Remplie lors d'un rendez-vous."
+            "value" : "Remplie lors d'une visite."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "एक अपॉइंटमेंट में भरा गया।"
+            "value" : "एक विज़िट में भरा गया।"
           }
         },
         "id" : {
@@ -116108,7 +116198,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Compilata durante un appuntamento."
+            "value" : "Compilata durante una visita."
           }
         },
         "pt-BR" : {
@@ -116120,13 +116210,13 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Preenchida numa sessão."
+            "value" : "Preenchida num atendimento."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bir randevuda dolduruldu."
+            "value" : "Bir ziyarette dolduruldu."
           }
         }
       }
@@ -117014,13 +117104,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$lld de %2$lld sessões feitas · a cada %3$@"
+            "value" : "%1$lld de %2$lld sessões concluídas · a cada %3$@"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$lld de %2$lld sessões feitas · a cada %3$@"
+            "value" : "%1$lld de %2$lld sessões concluídas · a cada %3$@"
           }
         },
         "tr" : {
@@ -132050,7 +132140,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ex.: Falar sobre isto na próxima visita. Só visível para si."
+            "value" : "Ex.: Falar sobre isto no próximo atendimento. Só visível para si."
           }
         },
         "tr" : {
@@ -147464,7 +147554,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Os clientes respondem antes da primeira visita."
+            "value" : "Os clientes respondem antes do primeiro atendimento."
           }
         },
         "tr" : {
@@ -149636,7 +149726,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Antes da primeira visita"
+            "value" : "Antes do primeiro atendimento"
           }
         },
         "tr" : {
@@ -160274,7 +160364,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Abra o perfil do cliente, toque em Editar e depois em Eliminar dados (antes, em Exportar dados, se ele quiser uma cópia). Visitas, registos, fotografias, fichas de saúde e notas são apagados deste iPhone, do seu iCloud e do servidor de marcações."
+            "value" : "Abra o perfil do cliente, toque em Editar e depois em Eliminar dados (antes, em Exportar dados, se ele quiser uma cópia). Atendimentos, registos, fotografias, fichas de saúde e notas são apagados deste iPhone, do seu iCloud e do servidor de marcações."
           }
         },
         "tr" : {
@@ -174806,13 +174896,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nomes e telefones bastam. A ficha cresce a cada visita."
+            "value" : "Só nome e telefone. A ficha cresce a cada atendimento."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nomes e telefones bastam. A ficha cresce a cada visita."
+            "value" : "Só nome e telefone. A ficha cresce a cada atendimento."
           }
         },
         "tr" : {
@@ -178952,13 +179042,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Agendar uma visita de verificação"
+            "value" : "Agendar um retorno"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Marcar uma visita de verificação"
+            "value" : "Marcar um atendimento de controlo"
           }
         },
         "tr" : {
@@ -180062,7 +180152,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Termin"
+            "value" : "Besuch"
           }
         },
         "en" : {
@@ -180122,13 +180212,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Visita"
+            "value" : "Atendimento"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Visita"
+            "value" : "Atendimento"
           }
         },
         "tr" : {
@@ -180152,7 +180242,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Keinem Termin zugeordnet"
+            "value" : "Keinem Besuch zugeordnet"
           }
         },
         "en" : {
@@ -180212,13 +180302,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sem visita vinculada"
+            "value" : "Sem atendimento vinculado"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sem visita associada"
+            "value" : "Sem atendimento associado"
           }
         },
         "tr" : {
@@ -208730,7 +208820,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pedidos que esperam a sua resposta, alterações e tudo sobre as visitas de hoje chegam-lhe sempre."
+            "value" : "Pedidos que esperam a sua resposta, alterações e tudo sobre os atendimentos de hoje chegam-lhe sempre."
           }
         },
         "tr" : {
@@ -210080,7 +210170,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lembretes e resumos esperam pelo fim do horário de silêncio. Alertas da sua página, fichas de saúde e notícias dos clientes chegam sem som; um cliente atrasado e as visitas de hoje continuam a tocar. Para silenciar tudo, use um modo de Foco."
+            "value" : "Lembretes e resumos esperam pelo fim do horário de silêncio. Alertas da sua página, fichas de saúde e notícias dos clientes chegam sem som; um cliente atrasado e os atendimentos de hoje continuam a tocar. Para silenciar tudo, use um modo de Foco."
           }
         },
         "tr" : {
@@ -210260,7 +210350,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "À noite, quando uma visita ainda não tem registo"
+            "value" : "À noite, quando um atendimento ainda não tem registo"
           }
         },
         "tr" : {
@@ -215384,13 +215474,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Antes da primeira visita"
+            "value" : "Antes do primeiro atendimento"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Antes da primeira visita"
+            "value" : "Antes do primeiro atendimento"
           }
         },
         "tr" : {
@@ -220700,7 +220790,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Visita após visita"
+            "value" : "Atendimento após atendimento"
           }
         },
         "tr" : {
@@ -221324,13 +221414,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "6ª visita"
+            "value" : "6º atendimento"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "6.ª visita"
+            "value" : "6.º atendimento"
           }
         },
         "tr" : {
@@ -223317,6 +223407,96 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Aramak veya oluşturmak için yazın"
+          }
+        }
+      }
+    },
+    "optionChips.deleteFromList" : {
+      "comment" : "Destructive item of the long-press menu (and VoiceOver action) on one option chip from her saved answers (a word in 'What to remember', a visit field). Removes the word from her list only; past records keep it (the confirmation dialog says so). Sits next to Rename (personalization.rename). Menu-item length.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "حذف من القائمة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aus der Liste löschen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete from list"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Delete from list"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Eliminar de la lista"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Eliminar de la lista"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Eliminar de la lista"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Supprimer de la liste"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "सूची से हटाएँ"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hapus dari daftar"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Elimina dall'elenco"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Excluir da lista"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Eliminar da lista"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Listeden sil"
           }
         }
       }
@@ -251738,7 +251918,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Um cliente deu notícias depois da visita."
+            "value" : "Um cliente deu notícias depois do atendimento."
           }
         },
         "tr" : {
@@ -259958,7 +260138,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Termin"
+            "value" : "Besuch"
           }
         },
         "en" : {
@@ -260018,13 +260198,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Visita"
+            "value" : "Atendimento"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Visita"
+            "value" : "Atendimento"
           }
         },
         "tr" : {
@@ -268154,7 +268334,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bei neuen Terminen erscheint sie nicht mehr; gespeicherte Einträge bleiben, wie sie sind."
+            "value" : "Bei neuen Besuchen erscheint sie nicht mehr; gespeicherte Einträge bleiben, wie sie sind."
           }
         },
         "en" : {
@@ -268172,25 +268352,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ya no aparecerá en las próximas citas; los registros guardados no cambian."
+            "value" : "Ya no aparecerá en las próximas visitas; los registros guardados no cambian."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ya no aparecerá en las próximas citas; los registros guardados no cambian."
+            "value" : "Ya no aparecerá en las próximas visitas; los registros guardados no cambian."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ya no aparecerá en las próximas citas; los registros guardados no cambian."
+            "value" : "Ya no aparecerá en las próximas visitas; los registros guardados no cambian."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Les prochains rendez-vous ne la proposeront plus ; les fiches de soin enregistrées ne changent pas."
+            "value" : "Les prochaines visites ne la proposeront plus ; les fiches de soin enregistrées ne changent pas."
           }
         },
         "hi" : {
@@ -269072,19 +269252,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se pide solo en citas de estos servicios. Los registros guardados no cambian."
+            "value" : "Se pide solo en visitas de estos servicios. Los registros guardados no cambian."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se pide solo en citas de estos servicios. Los registros guardados no cambian."
+            "value" : "Se pide solo en visitas de estos servicios. Los registros guardados no cambian."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se pide solo en citas de estos servicios. Los registros guardados no cambian."
+            "value" : "Se pide solo en visitas de estos servicios. Los registros guardados no cambian."
           }
         },
         "fr" : {
@@ -292052,13 +292232,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Teste de alergia antes da primeira visita"
+            "value" : "Teste de alergia antes do primeiro atendimento"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Teste de alergia antes da primeira visita"
+            "value" : "Teste de alergia antes do primeiro atendimento"
           }
         },
         "tr" : {
@@ -294662,13 +294842,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Todas as sessões foram feitas"
+            "value" : "Todas as sessões foram concluídas"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Todas as sessões estão feitas"
+            "value" : "Todas as sessões estão concluídas"
           }
         },
         "tr" : {
@@ -294752,13 +294932,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sessões já feitas"
+            "value" : "Sessões já concluídas"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sessões já feitas"
+            "value" : "Sessões já concluídas"
           }
         },
         "tr" : {
@@ -294842,13 +295022,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Feitas antes de você criar o plano aqui."
+            "value" : "Concluídas antes de você criar o plano aqui."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Feitas antes de criar o plano aqui."
+            "value" : "Concluídas antes de criar o plano aqui."
           }
         },
         "tr" : {
@@ -295208,7 +295388,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Não aparece em Para contactar nem ao marcar ou registar uma visita. As visitas dele ficam como estão."
+            "value" : "Não aparece em Para contactar nem ao marcar ou registar um atendimento. Os atendimentos dele ficam como estão."
           }
         },
         "tr" : {
@@ -296642,13 +296822,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$lld de %2$lld feitas"
+            "value" : "%1$lld de %2$lld concluídas"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$lld de %2$lld feitas"
+            "value" : "%1$lld de %2$lld concluídas"
           }
         },
         "tr" : {
@@ -297812,13 +297992,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Feita"
+            "value" : "Concluída"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Feita"
+            "value" : "Concluída"
           }
         },
         "tr" : {
@@ -298358,7 +298538,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sai de Para contactar e deixa de aparecer ao marcar ou registar uma visita. As visitas ficam, e pode retomá-lo quando quiser."
+            "value" : "Sai de Para contactar e deixa de aparecer ao marcar ou registar um atendimento. Os atendimentos ficam, e pode retomá-lo quando quiser."
           }
         },
         "tr" : {
@@ -324884,7 +325064,7 @@
       }
     },
     "toast.visit.markedCompleted" : {
-      "comment" : "VoiceOver only (and the Saved step): the visit was marked completed; the screen shows it in place. Same verb as the button appointment.action.complete.",
+      "comment" : "VoiceOver only (and the Saved step): the visit was marked completed; the screen shows it in place. Same verb as the button appointment.action.complete. pt-BR concluído, never feito (D135a); pt-PT concluída, matching the chip Concluída.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -324956,7 +325136,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Marcado como feito"
+            "value" : "Marcado como concluído"
           }
         },
         "pt-PT" : {
@@ -328406,13 +328586,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يُحفظ في السجل الخاص بهذا الموعد."
+            "value" : "يُحفظ في السجل الخاص بهذه الزيارة."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bleibt im privaten Eintrag dieses Termins."
+            "value" : "Bleibt im privaten Eintrag dieses Besuchs."
           }
         },
         "en" : {
@@ -328430,31 +328610,31 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se guarda en el registro privado de esta cita."
+            "value" : "Se guarda en el registro privado de esta visita."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se guarda en el registro privado de esta cita."
+            "value" : "Se guarda en el registro privado de esta visita."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se guarda en el registro privado de esta cita."
+            "value" : "Se guarda en el registro privado de esta visita."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Reste dans la fiche privée de ce rendez-vous."
+            "value" : "Reste dans la fiche privée de cette visite."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "इस अपॉइंटमेंट के निजी रिकॉर्ड में रहता है।"
+            "value" : "इस विज़िट के निजी रिकॉर्ड में रहता है।"
           }
         },
         "id" : {
@@ -328466,7 +328646,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Resta nella scheda trattamento privata di questo appuntamento."
+            "value" : "Resta nella scheda trattamento privata di questa visita."
           }
         },
         "pt-BR" : {
@@ -328484,7 +328664,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bu randevunun özel kaydında kalır."
+            "value" : "Bu ziyaretin özel kaydında kalır."
           }
         }
       }
@@ -338024,13 +338204,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Escreva o registro desta visita"
+            "value" : "Escreva o registro deste atendimento"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Escreva o registo desta visita"
+            "value" : "Escreva o registo deste atendimento"
           }
         },
         "tr" : {
@@ -341288,13 +341468,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تم تسجيل تفاعل في هذا الموعد."
+            "value" : "تم تسجيل تفاعل في هذه الزيارة."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Du hast bei diesem Termin eine Reaktion festgehalten."
+            "value" : "Du hast bei diesem Besuch eine Reaktion festgehalten."
           }
         },
         "en" : {
@@ -341312,31 +341492,31 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Has anotado una reacción en esta cita."
+            "value" : "Has anotado una reacción en esta visita."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Anotaste una reacción en esta cita."
+            "value" : "Anotaste una reacción en esta visita."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Anotaste una reacción en esta cita."
+            "value" : "Anotaste una reacción en esta visita."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vous avez noté une réaction lors de ce rendez-vous."
+            "value" : "Vous avez noté une réaction lors de cette visite."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपने इस अपॉइंटमेंट में एक प्रतिक्रिया दर्ज की है।"
+            "value" : "आपने इस विज़िट में एक प्रतिक्रिया दर्ज की है।"
           }
         },
         "id" : {
@@ -341348,7 +341528,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hai annotato una reazione in questo appuntamento."
+            "value" : "Hai annotato una reazione in questa visita."
           }
         },
         "pt-BR" : {
@@ -341360,13 +341540,13 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Registou uma reação nesta sessão."
+            "value" : "Registou uma reação neste atendimento."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bu randevuda bir reaksiyon not ettiniz."
+            "value" : "Bu ziyarette bir reaksiyon not ettiniz."
           }
         }
       }
@@ -342811,6 +342991,96 @@
         }
       }
     },
+    "visitDetail.afterVisit" : {
+      "comment" : "Visit details screen, addressed to the professional. Section header over the reactions she logged for this visit and a \"Log a reaction\" row (visitDetail.incidents.add). Names the time after the visit, never a clinical judgement. Short: about 20 Latin characters.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "بعد الزيارة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nach dem Besuch"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "After the visit"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "After the visit"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Después de la visita"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Después de la visita"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Después de la visita"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Après la visite"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "विज़िट के बाद"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Setelah kunjungan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dopo la visita"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Depois do atendimento"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Depois do atendimento"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ziyaretten sonra"
+          }
+        }
+      }
+    },
     "visitDetail.complete" : {
       "comment" : "Visit details: button that completes or corrects the record (on a locked record it adds a correction with its reason)",
       "extractionState" : "manual",
@@ -343981,96 +344251,6 @@
         }
       }
     },
-    "visitDetail.incidents" : {
-      "comment" : "Visit details: incidents section title",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "التفاعلات"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Reaktionen"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Reactions"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Reactions"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Reacciones"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Reacciones"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Reacciones"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Réactions"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "प्रतिक्रियाएँ"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Reaksi"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Reazioni"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Reações"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Reações"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Reaksiyonlar"
-          }
-        }
-      }
-    },
     "visitDetail.incidents.add" : {
       "comment" : "Visit details: chip that notes an incident tied to this visit",
       "extractionState" : "manual",
@@ -344157,96 +344337,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Reaksiyon kaydet"
-          }
-        }
-      }
-    },
-    "visitDetail.incidents.empty" : {
-      "comment" : "Visit details: no incident tied to this visit",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "لا توجد تفاعلات مسجلة لهذه الزيارة."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Zu diesem Besuch ist keine Reaktion festgehalten."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No reaction logged for this visit."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "No reaction logged for this visit."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "No hay reacciones anotadas en esta visita."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "No hay reacciones anotadas en esta visita."
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "No hay reacciones anotadas en esta visita."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Aucune réaction notée pour cette visite."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "इस विज़िट के लिए कोई प्रतिक्रिया दर्ज नहीं।"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tidak ada reaksi yang dicatat untuk kunjungan ini."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Nessuna reazione annotata per questa visita."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Nenhuma reação anotada neste atendimento."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Nenhuma reação registada neste atendimento."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Bu ziyaret için kaydedilmiş reaksiyon yok."
           }
         }
       }
@@ -346051,96 +346141,6 @@
         }
       }
     },
-    "visitForm.autosave.idle" : {
-      "comment" : "Visit form status line before anything is written",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "يُحفظ كمسودة أثناء الكتابة"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Wird beim Schreiben als Entwurf gespeichert"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Saved as a draft as you write"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Saved as a draft as you write"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Se guarda como borrador mientras escribes"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Se guarda como borrador mientras escribes"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Se guarda como borrador mientras escribes"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Enregistré en brouillon pendant la saisie"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "लिखते समय ड्राफ़्ट के रूप में सहेजा जाता है"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tersimpan sebagai draf saat kamu menulis"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Salvato come bozza mentre scrivi"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Salvo como rascunho enquanto você escreve"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Guardado como rascunho enquanto escreve"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Yazarken taslak olarak kaydedilir"
-          }
-        }
-      }
-    },
     "visitForm.autosave.savedDraft" : {
       "comment" : "Visit form status line; %@ is a time such as 14:32",
       "extractionState" : "manual",
@@ -346227,6 +346227,96 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Taslak %@ itibarıyla kaydedildi"
+          }
+        }
+      }
+    },
+    "visitForm.autosave.savedDraftEarlier" : {
+      "comment" : "Register visit form (VISIT-1), addressed to the professional (pt-BR você, pt-PT without você, es/es-MX tú, it tu, fr vous, de du, tr siz, id kamu, hi आप, ar neutral §4.1; nothing agrees in gender with her or the client). Level-1 status line after a check-mark icon at the top of the visit form, when she reopens a draft saved earlier: the vault keeps no time of the last edit, so no time is shown. Same words as visitForm.autosave.savedDraft without the time. About 20 Latin characters.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "حُفظت المسودة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Entwurf gespeichert"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Draft saved"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Draft saved"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Borrador guardado"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Borrador guardado"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Borrador guardado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Brouillon enregistré"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ड्राफ़्ट सहेजा गया"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Draf disimpan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bozza salvata"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rascunho salvo"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rascunho guardado"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Taslak kaydedildi"
           }
         }
       }
@@ -348391,92 +348481,92 @@
         }
       }
     },
-    "visitForm.next.markDone.detail" : {
-      "comment" : "Register visit form (VISIT-1), addressed to the professional (pt-BR você, pt-PT without você, es/es-MX tú, it tu, fr vous, de du, tr siz, id kamu, hi आप, ar neutral §4.1; nothing agrees in gender with her or the client). (arg: time) Subtitle under \"Mark as done\" on the saved screen: which appointment gets marked done. Same words as visitForm.when.booking, capitalized. Keep %@.",
+    "visitForm.next.markDone.title" : {
+      "comment" : "Register visit form (VISIT-1), addressed to the professional (pt-BR você, pt-PT without você, es/es-MX tú, it tu, fr vous, de du, tr siz, id kamu, hi आप, ar neutral §4.1; nothing agrees in gender with her or the client). (arg: time, like 16:00 or 4:00 PM) Row title under Next steps on the saved screen after she finalizes the visit record: tapping it marks that booking as completed (it does not touch the record). Same words as appointment.action.complete and visitForm.when.booking. pt-BR concluído, never feito (D135a); pt-PT assinalar … concluída, never marcar a marcação. May wrap to 2 lines. Keep %@.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "موعد الساعة %@"
+            "value" : "تمييز موعد الساعة %@ كمكتمل"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Termin um %@"
+            "value" : "Termin um %@ als abgeschlossen markieren"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Appointment at %@"
+            "value" : "Mark the %@ appointment as completed"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Appointment at %@"
+            "value" : "Mark the %@ appointment as completed"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cita de las %@"
+            "value" : "Marcar la cita de las %@ como completada"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cita de las %@"
+            "value" : "Marcar la cita de las %@ como completada"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cita de las %@"
+            "value" : "Marcar la cita de las %@ como completada"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rendez-vous de %@"
+            "value" : "Marquer le rendez-vous de %@ comme terminé"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ की अपॉइंटमेंट"
+            "value" : "%@ की अपॉइंटमेंट को पूरा हुआ के रूप में चिह्नित करें"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Janji temu pukul %@"
+            "value" : "Tandai janji temu pukul %@ selesai"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Appuntamento delle %@"
+            "value" : "Segna l’appuntamento delle %@ come completato"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Agendamento das %@"
+            "value" : "Marcar o agendamento das %@ como concluído"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Marcação das %@"
+            "value" : "Assinalar a marcação das %@ como concluída"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ randevusu"
+            "value" : "%@ randevusunu tamamlandı olarak işaretle"
           }
         }
       }

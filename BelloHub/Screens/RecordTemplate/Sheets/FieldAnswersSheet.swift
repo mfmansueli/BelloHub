@@ -72,7 +72,7 @@ struct FieldAnswersSheet: View {
                             .accessibilityIdentifier("recordTemplate.answers.empty")
                     }
                 } header: {
-                    Text(verbatim: fieldName).font(Typography.section).foregroundStyle(Palette.ink).textCase(nil)
+                    SectionHeader(title: Text(verbatim: fieldName), placement: .inline)
                 } footer: {
                     Text("recordTemplate.answers.footer").font(Typography.footnote).foregroundStyle(Palette.ink2)
                 }
@@ -91,6 +91,7 @@ struct FieldAnswersSheet: View {
             }
             .listStyle(.insetGrouped)
             .scrollContentBackground(.hidden)
+            .fitsSheetToContent()
             .background(Palette.bg)
             .navigationTitle(Text("recordTemplate.answers.title"))
             .navigationBarTitleDisplayMode(.inline)
@@ -120,7 +121,6 @@ struct FieldAnswersSheet: View {
                 }
             }
         }
-        .presentationDetents([.medium, .large])
         .interactiveDismissDisabled(hasChanges)
     }
 }

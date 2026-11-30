@@ -86,7 +86,7 @@ struct VisitFormStepView: View {
             important: viewModel.client.map { ImportantToKnow($0) }
                 ?? ImportantToKnow(allergies: [], sensitivities: [], note: nil),
             style: .card, onOpen: viewModel.client == nil ? nil : { showsRecord = true },
-            identifier: "visitForm.client"
+            identifier: "visitForm.client", showsImportantCard: true
         )
         .belloSheet(isPresented: $showsRecord) {
             NavigationStack {
@@ -123,6 +123,7 @@ struct VisitFormStepView: View {
     private var notices: some View {
         VisitAutosaveStatus(
             state: viewModel.autosave, isFinalized: viewModel.isFinalized,
+            hasStoredDraft: viewModel.savedRecord?.isDraft == true,
             formatters: viewModel.phoneClock, onRetry: { viewModel.retryAutosave() }
         )
         if viewModel.showsValidation, !viewModel.missingFieldNames.isEmpty, !viewModel.isFinalized {
@@ -277,12 +278,7 @@ extension VisitFormStepView {
         _ title: LocalizedStringKey, identifier: String, @ViewBuilder content: () -> Content
     ) -> some View {
         VStack(alignment: .leading, spacing: Spacing.lg) {
-            Text(title)
-                .font(Typography.section)
-                .foregroundStyle(Palette.ink)
-                .fixedSize(horizontal: false, vertical: true)
-                .accessibilityAddTraits(.isHeader)
-                .accessibilityIdentifier(identifier)
+            SectionHeader(title: Text(title), placement: .inline, identifier: identifier)
             content()
         }
         .padding(.top, Spacing.sm)

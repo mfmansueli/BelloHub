@@ -18,22 +18,41 @@ struct ToggleRow: View {
     /// The same for the line under it (the patch-test hours on the service form, AUD-2).
     var spokenSubtitle: String?
 
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
     var body: some View {
-        Toggle(isOn: $isOn) {
-            VStack(alignment: .leading, spacing: Spacing.xxs) {
-                titleText
-                    .font(isOn ? Typography.bodyStrong : Typography.body)
-                    .foregroundStyle(Palette.ink)
-                if let subtitle {
-                    subtitleText(subtitle).font(Typography.meta).foregroundStyle(Palette.ink2)
-                }
-            }
-        }
-        .tint(Palette.sage)
+        arranged
+            .tint(Palette.sage)
         .padding(.horizontal, Spacing.md)
         .padding(.vertical, Spacing.sm)
         .frame(minHeight: 52)
         .accessibilityIdentifier(identifier ?? "")
+    }
+
+    /// At the accessibility sizes the switch goes under the words, so a long title never breaks inside a word beside
+    /// it (D139m); the switch keeps the words as its label for VoiceOver.
+    @ViewBuilder
+    private var arranged: some View {
+        if dynamicTypeSize.isAccessibilitySize {
+            VStack(alignment: .leading, spacing: Spacing.sm) {
+                words.accessibilityHidden(true)
+                Toggle(isOn: $isOn) { words }.labelsHidden()
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        } else {
+            Toggle(isOn: $isOn) { words }
+        }
+    }
+
+    private var words: some View {
+        VStack(alignment: .leading, spacing: Spacing.xxs) {
+            titleText
+                .font(isOn ? Typography.bodyStrong : Typography.body)
+                .foregroundStyle(Palette.ink)
+            if let subtitle {
+                subtitleText(subtitle).font(Typography.meta).foregroundStyle(Palette.ink2)
+            }
+        }
     }
 
     private var titleText: Text {

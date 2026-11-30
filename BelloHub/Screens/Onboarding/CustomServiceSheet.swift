@@ -50,11 +50,12 @@ struct CustomServiceSheet: View {
     private var fields: some View {
         ListCard(dividerInset: Spacing.md) {
             fieldRow("onb.service.name") {
-                TextField(text: $service.name, prompt: .prompt("onb.service.name")) { Text("onb.service.name") }
+                // The row already names it: the field shows no prompt (D139j).
+                TextField(text: $service.name, prompt: Text(verbatim: "")) { Text("onb.service.name") }
                     .accessibilityIdentifier("customService.nameField")
             }
             fieldRow("onb.service.category") {
-                TextField(text: $service.category, prompt: .prompt("onb.service.category")) {
+                TextField(text: $service.category, prompt: Text(verbatim: "")) {
                     Text("onb.service.category")
                 }
                     .accessibilityIdentifier("customService.categoryField")

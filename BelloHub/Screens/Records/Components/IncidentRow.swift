@@ -42,12 +42,7 @@ struct IncidentRow: View {
 
     private var summary: some View {
         VStack(alignment: .leading, spacing: Spacing.xs) {
-            // The time and the severity share the line only while both fit whole (ROW-1).
-            LabelValueLayout(spacing: Spacing.row, lineSpacing: Spacing.xs) {
-                Text(verbatim: formatters.dateTime(incident.occurredAt))
-                    .font(Typography.footnote).foregroundStyle(Palette.ink2)
-                    .multilineTextAlignment(.leading)
-                    .fixedSize(horizontal: false, vertical: true)
+            CardMetaLine(text: Text(verbatim: formatters.dateTime(incident.occurredAt))) {
                 IncidentSeverityChip(severity: incident.severity)
             }
             if let symptoms = incident.symptoms {

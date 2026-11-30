@@ -225,6 +225,7 @@ struct VisitDetailContentView: View {
                 Button(bookingLabel(booking)) { Task { await viewModel.linkBooking(booking) } }
                     .accessibilityIdentifier("visitDetail.linkBooking.\(booking.id.uuidString)")
             }
+            Button(role: .cancel) {} label: { Text("common.cancel") }
         }
     }
 

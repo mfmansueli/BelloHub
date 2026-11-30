@@ -980,15 +980,15 @@
    "Kept in this visit’s private record.",
    "Fica no registro privado deste atendimento.",
    "Fica no registo privado deste atendimento.",
-   "Se guarda en el registro privado de esta cita.",
-   "Se guarda en el registro privado de esta cita.",
-   "Resta nella scheda trattamento privata di questo appuntamento.",
-   "Reste dans la fiche privée de ce rendez-vous.",
-   "Bleibt im privaten Eintrag dieses Termins.",
-   "Bu randevunun özel kaydında kalır.",
+   "Se guarda en el registro privado de esta visita.",
+   "Se guarda en el registro privado de esta visita.",
+   "Resta nella scheda trattamento privata di questa visita.",
+   "Reste dans la fiche privée de cette visite.",
+   "Bleibt im privaten Eintrag dieses Besuchs.",
+   "Bu ziyaretin özel kaydında kalır.",
    "Disimpan di catatan pribadi kunjungan ini.",
-   "इस अपॉइंटमेंट के निजी रिकॉर्ड में रहता है।",
-   "يُحفظ في السجل الخاص بهذا الموعد."
+   "इस विज़िट के निजी रिकॉर्ड में रहता है।",
+   "يُحفظ في السجل الخاص بهذه الزيارة."
   ],
   [
    "treatmentFlow.aftercare.locked.title",

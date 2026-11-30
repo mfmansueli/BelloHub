@@ -85,26 +85,29 @@ struct SessionPlanFormFields: View {
         let formatters = viewModel.business.formatters(displayLocale: locale)
         let draft = viewModel.draft
         return VStack(spacing: 0) {
-            Stepper(value: totalBinding, in: SessionPlanRules.sessionRange) {
+            StepperRow(
+                value: totalBinding, range: SessionPlanRules.sessionRange, identifier: "sessionPlan.sessionsStepper"
+            ) {
                 labeled("sessionPlan.sessions", value: formatters.number(draft.totalSessions))
             }
             .frame(minHeight: Spacing.touchTarget)
-            .accessibilityIdentifier("sessionPlan.sessionsStepper")
             divider
-            Stepper(value: intervalBinding, in: SessionPlanRules.intervalWeekRange) {
+            StepperRow(
+                value: intervalBinding, range: SessionPlanRules.intervalWeekRange,
+                identifier: "sessionPlan.intervalStepper"
+            ) {
                 labeled("sessionPlan.interval", value: formatters.weeks(draft.intervalWeeks))
             }
             .frame(minHeight: Spacing.touchTarget)
-            .accessibilityIdentifier("sessionPlan.intervalStepper")
             divider
-            Stepper(
+            StepperRow(
                 value: $viewModel.draft.sessionsBefore,
-                in: SessionPlanRules.beforeRange(totalSessions: draft.totalSessions)
+                range: SessionPlanRules.beforeRange(totalSessions: draft.totalSessions),
+                identifier: "sessionPlan.beforeStepper"
             ) {
                 labeled("sessionPlan.before", value: formatters.number(draft.sessionsBefore))
             }
             .frame(minHeight: Spacing.touchTarget)
-            .accessibilityIdentifier("sessionPlan.beforeStepper")
             Text("sessionPlan.before.detail").font(Typography.meta).foregroundStyle(Palette.ink2)
                 .frame(maxWidth: .infinity, alignment: .leading)
         }

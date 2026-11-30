@@ -25,11 +25,7 @@ struct ClientFieldFillSheet: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: Spacing.md) {
-                    Text(verbatim: row.name)
-                        .font(Typography.section)
-                        .foregroundStyle(Palette.ink)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .accessibilityAddTraits(.isHeader)
+                    SectionHeader(title: Text(verbatim: row.name), placement: .inline)
                     TreatmentFieldInput(field: ClientFieldRows.formField(for: row), value: $value,
                                         idPrefix: "clientRecord.fillField")
                     FooterNote(text: "clientRecord.remember.footnote", icon: .lock)
@@ -37,6 +33,7 @@ struct ClientFieldFillSheet: View {
                 .padding(.horizontal, Spacing.gutter)
                 .padding(.vertical, Spacing.md)
             }
+            .fitsSheetToContent()
             .background(Palette.bg)
             .navigationTitle(Text("clientRecord.fillField.title"))
             .navigationBarTitleDisplayMode(.inline)
@@ -51,7 +48,6 @@ struct ClientFieldFillSheet: View {
                 }
             }
         }
-        .presentationDetents([.medium, .large])
     }
 
     private func save() {

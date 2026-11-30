@@ -82,7 +82,7 @@ Taps from Home / appointment / client: 2 / 1 / 0
 | Hero Call (`:71-74`) | `PhoneLauncher`; failure alert (`ClientProfileView.swift:56-60`) | yes | ✅ | |
 | Hero Edit (`:75-76`) | 4.3 push | yes | ✅ | Same as menu "Edit details" and Info "Edit": three doors, three labels |
 | Hero chips: tags, Cancels often, N no-shows, Online booking stopped, Archived (`ClientProfileHero.swift:66-82`) | N no-shows → No-show history (`AgendaRoute.noShowHistory`); Online booking stopped / Archived → 4.3 Edit | yes | 🔧 f3ac4c15 | The chips that lead somewhere are buttons; tags and Cancels often stay labels (CLI-07) |
-| Important to know card (`ImportantNoteCard.swift`, shown when note, allergies or sensitivities, `ClientProfileView.swift:109-112`) | nothing | partly | 🟡 | Allergies now writable (🔧 a1f7c48, CH-01) but the card is not tappable: editing them is Info tab → Client knowledge "Edit" (3 taps from the record). Tapping the card should open 4.4 |
+| Important to know card (`Shared/Client/ImportantNoteCard.swift`, level-3 attention tone, D142a; also on the visit form and appointment, D142b; shown when note, allergies or sensitivities, `ClientProfileView.swift:109-112`) | nothing | partly | 🟡 | Allergies now writable (🔧 a1f7c48, CH-01) but the card is not tappable: editing them is Info tab → Client knowledge "Edit" (3 taps from the record). Tapping the card should open 4.4 |
 | Register visit (`:113-117`) | visit form, no booking (`ClientProfileViewModel.swift:76-78`), links itself to today's booking (🔧 f9afbbf) | yes | ✅ | |
 | Session plan cards (`Clients/Profile/ClientPlansSection.swift`, `SessionPlanCard.swift`) | the plan (4.8, `ClientsRoute.sessionPlan`) | yes | 🔧 15bdb651 | Each plan card opens its plan, past plans fold under "Past plans", and the record menu has "New treatment plan" for a client with no appointment (CLI-07) |
 | Section picker History / Photos / Info / Documents (`ClientRecordSectionPicker.swift`) | switches the section | yes | ✅ | Menu at accessibility sizes |
@@ -153,7 +153,7 @@ Taps from Home: 2 (Clients, Add) + typing.
 | E-mail + Confirm e-mail (`ClientFormFields.swift`) | - | yes | 🔧 7228e03 | E-mail is optional for a new client and is confirmed only when typed (D62-2) (CLI-02) |
 | Duplicate notice → "Open existing profile" (`:86-94`) | 2.2: pushes the existing record (`ClientsTabView.swift:96-99`); 3.1: selects her (`NewAppointmentContent.swift:293-296`) | yes | ✅ | |
 | Tags + New tag (`ClientTagPicker.swift`) | saves a tag in the setup | yes | ✅ | |
-| Important to know note (`ClientNoteField.swift`) | - | yes | 🟡 | 🔧 dd5f89b6 rewrote the prompt to "Anything to keep in mind before each visit" (CLI-25); left: allergies can only be added after the first save (wave 5 AL-02) |
+| Important to know note (`BelloNoteField`, the prompt wraps whole at AX sizes, RECORD-3) | - | yes | 🟡 | 🔧 dd5f89b6 rewrote the prompt to "Anything to keep in mind before each visit" (CLI-25); left: allergies can only be added after the first save (wave 5 AL-02) |
 | Free registrations note (`Shared/Registration/RegistrationLimitNote.swift`) | - | yes | ✅ | "x of 10 used" |
 | Save → paywall (`NewClientView.swift:80`) | `PaywallSheet`, `onDismiss` → `paywallClosed` | yes | 🔧 0b3c3a16 | A plan bought on the paywall continues the save by itself (CLI-13) |
 | Cancel (`:64-67`, `:130-132`) | discard dialog when dirty | yes | ✅ | |
@@ -256,13 +256,13 @@ Taps from Home / appointment / client: 3 / 2 / 1
 | Compare before and after (`:40-46`) | compare sheet | yes | ✅ | |
 | Photo tile (`VisitPhotosCard.swift:59-64`) | photo viewer | yes | 🔧 cf18835d | Full-size viewer with zoom, who can see it and Share with a consent, also on a locked visit (CLI-09) |
 | Fields card (`VisitFieldsCard.swift`) | read | yes | ✅ | |
-| Incident row (`VisitLinksCard.swift:31-33`) | Incident detail sheet | yes | 🔧 d7eba0d | Opens the note read only, with its follow-up switch, Message and Book a check visit (CLI-14) |
-| "Log a reaction" (`:36-40`, was "Note an incident") | 4.9 tied to this visit | yes | ✅ | |
+| "After the visit": reaction rows (`VisitLinksCard.swift`) | Incident detail sheet | yes | 🔧 VISIT-2 | one list card as in the prototype (D140f); opens the note read only, with its follow-up switch, Message and Book a check visit (CLI-14, d7eba0d) |
+| "+ Log a reaction" (the card's add row, was a secondary button and "No reaction logged") | 4.9 tied to this visit | yes | 🔧 VISIT-2 | `AddRowLabel`, like every list's add row |
 | Document row (`:57-77`) | nothing | no | 🟡 | The signed paper of this visit cannot be opened from here |
 | Complete information (`:143-149`, `:237-243`) | the form (draft/open) or a logged correction (locked) | yes | ✅ | |
 | Use as base (`:150-154`) | Reuse sheet → visit form | yes | ✅ | |
 | Menu: Link to an appointment (`:195-200`) | dialog of that day's bookings (🔧 RECORDS-TREATMENT-01, f9afbbf) | yes | ✅ | |
-| Menu: Add correction (locked, `:201-205`) | correction sheet: the kit's before → after, field chips, quick reasons; "Corrected … · reason" under the field (D129i) | yes | 🔧 VISIT-1 | UI tests `testHistoryCorrectsALockedRecordOnlyWithAReason`, `testLockedVisitIsCorrectedNotEdited` |
+| Menu: Add correction (locked, `:201-205`) | correction sheet: the kit's before → after, field chips, quick reasons, the required reason prompted "Why it changed" (was "Optional: …", VISIT-2 item 10); "Corrected … · reason" under the field (D129i) | yes | 🔧 VISIT-1, VISIT-2 | UI tests `testHistoryCorrectsALockedRecordOnlyWithAReason`, `testLockedVisitIsCorrectedNotEdited` |
 | Change history (`:166-185`) | disclosure | yes | ✅ | |
 | (missing) Open the linked appointment, "Book return", "Message about this visit" (aftercare) | - | - | 💡 | The Saved step has Book return (🔧 d7cbba0) but once she leaves it, Visit details has neither; aftercare sending is BUSINESS-SETUP-06 (open) |
 States: loading ✅ · error Try again ✅ · missing "It may have been deleted with the client's data. Go back to the record." text only ✅ · action error notice ✅.

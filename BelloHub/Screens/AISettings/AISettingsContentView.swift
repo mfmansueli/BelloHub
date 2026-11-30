@@ -191,6 +191,6 @@ struct AISettingsContentView: View {
     // MARK: - Helpers
 
     private func sectionTitle(_ key: LocalizedStringKey) -> some View {
-        Text(key).font(Typography.section).foregroundStyle(Palette.ink).accessibilityAddTraits(.isHeader)
+        SectionHeader(title: Text(key), placement: .inline)
     }
 }

@@ -14,31 +14,29 @@ struct VisitPhotosSection: View {
 
     @State private var picked: PhotosPickerItem?
     @State private var picksPhoto = false
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
-    static let tileWidth: CGFloat = 96
-    static let tileHeight: CGFloat = 120
+    static let tileWidth = PhotoAddTile.tileWidth
+    static let tileHeight = PhotoAddTile.tileHeight
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.md) {
-            Text("visitForm.photos").font(Typography.section).foregroundStyle(Palette.ink)
-                .accessibilityAddTraits(.isHeader)
+            SectionHeader("visitForm.photos", placement: .inline)
             // The photos and the two ways to add one, as tiles of one size (the approved prototype): the next step
             // sits where the photos go. They wrap onto new lines instead of scrolling sideways, so none hides.
-            FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm) {
-                ForEach(viewModel.photos) { photo in tile(photo) }
-                Button { viewModel.path.append(.camera(viewModel.nextPhotoKind)) } label: {
-                    AddTile(icon: .camera, title: "treatmentFlow.photos.take")
+            // At the accessibility sizes the two ways to add one are full-width rows under the photos (D139e).
+            if PhotoAddTile.isRow(dynamicTypeSize) {
+                if !viewModel.photos.isEmpty {
+                    FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm) {
+                        ForEach(viewModel.photos) { photo in tile(photo) }
+                    }
                 }
-                .buttonStyle(ChoicePressStyle())
-                .accessibilityIdentifier("treatmentFlow.photos.takeButton")
-                // A button that presents the system picker (no library permission): the picker's own label closure is
-                // not on the main actor, so it could not build this tile.
-                Button { picksPhoto = true } label: {
-                    AddTile(icon: .image, title: "visitForm.photos.gallery")
+                VStack(spacing: Spacing.sm) { addButtons }
+            } else {
+                FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm) {
+                    ForEach(viewModel.photos) { photo in tile(photo) }
+                    addButtons
                 }
-                .buttonStyle(ChoicePressStyle())
-                .accessibilityLabel(Text("treatmentFlow.photos.library"))
-                .accessibilityIdentifier("treatmentFlow.photos.libraryButton")
             }
             if viewModel.isProcessingPhoto {
                 HStack(spacing: Spacing.row) {
@@ -59,6 +57,23 @@ struct VisitPhotosSection: View {
             guard let item else { return }
             Task { await load(item) }
         }
+    }
+
+    @ViewBuilder
+    private var addButtons: some View {
+        Button { viewModel.cameraKind = viewModel.nextPhotoKind } label: {
+            PhotoAddTile(icon: .camera, title: Text("treatmentFlow.photos.take"))
+        }
+        .buttonStyle(ChoicePressStyle())
+        .accessibilityIdentifier("treatmentFlow.photos.takeButton")
+        // A button that presents the system picker (no library permission): the picker's own label closure is not on
+        // the main actor, so it could not build this tile.
+        Button { picksPhoto = true } label: {
+            PhotoAddTile(icon: .image, title: Text("visitForm.photos.gallery"))
+        }
+        .buttonStyle(ChoicePressStyle())
+        .accessibilityLabel(Text("treatmentFlow.photos.library"))
+        .accessibilityIdentifier("treatmentFlow.photos.libraryButton")
     }
 
     private func tile(_ photo: FlowPhoto) -> some View {
@@ -109,29 +124,5 @@ struct VisitPhotosSection: View {
             // W42: the tile appears in place; VoiceOver hears it.
             viewModel.toasts.announce(TreatmentToast.photoAdded, haptic: true)
         }
-    }
-}
-
-/// A dashed tile that adds a photo: the camera (the kind follows the visit: before, then after, then progress, and is
-/// changed on the photo's tile, so taking a picture never starts with a choice) or the library.
-private struct AddTile: View {
-    let icon: Icon
-    let title: LocalizedStringKey
-
-    var body: some View {
-        VStack(spacing: Spacing.xs) {
-            Image(icon: icon).font(Typography.bodyStrong).accessibilityHidden(true)
-            Text(title).font(Typography.footnoteStrong).multilineTextAlignment(.center)
-                .fixedSize(horizontal: false, vertical: true)
-        }
-        .foregroundStyle(Palette.roseText)
-        .padding(Spacing.xs)
-        .frame(width: VisitPhotosSection.tileWidth)
-        .frame(minHeight: VisitPhotosSection.tileHeight)
-        .background(
-            RoundedRectangle(cornerRadius: Radius.control, style: .continuous)
-                .strokeBorder(Palette.ink3, style: StrokeStyle(lineWidth: 1, dash: [4, 4]))
-        )
-        .contentShape(Rectangle())
     }
 }

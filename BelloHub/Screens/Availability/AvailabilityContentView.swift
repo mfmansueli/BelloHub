@@ -250,10 +250,7 @@ struct AvailabilityContentView: View {
 
 extension AvailabilityContentView {
     private func header(_ key: LocalizedStringKey) -> some View {
-        Text(key)
-            .font(Typography.section).foregroundStyle(Palette.ink)
-            .textCase(nil)
-            .accessibilityAddTraits(.isHeader)
+        SectionHeader(title: Text(key), placement: .inline)
     }
 
     private func detailRow(title: String?, titleResource: LocalizedStringResource? = nil, detail: String) -> some View {

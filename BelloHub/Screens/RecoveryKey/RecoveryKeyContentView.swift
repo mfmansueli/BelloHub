@@ -66,18 +66,14 @@ struct RecoveryKeyContentView: View {
 
     private var wordsCard: some View {
         VStack(alignment: .leading, spacing: Spacing.md) {
-            // The title and "Show with Face ID" share the line only while both fit whole (ROW-1).
-            LabelValueLayout(spacing: Spacing.sm) {
-                Text("recoveryKey.words.title").font(Typography.section).foregroundStyle(Palette.ink)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .accessibilityAddTraits(.isHeader)
-                if !viewModel.isRevealed {
-                    Button(action: viewModel.reveal) { Text(revealTitle) }
-                        .buttonStyle(.belloLink)
-                        .disabled(viewModel.isRevealing)
-                        .accessibilityIdentifier("recoveryKey.revealButton")
-                }
-            }
+            SectionHeader(
+                "recoveryKey.words.title",
+                trailing: viewModel.isRevealed ? .none : .action(
+                    Text(revealTitle), identifier: "recoveryKey.revealButton", isDisabled: viewModel.isRevealing,
+                    perform: viewModel.reveal
+                ),
+                placement: .inline
+            )
             wordsGrid
             if viewModel.isRevealed {
                 Text("recoveryKey.words.revealedNote").font(Typography.footnote).foregroundStyle(Palette.ink2)

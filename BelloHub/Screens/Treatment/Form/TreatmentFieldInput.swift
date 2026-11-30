@@ -37,11 +37,15 @@ struct TreatmentFieldInput: View {
 
     @Environment(\.locale) private var locale
     @State private var isAdding = false
+    /// A chip's long-press Rename or Delete (D137), run by the same actions as the pushed list's.
+    @State private var editTarget: TreatmentOptionTarget?
+    @State private var deleteTarget: TreatmentOptionTarget?
 
     private var identifier: String { "\(idPrefix).field.\(field.key)" }
 
     var body: some View {
         content
+            .modifier(TreatmentOptionActions(editing: editing, editTarget: $editTarget, deleteTarget: $deleteTarget))
             .belloSheet(isPresented: $isAdding) {
                 OptionAddSheet(title: addSheetTitle, existing: existingOptions) { name, save in
                     onAddOption?(name, save)
@@ -216,8 +220,23 @@ struct TreatmentFieldInput: View {
         OptionChipsPicker(
             title: Text(verbatim: field.name), options: options, isSelected: { $0 == value },
             identifier: { "\(identifier).\($0)" },
-            onTap: { value = OptionChipsRules.tappedSingle($0, current: value) ?? "" }, newOption: newOption,
-            showsTitle: showsTitle
+            onTap: { value = OptionChipsRules.tappedSingle($0, current: value) ?? "" }, manage: chipManage,
+            newOption: newOption, showsTitle: showsTitle
+        )
+    }
+
+    /// Her own options on a long press (D137): her saved words, her template's answers and her fields' choices. A
+    /// product is edited on Products, so its chip offers neither.
+    private var chipManage: OptionChipsPicker.Manage? {
+        guard let editing else { return nil }
+        return OptionChipsPicker.Manage(
+            canManage: { name in
+                guard let target = editing.target(name) else { return false }
+                if case .product = target.owner { return false }
+                return true
+            },
+            onRename: { editTarget = editing.target($0) },
+            onDelete: { deleteTarget = editing.target($0) }
         )
     }
 
@@ -227,7 +246,7 @@ struct TreatmentFieldInput: View {
             title: Text(verbatim: field.name), options: options, isSelected: { picked.contains($0) },
             identifier: { "\(identifier).\($0)" },
             onTap: { value = TreatmentAnswerFormat.join(TreatmentAnswerFormat.toggled($0, in: picked)) },
-            newOption: newOption, showsTitle: showsTitle
+            manage: chipManage, newOption: newOption, showsTitle: showsTitle
         )
     }
 

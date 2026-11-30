@@ -74,10 +74,9 @@ private struct SavedOptionEditing: ViewModifier {
             before: option.name, after: name,
             confirmTitle: Text("personalization.rename.save"),
             confirmIdentifier: "personalization.renameSaveButton", isSaving: isSaving,
-            canConfirm: !isSaving, onConfirm: rename, onClose: { renaming = nil },
+            canConfirm: !isSaving, fitsContent: true, onConfirm: rename, onClose: { renaming = nil },
             content: { renameField(option) }
         )
-        .presentationDetents([.medium, .large])
     }
 
     /// `deleting` as the removal it asks about.

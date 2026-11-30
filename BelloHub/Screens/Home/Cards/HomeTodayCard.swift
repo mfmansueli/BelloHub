@@ -16,9 +16,7 @@ struct HomeTodayCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text("home.today.title")
-                .font(Typography.section).foregroundStyle(Palette.ink)
-                .accessibilityAddTraits(.isHeader)
+            SectionHeader("home.today.title", placement: .inline)
                 .padding(.bottom, Spacing.row)
             ListCard(dividerInset: 72) {
                 ForEach(HomeBlockIDs.shown(pending.items, limit: HomeBlockIDs.pendingShown)) { item in

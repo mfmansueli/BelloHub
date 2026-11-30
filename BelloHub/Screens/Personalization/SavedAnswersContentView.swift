@@ -78,9 +78,6 @@ struct SavedAnswersContentView: View {
     }
 
     private func sectionTitle(_ key: LocalizedStringKey) -> some View {
-        Text(key)
-            .font(Typography.section).foregroundStyle(Palette.ink)
-            .textCase(nil)
-            .accessibilityAddTraits(.isHeader)
+        SectionHeader(title: Text(key), placement: .inline)
     }
 }

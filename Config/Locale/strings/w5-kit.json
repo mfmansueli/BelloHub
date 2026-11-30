@@ -95,22 +95,6 @@
    "السبب"
   ],
   [
-   "changeConfirm.reason.prompt",
-   "Placeholder of the Reason field (changeConfirm.reason) in a correction sheet: says the field is optional and what goes in it. Short, at most about 28 characters in English; must not repeat the label's word.",
-   "Optional: why it changed",
-   "Opcional: por que mudou",
-   "Opcional: porque mudou",
-   "Opcional: por qué cambió",
-   "Opcional: por qué ha cambiado",
-   "Facoltativo: perché è cambiato",
-   "Facultatif : pourquoi ce changement",
-   "Optional: warum es sich geändert hat",
-   "İsteğe bağlı: değişikliğin nedeni",
-   "Opsional: mengapa berubah",
-   "वैकल्पिक: यह क्यों बदला",
-   "اختياري: لماذا تغيّر"
-  ],
-  [
    "removal.archive",
    "Destructive button of the one archive confirmation used app-wide (the dialog's title names what is archived). One verb, the glossary row \"archive\"; button length, at most about 14 characters.",
    "Archive",

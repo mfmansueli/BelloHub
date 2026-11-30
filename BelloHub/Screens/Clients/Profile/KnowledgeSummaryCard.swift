@@ -100,19 +100,11 @@ struct KnowledgeSummaryCard: View {
     private func emptyRow(
         title: Text, action: LocalizedStringKey, identifier: String, perform: @escaping () -> Void
     ) -> some View {
-        LabelValueLayout(spacing: Spacing.md) {
-            title
-                .font(Typography.meta)
-                .foregroundStyle(Palette.ink2)
-                .fixedSize(horizontal: false, vertical: true)
+        LabeledValueRow(label: title, combines: false) {
             Button(action: perform) { Text(action) }
                 .buttonStyle(.belloLink)
-                .frame(minHeight: Spacing.touchTarget)
                 .accessibilityIdentifier("\(identifier).add")
         }
-        .padding(.horizontal, Spacing.md)
-        .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)
-        .accessibilityElement(children: .contain)
         .accessibilityIdentifier(identifier)
     }
 

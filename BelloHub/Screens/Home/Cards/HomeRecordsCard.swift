@@ -19,9 +19,7 @@ struct HomeRecordsCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text("home.records.title")
-                .font(Typography.section).foregroundStyle(Palette.ink)
-                .accessibilityAddTraits(.isHeader)
+            SectionHeader("home.records.title", placement: .inline)
                 .padding(.bottom, Spacing.row)
             ListCard(dividerInset: 72) {
                 ForEach(pending.items.prefix(HomeBlockIDs.recordsShown)) { item in

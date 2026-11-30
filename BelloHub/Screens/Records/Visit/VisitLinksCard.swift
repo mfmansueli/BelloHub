@@ -5,8 +5,9 @@
 
 import SwiftUI
 
-/// What is tied to this visit by link: incidents noted for it and documents she attached to it. An incident can also
-/// be noted from here, already tied to this visit.
+/// "After the visit" (the approved prototype, VISIT-2 item 11): the reactions noted for this visit as rows of one list
+/// card, ending in "+ Log a reaction", which notes one already tied to this visit; then the documents she attached to
+/// it, when there are any. No empty line: the add row is the next step when nothing was noted.
 struct VisitLinksCard: View {
     let incidents: [Incident]
     let documents: [ConsentRecord]
@@ -18,45 +19,29 @@ struct VisitLinksCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.md) {
-            Text("visitDetail.incidents")
-                .font(Typography.section)
-                .foregroundStyle(Palette.ink)
-                .accessibilityAddTraits(.isHeader)
-            if incidents.isEmpty {
-                Text("visitDetail.incidents.empty")
-                    .font(Typography.meta)
-                    .foregroundStyle(Palette.ink2)
-            } else {
-                VStack(spacing: 0) {
-                    ForEach(incidents) { incident in
-                        IncidentRow(incident: incident, formatters: formatters, onOpen: { onOpenIncident(incident) })
-                    }
+            SectionHeader("visitDetail.afterVisit", placement: .inline)
+            ListCard(dividerInset: Spacing.md) {
+                ForEach(incidents) { incident in
+                    IncidentRow(incident: incident, formatters: formatters, onOpen: { onOpenIncident(incident) })
                 }
-                .overlay {
-                    RoundedRectangle(cornerRadius: Radius.tile, style: .continuous)
-                        .strokeBorder(Palette.hairline, lineWidth: 1)
-                }
+                Button(action: onReportIncident) { AddRowLabel(title: "visitDetail.incidents.add") }
+                    .buttonStyle(.plain)
+                    .padding(.horizontal, Spacing.md)
+                    .accessibilityIdentifier("visitDetail.reportIncident")
             }
-            Button(action: onReportIncident) {
-                Label { Text("visitDetail.incidents.add") } icon: { Image(icon: .alert) }
-            }
-            .buttonStyle(.belloSecondary)
-            .accessibilityIdentifier("visitDetail.reportIncident")
             if !documents.isEmpty {
-                Text("visitDetail.documents")
-                    .font(Typography.section)
-                    .foregroundStyle(Palette.ink)
+                SectionHeader("visitDetail.documents", placement: .inline)
                     .padding(.top, Spacing.sm)
-                    .accessibilityAddTraits(.isHeader)
-                ForEach(documents) { document in documentRow(document) }
+                ListCard(dividerInset: Spacing.md) {
+                    ForEach(documents) { document in documentRow(document) }
+                }
             }
         }
-        .padding(Spacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .belloCard()
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("visitDetail.links")
     }
+
 
     private func documentRow(_ document: ConsentRecord) -> some View {
         // The chip under the text, never beside it (ROW-1).
@@ -75,6 +60,7 @@ struct VisitLinksCard: View {
                 StatusChip(label: "health.consent.status.notSigned", style: StatusPalette.pending)
             }
         }
+        .padding(Spacing.md)
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("visitDetail.document.\(document.id.uuidString)")
     }

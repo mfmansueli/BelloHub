@@ -7,7 +7,7 @@ import SwiftUI
 
 /// The name above a field of the visit form, with "Required" beside it when her template needs the field to finalize,
 /// the way the record's own fields are labeled (the approved prototype). The mark is a word in a capsule, never a
-/// color or an asterisk alone; it wraps under the name when both do not fit whole (`LabelValueLayout`, ROW-1).
+/// color or an asterisk alone; it wraps under the name when both do not fit whole (the shared `FieldHeader`, D139a).
 struct VisitFieldLabel: View {
     let name: String
     var isRequired = false
@@ -17,12 +17,7 @@ struct VisitFieldLabel: View {
     var identifier: String?
 
     var body: some View {
-        LabelValueLayout(spacing: Spacing.sm, lineSpacing: Spacing.xxs) {
-            Text(verbatim: name)
-                .font(Typography.metaStrong)
-                .foregroundStyle(Palette.ink2)
-                .fixedSize(horizontal: false, vertical: true)
-                .accessibilityAddTraits(.isHeader)
+        FieldHeader(title: Text(verbatim: name)) {
             if isRequired {
                 Text("visitForm.required.badge")
                     .font(Typography.caption)

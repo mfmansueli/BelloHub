@@ -111,6 +111,6 @@ final class ClientKitReviewUITests: XCTestCase {
 
     private func save(_ app: XCUIApplication, _ name: String) {
         let file = "\(device)-\(name)\(isAX3 ? "-ax3" : "")"
-        try? app.screenshot().pngRepresentation.write(to: folder.appendingPathComponent("\(file).png"))
+        app.savePages(file, in: folder)
     }
 }

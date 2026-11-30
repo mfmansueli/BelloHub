@@ -102,7 +102,7 @@ struct RootView: View {
     var body: some View {
         // S69: a failed publish of her change says so wherever she is (toasts.md, T5). The privacy cover is a window
         // above everything the app shows, sheets, the toast and the Locked window included (SEC-2).
-        content.publishFailureToaster().toastHost()
+        content.belloScrollEdge().publishFailureToaster().toastHost()
         .privacyCover()
         .environment(toasts)
         .environment(session)

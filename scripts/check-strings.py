@@ -300,6 +300,12 @@ KEY_RULES = [
      r"^(?i:necessária)$", True, "LANG-27 pt-BR: Required is Necessária (prototype words table, D131)"),
     (r"^(formBuilder\.question|formQuestion|formPreview)\.required$", ("pt-PT", "es-MX", "es", "it"),
      r"^(?i:obrigatória|obligatoria|obbligatoria)$", True, "LANG-27: Required agrees with the question (Obrigatória)"),
+    # D135a (owner 2026-11-30): in Portuguese the completion state of an appointment or a plan session is
+    # concluído / concluída, never feito / feita ("O que foi feito" and "agendamentos já feitos" are other keys).
+    (r"^(appointment\.action\.(complete|undoComplete)|toast\.visit\.(markedCompleted|completed)|visitForm\.next\.markDone\..*"
+     r"|appointment\.status\.completed|appointment\.plan\.finished|sessionPlan\..*|clientProfile\.plans?\..*"
+     r"|exportRecord\.doc\.plan\..*)$", ("pt-BR", "pt-PT"), r"(?i)\bfeit[oa]s?\b", False,
+     "D135a: a completed appointment or session is concluído/concluída, never feito/feita"),
 ]
 
 
@@ -501,6 +507,10 @@ def self_test():
     if not default_value_problems("Sample.swift", stale, english):
         print("self-test: a stale defaultValue was not reported", file=sys.stderr)
         return 1
+    if not button_case_problems("formReview.update.confirm", [("de", "aktualisieren")]) or button_case_problems(
+            "formReview.update.confirm", [("de", "Feld aktualisieren"), ("tr", "iPhone'u kullan")]):
+        print("self-test: the button capital rule read a sample wrong", file=sys.stderr)
+        return 1
     print("strings check self-test: ok")
     return 0
 
@@ -543,6 +553,32 @@ def check_style(catalog, errors):
                     if bool(match) != must:
                         found = match.group(0) if match else text
                         errors.append(f"style: {key} [{code}] \"{found}\": {why}")
+
+
+# A button's label starts with a capital in every language that capitalizes sentences (owner, 2026-11-30: German
+# "aktualisieren" on Form review's primary button, D139g). Button keys are named by what they do; a label may start
+# with a brand written in lowercase (iPhone, iCloud) or a placeholder (a name, which brings its own capital).
+BUTTON_KEY = re.compile(r"(?:\.|^)(?:button|confirm|save|cancel|done|add|edit|delete|retry|action|cta|continue|close|send|"
+                        r"book|restore|change|clear|choose|open|share|start|next|back|skip|undo|remove|archive|reveal|"
+                        r"update|accept|decline|allow|create|import|export)$|(?:Button|Action|CTA)$")
+BUTTON_CASE_LANGUAGES = ("de", "fr", "es", "es-MX", "es-419", "it", "pt-BR", "pt-PT", "tr", "id", "en", "en-GB")
+LOWERCASE_BRAND = re.compile(r"^i(?:Phone|Cloud|Message|Pad)")
+
+
+def button_case_problems(key, values):
+    """The languages whose label for a button key starts with a lowercase letter."""
+    if not BUTTON_KEY.search(key):
+        return []
+    return [f"button: {key} [{code}] \"{text}\" starts lowercase; a button label starts with a capital"
+            for code, text in values if text[:1].islower() and not LOWERCASE_BRAND.match(text)]
+
+
+def check_button_case(catalog, errors):
+    for key, entry in sorted(catalog.get("strings", {}).items()):
+        localizations = entry.get("localizations", {})
+        values = [(code, text) for code in BUTTON_CASE_LANGUAGES
+                  for text in lib.entry_values(localizations.get(code)).values()]
+        errors.extend(button_case_problems(key, values))
 
 
 def awaiting_reviewers():
@@ -730,6 +766,7 @@ def main():
     check_code(catalog, errors)
     check_default_values(catalog, errors)
     check_style(catalog, errors)
+    check_button_case(catalog, errors)
     check_docs_strings(errors)
     check_web_style(errors)
     check_navigation_titles(errors)

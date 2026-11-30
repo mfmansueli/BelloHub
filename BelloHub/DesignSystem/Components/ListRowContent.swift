@@ -40,6 +40,10 @@ struct ListRowContent<Leading: View, Details: View, Badges: View>: View {
         /// The check of a chosen row.
         case check
 
+        fileprivate var isChevron: Bool {
+            if case .chevron = self { true } else { false }
+        }
+
         fileprivate var movesUnderTitle: Bool {
             switch self {
             case .figure, .count: true
@@ -54,6 +58,9 @@ struct ListRowContent<Leading: View, Details: View, Badges: View>: View {
     /// The title is a heading (a card's title): a VoiceOver rotor stop.
     var titleIsHeader = false
     var accessories: [Accessory] = []
+    /// A small glyph (a color dot, a check) rather than a picture: it stays beside the title at every size, where a
+    /// picture moves above it at the accessibility sizes (Tags' dot sat alone on a line above the name, D139k).
+    var leadingIsGlyph = false
     @ViewBuilder var leading: Leading
     /// The lines under the title, `meta` in `ink2` unless a line sets its own.
     @ViewBuilder var details: Details
@@ -62,12 +69,14 @@ struct ListRowContent<Leading: View, Details: View, Badges: View>: View {
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.belloButtonLoading) private var isLoading
+    @Environment(\.editMode) private var editMode
 
     private var stacksFigures: Bool { dynamicTypeSize.isAccessibilitySize }
+    private var leadingBeside: Bool { !stacksFigures || leadingIsGlyph }
 
     var body: some View {
         HStack(spacing: Spacing.row) {
-            if !stacksFigures { leading }
+            if leadingBeside { leading }
             VStack(alignment: .leading, spacing: Spacing.xs) {
                 if stacksFigures { topLine }
                 VStack(alignment: .leading, spacing: Spacing.xxs) {
@@ -105,7 +114,7 @@ struct ListRowContent<Leading: View, Details: View, Badges: View>: View {
     /// "Terminanfragen" still broke inside the word on an SE; SNAP-1's snapshots).
     private var topLine: some View {
         HStack(spacing: Spacing.row) {
-            leading
+            if !leadingBeside { leading }
             Spacer(minLength: 0)
             endIcons
         }
@@ -117,7 +126,10 @@ struct ListRowContent<Leading: View, Details: View, Badges: View>: View {
             ProgressView().tint(Palette.ink2)
         } else {
             ForEach(Array(accessories.enumerated()), id: \.offset) { _, accessory in
-                if !accessory.movesUnderTitle { view(for: accessory) }
+                // In a list's edit mode a row does not open: its chevron goes (D139k).
+                if !accessory.movesUnderTitle, !(accessory.isChevron && editMode?.wrappedValue.isEditing == true) {
+                    view(for: accessory)
+                }
             }
         }
     }
@@ -187,12 +199,12 @@ extension ListRowContent where Leading == EmptyView {
 extension ListRowContent where Badges == EmptyView {
     init(
         title: Text, titleFont: TypographyToken = Typography.bodyStrong, titleColor: Color = Palette.ink,
-        titleIsHeader: Bool = false, accessories: [Accessory] = [],
+        titleIsHeader: Bool = false, accessories: [Accessory] = [], leadingIsGlyph: Bool = false,
         @ViewBuilder leading: () -> Leading, @ViewBuilder details: () -> Details
     ) {
         self.init(
             title: title, titleFont: titleFont, titleColor: titleColor, titleIsHeader: titleIsHeader,
-            accessories: accessories,
+            accessories: accessories, leadingIsGlyph: leadingIsGlyph,
             leading: leading, details: details, badges: { EmptyView() }
         )
     }

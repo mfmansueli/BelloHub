@@ -37,6 +37,9 @@ struct TreatmentFlowHost: View {
         }
         .onChange(of: locale) { _, new in viewModel.useLocale(new) }
         .onDisappear { viewModel.tearDown() }
+        // The camera covers the whole screen (VISIT-2 item 31): the photo frame needs the height, and closing it is
+        // one tap back to the form, which stays as it was.
+        .belloFullScreenCover(item: $viewModel.cameraKind) { kind in CameraStepView(viewModel: viewModel, kind: kind) }
         .agendaSheet(item: $agendaSheet)
         .recordSheet(item: $recordSheet)
     }
@@ -58,7 +61,6 @@ struct TreatmentFlowHost: View {
             SavedStepView(
                 viewModel: viewModel, onBook: { agendaSheet = $0 }, onRecordSheet: { recordSheet = $0 }, onDone: close
             )
-        case .camera(let kind): CameraStepView(viewModel: viewModel, kind: kind)
         case .record: VisitDetailView(recordID: viewModel.recordID)
         }
     }

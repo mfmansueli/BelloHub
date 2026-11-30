@@ -116,7 +116,7 @@ struct FieldEditorSheet: View {
         if let field, isCatalogField {
             VStack(alignment: .leading, spacing: Spacing.xs) {
                 Text("fieldEditor.name").font(Typography.metaStrong).foregroundStyle(Palette.ink2)
-                Text(verbatim: viewModel.name(of: field)).font(Typography.section).foregroundStyle(Palette.ink)
+                Text(verbatim: viewModel.name(of: field)).font(Typography.emphasis).foregroundStyle(Palette.ink)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("fieldEditor.catalogName")
             }
