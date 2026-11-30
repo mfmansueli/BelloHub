@@ -71,7 +71,8 @@ struct SegmentGrid<Value: Hashable>: View {
                 }
                 // Its ideal width is the whole option on one line, which `SegmentGridLayout` gives every cell: no
                 // hidden copies to measure (a snapshot would read them as drawn under the centered word).
-                if wrapsBetweenWords {
+                // Only an option of several words takes a second line: a single word breaking would read "Dokument|e".
+                if wrapsBetweenWords, text.contains(" ") {
                     Text(verbatim: text)
                         .multilineTextAlignment(.center)
                         .lineLimit(2)
