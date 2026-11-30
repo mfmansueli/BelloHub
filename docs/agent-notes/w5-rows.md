@@ -39,7 +39,7 @@ before the fix (41 pt and 5 pt off) and pass after. `HomeCountRow`'s chevron als
 
 ## Screens changed
 
-- Rows on `ListRowContent`: ClientRow, HomeVisitRow, HomeCountRow, MoreRow, ActionRow, PatchTestRow,
+- Rows on `ListRowContent`: ClientRow, HomeVisitRow, HomeCountRow, SettingsRow, ActionRow, PatchTestRow,
   ConsentRecordRow, client documents rows, incident detail header, AI settings (device and language rows), no-show
   policy and history, week glance days, visit links, welcome preview, session plan steps, record history header,
   block-time done, running late, organize photos, catalog rows.

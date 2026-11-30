@@ -66,13 +66,13 @@ final class PagePhotoUITests: XCTestCase {
         keepScreenshot(app, named: "pagePhoto-account-photo-switchOn")
 
         app.goBack()
-        openMoreRow(app, "more.bookingPageRow")
+        openSettingsRow(app, "more.bookingPageRow")
         XCTAssertTrue(app.scrollUntilExists(app.switches["bookingSettings.photoSwitch"]), "no photo switch")
         app.flipSwitch("bookingSettings.photoSwitch")
         XCTAssertEqual(app.switches["bookingSettings.photoSwitch"].value as? String, "0", "the switch did not turn off")
         keepScreenshot(app, named: "pagePhoto-settings-switchOff")
         app.goBack()
-        openMoreRow(app, "more.accountRow")
+        openSettingsRow(app, "more.accountRow")
         XCTAssertTrue(circle.waitToExist(timeout: 8), "Account did not open again")
         XCTAssertTrue(note.waitToVanish(timeout: 5), "the switch is off, but Account still says it is on the page")
         keepScreenshot(app, named: "pagePhoto-account-photo-switchOff")
@@ -87,11 +87,11 @@ final class PagePhotoUITests: XCTestCase {
     private func openMore(_ app: XCUIApplication, row identifier: String) {
         XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 10), "no Home")
         app.tab(4).tap()
-        openMoreRow(app, identifier)
+        openSettingsRow(app, identifier)
     }
 
     /// From the More list: brings the row into view and opens it.
-    private func openMoreRow(_ app: XCUIApplication, _ identifier: String) {
+    private func openSettingsRow(_ app: XCUIApplication, _ identifier: String) {
         let row = app.buttons[identifier]
         XCTAssertTrue(app.scrollUntilExists(row), "no row \(identifier)")
         app.bringIntoView(row)

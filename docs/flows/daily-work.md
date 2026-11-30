@@ -282,16 +282,17 @@ Taps from Home / appointment / client: 2 (Register visit, pick client) / 1 / 1
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
 | Appointment link card: linked / "Which appointment is this visit for?" / Not this appointment / None of these | ties the record to today's booking (`Treatment/Form/VisitBookingLinkCard.swift:26-55`) | yes | 🔧 | f9afbbf (RT-01) |
+| Client header (name, "Important to know" line, chevron) | the client's record in a sheet over the flow; ✕ returns to the draft (`Shared/Client/ClientSummaryHeader.swift`) | yes | 🔧 KIT-1 | D126: the kit's compact header, the same "Important to know" rule as the record (`ImportantToKnow`) |
 | Visit day and time | date, capped at now (`Treatment/Form/VisitDetailsCard.swift:24`) | yes | ✅ | |
 | Service picker | rebuilds the fields (`VisitDetailsCard.swift:55`) | yes | ✅ | |
-| Autosave line + Try again | retry (`Treatment/Form/VisitAutosaveStatus.swift:32`) | yes | ✅ | |
+| Autosave line + Try again | retry (`Treatment/Form/VisitAutosaveStatus.swift:32`) | yes | 🔧 KIT-1 | Notice level 1 (`StatusLine`, D126) |
 | Locked notice "add a correction from the visit's details" + Open visit details | Visit details | yes | 🔧 a1413d90 | A button under the notice opens Visit details, where Add correction is (RT-15, WORK-26) |
 | Take photo | 5.8 Camera (`Treatment/Form/VisitPhotosSection.swift:38`) | yes | ✅ | |
 | Choose from library | PhotosPicker, stored (`VisitPhotosSection.swift:43`) | yes | ✅ | |
 | Photo tile menu: Type / Who can see it / Delete photo | saves (`VisitPhotosSection.swift:63-72`) | yes | ✅ | sharing choices need consent; no link to record the consent from here |
 | Dictate | voice path (`VisitFormStepView.swift:102`) | deferred | ✅ | hidden in Release (D53), honest |
 | Quick note | draft (`:110`) | yes | ✅ | |
-| Treatment details: Same as last visit, fields, "+ Add", More fields | draft, options saved for reuse (`:119-196`, `:234-249`) | yes | 🔧 2df2165d | saving a quick answer or product for reuse fails silently (RT-12 open, `TreatmentFlowViewModel+Options.swift`) (w4-work: a failed save says so in the notice) |
+| Treatment details: Same as last visit, fields, "+ New option" (`OptionChipsPicker` + the kit's New option sheet, KIT-1), More fields | draft, options saved for reuse (`:119-196`, `:234-249`) | yes | 🔧 2df2165d | saving a quick answer or product for reuse fails silently (RT-12 open, `TreatmentFlowViewModel+Options.swift`) (w4-work: a failed save says so in the notice) |
 | Result picker + reaction fields | draft | yes | 🔧 30a3fdc | A result she did not pick is stored as "Not recorded", never "Neutral" (RT-15, WORK-26) |
 | Aftercare and next steps: fields + "Come back in" chips | return date in 2.7 To reach out, This week and Home (`Models/Client/FollowUpPlanner.swift`) | yes | 🔧 f6d1bdc | The chosen weeks set the client's return, and a visit written without a booking counts as her last visit (RT-04, WORK-02) |
 | Finalize record / Save changes | finalize, push 5.6 Saved (`:261`) | yes | ✅ | |

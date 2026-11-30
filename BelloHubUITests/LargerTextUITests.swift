@@ -103,7 +103,7 @@ final class LargerTextUITests: XCTestCase {
             let app = XCUIApplication.launchedForUITests(
                 locale: locale, largestText: true, arguments: ["-uiSeed", "onboarded"]
             )
-            app.openMoreRow("more.planRow")
+            app.openSettingsRow("more.planRow")
             XCTAssertTrue(app.buttons["plan.choice.yearly"].waitToExist(timeout: 10), "\(locale) plan")
             reachAfterScrolling(app, "plan.buyButton", "\(locale) Subscribe")
             app.terminate()

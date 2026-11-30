@@ -22,7 +22,7 @@ import { CalendarSheet } from '../../components/CalendarSheet';
 import { Button, Link, LinkButton } from '../../components/Button';
 import { Icon } from '../../components/Icon';
 import { Avatar, Footer, Screen, Title, useDocumentTitle } from '../../components/Layout';
-import { Notice, Seal } from '../../components/Feedback';
+import { Seal, StatusLine } from '../../components/Feedback';
 import { PersonalLink } from '../../components/PersonalLink';
 import { HomeVisitCard, PlaceCard } from '../../components/PlaceCard';
 import { useI18n } from '../../i18n';
@@ -157,9 +157,9 @@ export function ConfirmedStep({ profile }: { profile: PublicProfile }): JSX.Elem
         </h2>
         <p>{t('bk8.change.text', { line: '' }).trim()}</p>
         <PersonalLink url={link} />
-        <Notice kind="quiet" icon="alert">
+        <StatusLine icon="info">
           {t('bk8.noShow', { name: profile.firstName })}
-        </Notice>
+        </StatusLine>
       </section>
 
       {snapshot === null ? null : <BookingRules policy={snapshot} professionalFirstName={profile.firstName} />}

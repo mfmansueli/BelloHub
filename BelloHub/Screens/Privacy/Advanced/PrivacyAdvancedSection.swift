@@ -27,7 +27,7 @@ struct PrivacyAdvancedSection: View {
             VStack(alignment: .leading, spacing: Spacing.row) {
                 ListCard(dividerInset: 72) {
                     NavigationLink(value: MoreRoute.recoveryKey) {
-                        MoreRow(
+                        SettingsRow(
                             icon: .key, tint: .neutral, title: Text("privacy.recoveryKey"),
                             subtitle: Text("privacy.recoveryKey.subtitle"), showsChevron: true
                         )
@@ -50,7 +50,7 @@ struct PrivacyAdvancedSection: View {
     private func replaceRow(_ model: InboxKeyViewModel) -> some View {
         Button { confirmsReplace = true } label: {
             HStack(spacing: Spacing.row) {
-                MoreRow(
+                SettingsRow(
                     icon: .repeatArrows, tint: .neutral, title: Text("privacy.inboxKey.replace"),
                     subtitle: Text("privacy.inboxKey.replace.subtitle")
                 )
