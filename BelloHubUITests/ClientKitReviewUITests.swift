@@ -70,6 +70,9 @@ final class ClientKitReviewUITests: XCTestCase {
                 let app = launch(locale, mode, ["-uiSeed", "onboarded", "-uiHome"])
                 _ = app.staticTexts["home.greeting"].waitToExist(timeout: 10)
                 app.openSettingsRow("more.personalizationRow")
+                let list = app.buttons["savedAnswers.list.saved.technique"]
+                _ = app.scrollUntilExists(list)
+                list.tap()
                 app.tapButton("personalization.addButton")
                 app.type("Niacinamida", intoField: "optionAdd.field")
                 app.tapButton("optionAdd.confirm")
@@ -79,14 +82,17 @@ final class ClientKitReviewUITests: XCTestCase {
                 app.replaceText(inField: "personalization.renameField", with: "Niacinamida 10%")
                 _ = app.element("beforeAfter").waitToExist(timeout: 5)
                 save(app, "rename-\(mode)-\(locale)")
-                app.tapButton("changeConfirm.close")
+                app.tapButton("savedAnswers.edit.cancelButton")
+                if app.buttons["savedAnswers.edit.discardButton"].waitToExist(timeout: 2) {
+                    app.buttons["savedAnswers.edit.discardButton"].tap()
+                }
 
                 _ = option.waitToExist(timeout: 5)
                 option.swipeLeft()
-                let delete = app.buttons["personalization.deleteAction.Niacinamida"]
+                let delete = app.buttons["personalization.archiveAction.Niacinamida"]
                 if delete.waitToExist(timeout: 3) {
                     delete.tap()
-                    _ = app.buttons["personalization.deleteConfirmButton"].waitToExist(timeout: 5)
+                    _ = app.buttons["removalDialog.archive"].waitToExist(timeout: 5)
                     save(app, "delete-confirm-\(mode)-\(locale)")
                 }
                 app.terminate()
