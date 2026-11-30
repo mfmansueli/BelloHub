@@ -5,7 +5,7 @@ Every place in the app where she chooses something, measured against the owner's
 
 1. **Grows, single** → one `ChoiceLink` row → pushed list (search from 8, "New …" first, returns on pick).
 2. **Grows, multi** → pushed list with ✓ and Done, a summary in the row ("A + B" / "3 tags"), "New …" first.
-3. **2–4 short peer options** → segmented (`SegmentedChoiceRow`), only while every word fits whole in its segment; otherwise the same options in two rows of equal cells (`SegmentGrid`, SEG-2 D124), and the menu row only for more than four options or when even two rows cannot hold a word whole (SEG-1, D113).
+3. **2–4 short peer options** → segmented (`SegmentedChoiceRow`), only while every word fits whole in its segment; otherwise the same options in one row of equal cells that wrap their words (`SegmentGrid`, SEG-2 D124, D136), drawn exactly like the native control (capsule track, gray capsule thumb, D139c), and the menu row only for more than four options or when even two rows cannot hold a word whole (SEG-1, D113).
 4. **4–7 fixed options** → the inline menu on the row (`MenuRow`).
 5. **Yes/no** → toggle.
 6. **Chips** only for filters and one-tap quick picks (client and follow-up filters, free time slots, minutes late,
