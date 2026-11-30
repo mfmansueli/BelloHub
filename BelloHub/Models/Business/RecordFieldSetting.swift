@@ -14,7 +14,8 @@ import Foundation
 ///
 /// `kind`, `options` and `unit` arrived after the first build (S3 stored only the four properties above), so decoding
 /// treats all three as optional: a value saved by that build reads back as a free-text field. `isRequired` and
-/// `serviceIDs` came later still and read back as "not required" and "every service".
+/// `serviceIDs` came later still and read back as "not required" and "every service". `place`, `showsInImportant`
+/// and `archivedOptions` (D130) read back as a visit field, not in "Importante saber", nothing archived.
 struct RecordFieldSetting: Identifiable, Hashable, Codable, Sendable {
     /// Keys of the fields she adds start with this, followed by a UUID that never changes and is never reused.
     static let customKeyPrefix = "custom-"
@@ -35,6 +36,14 @@ struct RecordFieldSetting: Identifiable, Hashable, Codable, Sendable {
     /// A text field's `options` are her own quick answers even when empty: she removed the profession's ones she does
     /// not use (SET-23). False, and empty `options`, offer the profession's answers from the catalog.
     var replacesCatalogAnswers: Bool
+    /// Filled on every visit or once on the client's record (D130). The catalog's fields are always visit fields.
+    var place: RecordFieldPlace
+    /// A client field she wants at the top of the client's record and when she registers a visit ("Importante
+    /// saber"). Never set on a visit field.
+    var showsInImportant: Bool
+    /// Answers she archived in "Respostas salvas": no longer offered, kept to restore. Records keep the words they
+    /// were written with whatever happens here.
+    var archivedOptions: [String]
 
     var id: String { "\(profession.rawValue)|\(key)" }
 
@@ -71,7 +80,10 @@ struct RecordFieldSetting: Identifiable, Hashable, Codable, Sendable {
         unit: String? = nil,
         isRequired: Bool = false,
         serviceIDs: [UUID] = [],
-        replacesCatalogAnswers: Bool = false
+        replacesCatalogAnswers: Bool = false,
+        place: RecordFieldPlace = .visit,
+        showsInImportant: Bool = false,
+        archivedOptions: [String] = []
     ) {
         self.profession = profession
         self.key = key
@@ -83,10 +95,14 @@ struct RecordFieldSetting: Identifiable, Hashable, Codable, Sendable {
         self.isRequired = isRequired
         self.serviceIDs = serviceIDs
         self.replacesCatalogAnswers = replacesCatalogAnswers
+        self.place = place
+        self.showsInImportant = showsInImportant
+        self.archivedOptions = archivedOptions
     }
 
     private enum CodingKeys: String, CodingKey {
         case profession, key, customName, isOn, kind, options, unit, isRequired, serviceIDs, replacesCatalogAnswers
+        case place, showsInImportant, archivedOptions
     }
 
     init(from decoder: any Decoder) throws {
@@ -101,5 +117,8 @@ struct RecordFieldSetting: Identifiable, Hashable, Codable, Sendable {
         isRequired = try container.decodeIfPresent(Bool.self, forKey: .isRequired) ?? false
         serviceIDs = try container.decodeIfPresent([UUID].self, forKey: .serviceIDs) ?? []
         replacesCatalogAnswers = try container.decodeIfPresent(Bool.self, forKey: .replacesCatalogAnswers) ?? false
+        place = try container.decodeIfPresent(RecordFieldPlace.self, forKey: .place) ?? .visit
+        showsInImportant = try container.decodeIfPresent(Bool.self, forKey: .showsInImportant) ?? false
+        archivedOptions = try container.decodeIfPresent([String].self, forKey: .archivedOptions) ?? []
     }
 }
