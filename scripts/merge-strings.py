@@ -57,6 +57,10 @@ def merge(batch_path, catalog):
             if isinstance(value, dict) and "*" in value:
                 # {"*": text}: the same text for every plural category the language needs.
                 value = {category: value["*"] for category in sorted(lib.plural_required(language))}
+            if language == "pt-BR" and isinstance(value, dict) and "other" in value and "zero" not in value:
+                # Brazilian Portuguese puts 0 in the "one" category ("0 cliente"), but says "0 clientes": zero takes
+                # the plural (owner, 2026-11-30). One rule here covers every count the app shows.
+                value = {**value, "zero": value["other"]}
             entry["localizations"][language] = lib.localization_entry(value, state)
         catalog["strings"][key] = entry
         count += 1

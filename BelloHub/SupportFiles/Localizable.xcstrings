@@ -2305,6 +2305,12 @@
                   "state" : "needs_review",
                   "value" : "%lld agendamentos online futuros serão cancelados."
                 }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld agendamentos online futuros serão cancelados."
+                }
               }
             }
           }
@@ -10861,6 +10867,12 @@
                   "state" : "needs_review",
                   "value" : "E mais %lld na sua agenda."
                 }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "E mais %lld na sua agenda."
+                }
               }
             }
           }
@@ -11763,6 +11775,12 @@
                 }
               },
               "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld tentativas"
+                }
+              },
+              "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
                   "value" : "%lld tentativas"
@@ -36343,6 +36361,12 @@
                   "state" : "needs_review",
                   "value" : "%lld agendados"
                 }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld agendados"
+                }
               }
             }
           }
@@ -37969,6 +37993,12 @@
                   "state" : "needs_review",
                   "value" : "%lld dias"
                 }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld dias"
+                }
               }
             }
           }
@@ -39141,6 +39171,12 @@
                 }
               },
               "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Bloquear e cancelar %lld agendamentos"
+                }
+              },
+              "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
                   "value" : "Bloquear e cancelar %lld agendamentos"
@@ -44731,6 +44767,12 @@
                   "state" : "needs_review",
                   "value" : "%lld acompanhantes"
                 }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld acompanhantes"
+                }
               }
             }
           }
@@ -46353,6 +46395,12 @@
                 }
               },
               "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld horas"
+                }
+              },
+              "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
                   "value" : "%lld horas"
@@ -51223,6 +51271,12 @@
                   "state" : "needs_review",
                   "value" : "%lld dias de antecedência"
                 }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld dias de antecedência"
+                }
               }
             }
           }
@@ -55369,6 +55423,12 @@
                   "state" : "needs_review",
                   "value" : "%1$lld horários livres, o primeiro às %2$@"
                 }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld horários livres, o primeiro às %2$@"
+                }
               }
             }
           }
@@ -57891,6 +57951,12 @@
                 }
               },
               "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Oferecer este horário a %lld pessoas na espera"
+                }
+              },
+              "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
                   "value" : "Oferecer este horário a %lld pessoas na espera"
@@ -62401,6 +62467,12 @@
                   "state" : "needs_review",
                   "value" : "%lld vezes"
                 }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld vezes"
+                }
               }
             }
           }
@@ -65013,6 +65085,12 @@
                 }
               },
               "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld restantes"
+                }
+              },
+              "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
                   "value" : "%lld restantes"
@@ -74023,6 +74101,12 @@
                   "state" : "needs_review",
                   "value" : "%lld etiquetas"
                 }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld etiquetas"
+                }
               }
             }
           }
@@ -75375,6 +75459,12 @@
                 }
               },
               "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld itens"
+                }
+              },
+              "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
                   "value" : "%lld itens"
@@ -79885,6 +79975,12 @@
                   "state" : "needs_review",
                   "value" : "%lld faltas sem aviso"
                 }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld faltas sem aviso"
+                }
               }
             }
           }
@@ -80697,6 +80793,12 @@
                 }
               },
               "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "A cada ~%lld semanas"
+                }
+              },
+              "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
                   "value" : "A cada ~%lld semanas"
@@ -95197,6 +95299,12 @@
                   "state" : "needs_review",
                   "value" : "%lld fotos sem atendimento"
                 }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld fotos sem atendimento"
+                }
               }
             }
           }
@@ -95563,6 +95671,12 @@
                   "state" : "needs_review",
                   "value" : "%lld reações anotadas"
                 }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld reações anotadas"
+                }
               }
             }
           }
@@ -95925,6 +96039,12 @@
                 }
               },
               "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld fotos"
+                }
+              },
+              "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
                   "value" : "%lld fotos"
@@ -132385,6 +132505,12 @@
                   "state" : "needs_review",
                   "value" : "%lld ou mais pontos"
                 }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld ou mais pontos"
+                }
               }
             }
           }
@@ -132747,6 +132873,12 @@
                 }
               },
               "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "As respostas somam no máximo %lld pontos."
+                }
+              },
+              "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
                   "value" : "As respostas somam no máximo %lld pontos."
@@ -144907,6 +145039,12 @@
                   "state" : "needs_review",
                   "value" : "%lld perguntas"
                 }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld perguntas"
+                }
               }
             }
           }
@@ -146979,6 +147117,12 @@
                 }
               },
               "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld meses"
+                }
+              },
+              "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
                   "value" : "%lld meses"
@@ -149149,6 +149293,12 @@
                   "state" : "needs_review",
                   "value" : "%lld perguntas"
                 }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld perguntas"
+                }
               }
             }
           }
@@ -149421,6 +149571,12 @@
                 }
               },
               "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld respostas"
+                }
+              },
+              "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
                   "value" : "%lld respostas"
@@ -151771,6 +151927,12 @@
                   "state" : "needs_review",
                   "value" : "%lld registros"
                 }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld registros"
+                }
               }
             }
           }
@@ -154117,6 +154279,12 @@
                   "state" : "needs_review",
                   "value" : "%lld registros"
                 }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld registros"
+                }
               }
             }
           }
@@ -155739,6 +155907,12 @@
                 }
               },
               "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Revisar a cada %lld meses"
+                }
+              },
+              "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
                   "value" : "Revisar a cada %lld meses"
@@ -163309,6 +163483,12 @@
                   "state" : "needs_review",
                   "value" : "%lld clientes novos querem agendar"
                 }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld clientes novos querem agendar"
+                }
               }
             }
           }
@@ -163581,6 +163761,12 @@
                 }
               },
               "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld convidados novos querem agendar"
+                }
+              },
+              "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
                   "value" : "%lld convidados novos querem agendar"
@@ -163861,6 +164047,12 @@
                   "state" : "needs_review",
                   "value" : "%lld pacientes novos querem agendar"
                 }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld pacientes novos querem agendar"
+                }
               }
             }
           }
@@ -164133,6 +164325,12 @@
                 }
               },
               "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld alunos novos querem agendar"
+                }
+              },
+              "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
                   "value" : "%lld alunos novos querem agendar"
@@ -166389,6 +166587,12 @@
                 }
               },
               "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld restantes"
+                }
+              },
+              "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
                   "value" : "%lld restantes"
@@ -169545,6 +169749,12 @@
                 }
               },
               "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld linhas"
+                }
+              },
+              "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
                   "value" : "%lld linhas"
@@ -172975,6 +173185,12 @@
                   "state" : "needs_review",
                   "value" : "%lld entradas ignoradas"
                 }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld entradas ignoradas"
+                }
               }
             }
           }
@@ -173517,6 +173733,12 @@
                 }
               },
               "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld novos clientes"
+                }
+              },
+              "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
                   "value" : "%lld novos clientes"
@@ -175503,6 +175725,12 @@
                 }
               },
               "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "e mais %lld"
+                }
+              },
+              "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
                   "value" : "e mais %lld"
@@ -183609,6 +183837,12 @@
                 }
               },
               "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld idiomas"
+                }
+              },
+              "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
                   "value" : "%lld idiomas"
@@ -192349,6 +192583,12 @@
                   "state" : "needs_review",
                   "value" : "%lld campos ativos"
                 }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld campos ativos"
+                }
               }
             }
           }
@@ -192891,6 +193131,12 @@
                 }
               },
               "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld etiquetas"
+                }
+              },
+              "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
                   "value" : "%lld etiquetas"
@@ -193977,6 +194223,12 @@
                 }
               },
               "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld adicionais"
+                }
+              },
+              "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
                   "value" : "%lld adicionais"
@@ -198483,6 +198735,12 @@
                 }
               },
               "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Contadas nos últimos %lld meses."
+                }
+              },
+              "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
                   "value" : "Contadas nos últimos %lld meses."
@@ -204793,6 +205051,12 @@
                   "state" : "needs_review",
                   "value" : "%lld meses"
                 }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld meses"
+                }
               }
             }
           }
@@ -205519,6 +205783,12 @@
                   "state" : "needs_review",
                   "value" : "%lld avisos"
                 }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld avisos"
+                }
               }
             }
           }
@@ -206155,6 +206425,12 @@
                   "state" : "needs_review",
                   "value" : "%lld atendimentos para encerrar ou registrar."
                 }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld atendimentos para encerrar ou registrar."
+                }
               }
             }
           }
@@ -206521,6 +206797,12 @@
                   "state" : "needs_review",
                   "value" : "Você tem %lld atendimentos hoje."
                 }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Você tem %lld atendimentos hoje."
+                }
               }
             }
           }
@@ -206883,6 +207165,12 @@
                 }
               },
               "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Hora do retorno de %lld clientes."
+                }
+              },
+              "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
                   "value" : "Hora do retorno de %lld clientes."
@@ -207433,6 +207721,12 @@
                   "state" : "needs_review",
                   "value" : "%lld atendimentos estão esperando o registro."
                 }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld atendimentos estão esperando o registro."
+                }
               }
             }
           }
@@ -207795,6 +208089,12 @@
                 }
               },
               "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld lembretes estão prontos para enviar."
+                }
+              },
+              "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
                   "value" : "%lld lembretes estão prontos para enviar."
@@ -231565,6 +231865,12 @@
                   "state" : "needs_review",
                   "value" : "%1$lld clientes novos aguardando aprovação · %2$@"
                 }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld clientes novos aguardando aprovação · %2$@"
+                }
               }
             }
           }
@@ -231837,6 +232143,12 @@
                 }
               },
               "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld convidados novos aguardando aprovação · %2$@"
+                }
+              },
+              "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
                   "value" : "%1$lld convidados novos aguardando aprovação · %2$@"
@@ -232117,6 +232429,12 @@
                   "state" : "needs_review",
                   "value" : "%lld clientes novos aguardando aprovação"
                 }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld clientes novos aguardando aprovação"
+                }
               }
             }
           }
@@ -232389,6 +232707,12 @@
                 }
               },
               "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld convidados novos aguardando aprovação"
+                }
+              },
+              "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
                   "value" : "%lld convidados novos aguardando aprovação"
@@ -232669,6 +232993,12 @@
                   "state" : "needs_review",
                   "value" : "%lld pacientes novos aguardando aprovação"
                 }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld pacientes novos aguardando aprovação"
+                }
               }
             }
           }
@@ -232941,6 +233271,12 @@
                 }
               },
               "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld alunos novos aguardando aprovação"
+                }
+              },
+              "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
                   "value" : "%lld alunos novos aguardando aprovação"
@@ -233221,6 +233557,12 @@
                   "state" : "needs_review",
                   "value" : "%1$lld pacientes novos aguardando aprovação · %2$@"
                 }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld pacientes novos aguardando aprovação · %2$@"
+                }
               }
             }
           }
@@ -233493,6 +233835,12 @@
                 }
               },
               "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%1$lld alunos novos aguardando aprovação · %2$@"
+                }
+              },
+              "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
                   "value" : "%1$lld alunos novos aguardando aprovação · %2$@"
@@ -236743,6 +237091,12 @@
                   "state" : "needs_review",
                   "value" : "Alterações sem custo até %lld horas antes."
                 }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Alterações sem custo até %lld horas antes."
+                }
               }
             }
           }
@@ -237015,6 +237369,12 @@
                 }
               },
               "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "{professional} guarda seu horário por %lld minutos se você se atrasar. Avise por esta página."
+                }
+              },
+              "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
                   "value" : "{professional} guarda seu horário por %lld minutos se você se atrasar. Avise por esta página."
@@ -237295,6 +237655,12 @@
                   "state" : "needs_review",
                   "value" : "Após %lld faltas sem aviso, {professional} confirma pessoalmente seus novos agendamentos."
                 }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Após %lld faltas sem aviso, {professional} confirma pessoalmente seus novos agendamentos."
+                }
               }
             }
           }
@@ -237567,6 +237933,12 @@
                 }
               },
               "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Após %lld faltas sem aviso, o agendamento online é pausado e você pode agendar falando direto com {professional}."
+                }
+              },
+              "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
                   "value" : "Após %lld faltas sem aviso, o agendamento online é pausado e você pode agendar falando direto com {professional}."
@@ -238653,6 +239025,12 @@
                 }
               },
               "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Você pode remarcar até %lld vezes."
+                }
+              },
+              "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
                   "value" : "Você pode remarcar até %lld vezes."
@@ -258373,6 +258751,12 @@
                   "state" : "needs_review",
                   "value" : "%lld serviços"
                 }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld serviços"
+                }
               }
             }
           }
@@ -266209,6 +266593,12 @@
                   "state" : "needs_review",
                   "value" : "%lld respostas"
                 }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld respostas"
+                }
               }
             }
           }
@@ -272335,6 +272725,12 @@
                   "state" : "needs_review",
                   "value" : "Restam %lld cadastros grátis"
                 }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Restam %lld cadastros grátis"
+                }
               }
             }
           }
@@ -272697,6 +273093,12 @@
                 }
               },
               "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Restam %lld cadastros grátis"
+                }
+              },
+              "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
                   "value" : "Restam %lld cadastros grátis"
@@ -279367,6 +279769,12 @@
                   "state" : "needs_review",
                   "value" : "%lld arquivadas"
                 }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld arquivadas"
+                }
               }
             }
           }
@@ -279639,6 +280047,12 @@
                 }
               },
               "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld opções"
+                }
+              },
+              "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
                   "value" : "%lld opções"
@@ -279919,6 +280333,12 @@
                   "state" : "needs_review",
                   "value" : "Usada por %lld clientes. As fichas mantêm as palavras antigas."
                 }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Usada por %lld clientes. As fichas mantêm as palavras antigas."
+                }
               }
             }
           }
@@ -280191,6 +280611,12 @@
                 }
               },
               "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Usada em %lld registros. Eles mantêm as palavras antigas."
+                }
+              },
+              "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
                   "value" : "Usada em %lld registros. Eles mantêm as palavras antigas."
@@ -281641,6 +282067,12 @@
                   "state" : "needs_review",
                   "value" : "Usada por %lld clientes"
                 }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Usada por %lld clientes"
+                }
               }
             }
           }
@@ -282003,6 +282435,12 @@
                 }
               },
               "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Usada em %lld registros"
+                }
+              },
+              "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
                   "value" : "Usada em %lld registros"
@@ -285883,6 +286321,12 @@
                   "state" : "needs_review",
                   "value" : "%lld serviços"
                 }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld serviços"
+                }
               }
             }
           }
@@ -286969,6 +287413,12 @@
                   "state" : "needs_review",
                   "value" : "%lld contraindicações"
                 }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld contraindicações"
+                }
               }
             }
           }
@@ -287691,6 +288141,12 @@
                 }
               },
               "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld serviços ficarão sem categoria. Nada mais muda neles."
+                }
+              },
+              "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
                   "value" : "%lld serviços ficarão sem categoria. Nada mais muda neles."
@@ -289591,6 +290047,12 @@
                   "state" : "needs_review",
                   "value" : "%lld agendamentos futuros usam este serviço e continuam marcados."
                 }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld agendamentos futuros usam este serviço e continuam marcados."
+                }
               }
             }
           }
@@ -289953,6 +290415,12 @@
                 }
               },
               "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld pessoas da sua lista de espera pediram este serviço e continuam na lista."
+                }
+              },
+              "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
                   "value" : "%lld pessoas da sua lista de espera pediram este serviço e continuam na lista."
@@ -301123,6 +301591,12 @@
                   "state" : "needs_review",
                   "value" : "Links e QR codes já compartilhados funcionam por mais %lld dias. Depois, só o novo link funciona."
                 }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Links e QR codes já compartilhados funcionam por mais %lld dias. Depois, só o novo link funciona."
+                }
               }
             }
           }
@@ -303109,6 +303583,12 @@
                   "state" : "needs_review",
                   "value" : "%lld alterações ainda não foram enviadas. Se você sair agora, elas serão apagadas."
                 }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld alterações ainda não foram enviadas. Se você sair agora, elas serão apagadas."
+                }
               }
             }
           }
@@ -304461,6 +304941,12 @@
                 }
               },
               "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld pessoas vão perder esta etiqueta. Sua lista continua como está."
+                }
+              },
+              "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
                   "value" : "%lld pessoas vão perder esta etiqueta. Sua lista continua como está."
@@ -306631,6 +307117,12 @@
                   "state" : "needs_review",
                   "value" : "%lld pessoas"
                 }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld pessoas"
+                }
               }
             }
           }
@@ -308257,6 +308749,12 @@
                   "state" : "needs_review",
                   "value" : "%lld clientes"
                 }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld clientes"
+                }
               }
             }
           }
@@ -308709,6 +309207,12 @@
                 }
               },
               "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld convidados"
+                }
+              },
+              "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
                   "value" : "%lld convidados"
@@ -309169,6 +309673,12 @@
                   "state" : "needs_review",
                   "value" : "%lld pacientes"
                 }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld pacientes"
+                }
               }
             }
           }
@@ -309621,6 +310131,12 @@
                 }
               },
               "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld alunos"
+                }
+              },
+              "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
                   "value" : "%lld alunos"
@@ -315567,6 +316083,12 @@
                 }
               },
               "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Mais %lld clientes importados"
+                }
+              },
+              "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
                   "value" : "Mais %lld clientes importados"
@@ -327997,6 +328519,12 @@
                   "state" : "needs_review",
                   "value" : "Oferecido a %lld pessoas"
                 }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Oferecido a %lld pessoas"
+                }
               }
             }
           }
@@ -331419,6 +331947,12 @@
                 }
               },
               "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld opções"
+                }
+              },
+              "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
                   "value" : "%lld opções"
@@ -337635,6 +338169,12 @@
                 }
               },
               "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld produtos"
+                }
+              },
+              "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
                   "value" : "%lld produtos"
@@ -357171,6 +357711,12 @@
                 }
               },
               "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Sugestão: %lld min entre atendimentos para o deslocamento."
+                }
+              },
+              "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
                   "value" : "Sugestão: %lld min entre atendimentos para o deslocamento."
