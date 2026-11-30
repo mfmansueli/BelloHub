@@ -22,6 +22,7 @@ import {
   text,
   CountryCode
 } from './common.js';
+import { PublicFormSchema } from './forms.js';
 import { AvailabilityInputSchema, PublicProfileInputSchema } from './profile.js';
 
 const Decision = z.enum(['allowed', 'needsSubscription']);
@@ -192,6 +193,22 @@ export const mintManageLink = {
   output: z.strictObject({ url: z.url().max(300), expiresAt: Instant })
 };
 
+/**
+ * FORMS-B (D132): one individual link to one form version for one client (`<web>/f/<token>`). `form` is the
+ * published version of one of her own forms (Pro); no `form` is the health form (always free). The app makes the
+ * `linkId` and keeps which client it is for; the server never learns it.
+ */
+export const createFormLink = {
+  input: z.strictObject({ linkId: Uuid, form: PublicFormSchema.optional() }),
+  output: z.strictObject({ url: z.url().max(300), expiresAt: Instant })
+};
+
+/** FORMS-B: she cancels a link she made; the page then says the link no longer works. */
+export const cancelFormLink = {
+  input: z.strictObject({ linkId: Uuid }),
+  output: OkSchema
+};
+
 /** Registers an appointment added by hand, creates a booking doc with phone/email hashes and mints a manage link. */
 export const registerManualBooking = {
   input: z.strictObject({
@@ -334,8 +351,10 @@ export const getMailboxItem = {
   input: z.strictObject({ itemId: Uuid }),
   output: z.strictObject({
     itemId: Uuid,
-    kind: z.enum(['intake', 'checkin', 'datarequest']),
-    bookingId: z.string(),
+    kind: z.enum(['intake', 'checkin', 'datarequest', 'form']),
+    /** Absent for an item that came through a form link (`formLinkId`). */
+    bookingId: z.string().optional(),
+    formLinkId: Uuid.optional(),
     createdAt: Instant,
     envelope: EnvelopeSchema
   })

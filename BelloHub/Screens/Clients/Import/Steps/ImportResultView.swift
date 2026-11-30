@@ -47,7 +47,7 @@ struct ImportResultView: View {
         VStack(alignment: .leading, spacing: Spacing.md) {
             if result.registered > 0 {
                 SuccessSeal(size: 64).announcesScreen(LocalizedStringResource(
-                    "import.result.title", defaultValue: "\(result.registered) new registrations"
+                    "import.result.title", defaultValue: "\(result.registered) new clients"
                 ))
             } else {
                 Image(icon: .info)
@@ -77,7 +77,7 @@ struct ImportResultView: View {
     private var title: Text {
         if result.registered > 0 {
             Text(spoken: LocalizedStringResource(
-                "import.result.title", defaultValue: "\(result.registered) new registrations"
+                "import.result.title", defaultValue: "\(result.registered) new clients"
             ), locale: locale)
         } else {
             Text("import.result.titleNone")

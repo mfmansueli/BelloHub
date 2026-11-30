@@ -52,6 +52,10 @@ export const RATE = {
   ownerCalls: perMinute(120),
   /** "Message <client>" asks for the client's own manage link (`mintManageLink`). */
   manageLinkOwner: perHour(60),
+  /** FORMS-B: her app makes (or asks again for) a form link per client; "share again" calls it once more. */
+  formLinkOwner: perHour(120),
+  /** FORMS-B: one answer per form link, so a handful covers the page's retries. */
+  sealedFormLink: perHour(5),
   deleteOwnerDay: perDay(20)
 } as const;
 
@@ -114,6 +118,8 @@ export const OFFER_DEFAULT_MINUTES = 180;
 
 export const SIZE = {
   intakeBytes: 256 * 1024,
+  /** FORMS-B: the sealed answers to one of her own forms (at most 50 questions, no photos). */
+  formBytes: 64 * 1024,
   checkinBytes: 3 * 1024 * 1024,
   dataRequestBytes: 8 * 1024,
   /** Envelope overhead allowed on top of the plaintext cap: padding, the 16 byte tag. */
@@ -124,6 +130,24 @@ export const SIZE = {
   photoBytes: 120 * 1024,
   intakeTemplateBytes: 200 * 1024,
   portalBytes: 64 * 1024
+} as const;
+
+/** FORMS-B (D132): a form link stops taking answers this long after it was made (the mailbox's own life). */
+export const FORM_LINK_DAYS = 30;
+/** FORMS-B: an expired form link is kept this long, so the page can say "expired" instead of "not found", then purged. */
+export const FORM_LINK_PURGE_DAYS = 7;
+
+/**
+ * FORMS-B: the caps of a published form (forms-link-contract.md section 4). The app's `CustomFormRules` keeps her inside
+ * them; the server refuses anything bigger, so one link document can never approach Firestore's 1 MiB.
+ */
+export const FORM = {
+  titleChars: 80,
+  detailsChars: 400,
+  questions: 50,
+  questionChars: 240,
+  options: 20,
+  optionChars: 120
 } as const;
 
 /** Rows handled per cleanup pass; the job loops until a pass finds nothing. */

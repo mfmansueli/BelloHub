@@ -43,7 +43,7 @@ final class ImportAuditUITests: XCTestCase {
             try audit(app, "\(tag) ready")
 
             tapImportOnReady(app)
-            XCTAssertTrue(app.staticTexts["importClients.sources.title"].waitToExist(timeout: 5), "\(tag) sources")
+            XCTAssertTrue(app.staticTexts["importClients.sources.intro"].waitToExist(timeout: 5), "\(tag) sources")
             try audit(app, "\(tag) sources")
 
             try auditContactsPath(app, tag: tag)
@@ -64,12 +64,12 @@ final class ImportAuditUITests: XCTestCase {
         app.tapButton("importClients.result.viewClientsButton")
         XCTAssertTrue(app.staticTexts["onboarding.ready.title"].waitToExist(timeout: 5), "\(tag) back to ready")
         tapImportOnReady(app)
-        XCTAssertTrue(app.staticTexts["importClients.sources.title"].waitToExist(timeout: 5))
+        XCTAssertTrue(app.staticTexts["importClients.sources.intro"].waitToExist(timeout: 5))
     }
 
     private func auditSpreadsheetPath(_ app: XCUIApplication, tag: String) throws {
         app.tapButton("importClients.source.spreadsheet")
-        XCTAssertTrue(app.staticTexts["importClients.mapping.title"].waitToExist(timeout: 5), "\(tag) mapping")
+        XCTAssertTrue(app.staticTexts["importClients.mapping.file"].waitToExist(timeout: 5), "\(tag) mapping")
         try audit(app, "\(tag) mapping")
 
         app.tapButton("importClients.mapping.continueButton")

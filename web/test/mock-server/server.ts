@@ -127,6 +127,8 @@ export async function startMock(port: number, distDirectory: string | null): Pro
         return api.getPortal(data);
       case 'getFormContext':
         return api.getFormContext(data);
+      case 'getFormLinkContext':
+        return api.getFormLinkContext(data);
       case 'submitSealed':
         return api.submitSealed(data);
       default:
@@ -155,6 +157,8 @@ export async function startMock(port: number, distDirectory: string | null): Pro
       case '/__test/set-status':
         api.setStatus(String(body['bookingId']), String(body['status']) as never);
         return send(response, 200, { ok: true });
+      case '/__test/seed-form-link':
+        return send(response, 200, api.seedFormLink(body as never));
       case '/__test/seed-expired':
         return send(response, 200, { token: api.seedExpired(String(body['slug'])) });
       case '/__test/config':

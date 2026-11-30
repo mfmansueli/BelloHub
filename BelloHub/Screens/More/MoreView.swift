@@ -175,21 +175,23 @@ struct MoreView: View {
         VStack(alignment: .leading, spacing: 0) {
             sectionHeader(Text(verbatim: profile.clientTerm.titlePlural(in: locale)))
             ListCard(dividerInset: 72) {
-                link(.recordTemplate, identifier: "more.recordFieldsRow") {
-                    SettingsRow(
-                        icon: .sliders, tint: .sage, title: Text("more.row.recordFields"),
-                        subtitle: recordFieldsSubtitle, showsChevron: true
-                    )
-                }
+                // D130: Formulários first (FORMS-A owns its screen), then Ficha e atendimento, Respostas salvas,
+                // Etiquetas and Importar clientes, as the approved prototype orders them.
                 link(.formTemplates, identifier: "more.formsRow") {
                     SettingsRow(
                         icon: .document, tint: .peach, title: Text("more.row.forms"),
                         subtitle: Text("forms.moreRow.subtitle"), showsChevron: true
                     )
                 }
+                link(.recordTemplate, identifier: "more.recordFieldsRow") {
+                    SettingsRow(
+                        icon: .sliders, tint: .sage, title: Text("more.row.recordFields"),
+                        subtitle: recordFieldsSubtitle, showsChevron: true
+                    )
+                }
                 link(.personalization, identifier: "more.personalizationRow") {
                     SettingsRow(
-                        icon: .sliders, tint: .peach, title: Text("more.row.personalization"),
+                        icon: .list, tint: .peach, title: Text("more.row.personalization"),
                         subtitle: Text("more.row.personalization.subtitle"), showsChevron: true
                     )
                 }
@@ -201,8 +203,8 @@ struct MoreView: View {
                 }
                 Button { showsImport = true } label: {
                     SettingsRow(
-                        icon: .userPlus, tint: .peach, title: Text("integrations.import"),
-                        subtitle: Text("integrations.import.subtitle"), showsChevron: true
+                        icon: .download, tint: .peach, title: Text("more.row.import"),
+                        subtitle: Text("more.row.import.subtitle"), showsChevron: true
                     )
                 }
                 .buttonStyle(.plain)
@@ -268,10 +270,11 @@ struct MoreView: View {
         ), locale: locale)
     }
 
+    /// "2 campos da ficha · 7 do atendimento" (D130): her client fields and the visit fields in use.
     private var recordFieldsSubtitle: Text? {
         guard let on = summary.fieldsOn else { return nil }
         return Text(spoken: LocalizedStringResource(
-            "more.row.recordFields.count", defaultValue: "\(on) fields on"
+            "more.row.recordFields.split", defaultValue: "\(summary.clientFields) on the record · \(on) at visits"
         ), locale: locale)
     }
 

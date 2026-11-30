@@ -20,6 +20,7 @@ struct TagEditorSheet: View {
     @State private var isSaving = false
     @State private var pendingDeletion: Tag?
     @State private var asksDiscard = false
+    @State private var showsMore = false
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
     @FocusState private var isFocused: Bool
@@ -50,7 +51,7 @@ struct TagEditorSheet: View {
                     )
                     .focused($isFocused)
                     colorChoice
-                    if let tag = mode.tag { deleteButton(for: tag) }
+                    if let tag = mode.tag { moreOptions(for: tag) }
                 }
                 .padding(.horizontal, Spacing.gutter)
                 .padding(.vertical, Spacing.md)
@@ -84,54 +85,37 @@ struct TagEditorSheet: View {
 
     // MARK: - Parts
 
-    /// Four buttons, one per semantic color. A system `ColorPicker` offers any color; a tag may only use the four of
-    /// the palette (stored as tokens, with measured contrast), so the choice is built from them.
+    /// One chip per semantic color, with its dot (D130, as the field editor's chips). A system `ColorPicker` offers any
+    /// color; a tag may only use the four of the palette (stored as tokens, with measured contrast).
     private var colorChoice: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
             Text("tags.editor.color").font(Typography.metaStrong).foregroundStyle(Palette.ink2)
                 .accessibilityAddTraits(.isHeader)
-            FittingGrid {
+            FlowLayout {
                 ForEach(TagColor.allCases) { option in
-                    colorButton(option)
+                    Button { color = option } label: {
+                        HStack(spacing: Spacing.xs) {
+                            TagDot(color: option, size: 12).accessibilityHidden(true)
+                            Text(spoken: option.name, locale: locale)
+                        }
+                    }
+                    .buttonStyle(.belloChip(selected: option == color))
+                    .accessibilityAddTraits(option == color ? .isSelected : [])
+                    .accessibilityIdentifier("tagEditor.color.\(option.token)")
                 }
             }
         }
     }
 
-    private func colorButton(_ option: TagColor) -> some View {
-        let isSelected = option == color
-        let shape = RoundedRectangle(cornerRadius: Radius.tile, style: .continuous)
-        return Button { color = option } label: {
-            HStack(spacing: Spacing.row) {
-                TagDot(color: option, size: 24)
-                Text(spoken: option.name, locale: locale).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                Spacer(minLength: 0)
-                // Kept in place when off: a choice never changes the button's width, so the grid stays put.
-                Image(icon: .check)
-                    .iconFont(13, weight: .bold)
-                    .foregroundStyle(Palette.onAction)
-                    .iconFrame(28)
-                    .background(Palette.action, in: Circle())
-                    .opacity(isSelected ? 1 : 0)
-                    .accessibilityHidden(true)
-            }
-            .padding(.horizontal, Spacing.md)
-            .frame(maxWidth: .infinity, minHeight: 56, alignment: .leading)
-            .background(isSelected ? Palette.surface : Palette.sunken, in: shape)
-            .overlay { if isSelected { shape.strokeBorder(Palette.selectionInk, lineWidth: 1.5) } }
-            .contentShape(shape)
+    /// "Mais opções": deleting, folded away (native disclosure).
+    private func moreOptions(for tag: Tag) -> some View {
+        MoreOptionsDisclosure(isExpanded: $showsMore, identifier: "tagEditor.moreButton") {
+            Button { pendingDeletion = tag } label: { Text("tags.editor.delete") }
+                .buttonStyle(.belloDestructive)
+                .padding(.top, Spacing.sm)
+                .accessibilityIdentifier("tagEditor.deleteButton")
+                .tagDeletionDialog($pendingDeletion, clientCount: viewModel.clientCount(for:), onConfirm: delete)
         }
-        .buttonStyle(.plain)
-        .accessibilityAddTraits(isSelected ? .isSelected : [])
-        .accessibilityIdentifier("tagEditor.color.\(option.token)")
-    }
-
-    private func deleteButton(for tag: Tag) -> some View {
-        Button { pendingDeletion = tag } label: { Text("tags.editor.delete") }
-            .buttonStyle(.belloDestructive)
-            .padding(.top, Spacing.sm)
-            .accessibilityIdentifier("tagEditor.deleteButton")
-            .tagDeletionDialog($pendingDeletion, clientCount: viewModel.clientCount(for:), onConfirm: delete)
     }
 
     private var saveButton: some View {

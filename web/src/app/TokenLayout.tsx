@@ -1,4 +1,4 @@
-// The frame of every page opened with a personal link (/m/{token}, /p/{token}): it loads what the link opens,
+// The frame of every page opened with a personal link (/m/{token}, /p/{token}, /f/{token}): it loads what the link opens,
 // picks the page language from the professional's offered languages, and turns an unknown or expired link into a
 // friendly page (docs/10 section 2). The token is only ever held in memory and the URL.
 
@@ -21,9 +21,14 @@ interface Props<T> {
   readonly deps: readonly unknown[];
   readonly professionalOf: (data: T) => ProfessionalLite;
   readonly children: (data: T, update: (next: T) => void, reload: () => void) => ComponentChildren;
+  /**
+   * A link with its own words for "gone" and "expired": a form link has no visit that is over and no booking page to
+   * send her to, so the booking links' expired page would say the wrong thing.
+   */
+  readonly linkError?: (code: 'notFound' | 'expired') => JSX.Element;
 }
 
-export function TokenLayout<T>({ load, deps, professionalOf, children }: Props<T>): JSX.Element {
+export function TokenLayout<T>({ load, deps, professionalOf, children, linkError }: Props<T>): JSX.Element {
   const { state, reload } = useAsync(load, deps);
   const { t, locale, ready } = useI18n();
   const [override, setOverride] = useState<{ base: unknown; data: T } | null>(null);
@@ -40,6 +45,7 @@ export function TokenLayout<T>({ load, deps, professionalOf, children }: Props<T
   if (state.status === 'error') {
     const error = state.error;
     if (error instanceof ApiError && (error.code === 'notFound' || error.code === 'expired')) {
+      if (linkError !== undefined) return linkError(error.code);
       return <ExpiredLink slug={error.code === 'expired' && error.slug !== undefined && isValidSlug(error.slug) ? error.slug : null} />;
     }
     return <FullState title={t('state.loadFailed.title')} text={t('state.loadFailed.text')} action={{ label: t('common.retry'), onClick: reload }} testId="load-failed" />;

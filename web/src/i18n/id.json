@@ -238,6 +238,31 @@
   "cal.prevMonth": "Bulan sebelumnya",
   "cal.saved": "Berkas kalender disimpan.",
   "cal.unavailable": "{date}, tidak tersedia",
+  "cl10.answered.text": "{name} sudah menerima jawaban Anda untuk formulir ini. Tidak ada lagi yang perlu dilakukan.",
+  "cl10.answered.title": "Anda sudah menjawab",
+  "cl10.change": "Ubah",
+  "cl10.close": "Anda bisa menutup halaman ini.",
+  "cl10.done.text": "Jawaban Anda sudah disegel dan dikirim. Hanya {name} yang bisa membacanya.",
+  "cl10.done.title": "Jawaban terkirim",
+  "cl10.err.number": "Masukkan angka, misalnya {example}.",
+  "cl10.err.required": "Jawab pertanyaan ini untuk melanjutkan.",
+  "cl10.expired.text": "Tautan formulir berlaku 30 hari. Minta tautan baru kepada orang yang mengirimnya.",
+  "cl10.gone.text": "Tautan ini mungkin sudah dinonaktifkan. Minta tautan baru kepada orang yang mengirimnya.",
+  "cl10.gone.title": "Tautan ini sudah tidak berlaku.",
+  "cl10.justYou": "Tautan ini dibuat khusus untuk Anda.",
+  "cl10.minutes": {
+    "other": "sekitar {count} menit"
+  },
+  "cl10.notAnswered": "Tidak dijawab",
+  "cl10.questions": {
+    "other": "{count} pertanyaan"
+  },
+  "cl10.required": "wajib",
+  "cl10.review.title": "Periksa jawaban Anda",
+  "cl10.sealedNote": "Jawaban Anda disegel di perangkat ini sebelum dikirim. Hanya {name} yang bisa membacanya.",
+  "cl10.send": "Kirim jawaban",
+  "cl10.start": "Mulai",
+  "cl10.step": "Pertanyaan {current} dari {total}",
   "cl2.after": "Setelah {service} Anda · {date}",
   "cl2.bookAgain": "Buat janji lagi",
   "cl2.careEmpty": "{name} belum membagikan panduan perawatan lanjutan.",
@@ -499,5 +524,6 @@
   "where.homeNote": "Untuk layanan ke rumah, {name} akan menanyakan alamat Anda lewat WhatsApp.",
   "where.homeNoteNoWhatsApp": "Untuk layanan ke rumah, {name} akan menghubungi Anda untuk menanyakan alamat.",
   "where.addressNext": "{name} akan menanyakan alamat Anda lewat WhatsApp.",
-  "where.addressNextNoWhatsApp": "{name} akan menghubungi Anda untuk menanyakan alamat."
+  "where.addressNextNoWhatsApp": "{name} akan menghubungi Anda untuk menanyakan alamat.",
+  "cl10.optional": "opsional"
 }

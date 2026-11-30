@@ -11,7 +11,9 @@ import Foundation
 /// string is text, a list is choices.
 struct IntakePayload: Equatable, Sendable {
     let schema: Int
+    /// Empty when the form came through an individual form link (D132): `linkId` names it then.
     let bookingId: String
+    let linkId: String?
     let localeId: String?
     /// The template version the client answered; nil when the page sent something that is not a number.
     let formVersion: Int?
@@ -28,9 +30,14 @@ struct IntakePayload: Equatable, Sendable {
             throw DecodingError.dataCorrupted(.init(codingPath: [], debugDescription: "not an object"))
         }
         guard let schema = object["schema"] as? Int, (1...2).contains(schema),
-              let bookingId = object["bookingId"] as? String, !bookingId.isEmpty,
+              let bookingId = object["bookingId"] as? String,
               let rawAnswers = object["answers"] as? [String: Any]
         else { throw DecodingError.dataCorrupted(.init(codingPath: [], debugDescription: "not an intake payload")) }
+        let linkId = (object["linkId"] as? String).flatMap { $0.isEmpty ? nil : $0 }
+        // A visit's form names its booking, a form link's names its link: one of the two, never neither.
+        guard !bookingId.isEmpty || linkId != nil else {
+            throw DecodingError.dataCorrupted(.init(codingPath: [], debugDescription: "no booking and no link"))
+        }
         var answers: [String: HealthAnswer] = [:]
         for (key, value) in rawAnswers {
             guard let answer = HealthAnswer(payloadValue: value) else {
@@ -44,6 +51,7 @@ struct IntakePayload: Equatable, Sendable {
         return IntakePayload(
             schema: schema,
             bookingId: bookingId,
+            linkId: linkId,
             localeId: object["localeId"] as? String,
             formVersion: formVersion,
             answers: answers,

@@ -332,9 +332,9 @@ private extension ClientProfileView {
         onOpen(.health(clientID: viewModel.clientID, formID: formID))
     }
 
-    /// "Send form": the health form today; FORMS-B/C turn this one hook into the form picker.
+    /// "Send form": the form picker (health form and her own forms, D132), from the ⋯ menu and Documents.
     func sendForm() {
-        onAgendaSheet(.clientMessage(.init(clientID: viewModel.clientID, kind: .healthForm(appointmentID: nil))))
+        onRecordSheet(.sendForm(clientID: viewModel.clientID))
     }
 
     func timelineActions(clientID: UUID) -> RecordTimelineActions {

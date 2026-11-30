@@ -6,7 +6,7 @@
 //
 // Anything the mock enforces that the real functions do not is a test that proves nothing: keep the two in step.
 
-import { createHash, randomBytes } from 'node:crypto';
+import { createHash, randomBytes, randomUUID } from 'node:crypto';
 
 import type {
   BookedResult,
@@ -20,6 +20,7 @@ import type {
   VerificationProof,
   WireBooking,
   WireFormContext,
+  WireFormLinkContext,
   WirePortal,
   WireProfile,
 } from '../../src/api/types';
@@ -29,7 +30,7 @@ import { cancelMode, freeUntil, rescheduleMode, type PolicyValues } from '../../
 import { decodeBase64Url } from '../../src/lib/base64url';
 import { PAYLOAD_LIMITS, keyIdOf } from '../../src/crypto/envelope';
 import { inboxKeyFromSeed, openEnvelope } from '../support/open';
-import { SEED_INBOX_LABEL, scenarios, type Scenario } from './fixtures';
+import { CUSTOM_FORM, SEED_INBOX_LABEL, scenarios, type Scenario } from './fixtures';
 import { DEFAULT_RULES, freeSlots, isFree, type Busy, type SlotRules } from './slots';
 
 const MINUTE = 60_000;
@@ -57,6 +58,9 @@ const CODES: Readonly<Record<string, { http: number; status: string }>> = {
   KEY_MISMATCH: { http: 400, status: 'FAILED_PRECONDITION' },
   PAYLOAD_TOO_LARGE: { http: 400, status: 'INVALID_ARGUMENT' },
   CONFLICT: { http: 409, status: 'ABORTED' },
+  LINK_EXPIRED: { http: 404, status: 'NOT_FOUND' },
+  KIND_MISMATCH: { http: 400, status: 'INVALID_ARGUMENT' },
+  ALREADY_ANSWERED: { http: 409, status: 'ALREADY_EXISTS' },
   NOT_CONFIGURED: { http: 503, status: 'UNAVAILABLE' },
   TRY_AGAIN: { http: 503, status: 'UNAVAILABLE' },
   INTERNAL: { http: 500, status: 'INTERNAL' },
@@ -135,9 +139,21 @@ interface Portal {
   mode: 'direct' | 'approval' | 'paused';
 }
 
+/** FORMS-B: a form link as the server keeps it (`formLinks/{linkId}`): no client, ever. */
+interface FormLink {
+  slug: string;
+  linkId: string;
+  kind: 'custom' | 'health';
+  expiresAt: number;
+  /** The one answer: its item id and bytes, so the same envelope again is a retry and another one is refused. */
+  answer?: { itemId: string; ct: string };
+}
+
 export interface InboxItem {
   readonly slug: string;
   readonly bookingId: string;
+  /** FORMS-B: the item came through a form link; `bookingId` is empty then. */
+  readonly formLinkId?: string;
   readonly kind: string;
   readonly itemId: string;
   readonly payload: Record<string, unknown>;
@@ -226,6 +242,8 @@ export class MockApi {
   private readonly attempts = new Map<string, number>();
   private readonly items = new Map<string, string>();
   private readonly devices = new Map<string, Device>();
+  /** Form links by token (the server keeps only the token's hash). */
+  private readonly formLinks = new Map<string, FormLink>();
   /** Every `holdKey` a booking code was sent with (API.md 5.5), so a test can see the hold was stretched. */
   readonly codeHolds: string[] = [];
   readonly inbox: InboxItem[] = [];
@@ -256,6 +274,7 @@ export class MockApi {
     this.attempts.clear();
     this.items.clear();
     this.devices.clear();
+    this.formLinks.clear();
     this.codeHolds.length = 0;
     this.inbox.length = 0;
     this.waitlist.length = 0;
@@ -977,6 +996,8 @@ export class MockApi {
   async submitSealed(input: Json, now = Date.now()): Promise<Json> {
     this.maybeFail('submitSealed');
     if (this.inboxKey === null) throw new Error('mock not initialised');
+    if (input['link'] === 'form') return this.submitFormLink(input, now);
+    if (input['link'] !== undefined && input['link'] !== 'booking') throw new MockError('INVALID_ARGUMENT', { fields: ['link'] });
     const booking = this.bookingByToken(input['token'], now);
     const envelope = input['envelope'] as Partial<SealedEnvelope> | undefined;
     if (envelope === undefined || envelope.v !== 1 || envelope.suite !== 'hpke-x25519-hkdf-sha256-chacha20poly1305') throw new MockError('INVALID_ARGUMENT', { fields: ['envelope'] });
@@ -1004,6 +1025,74 @@ export class MockApi {
     this.inbox.push({ slug: booking.slug, bookingId: booking.id, kind: envelope.kind, itemId: envelope.itemId, payload: JSON.parse(text) as Json, sizeBytes: ctBytes });
     if (envelope.kind === 'intake') booking.intakeSubmittedAt = iso(now);
     return { ok: true };
+  }
+
+  // MARK: Form links (FORMS-B, forms-link-contract.md)
+
+  private formLink(token: unknown, now: number): FormLink {
+    const link = this.formLinks.get(str(token, 'token'));
+    // Unknown or cancelled (she deleted the doc): NOT_FOUND. Past its 30 days: LINK_EXPIRED.
+    if (link === undefined) throw new MockError('NOT_FOUND');
+    if (now >= link.expiresAt) throw new MockError('LINK_EXPIRED');
+    return link;
+  }
+
+  getFormLinkContext(input: Json, now = Date.now()): WireFormLinkContext {
+    this.maybeFail('getFormLinkContext');
+    const link = this.formLink(input['token'], now);
+    const profile = this.profile(link.slug);
+    return {
+      linkId: link.linkId,
+      slug: link.slug,
+      professional: this.header(profile),
+      inboxKey: this.keyOf(link.slug).key,
+      expiresAt: iso(link.expiresAt),
+      answered: link.answer !== undefined,
+      content: link.kind === 'custom' ? { kind: 'custom', form: CUSTOM_FORM } : { kind: 'health', formVersion: 1, template: TEMPLATE },
+    };
+  }
+
+  private async submitFormLink(input: Json, now: number): Promise<Json> {
+    const link = this.formLink(input['token'], now);
+    const envelope = input['envelope'] as Partial<SealedEnvelope> | undefined;
+    if (envelope === undefined || envelope.v !== 1 || envelope.suite !== 'hpke-x25519-hkdf-sha256-chacha20poly1305') throw new MockError('INVALID_ARGUMENT', { fields: ['envelope'] });
+    if (typeof envelope.itemId !== 'string' || !UUID.test(envelope.itemId) || typeof envelope.enc !== 'string' || typeof envelope.ct !== 'string') throw new MockError('INVALID_ARGUMENT', { fields: ['envelope'] });
+    // Her own form seals kind 'form', the health form kind 'intake' (contract section 3).
+    if (envelope.kind !== (link.kind === 'custom' ? 'form' : 'intake')) throw new MockError('KIND_MISMATCH');
+    const inbox = this.keyOf(link.slug);
+    if (envelope.keyId !== inbox.key.keyId) throw new MockError('KEY_MISMATCH');
+    const ctBytes = decodeBase64Url(envelope.ct).length;
+    const maxBytes = PAYLOAD_LIMITS[envelope.kind] + 1024;
+    if (ctBytes > maxBytes) throw new MockError('PAYLOAD_TOO_LARGE', { maxBytes });
+    if (link.answer !== undefined) {
+      // One answer per link: the same envelope again is a retry, anything else is refused.
+      if (link.answer.itemId === envelope.itemId && link.answer.ct === envelope.ct) return { ok: true };
+      throw new MockError('ALREADY_ANSWERED');
+    }
+    let text: string;
+    try {
+      text = await openEnvelope(envelope as SealedEnvelope, inbox.seed);
+    } catch {
+      throw new MockError('INVALID_ARGUMENT', { fields: ['envelope.ct'] });
+    }
+    link.answer = { itemId: envelope.itemId, ct: envelope.ct };
+    this.inbox.push({ slug: link.slug, bookingId: '', formLinkId: link.linkId, kind: envelope.kind, itemId: envelope.itemId, payload: JSON.parse(text) as Json, sizeBytes: ctBytes });
+    return { ok: true };
+  }
+
+  /** Her app made a form link (`createFormLink`); `answered` as if an answer already arrived, `expired` past its 30 days. */
+  seedFormLink(input: { slug: string; kind: 'custom' | 'health'; expired?: boolean; answered?: boolean }, now = Date.now()): { token: string; linkId: string } {
+    this.scenario(input.slug);
+    const value = token().slice(0, 22);
+    const linkId = randomUUID();
+    this.formLinks.set(value, {
+      slug: input.slug,
+      linkId,
+      kind: input.kind,
+      expiresAt: input.expired === true ? now - DAY : now + 30 * DAY,
+      ...(input.answered === true ? { answer: { itemId: randomUUID(), ct: 'answered-earlier' } } : {}),
+    });
+    return { token: value, linkId };
   }
 
   // MARK: Test controls

@@ -107,16 +107,25 @@ final class RecordTemplateViewModel {
         template.fieldCounts(for: [profession])
     }
 
-    /// Whether she can still add a field of her own to the profession.
-    func canAddField(for profession: ProfessionID) -> Bool {
-        customFields(for: profession).count < RecordTemplateEditor.maximumCustomFields
+    /// Whether she can still add a field of her own to the profession, at visits or on the client's record.
+    func canAddField(for profession: ProfessionID, place: RecordFieldPlace = .visit) -> Bool {
+        RecordTemplateEditor.ownFields(in: template, for: profession, place: place).count
+            < RecordTemplateEditor.maximumCustomFields
     }
 
     /// The first thing wrong with a draft for the selected profession (nil when it can be saved), for the sheet to show
     /// while she types.
-    func issue(in draft: RecordFieldDraft, editing key: String? = nil) -> RecordFieldIssue? {
-        guard let scope = selectedScope else { return .notFound }
+    func issue(
+        in draft: RecordFieldDraft, editing key: String? = nil, place: RecordFieldPlace = .visit
+    ) -> RecordFieldIssue? {
+        guard var scope = selectedScope else { return .notFound }
+        scope.place = place
         return RecordTemplateEditor.issue(in: draft, template: template, scope: scope, editing: key)
+    }
+
+    /// The field as the template holds it now (after a save from another screen), nil once it is deleted.
+    func current(_ key: String) -> RecordFieldSetting? {
+        template.fields.first { $0.profession == selectedProfession && $0.key == key }
     }
 
     // MARK: - Loading
@@ -188,11 +197,6 @@ final class RecordTemplateViewModel {
         change { [now] in RecordTemplateEditor.setting(key, on: on, for: profession, in: $0, now: now()) }
     }
 
-    /// Every field switched on for the selected profession, hers and the catalog's, in the form's order.
-    func enabledFields(for profession: ProfessionID) -> [RecordFieldSetting] {
-        template.fields(for: profession).filter(\.isOn)
-    }
-
     func setRequired(_ key: String, _ required: Bool) {
         guard let profession = selectedProfession else { return }
         change { [now] in
@@ -205,32 +209,6 @@ final class RecordTemplateViewModel {
         change { [now] in
             RecordTemplateEditor.settingServices(key, serviceIDs: serviceIDs, for: profession, in: $0, now: now())
         }
-    }
-
-    /// "Only for Brow lamination, Lash lift", or nil when the field is asked for every service. Services that no
-    /// longer exist are not named; switched-off ones are, since they still narrow the field (FT-03).
-    func servicesSummary(of field: RecordFieldSetting) -> String? {
-        let known = services + switchedOffServices
-        let names = field.serviceIDs.compactMap { id in known.first { $0.id == id }?.name }
-        guard !names.isEmpty else { return nil }
-        return names.formatted(.list(type: .and, width: .short).locale(InterfaceLocale.current))
-    }
-
-    /// The services "Ask this field for…" lists: the active ones, then the switched-off ones the field is set for, so a
-    /// save keeps them unless she unticks them (before FT-03 the sheet dropped them in silence).
-    func sheetServices(for field: RecordFieldSetting) -> [Service] {
-        services + switchedOffServices.filter { field.serviceIDs.contains($0.id) }
-    }
-
-    /// The quick answers a catalog field offers on the visit form (`RecordFieldSetting.quickAnswers`).
-    func quickAnswers(of field: RecordFieldSetting) -> [String] {
-        field.quickAnswers(catalogTags: catalogTags(of: field))
-    }
-
-    /// Whether the field's answers are hers rather than the profession's, so Record fields offers to put those back.
-    func hasOwnAnswers(_ field: RecordFieldSetting) -> Bool {
-        field.kind == .text && (field.replacesCatalogAnswers || !field.options.isEmpty)
-            && field.options != catalogTags(of: field)
     }
 
     /// Keeps only `answers` as the field's quick answers (SET-23: the profession's she does not use, removed).
@@ -250,20 +228,25 @@ final class RecordTemplateViewModel {
         }
     }
 
-    /// The profession's suggested answers for a field, from the catalog.
-    func catalogTags(of field: RecordFieldSetting) -> [String] {
-        catalog.entry(for: field.profession)?.fields.first { $0.key == field.key }?.tags ?? []
-    }
-
     func setIntake(_ item: IntakeItem, on: Bool) {
         guard let profession = selectedProfession else { return }
         change { [now] in RecordTemplateEditor.settingIntake(item, on: on, for: profession, in: $0, now: now()) }
     }
 
+    /// "Adicionar" or "Salvar" in the field editor: a new field of `place`, or every change to `field` at once
+    /// (D130). Returns whether it was saved, like `addField`.
+    func saveField(
+        _ draft: RecordFieldDraft, editing field: RecordFieldSetting?, place: RecordFieldPlace
+    ) async -> Bool {
+        if let field { return await updateField(field.key, with: draft) }
+        return await addField(draft, place: place)
+    }
+
     /// Adds a field of hers to the selected profession. Returns whether it was saved: false when the draft is not
     /// valid (the sheet shows why) or the vault refused the write (the sheet, which stays open, shows the error).
-    func addField(_ draft: RecordFieldDraft) async -> Bool {
-        guard let scope = selectedScope else { return false }
+    func addField(_ draft: RecordFieldDraft, place: RecordFieldPlace = .visit) async -> Bool {
+        guard var scope = selectedScope else { return false }
+        scope.place = place
         let result = RecordTemplateEditor.adding(draft, to: template, scope: scope, makeID: makeID, now: now())
         guard case .success(let updated) = result else { return false }
         errorMessage = nil
@@ -274,7 +257,10 @@ final class RecordTemplateViewModel {
     /// Renames one of her fields or changes its options or unit. Same result as `addField`.
     func updateField(_ key: String, with draft: RecordFieldDraft) async -> Bool {
         guard let scope = selectedScope else { return false }
-        let result = RecordTemplateEditor.updating(key, with: draft, in: template, scope: scope, now: now())
+        let tags = current(key).map { catalogTags(of: $0) } ?? []
+        let result = RecordTemplateEditor.updating(
+            key, with: draft, in: template, scope: scope, now: now(), catalogTags: tags
+        )
         guard case .success(let updated) = result else { return false }
         errorMessage = nil
         template = updated
@@ -288,6 +274,14 @@ final class RecordTemplateViewModel {
         errorMessage = nil
         template = RecordTemplateEditor.removing(key, for: profession, from: template, now: now())
         return await persistForm(saying: RecordTemplateToast.fieldDeleted.message)
+    }
+
+    /// Entry point for the drag handles over one list the screen shows (the fields in use, or her client fields).
+    func moveFields(_ list: [RecordFieldSetting], from source: IndexSet, to destination: Int) {
+        let ids = list.map(\.id)
+        change { [now] in
+            RecordTemplateEditor.movingFields(ids, from: source, to: destination, in: $0, now: now())
+        }
     }
 
     /// Entry point for the drag handles over her own fields.

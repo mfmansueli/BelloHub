@@ -2,7 +2,7 @@
 // (docs/06 section 3.4). Nothing here stores or sends anything; the answers exist only in the component that calls it.
 // D55: there is no consent text, agreement or signature here. Consents are the professional's own business.
 
-import type { FormContext, FormQuestion } from '../../api/types';
+import type { FormContext, FormLinkContext, FormQuestion } from '../../api/types';
 import type { AnswerValue, IntakePayload } from '../../crypto/envelope';
 
 export interface IntakeState {
@@ -47,10 +47,27 @@ export function intakeProblems(state: IntakeState, questions: readonly FormQuest
   return problems;
 }
 
+/**
+ * The page reads a booking's context; a form link (FORMS-B) opens the same health form with no booking behind it: no
+ * booking id, no "already sent this year" (the link itself is answered once) and no check-in.
+ */
+export function healthFormContext(link: FormLinkContext, formVersion: string, questions: readonly FormQuestion[]): FormContext {
+  return {
+    professional: link.professional,
+    bookingId: '',
+    client: { firstName: '' },
+    inboxKey: link.inboxKey,
+    intake: { available: true, completedWithin12Months: false, formVersion, questions },
+    checkIn: { available: false },
+  };
+}
+
 export interface BuildContext {
   readonly context: FormContext;
   readonly localeId: string;
   readonly now: Date;
+  /** The form link the form came through (FORMS-B); the booking id is empty then, because no visit is behind it. */
+  readonly linkId?: string;
 }
 
 export function buildIntakePayload(state: IntakeState, input: BuildContext): IntakePayload {
@@ -64,6 +81,7 @@ export function buildIntakePayload(state: IntakeState, input: BuildContext): Int
   return {
     schema: 2,
     bookingId: input.context.bookingId,
+    ...(input.linkId === undefined ? {} : { linkId: input.linkId }),
     localeId: input.localeId,
     formVersion: input.context.intake.formVersion,
     answers,
