@@ -40,6 +40,7 @@ struct StatusLine: View {
                     .multilineTextAlignment(.leading)
                     .fixedSize(horizontal: false, vertical: true)
             }
+        }
         .foregroundStyle(tone.text)
         .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .combine)
