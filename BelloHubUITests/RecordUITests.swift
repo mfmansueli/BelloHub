@@ -30,7 +30,7 @@ final class RecordUITests: XCTestCase {
         XCTAssertTrue(app.element("recordHistory.correction.problem").waitToExist(timeout: 5))
 
         // A quick reason fills the reason (the prototype's chips).
-        app.tapButton("recordHistory.correction.reason.1")
+        app.tapButton("changeConfirm.reason.1")
         app.tapButton("recordHistory.correction.saveButton")
         XCTAssertTrue(app.element("recordHistory.correction.form").waitToVanish(timeout: 10))
 

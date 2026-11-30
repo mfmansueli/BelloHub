@@ -7,9 +7,9 @@ import SwiftUI
 
 /// "Add correction" (and, while a record is still open, "Edit"), on the kit's change sheet (D126, the approved
 /// prototype's "Correct"): the field as chips, what it should say, the before → after block with "Nothing changes until
-/// you confirm", and for a locked record the reason, with three quick reasons as chips. Once a record is locked the
-/// original never changes: the new text is saved as a correction with the reason, logged with date and time. While it
-/// is open the text is replaced.
+/// you confirm", and for a locked record the reason, with three quick reasons as chips under it. Once a record is
+/// locked the original never changes: the new text is saved as a correction with the reason, logged with date and
+/// time. While it is open the text is replaced.
 struct RecordCorrectionSheet<Model: RecordCorrecting>: View {
     let viewModel: Model
     @Environment(\.locale) private var locale
@@ -38,6 +38,7 @@ struct RecordCorrectionSheet<Model: RecordCorrecting>: View {
             intro: Text(isCorrection ? "recordHistory.correction.intro" : "recordHistory.edit.intro"),
             label: draft.field.title(in: locale), before: viewModel.draftCurrentValue, after: draft.newValue,
             reason: isCorrection ? Binding(get: { draft.reason }, set: { viewModel.draft?.reason = $0 }) : nil,
+            reasonChoices: Self.quickReasons.map { $0.resolved(in: locale) },
             confirmTitle: Text(isCorrection ? "recordHistory.correction.save" : "recordHistory.edit.save"),
             confirmIdentifier: "recordHistory.correction.saveButton", isSaving: viewModel.isWorking,
             onConfirm: { viewModel.saveCorrection() }, onClose: { viewModel.cancelCorrection() },
@@ -62,7 +63,6 @@ struct RecordCorrectionSheet<Model: RecordCorrecting>: View {
             text: Binding(get: { draft.newValue }, set: { viewModel.draft?.newValue = $0 }),
             isSensitive: true, identifier: "recordHistory.correction.newValueField"
         )
-        if isCorrection { reasonChips(draft) }
         problem
     }
 
@@ -84,16 +84,6 @@ struct RecordCorrectionSheet<Model: RecordCorrecting>: View {
         .accessibilityIdentifier("recordHistory.correction.fieldPicker")
     }
 
-    /// The quick reasons fill the reason field; the field above them stays hers to write in.
-    private func reasonChips(_ draft: RecordCorrectionDraft) -> some View {
-        let reasons = Self.quickReasons.map { $0.resolved(in: locale) }
-        return OptionChipsPicker(
-            title: Text("recordHistory.correction.reason"), options: reasons,
-            isSelected: { $0 == draft.reason },
-            identifier: { reason in "recordHistory.correction.reason.\(reasons.firstIndex(of: reason) ?? 0)" },
-            onTap: { viewModel.draft?.reason = $0 }, showsTitle: false
-        )
-    }
 
     @ViewBuilder
     private var problem: some View {
