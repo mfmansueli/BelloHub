@@ -51,11 +51,10 @@ struct PhotoDetailSheet: View {
                     .clipShape(RoundedRectangle(cornerRadius: Radius.card, style: .continuous))
                     .accessibilityElement(children: .ignore)
                     .accessibilityLabel(Text(photoLabel(photo)))
-                VStack(alignment: .leading, spacing: Spacing.xs) {
-                    Text(photo.kind.title).font(Typography.section).foregroundStyle(Palette.ink)
-                    Text(verbatim: formatters.dateTime(photo.takenAt)).font(Typography.meta)
-                        .foregroundStyle(Palette.ink2)
-                }
+                SectionHeader(
+                    title: Text(photo.kind.title), trailing: .note(Text(verbatim: formatters.dateTime(photo.takenAt))),
+                    placement: .inline
+                )
                 if let message = viewModel.actionErrorMessage {
                     ErrorNotice(
                         message: message, actionTitle: "recordHistory.error.dismiss",

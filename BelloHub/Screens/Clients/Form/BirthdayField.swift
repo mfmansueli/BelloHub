@@ -17,12 +17,7 @@ struct BirthdayField: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
             // The label and Clear share the line only while both fit whole (ROW-1).
-            LabelValueLayout(spacing: Spacing.sm) {
-                Text("clientForm.birthday")
-                    .font(Typography.metaStrong)
-                    .foregroundStyle(Palette.ink2)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .accessibilityAddTraits(.isHeader)
+            FieldHeader("clientForm.birthday") {
                 if !birthday.isEmpty {
                     // The link level puts the 44 pt frame and the tap shape on the label: outside it they drew space
                     // that did not answer (F2-05, a 38 x 19 pt target).

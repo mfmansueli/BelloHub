@@ -31,18 +31,24 @@ struct SegmentGrid<Value: Hashable>: View {
 
     @Environment(\.differentiatesWithoutColor) private var differentiatesWithoutColor
 
-    private static var cellRadius: CGFloat { Radius.control - Spacing.xxs }
+    /// The system control's track height and the thumb's inset in it (iOS 26, measured).
+    static var trackHeight: CGFloat { 32 }
+    static var thumbInset: CGFloat { Spacing.xxs }
+    /// Above and below the track, so each cell answers in 44 pt while the track keeps the system's 32.
+    private static var reach: CGFloat { (Spacing.touchTarget - trackHeight) / 2 }
     /// How far a word may shrink at the smallest text size before it would be cut.
     private static var lastResortScale: CGFloat { 0.75 }
 
     var body: some View {
-        SegmentGridLayout(columns: columns, spacing: Spacing.xxs) {
+        SegmentGridLayout(columns: columns, spacing: 0) {
             ForEach(options, id: \.self) { option in
                 cell(option)
             }
         }
-        .padding(Spacing.xxs)
-        .background(Palette.sunken, in: RoundedRectangle(cornerRadius: Radius.control, style: .continuous))
+        .padding(.horizontal, Self.thumbInset)
+        .background {
+            Capsule().fill(SegmentPalette.track).padding(.vertical, Self.reach)
+        }
         .sensoryFeedback(.selection, trigger: selection)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text(verbatim: accessibilityTitle))
@@ -85,13 +91,14 @@ struct SegmentGrid<Value: Hashable>: View {
                         .minimumScaleFactor(Self.lastResortScale)
                 }
             }
-            .font(Typography.metaStrong)
-            .foregroundStyle(selected ? Palette.selectionInk : Palette.ink)
+            .font(selected ? Typography.segmentLabelChosen : Typography.segmentLabel)
+            .foregroundStyle(Palette.ink)
             .padding(.horizontal, Spacing.sm)
             .padding(.vertical, Spacing.xs)
-            .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget)
-            .background { if selected { selectedCell } }
-            .contentShape(RoundedRectangle(cornerRadius: Self.cellRadius, style: .continuous))
+            .frame(maxWidth: .infinity, minHeight: Self.trackHeight - 2 * Self.thumbInset)
+            .background { if selected { thumb } }
+            .padding(.vertical, Self.reach + Self.thumbInset)
+            .contentShape(Rectangle())
         }
         .buttonStyle(ChoicePressStyle())
         .accessibilityShowsLargeContentViewer {
@@ -99,11 +106,13 @@ struct SegmentGrid<Value: Hashable>: View {
         }
     }
 
-    private var selectedCell: some View {
-        let shape = RoundedRectangle(cornerRadius: Self.cellRadius, style: .continuous)
-        // Why a ring: the selection fill is only about 1.2:1 against the sunken track, so the 1.5 pt ring in the
-        // label's ink is what makes the chosen cell perceivable (WCAG 1.4.11), as on a selected chip.
-        return shape.fill(Palette.selectionFill).overlay { shape.strokeBorder(Palette.selectionInk, lineWidth: 1.5) }
+    /// The system's thumb: a gray capsule (white with a soft shadow in light mode). No ring: the owner wants the two
+    /// forms identical, and the chosen option is also told by its heavier word, VoiceOver's value and, under
+    /// Differentiate Without Color, the check (D139c).
+    private var thumb: some View {
+        Capsule()
+            .fill(SegmentPalette.thumb)
+            .shadow(color: SegmentPalette.thumbShadow, radius: 2, y: 1)
     }
 
     // MARK: - VoiceOver

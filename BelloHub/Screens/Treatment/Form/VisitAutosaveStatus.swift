@@ -27,11 +27,10 @@ struct VisitAutosaveStatus: View {
                 StatusLine(text: Text(spoken: savedText(date), locale: locale), icon: .check)
             case .failed:
                 // Retry beside the line only while both fit whole; under it otherwise (ROW-1).
-                LabelValueLayout(spacing: Spacing.sm) {
+                LineWithAction(action: .button(
+                    Text("treatmentFlow.retry"), identifier: "visitForm.autosave.retry", perform: onRetry
+                )) {
                     StatusLine(text: Text("visitForm.autosave.failed"), icon: .alert, tone: .attention)
-                    Button(action: onRetry) { Text("treatmentFlow.retry") }
-                        .buttonStyle(.belloLink)
-                        .accessibilityIdentifier("visitForm.autosave.retry")
                 }
             }
         }

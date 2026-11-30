@@ -25,10 +25,7 @@ struct AppointmentLastVisitSection: View {
     var body: some View {
         if visit != nil || lastBooking != nil {
             VStack(alignment: .leading, spacing: Spacing.sm) {
-                Text("clientRecord.history.last")
-                    .font(Typography.section)
-                    .foregroundStyle(Palette.ink)
-                    .accessibilityAddTraits(.isHeader)
+                SectionHeader("clientRecord.history.last", placement: .inline)
                 if let visit {
                     VisitTimelineCard(visit: visit, formatters: formatters, now: now, showsSummary: details.isEmpty,
                                       loadThumbnail: loadThumbnail, onOpen: { onOpen(visit) })

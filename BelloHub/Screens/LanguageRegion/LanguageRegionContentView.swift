@@ -87,19 +87,8 @@ struct LanguageRegionContentView: View {
         SettingsSection(title: "languageRegion.section.sets") {
             ListCard(dividerInset: Spacing.md) {
                 ForEach(viewModel.preview.rows) { row in
-                    // Side by side only while both fit whole; else the value under its label (ROW-1).
-                    LabelValueLayout {
-                        Text(LocalizedStringKey(row.key)).font(Typography.meta).foregroundStyle(Palette.ink2)
-                            .fixedSize(horizontal: false, vertical: true)
-                        Text(verbatim: row.value).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                            .multilineTextAlignment(.leading)
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(.horizontal, Spacing.md)
-                    .padding(.vertical, Spacing.sm)
-                    .accessibilityElement(children: .combine)
-                    .accessibilityIdentifier(row.key)
+                    LabeledValueRow(LocalizedStringKey(row.key), verbatim: row.value)
+                        .accessibilityIdentifier(row.key)
                 }
             }
         }

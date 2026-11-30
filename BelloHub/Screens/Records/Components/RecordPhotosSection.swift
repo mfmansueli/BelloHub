@@ -20,8 +20,7 @@ struct RecordPhotosSection: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            Text("recordHistory.photos.title").font(Typography.section).foregroundStyle(Palette.ink)
-                .accessibilityAddTraits(.isHeader)
+            SectionHeader("recordHistory.photos.title", placement: .inline)
             if timeline.isEmpty {
                 Text("recordHistory.photos.empty").font(Typography.meta).foregroundStyle(Palette.ink2)
                     .accessibilityIdentifier("recordHistory.photos.empty")

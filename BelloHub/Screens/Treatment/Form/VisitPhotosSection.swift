@@ -20,8 +20,7 @@ struct VisitPhotosSection: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.md) {
-            Text("visitForm.photos").font(Typography.section).foregroundStyle(Palette.ink)
-                .accessibilityAddTraits(.isHeader)
+            SectionHeader("visitForm.photos", placement: .inline)
             // The photos and the two ways to add one, as tiles of one size (the approved prototype): the next step
             // sits where the photos go. They wrap onto new lines instead of scrolling sideways, so none hides.
             FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm) {

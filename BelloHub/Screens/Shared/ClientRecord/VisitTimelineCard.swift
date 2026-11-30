@@ -24,18 +24,13 @@ struct VisitTimelineCard: View {
     var body: some View {
         Button(action: onOpen) {
             VStack(alignment: .leading, spacing: Spacing.sm) {
-                // The day and the state share the line only while both fit whole (ROW-1).
-                LabelValueLayout(spacing: Spacing.sm, lineSpacing: Spacing.xs) {
-                    Text(verbatim: VisitDateLabel.text(visit.visitDate, formatters: formatters, now: now,
-                                                       locale: locale))
-                        .font(Typography.footnoteStrong)
-                        .foregroundStyle(Palette.ink2)
-                        .multilineTextAlignment(.leading)
-                        .fixedSize(horizontal: false, vertical: true)
+                CardMetaLine(text: Text(verbatim: VisitDateLabel.text(
+                    visit.visitDate, formatters: formatters, now: now, locale: locale
+                ))) {
                     VisitStateChip(state: visit.state)
                 }
                 Text(verbatim: visit.record.serviceName)
-                    .font(isHighlighted ? Typography.section : Typography.bodyStrong)
+                    .font(isHighlighted ? Typography.emphasis : Typography.bodyStrong)
                     .foregroundStyle(Palette.ink)
                     .multilineTextAlignment(.leading)
                 if showsSummary, let summary = visit.summary {

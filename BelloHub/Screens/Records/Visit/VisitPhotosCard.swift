@@ -20,10 +20,7 @@ struct VisitPhotosCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.md) {
-            Text("visitDetail.photos")
-                .font(Typography.section)
-                .foregroundStyle(Palette.ink)
-                .accessibilityAddTraits(.isHeader)
+            SectionHeader("visitDetail.photos", placement: .inline)
             if photos.isEmpty {
                 Text("visitDetail.photos.empty")
                     .font(Typography.meta)

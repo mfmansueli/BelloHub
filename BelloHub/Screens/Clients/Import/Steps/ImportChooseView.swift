@@ -55,12 +55,7 @@ struct ImportChooseView: View {
     private var chooseHeader: some View {
         // The title and its two links share the line only while all fit whole; the links under it otherwise, side by
         // side while both fit (ROW-1).
-        LabelValueLayout(lineSpacing: Spacing.xs) {
-            Text("import.choose.title")
-                .font(Typography.metaStrong).foregroundStyle(Palette.ink2)
-                .accessibilityAddTraits(.isHeader)
-                .fixedSize(horizontal: false, vertical: true)
-                .accessibilityIdentifier("importClients.choose.title")
+        FieldHeader("import.choose.title", identifier: "importClients.choose.title") {
             FittingRow(spacing: Spacing.row) {
                 if !viewModel.trialChoices.isEmpty { trialMenu }
                 Button { viewModel.toggleAll() } label: {

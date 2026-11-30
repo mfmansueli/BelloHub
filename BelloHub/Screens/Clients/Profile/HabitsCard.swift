@@ -56,28 +56,8 @@ struct HabitsCard: View {
         Text(verbatim: value.formatted(.number.locale(locale)))
     }
 
-    /// Label and value side by side only while both fit whole; otherwise the value under its label (ROW-1): the
-    /// usual service or "Every ~6 weeks" squeezed the label at the default size.
+    /// One figure on the shared row (D139a).
     private func row(_ label: LocalizedStringKey, value: Text) -> some View {
-        LabelValueLayout(spacing: Spacing.md) {
-            labelText(label)
-            valueText(value)
-        }
-        .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)
-        .padding(.horizontal, Spacing.md)
-        .padding(.vertical, Spacing.sm)
-        .accessibilityElement(children: .combine)
-    }
-
-    private func labelText(_ label: LocalizedStringKey) -> some View {
-        Text(label).font(Typography.body).foregroundStyle(Palette.ink2)
-            .multilineTextAlignment(.leading)
-            .fixedSize(horizontal: false, vertical: true)
-    }
-
-    private func valueText(_ value: Text) -> some View {
-        value.font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-            .multilineTextAlignment(.leading)
-            .fixedSize(horizontal: false, vertical: true)
+        LabeledValueRow(label) { value }
     }
 }

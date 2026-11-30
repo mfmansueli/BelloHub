@@ -5,14 +5,14 @@
 
 import SwiftUI
 
-/// "Last visit" or "Next": the service and the day, in one card that reads as one VoiceOver element.
+/// The next booking under its section's header: the service, the day and its state, or "Nothing booked", in one card
+/// that reads as one VoiceOver element. Only the content: the header above already names it (D139b).
 struct VisitTile: View {
     struct Status {
         let label: LocalizedStringKey
         let style: StatusStyle
     }
 
-    let title: LocalizedStringKey
     /// The service name, or nil when there is nothing to show yet.
     let service: String?
     let detail: String?
@@ -22,9 +22,6 @@ struct VisitTile: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.xs) {
-            Text(title)
-                .font(Typography.footnote)
-                .foregroundStyle(Palette.ink2)
             if let service {
                 Text(verbatim: service)
                     .font(Typography.bodyStrong)

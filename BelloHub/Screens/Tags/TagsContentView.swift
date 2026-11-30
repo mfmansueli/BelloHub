@@ -168,10 +168,7 @@ struct TagsContentView: View {
             .listRowInsets(rowInsets)
             .accessibilityIdentifier("tags.newButton")
         } header: {
-            Text("tags.section.yours")
-                .font(Typography.section).foregroundStyle(Palette.ink)
-                .textCase(nil)
-                .accessibilityAddTraits(.isHeader)
+            SectionHeader("tags.section.yours", placement: .inline)
         }
     }
 }

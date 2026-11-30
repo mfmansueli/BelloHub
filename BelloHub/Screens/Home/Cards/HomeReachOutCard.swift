@@ -17,9 +17,7 @@ struct HomeReachOutCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text("home.reachOut.title")
-                .font(Typography.section).foregroundStyle(Palette.ink)
-                .accessibilityAddTraits(.isHeader)
+            SectionHeader("home.reachOut.title", placement: .inline)
                 .padding(.bottom, Spacing.row)
             ListCard(dividerInset: Spacing.md) {
                 ForEach(reachOut.preview) { row in preview(row).motionRow() }

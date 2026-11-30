@@ -77,18 +77,16 @@ struct ClientPhotosSection: View {
     private var compareBar: some View {
         Group {
             if isComparing {
-                // The hint and Cancel share the line only while both fit whole (ROW-1).
-                LabelValueLayout(spacing: Spacing.sm) {
+                // Actions, not choices (D108 rule 7): Cancel is a link as wide as its word.
+                LineWithAction(action: .button(
+                    Text("common.cancel"), identifier: "clientRecord.photos.compareCancel", perform: stopComparing
+                )) {
                     Text(LocalizedStringResource(
                         "clientRecord.photos.pickTwo", defaultValue: "Pick two photos (\(picked.count) of 2)"
                     ).localized(in: locale))
                         .font(Typography.meta)
                         .foregroundStyle(Palette.ink2)
                         .fixedSize(horizontal: false, vertical: true)
-                    // Actions, not choices (D108 rule 7): secondary buttons as wide as their words.
-                    Button { stopComparing() } label: { Text("common.cancel") }
-                        .buttonStyle(.belloLink)
-                        .accessibilityIdentifier("clientRecord.photos.compareCancel")
                 }
             } else if allPhotos.count >= 2 {
                 Button { isComparing = true } label: {

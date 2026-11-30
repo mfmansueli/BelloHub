@@ -102,8 +102,7 @@ struct NoShowHistoryContentView: View {
     @ViewBuilder
     private var history: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            Text("noShowHistory.history").font(Typography.section).foregroundStyle(Palette.ink)
-                .accessibilityAddTraits(.isHeader)
+            SectionHeader("noShowHistory.history", placement: .inline)
             if viewModel.entries.isEmpty {
                 EmptyState(
                     icon: .calendar, title: Text("noShowHistory.empty.title"),

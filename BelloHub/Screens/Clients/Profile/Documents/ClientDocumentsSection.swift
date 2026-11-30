@@ -256,12 +256,7 @@ struct ClientDocumentsSection: View {
     }
 
     private func sectionTitle(_ title: LocalizedStringKey) -> some View {
-        Text(title)
-            .font(Typography.section)
-            .foregroundStyle(Palette.ink)
-            .accessibilityAddTraits(.isHeader)
-            .padding(.top, Spacing.section)
-            .padding(.bottom, Spacing.row)
+        SectionHeader(title: Text(title))
     }
 
     private func sheetClosed() {

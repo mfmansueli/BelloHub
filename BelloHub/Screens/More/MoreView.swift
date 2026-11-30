@@ -233,12 +233,9 @@ struct MoreView: View {
 
     // MARK: - Parts
 
-    /// The same look as `SectionHeader`, for a title that is already a `Text` (the client term is not a catalog key).
+    /// The shared header with More's own spacing (its sections sit in a list with spacing of their own).
     private func sectionHeader(_ title: Text) -> some View {
-        title
-            .font(Typography.section)
-            .foregroundStyle(Palette.ink)
-            .accessibilityAddTraits(.isHeader)
+        SectionHeader(title: title, placement: .inline)
             .padding(.top, Spacing.xs)
             .padding(.bottom, Spacing.row)
     }

@@ -119,8 +119,7 @@ struct RecordHistoryContentView: View {
 
     private func incidents(formatters: Formatters) -> some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            Text("recordHistory.incidents.title").font(Typography.section).foregroundStyle(Palette.ink)
-                .accessibilityAddTraits(.isHeader)
+            SectionHeader("recordHistory.incidents.title", placement: .inline)
             ListCard(dividerInset: Spacing.md) {
                 ForEach(viewModel.incidents) { incident in
                     IncidentRow(incident: incident, formatters: formatters)

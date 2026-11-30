@@ -18,10 +18,7 @@ struct VisitLinksCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.md) {
-            Text("visitDetail.incidents")
-                .font(Typography.section)
-                .foregroundStyle(Palette.ink)
-                .accessibilityAddTraits(.isHeader)
+            SectionHeader("visitDetail.incidents", placement: .inline)
             if incidents.isEmpty {
                 Text("visitDetail.incidents.empty")
                     .font(Typography.meta)
@@ -43,11 +40,8 @@ struct VisitLinksCard: View {
             .buttonStyle(.belloSecondary)
             .accessibilityIdentifier("visitDetail.reportIncident")
             if !documents.isEmpty {
-                Text("visitDetail.documents")
-                    .font(Typography.section)
-                    .foregroundStyle(Palette.ink)
+                SectionHeader("visitDetail.documents", placement: .inline)
                     .padding(.top, Spacing.sm)
-                    .accessibilityAddTraits(.isHeader)
                 ForEach(documents) { document in documentRow(document) }
             }
         }

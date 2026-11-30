@@ -33,7 +33,7 @@ struct FieldServicesSheet: View {
                             identifier: "recordTemplate.services.\(service.id.uuidString)") { toggle(service.id) }
                     }
                 } header: {
-                    Text(verbatim: fieldName).font(Typography.section).foregroundStyle(Palette.ink).textCase(nil)
+                    SectionHeader(title: Text(verbatim: fieldName), placement: .inline)
                 } footer: {
                     Text("recordTemplate.services.footer").font(Typography.footnote).foregroundStyle(Palette.ink2)
                 }

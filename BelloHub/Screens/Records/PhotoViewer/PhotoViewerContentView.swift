@@ -109,13 +109,10 @@ struct PhotoViewerContentView: View {
 
     private func details(_ photo: Photo) -> some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            // The kind and the time share the line only while both fit whole (ROW-1).
-            LabelValueLayout {
-                Text(photo.kind.title).font(Typography.section).foregroundStyle(Palette.ink)
-                    .fixedSize(horizontal: false, vertical: true)
-                Text(verbatim: formatters.dateTime(photo.takenAt)).font(Typography.meta).foregroundStyle(Palette.ink2)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
+            SectionHeader(
+                title: Text(photo.kind.title), trailing: .note(Text(verbatim: formatters.dateTime(photo.takenAt))),
+                placement: .inline
+            )
             .frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityElement(children: .combine)
             .accessibilityIdentifier("photoViewer.details")

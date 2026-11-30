@@ -121,10 +121,7 @@ struct ServicesContentView: View {
             }
             if viewModel.hasLoaded { addRow }
         } header: {
-            Text("services.section.yours")
-                .font(Typography.section).foregroundStyle(Palette.ink)
-                .textCase(nil)
-                .accessibilityAddTraits(.isHeader)
+            SectionHeader("services.section.yours", placement: .inline)
         }
     }
 

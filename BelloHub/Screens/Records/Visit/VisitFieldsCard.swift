@@ -111,10 +111,7 @@ struct VisitFieldsCard: View {
     }
 
     private func groupTitle(_ title: LocalizedStringKey) -> some View {
-        Text(title)
-            .font(Typography.section)
-            .foregroundStyle(Palette.ink)
-            .accessibilityAddTraits(.isHeader)
+        SectionHeader(title: Text(title), placement: .inline)
     }
 
     /// The answer. A private field cannot be selected, so it never reaches the clipboard, which Universal Clipboard

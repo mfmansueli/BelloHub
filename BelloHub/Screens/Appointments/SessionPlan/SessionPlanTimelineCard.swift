@@ -14,14 +14,10 @@ struct SessionPlanTimelineCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            // The title and "2 of 6 done" share the line only while both fit whole (ROW-1).
-            LabelValueLayout(spacing: Spacing.sm) {
-                Text("sessionPlan.timeline").font(Typography.section).foregroundStyle(Palette.ink)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .accessibilityAddTraits(.isHeader)
-                Text(summary).font(Typography.metaStrong).foregroundStyle(Palette.ink2)
-                    .accessibilityIdentifier("sessionPlan.summary")
-            }
+            SectionHeader(
+                "sessionPlan.timeline", trailing: .note(Text(summary), identifier: "sessionPlan.summary"),
+                placement: .inline
+            )
             VStack(spacing: 0) {
                 ForEach(Array(progress.steps.enumerated()), id: \.element.number) { index, step in
                     if index > 0 {

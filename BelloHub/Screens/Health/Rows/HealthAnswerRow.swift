@@ -5,37 +5,20 @@
 
 import SwiftUI
 
-/// One answer of the health form: the question and the answer side by side only while both fit whole; otherwise the
-/// answer under the question (`LabelValueLayout`, ROW-1), so a long answer never squeezes the question. One element
-/// for VoiceOver ("Allergies, Fragrance").
+/// One answer of the health form on the shared label · value row (`LabeledValueRow`, D139a): the question and the
+/// answer side by side only while both fit whole, so a long answer never squeezes the question. One element for
+/// VoiceOver ("Allergies, Fragrance").
 struct HealthAnswerRow: View {
     let name: String
     let value: String
     var isAnswered = true
     let identifier: String
     var body: some View {
-        LabelValueLayout(spacing: Spacing.md) {
-            label
-            answer
+        LabeledValueRow(label: Text(verbatim: name)) {
+            // An unanswered question says so in the quieter ink.
+            Text(verbatim: value).foregroundStyle(isAnswered ? Palette.ink : Palette.ink2)
         }
-        .padding(.horizontal, Spacing.md)
-        .padding(.vertical, Spacing.row)
-        .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
-        .accessibilityElement(children: .combine)
         .accessibilityIdentifier(identifier)
-    }
-
-    private var label: some View {
-        Text(verbatim: name).font(Typography.body).foregroundStyle(Palette.ink2)
-            .fixedSize(horizontal: false, vertical: true)
-    }
-
-    private var answer: some View {
-        Text(verbatim: value)
-            .font(isAnswered ? Typography.bodyStrong : Typography.body)
-            .foregroundStyle(isAnswered ? Palette.ink : Palette.ink2)
-            .multilineTextAlignment(.leading)
-            .fixedSize(horizontal: false, vertical: true)
     }
 }
 
