@@ -44,8 +44,7 @@ struct WeekAgendaList: View {
         let dayVisits = visits(day)
         return VStack(alignment: .leading, spacing: Spacing.sm) {
             Button { onSelectDay(day) } label: {
-                Text(verbatim: formatters.weekdayDayMonth(day))
-                    .font(Typography.section).foregroundStyle(Palette.ink)
+                SectionHeader(title: Text(verbatim: formatters.weekdayDayMonth(day)), placement: .inline)
                     .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)
             }
             .accessibilityAddTraits(.isHeader)

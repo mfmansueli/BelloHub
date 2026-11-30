@@ -127,7 +127,7 @@ enum PlanLayout {
 
     /// A period tile's price.
     static func priceFont(_ density: Density) -> TypographyToken {
-        density == .tight ? Typography.bodyStrong : Typography.section
+        density == .tight ? Typography.bodyStrong : Typography.emphasis
     }
 
     /// The hero's status and the paywall's headline. At the accessibility text sizes always the smaller serif: the

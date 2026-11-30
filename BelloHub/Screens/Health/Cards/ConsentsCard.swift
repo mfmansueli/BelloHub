@@ -80,23 +80,12 @@ struct ConsentsCard: View {
     // MARK: - Parts
 
     private var header: some View {
-        // The title and the count share the line only while both fit whole (ROW-1).
-        LabelValueLayout(spacing: Spacing.row) {
-            Text(folder.title)
-                .font(Typography.section)
-                .foregroundStyle(Palette.ink)
-                .fixedSize(horizontal: false, vertical: true)
-                .accessibilityAddTraits(.isHeader)
-            if !consents.isEmpty {
-                Text(spoken: LocalizedStringResource(
-                    "health.consent.count", defaultValue: "\(consents.count) records"
-                ), locale: locale)
-                    .font(Typography.footnote)
-                    .foregroundStyle(Palette.ink2)
-            }
-        }
-        .padding(.top, Spacing.section)
-        .padding(.bottom, Spacing.row)
+        SectionHeader(
+            title: Text(folder.title),
+            trailing: consents.isEmpty ? .none : .note(Text(spoken: LocalizedStringResource(
+                "health.consent.count", defaultValue: "\(consents.count) records"
+            ), locale: locale))
+        )
     }
 
     private var addButton: some View {

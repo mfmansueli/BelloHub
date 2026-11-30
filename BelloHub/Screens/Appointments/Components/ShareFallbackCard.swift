@@ -14,32 +14,9 @@ struct ShareFallbackCard: View {
 
     var body: some View {
         ShareLink(item: text) {
-            HStack(alignment: .firstTextBaseline, spacing: Spacing.sm) {
-                Circle()
-                    .fill(NoticeTone.attention.mark)
-                    .frame(width: Spacing.sm, height: Spacing.sm)
-                    .accessibilityHidden(true)
-                LabelValueLayout(spacing: Spacing.sm, lineSpacing: Spacing.xxs) {
-                    Text("appointment.share.title")
-                        .font(Typography.footnoteStrong)
-                        .foregroundStyle(Palette.ink)
-                        .multilineTextAlignment(.leading)
-                        .fixedSize(horizontal: false, vertical: true)
-                    Text("appointment.share.button")
-                        .font(Typography.footnoteStrong)
-                        .foregroundStyle(Palette.roseText)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-            }
-            .padding(.horizontal, Spacing.row)
-            .padding(.vertical, Spacing.sm)
-            .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)
-            .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.control, style: .continuous))
-            .overlay {
-                RoundedRectangle(cornerRadius: Radius.control, style: .continuous)
-                    .strokeBorder(Palette.hairline, lineWidth: 1)
-            }
-            .contentShape(RoundedRectangle(cornerRadius: Radius.control, style: .continuous))
+            ActionLineLabel(
+                text: Text("appointment.share.title"), tone: .attention, actionTitle: Text("appointment.share.button")
+            )
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .combine)

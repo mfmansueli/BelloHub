@@ -253,18 +253,15 @@ struct HomeContentView: View {
 
     private func restOfToday(_ digest: AgendaDigest, now: Date) -> some View {
         VStack(alignment: .leading, spacing: 0) {
-            // The title and the count share the line only while both fit whole (ROW-1).
-            LabelValueLayout(spacing: Spacing.row) {
-                Text("home.rest.title")
-                    .font(Typography.section).foregroundStyle(Palette.ink)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .accessibilityAddTraits(.isHeader)
-                Text(LocalizedStringResource("home.rest.left", defaultValue: "\(restLeft(digest)) left")
-                    .localized(in: locale))
-                    .font(Typography.metaStrong).foregroundStyle(Palette.roseDeepText)
-                    .motionNumber(restLeft(digest))
-                    .accessibilityIdentifier("home.rest.left")
-            }
+            SectionHeader(
+                "home.rest.title",
+                trailing: .note(Text(LocalizedStringResource(
+                    "home.rest.left", defaultValue: "\(restLeft(digest)) left"
+                ).localized(in: locale)), identifier: "home.rest.left"),
+                placement: .inline
+            )
+            // The count still rolls to its new value; the title never changes, so only the count moves.
+            .motionNumber(restLeft(digest))
             .padding(.bottom, Spacing.row)
             ListCard(dividerInset: 76) {
                 ForEach(HomeBlockIDs.shown(digest.restOfToday, limit: HomeBlockIDs.restShown)) { visit in

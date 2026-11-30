@@ -52,8 +52,7 @@ struct CredentialsPreviewSheet: View {
     /// The card the booking page draws: a heading, each course, then the registration.
     private var pageCard: some View {
         VStack(alignment: .leading, spacing: Spacing.md) {
-            Text("credentials.title").font(Typography.section).foregroundStyle(Palette.ink)
-                .accessibilityAddTraits(.isHeader)
+            SectionHeader("credentials.title", placement: .inline)
             ForEach(trainings) { credential in
                 VStack(alignment: .leading, spacing: Spacing.xxs) {
                     Text(verbatim: credential.title).font(Typography.bodyStrong).foregroundStyle(Palette.ink)

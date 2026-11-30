@@ -96,13 +96,8 @@ struct BookingConfirmationView: View {
                 Divider().overlay(Palette.hairline)
                 VStack(alignment: .leading, spacing: Spacing.xs) {
                     ForEach(addOns, id: \.id) { addOn in
-                        // The add-on and its minutes share the line only while both fit whole (ROW-1).
-                        LabelValueLayout(spacing: Spacing.sm) {
-                            Text("+ \(addOn.name)")
-                                .font(Typography.body).foregroundStyle(Palette.ink)
-                                .fixedSize(horizontal: false, vertical: true)
+                        LabeledValueRow(label: Text("+ \(addOn.name)"), placement: .inset) {
                             Text(verbatim: formatters.minutes(addOn.minutes))
-                                .font(Typography.meta).foregroundStyle(Palette.ink2)
                         }
                     }
                 }

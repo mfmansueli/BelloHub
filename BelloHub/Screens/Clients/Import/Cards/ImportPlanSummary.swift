@@ -50,34 +50,14 @@ struct ImportPlanSummary: View {
 
     // MARK: - Parts
 
-    /// One figure: the label and the number side by side only while both fit whole, otherwise the number under the
-    /// label (`LabelValueLayout`, ROW-1), so a long German label never squeezes the number or itself.
+    /// One figure on the shared label · value row (D139a), so a long German label never squeezes the number or itself.
     private func figure(_ label: LocalizedStringKey, value: String, identifier: String) -> some View {
-        LabelValueLayout(spacing: Spacing.sm) {
-            figureLabel(label)
-            figureValue(value)
-        }
-        .padding(.horizontal, Spacing.md)
-        .padding(.vertical, Spacing.row)
-        .frame(maxWidth: .infinity, alignment: .leading)
+        LabeledValueRow(label) { Text(verbatim: value).monospacedDigit().motionNumber(value) }
         // One element, "New registrations, 4": the label and the number as label and value, read together.
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text(label))
         .accessibilityValue(Text(verbatim: value))
         .accessibilityIdentifier(identifier)
-    }
-
-    /// Wraps instead of truncating: a long German label takes a second line rather than losing its end.
-    private func figureLabel(_ label: LocalizedStringKey) -> some View {
-        Text(label).font(Typography.body).foregroundStyle(Palette.ink)
-            .multilineTextAlignment(.leading)
-            .fixedSize(horizontal: false, vertical: true)
-    }
-
-    private func figureValue(_ value: String) -> some View {
-        Text(verbatim: value).font(Typography.bodyStrong).foregroundStyle(Palette.ink).monospacedDigit()
-            .fixedSize()
-            .motionNumber(value)
     }
 
     /// What confirming does, in one sentence. Amber when part of the group waits for a plan, so it is never missed.

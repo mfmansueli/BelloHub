@@ -52,12 +52,7 @@ struct RecordEventCard: View {
 
     private var content: some View {
         VStack(alignment: .leading, spacing: Spacing.xs) {
-            // The kind and the chip share the line only while both fit whole (ROW-1).
-            LabelValueLayout(spacing: Spacing.sm, lineSpacing: Spacing.xs) {
-                Text(verbatim: kindAndDay)
-                    .font(Typography.footnoteStrong)
-                    .foregroundStyle(Palette.ink2)
-                    .fixedSize(horizontal: false, vertical: true)
+            CardMetaLine(text: Text(verbatim: kindAndDay)) {
                 if let chip { StatusChip(label: chip.label, style: chip.style) }
             }
             title

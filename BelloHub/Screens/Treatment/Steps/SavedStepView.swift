@@ -26,7 +26,7 @@ struct SavedStepView: View {
             VStack(alignment: .leading, spacing: Spacing.lg) {
                 header
                 VStack(alignment: .leading, spacing: Spacing.row) {
-                    sectionTitle("visitForm.section.next")
+                    SectionHeader("visitForm.section.next", placement: .inline)
                     ListCard(dividerInset: Spacing.md) {
                         ForEach(steps, id: \.self) { step in row(step) }
                     }
@@ -186,25 +186,19 @@ struct SavedStepView: View {
 
     private var recap: some View {
         VStack(alignment: .leading, spacing: Spacing.row) {
-            LabelValueLayout {
-                sectionTitle("visitForm.saved.summary")
-                Button { viewModel.path.append(.record) } label: { Text("visitForm.saved.open") }
-                    .buttonStyle(.belloLink)
-                    .accessibilityIdentifier("treatmentFlow.saved.historyButton")
-            }
+            SectionHeader(
+                "visitForm.saved.summary",
+                trailing: .action(Text("visitForm.saved.open"), identifier: "treatmentFlow.saved.historyButton") {
+                    viewModel.path.append(.record)
+                },
+                placement: .inline
+            )
             let rows = recapRows
             if !rows.isEmpty {
                 ListCard(dividerInset: Spacing.md) {
                     ForEach(rows) { row in
-                        VStack(alignment: .leading, spacing: Spacing.xxs) {
-                            Text(verbatim: row.label).font(Typography.footnoteStrong).foregroundStyle(Palette.ink2)
-                            Text(verbatim: row.value).font(Typography.body).foregroundStyle(Palette.ink)
-                                .fixedSize(horizontal: false, vertical: true)
-                        }
-                        .padding(Spacing.md)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .accessibilityElement(children: .combine)
-                        .accessibilityIdentifier("treatmentFlow.saved.summary.\(row.id)")
+                        LabeledValueRow(label: Text(verbatim: row.label)) { Text(verbatim: row.value) }
+                            .accessibilityIdentifier("treatmentFlow.saved.summary.\(row.id)")
                     }
                 }
                 .accessibilityElement(children: .contain)
@@ -230,11 +224,5 @@ struct SavedStepView: View {
                 count: { formatters.number($0) }
             )
         )
-    }
-
-    private func sectionTitle(_ key: LocalizedStringKey) -> some View {
-        Text(key).font(Typography.section).foregroundStyle(Palette.ink)
-            .fixedSize(horizontal: false, vertical: true)
-            .accessibilityAddTraits(.isHeader)
     }
 }

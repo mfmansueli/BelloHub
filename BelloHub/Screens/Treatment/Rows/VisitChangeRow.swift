@@ -25,7 +25,7 @@ struct VisitChangeRow: View {
         Button(action: action) {
             HStack(alignment: .center, spacing: Spacing.row) {
                 if !dynamicTypeSize.isAccessibilitySize { IconTile(icon: icon, tint: tint) }
-                LabelValueLayout(spacing: Spacing.sm, lineSpacing: Spacing.xs) {
+                LineWithAction(action: canChange ? .word(Text("visitForm.change")) : nil) {
                     VStack(alignment: .leading, spacing: Spacing.xxs) {
                         Text(verbatim: title)
                             .font(Typography.bodyStrong).foregroundStyle(Palette.ink)
@@ -38,11 +38,8 @@ struct VisitChangeRow: View {
                                 .fixedSize(horizontal: false, vertical: true)
                         }
                     }
-                    if canChange {
-                        Text("visitForm.change").font(Typography.metaStrong).foregroundStyle(Palette.roseText)
-                            .fixedSize()
-                    }
                 }
+                .font(Typography.metaStrong)
             }
             .padding(.horizontal, Spacing.md)
             .padding(.vertical, Spacing.row)

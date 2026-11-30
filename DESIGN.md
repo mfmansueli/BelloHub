@@ -162,6 +162,38 @@ resolves to `wght` 500 and automatic optical size (checked against an explicit v
 | `caption` | DM Sans | 12 / 600 |
 | `tabLabel` | DM Sans | 11 / 600 |
 
+**One token per level (D139a, owner 2026-11-30: "the app must be consistent as a whole").** Every text of a screen
+is one of these levels, and each level has one token and one color, drawn by one shared component wherever there is
+one; a screen never picks a size for a level by hand. The prototype's `.kv` rows (label and value the same size and
+weight, the label in the secondary ink) decided the row pair: the record's Details had drawn the label smaller
+(`meta` + `body`) and Habits the value bolder (`body` + `bodyStrong`).
+
+| Level | Token | Color | Drawn by |
+|---|---|---|---|
+| Screen title | `screenTitle` (large) / system inline title | `ink` | the system navigation bar, `ScreenIntro` |
+| Section header | `section` (20/600) | `ink` | `SectionHeader` (trailing action or note) |
+| Card title, row title | `bodyStrong` | `ink` | `ListRowContent`, `SettingsRow`, cards |
+| Emphasized line (a price, the highlighted visit, a read-only name atop a sheet) | `emphasis` (20/600) | `ink` | the card itself |
+| Row label · row value | `body` · `body` | `ink2` · `ink` | `LabeledValueRow` |
+| Field label (over a field or segments) | `metaStrong` | `ink2` | `FieldHeader`, `SegmentedChoiceRow` `.label` |
+| Secondary line (under a title) | `meta` | `ink2` | `ListRowContent` details |
+| Card meta (when, what kind, beside a chip) | `footnoteStrong` | `ink2` | `CardMetaLine` |
+| Footnote, a header's note | `footnote` | `ink2` | `FooterNote`, `SectionHeader` `.note` |
+
+`check-ui-patterns.py` rule 10 fails a `LabelValueLayout` under `Screens/` outside the shared components (a pair
+is `LabeledValueRow`, a title with its end `SectionHeader` / `FieldHeader`, a card's first line `CardMetaLine`), and
+rule 11 a `Typography.section` there (a section title is `SectionHeader`).
+
+**Fields and questions at the accessibility sizes (D139h–l).** A prompt wraps whole and never repeats the label;
+a one-line field grows to four lines; a question is the system alert; a row's small glyph stays beside its title;
+every label · value row stacks; edit mode hides chevrons; a stepper or switch goes under its
+words and an add row's plus above them (`StepperRow`, `ToggleRow`, `AddRowLabel`, D139m).
+
+**Value colors in a form (D139f).** A value that opens a picker or a menu is the accent (`roseText`: `MenuRow`,
+`ChoiceRow`); a value that only reads is `ink` (`LabeledValueRow` `.setting`, "Duration  1 h" under the service in New
+appointment). An empty value waiting for a choice is `ink2` (the placeholder). Every form follows it: new
+appointment, the service editor, booking settings, the visit form's header.
+
 **Bold Text (D34).** The system bolds only San Francisco (measured: `legibilityWeight = .bold` left DM Sans and
 Fraunces unchanged), so each style is a `TypographyToken` applied with `.font(_:)` (`View+Typography.swift`), which
 reads `legibilityWeight` (through `typographyLegibilityWeight`, so the test hook reaches every screen) and steps the
@@ -219,6 +251,13 @@ of text inside one accessibility element (the plus of `AddRowLabel`, the icon of
 takes the text's `Typography` font instead and grows with the words at every size (w5-axf2; a row of words is never
 narrower than its icon, so nothing outgrows it).
 
+### Scroll edge (D139d)
+
+Every scroll view under a system navigation bar slides under it with the system's hard top edge effect
+(`belloScrollEdge()`, set once in `RootView` and in `belloSheet` / `belloFullScreenCover`): iOS 26's soft edge only
+blurred the status bar's strip on the dark background, and the record's "Dados  Editar" read between the floating
+glass back and ⋯ buttons (owner, 2026-11-30). No screen sets a scroll edge by hand.
+
 ## Motion
 
 One motion layer (D20), in `DesignSystem/Motion/` and `Tokens/Motion.swift`; no screen invents its own animation.
@@ -271,7 +310,11 @@ Generic, no business rules, in `DesignSystem/Components/` (and `Styles/`, `Backg
 | `BelloButtonStyle` (+ `.belloPrimary`, `.belloSecondary`, `.belloTertiary`, `.belloLink`, `.belloOnHero`, `.belloDestructive`, `.belloDestructiveConfirm`, `.belloChip(selected:)`) | The one button style and the single owner of the button hierarchy (D107, BTN-1; see Buttons below): a `PrimitiveButtonStyle` that wraps the system's `.glassProminent` / `.glass` styles. Chips stay 44 pt capsules, 56 pt (`gloveTarget`) under `.controlSize(.large)`, which the treatment flow sets; a selected chip is `selectionFill`, `selectionInk` label and a 1.5 pt `selectionInk` ring. A chip label sits in `OneLineFit`: it keeps one line whenever the room holds it (within a point of pixel rounding, so "12 hr" never breaks) and wraps only in really narrower room |
 | `Avatar` + `Initials` | Gradient pair by id hash, initials in locale casing (Turkish `İ`), decorative. Shows `photo` instead of the initials when there is one; screens pass it through `PhotoAvatar` (`Screens/Shared/Avatar/`, PHOTO-1), never by hand |
 | `StatusChip` | 26 pt capsule, dot and a word; a style that is not a status (`leadsWithSymbol`: `StatusPalette.place`) shows its symbol in place of the dot, same size and capsule. Its tone follows the one table below ("Status tones", D140b) |
-| `SectionHeader` | 20/600 title (heading trait), optional action (`actionIdentifier`), 44 pt target; the title and the action share the line only while both fit whole, otherwise the action goes under the title (`LabelValueLayout`, ROW-1) |
+| `SectionHeader` (D139a) | The one section title: `section` 20/600 `ink` (heading trait) and a `trailing` end, `.action` (a `.belloLink`, 44 pt, its identifier, optionally disabled) or `.note` (`footnote` `ink2`, an optional icon: "3 records", "🔒 Only you", a date); the title and its end share the line only while both fit whole, otherwise the end goes under the title (`LabelValueLayout`, ROW-1). `placement` `.page` (30 pt above, 12 below) or `.inline` (spaced by its stack, a card or a native list's section header). Every section title of every screen is this view (rule 11) |
+| `PhotoAddTile` (D139e) | The dashed tile that adds a photo (Take photo, Library), a photo tile's size at the default text size; its width grows with the text so a word never splits, and at the accessibility sizes it is a full-width row (icon + words) stacked under the photos. Every photo-adding place uses it (today the visit form). |
+| `LabeledValueRow` (D139a) | One fact of a card: label `body` `ink2` and value `body` `ink` (the prototype's `.kv`), at least 44 pt, 16 pt in from the card's edges (`.cardRow`) or none (`.inset`), 8 pt above and below; side by side only while both fit whole, otherwise the value under the label (`LabelValueLayout`). One element for VoiceOver. Details, Habits, health answers, import figures, Language and Region and every other label · value pair (rule 10). `.setting` (read-only among setting rows): title `bodyStrong` `ink`, value `body` `ink` (D139f). |
+| `FieldHeader` (D139a) | The heading over a field or a group of choices: `metaStrong` `ink2`, heading trait, with `SectionHeader.Trailing` at its end (Clear, Select all) |
+| `CardMetaLine` (D139a) | A card's first line (when, what kind) in `footnoteStrong` `ink2` with a status chip at its end, the chip under the words when both don't fit; an optional leading mark and a color for the hero surface |
 | `ListCard` + `belloCard()` | Surface, hairline, `e1`, radius 24; inset dividers start at the text edge (72 pt) |
 | `InsightTile` | Solid brand fill (`sageFill`, `peachFill`, `roseFill`), a family badge with the family accent icon, `onBrandCard` numeral and label, Fraunces numeral (capped before AX3), one accessibility element; put tiles in a `FittingRow` with `fillsWidth`: side by side only while every label fits its share on one line (a third of the width left 75 pt and "Appointments" broke inside the word), heights matched, one under the other otherwise (ROW-1) |
 | `HeroCard` + `HeroSurface` | Graphite with an orange glow, radius 30, `e2`; one per key screen; `showsSheen` and `padding` for a one-page screen |
@@ -297,9 +340,9 @@ Generic, no business rules, in `DesignSystem/Components/` (and `Styles/`, `Backg
 | `BrandMark`, `BrandLockup` | The app icon itself, stacked from its own two layers (`BrandMarkRelief` and `BrandMarkFront` in the asset catalog, copies of `BelloHub.icon/Assets/Relief.png` and `Front.png`) over the icon's background (`BrandPalette`: orange `#E84A10` in light and dark, like the icon; ivory "b" `#FAF5EB`) in the rounded square of the icon mask. The 2026-10-11 icon (orange background, ivory "b" with a sage relief) replaced the earlier sage tile. Used on Locked (64 pt), the privacy cover (72 pt) and the lockup. The layers come from raster cut-outs of the approved reference, not vector files. The wordmark is the brand name, never localized, and always left-to-right |
 | `ChoiceCard` | A tappable card for a profession or suggested service: selected is `surface` with a 1.5 pt `selectionInk` outline and an `action` check disc, unselected is flat `sunken`. One element for VoiceOver with the selected trait. Title and line can be `Text`, for a screen's `Text(spoken:locale:)` |
 | `ListRowContent` (ROW-1, D110) | The one row layout: an optional leading picture (avatar, icon tile, thumbnail), the title (wraps between whole words), the lines under it, the row's words (status chips, tags, badges, a small action) on their own line under those in a wrapping `FlowLayout`, and at the end only an `Accessory`: `.figure` (a time, a price in digits), `.count` (the rose capsule), `.icon`, `.chevron`, `.check`; there is no case for a word. At the accessibility sizes the figure and the count move under the title and the leading picture moves above it with the icons and the chevron at the end of that top line, so the title keeps the row's whole width (SNAP-1). Client, Home visit and count rows, More rows, action rows, consent, patch test, incident, week glance days, waitlist, no-show, session plan steps and the rest use it. See Row text layout below |
-| `LabelValueLayout` (ROW-1, D110) | A label and its value (a setting and its choice, a fact and its answer, a title and its link) on one line only while both fit whole on one line; otherwise the value under the label, at the same edge. `labelColumn` is the form-row variant (`LabeledFieldRow`, 96 pt): the field beside the label while the label fits the column. `MenuRow`, `SectionHeader`, `LabeledFieldRow`, health answers, habits, client info and every card header with a chip or a link use it |
+| `LabelValueLayout` (ROW-1, D110) | A label and its value (a setting and its choice, a fact and its answer, a title and its link) on one line only while both fit whole on one line; otherwise the value under the label, at the same edge. `labelColumn` is the form-row variant (`LabeledFieldRow`, 96 pt): the field beside the label while the label fits the column. The shared rows are built on it (`MenuRow`, `ChoiceRow`, `LabeledFieldRow`, `LabeledValueRow`, `SectionHeader`, `FieldHeader`, `CardMetaLine`, `LineWithAction`); a screen never uses it directly (`check-ui-patterns.py` rule 10, D139a) |
 | `PriceField` (ONB-1) | The price of a `LabeledFieldRow`: decimal keyboard, the amount or its "Optional" prompt on the trailing edge where the duration menu's value sits, coral while what she typed is not a price. The setup's first service, the custom service sheet, the service editor and the add-on editor use it |
-| `SegmentGrid` + `SegmentGridLayout` (D136) | The segmented choice's second form: the options in one row of equal cells on a `sunken` track (`Radius.control`, 2 pt padding and gaps), each cell at least 44 pt high with its option whole on one line in `metaStrong` (Dynamic Type up to the size where all fit, then the Large Content Viewer; D136); unchosen cells in `ink` on `sunken`, the chosen one in `selectionInk` on `selectionFill` with a 1.5 pt `selectionInk` ring (the selected chip's look; the ring carries the 3:1) and a check under Differentiate Without Color. The layout's ideal width is the columns times the widest cell (its option on one line) plus the gaps, so `ViewThatFits` takes it only while every word fits its cell whole; every cell takes the tallest cell's height; SwiftUI mirrors it in Arabic. VoiceOver reads one adjustable control, its name and the chosen option (swipe up or down to change), with the selection haptic. Custom because the system segmented control keeps fixed 13 pt words |
+| `SegmentGrid` + `SegmentGridLayout` (D136) | The segmented choice's second form: the options in one row of equal cells on a `sunken` track (`Radius.control`, 2 pt padding and gaps), each cell at least 44 pt high with its option whole on one line in `metaStrong` (Dynamic Type up to the size where all fit, then the Large Content Viewer; D136); drawn exactly like the system segmented control beside it (D139c, owner IMG_7888 vs IMG_7890): a 32 pt capsule track in the system's tertiary fill, a capsule thumb 2 pt inside it in the system's gray (`SegmentPalette`: #636366 dark, white with a soft shadow light), the words in San Francisco 13 pt (`Typography.segmentLabel`, medium when chosen) in `ink`, each cell still 44 pt tall to the touch; a check under Differentiate Without Color. The layout's ideal width is the columns times the widest cell (its option on one line) plus the gaps, so `ViewThatFits` takes it only while every word fits its cell whole; every cell takes the tallest cell's height; SwiftUI mirrors it in Arabic. VoiceOver reads one adjustable control, its name and the chosen option (swipe up or down to change), with the selection haptic. Custom because the system segmented control keeps fixed 13 pt words |
 | `SegmentFitLayout` (SEG-1, D113) | Holds a segmented control and a hidden copy of each segment's word in `Typography.systemSegmentLabel` (the system control's own 13 pt San Francisco, medium, which does not follow Dynamic Type), and reports as its ideal width the segment count times the widest word plus 6 pt on each side (iOS cuts a word within about 3.7 pt of its segment's edge; its own fitted width keeps 9 pt): `ViewThatFits` keeps the segments only within it. `requiredWidth` and `fits` are pure and tested |
 | `FittingRow` | Buttons side by side only while every label fits on one line, stacked otherwise; `fillsWidth` gives equal shares side by side (offered the row's height, so they match) and full width stacked. Decides by the labels, not the text size, so a word never breaks in the middle ("appointme / nt" on an iPhone 15 Pro at a large size). Follows the reading direction |
 | `FittingGrid` | Cards in equal columns while every label fits its column on one line, one per row otherwise (profession cards, tag colors) |
@@ -533,7 +576,8 @@ its zone). One rule for every row and card, in every language and at every text 
    "Documents" fits the segments at 332 pt); the export audience takes the one row in German, Italian and French; so
    does the patch-test result in German, Italian, French and Indonesian, and Add option's scope in Turkish.
 
-Components: `ListRowContent` (rows), `LabelValueLayout` (pairs), `MenuRow`, `ChoiceRow`, `LabeledFieldRow`,
+Components: `ListRowContent` (rows), `LabelValueLayout` (pairs, inside the shared rows only: `LabeledValueRow`,
+`FieldHeader`, `CardMetaLine`, `LineWithAction`; rule 10), `MenuRow`, `ChoiceRow`, `LabeledFieldRow`,
 `SectionHeader`, `SegmentedChoiceRow` with `SegmentFitLayout` (segments) and `SegmentGrid` (one row).
 `scripts/check-ui-patterns.py` fails the build on a `.pickerStyle(.menu)` beside a label (rule 4), on a word after
 a `Spacer` beside text in an `HStack` outside the shared rows (rule 5) and on a `.pickerStyle(.segmented)` outside

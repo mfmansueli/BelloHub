@@ -15,6 +15,11 @@ import SwiftUI
 /// question is then handed down to the list's rows (`anchor: .row`) and the row whose item it is carries it
 /// (`confirmationRow(_:)`), so the arrow points at the row being deleted. `XCTestCase.assertAnchored` (UI tests)
 /// checks that a question opens next to what asked.
+///
+/// At the accessibility text sizes the popover is a narrow column that split words ("Niacinami-da") and stacked the
+/// message one word per line (owner, 2026-11-30), so there the same question is the system alert, centered and as
+/// wide as the screen allows (D139h). Each question therefore carries its own Cancel: a popover leaves it out, an
+/// alert needs it to back out.
 extension View {
     /// Asks `title` while `isPresented` is true. Attach it to the control that sets `isPresented`.
     func anchoredConfirmation<Actions: View, Message: View>(
@@ -23,16 +28,16 @@ extension View {
         @ViewBuilder actions: () -> Actions,
         @ViewBuilder message: () -> Message
     ) -> some View {
-        confirmationDialog(
-            title, isPresented: isPresented, titleVisibility: .visible, actions: actions, message: message
-        )
+        modifier(AnchoredQuestion(title: title, isPresented: isPresented, actions: actions(), message: message()))
     }
 
     /// Asks `title` while `isPresented` is true, with no message under the title.
     func anchoredConfirmation<Actions: View>(
         _ title: Text, isPresented: Binding<Bool>, @ViewBuilder actions: () -> Actions
     ) -> some View {
-        confirmationDialog(title, isPresented: isPresented, titleVisibility: .visible, actions: actions)
+        modifier(AnchoredQuestion(
+            title: title, isPresented: isPresented, actions: actions(), message: nil as EmptyView?
+        ))
     }
 
     /// Asks about `item` while it is set; answering or dismissing sets it back to nil. `title` is read from the item as
@@ -54,6 +59,32 @@ extension View {
     /// open from this row when their item has this id.
     func confirmationRow(_ id: some Hashable) -> some View {
         modifier(ConfirmationRow(id: AnyHashable(id)))
+    }
+}
+
+// MARK: - One question
+
+/// The popover beside what asked, or the alert at the accessibility sizes.
+private struct AnchoredQuestion<Actions: View, Message: View>: ViewModifier {
+    let title: Text
+    @Binding var isPresented: Bool
+    let actions: Actions
+    let message: Message?
+
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    func body(content: Content) -> some View {
+        if dynamicTypeSize.isAccessibilitySize {
+            content.alert(title, isPresented: $isPresented) { actions } message: { message }
+        } else if let message {
+            content.confirmationDialog(title, isPresented: $isPresented, titleVisibility: .visible) {
+                actions
+            } message: {
+                message
+            }
+        } else {
+            content.confirmationDialog(title, isPresented: $isPresented, titleVisibility: .visible) { actions }
+        }
     }
 }
 
@@ -91,15 +122,18 @@ private struct ItemQuestion<Item: Identifiable, Actions: View, Message: View>: V
     let actions: (Item) -> Actions
     let message: (Item) -> Message
 
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
     func body(content: Content) -> some View {
-        content.confirmationDialog(
-            title,
-            isPresented: Binding(get: { shown != nil }, set: { if !$0, shown != nil { item = nil } }),
-            titleVisibility: .visible,
-            presenting: shown,
-            actions: actions,
-            message: message
-        )
+        let isPresented = Binding(get: { shown != nil }, set: { if !$0, shown != nil { item = nil } })
+        if dynamicTypeSize.isAccessibilitySize {
+            content.alert(title, isPresented: isPresented, presenting: shown, actions: actions, message: message)
+        } else {
+            content.confirmationDialog(
+                title, isPresented: isPresented, titleVisibility: .visible, presenting: shown, actions: actions,
+                message: message
+            )
+        }
     }
 
     /// The item while it is this view's to ask about.

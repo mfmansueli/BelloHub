@@ -44,9 +44,7 @@ struct TeamView: View {
 
     private var plansSection: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text("team.section.plans")
-                .font(Typography.section).foregroundStyle(Palette.ink)
-                .accessibilityAddTraits(.isHeader)
+            SectionHeader("team.section.plans", placement: .inline)
                 .padding(.bottom, Spacing.row)
             ListCard(dividerInset: 72) {
                 ForEach(Self.plans) { plan in

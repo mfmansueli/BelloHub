@@ -143894,19 +143894,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Todavía no hay campos de la ficha"
+            "value" : "Todavía no hay campos para clientes"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aún no hay campos de la ficha"
+            "value" : "Aún no hay campos para clientes"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aún no hay campos de la ficha"
+            "value" : "Aún no hay campos para clientes"
           }
         },
         "fr" : {
@@ -143942,7 +143942,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ainda não há campos da ficha"
+            "value" : "Ainda não há campos para clientes"
           }
         },
         "tr" : {
@@ -143984,19 +143984,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Crea los campos de la ficha en Más y luego actualízalos desde una respuesta."
+            "value" : "Crea campos para clientes en Más y actualízalos desde una respuesta."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Crea los campos de la ficha en Más y luego actualízalos desde una respuesta."
+            "value" : "Crea campos para clientes en Más y actualízalos desde una respuesta."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Crea los campos de la ficha en Más y luego actualízalos desde una respuesta."
+            "value" : "Crea campos para clientes en Más y actualízalos desde una respuesta."
           }
         },
         "fr" : {
@@ -144032,7 +144032,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Crie os campos da ficha em Mais e depois atualize-os a partir de uma resposta."
+            "value" : "Crie campos para clientes em Mais e atualize-os a partir de uma resposta."
           }
         },
         "tr" : {

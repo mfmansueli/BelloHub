@@ -176,10 +176,7 @@ struct CredentialsContentView: View {
             }
             if viewModel.hasLoaded { addRow }
         } header: {
-            Text("credentials.section.yours")
-                .font(Typography.section).foregroundStyle(Palette.ink)
-                .textCase(nil)
-                .accessibilityAddTraits(.isHeader)
+            SectionHeader("credentials.section.yours", placement: .inline)
         }
     }
 
@@ -229,10 +226,7 @@ struct CredentialsContentView: View {
             .padding(.vertical, Spacing.row)
             .listRowBackground(Palette.surface)
         } header: {
-            Text("credentials.section.registration")
-                .font(Typography.section).foregroundStyle(Palette.ink)
-                .textCase(nil)
-                .accessibilityAddTraits(.isHeader)
+            SectionHeader("credentials.section.registration", placement: .inline)
         }
     }
 

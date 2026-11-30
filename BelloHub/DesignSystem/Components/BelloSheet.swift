@@ -22,14 +22,16 @@ extension View {
     func belloSheet<Content: View>(
         isPresented: Binding<Bool>, onDismiss: (() -> Void)? = nil, @ViewBuilder content: @escaping () -> Content
     ) -> some View {
-        sheet(isPresented: isPresented, onDismiss: onDismiss) { content().presentationBackground(Palette.bg) }
+        sheet(isPresented: isPresented, onDismiss: onDismiss) {
+            content().presentationBackground(Palette.bg).belloScrollEdge()
+        }
     }
 
     /// A sheet for an item, on the app's background (`Palette.bg`).
     func belloSheet<Item: Identifiable, Content: View>(
         item: Binding<Item?>, onDismiss: (() -> Void)? = nil, @ViewBuilder content: @escaping (Item) -> Content
     ) -> some View {
-        sheet(item: item, onDismiss: onDismiss) { content($0).presentationBackground(Palette.bg) }
+        sheet(item: item, onDismiss: onDismiss) { content($0).presentationBackground(Palette.bg).belloScrollEdge() }
     }
 
     /// A full-screen cover on the app's background (`Palette.bg`).
@@ -37,7 +39,7 @@ extension View {
         isPresented: Binding<Bool>, onDismiss: (() -> Void)? = nil, @ViewBuilder content: @escaping () -> Content
     ) -> some View {
         fullScreenCover(isPresented: isPresented, onDismiss: onDismiss) {
-            content().presentationBackground(Palette.bg)
+            content().presentationBackground(Palette.bg).belloScrollEdge()
         }
     }
 
@@ -45,7 +47,9 @@ extension View {
     func belloFullScreenCover<Item: Identifiable, Content: View>(
         item: Binding<Item?>, onDismiss: (() -> Void)? = nil, @ViewBuilder content: @escaping (Item) -> Content
     ) -> some View {
-        fullScreenCover(item: item, onDismiss: onDismiss) { content($0).presentationBackground(Palette.bg) }
+        fullScreenCover(item: item, onDismiss: onDismiss) {
+            content($0).presentationBackground(Palette.bg).belloScrollEdge()
+        }
     }
 
     /// A sheet that holds a system screen (the share sheet), which draws its own background and Liquid Glass.

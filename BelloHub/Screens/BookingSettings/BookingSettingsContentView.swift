@@ -204,16 +204,9 @@ struct BookingSettingsContentView: View {
 
     @ViewBuilder
     private var noReturnDateRow: some View {
-        // Side by side only while both fit whole; else "Not sure yet" under its label (ROW-1).
-        LabelValueLayout {
-            Text("bookingSettings.backOn").font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                .fixedSize(horizontal: false, vertical: true)
-            Text("bookingSettings.backOn.none").font(Typography.body).foregroundStyle(Palette.ink2)
-                .multilineTextAlignment(.leading)
-                .fixedSize(horizontal: false, vertical: true)
+        LabeledValueRow("bookingSettings.backOn", style: .setting, placement: .inset) {
+            Text("bookingSettings.backOn.none")
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .accessibilityElement(children: .combine)
         .accessibilityIdentifier("bookingSettings.noReturnDate")
         Button {
             let week = formatters.calendar.date(byAdding: .day, value: 7, to: viewModel.earliestReturnDate)
@@ -226,9 +219,10 @@ struct BookingSettingsContentView: View {
     }
 
     private var guestsRow: some View {
-        Stepper(
+        StepperRow(
             value: Binding(get: { viewModel.setup.page.maxGuests }, set: viewModel.setMaxGuests),
-            in: BookingPageSettings.guestRange
+            range: BookingPageSettings.guestRange, identifier: "bookingSettings.guestsStepper",
+            spokenValue: Text(guestsValue)
         ) {
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text("bookingSettings.guests.title").font(Typography.bodyStrong).foregroundStyle(Palette.ink)
@@ -238,8 +232,6 @@ struct BookingSettingsContentView: View {
         }
         .padding(.horizontal, Spacing.md)
         .padding(.vertical, Spacing.sm)
-        .accessibilityValue(Text(guestsValue))
-        .accessibilityIdentifier("bookingSettings.guestsStepper")
     }
 
     // MARK: - Words

@@ -45,7 +45,7 @@ struct RecordHistoryCard: View {
     private var header: some View {
         // Locked or open under the visit, never beside it (ROW-1); the lines keep their own identifiers.
         ListRowContent(
-            title: Text(verbatim: item.record.serviceName), titleFont: Typography.section, titleIsHeader: true
+            title: Text(verbatim: item.record.serviceName), titleFont: Typography.emphasis, titleIsHeader: true
         ) {
             Text(verbatim: formatters.shortDate(item.record.createdAt))
             if let remaining = item.remaining {

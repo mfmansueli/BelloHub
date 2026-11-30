@@ -6,7 +6,9 @@ scripts/check-ui-patterns.sh.
 Rules: 1 destructive swipe tint (SwipePalette), 2 focus ring (.fieldBorder), 3 circle photo (Avatar), 4 menu picker
 (MenuRow), 5 word after a Spacer (ListRowContent / LabelValueLayout), 6 segmented picker (SegmentedChoiceRow), 7 swipe
 Delete that asks (SwipeDeleteButton), 8 question next to what asked (anchoredConfirmation, anchor: .row,
-confirmationRow), 9 every sheet and full-screen cover one surface edge to edge (belloSheet, belloFullScreenCover)."""
+confirmationRow), 9 every sheet and full-screen cover one surface edge to edge (belloSheet, belloFullScreenCover),
+10 a label and its value or a title and its end only through the shared rows (LabeledValueRow, SectionHeader,
+FieldHeader, CardMetaLine, LineWithAction), 11 a section title only through SectionHeader (D139a), 12 a stepper row only through StepperRow (D139m)."""
 import pathlib
 import re
 import sys
@@ -23,6 +25,12 @@ SEGMENTED = r"\.pickerStyle\(\s*(?:\.segmented|SegmentedPickerStyle\(\))\s*\)"
 # The one owner of the system question, which opens it next to what asked (rule 8).
 CONFIRMATION_OWNER = "DesignSystem/Components/AnchoredConfirmation.swift"
 SWIPE_DELETE_OWNER = "DesignSystem/Components/SwipeDeleteButton.swift"
+# The shared rows that may lay out a pair themselves (rule 10, D139a); everything else under Screens/ uses them. Two
+# exceptions, each one of a kind: Home's next-visit hero puts a display-size time beside its label, and a service row's
+# price may be a word ("On request") beside the name, which no shared row draws.
+PAIR_OWNERS = ("Screens/Shared/Fields/MenuRow.swift", "Screens/Shared/Fields/LabeledFieldRow.swift",
+               "Screens/Shared/Choice/ChoiceRow.swift", "Screens/Home/Cards/HomeNextVisitCard.swift",
+               "Screens/Services/Rows/ServiceRow.swift")
 # The one owner of the sheet presentation, which gives every sheet the app's background (rule 9).
 SHEET_OWNER = "DesignSystem/Components/BelloSheet.swift"
 BARE_PRESENTATION = re.compile(r"(?<!\w)\.?(sheet|fullScreenCover)\(\s*(?:isPresented|item)\s*:")
@@ -222,6 +230,25 @@ def check(path, text):
         for match in re.finditer(r"\.presentationBackground\(\s*Palette\.bg\s*\)", code):
             yield (f"{rel}:{code.count(chr(10), 0, match.start()) + 1}: sheet background set by hand; belloSheet "
                    "sets it for every sheet")
+    # 10. A label and its value, a title and its action or note, a card's first line and its chip, a line and its
+    #     action: one shared row each (D139a, owner 2026-11-30). The record's Details drew its label smaller than its
+    #     value and Habits its value bolder, in one screen, because each screen built the pair by hand.
+    if str(rel).startswith("BelloHub/Screens/") and not any(owner in str(rel) for owner in PAIR_OWNERS):
+        for match in re.finditer(r"\bLabelValueLayout\b", code):
+            yield (f"{rel}:{code.count(chr(10), 0, match.start()) + 1}: LabelValueLayout in a screen; use "
+                   "LabeledValueRow, SectionHeader, FieldHeader, CardMetaLine or LineWithAction")
+    # 11. A section title is SectionHeader: 44 screens set Typography.section on a hand-built title, each with its own
+    #     spacing. A line that stands out without being a header takes Typography.emphasis.
+    if str(rel).startswith("BelloHub/Screens/"):
+        for match in re.finditer(r"\bTypography\.section\b", code):
+            yield (f"{rel}:{code.count(chr(10), 0, match.start()) + 1}: Typography.section in a screen; use "
+                   "SectionHeader (or Typography.emphasis for a line that is not a header)")
+    # 12. A stepper with its words is StepperRow: beside the stepper a title broke inside a word at AX3 (D139m). A bare
+    #     stepper with its label hidden (a points field's − +) has no words to break.
+    if str(rel).startswith("BelloHub/Screens/"):
+        for match in re.finditer(r"\bStepper\(", code):
+            if ".labelsHidden()" not in code[match.end():match.end() + 200]:
+                yield (f"{rel}:{code.count(chr(10), 0, match.start()) + 1}: a Stepper with its words; use StepperRow")
     if SWIPE_DELETE_OWNER not in str(rel) and "SwipeDeleteButton(" in code and ".confirmationRow(" not in code:
         yield (f"{rel}:1: a swipe Delete whose rows are not marked: add .confirmationRow(id) so its question opens "
                "from the row")

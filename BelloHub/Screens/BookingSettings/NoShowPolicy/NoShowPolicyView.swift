@@ -88,9 +88,10 @@ struct NoShowPolicyView: View {
     private var limit: some View {
         SettingsSection(title: "noShowPolicy.limit.section") {
             ListCard(dividerInset: Spacing.md) {
-                Stepper(
+                StepperRow(
                     value: Binding(get: { viewModel.policy.limit }, set: viewModel.setLimit),
-                    in: NoShowPolicy.limitRange
+                    range: NoShowPolicy.limitRange, identifier: "noShowPolicy.limitStepper",
+                    spokenValue: Text(verbatim: formatters.number(viewModel.policy.limit))
                 ) {
                     VStack(alignment: .leading, spacing: Spacing.xxs) {
                         Text("noShowPolicy.limit.title").font(Typography.bodyStrong).foregroundStyle(Palette.ink)
@@ -100,8 +101,6 @@ struct NoShowPolicyView: View {
                 }
                 .padding(.horizontal, Spacing.md)
                 .padding(.vertical, Spacing.sm)
-                .accessibilityValue(Text(verbatim: formatters.number(viewModel.policy.limit)))
-                .accessibilityIdentifier("noShowPolicy.limitStepper")
             }
         }
     }

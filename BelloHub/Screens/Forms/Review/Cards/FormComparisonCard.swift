@@ -86,7 +86,7 @@ struct FormComparisonCard: View {
                 let version = comparison.version
                 Text(LocalizedStringResource(
                     "formReview.compare.wholeTotal",
-                    defaultValue: "With the new questions of version \(version), today's total is \(total)."
+                    defaultValue: "With the new questions in version \(version), today's total is \(total)."
                 ))
                 .font(Typography.footnote)
                 .foregroundStyle(Palette.ink2)

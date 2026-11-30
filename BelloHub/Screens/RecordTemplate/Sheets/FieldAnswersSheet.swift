@@ -72,7 +72,7 @@ struct FieldAnswersSheet: View {
                             .accessibilityIdentifier("recordTemplate.answers.empty")
                     }
                 } header: {
-                    Text(verbatim: fieldName).font(Typography.section).foregroundStyle(Palette.ink).textCase(nil)
+                    SectionHeader(title: Text(verbatim: fieldName), placement: .inline)
                 } footer: {
                     Text("recordTemplate.answers.footer").font(Typography.footnote).foregroundStyle(Palette.ink2)
                 }

@@ -19,7 +19,7 @@ struct VisitLinksCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.md) {
-            sectionTitle("visitDetail.afterVisit")
+            SectionHeader("visitDetail.afterVisit", placement: .inline)
             ListCard(dividerInset: Spacing.md) {
                 ForEach(incidents) { incident in
                     IncidentRow(incident: incident, formatters: formatters, onOpen: { onOpenIncident(incident) })
@@ -30,7 +30,7 @@ struct VisitLinksCard: View {
                     .accessibilityIdentifier("visitDetail.reportIncident")
             }
             if !documents.isEmpty {
-                sectionTitle("visitDetail.documents")
+                SectionHeader("visitDetail.documents", placement: .inline)
                     .padding(.top, Spacing.sm)
                 ListCard(dividerInset: Spacing.md) {
                     ForEach(documents) { document in documentRow(document) }
@@ -42,13 +42,6 @@ struct VisitLinksCard: View {
         .accessibilityIdentifier("visitDetail.links")
     }
 
-    private func sectionTitle(_ key: LocalizedStringKey) -> some View {
-        Text(key)
-            .font(Typography.section)
-            .foregroundStyle(Palette.ink)
-            .fixedSize(horizontal: false, vertical: true)
-            .accessibilityAddTraits(.isHeader)
-    }
 
     private func documentRow(_ document: ConsentRecord) -> some View {
         // The chip under the text, never beside it (ROW-1).

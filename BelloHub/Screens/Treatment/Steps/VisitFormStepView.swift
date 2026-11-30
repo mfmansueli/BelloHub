@@ -278,12 +278,7 @@ extension VisitFormStepView {
         _ title: LocalizedStringKey, identifier: String, @ViewBuilder content: () -> Content
     ) -> some View {
         VStack(alignment: .leading, spacing: Spacing.lg) {
-            Text(title)
-                .font(Typography.section)
-                .foregroundStyle(Palette.ink)
-                .fixedSize(horizontal: false, vertical: true)
-                .accessibilityAddTraits(.isHeader)
-                .accessibilityIdentifier(identifier)
+            SectionHeader(title: Text(title), placement: .inline, identifier: identifier)
             content()
         }
         .padding(.top, Spacing.sm)

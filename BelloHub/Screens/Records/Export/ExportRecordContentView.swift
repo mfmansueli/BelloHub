@@ -151,8 +151,7 @@ struct ExportRecordContentView: View {
 
     private var includes: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            Text("exportRecord.include").font(Typography.section).foregroundStyle(Palette.ink)
-                .accessibilityAddTraits(.isHeader)
+            SectionHeader("exportRecord.include", placement: .inline)
             ListCard(dividerInset: Spacing.md) {
                 toggle(
                     "exportRecord.health", "exportRecord.health.detail", id: "health",

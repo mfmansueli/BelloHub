@@ -24,10 +24,7 @@ struct AppointmentBeforeYouStartSection: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            Text("appointment.beforeYouStart")
-                .font(Typography.section)
-                .foregroundStyle(Palette.ink)
-                .accessibilityAddTraits(.isHeader)
+            SectionHeader("appointment.beforeYouStart", placement: .inline)
             if let rememberToday { remember(rememberToday) }
             if showsPhotoReminder {
                 StatusLine(text: Text(spoken: LocalizedStringResource(
