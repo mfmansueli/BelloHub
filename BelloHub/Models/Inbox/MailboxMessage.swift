@@ -60,7 +60,7 @@ struct MailboxMessage: Identifiable, Equatable, Sendable {
                 ),
                 receivedAt: receivedAt, submittedAt: submitted
             )
-        case .intake:
+        case .intake, .form:
             return nil
         }
     }
