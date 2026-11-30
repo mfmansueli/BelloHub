@@ -157,7 +157,7 @@ struct SavedAnswerEditSheet: View {
     static func keepsText(_ uses: Int, countsClients: Bool, locale: Locale) -> String {
         let resource: LocalizedStringResource = countsClients
             ? LocalizedStringResource(
-                "savedAnswers.edit.keeps.clients", defaultValue: "Used by \(uses) clients. They keep the old words."
+                "savedAnswers.edit.keeps.clients", defaultValue: "Used by \(uses) clients. Their records keep the old words."
             )
             : LocalizedStringResource(
                 "savedAnswers.edit.keeps.records", defaultValue: "Used in \(uses) records. They keep the old words."

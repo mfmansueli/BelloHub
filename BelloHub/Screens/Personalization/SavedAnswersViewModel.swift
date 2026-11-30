@@ -289,7 +289,7 @@ final class SavedAnswersViewModel {
             ))
         case .tooFew:
             String(interface: LocalizedStringResource(
-                "savedAnswers.error.tooFew", defaultValue: "A field with options keeps at least two."
+                "savedAnswers.error.tooFew", defaultValue: "A field with options needs at least two."
             ))
         case .tooMany: String(interface: LocalizedStringResource("fieldEditor.error.tooManyOptions"))
         case .tooLong: String(interface: LocalizedStringResource("fieldEditor.error.optionTooLong"))
