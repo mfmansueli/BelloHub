@@ -572,8 +572,8 @@ simulator's appearance switch does not reach apps.
 Home leads with the day (HOME-2, D123): under the greeting and the rare server lines come the first-day page offer, the
 next visit (or the clear day), then the two starts, full-width capsule buttons one above the other at every size
 (HOME-3: the owner tried them as tiles side by side and preferred them stacked): "New appointment" is the screen's one
-primary (`belloPrimary`, BTN-1) and "Register visit" is `belloSecondary`; the next visit card's "Before you start" and
-"Open" are two full-width `belloOnHero` buttons, stacked, "Running late? Tell <name>" the link under them, and every
+primary (`belloPrimary`, BTN-1) and "Register visit" is `belloSecondary`; the next visit card's "Open" is one
+full-width `belloOnHero` button (D127 removed "Before you start"), "Running late? Tell <name>" the link under it, and every
 other card on Home uses the secondary level or below.
 
 While her booking page is not online yet (never published, or a first publish running or failed; rule
@@ -636,7 +636,7 @@ card. Identifiers `home.pageOffline`, `home.pageOffline.button`.
 | 6.14a Form builder (pushed; read-only with Edit → Pro sheet when Pro ended) + question editor and indicator editor sheets (the kit's sheet: ✕ + title, one primary at the bottom) | `Screens/Forms/Builder/`, `Questions/`, `Indicators/` | `FormBuilderViewModel`, `FormBuilderRules` (pure); rules in `Models/Forms/CustomFormRules` | `formBuilder.*`, `formQuestion.*`, `formIndicator.*` |
 | 6.14b Health form (FormTemplates, title "Health form", pushed from the library) | `Screens/Health/FormTemplates/FormTemplatesView` | `FormTemplatesViewModel` | `formTemplates.*` |
 | 2.3 Calendar (header with month, strip and day line, day and week pages: day timeline + list, week grid + agenda; D118), 2.6 WeekGlance, 3.1 NewAppointment, 3.4 Reschedule, 6.6 BlockTime | `Screens/Calendar/` (`Header/`, `Day/`, `Week/`; rules in `Calendar/Support/`: `CalendarPaging`, `DayBrief`, `DayOccupancy`, `FreeWindows`) | one view model per screen; `TimeBlockService` | `calendar.*`, `newAppointment.*`, `reschedule.*`, `blockTime.*` |
-| 3.2 Appointment (pushed, `AgendaRoute.appointment`; the client's name opens her record, `AgendaRoute.clientRecord`; previous visit card; Register visit / Continue record / Open record), 3.3 BeforeYouStart (last visit with photos, "Remember today", what was written; complete then "Register now" or "Later"), 3.5 Cancel, 3.6 MessageClient, 3.7 NoShowMark, 2.12 RunningLate, Edit appointment (toolbar "Edit" while the visit holds its time, D62-7; the service changes on a link visit too, with a footer that the booking page and the client hear of it, WORK-07; "Undo cancellation" also for her own cancel of a link visit, WORK-06) (sheets), 4.8 SessionPlan, 4.11 NoShowHistory (pushed) | `Screens/Appointments/` | one view model per screen; `MessageService` behind `MessageSending` | `appointment.*` and one prefix per sheet |
+| 3.2 Appointment (pushed, `AgendaRoute.appointment`; the client's name opens her record, `AgendaRoute.clientRecord`; the kit's client header with Important to know, title block with the plan chip, notices one at a time, "Before you start" section, last visit with what she wrote, main action pinned; D127 deleted the 3.3 BeforeYouStart sheet), 3.5 Cancel, 3.6 MessageClient, 3.7 NoShowMark, 2.12 RunningLate, Edit appointment (toolbar "Edit" while the visit holds its time, D62-7; the service changes on a link visit too, with a footer that the booking page and the client hear of it, WORK-07; "Undo cancellation" also for her own cancel of a link visit, WORK-06) (sheets), 4.8 SessionPlan, 4.11 NoShowHistory (pushed) | `Screens/Appointments/` | one view model per screen; `MessageService` behind `MessageSending` | `appointment.*` and one prefix per sheet |
 | 2.4 Alerts | `Screens/Alerts/` (`AlertsContentView`, `AlertCard` (its icon above the words at the accessibility sizes, SNAP-1), `RecordPendingAlertCards`, `NotificationPermissionNotice`) | `AlertsViewModel` (`AlertsList`, `InboxAlerts` and `RecordPending` are pure) | `alerts.*`, `alerts.request.<bookingId>[.action]`, `alerts.reschedule.<requestId>[.action]`, `alerts.waitlist[.action]`, `alerts.records.<kind>:<id>[.action]` |
 | 2.10 BookingRequest, 2.11 RescheduleRequest, 2.9 Waitlist (pushed, `AgendaRoute.bookingRequest` / `.rescheduleRequest` / `.waitlist`) | `Screens/Inbox/` (`RequestSummaryCard`, `RequestAnswerBar`, `RequestOutcomeNotice`, `WaitlistPersonRow`) | one per screen over `BookingSyncService` (`InboxRequestPhase`, `RescheduleTiming` pure; `WaitlistBoard` in `Models/Inbox`) | `bookingRequest.*`, `rescheduleRequest.*` (`.client`, `.note`, `.time` / `.current` / `.requested`, `.reason`, `.unverified`, `.resetCountToggle`, `.acceptButton`, `.declineButton`, `.declineConfirmButton`, `.declineSuggestButton`, `.outcome`, `.next.openVisit`, `.next.message`, `.reason.planNeeded`, `.historyButton`, `.timing`, `.slotTaken`, `.missing`), `waitlist.*` (`.openTime`, `.person.<id>`, `.offer.<id>`, `.offerAllButton`, `.slotTaken`, `.empty`, `.error`) |
 | 5.1 to 5.9 Visit form (`fullScreenCover`, own stack: the one-screen form with drafts at the root; Listening, Organizing, Review, Camera, Saved and the record pushed on it) | `Screens/Treatment/` (`Steps/VisitFormStepView`, `Form/VisitDetailsCard`, `Form/VisitPhotosSection`, `Form/VisitAutosaveStatus`, `Form/VisitNextSessionPicker`, `Steps/SavedStepView`) | `TreatmentFlowViewModel` (+ draft, photos, options, review, voice; `TreatmentRecordBuilder`, `TreatmentDraftLoader`, `VisitFormSections` pure); voice and AI behind `VoiceCapturing` / `RecordStructuring` (unavailable stubs in v1, D53) | `treatmentFlow.*`, `visitForm.*` |
@@ -683,7 +683,7 @@ RootView (state gate, `RootGate`: welcome → sign-in → setup → locked → a
     │                Start (appointment or profile) → TreatmentFlow (fullScreenCover)
     ├── Calendar  → CalendarView (day | week) → Appointment → Client record · Visit details · SessionPlan ·
     │                NoShowHistory; WeekGlance; visit form (fullScreenCover)
-    │                (sheets through `AgendaSheet`: NewAppointment, Reschedule, BlockTime, BeforeYouStart, Cancel,
+    │                (sheets through `AgendaSheet`: NewAppointment, Reschedule, BlockTime, Cancel,
     │                MessageClient, NoShowMark, RunningLate, ClientMessage)
     ├── Alerts    → AlertsView → BookingRequest (sheet: Paywall; → NoShowHistory) · RescheduleRequest · Waitlist;
     │                Records to complete → visit form (fullScreenCover)
@@ -1500,10 +1500,19 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
   draft by itself (`VisitAutosaveStatus` says saving, saved at, or not saved with a retry). "Finalize record" is the
   one primary action; the confirmation is compact (open the record, book the return, done). Closing with a draft asks
   keep or delete.
-- **Appointment and Before you start**: the client's name opens her record; the previous visit shows with photos;
-  the actions follow the record's state (Register visit, Continue record, Open record). "Mark completed" never
-  finalizes a record; with nothing written it asks "Register now" or "Later". Before you start shows only what was
-  written: "Remember today" (rose wash), the last visit card and technique, products, result and reaction.
+- **Appointment** (D127, the one screen about a booking; "Before you start" is no longer a sheet): top to bottom, the
+  kit's `ClientSummaryHeader` (Important to know: allergies, sensitivities, her note; a tap opens her record), the
+  title block (day and time, the service as the title, status / home visit / late chips, the plan chip that opens the
+  plan), the booking's notices one at a time (`AppointmentNotice` + `NoticeStack`: time taken online and a refused
+  move level 3, "not on your booking page" a level-2 `ActionLine` with Try again), the reminder as a level-1 status
+  line with its links, "Before you start" while the visit holds its time ("Remember today" in rose wash, the photo
+  reminder as a status line, the checks card whose lines carry their steps: Send health form, Add consent, Record a
+  patch test, and the last row "Open health and consents"; no line for a service that asks for no patch test), the
+  last visit (its card, then technique, products, result and reaction, `LastVisitDetails`), the extras, the no-show
+  row, then the other actions as stacked full-width secondary buttons and links. The main action is pinned at the
+  bottom (`AppointmentPrimaryBar`): none more than an hour ahead, Register visit / Continue from an hour before and
+  while it runs, "Mark as completed" after, the record action once completed. "Mark as completed" never finalizes a
+  record; with nothing written it asks "Register now" or "Later".
 - **Home and Alerts**: "Visits to close" (Home three cards then "See all in Alerts", Alerts every one) lists past
   visits of the last 30 days still booked or confirmed (`VisitsToClose`), each with Mark completed, No-show (sheet)
   and Cancel appointment (sheet). "To follow up" (Home, three rows, then "See all in Alerts") and "Records to complete" (Alerts,
@@ -1513,10 +1522,8 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
   "Not this booking"); when several fit it asks "Which booking is this visit?" (chips, "None of these"). Visit detail's
   menu offers "Link to a booking" (a confirmation dialog of that day's bookings with no record) for a record without
   one, also once locked (the link changes no word of it).
-- **Before you start**: the bottom bar offers Register visit (or Continue a draft) from an hour before the start,
-  primary until the visit can be marked completed, then secondary above Mark completed.
 - **Accessibility identifiers on containers**: a section identifier goes on a `.contain` element (or before a
-  `safeAreaInset`), so the buttons inside keep their own identifiers (Before you start, the record's Info and History
+  `safeAreaInset`), so the buttons inside keep their own identifiers (the appointment's Before you start, the record's Info and History
   sections, the visit's Change history).
 - **New appointment with no active service** (WORK-05): under "No active services" an "Open Services" secondary button
   opens Services in a sheet with Done; back from it the sheet reloads and a service switched on or added is offered at
@@ -1666,8 +1673,8 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
   waitlist tile shows when someone waits; arrows for the week before and after, and "Back to this week".
 - **Visit form**: closing after a failed last save asks ("Your last change is not saved": Try again, Close without
   this change, Keep writing). A failed save for next time shows in the notice.
-- **Before you start**: the service's photo reminder as a notice; "No consent" and "No patch test" open the client's
-  health on that form.
+- **Appointment, Before you start**: the service's photo reminder as a status line; "No consent" and "No patch test"
+  open the client's health on that form.
 - **Follow-ups**: Book keeps the service of the last visit. "Your day" opens Calendar on today; "Running late?" on Home
   only for a visit today. A client both due and away for months is one Not back row.
 - **Closing the day** (JOURNEY-04): the evening notification "Close your day" counts the day's visits still open plus
@@ -1734,8 +1741,9 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
 - **Camera denied**: the text says what she wrote stays saved as a draft even if Bello Hub restarts (iOS may restart
   the app when the camera permission changes); Open Settings saves the visit first, and the permission is read again
   when she comes back, so an allowed camera opens without a relaunch.
-- **Before you start / pre-visit checks**: "{service} does not ask for a patch test." is neutral (`ink2`, info icon),
-  like the contraindication "nothing matches" line: a fact of her catalog, never a green clearance.
+- **Pre-visit checks**: "{service} does not ask for a patch test." is not shown (D127: a fact of her catalog with
+  nothing to do); the contraindication "nothing matches" line stays neutral (`ink2`, info icon), never a green
+  clearance.
 - **Record fields, "Ask this field for…"**: a switched-off service the field is set for stays listed (checked, with
   "Switched off" under its name) and named in the row's summary, so saving the sheet keeps it; the visit form does not
   ask the field at other services meanwhile. A deleted service still stops narrowing the field.

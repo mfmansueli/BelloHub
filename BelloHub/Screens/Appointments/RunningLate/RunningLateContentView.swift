@@ -65,7 +65,8 @@ struct RunningLateContentView: View {
                 ScreenIntro("runningLate.subtitle")
                 delay
                 if viewModel.showsLongWaitHint {
-                    InlineNotice(style: .warning, title: "runningLate.longWait")
+                    // Level 1 (D125): advice; nothing is blocked.
+                    StatusLine(text: Text("runningLate.longWait"), icon: .clock)
                         .accessibilityIdentifier("runningLate.longWait")
                 }
                 recipients
