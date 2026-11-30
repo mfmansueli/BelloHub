@@ -244,6 +244,33 @@
   "cal.prevMonth": "Önceki ay",
   "cal.saved": "Takvim dosyası kaydedildi.",
   "cal.unavailable": "{date}, müsait değil",
+  "cl10.answered.text": "{name} bu forma verdiğiniz yanıtları zaten aldı. Yapmanız gereken başka bir şey yok.",
+  "cl10.answered.title": "Zaten yanıtladınız",
+  "cl10.change": "Değiştir",
+  "cl10.close": "Bu sayfayı kapatabilirsiniz.",
+  "cl10.done.text": "Yanıtlarınız mühürlenip gönderildi. Yalnızca {name} okuyabilir.",
+  "cl10.done.title": "Yanıtlar gönderildi",
+  "cl10.err.number": "Bir sayı yazın, örneğin {example}.",
+  "cl10.err.required": "Devam etmek için bu soruyu yanıtlayın.",
+  "cl10.expired.text": "Form bağlantıları 30 gün geçerlidir. Bağlantıyı gönderen kişiden yenisini isteyin.",
+  "cl10.gone.text": "İptal edilmiş olabilir. Bağlantıyı gönderen kişiden yenisini isteyin.",
+  "cl10.gone.title": "Bu bağlantı artık çalışmıyor.",
+  "cl10.justYou": "Bu bağlantı yalnızca sizin için oluşturuldu.",
+  "cl10.minutes": {
+    "one": "yaklaşık {count} dakika",
+    "other": "yaklaşık {count} dakika"
+  },
+  "cl10.notAnswered": "Yanıtlanmadı",
+  "cl10.questions": {
+    "one": "{count} soru",
+    "other": "{count} soru"
+  },
+  "cl10.required": "zorunlu",
+  "cl10.review.title": "Yanıtlarınızı kontrol edin",
+  "cl10.sealedNote": "Yanıtlarınız gönderilmeden önce bu cihazda mühürlenir. Yalnızca {name} okuyabilir.",
+  "cl10.send": "Yanıtları gönder",
+  "cl10.start": "Başla",
+  "cl10.step": "Soru {current}/{total}",
   "cl2.after": "{service} işleminizden sonra · {date}",
   "cl2.bookAgain": "Tekrar randevu al",
   "cl2.careEmpty": "{name} henüz bakım önerisi paylaşmadı.",
@@ -506,5 +533,6 @@
   "where.homeNote": "Evde hizmette {name}, adresinizi öğrenmek için size WhatsApp'tan yazar.",
   "where.homeNoteNoWhatsApp": "Evde hizmette {name}, adresinizi öğrenmek için sizinle iletişime geçer.",
   "where.addressNext": "{name}, adresinizi öğrenmek için size WhatsApp'tan yazacak.",
-  "where.addressNextNoWhatsApp": "{name}, adresinizi öğrenmek için sizinle iletişime geçecek."
+  "where.addressNextNoWhatsApp": "{name}, adresinizi öğrenmek için sizinle iletişime geçecek.",
+  "cl10.optional": "isteğe bağlı"
 }

@@ -120842,19 +120842,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cancelar enlace"
+            "value" : "Desactivar enlace"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cancelar enlace"
+            "value" : "Desactivar enlace"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cancelar enlace"
+            "value" : "Desactivar enlace"
           }
         },
         "fr" : {
@@ -120872,7 +120872,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Batalkan tautan"
+            "value" : "Nonaktifkan tautan"
           }
         },
         "it" : {
@@ -120884,13 +120884,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cancelar link"
+            "value" : "Desativar link"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cancelar link"
+            "value" : "Desativar link"
           }
         },
         "tr" : {
@@ -120932,19 +120932,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cancelar enlace"
+            "value" : "Desactivar enlace"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cancelar enlace"
+            "value" : "Desactivar enlace"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cancelar enlace"
+            "value" : "Desactivar enlace"
           }
         },
         "fr" : {
@@ -120962,7 +120962,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Batalkan tautan"
+            "value" : "Nonaktifkan tautan"
           }
         },
         "it" : {
@@ -120974,13 +120974,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cancelar link"
+            "value" : "Desativar link"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cancelar link"
+            "value" : "Desativar link"
           }
         },
         "tr" : {
@@ -120998,7 +120998,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لن يتمكن %@ من الإجابة عبره بعد الآن."
+            "value" : "لن يعود بإمكان %@ الإجابة عبر هذا الرابط."
           }
         },
         "de" : {
@@ -121070,7 +121070,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ deixa de poder responder com ele."
+            "value" : "%@ deixa de poder responder através dele."
           }
         },
         "tr" : {
@@ -121112,19 +121112,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Cancelar este enlace?"
+            "value" : "¿Desactivar este enlace?"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Cancelar este enlace?"
+            "value" : "¿Desactivar este enlace?"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Cancelar este enlace?"
+            "value" : "¿Desactivar este enlace?"
           }
         },
         "fr" : {
@@ -121142,7 +121142,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Batalkan tautan ini?"
+            "value" : "Nonaktifkan tautan ini?"
           }
         },
         "it" : {
@@ -121154,13 +121154,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cancelar este link?"
+            "value" : "Desativar este link?"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cancelar este link?"
+            "value" : "Desativar este link?"
           }
         },
         "tr" : {
@@ -121232,7 +121232,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Biarkan tautan"
+            "value" : "Biarkan aktif"
           }
         },
         "it" : {
@@ -121310,7 +121310,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rempli"
+            "value" : "Réponse reçue"
           }
         },
         "hi" : {
@@ -121328,7 +121328,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Compilato"
+            "value" : "Risposta ricevuta"
           }
         },
         "pt-BR" : {
@@ -121724,7 +121724,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Er wurde auf einem anderen Gerät deaktiviert, oder die Daten der Person wurden gelöscht."
+            "value" : "Der Link wurde auf einem anderen Gerät deaktiviert, oder die Daten der Person wurden gelöscht."
           }
         },
         "en" : {
@@ -121742,19 +121742,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se ha cancelado en otro dispositivo o se han eliminado los datos del cliente."
+            "value" : "Se ha desactivado en otro dispositivo o se han eliminado los datos del cliente."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se canceló en otro dispositivo o se eliminaron los datos del cliente."
+            "value" : "Se desactivó en otro dispositivo o se eliminaron los datos del cliente."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se canceló en otro dispositivo o se eliminaron los datos del cliente."
+            "value" : "Se desactivó en otro dispositivo o se eliminaron los datos del cliente."
           }
         },
         "fr" : {
@@ -121772,7 +121772,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tautan dibatalkan di perangkat lain, atau data klien sudah dihapus."
+            "value" : "Tautan dinonaktifkan di perangkat lain, atau data klien sudah dihapus."
           }
         },
         "it" : {
@@ -121784,13 +121784,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ele foi cancelado em outro aparelho ou os dados do cliente foram excluídos."
+            "value" : "Ele foi desativado em outro aparelho ou os dados do cliente foram excluídos."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Foi cancelado noutro dispositivo ou os dados do cliente foram eliminados."
+            "value" : "Foi desativado noutro dispositivo ou os dados do cliente foram eliminados."
           }
         },
         "tr" : {
@@ -121898,7 +121898,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "خاص بـ%@ فقط: إجابة واحدة تُحفظ في سجل العميل."
+            "value" : "خاص بـ %@ فقط: إجابة واحدة تُحفظ في سجل العميل."
           }
         },
         "de" : {
@@ -122066,7 +122066,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Başka form gönder"
+            "value" : "Başka bir form gönder"
           }
         }
       }
@@ -122318,7 +122318,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Compilato"
+            "value" : "Risposta ricevuta"
           }
         },
         "pt-BR" : {
@@ -123542,19 +123542,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Enlace cancelado"
+            "value" : "Enlace desactivado"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Enlace cancelado"
+            "value" : "Enlace desactivado"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Enlace cancelado"
+            "value" : "Enlace desactivado"
           }
         },
         "fr" : {
@@ -123572,7 +123572,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tautan dibatalkan"
+            "value" : "Tautan dinonaktifkan"
           }
         },
         "it" : {
@@ -123584,13 +123584,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Link cancelado"
+            "value" : "Link desativado"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Link cancelado"
+            "value" : "Link desativado"
           }
         },
         "tr" : {
@@ -124001,7 +124001,7 @@
               "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "بلا أسئلة"
+                  "value" : "لا أسئلة"
                 }
               }
             }
@@ -124340,7 +124340,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Danach hier direkt bereit zum Senden"
+            "value" : "Kommt sendebereit hierher zurück"
           }
         },
         "en" : {
@@ -124358,19 +124358,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vuelve aquí listo para enviar"
+            "value" : "Al guardarlo, vuelve aquí listo para enviar"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vuelve aquí listo para enviar"
+            "value" : "Al guardarlo, vuelve aquí listo para enviar"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vuelve aquí listo para enviar"
+            "value" : "Al guardarlo, vuelve aquí listo para enviar"
           }
         },
         "fr" : {
@@ -124394,19 +124394,19 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Torna qui pronto da inviare"
+            "value" : "Salvato, torna qui pronto da inviare"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Volta para cá pronto para enviar"
+            "value" : "Volta para cá, pronto para enviar"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Volta aqui pronto a enviar"
+            "value" : "Volta aqui, pronto a enviar"
           }
         },
         "tr" : {
@@ -124790,7 +124790,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Link konnte nicht erstellt werden. Versuch es noch einmal."
+            "value" : "Der Link konnte nicht erstellt werden. Versuche es noch einmal."
           }
         },
         "en" : {
@@ -124874,7 +124874,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "هذا الإصدار من النموذج غير موجود على جهاز iPhone هذا. يُرجى اختيار نموذج آخر."
+            "value" : "هذا الإصدار من النموذج غير موجود على هذا الـ iPhone. يُرجى اختيار نموذج آخر."
           }
         },
         "de" : {
@@ -124970,7 +124970,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Deine Formulare konnten nicht geöffnet werden. Versuch es noch einmal."
+            "value" : "Deine Formulare konnten nicht geöffnet werden. Versuche es noch einmal."
           }
         },
         "en" : {
@@ -125510,7 +125510,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Wähle das Formular. Der Link gilt nur für diese Person."
+            "value" : "Wähle das Formular. Link nur für diese Person."
           }
         },
         "en" : {
@@ -125528,19 +125528,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Elige el formulario. El enlace es solo para este cliente."
+            "value" : "Elige el formulario. Enlace solo para este cliente."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Elige el formulario. El enlace es solo para este cliente."
+            "value" : "Elige el formulario. Enlace solo para este cliente."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Elige el formulario. El enlace es solo para este cliente."
+            "value" : "Elige el formulario. Enlace solo para este cliente."
           }
         },
         "fr" : {
@@ -125552,7 +125552,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "फ़ॉर्म चुनें। यह लिंक सिर्फ़ इस क्लाइंट के लिए है।"
+            "value" : "फ़ॉर्म चुनें। लिंक सिर्फ़ इस क्लाइंट के लिए है।"
           }
         },
         "id" : {
@@ -125564,7 +125564,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Scegli il modulo. Il link è solo per questo cliente."
+            "value" : "Scegli il modulo. Link solo per questo cliente."
           }
         },
         "pt-BR" : {
@@ -125576,7 +125576,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Escolha o formulário. O link é só para este cliente."
+            "value" : "Escolha o formulário. O link é só deste cliente."
           }
         },
         "tr" : {
@@ -125672,7 +125672,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Müşteri tarayıcıda yanıtlar. Yanıtlar yalnızca sizin iPhone'unuzda açılır."
+            "value" : "Müşteri formu tarayıcıda doldurur. Yanıtlar yalnızca iPhone'unuzda açılır."
           }
         }
       }
@@ -125738,7 +125738,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tautan khusus"
+            "value" : "Tautan pribadi"
           }
         },
         "it" : {
@@ -125996,7 +125996,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "À"
+            "value" : "Destinataire"
           }
         },
         "hi" : {
@@ -126014,7 +126014,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A"
+            "value" : "Destinatario"
           }
         },
         "pt-BR" : {

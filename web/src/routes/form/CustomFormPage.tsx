@@ -265,7 +265,7 @@ export function CustomFormPage({ token, link, form }: Props): JSX.Element {
           ))}
         </div>
         <p class="meta mt-md" data-testid="cl10-step">
-          {t('cl10.step', { current: step.index + 1, total })} · {question.isRequired ? t('cl10.required') : t('common.optional')}
+          {t('cl10.step', { current: step.index + 1, total })} · {question.isRequired ? t('cl10.required') : t('cl10.optional')}
         </p>
         <Title>{question.text}</Title>
       </div>
