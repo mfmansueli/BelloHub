@@ -1124,7 +1124,7 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
   (`BrandMark`, 18 px): the "b" in `--action`, the relief in `--sage`, `CanvasText` in forced colours; the
   favicon is the same mark (`public/favicon.svg`, dark-tab tokens in a `prefers-color-scheme` block). Shots: `bk1-*` and
   `footer-*` (en, pt-BR, de, ar; 390 px and desktop; light and dark) from WEB-2.
-- **Busy from the tap (WEB-2, D123, 2026-11-29)**: every action that waits on the server uses the shared `Button`
+- **Busy from the tap (WEB-2, D120, 2026-11-29)**: every action that waits on the server uses the shared `Button`
   `busy` from the tap until the next step or an error shows: same words, the spinner, `aria-busy`, taps ignored, and after
   1 s a hidden `role="status"` line "Loading…" (`<testId>-waiting`). Bk-5 "Send verification code" and Bk-11 "Send
   code" wait for the code to go out, then the code step opens with the answer. A running-late chip shows the same
