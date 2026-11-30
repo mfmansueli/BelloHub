@@ -56,7 +56,7 @@ struct BookingSyncServiceTests {
         #expect(mirrored == [.confirmed])
 
         await rig.repository.replace(cancelledByClient(moved(original, toDaysAhead: to)))
-        await rig.sync.syncAsync()
+        await rig.syncFromServer()
 
         let visits = await rig.visits(bookingID: "bk-1")
         #expect(visits.count == 1, "one visit per booking")
@@ -74,7 +74,7 @@ struct BookingSyncServiceTests {
         let target = moved(original, toDaysAhead: to)
 
         await rig.repository.replace(target)
-        await rig.sync.syncAsync()
+        await rig.syncFromServer()
 
         let visits = await rig.visits(bookingID: "bk-1")
         #expect(visits.count == 1)
@@ -117,7 +117,7 @@ struct BookingSyncServiceTests {
 
         await rig.repository.replace(cancelledByClient(original))
         await rig.repository.setUnlisted(["bk-1"])
-        await rig.sync.syncAsync()
+        await rig.syncFromServer()
 
         let reads = await rig.repository.reads
         #expect(reads.contains("booking:bk-1"))
@@ -131,8 +131,8 @@ struct BookingSyncServiceTests {
         defer { rig.cleanUp() }
         try await rig.repository.deleteClientServerData(phone: nil, bookingIds: ["bk-1"])
 
-        await rig.sync.syncAsync()
-        await rig.sync.syncAsync()
+        await rig.syncFromServer()
+        await rig.syncFromServer()
 
         let lookUps = await rig.repository.reads.filter { $0 == "booking:bk-1" }
         #expect(lookUps.count == 1)
@@ -151,7 +151,7 @@ struct BookingSyncServiceTests {
         changed.updatedAt = TestClock.now
 
         await rig.repository.replace(changed)
-        await rig.sync.syncAsync()
+        await rig.syncFromServer()
 
         let visit = try #require(await rig.visits(bookingID: "bk-1").first)
         #expect(visit.clientConfirmedAt == TestClock.now)
@@ -167,10 +167,10 @@ struct BookingSyncServiceTests {
         let visit = try #require(await rig.visits(bookingID: "bk-1").first)
 
         try await rig.appointments.cancel(id: visit.id, by: .professional, policy: .standard, now: TestClock.now)
-        let sent = await Wait.until(timeout: .seconds(5)) {
+        let sent = await Wait.until {
             await rig.repository.writes.contains("cancelBookingByOwner:bk-1")
         }
-        await rig.sync.syncAsync()
+        await rig.syncFromServer()
 
         #expect(sent, "the server is told")
         let serverStatus = await rig.repository.bookings.first?.status
@@ -188,8 +188,8 @@ struct BookingSyncServiceTests {
         await rig.repository.setWriteFailure(.unreachable)
 
         try await rig.appointments.cancel(id: visit.id, by: .client, policy: .standard, now: TestClock.now)
-        let queued = await Wait.untilMain(timeout: .seconds(5)) { rig.queue.pending.count == 1 }
-        await rig.sync.syncAsync()
+        let queued = await rig.waitsOffline()
+        await rig.syncFromServer()
 
         #expect(queued, "the cancel waits in the queue")
         let after = try #require(await rig.visits(bookingID: "bk-1").first)
@@ -197,8 +197,8 @@ struct BookingSyncServiceTests {
         #expect(after.cancelledBy == .client)
 
         await rig.repository.setWriteFailure(nil)
-        await rig.queue.flushAsync()
-        await rig.sync.syncAsync()
+        await rig.sendQueued()
+        await rig.syncFromServer()
 
         let serverStatus = await rig.repository.bookings.first?.status
         #expect(serverStatus == .cancelledByClient, "JOURNEY-02: the server hears that the client asked")
@@ -215,21 +215,18 @@ struct BookingSyncServiceTests {
         let visit = try #require(await rig.visits(bookingID: "bk-1").first)
         await rig.repository.setWriteFailure(.unreachable)
         try await rig.appointments.cancel(id: visit.id, by: .professional, policy: .standard, now: TestClock.now)
-        await Wait.untilMain(timeout: .seconds(5)) { rig.queue.pending.count == 1 }
+        await rig.waitsOffline()
 
         // A relaunch: everything in memory is gone; the queue and the vault are on disk.
-        let readsBefore = await rig.repository.reads.count
         rig.sync.stopListening()
-        rig.sync.startListening(userId: InboxRig.userID)
-        await Wait.until { await rig.repository.reads.count > readsBefore }
-        await Wait.untilMain { !rig.sync.isSyncing }
+        await rig.start()
 
         #expect(rig.queue.pending.map(\.kind) == [.cancelBookingByOwner(bookingId: "bk-1")])
         let statuses = await rig.visits(bookingID: "bk-1").map(\.status)
         #expect(statuses == [.cancelled], "the first sync after the relaunch does not undo her cancel")
 
         await rig.repository.setWriteFailure(nil)
-        await rig.queue.flushAsync()
+        await rig.sendQueued()
         let serverStatus = await rig.repository.bookings.first?.status
         #expect(serverStatus == .cancelledByPro)
     }
@@ -242,11 +239,11 @@ struct BookingSyncServiceTests {
         let visit = try #require(await rig.visits(bookingID: "bk-1").first)
         await rig.repository.setWriteFailure(.unreachable)
         try await rig.appointments.cancel(id: visit.id, by: .professional, policy: .standard, now: TestClock.now)
-        await Wait.untilMain(timeout: .seconds(5)) { rig.queue.pending.count == 1 }
+        await rig.waitsOffline()
 
         await rig.repository.replace(cancelledByClient(original))
         await rig.repository.setWriteFailure(nil)
-        await rig.queue.flushAsync()
+        await rig.sendQueued()
         let settled = await Wait.until {
             await rig.visits(bookingID: "bk-1").first?.cancelledBy == .client
         }
@@ -265,14 +262,14 @@ struct BookingSyncServiceTests {
         await rig.repository.setWriteFailure(.unreachable)
 
         try await rig.appointments.reschedule(id: visit.id, to: newStart, now: TestClock.now)
-        await Wait.untilMain(timeout: .seconds(5)) { rig.queue.pending.count == 1 }
-        await rig.sync.syncAsync()
+        await rig.waitsOffline()
+        await rig.syncFromServer()
         let heldTimes = await rig.visits(bookingID: "bk-1").map(\.startsAt)
         #expect(heldTimes == [newStart], "a stale read keeps her time")
 
         await rig.repository.setWriteFailure(nil)
-        await rig.queue.flushAsync()
-        await rig.sync.syncAsync()
+        await rig.sendQueued()
+        await rig.syncFromServer()
 
         let writes = await rig.repository.writes
         #expect(writes.contains("moveBookingByOwner:bk-1:\(CallableJSON.instant(newStart))"))
@@ -289,10 +286,10 @@ struct BookingSyncServiceTests {
         let visit = try #require(await rig.visits(bookingID: "bk-1").first)
 
         try await rig.appointments.markNoShow(id: visit.id, forgive: false, now: TestClock.now)
-        let sent = await Wait.until(timeout: .seconds(5)) {
+        let sent = await Wait.until {
             await rig.repository.writes.contains("markNoShow:mark:+5511981234410:bk-1")
         }
-        await rig.sync.syncAsync()
+        await rig.syncFromServer()
 
         #expect(sent)
         let serverStatus = await rig.repository.bookings.first?.status
@@ -308,7 +305,7 @@ struct BookingSyncServiceTests {
         let visit = try #require(await rig.visits(bookingID: "bk-1").first)
 
         try await rig.appointments.complete(id: visit.id, now: TestClock.now)
-        await rig.sync.syncAsync()
+        await rig.syncFromServer()
 
         let statuses = await rig.visits(bookingID: "bk-1").map(\.status)
         #expect(statuses == [.completed])

@@ -25,7 +25,8 @@ enum AppLocalization: String, CaseIterable, Identifiable, Hashable, Codable, Sen
 
     var id: String { rawValue }
 
-    var locale: Locale { Locale(identifier: rawValue) }
+    /// The localization's own locale, with the product's digits (`LocaleDigits`: Western in Arabic, D124).
+    var locale: Locale { LocaleDigits.westernInArabic(Locale(identifier: rawValue)) }
 
     /// ISO 639 language code without the region.
     var languageCode: String {

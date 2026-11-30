@@ -27,9 +27,15 @@ extension XCUIApplication {
     }
 
     /// Picks a segment of a segmented choice (`SegmentedChoiceRow`, rule 3 of D108) by its position: the system draws
-    /// the segments and does not pass them identifiers.
+    /// the segments and does not pass them identifiers. In a long language the same choice may be the segment grid or
+    /// the menu row (SEG-1, SEG-2): `chooseSegment` picks it there.
     @MainActor
     func selectSegment(_ index: Int, in identifier: String, file: StaticString = #filePath, line: UInt = #line) {
+        if let form = segmentedChoiceForm(identifier, timeout: 10), form != .segments {
+            dismissKeyboard()
+            chooseSegment(identifier, index: index, file: file, line: line)
+            return
+        }
         let control = segmentedControls[identifier].firstMatch
         XCTAssertTrue(control.waitToExist(timeout: 10), "no segmented \(identifier)", file: file, line: line)
         dismissKeyboard()
