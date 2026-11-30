@@ -28,7 +28,7 @@ struct BookingSyncActivityTests {
 
         try await rig.appointments.cancel(id: visit.id, by: .professional, policy: .standard, now: TestClock.now)
 
-        #expect(await Wait.untilMain(timeout: .seconds(5)) { rig.sync.snapshot.seenUpdates["bk-1"] != nil })
+        #expect(await Wait.untilMain { rig.sync.snapshot.seenUpdates["bk-1"] != nil })
         #expect(!rig.sync.snapshot.unseenChanges.contains { $0.id == "bk-1" })
     }
 }

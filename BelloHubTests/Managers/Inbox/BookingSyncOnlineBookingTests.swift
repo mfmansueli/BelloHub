@@ -25,7 +25,7 @@ struct BookingSyncOnlineBookingTests {
         let rig = await started()
         defer { rig.cleanUp() }
         rig.sync.setOnlineBookingStopped(phone: phone, stopped: true)
-        await rig.queue.flushAsync()
+        await rig.sendQueued()
         #expect(await rig.repository.writes.contains("setOnlineBookingStopped:\(phone):true"))
         #expect(rig.sync.onlineBookingState(phone: phone) == .sent)
     }
@@ -36,7 +36,7 @@ struct BookingSyncOnlineBookingTests {
         defer { rig.cleanUp() }
         await rig.repository.setWriteFailure(.unreachable)
         rig.sync.setOnlineBookingStopped(phone: phone, stopped: true)
-        await rig.queue.flushAsync()
+        await rig.sendQueued()
         #expect(rig.sync.onlineBookingState(phone: phone) == .waiting)
         #expect(rig.queue.pending.count == 1)
     }
@@ -47,13 +47,13 @@ struct BookingSyncOnlineBookingTests {
         defer { rig.cleanUp() }
         await rig.repository.setWriteFailure(.rejected)
         rig.sync.setOnlineBookingStopped(phone: phone, stopped: true)
-        await rig.queue.flushAsync()
+        await rig.sendQueued()
         #expect(await Wait.untilMain { rig.sync.onlineBookingState(phone: phone) == .failed })
         #expect(rig.sync.lastFailure == nil, "the request screens' error line is not this")
 
         await rig.repository.setWriteFailure(nil)
         rig.sync.setOnlineBookingStopped(phone: phone, stopped: true)
-        await rig.queue.flushAsync()
+        await rig.sendQueued()
         #expect(rig.sync.onlineBookingState(phone: phone) == .sent)
     }
 
@@ -62,7 +62,7 @@ struct BookingSyncOnlineBookingTests {
         let rig = await started()
         defer { rig.cleanUp() }
         rig.sync.allowOnlineBookingAgain(phone: phone)
-        await rig.queue.flushAsync()
+        await rig.sendQueued()
         let writes = await rig.repository.writes
         #expect(writes.suffix(2) == ["resetNoShowCount:\(phone)", "setOnlineBookingStopped:\(phone):false"])
     }
