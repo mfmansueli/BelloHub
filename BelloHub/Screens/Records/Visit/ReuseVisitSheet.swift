@@ -15,7 +15,7 @@ struct ReuseVisitSheet: View {
     /// fields instead of opening a new visit.
     var startTitle: LocalizedStringKey = "reuseVisit.start"
     /// The line on top; from the visit form it says only empty fields are filled.
-    var intro: Text = Text("reuseVisit.intro")
+    var intro: Text?
     let onStart: (Set<VisitReuse.Part>) -> Void
 
     @State private var parts: Set<VisitReuse.Part>
@@ -24,7 +24,7 @@ struct ReuseVisitSheet: View {
 
     init(
         record: TreatmentRecord, startTitle: LocalizedStringKey = "reuseVisit.start",
-        intro: Text = Text("reuseVisit.intro"), onStart: @escaping (Set<VisitReuse.Part>) -> Void
+        intro: Text? = nil, onStart: @escaping (Set<VisitReuse.Part>) -> Void
     ) {
         self.record = record
         self.startTitle = startTitle
@@ -37,7 +37,7 @@ struct ReuseVisitSheet: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: Spacing.lg) {
-                    ScreenIntro(intro)
+                    if let intro { ScreenIntro(intro) } else { ScreenIntro("reuseVisit.intro") }
                     let offered = VisitReuse.offeredParts(of: record)
                     if offered.isEmpty {
                         Text("reuseVisit.nothing")

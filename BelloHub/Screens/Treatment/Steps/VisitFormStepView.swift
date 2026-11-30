@@ -203,7 +203,7 @@ struct VisitFormStepView: View {
                 record: source, startTitle: "reuseVisit.use",
                 intro: Text(spoken: LocalizedStringResource(
                     "reuseVisit.intro.emptyOnly",
-                    defaultValue: "Copies from the visit of \(day) only what is still empty."
+                    defaultValue: "Fills only what's empty, from \(day)."
                 ), locale: locale)
             ) { parts in
                 viewModel.applyReuse(parts)

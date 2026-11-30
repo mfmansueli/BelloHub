@@ -160,7 +160,7 @@ struct SavedStepView: View {
     private var bookingDetail: Text? {
         guard let booking = viewModel.appointment else { return nil }
         let time = BidiIsolate.wrapLeftToRight(viewModel.formatters.time(booking.startsAt))
-        let detail = LocalizedStringResource("visitForm.next.markDone.detail", defaultValue: "Booking at \(time)")
+        let detail = LocalizedStringResource("visitForm.next.markDone.detail", defaultValue: "Appointment at \(time)")
         return Text(spoken: detail, locale: locale)
     }
 

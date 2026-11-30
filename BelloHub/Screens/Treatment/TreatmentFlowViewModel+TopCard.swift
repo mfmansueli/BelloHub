@@ -29,7 +29,7 @@ extension TreatmentFlowViewModel {
                         .resolved(in: locale)
                 },
                 chooseBooking: LocalizedStringResource(
-                    "visitForm.when.chooseBooking", defaultValue: "Choose the booking"
+                    "visitForm.when.chooseBooking", defaultValue: "choose the appointment"
                 ).resolved(in: locale)
             )
         )

@@ -61,7 +61,7 @@ struct VisitNextSessionPicker: View {
 
     private func label(_ option: String) -> String {
         guard let weeks = Int(option) else {
-            return LocalizedStringResource("visitForm.next.none", defaultValue: "No return").resolved(in: locale)
+            return LocalizedStringResource("visitForm.next.none", defaultValue: "No return visit").resolved(in: locale)
         }
         return viewModel.formatters.weeksSpelled(weeks)
     }
