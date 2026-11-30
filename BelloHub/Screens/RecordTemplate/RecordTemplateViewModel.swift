@@ -211,8 +211,6 @@ final class RecordTemplateViewModel {
         }
     }
 
-
-
     /// Keeps only `answers` as the field's quick answers (SET-23: the profession's she does not use, removed).
     func setAnswers(_ key: String, _ answers: [String]) {
         guard let profession = selectedProfession else { return }

@@ -80,17 +80,6 @@ struct SavedAnswerEditSheet: View {
                 Text("fieldEditor.save"), identifier: "personalization.renameSaveButton", isLoading: isSaving,
                 isEnabled: hasChange, action: save
             )
-            .removalDialog(
-                $removal,
-                title: { item, kind in SavedAnswerListView.removalTitle(item.name, kind: kind, locale: locale) },
-                message: { _, kind in SavedAnswerListView.removalMessage(kind) },
-                onConfirm: { _, kind in
-                    Task {
-                        let done = kind == .archive ? await onArchive() : await onDelete()
-                        if done { dismiss() }
-                    }
-                }
-            )
         }
         .presentationDetents([.large])
         .interactiveDismissDisabled(hasChange)
@@ -115,13 +104,24 @@ struct SavedAnswerEditSheet: View {
                 Button { removal = .archive(SavedAnswerItem(name: answer)) } label: {
                     Text("personalization.archive")
                 }
-                    .buttonStyle(.belloSecondary)
-                    .accessibilityIdentifier("savedAnswers.edit.archiveButton")
+                .buttonStyle(.belloSecondary)
+                .accessibilityIdentifier("savedAnswers.edit.archiveButton")
                 Button(role: .destructive) { removal = .delete(SavedAnswerItem(name: answer)) } label: {
                     Text("personalization.delete")
                 }
                 .buttonStyle(.belloDestructive)
                 .accessibilityIdentifier("savedAnswers.edit.deleteButton")
+                .removalDialog(
+                    $removal,
+                    title: { item, kind in SavedAnswerListView.removalTitle(item.name, kind: kind, locale: locale) },
+                    message: { _, kind in SavedAnswerListView.removalMessage(kind) },
+                    onConfirm: { _, kind in
+                        Task {
+                            let done = kind == .archive ? await onArchive() : await onDelete()
+                            if done { dismiss() }
+                        }
+                    }
+                )
             }
             .padding(.top, Spacing.sm)
         } label: {
@@ -157,7 +157,8 @@ struct SavedAnswerEditSheet: View {
     static func keepsText(_ uses: Int, countsClients: Bool, locale: Locale) -> String {
         let resource: LocalizedStringResource = countsClients
             ? LocalizedStringResource(
-                "savedAnswers.edit.keeps.clients", defaultValue: "Used by \(uses) clients. Their records keep the old words."
+                "savedAnswers.edit.keeps.clients",
+                defaultValue: "Used by \(uses) clients. Their records keep the old words."
             )
             : LocalizedStringResource(
                 "savedAnswers.edit.keeps.records", defaultValue: "Used in \(uses) records. They keep the old words."

@@ -166,7 +166,6 @@ final class MoreUITests: XCTestCase {
         ).firstMatch
     }
 
-
     /// Clears a text field and types in its place: taps it, deletes what it holds, types the new text.
     private func replaceText(in identifier: String, with text: String, app: XCUIApplication) {
         let field = app.textFields[identifier]
