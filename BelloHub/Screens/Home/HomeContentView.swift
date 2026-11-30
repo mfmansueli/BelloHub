@@ -260,6 +260,8 @@ struct HomeContentView: View {
                 ).localized(in: locale)), identifier: "home.rest.left"),
                 placement: .inline
             )
+            // The count still rolls to its new value; the title never changes, so only the count moves.
+            .motionNumber(restLeft(digest))
             .padding(.bottom, Spacing.row)
             ListCard(dividerInset: 76) {
                 ForEach(HomeBlockIDs.shown(digest.restOfToday, limit: HomeBlockIDs.restShown)) { visit in
