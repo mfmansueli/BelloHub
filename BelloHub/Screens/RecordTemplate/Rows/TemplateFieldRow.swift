@@ -7,7 +7,9 @@ import SwiftUI
 
 /// One field in "Ficha e atendimento" (D130): its tile (a pencil for a visit field she created, a list otherwise), its
 /// name and the line of details ("Várias opções · 4 respostas · necessário"), and a chevron into the field editor. The
-/// label of a `Button`; the caller gives that the identifier.
+/// services a field is limited to get a line of their own: their names are hers, often in another script than the
+/// app's (Latin names in Arabic), and a mixed line that wraps breaks badly at AX sizes. The label of a `Button`; the
+/// caller gives that the identifier.
 struct TemplateFieldRow: View {
     let name: String
     let details: [FieldDetail]
@@ -15,13 +17,20 @@ struct TemplateFieldRow: View {
 
     @Environment(\.locale) private var locale
 
+    private var summary: String {
+        details.filter { !$0.isServices }.map { $0.text(in: locale) }.joined(separator: " · ")
+    }
+
+    private var services: String? {
+        details.first(where: \.isServices)?.text(in: locale)
+    }
+
     var body: some View {
         ListRowContent(title: Text(verbatim: name), accessories: [.chevron]) {
             IconTile(icon: isMine ? .pencil : .list, tint: isMine ? .peach : .sage)
         } details: {
-            if !details.isEmpty {
-                Text(verbatim: details.map { $0.text(in: locale) }.joined(separator: " · "))
-            }
+            if !summary.isEmpty { Text(verbatim: summary) }
+            if let services { Text(verbatim: services) }
         }
         .padding(.vertical, Spacing.sm)
         .frame(minHeight: 64)

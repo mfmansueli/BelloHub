@@ -34,4 +34,9 @@ enum FieldDetail: Equatable, Sendable {
         }
         return parts
     }
+
+    /// "only Peel, Lash lift": the row shows it on its own line, under the others.
+    var isServices: Bool {
+        if case .onlyFor = self { true } else { false }
+    }
 }

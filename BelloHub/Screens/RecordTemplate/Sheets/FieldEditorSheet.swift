@@ -145,6 +145,8 @@ struct FieldEditorSheet: View {
                         .accessibilityIdentifier("fieldEditor.kind.\(kind.rawValue)")
                 }
             }
+            // `.contain` keeps each chip's own identifier: on a plain container the id would replace theirs.
+            .accessibilityElement(children: .contain)
             .accessibilityIdentifier("fieldEditor.kindPicker")
             if field != nil {
                 Text("fieldEditor.kind.locked").font(Typography.footnote).foregroundStyle(Palette.ink2)

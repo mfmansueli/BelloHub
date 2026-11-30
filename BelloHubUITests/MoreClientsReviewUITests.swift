@@ -88,7 +88,7 @@ final class MoreClientsReviewUITests: XCTestCase {
         let list = app.buttons["savedAnswers.list.saved.technique"]
         if app.scrollUntilExists(list) {
             list.tap()
-            let add = app.buttons["personalization.addButton"]
+            let add = app.buttons["savedAnswers.empty.addButton"]
             if add.waitToExist(timeout: 5) {
                 add.tap()
                 app.type("Niacinamida", intoField: "optionAdd.field")

@@ -130,8 +130,8 @@ final class MoreUITests: XCTestCase {
         XCTAssertTrue(app.element("fieldEditor.moreButton").waitToExist(timeout: 5), "More options")
         app.element("fieldEditor.moreButton").tap()
         XCTAssertTrue(app.scrollUntilExists(app.buttons["recordTemplate.answers.restore"]), "under More options")
+        // Restoring saves at once and closes the editor.
         app.tapButton("recordTemplate.answers.restore")
-        app.tapButton("fieldEditor.saveButton")
         XCTAssertTrue(app.textFields["fieldEditor.answer.0"].waitToVanish(timeout: 5))
 
         // A new field with a name typed asks before Cancel drops it.

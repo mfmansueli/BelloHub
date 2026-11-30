@@ -73,7 +73,7 @@ final class ClientKitReviewUITests: XCTestCase {
                 let list = app.buttons["savedAnswers.list.saved.technique"]
                 _ = app.scrollUntilExists(list)
                 list.tap()
-                app.tapButton("personalization.addButton")
+                app.tapButton("savedAnswers.empty.addButton")
                 app.type("Niacinamida", intoField: "optionAdd.field")
                 app.tapButton("optionAdd.confirm")
                 let option = app.buttons["personalization.option.Niacinamida"]
