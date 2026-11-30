@@ -20,7 +20,7 @@ struct WorkplaceRowSection: View {
                         editor: viewModel.editor, businessRegion: viewModel.regionCode, toasts: viewModel.toasts
                     )
                 } label: {
-                    MoreRow(
+                    SettingsRow(
                         icon: .mapPin, tint: .rose, title: Text("workplace.where.title"),
                         subtitle: subtitle, showsChevron: true
                     )

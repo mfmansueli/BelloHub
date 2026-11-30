@@ -42,7 +42,7 @@ final class PlanFitsUITests: XCTestCase {
                 "-uiSeed", "onboarded", "-uiInbox", "newClientHeld", "-uiRegisteredClients", "10", "-uiPlan", "none"
             ])
             XCTAssertTrue(app.element("home.heldClientsCard").waitToExist(timeout: 10), "the inbox did not sync")
-            app.openMoreRow("more.planRow")
+            app.openSettingsRow("more.planRow")
             let status = app.element("plan.status")
             XCTAssertTrue(waitUntil { status.label.contains("240") }, "\(locale): \(status.label)")
             XCTAssertTrue(app.buttons["plan.choice.yearly"].waitToExist(timeout: 5), "the offers")
@@ -81,7 +81,7 @@ final class PlanFitsUITests: XCTestCase {
         let app = XCUIApplication.launchedForUITests(
             locale: locale, arguments: ["-uiSeed", "onboarded", "-uiPlan", "none", "-uiRegisteredClients", "\(used)"]
         )
-        app.openMoreRow("more.planRow")
+        app.openSettingsRow("more.planRow")
         XCTAssertTrue(app.element("plan.status").waitToExist(timeout: 5), "Plan did not open")
         XCTAssertTrue(app.buttons["plan.choice.yearly"].waitToExist(timeout: 5), "the offers")
         return app

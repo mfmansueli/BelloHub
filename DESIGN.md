@@ -264,7 +264,7 @@ Generic, no business rules, in `DesignSystem/Components/` (and `Styles/`, `Backg
 | `CountRing` | A count out of a total as a ring on the hero, drawing in on appear (Plan's free registrations left) |
 | `EmptyState` | Composed shapes in the illustration fills (`roseFill`, `sageFill`, `peachFill`), title, next action, and its buttons as `EmptyStateAction` values (`.primary`, `.secondary`, `.tertiary`, `.share`): the state lays them out itself, every glass button at the full content width (the host's margin, 20 pt gutter), primary first, 12 pt apart, the tertiary text actions under them, then an optional footnote (an address to copy). Artwork: the brand's composed shapes, or `.neutral` (one neutral `IconTile`, 64 pt growing with the text up to 88 pt) for neutral news. No host stacks its own buttons beside a state. A button says what it does with its noun ("Add client", "New tag"); a bare verb only for system and escape actions (Try again, Close, Go back, Open Settings) |
 | `CenteredScreen` (`.centeredOnScreen()`) + `OpticalCenterLayout` | A screen that is one block (a full-screen empty, missing or error state): the block sits a touch above the middle between the navigation bar and the tab bar (40 % of the free height above it, 60 % below), measured inside the layout by a `containerRelativeFrame` probe as the scroll view's visible height, which is the space between the bars on a tab, a pushed screen, a sheet and the Calendar's day page (never through a `@State`: a `GeometryReader` or `onScrollGeometryChange` feeding one, on the Calendar's day pages, left its toolbar menu dead about one time in three; the safe-area and content insets name the bars again, so subtracting them put the block 80 pt high); `centers: false` is the same container as a plain top-aligned stack, so a screen whose content switches (the Calendar's day page) keeps one scroll view, a notice or intro before it stays on top, and it is a scroll view, so it scrolls at the largest text sizes and keeps pull to refresh. Every full-screen state uses it; an empty state inside a section of a longer screen (Home's clear day, a profile's history or photos, an import list, a search sheet) stays inline |
-| `SheetHeader` | Title, subtitle, the round system-glass close button (optional `closeIdentifier`), for native sheets that have no navigation bar |
+| `SheetHeader` | Title, subtitle, the round system-glass close button (optional `closeIdentifier`), for native sheets that have no navigation bar; its foot is `SheetPrimaryBar` (D126) |
 | `belloSheet`, `belloFullScreenCover` (`BelloSheet.swift`, SHEET-1) | The only way to present a sheet or a cover: the sheet's own background is `Palette.bg`, edge to edge; `systemSheet` / `systemFullScreenCover` for the share sheet, Safari and the scanner |
 | `BelloTextField` | 52 pt, radius 14, `sunken`, `.fieldBorder(focused:error:)` (the field's own border: 1.5 pt `fieldBorder`, 2 pt `roseText` while focused, coral on error; no second ring), error text; `isSensitive` turns off autocorrection; `identifier` goes on the text field itself |
 | `InlineNotice` | `.safety` (coral), `.info` (sage), `.warning` (amber). At the accessibility text sizes the icon sits above the title, so the words keep the card's width and never break inside a word (SNAP-1) |
@@ -303,6 +303,32 @@ Generic, no business rules, in `DesignSystem/Components/` (and `Styles/`, `Backg
 Strings with arguments use a semantic key plus a default value, never `Text("key \(arg)")` (which looks up the key
 `key %@`): `LocalizedStringResource("home.greeting", defaultValue: "Good morning, \(name)")`, with
 `.localized(in: locale)` where the environment locale must apply.
+
+### Client kit (KIT-1, D126, prototype "Um só jeito para tudo sobre o cliente")
+
+The same pieces on every screen about a client. A flow about one client builds from these and never draws its own
+version of them.
+
+| Piece | Where it lives | Use |
+|---|---|---|
+| `ClientSummaryHeader` | `Screens/Shared/Client` | The compact top of a flow about one client: avatar, name, one "Important to know" line in `coralText` with the alert mark, chevron to her record. `style: .card` alone, `.embedded` as the first row of the flow's card; without `onOpen` a plain row. The line comes from `ImportantToKnow` (`Models/Client`), the one owner of "Important to know", which the record's `ImportantNoteCard` reads too: allergies, sensitivities, her record fields marked "show in Important to know" (`FieldEntry`, fed by RECORD-1), then the note; about two lines (90 characters), lists cut between words, then "and N more" counting what is left out; VoiceOver reads all of it. No line when there is nothing to know. Used in Record a visit (opens the record in a sheet over the flow, so the draft stays) |
+| `BeforeAfterView` | `DesignSystem/Components` | A field's name, the old value struck through in `ink2` with a reading-direction arrow, the new value under it in `bodyStrong` `ink`, on `sunken`. "Empty" for an empty old value. VoiceOver: "Before: … After: …" (it does not read the strike) |
+| `ChangeConfirmSheet` | `Screens/Shared/Change` | The scaffold that confirms a change to something she has: `SheetHeader` (✕ and the title), one intro line (`ScreenIntro`), the flow's content, "Before and after" + `BeforeAfterView` + "Nothing changes until you confirm." (shown only once something changes), an optional Reason field, one bottom primary (`sheetPrimaryAction`). For updating a field from an answer, corrections after 24 h and renaming a saved answer in use; Respostas salvas' Rename uses it today |
+| `SheetPrimaryBar` / `.sheetPrimaryAction(...)` | `DesignSystem/Components` | The foot of a sheet: its one primary button, full width at the bottom. With `SheetHeader` it is the head and foot every client-flow sheet shares |
+| `OptionChipsPicker` | `Screens/Shared/Options` | Her options as chips (one or several, `OptionChipsRules`), wrapping between whole words, ending in "+ New option" (`AddOptionChip`), which opens the small New option sheet (`OptionAddSheet`) and hands the word back with "keep for next time"; where it is kept is the screen's (`SavedOptionStoring` in `Managers/Options`, `NewOption.saving(to:context:...)` for her Respostas salvas). Replaced `TreatmentChipGroup` in the visit form |
+| `removalDialog` + `RemovalRequest` | `Screens/Shared/Confirmation` | The one archive/delete confirmation: `anchoredConfirmation` on what asked (`.control`, or `.removalRow(key)` for a swipe or a menu), destructive "Archive" or "Delete" and Cancel, the caller's title and one message line. Identifiers `removalDialog.archive` / `.delete` / `.cancel` (or the screen's own). Respostas salvas' Delete uses it; the older per-feature `deletionDialog`s move to it as MORE-1 touches them. Archive is reversible: ask before it only when archiving hides something she relies on |
+| `SettingsRow` | `DesignSystem/Components` | Promoted from `MoreRow`: icon tile, title, optional line, chevron. With `ScreenIntro` (intro line), a native `Section` or `SettingsSection` (section header), `AddRowLabel` (the last row "+ Add …"), `EmptyState` and the system `EditButton` (reorder) it is the settings-list pattern of More and every Mais › Clientes screen |
+
+#### Notice levels (D126; NOTICE-1 applies them app-wide)
+
+Fewer, quieter, by priority, one at a time, where it matters, gone when resolved, AA contrast.
+
+| Level | Component | When |
+|---|---|---|
+| 1 | `StatusLine` (`Components/Notices`) | A state that needs nothing from her: a small icon and one line, no box, `footnote` `ink2` (`coralText` when something failed); a spinner while it runs. "Draft saved at 16:42" (`VisitAutosaveStatus`) |
+| 2 | `ActionLine` | Something to look at that does not block her: one line, a colored dot (`NoticeTone`), a short action at the end ("View", `roseText`), the whole row the button, 44 pt, on `surface` with a hairline. "iCloud is full" in Quick access and More (`ICloudFullLine`), "2 new · answer and check-in" on the record (RECORD-1) |
+| 3 | `InlineNotice`, `ErrorNotice`, `OfflineBanner` (unchanged) | Something that blocks or must be read now: the tinted cards |
+| — | `NoticeStack` | Several notices in one place: the first (the caller orders by priority) and a quiet "3 notices" line that opens the rest ("Show less" closes). Tags' load and save errors use it |
 
 ### Choice pattern (D108, PICK-1, owner 2026-11-28)
 
@@ -360,7 +386,7 @@ Screens:
 
 ### Setup and where she sees clients (ONB-1, D115, 2026-11-28)
 
-- **`IconTile`** (DesignSystem): the one icon tile of rows and cards: 44 pt (`compactSide` 28 pt in tile cards, beside the 28 pt check), `Radius.control` scaled, tints `rose` / `sage` / `peach` / `neutral`; SF Symbols through `Icon`, outline. `MoreRow`, Quick access, Services, Team, Products, quick replies and the Home cards use it.
+- **`IconTile`** (DesignSystem): the one icon tile of rows and cards: 44 pt (`compactSide` 28 pt in tile cards, beside the 28 pt check), `Radius.control` scaled, tints `rose` / `sage` / `peach` / `neutral`; SF Symbols through `Icon`, outline. `SettingsRow`, Quick access, Services, Team, Products, quick replies and the Home cards use it.
 - **`ChoiceCard`** gained a leading icon tile (rose while chosen, neutral otherwise), a short trailing detail ("75 min", at the row's end; the check takes a place only while chosen), and a `.tile` layout for grids (compact tile and check on top, the title in `metaStrong` wrapping between whole words, `WordFitLayout`). Selection: `surface` + `selectionInk` outline + `action` check (scales in with movement, fades otherwise), `Motion.ease(fade)`, `.sensoryFeedback(.selection)`; press shrink from `ChoicePressStyle`.
 - **`ChecklistRow`** + **`ReadinessChecklist`**: the readiness list of Ready and of Booking page (link, where you see clients, services, hours, WhatsApp on Ready). Built on `ListRowContent`: tile (rose when missing), title, value, note; under the words a `StatusChip` says how much the row matters until it is done (owner, 2026-11-28): "Required" (`StatusPalette.attention`, coral) only on what keeps the page offline (the link, a service), "Optional" (`completed`, grey) on the place and WhatsApp while not set, "Check" (`pending`, amber) on the suggested starter hours; the sage check and no chip when done; chevron when the row opens something. On Booking page the section is titled "Before going online", and its notice says "Add the required items to go online" until the link and a service are there, then "Ready to go online" (the hours may still say Check: they never block).
 - **`PhoneNumberField`** (country code menu `CallingCodeMenu` + number, 52 pt, `sunken`), **`RegionChoiceRow`** (the region row of Language and region), **`WorkplaceModeCards`**, **`WorkplaceAddressRow`** (a field-like search button, then the picked address with Change), **`ServiceAreaField`** (80 characters, the travel-time line), **`AddressSearchSheet`** (system `searchable` list, Cancel, empty and offline states), **`ProfessionChoiceGrid`**, **`LinkAddressField`** (Share your link and Ready's Change sheet).
@@ -386,7 +412,7 @@ only pick a level. No screen builds a button look by hand (no fonts, fills or ca
 - **States.** Normal, pressed, focused and disabled are the system's own glass states (disabled: the system's dimmed
   glass, and the label at 40% like every other level, since the measured label color would otherwise stay full ink). **Loading:** `.buttonLoading(isWorking)` puts a spinner in the label color inside the button, keeps its size
   and color (it is not greyed out) and ignores taps; VoiceOver still reads the words. It is the one busy state of the
-  app: on a shared row's button (`ListRowContent`: `MoreRow`, `ActionRow`) the spinner takes the chevron's place and
+  app: on a shared row's button (`ListRowContent`: `SettingsRow`, `ActionRow`) the spinner takes the chevron's place and
   the row keeps its height. Any action that can take more than about 300 ms uses it on the button that started it,
   and the screen keeps a second conflicting action from starting (its ViewModel's re-entrancy guard). A spinner a screen puts in a label
   itself takes the label color too. **Reduce Transparency:** every glass level becomes an opaque capsule (`SolidStyle`):
@@ -814,13 +840,13 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   always stay, ending above the tab bar (`PlanFitsUITests` measures each frame against it, on both iPhones). The
   eyebrow never shows when the title already is the plan's name (an active plan).
 - **7.6 Integrations**: Apple Calendar is a switch, one way. Google Calendar has no row until it is built (H9, D83).
-- **7.10 Help, Send problem reports** (LP-04): under Write to support and Send feedback, a `MoreRow` (`.share`,
+- **7.10 Help, Send problem reports** (LP-04): under Write to support and Send feedback, a `SettingsRow` (`.share`,
   neutral tint) that is a `ShareLink` for the JSON file of the problem reports MetricKit left on this iPhone
   (`DiagnosticsArchive`, `BelloHub-problem-reports.json`). Shown only when there is at least one report, so it is
   never a row that does nothing; no empty, loading or error state of its own. Identifier `help.diagnosticsButton`;
   UI tests seed a report with `-uiDiagnostics`.
 - **7.10 Help, Report an accessibility problem** (wave 5 AX-S, D95; words by the copywriter, w5-copy3): between Send
-  feedback and Send problem reports, a `MoreRow` (`.accessibility`, peach tint, "Report an accessibility problem",
+  feedback and Send problem reports, a `SettingsRow` (`.accessibility`, peach tint, "Report an accessibility problem",
   subtitle "Tell us what got in your way. We reply within 5 business days.", the accessibility statement's promise)
   that opens a `mailto:` to the support address with a body she sees and edits in Mail: a question to answer, then
   the app version, the iPhone model, the iOS version, the interface language and the accessibility settings the app can
@@ -1021,7 +1047,7 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   (no-show limit, free registrations, her switch) still shows below it. Approve and Decline are unchanged; the badge
   goes with the answer. Rule: `UnverifiedRequestBadge` (`Screens/Inbox/BookingRequest/Support/`). Identifiers
   `bookingRequest.unverified`, `bookingRequest.unverified.releases`.
-- **Accessibility (S12)**: `StepProgressBar` speaks through a 44 pt overlay; `BrandLockup` reads as one image; `MoreRow`
+- **Accessibility (S12)**: `StepProgressBar` speaks through a 44 pt overlay; `BrandLockup` reads as one image; `SettingsRow`
   title and subtitle wrap to every line.
 - **4.3 ClientEdit, "Delete data"** (`ClientDeleteDataRow`): a coral `ActionRow` under Merge, a destructive
   confirmation ("Delete the data of Ana?") and an error alert; after it the Clients stack returns to the list.
@@ -1038,7 +1064,7 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   value chosen at first), a destructive "Merge profiles" button and a "cannot be undone" footer. Without a conflict the
   plain confirmation stays. Identifiers `clientMerge.conflicts`, `clientMerge.conflict.<field>.kept|merged`,
   `clientMerge.conflicts.mergeButton`.
-- **7.7 Privacy, "Booking form key"**: a neutral `MoreRow` at the end of "Where your data lives" with the key id the
+- **7.7 Privacy, "Booking form key"**: a neutral `SettingsRow` at the end of "Where your data lives" with the key id the
   booking form shows in its footer (`privacy.inboxKeyRow`), hidden while the vault is locked.
 - **Booking page error "key mismatch"**: `PublishFailureNotice` with Try again, when the page serves a form key that is
   not this iPhone's (`PublishFailure.keyMismatch`).
@@ -1405,7 +1431,7 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
 - **2.9 Waitlist.** Once the server holds the time for a person, the row shows "Send" (`belloChip`, `waitlist.send.<id>`,
   "Send again" after the chat opened) that opens WhatsApp with the offer and its one-time link; the share-sheet card
   (`ShareFallbackCard`, `waitlist.shareFallback`) when no chat app opens.
-- **Where you work** (Booking settings, design addition). A "Where you work" `SettingsSection` with one `MoreRow`
+- **Where you work** (Booking settings, design addition). A "Where you work" `SettingsSection` with one `SettingsRow`
   (`mapPin` icon on the rose tile) whose subtitle is the saved address on one line and who sees it, or "Not added yet".
   The pushed screen (inline title) stacks: the subtitle, the four `BelloTextField`s (street and number, postal code,
   city) and a country row with the native menu `Picker` (her business region first), the `BelloNoteField` "How to find

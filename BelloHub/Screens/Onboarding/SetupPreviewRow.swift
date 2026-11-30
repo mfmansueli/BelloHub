@@ -14,7 +14,7 @@ struct SetupPreviewRow: View {
     var body: some View {
         ListCard(dividerInset: 72) {
             Button { isPresented = true } label: {
-                MoreRow(
+                SettingsRow(
                     icon: .sparkle, tint: .neutral, title: Text(verbatim: "Preview setup"),
                     subtitle: Text(verbatim: "Debug only. Walks the setup from step 1; nothing is saved."),
                     showsChevron: true

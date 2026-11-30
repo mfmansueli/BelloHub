@@ -13,17 +13,29 @@ struct VisitDetailsCard: View {
     @State private var addsService = false
     /// Edit or Delete asked on a row of the service list (PICK-2).
     @State private var serviceRequest: CatalogChoiceRequest?
+    /// The client's record, opened from the header over the flow, so the draft stays where it is.
+    @State private var showsRecord = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.md) {
-            HStack(spacing: Spacing.row) {
-                PhotoAvatar(name: viewModel.client?.name ?? "", ownerID: viewModel.clientID, size: 44)
-                Text(verbatim: viewModel.client?.name ?? "")
-                    .font(Typography.bodyStrong)
-                    .foregroundStyle(Palette.ink)
-                Spacer(minLength: 0)
+            ClientSummaryHeader(
+                name: viewModel.client?.name ?? "", clientID: viewModel.clientID,
+                important: viewModel.client.map { ImportantToKnow($0) }
+                    ?? ImportantToKnow(allergies: [], sensitivities: [], note: nil),
+                style: .embedded, onOpen: viewModel.client == nil ? nil : { showsRecord = true },
+                identifier: "visitForm.client"
+            )
+            .belloSheet(isPresented: $showsRecord) {
+                NavigationStack {
+                    ClientRecordScreen(clientID: viewModel.clientID)
+                        .toolbar {
+                            ToolbarItem(placement: .cancellationAction) {
+                                Button(role: .close) { showsRecord = false }
+                                    .accessibilityIdentifier("visitForm.client.close")
+                            }
+                        }
+                }
             }
-            .accessibilityElement(children: .combine)
             service
             DatePicker(
                 selection: Binding(get: { viewModel.performedAt }, set: { viewModel.setPerformedAt($0) }),

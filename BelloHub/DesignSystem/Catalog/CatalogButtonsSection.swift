@@ -47,7 +47,7 @@ struct CatalogButtonsSection: View {
             caption("Loading")
             Button {} label: { Text("catalog.sample.primary") }.buttonStyle(.belloPrimary).buttonLoading(true)
             Button {} label: { Text("catalog.sample.secondary") }.buttonStyle(.belloSecondary).buttonLoading(true)
-            caption("A shared row (MoreRow, ActionRow): idle, then loading")
+            caption("A shared row (SettingsRow, ActionRow): idle, then loading")
             rows
             caption("Glove size (treatment flow)")
             Button {} label: { Text("catalog.sample.primary") }.buttonStyle(.belloPrimary).controlSize(.large)

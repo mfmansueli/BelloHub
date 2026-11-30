@@ -5,13 +5,12 @@
 
 import SwiftUI
 
-/// "Important to know": the private note and the allergies, at the top of the profile because they are what she must
-/// not forget before the client sits down. On a rose wash, so its text is `roseDeepText` (`roseText` is 4.49:1 there).
+/// "Important to know": the allergies, what she registered as sensitive, her marked fields and the private note, at
+/// the top of the record because they are what she must not forget before the client sits down. The parts come from
+/// `ImportantToKnow`, the same rule the compact client header of every flow reads (D126). On a rose wash, so its text
+/// is `roseDeepText` (`roseText` is 4.49:1 there).
 struct ImportantNoteCard: View {
-    let note: String?
-    let allergies: [String]
-    /// What she registered as sensitive ("cheeks", "fragrance"). Only what she wrote: nothing is inferred from notes.
-    var sensitivities: [String] = []
+    let important: ImportantToKnow
     @Environment(\.locale) private var locale
 
     var body: some View {
@@ -24,23 +23,10 @@ struct ImportantNoteCard: View {
                     .font(Typography.metaStrong)
                     .accessibilityAddTraits(.isHeader)
             }
-            if !allergies.isEmpty {
-                Text(LocalizedStringResource(
-                    "clientProfile.important.allergies",
-                    defaultValue: "Allergies: \(allergies.map(BidiIsolate.wrap).joined(separator: ", "))"
-                ).localized(in: locale))
-                    .font(Typography.subtitle)
-            }
-            if !sensitivities.isEmpty {
-                Text(LocalizedStringResource(
-                    "clientProfile.important.sensitivities",
-                    defaultValue: "Sensitive: \(sensitivities.map(BidiIsolate.wrap).joined(separator: ", "))"
-                ).localized(in: locale))
-                    .font(Typography.bodyStrong)
-            }
-            if let note {
-                Text(verbatim: note)
-                    .font(Typography.body)
+            ForEach(important.parts, id: \.self) { part in
+                Text(verbatim: ImportantToKnow.text(of: part, in: locale))
+                    .font(font(of: part))
+                    .fixedSize(horizontal: false, vertical: true)
             }
         }
         .foregroundStyle(Palette.roseDeepText)
@@ -50,9 +36,21 @@ struct ImportantNoteCard: View {
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("clientProfile.important")
     }
+
+    /// Allergies first and largest; the rest a step down, the note as body text.
+    private func font(of part: ImportantToKnow.Part) -> TypographyToken {
+        switch part {
+        case .allergies: Typography.subtitle
+        case .sensitivities, .field: Typography.bodyStrong
+        case .note: Typography.body
+        }
+    }
 }
 
 #Preview {
-    ImportantNoteCard(note: "Sensitive skin, prefers fragrance-free products", allergies: ["Fragrance"])
-        .padding()
+    ImportantNoteCard(important: ImportantToKnow(
+        allergies: ["Fragrance"], sensitivities: ["Acids over 20%"],
+        note: "Sensitive skin, prefers fragrance-free products"
+    ))
+    .padding()
 }

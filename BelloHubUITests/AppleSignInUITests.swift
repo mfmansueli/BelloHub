@@ -87,7 +87,7 @@ final class AppleSignInUITests: XCTestCase {
         XCTAssertTrue(row.label.contains("97777"), row.label)
         app.tapButton("onboarding.ready.continueButton")
 
-        app.openMoreRow("more.bookingPageRow")
+        app.openSettingsRow("more.bookingPageRow")
         let saved = app.buttons["bookingSettings.whatsAppRow"]
         XCTAssertTrue(app.scrollUntilExists(saved))
         XCTAssertTrue(saved.label.contains("97777"), saved.label)
