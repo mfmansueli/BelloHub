@@ -74,7 +74,7 @@ final class MoreClientsReviewUITests: XCTestCase {
     private func shootRecordTemplate(_ app: XCUIApplication, _ suffix: String) {
         guard app.scrollUntilExists(app.buttons["more.recordFieldsRow"]) else { return }
         app.buttons["more.recordFieldsRow"].tap()
-        _ = app.segmentedControls["recordTemplate.tabs"].waitToExist(timeout: 5)
+        _ = app.segmentedChoiceForm("recordTemplate.tabs")
         save(app, "record-client-\(suffix)")
         if app.scrollUntilExists(app.buttons["recordTemplate.addClientFieldButton"]) {
             app.buttons["recordTemplate.addClientFieldButton"].tap()
@@ -84,12 +84,11 @@ final class MoreClientsReviewUITests: XCTestCase {
                 app.buttons["fieldEditor.cancelButton"].tap()
             }
         }
-        let tabs = app.segmentedControls["recordTemplate.tabs"]
-        if app.scrollUntilExists(tabs) {
-            tabs.buttons.element(boundBy: 1).tap()
-            _ = app.buttons["recordTemplate.addFieldButton"].waitToExist(timeout: 3)
-            save(app, "record-visit-\(suffix)")
-        }
+        // The two halves are system segments at the default size and two cells at AX3 (D124): `chooseSegment` taps
+        // either.
+        app.chooseSegment("recordTemplate.tabs", index: 1)
+        _ = app.buttons["recordTemplate.addFieldButton"].waitToExist(timeout: 3)
+        save(app, "record-visit-\(suffix)")
         goBack(app)
     }
 

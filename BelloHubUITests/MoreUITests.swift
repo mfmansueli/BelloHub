@@ -149,9 +149,7 @@ final class MoreUITests: XCTestCase {
 
     /// "Atendimento", the second half of Ficha e atendimento (the first is the client record).
     private func openVisitTab(_ app: XCUIApplication) {
-        let tabs = app.segmentedControls["recordTemplate.tabs"]
-        XCTAssertTrue(tabs.waitToExist(timeout: 5), "the two tabs")
-        tabs.buttons.element(boundBy: 1).tap()
+        app.chooseSegment("recordTemplate.tabs", index: 1)
         XCTAssertTrue(app.scrollUntilExists(app.buttons["recordTemplate.addFieldButton"]), "the Visit tab")
     }
 
