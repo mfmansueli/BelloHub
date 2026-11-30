@@ -20,7 +20,7 @@ final class HealthMinorUITests: XCTestCase {
 
         app.tapButton("health.addConsentButton")
         XCTAssertTrue(app.buttons["consent.saveButton"].waitToExist(timeout: 15))
-        app.selectChip("consent.kind.guardian")
+        app.chooseConsentKind("Guardian consent")
         app.tapButton("consent.saveButton")
 
         let consent = app.button(withPrefix: "health.consent.")

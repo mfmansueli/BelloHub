@@ -74,7 +74,8 @@ final class HealthAuditUITests: XCTestCase {
             XCTAssertTrue(app.buttons["patch.saveButton"].waitToExist(timeout: 15), "\(tag) patch sheet")
             try audit(app, "\(tag) patch test")
             app.typeIntoField("Calming serum", identifier: "patch.productField")
-            app.selectChip("patch.result.noReaction")
+            app.dismissKeyboard()
+            app.chooseSegment("patch.resultPicker", index: 0) // no reaction
             app.tapButton("patch.saveButton")
             XCTAssertTrue(app.element(withPrefix: "health.patchTest.").waitToExist(timeout: 20))
             try audit(app, "\(tag) patch log")
