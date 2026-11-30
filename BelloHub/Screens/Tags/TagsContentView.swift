@@ -13,6 +13,7 @@ struct TagsContentView: View {
     @State private var viewModel: TagsViewModel
     @State private var editor: TagEditorMode?
     @State private var pendingDeletion: Tag?
+    @Environment(\.locale) private var locale
 
     init(profile: ProfileService, clients: (any ClientRepository)?, toasts: ToastService? = nil) {
         _viewModel = State(initialValue: TagsViewModel(profile: profile, clients: clients, toasts: toasts))
@@ -51,6 +52,11 @@ struct TagsContentView: View {
 
     private var list: some View {
         List {
+            Section {
+                EmptyView()
+            } footer: {
+                ScreenIntro("tags.intro").accessibilityIdentifier("tags.intro")
+            }
             if let message = viewModel.errorMessage {
                 Section {
                     ErrorNotice(message: message, actionTitle: "tags.retry", action: viewModel.load)
@@ -91,6 +97,11 @@ struct TagsContentView: View {
         EdgeInsets(top: 0, leading: Spacing.md, bottom: 0, trailing: Spacing.md)
     }
 
+    /// "2 clientes", in her client term.
+    private func countText(for tag: Tag) -> String? {
+        viewModel.clientCount(for: tag).map { viewModel.clientTerm.countText($0, in: locale) }
+    }
+
     private var tagsSection: some View {
         Section {
             if viewModel.showsSkeleton {
@@ -98,7 +109,7 @@ struct TagsContentView: View {
             }
             ForEach(Array(viewModel.tags.enumerated()), id: \.element.id) { index, tag in
                 Button { editor = .edit(tag) } label: {
-                    TagRow(tag: tag, clientCount: viewModel.clientCount(for: tag))
+                    TagRow(tag: tag, countText: countText(for: tag))
                 }
                 .buttonStyle(.plain)
                 .listRowBackground(Palette.surface)

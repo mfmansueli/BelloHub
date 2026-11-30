@@ -48,6 +48,8 @@ enum Icon: String, CaseIterable {
     case qr = "qrcode"
     case search = "magnifyingglass"
     case trash = "trash"
+    /// A list of answers or fields (Ficha e atendimento, Respostas salvas).
+    case list = "list.bullet"
     case info = "info.circle"
     case sparkle = "sparkles"
     case repeatArrows = "arrow.triangle.2.circlepath"

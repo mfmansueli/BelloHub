@@ -1,0 +1,56 @@
+//
+//  TemplateFieldRow.swift
+//  BelloHub
+//
+
+import SwiftUI
+
+/// One field in "Ficha e atendimento" (D130): its tile (a pencil for a visit field she created, a list otherwise), its
+/// name and the line of details ("Várias opções · 4 respostas · necessário"), and a chevron into the field editor. The
+/// label of a `Button`; the caller gives that the identifier.
+struct TemplateFieldRow: View {
+    let name: String
+    let details: [FieldDetail]
+    var isMine = false
+
+    @Environment(\.locale) private var locale
+
+    var body: some View {
+        ListRowContent(title: Text(verbatim: name), accessories: [.chevron]) {
+            IconTile(icon: isMine ? .pencil : .list, tint: isMine ? .peach : .sage)
+        } details: {
+            if !details.isEmpty {
+                Text(verbatim: details.map { $0.text(in: locale) }.joined(separator: " · "))
+            }
+        }
+        .padding(.vertical, Spacing.sm)
+        .frame(minHeight: 64)
+        .contentShape(Rectangle())
+        .accessibilityElement(children: .combine)
+    }
+}
+
+extension FieldDetail {
+    /// The part in the reader's language.
+    func text(in locale: Locale) -> String {
+        switch self {
+        case .kind(let kind): kind.title.resolved(in: locale)
+        case .answers(let count):
+            LocalizedStringResource("recordTemplate.detail.answers", defaultValue: "\(count) answers")
+                .resolved(in: locale)
+        case .required: LocalizedStringResource("recordTemplate.detail.required").resolved(in: locale)
+        case .mine: LocalizedStringResource("recordTemplate.detail.mine").resolved(in: locale)
+        case .onlyFor(let names):
+            LocalizedStringResource("recordTemplate.detail.onlyFor", defaultValue: "only \(names)")
+                .resolved(in: locale)
+        case .important: LocalizedStringResource("recordTemplate.detail.important").resolved(in: locale)
+        }
+    }
+}
+
+#Preview {
+    List {
+        TemplateFieldRow(name: "Produtos e ativos", details: [.kind(.multiChoice), .answers(4), .required])
+        TemplateFieldRow(name: "Sensação relatada", details: [.kind(.choice), .answers(3), .mine], isMine: true)
+    }
+}
