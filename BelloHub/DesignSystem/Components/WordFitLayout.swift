@@ -13,6 +13,11 @@ import SwiftUI
 /// The first child is the visible label; the rest are hidden one-line copies of each word (give them `.hidden()`),
 /// measured like `SegmentFitLayout` measures its words.
 struct WordFitLayout: Layout {
+    /// Places the hidden words under the label instead of over it. A tile on glass (`TileLabel`) needs it: the glass
+    /// refracts the texts around it, so a hidden copy over the label's icon or next to a chip above was taken for
+    /// drawn words by the snapshot harness, which compares the drawing with and without its texts.
+    var placesWordsBelow = false
+
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
         guard let label = subviews.first else { return .zero }
         let width: CGFloat
@@ -29,8 +34,9 @@ struct WordFitLayout: Layout {
         guard let label = subviews.first else { return }
         label.place(at: bounds.origin, proposal: ProposedViewSize(width: bounds.width, height: bounds.height))
         // The measured words are hidden: placed only because every subview must be.
+        let origin = placesWordsBelow ? CGPoint(x: bounds.minX, y: bounds.maxY) : bounds.origin
         for word in subviews.dropFirst() {
-            word.place(at: bounds.origin, proposal: .unspecified)
+            word.place(at: origin, proposal: .unspecified)
         }
     }
 

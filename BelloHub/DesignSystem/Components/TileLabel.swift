@@ -27,18 +27,14 @@ struct TileLabel: View {
             Image(icon: icon)
                 .iconFont(20, weight: .semibold)
                 .accessibilityHidden(true)
-            WordFitLayout {
+            WordFitLayout(placesWordsBelow: true) {
                 Text(title.localized(in: locale))
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
                     .frame(maxWidth: .infinity)
                 // One hidden copy with a word per line: its width is the widest word. One copy, not one per word, so
-                // the snapshot harness can tell it is not drawn (copies stacked at one origin hid each other there).
-                // Zero height, drawn above its origin: never on the label's own words, even when they wrap one per line.
-                Text(verbatim: words.joined(separator: "\n")).fixedSize()
-                    .frame(height: 0, alignment: .bottom)
-                    .hidden()
-                    .accessibilityHidden(true)
+                // the snapshot harness can tell it is not drawn (copies at one origin hid each other there).
+                Text(verbatim: words.joined(separator: "\n")).fixedSize().hidden().accessibilityHidden(true)
             }
         }
     }
