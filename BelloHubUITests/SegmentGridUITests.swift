@@ -5,8 +5,8 @@
 
 import XCTest
 
-/// SEG-2 (D124, owner 2026-11-30, IMG_7878: at a larger text size the record's sections became a menu). The record's
-/// four sections stay in sight: the system segments while every word fits, otherwise two rows of two, in Portuguese,
+/// D136 (owner 2026-11-30, IMG_7884, replacing D124's two rows): the record's four sections stay in sight in one
+/// row: the system segments while every word fits, otherwise one row of four cells, in Portuguese,
 /// English, German and Arabic, at the default size and AX3, light and dark. Each case keeps its screenshot, switches
 /// to Photos by tapping where its cell is, and reads the switch back as one control whose value is the chosen section.
 @MainActor
@@ -53,7 +53,8 @@ final class SegmentGridUITests: XCTestCase {
         // The owner's case: up to AX3 in these four languages a section never hides in a menu.
         XCTAssertNotEqual(form, .menu, "\(tag): the sections became a menu")
 
-        guard case .grid = form else { return }
+        guard case let .grid(_, rows) = form else { return }
+        XCTAssertEqual(rows, 1, "\(tag): the sections took more than one row")
         let before = switcher.value as? String ?? ""
         app.showRecordSection(1)
         XCTAssertTrue(

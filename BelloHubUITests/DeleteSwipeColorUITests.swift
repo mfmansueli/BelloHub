@@ -104,32 +104,6 @@ final class DeleteSwipeColorUITests: XCTestCase {
         assertRedDelete(app.button(withPrefix: "recordTemplate.deleteAction."), in: app, list: "recordFields")
     }
 
-    /// The knowledge lists are held in edit mode, so the swipe may not open: the row's minus button shows the same
-    /// trailing action.
-    func testClientPreferenceRemoveIsRedInDarkMode() {
-        let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "clientWithHealth", "-uiDark"])
-        app.openClientsTab()
-        let client = app.clientRows.firstMatch
-        XCTAssertTrue(client.waitToExist(timeout: 15), "no client")
-        client.tap()
-        XCTAssertTrue(app.staticTexts["clientProfile.name"].waitToExist(timeout: 10), "no client record")
-        app.showRecordSection(2)
-        app.tapRow("clientProfile.knowledgeEditButton", expecting: "clientKnowledge.lists")
-        let add = app.textFields["clientKnowledge.addField.preferences"]
-        XCTAssertTrue(app.scrollUntilExists(add), "no preferences list")
-        app.bringIntoView(add)
-        app.type("Quiet room", intoField: "clientKnowledge.addField.preferences")
-        app.tapButton("clientKnowledge.addButton.preferences")
-        let entry = app.textFields["clientKnowledge.entry.preferences.0"]
-        XCTAssertTrue(entry.waitToExist(timeout: 5), "the preference was not added")
-        app.dismissKeyboard()
-        app.bringIntoView(entry)
-        entry.swipeLeft()
-        let remove = app.buttons.matching(NSPredicate(format: "label == 'Remove' OR label == 'Delete'")).firstMatch
-        if !remove.waitToExist(timeout: 3) { tapEditModeMinus(beside: entry, in: app) }
-        assertRedDelete(remove, in: app, list: "clientPreferences")
-    }
-
     // MARK: - Helpers
 
     private func launchedInDark() -> XCUIApplication {
@@ -143,24 +117,6 @@ final class DeleteSwipeColorUITests: XCTestCase {
         XCTAssertTrue(app.scrollUntilExists(row), "no row \(identifier)")
         app.bringIntoView(row)
         app.tapButton(identifier)
-    }
-
-    /// The red minus a list in edit mode puts before a row: the button on the row's line, before its text. The list
-    /// does not always expose it as a button (run 2 found none among the screen's buttons), so the tap then goes to
-    /// where it is drawn, 28 pt before the entry's text on the entry's line.
-    private func tapEditModeMinus(beside entry: XCUIElement, in app: XCUIApplication) {
-        let line = entry.frame
-        let minus = app.buttons.allElementsBoundByIndex.first { button in
-            let frame = button.frame
-            return frame.maxX <= line.minX + 4 && abs(frame.midY - line.midY) < line.height / 2 && frame.width < 80
-        }
-        let found = minus.map { "\($0.label) \($0.frame)" } ?? "not a button; tapped 28 pt before the entry \(line)"
-        keepNote("the swipe opened nothing; edit-mode minus: \(found)", named: "clientPreferences-minus")
-        if let minus {
-            minus.tap()
-        } else {
-            entry.coordinate(withNormalizedOffset: CGVector(dx: 0, dy: 0.5)).withOffset(CGVector(dx: -28, dy: 0)).tap()
-        }
     }
 
     /// The Delete button exists, sits still, and is filled with `SwipePalette.destructive` rather than near white. The

@@ -8,14 +8,13 @@ import SwiftUI
 /// Two to four short peer options (D108 rule 3) as the native segmented control, which VoiceOver reads as one control
 /// with its selected value, but only while every option's word fits whole in its segment at the width it has
 /// (SEG-1, D113). The system segment cuts a word that does not fit ("Wochen…", "Seman…") and keeps 13 pt text at every
-/// text size, so otherwise the same options take two rows of equal cells (`SegmentGrid`, SEG-2 D124: 2 x 2 for four,
-/// 2 + 1 for three), whose words follow Dynamic Type: a switch never hides its options while two rows can hold them
-/// (the owner's record sections became a menu at a larger text size). Only more than four options, or words too long
-/// even for two rows (AX5), give the inline menu row (`MenuRow`). `SegmentedChoiceForm` owns the order of the forms;
-/// the words are measured (`SegmentFitLayout`, `SegmentGridLayout`), as `LabelValueLayout` measures a label and its
-/// value. Every segmented choice in the app is this view (`check-ui-patterns.py` rule 6). `Value` may be optional,
-/// for a choice that starts with none made: no segment is selected then, and the menu row reads `label(nil)`
-/// ("Choose").
+/// text size, so otherwise the same options take one row of equal cells (`SegmentGrid`, D136: always one row, as in
+/// the prototype), whose words follow Dynamic Type up to the largest size at which every option fits whole on one line,
+/// and hold it past that (the Large Content Viewer shows them large). Only more than four options give the inline menu
+/// row (`MenuRow`). `SegmentedChoiceForm` owns the order of the forms and the sizes tried; the words are measured
+/// (`SegmentFitLayout`, `SegmentGridLayout`), as `LabelValueLayout` measures a label and its value. Every segmented
+/// choice in the app is this view (`check-ui-patterns.py` rule 6). `Value` may be optional, for a choice that starts
+/// with none made: no segment is selected then, and the menu row reads `label(nil)` ("Choose").
 ///
 /// Every form carries `identifier` on its control; the grid's container also carries
 /// `<identifier>.grid.<columns>x<rows>` and the menu's `<identifier>.menu`, so a UI test knows which form it met.
@@ -63,13 +62,17 @@ struct SegmentedChoiceRow<Value: Hashable>: View {
 
     var body: some View {
         let forms = forms
-        let grids = forms.filter { $0.gridTag != nil }
-        // Explicit children, in `SegmentedChoiceForm`'s order: `ViewThatFits` tries each one as a candidate.
+        let oneRow = forms.first { $0.gridTag != nil }
+        // Explicit children, in `SegmentedChoiceForm`'s order: `ViewThatFits` tries each one as a candidate, and the
+        // one row once per text size, largest first. None fitting, it shows the last: the row at the smallest size.
         ViewThatFits(in: .horizontal) {
             if forms.contains(.segments) { segmented }
-            if let first = grids.first { grid(first) }
-            if grids.count > 1 { grid(grids[1]) }
-            menu
+            if let oneRow {
+                ForEach(SegmentedChoiceForm.textSizes(upTo: dynamicTypeSize), id: \.self) { size in
+                    grid(oneRow, textSize: size)
+                }
+            }
+            if forms.contains(.menu) { menu }
         }
     }
 
@@ -95,13 +98,15 @@ struct SegmentedChoiceRow<Value: Hashable>: View {
 
     // MARK: - Grid
 
-    private func grid(_ form: SegmentedChoiceForm) -> some View {
+    /// The one row with its words at `textSize` at most (D136); the title over it keeps her own size.
+    private func grid(_ form: SegmentedChoiceForm, textSize: DynamicTypeSize) -> some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
             heading
             SegmentGrid(
                 accessibilityTitle: title.resolved(in: locale), selection: $selection, options: options, label: label,
                 columns: form.gridColumns ?? 1, identifier: identifier
             )
+            .dynamicTypeSize(...textSize)
         }
         .padding(placement == .listRow ? Spacing.md : 0)
         .accessibilityElement(children: .contain)

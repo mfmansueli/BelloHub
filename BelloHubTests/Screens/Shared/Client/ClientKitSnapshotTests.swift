@@ -69,7 +69,35 @@ struct ClientKitSnapshotTests {
                     ) { _, _ in }
                 )
             }
+            // IMG_7885: with no saved answers yet, "+ New option" drew as a tall, narrow capsule with no words.
+            .state("empty list, New option only") { _ in Self.emptyPicker }
             .sweep()
+    }
+
+    @Test("An empty list's New option chip stays one short chip at every size, however narrow the probe",
+          arguments: [DynamicTypeSize.large, .accessibility1, .accessibility3, .accessibility5])
+    func newOptionNeverStretches(size: DynamicTypeSize) {
+        func height(at width: CGFloat) -> CGFloat {
+            // The picker's own row: its title above would wrap at a 1 pt probe whatever the chip does.
+            let view = FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm, wrapsLongChildren: true) {
+                AddOptionChip(identifier: "snapshot.add") {}
+            }
+            .environment(\.dynamicTypeSize, size)
+            return UIHostingController(rootView: view)
+                .sizeThatFits(in: CGSize(width: width, height: .greatestFiniteMagnitude)).height
+        }
+        // Its natural one line; at the real width the sweep above checks the words.
+        let row = height(at: 1000)
+        #expect(abs(height(at: 1) - row) <= 1, "\(size): \(height(at: 1)) pt at a 1 pt probe, \(row) pt in a row")
+        #expect(abs(height(at: 30) - row) <= 1, "\(size): \(height(at: 30)) pt at a 30 pt probe, \(row) pt in a row")
+    }
+
+    private static var emptyPicker: some View {
+        OptionChipsPicker(
+            title: Text(verbatim: "Allergies"), options: [], isSelected: { _ in false },
+            identifier: { "snapshot.\($0)" }, onTap: { _ in },
+            newOption: .init(sheetTitle: Text(verbatim: "Allergies"), existing: [], identifier: "snapshot.add") { _, _ in }
+        )
     }
 
     @Test("Notice levels 1 and 2 fit in every language, theme, text size and width")

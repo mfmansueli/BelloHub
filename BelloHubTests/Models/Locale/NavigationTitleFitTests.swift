@@ -34,7 +34,7 @@ struct NavigationTitleFitTests {
         "bookingRequest.title", "bookingSettings.pauseSheet.title", "bookingSettings.title",
         "cancelAppointment.title", "cancelPolicy.title", "workplace.title", "workplace.where.title",
         "workplace.address.searchTitle", "account.field.profession", "clientWhatsApp.title",
-        "clientKnowledge.title", "clientMerge.conflicts.title", "clientMerge.title", "credentials.preview.title",
+        "clientRecord.remember.title", "clientMerge.conflicts.title", "clientMerge.title", "credentials.preview.title",
         "credentials.title", "export.title", "exportRecord.title", "fieldEditor.addTitle", "fieldEditor.editTitle",
         "formSend.title", "formTemplates.title", "health.title", "help.title", "incident.title", "incidentDetail.title",
         "newAppointment.title", "noShowHistory.title", "noShowMark.title", "noShowPolicy.title", "onb.service.title",

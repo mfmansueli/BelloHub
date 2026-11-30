@@ -63,7 +63,7 @@ struct OptionChipsPicker: View {
             FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm, wrapsLongChildren: true) {
                 ForEach(options, id: \.self) { option in
                     Button { onTap(option) } label: { Text(verbatim: label(option)) }
-                        .buttonStyle(.belloChip(selected: isSelected(option)))
+                        .buttonStyle(.belloOptionChip(selected: isSelected(option)))
                         .accessibilityAddTraits(isSelected(option) ? .isSelected : [])
                         .accessibilityIdentifier(identifier(option))
                 }

@@ -40,8 +40,9 @@ struct BelloButtonStyle: PrimitiveButtonStyle {
         case destructive
         /// Final confirmation of a destructive action: prominent red glass, white label.
         case destructiveConfirm
-        /// Filter chip. `selected` gives it the selection fill, label and ring.
-        case chip(selected: Bool)
+        /// Filter chip. `selected` gives it the selection fill, label and ring; `look` the option picker's check or the
+        /// dashed "+ New option" chip.
+        case chip(selected: Bool, look: ChipLook = .plain)
     }
 
     var variant: Variant = .primary
@@ -65,6 +66,12 @@ extension PrimitiveButtonStyle where Self == BelloButtonStyle {
     static var belloDestructive: BelloButtonStyle { BelloButtonStyle(variant: .destructive) }
     static var belloDestructiveConfirm: BelloButtonStyle { BelloButtonStyle(variant: .destructiveConfirm) }
     static func belloChip(selected: Bool) -> BelloButtonStyle { BelloButtonStyle(variant: .chip(selected: selected)) }
+    /// One of her saved answers in an option picker: a chosen one shows a check before its word, as in the prototype.
+    static func belloOptionChip(selected: Bool) -> BelloButtonStyle {
+        BelloButtonStyle(variant: .chip(selected: selected, look: .checked))
+    }
+    /// The dashed "+ New option" chip at the end of a row of options.
+    static var belloAddChip: BelloButtonStyle { BelloButtonStyle(variant: .chip(selected: false, look: .add)) }
 }
 
 // MARK: - Styled button
@@ -85,9 +92,9 @@ extension BelloButtonStyle {
 
         var body: some View {
             switch variant {
-            case .chip(let selected):
+            case let .chip(selected, look):
                 Button(role: configuration.role, action: tap) { configuration.label }
-                    .buttonStyle(ChipStyle(selected: selected))
+                    .buttonStyle(ChipStyle(selected: selected, look: look))
             case .tertiary, .link:
                 Button(role: configuration.role, action: tap) { label }
                     .buttonStyle(TextStyle())

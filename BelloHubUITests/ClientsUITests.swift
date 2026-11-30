@@ -47,8 +47,13 @@ final class ClientsUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["clientProfile.name"].waitToExist(timeout: 5))
         app.showRecordSection(2)
         app.tapRow("clientProfile.knowledgeEditButton", expecting: "clientKnowledge.lists")
-        app.type("Latex", intoField: "clientKnowledge.addField.allergies")
-        app.tapButton("clientKnowledge.addButton.allergies")
+        // One way to add (the prototype's editor): the dashed "+ New option" chip asks for the word.
+        app.tapButton("clientKnowledge.newOption.allergies")
+        app.type("Latex", intoField: "optionAdd.field")
+        app.tapButton("optionAdd.confirm")
+        let chip = app.buttons["clientKnowledge.chip.allergies.Latex"]
+        XCTAssertTrue(chip.waitToExist(timeout: 5), "the allergy is not a chosen chip")
+        XCTAssertTrue(chip.isSelected, "the new allergy is not chosen")
         app.tapButton("clientKnowledge.doneButton")
         app.showRecordSection(0)
         let important = app.element("clientProfile.important")
