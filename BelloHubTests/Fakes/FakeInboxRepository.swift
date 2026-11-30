@@ -50,10 +50,6 @@ actor FakeInboxRepository: InboxRepository {
         self.waitlist = waitlist
     }
 
-    func setFormLinkNow(_ now: Date) {
-        formLinkNow = now
-    }
-
     func setWriteFailure(_ error: BookingRepositoryError?) {
         writeFailure = error
     }
@@ -365,6 +361,10 @@ extension FakeInboxRepository {
 }
 
 extension FakeInboxRepository {
+    func setFormLinkNow(_ now: Date) {
+        formLinkNow = now
+    }
+
     /// `https://bellohub.app/f/Form<linkId>…`, valid 30 days; a write failure makes it fail like the server.
     func createFormLink(linkId: String, form: PublicForm?) async throws -> FormLinkAddress {
         let target = form.map { "\($0.formID.uuidString.lowercased())v\($0.version)" } ?? "health"

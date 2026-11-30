@@ -67,7 +67,9 @@ struct MailboxFormLinkTests {
     func forgedLinkIsUnmatched() async throws {
         let rig = try await MailboxRig.make(withVisit: false)
         defer { rig.cleanUp() }
-        rig.mailbox.forms = FakeFormVersions()
+        let forms = FakeFormVersions()
+        rig.mailbox.forms = forms
+        defer { withExtendedLifetime(forms) {} }
         let made = try await link(rig)
         let sealed = try rig.keys.seal(answers(linkID: UUID().uuidString.lowercased()), kind: .form, itemId: itemID)
         await rig.repository.setMailbox([item(sealed, kind: .form, linkID: made.wireID)])
