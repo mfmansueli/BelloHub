@@ -157,7 +157,7 @@ final class LocalizationScreenshotUITests: XCTestCase {
         try check(app, locale, "alerts")
         app.scrollToAndTap(prefix: "alerts.request.req-ana.action")
         XCTAssertTrue(
-            app.element("bookingRequest.historyButton").waitToExist(timeout: 10), "\(locale) booking request"
+            app.element("bookingRequest.reason").waitToExist(timeout: 10), "\(locale) booking request"
         )
         try check(app, locale, "booking-request")
         app.goBack()

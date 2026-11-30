@@ -49,11 +49,11 @@ final class HealthUITests: XCTestCase {
         XCTAssertFalse(app.buttons["patch.saveButton"].isEnabled, "a patch test needs a product")
         app.typeIntoField("Calming serum", identifier: "patch.productField")
         app.typeIntoField("Inner arm", identifier: "patch.areaField")
-        app.selectChip("patch.hours.48")
+        app.dismissKeyboard()
+        app.chooseSegment("patch.hoursPicker", index: 1) // 48 h
         // No result is chosen for her (CLI-05): the sheet waits for the one she saw.
         XCTAssertTrue(app.element("patch.result.choose").exists)
         XCTAssertFalse(app.buttons["patch.saveButton"].isEnabled, "a patch test needs the result she saw")
-        app.dismissKeyboard()
         // The result is the shared segmented choice (SEG-1): option 1 is "Mild reaction" in every language.
         app.chooseSegment("patch.resultPicker", index: 1)
         XCTAssertTrue(app.buttons["patch.saveButton"].isEnabled)

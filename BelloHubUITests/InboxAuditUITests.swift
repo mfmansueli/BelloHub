@@ -38,7 +38,7 @@ final class InboxAuditUITests: XCTestCase {
             try audit(app, "\(tag) alerts with requests")
 
             app.scrollToAndTap(prefix: "alerts.request.req-ana.action")
-            XCTAssertTrue(app.element("bookingRequest.historyButton").waitToExist(timeout: 10), "\(tag) request")
+            XCTAssertTrue(app.element("bookingRequest.reason").waitToExist(timeout: 10), "\(tag) request")
             try auditScrolling(app, "\(tag) booking request")
             app.goBack()
 
