@@ -22,10 +22,21 @@ struct LineWithAction<Content: View>: View {
     var spacing = Spacing.sm
     @ViewBuilder var content: Content
 
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    /// At the accessibility sizes the action always goes under the line, like every label · value row there (D139l):
+    /// side by side an Arabic line and its action reached past a narrow screen's edge.
     var body: some View {
-        LabelValueLayout(spacing: spacing, lineSpacing: Spacing.xxs) {
-            content
-            if let action { end(action) }
+        if dynamicTypeSize.isAccessibilitySize {
+            VStack(alignment: .leading, spacing: Spacing.xxs) {
+                content
+                if let action { end(action) }
+            }
+        } else {
+            LabelValueLayout(spacing: spacing, lineSpacing: Spacing.xxs) {
+                content
+                if let action { end(action) }
+            }
         }
     }
 

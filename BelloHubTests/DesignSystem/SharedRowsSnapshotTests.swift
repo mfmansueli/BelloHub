@@ -83,7 +83,8 @@ struct SharedRowsSnapshotTests {
     func photoAddTiles() async {
         await ComponentSnapshot("PhotoAddTile")
             .state("take a photo and the library") { context in
-                FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm) {
+                // As the visit form places them at the accessibility sizes: one under the other.
+                VStack(alignment: .leading, spacing: Spacing.sm) {
                     PhotoAddTile(icon: .camera, title: Text(verbatim: context.string("treatmentFlow.photos.take")))
                     PhotoAddTile(icon: .image, title: Text(verbatim: context.string("visitForm.photos.gallery")))
                 }
