@@ -134,7 +134,7 @@ Taps from Home / appointment / client: 1 / - / 2 (profile > timeline row)
 | Previous visit card | Visit details (`:102-106`) | yes | ✅ | |
 | Treatment plan row | 4.8 (`AppointmentContentView.swift` plan row) | yes | 🔧 | 15bdb651 (w4-plans): "Legs, session 3 of 6" for a visit in a plan; for a visit in none while the client has a plan running, "next is session n of N"; opens the plan |
 | No-show history row | 4.11 (`:281-286`) | yes | ✅ | shown after a no-show or when something counts |
-| Pinned primary / stacked buttons / text links | Mark as completed, Message, Running late, Reschedule, No-show, Cancel, Register / Continue / Open record (`AppointmentPrimaryBar`, `AppointmentActionsSection`) | yes | 🔧 APPT-1 | 07eb910: Register from 60 min before (CA-05); D127: no tiles, main action pinned |
+| Pinned primary / one group of stacked buttons | Mark as completed, Message, Running late, Reschedule, No-show, Cancel, Register / Continue / Open record (`AppointmentPrimaryBar`, `AppointmentActionsSection`) | yes | 🔧 APPT-1, VISIT-2 | 07eb910: Register from 60 min before (CA-05); D127: no tiles, main action pinned; D140d: every action under the content in one secondary look, No-show and Cancel last in the destructive tone (were links and red text) |
 | Mark completed | completes, then "Register this visit now?" Register now / Later | yes | 🔧 257c523, 137daf04 | An undo is offered right after; tapped after its 15 minutes it says why (CA-12, WORK-06) |
 | Completed visit | primary record action + Message only (`AppointmentActionRules.swift:28-31`) | partly | 🟡 | no "Book next visit" from a completed visit; she must go to the client or the Saved step |
 | No-show / cancelled visit | Book a new time (primary) + Message; undo right after the change | yes | 🔧 257c523 | Book a new time leads, and the no-show or cancellation can be undone right after it (CA-12, WORK-06) |
@@ -284,7 +284,7 @@ Taps from Home / appointment / client: 2 (Register visit, pick client) / 1 / 1
 | Client header (name, "Important to know" line, chevron) | the client's record in a sheet over the flow; ✕ returns to the draft (`Shared/Client/ClientSummaryHeader.swift`) | yes | 🔧 KIT-1, VISIT-1 | at the top of the form, card style |
 | Service row + "Change" (when, "booked for 16:00" / "choose the appointment") | `Treatment/Sheets/VisitServiceSheet.swift`: her services (edit/delete on touch and hold, New service), the booking link (linked / Not this appointment / which one, RT-01) and the day, capped at now | yes | 🔧 VISIT-1 | replaces VisitDetailsCard + VisitBookingLinkCard; line from `VisitServiceLine` |
 | Plan row + "Change" ("Session 3 of 6") | `Treatment/Sheets/VisitPlanSheet.swift` | yes | 🔧 VISIT-1 | replaces VisitPlanCard |
-| Draft line + Try again | retry (`Treatment/Form/VisitAutosaveStatus.swift`) | yes | 🔧 VISIT-1 | "Draft saved at" on the iPhone's clock (was the business zone: 20:07 at 00:07, D129f); a failed save shows only here (D125) |
+| Draft line + Try again | retry (`Treatment/Form/VisitAutosaveStatus.swift`) | yes | 🔧 VISIT-2 | "✓ Draft saved at 16:42" on the iPhone's clock (was the business zone: 20:07 at 00:07, D129f); nothing before anything is written, "✓ Draft saved" for a reopened draft (D140c; was the lock line "Saved as a draft as you write"); a failed save shows only here (D125) |
 | Locked: action line "This record is locked" · Open visit details | Visit details | yes | 🔧 VISIT-1 | level 2 `ActionLine` (D125), WORK-26 kept |
 | Dictate / Use as base (stacked, full width) | voice path (hidden in Release, D53) / `ReuseVisitSheet` "Use": the chosen parts of her last visit into the empty fields only | yes | 🔧 VISIT-1 | "Same as last visit" is now Use as base (D129e) |
 | Photo tiles + Take photo / Library tiles | 5.8 Camera / system picker; tile menu: Type / Who can see it / Delete photo | yes | 🔧 VISIT-1 | tiles wrap instead of scrolling sideways |
@@ -302,14 +302,16 @@ Copy issues: brand written "Bello" in camera texts ("Bello needs the camera", "S
 "Check what I understood": one card of rows, each with Use (chosen to start) / Don't use, the footnote "Organized on this iPhone…", and "Add to record", which puts what she uses into the form as a draft (D129d). 🔧 VISIT-1 (was Keep / Edit / Drop with a Keep all button and the save off until every card was decided).
 
 ### 5.8 Camera  (Treatment/Steps/CameraStepView.swift)
-Reached from: visit form Take photo.
+Reached from: visit form Take photo (every Add photo of a visit opens the form first), as a full-screen cover, portrait only (D140a).
 Purpose: a framed before/after photo kept only in the app.
+Layout: the 3:4 frame between the kind switch and the controls (`Treatment/Components/CameraFrameLayout.swift`), never under a control at any size; the saved photo has the frame's crop. 🔧 VISIT-2 (was a scrolling preview under a pinned bar; at AX3 the review's "Who can see" sat behind Save). UI test `testTheCameraFrameIsNeverCoveredAtLargeText`.
 Next step shown: "Take photo", then "Save photo" / "Retake" (`CameraStepView.swift:117, 180-186`) - ✅
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
 | Before / After / Progress (segments, the menu row when a word would not fit) | the kind of this photo; the reference follows it | yes | 🔧 VISIT-1 | the prototype's switch on top; "Previous photo: Nov 2" / "No previous photo" tag on the preview |
 | Flash toggle | (`:109`) | yes | ✅ | |
 | Show previous photo + How visible | overlay of the last photo (`:130-145`) | yes | ✅ | |
+| ✕ Close | back to the form, as it was | yes | 🔧 VISIT-2 | the cover's own close (was the navigation back) |
 | Who can see this photo (segments) | visibility, consent-gated | yes | 🟡 | "needs the client's photo consent, which is not signed yet" with no way to record it |
 | Denied: Open Settings / Back | Settings / form (`:207-213`) | yes | 🔧 | RT-13 w5-japp1 daed268c: the permission is read again when she comes back; Open Settings saves the visit first and the text says it stays as a draft even if Bello Hub restarts |
 | No camera: message | form back | yes | ✅ | |
@@ -318,13 +320,13 @@ States: as above. Copy issues: "Bello" brand (see 5.5).
 ### 5.6 Saved  (Treatment/Steps/SavedStepView.swift)
 Reached from: Finalize.
 Purpose: close the visit's loop: the record is safe; book the return; tell the client how to care; close the booking.
-Next step shown: "Visit logged" with "Finalized" and "Editable until 16:00 tomorrow", then Next steps as rows and the Summary (VISIT-1, `SavedNextSteps`, `VisitRecap`) - ✅
+Next step shown: "Visit logged" with "Finalized" (neutral) and "Editable until 16:00 tomorrow" (info, D140b; was rose), then Next steps as the rows of one card and the Summary (VISIT-1, `SavedNextSteps`, `VisitRecap`) - ✅
 Taps from Home / appointment / client: - / - / -
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
 | Send aftercare and check-in (a visit with a booking) | 3.6 on the Aftercare reply with the service's text and the check-in link | yes | 🔧 VISIT-1 | was a card (WORK-04) |
 | Book return visit ("In 4 weeks · Dec 27") | 3.1 with the service and a rounded date | yes | 🔧 VISIT-1 | d7cbba0 (RT-02) |
-| Mark as done ("Appointment at 16:00") | completes the booking; failure: level 3 card with Try again; success: the toast, the row goes | yes | 🔧 VISIT-1 | the "Appointment marked completed." notice is gone (D125) |
+| "Mark the 16:00 appointment as completed" (D135, was "Mark as done" + "Appointment at 16:00") | completes the booking; failure: level 3 card with Try again; success: the toast, the row goes | yes | 🔧 VISIT-1 | the "Appointment marked completed." notice is gone (D125) |
 | After a reaction: Log a reaction / Book a check visit / Remind me tomorrow to talk to <name> | Incident sheet / 3.1 reaction check / a reminder tomorrow morning (✓ once set) | yes | 🔧 VISIT-1 | RT-14 kept |
 | Summary + Open record | Visit details inside the flow | yes | ✅ | opening the form again from there nests a full-screen flow (RT-15) |
 | Done | closes the flow | yes | ✅ | |

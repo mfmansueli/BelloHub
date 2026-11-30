@@ -32,9 +32,9 @@
   ],
   [
    "toast.visit.markedCompleted",
-   "VoiceOver only (and the Saved step): the visit was marked completed; the screen shows it in place. Same verb as the button appointment.action.complete.",
+   "VoiceOver only (and the Saved step): the visit was marked completed; the screen shows it in place. Same verb as the button appointment.action.complete. pt-BR concluído, never feito (D135a); pt-PT concluída, matching the chip Concluída.",
    "Marked as completed",
-   "Marcado como feito",
+   "Marcado como concluído",
    "Marcada como concluída",
    "Marcada como completada",
    "Marcada como completada",

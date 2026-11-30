@@ -300,6 +300,12 @@ KEY_RULES = [
      r"^(?i:necessária)$", True, "LANG-27 pt-BR: Required is Necessária (prototype words table, D131)"),
     (r"^(formBuilder\.question|formQuestion|formPreview)\.required$", ("pt-PT", "es-MX", "es", "it"),
      r"^(?i:obrigatória|obligatoria|obbligatoria)$", True, "LANG-27: Required agrees with the question (Obrigatória)"),
+    # D135a (owner 2026-11-30): in Portuguese the completion state of an appointment or a plan session is
+    # concluído / concluída, never feito / feita ("O que foi feito" and "agendamentos já feitos" are other keys).
+    (r"^(appointment\.action\.(complete|undoComplete)|toast\.visit\.(markedCompleted|completed)|visitForm\.next\.markDone\..*"
+     r"|appointment\.status\.completed|appointment\.plan\.finished|sessionPlan\..*|clientProfile\.plans?\..*"
+     r"|exportRecord\.doc\.plan\..*)$", ("pt-BR", "pt-PT"), r"(?i)\bfeit[oa]s?\b", False,
+     "D135a: a completed appointment or session is concluído/concluída, never feito/feita"),
 ]
 
 

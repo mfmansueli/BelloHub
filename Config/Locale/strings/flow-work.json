@@ -48,9 +48,9 @@
   ],
   [
    "appointment.action.undoComplete",
-   "Visit detail: link shown for 15 minutes after she marked the visit completed, in case it was a mistaken tap. Puts the visit back to booked (or confirmed); a record she wrote stays.",
+   "Visit detail: link shown for 15 minutes after she marked the visit completed, in case it was a mistaken tap. Puts the visit back to booked (or confirmed); a record she wrote stays. pt-BR Marcar como não concluído, never feito (D135a); pt-PT Anular conclusão; never desmarcar (cancelling).",
    "Undo completion",
-   "Marcar como não feito",
+   "Marcar como não concluído",
    "Anular conclusão",
    "Marcar como no completada",
    "Marcar como no completada",
