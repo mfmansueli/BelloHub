@@ -13,9 +13,10 @@ import SwiftUI
 /// their size and the Large Content Viewer shows the option under her finger large, as the system tab bar and
 /// segmented control do, because at AX3 (36 pt) "Informações" or "Informationen" no longer fits half of any iPhone
 /// and the switch would fall back to the menu the owner rejected. The chosen cell carries the selection fill with a
-/// ring in its ink (the chip's selected look, 3:1 by the ring) and a check under Differentiate Without Color. VoiceOver reads the grid as one
-/// adjustable control, its name and the chosen option ("Sections, Photos"), swiping up or down to change it, as it
-/// reads the system segments. Custom because the system segmented control has one row and 13 pt words only.
+/// ring in its ink (the chip's selected look, 3:1 by the ring) and a check under Differentiate Without Color.
+/// VoiceOver reads the grid as one adjustable control, its name and the chosen option ("Sections, Photos"), swiping
+/// up or down to change it, as it reads the system segments. Custom because the system segmented control has one
+/// row and 13 pt words only.
 struct SegmentGrid<Value: Hashable>: View {
     /// What VoiceOver calls the control.
     let accessibilityTitle: String
