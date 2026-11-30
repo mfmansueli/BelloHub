@@ -58,7 +58,13 @@ struct NewClientView: View {
                         onToggle: viewModel.toggleTag, onCreate: createTag,
                         onDeleted: viewModel.tagDeleted
                     )
-                    ClientNoteField(text: $model.draft.importantNote, identifier: "newClient.noteField")
+                    VStack(alignment: .leading, spacing: Spacing.sm) {
+                        BelloNoteField(
+                            title: Text("clientForm.note"), text: $model.draft.importantNote,
+                            prompt: "clientForm.note.prompt", isSensitive: true, identifier: "newClient.noteField"
+                        )
+                        FooterNote(text: "clientForm.note.footer")
+                    }
                     RegistrationLimitNote(usage: viewModel.usage)
                 }
                 .padding(.horizontal, Spacing.gutter)
