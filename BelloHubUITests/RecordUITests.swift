@@ -29,7 +29,8 @@ final class RecordUITests: XCTestCase {
         app.tapButton("recordHistory.correction.saveButton")
         XCTAssertTrue(app.element("recordHistory.correction.problem").waitToExist(timeout: 5))
 
-        app.typeIntoNote("Forgot the follow-up call", identifier: "changeConfirm.reason")
+        // A quick reason fills the reason (the prototype's chips).
+        app.tapButton("recordHistory.correction.reason.1")
         app.tapButton("recordHistory.correction.saveButton")
         XCTAssertTrue(app.element("recordHistory.correction.form").waitToVanish(timeout: 10))
 

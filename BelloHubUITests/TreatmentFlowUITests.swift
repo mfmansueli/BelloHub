@@ -82,7 +82,7 @@ final class TreatmentFlowUITests: XCTestCase {
         // Delete draft asks once more, with the kit's removal question, before the draft and its photos go.
         app.tapButton("treatmentFlow.register.cancelButton")
         app.tapButton("treatmentFlow.discardButton")
-        let delete = app.buttons["removalDialog.delete"]
+        let delete = app.buttons["removalDialog.delete"].firstMatch
         XCTAssertTrue(delete.waitToExist(timeout: 5), "deleting a draft did not ask")
         delete.tap()
         XCTAssertTrue(app.element("treatmentFlow.form").waitToVanish(timeout: 10), "the flow did not close")
