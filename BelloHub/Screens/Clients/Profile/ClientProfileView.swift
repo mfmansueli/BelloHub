@@ -164,15 +164,32 @@ struct ClientProfileView: View {
 
     // MARK: - Next step
 
-    private func nextStep(_ snapshot: ClientProfileSnapshot) -> some View {
-        let step = ClientRecordNextStep.make(
+    private func step(_ snapshot: ClientProfileSnapshot) -> ClientRecordNextStep {
+        ClientRecordNextStep.make(
             snapshot: snapshot, hasRecordedVisits: !viewModel.timeline.visits.isEmpty,
             hasBookingLink: bookingSetup?.setup.slug != nil
         )
+    }
+
+    /// The canvas's pair (D142c): the main action as text alone, "+ Register visit" under it, then, with nothing
+    /// booked, the day her return is due.
+    private func nextStep(_ snapshot: ClientProfileSnapshot) -> some View {
+        let step = step(snapshot)
         return VStack(spacing: Spacing.sm) {
             actionButton(step.primary, isPrimary: true)
             ForEach(Array(step.secondary.enumerated()), id: \.offset) { _, action in
                 actionButton(action, isPrimary: false)
+            }
+            if step.primary == .book, let date = viewModel.suggestedReturn {
+                Text(LocalizedStringResource(
+                    "clientRecord.next.suggestedReturn", defaultValue: "Suggested return by \(formatters.shortDate(date))"
+                ))
+                .font(Typography.meta)
+                .foregroundStyle(Palette.ink2)
+                .frame(maxWidth: .infinity)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("clientRecord.next.suggestedReturn")
             }
         }
         .accessibilityElement(children: .contain)
@@ -183,21 +200,19 @@ struct ClientProfileView: View {
     private func actionButton(_ action: ClientRecordNextStep.Action, isPrimary: Bool) -> some View {
         let button = Button { perform(action) } label: {
             switch action {
+            case .registerVisit where isPrimary:
+                Text("clientRecord.register")
             case .registerVisit:
-                Label { Text("clientRecord.register") } icon: { Image(icon: .compose) }
+                Label { Text("clientRecord.register") } icon: { Image(icon: .plus) }
             case .book:
-                Label { Text("clientRecord.next.book") } icon: { Image(icon: .calendar) }
+                Text("clientRecord.next.book")
             case .messageAbout:
-                Label { Text("clientRecord.next.message") } icon: { Image(icon: .chat) }
-            case .sendBookingLink:
-                Label { Text("clientRecord.next.sendLink") } icon: { Image(icon: .link) }
+                Text("clientRecord.next.message")
             }
         }
         .accessibilityIdentifier(identifier(action))
         if isPrimary {
             button.buttonStyle(.belloPrimary)
-        } else if action == .sendBookingLink {
-            button.buttonStyle(.belloTertiary)
         } else {
             button.buttonStyle(.belloSecondary)
         }
@@ -208,7 +223,6 @@ struct ClientProfileView: View {
         case .registerVisit: "clientRecord.registerButton"
         case .book: "clientRecord.next.bookButton"
         case .messageAbout: "clientRecord.next.messageButton"
-        case .sendBookingLink: "clientRecord.next.sendLinkButton"
         }
     }
 
@@ -218,7 +232,6 @@ struct ClientProfileView: View {
         case .registerVisit: onVisitFlow(viewModel.newVisitRequest)
         case .book: onAgendaSheet(.newAppointment(clientID: clientID, startsAt: nil))
         case .messageAbout(let appointmentID): onAgendaSheet(.message(appointmentID: appointmentID))
-        case .sendBookingLink: onAgendaSheet(.clientMessage(.init(clientID: clientID, kind: .bookingLink)))
         }
     }
 
@@ -363,6 +376,9 @@ private extension ClientProfileView {
             onBook: { onAgendaSheet(.newAppointment(clientID: clientID, startsAt: nil)) },
             onNewPlan: { onOpen(.sessionPlan(clientID: clientID, planID: nil)) },
             onSendForm: sendForm,
+            onSendBookingLink: viewModel.snapshot.flatMap { step($0).offersBookingLink ? {
+                onAgendaSheet(.clientMessage(.init(clientID: clientID, kind: .bookingLink)))
+            } : nil },
             onIncident: { onRecordSheet(.incident(clientID: clientID, appointmentID: nil)) },
             onExport: { onRecordSheet(.exportRecord(clientID: clientID)) }
         )

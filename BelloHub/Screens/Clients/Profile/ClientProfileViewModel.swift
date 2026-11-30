@@ -16,6 +16,8 @@ final class ClientProfileViewModel {
     private(set) var snapshot: ClientProfileSnapshot?
     /// Her visits, pending records and bookings that did not happen, newest first.
     private(set) var timeline: ClientTimeline = .empty
+    /// "Suggested return by …" under the record's buttons (D142c); nil without a visit or a return interval.
+    private(set) var suggestedReturn: Date?
     /// The part of the record on screen; History opens first.
     var section: ClientRecordSection = .history
     /// The History chip she chose (D128).
@@ -294,6 +296,11 @@ final class ClientProfileViewModel {
             )
             let moment = now()
             snapshot = ClientProfileBuilder.make(input, now: moment, calendar: calendar)
+            // Without her services the line still follows the "Come back in" she chose on the visit.
+            suggestedReturn = FollowUpPlanner.suggestedReturn(
+                appointments: appointments, marks: input.marks, services: (try? await repository.services()) ?? [],
+                calendar: calendar
+            )
             // A failure to read her forms' answers must not blank the record: it shows the rest.
             formResponses = (try? await repository.formResponses(for: clientID)) ?? formResponses
             timeline = ClientTimelineBuilder.make(
