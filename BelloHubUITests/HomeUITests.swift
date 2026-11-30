@@ -78,8 +78,8 @@ final class HomeUITests: XCTestCase {
         XCTAssertGreaterThan(newAppointment.frame.minY, open.frame.maxY, "the starts are not under the next visit")
         XCTAssertGreaterThanOrEqual(registerVisit.frame.minY, newAppointment.frame.maxY, "the starts are not stacked")
         XCTAssertEqual(newAppointment.frame.width, registerVisit.frame.width, accuracy: 1, "the starts differ in width")
-        let beforeYouStart = app.buttons["home.next.beforeYouStart"]
-        XCTAssertGreaterThanOrEqual(open.frame.minY, beforeYouStart.frame.maxY, "the card's actions are not stacked")
+        // D127: the card's one way into the visit; Before you start is gone.
+        XCTAssertFalse(app.buttons["home.next.beforeYouStart"].exists, "Before you start is still on the card")
         if !newAppointment.isHittable { app.swipeUp() }
         XCTAssertTrue(newAppointment.isHittable, "New appointment is not within one swipe")
         app.scrollToAndTap(prefix: "home.reachOut.open")
@@ -122,13 +122,14 @@ final class HomeUITests: XCTestCase {
         waitForExpectations(timeout: 10)
     }
 
-    func testTheRecordStartsFromBeforeYouStartAheadOfTheBookedTime() {
+    func testTheRecordStartsFromTheAppointmentAheadOfTheBookedTime() {
         let app = XCUIApplication.launchedOnHome()
-        // Camila's visit starts in half an hour: Before you start already opens her record on the booking.
-        app.tapButton("home.next.beforeYouStart")
-        XCTAssertTrue(app.element("beforeYouStart.overview").waitToExist(timeout: 10), "no Before you start")
-        XCTAssertTrue(app.buttons["beforeYouStart.startButton"].waitToExist(timeout: 10), "no Start")
-        app.tapButton("beforeYouStart.startButton")
+        // Camila's visit starts in half an hour: the appointment's pinned button already opens her record (D127).
+        app.tapButton("home.next.open")
+        XCTAssertTrue(app.element("appointment.detail").waitToExist(timeout: 10), "no appointment")
+        XCTAssertTrue(app.element("appointment.beforeYouStart").waitToExist(timeout: 10), "no Before you start part")
+        XCTAssertTrue(app.buttons["appointment.registerVisitButton"].waitToExist(timeout: 10), "no Register visit")
+        app.tapButton("appointment.registerVisitButton")
         XCTAssertTrue(app.element("treatmentFlow.form").waitToExist(timeout: 10), "the visit form did not open")
     }
 
