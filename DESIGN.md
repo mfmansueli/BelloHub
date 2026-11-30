@@ -1386,9 +1386,9 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
   `FittingGrid`, which stack when a label does not fit whole; wrapping between words is fine. The old rule (stack
   only at accessibility sizes) cut "New appointment" on Home at a large size.
 - **Chips** keep a one-line label on one line (`FlowLayout` places them at their natural size; "12 hr" wrapped before).
-- **5.8 Camera** (`CameraFrameLayout`, D140a): the controls (the "only saved in Bello" note, the reference switch and
-  slider, the flash, "Take photo") take the height their words need, up to half the screen, and scroll on their own past
-  it; the 3:4 frame takes the rest and is never under a control, at every size from SE to Pro Max (at AX5 in German the
+- **5.8 Camera** (`CameraFrameLayout`, D140a): "Take photo" (Save / Retake on the review) is pinned at the bottom;
+  the controls above it (the reference switch and slider, the flash, then the guide and the "only saved in Bello"
+  note) take the height their words need, up to half the screen, and scroll on their own past it; the 3:4 frame takes the rest and is never under a control, at every size from SE to Pro Max (at AX5 in German the
   old pinned bar squeezed the capture button into one cut line, and at AX3 the review's "Who can see this photo?" sat
   behind Save). The booking link's accessibility label is the card title plus the address.
 - The client terms in the plural are tab titles, so they are short: generic plurals in pt, es, it, fr ("convidados",

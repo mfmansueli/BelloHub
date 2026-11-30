@@ -128,23 +128,17 @@ struct CameraStepView: View {
             .accessibilityIdentifier("treatmentFlow.camera.preview")
         } controls: {
             controls
+        } actions: {
+            shutter
         }
         .animation(MotionChange.animation(.fade, policy: motion), value: showsReference)
     }
 
-    /// Under the frame: what stays private, the reference's guide and controls, the flash and the shutter.
+    /// Under the frame, the switch, the slider and the flash first (reachable without scrolling at the largest sizes),
+    /// then the reference's guide and what stays private.
     @ViewBuilder
     private var controls: some View {
-        Text("treatmentFlow.camera.private").font(Typography.meta).foregroundStyle(Palette.ink2)
-            .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
-        if reference != nil {
-            if showsReference {
-                Text("treatmentFlow.camera.reference.guide").font(Typography.footnote).foregroundStyle(Palette.ink2)
-                    .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
-                    .transition(.opacity)
-            }
-            referenceControls
-        }
+        if reference != nil { referenceControls }
         if camera.supportsFlash {
             // The glove size on the label itself: a frame outside the toggle drew space that did not answer
             // (F2-13, a 16 x 22 pt target).
@@ -162,6 +156,17 @@ struct CameraStepView: View {
             .accessibilityIdentifier("treatmentFlow.camera.flashToggle")
             .onChange(of: flashOn) { _, new in camera.setFlash(new) }
         }
+        if reference != nil, showsReference {
+            Text("treatmentFlow.camera.reference.guide").font(Typography.footnote).foregroundStyle(Palette.ink2)
+                .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
+                .transition(.opacity)
+        }
+        Text("treatmentFlow.camera.private").font(Typography.meta).foregroundStyle(Palette.ink2)
+            .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
+    }
+
+    /// Pinned under the controls, always on screen.
+    private var shutter: some View {
         Button { Task { await take() } } label: { Text("treatmentFlow.camera.capture") }
             .buttonStyle(.belloPrimary)
             .buttonLoading(isTaking)
@@ -225,7 +230,8 @@ struct CameraStepView: View {
                 }
                 if let failure = viewModel.failure { TreatmentFailureNotice(failure: failure) }
             }
-            .padding(.bottom, Spacing.sm)
+            .frame(maxWidth: .infinity, alignment: .leading)
+        } actions: {
             Button { Task { await save(data) } } label: { Text("treatmentFlow.camera.save") }
                 .buttonStyle(.belloPrimary)
                 .buttonLoading(viewModel.isProcessingPhoto)
