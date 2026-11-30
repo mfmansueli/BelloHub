@@ -124,6 +124,8 @@ struct AvailabilityContentView: View {
             StatusLine(
                 title: Text("availability.starter.title"), text: Text("availability.starter.message"), icon: .info
             )
+            // The intro's inset, so the line's icon starts where the sentence above it does.
+            .padding(.horizontal, Spacing.sm)
             .accessibilityIdentifier("availability.starterNotice")
         }
     }

@@ -2072,7 +2072,7 @@
       }
     },
     "account.delete.upcoming.title" : {
-      "comment" : "Delete account, first step: how many confirmed online bookings still to come will be cancelled if she deletes the account. %lld is the count (never zero).",
+      "comment" : "Delete account, warning card: first sentence of the card's message (the second is account.delete.upcoming.message), so it ends with the sentence mark: how many confirmed online bookings still to come will be canceled if she deletes the account. %lld is the count (never zero).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -2081,37 +2081,37 @@
               "few" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "المواعيد القادمة عبر الإنترنت التي ستُلغى: %lld"
+                  "value" : "ستُلغى %lld مواعيد قادمة محجوزة عبر الإنترنت."
                 }
               },
               "many" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "المواعيد القادمة عبر الإنترنت التي ستُلغى: %lld"
+                  "value" : "سيُلغى %lld موعدًا قادمًا محجوزًا عبر الإنترنت."
                 }
               },
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "المواعيد القادمة عبر الإنترنت التي ستُلغى: %lld"
+                  "value" : "سيُلغى موعد واحد قادم محجوز عبر الإنترنت."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "المواعيد القادمة عبر الإنترنت التي ستُلغى: %lld"
+                  "value" : "سيُلغى %lld موعد قادم محجوز عبر الإنترنت."
                 }
               },
               "two" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "المواعيد القادمة عبر الإنترنت التي ستُلغى: %lld"
+                  "value" : "سيُلغى موعدان قادمان محجوزان عبر الإنترنت."
                 }
               },
               "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "المواعيد القادمة عبر الإنترنت التي ستُلغى: %lld"
+                  "value" : "سيُلغى %lld موعد قادم محجوز عبر الإنترنت."
                 }
               }
             }
@@ -2123,13 +2123,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld kommender Online-Termin wird abgesagt"
+                  "value" : "%lld kommender Online-Termin wird abgesagt."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld kommende Online-Termine werden abgesagt"
+                  "value" : "%lld kommende Online-Termine werden abgesagt."
                 }
               }
             }
@@ -2141,13 +2141,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld upcoming online visit will be canceled"
+                  "value" : "%lld upcoming online visit will be canceled."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld upcoming online visits will be canceled"
+                  "value" : "%lld upcoming online visits will be canceled."
                 }
               }
             }
@@ -2159,13 +2159,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld upcoming online visit will be cancelled"
+                  "value" : "%lld upcoming online visit will be cancelled."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld upcoming online visits will be cancelled"
+                  "value" : "%lld upcoming online visits will be cancelled."
                 }
               }
             }
@@ -2177,13 +2177,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Se cancelará %lld cita online próxima"
+                  "value" : "Se cancelará %lld cita próxima online."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Se cancelarán %lld citas online próximas"
+                  "value" : "Se cancelarán %lld citas próximas online."
                 }
               }
             }
@@ -2195,13 +2195,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Se cancelará %lld cita en línea próxima"
+                  "value" : "Se cancelará %lld cita próxima en línea."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Se cancelarán %lld citas en línea próximas"
+                  "value" : "Se cancelarán %lld citas próximas en línea."
                 }
               }
             }
@@ -2213,13 +2213,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Se cancelará %lld cita en línea próxima"
+                  "value" : "Se cancelará %lld cita próxima en línea."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Se cancelarán %lld citas en línea próximas"
+                  "value" : "Se cancelarán %lld citas próximas en línea."
                 }
               }
             }
@@ -2231,13 +2231,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld rendez-vous en ligne à venir sera annulé"
+                  "value" : "%lld rendez-vous en ligne à venir sera annulé."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld rendez-vous en ligne à venir seront annulés"
+                  "value" : "%lld rendez-vous en ligne à venir seront annulés."
                 }
               }
             }
@@ -2249,13 +2249,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld आने वाला ऑनलाइन अपॉइंटमेंट रद्द होगा"
+                  "value" : "%lld आने वाला ऑनलाइन अपॉइंटमेंट रद्द हो जाएगा।"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld आने वाले ऑनलाइन अपॉइंटमेंट रद्द होंगे"
+                  "value" : "%lld आने वाले ऑनलाइन अपॉइंटमेंट रद्द हो जाएँगे।"
                 }
               }
             }
@@ -2267,7 +2267,7 @@
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld janji temu online mendatang akan dibatalkan"
+                  "value" : "%lld janji temu online mendatang akan dibatalkan."
                 }
               }
             }
@@ -2279,13 +2279,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Verrà annullato %lld appuntamento online in programma"
+                  "value" : "Verrà annullato %lld appuntamento online in programma."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Verranno annullati %lld appuntamenti online in programma"
+                  "value" : "Verranno annullati %lld appuntamenti online in programma."
                 }
               }
             }
@@ -2297,13 +2297,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld agendamento online futuro será cancelado"
+                  "value" : "%lld agendamento online futuro será cancelado."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld agendamentos online futuros serão cancelados"
+                  "value" : "%lld agendamentos online futuros serão cancelados."
                 }
               }
             }
@@ -2315,13 +2315,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld marcação online futura será cancelada"
+                  "value" : "%lld marcação online futura será cancelada."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld marcações online futuras serão canceladas"
+                  "value" : "%lld marcações online futuras serão canceladas."
                 }
               }
             }
@@ -2333,13 +2333,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Yaklaşan %lld online randevu iptal edilecek"
+                  "value" : "Yaklaşan %lld online randevu iptal edilecek."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Yaklaşan %lld online randevu iptal edilecek"
+                  "value" : "Yaklaşan %lld online randevu iptal edilecek."
                 }
               }
             }

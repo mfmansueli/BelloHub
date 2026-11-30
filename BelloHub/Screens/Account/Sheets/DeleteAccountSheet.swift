@@ -108,7 +108,7 @@ struct DeleteAccountSheet: View {
     /// which a key cannot carry, so both sentences are resolved in her language.
     private func upcomingMessage(count: Int) -> String {
         let visits = LocalizedStringResource(
-            "account.delete.upcoming.title", defaultValue: "\(count) upcoming online visits will be canceled"
+            "account.delete.upcoming.title", defaultValue: "\(count) upcoming online visits will be canceled."
         ).resolved(in: locale)
         let told = LocalizedStringResource("account.delete.upcoming.message").resolved(in: locale)
         return "\(visits)\n\(told)"

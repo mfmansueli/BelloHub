@@ -53,11 +53,11 @@ final class NoticeLevelsReviewUITests: XCTestCase {
             for mode in Self.modes {
                 let app = launch(locale, mode, ["-uiSeed", "onboarded", "-uiUpcomingBookings", "2"])
                 app.openSettingsRow("more.bookingPageRow")
-                waitForScreen(app, 10)
+                waitForScreen(app, leaving: "more.bookingPageRow")
                 save(app, "booking-page-\(mode)-\(locale)")
                 app.goBack()
                 app.tapButton("more.availabilityRow")
-                waitForScreen(app, 5)
+                waitForScreen(app, leaving: "more.availabilityRow")
                 save(app, "availability-\(mode)-\(locale)")
                 app.goBack()
                 app.tapButton("more.accountRow")
@@ -98,8 +98,10 @@ final class NoticeLevelsReviewUITests: XCTestCase {
 
     /// Waits for a screen with no single element to wait on (its list loads), without a fixed sleep: the navigation
     /// bar settles first.
-    private func waitForScreen(_ app: XCUIApplication, _ timeout: TimeInterval) {
-        _ = app.navigationBars.firstMatch.waitToExist(timeout: timeout)
+    /// The pushed screen is in place once the row that opened it is gone: a navigation bar alone already exists
+    /// mid-push, which shot the booking page half slid in.
+    private func waitForScreen(_ app: XCUIApplication, leaving row: String) {
+        _ = app.descendants(matching: .any)[row].firstMatch.waitToVanish(timeout: 10)
     }
 
     private func save(_ app: XCUIApplication, _ name: String) {
