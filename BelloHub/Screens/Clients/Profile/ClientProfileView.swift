@@ -21,7 +21,7 @@ struct ClientProfileView: View {
     /// Presents an agenda sheet (a message, a new booking).
     let onAgendaSheet: (AgendaSheet) -> Void
 
-    @State private var viewModel: ClientProfileViewModel
+    @State var viewModel: ClientProfileViewModel
     @State private var comparing: ComparedPhotos?
     @State private var viewingPhotos: PhotoViewerRequest?
     @State private var fillingField: ClientFieldRows.Row?
@@ -34,7 +34,11 @@ struct ClientProfileView: View {
     @Environment(\.photoProcessing) private var photoProcessing
     /// Whether she has a booking link, for "Send your booking link"; nil in previews.
     @Environment(BookingSetupService.self) private var bookingSetup: BookingSetupService?
-    @Environment(\.locale) private var locale
+    /// Her form links and the answers not reviewed yet (FORMS-B/C); nil in previews.
+    @Environment(FormLinkService.self) var formLinkService: FormLinkService?
+    /// Her forms' versions, to read each answer against its own (FORMS-C); nil in previews.
+    @Environment(FormsService.self) var formsService: FormsService?
+    @Environment(\.locale) var locale
     @Environment(\.dismiss) private var dismiss
 
     init(
@@ -63,6 +67,7 @@ struct ClientProfileView: View {
                 }
             }
             .task { viewModel.startListening() }
+            .onChange(of: newResponseIDs) { viewModel.refresh() }
             .belloSheet(item: $comparing) { pair in
                 PhotoCompareSheet(first: pair.first, second: pair.second, formatters: formatters,
                                   load: viewModel.fullPhoto(for:))
@@ -134,7 +139,8 @@ struct ClientProfileView: View {
                     canMessage: viewModel.canMessage, onCall: viewModel.call,
                     onMessage: { onAgendaSheet(.clientMessage(.init(clientID: client.id, kind: .general))) },
                     onEdit: { onOpen(.edit(clientID: client.id)) },
-                    visits: snapshot.habits.visits, formatters: formatters, link: formLinks.first, onOpenLink: nil
+                    visits: snapshot.habits.visits, formatters: formatters, link: formLinks.first,
+                    onOpenLink: formLinks.first.map { link in { openLink(link.id) } }
                 )
                 let important = ImportantToKnow(client, fields: importantFields)
                 if !important.isEmpty {
@@ -223,7 +229,8 @@ struct ClientProfileView: View {
         case .history:
             RecordTimelineSection(
                 items: viewModel.timelineItems(
-                    messages: mailbox?.messages ?? [], imports: mailbox?.imports ?? [], links: formLinks
+                    messages: mailbox?.messages ?? [], imports: mailbox?.imports ?? [], answers: formAnswers,
+                    links: formLinks
                 ),
                 changes: viewModel.changes, unlinkedPhotos: viewModel.timeline.unlinkedPhotos,
                 filter: Binding(get: { viewModel.timelineFilter }, set: { viewModel.chooseFilter($0) }),
@@ -255,9 +262,10 @@ struct ClientProfileView: View {
                     clientID: clientID, repository: vault.repository, records: vault.repository, profile: profile,
                     photos: photoProcessing, locale: locale, toasts: toasts
                 ),
-                newFormIDs: newFormIDs, links: formLinks,
+                newFormIDs: newFormIDs, links: formLinks, answers: formAnswers,
                 onOpenForm: { openHealthForm($0) }, onSendForm: sendForm,
-                onExport: { onRecordSheet(.exportRecord(clientID: clientID)) }, onChange: viewModel.refresh
+                onExport: { onRecordSheet(.exportRecord(clientID: clientID)) }, onOpenLink: openLink,
+                onOpenAnswer: openAnswer, onChange: viewModel.refresh
             )
         }
     }
@@ -284,7 +292,7 @@ struct ClientProfileView: View {
 
 // MARK: - News and History (D128)
 
-private extension ClientProfileView {
+extension ClientProfileView {
     /// Her client fields marked for "Important to know", as text (D128, MORE-1's showsInImportant).
     var importantFields: [ImportantToKnow.FieldEntry] {
         viewModel.importantFields.map { field in
@@ -302,9 +310,6 @@ private extension ClientProfileView {
         Set((mailbox?.imports ?? []).filter { $0.clientID == viewModel.clientID }.map(\.formID))
     }
 
-    /// FORMS-B fills this with the links sent to her; until then there are none and nothing shows.
-    var formLinks: [ClientFormLinkStatus] { [] }
-
     /// One new thing opens it; several open History with the new ones first.
     func openNews(_ line: ClientNews.Line) {
         switch line {
@@ -317,7 +322,7 @@ private extension ClientProfileView {
         switch target {
         case .mailboxItem(let id): openMailboxItem(id)
         case .healthForm(_, let formID): openHealthForm(formID)
-        case .formAnswer: viewModel.showNewFirst()
+        case .formAnswer(let id): openAnswer(id)
         }
     }
 
@@ -342,8 +347,8 @@ private extension ClientProfileView {
             openVisit: openVisit, openRecord: { onRecord(.visit(recordID: $0)) },
             fillPending: { onVisitFlow(viewModel.pendingRecordRequest(for: $0)) },
             openIncident: { onRecordSheet(.incidentDetail(clientID: clientID, incidentID: $0.id)) },
-            openMailboxItem: openMailboxItem, openHealthForm: openHealthForm,
-            organizePhotos: { onRecordSheet(.organizePhotos(clientID: clientID)) }
+            openMailboxItem: openMailboxItem, openHealthForm: openHealthForm, openAnswer: openAnswer,
+            openLink: openLink, organizePhotos: { onRecordSheet(.organizePhotos(clientID: clientID)) }
         )
     }
 }

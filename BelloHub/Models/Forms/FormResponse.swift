@@ -26,10 +26,18 @@ struct FormResponse: Identifiable, Hashable, Codable, Sendable {
     /// When she reviewed it (FORMS-C). Nil means new: the record shows it under "Para ver" and the timeline says
     /// "Nova resposta".
     var reviewedAt: Date?
+    /// Her note on this answer (FORMS-C). Only she sees it; sealed with the answers.
+    var note: String?
+    /// What she decided when she reviewed it: keep it in the history only, or update a record field from it.
+    var decision: FormReviewDecision?
+    /// The record fields she updated from this answer, each with what it said before: the trail of the change
+    /// ("What changed in your records" reads it). Sealed: it holds what the client's record says.
+    var fieldUpdates: [FormFieldUpdate]?
 
     init(
         id: UUID = UUID(), clientID: UUID, formID: UUID, version: Int, answers: [FormAnswer], linkID: UUID?,
-        sourceItemID: String, localeID: String? = nil, submittedAt: Date, receivedAt: Date, reviewedAt: Date? = nil
+        sourceItemID: String, localeID: String? = nil, submittedAt: Date, receivedAt: Date, reviewedAt: Date? = nil,
+        note: String? = nil, decision: FormReviewDecision? = nil, fieldUpdates: [FormFieldUpdate]? = nil
     ) {
         self.id = id
         self.clientID = clientID
@@ -42,6 +50,9 @@ struct FormResponse: Identifiable, Hashable, Codable, Sendable {
         self.submittedAt = submittedAt
         self.receivedAt = receivedAt
         self.reviewedAt = reviewedAt
+        self.note = note
+        self.decision = decision
+        self.fieldUpdates = fieldUpdates
     }
 
     var isNew: Bool { reviewedAt == nil }
