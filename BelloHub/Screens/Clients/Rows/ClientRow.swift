@@ -36,7 +36,7 @@ struct ClientRow: View {
     @ViewBuilder
     private var newsBadge: some View {
         if let kind = ClientNewsItem.Kind.allCases.first(where: entry.news.contains) {
-            badgeLabel(Text(Self.newsTitle(kind)), color: Palette.roseDeepText, dot: Palette.coral)
+            badgeLabel(Text(Self.newsTitle(kind)), color: Palette.roseDeepText, dot: Palette.coralText)
         }
     }
 

@@ -3,9 +3,9 @@
 //  BelloHubTests
 //
 
+@testable import BelloHub
 import Foundation
 import Testing
-@testable import BelloHub
 
 @Suite("Client field entries")
 struct ClientFieldEntriesTests {

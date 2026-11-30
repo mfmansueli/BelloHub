@@ -7,7 +7,8 @@ import Foundation
 
 /// A client of the professional (docs/05-DATA-MODEL.md). Lives only in the vault (iPhone and her iCloud). The names,
 /// phone and dates are stored in the clear so lists, search and notifications work; `importantNote`, `allergies`,
-/// `sensitivities`, `preferences`, `recurringRequests`, `stopReason` and `fieldEntries` are encrypted by the repository.
+/// `sensitivities`, `preferences`, `recurringRequests`, `stopReason` and `fieldEntries` are encrypted by the
+/// repository.
 struct Client: Identifiable, Hashable, Codable, Sendable {
     let id: UUID
     var name: String

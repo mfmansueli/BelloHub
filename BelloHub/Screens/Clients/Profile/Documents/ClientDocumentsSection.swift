@@ -135,7 +135,8 @@ struct ClientDocumentsSection: View {
         ListCard(dividerInset: Spacing.md) {
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text("clientRecord.documents.photos").font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                Text(hasPhotoConsent ? "clientRecord.documents.sharing.consented" : "clientRecord.documents.sharing.private")
+                Text(hasPhotoConsent
+                     ? "clientRecord.documents.sharing.consented" : "clientRecord.documents.sharing.private")
                     .font(Typography.meta).foregroundStyle(Palette.ink2)
                     .fixedSize(horizontal: false, vertical: true)
                 Text(verbatim: photoCounts)

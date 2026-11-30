@@ -6,7 +6,8 @@
 import Foundation
 
 /// One of her forms sent to this client by link and not answered yet (D128): what the hero's link chip, History and
-/// Documents say ("<form> · link created / shared"). FORMS-B owns the links and fills these; the record only shows them.
+/// Documents say ("<form> · link created / shared"). FORMS-B owns the links and fills these; the record only shows
+/// them.
 struct ClientFormLinkStatus: Identifiable, Hashable, Sendable {
     let id: String
     /// The form's title, as she wrote it.

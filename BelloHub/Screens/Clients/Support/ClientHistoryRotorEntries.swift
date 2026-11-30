@@ -58,7 +58,8 @@ enum ClientHistoryRotorEntries {
                 ? LocalizedStringResource("clientRecord.timeline.toReview").resolved(in: locale) : nil
             return [formatters.recentDate(answer.at, now: now), answer.formTitle, review]
         case .formLink(let link):
-            let state: LocalizedStringResource = link.isShared ? "clientRecord.link.shared" : "clientRecord.link.created"
+            let state: LocalizedStringResource = link.isShared
+                ? "clientRecord.link.shared" : "clientRecord.link.created"
             return [link.formTitle, state.resolved(in: locale)]
         }
     }

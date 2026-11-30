@@ -268,74 +268,9 @@ struct ClientProfileView: View {
         onRecord(.visit(recordID: visit.id))
     }
 
-    /// Her client fields marked for "Important to know", as text (D128, MORE-1's showsInImportant).
-    private var importantFields: [ImportantToKnow.FieldEntry] {
-        viewModel.importantFields.map { field in
-            ImportantToKnow.FieldEntry(
-                label: field.label, value: RecordEntryText.text(field.entry, formatters: formatters, locale: locale)
-            )
-        }
-    }
-
-    // MARK: - News (D128)
-
-    private var news: [ClientNewsItem] {
-        viewModel.news(messages: mailbox?.messages ?? [], imports: mailbox?.imports ?? [])
-    }
-
-    private var newFormIDs: Set<UUID> {
-        Set((mailbox?.imports ?? []).filter { $0.clientID == viewModel.clientID }.map(\.formID))
-    }
-
-    /// FORMS-B fills this with the links sent to her; until then there are none and nothing shows.
-    private var formLinks: [ClientFormLinkStatus] { [] }
-
-    /// One new thing opens it; several open History with the new ones first.
-    private func openNews(_ line: ClientNews.Line) {
-        switch line {
-        case .one(let item): open(item.target)
-        case .several: viewModel.showNewFirst()
-        }
-    }
-
-    private func open(_ target: ClientNewsItem.Target) {
-        switch target {
-        case .mailboxItem(let id): openMailboxItem(id)
-        case .healthForm(_, let formID): openHealthForm(formID)
-        case .formAnswer: viewModel.showNewFirst()
-        }
-    }
-
-    /// A check-in still in Alerts: its card there, where she keeps or deletes it.
-    private func openMailboxItem(_ id: String) {
-        navigation?.open(NotificationDestination(tab: .alerts, screen: .alertsFocus(.mailboxItem(id: id))))
-    }
-
-    /// A health form's answers; opening one that just arrived is looking at it, so it leaves "Para ver".
-    private func openHealthForm(_ formID: UUID) {
-        for item in (mailbox?.imports ?? []) where item.formID == formID { mailbox?.markImportSeen(id: item.id) }
-        onOpen(.health(clientID: viewModel.clientID, formID: formID))
-    }
-
-    /// "Send form": the health form today; FORMS-B/C turn this one hook into the form picker.
-    private func sendForm() {
-        onAgendaSheet(.clientMessage(.init(clientID: viewModel.clientID, kind: .healthForm(appointmentID: nil))))
-    }
-
-    private func timelineActions(clientID: UUID) -> RecordTimelineActions {
-        RecordTimelineActions(
-            openVisit: openVisit, openRecord: { onRecord(.visit(recordID: $0)) },
-            fillPending: { onVisitFlow(viewModel.pendingRecordRequest(for: $0)) },
-            openIncident: { onRecordSheet(.incidentDetail(clientID: clientID, incidentID: $0.id)) },
-            openMailboxItem: openMailboxItem, openHealthForm: openHealthForm,
-            organizePhotos: { onRecordSheet(.organizePhotos(clientID: clientID)) }
-        )
-    }
-
     private var fieldSaveFailed: Binding<Bool> {
         Binding(get: { viewModel.fieldSaveFailed }, set: { if !$0 { viewModel.dismissFieldSaveFailure() } })
     }
-
 
     private var callFailed: Binding<Bool> {
         Binding(get: { viewModel.callFailed }, set: { if !$0 { viewModel.dismissCallFailure() } })
@@ -344,6 +279,72 @@ struct ClientProfileView: View {
     private var formatters: Formatters {
         let timeZone = profile.profile.flatMap { TimeZone(identifier: $0.timeZoneID) } ?? .current
         return Formatters(locale: locale, timeZone: timeZone, currencyCode: profile.profile?.currencyCode ?? "USD")
+    }
+}
+
+// MARK: - News and History (D128)
+
+private extension ClientProfileView {
+    /// Her client fields marked for "Important to know", as text (D128, MORE-1's showsInImportant).
+    var importantFields: [ImportantToKnow.FieldEntry] {
+        viewModel.importantFields.map { field in
+            ImportantToKnow.FieldEntry(
+                label: field.label, value: RecordEntryText.text(field.entry, formatters: formatters, locale: locale)
+            )
+        }
+    }
+
+    var news: [ClientNewsItem] {
+        viewModel.news(messages: mailbox?.messages ?? [], imports: mailbox?.imports ?? [])
+    }
+
+    var newFormIDs: Set<UUID> {
+        Set((mailbox?.imports ?? []).filter { $0.clientID == viewModel.clientID }.map(\.formID))
+    }
+
+    /// FORMS-B fills this with the links sent to her; until then there are none and nothing shows.
+    var formLinks: [ClientFormLinkStatus] { [] }
+
+    /// One new thing opens it; several open History with the new ones first.
+    func openNews(_ line: ClientNews.Line) {
+        switch line {
+        case .one(let item): open(item.target)
+        case .several: viewModel.showNewFirst()
+        }
+    }
+
+    func open(_ target: ClientNewsItem.Target) {
+        switch target {
+        case .mailboxItem(let id): openMailboxItem(id)
+        case .healthForm(_, let formID): openHealthForm(formID)
+        case .formAnswer: viewModel.showNewFirst()
+        }
+    }
+
+    /// A check-in still in Alerts: its card there, where she keeps or deletes it.
+    func openMailboxItem(_ id: String) {
+        navigation?.open(NotificationDestination(tab: .alerts, screen: .alertsFocus(.mailboxItem(id: id))))
+    }
+
+    /// A health form's answers; opening one that just arrived is looking at it, so it leaves "Para ver".
+    func openHealthForm(_ formID: UUID) {
+        for item in (mailbox?.imports ?? []) where item.formID == formID { mailbox?.markImportSeen(id: item.id) }
+        onOpen(.health(clientID: viewModel.clientID, formID: formID))
+    }
+
+    /// "Send form": the health form today; FORMS-B/C turn this one hook into the form picker.
+    func sendForm() {
+        onAgendaSheet(.clientMessage(.init(clientID: viewModel.clientID, kind: .healthForm(appointmentID: nil))))
+    }
+
+    func timelineActions(clientID: UUID) -> RecordTimelineActions {
+        RecordTimelineActions(
+            openVisit: openVisit, openRecord: { onRecord(.visit(recordID: $0)) },
+            fillPending: { onVisitFlow(viewModel.pendingRecordRequest(for: $0)) },
+            openIncident: { onRecordSheet(.incidentDetail(clientID: clientID, incidentID: $0.id)) },
+            openMailboxItem: openMailboxItem, openHealthForm: openHealthForm,
+            organizePhotos: { onRecordSheet(.organizePhotos(clientID: clientID)) }
+        )
     }
 }
 

@@ -31,7 +31,9 @@ func makeVisitSummary(
     performedAt: Date, fields: [String: String] = [:], state: VisitRecordState = .locked,
     photos: [Photo] = []
 ) -> VisitSummary {
-    var record = TreatmentRecord(clientID: UUID(), serviceName: "Glow", createdAt: performedAt, performedAt: performedAt)
+    var record = TreatmentRecord(
+        clientID: UUID(), serviceName: "Glow", createdAt: performedAt, performedAt: performedAt
+    )
     record.fieldEntries = fields.sorted { $0.key < $1.key }.map {
         RecordFieldEntry(key: $0.key, name: "Name \($0.key)", kind: .text, value: $0.value)
     }
