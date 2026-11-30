@@ -60,8 +60,13 @@ final class HomeVisitUITests: XCTestCase {
             XCTAssertTrue(app.element("appointment.detail").waitToExist(timeout: 10), "the visit did not open")
             let chip = app.staticTexts.matching(identifier: "appointment.homeVisitChip").firstMatch
             XCTAssertTrue(chip.waitToExist(timeout: 5), "\(locale): no Home visit chip")
+            // The day and time sit on their own line above the service and the chips under it (D127), so the long
+            // pt-BR and de chips never share a line with the time.
             let when = app.staticTexts["appointment.when"]
-            XCTAssertGreaterThanOrEqual(when.frame.minY, chip.frame.maxY, "\(locale): the time is not under the chips")
+            let service = app.staticTexts["appointment.service"]
+            XCTAssertTrue(service.waitToExist(timeout: 5), "\(locale): no service title")
+            XCTAssertLessThanOrEqual(when.frame.maxY, service.frame.minY, "\(locale): time not above the service")
+            XCTAssertGreaterThanOrEqual(chip.frame.minY, service.frame.maxY, "\(locale): chips not under the service")
             keepScreenshot(app, named: "home-visit-detail-dark-\(locale)")
             app.scrollToAndTap("appointment.messageButton")
             XCTAssertTrue(app.element("messageClient.form").waitToExist(timeout: 8))

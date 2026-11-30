@@ -36,7 +36,6 @@ struct TreatmentFieldInput: View {
     var alwaysChips = false
 
     @Environment(\.locale) private var locale
-    @State private var isAdding = false
     /// A chip's long-press Rename or Delete (D137), run by the same actions as the pushed list's.
     @State private var editTarget: TreatmentOptionTarget?
     @State private var deleteTarget: TreatmentOptionTarget?
@@ -46,11 +45,6 @@ struct TreatmentFieldInput: View {
     var body: some View {
         content
             .modifier(TreatmentOptionActions(editing: editing, editTarget: $editTarget, deleteTarget: $deleteTarget))
-            .belloSheet(isPresented: $isAdding) {
-                OptionAddSheet(title: addSheetTitle, existing: existingOptions) { name, save in
-                    onAddOption?(name, save)
-                }
-            }
     }
 
     @ViewBuilder
@@ -110,17 +104,17 @@ struct TreatmentFieldInput: View {
         }
     }
 
+    /// The shared chips, so her saved answers get the same long-press Rename and Delete from list as every other
+    /// option chip (D137); the visit form shows every answer as a chip (VISIT-1), so this is where she manages them.
     private var quickAnswerChips: some View {
-        FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm, wrapsLongChildren: true) {
-            ForEach(textSuggestions, id: \.self) { word in
-                let isOn = OptionNameRules.match(word, in: TreatmentAnswerFormat.textLines(value)) != nil
-                Button { isOn ? onRemoveOption?(word) : onAddOption?(word, false) } label: { Text(verbatim: word) }
-                    .buttonStyle(.belloChip(selected: isOn))
-                    .accessibilityAddTraits(isOn ? .isSelected : [])
-                    .accessibilityIdentifier("\(identifier).option.\(word)")
-            }
-            AddOptionChip(identifier: "\(identifier).addOption") { isAdding = true }
-        }
+        let lines = TreatmentAnswerFormat.textLines(value)
+        let isOn = { (word: String) in OptionNameRules.match(word, in: lines) != nil }
+        return OptionChipsPicker(
+            title: Text(verbatim: field.name), options: textSuggestions, isSelected: isOn,
+            identifier: { "\(identifier).option.\($0)" },
+            onTap: { word in isOn(word) ? onRemoveOption?(word) : onAddOption?(word, false) },
+            manage: chipManage, newOption: newOption, showsTitle: false
+        )
     }
 
     /// The list's check marks on the quick answers: a check writes the answer's line, a cleared one takes it out.
