@@ -105,7 +105,73 @@ struct SegmentedChoiceRowTests {
         }
     }
 
+    // MARK: - SEG-2: two rows before a menu
+
+    @Test("The owner's case: Portuguese sections on a 393 pt iPhone take two rows of two, not a menu")
+    func portugueseSectionsTakeTwoRows() throws {
+        let words = Self.wordSets(.ptBR)["record sections"] ?? []
+        let width: CGFloat = 393 - 2 * Spacing.gutter
+        let rendered = try Rendered(words: words, width: width, localization: .ptBR)
+        defer { rendered.close() }
+        #expect(rendered.control == nil, "no system segments for \(words)")
+        #expect(rendered.height > 2 * Spacing.touchTarget, "two rows of 44 pt cells, \(rendered.height) pt")
+    }
+
+    @Test("The four sections never hide in a menu: German, Portuguese and Arabic, default to AX5, SE and Pro Max",
+          arguments: [AppLocalization.de, .ptBR, .ar])
+    func sectionsNeverBecomeAMenu(localization: AppLocalization) {
+        let words = Self.wordSets(localization)["record sections"] ?? []
+        for size in [DynamicTypeSize.large, .xxxLarge, .accessibility1, .accessibility3, .accessibility5] {
+            for screen in [375, 440] as [CGFloat] {
+                let form = chosenForm(words, width: screen - 2 * Spacing.gutter, size: size, localization: localization)
+                #expect(form != .menu, "\(localization.rawValue) \(size) on \(Int(screen)) pt: \(words)")
+            }
+        }
+    }
+
+    @Test("Past AX1 the grid's words hold their size, so AX5 lays out as AX1 (the Large Content Viewer shows them)")
+    func gridTextStopsAtAX1() {
+        let words = Self.wordSets(.ptBR)["record sections"] ?? []
+        let ax1 = gridWidth(words, columns: 2, size: .accessibility1, localization: .ptBR)
+        #expect(gridWidth(words, columns: 2, size: .accessibility5, localization: .ptBR) == ax1)
+        #expect(gridWidth(words, columns: 2, size: .large, localization: .ptBR) < ax1)
+    }
+
     // MARK: - Helpers
+
+    /// The form `SegmentedChoiceRow` takes for these words, as its `ViewThatFits` decides: the first candidate whose
+    /// ideal width fits.
+    private func chosenForm(
+        _ words: [String], width: CGFloat, size: DynamicTypeSize, localization: AppLocalization
+    ) -> SegmentedChoiceForm {
+        let forms = SegmentedChoiceForm.candidates(
+            optionCount: words.count, accessibilitySize: size.isAccessibilitySize
+        )
+        for form in forms {
+            switch form {
+            case .segments where fits(words, in: width): return form
+            case let .grid(columns, _) where gridWidth(words, columns: columns, size: size, localization: localization)
+                <= width: return form
+            case .menu: return form
+            default: continue
+            }
+        }
+        return .menu
+    }
+
+    /// The ideal width of the segment grid with these words, at a text size.
+    private func gridWidth(
+        _ words: [String], columns: Int, size: DynamicTypeSize, localization: AppLocalization
+    ) -> CGFloat {
+        let grid = SegmentGrid(
+            accessibilityTitle: "", selection: .constant(0), options: Array(words.indices), label: { words[$0] },
+            columns: columns, identifier: "test.grid"
+        )
+        .environment(\.dynamicTypeSize, size)
+        .environment(\.locale, localization.locale)
+        return UIHostingController(rootView: grid)
+            .sizeThatFits(in: CGSize(width: CGFloat.infinity, height: CGFloat.infinity)).width
+    }
 
     private func widths(_ words: [String]) -> [CGFloat] {
         words.map { word in
@@ -152,6 +218,8 @@ struct SegmentedChoiceRowTests {
 private struct Rendered {
     let window: UIWindow
     let control: UISegmentedControl?
+    /// The row's height at its width: two rows of cells for the grid, one row for the segments and the menu.
+    let height: CGFloat
 
     init(
         words: [String], width: CGFloat, localization: AppLocalization,
@@ -180,6 +248,7 @@ private struct Rendered {
         host.view.layoutIfNeeded()
         control = Self.segmented(in: host.view)
         control?.layoutIfNeeded()
+        height = host.sizeThatFits(in: CGSize(width: width, height: CGFloat.infinity)).height
     }
 
     func close() {

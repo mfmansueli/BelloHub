@@ -81,7 +81,7 @@ extension XCUIApplication {
 
     /// Switches the client record to one of its sections (0 History, 1 Photos, 2 Information, 3 Documents). Where a
     /// section's word does not fit its segment (a long language, a narrow iPhone, the accessibility sizes) the switch
-    /// is the menu row, so the section is picked by its position in either form (SEG-1).
+    /// takes two rows, or the menu row past that, so the section is picked by its position in any form (SEG-1, SEG-2).
     @MainActor
     func showRecordSection(_ index: Int, file: StaticString = #filePath, line: UInt = #line) {
         chooseSegment("clientRecord.sections", index: index, file: file, line: line)
