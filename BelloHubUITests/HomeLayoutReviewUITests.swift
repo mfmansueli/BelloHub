@@ -5,15 +5,17 @@
 
 import XCTest
 
-/// Not a check: a design-review tool for HOME-2 (D123) that saves screenshots of Home with a next visit, Home on a
-/// clear day and Quick access with iCloud full, in en, pt-BR, de and ar, at the default size and xxxLarge, in light
-/// and dark, on whatever iPhone the run uses (an SE and a Pro Max for the review). It only runs when a folder is
+/// Not a check: a design-review tool for HOME-2 and HOME-3 (D123) that saves screenshots of Home with a next visit,
+/// Home on a clear day and Quick access with iCloud full, in en, pt-BR, de and ar, at the default size and xxxLarge, in
+/// light and dark, on whatever iPhone the run uses (an SE and a Pro Max for the review). It only runs when a folder is
 /// given, so every plan skips it: `TEST_RUNNER_SCREENSHOT_DIR=$PWD/build/screenshots/home2 \`
-/// `scripts/test.sh only BelloHubUITests/HomeLayoutReviewUITests`.
+/// `scripts/test.sh only BelloHubUITests/HomeLayoutReviewUITests`. `TEST_RUNNER_SCREENSHOT_LOCALES=en,pt-BR` and
+/// `TEST_RUNNER_SCREENSHOT_MODES=dark` narrow a run to those languages and appearances.
 @MainActor
 final class HomeLayoutReviewUITests: XCTestCase {
     private var folder = URL(fileURLWithPath: NSTemporaryDirectory(), isDirectory: true)
-    private static let locales = ["en", "pt-BR", "de", "ar"]
+    private static let locales = list("SCREENSHOT_LOCALES") ?? ["en", "pt-BR", "de", "ar"]
+    private static let modes = list("SCREENSHOT_MODES") ?? ["light", "dark"]
 
     override func setUp() async throws {
         continueAfterFailure = true
@@ -27,7 +29,7 @@ final class HomeLayoutReviewUITests: XCTestCase {
     func testHomeAndQuickAccess() {
         for locale in Self.locales {
             for size in ["default", "xxxLarge"] {
-                for mode in ["light", "dark"] {
+                for mode in Self.modes {
                     shoot(locale: locale, size: size, mode: mode)
                 }
             }
@@ -35,6 +37,11 @@ final class HomeLayoutReviewUITests: XCTestCase {
     }
 
     // MARK: - Helpers
+
+    private static func list(_ name: String) -> [String]? {
+        guard let value = ProcessInfo.processInfo.environment[name], !value.isEmpty else { return nil }
+        return value.split(separator: ",").map(String.init)
+    }
 
     /// The screen's width in points names the iPhone in the file name: 375 is an SE, 440 a Pro Max.
     private func shoot(locale: String, size: String, mode: String) {

@@ -10,7 +10,7 @@ import Testing
 /// Home's cards in every snapshot cell (`ComponentSnapshot`): Today with every kind of line (`HomeCountRow` on
 /// `ListRowContent`) and its See all, the booking page offer, the free registrations card and the new clients waiting
 /// card (`HomeHeldClientsCard`, with each market's longest sums), and the next visit (`HomeNextVisitCard`, its two
-/// action tiles in one row, HOME-2), in their states.
+/// actions stacked, HOME-3), in their states.
 @MainActor
 @Suite("Home cards snapshots")
 struct HomeCardsSnapshotTests {
@@ -104,13 +104,6 @@ struct HomeCardsSnapshotTests {
             .state("another day") { context in
                 Self.nextVisitCard(daysFromNow: 3, context)
             }
-            // Not a layout defect (image checked: nothing touches the link): the tile label's hidden measuring copy
-            // under the glass tile reaches the Running late link in Hindi at accessibility3, and the harness reads the
-            // glass's refraction there as drawn words. One cell; any other overlap still fails.
-            .knownIssue(
-                "“शुरू  करने  से  पहले” overlaps “देर हो रही है?",
-                because: "HOME-2: TileLabel's hidden word copy under glass is read as drawn (harness limit)"
-            )
             .sweep()
     }
 
