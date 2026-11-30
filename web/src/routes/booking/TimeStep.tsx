@@ -262,12 +262,14 @@ export function TimeStep({ profile }: { profile: PublicProfile }): JSX.Element |
         {showDeviceWarning ? ` ${t('bk4.zoneDevice')}` : ''}
       </p>
 
+      {/* D125: one notice at the foot; "choose a time first" is about the tap she just made. */}
       {missing ? (
-        <Notice kind="warning" icon="alert" live="assertive" testId="time-missing">
+        <Notice icon="alert" live="assertive" testId="time-missing">
           {t('bk4.pickError')}
         </Notice>
-      ) : null}
-      <ErrorNotice error={holdError} />
+      ) : (
+        <ErrorNotice error={holdError} />
+      )}
 
       <button type="button" class="card list-row" onClick={() => { setWaitlistOpen(true); }} aria-haspopup="dialog" data-testid="waitlist-open">
         <span class="grow">
