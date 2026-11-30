@@ -29,7 +29,7 @@ struct NavigationTitleFitTests {
         "account.delete.title", "addOns.editor.addTitle", "appointmentEdit.title", "addOns.editor.editTitle",
         "avatarFraming.title",
         "appointment.title", "availability.breakSheet.addTitle", "availability.breakSheet.editTitle",
-        "availability.dayOffSheet.addTitle", "availability.dayOffSheet.editTitle", "beforeYouStart.title",
+        "availability.dayOffSheet.addTitle", "availability.dayOffSheet.editTitle",
         "blockTime.title", "blockTime.edit.title", "blockList.title", "bookingRequest.suggest.title",
         "bookingRequest.title", "bookingSettings.pauseSheet.title", "bookingSettings.title",
         "cancelAppointment.title", "cancelPolicy.title", "workplace.title", "workplace.where.title",

@@ -8,7 +8,7 @@ import Observation
 
 /// State and actions of the visit's detail (3.2). It watches the calendar for this visit and rebuilds the screen when
 /// it changes (a sheet cancelled it, the client confirmed), and reads what the vault says about the client for the
-/// checklist. Every change goes through `AppointmentService`; "Mark completed" is the only one it makes itself, the
+/// checklist. Every change goes through `AppointmentService`; "Mark as completed" is the only one it makes itself, the
 /// others open their sheets.
 @MainActor
 @Observable
@@ -30,7 +30,7 @@ final class AppointmentViewModel {
     private(set) var record: TreatmentRecord?
     /// The client's latest finalized visit before this appointment, for the summary card.
     private(set) var previousVisit: VisitSummary?
-    /// "Mark completed" worked and the visit has no record yet: the screen offers "Register now" or "Later".
+    /// "Mark as completed" worked and the visit has no record yet: the screen offers "Register now" or "Later".
     var offersToRegister = false
     private var thumbnails: [UUID: Data] = [:]
 
@@ -84,6 +84,11 @@ final class AppointmentViewModel {
               let data = try? await repository.photoThumbnail(id: photo.id) else { return nil }
         thumbnails[photo.id] = data
         return data
+    }
+
+    /// "Remember today": the note she left for this visit on the client's last one.
+    var rememberToday: String? {
+        AppointmentRecords(record: record, previousVisit: previousVisit).rememberToday
     }
 
     var reminder: AppointmentReminder {

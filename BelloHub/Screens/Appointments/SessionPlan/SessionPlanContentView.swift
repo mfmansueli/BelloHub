@@ -101,25 +101,17 @@ struct SessionPlanContentView: View {
     @ViewBuilder
     private var statusNotice: some View {
         switch viewModel.status {
+        // Level 2 (D125): a state with one step, not urgent; the explanation is the row's hint.
         case .finished, .stopped:
-            VStack(alignment: .leading, spacing: Spacing.sm) {
-                InlineNotice(style: .info, title: endedTitle, message: Text("sessionPlan.ended.message"))
-                Button { viewModel.resume() } label: { Text("sessionPlan.resume") }
-                    .buttonStyle(.belloSecondary)
-                    .accessibilityIdentifier("sessionPlan.resumeButton")
-            }
-            .accessibilityElement(children: .contain)
-            .accessibilityIdentifier("sessionPlan.endedNotice")
+            ActionLine(
+                text: endedTitle, actionTitle: Text("sessionPlan.resume"), identifier: "sessionPlan.resumeButton",
+                hint: Text("sessionPlan.ended.message"), action: viewModel.resume
+            )
         case .allDone:
-            VStack(alignment: .leading, spacing: Spacing.sm) {
-                InlineNotice(style: .info, title: "sessionPlan.allDone.title",
-                             message: "sessionPlan.allDone.message")
-                Button { viewModel.end(.finished) } label: { Text("sessionPlan.finish") }
-                    .buttonStyle(.belloSecondary)
-                    .accessibilityIdentifier("sessionPlan.finishButton")
-            }
-            .accessibilityElement(children: .contain)
-            .accessibilityIdentifier("sessionPlan.allDoneNotice")
+            ActionLine(
+                text: Text("sessionPlan.allDone.title"), actionTitle: Text("sessionPlan.finish"),
+                identifier: "sessionPlan.finishButton", hint: Text("sessionPlan.allDone.message")
+            ) { viewModel.end(.finished) }
         case .active, nil:
             EmptyView()
         }

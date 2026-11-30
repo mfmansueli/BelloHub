@@ -22,8 +22,6 @@ enum AgendaSheet: Hashable, Identifiable, Sendable {
     case message(appointmentID: UUID, suggested: BuiltInQuickReply? = nil)
     /// 3.7 NoShowMark.
     case noShowMark(appointmentID: UUID)
-    /// 3.3 BeforeYouStart.
-    case beforeYouStart(appointmentID: UUID)
     /// 2.12 RunningLate.
     case runningLate(appointmentID: UUID)
     /// 6.6 BlockTime.

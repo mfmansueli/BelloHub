@@ -79,7 +79,7 @@
    "تعذّر حفظ “%@” للمرة القادمة. لا يزال في هذه الزيارة."
   ],
   [
-   "beforeYouStart.photoReminder",
+   "appointment.photoReminder",
    "Before you start (3.3): shown when the visit's service has 'Remind me to take before and after photos' switched on in Services (her own reminder). %@ is the service name.",
    "Take the before and after photos. You set this reminder for %@.",
    "Tire as fotos de antes e depois. Você ativou este lembrete para %@.",
