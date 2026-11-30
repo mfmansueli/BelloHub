@@ -256,13 +256,13 @@ Taps from Home / appointment / client: 3 / 2 / 1
 | Compare before and after (`:40-46`) | compare sheet | yes | ✅ | |
 | Photo tile (`VisitPhotosCard.swift:59-64`) | photo viewer | yes | 🔧 cf18835d | Full-size viewer with zoom, who can see it and Share with a consent, also on a locked visit (CLI-09) |
 | Fields card (`VisitFieldsCard.swift`) | read | yes | ✅ | |
-| Incident row (`VisitLinksCard.swift:31-33`) | Incident detail sheet | yes | 🔧 d7eba0d | Opens the note read only, with its follow-up switch, Message and Book a check visit (CLI-14) |
-| "Log a reaction" (`:36-40`, was "Note an incident") | 4.9 tied to this visit | yes | ✅ | |
+| "After the visit": reaction rows (`VisitLinksCard.swift`) | Incident detail sheet | yes | 🔧 VISIT-2 | one list card as in the prototype (D140f); opens the note read only, with its follow-up switch, Message and Book a check visit (CLI-14, d7eba0d) |
+| "+ Log a reaction" (the card's add row, was a secondary button and "No reaction logged") | 4.9 tied to this visit | yes | 🔧 VISIT-2 | `AddRowLabel`, like every list's add row |
 | Document row (`:57-77`) | nothing | no | 🟡 | The signed paper of this visit cannot be opened from here |
 | Complete information (`:143-149`, `:237-243`) | the form (draft/open) or a logged correction (locked) | yes | ✅ | |
 | Use as base (`:150-154`) | Reuse sheet → visit form | yes | ✅ | |
 | Menu: Link to an appointment (`:195-200`) | dialog of that day's bookings (🔧 RECORDS-TREATMENT-01, f9afbbf) | yes | ✅ | |
-| Menu: Add correction (locked, `:201-205`) | correction sheet: the kit's before → after, field chips, quick reasons; "Corrected … · reason" under the field (D129i) | yes | 🔧 VISIT-1 | UI tests `testHistoryCorrectsALockedRecordOnlyWithAReason`, `testLockedVisitIsCorrectedNotEdited` |
+| Menu: Add correction (locked, `:201-205`) | correction sheet: the kit's before → after, field chips, quick reasons, the required reason prompted "Why it changed" (was "Optional: …", VISIT-2 item 10); "Corrected … · reason" under the field (D129i) | yes | 🔧 VISIT-1, VISIT-2 | UI tests `testHistoryCorrectsALockedRecordOnlyWithAReason`, `testLockedVisitIsCorrectedNotEdited` |
 | Change history (`:166-185`) | disclosure | yes | ✅ | |
 | (missing) Open the linked appointment, "Book return", "Message about this visit" (aftercare) | - | - | 💡 | The Saved step has Book return (🔧 d7cbba0) but once she leaves it, Visit details has neither; aftercare sending is BUSINESS-SETUP-06 (open) |
 States: loading ✅ · error Try again ✅ · missing "It may have been deleted with the client's data. Go back to the record." text only ✅ · action error notice ✅.

@@ -7,9 +7,9 @@ import SwiftUI
 
 /// The sheet that confirms a change to something she already has (D126): ✕ and the title at the top, one intro line,
 /// the flow's own content (a field to type in, chips to pick the field), the before → after block with "Nothing
-/// changes until you confirm", an optional Reason field, and one primary button at the bottom. One scaffold for
-/// updating a field from a client's answer, a correction after 24 h and renaming a saved answer in use, so the three
-/// look and read alike.
+/// changes until you confirm", the Reason field when the change needs one, and one primary button at the bottom.
+/// One scaffold for updating a field from a client's answer, a correction after 24 h and renaming a saved answer in
+/// use, so the three look and read alike.
 ///
 /// Identifiers: `changeConfirm.close`, `changeConfirm.reason`, the primary's own (`confirmIdentifier`), and the
 /// block's `beforeAfter`.
@@ -22,7 +22,8 @@ struct ChangeConfirmSheet<Content: View>: View {
     let before: String?
     /// The new value as it stands now; the block hides while it is empty or the same as `before`.
     let after: String
-    /// The optional reason she gives (a correction); nil hides the field.
+    /// Why it changed, which a correction of a locked record needs (its prompt never says "optional", VISIT-2 item 10);
+    /// nil hides the field.
     var reason: Binding<String>?
     /// Quick reasons under the reason field (a correction: "I typed it wrong", ...); a tap fills the field.
     var reasonChoices: [String] = []
@@ -31,6 +32,9 @@ struct ChangeConfirmSheet<Content: View>: View {
     var isSaving = false
     /// False while the change cannot be saved yet (nothing typed); the block says why by not showing.
     var canConfirm = true
+    /// A short change (a rename): the sheet takes the height of its content (`fitsSheetToContent`) instead of the
+    /// caller's detents.
+    var fitsContent = false
     let onConfirm: () -> Void
     let onClose: () -> Void
     @ViewBuilder var content: Content
@@ -49,7 +53,7 @@ struct ChangeConfirmSheet<Content: View>: View {
                 if changes { preview }
                 if let reason {
                     BelloTextField(
-                        title: "changeConfirm.reason", text: reason, prompt: "changeConfirm.reason.prompt",
+                        title: "changeConfirm.reason", text: reason, prompt: "changeConfirm.reason.why",
                         isSensitive: true, identifier: "changeConfirm.reason"
                     )
                     if !reasonChoices.isEmpty { reasonChips(reason) }
@@ -70,6 +74,7 @@ struct ChangeConfirmSheet<Content: View>: View {
             confirmTitle, identifier: confirmIdentifier, isLoading: isSaving, isEnabled: canConfirm && changes,
             action: onConfirm
         )
+        .fitsSheetToContent(fitsContent)
         .background(Palette.bg)
     }
 

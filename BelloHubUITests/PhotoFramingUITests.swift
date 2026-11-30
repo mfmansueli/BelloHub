@@ -45,7 +45,7 @@ final class PhotoFramingUITests: XCTestCase {
         XCTAssertTrue(app.buttons["treatmentFlow.camera.captureButton"].waitToExist(timeout: 15))
         let toggle = app.switches["treatmentFlow.camera.referenceToggle"]
         XCTAssertTrue(toggle.waitToExist(timeout: 10), "the visit's first photo is offered")
-        // Pinned above the capture button: reachable at once, without scrolling, on every screen size.
+        // First under the frame, above the pinned capture button: reachable at once, without scrolling, at every size.
         XCTAssertTrue(toggle.isHittable, "the switch is on screen without scrolling")
         XCTAssertEqual(toggle.value as? String, "1", "shown by default")
         let slider = app.sliders["treatmentFlow.camera.referenceOpacity"]

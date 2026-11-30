@@ -415,22 +415,6 @@
    "بعد %1$@ · %2$@"
   ],
   [
-   "visitForm.next.markDone.detail",
-   "Register visit form (VISIT-1), addressed to the professional (pt-BR você, pt-PT without você, es/es-MX tú, it tu, fr vous, de du, tr siz, id kamu, hi आप, ar neutral §4.1; nothing agrees in gender with her or the client). (arg: time) Subtitle under \"Mark as done\" on the saved screen: which appointment gets marked done. Same words as visitForm.when.booking, capitalized. Keep %@.",
-   "Appointment at %@",
-   "Agendamento das %@",
-   "Marcação das %@",
-   "Cita de las %@",
-   "Cita de las %@",
-   "Appuntamento delle %@",
-   "Rendez-vous de %@",
-   "Termin um %@",
-   "%@ randevusu",
-   "Janji temu pukul %@",
-   "%@ की अपॉइंटमेंट",
-   "موعد الساعة %@"
-  ],
-  [
    "visitForm.next.remind",
    "Register visit form (VISIT-1), addressed to the professional (pt-BR você, pt-PT without você, es/es-MX tú, it tu, fr vous, de du, tr siz, id kamu, hi आप, ar neutral §4.1; nothing agrees in gender with her or the client). (arg: the client's first name) Row title on the saved screen, shown after a reaction: sets a reminder notification for tomorrow to talk to the client (the lock-screen text itself names no one). The name must not force gender agreement. May wrap to 2 lines. Keep %@.",
    "Remind me tomorrow to talk to %@",

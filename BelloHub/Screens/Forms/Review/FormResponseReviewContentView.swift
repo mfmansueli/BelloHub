@@ -107,7 +107,7 @@ struct FormResponseReviewContentView: View {
                 .accessibilityAddTraits(.isHeader)
             FlowLayout(spacing: Spacing.xs) {
                 if response.isNew {
-                    StatusChip(label: "clientRecord.timeline.toReview", style: StatusPalette.attention)
+                    StatusChip(label: "clientRecord.timeline.toReview", style: StatusPalette.pending)
                 } else {
                     StatusChip(label: "clientRecord.timeline.reviewed", style: StatusPalette.completed)
                 }

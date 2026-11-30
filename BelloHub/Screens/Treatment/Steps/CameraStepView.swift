@@ -6,8 +6,9 @@
 import SwiftUI
 import UIKit
 
-/// 5.8 Camera: the app's own camera, so a photo is saved only in Bello and never in the camera roll. Before, After
-/// or Progress is switched on top (the approved prototype), and the previous photo's day is tagged on the preview.
+/// 5.8 Camera: the app's own camera, so a photo is saved only in Bello and never in the camera roll. It covers the
+/// whole screen, in portrait (VISIT-2 item 31), with the photo's exact 3:4 frame between Before / After / Progress on
+/// top and the controls under it (`CameraFrameLayout`); the previous photo's day is tagged inside the frame.
 /// The permission goes through `PermissionService`; a denied permission gets an explanation and the way to
 /// Settings (and the library stays available on the previous screen). After a shot she reviews it, chooses who can
 /// see it, and retakes or saves. When this client has an earlier photo, it can be laid over the preview as a framing
@@ -50,25 +51,37 @@ struct CameraStepView: View {
     }
 
     var body: some View {
-        content
-            .captureFlash(trigger: shotCount)
-            .background(Palette.bg)
-            .navigationBarTitleDisplayMode(.inline)
-            .navigationTitle(Text(kind.title))
-            .task { await prepare() }
-            .task(id: kind) {
-                let shot = await viewModel.framingReferenceShot(for: kind)
-                reference = shot?.image
-                referenceDay = shot?.takenAt
-                loadedReference = true
-            }
-            // RT-13: back from Settings the permission is read again, so a camera she allowed opens without a relaunch
-            // (when iOS did not restart Bello Hub for the change, which it may do).
-            .onChange(of: scenePhase) { _, phase in
-                guard phase == .active, !isReady else { return }
-                Task { await prepare() }
-            }
-            .onDisappear { camera.stop() }
+        NavigationStack {
+            content
+                .captureFlash(trigger: shotCount)
+                .background(Palette.bg)
+                .navigationBarTitleDisplayMode(.inline)
+                .navigationTitle(Text(kind.title))
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button(role: .close) { dismiss() }
+                            .accessibilityIdentifier("treatmentFlow.camera.closeButton")
+                    }
+                }
+        }
+        .task { await prepare() }
+        .task(id: kind) {
+            let shot = await viewModel.framingReferenceShot(for: kind)
+            reference = shot?.image
+            referenceDay = shot?.takenAt
+            loadedReference = true
+        }
+        // RT-13: back from Settings the permission is read again, so a camera she allowed opens without a relaunch
+        // (when iOS did not restart Bello Hub for the change, which it may do).
+        .onChange(of: scenePhase) { _, phase in
+            guard phase == .active, !isReady else { return }
+            Task { await prepare() }
+        }
+        .onAppear { OrientationLock.shared.lockPortrait() }
+        .onDisappear {
+            camera.stop()
+            OrientationLock.shared.unlock()
+        }
     }
 
     @ViewBuilder
@@ -88,84 +101,82 @@ struct CameraStepView: View {
 
     // MARK: - Live
 
-    /// The preview and the note scroll above a pinned bar: at the largest text sizes in German the note and the button
-    /// need more height than the 3:4 preview leaves on a screen that does not scroll.
     private var live: some View {
-        ScrollView {
-            VStack(spacing: Spacing.md) {
-                SegmentedChoiceRow(
-                    title: "treatmentFlow.photos.kind", selection: $kind, options: PhotoKind.allCases,
-                    label: { $0.title.resolved(in: locale) }, identifier: "treatmentFlow.camera.kindPicker",
-                    titleStyle: .menuOnly
-                )
-                .padding(.horizontal, Spacing.gutter)
-                ZStack(alignment: .topLeading) {
-                    CameraPreview(camera: camera)
-                    // The reference fades in and out with the switch (0.28 s; a short crossfade with Reduce Motion).
-                    if showsReference, let reference {
-                        DataImage(data: reference).opacity(referenceOpacity)
-                            .allowsHitTesting(false).accessibilityHidden(true)
-                            .transition(.opacity)
-                        FramingGuides().allowsHitTesting(false).transition(.opacity)
-                    }
-                    if loadedReference {
-                        CameraReferenceTag(day: referenceDay.map(viewModel.formatters.dayMonth)).padding(Spacing.sm)
-                    }
-                }
-                .aspectRatio(3 / 4, contentMode: .fit)
-                .clipShape(RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
-                .padding(.horizontal, Spacing.gutter)
-                .accessibilityLabel(Text("treatmentFlow.camera.preview"))
-                .accessibilityIdentifier("treatmentFlow.camera.preview")
-                Text("treatmentFlow.camera.private").font(Typography.meta).foregroundStyle(Palette.ink2)
-                    .multilineTextAlignment(.center).padding(.horizontal, Spacing.gutter)
-                if reference != nil, showsReference {
-                    Text("treatmentFlow.camera.reference.guide").font(Typography.footnote).foregroundStyle(Palette.ink2)
-                        .multilineTextAlignment(.center).padding(.horizontal, Spacing.gutter)
+        CameraFrameLayout {
+            SegmentedChoiceRow(
+                title: "treatmentFlow.photos.kind", selection: $kind, options: PhotoKind.allCases,
+                label: { $0.title.resolved(in: locale) }, identifier: "treatmentFlow.camera.kindPicker",
+                titleStyle: .menuOnly
+            )
+            .padding(.horizontal, Spacing.gutter)
+        } frame: {
+            ZStack(alignment: .topLeading) {
+                CameraPreview(camera: camera)
+                // The reference fades in and out with the switch (0.28 s; a short crossfade with Reduce Motion).
+                if showsReference, let reference {
+                    DataImage(data: reference).opacity(referenceOpacity)
+                        .allowsHitTesting(false).accessibilityHidden(true)
                         .transition(.opacity)
+                    FramingGuides().allowsHitTesting(false).transition(.opacity)
+                }
+                if loadedReference {
+                    CameraReferenceTag(day: referenceDay.map(viewModel.formatters.dayMonth)).padding(Spacing.sm)
                 }
             }
-            .animation(MotionChange.animation(.fade, policy: motion), value: showsReference)
-            .padding(.vertical, Spacing.md)
-        }
-        .scrollBounceBehavior(.basedOnSize)
-        .safeAreaInset(edge: .bottom) { controls }
-    }
-
-    private var controls: some View {
-        FlowBottomBar {
-            if reference != nil { referenceControls }
-            HStack(spacing: Spacing.md) {
-                if camera.supportsFlash {
-                    // The glove size on the label itself: a frame outside the toggle drew space that did not answer
-                    // (F2-13, a 16 x 22 pt target).
-                    Toggle(isOn: $flashOn) {
-                        Image(icon: .bolt)
-                            .font(Typography.bodyStrong)
-                            .frame(minWidth: Spacing.gloveTarget, minHeight: Spacing.gloveTarget)
-                            .contentShape(Rectangle())
-                    }
-                    .toggleStyle(.button)
-                    .accessibilityLabel(Text("treatmentFlow.camera.flash"))
-                    .accessibilityShowsLargeContentViewer {
-                        Label { Text("treatmentFlow.camera.flash") } icon: { Image(icon: .bolt) }
-                    }
-                    .accessibilityIdentifier("treatmentFlow.camera.flashToggle")
-                    .onChange(of: flashOn) { _, new in camera.setFlash(new) }
-                }
-            }
-            Button { Task { await take() } } label: { Text("treatmentFlow.camera.capture") }
-                .buttonStyle(.belloPrimary)
-                .buttonLoading(isTaking)
-                .disabled(!isReady)
-                .accessibilityIdentifier("treatmentFlow.camera.captureButton")
+            .accessibilityElement(children: .contain)
+            .accessibilityLabel(Text("treatmentFlow.camera.preview"))
+            .accessibilityIdentifier("treatmentFlow.camera.preview")
+        } controls: {
+            controls
+        } actions: {
+            shutter
         }
         .animation(MotionChange.animation(.fade, policy: motion), value: showsReference)
     }
 
-    /// "Show previous photo" and how strongly it shows, pinned above the capture button. They live in the bar, not in
-    /// the scrolling content: on a 6.1-inch iPhone the 3:4 preview fills the screen and a card under it sat behind the
-    /// bar, out of sight and out of reach. Native switch and slider; the guide stays under the preview.
+    /// Under the frame, the switch, the slider and the flash first (reachable without scrolling at the largest sizes),
+    /// then the reference's guide and what stays private.
+    @ViewBuilder
+    private var controls: some View {
+        if reference != nil { referenceControls }
+        if camera.supportsFlash {
+            // The glove size on the label itself: a frame outside the toggle drew space that did not answer
+            // (F2-13, a 16 x 22 pt target).
+            Toggle(isOn: $flashOn) {
+                Image(icon: .bolt)
+                    .font(Typography.bodyStrong)
+                    .frame(minWidth: Spacing.gloveTarget, minHeight: Spacing.gloveTarget)
+                    .contentShape(Rectangle())
+            }
+            .toggleStyle(.button)
+            .accessibilityLabel(Text("treatmentFlow.camera.flash"))
+            .accessibilityShowsLargeContentViewer {
+                Label { Text("treatmentFlow.camera.flash") } icon: { Image(icon: .bolt) }
+            }
+            .accessibilityIdentifier("treatmentFlow.camera.flashToggle")
+            .onChange(of: flashOn) { _, new in camera.setFlash(new) }
+        }
+        if reference != nil, showsReference {
+            Text("treatmentFlow.camera.reference.guide").font(Typography.footnote).foregroundStyle(Palette.ink2)
+                .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
+                .transition(.opacity)
+        }
+        Text("treatmentFlow.camera.private").font(Typography.meta).foregroundStyle(Palette.ink2)
+            .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
+    }
+
+    /// Pinned under the controls, always on screen.
+    private var shutter: some View {
+        Button { Task { await take() } } label: { Text("treatmentFlow.camera.capture") }
+            .buttonStyle(.belloPrimary)
+            .buttonLoading(isTaking)
+            .disabled(!isReady)
+            .accessibilityIdentifier("treatmentFlow.camera.captureButton")
+    }
+
+    /// "Show previous photo" and how strongly it shows, above the capture button and never over the frame (on a
+    /// 6.1-inch iPhone a card under the old scrolling preview sat behind the bar, out of sight and out of reach).
+    /// Native switch and slider.
     @ViewBuilder
     private var referenceControls: some View {
         Toggle(isOn: $showsReference) {
@@ -196,42 +207,41 @@ struct CameraStepView: View {
 
     // MARK: - Review
 
+    /// The photo in the same frame, then who can see it and Save / Retake together under it (VISIT-2 item 43): at the
+    /// largest text sizes the choices scroll with the buttons instead of sitting behind them.
     private func review(_ data: Data) -> some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: Spacing.lg) {
-                DataImage(data: data)
-                    .aspectRatio(3 / 4, contentMode: .fit)
-                    .clipShape(RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
-                    .accessibilityLabel(Text("treatmentFlow.camera.review"))
-                VStack(alignment: .leading, spacing: Spacing.sm) {
-                    // "Who can see it" as segments (the approved prototype); they give way to the menu row when a word
-                    // would not fit whole (SEG-1).
-                    SegmentedChoiceRow(
-                        title: "treatmentFlow.camera.who", selection: $visibility,
-                        options: viewModel.allowedVisibilities, label: { $0.title.resolved(in: locale) },
-                        identifier: "treatmentFlow.camera.visibilityPicker"
-                    )
-                    if !viewModel.hasPhotoConsent {
-                        Text("treatmentFlow.camera.needsConsent").font(Typography.meta).foregroundStyle(Palette.ink2)
-                    }
+        CameraFrameLayout {
+            EmptyView()
+        } frame: {
+            DataImage(data: data)
+                .accessibilityLabel(Text("treatmentFlow.camera.review"))
+        } controls: {
+            VStack(alignment: .leading, spacing: Spacing.sm) {
+                // "Who can see it" as segments (the approved prototype); they give way to the menu row when a word
+                // would not fit whole (SEG-1).
+                SegmentedChoiceRow(
+                    title: "treatmentFlow.camera.who", selection: $visibility,
+                    options: viewModel.allowedVisibilities, label: { $0.title.resolved(in: locale) },
+                    identifier: "treatmentFlow.camera.visibilityPicker"
+                )
+                if !viewModel.hasPhotoConsent {
+                    Text("treatmentFlow.camera.needsConsent").font(Typography.meta).foregroundStyle(Palette.ink2)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
                 if let failure = viewModel.failure { TreatmentFailureNotice(failure: failure) }
             }
-            .padding(.horizontal, Spacing.gutter)
-            .padding(.vertical, Spacing.md)
+            .frame(maxWidth: .infinity, alignment: .leading)
+        } actions: {
+            Button { Task { await save(data) } } label: { Text("treatmentFlow.camera.save") }
+                .buttonStyle(.belloPrimary)
+                .buttonLoading(viewModel.isProcessingPhoto)
+                .accessibilityIdentifier("treatmentFlow.camera.saveButton")
+            Button { shot = nil; viewModel.failure = nil } label: { Text("treatmentFlow.camera.retake") }
+                .buttonStyle(.belloTertiary)
+                .accessibilityIdentifier("treatmentFlow.camera.retakeButton")
         }
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("treatmentFlow.camera.reviewScreen")
-        .safeAreaInset(edge: .bottom) {
-            FlowBottomBar {
-                Button { Task { await save(data) } } label: { Text("treatmentFlow.camera.save") }
-                    .buttonStyle(.belloPrimary)
-                    .buttonLoading(viewModel.isProcessingPhoto)
-                    .accessibilityIdentifier("treatmentFlow.camera.saveButton")
-                Button { shot = nil; viewModel.failure = nil } label: { Text("treatmentFlow.camera.retake") }
-                    .buttonStyle(.belloTertiary)
-                    .accessibilityIdentifier("treatmentFlow.camera.retakeButton")
-            }
-        }
     }
 
     // MARK: - Unavailable and denied
