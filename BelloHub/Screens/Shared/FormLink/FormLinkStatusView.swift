@@ -27,8 +27,7 @@ struct FormLinkStatusView: View {
                         .font(Typography.footnote).foregroundStyle(Palette.ink2)
                         .accessibilityIdentifier("formLink.footnote")
                     if let message = viewModel.errorMessage {
-                        Text(verbatim: message)
-                            .font(Typography.meta).foregroundStyle(Palette.coralText)
+                        StatusLine(text: Text(verbatim: message), icon: .alert, tone: .attention)
                             .accessibilityIdentifier("formLink.error")
                     }
                 }

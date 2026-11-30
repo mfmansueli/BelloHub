@@ -24,7 +24,8 @@ struct MailboxItem: Identifiable, Hashable, Codable, Sendable {
 
     init(
         id: String, kind: MailboxKind, bookingId: String, formLinkId: String? = nil, keyId: String? = nil,
-        sizeBytes: Int = 0, createdAt: Date, expiresAt: Date? = nil, envelope: SealedEnvelope? = nil, storagePath: String? = nil
+        sizeBytes: Int = 0, createdAt: Date, expiresAt: Date? = nil, envelope: SealedEnvelope? = nil,
+        storagePath: String? = nil
     ) {
         self.id = id
         self.kind = kind

@@ -103,7 +103,8 @@ struct FormSendContentView<NewForm: View>: View {
                 }
                 SectionHeader(title: "formSend.form")
                 choiceList
-                InlineNotice(style: .info, title: "formSend.notice.title", message: "formSend.notice.message")
+                // Level 1 (D125): it only informs, so a line with no box.
+                StatusLine(text: Text("formSend.notice.message"), icon: .lock)
                     .padding(.top, Spacing.lg)
                     .accessibilityIdentifier("formSend.notice")
                 errorLine
@@ -173,8 +174,7 @@ struct FormSendContentView<NewForm: View>: View {
     @ViewBuilder
     private var errorLine: some View {
         if let message = viewModel.errorMessage {
-            Text(verbatim: message)
-                .font(Typography.meta).foregroundStyle(Palette.coralText)
+            StatusLine(text: Text(verbatim: message), icon: .alert, tone: .attention)
                 .padding(.top, Spacing.row)
                 .accessibilityIdentifier("formSend.error")
         }

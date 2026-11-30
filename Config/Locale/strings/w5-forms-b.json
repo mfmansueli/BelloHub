@@ -230,22 +230,6 @@
    "يعود إلى هنا جاهزًا للإرسال"
   ],
   [
-   "formSend.notice.title",
-   "Send form sheet: title of the info notice under the list. The link is for one client only (privacy).",
-   "Individual link",
-   "Link individual",
-   "Link individual",
-   "Enlace individual",
-   "Enlace individual",
-   "Link individuale",
-   "Lien individuel",
-   "Persönlicher Link",
-   "Kişiye özel bağlantı",
-   "Tautan pribadi",
-   "व्यक्तिगत लिंक",
-   "رابط فردي"
-  ],
-  [
    "formSend.notice.message",
    "Send form info notice: the client answers in a web browser; the answers are sealed and open only on her iPhone (privacy; never 'safe' or 'secure' claims beyond this).",
    "The client answers in the browser. The answers open only on your iPhone.",
