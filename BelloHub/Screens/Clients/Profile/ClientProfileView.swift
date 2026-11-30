@@ -121,9 +121,8 @@ struct ClientProfileView: View {
                     onMessage: { onAgendaSheet(.clientMessage(.init(clientID: client.id, kind: .general))) },
                     onEdit: { onOpen(.edit(clientID: client.id)) }
                 )
-                if hasImportantNote(client) {
-                    ImportantNoteCard(note: client.importantNote, allergies: client.allergies,
-                                      sensitivities: client.sensitivities)
+                if !ImportantToKnow(client).isEmpty {
+                    ImportantNoteCard(important: ImportantToKnow(client))
                 }
                 nextStep(snapshot)
                 ClientPlansSection(snapshot: snapshot, formatters: formatters) { plan in
@@ -243,10 +242,6 @@ struct ClientProfileView: View {
 
     private func openVisit(_ visit: VisitSummary) {
         onRecord(.visit(recordID: visit.id))
-    }
-
-    private func hasImportantNote(_ client: Client) -> Bool {
-        client.importantNote != nil || !client.allergies.isEmpty || !client.sensitivities.isEmpty
     }
 
     private var callFailed: Binding<Bool> {

@@ -117,8 +117,8 @@ function CodeStep({ profile, email, onFound }: { profile: PublicProfile; email: 
             {t('bk6.resend')}
           </Button>
         )}
-        {verification.status === 'failed' && codeError === undefined ? <ErrorNotice error={verification.error} /> : null}
-        <ErrorNotice error={failure} />
+        {/* D125: one error at a time; the newest (the search) before the code's. */}
+        <ErrorNotice error={failure ?? (verification.status === 'failed' && codeError === undefined ? verification.error : null)} />
         <Button busy={busy || verification.confirming} disabled={code.length !== 6} type="submit" testId="find">
           {t('bk11.find')}
         </Button>

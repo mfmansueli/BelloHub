@@ -20,8 +20,6 @@ struct TreatmentProductsInput: View {
     var onAdd: ((String, Bool) -> Void)?
     var editing: TreatmentOptionEditing?
 
-    @Environment(\.locale) private var locale
-
     private var items: [String] { TreatmentAnswerFormat.items(value) }
 
     private var options: [String] { TreatmentChoiceLayout.options(suggestions, including: items) }
@@ -30,9 +28,7 @@ struct TreatmentProductsInput: View {
         TreatmentOptionPicker(
             title: title, options: options, selection: .multiple(selection), identifier: idPrefix,
             listPrefix: "\(idPrefix).product", addTitle: "products.new",
-            addSheetTitle: Text(spoken: LocalizedStringResource(
-                "optionAdd.title", defaultValue: "Add to \(title)"
-            ), locale: locale),
+            addSheetTitle: Text(verbatim: title),
             onAdd: onAdd,
             editing: editing,
             count: { count in

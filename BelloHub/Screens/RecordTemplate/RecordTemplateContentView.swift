@@ -334,7 +334,7 @@ extension RecordTemplateContentView {
     private var formsSection: some View {
         Section {
             NavigationLink(value: MoreRoute.formTemplates) {
-                MoreRow(
+                SettingsRow(
                     icon: .document, tint: .peach, title: Text("recordTemplate.forms.title"),
                     subtitle: Text("recordTemplate.forms.subtitle")
                 )

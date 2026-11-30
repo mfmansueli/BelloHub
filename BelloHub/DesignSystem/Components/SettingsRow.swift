@@ -1,13 +1,17 @@
 //
-//  MoreRow.swift
+//  SettingsRow.swift
 //  BelloHub
 //
 
 import SwiftUI
 
-/// One row of a More section: a tinted icon tile, a title, an optional line under it and, for a row that opens a
-/// screen, a chevron. It is the label of a `NavigationLink` or a `Button`; the caller puts the identifier on that.
-struct MoreRow: View {
+/// One row of a settings list (More and every Mais › Clientes screen, D126 "settings-list pattern"): a tinted icon
+/// tile, a title, an optional line under it and, for a row that opens a screen, a chevron. It is the label of a
+/// `NavigationLink` or a `Button`; the caller puts the identifier on that. Promoted from Screens/More (it was
+/// `SettingsRow`). The list's last row is "+ Add …" (`AddRowLabel`), its intro `ScreenIntro`, its sections
+/// `SettingsSection` or a native `Section`, its empty state `EmptyState`, and Edit to reorder the system's
+/// `EditButton`.
+struct SettingsRow: View {
     let icon: Icon
     var tint = IconTile.Tint.rose
     let title: Text

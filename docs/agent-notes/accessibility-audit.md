@@ -26,7 +26,7 @@ First run (en, default size, before fixes): 187 contrast, 20 Dynamic Type, 4 cli
 | **Contrast** (187): body text such as ink `#272522` on white (15:1), `ink2` on cards (6.4:1), the same with Increase Contrast off | XCTest's pixel-sampled contrast check is not usable on this app's text (it flagged pairs far above 4.5:1; screenshot checked). Contrast stays measured exactly by `PaletteContrastTests` and the per-screen contrast tests, light, dark and Increase Contrast, as CLAUDE.md section 5 requires. The audit runs every other type |
 | Onboarding step bar "Step 1 of 6" hit region (4 pt tall) | **Fixed**: `StepProgressBar` speaks through a 44 pt overlay, the bar itself is hidden from VoiceOver |
 | Brand lockup "bello" / "hub" / mark: Dynamic Type unsupported | **Fixed**: the lockup is one element read as an image ("Bello Hub"); its fixed size is the logo's |
-| Privacy "Form key …" subtitle clipped | **Fixed**: `MoreRow` title and subtitle wrap to every line; the key id is no longer wrapped in isolate marks (the audit measures them as extra width; the id is plain ASCII) |
+| Privacy "Form key …" subtitle clipped | **Fixed**: `SettingsRow` title and subtitle wrap to every line; the key id is no longer wrapped in isolate marks (the audit measures them as extra width; the id is plain ASCII) |
 | Toolbar buttons (Save, Edit, Cancel) "partially unsupported" | System Liquid Glass bar caps its own button text; ignored in the audit |
 | Search field / text fields "may be clipped" | They scroll their text horizontally; ignored |
 | Home insight tile numbers "partially unsupported" | Capped at AX2 on purpose (`InsightTile`): a 30 pt figure must fit its tile; the label under it scales fully |
