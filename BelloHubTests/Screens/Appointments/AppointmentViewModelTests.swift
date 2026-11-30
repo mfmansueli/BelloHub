@@ -32,7 +32,9 @@ struct AppointmentViewModelTests {
         #expect(model.visit?.appointment.id == visit.id)
         #expect(model.checklist != nil)
         #expect(model.noShow?.counted == 0)
-        #expect(model.layout?.primary == .beforeYouStart)
+        // Two days ahead nothing leads (D127): the record opens from an hour before.
+        #expect(model.layout?.primary == nil)
+        #expect(model.layout?.quick == [.message, .runningLate])
         #expect(model.reminder == .notSent)
         #expect(!model.showsNoShowHistory)
     }

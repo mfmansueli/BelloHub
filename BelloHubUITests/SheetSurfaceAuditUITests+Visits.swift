@@ -103,12 +103,6 @@ extension SheetSurfaceAuditUITests {
             app.element(withPrefix: "followUps.action.reminder:").tap()
         },
         SheetSurfaceVisit(
-            name: "before-you-start", kind: .sheet, arguments: ["-uiSeed", "onboarded", "-uiHome"],
-            ready: "beforeYouStart.overview"
-        ) { app in
-            app.tapButton("home.next.beforeYouStart")
-        },
-        SheetSurfaceVisit(
             name: "booking-request-paywall", kind: .sheet,
             arguments: [
                 "-uiSeed", "onboarded", "-uiInbox", "newClientHeld", "-uiRegisteredClients", "10", "-uiPlan", "none"
