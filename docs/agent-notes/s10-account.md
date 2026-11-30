@@ -172,7 +172,7 @@ RepositoryWipeContractTests`, `Models/{Export,Vault}/`, seven new fakes in `Fake
   7.10 Help. Navigation tree: More → Preferences {Plan, Notifications, Integrations, Privacy {Recovery key, Export
   all, Legal notice}, Help}, More → Account {Language and region, Delete account sheet {Export all}}, Locked →
   Restore key sheet, New client / Import → Paywall sheet (Plan).
-- Components reused: `SettingsSection`, `ToggleRow`, `ChoiceCard`, `MoreRow`, `ListCard`, `HeroCard`, `InlineNotice`,
+- Components reused: `SettingsSection`, `ToggleRow`, `ChoiceCard`, `SettingsRow`, `ListCard`, `HeroCard`, `InlineNotice`,
   `ErrorNotice`, `FooterNote`, `SuccessSeal`, `Skeleton`. New in this slice (feature-local, not Design System):
   `RegionPresetRow`, `WeekClockCard`, the 12-word grid (three columns up to the default size, two at the larger sizes, one at
   accessibility sizes, no line limit or shrinking, `privacySensitive`,

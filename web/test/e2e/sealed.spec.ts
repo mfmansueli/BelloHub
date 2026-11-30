@@ -163,7 +163,9 @@ test.describe('the health form (Cl-4)', () => {
     await open(page, `/m/${token}/form`);
     await answerIntake(page);
     await page.getByTestId('submit-intake').click();
-    await expect(page.getByTestId('retry-hint')).toBeVisible();
+    // D125: one card says what did not happen ("your answers are still here") and why.
+    await expect(page.getByTestId('error')).toContainText('Your answers are still here');
+    await expect(page.locator('.notice')).toHaveCount(1);
     await expect(page.getByTestId('answer-anythingElse')).toHaveValue(SECRET);
     await page.getByTestId('submit-intake').click();
     await expect(page.getByTestId('sealed-message')).toBeVisible();
@@ -320,7 +322,7 @@ test.describe('her key changed while the page was open (WEB-09)', () => {
       await route.fulfill({ status: 503, contentType: 'application/json', body: unavailable });
     });
     await page.getByTestId('submit-intake').click();
-    await expect(page.getByTestId('retry-hint')).toBeVisible();
+    await expect(page.getByTestId('error')).toContainText('Your answers are still here');
     await expect(page.getByTestId('answer-anythingElse')).toHaveValue(SECRET);
     expect(await mock.inbox(slug)).toHaveLength(0);
     await page.unroute('**/api/getPublicPage');

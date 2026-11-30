@@ -36,7 +36,7 @@ final class BookingPageReviewUITests: XCTestCase {
                     locale: locale,
                     arguments: ["-uiSeed", "onboarded", "-uiOnline", "fake"] + (mode == "dark" ? ["-uiDark"] : [])
                 )
-                app.openMoreRow("more.bookingPageRow")
+                app.openSettingsRow("more.bookingPageRow")
                 let link = app.buttons["bookingSettings.requirements.linkRow"]
                 let notice = app.element("bookingSettings.requirements.pendingNotice")
                 _ = app.scrollUntilExists(notice)

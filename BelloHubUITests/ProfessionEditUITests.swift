@@ -15,7 +15,7 @@ final class ProfessionEditUITests: XCTestCase {
     /// D115: Account, Profession opens the setup's cards; a second profession is saved and shown on the row.
     func testProfessionIsEditedWithTheSetupCards() {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
-        app.openMoreRow("more.accountRow")
+        app.openSettingsRow("more.accountRow")
         let row = app.element("account.professionRow")
         XCTAssertTrue(row.waitToExist(timeout: 5))
         let before = row.label

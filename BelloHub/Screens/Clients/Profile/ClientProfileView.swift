@@ -136,9 +136,8 @@ struct ClientProfileView: View {
                     onEdit: { onOpen(.edit(clientID: client.id)) },
                     visits: snapshot.habits.visits, formatters: formatters, link: formLinks.first, onOpenLink: nil
                 )
-                if hasImportantNote(client) {
-                    ImportantNoteCard(note: client.importantNote, allergies: client.allergies,
-                                      sensitivities: client.sensitivities)
+                if !ImportantToKnow(client).isEmpty {
+                    ImportantNoteCard(important: ImportantToKnow(client))
                 }
                 if let line = ClientNews.line(news) {
                     ClientNewsLine(line: line, formatters: formatters, now: now) { openNews(line) }
@@ -327,9 +326,6 @@ struct ClientProfileView: View {
         Binding(get: { viewModel.fieldSaveFailed }, set: { if !$0 { viewModel.dismissFieldSaveFailure() } })
     }
 
-    private func hasImportantNote(_ client: Client) -> Bool {
-        client.importantNote != nil || !client.allergies.isEmpty || !client.sensitivities.isEmpty
-    }
 
     private var callFailed: Binding<Bool> {
         Binding(get: { viewModel.callFailed }, set: { if !$0 { viewModel.dismissCallFailure() } })

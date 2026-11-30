@@ -49,7 +49,7 @@ final class HeldClientsUITests: XCTestCase {
     func testPlanSaysWhatWaitsUnderNoPlanYet() {
         let app = launchHeld(plan: "none")
         XCTAssertTrue(app.element("home.heldClientsCard").waitToExist(timeout: 10), "the inbox did not sync")
-        app.openMoreRow("more.planRow")
+        app.openSettingsRow("more.planRow")
         let caption = app.element("plan.registrations")
         XCTAssertTrue(caption.waitToExist(timeout: 5), "no caption on Plan's hero")
         XCTAssertTrue(caption.label.contains("2") && caption.label.contains("240"), caption.label)
