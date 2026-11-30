@@ -48,7 +48,7 @@ final class MoreUITests: XCTestCase {
         XCTAssertTrue(app.buttons["more.tagsRow"].waitToExist(timeout: 5))
         XCTAssertTrue(app.buttons["more.tagsRow"].label.contains("2 tags"), app.buttons["more.tagsRow"].label)
         XCTAssertTrue(
-            app.buttons["more.recordFieldsRow"].label.contains("8"), app.buttons["more.recordFieldsRow"].label
+            app.buttons["more.recordFieldsRow"].label.contains("8 at visits"), app.buttons["more.recordFieldsRow"].label
         )
 
         // Tags: add one, rename it, delete it.
@@ -97,7 +97,7 @@ final class MoreUITests: XCTestCase {
         app.navigationBars.buttons.element(boundBy: 0).tap()
         XCTAssertTrue(app.buttons["more.recordFieldsRow"].waitToExist(timeout: 5))
         XCTAssertTrue(
-            app.buttons["more.recordFieldsRow"].label.contains("7"), app.buttons["more.recordFieldsRow"].label
+            app.buttons["more.recordFieldsRow"].label.contains("7 at visits"), app.buttons["more.recordFieldsRow"].label
         )
     }
 
