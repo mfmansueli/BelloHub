@@ -293,6 +293,13 @@ KEY_RULES = [
     # LANG-24 de: the Plan and paywall link row must fit one line; "Nutzungsbedingungen" does not, AGB is the label
     # German buyers expect there (the opened document keeps its title).
     (r"^plan\.legal\.terms$", ("de",), r"^AGB$", True, "LANG-24 de: the Terms link in the Plan row is AGB"),
+    # LANG-27 (translator w5-forms-a; pt-BR per D131 and the approved prototype's words table): Required on a question
+    # agrees with pergunta / pregunta / domanda (feminine); pt-BR says Necessária (the owner's word list: "Necessária"
+    # in place of "Obrigatória"), the others the trade's word; never the masculine Obrigatório / Obligatorio.
+    (r"^(formBuilder\.question|formQuestion|formPreview)\.required$", ("pt-BR",),
+     r"^(?i:necessária)$", True, "LANG-27 pt-BR: Required is Necessária (prototype words table, D131)"),
+    (r"^(formBuilder\.question|formQuestion|formPreview)\.required$", ("pt-PT", "es-MX", "es", "it"),
+     r"^(?i:obrigatória|obligatoria|obbligatoria)$", True, "LANG-27: Required agrees with the question (Obrigatória)"),
 ]
 
 

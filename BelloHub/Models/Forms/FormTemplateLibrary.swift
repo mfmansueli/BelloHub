@@ -34,56 +34,15 @@ struct FormTemplateLibrary: Sendable, Equatable {
 
     // MARK: - Decoding
 
-    private struct Structure: Decodable {
-        struct Indicator: Decodable {
-            let key: String
-            let starts: [Int]
-        }
-        struct Option: Decodable {
-            let key: String
-            let values: [String: Int]?
-        }
-        struct Question: Decodable {
-            let key: String
-            let kind: String
-            let required: Bool?
-            let options: [Option]?
-        }
-        struct Template: Decodable {
-            let key: String
-            let professions: [String]?
-            let scoresPoints: Bool?
-            let indicators: [Indicator]?
-            let questions: [Question]
-        }
-        let templates: [Template]
-    }
-
-    private struct Words: Decodable {
-        struct Question: Decodable {
-            let text: String
-            let options: [String: String]?
-        }
-        struct Template: Decodable {
-            let title: String
-            let details: String?
-            let indicators: [String: String]?
-            let questions: [String: Question]
-        }
-        let localization: String
-        let rangeNames: [String]?
-        let templates: [String: Template]
-    }
-
     /// Builds the library from the structure file and one language's words. A template whose words are missing in
     /// that language is left out rather than shown half in another language; a question kind this version does not
     /// know drops the question, so an old app never asks something it cannot read back.
     static func decode(structure: Data, words: Data) throws -> FormTemplateLibrary {
-        let shape: Structure
-        let text: Words
+        let shape: FormTemplateStructureFile
+        let text: FormTemplateWordsFile
         do {
-            shape = try JSONDecoder().decode(Structure.self, from: structure)
-            text = try JSONDecoder().decode(Words.self, from: words)
+            shape = try JSONDecoder().decode(FormTemplateStructureFile.self, from: structure)
+            text = try JSONDecoder().decode(FormTemplateWordsFile.self, from: words)
         } catch {
             throw LoadError.malformed
         }
@@ -98,7 +57,7 @@ struct FormTemplateLibrary: Sendable, Equatable {
     }
 
     private static func build(
-        _ template: Structure.Template, words: Words.Template, rangeNames: [String]
+        _ template: FormTemplateStructureFile.Template, words: FormTemplateWordsFile.Template, rangeNames: [String]
     ) -> FormTemplate? {
         var indicatorIDs: [String: UUID] = [:]
         let indicators = (template.indicators ?? []).map { indicator in
@@ -136,7 +95,7 @@ struct FormTemplateLibrary: Sendable, Equatable {
 
     /// A yes/no question takes the fixed pair, with the values the file gives "yes" and "no".
     private static func makeQuestion(
-        kind: FormQuestionKind, required: Bool, text: Words.Question,
+        kind: FormQuestionKind, required: Bool, text: FormTemplateWordsFile.Question,
         options: [(key: String, values: [FormOptionValue])]
     ) -> CustomFormQuestion {
         let values = Dictionary(options.map { ($0.key, $0.values) }) { first, _ in first }
@@ -145,7 +104,7 @@ struct FormTemplateLibrary: Sendable, Equatable {
         case .yesNo:
             built = [
                 FormOption(id: FormOption.yesID, text: "", values: values["yes"] ?? []),
-                FormOption(id: FormOption.noID, text: "", values: values["no"] ?? []),
+                FormOption(id: FormOption.noID, text: "", values: values["no"] ?? [])
             ]
         case .singleChoice, .multipleChoice:
             built = options.compactMap { option in

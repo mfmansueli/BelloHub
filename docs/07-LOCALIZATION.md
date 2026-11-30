@@ -439,6 +439,33 @@ the market's own shorter word with the same meaning, never by an abbreviation, a
 `scripts/check-strings.py` fails on pt/es *clientes grátis/gratis/gratuitos*, fr *clients gratuits*, es *se renueva
 solo*, pt *renova sozinho*, an agreeing ring word (`KEY_RULES`), and a de plan.legal.terms other than *AGB*.
 
+**LANG-27 (decided 2026-11-30, translator w5-forms-a): her own forms (D121, D122, D131).** Glossary rows "form
+template", "indicator", "score range", "points", "form response" and "preview".
+- **Required agrees with *question*** wherever the language has gender: pt *Obrigatória* (pergunta), es, es-MX
+  *Obligatoria*, it *Obbligatoria* / *Facoltativa*, fr *Obligatoire* / *Facultative*; lower case after the position in
+  the preview. pt-PT, es and it use the trade's word (Google Forms says it); **pt-BR says *Necessária***, the word of the owner's approved prototype ("As mesmas palavras": *Necessária* in place of *Obrigatória*; D131).
+  checklist.required (*Obrigatório*, agreeing with an item) is the same word and stays. de *Pflicht* / *Optional*.
+- **The range word is regional:** pt-BR *faixa*, pt-PT *intervalo*, es-MX (es-419) *rango*, es (Spain) *tramo*, it
+  *fascia*, fr *tranche*, de *Bereich*, tr *aralık*, id *rentang*, hi *रेंज*, ar *نطاق*. de the indicator is
+  *Kennzahl* (feminine), never *Indikator*. The three template range names stay neutral (D122): *Pontuação baixa*,
+  es-MX *Puntaje bajo*, es *Puntuación baja*, it *Punteggio basso*, fr *Score faible*, de *Niedrige Punktzahl*, tr
+  *Düşük puan*, id *Skor rendah*, hi *कम स्कोर*, ar *نتيجة منخفضة*.
+- **The answer-type chips are short words** (LANG-25): *Uma opção / Várias opções*, *Una opción / Varias opciones*,
+  *Una scelta / Più scelte*, *Choix unique / Choix multiple*, *Eine Option / Mehrere Optionen*, *Tek seçim / Çoklu
+  seçim*, *Satu pilihan / Banyak pilihan*, *एक विकल्प / कई विकल्प*, *اختيار واحد / اختيارات متعددة*; Free text, Number
+  and Yes or no are recordTemplate.kind.*.
+- **The templates speak to the client** with the client address of §4.5 (de *Sie*, fr *vous*, tr *siz*, id *Anda*,
+  pt-PT without *você*, ar neutral by §4.1 also there: *المنتجات المستخدمة صباحًا*, *كم عدد ساعات الجلوس يوميًا؟*), in
+  the professional's own first person, which never takes a gendered form (hi *समझ सकूँ*, never *रही हूँ*). "How many
+  hours do you spend sitting" is said without a participle that agrees with the client (pt *na posição sentada*, es
+  *en posición sentada*, it *in posizione seduta*, fr *en position assise*). en-GB says *SPF*, *infill*, *washing-up*,
+  *make-up* there; es-419 takes es-MX with *protector solar*, *piscina*, *platos*.
+- ar a form response is *رد* (*الردود*) and a question's answer *إجابة*; Arabic counts take the six plural forms, and a
+  number after "up to" or in a range sits after a label (*النقاط: حتى %lld*, *النقاط من %1$lld إلى %2$lld*) so it
+  needs no count agreement.
+
+A `KEY_RULES` rule in scripts/check-strings.py fails on a required word that does not agree with *question* in pt, es and it.
+
 **Toasts: one voice per language (translator w5-t7a, 2026-11-27).** The English pattern of
 docs/agent-notes/w5-t7a.md ("thing + participle", "Couldn't <verb> <object>", "outcome · what happens next") reads like
 this in each language, and every toast of the family follows it:

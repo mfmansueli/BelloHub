@@ -23,7 +23,7 @@ struct PublicFormTests {
         let json = try JSONSerialization.jsonObject(with: data)
         #expect(keys(of: json) == ["formID", "version", "title", "details", "questions",
                                    "id", "text", "kind", "isRequired", "options"])
-        let text = String(decoding: data, as: UTF8.self)
+        let text = String(bytes: data, encoding: .utf8) ?? ""
         for word in ["Total", "R1", "points", "values", "indicator", "ranges", "scoresPoints", "note"] {
             #expect(!text.contains(word), "\(word) reached the public form")
         }
@@ -54,7 +54,7 @@ struct PublicFormTests {
         let answers = makeAnswers([(1, .text("Serum")), (2, choices(3, 4)), (5, .number(7.5))])
         let data = try JSONEncoder().encode(answers)
         #expect(try JSONDecoder().decode([FormAnswer].self, from: data) == answers)
-        let text = String(decoding: data, as: UTF8.self)
+        let text = String(bytes: data, encoding: .utf8) ?? ""
         #expect(text.contains("\"text\":\"Serum\""))
         #expect(text.contains("\"number\":7.5"))
         #expect(!text.contains("_0"))

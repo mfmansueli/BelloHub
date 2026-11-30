@@ -1,0 +1,373 @@
+{
+  "localization": "id",
+  "status": "needs_review",
+  "rangeNames": [
+    "Skor rendah",
+    "Skor sedang",
+    "Skor tinggi"
+  ],
+  "templates": {
+    "skinFollowUp": {
+      "title": "Pemantauan kulit",
+      "details": "Sekitar 2 menit. Jawaban Anda membantu saya menyiapkan kunjungan berikutnya.",
+      "indicators": {
+        "total": "Total"
+      },
+      "questions": {
+        "feel": {
+          "text": "Bagaimana rasa kulit Anda sepanjang hari?",
+          "options": {
+            "comfortable": "Nyaman",
+            "tight": "Agak ketarik",
+            "flaky": "Ketarik dan mengelupas"
+          }
+        },
+        "dryAreas": {
+          "text": "Di bagian mana kulit Anda terasa paling kering?",
+          "options": {
+            "forehead": "Dahi",
+            "cheeks": "Pipi",
+            "mouth": "Sekitar mulut",
+            "nowhere": "Tidak ada"
+          }
+        },
+        "stinging": {
+          "text": "Apakah ada produk yang terasa perih atau membuat kulit Anda merah dalam beberapa minggu terakhir?",
+          "options": {
+            "no": "Tidak",
+            "little": "Sedikit",
+            "lot": "Ya, cukup parah"
+          }
+        },
+        "sunscreen": {
+          "text": "Seberapa sering Anda memakai sunscreen?",
+          "options": {
+            "daily": "Setiap hari",
+            "sometimes": "Beberapa kali seminggu",
+            "rarely": "Hampir tidak pernah"
+          }
+        },
+        "newProduct": {
+          "text": "Apakah Anda mulai memakai produk baru? Produk apa?"
+        }
+      }
+    },
+    "facialAssessment": {
+      "title": "Analisis wajah",
+      "details": "Sebelum sesi pertama, agar saya mengenal kulit Anda dan harapan Anda.",
+      "questions": {
+        "goals": {
+          "text": "Apa yang paling ingin Anda perbaiki?",
+          "options": {
+            "spots": "Flek hitam",
+            "lines": "Garis halus",
+            "oil": "Kulit berminyak",
+            "texture": "Tekstur",
+            "hydration": "Hidrasi"
+          }
+        },
+        "skinType": {
+          "text": "Bagaimana Anda menggambarkan kulit Anda?",
+          "options": {
+            "dry": "Kering",
+            "combination": "Kombinasi",
+            "oily": "Berminyak",
+            "unsure": "Tidak yakin"
+          }
+        },
+        "pastProcedure": {
+          "text": "Apakah Anda pernah melakukan perawatan estetika di wajah?"
+        },
+        "pastDetails": {
+          "text": "Jika pernah, perawatan apa dan kapan?"
+        }
+      }
+    },
+    "homeCare": {
+      "title": "Rutinitas perawatan di rumah",
+      "details": "Agar saya tahu apa yang Anda pakai sehari-hari.",
+      "questions": {
+        "morning": {
+          "text": "Produk apa saja yang Anda pakai di pagi hari?"
+        },
+        "evening": {
+          "text": "Dan di malam hari?"
+        },
+        "sunscreen": {
+          "text": "Apakah Anda memakai sunscreen?",
+          "options": {
+            "daily": "Setiap hari",
+            "sometimes": "Kadang-kadang",
+            "rarely": "Hampir tidak pernah"
+          }
+        },
+        "improve": {
+          "text": "Apa yang ingin Anda perbaiki?",
+          "options": {
+            "spots": "Flek hitam",
+            "oil": "Kulit berminyak",
+            "texture": "Tekstur",
+            "dryness": "Kulit kering"
+          }
+        }
+      }
+    },
+    "hairHistory": {
+      "title": "Riwayat rambut",
+      "details": "Beberapa pertanyaan sebelum kunjungan Anda, agar kita bisa merencanakannya bersama.",
+      "questions": {
+        "chemical": {
+          "text": "Apakah Anda mewarnai atau melakukan perawatan kimia pada rambut dalam 6 bulan terakhir?"
+        },
+        "chemicalDetails": {
+          "text": "Jika ya, apa yang dilakukan?"
+        },
+        "washing": {
+          "text": "Seberapa sering Anda keramas?",
+          "options": {
+            "daily": "Setiap hari",
+            "fewDays": "Setiap 2 atau 3 hari",
+            "weekly": "Seminggu sekali atau kurang"
+          }
+        },
+        "wish": {
+          "text": "Apa yang Anda inginkan kali ini?"
+        }
+      }
+    },
+    "lashFollowUp": {
+      "title": "Pemantauan bulu mata",
+      "details": "Hanya semenit. Ini membantu saya merencanakan refill berikutnya.",
+      "indicators": {
+        "total": "Total"
+      },
+      "questions": {
+        "retention": {
+          "text": "Bagaimana bulu mata Anda setelah minggu pertama?",
+          "options": {
+            "allIn": "Semua masih utuh",
+            "few": "Beberapa rontok",
+            "many": "Banyak yang rontok"
+          }
+        },
+        "wet": {
+          "text": "Apakah bulu mata terkena air dalam 24 jam pertama?"
+        },
+        "sleep": {
+          "text": "Apakah Anda tidur tengkurap?"
+        },
+        "notes": {
+          "text": "Ada hal lain yang ingin Anda sampaikan?"
+        }
+      }
+    },
+    "nailHabits": {
+      "title": "Kebiasaan kuku",
+      "details": "Agar kuku Anda berikutnya lebih awet.",
+      "questions": {
+        "breaking": {
+          "text": "Apakah kuku Anda mudah patah atau mengelupas?",
+          "options": {
+            "never": "Tidak pernah",
+            "sometimes": "Kadang-kadang",
+            "often": "Sering"
+          }
+        },
+        "gloves": {
+          "text": "Apakah Anda memakai sarung tangan saat bersih-bersih atau cuci piring?"
+        },
+        "shape": {
+          "text": "Bentuk apa yang Anda suka?",
+          "options": {
+            "round": "Bulat",
+            "square": "Kotak",
+            "almond": "Almond",
+            "any": "Bebas"
+          }
+        },
+        "notes": {
+          "text": "Ada hal lain yang ingin Anda sampaikan?"
+        }
+      }
+    },
+    "eventBrief": {
+      "title": "Detail acara",
+      "details": "Ceritakan tentang hari Anda, agar semuanya siap tepat waktu.",
+      "questions": {
+        "occasion": {
+          "text": "Acaranya apa?",
+          "options": {
+            "wedding": "Pernikahan",
+            "party": "Pesta",
+            "shoot": "Pemotretan",
+            "other": "Lainnya"
+          }
+        },
+        "time": {
+          "text": "Jam berapa mulainya, dan di mana?"
+        },
+        "look": {
+          "text": "Look seperti apa yang Anda suka?",
+          "options": {
+            "natural": "Natural",
+            "glowy": "Glowing",
+            "matte": "Matte",
+            "eyes": "Mata tegas",
+            "lips": "Bibir tegas"
+          }
+        },
+        "people": {
+          "text": "Berapa orang lain yang perlu dirias?"
+        }
+      }
+    },
+    "healingCheck": {
+      "title": "Cek penyembuhan",
+      "details": "Beberapa hari setelah sesi Anda, agar saya bisa merencanakan touch-up jika perlu.",
+      "indicators": {
+        "total": "Total"
+      },
+      "questions": {
+        "healing": {
+          "text": "Bagaimana proses penyembuhannya?",
+          "options": {
+            "well": "Sembuh dengan baik",
+            "red": "Masih agak merah",
+            "raised": "Bengkak atau timbul"
+          }
+        },
+        "aftercare": {
+          "text": "Apakah Anda mengikuti perawatan yang sudah kita sepakati?",
+          "options": {
+            "yes": "Ya",
+            "partly": "Sebagian",
+            "no": "Tidak"
+          }
+        },
+        "sun": {
+          "text": "Apakah area itu terkena matahari, air laut, atau kolam renang?"
+        },
+        "notes": {
+          "text": "Ada hal lain yang ingin Anda sampaikan?"
+        }
+      }
+    },
+    "styleBrief": {
+      "title": "Gaya Anda",
+      "details": "Agar saya tahu selera Anda sebelum Anda duduk di kursi.",
+      "questions": {
+        "frequency": {
+          "text": "Seberapa sering Anda potong rambut?",
+          "options": {
+            "twoWeeks": "Setiap 2 minggu",
+            "month": "Sebulan sekali",
+            "longer": "Lebih jarang"
+          }
+        },
+        "beard": {
+          "text": "Bagaimana dengan jenggot Anda?",
+          "options": {
+            "full": "Jenggot lebat",
+            "short": "Jenggot pendek",
+            "clean": "Cukur bersih",
+            "none": "Tanpa jenggot"
+          }
+        },
+        "keep": {
+          "text": "Ada yang ingin dipertahankan atau diubah?"
+        }
+      }
+    },
+    "sessionPreferences": {
+      "title": "Preferensi sesi",
+      "details": "Agar sesi Anda sesuai dengan yang Anda suka.",
+      "questions": {
+        "pressure": {
+          "text": "Tekanan seperti apa yang Anda suka?",
+          "options": {
+            "light": "Lembut",
+            "medium": "Sedang",
+            "firm": "Kuat"
+          }
+        },
+        "focus": {
+          "text": "Area mana yang perlu saya fokuskan?",
+          "options": {
+            "neck": "Leher dan bahu",
+            "back": "Punggung",
+            "legs": "Kaki",
+            "feet": "Telapak kaki",
+            "arms": "Lengan dan tangan"
+          }
+        },
+        "avoid": {
+          "text": "Ada area yang sebaiknya saya hindari?"
+        },
+        "sitting": {
+          "text": "Berapa jam sehari Anda duduk?"
+        }
+      }
+    },
+    "visitFeedback": {
+      "title": "Ulasan kunjungan",
+      "details": "Tiga pertanyaan singkat tentang kunjungan terakhir Anda.",
+      "indicators": {
+        "total": "Total"
+      },
+      "questions": {
+        "visit": {
+          "text": "Bagaimana kunjungan Anda?",
+          "options": {
+            "great": "Sangat baik",
+            "good": "Baik",
+            "better": "Bisa lebih baik"
+          }
+        },
+        "onTime": {
+          "text": "Apakah kita mulai tepat waktu?",
+          "options": {
+            "yes": "Ya",
+            "bitLate": "Agak terlambat",
+            "no": "Tidak"
+          }
+        },
+        "recommend": {
+          "text": "Apakah Anda akan merekomendasikan saya ke teman?",
+          "options": {
+            "yes": "Ya",
+            "maybe": "Mungkin",
+            "no": "Tidak"
+          }
+        },
+        "comment": {
+          "text": "Ada yang ingin Anda tambahkan?"
+        }
+      }
+    },
+    "afterVisit": {
+      "title": "Setelah kunjungan Anda",
+      "details": "Ceritakan kabar Anda sejak kunjungan terakhir.",
+      "questions": {
+        "days": {
+          "text": "Bagaimana hari-hari setelah kunjungan Anda?",
+          "options": {
+            "fine": "Semua baik",
+            "sensitive": "Agak sensitif",
+            "bothering": "Ada yang mengganggu"
+          }
+        },
+        "care": {
+          "text": "Apakah Anda mengikuti perawatan yang sudah kita sepakati?",
+          "options": {
+            "yes": "Ya",
+            "partly": "Sebagian",
+            "no": "Tidak"
+          }
+        },
+        "more": {
+          "text": "Ada hal lain yang ingin Anda sampaikan?"
+        }
+      }
+    }
+  }
+}
