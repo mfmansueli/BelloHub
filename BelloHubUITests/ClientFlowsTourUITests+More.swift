@@ -10,7 +10,7 @@ import XCTest
 extension ClientFlowsTourUITests {
     func launchMore(_ row: String, light: Bool = false, extra: [String] = []) -> XCUIApplication {
         let app = launch(["-uiSeed", "onboarded"] + extra, light: light)
-        app.openMoreRow(row)
+        app.openSettingsRow(row)
         return app
     }
 
