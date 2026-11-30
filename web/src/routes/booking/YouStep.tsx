@@ -13,7 +13,7 @@ import { useBooking } from '../../app/booking/store';
 import { selectedAddOns, totals } from '../../app/booking/summary';
 import { Button } from '../../components/Button';
 import { Icon } from '../../components/Icon';
-import { Notice } from '../../components/Feedback';
+import { StatusLine } from '../../components/Feedback';
 import { PhoneField, TextField } from '../../components/Field';
 import { Screen, Title, TopBar, useDocumentTitle } from '../../components/Layout';
 import { LegalDocumentView } from '../../components/Legal';
@@ -159,9 +159,9 @@ export function YouStep({ profile }: { profile: PublicProfile }): JSX.Element | 
       </p>
 
       {draft.guests > 0 && summary !== null ? (
-        <Notice kind="info" icon="clock" testId="guest-total">
+        <StatusLine icon="clock" testId="guest-total">
           {t('bk5.guestTotal', { total: format.minutes(summary.totalMinutes), name: profile.firstName })}
-        </Notice>
+        </StatusLine>
       ) : null}
 
       {rules.lines.length === 0 ? null : (

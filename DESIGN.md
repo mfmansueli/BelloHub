@@ -268,6 +268,7 @@ Generic, no business rules, in `DesignSystem/Components/` (and `Styles/`, `Backg
 | `belloSheet`, `belloFullScreenCover` (`BelloSheet.swift`, SHEET-1) | The only way to present a sheet or a cover: the sheet's own background is `Palette.bg`, edge to edge; `systemSheet` / `systemFullScreenCover` for the share sheet, Safari and the scanner |
 | `BelloTextField` | 52 pt, radius 14, `sunken`, `.fieldBorder(focused:error:)` (the field's own border: 1.5 pt `fieldBorder`, 2 pt `roseText` while focused, coral on error; no second ring), error text; `isSensitive` turns off autocorrection; `identifier` goes on the text field itself |
 | `InlineNotice` | `.safety` (coral), `.info` (sage), `.warning` (amber). At the accessibility text sizes the icon sits above the title, so the words keep the card's width and never break inside a word (SNAP-1) |
+| Notice levels (D125) | Every notice has a level: 1, a status line with no box (icon + `ink2`, the icon carries the tone); 2, an action line (dot, words, the action word, the whole row a button; several fold into "N notices"); 3, a card (`InlineNotice`/`ErrorNotice`, smaller, coral only for safety) for what blocks or is risky. One notice per place, the most serious first; gone when resolved. Each notice's level: `docs/plans/notice-levels.md`. The booking site uses the same levels (`StatusLine`, `Notice`, `pickNotice`) |
 | `IconBesideText` | A card's icon tile beside its words, above them at the accessibility text sizes (the `InlineNotice` rule for cards that are not notices): Home's booking page, free registrations and new clients waiting cards (SNAP-1) |
 | `WarningBadge` (`.warningBadge(_:isShown:diameter:)`) | A 22 pt amber disc with an icon on a round picture's outer edge at its bottom corner (like an iOS badge), ringed in `bg`; only the ring overlaps the circle, so it never covers initials or a face (HOME-3, `WarningBadgeTests`); grows with the text up to xxxLarge. Home's avatar while iCloud is full (D123). Hidden from VoiceOver; the view carrying it says the same in its value |
 | `Skeleton`, `OfflineBanner`, `SuccessSeal` | See Motion for the seal |
@@ -1080,7 +1081,14 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
 - **Waiting-list offer link** (`/{slug}/time?offer=<key>`): no screen of its own in the prototype. It opens on Bk-5
   with the kept service and time already chosen; while it loads, the page skeleton; an offer that ended (or a key
   that never existed, which looks the same) is a full-page state "This offer has ended." with "See free times".
-- **Bk-1**: when she confirms new clients herself, an info notice says so up front ("New here? … confirms your first
+- **Notices by level (D125, NOTICE-1)**: `StatusLine` (level 1: icon in em + `--ink-2` text, no box; tones neutral,
+  success, warning) for confirmations and explanations; `Notice` (level 3: a compact amber or coral card, the title at
+  the body's size) only for what blocks or is risky, and `ErrorNotice` (level 3, optional title). One notice per place
+  (`pickNotice`, `src/lib/noticeLevels.ts`): Bk-1 under her name (paused, then paused for this client, then the
+  approval line), Bk-9 under the title (changed, then the asked move, then the declined one), Bk-4's foot, Bk-11 and
+  Cl-4 (the "your answers are still here" hint is the error card's title). No level 2 on the site. Table:
+  `docs/plans/notice-levels.md`.
+- **Bk-1**: when she confirms new clients herself, a status line says so up front ("New here? … confirms your first
   booking personally"); never a word about money or limits (D42).
 - **Bk-8**: the "Complete your health form" card shows only when the booking's `intakeRequired` says so (first visit,
   or no form in 12 months); until the booking is read back it is not shown.
