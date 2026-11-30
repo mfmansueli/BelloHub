@@ -286184,91 +286184,91 @@
       }
     },
     "syncNotice.pageOutOfDate" : {
-      "comment" : "Home/Calendar banner: her booking page did not take her latest changes; details are in More, Booking page.",
+      "comment" : "Level-2 action line (NOTICE-1, D125) on Home under the greeting and on Calendar under the header: a coral dot, this text, then the action word actionLine.see (\"View\"); the whole row opens More > Booking page. Shows when her live booking page did not take her latest changes (refused, or nothing bookable on a live page). One short, calm sentence with no blame and no pointer to where to look (the action does that). Footnote strong, wraps; ideally one line on an iPhone SE in English (about 40 characters).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "صفحة الحجز غير محدّثة. التفاصيل في «صفحة الحجز» ضمن «المزيد»."
+            "value" : "صفحة الحجز غير محدّثة."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Deine Buchungsseite ist nicht aktuell. Sieh unter Mehr bei Buchungsseite nach."
+            "value" : "Deine Buchungsseite ist nicht aktuell."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your booking page is not up to date. See Booking page in More."
+            "value" : "Your booking page isn't up to date."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your booking page is not up to date. See Booking page in More."
+            "value" : "Your booking page isn't up to date."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tu página de reservas no está actualizada. Revisa Página de reservas en Más."
+            "value" : "Tu página de reservas está desactualizada."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tu página de reservas no está actualizada. Revisa Página de reservas en Más."
+            "value" : "Tu página de reservas está desactualizada."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tu página de reservas no está actualizada. Revisa Página de reservas en Más."
+            "value" : "Tu página de reservas está desactualizada."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Votre page de réservation n’est pas à jour. Voir Page de réservation dans Plus."
+            "value" : "Votre page de réservation n’est pas à jour."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपका बुकिंग पेज अपडेट नहीं है। ‘और’ में बुकिंग पेज देखें।"
+            "value" : "आपका बुकिंग पेज अपडेट नहीं है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Halaman pemesananmu belum diperbarui. Lihat Halaman pemesanan di Lainnya."
+            "value" : "Halaman pemesananmu belum diperbarui."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La tua pagina di prenotazione non è aggiornata. Controlla Pagina di prenotazione in Altro."
+            "value" : "La tua pagina di prenotazione non è aggiornata."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sua página de agendamento não está atualizada. Veja Página de agendamento em Mais."
+            "value" : "Sua página de agendamento está desatualizada."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A sua página de marcações não está atualizada. Veja Página de marcações em Mais."
+            "value" : "A sua página de marcações está desatualizada."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Randevu sayfanız güncel değil. Daha fazla bölümündeki Randevu sayfası'na bakın."
+            "value" : "Randevu sayfanız güncel değil."
           }
         }
       }

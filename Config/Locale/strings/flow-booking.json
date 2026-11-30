@@ -271,22 +271,6 @@
    "بعض التغييرات لم تُرسل بعد. يواصل Bello Hub المحاولة."
   ],
   [
-   "syncNotice.pageOutOfDate",
-   "Home/Calendar banner: her booking page did not take her latest changes; details are in More, Booking page.",
-   "Your booking page is not up to date. See Booking page in More.",
-   "Sua página de agendamento não está atualizada. Veja Página de agendamento em Mais.",
-   "A sua página de marcações não está atualizada. Veja Página de marcações em Mais.",
-   "Tu página de reservas no está actualizada. Revisa Página de reservas en Más.",
-   "Tu página de reservas no está actualizada. Revisa Página de reservas en Más.",
-   "La tua pagina di prenotazione non è aggiornata. Controlla Pagina di prenotazione in Altro.",
-   "Votre page de réservation n’est pas à jour. Voir Page de réservation dans Plus.",
-   "Deine Buchungsseite ist nicht aktuell. Sieh unter Mehr bei Buchungsseite nach.",
-   "Randevu sayfanız güncel değil. Daha fazla bölümündeki Randevu sayfası'na bakın.",
-   "Halaman pemesananmu belum diperbarui. Lihat Halaman pemesanan di Lainnya.",
-   "आपका बुकिंग पेज अपडेट नहीं है। ‘और’ में बुकिंग पेज देखें।",
-   "صفحة الحجز غير محدّثة. التفاصيل في «صفحة الحجز» ضمن «المزيد»."
-  ],
-  [
    "alerts.section.activity",
    "Alerts section header: what clients did through the booking link since she last looked.",
    "Booking activity",
