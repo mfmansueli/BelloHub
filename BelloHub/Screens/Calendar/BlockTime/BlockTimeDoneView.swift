@@ -6,8 +6,8 @@
 import SwiftUI
 
 /// What the Block time sheet shows once the time is closed: a seal, the clients whose visits were cancelled (one
-/// list, one tap per chat, each row saying when its chat was opened: WORK-14), and a notice for visits that were kept
-/// or could not be cancelled.
+/// list, one tap per chat, each row saying when its chat was opened: WORK-14), and the notices for visits that could
+/// not be cancelled or were kept, one place in one stack (D125, `BlockTimeDoneNotices`).
 struct BlockTimeDoneView: View {
     let outcome: BlockTimeViewModel.Outcome
     let formatters: Formatters
@@ -26,24 +26,42 @@ struct BlockTimeDoneView: View {
                     .font(Typography.title).foregroundStyle(Palette.ink)
                     .accessibilityAddTraits(.isHeader)
                     .accessibilityIdentifier("blockTime.done")
-                if outcome.failedCancellations > 0 {
-                    InlineNotice(style: .warning, title: "blockTime.done.failed.title",
-                                 message: "blockTime.done.failed.message")
-                        .accessibilityIdentifier("blockTime.done.failed")
+                NoticeStack(notices: notices, identifier: "blockTime.done.notices") { notice in
+                    noticeRow(notice)
                 }
-                if let shareText { ShareFallbackCard(text: shareText, identifier: "blockTime.done.shareFallback") }
                 if !outcome.cancelled.isEmpty { cancelledList }
-                if !outcome.kept.isEmpty {
-                    InlineNotice(style: .info, title: "blockTime.done.kept.title",
-                                 message: "blockTime.done.kept.message")
-                        .accessibilityIdentifier("blockTime.done.kept")
-                }
                 Button(action: onBack) { Text("blockTime.done.back") }
                     .buttonStyle(.belloPrimary)
                     .accessibilityIdentifier("blockTime.done.backButton")
             }
             .padding(.horizontal, Spacing.gutter)
             .padding(.bottom, Spacing.lg)
+        }
+    }
+
+    private var notices: [BlockTimeDoneNotice] {
+        BlockTimeDoneNotices.ordered(
+            failedCancellations: outcome.failedCancellations, hasShareFallback: shareText != nil,
+            keptCount: outcome.kept.count
+        )
+    }
+
+    /// The visits not cancelled ask something of her, but this screen has no button for them (she opens each one),
+    /// so the line takes the failure tone instead of an action.
+    @ViewBuilder
+    private func noticeRow(_ notice: BlockTimeDoneNotice) -> some View {
+        switch notice {
+        case .failed:
+            StatusLine(
+                title: Text("blockTime.done.failed.title"), text: Text("blockTime.done.failed.message"), icon: .alert,
+                tone: .attention
+            )
+            .accessibilityIdentifier("blockTime.done.failed")
+        case .shareFallback:
+            if let shareText { ShareFallbackCard(text: shareText, identifier: "blockTime.done.shareFallback") }
+        case .kept:
+            StatusLine(title: Text("blockTime.done.kept.title"), text: Text("blockTime.done.kept.message"), icon: .info)
+                .accessibilityIdentifier("blockTime.done.kept")
         }
     }
 

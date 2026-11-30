@@ -93,40 +93,49 @@ struct AddOnsContentView: View {
         .refreshable { await viewModel.loadAsync() }
     }
 
+    /// One slot, the most serious first (D125): the others fold into the stack's "N notices" line.
     @ViewBuilder
     private var notices: some View {
-        if let message = viewModel.errorMessage {
+        let ordered = AddOnsNotices.ordered(
+            hasSaveError: viewModel.saveErrorMessage != nil, hasLoadError: viewModel.errorMessage != nil,
+            leavesAddOnsOut: viewModel.leavesAddOnsOut
+        )
+        if !ordered.isEmpty {
             Section {
-                ErrorNotice(message: message, actionTitle: "addOns.retry", action: viewModel.load)
-                    .accessibilityIdentifier("addOns.error")
-                    .listRowBackground(Color.clear)
-                    .listRowInsets(EdgeInsets())
-            }
-        }
-        if let message = viewModel.saveErrorMessage {
-            Section {
-                ErrorNotice(message: message, actionTitle: "addOns.dismiss", action: viewModel.dismissSaveError)
-                    .accessibilityIdentifier("addOns.saveError")
-                    .listRowBackground(Color.clear)
-                    .listRowInsets(EdgeInsets())
-            }
-        }
-        if viewModel.leavesAddOnsOut {
-            Section {
-                InlineNotice(
-                    style: .info,
-                    title: Text(spoken: LocalizedStringResource(
-                        "addOns.limitNotice",
-                        defaultValue: """
-                        Your page offers only the first \(PublishPayloads.addOnsLimit). \
-                        Drag the ones you want to the top.
-                        """
-                    ), locale: locale)
-                )
-                .accessibilityIdentifier("addOns.limitNotice")
+                NoticeStack(notices: ordered, identifier: "addOns.notices") { notice in
+                    noticeRow(notice)
+                }
                 .listRowBackground(Color.clear)
                 .listRowInsets(EdgeInsets())
             }
+        }
+    }
+
+    @ViewBuilder
+    private func noticeRow(_ notice: AddOnsNotice) -> some View {
+        switch notice {
+        case .saveError:
+            if let message = viewModel.saveErrorMessage {
+                ErrorNotice(message: message, actionTitle: "addOns.dismiss", action: viewModel.dismissSaveError)
+                    .accessibilityIdentifier("addOns.saveError")
+            }
+        case .loadError:
+            if let message = viewModel.errorMessage {
+                ErrorNotice(message: message, actionTitle: "addOns.retry", action: viewModel.load)
+                    .accessibilityIdentifier("addOns.error")
+            }
+        case .pageLimit:
+            StatusLine(
+                text: Text(spoken: LocalizedStringResource(
+                    "addOns.limitNotice",
+                    defaultValue: """
+                    Your page offers only the first \(PublishPayloads.addOnsLimit). \
+                    Drag the ones you want to the top.
+                    """
+                ), locale: locale),
+                icon: .info
+            )
+            .accessibilityIdentifier("addOns.limitNotice")
         }
     }
 

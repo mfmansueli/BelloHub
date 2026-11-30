@@ -29,6 +29,9 @@ enum InboxRequestPhase: Equatable, Sendable {
     /// Whether the answer buttons show.
     var canAnswer: Bool { self == .open || self == .slotTaken }
 
+    /// Whether `RequestOutcomeNotice` has something to say: the answer on its way, or how the request ended.
+    var hasOutcome: Bool { [.sending, .accepted, .declined, .withdrawn].contains(self) }
+
     static func booking(
         _ booking: IncomingBooking?, isLoading: Bool, isSending: Bool
     ) -> InboxRequestPhase {

@@ -184,8 +184,12 @@ struct PrivacyContentView: View {
     private var legal: some View {
         SettingsSection(title: "privacy.section.legal") {
             VStack(alignment: .leading, spacing: Spacing.row) {
+                // Nothing is lost and she can try again: an action line, not a card (D125).
                 if let message = viewModel.legalErrorMessage {
-                    ErrorNotice(message: message).accessibilityIdentifier("privacy.legalError")
+                    ActionLine(
+                        text: Text(verbatim: message), tone: .attention, actionTitle: Text("toast.action.tryAgain"),
+                        identifier: "privacy.legalError", action: viewModel.retryLegal
+                    )
                 }
                 ListCard(dividerInset: 72) {
                     ForEach(LegalNotice.offered(in: viewModel.localization)) { notice in

@@ -1,0 +1,34 @@
+{
+ "languages": [
+  "en",
+  "pt-BR",
+  "pt-PT",
+  "es-MX",
+  "es",
+  "it",
+  "fr",
+  "de",
+  "tr",
+  "id",
+  "hi",
+  "ar"
+ ],
+ "strings": [
+  [
+   "syncNotice.pageOutOfDate",
+   "Level-2 action line (NOTICE-1, D125) on Home under the greeting and on Calendar under the header: a coral dot, this text, then the action word actionLine.see (\"View\"); the whole row opens More > Booking page. Shows when her live booking page did not take her latest changes (refused, or nothing bookable on a live page). One short, calm sentence with no blame and no pointer to where to look (the action does that). Footnote strong, wraps; ideally one line on an iPhone SE in English (about 40 characters).",
+   "Your booking page isn't up to date.",
+   "Sua página de agendamento está desatualizada.",
+   "A sua página de marcações está desatualizada.",
+   "Tu página de reservas está desactualizada.",
+   "Tu página de reservas está desactualizada.",
+   "La tua pagina di prenotazione non è aggiornata.",
+   "Votre page de réservation n’est pas à jour.",
+   "Deine Buchungsseite ist nicht aktuell.",
+   "Randevu sayfanız güncel değil.",
+   "Halaman pemesananmu belum diperbarui.",
+   "आपका बुकिंग पेज अपडेट नहीं है।",
+   "صفحة الحجز غير محدّثة."
+  ]
+ ]
+}

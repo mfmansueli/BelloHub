@@ -106,7 +106,8 @@ struct PlanContentView: View {
                     .accessibilityIdentifier("paywall.message")
             }
         }
-        InlineNotice(style: .info, title: "paywall.reassurance", isCompact: PlanLayout.usesCompactNotice(density))
+        // Level 1 (D125): a reassurance is a line, not a box, so the page keeps its room for the plan.
+        StatusLine(text: Text("paywall.reassurance"), icon: .lock)
             .accessibilityIdentifier("paywall.reassurance")
     }
 
@@ -116,9 +117,15 @@ struct PlanContentView: View {
             ErrorNotice(message: message, actionTitle: "plan.retry", action: viewModel.retry)
                 .accessibilityIdentifier("plan.error")
         }
+        // A purchase that failed is a card (level 3); the other outcomes only confirm, as a line (D125).
         if let notice = viewModel.displayedNotice {
-            InlineNotice(style: notice == .failed ? .warning : .info, title: noticeTitle(notice))
-                .accessibilityIdentifier("plan.notice")
+            if notice == .failed {
+                InlineNotice(style: .warning, title: noticeTitle(notice))
+                    .accessibilityIdentifier("plan.notice")
+            } else {
+                StatusLine(text: Text(noticeTitle(notice)), icon: notice == .pending ? .clock : .check)
+                    .accessibilityIdentifier("plan.notice")
+            }
         }
     }
 

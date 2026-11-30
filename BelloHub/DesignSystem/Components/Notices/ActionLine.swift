@@ -10,7 +10,7 @@ import SwiftUI
 /// her ("2 new · answer and check-in", "iCloud is full"). The words are `ink`; the dot carries the tone and the
 /// action word is `roseText` (both measured on the row's surface). At least 44 pt high; the line wraps between words
 /// and the action moves under it when both don't fit whole (`LabelValueLayout`). Level 3, the tinted cards, stays
-/// `InlineNotice` / `ErrorNotice` / `OfflineBanner`.
+/// `InlineNotice` / `ErrorNotice`.
 struct ActionLine: View {
     let text: Text
     var tone = NoticeTone.accent

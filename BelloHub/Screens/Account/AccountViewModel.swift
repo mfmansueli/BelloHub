@@ -135,10 +135,6 @@ final class AccountViewModel {
         }
     }
 
-    func dismissSaved() {
-        saved = false
-    }
-
     // MARK: - Sign out
 
     func confirmSignOut() {

@@ -5,8 +5,9 @@
 
 import SwiftUI
 
-/// Calendar's quiet line about the time zone: which zone the times are in, and the iPhone's. It is the label of the
-/// menu of choices (`TimeZoneNoticeContent`). Secondary ink on the page, so it never competes with the day below.
+/// The quiet line about the time zone on Home and Calendar: which zone the times are in, and the iPhone's. It is the
+/// label of the menu of choices (`TimeZoneNoticeContent`). Secondary ink on the page, so it never competes with the
+/// day below. The caller sets the side margins (Calendar runs edge to edge, Home sits in its gutter).
 struct TimeZoneNoticeRow: View {
     let text: TimeZoneNoticeText
     let isSaving: Bool
@@ -34,7 +35,6 @@ struct TimeZoneNoticeRow: View {
                     .accessibilityHidden(true)
             }
         }
-        .padding(.horizontal, Spacing.gutter)
         .padding(.vertical, Spacing.sm)
         .frame(minHeight: Spacing.touchTarget)
         .contentShape(Rectangle())

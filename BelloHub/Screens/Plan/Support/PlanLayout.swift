@@ -71,10 +71,6 @@ enum PlanLayout {
         density != .tight
     }
 
-    static func usesCompactNotice(_ density: Density) -> Bool {
-        density != .regular
-    }
-
     // MARK: - Sizes
 
     /// The space between the screen's sections.

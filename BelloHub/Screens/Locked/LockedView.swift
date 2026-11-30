@@ -174,13 +174,21 @@ struct LockedView: View {
         toasts.show(SupportContact.mailFailedText, kind: .problem)
     }
 
+    /// A missing key blocks the way in (a card); a face not recognized only asks her to try again (a line, D125).
+    @ViewBuilder
     private func failureNotice(_ failure: UnlockFailure) -> some View {
-        InlineNotice(
-            style: failure == .keyMissing ? .warning : .info,
-            title: failure == .keyMissing ? "locked.error.keyMissing.title" : "locked.error.notRecognized.title",
-            message: failure == .keyMissing ? "locked.error.keyMissing.message" : "locked.error.notRecognized.message"
-        )
-        .accessibilityIdentifier("locked.error")
+        if failure == .keyMissing {
+            InlineNotice(
+                style: .warning, title: "locked.error.keyMissing.title", message: "locked.error.keyMissing.message"
+            )
+            .accessibilityIdentifier("locked.error")
+        } else {
+            StatusLine(
+                title: Text("locked.error.notRecognized.title"), text: Text("locked.error.notRecognized.message"),
+                icon: .info
+            )
+            .accessibilityIdentifier("locked.error")
+        }
     }
 }
 

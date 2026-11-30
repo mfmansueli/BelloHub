@@ -69,6 +69,16 @@ final class TimeZoneNoticeService {
         kept = nil
     }
 
+    // MARK: - Reading
+
+    /// The notice to show at `now` for her business zone, or nil: off (UI tests), no profile yet, the zones show the
+    /// same hour, or she kept this pair. One owner, so Home and Calendar can put the notice in their order of notices
+    /// (D125) and the row itself agrees with them.
+    func mismatch(businessZoneID: String?, now: Date) -> TimeZoneMismatch? {
+        guard isEnabled, let businessZoneID else { return nil }
+        return TimeZoneMismatch.notice(businessZoneID: businessZoneID, phoneZoneID: phoneZoneID, kept: kept, now: now)
+    }
+
     // MARK: - Actions
 
     /// Reads the iPhone's zone again (the app came back to the foreground, or iOS said it changed).

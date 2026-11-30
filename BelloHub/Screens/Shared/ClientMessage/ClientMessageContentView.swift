@@ -138,7 +138,8 @@ struct ClientMessageContentView: View {
     }
 
     /// JOURNEY-08: the client cannot book online now, so the text goes without her booking page; one tap starts the
-    /// count again (or turns online booking back on) and the link comes back.
+    /// count again (or turns online booking back on) and the link comes back. D125: a status with its action, so one
+    /// action line that keeps the button's identifier; a failed reset is the error card under it.
     private func pauseNotice(_ pause: OnlineBookingPause, client: Client) -> some View {
         let name = BidiIsolate.wrap(client.firstName)
         let title = LocalizedStringResource(
@@ -149,13 +150,12 @@ struct ClientMessageContentView: View {
         case .noShowLimit: "clientMessage.paused.noShows"
         }
         return VStack(alignment: .leading, spacing: Spacing.sm) {
-            InlineNotice(style: .info, title: Text(title), message: Text(message))
-            Button { confirmsLift = true } label: {
-                Text(pause == .noShowLimit ? "noShowHistory.reset.button" : "noShowHistory.reset.title")
-            }
-            .buttonStyle(.belloSecondary)
+            ActionLine(
+                text: Text(title),
+                actionTitle: Text(pause == .noShowLimit ? "noShowHistory.reset.button" : "noShowHistory.reset.title"),
+                identifier: "clientMessage.paused.liftButton", hint: Text(message)
+            ) { confirmsLift = true }
             .disabled(viewModel.isWorking)
-            .accessibilityIdentifier("clientMessage.paused.liftButton")
             .anchoredConfirmation(Text("noShowHistory.reset.confirmTitle"), isPresented: $confirmsLift) {
                 Button { viewModel.liftPause() } label: { Text("noShowHistory.reset.confirm") }
                     .accessibilityIdentifier("clientMessage.paused.liftConfirmButton")
@@ -164,8 +164,7 @@ struct ClientMessageContentView: View {
                 Text("noShowHistory.reset.confirmMessage")
             }
             if let error = viewModel.resetErrorMessage {
-                Text(verbatim: error).font(Typography.meta).foregroundStyle(Palette.coralText)
-                    .accessibilityIdentifier("clientMessage.paused.error")
+                ErrorNotice(message: error).accessibilityIdentifier("clientMessage.paused.error")
             }
         }
         .accessibilityElement(children: .contain)
@@ -175,9 +174,12 @@ struct ClientMessageContentView: View {
     /// No link of the client's own can carry the form (D62-6): never her booking page instead. The next step is the
     /// paper form at the visit, kept in Health and consents (D60).
     private var noFormLink: some View {
-        InlineNotice(style: .info, title: "clientMessage.healthForm.noLink.title",
-                     message: "clientMessage.healthForm.noLink.message")
-            .accessibilityIdentifier("clientMessage.healthForm.noLink")
+        // D125: it explains a missing option, so a status line, not a card.
+        StatusLine(
+            title: Text("clientMessage.healthForm.noLink.title"), text: Text("clientMessage.healthForm.noLink.message"),
+            icon: .info
+        )
+        .accessibilityIdentifier("clientMessage.healthForm.noLink")
     }
 
     @ViewBuilder

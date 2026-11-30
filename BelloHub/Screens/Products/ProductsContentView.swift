@@ -74,18 +74,18 @@ struct ProductsContentView: View {
 
     @ViewBuilder
     private var notices: some View {
-        if let message = viewModel.errorMessage {
-            Section {
-                ErrorNotice(message: message, actionTitle: "products.retry", action: viewModel.load)
-                    .accessibilityIdentifier("products.error")
-                    .listRowBackground(Color.clear)
-                    .listRowInsets(EdgeInsets())
-            }
-        }
+        // One slot (D125): a change that did not save first; a list that could not be read waits for it.
         if let message = viewModel.saveErrorMessage {
             Section {
                 ErrorNotice(message: message, actionTitle: "products.dismiss", action: viewModel.dismissSaveError)
                     .accessibilityIdentifier("products.saveError")
+                    .listRowBackground(Color.clear)
+                    .listRowInsets(EdgeInsets())
+            }
+        } else if let message = viewModel.errorMessage {
+            Section {
+                ErrorNotice(message: message, actionTitle: "products.retry", action: viewModel.load)
+                    .accessibilityIdentifier("products.error")
                     .listRowBackground(Color.clear)
                     .listRowInsets(EdgeInsets())
             }

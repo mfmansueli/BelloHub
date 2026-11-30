@@ -6,7 +6,8 @@
 import XCTest
 
 /// Accessibility audit of the time-zone notice (tz-mismatch-notice) at AX5, in the audit localizations: the
-/// Home card with its three buttons and the Calendar row. Slow, so it runs in the Audit plan and is skipped by UISmoke.
+/// Home row and the Calendar row (D125: the same row with its menu on both). Slow, so it runs in the Audit plan and is
+/// skipped by UISmoke.
 @MainActor
 final class TimeZoneNoticeAuditUITests: XCTestCase {
     override func setUp() async throws {
@@ -17,10 +18,8 @@ final class TimeZoneNoticeAuditUITests: XCTestCase {
         for locale in AuditRun.locales {
             let tag = "\(locale) AX5"
             let app = XCUIApplication.launchedWithPhoneZone("Europe/Rome", locale: locale, largestText: true)
-            XCTAssertTrue(app.element("home.timeZoneNotice.message").waitToExist(timeout: 10), "\(tag) card")
+            XCTAssertTrue(app.element("home.timeZoneNotice").waitToExist(timeout: 10), "\(tag) home row")
             try audit(app, "\(tag) home notice")
-            app.swipeUp()
-            try audit(app, "\(tag) home notice, buttons")
             app.terminate()
 
             let calendar = XCUIApplication.launchedWithPhoneZone(

@@ -267,11 +267,11 @@ Generic, no business rules, in `DesignSystem/Components/` (and `Styles/`, `Backg
 | `SheetHeader` | Title, subtitle, the round system-glass close button (optional `closeIdentifier`), for native sheets that have no navigation bar; its foot is `SheetPrimaryBar` (D126) |
 | `belloSheet`, `belloFullScreenCover` (`BelloSheet.swift`, SHEET-1) | The only way to present a sheet or a cover: the sheet's own background is `Palette.bg`, edge to edge; `systemSheet` / `systemFullScreenCover` for the share sheet, Safari and the scanner |
 | `BelloTextField` | 52 pt, radius 14, `sunken`, `.fieldBorder(focused:error:)` (the field's own border: 1.5 pt `fieldBorder`, 2 pt `roseText` while focused, coral on error; no second ring), error text; `isSensitive` turns off autocorrection; `identifier` goes on the text field itself |
-| `InlineNotice` | `.safety` (coral), `.info` (sage), `.warning` (amber). At the accessibility text sizes the icon sits above the title, so the words keep the card's width and never break inside a word (SNAP-1) |
+| `InlineNotice` | Level 3 only (D125): `.safety` (coral) and `.warning` (amber); `.info` (sage) remains only in the client areas their packages rebuild. One size, the small one (title `metaStrong`, message `meta`, `Spacing.row` padding, 15 pt icon; `isCompact` is gone). At the accessibility text sizes the icon sits above the title, so the words keep the card's width and never break inside a word (SNAP-1) |
 | Notice levels (D125) | Every notice has a level: 1, a status line with no box (icon + `ink2`, the icon carries the tone); 2, an action line (dot, words, the action word, the whole row a button; several fold into "N notices"); 3, a card (`InlineNotice`/`ErrorNotice`, smaller, coral only for safety) for what blocks or is risky. One notice per place, the most serious first; gone when resolved. Each notice's level: `docs/plans/notice-levels.md`. The booking site uses the same levels (`StatusLine`, `Notice`, `pickNotice`) |
 | `IconBesideText` | A card's icon tile beside its words, above them at the accessibility text sizes (the `InlineNotice` rule for cards that are not notices): Home's booking page, free registrations and new clients waiting cards (SNAP-1) |
 | `WarningBadge` (`.warningBadge(_:isShown:diameter:)`) | A 22 pt amber disc with an icon on a round picture's outer edge at its bottom corner (like an iOS badge), ringed in `bg`; only the ring overlaps the circle, so it never covers initials or a face (HOME-3, `WarningBadgeTests`); grows with the text up to xxxLarge. Home's avatar while iCloud is full (D123). Hidden from VoiceOver; the view carrying it says the same in its value |
-| `Skeleton`, `OfflineBanner`, `SuccessSeal` | See Motion for the seal |
+| `Skeleton`, `SuccessSeal` | See Motion for the seal. (`OfflineBanner`, the amber pill, is gone: offline is a status line, D125) |
 | `PagedScroller` (D118) | Full-width pages that follow the finger and settle one at a time (the page asked for is put at rest again when the pages are rebuilt): the system's paging scroll view (`scrollTargetBehavior(.paging)`) over a lazy stack, `position` bound to the page in the middle, `onSettle` once a swipe comes to rest; when it first appears and comes to rest on another page than `position` (one launch in eight on the iPhone SE), it is sent there again. Mirrors in Arabic by itself; a vertical scroll inside a page never fights it. The Calendar's days and weeks and its week strip |
 | `ScreenIntro`, `SettingsSection`, `FooterNote` | The three homes of secondary text (COPY-1, see Secondary text): the one short line under a screen's or a sheet's title; a titled block (20/600 heading, an optional one-line subtitle, then the content) for screens that are stacks of chips and cards rather than lists; a quiet note with its icon under a form or a list. All three in `footnote` `ink2` |
 | `MenuRow` (`Screens/Shared/Fields`, w5-axf2; it reads `SpokenLabel`) | A native menu picker whose whole row is the button: title (`bodyStrong` `ink` by default), the chosen value (`body` `roseText`, or `bodyStrong` `ink` when `showsTitle` is off inside a `LabeledFieldRow`) and the up-down chevrons, at least 56 pt high; title and value share the line only while both fit whole, otherwise the value goes under the title, left-aligned (`LabelValueLayout`, ROW-1). Every label + menu pair uses it: a `.pickerStyle(.menu)` outside it fails the build (`check-ui-patterns.py` rule 4). The choices are the system menu with its check mark. Spoken and Voice Control name: the title, then the value as shown ("Lock after, 1 minute"). Every settings, record, import and treatment-flow menu uses it (`MenuPickerRow` too), never the system's 34 pt menu capsule (F2-09, F2-16, F2-18) |
@@ -326,10 +326,18 @@ Fewer, quieter, by priority, one at a time, where it matters, gone when resolved
 
 | Level | Component | When |
 |---|---|---|
-| 1 | `StatusLine` (`Components/Notices`) | A state that needs nothing from her: a small icon and one line, no box, `footnote` `ink2` (`coralText` when something failed); a spinner while it runs. "Draft saved at 16:42" (`VisitAutosaveStatus`) |
+| 1 | `StatusLine` (`Components/Notices`) | A state that needs nothing from her: a small icon and one line, no box, `footnote` `ink2` (`coralText` when something failed); a spinner while it runs; an optional title (`footnoteStrong` `ink`) above the words for an explanation that used to be a titled card (D125, like the booking site's). "Draft saved at 16:42" (`VisitAutosaveStatus`), offline (`SyncNoticeLine`), "Starting hours" |
 | 2 | `ActionLine` | Something to look at that does not block her: one line, a colored dot (`NoticeTone`), a short action at the end ("View", `roseText`), the whole row the button, 44 pt, on `surface` with a hairline. "iCloud is full" in Quick access and More (`ICloudFullLine`), "2 new · answer and check-in" on the record (RECORD-1) |
-| 3 | `InlineNotice`, `ErrorNotice`, `OfflineBanner` (unchanged) | Something that blocks or must be read now: the tinted cards |
+| 3 | `InlineNotice`, `ErrorNotice` (both the small size, D125) | Something that blocks, is at risk or failed: the tinted cards. Coral only for a client's safety; a save error sits next to the button that failed |
 | — | `NoticeStack` | Several notices in one place: the first (the caller orders by priority) and a quiet "3 notices" line that opens the rest ("Show less" closes). Tags' load and save errors use it |
+| — | `NoticePriority` / `NoticeCandidate` / `NoticeLevel` | The one ordering rule (D125): safety, then blocking or failed, then actions, then status lines; ties keep the place's order. Each place lists its candidates in a pure type in its `Support/` (`HomeNotices`, `CalendarNotice`, ...), tested |
+
+Where they stand (D125): Home has one place under the greeting (`home.notices`: the time-zone row, hours that could
+not be read, a page out of date, then offline or changes waiting); Calendar one line under its header (the time-zone
+row, else the sync line; nothing while the day's error card shows). The booking page, share link, delete account,
+booking request, scheduling warnings and block-time result follow `docs/plans/notice-levels.md`. The next-step card
+("Your booking page is not online yet", "Fill this day") is the screen's next step, not a notice: it does not count
+for one notice per place and stays below the notice line (coordinator, 2026-11-30).
 
 ### Choice pattern (D108, PICK-1, owner 2026-11-28)
 
@@ -612,7 +620,7 @@ card. Identifiers `home.pageOffline`, `home.pageOffline.button`.
 | Other workspace (D-B) | `Screens/OtherWorkspace/OtherWorkspaceView` | `OtherWorkspaceViewModel` (`AccountService.eraseWorkspaceOnThisIPhone`) | `otherWorkspace.title`, `otherWorkspace.signOutButton`, `otherWorkspace.eraseButton`, `otherWorkspace.eraseConfirmButton`, `otherWorkspace.error` |
 | 2.1 Home | `Screens/Home/HomeView` -> `HomeContentView` (`HomeNextVisitCard`, `HomeTodayCard`, `HomeRecordsCard`, `HomeVisitRow`, `HomeReachOutCard`, `HomeCountRow`) | `HomeViewModel` (reads `AgendaDigestService`, `FollowUpQueueService`; `HomePending`, `RecordPending`, `HomeReachOut`) | `home.*`, `home.quick.newAppointment`, `home.quick.registerVisit`, `home.records[.<kind>:<id>, .seeAll]` |
 | Choose client (sheet, from "Register visit") | `Screens/Shared/ClientRecord/ClientPickerSheet` | none (filters `AgendaDigestService.clients` with `ClientSearch`) | `clientPicker.list`, `clientPicker.client.<uuid>`, `clientPicker.empty`, `clientPicker.cancelButton` |
-| Time-zone notice (Home card, Calendar row) | `Screens/Shared/TimeZoneNotice/` (`TimeZoneNoticeView` -> `TimeZoneNoticeContent`, `TimeZoneNoticeCard`, `TimeZoneNoticeRow`, `Support/TimeZoneNoticeText`) | `TimeZoneNoticeViewModel` (reads `TimeZoneNoticeService`, `ProfileService`, `BookingSetupService`; rule `Models/Business/TimeZoneMismatch`) | `home.timeZoneNotice[.message, .regionNote, .usePhone, .keep, .languageRegion, .error]`, `calendar.timeZoneNotice[.usePhone, .keep, .languageRegion, .error]` |
+| Time-zone notice (one row with a menu, Home and Calendar; D125 retired Home's card) | `Screens/Shared/TimeZoneNotice/` (`TimeZoneNoticeView` -> `TimeZoneNoticeContent`, `TimeZoneNoticeRow`, `Support/TimeZoneNoticeText`) | `TimeZoneNoticeViewModel` (reads `TimeZoneNoticeService`, whose `mismatch(businessZoneID:now:)` also tells Home and Calendar whether it shows, `ProfileService`, `BookingSetupService`; rule `Models/Business/TimeZoneMismatch`) | `home.timeZoneNotice[.usePhone, .keep, .languageRegion, .error]`, `calendar.timeZoneNotice[.usePhone, .keep, .languageRegion, .error]` |
 | 2.7 To reach out (2.8 Win back is its "Not back" filter) | `Screens/FollowUps/` (`FollowUpRowCard`) | `FollowUpsViewModel` (`FollowUpQueue`, `FollowUpAction`) | `followUps.*` (`followUps.filter.<filter>`, `followUps.row.<client>`, `followUps.reason.<occurrence>`, `followUps.action.<occurrence>`) |
 | Client message (sheet, `AgendaSheet.clientMessage`) | `Screens/Shared/ClientMessage/` | `ClientMessageViewModel` (`ClientMessageComposer` is pure; nothing is sent by the app, D14) | `clientMessage.*` |
 | 7.11 Shared states | `Screens/Shared/States/` (`ScreenPhase`, `ScreenStateView`, `ListLoadingView`) | none | caller-defined |
@@ -797,9 +805,11 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   a client without a phone is only stopped in the app. Identifiers `clientEdit.onlineBookingStatus`,
   `noShowHistory.onlineBookingStatus`.
 - **What has not reached the server (CROSS-SYSTEM-13, HOME-INBOX-15)**: Home (under the greeting) and Calendar (top
-  inset) show one `SyncNoticeBanner`, an `OfflineBanner` (amber, never blocking) for offline (`syncNotice.offline`),
-  changes waiting in the queue (clock, `syncNotice.waiting`) or a live booking page that did not take her changes
-  (triangle, `syncNotice.pageOutOfDate`); nothing when all is sent. Rule: `SyncNotice` (Screens/Shared/Sync/Support).
+  header) show one `SyncNoticeLine` in their place for notices (D125): a status line for offline
+  (wifi.slash, `syncNotice.offline`) and for changes waiting in the queue (clock, `syncNotice.waiting`), an action
+  line that opens Booking page for a live booking page that did not take her changes (`syncNotice.pageOutOfDate`);
+  nothing when all is sent, and on Calendar only when the time-zone row is not there. Rule: `SyncNotice` and its
+  `level` (Screens/Shared/Sync/Support).
 - **The vault's iCloud sync (D102, wave 5 LP-08, docs/13 flow 19)**: `SyncStatusService` (environment, from launch,
   follows the iPhone's iCloud account). Privacy, Where your data lives, row "In your iCloud" (cloud icon, peach tint,
   `privacy.icloudRow`) whose subtitle is the state: *Up to date* (synced), *Syncing* (loading), *Offline. Changes
@@ -852,8 +862,8 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   last two opening the bundled texts in the Legal notice sheet. With a plan the button is Manage subscription and the
   tiles are hidden. Paywall form: the D42 headline, its message and the reassurance notice in place of the hero.
   `PlanLayout.Density` tightens the page from its measured height. Compact (the paywall under 760 pt: the iPhone 17
-  sheet): no eyebrow, a smaller hero inset and title, the included lines a size smaller, closer sections, a compact
-  notice (`InlineNotice(isCompact:)`). Tight (Plan under 620 pt and the paywall under 640 pt: a 375 x 667 SE): also
+  sheet): no eyebrow, a smaller hero inset and title, the included lines a size smaller, closer sections (the
+  reassurance is a `StatusLine` at every size, D125). Tight (Plan under 620 pt and the paywall under 640 pt: a 375 x 667 SE): also
   no "Both include everything" line, no paywall message under its headline (the headline says it), the included lines
   in `footnote`, the prices in `bodyStrong`, the closest spacing; the billing paragraph, Restore, Terms and Privacy
   always stay, ending above the tab bar (`PlanFitsUITests` measures each frame against it, on both iPhones). The
@@ -2021,7 +2031,7 @@ phone has no key for her records. A vault that cannot be opened shows `StorageUn
 erase anything. Each screen that loads data defines all three before it ships: a loading
 state (`Skeleton`), an empty state with the next action (`EmptyState`), and an error state with a retry. Clients, the client profile, health and consent, tags and record fields (S4) have all three; their
 errors keep what is on screen and offer "Try again". Offline
-is a normal state: `OfflineBanner` informs and never blocks. S10: Plan (checking, none, active renews or ends,
+is a normal state: a status line informs and never blocks (`SyncNoticeLine`, D125). S10: Plan (checking, none, active renews or ends,
 grace; offers skeleton; store error with retry; purchased, restored, nothing to restore, pending, failed notices),
 Export (idle, preparing, ready, error), Backup key (masked, revealed, not recognized, no key), Delete account
 (offer, confirm, deleting, done per outcome, error), Notifications (ask, denied, granted), Integrations (available,
@@ -2200,8 +2210,8 @@ states, Personalization has an empty line per list and an error alert for a dupl
   says "Added to the record"; a client chosen for an item that went says "Couldn't attach it". Deleting a data
   request's data and Tell are announced; "told" is noted only once WhatsApp opened.
 - **Home and Quick access:** a no to notifications is a problem toast with Settings (Home's Today card and the booking
-  page's offer); hours that could not be read are an `ErrorNotice` with Try again (`home.hoursError`). The time-zone
-  notice's "Use my iPhone's time zone" ends with "Time zone changed". Copy link is announced with the success haptic;
+  page's offer); hours that could not be read are an `ActionLine` with Try again in the place under the greeting
+  (`home.hoursError`, D125). The time-zone notice's "Use my iPhone's time zone" ends with "Time zone changed". Copy link is announced with the success haptic;
   Go online is announced, a failure is a problem toast with Try again; booking settings that could not be read are an
   `ErrorNotice` over the link card (`home.quickAccess.loadError`). Quick access is a toast host.
 - **Paywall:** closing by itself after a purchase or a restore shows "Plan active" on the screen beneath.

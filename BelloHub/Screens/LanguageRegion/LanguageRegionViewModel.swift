@@ -146,7 +146,7 @@ final class LanguageRegionViewModel {
                 showHoursNotMoved(to: zone)
                 return
             }
-            // The "Saved" notice is in view; VoiceOver hears it and the success haptic plays (toasts.md S37).
+            // No "Saved" box any more (D125): VoiceOver hears it and the success haptic plays (toasts.md S37).
             toasts?.announce(SettingsToastText.saved, haptic: true)
         } catch {
             errorMessage = String(interface: LocalizedStringResource(
@@ -154,10 +154,6 @@ final class LanguageRegionViewModel {
                 defaultValue: "Couldn't save your changes. Check your iPhone's storage and try again."
             ))
         }
-    }
-
-    func dismissSaved() {
-        saved = false
     }
 
     // MARK: - Hours in the new zone

@@ -28,7 +28,8 @@ struct TeamView: View {
     var body: some View {
         ScrollView {
             StaggeredStack(spacing: Spacing.lg) {
-                InlineNotice(style: .info, title: "team.later.title", message: "team.later.message")
+                // Explains the screen (D125: a status line, no box).
+                StatusLine(title: Text("team.later.title"), text: Text("team.later.message"), icon: .info)
                     .accessibilityIdentifier("team.later")
                 plansSection
             }

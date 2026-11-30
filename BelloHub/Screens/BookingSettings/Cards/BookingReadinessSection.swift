@@ -57,29 +57,22 @@ struct BookingReadinessSection: View {
         }
     }
 
+    /// Status lines only (D125): while something is missing the section title and the unchecked rows already say so,
+    /// so "Add the required items to go online" was removed; "Ready" and the services limit only inform.
     @ViewBuilder
     private var guidanceNotice: some View {
-        if !viewModel.isReadyToGoOnline {
-            InlineNotice(
-                style: .warning,
-                title: "bookingSettings.requirements.pendingTitle"
-            )
-            .accessibilityIdentifier("bookingSettings.requirements.pendingNotice")
-        } else {
-            InlineNotice(
-                style: .info,
-                title: "bookingSettings.requirements.readyTitle"
-            )
-            .accessibilityIdentifier("bookingSettings.requirements.readyNotice")
+        if viewModel.isReadyToGoOnline {
+            StatusLine(text: Text("bookingSettings.requirements.readyTitle"), icon: .check)
+                .accessibilityIdentifier("bookingSettings.requirements.readyNotice")
         }
         if viewModel.leavesServicesOut {
-            InlineNotice(
-                style: .info,
+            StatusLine(
                 title: Text(spoken: LocalizedStringResource(
                     "bookingSettings.servicesLimit",
                     defaultValue: "Your page shows \(PublishPayloads.servicesLimit) services at most"
                 ), locale: locale),
-                message: Text("bookingSettings.servicesLimit.message")
+                text: Text("bookingSettings.servicesLimit.message"),
+                icon: .info
             )
             .accessibilityIdentifier("bookingSettings.servicesLimitNotice")
         }

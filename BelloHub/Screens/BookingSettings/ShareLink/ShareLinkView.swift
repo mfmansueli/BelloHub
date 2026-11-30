@@ -76,21 +76,33 @@ struct ShareLinkView: View {
 
     // MARK: - Publishing
 
-    /// Online (the link works), preview (it does not yet, with the button that puts her online) or the failure.
+    /// Online (the link works), preview (it does not yet, with the button that puts her online) or the failure. One
+    /// notice at a time (D125, `ShareLinkNotices`): a block or a failure waits for her, so the status line waits.
     @ViewBuilder
     private var publishNotice: some View {
-        if case .error(let failure, let wasOnline) = publishing.state {
-            PublishFailureNotice(failure: failure, wasOnline: wasOnline, onRetry: pagePublish.retry)
-                .accessibilityIdentifier("shareLink.publishError")
-        }
-        if case .blocked(let reason) = publishing.state {
-            PublishBlockedNotice(reason: reason)
-                .accessibilityElement(children: .contain)
-                .accessibilityIdentifier("shareLink.publishBlocked")
+        let notice = ShareLinkNotices.ordered(state: publishing.state).first
+        switch notice {
+        case .publishFailure:
+            if case .error(let failure, let wasOnline) = publishing.state {
+                PublishFailureNotice(
+                    failure: failure, wasOnline: wasOnline, identifier: "shareLink.publishError",
+                    onRetry: pagePublish.retry
+                )
+            }
+        case .publishBlocked:
+            if case .blocked(let reason) = publishing.state {
+                PublishBlockedNotice(reason: reason)
+                    .accessibilityElement(children: .contain)
+                    .accessibilityIdentifier("shareLink.publishBlocked")
+            }
+        case .status, nil:
+            EmptyView()
         }
         if publishing.state.isLive {
-            InlineNotice(style: .info, title: "shareLink.online.title")
-                .accessibilityIdentifier("shareLink.online")
+            if notice == .status {
+                StatusLine(text: Text("shareLink.online.title"), icon: .check)
+                    .accessibilityIdentifier("shareLink.online")
+            }
             // The page just went online: the first booking request should not arrive without a sound (ENTRY-02).
             NotificationOfferSection(isPageLive: true, identifier: "shareLink.notificationOffer")
             if let link = viewModel.savedLink {
@@ -103,8 +115,10 @@ struct ShareLinkView: View {
                 .safariCover(isPresented: $showsPage, url: link.url)
             }
         } else {
-            notOnlineNotice
-                .accessibilityIdentifier("shareLink.notOnline")
+            if notice == .status {
+                notOnlineNotice
+                    .accessibilityIdentifier("shareLink.notOnline")
+            }
             Button { pagePublish.goOnline() } label: { Text("publish.action.goOnline") }
             .buttonStyle(.belloPrimary)
             .buttonLoading(isPublishing)
@@ -117,12 +131,15 @@ struct ShareLinkView: View {
     @ViewBuilder
     private var notOnlineNotice: some View {
         if publishing.state == .stopped {
-            InlineNotice(
-                style: .info, title: Text(PublishStatusText.stoppedTitle.localized(in: locale)),
-                message: Text(PublishStatusText.linkStatus(.stopped).localized(in: locale))
+            StatusLine(
+                title: Text(PublishStatusText.stoppedTitle.localized(in: locale)),
+                text: Text(PublishStatusText.linkStatus(.stopped).localized(in: locale)),
+                icon: .info
             )
         } else {
-            InlineNotice(style: .info, title: "shareLink.notOnline.title", message: "shareLink.notOnline.message")
+            StatusLine(
+                title: Text("shareLink.notOnline.title"), text: Text("shareLink.notOnline.message"), icon: .info
+            )
         }
     }
 

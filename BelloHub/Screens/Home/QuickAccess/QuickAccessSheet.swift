@@ -119,13 +119,13 @@ struct QuickAccessSheet: View {
     @ViewBuilder
     private var linkCard: some View {
         if viewModel.loadFailed {
-            ErrorNotice(
-                message: String(interface: LocalizedStringResource(
+            // D125: a retry that blocks nothing (the card below still shows), so an action line in the failure tone.
+            ActionLine(
+                text: Text(spoken: LocalizedStringResource(
                     "quickAccess.loadError", defaultValue: "Your booking page could not be read."
-                )),
-                actionTitle: "scheduling.tryAgain"
+                ), locale: locale),
+                tone: .attention, actionTitle: Text("scheduling.tryAgain"), identifier: "home.quickAccess.loadError"
             ) { viewModel.load(bookingSetup, timeZoneID: timeZoneID) }
-            .accessibilityIdentifier("home.quickAccess.loadError")
         }
         BookingLinkCard(
             link: link, shareMessage: shareMessage, isCopied: viewModel.copiedLink, state: publishing.state,

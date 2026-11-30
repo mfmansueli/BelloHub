@@ -321,7 +321,8 @@ final class OnboardingViewModel {
                 "onb.ready.saveError",
                 defaultValue: "Couldn't save your workspace. Check your iPhone's storage and try again."
             ))
-            // The notice sits under the cards, maybe below the fold: the toast says it where she looks (E11).
+            // The toast says it where she looks, with Try again (E11); it is the one notice for this failure (D125:
+            // a card under the cards said the same thing again, maybe below the fold).
             toasts?.show(.finishFailed, action: ToastAction(.tryAgain) { [weak self] in self?.finish() })
         }
     }

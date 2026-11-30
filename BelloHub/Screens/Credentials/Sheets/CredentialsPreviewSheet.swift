@@ -21,11 +21,12 @@ struct CredentialsPreviewSheet: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: Spacing.lg) {
+                    // Statuses, not warnings (D125): a line, no box.
                     if !showsOnPage {
-                        InlineNotice(style: .info, title: "credentials.preview.hidden")
+                        StatusLine(text: Text("credentials.preview.hidden"), icon: .info)
                             .accessibilityIdentifier("credentialsPreview.hidden")
                     } else if trainings.isEmpty && registration == nil {
-                        InlineNotice(style: .info, title: "credentials.preview.empty")
+                        StatusLine(text: Text("credentials.preview.empty"), icon: .info)
                             .accessibilityIdentifier("credentialsPreview.empty")
                     } else {
                         pageCard

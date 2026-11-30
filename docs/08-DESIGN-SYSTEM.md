@@ -109,10 +109,10 @@ Custom (documented with a "why" comment): `HeroCard` surface, status chips, avat
 - **`InsightTile`**: radius 20, wash background, 36 pt white-55 % icon disc, Fraunces numeral 30, label 13; the whole tile is one accessibility element and one tap target.
 - **`HeroCard`**: radius 30, graphite surface, glow, avatar with ring, Fraunces time 40, service line, chips, primary `.onHero` action and quiet secondary. One per key screen (Home next-up, ClientProfile, BeforeYouStart).
 - **`EmptyState`**: small composed illustration (two or three overlapping tinted shapes and one SF Symbol), 20/600 title, 15 secondary line giving the next action, one primary button.
-- **`InlineNotice`**: `.safety` (coral card, icon, title, body: allergies, contraindications, reaction), `.info` (sage), `.warning` (amber).
+- **`InlineNotice`**: level 3 (D125): `.safety` (coral card, icon, title, body: allergies, contraindications, reaction), `.warning` (amber); `.info` (sage) only where the client-area packages have not rebuilt yet. Levels 1 and 2 are `StatusLine` and `ActionLine` (DESIGN.md "Notice levels").
 - **`FieldRow` / `BelloTextField`**: height 52, radius 14, `sunken` fill, 1.5 pt `fieldBorder`; focus ring 3 pt `roseText` outside the field (matches the prototype's keyboard focus ring); error state with message under it and `accessibilityHint`.
 - **`SuccessSeal`**: circle pop, check draw, one ring (see `09-MOTION.md`).
-- **`OfflineBanner`, `SyncPill`, `Skeleton`**, **`FooterNote`** (privacy copy blocks).
+- **`SyncPill`, `Skeleton`** (offline is a `StatusLine` since D125), **`FooterNote`** (privacy copy blocks).
 - **`QRCodeView`**, **`BeforeAfterSlider`**, **`WaveformView`** (voice), **`CameraGuideOverlay`**.
 
 ## 7. Icons

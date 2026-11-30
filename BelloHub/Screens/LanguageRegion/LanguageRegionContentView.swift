@@ -75,18 +75,11 @@ struct LanguageRegionContentView: View {
 
     // MARK: - Sections
 
+    /// A failed save only. The "Saved." box is gone (D125): Save greys out, the haptic plays and VoiceOver hears it.
     @ViewBuilder
     private var notices: some View {
         if let message = viewModel.errorMessage {
             ErrorNotice(message: message).accessibilityIdentifier("languageRegion.error")
-        }
-        if viewModel.saved {
-            InlineNotice(style: .info, title: "languageRegion.saved")
-                .accessibilityIdentifier("languageRegion.savedNotice")
-                .task {
-                    try? await Task.sleep(for: .seconds(3))
-                    viewModel.dismissSaved()
-                }
         }
     }
 

@@ -26,6 +26,9 @@ struct CalendarContentView: View {
     @Environment(MainNavigation.self) private var navigation: MainNavigation?
     @Environment(ProfileService.self) private var profile
     @Environment(ToastService.self) private var toasts
+    @Environment(BookingSyncService.self) private var inbox: BookingSyncService?
+    @Environment(PublishingService.self) private var publishing: PublishingService?
+    @Environment(TimeZoneNoticeService.self) private var timeZone: TimeZoneNoticeService?
 
     init(viewModel: CalendarViewModel, settings: CalendarSettings) {
         _viewModel = State(initialValue: viewModel)
@@ -73,7 +76,7 @@ struct CalendarContentView: View {
         VStack(spacing: 0) {
             if !typeSize.isAccessibilitySize {
                 header(day: viewModel.selectedDay, now: now, stripSwipes: true)
-                timeZoneNotice(now: now)
+                notice(now: now)
             }
             if let message = viewModel.errorMessage {
                 ErrorNotice(message: message, actionTitle: "scheduling.tryAgain") { viewModel.startListening() }
@@ -115,7 +118,7 @@ struct CalendarContentView: View {
     private func pageTop(day: Date, now: Date) -> some View {
         if typeSize.isAccessibilitySize {
             header(day: viewModel.mode == .day ? day : viewModel.selectedDay, now: now, stripSwipes: false)
-            timeZoneNotice(now: now)
+            notice(now: now)
         }
     }
 
@@ -128,10 +131,26 @@ struct CalendarContentView: View {
         .background(Palette.bg)
     }
 
-    /// Which zone these times are in, when the iPhone is in another one (tz-mismatch-notice). It travels with the
+    /// The one line under the header (D125): which zone these times are in when the iPhone is in another one
+    /// (tz-mismatch-notice), or else the sync line, which used to be a pill above the whole tab. It travels with the
     /// header, so the day scrolled to the current hour never hides it.
-    private func timeZoneNotice(now: Date) -> some View {
-        TimeZoneNoticeView(placement: .row, formatters: formatters, now: now)
+    @ViewBuilder
+    private func notice(now: Date) -> some View {
+        switch CalendarNotice.shown(
+            hasError: viewModel.errorMessage != nil,
+            showsTimeZone: timeZone?.mismatch(businessZoneID: profile.profile?.timeZoneID, now: now) != nil,
+            sync: SyncNotice.current(inbox: inbox, publishing: publishing)
+        ) {
+        case .timeZone?:
+            TimeZoneNoticeView(placement: .calendar, formatters: formatters, now: now)
+                .padding(.horizontal, Spacing.gutter)
+        case .sync(let sync)?:
+            SyncNoticeLine(notice: sync) { navigation?.openMore(QuickAccessItem.bookingPage.path) }
+                .padding(.horizontal, Spacing.gutter)
+                .padding(.vertical, Spacing.xs)
+        case nil:
+            EmptyView()
+        }
     }
 
     private var modeBinding: Binding<CalendarViewModel.Mode> {
