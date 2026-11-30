@@ -13,6 +13,11 @@ import SwiftUI
 /// The first child is the visible label; the rest are hidden one-line copies of each word (give them `.hidden()`),
 /// measured like `SegmentFitLayout` measures its words.
 struct WordFitLayout: Layout {
+    /// Places the hidden words far above the label instead of on it. A centered label (`SegmentGrid`'s cells) would
+    /// draw over a hidden word placed at its leading edge, and the snapshot harness, which finds hidden texts by
+    /// drawing with and without texts, would then read that word as drawn and report an overlap.
+    var parksWords = false
+
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
         guard let label = subviews.first else { return .zero }
         let width: CGFloat
@@ -29,10 +34,14 @@ struct WordFitLayout: Layout {
         guard let label = subviews.first else { return }
         label.place(at: bounds.origin, proposal: ProposedViewSize(width: bounds.width, height: bounds.height))
         // The measured words are hidden: placed only because every subview must be.
+        let spot = parksWords ? CGPoint(x: bounds.minX, y: bounds.minY - Self.parkingOffset) : bounds.origin
         for word in subviews.dropFirst() {
-            word.place(at: bounds.origin, proposal: .unspecified)
+            word.place(at: spot, proposal: .unspecified)
         }
     }
+
+    /// How far above the label parked words go: well outside any screen.
+    private static let parkingOffset: CGFloat = 10_000
 
     /// The width the label needs so no word breaks: its widest word, rounded up (a word of 60.2 pt never gets 60).
     /// Pure, so the rule is tested without a view.
