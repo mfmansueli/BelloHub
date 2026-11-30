@@ -126,7 +126,7 @@ struct HomeCardsSnapshotTests {
         )
         return HomeNextVisitCard(
             digest: digest, visit: AgendaDigest.Visit(appointment: visit, client: client),
-            formatters: context.formatters, onBeforeYouStart: {}, onRunningLate: {},
+            formatters: context.formatters, onRunningLate: {},
             showsRunningLate: daysFromNow == 0
         )
     }
