@@ -46,17 +46,21 @@ final class FormSendViewModel {
     private let vault: VaultService
     private let forms: (any FormVersionProviding)?
     private let clipboard: any ClipboardWriting
+    private let professions: [ProfessionID]
+    private let localization: AppLocalization
     private let now: @Sendable () -> Date
 
     init(
         clientID: UUID, linkID: UUID? = nil, links: FormLinkService, vault: VaultService,
-        forms: (any FormVersionProviding)?, clipboard: any ClipboardWriting = SystemClipboard(),
-        now: @escaping @Sendable () -> Date = { Date() }
+        forms: (any FormVersionProviding)?, professions: [ProfessionID] = [], locale: Locale = InterfaceLocale.current,
+        clipboard: any ClipboardWriting = SystemClipboard(), now: @escaping @Sendable () -> Date = { Date() }
     ) {
         self.clientID = clientID
         self.links = links
         self.vault = vault
         self.forms = forms
+        self.professions = professions
+        localization = AppLocalization(locale: locale)
         self.clipboard = clipboard
         self.now = now
         if let linkID { phase = .link(linkID) }
@@ -191,28 +195,28 @@ final class FormSendViewModel {
         Task { await links.markShared(link, via: channel) }
     }
 
-    func cancelLink(onDone: @escaping @MainActor () -> Void) {
-        Task {
-            guard let link else { return }
-            isWorking = true
-            defer { isWorking = false }
-            do {
-                try await links.cancel(link)
-                address = nil
-                phase = .choosing
-                onDone()
-            } catch {
-                errorMessage = Self.text(for: error)
-            }
+    /// Cancels the link on the status; true when it is gone (the sheet goes back to the list).
+    func cancelLinkAsync() async -> Bool {
+        guard let link, !isWorking else { return false }
+        isWorking = true
+        defer { isWorking = false }
+        do throws(FormLinkError) {
+            try await links.cancel(link)
+            address = nil
+            phase = .choosing
+            return true
+        } catch {
+            errorMessage = Self.text(for: error)
+            return false
         }
     }
 
     // MARK: - Private
 
     private func reloadChoices(preferredID: String?) async {
-        let templates = (try? await vault.repository?.healthFormTemplates()) ?? []
+        let health = await links.currentHealthTemplate(professions: professions, localization: localization)
         choices = FormSendChoices.make(
-            health: HealthFormTemplateRules.current(of: templates), forms: forms?.forms ?? [],
+            health: health, forms: forms?.forms ?? [],
             access: forms?.currentAccess ?? FormsAccess(hasPro: false)
         )
         selectedID = FormSendChoices.preselected(in: choices, preferredID: preferredID)?.id

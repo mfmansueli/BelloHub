@@ -36,7 +36,7 @@ struct NavigationTitleFitTests {
         "workplace.address.searchTitle", "account.field.profession", "clientWhatsApp.title",
         "clientKnowledge.title", "clientMerge.conflicts.title", "clientMerge.title", "credentials.preview.title",
         "credentials.title", "export.title", "exportRecord.title", "fieldEditor.addTitle", "fieldEditor.editTitle",
-        "formTemplates.title", "health.title", "help.title", "incident.title", "incidentDetail.title",
+        "formSend.title", "formTemplates.title", "health.title", "help.title", "incident.title", "incidentDetail.title",
         "newAppointment.title", "noShowHistory.title", "noShowMark.title", "noShowPolicy.title", "onb.service.title",
         "onb.terminology.addTitle", "privacy.title", "products.editor.addTitle", "products.editor.editTitle",
         "quickReplies.editor.addTitle", "quickReplies.editor.editTitle", "recordHistory.correction.title",

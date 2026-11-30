@@ -79,6 +79,12 @@ struct InboxServices {
         )
     }
 
+    /// Sign-out: the client links and the form links the session kept in memory go.
+    func clearLinks() {
+        clientLinks.clear()
+        formLinks.clear()
+    }
+
     /// Clears the booking-site warning from manual visits that no longer go to the booking site (D-E: her page is not
     /// online, or the client has no phone), so a visit added while she used the app as an agenda only never says it
     /// failed. Silent, and nothing is retried. Run when the app opens unlocked, after publishing started.

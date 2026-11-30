@@ -17,6 +17,8 @@ struct FormSendSheet<NewForm: View>: View {
 
     @Environment(FormLinkService.self) private var links
     @Environment(VaultService.self) private var vault
+    @Environment(ProfileService.self) private var profile: ProfileService?
+    @Environment(\.locale) private var locale
 
     init(
         clientID: UUID, linkID: UUID? = nil,
@@ -30,6 +32,7 @@ struct FormSendSheet<NewForm: View>: View {
     var body: some View {
         FormSendContentView(
             clientID: clientID, linkID: linkID, links: links, vault: vault, forms: links.forms,
+            professions: profile?.profile?.professions ?? [], locale: locale,
             offersNewForm: ObjectIdentifier(NewForm.self) != ObjectIdentifier(EmptyView.self), newForm: newForm
         )
     }

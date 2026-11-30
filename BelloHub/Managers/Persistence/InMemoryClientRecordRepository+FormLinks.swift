@@ -65,7 +65,9 @@ extension InMemoryClientRecordRepository {
     }
 
     func formResponseCounts() -> [UUID: Int] {
-        formLinkMemory.responsesByID.values.reduce(into: [:]) { counts, response in counts[response.formID, default: 0] += 1 }
+        formLinkMemory.responsesByID.values.reduce(into: [:]) { counts, response in
+            counts[response.formID, default: 0] += 1
+        }
     }
 
     private static func newestFirst(_ responses: some Sequence<FormResponse>) -> [FormResponse] {

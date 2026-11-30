@@ -41,9 +41,7 @@ actor InMemoryClientRecordRepository: ClientRecordRepository {
     var patchTestsByID: [UUID: PatchTest] = [:]
     let clock: @Sendable () -> Date
     var bookingSetupMemory = BookingSetupMemory()
-    // Not private: the time blocks live in `InMemoryClientRecordRepository+TimeBlocks.swift`.
     var timeBlocksByID: [UUID: TimeBlock] = [:]
-    // Not private: the form links live in `InMemoryClientRecordRepository+FormLinks.swift`.
     var formLinkMemory = FormLinkMemory()
     let changes = VaultChangeBroadcaster()
 

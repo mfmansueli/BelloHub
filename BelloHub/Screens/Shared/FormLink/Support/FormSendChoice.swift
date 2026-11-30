@@ -16,9 +16,6 @@ struct FormSendChoice: Identifiable, Hashable, Sendable {
     let needsPro: Bool
 
     var id: String {
-        switch target {
-        case .health: "health"
-        case .custom(let formID, _): formID.uuidString
-        }
+        target.formID?.uuidString ?? "health"
     }
 }

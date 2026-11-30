@@ -283,6 +283,17 @@ Next step shown: "Send to {name}" (`:138`) - ✅
 | Send | "Thank you" + reply + "Back to my appointment" | yes | 🟡 | 🔧 d1463521 did `cl5.reply.care` "{name} has your message." (JOURNEY-11) and b509ce8f names the client on the app card; left: the check-in never reaches her record (CLI-01, wave 5 FT-10) |
 States: closed ✅ · seal / key failure - sealed again to her current key, as Cl-4 (🔧 a5d844ca) ✅ · photo error ✅.
 
+### Cl-10 Her form by link  (`routes/form/FormLinkPage.tsx`, `CustomFormPage.tsx`, `LinkStates.tsx`, `/f/{token}`)
+Reached from: the individual link she shares from the app ("Send form", D132); never from the booking page.
+Purpose: the client answers her form (or the health form) once, sealed to her iPhone.
+Next step shown: intro → one question per step ("Necessário" marks the required ones) → review with Change → Send (busy while sealing) → done page with no result - ✅
+| Element | Leads to | Reaches purpose? | Status | Note |
+|---|---|---|---|---|
+| Start | first question | yes | 🔧 FORMS-B | Shows how many questions and about how long |
+| Each answer type (text, one, several, number, yes/no) | next step | yes | 🔧 FORMS-B | Yes/no in the reader's language; numbers checked in place |
+| Send | sealed `form` envelope (or `intake` with `linkId` for the health form) → done page | yes | 🔧 FORMS-B | Points, indicators and results never reach the page |
+States: expired, cancelled (gone), already answered, seal / key failure, offline ✅.
+
 ### Cl-7 Your information  (`routes/data/MyDataPage.tsx`, `/m/{token}/data`)
 Reached from: Bk-9 "Your information".
 Purpose: know what she keeps; ask for a copy or deletion.

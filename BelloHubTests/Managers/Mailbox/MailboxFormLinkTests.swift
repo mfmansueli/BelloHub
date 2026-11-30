@@ -28,8 +28,8 @@ struct MailboxFormLinkTests {
             "answers": [
                 ["questionID": makeID(10).uuidString.lowercased(),
                  "value": ["choices": [makeID(12).uuidString.lowercased()]]],
-                ["questionID": makeID(99).uuidString.lowercased(), "value": ["text": "not in this version"]],
-            ],
+                ["questionID": makeID(99).uuidString.lowercased(), "value": ["text": "not in this version"]]
+            ]
         ]
     }
 

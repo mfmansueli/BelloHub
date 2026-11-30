@@ -19,11 +19,12 @@ struct FormSendContentView<NewForm: View>: View {
 
     init(
         clientID: UUID, linkID: UUID?, links: FormLinkService, vault: VaultService,
-        forms: (any FormVersionProviding)?, offersNewForm: Bool,
+        forms: (any FormVersionProviding)?, professions: [ProfessionID], locale: Locale, offersNewForm: Bool,
         newForm: @escaping (_ onSaved: @escaping (CustomForm) -> Void) -> NewForm
     ) {
         _viewModel = State(initialValue: FormSendViewModel(
-            clientID: clientID, linkID: linkID, links: links, vault: vault, forms: forms
+            clientID: clientID, linkID: linkID, links: links, vault: vault, forms: forms,
+            professions: professions, locale: locale
         ))
         self.offersNewForm = offersNewForm
         self.newForm = newForm
@@ -44,7 +45,6 @@ struct FormSendContentView<NewForm: View>: View {
                 }
         }
         .task { await viewModel.loadAsync() }
-        .toastHost(inPresentation: true)
         .presentationDetents([.large])
         .belloSheet(isPresented: $viewModel.showsPro) { PaywallSheet() }
         .belloSheet(isPresented: $viewModel.showsCreate) {

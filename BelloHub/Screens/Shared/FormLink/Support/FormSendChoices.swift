@@ -18,7 +18,7 @@ enum FormSendChoices {
             ))
         }
         for form in forms where !form.questions.isEmpty {
-            let target = FormLinkTarget.custom(formID: form.formID, version: form.version)
+            let target = FormLinkTarget(form)
             choices.append(FormSendChoice(
                 target: target, title: form.title, questionCount: form.questions.count,
                 needsPro: FormLinkRules.needsPro(target, access: access)

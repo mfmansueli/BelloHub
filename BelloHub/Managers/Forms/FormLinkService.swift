@@ -28,15 +28,18 @@ final class FormLinkService {
     @ObservationIgnored private let queue: OutboundQueue?
     /// Her own forms (`FormsService`), wired after both exist; nil sends only the health form.
     @ObservationIgnored weak var forms: (any FormVersionProviding)?
+    @ObservationIgnored private let catalogs: any HealthFormCatalogProviding
     @ObservationIgnored private let now: @Sendable () -> Date
 
     init(
         vault: VaultService, inbox: any InboxRepository, queue: OutboundQueue?,
+        catalogs: any HealthFormCatalogProviding = BundleHealthFormCatalogProvider(),
         now: @escaping @Sendable () -> Date = { Date() }
     ) {
         self.vault = vault
         self.inbox = inbox
         self.queue = queue
+        self.catalogs = catalogs
         self.now = now
     }
 
@@ -61,6 +64,18 @@ final class FormLinkService {
 
     func link(id: UUID) -> FormLink? {
         links.first { $0.id == id }
+    }
+
+    /// The health form she sends today. One she never opened in Settings has none stored yet: the default for her
+    /// professions is stored as version 1 at once, as Settings does, so the answer can always find its questions.
+    func currentHealthTemplate(
+        professions: [ProfessionID], localization: AppLocalization
+    ) async -> HealthFormTemplate? {
+        guard let repository = vault.repository else { return nil }
+        if let stored = try? await repository.healthFormTemplates(),
+           let current = HealthFormTemplateRules.current(of: stored) { return current }
+        guard let catalog = try? catalogs.catalog(for: localization) else { return nil }
+        return try? await repository.currentHealthFormTemplate(catalog: catalog, professions: professions, now: now())
     }
 
     /// What the client's record shows about her links and answers (RECORD-1).

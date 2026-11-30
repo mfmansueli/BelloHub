@@ -37,10 +37,10 @@ enum MailboxNotification {
         LocalAlert(
             id: "bello.mailbox.\(itemID)", threadID: threadID,
             title: String(interface: LocalizedStringResource(
-                "push.mailbox.formAnswer.title", defaultValue: "You received an answer"
+                "push.mailbox.formAnswer.title", defaultValue: "Form answer received"
             )),
             body: String(interface: LocalizedStringResource(
-                "push.mailbox.formAnswer.body", defaultValue: "Open Bello Hub to see it."
+                "push.mailbox.formAnswer.body", defaultValue: "A client answered a form you sent."
             )),
             userInfo: NotificationRoute.userInfo(local: NotificationRoute.formAnswerKind, id: clientID.uuidString),
             deliverAt: deliveryDate(.formReceived, prefs: prefs, now: now, calendar: calendar)

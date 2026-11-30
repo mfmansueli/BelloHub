@@ -25,7 +25,8 @@ struct RepositoryFormLinksContractTests {
         #expect(try await repository.formLinks().isEmpty)
     }
 
-    @Test("The same answer arriving twice is kept once; reviewing it keeps its answers", arguments: RepositoryFlavor.allCases)
+    @Test("The same answer arriving twice is kept once; reviewing it keeps its answers",
+          arguments: RepositoryFlavor.allCases)
     func responses(flavor: RepositoryFlavor) async throws {
         let (repository, ana) = try fixture.seeded(flavor)
         _ = try await repository.save(ana)

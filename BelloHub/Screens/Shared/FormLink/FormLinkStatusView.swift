@@ -88,7 +88,8 @@ struct FormLinkStatusView: View {
                 Group {
                     if let address = viewModel.address {
                         Text(verbatim: address.url.absoluteString)
-                            .font(Typography.callout.monospaced())
+                            .font(Typography.callout)
+                            .monospaced()
                             .foregroundStyle(Palette.ink)
                             .textSelection(.enabled)
                             .environment(\.layoutDirection, .leftToRight)
@@ -149,7 +150,7 @@ struct FormLinkStatusView: View {
                     .accessibilityIdentifier("formLink.cancelButton")
                     .anchoredConfirmation(Text("formLink.cancel.confirmTitle"), isPresented: $confirmsCancel) {
                         Button(role: .destructive) {
-                            viewModel.cancelLink(onDone: onCancelled)
+                            Task { if await viewModel.cancelLinkAsync() { onCancelled() } }
                         } label: { Text("formLink.cancel.confirm") }
                             .accessibilityIdentifier("formLink.cancelConfirmButton")
                         Button(role: .cancel) {} label: { Text("formLink.cancel.keep") }
@@ -184,20 +185,23 @@ struct FormLinkStatusView: View {
 
     private var individualNote: String {
         String(localized: LocalizedStringResource(
-            "formLink.individual", defaultValue: "Just for \(firstName)'s answer."
+            "formLink.individual", defaultValue: "Just for \(firstName): one answer, saved to their record."
         ).localized(in: locale))
     }
 
     private var footnote: String {
         String(localized: LocalizedStringResource(
             "formLink.footnote",
-            defaultValue: "Creating the link sends nothing: it reaches \(firstName) only when you share it."
+            defaultValue: """
+            Creating the link sends nothing: \(firstName) gets it only when you share it. \
+            Bello Hub doesn't know if the message was delivered or read.
+            """
         ).localized(in: locale))
     }
 
     private var cancelMessage: String {
         String(localized: LocalizedStringResource(
-            "formLink.cancel.confirmMessage", defaultValue: "\(firstName) will no longer be able to answer with it."
+            "formLink.cancel.confirmMessage", defaultValue: "\(firstName) can no longer answer with it."
         ).localized(in: locale))
     }
 

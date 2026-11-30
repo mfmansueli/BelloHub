@@ -136,16 +136,6 @@ struct RemoteInboxRepository: InboxRepository {
         return ClientManageLink(url: url, expiresAt: answer.expiresAt)
     }
 
-    func createFormLink(linkId: String, form: PublicForm?) async throws -> FormLinkAddress {
-        let answer: ManageLinkAnswer = try await perform("createFormLink", FormLinkRequest(linkId: linkId, form: form))
-        guard let url = URL(string: answer.url), url.scheme == "https" else { throw BookingRepositoryError.rejected }
-        return FormLinkAddress(url: url, expiresAt: answer.expiresAt)
-    }
-
-    func cancelFormLink(linkId: String) async throws {
-        let _: Acknowledged = try await perform("cancelFormLink", FormLinkIDRequest(linkId: linkId))
-    }
-
     func removeWaitlistEntry(id: String) async throws {
         let _: Acknowledged = try await perform("removeWaitlistEntry", WaitlistIDRequest(waitlistId: id))
     }
@@ -214,7 +204,8 @@ struct RemoteInboxRepository: InboxRepository {
         rows.compactMap { try? CallableJSON.decoder.decode(Row.self, from: $0) }
     }
 
-    private func perform<Request: Encodable, Response: Decodable>(
+    /// Internal for +FormLinks.
+    func perform<Request: Encodable, Response: Decodable>(
         _ function: String, _ request: Request
     ) async throws -> Response {
         do {
@@ -265,22 +256,6 @@ struct RemoteInboxRepository: InboxRepository {
     }
 
     private struct BookingIDRequest: Encodable { let bookingId: String }
-
-    /// No `form` key at all for the health form (the contract's optional field, not a null).
-    private struct FormLinkRequest: Encodable {
-        let linkId: String
-        let form: PublicForm?
-
-        func encode(to encoder: any Encoder) throws {
-            var container = encoder.container(keyedBy: CodingKeys.self)
-            try container.encode(linkId, forKey: .linkId)
-            try container.encodeIfPresent(form, forKey: .form)
-        }
-
-        private enum CodingKeys: String, CodingKey { case linkId, form }
-    }
-
-    private struct FormLinkIDRequest: Encodable { let linkId: String }
 
     /// `by` is left out for her own cancel (the server's default), "client" when the client asked (JOURNEY-02).
     private struct CancelRequest: Encodable {

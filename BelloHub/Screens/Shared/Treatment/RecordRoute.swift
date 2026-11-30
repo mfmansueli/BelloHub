@@ -25,6 +25,9 @@ enum RecordSheet: Hashable, Identifiable, Sendable {
     case exportRecord(clientID: UUID)
     /// Photos that belong to no visit, to place each one in the visit it came from.
     case organizePhotos(clientID: UUID)
+    /// "Send form" (D132): the health form or one of her own forms, by an individual link; with `linkID`, that
+    /// link's status.
+    case sendForm(clientID: UUID, linkID: UUID? = nil)
 
     var id: Self { self }
 }

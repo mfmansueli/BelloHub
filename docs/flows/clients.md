@@ -57,6 +57,7 @@ Taps from Home / appointment / client: 2 / 1 / 0
 | Section picker History / Photos / Info / Documents (`ClientRecordSectionPicker.swift`) | switches the section | yes | ✅ | Menu at accessibility sizes |
 | Menu "Edit details" (`:169-172`) | 4.3 | yes | ✅ | |
 | Menu "New appointment" (`ClientProfileView.swift:240-243`) | 3.1 sheet with the client | yes | 🔧 f3ac4c15 | On a day with no visit "Book next visit" is now the record's primary action, so booking no longer hides in the ⋯ menu (CLI-20) |
+| Menu "Send form" (`ClientProfileView.swift` actions menu, `RecordSheet.sendForm`) | `Shared/FormLink/FormSendSheet`: health form or her own form → Create link → status (Copy, Share, Cancel link) | yes | 🔧 FORMS-B (D132) | Replaces "Send health form" (booking-bound, D62-6) in the menu; the appointment keeps its booking health-form link. Entry for RECORD-1 (Information/Documents, "Link shared · no answer yet" line): `FormSendSheet(clientID:linkID:)`, `FormLinkService.status(for:)` → `ClientFormsStatus` |
 | Menu "Log a reaction" (`:177-180`, was "Report an incident") | 4.9 sheet, no visit | yes | ✅ | |
 | Menu "Export record" (`:181-184`) | 4.10 sheet | yes | ✅ | Same sheet as 4.3 "Export data" |
 | (missing) Record history 4.7 | - | - | ⛔ | 🔧 cf18835d did the full-size photo viewer from the record (CLI-09); left: `RecordRoute.history` is still built only on a DEBUG route (`Health/Support/HealthDebugRoute.swift`) (wave 5 AL-02) |

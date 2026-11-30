@@ -263,6 +263,14 @@ final class OutboundQueue {
             try await repository.registerDevice(fcmToken: fcmToken, locale: locale)
         case .unregisterDevice(let fcmToken):
             try await repository.unregisterDevice(fcmToken: fcmToken)
+        default:
+            try await performRecordWrite(kind)
+        }
+    }
+
+    /// The writes about one client's data on the server (deletion, D74; a cancelled form link, D132).
+    private func performRecordWrite(_ kind: OutboundAction.Kind) async throws {
+        switch kind {
         case .deleteClientServerData(let phone, let bookingIds):
             try await repository.deleteClientServerData(phone: phone, bookingIds: bookingIds)
         case .cancelFormLink(let linkId):

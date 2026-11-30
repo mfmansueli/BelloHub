@@ -15,7 +15,7 @@ struct FormResponseRulesTests {
     func keepsGoodAnswers() {
         let answers = makeAnswers([
             (10, choices(12)), (20, choices(21, 22)), (30, .choices([FormOption.yesID])),
-            (40, .text("  New serum  ")), (50, .number(7.5)),
+            (40, .text("  New serum  ")), (50, .number(7.5))
         ])
         let kept = FormResponseRules.kept(answers, for: form)
         #expect(kept.count == 5)
@@ -31,7 +31,7 @@ struct FormResponseRulesTests {
             (20, choices(21, 77, 21)),
             (30, choices(11)),
             (40, .number(3)),
-            (50, .number(.infinity)),
+            (50, .number(.infinity))
         ])
         let kept = FormResponseRules.kept(answers, for: form)
         #expect(kept == makeAnswers([(20, choices(21))]))

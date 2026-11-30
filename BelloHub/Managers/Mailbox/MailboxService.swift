@@ -29,7 +29,8 @@ final class MailboxService {
     var messages: [MailboxMessage] = []
     var undecryptable: [UndecryptableItem] = []
     /// Forms imported and not yet opened from the inbox.
-    private(set) var imports: [HealthFormImport] = []
+    /// Set only here and by +Forms.
+    var imports: [HealthFormImport] = []
     /// JOURNEY-01: what she did about each open data request, by item id (+DataRequests).
     var dataRequests: [String: DataRequestProgress] = [:]
     /// JOURNEY-01: the data requests she marked handled, newest last (+DataRequests).
@@ -48,14 +49,15 @@ final class MailboxService {
 
     @ObservationIgnored private let repository: any InboxRepository
     @ObservationIgnored private let opener: MailboxItemOpener
-    @ObservationIgnored private let vault: VaultService
+    /// Internal for +FormLinks.
+    @ObservationIgnored let vault: VaultService
     /// Internal for +DataRequests, which keeps and resends a refused server deletion (D74).
     @ObservationIgnored let queue: OutboundQueue
     @ObservationIgnored private let bookings: BookingSyncService
-    @ObservationIgnored private let resolver: MailboxClientResolver
-    @ObservationIgnored private let notifier: any ImmediateNotifying
+    @ObservationIgnored let resolver: MailboxClientResolver
+    @ObservationIgnored let notifier: any ImmediateNotifying
     @ObservationIgnored private let delivered: (any DeliveredAlertsReading)?
-    @ObservationIgnored private let prefs: any NotificationPrefsStoring
+    @ObservationIgnored let prefs: any NotificationPrefsStoring
     @ObservationIgnored private let defaults: UserDefaults
     @ObservationIgnored private let now: @Sendable () -> Date
     @ObservationIgnored private var userID: String?
@@ -223,121 +225,6 @@ final class MailboxService {
 
     /// SEC-03: filed by itself only through her own visit of the booking the server tied to the item (`item.bookingId`;
     /// another id inside the envelope leaves it unmatched). Who it only looks like waits for her to confirm (D82).
-    private func processIntake(_ plaintext: Data, item: MailboxItem) async {
-        guard let payload = try? IntakePayload.decode(plaintext) else { return record(item, .badPayload) }
-        guard vault.repository != nil else { return }
-        if item.formLinkId != nil || payload.linkId != nil { return await processLinkedIntake(payload, item: item) }
-        guard payload.bookingId.isEmpty || payload.bookingId == item.bookingId else { return record(item, .unmatched) }
-        do {
-            let finding = try await resolver.find(bookingID: item.bookingId, name: payload.clientName)
-            guard let clientID = finding.match?.clientID else {
-                return record(item, .unmatched, likely: finding.likely?.clientID)
-            }
-            await importIntake(payload, item: item, clientID: clientID)
-        } catch {
-            errorMessage = BookingSyncService.text(for: error)
-        }
-    }
-
-    /// Writes the form into `clientID`'s record once, acknowledges it and announces it. True when it is in the record.
-    @discardableResult
-    private func importIntake(
-        _ payload: IntakePayload, item: MailboxItem, clientID: UUID, link: FormLink? = nil
-    ) async -> Bool {
-        guard let repository = vault.repository else { return false }
-        do {
-            let version: Int
-            if let known = payload.formVersion {
-                version = known
-            } else {
-                version = HealthFormTemplateRules.current(of: try await repository.healthFormTemplates())?.version ?? 1
-            }
-            let form = HealthForm(
-                id: UUID(), clientID: clientID, formVersion: version, filledBy: .client,
-                isForMinor: payload.isForMinor, signedAt: payload.submittedAt ?? item.createdAt,
-                importedFromItemID: item.id, answers: payload.answers, minorName: payload.minorName
-            )
-            let imported = try await repository.importHealthForm(form)
-            if let link { try await answer(link, with: form.id, at: payload.submittedAt ?? item.createdAt) }
-            forget(item.id)
-            queue.enqueue(.acknowledgeMailboxItem(itemId: item.id))
-            guard imported else { return true }
-            imports.append(HealthFormImport(id: item.id, clientID: clientID, formID: form.id, at: now()))
-            persist()
-            guard ringsLocally(for: item.id) else { return true }
-            await notifier.post(MailboxNotification.healthForm(
-                itemID: item.id, clientID: clientID, prefs: prefs.load(), now: now(), calendar: .current
-            ))
-            return true
-        } catch {
-            errorMessage = BookingSyncService.text(for: error)
-            return false
-        }
-    }
-
-    // MARK: - Form links (D132)
-
-    /// The link the server tied to the item, as this iPhone made it. SEC-03 again: the link id inside the envelope
-    /// must be the one the server bound the item to, and only a link she made names the client. Nil (and the item
-    /// waits as unmatched, retried on every sync) when the link is not on this phone yet (another iPhone made it and
-    /// the vault has not synced) or was cancelled.
-    private func link(for item: MailboxItem, payloadLinkID: String?) async -> FormLink? {
-        guard let bound = item.formLinkId?.lowercased(), payloadLinkID?.lowercased() == bound,
-              let id = UUID(uuidString: bound), let repository = vault.repository,
-              let links = try? await repository.formLinks()
-        else { return nil }
-        return links.first { $0.id == id }
-    }
-
-    /// A health form sent through a form link: filed into the client the link was made for.
-    private func processLinkedIntake(_ payload: IntakePayload, item: MailboxItem) async {
-        guard let link = await link(for: item, payloadLinkID: payload.linkId), link.target.isHealth else {
-            return record(item, .unmatched)
-        }
-        if await importIntake(payload, item: item, clientID: link.clientID, link: link) { formLinkAnswered?() }
-    }
-
-    /// Her own form answered through its link: kept sealed with the client, against the version it was given on.
-    /// An answer to a version this iPhone does not have waits as unmatched (the vault may not have synced it yet).
-    private func processFormAnswer(_ plaintext: Data, item: MailboxItem) async {
-        guard let payload = try? FormAnswersPayload.decode(plaintext) else { return record(item, .badPayload) }
-        guard let repository = vault.repository else { return }
-        guard let link = await link(for: item, payloadLinkID: payload.linkID.uuidString),
-              link.target == .custom(formID: payload.formID, version: payload.version)
-        else { return record(item, .unmatched) }
-        do {
-            if let forms, forms.version(payload.version, of: payload.formID) == nil { try? await forms.load() }
-            guard let form = forms?.version(payload.version, of: payload.formID) else {
-                return record(item, .unmatched)
-            }
-            let submittedAt = payload.submittedAt ?? item.createdAt
-            let response = FormResponse(
-                clientID: link.clientID, formID: payload.formID, version: payload.version,
-                answers: FormResponseRules.kept(payload.answers, for: form), linkID: link.id,
-                sourceItemID: item.id, localeID: payload.localeID, submittedAt: submittedAt, receivedAt: now()
-            )
-            let imported = try await repository.importFormResponse(response)
-            try await answer(link, with: response.id, at: submittedAt)
-            forget(item.id)
-            queue.enqueue(.acknowledgeMailboxItem(itemId: item.id))
-            formLinkAnswered?()
-            guard imported, ringsLocally(for: item.id) else { return }
-            await notifier.post(MailboxNotification.formAnswer(
-                itemID: item.id, clientID: link.clientID, prefs: prefs.load(), now: now(), calendar: .current
-            ))
-        } catch {
-            errorMessage = BookingSyncService.text(for: error)
-        }
-    }
-
-    /// Records on the link that it brought its answer (once: a second answer never replaces the first).
-    private func answer(_ link: FormLink, with answerID: UUID, at date: Date) async throws {
-        guard let repository = vault.repository else { return }
-        let answered = FormLinkRules.answered(link, answerID: answerID, at: date)
-        guard answered != link else { return }
-        try await repository.save(answered)
-    }
-
     /// Messages that arrived before their visit or client was on the phone are matched again on every sync.
     private func matchMessages() async {
         for message in messages where message.match == nil {
@@ -367,7 +254,7 @@ final class MailboxService {
     // MARK: - Server alerts (D67)
 
     /// The app's own alert for `itemID` is only the fallback of a server that does not ring (`MailboxLocalAlert`).
-    private func ringsLocally(for itemID: String) -> Bool {
+    func ringsLocally(for itemID: String) -> Bool {
         MailboxLocalAlert.rings(itemID: itemID, serverAlerts: serverAlerts, delivered: deliveredAlerts)
     }
 
@@ -380,14 +267,14 @@ final class MailboxService {
         if !deliveredAlerts.isEmpty { serverDidAlert() }
     }
 
-    private func record(_ item: MailboxItem, _ reason: UndecryptableItem.Reason, likely: UUID? = nil) {
+    func record(_ item: MailboxItem, _ reason: UndecryptableItem.Reason, likely: UUID? = nil) {
         undecryptable.removeAll { $0.id == item.id }
         let entry = UndecryptableItem(id: item.id, kind: item.kind, reason: reason, at: now(), likelyClientID: likely)
         undecryptable.append(entry)
         persist()
     }
 
-    private func forget(_ id: String) {
+    func forget(_ id: String) {
         guard undecryptable.contains(where: { $0.id == id }) else { return }
         undecryptable.removeAll { $0.id == id }
         persist()
@@ -397,6 +284,11 @@ final class MailboxService {
 
     /// The service's clock, for +DataRequests.
     func currentDate() -> Date { now() }
+
+    /// The last sync problem, for +FormLinks.
+    func report(_ error: any Error) {
+        errorMessage = BookingSyncService.text(for: error)
+    }
 
     /// Kept per user at once; internal so +DataRequests saves its steps the same way.
     func persist() {

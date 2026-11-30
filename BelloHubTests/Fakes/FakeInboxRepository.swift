@@ -182,21 +182,6 @@ actor FakeInboxRepository: InboxRepository {
         return ClientManageLink(url: url, expiresAt: TestClock.now.addingTimeInterval(7 * 86_400))
     }
 
-    /// `https://bellohub.app/f/Form<linkId>…`, valid 30 days; a write failure makes it fail like the server.
-    func createFormLink(linkId: String, form: PublicForm?) async throws -> FormLinkAddress {
-        let target = form.map { "\($0.formID.uuidString.lowercased())v\($0.version)" } ?? "health"
-        try write("createFormLink:\(linkId):\(target)")
-        publishedForms[linkId] = form
-        let token = String(("Form" + linkId.filter { $0.isLetter || $0.isNumber } + String(repeating: "0", count: 22))
-            .prefix(22))
-        let url = URL(string: "https://bellohub.app/f/\(token)") ?? URL(filePath: "/")
-        return FormLinkAddress(url: url, expiresAt: TestClock.now.addingTimeInterval(FormLinkRules.lifetime))
-    }
-
-    func cancelFormLink(linkId: String) async throws {
-        try write("cancelFormLink:\(linkId)")
-    }
-
     func removeWaitlistEntry(id: String) async throws {
         try write("removeWaitlistEntry:\(id)")
         waitlist.removeAll { $0.id == id }
@@ -361,5 +346,22 @@ extension FakeInboxRepository {
         let token = String(("Link" + registration.appointmentId + String(repeating: "0", count: 22)).prefix(22))
         let url = URL(string: "https://bellohub.app/m/\(token)") ?? URL(filePath: "/")
         return ClientManageLink(url: url, expiresAt: registration.endsAt.addingTimeInterval(7 * 86_400))
+    }
+}
+
+extension FakeInboxRepository {
+    /// `https://bellohub.app/f/Form<linkId>…`, valid 30 days; a write failure makes it fail like the server.
+    func createFormLink(linkId: String, form: PublicForm?) async throws -> FormLinkAddress {
+        let target = form.map { "\($0.formID.uuidString.lowercased())v\($0.version)" } ?? "health"
+        try write("createFormLink:\(linkId):\(target)")
+        publishedForms[linkId] = form
+        let token = String(("Form" + linkId.filter { $0.isLetter || $0.isNumber } + String(repeating: "0", count: 22))
+            .prefix(22))
+        let url = URL(string: "https://bellohub.app/f/\(token)") ?? URL(filePath: "/")
+        return FormLinkAddress(url: url, expiresAt: TestClock.now.addingTimeInterval(FormLinkRules.lifetime))
+    }
+
+    func cancelFormLink(linkId: String) async throws {
+        try write("cancelFormLink:\(linkId)")
     }
 }

@@ -14,6 +14,11 @@ enum FormLinkTarget: Hashable, Codable, Sendable {
     case health(version: Int)
     case custom(formID: UUID, version: Int)
 
+    /// The current version of one of her forms.
+    init(_ form: CustomForm) {
+        self = .custom(formID: form.formID, version: form.version)
+    }
+
     var isHealth: Bool {
         if case .health = self { return true }
         return false

@@ -278,12 +278,10 @@ private extension ClientProfileView {
                 Label { Text("clientRecord.menu.newPlan") } icon: { Image(icon: .repeatArrows) }
             }
             .accessibilityIdentifier("clientRecord.menu.newPlan")
-            Button {
-                onAgendaSheet(.clientMessage(.init(clientID: clientID, kind: .healthForm(appointmentID: nil))))
-            } label: {
-                Label { Text("clientRecord.menu.sendHealthForm") } icon: { Image(icon: .document) }
+            Button { onRecordSheet(.sendForm(clientID: clientID)) } label: {
+                Label { Text("clientRecord.menu.sendForm") } icon: { Image(icon: .link) }
             }
-            .accessibilityIdentifier("clientRecord.menu.sendHealthForm")
+            .accessibilityIdentifier("clientRecord.menu.sendForm")
             Button { onRecordSheet(.incident(clientID: clientID, appointmentID: nil)) } label: {
                 Label { Text("clientProfile.record.incident") } icon: { Image(icon: .alert) }
             }

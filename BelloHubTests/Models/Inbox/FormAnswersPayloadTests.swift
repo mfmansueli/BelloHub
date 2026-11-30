@@ -21,9 +21,9 @@ struct FormAnswersPayloadTests {
                 ["questionID": "00000000-0000-4000-8000-000000000010",
                  "value": ["choices": ["00000000-0000-4000-8000-000000000012"]]],
                 ["questionID": "00000000-0000-4000-8000-000000000040", "value": ["text": "Oi"]],
-                ["questionID": "00000000-0000-4000-8000-000000000050", "value": ["number": 3.5]],
+                ["questionID": "00000000-0000-4000-8000-000000000050", "value": ["number": 3.5]]
             ],
-            "submittedAt": "2026-11-30T10:00:00.000Z", "_pad": "000",
+            "submittedAt": "2026-11-30T10:00:00.000Z", "_pad": "000"
         ]
     }
 
@@ -49,7 +49,7 @@ struct FormAnswersPayloadTests {
     @Test("A health form through a form link names its link instead of a booking")
     func intakeThroughALink() throws {
         let linked: [String: Any] = [
-            "schema": 2, "bookingId": "", "linkId": "link-1", "answers": ["medication": false], "isForMinor": false,
+            "schema": 2, "bookingId": "", "linkId": "link-1", "answers": ["medication": false], "isForMinor": false
         ]
         let payload = try IntakePayload.decode(try json(linked))
         #expect(payload.linkId == "link-1")
