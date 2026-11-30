@@ -120,6 +120,15 @@
       ]
     },
     {
+      "collectionGroup": "formLinks",
+      "fieldPath": "purgeAt",
+      "ttl": true,
+      "indexes": [
+        { "order": "ASCENDING", "queryScope": "COLLECTION" },
+        { "order": "DESCENDING", "queryScope": "COLLECTION" }
+      ]
+    },
+    {
       "collectionGroup": "tokens",
       "fieldPath": "fcmToken",
       "indexes": [

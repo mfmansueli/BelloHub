@@ -33,7 +33,11 @@ describe('firestore.indexes.json', () => {
     const ttl = file.fieldOverrides.filter((override) => override.ttl).map((override) => `${override.collectionGroup}.${override.fieldPath}`);
 
     expect(ttl.sort()).toEqual(
-      [C.items, C.holds, C.emailCodes, C.emailProofs, C.trustedDevices, C.rate, C.idempotency, C.audit, C.waitlist, C.portal, C.lapsedLinks, C.bookingAttempts].map((name) => `${name}.expiresAt`).sort()
+      [
+        ...[C.items, C.holds, C.emailCodes, C.emailProofs, C.trustedDevices, C.rate, C.idempotency, C.audit, C.waitlist, C.portal, C.lapsedLinks, C.bookingAttempts].map((name) => `${name}.expiresAt`),
+        // FORMS-B: a form link outlives its expiry by a week, so the page can say "expired" before it goes.
+        `${C.formLinks}.purgeAt`
+      ].sort()
     );
   });
 

@@ -70,7 +70,7 @@ describe('the Hosting block of firebase.json', () => {
     );
     const assets = hosting.headers.find((rule) => rule.source === '/assets/**')?.headers ?? [];
     expect(assets).toEqual([{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }]);
-    for (const source of ['/m/**', '/p/**', '/api/**']) {
+    for (const source of ['/m/**', '/p/**', '/f/**', '/api/**']) {
       const rule = hosting.headers.find((candidate) => candidate.source === source)?.headers ?? [];
       expect(rule, source).toContainEqual({ key: 'Cache-Control', value: 'no-store' });
     }

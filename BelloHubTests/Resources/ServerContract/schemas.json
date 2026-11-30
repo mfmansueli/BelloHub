@@ -114,6 +114,37 @@
       "additionalProperties": false
     }
   },
+  "cancelFormLink": {
+    "access": "owner",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "linkId": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+        }
+      },
+      "required": [
+        "linkId"
+      ],
+      "additionalProperties": false
+    },
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "ok": {
+          "type": "boolean",
+          "const": true
+        }
+      },
+      "required": [
+        "ok"
+      ],
+      "additionalProperties": false
+    }
+  },
   "checkBookingGate": {
     "access": "public",
     "input": {
@@ -605,6 +636,134 @@
           "additionalProperties": false
         }
       ]
+    }
+  },
+  "createFormLink": {
+    "access": "owner",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "linkId": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+        },
+        "form": {
+          "type": "object",
+          "properties": {
+            "formID": {
+              "type": "string",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+            },
+            "version": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100000
+            },
+            "title": {
+              "type": "string",
+              "maxLength": 320
+            },
+            "details": {
+              "type": "string",
+              "maxLength": 1600
+            },
+            "questions": {
+              "minItems": 1,
+              "maxItems": 50,
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+                  },
+                  "text": {
+                    "type": "string",
+                    "maxLength": 960
+                  },
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "text",
+                      "single",
+                      "multiple",
+                      "number",
+                      "yesNo"
+                    ]
+                  },
+                  "isRequired": {
+                    "type": "boolean"
+                  },
+                  "options": {
+                    "maxItems": 20,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+                        },
+                        "text": {
+                          "type": "string",
+                          "maxLength": 480
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "text"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "id",
+                  "text",
+                  "kind",
+                  "isRequired",
+                  "options"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "formID",
+            "version",
+            "title",
+            "details",
+            "questions"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "linkId"
+      ],
+      "additionalProperties": false
+    },
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "maxLength": 300,
+          "format": "uri"
+        },
+        "expiresAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "url",
+        "expiresAt"
+      ],
+      "additionalProperties": false
     }
   },
   "deleteAccount": {
@@ -1525,6 +1684,254 @@
       "additionalProperties": false
     }
   },
+  "getFormLinkContext": {
+    "access": "token",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "token": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{22}$"
+        }
+      },
+      "required": [
+        "token"
+      ],
+      "additionalProperties": false
+    },
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "linkId": {},
+        "slug": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{1,28}[a-z0-9]$"
+        },
+        "professional": {
+          "type": "object",
+          "properties": {
+            "displayName": {
+              "type": "string"
+            },
+            "businessName": {
+              "type": "string"
+            },
+            "whatsappE164": {
+              "type": "string",
+              "pattern": "^\\+[1-9]\\d{7,14}$"
+            },
+            "locales": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "pt-BR",
+                  "pt-PT",
+                  "es-MX",
+                  "es-419",
+                  "es",
+                  "en",
+                  "en-GB",
+                  "it",
+                  "fr",
+                  "de",
+                  "tr",
+                  "id",
+                  "hi",
+                  "ar"
+                ]
+              }
+            }
+          },
+          "required": [
+            "displayName",
+            "locales"
+          ],
+          "additionalProperties": false
+        },
+        "inboxKey": {
+          "type": "object",
+          "properties": {
+            "keyId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{11}$"
+            },
+            "alg": {
+              "type": "string",
+              "const": "hpke-v1"
+            },
+            "pub": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{43}$"
+            }
+          },
+          "required": [
+            "keyId",
+            "alg",
+            "pub"
+          ],
+          "additionalProperties": false
+        },
+        "expiresAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "answered": {
+          "type": "boolean"
+        },
+        "content": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "const": "custom"
+                },
+                "form": {
+                  "type": "object",
+                  "properties": {
+                    "formID": {
+                      "type": "string",
+                      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+                    },
+                    "version": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 100000
+                    },
+                    "title": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 80
+                    },
+                    "details": {
+                      "type": "string",
+                      "maxLength": 400
+                    },
+                    "questions": {
+                      "minItems": 1,
+                      "maxItems": 50,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+                          },
+                          "text": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 240
+                          },
+                          "kind": {
+                            "type": "string",
+                            "enum": [
+                              "text",
+                              "single",
+                              "multiple",
+                              "number",
+                              "yesNo"
+                            ]
+                          },
+                          "isRequired": {
+                            "type": "boolean"
+                          },
+                          "options": {
+                            "maxItems": 20,
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+                                },
+                                "text": {
+                                  "type": "string",
+                                  "maxLength": 120
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "text"
+                              ],
+                              "additionalProperties": false
+                            }
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "text",
+                          "kind",
+                          "isRequired",
+                          "options"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "formID",
+                    "version",
+                    "title",
+                    "details",
+                    "questions"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "kind",
+                "form"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "const": "health"
+                },
+                "formVersion": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "template": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string"
+                  },
+                  "additionalProperties": {}
+                }
+              },
+              "required": [
+                "kind",
+                "formVersion",
+                "template"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "linkId",
+        "slug",
+        "professional",
+        "inboxKey",
+        "expiresAt",
+        "answered",
+        "content"
+      ],
+      "additionalProperties": false
+    }
+  },
   "getHold": {
     "access": "public",
     "input": {
@@ -1610,12 +2017,14 @@
           "enum": [
             "intake",
             "checkin",
-            "datarequest"
+            "datarequest",
+            "form"
           ]
         },
         "bookingId": {
           "type": "string"
         },
+        "formLinkId": {},
         "createdAt": {
           "type": "string",
           "format": "date-time"
@@ -1640,7 +2049,8 @@
               "enum": [
                 "intake",
                 "checkin",
-                "datarequest"
+                "datarequest",
+                "form"
               ]
             },
             "itemId": {},
@@ -1669,7 +2079,6 @@
       "required": [
         "itemId",
         "kind",
-        "bookingId",
         "createdAt",
         "envelope"
       ],
@@ -5163,7 +5572,8 @@
               "enum": [
                 "intake",
                 "checkin",
-                "datarequest"
+                "datarequest",
+                "form"
               ]
             },
             "itemId": {
@@ -5190,6 +5600,13 @@
             "ct"
           ],
           "additionalProperties": false
+        },
+        "link": {
+          "type": "string",
+          "enum": [
+            "booking",
+            "form"
+          ]
         }
       },
       "required": [
