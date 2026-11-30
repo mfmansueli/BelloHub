@@ -337,8 +337,9 @@ Next step shown: + toolbar (55) - ✅
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
 | List picker (23) | context | yes | ✅ | Menu picker, native |
-| + (56) | add option sheet | yes | ✅ | |
-| Option row (136) | rename alert (68-73) | yes | ✅ | |
+| + (56) | New option sheet (✕, the list's name over the field, Keep for next time, Add) | yes | 🔧 KIT-1 | D126 |
+| Option row (136) | rename sheet with before → after (`ChangeConfirmSheet`); Save only once the name changes | yes | 🔧 KIT-1 | D126: was an alert |
+| Swipe / menu Delete | the one removal confirmation (`removalDialog`: Delete, Cancel) on the row | yes | 🔧 KIT-1 | D126 |
 | Swipe Archive (94) / Restore (117) | archived section | yes | ✅ | |
 | Edit (54) | reorder | yes | ✅ | also Move up / Move down / Move to top in each row's long-press menu and as VoiceOver actions, no drag (w5-axm a2bbc1d4) |
 | Products (39), Record fields (41) | 6.4, 6.13 | yes | ✅ | |

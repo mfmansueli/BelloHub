@@ -16,39 +16,28 @@ struct VisitAutosaveStatus: View {
     @Environment(\.locale) private var locale
 
     var body: some View {
+        // Notice level 1 (D126): a status line, no box; only a failure takes the alert color and a retry.
         Group {
             switch state {
             case .idle:
-                line(icon: Image(icon: .lock), text: Text("visitForm.autosave.idle"))
+                StatusLine(text: Text("visitForm.autosave.idle"), icon: .lock)
             case .saving:
-                HStack(spacing: Spacing.xs) {
-                    ProgressView().controlSize(.mini).accessibilityHidden(true)
-                    Text("visitForm.autosave.saving").fixedSize(horizontal: false, vertical: true)
-                }
+                StatusLine(text: Text("visitForm.autosave.saving"), isBusy: true)
             case .saved(let date):
-                line(icon: Image(icon: .check), text: Text(spoken: savedText(date), locale: locale))
+                StatusLine(text: Text(spoken: savedText(date), locale: locale), icon: .check)
             case .failed:
                 // Retry beside the line only while both fit whole; under it otherwise (ROW-1).
                 LabelValueLayout(spacing: Spacing.sm) {
-                    line(icon: Image(icon: .alert), text: Text("visitForm.autosave.failed"))
+                    StatusLine(text: Text("visitForm.autosave.failed"), icon: .alert, tone: .attention)
                     Button(action: onRetry) { Text("treatmentFlow.retry") }
                         .buttonStyle(.belloLink)
                         .accessibilityIdentifier("visitForm.autosave.retry")
                 }
             }
         }
-        .font(Typography.footnote)
-        .foregroundStyle(state == .failed ? Palette.coralText : Palette.ink2)
         .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("visitForm.autosave")
-    }
-
-    private func line(icon: Image, text: Text) -> some View {
-        HStack(spacing: Spacing.xs) {
-            icon.accessibilityHidden(true)
-            text.fixedSize(horizontal: false, vertical: true)
-        }
     }
 
     private func savedText(_ date: Date) -> String {

@@ -111,15 +111,17 @@ final class AccessibilityAuditUITests: XCTestCase {
         app.tab(4).tap()
         XCTAssertTrue(app.buttons["more.accountRow"].waitToExist(timeout: 5), "\(tag) more")
         try audit(app, "\(tag) more")
-        try walkMoreRow(app, row: "more.accountRow", first: app.textFields["account.nameField"], tag: "\(tag) account")
-        try walkMoreRow(app, row: "more.planRow", first: app.buttons["plan.choice.yearly"], tag: "\(tag) plan")
-        try walkMoreRow(
+        try walkSettingsRow(
+            app, row: "more.accountRow", first: app.textFields["account.nameField"], tag: "\(tag) account"
+        )
+        try walkSettingsRow(app, row: "more.planRow", first: app.buttons["plan.choice.yearly"], tag: "\(tag) plan")
+        try walkSettingsRow(
             app, row: "more.privacyRow", first: app.buttons["privacy.recoveryKeyRow"], tag: "\(tag) privacy"
         )
-        try walkMoreRow(
+        try walkSettingsRow(
             app, row: "more.bookingPageRow", first: app.navigationBars.firstMatch, tag: "\(tag) booking page"
         )
-        try walkMoreRow(app, row: "more.servicesRow", first: app.navigationBars.firstMatch, tag: "\(tag) services")
+        try walkSettingsRow(app, row: "more.servicesRow", first: app.navigationBars.firstMatch, tag: "\(tag) services")
         app.terminate()
     }
 
@@ -127,7 +129,7 @@ final class AccessibilityAuditUITests: XCTestCase {
     /// audited too.
     private func walkWorkplace(locale: String, largestText: Bool, tag: String) throws {
         let app = launch(locale: locale, largestText: largestText, arguments: ["-uiSeed", "onboarded"])
-        app.openMoreRow("more.bookingPageRow")
+        app.openSettingsRow("more.bookingPageRow")
         XCTAssertTrue(app.scrollUntilExists(app.buttons["bookingSettings.workplaceRow"]), "\(tag) workplace row")
         try audit(app, "\(tag) booking page, where you work row")
         app.tapButton("bookingSettings.workplaceRow")
@@ -191,7 +193,7 @@ final class AccessibilityAuditUITests: XCTestCase {
         )
     }
 
-    private func walkMoreRow(_ app: XCUIApplication, row: String, first: XCUIElement, tag: String) throws {
+    private func walkSettingsRow(_ app: XCUIApplication, row: String, first: XCUIElement, tag: String) throws {
         app.bringIntoView(app.buttons[row])
         app.tapButton(row)
         XCTAssertTrue(first.waitToExist(timeout: 8), tag)

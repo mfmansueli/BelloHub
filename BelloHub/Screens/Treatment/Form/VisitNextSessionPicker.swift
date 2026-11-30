@@ -19,8 +19,8 @@ struct VisitNextSessionPicker: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
             VisitFieldLabel(name: LocalizedStringResource("treatmentFlow.next.interval").resolved(in: locale))
-            TreatmentChipGroup(
-                title: LocalizedStringResource("treatmentFlow.next.interval").resolved(in: locale),
+            OptionChipsPicker(
+                title: Text("treatmentFlow.next.interval"),
                 options: VisitReturnChoices.chips(serviceWeeks: viewModel.defaultWeeks).map(String.init)
                     + [Self.noReturn],
                 isSelected: isSelected,

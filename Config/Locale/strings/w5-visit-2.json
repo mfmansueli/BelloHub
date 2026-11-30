@@ -1,0 +1,66 @@
+{
+ "languages": [
+  "en",
+  "pt-BR",
+  "pt-PT",
+  "es-MX",
+  "es",
+  "it",
+  "fr",
+  "de",
+  "tr",
+  "id",
+  "hi",
+  "ar"
+ ],
+ "strings": [
+  [
+   "treatmentFlow.camera.reference.tag",
+   "Log visit camera (VISIT-1), addressed to the professional (pt-BR você, pt-PT without você, es/es-MX tú, it tu, fr vous, de du, tr siz, id kamu, hi आप, ar neutral §4.1). (arg: date, day and month like \"Nov 2\") Small capsule on the top corner of the live camera preview: the earlier photo laid over the preview for framing was taken on that day. Same term as the switch \"Show previous photo\". At most about 24 Latin characters plus the date. Keep %@.",
+   "Previous photo: %@",
+   "Foto anterior: %@",
+   "Fotografia anterior: %@",
+   "Foto anterior: %@",
+   "Foto anterior: %@",
+   "Foto precedente: %@",
+   "Photo précédente : %@",
+   "Vorheriges Foto: %@",
+   "Önceki fotoğraf: %@",
+   "Foto sebelumnya: %@",
+   "पिछली फ़ोटो: %@",
+   "الصورة السابقة: %@"
+  ],
+  [
+   "treatmentFlow.camera.reference.none",
+   "Log visit camera (VISIT-1), addressed to the professional (pt-BR você, pt-PT without você, es/es-MX tú, it tu, fr vous, de du, tr siz, id kamu, hi आप, ar neutral §4.1). The same capsule on the live camera preview when this client has no earlier photo to frame against. At most about 24 Latin characters.",
+   "No previous photo",
+   "Sem foto anterior",
+   "Sem fotografia anterior",
+   "Sin foto anterior",
+   "Sin foto anterior",
+   "Nessuna foto precedente",
+   "Aucune photo précédente",
+   "Kein vorheriges Foto",
+   "Önceki fotoğraf yok",
+   "Tidak ada foto sebelumnya",
+   "कोई पिछली फ़ोटो नहीं",
+   "لا توجد صورة سابقة"
+  ],
+  [
+   "treatmentFlow.camera.reference.why",
+   "Log visit camera (VISIT-1), addressed to the professional (pt-BR você, pt-PT without você, es/es-MX tú, it tu, fr vous, de du, tr siz, id kamu, hi आप, ar neutral §4.1). Second line under the switch \"Show previous photo\": why it helps (the earlier photo is laid over the preview so the new one is framed the same way). Short, one line, no final period.",
+   "To match the framing",
+   "Para enquadrar igual",
+   "Para manter o enquadramento",
+   "Para encuadrar igual",
+   "Para encuadrar igual",
+   "Per ripetere l’inquadratura",
+   "Pour garder le même cadrage",
+   "Für den gleichen Bildausschnitt",
+   "Aynı kadrajı yakalamak için",
+   "Agar sudut fotonya sama",
+   "ताकि फ़्रेम एक जैसा रहे",
+   "للتصوير بالزاوية نفسها"
+  ]
+ ]
+}

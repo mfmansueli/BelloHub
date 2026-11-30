@@ -17,6 +17,8 @@ enum Icon: String, CaseIterable {
     case plus = "plus"
     case check = "checkmark"
     case forward = "chevron.forward"
+    /// The arrow of a before → after change; mirrors in right-to-left.
+    case arrowForward = "arrow.forward"
     case back = "chevron.backward"
     case chevronUpDown = "chevron.up.chevron.down"
     /// The calling-code menu of a phone field.

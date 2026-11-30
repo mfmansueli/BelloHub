@@ -22,6 +22,7 @@ struct VisitFormStepView: View {
     @State private var changesService = false
     @State private var changesPlan = false
     @State private var reuses = false
+    @State private var showsRecord = false
 
     var body: some View {
         content
@@ -77,20 +78,27 @@ struct VisitFormStepView: View {
         .safeAreaInset(edge: .bottom) { bottomBar }
     }
 
-    /// Who the visit is for. Replaced by the shared compact client header (KIT-1) with "Important to know".
+    /// Who the visit is for, with what is important to know (allergies, sensitivities), so it is never missed while
+    /// she writes (KIT-1's shared header). Tapping it opens her record over the flow; the draft stays where it is.
     private var clientHeader: some View {
-        HStack(spacing: Spacing.row) {
-            PhotoAvatar(name: viewModel.client?.name ?? "", ownerID: viewModel.clientID, size: 44)
-            Text(verbatim: viewModel.client?.name ?? "")
-                .font(Typography.bodyStrong)
-                .foregroundStyle(Palette.ink)
-                .fixedSize(horizontal: false, vertical: true)
-            Spacer(minLength: 0)
+        ClientSummaryHeader(
+            name: viewModel.client?.name ?? "", clientID: viewModel.clientID,
+            important: viewModel.client.map { ImportantToKnow($0) }
+                ?? ImportantToKnow(allergies: [], sensitivities: [], note: nil),
+            style: .card, onOpen: viewModel.client == nil ? nil : { showsRecord = true },
+            identifier: "visitForm.client"
+        )
+        .belloSheet(isPresented: $showsRecord) {
+            NavigationStack {
+                ClientRecordScreen(clientID: viewModel.clientID)
+                    .toolbar {
+                        ToolbarItem(placement: .cancellationAction) {
+                            Button(role: .close) { showsRecord = false }
+                                .accessibilityIdentifier("visitForm.client.close")
+                        }
+                    }
+            }
         }
-        .padding(Spacing.md)
-        .belloCard()
-        .accessibilityElement(children: .combine)
-        .accessibilityIdentifier("treatmentFlow.visitCard")
     }
 
     /// The service (with when and which booking) and the plan, each with "Change".
@@ -120,35 +128,39 @@ struct VisitFormStepView: View {
         if viewModel.showsValidation, !viewModel.missingFieldNames.isEmpty, !viewModel.isFinalized {
             missingNotice
         }
+        // Level 2 (D125): the lock needs an action, not urgently; the row sends her to the visit's details, where a
+        // correction is one tap (WORK-26). What the lock still allows is its VoiceOver hint.
         if viewModel.isLocked {
-            InlineNotice(style: .info, title: "visitForm.locked.title", message: "visitForm.locked.message")
-                .accessibilityIdentifier("visitForm.lockedNotice")
-            // The notice sends her to the visit's details for a correction: one tap there (WORK-26).
-            Button { viewModel.path.append(.record) } label: { Text("visitForm.locked.openDetails") }
-                .buttonStyle(.belloSecondary)
-                .accessibilityIdentifier("visitForm.lockedNotice.openDetailsButton")
+            ActionLine(
+                text: Text("visitForm.locked.title"), actionTitle: Text("visitForm.locked.openDetails"),
+                identifier: "visitForm.lockedNotice.openDetailsButton", hint: Text("visitForm.locked.message")
+            ) { viewModel.path.append(.record) }
         }
-        if let failure = viewModel.failure {
+        // A failed save is already the autosave line with "Try again" (level 2): its card would say it twice.
+        if let failure = viewModel.failure, failure != .save || viewModel.autosave != .failed {
             failureNotice(failure)
         }
         if viewModel.heardNothing {
-            InlineNotice(
-                style: .info, title: "treatmentFlow.register.heardNothing.title",
-                message: "treatmentFlow.register.heardNothing.message"
+            StatusLine(
+                text: Text(verbatim: [
+                    LocalizedStringResource("treatmentFlow.register.heardNothing.title").resolved(in: locale),
+                    LocalizedStringResource("treatmentFlow.register.heardNothing.message").resolved(in: locale)
+                ].joined(separator: " ")),
+                icon: .mic
             )
             .accessibilityIdentifier("treatmentFlow.register.heardNothing")
         }
     }
 
-    /// "Still to fill in: Procedure and Products". The draft is saved either way.
+    /// "Still to fill in: Procedure and Products". The draft is saved either way. A validation line, never a box
+    /// (level 1, D125); each field's "Required" mark turns the same color.
     private var missingNotice: some View {
         let names = viewModel.formatters.list(viewModel.missingFieldNames.map(BidiIsolate.wrap))
-        return InlineNotice(
-            style: .warning,
-            title: Text(spoken: LocalizedStringResource(
-                "visitForm.missing.title", defaultValue: "Still to fill in: \(names)"
-            ), locale: locale),
-            message: Text("visitForm.required.missing")
+        let title = LocalizedStringResource("visitForm.missing.title", defaultValue: "Still to fill in: \(names)")
+        let message = LocalizedStringResource("visitForm.required.missing")
+        return StatusLine(
+            text: Text(verbatim: "\(title.resolved(in: locale)) \(message.resolved(in: locale))"),
+            icon: .alert, tone: .attention
         )
         .accessibilityIdentifier("visitForm.missingNotice")
     }

@@ -15,7 +15,7 @@ extension XCUIApplication {
 
     /// Opens the More tab and pushes the screen behind `rowIdentifier`.
     @MainActor
-    func openMoreRow(_ rowIdentifier: String, file: StaticString = #filePath, line: UInt = #line) {
+    func openSettingsRow(_ rowIdentifier: String, file: StaticString = #filePath, line: UInt = #line) {
         XCTAssertTrue(
             staticTexts["home.greeting"].waitToExist(timeout: 8), "no Home", file: file, line: line
         )

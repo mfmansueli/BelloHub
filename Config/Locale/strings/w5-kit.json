@@ -1,0 +1,352 @@
+{
+ "languages": [
+  "en",
+  "pt-BR",
+  "pt-PT",
+  "es-MX",
+  "es",
+  "it",
+  "fr",
+  "de",
+  "tr",
+  "id",
+  "hi",
+  "ar"
+ ],
+ "strings": [
+  [
+   "beforeAfter.title",
+   "Section label above the before → after block of a confirm sheet (the old value struck through, then the new one). Footnote size, one line, at most about 24 characters. Same words as the glossary row \"before and after\".",
+   "Before and after",
+   "Antes e depois",
+   "Antes e depois",
+   "Antes y después",
+   "Antes y después",
+   "Prima e dopo",
+   "Avant et après",
+   "Vorher und nachher",
+   "Öncesi ve sonrası",
+   "Sebelum dan sesudah",
+   "पहले और बाद",
+   "قبل وبعد"
+  ],
+  [
+   "beforeAfter.empty",
+   "Shown struck through in place of an old value that was empty, in the before → after block. One word, at most about 10 characters. It describes the field, so the default (masculine) form where the language needs one.",
+   "Empty",
+   "Vazio",
+   "Vazio",
+   "Vacío",
+   "Vacío",
+   "Vuoto",
+   "Vide",
+   "Leer",
+   "Boş",
+   "Kosong",
+   "खाली",
+   "فارغ"
+  ],
+  [
+   "beforeAfter.spoken",
+   "VoiceOver only, never shown: reads the before → after block, because VoiceOver does not read strikethrough. %1$@ is the old value (or beforeAfter.empty), %2$@ the new value. Keep both placeholders and their order of meaning.",
+   "Before: %1$@. After: %2$@.",
+   "Antes: %1$@. Depois: %2$@.",
+   "Antes: %1$@. Depois: %2$@.",
+   "Antes: %1$@. Después: %2$@.",
+   "Antes: %1$@. Después: %2$@.",
+   "Prima: %1$@. Dopo: %2$@.",
+   "Avant : %1$@. Après : %2$@.",
+   "Vorher: %1$@. Nachher: %2$@.",
+   "Önce: %1$@. Sonra: %2$@.",
+   "Sebelum: %1$@. Sesudah: %2$@.",
+   "पहले: %1$@। बाद में: %2$@।",
+   "قبل: %1$@. بعد: %2$@."
+  ],
+  [
+   "changeConfirm.footer",
+   "One line under the before → after block of a confirm sheet: the change is not saved until she taps the confirm button. One sentence, at most about 40 characters in English. Same idea as rescheduleRequest.subtitle's second sentence.",
+   "Nothing changes until you confirm.",
+   "Nada muda até você confirmar.",
+   "Nada muda até confirmar.",
+   "Nada cambia hasta que confirmes.",
+   "Nada cambia hasta que confirmes.",
+   "Nulla cambia finché non confermi.",
+   "Rien ne change tant que vous ne confirmez pas.",
+   "Bis du bestätigst, ändert sich nichts.",
+   "Siz onaylayana kadar hiçbir şey değişmez.",
+   "Tidak ada yang berubah sampai kamu mengonfirmasi.",
+   "जब तक आप पुष्टि नहीं करते, कुछ नहीं बदलता।",
+   "لا يتغير شيء قبل التأكيد."
+  ],
+  [
+   "changeConfirm.reason",
+   "Label of an optional text field in a correction sheet, where she can say why a value changed. One word, at most about 12 characters. Same word as recordHistory.correction.reason.",
+   "Reason",
+   "Motivo",
+   "Motivo",
+   "Motivo",
+   "Motivo",
+   "Motivo",
+   "Motif",
+   "Grund",
+   "Gerekçe",
+   "Alasan",
+   "कारण",
+   "السبب"
+  ],
+  [
+   "changeConfirm.reason.prompt",
+   "Placeholder of the Reason field (changeConfirm.reason) in a correction sheet: says the field is optional and what goes in it. Short, at most about 28 characters in English; must not repeat the label's word.",
+   "Optional: why it changed",
+   "Opcional: por que mudou",
+   "Opcional: porque mudou",
+   "Opcional: por qué cambió",
+   "Opcional: por qué ha cambiado",
+   "Facoltativo: perché è cambiato",
+   "Facultatif : pourquoi ce changement",
+   "Optional: warum es sich geändert hat",
+   "İsteğe bağlı: değişikliğin nedeni",
+   "Opsional: mengapa berubah",
+   "वैकल्पिक: यह क्यों बदला",
+   "اختياري: لماذا تغيّر"
+  ],
+  [
+   "removal.archive",
+   "Destructive button of the one archive confirmation used app-wide (the dialog's title names what is archived). One verb, the glossary row \"archive\"; button length, at most about 14 characters.",
+   "Archive",
+   "Arquivar",
+   "Arquivar",
+   "Archivar",
+   "Archivar",
+   "Archivia",
+   "Archiver",
+   "Archivieren",
+   "Arşivle",
+   "Arsipkan",
+   "आर्काइव करें",
+   "أرشفة"
+  ],
+  [
+   "removal.delete",
+   "Destructive button of the one delete confirmation used app-wide (the dialog's title names what is deleted). One verb, the glossary row \"delete\" (pt-BR Excluir, pt-PT Eliminar); button length, at most about 14 characters.",
+   "Delete",
+   "Excluir",
+   "Eliminar",
+   "Eliminar",
+   "Eliminar",
+   "Elimina",
+   "Supprimer",
+   "Löschen",
+   "Sil",
+   "Hapus",
+   "हटाएँ",
+   "حذف"
+  ],
+  [
+   "noticeStack.more",
+   "Line under a stack of notices when more than one waits; tapping it expands the list. %lld counts ALL the notices, the one shown included, so it is always 2 or more (plural variants). A notice is a short message from the app on a screen, not a push notification and not a client message. At most about 16 characters.",
+   {
+    "one": "%lld notice",
+    "other": "%lld notices"
+   },
+   {
+    "one": "%lld aviso",
+    "other": "%lld avisos"
+   },
+   {
+    "one": "%lld aviso",
+    "other": "%lld avisos"
+   },
+   {
+    "one": "%lld aviso",
+    "other": "%lld avisos"
+   },
+   {
+    "one": "%lld aviso",
+    "other": "%lld avisos"
+   },
+   {
+    "one": "%lld avviso",
+    "other": "%lld avvisi"
+   },
+   {
+    "one": "%lld alerte",
+    "other": "%lld alertes"
+   },
+   {
+    "one": "%lld Hinweis",
+    "other": "%lld Hinweise"
+   },
+   {
+    "one": "%lld bildirim",
+    "other": "%lld bildirim"
+   },
+   {
+    "other": "%lld pemberitahuan"
+   },
+   {
+    "one": "%lld सूचना",
+    "other": "%lld सूचनाएँ"
+   },
+   {
+    "zero": "لا تنبيهات",
+    "one": "تنبيه واحد",
+    "two": "تنبيهان",
+    "few": "%lld تنبيهات",
+    "many": "%lld تنبيهًا",
+    "other": "%lld تنبيه"
+   }
+  ],
+  [
+   "noticeStack.fewer",
+   "Line under an expanded stack of notices; tapping it collapses the list back to one notice. At most about 16 characters.",
+   "Show less",
+   "Mostrar menos",
+   "Mostrar menos",
+   "Mostrar menos",
+   "Mostrar menos",
+   "Mostra meno",
+   "Afficher moins",
+   "Weniger anzeigen",
+   "Daha az göster",
+   "Tampilkan lebih sedikit",
+   "कम दिखाएँ",
+   "عرض أقل"
+  ],
+  [
+   "actionLine.see",
+   "Short trailing action word at the end of a one-line notice row; opens what the notice is about. One word, as short as possible (at most about 8 characters): the notice text takes the rest of the line.",
+   "View",
+   "Ver",
+   "Ver",
+   "Ver",
+   "Ver",
+   "Vedi",
+   "Voir",
+   "Ansehen",
+   "Gör",
+   "Lihat",
+   "देखें",
+   "عرض"
+  ],
+  [
+   "clientSummary.hint",
+   "VoiceOver hint on the compact client header (name and the Important to know line) that opens the client's record. Same words as appointment.clientRecord.hint (glossary \"client record\").",
+   "Opens the client's record.",
+   "Abre a ficha do cliente.",
+   "Abre a ficha do cliente.",
+   "Abre la ficha del cliente.",
+   "Abre la ficha del cliente.",
+   "Apre la scheda del cliente.",
+   "Ouvre le dossier du client.",
+   "Öffnet die Akte.",
+   "Müşteri dosyasını açar.",
+   "Membuka berkas klien.",
+   "क्लाइंट का रिकॉर्ड खोलता है।",
+   "يفتح سجل العميل."
+  ],
+  [
+   "importantToKnow.more",
+   "Ends the one-line Important to know summary in the compact client header when not everything fits; follows \" · \" after the last item shown, so it starts in lower case. %lld counts the items left out (allergies, sensitivities, her own fields), 1 or more (plural variants). At most about 12 characters.",
+   {
+    "one": "and %lld more",
+    "other": "and %lld more"
+   },
+   {
+    "one": "e mais %lld",
+    "other": "e mais %lld"
+   },
+   {
+    "one": "e mais %lld",
+    "other": "e mais %lld"
+   },
+   {
+    "one": "y %lld más",
+    "other": "y %lld más"
+   },
+   {
+    "one": "y %lld más",
+    "other": "y %lld más"
+   },
+   {
+    "one": "e %lld in più",
+    "other": "e %lld in più"
+   },
+   {
+    "one": "et %lld autre",
+    "other": "et %lld autres"
+   },
+   {
+    "one": "und %lld weitere",
+    "other": "und %lld weitere"
+   },
+   {
+    "one": "ve %lld tane daha",
+    "other": "ve %lld tane daha"
+   },
+   {
+    "other": "dan %lld lainnya"
+   },
+   {
+    "one": "और %lld",
+    "other": "और %lld"
+   },
+   {
+    "zero": "دون المزيد",
+    "one": "وواحد آخر",
+    "two": "واثنان آخران",
+    "few": "و%lld أخرى",
+    "many": "و%lld أخرى",
+    "other": "و%lld أخرى"
+   }
+  ],
+  [
+   "importantToKnow.field",
+   "One of her own record fields in the Important to know summary of the compact client header: %1$@ is the field name she wrote, %2$@ the client's value. Same punctuation as clientProfile.important.allergies in each language (fr space before the colon, as that key). Keep both placeholders.",
+   "%1$@: %2$@",
+   "%1$@: %2$@",
+   "%1$@: %2$@",
+   "%1$@: %2$@",
+   "%1$@: %2$@",
+   "%1$@: %2$@",
+   "%1$@ : %2$@",
+   "%1$@: %2$@",
+   "%1$@: %2$@",
+   "%1$@: %2$@",
+   "%1$@: %2$@",
+   "%1$@: %2$@"
+  ],
+  [
+   "optionAdd.keep",
+   "Title of a switch in the small New option sheet: when on, the new word she typed is kept and offered again in this field next time. A label, not a Save button (so pt-BR guardar = keep, not salvar). One line at the default size in about 300 pt; at most about 30 characters.",
+   "Keep for next time",
+   "Guardar para as próximas vezes",
+   "Guardar para as próximas vezes",
+   "Guardar para la próxima vez",
+   "Guardar para la próxima vez",
+   "Conserva per le prossime volte",
+   "Garder pour la prochaine fois",
+   "Für nächstes Mal behalten",
+   "Sonraki seferler için sakla",
+   "Simpan untuk lain kali",
+   "अगली बार के लिए रखें",
+   "الاحتفاظ به للمرات القادمة"
+  ],
+  [
+   "optionAdd.keep.detail",
+   "One short line under the optionAdd.keep switch: names the list in More › Clients where kept options live (the words table's Saved answers, which replaces Personalization). The list's name must be written exactly as that More row's title in each language. One line, at most about 40 characters.",
+   "Kept in Saved answers.",
+   "Fica em Respostas salvas.",
+   "Fica em Respostas guardadas.",
+   "Queda en Respuestas guardadas.",
+   "Queda en Respuestas guardadas.",
+   "Lo trovi in Risposte salvate.",
+   "À retrouver dans Réponses enregistrées.",
+   "Erscheint unter „Gespeicherte Antworten“.",
+   "Kayıtlı yanıtlar bölümünde saklanır.",
+   "Muncul di Jawaban tersimpan.",
+   "सहेजे गए जवाब में रहता है।",
+   "يظهر في الإجابات المحفوظة."
+  ]
+ ]
+}

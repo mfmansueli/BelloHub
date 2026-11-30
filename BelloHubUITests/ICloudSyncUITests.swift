@@ -89,7 +89,7 @@ final class ICloudSyncUITests: XCTestCase {
     }
 
     private func openPrivacyICloudRow(_ app: XCUIApplication) -> XCUIElement {
-        app.openMoreRow("more.privacyRow")
+        app.openSettingsRow("more.privacyRow")
         let row = app.element("privacy.icloudRow")
         XCTAssertTrue(row.waitToExist(timeout: 5), "no In your iCloud row")
         return row

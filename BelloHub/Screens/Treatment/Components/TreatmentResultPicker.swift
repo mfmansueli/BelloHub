@@ -17,8 +17,8 @@ struct TreatmentResultPicker: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
             VisitFieldLabel(name: LocalizedStringResource("treatmentFlow.result.title").resolved(in: locale))
-            TreatmentChipGroup(
-                title: LocalizedStringResource("treatmentFlow.result.title").resolved(in: locale),
+            OptionChipsPicker(
+                title: Text("treatmentFlow.result.title"),
                 options: RecordResult.choices.map(\.rawValue),
                 isSelected: { $0 == result?.rawValue },
                 label: { RecordResult(rawValue: $0)?.title.resolved(in: locale) ?? $0 },

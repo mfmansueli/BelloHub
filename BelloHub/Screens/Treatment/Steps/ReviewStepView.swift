@@ -22,7 +22,7 @@ struct ReviewStepView: View {
             VStack(alignment: .leading, spacing: Spacing.lg) {
                 header
                 if viewModel.rejectedCount > 0 {
-                    InlineNotice(style: .info, title: "treatmentFlow.review.rejected")
+                    StatusLine(text: Text("treatmentFlow.review.rejected"), icon: .info)
                         .accessibilityIdentifier("treatmentFlow.review.rejected")
                 }
                 if !viewModel.proposals.isEmpty {
@@ -32,11 +32,10 @@ struct ReviewStepView: View {
                         }
                     }
                 }
-                Text("treatmentFlow.review.footer").font(Typography.footnote).foregroundStyle(Palette.ink2)
-                    .fixedSize(horizontal: false, vertical: true)
+                StatusLine(text: Text("treatmentFlow.review.footer"), icon: .lock)
                 notMentioned
                 if viewModel.reviewIsEmptyAfterDecisions {
-                    InlineNotice(style: .warning, title: "treatmentFlow.review.nothingKept")
+                    StatusLine(text: Text("treatmentFlow.review.nothingKept"), icon: .info)
                         .accessibilityIdentifier("treatmentFlow.review.nothingKept")
                 }
                 if let failure = viewModel.failure {

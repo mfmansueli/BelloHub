@@ -23,38 +23,31 @@ private struct SavedOptionEditing: ViewModifier {
     let onDeleted: (SavedOption) -> Void
 
     @State private var name = ""
+    @State private var isSaving = false
     @Environment(\.locale) private var locale
 
     func body(content: Content) -> some View {
         content
-            .alert(Text("personalization.rename"), isPresented: isRenaming) {
-                TextField(text: $name) { Text("personalization.rename") }
-                    .accessibilityIdentifier("personalization.renameField")
-                Button(role: .cancel) {} label: { Text("common.cancel") }
-                Button { rename() } label: { Text("personalization.rename.save") }
-                    .accessibilityIdentifier("personalization.renameSaveButton")
-            } message: {
-                Text("personalization.rename.message")
-            }
+            // Renaming a word she may have used is a change to something she has: the before → after sheet (D126).
+            .belloSheet(item: $renaming) { option in renameSheet(option) }
             .onChange(of: renaming) { _, option in name = option?.name ?? "" }
-            // Every list that offers a saved word shows it by its words: the question opens from that row.
-            .deletionDialog(
-                $deleting,
-                anchor: .row(\SavedOption.name),
-                title: { option in
+            // Every list that offers a saved word shows it by its words: the question opens from that row. The one
+            // removal confirmation (D126): the same "Delete" and Cancel as every other list.
+            .removalDialog(
+                removal,
+                anchor: .removalRow(\SavedOption.name),
+                title: { option, _ in
                     Text(spoken: LocalizedStringResource(
                         "personalization.delete.title", defaultValue: "Delete “\(option.name)”?"
                     ), locale: locale)
                 },
-                message: { _ in
+                message: { _, _ in
                     Text(LocalizedStringResource(
                         "personalization.delete.message", defaultValue: "Records already written keep their words."
                     ))
                 },
-                confirm: DeletionConfirm(
-                    title: "personalization.delete", identifier: "personalization.deleteConfirmButton"
-                ),
-                onConfirm: delete
+                identifier: "personalization.deleteConfirmButton",
+                onConfirm: { option, _ in delete(option) }
             )
             .alert(Text("personalization.error.title"), isPresented: hasError) {
                 Button(role: .cancel) {} label: { Text("common.close") }
@@ -63,19 +56,51 @@ private struct SavedOptionEditing: ViewModifier {
             }
     }
 
-    private var isRenaming: Binding<Bool> {
-        Binding(get: { renaming != nil }, set: { if !$0 { renaming = nil } })
+    @ViewBuilder
+    private func renameField(_ option: SavedOption) -> some View {
+        BelloTextField(
+            titleText: Text(option.context.title.localized(in: locale)), text: $name,
+            identifier: "personalization.renameField"
+        )
+        // A failed rename keeps the sheet and says why here; the alert behind it waits for no one.
+        if let message = viewModel?.errorMessage {
+            ErrorNotice(message: message).accessibilityIdentifier("personalization.renameError")
+        }
+    }
+
+    private func renameSheet(_ option: SavedOption) -> some View {
+        ChangeConfirmSheet(
+            title: "personalization.rename", intro: Text("personalization.rename.message"),
+            before: option.name, after: name,
+            confirmTitle: Text("personalization.rename.save"),
+            confirmIdentifier: "personalization.renameSaveButton", isSaving: isSaving,
+            canConfirm: !isSaving, onConfirm: rename, onClose: { renaming = nil },
+            content: { renameField(option) }
+        )
+        .presentationDetents([.medium, .large])
+    }
+
+    /// `deleting` as the removal it asks about.
+    private var removal: Binding<RemovalRequest<SavedOption>?> {
+        Binding(get: { deleting.map(RemovalRequest.delete) }, set: { deleting = $0?.item })
     }
 
     private var hasError: Binding<Bool> {
-        Binding(get: { viewModel?.errorMessage != nil }, set: { if !$0 { viewModel?.errorMessage = nil } })
+        Binding(
+            get: { renaming == nil && viewModel?.errorMessage != nil },
+            set: { if !$0 { viewModel?.errorMessage = nil } }
+        )
     }
 
     private func rename() {
-        guard let option = renaming, let viewModel else { return }
+        guard let option = renaming, let viewModel, !isSaving else { return }
         let typed = name
+        viewModel.errorMessage = nil
+        isSaving = true
         Task {
+            defer { isSaving = false }
             guard await viewModel.renameAsync(option.id, to: typed) else { return }
+            renaming = nil
             onRenamed(option, viewModel.option(id: option.id)?.name ?? typed)
         }
     }

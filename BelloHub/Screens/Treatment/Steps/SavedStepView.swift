@@ -30,13 +30,13 @@ struct SavedStepView: View {
                     ListCard(dividerInset: Spacing.md) {
                         ForEach(steps, id: \.self) { step in row(step) }
                     }
+                    // Level 3 next to the row that failed (D125); when it works, the toast says so and the row goes.
                     if viewModel.bookingCompletion == .failed {
-                        Text("appointment.error.action").font(Typography.footnote).foregroundStyle(Palette.coralText)
-                            .accessibilityIdentifier("treatmentFlow.saved.completeBookingError")
-                    }
-                    if viewModel.bookingCompletion == .done {
-                        InlineNotice(style: .info, title: "visitForm.saved.bookingCompleted")
-                            .accessibilityIdentifier("treatmentFlow.saved.bookingCompleted")
+                        ErrorNotice(
+                            message: LocalizedStringResource("appointment.error.action").resolved(in: locale),
+                            actionTitle: "treatmentFlow.retry", action: { viewModel.completeBooking() }
+                        )
+                        .accessibilityIdentifier("treatmentFlow.saved.completeBookingError")
                     }
                 }
                 recap

@@ -76,8 +76,18 @@ struct TreatmentFieldInput: View {
         }
     }
 
+    /// "+ New option" on her choice fields: the word goes to `onAddOption`, which keeps it where the visit keeps it.
+    private var newOption: OptionChipsPicker.NewOption? {
+        onAddOption.map { add in
+            OptionChipsPicker.NewOption(
+                sheetTitle: addSheetTitle, existing: existingOptions, identifier: "\(identifier).addOption", onAdd: add
+            )
+        }
+    }
+
+    /// The New option sheet labels its field with the list's name, as the prototype does (D126).
     private var addSheetTitle: Text {
-        Text(spoken: LocalizedStringResource("optionAdd.title", defaultValue: "Add to \(field.name)"), locale: locale)
+        Text(verbatim: field.name)
     }
 
     /// The field's quick answers, and "+ Add". One answer per line: an answer is on while its line is in the field.
@@ -203,32 +213,31 @@ struct TreatmentFieldInput: View {
     }
 
     private func choiceChips(_ options: [String]) -> some View {
-        TreatmentChipGroup(
-            title: field.name, options: options, isSelected: { $0 == value }, label: { $0 },
-            identifier: { "\(identifier).\($0)" }, onTap: { value = value == $0 ? "" : $0 },
-            onAdd: onAddOption == nil ? nil : { isAdding = true }, addIdentifier: "\(identifier).addOption",
+        OptionChipsPicker(
+            title: Text(verbatim: field.name), options: options, isSelected: { $0 == value },
+            identifier: { "\(identifier).\($0)" },
+            onTap: { value = OptionChipsRules.tappedSingle($0, current: value) ?? "" }, newOption: newOption,
             showsTitle: showsTitle
         )
     }
 
     private func multiChoiceChips(_ options: [String]) -> some View {
         let picked = TreatmentAnswerFormat.items(value)
-        return TreatmentChipGroup(
-            title: field.name, options: options, isSelected: { picked.contains($0) }, label: { $0 },
+        return OptionChipsPicker(
+            title: Text(verbatim: field.name), options: options, isSelected: { picked.contains($0) },
             identifier: { "\(identifier).\($0)" },
             onTap: { value = TreatmentAnswerFormat.join(TreatmentAnswerFormat.toggled($0, in: picked)) },
-            onAdd: onAddOption == nil ? nil : { isAdding = true }, addIdentifier: "\(identifier).addOption",
-            showsTitle: showsTitle
+            newOption: newOption, showsTitle: showsTitle
         )
     }
 
     private var yesNoInput: some View {
-        TreatmentChipGroup(
-            title: field.name, options: [RecordFieldEntry.yes, RecordFieldEntry.no],
+        OptionChipsPicker(
+            title: Text(verbatim: field.name), options: [RecordFieldEntry.yes, RecordFieldEntry.no],
             isSelected: { $0 == value },
             label: { $0 == RecordFieldEntry.yes ? yesText : noText },
-            identifier: { "\(identifier).\($0)" }, onTap: { value = value == $0 ? "" : $0 },
-            showsTitle: showsTitle
+            identifier: { "\(identifier).\($0)" },
+            onTap: { value = OptionChipsRules.tappedSingle($0, current: value) ?? "" }, showsTitle: showsTitle
         )
     }
 

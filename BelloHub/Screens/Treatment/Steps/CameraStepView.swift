@@ -8,9 +8,9 @@ import UIKit
 
 /// 5.8 Camera: the app's own camera, so a photo is saved only in Bello and never in the camera roll. Before, After
 /// or Progress is switched on top (the approved prototype), and the previous photo's day is tagged on the preview.
-/// The permission goes through `PermissionService`; a denied permission gets an explanation and the way to Settings (and the library stays
-/// available on the previous screen). After a shot she reviews it, chooses who can see it, and retakes or saves.
-/// When this client has an earlier photo, it can be laid over the preview as a framing reference (routine item 11,
+/// The permission goes through `PermissionService`; a denied permission gets an explanation and the way to
+/// Settings (and the library stays available on the previous screen). After a shot she reviews it, chooses who can
+/// see it, and retakes or saves. When this client has an earlier photo, it can be laid over the preview as a framing reference (routine item 11,
 /// `FramingReferenceRules`): "Show previous photo" with an opacity slider and a short guide. The reference lives in
 /// memory only and is never part of the photo taken.
 struct CameraStepView: View {

@@ -133,15 +133,12 @@ struct VisitDetailContentView: View {
 
     // MARK: - Sections
 
+    /// Level 2 (D125): continuing the draft is an action, not urgent; the header's chip already says draft.
     private var draftNotice: some View {
-        VStack(alignment: .leading, spacing: Spacing.md) {
-            InlineNotice(style: .info, title: "visitDetail.draft.title", message: "visitDetail.draft.message")
-            Button(action: openFlow) {
-                Label { Text("visitDetail.draft.continue") } icon: { Image(icon: .compose) }
-            }
-            .buttonStyle(.belloPrimary)
-            .accessibilityIdentifier("visitDetail.continueButton")
-        }
+        ActionLine(
+            text: Text("visitDetail.draft.title"), actionTitle: Text("visitDetail.draft.continue"),
+            identifier: "visitDetail.continueButton", hint: Text("visitDetail.draft.message"), action: openFlow
+        )
     }
 
     private func actions(state: VisitRecordState) -> some View {
