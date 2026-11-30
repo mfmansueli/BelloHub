@@ -44,7 +44,8 @@ struct AppointmentDetailRulesTests {
         let visit = makeVisit()
         let on = makeChecklist(visit, remindsPhotos: true)
         #expect(AppointmentDetailRules.showsPhotoReminder(checklist: on, appointment: visit, record: nil))
-        #expect(AppointmentDetailRules.showsPhotoReminder(checklist: on, appointment: visit, record: makeRecord(.draft)))
+        let draft = makeRecord(.draft)
+        #expect(AppointmentDetailRules.showsPhotoReminder(checklist: on, appointment: visit, record: draft))
         #expect(!AppointmentDetailRules.showsPhotoReminder(
             checklist: on, appointment: visit, record: makeRecord(.finalized)
         ))

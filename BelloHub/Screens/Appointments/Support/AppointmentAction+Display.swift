@@ -7,7 +7,7 @@ import SwiftUI
 
 /// The words and the icon of each action, one table for the pinned main button and the buttons under the visit.
 extension AppointmentAction {
-    var title: LocalizedStringKey {
+    @MainActor var title: LocalizedStringKey {
         Self.titles[self] ?? "appointment.action.message"
     }
 
@@ -21,7 +21,7 @@ extension AppointmentAction {
     }
 
     // Tables rather than switches, so adding an action stays one line each (SwiftLint's complexity limit).
-    private static let titles: [AppointmentAction: LocalizedStringKey] = [
+    @MainActor private static let titles: [AppointmentAction: LocalizedStringKey] = [
         .complete: "appointment.action.complete", .message: "appointment.action.message",
         .runningLate: "appointment.action.runningLate", .reschedule: "appointment.action.reschedule",
         .noShow: "appointment.action.noShow", .cancel: "appointment.action.cancel",

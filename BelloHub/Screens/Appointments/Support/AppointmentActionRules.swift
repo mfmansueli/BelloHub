@@ -5,12 +5,12 @@
 
 import Foundation
 
-/// Which actions a visit allows, and which one leads. Booking and record are separate: "Mark as done" closes the
+/// Which actions a visit allows, and which one leads. Booking and record are separate: "Mark as completed" closes the
 /// booking, the record action (register, continue, open) documents the treatment, and neither requires the other.
-/// More than an hour ahead nothing leads (what she needs to know is on the screen itself, D127); from an hour before
-/// and while the visit runs, registering it leads; once it is over, closing the booking leads; a completed booking
-/// leads to its record. A cancelled booking or a no-show has nothing to document: its next step is booking a new time. Right
-/// after she closes a visit, an undo for that close is offered (`AppointmentTransitions.canReopen`).
+/// More than an hour ahead nothing leads (what she needs to know is on the screen, D127); from an hour before and
+/// while the visit runs, registering it leads; once it is over, closing the booking leads; a completed booking leads
+/// to its record. A cancelled booking or a no-show has nothing to document: its next step is booking a new time.
+/// Right after she closes a visit, an undo for that close is offered (`AppointmentTransitions.canReopen`).
 enum AppointmentActionRules {
     /// After the record of a visit is finalized: offer to close its booking too while the booking is still open and
     /// its time has come (a record never closes it by itself; a visit that has not started cannot be completed).

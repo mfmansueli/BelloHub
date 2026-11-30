@@ -88,7 +88,7 @@ struct NoShowMarkContentView: View {
                     }
                     note(name: name)
                 } else {
-                    StatusLine(text: unavailableTitle(visit), icon: .info)
+                    StatusLine(text: Text(unavailableTitle(visit)), icon: .info)
                         .accessibilityIdentifier("noShowMark.unavailable")
                 }
             }

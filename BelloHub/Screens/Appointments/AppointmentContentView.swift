@@ -147,8 +147,8 @@ struct AppointmentContentView: View {
 
     /// The booking's notices, most serious first, one at a time (`AppointmentNotice`, `NoticeStack`).
     private func notices(_ visit: VisitContext, formatters: Formatters) -> some View {
-        NoticeStack(notices: AppointmentNotice.ordered(for: visit.appointment), identifier: "appointment.notices") {
-            notice in
+        let ordered = AppointmentNotice.ordered(for: visit.appointment)
+        return NoticeStack(notices: ordered, identifier: "appointment.notices") { notice in
             switch notice {
             case .bookingConflict:
                 InlineNotice(
