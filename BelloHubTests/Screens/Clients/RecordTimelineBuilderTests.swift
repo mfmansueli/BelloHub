@@ -52,7 +52,7 @@ struct RecordTimelineBuilderTests {
     func newFirst() {
         let items = RecordTimelineBuilder.items(makeInput())
         let ordered = RecordTimelineBuilder.filtered(items, by: .all, newFirst: true)
-        #expect(ordered.prefix(2).allSatisfy(\.isNew))
+        #expect(ordered.prefix(2).allSatisfy { $0.isNew })
         #expect(ordered.dropFirst(2).allSatisfy { !$0.isNew })
         #expect(ordered.prefix(2).map(\.date) == ordered.prefix(2).map(\.date).sorted(by: >))
     }
