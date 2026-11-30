@@ -17,29 +17,8 @@ struct ClientNewsLine: View {
     @Environment(\.locale) private var locale
 
     var body: some View {
-        Button(action: onOpen) {
-            HStack(spacing: Spacing.row) {
-                // Level 2, an action line (D125): the rose dot, the words in ink, the action word in rose.
-                Circle().fill(Palette.rose).frame(width: 8, height: 8).accessibilityHidden(true)
-                Text(verbatim: text)
-                    .font(Typography.bodyStrong)
-                    .foregroundStyle(Palette.ink)
-                    .multilineTextAlignment(.leading)
-                    .fixedSize(horizontal: false, vertical: true)
-                Spacer(minLength: Spacing.sm)
-                Text("clientRecord.news.open")
-                    .font(Typography.metaStrong)
-                    .foregroundStyle(Palette.roseText)
-            }
-            .padding(Spacing.md)
-            .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)
-            .belloCard(cornerRadius: Radius.tile)
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .accessibilityElement(children: .combine)
-        .accessibilityAddTraits(.isButton)
-        .accessibilityIdentifier("clientRecord.news")
+        // Level 2 (D125): the kit's action line, the whole row the button, "View" at the end.
+        ActionLine(text: Text(verbatim: text), identifier: "clientRecord.news", action: onOpen)
     }
 
     private var text: String {

@@ -144,7 +144,8 @@ struct ClientsView: View {
         List {
             Section {
                 if viewModel.errorMessage != nil || viewModel.detailsFailed {
-                    InlineNotice(style: .warning, title: "clients.error.refresh")
+                    // Level 1 (D125): stale data is shown, nothing is blocked.
+                    StatusLine(text: Text("clients.error.refresh"), icon: .alert, tone: .attention)
                         .listRowInsets(EdgeInsets(top: 0, leading: Spacing.gutter, bottom: 0, trailing: Spacing.gutter))
                         .listRowBackground(Color.clear)
                         .listRowSeparator(.hidden)

@@ -90,7 +90,8 @@ struct PhotoDetailSheet: View {
             .disabled(viewModel.isWorking)
             .accessibilityIdentifier("recordHistory.photo.visibility")
             if !viewModel.hasPhotoConsent {
-                InlineNotice(style: .info, title: "recordHistory.photo.noConsent")
+                // Level 1 (D125): it explains the option that is off.
+                StatusLine(text: Text("recordHistory.photo.noConsent"), icon: .lock)
                     .accessibilityIdentifier("recordHistory.photo.noConsent")
             }
         }

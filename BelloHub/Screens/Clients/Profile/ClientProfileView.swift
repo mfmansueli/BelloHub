@@ -136,8 +136,9 @@ struct ClientProfileView: View {
                     onEdit: { onOpen(.edit(clientID: client.id)) },
                     visits: snapshot.habits.visits, formatters: formatters, link: formLinks.first, onOpenLink: nil
                 )
-                if !ImportantToKnow(client).isEmpty {
-                    ImportantNoteCard(important: ImportantToKnow(client))
+                let important = ImportantToKnow(client, fields: importantFields)
+                if !important.isEmpty {
+                    ImportantNoteCard(important: important)
                 }
                 if let line = ClientNews.line(news) {
                     ClientNewsLine(line: line, formatters: formatters, now: now) { openNews(line) }
@@ -265,6 +266,15 @@ struct ClientProfileView: View {
 
     private func openVisit(_ visit: VisitSummary) {
         onRecord(.visit(recordID: visit.id))
+    }
+
+    /// Her client fields marked for "Important to know", as text (D128, MORE-1's showsInImportant).
+    private var importantFields: [ImportantToKnow.FieldEntry] {
+        viewModel.importantFields.map { field in
+            ImportantToKnow.FieldEntry(
+                label: field.label, value: RecordEntryText.text(field.entry, formatters: formatters, locale: locale)
+            )
+        }
     }
 
     // MARK: - News (D128)

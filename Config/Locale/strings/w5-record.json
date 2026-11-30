@@ -719,22 +719,6 @@
    "خطط الجلسات"
   ],
   [
-   "clientRecord.news.open",
-   "Client record (RECORD-1, D128), to the professional (pt-BR você, pt-PT without você, es/it tu, fr vous, de du, tr siz, id kamu, ar neutral §4.1; nothing agrees in gender with her or the client). Trailing link at the end of the record's \"new things\" line (clientRecord.news.*): opens what arrived. One short word.",
-   "View",
-   "Ver",
-   "Ver",
-   "Ver",
-   "Ver",
-   "Vedi",
-   "Voir",
-   "Ansehen",
-   "Görüntüle",
-   "Lihat",
-   "देखें",
-   "عرض"
-  ],
-  [
    "clientRecord.news.count",
    "Client record (RECORD-1, D128), to the professional (pt-BR você, pt-PT without você, es/it tu, fr vous, de du, tr siz, id kamu, ar neutral §4.1; nothing agrees in gender with her or the client). Start of the record's new-things line when two or more things arrived, followed by \" · \" and the kinds (\"3 new · check-in and health form\"). %lld is always 2 or more, so the plural noun is right where the language has one; ar uses a \"Label: N\" shape (2 is dual). Short.",
    "%lld new",

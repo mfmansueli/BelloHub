@@ -138,7 +138,8 @@ struct PhotoViewerContentView: View {
             .disabled(viewModel.isWorking)
             .accessibilityIdentifier("photoViewer.visibility")
             if !viewModel.hasPhotoConsent {
-                InlineNotice(style: .info, title: "recordHistory.photo.noConsent")
+                // Level 1 (D125): it explains the option that is off.
+                StatusLine(text: Text("recordHistory.photo.noConsent"), icon: .lock)
                     .accessibilityIdentifier("photoViewer.noConsent")
             } else if !viewModel.canShare(photo) {
                 FooterNote(text: "photoViewer.share.needsVisibility", icon: .lock)
