@@ -92,8 +92,10 @@ struct FormFieldUpdateSheet: View {
         return entry.value.isEmpty ? "" : RecordEntryText.text(entry, formatters: formatters, locale: locale)
     }
 
+    /// "Update Allergies"; with no field to choose, the sheet's own "Update field": an empty name left German with a
+    /// lowercase "aktualisieren" alone on the button (D139g).
     private var confirmTitle: Text {
-        let field = selected?.name ?? ""
+        guard let field = selected?.name, !field.isEmpty else { return Text("formReview.update.title") }
         return Text(LocalizedStringResource("formReview.update.confirm", defaultValue: "Update \(field)"))
     }
 

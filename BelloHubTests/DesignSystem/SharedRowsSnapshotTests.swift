@@ -8,9 +8,10 @@ import SwiftUI
 import Testing
 
 /// The shared rows every screen draws its pairs with (D139a): `LabeledValueRow` (a fact and a read-only setting),
-/// `SectionHeader` (with an action and with a note), `FieldHeader`, `CardMetaLine` and `LineWithAction`, in every
-/// snapshot cell (`ComponentSnapshot`), with the longest words the record and the settings give them: no cut, split or
-/// overlapping word, nothing past the width, in any language, theme, text size or width.
+/// `SectionHeader` (with an action and with a note), `FieldHeader`, `CardMetaLine`, `LineWithAction`, and the
+/// `PhotoAddTile` (D139e), in every snapshot cell (`ComponentSnapshot`), with the longest words the record and the
+/// settings give them: no cut, split or overlapping word, nothing past the width, in any language, theme, text size or
+/// width.
 @MainActor
 @Suite("Shared rows snapshots")
 struct SharedRowsSnapshotTests {
@@ -73,6 +74,18 @@ struct SharedRowsSnapshotTests {
                     Text(verbatim: context.string("visitForm.autosave.failed"))
                         .font(Typography.meta)
                         .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            .sweep()
+    }
+
+    @Test("The photo add tiles never split a word, as tiles and as rows at the accessibility sizes")
+    func photoAddTiles() async {
+        await ComponentSnapshot("PhotoAddTile")
+            .state("take a photo and the library") { context in
+                FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm) {
+                    PhotoAddTile(icon: .camera, title: Text(verbatim: context.string("treatmentFlow.photos.take")))
+                    PhotoAddTile(icon: .image, title: Text(verbatim: context.string("visitForm.photos.gallery")))
                 }
             }
             .sweep()

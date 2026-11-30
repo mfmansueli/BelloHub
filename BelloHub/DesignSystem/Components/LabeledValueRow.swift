@@ -13,8 +13,10 @@ import SwiftUI
 /// value bolder (owner, 2026-11-30), so the pair lives here and a screen never builds it by hand
 /// (`check-ui-patterns.py` rule 10).
 ///
-/// `.setting` is the same row among a settings card's rows, read-only: the title in `bodyStrong` `ink` and the value in
-/// `body` `ink2`, the look of `MenuRow` and `ChoiceRow` beside it ("Back on  Not sure yet", "Duration  1 h").
+/// `.setting` is the same row among a settings card's rows, read-only: the title in `bodyStrong` `ink` like `MenuRow`
+/// and `ChoiceRow` beside it, and the value in `body` `ink` ("Back on  Not sure yet", "Duration  1 h"). One color rule
+/// for every form (D139f): a value that opens a picker or a menu is the accent (`roseText`, those rows), a value that
+/// only reads is `ink` (this row).
 ///
 /// A value may set its own color (an unanswered health question in `ink2`, an allergy in the attention color); its
 /// font stays the row's. One element for VoiceOver ("Visits, 9") unless the value keeps its own (selectable text).
@@ -31,7 +33,7 @@ struct LabeledValueRow<Value: View>: View {
     enum Style {
         /// Label `body` `ink2`, value `body` `ink` (the prototype's `.kv`).
         case fact
-        /// Title `bodyStrong` `ink`, value `body` `ink2` (`MenuRow`, `ChoiceRow`).
+        /// Title `bodyStrong` `ink`, value `body` `ink`: read-only beside `MenuRow` / `ChoiceRow`, whose values open.
         case setting
     }
 
@@ -51,7 +53,7 @@ struct LabeledValueRow<Value: View>: View {
                 .fixedSize(horizontal: false, vertical: true)
             value
                 .font(Typography.body)
-                .foregroundStyle(style == .fact ? Palette.ink : Palette.ink2)
+                .foregroundStyle(Palette.ink)
                 .multilineTextAlignment(.leading)
                 .fixedSize(horizontal: false, vertical: true)
         }
