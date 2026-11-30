@@ -9,7 +9,7 @@ import SwiftUI
 /// note and four lists (allergies, sensitivities, preferences, recurring requests). A native `List` held in edit mode,
 /// so removing and reordering entries are the system's own controls, always on screen and spoken by VoiceOver. Each
 /// entry is its own text field, so a typo is fixed in place (CLI-17); an entry emptied is dropped on Done. Under each
-/// list, "From your list" pushes her saved words to tick, "New …" first (D108, `KnowledgeChoiceList`).
+/// list, her saved words are chips to tick, ending in "+ New option" (D128, the kit's `OptionChipsPicker`).
 /// Nothing is saved until Done.
 ///
 /// Pushed on the Clients stack with its back button replaced by Cancel, which asks before throwing changes away.
@@ -19,7 +19,6 @@ struct ClientKnowledgeView: View {
     @State private var viewModel: ClientKnowledgeViewModel
     @State private var confirmsDiscard = false
     /// The list whose saved words are pushed (D108).
-    @State private var choosing: KnowledgeSection?
     @Environment(OptionCatalogService.self) private var options: OptionCatalogService?
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
@@ -61,10 +60,6 @@ struct ClientKnowledgeView: View {
             }
             .task { await viewModel.load() }
             .task { await options?.loadIfNeeded() }
-            .navigationDestination(item: $choosing) { section in
-                // The lists above are held in edit mode; the pushed list is a plain list of rows to tick.
-                choiceList(for: section).environment(\.editMode, .constant(.inactive))
-            }
             .alert(Text("clientForm.error.title"), isPresented: saveErrorShown) {
                 Button(role: .cancel) { viewModel.dismissError() } label: { Text("common.close") }
             } message: {
@@ -134,7 +129,7 @@ struct ClientKnowledgeView: View {
                 Section {
                     entries(of: section)
                     addRow(for: section)
-                    pickRow(for: section)
+                    savedChips(for: section)
                 } header: {
                     header(section.title)
                 } footer: {
@@ -209,28 +204,34 @@ struct ClientKnowledgeView: View {
         .moveDisabled(true)
     }
 
-    /// "From your list": the client's entries in short ("Latex + Nickel", "3 entries") and the chevron; it pushes her
-    /// saved words for this list (D108). A button that pushes, not a `NavigationLink`: a link row does not answer
-    /// while the list is held in edit mode.
-    private func pickRow(for section: KnowledgeSection) -> some View {
-        let value = ChoiceSummary.make(viewModel.entries(in: section)).text(locale: locale) { count in
-            LocalizedStringResource("clientKnowledge.pick.count", defaultValue: "\(count) entries")
-        }
-        let none = LocalizedStringResource("choice.none", defaultValue: "None")
-        return Button { choosing = section } label: {
-            ChoiceRow(title: Self.pickTitle, value: value, placeholder: none, padsEdges: false) { EmptyView() }
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel(Text(verbatim: SpokenLabel.join(
-            [Self.pickTitle.resolved(in: locale), value ?? none.resolved(in: locale)], locale: locale
-        )))
-        .accessibilityIdentifier("clientKnowledge.pick.\(section.rawValue)")
+    /// Her saved words for this list as chips, the ones on this client selected, ending in "+ New option" (D128, the
+    /// kit's `OptionChipsPicker`, D126): the prototype's selector, in place of the pushed "From your list". Her saved
+    /// words are renamed or deleted in Saved answers, where every list keeps them.
+    private func savedChips(for section: KnowledgeSection) -> some View {
+        let saved = options?.names(in: section.optionContext) ?? []
+        let entries = viewModel.entries(in: section)
+        return OptionChipsPicker(
+            title: Text("clientKnowledge.pick.title"), options: saved, isSelected: { entries.contains($0) },
+            identifier: { "clientKnowledge.chip.\(section.rawValue).\($0)" },
+            onTap: { word in
+                let chosen = Set(saved.filter { entries.contains($0) })
+                let next = chosen.contains(word) ? chosen.subtracting([word]) : chosen.union([word])
+                viewModel.choose(next, among: saved, in: section)
+            },
+            newOption: OptionChipsPicker.NewOption(
+                sheetTitle: Text(section.title), existing: saved, canSave: options != nil,
+                identifier: "clientKnowledge.newOption.\(section.rawValue)"
+            ) { name, save in
+                viewModel.add(name, to: section)
+                if save, let options { viewModel.saveOption(name, to: section.optionContext, in: options) }
+            }
+        )
+        .padding(.vertical, Spacing.xs)
         .listRowBackground(Palette.surface)
         .deleteDisabled(true)
         .moveDisabled(true)
+        .accessibilityIdentifier("clientKnowledge.pick.\(section.rawValue)")
     }
-
-    private static let pickTitle = LocalizedStringResource("clientKnowledge.pick.title", defaultValue: "From your list")
 
     private func header(_ key: LocalizedStringKey) -> some View {
         Text(key)
@@ -283,25 +284,6 @@ struct ClientKnowledgeView: View {
 
     private func cancel() {
         if viewModel.isDirty { confirmsDiscard = true } else { dismiss() }
-    }
-}
-
-// MARK: - Pushed list
-
-extension ClientKnowledgeView {
-    /// Her saved words of `section` to tick (D108). A saved word renamed or deleted there follows on this client.
-    private func choiceList(for section: KnowledgeSection) -> some View {
-        let saved = options?.names(in: section.optionContext) ?? []
-        return KnowledgeChoiceList(
-            section: section, entries: viewModel.entries(in: section), saved: saved, canSave: options != nil,
-            onChoose: { viewModel.choose($0, among: $1, in: section) },
-            onAdd: { name, save in
-                viewModel.add(name, to: section)
-                if save, let options { viewModel.saveOption(name, to: section.optionContext, in: options) }
-            },
-            onRenamed: { viewModel.savedWordRenamed(from: $0, to: $1, in: section) },
-            onDeleted: { viewModel.savedWordDeleted($0, in: section) }
-        )
     }
 }
 

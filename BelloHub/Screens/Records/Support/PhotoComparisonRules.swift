@@ -19,6 +19,22 @@ enum PhotoComparisonRules {
             .sorted { $0.after.takenAt > $1.after.takenAt }
     }
 
+    /// The client's first and latest photo, for "First and last photo" on the record's Photos (D128): the oldest and
+    /// the newest by when they were taken, nil while she has fewer than two (then the section says what a second photo
+    /// is for). Ties are broken by id, so the pair never flickers.
+    static func firstAndLast(_ photos: [Photo]) -> (first: Photo, last: Photo)? {
+        let ordered = photos.sorted { ($0.takenAt, $0.id.uuidString) < ($1.takenAt, $1.id.uuidString) }
+        guard ordered.count > 1, let first = ordered.first, let last = ordered.last else { return nil }
+        return (first, last)
+    }
+
+    /// Whole days between two photos in her calendar, for "20 Aug → 12 Nov, 84 days".
+    static func days(from first: Photo, to last: Photo, calendar: Calendar) -> Int {
+        let start = calendar.startOfDay(for: first.takenAt)
+        let end = calendar.startOfDay(for: last.takenAt)
+        return max(0, calendar.dateComponents([.day], from: start, to: end).day ?? 0)
+    }
+
     /// Every photo, newest first, for the timeline.
     static func timeline(_ photos: [Photo]) -> [Photo] {
         photos.sorted { $0.takenAt == $1.takenAt ? $0.id.uuidString < $1.id.uuidString : $0.takenAt > $1.takenAt }

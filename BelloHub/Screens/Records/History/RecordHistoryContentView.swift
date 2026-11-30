@@ -73,10 +73,9 @@ struct RecordHistoryContentView: View {
         return ScrollView {
             VStack(alignment: .leading, spacing: Spacing.lg) {
                 if viewModel.items.contains(where: \.isLocked) {
-                    InlineNotice(
-                        style: .info, title: "recordHistory.locked.title", message: "recordHistory.locked.message"
-                    )
-                    .accessibilityIdentifier("recordHistory.lockNotice")
+                    // Level 1 (D125): an explanation; the lock on each row already says which ones.
+                    StatusLine(text: Text("recordHistory.locked.message"), icon: .lock)
+                        .accessibilityIdentifier("recordHistory.lockNotice")
                 }
                 if let message = viewModel.actionErrorMessage, viewModel.draft == nil, openPhoto == nil {
                     ErrorNotice(

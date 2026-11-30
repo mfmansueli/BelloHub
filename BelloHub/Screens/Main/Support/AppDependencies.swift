@@ -73,6 +73,9 @@ struct AppDependencies {
         inbox.bookings.clientsDidArrive = { [weak registration] in await registration?.refreshUsage() }
         // SET-02: her New bookings / Cancellations switches and quiet hours reach the server's pushes.
         notificationSettings.serverPrefs = inbox.bookings
+        // D132: a link locks and publishes the version of her form it sends; an answer is filed against that version.
+        inbox.formLinks.forms = forms
+        inbox.mailbox.forms = forms
         return self
     }
 

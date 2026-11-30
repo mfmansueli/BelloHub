@@ -5,11 +5,11 @@
 
 import SwiftUI
 
-/// 4.1 Client record: the center of following a client. Her name, contact and three small actions on top; allergies,
-/// sensitivities and the important note when there are any; one primary action that follows the day
-/// (`ClientRecordNextStep`, CLI-20: register today's visit, book the next one, or message about the one ahead), with
-/// "Register visit" always beside it; then History (open by default), Photos, Information and Documents. Export,
-/// incidents and editing sit in the actions menu.
+/// 4.1 Client record: the center of following a client. The hero (name, contact, since when, chips and three small
+/// actions); "Important to know" when there is anything; one "Para ver" line when something new arrived (D128); one
+/// primary action that follows the day (`ClientRecordNextStep`, CLI-20: register today's visit, book the next one, or
+/// message about the one ahead), with "Register visit" always beside it; then History (one timeline, open by default),
+/// Photos, Information and Documents. Export, reactions, plans and editing sit in the actions menu.
 struct ClientProfileView: View {
     let onOpen: (ClientsRoute) -> Void
     /// Pushes a record screen (the visit details) on the tab's stack. Defaults to nothing so a preview needs none.
@@ -24,7 +24,14 @@ struct ClientProfileView: View {
     @State private var viewModel: ClientProfileViewModel
     @State private var comparing: ComparedPhotos?
     @State private var viewingPhotos: PhotoViewerRequest?
+    @State private var fillingField: ClientFieldRows.Row?
+    private let vault: VaultService
     @Environment(ProfileService.self) private var profile
+    /// Check-ins and health forms that arrived and she has not looked at ("Para ver"); nil in previews.
+    @Environment(MailboxService.self) private var mailbox: MailboxService?
+    @Environment(MainNavigation.self) private var navigation: MainNavigation?
+    @Environment(ToastService.self) private var toasts: ToastService?
+    @Environment(\.photoProcessing) private var photoProcessing
     /// Whether she has a booking link, for "Send your booking link"; nil in previews.
     @Environment(BookingSetupService.self) private var bookingSetup: BookingSetupService?
     @Environment(\.locale) private var locale
@@ -38,6 +45,7 @@ struct ClientProfileView: View {
         onAgendaSheet: @escaping (AgendaSheet) -> Void = { _ in }
     ) {
         _viewModel = State(initialValue: ClientProfileViewModel(clientID: clientID, vault: vault, profile: profile))
+        self.vault = vault
         self.onOpen = onOpen
         self.onRecord = onRecord
         self.onRecordSheet = onRecordSheet
@@ -60,10 +68,16 @@ struct ClientProfileView: View {
                                   load: viewModel.fullPhoto(for:))
             }
             .belloFullScreenCover(item: $viewingPhotos) { request in PhotoViewerView(request: request) }
+            .belloSheet(item: $fillingField) { row in ClientFieldFillSheet(row: row, onSave: viewModel.saveField) }
             .alert(Text("clientProfile.call.failedTitle"), isPresented: callFailed) {
                 Button(role: .cancel) {} label: { Text("common.close") }
             } message: {
                 Text("clientProfile.call.failedMessage")
+            }
+            .alert(Text("clientRecord.fillField.failedTitle"), isPresented: fieldSaveFailed) {
+                Button(role: .cancel) {} label: { Text("common.close") }
+            } message: {
+                Text("clientRecord.fillField.failedMessage")
             }
     }
 
@@ -119,15 +133,17 @@ struct ClientProfileView: View {
                     client: client, chips: viewModel.chips, canCall: viewModel.canCall,
                     canMessage: viewModel.canMessage, onCall: viewModel.call,
                     onMessage: { onAgendaSheet(.clientMessage(.init(clientID: client.id, kind: .general))) },
-                    onEdit: { onOpen(.edit(clientID: client.id)) }
+                    onEdit: { onOpen(.edit(clientID: client.id)) },
+                    visits: snapshot.habits.visits, formatters: formatters, link: formLinks.first, onOpenLink: nil
                 )
-                if !ImportantToKnow(client).isEmpty {
-                    ImportantNoteCard(important: ImportantToKnow(client))
+                let important = ImportantToKnow(client, fields: importantFields)
+                if !important.isEmpty {
+                    ImportantNoteCard(important: important)
+                }
+                if let line = ClientNews.line(news) {
+                    ClientNewsLine(line: line, formatters: formatters, now: now) { openNews(line) }
                 }
                 nextStep(snapshot)
-                ClientPlansSection(snapshot: snapshot, formatters: formatters) { plan in
-                    onOpen(.sessionPlan(clientID: client.id, planID: plan.id))
-                }
                 ClientRecordSectionPicker(selection: $viewModel.section)
                     .padding(.top, Spacing.sm)
                 section(snapshot, now: now)
@@ -205,13 +221,14 @@ struct ClientProfileView: View {
         let clientID = snapshot.client.id
         switch viewModel.section {
         case .history:
-            ClientHistorySection(
-                timeline: viewModel.timeline, formatters: formatters, now: now,
-                loadThumbnail: viewModel.thumbnail(for:), onOpenVisit: openVisit,
-                onFillPending: { onVisitFlow(viewModel.pendingRecordRequest(for: $0)) },
-                onOrganizePhotos: { onRecordSheet(.organizePhotos(clientID: clientID)) },
-                onOpenIncident: { onRecordSheet(.incidentDetail(clientID: clientID, incidentID: $0.id)) },
-                checkins: viewModel.snapshot?.checkins ?? []
+            RecordTimelineSection(
+                items: viewModel.timelineItems(
+                    messages: mailbox?.messages ?? [], imports: mailbox?.imports ?? [], links: formLinks
+                ),
+                changes: viewModel.changes, unlinkedPhotos: viewModel.timeline.unlinkedPhotos,
+                filter: Binding(get: { viewModel.timelineFilter }, set: { viewModel.chooseFilter($0) }),
+                newFirst: viewModel.showsNewFirst, formatters: formatters, now: now,
+                actions: timelineActions(clientID: clientID), loadThumbnail: viewModel.thumbnail(for:)
             )
         case .photos:
             ClientPhotosSection(
@@ -227,13 +244,20 @@ struct ClientProfileView: View {
                 snapshot: snapshot, formatters: formatters, now: now,
                 onEditKnowledge: { onOpen(.knowledge(clientID: clientID)) },
                 onEditDetails: { onOpen(.edit(clientID: clientID)) },
-                onBook: { onAgendaSheet(.newAppointment(clientID: clientID, startsAt: nil)) }
+                onBook: { onAgendaSheet(.newAppointment(clientID: clientID, startsAt: nil)) },
+                fields: viewModel.fieldRows, onFillField: { fillingField = $0 },
+                onOpenPlan: { onOpen(.sessionPlan(clientID: clientID, planID: $0.id)) }
             )
         case .documents:
             ClientDocumentsSection(
                 snapshot: snapshot, timeline: viewModel.timeline, formatters: formatters,
-                onOpenHealth: { onOpen(.health(clientID: clientID)) },
-                onOpenForm: { onOpen(.health(clientID: clientID, formID: $0)) }
+                health: ClientHealthViewModel(
+                    clientID: clientID, repository: vault.repository, records: vault.repository, profile: profile,
+                    photos: photoProcessing, locale: locale, toasts: toasts
+                ),
+                newFormIDs: newFormIDs, links: formLinks,
+                onOpenForm: { openHealthForm($0) }, onSendForm: sendForm,
+                onExport: { onRecordSheet(.exportRecord(clientID: clientID)) }, onChange: viewModel.refresh
             )
         }
     }
@@ -242,6 +266,10 @@ struct ClientProfileView: View {
 
     private func openVisit(_ visit: VisitSummary) {
         onRecord(.visit(recordID: visit.id))
+    }
+
+    private var fieldSaveFailed: Binding<Bool> {
+        Binding(get: { viewModel.fieldSaveFailed }, set: { if !$0 { viewModel.dismissFieldSaveFailure() } })
     }
 
     private var callFailed: Binding<Bool> {
@@ -254,44 +282,85 @@ struct ClientProfileView: View {
     }
 }
 
+// MARK: - News and History (D128)
+
+private extension ClientProfileView {
+    /// Her client fields marked for "Important to know", as text (D128, MORE-1's showsInImportant).
+    var importantFields: [ImportantToKnow.FieldEntry] {
+        viewModel.importantFields.map { field in
+            ImportantToKnow.FieldEntry(
+                label: field.label, value: RecordEntryText.text(field.entry, formatters: formatters, locale: locale)
+            )
+        }
+    }
+
+    var news: [ClientNewsItem] {
+        viewModel.news(messages: mailbox?.messages ?? [], imports: mailbox?.imports ?? [])
+    }
+
+    var newFormIDs: Set<UUID> {
+        Set((mailbox?.imports ?? []).filter { $0.clientID == viewModel.clientID }.map(\.formID))
+    }
+
+    /// FORMS-B fills this with the links sent to her; until then there are none and nothing shows.
+    var formLinks: [ClientFormLinkStatus] { [] }
+
+    /// One new thing opens it; several open History with the new ones first.
+    func openNews(_ line: ClientNews.Line) {
+        switch line {
+        case .one(let item): open(item.target)
+        case .several: viewModel.showNewFirst()
+        }
+    }
+
+    func open(_ target: ClientNewsItem.Target) {
+        switch target {
+        case .mailboxItem(let id): openMailboxItem(id)
+        case .healthForm(_, let formID): openHealthForm(formID)
+        case .formAnswer: viewModel.showNewFirst()
+        }
+    }
+
+    /// A check-in still in Alerts: its card there, where she keeps or deletes it.
+    func openMailboxItem(_ id: String) {
+        navigation?.open(NotificationDestination(tab: .alerts, screen: .alertsFocus(.mailboxItem(id: id))))
+    }
+
+    /// A health form's answers; opening one that just arrived is looking at it, so it leaves "Para ver".
+    func openHealthForm(_ formID: UUID) {
+        for item in (mailbox?.imports ?? []) where item.formID == formID { mailbox?.markImportSeen(id: item.id) }
+        onOpen(.health(clientID: viewModel.clientID, formID: formID))
+    }
+
+    /// "Send form": the form picker (health form and her own forms, D132), from the ⋯ menu and Documents.
+    func sendForm() {
+        onRecordSheet(.sendForm(clientID: viewModel.clientID))
+    }
+
+    func timelineActions(clientID: UUID) -> RecordTimelineActions {
+        RecordTimelineActions(
+            openVisit: openVisit, openRecord: { onRecord(.visit(recordID: $0)) },
+            fillPending: { onVisitFlow(viewModel.pendingRecordRequest(for: $0)) },
+            openIncident: { onRecordSheet(.incidentDetail(clientID: clientID, incidentID: $0.id)) },
+            openMailboxItem: openMailboxItem, openHealthForm: openHealthForm,
+            organizePhotos: { onRecordSheet(.organizePhotos(clientID: clientID)) }
+        )
+    }
+}
+
 // MARK: - Actions menu
 
 private extension ClientProfileView {
-    /// Edit, an incident without a visit, export: what she does to the record as a whole, out of the way.
     var actionsMenu: some View {
         let clientID = viewModel.clientID
-        return Menu {
-            Button { onOpen(.edit(clientID: clientID)) } label: {
-                Label { Text("clientRecord.menu.edit") } icon: { Image(icon: .pencil) }
-            }
-            .accessibilityIdentifier("clientRecord.menu.edit")
-            Button { onAgendaSheet(.newAppointment(clientID: clientID, startsAt: nil)) } label: {
-                Label { Text("clientRecord.menu.book") } icon: { Image(icon: .calendar) }
-            }
-            .accessibilityIdentifier("clientRecord.menu.book")
-            Button { onOpen(.sessionPlan(clientID: clientID, planID: nil)) } label: {
-                Label { Text("clientRecord.menu.newPlan") } icon: { Image(icon: .repeatArrows) }
-            }
-            .accessibilityIdentifier("clientRecord.menu.newPlan")
-            Button {
-                onAgendaSheet(.clientMessage(.init(clientID: clientID, kind: .healthForm(appointmentID: nil))))
-            } label: {
-                Label { Text("clientRecord.menu.sendHealthForm") } icon: { Image(icon: .document) }
-            }
-            .accessibilityIdentifier("clientRecord.menu.sendHealthForm")
-            Button { onRecordSheet(.incident(clientID: clientID, appointmentID: nil)) } label: {
-                Label { Text("clientProfile.record.incident") } icon: { Image(icon: .alert) }
-            }
-            .accessibilityIdentifier("clientRecord.menu.incident")
-            Button { onRecordSheet(.exportRecord(clientID: clientID)) } label: {
-                Label { Text("clientProfile.record.export") } icon: { Image(icon: .share) }
-            }
-            .accessibilityIdentifier("clientRecord.menu.export")
-        } label: {
-            Image(icon: .ellipsis)
-        }
-        .accessibilityLabel(Text("clientRecord.menu.label"))
-        .accessibilityIdentifier("clientRecord.menu")
+        return ClientRecordActionsMenu(
+            onEdit: { onOpen(.edit(clientID: clientID)) },
+            onBook: { onAgendaSheet(.newAppointment(clientID: clientID, startsAt: nil)) },
+            onNewPlan: { onOpen(.sessionPlan(clientID: clientID, planID: nil)) },
+            onSendForm: sendForm,
+            onIncident: { onRecordSheet(.incident(clientID: clientID, appointmentID: nil)) },
+            onExport: { onRecordSheet(.exportRecord(clientID: clientID)) }
+        )
     }
 }
 

@@ -70,11 +70,12 @@ struct RecordTemplateChangesTests {
         #expect(second.fields.first { $0.key == "custom-2" }?.unit == "cm")
     }
 
-    @Test("Editing a field that is gone, or one of the catalog's, fails")
-    func updatingMissingFields() {
+    @Test("Editing a field that is gone fails; a catalog field is edited but keeps the catalog's name (D130)")
+    func updatingMissingFields() throws {
         let template = Fixtures.makeTemplate()
         #expect(update("custom-9", Fixtures.draft("X"), in: template) == .failure(.notFound))
-        #expect(update("est.skin", Fixtures.draft("X"), in: template) == .failure(.notFound))
+        let catalog = try update("est.skin", Fixtures.draft("X"), in: template).get()
+        #expect(catalog.fields.first { $0.key == "est.skin" }?.customName == nil)
     }
 
     // MARK: - Removing and moving

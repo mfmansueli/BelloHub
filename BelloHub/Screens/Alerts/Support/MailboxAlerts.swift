@@ -87,7 +87,10 @@ struct MailboxAlerts: Equatable, Sendable {
     ) -> MailboxAlerts {
         let opened = messages.sorted { ($0.receivedAt, $0.id) < ($1.receivedAt, $1.id) }
             .map { item(for: $0, names: clientNames, phones: clientPhones) }
-        let failed = undecryptable.sorted { ($0.at, $0.id) < ($1.at, $1.id) }.map { entry -> Item in
+        // D132: an answer to a form link this iPhone does not know yet waits silently (the vault syncs the link from
+        // her other iPhone, or the item lapses): there is no client to choose for it.
+        let failed = undecryptable.filter { !($0.kind == .form && $0.reason == .unmatched) }
+            .sorted { ($0.at, $0.id) < ($1.at, $1.id) }.map { entry -> Item in
             guard entry.reason == .unmatched else { return .unopened(id: entry.id) }
             let isForm = entry.kind == .intake
             let likely = isForm

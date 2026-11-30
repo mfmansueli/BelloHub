@@ -244,6 +244,33 @@
   "cal.prevMonth": "Vorheriger Monat",
   "cal.saved": "Kalenderdatei gespeichert.",
   "cal.unavailable": "{date}, nicht verfügbar",
+  "cl10.answered.text": "{name} hat Ihre Antworten auf dieses Formular bereits. Sie müssen nichts weiter tun.",
+  "cl10.answered.title": "Bereits beantwortet",
+  "cl10.change": "Ändern",
+  "cl10.close": "Sie können diese Seite jetzt schließen.",
+  "cl10.done.text": "Ihre Antworten wurden versiegelt und gesendet. Nur {name} kann sie lesen.",
+  "cl10.done.title": "Antworten gesendet",
+  "cl10.err.number": "Geben Sie eine Zahl ein, zum Beispiel {example}.",
+  "cl10.err.required": "Beantworten Sie diese Frage, um fortzufahren.",
+  "cl10.expired.text": "Formularlinks gelten 30 Tage. Bitten Sie die Person, die ihn gesendet hat, um einen neuen.",
+  "cl10.gone.text": "Der Link wurde vielleicht deaktiviert. Bitten Sie die Person, die ihn gesendet hat, um einen neuen Link.",
+  "cl10.gone.title": "Dieser Link funktioniert nicht mehr.",
+  "cl10.justYou": "Dieser Link wurde nur für Sie erstellt.",
+  "cl10.minutes": {
+    "one": "etwa {count} Minute",
+    "other": "etwa {count} Minuten"
+  },
+  "cl10.notAnswered": "Nicht beantwortet",
+  "cl10.questions": {
+    "one": "{count} Frage",
+    "other": "{count} Fragen"
+  },
+  "cl10.required": "erforderlich",
+  "cl10.review.title": "Prüfen Sie Ihre Antworten",
+  "cl10.sealedNote": "Ihre Antworten werden auf diesem Gerät versiegelt, bevor sie es verlassen. Nur {name} kann sie lesen.",
+  "cl10.send": "Antworten senden",
+  "cl10.start": "Beginnen",
+  "cl10.step": "Frage {current} von {total}",
   "cl2.after": "Nach Ihrer Behandlung ({service}) · {date}",
   "cl2.bookAgain": "Erneut buchen",
   "cl2.careEmpty": "{name} hat noch keine Pflegehinweise geteilt.",
@@ -506,5 +533,6 @@
   "where.homeNote": "Bei einem Hausbesuch fragt {name} Sie per WhatsApp nach Ihrer Adresse.",
   "where.homeNoteNoWhatsApp": "Bei einem Hausbesuch fragt {name} Sie nach Ihrer Adresse.",
   "where.addressNext": "{name} fragt Sie per WhatsApp noch nach Ihrer Adresse.",
-  "where.addressNextNoWhatsApp": "{name} fragt Sie noch nach Ihrer Adresse."
+  "where.addressNextNoWhatsApp": "{name} fragt Sie noch nach Ihrer Adresse.",
+  "cl10.optional": "optional"
 }

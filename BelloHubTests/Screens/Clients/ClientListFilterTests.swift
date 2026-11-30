@@ -38,6 +38,19 @@ struct ClientListFilterTests {
         return done + missed
     }
 
+    // MARK: - To review (D128)
+
+    @Test("To review shows only clients with something new, and its chip leads only while there is any")
+    func toReview() {
+        let ana = makeListedClient(name: "Ana")
+        let bia = makeListedClient(name: "Bia")
+        var entries = list([ana, bia]).entries
+        entries[entries.firstIndex { $0.id == bia.id }!].news = [.checkin]
+        #expect(ClientListFilter.toReview.apply(to: entries).map(\.client.name) == ["Bia"])
+        #expect(ClientListFilter.chips(tags: [], hasArchived: false, hasNews: true).first == .toReview)
+        #expect(!ClientListFilter.chips(tags: [], hasArchived: false).contains(.toReview))
+    }
+
     // MARK: - All and archived
 
     @Test("Every chip but Archived leaves archived clients out, and Archived shows only them")

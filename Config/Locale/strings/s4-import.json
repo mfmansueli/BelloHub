@@ -47,38 +47,6 @@
    "إحضار %@ معك."
   ],
   [
-   "import.sources.subtitle",
-   "Under the headline of the first import step.",
-   "Names and phones will do. Records grow with every visit.",
-   "Nomes e telefones bastam. A ficha cresce a cada visita.",
-   "Nomes e telefones bastam. A ficha cresce a cada visita.",
-   "Bastan nombres y teléfonos. La ficha crece con cada visita.",
-   "Bastan nombres y teléfonos. La ficha crece con cada visita.",
-   "Bastano nomi e telefoni. La scheda cresce a ogni visita.",
-   "Noms et téléphones suffisent. Le dossier s’enrichit à chaque visite.",
-   "Namen und Nummern reichen. Die Akte wächst mit jedem Besuch.",
-   "İsim ve telefon yeterli. Müşteri dosyası her ziyaretle büyür.",
-   "Cukup nama dan nomor telepon. Berkas klien makin lengkap tiap kunjungan.",
-   "नाम और फ़ोन नंबर काफ़ी हैं। रिकॉर्ड हर विज़िट के साथ बढ़ता है।",
-   "تكفي الأسماء وأرقام الهاتف. يكبر السجل مع كل زيارة."
-  ],
-  [
-   "import.source.contacts.title",
-   "Import source row: the phone's contacts.",
-   "Phone contacts",
-   "Contatos do celular",
-   "Contactos do telemóvel",
-   "Contactos del teléfono",
-   "Contactos del móvil",
-   "Contatti del telefono",
-   "Contacts du téléphone",
-   "Kontakte vom Telefon",
-   "Telefon rehberi",
-   "Kontak ponsel",
-   "फ़ोन के कॉन्टैक्ट",
-   "جهات اتصال الهاتف"
-  ],
-  [
    "import.source.contacts.subtitle",
    "Import source row: the phone's contacts, second line.",
    "Choose who to bring over",
@@ -93,38 +61,6 @@
    "Pilih siapa yang dibawa",
    "चुनें कि किसे लाना है",
    "اختيار الأشخاص المطلوب نقلهم"
-  ],
-  [
-   "import.source.spreadsheet.title",
-   "Import source row: a spreadsheet file.",
-   "Spreadsheet",
-   "Planilha",
-   "Folha de cálculo",
-   "Hoja de cálculo",
-   "Hoja de cálculo",
-   "Foglio di calcolo",
-   "Tableur",
-   "Tabelle",
-   "Elektronik tablo",
-   "Spreadsheet",
-   "स्प्रेडशीट",
-   "جدول بيانات"
-  ],
-  [
-   "import.source.spreadsheet.subtitle",
-   "Import source row, second line. Only CSV is read in version 1 (Excel files are exported to CSV first).",
-   "A CSV file with name and phone",
-   "Arquivo CSV com nome e telefone",
-   "Ficheiro CSV com nome e telefone",
-   "Archivo CSV con nombre y teléfono",
-   "Archivo CSV con nombre y teléfono",
-   "File CSV con nome e telefono",
-   "Fichier CSV avec nom et téléphone",
-   "CSV-Datei mit Name und Telefon",
-   "Ad ve telefon içeren CSV dosyası",
-   "File CSV berisi nama dan telepon",
-   "नाम और फ़ोन वाली CSV फ़ाइल",
-   "ملف CSV يضم الاسم والهاتف"
   ],
   [
    "import.sources.spreadsheetHint",
@@ -609,22 +545,6 @@
    "بلا رقم هاتف"
   ],
   [
-   "import.choose.title",
-   "Section heading above the list of people to import. %@ is her word for clients, plural.",
-   "Choose %@",
-   "Escolha %@",
-   "Escolha %@",
-   "Elige %@",
-   "Elige %@",
-   "Scegli %@",
-   "Choisissez des %@",
-   "%@ auswählen",
-   "Seçin: %@",
-   "Pilih %@",
-   "%@ चुनें",
-   "اختيار %@"
-  ],
-  [
    "import.selectAll",
    "Button above the list: select every person.",
    "Select all",
@@ -863,56 +783,6 @@
    "Memproses…",
    "प्रोसेस हो रहा है…",
    "جارٍ المعالجة…"
-  ],
-  [
-   "import.result.title",
-   "Result headline. %lld is how many new registrations the import created.",
-   {
-    "one": "%lld new registration",
-    "other": "%lld new registrations"
-   },
-   {
-    "one": "%lld novo cadastro",
-    "other": "%lld novos cadastros"
-   },
-   {
-    "one": "%lld novo registo",
-    "other": "%lld novos registos"
-   },
-   {
-    "one": "%lld registro nuevo",
-    "other": "%lld registros nuevos"
-   },
-   {
-    "one": "%lld registro nuevo",
-    "other": "%lld registros nuevos"
-   },
-   {
-    "one": "%lld nuova registrazione",
-    "other": "%lld nuove registrazioni"
-   },
-   {
-    "one": "%lld nouveau dossier",
-    "other": "%lld nouveaux dossiers"
-   },
-   {
-    "one": "%lld neue Registrierung",
-    "other": "%lld neue Registrierungen"
-   },
-   {
-    "one": "%lld yeni kayıt",
-    "other": "%lld yeni kayıt"
-   },
-   {
-    "other": "%lld pendaftaran baru"
-   },
-   {
-    "one": "%lld नया रजिस्ट्रेशन",
-    "other": "%lld नए रजिस्ट्रेशन"
-   },
-   {
-    "*": "تسجيلات جديدة: %lld"
-   }
   ],
   [
    "import.result.titleNone",

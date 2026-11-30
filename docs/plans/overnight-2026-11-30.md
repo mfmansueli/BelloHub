@@ -53,8 +53,29 @@ D130 MORE-1, D131 FORMS-A, D132 FORMS-B, D133 FORMS-C.
 
 ## Depends on the owner (recorded, not blocking)
 
-- minInstances for sendEmailCode (costs money; WEB-2 recommendation).
+- ~~minInstances for sendEmailCode~~: decided D134 (owner 2026-11-30): off until there are paying customers.
 - PR layout-tweaks → main; anything App Store.
 - Device-only checks: camera path, Sign in with Apple revocation, H23.
 - de "sorgeberechtigt" waits for the next legal version.
 - Copy: every text goes through bellohub-copywriter + bellohub-translator tonight; the owner reviews in the morning.
+
+## Status 2026-11-30 14:35 (coordinator audit after the owner's review)
+
+| # | Item | Status | Left behind (owner of the fix) |
+|---|---|---|---|
+| 1 | KIT-1 | merged | review shots never taken (integration); old per-feature deletionDialogs move to removalDialog when touched |
+| 2 | NOTICE-1 | web merged (not deployed); app running | app shots; deploy web |
+| 3 | Section switcher | merged as 2x2 (D124) | D136 one row always (RECORD-2, running) |
+| 4 | RECORD-1 | merged | "O que lembrar" editor diverges from the canvas + tall "+" chip (RECORD-2, running); "Retorno sugerido até"; Forms button + link status on the Clients list; record shots (FINISH-1) |
+| 5 | VISIT-1 | running | "Depois do atendimento" section with "+ Anotar uma reação" (FINISH-1) |
+| 6 | MORE-1 | merged | Respostas salvas rows "Usada em N registros" + chevron at AX3; tag suggestions per profession (FINISH-1) |
+| 7 | APPT-1 | merged | prototype had no states; covered by the coverage table |
+| 8 | FORMS-A | merged | answer counts and export (FORMS-C, running) |
+| 9 | FORMS-B | merged (compile pending in FORMS-C step 0) | functions + web not deployed; app shots; ar strings with لـ%@ (FINISH-1) |
+| 10 | FORMS-C | running | — |
+| 11 | FIX-1 | merged | full e2e after the digit change (integration web run) |
+| 12 | Round end | pending | 133-row coverage check against the app, side-by-side shots vs canvas at the owner's text size, full + check-warnings, install, deploy, report |
+| — | German | — | one health-form word (D135c), "Akte und Besuch" cut at AX3, 2 off-glossary keys (FINISH-1 with the translator) |
+| — | pt-BR concluído, LANG-02 (D135a/b) | — | integration |
+
+Gate from now on: nothing is merged or installed until the coordinator has looked at its shots at the owner's text size (about AX1–AX3), dark mode, side by side with the canvas state.

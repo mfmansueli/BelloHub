@@ -13,6 +13,7 @@ import { ReschedulePage } from '../routes/manage/ReschedulePage';
 import { CancelPage } from '../routes/manage/CancelPage';
 import { CheckInPage } from '../routes/checkin/CheckInPage';
 import { IntakePage } from '../routes/form/IntakePage';
+import { FormLinkPage } from '../routes/form/FormLinkPage';
 import { MyDataPage } from '../routes/data/MyDataPage';
 import { PortalPage } from '../routes/portal/PortalPage';
 import { RebookPage } from '../routes/portal/RebookPage';
@@ -149,6 +150,8 @@ function RouteView({ route }: { route: Route }): JSX.Element {
       break;
     case 'portal':
       return route.step === 'home' ? <PortalView token={route.token} /> : <RebookPage token={route.token} kind="portal" />;
+    case 'formLink':
+      return <FormLinkPage token={route.token} />;
   }
   return <NotFound />;
 }

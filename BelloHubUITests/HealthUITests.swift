@@ -53,7 +53,9 @@ final class HealthUITests: XCTestCase {
         // No result is chosen for her (CLI-05): the sheet waits for the one she saw.
         XCTAssertTrue(app.element("patch.result.choose").exists)
         XCTAssertFalse(app.buttons["patch.saveButton"].isEnabled, "a patch test needs the result she saw")
-        app.selectChip("patch.result.mildReaction")
+        app.dismissKeyboard()
+        // The result is the shared segmented choice (SEG-1): option 1 is "Mild reaction" in every language.
+        app.chooseSegment("patch.resultPicker", index: 1)
         XCTAssertTrue(app.buttons["patch.saveButton"].isEnabled)
         app.tapButton("patch.saveButton")
 

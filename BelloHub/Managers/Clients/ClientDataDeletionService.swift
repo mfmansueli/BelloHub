@@ -45,7 +45,11 @@ final class ClientDataDeletionService {
         defer { isDeleting = false }
         let client = try await repository.client(id: clientID)
         let bookingIDs = try await repository.appointments(for: clientID).compactMap(\.bookingID)
+        // D132: her form links stop working too. They hold nothing about the client on the server, but a link that
+        // opens for a deleted client would file an answer nowhere.
+        let linkIDs = ((try? await repository.formLinks()) ?? []).filter { $0.clientID == clientID }.map(\.wireID)
         try await repository.deleteClient(id: clientID)
+        for linkID in linkIDs { queue.enqueue(.cancelFormLink(linkId: linkID)) }
         return ClientServerDeletionPlan.actions(phone: client?.phoneE164, bookingIDs: bookingIDs).map { action in
             queue.enqueue(action).id
         }

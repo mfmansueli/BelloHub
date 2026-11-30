@@ -96,18 +96,6 @@ final class RecordUITests: XCTestCase {
         XCTAssertFalse(followedUp.label.contains("To follow up"), followedUp.label)
     }
 
-    /// D62-6: "Send health form" from the record; with no visit from the booking page there is no link of the
-    /// client's own, and the sheet says so and what to do instead (it never sends the booking page).
-    func testSendHealthFormSaysWhenThereIsNoLink() {
-        let app = XCUIApplication.launchedOnSeededProfile()
-
-        app.chooseRecordMenuItem("clientRecord.menu.sendHealthForm", expecting: "clientMessage.form")
-        XCTAssertTrue(app.element("clientMessage.healthForm.noLink").waitToExist(timeout: 15))
-        XCTAssertFalse(app.buttons["clientMessage.openButton"].exists, "nothing to send without the client's link")
-        app.tapButton("clientMessage.closeButton")
-        XCTAssertTrue(app.element("clientMessage.form").waitToVanish(timeout: 5))
-    }
-
     func testExportBuildsAClientCopyWithoutPrivateNotes() {
         let app = XCUIApplication.launchedOnSeededProfile()
 

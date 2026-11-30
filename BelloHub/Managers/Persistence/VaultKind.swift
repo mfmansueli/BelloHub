@@ -56,4 +56,9 @@ enum VaultKind: String, CaseIterable, Sendable {
     /// One version of one of her own forms (FORMS-A, D131): her questions, values, indicators and ranges. Her own
     /// words, not a client's data, so stored like `healthFormTemplate`; a used version is never rewritten.
     case customForm
+    /// An individual form link she made for one client and one form version (D132). Which client it is for lives
+    /// only here, never on the server.
+    case formLink
+    /// A client's answers to one version of one of her forms (D132), opened from the sealed mailbox. Answers sealed.
+    case formResponse
 }

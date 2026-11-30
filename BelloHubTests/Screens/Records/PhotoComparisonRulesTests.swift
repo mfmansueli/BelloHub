@@ -48,6 +48,20 @@ struct PhotoComparisonRulesTests {
         #expect(pairs[1].after.recordID == first)
     }
 
+    @Test("First and last are the oldest and the newest photo; with one photo there is nothing to compare")
+    func firstAndLast() throws {
+        let middle = makePhoto(takenAt: TestClock.days(-40))
+        let first = makePhoto(takenAt: TestClock.days(-84))
+        let last = makePhoto(takenAt: TestClock.days(-1))
+        let pair = try #require(PhotoComparisonRules.firstAndLast([middle, last, first]))
+        #expect(pair.first.id == first.id)
+        #expect(pair.last.id == last.id)
+        #expect(PhotoComparisonRules.firstAndLast([first]) == nil)
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "UTC") ?? .current
+        #expect(PhotoComparisonRules.days(from: first, to: last, calendar: calendar) == 83)
+    }
+
     @Test("The timeline is every photo newest first, and the same input gives the same order")
     func timelineOrder() {
         let photos = [

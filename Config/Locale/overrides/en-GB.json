@@ -18,6 +18,7 @@
  "clientRecord.unlinked.organize": "Organise photos",
  "exportRecord.audience.doctorHint": "For a health professional the client authorises. Choose carefully what to include.",
  "exportRecord.footer": "Share only with the client or a health professional they authorise.",
+ "fieldEditor.required": "Needed to finalise",
  "help.accessibility.subtitle": "We reply within 5 working days.",
  "help.accessibilityMail.setting.differentiateWithoutColor": "Differentiate Without Colour",
  "home.today.waitlist": "A time opened up for your waiting list",

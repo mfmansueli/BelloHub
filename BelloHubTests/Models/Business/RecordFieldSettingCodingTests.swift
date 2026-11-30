@@ -92,6 +92,48 @@ struct RecordFieldSettingCodingTests {
         }
     }
 
+    @Test("A field saved before client fields reads as a visit field, out of Importante saber, nothing archived")
+    func decodesBeforeClientFields() throws {
+        let template = try decode(Self.s3Template)
+        #expect(template.fields.allSatisfy { $0.place == .visit && !$0.showsInImportant && $0.archivedOptions.isEmpty })
+        #expect(template.clientFields(for: .esthetician).isEmpty)
+        #expect(template.visitFields(for: .esthetician).count == 3)
+    }
+
+    @Test("A client field, its Importante saber mark and archived answers survive the vault's coding")
+    func roundTripsClientFields() throws {
+        let fields = [
+            RecordFieldSetting(
+                profession: .esthetician, key: "custom-skin", customName: "Skin type", isOn: true, kind: .choice,
+                options: ["Dry", "Oily"], place: .client, showsInImportant: true, archivedOptions: ["Mixed"]
+            ),
+            RecordFieldSetting(profession: .esthetician, key: "est.skin", isOn: true)
+        ]
+        let template = RecordTemplate(fields: fields, intake: [], updatedAt: TestClock.now)
+
+        let (plain, sensitive) = try VaultCoding.split(template)
+        let decoded = try VaultCoding.merge(RecordTemplate.self, plain: plain, sensitive: sensitive)
+
+        #expect(decoded == template)
+        #expect(decoded.clientFields(for: .esthetician).map(\.key) == ["custom-skin"])
+        #expect(decoded.fields(for: .esthetician).map(\.key) == ["est.skin"])
+        #expect(decoded.importantClientFields(for: [.esthetician]).map(\.key) == ["custom-skin"])
+        #expect(decoded.fields[0].archivedOptions == ["Mixed"])
+    }
+
+    @Test("Client fields stay out of the visit form's keys and the visit field counts")
+    func clientFieldsAreNotVisitFields() {
+        let template = RecordTemplate(fields: [
+            RecordFieldSetting(profession: .hair, key: "hair.color", isOn: true),
+            RecordFieldSetting(
+                profession: .hair, key: "custom-c", customName: "Allergy note", isOn: true, place: .client
+            )
+        ], intake: [], updatedAt: TestClock.now)
+        #expect(template.enabledKeys(for: .hair) == ["hair.color"])
+        #expect(template.fieldCounts(for: [.hair]) == (on: 1, total: 1))
+        #expect(template.importantClientFields(for: [.hair]).isEmpty)
+    }
+
     @Test("Counting switched-on fields covers only the professions she has")
     func fieldCounts() throws {
         let template = try decode(Self.s3Template)

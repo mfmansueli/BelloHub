@@ -27,6 +27,8 @@ enum RecordTemplateEditor {
     struct Scope: Equatable, Sendable {
         let profession: ProfessionID
         let reservedNames: [String]
+        /// Where a new field goes: on every visit or on the client's record (D130).
+        var place = RecordFieldPlace.visit
     }
 
     // MARK: - Reading
@@ -36,9 +38,19 @@ enum RecordTemplateEditor {
         template.fields(for: profession).filter { !$0.isCustom }
     }
 
-    /// The fields she added to a profession, in the order she arranged them.
+    /// The visit fields she added to a profession, in the order she arranged them.
     static func customFields(in template: RecordTemplate, for profession: ProfessionID) -> [RecordFieldSetting] {
         template.fields(for: profession).filter(\.isCustom)
+    }
+
+    /// Her fields of one place for a profession: the visit fields she added, or her client fields (all hers).
+    static func ownFields(
+        in template: RecordTemplate, for profession: ProfessionID, place: RecordFieldPlace
+    ) -> [RecordFieldSetting] {
+        switch place {
+        case .visit: customFields(in: template, for: profession)
+        case .client: template.clientFields(for: profession)
+        }
     }
 
     // MARK: - Switches
@@ -142,22 +154,42 @@ enum RecordTemplateEditor {
     static func issue(
         in draft: RecordFieldDraft, template: RecordTemplate, scope: Scope, editing key: String? = nil
     ) -> RecordFieldIssue? {
-        let custom = customFields(in: template, for: scope.profession)
-        if key == nil, custom.count >= maximumCustomFields { return .limitReached }
+        let editedField = key.flatMap { key in
+            template.fields.first { $0.profession == scope.profession && $0.key == key }
+        }
+        if key != nil, editedField == nil { return .notFound }
+        let place = editedField?.place ?? scope.place
+        if key == nil, ownFields(in: template, for: scope.profession, place: place).count >= maximumCustomFields {
+            return .limitReached
+        }
 
-        let name = OnboardingRules.cleaned(draft.name)
-        if name.isEmpty { return .nameEmpty }
-        if name.count > maximumNameLength { return .nameTooLong }
-        let taken = scope.reservedNames + custom.filter { $0.key != key }.compactMap(\.customName)
-        if OnboardingRules.acceptedName(name, existing: taken) == nil { return .nameTaken }
+        // A catalog field keeps the catalog's name: only its answers, switches and services change.
+        if editedField.map({ !$0.isCustom }) != true,
+           let problem = nameIssue(draft.name, template: template, scope: scope, editing: key) {
+            return problem
+        }
 
         if draft.kind.hasOptions {
             let options = draft.options
             if options.contains(where: { $0.count > maximumOptionLength }) { return .optionTooLong }
             if options.count > maximumOptions { return .tooManyOptions }
             if options.count < minimumOptions { return .tooFewOptions }
+        } else if draft.kind == .text, draft.options.contains(where: { $0.count > OptionNameRules.maxLength }) {
+            return .optionTooLong
         }
         if draft.kind == .number, OnboardingRules.cleaned(draft.unit).count > maximumUnitLength { return .unitTooLong }
+        return nil
+    }
+
+    private static func nameIssue(
+        _ raw: String, template: RecordTemplate, scope: Scope, editing key: String?
+    ) -> RecordFieldIssue? {
+        let name = OnboardingRules.cleaned(raw)
+        if name.isEmpty { return .nameEmpty }
+        if name.count > maximumNameLength { return .nameTooLong }
+        let hers = template.fields.filter { $0.profession == scope.profession && $0.isCustom && $0.key != key }
+        let taken = scope.reservedNames + hers.compactMap(\.customName)
+        if OnboardingRules.acceptedName(name, existing: taken) == nil { return .nameTaken }
         return nil
     }
 
@@ -167,14 +199,19 @@ enum RecordTemplateEditor {
         _ draft: RecordFieldDraft, to template: RecordTemplate, scope: Scope, makeID: () -> UUID, now: Date
     ) -> Result<RecordTemplate, RecordFieldIssue> {
         if let problem = issue(in: draft, template: template, scope: scope) { return .failure(problem) }
+        let isVisit = scope.place == .visit
         let field = RecordFieldSetting(
             profession: scope.profession,
             key: RecordFieldSetting.customKeyPrefix + makeID().uuidString.lowercased(),
             customName: OnboardingRules.cleaned(draft.name),
-            isOn: true,
+            isOn: isVisit ? draft.isOn : true,
             kind: draft.kind,
-            options: draft.kind.hasOptions ? draft.options : [],
-            unit: draft.kind == .number ? unit(of: draft) : nil
+            options: FieldAnswerRules.hasAnswers(draft.kind) ? draft.options : [],
+            unit: draft.kind == .number ? unit(of: draft) : nil,
+            isRequired: isVisit && draft.isRequired,
+            serviceIDs: isVisit ? unique(draft.serviceIDs) : [],
+            place: scope.place,
+            showsInImportant: !isVisit && draft.showsInImportant
         )
         var updated = template
         let ofProfession = updated.fields.indices.filter { updated.fields[$0].profession == scope.profession }
@@ -185,21 +222,42 @@ enum RecordTemplateEditor {
 
     /// A field of hers renamed, with new options or a new unit. Its kind and key stay: changing how a field is filled
     /// would make what saved records hold for it mean something else.
+    ///
+    /// A catalog field (D130) keeps its name and kind too; what changes is its answers (`catalogTags` are the
+    /// profession's: keeping exactly those leaves the field on them), "Em uso", "Necessário" and "Aparece em". An
+    /// answer she brings back by typing it again leaves "Arquivadas".
     static func updating(
-        _ key: String, with draft: RecordFieldDraft, in template: RecordTemplate, scope: Scope, now: Date
+        _ key: String, with draft: RecordFieldDraft, in template: RecordTemplate, scope: Scope, now: Date,
+        catalogTags: [String] = []
     ) -> Result<RecordTemplate, RecordFieldIssue> {
-        guard let index = template.fields.firstIndex(where: {
-            $0.profession == scope.profession && $0.key == key && $0.isCustom
-        }) else { return .failure(.notFound) }
+        guard let index = template.fields.firstIndex(where: { $0.profession == scope.profession && $0.key == key })
+        else { return .failure(.notFound) }
+        let current = template.fields[index]
         var effective = draft
-        effective.kind = template.fields[index].kind
+        effective.kind = current.kind
         if let problem = issue(in: effective, template: template, scope: scope, editing: key) {
             return .failure(problem)
         }
+        var field = current
+        if current.isCustom {
+            field.customName = OnboardingRules.cleaned(draft.name)
+            field.options = FieldAnswerRules.hasAnswers(current.kind) ? effective.options : []
+            field.unit = current.kind == .number ? unit(of: effective) : nil
+        } else if current.kind == .text, effective.options != current.quickAnswers(catalogTags: catalogTags) {
+            field.options = effective.options
+            field.replacesCatalogAnswers = true
+        }
+        field.archivedOptions.removeAll { OptionNameRules.match($0, in: effective.options) != nil }
+        if current.place == .visit {
+            field.isOn = draft.isOn
+            field.isRequired = draft.isRequired
+            field.serviceIDs = unique(draft.serviceIDs)
+        } else {
+            field.showsInImportant = draft.showsInImportant
+        }
+        guard field != current else { return .success(template) }
         var updated = template
-        updated.fields[index].customName = OnboardingRules.cleaned(draft.name)
-        updated.fields[index].options = effective.kind.hasOptions ? effective.options : []
-        updated.fields[index].unit = effective.kind == .number ? unit(of: effective) : nil
+        updated.fields[index] = field
         updated.updatedAt = now
         return .success(updated)
     }
@@ -234,6 +292,26 @@ enum RecordTemplateEditor {
         return updated
     }
 
+    /// Fields rearranged within one list the screen shows (`keys`, in its order: the visit fields in use, or her
+    /// client fields). `source` and `destination` follow `onMove` over that list; every other field keeps its place,
+    /// and the moved ones take the slots the list held, so the visit form asks them in the new order.
+    static func movingFields(
+        _ ids: [String], from source: IndexSet, to destination: Int, in template: RecordTemplate, now: Date
+    ) -> RecordTemplate {
+        let rearranged = ids.movingElements(at: source, to: destination)
+        guard rearranged != ids else { return template }
+        let slots = template.fields.indices.filter { ids.contains(template.fields[$0].id) }
+        let byID = Dictionary(
+            slots.map { (template.fields[$0].id, template.fields[$0]) }, uniquingKeysWith: { first, _ in first }
+        )
+        let moved = rearranged.compactMap { byID[$0] }
+        guard moved.count == slots.count else { return template }
+        var updated = template
+        for (slot, field) in zip(slots, moved) { updated.fields[slot] = field }
+        updated.updatedAt = now
+        return updated
+    }
+
     // MARK: - Completing
 
     /// The template completed with what the catalog added (`RecordTemplate.completed`, shared with the visit form).
@@ -244,6 +322,12 @@ enum RecordTemplateEditor {
     }
 
     // MARK: - Helpers
+
+    /// Her services once each, in her order.
+    private static func unique(_ ids: [UUID]) -> [UUID] {
+        var seen: Set<UUID> = []
+        return ids.filter { seen.insert($0).inserted }
+    }
 
     /// The unit of a number field: cleaned, nil when she left it blank.
     private static func unit(of draft: RecordFieldDraft) -> String? {

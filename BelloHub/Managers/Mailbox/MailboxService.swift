@@ -29,7 +29,8 @@ final class MailboxService {
     var messages: [MailboxMessage] = []
     var undecryptable: [UndecryptableItem] = []
     /// Forms imported and not yet opened from the inbox.
-    private(set) var imports: [HealthFormImport] = []
+    /// Set only here and by +Forms.
+    var imports: [HealthFormImport] = []
     /// JOURNEY-01: what she did about each open data request, by item id (+DataRequests).
     var dataRequests: [String: DataRequestProgress] = [:]
     /// JOURNEY-01: the data requests she marked handled, newest last (+DataRequests).
@@ -48,20 +49,27 @@ final class MailboxService {
 
     @ObservationIgnored private let repository: any InboxRepository
     @ObservationIgnored private let opener: MailboxItemOpener
-    @ObservationIgnored private let vault: VaultService
+    /// Internal for +FormLinks.
+    @ObservationIgnored let vault: VaultService
     /// Internal for +DataRequests, which keeps and resends a refused server deletion (D74).
     @ObservationIgnored let queue: OutboundQueue
     @ObservationIgnored private let bookings: BookingSyncService
-    @ObservationIgnored private let resolver: MailboxClientResolver
-    @ObservationIgnored private let notifier: any ImmediateNotifying
+    @ObservationIgnored let resolver: MailboxClientResolver
+    @ObservationIgnored let notifier: any ImmediateNotifying
     @ObservationIgnored private let delivered: (any DeliveredAlertsReading)?
-    @ObservationIgnored private let prefs: any NotificationPrefsStoring
+    @ObservationIgnored let prefs: any NotificationPrefsStoring
     @ObservationIgnored private let defaults: UserDefaults
     @ObservationIgnored private let now: @Sendable () -> Date
     @ObservationIgnored private var userID: String?
     @ObservationIgnored private var syncTask: Task<Void, Never>?
     /// The queue's outcomes, observed while listening, so a refused server deletion reaches its data request (D74).
     @ObservationIgnored private var queueToken: UUID?
+    /// D132: an answer came through a form link (her own form or the health form) and was filed: the link service
+    /// reads the links and the new answers again. Wired by `InboxServices`.
+    @ObservationIgnored var formLinkAnswered: (@MainActor () -> Void)?
+    /// Her own forms (`FormsService`), for the version an answer was given to; set by `AppDependencies`. Without it
+    /// an answer waits, unmatched, and is tried again on the next sync.
+    @ObservationIgnored weak var forms: (any FormVersionProviding)?
 
     init(
         repository: any InboxRepository,
@@ -189,6 +197,8 @@ final class MailboxService {
         switch kind {
         case .intake:
             await processIntake(plaintext, item: item)
+        case .form:
+            await processFormAnswer(plaintext, item: item)
         case .checkin, .datarequest:
             guard var message = MailboxMessage.decode(
                 plaintext, kind: kind, id: item.id, bookingId: item.bookingId, receivedAt: item.createdAt
@@ -215,54 +225,6 @@ final class MailboxService {
 
     /// SEC-03: filed by itself only through her own visit of the booking the server tied to the item (`item.bookingId`;
     /// another id inside the envelope leaves it unmatched). Who it only looks like waits for her to confirm (D82).
-    private func processIntake(_ plaintext: Data, item: MailboxItem) async {
-        guard let payload = try? IntakePayload.decode(plaintext) else { return record(item, .badPayload) }
-        guard vault.repository != nil else { return }
-        guard payload.bookingId.isEmpty || payload.bookingId == item.bookingId else { return record(item, .unmatched) }
-        do {
-            let finding = try await resolver.find(bookingID: item.bookingId, name: payload.clientName)
-            guard let clientID = finding.match?.clientID else {
-                return record(item, .unmatched, likely: finding.likely?.clientID)
-            }
-            await importIntake(payload, item: item, clientID: clientID)
-        } catch {
-            errorMessage = BookingSyncService.text(for: error)
-        }
-    }
-
-    /// Writes the form into `clientID`'s record once, acknowledges it and announces it. True when it is in the record.
-    @discardableResult
-    private func importIntake(_ payload: IntakePayload, item: MailboxItem, clientID: UUID) async -> Bool {
-        guard let repository = vault.repository else { return false }
-        do {
-            let version: Int
-            if let known = payload.formVersion {
-                version = known
-            } else {
-                version = HealthFormTemplateRules.current(of: try await repository.healthFormTemplates())?.version ?? 1
-            }
-            let form = HealthForm(
-                id: UUID(), clientID: clientID, formVersion: version, filledBy: .client,
-                isForMinor: payload.isForMinor, signedAt: payload.submittedAt ?? item.createdAt,
-                importedFromItemID: item.id, answers: payload.answers, minorName: payload.minorName
-            )
-            let imported = try await repository.importHealthForm(form)
-            forget(item.id)
-            queue.enqueue(.acknowledgeMailboxItem(itemId: item.id))
-            guard imported else { return true }
-            imports.append(HealthFormImport(id: item.id, clientID: clientID, formID: form.id, at: now()))
-            persist()
-            guard ringsLocally(for: item.id) else { return true }
-            await notifier.post(MailboxNotification.healthForm(
-                itemID: item.id, clientID: clientID, prefs: prefs.load(), now: now(), calendar: .current
-            ))
-            return true
-        } catch {
-            errorMessage = BookingSyncService.text(for: error)
-            return false
-        }
-    }
-
     /// Messages that arrived before their visit or client was on the phone are matched again on every sync.
     private func matchMessages() async {
         for message in messages where message.match == nil {
@@ -292,7 +254,7 @@ final class MailboxService {
     // MARK: - Server alerts (D67)
 
     /// The app's own alert for `itemID` is only the fallback of a server that does not ring (`MailboxLocalAlert`).
-    private func ringsLocally(for itemID: String) -> Bool {
+    func ringsLocally(for itemID: String) -> Bool {
         MailboxLocalAlert.rings(itemID: itemID, serverAlerts: serverAlerts, delivered: deliveredAlerts)
     }
 
@@ -305,14 +267,14 @@ final class MailboxService {
         if !deliveredAlerts.isEmpty { serverDidAlert() }
     }
 
-    private func record(_ item: MailboxItem, _ reason: UndecryptableItem.Reason, likely: UUID? = nil) {
+    func record(_ item: MailboxItem, _ reason: UndecryptableItem.Reason, likely: UUID? = nil) {
         undecryptable.removeAll { $0.id == item.id }
         let entry = UndecryptableItem(id: item.id, kind: item.kind, reason: reason, at: now(), likelyClientID: likely)
         undecryptable.append(entry)
         persist()
     }
 
-    private func forget(_ id: String) {
+    func forget(_ id: String) {
         guard undecryptable.contains(where: { $0.id == id }) else { return }
         undecryptable.removeAll { $0.id == id }
         persist()
@@ -322,6 +284,11 @@ final class MailboxService {
 
     /// The service's clock, for +DataRequests.
     func currentDate() -> Date { now() }
+
+    /// The last sync problem, for +FormLinks.
+    func report(_ error: any Error) {
+        errorMessage = BookingSyncService.text(for: error)
+    }
 
     /// Kept per user at once; internal so +DataRequests saves its steps the same way.
     func persist() {

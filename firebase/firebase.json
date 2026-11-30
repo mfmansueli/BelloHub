@@ -110,6 +110,19 @@
         ]
       },
       {
+        "source": "/f/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-store"
+          },
+          {
+            "key": "X-Robots-Tag",
+            "value": "noindex, nofollow"
+          }
+        ]
+      },
+      {
         "source": "/api/**",
         "headers": [
           {
@@ -207,6 +220,13 @@
         "source": "/api/getFormContext",
         "function": {
           "functionId": "getFormContext",
+          "region": "europe-west1"
+        }
+      },
+      {
+        "source": "/api/getFormLinkContext",
+        "function": {
+          "functionId": "getFormLinkContext",
           "region": "europe-west1"
         }
       },

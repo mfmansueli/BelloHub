@@ -1,0 +1,1642 @@
+{
+ "languages": [
+  "pt-BR",
+  "pt-PT",
+  "es-MX",
+  "es",
+  "en",
+  "it",
+  "fr",
+  "de",
+  "tr",
+  "id",
+  "hi",
+  "ar"
+ ],
+ "strings": [
+  [
+   "fieldEditor.add",
+   "Primary button of the new field sheet (the title already names the field).",
+   "Adicionar",
+   "Adicionar",
+   "Agregar",
+   "Añadir",
+   "Add",
+   "Aggiungi",
+   "Ajouter",
+   "Hinzufügen",
+   "Ekle",
+   "Tambah",
+   "जोड़ें",
+   "إضافة"
+  ],
+  [
+   "fieldEditor.answers",
+   "Header above the list of answers a choice field offers, in the field editor.",
+   "Respostas",
+   "Respostas",
+   "Respuestas",
+   "Respuestas",
+   "Answers",
+   "Risposte",
+   "Réponses",
+   "Antworten",
+   "Yanıtlar",
+   "Jawaban",
+   "जवाब",
+   "الإجابات"
+  ],
+  [
+   "fieldEditor.answers.add",
+   "Last row of the answers list in the field editor: adds an empty answer row.",
+   "Adicionar resposta",
+   "Adicionar resposta",
+   "Agregar respuesta",
+   "Añadir respuesta",
+   "Add answer",
+   "Aggiungi risposta",
+   "Ajouter une réponse",
+   "Antwort hinzufügen",
+   "Yanıt ekle",
+   "Tambah jawaban",
+   "जवाब जोड़ें",
+   "إضافة إجابة"
+  ],
+  [
+   "fieldEditor.answers.delete",
+   "VoiceOver label of the trash button on answer row number %lld.",
+   "Excluir resposta %lld",
+   "Eliminar resposta %lld",
+   "Eliminar respuesta %lld",
+   "Eliminar respuesta %lld",
+   "Delete answer %lld",
+   "Elimina risposta %lld",
+   "Supprimer la réponse %lld",
+   "Antwort %lld löschen",
+   "%lld. yanıtı sil",
+   "Hapus jawaban %lld",
+   "जवाब %lld हटाएँ",
+   "حذف الإجابة %lld"
+  ],
+  [
+   "fieldEditor.answers.hint",
+   "Footer of the answers list: they are also listed in Saved answers (same words as savedAnswers.title and optionAdd.keep.detail).",
+   "Ficam em Respostas salvas.",
+   "Ficam em Respostas guardadas.",
+   "Quedan en Respuestas guardadas.",
+   "Quedan en Respuestas guardadas.",
+   "Kept in Saved answers.",
+   "Le trovi in Risposte salvate.",
+   "À retrouver dans Réponses enregistrées.",
+   "Erscheinen unter „Gespeicherte Antworten“.",
+   "Kayıtlı yanıtlar bölümünde saklanır.",
+   "Muncul di Jawaban tersimpan.",
+   "सहेजे गए जवाब में रहते हैं।",
+   "تظهر في الإجابات المحفوظة."
+  ],
+  [
+   "fieldEditor.answers.prompt",
+   "Placeholder of answer row number %lld in the field editor.",
+   "Resposta %lld",
+   "Resposta %lld",
+   "Respuesta %lld",
+   "Respuesta %lld",
+   "Answer %lld",
+   "Risposta %lld",
+   "Réponse %lld",
+   "Antwort %lld",
+   "Yanıt %lld",
+   "Jawaban %lld",
+   "जवाब %lld",
+   "الإجابة %lld"
+  ],
+  [
+   "fieldEditor.important",
+   "Toggle in the field editor: the field's value also shows in Important to know (same name as clientProfile.important.title).",
+   "Mostrar em Importante saber",
+   "Mostrar em Importante saber",
+   "Mostrar en Importante saber",
+   "Mostrar en Importante saber",
+   "Show in Important to know",
+   "Mostra in “Da sapere”",
+   "Afficher dans « À savoir »",
+   "In „Wichtig zu wissen“ anzeigen",
+   "Bilinmesi gerekenler’de göster",
+   "Tampilkan di Penting diketahui",
+   "ज़रूरी बातें में दिखाएँ",
+   "العرض في «مهم معرفته»"
+  ],
+  [
+   "fieldEditor.important.hint",
+   "Line under that toggle: where Important to know shows (the top of the client's record and the visit form).",
+   "No topo da ficha e ao registrar.",
+   "No topo da ficha e ao registar.",
+   "Arriba en la ficha y al registrar la visita.",
+   "Arriba en la ficha y al registrar la visita.",
+   "At the top of the record and on the visit form.",
+   "In cima alla scheda e quando registri la visita.",
+   "En haut du dossier et sur la fiche de soin.",
+   "Oben in der Akte und beim Erfassen des Besuchs.",
+   "Dosyanın en üstünde ve ziyaret kaydederken.",
+   "Di atas berkas dan saat mencatat kunjungan.",
+   "रिकॉर्ड में सबसे ऊपर और विज़िट दर्ज करते समय।",
+   "في أعلى سجل العميل وأثناء تسجيل الزيارة."
+  ],
+  [
+   "fieldEditor.inUse",
+   "Toggle in the visit field editor: the field is asked at visits.",
+   "Em uso",
+   "Em uso",
+   "En uso",
+   "En uso",
+   "In use",
+   "In uso",
+   "Actif",
+   "Aktiv",
+   "Kullanımda",
+   "Dipakai",
+   "इस्तेमाल में",
+   "قيد الاستخدام"
+  ],
+  [
+   "fieldEditor.inUse.hint",
+   "Line under the In use toggle: switching it off never deletes what visits already hold.",
+   "Desligar guarda o que já foi escrito.",
+   "Desligar mantém o que já foi escrito.",
+   "Desactivarlo conserva lo que ya se escribió.",
+   "Desactivarlo conserva lo que ya se ha escrito.",
+   "Turning it off keeps what's already written.",
+   "Se lo disattivi, ciò che è scritto resta com’è.",
+   "Le désactiver conserve ce qui est déjà écrit.",
+   "Beim Ausschalten bleibt alles Eingetragene erhalten.",
+   "Kapatınca yazılmış olanlar silinmez.",
+   "Menonaktifkan tidak menghapus yang sudah ditulis.",
+   "बंद करने पर जो लिखा जा चुका है, वह बना रहता है।",
+   "يبقى ما كُتب سابقًا عند الإيقاف."
+  ],
+  [
+   "fieldEditor.kind",
+   "Label above the chips that choose how a field is answered (text, one option, several, number, yes or no).",
+   "Tipo de resposta",
+   "Tipo de resposta",
+   "Tipo de respuesta",
+   "Tipo de respuesta",
+   "Answer type",
+   "Tipo di risposta",
+   "Type de réponse",
+   "Antworttyp",
+   "Yanıt türü",
+   "Jenis jawaban",
+   "जवाब का प्रकार",
+   "نوع الإجابة"
+  ],
+  [
+   "fieldEditor.kind.locked",
+   "Note under the answer type of a field that already exists.",
+   "O tipo não muda depois de criado.",
+   "O tipo não muda depois de criado.",
+   "El tipo no cambia una vez creado.",
+   "El tipo no cambia una vez creado.",
+   "The type can't be changed later.",
+   "Il tipo non cambia dopo la creazione.",
+   "Le type ne peut plus être modifié après la création.",
+   "Der Typ lässt sich später nicht ändern.",
+   "Tür, oluşturulduktan sonra değişmez.",
+   "Jenisnya tidak bisa diubah setelah dibuat.",
+   "फ़ील्ड बनने के बाद उसका प्रकार नहीं बदला जा सकता।",
+   "لا يتغيّر النوع بعد إنشاء الحقل."
+  ],
+  [
+   "fieldEditor.more",
+   "Disclosure label that reveals the less used settings, in the field, tag and saved answer editors. Same words as bookingSettings.rules.moreOptions.",
+   "Mais opções",
+   "Mais opções",
+   "Más opciones",
+   "Más opciones",
+   "More options",
+   "Altre opzioni",
+   "Plus d’options",
+   "Weitere Optionen",
+   "Diğer seçenekler",
+   "Opsi lainnya",
+   "और विकल्प",
+   "خيارات أخرى"
+  ],
+  [
+   "fieldEditor.name",
+   "Label of the field name input.",
+   "Nome",
+   "Nome",
+   "Nombre",
+   "Nombre",
+   "Name",
+   "Nome",
+   "Nom",
+   "Name",
+   "Ad",
+   "Nama",
+   "नाम",
+   "الاسم"
+  ],
+  [
+   "fieldEditor.namePrompt",
+   "Placeholder of the field name input: an example field name.",
+   "Ex.: Durante a sessão",
+   "Ex.: Durante a sessão",
+   "Ej.: Durante la sesión",
+   "Ej.: Durante la sesión",
+   "e.g. During the session",
+   "Es. Durante la seduta",
+   "Ex. : Pendant la séance",
+   "z. B. Während der Sitzung",
+   "Ör. Seans sırasında",
+   "Mis. Selama sesi",
+   "जैसे: सेशन के दौरान",
+   "مثال: أثناء الجلسة"
+  ],
+  [
+   "fieldEditor.required",
+   "Toggle in the field editor: the visit cannot be finalized while this field is empty. Same words as visitForm.required.",
+   "Necessário para finalizar",
+   "Necessário para concluir",
+   "Necesario para finalizar",
+   "Necesario para finalizar",
+   "Needed to finalize",
+   "Necessario per finalizzare",
+   "Nécessaire pour finaliser",
+   "Nötig zum Abschließen",
+   "Tamamlamak için gerekli",
+   "Wajib untuk menyelesaikan",
+   "पूरा करने के लिए ज़रूरी",
+   "مطلوب لإنهاء السجل"
+  ],
+  [
+   "fieldEditor.title.client",
+   "Inline nav title of the sheet that edits a client record field.",
+   "Campo da ficha",
+   "Campo da ficha",
+   "Campo de la ficha",
+   "Campo de la ficha",
+   "Record field",
+   "Campo scheda",
+   "Champ du dossier",
+   "Aktenfeld",
+   "Dosya alanı",
+   "Kolom berkas",
+   "रिकॉर्ड फ़ील्ड",
+   "حقل سجل العميل"
+  ],
+  [
+   "fieldEditor.title.newClient",
+   "Inline nav title of the sheet that adds a client record field.",
+   "Novo campo da ficha",
+   "Novo campo da ficha",
+   "Nuevo campo de la ficha",
+   "Nuevo campo de la ficha",
+   "New record field",
+   "Nuovo campo scheda",
+   "Nouveau champ du dossier",
+   "Neues Aktenfeld",
+   "Yeni dosya alanı",
+   "Kolom berkas baru",
+   "नया रिकॉर्ड फ़ील्ड",
+   "حقل جديد في سجل العميل"
+  ],
+  [
+   "fieldEditor.title.newVisit",
+   "Inline nav title of the sheet that adds a visit field.",
+   "Novo campo do atendimento",
+   "Novo campo do atendimento",
+   "Nuevo campo de la visita",
+   "Nuevo campo de la visita",
+   "New visit field",
+   "Nuovo campo visita",
+   "Nouveau champ de visite",
+   "Neues Besuchsfeld",
+   "Yeni ziyaret alanı",
+   "Kolom kunjungan baru",
+   "नया विज़िट फ़ील्ड",
+   "حقل جديد للزيارة"
+  ],
+  [
+   "fieldEditor.title.visit",
+   "Inline nav title of the sheet that edits a visit field.",
+   "Campo do atendimento",
+   "Campo do atendimento",
+   "Campo de la visita",
+   "Campo de la visita",
+   "Visit field",
+   "Campo visita",
+   "Champ de visite",
+   "Besuchsfeld",
+   "Ziyaret alanı",
+   "Kolom kunjungan",
+   "विज़िट फ़ील्ड",
+   "حقل الزيارة"
+  ],
+  [
+   "import.choose.title",
+   "Section heading above the list of contacts to import. No argument any more (D130): the Swift call should drop the client term.",
+   "Quem importar",
+   "Quem importar",
+   "A quién importar",
+   "A quién importar",
+   "Who to import",
+   "Chi importare",
+   "Qui importer",
+   "Wen importieren",
+   "Kimler aktarılsın",
+   "Siapa yang diimpor",
+   "किसे इंपोर्ट करें",
+   "الأسماء المراد استيرادها"
+  ],
+  [
+   "import.result.title",
+   "Import result headline (MORE-1, D130): %lld is how many new clients the import created.",
+   {
+    "one": "%lld novo cliente",
+    "other": "%lld novos clientes"
+   },
+   {
+    "one": "%lld novo cliente",
+    "other": "%lld novos clientes"
+   },
+   {
+    "one": "%lld cliente nuevo",
+    "other": "%lld clientes nuevos"
+   },
+   {
+    "one": "%lld cliente nuevo",
+    "other": "%lld clientes nuevos"
+   },
+   {
+    "one": "%lld new client",
+    "other": "%lld new clients"
+   },
+   {
+    "one": "%lld nuovo cliente",
+    "other": "%lld nuovi clienti"
+   },
+   {
+    "one": "%lld nouveau client",
+    "other": "%lld nouveaux clients"
+   },
+   {
+    "one": "%lld neue Person in deiner Kundschaft",
+    "other": "%lld neue Personen in deiner Kundschaft"
+   },
+   {
+    "one": "%lld yeni müşteri",
+    "other": "%lld yeni müşteri"
+   },
+   {
+    "other": "%lld klien baru"
+   },
+   {
+    "one": "%lld नया क्लाइंट",
+    "other": "%lld नए क्लाइंट"
+   },
+   {
+    "few": "%lld عملاء جدد",
+    "many": "%lld عميلًا جديدًا",
+    "one": "عميل جديد واحد",
+    "other": "%lld عميل جديد",
+    "two": "عميلان جديدان",
+    "zero": "لا عملاء جدد"
+   }
+  ],
+  [
+   "import.source.contacts.title",
+   "Import source row: the phone's contacts.",
+   "Contatos do iPhone",
+   "Contactos do iPhone",
+   "Contactos del iPhone",
+   "Contactos del iPhone",
+   "iPhone contacts",
+   "Contatti dell’iPhone",
+   "Contacts de l’iPhone",
+   "iPhone-Kontakte",
+   "iPhone rehberi",
+   "Kontak iPhone",
+   "iPhone के कॉन्टैक्ट",
+   "جهات اتصال iPhone"
+  ],
+  [
+   "import.source.spreadsheet.subtitle",
+   "Import source row, second line: where the CSV usually comes from (saved as CSV from these apps).",
+   "Do Excel, Numbers ou Google Planilhas",
+   "Do Excel, Numbers ou Google Sheets",
+   "De Excel, Numbers u Hojas de cálculo de Google",
+   "De Excel, Numbers u Hojas de cálculo de Google",
+   "From Excel, Numbers or Google Sheets",
+   "Da Excel, Numbers o Fogli Google",
+   "Depuis Excel, Numbers ou Google Sheets",
+   "Aus Excel, Numbers oder Google Tabellen",
+   "Excel, Numbers veya Google E-Tablolar’dan",
+   "Dari Excel, Numbers, atau Google Spreadsheet",
+   "Excel, Numbers या Google Sheets से",
+   "من Excel أو Numbers أو جداول بيانات Google"
+  ],
+  [
+   "import.source.spreadsheet.title",
+   "Import source row: a spreadsheet file. Only CSV is read in version 1, so the title says it.",
+   "Planilha (CSV)",
+   "Folha de cálculo (CSV)",
+   "Hoja de cálculo (CSV)",
+   "Hoja de cálculo (CSV)",
+   "Spreadsheet (CSV)",
+   "Foglio di calcolo (CSV)",
+   "Tableur (CSV)",
+   "Tabelle (CSV)",
+   "Elektronik tablo (CSV)",
+   "Spreadsheet (CSV)",
+   "स्प्रेडशीट (CSV)",
+   "جدول بيانات (CSV)"
+  ],
+  [
+   "import.sources.subtitle",
+   "Under the headline of the first import step.",
+   "Nomes e telefones bastam. A ficha cresce a cada visita.",
+   "Nomes e telefones bastam. A ficha cresce a cada visita.",
+   "Bastan nombres y teléfonos. La ficha crece con cada visita.",
+   "Bastan nombres y teléfonos. La ficha crece con cada visita.",
+   "Names and phones will do. Records grow with every visit.",
+   "Bastano nomi e telefoni. La scheda cresce a ogni visita.",
+   "Noms et téléphones suffisent. Le dossier s’enrichit à chaque visite.",
+   "Namen und Nummern reichen. Die Akte wächst mit jedem Besuch.",
+   "İsim ve telefon yeterli. Müşteri dosyası her ziyaretle büyür.",
+   "Cukup nama dan nomor telepon. Berkas klien makin lengkap tiap kunjungan.",
+   "नाम और फ़ोन नंबर काफ़ी हैं। रिकॉर्ड हर विज़िट के साथ बढ़ता है।",
+   "تكفي الأسماء وأرقام الهاتف. يكبر السجل مع كل زيارة."
+  ],
+  [
+   "more.row.import",
+   "More › Clients row that opens the client import (iPhone contacts or a CSV spreadsheet).",
+   "Importar clientes",
+   "Importar clientes",
+   "Importar clientes",
+   "Importar clientes",
+   "Import clients",
+   "Importa clienti",
+   "Importer des clients",
+   "Kundschaft importieren",
+   "Müşterileri içe aktar",
+   "Impor klien",
+   "क्लाइंट इंपोर्ट करें",
+   "استيراد العملاء"
+  ],
+  [
+   "more.row.import.subtitle",
+   "Second line of the Import clients row: the two sources.",
+   "Contatos do iPhone ou planilha",
+   "Contactos do iPhone ou folha de cálculo",
+   "Contactos del iPhone u hoja de cálculo",
+   "Contactos del iPhone u hoja de cálculo",
+   "iPhone contacts or a spreadsheet",
+   "Contatti dell’iPhone o foglio di calcolo",
+   "Contacts de l’iPhone ou tableur",
+   "iPhone-Kontakte oder Tabelle",
+   "iPhone rehberi veya tablo",
+   "Kontak iPhone atau spreadsheet",
+   "iPhone कॉन्टैक्ट या स्प्रेडशीट",
+   "جهات اتصال iPhone أو جدول بيانات"
+  ],
+  [
+   "more.row.personalization",
+   "More › Clients row that opens Saved answers; same words as savedAnswers.title.",
+   "Respostas salvas",
+   "Respostas guardadas",
+   "Respuestas guardadas",
+   "Respuestas guardadas",
+   "Saved answers",
+   "Risposte salvate",
+   "Réponses enregistrées",
+   "Gespeicherte Antworten",
+   "Kayıtlı yanıtlar",
+   "Jawaban tersimpan",
+   "सहेजे गए जवाब",
+   "الإجابات المحفوظة"
+  ],
+  [
+   "more.row.personalization.subtitle",
+   "Second line of the Saved answers row in More.",
+   "Opções que você reaproveita nos atendimentos",
+   "Opções que reutiliza nos atendimentos",
+   "Opciones que reutilizas en las visitas",
+   "Opciones que reutilizas en las visitas",
+   "Options you reuse at visits",
+   "Opzioni che riusi nelle visite",
+   "Les options que vous réutilisez en visite",
+   "Optionen, die du bei Besuchen wiederverwendest",
+   "Ziyaretlerde yeniden kullandığınız seçenekler",
+   "Opsi yang kamu pakai lagi saat kunjungan",
+   "विज़िट में दोबारा इस्तेमाल होने वाले विकल्प",
+   "خيارات يُعاد استخدامها في الزيارات"
+  ],
+  [
+   "more.row.recordFields",
+   "More › Clients row (also a Quick access tile) that opens Records and visits; same words as recordTemplate.title.",
+   "Ficha e atendimento",
+   "Ficha e atendimento",
+   "Ficha y visita",
+   "Ficha y visita",
+   "Records and visits",
+   "Scheda cliente e visita",
+   "Dossier et visite",
+   "Akte und Besuch",
+   "Müşteri dosyası ve ziyaret",
+   "Berkas klien dan kunjungan",
+   "क्लाइंट रिकॉर्ड और विज़िट",
+   "سجل العميل والزيارة"
+  ],
+  [
+   "more.row.recordFields.split",
+   "More row subtitle under Records and visits: %1 = how many fields she keeps on every client record, %2 = how many visit fields are in use. Written without a noun after each number so no plural is needed (two numbers in one string).",
+   "%lld na ficha · %lld no atendimento",
+   "%lld na ficha · %lld no atendimento",
+   "%lld en la ficha · %lld en la visita",
+   "%lld en la ficha · %lld en la visita",
+   "%lld on the record · %lld at visits",
+   "%lld nella scheda · %lld nella visita",
+   "%lld dans le dossier · %lld pour la visite",
+   "%lld in der Akte · %lld beim Besuch",
+   "Dosyada %lld · ziyarette %lld",
+   "%lld di berkas · %lld di kunjungan",
+   "रिकॉर्ड में %lld · विज़िट में %lld",
+   "%lld في سجل العميل · %lld في الزيارة"
+  ],
+  [
+   "recordTemplate.addField",
+   "Records and visits: last row of a field list, opens the new field sheet.",
+   "Adicionar campo",
+   "Adicionar campo",
+   "Agregar campo",
+   "Añadir campo",
+   "Add field",
+   "Aggiungi campo",
+   "Ajouter un champ",
+   "Feld hinzufügen",
+   "Alan ekle",
+   "Tambah kolom",
+   "फ़ील्ड जोड़ें",
+   "إضافة حقل"
+  ],
+  [
+   "recordTemplate.answers.restore",
+   "Field editor, under More options: replaces this field's answers with the ones her profession comes with.",
+   "Voltar às respostas da profissão",
+   "Repor as respostas da profissão",
+   "Restaurar las respuestas de tu profesión",
+   "Restaurar las respuestas de tu profesión",
+   "Restore your profession's answers",
+   "Ripristina le risposte della tua professione",
+   "Rétablir les réponses de votre métier",
+   "Antworten deines Berufs wiederherstellen",
+   "Mesleğinizin yanıtlarını geri yükle",
+   "Kembalikan jawaban profesimu",
+   "अपने पेशे के जवाब वापस लाएँ",
+   "استعادة إجابات المهنة"
+  ],
+  [
+   "recordTemplate.detail.answers",
+   "Part of the detail line under a field name, joined with \" · \" to the other parts (lower case where the language allows): how many answers the field offers.",
+   {
+    "one": "%lld resposta",
+    "other": "%lld respostas"
+   },
+   {
+    "one": "%lld resposta",
+    "other": "%lld respostas"
+   },
+   {
+    "one": "%lld respuesta",
+    "other": "%lld respuestas"
+   },
+   {
+    "one": "%lld respuesta",
+    "other": "%lld respuestas"
+   },
+   {
+    "one": "%lld answer",
+    "other": "%lld answers"
+   },
+   {
+    "one": "%lld risposta",
+    "other": "%lld risposte"
+   },
+   {
+    "one": "%lld réponse",
+    "other": "%lld réponses"
+   },
+   {
+    "one": "%lld Antwort",
+    "other": "%lld Antworten"
+   },
+   {
+    "one": "%lld yanıt",
+    "other": "%lld yanıt"
+   },
+   {
+    "other": "%lld jawaban"
+   },
+   {
+    "one": "%lld जवाब",
+    "other": "%lld जवाब"
+   },
+   {
+    "few": "%lld إجابات",
+    "many": "%lld إجابة",
+    "one": "إجابة واحدة",
+    "other": "%lld إجابة",
+    "two": "إجابتان",
+    "zero": "لا إجابات"
+   }
+  ],
+  [
+   "recordTemplate.detail.important",
+   "Part of the detail line under a field name: the field also shows in Important to know (clientProfile.important.title, the strip at the top of the record). Lower case; same name as that title.",
+   "em Importante saber",
+   "em Importante saber",
+   "en Importante saber",
+   "en Importante saber",
+   "in Important to know",
+   "in “Da sapere”",
+   "dans « À savoir »",
+   "in „Wichtig zu wissen“",
+   "Bilinmesi gerekenler’de",
+   "di Penting diketahui",
+   "ज़रूरी बातें में",
+   "في «مهم معرفته»"
+  ],
+  [
+   "recordTemplate.detail.mine",
+   "Part of the detail line under a field name: she created this field (not one of the profession's). Lower case.",
+   "criado por você",
+   "criado por si",
+   "creado por ti",
+   "creado por ti",
+   "added by you",
+   "creato da te",
+   "créé par vous",
+   "von dir angelegt",
+   "sizin eklediğiniz",
+   "buatan kamu",
+   "आपने जोड़ा",
+   "من إضافتك"
+  ],
+  [
+   "recordTemplate.detail.onlyFor",
+   "Part of the detail line under a field name: the field appears only for some services. %@ is the list of service names. Lower case.",
+   "só %@",
+   "só %@",
+   "solo %@",
+   "solo %@",
+   "only %@",
+   "solo %@",
+   "seulement %@",
+   "nur %@",
+   "yalnızca %@",
+   "hanya %@",
+   "सिर्फ़ %@",
+   "%@ فقط"
+  ],
+  [
+   "recordTemplate.detail.required",
+   "Part of the detail line under a field name: the field must be filled before the visit is finalized (words table: necessário, never obrigatório). Lower case.",
+   "necessário",
+   "necessário",
+   "necesario",
+   "necesario",
+   "needed",
+   "necessario",
+   "nécessaire",
+   "nötig",
+   "gerekli",
+   "wajib",
+   "ज़रूरी",
+   "مطلوب"
+  ],
+  [
+   "recordTemplate.field.hint",
+   "VoiceOver hint on a field row of Records and visits.",
+   "Abre o campo para editar.",
+   "Abre o campo para editar.",
+   "Abre el campo para editarlo.",
+   "Abre el campo para editarlo.",
+   "Opens the field to edit it.",
+   "Apre il campo per modificarlo.",
+   "Ouvre le champ pour le modifier.",
+   "Öffnet das Feld zum Bearbeiten.",
+   "Alanı düzenlemek için açar.",
+   "Membuka kolom untuk diedit.",
+   "फ़ील्ड बदलने के लिए खोलता है।",
+   "يفتح الحقل لتعديله."
+  ],
+  [
+   "recordTemplate.intro.client",
+   "One-line intro of the Client record tab: her fields show on every client's record; allergies and preferences already exist and need no field. One line on an iPhone 15 Pro.",
+   "Em toda ficha. Alergias e preferências já vêm prontas.",
+   "Em todas as fichas. Alergias e preferências já incluídas.",
+   "En cada ficha. Alergias y preferencias ya vienen incluidas.",
+   "En cada ficha. Alergias y preferencias ya vienen incluidas.",
+   "On every record. Allergies and preferences are built in.",
+   "In ogni scheda. Allergie e preferenze ci sono già.",
+   "Dans chaque dossier. Allergies et préférences y sont déjà.",
+   "In jeder Akte. Allergien und Vorlieben sind schon dabei.",
+   "Her dosyada. Alerjiler ve tercihler zaten var.",
+   "Di setiap berkas. Alergi dan preferensi sudah tersedia.",
+   "हर रिकॉर्ड में। एलर्जी और पसंद पहले से मौजूद हैं।",
+   "في كل سجل. الحساسية والتفضيلات موجودة مسبقًا."
+  ],
+  [
+   "recordTemplate.intro.visit",
+   "One-line intro of the Visit tab: what she sees when she registers a visit.",
+   "O que aparece ao registrar um atendimento.",
+   "O que aparece ao registar um atendimento.",
+   "Lo que ves al registrar una visita.",
+   "Lo que ves al registrar una visita.",
+   "What you see when you register a visit.",
+   "Ciò che vedi quando registri una visita.",
+   "Ce que vous voyez en enregistrant une visite.",
+   "Das siehst du beim Erfassen eines Besuchs.",
+   "Ziyaret kaydederken gördükleriniz.",
+   "Yang kamu lihat saat mencatat kunjungan.",
+   "विज़िट दर्ज करते समय यही दिखता है।",
+   "ما يظهر عند تسجيل زيارة."
+  ],
+  [
+   "recordTemplate.kind.choice",
+   "Answer type chip, also the start of a field's detail line: she picks one of the answers.",
+   "Uma opção",
+   "Uma opção",
+   "Una opción",
+   "Una opción",
+   "Pick one",
+   "Scelta singola",
+   "Un seul choix",
+   "Eine Option",
+   "Tek seçenek",
+   "Satu opsi",
+   "एक विकल्प",
+   "خيار واحد"
+  ],
+  [
+   "recordTemplate.kind.multiChoice",
+   "Answer type chip, also the start of a field's detail line: she picks several of the answers.",
+   "Várias opções",
+   "Várias opções",
+   "Varias opciones",
+   "Varias opciones",
+   "Pick several",
+   "Scelta multipla",
+   "Plusieurs choix",
+   "Mehrere Optionen",
+   "Birden çok seçenek",
+   "Beberapa opsi",
+   "कई विकल्प",
+   "خيارات متعددة"
+  ],
+  [
+   "recordTemplate.offNote",
+   "Footer of the Off section: switching a field off never removes what saved visit records hold.",
+   "Desligar guarda o que já foi escrito.",
+   "Desligar mantém o que já foi escrito.",
+   "Desactivar un campo conserva lo que ya se escribió.",
+   "Desactivar un campo conserva lo que ya se ha escrito.",
+   "Turning a field off keeps what's already written.",
+   "Se disattivi un campo, ciò che è scritto resta com’è.",
+   "Désactiver un champ conserve ce qui est déjà écrit.",
+   "Beim Ausschalten eines Felds bleibt alles Eingetragene erhalten.",
+   "Bir alanı kapatınca yazılmış olanlar silinmez.",
+   "Menonaktifkan kolom tidak menghapus yang sudah ditulis.",
+   "फ़ील्ड बंद करने पर जो लिखा जा चुका है, वह बना रहता है।",
+   "يبقى ما كُتب سابقًا عند إيقاف الحقل."
+  ],
+  [
+   "recordTemplate.section.clientFields",
+   "Section header on the Client record tab: the fields she keeps about each person. pt-PT and es avoid the phrase reserved by the LANG-02 check.",
+   "Campos da ficha",
+   "Campos na ficha",
+   "Campos en la ficha",
+   "Campos en la ficha",
+   "Record fields",
+   "Campi scheda",
+   "Champs du dossier",
+   "Aktenfelder",
+   "Dosya alanları",
+   "Kolom berkas",
+   "रिकॉर्ड फ़ील्ड",
+   "حقول سجل العميل"
+  ],
+  [
+   "recordTemplate.section.inUse",
+   "Section header on the Visit tab: fields every visit asks.",
+   "Em uso",
+   "Em uso",
+   "En uso",
+   "En uso",
+   "In use",
+   "In uso",
+   "Actifs",
+   "Aktiv",
+   "Kullanımda",
+   "Dipakai",
+   "इस्तेमाल में",
+   "قيد الاستخدام"
+  ],
+  [
+   "recordTemplate.section.off",
+   "Section header on the Visit tab: fields switched off (kept, not asked).",
+   "Desligados",
+   "Desligados",
+   "Desactivados",
+   "Desactivados",
+   "Off",
+   "Disattivati",
+   "Désactivés",
+   "Ausgeschaltet",
+   "Kapalı",
+   "Nonaktif",
+   "बंद",
+   "غير مفعّلة"
+  ],
+  [
+   "recordTemplate.services.title",
+   "Field editor row (value: Every service or the chosen services) and inline title of the sheet that chooses the services a field appears in. Keep short.",
+   "Aparece em",
+   "Aparece em",
+   "Aparece en",
+   "Aparece en",
+   "Appears in",
+   "Compare in",
+   "Apparaît dans",
+   "Erscheint bei",
+   "Göründüğü hizmetler",
+   "Muncul di",
+   "इनमें दिखता है",
+   "يظهر في"
+  ],
+  [
+   "recordTemplate.switchOff",
+   "Swipe action on a visit field in use: switches it off. Very short.",
+   "Desligar",
+   "Desligar",
+   "Desactivar",
+   "Desactivar",
+   "Turn off",
+   "Disattiva",
+   "Désactiver",
+   "Ausschalten",
+   "Kapat",
+   "Nonaktifkan",
+   "बंद करें",
+   "إيقاف"
+  ],
+  [
+   "recordTemplate.switchOn",
+   "Swipe action on a visit field that is off: switches it back on. Very short.",
+   "Ligar",
+   "Ligar",
+   "Activar",
+   "Activar",
+   "Turn on",
+   "Attiva",
+   "Activer",
+   "Einschalten",
+   "Aç",
+   "Aktifkan",
+   "चालू करें",
+   "تفعيل"
+  ],
+  [
+   "recordTemplate.tab.client",
+   "Records and visits: first segment of the segmented control, the fields kept on every client's record. Keep very short (two segments on an iPhone SE).",
+   "Ficha do cliente",
+   "Ficha do cliente",
+   "Ficha del cliente",
+   "Ficha del cliente",
+   "Client record",
+   "Scheda cliente",
+   "Dossier client",
+   "Akte",
+   "Müşteri dosyası",
+   "Berkas klien",
+   "क्लाइंट का रिकॉर्ड",
+   "سجل العميل"
+  ],
+  [
+   "recordTemplate.tab.visit",
+   "Records and visits: second segment, the fields asked at each visit. Keep very short.",
+   "Atendimento",
+   "Atendimento",
+   "Visita",
+   "Visita",
+   "Visit",
+   "Visita",
+   "Visite",
+   "Besuch",
+   "Ziyaret",
+   "Kunjungan",
+   "विज़िट",
+   "الزيارة"
+  ],
+  [
+   "recordTemplate.title",
+   "Inline nav title of the screen (More › Clients) that sets the fields of every client record and of each visit (D130).",
+   "Ficha e atendimento",
+   "Ficha e atendimento",
+   "Ficha y visita",
+   "Ficha y visita",
+   "Records and visits",
+   "Scheda cliente e visita",
+   "Dossier et visite",
+   "Akte und Besuch",
+   "Müşteri dosyası ve ziyaret",
+   "Berkas klien dan kunjungan",
+   "क्लाइंट रिकॉर्ड और विज़िट",
+   "سجل العميل والزيارة"
+  ],
+  [
+   "savedAnswers.archive.message",
+   "Message of that dialog: the option stops being suggested, can be restored, and what is written keeps its words.",
+   "Deixa de aparecer como sugestão. Você pode restaurar depois; o que já foi escrito não muda.",
+   "Deixa de aparecer como sugestão. Pode restaurá-la depois; o que já foi escrito não muda.",
+   "Deja de aparecer como sugerencia. Puedes restaurarla después; lo ya escrito no cambia.",
+   "Deja de aparecer como sugerencia. Puedes restaurarla después; lo ya escrito no cambia.",
+   "It stops showing as a suggestion. You can restore it later, and what's written stays.",
+   "Non verrà più suggerita. Puoi ripristinarla in seguito; ciò che è già scritto non cambia.",
+   "Elle ne sera plus proposée. Vous pourrez la restaurer ; ce qui est déjà écrit ne change pas.",
+   "Wird nicht mehr vorgeschlagen. Du kannst sie später wiederherstellen; Eingetragenes bleibt.",
+   "Artık öneri olarak çıkmaz. Daha sonra geri yükleyebilirsiniz; yazılmış olanlar değişmez.",
+   "Tidak lagi muncul sebagai saran. Kamu bisa memulihkannya nanti; yang sudah ditulis tidak berubah.",
+   "यह अब सुझाव में नहीं दिखेगा। आप इसे बाद में वापस ला सकते हैं; जो लिखा जा चुका है, वह नहीं बदलता।",
+   "لن يظهر كاقتراح بعد الآن. يمكن استعادته لاحقًا، ولا يتغيّر ما كُتب سابقًا."
+  ],
+  [
+   "savedAnswers.archive.title",
+   "Title of the dialog before a saved option is archived. %@ is the option as she wrote it. Same pattern as personalization.delete.title.",
+   "Arquivar “%@”?",
+   "Arquivar “%@”?",
+   "¿Archivar “%@”?",
+   "¿Archivar “%@”?",
+   "Archive “%@”?",
+   "Archiviare “%@”?",
+   "Archiver « %@ » ?",
+   "„%@“ archivieren?",
+   "“%@” arşivlensin mi?",
+   "Arsipkan “%@”?",
+   "“%@” आर्काइव करें?",
+   "أرشفة «%@»؟"
+  ],
+  [
+   "savedAnswers.archived.detail",
+   "Second line of an archived option: it is no longer offered as a suggestion.",
+   "Não aparece como sugestão",
+   "Já não aparece como sugestão",
+   "Ya no se sugiere",
+   "Ya no se sugiere",
+   "No longer suggested",
+   "Non viene più suggerita",
+   "N’est plus proposée",
+   "Wird nicht mehr vorgeschlagen",
+   "Artık önerilmez",
+   "Tidak lagi disarankan",
+   "अब सुझाव में नहीं दिखता",
+   "لم يعد يظهر كاقتراح"
+  ],
+  [
+   "savedAnswers.archivedCount",
+   "After savedAnswers.count: how many options of that list are archived. Agrees with option (feminine in pt, es, it, fr).",
+   {
+    "one": "%lld arquivada",
+    "other": "%lld arquivadas"
+   },
+   {
+    "one": "%lld arquivada",
+    "other": "%lld arquivadas"
+   },
+   {
+    "one": "%lld archivada",
+    "other": "%lld archivadas"
+   },
+   {
+    "one": "%lld archivada",
+    "other": "%lld archivadas"
+   },
+   {
+    "one": "%lld archived",
+    "other": "%lld archived"
+   },
+   {
+    "one": "%lld archiviata",
+    "other": "%lld archiviate"
+   },
+   {
+    "one": "%lld archivée",
+    "other": "%lld archivées"
+   },
+   {
+    "one": "%lld archiviert",
+    "other": "%lld archiviert"
+   },
+   {
+    "one": "%lld arşivde",
+    "other": "%lld arşivde"
+   },
+   {
+    "other": "%lld diarsipkan"
+   },
+   {
+    "one": "%lld आर्काइव में",
+    "other": "%lld आर्काइव में"
+   },
+   {
+    "few": "%lld خيارات مؤرشفة",
+    "many": "%lld خيارًا مؤرشفًا",
+    "one": "خيار مؤرشف واحد",
+    "other": "%lld خيار مؤرشف",
+    "two": "خياران مؤرشفان",
+    "zero": "لا خيارات مؤرشفة"
+   }
+  ],
+  [
+   "savedAnswers.count",
+   "Under a list name in Saved answers: how many options are active. Shown before savedAnswers.archivedCount, joined with \" · \".",
+   {
+    "one": "%lld opção",
+    "other": "%lld opções"
+   },
+   {
+    "one": "%lld opção",
+    "other": "%lld opções"
+   },
+   {
+    "one": "%lld opción",
+    "other": "%lld opciones"
+   },
+   {
+    "one": "%lld opción",
+    "other": "%lld opciones"
+   },
+   {
+    "one": "%lld option",
+    "other": "%lld options"
+   },
+   {
+    "one": "%lld opzione",
+    "other": "%lld opzioni"
+   },
+   {
+    "one": "%lld option",
+    "other": "%lld options"
+   },
+   {
+    "one": "%lld Option",
+    "other": "%lld Optionen"
+   },
+   {
+    "one": "%lld seçenek",
+    "other": "%lld seçenek"
+   },
+   {
+    "other": "%lld opsi"
+   },
+   {
+    "one": "%lld विकल्प",
+    "other": "%lld विकल्प"
+   },
+   {
+    "few": "%lld خيارات",
+    "many": "%lld خيارًا",
+    "one": "خيار واحد",
+    "other": "%lld خيار",
+    "two": "خياران",
+    "zero": "لا خيارات"
+   }
+  ],
+  [
+   "savedAnswers.edit.keeps.clients",
+   "Edit option sheet, under the rename: the option is on %lld clients' records, and those records keep the old words.",
+   {
+    "one": "Usada por %lld cliente. A ficha mantém as palavras antigas.",
+    "other": "Usada por %lld clientes. As fichas mantêm as palavras antigas."
+   },
+   {
+    "one": "Usada por %lld cliente. A ficha mantém as palavras antigas.",
+    "other": "Usada por %lld clientes. As fichas mantêm as palavras antigas."
+   },
+   {
+    "one": "Usada por %lld cliente. Su ficha conserva las palabras anteriores.",
+    "other": "Usada por %lld clientes. Sus fichas conservan las palabras anteriores."
+   },
+   {
+    "one": "Usada por %lld cliente. Su ficha conserva las palabras anteriores.",
+    "other": "Usada por %lld clientes. Sus fichas conservan las palabras anteriores."
+   },
+   {
+    "one": "Used by %lld client. Their record keeps the old words.",
+    "other": "Used by %lld clients. Their records keep the old words."
+   },
+   {
+    "one": "Usata per %lld cliente. La scheda mantiene le parole di prima.",
+    "other": "Usata per %lld clienti. Le schede mantengono le parole di prima."
+   },
+   {
+    "one": "Utilisée pour %lld client. Son dossier garde l’ancien libellé.",
+    "other": "Utilisée pour %lld clients. Leurs dossiers gardent l’ancien libellé."
+   },
+   {
+    "one": "Bei %lld Person verwendet. Die Akte behält den alten Wortlaut.",
+    "other": "Bei %lld Personen verwendet. Die Akten behalten den alten Wortlaut."
+   },
+   {
+    "one": "%lld müşteride kullanıldı. Dosya eski hâliyle kalır.",
+    "other": "%lld müşteride kullanıldı. Dosyalar eski hâliyle kalır."
+   },
+   {
+    "other": "Dipakai oleh %lld klien. Berkasnya tetap memakai kata lama."
+   },
+   {
+    "one": "%lld क्लाइंट के लिए इस्तेमाल हुआ। उसके रिकॉर्ड में पुराने शब्द ही रहेंगे।",
+    "other": "%lld क्लाइंट के लिए इस्तेमाल हुआ। उनके रिकॉर्ड में पुराने शब्द ही रहेंगे।"
+   },
+   {
+    "few": "استُخدم لـ%lld عملاء، وتحتفظ سجلاتهم بالكلمات السابقة.",
+    "many": "استُخدم لـ%lld عميلًا، وتحتفظ سجلاتهم بالكلمات السابقة.",
+    "one": "استُخدم لعميل واحد، ويحتفظ سجله بالكلمات السابقة.",
+    "other": "استُخدم لـ%lld عميل، وتحتفظ سجلاتهم بالكلمات السابقة.",
+    "two": "استُخدم لعميلين، ويحتفظ سجلّاهما بالكلمات السابقة.",
+    "zero": "لم يُستخدم لأي عميل."
+   }
+  ],
+  [
+   "savedAnswers.edit.keeps.records",
+   "Edit option sheet, under the rename: the option is used in %lld visit records, and they keep the old words (renaming never rewrites what she wrote).",
+   {
+    "one": "Usada em %lld registro. Ele mantém as palavras antigas.",
+    "other": "Usada em %lld registros. Eles mantêm as palavras antigas."
+   },
+   {
+    "one": "Usada em %lld registo, que mantém as palavras antigas.",
+    "other": "Usada em %lld registos, que mantêm as palavras antigas."
+   },
+   {
+    "one": "Usada en %lld registro, que conserva las palabras anteriores.",
+    "other": "Usada en %lld registros, que conservan las palabras anteriores."
+   },
+   {
+    "one": "Usada en %lld registro, que conserva las palabras anteriores.",
+    "other": "Usada en %lld registros, que conservan las palabras anteriores."
+   },
+   {
+    "one": "Used in %lld record. It keeps the old words.",
+    "other": "Used in %lld records. They keep the old words."
+   },
+   {
+    "one": "Usata in %lld scheda trattamento, che mantiene le parole di prima.",
+    "other": "Usata in %lld schede trattamento, che mantengono le parole di prima."
+   },
+   {
+    "one": "Utilisée dans %lld fiche de soin, qui garde l’ancien libellé.",
+    "other": "Utilisée dans %lld fiches de soin, qui gardent l’ancien libellé."
+   },
+   {
+    "one": "In %lld Eintrag verwendet. Er behält den alten Wortlaut.",
+    "other": "In %lld Einträgen verwendet. Sie behalten den alten Wortlaut."
+   },
+   {
+    "one": "%lld kayıtta kullanıldı. Kayıt eski hâliyle kalır.",
+    "other": "%lld kayıtta kullanıldı. Kayıtlar eski hâliyle kalır."
+   },
+   {
+    "other": "Dipakai di %lld catatan. Catatan itu tetap memakai kata lama."
+   },
+   {
+    "one": "%lld रिकॉर्ड में इस्तेमाल हुआ। उसमें पुराने शब्द ही रहेंगे।",
+    "other": "%lld रिकॉर्ड में इस्तेमाल हुआ। उनमें पुराने शब्द ही रहेंगे।"
+   },
+   {
+    "few": "استُخدم في %lld سجلات تحتفظ بالكلمات السابقة.",
+    "many": "استُخدم في %lld سجلًا تحتفظ بالكلمات السابقة.",
+    "one": "استُخدم في سجل واحد يحتفظ بالكلمات السابقة.",
+    "other": "استُخدم في %lld سجل تحتفظ بالكلمات السابقة.",
+    "two": "استُخدم في سجلين يحتفظان بالكلمات السابقة.",
+    "zero": "لم يُستخدم في أي سجل."
+   }
+  ],
+  [
+   "savedAnswers.edit.prompt",
+   "Placeholder of the option name field.",
+   "Nome da opção",
+   "Nome da opção",
+   "Nombre de la opción",
+   "Nombre de la opción",
+   "Option name",
+   "Nome dell’opzione",
+   "Nom de l’option",
+   "Name der Option",
+   "Seçenek adı",
+   "Nama opsi",
+   "विकल्प का नाम",
+   "اسم الخيار"
+  ],
+  [
+   "savedAnswers.edit.title",
+   "Inline nav title of the sheet that renames one saved option.",
+   "Editar opção",
+   "Editar opção",
+   "Editar opción",
+   "Editar opción",
+   "Edit option",
+   "Modifica opzione",
+   "Modifier l’option",
+   "Option bearbeiten",
+   "Seçeneği düzenle",
+   "Edit opsi",
+   "विकल्प बदलें",
+   "تعديل الخيار"
+  ],
+  [
+   "savedAnswers.empty.message",
+   "Empty state line: the two ways to add an option (the New option button here, or while registering a visit). Quotes the savedAnswers.new words.",
+   "Use “Nova opção” aqui ou ao registrar um atendimento.",
+   "Toque em “Nova opção” aqui ou ao registar um atendimento.",
+   "Toca “Nueva opción” aquí o al registrar una visita.",
+   "Toca “Nueva opción” aquí o al registrar una visita.",
+   "Tap “New option” here or while you register a visit.",
+   "Tocca “Nuova opzione” qui o mentre registri una visita.",
+   "Touchez « Nouvelle option » ici ou en enregistrant une visite.",
+   "Tippe hier oder beim Erfassen eines Besuchs auf „Neue Option“.",
+   "Burada ya da ziyaret kaydederken “Yeni seçenek”e dokunun.",
+   "Ketuk “Opsi baru” di sini atau saat mencatat kunjungan.",
+   "यहाँ या विज़िट दर्ज करते समय “नया विकल्प” पर टैप करें।",
+   "يمكن النقر على «خيار جديد» هنا أو أثناء تسجيل زيارة."
+  ],
+  [
+   "savedAnswers.empty.title",
+   "Empty state title of a saved answers list with no options.",
+   "Nada salvo ainda",
+   "Ainda nada guardado",
+   "Nada guardado todavía",
+   "Aún no hay nada guardado",
+   "Nothing saved yet",
+   "Ancora niente di salvato",
+   "Rien d’enregistré pour l’instant",
+   "Noch nichts gespeichert",
+   "Henüz kayıtlı bir şey yok",
+   "Belum ada yang tersimpan",
+   "अभी कुछ सहेजा नहीं गया",
+   "لا شيء محفوظ بعد"
+  ],
+  [
+   "savedAnswers.error.tooFew",
+   "Error when she archives or deletes an option and the field would keep fewer than two.",
+   "Um campo com opções precisa de pelo menos duas.",
+   "Um campo com opções precisa de pelo menos duas.",
+   "Un campo con opciones necesita al menos dos.",
+   "Un campo con opciones necesita al menos dos.",
+   "A field with options needs at least two.",
+   "Un campo con opzioni ne richiede almeno due.",
+   "Un champ à options en demande au moins deux.",
+   "Ein Feld mit Optionen braucht mindestens zwei.",
+   "Seçenekli bir alanda en az iki seçenek olmalı.",
+   "Kolom dengan opsi perlu minimal dua opsi.",
+   "विकल्पों वाले फ़ील्ड में कम से कम दो विकल्प चाहिए।",
+   "يلزم خياران على الأقل في الحقل ذي الخيارات."
+  ],
+  [
+   "savedAnswers.footer",
+   "Footer of a saved answers list: how to archive or delete, and that records already written keep their words.",
+   "Deslize para arquivar ou excluir. O que já foi escrito não muda.",
+   "Deslize para arquivar ou eliminar. O que já foi escrito não muda.",
+   "Desliza para archivar o eliminar. Lo ya escrito no cambia.",
+   "Desliza para archivar o eliminar. Lo ya escrito no cambia.",
+   "Swipe to archive or delete. What's already written stays as it is.",
+   "Scorri per archiviare o eliminare. Ciò che è già scritto non cambia.",
+   "Balayez pour archiver ou supprimer. Ce qui est déjà écrit ne change pas.",
+   "Wische zum Archivieren oder Löschen. Bereits Eingetragenes bleibt.",
+   "Arşivlemek veya silmek için kaydırın. Yazılmış olanlar değişmez.",
+   "Geser untuk mengarsipkan atau menghapus. Yang sudah ditulis tidak berubah.",
+   "आर्काइव करने या हटाने के लिए स्वाइप करें। जो लिखा जा चुका है, वह नहीं बदलता।",
+   "يمكن السحب للأرشفة أو الحذف. لا يتغيّر ما كُتب سابقًا."
+  ],
+  [
+   "savedAnswers.intro",
+   "One-line intro of Saved answers: these options are suggested while she fills in records and visits.",
+   "O que aparece como sugestão quando você registra.",
+   "Sugeridas ao preencher fichas e atendimentos.",
+   "Se sugieren al llenar fichas y visitas.",
+   "Se sugieren al rellenar fichas y visitas.",
+   "Suggested as you fill in records and visits.",
+   "Suggerite quando compili schede e visite.",
+   "Proposées quand vous remplissez dossiers et visites.",
+   "Vorschläge beim Ausfüllen von Akten und Besuchen.",
+   "Dosya ve ziyaret doldururken önerilir.",
+   "Disarankan saat kamu mengisi berkas dan kunjungan.",
+   "रिकॉर्ड और विज़िट भरते समय सुझाव में आते हैं।",
+   "تظهر كاقتراحات عند تعبئة السجلات والزيارات."
+  ],
+  [
+   "savedAnswers.new",
+   "Button and last row that adds an option to a saved answers list. Same words as optionAdd.chip (words table: Nova opção).",
+   "Nova opção",
+   "Nova opção",
+   "Nueva opción",
+   "Nueva opción",
+   "New option",
+   "Nuova opzione",
+   "Nouvelle option",
+   "Neue Option",
+   "Yeni seçenek",
+   "Opsi baru",
+   "नया विकल्प",
+   "خيار جديد"
+  ],
+  [
+   "savedAnswers.section.active",
+   "Header of the active options in one saved answers list.",
+   "Opções",
+   "Opções",
+   "Opciones",
+   "Opciones",
+   "Options",
+   "Opzioni",
+   "Options",
+   "Optionen",
+   "Seçenekler",
+   "Opsi",
+   "विकल्प",
+   "الخيارات"
+  ],
+  [
+   "savedAnswers.section.client",
+   "Saved answers: header of the lists that belong to client record fields.",
+   "Da ficha",
+   "Da ficha",
+   "De la ficha",
+   "De la ficha",
+   "Record fields",
+   "Campi scheda",
+   "Champs du dossier",
+   "Aktenfelder",
+   "Dosya alanları",
+   "Kolom berkas",
+   "रिकॉर्ड फ़ील्ड",
+   "حقول سجل العميل"
+  ],
+  [
+   "savedAnswers.section.other",
+   "Saved answers: header of the lists not tied to a field (techniques, products, aftercare...).",
+   "Outras listas",
+   "Outras listas",
+   "Otras listas",
+   "Otras listas",
+   "Other lists",
+   "Altri elenchi",
+   "Autres listes",
+   "Weitere Listen",
+   "Diğer listeler",
+   "Daftar lain",
+   "दूसरी सूचियाँ",
+   "قوائم أخرى"
+  ],
+  [
+   "savedAnswers.section.visit",
+   "Saved answers: header of the lists that belong to visit fields.",
+   "Do atendimento",
+   "Do atendimento",
+   "De la visita",
+   "De la visita",
+   "Visit fields",
+   "Campi visita",
+   "Champs de visite",
+   "Besuchsfelder",
+   "Ziyaret alanları",
+   "Kolom kunjungan",
+   "विज़िट फ़ील्ड",
+   "حقول الزيارة"
+  ],
+  [
+   "savedAnswers.title",
+   "Inline nav title of Saved answers: the options she reuses, one list per field (glossary saved answers; the same words as optionAdd.keep.detail).",
+   "Respostas salvas",
+   "Respostas guardadas",
+   "Respuestas guardadas",
+   "Respuestas guardadas",
+   "Saved answers",
+   "Risposte salvate",
+   "Réponses enregistrées",
+   "Gespeicherte Antworten",
+   "Kayıtlı yanıtlar",
+   "Jawaban tersimpan",
+   "सहेजे गए जवाब",
+   "الإجابات المحفوظة"
+  ],
+  [
+   "savedAnswers.usage.clients",
+   "Edit option sheet: how many clients have this option on their record (a client record field's option). Agrees with option. de: one person is die Person.",
+   {
+    "one": "Usada por %lld cliente",
+    "other": "Usada por %lld clientes"
+   },
+   {
+    "one": "Usada por %lld cliente",
+    "other": "Usada por %lld clientes"
+   },
+   {
+    "one": "Usada por %lld cliente",
+    "other": "Usada por %lld clientes"
+   },
+   {
+    "one": "Usada por %lld cliente",
+    "other": "Usada por %lld clientes"
+   },
+   {
+    "one": "Used by %lld client",
+    "other": "Used by %lld clients"
+   },
+   {
+    "one": "Usata per %lld cliente",
+    "other": "Usata per %lld clienti"
+   },
+   {
+    "one": "Utilisée pour %lld client",
+    "other": "Utilisée pour %lld clients"
+   },
+   {
+    "one": "Bei %lld Person verwendet",
+    "other": "Bei %lld Personen verwendet"
+   },
+   {
+    "one": "%lld müşteride kullanıldı",
+    "other": "%lld müşteride kullanıldı"
+   },
+   {
+    "other": "Dipakai oleh %lld klien"
+   },
+   {
+    "one": "%lld क्लाइंट के लिए इस्तेमाल हुआ",
+    "other": "%lld क्लाइंट के लिए इस्तेमाल हुआ"
+   },
+   {
+    "few": "استُخدم لـ%lld عملاء",
+    "many": "استُخدم لـ%lld عميلًا",
+    "one": "استُخدم لعميل واحد",
+    "other": "استُخدم لـ%lld عميل",
+    "two": "استُخدم لعميلين",
+    "zero": "لم يُستخدم لأي عميل"
+   }
+  ],
+  [
+   "savedAnswers.usage.none",
+   "Edit option sheet: the option was never used. Agrees with option (feminine in pt, es, it, fr).",
+   "Ainda não usada",
+   "Ainda não usada",
+   "Aún sin usar",
+   "Aún sin usar",
+   "Not used yet",
+   "Non ancora usata",
+   "Pas encore utilisée",
+   "Noch nicht verwendet",
+   "Henüz kullanılmadı",
+   "Belum dipakai",
+   "अभी इस्तेमाल नहीं हुआ",
+   "لم يُستخدم بعد"
+  ],
+  [
+   "savedAnswers.usage.records",
+   "Edit option sheet: how many visit records use this option (a visit field's option). Agrees with option.",
+   {
+    "one": "Usada em %lld registro",
+    "other": "Usada em %lld registros"
+   },
+   {
+    "one": "Usada em %lld registo",
+    "other": "Usada em %lld registos"
+   },
+   {
+    "one": "Usada en %lld registro",
+    "other": "Usada en %lld registros"
+   },
+   {
+    "one": "Usada en %lld registro",
+    "other": "Usada en %lld registros"
+   },
+   {
+    "one": "Used in %lld record",
+    "other": "Used in %lld records"
+   },
+   {
+    "one": "Usata in %lld scheda trattamento",
+    "other": "Usata in %lld schede trattamento"
+   },
+   {
+    "one": "Utilisée dans %lld fiche de soin",
+    "other": "Utilisée dans %lld fiches de soin"
+   },
+   {
+    "one": "In %lld Eintrag verwendet",
+    "other": "In %lld Einträgen verwendet"
+   },
+   {
+    "one": "%lld kayıtta kullanıldı",
+    "other": "%lld kayıtta kullanıldı"
+   },
+   {
+    "other": "Dipakai di %lld catatan"
+   },
+   {
+    "one": "%lld रिकॉर्ड में इस्तेमाल हुआ",
+    "other": "%lld रिकॉर्ड में इस्तेमाल हुआ"
+   },
+   {
+    "few": "استُخدم في %lld سجلات",
+    "many": "استُخدم في %lld سجلًا",
+    "one": "استُخدم في سجل واحد",
+    "other": "استُخدم في %lld سجل",
+    "two": "استُخدم في سجلين",
+    "zero": "لم يُستخدم في أي سجل"
+   }
+  ],
+  [
+   "tags.editor.add",
+   "Primary button of the new tag sheet (the title already says New tag).",
+   "Adicionar",
+   "Adicionar",
+   "Agregar",
+   "Añadir",
+   "Add",
+   "Aggiungi",
+   "Ajouter",
+   "Hinzufügen",
+   "Ekle",
+   "Tambah",
+   "जोड़ें",
+   "إضافة"
+  ],
+  [
+   "tags.editor.editTitle",
+   "Inline title of the sheet that edits a tag.",
+   "Etiqueta",
+   "Etiqueta",
+   "Etiqueta",
+   "Etiqueta",
+   "Tag",
+   "Etichetta",
+   "Étiquette",
+   "Markierung",
+   "Etiket",
+   "Label",
+   "टैग",
+   "التصنيف"
+  ],
+  [
+   "tags.editor.namePrompt",
+   "Placeholder of the tag name field: an example tag.",
+   "Ex.: VIP",
+   "Ex.: VIP",
+   "Ej.: VIP",
+   "Ej.: VIP",
+   "e.g. VIP",
+   "Es. VIP",
+   "Ex. : VIP",
+   "z. B. VIP",
+   "Ör. VIP",
+   "Mis. VIP",
+   "जैसे: VIP",
+   "مثال: VIP"
+  ],
+  [
+   "tags.intro",
+   "One-line intro of Tags: what tags are for (they hold no information).",
+   "Para organizar e achar clientes na lista.",
+   "Para organizar e encontrar clientes na lista.",
+   "Para organizar y encontrar clientes en la lista.",
+   "Para organizar y encontrar clientes en la lista.",
+   "To sort and find clients in your list.",
+   "Per organizzare e trovare i clienti nell’elenco.",
+   "Pour organiser et retrouver vos clients dans la liste.",
+   "Um deine Kundschaft zu ordnen und schnell zu finden.",
+   "Müşterileri düzenlemek ve listede bulmak için.",
+   "Untuk mengatur dan menemukan klien di daftar.",
+   "क्लाइंट को व्यवस्थित करने और सूची में ढूँढने के लिए।",
+   "لتنظيم العملاء والعثور عليهم في القائمة."
+  ],
+  [
+   "toast.savedAnswers.saved",
+   "Toast after a saved option is renamed.",
+   "Salvo",
+   "Guardado",
+   "Guardado",
+   "Guardado",
+   "Saved",
+   "Salvato",
+   "Enregistré",
+   "Gespeichert",
+   "Kaydedildi",
+   "Tersimpan",
+   "सहेजा गया",
+   "تم الحفظ"
+  ]
+ ]
+}

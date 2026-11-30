@@ -436,6 +436,14 @@ the market's own shorter word with the same meaning, never by an abbreviation, a
 - **de a guardian is *sorgeberechtigt*** (*eine sorgeberechtigte Person*, 16; *die Sorgeberechtigten*), the holder of
   parental custody who consents to a minor's treatment and the word of the guardian consent text; never
   *erziehungsberechtigt* (21). The privacy policy 2026-10-2 keeps its published wording until its next version.
+- **de the health form is *Fragebogen* (10) in a record or list line** (the record's History kind label and card title,
+  its new-things line and list word, the Clients badge and the To review footnote): there *Formular* is always one of
+  her own forms and *Antwort* its answers, so the bare *Fragebogen* can only be the health form, as health.answers.pick
+  already says. *Gesundheitsfragebogen* (21) stays the glossary term in titles, sheets, messages to the client and legal.
+- **de health history is *Anamnese*** (onb.record.intake.healthHistory, 8; translator MORE-1, 2026-11-30): what Kosmetik,
+  nail and PMU studios call the health questions before a first treatment (*Anamnesebogen*); *Gesundheitsanamnese* (19)
+  broke letter by letter in the bold toggle title at AX3 on the SE. The export's *Gesundheitsverlauf* is another thing
+  (allergies, forms and patch tests over time) and stays.
 - **es, es-MX, es-419 keep *Permitir notificaciones*** (onb.permissions.notifications.allow) although *notificaciones*
   (14) is longer than the button's 12: it is the word iOS uses in Settings and in the permission alert that follows
   the button, and *avisos* or *alertas* would name something else; the button's layout must give it the line instead.
@@ -719,6 +727,21 @@ masculine generic or a verbal noun (*يعود*, *متى موعد عودة %1$@*)
   weekGlance.day.hint, scheduling.*, bookingSettings.preview.noTimes, waitlist.section.thatDay); "these days" is
   *tanggal tersebut*.
 - it the Calendar's whole free day is *Tutto libero* (*giornata libera* would read as a day off).
+
+
+### 4.8 Form links (FORMS-B, D132, decided 2026-11-30)
+
+- **Stopping a link:** pt *desativar*, es *desactivar*, it *disattivare*, fr *désactiver*, de *deaktivieren*, id
+  *nonaktifkan*, tr *iptal et*, hi *रद्द करें*, ar *إلغاء*. English keeps *cancel* (en-GB *cancelled* by derivation).
+  The appointment *cancel* row of the glossary does not apply to a link (in pt-PT *Cancelar* is also the button that
+  closes a dialog).
+- **Arabic, attached preposition before a placeholder:** written with the tatweel and a space (*بـ %@*, *لـ %@*), so a
+  Latin name never fuses to it. Older strings that attach it with no space (`clientEdit.stop.title`,
+  `clientMessage.paused.title`, `followUpQueue.reason.*`) are to be aligned when next touched.
+- **The "To" section header** of a sheet that sends something: it *Destinatario*, fr *Destinataire*; the other
+  languages use their Mail word (tr *Kime*, id *Kepada*, hi *प्रति*, de *An*).
+- **"Optional" next to a question** on the client's form page is its own key (`cl10.optional`) so it agrees with
+  "question" (it *facoltativa*, fr *facultative*); `common.optional` stays the field label.
 
 ## 5. Profession catalog
 

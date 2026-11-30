@@ -244,6 +244,33 @@
   "cal.prevMonth": "Mois précédent",
   "cal.saved": "Fichier de calendrier enregistré.",
   "cal.unavailable": "{date}, indisponible",
+  "cl10.answered.text": "{name} a déjà vos réponses à ce formulaire. Il n'y a rien d'autre à faire.",
+  "cl10.answered.title": "Vous avez déjà répondu",
+  "cl10.change": "Modifier",
+  "cl10.close": "Vous pouvez fermer cette page.",
+  "cl10.done.text": "Vos réponses ont été scellées et envoyées. Elles ne sont lisibles que par {name}.",
+  "cl10.done.title": "Réponses envoyées",
+  "cl10.err.number": "Saisissez un nombre, par exemple {example}.",
+  "cl10.err.required": "Répondez à cette question pour continuer.",
+  "cl10.expired.text": "Les liens de formulaire sont valables 30 jours. Demandez-en un nouveau à la personne qui vous l'a envoyé.",
+  "cl10.gone.text": "Il a peut-être été désactivé. Demandez un nouveau lien à la personne qui vous l'a envoyé.",
+  "cl10.gone.title": "Ce lien ne fonctionne plus.",
+  "cl10.justYou": "Ce lien a été créé uniquement pour vous.",
+  "cl10.minutes": {
+    "one": "environ {count} minute",
+    "other": "environ {count} minutes"
+  },
+  "cl10.notAnswered": "Pas de réponse",
+  "cl10.questions": {
+    "one": "{count} question",
+    "other": "{count} questions"
+  },
+  "cl10.required": "obligatoire",
+  "cl10.review.title": "Vérifiez vos réponses",
+  "cl10.sealedNote": "Vos réponses sont scellées sur cet appareil avant l'envoi. Elles ne sont lisibles que par {name}.",
+  "cl10.send": "Envoyer les réponses",
+  "cl10.start": "Commencer",
+  "cl10.step": "Question {current} sur {total}",
   "cl2.after": "Après votre {service} · {date}",
   "cl2.bookAgain": "Réserver à nouveau",
   "cl2.careEmpty": "{name} n'a pas encore partagé de conseils après soin.",
@@ -506,5 +533,6 @@
   "where.homeNote": "Pour une prestation à domicile, {name} vous écrira sur WhatsApp pour vous demander votre adresse.",
   "where.homeNoteNoWhatsApp": "Pour une prestation à domicile, {name} vous contactera pour vous demander votre adresse.",
   "where.addressNext": "{name} vous écrira sur WhatsApp pour vous demander votre adresse.",
-  "where.addressNextNoWhatsApp": "{name} vous contactera pour vous demander votre adresse."
+  "where.addressNextNoWhatsApp": "{name} vous contactera pour vous demander votre adresse.",
+  "cl10.optional": "facultative"
 }

@@ -42,6 +42,11 @@ const SERVER_CODES: Readonly<Record<string, ApiErrorCode>> = {
   KEY_MISMATCH: 'keyMismatch',
   PAYLOAD_TOO_LARGE: 'tooLarge',
   CONFLICT: 'server',
+  // FORMS-B, a form link: past its 30 days it is expired like any personal link; one answer per link, and the envelope
+  // kind always matches the link (a mismatch is the page's own bug, so it reads as a refused input).
+  LINK_EXPIRED: 'expired',
+  ALREADY_ANSWERED: 'alreadyAnswered',
+  KIND_MISMATCH: 'invalidInput',
   NOT_CONFIGURED: 'unavailable',
   TRY_AGAIN: 'unavailable',
   INTERNAL: 'server',

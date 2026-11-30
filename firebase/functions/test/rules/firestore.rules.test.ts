@@ -99,6 +99,7 @@ const FUNCTION_ONLY = [
   'audit/audit-1',
   'lapsedLinks/link-1',
   'trustedDevices/device-1',
+  'formLinks/link-1',
   'emulatorOutbox/mail-1'
 ];
 
@@ -220,6 +221,12 @@ describe('no direct client writes to bookings, inbox and the other function-only
       await assertFails(updateDoc(doc(db, path), { tampered: true }));
       await assertFails(deleteDoc(doc(db, path)));
     }
+  });
+
+  it('keeps her form links from her too: no get, no query on her own uid (FORMS-B)', async () => {
+    await assertFails(getDoc(doc(alice(), 'formLinks', 'link-1')));
+    await assertFails(getDocs(query(collection(alice(), 'formLinks'), where('ownerUid', '==', ALICE))));
+    await assertFails(getDocs(query(collection(anonymous(), 'formLinks'), where('tokenHash', '==', 'x'))));
   });
 
   it('refuses unauthenticated writes anywhere', async () => {

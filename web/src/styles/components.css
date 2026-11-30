@@ -196,6 +196,12 @@ fieldset { border: 0; padding: 0; margin: 0; min-inline-size: 0; }
 .question > legend + * { clear: both; }
 .question .hint { color: var(--ink-2); font-size: var(--fs-meta); margin-block: -6px 12px; display: block; }
 
+/* Cl-10, her own form: on the review the question reads as a quiet label above the answer (the row's first line is
+   bold by default), the answer keeps her line breaks, and "Change" is a 44 px target beside it. */
+.list-row .grow > .review-question { display: block; font-weight: 400; color: var(--ink-2); font-size: var(--fs-meta); }
+.list-row .grow > .review-answer { white-space: pre-line; overflow-wrap: anywhere; }
+.list-row > .link-button { display: inline-flex; align-items: center; flex: none; min-block-size: 44px; }
+
 /* Tabs (portal) */
 .tabs { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; padding: 4px; background: var(--sunken); border-radius: var(--radius-tile); }
 .tab { min-block-size: 44px; padding-inline: 8px; border-radius: var(--radius-control); text-align: center; font-weight: 600; font-size: var(--fs-meta); }

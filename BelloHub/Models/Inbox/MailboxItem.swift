@@ -11,6 +11,9 @@ struct MailboxItem: Identifiable, Hashable, Codable, Sendable {
     let id: String
     var kind: MailboxKind
     var bookingId: String
+    /// Set instead of `bookingId` when the item came through an individual form link (D132): the link id the app
+    /// made, which names the client and the form version on this iPhone only.
+    var formLinkId: String?
     var keyId: String?
     var sizeBytes: Int
     var createdAt: Date
@@ -20,12 +23,14 @@ struct MailboxItem: Identifiable, Hashable, Codable, Sendable {
     var storagePath: String?
 
     init(
-        id: String, kind: MailboxKind, bookingId: String, keyId: String? = nil, sizeBytes: Int = 0, createdAt: Date,
-        expiresAt: Date? = nil, envelope: SealedEnvelope? = nil, storagePath: String? = nil
+        id: String, kind: MailboxKind, bookingId: String, formLinkId: String? = nil, keyId: String? = nil,
+        sizeBytes: Int = 0, createdAt: Date, expiresAt: Date? = nil, envelope: SealedEnvelope? = nil,
+        storagePath: String? = nil
     ) {
         self.id = id
         self.kind = kind
         self.bookingId = bookingId
+        self.formLinkId = formLinkId
         self.keyId = keyId
         self.sizeBytes = sizeBytes
         self.createdAt = createdAt
@@ -42,6 +47,7 @@ struct MailboxItem: Identifiable, Hashable, Codable, Sendable {
         id = try container.decode(String.self, forKey: .id)
         kind = MailboxKind(persisted: try container.decodeIfPresent(String.self, forKey: .kind) ?? "intake")
         bookingId = try container.decodeIfPresent(String.self, forKey: .bookingId) ?? ""
+        formLinkId = try container.decodeIfPresent(String.self, forKey: .formLinkId)
         keyId = try container.decodeIfPresent(String.self, forKey: .keyId)
         sizeBytes = try container.decodeIfPresent(Int.self, forKey: .sizeBytes) ?? 0
         createdAt = try container.decodeIfPresent(Date.self, forKey: .createdAt) ?? Date(timeIntervalSince1970: 0)
