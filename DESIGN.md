@@ -749,14 +749,15 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
 - **Ficha e atendimento (6.13, D130)** save as she goes (no "Save changes" bar). Tabs "Ficha do cliente" (her client
   fields, "Antes do primeiro atendimento") and "Atendimento" ("Em uso", "Desligados"). Rows: icon tile (pencil/peach
   for hers, list/sage for the profession's), name, one detail line "type · N respostas · necessário · criado por
-  você · só <services>" (or "em Importante saber"); tap opens the one field editor (`FieldEditorSheet`: name, type
+  você" (or "em Importante saber"), and "só <services>" on a line of its own (her service names are often in another
+  script than the app's, and a mixed line that wraps breaks badly at AX sizes); tap opens the one field editor (`FieldEditorSheet`: name, type
   chips locked after creation, answers list, Necessário, "Mais opções"); swipe Desligar/Ligar and Delete; Edit
   reorders; "+ Adicionar campo" ends each list. Ids `recordTemplate.tabs`, `recordTemplate.field.<key>`,
   `recordTemplate.switchAction.<key>`, `recordTemplate.addFieldButton`, `recordTemplate.addClientFieldButton`,
   `fieldEditor.kind.<raw>`, `fieldEditor.answer.<n>`.
 - **Respostas salvas (D130)**: index by "Do atendimento", "Da ficha", "Outras listas"; one list per field with the
   usage under each answer, Arquivadas with Restaurar, swipe Archive/Delete with the one confirmation (`removalDialog`),
-  rename in use through `BeforeAfterView`; empty state "Nada salvo ainda" with "Nova opção".
+  every rename shows `BeforeAfterView` (plus "their records keep the old words" when records use it); empty state "Nada salvo ainda" with "Nova opção".
 - **Tags (6.12)**: intro line, four named colors (never color alone) as chips in the editor, dot tile and the count in
   her client term per row, delete under "Mais opções" in the sheet and on swipe.
 
