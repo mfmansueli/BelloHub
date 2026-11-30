@@ -7,12 +7,13 @@ import SwiftUI
 
 /// The body of Home (2.1, routine-a item 4). Under the greeting (and the rare server lines: offline, waiting, page out
 /// of date) the day leads: the first-day page offer if any, then the next visit (or the clear day), then the two
-/// everyday starts, "New appointment" and "Register visit", as two tiles in one row (HOME-2, D123: owner 2026-11-29,
-/// "the card at the top and then the buttons, side by side"). Then today's pending items, the records to follow up,
-/// the rest of today, one secondary card for everyone to reach out to, and the week. iCloud full is a badge on her
-/// avatar, not a banner. While the day loads or fails, the starts sit under that state, so they are never missing.
-/// The digest is rebuilt every minute (`TimelineView`), so "in 1 h 20 min" and the visits that have already passed
-/// stay true while the screen is open. Empty, loading and error states are `ScreenStateView`'s.
+/// everyday starts, "New appointment" and "Register visit", one above the other (HOME-2, D123: owner 2026-11-29, "the
+/// card at the top and then the buttons"; HOME-3: the tiles side by side were tried and dropped). Then today's pending
+/// items, the records to follow up, the rest of today, one secondary card for everyone to reach out to, and the week.
+/// iCloud full is a badge on her avatar, not a banner. While the day loads or fails, the starts sit under that state,
+/// so they are never missing. The digest is rebuilt every minute (`TimelineView`), so "in 1 h 20 min" and the visits
+/// that have already passed stay true while the screen is open. Empty, loading and error states are
+/// `ScreenStateView`'s.
 struct HomeContentView: View {
     @State private var viewModel: HomeViewModel
     private let settings: CalendarSettings
@@ -91,19 +92,21 @@ struct HomeContentView: View {
     // MARK: - Shortcuts
 
     /// The two ways a day starts: booking someone, or writing down a visit that just happened (a walk-in, a visit
-    /// with no booking). Two equal tiles side by side while every word fits half the row (`TileLabel`); stacked
-    /// otherwise, so no word is ever cut (HOME-2).
+    /// with no booking). Always one above the other at full width (HOME-3, D123): the owner tried them as two tiles
+    /// side by side and preferred the stacked buttons, whose labels read as one line in every language.
     private var shortcuts: some View {
-        FittingRow(fillsWidth: true) {
+        VStack(spacing: Spacing.sm) {
             Button { agendaSheet = .newAppointment(clientID: nil, startsAt: nil) } label: {
-                TileLabel("home.quick.newAppointment", icon: .plus)
+                Label { Text("home.quick.newAppointment") } icon: { Image(icon: .plus) }
+                    .frame(maxWidth: .infinity)
             }
-            .buttonStyle(.belloPrimaryTile)
+            .buttonStyle(.belloPrimary)
             .accessibilityIdentifier("home.quick.newAppointment")
             Button { picksClient = true } label: {
-                TileLabel("home.quick.registerVisit", icon: .compose)
+                Label { Text("home.quick.registerVisit") } icon: { Image(icon: .compose) }
+                    .frame(maxWidth: .infinity)
             }
-            .buttonStyle(.belloSecondaryTile)
+            .buttonStyle(.belloSecondary)
             .accessibilityIdentifier("home.quick.registerVisit")
         }
     }
@@ -133,8 +136,8 @@ struct HomeContentView: View {
     /// the amber cloud badge, and VoiceOver says so; the sheet's profile card has the line that opens Privacy (HOME-2).
     private func quickAccessButton(_ person: ProfessionalProfile) -> some View {
         Button { showsQuickAccess = true } label: {
-            PhotoAvatar(name: person.displayName, ownerID: person.id, size: typeSize.isAccessibilitySize ? 44 : 48)
-                .warningBadge(.cloud, isShown: iCloudIsFull)
+            PhotoAvatar(name: person.displayName, ownerID: person.id, size: avatarSize)
+                .warningBadge(.cloud, isShown: iCloudIsFull, diameter: avatarSize)
                 .frame(minWidth: Spacing.touchTarget, minHeight: Spacing.touchTarget)
                 .contentShape(Circle())
         }
@@ -144,6 +147,8 @@ struct HomeContentView: View {
         .accessibilityHint(Text("quickAccess.hint"))
         .accessibilityIdentifier("home.avatarButton")
     }
+
+    private var avatarSize: CGFloat { typeSize.isAccessibilitySize ? 44 : 48 }
 
     private var iCloudIsFull: Bool {
         iCloud.map { ICloudSyncLines.showsFullNotice($0.status) } ?? false

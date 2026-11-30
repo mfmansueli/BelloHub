@@ -11,15 +11,13 @@ extension BelloButtonStyle {
     struct SolidStyle: ButtonStyle {
         let fill: Color
         let border: Color?
-        /// A tile (`Variant.isTile`): a rounded rectangle at every size, with the side inset of the larger sizes.
-        var isTile = false
         @Environment(\.isEnabled) private var isEnabled
         @Environment(\.controlSize) private var controlSize
         @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
         func makeBody(configuration: Configuration) -> some View {
             configuration.label
-                .padding(.horizontal, isLarge || isTile ? Spacing.row : Spacing.lg)
+                .padding(.horizontal, isLarge ? Spacing.row : Spacing.lg)
                 .padding(.vertical, Spacing.row)
                 .frame(minHeight: controlSize >= .extraLarge ? Spacing.gloveTarget : BelloButtonStyle.standardHeight)
                 .background(fill, in: shape)
@@ -36,8 +34,7 @@ extension BelloButtonStyle {
         /// The glass levels' shape (`StyledButton.borderShape`): a rounded rectangle at the accessibility sizes, so a
         /// wrapped label keeps the width.
         private var shape: ButtonBorderShape {
-            if isTile { return .roundedRectangle(radius: Radius.tile) }
-            return isLarge ? .roundedRectangle(radius: Radius.card) : .capsule
+            isLarge ? .roundedRectangle(radius: Radius.card) : .capsule
         }
     }
 }

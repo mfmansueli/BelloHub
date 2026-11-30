@@ -7,7 +7,7 @@ import XCTest
 
 /// The Home flow (routine-a item 4): the seeded visits are on Home, one of them opens the visit detail, today's
 /// reminders open the follow-up queue and its message sheet (nothing is sent by the app itself), and the two starts
-/// ("New appointment", "Register visit") sit side by side right under the next visit (HOME-2, D123).
+/// ("New appointment", "Register visit") sit one above the other right under the next visit (HOME-2, HOME-3, D123).
 @MainActor
 final class HomeUITests: XCTestCase {
     override func setUp() async throws {
@@ -76,7 +76,10 @@ final class HomeUITests: XCTestCase {
         XCTAssertTrue(newAppointment.waitToExist(timeout: 5))
         let open = app.buttons["home.next.open"]
         XCTAssertGreaterThan(newAppointment.frame.minY, open.frame.maxY, "the starts are not under the next visit")
-        XCTAssertEqual(newAppointment.frame.minY, registerVisit.frame.minY, accuracy: 1, "the starts are not one row")
+        XCTAssertGreaterThanOrEqual(registerVisit.frame.minY, newAppointment.frame.maxY, "the starts are not stacked")
+        XCTAssertEqual(newAppointment.frame.width, registerVisit.frame.width, accuracy: 1, "the starts differ in width")
+        let beforeYouStart = app.buttons["home.next.beforeYouStart"]
+        XCTAssertGreaterThanOrEqual(open.frame.minY, beforeYouStart.frame.maxY, "the card's actions are not stacked")
         if !newAppointment.isHittable { app.swipeUp() }
         XCTAssertTrue(newAppointment.isHittable, "New appointment is not within one swipe")
         app.scrollToAndTap(prefix: "home.reachOut.open")

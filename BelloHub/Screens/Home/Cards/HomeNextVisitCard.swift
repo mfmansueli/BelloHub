@@ -6,8 +6,8 @@
 import SwiftUI
 
 /// The one hero card of Home: the visit that is happening or comes next, with the time, who and what, the status, and
-/// the three things she does next: review what matters before she starts, open the visit (two tiles in one row,
-/// HOME-2), tell the client she is late (the link under them, today only).
+/// the three things she does next: review what matters before she starts, open the visit (two full-width buttons, one
+/// above the other, HOME-3), tell the client she is late (the link under them, today only).
 struct HomeNextVisitCard: View {
     let digest: AgendaDigest
     let visit: AgendaDigest.Visit
@@ -109,17 +109,15 @@ struct HomeNextVisitCard: View {
         .rotorStop(HomeRotorEntries.stopID(appointment.id))
     }
 
-    /// Side by side while every word fits half the card (`TileLabel`), stacked only when one cannot (HOME-2).
+    /// Always stacked (HOME-3, D123): the owner preferred the two full-width buttons to the tiles side by side.
     private var actions: some View {
-        FittingRow(fillsWidth: true) {
-            Button(action: onBeforeYouStart) { TileLabel("beforeYouStart.title", icon: .checkCircle) }
-                .buttonStyle(.belloOnHeroTile)
+        VStack(spacing: Spacing.sm) {
+            Button(action: onBeforeYouStart) { Text("beforeYouStart.title") }
+                .buttonStyle(.belloOnHero)
                 .accessibilityIdentifier("home.next.beforeYouStart")
-            NavigationLink(value: AgendaRoute.appointment(id: appointment.id)) {
-                TileLabel("home.next.open", icon: .nextUp)
-            }
-            .buttonStyle(.belloOnHeroTile)
-            .accessibilityIdentifier("home.next.open")
+            NavigationLink(value: AgendaRoute.appointment(id: appointment.id)) { Text("home.next.open") }
+                .buttonStyle(.belloOnHero)
+                .accessibilityIdentifier("home.next.open")
         }
     }
 }
