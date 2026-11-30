@@ -25862,7 +25862,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gesundheitsfragebogen senden"
+            "value" : "Anamnesebogen senden"
           }
         },
         "en" : {
@@ -209522,7 +209522,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Noch kein Gesundheitsfragebogen vorhanden."
+            "value" : "Noch kein Anamnesebogen vorhanden."
           }
         },
         "en" : {

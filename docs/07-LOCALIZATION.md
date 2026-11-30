@@ -423,6 +423,8 @@ placeholder). A `KEY_RULES` rule fails on a tr value of these keys that starts w
 
 **LANG-27 (decided 2026-11-30, translator w5-appt, D127): marking a booking done.** The appointment's button is never a bare *Concluir* (in iOS it only closes a screen; the prototype's words table): pt-BR *Marcar como feito* / *Marcado como feito* / undo *Marcar como não feito*; pt-PT *Marcar como concluída* / *Marcada como concluída* / undo *Anular conclusão* (never *feita*: *fazer uma marcação* is booking it); es and es-MX undo *Marcar como no completada*, fr *Marquer comme non terminé*. pt-BR and pt-PT never use *desmarcar* for an undo: it reads as cancelling the appointment. en *Mark as completed* / *Marked as completed* (the glossary's "Mark as"; *Done* closes screens). The status chip keeps *Concluído* / *Concluída*.
 
+**LANG-28 (decided 2026-11-30, translator w5-appt): de the health form is the *Anamnesebogen*** (13 letters, the word German Kosmetikstudios print on their own form and clients know from any practice), not *Gesundheitsfragebogen* (21), which broke letter by letter at accessibility3 (LANG-25) in preVisit.form.none and appointment.sendHealthForm; first applied to those two keys, to become the glossary term (health form) and replace every other de use.
+
 **LANG-25 (decided 2026-11-29, translator w5-snap): no word wider than its line at the largest text size.** SwiftUI
 cannot hyphenate (it ignores soft hyphens), so at accessibility3 on the 375 pt iPhone SE a word wider than its column
 breaks letter by letter with no hyphen (*Buchungsanfrag|e*). The component snapshots measured about 13 letters per word
