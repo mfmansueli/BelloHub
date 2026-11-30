@@ -17,10 +17,14 @@ Branch flow/w5-visit (layout-tweaks merged: KIT-1, APPT-1, FIX-1, FORMS-A).
 - check-strings reads a ChangeConfirmSheet's `intro:` as a screen intro (personalization.rename.message listed).
 
 ## Tests
-Unit + snapshots (79) green; TreatmentFlowUITests, RecordUITests correction, ClientRecordUITests locked visit green
-after one fix pass (container identifiers swallowed children; dialogs need firstMatch).
+Unit + snapshots (79) green; snapshot sweep (VisitFormRowsSnapshotTests, 14 localizations x themes x sizes x widths
+incl. 375 pt) green. UI: TreatmentFlowUITests (all), RecordUITests correction, ClientRecordUITests locked visit green
+(fixes: container identifiers swallowed children; system dialogs need firstMatch; the quick reason is scrolled above
+the Save bar). Zero warnings. Shots: pt-BR/en/de/ar x default/AX3 x light/dark (iPhone 17 Pro simulator; SE width via
+the snapshot sheets, no SE simulator) in the session scratchpad `w5-visit-shots/`.
 
 ## Left / for others
 - The kit's reason field prompt reads "Optional: why it changed" (changeConfirm.reason.prompt) while a locked record
   needs a reason: KIT owner to add a prompt parameter or a required variant.
+- `ChangeConfirmSheet` gained `reasonChoices` (quick reasons under the reason field; default empty).
 - Visit details' "After the visit" section with "+ Log a reaction" stays in the menu and the links card (not moved).
