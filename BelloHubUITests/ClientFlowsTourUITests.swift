@@ -82,9 +82,15 @@ extension ClientFlowsTourUITests {
         keepNote(missed.isEmpty ? "nothing missed" : missed.joined(separator: "\n"), named: "tour-\(area)-missed")
     }
 
-    /// Launches in pt-BR, dark unless `light`.
+    /// Launches in pt-BR (or `TEST_RUNNER_TOUR_LOCALE`), dark unless `light`, at `TEST_RUNNER_TOUR_TEXT_SIZE` when set
+    /// (a `UIContentSizeCategory` raw value), so the capture pass shoots the owner's text size.
     func launch(_ arguments: [String], light: Bool = false) -> XCUIApplication {
-        XCUIApplication.launchedForUITests(locale: Self.locale, arguments: arguments + (light ? [] : ["-uiDark"]))
+        let environment = ProcessInfo.processInfo.environment
+        return XCUIApplication.launchedForUITests(
+            locale: environment["TOUR_LOCALE"] ?? Self.locale,
+            textSize: environment["TOUR_TEXT_SIZE"],
+            arguments: arguments + (light ? [] : ["-uiDark"])
+        )
     }
 
     /// The treatment flow opened directly, as `launchedOnTreatmentFlow` does, with the theme.
