@@ -28,6 +28,7 @@ struct VisitPlanSheet: View {
                 .padding(.horizontal, Spacing.gutter)
                 .padding(.vertical, Spacing.md)
             }
+            .fitsSheetToContent()
             .background(Palette.bg)
             .navigationTitle(Text("visitForm.plan.title"))
             .navigationBarTitleDisplayMode(.inline)
@@ -38,7 +39,6 @@ struct VisitPlanSheet: View {
                 }
             }
         }
-        .presentationDetents([.medium, .large])
     }
 
     private func pick(_ id: UUID?) {

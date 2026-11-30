@@ -40,6 +40,7 @@ struct FieldServicesSheet: View {
             }
             .listStyle(.insetGrouped)
             .scrollContentBackground(.hidden)
+            .fitsSheetToContent()
             .background(Palette.bg)
             .navigationTitle(Text("recordTemplate.services.title"))
             .navigationBarTitleDisplayMode(.inline)
@@ -56,7 +57,6 @@ struct FieldServicesSheet: View {
                 }
             }
         }
-        .presentationDetents([.medium, .large])
     }
 
     /// `isOff`: a switched-off service the field is set for (FT-03), said under its name so she knows why it is here.

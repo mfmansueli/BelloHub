@@ -91,6 +91,7 @@ struct FieldAnswersSheet: View {
             }
             .listStyle(.insetGrouped)
             .scrollContentBackground(.hidden)
+            .fitsSheetToContent()
             .background(Palette.bg)
             .navigationTitle(Text("recordTemplate.answers.title"))
             .navigationBarTitleDisplayMode(.inline)
@@ -120,7 +121,6 @@ struct FieldAnswersSheet: View {
                 }
             }
         }
-        .presentationDetents([.medium, .large])
         .interactiveDismissDisabled(hasChanges)
     }
 }
