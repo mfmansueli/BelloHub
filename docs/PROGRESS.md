@@ -1,5 +1,5 @@
 <!-- RESUME HERE -->
-**RESUME HERE (2026-11-30 18:26):** W5 fix round in progress — read docs/agent-notes/w5-pending-2026-11-30.md (branches in progress, deferred items) and docs/agent-notes/w5-resume.md. Next: merge flow/w5-consist, flow/w5-visit2, flow/w5-record3 (+ flow/w5-capture test commits) into layout-tweaks, fast + touched UI classes, one capture pass, install on both iPhones.
+**RESUME HERE (2026-11-30 21:03):** W5 fix round merged into layout-tweaks (VISIT-2, CONSIST-1, RECORD-3, capture tooling, owner Pro testing access); fast green except none known; installed on both iPhones. Open: long-press menu on reaction/correction chips; 12 raw Toggle rows don't stack at AX sizes; native list text-field prompts; Tags swipe label size; one capture pass of the round not run (token budget); Full + check-warnings at wave end. Deferred items: docs/agent-notes/w5-pending-2026-11-30.md.
 <!-- /RESUME HERE -->
 
 # PROGRESS
