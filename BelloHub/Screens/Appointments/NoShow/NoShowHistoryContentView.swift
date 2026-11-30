@@ -64,7 +64,7 @@ struct NoShowHistoryContentView: View {
                     clientName: name, status: status, policy: viewModel.policy, identifier: "noShowHistory.count"
                 ) { changeRule }
                 if viewModel.didReset {
-                    InlineNotice(style: .info, title: "noShowHistory.reset.done")
+                    StatusLine(text: Text("noShowHistory.reset.done"), icon: .check, tone: .info)
                         .accessibilityIdentifier("noShowHistory.resetDone")
                 }
                 if let state = viewModel.onlineBookingState {

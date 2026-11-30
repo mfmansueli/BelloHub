@@ -239,11 +239,10 @@ struct AlertsContentView: View {
             ), locale: locale),
             identifier: "alerts.upcoming"
         ) {
-            Button { agendaSheet = .beforeYouStart(appointmentID: visit.appointment.id) } label: {
-                Text("beforeYouStart.title")
-            }
-            .buttonStyle(.belloSecondary)
-            .accessibilityIdentifier("alerts.upcoming.beforeYouStart")
+            // The appointment screen holds what matters before she starts (D127).
+            NavigationLink(value: AgendaRoute.appointment(id: visit.appointment.id)) { Text("home.next.open") }
+                .buttonStyle(.belloSecondary)
+                .accessibilityIdentifier("alerts.upcoming.open")
         }
     }
 

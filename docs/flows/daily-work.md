@@ -10,7 +10,7 @@ Wave 1 fixes verified in the current code (not re-reported as open):
 - 🔧 CA-01 closed visits keep out of Reschedule/Cancel, also in the calendar menus (51dd3d9).
 - 🔧 CA-03 manual visits are not sent to the booking site when the page is not live or the client has no phone (873103f).
 - 🔧 CA-04 / RT-10 (second half) past visits still booked are listed to close; Saved offers Mark completed (a66c7cf).
-- 🔧 CA-05 the record can start up to 60 min before the booked time, and from Before you start (07eb910).
+- 🔧 CA-05 the record can start up to 60 min before the booked time (07eb910); since D127 from the appointment's pinned main button (Before you start is part of the appointment).
 - 🔧 CA-06 Allow online booking again reaches the server (7a0ba0c).
 - 🔧 CA-07 a move the booking page refuses is shown on the visit and in Alerts (a76ff39).
 - 🔧 CA-08 (partly) a sync banner on Home and Calendar and an Alerts card (4abd555); the visit block itself still has no badge.
@@ -121,7 +121,7 @@ Copy issues: visit type "New treatment" is the default even for a regular client
 ### 3.2 Appointment  (Appointments/)
 Reached from: Calendar block; Home next visit and day rows; client profile timeline; Alerts cards; the "Upcoming appointment" notification (T1, 7f99c60).
 Purpose: everything about one visit and the one action that moves it forward now.
-Next step shown: one primary by time and status (`Appointments/Support/AppointmentActionRules.swift`): before - Before you start; during - Register visit / Continue; after - Mark completed; completed - the record action; no-show or cancelled - Book a new time (🔧 257c523, WORK-06) - ✅
+Next step shown: one primary by time and status (`Appointments/Support/AppointmentActionRules.swift`): more than an hour before - none (D127); from an hour before and during - Register visit / Continue, pinned at the bottom; after - Mark completed; completed - the record action; no-show or cancelled - Book a new time (🔧 257c523, WORK-06) - ✅
 Taps from Home / appointment / client: 1 / - / 2 (profile > timeline row)
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
@@ -134,17 +134,17 @@ Taps from Home / appointment / client: 1 / - / 2 (profile > timeline row)
 | Previous visit card | Visit details (`:102-106`) | yes | ✅ | |
 | Treatment plan row | 4.8 (`AppointmentContentView.swift` plan row) | yes | 🔧 | 15bdb651 (w4-plans): "Legs, session 3 of 6" for a visit in a plan; for a visit in none while the client has a plan running, "next is session n of N"; opens the plan |
 | No-show history row | 4.11 (`:281-286`) | yes | ✅ | shown after a no-show or when something counts |
-| Primary / quick tiles / text links | Before you start, Mark completed, Message, Running late, Reschedule, No-show, Cancel, Register / Continue / Open record (`:328-342`) | yes | 🔧 | 07eb910: Register from 60 min before (CA-05) |
+| Pinned primary / stacked buttons / text links | Mark as completed, Message, Running late, Reschedule, No-show, Cancel, Register / Continue / Open record (`AppointmentPrimaryBar`, `AppointmentActionsSection`) | yes | 🔧 APPT-1 | 07eb910: Register from 60 min before (CA-05); D127: no tiles, main action pinned |
 | Mark completed | completes, then "Register this visit now?" Register now / Later | yes | 🔧 257c523, 137daf04 | An undo is offered right after; tapped after its 15 minutes it says why (CA-12, WORK-06) |
 | Completed visit | primary record action + Message only (`AppointmentActionRules.swift:28-31`) | partly | 🟡 | no "Book next visit" from a completed visit; she must go to the client or the Saved step |
 | No-show / cancelled visit | Book a new time (primary) + Message; undo right after the change | yes | 🔧 257c523 | Book a new time leads, and the no-show or cancellation can be undone right after it (CA-12, WORK-06) |
 | Edit (service, add-ons, guests, note) | Edit appointment sheet (`Appointments/Edit/`) | yes | 🔧 8c0b498, c3003e87 | Toolbar Edit changes the service, add-ons, guests and private note until the visit is completed (CA-10, WORK-07) |
 | Pull to refresh | reload (`:123`) | yes | ✅ | |
 States: loading - skeletons (`Components/VisitStateView.swift:31`); missing - "This appointment is gone" with no button (`:17`; the nav bar back works); error - "We could not open this appointment." with Try again (`:23`); action error - alert "Not saved" (`AppointmentContentView.swift:50`), except an undo tapped too late, which is a problem toast (TS-02 W15); results the screen shows in place are said to VoiceOver (TS-02); offline - all local; manual sync and refused move shown inline.
-Friction: before the visit the primary is Before you start, which is a summary; Register is a quick tile only from 60 minutes before. Two places hold the health facts (Appointment card and Before you start card), same component.
+Friction: 🔧 APPT-1 (D127): Before you start is a section of this screen, the health facts live in one checks card, Important to know is in the client header, and the main action is pinned.
 Copy issues: `appointment.manualSync.failed.message` "Check your account, then try again before promising an online link" is engineer talk and says "booking site" (glossary: booking page); `appointment.register.message` "it stays pending on the client's record" is long for a dialog; "Register visit" (button), "Register now" (dialog), "Record" (glossary) - one verb. Status 2026-11-26 (w5-c0): manualSync message already rewritten in the catalog (fixed); register message and the one verb drafted for the copywriter (docs/agent-notes/w5-c0.md CP-04).
 
-### 3.3 Before you start  (Appointments/BeforeYouStart/)
+### 3.3 Before you start  (deleted by D127: a section of 3.2 Appointment; table kept for history)
 Reached from: Appointment primary before the visit, quick tile during it (`AppointmentActionRules.swift:39, 43`).
 Purpose: one glance at what she noted about the client, then start.
 Next step shown: "Register visit" / "Continue" (primary before the start) and "Mark completed" once started (`BeforeYouStartContentView.swift:200-228`) - 🔧 07eb910 (CA-05)
@@ -257,7 +257,7 @@ Friction: none (Reschedule on each row once the delay is long, WORK-24, 🔧 de4
 Copy issues: none.
 
 ### 4.8 Treatment plan  (Appointments/SessionPlan/)
-Reached from: the client record's menu "New treatment plan" and its plan cards (`Clients/Profile/ClientPlansSection.swift`), the Appointment and Before you start plan rows, the visit details plan row (`Records/Visit/VisitPlanRow.swift`); routes `ClientsRoute.sessionPlan` / `AgendaRoute.sessionPlan(clientID:planID:)` - 🔧 15bdb651 (w4-plans, WORK-01)
+Reached from: the client record's menu "New treatment plan" and its plan cards (`Clients/Profile/ClientPlansSection.swift`), the Appointment's plan chip (D127), the visit details plan row (`Records/Visit/VisitPlanRow.swift`); routes `ClientsRoute.sessionPlan` / `AgendaRoute.sessionPlan(clientID:planID:)` - 🔧 15bdb651 (w4-plans, WORK-01)
 Purpose: keep a series of sessions of one service with a client (how many, how far apart, her notes) and book the next one; an organizer, never a protocol (D62-9).
 Next step shown: a new plan - "Save plan"; a running plan with the form saved - "Book session n" (New appointment with the plan's service, the plan and the day its interval gives); every session done - "Mark as finished"; ended - "Resume plan" - 🔧 15bdb651
 Taps from Home / appointment / client: - / 1 (plan row) / 1 (plan card) or 2 (menu > New treatment plan)
@@ -275,7 +275,7 @@ Copy issues: 15bdb651 ("Skin barrier repair" prompt replaced by "Legs, spring"; 
 ## Visit record flow
 
 ### 5.5 Visit form  (Treatment/, the root of the `fullScreenCover`)
-Reached from: Appointment Register / Continue / Open (`AppointmentContentView.swift:338`); Before you start (`BeforeYouStartContentView.swift:213`); client profile Register visit; Home Register visit (client picker); Home / Alerts records owed; queue "Continue"; Visit details Continue / Add photo.
+Reached from: Appointment Register / Continue / Open (`AppointmentContentView.swift:338`); client profile Register visit; Home Register visit (client picker); Home / Alerts records owed; queue "Continue"; Visit details Continue / Add photo.
 Purpose: write down the visit in seconds, photos included, and finalize it.
 Next step shown: "Finalize" / "Save changes" (`Treatment/Steps/VisitFormStepView.swift`, bottom bar) - ✅ (VISIT-1, D129: the approved prototype's layout)
 Taps from Home / appointment / client: 2 (Register visit, pick client) / 1 / 1
