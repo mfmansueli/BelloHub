@@ -50,6 +50,7 @@ final class LayoutRoundChecksUITests: XCTestCase {
             keepNote(app.debugDescription, named: "avatar-picker-tree")
             throw XCTSkip("not verifiable automatically: the system photo picker showed the test no photo to tap")
         }
+        app.chooseFramedPhoto()
         let saved = XCUIElement.poll(timeout: 20) { circle.exists && circle.isHittable && circle.label != labelBefore }
         XCTAssertTrue(saved, "the photo was not saved: the circle still reads '\(circle.label)'")
         waitUntilStill(circle)

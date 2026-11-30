@@ -58,6 +58,7 @@ final class PagePhotoUITests: XCTestCase {
             keepScreenshot(app, named: "pagePhoto-account-picker")
             throw XCTSkip("not verifiable automatically: the system photo picker showed the test no photo to tap")
         }
+        app.chooseFramedPhoto()
         let saved = XCUIElement.poll(timeout: 20) { circle.exists && circle.isHittable && circle.label != labelBefore }
         XCTAssertTrue(saved, "the photo was not saved: the circle reads '\(circle.label)'")
         XCTAssertTrue(note.waitToExist(timeout: 10), "a photo and the switch on, but no line on Account")

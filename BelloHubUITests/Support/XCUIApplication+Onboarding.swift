@@ -25,6 +25,9 @@ extension XCUIApplication {
         let button = buttons[identifier].firstMatch
         XCTAssertTrue(button.waitToExist(timeout: 5), "no button \(identifier)", file: file, line: line)
         button.waitToBeHittable(timeout: 5)
+        // A button can be disabled for a moment (the visit form's Finalize while a draft autosaves): a tap then does
+        // nothing, so it waits until the button takes taps.
+        button.waitToBeEnabled(timeout: 10)
         button.tap()
     }
 

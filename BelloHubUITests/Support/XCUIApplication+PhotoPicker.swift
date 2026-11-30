@@ -21,4 +21,15 @@ extension XCUIApplication {
         photo.tap()
         return true
     }
+
+    /// A picked or taken avatar photo goes through Move and scale (PHOTO-2) before it is saved: waits for that step and
+    /// keeps the photo as framed with Choose.
+    @MainActor
+    func chooseFramedPhoto(file: StaticString = #filePath, line: UInt = #line) {
+        XCTAssertTrue(
+            element("avatarFraming.photo").waitToExist(timeout: 15), "no Move and scale step after the pick",
+            file: file, line: line
+        )
+        tapButton("avatarFraming.choose", file: file, line: line)
+    }
 }
