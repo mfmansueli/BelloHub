@@ -7,8 +7,8 @@ import XCTest
 
 /// The visit flow for the seeded client Ana Costa: a photo before any field, the note and the next visit on the same
 /// form, Finalize and the compact confirmation; closing keeps the draft; and the scripted-voice path through the
-/// review (every card starts on Use; nothing goes into the form before "Add to the record"). The flow is opened directly
-/// (`-uiRoute treatmentFlow`).
+/// review (every card starts on Use; nothing goes into the form before "Add to the record"). The flow is opened
+/// directly (`-uiRoute treatmentFlow`).
 @MainActor
 final class TreatmentFlowUITests: XCTestCase {
     override func setUp() async throws {

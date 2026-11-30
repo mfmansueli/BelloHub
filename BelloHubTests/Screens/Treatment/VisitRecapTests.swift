@@ -29,6 +29,7 @@ struct VisitRecapTests {
     @Test("Nothing chosen and no photos: only her words")
     func onlyWords() {
         let draft = TreatmentDraft(result: .notRecorded, values: ["x.technique": "Light"])
-        #expect(VisitRecap.rows(draft: draft, fields: fields, photoCount: 0, words: words).map(\.label) == ["Technique"])
+        let rows = VisitRecap.rows(draft: draft, fields: fields, photoCount: 0, words: words)
+        #expect(rows.map(\.label) == ["Technique"])
     }
 }

@@ -72,7 +72,7 @@ struct SavedStepView: View {
                 .accessibilityAddTraits(.isHeader)
                 .announcesScreen("visitForm.saved.registered")
             FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.xs, wrapsLongChildren: true) {
-                StatusChip(label: "visitForm.saved.finalized", style: StatusPalette.completed)
+                StatusChip(label: "record.status.finalized", style: StatusPalette.completed)
                 if let until = editableUntil {
                     StatusChip(label: "visitForm.saved.editableUntil \(until)", style: StatusPalette.nextUp)
                         .accessibilityIdentifier("treatmentFlow.saved.lock")
@@ -83,7 +83,7 @@ struct SavedStepView: View {
 
     /// "Marina Costa · Today · 16:00".
     private var meta: String {
-        let today = LocalizedStringResource("visitForm.when.today", defaultValue: "Today").resolved(in: locale)
+        let today = LocalizedStringResource("calendar.today").resolved(in: locale)
         let when = viewModel.formatters.dayAndTime(viewModel.visitDate, now: viewModel.now(), today: today,
                                                    tomorrow: today)
         return [viewModel.client.map { BidiIsolate.wrap($0.name) }, when].compactMap { $0 }.joined(separator: " · ")

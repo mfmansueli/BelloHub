@@ -13,6 +13,7 @@ struct VisitPhotosSection: View {
     @Bindable var viewModel: TreatmentFlowViewModel
 
     @State private var picked: PhotosPickerItem?
+    @State private var picksPhoto = false
 
     static let tileWidth: CGFloat = 96
     static let tileHeight: CGFloat = 120
@@ -30,7 +31,9 @@ struct VisitPhotosSection: View {
                 }
                 .buttonStyle(ChoicePressStyle())
                 .accessibilityIdentifier("treatmentFlow.photos.takeButton")
-                PhotosPicker(selection: $picked, matching: .images) {
+                // A button that presents the system picker (no library permission): the picker's own label closure is
+                // not on the main actor, so it could not build this tile.
+                Button { picksPhoto = true } label: {
                     AddTile(icon: .image, title: "visitForm.photos.gallery")
                 }
                 .buttonStyle(ChoicePressStyle())
@@ -51,6 +54,7 @@ struct VisitPhotosSection: View {
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("treatmentFlow.photos")
+        .photosPicker(isPresented: $picksPhoto, selection: $picked, matching: .images)
         .onChange(of: picked) { _, item in
             guard let item else { return }
             Task { await load(item) }
@@ -109,16 +113,10 @@ struct VisitPhotosSection: View {
 }
 
 /// A dashed tile that adds a photo: the camera (the kind follows the visit: before, then after, then progress, and is
-/// changed on the photo's tile, so taking a picture never starts with a choice) or the library. A view of its own, so
-/// the photo picker's label (not on the main actor) can build it.
+/// changed on the photo's tile, so taking a picture never starts with a choice) or the library.
 private struct AddTile: View {
     let icon: Icon
     let title: LocalizedStringKey
-
-    nonisolated init(icon: Icon, title: LocalizedStringKey) {
-        self.icon = icon
-        self.title = title
-    }
 
     var body: some View {
         VStack(spacing: Spacing.xs) {

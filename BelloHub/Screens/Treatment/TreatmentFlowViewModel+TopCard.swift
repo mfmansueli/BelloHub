@@ -17,7 +17,7 @@ extension TreatmentFlowViewModel {
 
     /// "Today · 16:00 · booked for 16:00".
     var serviceSubtitle: String {
-        let today = LocalizedStringResource("visitForm.when.today", defaultValue: "Today").resolved(in: locale)
+        let today = LocalizedStringResource("calendar.today").resolved(in: locale)
         let when = formatters.dayAndTime(performedAt, now: now(), today: today, tomorrow: today)
         let bookingTime = appointment.map { BidiIsolate.wrapLeftToRight(formatters.time($0.startsAt)) }
         let locale = locale

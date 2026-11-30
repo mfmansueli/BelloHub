@@ -174,7 +174,7 @@ struct VisitFormStepView: View {
                 }
                 if viewModel.reuseSource != nil {
                     Button { reuses = true } label: {
-                        Label { Text("visitForm.reuse") } icon: { Image(icon: .copy) }
+                        Label { Text("reuseVisit.title") } icon: { Image(icon: .copy) }
                     }
                     .buttonStyle(.belloSecondary)
                     .accessibilityIdentifier("treatmentFlow.form.reuseButton")
@@ -186,7 +186,7 @@ struct VisitFormStepView: View {
     @ViewBuilder
     private var reuseSheet: some View {
         if let source = viewModel.reuseSource {
-            let day = viewModel.formatters.recentDate(source.performedAt ?? source.createdAt, now: viewModel.now())
+            let day = viewModel.formatters.dayMonth(source.performedAt ?? source.createdAt)
             ReuseVisitSheet(
                 record: source, startTitle: "reuseVisit.use",
                 intro: Text(spoken: LocalizedStringResource(
@@ -203,7 +203,7 @@ struct VisitFormStepView: View {
     // MARK: - Sections
 
     private func doneSection(_ sections: VisitFormSections) -> some View {
-        section("visitForm.section.done", identifier: "visitForm.section.profession") {
+        section("visitDetail.group.done", identifier: "visitForm.section.profession") {
             ForEach(sections.profession) { field in input(field) }
             if let note = sections.quickNote { input(note) }
             if !sections.moreProfession.isEmpty { moreFields(sections.moreProfession) }
