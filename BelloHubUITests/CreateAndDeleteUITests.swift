@@ -142,7 +142,9 @@ final class CreateAndDeleteUITests: XCTestCase {
     /// The visit form shows products as chips (VISIT-1): "+ New option" saves the product to her list and chooses it.
     /// A product chip offers no Delete (D137: a product is edited on Products), so it is deleted on Products, where
     /// Cancel keeps it and Delete takes it off the list the form offers.
-    func testAProductIsCreatedAndDeletedFromTheVisitForm() {
+    /// A product made with "+ New option" on the visit form is saved to her list and chosen at once. A product chip
+    /// offers no Delete from list (D137): deleting a product lives on Products, tested below.
+    func testAProductIsCreatedFromTheVisitForm() {
         let app = XCUIApplication.launchedOnTreatmentFlow()
         XCTAssertTrue(app.element("treatmentFlow.form").waitToExist(timeout: 30))
         let field = "treatmentFlow.form.field.esthetician.products"
@@ -155,13 +157,17 @@ final class CreateAndDeleteUITests: XCTestCase {
         let chip = app.buttons[field + ".Peptide Serum UI"]
         XCTAssertTrue(chip.waitToExist(timeout: 5), "the new product is not a chip on the form")
         XCTAssertTrue(chip.isSelected, "the new product is not chosen")
-        // Leave keeping the draft: the product is already on her list.
-        app.tapButton("treatmentFlow.register.cancelButton")
-        app.tapButton("treatmentFlow.keepButton")
+    }
 
-        // Cancel keeps it: the row is still there (a swipe Delete with the destructive role took the row out before
-        // the answer, and the list's next update stopped the app).
+    /// Cancel keeps a product: the row is still there (a swipe Delete with the destructive role took the row out before
+    /// the answer, and the list's next update stopped the app); Delete then removes it. The treatment-flow launch ends
+    /// in a closed flow, not Home, so this half starts from Home.
+    func testCancelKeepsAProductAndDeleteRemovesIt() {
+        let app = XCUIApplication.launchedOnHome()
         app.openBusinessScreen(row: "more.productsRow")
+        app.tapButton("products.addButton")
+        app.type("Peptide Serum UI", intoField: "productEditor.nameField")
+        app.tapButton("productEditor.saveButton")
         let row = app.button(prefix: "products.row.", containing: "Peptide Serum UI")
         search("Peptide Serum UI", in: app)
         XCTAssertTrue(row.waitToExist(timeout: 5), "the product made on the form is not on Products")
