@@ -2297,3 +2297,16 @@ states, Personalization has an empty line per list and an error alert for a dupl
   VoiceOver's screen-changed with their title on arrival (`View.announcesScreen`, DesignSystem/Accessibility).
 - Welcome, Use phone number, the Account deleted sheet's Done, the setup's fields, Back and progress, and a tapped
   notification opening its item stay without a toast (the next screen is the result).
+
+
+## Development-only Pro testing (2026-11-30)
+
+Debug builds show an optional Pro testing switch under More > Plan, next to the existing registration-reset tool.
+It grants session-only feature access without altering the verified StoreKit state or creating a purchase. It is
+off by default, cleared on sign-out/account change or process restart, and absent in Release. A Debug launch with
+`-devProTesting` enables it explicitly for the owner's device. UI-test launches hide it unless `-uiShowsTestReset`
+is supplied. The section uses the existing ToggleRow, card, spacing and text tokens; copy is in
+`Config/Locale/strings/owner-pro-testing.json` with fourteen localizations through the standard derivation.
+
+Proposed record/forms navigation refinements and the real-link test walkthrough are in
+`docs/plans/client-record-forms-usability-review.md`. They are proposals, not changes to the approved production UI.

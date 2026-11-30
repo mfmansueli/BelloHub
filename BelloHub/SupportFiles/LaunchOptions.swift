@@ -131,6 +131,9 @@ struct LaunchOptions: Equatable {
     /// otherwise hide so screenshots and audits show the screen as it ships.
     var showsTestReset = false
 
+    /// `-devProTesting`: opens the owner's development session with test Pro access, never a store entitlement.
+    var enablesProTesting = false
+
     init() {}
 
     init(arguments: [String]) {
@@ -175,6 +178,7 @@ struct LaunchOptions: Equatable {
         uiNow = Self.value(after: "-uiNow", in: arguments).flatMap { try? Date($0, strategy: .iso8601) }
         initializesCloudKitSchema = arguments.contains("-initCloudKitSchema")
         showsTestReset = arguments.contains("-uiShowsTestReset")
+        enablesProTesting = arguments.contains("-devProTesting")
     }
 
     private static func value(after flag: String, in arguments: [String]) -> String? {

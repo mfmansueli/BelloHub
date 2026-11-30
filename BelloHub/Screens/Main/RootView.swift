@@ -170,7 +170,7 @@ struct RootView: View {
             default: break
             }
         }
-        .onChange(of: subscription.state) {
+        .onChange(of: subscription.hasActivePlan) {
             // A plan bought, restored, renewed or ended changes who must wait online (D61); the count is read again.
             if model.stage == .app { Task { await registration.refreshUsage() } }
         }
@@ -227,12 +227,7 @@ struct RootView: View {
             }
         }
         .onChange(of: session.user?.id) { previous, current in
-            if let previous, current == nil {
-                publishing.clearForSignOut(userID: previous)
-                push.clearForSignOut(userID: previous)
-                mailbox.clearForSignOut(userID: previous)
-                bookingSync.clearForSignOut(userID: previous)
-            }
+            dependencies.signedInUserDidChange(from: previous, to: current)
         }
         .onChange(of: scenePhase) { _, phase in
             // Coming back to the foreground: what arrived while the app was away.

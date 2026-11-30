@@ -23,6 +23,16 @@ final class SubscriptionService: SubscriptionStatusProviding {
     /// given; cleared once a plan is proven.
     private(set) var pendingSince: Date?
 
+    #if DEBUG
+    /// Development-session access only. Never written to the verified snapshot or sent as an Apple purchase.
+    private(set) var isProTestingEnabled = false
+
+    /// Lets the owner exercise paid flows on a development build without buying a subscription.
+    func setProTestingEnabled(_ enabled: Bool) {
+        isProTestingEnabled = enabled
+    }
+    #endif
+
     private let provider: any SubscriptionProviding
     private let verifier: any SubscriptionVerifying
     private let now: @Sendable () -> Date
@@ -45,10 +55,15 @@ final class SubscriptionService: SubscriptionStatusProviding {
         pendingSince = defaults?.object(forKey: DefaultsKey.planPendingPurchaseAt) as? Date
     }
 
-    var hasActivePlan: Bool { state.hasActivePlan }
+    var hasActivePlan: Bool {
+        #if DEBUG
+        if isProTestingEnabled { return true }
+        #endif
+        return state.hasActivePlan
+    }
     /// A purchase is waiting for someone's approval (`PendingPurchase`).
     var isPurchasePending: Bool { PendingPurchase.isWaiting(since: pendingSince, now: now(), state: state) }
-    var knowsPlan: Bool { state != .unknown }
+    var knowsPlan: Bool { hasActivePlan || state != .unknown }
 
     // MARK: - Lifecycle
 
@@ -128,7 +143,7 @@ final class SubscriptionService: SubscriptionStatusProviding {
     func restorePurchases() async throws -> PurchaseOutcome {
         try await provider.syncPurchases()
         await refreshState()
-        return hasActivePlan ? .purchased : .nothingToRestore
+        return state.hasActivePlan ? .purchased : .nothingToRestore
     }
 
     /// Opens the system's "Manage subscription" sheet. Returns false when it could not be shown.

@@ -50,7 +50,7 @@ struct AppDependencies {
         if options.isUITesting { return makeForUITests(options: options).connected() }
         if options.initializesCloudKitSchema { CloudKitSchemaInitializer.run() }
         #endif
-        return makeLive().connected()
+        return makeLive().applyingTestingOptions(options).connected()
     }
 
     /// Links between Services that are built apart (read on use, no ownership).

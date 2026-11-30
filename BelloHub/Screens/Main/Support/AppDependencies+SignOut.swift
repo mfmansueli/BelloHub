@@ -6,6 +6,19 @@
 import Foundation
 
 extension AppDependencies {
+    /// Account-bound memory leaves with the old session; development access must never pass to the next account.
+    func signedInUserDidChange(from previous: String?, to current: String?) {
+        #if DEBUG
+        if previous != nil, previous != current { subscription.setProTestingEnabled(false) }
+        #endif
+        if let previous, current == nil {
+            publishing.clearForSignOut(userID: previous)
+            inbox.push.clearForSignOut(userID: previous)
+            inbox.mailbox.clearForSignOut(userID: previous)
+            inbox.bookings.clearForSignOut(userID: previous)
+        }
+    }
+
     /// What a sign-out still sends with her session once the app has left it (`RootViewModel.signOut`): the push token
     /// leaves the server. Read with her user id while she is still signed in. `-uiSlowAuth` makes the call slow, as a
     /// cold function or a bad network does, so a UI test can prove the sign-out never waits for it.

@@ -68,7 +68,10 @@ struct PlanContentView: View {
                     )
                 }
                 #if DEBUG
-                if viewModel.mode == .plan { PlanTestResetSection() }
+                if viewModel.mode == .plan {
+                    PlanTestingAccessSection()
+                    PlanTestResetSection()
+                }
                 #endif
             }
             .padding(.horizontal, Spacing.gutter)

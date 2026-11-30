@@ -57,7 +57,7 @@ final class FormsService {
         now: @escaping @Sendable () -> Date = { Date() }
     ) {
         source = { vault.repository }
-        access = { [weak subscription] in FormsAccess(state: subscription?.state ?? .unknown) }
+        access = { [weak subscription] in FormsAccess(hasPro: subscription?.hasActivePlan ?? false) }
         templateProvider = templates
         self.responses = responses
         self.now = now

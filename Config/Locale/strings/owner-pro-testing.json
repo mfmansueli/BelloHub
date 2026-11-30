@@ -1,0 +1,82 @@
+{
+ "languages": [
+  "en",
+  "pt-BR",
+  "pt-PT",
+  "es-MX",
+  "es",
+  "it",
+  "fr",
+  "de",
+  "tr",
+  "id",
+  "hi",
+  "ar"
+ ],
+ "strings": [
+  [
+   "plan.testing.title",
+   "DEBUG Plan section title; development tools only, excluded from Release.",
+   "Development testing",
+   "Testes de desenvolvimento",
+   "Testes de desenvolvimento",
+   "Pruebas de desarrollo",
+   "Pruebas de desarrollo",
+   "Test di sviluppo",
+   "Tests de développement",
+   "Entwicklungstests",
+   "Geliştirme testleri",
+   "Pengujian pengembangan",
+   "डेवलपमेंट टेस्टिंग",
+   "اختبارات التطوير"
+  ],
+  [
+   "plan.testing.pro",
+   "DEBUG Plan switch: enable a local Pro override for testing; not a purchase or a server/account entitlement.",
+   "Enable Pro for testing",
+   "Ativar Pro para testes",
+   "Ativar Pro para testes",
+   "Activar Pro para pruebas",
+   "Activar Pro para pruebas",
+   "Attiva Pro per i test",
+   "Activer Pro pour les tests",
+   "Pro zum Testen aktivieren",
+   "Test için Pro’yu etkinleştirin",
+   "Aktifkan Pro untuk pengujian",
+   "टेस्टिंग के लिए Pro चालू करें",
+   "تفعيل Pro للاختبار"
+  ],
+  [
+   "plan.testing.proHint",
+   "DEBUG switch footer: the override is local to this iPhone and does not initiate or charge for a purchase. Keep as one consequence sentence.",
+   "Only on this iPhone, with no purchase or charge.",
+   "Só neste iPhone, sem compra ou cobrança.",
+   "Apenas neste iPhone, sem compra nem cobrança.",
+   "Solo en este iPhone, sin compra ni cobro.",
+   "Solo en este iPhone, sin compra ni cobro.",
+   "Solo su questo iPhone, senza acquisti né addebiti.",
+   "Uniquement sur cet iPhone, sans achat ni frais.",
+   "Nur auf diesem iPhone, ohne Kauf oder Kosten.",
+   "Yalnızca bu iPhone’da, satın alma veya ücret yok.",
+   "Hanya di iPhone ini, tanpa pembelian atau biaya.",
+   "सिर्फ़ इस iPhone पर, बिना खरीदारी या शुल्क के।",
+   "على جهاز iPhone هذا فقط، دون شراء أو رسوم."
+  ],
+  [
+   "plan.testing.resetOnSignOut",
+   "DEBUG override lifetime footer: signs out disables test Pro; not the real App Store subscription.",
+   "Turns off when you sign out.",
+   "Desativa ao sair da conta.",
+   "Desativa ao terminar sessão.",
+   "Se desactiva al cerrar sesión.",
+   "Se desactiva al cerrar sesión.",
+   "Si disattiva quando esci dall’account.",
+   "Se désactive à la déconnexion.",
+   "Wird beim Abmelden deaktiviert.",
+   "Çıkış yaptığınızda kapanır.",
+   "Nonaktif saat kamu keluar dari akun.",
+   "साइन आउट करने पर बंद हो जाता है।",
+   "يتوقف عند تسجيل الخروج."
+  ]
+ ]
+}
