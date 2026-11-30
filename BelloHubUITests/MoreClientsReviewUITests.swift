@@ -44,6 +44,7 @@ final class MoreClientsReviewUITests: XCTestCase {
     func testSectionTagsAndImport() {
         shoot { app, suffix in
             if app.scrollUntilExists(app.buttons["more.importRow"]) {
+                bringToMiddle(app.buttons["more.importRow"], in: app)
                 save(app, "more-clients-\(suffix)")
             }
             shootTags(app, suffix)
@@ -139,6 +140,21 @@ final class MoreClientsReviewUITests: XCTestCase {
             }
         }
         goBack(app)
+    }
+
+    /// Drags until `element` sits a little below the middle of the screen, so the rows above it (its section) show:
+    /// XCUITest counts a row under the tab bar as on screen, so finding it is not enough for a picture.
+    private func bringToMiddle(_ element: XCUIElement, in app: XCUIApplication) {
+        let height = app.windows.firstMatch.frame.height
+        guard height > 0 else { return }
+        for _ in 0..<8 {
+            let offset = element.frame.midY - height * 0.6
+            if abs(offset) < height * 0.08 { return }
+            let move = max(-0.35, min(0.35, offset / height))
+            let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.55))
+            let end = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.55 - move))
+            start.press(forDuration: 0.05, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.4)
+        }
     }
 
     /// The navigation bar's back button, whatever it reads in this language.
