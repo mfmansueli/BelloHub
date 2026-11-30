@@ -1,3 +1,7 @@
+<!-- RESUME HERE -->
+**RESUME HERE (2026-11-30 18:26):** W5 fix round in progress — read docs/agent-notes/w5-pending-2026-11-30.md (branches in progress, deferred items) and docs/agent-notes/w5-resume.md. Next: merge flow/w5-consist, flow/w5-visit2, flow/w5-record3 (+ flow/w5-capture test commits) into layout-tweaks, fast + touched UI classes, one capture pass, install on both iPhones.
+<!-- /RESUME HERE -->
+
 # PROGRESS
 
 This file is the memory across context resets. Read it first in every session; update it at the end of every stage and whenever something notable happens. Humans read it to see what happened while they were away.

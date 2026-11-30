@@ -102,3 +102,9 @@ Branch layout-tweaks: WELCOME-1, HOME-1, ONB-1 merged (HEAD 518fa5a3 + merges), 
 - 2026-11-30 10:28: merged KIT-1 (86ca3107), FIX-1, FORMS-A into layout-tweaks; worktrees removed. Running: RECORD-1, FORMS-B, MORE-1 (resumed), VISIT-1 (resumed). Paused: NOTICE-1 (52369986). Not started: FORMS-C. Owner items added: D124a (segment text stops growing at AX1), D124c (Arabic-Indic digits kept when she chose them).
 - 2026-11-30 14:08: preview installed on both iPhones (layout-tweaks e3fd1833: KIT, APPT, FIX, FORMS-A, RECORD). FORMS-B merged (c2fe1837, conflicts resolved by coordinator, not yet compiled). FORMS-C launched adc913f4a31f7d4de. D134 (no minInstances), D135 (concluído, LANG-02 client fields, de one word) recorded.
 - 2026-11-30 16:05: owner asked for a production line: capture and check everything first, one defect list, then fix all in one batch, one re-run. Agents told to finish their queued run and stop; coordinator merges all, runs one capture pass (review classes + ClientFlowsTourUITests from flow/w5-tour), compares with the canvas, batches the fixes.
+
+## 2026-11-30 18:07 — capture pass reviewed, fixes starting
+- Capture pass (w5-capture 3a922c28): review 164 + record 72 + tour 103 shots reviewed (pt-BR/de AX3 dark, pt-BR light). Defect list: scratchpad capture-1130/defects.md (48 items); rules RULE 0 app-wide / RULE 1 clean code (batch-rule.txt).
+- Paged capture (savePages helper, commit 3c5dc52f/7eb6ae39 on flow/w5-capture) queued: every page of scrolling screens, pt-BR AX3.
+- Agents: CONSIST-1 (flow/w5-consist, ef12de9d phase 1+2; D139) + VISIT-2 (flow/w5-visit2; D140) running. Next after the paged review: KIT-2 (D141), RECORD/MORE/FORMS (D142), LANG/TESTS (D143).
+- Disk cleaned to 86 GB free (simulator poster caches, Cue DerivedData).
