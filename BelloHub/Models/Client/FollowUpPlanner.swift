@@ -146,6 +146,18 @@ enum FollowUpPlanner {
         var sessionPlanID: UUID?
     }
 
+    /// The day her return is due, for the record's "Suggested return by" (D142c): her last visit plus the "Come back
+    /// in N weeks" she chose on its record, else the service's follow-up interval. Nil with no visit or no interval.
+    /// A treatment plan's rhythm is the plan card's, not this line's.
+    static func suggestedReturn(
+        appointments: [Appointment], marks: [RecordMark], services: [Service], calendar: Calendar
+    ) -> Date? {
+        guard let last = lastVisit(appointments, marks: marks), last.sessionPlanID == nil else { return nil }
+        let serviceWeeks = last.serviceID.flatMap { id in services.first { $0.id == id }?.followUpWeeks }
+        guard let weeks = last.returnWeeks ?? serviceWeeks, weeks > 0 else { return nil }
+        return calendar.date(byAdding: .day, value: weeks * 7, to: calendar.startOfDay(for: last.date))
+    }
+
     /// The latest of her completed bookings and of the visits she recorded with no booking. Drafts are not visits
     /// yet. A booking's return interval comes from the finalized record linked to it.
     private static func lastVisit(_ appointments: [Appointment], marks: [RecordMark]) -> PastVisit? {

@@ -11,6 +11,10 @@ import SwiftUI
 /// `title` is also the field's accessibility label; `showsTitle: false` hides it when the screen already shows the
 /// question above. `isSensitive` turns off autocorrection and autocapitalization, so the keyboard never learns
 /// clinical text.
+///
+/// The prompt is drawn by the field itself, not by `TextField`: a vertical text field cuts its prompt to the lines it
+/// has, so at the accessibility sizes "Allergies, what to check before…" lost its end (RECORD-3). Drawn behind the
+/// text, the whole prompt wraps and the box grows to hold it; VoiceOver reads it as the field's hint while empty.
 struct BelloNoteField: View {
     let title: Text
     @Binding var text: String

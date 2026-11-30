@@ -97,7 +97,8 @@ struct AppointmentContentView: View {
             VStack(alignment: .leading, spacing: Spacing.lg) {
                 ClientSummaryHeader(
                     name: visit.client.name, clientID: visit.client.id, important: ImportantToKnow(visit.client),
-                    onOpen: { opensClientRecord = true }, identifier: "appointment.clientRecordLink"
+                    onOpen: { opensClientRecord = true }, identifier: "appointment.clientRecordLink",
+                    showsImportantCard: true
                 )
                 AppointmentTitleBlock(
                     appointment: visit.appointment, clientID: visit.client.id, plan: viewModel.checklist?.plan,

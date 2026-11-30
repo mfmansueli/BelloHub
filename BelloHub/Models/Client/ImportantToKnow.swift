@@ -165,6 +165,23 @@ struct ImportantToKnow: Hashable, Sendable {
         }
     }
 
+    /// One part as the record's card writes it (D142a, the canvas): the localized line with its label strong and her
+    /// own words regular. The words are found inside the line, so every localization keeps its own punctuation.
+    static func attributed(of part: Part, in locale: Locale) -> AttributedString {
+        var line = AttributedString(text(of: part, in: locale))
+        let words: String? = switch part {
+        case .allergies(let names), .sensitivities(let names): list(names)
+        case .field(let entry): BidiIsolate.wrap(entry.value)
+        case .note: nil
+        }
+        guard let words else { return line }
+        line.inlinePresentationIntent = .stronglyEmphasized
+        if let range = line.range(of: words, options: .backwards) {
+            line[range].inlinePresentationIntent = nil
+        }
+        return line
+    }
+
     // MARK: - Private
 
     private static func list(_ names: [String]) -> String {

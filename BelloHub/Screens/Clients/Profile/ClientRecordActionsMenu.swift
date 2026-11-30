@@ -6,13 +6,16 @@
 import SwiftUI
 
 /// The record's ⋯ menu (D128): what she does to the record as a whole, out of the way. Edit, New appointment, New
-/// treatment plan, Send form; then, apart, Log a reaction and Export record. "Send form" is one hook: today it sends
+/// treatment plan, Send form, and Send your booking link for a client never seen (D142c); then, apart, Log a reaction
+/// and Export record. "Send form" is one hook: today it sends
 /// the health form; FORMS-B/C swap in the form picker there, and nothing else changes.
 struct ClientRecordActionsMenu: View {
     let onEdit: () -> Void
     let onBook: () -> Void
     let onNewPlan: () -> Void
     let onSendForm: () -> Void
+    /// Nil hides "Send your booking link".
+    var onSendBookingLink: (() -> Void)?
     let onIncident: () -> Void
     let onExport: () -> Void
 
@@ -22,6 +25,12 @@ struct ClientRecordActionsMenu: View {
             item("clientRecord.menu.book", icon: .calendar, id: "clientRecord.menu.book", action: onBook)
             item("clientRecord.menu.newPlan", icon: .repeatArrows, id: "clientRecord.menu.newPlan", action: onNewPlan)
             item("clientRecord.menu.sendForm", icon: .document, id: "clientRecord.menu.sendForm", action: onSendForm)
+            if let onSendBookingLink {
+                item(
+                    "clientRecord.next.sendLink", icon: .link, id: "clientRecord.menu.sendLink",
+                    action: onSendBookingLink
+                )
+            }
             Divider()
             item("clientProfile.record.incident", icon: .alert, id: "clientRecord.menu.incident", action: onIncident)
             item("clientProfile.record.export", icon: .share, id: "clientRecord.menu.export", action: onExport)

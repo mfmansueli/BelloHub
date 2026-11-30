@@ -1,0 +1,50 @@
+{
+ "languages": [
+  "en",
+  "pt-BR",
+  "pt-PT",
+  "es-MX",
+  "es",
+  "it",
+  "fr",
+  "de",
+  "tr",
+  "id",
+  "hi",
+  "ar"
+ ],
+ "strings": [
+  [
+   "optionChips.deleteFromList",
+   "Destructive item of the long-press menu (and VoiceOver action) on one option chip from her saved answers (a word in 'What to remember', a visit field). Removes the word from her list only; past records keep it (the confirmation dialog says so). Sits next to Rename (personalization.rename). Menu-item length.",
+   "Delete from list",
+   "Excluir da lista",
+   "Eliminar da lista",
+   "Eliminar de la lista",
+   "Eliminar de la lista",
+   "Elimina dall'elenco",
+   "Supprimer de la liste",
+   "Aus der Liste löschen",
+   "Listeden sil",
+   "Hapus dari daftar",
+   "सूची से हटाएँ",
+   "حذف من القائمة"
+  ],
+  [
+   "clientRecord.next.suggestedReturn",
+   "Small line under the client record's buttons Book next visit / Register visit: the date by which the client should come back, from the 'Come back in N weeks' she chose at the last visit or the service's return interval. A suggestion, never a verdict. %@ formatted date (\"Dec 10, 2026\").",
+   "Suggested return by %@",
+   "Retorno sugerido até %@",
+   "Próxima visita sugerida até %@",
+   "Regreso sugerido antes del %@",
+   "Próxima visita sugerida antes del %@",
+   "Ritorno suggerito entro il %@",
+   "Retour suggéré d'ici le %@",
+   "Vorgeschlagener Folgetermin bis %@",
+   "Önerilen dönüş: %@ tarihine kadar",
+   "Disarankan kembali paling lambat %@",
+   "%@ तक दोबारा आने का सुझाव",
+   "العودة المقترحة بحلول %@"
+  ]
+ ]
+}
