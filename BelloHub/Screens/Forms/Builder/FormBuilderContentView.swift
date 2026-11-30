@@ -61,7 +61,6 @@ struct FormBuilderContentView: View {
                 }
             }
         }
-        .accessibilityIdentifier("formBuilder.screen")
         .onChange(of: viewModel.didSave) { _, didSave in
             if didSave { dismiss() }
         }
@@ -143,8 +142,10 @@ struct FormBuilderContentView: View {
     private var versionNote: some View {
         Group {
             if viewModel.createsVersion {
+                let next = viewModel.nextVersion
                 Text(LocalizedStringResource(
-                    "formBuilder.version.next", defaultValue: "Saving makes version \(viewModel.nextVersion). Answers already in stay as they are."
+                    "formBuilder.version.next",
+                    defaultValue: "Saving makes version \(next). Answers already in stay as they are."
                 ))
             } else {
                 Text("formBuilder.version.note")

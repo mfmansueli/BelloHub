@@ -82,7 +82,6 @@ struct FormQuestionEditorSheet: View {
         .presentationDetents([.large])
         .presentationDragIndicator(.visible)
         .interactiveDismissDisabled(hasChanges)
-        .accessibilityIdentifier("formQuestion.sheet")
     }
 
     // MARK: - Parts

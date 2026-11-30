@@ -25,7 +25,8 @@ enum FormBuilderRules {
         case .newVersion(let form):
             let version = form.version
             return String(interface: LocalizedStringResource(
-                "formBuilder.saved.version", defaultValue: "Saved as version \(version). Earlier answers stay as they are."
+                "formBuilder.saved.version",
+                defaultValue: "Saved as version \(version). Earlier answers stay as they are."
             ))
         }
     }

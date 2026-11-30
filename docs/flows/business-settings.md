@@ -34,7 +34,7 @@ Taps from Home / appointment / client: 1 (tab).
 | Credentials (132) | 6.10 Credentials | yes | ✅ | |
 | Team (135) | 6.11 Team (static "later") | no, honest deferral | 🔧 3500a6b | Row hidden until teams exist (D62-13); TeamView stays |
 | Record fields (160) | 6.13 Record template | yes | ✅ | |
-| Forms (166) | 6.14 Form templates | yes | ✅ | |
+| Forms (166) | 6.14 Forms library (her forms, templates, health form; FORMS-A) | yes | ✅ | Create / Use / Edit open the Pro sheet without a plan (D121) |
 | Personalization (172) | Personalization (option lists) | yes | ✅ | |
 | Tags (178) | 6.12 Tags | yes | ✅ | |
 | Quick replies (147) | 6.9 Quick replies | yes | ✅ | |
@@ -316,8 +316,11 @@ States: empty: "Nothing to set up yet" with Try again, only while the workspace 
 Friction: none; catalog quick answers can be removed too (SET-23, 🔧 073778f7).
 Copy issues: none found.
 
-### 6.14 Client forms  (Health/FormTemplates/)
-Reached from: More, Forms; Record fields "Edit forms".
+### 6.14 Forms library  (Screens/Forms/, FORMS-A)
+Reached from: More, Forms. Next step shown: "+ Create form" (New form sheet: Blank or a template → builder), "Use" on a template (builder with her copy), her form (builder; read-only without Pro), health form row (6.14b). Builder: Save (toast Form created / Saved / Saved as version N, back to the library), View as client (preview sheet). Sending, the web form and the review are FORMS-B and FORMS-C. ✅ f769f349
+
+### 6.14b Health form  (Health/FormTemplates/)
+Reached from: More › Forms › Health form; Record fields "Edit forms".
 Purpose: the health form questions asked before a first visit and how often to ask again.
 Next step shown: Save changes (Health/FormTemplates/FormTemplatesContentView.swift:152) - ✅
 | Element | Leads to | Reaches purpose? | Status | Note |

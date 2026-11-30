@@ -50,7 +50,6 @@ struct FormPreviewSheet: View {
         .background(Palette.bg)
         .presentationDetents([.large])
         .presentationDragIndicator(.visible)
-        .accessibilityIdentifier("formPreview.sheet")
     }
 
     // MARK: - Parts

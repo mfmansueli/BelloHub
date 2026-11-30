@@ -18,17 +18,17 @@ final class FormsUITests: XCTestCase {
         let app = launchedOnForms(plan: "active")
         app.tapButton("forms.createButton")
         app.tapButton("formsNew.blank")
-        XCTAssertTrue(app.element("formBuilder.screen").waitToExist(timeout: 10), "no builder")
+        XCTAssertTrue(app.element("formBuilder.titleField").waitToExist(timeout: 10), "no builder")
         app.type("UI Aftercare check", intoField: "formBuilder.titleField")
         app.tapButton("formBuilder.addQuestion")
-        XCTAssertTrue(app.element("formQuestion.sheet").waitToExist(timeout: 5), "no question editor")
+        XCTAssertTrue(app.element("formQuestion.textField").waitToExist(timeout: 5), "no question editor")
         app.type("How does your skin feel today?", intoField: "formQuestion.textField")
         app.type("Calm", intoField: "formQuestion.answer.1")
         app.type("Tight", intoField: "formQuestion.answer.2")
         app.tapButton("formQuestion.save")
         XCTAssertTrue(app.buttons["formBuilder.question.1"].waitToExist(timeout: 5), "the question is not listed")
         app.tapButton("formBuilder.save")
-        XCTAssertTrue(app.element("forms.screen").waitToExist(timeout: 10), "the builder did not close")
+        XCTAssertTrue(app.buttons["forms.createButton"].waitToExist(timeout: 10), "the builder did not close")
         XCTAssertTrue(app.button(withPrefix: "forms.form.").waitToExist(timeout: 5), "the form is not in the library")
     }
 
@@ -37,12 +37,12 @@ final class FormsUITests: XCTestCase {
         let template = app.button(withPrefix: "forms.template.")
         XCTAssertTrue(template.waitToExist(timeout: 10), "no template for her profession")
         template.tap()
-        XCTAssertTrue(app.element("formBuilder.screen").waitToExist(timeout: 10), "no builder")
+        XCTAssertTrue(app.element("formBuilder.titleField").waitToExist(timeout: 10), "no builder")
         app.tapButton("formBuilder.preview")
-        XCTAssertTrue(app.element("formPreview.sheet").waitToExist(timeout: 5), "no preview")
-        XCTAssertTrue(app.element("formPreview.question.1").exists, "the preview shows no question")
+        XCTAssertTrue(app.buttons["formPreview.close"].waitToExist(timeout: 5), "no preview")
+        XCTAssertTrue(app.element("formPreview.question.1").waitToExist(timeout: 5), "the preview shows no question")
         app.tapButton("formPreview.close")
-        XCTAssertTrue(app.element("formPreview.sheet").waitToVanish(timeout: 5), "the preview stayed")
+        XCTAssertTrue(app.buttons["formPreview.close"].waitToVanish(timeout: 5), "the preview stayed")
     }
 
     func testWithoutAPlanCreateAndUseOpenTheProSheet() {
@@ -55,7 +55,7 @@ final class FormsUITests: XCTestCase {
         XCTAssertTrue(template.waitToExist(timeout: 5), "no template")
         template.tap()
         XCTAssertTrue(app.buttons["formsPro.seePlans"].waitToExist(timeout: 5), "Use did not ask for Pro")
-        XCTAssertFalse(app.element("formBuilder.screen").exists, "the builder opened without Pro")
+        XCTAssertFalse(app.element("formBuilder.titleField").exists, "the builder opened without Pro")
     }
 
     // MARK: - Helpers
@@ -65,7 +65,7 @@ final class FormsUITests: XCTestCase {
         if let plan { arguments += ["-uiPlan", plan] }
         let app = XCUIApplication.launchedForUITests(arguments: arguments)
         app.openSettingsRow("more.formsRow")
-        XCTAssertTrue(app.element("forms.screen").waitToExist(timeout: 10), "Forms did not open")
+        XCTAssertTrue(app.buttons["forms.createButton"].waitToExist(timeout: 10), "Forms did not open")
         return app
     }
 }

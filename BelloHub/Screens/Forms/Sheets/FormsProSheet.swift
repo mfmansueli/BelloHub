@@ -41,7 +41,6 @@ struct FormsProSheet: View {
         .background(Palette.bg)
         .presentationDetents([.medium, .large])
         .presentationDragIndicator(.visible)
-        .accessibilityIdentifier("formsPro.sheet")
         .belloSheet(isPresented: $showsPlans) { PaywallSheet(mode: .plan) }
         .onChange(of: subscription?.hasActivePlan ?? false) { _, active in
             if active { dismiss() }

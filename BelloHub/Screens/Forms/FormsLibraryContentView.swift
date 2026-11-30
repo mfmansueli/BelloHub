@@ -34,7 +34,6 @@ struct FormsLibraryContentView: View {
         .background(Palette.bg)
         .navigationTitle(Text("more.row.forms"))
         .navigationBarTitleDisplayMode(.inline)
-        .accessibilityIdentifier("forms.screen")
         .task { await viewModel.load() }
         .refreshable { await viewModel.load() }
         .navigationDestination(item: $viewModel.builder) { route in
