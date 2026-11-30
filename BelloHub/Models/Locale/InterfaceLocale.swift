@@ -12,7 +12,7 @@ import Synchronization
 /// so a sentence built in a ViewModel after she switched language would stay in the old one. `InterfaceLanguageService`
 /// is the only writer.
 enum InterfaceLocale {
-    private static let storage = Mutex(Locale.current)
+    private static let storage = Mutex(LocaleDigits.westernInArabic(Locale.current))
 
     static var current: Locale {
         storage.withLock { $0 }

@@ -28,11 +28,24 @@ struct BookingSyncRefusedMoveTests {
         let attempted = visit.startsAt.addingTimeInterval(3 * 3600)
         await rig.repository.setWriteFailure(.unreachable)
         try await rig.appointments.reschedule(id: visit.id, to: attempted, now: TestClock.now)
-        await Wait.untilMain(timeout: .seconds(5)) { rig.queue.pending.count == 1 }
+        #expect(await rig.waitsOffline(), "the move waits in the queue")
         await rig.repository.setWriteFailure(failure)
-        await rig.queue.flushAsync()
+        await rig.sendQueued()
         await rig.repository.setWriteFailure(nil)
         return Refused(rig: rig, visit: visit, attempted: attempted)
+    }
+
+    /// Waits until the sync the refusal started has put the visit back at the server's time and ended. Her next step
+    /// (keep the time, move again) then never runs beside that import, which read the visit before her change and
+    /// would write the refusal back over it.
+    private func settled(_ refused: Refused) async -> Bool {
+        let (rig, visit) = (refused.rig, refused.visit)
+        let back = await Wait.until {
+            let current = await rig.visits(bookingID: "bk-1").first
+            return current?.startsAt == visit.startsAt && current?.moveRefusal != nil
+        }
+        let ended = await Wait.untilMain { !rig.sync.isSyncing && rig.sync.refusedMoves.map(\.id) == [visit.id] }
+        return back && ended
     }
 
     @Test("A move refused because the time was taken online goes back to the server's time and says so")
@@ -58,7 +71,7 @@ struct BookingSyncRefusedMoveTests {
         let refused = try await refusedMove(with: .conflict)
         let (rig, visit) = (refused.rig, refused.visit)
         defer { rig.cleanUp() }
-        #expect(await Wait.untilMain { rig.sync.refusedMoves.count == 1 })
+        #expect(await settled(refused))
 
         await rig.sync.keepCurrentTime(appointmentID: visit.id)
 
@@ -71,7 +84,8 @@ struct BookingSyncRefusedMoveTests {
         let refused = try await refusedMove(with: .rejected)
         let (rig, visit) = (refused.rig, refused.visit)
         defer { rig.cleanUp() }
-        #expect(await Wait.until { await rig.visits(bookingID: "bk-1").first?.moveRefusal?.reason == .refused })
+        #expect(await settled(refused))
+        #expect(await rig.visits(bookingID: "bk-1").first?.moveRefusal?.reason == .refused)
 
         let moved = try await rig.appointments.reschedule(
             id: visit.id, to: visit.startsAt.addingTimeInterval(86_400), now: TestClock.now

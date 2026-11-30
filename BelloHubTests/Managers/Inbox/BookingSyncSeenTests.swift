@@ -49,6 +49,45 @@ struct BookingSyncSeenTests {
         #expect(rig.sync.snapshot.unseenChanges.count == count)
     }
 
+    @Test("D124b: a sync asked for during a read returns after that pass and one more, so her own change is seen")
+    func syncWaitsForRunningPass() async throws {
+        let rig = InboxRig(repository: FakeInboxRepository(bookings: [
+            makeIncomingBooking(id: "bk-1", status: .confirmed, daysAhead: 2)
+        ]))
+        await rig.start()
+        defer { rig.cleanUp() }
+        let visit = try #require(await rig.visits(bookingID: "bk-1").first)
+        let gate = Gate()
+        await rig.repository.holdBookingsRead(at: gate)
+        let held = Task { await rig.sync.syncAsync() }
+        #expect(await Wait.untilMain { gate.hasWaiter }, "a read that began before her change is in flight")
+
+        try await rig.appointments.cancel(id: visit.id, by: .professional, policy: .standard, now: TestClock.now)
+        #expect(await Wait.until { await rig.repository.writes.contains("cancelBookingByOwner:bk-1") })
+        let asked = Flag()
+        let second = Task {
+            asked.isOn = true
+            await rig.sync.syncAsync()
+            return rig.sync.snapshot.booking(id: "bk-1")?.status
+        }
+        // The busy branch runs to its wait without a suspension, so once `asked` is on, the second call is waiting.
+        #expect(await Wait.untilMain { asked.isOn })
+        #expect(rig.sync.isSyncing, "the first pass is still held")
+
+        gate.open()
+        let status = await second.value
+        await held.value
+
+        #expect(status == .cancelledByPro, "it returned only after the extra pass read her change")
+        #expect(await Wait.untilMain { rig.sync.snapshot.seenUpdates["bk-1"] != nil })
+        #expect(!rig.sync.snapshot.unseenChanges.contains { $0.id == "bk-1" }, "her own cancel is no news")
+    }
+
+    @MainActor
+    private final class Flag {
+        var isOn = false
+    }
+
     private func makeAlerts(rig: InboxRig, toasts: ToastService) -> AlertsViewModel {
         let vault = rig.vault
         let permissions = PermissionService(provider: FakePermissionStatusProvider(status: .granted))

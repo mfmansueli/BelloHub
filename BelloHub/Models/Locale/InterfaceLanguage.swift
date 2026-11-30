@@ -52,8 +52,12 @@ enum InterfaceLanguage: Equatable, Hashable, Sendable {
     /// `en_GB` reads en-GB), so for them the locale carries the localization's own region unless the iPhone's locale is
     /// exactly that. Other languages keep her region (`fr_AT`), or the iPhone's locale itself when it already speaks
     /// the language. Without this, Portuguese (Brazil) on an iPhone in Portugal gave `pt_PT`: every string resolved
-    /// with `\.locale` came out in pt-PT while the rest was pt-BR.
+    /// with `\.locale` came out in pt-PT while the rest was pt-BR. Arabic gets Western digits (`LocaleDigits`, D124).
     static func locale(for localization: AppLocalization, device: Locale) -> Locale {
+        LocaleDigits.westernInArabic(regionalLocale(for: localization, device: device))
+    }
+
+    private static func regionalLocale(for localization: AppLocalization, device: Locale) -> Locale {
         let deviceLanguage = device.language.languageCode?.identifier
         let deviceRegion = device.region?.identifier
         let language = localization.languageCode

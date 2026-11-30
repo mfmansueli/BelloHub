@@ -97,7 +97,9 @@ export function compareVersions(a: string, b: string): number {
 function effectiveDate(version: string, localization: string): string {
   const [year, month] = version.split('-').map(Number);
   if (year === undefined || month === undefined) return version;
-  return new Intl.DateTimeFormat(localization, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(Date.UTC(year, month - 1, 1));
+  // Arabic writes Western digits, as `intlTag` in src/lib/format.ts and the app's LegalEffectiveDate (D124).
+  const tag = localization === 'ar' ? 'ar-u-nu-latn' : localization;
+  return new Intl.DateTimeFormat(tag, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(Date.UTC(year, month - 1, 1));
 }
 
 function inlines(text: string): Inline[] {

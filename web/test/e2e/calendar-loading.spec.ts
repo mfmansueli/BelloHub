@@ -2,12 +2,28 @@
 // with no free time, until a cold getSlots answered (2.6 s on dev). Now a loading month says it is looking and its days
 // stay neutral; the free days light up when the answer arrives; and the service step asks for that answer early, so
 // Bk-4 usually has it at once.
+//
+// The counts of getSlots requests below hold only when the month Bk-4 opens on still has a free day: when what is left
+// of it has none, Bk-4 turns to the next month by itself and asks once more (TimeStep.tsx, by design). On the real
+// clock that broke them on 2026-11-28 after the last time, on the 29th (a Sunday) and on the 30th (a Monday), so every
+// test here runs on a fixed day in the middle of a month (`midMonth`).
 
 import type { Page, Route } from '@playwright/test';
 
 import { expect, open, test } from './support';
 
 const GET_SLOTS = '**/getSlots';
+const HOUR = 3_600_000;
+
+/**
+ * Fixes the page's clock at 10:00 on the 15th of next month in the professional's zone (São Paulo, UTC-3 all year),
+ * so what is left of the month always holds free days. Next month rather than this one because the mock answers from
+ * the machine's clock: a day ahead of it (at most 45 days, inside its 60-day horizon) is free, a day behind it is not.
+ */
+async function midMonth(page: Page): Promise<void> {
+  const here = new Date(Date.now() - 3 * HOUR);
+  await page.clock.setFixedTime(Date.UTC(here.getUTCFullYear(), here.getUTCMonth() + 1, 15, 10 + 3));
+}
 
 /** Holds every getSlots request until `release` is called, then lets it through to the mock. */
 async function holdSlots(page: Page): Promise<{ release: () => void; seen: () => number }> {
@@ -35,6 +51,10 @@ async function closedFromToday(page: Page): Promise<string[]> {
 }
 
 test.describe('Bk-4 month while the free times load', () => {
+  test.beforeEach(async ({ page }) => {
+    await midMonth(page);
+  });
+
   test('says it is looking and shows no day as unavailable, then lights the free days up', async ({ page, slugFor }) => {
     const slots = await holdSlots(page);
     await open(page, `/${slugFor('maria')}`);
@@ -106,7 +126,10 @@ test.describe('Bk-4 month while the free times load', () => {
 
   test('a failed answer on Bk-4 keeps the error and Try again', async ({ page, slugFor }) => {
     await open(page, `/${slugFor('maria')}`);
+    // The prefetch must be answered before the reload: WebKit reports a fetch the reload cuts as an uncaught error.
+    const prefetch = page.waitForResponse((response) => response.url().endsWith('/getSlots'));
     await page.getByTestId('service-glow').click();
+    await prefetch;
     await page.route(GET_SLOTS, (route) => route.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ error: { status: 'UNAVAILABLE', message: 'down' } }) }));
     await page.getByTestId('continue').click();
     // A reload starts Bk-4 with an empty cache, so its own request is the one that fails.

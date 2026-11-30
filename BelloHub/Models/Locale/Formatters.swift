@@ -133,7 +133,7 @@ struct Formatters: Sendable {
         )
     }
 
-    /// A count in the locale's digits ("٣" in Arabic regions that use Arabic-Indic digits).
+    /// A count in the locale's digits (Western in Arabic too: the interface locale says so, `LocaleDigits`, D124).
     func number(_ value: Int) -> String {
         value.formatted(.number.locale(locale))
     }

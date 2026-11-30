@@ -8,7 +8,7 @@ import { instantFromZoned, parseDateKey, regionClock, type DateKey, type RegionC
 
 export interface FormatContext {
   readonly localeId: LocaleId;
-  /** Business region (ISO 3166-1 alpha-2), which sets the week start, the clock and the Arabic digit style. */
+  /** Business region (ISO 3166-1 alpha-2), which sets the week start, the clock and the Arabic separators. */
   readonly regionCode: string;
   /** Business IANA time zone. */
   readonly timeZone: string;
@@ -21,14 +21,17 @@ export interface FormatContext {
 }
 
 /**
- * The BCP 47 tag handed to `Intl`. Arabic keeps the digit style of the business region (Saudi Arabia shows
- * Arabic-Indic digits, the Emirates Western digits); every other language uses its own tag.
+ * The BCP 47 tag handed to `Intl`, the one source for every number the page prints (this formatter and the counts in
+ * the catalog strings, `makeTranslate`). Arabic always writes Western digits (`-u-nu-latn`, D124), as the app, the
+ * e-mails and the pushes do: one `ar` serves every Arabic market, the Emirates and the Maghreb write them, and codes,
+ * phones and prices are typed in them. An Arabic business region still sets the separators and the clock (Morocco
+ * writes `1.234,50` and 15:00); any other region, or none, gives plain `ar-u-nu-latn`. Every other language uses its
+ * own tag.
  */
-export function intlTag(localeId: LocaleId, regionCode: string): string {
-  if (localeId === 'ar' && /^(SA|AE|EG|KW|QA|BH|OM|JO|LB|MA|DZ|TN)$/.test(regionCode.toUpperCase())) {
-    return `ar-${regionCode.toUpperCase()}`;
-  }
-  return localeId;
+export function intlTag(localeId: LocaleId, regionCode = ''): string {
+  if (localeId !== 'ar') return localeId;
+  const region = regionCode.toUpperCase();
+  return /^(SA|AE|EG|KW|QA|BH|OM|JO|LB|MA|DZ|TN)$/.test(region) ? `ar-${region}-u-nu-latn` : 'ar-u-nu-latn';
 }
 
 export class Formatter {
