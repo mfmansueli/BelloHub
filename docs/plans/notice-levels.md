@@ -23,7 +23,10 @@ sites and 68 ad-hoc warning lines) and 42 web call sites.
 1. **One notice per place.** When several could show in the same spot, the most serious one shows: safety L3, then
    blocking or failed L3, then L2, then L1; between two of the same level the place's own order decides. The others
    wait until it is resolved (or, for L2, fold into the "N notices" line). One owner per rule: `pickNotice`
-   (`web/src/lib/noticeLevels.ts`, unit tested) on the site; a pure `NoticePriority` type in `Support/` in the app.
+   (`web/src/lib/noticeLevels.ts`, unit tested) on the site; in the app the KIT-1 views (D126,
+   `DesignSystem/Components/Notices/`: `StatusLine` level 1, `ActionLine` level 2, `NoticeStack` + `NoticeStackRules`
+   for the fold, whose "N notices" string already exists) and, per place, a pure priority list in that screen's
+   `Support/` that orders the candidates before `NoticeStack` shows them.
 2. **Where it matters.** A failed save or send sits next to the button that failed; nothing piles up on top of Home
    (its top slot holds at most one line); a notice about one card sits in that card.
 3. **Gone when resolved.** Notices are computed from state (choose a time and "Choose a time first" goes; publish and
@@ -122,6 +125,9 @@ Priority rule used everywhere below: **safety L3 > blocking/save-error L3 > L2 >
 30. **Import sources**: `RegistrationLimitNote` + problem notice. Problem L3 > limit L1.
 
 ## App components (plan for step 2, on top of the KIT-1 level views)
+
+Names below were written before KIT-1 landed; read "new `StatusLine`" and "new `ActionLine`" as KIT-1's
+`StatusLine` and `ActionLine`, and "`NoticeSlot`" as `NoticeStack` fed by the place's priority list.
 
 - **New `StatusLine` (L1)** in DesignSystem/Components: icon (footnote font) + one line in `Palette.ink2` (footnote, wraps, no truncation), no background; 44 pt min height only when tappable. Variants by icon only (info, clock, wifi.slash, cloud, lock, globe, check). Absorbs `FooterNote` (same look; FooterNote becomes `StatusLine` or a thin wrapper), `OnlineBookingStatusNote` non-error cases, `TimeZoneNoticeRow` visual, `Label{…} icon: info` lines in MessageClient, and the confirmation/explanation uses of `InlineNotice(.info)` (saved, ready, limit notices, policy notes). Amber/coral text used as status (Visit detail header, Record history "Locks in", reminder row, review "To review") moves to ink2 or a chip: amber is kept for "needs action".
 - **New `ActionLine` (L2)**: one row, accent (rose) dot + text (meta, ink) + trailing action word (metaStrong, accent text, ≥44 pt), whole row tappable; with `count > 1` it renders "N notices" and expands into the list (DisclosureGroup-like, native). Absorbs: `ICloudFullLine`, `SyncNoticeBanner.pageOutOfDate` (tap → Booking page), `TimeZoneNoticeCard` on Home (use the Calendar row + Menu everywhere), `NotificationPermissionNotice`, notification settings permission notice, `HomePageOfflineCard` (go online / choose link), registration card, session plan / draft / locked notices with a button, share fallback, scheduling warnings fold, `OnlineBookingStatusNote.failed`, "hours could not be read", Quick access link error, To reach out refresh error.
