@@ -21,6 +21,8 @@ struct ClientsView: View {
     @Environment(ProfileService.self) private var profile
     /// Check-ins and health forms not looked at yet, for "To review" and the rows' badges; nil in previews.
     @Environment(MailboxService.self) private var mailbox: MailboxService?
+    /// The answers to her forms she has not reviewed (FORMS-C); nil in previews.
+    @Environment(FormLinkService.self) private var formLinks: FormLinkService?
     /// Her booking link for the empty list's "Share your booking link" (CLI-18); nil in previews.
     @Environment(BookingSetupService.self) private var bookingSetup: BookingSetupService?
     @Environment(\.locale) private var locale
@@ -314,9 +316,12 @@ private extension ClientsView {
 // MARK: - Toolbar and button titles
 
 private extension ClientsView {
-    /// Who has something new she has not looked at, from the mailbox (D128).
+    /// Who has something new she has not looked at, from the mailbox (D128) and her forms' answers (FORMS-C).
     var clientNews: [UUID: Set<ClientNewsItem.Kind>] {
-        ClientNews.clientsWithNews(messages: mailbox?.messages ?? [], imports: mailbox?.imports ?? [])
+        ClientNews.clientsWithNews(
+            messages: mailbox?.messages ?? [], imports: mailbox?.imports ?? [],
+            answers: [.formAnswer: Set((formLinks?.newResponses ?? []).map(\.clientID))]
+        )
     }
 
     /// Import moves into the body while the list is empty, so the bar does not repeat it; the + stays everywhere.

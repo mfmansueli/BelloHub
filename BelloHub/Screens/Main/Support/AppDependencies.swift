@@ -115,7 +115,7 @@ struct AppDependencies {
                 repository: RemoteBookingRepository(client: client), vault: vault, keys: keyManager, session: session,
                 defaults: defaults
             ),
-            subscription: subscription, forms: FormsService(vault: vault, subscription: subscription),
+            subscription: subscription, forms: makeForms(vault: vault, subscription: subscription),
             recoveryKey: RecoveryKeyService(keyManager: keyManager),
             account: AccountService(
                 vault: vault, keyManager: keyManager, keyStore: keyStore, deleter: makeAccountDeleter(client: client),
@@ -253,7 +253,7 @@ struct AppDependencies {
                 repository: uiTestBookingServer(options: options), vault: vault, keys: keyManager, session: session,
                 defaults: defaults, tuning: (debounce: .milliseconds(300), retryDelays: [.seconds(2)])
             ),
-            subscription: subscription, forms: FormsService(vault: vault, subscription: subscription),
+            subscription: subscription, forms: makeForms(vault: vault, subscription: subscription),
             recoveryKey: RecoveryKeyService(keyManager: keyManager, biometrics: biometrics),
             account: AccountService(
                 vault: vault, keyManager: keyManager, keyStore: keyStore,

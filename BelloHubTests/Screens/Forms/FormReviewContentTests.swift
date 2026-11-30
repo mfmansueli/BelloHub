@@ -1,0 +1,130 @@
+//
+//  FormReviewContentTests.swift
+//  BelloHubTests
+//
+
+@testable import BelloHub
+import Foundation
+import Testing
+
+@Suite("FormReviewContent")
+struct FormReviewContentTests {
+    private let form = makeSkinForm()
+
+    // MARK: - Answers
+
+    @Test func everyQuestionIsListedInOrderWithTheClientsAnswerInWords() {
+        let answers = reviewedAnswers + makeAnswers([(40, .text("  Started a vitamin C serum ")), (50, .number(2.5))])
+        let content = FormReviewContent.make(
+            response: makeAnswer(answers), form: form, previous: nil, words: reviewWords
+        )
+        #expect(content.answers.map(\.number) == [1, 2, 3, 4, 5])
+        #expect(content.answers.map(\.answer) == [
+            "Tight and flaky", "Forehead, Cheeks", "Yes", "Started a vitamin C serum", "2.5"
+        ])
+        #expect(content.answers.map(\.isOptional) == [false, true, false, true, true])
+    }
+
+    @Test func aQuestionLeftEmptyHasNoAnswer() {
+        let content = FormReviewContent.make(
+            response: makeAnswer(makeAnswers([(40, .text("   ")), (20, .choices([makeID(999)]))])), form: form,
+            previous: nil, words: reviewWords
+        )
+        #expect(content.answers.allSatisfy { $0.answer == nil })
+    }
+
+    // MARK: - Result by her rules
+
+    @Test func theResultIsHerRangeWithThePointsTheMostAndTheAnswersThatCounted() throws {
+        let content = FormReviewContent.make(
+            response: makeAnswer(reviewedAnswers), form: form, previous: nil, words: reviewWords
+        )
+        let result = try #require(content.results.first)
+        #expect(content.results.count == 1)
+        #expect(!content.showsIndicatorNames)
+        #expect(result.points == 7)
+        #expect(result.maxPoints == 8)
+        #expect(result.rangeName == "R2")
+        #expect(result.ranges.map(\.name) == ["R1", "R2", "R3"])
+        #expect(result.ranges.map(\.lower) == [0, 4, 8])
+        #expect(result.ranges.map(\.upper) == [3, 7, nil])
+        #expect(result.counted.map(\.answer) == ["Tight and flaky", "Forehead", "Cheeks", "Yes"])
+        #expect(result.counted.map(\.points) == [2, 1, 1, 3])
+    }
+
+    @Test func herTextForTheRangeShowsOnlyWhenSheWroteOne() throws {
+        var ranges = makeRanges([0, 4, 8])
+        ranges[1].note = "  Start with facial hydration next visit. "
+        ranges[0].name = ""
+        let written = makeSkinForm(indicators: [FormIndicator(id: totalID, name: "Total", ranges: ranges)])
+        let content = FormReviewContent.make(
+            response: makeAnswer(reviewedAnswers), form: written, previous: nil, words: reviewWords
+        )
+        let result = try #require(content.results.first)
+        #expect(result.rangeNote == "Start with facial hydration next visit.")
+        #expect(result.ranges.first?.name == "Range 1")
+        let plain = FormReviewContent.make(
+            response: makeAnswer(earlierAnswers), form: written, previous: nil, words: reviewWords
+        )
+        #expect(plain.results.first?.rangeNote == nil)
+        #expect(plain.results.first?.rangeName == "Range 1")
+    }
+
+    @Test func aFormWithoutPointsHasNoResult() {
+        var plain = form
+        plain.scoresPoints = false
+        let content = FormReviewContent.make(
+            response: makeAnswer(reviewedAnswers), form: plain, previous: nil, words: reviewWords
+        )
+        #expect(content.results.isEmpty)
+    }
+
+    @Test func severalIndicatorsEachSayTheirName() {
+        let two = makeSkinForm(indicators: [
+            FormIndicator(id: totalID, name: "Total", ranges: makeRanges([0, 4, 8])),
+            FormIndicator(id: hydrationID, name: "Hydration", ranges: makeRanges([0, 2]))
+        ])
+        let content = FormReviewContent.make(
+            response: makeAnswer(reviewedAnswers), form: two, previous: nil, words: reviewWords
+        )
+        #expect(content.showsIndicatorNames)
+        #expect(content.results.map(\.name) == ["Total", "Hydration"])
+        #expect(content.results.map(\.points) == [7, 3])
+    }
+
+    // MARK: - Comparison
+
+    @Test func theSameVersionComparesTheWholeForm() throws {
+        let content = FormReviewContent.make(
+            response: makeAnswer(reviewedAnswers),
+            form: form, previous: (makeAnswer(earlierAnswers, reviewedAt: formsNow), form), words: reviewWords
+        )
+        let comparison = try #require(content.comparison)
+        #expect(comparison.coversWholeForm)
+        #expect(comparison.previousIsReviewed)
+        let total = try #require(comparison.indicators.first)
+        #expect(total.previousPoints == 2)
+        #expect(total.points == 7)
+        #expect(total.previousRange == "R1")
+        #expect(total.range == "R2")
+        #expect(total.wholeTotal == nil)
+    }
+
+    @Test func aNewerVersionComparesOnlyTheSharedQuestionsAndSaysTodaysTotal() throws {
+        let current = makeAnswer(reviewedAnswers + makeAnswers([(60, choices(61))]), version: 2)
+        let content = FormReviewContent.make(
+            response: current, form: makeSkinFormV2(), previous: (makeAnswer(earlierAnswers), form),
+            words: reviewWords
+        )
+        let comparison = try #require(content.comparison)
+        #expect(!comparison.coversWholeForm)
+        #expect(comparison.sharedCount == 5)
+        #expect(comparison.questionCount == 6)
+        #expect(comparison.version == 2)
+        #expect(comparison.indicators.first?.points == 7)
+        #expect(comparison.indicators.first?.wholeTotal == 9)
+        #expect(comparison.rows.map(\.before) == ["A bit tight", "Cheeks", "No", nil, nil])
+        #expect(comparison.rows.map(\.after) == ["Tight and flaky", "Forehead, Cheeks", "Yes", nil, nil])
+        #expect(comparison.rows.map(\.isSame) == [false, false, false, true, true])
+    }
+}

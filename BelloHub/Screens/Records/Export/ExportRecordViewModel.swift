@@ -137,7 +137,9 @@ final class ExportRecordViewModel {
                     repository: repository, formatters: formatters, needed: !content.healthForms.isEmpty
                 )
             )
-            let file = try await exporter.export(builder.document(for: content, photoData: images))
+            var document = builder.document(for: content, photoData: images)
+            document.sections += try await formAnswerSections(repository: repository, formatters: formatters)
+            let file = try await exporter.export(document)
             exportErrorMessage = nil
             phase = .ready(file)
         } catch ExportFailure.healthQuestions {
@@ -148,6 +150,30 @@ final class ExportRecordViewModel {
         } catch {
             exportErrorMessage = String(interface: LocalizedStringResource("exportRecord.error.export"))
         }
+    }
+
+    /// The answers to her own forms (FORMS-C, D133): questions and answers only, never her results or notes.
+    private func formAnswerSections(
+        repository: any ClientRecordRepository, formatters: Formatters
+    ) async throws -> [RecordExportDocument.Section] {
+        let responses = try await repository.formResponses(for: clientID)
+        guard !responses.isEmpty else { return [] }
+        let locale = displayLocale
+        let words = FormReviewContent.Words(
+            option: { FormsWording.optionText(id: $0, text: $1, locale: locale) },
+            number: { $0.formatted(.number.locale(locale)) },
+            rangeName: { FormsWording.rangeName($0, at: $1, locale: locale) }
+        )
+        return FormAnswersExport.sections(
+            responses, forms: try await repository.customForms(), words: words,
+            heading: { title, date in
+                let when = formatters.shortDate(date)
+                return resolve(LocalizedStringResource(
+                    "formReview.answeredBy", defaultValue: "\(title) · answered \(when)"
+                ))
+            },
+            noAnswer: resolve("formReview.noAnswer")
+        )
     }
 
     /// W62: the health questions could not be read. A copy she hands over (the client's right to her data) must be

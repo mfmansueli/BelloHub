@@ -12,6 +12,8 @@ extension View {
             switch route {
             case .history(let clientID): RecordHistoryView(clientID: clientID)
             case .visit(let recordID): VisitDetailView(recordID: recordID)
+            case .formResponse(let clientID, let responseID):
+                FormResponseReviewView(clientID: clientID, responseID: responseID)
             }
         }
     }
@@ -23,6 +25,8 @@ extension View {
             switch route {
             case .history(let clientID): RecordHistoryView(clientID: clientID)
             case .visit(let recordID): VisitDetailView(recordID: recordID)
+            case .formResponse(let clientID, let responseID):
+                FormResponseReviewView(clientID: clientID, responseID: responseID)
             }
         }
     }
