@@ -160,7 +160,7 @@
   ],
   [
    "syncNotice.iCloudFull",
-   "One-line amber banner at the top of Home (docs/13 flow 19, D102): her iCloud storage is full, so new changes are not reaching iCloud. Keep it short: one line at the default text size.",
+   "Her iCloud storage is full, so new changes are not reaching iCloud (docs/13 flow 19, D102). Shown as the accessibility value of her avatar on Home and as a tappable amber line in her profile card (Quick access sheet, More tab) that opens Privacy and security (HOME-2). Keep it short: one line at the default text size.",
    "iCloud is full: new changes stay on this iPhone",
    "iCloud cheio: as alterações novas ficam neste iPhone",
    "iCloud cheio: as alterações novas ficam neste iPhone",

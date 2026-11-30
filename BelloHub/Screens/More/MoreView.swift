@@ -57,15 +57,18 @@ struct MoreView: View {
     // MARK: - Sections
 
     /// Her photo is the circle itself (`EditablePhotoAvatar`, as in Quick access); the rest of the card opens her
-    /// account (7.1).
+    /// account (7.1). While iCloud is full, the same line as in Quick access opens Privacy and security (HOME-2).
     private var profileCard: some View {
         HeroCard {
-            HStack(spacing: Spacing.md) {
-                EditablePhotoAvatar(
-                    name: name, ownerID: profile.profile?.id, size: 64, identifier: "more.profileCard.photo",
-                    prefersFrontCamera: true
-                )
-                profileLink
+            VStack(alignment: .leading, spacing: Spacing.row) {
+                HStack(spacing: Spacing.md) {
+                    EditablePhotoAvatar(
+                        name: name, ownerID: profile.profile?.id, size: 64, identifier: "more.profileCard.photo",
+                        prefersFrontCamera: true
+                    )
+                    profileLink
+                }
+                ICloudFullLine(identifier: "more.profileCard.iCloudFull") { navigation.openMore([.privacy]) }
             }
         }
     }

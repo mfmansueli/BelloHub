@@ -1,0 +1,34 @@
+{
+ "languages": [
+  "en",
+  "pt-BR",
+  "pt-PT",
+  "es-MX",
+  "es",
+  "it",
+  "fr",
+  "de",
+  "tr",
+  "id",
+  "hi",
+  "ar"
+ ],
+ "strings": [
+  [
+   "syncNotice.iCloudFull.hint",
+   "VoiceOver hint of the amber iCloud-full line in her profile card (Quick access sheet and More tab, HOME-2): tapping it opens Privacy and security. Use the screen's title (privacy.title).",
+   "Opens Privacy and security.",
+   "Abre Privacidade e segurança.",
+   "Abre Privacidade e segurança.",
+   "Abre Privacidad y seguridad.",
+   "Abre Privacidad y seguridad.",
+   "Apre Privacy e sicurezza.",
+   "Ouvre Confidentialité et sécurité.",
+   "Öffnet Datenschutz und Sicherheit.",
+   "Gizlilik ve güvenlik ekranını açar.",
+   "Membuka Privasi dan keamanan.",
+   "निजता और सुरक्षा खोलता है।",
+   "يفتح شاشة «الخصوصية والأمان»."
+  ]
+ ]
+}

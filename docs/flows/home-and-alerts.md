@@ -25,13 +25,13 @@ Next step shown: the next visit card (Before you start / Open / Running late); w
 Taps from Home: 0.
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| New appointment | 3.1 (`HomeContentView.swift:72`) | yes | ✅ | daily-work.md 3.1 |
-| Register visit | client picker → visit form (`:78`) | yes | 🔧 49baca1 | The hero glow no longer takes the taps |
+| New appointment | 3.1 (`HomeContentView` `shortcuts`) | yes | 🔧 HOME-2 | daily-work.md 3.1; a primary tile under the next visit, beside Register visit (D123) |
+| Register visit | client picker → visit form (`shortcuts`) | yes | 🔧 HOME-2 | The hero glow no longer takes the taps (49baca1); a secondary tile beside New appointment (D123) |
 | New clients waiting card (D61, w5-waiting): See plans / See requests / Not now | Plan sheet / the one request (2.10) or Alerts / away until a new held request | yes | 🔧 w5-waiting | All free registrations used and no plan: "2 new clients want to book", "R$ 240 in visits waiting for your approval" (`HeldNewClients`, never a name), in the place of the used-up card |
-| Avatar | Quick access sheet: profile, booking-link card (Copy, Share, Go online, Choose an address), 8 settings rows, Lock now, All settings | yes | ✅ | While the page is not live, the Home card "Put my page online" leads there too (HOME-01, dddcdb95) |
-| Sync banner | what has not reached the server | informs | 🔧 4abd555 | |
+| Avatar | Quick access sheet: profile (with the iCloud-full line that opens Privacy and security while iCloud is full, D123), booking-link card (Copy, Share, Go online, Choose an address), 8 settings rows, Lock now, All settings | yes | ✅ | While the page is not live, the Home card "Put my page online" leads there too (HOME-01, dddcdb95) |
+| Sync banner | what has not reached the server | informs | 🔧 4abd555 | Server lines only; iCloud full is the avatar's amber badge (HOME-2, D123) |
 | Time-zone notice | use the phone zone / keep / Language and region | yes | ✅ | 🔧 a13554ed: Language and region opens on the More stack, one Back path (HOME-09) |
-| Next visit card | Before you start / Appointment / Running late | yes | ✅ | daily-work.md 3.2 |
+| Next visit card | Before you start / Appointment / Running late | yes | 🔧 HOME-2 | daily-work.md 3.2; leads Home, its two actions are tiles in one row (D123) |
 | Clear day: "Your day is clear / New bookings will show up here." | the "Put my page online" card above it while the page is not live; nothing once live | partly | 🟡 | HOME-01 (HOME-INBOX-18): 🔧 dddcdb95 did "Put my page online" (opens Booking page); left: "Share your link" on a clear day once live |
 | Today: booking requests | one request opens itself, several switch to Alerts | yes | 🔧 a13554ed | HOME-09 |
 | Today: reminders / unfinished visits | 2.7 on its filter | yes | ✅ | |

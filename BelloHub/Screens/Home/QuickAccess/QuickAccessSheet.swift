@@ -43,9 +43,7 @@ struct QuickAccessSheet: View {
                     closeIdentifier: "home.quickAccess.closeButton", onClose: { dismiss() }
                 )
                 VStack(alignment: .leading, spacing: Spacing.lg) {
-                    VStack(spacing: Spacing.sm) {
-                        profileCard
-                    }
+                    profileCard
                     linkCard
                     section("more.section.business", items: QuickAccessItem.business)
                     section("more.section.preferences", items: QuickAccessItem.preferences)
@@ -70,8 +68,19 @@ struct QuickAccessSheet: View {
 
     // MARK: - Parts
 
-    /// Her photo is the circle itself (owner, 2026-11-28): a tap opens the photo menu; the rest opens Account.
+    /// Her photo is the circle itself (owner, 2026-11-28): a tap opens the photo menu; the rest opens Account. While
+    /// iCloud is full, the line under her name says so and opens Privacy and security (HOME-2).
     private var profileCard: some View {
+        VStack(alignment: .leading, spacing: Spacing.row) {
+            profileRow
+            ICloudFullLine(identifier: "home.quickAccess.iCloudFull") { open([.privacy]) }
+        }
+        .padding(Spacing.md)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .belloCard()
+    }
+
+    private var profileRow: some View {
         HStack(spacing: Spacing.md) {
             avatarMenu
             Button { open([.account]) } label: {
@@ -97,9 +106,6 @@ struct QuickAccessSheet: View {
             .accessibilityElement(children: .combine)
             .accessibilityIdentifier("home.quickAccess.profile")
         }
-        .padding(Spacing.md)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .belloCard()
     }
 
     private var avatarMenu: some View {
