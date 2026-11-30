@@ -30,8 +30,8 @@ struct AppointmentLastVisitSection: View {
                     .foregroundStyle(Palette.ink)
                     .accessibilityAddTraits(.isHeader)
                 if let visit {
-                    VisitTimelineCard(visit: visit, formatters: formatters, now: now, loadThumbnail: loadThumbnail,
-                                      onOpen: { onOpen(visit) })
+                    VisitTimelineCard(visit: visit, formatters: formatters, now: now, showsSummary: details.isEmpty,
+                                      loadThumbnail: loadThumbnail, onOpen: { onOpen(visit) })
                     if !details.isEmpty { detailList }
                 } else if let lastBooking {
                     bookingLine(lastBooking)
