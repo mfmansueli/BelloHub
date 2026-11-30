@@ -30,6 +30,8 @@ final class ClientProfileViewModel {
     private(set) var callFailed = false
     /// Her answer to a client field could not be kept: the screen says so.
     private(set) var fieldSaveFailed = false
+    /// The answers this client sent to her own forms, newest first (FORMS-C).
+    private(set) var formResponses: [FormResponse] = []
 
     private let vault: VaultService
     private let profile: ProfileService
@@ -126,7 +128,9 @@ final class ClientProfileViewModel {
 
     /// What arrived and she has not looked at yet, newest first ("Para ver").
     func news(messages: [MailboxMessage], imports: [HealthFormImport]) -> [ClientNewsItem] {
-        ClientNews.items(clientID: clientID, messages: messages, imports: imports)
+        ClientNews.items(
+            clientID: clientID, messages: messages, imports: imports, answers: ClientFormAnswers.news(formResponses)
+        )
     }
 
     /// The single History: every line, from the vault and from what is waiting in the mailbox.
@@ -139,16 +143,9 @@ final class ClientProfileViewModel {
             timeline: timeline, checkins: snapshot?.checkins ?? [], waitingCheckins: waitingCheckins(in: messages),
             forms: snapshot?.forms ?? [], newFormIDs: Set(own.map(\.formID)),
             formArrivals: Dictionary(own.map { ($0.formID, $0.at) }, uniquingKeysWith: { first, _ in first }),
-            answers: answers, links: links
+            answers: answers, newAnswerIDs: newAnswerIDs, links: links
         ))
-    }
-
-    /// "What changed in your records": her own fields, first answer against the latest.
-    var changes: [RecordChange] {
-        RecordChanges.changes(visits: timeline.visits)
-    }
-
-    /// Her client fields on this record ("O que lembrar"), with this client's answers.
+    }    /// Her client fields on this record ("O que lembrar"), with this client's answers.
     var fieldRows: [ClientFieldRows.Row] {
         guard let client = snapshot?.client else { return [] }
         return ClientFieldRows.rows(client: client, template: profile.template, professions: professions)
@@ -223,6 +220,7 @@ final class ClientProfileViewModel {
         listeners.cancelAll()
         snapshot = nil
         timeline = .empty
+        formResponses = []
         showsNewFirst = false
         thumbnails = [:]
         fullImages = PhotoMemoryCache()
@@ -296,6 +294,8 @@ final class ClientProfileViewModel {
             )
             let moment = now()
             snapshot = ClientProfileBuilder.make(input, now: moment, calendar: calendar)
+            // A failure to read her forms' answers must not blank the record: it shows the rest.
+            formResponses = (try? await repository.formResponses(for: clientID)) ?? formResponses
             timeline = ClientTimelineBuilder.make(
                 try await timelineInput(repository, records: records, appointments: appointments), now: moment,
                 list: formatters.list

@@ -1,0 +1,59 @@
+//
+//  FormReviewSnapshotTests.swift
+//  BelloHubTests
+//
+
+@testable import BelloHub
+import SwiftUI
+import Testing
+
+/// The answer review's cards (FORMS-C, D133) in every snapshot cell (ComponentSnapshot): the result by her rules with
+/// her range text and the answers that counted, the comparison with the previous answer on part of the form, and the
+/// questions and answers, with long words and long answers.
+@MainActor
+@Suite("Form review snapshots")
+struct FormReviewSnapshotTests {
+    private static func longForm() -> CustomForm {
+        var ranges = makeRanges([0, 4, 8])
+        ranges[1].name = "Skin asking for hydration"
+        ranges[1].note = "Start with a facial hydration at the next visit and check the cheeks again."
+        var form = makeSkinFormV2()
+        form.indicators = [FormIndicator(id: totalID, name: "Total", ranges: ranges)]
+        form.questions[0].text = "How has your skin felt during the day since the last session?"
+        return form
+    }
+
+    private static var content: FormReviewContent {
+        let current = makeAnswer(
+            reviewedAnswers + makeAnswers([(40, .text("Started a vitamin C serum every morning")), (60, choices(61))]),
+            version: 2
+        )
+        var older = longForm()
+        older.version = 1
+        older.questions.removeLast()
+        return FormReviewContent.make(
+            response: current, form: longForm(), previous: (makeAnswer(earlierAnswers), older), words: reviewWords
+        )
+    }
+
+    @Test("The result, the comparison and the answers fit in every language, theme, text size and width")
+    func cards() async {
+        let content = Self.content
+        await ComponentSnapshot("FormReviewCards")
+            .state("result with her text") { _ in
+                FormResultCard(result: content.results[0], showsName: false)
+            }
+            .state("comparison, part of the form") { _ in
+                if let comparison = content.comparison {
+                    FormComparisonCard(
+                        comparison: comparison, showsIndicatorNames: false,
+                        formatters: Formatters(locale: Locale(identifier: "en"), timeZone: .gmt, currencyCode: "USD")
+                    )
+                }
+            }
+            .state("questions and answers") { _ in
+                FormAnswersCard(rows: Array(content.answers.prefix(4)))
+            }
+            .sweep()
+    }
+}

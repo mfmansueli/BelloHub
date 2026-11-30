@@ -12,6 +12,8 @@ enum RecordRoute: Hashable, Sendable {
     case history(clientID: UUID)
     /// One visit's full details: everything its record says, its photos, incidents, documents and change history.
     case visit(recordID: UUID)
+    /// The review of one answer to one of her forms (FORMS-C, D133).
+    case formResponse(clientID: UUID, responseID: UUID)
 }
 
 /// The record's sheets.

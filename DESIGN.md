@@ -647,6 +647,7 @@ card. Identifiers `home.pageOffline`, `home.pageOffline.button`.
 | 2.10 BookingRequest, 2.11 RescheduleRequest, 2.9 Waitlist (pushed, `AgendaRoute.bookingRequest` / `.rescheduleRequest` / `.waitlist`) | `Screens/Inbox/` (`RequestSummaryCard`, `RequestAnswerBar`, `RequestOutcomeNotice`, `WaitlistPersonRow`) | one per screen over `BookingSyncService` (`InboxRequestPhase`, `RescheduleTiming` pure; `WaitlistBoard` in `Models/Inbox`) | `bookingRequest.*`, `rescheduleRequest.*` (`.client`, `.note`, `.time` / `.current` / `.requested`, `.reason`, `.unverified`, `.resetCountToggle`, `.acceptButton`, `.declineButton`, `.declineConfirmButton`, `.declineSuggestButton`, `.outcome`, `.next.openVisit`, `.next.message`, `.reason.planNeeded`, `.historyButton`, `.timing`, `.slotTaken`, `.missing`), `waitlist.*` (`.openTime`, `.person.<id>`, `.offer.<id>`, `.offerAllButton`, `.slotTaken`, `.empty`, `.error`) |
 | 5.1 to 5.9 Visit form (`fullScreenCover`, own stack: the one-screen form with drafts at the root; Listening, Organizing, Review, Camera, Saved and the record pushed on it) | `Screens/Treatment/` (`Steps/VisitFormStepView`, `Form/VisitDetailsCard`, `Form/VisitPhotosSection`, `Form/VisitAutosaveStatus`, `Form/VisitNextSessionPicker`, `Steps/SavedStepView`) | `TreatmentFlowViewModel` (+ draft, photos, options, review, voice; `TreatmentRecordBuilder`, `TreatmentDraftLoader`, `VisitFormSections` pure); voice and AI behind `VoiceCapturing` / `RecordStructuring` (unavailable stubs in v1, D53) | `treatmentFlow.*`, `visitForm.*` |
 | 4.7 RecordHistory (pushed, `RecordRoute.history`), 4.9 Incident and 4.10 ExportRecord (sheets, `RecordSheet`) | `Screens/Records/` | history, incident and export view models | `recordHistory.*`, `incident.*`, `exportRecord.*` |
+| 4.11 Answer review (pushed, `RecordRoute.formResponse`, FORMS-C, D133) + Update field sheet (KIT-1 `ChangeConfirmSheet`) | `Screens/Forms/Review/` (`Cards/FormResultCard`, `FormComparisonCard`, `FormAnswersCard`, `Sheets/FormFieldUpdateSheet`) | `FormResponseReviewViewModel`, `FormReviewContent` (pure), `FormReviewRules` (Models) | `formReview.*` |
 | 7.5 AISettings | `Screens/AISettings/` | one screen | `aiSettings.*` (no More row in v1, D83; DEBUG `-uiRoute aiSettings`) |
 | 7.1 Account (+ Delete account sheet) | `Screens/Account/` | `AccountViewModel` (the sheet runs on it; `AccountDeletionFlow`, `AccountRules` pure) | `account.*` (`account.signOutButton`, `account.languageRegionRow`, `account.nameField`) |
 | 7.2 LanguageRegion | `Screens/LanguageRegion/` (`RegionSection`, `BusinessLanguageSection`, `PageLanguagesSection`, `CurrencySection`, `TimeZoneSection`, `WeekClockCard`; choice rows push lists, D108) | `LanguageRegionViewModel` (`LanguageRegionRules`, `LanguageRegionDraft`) | `languageRegion.*` |
@@ -1506,6 +1507,31 @@ Built from the approved clients prototype (`design/prototype/clientes-2026-11`, 
   the review line), Consents (+ Add consent), Patch tests (+ Record patch test), Photos and export.
 - **Clients list:** "To review N" chip first while anyone has news (footnote under the list when on); the row's word
   says what arrived (coral dot, `roseDeepText`).
+
+### Answer review (FORMS-C, 2026-11-30, D133)
+
+From the prototype's "Resposta" and "Atualizar campo" (legend 3). Pushed, title "Answer", one primary at the bottom
+(`sheetPrimaryAction`): "Finish review" while new, "Save note" once reviewed (with a toast; the screen goes back).
+
+- **Header:** "<client> · answered today, 18:47" (meta, ink2), the form's title (`Typography.title`), chips To review
+  (attention) or Reviewed (completed) and "Version N" (place), "Saved with the questions of version N." (footnote).
+- **Result by your rules** (points forms only): lock footnote "Your own ranges, not a diagnosis. Only you see this.";
+  one card per indicator (`FormResultCard`): the indicator's name when there are several, "Result: <her range> · 7 of
+  12 points" (subtitle serif), her text for the range on `sunken`, a `ProgressView` in `action` whatever the range
+  (no color for good or bad), "Your ranges: …", a hairline, "Answers that counted" with "+N" in `roseText`.
+- **Compare with the previous answer** (`FormComparisonCard`): the previous answer's date and version with Reviewed,
+  "Counting only the N of M questions in both versions." when partial, a card per indicator "3 → 6 points" and her
+  range names then → now (← in Arabic), today's total when a newer version added questions, then each shared
+  question "before → now" (semibold) or "Same: …".
+- **Questions and answers** (`FormAnswersCard`): numbered, "(optional)" where she did not require it, "No answer" in
+  ink2.
+- **Your note:** `BelloNoteField` (sensitive), sealed with the answer.
+- **After the review:** two `ChoiceCard`s (Keep in history only / Update a record field); the second shows "Choose a
+  field and check it" (secondary), which opens the Update field sheet: chips of her client fields (`ChoiceChips`),
+  the visit form's control for the field (`TreatmentFieldInput`), before → after, "Where it came from" (the client's
+  answers), primary "Update <field>". Each update leaves an info notice "<field> updated: from … to …".
+- **States:** skeletons while loading; `ErrorNotice` with Try again when the answer or its version cannot be read;
+  a save failure is an alert that keeps what she wrote.
 
 ### Client record and agenda (2026-10-12, `docs/agent-notes/client-records.md`)
 

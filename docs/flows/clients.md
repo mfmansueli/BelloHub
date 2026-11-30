@@ -65,7 +65,8 @@ Every function of the prototype's coverage table and of this inventory is kept; 
 | Paper health form and review period | refined | Consents (paper health form kind) and the review line |
 | Health form answers (minor, who answered) | kept | Health screen, opened from a form row or line |
 | New: "Para ver" | new | `ClientNewsLine` (`ClientNews`) |
-| New: check-ins, answers, links in History | new | `RecordTimelineBuilder` (answers and links filled by FORMS-C / FORMS-B) |
+| New: check-ins, answers, links in History | new | `RecordTimelineBuilder`; answers, waiting links and new answers from `ClientFormAnswers` (FORMS-C, D133) |
+| New: answer review (Para ver, History, Documents, the link chip) | new | `FormResponseReviewView` (`RecordRoute.formResponse`): result by her rules, comparison, note, Keep in history / Update a field (D133) |
 | New: What changed in your records | new | `RecordChangesCard` (`RecordChanges`) |
 | New: client fields (MORE-1, D130) | new | Information › What to remember, `ClientFieldFillSheet`; marked ones feed Important to know |
 | Clients: To review N, row words for what arrived | new | `ClientListFilter.toReview`, `ClientRow` |
