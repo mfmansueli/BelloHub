@@ -45,7 +45,7 @@ final class ClientRecordUITests: XCTestCase {
         record.tap()
         XCTAssertTrue(app.buttons["patch.saveButton"].waitToExist(timeout: 15))
         app.typeIntoField("Calming serum", identifier: "patch.productField")
-        app.selectChip("patch.result.noReaction")
+        app.selectChip("patch.result.mildReaction")
         app.tapButton("patch.saveButton")
         XCTAssertTrue(app.element("patch.saveButton").waitToVanish(timeout: 10))
         let saved = app.element(withPrefix: "clientRecord.documents.patchTest.")
