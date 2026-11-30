@@ -59,7 +59,7 @@ struct IntegrationsContentView: View {
         switch viewModel.summary.appleCalendar {
         case .deniedInSettings:
             Button(action: viewModel.openSettings) {
-                MoreRow(
+                SettingsRow(
                     icon: .calendar, tint: .sage, title: Text("integrations.apple"),
                     subtitle: Text("integrations.apple.denied"), showsChevron: true
                 )
@@ -67,7 +67,7 @@ struct IntegrationsContentView: View {
             .accessibilityIdentifier("integrations.appleSettingsButton")
         default:
             HStack(spacing: Spacing.row) {
-                MoreRow(
+                SettingsRow(
                     icon: .calendar, tint: .sage, title: Text("integrations.apple"),
                     subtitle: Text(viewModel.appleCalendarOn ? "integrations.apple.on" : "integrations.apple.subtitle")
                 )
@@ -86,7 +86,7 @@ struct IntegrationsContentView: View {
     private var messaging: some View {
         SettingsSection(title: "integrations.section.messaging") {
             ListCard(dividerInset: 72) {
-                MoreRow(
+                SettingsRow(
                     icon: .chat, tint: .sage, title: Text("integrations.whatsapp"),
                     subtitle: Text(viewModel.summary.whatsApp == .connected
                                    ? "integrations.whatsapp.subtitle" : "integrations.whatsapp.messages")
@@ -94,7 +94,7 @@ struct IntegrationsContentView: View {
                 .accessibilityIdentifier("integrations.whatsappRow")
                 // Straight to the Instagram bio text and its Copy button (SET-19), not the booking page above it.
                 NavigationLink(value: MoreRoute.shareLink) {
-                    MoreRow(
+                    SettingsRow(
                         icon: .link, tint: .rose, title: Text("integrations.instagram"),
                         subtitle: Text("integrations.instagram.subtitle"), showsChevron: true
                     )
@@ -109,7 +109,7 @@ struct IntegrationsContentView: View {
         SettingsSection(title: "integrations.section.clients") {
             ListCard(dividerInset: 72) {
                 Button { viewModel.presentImport(true) } label: {
-                    MoreRow(
+                    SettingsRow(
                         icon: .userPlus, tint: .peach, title: Text("integrations.import"),
                         subtitle: Text("integrations.import.subtitle"), showsChevron: true
                     )

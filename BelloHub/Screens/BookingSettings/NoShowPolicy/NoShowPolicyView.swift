@@ -202,7 +202,7 @@ struct NoShowPolicyView: View {
             NavigationLink {
                 QuickRepliesView()
             } label: {
-                MoreRow(
+                SettingsRow(
                     icon: .chat, tint: .sage, title: Text("noShowPolicy.messages.title"),
                     subtitle: Text("noShowPolicy.messages.subtitle"), showsChevron: true
                 )

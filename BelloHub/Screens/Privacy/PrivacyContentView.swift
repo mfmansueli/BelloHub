@@ -82,17 +82,17 @@ struct PrivacyContentView: View {
 
     private var whereCard: some View {
         ListCard(dividerInset: 72) {
-            MoreRow(icon: .phone, tint: .sage, title: Text("privacy.where.phone"),
+            SettingsRow(icon: .phone, tint: .sage, title: Text("privacy.where.phone"),
                     subtitle: Text("privacy.where.phone.subtitle"))
-            MoreRow(icon: .cloud, tint: .peach, title: Text("privacy.where.icloud"),
+            SettingsRow(icon: .cloud, tint: .peach, title: Text("privacy.where.icloud"),
                     subtitle: Text(iCloudLine))
                 .accessibilityIdentifier("privacy.icloudRow")
-            MoreRow(icon: .globe, tint: .rose, title: Text("privacy.where.servers"),
+            SettingsRow(icon: .globe, tint: .rose, title: Text("privacy.where.servers"),
                     subtitle: Text("privacy.where.servers.subtitle"))
-            MoreRow(icon: .shield, tint: .sage, title: Text("privacy.where.analytics"),
+            SettingsRow(icon: .shield, tint: .sage, title: Text("privacy.where.analytics"),
                     subtitle: Text("privacy.where.analytics.subtitle"))
             if let inboxKeyID {
-                MoreRow(icon: .lock, tint: .neutral, title: Text("privacy.inboxKey.title"),
+                SettingsRow(icon: .lock, tint: .neutral, title: Text("privacy.inboxKey.title"),
                         subtitle: Text(inboxKeyLine(inboxKeyID)))
                     .accessibilityIdentifier("privacy.inboxKeyRow")
             }
@@ -142,7 +142,7 @@ struct PrivacyContentView: View {
     private var photosAndNames: some View {
         SettingsSection(title: "privacy.section.photosAndNames") {
             ListCard(dividerInset: 72) {
-                MoreRow(icon: .camera, tint: .peach, title: Text("privacy.photos"),
+                SettingsRow(icon: .camera, tint: .peach, title: Text("privacy.photos"),
                         subtitle: Text("privacy.photos.subtitle"))
                 ToggleRow(
                     title: String(interface: LocalizedStringResource("privacy.hideNames")),
@@ -159,18 +159,18 @@ struct PrivacyContentView: View {
             VStack(alignment: .leading, spacing: Spacing.row) {
                 ListCard(dividerInset: 72) {
                     NavigationLink(value: MoreRoute.exportAll) {
-                        MoreRow(icon: .download, tint: .sage, title: Text("privacy.exportAll"),
+                        SettingsRow(icon: .download, tint: .sage, title: Text("privacy.exportAll"),
                                 subtitle: Text("privacy.exportAll.subtitle"), showsChevron: true)
                     }
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("privacy.exportAllRow")
                     Button { picksClient = true } label: {
-                        MoreRow(icon: .user, tint: .neutral, title: Text("privacy.perClient"), showsChevron: true)
+                        SettingsRow(icon: .user, tint: .neutral, title: Text("privacy.perClient"), showsChevron: true)
                     }
                     .buttonStyle(.plain)
                     .disabled(navigation == nil)
                     .accessibilityIdentifier("privacy.perClientRow")
-                    MoreRow(icon: .clock, tint: .neutral, title: Text("privacy.retention"),
+                    SettingsRow(icon: .clock, tint: .neutral, title: Text("privacy.retention"),
                             subtitle: Text("privacy.retention.subtitle"))
                 }
                 Text("privacy.clientData.note").font(Typography.footnote).foregroundStyle(Palette.ink2)
@@ -190,7 +190,7 @@ struct PrivacyContentView: View {
                 ListCard(dividerInset: 72) {
                     ForEach(LegalNotice.offered(in: viewModel.localization)) { notice in
                         Button { viewModel.open(notice) } label: {
-                            MoreRow(icon: .document, tint: .neutral, title: Text(notice.title), showsChevron: true)
+                            SettingsRow(icon: .document, tint: .neutral, title: Text(notice.title), showsChevron: true)
                         }
                         .accessibilityIdentifier("privacy.legal.\(notice.rawValue)")
                     }

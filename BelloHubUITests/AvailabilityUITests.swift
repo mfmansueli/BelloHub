@@ -18,7 +18,7 @@ final class AvailabilityUITests: XCTestCase {
         let app = XCUIApplication.launchedForUITests(
             arguments: ["-uiSeed", "onboarded", "-uiCalendar", "-uiCalendarVisits"]
         )
-        app.openMoreRow("more.availabilityRow")
+        app.openSettingsRow("more.availabilityRow")
         let weekday = Self.tomorrowWeekday()
         let toggle = app.switches["availability.dayToggle.\(weekday)"]
         XCTAssertTrue(app.scrollUntilExists(toggle), "tomorrow's weekday")

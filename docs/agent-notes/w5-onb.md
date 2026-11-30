@@ -5,7 +5,7 @@ confirmation already says how many free registrations are left after checking wh
 `ImportPlanSummary`).
 
 ## What changed
-- **Components (DesignSystem):** `IconTile` (one tile everywhere; `MoreRow`, Quick access, Services, Team, Products,
+- **Components (DesignSystem):** `IconTile` (one tile everywhere; `SettingsRow`, Quick access, Services, Team, Products,
   quick replies, Home cards migrated), `ChoiceCard` with leading icon tile, trailing detail and a `.tile` layout
   (`WordFitLayout`; tiles take their grid row's height), `ChecklistRow`; `Icon` cases for the modes and professions.
 - **Shared screens:** `PhoneNumberField` + `CallingCodeMenu`, `RegionChoiceRow`, `WorkplaceModeCards`,

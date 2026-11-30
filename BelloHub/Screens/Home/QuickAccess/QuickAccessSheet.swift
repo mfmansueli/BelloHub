@@ -143,7 +143,7 @@ struct QuickAccessSheet: View {
             ListCard(dividerInset: 72) {
                 ForEach(items) { item in
                     Button { open(item.path) } label: {
-                        MoreRow(
+                        SettingsRow(
                             icon: icon(of: item), tint: tint(of: item), title: Text(title(of: item)),
                             subtitle: subtitle(of: item), showsChevron: true
                         )
@@ -161,12 +161,12 @@ struct QuickAccessSheet: View {
                 dismiss()
                 lock.lockNow()
             } label: {
-                MoreRow(icon: .lock, tint: .neutral, title: Text("more.lockNow"))
+                SettingsRow(icon: .lock, tint: .neutral, title: Text("more.lockNow"))
             }
             .buttonStyle(.plain)
             .accessibilityIdentifier("home.quickAccess.lockNow")
             Button { open([]) } label: {
-                MoreRow(icon: .sliders, tint: .neutral, title: Text("quickAccess.allSettings"), showsChevron: true)
+                SettingsRow(icon: .sliders, tint: .neutral, title: Text("quickAccess.allSettings"), showsChevron: true)
             }
             .buttonStyle(.plain)
             .accessibilityIdentifier("home.quickAccess.allSettings")

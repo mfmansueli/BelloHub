@@ -17,7 +17,7 @@ final class PublishUITests: XCTestCase {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiOnline", "fake"])
 
         // Before an address, nothing is online and the More row says so.
-        app.openMoreRow("more.bookingPageRow")
+        app.openSettingsRow("more.bookingPageRow")
         XCTAssertTrue(app.element("bookingSettings.notOnline").waitToExist(timeout: 8))
         XCTAssertFalse(app.buttons["bookingSettings.goOnlineButton"].exists, "no address, nothing to publish")
         XCTAssertFalse(app.buttons["bookingSettings.stopButton"].exists)
@@ -62,7 +62,7 @@ final class PublishUITests: XCTestCase {
     /// Home offer's words, so the first booking request does not arrive without a sound. Never before.
     func testGoingOnlineOffersNotifications() {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiOnline", "fake"])
-        app.openMoreRow("more.bookingPageRow")
+        app.openSettingsRow("more.bookingPageRow")
         XCTAssertTrue(app.element("bookingSettings.notOnline").waitToExist(timeout: 8))
         XCTAssertFalse(app.element("bookingSettings.notificationOffer").exists, "offered before the page is online")
         app.tapButton("bookingSettings.chooseAddressButton")
@@ -83,7 +83,7 @@ final class PublishUITests: XCTestCase {
     /// SET-05: once the page is online, a new address asks first and says the old links keep working for a while.
     func testChangingTheAddressWhileOnlineWarnsFirst() {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiOnline", "fake"])
-        app.openMoreRow("more.bookingPageRow")
+        app.openSettingsRow("more.bookingPageRow")
         app.tapButton("bookingSettings.chooseAddressButton")
         app.tapButton("shareLink.suggestion.maria-silva")
         let save = app.buttons["shareLink.saveAddressButton"]
@@ -104,7 +104,7 @@ final class PublishUITests: XCTestCase {
 
     func testWithoutAServerThePageStaysAPreview() {
         let app = XCUIApplication.launchedOnBookingSetup()
-        app.openMoreRow("more.bookingPageRow")
+        app.openSettingsRow("more.bookingPageRow")
         XCTAssertTrue(app.element("bookingSettings.notOnline").waitToExist(timeout: 8))
         app.tapButton("bookingSettings.chooseAddressButton")
         app.tapButton("shareLink.suggestion.maria-silva")
@@ -121,7 +121,7 @@ final class PublishUITests: XCTestCase {
     /// Every readiness row opens what fixes it (SET-03): services and hours, before the page is online.
     func testReadinessRowsOpenWhatFixesThem() {
         let app = XCUIApplication.launchedOnBookingSetup()
-        app.openMoreRow("more.bookingPageRow")
+        app.openSettingsRow("more.bookingPageRow")
         XCTAssertTrue(app.scrollUntilExists(app.buttons["bookingSettings.requirements.servicesRow"]))
         app.tapButton("bookingSettings.requirements.servicesRow")
         XCTAssertTrue(app.buttons["services.addButton"].waitToExist(timeout: 5))
@@ -140,7 +140,7 @@ final class PublishUITests: XCTestCase {
         let app = XCUIApplication.launchedForUITests(
             locale: "en", arguments: ["-uiSeed", "onboarded", "-uiOnline", "fake"]
         )
-        app.openMoreRow("more.bookingPageRow")
+        app.openSettingsRow("more.bookingPageRow")
         let section = app.element("bookingSettings.requirementsSection")
         XCTAssertTrue(app.scrollUntilExists(section), "no Before going online section")
         let link = app.buttons["bookingSettings.requirements.linkRow"]
