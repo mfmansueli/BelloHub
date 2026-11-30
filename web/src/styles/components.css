@@ -86,12 +86,13 @@ summary { min-block-size: 44px; padding-block: 11px; box-sizing: border-box; cur
    fainter), the icon carries the tone. Level 3, the card: a tinted box only for what blocks or is risky, as small as
    the line's type (the title no longer grows to callout size). */
 .status-line { display: flex; gap: 8px; align-items: flex-start; color: var(--ink-2); font-size: var(--fs-meta); line-height: 1.45; }
-.status-line .icon { inline-size: 18px; block-size: 18px; margin-block-start: 1px; }
+/* The icon follows the text size (em), so at 200 % text it does not shrink beside the words. */
+.status-line .icon { inline-size: 1.2em; block-size: 1.2em; margin-block-start: 0.1em; }
 .status-line .strong { display: block; color: var(--ink); }
 .status-line-success .icon { color: var(--sage-text); }
 .status-line-warning .icon { color: var(--amber-text); }
 .notice { display: flex; gap: 10px; align-items: flex-start; border-radius: var(--radius-tile); padding: 12px 14px; font-size: var(--fs-meta); line-height: 1.45; }
-.notice .icon { inline-size: 18px; block-size: 18px; margin-block-start: 1px; }
+.notice .icon { inline-size: 1.2em; block-size: 1.2em; margin-block-start: 0.1em; }
 .notice .strong { display: block; }
 .notice-warning { background: var(--amber-bg); color: var(--amber-text); }
 .notice-safety { background: var(--coral-bg); color: var(--coral-text); }

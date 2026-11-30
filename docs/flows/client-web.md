@@ -66,7 +66,7 @@ Taps from her page / her link: 0 / -
 | Cancellations and changes (rule list) | read only | yes | ✅ | |
 | "Already booked? Find my appointment" (`:138`) | Bk-11 | yes | ✅ | |
 | Notice / legal (`:144`, sheet `:165`) | sheet | yes | ✅ | |
-States: loading - skeleton ✅ · not found - "We could not find this page" ✅ · load failed - Retry ✅ · paused - notice with the return date and the WhatsApp bar or the calm no-number line (🔧 5f9e935) ✅ · first visit needs approval - "New here? {name} confirms your first booking personally" ✅ · zero services - "{name} has no services to book online yet" and no Book bar (WEB-19, 🔧 dba8b44a) ✅.
+States: loading - skeleton ✅ · not found - "We could not find this page" ✅ · load failed - Retry ✅ · paused - notice with the return date and the WhatsApp bar or the calm no-number line (🔧 5f9e935) ✅ · first visit needs approval - "New here? {name} confirms your first booking personally" (a level 1 line, hidden while a pause shows, D125) ✅ · one notice under her name (paused, then paused for this client, then approval; D125) ✅ · zero services - "{name} has no services to book online yet" and no Book bar (WEB-19, 🔧 dba8b44a) ✅.
 Friction: none on the main path.
 Copy issues: `bk1.paused.back` / `bk1.paused.unsure` promise "Send a message" with no way to send one.
 
@@ -202,7 +202,7 @@ Taps from her link: 0
 | "Questions for {name}?" | `wa.me` | yes | ✅ | The app publishes "WhatsApp for clients" (WEB-01, 🔧 1a7e0100); hidden only when she gave no number |
 | "Your information" (`:443-447`) | Cl-7 | yes | ✅ | |
 | "Forget this device" (`:464-493`) | local + server forget | yes | ✅ | |
-States: confirmed / waiting / change requested / completed / cancelled / declined / missed chips (`:51-68`) ✅ · a completed or missed visit hides Reschedule and Cancel (🔧 51dd3d9, `active` at `:102`) ✅ · completed or missed: "Book again" (WEB-06, 🔧 9d72f9f8) ✅ · a declined reschedule request: Bk-9 says so (`bk9.declinedMove`) and the client gets the `rescheduleDeclined` e-mail (WEB-07, 🔧 daa7f55) ✅ · errors after a stale view (`notAllowed`) reload the booking (WEB-18, 🔧 c18d934f) ✅ · expired / unknown token → Expired page.
+States: confirmed / waiting / change requested / completed / cancelled / declined / missed chips (`:51-68`) ✅ · a completed or missed visit hides Reschedule and Cancel (🔧 51dd3d9, `active` at `:102`) ✅ · completed or missed: "Book again" (WEB-06, 🔧 9d72f9f8) ✅ · a declined reschedule request: Bk-9 says so (`bk9.declinedMove`) and the client gets the `rescheduleDeclined` e-mail (WEB-07, 🔧 daa7f55) ✅ · errors after a stale view (`notAllowed`) reload the booking (WEB-18, 🔧 c18d934f) ✅ · expired / unknown token → Expired page. · one notice under the title (changed, then the asked move, then the declined one), the rest as level 1 lines (D125) ✅
 Friction: the attend card is the heaviest block on the page for a one-tap answer.
 Copy issues: none left. `bk9.attend.confirmPhone` reads "Confirm WhatsApp number" like Bk-5 (WEB-20, 🔧 d663bde4); `bk10.sentText` says the answer comes by e-mail (WEB-08, 🔧 daa7f55).
 
@@ -269,7 +269,7 @@ Next step shown: "Submit to {name}" (`:146`) - ✅
 | Submit | sealed → "Thank you" + "Back to my appointment" (`:79-91`) | yes | ✅ | |
 | Already sent in 12 months (`:93-107`) | "Back" / "Send it again" | yes | ✅ | |
 | Closed (`:71-77`) | "Back to my appointment" | yes | ✅ | |
-States: sealing ✅ · send failed - "Your answers are still here: try again" ✅ · key rotated: the page reads her current key and seals the same answers again; only a key that still fails shows "Please message {name}" with the WhatsApp button or the calm no-number line (WEB-09, 🔧 a5d844ca) ✅ · leaving the page loses the answers (deliberate: nothing is stored) ✅.
+States: sealing ✅ · send failed - "Your answers are still here: try again" as the title of the one error card (D125) ✅ · key rotated: the page reads her current key and seals the same answers again; only a key that still fails shows "Please message {name}" with the WhatsApp button or the calm no-number line (WEB-09, 🔧 a5d844ca) ✅ · leaving the page loses the answers (deliberate: nothing is stored) ✅.
 
 ### Cl-5 Check-in after the visit  (`routes/checkin/CheckInPage.tsx`, `/m/{token}/checkin`)
 Reached from: Bk-9 "How did it go?" while the token lives (visit end + 7 days), and the check-in or aftercare reply she sends from the app up to six days after the visit, which opens `/m/{token}/checkin` (WEB-03, 🔧 6a000bc) ✅.
