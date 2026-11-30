@@ -64,9 +64,8 @@ struct SegmentedChoiceRow<Value: Hashable>: View {
         let forms = forms
         let oneRow = forms.first { $0.gridTag != nil }
         // Explicit children, in `SegmentedChoiceForm`'s order: `ViewThatFits` tries each one as a candidate, and the
-        // one row once per text size, largest first, each option on one line; then, for options of several words, the
-        // same sizes wrapping between whole words. None fitting, it shows the last: one line at the smallest size,
-        // where a word too long shrinks a little.
+        // one row once per text size, largest first, each option on one line. None fitting, it shows the last: the
+        // smallest size on up to two lines (`SegmentedChoiceForm.rowTries`).
         ViewThatFits(in: .horizontal) {
             if forms.contains(.segments) { segmented }
             if let oneRow {
