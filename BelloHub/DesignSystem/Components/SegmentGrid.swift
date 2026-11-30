@@ -5,18 +5,16 @@
 
 import SwiftUI
 
-/// The same two to four options as a segmented control, in equal cells on a sunken track that may take two rows
-/// (SEG-2, D124): what `SegmentedChoiceRow` shows when a word would not fit its system segment whole, so a switch never
-/// hides its options in a menu while two rows can hold them (owner, 2026-11-30: the record's four sections became a
-/// menu at a larger text size). Unlike the system control its words follow Dynamic Type, each option whole on one
-/// line (the grid shows only while the longest fits its cell), up to AX1 (`largestTextSize`): past it the words hold
-/// their size and the Large Content Viewer shows the option under her finger large, as the system tab bar and
-/// segmented control do, because at AX3 (36 pt) "Informações" or "Informationen" no longer fits half of any iPhone
-/// and the switch would fall back to the menu the owner rejected. The chosen cell carries the selection fill with a
+/// The same two to four options as a segmented control, in equal cells on a sunken track: what `SegmentedChoiceRow`
+/// shows when a word would not fit its system segment whole (D136: always one row, as in the prototype; it replaces
+/// D124's two rows). Unlike the system control its words follow Dynamic Type; the row caps their size where every
+/// option fits whole on one line (`SegmentedChoiceForm.textSizes(upTo:)`), and past that the Large Content Viewer
+/// shows the option under her finger large, as the system tab bar and segmented control do. At the smallest size a
+/// word still too long shrinks a little rather than wrap or cut. The chosen cell carries the selection fill with a
 /// ring in its ink (the chip's selected look, 3:1 by the ring) and a check under Differentiate Without Color.
-/// VoiceOver reads the grid as one adjustable control, its name and the chosen option ("Sections, Photos"), swiping
-/// up or down to change it, as it reads the system segments. Custom because the system segmented control has one
-/// row and 13 pt words only.
+/// VoiceOver reads the row as one adjustable control, its name and the chosen option ("Sections, Photos"), swiping
+/// up or down to change it, as it reads the system segments. Custom because the system segmented control keeps 13 pt
+/// words at every text size.
 struct SegmentGrid<Value: Hashable>: View {
     /// What VoiceOver calls the control.
     let accessibilityTitle: String
@@ -26,13 +24,16 @@ struct SegmentGrid<Value: Hashable>: View {
     let columns: Int
     /// On the one accessibility element of the grid.
     let identifier: String
+    /// Lets an option of several words take two lines, breaking between them: the row's last resort when even the
+    /// smallest size cannot hold every option on one line ("Fachperson im Gesundheitswesen"). No hidden word copies
+    /// to measure: a snapshot reads them as words drawn over the visible ones.
+    var wrapsBetweenWords = false
 
     @Environment(\.differentiatesWithoutColor) private var differentiatesWithoutColor
 
     private static var cellRadius: CGFloat { Radius.control - Spacing.xxs }
-
-    /// The largest text size the cells' words take (D124a); larger sizes keep it, with the Large Content Viewer.
-    static var largestTextSize: DynamicTypeSize { .accessibility1 }
+    /// How far a word may shrink at the smallest text size before it would be cut.
+    private static var lastResortScale: CGFloat { 0.75 }
 
     var body: some View {
         SegmentGridLayout(columns: columns, spacing: Spacing.xxs) {
@@ -42,7 +43,6 @@ struct SegmentGrid<Value: Hashable>: View {
         }
         .padding(Spacing.xxs)
         .background(Palette.sunken, in: RoundedRectangle(cornerRadius: Radius.control, style: .continuous))
-        .dynamicTypeSize(...Self.largestTextSize)
         .sensoryFeedback(.selection, trigger: selection)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text(verbatim: accessibilityTitle))
@@ -71,9 +71,19 @@ struct SegmentGrid<Value: Hashable>: View {
                 }
                 // Its ideal width is the whole option on one line, which `SegmentGridLayout` gives every cell: no
                 // hidden copies to measure (a snapshot would read them as drawn under the centered word).
-                Text(verbatim: text)
-                    .multilineTextAlignment(.center)
-                    .fixedSize(horizontal: false, vertical: true)
+                // Only an option of several words takes a second line: a single word breaking would read "Dokument|e".
+                if wrapsBetweenWords, text.contains(" ") {
+                    Text(verbatim: text)
+                        .multilineTextAlignment(.center)
+                        .lineLimit(2)
+                        .minimumScaleFactor(Self.lastResortScale)
+                        .fixedSize(horizontal: false, vertical: true)
+                } else {
+                    // One line (D136): at the smallest size a word too long shrinks rather than wraps.
+                    Text(verbatim: text)
+                        .lineLimit(1)
+                        .minimumScaleFactor(Self.lastResortScale)
+                }
             }
             .font(Typography.metaStrong)
             .foregroundStyle(selected ? Palette.selectionInk : Palette.ink)

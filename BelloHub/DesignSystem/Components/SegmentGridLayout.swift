@@ -5,7 +5,7 @@
 
 import SwiftUI
 
-/// Equal cells in rows: the layout of `SegmentGrid` (SEG-2, D124). Its ideal width is the column count times the
+/// Equal cells in rows: the layout of `SegmentGrid` (one row since D136). Its ideal width is the column count times the
 /// widest cell's ideal width (each cell's widest word, `WordFitLayout`) plus the gaps, so inside a `ViewThatFits` the
 /// grid shows only while every word fits its cell whole. Every cell of the grid takes the tallest cell's height, so
 /// the rows line up. SwiftUI mirrors the x positions in right-to-left by itself (as `FittingGrid`), so the first
@@ -13,12 +13,6 @@ import SwiftUI
 struct SegmentGridLayout: Layout {
     var columns: Int
     var spacing: CGFloat = Spacing.xxs
-
-    /// The columns that lay `count` options out in two rows: 2 x 2 for four, 2 + 1 for three, one above the other for
-    /// two. Pure, so the rule is tested without a view.
-    static func columnsForTwoRows(count: Int) -> Int {
-        max((count + 1) / 2, 1)
-    }
 
     /// The rows `count` options take in `columns` columns.
     static func rows(count: Int, columns: Int) -> Int {
