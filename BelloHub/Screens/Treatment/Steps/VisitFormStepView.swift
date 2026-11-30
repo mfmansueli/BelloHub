@@ -212,8 +212,37 @@ struct VisitFormStepView: View {
         }
     }
 
-    // MARK: - Sections
+    @ViewBuilder
+    private var bottomBar: some View {
+        if viewModel.isLocked {
+            FlowBottomBar {
+                Button(action: onCancel) { Text("treatmentFlow.saved.done") }
+                    .buttonStyle(.belloPrimary)
+                    .accessibilityIdentifier("treatmentFlow.form.doneButton")
+            }
+        } else {
+            FlowBottomBar {
+                Button { viewModel.finalizeTapped() } label: {
+                    Text(viewModel.isFinalized ? "visitForm.saveChanges" : "visitForm.finalizeShort")
+                }
+                .buttonStyle(.belloPrimary)
+                // The spinner is for her own finalize; while a draft autosaves the button only waits, so a tap never
+                // races that save.
+                .buttonLoading(viewModel.isSaving && viewModel.autosave != .saving)
+                .disabled(viewModel.isSaving && viewModel.autosave == .saving)
+                .accessibilityIdentifier("treatmentFlow.form.saveButton")
+            }
+        }
+    }
 
+    private func input(_ field: TreatmentFormField) -> some View {
+        VisitFormFieldView(viewModel: viewModel, field: field)
+    }
+}
+
+// MARK: - Sections
+
+extension VisitFormStepView {
     private func doneSection(_ sections: VisitFormSections) -> some View {
         section("visitDetail.group.done", identifier: "visitForm.section.profession") {
             ForEach(sections.profession) { field in input(field) }
@@ -277,32 +306,5 @@ struct VisitFormStepView: View {
             .accessibilityIdentifier("treatmentFlow.form.moreFields")
         }
         .tint(Palette.roseText)
-    }
-
-    @ViewBuilder
-    private var bottomBar: some View {
-        if viewModel.isLocked {
-            FlowBottomBar {
-                Button(action: onCancel) { Text("treatmentFlow.saved.done") }
-                    .buttonStyle(.belloPrimary)
-                    .accessibilityIdentifier("treatmentFlow.form.doneButton")
-            }
-        } else {
-            FlowBottomBar {
-                Button { viewModel.finalizeTapped() } label: {
-                    Text(viewModel.isFinalized ? "visitForm.saveChanges" : "visitForm.finalizeShort")
-                }
-                .buttonStyle(.belloPrimary)
-                // The spinner is for her own finalize; while a draft autosaves the button only waits, so a tap never
-                // races that save.
-                .buttonLoading(viewModel.isSaving && viewModel.autosave != .saving)
-                .disabled(viewModel.isSaving && viewModel.autosave == .saving)
-                .accessibilityIdentifier("treatmentFlow.form.saveButton")
-            }
-        }
-    }
-
-    private func input(_ field: TreatmentFormField) -> some View {
-        VisitFormFieldView(viewModel: viewModel, field: field)
     }
 }

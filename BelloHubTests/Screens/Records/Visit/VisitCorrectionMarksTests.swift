@@ -44,6 +44,7 @@ struct VisitCorrectionMarksTests {
     @Test("Corrected earlier today reads zero days")
     func today() {
         let corrections = [makeCorrection("notes", daysBack: 0.01, reason: "Client remembered later")]
-        #expect(VisitCorrectionMarks.mark(fieldKey: "notes", in: corrections, now: now, calendar: calendar)?.daysAgo == 0)
+        let mark = VisitCorrectionMarks.mark(fieldKey: "notes", in: corrections, now: now, calendar: calendar)
+        #expect(mark?.daysAgo == 0)
     }
 }

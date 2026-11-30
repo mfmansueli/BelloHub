@@ -105,7 +105,7 @@ struct IncidentContentView: View {
     private var symptoms: some View {
         OptionChipsPicker(
             title: Text("incident.what"), options: IncidentSymptom.allCases.map(\.rawValue),
-            isSelected: { viewModel.draft.symptoms.contains(where: { symptom in symptom.rawValue == $0 }) },
+            isSelected: { raw in viewModel.draft.symptoms.contains { $0.rawValue == raw } },
             label: { IncidentSymptom(rawValue: $0)?.title.resolved(in: locale) ?? $0 },
             identifier: { "incident.symptom.\($0)" },
             onTap: { if let symptom = IncidentSymptom(rawValue: $0) { viewModel.toggle(symptom) } }
@@ -141,7 +141,7 @@ struct IncidentContentView: View {
     private var actions: some View {
         OptionChipsPicker(
             title: Text("incident.did"), options: IncidentAction.allCases.map(\.rawValue),
-            isSelected: { viewModel.draft.actions.contains(where: { action in action.rawValue == $0 }) },
+            isSelected: { raw in viewModel.draft.actions.contains { $0.rawValue == raw } },
             label: { IncidentAction(rawValue: $0)?.title.resolved(in: locale) ?? $0 },
             identifier: { "incident.action.\($0)" },
             onTap: { if let action = IncidentAction(rawValue: $0) { viewModel.toggle(action) } }

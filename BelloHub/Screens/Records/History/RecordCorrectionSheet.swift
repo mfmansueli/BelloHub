@@ -40,24 +40,28 @@ struct RecordCorrectionSheet<Model: RecordCorrecting>: View {
             reason: isCorrection ? Binding(get: { draft.reason }, set: { viewModel.draft?.reason = $0 }) : nil,
             confirmTitle: Text(isCorrection ? "recordHistory.correction.save" : "recordHistory.edit.save"),
             confirmIdentifier: "recordHistory.correction.saveButton", isSaving: viewModel.isWorking,
-            onConfirm: { viewModel.saveCorrection() }, onClose: { viewModel.cancelCorrection() }
-        ) {
-            if let message = viewModel.actionErrorMessage {
-                ErrorNotice(
-                    message: message, actionTitle: "recordHistory.error.dismiss", action: viewModel.dismissActionError
-                )
-                .accessibilityIdentifier("recordHistory.correction.saveError")
-            }
-            fieldChips(draft)
-            BelloNoteField(
-                title: Text("recordHistory.correction.newValue"),
-                text: Binding(get: { draft.newValue }, set: { viewModel.draft?.newValue = $0 }),
-                isSensitive: true, identifier: "recordHistory.correction.newValueField"
-            )
-            if isCorrection { reasonChips(draft) }
-            problem
-        }
+            onConfirm: { viewModel.saveCorrection() }, onClose: { viewModel.cancelCorrection() },
+            content: { content(draft) }
+        )
         .accessibilityIdentifier("recordHistory.correction.form")
+    }
+
+    @ViewBuilder
+    private func content(_ draft: RecordCorrectionDraft) -> some View {
+        if let message = viewModel.actionErrorMessage {
+            ErrorNotice(
+                message: message, actionTitle: "recordHistory.error.dismiss", action: viewModel.dismissActionError
+            )
+            .accessibilityIdentifier("recordHistory.correction.saveError")
+        }
+        fieldChips(draft)
+        BelloNoteField(
+            title: Text("recordHistory.correction.newValue"),
+            text: Binding(get: { draft.newValue }, set: { viewModel.draft?.newValue = $0 }),
+            isSensitive: true, identifier: "recordHistory.correction.newValueField"
+        )
+        if isCorrection { reasonChips(draft) }
+        problem
     }
 
     /// Which field, as chips (the prototype): every field the record can correct, one tap each.
