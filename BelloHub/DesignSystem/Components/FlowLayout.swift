@@ -63,7 +63,9 @@ struct FlowLayout: Layout {
             // its own measured width made "12 hr" wrap onto two lines in a chip (the localization screenshots found it,
             // S11), because text laid out in exactly its measured width can round past it.
             let natural = subview.sizeThatFits(.unspecified)
-            let wraps = wrapsLongChildren && natural.width > width
+            // A probe narrower than a touch target is not a row: wrapping a chip into it drew "+ New option" as a tall,
+            // narrow capsule with no words (IMG_7885), so such a probe gets the children's natural sizes.
+            let wraps = wrapsLongChildren && width >= Spacing.touchTarget && natural.width > width
             let proposal = wraps ? ProposedViewSize(width: width, height: nil) : .unspecified
             let size = wraps ? subview.sizeThatFits(proposal) : natural
             let needed = current.items.isEmpty ? size.width : current.width + spacing + size.width

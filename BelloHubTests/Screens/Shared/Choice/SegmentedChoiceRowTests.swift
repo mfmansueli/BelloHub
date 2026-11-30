@@ -33,7 +33,7 @@ struct SegmentedChoiceRowTests {
         #expect(SegmentFitLayout.requiredWidth(wordWidths: []) == 0)
     }
 
-    @Test("German at 375 pt: long words give the menu row, short ones keep the segments")
+    @Test("German at 375 pt: long words leave the segments for the one row, short ones keep them")
     func germanAt375() {
         let german = AppLocalization.de
         #expect(!fits(Self.wordSets(german)["patch result"] ?? [], in: Self.pageWidth), "Leichte Reaktion")
@@ -55,7 +55,7 @@ struct SegmentedChoiceRowTests {
         #expect(!fits(portuguese, in: 393 - 2 * Spacing.gutter), "Informações on a 393 pt iPhone")
     }
 
-    @Test("The rendered row: the German patch-test result is the menu row, English Day and Week the system segments")
+    @Test("The rendered row: the German patch-test result is the one row, English Day and Week the system segments")
     func renderedForms() throws {
         let german = Self.wordSets(.de)["patch result"] ?? []
         let menu = try Rendered(words: german, width: Self.pageWidth, localization: .de)
@@ -99,22 +99,22 @@ struct SegmentedChoiceRowTests {
                                 "\(tag): '\(label.text ?? "")' cut, \(natural) pt in \(label.bounds.width)")
                     }
                 } else if !bold {
-                    #expect(!fits(words, in: width), "\(tag): the menu row although \(widths(words)) fit")
+                    #expect(!fits(words, in: width), "\(tag): the one row although \(widths(words)) fit")
                 }
             }
         }
     }
 
-    // MARK: - SEG-2: two rows before a menu
+    // MARK: - D136: always one row
 
-    @Test("The owner's case: Portuguese sections on a 393 pt iPhone take two rows of two, not a menu")
-    func portugueseSectionsTakeTwoRows() throws {
+    /// The one row itself is read back on the device by `SegmentGridUITests` (its `grid.4x1` tag) and seen in the
+    /// record shots; here the rule's part: the 13 pt segments give way.
+    @Test("The owner's case: Portuguese sections on a 393 pt iPhone leave the system segments for the one row")
+    func portugueseSectionsLeaveTheSegments() throws {
         let words = Self.wordSets(.ptBR)["record sections"] ?? []
-        let width: CGFloat = 393 - 2 * Spacing.gutter
-        let rendered = try Rendered(words: words, width: width, localization: .ptBR)
+        let rendered = try Rendered(words: words, width: 393 - 2 * Spacing.gutter, localization: .ptBR)
         defer { rendered.close() }
         #expect(rendered.control == nil, "no system segments for \(words)")
-        #expect(rendered.height > 2 * Spacing.touchTarget, "two rows of 44 pt cells, \(rendered.height) pt")
     }
 
     @Test("The four sections never hide in a menu: German, Portuguese and Arabic, default to AX5, SE and Pro Max",
@@ -129,12 +129,16 @@ struct SegmentedChoiceRowTests {
         }
     }
 
-    @Test("Past AX1 the grid's words hold their size, so AX5 lays out as AX1 (the Large Content Viewer shows them)")
-    func gridTextStopsAtAX1() {
+    @Test("The row's words stop growing where all four fit whole: on a Pro Max some size holds them at AX5")
+    func rowTextStopsWhereItFits() {
         let words = Self.wordSets(.ptBR)["record sections"] ?? []
-        let ax1 = gridWidth(words, columns: 2, size: .accessibility1, localization: .ptBR)
-        #expect(gridWidth(words, columns: 2, size: .accessibility5, localization: .ptBR) == ax1)
-        #expect(gridWidth(words, columns: 2, size: .large, localization: .ptBR) < ax1)
+        let width: CGFloat = 440 - 2 * Spacing.gutter
+        let size = SegmentedChoiceForm.textSizes(upTo: .accessibility5).first {
+            gridWidth(words, columns: 4, size: $0, localization: .ptBR) <= width
+        }
+        #expect(size != nil, "the four sections fit one row of a 440 pt iPhone at some size")
+        #expect(gridWidth(words, columns: 4, size: .large, localization: .ptBR)
+            < gridWidth(words, columns: 4, size: .accessibility1, localization: .ptBR), "the words follow Dynamic Type")
     }
 
     // MARK: - Helpers
@@ -150,8 +154,8 @@ struct SegmentedChoiceRowTests {
         for form in forms {
             switch form {
             case .segments where fits(words, in: width): return form
-            case let .grid(columns, _) where gridWidth(words, columns: columns, size: size, localization: localization)
-                <= width: return form
+            // The one row is the last resort before nothing: it never gives way (D136).
+            case .grid: return form
             case .menu: return form
             default: continue
             }

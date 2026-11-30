@@ -5,14 +5,18 @@
 
 import XCTest
 
-/// Review shots of the client record (RECORD-1, D128): the record's top and each section (History, Photos,
-/// Information, Documents) and the Clients list, per language, text size and theme, saved as PNGs for a person to look
-/// at. Runs only when `TEST_RUNNER_SHOTS_DIR` is set (it skips otherwise, so no plan pays for it);
-/// `TEST_RUNNER_SHOTS_LOCALES=pt-BR,en,de,ar` picks the languages. Every shot is also checked for its screen's anchor.
+/// Review shots of the client record (RECORD-1, D128, D136): the record's top with its one-row section switch,
+/// History, Information and the "What to remember" editor, per language, text size (default, AX1, AX3) and theme,
+/// saved as PNGs for a person to look at. Runs only when `TEST_RUNNER_SHOTS_DIR` is set (it skips otherwise, so no
+/// plan pays for it); `TEST_RUNNER_SHOTS_LOCALES=pt-BR,en,de,ar` picks the languages.
 @MainActor
 final class RecordShotsUITests: XCTestCase {
     private var folder: URL!
     private var locales: [String] = []
+    private static let sizes: [String: String?] = [
+        "1-default": nil, "2-ax1": "UICTContentSizeCategoryAccessibilityM",
+        "3-ax3": "UICTContentSizeCategoryAccessibilityXL"
+    ]
 
     override func setUp() async throws {
         continueAfterFailure = true
@@ -25,7 +29,7 @@ final class RecordShotsUITests: XCTestCase {
 
     func testRecordShots() {
         for locale in locales {
-            for size in ["default", "ax3"] {
+            for size in Self.sizes.keys.sorted() {
                 for theme in ["light", "dark"] {
                     shoot(locale: locale, size: size, theme: theme)
                 }
@@ -37,25 +41,32 @@ final class RecordShotsUITests: XCTestCase {
 
     private func shoot(locale: String, size: String, theme: String) {
         var arguments = theme == "dark" ? ["-uiDark"] : []
-        if size == "ax3" {
-            arguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"]
+        if let category = Self.sizes[size] ?? nil {
+            arguments += ["-UIPreferredContentSizeCategoryName", category]
         }
         let app = XCUIApplication.launchedOnSeededProfile(locale: locale, arguments: arguments)
         let prefix = "\(locale)-\(size)-\(theme)"
         save(app, "\(prefix)-1-record")
         app.swipeUp()
         save(app, "\(prefix)-2-history")
-        for (index, name) in [(1, "photos"), (2, "info"), (3, "documents")] {
-            app.swipeDown()
-            app.swipeDown()
-            app.showRecordSection(index)
+        app.swipeDown()
+        app.swipeDown()
+        // At AX3 the switch sits below the fold: a tap where its cell is would land on the tab bar.
+        let sections = app.descendants(matching: .any).matching(identifier: "clientRecord.sections").firstMatch
+        if app.scrollUntilExists(sections) { app.bringIntoView(sections) }
+        app.showRecordSection(2)
+        save(app, "\(prefix)-3-info")
+        app.swipeUp()
+        save(app, "\(prefix)-3-info-more")
+        let edit = app.buttons["clientProfile.knowledgeEditButton"]
+        if app.scrollUntilExists(edit) {
+            app.bringIntoView(edit)
+            edit.tap()
+            XCTAssertTrue(app.element("clientKnowledge.lists").waitToExist(timeout: 10), "\(prefix): no editor")
+            save(app, "\(prefix)-4-remember")
             app.swipeUp()
-            save(app, "\(prefix)-\(index + 2)-\(name)")
-            app.swipeUp()
-            save(app, "\(prefix)-\(index + 2)-\(name)-more")
+            save(app, "\(prefix)-4-remember-more")
         }
-        app.navigationBars.buttons.element(boundBy: 0).tap()
-        save(app, "\(prefix)-6-clients")
         app.terminate()
     }
 

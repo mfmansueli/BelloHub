@@ -7,23 +7,10 @@
 import SwiftUI
 import Testing
 
-/// SEG-2 (D124): the segment grid's rule. Two rows of equal cells (2 x 2 for four options, 2 + 1 for three, one above
-/// the other for two), each cell as wide as the widest cell's ideal width, so a word never shares a cell it does not
-/// fit.
+/// The segment grid's rule (D136: one row): equal cells, each as wide as the widest cell's ideal width, so a word
+/// never shares a cell it does not fit.
 @Suite("SegmentGridLayout")
 struct SegmentGridLayoutTests {
-    @Test("Two rows: 2 x 2 for four options, 2 + 1 for three, one above the other for two")
-    func twoRows() {
-        #expect(SegmentGridLayout.columnsForTwoRows(count: 4) == 2)
-        #expect(SegmentGridLayout.columnsForTwoRows(count: 3) == 2)
-        #expect(SegmentGridLayout.columnsForTwoRows(count: 2) == 1)
-        #expect(SegmentGridLayout.columnsForTwoRows(count: 0) == 1)
-        #expect(SegmentGridLayout.rows(count: 4, columns: 2) == 2)
-        #expect(SegmentGridLayout.rows(count: 3, columns: 2) == 2)
-        #expect(SegmentGridLayout.rows(count: 2, columns: 1) == 2)
-        #expect(SegmentGridLayout.rows(count: 3, columns: 0) == 0)
-    }
-
     @Test("Options fill the rows from the leading edge, in order")
     func positions() {
         let spots = (0..<4).map { SegmentGridLayout.position(of: $0, columns: 2) }
