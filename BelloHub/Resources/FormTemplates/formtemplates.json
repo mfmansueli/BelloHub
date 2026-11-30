@@ -1,0 +1,783 @@
+{
+  "schema": 1,
+  "comment": "Her own forms: the profession templates (D122). Structure only: keys, kinds, required, values and range starts, the same in every language. Words live in formtemplates-<localization>.json; range names are the neutral rangeNames of that file and range texts start empty. scripts/check-form-templates.sh keeps the files in step.",
+  "templates": [
+    {
+      "key": "skinFollowUp",
+      "professions": [
+        "esthetician"
+      ],
+      "scoresPoints": true,
+      "indicators": [
+        {
+          "key": "total",
+          "starts": [
+            0,
+            4,
+            8
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "key": "feel",
+          "kind": "single",
+          "required": true,
+          "options": [
+            {
+              "key": "comfortable"
+            },
+            {
+              "key": "tight",
+              "values": {
+                "total": 1
+              }
+            },
+            {
+              "key": "flaky",
+              "values": {
+                "total": 2
+              }
+            }
+          ]
+        },
+        {
+          "key": "dryAreas",
+          "kind": "multiple",
+          "required": false,
+          "options": [
+            {
+              "key": "forehead",
+              "values": {
+                "total": 1
+              }
+            },
+            {
+              "key": "cheeks",
+              "values": {
+                "total": 1
+              }
+            },
+            {
+              "key": "mouth",
+              "values": {
+                "total": 1
+              }
+            },
+            {
+              "key": "nowhere"
+            }
+          ]
+        },
+        {
+          "key": "stinging",
+          "kind": "single",
+          "required": true,
+          "options": [
+            {
+              "key": "no"
+            },
+            {
+              "key": "little",
+              "values": {
+                "total": 1
+              }
+            },
+            {
+              "key": "lot",
+              "values": {
+                "total": 3
+              }
+            }
+          ]
+        },
+        {
+          "key": "sunscreen",
+          "kind": "single",
+          "required": true,
+          "options": [
+            {
+              "key": "daily"
+            },
+            {
+              "key": "sometimes",
+              "values": {
+                "total": 1
+              }
+            },
+            {
+              "key": "rarely",
+              "values": {
+                "total": 2
+              }
+            }
+          ]
+        },
+        {
+          "key": "newProduct",
+          "kind": "text",
+          "required": false
+        }
+      ]
+    },
+    {
+      "key": "facialAssessment",
+      "professions": [
+        "esthetician"
+      ],
+      "scoresPoints": false,
+      "questions": [
+        {
+          "key": "goals",
+          "kind": "multiple",
+          "required": true,
+          "options": [
+            {
+              "key": "spots"
+            },
+            {
+              "key": "lines"
+            },
+            {
+              "key": "oil"
+            },
+            {
+              "key": "texture"
+            },
+            {
+              "key": "hydration"
+            }
+          ]
+        },
+        {
+          "key": "skinType",
+          "kind": "single",
+          "required": true,
+          "options": [
+            {
+              "key": "dry"
+            },
+            {
+              "key": "combination"
+            },
+            {
+              "key": "oily"
+            },
+            {
+              "key": "unsure"
+            }
+          ]
+        },
+        {
+          "key": "pastProcedure",
+          "kind": "yesNo",
+          "required": true
+        },
+        {
+          "key": "pastDetails",
+          "kind": "text",
+          "required": false
+        }
+      ]
+    },
+    {
+      "key": "homeCare",
+      "professions": [
+        "esthetician"
+      ],
+      "scoresPoints": false,
+      "questions": [
+        {
+          "key": "morning",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "key": "evening",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "key": "sunscreen",
+          "kind": "single",
+          "required": true,
+          "options": [
+            {
+              "key": "daily"
+            },
+            {
+              "key": "sometimes"
+            },
+            {
+              "key": "rarely"
+            }
+          ]
+        },
+        {
+          "key": "improve",
+          "kind": "multiple",
+          "required": false,
+          "options": [
+            {
+              "key": "spots"
+            },
+            {
+              "key": "oil"
+            },
+            {
+              "key": "texture"
+            },
+            {
+              "key": "dryness"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "hairHistory",
+      "professions": [
+        "hair"
+      ],
+      "scoresPoints": false,
+      "questions": [
+        {
+          "key": "chemical",
+          "kind": "yesNo",
+          "required": true
+        },
+        {
+          "key": "chemicalDetails",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "key": "washing",
+          "kind": "single",
+          "required": true,
+          "options": [
+            {
+              "key": "daily"
+            },
+            {
+              "key": "fewDays"
+            },
+            {
+              "key": "weekly"
+            }
+          ]
+        },
+        {
+          "key": "wish",
+          "kind": "text",
+          "required": false
+        }
+      ]
+    },
+    {
+      "key": "lashFollowUp",
+      "professions": [
+        "lash"
+      ],
+      "scoresPoints": true,
+      "indicators": [
+        {
+          "key": "total",
+          "starts": [
+            0,
+            2,
+            4
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "key": "retention",
+          "kind": "single",
+          "required": true,
+          "options": [
+            {
+              "key": "allIn"
+            },
+            {
+              "key": "few",
+              "values": {
+                "total": 1
+              }
+            },
+            {
+              "key": "many",
+              "values": {
+                "total": 2
+              }
+            }
+          ]
+        },
+        {
+          "key": "wet",
+          "kind": "yesNo",
+          "required": true,
+          "options": [
+            {
+              "key": "yes",
+              "values": {
+                "total": 1
+              }
+            }
+          ]
+        },
+        {
+          "key": "sleep",
+          "kind": "yesNo",
+          "required": true,
+          "options": [
+            {
+              "key": "yes",
+              "values": {
+                "total": 1
+              }
+            }
+          ]
+        },
+        {
+          "key": "notes",
+          "kind": "text",
+          "required": false
+        }
+      ]
+    },
+    {
+      "key": "nailHabits",
+      "professions": [
+        "nail"
+      ],
+      "scoresPoints": false,
+      "questions": [
+        {
+          "key": "breaking",
+          "kind": "single",
+          "required": true,
+          "options": [
+            {
+              "key": "never"
+            },
+            {
+              "key": "sometimes"
+            },
+            {
+              "key": "often"
+            }
+          ]
+        },
+        {
+          "key": "gloves",
+          "kind": "yesNo",
+          "required": true
+        },
+        {
+          "key": "shape",
+          "kind": "single",
+          "required": false,
+          "options": [
+            {
+              "key": "round"
+            },
+            {
+              "key": "square"
+            },
+            {
+              "key": "almond"
+            },
+            {
+              "key": "any"
+            }
+          ]
+        },
+        {
+          "key": "notes",
+          "kind": "text",
+          "required": false
+        }
+      ]
+    },
+    {
+      "key": "eventBrief",
+      "professions": [
+        "makeup"
+      ],
+      "scoresPoints": false,
+      "questions": [
+        {
+          "key": "occasion",
+          "kind": "single",
+          "required": true,
+          "options": [
+            {
+              "key": "wedding"
+            },
+            {
+              "key": "party"
+            },
+            {
+              "key": "shoot"
+            },
+            {
+              "key": "other"
+            }
+          ]
+        },
+        {
+          "key": "time",
+          "kind": "text",
+          "required": true
+        },
+        {
+          "key": "look",
+          "kind": "multiple",
+          "required": false,
+          "options": [
+            {
+              "key": "natural"
+            },
+            {
+              "key": "glowy"
+            },
+            {
+              "key": "matte"
+            },
+            {
+              "key": "eyes"
+            },
+            {
+              "key": "lips"
+            }
+          ]
+        },
+        {
+          "key": "people",
+          "kind": "number",
+          "required": false
+        }
+      ]
+    },
+    {
+      "key": "healingCheck",
+      "professions": [
+        "tattoo"
+      ],
+      "scoresPoints": true,
+      "indicators": [
+        {
+          "key": "total",
+          "starts": [
+            0,
+            2,
+            4
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "key": "healing",
+          "kind": "single",
+          "required": true,
+          "options": [
+            {
+              "key": "well"
+            },
+            {
+              "key": "red",
+              "values": {
+                "total": 1
+              }
+            },
+            {
+              "key": "raised",
+              "values": {
+                "total": 2
+              }
+            }
+          ]
+        },
+        {
+          "key": "aftercare",
+          "kind": "single",
+          "required": true,
+          "options": [
+            {
+              "key": "yes"
+            },
+            {
+              "key": "partly",
+              "values": {
+                "total": 1
+              }
+            },
+            {
+              "key": "no",
+              "values": {
+                "total": 2
+              }
+            }
+          ]
+        },
+        {
+          "key": "sun",
+          "kind": "yesNo",
+          "required": true,
+          "options": [
+            {
+              "key": "yes",
+              "values": {
+                "total": 1
+              }
+            }
+          ]
+        },
+        {
+          "key": "notes",
+          "kind": "text",
+          "required": false
+        }
+      ]
+    },
+    {
+      "key": "styleBrief",
+      "professions": [
+        "barber"
+      ],
+      "scoresPoints": false,
+      "questions": [
+        {
+          "key": "frequency",
+          "kind": "single",
+          "required": true,
+          "options": [
+            {
+              "key": "twoWeeks"
+            },
+            {
+              "key": "month"
+            },
+            {
+              "key": "longer"
+            }
+          ]
+        },
+        {
+          "key": "beard",
+          "kind": "single",
+          "required": false,
+          "options": [
+            {
+              "key": "full"
+            },
+            {
+              "key": "short"
+            },
+            {
+              "key": "clean"
+            },
+            {
+              "key": "none"
+            }
+          ]
+        },
+        {
+          "key": "keep",
+          "kind": "text",
+          "required": false
+        }
+      ]
+    },
+    {
+      "key": "sessionPreferences",
+      "professions": [
+        "massage"
+      ],
+      "scoresPoints": false,
+      "questions": [
+        {
+          "key": "pressure",
+          "kind": "single",
+          "required": true,
+          "options": [
+            {
+              "key": "light"
+            },
+            {
+              "key": "medium"
+            },
+            {
+              "key": "firm"
+            }
+          ]
+        },
+        {
+          "key": "focus",
+          "kind": "multiple",
+          "required": false,
+          "options": [
+            {
+              "key": "neck"
+            },
+            {
+              "key": "back"
+            },
+            {
+              "key": "legs"
+            },
+            {
+              "key": "feet"
+            },
+            {
+              "key": "arms"
+            }
+          ]
+        },
+        {
+          "key": "avoid",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "key": "sitting",
+          "kind": "number",
+          "required": false
+        }
+      ]
+    },
+    {
+      "key": "visitFeedback",
+      "professions": [],
+      "scoresPoints": true,
+      "indicators": [
+        {
+          "key": "total",
+          "starts": [
+            0,
+            4,
+            7
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "key": "visit",
+          "kind": "single",
+          "required": true,
+          "options": [
+            {
+              "key": "great",
+              "values": {
+                "total": 3
+              }
+            },
+            {
+              "key": "good",
+              "values": {
+                "total": 2
+              }
+            },
+            {
+              "key": "better"
+            }
+          ]
+        },
+        {
+          "key": "onTime",
+          "kind": "single",
+          "required": true,
+          "options": [
+            {
+              "key": "yes",
+              "values": {
+                "total": 2
+              }
+            },
+            {
+              "key": "bitLate",
+              "values": {
+                "total": 1
+              }
+            },
+            {
+              "key": "no"
+            }
+          ]
+        },
+        {
+          "key": "recommend",
+          "kind": "single",
+          "required": true,
+          "options": [
+            {
+              "key": "yes",
+              "values": {
+                "total": 3
+              }
+            },
+            {
+              "key": "maybe",
+              "values": {
+                "total": 1
+              }
+            },
+            {
+              "key": "no"
+            }
+          ]
+        },
+        {
+          "key": "comment",
+          "kind": "text",
+          "required": false
+        }
+      ]
+    },
+    {
+      "key": "afterVisit",
+      "professions": [],
+      "scoresPoints": false,
+      "questions": [
+        {
+          "key": "days",
+          "kind": "single",
+          "required": true,
+          "options": [
+            {
+              "key": "fine"
+            },
+            {
+              "key": "sensitive"
+            },
+            {
+              "key": "bothering"
+            }
+          ]
+        },
+        {
+          "key": "care",
+          "kind": "single",
+          "required": true,
+          "options": [
+            {
+              "key": "yes"
+            },
+            {
+              "key": "partly"
+            },
+            {
+              "key": "no"
+            }
+          ]
+        },
+        {
+          "key": "more",
+          "kind": "text",
+          "required": false
+        }
+      ]
+    }
+  ]
+}

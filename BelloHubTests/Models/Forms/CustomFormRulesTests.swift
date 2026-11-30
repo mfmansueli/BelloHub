@@ -115,7 +115,7 @@ struct CustomFormRulesTests {
 
     @Test("A new range starts halfway to the most the answers reach, at least one point after the last")
     func addRange() {
-        #expect(CustomFormRules.addingRange(to: makeRanges([0]), maxPoints: 8).map(\.start) == [0, 5])
+        #expect(CustomFormRules.addingRange(to: makeRanges([0]), maxPoints: 8).map(\.start) == [0, 4])
         #expect(CustomFormRules.addingRange(to: makeRanges([0, 4]), maxPoints: 8).map(\.start) == [0, 4, 6])
         #expect(CustomFormRules.addingRange(to: makeRanges([0, 8]), maxPoints: 8).map(\.start) == [0, 8, 9])
         #expect(CustomFormRules.addingRange(to: [], maxPoints: 3).map(\.start) == [0])
@@ -190,7 +190,7 @@ struct CustomFormRulesTests {
         form.indicators.append(FormIndicator(id: hydrationID, name: "H", ranges: makeRanges([2])))
         #expect(CustomFormRules.saveIssues(form) == [
             .noTitle, .question(makeID(9), .noText), .indicator(totalID, .noName),
-            .indicator(hydrationID, .invalidRanges),
+            .indicator(hydrationID, .invalidRanges)
         ])
         form.scoresPoints = false
         #expect(CustomFormRules.saveIssues(form) == [.noTitle, .question(makeID(9), .noText)])

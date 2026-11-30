@@ -184,7 +184,7 @@ struct MoreView: View {
                 link(.formTemplates, identifier: "more.formsRow") {
                     SettingsRow(
                         icon: .document, tint: .peach, title: Text("more.row.forms"),
-                        subtitle: Text("more.row.forms.subtitle"), showsChevron: true
+                        subtitle: Text("forms.moreRow.subtitle"), showsChevron: true
                     )
                 }
                 link(.personalization, identifier: "more.personalizationRow") {

@@ -21,7 +21,7 @@ let hydrationID = makeID(901)
 func makeOption(_ id: Int, _ text: String, total: Int = 0, hydration: Int = 0) -> FormOption {
     FormOption(id: makeID(id), text: text, values: [
         FormOptionValue(indicatorID: totalID, points: total),
-        FormOptionValue(indicatorID: hydrationID, points: hydration),
+        FormOptionValue(indicatorID: hydrationID, points: hydration)
     ])
 }
 
@@ -42,18 +42,18 @@ func makeSkinForm(version: Int = 1, usedAt: Date? = nil, indicators: [FormIndica
         questions: [
             makeQuestion(10, options: [
                 makeOption(11, "Comfortable"), makeOption(12, "A bit tight", total: 1),
-                makeOption(13, "Tight and flaky", total: 2, hydration: 2),
+                makeOption(13, "Tight and flaky", total: 2, hydration: 2)
             ]),
             makeQuestion(20, .multipleChoice, required: false, options: [
                 makeOption(21, "Forehead", total: 1), makeOption(22, "Cheeks", total: 1, hydration: 1),
-                makeOption(23, "Around the mouth", total: 1), makeOption(24, "Nowhere"),
+                makeOption(23, "Around the mouth", total: 1), makeOption(24, "Nowhere")
             ]),
             makeQuestion(30, .yesNo, options: [
                 FormOption(id: FormOption.yesID, text: "", values: [FormOptionValue(indicatorID: totalID, points: 3)]),
-                FormOption.no,
+                FormOption.no
             ]),
             makeQuestion(40, .text, required: false),
-            makeQuestion(50, .number, required: false),
+            makeQuestion(50, .number, required: false)
         ],
         scoresPoints: true,
         indicators: indicators ?? [FormIndicator(id: totalID, name: "Total", ranges: makeRanges([0, 4, 8]))],

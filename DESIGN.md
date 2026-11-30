@@ -638,7 +638,9 @@ card. Identifiers `home.pageOffline`, `home.pageOffline.button`.
 | 6.9 QuickReplies (+ editor sheet) | `Screens/QuickReplies/QuickRepliesView` | `QuickRepliesViewModel` | `quickReplies.*` |
 | 6.12 Tags (+ tag sheet) | `Screens/Tags/TagsView` | `TagsViewModel` | `tags.*`, `tagEditor.*` |
 | 6.13 RecordTemplate (+ field sheet, services sheet) | `Screens/RecordTemplate/RecordTemplateView` (`FieldServicesSheet`) | `RecordTemplateViewModel` | `recordTemplate.*` (`.required.<key>`, `.services.action.<key>`, `.services.<id>`, `.services.all`), `fieldEditor.*` |
-| 6.14 FormTemplates | `Screens/Health/FormTemplates/FormTemplatesView` | `FormTemplatesViewModel` | `formTemplates.*` |
+| 6.14 Forms library (Mais › Forms, FORMS-A, D121/D122/D131): Create form (Pro), her forms, templates of her professions with Use, the health form row, "send from a client's record" line | `Screens/Forms/FormsLibraryView` (+ `Rows/`, `Sheets/NewFormSheet`, `Sheets/FormsProSheet`, `Sheets/FormPreviewSheet`) | `FormsLibraryViewModel`, `FormsWording` (pure) | `forms.*`, `formsNew.*`, `formsPro.*`, `formPreview.*` |
+| 6.14a Form builder (pushed; read-only with Edit → Pro sheet when Pro ended) + question editor and indicator editor sheets (the kit's sheet: ✕ + title, one primary at the bottom) | `Screens/Forms/Builder/`, `Questions/`, `Indicators/` | `FormBuilderViewModel`, `FormBuilderRules` (pure); rules in `Models/Forms/CustomFormRules` | `formBuilder.*`, `formQuestion.*`, `formIndicator.*` |
+| 6.14b Health form (FormTemplates, title "Health form", pushed from the library) | `Screens/Health/FormTemplates/FormTemplatesView` | `FormTemplatesViewModel` | `formTemplates.*` |
 | 2.3 Calendar (header with month, strip and day line, day and week pages: day timeline + list, week grid + agenda; D118), 2.6 WeekGlance, 3.1 NewAppointment, 3.4 Reschedule, 6.6 BlockTime | `Screens/Calendar/` (`Header/`, `Day/`, `Week/`; rules in `Calendar/Support/`: `CalendarPaging`, `DayBrief`, `DayOccupancy`, `FreeWindows`) | one view model per screen; `TimeBlockService` | `calendar.*`, `newAppointment.*`, `reschedule.*`, `blockTime.*` |
 | 3.2 Appointment (pushed, `AgendaRoute.appointment`; the client's name opens her record, `AgendaRoute.clientRecord`; the kit's client header with Important to know, title block with the plan chip, notices one at a time, "Before you start" section, last visit with what she wrote, main action pinned; D127 deleted the 3.3 BeforeYouStart sheet), 3.5 Cancel, 3.6 MessageClient, 3.7 NoShowMark, 2.12 RunningLate, Edit appointment (toolbar "Edit" while the visit holds its time, D62-7; the service changes on a link visit too, with a footer that the booking page and the client hear of it, WORK-07; "Undo cancellation" also for her own cancel of a link visit, WORK-06) (sheets), 4.8 SessionPlan, 4.11 NoShowHistory (pushed) | `Screens/Appointments/` | one view model per screen; `MessageService` behind `MessageSending` | `appointment.*` and one prefix per sheet |
 | 2.4 Alerts | `Screens/Alerts/` (`AlertsContentView`, `AlertCard` (its icon above the words at the accessibility sizes, SNAP-1), `RecordPendingAlertCards`, `NotificationPermissionNotice`) | `AlertsViewModel` (`AlertsList`, `InboxAlerts` and `RecordPending` are pure) | `alerts.*`, `alerts.request.<bookingId>[.action]`, `alerts.reschedule.<requestId>[.action]`, `alerts.waitlist[.action]`, `alerts.records.<kind>:<id>[.action]` |
@@ -951,6 +953,30 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   a name for it.
 - **States:** no photo = initials; loading = initials until the small image arrives; the full-screen view shows a
   spinner, then the photo, or the "photo is no longer here" empty state if it was removed on her other iPhone.
+
+### Her own forms (FORMS-A, D131)
+
+- **Library** (6.14): ScreenIntro, the one primary "+ Create form" (a neutral **Pro** `LabelBadge` inside it without a
+  plan), "Your forms" (`FormLibraryRow`: peach document tile, "5 questions · with points", a neutral responses badge
+  under the title), "Templates for your profession" (`FormTemplateRow`: the whole row is the button, "Use" in rose
+  and the Pro badge under the title, never at the end), the footer "You edit a copy", "Before the first visit" (the
+  free health form, sage shield), and a level 1 `StatusLine` saying sending starts from a client's record. Empty:
+  a centered card "No forms of your own yet". Load error: `ErrorNotice` with Try again (level 3).
+- **Without Pro** (D121): Create, Use and Edit open `FormsProSheet` (document tile, serif title, one line, "See
+  plans" primary → Plan sheet, "Not now" tertiary); her forms open read-only with a lock `StatusLine` (level 1).
+- **Builder**: title and description fields, Questions (`ListRowContent` "1. text" with "One choice · Required ·
+  adds points"; "+ Add question"), Result by points (`ToggleRow`, then indicators with their ranges and "up to N
+  pts"; "+ Add indicator"), Version card (current version, responses, and "Saving makes version N" when the edit
+  changes a sent version), "View as client" secondary, Save pinned at the bottom (`sheetPrimaryAction`). Cancel
+  replaces Back while there are changes and asks first (`DiscardChangesDialog`). What to fix shows only after a
+  Save that could not go (coral lines).
+- **Question editor**: question (note field), answer type (`SegmentedChoiceRow`, five types, the menu row when the
+  words do not fit), Required, answers as cards (`InlineTextField`, trash 44 pt, `FormPointsField`: number field
+  + system `Stepper`, label over the controls when they do not fit), Delete (`removalDialog`).
+- **Indicator editor**: name, ranges as cards ("4–7 points" header, glass - and + to move the start, trash, name and
+  a private note); the help line gives the most the answers reach today.
+- **Preview**: built from `PublicForm` only, so no value, indicator or result can show; radio / checkbox icons
+  (`Icon.radio`, `Icon.checkbox`), level 1 lines for "nothing is sent" and "clients never see points".
 
 ### Changes from D60 (health forms are her own papers too)
 

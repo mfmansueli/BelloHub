@@ -45,7 +45,7 @@ struct FormScoringTests {
     func twoIndicators() {
         let indicators = [
             FormIndicator(id: totalID, name: "Total", ranges: makeRanges([0, 4, 8])),
-            FormIndicator(id: hydrationID, name: "Hydration", ranges: makeRanges([0, 2])),
+            FormIndicator(id: hydrationID, name: "Hydration", ranges: makeRanges([0, 2]))
         ]
         let form = makeSkinForm(indicators: indicators)
         let score = FormScoring.score(form, answers: makeAnswers([(10, choices(13)), (20, choices(22))]))
