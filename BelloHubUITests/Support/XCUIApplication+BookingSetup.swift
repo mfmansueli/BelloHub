@@ -110,7 +110,10 @@ extension XCUIApplication {
             // A long drag when it is far away (a very long page at the largest size), a short one when it is close.
             let far = frame.minY < -200 || frame.maxY > screen.maxY + 200
             let near = far ? 0.2 : 0.45
-            let distant = far ? 0.8 : 0.7
+            // A drag that starts on a pinned bar (Welcome's Apple capsule at AX3) moves nothing, so the low end of the
+            // drag stays above the bar.
+            let barTop = bottomBar.map { Double(($0.frame.minY - 24) / screen.height) } ?? 1
+            let distant = min(far ? 0.8 : 0.7, max(barTop, near + 0.2))
             let from = coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: tooHigh ? near : distant))
             let to = coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: tooHigh ? distant : near))
             from.press(forDuration: 0.05, thenDragTo: to)
