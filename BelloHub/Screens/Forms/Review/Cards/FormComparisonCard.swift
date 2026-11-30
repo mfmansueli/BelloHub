@@ -59,6 +59,10 @@ struct FormComparisonCard: View {
         .font(Typography.footnote)
         .foregroundStyle(Palette.ink2)
         .fixedSize(horizontal: false, vertical: true)
+        // Inset like the notes under other cards: flush with the card's edge, an Arabic line's first mark (the
+        // damma over its first letter) drew past the column at AX3.
+        .padding(.horizontal, Spacing.sm)
+        .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityIdentifier("formReview.compare.partial")
     }
 
