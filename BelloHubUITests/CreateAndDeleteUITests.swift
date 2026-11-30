@@ -139,82 +139,65 @@ final class CreateAndDeleteUITests: XCTestCase {
         )).firstMatch.exists)
     }
 
+    /// The visit form shows products as chips (VISIT-1): "+ New option" saves the product to her list and chooses it.
+    /// A product chip offers no Delete (D137: a product is edited on Products), so it is deleted on Products, where
+    /// Cancel keeps it and Delete takes it off the list the form offers.
     func testAProductIsCreatedAndDeletedFromTheVisitForm() {
         let app = XCUIApplication.launchedOnTreatmentFlow()
         XCTAssertTrue(app.element("treatmentFlow.form").waitToExist(timeout: 30))
-        let productsRow = app.buttons.matching(NSPredicate(
-            format: "identifier BEGINSWITH 'treatmentFlow.form.field.' AND identifier ENDSWITH '.products'"
-        )).firstMatch
-        XCTAssertTrue(productsRow.waitToExist(timeout: 10), "no products row")
-        app.scrollAboveBottomBar(productsRow)
-        let prefix = productsRow.identifier + ".product."
-        productsRow.tap()
-
-        // New product, from the list: saved to her products and ticked.
-        app.tapButton(prefix + "newButton")
+        let field = "treatmentFlow.form.field.esthetician.products"
+        let add = app.buttons[field + ".addOption"]
+        XCTAssertTrue(app.scrollUntilVisible(add), "no New option on the products")
+        app.scrollAboveBottomBar(add)
+        add.tap()
         app.type("Peptide Serum UI", intoField: "optionAdd.field")
         app.tapButton("optionAdd.confirm")
-        let row = app.button(prefix: prefix, containing: "Peptide Serum UI")
-        search("Peptide Serum UI", in: app)
-        XCTAssertTrue(row.waitToExist(timeout: 5), "the new product is on the list")
+        let chip = app.buttons[field + ".Peptide Serum UI"]
+        XCTAssertTrue(chip.waitToExist(timeout: 5), "the new product is not a chip on the form")
+        XCTAssertTrue(chip.isSelected, "the new product is not chosen")
+        app.tapButton("treatmentFlow.register.cancelButton")
+        dismissDiscardIfAsked(app)
 
-        // Cancel keeps it: the row is still there and still counted (a swipe Delete with the destructive role took the
-        // row out before the answer, and the list's next update stopped the app).
-        swipeDelete(row, prefix: prefix, in: app, screenshot: "product-swipe")
+        // Cancel keeps it: the row is still there (a swipe Delete with the destructive role took the row out before
+        // the answer, and the list's next update stopped the app).
+        app.openBusinessScreen(row: "more.productsRow")
+        let row = app.button(prefix: "products.row.", containing: "Peptide Serum UI")
+        search("Peptide Serum UI", in: app)
+        XCTAssertTrue(row.waitToExist(timeout: 5), "the product made on the form is not on Products")
+        swipeDeleteProduct(row, in: app, screenshot: "product-swipe")
         app.cancelDeletion(confirm: "products.deleteConfirmButton")
         XCTAssertTrue(row.waitToExist(timeout: 3), "Cancel kept the product on the list")
-
-        // Deleted from the same list with the Products question.
-        swipeDelete(row, prefix: prefix, in: app, screenshot: "product-swipe-again")
+        swipeDeleteProduct(row, in: app, screenshot: "product-swipe-again")
         app.tapButton("products.deleteConfirmButton")
         XCTAssertTrue(row.waitToVanish(timeout: 5), "the product left the list")
-        endSearch(in: app)
-        app.tapButton(prefix + "doneButton")
-        XCTAssertTrue(productsRow.waitToExist(timeout: 5))
-        XCTAssertFalse(productsRow.label.contains("Peptide Serum UI"), productsRow.label)
-
-        // Gone everywhere: open again, the list no longer offers it.
-        productsRow.tap()
-        XCTAssertTrue(app.buttons[prefix + "newButton"].waitToExist(timeout: 5))
-        search("Peptide Serum UI", in: app)
-        XCTAssertFalse(app.button(prefix: prefix, containing: "Peptide Serum UI").waitToExist(timeout: 2))
     }
 
+    /// Skin condition's quick answers are chips on the visit form (VISIT-1): "+ New option" saves the answer to reuse
+    /// (the sheet's default) and chooses it; a long press offers Delete from list (D137), which asks the question of
+    /// the place that keeps it and takes the chip off the form.
     func testASavedFieldAnswerIsCreatedAndDeletedFromTheVisitForm() {
         let app = XCUIApplication.launchedOnTreatmentFlow()
         XCTAssertTrue(app.element("treatmentFlow.form").waitToExist(timeout: 30))
-        // Skin condition has twelve quick answers: past six they are a row that pushes the list.
-        let answersRow = app.buttons["treatmentFlow.form.field.esthetician.skinCondition.options"]
-        XCTAssertTrue(answersRow.waitToExist(timeout: 10), "no Skin condition answers row")
-        app.scrollAboveBottomBar(answersRow)
         let prefix = "treatmentFlow.form.field.esthetician.skinCondition.option."
-        answersRow.tap()
-
-        // New answer, saved to reuse (the sheet's default): on the list and ticked.
-        app.tapButton(prefix + "newButton")
+        let add = app.buttons["treatmentFlow.form.field.esthetician.skinCondition.addOption"]
+        XCTAssertTrue(app.scrollUntilVisible(add), "no New option on Skin condition")
+        app.scrollAboveBottomBar(add)
+        add.tap()
         app.type("Glass Skin UI", intoField: "optionAdd.field")
         app.tapButton("optionAdd.confirm")
-        let row = app.button(prefix: prefix, containing: "Glass Skin UI")
-        search("Glass Skin UI", in: app)
-        XCTAssertTrue(row.waitToExist(timeout: 5), "the new answer is on the list")
+        let chip = app.buttons[prefix + "Glass Skin UI"]
+        XCTAssertTrue(chip.waitToExist(timeout: 5), "the new answer is not a chip on the form")
+        XCTAssertTrue(chip.isSelected, "the new answer is not chosen")
 
-        // Deleted from the same list with the question of the place that keeps it.
-        swipeDelete(row, prefix: prefix, in: app, screenshot: "field-answer-swipe")
+        chip.press(forDuration: 1.0)
+        app.tapButton("optionChips.deleteButton")
         let confirmIDs = ["recordTemplate.optionDeleteConfirmButton", "personalization.deleteConfirmButton"]
         let confirm = app.buttons.matching(NSPredicate(format: "identifier IN %@", confirmIDs)).firstMatch
         XCTAssertTrue(confirm.waitToExist(timeout: 5), "no delete question")
+        save(app, "field-answer-delete")
         confirm.tap()
-        XCTAssertTrue(row.waitToVanish(timeout: 5), "the answer left the list")
-        endSearch(in: app)
-        app.tapButton(prefix + "doneButton")
-        XCTAssertTrue(answersRow.waitToExist(timeout: 5))
-        XCTAssertFalse(answersRow.label.contains("Glass Skin UI"), answersRow.label)
-
-        // Gone everywhere: open again, the list no longer offers it.
-        answersRow.tap()
-        XCTAssertTrue(app.buttons[prefix + "newButton"].waitToExist(timeout: 5))
-        search("Glass Skin UI", in: app)
-        XCTAssertFalse(app.button(prefix: prefix, containing: "Glass Skin UI").waitToExist(timeout: 2))
+        XCTAssertTrue(chip.waitToVanish(timeout: 5), "the answer is still offered on the form")
+        XCTAssertTrue(app.buttons[prefix + "Oily"].exists, "the other answers stay")
     }
 
     func testAQuickReplyIsCreatedAndDeletedFromTheMessageSheet() {
@@ -294,6 +277,18 @@ extension CreateAndDeleteUITests {
         let delete = app.buttons.matching(NSPredicate(
             format: "identifier BEGINSWITH %@ AND identifier ENDSWITH '.deleteAction'", prefix
         )).firstMatch
+        XCTAssertTrue(delete.waitToExist(timeout: 5), "no Delete on the swipe")
+        save(app, screenshot)
+        delete.tap()
+    }
+
+    /// Opens a Products row's trailing swipe and taps its Delete (`products.deleteAction.<id>`).
+    private func swipeDeleteProduct(_ row: XCUIElement, in app: XCUIApplication, screenshot: String) {
+        XCTAssertTrue(row.waitToExist(timeout: 5), "no row to delete")
+        app.scrollUntilVisible(row)
+        row.swipeLeft()
+        let delete = app.buttons
+            .matching(NSPredicate(format: "identifier BEGINSWITH 'products.deleteAction.'")).firstMatch
         XCTAssertTrue(delete.waitToExist(timeout: 5), "no Delete on the swipe")
         save(app, screenshot)
         delete.tap()

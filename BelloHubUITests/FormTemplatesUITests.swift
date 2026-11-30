@@ -28,7 +28,13 @@ final class FormTemplatesUITests: XCTestCase {
         XCTAssertEqual(sun.value as? String, "0")
         sun.tap()
         XCTAssertEqual(sun.value as? String, "1")
-        app.tapButton("formTemplates.months.6")
+        // How often is a native menu on one row (PICK-1, D108): choosing 6 months shows it as the row's value.
+        let sixMonths = app.buttons.matching(NSPredicate(
+            format: "identifier == 'formTemplates.monthsMenu' AND label CONTAINS '6 months'"
+        )).firstMatch
+        app.chooseMenuItem(
+            "formTemplates.months.6", englishLabel: "6 months", from: "formTemplates.monthsMenu", opens: sixMonths
+        )
         XCTAssertTrue(save.isEnabled)
         save.tap()
 
