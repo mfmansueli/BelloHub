@@ -39,7 +39,8 @@ struct FormsProSheet: View {
         }
         .safeAreaInset(edge: .bottom, spacing: 0) { actions }
         .background(Palette.bg)
-        .presentationDetents([.medium, .large])
+        // Full height: at the accessibility sizes a half sheet hid the title and the line behind the two buttons.
+        .presentationDetents([.large])
         .presentationDragIndicator(.visible)
         .belloSheet(isPresented: $showsPlans) { PaywallSheet(mode: .plan) }
         .onChange(of: subscription?.hasActivePlan ?? false) { _, active in
