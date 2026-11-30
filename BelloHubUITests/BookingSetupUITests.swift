@@ -72,7 +72,7 @@ final class BookingSetupUITests: XCTestCase {
     /// new address, who sees it, the live preview with both map links, saved and shown on the row.
     func testWhereYouWork() {
         let app = XCUIApplication.launchedOnBookingSetup()
-        app.openMoreRow("more.bookingPageRow")
+        app.openSettingsRow("more.bookingPageRow")
         let row = app.buttons["bookingSettings.workplaceRow"]
         XCTAssertTrue(app.scrollUntilExists(row))
         // The onboarded seed saves an address (UITestSeeding), so she starts with one and removes it.
@@ -118,7 +118,7 @@ final class BookingSetupUITests: XCTestCase {
     /// SET-21: a swipe on a day off asks before it deletes; Cancel keeps it.
     func testSwipingADayOffAsksFirst() {
         let app = XCUIApplication.launchedOnBookingSetup()
-        app.openMoreRow("more.availabilityRow")
+        app.openSettingsRow("more.availabilityRow")
         XCTAssertTrue(app.scrollUntilExists(app.buttons["availability.addDayOffButton"]))
         app.tapButton("availability.addDayOffButton")
         app.tapButton("availability.dayOffSheet.saveButton")
@@ -137,7 +137,7 @@ final class BookingSetupUITests: XCTestCase {
 
     func testPolicyScreensDoNotStackInALoop() {
         let app = XCUIApplication.launchedOnBookingSetup()
-        app.openMoreRow("more.bookingPageRow")
+        app.openSettingsRow("more.bookingPageRow")
         XCTAssertTrue(app.scrollUntilExists(app.buttons["bookingSettings.noShowRow"]))
         app.tapButton("bookingSettings.noShowRow")
         XCTAssertTrue(app.scrollUntilExists(app.buttons["noShowPolicy.freePeriodRow"]))
@@ -155,7 +155,7 @@ final class BookingSetupUITests: XCTestCase {
 
     func testPoliciesAndQuickReplies() {
         let app = XCUIApplication.launchedOnBookingSetup()
-        app.openMoreRow("more.bookingPageRow")
+        app.openSettingsRow("more.bookingPageRow")
         XCTAssertTrue(app.scrollUntilExists(app.buttons["bookingSettings.cancelRow"]))
 
         // Cancellations: a longer free window changes what clients read.
@@ -195,7 +195,7 @@ final class BookingSetupUITests: XCTestCase {
     /// off is kept when she comes back.
     func testSlotIntervalAndCompactDay() {
         let app = XCUIApplication.launchedOnBookingSetup()
-        app.openMoreRow("more.bookingPageRow")
+        app.openSettingsRow("more.bookingPageRow")
         // Start times and the compact day sit under "More options" (routine item 10).
         let moreOptions = app.buttons["bookingSettings.moreOptions"]
         XCTAssertTrue(app.scrollUntilExists(moreOptions))
@@ -228,7 +228,7 @@ final class BookingSetupUITests: XCTestCase {
     /// fills the fields of her place.
     func testWhereYouSeeClientsHomeVisitsAndSearch() {
         let app = XCUIApplication.launchedOnBookingSetup()
-        app.openMoreRow("more.bookingPageRow")
+        app.openSettingsRow("more.bookingPageRow")
         let row = app.buttons["bookingSettings.workplaceRow"]
         XCTAssertTrue(app.scrollUntilExists(row))
         app.tapButton("bookingSettings.workplaceRow")

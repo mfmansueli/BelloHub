@@ -17,7 +17,7 @@ extension SheetSurfaceAuditUITests {
         SheetSurfaceVisit(
             name: "push-" + row.replacingOccurrences(of: "more.", with: ""), kind: .push, ready: "BackButton"
         ) { app in
-            app.openMoreRow(row)
+            app.openSettingsRow(row)
         }
     } + [
         SheetSurfaceVisit(

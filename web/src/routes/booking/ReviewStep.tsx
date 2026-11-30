@@ -22,7 +22,7 @@ import { useRecall } from '../../app/booking/recall';
 import { isHomeVisit } from '../../app/booking/where';
 import { Button, ExternalLink, LinkButton } from '../../components/Button';
 import { Icon } from '../../components/Icon';
-import { Notice, Seal } from '../../components/Feedback';
+import { Seal, StatusLine } from '../../components/Feedback';
 import { Footer, ProHeader, Screen, Title, useDocumentTitle } from '../../components/Layout';
 import { MessageButton, NoMessageNumber } from '../../components/MessagePro';
 import { PersonalLink } from '../../components/PersonalLink';
@@ -139,9 +139,9 @@ export function ReviewStep({ profile }: { profile: PublicProfile }): JSX.Element
         {isHomeVisit(result) ? <HomeVisitCard professional={profile} /> : null}
 
         {result.requestExpiresAt === undefined ? null : (
-          <Notice kind="quiet" icon="clock" testId="request-expires">
+          <StatusLine icon="clock" testId="request-expires">
             {t('bk10.wa.expires', { name: profile.firstName, date: format.longDate(result.requestExpiresAt), time: format.time(result.requestExpiresAt) })}
-          </Notice>
+          </StatusLine>
         )}
 
         <Button variant="tertiary" onClick={backToPage} testId="back-to-page">
@@ -175,9 +175,9 @@ export function ReviewStep({ profile }: { profile: PublicProfile }): JSX.Element
       {/* D116: the server's answer says it is a home visit (on a home-visits-only page the draft never chose it). */}
       {result.status === 'pendingApproval' && isHomeVisit(result) ? <HomeVisitCard professional={profile} /> : null}
 
-      <Notice kind="info" icon="check" live="polite" title={t('bk10.sent')} testId="request-sent">
+      <StatusLine tone="success" icon="check" live="polite" title={t('bk10.sent')} testId="request-sent">
         {t('bk10.sentText', { name: profile.firstName })}
-      </Notice>
+      </StatusLine>
 
       {/* WEB-08: the request's own link is there now, not only in the e-mail that comes with her answer. */}
       {result.status !== 'pendingApproval' ? null : (
@@ -192,9 +192,9 @@ export function ReviewStep({ profile }: { profile: PublicProfile }): JSX.Element
 
       {/* CROSS-SYSTEM-12: a verified request is released too when she does not answer in time. */}
       {result.status !== 'pendingApproval' || result.requestExpiresAt === undefined ? null : (
-        <Notice kind="quiet" icon="clock" testId="request-expires">
+        <StatusLine icon="clock" testId="request-expires">
           {t('bk10.wa.expires', { name: profile.firstName, date: format.longDate(result.requestExpiresAt), time: format.time(result.requestExpiresAt) })}
-        </Notice>
+        </StatusLine>
       )}
 
       <Button variant="secondary" onClick={backToPage} testId="back-to-page">

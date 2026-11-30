@@ -136,7 +136,7 @@ Not measured: battery of the voice flow (voice capture is unavailable in v1).
 - **Accessibility (S12)**: opt-in `AccessibilityAuditUITests` (all audit types except pixel contrast; en and pt-BR;
   default size and AX5; Increase Contrast and Reduce Motion on through the new DEBUG hooks `-uiIncreaseContrast`
   (`HighContrastTraitOverride`, window-scene trait) and `-uiReduceMotion`). Fixed: onboarding step bar hit region,
-  logo read as one image, `MoreRow` and Services link rows wrap, Services add-row icon follows Dynamic Type, no isolate
+  logo read as one image, `SettingsRow` and Services link rows wrap, Services add-row icon follows Dynamic Type, no isolate
   marks around the form key. Documented exceptions (system bars, scrolling text fields, capped insight numbers, two
   Services rows that do grow): see `docs/agent-notes/accessibility-audit.md`, which also holds the manual VoiceOver
   pass list with the rotor order per screen. Contrast: XCTest's pixel check flagged 187 pairs far above 4.5:1 with and
@@ -183,7 +183,7 @@ Third batch adds: `firebase/functions` (new `suggestBookingTime`, `contracts/own
 `scripts/sync-server-contract.sh` if both sides changed); `docs/14-HUMAN-TASKS.md` (H18 row and section);
 `BelloHubTests/Models/Locale/NavigationTitleFitTests.swift` (one key); `BelloHub/SupportFiles/LaunchOptions.swift`
 and `View+UITesting.swift` (two hooks); `DesignSystem/Components/StepProgressBar.swift`, `BrandLockup.swift`,
-`Screens/More/Rows/MoreRow.swift`, `Screens/Services/ServicesContentView.swift`, `Screens/Inbox/**`,
+`Screens/More/Rows/SettingsRow.swift`, `Screens/Services/ServicesContentView.swift`, `Screens/Inbox/**`,
 `Managers/Inbox/BookingSyncService.swift` (error text moved to `BookingSyncService+ErrorText.swift`).
 Not touched: `docs/PROGRESS.md`, `docs/review`, `docs/strings`, `legal/`, `web/`. Functions are **not deployed**:
 `suggestBookingTime` needs a functions deploy before the button works against dev.

@@ -25,7 +25,7 @@ Screens: `2.5 More` (restructured), `6.12 Tags`, `6.13 RecordTemplate`. Branch b
 
 ## Files owned
 
-`BelloHub/Screens/More/**` (`MoreTab`, `MoreView`, `Rows/MoreRow`, `Support/MoreRoute`, `Support/MoreSummary`),
+`BelloHub/Screens/More/**` (`MoreTab`, `MoreView`, `Rows/SettingsRow`, `Support/MoreRoute`, `Support/MoreSummary`),
 `BelloHub/Screens/Tags/**`, `BelloHub/Screens/RecordTemplate/**`, `BelloHub/Managers/Business/ProfileService.swift`,
 `BelloHub/Models/Business/{RecordFieldKind,RecordFieldSetting,RecordTemplate,IntakeItem}.swift`,
 `BelloHub/Models/Client/Tag+Ordering.swift`, `BelloHub/Models/Common/Array+Reorder.swift`,

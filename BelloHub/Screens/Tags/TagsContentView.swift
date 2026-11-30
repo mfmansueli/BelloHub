@@ -47,22 +47,45 @@ struct TagsContentView: View {
         }
     }
 
+    // MARK: - Notices
+
+    /// A problem the list shows; loading comes first, since without it the list is not what she has.
+    private enum Notice: Identifiable {
+        case load(String)
+        case save(String)
+
+        var id: String {
+            switch self {
+            case .load: "load"
+            case .save: "save"
+            }
+        }
+    }
+
+    private var notices: [Notice] {
+        [viewModel.errorMessage.map(Notice.load), viewModel.saveErrorMessage.map(Notice.save)].compactMap { $0 }
+    }
+
+    @ViewBuilder
+    private func notice(_ notice: Notice) -> some View {
+        switch notice {
+        case .load(let message):
+            ErrorNotice(message: message, actionTitle: "tags.retry", action: viewModel.load)
+                .accessibilityIdentifier("tags.error")
+        case .save(let message):
+            ErrorNotice(message: message, actionTitle: "tags.dismiss", action: viewModel.dismissSaveError)
+                .accessibilityIdentifier("tags.saveError")
+        }
+    }
+
     // MARK: - List
 
     private var list: some View {
         List {
-            if let message = viewModel.errorMessage {
+            if !notices.isEmpty {
                 Section {
-                    ErrorNotice(message: message, actionTitle: "tags.retry", action: viewModel.load)
-                        .accessibilityIdentifier("tags.error")
-                        .listRowBackground(Color.clear)
-                        .listRowInsets(EdgeInsets())
-                }
-            }
-            if let message = viewModel.saveErrorMessage {
-                Section {
-                    ErrorNotice(message: message, actionTitle: "tags.dismiss", action: viewModel.dismissSaveError)
-                        .accessibilityIdentifier("tags.saveError")
+                    // One problem at a time (D126): what blocks the list first, the rest behind "2 notices".
+                    NoticeStack(notices: notices, identifier: "tags.notices") { notice($0) }
                         .listRowBackground(Color.clear)
                         .listRowInsets(EdgeInsets())
                 }

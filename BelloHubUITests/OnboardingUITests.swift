@@ -199,7 +199,7 @@ final class OnboardingUITests: XCTestCase {
         XCTAssertTrue(app.element("onboarding.ready.linkRow").label.contains("maria-silva"))
         app.tapButton("onboarding.ready.continueButton")
 
-        app.openMoreRow("more.bookingPageRow")
+        app.openSettingsRow("more.bookingPageRow")
         let row = app.buttons["bookingSettings.workplaceRow"]
         XCTAssertTrue(app.scrollUntilExists(row))
         XCTAssertTrue(row.label.contains("Rua Augusta"), row.label)
@@ -224,7 +224,7 @@ final class OnboardingUITests: XCTestCase {
         XCTAssertTrue(place.label.contains("Zona Sul"), place.label)
         app.tapButton("onboarding.ready.continueButton")
 
-        app.openMoreRow("more.bookingPageRow")
+        app.openSettingsRow("more.bookingPageRow")
         app.tapButton("bookingSettings.workplaceRow")
         let area = app.textFields["workplace.areaField"]
         XCTAssertTrue(area.waitToExist(timeout: 5))

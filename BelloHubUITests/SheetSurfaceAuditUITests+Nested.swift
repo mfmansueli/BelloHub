@@ -48,7 +48,7 @@ extension SheetSurfaceAuditUITests {
             app.tapButton("newClient.importRow")
         },
         SheetSurfaceVisit(name: "import-in-integrations", kind: .sheet, ready: "importClients.sources.title") { app in
-            app.openMoreRow("more.integrationsRow")
+            app.openSettingsRow("more.integrationsRow")
             app.tapButton("integrations.importButton")
         },
         SheetSurfaceVisit(
