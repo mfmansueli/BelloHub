@@ -27,6 +27,8 @@ actor FakeInboxRepository: InboxRepository {
     private(set) var offers: [WaitlistOffer] = []
     /// What each form link published, by link id (nil for the health form), so a test can check no values left.
     private(set) var publishedForms: [String: PublicForm?] = [:]
+    /// The clock a new form link's expiry counts from, so a suite on its own fixed time gets an open link.
+    private(set) var formLinkNow = TestClock.now
     /// The sealed mailbox: what `mailboxItems` lists, and the envelopes kept "in Storage" for `mailboxItem(id:)`.
     private(set) var mailbox: [MailboxItem] = []
     private var storedEnvelopes: [String: SealedEnvelope] = [:]
@@ -43,6 +45,10 @@ actor FakeInboxRepository: InboxRepository {
         self.bookings = bookings
         self.requests = requests
         self.waitlist = waitlist
+    }
+
+    func setFormLinkNow(_ now: Date) {
+        formLinkNow = now
     }
 
     func setWriteFailure(_ error: BookingRepositoryError?) {
@@ -358,7 +364,7 @@ extension FakeInboxRepository {
         let token = String(("Form" + linkId.filter { $0.isLetter || $0.isNumber } + String(repeating: "0", count: 22))
             .prefix(22))
         let url = URL(string: "https://bellohub.app/f/\(token)") ?? URL(filePath: "/")
-        return FormLinkAddress(url: url, expiresAt: TestClock.now.addingTimeInterval(FormLinkRules.lifetime))
+        return FormLinkAddress(url: url, expiresAt: formLinkNow.addingTimeInterval(FormLinkRules.lifetime))
     }
 
     func cancelFormLink(linkId: String) async throws {

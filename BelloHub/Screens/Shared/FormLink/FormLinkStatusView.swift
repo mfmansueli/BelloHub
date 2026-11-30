@@ -108,6 +108,8 @@ struct FormLinkStatusView: View {
             }
             .padding(Spacing.md)
             .belloCard()
+            // .contain keeps Copy its own identifier: on a plain container the card's id would replace it.
+            .accessibilityElement(children: .contain)
             .accessibilityIdentifier("formLink.address")
             Text(individualNote)
                 .font(Typography.footnote).foregroundStyle(Palette.ink2)

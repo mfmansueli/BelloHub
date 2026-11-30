@@ -21,6 +21,7 @@ struct FormLinkServiceTests {
 
     private func makeRig(hasPro: Bool = true, health: Bool = true) async throws -> Rig {
         let inbox = FakeInboxRepository()
+        await inbox.setFormLinkNow(formsNow)
         let vault = VaultService(repository: InMemoryClientRecordRepository())
         if health { try await #require(vault.repository).save(makeHealthTemplate(version: 2)) }
         let suite = "test.formLinks.\(UUID().uuidString)"
