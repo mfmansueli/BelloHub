@@ -164,6 +164,16 @@ ficha" for the visit fields, it *scheda del trattamento* / "Campi della scheda",
 fiche", de "Felder der Akte", id *rekam*, a form called *ficha / scheda / fiche*); hi *उपचार* in any form is a `LANG-03`
 rule (§4.5).
 
+**One word for the visit (LANG-12, decided 2026-11-30).** The visit itself (the treatment done and its record: the
+Incident sheet's link, a summary, "at this visit", the visit fields) uses the word of `visitDetail.title` and nothing
+else: pt-BR/pt-PT *atendimento* (masculine: *Sem atendimento vinculado/associado*, *o primeiro atendimento*), es/es-MX
+*visita*, it *visita*, fr *visite*, de *Besuch*, tr *ziyaret*, id *kunjungan*, hi *विज़िट*, ar *الزيارة*. Never the
+booking word (pt *agendamento*/*marcação*, es *cita*, it *appuntamento*, fr *rendez-vous*, de *Termin*, tr *randevu*,
+hi *अपॉइंटमेंट*, ar *موعد*) and never *sessão/séance* (a session is one visit of a series). The English master says
+"visit" for both; the localization picks by meaning: what was booked or moved is the appointment, what was done and
+written down is the visit. A visit to come back for is the follow-up (pt-BR *retorno*). Kept on purpose: the glossary's
+badge "Primeira visita" (LANG-10) and home visit (D116).
+
 ### 4.5 Native review of every localization (2026-11-25)
 
 | Language | Address: professional / clients | Register and trade words (what a professional there really says) |

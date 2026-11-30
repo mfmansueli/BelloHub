@@ -4496,7 +4496,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Os clientes deixam de o poder adicionar. As visitas passadas não mudam."
+            "value" : "Os clientes deixam de o poder adicionar. Os atendimentos passados não mudam."
           }
         },
         "tr" : {
@@ -7850,7 +7850,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Schreibt eine kurze Zusammenfassung des Termins zum Prüfen"
+            "value" : "Schreibt eine kurze Zusammenfassung des Besuchs zum Prüfen"
           }
         },
         "en" : {
@@ -7886,7 +7886,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rédige un court résumé de la séance à vérifier"
+            "value" : "Rédige un court résumé de la visite à vérifier"
           }
         },
         "hi" : {
@@ -7916,7 +7916,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Escreve um breve resumo da visita para confirmar"
+            "value" : "Escreve um breve resumo do atendimento para confirmar"
           }
         },
         "tr" : {
@@ -13868,7 +13868,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Notícias depois da visita"
+            "value" : "Notícias depois do atendimento"
           }
         },
         "tr" : {
@@ -68108,7 +68108,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Visitas, registos, fotografias, fichas de saúde e notas são apagados deste iPhone e do seu iCloud, e o servidor de marcações também esquece esta pessoa. Não é possível anular. Exporte primeiro se foi pedida uma cópia."
+            "value" : "Atendimentos, registos, fotografias, fichas de saúde e notas são apagados deste iPhone e do seu iCloud, e o servidor de marcações também esquece esta pessoa. Não é possível anular. Exporte primeiro se foi pedida uma cópia."
           }
         },
         "tr" : {
@@ -76400,7 +76400,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Visitas, registos, fotografias e notas dos dois perfis são reunidos. Não é possível anular."
+            "value" : "Atendimentos, registos, fotografias e notas dos dois perfis são reunidos. Não é possível anular."
           }
         },
         "tr" : {
@@ -81446,13 +81446,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Visitas"
+            "value" : "Atendimentos"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Visitas"
+            "value" : "Atendimentos"
           }
         },
         "tr" : {
@@ -82076,13 +82076,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Última visita"
+            "value" : "Último atendimento"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Última visita"
+            "value" : "Último atendimento"
           }
         },
         "tr" : {
@@ -87572,7 +87572,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Notícias depois das visitas"
+            "value" : "Notícias depois dos atendimentos"
           }
         },
         "tr" : {
@@ -109274,13 +109274,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Última visita"
+            "value" : "Último atendimento"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Última visita"
+            "value" : "Último atendimento"
           }
         },
         "tr" : {
@@ -112064,13 +112064,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Visitas"
+            "value" : "Atendimentos"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Visitas"
+            "value" : "Atendimentos"
           }
         },
         "tr" : {
@@ -116048,13 +116048,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "مُلئت خلال موعد."
+            "value" : "مُلئت خلال زيارة."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bei einem Termin ausgefüllt."
+            "value" : "Bei einem Besuch ausgefüllt."
           }
         },
         "en" : {
@@ -116072,31 +116072,31 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rellenada en una cita."
+            "value" : "Rellenada en una visita."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Llenada en una cita."
+            "value" : "Llenada en una visita."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Llenada en una cita."
+            "value" : "Llenada en una visita."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Remplie lors d'un rendez-vous."
+            "value" : "Remplie lors d'une visite."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "एक अपॉइंटमेंट में भरा गया।"
+            "value" : "एक विज़िट में भरा गया।"
           }
         },
         "id" : {
@@ -116108,7 +116108,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Compilata durante un appuntamento."
+            "value" : "Compilata durante una visita."
           }
         },
         "pt-BR" : {
@@ -116120,13 +116120,13 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Preenchida numa sessão."
+            "value" : "Preenchida num atendimento."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bir randevuda dolduruldu."
+            "value" : "Bir ziyarette dolduruldu."
           }
         }
       }
@@ -132050,7 +132050,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ex.: Falar sobre isto na próxima visita. Só visível para si."
+            "value" : "Ex.: Falar sobre isto no próximo atendimento. Só visível para si."
           }
         },
         "tr" : {
@@ -147464,7 +147464,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Os clientes respondem antes da primeira visita."
+            "value" : "Os clientes respondem antes do primeiro atendimento."
           }
         },
         "tr" : {
@@ -149636,7 +149636,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Antes da primeira visita"
+            "value" : "Antes do primeiro atendimento"
           }
         },
         "tr" : {
@@ -160274,7 +160274,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Abra o perfil do cliente, toque em Editar e depois em Eliminar dados (antes, em Exportar dados, se ele quiser uma cópia). Visitas, registos, fotografias, fichas de saúde e notas são apagados deste iPhone, do seu iCloud e do servidor de marcações."
+            "value" : "Abra o perfil do cliente, toque em Editar e depois em Eliminar dados (antes, em Exportar dados, se ele quiser uma cópia). Atendimentos, registos, fotografias, fichas de saúde e notas são apagados deste iPhone, do seu iCloud e do servidor de marcações."
           }
         },
         "tr" : {
@@ -174806,13 +174806,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nomes e telefones bastam. A ficha cresce a cada visita."
+            "value" : "Nomes e telefones bastam. A ficha cresce a cada atendimento."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nomes e telefones bastam. A ficha cresce a cada visita."
+            "value" : "Nomes e telefones bastam. A ficha cresce a cada atendimento."
           }
         },
         "tr" : {
@@ -178952,13 +178952,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Agendar uma visita de verificação"
+            "value" : "Agendar um retorno"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Marcar uma visita de verificação"
+            "value" : "Marcar um atendimento de controlo"
           }
         },
         "tr" : {
@@ -180062,7 +180062,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Termin"
+            "value" : "Besuch"
           }
         },
         "en" : {
@@ -180122,13 +180122,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Visita"
+            "value" : "Atendimento"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Visita"
+            "value" : "Atendimento"
           }
         },
         "tr" : {
@@ -180152,7 +180152,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Keinem Termin zugeordnet"
+            "value" : "Keinem Besuch zugeordnet"
           }
         },
         "en" : {
@@ -180212,13 +180212,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sem visita vinculada"
+            "value" : "Sem atendimento vinculado"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sem visita associada"
+            "value" : "Sem atendimento associado"
           }
         },
         "tr" : {
@@ -208730,7 +208730,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pedidos que esperam a sua resposta, alterações e tudo sobre as visitas de hoje chegam-lhe sempre."
+            "value" : "Pedidos que esperam a sua resposta, alterações e tudo sobre os atendimentos de hoje chegam-lhe sempre."
           }
         },
         "tr" : {
@@ -210080,7 +210080,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lembretes e resumos esperam pelo fim do horário de silêncio. Alertas da sua página, fichas de saúde e notícias dos clientes chegam sem som; um cliente atrasado e as visitas de hoje continuam a tocar. Para silenciar tudo, use um modo de Foco."
+            "value" : "Lembretes e resumos esperam pelo fim do horário de silêncio. Alertas da sua página, fichas de saúde e notícias dos clientes chegam sem som; um cliente atrasado e os atendimentos de hoje continuam a tocar. Para silenciar tudo, use um modo de Foco."
           }
         },
         "tr" : {
@@ -210260,7 +210260,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "À noite, quando uma visita ainda não tem registo"
+            "value" : "À noite, quando um atendimento ainda não tem registo"
           }
         },
         "tr" : {
@@ -215384,13 +215384,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Antes da primeira visita"
+            "value" : "Antes do primeiro atendimento"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Antes da primeira visita"
+            "value" : "Antes do primeiro atendimento"
           }
         },
         "tr" : {
@@ -220700,7 +220700,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Visita após visita"
+            "value" : "Atendimento após atendimento"
           }
         },
         "tr" : {
@@ -221324,13 +221324,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "6ª visita"
+            "value" : "6º atendimento"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "6.ª visita"
+            "value" : "6.º atendimento"
           }
         },
         "tr" : {
@@ -251378,7 +251378,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Um cliente deu notícias depois da visita."
+            "value" : "Um cliente deu notícias depois do atendimento."
           }
         },
         "tr" : {
@@ -259598,7 +259598,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Termin"
+            "value" : "Besuch"
           }
         },
         "en" : {
@@ -259658,13 +259658,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Visita"
+            "value" : "Atendimento"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Visita"
+            "value" : "Atendimento"
           }
         },
         "tr" : {
@@ -267794,7 +267794,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bei neuen Terminen erscheint sie nicht mehr; gespeicherte Einträge bleiben, wie sie sind."
+            "value" : "Bei neuen Besuchen erscheint sie nicht mehr; gespeicherte Einträge bleiben, wie sie sind."
           }
         },
         "en" : {
@@ -267812,25 +267812,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ya no aparecerá en las próximas citas; los registros guardados no cambian."
+            "value" : "Ya no aparecerá en las próximas visitas; los registros guardados no cambian."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ya no aparecerá en las próximas citas; los registros guardados no cambian."
+            "value" : "Ya no aparecerá en las próximas visitas; los registros guardados no cambian."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ya no aparecerá en las próximas citas; los registros guardados no cambian."
+            "value" : "Ya no aparecerá en las próximas visitas; los registros guardados no cambian."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Les prochains rendez-vous ne la proposeront plus ; les fiches de soin enregistrées ne changent pas."
+            "value" : "Les prochaines visites ne la proposeront plus ; les fiches de soin enregistrées ne changent pas."
           }
         },
         "hi" : {
@@ -268712,19 +268712,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se pide solo en citas de estos servicios. Los registros guardados no cambian."
+            "value" : "Se pide solo en visitas de estos servicios. Los registros guardados no cambian."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se pide solo en citas de estos servicios. Los registros guardados no cambian."
+            "value" : "Se pide solo en visitas de estos servicios. Los registros guardados no cambian."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se pide solo en citas de estos servicios. Los registros guardados no cambian."
+            "value" : "Se pide solo en visitas de estos servicios. Los registros guardados no cambian."
           }
         },
         "fr" : {
@@ -291692,13 +291692,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Teste de alergia antes da primeira visita"
+            "value" : "Teste de alergia antes do primeiro atendimento"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Teste de alergia antes da primeira visita"
+            "value" : "Teste de alergia antes do primeiro atendimento"
           }
         },
         "tr" : {
@@ -294848,7 +294848,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Não aparece em Para contactar nem ao marcar ou registar uma visita. As visitas dele ficam como estão."
+            "value" : "Não aparece em Para contactar nem ao marcar ou registar um atendimento. Os atendimentos dele ficam como estão."
           }
         },
         "tr" : {
@@ -297998,7 +297998,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sai de Para contactar e deixa de aparecer ao marcar ou registar uma visita. As visitas ficam, e pode retomá-lo quando quiser."
+            "value" : "Sai de Para contactar e deixa de aparecer ao marcar ou registar um atendimento. Os atendimentos ficam, e pode retomá-lo quando quiser."
           }
         },
         "tr" : {
@@ -328046,13 +328046,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يُحفظ في السجل الخاص بهذا الموعد."
+            "value" : "يُحفظ في السجل الخاص بهذه الزيارة."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bleibt im privaten Eintrag dieses Termins."
+            "value" : "Bleibt im privaten Eintrag dieses Besuchs."
           }
         },
         "en" : {
@@ -328070,31 +328070,31 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se guarda en el registro privado de esta cita."
+            "value" : "Se guarda en el registro privado de esta visita."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se guarda en el registro privado de esta cita."
+            "value" : "Se guarda en el registro privado de esta visita."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se guarda en el registro privado de esta cita."
+            "value" : "Se guarda en el registro privado de esta visita."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Reste dans la fiche privée de ce rendez-vous."
+            "value" : "Reste dans la fiche privée de cette visite."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "इस अपॉइंटमेंट के निजी रिकॉर्ड में रहता है।"
+            "value" : "इस विज़िट के निजी रिकॉर्ड में रहता है।"
           }
         },
         "id" : {
@@ -328106,7 +328106,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Resta nella scheda trattamento privata di questo appuntamento."
+            "value" : "Resta nella scheda trattamento privata di questa visita."
           }
         },
         "pt-BR" : {
@@ -328124,7 +328124,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bu randevunun özel kaydında kalır."
+            "value" : "Bu ziyaretin özel kaydında kalır."
           }
         }
       }
@@ -337664,13 +337664,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Escreva o registro desta visita"
+            "value" : "Escreva o registro deste atendimento"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Escreva o registo desta visita"
+            "value" : "Escreva o registo deste atendimento"
           }
         },
         "tr" : {
@@ -340928,13 +340928,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تم تسجيل تفاعل في هذا الموعد."
+            "value" : "تم تسجيل تفاعل في هذه الزيارة."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Du hast bei diesem Termin eine Reaktion festgehalten."
+            "value" : "Du hast bei diesem Besuch eine Reaktion festgehalten."
           }
         },
         "en" : {
@@ -340952,31 +340952,31 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Has anotado una reacción en esta cita."
+            "value" : "Has anotado una reacción en esta visita."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Anotaste una reacción en esta cita."
+            "value" : "Anotaste una reacción en esta visita."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Anotaste una reacción en esta cita."
+            "value" : "Anotaste una reacción en esta visita."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vous avez noté une réaction lors de ce rendez-vous."
+            "value" : "Vous avez noté une réaction lors de cette visite."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपने इस अपॉइंटमेंट में एक प्रतिक्रिया दर्ज की है।"
+            "value" : "आपने इस विज़िट में एक प्रतिक्रिया दर्ज की है।"
           }
         },
         "id" : {
@@ -340988,7 +340988,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hai annotato una reazione in questo appuntamento."
+            "value" : "Hai annotato una reazione in questa visita."
           }
         },
         "pt-BR" : {
@@ -341000,13 +341000,13 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Registou uma reação nesta sessão."
+            "value" : "Registou uma reação neste atendimento."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bu randevuda bir reaksiyon not ettiniz."
+            "value" : "Bu ziyarette bir reaksiyon not ettiniz."
           }
         }
       }
