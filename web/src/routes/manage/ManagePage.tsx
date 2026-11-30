@@ -16,7 +16,8 @@ import { isStale, markChanged, wasChanged } from '../../app/staleBooking';
 import { manageRoute, slugRoute, type Route } from '../../app/router';
 import { Button, ExternalLink, Link, LinkButton } from '../../components/Button';
 import { CalendarSheet } from '../../components/CalendarSheet';
-import { ErrorNotice, Notice, StatusChip, type StatusKind } from '../../components/Feedback';
+import { ErrorNotice, Notice, StatusChip, StatusLine, type StatusKind } from '../../components/Feedback';
+import { pickNotice } from '../../lib/noticeLevels';
 import { Chip } from '../../components/Choices';
 import { Icon } from '../../components/Icon';
 import { Screen, Title, TopBar, Avatar, useDocumentTitle } from '../../components/Layout';
@@ -291,26 +292,39 @@ export function ManagePage({ token, booking, reload }: Props): JSX.Element {
         </div>
       </div>
 
-      {changed ? (
-        <Notice kind="info" icon="info" live="polite" title={t('bk9.changed.title')} testId="changed">
-          {t('bk9.changed.text')}
-        </Notice>
-      ) : null}
-
-      {((request) =>
-        // JOURNEY-16: a request is about a visit still to come; over a canceled or past one it says nothing true.
-        request === undefined || !active ? null : (
-          <Notice kind="warning" icon="clock" testId="asked-move">
-            {t('bk9.askedMove', { when: `${format.weekdayDate(request.requestedStart)} · ${format.time(request.requestedStart)}`, name: pro.firstName })}
-          </Notice>
-        ))(openRequest(booking))}
-
-      {((request) =>
-        request === undefined || !active ? null : (
-          <Notice kind="quiet" icon="info" testId="declined-move">
-            {t('bk9.declinedMove', { when: `${format.weekdayDate(request.requestedStart)} · ${format.time(request.requestedStart)}`, name: pro.firstName })}
-          </Notice>
-        ))(declinedRequest(booking))}
+      {/* D125: one notice under the title. Her last step not going through (a card) comes first; then the move she
+          asked for, then the one that was declined (lines). JOURNEY-16: a request is about a visit still to come; over
+          a canceled or past one it says nothing true. */}
+      {((asked, declined) => {
+        const top = pickNotice([
+          { key: 'changed', level: 3, when: changed },
+          { key: 'asked', level: 1, when: asked !== undefined && active },
+          { key: 'declined', level: 1, when: declined !== undefined && active },
+        ]);
+        const when = (start: string): string => `${format.weekdayDate(start)} · ${format.time(start)}`;
+        if (top === 'changed') {
+          return (
+            <Notice icon="alert" live="polite" title={t('bk9.changed.title')} testId="changed">
+              {t('bk9.changed.text')}
+            </Notice>
+          );
+        }
+        if (top === 'asked' && asked !== undefined) {
+          return (
+            <StatusLine tone="warning" icon="clock" testId="asked-move">
+              {t('bk9.askedMove', { when: when(asked.requestedStart), name: pro.firstName })}
+            </StatusLine>
+          );
+        }
+        if (top === 'declined' && declined !== undefined) {
+          return (
+            <StatusLine icon="info" testId="declined-move">
+              {t('bk9.declinedMove', { when: when(declined.requestedStart), name: pro.firstName })}
+            </StatusLine>
+          );
+        }
+        return null;
+      })(openRequest(booking), declinedRequest(booking))}
 
       <section class="card" aria-label={t('bk8.summary')} data-testid="booking-card">
         <p class="meta strong">{format.weekdayDate(startsAt)}</p>
@@ -346,18 +360,18 @@ export function ManagePage({ token, booking, reload }: Props): JSX.Element {
               {row(t('bk9.cancel'), cancelSub, cancel === 'free' || cancel === 'allowedWithWarning' ? { to: manageRoute(token, 'cancel') } : { href: message('wa.cancel') }, { danger: true, testId: 'cancel' })}
             </li>
           </ul>
-          <Notice kind={cancel === 'free' ? 'quiet' : 'warning'} testId="policy-note">
+          <StatusLine tone={cancel === 'free' ? 'neutral' : 'warning'} icon="clock" testId="policy-note">
             {cancel === 'free' ? t('bk9.note.free', { deadline }) : t('bk9.note.late', { deadline })}
-          </Notice>
+          </StatusLine>
         </section>
       ) : null}
 
       {gone ? null : home ? <HomeVisitCard professional={pro} /> : booking.location === undefined ? null : <PlaceCard location={booking.location} />}
 
       {booking.status === 'pendingApproval' ? (
-        <Notice kind="warning" icon="clock" title={t('bk10.title', { name: pro.firstName })} testId="pending">
+        <StatusLine tone="warning" icon="clock" title={t('bk10.title', { name: pro.firstName })} testId="pending">
           {t('bk9.pending.text', { name: pro.firstName })}
-        </Notice>
+        </StatusLine>
       ) : null}
 
       {showAttend && attend === null ? (
@@ -438,14 +452,14 @@ export function ManagePage({ token, booking, reload }: Props): JSX.Element {
         </section>
       ) : null}
       {attend === 'yes' ? (
-        <Notice kind="info" icon="check" live="polite" title={t('bk9.attend.thanks')} testId="attend-thanks">
+        <StatusLine tone="success" icon="check" live="polite" title={t('bk9.attend.thanks')} testId="attend-thanks">
           {t('bk9.attend.thanksText', { name: pro.firstName })}
-        </Notice>
+        </StatusLine>
       ) : null}
       {attend === 'no' ? (
-        <Notice kind="quiet" icon="info" live="polite" title={t('bk9.attend.noTitle')} testId="attend-no-text">
+        <StatusLine icon="info" live="polite" title={t('bk9.attend.noTitle')} testId="attend-no-text">
           {t('bk9.attend.noText', { name: pro.firstName })}
-        </Notice>
+        </StatusLine>
       ) : null}
 
       {showLate ? (
@@ -555,9 +569,9 @@ function ForgetDevice({ slug }: { slug: string }): JSX.Element | null {
   if (stored === null) return null;
   if (forgotten) {
     return (
-      <Notice kind="quiet" icon="check" live="polite" testId="device-forgotten">
+      <StatusLine tone="success" icon="check" live="polite" testId="device-forgotten">
         {t('bk9.device.forgotten')}
-      </Notice>
+      </StatusLine>
     );
   }
   return (

@@ -34,7 +34,7 @@ final class ConfirmationAnchorUITests: XCTestCase {
         // The Home seed has clients; the plain onboarded seed has none.
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiHome", "-uiDark"])
         XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 10), "no Home")
-        app.openMoreRow("more.privacyRow")
+        app.openSettingsRow("more.privacyRow")
         let perClient = app.buttons["privacy.perClientRow"]
         XCTAssertTrue(perClient.waitToExist(timeout: 5), "no per-client row")
         app.bringIntoView(perClient)

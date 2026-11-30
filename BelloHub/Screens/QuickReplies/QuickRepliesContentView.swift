@@ -21,6 +21,35 @@ struct QuickRepliesContentView: View {
         EdgeInsets(top: 0, leading: Spacing.md, bottom: 0, trailing: Spacing.md)
     }
 
+    /// A problem the list shows; the failed save first, since it is about what she just did.
+    private enum Notice: Identifiable {
+        case save(String)
+        case load(String)
+
+        var id: String {
+            switch self {
+            case .save: "save"
+            case .load: "load"
+            }
+        }
+    }
+
+    private var notices: [Notice] {
+        [viewModel.saveErrorMessage.map(Notice.save), viewModel.errorMessage.map(Notice.load)].compactMap { $0 }
+    }
+
+    @ViewBuilder
+    private func notice(_ notice: Notice) -> some View {
+        switch notice {
+        case .save(let message):
+            ErrorNotice(message: message, actionTitle: "bookingSetup.dismiss", action: viewModel.dismissSaveError)
+                .accessibilityIdentifier("quickReplies.saveError")
+        case .load(let message):
+            ErrorNotice(message: message, actionTitle: "bookingSetup.retry", action: viewModel.load)
+                .accessibilityIdentifier("quickReplies.error")
+        }
+    }
+
     var body: some View {
         List {
             Section {
@@ -29,17 +58,9 @@ struct QuickRepliesContentView: View {
                     .listRowSeparator(.hidden)
                     // A little inset: at none the first letter of a wrapped line is clipped by the list's edge.
                     .listRowInsets(EdgeInsets(top: 0, leading: Spacing.sm, bottom: Spacing.sm, trailing: Spacing.sm))
-                if let message = viewModel.errorMessage {
-                    ErrorNotice(message: message, actionTitle: "bookingSetup.retry", action: viewModel.load)
-                        .accessibilityIdentifier("quickReplies.error")
-                        .listRowBackground(Color.clear)
-                        .listRowInsets(EdgeInsets())
-                }
-                if let message = viewModel.saveErrorMessage {
-                    ErrorNotice(
-                        message: message, actionTitle: "bookingSetup.dismiss", action: viewModel.dismissSaveError
-                    )
-                        .accessibilityIdentifier("quickReplies.saveError")
+                if !notices.isEmpty {
+                    // One problem at a time (D125): the failed save first, then the list that did not load.
+                    NoticeStack(notices: notices, identifier: "quickReplies.notices") { notice($0) }
                         .listRowBackground(Color.clear)
                         .listRowInsets(EdgeInsets())
                 }

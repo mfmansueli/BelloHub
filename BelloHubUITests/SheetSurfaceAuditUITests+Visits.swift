@@ -16,21 +16,21 @@ extension SheetSurfaceAuditUITests {
         importSheets + homeSheets + moreSheets + recordSheets + agendaSheets + otherSheets
 
     static let importSheets: [SheetSurfaceVisit] = [
-        SheetSurfaceVisit(name: "import-sources", kind: .sheet, ready: "importClients.sources.title") { app in
-            app.openMoreRow("more.importRow")
+        SheetSurfaceVisit(name: "import-sources", kind: .sheet, ready: "importClients.sources.intro") { app in
+            app.openSettingsRow("more.importRow")
         },
         SheetSurfaceVisit(
             name: "import-mapping", kind: .sheet, arguments: ["-uiSeed", "onboarded", "-uiSpreadsheet", "clients"],
-            ready: "importClients.mapping.title"
+            ready: "importClients.mapping.file"
         ) { app in
-            app.openMoreRow("more.importRow")
+            app.openSettingsRow("more.importRow")
             app.tapButton("importClients.source.spreadsheet")
         },
         SheetSurfaceVisit(
             name: "import-choose", kind: .sheet, arguments: ["-uiSeed", "onboarded", "-uiSpreadsheet", "clients"],
             ready: "importClients.choose.title"
         ) { app in
-            app.openMoreRow("more.importRow")
+            app.openSettingsRow("more.importRow")
             app.tapButton("importClients.source.spreadsheet")
             app.tapButton("importClients.mapping.continueButton")
         },
@@ -38,7 +38,7 @@ extension SheetSurfaceAuditUITests {
             name: "import-result", kind: .sheet, arguments: ["-uiSeed", "onboarded", "-uiSpreadsheet", "clients"],
             ready: "importClients.result.title"
         ) { app in
-            app.openMoreRow("more.importRow")
+            app.openSettingsRow("more.importRow")
             app.tapButton("importClients.source.spreadsheet")
             app.tapButton("importClients.mapping.continueButton")
             app.tapButton("importClients.importButton")
@@ -48,7 +48,7 @@ extension SheetSurfaceAuditUITests {
             name: "import-result-short", kind: .sheet, arguments: ["-uiSeed", "onboarded", "-uiContacts", "four"],
             ready: "importClients.result.title"
         ) { app in
-            app.openMoreRow("more.importRow")
+            app.openSettingsRow("more.importRow")
             app.tapButton("importClients.source.contacts")
             app.tapButton("importClients.trialMenu")
             app.tapButton("importClients.trial.3")
@@ -59,7 +59,7 @@ extension SheetSurfaceAuditUITests {
             arguments: ["-uiSeed", "onboarded", "-uiContacts", "four", "-uiRegisteredClients", "8"],
             ready: "paywall.title"
         ) { app in
-            app.openMoreRow("more.importRow")
+            app.openSettingsRow("more.importRow")
             app.tapButton("importClients.source.contacts")
             app.tapButton("importClients.importButton")
             app.tapButton("importClients.result.seePlansButton")
@@ -138,76 +138,77 @@ extension SheetSurfaceAuditUITests {
 
     static let moreSheets: [SheetSurfaceVisit] = [
         SheetSurfaceVisit(name: "service-editor", kind: .sheet, ready: "serviceEditor.nameField") { app in
-            app.openMoreRow("more.servicesRow")
+            app.openSettingsRow("more.servicesRow")
             app.tapButton("services.addButton")
         },
         SheetSurfaceVisit(name: "add-on-editor", kind: .sheet, ready: "addOnEditor.nameField") { app in
-            app.openMoreRow("more.servicesRow")
+            app.openSettingsRow("more.servicesRow")
             app.tapButton("services.addOnsLink")
             app.tapButton("addOns.addButton")
         },
         SheetSurfaceVisit(name: "product-editor", kind: .sheet, ready: "productEditor.nameField") { app in
-            app.openMoreRow("more.productsRow")
+            app.openSettingsRow("more.productsRow")
             app.tapButton("products.addButton")
         },
         SheetSurfaceVisit(name: "tag-editor", kind: .sheet, ready: "tagEditor.nameField") { app in
-            app.openMoreRow("more.tagsRow")
+            app.openSettingsRow("more.tagsRow")
             app.tapButton("tags.newButton")
         },
         SheetSurfaceVisit(name: "quick-reply-editor", kind: .sheet, ready: "quickReplyEditor.messageField") { app in
-            app.openMoreRow("more.quickRepliesRow")
+            app.openSettingsRow("more.quickRepliesRow")
             app.element(withPrefix: "quickReplies.row.").tap()
         },
         SheetSurfaceVisit(name: "credential-editor", kind: .sheet, ready: "credentialEditor.titleField") { app in
-            app.openMoreRow("more.credentialsRow")
+            app.openSettingsRow("more.credentialsRow")
             _ = app.scrollUntilExists(app.buttons["credentials.addButton"])
             app.tapButton("credentials.addButton")
         },
         SheetSurfaceVisit(name: "credentials-preview", kind: .sheet, ready: "credentialsPreview.doneButton") { app in
-            app.openMoreRow("more.credentialsRow")
+            app.openSettingsRow("more.credentialsRow")
             _ = app.scrollUntilExists(app.buttons["credentials.previewButton"])
             app.tapButton("credentials.previewButton")
         },
         SheetSurfaceVisit(name: "field-editor", kind: .sheet, ready: "fieldEditor.nameField") { app in
-            app.openMoreRow("more.recordFieldsRow")
-            app.tapButton("recordTemplate.addFieldButton")
+            app.openSettingsRow("more.recordFieldsRow")
+            app.tapButton("recordTemplate.addClientFieldButton")
         },
         SheetSurfaceVisit(name: "option-add", kind: .sheet, isPartial: true, ready: "optionAdd.field") { app in
-            app.openMoreRow("more.personalizationRow")
+            app.openSettingsRow("more.personalizationRow")
+            app.tapButton("savedAnswers.list.saved.technique")
             app.tapButton("personalization.addButton")
         },
         SheetSurfaceVisit(name: "legal-notice", kind: .sheet, ready: "legalNotice.body") { app in
-            app.openMoreRow("more.privacyRow")
+            app.openSettingsRow("more.privacyRow")
             app.tapButton("privacy.legal.privacy-policy")
         },
         SheetSurfaceVisit(name: "privacy-client-picker", kind: .sheet, ready: "clientPicker.cancelButton") { app in
-            app.openMoreRow("more.privacyRow")
+            app.openSettingsRow("more.privacyRow")
             app.tapButton("privacy.perClientRow")
         },
         SheetSurfaceVisit(name: "delete-account", kind: .sheet, ready: "deleteAccount.continueButton") { app in
-            app.openMoreRow("more.accountRow")
+            app.openSettingsRow("more.accountRow")
             _ = app.scrollUntilExists(app.buttons["account.deleteButton"])
             app.tapButton("account.deleteButton")
         },
         SheetSurfaceVisit(name: "export-all", kind: .sheet, ready: "export.prepareButton") { app in
-            app.openMoreRow("more.accountRow")
+            app.openSettingsRow("more.accountRow")
             _ = app.scrollUntilExists(app.buttons["account.deleteButton"])
             app.tapButton("account.deleteButton")
             app.tapButton("deleteAccount.exportButton")
         },
         SheetSurfaceVisit(name: "pause-booking", kind: .sheet, ready: "bookingSettings.pauseSheet.dateSwitch") { app in
-            app.openMoreRow("more.bookingPageRow")
+            app.openSettingsRow("more.bookingPageRow")
             app.flipSwitch(
                 "bookingSettings.acceptingSwitch", opens: app.switches["bookingSettings.pauseSheet.dateSwitch"]
             )
         },
         SheetSurfaceVisit(name: "break-editor", kind: .sheet, ready: "availability.breakSheet.nameField") { app in
-            app.openMoreRow("more.availabilityRow")
+            app.openSettingsRow("more.availabilityRow")
             _ = app.scrollUntilExists(app.buttons["availability.addBreakButton"])
             app.tapButton("availability.addBreakButton")
         },
         SheetSurfaceVisit(name: "day-off-editor", kind: .sheet, ready: "availability.dayOffSheet.saveButton") { app in
-            app.openMoreRow("more.availabilityRow")
+            app.openSettingsRow("more.availabilityRow")
             _ = app.scrollUntilExists(app.buttons["availability.addDayOffButton"])
             app.tapButton("availability.addDayOffButton")
         }
@@ -335,7 +336,7 @@ extension SheetSurfaceAuditUITests {
             ready: "treatmentFlow.form"
         ) { _ in },
         SheetSurfaceVisit(name: "setup-preview", kind: .cover, ready: "onboarding.about.nameField") { app in
-            app.openMoreRow("more.accountRow")
+            app.openSettingsRow("more.accountRow")
             _ = app.scrollUntilExists(app.buttons["account.previewSetupButton"])
             app.tapButton("account.previewSetupButton")
         },

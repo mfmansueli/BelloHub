@@ -38,7 +38,7 @@ struct SavedAnswersContentView: View {
             }
             Section {
                 NavigationLink(value: MoreRoute.products) {
-                    MoreRow(icon: .box, tint: .peach, title: Text("personalization.products"))
+                    SettingsRow(icon: .box, tint: .peach, title: Text("personalization.products"))
                 }
                 .listRowBackground(Palette.surface)
                 .listRowInsets(EdgeInsets())

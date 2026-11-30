@@ -42,13 +42,13 @@ extension SheetSurfaceAuditUITests {
             app.tapButton("messageClient.replyRow")
             app.tapButton("messageClient.reply.newButton")
         },
-        SheetSurfaceVisit(name: "import-in-new-client", kind: .sheet, ready: "importClients.sources.title") { app in
+        SheetSurfaceVisit(name: "import-in-new-client", kind: .sheet, ready: "importClients.sources.intro") { app in
             app.openClientsTab()
             app.tapButton("clients.addButton")
             app.tapButton("newClient.importRow")
         },
-        SheetSurfaceVisit(name: "import-in-integrations", kind: .sheet, ready: "importClients.sources.title") { app in
-            app.openMoreRow("more.integrationsRow")
+        SheetSurfaceVisit(name: "import-in-integrations", kind: .sheet, ready: "importClients.sources.intro") { app in
+            app.openSettingsRow("more.integrationsRow")
             app.tapButton("integrations.importButton")
         },
         SheetSurfaceVisit(

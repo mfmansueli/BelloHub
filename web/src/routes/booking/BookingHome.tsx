@@ -18,7 +18,8 @@ import { Button, Link, LinkButton } from '../../components/Button';
 import { Icon } from '../../components/Icon';
 import { PlaceCard } from '../../components/PlaceCard';
 import { Avatar, Screen, useDocumentTitle } from '../../components/Layout';
-import { Notice } from '../../components/Feedback';
+import { Notice, StatusLine } from '../../components/Feedback';
+import { pickNotice } from '../../lib/noticeLevels';
 import { LanguageChooser } from '../../components/LanguageSheet';
 import { LegalDocumentView } from '../../components/Legal';
 import { RuleList, useRules } from '../../components/RuleList';
@@ -64,6 +65,13 @@ export function BookingHome({ profile }: { profile: PublicProfile }): JSX.Elemen
   // D116: her city, or that she visits clients at home (and where); one rule owns the wording (where.ts).
   const place = heroPlace(profile);
 
+  // D125: one notice under her name. The whole page paused comes first, then booking paused for this client (both
+  // cards: she cannot book), then the line that a first booking waits for her yes.
+  const notice = pickNotice([
+    { key: 'paused', level: 3, when: !accepting },
+    { key: 'pausedForYou', level: 3, when: pausedForYou },
+    { key: 'approval', level: 1, when: accepting && profile.booking.requiresApproval },
+  ]);
   const pauseText =
     profile.booking.pausedUntil === undefined
       ? t('bk1.paused.unsure')
@@ -107,27 +115,27 @@ export function BookingHome({ profile }: { profile: PublicProfile }): JSX.Elemen
         )}
       </div>
 
-      {accepting ? null : (
-        <Notice kind="warning" title={t('bk1.paused.title', { name: profile.firstName })} live="polite" testId="paused">
+      {notice === 'paused' ? (
+        <Notice title={t('bk1.paused.title', { name: profile.firstName })} live="polite" testId="paused">
           {pauseText}
         </Notice>
-      )}
-      {pausedForYou ? (
-        <Notice kind="warning" title={t('bk10.blocked.title')} live="polite" testId="paused-for-you">
+      ) : null}
+      {notice === 'pausedForYou' ? (
+        <Notice title={t('bk10.blocked.title')} live="polite" testId="paused-for-you">
           {t('bk10.blocked.text', { name: profile.firstName })}
         </Notice>
       ) : null}
-      {pausedForYou ? (
+      {notice === 'pausedForYou' ? (
         <Link to={slugRoute(profile.slug, 'service')} class="list-row well" testId="book-someone-else">
           <span class="grow strong">{t('bk1.someoneElse')}</span>
           <Icon name="chevron" class="icon-quiet" />
         </Link>
       ) : null}
 
-      {accepting && profile.booking.requiresApproval ? (
-        <Notice kind="info" icon="info" testId="approval">
+      {notice === 'approval' ? (
+        <StatusLine icon="info" testId="approval">
           {t('bk1.approval', { name: profile.firstName })}
-        </Notice>
+        </StatusLine>
       ) : null}
 
       {credentials.length === 0 ? null : (

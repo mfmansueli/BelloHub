@@ -13,7 +13,7 @@ struct SavedAnswerListView: View {
     let viewModel: SavedAnswersViewModel
 
     @State private var editing: SavedAnswerItem?
-    @State private var deleting: SavedAnswerItem?
+    @State private var removal: RemovalRequest<SavedAnswerItem>?
     @State private var isAdding = false
     @Environment(\.locale) private var locale
 
@@ -48,19 +48,18 @@ struct SavedAnswerListView: View {
                     onDelete: { await viewModel.delete(item.name, in: list) }
                 )
             }
-            .deletionDialog(
-                $deleting,
-                anchor: .row(\SavedAnswerItem.name),
-                title: { item in
-                    Text(spoken: LocalizedStringResource(
-                        "personalization.delete.title", defaultValue: "Delete “\(item.name)”?"
-                    ), locale: locale)
-                },
-                message: { _ in Text("personalization.delete.message") },
-                confirm: DeletionConfirm(
-                    title: "personalization.delete", identifier: "personalization.deleteConfirmButton"
-                ),
-                onConfirm: { item in Task { await viewModel.delete(item.name, in: list) } }
+            .removalDialog(
+                $removal, anchor: .removalRow { (item: SavedAnswerItem) in item.name },
+                title: { item, kind in Self.removalTitle(item.name, kind: kind, locale: locale) },
+                message: { _, kind in Self.removalMessage(kind) },
+                onConfirm: { item, kind in
+                    Task {
+                        switch kind {
+                        case .archive: _ = await viewModel.archive(item.name, in: list)
+                        case .delete: _ = await viewModel.delete(item.name, in: list)
+                        }
+                    }
+                }
             )
             .alert(Text("personalization.error.title"), isPresented: hasError) {
                 Button(role: .cancel) {} label: { Text("common.close") }
@@ -159,7 +158,7 @@ struct SavedAnswerListView: View {
     @ViewBuilder
     private func archiveAction(_ answer: String) -> some View {
         if viewModel.canRemove(from: list) {
-            Button { Task { await viewModel.archive(answer, in: list) } } label: { Text("personalization.archive") }
+            Button { removal = .archive(SavedAnswerItem(name: answer)) } label: { Text("personalization.archive") }
                 .tint(SwipePalette.neutral)
                 .accessibilityIdentifier("personalization.archiveAction.\(answer)")
         }
@@ -171,7 +170,7 @@ struct SavedAnswerListView: View {
             SwipeDeleteButton(
                 title: Text("personalization.delete"), place: place,
                 identifier: place == .swipe ? "personalization.deleteAction.\(answer)" : nil
-            ) { deleting = SavedAnswerItem(name: answer) }
+            ) { removal = .delete(SavedAnswerItem(name: answer)) }
         }
     }
 
@@ -179,6 +178,25 @@ struct SavedAnswerListView: View {
     private func usageText(_ answer: String) -> String? {
         guard let uses = viewModel.uses(of: answer) else { return nil }
         return SavedAnswerEditSheet.usageText(uses, countsClients: list.countsClients, locale: locale)
+    }
+
+    /// "Arquivar “Vitamina C”?" / "Excluir “Vitamina C”?", shared with the edit sheet.
+    static func removalTitle(_ name: String, kind: RemovalRequest<SavedAnswerItem>.Kind, locale: Locale) -> Text {
+        switch kind {
+        case .archive:
+            Text(spoken: LocalizedStringResource(
+                "savedAnswers.archive.title", defaultValue: "Archive “\(name)”?"
+            ), locale: locale)
+        case .delete:
+            Text(spoken: LocalizedStringResource(
+                "personalization.delete.title", defaultValue: "Delete “\(name)”?"
+            ), locale: locale)
+        }
+    }
+
+    /// What stays: records keep their words either way; an archived answer can come back.
+    static func removalMessage(_ kind: RemovalRequest<SavedAnswerItem>.Kind) -> Text {
+        kind == .archive ? Text("savedAnswers.archive.message") : Text("personalization.delete.message")
     }
 
     private var hasError: Binding<Bool> {

@@ -134,23 +134,47 @@ struct RecordTemplateContentView: View {
         }
     }
 
+    /// A problem the screen shows (D125): a save that failed first, since it sits on what she just did; the services
+    /// that did not load (the visit tab's "Aparece em") after it, behind "2 avisos".
+    private enum Notice: Identifiable {
+        case save(String)
+        case services(String)
+
+        var id: String {
+            switch self {
+            case .save: "save"
+            case .services: "services"
+            }
+        }
+    }
+
+    private var notices: [Notice] {
+        [
+            viewModel.errorMessage.map(Notice.save),
+            tab == .visit ? viewModel.servicesErrorMessage.map(Notice.services) : nil
+        ].compactMap { $0 }
+    }
+
     @ViewBuilder
     private var noticesSection: some View {
-        if let message = viewModel.errorMessage {
+        if !notices.isEmpty {
             Section {
-                ErrorNotice(message: message, actionTitle: "recordTemplate.dismiss", action: viewModel.dismissError)
-                    .accessibilityIdentifier("recordTemplate.error")
+                NoticeStack(notices: notices, identifier: "recordTemplate.notices") { notice($0) }
                     .listRowBackground(Color.clear)
                     .listRowInsets(EdgeInsets())
             }
         }
-        if tab == .visit, let message = viewModel.servicesErrorMessage {
-            Section {
-                ErrorNotice(message: message, actionTitle: "bookingSetup.retry", action: viewModel.reloadServices)
-                    .accessibilityIdentifier("recordTemplate.servicesError")
-                    .listRowBackground(Color.clear)
-                    .listRowInsets(EdgeInsets())
-            }
+    }
+
+    @ViewBuilder
+    private func notice(_ notice: Notice) -> some View {
+        switch notice {
+        case .save(let message):
+            ErrorNotice(message: message, actionTitle: "recordTemplate.dismiss", action: viewModel.dismissError)
+                .accessibilityIdentifier("recordTemplate.error")
+        case .services(let message):
+            ErrorNotice(message: message, actionTitle: "bookingSetup.retry", action: viewModel.reloadServices)
+                .accessibilityIdentifier("recordTemplate.servicesError")
         }
     }
 

@@ -32,12 +32,8 @@ struct ImportMappingView: View {
 
     private var header: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            Text("import.mapping.title")
-                .font(Typography.title)
-                .foregroundStyle(Palette.ink)
+            Text(spoken: fileSummary, locale: locale).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
                 .accessibilityAddTraits(.isHeader)
-                .accessibilityIdentifier("importClients.mapping.title")
-            Text(spoken: fileSummary, locale: locale).font(Typography.metaStrong).foregroundStyle(Palette.ink)
                 .accessibilityIdentifier("importClients.mapping.file")
             ScreenIntro("import.mapping.subtitle")
         }

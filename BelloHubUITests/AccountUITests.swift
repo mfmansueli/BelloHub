@@ -179,7 +179,7 @@ final class AccountUITests: XCTestCase {
     /// SET-20: with no mail app (the Simulator has none), Write to support says so and offers to copy the address.
     func testWriteToSupportWithoutMailOffersTheAddress() throws {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
-        app.openMoreRow("more.helpRow")
+        app.openSettingsRow("more.helpRow")
         app.tapButton("help.contactButton")
         let copy = app.buttons["help.noMail.copyButton"].firstMatch
         guard copy.waitToExist(timeout: 5) else {
@@ -194,7 +194,7 @@ final class AccountUITests: XCTestCase {
     /// mail app (the Simulator) it offers the address, like Write to support.
     func testAccessibilityFeedbackOpensAMail() throws {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
-        app.openMoreRow("more.helpRow")
+        app.openSettingsRow("more.helpRow")
         let row = app.buttons["help.accessibilityButton"]
         XCTAssertTrue(app.scrollUntilExists(row))
         XCTAssertTrue(row.isHittable)
@@ -212,13 +212,13 @@ final class AccountUITests: XCTestCase {
     /// where it goes; the app sends nothing itself).
     func testProblemReportsShowOnlyWhenThereAreSome() {
         let none = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
-        none.openMoreRow("more.helpRow")
+        none.openSettingsRow("more.helpRow")
         XCTAssertTrue(none.scrollUntilExists(none.buttons["help.feedbackButton"]))
         XCTAssertFalse(none.element("help.diagnosticsButton").exists, "no row without a report")
         none.terminate()
 
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiDiagnostics"])
-        app.openMoreRow("more.helpRow")
+        app.openSettingsRow("more.helpRow")
         XCTAssertTrue(app.scrollUntilExists(app.buttons["help.diagnosticsButton"]))
         app.tapButton("help.diagnosticsButton")
         XCTAssertTrue(app.otherElements["ActivityListView"].waitToExist(timeout: 10), "the share sheet opens")
@@ -227,7 +227,7 @@ final class AccountUITests: XCTestCase {
     /// SET-20: an answer that names a screen opens it; the client one goes to the Clients tab.
     func testHelpAnswersOpenTheirScreens() {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
-        app.openMoreRow("more.helpRow")
+        app.openSettingsRow("more.helpRow")
         app.tapButton("help.topic.freeRegistrations")
         app.tapButton("help.link.freeRegistrations")
         XCTAssertTrue(app.element("plan.status").waitToExist(timeout: 10))

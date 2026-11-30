@@ -1,0 +1,102 @@
+//
+//  ChangeConfirmSheet.swift
+//  BelloHub
+//
+
+import SwiftUI
+
+/// The sheet that confirms a change to something she already has (D126): ✕ and the title at the top, one intro line,
+/// the flow's own content (a field to type in, chips to pick the field), the before → after block with "Nothing
+/// changes until you confirm", an optional Reason field, and one primary button at the bottom. One scaffold for
+/// updating a field from a client's answer, a correction after 24 h and renaming a saved answer in use, so the three
+/// look and read alike.
+///
+/// Identifiers: `changeConfirm.close`, `changeConfirm.reason`, the primary's own (`confirmIdentifier`), and the
+/// block's `beforeAfter`.
+struct ChangeConfirmSheet<Content: View>: View {
+    let title: LocalizedStringKey
+    /// The one line under the title, only when the title cannot say it alone.
+    var intro: Text?
+    /// The field's name over the block; nil when the content already names it.
+    var label: String?
+    let before: String?
+    /// The new value as it stands now; the block hides while it is empty or the same as `before`.
+    let after: String
+    /// The optional reason she gives (a correction); nil hides the field.
+    var reason: Binding<String>?
+    let confirmTitle: Text
+    let confirmIdentifier: String
+    var isSaving = false
+    /// False while the change cannot be saved yet (nothing typed); the block says why by not showing.
+    var canConfirm = true
+    let onConfirm: () -> Void
+    let onClose: () -> Void
+    @ViewBuilder var content: Content
+
+    private var changes: Bool {
+        let new = after.trimmingCharacters(in: .whitespacesAndNewlines)
+        let old = before?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        return !new.isEmpty && new != old
+    }
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: Spacing.md) {
+                if let intro { ScreenIntro(intro) }
+                content
+                if changes { preview }
+                if let reason {
+                    BelloTextField(
+                        title: "changeConfirm.reason", text: reason, prompt: "changeConfirm.reason.prompt",
+                        isSensitive: true, identifier: "changeConfirm.reason"
+                    )
+                }
+            }
+            .padding(.horizontal, Spacing.gutter)
+            .padding(.vertical, Spacing.md)
+        }
+        .scrollDismissesKeyboard(.interactively)
+        .safeAreaInset(edge: .top, spacing: 0) {
+            SheetHeader(
+                title: title, closeLabel: "common.close", closeIdentifier: "changeConfirm.close", onClose: onClose
+            )
+                .padding(.bottom, Spacing.sm)
+                .background(Palette.bg)
+        }
+        .sheetPrimaryAction(
+            confirmTitle, identifier: confirmIdentifier, isLoading: isSaving, isEnabled: canConfirm && changes,
+            action: onConfirm
+        )
+        .background(Palette.bg)
+    }
+
+    private var preview: some View {
+        VStack(alignment: .leading, spacing: Spacing.sm) {
+            Text("beforeAfter.title")
+                .font(Typography.metaStrong)
+                .foregroundStyle(Palette.ink2)
+                .accessibilityAddTraits(.isHeader)
+            BeforeAfterView(label: label, before: before, after: after)
+            Text("changeConfirm.footer")
+                .font(Typography.footnote)
+                .foregroundStyle(Palette.ink2)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .motionSettle(changes)
+    }
+}
+
+#if DEBUG
+#Preview {
+    @Previewable @State var text = "Mandelic acid, Niacinamide, Vitamin C"
+    @Previewable @State var reason = ""
+    ChangeConfirmSheet(
+        title: "personalization.rename",
+        intro: Text(verbatim: "After 24 hours the record stays; the fix sits beside it."),
+        label: "Products and actives", before: "Mandelic acid, Niacinamide", after: text, reason: $reason,
+        confirmTitle: Text("personalization.rename.save"), confirmIdentifier: "preview.save",
+        onConfirm: {}, onClose: {},
+        content: { BelloTextField(titleText: Text(verbatim: "Corrected"), text: $text) }
+    )
+}
+#endif

@@ -23,7 +23,7 @@ struct SavedAnswerEditSheet: View {
     @State private var name: String
     @State private var isSaving = false
     @State private var showsMore = false
-    @State private var asksDelete = false
+    @State private var removal: RemovalRequest<SavedAnswerItem>?
     @State private var asksDiscard = false
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
@@ -76,7 +76,21 @@ struct SavedAnswerEditSheet: View {
                         )
                 }
             }
-            .safeAreaInset(edge: .bottom) { saveButton }
+            .sheetPrimaryAction(
+                Text("fieldEditor.save"), identifier: "personalization.renameSaveButton", isLoading: isSaving,
+                isEnabled: hasChange, action: save
+            )
+            .removalDialog(
+                $removal,
+                title: { item, kind in SavedAnswerListView.removalTitle(item.name, kind: kind, locale: locale) },
+                message: { _, kind in SavedAnswerListView.removalMessage(kind) },
+                onConfirm: { _, kind in
+                    Task {
+                        let done = kind == .archive ? await onArchive() : await onDelete()
+                        if done { dismiss() }
+                    }
+                }
+            )
         }
         .presentationDetents([.large])
         .interactiveDismissDisabled(hasChange)
@@ -84,26 +98,13 @@ struct SavedAnswerEditSheet: View {
 
     // MARK: - Parts
 
-    /// The old words and the new, and what happens to the records that use them.
+    /// The old words and the new (KIT-1's before → after), and what happens to the records that use them.
     private func change(_ uses: Int) -> some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            Text("savedAnswers.edit.change").font(Typography.metaStrong).foregroundStyle(Palette.ink2)
-                .accessibilityAddTraits(.isHeader)
-            HStack(spacing: Spacing.sm) {
-                Text(verbatim: answer).strikethrough().foregroundStyle(Palette.ink2)
-                Image(icon: .forward).foregroundStyle(Palette.ink2).accessibilityHidden(true)
-                Text(verbatim: cleaned).foregroundStyle(Palette.ink)
-            }
-            .font(Typography.body)
-            .padding(Spacing.md)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(Palette.sunken, in: RoundedRectangle(cornerRadius: Radius.input, style: .continuous))
-            .accessibilityElement(children: .ignore)
-            .accessibilityLabel(Text(spoken: LocalizedStringResource(
-                "savedAnswers.edit.change.spoken", defaultValue: "From \(answer) to \(cleaned)"
-            ), locale: locale))
+            BeforeAfterView(before: answer, after: cleaned)
             Text(verbatim: Self.keepsText(uses, countsClients: countsClients, locale: locale))
                 .font(Typography.footnote).foregroundStyle(Palette.ink2)
+                .fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier("savedAnswers.edit.keeps")
         }
     }
@@ -111,28 +112,16 @@ struct SavedAnswerEditSheet: View {
     private var moreOptions: some View {
         DisclosureGroup(isExpanded: $showsMore) {
             VStack(spacing: Spacing.sm) {
-                Button { Task { if await onArchive() { dismiss() } } } label: { Text("personalization.archive") }
+                Button { removal = .archive(SavedAnswerItem(name: answer)) } label: {
+                    Text("personalization.archive")
+                }
                     .buttonStyle(.belloSecondary)
                     .accessibilityIdentifier("savedAnswers.edit.archiveButton")
-                Button(role: .destructive) { asksDelete = true } label: { Text("personalization.delete") }
-                    .buttonStyle(.belloDestructive)
-                    .accessibilityIdentifier("savedAnswers.edit.deleteButton")
-                    .deletionDialog(
-                        Binding(
-                            get: { asksDelete ? SavedAnswerItem(name: answer) : nil },
-                            set: { asksDelete = $0 != nil }
-                        ),
-                        title: { item in
-                            Text(spoken: LocalizedStringResource(
-                                "personalization.delete.title", defaultValue: "Delete “\(item.name)”?"
-                            ), locale: locale)
-                        },
-                        message: { _ in Text("personalization.delete.message") },
-                        confirm: DeletionConfirm(
-                            title: "personalization.delete", identifier: "personalization.deleteConfirmButton"
-                        ),
-                        onConfirm: { _ in Task { if await onDelete() { dismiss() } } }
-                    )
+                Button(role: .destructive) { removal = .delete(SavedAnswerItem(name: answer)) } label: {
+                    Text("personalization.delete")
+                }
+                .buttonStyle(.belloDestructive)
+                .accessibilityIdentifier("savedAnswers.edit.deleteButton")
             }
             .padding(.top, Spacing.sm)
         } label: {
@@ -141,17 +130,6 @@ struct SavedAnswerEditSheet: View {
         }
         .tint(Palette.roseText)
         .accessibilityIdentifier("savedAnswers.edit.moreButton")
-    }
-
-    private var saveButton: some View {
-        Button(action: save) { Text("fieldEditor.save") }
-            .buttonStyle(.belloPrimary)
-            .buttonLoading(isSaving)
-            .disabled(!hasChange)
-            .padding(.horizontal, Spacing.gutter)
-            .padding(.vertical, Spacing.md)
-            .background(Palette.bg)
-            .accessibilityIdentifier("personalization.renameSaveButton")
     }
 
     private func save() {

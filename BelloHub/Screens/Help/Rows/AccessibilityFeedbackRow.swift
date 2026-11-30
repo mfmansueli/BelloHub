@@ -43,7 +43,7 @@ struct AccessibilityFeedbackRow: View {
             )
             onSend(subject, body)
         } label: {
-            MoreRow(icon: .accessibility, tint: .peach, title: Text("help.accessibility"),
+            SettingsRow(icon: .accessibility, tint: .peach, title: Text("help.accessibility"),
                     subtitle: Text("help.accessibility.subtitle"), showsChevron: true)
         }
         .accessibilityIdentifier("help.accessibilityButton")

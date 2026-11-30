@@ -21,7 +21,7 @@ struct ClientWhatsAppSection: View {
                         toasts: viewModel.toasts
                     )
                 } label: {
-                    MoreRow(
+                    SettingsRow(
                         icon: .chat, tint: .sage, title: Text("clientWhatsApp.title"), subtitle: subtitle,
                         showsChevron: true
                     )

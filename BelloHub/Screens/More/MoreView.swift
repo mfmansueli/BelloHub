@@ -105,22 +105,22 @@ struct MoreView: View {
             sectionHeader(Text("more.section.preferences"))
             ListCard(dividerInset: 72) {
                 link(.plan, identifier: "more.planRow") {
-                    MoreRow(
+                    SettingsRow(
                         icon: .star, tint: .rose, title: Text("more.row.plan"), subtitle: planSubtitle,
                         showsChevron: true
                     )
                 }
                 link(.notifications, identifier: "more.notificationsRow") {
-                    MoreRow(icon: .bell, tint: .peach, title: Text("more.row.notifications"), showsChevron: true)
+                    SettingsRow(icon: .bell, tint: .peach, title: Text("more.row.notifications"), showsChevron: true)
                 }
                 link(.integrations, identifier: "more.integrationsRow") {
-                    MoreRow(icon: .link, tint: .sage, title: Text("more.row.integrations"), showsChevron: true)
+                    SettingsRow(icon: .link, tint: .sage, title: Text("more.row.integrations"), showsChevron: true)
                 }
                 link(.privacy, identifier: "more.privacyRow") {
-                    MoreRow(icon: .shield, tint: .sage, title: Text("more.row.privacy"), showsChevron: true)
+                    SettingsRow(icon: .shield, tint: .sage, title: Text("more.row.privacy"), showsChevron: true)
                 }
                 link(.help, identifier: "more.helpRow") {
-                    MoreRow(icon: .help, tint: .neutral, title: Text("more.row.help"), showsChevron: true)
+                    SettingsRow(icon: .help, tint: .neutral, title: Text("more.row.help"), showsChevron: true)
                 }
             }
         }
@@ -133,25 +133,25 @@ struct MoreView: View {
             sectionHeader(Text("more.section.business"))
             ListCard(dividerInset: 72) {
                 link(.services, identifier: "more.servicesRow") {
-                    MoreRow(icon: .scissors, tint: .rose, title: Text("more.row.services"), showsChevron: true)
+                    SettingsRow(icon: .scissors, tint: .rose, title: Text("more.row.services"), showsChevron: true)
                 }
                 link(.products, identifier: "more.productsRow") {
-                    MoreRow(icon: .box, tint: .peach, title: Text("more.row.products"), showsChevron: true)
+                    SettingsRow(icon: .box, tint: .peach, title: Text("more.row.products"), showsChevron: true)
                 }
                 link(.bookingPage, identifier: "more.bookingPageRow") {
-                    MoreRow(
+                    SettingsRow(
                         icon: .globe, tint: .sage, title: Text("more.row.bookingPage"),
                         subtitle: bookingPageSubtitle, showsChevron: true
                     )
                 }
                 link(.availability, identifier: "more.availabilityRow") {
-                    MoreRow(
+                    SettingsRow(
                         icon: .clock, tint: .sage, title: Text("more.row.availability"),
                         subtitle: availabilitySubtitle, showsChevron: true
                     )
                 }
                 link(.credentials, identifier: "more.credentialsRow") {
-                    MoreRow(icon: .star, tint: .rose, title: Text("more.row.credentials"), showsChevron: true)
+                    SettingsRow(icon: .star, tint: .rose, title: Text("more.row.credentials"), showsChevron: true)
                 }
             }
         }
@@ -163,7 +163,7 @@ struct MoreView: View {
             sectionHeader(Text("more.section.messages"))
             ListCard(dividerInset: 72) {
                 link(.quickReplies, identifier: "more.quickRepliesRow") {
-                    MoreRow(icon: .chat, tint: .sage, title: Text("more.row.quickReplies"), showsChevron: true)
+                    SettingsRow(icon: .chat, tint: .sage, title: Text("more.row.quickReplies"), showsChevron: true)
                 }
             }
         }
@@ -178,32 +178,32 @@ struct MoreView: View {
                 // D130: Formulários first (FORMS-A owns its screen), then Ficha e atendimento, Respostas salvas,
                 // Etiquetas and Importar clientes, as the approved prototype orders them.
                 link(.formTemplates, identifier: "more.formsRow") {
-                    MoreRow(
+                    SettingsRow(
                         icon: .document, tint: .peach, title: Text("more.row.forms"),
                         subtitle: Text("more.row.forms.subtitle"), showsChevron: true
                     )
                 }
                 link(.recordTemplate, identifier: "more.recordFieldsRow") {
-                    MoreRow(
+                    SettingsRow(
                         icon: .sliders, tint: .sage, title: Text("more.row.recordFields"),
                         subtitle: recordFieldsSubtitle, showsChevron: true
                     )
                 }
                 link(.personalization, identifier: "more.personalizationRow") {
-                    MoreRow(
-                        icon: .list, tint: .neutral, title: Text("more.row.personalization"),
+                    SettingsRow(
+                        icon: .list, tint: .peach, title: Text("more.row.personalization"),
                         subtitle: Text("more.row.personalization.subtitle"), showsChevron: true
                     )
                 }
                 link(.tags, identifier: "more.tagsRow") {
-                    MoreRow(
+                    SettingsRow(
                         icon: .tag, tint: .rose, title: Text("more.row.tags"), subtitle: tagsSubtitle,
                         showsChevron: true
                     )
                 }
                 Button { showsImport = true } label: {
-                    MoreRow(
-                        icon: .download, tint: .neutral, title: Text("more.row.import"),
+                    SettingsRow(
+                        icon: .download, tint: .peach, title: Text("more.row.import"),
                         subtitle: Text("more.row.import.subtitle"), showsChevron: true
                     )
                 }
@@ -218,13 +218,13 @@ struct MoreView: View {
             sectionHeader(Text("more.section.account"))
             ListCard(dividerInset: 72) {
                 link(.account, identifier: "more.accountRow") {
-                    MoreRow(
+                    SettingsRow(
                         icon: .user, tint: .neutral, title: Text("more.row.account"),
                         subtitle: Text("more.row.account.subtitle"), showsChevron: true
                     )
                 }
                 Button { lock.lockNow() } label: {
-                    MoreRow(icon: .lock, tint: .neutral, title: Text("more.lockNow"))
+                    SettingsRow(icon: .lock, tint: .neutral, title: Text("more.lockNow"))
                 }
                 .accessibilityIdentifier("more.lockNowButton")
             }

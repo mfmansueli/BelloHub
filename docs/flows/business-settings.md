@@ -33,10 +33,10 @@ Taps from Home / appointment / client: 1 (tab).
 | Availability (126) | 6.5 Availability | yes | ✅ | Subtitle sums her hours |
 | Credentials (132) | 6.10 Credentials | yes | ✅ | |
 | Team (135) | 6.11 Team (static "later") | no, honest deferral | 🔧 3500a6b | Row hidden until teams exist (D62-13); TeamView stays |
-| Record fields (160) | 6.13 Record template | yes | ✅ | |
+| Ficha e atendimento (160) | 6.13 Record template | yes | 🔧 MORE-1 | Renamed, second in the clients section after Formulários; subtitle "N on the record · N at visits" (D130) |
 | Forms (166) | 6.14 Form templates | yes | ✅ | |
-| Personalization (172) | Personalization (option lists) | yes | ✅ | |
-| Tags (178) | 6.12 Tags | yes | ✅ | |
+| Respostas salvas (172) | Saved answers, one list per field | yes | 🔧 MORE-1 | Renamed from Personalization (D130) |
+| Tags (178) | 6.12 Tags | yes | ✅ | Then "Importar clientes" (4.6), last in the section (MORE-1) |
 | Quick replies (147) | 6.9 Quick replies | yes | ✅ | |
 | Plan (75) | 7.3 Plan | yes | 🔧 d939ba0 | Without a plan the subtitle says "x of 10 free registrations used" (SET-07) |
 | Notifications (81) | 7.4 | yes | 🔧 782fa3b | Every switch acts (see 7.4) |
@@ -337,8 +337,9 @@ Next step shown: + toolbar (55) - ✅
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
 | List picker (23) | context | yes | ✅ | Menu picker, native |
-| + (56) | add option sheet | yes | ✅ | |
-| Option row (136) | rename alert (68-73) | yes | ✅ | |
+| + (56) | New option sheet (✕, the list's name over the field, Keep for next time, Add) | yes | 🔧 KIT-1 | D126 |
+| Option row (136) | rename sheet with before → after (`ChangeConfirmSheet`); Save only once the name changes | yes | 🔧 KIT-1 | D126: was an alert |
+| Swipe / menu Delete | the one removal confirmation (`removalDialog`: Delete, Cancel) on the row | yes | 🔧 KIT-1 | D126 |
 | Swipe Archive (94) / Restore (117) | archived section | yes | ✅ | |
 | Edit (54) | reorder | yes | ✅ | also Move up / Move down / Move to top in each row's long-press menu and as VoiceOver actions, no drag (w5-axm a2bbc1d4) |
 | Products (39), Record fields (41) | 6.4, 6.13 | yes | ✅ | |

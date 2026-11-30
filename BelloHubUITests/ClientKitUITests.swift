@@ -1,0 +1,56 @@
+//
+//  ClientKitUITests.swift
+//  BelloHubUITests
+//
+
+import XCTest
+
+/// The client kit where it is used today (D126): the compact client header of Record a visit opens the client's record
+/// over the flow and closes back to the draft, and renaming one of her saved answers shows the change before → after
+/// and saves it only on confirm.
+@MainActor
+final class ClientKitUITests: XCTestCase {
+    override func setUp() async throws {
+        continueAfterFailure = false
+    }
+
+    func testTheVisitHeaderOpensTheClientRecordAndComesBack() {
+        let app = XCUIApplication.launchedOnTreatmentFlow()
+        XCTAssertTrue(app.element("treatmentFlow.form").waitToExist(timeout: 30))
+        let header = app.buttons["visitForm.client"]
+        XCTAssertTrue(header.waitToExist(timeout: 10), "no client header")
+        header.tap()
+
+        XCTAssertTrue(app.element("clientProfile.overview").waitToExist(timeout: 10), "the record did not open")
+        app.tapButton("visitForm.client.close")
+        XCTAssertTrue(header.waitToExist(timeout: 5), "the flow is not back")
+        XCTAssertTrue(app.element("treatmentFlow.form").exists, "the draft left")
+    }
+
+    func testRenamingASavedAnswerShowsBeforeAndAfter() {
+        let app = XCUIApplication.launchedOnHome()
+        app.openSettingsRow("more.personalizationRow")
+        app.tapButton("savedAnswers.list.saved.technique")
+        app.tapButton("personalization.addButton")
+        app.type("Kit Word UI", intoField: "optionAdd.field")
+        app.tapButton("optionAdd.confirm")
+        let option = app.buttons["personalization.option.Kit Word UI"]
+        XCTAssertTrue(option.waitToExist(timeout: 5), "the new word is not on the list")
+        option.tap()
+
+        // Nothing to confirm until the name changes; then the block shows the old and the new name.
+        let save = app.buttons["personalization.renameSaveButton"]
+        XCTAssertTrue(save.waitToExist(timeout: 5), "no rename sheet")
+        XCTAssertFalse(save.isEnabled, "Save before any change")
+        XCTAssertFalse(app.element("beforeAfter").exists)
+        app.replaceText(inField: "personalization.renameField", with: "Kit Word Renamed UI")
+        let block = app.element("beforeAfter")
+        XCTAssertTrue(block.waitToExist(timeout: 5), "no before → after")
+        XCTAssertTrue(block.label.contains("Kit Word UI") && block.label.contains("Kit Word Renamed UI"), block.label)
+        save.tap()
+
+        XCTAssertTrue(save.waitToVanish(timeout: 5), "the sheet stayed")
+        XCTAssertTrue(app.buttons["personalization.option.Kit Word Renamed UI"].waitToExist(timeout: 5))
+        XCTAssertFalse(option.exists, "the old name is still listed")
+    }
+}

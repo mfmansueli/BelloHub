@@ -6,12 +6,12 @@
 import SwiftUI
 
 /// 4.6 ImportClients, first step: where the clients come from. Phone contacts (the system picker) and a spreadsheet
-/// (CSV). Other booking apps have no row until an import from them exists (D83). The free-registration note sits under
-/// the choices, before anything is imported (D42).
+/// (CSV). Other booking apps have no row until an import from them exists (D83). As the approved prototype has it
+/// (D130): the bar's title, one intro line, the two rows, then the free-registration line (D42) and what is read. A
+/// problem (L3 card) comes before the rows; the limit stays a status line (D125).
 struct ImportSourcesView: View {
     let viewModel: ImportClientsViewModel
     let term: ClientTerm
-    @Environment(\.locale) private var locale
 
     var body: some View {
         ScrollView {
@@ -31,27 +31,19 @@ struct ImportSourcesView: View {
     // MARK: - Sections
 
     private var header: some View {
-        VStack(alignment: .leading, spacing: Spacing.sm) {
-            Text(spoken: LocalizedStringResource(
-                "import.sources.title", defaultValue: "Bring your \(term.pluralText(in: locale)) with you."
-            ), locale: locale)
-                .font(Typography.screenTitle)
-                .foregroundStyle(Palette.ink)
-                .accessibilityAddTraits(.isHeader)
-                .accessibilityIdentifier("importClients.sources.title")
-            ScreenIntro("import.sources.subtitle")
-        }
+        ScreenIntro("import.sources.subtitle")
+            .accessibilityIdentifier("importClients.sources.intro")
     }
 
     private var sources: some View {
         ListCard {
             ImportSourceRow(
-                icon: .user, tone: .sand, title: "import.source.contacts.title",
+                icon: .clients, tone: .sage, title: "import.source.contacts.title",
                 subtitle: "import.source.contacts.subtitle", identifier: "importClients.source.contacts",
                 action: viewModel.chooseContacts
             )
             ImportSourceRow(
-                icon: .document, tone: .sage, title: "import.source.spreadsheet.title",
+                icon: .document, tone: .peach, title: "import.source.spreadsheet.title",
                 subtitle: "import.source.spreadsheet.subtitle", identifier: "importClients.source.spreadsheet",
                 action: viewModel.chooseSpreadsheet
             )
@@ -61,7 +53,6 @@ struct ImportSourcesView: View {
     private var notes: some View {
         VStack(alignment: .leading, spacing: Spacing.md) {
             RegistrationLimitNote(usage: viewModel.usage)
-            FooterNote(text: "import.sources.spreadsheetHint", icon: .document)
             FooterNote(text: "import.sources.privacy", icon: .lock)
         }
     }
