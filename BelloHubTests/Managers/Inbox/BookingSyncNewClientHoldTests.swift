@@ -24,9 +24,9 @@ struct BookingSyncNewClientHoldTests {
         defer { rig.cleanUp() }
         rig.sync.sendNewClientHold(true)
         rig.sync.sendNewClientHold(true)
-        await rig.queue.flushAsync()
+        await rig.sendQueued()
         rig.sync.sendNewClientHold(false)
-        await rig.queue.flushAsync()
+        await rig.sendQueued()
         #expect(await rig.repository.writes == ["setHoldNewClients:true", "setHoldNewClients:false"])
     }
 
@@ -39,11 +39,11 @@ struct BookingSyncNewClientHoldTests {
 
         await rig.start()
         rig.sync.sendNewClientHold(true)
-        await rig.queue.flushAsync()
+        await rig.sendQueued()
         rig.sync.stopListening()
         await rig.start()
         rig.sync.sendNewClientHold(true)
-        await rig.queue.flushAsync()
+        await rig.sendQueued()
         #expect(await rig.repository.writes == ["setHoldNewClients:true", "setHoldNewClients:true"])
     }
 
@@ -53,17 +53,17 @@ struct BookingSyncNewClientHoldTests {
         defer { rig.cleanUp() }
         await rig.repository.setWriteFailure(.unreachable)
         rig.sync.sendNewClientHold(true)
-        await rig.queue.flushAsync()
+        await rig.sendQueued()
         #expect(rig.queue.pending.count == 1)
 
         await rig.repository.setWriteFailure(.rejected)
-        await rig.queue.flushAsync()
+        await rig.sendQueued()
         #expect(await Wait.untilMain { rig.queue.pending.isEmpty })
         #expect(rig.sync.lastFailure == nil, "the request screens' error line is not this")
 
         await rig.repository.setWriteFailure(nil)
         rig.sync.sendNewClientHold(true)
-        await rig.queue.flushAsync()
+        await rig.sendQueued()
         #expect(await rig.repository.writes == ["setHoldNewClients:true"])
     }
 

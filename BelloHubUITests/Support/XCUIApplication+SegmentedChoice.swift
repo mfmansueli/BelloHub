@@ -6,29 +6,55 @@
 import XCTest
 
 extension XCUIApplication {
-    /// The two forms of the shared segmented choice (`SegmentedChoiceRow`, SEG-1): the system segments while every
-    /// word fits whole, otherwise the menu row, whose container is `<identifier>.menu`. Both carry `identifier`.
+    /// The three forms of the shared segmented choice (`SegmentedChoiceRow`, SEG-1 and SEG-2): the system segments
+    /// while every word fits whole, then the segment grid (one element for VoiceOver, its container
+    /// `<identifier>.grid.<columns>x<rows>`), otherwise the menu row, whose container is `<identifier>.menu`. Every
+    /// form carries `identifier` on its control.
     enum SegmentedChoiceForm: Equatable {
         case segments
+        case grid(columns: Int, rows: Int)
         case menu
     }
 
-    /// Which form the choice shows, waiting up to `timeout` for either; nil when neither came.
+    /// Which form the choice shows, waiting up to `timeout` for any; nil when none came.
     @MainActor
     func segmentedChoiceForm(_ identifier: String, timeout: TimeInterval = 5) -> SegmentedChoiceForm? {
         let segments = segmentedControls[identifier]
+        let grid = segmentGridContainer(identifier)
         let menu = descendants(matching: .any)["\(identifier).menu"]
-        guard XCUIElement.poll(timeout: timeout, { segments.exists || menu.exists }) else { return nil }
-        return segments.exists ? .segments : .menu
+        guard XCUIElement.poll(timeout: timeout, { segments.exists || grid.exists || menu.exists }) else { return nil }
+        if segments.exists { return .segments }
+        if grid.exists, let shape = Self.gridShape(grid.identifier, of: identifier) {
+            return .grid(columns: shape.columns, rows: shape.rows)
+        }
+        return .menu
+    }
+
+    /// The container of the grid form (`<identifier>.grid.<columns>x<rows>`), whichever shape it has.
+    @MainActor
+    func segmentGridContainer(_ identifier: String) -> XCUIElement {
+        descendants(matching: .any)
+            .matching(NSPredicate(format: "identifier BEGINSWITH %@", "\(identifier).grid."))
+            .firstMatch
     }
 
     /// Picks option `index` (in the order the choice lists them, in every language) of a shared segmented choice,
-    /// in whichever form it shows: a tap on the segment, or the menu row and then its item.
+    /// in whichever form it shows: a tap on the segment, on the grid's cell, or the menu row and then its item.
     @MainActor
     func chooseSegment(_ identifier: String, index: Int, file: StaticString = #filePath, line: UInt = #line) {
         switch segmentedChoiceForm(identifier) {
         case .segments:
             segmentedControls[identifier].buttons.element(boundBy: index).tap()
+        case let .grid(columns, rows):
+            // The grid is one adjustable element for VoiceOver, so its cells are not elements: tap where the cell is.
+            let grid = descendants(matching: .any).matching(identifier: identifier).firstMatch
+            XCTAssertTrue(grid.waitToBeHittable(timeout: 5), "\(identifier): no grid", file: file, line: line)
+            let row = index / max(columns, 1)
+            var column = index % max(columns, 1)
+            if launchArguments.contains("(ar)") { column = columns - 1 - column }
+            grid.coordinate(withNormalizedOffset: CGVector(
+                dx: (CGFloat(column) + 0.5) / CGFloat(columns), dy: (CGFloat(row) + 0.5) / CGFloat(max(rows, 1))
+            )).tap()
         case .menu:
             let row = buttons[identifier].firstMatch
             XCTAssertTrue(row.waitToBeHittable(timeout: 5), "\(identifier): no menu row", file: file, line: line)
@@ -41,5 +67,12 @@ extension XCUIApplication {
         case nil:
             XCTFail("no segmented choice \(identifier)", file: file, line: line)
         }
+    }
+
+    /// The columns and rows a grid container's identifier names (`<identifier>.grid.2x2`).
+    private static func gridShape(_ container: String, of identifier: String) -> (columns: Int, rows: Int)? {
+        let parts = container.dropFirst("\(identifier).grid.".count).split(separator: "x").compactMap { Int($0) }
+        guard parts.count == 2 else { return nil }
+        return (parts[0], parts[1])
     }
 }

@@ -8,7 +8,7 @@ import Foundation
 import Testing
 
 /// `ClientTerm.countText` picks the noun by the language's own plural rules (docs/07-LOCALIZATION.md section 2.1). The
-/// expectations name only the noun, never the digits, because the digits are the locale's (Arabic-Indic in Arabic).
+/// expectations name only the noun, never the digits, because the digits are the locale's.
 @Suite("ClientTerm counts")
 struct ClientTermCountTests {
     @Test("Every term has a counted form in every localization, never the raw key", arguments: AppLocalization.allCases)

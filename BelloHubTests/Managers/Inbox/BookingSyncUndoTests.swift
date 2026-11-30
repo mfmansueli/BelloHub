@@ -31,12 +31,12 @@ struct BookingSyncUndoTests {
         let visit = try #require(await rig.visits(bookingID: "bk-1").first)
 
         try await rig.appointments.markNoShow(id: visit.id, forgive: false, now: TestClock.now)
-        _ = await Wait.until(timeout: .seconds(5)) { await rig.repository.bookings.first?.status == .noShow }
+        #expect(await Wait.until { await rig.repository.bookings.first?.status == .noShow })
         try await reopenRightAway(visit.id, rig)
-        let sent = await Wait.until(timeout: .seconds(5)) {
+        let sent = await Wait.until {
             await rig.repository.writes.contains("markNoShow:unmark:+5511981234410:bk-1")
         }
-        await rig.sync.syncAsync()
+        await rig.syncFromServer()
 
         #expect(sent)
         #expect(await rig.repository.bookings.first?.status == .confirmed)
@@ -50,12 +50,12 @@ struct BookingSyncUndoTests {
         let visit = try #require(await rig.visits(bookingID: "bk-1").first)
 
         try await rig.appointments.cancel(id: visit.id, by: .professional, policy: .standard, now: TestClock.now)
-        _ = await Wait.until(timeout: .seconds(5)) { await rig.repository.bookings.first?.status == .cancelledByPro }
+        #expect(await Wait.until { await rig.repository.bookings.first?.status == .cancelledByPro })
         try await reopenRightAway(visit.id, rig)
-        let sent = await Wait.until(timeout: .seconds(5)) {
+        let sent = await Wait.until {
             await rig.repository.writes.contains("restoreBookingByOwner:bk-1")
         }
-        await rig.sync.syncAsync()
+        await rig.syncFromServer()
 
         #expect(sent)
         #expect(await rig.repository.bookings.first?.status == .confirmed)
@@ -72,10 +72,10 @@ struct BookingSyncUndoTests {
         try await rig.appointments.edit(id: visit.id, now: TestClock.now) {
             AppointmentEditRules.edited($0, service: service, note: "")
         }
-        let sent = await Wait.until(timeout: .seconds(5)) {
+        let sent = await Wait.until {
             await rig.repository.writes.contains("updateBookingByOwner:bk-1:Deep Cleansing")
         }
-        await rig.sync.syncAsync()
+        await rig.syncFromServer()
 
         #expect(sent)
         let stored = try #require(await rig.visits(bookingID: "bk-1").first)
