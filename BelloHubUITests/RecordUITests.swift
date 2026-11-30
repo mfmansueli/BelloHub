@@ -29,8 +29,11 @@ final class RecordUITests: XCTestCase {
         app.tapButton("recordHistory.correction.saveButton")
         XCTAssertTrue(app.element("recordHistory.correction.problem").waitToExist(timeout: 5))
 
-        // A quick reason fills the reason (the prototype's chips).
-        app.tapButton("changeConfirm.reason.1")
+        // A quick reason fills the reason (the prototype's chips, under the field: scrolled above the Save bar first).
+        let quickReason = app.buttons["changeConfirm.reason.1"].firstMatch
+        app.scrollAboveBottomBar(quickReason)
+        quickReason.tap()
+        XCTAssertTrue(quickReason.isSelected, "the quick reason did not fill the reason")
         app.tapButton("recordHistory.correction.saveButton")
         XCTAssertTrue(app.element("recordHistory.correction.form").waitToVanish(timeout: 10))
 

@@ -84,7 +84,6 @@ struct RecordCorrectionSheet<Model: RecordCorrecting>: View {
         .accessibilityIdentifier("recordHistory.correction.fieldPicker")
     }
 
-
     @ViewBuilder
     private var problem: some View {
         switch viewModel.draftProblem {
