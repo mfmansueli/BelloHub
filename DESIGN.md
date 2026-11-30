@@ -335,7 +335,9 @@ Fewer, quieter, by priority, one at a time, where it matters, gone when resolved
 Where they stand (D125): Home has one place under the greeting (`home.notices`: the time-zone row, hours that could
 not be read, a page out of date, then offline or changes waiting); Calendar one line under its header (the time-zone
 row, else the sync line; nothing while the day's error card shows). The booking page, share link, delete account,
-booking request, scheduling warnings and block-time result follow `docs/plans/notice-levels.md`.
+booking request, scheduling warnings and block-time result follow `docs/plans/notice-levels.md`. The next-step card
+("Your booking page is not online yet", "Fill this day") is the screen's next step, not a notice: it does not count
+for one notice per place and stays below the notice line (coordinator, 2026-11-30).
 
 ### Choice pattern (D108, PICK-1, owner 2026-11-28)
 
