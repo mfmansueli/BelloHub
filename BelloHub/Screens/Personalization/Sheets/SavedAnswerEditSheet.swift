@@ -55,7 +55,7 @@ struct SavedAnswerEditSheet: View {
                         title: LocalizedStringKey(listName), text: $name, prompt: "savedAnswers.edit.prompt",
                         identifier: "personalization.renameField"
                     )
-                    if hasChange, let uses, uses > 0 { change(uses) }
+                    if hasChange { change(uses) }
                     if canRemove { moreOptions }
                 }
                 .padding(.horizontal, Spacing.gutter)
@@ -87,14 +87,17 @@ struct SavedAnswerEditSheet: View {
 
     // MARK: - Parts
 
-    /// The old words and the new (KIT-1's before → after), and what happens to the records that use them.
-    private func change(_ uses: Int) -> some View {
+    /// The old words and the new (KIT-1's before → after) on every change, and, when records use the words, that
+    /// those records keep them.
+    private func change(_ uses: Int?) -> some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
             BeforeAfterView(before: answer, after: cleaned)
-            Text(verbatim: Self.keepsText(uses, countsClients: countsClients, locale: locale))
-                .font(Typography.footnote).foregroundStyle(Palette.ink2)
-                .fixedSize(horizontal: false, vertical: true)
-                .accessibilityIdentifier("savedAnswers.edit.keeps")
+            if let uses, uses > 0 {
+                Text(verbatim: Self.keepsText(uses, countsClients: countsClients, locale: locale))
+                    .font(Typography.footnote).foregroundStyle(Palette.ink2)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("savedAnswers.edit.keeps")
+            }
         }
     }
 

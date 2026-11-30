@@ -33,30 +33,42 @@ final class MoreClientsReviewUITests: XCTestCase {
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
     }
 
-    func testClientsSection() {
-        for locale in locales {
-            for mode in Self.modes {
-                let app = launch(locale, mode)
-                let suffix = "\(mode)-\(locale)"
-                _ = app.staticTexts["home.greeting"].waitToExist(timeout: 10)
-                app.tab(4).tap()
-                if app.scrollUntilExists(app.buttons["more.importRow"]) {
-                    save(app, "more-clients-\(suffix)")
-                }
-                shootRecordTemplate(app, suffix)
-                shootSavedAnswers(app, suffix)
-                shootTags(app, suffix)
-                if app.scrollUntilExists(app.buttons["more.importRow"]) {
-                    app.buttons["more.importRow"].tap()
-                    _ = app.element("importClients.sources.intro").waitToExist(timeout: 5)
-                    save(app, "import-\(suffix)")
-                }
-                app.terminate()
+    func testRecordAndVisitFields() {
+        shoot { app, suffix in shootRecordTemplate(app, suffix) }
+    }
+
+    func testSavedAnswers() {
+        shoot { app, suffix in shootSavedAnswers(app, suffix) }
+    }
+
+    func testSectionTagsAndImport() {
+        shoot { app, suffix in
+            if app.scrollUntilExists(app.buttons["more.importRow"]) {
+                save(app, "more-clients-\(suffix)")
+            }
+            shootTags(app, suffix)
+            if app.scrollUntilExists(app.buttons["more.importRow"]) {
+                app.buttons["more.importRow"].tap()
+                _ = app.element("importClients.sources.intro").waitToExist(timeout: 5)
+                save(app, "import-\(suffix)")
             }
         }
     }
 
     // MARK: - Helpers
+
+    /// One launch per language and mode, opened on Mais; `screens` takes the shots, named with the mode and language.
+    private func shoot(_ screens: (XCUIApplication, String) -> Void) {
+        for locale in locales {
+            for mode in Self.modes {
+                let app = launch(locale, mode)
+                _ = app.staticTexts["home.greeting"].waitToExist(timeout: 10)
+                app.tab(4).tap()
+                screens(app, "\(mode)-\(locale)")
+                app.terminate()
+            }
+        }
+    }
 
     private func shootRecordTemplate(_ app: XCUIApplication, _ suffix: String) {
         guard app.scrollUntilExists(app.buttons["more.recordFieldsRow"]) else { return }
