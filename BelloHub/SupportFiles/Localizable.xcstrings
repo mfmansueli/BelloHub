@@ -89756,7 +89756,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gesundheitsfragebogen"
+            "value" : "Fragebogen"
           }
         },
         "en" : {
@@ -90026,7 +90026,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gesundheitsfragebogen erhalten"
+            "value" : "Fragebogen erhalten"
           }
         },
         "en" : {
@@ -93716,7 +93716,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gesundheitsfragebogen"
+            "value" : "Fragebogen"
           }
         },
         "en" : {
@@ -94076,7 +94076,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gesundheitsfragebogen"
+            "value" : "Fragebogen"
           }
         },
         "en" : {
@@ -97784,7 +97784,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Neuer Gesundheitsfragebogen"
+            "value" : "Neuer Fragebogen"
           }
         },
         "en" : {
@@ -100124,7 +100124,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Antworten, Gesundheitsfragebögen und Rückmeldungen, die du noch nicht geöffnet hast."
+            "value" : "Antworten, Fragebögen und Rückmeldungen, die du noch nicht geöffnet hast."
           }
         },
         "en" : {

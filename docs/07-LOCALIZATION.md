@@ -436,6 +436,10 @@ the market's own shorter word with the same meaning, never by an abbreviation, a
 - **de a guardian is *sorgeberechtigt*** (*eine sorgeberechtigte Person*, 16; *die Sorgeberechtigten*), the holder of
   parental custody who consents to a minor's treatment and the word of the guardian consent text; never
   *erziehungsberechtigt* (21). The privacy policy 2026-10-2 keeps its published wording until its next version.
+- **de the health form is *Fragebogen* (10) in a record or list line** (the record's History kind label and card title,
+  its new-things line and list word, the Clients badge and the To review footnote): there *Formular* is always one of
+  her own forms and *Antwort* its answers, so the bare *Fragebogen* can only be the health form, as health.answers.pick
+  already says. *Gesundheitsfragebogen* (21) stays the glossary term in titles, sheets, messages to the client and legal.
 - **es, es-MX, es-419 keep *Permitir notificaciones*** (onb.permissions.notifications.allow) although *notificaciones*
   (14) is longer than the button's 12: it is the word iOS uses in Settings and in the permission alert that follows
   the button, and *avisos* or *alertas* would name something else; the button's layout must give it the line instead.
