@@ -37,10 +37,10 @@ struct ClientTermCountTests {
         #expect(!ClientTerm.client.countText(12, in: locale).contains("Kundschaft"))
     }
 
-    @Test("French and Brazilian Portuguese treat zero as singular")
-    func zeroIsSingular() {
+    @Test("French says zero in the singular; Brazilian Portuguese says it in the plural (owner, 2026-11-30)")
+    func zeroInFrenchAndBrazilianPortuguese() {
         #expect(ClientTerm.client.countText(0, in: Locale(identifier: "fr")) == "0 client")
-        #expect(ClientTerm.client.countText(0, in: Locale(identifier: "pt-BR")) == "0 cliente")
+        #expect(ClientTerm.client.countText(0, in: Locale(identifier: "pt-BR")) == "0 clientes")
         #expect(ClientTerm.client.countText(2, in: Locale(identifier: "pt-BR")) == "2 clientes")
     }
 

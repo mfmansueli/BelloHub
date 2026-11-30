@@ -183,3 +183,34 @@ claiming a real device-to-browser-to-device round trip has passed.
 
 Each slice needs its own UI states, accessibility/localization pass, meaningful rule/repository tests and relevant
 UI flows. Keep DESIGN.md aligned. A code review proposal is not evidence that these refinements have shipped.
+
+## Second-pass completeness audit (30 November 2026)
+
+Rechecked at local `b002d104`. The first review covered navigation but did not fully specify these lifecycle and
+quality concerns. These are code-derived observations, not claims that a fault was reproduced on a real device.
+
+| ID | Gap or risk | Evidence / qualification | Implementation priority |
+|---|---|---|---|
+| R01 | A field editor closes before its asynchronous save finishes | ClientFieldFillSheet invokes a void callback and dismisses; ClientProfileViewModel starts a Task, then alerts on the parent if saving fails. A failed edit is harder to recover. | P0: keep entered value and editor until success; inline retry |
+| R02 | Client-field update and its provenance can diverge | FormResponseReviewViewModel.updateField writes client and response separately. Second-write failure can leave a changed client with no saved trail. | P0: atomic repository write or explicitly recoverable paired operation |
+| R03 | Offline cancel cannot instantly revoke the remote link | FormLinkService.cancel deletes locally and enqueues server cancellation. The confirmation implies the person cannot answer, although remote acknowledgement can be pending. | P0: honest pending/confirmed revocation state; retain recoverable queue metadata |
+| R04 | Unknown response count can look like zero | FormsService.load suppresses count errors and responseCount returns zero for a missing key. | P1: distinguish loading/unavailable/stale count from verified zero |
+| R05 | Retry after ambiguous network completion needs an explicit scenario | Link service creates a fresh link ID per new attempt; server API is idempotent by that ID. A lost response must not be assumed equivalent to a failed creation. No duplicate reproduced here. | P1: preserve operation identity and reconcile after timeout/relaunch |
+| R06 | Form construction has no explicit question reordering controls | Builder questions render in array order; VM offers add/save/delete, not reorder. | P1: accessible ordering that retains question/option identities |
+| R07 | New and nested drafts are memory-only in the inspected VMs | NewFormSheet / FormBuilderViewModel keep transient drafts; discard protection does not itself recover after process death. Existing visit autosave is a separate mechanism. | P1: deliberate owner-scoped draft lifecycle and recovery |
+| R08 | Preview is visual, not interactive completion | FormPreviewSheet renders Text and icons as answer affordances, with no draft answer bindings. | P1: interactive client preview; separate professional scoring sandbox |
+| R09 | Form library lacks explicit duplicate/archive lifecycle | No corresponding UI or FormsService API was found. Archival is a proposed capability, not a verified existing defect. | P2: minimal duplicate/archive, preserve versions/responses/open links |
+| R10 | New, saved and sendable are different states | Save issues and send issues are distinct; a saved form may not be sendable. | P1: clear readiness and targeted corrective action, avoid dead-end Save |
+| R11 | Saved answers versus received answers can be mistaken for the same data | SavedAnswersContentView is reusable professional vocabulary; review uses FormResponse. | P1: distinguish purpose through copy and context; no duplicated vocab managers |
+| R12 | Field configuration versus field value needs scope cues | RecordTemplate is shared per profession; Client.fieldEntries and visit entries are per entity. | P1: creation names destination; never propagate a client's value globally |
+| R13 | Results require comprehensibility, not only correct arithmetic | Text/number do not score; multi-choice may add several options; optional blanks differ from explicit zero. | P1: show what counts, unanswered inputs, indicator basis and partial comparison |
+| R14 | Timeline and form comparison have different baselines | RecordChanges compares first/latest values; form review chooses previous compatible response. | P1: label source, dates and comparison basis distinctly |
+| R15 | Browser lifecycle is privacy-sensitive | CustomFormPage holds answers only in memory and already supports review, edit and retry. Refresh/exit recovery cannot silently introduce browser storage. | P1: acknowledge unsent input and preserve in-session navigation; no plaintext web persistence |
+| R16 | Version and language claims must reflect published content | PublicForm carries authored question text; translated UI does not translate professional-authored questions automatically. | P1: truthful preview, question-language handling and unchanged old links |
+| R17 | Pro access can change during an open flow | Service-level guards exist; views/read-only state should reconcile when creating/picking/editing/sending. | P1: preserve draft and destination through gate/return; never lock reading |
+| R18 | No visual audit establishes award-level quality yet | Code review alone cannot establish keyboard comfort, clipping, VoiceOver order or one-handed usability. | Required: actual screenshots and task walkthroughs with acceptance evidence |
+
+The implementation handoff that incorporates both passes is
+`docs/plans/client-record-forms-Claude-Code-prompt.md`. It preserves the first review's proposals and adds visual,
+interaction, persistence, browser, release/debug and regression requirements. No product implementation is made by
+this second review.
