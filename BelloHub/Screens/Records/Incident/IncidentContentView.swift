@@ -103,10 +103,12 @@ struct IncidentContentView: View {
     }
 
     private var symptoms: some View {
-        ChoiceChips(
-            title: "incident.what", options: IncidentSymptom.allCases,
-            isSelected: { viewModel.draft.symptoms.contains($0) }, label: { $0.title.resolved(in: locale) },
-            identifier: { "incident.symptom.\($0.rawValue)" }, onSelect: { viewModel.toggle($0) }
+        OptionChipsPicker(
+            title: Text("incident.what"), options: IncidentSymptom.allCases.map(\.rawValue),
+            isSelected: { viewModel.draft.symptoms.contains(where: { symptom in symptom.rawValue == $0 }) },
+            label: { IncidentSymptom(rawValue: $0)?.title.resolved(in: locale) ?? $0 },
+            identifier: { "incident.symptom.\($0)" },
+            onTap: { if let symptom = IncidentSymptom(rawValue: $0) { viewModel.toggle(symptom) } }
         )
     }
 
@@ -121,28 +123,28 @@ struct IncidentContentView: View {
         )
     }
 
-    /// Five fixed places, optional (D108 rule 4): the inline menu, "None" first.
+    /// Five fixed places, optional: chips like the prototype's reaction sheet; tapping the chosen one clears it.
     private var area: some View {
-        MenuRow(
-            title: "incident.area", selection: $viewModel.draft.area,
-            value: viewModel.draft.area?.title.resolved(in: locale)
-                ?? LocalizedStringResource("choice.none", defaultValue: "None").resolved(in: locale)
-        ) {
-            Text("choice.none").tag(IncidentArea?.none)
-            ForEach(IncidentArea.allCases) { place in
-                Text(place.title.localized(in: locale)).tag(IncidentArea?.some(place))
+        OptionChipsPicker(
+            title: Text("incident.area"), options: IncidentArea.allCases.map(\.rawValue),
+            isSelected: { viewModel.draft.area?.rawValue == $0 },
+            label: { IncidentArea(rawValue: $0)?.title.resolved(in: locale) ?? $0 },
+            identifier: { "incident.area.\($0)" },
+            onTap: { tapped in
+                let chosen = OptionChipsRules.tappedSingle(tapped, current: viewModel.draft.area?.rawValue)
+                viewModel.draft.area = chosen.flatMap(IncidentArea.init(rawValue:))
             }
-        }
-        .padding(.horizontal, Spacing.md)
-        .belloCard(cornerRadius: Radius.tile)
+        )
         .accessibilityIdentifier("incident.areaPicker")
     }
 
     private var actions: some View {
-        ChoiceChips(
-            title: "incident.did", options: IncidentAction.allCases,
-            isSelected: { viewModel.draft.actions.contains($0) }, label: { $0.title.resolved(in: locale) },
-            identifier: { "incident.action.\($0.rawValue)" }, onSelect: { viewModel.toggle($0) }
+        OptionChipsPicker(
+            title: Text("incident.did"), options: IncidentAction.allCases.map(\.rawValue),
+            isSelected: { viewModel.draft.actions.contains(where: { action in action.rawValue == $0 }) },
+            label: { IncidentAction(rawValue: $0)?.title.resolved(in: locale) ?? $0 },
+            identifier: { "incident.action.\($0)" },
+            onTap: { if let action = IncidentAction(rawValue: $0) { viewModel.toggle(action) } }
         )
     }
 

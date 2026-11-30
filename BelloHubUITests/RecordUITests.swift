@@ -24,12 +24,12 @@ final class RecordUITests: XCTestCase {
         XCTAssertTrue(app.element("recordHistory.incidents").exists)
         // The correction sheet: the original stays; a new text without a reason is refused.
         app.tapRow("recordHistory.change.\(locked)", expecting: "recordHistory.correction.form")
-        XCTAssertTrue(app.element("recordHistory.correction.reasonField").exists)
+        XCTAssertTrue(app.element("changeConfirm.reason").exists)
         app.typeIntoNote(" Cheeks calmer the next day.", identifier: "recordHistory.correction.newValueField")
         app.tapButton("recordHistory.correction.saveButton")
         XCTAssertTrue(app.element("recordHistory.correction.problem").waitToExist(timeout: 5))
 
-        app.typeIntoNote("Forgot the follow-up call", identifier: "recordHistory.correction.reasonField")
+        app.typeIntoNote("Forgot the follow-up call", identifier: "changeConfirm.reason")
         app.tapButton("recordHistory.correction.saveButton")
         XCTAssertTrue(app.element("recordHistory.correction.form").waitToVanish(timeout: 10))
 

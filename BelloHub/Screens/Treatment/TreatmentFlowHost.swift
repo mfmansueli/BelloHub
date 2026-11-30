@@ -12,6 +12,7 @@ struct TreatmentFlowHost: View {
     @State private var viewModel: TreatmentFlowViewModel
     @State private var asksAboutDraft = false
     @State private var asksAboutUnsavedChange = false
+    @State private var deleteRequest: RemovalRequest<DraftToDelete>?
     @State private var agendaSheet: AgendaSheet?
     @State private var recordSheet: RecordSheet?
     @Environment(\.dismiss) private var dismiss
@@ -71,6 +72,7 @@ struct TreatmentFlowHost: View {
         return CloseQuestions(
             asksAboutDraft: asks ? $asksAboutDraft : .constant(false),
             asksAboutUnsavedChange: asks ? $asksAboutUnsavedChange : .constant(false),
+            deleteRequest: asks ? $deleteRequest : .constant(nil), draftID: viewModel.recordID,
             onKeep: keepDraft, onDiscard: discard, onRetry: retryThenClose, onClose: close
         )
     }
@@ -107,7 +109,8 @@ struct TreatmentFlowHost: View {
         close()
     }
 
-    /// W39: confirmed in the dialog, and its photos go too, so the pill has no Undo.
+    /// W39: confirmed twice (Delete draft, then the kit's removal question), and its photos go too, so the pill has
+    /// no Undo.
     private func discard() {
         Task {
             guard await viewModel.discardDraft() else { return }
@@ -126,12 +129,20 @@ struct TreatmentFlowHost: View {
 // MARK: - Close questions
 
 extension TreatmentFlowHost {
+    /// The draft a removal question asks about (the kit's `removalDialog` needs an identifiable item).
+    struct DraftToDelete: Identifiable {
+        let id: UUID
+    }
+
     /// What closing asks (`TreatmentCloseRule`): keep or delete the draft, or drop a change that could not be saved.
     /// The screens put it on their own close button, so the question opens from the button she tapped; the host keeps
-    /// the state and the answers.
+    /// the state and the answers. Deleting asks once more with the kit's removal question (D126), since the draft
+    /// and its photos are gone for good.
     struct CloseQuestions: ViewModifier {
         @Binding var asksAboutDraft: Bool
         @Binding var asksAboutUnsavedChange: Bool
+        @Binding var deleteRequest: RemovalRequest<DraftToDelete>?
+        let draftID: UUID
         let onKeep: () -> Void
         let onDiscard: () -> Void
         let onRetry: () -> Void
@@ -142,8 +153,10 @@ extension TreatmentFlowHost {
                 .anchoredConfirmation(Text("visitForm.leave.title"), isPresented: $asksAboutDraft) {
                     Button(action: onKeep) { Text("visitForm.leave.keep") }
                         .accessibilityIdentifier("treatmentFlow.keepButton")
-                    Button(role: .destructive, action: onDiscard) { Text("visitForm.leave.delete") }
-                        .accessibilityIdentifier("treatmentFlow.discardButton")
+                    Button(role: .destructive) { deleteRequest = .delete(DraftToDelete(id: draftID)) } label: {
+                        Text("visitForm.leave.delete")
+                    }
+                    .accessibilityIdentifier("treatmentFlow.discardButton")
                     // No cancel role: anchored on the close button the question is a popover, and a popover leaves
                     // out its cancel button, so "Keep writing" was never drawn (owner, 2026-11-30). A plain button
                     // is always shown; it only closes the question.
@@ -162,6 +175,11 @@ extension TreatmentFlowHost {
                 } message: {
                     Text("visitForm.unsaved.message")
                 }
+                .removalDialog(
+                    $deleteRequest, title: { _, _ in Text("visitForm.deleteDraft.title") },
+                    message: { _, _ in Text("visitForm.deleteDraft.message") },
+                    onConfirm: { _, _ in onDiscard() }
+                )
         }
     }
 }

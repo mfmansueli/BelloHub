@@ -79,7 +79,7 @@ final class ClientRecordUITests: XCTestCase {
         card.tap()
         app.tapRow("visitDetail.completeButton", expecting: "recordHistory.correction.form")
 
-        XCTAssertTrue(app.element("recordHistory.correction.reasonField").exists, "a locked record asks why")
-        app.tapButton("recordHistory.correction.cancelButton")
+        XCTAssertTrue(app.element("changeConfirm.reason").exists, "a locked record asks why")
+        app.tapButton("changeConfirm.close")
     }
 }

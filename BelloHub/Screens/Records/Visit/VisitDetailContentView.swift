@@ -117,7 +117,10 @@ struct VisitDetailContentView: View {
                     onAdd: openFlow, onCompare: { comparing = ComparedPhotos(first: $0, second: $1) },
                     onOpen: openPhoto
                 )
-                VisitFieldsCard(values: values, entries: viewModel.entries)
+                VisitFieldsCard(
+                    values: values, entries: viewModel.entries, corrections: viewModel.corrections,
+                    now: viewModel.now()
+                )
                 VisitLinksCard(incidents: viewModel.incidents, documents: viewModel.documents, formatters: formatters,
                                onReportIncident: reportIncident, onOpenIncident: openIncident)
                 actions(state: state)

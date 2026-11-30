@@ -77,6 +77,14 @@ final class TreatmentFlowUITests: XCTestCase {
         stay.tap()
         XCTAssertTrue(stay.waitToVanish(timeout: 5))
         XCTAssertTrue(app.element("treatmentFlow.form").exists)
+
+        // Delete draft asks once more, with the kit's removal question, before the draft and its photos go.
+        app.tapButton("treatmentFlow.register.cancelButton")
+        app.tapButton("treatmentFlow.discardButton")
+        let delete = app.buttons["removalDialog.delete"]
+        XCTAssertTrue(delete.waitToExist(timeout: 5), "deleting a draft did not ask")
+        delete.tap()
+        XCTAssertTrue(app.element("treatmentFlow.form").waitToVanish(timeout: 10), "the flow did not close")
     }
 
     /// TS-02 W45: a photo deleted with one tap comes back with the toast's Undo.
