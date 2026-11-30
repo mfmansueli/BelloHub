@@ -219,9 +219,10 @@ struct BookingSettingsContentView: View {
     }
 
     private var guestsRow: some View {
-        Stepper(
+        StepperRow(
             value: Binding(get: { viewModel.setup.page.maxGuests }, set: viewModel.setMaxGuests),
-            in: BookingPageSettings.guestRange
+            range: BookingPageSettings.guestRange, identifier: "bookingSettings.guestsStepper",
+            spokenValue: Text(guestsValue)
         ) {
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text("bookingSettings.guests.title").font(Typography.bodyStrong).foregroundStyle(Palette.ink)
@@ -231,8 +232,6 @@ struct BookingSettingsContentView: View {
         }
         .padding(.horizontal, Spacing.md)
         .padding(.vertical, Spacing.sm)
-        .accessibilityValue(Text(guestsValue))
-        .accessibilityIdentifier("bookingSettings.guestsStepper")
     }
 
     // MARK: - Words

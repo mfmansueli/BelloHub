@@ -8,7 +8,7 @@ Rules: 1 destructive swipe tint (SwipePalette), 2 focus ring (.fieldBorder), 3 c
 Delete that asks (SwipeDeleteButton), 8 question next to what asked (anchoredConfirmation, anchor: .row,
 confirmationRow), 9 every sheet and full-screen cover one surface edge to edge (belloSheet, belloFullScreenCover),
 10 a label and its value or a title and its end only through the shared rows (LabeledValueRow, SectionHeader,
-FieldHeader, CardMetaLine, LineWithAction), 11 a section title only through SectionHeader (D139a)."""
+FieldHeader, CardMetaLine, LineWithAction), 11 a section title only through SectionHeader (D139a), 12 a stepper row only through StepperRow (D139m)."""
 import pathlib
 import re
 import sys
@@ -243,6 +243,12 @@ def check(path, text):
         for match in re.finditer(r"\bTypography\.section\b", code):
             yield (f"{rel}:{code.count(chr(10), 0, match.start()) + 1}: Typography.section in a screen; use "
                    "SectionHeader (or Typography.emphasis for a line that is not a header)")
+    # 12. A stepper with its words is StepperRow: beside the stepper a title broke inside a word at AX3 (D139m). A bare
+    #     stepper with its label hidden (a points field's − +) has no words to break.
+    if str(rel).startswith("BelloHub/Screens/"):
+        for match in re.finditer(r"\bStepper\(", code):
+            if ".labelsHidden()" not in code[match.end():match.end() + 200]:
+                yield (f"{rel}:{code.count(chr(10), 0, match.start()) + 1}: a Stepper with its words; use StepperRow")
     if SWIPE_DELETE_OWNER not in str(rel) and "SwipeDeleteButton(" in code and ".confirmationRow(" not in code:
         yield (f"{rel}:1: a swipe Delete whose rows are not marked: add .confirmationRow(id) so its question opens "
                "from the row")
