@@ -17,11 +17,8 @@ final class ProTestingUITests: XCTestCase {
             arguments: ["-uiSeed", "onboarded", "-uiPlan", "none", "-uiShowsTestReset"]
         )
         app.openSettingsRow("more.planRow")
-        let toggle = app.switches["plan.testing.proToggle"]
-        app.bringIntoView(toggle)
-        XCTAssertTrue(toggle.waitToExist(timeout: 5))
-        toggle.tap()
-        XCTAssertEqual(toggle.value as? String, "1")
+        // A switch outside a list toggles only on the switch itself: the shared helper taps its edge if needed.
+        app.setSwitch("plan.testing.proToggle", on: true)
         app.navigationBars.buttons.element(boundBy: 0).tap()
         app.tapButton("more.formsRow")
         app.tapButton("forms.createButton")
