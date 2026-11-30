@@ -53,4 +53,7 @@ enum VaultKind: String, CaseIterable, Sendable {
     /// The whole photo an avatar square was framed from (PHOTO-2), owned like the square and gone with it, for Adjust
     /// framing only. The picture is sealed in `blob`; never published.
     case avatarOriginal
+    /// One version of one of her own forms (FORMS-A, D131): her questions, values, indicators and ranges. Her own
+    /// words, not a client's data, so stored like `healthFormTemplate`; a used version is never rewritten.
+    case customForm
 }

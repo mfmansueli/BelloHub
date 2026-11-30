@@ -6,9 +6,10 @@
 import XCTest
 
 /// SEG-1 (owner, 2026-11-28: no word may be cut, squeezed or broken anywhere, in any language). A segmented choice
-/// shows its segments only while every word fits whole; otherwise it is the menu row, at the default text size too
-/// ("Wochen…", "Seman…" were cut). In German and Portuguese: Calendar's Day and Week, the client record's sections and
-/// Language and region's week start and clock, each read back from the screenshot (`ScreenText`) so a word cut to
+/// shows its segments only while every word fits whole; otherwise its options take two rows (SEG-2, D124), and only
+/// words too long even for that give the menu row, at the default text size too ("Wochen…", "Seman…" were cut).
+/// In German and Portuguese: Calendar's Day and Week, the client record's sections and Language and region's week
+/// start and clock, each read back from the screenshot (`ScreenText`) so a word cut to
 /// "…" fails; then the business time zone in Portuguese, Italian and German, named in that language (the city read
 /// in English: "Horário da Europa Central · Rome", "Sao Paulo"). The screenshots are kept, failing or not.
 @MainActor
@@ -113,13 +114,23 @@ final class SegmentedChoiceUITests: XCTestCase {
             XCTFail("\(locale): no \(identifier)", file: file, line: line)
             return
         }
-        let control = form == .segments
-            ? app.segmentedControls[identifier]
-            : app.descendants(matching: .any)["\(identifier).menu"]
+        let control: XCUIElement
+        let formName: String
+        switch form {
+        case .segments:
+            control = app.segmentedControls[identifier]
+            formName = "segments"
+        case .grid:
+            control = app.segmentGridContainer(identifier)
+            formName = "grid"
+        case .menu:
+            control = app.descendants(matching: .any)["\(identifier).menu"]
+            formName = "menu"
+        }
         XCTAssertTrue(app.scrollUntilExists(control), "\(locale): \(identifier) off screen", file: file, line: line)
         app.bringIntoView(control)
         waitUntilStill(control)
-        let tag = "seg-\(locale)-\(name)-\(form == .segments ? "segments" : "menu")"
+        let tag = "seg-\(locale)-\(name)-\(formName)"
         let shot = keepScreenshot(app, named: tag)
         keepScreenshot(of: control, named: "\(tag)-control")
         let screen = app.windows.firstMatch.frame
@@ -128,17 +139,23 @@ final class SegmentedChoiceUITests: XCTestCase {
             languages: [Self.visionLanguages[locale] ?? locale]
         )
         let read = words.map(\.text).joined(separator: " ")
-        let expected: [String] = form == .segments
-            ? app.segmentedControls[identifier].buttons.allElementsBoundByIndex.map(\.label)
-            : [app.buttons[identifier].firstMatch.label]
+        let expected: [String]
+        switch form {
+        case .segments: expected = app.segmentedControls[identifier].buttons.allElementsBoundByIndex.map(\.label)
+        // The grid is one element: its value is the chosen option, which the screenshot shows whole.
+        case .grid: expected = [app.element(identifier).value as? String ?? ""]
+        case .menu: expected = [app.buttons[identifier].firstMatch.label]
+        }
         keepNote("\(identifier) as \(form): expected \(expected), read '\(read)'", named: "\(tag)-measures")
         XCTAssertFalse(read.contains("…") || read.contains("..."), "\(tag): a word is cut, '\(read)'",
                        file: file, line: line)
         let readTokens = Set(words.map(\.folded))
         // The menu row's label is its title and value; the screenshot shows at least the value whole.
-        let needed = form == .segments
-            ? expected.flatMap(ScreenText.tokens)
-            : ScreenText.tokens(expected.first?.components(separatedBy: ", ").last ?? "")
+        let needed: [String]
+        switch form {
+        case .segments, .grid: needed = expected.flatMap(ScreenText.tokens)
+        case .menu: needed = ScreenText.tokens(expected.first?.components(separatedBy: ", ").last ?? "")
+        }
         let missing = needed.filter { !readTokens.contains($0) }
         XCTAssertTrue(missing.isEmpty, "\(tag): not drawn whole \(missing), read '\(read)'", file: file, line: line)
     }

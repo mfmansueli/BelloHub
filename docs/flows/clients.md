@@ -41,6 +41,36 @@ Friction: none on the main path.
 Copy issues: "Due to return" chip and "Not back in 2+ months" strip name the same idea twice in different words; "No one fits this filter." gives no next step.
 
 ### 4.1 Client record  (`Clients/Profile/ClientProfileView.swift`, `ClientProfileHero.swift`, `ClientProfileViewModel.swift`; from other tabs `Shared/ClientRecord/ClientRecordScreen.swift`)
+
+#### RECORD-1 (D128, 2026-11-30): prototype coverage, "Ficha" and "Clientes"
+
+Every function of the prototype's coverage table and of this inventory is kept; where it moved is said.
+
+| Function (prototype coverage) | Status | Where now |
+|---|---|---|
+| Photo, Message, Call, Edit | kept | hero (`ClientProfileHero`), mist animated (D128a) |
+| Next step | refined | `ClientRecordNextStep`, under "Para ver" |
+| ⋯ menu | refined | `ClientRecordActionsMenu`: Edit, New appointment, New treatment plan, Send form, then Log a reaction, Export record |
+| Plans | kept, moved | Information › Treatment plans |
+| History and photos without a visit | refined | History: one timeline (`RecordTimelineSection`), unlinked photos card on top |
+| Photos by kind and compare | kept | Photos: chips, Compare, plus "First and last photo" and the one-photo notice |
+| Details, next booking, habits | kept | Information |
+| What you know / "From your list" | refined, joined | Information › What to remember (rows with Add; the editor keeps the saved-options picker) |
+| Documents; Health and consents; health form up to date or to review | refined, joined | Documents: Forms and answers (with the review line), Consents, Patch tests, Photos and export |
+| Consent, patch test | refined | added and opened from Documents with the Health sheets (`ClientHealthViewModel`) |
+| Pending from the agenda: Fill in | kept | History line "Record pending" › Fill in |
+| Appointment open / register | kept | History lines and Next step |
+| Loading, error, record removed | kept | `ClientProfileView` states |
+| Client photo and Edit client | kept | hero avatar menu, Edit |
+| Paper health form and review period | refined | Consents (paper health form kind) and the review line |
+| Health form answers (minor, who answered) | kept | Health screen, opened from a form row or line |
+| New: "Para ver" | new | `ClientNewsLine` (`ClientNews`) |
+| New: check-ins, answers, links in History | new | `RecordTimelineBuilder` (answers and links filled by FORMS-C / FORMS-B) |
+| New: What changed in your records | new | `RecordChangesCard` (`RecordChanges`) |
+| New: client fields (MORE-1, D130) | new | Information › What to remember, `ClientFieldFillSheet`; marked ones feed Important to know |
+| Clients: To review N, row words for what arrived | new | `ClientListFilter.toReview`, `ClientRow` |
+| Not done: Suggested return by (legend 2) | open | needs a FollowUpPlanner date for a return not yet due |
+| Not done: list Forms button, "Send form" in the list's + menu, link status sheet | open | FORMS-A / FORMS-B own them; the record's hooks are in place |
 Reached from: 2.2 row, an appointment's client name, Home, a notification, New client saved.
 Purpose: everything about one client at hand, and the next job (register the visit, book, message).
 Next step shown: the primary follows the day (`Clients/Support/ClientRecordNextStep.swift`, `ClientProfileView.swift:137-150`): "Register visit" on her visit day, "Message about next visit" with one ahead, "Book next visit" otherwise, with "Register visit" always beside it - 🔧 f3ac4c15 (CLI-20).
@@ -66,7 +96,7 @@ States: loading - skeleton (`:83-93`) ✅ · error - "Try again" (`:75-81`) ✅ 
 Friction: Allergy editing 3 taps deep; the booking action in a menu; Health folder 2 taps deep (Documents → Manage).
 Copy issues: three labels for one Edit ("Edit", "Edit details", Info "Edit"); "New appointment" (menu) vs "Book" (Info) for one action; "Report an incident" (menu) vs "Log a reaction" (the sheet title, `incident.title`) vs "Note an incident" (visit details) for one sheet; `clientProfile.record.*.detail` and `clientProfile.record.history*` keys have no reader; "Client knowledge" is an internal name for "What you know about her".
 
-#### 4.1a History section  (`Clients/Profile/History/ClientHistorySection.swift`)
+#### 4.1a History section  (`Clients/Profile/History/RecordTimelineSection.swift`, one timeline since D128)
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
 | Last visit card (`:28-37`, `Shared/ClientRecord/VisitTimelineCard.swift`) | Visit details (`RecordRoute.visit`) | yes | ✅ | |

@@ -39,6 +39,8 @@ actor InMemoryClientRecordRepository: ClientRecordRepository {
     var storedTemplate: RecordTemplate?
     var healthFormTemplatesByVersion: [Int: HealthFormTemplate] = [:]
     var patchTestsByID: [UUID: PatchTest] = [:]
+    // Not private: her own forms live in `InMemoryClientRecordRepository+CustomForms.swift`.
+    var customFormsByID: [UUID: CustomForm] = [:]
     let clock: @Sendable () -> Date
     var bookingSetupMemory = BookingSetupMemory()
     // Not private: the time blocks live in `InMemoryClientRecordRepository+TimeBlocks.swift`.

@@ -48,8 +48,8 @@ Mark every string that no native has read as `needs_review` in the catalog (stat
 
 ### 2.4 Formatting
 - Only Foundation format styles with an explicit `Locale` argument (`Decimal.FormatStyle.Currency`, `Date.FormatStyle`, `ListFormatStyle`, `Duration.UnitsFormatStyle`, `PersonNameComponents`). **Never** build dates, money or lists by string concatenation. One `Formatters` type in `Managers/Locale/` owns it; views call it.
-- **Do not hard-code expected strings from memory in tests.** For each localization generate the expected value from Foundation with that locale, and add a short list of **hand-verified quirks** as separate tests: `es` and `pt-PT` do not group four-digit numbers (`1234,50 €`), `fr` uses a narrow no-break space as the thousands separator, `hi` uses lakh grouping (`₹1,23,456.00`), `ar` shows Arabic-Indic or Western digits depending on the region, `de` writes `1.234,50 €`, `tr` `₺1.234,50`, `pt-BR` `R$ 1.234,50` (with a no-break space).
-- **Numerals are the locale's**: let Foundation choose; never force Western digits in `ar`/`hi` UI. Fields that carry data (phone, codes, prices typed by the user) **accept any digit system** and normalize to ASCII digits before storing (`DigitNormalizer`, pure, tested with Arabic-Indic `٠١٢٣٤٥٦٧٨٩`, Extended Arabic-Indic `۰۱۲۳۴۵۶۷۸۹` and Devanagari `०१२३४५६७८९`).
+- **Do not hard-code expected strings from memory in tests.** For each localization generate the expected value from Foundation with that locale, and add a short list of **hand-verified quirks** as separate tests: `es` and `pt-PT` do not group four-digit numbers (`1234,50 €`), `fr` uses a narrow no-break space as the thousands separator, `hi` uses lakh grouping (`₹1,23,456.00`), `ar` writes Western digits in every region (`ar_SA` and `ar_EG` too) while `ar_MA` keeps `1.234,50` and the 24-hour clock, `de` writes `1.234,50 €`, `tr` `₺1.234,50`, `pt-BR` `R$ 1.234,50` (with a no-break space).
+- **`ar` uses Western digits (`latn`) on every surface** (D124): app, booking web, e-mails and push, for times, dates, prices, counts and codes. Why: one `ar` localization serves every Arabic market; the Emirates and the Maghreb already write Western digits; trade on WhatsApp and Instagram is written in them; codes, phone numbers and the prices she types are Western; and the catalog strings and the e-mails (`ar-u-nu-latn`) carry them, so Arabic-Indic digits from `ar_SA` made one screen mix both. Only the numbering system is set: the region keeps its separators and clock. App: `LocaleDigits.westernInArabic` (pure, the one owner) is applied to the interface locale (`InterfaceLanguage.locale`) and to `AppLocalization.locale`, so tests, previews and snapshots agree; the one exception is a numbering system her iPhone locale names itself (her Language & Region > Numbers choice, `@numbers=arab`), which is kept. Web: `intlTag` gives `ar-<REGION>-u-nu-latn` (or `ar-u-nu-latn`) for every `Intl` call and for `makeTranslate`. Every other language, `hi` included, keeps the numerals Foundation and `Intl` choose. Fields that carry data (phone, codes, prices typed by the user) **accept any digit system** and normalize to ASCII digits before storing (`DigitNormalizer`, pure, tested with Arabic-Indic `٠١٢٣٤٥٦٧٨٩`, Extended Arabic-Indic `۰۱۲۳۴۵۶۷۸۹` and Devanagari `०१२३४५६७८९`).
 - **Week start and clock** default from Foundation for the region (`Calendar(identifier: .gregorian)` with the region locale, `Locale.hourCycle`) and are stored in `LocalePrefs`, so she can override. Tests assert these known defaults: US Sunday/12 h, BR Sunday/24 h, MX Sunday/12 h, ES Monday/24 h, PT Sunday/24 h, DE Monday/24 h, FR Monday/24 h, IT Monday/24 h, GB Monday/24 h. For other regions the test only asserts the value is the Foundation value (do not assert from memory).
 - **Calendar system**: Gregorian everywhere in v1, also for `ar` and `hi`. Do not switch to Hijri or other calendars automatically.
 - **Phone numbers**: store E.164. `PhoneFormatter` and `PhoneNormalizer` use `regions.json` (`16-MARKETS.md`); country picker lists the preset countries first, then all regions (data file with calling codes, no third-party library).
@@ -436,12 +436,43 @@ the market's own shorter word with the same meaning, never by an abbreviation, a
 - **de a guardian is *sorgeberechtigt*** (*eine sorgeberechtigte Person*, 16; *die Sorgeberechtigten*), the holder of
   parental custody who consents to a minor's treatment and the word of the guardian consent text; never
   *erziehungsberechtigt* (21). The privacy policy 2026-10-2 keeps its published wording until its next version.
+- **de the health form is *Fragebogen* (10) in a record or list line** (the record's History kind label and card title,
+  its new-things line and list word, the Clients badge and the To review footnote): there *Formular* is always one of
+  her own forms and *Antwort* its answers, so the bare *Fragebogen* can only be the health form, as health.answers.pick
+  already says. *Gesundheitsfragebogen* (21) stays the glossary term in titles, sheets, messages to the client and legal.
 - **es, es-MX, es-419 keep *Permitir notificaciones*** (onb.permissions.notifications.allow) although *notificaciones*
   (14) is longer than the button's 12: it is the word iOS uses in Settings and in the permission alert that follows
   the button, and *avisos* or *alertas* would name something else; the button's layout must give it the line instead.
 
 `scripts/check-strings.py` fails on pt/es *clientes grátis/gratis/gratuitos*, fr *clients gratuits*, es *se renueva
 solo*, pt *renova sozinho*, an agreeing ring word (`KEY_RULES`), and a de plan.legal.terms other than *AGB*.
+
+**LANG-27 (decided 2026-11-30, translator w5-forms-a): her own forms (D121, D122, D131).** Glossary rows "form
+template", "indicator", "score range", "points", "form response" and "preview".
+- **Required agrees with *question*** wherever the language has gender: pt *Obrigatória* (pergunta), es, es-MX
+  *Obligatoria*, it *Obbligatoria* / *Facoltativa*, fr *Obligatoire* / *Facultative*; lower case after the position in
+  the preview. pt-PT, es and it use the trade's word (Google Forms says it); **pt-BR says *Necessária***, the word of the owner's approved prototype ("As mesmas palavras": *Necessária* in place of *Obrigatória*; D131).
+  checklist.required (*Obrigatório*, agreeing with an item) is the same word and stays. de *Pflicht* / *Optional*.
+- **The range word is regional:** pt-BR *faixa*, pt-PT *intervalo*, es-MX (es-419) *rango*, es (Spain) *tramo*, it
+  *fascia*, fr *tranche*, de *Bereich*, tr *aralık*, id *rentang*, hi *रेंज*, ar *نطاق*. de the indicator is
+  *Kennzahl* (feminine), never *Indikator*. The three template range names stay neutral (D122): *Pontuação baixa*,
+  es-MX *Puntaje bajo*, es *Puntuación baja*, it *Punteggio basso*, fr *Score faible*, de *Niedrige Punktzahl*, tr
+  *Düşük puan*, id *Skor rendah*, hi *कम स्कोर*, ar *نتيجة منخفضة*.
+- **The answer-type chips are short words** (LANG-25): *Uma opção / Várias opções*, *Una opción / Varias opciones*,
+  *Una scelta / Più scelte*, *Choix unique / Choix multiple*, *Eine Option / Mehrere Optionen*, *Tek seçim / Çoklu
+  seçim*, *Satu pilihan / Banyak pilihan*, *एक विकल्प / कई विकल्प*, *اختيار واحد / اختيارات متعددة*; Free text, Number
+  and Yes or no are recordTemplate.kind.*.
+- **The templates speak to the client** with the client address of §4.5 (de *Sie*, fr *vous*, tr *siz*, id *Anda*,
+  pt-PT without *você*, ar neutral by §4.1 also there: *المنتجات المستخدمة صباحًا*, *كم عدد ساعات الجلوس يوميًا؟*), in
+  the professional's own first person, which never takes a gendered form (hi *समझ सकूँ*, never *रही हूँ*). "How many
+  hours do you spend sitting" is said without a participle that agrees with the client (pt *na posição sentada*, es
+  *en posición sentada*, it *in posizione seduta*, fr *en position assise*). en-GB says *SPF*, *infill*, *washing-up*,
+  *make-up* there; es-419 takes es-MX with *protector solar*, *piscina*, *platos*.
+- ar a form response is *رد* (*الردود*) and a question's answer *إجابة*; Arabic counts take the six plural forms, and a
+  number after "up to" or in a range sits after a label (*النقاط: حتى %lld*, *النقاط من %1$lld إلى %2$lld*) so it
+  needs no count agreement.
+
+A `KEY_RULES` rule in scripts/check-strings.py fails on a required word that does not agree with *question* in pt, es and it.
 
 **Toasts: one voice per language (translator w5-t7a, 2026-11-27).** The English pattern of
 docs/agent-notes/w5-t7a.md ("thing + participle", "Couldn't <verb> <object>", "outcome · what happens next") reads like

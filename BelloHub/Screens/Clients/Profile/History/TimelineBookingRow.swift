@@ -14,17 +14,21 @@ struct TimelineBookingRow: View {
     let now: Date
     /// Present for a completed booking with no record: opens the visit flow for it.
     var onRecord: (() -> Void)?
+    /// False inside the record's History, whose own column already carries the kind's icon (D128).
+    var showsIcon = true
     @Environment(\.locale) private var locale
     /// The icon column, scaled with the row's text with no AX3 cap: the icon sits in the line it belongs to.
     @ScaledMetric(relativeTo: .subheadline) private var iconColumn: CGFloat = 28
 
     var body: some View {
         HStack(alignment: .center, spacing: Spacing.row) {
-            Image(icon: icon)
-                .font(Typography.metaStrong)
-                .foregroundStyle(iconColor)
-                .frame(width: iconColumn)
-                .accessibilityHidden(true)
+            if showsIcon {
+                Image(icon: icon)
+                    .font(Typography.metaStrong)
+                    .foregroundStyle(iconColor)
+                    .frame(width: iconColumn)
+                    .accessibilityHidden(true)
+            }
             // The fill-in button goes under the text at every size (ROW-1): beside it, "Preencher" or "Ausfüllen"
             // squeezed the day and the service into a narrow column.
             VStack(alignment: .leading, spacing: Spacing.sm) {

@@ -11,6 +11,10 @@ import SwiftUI
 /// chips that lead somewhere act (CLI-07): the no-shows open their history, "Online booking stopped" and "Archived"
 /// open Edit, where both are switched back. The avatar is 100 pt (PHOTO-1): with a photo, a tap opens it full screen
 /// with View photo, change or remove in the circle's own menu; without one, the same tap adds one.
+///
+/// D128: the hero is the record's, on today's structure: the mist drifts as on Home (`HeroCard(isAnimated:)`, still
+/// after a minute, with Reduce Motion or Low Power Mode); under the contact, how long she has been a client and how
+/// many visits; and the latest form link's status as a chip that opens it (FORMS-B fills `link`).
 struct ClientProfileHero: View {
     let client: Client
     let chips: [ClientProfileChip]
@@ -19,12 +23,18 @@ struct ClientProfileHero: View {
     let onCall: () -> Void
     let onMessage: () -> Void
     let onEdit: () -> Void
+    /// "Client since Mar 2025" and the visits she came to.
+    var visits: Int = 0
+    var formatters: Formatters?
+    /// The latest form link sent to her, and where its status opens; nil hides the chip.
+    var link: ClientFormLinkStatus?
+    var onOpenLink: (() -> Void)?
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.locale) private var locale
 
     var body: some View {
-        HeroCard {
+        HeroCard(isAnimated: true) {
             VStack(alignment: .leading, spacing: Spacing.md) {
                 // Stacked at the accessibility sizes, where side by side would squeeze the name.
                 let layout = dynamicTypeSize.isAccessibilitySize
@@ -40,11 +50,13 @@ struct ClientProfileHero: View {
                             .accessibilityAddTraits(.isHeader)
                             .accessibilityIdentifier("clientProfile.name")
                         contact
+                        since
                     }
                 }
-                if !chips.isEmpty {
+                if !chips.isEmpty || link != nil {
                     FlowLayout {
                         ForEach(chips, id: \.self) { chip in chipView(chip) }
+                        if let link { linkChip(link) }
                     }
                 }
                 actions
@@ -73,6 +85,49 @@ struct ClientProfileHero: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier("clientProfile.contact")
         }
+    }
+
+    /// "Client since Mar 2025 · Visits: 12".
+    @ViewBuilder
+    private var since: some View {
+        if let formatters {
+            let month = formatters.monthYear(client.createdAt)
+            let count = visits
+            let sinceText = LocalizedStringResource("clientRecord.hero.since", defaultValue: "Client since \(month)")
+                .resolved(in: locale)
+            let visitsText = LocalizedStringResource("clientRecord.hero.visits", defaultValue: "Visits: \(count)")
+                .resolved(in: locale)
+            Text(spoken: "\(sinceText) · \(visitsText)", locale: locale)
+                .font(Typography.meta)
+                .foregroundStyle(HeroPalette.ink2)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("clientProfile.since")
+        }
+    }
+
+    /// "Health form · Link shared ›": the form link's status, opened with a tap once FORMS-B is in.
+    private func linkChip(_ link: ClientFormLinkStatus) -> some View {
+        let state: LocalizedStringResource = link.isShared ? "clientRecord.link.shared" : "clientRecord.link.created"
+        let label = "\(BidiIsolate.wrap(link.formTitle)) · \(state.resolved(in: locale))"
+        return Button { onOpenLink?() } label: {
+            HStack(spacing: Spacing.xs + Spacing.xxs) {
+                Image(icon: .link).iconFont(11, weight: .semibold).accessibilityHidden(true)
+                Text(verbatim: label).font(Typography.caption)
+                if onOpenLink != nil {
+                    Image(icon: .forward).iconFont(10, weight: .semibold).accessibilityHidden(true)
+                }
+            }
+            .foregroundStyle(HeroPalette.ink)
+            .padding(.horizontal, Spacing.row)
+            .frame(minHeight: 28)
+            .background(HeroPalette.raised, in: Capsule())
+            .frame(minHeight: Spacing.touchTarget)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .disabled(onOpenLink == nil)
+        .accessibilityHint(Text("clientRecord.link.openHint"))
+        .accessibilityIdentifier("clientProfile.chip.link")
     }
 
     /// A chip that leads somewhere is a button the size of a finger; the others are labels.

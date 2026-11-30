@@ -24,12 +24,12 @@ struct BookingSyncNotificationPrefsTests {
         await rig.start()
         rig.sync.sendNotificationPrefs(night)
         rig.sync.sendNotificationPrefs(night)
-        await rig.queue.flushAsync()
+        await rig.sendQueued()
         var always = night
         always.quietHours = nil
         always.newBookings = true
         rig.sync.sendNotificationPrefs(always)
-        await rig.queue.flushAsync()
+        await rig.sendQueued()
         #expect(await rig.repository.writes == [
             "setNotificationPrefs:false:true:1320-420", "setNotificationPrefs:true:true:none"
         ])
@@ -45,13 +45,13 @@ struct BookingSyncNotificationPrefsTests {
         await rig.start()
         await rig.repository.setWriteFailure(.rejected)
         rig.sync.sendNotificationPrefs(night)
-        await rig.queue.flushAsync()
+        await rig.sendQueued()
         #expect(await Wait.untilMain { rig.queue.pending.isEmpty })
         #expect(rig.sync.lastFailure == nil)
 
         await rig.repository.setWriteFailure(nil)
         rig.sync.sendNotificationPrefs(night)
-        await rig.queue.flushAsync()
+        await rig.sendQueued()
         #expect(await rig.repository.writes == ["setNotificationPrefs:false:true:1320-420"])
     }
 }

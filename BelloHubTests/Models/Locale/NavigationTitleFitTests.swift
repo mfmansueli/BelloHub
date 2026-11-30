@@ -27,7 +27,7 @@ struct NavigationTitleFitTests {
     /// Screens and sheets with an inline title.
     static let inlineTitleKeys = [
         "account.delete.title", "addOns.editor.addTitle", "appointmentEdit.title", "addOns.editor.editTitle",
-        "avatarFraming.title",
+        "avatarFraming.title", "more.row.forms", "formBuilder.title", "forms.health.title",
         "appointment.title", "availability.breakSheet.addTitle", "availability.breakSheet.editTitle",
         "availability.dayOffSheet.addTitle", "availability.dayOffSheet.editTitle",
         "blockTime.title", "blockTime.edit.title", "blockList.title", "bookingRequest.suggest.title",
@@ -51,7 +51,7 @@ struct NavigationTitleFitTests {
         "followUpQueue.title", "quickReplies.title", "aiSettings.title", "plan.title", "notificationSettings.title",
         "tags.title", "integrations.title", "team.title", "availability.title", "shareLink.title", "account.title",
         "languageRegion.title", "services.title", "addOns.title", "recordTemplate.title", "home.today.title",
-        "serviceCategories.title"
+        "serviceCategories.title", "clientRecord.fillField.title"
     ]
 
     @Test("Large titles fit at 34 pt in every localization", arguments: AppLocalization.allCases)

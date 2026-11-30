@@ -96,7 +96,7 @@ final class RecordUITests: XCTestCase {
     func testSendHealthFormSaysWhenThereIsNoLink() {
         let app = XCUIApplication.launchedOnSeededProfile()
 
-        app.chooseRecordMenuItem("clientRecord.menu.sendHealthForm", expecting: "clientMessage.form")
+        app.chooseRecordMenuItem("clientRecord.menu.sendForm", expecting: "clientMessage.form")
         XCTAssertTrue(app.element("clientMessage.healthForm.noLink").waitToExist(timeout: 15))
         XCTAssertFalse(app.buttons["clientMessage.openButton"].exists, "nothing to send without the client's link")
         app.tapButton("clientMessage.closeButton")

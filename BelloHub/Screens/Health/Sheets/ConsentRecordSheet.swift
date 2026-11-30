@@ -218,14 +218,13 @@ struct ConsentRecordSheet: View {
 
     private var saveBar: some View {
         VStack(spacing: Spacing.sm) {
+            // Level 3 (D125): a save that failed sits on a card next to the button that failed.
             if let message = viewModel.errorMessage {
-                Text(verbatim: message)
-                    .font(Typography.footnote)
-                    .foregroundStyle(Palette.coralText)
+                ErrorNotice(message: message)
                     .accessibilityAddTraits(.updatesFrequently)
                     .accessibilityIdentifier("consent.error")
             }
-            Button { viewModel.save() } label: { Text(isForm ? "consent.save.form" : "consent.save") }
+            Button { viewModel.save() } label: { Text("health.save") }
             .buttonStyle(.belloPrimary)
             .buttonLoading(viewModel.isSaving)
             // `canSave` is false while saving too: the spinner says it works, not a greyed-out button.

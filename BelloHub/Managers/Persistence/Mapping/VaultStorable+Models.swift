@@ -11,7 +11,8 @@ import Foundation
 extension Client: VaultStorable {
     static var kind: VaultKind { .client }
     static var sensitiveKeys: Set<String> {
-        ["importantNote", "allergies", "sensitivities", "preferences", "recurringRequests", "stopReason"]
+        ["importantNote", "allergies", "sensitivities", "preferences", "recurringRequests", "stopReason",
+         "fieldEntries"]
     }
 
     var index: VaultIndex {

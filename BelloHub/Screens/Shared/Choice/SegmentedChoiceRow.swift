@@ -8,15 +8,17 @@ import SwiftUI
 /// Two to four short peer options (D108 rule 3) as the native segmented control, which VoiceOver reads as one control
 /// with its selected value, but only while every option's word fits whole in its segment at the width it has
 /// (SEG-1, D113). The system segment cuts a word that does not fit ("Wochen…", "Seman…") and keeps 13 pt text at every
-/// text size, so otherwise the same choice is the inline menu row (`MenuRow`), which grows with its words: in a long
-/// language, on a narrow card and at the accessibility sizes. The words are measured (`SegmentFitLayout`), as
-/// `LabelValueLayout` measures a label and its value: the earlier "menu only at the accessibility sizes" switch cut
-/// German, Turkish, Indonesian, Hindi and Portuguese words at the default size. Every segmented choice in the app is
-/// this view (`check-ui-patterns.py` rule 6). `Value` may be optional, for a choice that starts with none made: no
-/// segment is selected then, and the menu row reads `label(nil)` ("Choose").
+/// text size, so otherwise the same options take two rows of equal cells (`SegmentGrid`, SEG-2 D124: 2 x 2 for four,
+/// 2 + 1 for three), whose words follow Dynamic Type: a switch never hides its options while two rows can hold them
+/// (the owner's record sections became a menu at a larger text size). Only more than four options, or words too long
+/// even for two rows (AX5), give the inline menu row (`MenuRow`). `SegmentedChoiceForm` owns the order of the forms;
+/// the words are measured (`SegmentFitLayout`, `SegmentGridLayout`), as `LabelValueLayout` measures a label and its
+/// value. Every segmented choice in the app is this view (`check-ui-patterns.py` rule 6). `Value` may be optional,
+/// for a choice that starts with none made: no segment is selected then, and the menu row reads `label(nil)`
+/// ("Choose").
 ///
-/// Both forms carry `identifier`; the menu form's container also carries `<identifier>.menu`, so a UI test knows which
-/// form it met.
+/// Every form carries `identifier` on its control; the grid's container also carries
+/// `<identifier>.grid.<columns>x<rows>` and the menu's `<identifier>.menu`, so a UI test knows which form it met.
 struct SegmentedChoiceRow<Value: Hashable>: View {
     /// Where the choice's name shows.
     enum TitleStyle {
@@ -53,15 +55,21 @@ struct SegmentedChoiceRow<Value: Hashable>: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.locale) private var locale
 
+    private var forms: [SegmentedChoiceForm] {
+        SegmentedChoiceForm.candidates(
+            optionCount: options.count, accessibilitySize: dynamicTypeSize.isAccessibilitySize
+        )
+    }
+
     var body: some View {
-        // At the accessibility sizes the segments' 13 pt words would stay small while she asked for large text.
-        if dynamicTypeSize.isAccessibilitySize {
+        let forms = forms
+        let grids = forms.filter { $0.gridTag != nil }
+        // Explicit children, in `SegmentedChoiceForm`'s order: `ViewThatFits` tries each one as a candidate.
+        ViewThatFits(in: .horizontal) {
+            if forms.contains(.segments) { segmented }
+            if let first = grids.first { grid(first) }
+            if grids.count > 1 { grid(grids[1]) }
             menu
-        } else {
-            ViewThatFits(in: .horizontal) {
-                segmented
-                menu
-            }
         }
     }
 
@@ -69,15 +77,7 @@ struct SegmentedChoiceRow<Value: Hashable>: View {
 
     private var segmented: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            switch titleStyle {
-            case .label:
-                // VoiceOver reads the segments one by one ("24 hr, 1 of 3"): the title before them says what for.
-                titleText.font(Typography.metaStrong).foregroundStyle(Palette.ink2).accessibilityAddTraits(.isHeader)
-            case .rowTitle:
-                titleText.font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-            case .menuOnly, .header:
-                EmptyView()
-            }
+            heading
             SegmentFitLayout {
                 Picker(selection: $selection) { choices } label: { Text(title.localized(in: locale)) }
                     .pickerStyle(.segmented)
@@ -91,6 +91,37 @@ struct SegmentedChoiceRow<Value: Hashable>: View {
             }
         }
         .padding(placement == .listRow ? Spacing.md : 0)
+    }
+
+    // MARK: - Grid
+
+    private func grid(_ form: SegmentedChoiceForm) -> some View {
+        VStack(alignment: .leading, spacing: Spacing.sm) {
+            heading
+            SegmentGrid(
+                accessibilityTitle: title.resolved(in: locale), selection: $selection, options: options, label: label,
+                columns: form.gridColumns ?? 1, identifier: identifier
+            )
+        }
+        .padding(placement == .listRow ? Spacing.md : 0)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("\(identifier).\(form.gridTag ?? "grid")")
+    }
+
+    // MARK: - Title
+
+    /// The choice's name over the segments or the grid, as `titleStyle` asks.
+    @ViewBuilder
+    private var heading: some View {
+        switch titleStyle {
+        case .label:
+            // VoiceOver reads the segments one by one ("24 hr, 1 of 3"): the title before them says what for.
+            titleText.font(Typography.metaStrong).foregroundStyle(Palette.ink2).accessibilityAddTraits(.isHeader)
+        case .rowTitle:
+            titleText.font(Typography.bodyStrong).foregroundStyle(Palette.ink)
+        case .menuOnly, .header:
+            EmptyView()
+        }
     }
 
     /// The title over the segments wraps in the width the segments have; its length never decides whether they fit,

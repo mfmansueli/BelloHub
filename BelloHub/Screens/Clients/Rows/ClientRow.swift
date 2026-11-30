@@ -24,11 +24,28 @@ struct ClientRow: View {
         } details: {
             if let summary { Text(spoken: summary, locale: locale) }
         } badges: {
+            newsBadge
             badgeView
         }
         .padding(.vertical, Spacing.xs)
         .frame(minHeight: Spacing.touchTarget)
         .accessibilityElement(children: .combine)
+    }
+
+    /// "New check-in", "New health form", "New answer": what arrived first, in the attention words (D128).
+    @ViewBuilder
+    private var newsBadge: some View {
+        if let kind = ClientNewsItem.Kind.allCases.first(where: entry.news.contains) {
+            badgeLabel(Text(Self.newsTitle(kind)), color: Palette.roseDeepText, dot: Palette.coralText)
+        }
+    }
+
+    private static func newsTitle(_ kind: ClientNewsItem.Kind) -> LocalizedStringResource {
+        switch kind {
+        case .checkin: "clients.badge.newCheckin"
+        case .healthForm: "clients.badge.newHealthForm"
+        case .formAnswer: "clients.badge.newAnswer"
+        }
     }
 
     @ViewBuilder

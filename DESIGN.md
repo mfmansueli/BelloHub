@@ -275,7 +275,7 @@ Generic, no business rules, in `DesignSystem/Components/` (and `Styles/`, `Backg
 | `PagedScroller` (D118) | Full-width pages that follow the finger and settle one at a time (the page asked for is put at rest again when the pages are rebuilt): the system's paging scroll view (`scrollTargetBehavior(.paging)`) over a lazy stack, `position` bound to the page in the middle, `onSettle` once a swipe comes to rest; when it first appears and comes to rest on another page than `position` (one launch in eight on the iPhone SE), it is sent there again. Mirrors in Arabic by itself; a vertical scroll inside a page never fights it. The Calendar's days and weeks and its week strip |
 | `ScreenIntro`, `SettingsSection`, `FooterNote` | The three homes of secondary text (COPY-1, see Secondary text): the one short line under a screen's or a sheet's title; a titled block (20/600 heading, an optional one-line subtitle, then the content) for screens that are stacks of chips and cards rather than lists; a quiet note with its icon under a form or a list. All three in `footnote` `ink2` |
 | `MenuRow` (`Screens/Shared/Fields`, w5-axf2; it reads `SpokenLabel`) | A native menu picker whose whole row is the button: title (`bodyStrong` `ink` by default), the chosen value (`body` `roseText`, or `bodyStrong` `ink` when `showsTitle` is off inside a `LabeledFieldRow`) and the up-down chevrons, at least 56 pt high; title and value share the line only while both fit whole, otherwise the value goes under the title, left-aligned (`LabelValueLayout`, ROW-1). Every label + menu pair uses it: a `.pickerStyle(.menu)` outside it fails the build (`check-ui-patterns.py` rule 4). The choices are the system menu with its check mark. Spoken and Voice Control name: the title, then the value as shown ("Lock after, 1 minute"). Every settings, record, import and treatment-flow menu uses it (`MenuPickerRow` too), never the system's 34 pt menu capsule (F2-09, F2-16, F2-18) |
-| `SegmentedChoiceRow` (`Screens/Shared/Choice`, D108, SEG-1 D113) | The one segmented control: the native `Picker(.segmented)` while every option's word fits whole in its segment (`SegmentFitLayout` inside a `ViewThatFits`), otherwise the shared `MenuRow` with the same binding; always the menu row at the accessibility sizes, because the system segments keep 13 pt words. `titleStyle`: `.label` (`metaStrong` `ink2` over the segments, a heading), `.rowTitle` (`bodyStrong` `ink`, in a settings card), `.menuOnly` (no title over the segments; the menu row shows it), `.header` (a section header above names it; the menu row shows only the value). `placement`: `.page` (the menu row in its own tile card), `.listRow` (a row of a `ListCard`), `.inset` (already padded: the bare 44 pt menu row). Both forms carry the control's identifier; the menu form's container also `<identifier>.menu`. A `.pickerStyle(.segmented)` outside it fails the build (`check-ui-patterns.py` rule 6) |
+| `SegmentedChoiceRow` (`Screens/Shared/Choice`, D108, SEG-1 D113) | The one segmented control: the native `Picker(.segmented)` while every option's word fits whole in its segment (`SegmentFitLayout` inside a `ViewThatFits`), otherwise the same options as two rows of equal cells (`SegmentGrid`, SEG-2 D124: 2 x 2 for four, 2 + 1 for three, one above the other for two; at the accessibility sizes, where the system segments keep 13 pt words, never the segments: one row of large words first, then two rows); the shared `MenuRow` with the same binding only for more than four options or when even two rows cannot hold a word whole (AX5 in a long language). `SegmentedChoiceForm` owns that order (pure, tested). `titleStyle`: `.label` (`metaStrong` `ink2` over the segments, a heading), `.rowTitle` (`bodyStrong` `ink`, in a settings card), `.menuOnly` (no title over the segments; the menu row shows it), `.header` (a section header above names it; the menu row shows only the value). `placement`: `.page` (the menu row in its own tile card), `.listRow` (a row of a `ListCard`), `.inset` (already padded: the bare 44 pt menu row). Every form carries the control's identifier; the grid's container also `<identifier>.grid.<columns>x<rows>`, the menu's `<identifier>.menu`. A `.pickerStyle(.segmented)` outside it fails the build (`check-ui-patterns.py` rule 6) |
 | `ChoiceLink` + `ChoiceRow` (`Screens/Shared/Choice`, D108) | The row of a choice made on its own screen: title (`bodyStrong` `ink`), the current choice (`body` `roseText`, or "Choose" / "None" in `ink2`) at the trailing end, the forward chevron (`ink3`; `chevron.forward` already points the reading way, so the row does not flip it); `leading` takes the client's avatar. At least 56 pt (44 pt as `isListRow` inside a native `Form`, which draws its own chevron); title and value on `LabelValueLayout` (ROW-1, D110): side by side only while both fit whole on one line, otherwise the value under the title, in any language and at any text size. One element: "Client, Maria Silva, button" |
 | `ChoiceListView` (`Screens/Shared/Choice`, D108) | The list a `ChoiceLink` pushes: inset grouped `List` on `bg`, rows on `surface`; "New …" first (`AddRowLabel`), an optional "None" row, each option with an optional line under it and the avatar for clients; the chosen ones in `bodyStrong` with a `roseText` check mark and the selected trait. System search from 8 options (`ChoiceSearch`), `ContentUnavailableView.search` when nothing matches; loading, error and empty (with the add action) from `ScreenStateView` |
 | `AddRowLabel` | The "+ New …" row that ends a list (Services, Add-ons, Products, Tags, Credentials, Record fields, Quick replies, Availability, the calendar): plus and title in `bodyStrong` `roseText`, 56 pt, the whole row answers |
@@ -284,6 +284,7 @@ Generic, no business rules, in `DesignSystem/Components/` (and `Styles/`, `Backg
 | `ListRowContent` (ROW-1, D110) | The one row layout: an optional leading picture (avatar, icon tile, thumbnail), the title (wraps between whole words), the lines under it, the row's words (status chips, tags, badges, a small action) on their own line under those in a wrapping `FlowLayout`, and at the end only an `Accessory`: `.figure` (a time, a price in digits), `.count` (the rose capsule), `.icon`, `.chevron`, `.check`; there is no case for a word. At the accessibility sizes the figure and the count move under the title and the leading picture moves above it with the icons and the chevron at the end of that top line, so the title keeps the row's whole width (SNAP-1). Client, Home visit and count rows, More rows, action rows, consent, patch test, incident, week glance days, waitlist, no-show, session plan steps and the rest use it. See Row text layout below |
 | `LabelValueLayout` (ROW-1, D110) | A label and its value (a setting and its choice, a fact and its answer, a title and its link) on one line only while both fit whole on one line; otherwise the value under the label, at the same edge. `labelColumn` is the form-row variant (`LabeledFieldRow`, 96 pt): the field beside the label while the label fits the column. `MenuRow`, `SectionHeader`, `LabeledFieldRow`, health answers, habits, client info and every card header with a chip or a link use it |
 | `PriceField` (ONB-1) | The price of a `LabeledFieldRow`: decimal keyboard, the amount or its "Optional" prompt on the trailing edge where the duration menu's value sits, coral while what she typed is not a price. The setup's first service, the custom service sheet, the service editor and the add-on editor use it |
+| `SegmentGrid` + `SegmentGridLayout` (SEG-2, D124) | The segmented choice's second form: the options in equal cells on a `sunken` track (`Radius.control`, 2 pt padding and gaps), each cell at least 44 pt high with its option whole on one line in `metaStrong` (Dynamic Type up to AX1, then the Large Content Viewer; D124a); unchosen cells in `ink` on `sunken`, the chosen one in `selectionInk` on `selectionFill` with a 1.5 pt `selectionInk` ring (the selected chip's look; the ring carries the 3:1) and a check under Differentiate Without Color. The layout's ideal width is the columns times the widest cell (its option on one line) plus the gaps, so `ViewThatFits` takes it only while every word fits its cell whole; every cell takes the tallest cell's height; SwiftUI mirrors it in Arabic. VoiceOver reads one adjustable control, its name and the chosen option (swipe up or down to change), with the selection haptic. Custom because the system segmented control has one row and fixed 13 pt words |
 | `SegmentFitLayout` (SEG-1, D113) | Holds a segmented control and a hidden copy of each segment's word in `Typography.systemSegmentLabel` (the system control's own 13 pt San Francisco, medium, which does not follow Dynamic Type), and reports as its ideal width the segment count times the widest word plus 6 pt on each side (iOS cuts a word within about 3.7 pt of its segment's edge; its own fitted width keeps 9 pt): `ViewThatFits` keeps the segments only within it. `requiredWidth` and `fits` are pure and tested |
 | `FittingRow` | Buttons side by side only while every label fits on one line, stacked otherwise; `fillsWidth` gives equal shares side by side (offered the row's height, so they match) and full width stacked. Decides by the labels, not the text size, so a word never breaks in the middle ("appointme / nt" on an iPhone 15 Pro at a large size). Follows the reading direction |
 | `FittingGrid` | Cards in equal columns while every label fits its column on one line, one per row otherwise (profession cards, tag colors) |
@@ -351,7 +352,8 @@ map of every choice in the app, with its status, is `docs/flows/choices-map.md`.
 3. **2–4 short peers** (Calendar Day / Week, visit result at a glance, patch-test hours and result, incident severity,
    record sections, week start and clock, no-show period, photo compare mode, export audience, Add option scope,
    Block time scope): segmented (`SegmentedChoiceRow`) only while every option's word fits whole in its segment at
-   the width it has; otherwise, and at the accessibility sizes, the same choice is the menu row (SEG-1, D113; Row
+   the width it has; otherwise, and at the accessibility sizes, the same options in two rows of equal cells
+   (`SegmentGrid`, SEG-2 D124), and the menu row only when even two rows cannot hold a word whole (SEG-1, D113; Row
    text layout rule 7).
 4. **4–7 fixed options** (next session, block reason, affected area, cancel window, product kind, visit type with its
    long labels): the inline menu row (`MenuRow`), "None" first when the choice is optional.
@@ -504,22 +506,26 @@ its zone). One rule for every row and card, in every language and at every text 
 7. **Segments show only while every word fits whole** (SEG-1, D113, owner 2026-11-28): the system segmented control
    cuts a word that does not fit its equal share ("Wochen…", "Seman…") and keeps its 13 pt words at every text
    size, so `SegmentedChoiceRow` measures each word (`SegmentFitLayout`) and shows the segments only while the
-   widest word plus 6 pt on each side fits its share of the width; otherwise the same choice is the menu row. iOS
+   widest word plus 6 pt on each side fits its share of the width; otherwise the same options take two rows of equal
+   cells (`SegmentGrid`, SEG-2 D124, owner 2026-11-30: "a switch never hides its options"), and only more than four
+   options or a word too long even for two rows (AX5 in a long language) give the menu row. iOS
    cuts a word within about 3.7 pt of its segment's edge, so 6 pt keeps every word clear, Bold Text included
    (tested in every localization on the real control). The earlier "menu at the accessibility sizes" switch cut
    German, Turkish, Indonesian, Hindi and Portuguese words at the default size. What the rule gives on a 375 pt
    iPhone (335 pt on the page, 303 pt in a card row): Day / Week, the week start and the clock stay segments in
-   every language; the record's four sections are the menu row in Portuguese, Spanish and German (English
-   "Documents" fits at 332 pt); the export audience in German, Italian and French; the patch-test result in German,
-   Italian, French and Indonesian; Add option's scope in Turkish.
+   every language; the record's four sections take two rows of two in Portuguese, Spanish and German (English
+   "Documents" fits the segments at 332 pt); the export audience takes two rows in German, Italian and French; the
+   patch-test result in German, Italian, French and Indonesian; Add option's scope in Turkish.
 
 Components: `ListRowContent` (rows), `LabelValueLayout` (pairs), `MenuRow`, `ChoiceRow`, `LabeledFieldRow`,
-`SectionHeader`, `SegmentedChoiceRow` with `SegmentFitLayout` (segments).
+`SectionHeader`, `SegmentedChoiceRow` with `SegmentFitLayout` (segments) and `SegmentGrid` (two rows).
 `scripts/check-ui-patterns.py` fails the build on a `.pickerStyle(.menu)` beside a label (rule 4), on a word after
 a `Spacer` beside text in an `HStack` outside the shared rows (rule 5) and on a `.pickerStyle(.segmented)` outside
 `SegmentedChoiceRow` (rule 6). `SegmentedChoiceRowTests` draws every segmented choice of the app in all fourteen
 localizations at 335 and 303 pt and checks that the real `UISegmentedControl` shows each word whole wherever the
-rule keeps the segments; `SegmentedChoiceUITests` reads them back from screenshots in German and Portuguese. Regression tests: a long German badge beside
+rule keeps the segments, and `SegmentedChoiceFormTests`, `SegmentGridLayoutTests` and the `SegmentedChoiceRow`
+snapshots (German, Portuguese and Arabic from the default size to AX5, SE and Pro Max) hold the two-row form;
+`SegmentedChoiceUITests` reads them back from screenshots in German and Portuguese. Regression tests: a long German badge beside
 a long name at 375 pt (default, AX3, AX5, Arabic), "Fuso horário do negócio", "Região do negócio" beside "Itália".
 Exception: the calendar timeline's visit blocks keep one line, because their height is the visit's length; the day
 list at the accessibility sizes shows every word.
@@ -618,7 +624,7 @@ card. Identifiers `home.pageOffline`, `home.pageOffline.button`.
 | Client message (sheet, `AgendaSheet.clientMessage`) | `Screens/Shared/ClientMessage/` | `ClientMessageViewModel` (`ClientMessageComposer` is pure; nothing is sent by the app, D14) | `clientMessage.*` |
 | 7.11 Shared states | `Screens/Shared/States/` (`ScreenPhase`, `ScreenStateView`, `ListLoadingView`) | none | caller-defined |
 | 2.2 Clients | `Screens/Clients/ClientsTabView` (stack, `ClientsRoute`) + `ClientsView` | `ClientsViewModel` | `clients.empty`, `clients.row.<uuid>`, `clients.filter.<chip>`, `clients.addButton`, `clients.importButton` (only with clients), `clients.empty.addButton`, `clients.empty.importButton`, `clients.empty.shareLinkButton` |
-| 4.1 Client record (the center of a client) | `Clients/Profile/ClientProfileView` (`ClientProfileHero`, `ImportantNoteCard`, `SessionPlanCard`, `ClientRecordSectionPicker`; sections `History/`, `Photos/`, `Info/`, `Documents/`); pushed from the agenda as `Screens/Shared/ClientRecord/ClientRecordScreen` | `ClientProfileViewModel` (`ClientTimelineBuilder`, `ClientTimeline`, `VisitSummary`, `PhotoGroup` are pure) | `clientProfile.*`, `clientRecord.registerButton`, `clientRecord.sections`, `clientRecord.menu[.edit, .book, .incident, .export]`, `clientRecord.history`, `clientRecord.visit.<id>`, `clientRecord.booking.<id>`, `clientRecord.pending.fill.<id>`, `clientRecord.unlinked[.organize]`, `clientRecord.photos[.filter.<id>, .compare, .photo.<id>]`, `clientRecord.info`, `clientRecord.documents[.sharingCard, .portfolioCard, .manage]` |
+| 4.1 Client record (the center of a client) | `Clients/Profile/ClientProfileView` (`ClientProfileHero`, `ImportantNoteCard`, `ClientNewsLine`, `ClientRecordSectionPicker`, `ClientRecordActionsMenu`; sections `History/` (`RecordTimelineSection`, `RecordTimelineLine`, `RecordEventCard`, `RecordChangesCard`), `Photos/`, `Info/` (`KnowledgeSummaryCard` as "What to remember", `ClientFieldFillSheet`, plans), `Documents/` (forms and answers, consents, patch tests with the Health sheets, photos and export)); pushed from the agenda as `Screens/Shared/ClientRecord/ClientRecordScreen` | `ClientProfileViewModel` (pure: `ClientTimelineBuilder`, `RecordTimelineBuilder`, `RecordChanges`, `ClientNews`, `ClientFieldRows`, `PhotoGroup`); Documents owns a `ClientHealthViewModel` | `clientProfile.*`, `clientRecord.news`, `clientRecord.registerButton`, `clientRecord.sections`, `clientRecord.menu[.edit, .book, .newPlan, .sendForm, .incident, .export]`, `clientRecord.history`, `clientRecord.timeline.filter.<all, visits, answers, checkins>`, `clientRecord.timeline.<kind>.<id>`, `clientRecord.changes[.<key>]`, `clientRecord.visit.<id>`, `clientRecord.pending.fill.<id>`, `clientRecord.unlinked[.organize]`, `clientRecord.photos[.filter.<id>, .compare, .firstLast[.compare], .needTwo, .photo.<id>]`, `clientRecord.info`, `clientProfile.knowledge[.<list>, .field.<key>]`, `clientRecord.fillField.<save, cancel>`, `clientRecord.documents[.form.<id>, .consent.<id>, .patchTest.<id>, .sendForm, .addConsent, .recordPatchTest, .sharingCard, .export]` |
 | Visit details (pushed, `RecordRoute.visit`; sheets: Use as base, Visit day) | `Screens/Records/Visit/` (`VisitDetailHeader`, `VisitPhotosCard`, `VisitFieldsCard`, `VisitLinksCard`, `ReuseVisitSheet`, `VisitDaySheet`) | `VisitDetailViewModel` (+ corrections, visit day; `RecordCurrentValues`, `VisitReuse`, `RecordTrailBuilder` pure) | `visitDetail.*`, `reuseVisit.*`, `visitDay.*` |
 | Organize photos (sheet, `RecordSheet.organizePhotos`) | `Screens/Records/Organize/` | `OrganizePhotosViewModel` | `organizePhotos.*` |
 | Compare photos (sheet) | `Screens/Records/Components/PhotoCompareSheet` | none | `photoCompare.*` |
@@ -638,7 +644,9 @@ card. Identifiers `home.pageOffline`, `home.pageOffline.button`.
 | 6.9 QuickReplies (+ editor sheet) | `Screens/QuickReplies/QuickRepliesView` | `QuickRepliesViewModel` | `quickReplies.*` |
 | 6.12 Tags (+ tag sheet) | `Screens/Tags/TagsView` | `TagsViewModel` | `tags.*`, `tagEditor.*` |
 | 6.13 RecordTemplate (+ field sheet, services sheet) | `Screens/RecordTemplate/RecordTemplateView` (`FieldServicesSheet`) | `RecordTemplateViewModel` | `recordTemplate.*` (`.required.<key>`, `.services.action.<key>`, `.services.<id>`, `.services.all`), `fieldEditor.*` |
-| 6.14 FormTemplates | `Screens/Health/FormTemplates/FormTemplatesView` | `FormTemplatesViewModel` | `formTemplates.*` |
+| 6.14 Forms library (Mais › Forms, FORMS-A, D121/D122/D131): Create form (Pro), her forms, templates of her professions with Use, the health form row, "send from a client's record" line | `Screens/Forms/FormsLibraryView` (+ `Rows/`, `Sheets/NewFormSheet`, `Sheets/FormsProSheet`, `Sheets/FormPreviewSheet`) | `FormsLibraryViewModel`, `FormsWording` (pure) | `forms.*`, `formsNew.*`, `formsPro.*`, `formPreview.*` |
+| 6.14a Form builder (pushed; read-only with Edit → Pro sheet when Pro ended) + question editor and indicator editor sheets (the kit's sheet: ✕ + title, one primary at the bottom) | `Screens/Forms/Builder/`, `Questions/`, `Indicators/` | `FormBuilderViewModel`, `FormBuilderRules` (pure); rules in `Models/Forms/CustomFormRules` | `formBuilder.*`, `formQuestion.*`, `formIndicator.*` |
+| 6.14b Health form (FormTemplates, title "Health form", pushed from the library) | `Screens/Health/FormTemplates/FormTemplatesView` | `FormTemplatesViewModel` | `formTemplates.*` |
 | 2.3 Calendar (header with month, strip and day line, day and week pages: day timeline + list, week grid + agenda; D118), 2.6 WeekGlance, 3.1 NewAppointment, 3.4 Reschedule, 6.6 BlockTime | `Screens/Calendar/` (`Header/`, `Day/`, `Week/`; rules in `Calendar/Support/`: `CalendarPaging`, `DayBrief`, `DayOccupancy`, `FreeWindows`) | one view model per screen; `TimeBlockService` | `calendar.*`, `newAppointment.*`, `reschedule.*`, `blockTime.*` |
 | 3.2 Appointment (pushed, `AgendaRoute.appointment`; the client's name opens her record, `AgendaRoute.clientRecord`; the kit's client header with Important to know, title block with the plan chip, notices one at a time, "Before you start" section, last visit with what she wrote, main action pinned; D127 deleted the 3.3 BeforeYouStart sheet), 3.5 Cancel, 3.6 MessageClient, 3.7 NoShowMark, 2.12 RunningLate, Edit appointment (toolbar "Edit" while the visit holds its time, D62-7; the service changes on a link visit too, with a footer that the booking page and the client hear of it, WORK-07; "Undo cancellation" also for her own cancel of a link visit, WORK-06) (sheets), 4.8 SessionPlan, 4.11 NoShowHistory (pushed) | `Screens/Appointments/` | one view model per screen; `MessageService` behind `MessageSending` | `appointment.*` and one prefix per sheet |
 | 2.4 Alerts | `Screens/Alerts/` (`AlertsContentView`, `AlertCard` (its icon above the words at the accessibility sizes, SNAP-1), `RecordPendingAlertCards`, `NotificationPermissionNotice`) | `AlertsViewModel` (`AlertsList`, `InboxAlerts` and `RecordPending` are pure) | `alerts.*`, `alerts.request.<bookingId>[.action]`, `alerts.reschedule.<requestId>[.action]`, `alerts.waitlist[.action]`, `alerts.records.<kind>:<id>[.action]` |
@@ -953,6 +961,30 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   a name for it.
 - **States:** no photo = initials; loading = initials until the small image arrives; the full-screen view shows a
   spinner, then the photo, or the "photo is no longer here" empty state if it was removed on her other iPhone.
+
+### Her own forms (FORMS-A, D131)
+
+- **Library** (6.14): ScreenIntro, the one primary "+ Create form" (a neutral **Pro** `LabelBadge` inside it without a
+  plan), "Your forms" (`FormLibraryRow`: peach document tile, "5 questions · with points", a neutral responses badge
+  under the title), "Templates for your profession" (`FormTemplateRow`: the whole row is the button, "Use" in rose
+  and the Pro badge under the title, never at the end), the footer "You edit a copy", "Before the first visit" (the
+  free health form, sage shield), and a level 1 `StatusLine` saying sending starts from a client's record. Empty:
+  a centered card "No forms of your own yet". Load error: `ErrorNotice` with Try again (level 3).
+- **Without Pro** (D121): Create, Use and Edit open `FormsProSheet` (document tile, serif title, one line, "See
+  plans" primary → Plan sheet, "Not now" tertiary); her forms open read-only with a lock `StatusLine` (level 1).
+- **Builder**: title and description fields, Questions (`ListRowContent` "1. text" with "One choice · Required ·
+  adds points"; "+ Add question"), Result by points (`ToggleRow`, then indicators with their ranges and "up to N
+  pts"; "+ Add indicator"), Version card (current version, responses, and "Saving makes version N" when the edit
+  changes a sent version), "View as client" secondary, Save pinned at the bottom (`sheetPrimaryAction`). Cancel
+  replaces Back while there are changes and asks first (`DiscardChangesDialog`). What to fix shows only after a
+  Save that could not go (coral lines).
+- **Question editor**: question (note field), answer type (`SegmentedChoiceRow`, five types, the menu row when the
+  words do not fit), Required, answers as cards (`InlineTextField`, trash 44 pt, `FormPointsField`: number field
+  + system `Stepper`, label over the controls when they do not fit), Delete (`removalDialog`).
+- **Indicator editor**: name, ranges as cards ("4–7 points" header, glass - and + to move the start, trash, name and
+  a private note); the help line gives the most the answers reach today.
+- **Preview**: built from `PublicForm` only, so no value, indicator or result can show; radio / checkbox icons
+  (`Icon.radio`, `Icon.checkbox`), level 1 lines for "nothing is sent" and "clients never see points".
 
 ### Changes from D60 (health forms are her own papers too)
 
@@ -1457,14 +1489,41 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
   an `action` button with `on-action` text, all at least 4.5:1, measured in `messaging.test.ts`) and `dir="rtl"` in
   Arabic.
 
+### Client record (RECORD-1, 2026-11-30, D128)
+
+Built from the approved clients prototype (`design/prototype/clientes-2026-11`, legend 1 refined, 2 extended, 3 new).
+
+- **Order:** hero, Important to know (only when there is something), the "Para ver" line (only when something new
+  arrived), the next step, the section switcher (History · Photos · Information · Documents), the section.
+- **Hero:** `HeroCard(isAnimated: true)`, the mist of Home (stops after `Motion.ambientLimit`; static with Reduce
+  Motion or Low Power Mode). Avatar, name, contact, "Client since Mar 2025 · Visits: 12", chips (tags with a dot,
+  Cancels often, no-shows, the form link status chip with a chevron), then Message · Call · Edit.
+- **"Para ver":** a level-2 action line (D125): rose dot, the words in `ink` bodyStrong, "View" in `roseText`, the
+  whole row the button. One item says what and when; several say "3 new · check-in and health form".
+- **History:** the changes card ("What changed in your records": field name, then "date: old → date: new", her own
+  records only), photos without a visit, the four chips wrapping (`FlowLayout`), then one line per event: an
+  `IconTile` column (visit sage calendar, pending peach compose, not held neutral, reaction rose, check-in peach
+  chat, health form sage shield, answer rose document, link neutral link; the column goes at accessibility sizes)
+  and the card (visit cards and booking rows as before; `RecordEventCard` for the rest: "Kind · day", a chip To
+  see / To review / Reviewed, the title, the detail).
+- **Photos:** "First and last photo" card with Compare (two or more photos), or the one-photo notice; the lock
+  footnote "Private photos: only you see them".
+- **Information:** "What to remember" as one list card (each row its value or Add / Fill in), the lock footnote, then
+  Details, Next booking, Treatment plans, Habits.
+- **Documents:** Forms and answers (links, health forms with To see / Signed, answers with To review, "+ Send form",
+  the review line), Consents (+ Add consent), Patch tests (+ Record patch test), Photos and export.
+- **Clients list:** "To review N" chip first while anyone has news (footnote under the list when on); the row's word
+  says what arrived (coral dot, `roseDeepText`).
+
 ### Client record and agenda (2026-10-12, `docs/agent-notes/client-records.md`)
 
 The two pillars, agenda and Client Records, now meet on every screen where a visit is touched.
 
 - **Client record** (4.1) is the center of a client: a hero with name, contact and compact message, call and edit
   actions; allergies, sensitivities and her important note in one highlighted card; the screen's one primary action,
-  "Register visit"; a compact session-plan card; then four sections in a segmented control (the menu row whenever a
-  section's word would not fit whole: German, Portuguese, a 375 pt iPhone, the accessibility sizes; SEG-1): History
+  "Register visit"; a compact session-plan card; then four sections in a segmented control (two rows of two whenever a
+  section's word would not fit its segment whole: German, Portuguese, a 375 pt iPhone, the larger text sizes;
+  the menu row only at AX5 in a long language; SEG-1, SEG-2): History
   (default), Photos, Information, Documents. Export, booking, incident and edit live in
   the actions menu.
 - **History** is a timeline of `VisitTimelineCard`s: the real visit day (`RecordVisitDate`: the visit day she noted,
