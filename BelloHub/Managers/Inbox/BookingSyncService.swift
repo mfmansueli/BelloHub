@@ -42,11 +42,6 @@ final class BookingSyncService: LinkVisitChangeReporting {
     /// Her calendar visit of each link booking, by booking id, as of the last import (Alerts opens it).
     private(set) var visitIDs: [String: UUID] = [:]
 
-    /// Bookings whose visit started up to this long ago are read (the server purges 7 days after the visit).
-    static let lookBack: TimeInterval = 14 * 86_400
-    /// At most this many visits whose booking left the list are looked up by id in one pass.
-    static let lookUpLimit = 25
-
     @ObservationIgnored let repository: any InboxRepository
     @ObservationIgnored let queue: OutboundQueue
     @ObservationIgnored let appointments: AppointmentService
@@ -61,6 +56,10 @@ final class BookingSyncService: LinkVisitChangeReporting {
     @ObservationIgnored private var observerToken: UUID?
     /// A sync was asked for while one ran (a push during the poll): one more pass follows, so the newer change is read.
     @ObservationIgnored private var needsAnotherPass = false
+    /// Callers of `syncAsync` that came while a pass ran: resumed when it ends (extra pass included) or at a stop.
+    @ObservationIgnored private var passWaiters: [CheckedContinuation<Void, Never>] = []
+    /// Counts listening sessions, so the pass of a stopped session never ends or extends a newer one's.
+    @ObservationIgnored private var syncSession = 0
     /// Her own link-visit changes, so a server read older than one of them never undoes it (+LinkVisits).
     @ObservationIgnored var ledger = LinkChangeLedger()
     /// D61: the "hold new online clients" value this session already queued (+NewClientHold).
@@ -140,23 +139,13 @@ final class BookingSyncService: LinkVisitChangeReporting {
         lastFailure = nil
         errorMessage = nil
         isLoading = true
-        isSyncing = false
         needsAnotherPass = false
         ledger = LinkChangeLedger()
+        syncSession += 1
+        endPasses()
     }
 
     var isListening: Bool { userID != nil }
-    /// Her changes still waiting for the server, which sign-out would delete (`OutboundQueue.unsentChangeCount`).
-    func unsentChangeCount(userID: String) -> Int {
-        queue.unsentChangeCount(userID: userID)
-    }
-
-    /// Sign-out: the cache and the queue of that user leave the phone.
-    func clearForSignOut(userID: String) {
-        defaults.removeObject(forKey: Self.key(userID))
-        queue.clearForSignOut(userID: userID)
-        stopListening()
-    }
 
     // MARK: - Sync
 
@@ -172,20 +161,33 @@ final class BookingSyncService: LinkVisitChangeReporting {
         }
     }
 
-    /// For `.refreshable`: returns when the server answered or failed. Asked again while a pass runs, it runs one more
-    /// pass when that one ends, so a change that arrived during a read is never left for the next poll.
+    /// For `.refreshable` and for "read the server's version, then mark it seen": returns once the server answered or
+    /// failed, also when a pass was already running. Asked while a pass runs, it asks that call for one more pass and
+    /// waits for it to end, so a change that arrived during a read is never left for the next poll, and a caller never
+    /// goes on with the snapshot of a read that started before its change (D124b: her own change showed as news in
+    /// Booking activity, marked seen with the old version). A stop ends the wait. `syncPass` must never await this:
+    /// it would wait for itself.
     func syncAsync() async {
         guard let userID else { return }
         guard !isSyncing else {
             needsAnotherPass = true
+            await withCheckedContinuation { passWaiters.append($0) }
             return
         }
         isSyncing = true
-        defer { isSyncing = false }
+        let session = syncSession
+        // After a stop, that stop already ended this session's waiters, and a newer session's pass may be running.
+        defer { if session == syncSession { endPasses() } }
         repeat {
             needsAnotherPass = false
             await syncPass(userID: userID)
-        } while needsAnotherPass && self.userID == userID
+        } while needsAnotherPass && self.userID == userID && session == syncSession
+    }
+
+    private func endPasses() {
+        isSyncing = false
+        passWaiters.forEach { $0.resume() }
+        passWaiters = []
     }
 
     private func syncPass(userID: String) async {
@@ -280,11 +282,6 @@ final class BookingSyncService: LinkVisitChangeReporting {
         slotTaken.remove(requestID)
         lastFailure = nil
         queue.enqueue(.respondRescheduleRequest(requestId: requestID, accept: accept))
-    }
-
-    /// Her count starts from zero and online booking opens again for her (2.10).
-    func resetNoShowCount(phone: String) {
-        queue.enqueue(.resetNoShowCount(phone: phone))
     }
 
     /// The one way the extensions change the snapshot (`+Offers`): the change is kept in the per-user cache at once.

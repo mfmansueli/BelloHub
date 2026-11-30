@@ -13,6 +13,8 @@ extension XCUIApplication {
     ///   - locale: one of the fourteen localization ids (`"ar"`, `"pt-BR"`). Sets the system language and
     ///     region, so right-to-left, plural rules and formatting are the real ones.
     ///   - largestText: launches at the largest Dynamic Type size (AX5).
+    ///   - textSize: launches at this Dynamic Type size instead (a `UIContentSizeCategory` raw value, such as
+    ///     `"UICTContentSizeCategoryAccessibilityL"` for AX3).
     ///   - arguments: extra launch arguments for one test.
     ///   - environment: extra environment for one test, e.g. `TZ` to put the phone in another time zone than the
     ///     business one.
@@ -20,6 +22,7 @@ extension XCUIApplication {
     static func launchedForUITests(
         locale: String? = nil,
         largestText: Bool = false,
+        textSize: String? = nil,
         arguments: [String] = [],
         environment: [String: String] = [:]
     ) -> XCUIApplication {
@@ -30,8 +33,8 @@ extension XCUIApplication {
             app.launchArguments += ["-AppleLanguages", "(\(locale))", "-AppleLocale", appleLocale(for: locale),
                                     "-uiLocale", locale]
         }
-        if largestText {
-            app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
+        if let size = textSize ?? (largestText ? "UICTContentSizeCategoryAccessibilityXXXL" : nil) {
+            app.launchArguments += ["-UIPreferredContentSizeCategoryName", size]
         }
         app.launchArguments += arguments
         app.launch()

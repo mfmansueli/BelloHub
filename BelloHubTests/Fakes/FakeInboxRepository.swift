@@ -34,6 +34,9 @@ actor FakeInboxRepository: InboxRepository {
     private var readFailure: BookingRepositoryError?
     /// `closeBookingByOwner` fails with this until set back to nil (the CL-02 stub answers TRY_AGAIN).
     private var closeFailure: BookingRepositoryError?
+    /// Holds `bookings(uid:since:)` after it took its list and before it answers, so a test can act while a sync's
+    /// read is in flight: the answer is the server as it was when the read began.
+    private var bookingsGate: Gate?
 
     init(
         bookings: [IncomingBooking] = [], requests: [RescheduleRequest] = [], waitlist: [WaitlistRequest] = []
@@ -69,6 +72,10 @@ actor FakeInboxRepository: InboxRepository {
         readFailure = error
     }
 
+    func holdBookingsRead(at gate: Gate?) {
+        bookingsGate = gate
+    }
+
     /// The server changed a booking by itself (the client acted on her manage page): replaces it, or adds it.
     func replace(_ booking: IncomingBooking) {
         if let index = bookings.firstIndex(where: { $0.id == booking.id }) {
@@ -89,7 +96,9 @@ actor FakeInboxRepository: InboxRepository {
 
     func bookings(uid: String, since: Date) async throws -> [IncomingBooking] {
         try read("bookings")
-        return bookings.filter { !unlisted.contains($0.id) }
+        let listed = bookings.filter { !unlisted.contains($0.id) }
+        if let bookingsGate { await bookingsGate.wait() }
+        return listed
     }
 
     func rescheduleRequests(uid: String) async throws -> [RescheduleRequest] { requests }
