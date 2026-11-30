@@ -81,7 +81,8 @@ struct ExportAllContentView: View {
     private var ready: some View {
         if let url = viewModel.fileURL {
             VStack(alignment: .leading, spacing: Spacing.row) {
-                InlineNotice(style: .info, title: "export.ready", message: "export.ready.message")
+                // A confirmation with the Share button right under it (D125: a status line).
+                StatusLine(title: Text("export.ready"), text: Text("export.ready.message"), icon: .check)
                     .accessibilityIdentifier("export.readyNotice")
                 ShareLink(item: url) {
                     HStack(spacing: Spacing.sm) {

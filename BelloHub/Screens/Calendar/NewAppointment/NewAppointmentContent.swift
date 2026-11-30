@@ -185,14 +185,10 @@ extension NewAppointmentContent {
     private var warningsSection: some View {
         let entries = warningText.entries(for: viewModel.warnings)
         if !entries.isEmpty || viewModel.contextIsIncomplete {
-            VStack(alignment: .leading, spacing: Spacing.sm) {
-                SchedulingWarningsView(entries: entries, idPrefix: "newAppointment")
-                if viewModel.contextIsIncomplete {
-                    InlineNotice(style: .info, title: "newAppointment.incomplete.title",
-                                 message: "newAppointment.incomplete.message")
-                        .accessibilityIdentifier("newAppointment.incompleteNotice")
-                }
-            }
+            // D125: "Some checks are missing" is one more status line in the warnings' stack.
+            SchedulingWarningsView(
+                entries: entries, idPrefix: "newAppointment", isIncomplete: viewModel.contextIsIncomplete
+            )
             .padding(.top, Spacing.md)
         }
     }

@@ -17,7 +17,7 @@ final class InboxUITests: XCTestCase {
     func testApprovingABookingRequestWithTheCountReset() {
         let app = launchedOnAlerts()
         app.scrollToAndTap(prefix: "alerts.request.req-ana.action")
-        XCTAssertTrue(app.element("bookingRequest.reason").waitToExist(timeout: 5), "the reason is missing")
+        XCTAssertTrue(app.element("bookingRequest.historyButton").waitToExist(timeout: 5), "the reason is missing")
         XCTAssertTrue(app.element("bookingRequest.client").label.contains("Ana Costa"))
 
         app.bringIntoView(app.switches["bookingRequest.resetCountToggle"])
@@ -54,6 +54,7 @@ final class InboxUITests: XCTestCase {
         XCTAssertTrue(app.element("bookingRequest.unverified").label.contains("K7M2P"), "the reference is missing")
         XCTAssertTrue(app.element("bookingRequest.unverified.releases").exists, "the release time is missing")
         XCTAssertFalse(app.element("bookingRequest.reason").exists, "a reason was guessed")
+        XCTAssertFalse(app.element("bookingRequest.historyButton").exists, "a reason was guessed")
 
         app.tapButton("bookingRequest.acceptButton")
         XCTAssertTrue(app.element("bookingRequest.outcome").waitToExist(timeout: 10), "no outcome")

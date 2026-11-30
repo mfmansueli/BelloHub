@@ -30,8 +30,9 @@ struct OtherWorkspaceView: View {
                     .accessibilityAddTraits(.isHeader)
                     .accessibilityIdentifier("otherWorkspace.title")
                 Text("otherWorkspace.message").font(Typography.body).foregroundStyle(Palette.ink)
-                InlineNotice(
-                    style: .info, title: "otherWorkspace.export.title", message: "otherWorkspace.export.message"
+                // An explanation of this gate (D125: a status line, no box).
+                StatusLine(
+                    title: Text("otherWorkspace.export.title"), text: Text("otherWorkspace.export.message"), icon: .info
                 )
                 if let message = viewModel.errorMessage {
                     ErrorNotice(message: message).accessibilityIdentifier("otherWorkspace.error")

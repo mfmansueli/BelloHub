@@ -47,7 +47,8 @@ final class OnboardingUITests: XCTestCase {
 
         app.type("000000", intoField: "signIn.codeField")
 
-        XCTAssertTrue(app.staticTexts["signIn.error"].waitToExist(timeout: 5))
+        // The error is a card now (D125), so its id is on the card, not on a static text.
+        XCTAssertTrue(app.element("signIn.error").waitToExist(timeout: 5))
         XCTAssertFalse(app.staticTexts["onboarding.about.title"].exists)
     }
 

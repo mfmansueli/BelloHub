@@ -75,40 +75,49 @@ struct CredentialsContentView: View {
 
     // MARK: - Notices
 
+    /// One slot, the most serious first (D125): the others fold into the stack's "N notices" line.
     @ViewBuilder
     private var notices: some View {
-        if let message = viewModel.errorMessage {
+        let ordered = CredentialsNotices.ordered(
+            hasSaveError: viewModel.saveErrorMessage != nil, hasLoadError: viewModel.errorMessage != nil,
+            leavesCredentialsOut: viewModel.leavesCredentialsOut
+        )
+        if !ordered.isEmpty {
             Section {
-                ErrorNotice(message: message, actionTitle: "credentials.retry", action: viewModel.load)
-                    .accessibilityIdentifier("credentials.error")
-                    .listRowBackground(Color.clear)
-                    .listRowInsets(EdgeInsets())
-            }
-        }
-        if let message = viewModel.saveErrorMessage {
-            Section {
-                ErrorNotice(message: message, actionTitle: "credentials.dismiss", action: viewModel.dismissSaveError)
-                    .accessibilityIdentifier("credentials.saveError")
-                    .listRowBackground(Color.clear)
-                    .listRowInsets(EdgeInsets())
-            }
-        }
-        if viewModel.leavesCredentialsOut {
-            Section {
-                InlineNotice(
-                    style: .info,
-                    title: Text(spoken: LocalizedStringResource(
-                        "credentials.limitNotice",
-                        defaultValue: """
-                        Your booking page shows only the first \(PublishPayloads.credentialsLimit) \
-                        credentials in this list.
-                        """
-                    ), locale: locale)
-                )
-                .accessibilityIdentifier("credentials.limitNotice")
+                NoticeStack(notices: ordered, identifier: "credentials.notices") { notice in
+                    noticeRow(notice)
+                }
                 .listRowBackground(Color.clear)
                 .listRowInsets(EdgeInsets())
             }
+        }
+    }
+
+    @ViewBuilder
+    private func noticeRow(_ notice: CredentialsNotice) -> some View {
+        switch notice {
+        case .saveError:
+            if let message = viewModel.saveErrorMessage {
+                ErrorNotice(message: message, actionTitle: "credentials.dismiss", action: viewModel.dismissSaveError)
+                    .accessibilityIdentifier("credentials.saveError")
+            }
+        case .loadError:
+            if let message = viewModel.errorMessage {
+                ErrorNotice(message: message, actionTitle: "credentials.retry", action: viewModel.load)
+                    .accessibilityIdentifier("credentials.error")
+            }
+        case .pageLimit:
+            StatusLine(
+                text: Text(spoken: LocalizedStringResource(
+                    "credentials.limitNotice",
+                    defaultValue: """
+                    Your booking page shows only the first \(PublishPayloads.credentialsLimit) \
+                    credentials in this list.
+                    """
+                ), locale: locale),
+                icon: .info
+            )
+            .accessibilityIdentifier("credentials.limitNotice")
         }
     }
 

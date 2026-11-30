@@ -93,6 +93,11 @@ struct PrivacyViewModelTests {
         empty.viewModel.open(.privacyPolicy)
         #expect(empty.viewModel.openedNotice == nil)
         #expect(empty.viewModel.legalErrorMessage != nil)
+        // Try again opens the same text that failed (D125).
+        #expect(empty.viewModel.failedLegalNotice == .privacyPolicy)
+        empty.viewModel.retryLegal()
+        #expect(empty.viewModel.legalErrorMessage != nil)
+        #expect(empty.viewModel.failedLegalNotice == .privacyPolicy)
     }
 
     @Test("Every grace option has a label key and every notice offered in a localization is bundled in it")

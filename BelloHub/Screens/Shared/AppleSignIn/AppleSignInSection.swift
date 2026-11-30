@@ -6,21 +6,20 @@
 import AuthenticationServices
 import SwiftUI
 
-/// The app's Sign in with Apple capsule (`AppleSignInButton`) plus the honest message under it when sign-in failed;
+/// The app's Sign in with Apple capsule (`AppleSignInButton`) plus the honest card under it when sign-in failed;
 /// while the sign-in works, `AppleSignInProgress` in its place.
 struct AppleSignInSection: View {
     let viewModel: AppleSignInViewModel
     let identifier: String
 
+    @Environment(\.locale) private var locale
+
     var body: some View {
         VStack(spacing: Spacing.sm) {
             button
             if let error = viewModel.error {
-                Text(message(for: error))
-                    .font(Typography.footnote)
-                    .foregroundStyle(Palette.coralText)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .accessibilityAddTraits(.updatesFrequently)
+                // Sign-in failed: the level 3 card, as every failed step (D125), not a bare coral line.
+                ErrorNotice(message: message(for: error).resolved(in: locale))
                     .accessibilityIdentifier("\(identifier).error")
             }
         }
@@ -39,7 +38,7 @@ struct AppleSignInSection: View {
         }
     }
 
-    private func message(for error: AuthError) -> LocalizedStringKey {
+    private func message(for error: AuthError) -> LocalizedStringResource {
         switch error {
         case .network: "onb.signIn.error.network"
         case .unavailable: "onb.signIn.error.unavailable"

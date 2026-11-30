@@ -38,7 +38,8 @@ final class AccountUITests: XCTestCase {
         XCTAssertTrue(app.element("languageRegion.message.0").label.contains("Ana"))
         XCTAssertTrue(app.buttons["languageRegion.saveButton"].isEnabled)
         app.tapButton("languageRegion.saveButton")
-        XCTAssertTrue(app.element("languageRegion.savedNotice").waitToExist(timeout: 5))
+        // No "Saved." box (D125): the save shows as Save greying out once nothing is left to save.
+        XCTAssertTrue(waitUntil { !app.buttons["languageRegion.saveButton"].isEnabled }, "not saved")
 
         // The page languages (a pushed list, D108): German is her language now, ticked, and a tap leaves it on;
         // Portuguese left with the region.
@@ -162,8 +163,8 @@ final class AccountUITests: XCTestCase {
         app.tapButton("more.accountRow")
         app.bringIntoView(app.buttons["account.deleteButton"])
         app.tapButton("account.deleteButton")
-        XCTAssertTrue(app.element("deleteAccount.subscriptionNotice").waitToExist(timeout: 5))
-        XCTAssertTrue(app.buttons["deleteAccount.manageSubscriptionButton"].exists)
+        // One action line (D125): "billed by Apple" with Manage subscription at its end.
+        XCTAssertTrue(app.buttons["deleteAccount.manageSubscriptionButton"].waitToExist(timeout: 5))
         app.tapButton("deleteAccount.keepButton")
 
         app.terminate()
@@ -173,7 +174,7 @@ final class AccountUITests: XCTestCase {
         free.bringIntoView(free.buttons["account.deleteButton"])
         free.tapButton("account.deleteButton")
         XCTAssertTrue(free.buttons["deleteAccount.continueButton"].waitToExist(timeout: 5))
-        XCTAssertFalse(free.element("deleteAccount.subscriptionNotice").exists)
+        XCTAssertFalse(free.buttons["deleteAccount.manageSubscriptionButton"].exists)
     }
 
     /// SET-20: with no mail app (the Simulator has none), Write to support says so and offers to copy the address.

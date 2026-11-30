@@ -57,18 +57,18 @@ struct ServicesContentView: View {
 
     @ViewBuilder
     private var notices: some View {
-        if let message = viewModel.errorMessage {
-            Section {
-                ErrorNotice(message: message, actionTitle: "services.retry", action: viewModel.load)
-                    .accessibilityIdentifier("services.error")
-                    .listRowBackground(Color.clear)
-                    .listRowInsets(EdgeInsets())
-            }
-        }
+        // One slot (D125): a change that did not save first; a list that could not be read waits for it.
         if let message = viewModel.saveErrorMessage {
             Section {
                 ErrorNotice(message: message, actionTitle: "services.dismiss", action: viewModel.dismissSaveError)
                     .accessibilityIdentifier("services.saveError")
+                    .listRowBackground(Color.clear)
+                    .listRowInsets(EdgeInsets())
+            }
+        } else if let message = viewModel.errorMessage {
+            Section {
+                ErrorNotice(message: message, actionTitle: "services.retry", action: viewModel.load)
+                    .accessibilityIdentifier("services.error")
                     .listRowBackground(Color.clear)
                     .listRowInsets(EdgeInsets())
             }

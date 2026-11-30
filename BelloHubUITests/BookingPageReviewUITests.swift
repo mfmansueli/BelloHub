@@ -38,9 +38,10 @@ final class BookingPageReviewUITests: XCTestCase {
                 )
                 app.openSettingsRow("more.bookingPageRow")
                 let link = app.buttons["bookingSettings.requirements.linkRow"]
-                let notice = app.element("bookingSettings.requirements.pendingNotice")
-                _ = app.scrollUntilExists(notice)
-                app.bringIntoView(notice)
+                // The "Add the required items" notice is gone (D125): the section itself is the landmark.
+                let section = app.element("bookingSettings.requirementsSection")
+                _ = app.scrollUntilExists(section)
+                app.bringIntoView(section)
                 app.bringIntoView(link)
                 save(app, "readiness-pending-\(mode)-\(locale)")
 

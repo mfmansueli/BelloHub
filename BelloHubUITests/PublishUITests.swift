@@ -115,7 +115,9 @@ final class PublishUITests: XCTestCase {
         // No server: going online fails honestly, and the link stays a preview.
         app.tapButton("shareLink.goOnlineButton")
         XCTAssertTrue(app.element("shareLink.publishError").waitToExist(timeout: 10))
-        XCTAssertTrue(app.element("shareLink.notOnline").exists)
+        // One notice at a time (D125): the failure stands in for the "Not online yet" line; Go online stays.
+        XCTAssertFalse(app.element("shareLink.notOnline").exists)
+        XCTAssertTrue(app.buttons["shareLink.goOnlineButton"].exists)
     }
 
     /// Every readiness row opens what fixes it (SET-03): services and hours, before the page is online.
@@ -133,9 +135,9 @@ final class PublishUITests: XCTestCase {
     }
 
     /// "Before going online" (owner, 2026-11-28): only the link and a service read as required. Before her link the
-    /// link row says Required and the notice asks for the required items; the place never says Required and the
-    /// starter hours say Check, and neither keeps the page offline. Once the link is chosen nothing says Required and
-    /// the notice says she is ready, while the hours still say Check.
+    /// link row says Required (no separate notice repeats it, D125); the place never says Required and the starter
+    /// hours say Check, and neither keeps the page offline. Once the link is chosen nothing says Required and the status
+    /// line says she is ready, while the hours still say Check.
     func testBeforeGoingOnlineMarksOnlyTheLinkAndServicesRequired() {
         let app = XCUIApplication.launchedForUITests(
             locale: "en", arguments: ["-uiSeed", "onboarded", "-uiOnline", "fake"]
@@ -155,7 +157,6 @@ final class PublishUITests: XCTestCase {
         XCTAssertFalse(services.label.contains("Required"), "the seeded services are set: \(services.label)")
         XCTAssertTrue(hours.label.contains("Check"), "the starter hours say: \(hours.label)")
         XCTAssertFalse(hours.label.contains("Required"), "the hours never block: \(hours.label)")
-        XCTAssertTrue(app.scrollUntilExists(app.element("bookingSettings.requirements.pendingNotice")))
         XCTAssertFalse(app.element("bookingSettings.requirements.readyNotice").exists)
 
         // Her link chosen: nothing required is missing, the notice says ready, the hours still say Check.
@@ -168,7 +169,6 @@ final class PublishUITests: XCTestCase {
         XCTAssertTrue(app.element("shareLink.notOnline").waitToExist(timeout: 5))
         app.goBack()
         XCTAssertTrue(app.scrollUntilExists(app.element("bookingSettings.requirements.readyNotice")), "not ready")
-        XCTAssertFalse(app.element("bookingSettings.requirements.pendingNotice").exists)
         XCTAssertTrue(waitForLabel(link, containing: "maria-silva"), "the link row says: \(link.label)")
         XCTAssertFalse(link.label.contains("Required"), "a chosen link is not required: \(link.label)")
         XCTAssertTrue(hours.label.contains("Check"), "the hours still say: \(hours.label)")

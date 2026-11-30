@@ -85,18 +85,11 @@ struct AccountContentView: View {
         }
     }
 
+    /// A failed save only. The "Saved." box is gone (D125): Save greys out, the haptic plays and VoiceOver hears it.
     @ViewBuilder
     private var notices: some View {
         if let message = viewModel.errorMessage {
             ErrorNotice(message: message).accessibilityIdentifier("account.error")
-        }
-        if viewModel.saved {
-            InlineNotice(style: .info, title: "account.saved")
-                .accessibilityIdentifier("account.savedNotice")
-                .task {
-                    try? await Task.sleep(for: .seconds(3))
-                    viewModel.dismissSaved()
-                }
         }
     }
 

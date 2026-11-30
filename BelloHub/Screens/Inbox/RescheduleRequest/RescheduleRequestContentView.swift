@@ -68,23 +68,7 @@ struct RescheduleRequestContentView: View {
                 ) {
                     times(request)
                 }
-                if let message = viewModel.errorMessage, viewModel.phase.canAnswer {
-                    ErrorNotice(message: message).accessibilityIdentifier("rescheduleRequest.error")
-                }
-                if viewModel.phase == .slotTaken {
-                    InlineNotice(
-                        style: .warning, title: "rescheduleRequest.slotTaken.title",
-                        message: "rescheduleRequest.slotTaken.message"
-                    )
-                    .accessibilityIdentifier("rescheduleRequest.slotTaken")
-                }
-                if viewModel.phase == .visitChanged { closedNotice(request) }
-                if viewModel.phase.canAnswer, let timing = viewModel.timing, timing.isLate { lateNotice(timing) }
-                RequestOutcomeNotice(
-                    phase: viewModel.phase, acceptedText: "rescheduleRequest.accepted",
-                    declinedText: "rescheduleRequest.declined", isWaitingForNetwork: viewModel.isWaitingForNetwork,
-                    identifier: "rescheduleRequest.outcome"
-                )
+                notices(request)
             }
             .padding(.horizontal, Spacing.gutter)
             .padding(.bottom, Spacing.lg)
@@ -143,14 +127,48 @@ struct RescheduleRequestContentView: View {
             .accessibilityIdentifier("rescheduleRequest.calendar.\(String(describing: check))")
     }
 
+    // MARK: - Notices
+
+    /// One slot under the header (D125, `RescheduleRequestNotices`): the first notice, the rest behind "N notices".
+    private func notices(_ request: RescheduleRequest) -> some View {
+        let notices = RescheduleRequestNotices.ordered(
+            phase: viewModel.phase, hasError: viewModel.errorMessage != nil, isLate: viewModel.timing?.isLate == true
+        )
+        return NoticeStack(notices: notices, identifier: "rescheduleRequest.notices") { notice in
+            switch notice {
+            case .error:
+                if let message = viewModel.errorMessage {
+                    ErrorNotice(message: message).accessibilityIdentifier("rescheduleRequest.error")
+                }
+            case .slotTaken:
+                StatusLine(
+                    title: Text("rescheduleRequest.slotTaken.title"), text: Text("rescheduleRequest.slotTaken.message"),
+                    icon: .info
+                )
+                .accessibilityIdentifier("rescheduleRequest.slotTaken")
+            case .closed:
+                closedNotice(request)
+            case .late:
+                if let timing = viewModel.timing { lateNotice(timing) }
+            case .outcome:
+                RequestOutcomeNotice(
+                    phase: viewModel.phase, acceptedText: "rescheduleRequest.accepted",
+                    declinedText: "rescheduleRequest.declined", isWaitingForNetwork: viewModel.isWaitingForNetwork,
+                    identifier: "rescheduleRequest.outcome"
+                )
+            }
+        }
+    }
+
     private func closedNotice(_ request: RescheduleRequest) -> some View {
         let name = BidiIsolate.wrap(request.clientName)
-        return InlineNotice(
-            style: .info, title: Text("rescheduleRequest.closed.title"),
-            message: Text(spoken: LocalizedStringResource(
+        return StatusLine(
+            title: Text("rescheduleRequest.closed.title"),
+            text: Text(spoken: LocalizedStringResource(
                 "rescheduleRequest.closed.message",
                 defaultValue: "The visit was canceled or moved after \(name) asked."
-            ), locale: locale)
+            ), locale: locale),
+            icon: .lock
         )
         .accessibilityIdentifier("rescheduleRequest.closed")
     }
@@ -170,18 +188,19 @@ struct RescheduleRequestContentView: View {
         ).localized(in: locale)
     }
 
+    /// Her own rule, so a status line: amber overstated it before D125.
     private func lateNotice(_ timing: RescheduleTiming) -> some View {
         let before = formatters.duration(minutes: timing.minutesBefore)
         let window = formatters.duration(minutes: (timing.freeWindowHours ?? 0) * 60)
-        return InlineNotice(
-            style: .warning,
+        return StatusLine(
             title: Text(spoken: LocalizedStringResource(
                 "rescheduleRequest.timing.title", defaultValue: "Asked \(before) before the visit"
             ), locale: locale),
-            message: Text(spoken: LocalizedStringResource(
+            text: Text(spoken: LocalizedStringResource(
                 "rescheduleRequest.timing.rule",
                 defaultValue: "Your rule: free changes up to \(window) before, then clients send a request."
-            ), locale: locale)
+            ), locale: locale),
+            icon: .clock
         )
         .accessibilityIdentifier("rescheduleRequest.timing")
     }

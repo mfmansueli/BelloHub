@@ -67,7 +67,8 @@ struct RescheduleContent: View {
     }
 
     private var closed: some View {
-        InlineNotice(style: .info, title: "reschedule.closed")
+        // D125: it explains why the screen has nothing to choose, so a status line, not a card.
+        StatusLine(text: Text("reschedule.closed"), icon: .lock)
             .accessibilityIdentifier("reschedule.closed")
             .padding(Spacing.gutter)
             .frame(maxHeight: .infinity, alignment: .top)

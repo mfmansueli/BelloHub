@@ -28,6 +28,9 @@ struct HomeContentView: View {
     @Environment(ProfileService.self) private var profile
     @Environment(MainNavigation.self) private var navigation: MainNavigation?
     @Environment(SyncStatusService.self) private var iCloud: SyncStatusService?
+    @Environment(BookingSyncService.self) private var inbox: BookingSyncService?
+    @Environment(PublishingService.self) private var publishing: PublishingService?
+    @Environment(TimeZoneNoticeService.self) private var timeZone: TimeZoneNoticeService?
     @Environment(\.locale) private var locale
     @Environment(\.dynamicTypeSize) private var typeSize
     @Namespace private var rotorSpace
@@ -44,18 +47,7 @@ struct HomeContentView: View {
             TimelineView(.everyMinute) { context in
                 VStack(alignment: .leading, spacing: Spacing.lg) {
                     header(now: context.date)
-                    SyncNoticeBanner()
-                    if viewModel.hoursFailed {
-                        ErrorNotice(
-                            message: String(interface: LocalizedStringResource(
-                                "home.hoursError", defaultValue: "Your working hours could not be read."
-                            )),
-                            actionTitle: "scheduling.tryAgain", action: viewModel.retry
-                        )
-                        .accessibilityIdentifier("home.hoursError")
-                    }
-                    // The iPhone's zone differs from the business zone: say so before the day (tz-mismatch-notice).
-                    TimeZoneNoticeView(placement: .card, formatters: formatters, now: context.date)
+                    notices(now: context.date)
                     ScreenStateView(phase: viewModel.phase, prefix: "home", rows: 3, retry: viewModel.retry) {
                         EmptyView()
                     } content: {
@@ -86,6 +78,34 @@ struct HomeContentView: View {
         .belloSheet(isPresented: $showsPlan) { PaywallSheet(mode: .plan) }
         .belloSheet(isPresented: $picksClient) {
             ClientPickerSheet { client in visitFlow = TreatmentFlowRequest(clientID: client.id) }
+        }
+    }
+
+    // MARK: - Notices
+
+    /// One place for notices under the greeting (D125): the one that weighs most, and "N notices" for the rest. Nothing
+    /// at all on a quiet day, so the stack keeps its spacing.
+    @ViewBuilder
+    private func notices(now: Date) -> some View {
+        let notices = HomeNotices.ordered(
+            sync: SyncNotice.current(inbox: inbox, publishing: publishing), hoursFailed: viewModel.hoursFailed,
+            showsTimeZone: timeZone?.mismatch(businessZoneID: profile.profile?.timeZoneID, now: now) != nil
+        )
+        if !notices.isEmpty {
+            NoticeStack(notices: notices, identifier: "home.notices") { notice in
+                switch notice {
+                case .timeZone:
+                    // The iPhone's zone differs from the business zone (tz-mismatch-notice): the row and its menu.
+                    TimeZoneNoticeView(placement: .home, formatters: formatters, now: now)
+                case .hoursFailed:
+                    ActionLine(
+                        text: Text("home.hoursError"), tone: .attention, actionTitle: Text("scheduling.tryAgain"),
+                        identifier: "home.hoursError", action: viewModel.retry
+                    )
+                case .sync(let sync):
+                    SyncNoticeLine(notice: sync, onOpenBookingPage: openBookingPage)
+                }
+            }
         }
     }
 

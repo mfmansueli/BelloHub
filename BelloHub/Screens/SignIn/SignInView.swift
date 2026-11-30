@@ -271,15 +271,13 @@ struct SignInView: View {
         Binding(get: { viewModel.code }, set: { viewModel.codeChanged($0) })
     }
 
+    /// The code could not be sent or checked: the level 3 card, as every failed step (D125), not a bare coral line.
     private func errorText(_ error: AuthError) -> some View {
-        Text(message(for: error))
-            .font(Typography.footnote)
-            .foregroundStyle(Palette.coralText)
-            .accessibilityAddTraits(.updatesFrequently)
+        ErrorNotice(message: message(for: error).resolved(in: locale))
             .accessibilityIdentifier("signIn.error")
     }
 
-    private func message(for error: AuthError) -> LocalizedStringKey {
+    private func message(for error: AuthError) -> LocalizedStringResource {
         switch error {
         case .invalidPhone: "onb.signIn.error.phone"
         case .invalidCode: "onb.signIn.error.code"

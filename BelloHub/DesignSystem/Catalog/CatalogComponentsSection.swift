@@ -30,12 +30,12 @@ struct CatalogComponentsSection: View {
                 InsightTile(icon: .repeatArrows, value: "3", label: "catalog.sample.tile.winback", tone: .peach)
             }
             InlineNotice(style: .safety, title: "catalog.sample.noticeTitle", message: "catalog.sample.noticeMessage")
-            InlineNotice(style: .info, title: "catalog.sample.infoTitle")
+            StatusLine(text: Text("catalog.sample.infoTitle"), icon: .info)
             InlineNotice(style: .warning, title: "catalog.sample.warningTitle")
             BelloTextField(title: "catalog.sample.fieldLabel", text: $name, prompt: "catalog.sample.fieldPrompt")
             BelloTextField(title: "catalog.sample.fieldLabel", text: .constant("A"),
                            errorMessage: "catalog.sample.fieldError")
-            OfflineBanner(message: "catalog.sample.offline")
+            StatusLine(text: Text("catalog.sample.offline"), icon: .wifiSlash)
             EmptyState(
                 icon: .calendar, title: "catalog.sample.emptyTitle", message: "catalog.sample.emptyMessage",
                 actions: [.primary(Text("catalog.sample.emptyAction"), id: "catalog.sample.emptyAction") {}]
