@@ -81,53 +81,6 @@ struct BookingSettingsContentView: View {
 
     // MARK: - Sections
 
-    /// One slot, the most serious first (D125): the others fold into the stack's "N notices" line.
-    private var orderedNotices: [BookingPageNotice] {
-        BookingPageNotices.ordered(
-            state: publishing.state, hasSaveError: viewModel.saveErrorMessage != nil,
-            hasLoadError: viewModel.errorMessage != nil
-        )
-    }
-
-    @ViewBuilder
-    private var notices: some View {
-        let ordered = orderedNotices
-        if !ordered.isEmpty {
-            NoticeStack(notices: ordered, identifier: "bookingSettings.notices") { notice in
-                noticeRow(notice)
-            }
-        }
-    }
-
-    @ViewBuilder
-    private func noticeRow(_ notice: BookingPageNotice) -> some View {
-        switch notice {
-        case .publishBlocked:
-            if case .blocked(let reason) = publishing.state {
-                PublishBlockedNotice(reason: reason)
-                    .accessibilityElement(children: .contain)
-                    .accessibilityIdentifier("bookingSettings.publishBlocked")
-            }
-        case .publishFailure:
-            if case .error(let failure, let wasOnline) = publishing.state {
-                PublishFailureNotice(
-                    failure: failure, wasOnline: wasOnline, identifier: "bookingSettings.publishError",
-                    onRetry: pagePublish.retry
-                )
-            }
-        case .saveError:
-            if let message = viewModel.saveErrorMessage {
-                ErrorNotice(message: message, actionTitle: "bookingSetup.dismiss", action: viewModel.dismissSaveError)
-                    .accessibilityIdentifier("bookingSettings.saveError")
-            }
-        case .loadError:
-            if let message = viewModel.errorMessage {
-                ErrorNotice(message: message, actionTitle: "bookingSetup.retry", action: viewModel.load)
-                    .accessibilityIdentifier("bookingSettings.error")
-            }
-        }
-    }
-
     private var linkSection: some View {
         VStack(alignment: .leading, spacing: Spacing.row) {
             BookingLinkCard(
@@ -300,5 +253,56 @@ struct BookingSettingsContentView: View {
         guard guests > 0 else { return text("bookingSettings.guests.none") }
         return LocalizedStringResource("bookingSettings.guests.count", defaultValue: "\(guests) guests")
             .resolved(in: locale)
+    }
+}
+
+// MARK: - Notices
+
+private extension BookingSettingsContentView {
+    /// One slot, the most serious first (D125): the others fold into the stack's "N notices" line.
+    var orderedNotices: [BookingPageNotice] {
+        BookingPageNotices.ordered(
+            state: publishing.state, hasSaveError: viewModel.saveErrorMessage != nil,
+            hasLoadError: viewModel.errorMessage != nil
+        )
+    }
+
+    @ViewBuilder
+    var notices: some View {
+        let ordered = orderedNotices
+        if !ordered.isEmpty {
+            NoticeStack(notices: ordered, identifier: "bookingSettings.notices") { notice in
+                noticeRow(notice)
+            }
+        }
+    }
+
+    @ViewBuilder
+    func noticeRow(_ notice: BookingPageNotice) -> some View {
+        switch notice {
+        case .publishBlocked:
+            if case .blocked(let reason) = publishing.state {
+                PublishBlockedNotice(reason: reason)
+                    .accessibilityElement(children: .contain)
+                    .accessibilityIdentifier("bookingSettings.publishBlocked")
+            }
+        case .publishFailure:
+            if case .error(let failure, let wasOnline) = publishing.state {
+                PublishFailureNotice(
+                    failure: failure, wasOnline: wasOnline, identifier: "bookingSettings.publishError",
+                    onRetry: pagePublish.retry
+                )
+            }
+        case .saveError:
+            if let message = viewModel.saveErrorMessage {
+                ErrorNotice(message: message, actionTitle: "bookingSetup.dismiss", action: viewModel.dismissSaveError)
+                    .accessibilityIdentifier("bookingSettings.saveError")
+            }
+        case .loadError:
+            if let message = viewModel.errorMessage {
+                ErrorNotice(message: message, actionTitle: "bookingSetup.retry", action: viewModel.load)
+                    .accessibilityIdentifier("bookingSettings.error")
+            }
+        }
     }
 }

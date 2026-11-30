@@ -52,8 +52,8 @@ struct StatusLine: View {
         StatusLine(text: Text(verbatim: "Draft saved at 16:42"), icon: .check)
         StatusLine(text: Text(verbatim: "Saving…"), isBusy: true)
         StatusLine(
-            title: Text(verbatim: "Starting hours"), text: Text(verbatim: "A suggestion. Change anything and it's saved."),
-            icon: .info
+            title: Text(verbatim: "Starting hours"),
+            text: Text(verbatim: "A suggestion. Change anything and it's saved."), icon: .info
         )
         StatusLine(text: Text(verbatim: "Not saved"), icon: .alert, tone: .attention)
     }

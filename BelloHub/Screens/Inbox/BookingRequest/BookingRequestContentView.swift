@@ -124,37 +124,6 @@ struct BookingRequestContentView: View {
         }
     }
 
-    // MARK: - Notices
-
-    /// One slot under the header (D125, `BookingRequestNotices`): the first notice, the rest behind "N notices".
-    private func notices(name: String) -> some View {
-        let canAnswer = viewModel.phase.canAnswer
-        let notices = BookingRequestNotices.ordered(
-            isUnverified: canAnswer && viewModel.unverifiedBadge != nil,
-            hasError: canAnswer && viewModel.errorMessage != nil,
-            reason: canAnswer && viewModel.showsReason ? viewModel.reason : nil,
-            hasOutcome: viewModel.phase.hasOutcome
-        )
-        return NoticeStack(notices: notices, identifier: "bookingRequest.notices") { notice in
-            switch notice {
-            case .unverified:
-                if let badge = viewModel.unverifiedBadge { unverified(badge) }
-            case .error:
-                if let message = viewModel.errorMessage {
-                    ErrorNotice(message: message).accessibilityIdentifier("bookingRequest.error")
-                }
-            case .reason(let reason):
-                self.reason(reason, name: name)
-            case .outcome:
-                RequestOutcomeNotice(
-                    phase: viewModel.phase, acceptedText: "bookingRequest.approved",
-                    declinedText: "bookingRequest.declined", isWaitingForNetwork: viewModel.isWaitingForNetwork,
-                    identifier: "bookingRequest.outcome"
-                )
-            }
-        }
-    }
-
     // MARK: - Suggested time in flight (HOME-05)
 
     /// The time she suggested is still held: what and until when, and the link to send again. A status line with the
@@ -308,6 +277,39 @@ struct BookingRequestContentView: View {
         )
         .padding(Spacing.md)
         .belloCard(cornerRadius: Radius.tile)
+    }
+}
+
+// MARK: - Notices
+
+private extension BookingRequestContentView {
+    /// One slot under the header (D125, `BookingRequestNotices`): the first notice, the rest behind "N notices".
+    func notices(name: String) -> some View {
+        let canAnswer = viewModel.phase.canAnswer
+        let notices = BookingRequestNotices.ordered(
+            isUnverified: canAnswer && viewModel.unverifiedBadge != nil,
+            hasError: canAnswer && viewModel.errorMessage != nil,
+            reason: canAnswer && viewModel.showsReason ? viewModel.reason : nil,
+            hasOutcome: viewModel.phase.hasOutcome
+        )
+        return NoticeStack(notices: notices, identifier: "bookingRequest.notices") { notice in
+            switch notice {
+            case .unverified:
+                if let badge = viewModel.unverifiedBadge { unverified(badge) }
+            case .error:
+                if let message = viewModel.errorMessage {
+                    ErrorNotice(message: message).accessibilityIdentifier("bookingRequest.error")
+                }
+            case .reason(let reason):
+                self.reason(reason, name: name)
+            case .outcome:
+                RequestOutcomeNotice(
+                    phase: viewModel.phase, acceptedText: "bookingRequest.approved",
+                    declinedText: "bookingRequest.declined", isWaitingForNetwork: viewModel.isWaitingForNetwork,
+                    identifier: "bookingRequest.outcome"
+                )
+            }
+        }
     }
 }
 

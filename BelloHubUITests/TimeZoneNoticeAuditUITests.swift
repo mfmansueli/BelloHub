@@ -6,7 +6,8 @@
 import XCTest
 
 /// Accessibility audit of the time-zone notice (tz-mismatch-notice) at AX5, in the audit localizations: the
-/// Home row and the Calendar row (D125: the same row with its menu on both). Slow, so it runs in the Audit plan and is skipped by UISmoke.
+/// Home row and the Calendar row (D125: the same row with its menu on both). Slow, so it runs in the Audit plan and is
+/// skipped by UISmoke.
 @MainActor
 final class TimeZoneNoticeAuditUITests: XCTestCase {
     override func setUp() async throws {

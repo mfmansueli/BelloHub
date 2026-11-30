@@ -162,6 +162,16 @@ Names below were written before KIT-1 landed; read "new `StatusLine`" and "new `
 Rows as found on 2026-11-30 (the line numbers move; search the file). "(see Shared/Sync)" rows point at a shared
 component row.
 
+**Status (2026-11-30): applied.** Every "now" row below is done as its Level column says, except the choices recorded
+in D125a: Home's page offer, registration and held-clients cards stay cards in the day's list; a blocked page is an
+action line on Home and Calendar; the booking page's save error stays in its top place; the booking request's held
+suggestion and the no-health-form warning are status lines; Block time done's and Booking confirmation's "failed"
+lines are status lines in the failure tone (no action on those screens); "Plan needed" on a request is a status line.
+The places with a priority list: `HomeNotices`, `CalendarNotice`, `BookingPageNotices`, `ShareLinkNotices`,
+`AvailabilityNotices`, `CredentialsNotices`, `AddOnsNotices`, `BookingRequestNotices`, `RescheduleRequestNotices`,
+`SchedulingWarningNotices`, `BlockTimeDoneNotices`. Keys no longer shown: `timeZoneNotice.headline`,
+`timeZoneNotice.follows`, `bookingSettings.requirements.pendingTitle`, `account.saved`, `languageRegion.saved`.
+
 ### Home and Quick access
 
 | Where (screen › place) | File:line | Today (component, tint, text en) | Shows when | Level | Why | Area/package |

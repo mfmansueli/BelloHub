@@ -81,34 +81,6 @@ struct HomeContentView: View {
         }
     }
 
-    // MARK: - Notices
-
-    /// One place for notices under the greeting (D125): the one that weighs most, and "N notices" for the rest. Nothing
-    /// at all on a quiet day, so the stack keeps its spacing.
-    @ViewBuilder
-    private func notices(now: Date) -> some View {
-        let notices = HomeNotices.ordered(
-            sync: SyncNotice.current(inbox: inbox, publishing: publishing), hoursFailed: viewModel.hoursFailed,
-            showsTimeZone: timeZone?.mismatch(businessZoneID: profile.profile?.timeZoneID, now: now) != nil
-        )
-        if !notices.isEmpty {
-            NoticeStack(notices: notices, identifier: "home.notices") { notice in
-                switch notice {
-                case .timeZone:
-                    // The iPhone's zone differs from the business zone (tz-mismatch-notice): the row and its menu.
-                    TimeZoneNoticeView(placement: .home, formatters: formatters, now: now)
-                case .hoursFailed:
-                    ActionLine(
-                        text: Text("home.hoursError"), tone: .attention, actionTitle: Text("scheduling.tryAgain"),
-                        identifier: "home.hoursError", action: viewModel.retry
-                    )
-                case .sync(let sync):
-                    SyncNoticeLine(notice: sync, onOpenBookingPage: openBookingPage)
-                }
-            }
-        }
-    }
-
     // MARK: - Shortcuts
 
     /// The two ways a day starts: booking someone, or writing down a visit that just happened (a walk-in, a visit
@@ -331,6 +303,36 @@ struct HomeContentView: View {
             }
             .buttonStyle(.plain)
             .accessibilityIdentifier("home.quick.weekGlance")
+        }
+    }
+}
+
+// MARK: - Notices
+
+private extension HomeContentView {
+    /// One place for notices under the greeting (D125): the one that weighs most, and "N notices" for the rest. Nothing
+    /// at all on a quiet day, so the stack keeps its spacing.
+    @ViewBuilder
+    func notices(now: Date) -> some View {
+        let notices = HomeNotices.ordered(
+            sync: SyncNotice.current(inbox: inbox, publishing: publishing), hoursFailed: viewModel.hoursFailed,
+            showsTimeZone: timeZone?.mismatch(businessZoneID: profile.profile?.timeZoneID, now: now) != nil
+        )
+        if !notices.isEmpty {
+            NoticeStack(notices: notices, identifier: "home.notices") { notice in
+                switch notice {
+                case .timeZone:
+                    // The iPhone's zone differs from the business zone (tz-mismatch-notice): the row and its menu.
+                    TimeZoneNoticeView(placement: .home, formatters: formatters, now: now)
+                case .hoursFailed:
+                    ActionLine(
+                        text: Text("home.hoursError"), tone: .attention, actionTitle: Text("scheduling.tryAgain"),
+                        identifier: "home.hoursError", action: viewModel.retry
+                    )
+                case .sync(let sync):
+                    SyncNoticeLine(notice: sync, onOpenBookingPage: openBookingPage)
+                }
+            }
         }
     }
 }
