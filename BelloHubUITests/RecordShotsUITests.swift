@@ -58,6 +58,15 @@ final class RecordShotsUITests: XCTestCase {
         save(app, "\(prefix)-3-info")
         app.swipeUp()
         save(app, "\(prefix)-3-info-more")
+        // Photos and Documents too: the tour could not reach them at AX3 (2026-11-30 capture pass).
+        for (index, name) in [(1, "5-photos"), (3, "6-documents")] {
+            app.swipeDown()
+            app.swipeDown()
+            if app.scrollUntilExists(sections) { app.bringIntoView(sections) }
+            app.showRecordSection(index)
+            save(app, "\(prefix)-\(name)")
+        }
+        app.showRecordSection(2)
         let edit = app.buttons["clientProfile.knowledgeEditButton"]
         if app.scrollUntilExists(edit) {
             app.bringIntoView(edit)
