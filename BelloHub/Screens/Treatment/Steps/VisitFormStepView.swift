@@ -86,7 +86,7 @@ struct VisitFormStepView: View {
             important: viewModel.client.map { ImportantToKnow($0) }
                 ?? ImportantToKnow(allergies: [], sensitivities: [], note: nil),
             style: .card, onOpen: viewModel.client == nil ? nil : { showsRecord = true },
-            identifier: "visitForm.client"
+            identifier: "visitForm.client", showsImportantCard: true
         )
         .belloSheet(isPresented: $showsRecord) {
             NavigationStack {

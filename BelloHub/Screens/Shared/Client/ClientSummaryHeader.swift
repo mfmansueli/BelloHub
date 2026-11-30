@@ -14,6 +14,8 @@ import SwiftUI
 /// know shows no line, never an empty one.
 ///
 /// `style: .card` stands alone on a card; `.embedded` is the first row of a card the flow already has.
+/// `showsImportantCard` puts the record's whole "Important to know" card under the header instead of the line (the
+/// visit form and the appointment, where she reads it before she starts, D142b).
 struct ClientSummaryHeader: View {
     enum Style {
         case card
@@ -29,12 +31,28 @@ struct ClientSummaryHeader: View {
     var onOpen: (() -> Void)?
     /// The header's identifier; the line is `<identifier>.important`.
     var identifier = "clientSummary"
+    var showsImportantCard = false
 
     @Environment(\.locale) private var locale
 
     private var line: String? { important.line(in: locale) }
 
     var body: some View {
+        if showsImportantCard {
+            VStack(alignment: .leading, spacing: Spacing.sm) {
+                header
+                if !important.isEmpty {
+                    ImportantNoteCard(important: important, identifier: "\(identifier).important")
+                }
+            }
+        } else {
+            header
+        }
+    }
+
+    // MARK: - Parts
+
+    private var header: some View {
         Group {
             if let onOpen {
                 Button(action: onOpen) { content }
@@ -49,13 +67,11 @@ struct ClientSummaryHeader: View {
         .accessibilityIdentifier(identifier)
     }
 
-    // MARK: - Parts
-
     private var content: some View {
         ListRowContent(title: Text(verbatim: name), accessories: onOpen == nil ? [] : [.chevron]) {
             PhotoAvatar(name: name, ownerID: clientID, size: IconTile.side)
         } details: {
-            if let line { importantLine(line) }
+            if let line, !showsImportantCard { importantLine(line) }
         }
         .padding(style == .card ? Spacing.md : 0)
         .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)
@@ -81,7 +97,7 @@ struct ClientSummaryHeader: View {
     /// "Marina Costa. Important to know: Allergies: Fragrance": the title says what the alert mark shows, and
     /// VoiceOver hears everything, also what the line leaves out ("and 2 more").
     private var spokenLabel: String {
-        guard let line = important.fullLine(in: locale) else { return name }
+        guard !showsImportantCard, let line = important.fullLine(in: locale) else { return name }
         let title = LocalizedStringResource("clientProfile.important.title").resolved(in: locale)
         return "\(name). \(title): \(line)"
     }
