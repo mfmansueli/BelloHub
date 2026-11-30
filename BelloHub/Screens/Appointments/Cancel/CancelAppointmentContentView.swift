@@ -164,7 +164,8 @@ struct CancelAppointmentContentView: View {
         let title = LocalizedStringResource("messageClient.title", defaultValue: "Message \(name)").resolved(in: locale)
         return VStack(alignment: .leading, spacing: Spacing.sm) {
             ToggleRow(
-                title: title, subtitle: LocalizedStringResource("cancelAppointment.message.detail").resolved(in: locale),
+                title: title,
+                subtitle: LocalizedStringResource("cancelAppointment.message.detail").resolved(in: locale),
                 isOn: $viewModel.sendsMessage, identifier: "cancelAppointment.messageToggle",
                 spokenTitle: SpokenLabel.clean(title), insetsContent: false
             )

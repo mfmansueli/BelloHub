@@ -34,8 +34,10 @@ struct PauseSheet: View {
                     if let message = viewModel.saveErrorMessage { ErrorNotice(message: message) }
                     VStack(spacing: 0) {
                         ToggleRow(
-                            title: LocalizedStringResource("bookingSettings.pauseSheet.chooseDate").resolved(in: locale),
-                            isOn: $choosesDate, identifier: "bookingSettings.pauseSheet.dateSwitch", insetsContent: false
+                            title: LocalizedStringResource("bookingSettings.pauseSheet.chooseDate")
+                                .resolved(in: locale),
+                            isOn: $choosesDate, identifier: "bookingSettings.pauseSheet.dateSwitch",
+                            insetsContent: false
                         )
                         .frame(minHeight: 56)
                         if choosesDate {
