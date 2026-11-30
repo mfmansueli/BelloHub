@@ -84440,7 +84440,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ما تغيّر في سجلاتك"
+            "value" : "ما تغيّر في ملاحظاتك"
           }
         },
         "de" : {
@@ -84488,7 +84488,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपके रिकॉर्ड में क्या बदला"
+            "value" : "आपके नोट्स में क्या बदला"
           }
         },
         "id" : {
@@ -84500,7 +84500,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cos'è cambiato nelle tue note"
+            "value" : "Cos’è cambiato nelle tue note"
           }
         },
         "pt-BR" : {
@@ -87002,7 +87002,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Impossible d'enregistrer la réponse"
+            "value" : "Impossible d’enregistrer la réponse"
           }
         },
         "hi" : {
@@ -88712,7 +88712,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Affiche l'état du lien."
+            "value" : "Affiche l’état du lien."
           }
         },
         "hi" : {
@@ -89432,7 +89432,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%lld nouveautés"
+            "value" : "%lld éléments reçus"
           }
         },
         "hi" : {
@@ -92702,7 +92702,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "O que lembrar"
+            "value" : "A ter em conta"
           }
         },
         "tr" : {
@@ -94070,7 +94070,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لا رد بعد"
+            "value" : "لا إجابة بعد"
           }
         },
         "de" : {
@@ -94202,7 +94202,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rien de ce type pour l'instant."
+            "value" : "Rien de ce type pour l’instant."
           }
         },
         "hi" : {
@@ -94214,7 +94214,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Belum ada yang jenis ini."
+            "value" : "Belum ada untuk jenis ini."
           }
         },
         "it" : {
@@ -94652,7 +94652,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "S'ouvre dans Alertes."
+            "value" : "S’ouvre dans Alertes."
           }
         },
         "hi" : {
@@ -97484,7 +97484,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Resposta nova"
+            "value" : "Nova resposta"
           }
         },
         "pt-PT" : {
@@ -97574,7 +97574,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Check-in novo"
+            "value" : "Novo check-in"
           }
         },
         "pt-PT" : {
@@ -97664,7 +97664,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ficha de saúde nova"
+            "value" : "Nova ficha de saúde"
           }
         },
         "pt-PT" : {
