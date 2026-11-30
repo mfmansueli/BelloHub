@@ -8,11 +8,11 @@ import SwiftUI
 /// The same two to four options as a segmented control, in equal cells on a sunken track that may take two rows
 /// (SEG-2, D124): what `SegmentedChoiceRow` shows when a word would not fit its system segment whole, so a switch never
 /// hides its options in a menu while two rows can hold them (owner, 2026-11-30: the record's four sections became a
-/// menu at a larger text size). Unlike the system control its words follow Dynamic Type and wrap between words, never
-/// inside one (`WordFitLayout`), up to AX1 (`largestTextSize`): past it the words hold their size and the Large
-/// Content Viewer shows the option under her finger large, as the system tab bar and segmented control do, because at
-/// AX3 (36 pt) "Informações" or "Informationen" no longer fits half of any iPhone and the switch would fall back to
-/// the menu the owner rejected. The chosen cell carries the selection fill with a ring in its ink (the chip's
+/// menu at a larger text size). Unlike the system control its words follow Dynamic Type, each option whole on one
+/// line (the grid shows only while the longest fits its cell), up to AX1 (`largestTextSize`): past it the words hold
+/// their size and the Large Content Viewer shows the option under her finger large, as the system tab bar and
+/// segmented control do, because at AX3 (36 pt) "Informações" or "Informationen" no longer fits half of any iPhone
+/// and the switch would fall back to the menu the owner rejected. The chosen cell carries the selection fill with a ring in its ink (the chip's
 /// selected look, 3:1 by the ring) and a check under Differentiate Without Color. VoiceOver reads the grid as one
 /// adjustable control, its name and the chosen option ("Sections, Photos"), swiping up or down to change it, as it
 /// reads the system segments. Custom because the system segmented control has one row and 13 pt words only.
@@ -68,15 +68,11 @@ struct SegmentGrid<Value: Hashable>: View {
                 if selected, differentiatesWithoutColor {
                     Image(icon: .check).accessibilityHidden(true)
                 }
-                WordFitLayout(parksWords: true) {
-                    Text(verbatim: text)
-                        .multilineTextAlignment(.center)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .frame(maxWidth: .infinity)
-                    ForEach(WordFitLayout.words(of: text), id: \.self) { word in
-                        Text(verbatim: word).hidden()
-                    }
-                }
+                // Its ideal width is the whole option on one line, which `SegmentGridLayout` gives every cell: no
+                // hidden copies to measure (a snapshot would read them as drawn under the centered word).
+                Text(verbatim: text)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             .font(Typography.metaStrong)
             .foregroundStyle(selected ? Palette.selectionInk : Palette.ink)
