@@ -37,9 +37,18 @@ struct ReviewMergeTests {
         #expect(found.rejectedCount == 2)
     }
 
+    @Test("Every card starts on Use (D129d)")
+    func cardsStartOnUse() {
+        let items = proposals(["notes": "Sensitive", "x.technique": "Light"]).items
+        #expect(items.allSatisfy { $0.decision == .accepted })
+        #expect(ReviewMerge.isComplete(items))
+    }
+
     @Test("Nothing reaches the draft while a card is pending, dropped or empty; an edit wins over the proposal")
     func applyOnlyWhatShesDecided() {
         var items = proposals(["notes": "Sensitive", "x.technique": "Light"]).items
+        items[0].decision = .pending
+        items[1].decision = .pending
         #expect(!ReviewMerge.isComplete(items))
         #expect(ReviewMerge.apply(items, to: TreatmentDraft()).isEmpty)
         items[0].decision = .edited("Very sensitive")
@@ -52,6 +61,8 @@ struct ReviewMergeTests {
     @Test("aiAssisted is true only after a finished review that kept something")
     func aiAssistedGate() {
         var items = proposals(["notes": "Sensitive", "x.technique": "Light"]).items
+        items[0].decision = .pending
+        items[1].decision = .pending
         #expect(!ReviewMerge.isAIAssisted(items), "pending")
         items[0].decision = .accepted
         #expect(!ReviewMerge.isAIAssisted(items), "one still pending")
@@ -59,6 +70,21 @@ struct ReviewMergeTests {
         #expect(ReviewMerge.isAIAssisted(items))
         items[0].decision = .dropped
         #expect(!ReviewMerge.isAIAssisted(items), "everything dropped: she wrote nothing with the AI")
+    }
+
+    @Test("A reaction she uses marks the visit as one only when no result was chosen")
+    func reactionSetsTheResult() {
+        let reactionField = TreatmentFormField(key: "x.reaction", name: "Reaction", input: .text, role: .reaction)
+        let withReaction = fields + [reactionField]
+        var items = ReviewMerge.proposals(
+            from: StructuredRecordDraft(values: ["x.reaction": "Redness", "notes": "ok"], summary: nil),
+            fields: withReaction, locale: Locale(identifier: "en_US")
+        ).items
+        #expect(ReviewMerge.result(after: items, current: nil) == .reaction)
+        #expect(ReviewMerge.result(after: items, current: .good) == .good, "her own choice stays")
+        items[1].decision = .dropped
+        #expect(items[1].field.role == .reaction)
+        #expect(ReviewMerge.result(after: items, current: nil) == nil, "a reaction she did not use changes nothing")
     }
 
     @Test("The fields the AI left empty are listed as not mentioned")

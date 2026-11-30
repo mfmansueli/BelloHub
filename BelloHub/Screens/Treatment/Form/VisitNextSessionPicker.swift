@@ -5,56 +5,72 @@
 
 import SwiftUI
 
-/// When she would like the client back: the week intervals (the service's own among them) in the native menu row
-/// (D108: a short fixed set), and the date it points to. Choosing one writes "4 wk" into the record's next-session
-/// note; booking happens in the confirmation, and nothing is sent to the client from here. A note in her own words
-/// (dictated) shows as it is, with no interval ticked.
+/// "Come back in": two, four, six or eight weeks (and the service's own interval) as chips, and "No return", with the
+/// day it points to under them (the approved prototype; it was a menu row). Choosing one writes "4 wk" into the
+/// record's next-session note; booking happens on the Saved step, and nothing is sent to the client from here. A note
+/// in her own words (dictated) shows as it is, with no chip chosen.
 struct VisitNextSessionPicker: View {
     @Bindable var viewModel: TreatmentFlowViewModel
     @Environment(\.calendar) private var calendar
     @Environment(\.locale) private var locale
 
-    private var shownValue: String {
-        let note = viewModel.nextSessionNote
-        return note.isEmpty ? noneText : note
-    }
-
-    private var noneText: String {
-        LocalizedStringResource("choice.none", defaultValue: "None").resolved(in: locale)
-    }
+    private static let noReturn = "none"
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            MenuRow(
-                title: "treatmentFlow.next.interval",
-                selection: Binding(
-                    get: { viewModel.chosenReturnWeeks },
-                    set: { weeks in
-                        if let weeks {
-                            viewModel.setNextWeeks(weeks)
-                        } else if viewModel.chosenReturnWeeks != nil {
-                            viewModel.set("", for: TreatmentFormField.nextSessionKey)
-                        }
-                    }
-                ),
-                value: shownValue, minHeight: Spacing.gloveTarget
-            ) {
-                // "None" clears a chosen interval; a note in her own words is not ticked, so it is never cleared here.
-                Text(verbatim: noneText).tag(Int?.none)
-                ForEach(viewModel.weekChoices, id: \.self) { weeks in
-                    Text(verbatim: viewModel.formatters.weeks(weeks)).tag(Int?.some(weeks))
-                }
+            VisitFieldLabel(name: LocalizedStringResource("treatmentFlow.next.interval").resolved(in: locale))
+            TreatmentChipGroup(
+                title: LocalizedStringResource("treatmentFlow.next.interval").resolved(in: locale),
+                options: VisitReturnChoices.chips(serviceWeeks: viewModel.defaultWeeks).map(String.init)
+                    + [Self.noReturn],
+                isSelected: isSelected,
+                label: label,
+                identifier: { "treatmentFlow.next.weeks.\($0)" },
+                onTap: tap,
+                showsTitle: false
+            )
+            if let note = ownWords {
+                Text(verbatim: note).font(Typography.meta).foregroundStyle(Palette.ink2)
+                    .accessibilityIdentifier("treatmentFlow.next.note")
             }
-            .padding(.horizontal, Spacing.md)
-            .belloCard(cornerRadius: Radius.tile)
-            .disabled(viewModel.isLocked)
-            .accessibilityIdentifier("treatmentFlow.next.weeks")
             if !viewModel.nextSessionNote.isEmpty {
-                Text(verbatim: viewModel.formatters.weekdayDayMonth(viewModel.suggestedDate(calendar: calendar)))
-                    .font(Typography.bodyStrong)
-                    .foregroundStyle(Palette.ink)
+                let day = viewModel.formatters.recentDate(
+                    viewModel.suggestedDate(calendar: calendar), now: viewModel.now()
+                )
+                Text(spoken: LocalizedStringResource("visitForm.next.around", defaultValue: "Around \(day)"),
+                     locale: locale)
+                    .font(Typography.meta).foregroundStyle(Palette.ink2)
                     .accessibilityIdentifier("treatmentFlow.next.date")
             }
+        }
+        .disabled(viewModel.isLocked)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("treatmentFlow.next.weeks")
+    }
+
+    /// A note she dictated or typed that is not one of the chips, shown as written.
+    private var ownWords: String? {
+        let note = viewModel.nextSessionNote
+        return note.isEmpty || viewModel.chosenReturnWeeks != nil ? nil : note
+    }
+
+    private func isSelected(_ option: String) -> Bool {
+        if option == Self.noReturn { return viewModel.nextSessionNote.isEmpty }
+        return viewModel.chosenReturnWeeks.map(String.init) == option
+    }
+
+    private func label(_ option: String) -> String {
+        guard let weeks = Int(option) else {
+            return LocalizedStringResource("visitForm.next.none", defaultValue: "No return").resolved(in: locale)
+        }
+        return viewModel.formatters.weeksSpelled(weeks)
+    }
+
+    private func tap(_ option: String) {
+        if let weeks = Int(option) {
+            viewModel.setNextWeeks(weeks)
+        } else {
+            viewModel.set("", for: TreatmentFormField.nextSessionKey)
         }
     }
 }

@@ -11,14 +11,24 @@ import SwiftUI
 /// says so.
 struct ReuseVisitSheet: View {
     let record: TreatmentRecord
+    /// The button: "Start new visit" from the visit's details, "Use" from the visit form, which fills its empty
+    /// fields instead of opening a new visit.
+    var startTitle: LocalizedStringKey = "reuseVisit.start"
+    /// The line on top; from the visit form it says only empty fields are filled.
+    var intro: Text = Text("reuseVisit.intro")
     let onStart: (Set<VisitReuse.Part>) -> Void
 
     @State private var parts: Set<VisitReuse.Part>
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
 
-    init(record: TreatmentRecord, onStart: @escaping (Set<VisitReuse.Part>) -> Void) {
+    init(
+        record: TreatmentRecord, startTitle: LocalizedStringKey = "reuseVisit.start",
+        intro: Text = Text("reuseVisit.intro"), onStart: @escaping (Set<VisitReuse.Part>) -> Void
+    ) {
         self.record = record
+        self.startTitle = startTitle
+        self.intro = intro
         self.onStart = onStart
         _parts = State(initialValue: VisitReuse.defaultParts(of: record))
     }
@@ -27,7 +37,7 @@ struct ReuseVisitSheet: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: Spacing.lg) {
-                    ScreenIntro("reuseVisit.intro")
+                    ScreenIntro(intro)
                     let offered = VisitReuse.offeredParts(of: record)
                     if offered.isEmpty {
                         Text("reuseVisit.nothing")
@@ -58,7 +68,7 @@ struct ReuseVisitSheet: View {
             }
             .safeAreaInset(edge: .bottom) {
                 FlowBottomBar {
-                    Button { onStart(parts) } label: { Text("reuseVisit.start") }
+                    Button { onStart(parts) } label: { Text(startTitle) }
                         .buttonStyle(.belloPrimary)
                         .accessibilityIdentifier("reuseVisit.start")
                 }

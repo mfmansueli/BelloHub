@@ -10,6 +10,7 @@ import SwiftUI
 struct VisitAutosaveStatus: View {
     let state: AutosaveState
     let isFinalized: Bool
+    /// On the iPhone's clock (`TreatmentFlowViewModel.phoneClock`): the time must match the status bar.
     let formatters: Formatters
     let onRetry: () -> Void
     @Environment(\.locale) private var locale

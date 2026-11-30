@@ -18,11 +18,15 @@ struct TreatmentChipGroup: View {
     /// "+ Add" at the end of the chips; nil hides it.
     var onAdd: (() -> Void)?
     var addIdentifier = ""
+    /// False when the screen shows the field's name above (the visit form's field labels).
+    var showsTitle = true
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            Text(verbatim: title).font(Typography.metaStrong).foregroundStyle(Palette.ink2)
-                .accessibilityAddTraits(.isHeader)
+            if showsTitle {
+                Text(verbatim: title).font(Typography.metaStrong).foregroundStyle(Palette.ink2)
+                    .accessibilityAddTraits(.isHeader)
+            }
             FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm, wrapsLongChildren: true) {
                 ForEach(options, id: \.self) { option in
                     Button { onTap(option) } label: { Text(verbatim: label(option)) }

@@ -144,7 +144,10 @@ extension TreatmentFlowHost {
                         .accessibilityIdentifier("treatmentFlow.keepButton")
                     Button(role: .destructive, action: onDiscard) { Text("visitForm.leave.delete") }
                         .accessibilityIdentifier("treatmentFlow.discardButton")
-                    Button(role: .cancel) {} label: { Text("visitForm.leave.stay") }
+                    // No cancel role: anchored on the close button the question is a popover, and a popover leaves
+                    // out its cancel button, so "Keep writing" was never drawn (owner, 2026-11-30). A plain button
+                    // is always shown; it only closes the question.
+                    Button {} label: { Text("visitForm.leave.stay") }
                         .accessibilityIdentifier("treatmentFlow.stayButton")
                 } message: {
                     Text("visitForm.leave.message")
@@ -154,7 +157,7 @@ extension TreatmentFlowHost {
                         .accessibilityIdentifier("treatmentFlow.unsaved.retryButton")
                     Button(role: .destructive, action: onClose) { Text("visitForm.unsaved.discard") }
                         .accessibilityIdentifier("treatmentFlow.unsaved.discardButton")
-                    Button(role: .cancel) {} label: { Text("visitForm.leave.stay") }
+                    Button {} label: { Text("visitForm.leave.stay") }
                         .accessibilityIdentifier("treatmentFlow.unsaved.stayButton")
                 } message: {
                     Text("visitForm.unsaved.message")

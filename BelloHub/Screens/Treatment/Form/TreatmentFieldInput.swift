@@ -28,6 +28,12 @@ struct TreatmentFieldInput: View {
     var onRemoveOption: ((String) -> Void)?
     /// Who keeps her own options, for the pushed lists' Edit and Delete; nil offers neither (the review cards).
     var editing: TreatmentOptionEditing?
+    /// False on the visit form, which shows the field's name and "Required" above every field the same way
+    /// (`VisitFieldLabel`); the name stays each control's accessibility label.
+    var showsTitle = true
+    /// Her options stay chips however many they are, with "+ New option" last, as on the record's fields (the
+    /// approved prototype, D129b); false keeps the pushed list past `TreatmentChoiceLayout.chipLimit` (D108).
+    var alwaysChips = false
 
     @Environment(\.locale) private var locale
     @State private var isAdding = false
@@ -51,6 +57,8 @@ struct TreatmentFieldInput: View {
         case .choice(let options): choiceInput(choices ?? options)
         case .multiChoice(let options): multiChoiceInput(choices ?? options)
         case .yesNo: yesNoInput
+        case .products where alwaysChips:
+            multiChoiceChips(TreatmentChoiceLayout.options(suggestions, including: TreatmentAnswerFormat.items(value)))
         case .products:
             TreatmentProductsInput(
                 title: field.name, value: $value, suggestions: suggestions, idPrefix: identifier, onAdd: onAddOption,
@@ -76,7 +84,7 @@ struct TreatmentFieldInput: View {
     @ViewBuilder
     private var optionRow: some View {
         if onAddOption != nil {
-            switch TreatmentChoiceLayout.make(optionCount: textSuggestions.count) {
+            switch layout(textSuggestions.count) {
             case .chips: quickAnswerChips
             case .list:
                 TreatmentOptionPicker(
@@ -119,6 +127,10 @@ struct TreatmentFieldInput: View {
         )
     }
 
+    private func layout(_ count: Int) -> TreatmentChoiceLayout {
+        alwaysChips ? .chips : TreatmentChoiceLayout.make(optionCount: count)
+    }
+
     // MARK: - Inputs
 
     /// A field with quick answers is a note with its chips under it, so a tap or a few words both fit; a field she
@@ -127,12 +139,13 @@ struct TreatmentFieldInput: View {
     private var textInput: some View {
         if field.role == .generic, textSuggestions.isEmpty {
             BelloTextField(
-                titleText: Text(verbatim: field.name), text: $value, isSensitive: true, identifier: identifier
+                titleText: Text(verbatim: field.name), text: $value, isSensitive: true, showsTitle: showsTitle,
+                identifier: identifier
             )
         } else {
             VStack(alignment: .leading, spacing: Spacing.sm) {
-                BelloNoteField(title: Text(verbatim: field.name), text: $value, isSensitive: true,
-                               identifier: identifier)
+                BelloNoteField(title: Text(verbatim: field.name), text: $value, showsTitle: showsTitle,
+                               isSensitive: true, identifier: identifier)
                 optionRow
             }
         }
@@ -142,14 +155,15 @@ struct TreatmentFieldInput: View {
         let name = unit.map { "\(field.name) (\($0))" } ?? field.name
         return BelloTextField(
             titleText: Text(verbatim: name), text: $value,
-            errorMessage: hasError ? "treatmentFlow.form.error.number" : nil, identifier: identifier
+            errorMessage: hasError ? "treatmentFlow.form.error.number" : nil, showsTitle: showsTitle,
+            identifier: identifier
         )
         .keyboardType(.decimalPad)
     }
 
     @ViewBuilder
     private func choiceInput(_ options: [String]) -> some View {
-        switch TreatmentChoiceLayout.make(optionCount: options.count) {
+        switch layout(options.count) {
         case .chips: choiceChips(options)
         case .list:
             TreatmentOptionPicker(
@@ -165,7 +179,7 @@ struct TreatmentFieldInput: View {
 
     @ViewBuilder
     private func multiChoiceInput(_ options: [String]) -> some View {
-        switch TreatmentChoiceLayout.make(optionCount: options.count) {
+        switch layout(options.count) {
         case .chips: multiChoiceChips(options)
         case .list:
             let text = $value
@@ -192,7 +206,8 @@ struct TreatmentFieldInput: View {
         TreatmentChipGroup(
             title: field.name, options: options, isSelected: { $0 == value }, label: { $0 },
             identifier: { "\(identifier).\($0)" }, onTap: { value = value == $0 ? "" : $0 },
-            onAdd: onAddOption == nil ? nil : { isAdding = true }, addIdentifier: "\(identifier).addOption"
+            onAdd: onAddOption == nil ? nil : { isAdding = true }, addIdentifier: "\(identifier).addOption",
+            showsTitle: showsTitle
         )
     }
 
@@ -202,7 +217,8 @@ struct TreatmentFieldInput: View {
             title: field.name, options: options, isSelected: { picked.contains($0) }, label: { $0 },
             identifier: { "\(identifier).\($0)" },
             onTap: { value = TreatmentAnswerFormat.join(TreatmentAnswerFormat.toggled($0, in: picked)) },
-            onAdd: onAddOption == nil ? nil : { isAdding = true }, addIdentifier: "\(identifier).addOption"
+            onAdd: onAddOption == nil ? nil : { isAdding = true }, addIdentifier: "\(identifier).addOption",
+            showsTitle: showsTitle
         )
     }
 
@@ -211,7 +227,8 @@ struct TreatmentFieldInput: View {
             title: field.name, options: [RecordFieldEntry.yes, RecordFieldEntry.no],
             isSelected: { $0 == value },
             label: { $0 == RecordFieldEntry.yes ? yesText : noText },
-            identifier: { "\(identifier).\($0)" }, onTap: { value = value == $0 ? "" : $0 }
+            identifier: { "\(identifier).\($0)" }, onTap: { value = value == $0 ? "" : $0 },
+            showsTitle: showsTitle
         )
     }
 

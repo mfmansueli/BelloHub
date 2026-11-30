@@ -30,13 +30,17 @@ extension TreatmentFlowViewModel {
     /// Back to undecided, for a card she tapped by mistake.
     func reopen(_ key: String) { decide(key, .pending) }
 
+    /// "Use" or "Don't use" on a card; she can switch as often as she likes before "Add to the record".
+    func setUse(_ key: String, _ uses: Bool) { decide(key, uses ? .accepted : .dropped) }
+
     var canSaveReview: Bool { isReviewComplete && !isSaving }
 
     /// Puts the kept answers into the visit form and goes back to it; the draft saves them. `aiAssisted` is set
     /// here and only here, from a finished review. Nothing is finalized: she reads the form and finalizes it herself.
     func saveReview() async {
         guard canSaveReview else { return }
-        let merged = ReviewMerge.apply(proposals, to: draft)
+        var merged = ReviewMerge.apply(proposals, to: draft)
+        merged.result = ReviewMerge.result(after: proposals, current: merged.result)
         showsValidation = true
         guard !merged.isEmpty else { return }
         draft = merged
