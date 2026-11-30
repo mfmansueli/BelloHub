@@ -53,7 +53,7 @@ D130 MORE-1, D131 FORMS-A, D132 FORMS-B, D133 FORMS-C.
 
 ## Depends on the owner (recorded, not blocking)
 
-- minInstances for sendEmailCode (costs money; WEB-2 recommendation).
+- ~~minInstances for sendEmailCode~~: decided D134 (owner 2026-11-30): off until there are paying customers.
 - PR layout-tweaks → main; anything App Store.
 - Device-only checks: camera path, Sign in with Apple revocation, H23.
 - de "sorgeberechtigt" waits for the next legal version.
