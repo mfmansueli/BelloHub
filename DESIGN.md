@@ -269,8 +269,7 @@ Generic, no business rules, in `DesignSystem/Components/` (and `Styles/`, `Backg
 | `BelloTextField` | 52 pt, radius 14, `sunken`, `.fieldBorder(focused:error:)` (the field's own border: 1.5 pt `fieldBorder`, 2 pt `roseText` while focused, coral on error; no second ring), error text; `isSensitive` turns off autocorrection; `identifier` goes on the text field itself |
 | `InlineNotice` | `.safety` (coral), `.info` (sage), `.warning` (amber). At the accessibility text sizes the icon sits above the title, so the words keep the card's width and never break inside a word (SNAP-1) |
 | `IconBesideText` | A card's icon tile beside its words, above them at the accessibility text sizes (the `InlineNotice` rule for cards that are not notices): Home's booking page, free registrations and new clients waiting cards (SNAP-1) |
-| `TileLabel` (HOME-2, D123) | The label of the tile button levels: icon over the words, centered, wrapping between whole words only, asking a `FittingRow` for its longest word's width (`WordFitLayout`) |
-| `WarningBadge` (`.warningBadge(_:isShown:)`) | A 22 pt amber disc with an icon at a picture's top corner, ringed in `bg`: Home's avatar while iCloud is full (D123). Hidden from VoiceOver; the view carrying it says the same in its value |
+| `WarningBadge` (`.warningBadge(_:isShown:diameter:)`) | A 22 pt amber disc with an icon on a round picture's outer edge at its bottom corner (like an iOS badge), ringed in `bg`; only the ring overlaps the circle, so it never covers initials or a face (HOME-3, `WarningBadgeTests`); grows with the text up to xxxLarge. Home's avatar while iCloud is full (D123). Hidden from VoiceOver; the view carrying it says the same in its value |
 | `Skeleton`, `OfflineBanner`, `SuccessSeal` | See Motion for the seal |
 | `PagedScroller` (D118) | Full-width pages that follow the finger and settle one at a time (the page asked for is put at rest again when the pages are rebuilt): the system's paging scroll view (`scrollTargetBehavior(.paging)`) over a lazy stack, `position` bound to the page in the middle, `onSettle` once a swipe comes to rest; when it first appears and comes to rest on another page than `position` (one launch in eight on the iPhone SE), it is sent there again. Mirrors in Arabic by itself; a vertical scroll inside a page never fights it. The Calendar's days and weeks and its week strip |
 | `ScreenIntro`, `SettingsSection`, `FooterNote` | The three homes of secondary text (COPY-1, see Secondary text): the one short line under a screen's or a sheet's title; a titled block (20/600 heading, an optional one-line subtitle, then the content) for screens that are stacks of chips and cards rather than lists; a quiet note with its icon under a form or a list. All three in `footnote` `ink2` |
@@ -285,7 +284,7 @@ Generic, no business rules, in `DesignSystem/Components/` (and `Styles/`, `Backg
 | `LabelValueLayout` (ROW-1, D110) | A label and its value (a setting and its choice, a fact and its answer, a title and its link) on one line only while both fit whole on one line; otherwise the value under the label, at the same edge. `labelColumn` is the form-row variant (`LabeledFieldRow`, 96 pt): the field beside the label while the label fits the column. `MenuRow`, `SectionHeader`, `LabeledFieldRow`, health answers, habits, client info and every card header with a chip or a link use it |
 | `PriceField` (ONB-1) | The price of a `LabeledFieldRow`: decimal keyboard, the amount or its "Optional" prompt on the trailing edge where the duration menu's value sits, coral while what she typed is not a price. The setup's first service, the custom service sheet, the service editor and the add-on editor use it |
 | `SegmentFitLayout` (SEG-1, D113) | Holds a segmented control and a hidden copy of each segment's word in `Typography.systemSegmentLabel` (the system control's own 13 pt San Francisco, medium, which does not follow Dynamic Type), and reports as its ideal width the segment count times the widest word plus 6 pt on each side (iOS cuts a word within about 3.7 pt of its segment's edge; its own fitted width keeps 9 pt): `ViewThatFits` keeps the segments only within it. `requiredWidth` and `fits` are pure and tested |
-| `FittingRow` | Buttons side by side only while every label fits on one line, stacked otherwise; `fillsWidth` gives equal shares side by side (offered the row's height, so tiles match) and full width stacked. Decides by the labels, not the text size, so a word never breaks in the middle ("appointme / nt" on an iPhone 15 Pro at a large size). Follows the reading direction |
+| `FittingRow` | Buttons side by side only while every label fits on one line, stacked otherwise; `fillsWidth` gives equal shares side by side (offered the row's height, so they match) and full width stacked. Decides by the labels, not the text size, so a word never breaks in the middle ("appointme / nt" on an iPhone 15 Pro at a large size). Follows the reading direction |
 | `FittingGrid` | Cards in equal columns while every label fits its column on one line, one per row otherwise (profession cards, tag colors) |
 | `FlowLayout` | Wraps chips into rows and follows the reading direction (rows start on the right in Arabic; SwiftUI mirrors a custom layout by itself, so it places leading to trailing only, ROW-1); `wrapsLongChildren` lets a chip with a long label wrap instead of overflowing |
 | `OneLineFit` | One-child layout around a chip label: one line while the offered width is within 1 pt of it (reports the line rounded up to whole points), wrapped below that (LS-1) |
@@ -378,7 +377,6 @@ only pick a level. No screen builds a button look by hand (no fonts, fills or ca
 | 1. Primary | `.belloPrimary` | Prominent glass (`.glassProminent`) tinted `Palette.action`, `onAction` label (near-black; white with Increase Contrast in light) | The one main next step. **At most one visible per screen or sheet** (mutually exclusive states may each have theirs) |
 | 2. Secondary | `.belloSecondary` | Neutral glass (`.glass`), `ink` label, no border | Every other action with words |
 | 2. on the hero | `.belloOnHero` | Neutral glass kept dark, `HeroPalette.ink` label | Actions on the graphite hero (booking link card) |
-| Tiles (HOME-2, D123) | `.belloPrimaryTile`, `.belloSecondaryTile`, `.belloOnHeroTile` | The primary, secondary and on-hero glass as a `Radius.tile` rounded rectangle, the icon (20 pt) over a `calloutStrong` label of one or two lines (`TileLabel`: wraps between words, asks for its longest word's width); takes the row's height so a pair stays equal | Two actions side by side in a `FittingRow(fillsWidth: true)`: Home's two starts, the next visit's Before you start / Open |
 | 3. Tertiary | `.belloTertiary` | Text only, `roseText` `calloutStrong`, full width, 56 pt | Skip, Not now, Keep this time: the light line under a primary |
 | 3. Link | `.belloLink` | Text only, `roseText` `metaStrong`, sized to its words, at least 44 x 44 pt (56 pt under `.controlSize(.large)`) | See all in a `SectionHeader`, a link in a row or card, legal links |
 | 4. Destructive | `.belloDestructive` + `Button(role: .destructive)` | Neutral glass, `coralText` label | The first step: it opens the confirmation |
@@ -545,11 +543,11 @@ scripts/test.sh full` (skipped in every plan otherwise). `-uiDark` runs the whol
 simulator's appearance switch does not reach apps.
 
 Home leads with the day (HOME-2, D123): under the greeting and the rare server lines come the first-day page offer, the
-next visit (or the clear day), then the two starts as two equal tiles in one row (stacked only when a word cannot fit
-half the row, in practice the accessibility sizes): "New appointment" is the screen's one primary
-(`belloPrimaryTile`, BTN-1) and "Register visit" is `belloSecondaryTile`; the next visit card's "Before you start" and
-"Open" are two `belloOnHeroTile` tiles in one row, "Running late? Tell <name>" the link under them, and every other card
-on Home uses the secondary level or below.
+next visit (or the clear day), then the two starts, full-width capsule buttons one above the other at every size
+(HOME-3: the owner tried them as tiles side by side and preferred them stacked): "New appointment" is the screen's one
+primary (`belloPrimary`, BTN-1) and "Register visit" is `belloSecondary`; the next visit card's "Before you start" and
+"Open" are two full-width `belloOnHero` buttons, stacked, "Running late? Tell <name>" the link under them, and every
+other card on Home uses the secondary level or below.
 
 While her booking page is not online yet (never published, or a first publish running or failed; rule
 `HomePageOffer`), Home leads its sections with `HomePageOfflineCard` (HOME-01): a `belloCard()` with a rose globe tile,
@@ -764,7 +762,8 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   (full), *Couldn't sync just now. Bello Hub tries again...* (error, retried by the system), *Not syncing. Your
   records are on this iPhone and in its backup* (the store could not open with CloudKit). Under the card a footnote:
   records and photos sync encrypted, the keys in her iCloud Keychain.
-  iCloud full (HOME-2, D123) is no banner: Home's avatar carries an amber cloud `WarningBadge` (accessibility value
+  iCloud full (HOME-2, D123) is no banner: Home's avatar carries an amber cloud `WarningBadge` on its outer edge, bottom
+  corner (HOME-3; accessibility value
   `syncNotice.iCloudFull`), and her profile card in Quick access and on More shows `ICloudFullLine` (Screens/Shared/
   Sync: cloud, `syncNotice.iCloudFull`, chevron, amberText on amberBg, `home.quickAccess.iCloudFull` /
   `more.profileCard.iCloudFull`), which opens Privacy and security. Signed out is said in Privacy only (no daily
