@@ -20,6 +20,11 @@ extension BookingSyncService: OnlineBookingSwitching {
         queue.enqueue(.setOnlineBookingStopped(phone: phone, stopped: false))
     }
 
+    /// Her count starts from zero and online booking opens again for her (2.10).
+    func resetNoShowCount(phone: String) {
+        queue.enqueue(.resetNoShowCount(phone: phone))
+    }
+
     func onlineBookingState(phone: String?) -> OnlineBookingSendState {
         guard let phone, !phone.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return .noPhone }
         if onlineBookingFailures.contains(phone) { return .failed }

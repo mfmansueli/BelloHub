@@ -34,6 +34,7 @@ extension InMemoryClientRecordRepository {
         storedTemplate = nil
         healthFormTemplatesByVersion = [:]
         patchTestsByID = [:]
+        customFormsByID = [:]
         bookingSetupMemory = BookingSetupMemory()
         changes.notify()
     }

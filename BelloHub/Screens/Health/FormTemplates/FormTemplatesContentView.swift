@@ -29,7 +29,7 @@ struct FormTemplatesContentView: View {
             .padding(.bottom, Spacing.xl)
         }
         .background(Palette.bg)
-        .navigationTitle(Text("formTemplates.title"))
+        .navigationTitle(Text("forms.health.title"))
         .navigationBarTitleDisplayMode(.inline)
         .safeAreaInset(edge: .bottom) {
             if viewModel.hasLoaded { saveBar }

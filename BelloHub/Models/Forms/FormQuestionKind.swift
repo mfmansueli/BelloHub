@@ -1,0 +1,42 @@
+//
+//  FormQuestionKind.swift
+//  BelloHub
+//
+
+/// How a question of her own forms is answered. The raw value is stored in the vault and published to the client's
+/// page, so **never rename one**. Only the choice kinds carry values per indicator (FormScoring); a text or number
+/// answer is read by her, never counted.
+enum FormQuestionKind: String, PersistedEnum, Identifiable {
+    /// Free text: "Started a new product? Which one?"
+    case text
+    /// One choice among her answers.
+    case singleChoice = "single"
+    /// Several choices among her answers.
+    case multipleChoice = "multiple"
+    /// A number the client types (hours of sleep, glasses of water). Not counted: a typed number is not a value she
+    /// gave an answer.
+    case number
+    /// Yes or no. Stored as the two fixed options `FormOption.yes` and `FormOption.no`, so each can carry values
+    /// like any other answer; their words come from the app and the page, in the client's language.
+    case yesNo
+
+    static let fallback = FormQuestionKind.text
+
+    var id: String { rawValue }
+
+    /// The client picks among options: single, multiple or yes/no.
+    var hasOptions: Bool {
+        switch self {
+        case .singleChoice, .multipleChoice, .yesNo: true
+        case .text, .number: false
+        }
+    }
+
+    /// She writes the options herself (yes/no has its two fixed ones).
+    var hasOwnOptions: Bool {
+        self == .singleChoice || self == .multipleChoice
+    }
+
+    /// An answer of this kind can add points to an indicator.
+    var canScore: Bool { hasOptions }
+}

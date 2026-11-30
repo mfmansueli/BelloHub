@@ -1,0 +1,373 @@
+{
+  "localization": "tr",
+  "status": "needs_review",
+  "rangeNames": [
+    "Düşük puan",
+    "Orta puan",
+    "Yüksek puan"
+  ],
+  "templates": {
+    "skinFollowUp": {
+      "title": "Cilt takibi",
+      "details": "Yaklaşık 2 dakika sürer. Yanıtlarınız bir sonraki randevunuza hazırlanmama yardımcı olur.",
+      "indicators": {
+        "total": "Toplam"
+      },
+      "questions": {
+        "feel": {
+          "text": "Gün içinde cildinizi nasıl hissettiniz?",
+          "options": {
+            "comfortable": "Rahat",
+            "tight": "Biraz gergin",
+            "flaky": "Gergin ve pul pul"
+          }
+        },
+        "dryAreas": {
+          "text": "Cildiniz en çok nerede kuru?",
+          "options": {
+            "forehead": "Alın",
+            "cheeks": "Yanaklar",
+            "mouth": "Ağız çevresi",
+            "nowhere": "Hiçbir yerde"
+          }
+        },
+        "stinging": {
+          "text": "Son birkaç haftada bir ürün cildinizi yaktı veya kızarttı mı?",
+          "options": {
+            "no": "Hayır",
+            "little": "Biraz",
+            "lot": "Evet, çok"
+          }
+        },
+        "sunscreen": {
+          "text": "Ne sıklıkla güneş kremi kullandınız?",
+          "options": {
+            "daily": "Her gün",
+            "sometimes": "Haftada birkaç kez",
+            "rarely": "Neredeyse hiç"
+          }
+        },
+        "newProduct": {
+          "text": "Yeni bir ürüne başladınız mı? Hangisi?"
+        }
+      }
+    },
+    "facialAssessment": {
+      "title": "Yüz analizi",
+      "details": "İlk seansınızdan önce, cildinizi ve beklentilerinizi tanıyabilmem için.",
+      "questions": {
+        "goals": {
+          "text": "En çok neyi iyileştirmek istersiniz?",
+          "options": {
+            "spots": "Lekeler",
+            "lines": "İnce çizgiler",
+            "oil": "Yağlanma",
+            "texture": "Cilt dokusu",
+            "hydration": "Nem"
+          }
+        },
+        "skinType": {
+          "text": "Cildinizi nasıl tanımlarsınız?",
+          "options": {
+            "dry": "Kuru",
+            "combination": "Karma",
+            "oily": "Yağlı",
+            "unsure": "Emin değilim"
+          }
+        },
+        "pastProcedure": {
+          "text": "Daha önce yüzünüze estetik bir uygulama yaptırdınız mı?"
+        },
+        "pastDetails": {
+          "text": "Yaptırdıysanız hangisi ve ne zaman?"
+        }
+      }
+    },
+    "homeCare": {
+      "title": "Evde bakım rutini",
+      "details": "Günlük olarak ne kullandığınızı bilmem için.",
+      "questions": {
+        "morning": {
+          "text": "Sabahları hangi ürünleri kullanıyorsunuz?"
+        },
+        "evening": {
+          "text": "Peki akşamları?"
+        },
+        "sunscreen": {
+          "text": "Güneş kremi kullanıyor musunuz?",
+          "options": {
+            "daily": "Her gün",
+            "sometimes": "Bazen",
+            "rarely": "Neredeyse hiç"
+          }
+        },
+        "improve": {
+          "text": "Neyi iyileştirmek istersiniz?",
+          "options": {
+            "spots": "Lekeler",
+            "oil": "Yağlanma",
+            "texture": "Cilt dokusu",
+            "dryness": "Kuruluk"
+          }
+        }
+      }
+    },
+    "hairHistory": {
+      "title": "Saç geçmişi",
+      "details": "Randevunuzdan önce birkaç soru, birlikte planlayabilmemiz için.",
+      "questions": {
+        "chemical": {
+          "text": "Son 6 ayda saçınızı boyattınız veya kimyasal işlem yaptırdınız mı?"
+        },
+        "chemicalDetails": {
+          "text": "Yaptırdıysanız ne yapıldı?"
+        },
+        "washing": {
+          "text": "Saçınızı ne sıklıkla yıkıyorsunuz?",
+          "options": {
+            "daily": "Her gün",
+            "fewDays": "2-3 günde bir",
+            "weekly": "Haftada bir veya daha seyrek"
+          }
+        },
+        "wish": {
+          "text": "Bu sefer ne istersiniz?"
+        }
+      }
+    },
+    "lashFollowUp": {
+      "title": "Kirpik takibi",
+      "details": "Bir dakika sürer. Bir sonraki dolumu planlamama yardımcı olur.",
+      "indicators": {
+        "total": "Toplam"
+      },
+      "questions": {
+        "retention": {
+          "text": "İlk haftadan sonra kirpikleriniz nasıl?",
+          "options": {
+            "allIn": "Hepsi yerinde",
+            "few": "Birkaçı düştü",
+            "many": "Çoğu düştü"
+          }
+        },
+        "wet": {
+          "text": "İlk 24 saatte ıslandılar mı?"
+        },
+        "sleep": {
+          "text": "Yüzüstü mü uyuyorsunuz?"
+        },
+        "notes": {
+          "text": "Eklemek istediğiniz başka bir şey var mı?"
+        }
+      }
+    },
+    "nailHabits": {
+      "title": "Tırnak alışkanlıkları",
+      "details": "Bir sonraki tırnaklarınız daha uzun dayansın diye.",
+      "questions": {
+        "breaking": {
+          "text": "Tırnaklarınız kırılıyor veya soyuluyor mu?",
+          "options": {
+            "never": "Asla",
+            "sometimes": "Bazen",
+            "often": "Sık sık"
+          }
+        },
+        "gloves": {
+          "text": "Temizlik yaparken veya bulaşık yıkarken eldiven takıyor musunuz?"
+        },
+        "shape": {
+          "text": "Hangi şekli seviyorsunuz?",
+          "options": {
+            "round": "Yuvarlak",
+            "square": "Kare",
+            "almond": "Badem",
+            "any": "Fark etmez"
+          }
+        },
+        "notes": {
+          "text": "Eklemek istediğiniz başka bir şey var mı?"
+        }
+      }
+    },
+    "eventBrief": {
+      "title": "Etkinlik detayları",
+      "details": "Bana gününüzü anlatın, her şey zamanında hazır olsun.",
+      "questions": {
+        "occasion": {
+          "text": "Ne için hazırlanıyorsunuz?",
+          "options": {
+            "wedding": "Düğün",
+            "party": "Parti",
+            "shoot": "Fotoğraf çekimi",
+            "other": "Başka bir şey"
+          }
+        },
+        "time": {
+          "text": "Saat kaçta ve nerede başlıyor?"
+        },
+        "look": {
+          "text": "Hangi görünümleri seviyorsunuz?",
+          "options": {
+            "natural": "Doğal",
+            "glowy": "Işıltılı",
+            "matte": "Mat",
+            "eyes": "Belirgin gözler",
+            "lips": "Belirgin dudaklar"
+          }
+        },
+        "people": {
+          "text": "Sizin dışınızda kaç kişiye makyaj yapılacak?"
+        }
+      }
+    },
+    "healingCheck": {
+      "title": "İyileşme kontrolü",
+      "details": "Seansınızdan birkaç gün sonra, gerekirse rötuş planlayabilmem için.",
+      "indicators": {
+        "total": "Toplam"
+      },
+      "questions": {
+        "healing": {
+          "text": "İyileşme nasıl gidiyor?",
+          "options": {
+            "well": "İyi iyileşiyor",
+            "red": "Hâlâ biraz kırmızı",
+            "raised": "Şiş veya kabarık"
+          }
+        },
+        "aftercare": {
+          "text": "Konuştuğumuz bakım önerilerine uyuyor musunuz?",
+          "options": {
+            "yes": "Evet",
+            "partly": "Kısmen",
+            "no": "Hayır"
+          }
+        },
+        "sun": {
+          "text": "Bölge güneş, deniz veya havuzla temas etti mi?"
+        },
+        "notes": {
+          "text": "Eklemek istediğiniz başka bir şey var mı?"
+        }
+      }
+    },
+    "styleBrief": {
+      "title": "Tarzınız",
+      "details": "Koltuğa oturmadan önce neyi sevdiğinizi bilmem için.",
+      "questions": {
+        "frequency": {
+          "text": "Ne sıklıkla saç kestiriyorsunuz?",
+          "options": {
+            "twoWeeks": "2 haftada bir",
+            "month": "Ayda bir",
+            "longer": "Daha seyrek"
+          }
+        },
+        "beard": {
+          "text": "Peki sakalınız?",
+          "options": {
+            "full": "Dolgun sakal",
+            "short": "Kısa sakal",
+            "clean": "Sinekkaydı tıraş",
+            "none": "Sakal yok"
+          }
+        },
+        "keep": {
+          "text": "Korumak veya değiştirmek istediğiniz bir şey var mı?"
+        }
+      }
+    },
+    "sessionPreferences": {
+      "title": "Seans tercihleri",
+      "details": "Seansınız tam sevdiğiniz gibi olsun diye.",
+      "questions": {
+        "pressure": {
+          "text": "Nasıl bir baskı seversiniz?",
+          "options": {
+            "light": "Hafif",
+            "medium": "Orta",
+            "firm": "Sert"
+          }
+        },
+        "focus": {
+          "text": "Hangi bölgelere odaklanayım?",
+          "options": {
+            "neck": "Boyun ve omuzlar",
+            "back": "Sırt",
+            "legs": "Bacaklar",
+            "feet": "Ayaklar",
+            "arms": "Kollar ve eller"
+          }
+        },
+        "avoid": {
+          "text": "Kaçınmamı istediğiniz bir bölge var mı?"
+        },
+        "sitting": {
+          "text": "Günde kaç saat oturarak geçiriyorsunuz?"
+        }
+      }
+    },
+    "visitFeedback": {
+      "title": "Randevu değerlendirmesi",
+      "details": "Son randevunuzla ilgili üç kısa soru.",
+      "indicators": {
+        "total": "Toplam"
+      },
+      "questions": {
+        "visit": {
+          "text": "Randevunuz nasıldı?",
+          "options": {
+            "great": "Harika",
+            "good": "İyi",
+            "better": "Daha iyi olabilirdi"
+          }
+        },
+        "onTime": {
+          "text": "Zamanında başladık mı?",
+          "options": {
+            "yes": "Evet",
+            "bitLate": "Biraz geç",
+            "no": "Hayır"
+          }
+        },
+        "recommend": {
+          "text": "Beni bir arkadaşınıza önerir misiniz?",
+          "options": {
+            "yes": "Evet",
+            "maybe": "Belki",
+            "no": "Hayır"
+          }
+        },
+        "comment": {
+          "text": "Eklemek istediğiniz bir şey var mı?"
+        }
+      }
+    },
+    "afterVisit": {
+      "title": "Randevunuzdan sonra",
+      "details": "Randevunuzdan bu yana nasıl olduğunuzu anlatın.",
+      "questions": {
+        "days": {
+          "text": "Randevudan sonraki günler nasıl geçti?",
+          "options": {
+            "fine": "Her şey yolunda",
+            "sensitive": "Biraz hassas",
+            "bothering": "Rahatsız eden bir şey var"
+          }
+        },
+        "care": {
+          "text": "Konuştuğumuz bakım önerilerine uyuyor musunuz?",
+          "options": {
+            "yes": "Evet",
+            "partly": "Kısmen",
+            "no": "Hayır"
+          }
+        },
+        "more": {
+          "text": "Eklemek istediğiniz başka bir şey var mı?"
+        }
+      }
+    }
+  }
+}

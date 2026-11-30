@@ -19,7 +19,7 @@ struct BookingSyncCloseTests {
     }
 
     private func sent(_ write: String, _ rig: InboxRig) async -> Bool {
-        await Wait.until(timeout: .seconds(5)) { await rig.repository.writes.contains(write) }
+        await Wait.until { await rig.repository.writes.contains(write) }
     }
 
     /// Undo a minute after the visit last changed (the sync that read the server's answer may have stamped it).
@@ -36,7 +36,7 @@ struct BookingSyncCloseTests {
 
         try await rig.appointments.complete(id: visit.id, now: TestClock.now)
         let closed = await sent("closeBookingByOwner:bk-1:completed", rig)
-        await rig.sync.syncAsync()
+        await rig.syncFromServer()
 
         #expect(closed)
         #expect(await rig.repository.bookings.first?.status == .completed)
@@ -80,10 +80,10 @@ struct BookingSyncCloseTests {
         let visit = try #require(await rig.visits(bookingID: "bk-1").first)
 
         try await rig.appointments.complete(id: visit.id, now: TestClock.now)
-        _ = await sent("closeBookingByOwner:bk-1:completed", rig)
+        #expect(await sent("closeBookingByOwner:bk-1:completed", rig))
         try await reopenRightAway(visit.id, rig)
         let reopened = await sent("closeBookingByOwner:bk-1:reopened", rig)
-        await rig.sync.syncAsync()
+        await rig.syncFromServer()
 
         #expect(reopened)
         #expect(await rig.repository.bookings.first?.status == .confirmed)
@@ -97,7 +97,7 @@ struct BookingSyncCloseTests {
         let visit = try #require(await rig.visits(bookingID: "bk-1").first)
 
         try await rig.appointments.markNoShow(id: visit.id, forgive: false, now: TestClock.now)
-        _ = await sent("closeBookingByOwner:bk-1:noShow", rig)
+        #expect(await sent("closeBookingByOwner:bk-1:noShow", rig))
         try await reopenRightAway(visit.id, rig)
 
         #expect(await sent("closeBookingByOwner:bk-1:reopened", rig))
@@ -113,8 +113,8 @@ struct BookingSyncCloseTests {
         await rig.repository.setCloseFailure(.busy)
 
         try await rig.appointments.complete(id: visit.id, now: TestClock.now)
-        let waiting = await Wait.untilMain(timeout: .seconds(5)) { rig.queue.waitingOn == .busy }
-        await rig.sync.syncAsync()
+        let waiting = await Wait.untilMain { rig.queue.waitingOn == .busy }
+        await rig.syncFromServer()
 
         #expect(waiting)
         #expect(rig.queue.pending.contains { $0.kind == .closeBookingByOwner(BookingClose(bookingId: "bk-1",
@@ -122,7 +122,7 @@ struct BookingSyncCloseTests {
         #expect(await rig.visits(bookingID: "bk-1").map(\.status) == [.completed])
 
         await rig.repository.setCloseFailure(nil)
-        await rig.queue.flushAsync()
+        await rig.sendQueued()
         #expect(rig.queue.pending.isEmpty)
         #expect(await rig.repository.bookings.first?.status == .completed)
     }
