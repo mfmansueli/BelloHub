@@ -47,14 +47,20 @@ struct RecoveryKeyContentView: View {
 
     @ViewBuilder
     private var notices: some View {
+        // No key blocks the reveal (a card); a face not recognized only asks her to try again (a line, D125).
         if let notice = viewModel.revealNotice {
-            InlineNotice(
-                style: .warning,
-                title: notice == .noKey ? "recoveryKey.error.noKey.title" : "recoveryKey.error.notRecognized.title",
-                message: notice == .noKey
-                    ? "recoveryKey.error.noKey.message" : "recoveryKey.error.notRecognized.message"
-            )
-            .accessibilityIdentifier("recoveryKey.revealError")
+            if notice == .noKey {
+                InlineNotice(
+                    style: .warning, title: "recoveryKey.error.noKey.title", message: "recoveryKey.error.noKey.message"
+                )
+                .accessibilityIdentifier("recoveryKey.revealError")
+            } else {
+                StatusLine(
+                    title: Text("recoveryKey.error.notRecognized.title"),
+                    text: Text("recoveryKey.error.notRecognized.message"), icon: .info
+                )
+                .accessibilityIdentifier("recoveryKey.revealError")
+            }
         }
     }
 

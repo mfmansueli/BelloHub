@@ -28,8 +28,10 @@ struct ClientWhatsAppView: View {
                 field
                 actions
                 if !viewModel.isShown {
-                    InlineNotice(
-                        style: .info, title: "clientWhatsApp.hidden.title", message: "clientWhatsApp.hidden.message"
+                    // Explains the state; the field above is the action (D125: a status line).
+                    StatusLine(
+                        title: Text("clientWhatsApp.hidden.title"), text: Text("clientWhatsApp.hidden.message"),
+                        icon: .info
                     )
                     .accessibilityIdentifier("clientWhatsApp.hiddenNotice")
                 }

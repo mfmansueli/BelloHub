@@ -161,15 +161,17 @@ struct BookingConfirmationView: View {
 
     // MARK: - Booking page
 
-    /// "Appointment booked" is true on her calendar; the line says when the booking page does not have it yet.
+    /// "Appointment booked" is true on her calendar; the line says when the booking page does not have it yet. D125:
+    /// waiting resolves by itself (a clock line); a refusal is a line in the failure tone, since this screen has no
+    /// retry of its own (the appointment has it).
     @ViewBuilder
     private var pageRegistrationNotice: some View {
         switch pageRegistration {
         case .waiting?:
-            InlineNotice(style: .warning, title: "newAppointment.booked.pageWaiting")
+            StatusLine(text: Text("newAppointment.booked.pageWaiting"), icon: .clock)
                 .accessibilityIdentifier("newAppointment.booked.pageWaiting")
         case .failed?:
-            InlineNotice(style: .warning, title: "newAppointment.booked.pageFailed")
+            StatusLine(text: Text("newAppointment.booked.pageFailed"), icon: .alert, tone: .attention)
                 .accessibilityIdentifier("newAppointment.booked.pageFailed")
         case nil:
             EmptyView()

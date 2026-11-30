@@ -26,10 +26,7 @@ struct ReadyStepView: View {
                     opens: opens
                 )
                 .accessibilityIdentifier("onboarding.ready.checklist")
-                if let message = viewModel.errorMessage {
-                    InlineNotice(style: .warning, title: LocalizedStringKey(message))
-                        .accessibilityIdentifier("onboarding.ready.error")
-                }
+                // A failed finish shows once, as the toast with Try again (D125; `OnboardingViewModel.finishAsync`).
             }
             .announcesScreen("onb.ready.title")
         }

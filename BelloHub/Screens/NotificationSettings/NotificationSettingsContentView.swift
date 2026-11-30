@@ -46,28 +46,24 @@ struct NotificationSettingsContentView: View {
     @ViewBuilder
     private var permissionNotice: some View {
         switch viewModel.permission {
+        // Something to do that does not block (D125): one action line each, the old button's words at its end.
         case .ask:
-            VStack(alignment: .leading, spacing: Spacing.row) {
-                InlineNotice(
-                    style: .info, title: "notificationSettings.permission.ask.title",
-                    message: "notificationSettings.permission.ask.message"
-                )
-                Button(action: viewModel.askPermission) { Text("notificationSettings.permission.allow") }
-                    .buttonStyle(.belloPrimary)
-                    .disabled(viewModel.isAsking)
-                    .accessibilityIdentifier("notificationSettings.allowButton")
-            }
+            ActionLine(
+                text: Text("notificationSettings.permission.ask.title"),
+                actionTitle: Text("notificationSettings.permission.allow"),
+                identifier: "notificationSettings.allowButton",
+                hint: Text("notificationSettings.permission.ask.message"),
+                action: viewModel.askPermission
+            )
+            .disabled(viewModel.isAsking)
         case .denied:
-            VStack(alignment: .leading, spacing: Spacing.row) {
-                InlineNotice(
-                    style: .warning, title: "notificationSettings.permission.denied.title",
-                    message: "notificationSettings.permission.denied.message"
-                )
-                .accessibilityIdentifier("notificationSettings.deniedNotice")
-                Button(action: viewModel.openSettings) { Text("notificationSettings.permission.openSettings") }
-                    .buttonStyle(.belloSecondary)
-                    .accessibilityIdentifier("notificationSettings.openSettingsButton")
-            }
+            ActionLine(
+                text: Text("notificationSettings.permission.denied.title"), tone: .attention,
+                actionTitle: Text("notificationSettings.permission.openSettings"),
+                identifier: "notificationSettings.openSettingsButton",
+                hint: Text("notificationSettings.permission.denied.message"),
+                action: viewModel.openSettings
+            )
         case .granted:
             EmptyView()
         }

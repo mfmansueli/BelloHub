@@ -169,7 +169,7 @@ Taps from Home / appointment / client: 2.
 | Readiness: Store location row (69) | Workplace | yes | 🔧 8577195, w5-left | Optional now; "Optional" chip while not set |
 | Readiness: Offered services row (98-121) | none | no | 🔧 1a7e010 | Opens Services; new "Your hours" row opens Availability (says "Suggested hours" for the starter week) |
 | Readiness: hours | 6.5 Availability | yes | 🔧 1a7e010, w5-left | The "Your hours" row says "Suggested hours" for the unconfirmed starter week, with a "Check" chip; it does not block going online (BS-18, SET-03) |
-| Readiness section title | none | yes | 🔧 w5-left | "Before going online" (was "Requirements to go online", which made the place and hours read as blockers; owner 2026-11-28). The link and services rows say "Required" while missing; the notice says "Add the required items to go online", then "Ready to go online" |
+| Readiness section title | none | yes | 🔧 w5-left | "Before going online" (was "Requirements to go online", which made the place and hours read as blockers; owner 2026-11-28). The link and services rows say "Required" while missing; no notice repeats it (D125); once complete a status line says "Ready to go online" |
 | Accepting bookings toggle (153-164) | PauseSheet | yes | ✅ | |
 | Pause details: return date, clear, choose date, Open bookings again (206-256) | publish | yes | ✅ | |
 | Confirm new clients first (166) | approvals in Inbox | yes | ✅ | |

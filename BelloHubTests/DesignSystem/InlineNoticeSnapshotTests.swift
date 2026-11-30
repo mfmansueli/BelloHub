@@ -7,7 +7,7 @@
 import SwiftUI
 import Testing
 
-/// `InlineNotice` in every snapshot cell (`ComponentSnapshot`), in its three styles and its compact size, with the
+/// `InlineNotice` in every snapshot cell (`ComponentSnapshot`), in its three styles (one size since D125), with the
 /// longest title and message the app gives it.
 @MainActor
 @Suite("InlineNotice snapshots")
@@ -29,9 +29,6 @@ struct InlineNoticeSnapshotTests {
             }
             .state("warning, title only") { context in
                 InlineNotice(style: .warning, title: Text(verbatim: context.string("appointmentEdit.overlap")))
-            }
-            .state("compact") { _ in
-                InlineNotice(style: .info, title: "paywall.reassurance", isCompact: true)
             }
             .sweep()
     }

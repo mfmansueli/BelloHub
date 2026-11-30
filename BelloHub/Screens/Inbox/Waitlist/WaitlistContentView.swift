@@ -80,8 +80,10 @@ struct WaitlistContentView: View {
         if viewModel.isLoading {
             ListLoadingView(rows: 3).accessibilityIdentifier("waitlist.loading")
         } else if board.isEmpty {
+            // D125: the list may only be stale and a pull retries it, so a line in the failure tone, not a card.
             if let message = viewModel.syncErrorMessage {
-                ErrorNotice(message: message).accessibilityIdentifier("waitlist.syncError")
+                StatusLine(text: Text(verbatim: message), icon: .alert, tone: .attention)
+                    .accessibilityIdentifier("waitlist.syncError")
             }
             EmptyState(icon: .clock, title: "waitlist.empty.title", message: "waitlist.empty.message")
                 .accessibilityIdentifier("waitlist.empty")
@@ -89,7 +91,7 @@ struct WaitlistContentView: View {
             if let open = board.openTime { hero(open) }
             if board.openTimes.count > 1 { moreTimes(Array(board.openTimes.dropFirst())) }
             if viewModel.isTimeTaken {
-                InlineNotice(style: .warning, title: "waitlist.slotTaken").accessibilityIdentifier("waitlist.slotTaken")
+                StatusLine(text: Text("waitlist.slotTaken"), icon: .info).accessibilityIdentifier("waitlist.slotTaken")
             }
             if !board.forThatDay.isEmpty {
                 SectionHeader(title: "waitlist.section.thatDay")

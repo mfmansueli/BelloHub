@@ -46,8 +46,6 @@ struct NoShowPolicyView: View {
                     ErrorNotice(message: message, actionTitle: "bookingSetup.dismiss", action: viewModel.dismissError)
                         .accessibilityIdentifier("noShowPolicy.saveError")
                 }
-                InlineNotice(style: .info, title: "policy.fromBooking.note")
-                    .accessibilityIdentifier("noShowPolicy.fromBookingNote")
                 protection
                 if viewModel.policy.isOn {
                     limit
@@ -56,10 +54,13 @@ struct NoShowPolicyView: View {
                     action
                     messages
                 } else {
-                    InlineNotice(style: .info, title: "noShowPolicy.off.note")
+                    StatusLine(text: Text("noShowPolicy.off.note"), icon: .info)
                         .accessibilityIdentifier("noShowPolicy.offNote")
                 }
                 if let line = viewModel.ruleLine { whatClientsRead(line) }
+                // An explanation, next to the footer that explains the rest (D125: a status line, no box).
+                StatusLine(text: Text("policy.fromBooking.note"), icon: .info)
+                    .accessibilityIdentifier("noShowPolicy.fromBookingNote")
                 FooterNote(text: "noShowPolicy.footer", icon: .lock)
             }
             .padding(.horizontal, Spacing.gutter)

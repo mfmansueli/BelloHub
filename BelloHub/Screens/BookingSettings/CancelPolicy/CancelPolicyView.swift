@@ -42,8 +42,6 @@ struct CancelPolicyView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.section) {
-                InlineNotice(style: .info, title: "policy.fromBooking.note")
-                    .accessibilityIdentifier("cancelPolicy.fromBookingNote")
                 if let message = viewModel.errorMessage {
                     ErrorNotice(message: message, actionTitle: "bookingSetup.dismiss", action: viewModel.dismissError)
                         .accessibilityIdentifier("cancelPolicy.saveError")
@@ -55,6 +53,9 @@ struct CancelPolicyView: View {
                 lateArrivals
                 whatClientsRead
                 related
+                // An explanation, next to the footer that explains the rest (D125: a status line, no box).
+                StatusLine(text: Text("policy.fromBooking.note"), icon: .info)
+                    .accessibilityIdentifier("cancelPolicy.fromBookingNote")
                 FooterNote(text: "cancelPolicy.footer", icon: .lock)
             }
             .padding(.horizontal, Spacing.gutter)

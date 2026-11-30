@@ -53,10 +53,7 @@ struct PlanLayoutTests {
         #expect(PlanLayout.showsSameFeaturesLine(.compact))
         #expect(!PlanLayout.showsSameFeaturesLine(.tight))
         #expect(PlanLayout.showsPaywallMessage(.compact))
-        #expect(!PlanLayout.showsPaywallMessage(.tight))
-        #expect(!PlanLayout.usesCompactNotice(.regular))
-        #expect(PlanLayout.usesCompactNotice(.tight))
-    }
+        #expect(!PlanLayout.showsPaywallMessage(.tight))    }
 
     @Test("The eyebrow shows at full size, never when the title already is the plan's name")
     func eyebrow() {

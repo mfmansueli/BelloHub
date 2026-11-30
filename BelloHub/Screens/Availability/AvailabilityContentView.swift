@@ -92,24 +92,41 @@ struct AvailabilityContentView: View {
                 .listRowSeparator(.hidden)
                 // A little inset: at none the first letter of a wrapped line is clipped by the list's edge.
                 .listRowInsets(EdgeInsets(top: 0, leading: Spacing.sm, bottom: Spacing.sm, trailing: Spacing.sm))
-            if viewModel.isStarter && viewModel.hasLoaded && viewModel.errorMessage == nil {
-                InlineNotice(style: .info, title: "availability.starter.title", message: "availability.starter.message")
-                    .accessibilityIdentifier("availability.starterNotice")
-                    .listRowBackground(Color.clear)
-                    .listRowInsets(EdgeInsets())
+            // One slot, the most serious first (D125): the others fold into the stack's "N notices" line.
+            let notices = AvailabilityNotices.ordered(
+                hasSaveError: viewModel.saveErrorMessage != nil, hasLoadError: viewModel.errorMessage != nil,
+                isStarter: viewModel.isStarter && viewModel.hasLoaded
+            )
+            if !notices.isEmpty {
+                NoticeStack(notices: notices, identifier: "availability.notices") { notice in
+                    noticeRow(notice)
+                }
+                .listRowBackground(Color.clear)
+                .listRowInsets(EdgeInsets())
             }
-            if let message = viewModel.errorMessage {
-                ErrorNotice(message: message, actionTitle: "bookingSetup.retry", action: viewModel.load)
-                    .accessibilityIdentifier("availability.error")
-                    .listRowBackground(Color.clear)
-                    .listRowInsets(EdgeInsets())
-            }
+        }
+    }
+
+    @ViewBuilder
+    private func noticeRow(_ notice: AvailabilityNotice) -> some View {
+        switch notice {
+        case .saveError:
             if let message = viewModel.saveErrorMessage {
                 ErrorNotice(message: message, actionTitle: "bookingSetup.dismiss", action: viewModel.dismissSaveError)
                     .accessibilityIdentifier("availability.saveError")
-                    .listRowBackground(Color.clear)
-                    .listRowInsets(EdgeInsets())
             }
+        case .loadError:
+            if let message = viewModel.errorMessage {
+                ErrorNotice(message: message, actionTitle: "bookingSetup.retry", action: viewModel.load)
+                    .accessibilityIdentifier("availability.error")
+            }
+        case .starter:
+            StatusLine(
+                title: Text("availability.starter.title"), text: Text("availability.starter.message"), icon: .info
+            )
+            // The intro's inset, so the line's icon starts where the sentence above it does.
+            .padding(.horizontal, Spacing.sm)
+            .accessibilityIdentifier("availability.starterNotice")
         }
     }
 

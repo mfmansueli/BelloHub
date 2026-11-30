@@ -41,9 +41,9 @@ struct PlanLegalSection: View {
                     privacy
                 }
             }
+            // A link that failed to open is the same card as every other failure (D125), not a bare coral line.
             if let errorMessage {
-                Text(verbatim: errorMessage).font(Typography.footnote).foregroundStyle(Palette.coralText)
-                    .multilineTextAlignment(.center)
+                ErrorNotice(message: errorMessage)
                     .accessibilityIdentifier("plan.legal.error")
             }
         }

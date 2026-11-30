@@ -13,6 +13,8 @@ import Observation
 final class PrivacyViewModel {
     private(set) var openedNotice: LegalNoticeText?
     private(set) var legalErrorMessage: String?
+    /// The legal text that did not open, so the notice's Try again opens the same one (D125: an action line).
+    private(set) var failedLegalNotice: LegalNotice?
     private(set) var lockEnabled: Bool
     private(set) var graceSeconds: Int
 
@@ -63,11 +65,18 @@ final class PrivacyViewModel {
         do {
             openedNotice = try legal.latest(notice, localization: localization)
             legalErrorMessage = nil
+            failedLegalNotice = nil
         } catch {
+            failedLegalNotice = notice
             legalErrorMessage = String(interface: LocalizedStringResource(
                 "privacy.legal.error", defaultValue: "This text could not be opened right now."
             ))
         }
+    }
+
+    /// Opens again the legal text that did not open.
+    func retryLegal() {
+        if let failedLegalNotice { open(failedLegalNotice) }
     }
 
     func closeNotice() {

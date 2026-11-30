@@ -78,15 +78,16 @@ struct FollowUpsContentView: View {
         // the filter is a different list, so it does not animate (the filter is the context).
         return VStack(alignment: .leading, spacing: Spacing.row) {
             filters(queue)
+            // A row may be stale and nothing is blocked: an action line with Try again (D125).
             if viewModel.refreshFailed {
-                ErrorNotice(
-                    message: String(interface: LocalizedStringResource(
+                ActionLine(
+                    text: Text(verbatim: String(interface: LocalizedStringResource(
                         "followUpQueue.error.refresh",
                         defaultValue: "Some chats you opened couldn't be read, so a row may be out of date."
-                    )),
-                    actionTitle: "clientProfile.error.retry", action: viewModel.chatsChanged
+                    ))),
+                    tone: .attention, actionTitle: Text("clientProfile.error.retry"),
+                    identifier: "followUps.refreshError", action: viewModel.chatsChanged
                 )
-                .accessibilityIdentifier("followUps.refreshError")
             }
             if rows.isEmpty {
                 Text("followUpQueue.filterEmpty")

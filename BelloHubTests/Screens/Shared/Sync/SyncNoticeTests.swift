@@ -38,4 +38,11 @@ struct SyncNoticeTests {
         #expect(SyncNotice.make(queueWaitingOn: nil, pendingCount: 0, publish: .error(.rejected, wasOnline: false))
             == nil, "a page that never went online has its own screen")
     }
+
+    @Test("Offline and waiting are status lines; the page out of date asks her to look (D125)")
+    func levels() {
+        #expect(SyncNotice.offline.level == .status)
+        #expect(SyncNotice.waiting.level == .status)
+        #expect(SyncNotice.pageOutOfDate.level == .action)
+    }
 }

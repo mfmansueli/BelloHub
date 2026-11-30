@@ -29,7 +29,8 @@ struct ProfessionEditView: View {
                     .foregroundStyle(Palette.ink2)
                     .fixedSize(horizontal: false, vertical: true)
                 if let message = viewModel.errorMessage {
-                    InlineNotice(style: .warning, title: LocalizedStringKey(message))
+                    // A runtime message is text, never a key (D125: the save-error card).
+                    ErrorNotice(message: message)
                         .accessibilityIdentifier("profession.error")
                 }
                 ProfessionChoiceGrid(

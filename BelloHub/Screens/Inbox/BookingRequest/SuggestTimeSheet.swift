@@ -77,8 +77,10 @@ struct SuggestTimeSheet: View {
 
     @ViewBuilder
     private var sent: some View {
-        InlineNotice(
-            style: .info, title: "bookingRequest.suggest.held.title", message: "bookingRequest.suggest.held.message"
+        // D125: a confirmation with the share button under it, so a status line, not a card.
+        StatusLine(
+            title: Text("bookingRequest.suggest.held.title"), text: Text("bookingRequest.suggest.held.message"),
+            icon: .check
         )
         .accessibilityIdentifier("bookingRequest.suggest.held")
         if let url = viewModel.suggestionURL {

@@ -5,8 +5,9 @@
 
 import XCTest
 
-/// tz-mismatch-notice: the business is in São Paulo (the seed) and the iPhone somewhere else (`TZ`). Home says so with
-/// a card, Calendar with a quiet row, and nothing changes until she taps.
+/// tz-mismatch-notice: the business is in São Paulo (the seed) and the iPhone somewhere else (`TZ`). Home and Calendar
+/// say so with one quiet row whose menu holds the choices (D125), and nothing changes until she taps. (Whether the
+/// region note applies is `TimeZoneNoticeViewModelTests`'; in the menu it is a section title.)
 @MainActor
 final class TimeZoneNoticeUITests: XCTestCase {
     override func setUp() async throws {
@@ -14,14 +15,16 @@ final class TimeZoneNoticeUITests: XCTestCase {
     }
 
     func testHomeNamesBothZonesAndUsesTheIPhoneZone() {
-        let app = XCUIApplication.launchedWithPhoneZone("Europe/Rome")
-        let message = app.element("home.timeZoneNotice.message")
+        let app = XCUIApplication.launchedWithPhoneZone("Europe/Rome", locale: "en")
+        let message = app.element("home.timeZoneNotice")
         XCTAssertTrue(message.waitToExist(timeout: 10), "no time-zone notice on Home")
         XCTAssertTrue(message.label.contains("Rome"), "VoiceOver hears the iPhone's zone: \(message.label)")
         XCTAssertTrue(message.label.contains("São Paulo"), "VoiceOver hears the business zone: \(message.label)")
-        XCTAssertTrue(app.element("home.timeZoneNotice.regionNote").exists, "Rome is in another region than Brazil")
 
-        app.tapButton("home.timeZoneNotice.usePhone")
+        message.tap()
+        let usePhone = app.menuItem("home.timeZoneNotice.usePhone", englishLabel: "Use my iPhone's time zone")
+        XCTAssertTrue(usePhone.waitToExist(timeout: 5), "the choices did not open")
+        usePhone.tap()
 
         XCTAssertTrue(message.waitToVanish(timeout: 10), "the notice stays after the zone changed")
         app.openCalendarTab()
@@ -29,14 +32,14 @@ final class TimeZoneNoticeUITests: XCTestCase {
     }
 
     func testKeepItHidesTheNoticeOnHomeAndCalendar() {
-        let app = XCUIApplication.launchedWithPhoneZone("Asia/Tokyo")
-        let notice = app.element("home.timeZoneNotice.message")
+        let app = XCUIApplication.launchedWithPhoneZone("Asia/Tokyo", locale: "en")
+        let notice = app.element("home.timeZoneNotice")
         XCTAssertTrue(notice.waitToExist(timeout: 10), "no time-zone notice on Home")
-        XCTAssertFalse(
-            app.element("home.timeZoneNotice.regionNote").exists, "Tokyo belongs to no preset: no region note"
-        )
 
-        app.tapButton("home.timeZoneNotice.keep")
+        notice.tap()
+        let keep = app.menuItem("home.timeZoneNotice.keep", englishLabel: "Keep it")
+        XCTAssertTrue(keep.waitToExist(timeout: 5), "the choices did not open")
+        keep.tap()
 
         XCTAssertTrue(notice.waitToVanish(timeout: 10), "Keep it did not hide the notice")
         app.openCalendarTab()

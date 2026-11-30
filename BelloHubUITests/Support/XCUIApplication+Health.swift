@@ -60,6 +60,21 @@ extension XCUIApplication {
         )
     }
 
+    /// Picks a consent kind in the record sheet's kind row (a native inline menu since D108, no longer chips), by its
+    /// English title: the tests that use it run in English.
+    @MainActor
+    func chooseConsentKind(_ englishTitle: String, file: StaticString = #filePath, line: UInt = #line) {
+        dismissKeyboard()
+        let item = menuItem("consent.kind.\(englishTitle)", englishLabel: englishTitle)
+        for _ in 0..<3 {
+            if !item.exists { tapButton("consent.kindPicker", file: file, line: line) }
+            guard item.waitToBeHittable(timeout: 5) else { continue }
+            item.tap()
+            if item.waitToVanish(timeout: 5) { return }
+        }
+        XCTFail("the kind \(englishTitle) could not be chosen", file: file, line: line)
+    }
+
     /// Taps a row that opens a sheet and waits for `expected`, tapping again if the first tap was lost to a scroll.
     @MainActor
     func tapRow(

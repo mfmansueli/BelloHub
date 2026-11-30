@@ -5,15 +5,14 @@
 
 import SwiftUI
 
-/// Owns the notice's ViewModel and wires its actions: the card's buttons on Home, and on Calendar a row that opens the
-/// same three choices in a native menu, so the row stays one quiet line. Nothing changes without her
-/// tap. "Language and region" opens that screen in the More tab.
+/// Owns the notice's ViewModel and wires its actions: on Home and on Calendar one quiet row that opens the three
+/// choices in a native menu (D125: Home's card with three buttons became the same row, one notice that waits for her,
+/// not a box above her day). Nothing changes without her tap. "Language and region" opens that screen in the More tab.
 struct TimeZoneNoticeContent: View {
-    enum Placement {
-        /// Home: the full card with its buttons.
-        case card
-        /// Calendar: one line; the choices open in a dialog.
-        case row
+    /// Where the row sits; it names the identifiers (`home.timeZoneNotice`, `calendar.timeZoneNotice`).
+    enum Placement: String {
+        case home
+        case calendar
     }
 
     @State private var viewModel: TimeZoneNoticeViewModel
@@ -43,32 +42,18 @@ struct TimeZoneNoticeContent: View {
 
     // MARK: - Placements
 
-    @ViewBuilder
     private func notice(_ mismatch: TimeZoneMismatch) -> some View {
         let text = TimeZoneNoticeText(mismatch: mismatch, formatters: formatters, now: now)
-        let regionNote = viewModel.showsRegionNote(for: mismatch)
-        switch placement {
-        case .card:
-            TimeZoneNoticeCard(
-                text: text, showsRegionNote: regionNote, isSaving: viewModel.isSaving,
-                errorMessage: viewModel.errorMessage,
-                onUsePhoneZone: { viewModel.usePhoneZone(mismatch) },
-                onKeep: { keep(mismatch) },
-                onLanguageRegion: openLanguageRegion
-            )
-        case .row:
-            VStack(alignment: .leading, spacing: Spacing.sm) {
-                choicesMenu(mismatch, text: text, showsRegionNote: regionNote)
-                if let message = viewModel.errorMessage {
-                    ErrorNotice(message: message)
-                        .padding(.horizontal, Spacing.gutter)
-                        .accessibilityIdentifier("calendar.timeZoneNotice.error")
-                }
+        return VStack(alignment: .leading, spacing: Spacing.sm) {
+            choicesMenu(mismatch, text: text, showsRegionNote: viewModel.showsRegionNote(for: mismatch))
+            if let message = viewModel.errorMessage {
+                ErrorNotice(message: message)
+                    .accessibilityIdentifier(id("error"))
             }
         }
     }
 
-    /// The row opens a native menu with the same choices as the card. The menu's section titles carry the difference
+    /// The row opens a native menu with the three choices. The menu's section titles carry the difference
     /// and, when it applies, the region note, so the row itself stays one quiet line.
     private func choicesMenu(
         _ mismatch: TimeZoneMismatch, text: TimeZoneNoticeText, showsRegionNote: Bool
@@ -76,15 +61,15 @@ struct TimeZoneNoticeContent: View {
         Menu {
             Section {
                 Button { viewModel.usePhoneZone(mismatch) } label: { Text("timeZoneNotice.usePhone") }
-                    .accessibilityIdentifier("calendar.timeZoneNotice.usePhone")
+                    .accessibilityIdentifier(id("usePhone"))
                 Button { keep(mismatch) } label: { Text("timeZoneNotice.keep") }
-                    .accessibilityIdentifier("calendar.timeZoneNotice.keep")
+                    .accessibilityIdentifier(id("keep"))
             } header: {
                 Text(text.difference.localized(in: locale))
             }
             Section {
                 Button { openLanguageRegion() } label: { Text("timeZoneNotice.languageRegion") }
-                    .accessibilityIdentifier("calendar.timeZoneNotice.languageRegion")
+                    .accessibilityIdentifier(id("languageRegion"))
             } header: {
                 if showsRegionNote { Text("timeZoneNotice.regionNote") }
             }
@@ -94,10 +79,14 @@ struct TimeZoneNoticeContent: View {
         .buttonStyle(.plain)
         .disabled(viewModel.isSaving)
         .accessibilityHint(Text("timeZoneNotice.row.hint"))
-        .accessibilityIdentifier("calendar.timeZoneNotice")
+        .accessibilityIdentifier(id(nil))
     }
 
     // MARK: - Private
+
+    private func id(_ element: String?) -> String {
+        ["\(placement.rawValue).timeZoneNotice", element].compactMap(\.self).joined(separator: ".")
+    }
 
     /// A short crossfade as the notice leaves (kept under Reduce Motion, none in UI tests: `MotionPolicy`).
     private func keep(_ mismatch: TimeZoneMismatch) {

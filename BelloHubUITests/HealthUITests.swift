@@ -28,7 +28,7 @@ final class HealthUITests: XCTestCase {
 
         // The record sheet opens on the health-form kind, signed today.
         XCTAssertTrue(app.buttons["consent.saveButton"].waitToExist(timeout: 15))
-        XCTAssertTrue(app.buttons["consent.kind.healthForm"].isSelected, app.saveScreenshot(named: "health-form"))
+        assertKind(app, is: "Health form")
         XCTAssertEqual(app.switches["consent.signedToggle"].value as? String, "1", "starts signed")
         app.typeIntoField("Anamnesis, paper form", identifier: "consent.labelField")
         app.dismissKeyboard()
@@ -49,11 +49,11 @@ final class HealthUITests: XCTestCase {
         XCTAssertFalse(app.buttons["patch.saveButton"].isEnabled, "a patch test needs a product")
         app.typeIntoField("Calming serum", identifier: "patch.productField")
         app.typeIntoField("Inner arm", identifier: "patch.areaField")
-        app.selectChip("patch.hours.48")
+        app.dismissKeyboard()
+        app.chooseSegment("patch.hoursPicker", index: 1) // 48 h
         // No result is chosen for her (CLI-05): the sheet waits for the one she saw.
         XCTAssertTrue(app.element("patch.result.choose").exists)
         XCTAssertFalse(app.buttons["patch.saveButton"].isEnabled, "a patch test needs the result she saw")
-        app.dismissKeyboard()
         // The result is the shared segmented choice (SEG-1): option 1 is "Mild reaction" in every language.
         app.chooseSegment("patch.resultPicker", index: 1)
         XCTAssertTrue(app.buttons["patch.saveButton"].isEnabled)
@@ -70,9 +70,9 @@ final class HealthUITests: XCTestCase {
         app.scrollUntilHittable(patch)
         patch.tap()
         XCTAssertTrue(app.buttons["patch.saveButton"].waitToExist(timeout: 15))
-        XCTAssertTrue(app.buttons["patch.result.mildReaction"].isSelected, "it opens with what she saved")
+        assertResultSegment(app, is: 1) // it opens with what she saved: mild reaction
         XCTAssertFalse(app.buttons["patch.saveButton"].isEnabled, "nothing changed yet")
-        app.selectChip("patch.result.noReaction")
+        app.chooseSegment("patch.resultPicker", index: 0) // no reaction
         app.tapButton("patch.saveButton")
         // The row was already there with the old result: wait for its label, not for the row (QA-04a: the label was
         // read a moment before it changed).
@@ -114,7 +114,7 @@ final class HealthUITests: XCTestCase {
         XCTAssertTrue(app.buttons["consent.saveButton"].waitToExist(timeout: 15))
         XCTAssertTrue(app.buttons["consent.saveButton"].isEnabled, "the kind alone names a record")
         XCTAssertEqual(app.textViews.matching(identifier: "consent.text").count, 0, "no consent text (D55)")
-        app.selectChip("consent.kind.photos")
+        app.chooseConsentKind("Photo consent")
         app.typeIntoField("Photos, paper form", identifier: "consent.labelField")
         app.dismissKeyboard()
         XCTAssertEqual(app.switches["consent.signedToggle"].value as? String, "1", "starts signed")
@@ -140,5 +140,30 @@ final class HealthUITests: XCTestCase {
                       edited.label)
         let rows = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'health.consent.'"))
         XCTAssertEqual(rows.count, 1, "editing updates the same record")
+    }
+
+    // MARK: - Helpers
+
+    /// The kind row (a native menu, D108) names the chosen kind in its label or value.
+    private func assertKind(
+        _ app: XCUIApplication, is englishTitle: String, file: StaticString = #filePath, line: UInt = #line
+    ) {
+        let kind = app.buttons["consent.kindPicker"]
+        XCTAssertTrue(
+            "\(kind.label) \(kind.value as? String ?? "")".contains(englishTitle),
+            app.saveScreenshot(named: "consent-kind"), file: file, line: line
+        )
+    }
+
+    /// The result segment that is on, when the choice shows as segments (the grid and the menu forms say it in their
+    /// value, which the saved row's label checks instead).
+    private func assertResultSegment(
+        _ app: XCUIApplication, is index: Int, file: StaticString = #filePath, line: UInt = #line
+    ) {
+        guard app.segmentedChoiceForm("patch.resultPicker") == .segments else { return }
+        XCTAssertTrue(
+            app.segmentedControls["patch.resultPicker"].buttons.element(boundBy: index).isSelected,
+            "result \(index) is not on", file: file, line: line
+        )
     }
 }
