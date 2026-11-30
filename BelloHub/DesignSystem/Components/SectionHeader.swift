@@ -38,18 +38,26 @@ struct SectionHeader: View {
 
     var body: some View {
         LabelValueLayout {
-            title
-                .font(Typography.section)
-                .foregroundStyle(Palette.ink)
-                .textCase(nil)
-                .multilineTextAlignment(.leading)
-                .fixedSize(horizontal: false, vertical: true)
-                .accessibilityAddTraits(.isHeader)
-                .accessibilityIdentifier(identifier ?? "")
+            // Only a given identifier: an empty one would hide what a caller sets on the whole header.
+            if let identifier {
+                styledTitle.accessibilityIdentifier(identifier)
+            } else {
+                styledTitle
+            }
             end
         }
         .padding(.top, placement == .page ? Spacing.section : 0)
         .padding(.bottom, placement == .page ? Spacing.row : 0)
+    }
+
+    private var styledTitle: some View {
+        title
+            .font(Typography.section)
+            .foregroundStyle(Palette.ink)
+            .textCase(nil)
+            .multilineTextAlignment(.leading)
+            .fixedSize(horizontal: false, vertical: true)
+            .accessibilityAddTraits(.isHeader)
     }
 
     @ViewBuilder
