@@ -71,9 +71,6 @@ struct PatchTestSheet: View {
 
     // MARK: - Parts
 
-    /// A key, not a String: a ternary of literals would be a String and show the key itself.
-    private var saveTitle: LocalizedStringKey { viewModel.isEditing ? "patch.saveChanges" : "patch.save" }
-
     /// Three fixed watch times: a segmented control (D108 rule 3).
     private var hoursPicker: some View {
         SegmentedChoiceRow(
@@ -119,14 +116,13 @@ struct PatchTestSheet: View {
 
     private var saveBar: some View {
         VStack(spacing: Spacing.sm) {
+            // Level 3 (D125): a save that failed sits on a card next to the button that failed.
             if let message = viewModel.errorMessage {
-                Text(verbatim: message)
-                    .font(Typography.footnote)
-                    .foregroundStyle(Palette.coralText)
+                ErrorNotice(message: message)
                     .accessibilityAddTraits(.updatesFrequently)
                     .accessibilityIdentifier("patch.error")
             }
-            Button { viewModel.save() } label: { Text(saveTitle) }
+            Button { viewModel.save() } label: { Text("health.save") }
             .buttonStyle(.belloPrimary)
             .buttonLoading(viewModel.isSaving)
             // `canSave` is false while saving too: the spinner says it works, not a greyed-out button.

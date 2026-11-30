@@ -1021,6 +1021,22 @@
    "Foto pribadi: hanya kamu yang melihatnya. Tidak pernah masuk ke rol kamera.",
    "निजी फ़ोटो: सिर्फ़ आप देखते हैं। ये कभी कैमरा रोल में नहीं जातीं।",
    "الصور الخاصة: لا يراها سواك. ولا تُحفظ أبدًا في ألبوم الكاميرا."
+  ],
+  [
+   "health.save",
+   "Footer button of the patch test and consent sheets (one word, words table: Salvar, not \"Salvar alterações\" / \"Salvar consentimento\"). Same word as clientRecord.fillField.save.",
+   "Save",
+   "Salvar",
+   "Guardar",
+   "Guardar",
+   "Guardar",
+   "Salva",
+   "Enregistrer",
+   "Speichern",
+   "Kaydet",
+   "Simpan",
+   "सहेजें",
+   "حفظ"
   ]
  ]
 }
