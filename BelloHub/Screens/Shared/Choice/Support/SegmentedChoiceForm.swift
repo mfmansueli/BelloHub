@@ -39,6 +39,25 @@ enum SegmentedChoiceForm: Hashable {
         DynamicTypeSize.allCases.filter { $0 <= size }.reversed()
     }
 
+    /// One try of the one row: its words at `textSize` at most, on one line or wrapping between whole words.
+    struct RowTry: Hashable {
+        let textSize: DynamicTypeSize
+        let wrapsBetweenWords: Bool
+        /// The fallback shown when nothing fits; set apart so every try keeps its own identity (`ViewThatFits` stops
+        /// the app on two children with one id).
+        var isLastResort = false
+    }
+
+    /// The tries of the one row, in order: one line at each size from hers down, then wrapping between whole words at
+    /// each size (an option of several words, "Fachperson im Gesundheitswesen"), and last one line at the smallest
+    /// size, where a word too long shrinks a little.
+    static func rowTries(upTo size: DynamicTypeSize) -> [RowTry] {
+        let sizes = textSizes(upTo: size)
+        return sizes.map { RowTry(textSize: $0, wrapsBetweenWords: false) }
+            + sizes.map { RowTry(textSize: $0, wrapsBetweenWords: true) }
+            + [RowTry(textSize: .xSmall, wrapsBetweenWords: false, isLastResort: true)]
+    }
+
     /// The grid's column count; nil for the other forms.
     var gridColumns: Int? {
         guard case let .grid(columns, _) = self else { return nil }

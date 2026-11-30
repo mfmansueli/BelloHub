@@ -70,14 +70,10 @@ struct SegmentedChoiceRow<Value: Hashable>: View {
         ViewThatFits(in: .horizontal) {
             if forms.contains(.segments) { segmented }
             if let oneRow {
-                let sizes = SegmentedChoiceForm.textSizes(upTo: dynamicTypeSize)
-                ForEach(sizes, id: \.self) { size in
-                    grid(oneRow, textSize: size, wraps: false)
+                // One `ForEach` with one id per try: two children with one id stop the app inside `ViewThatFits`.
+                ForEach(SegmentedChoiceForm.rowTries(upTo: dynamicTypeSize), id: \.self) { attempt in
+                    grid(oneRow, textSize: attempt.textSize, wraps: attempt.wrapsBetweenWords)
                 }
-                ForEach(sizes, id: \.self) { size in
-                    grid(oneRow, textSize: size, wraps: true)
-                }
-                grid(oneRow, textSize: .xSmall, wraps: false)
             }
             if forms.contains(.menu) { menu }
         }

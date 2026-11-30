@@ -40,6 +40,16 @@ struct SegmentedChoiceFormTests {
         #expect(SegmentedChoiceForm.textSizes(upTo: .xSmall) == [.xSmall])
     }
 
+    @Test("The row's tries: one line at every size, then wrapping between words, then the last resort, each unique")
+    func rowTries() {
+        let tries = SegmentedChoiceForm.rowTries(upTo: .large)
+        let sizes = SegmentedChoiceForm.textSizes(upTo: .large)
+        #expect(tries.count == 2 * sizes.count + 1)
+        #expect(Set(tries).count == tries.count, "ViewThatFits needs one id per child")
+        #expect(tries.prefix(sizes.count).allSatisfy { !$0.wrapsBetweenWords })
+        #expect(tries.last == .init(textSize: .xSmall, wrapsBetweenWords: false, isLastResort: true))
+    }
+
     @Test("The grid's container names its shape for the UI tests")
     func gridTag() {
         #expect(SegmentedChoiceForm.grid(columns: 4, rows: 1).gridTag == "grid.4x1")
