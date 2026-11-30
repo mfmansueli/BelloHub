@@ -104,6 +104,7 @@ const ERROR_KEYS: Readonly<Record<ApiErrorCode, string>> = {
   notAllowed: 'err.notAllowed',
   tooLarge: 'err.tooLarge',
   keyMismatch: 'err.generic',
+  alreadyAnswered: 'err.generic',
   unavailable: 'err.unavailable',
   network: 'err.network',
   timeout: 'err.timeout',

@@ -399,12 +399,52 @@ export interface WirePortal {
   readonly expiresAt: string;
 }
 
+/** The question kinds of her own form (FORMS-A, forms-link-contract.md section 4). */
+export type PublicFormQuestionKind = 'text' | 'single' | 'multiple' | 'number' | 'yesNo';
+
+/**
+ * Her own form as published for one link (`PublicFormWire`, the Swift `PublicForm` JSON). The server validates it
+ * strictly: no values, indicators, ranges or results ever travel, so the page has nothing to score with.
+ */
+export interface PublicForm {
+  readonly formID: string;
+  readonly version: number;
+  readonly title: string;
+  readonly details: string;
+  readonly questions: readonly {
+    readonly id: string;
+    readonly text: string;
+    readonly kind: PublicFormQuestionKind;
+    readonly isRequired: boolean;
+    /** Empty for text and number; yes/no carries the two fixed ids with empty text. */
+    readonly options: readonly { readonly id: string; readonly text: string }[];
+  }[];
+}
+
+export type PublicFormQuestion = PublicForm['questions'][number];
+
+/**
+ * FORMS-B `getFormLinkContext`: one link, one client, one form version. Like `getPortal` it names her public page
+ * (`slug`) so the page loads her languages, photo and current key from it; `linkId` goes into the sealed payload.
+ */
+export interface WireFormLinkContext {
+  readonly linkId: string;
+  readonly slug: string;
+  readonly professional: { readonly displayName: string; readonly businessName?: string; readonly whatsappE164?: string };
+  readonly inboxKey: InboxKey;
+  readonly expiresAt: string;
+  readonly answered: boolean;
+  readonly content:
+    | { readonly kind: 'custom'; readonly form: PublicForm }
+    | { readonly kind: 'health'; readonly formVersion: number; readonly template: Readonly<Record<string, unknown>> };
+}
+
 /** The envelope the server stores (docs/06 section 3.3, API.md 5.15). */
 export interface SealedEnvelope {
   readonly v: 1;
   readonly suite: 'hpke-x25519-hkdf-sha256-chacha20poly1305';
   readonly keyId: string;
-  readonly kind: 'intake' | 'checkin' | 'datarequest';
+  readonly kind: 'intake' | 'checkin' | 'datarequest' | 'form';
   readonly itemId: string;
   readonly enc: string;
   readonly ct: string;
@@ -539,6 +579,19 @@ export interface FormContext {
   readonly checkIn: { readonly available: boolean; readonly serviceName?: string };
 }
 
+/** What a form link opens (FORMS-B): her own form, or her health form with no visit behind it. */
+export interface FormLinkContext {
+  readonly linkId: string;
+  readonly professional: ProfessionalLite;
+  readonly inboxKey: InboxKey;
+  readonly expiresAt: string;
+  /** The server holds an answer for this link already (one answer per link). */
+  readonly answered: boolean;
+  readonly content:
+    | { readonly kind: 'custom'; readonly form: PublicForm }
+    | { readonly kind: 'health'; readonly formVersion: string; readonly questions: readonly FormQuestion[] };
+}
+
 // MARK: - Errors
 
 /** The page's own error vocabulary; transport.ts maps the server's codes (API.md section 3) onto it. */
@@ -559,6 +612,8 @@ export type ApiErrorCode =
   | 'tooLarge'
   /** The inbox key the envelope was sealed to is not hers any more (rotated): seal again with a fresh key. */
   | 'keyMismatch'
+  /** FORMS-B: this form link already has its one answer. */
+  | 'alreadyAnswered'
   | 'unavailable'
   | 'network'
   | 'timeout'

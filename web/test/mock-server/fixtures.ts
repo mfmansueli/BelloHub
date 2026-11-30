@@ -2,7 +2,7 @@
 // touching each other's state: the slug picks the behavior (approval, pause, no-show limit, strict policy...).
 // Profiles are the `PublicProfile` of API.md section 4, exactly as the app would publish them.
 
-import type { InboxKey, PublicLocation, WireProfile } from '../../src/api/types';
+import type { InboxKey, PublicForm, PublicLocation, WireProfile } from '../../src/api/types';
 import type { PolicyValues } from '../../src/lib/policy';
 import { LOCALE_IDS } from '../../src/lib/locales';
 
@@ -40,6 +40,54 @@ export function rulesFor(policy: PolicyValues): Record<string, string> {
 }
 
 export const SEED_INBOX_LABEL = 'bellohub/mock/inbox-seed';
+
+/**
+ * FORMS-B: her own form as a form link publishes it (`PublicFormWire`), one question of every kind. Like the real one
+ * it has no values, indicators, ranges or results: the page has nothing to score with. The yes/no ids are the fixed
+ * ones, in upper case as the app writes them; the others are lower case (UUIDs in either case, contract section 4).
+ */
+export const CUSTOM_FORM: PublicForm = {
+  formID: '6f1c2d3e-4b5a-4c6d-8e7f-90a1b2c3d4e5',
+  version: 3,
+  title: 'Skin follow-up',
+  details: 'Your answers help prepare your next visit.',
+  questions: [
+    {
+      id: '0b9a8c7d-6e5f-4a3b-9c2d-1e0f2a3b4c5d',
+      text: 'How has your skin felt during the day?',
+      kind: 'single',
+      isRequired: true,
+      options: [
+        { id: '11111111-1111-4111-8111-111111111111', text: 'Tight and flaky' },
+        { id: '22222222-2222-4222-8222-222222222222', text: 'Oily by midday' },
+        { id: '33333333-3333-4333-8333-333333333333', text: 'Comfortable' },
+      ],
+    },
+    {
+      id: '1c2d3e4f-5a6b-4c7d-8e9f-0a1b2c3d4e5f',
+      text: 'Where does your skin feel driest?',
+      kind: 'multiple',
+      isRequired: false,
+      options: [
+        { id: '44444444-4444-4444-8444-444444444444', text: 'Forehead' },
+        { id: '55555555-5555-4555-8555-555555555555', text: 'Cheeks' },
+        { id: '66666666-6666-4666-8666-666666666666', text: 'Around the mouth' },
+      ],
+    },
+    {
+      id: '2d3e4f5a-6b7c-4d8e-9f0a-1b2c3d4e5f6a',
+      text: 'Did a product sting or redden your skin in the last weeks?',
+      kind: 'yesNo',
+      isRequired: true,
+      options: [
+        { id: 'F0F00000-0000-4000-8000-000000000001', text: '' },
+        { id: 'F0F00000-0000-4000-8000-000000000002', text: '' },
+      ],
+    },
+    { id: '3e4f5a6b-7c8d-4e9f-8a1b-2c3d4e5f6a7b', text: 'How many glasses of water do you drink a day?', kind: 'number', isRequired: false, options: [] },
+    { id: '4f5a6b7c-8d9e-4f0a-9b2c-3d4e5f6a7b8c', text: 'Did you start a new product? Which one?', kind: 'text', isRequired: false, options: [] },
+  ],
+};
 
 export interface Scenario {
   readonly slug: string;

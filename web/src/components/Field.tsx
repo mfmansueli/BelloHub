@@ -52,10 +52,12 @@ function describedBy(id: string, error: string | undefined, hint: string | undef
 
 interface TextFieldProps {
   readonly label: string;
+  /** Keep the label for assistive technology only: the screen's heading already asks the question. */
+  readonly labelHidden?: boolean;
   readonly value: string;
   readonly onInput: (value: string) => void;
   readonly type?: 'text' | 'email' | 'tel' | 'search';
-  readonly inputMode?: 'text' | 'email' | 'tel' | 'numeric';
+  readonly inputMode?: 'text' | 'email' | 'tel' | 'numeric' | 'decimal';
   readonly autoComplete?: string;
   readonly placeholder?: string;
   readonly optional?: boolean;
@@ -69,11 +71,11 @@ interface TextFieldProps {
   readonly dir?: 'ltr' | 'rtl' | 'auto';
 }
 
-export function TextField({ label, value, onInput, type = 'text', inputMode, autoComplete, placeholder, optional, error, hint, maxLength, sensitive = false, testId, id: given, dir }: TextFieldProps): JSX.Element {
+export function TextField({ label, labelHidden = false, value, onInput, type = 'text', inputMode, autoComplete, placeholder, optional, error, hint, maxLength, sensitive = false, testId, id: given, dir }: TextFieldProps): JSX.Element {
   const generated = useId();
   const id = given ?? generated;
   return (
-    <FieldFrame id={id} label={label} optional={optional ?? false} error={error} hint={hint}>
+    <FieldFrame id={id} label={label} labelHidden={labelHidden} optional={optional ?? false} error={error} hint={hint}>
       <input
         id={id}
         class="input"

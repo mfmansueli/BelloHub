@@ -13,13 +13,15 @@ export const SUITE_NAME = 'hpke-x25519-hkdf-sha256-chacha20poly1305' as const;
 export const ENVELOPE_VERSION = 1 as const;
 export const INFO_TEXT = 'bellohub/inbox/v1';
 
-export type PayloadKind = 'intake' | 'checkin' | 'datarequest';
+export type PayloadKind = 'intake' | 'checkin' | 'datarequest' | 'form';
 
 /** Largest plaintext per kind, after padding (docs/06 section 3.4). */
 export const PAYLOAD_LIMITS: Readonly<Record<PayloadKind, number>> = {
   intake: 256 * 1024,
   checkin: 3 * 1024 * 1024,
   datarequest: 8 * 1024,
+  // Her own form (FORMS-B): at most 50 questions of short text, no photo, so a quarter of the health form's cap.
+  form: 64 * 1024,
 };
 
 export class SealError extends Error {
@@ -101,7 +103,10 @@ export type AnswerValue = boolean | string | readonly string[];
  */
 export interface IntakePayload {
   readonly schema: 2;
+  /** Empty when the form came through a form link (FORMS-B): no visit is behind it, `linkId` is. */
   readonly bookingId: string;
+  /** The form link the answers came through; her app files them under the client it made the link for. */
+  readonly linkId?: string;
   readonly localeId: string;
   readonly formVersion: string;
   readonly answers: Readonly<Record<string, AnswerValue>>;
@@ -132,7 +137,30 @@ export interface DataRequestPayload {
   readonly submittedAt: string;
 }
 
+/** One answer to her own form: the words, the chosen option ids (one for single and yes/no), or a number. */
+export type FormAnswerValue = { readonly text: string } | { readonly choices: readonly string[] } | { readonly number: number };
+
+export interface FormAnswer {
+  readonly questionID: string;
+  readonly value: FormAnswerValue;
+}
+
+/**
+ * Kind `form` (forms-link-contract.md section 5): the answers to one version of her own form, through one form link.
+ * A question left blank has no entry. No points, values or results: the page has none and computes none.
+ */
+export interface FormAnswersPayload {
+  readonly schema: 1;
+  readonly linkId: string;
+  readonly formID: string;
+  readonly version: number;
+  readonly localeId: string;
+  readonly answers: readonly FormAnswer[];
+  readonly submittedAt: string;
+}
+
 export type SealablePayload =
   | { readonly kind: 'intake'; readonly payload: IntakePayload }
   | { readonly kind: 'checkin'; readonly payload: CheckinPayload }
-  | { readonly kind: 'datarequest'; readonly payload: DataRequestPayload };
+  | { readonly kind: 'datarequest'; readonly payload: DataRequestPayload }
+  | { readonly kind: 'form'; readonly payload: FormAnswersPayload };

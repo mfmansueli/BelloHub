@@ -1,4 +1,6 @@
-// Cl-4: the health form, sealed in her browser (docs/06 section 3, docs/10 section 5).
+// Cl-4: the health form, sealed in her browser (docs/06 section 3, docs/10 section 5). It opens from a booking's link
+// (`/m/{token}/form`) or, with no visit behind it, from a form link (`/f/{token}`, FORMS-B), which only changes where
+// the envelope goes and what the page offers after it: a form link has no appointment to go back to.
 //
 //  - The questions come from the professional's template; the answers live in this component's state only.
 //    No localStorage, sessionStorage, cookie, URL, console or error report ever sees one.
@@ -29,13 +31,14 @@ import { MessagePro } from '../../components/MessagePro';
 import { whatsAppUrl } from '../../lib/whatsapp';
 import { useI18n } from '../../i18n';
 import { ltr } from '../../lib/bidi';
+import { LinkAnswered, LinkDone } from './LinkStates';
 import { EMPTY_INTAKE, buildIntakePayload, intakeProblems, visibleQuestions, type IntakeProblem, type IntakeState } from './payload';
 import { QuestionCard } from './QuestionCard';
 
 export function IntakePage({ token }: { token: string }): JSX.Element {
   return (
     <TokenLayout load={() => api.getFormContext(token)} deps={[token]} professionalOf={(context) => context.professional}>
-      {(context) => <Intake token={token} context={context} />}
+      {(context) => <Intake context={context} target={{ token, link: 'booking' }} />}
     </TokenLayout>
   );
 }
@@ -49,8 +52,16 @@ function problemId(problem: IntakeProblem): string {
   }
 }
 
-function Intake({ token, context }: { token: string; context: FormContext }): JSX.Element {
+/** Where the sealed answers go: a booking's link, or a form link and the id sealed with them (FORMS-B). */
+export interface IntakeTarget {
+  readonly token: string;
+  readonly link: 'booking' | 'form';
+  readonly linkId?: string;
+}
+
+export function Intake({ context, target }: { context: FormContext; target: IntakeTarget }): JSX.Element {
   const { t, locale } = useI18n();
+  const token = target.token;
   const pro = context.professional;
   const [state, setState] = useState<IntakeState>(EMPTY_INTAKE);
   const [redo, setRedo] = useState(false);
@@ -59,10 +70,13 @@ function Intake({ token, context }: { token: string; context: FormContext }): JS
   const [failure, setFailure] = useState<unknown>(null);
   const [sealFailed, setSealFailed] = useState(false);
   const [done, setDone] = useState(false);
+  // FORMS-B: the link took another answer meanwhile (one per link).
+  const [answered, setAnswered] = useState(false);
   const envelope = useRef<SealedEnvelope | null>(null);
   // The key the answers are sealed to: the page's, or her new one after a rotation (WEB-09).
   const [inboxKey, setInboxKey] = useState<InboxKey | null>(context.inboxKey);
-  useDocumentTitle(done ? t('cl4.thanks') : t('cl4.title'));
+  // The form link's own end pages name the tab themselves.
+  useDocumentTitle(answered || (done && target.link === 'form') ? null : done ? t('cl4.thanks') : t('cl4.title'));
 
   const questions = context.intake.questions;
   const problems = intakeProblems(state, questions);
@@ -79,6 +93,9 @@ function Intake({ token, context }: { token: string; context: FormContext }): JS
       </Screen>
     );
   }
+
+  if (answered) return <LinkAnswered professional={pro} />;
+  if (done && target.link === 'form') return <LinkDone professional={pro} />;
 
   if (done) {
     return (
@@ -123,8 +140,9 @@ function Intake({ token, context }: { token: string; context: FormContext }): JS
     try {
       await sealAndSend({
         token,
+        ...(target.link === 'form' ? { link: 'form' as const } : {}),
         kind: 'intake',
-        payload: () => buildIntakePayload(state, { context, localeId: locale, now: new Date() }),
+        payload: () => buildIntakePayload(state, { context, localeId: locale, now: new Date(), ...(target.linkId === undefined ? {} : { linkId: target.linkId }) }),
         inboxKey,
         sealed: envelope.current,
         freshKey: () => currentInboxKey(pro.slug),
@@ -139,6 +157,7 @@ function Intake({ token, context }: { token: string; context: FormContext }): JS
     } catch (error) {
       // A seal that cannot be made, or her key changed and her page does not name the new one yet.
       if (error instanceof SealError || (error instanceof ApiError && error.code === 'keyMismatch')) setSealFailed(true);
+      else if (error instanceof ApiError && error.code === 'alreadyAnswered') setAnswered(true);
       else setFailure(error instanceof ApiError ? error : new ApiError('network'));
     } finally {
       setBusy(false);

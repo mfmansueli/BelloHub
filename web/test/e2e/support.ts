@@ -65,6 +65,8 @@ export interface StoredBookingView {
 export interface InboxItem {
   readonly slug: string;
   readonly bookingId: string;
+  /** FORMS-B: the form link the item came through (its `bookingId` is empty). */
+  readonly formLinkId?: string;
   readonly kind: string;
   readonly itemId: string;
   readonly payload: Record<string, unknown>;
@@ -117,6 +119,11 @@ export class Mock {
   /** WEB-09: she replaces her inbox key; envelopes sealed to the old one are refused from now on. Returns the new key id. */
   async rotateKey(slug: string): Promise<string> {
     return (await this.post<{ keyId: string }>('/__test/rotate-key', { slug })).keyId;
+  }
+
+  /** FORMS-B: a form link her app made for one client: her own form (`custom`) or her health form. */
+  seedFormLink(slug: string, kind: 'custom' | 'health', state: { expired?: boolean; answered?: boolean } = {}): Promise<{ token: string; linkId: string }> {
+    return this.post('/__test/seed-form-link', { slug, kind, ...state });
   }
 
   async seedExpired(slug: string): Promise<string> {
