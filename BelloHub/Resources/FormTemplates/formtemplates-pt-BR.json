@@ -1,0 +1,373 @@
+{
+  "localization": "pt-BR",
+  "status": "needs_review",
+  "rangeNames": [
+    "Pontuação baixa",
+    "Pontuação média",
+    "Pontuação alta"
+  ],
+  "templates": {
+    "skinFollowUp": {
+      "title": "Acompanhamento da pele",
+      "details": "Leva uns 2 minutos. Suas respostas ajudam a preparar o próximo atendimento.",
+      "indicators": {
+        "total": "Total"
+      },
+      "questions": {
+        "feel": {
+          "text": "Como sua pele tem ficado ao longo do dia?",
+          "options": {
+            "comfortable": "Confortável",
+            "tight": "Repuxa um pouco",
+            "flaky": "Repuxa e descama"
+          }
+        },
+        "dryAreas": {
+          "text": "Onde você sente a pele mais seca?",
+          "options": {
+            "forehead": "Testa",
+            "cheeks": "Bochechas",
+            "mouth": "Ao redor da boca",
+            "nowhere": "Em nenhum lugar"
+          }
+        },
+        "stinging": {
+          "text": "Algum produto ardeu ou deixou a pele vermelha nas últimas semanas?",
+          "options": {
+            "no": "Não",
+            "little": "Um pouco",
+            "lot": "Sim, bastante"
+          }
+        },
+        "sunscreen": {
+          "text": "Com que frequência você tem usado protetor solar?",
+          "options": {
+            "daily": "Todo dia",
+            "sometimes": "Algumas vezes por semana",
+            "rarely": "Quase nunca"
+          }
+        },
+        "newProduct": {
+          "text": "Começou a usar algum produto novo? Qual?"
+        }
+      }
+    },
+    "facialAssessment": {
+      "title": "Avaliação facial",
+      "details": "Antes da primeira sessão, para conhecer sua pele e o que você espera.",
+      "questions": {
+        "goals": {
+          "text": "O que você mais quer melhorar?",
+          "options": {
+            "spots": "Manchas",
+            "lines": "Linhas finas",
+            "oil": "Oleosidade",
+            "texture": "Textura",
+            "hydration": "Hidratação"
+          }
+        },
+        "skinType": {
+          "text": "Como você descreveria sua pele?",
+          "options": {
+            "dry": "Seca",
+            "combination": "Mista",
+            "oily": "Oleosa",
+            "unsure": "Não sei"
+          }
+        },
+        "pastProcedure": {
+          "text": "Já fez algum procedimento estético no rosto?"
+        },
+        "pastDetails": {
+          "text": "Se sim, qual e quando?"
+        }
+      }
+    },
+    "homeCare": {
+      "title": "Rotina de cuidados em casa",
+      "details": "Para entender o que você usa no dia a dia.",
+      "questions": {
+        "morning": {
+          "text": "Quais produtos você usa de manhã?"
+        },
+        "evening": {
+          "text": "E à noite?"
+        },
+        "sunscreen": {
+          "text": "Usa protetor solar?",
+          "options": {
+            "daily": "Todo dia",
+            "sometimes": "Às vezes",
+            "rarely": "Quase nunca"
+          }
+        },
+        "improve": {
+          "text": "O que você gostaria de melhorar?",
+          "options": {
+            "spots": "Manchas",
+            "oil": "Oleosidade",
+            "texture": "Textura",
+            "dryness": "Ressecamento"
+          }
+        }
+      }
+    },
+    "hairHistory": {
+      "title": "Histórico do cabelo",
+      "details": "Algumas perguntas antes do seu horário, para a gente combinar o que fazer.",
+      "questions": {
+        "chemical": {
+          "text": "Você pintou ou fez química no cabelo nos últimos 6 meses?"
+        },
+        "chemicalDetails": {
+          "text": "Se sim, o que foi feito?"
+        },
+        "washing": {
+          "text": "Com que frequência você lava o cabelo?",
+          "options": {
+            "daily": "Todo dia",
+            "fewDays": "A cada 2 ou 3 dias",
+            "weekly": "Uma vez por semana ou menos"
+          }
+        },
+        "wish": {
+          "text": "O que você quer fazer desta vez?"
+        }
+      }
+    },
+    "lashFollowUp": {
+      "title": "Acompanhamento dos cílios",
+      "details": "Leva um minuto e me ajuda a planejar sua próxima manutenção.",
+      "indicators": {
+        "total": "Total"
+      },
+      "questions": {
+        "retention": {
+          "text": "Como estão seus cílios depois da primeira semana?",
+          "options": {
+            "allIn": "Todos no lugar",
+            "few": "Caíram alguns",
+            "many": "Caíram muitos"
+          }
+        },
+        "wet": {
+          "text": "Os cílios molharam nas primeiras 24 horas?"
+        },
+        "sleep": {
+          "text": "Você dorme de bruços?"
+        },
+        "notes": {
+          "text": "Quer me contar mais alguma coisa?"
+        }
+      }
+    },
+    "nailHabits": {
+      "title": "Hábitos das unhas",
+      "details": "Para suas unhas durarem mais da próxima vez.",
+      "questions": {
+        "breaking": {
+          "text": "Suas unhas quebram ou descascam?",
+          "options": {
+            "never": "Nunca",
+            "sometimes": "Às vezes",
+            "often": "Com frequência"
+          }
+        },
+        "gloves": {
+          "text": "Você usa luva para limpar a casa ou lavar louça?"
+        },
+        "shape": {
+          "text": "Qual formato você prefere?",
+          "options": {
+            "round": "Redondo",
+            "square": "Quadrado",
+            "almond": "Amendoado",
+            "any": "Tanto faz"
+          }
+        },
+        "notes": {
+          "text": "Quer me contar mais alguma coisa?"
+        }
+      }
+    },
+    "eventBrief": {
+      "title": "Detalhes do evento",
+      "details": "Me conte sobre o seu dia, para tudo ficar pronto na hora.",
+      "questions": {
+        "occasion": {
+          "text": "Qual é a ocasião?",
+          "options": {
+            "wedding": "Casamento",
+            "party": "Festa",
+            "shoot": "Ensaio de fotos",
+            "other": "Outra"
+          }
+        },
+        "time": {
+          "text": "Que horas começa e onde vai ser?"
+        },
+        "look": {
+          "text": "De quais estilos você gosta?",
+          "options": {
+            "natural": "Natural",
+            "glowy": "Iluminada",
+            "matte": "Matte",
+            "eyes": "Olhos marcados",
+            "lips": "Boca marcada"
+          }
+        },
+        "people": {
+          "text": "Quantas outras pessoas vão se maquiar?"
+        }
+      }
+    },
+    "healingCheck": {
+      "title": "Acompanhamento da cicatrização",
+      "details": "Alguns dias depois da sessão, para eu planejar um retoque, se precisar.",
+      "indicators": {
+        "total": "Total"
+      },
+      "questions": {
+        "healing": {
+          "text": "Como está a cicatrização?",
+          "options": {
+            "well": "Cicatrizando bem",
+            "red": "Ainda com um pouco de vermelhidão",
+            "raised": "Com inchaço ou relevo"
+          }
+        },
+        "aftercare": {
+          "text": "Você está seguindo os cuidados que combinamos?",
+          "options": {
+            "yes": "Sim",
+            "partly": "Em parte",
+            "no": "Não"
+          }
+        },
+        "sun": {
+          "text": "A região pegou sol, mar ou piscina?"
+        },
+        "notes": {
+          "text": "Quer me contar mais alguma coisa?"
+        }
+      }
+    },
+    "styleBrief": {
+      "title": "Seu estilo",
+      "details": "Para eu saber do que você gosta antes de você sentar na cadeira.",
+      "questions": {
+        "frequency": {
+          "text": "Com que frequência você corta o cabelo?",
+          "options": {
+            "twoWeeks": "A cada 2 semanas",
+            "month": "Uma vez por mês",
+            "longer": "Menos que isso"
+          }
+        },
+        "beard": {
+          "text": "E a barba?",
+          "options": {
+            "full": "Barba cheia",
+            "short": "Barba curta",
+            "clean": "Barba feita",
+            "none": "Sem barba"
+          }
+        },
+        "keep": {
+          "text": "Tem algo que você quer manter ou mudar?"
+        }
+      }
+    },
+    "sessionPreferences": {
+      "title": "Preferências da sessão",
+      "details": "Para a sua sessão ser do jeito que você gosta.",
+      "questions": {
+        "pressure": {
+          "text": "Que pressão você prefere?",
+          "options": {
+            "light": "Leve",
+            "medium": "Média",
+            "firm": "Firme"
+          }
+        },
+        "focus": {
+          "text": "Em quais áreas você quer que eu foque?",
+          "options": {
+            "neck": "Pescoço e ombros",
+            "back": "Costas",
+            "legs": "Pernas",
+            "feet": "Pés",
+            "arms": "Braços e mãos"
+          }
+        },
+        "avoid": {
+          "text": "Tem alguma área que você prefere que eu evite?"
+        },
+        "sitting": {
+          "text": "Quantas horas por dia você passa na posição sentada?"
+        }
+      }
+    },
+    "visitFeedback": {
+      "title": "Satisfação com o atendimento",
+      "details": "Três perguntas rápidas sobre o seu último atendimento.",
+      "indicators": {
+        "total": "Total"
+      },
+      "questions": {
+        "visit": {
+          "text": "Como foi o atendimento?",
+          "options": {
+            "great": "Ótimo",
+            "good": "Bom",
+            "better": "Poderia ser melhor"
+          }
+        },
+        "onTime": {
+          "text": "O horário foi respeitado?",
+          "options": {
+            "yes": "Sim",
+            "bitLate": "Com um pouco de atraso",
+            "no": "Não"
+          }
+        },
+        "recommend": {
+          "text": "Você me indicaria para alguém?",
+          "options": {
+            "yes": "Sim",
+            "maybe": "Talvez",
+            "no": "Não"
+          }
+        },
+        "comment": {
+          "text": "Quer deixar um comentário?"
+        }
+      }
+    },
+    "afterVisit": {
+      "title": "Depois do atendimento",
+      "details": "Conte como foram os dias depois do atendimento.",
+      "questions": {
+        "days": {
+          "text": "Como você tem passado desde o atendimento?",
+          "options": {
+            "fine": "Tudo tranquilo",
+            "sensitive": "Um pouco sensível",
+            "bothering": "Algo está me incomodando"
+          }
+        },
+        "care": {
+          "text": "Está seguindo os cuidados combinados?",
+          "options": {
+            "yes": "Sim",
+            "partly": "Em parte",
+            "no": "Não"
+          }
+        },
+        "more": {
+          "text": "Quer contar mais alguma coisa?"
+        }
+      }
+    }
+  }
+}

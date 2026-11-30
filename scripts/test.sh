@@ -119,6 +119,7 @@ if [[ "$mode" == fast || "$mode" == full ]]; then
     "$ROOT/scripts/check-server-contract.sh" > /dev/null
     "$ROOT/scripts/check-professions.sh" > /dev/null
     "$ROOT/scripts/check-health-forms.sh" > /dev/null
+    "$ROOT/scripts/check-form-templates.sh" > /dev/null
 fi
 
 

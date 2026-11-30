@@ -8,7 +8,7 @@ import SwiftUI
 /// Title, optional subtitle and a close button for the content of a native sheet. The system draws
 /// the handle and the corner radius (`presentationDetents`, `presentationDragIndicator`).
 struct SheetHeader<CloseQuestion: ViewModifier>: View {
-    let title: LocalizedStringKey
+    let title: Text
     var subtitle: LocalizedStringKey?
     let closeLabel: LocalizedStringKey
     /// Goes on the close button, so a UI test can find it without its translated label.
@@ -22,7 +22,18 @@ struct SheetHeader<CloseQuestion: ViewModifier>: View {
         title: LocalizedStringKey, subtitle: LocalizedStringKey? = nil, closeLabel: LocalizedStringKey,
         closeIdentifier: String? = nil, closeQuestion: CloseQuestion, onClose: @escaping () -> Void
     ) {
-        self.title = title
+        self.init(
+            titleText: Text(title), subtitle: subtitle, closeLabel: closeLabel, closeIdentifier: closeIdentifier,
+            closeQuestion: closeQuestion, onClose: onClose
+        )
+    }
+
+    /// For a title with an argument ("Question 2"), which a key cannot carry.
+    init(
+        titleText: Text, subtitle: LocalizedStringKey? = nil, closeLabel: LocalizedStringKey,
+        closeIdentifier: String? = nil, closeQuestion: CloseQuestion, onClose: @escaping () -> Void
+    ) {
+        self.title = titleText
         self.subtitle = subtitle
         self.closeLabel = closeLabel
         self.closeIdentifier = closeIdentifier
@@ -33,7 +44,7 @@ struct SheetHeader<CloseQuestion: ViewModifier>: View {
     var body: some View {
         HStack(alignment: .top, spacing: Spacing.row) {
             VStack(alignment: .leading, spacing: Spacing.xs) {
-                Text(title)
+                title
                     .font(Typography.title)
                     .foregroundStyle(Palette.ink)
                     .accessibilityAddTraits(.isHeader)
