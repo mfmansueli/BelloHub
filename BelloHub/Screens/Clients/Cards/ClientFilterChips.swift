@@ -12,6 +12,9 @@ struct ClientFilterChips: View {
     let selected: ClientListFilter
     let tagsByID: [UUID: Tag]
     let onSelect: (ClientListFilter) -> Void
+    /// Clients with something new, for "To review 2".
+    var reviewCount = 0
+    @Environment(\.locale) private var locale
 
     var body: some View {
         ScrollView(.horizontal, showsIndicators: false) {
@@ -31,6 +34,10 @@ struct ClientFilterChips: View {
     private func label(for chip: ClientListFilter) -> some View {
         switch chip {
         case .all: Text("clients.filter.all")
+        case .toReview:
+            let count = reviewCount
+            Text(LocalizedStringResource("clients.filter.toReview", defaultValue: "To review \(count)")
+                .localized(in: locale))
         case .dueToReturn: Text("clients.filter.dueToReturn")
         case .cancelsOften: Text("clients.filter.cancelsOften")
         case .new: Text("clients.filter.new")

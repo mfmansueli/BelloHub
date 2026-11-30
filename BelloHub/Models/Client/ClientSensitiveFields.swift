@@ -11,6 +11,7 @@ struct ClientSensitiveFields: Codable, Equatable, Sendable {
     var preferences: [String]
     var recurringRequests: [String]
     var stopReason: String?
+    var fieldEntries: [RecordFieldEntry]?
 
     init(_ client: Client) {
         importantNote = client.importantNote
@@ -19,5 +20,6 @@ struct ClientSensitiveFields: Codable, Equatable, Sendable {
         preferences = client.preferences
         recurringRequests = client.recurringRequests
         stopReason = client.stopReason
+        fieldEntries = client.fieldEntries
     }
 }

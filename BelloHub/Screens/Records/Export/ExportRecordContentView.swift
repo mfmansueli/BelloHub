@@ -81,8 +81,8 @@ struct ExportRecordContentView: View {
                     )
                     .accessibilityIdentifier("exportRecord.error")
                 }
-                audience
                 clientCard
+                audience
                 includes
                 // Two peers (D108 rule 3).
                 SegmentedChoiceRow(
@@ -117,16 +117,21 @@ struct ExportRecordContentView: View {
     private var clientCard: some View {
         let formatters = viewModel.business.formatters(displayLocale: locale)
         let name = viewModel.client?.name ?? ""
-        return HStack(spacing: Spacing.md) {
-            PhotoAvatar(name: name, ownerID: viewModel.clientID, size: 48).fixedAvatarText()
+        // D128: the kit's client header (D126) on top, as on every flow about one client; the export's own summary
+        // (treatments, consent) stays under it on the same card.
+        return VStack(alignment: .leading, spacing: Spacing.sm) {
+            ClientSummaryHeader(
+                name: name, clientID: viewModel.clientID,
+                important: viewModel.client.map { ImportantToKnow($0) }
+                    ?? ImportantToKnow(allergies: [], sensitivities: [], note: nil),
+                style: .embedded, identifier: "exportRecord.clientHeader"
+            )
             VStack(alignment: .leading, spacing: Spacing.xxs) {
-                Text(verbatim: name).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
                 Text(spoken: LocalizedStringResource(
                     "exportRecord.summary.treatments", defaultValue: "Treatments: \(viewModel.summary.treatmentCount)"
                 ), locale: locale).font(Typography.meta).foregroundStyle(Palette.ink2)
                 Text(consentLine(formatters)).font(Typography.meta).foregroundStyle(Palette.ink2)
             }
-            Spacer(minLength: 0)
         }
         .padding(Spacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)

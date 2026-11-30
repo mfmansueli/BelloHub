@@ -5,8 +5,8 @@
 
 import SwiftUI
 
-/// "Information": who she is and what the professional knows about her. Contact and personal details, the next
-/// booking, what she remembers (preferences, sensitivities, recurring requests) and her private habits.
+/// "Information" (D128): what she remembers about the client first ("O que lembrar": the note, the lists and her own
+/// client fields), then contact and personal details, the next booking, the treatment plans and her private habits.
 struct ClientInfoSection: View {
     let snapshot: ClientProfileSnapshot
     let formatters: Formatters
@@ -14,19 +14,35 @@ struct ClientInfoSection: View {
     let onEditKnowledge: () -> Void
     let onEditDetails: () -> Void
     let onBook: () -> Void
+    var fields: [ClientFieldRows.Row] = []
+    var onFillField: (ClientFieldRows.Row) -> Void = { _ in }
+    /// MORE-1's field editor ("New field"); nil hides the link until it lands.
+    var onNewField: (() -> Void)?
+    var onOpenPlan: (SessionPlan) -> Void = { _ in }
     @Environment(\.locale) private var locale
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
+            header("clientRecord.remember.title", action: "clientProfile.knowledge.edit",
+                   identifier: "clientProfile.knowledgeEditButton", perform: onEditKnowledge)
+            KnowledgeSummaryCard(client: snapshot.client, fields: fields, formatters: formatters,
+                                 onEdit: onEditKnowledge, onFill: onFillField)
+            rememberFooter
             header("clientRecord.info.details", action: "clientProfile.edit",
                    identifier: "clientRecord.info.editDetails", perform: onEditDetails)
             details
             header("clientProfile.next", action: "clientRecord.info.book", identifier: "clientRecord.info.book",
                    perform: onBook)
             nextBooking
-            header("clientProfile.knowledge.title", action: "clientProfile.knowledge.edit",
-                   identifier: "clientProfile.knowledgeEditButton", perform: onEditKnowledge)
-            KnowledgeSummaryCard(client: snapshot.client)
+            if !snapshot.plans.isEmpty {
+                Text("clientRecord.info.plans")
+                    .font(Typography.section)
+                    .foregroundStyle(Palette.ink)
+                    .accessibilityAddTraits(.isHeader)
+                    .padding(.top, Spacing.section)
+                    .padding(.bottom, Spacing.row)
+                ClientPlansSection(snapshot: snapshot, formatters: formatters, onOpen: onOpenPlan)
+            }
             habitsHeader
             HabitsCard(habits: snapshot.habits, source: snapshot.client.source, clientID: snapshot.client.id)
         }
@@ -36,6 +52,22 @@ struct ClientInfoSection: View {
     }
 
     // MARK: - Sections
+
+    /// "Only you see this" and, once MORE-1's editor is in, "New field".
+    private var rememberFooter: some View {
+        VStack(alignment: .leading, spacing: Spacing.xs) {
+            FooterNote(text: "clientRecord.remember.footnote", icon: .lock)
+            if let onNewField {
+                Button(action: onNewField) { Label { Text("clientRecord.remember.newField") } icon: {
+                    Image(icon: .plus)
+                } }
+                .buttonStyle(.belloLink)
+                .frame(minHeight: Spacing.touchTarget)
+                .accessibilityIdentifier("clientRecord.remember.newField")
+            }
+        }
+        .padding(.top, Spacing.sm)
+    }
 
     private var details: some View {
         let client = snapshot.client

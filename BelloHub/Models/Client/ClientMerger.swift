@@ -52,6 +52,18 @@ enum ClientMerger {
         result.sensitivities = union(kept.sensitivities, other.sensitivities)
         result.preferences = union(kept.preferences, other.preferences)
         result.recurringRequests = union(kept.recurringRequests, other.recurringRequests)
+        result.fieldEntries = fieldEntries(kept.fieldEntries, other.fieldEntries)
+        return result
+    }
+
+    /// Her own client fields (D128): the kept profile's answer for each field, and the merged profile's answer for a
+    /// field the kept one left empty, so no answer she wrote is lost. Nil when neither had any.
+    static func fieldEntries(_ kept: [RecordFieldEntry]?, _ other: [RecordFieldEntry]?) -> [RecordFieldEntry]? {
+        guard kept != nil || other != nil else { return nil }
+        var result = (kept ?? []).filter { !$0.value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+        for entry in other ?? [] where !entry.value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            if !result.contains(where: { $0.key == entry.key }) { result.append(entry) }
+        }
         return result
     }
 

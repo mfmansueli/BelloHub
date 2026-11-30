@@ -31,7 +31,7 @@ Layer A is reached **only** through `ClientRecordRepository`; layer B **only** t
 | `RecordCorrection` | `oldValue`, `newValue`, `reason` |
 | `Incident` | `symptoms`, `actionTaken`, `followUp` |
 | `ClientCheckin` | `feeling`, `note` |
-| `Client` | `importantNote`, `allergies`, `sensitivities`, `preferences`, `recurringRequests`, `stopReason` |
+| `Client` | `importantNote`, `allergies`, `sensitivities`, `preferences`, `recurringRequests`, `stopReason`, `fieldEntries` (her client-level record fields, D128) |
 | `Photo` | `image`, `thumbnail` (encrypted file bytes in `externalStorage`) |
 | `Appointment` | `privateNote` (if present), `cancellationReason` (her private reason for a cancel, WORK-09), `atClientHome` (a home visit booked through her link, D116: it says where a client is seen) |
 | `TimeBlock` | `reason` |

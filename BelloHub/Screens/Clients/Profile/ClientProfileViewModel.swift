@@ -18,12 +18,18 @@ final class ClientProfileViewModel {
     private(set) var timeline: ClientTimeline = .empty
     /// The part of the record on screen; History opens first.
     var section: ClientRecordSection = .history
+    /// The History chip she chose (D128).
+    var timelineFilter: RecordTimelineFilter = .all
+    /// She came from "Para ver" with several new things: History shows them first until she picks a chip.
+    private(set) var showsNewFirst = false
     private(set) var isLoading = true
     /// She was merged into another profile or deleted while this screen was open.
     private(set) var isMissing = false
     private(set) var errorMessage: String?
     /// The phone could not place the call (an iPhone without a SIM, the simulator): the screen says so.
     private(set) var callFailed = false
+    /// Her answer to a client field could not be kept: the screen says so.
+    private(set) var fieldSaveFailed = false
 
     private let vault: VaultService
     private let profile: ProfileService
@@ -108,6 +114,88 @@ final class ClientProfileViewModel {
         return data
     }
 
+    // MARK: - History (D128)
+
+    /// The check-ins about this client still waiting in Alerts (sure matches only).
+    func waitingCheckins(in messages: [MailboxMessage]) -> [MailboxMessage] {
+        messages.filter { message in
+            guard message.match?.clientID == clientID, case .checkin = message.content else { return false }
+            return true
+        }
+    }
+
+    /// What arrived and she has not looked at yet, newest first ("Para ver").
+    func news(messages: [MailboxMessage], imports: [HealthFormImport]) -> [ClientNewsItem] {
+        ClientNews.items(clientID: clientID, messages: messages, imports: imports)
+    }
+
+    /// The single History: every line, from the vault and from what is waiting in the mailbox.
+    func timelineItems(
+        messages: [MailboxMessage], imports: [HealthFormImport], answers: [ClientFormAnswerLine] = [],
+        links: [ClientFormLinkStatus] = []
+    ) -> [RecordTimelineItem] {
+        let own = imports.filter { $0.clientID == clientID }
+        return RecordTimelineBuilder.items(.init(
+            timeline: timeline, checkins: snapshot?.checkins ?? [], waitingCheckins: waitingCheckins(in: messages),
+            forms: snapshot?.forms ?? [], newFormIDs: Set(own.map(\.formID)),
+            formArrivals: Dictionary(own.map { ($0.formID, $0.at) }, uniquingKeysWith: { first, _ in first }),
+            answers: answers, links: links
+        ))
+    }
+
+    /// "What changed in your records": her own fields, first answer against the latest.
+    var changes: [RecordChange] {
+        RecordChanges.changes(visits: timeline.visits)
+    }
+
+    /// Her client fields on this record ("O que lembrar"), with this client's answers.
+    var fieldRows: [ClientFieldRows.Row] {
+        guard let client = snapshot?.client else { return [] }
+        return ClientFieldRows.rows(client: client, template: profile.template, professions: professions)
+    }
+
+    /// Her marked client fields with an answer, for "Importante saber".
+    var importantFields: [(label: String, entry: RecordFieldEntry)] {
+        guard let client = snapshot?.client else { return [] }
+        return ClientFieldRows.important(client: client, template: profile.template, professions: professions)
+    }
+
+    /// "Para ver" with several things: History, every line, the new ones first.
+    func showNewFirst() {
+        section = .history
+        timelineFilter = .all
+        showsNewFirst = true
+    }
+
+    /// She picked a chip herself: the usual order again.
+    func chooseFilter(_ filter: RecordTimelineFilter) {
+        timelineFilter = filter
+        showsNewFirst = false
+    }
+
+    /// Keeps her answer to one of her client fields on the client, in the vault (an empty answer removes it).
+    func saveField(_ entry: RecordFieldEntry) {
+        Task { await saveFieldAsync(entry) }
+    }
+
+    func saveFieldAsync(_ entry: RecordFieldEntry) async {
+        guard let repository = vault.repository, var client = snapshot?.client else { return }
+        client.fieldEntries = ClientFieldRows.updating(client.fieldEntries, with: entry)
+        do {
+            _ = try await repository.save(client)
+            fieldSaveFailed = false
+        } catch {
+            fieldSaveFailed = true
+        }
+        await reload()
+    }
+
+    func dismissFieldSaveFailure() {
+        fieldSaveFailed = false
+    }
+
+    private var professions: [ProfessionID] { profile.profile?.professions ?? [] }
+
     // MARK: - Listening
 
     /// Starts watching the vault. Safe to call again: a running watch is kept.
@@ -135,6 +223,7 @@ final class ClientProfileViewModel {
         listeners.cancelAll()
         snapshot = nil
         timeline = .empty
+        showsNewFirst = false
         thumbnails = [:]
         fullImages = PhotoMemoryCache()
         isLoading = true

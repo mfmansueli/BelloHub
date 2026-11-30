@@ -618,7 +618,7 @@ card. Identifiers `home.pageOffline`, `home.pageOffline.button`.
 | Client message (sheet, `AgendaSheet.clientMessage`) | `Screens/Shared/ClientMessage/` | `ClientMessageViewModel` (`ClientMessageComposer` is pure; nothing is sent by the app, D14) | `clientMessage.*` |
 | 7.11 Shared states | `Screens/Shared/States/` (`ScreenPhase`, `ScreenStateView`, `ListLoadingView`) | none | caller-defined |
 | 2.2 Clients | `Screens/Clients/ClientsTabView` (stack, `ClientsRoute`) + `ClientsView` | `ClientsViewModel` | `clients.empty`, `clients.row.<uuid>`, `clients.filter.<chip>`, `clients.addButton`, `clients.importButton` (only with clients), `clients.empty.addButton`, `clients.empty.importButton`, `clients.empty.shareLinkButton` |
-| 4.1 Client record (the center of a client) | `Clients/Profile/ClientProfileView` (`ClientProfileHero`, `ImportantNoteCard`, `SessionPlanCard`, `ClientRecordSectionPicker`; sections `History/`, `Photos/`, `Info/`, `Documents/`); pushed from the agenda as `Screens/Shared/ClientRecord/ClientRecordScreen` | `ClientProfileViewModel` (`ClientTimelineBuilder`, `ClientTimeline`, `VisitSummary`, `PhotoGroup` are pure) | `clientProfile.*`, `clientRecord.registerButton`, `clientRecord.sections`, `clientRecord.menu[.edit, .book, .incident, .export]`, `clientRecord.history`, `clientRecord.visit.<id>`, `clientRecord.booking.<id>`, `clientRecord.pending.fill.<id>`, `clientRecord.unlinked[.organize]`, `clientRecord.photos[.filter.<id>, .compare, .photo.<id>]`, `clientRecord.info`, `clientRecord.documents[.sharingCard, .portfolioCard, .manage]` |
+| 4.1 Client record (the center of a client) | `Clients/Profile/ClientProfileView` (`ClientProfileHero`, `ImportantNoteCard`, `ClientNewsLine`, `ClientRecordSectionPicker`, `ClientRecordActionsMenu`; sections `History/` (`RecordTimelineSection`, `RecordTimelineLine`, `RecordEventCard`, `RecordChangesCard`), `Photos/`, `Info/` (`KnowledgeSummaryCard` as "What to remember", `ClientFieldFillSheet`, plans), `Documents/` (forms and answers, consents, patch tests with the Health sheets, photos and export)); pushed from the agenda as `Screens/Shared/ClientRecord/ClientRecordScreen` | `ClientProfileViewModel` (pure: `ClientTimelineBuilder`, `RecordTimelineBuilder`, `RecordChanges`, `ClientNews`, `ClientFieldRows`, `PhotoGroup`); Documents owns a `ClientHealthViewModel` | `clientProfile.*`, `clientRecord.news`, `clientRecord.registerButton`, `clientRecord.sections`, `clientRecord.menu[.edit, .book, .newPlan, .sendForm, .incident, .export]`, `clientRecord.history`, `clientRecord.timeline.filter.<all, visits, answers, checkins>`, `clientRecord.timeline.<kind>.<id>`, `clientRecord.changes[.<key>]`, `clientRecord.visit.<id>`, `clientRecord.pending.fill.<id>`, `clientRecord.unlinked[.organize]`, `clientRecord.photos[.filter.<id>, .compare, .firstLast[.compare], .needTwo, .photo.<id>]`, `clientRecord.info`, `clientProfile.knowledge[.<list>, .field.<key>]`, `clientRecord.fillField.<save, cancel>`, `clientRecord.documents[.form.<id>, .consent.<id>, .patchTest.<id>, .sendForm, .addConsent, .recordPatchTest, .sharingCard, .export]` |
 | Visit details (pushed, `RecordRoute.visit`; sheets: Use as base, Visit day) | `Screens/Records/Visit/` (`VisitDetailHeader`, `VisitPhotosCard`, `VisitFieldsCard`, `VisitLinksCard`, `ReuseVisitSheet`, `VisitDaySheet`) | `VisitDetailViewModel` (+ corrections, visit day; `RecordCurrentValues`, `VisitReuse`, `RecordTrailBuilder` pure) | `visitDetail.*`, `reuseVisit.*`, `visitDay.*` |
 | Organize photos (sheet, `RecordSheet.organizePhotos`) | `Screens/Records/Organize/` | `OrganizePhotosViewModel` | `organizePhotos.*` |
 | Compare photos (sheet) | `Screens/Records/Components/PhotoCompareSheet` | none | `photoCompare.*` |
@@ -1480,6 +1480,32 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
 - **E-mails.** The HTML part uses the web tokens (ivory page, graphite text, `rose-text` links, a `surface` place box,
   an `action` button with `on-action` text, all at least 4.5:1, measured in `messaging.test.ts`) and `dir="rtl"` in
   Arabic.
+
+### Client record (RECORD-1, 2026-11-30, D128)
+
+Built from the approved clients prototype (`design/prototype/clientes-2026-11`, legend 1 refined, 2 extended, 3 new).
+
+- **Order:** hero, Important to know (only when there is something), the "Para ver" line (only when something new
+  arrived), the next step, the section switcher (History · Photos · Information · Documents), the section.
+- **Hero:** `HeroCard(isAnimated: true)`, the mist of Home (stops after `Motion.ambientLimit`; static with Reduce
+  Motion or Low Power Mode). Avatar, name, contact, "Client since Mar 2025 · Visits: 12", chips (tags with a dot,
+  Cancels often, no-shows, the form link status chip with a chevron), then Message · Call · Edit.
+- **"Para ver":** a level-2 action line (D125): rose dot, the words in `ink` bodyStrong, "View" in `roseText`, the
+  whole row the button. One item says what and when; several say "3 new · check-in and health form".
+- **History:** the changes card ("What changed in your records": field name, then "date: old → date: new", her own
+  records only), photos without a visit, the four chips wrapping (`FlowLayout`), then one line per event: an
+  `IconTile` column (visit sage calendar, pending peach compose, not held neutral, reaction rose, check-in peach
+  chat, health form sage shield, answer rose document, link neutral link; the column goes at accessibility sizes)
+  and the card (visit cards and booking rows as before; `RecordEventCard` for the rest: "Kind · day", a chip To
+  see / To review / Reviewed, the title, the detail).
+- **Photos:** "First and last photo" card with Compare (two or more photos), or the one-photo notice; the lock
+  footnote "Private photos: only you see them".
+- **Information:** "What to remember" as one list card (each row its value or Add / Fill in), the lock footnote, then
+  Details, Next booking, Treatment plans, Habits.
+- **Documents:** Forms and answers (links, health forms with To see / Signed, answers with To review, "+ Send form",
+  the review line), Consents (+ Add consent), Patch tests (+ Record patch test), Photos and export.
+- **Clients list:** "To review N" chip first while anyone has news (footnote under the list when on); the row's word
+  says what arrived (coral dot, `roseDeepText`).
 
 ### Client record and agenda (2026-10-12, `docs/agent-notes/client-records.md`)
 

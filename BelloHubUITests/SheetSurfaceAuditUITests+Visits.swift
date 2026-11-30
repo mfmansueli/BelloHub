@@ -239,7 +239,7 @@ extension SheetSurfaceAuditUITests {
             ready: "clientMessage.form"
         ) { app in
             openAna(app)
-            app.chooseRecordMenuItem("clientRecord.menu.sendHealthForm", expecting: "clientMessage.form")
+            app.chooseRecordMenuItem("clientRecord.menu.sendForm", expecting: "clientMessage.form")
         },
         SheetSurfaceVisit(
             name: "record-correction", kind: .sheet,
