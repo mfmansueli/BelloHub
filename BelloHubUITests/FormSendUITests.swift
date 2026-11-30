@@ -8,8 +8,9 @@ import XCTest
 /// D132: "Send form" from the client's record. The health form is free; creating its link shows the address, Copy
 /// counts as sharing, and Cancel link asks first, then goes back to the list. Without her booking page on the server
 /// the link is not made and the sheet says why.
+@MainActor
 final class FormSendUITests: XCTestCase {
-    override func setUp() {
+    override func setUp() async throws {
         continueAfterFailure = false
     }
 
