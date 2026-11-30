@@ -162,79 +162,6 @@ struct ClientProfileView: View {
         .accessibilityIdentifier("clientProfile.overview")
     }
 
-    // MARK: - Next step
-
-    private func step(_ snapshot: ClientProfileSnapshot) -> ClientRecordNextStep {
-        ClientRecordNextStep.make(
-            snapshot: snapshot, hasRecordedVisits: !viewModel.timeline.visits.isEmpty,
-            hasBookingLink: bookingSetup?.setup.slug != nil
-        )
-    }
-
-    /// The canvas's pair (D142c): the main action as text alone, "+ Register visit" under it, then, with nothing
-    /// booked, the day her return is due.
-    private func nextStep(_ snapshot: ClientProfileSnapshot) -> some View {
-        let step = step(snapshot)
-        return VStack(spacing: Spacing.sm) {
-            actionButton(step.primary, isPrimary: true)
-            ForEach(Array(step.secondary.enumerated()), id: \.offset) { _, action in
-                actionButton(action, isPrimary: false)
-            }
-            if step.primary == .book, let date = viewModel.suggestedReturn {
-                Text(LocalizedStringResource(
-                    "clientRecord.next.suggestedReturn", defaultValue: "Suggested return by \(formatters.shortDate(date))"
-                ))
-                .font(Typography.meta)
-                .foregroundStyle(Palette.ink2)
-                .frame(maxWidth: .infinity)
-                .multilineTextAlignment(.center)
-                .fixedSize(horizontal: false, vertical: true)
-                .accessibilityIdentifier("clientRecord.next.suggestedReturn")
-            }
-        }
-        .accessibilityElement(children: .contain)
-        .accessibilityIdentifier("clientRecord.nextStep")
-    }
-
-    @ViewBuilder
-    private func actionButton(_ action: ClientRecordNextStep.Action, isPrimary: Bool) -> some View {
-        let button = Button { perform(action) } label: {
-            switch action {
-            case .registerVisit where isPrimary:
-                Text("clientRecord.register")
-            case .registerVisit:
-                Label { Text("clientRecord.register") } icon: { Image(icon: .plus) }
-            case .book:
-                Text("clientRecord.next.book")
-            case .messageAbout:
-                Text("clientRecord.next.message")
-            }
-        }
-        .accessibilityIdentifier(identifier(action))
-        if isPrimary {
-            button.buttonStyle(.belloPrimary)
-        } else {
-            button.buttonStyle(.belloSecondary)
-        }
-    }
-
-    private func identifier(_ action: ClientRecordNextStep.Action) -> String {
-        switch action {
-        case .registerVisit: "clientRecord.registerButton"
-        case .book: "clientRecord.next.bookButton"
-        case .messageAbout: "clientRecord.next.messageButton"
-        }
-    }
-
-    private func perform(_ action: ClientRecordNextStep.Action) {
-        let clientID = viewModel.clientID
-        switch action {
-        case .registerVisit: onVisitFlow(viewModel.newVisitRequest)
-        case .book: onAgendaSheet(.newAppointment(clientID: clientID, startsAt: nil))
-        case .messageAbout(let appointmentID): onAgendaSheet(.message(appointmentID: appointmentID))
-        }
-    }
-
     @ViewBuilder
     private func section(_ snapshot: ClientProfileSnapshot, now: Date) -> some View {
         let clientID = snapshot.client.id
@@ -363,6 +290,82 @@ extension ClientProfileView {
             openMailboxItem: openMailboxItem, openHealthForm: openHealthForm, openAnswer: openAnswer,
             openLink: openLink, organizePhotos: { onRecordSheet(.organizePhotos(clientID: clientID)) }
         )
+    }
+}
+
+// MARK: - Next step
+
+private extension ClientProfileView {
+    private func step(_ snapshot: ClientProfileSnapshot) -> ClientRecordNextStep {
+        ClientRecordNextStep.make(
+            snapshot: snapshot, hasRecordedVisits: !viewModel.timeline.visits.isEmpty,
+            hasBookingLink: bookingSetup?.setup.slug != nil
+        )
+    }
+
+    /// The canvas's pair (D142c): the main action as text alone, "+ Register visit" under it, then, with nothing
+    /// booked, the day her return is due.
+    private func nextStep(_ snapshot: ClientProfileSnapshot) -> some View {
+        let step = step(snapshot)
+        return VStack(spacing: Spacing.sm) {
+            actionButton(step.primary, isPrimary: true)
+            ForEach(Array(step.secondary.enumerated()), id: \.offset) { _, action in
+                actionButton(action, isPrimary: false)
+            }
+            if step.primary == .book, let date = viewModel.suggestedReturn {
+                Text(LocalizedStringResource(
+                    "clientRecord.next.suggestedReturn",
+                    defaultValue: "Suggested return by \(formatters.shortDate(date))"
+                ))
+                .font(Typography.meta)
+                .foregroundStyle(Palette.ink2)
+                .frame(maxWidth: .infinity)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("clientRecord.next.suggestedReturn")
+            }
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("clientRecord.nextStep")
+    }
+
+    @ViewBuilder
+    private func actionButton(_ action: ClientRecordNextStep.Action, isPrimary: Bool) -> some View {
+        let button = Button { perform(action) } label: {
+            switch action {
+            case .registerVisit where isPrimary:
+                Text("clientRecord.register")
+            case .registerVisit:
+                Label { Text("clientRecord.register") } icon: { Image(icon: .plus) }
+            case .book:
+                Text("clientRecord.next.book")
+            case .messageAbout:
+                Text("clientRecord.next.message")
+            }
+        }
+        .accessibilityIdentifier(identifier(action))
+        if isPrimary {
+            button.buttonStyle(.belloPrimary)
+        } else {
+            button.buttonStyle(.belloSecondary)
+        }
+    }
+
+    private func identifier(_ action: ClientRecordNextStep.Action) -> String {
+        switch action {
+        case .registerVisit: "clientRecord.registerButton"
+        case .book: "clientRecord.next.bookButton"
+        case .messageAbout: "clientRecord.next.messageButton"
+        }
+    }
+
+    private func perform(_ action: ClientRecordNextStep.Action) {
+        let clientID = viewModel.clientID
+        switch action {
+        case .registerVisit: onVisitFlow(viewModel.newVisitRequest)
+        case .book: onAgendaSheet(.newAppointment(clientID: clientID, startsAt: nil))
+        case .messageAbout(let appointmentID): onAgendaSheet(.message(appointmentID: appointmentID))
+        }
     }
 }
 

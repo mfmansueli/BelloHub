@@ -8,8 +8,9 @@ import Foundation
 /// The record's main action follows the day (CLI-20). On the day of her visit it is "Register visit"; with nothing
 /// booked it is "Book the next visit"; with a visit ahead it is a message about that visit (confirm, directions, a
 /// change), which opens the visit's own quick replies. "Register visit" stays one tap away whenever it is not the main
-/// action (a walk-in, an older visit written now). For a client never seen, with her booking link set up, the record's
-/// ⋯ menu also offers to send that link (`offersBookingLink`, D142c: out of the buttons, as the canvas draws them). Pure.
+/// action (a walk-in, an older visit written now). For a client never seen, with her booking link set up, the
+/// record's ⋯ menu also offers to send that link (`offersBookingLink`, D142c: out of the buttons, as the canvas draws
+/// them). Pure.
 struct ClientRecordNextStep: Equatable, Sendable {
     enum Action: Equatable, Sendable {
         case registerVisit

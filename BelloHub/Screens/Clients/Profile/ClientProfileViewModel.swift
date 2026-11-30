@@ -296,11 +296,7 @@ final class ClientProfileViewModel {
             )
             let moment = now()
             snapshot = ClientProfileBuilder.make(input, now: moment, calendar: calendar)
-            // Without her services the line still follows the "Come back in" she chose on the visit.
-            suggestedReturn = FollowUpPlanner.suggestedReturn(
-                appointments: appointments, marks: input.marks, services: (try? await repository.services()) ?? [],
-                calendar: calendar
-            )
+            suggestedReturn = await returnDate(repository, appointments: appointments, marks: input.marks)
             // A failure to read her forms' answers must not blank the record: it shows the rest.
             formResponses = (try? await repository.formResponses(for: clientID)) ?? formResponses
             timeline = ClientTimelineBuilder.make(
@@ -344,5 +340,18 @@ final class ClientProfileViewModel {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = profile.profile.flatMap { TimeZone(identifier: $0.timeZoneID) } ?? .current
         return calendar
+    }
+}
+
+extension ClientProfileViewModel {
+    /// "Suggested return by …" (D142c). Without her services the line still follows the "Come back in" she chose on
+    /// the visit.
+    private func returnDate(
+        _ repository: any ClientRecordRepository, appointments: [Appointment], marks: [RecordMark]
+    ) async -> Date? {
+        FollowUpPlanner.suggestedReturn(
+            appointments: appointments, marks: marks, services: (try? await repository.services()) ?? [],
+            calendar: calendar
+        )
     }
 }

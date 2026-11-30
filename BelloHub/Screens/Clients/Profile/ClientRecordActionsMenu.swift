@@ -26,7 +26,10 @@ struct ClientRecordActionsMenu: View {
             item("clientRecord.menu.newPlan", icon: .repeatArrows, id: "clientRecord.menu.newPlan", action: onNewPlan)
             item("clientRecord.menu.sendForm", icon: .document, id: "clientRecord.menu.sendForm", action: onSendForm)
             if let onSendBookingLink {
-                item("clientRecord.next.sendLink", icon: .link, id: "clientRecord.menu.sendLink", action: onSendBookingLink)
+                item(
+                    "clientRecord.next.sendLink", icon: .link, id: "clientRecord.menu.sendLink",
+                    action: onSendBookingLink
+                )
             }
             Divider()
             item("clientProfile.record.incident", icon: .alert, id: "clientRecord.menu.incident", action: onIncident)

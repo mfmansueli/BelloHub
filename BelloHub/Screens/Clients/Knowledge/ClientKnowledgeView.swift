@@ -65,7 +65,9 @@ struct ClientKnowledgeView: View {
             .task { await viewModel.load() }
             .task {
                 await options?.loadIfNeeded()
-                if savedWords == nil, let options { savedWords = PersonalizationViewModel(options: options, toasts: nil) }
+                if savedWords == nil, let options {
+                    savedWords = PersonalizationViewModel(options: options, toasts: nil)
+                }
             }
             .savedOptionEditing(
                 savedWords, renaming: $renaming, deleting: $deleting,
