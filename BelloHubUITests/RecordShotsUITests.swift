@@ -7,8 +7,8 @@ import XCTest
 
 /// Review shots of the client record (RECORD-1, D128, D136): the record's top with its one-row section switch,
 /// History, Information and the "What to remember" editor, per language, text size (default, AX1, AX3) and theme,
-/// saved as PNGs for a person to look at. Runs only when `TEST_RUNNER_SHOTS_DIR` is set (it skips otherwise, so no plan pays for it);
-/// `TEST_RUNNER_SHOTS_LOCALES=pt-BR,en,de,ar` picks the languages. Every shot is also checked for its screen's anchor.
+/// saved as PNGs for a person to look at. Runs only when `TEST_RUNNER_SHOTS_DIR` is set (it skips otherwise, so no
+/// plan pays for it); `TEST_RUNNER_SHOTS_LOCALES=pt-BR,en,de,ar` picks the languages.
 @MainActor
 final class RecordShotsUITests: XCTestCase {
     private var folder: URL!

@@ -96,7 +96,9 @@ struct ClientKitSnapshotTests {
         OptionChipsPicker(
             title: Text(verbatim: "Allergies"), options: [], isSelected: { _ in false },
             identifier: { "snapshot.\($0)" }, onTap: { _ in },
-            newOption: .init(sheetTitle: Text(verbatim: "Allergies"), existing: [], identifier: "snapshot.add") { _, _ in }
+            newOption: .init(
+                sheetTitle: Text(verbatim: "Allergies"), existing: [], identifier: "snapshot.add"
+            ) { _, _ in }
         )
     }
 

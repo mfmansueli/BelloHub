@@ -29,7 +29,7 @@ struct SegmentGrid<Value: Hashable>: View {
 
     private static var cellRadius: CGFloat { Radius.control - Spacing.xxs }
     /// How far a word may shrink at the smallest text size before it would be cut.
-    private static let lastResortScale: CGFloat = 0.75
+    private static var lastResortScale: CGFloat { 0.75 }
 
     var body: some View {
         SegmentGridLayout(columns: columns, spacing: Spacing.xxs) {
