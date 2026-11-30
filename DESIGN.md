@@ -619,7 +619,7 @@ card. Identifiers `home.pageOffline`, `home.pageOffline.button`.
 | 7.11 Shared states | `Screens/Shared/States/` (`ScreenPhase`, `ScreenStateView`, `ListLoadingView`) | none | caller-defined |
 | 2.2 Clients | `Screens/Clients/ClientsTabView` (stack, `ClientsRoute`) + `ClientsView` | `ClientsViewModel` | `clients.empty`, `clients.row.<uuid>`, `clients.filter.<chip>`, `clients.addButton`, `clients.importButton` (only with clients), `clients.empty.addButton`, `clients.empty.importButton`, `clients.empty.shareLinkButton` |
 | 4.1 Client record (the center of a client) | `Clients/Profile/ClientProfileView` (`ClientProfileHero`, `ImportantNoteCard`, `SessionPlanCard`, `ClientRecordSectionPicker`; sections `History/`, `Photos/`, `Info/`, `Documents/`); pushed from the agenda as `Screens/Shared/ClientRecord/ClientRecordScreen` | `ClientProfileViewModel` (`ClientTimelineBuilder`, `ClientTimeline`, `VisitSummary`, `PhotoGroup` are pure) | `clientProfile.*`, `clientRecord.registerButton`, `clientRecord.sections`, `clientRecord.menu[.edit, .book, .incident, .export]`, `clientRecord.history`, `clientRecord.visit.<id>`, `clientRecord.booking.<id>`, `clientRecord.pending.fill.<id>`, `clientRecord.unlinked[.organize]`, `clientRecord.photos[.filter.<id>, .compare, .photo.<id>]`, `clientRecord.info`, `clientRecord.documents[.sharingCard, .portfolioCard, .manage]` |
-| Visit details (pushed, `RecordRoute.visit`; sheets: Use as base, Visit day) | `Screens/Records/Visit/` (`VisitDetailHeader`, `VisitPhotosCard`, `VisitFieldsCard`, `VisitLinksCard`, `ReuseVisitSheet`, `VisitDaySheet`) | `VisitDetailViewModel` (+ corrections, visit day; `RecordCurrentValues`, `VisitReuse`, `RecordTrailBuilder` pure) | `visitDetail.*`, `reuseVisit.*`, `visitDay.*` |
+| Visit details (pushed, `RecordRoute.visit`; sheets: Use as base, Visit day) | `Screens/Records/Visit/` (`VisitDetailHeader`, `VisitPhotosCard`, `VisitFieldsCard`, `VisitLinksCard`, `ReuseVisitSheet`, `VisitDaySheet`) | `VisitDetailViewModel` (+ corrections on `RecordCorrectionSheet`, the kit's `ChangeConfirmSheet`; visit day; `RecordCurrentValues`, `VisitReuse`, `RecordTrailBuilder`, `VisitCorrectionMarks` pure) | `visitDetail.*`, `reuseVisit.*`, `visitDay.*` |
 | Organize photos (sheet, `RecordSheet.organizePhotos`) | `Screens/Records/Organize/` | `OrganizePhotosViewModel` | `organizePhotos.*` |
 | Compare photos (sheet) | `Screens/Records/Components/PhotoCompareSheet` | none | `photoCompare.*` |
 | Personalization (More, Clients) | `Screens/Personalization/PersonalizationView` | none (reads `OptionCatalogService`) | `personalization.*` |
@@ -1500,7 +1500,10 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
   wait in an "Organize" card.
 - **Visit details** show everything the record holds with corrections applied, the photos, incidents and linked
   documents, and the change history collapsed at the end. Actions: Add photo, Complete (the visit form), Use as the
-  base of a new visit (choose parts; never photos, result, reaction, day or signed documents).
+  base of a new visit (choose parts; never photos, result, reaction, day or signed documents). Add correction / Edit
+  is the kit's change sheet (✕ and title, the field as chips, the new text, before → after, the reason with three
+  quick-reason chips, "Save correction"); a corrected field reads "Corrected yesterday · I typed it wrong" under its
+  value (footnote, `ink2`). The reaction note picks what happened, the area and what she did as chips (D129j).
 - **Visit form** (VISIT-1, the approved prototype `clientes-2026-11`, D129): one screen, any order. From the top:
   the client (`ClientSummaryHeader` with Important to know, which opens her record over the flow); one card with the
   service row (when, and "booked for 16:00" or "choose the appointment") and the plan row ("Session 3 of 6"), each with
