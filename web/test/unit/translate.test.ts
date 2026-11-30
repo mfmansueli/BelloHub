@@ -101,4 +101,13 @@ describe('the real catalogs, rendered', () => {
     const t = makeTranslate(catalogOf('en'), 'en');
     expect(t('bk11.count', { count: 3, name: 'Maria' })).toBe('3 upcoming appointments with Maria.');
   });
+
+  it('Arabic writes a count in Western digits, with the same tag as the Formatter (D124)', () => {
+    const t = makeTranslate(catalogOf('ar'), 'ar');
+    for (const count of [3, 11, 1234]) {
+      const text = t('bk11.count', { count, name: 'Maria' });
+      expect(text).toContain(new Intl.NumberFormat('ar-u-nu-latn').format(count));
+      expect(text).not.toMatch(/[\u0660-\u0669\u06F0-\u06F9]/);
+    }
+  });
 });

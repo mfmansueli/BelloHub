@@ -60,7 +60,7 @@ struct DesignCatalogView: View {
     }
 
     private var locale: Locale {
-        Locale(identifier: localeID)
+        AppLocalization(rawValue: localeID)?.locale ?? Locale(identifier: localeID)
     }
 
     private var layoutDirection: LayoutDirection {
