@@ -8,6 +8,11 @@ import Foundation
 /// Her own changes to link visits on their way to the server, and the reads that keep every mirrored visit in step
 /// with its booking (docs/agent-notes/fix-booking-status.md).
 extension BookingSyncService {
+    /// Bookings whose visit started up to this long ago are read (the server purges 7 days after the visit).
+    static let lookBack: TimeInterval = 14 * 86_400
+    /// At most this many visits whose booking left the list are looked up by id in one pass.
+    static let lookUpLimit = 25
+
     // MARK: - Her changes to link visits
 
     /// Sends a change she made to a link visit to the server, through the queue (so it also leaves when the network
