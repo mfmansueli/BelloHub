@@ -123,6 +123,7 @@ struct VisitFormStepView: View {
     private var notices: some View {
         VisitAutosaveStatus(
             state: viewModel.autosave, isFinalized: viewModel.isFinalized,
+            hasStoredDraft: viewModel.savedRecord?.isDraft == true,
             formatters: viewModel.phoneClock, onRetry: { viewModel.retryAutosave() }
         )
         if viewModel.showsValidation, !viewModel.missingFieldNames.isEmpty, !viewModel.isFinalized {
