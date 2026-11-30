@@ -163,8 +163,9 @@ final class AccountUITests: XCTestCase {
         app.tapButton("more.accountRow")
         app.bringIntoView(app.buttons["account.deleteButton"])
         app.tapButton("account.deleteButton")
-        // One action line (D125): "billed by Apple" with Manage subscription at its end.
+        // The fact stays visible (App Store 5.1.1(v)), then one action line with Manage subscription at its end (D125).
         XCTAssertTrue(app.buttons["deleteAccount.manageSubscriptionButton"].waitToExist(timeout: 5))
+        XCTAssertTrue(app.element("deleteAccount.subscriptionNotice").exists, "the billing fact is not on screen")
         app.tapButton("deleteAccount.keepButton")
 
         app.terminate()
