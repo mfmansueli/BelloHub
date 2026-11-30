@@ -31,22 +31,6 @@
    "إرسال نموذج"
   ],
   [
-   "clientRecord.menu.sendForm",
-   "Client record ⋯ menu item that opens the Send form sheet (D132); replaces clientRecord.menu.sendHealthForm. Identical to formSend.title in every language. One line in a system menu (at most ~137 pt at 17 pt).",
-   "Send form",
-   "Enviar formulário",
-   "Enviar formulário",
-   "Enviar formulario",
-   "Enviar formulario",
-   "Invia modulo",
-   "Envoyer un formulaire",
-   "Formular senden",
-   "Form gönder",
-   "Kirim formulir",
-   "फ़ॉर्म भेजें",
-   "إرسال نموذج"
-  ],
-  [
    "formSend.intro",
    "Send form sheet: the one-line intro under the title (ScreenIntro, COPY-1). MUST fit one line (about 335 pt, footnote) in every language. 'This client' is the person whose record she opened.",
    "Choose the form. The link is just for this client.",
