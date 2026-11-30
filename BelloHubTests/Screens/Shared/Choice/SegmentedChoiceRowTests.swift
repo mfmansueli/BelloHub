@@ -198,7 +198,6 @@ struct SegmentedChoiceRowTests {
             "week start": LanguageRegionRules.weekStartOptions.map { LocalePreview.weekdayName($0, locale: locale) },
             "clock": [text("languageRegion.clock.24"), text("languageRegion.clock.12")],
             "compare mode": BeforeAfterCompareView.Mode.allCases.map { $0.title.resolved(in: locale) },
-            "option scope": [text("optionAdd.scope.once"), text("optionAdd.scope.save")],
             "record sections": ClientRecordSection.allCases.map { $0.title.resolved(in: locale) },
             "export audience": ExportAudience.allCases.map { $0.title.resolved(in: locale) },
             "patch hours": PatchTest.observationOptions.map { formatters.duration(minutes: $0 * 60) },

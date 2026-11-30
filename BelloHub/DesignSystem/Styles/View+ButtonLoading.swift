@@ -13,7 +13,8 @@ extension EnvironmentValues {
 
 extension View {
     /// The one busy state of the app, for any action that can take more than a moment: a spinner inside a
-    /// `BelloButtonStyle` button (in place of its words) or a shared row (`ListRowContent`: `MoreRow`, `ActionRow`, in
+    /// `BelloButtonStyle` button (in place of its words) or a shared row (`ListRowContent`: `SettingsRow`, `ActionRow`,
+    /// in
     /// place of its chevron) while its action runs. The button keeps its size and color (no jump, no greyed-out look)
     /// and ignores further taps, so she cannot start it twice; VoiceOver still reads its label. Put it on the button
     /// itself, not on a container: the taps of everything inside stop.

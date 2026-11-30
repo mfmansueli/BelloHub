@@ -109,14 +109,14 @@ struct RecoveryKeyContentView: View {
     private var exportRows: some View {
         ListCard(dividerInset: 72) {
             ShareLink(item: fileURL ?? URL(fileURLWithPath: "/dev/null")) {
-                MoreRow(icon: .download, tint: .sage, title: Text("recoveryKey.saveToFiles"),
+                SettingsRow(icon: .download, tint: .sage, title: Text("recoveryKey.saveToFiles"),
                         subtitle: Text("recoveryKey.saveToFiles.subtitle"))
             }
             .buttonStyle(.plain)
             .disabled(fileURL == nil)
             .accessibilityIdentifier("recoveryKey.saveToFilesButton")
             Button { viewModel.printKey(locale: locale) } label: {
-                MoreRow(icon: .print, tint: .peach, title: Text("recoveryKey.print"))
+                SettingsRow(icon: .print, tint: .peach, title: Text("recoveryKey.print"))
             }
             .accessibilityIdentifier("recoveryKey.printButton")
         }

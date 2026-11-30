@@ -228,7 +228,7 @@ struct CancelPolicyView: View {
     }
 
     private var noShowLabel: some View {
-        MoreRow(
+        SettingsRow(
             icon: .shield, tint: .rose, title: Text("bookingSettings.rules.noShow"),
             subtitle: Text(noShowSummary), showsChevron: true
         )

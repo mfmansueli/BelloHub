@@ -86,7 +86,7 @@ final class LocalizationScreenshotUITests: XCTestCase {
                 XCTAssertTrue(card.waitToExist(timeout: 10), "\(locale) \(look) held card")
                 app.bringIntoView(app.buttons["home.heldClientsCard.dismissButton"])
                 try check(app, locale, "home-held-\(look)")
-                app.openMoreRow("more.planRow")
+                app.openSettingsRow("more.planRow")
                 XCTAssertTrue(app.element("plan.registrations").waitToExist(timeout: 8), "\(locale) \(look) caption")
                 XCTAssertTrue(app.buttons["plan.choice.yearly"].waitToExist(timeout: 5), "\(locale) offers")
                 try check(app, locale, "plan-held-\(look)")

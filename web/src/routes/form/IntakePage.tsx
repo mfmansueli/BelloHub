@@ -192,8 +192,8 @@ function Intake({ token, context }: { token: string; context: FormContext }): JS
           <MessagePro url={whatsAppUrl(pro.whatsappE164, t('wa.sealFailed', { name: pro.firstName }))} name={pro.firstName} variant="secondary" />
         </div>
       ) : null}
-      <ErrorNotice error={failure} />
-      {failure === null ? null : <p class="meta" data-testid="retry-hint">{t('cl4.err.send')}</p>}
+      {/* D125: one card says both what did not happen and why (the separate hint line under it repeated "try again"). */}
+      <ErrorNotice error={failure} title={t('cl4.err.send')} />
 
       <p class="well well-icon">
         <Icon name="lock" />

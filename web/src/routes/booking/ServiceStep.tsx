@@ -17,7 +17,7 @@ import { Button } from '../../components/Button';
 import { Option, Segmented } from '../../components/Choices';
 import { TextField } from '../../components/Field';
 import { Screen, TopBar, Title, useDocumentTitle } from '../../components/Layout';
-import { Notice } from '../../components/Feedback';
+import { Notice, StatusLine } from '../../components/Feedback';
 import { useI18n } from '../../i18n';
 import { filterChoices, SEARCH_THRESHOLD } from '../../lib/choiceSearch';
 
@@ -127,9 +127,9 @@ export function ServiceStep({ profile }: { profile: PublicProfile }): JSX.Elemen
       {/* D62-12: a patch test is information, never a block; she arranges it with the client. */}
       {((hours) =>
         hours === undefined ? null : (
-          <Notice kind="quiet" icon="info" testId="patch-test">
+          <StatusLine icon="info" testId="patch-test">
             {t('bk2.patchTest', { name: profile.firstName, hours: format.hours(hours) })}
-          </Notice>
+          </StatusLine>
         ))(profile.services.find((candidate) => candidate.id === draft.serviceId)?.patchTestHoursBefore)}
 
       {/* D116: "Where?" only on a page that offers both; a home-visits-only page just says how the address is asked. */}
@@ -156,15 +156,15 @@ export function ServiceStep({ profile }: { profile: PublicProfile }): JSX.Elemen
             />
           </div>
           <div class="mt-sm">
-            <Notice kind="quiet" icon="info" testId="where-note" id="where-note">
+            <StatusLine icon="info" testId="where-note" id="where-note">
               {t(homeNoteKey(profile), { name: profile.firstName })}
-            </Notice>
+            </StatusLine>
           </div>
         </section>
       ) : mentionsHomeVisits(profile) ? (
-        <Notice kind="quiet" icon="house" testId="where-note">
+        <StatusLine icon="house" testId="where-note">
           {t(homeNoteKey(profile), { name: profile.firstName })}
-        </Notice>
+        </StatusLine>
       ) : null}
 
       {profile.addOns.length === 0 ? null : (

@@ -15,7 +15,7 @@ final class InboxKeyRotationUITests: XCTestCase {
 
     func testReplacingTheFormKeyAsksOnceAndShowsTheNewKey() {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiOnline", "fake"])
-        app.openMoreRow("more.privacyRow")
+        app.openSettingsRow("more.privacyRow")
         let keyRow = app.element("privacy.inboxKeyRow")
         XCTAssertTrue(keyRow.waitToExist(timeout: 5), "no form key on Privacy")
         let keyBefore = keyRow.label
