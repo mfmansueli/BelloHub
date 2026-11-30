@@ -15,7 +15,7 @@ import { SealError } from '../../crypto/envelope';
 import { currentInboxKey, sealAndSend } from '../../crypto/submit';
 import { Button } from '../../components/Button';
 import { Option } from '../../components/Choices';
-import { ErrorNotice, Notice } from '../../components/Feedback';
+import { ErrorNotice, Notice, StatusLine } from '../../components/Feedback';
 import { TextArea, TextField } from '../../components/Field';
 import { Icon } from '../../components/Icon';
 import { ProHeader, Screen, Title, useDocumentTitle } from '../../components/Layout';
@@ -182,9 +182,9 @@ export function CustomFormPage({ token, link, form }: Props): JSX.Element {
   };
 
   const sealedNote = (
-    <Notice kind="info" icon="lock" testId="cl10-sealed-note">
+    <StatusLine tone="success" icon="lock" testId="cl10-sealed-note">
       {t('cl10.sealedNote', { name: pro.firstName })}
-    </Notice>
+    </StatusLine>
   );
 
   if (step.kind === 'intro') {

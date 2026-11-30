@@ -440,6 +440,10 @@ the market's own shorter word with the same meaning, never by an abbreviation, a
   its new-things line and list word, the Clients badge and the To review footnote): there *Formular* is always one of
   her own forms and *Antwort* its answers, so the bare *Fragebogen* can only be the health form, as health.answers.pick
   already says. *Gesundheitsfragebogen* (21) stays the glossary term in titles, sheets, messages to the client and legal.
+- **de health history is *Anamnese*** (onb.record.intake.healthHistory, 8; translator MORE-1, 2026-11-30): what Kosmetik,
+  nail and PMU studios call the health questions before a first treatment (*Anamnesebogen*); *Gesundheitsanamnese* (19)
+  broke letter by letter in the bold toggle title at AX3 on the SE. The export's *Gesundheitsverlauf* is another thing
+  (allergies, forms and patch tests over time) and stays.
 - **es, es-MX, es-419 keep *Permitir notificaciones*** (onb.permissions.notifications.allow) although *notificaciones*
   (14) is longer than the button's 12: it is the word iOS uses in Settings and in the permission alert that follows
   the button, and *avisos* or *alertas* would name something else; the button's layout must give it the line instead.

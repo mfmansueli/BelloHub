@@ -25,7 +25,7 @@ final class ImportClientsUITests: XCTestCase {
         app.openClientsTab()
         let empty = app.buttons["clients.empty.importButton"]
         app.tapButton(empty.waitToExist(timeout: 3) ? "clients.empty.importButton" : "clients.importButton")
-        XCTAssertTrue(app.staticTexts["importClients.sources.title"].waitToExist(timeout: 5))
+        XCTAssertTrue(app.staticTexts["importClients.sources.intro"].waitToExist(timeout: 5))
     }
 
     func testContactsPastTheFreeRegistrationsOfferThePlan() {
@@ -83,7 +83,7 @@ final class ImportClientsUITests: XCTestCase {
         openImport(app)
 
         app.tapButton("importClients.source.spreadsheet")
-        XCTAssertTrue(app.staticTexts["importClients.mapping.title"].waitToExist(timeout: 5))
+        XCTAssertTrue(app.staticTexts["importClients.mapping.file"].waitToExist(timeout: 5))
         XCTAssertTrue(app.element("importClients.mapping.namePicker").exists)
         XCTAssertTrue(app.element("importClients.mapping.phonePicker").exists)
         app.tapButton("importClients.mapping.continueButton")

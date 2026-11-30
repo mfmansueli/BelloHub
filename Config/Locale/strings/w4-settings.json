@@ -207,22 +207,6 @@
    "لا توجد إجابات مقترحة لهذا الحقل."
   ],
   [
-   "recordTemplate.answers.restore",
-   "Suggested answers sheet: button that brings back the answers the profession suggests for this field.",
-   "Put back the suggested answers",
-   "Restaurar as respostas sugeridas",
-   "Repor as respostas sugeridas",
-   "Restaurar las respuestas sugeridas",
-   "Restaurar las respuestas sugeridas",
-   "Ripristina le risposte suggerite",
-   "Remettre les réponses suggérées",
-   "Vorgeschlagene Antworten wiederherstellen",
-   "Önerilen yanıtları geri getir",
-   "Kembalikan jawaban yang disarankan",
-   "सुझाए गए जवाब वापस लाएँ",
-   "استعادة الإجابات المقترحة"
-  ],
-  [
    "services.delete.upcoming",
    "Delete-service dialog: first sentence when visits still to come use the service (SET-14). They stay booked and keep the service's name; the existing services.delete.message follows. %lld is the count.",
    {

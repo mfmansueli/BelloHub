@@ -16,12 +16,12 @@ extension SheetSurfaceAuditUITests {
         importSheets + homeSheets + moreSheets + recordSheets + agendaSheets + otherSheets
 
     static let importSheets: [SheetSurfaceVisit] = [
-        SheetSurfaceVisit(name: "import-sources", kind: .sheet, ready: "importClients.sources.title") { app in
+        SheetSurfaceVisit(name: "import-sources", kind: .sheet, ready: "importClients.sources.intro") { app in
             app.openSettingsRow("more.importRow")
         },
         SheetSurfaceVisit(
             name: "import-mapping", kind: .sheet, arguments: ["-uiSeed", "onboarded", "-uiSpreadsheet", "clients"],
-            ready: "importClients.mapping.title"
+            ready: "importClients.mapping.file"
         ) { app in
             app.openSettingsRow("more.importRow")
             app.tapButton("importClients.source.spreadsheet")
@@ -164,10 +164,12 @@ extension SheetSurfaceAuditUITests {
         },
         SheetSurfaceVisit(name: "field-editor", kind: .sheet, ready: "fieldEditor.nameField") { app in
             app.openSettingsRow("more.recordFieldsRow")
-            app.tapButton("recordTemplate.addFieldButton")
+            app.tapButton("recordTemplate.addClientFieldButton")
         },
         SheetSurfaceVisit(name: "option-add", kind: .sheet, isPartial: true, ready: "optionAdd.field") { app in
             app.openSettingsRow("more.personalizationRow")
+            _ = app.scrollUntilExists(app.buttons["savedAnswers.list.saved.technique"])
+            app.tapButton("savedAnswers.list.saved.technique")
             app.tapButton("personalization.addButton")
         },
         SheetSurfaceVisit(name: "legal-notice", kind: .sheet, ready: "legalNotice.body") { app in
