@@ -51,6 +51,9 @@ final class RecordShotsUITests: XCTestCase {
         save(app, "\(prefix)-2-history")
         app.swipeDown()
         app.swipeDown()
+        // At AX3 the switch sits below the fold: a tap where its cell is would land on the tab bar.
+        let sections = app.descendants(matching: .any).matching(identifier: "clientRecord.sections").firstMatch
+        if app.scrollUntilExists(sections) { app.bringIntoView(sections) }
         app.showRecordSection(2)
         save(app, "\(prefix)-3-info")
         app.swipeUp()

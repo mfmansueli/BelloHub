@@ -24,6 +24,10 @@ struct SegmentGrid<Value: Hashable>: View {
     let columns: Int
     /// On the one accessibility element of the grid.
     let identifier: String
+    /// Lets an option of several words wrap between them, never inside one: the row's fallback when even the smallest
+    /// size cannot hold every option on one line ("Fachperson im Gesundheitswesen"). Its ideal width is then the
+    /// widest word (`WordFitLayout`).
+    var wrapsBetweenWords = false
 
     @Environment(\.differentiatesWithoutColor) private var differentiatesWithoutColor
 
@@ -67,10 +71,21 @@ struct SegmentGrid<Value: Hashable>: View {
                 }
                 // Its ideal width is the whole option on one line, which `SegmentGridLayout` gives every cell: no
                 // hidden copies to measure (a snapshot would read them as drawn under the centered word).
-                // One line, always (D136): at the smallest size a word too long shrinks rather than wraps.
-                Text(verbatim: text)
-                    .lineLimit(1)
-                    .minimumScaleFactor(Self.lastResortScale)
+                if wrapsBetweenWords {
+                    WordFitLayout {
+                        Text(verbatim: text)
+                            .multilineTextAlignment(.center)
+                            .fixedSize(horizontal: false, vertical: true)
+                        ForEach(Array(WordFitLayout.words(of: text).enumerated()), id: \.offset) { _, word in
+                            Text(verbatim: word).hidden().accessibilityHidden(true)
+                        }
+                    }
+                } else {
+                    // One line (D136): at the smallest size a word too long shrinks rather than wraps.
+                    Text(verbatim: text)
+                        .lineLimit(1)
+                        .minimumScaleFactor(Self.lastResortScale)
+                }
             }
             .font(Typography.metaStrong)
             .foregroundStyle(selected ? Palette.selectionInk : Palette.ink)

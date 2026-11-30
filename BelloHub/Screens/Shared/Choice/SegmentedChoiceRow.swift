@@ -64,13 +64,20 @@ struct SegmentedChoiceRow<Value: Hashable>: View {
         let forms = forms
         let oneRow = forms.first { $0.gridTag != nil }
         // Explicit children, in `SegmentedChoiceForm`'s order: `ViewThatFits` tries each one as a candidate, and the
-        // one row once per text size, largest first. None fitting, it shows the last: the row at the smallest size.
+        // one row once per text size, largest first, each option on one line; then, for options of several words, the
+        // same sizes wrapping between whole words. None fitting, it shows the last: one line at the smallest size,
+        // where a word too long shrinks a little.
         ViewThatFits(in: .horizontal) {
             if forms.contains(.segments) { segmented }
             if let oneRow {
-                ForEach(SegmentedChoiceForm.textSizes(upTo: dynamicTypeSize), id: \.self) { size in
-                    grid(oneRow, textSize: size)
+                let sizes = SegmentedChoiceForm.textSizes(upTo: dynamicTypeSize)
+                ForEach(sizes, id: \.self) { size in
+                    grid(oneRow, textSize: size, wraps: false)
                 }
+                ForEach(sizes, id: \.self) { size in
+                    grid(oneRow, textSize: size, wraps: true)
+                }
+                grid(oneRow, textSize: .xSmall, wraps: false)
             }
             if forms.contains(.menu) { menu }
         }
@@ -99,12 +106,12 @@ struct SegmentedChoiceRow<Value: Hashable>: View {
     // MARK: - Grid
 
     /// The one row with its words at `textSize` at most (D136); the title over it keeps her own size.
-    private func grid(_ form: SegmentedChoiceForm, textSize: DynamicTypeSize) -> some View {
+    private func grid(_ form: SegmentedChoiceForm, textSize: DynamicTypeSize, wraps: Bool) -> some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
             heading
             SegmentGrid(
                 accessibilityTitle: title.resolved(in: locale), selection: $selection, options: options, label: label,
-                columns: form.gridColumns ?? 1, identifier: identifier
+                columns: form.gridColumns ?? 1, identifier: identifier, wrapsBetweenWords: wraps
             )
             .dynamicTypeSize(...textSize)
         }

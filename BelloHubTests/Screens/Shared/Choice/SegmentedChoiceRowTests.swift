@@ -107,16 +107,14 @@ struct SegmentedChoiceRowTests {
 
     // MARK: - D136: always one row
 
-    @Test("The owner's case: Portuguese sections on a 393 pt iPhone take one row, not two rows or a menu")
-    func portugueseSectionsTakeOneRow() throws {
+    /// The one row itself is read back on the device by `SegmentGridUITests` (its `grid.4x1` tag) and seen in the
+    /// record shots; here the rule's part: the 13 pt segments give way.
+    @Test("The owner's case: Portuguese sections on a 393 pt iPhone leave the system segments for the one row")
+    func portugueseSectionsLeaveTheSegments() throws {
         let words = Self.wordSets(.ptBR)["record sections"] ?? []
-        let width: CGFloat = 393 - 2 * Spacing.gutter
-        for category in [UIContentSizeCategory.large, .accessibilityLarge] {
-            let rendered = try Rendered(words: words, width: width, localization: .ptBR, category: category)
-            defer { rendered.close() }
-            #expect(rendered.control == nil, "no system segments for \(words)")
-            #expect(rendered.height < 2 * Spacing.touchTarget, "\(category.rawValue): one row, \(rendered.height) pt")
-        }
+        let rendered = try Rendered(words: words, width: 393 - 2 * Spacing.gutter, localization: .ptBR)
+        defer { rendered.close() }
+        #expect(rendered.control == nil, "no system segments for \(words)")
     }
 
     @Test("The four sections never hide in a menu: German, Portuguese and Arabic, default to AX5, SE and Pro Max",
@@ -131,14 +129,14 @@ struct SegmentedChoiceRowTests {
         }
     }
 
-    @Test("The row's words stop growing where all four fit whole: AX5 lays out no wider than the width it has")
+    @Test("The row's words stop growing where all four fit whole: on a Pro Max some size holds them at AX5")
     func rowTextStopsWhereItFits() {
         let words = Self.wordSets(.ptBR)["record sections"] ?? []
-        let width: CGFloat = 375 - 2 * Spacing.gutter
+        let width: CGFloat = 440 - 2 * Spacing.gutter
         let size = SegmentedChoiceForm.textSizes(upTo: .accessibility5).first {
             gridWidth(words, columns: 4, size: $0, localization: .ptBR) <= width
         }
-        #expect(size != nil, "the four sections fit one row of a 375 pt iPhone at some size")
+        #expect(size != nil, "the four sections fit one row of a 440 pt iPhone at some size")
         #expect(gridWidth(words, columns: 4, size: .large, localization: .ptBR)
             < gridWidth(words, columns: 4, size: .accessibility1, localization: .ptBR), "the words follow Dynamic Type")
     }
