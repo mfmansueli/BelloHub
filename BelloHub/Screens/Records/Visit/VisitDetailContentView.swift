@@ -117,7 +117,10 @@ struct VisitDetailContentView: View {
                     onAdd: openFlow, onCompare: { comparing = ComparedPhotos(first: $0, second: $1) },
                     onOpen: openPhoto
                 )
-                VisitFieldsCard(values: values, entries: viewModel.entries)
+                VisitFieldsCard(
+                    values: values, entries: viewModel.entries, corrections: viewModel.corrections,
+                    now: viewModel.now()
+                )
                 VisitLinksCard(incidents: viewModel.incidents, documents: viewModel.documents, formatters: formatters,
                                onReportIncident: reportIncident, onOpenIncident: openIncident)
                 actions(state: state)
@@ -133,15 +136,12 @@ struct VisitDetailContentView: View {
 
     // MARK: - Sections
 
+    /// Level 2 (D125): continuing the draft is an action, not urgent; the header's chip already says draft.
     private var draftNotice: some View {
-        VStack(alignment: .leading, spacing: Spacing.md) {
-            InlineNotice(style: .info, title: "visitDetail.draft.title", message: "visitDetail.draft.message")
-            Button(action: openFlow) {
-                Label { Text("visitDetail.draft.continue") } icon: { Image(icon: .compose) }
-            }
-            .buttonStyle(.belloPrimary)
-            .accessibilityIdentifier("visitDetail.continueButton")
-        }
+        ActionLine(
+            text: Text("visitDetail.draft.title"), actionTitle: Text("visitDetail.draft.continue"),
+            identifier: "visitDetail.continueButton", hint: Text("visitDetail.draft.message"), action: openFlow
+        )
     }
 
     private func actions(state: VisitRecordState) -> some View {

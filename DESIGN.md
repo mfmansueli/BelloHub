@@ -645,7 +645,7 @@ card. Identifiers `home.pageOffline`, `home.pageOffline.button`.
 | 3.2 Appointment (pushed, `AgendaRoute.appointment`; the client's name opens her record, `AgendaRoute.clientRecord`; the kit's client header with Important to know, title block with the plan chip, notices one at a time, "Before you start" section, last visit with what she wrote, main action pinned; D127 deleted the 3.3 BeforeYouStart sheet), 3.5 Cancel, 3.6 MessageClient, 3.7 NoShowMark, 2.12 RunningLate, Edit appointment (toolbar "Edit" while the visit holds its time, D62-7; the service changes on a link visit too, with a footer that the booking page and the client hear of it, WORK-07; "Undo cancellation" also for her own cancel of a link visit, WORK-06) (sheets), 4.8 SessionPlan, 4.11 NoShowHistory (pushed) | `Screens/Appointments/` | one view model per screen; `MessageService` behind `MessageSending` | `appointment.*` and one prefix per sheet |
 | 2.4 Alerts | `Screens/Alerts/` (`AlertsContentView`, `AlertCard` (its icon above the words at the accessibility sizes, SNAP-1), `RecordPendingAlertCards`, `NotificationPermissionNotice`) | `AlertsViewModel` (`AlertsList`, `InboxAlerts` and `RecordPending` are pure) | `alerts.*`, `alerts.request.<bookingId>[.action]`, `alerts.reschedule.<requestId>[.action]`, `alerts.waitlist[.action]`, `alerts.records.<kind>:<id>[.action]` |
 | 2.10 BookingRequest, 2.11 RescheduleRequest, 2.9 Waitlist (pushed, `AgendaRoute.bookingRequest` / `.rescheduleRequest` / `.waitlist`) | `Screens/Inbox/` (`RequestSummaryCard`, `RequestAnswerBar`, `RequestOutcomeNotice`, `WaitlistPersonRow`) | one per screen over `BookingSyncService` (`InboxRequestPhase`, `RescheduleTiming` pure; `WaitlistBoard` in `Models/Inbox`) | `bookingRequest.*`, `rescheduleRequest.*` (`.client`, `.note`, `.time` / `.current` / `.requested`, `.reason`, `.unverified`, `.resetCountToggle`, `.acceptButton`, `.declineButton`, `.declineConfirmButton`, `.declineSuggestButton`, `.outcome`, `.next.openVisit`, `.next.message`, `.reason.planNeeded`, `.historyButton`, `.timing`, `.slotTaken`, `.missing`), `waitlist.*` (`.openTime`, `.person.<id>`, `.offer.<id>`, `.offerAllButton`, `.slotTaken`, `.empty`, `.error`) |
-| 5.1 to 5.9 Visit form (`fullScreenCover`, own stack: the one-screen form with drafts at the root; Listening, Organizing, Review, Camera, Saved and the record pushed on it) | `Screens/Treatment/` (`Steps/VisitFormStepView`, `Form/VisitDetailsCard`, `Form/VisitPhotosSection`, `Form/VisitAutosaveStatus`, `Form/VisitNextSessionPicker`, `Steps/SavedStepView`) | `TreatmentFlowViewModel` (+ draft, photos, options, review, voice; `TreatmentRecordBuilder`, `TreatmentDraftLoader`, `VisitFormSections` pure); voice and AI behind `VoiceCapturing` / `RecordStructuring` (unavailable stubs in v1, D53) | `treatmentFlow.*`, `visitForm.*` |
+| 5.1 to 5.9 Visit form (`fullScreenCover`, own stack: the one-screen form with drafts at the root; Listening, Organizing, Review, Camera, Saved and the record pushed on it) | `Screens/Treatment/` (`Steps/VisitFormStepView`, `Rows/VisitChangeRow`, `Sheets/VisitServiceSheet`, `Sheets/VisitPlanSheet`, `Form/VisitFormFieldView`, `Form/VisitFieldLabel`, `Form/VisitPhotosSection`, `Form/VisitAutosaveStatus`, `Form/VisitNextSessionPicker`, `Steps/ReviewStepView`, `Steps/SavedStepView`, `Rows/SavedStepRow`) | `TreatmentFlowViewModel` (+ draft, photos, options, review, voice; `TreatmentRecordBuilder`, `TreatmentDraftLoader`, `VisitFormSections` pure); voice and AI behind `VoiceCapturing` / `RecordStructuring` (unavailable stubs in v1, D53) | `treatmentFlow.*`, `visitForm.*` |
 | 4.7 RecordHistory (pushed, `RecordRoute.history`), 4.9 Incident and 4.10 ExportRecord (sheets, `RecordSheet`) | `Screens/Records/` | history, incident and export view models | `recordHistory.*`, `incident.*`, `exportRecord.*` |
 | 7.5 AISettings | `Screens/AISettings/` | one screen | `aiSettings.*` (no More row in v1, D83; DEBUG `-uiRoute aiSettings`) |
 | 7.1 Account (+ Delete account sheet) | `Screens/Account/` | `AccountViewModel` (the sheet runs on it; `AccountDeletionFlow`, `AccountRules` pure) | `account.*` (`account.signOutButton`, `account.languageRegionRow`, `account.nameField`) |
@@ -1538,13 +1538,24 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
   wait in an "Organize" card.
 - **Visit details** show everything the record holds with corrections applied, the photos, incidents and linked
   documents, and the change history collapsed at the end. Actions: Add photo, Complete (the visit form), Use as the
-  base of a new visit (choose parts; never photos, result, reaction, day or signed documents).
-- **Visit form**: one screen, any order. Photos first or last (one "Take photo" button: before, then after, then
-  progress; kind and visibility change on the tile), client, service and the real visit day, a quick note, the
-  profession's fields (needed fields never fold), result and reaction, aftercare and "Remember next time". It saves a
-  draft by itself (`VisitAutosaveStatus` says saving, saved at, or not saved with a retry). "Finalize record" is the
-  one primary action; the confirmation is compact (open the record, book the return, done). Closing with a draft asks
-  keep or delete.
+  base of a new visit (choose parts; never photos, result, reaction, day or signed documents). Add correction / Edit
+  is the kit's change sheet (✕ and title, the field as chips, the new text, before → after, the reason with three
+  quick-reason chips, "Save correction"); a corrected field reads "Corrected yesterday · I typed it wrong" under its
+  value (footnote, `ink2`). The reaction note picks what happened, the area and what she did as chips (D129j).
+- **Visit form** (VISIT-1, the approved prototype `clientes-2026-11`, D129): one screen, any order. From the top:
+  the client (`ClientSummaryHeader` with Important to know, which opens her record over the flow); one card with the
+  service row (when, and "booked for 16:00" or "choose the appointment") and the plan row ("Session 3 of 6"), each with
+  "Change" (`VisitChangeRow`) opening `VisitServiceSheet` (service, booking link, day) or `VisitPlanSheet`; the
+  draft line (`VisitAutosaveStatus`, "Draft saved at HH:MM" on the iPhone's clock, `Formatters.onPhoneClock`); the
+  notices by level (D125); "Dictate" and "Use as base" stacked full width (`belloSecondary`; Use as base copies a past
+  visit's chosen parts into the empty fields only); the photos as 96 x 120 tiles ending in dashed "Take photo" and
+  "Library" tiles; then three sections, "What was done" (her fields, the quick note, "More fields (n)"), "How it went"
+  ("How did it go?" as four chips, the reaction field only after Reaction or when it has words) and "Next steps"
+  (aftercare, remember next time, "Come back in" as 2/4/6/8 weeks, the service's interval and "No return visit",
+  with "Around <day>" under them). Every field has its name above it (`VisitFieldLabel`) with a "Needed" capsule when
+  her template needs it to finalize, coral once she tried; her options are always chips (`OptionChipsPicker`, D129b)
+  with "+ New option". It saves a draft by itself; "Finalize" is the one primary action. Closing with a draft asks
+  Keep draft / Delete draft / Keep writing (a plain button: the popover drops a cancel-role one).
 - **Appointment** (D127, the one screen about a booking; "Before you start" is no longer a sheet): top to bottom, the
   kit's `ClientSummaryHeader` (Important to know: allergies, sensitivities, her note; a tap opens her record), the
   title block (day and time, the service as the title, status / home visit / late chips, the plan chip that opens the
@@ -1580,8 +1591,13 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
 - **Hand-offs into New appointment** carry a `NewAppointmentPrefill`: "Book return" on the Saved step opens on the
   visit's service at the suggested day, rounded to the quarter hour; the incident's "Book a check visit" opens a
   reaction check for the incident's visit service.
-- **Saved step**: when the record's booking is still open and has started, a card says so and offers Mark completed
-  (never automatic); after it, "The booking is marked completed." Then `SavedFollowUpCards`: after a reaction she
+- **Saved step ("Visit logged", VISIT-1)**: meta "Name · Today, 16:00", the title, chips "Finalized" and "Editable
+  until 16:00 tomorrow" (the iPhone's clock); "Next steps" as rows (`SavedStepRow`, order from `SavedNextSteps`):
+  Send aftercare and check-in (a visit with a booking), Book return visit ("In 4 weeks · Dec 27"), Mark as done
+  ("Appointment at 16:00", while the booking is open; a failure is the level 3 card under it, success the toast), and
+  after a reaction Log a reaction, Book a check visit and Remind me tomorrow to talk to <name>; then "Summary"
+  (`VisitRecap`: how it went, every filled field, photos) with "Open record", and Done. Before VISIT-1 it was
+  `SavedFollowUpCards`: after a reaction she
   noted, a card "You noted a reaction at this visit." with "Log a reaction", "Book a check visit" (secondary) and
   "Remind me tomorrow" (tertiary, only with notifications allowed; then "Reminder set for tomorrow morning."); for a
   visit with a booking, "Send this service's aftercare and a check-in link." with "Send aftercare" (secondary) opens 3.6 on the Aftercare reply, with the service's aftercare
@@ -1626,7 +1642,7 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
   under the header without scrolling; a day with visits opens an hour before now today, otherwise at its first visit
   (`CalendarDayLayout.opening`). "Add an appointment" and "Nothing booked this day" are gone: the free blocks and +
   cover them.
-- **Visit form, locked**: "Open visit details" (secondary) under the locked notice.
+- **Visit form, locked**: a level 2 action line "This record is locked" with "Open visit details" (D125).
 - **Clients, no matches**: "Look in Archived" (when archived clients match the search), "Clear search", or "Show all"
   on a chip that leaves no one.
 - An undo tapped after its 15 minutes says "This can only be undone right after the change."
@@ -1687,8 +1703,8 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
   a plan" first, each plan as "Legs · session 3 of 6"), only when the client has a plan running; choosing a plan
   takes its service. Opened from "Book session n" or a plan's queue row it starts on the plan, its service and the
   plan's day (a past day opens today).
-- **Visit form**: `VisitPlanCard` above the fields when the client has a plan: picker and "Session n of N" in sage;
-  read only once the record is locked. Visit details: a sage row "Legs · session 3 of 6" (`visitDetail.plan`) that
+- **Visit form**: the plan row of the top card when the client has a plan ("Session n of N", "Change" opens
+  `VisitPlanSheet`); read only once the record is locked. Visit details: a sage row "Legs · session 3 of 6" (`visitDetail.plan`) that
   opens the plan. Appointment and Before you start: the plan row says the visit's session, or "next is session n of
   N" for a visit in no plan.
 - **To reach out**: a plan's session due with nothing booked is a return row ("Legs: session 3 of 6 is due, and

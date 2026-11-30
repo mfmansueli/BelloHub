@@ -655,8 +655,9 @@ SECONDARY_KEY = re.compile(r'"([a-z][A-Za-z0-9]*(?:\.[A-Za-z0-9]+)+)"')
 
 def secondary_text_keys():
     """The keys of every screen intro and section subtitle in Screens/ (COPY-1, DESIGN.md "Secondary text"): the
-    argument of `ScreenIntro(`, and the `subtitle:` of a `SettingsSection(` or an `OnboardingStepLayout(` (within
-    the three lines a call takes at most)."""
+    argument of `ScreenIntro(`, the `subtitle:` of a `SettingsSection(` or an `OnboardingStepLayout(`, and the
+    `intro:` of a `ChangeConfirmSheet(`, which it draws as a ScreenIntro (within the three lines a call takes at
+    most)."""
     found = {}
     for path in swift_files("BelloHub/Screens"):
         with open(path, encoding="utf-8") as handle:
@@ -669,6 +670,10 @@ def secondary_text_keys():
                 window = " ".join(lines[index:index + 3])
                 if "subtitle:" in window:
                     segments.append(re.split(r"\)\s*\{|,\s*[a-zA-Z]+:", window.split("subtitle:", 1)[1])[0])
+            if "ChangeConfirmSheet(" in line:
+                window = " ".join(lines[index:index + 3])
+                if "intro:" in window:
+                    segments.append(re.split(r",\s*[a-zA-Z]+:", window.split("intro:", 1)[1])[0])
             for segment in segments:
                 for key in SECONDARY_KEY.findall(segment):
                     found.setdefault(key, os.path.relpath(path, lib.ROOT))

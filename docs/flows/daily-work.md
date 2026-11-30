@@ -277,30 +277,29 @@ Copy issues: 15bdb651 ("Skin barrier repair" prompt replaced by "Legs, spring"; 
 ### 5.5 Visit form  (Treatment/, the root of the `fullScreenCover`)
 Reached from: Appointment Register / Continue / Open (`AppointmentContentView.swift:338`); client profile Register visit; Home Register visit (client picker); Home / Alerts records owed; queue "Continue"; Visit details Continue / Add photo.
 Purpose: write down the visit in seconds, photos included, and finalize it.
-Next step shown: "Finalize record" / "Save changes" with "Everything is already saved as a draft" (`Treatment/Steps/VisitFormStepView.swift:252-275`) - ✅
+Next step shown: "Finalize" / "Save changes" (`Treatment/Steps/VisitFormStepView.swift`, bottom bar) - ✅ (VISIT-1, D129: the approved prototype's layout)
 Taps from Home / appointment / client: 2 (Register visit, pick client) / 1 / 1
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| Appointment link card: linked / "Which appointment is this visit for?" / Not this appointment / None of these | ties the record to today's booking (`Treatment/Form/VisitBookingLinkCard.swift:26-55`) | yes | 🔧 | f9afbbf (RT-01) |
-| Client header (name, "Important to know" line, chevron) | the client's record in a sheet over the flow; ✕ returns to the draft (`Shared/Client/ClientSummaryHeader.swift`) | yes | 🔧 KIT-1 | D126: the kit's compact header, the same "Important to know" rule as the record (`ImportantToKnow`) |
-| Visit day and time | date, capped at now (`Treatment/Form/VisitDetailsCard.swift:24`) | yes | ✅ | |
-| Service picker | rebuilds the fields (`VisitDetailsCard.swift:55`) | yes | ✅ | |
-| Autosave line + Try again | retry (`Treatment/Form/VisitAutosaveStatus.swift:32`) | yes | 🔧 KIT-1 | Notice level 1 (`StatusLine`, D126) |
-| Locked notice "add a correction from the visit's details" + Open visit details | Visit details | yes | 🔧 a1413d90 | A button under the notice opens Visit details, where Add correction is (RT-15, WORK-26) |
-| Take photo | 5.8 Camera (`Treatment/Form/VisitPhotosSection.swift:38`) | yes | ✅ | |
-| Choose from library | PhotosPicker, stored (`VisitPhotosSection.swift:43`) | yes | ✅ | |
-| Photo tile menu: Type / Who can see it / Delete photo | saves (`VisitPhotosSection.swift:63-72`) | yes | ✅ | sharing choices need consent; no link to record the consent from here |
-| Dictate | voice path (`VisitFormStepView.swift:102`) | deferred | ✅ | hidden in Release (D53), honest |
-| Quick note | draft (`:110`) | yes | ✅ | |
-| Treatment details: Same as last visit, fields, "+ New option" (`OptionChipsPicker` + the kit's New option sheet, KIT-1), More fields | draft, options saved for reuse (`:119-196`, `:234-249`) | yes | 🔧 2df2165d | saving a quick answer or product for reuse fails silently (RT-12 open, `TreatmentFlowViewModel+Options.swift`) (w4-work: a failed save says so in the notice) |
-| Result picker + reaction fields | draft | yes | 🔧 30a3fdc | A result she did not pick is stored as "Not recorded", never "Neutral" (RT-15, WORK-26) |
-| Aftercare and next steps: fields + "Come back in" chips | return date in 2.7 To reach out, This week and Home (`Models/Client/FollowUpPlanner.swift`) | yes | 🔧 f6d1bdc | The chosen weeks set the client's return, and a visit written without a booking counts as her last visit (RT-04, WORK-02) |
-| Finalize record / Save changes | finalize, push 5.6 Saved (`:261`) | yes | ✅ | |
-| Close | autosave; draft: Keep draft / Delete draft / Keep writing (`Treatment/TreatmentFlowHost.swift:38-50, 75-84`) | yes | 🔧 6f019cc8 | RT-05 open: a finalized record whose last edit could not be saved closes at once and loses that edit (w4-work: "Your last change is not saved": Try again / Close without this change / Keep writing) |
-| Locked: Done | close (`VisitFormStepView.swift:255`) | yes | ✅ | |
-States: loading - skeleton; error - "We could not open this record. Try again." + retry; missing client - message + Close (`Treatment/Components/TreatmentFlowStateView.swift:32-55`); empty finalize - "nothing to save" line (`:59`); autosave failed - "Not saved yet. What you wrote is still here." + Try again; offline - local only, fine.
-Friction: from Home "Register visit" still needs a client pick, and the picker has no "New client" for a walk-in (RT-09, `Shared/ClientRecord/ClientPickerSheet.swift`, mapped in the Home pass). Required fields are said quietly until Finalize; good.
-Copy issues: brand written "Bello" in camera texts ("Bello needs the camera", "Saved only in Bello") - the product is Bello Hub; `visitForm.leave.message` "finish it later from the client's record or from Home" while the queue reason says "you chose Finish later" (`followUpQueue.reason.unfinished`), a button that no longer exists (the dialog says "Keep draft").
+| Client header (name, "Important to know" line, chevron) | the client's record in a sheet over the flow; ✕ returns to the draft (`Shared/Client/ClientSummaryHeader.swift`) | yes | 🔧 KIT-1, VISIT-1 | at the top of the form, card style |
+| Service row + "Change" (when, "booked for 16:00" / "choose the appointment") | `Treatment/Sheets/VisitServiceSheet.swift`: her services (edit/delete on touch and hold, New service), the booking link (linked / Not this appointment / which one, RT-01) and the day, capped at now | yes | 🔧 VISIT-1 | replaces VisitDetailsCard + VisitBookingLinkCard; line from `VisitServiceLine` |
+| Plan row + "Change" ("Session 3 of 6") | `Treatment/Sheets/VisitPlanSheet.swift` | yes | 🔧 VISIT-1 | replaces VisitPlanCard |
+| Draft line + Try again | retry (`Treatment/Form/VisitAutosaveStatus.swift`) | yes | 🔧 VISIT-1 | "Draft saved at" on the iPhone's clock (was the business zone: 20:07 at 00:07, D129f); a failed save shows only here (D125) |
+| Locked: action line "This record is locked" · Open visit details | Visit details | yes | 🔧 VISIT-1 | level 2 `ActionLine` (D125), WORK-26 kept |
+| Dictate / Use as base (stacked, full width) | voice path (hidden in Release, D53) / `ReuseVisitSheet` "Use": the chosen parts of her last visit into the empty fields only | yes | 🔧 VISIT-1 | "Same as last visit" is now Use as base (D129e) |
+| Photo tiles + Take photo / Library tiles | 5.8 Camera / system picker; tile menu: Type / Who can see it / Delete photo | yes | 🔧 VISIT-1 | tiles wrap instead of scrolling sideways |
+| What was done: her fields (name + "Needed" mark), quick note, More fields (n) | draft; "+ New option" saves to Saved answers (`OptionChipsPicker`) | yes | 🔧 VISIT-1 | options always chips on the form (D129b); RT-12 open |
+| How it went: "How did it go?" chips + reaction field (after Reaction or when filled) | draft | yes | 🔧 VISIT-1 | `VisitFormSections.showsReaction`; "Not recorded" rule kept (WORK-26) |
+| Next steps: aftercare, remember next time, "Come back in" chips (2/4/6/8 weeks, the service's interval, No return visit) + "Around <day>" | return date in To reach out, This week and Home | yes | 🔧 VISIT-1 | `VisitReturnChoices`; WORK-02 kept |
+| Finalize / Save changes | finalize, push 5.6 Saved | yes | ✅ | missing needed fields: one level 1 line "Still to fill in: X and Y…" and the marks turn coral |
+| Close | autosave; draft: Keep draft / Delete draft / Keep writing (`Treatment/TreatmentFlowHost.swift`) | yes | 🔧 VISIT-1 | "Keep writing" was not drawn: the popover drops a cancel-role button; now a plain button. Delete draft asks again with the kit's removal question (D129k); UI test `testClosingOffersKeepWriting` covers both |
+| Locked: Done | close | yes | ✅ | |
+States: loading - skeleton; error - "We could not open this record. Try again." + retry; missing client - message + Close (`Treatment/Components/TreatmentFlowStateView.swift`); empty finalize - "nothing to save" line; autosave failed - the draft line with Try again; offline - local only, fine.
+Friction: from Home "Register visit" still needs a client pick, and the picker has no "New client" for a walk-in (RT-09, `Shared/ClientRecord/ClientPickerSheet.swift`, mapped in the Home pass).
+Copy issues: brand written "Bello" in camera texts ("Bello needs the camera", "Saved only in Bello") - the product is Bello Hub; `visitForm.leave.message` "finish it later from the client's record or from Home" while the queue reason says "you chose Finish later" (`followUpQueue.reason.unfinished`).
+
+### 5.4 Review (dictation)  (Treatment/Steps/ReviewStepView.swift)
+"Check what I understood": one card of rows, each with Use (chosen to start) / Don't use, the footnote "Organized on this iPhone…", and "Add to record", which puts what she uses into the form as a draft (D129d). 🔧 VISIT-1 (was Keep / Edit / Drop with a Keep all button and the save off until every card was decided).
 
 ### 5.8 Camera  (Treatment/Steps/CameraStepView.swift)
 Reached from: visit form Take photo.
@@ -308,29 +307,29 @@ Purpose: a framed before/after photo kept only in the app.
 Next step shown: "Take photo", then "Save photo" / "Retake" (`CameraStepView.swift:117, 180-186`) - ✅
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
+| Before / After / Progress (segments, the menu row when a word would not fit) | the kind of this photo; the reference follows it | yes | 🔧 VISIT-1 | the prototype's switch on top; "Previous photo: Nov 2" / "No previous photo" tag on the preview |
 | Flash toggle | (`:109`) | yes | ✅ | |
 | Show previous photo + How visible | overlay of the last photo (`:130-145`) | yes | ✅ | |
-| Who can see this photo | visibility, consent-gated (`:163`) | yes | 🟡 | "needs the client's photo consent, which is not signed yet" with no way to record it |
+| Who can see this photo (segments) | visibility, consent-gated | yes | 🟡 | "needs the client's photo consent, which is not signed yet" with no way to record it |
 | Denied: Open Settings / Back | Settings / form (`:207-213`) | yes | 🔧 | RT-13 w5-japp1 daed268c: the permission is read again when she comes back; Open Settings saves the visit first and the text says it stays as a draft even if Bello Hub restarts |
 | No camera: message | form back | yes | ✅ | |
 States: as above. Copy issues: "Bello" brand (see 5.5).
 
 ### 5.6 Saved  (Treatment/Steps/SavedStepView.swift)
-Reached from: Finalize record.
+Reached from: Finalize.
 Purpose: close the visit's loop: the record is safe; book the return; tell the client how to care; close the booking.
-Next step shown: "Done" (primary), "Open record", "Book return visit" (`SavedStepView.swift:50-65`) - 🟡
+Next step shown: "Visit logged" with "Finalized" and "Editable until 16:00 tomorrow", then Next steps as rows and the Summary (VISIT-1, `SavedNextSteps`, `VisitRecap`) - ✅
 Taps from Home / appointment / client: - / - / -
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| "This appointment is not marked completed yet" + Mark completed | completes the booking (`:70-85`) | yes | 🔧 | a66c7cf (RT-10 second half) |
-| Done | closes the flow (`:51`) | yes | ✅ | |
-| Open record | Visit details inside the flow (`:54`) | yes | ✅ | opening the form again from there nests a full-screen flow (RT-15) |
-| Book return visit | 3.1 with the service and a rounded date (`:57-62`) | yes | 🔧 | d7cbba0 (RT-02); the date is "now + the chosen weeks", but the choice is not stored as data (RT-04) |
-| Send aftercare to the client | missing | no | 🔧 ded76e96 | RT-03 open: the aftercare reply is two screens away (Appointment > Message) and the service's aftercare template never reaches it (BS-06) (w4-work: Send aftercare on Saved (service text only, D66); before the booked end see JOURNEY-13) |
-| Reaction noted: Log a reaction / Book a check visit | missing | no | 🔧 ded76e96 | RT-14 open (w4-work: Log a reaction / Book a check visit on Saved) |
-States: booking completion error inline (`:73`); done notice "Appointment marked completed." (`:36`).
-Friction: "Done" is the primary, so the obvious tap ends the visit before the return is booked or the aftercare sent. A one-screen close-out (book return, send aftercare, mark completed) is the improvement the audit ranked first.
-Copy issues: `visitForm.saved.lock` is clear; `visitForm.saved.bookingOpen` fine.
+| Send aftercare and check-in (a visit with a booking) | 3.6 on the Aftercare reply with the service's text and the check-in link | yes | 🔧 VISIT-1 | was a card (WORK-04) |
+| Book return visit ("In 4 weeks · Dec 27") | 3.1 with the service and a rounded date | yes | 🔧 VISIT-1 | d7cbba0 (RT-02) |
+| Mark as done ("Appointment at 16:00") | completes the booking; failure: level 3 card with Try again; success: the toast, the row goes | yes | 🔧 VISIT-1 | the "Appointment marked completed." notice is gone (D125) |
+| After a reaction: Log a reaction / Book a check visit / Remind me tomorrow to talk to <name> | Incident sheet / 3.1 reaction check / a reminder tomorrow morning (✓ once set) | yes | 🔧 VISIT-1 | RT-14 kept |
+| Summary + Open record | Visit details inside the flow | yes | ✅ | opening the form again from there nests a full-screen flow (RT-15) |
+| Done | closes the flow | yes | ✅ | |
+States: booking completion error as a card under its row.
+Friction: none new; the one-screen close-out the audit ranked first is now the Next steps rows.
 
 ### Visit details (as reached from the flow)  (Records/Visit/)
 Mapped fully in `clients.md`; here only what the flow needs. Menu: Set visit day, Log a reaction (was Note an incident), Link to an appointment (🔧 f9afbbf), Add correction (`Records/Visit/VisitDetailContentView.swift:193-210`); Continue record / Complete information / Use as base (`:134-158`); Change history inline (`:170-190`, the record trail; 4.7 RecordHistory stays a DEBUG route). Photo tiles open the photo viewer: full screen, zoom, share with consent, who can see it (RT-06, WORK-11, 🔧 cf18835d). Incident rows open Incident detail (RT-07, WORK-03, 🔧 d7eba0d).

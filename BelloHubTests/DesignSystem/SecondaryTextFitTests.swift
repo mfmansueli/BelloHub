@@ -36,6 +36,7 @@ struct SecondaryTextFitTests {
         "onb.workplace.subtitle", "organizePhotos.intro",
         "recordTemplate.intro.client", "recordTemplate.intro.visit", "savedAnswers.intro", "tags.intro",
         "products.subtitle", "quickReplies.subtitle",
+        "personalization.rename.message",
         "recordHistory.correction.intro", "recordHistory.edit.intro", "recoveryKey.subtitle", "restoreKey.subtitle",
         "reuseVisit.intro", "runningLate.subtitle", "serviceCategories.subtitle", "sessionPlan.subtitle",
         "visitDay.intro", "visitDay.introLocked", "waitlist.subtitle", "waitlist.subtitle.none"

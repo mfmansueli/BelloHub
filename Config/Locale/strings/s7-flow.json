@@ -1439,22 +1439,6 @@
    "إعادة المحاولة"
   ],
   [
-   "treatmentFlow.review.badge",
-   "Review: badge above the title",
-   "Organized by AI, on this iPhone",
-   "Organizado por IA, neste iPhone",
-   "Organizado por IA, neste iPhone",
-   "Organizado por IA, en este iPhone",
-   "Organizado por IA, en este iPhone",
-   "Organizzato dall’IA, su questo iPhone",
-   "Organisé par l’IA, sur cet iPhone",
-   "Von KI geordnet, auf diesem iPhone",
-   "Yapay zekâyla düzenlendi, bu iPhone’da",
-   "Disusun oleh AI, di iPhone ini",
-   "AI द्वारा व्यवस्थित, इसी iPhone पर",
-   "نظّمه الذكاء الاصطناعي على هذا الـ iPhone"
-  ],
-  [
    "treatmentFlow.review.change",
    "Review: reopen a decided card",
    "Change",
@@ -1471,22 +1455,6 @@
    "تغيير"
   ],
   [
-   "treatmentFlow.review.drop",
-   "Review: drop a proposal",
-   "Drop",
-   "Descartar",
-   "Descartar",
-   "Descartar",
-   "Descartar",
-   "Scarta",
-   "Écarter",
-   "Verwerfen",
-   "Çıkar",
-   "Buang",
-   "हटाएँ",
-   "استبعاد"
-  ],
-  [
    "treatmentFlow.review.edit",
    "Review: edit a proposal",
    "Edit",
@@ -1501,54 +1469,6 @@
    "Ubah",
    "संपादित करें",
    "تعديل"
-  ],
-  [
-   "treatmentFlow.review.hint",
-   "Review: hint under the title",
-   "Keep, edit or drop each field. Nothing is saved until you decide on all of them.",
-   "Mantenha, edite ou descarte cada campo. Nada é salvo até você decidir sobre todos.",
-   "Mantenha, edite ou descarte cada campo. Nada é guardado até decidir sobre todos.",
-   "Conserva, edita o descarta cada campo. Nada se guarda hasta que decidas sobre todos.",
-   "Conserva, edita o descarta cada campo. Nada se guarda hasta que decidas sobre todos.",
-   "Tieni, modifica o scarta ogni campo. Nulla viene salvato finché non decidi su tutti.",
-   "Gardez, modifiez ou écartez chaque champ. Rien n’est enregistré avant d’avoir décidé pour tous.",
-   "Behalte, bearbeite oder verwirf jedes Feld. Nichts wird gesichert, bevor du alle entschieden hast.",
-   "Her alanı tutun, düzenleyin ya da çıkarın. Hepsine karar vermeden hiçbir şey kaydedilmez.",
-   "Simpan, ubah, atau buang tiap kolom. Tidak ada yang disimpan sampai kamu memutuskan semuanya.",
-   "हर फ़ील्ड को रखें, संपादित करें या हटाएँ। सभी पर फ़ैसला करने तक कुछ भी सहेजा नहीं जाता।",
-   "لكل حقل: إبقاء أو تعديل أو استبعاد. لا يُحفظ شيء قبل البت في الحقول كلها."
-  ],
-  [
-   "treatmentFlow.review.keep",
-   "Review: keep a proposal",
-   "Keep",
-   "Manter",
-   "Manter",
-   "Conservar",
-   "Conservar",
-   "Tieni",
-   "Garder",
-   "Behalten",
-   "Tut",
-   "Simpan",
-   "रखें",
-   "إبقاء"
-  ],
-  [
-   "treatmentFlow.review.keepAll",
-   "Review: keep every pending proposal",
-   "Keep all that is left",
-   "Manter todos os que faltam",
-   "Manter todos os que faltam",
-   "Conservar todos los que faltan",
-   "Conservar todos los que faltan",
-   "Tieni tutti quelli rimasti",
-   "Garder tous ceux qui restent",
-   "Alle übrigen behalten",
-   "Kalanların hepsini tut",
-   "Simpan semua yang tersisa",
-   "बचे हुए सभी रखें",
-   "إبقاء كل ما تبقّى"
   ],
   [
    "treatmentFlow.review.notMentioned",
@@ -1581,22 +1501,6 @@
    "Kamu membuang semuanya. Kamu bisa mengisi catatan sendiri atau kembali.",
    "आपने सब कुछ हटा दिया। आप रिकॉर्ड खुद भर सकते हैं या वापस जा सकते हैं।",
    "استُبعد كل شيء. يمكنك ملء السجل بنفسك أو الرجوع."
-  ],
-  [
-   "treatmentFlow.review.pending",
-   "Review: how many proposals still need a decision. %lld is the count",
-   "Decide on %lld more to continue.",
-   "Decida sobre mais %lld para continuar.",
-   "Decida sobre mais %lld para continuar.",
-   "Decide sobre %lld más para continuar.",
-   "Decide sobre %lld más para continuar.",
-   "Decidi su altri %lld per continuare.",
-   "Décidez pour %lld de plus pour continuer.",
-   "Entscheide über %lld weitere, um weiterzumachen.",
-   "Devam etmek için %lld alan için daha karar verin.",
-   "Putuskan %lld lagi untuk melanjutkan.",
-   "आगे बढ़ने के लिए %lld पर और फ़ैसला करें।",
-   "يلزم البتّ في %lld أخرى للمتابعة."
   ],
   [
    "treatmentFlow.review.rejected",

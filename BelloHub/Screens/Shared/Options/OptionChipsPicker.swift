@@ -50,16 +50,21 @@ struct OptionChipsPicker: View {
     let onTap: (String) -> Void
     /// "+ New option" at the end of the chips; nil hides it.
     var newOption: NewOption?
+    /// False where the screen draws the name above itself (the visit form's label with "Required", VISIT-1); the
+    /// chips still say what they are to VoiceOver through each screen's own label.
+    var showsTitle = true
 
     @State private var isAdding = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            title
-                .font(Typography.metaStrong)
-                .foregroundStyle(Palette.ink2)
-                .fixedSize(horizontal: false, vertical: true)
-                .accessibilityAddTraits(.isHeader)
+            if showsTitle {
+                title
+                    .font(Typography.metaStrong)
+                    .foregroundStyle(Palette.ink2)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityAddTraits(.isHeader)
+            }
             FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm, wrapsLongChildren: true) {
                 ForEach(options, id: \.self) { option in
                     Button { onTap(option) } label: { Text(verbatim: label(option)) }

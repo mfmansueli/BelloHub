@@ -1007,38 +1007,6 @@
    "هذا السجل مقفل"
   ],
   [
-   "treatmentFlow.form.sameAsLast",
-   "Manual record: chip that fills technique, products and her fields from the client's last visit of this service. %@ = its date.",
-   "Same as last visit, %@",
-   "Igual ao último atendimento, %@",
-   "Igual ao último atendimento, %@",
-   "Igual que la última cita, %@",
-   "Igual que la última cita, %@",
-   "Come l’ultimo appuntamento, %@",
-   "Comme le dernier rendez-vous, %@",
-   "Wie beim letzten Termin, %@",
-   "Son randevudaki gibi, %@",
-   "Sama seperti kunjungan terakhir, %@",
-   "पिछले अपॉइंटमेंट जैसा, %@",
-   "مثل آخر موعد، %@"
-  ],
-  [
-   "treatmentFlow.form.sameAsLast.hint",
-   "Manual record: under the last-visit chip.",
-   "Fills only the empty fields: technique, products and your own fields.",
-   "Preenche só os campos vazios: técnica, produtos e seus próprios campos.",
-   "Preenche só os campos vazios: técnica, produtos e os seus próprios campos.",
-   "Solo se llenan los campos vacíos: técnica, productos y tus propios campos.",
-   "Solo se rellenan los campos vacíos: técnica, productos y tus propios campos.",
-   "Vengono compilati solo i campi vuoti: tecnica, prodotti e i tuoi campi.",
-   "Remplit seulement les champs vides : technique, produits et vos propres champs.",
-   "Füllt nur leere Felder: Technik, Produkte und deine eigenen Felder.",
-   "Yalnızca boş alanları doldurur: teknik, ürünler ve kendi alanlarınız.",
-   "Hanya mengisi kolom kosong: teknik, produk, dan kolommu sendiri.",
-   "सिर्फ़ खाली फ़ील्ड भरता है: तकनीक, प्रोडक्ट और आपकी अपनी फ़ील्ड।",
-   "يملأ الحقول الفارغة فقط: التقنية والمنتجات وحقولك الخاصة."
-  ],
-  [
    "treatmentFlow.form.moreFields",
    "Manual record: folded section with the rest of her record fields. A count is shown beside it.",
    "More fields",

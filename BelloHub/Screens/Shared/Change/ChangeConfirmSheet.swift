@@ -24,6 +24,8 @@ struct ChangeConfirmSheet<Content: View>: View {
     let after: String
     /// The optional reason she gives (a correction); nil hides the field.
     var reason: Binding<String>?
+    /// Quick reasons under the reason field (a correction: "I typed it wrong", ...); a tap fills the field.
+    var reasonChoices: [String] = []
     let confirmTitle: Text
     let confirmIdentifier: String
     var isSaving = false
@@ -50,6 +52,7 @@ struct ChangeConfirmSheet<Content: View>: View {
                         title: "changeConfirm.reason", text: reason, prompt: "changeConfirm.reason.prompt",
                         isSensitive: true, identifier: "changeConfirm.reason"
                     )
+                    if !reasonChoices.isEmpty { reasonChips(reason) }
                 }
             }
             .padding(.horizontal, Spacing.gutter)
@@ -68,6 +71,16 @@ struct ChangeConfirmSheet<Content: View>: View {
             action: onConfirm
         )
         .background(Palette.bg)
+    }
+
+    /// The field above names them, so the chips carry no title of their own.
+    private func reasonChips(_ reason: Binding<String>) -> some View {
+        OptionChipsPicker(
+            title: Text("changeConfirm.reason"), options: reasonChoices,
+            isSelected: { $0 == reason.wrappedValue },
+            identifier: { "changeConfirm.reason.\(reasonChoices.firstIndex(of: $0) ?? 0)" },
+            onTap: { reason.wrappedValue = $0 }, showsTitle: false
+        )
     }
 
     private var preview: some View {

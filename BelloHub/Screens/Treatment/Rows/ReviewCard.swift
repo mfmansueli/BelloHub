@@ -5,101 +5,44 @@
 
 import SwiftUI
 
-/// One proposed field in the review: its name, the proposed answer and what she decides. Keep saves it as proposed,
-/// Edit lets her change it with the same control as the form, Drop leaves the field empty. Until she decides, the card
-/// says it is waiting and nothing from it is saved. The decision is spoken and written, never only a color.
+/// One field the dictation filled, in the review (the approved prototype): its name, what was understood, and "Use" or
+/// "Don't use" as two chips, "Use" chosen to start. A value she does not use is struck through and said so, never only
+/// greyed. Editing happens on the form afterwards, where every field is edited the same way (D129d).
 struct ReviewCard: View {
     let proposal: ReviewProposal
-    let suggestions: [String]
-    let onKeep: () -> Void
-    let onEdit: (String) -> Void
-    let onDrop: () -> Void
-    let onReopen: () -> Void
+    let onUse: (Bool) -> Void
 
     @Environment(\.locale) private var locale
-    @State private var isEditing = false
-    @State private var editedValue = ""
 
     private var identifier: String { "treatmentFlow.review.card.\(proposal.field.key)" }
+    private var isUsed: Bool { proposal.finalValue != nil }
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            HStack(alignment: .firstTextBaseline) {
-                Text(verbatim: proposal.field.name).font(Typography.metaStrong).foregroundStyle(Palette.ink2)
-                Spacer(minLength: Spacing.sm)
-                statusLabel
+            Text(verbatim: proposal.field.name).font(Typography.metaStrong).foregroundStyle(Palette.ink2)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityAddTraits(.isHeader)
+            Text(spoken: shownText, locale: locale).font(Typography.bodyStrong)
+                .foregroundStyle(isUsed ? Palette.ink : Palette.ink2)
+                .strikethrough(!isUsed)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityValue(isUsed ? Text(verbatim: "") : Text("treatmentFlow.review.dontUse"))
+                .accessibilityIdentifier("\(identifier).value")
+            FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm, wrapsLongChildren: true) {
+                Button { onUse(true) } label: { Text("treatmentFlow.review.use") }
+                    .buttonStyle(.belloChip(selected: isUsed))
+                    .accessibilityAddTraits(isUsed ? .isSelected : [])
+                    .accessibilityIdentifier("\(identifier).keep")
+                Button { onUse(false) } label: { Text("treatmentFlow.review.dontUse") }
+                    .buttonStyle(.belloChip(selected: !isUsed))
+                    .accessibilityAddTraits(isUsed ? [] : .isSelected)
+                    .accessibilityIdentifier("\(identifier).drop")
             }
-            if isEditing { editor } else { valueAndActions }
         }
         .padding(Spacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .belloCard()
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier(identifier)
-    }
-
-    // MARK: - Parts
-
-    private var valueAndActions: some View {
-        VStack(alignment: .leading, spacing: Spacing.sm) {
-            Text(spoken: shownText, locale: locale).font(Typography.body)
-                .foregroundStyle(proposal.decision == .dropped ? Palette.ink2 : Palette.ink)
-                .strikethrough(proposal.decision == .dropped)
-                .accessibilityIdentifier("\(identifier).value")
-            if proposal.isPending {
-                // Actions, not choices (D108 rule 7): buttons side by side while their words fit, stacked otherwise.
-                FittingRow {
-                    Button(action: onKeep) { Text("treatmentFlow.review.keep") }
-                        .buttonStyle(.belloSecondary)
-                        .accessibilityIdentifier("\(identifier).keep")
-                    Button(action: startEditing) { Text("treatmentFlow.review.edit") }
-                        .buttonStyle(.belloSecondary)
-                        .accessibilityIdentifier("\(identifier).edit")
-                    Button(action: onDrop) { Text("treatmentFlow.review.drop") }
-                        .buttonStyle(.belloSecondary)
-                        .accessibilityIdentifier("\(identifier).drop")
-                }
-            } else {
-                Button(action: onReopen) { Text("treatmentFlow.review.change") }
-                    .buttonStyle(.belloLink)
-                    .accessibilityIdentifier("\(identifier).change")
-            }
-        }
-    }
-
-    private var editor: some View {
-        VStack(alignment: .leading, spacing: Spacing.sm) {
-            TreatmentFieldInput(
-                field: proposal.field, value: $editedValue, suggestions: suggestions,
-                idPrefix: "treatmentFlow.review"
-            )
-            FittingRow {
-                Button {
-                    onEdit(editedValue)
-                    isEditing = false
-                } label: { Text("treatmentFlow.review.saveEdit") }
-                    .buttonStyle(.belloSecondary)
-                    .accessibilityIdentifier("\(identifier).saveEdit")
-                Button { isEditing = false } label: { Text("common.cancel") }
-                    .buttonStyle(.belloLink)
-                    .accessibilityIdentifier("\(identifier).cancelEdit")
-            }
-        }
-    }
-
-    @ViewBuilder
-    private var statusLabel: some View {
-        switch proposal.decision {
-        case .pending:
-            Text("treatmentFlow.review.status.pending").font(Typography.footnoteStrong)
-                .foregroundStyle(Palette.amberText)
-        case .accepted:
-            Text("treatmentFlow.review.status.kept").font(Typography.footnoteStrong).foregroundStyle(Palette.sageText)
-        case .edited:
-            Text("treatmentFlow.review.status.edited").font(Typography.footnoteStrong).foregroundStyle(Palette.sageText)
-        case .dropped:
-            Text("treatmentFlow.review.status.dropped").font(Typography.footnoteStrong).foregroundStyle(Palette.ink2)
-        }
     }
 
     private var shownText: String {
@@ -111,10 +54,5 @@ struct ReviewCard: View {
 
     private func word(_ key: StaticString, _ fallback: String.LocalizationValue) -> String {
         LocalizedStringResource(key, defaultValue: fallback).resolved(in: locale)
-    }
-
-    private func startEditing() {
-        editedValue = proposal.shownValue
-        isEditing = true
     }
 }

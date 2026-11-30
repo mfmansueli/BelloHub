@@ -5,9 +5,10 @@
 
 import SwiftUI
 
-/// The compact confirmation after "Finalize record": a small seal, the visit in one line, and three ways on. Open the
-/// record, book the return, or finish. The 24-hour window is said in one sentence. Above the buttons, the next steps
-/// after the visit (`SavedFollowUpCards`): the aftercare message, and after a reaction what she may do about it.
+/// "Visit registered", after "Finalize" (the approved prototype): who and when, "Finalized" and until when it can still
+/// be edited, the next steps as rows (`SavedNextSteps`) and the summary of what she wrote (`VisitRecap`), with "Open"
+/// to the visit's details. "Done" only closes the screen. The 24-hour window is the chip; after it, changes are logged
+/// corrections on the visit's details.
 struct SavedStepView: View {
     @Bindable var viewModel: TreatmentFlowViewModel
     let onBook: (AgendaSheet) -> Void
@@ -16,32 +17,29 @@ struct SavedStepView: View {
 
     @Environment(\.calendar) private var calendar
     @Environment(\.locale) private var locale
+    @Environment(NotificationService.self) private var notifications: NotificationService?
+    @Environment(PermissionService.self) private var permissions: PermissionService?
+    @State private var reminded = false
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.lg) {
-                // The visit is saved: the one confirmation the clinical steps allow (docs/09-MOTION.md section 3.6).
-                // It is small, takes no touch and never delays the buttons below.
-                SuccessSeal(size: 56).announcesScreen("visitForm.saved.title")
-                VStack(alignment: .leading, spacing: Spacing.xs) {
-                    Text("visitForm.saved.title").font(Typography.title).foregroundStyle(Palette.ink)
-                        .accessibilityAddTraits(.isHeader)
-                    Text(spoken: viewModel.visitSubtitle, locale: locale)
-                        .font(Typography.meta).foregroundStyle(Palette.ink2)
-                    if let summary = summary {
-                        Text(verbatim: summary).font(Typography.body).foregroundStyle(Palette.ink)
-                            .lineLimit(3)
-                            .accessibilityIdentifier("treatmentFlow.saved.summary")
+                header
+                VStack(alignment: .leading, spacing: Spacing.row) {
+                    sectionTitle("visitForm.section.next")
+                    ListCard(dividerInset: Spacing.md) {
+                        ForEach(steps, id: \.self) { step in row(step) }
+                    }
+                    // Level 3 next to the row that failed (D125); when it works, the toast says so and the row goes.
+                    if viewModel.bookingCompletion == .failed {
+                        ErrorNotice(
+                            message: LocalizedStringResource("appointment.error.action").resolved(in: locale),
+                            actionTitle: "treatmentFlow.retry", action: { viewModel.completeBooking() }
+                        )
+                        .accessibilityIdentifier("treatmentFlow.saved.completeBookingError")
                     }
                 }
-                Text("visitForm.saved.lock").font(Typography.footnote).foregroundStyle(Palette.ink2)
-                    .accessibilityIdentifier("treatmentFlow.saved.lock")
-                if viewModel.offersToCompleteBooking { bookingCard }
-                SavedFollowUpCards(viewModel: viewModel, onAgendaSheet: onBook, onRecordSheet: onRecordSheet)
-                if viewModel.bookingCompletion == .done {
-                    InlineNotice(style: .info, title: "visitForm.saved.bookingCompleted")
-                        .accessibilityIdentifier("treatmentFlow.saved.bookingCompleted")
-                }
+                recap
             }
             .padding(.horizontal, Spacing.gutter)
             .padding(.vertical, Spacing.lg)
@@ -51,45 +49,190 @@ struct SavedStepView: View {
         .navigationBarBackButtonHidden()
         .navigationBarTitleDisplayMode(.inline)
         .accessibilityIdentifier("treatmentFlow.saved")
+        .onAppear { reminded = notifications?.hasCheckInReminder(clientID: viewModel.clientID) ?? false }
         .safeAreaInset(edge: .bottom) {
             FlowBottomBar {
                 Button(action: onDone) { Text("treatmentFlow.saved.done") }
                     .buttonStyle(.belloPrimary)
                     .accessibilityIdentifier("treatmentFlow.saved.doneButton")
-                Button { viewModel.path.append(.record) } label: { Text("visitForm.saved.open") }
-                    .buttonStyle(.belloSecondary)
-                    .accessibilityIdentifier("treatmentFlow.saved.historyButton")
-                Button {
-                    onBook(.newAppointment(
-                        clientID: viewModel.clientID, startsAt: viewModel.suggestedDate(calendar: calendar),
-                        prefill: viewModel.returnVisitPrefill
-                    ))
-                } label: { Text("visitForm.saved.book") }
-                    .buttonStyle(.belloTertiary)
-                    .accessibilityIdentifier("treatmentFlow.next.bookButton")
             }
         }
     }
 
-    /// The booking is still "booked": an offer to close it too, never done by itself.
-    private var bookingCard: some View {
+    // MARK: - Header
+
+    private var header: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            Text("visitForm.saved.bookingOpen").font(Typography.body).foregroundStyle(Palette.ink)
-            if viewModel.bookingCompletion == .failed {
-                Text("appointment.error.action").font(Typography.footnote).foregroundStyle(Palette.coralText)
-                    .accessibilityIdentifier("treatmentFlow.saved.completeBookingError")
+            Text(verbatim: meta).font(Typography.meta).foregroundStyle(Palette.ink2)
+                .fixedSize(horizontal: false, vertical: true)
+            // The visit is saved: the one confirmation the clinical steps allow (docs/09-MOTION.md section 3.6), said
+            // to VoiceOver as the screen opens; it never delays the rows below.
+            Text("visitForm.saved.registered").font(Typography.title).foregroundStyle(Palette.ink)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityAddTraits(.isHeader)
+                .announcesScreen("visitForm.saved.registered")
+            FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.xs, wrapsLongChildren: true) {
+                StatusChip(label: "record.status.finalized", style: StatusPalette.completed)
+                if let until = editableUntil {
+                    StatusChip(label: "visitForm.saved.editableUntil \(until)", style: StatusPalette.nextUp)
+                        .accessibilityIdentifier("treatmentFlow.saved.lock")
+                }
             }
-            Button { viewModel.completeBooking() } label: { Text("appointment.action.complete") }
-                .buttonStyle(.belloSecondary)
-                .buttonLoading(viewModel.bookingCompletion == .working)
-                .accessibilityIdentifier("treatmentFlow.saved.completeBooking")
         }
-        .padding(Spacing.md)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .belloCard()
     }
 
-    private var summary: String? {
-        viewModel.savedRecord.flatMap { VisitSummaryText.make($0, list: viewModel.formatters.list) }
+    /// "Marina Costa · Today · 16:00".
+    private var meta: String {
+        let today = LocalizedStringResource("calendar.today").resolved(in: locale)
+        let when = viewModel.formatters.dayAndTime(viewModel.visitDate, now: viewModel.now(), today: today,
+                                                   tomorrow: today)
+        return [viewModel.client.map { BidiIsolate.wrap($0.name) }, when].compactMap { $0 }.joined(separator: " · ")
+    }
+
+    /// The time tomorrow the record locks, on the iPhone's clock.
+    private var editableUntil: String? {
+        guard let record = viewModel.savedRecord, !record.isDraft else { return nil }
+        return BidiIsolate.wrapLeftToRight(viewModel.phoneClock.time(record.lockedAt))
+    }
+
+    // MARK: - Next steps
+
+    private var steps: [SavedNextSteps.Step] {
+        SavedNextSteps.make(
+            hasBooking: viewModel.visitAppointmentID != nil, offersMarkDone: viewModel.offersToCompleteBooking,
+            withReaction: viewModel.savedWithReaction,
+            canRemind: reminded || (notifications != nil && permissions?.status(of: .notifications) == .granted)
+        )
+    }
+
+    @ViewBuilder
+    private func row(_ step: SavedNextSteps.Step) -> some View {
+        switch step {
+        case .sendAftercare:
+            SavedStepRow(
+                icon: .chat, tint: .sage, title: Text("visitForm.next.aftercare"),
+                subtitle: Text("visitForm.next.aftercare.detail"), identifier: "treatmentFlow.saved.sendAftercare"
+            ) {
+                if let id = viewModel.visitAppointmentID { onBook(.message(appointmentID: id, suggested: .aftercare)) }
+            }
+        case .bookReturn:
+            SavedStepRow(icon: .calendar, tint: .peach, title: Text("visitForm.saved.book"), subtitle: returnDetail,
+                    identifier: "treatmentFlow.next.bookButton") {
+                onBook(.newAppointment(
+                    clientID: viewModel.clientID, startsAt: viewModel.suggestedDate(calendar: calendar),
+                    prefill: viewModel.returnVisitPrefill
+                ))
+            }
+        case .markDone:
+            SavedStepRow(icon: .calendarCheck, tint: .sage, title: Text("appointment.action.complete"),
+                    subtitle: bookingDetail, identifier: "treatmentFlow.saved.completeBooking") {
+                viewModel.completeBooking()
+            }
+            .buttonLoading(viewModel.bookingCompletion == .working)
+        case .logReaction:
+            SavedStepRow(icon: .alert, tint: .rose, title: Text("alerts.mailbox.checkin.logReaction"),
+                    subtitle: Text("visitForm.next.reaction.detail"), identifier: "treatmentFlow.saved.logReaction") {
+                onRecordSheet(viewModel.reactionSheet)
+            }
+        case .bookCheck:
+            SavedStepRow(icon: .calendar, tint: .neutral, title: Text("incident.saved.bookCheck"), subtitle: nil,
+                    identifier: "treatmentFlow.saved.bookCheck") {
+                onBook(.newAppointment(clientID: viewModel.clientID, startsAt: nil,
+                                       prefill: viewModel.reactionCheckPrefill))
+            }
+        case .remindTomorrow:
+            SavedStepRow(icon: .bell, tint: .peach, title: remindTitle,
+                    subtitle: reminded ? Text("treatmentFlow.saved.reaction.reminded") : nil,
+                    identifier: reminded ? "treatmentFlow.saved.reminded" : "treatmentFlow.saved.remindTomorrow",
+                    isDone: reminded) { remind() }
+        }
+    }
+
+    /// "In 4 weeks · Dec 27".
+    private var returnDetail: Text {
+        let weeks = viewModel.formatters.weeksSpelled(viewModel.nextWeeks)
+        let day = viewModel.formatters.recentDate(viewModel.suggestedDate(calendar: calendar), now: viewModel.now())
+        let detail = LocalizedStringResource("visitForm.next.bookReturn.detail", defaultValue: "In \(weeks) · \(day)")
+        return Text(spoken: detail, locale: locale)
+    }
+
+    /// "Booking at 16:00".
+    private var bookingDetail: Text? {
+        guard let booking = viewModel.appointment else { return nil }
+        let time = BidiIsolate.wrapLeftToRight(viewModel.formatters.time(booking.startsAt))
+        let detail = LocalizedStringResource("visitForm.next.markDone.detail", defaultValue: "Appointment at \(time)")
+        return Text(spoken: detail, locale: locale)
+    }
+
+    /// "Remind me tomorrow to talk to Marina".
+    private var remindTitle: Text {
+        let name = BidiIsolate.wrap(viewModel.client?.firstName ?? "")
+        return Text(spoken: LocalizedStringResource(
+            "visitForm.next.remind", defaultValue: "Remind me tomorrow to talk to \(name)"
+        ), locale: locale)
+    }
+
+    private func remind() {
+        guard !reminded, let notifications else { return }
+        reminded = true
+        Task { await notifications.remindToCheckIn(clientID: viewModel.clientID) }
+        // W49: the row says it in place; VoiceOver hears it.
+        viewModel.toasts.announce(TreatmentToast.reminderTomorrow, haptic: true)
+    }
+
+    // MARK: - Summary
+
+    private var recap: some View {
+        VStack(alignment: .leading, spacing: Spacing.row) {
+            LabelValueLayout {
+                sectionTitle("visitForm.saved.summary")
+                Button { viewModel.path.append(.record) } label: { Text("visitForm.saved.open") }
+                    .buttonStyle(.belloLink)
+                    .accessibilityIdentifier("treatmentFlow.saved.historyButton")
+            }
+            let rows = recapRows
+            if !rows.isEmpty {
+                ListCard(dividerInset: Spacing.md) {
+                    ForEach(rows) { row in
+                        VStack(alignment: .leading, spacing: Spacing.xxs) {
+                            Text(verbatim: row.label).font(Typography.footnoteStrong).foregroundStyle(Palette.ink2)
+                            Text(verbatim: row.value).font(Typography.body).foregroundStyle(Palette.ink)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                        .padding(Spacing.md)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .accessibilityElement(children: .combine)
+                        .accessibilityIdentifier("treatmentFlow.saved.summary.\(row.id)")
+                    }
+                }
+                .accessibilityElement(children: .contain)
+                .accessibilityIdentifier("treatmentFlow.saved.summary")
+            }
+        }
+    }
+
+    private var recapRows: [VisitRecap.Row] {
+        let locale = locale
+        let yes = LocalizedStringResource("health.answer.yes", defaultValue: "Yes").resolved(in: locale)
+        let no = LocalizedStringResource("health.answer.no", defaultValue: "No").resolved(in: locale)
+        let formatters = viewModel.formatters
+        return VisitRecap.rows(
+            draft: viewModel.draft, fields: viewModel.fields, photoCount: viewModel.photos.count,
+            words: VisitRecap.Words(
+                howItWent: LocalizedStringResource("treatmentFlow.result.title").resolved(in: locale),
+                photos: LocalizedStringResource("visitForm.photos").resolved(in: locale),
+                result: { $0.title.resolved(in: locale) },
+                answer: { value, field in
+                    TreatmentAnswerFormat.display(value, input: field.input, yes: yes, no: no, locale: locale)
+                },
+                count: { formatters.number($0) }
+            )
+        )
+    }
+
+    private func sectionTitle(_ key: LocalizedStringKey) -> some View {
+        Text(key).font(Typography.section).foregroundStyle(Palette.ink)
+            .fixedSize(horizontal: false, vertical: true)
+            .accessibilityAddTraits(.isHeader)
     }
 }

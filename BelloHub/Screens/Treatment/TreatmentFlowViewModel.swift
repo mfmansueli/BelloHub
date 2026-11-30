@@ -91,6 +91,8 @@ final class TreatmentFlowViewModel {
     var closing: VisitClosing?
     /// Her latest record of this client and service, for "Same as last visit" (routine-a item 8).
     var lastVisit: TreatmentRecord?
+    /// The client's last finalized visit of any service, for "Use as base" when this service has none.
+    var latestVisit: TreatmentRecord?
     /// The parts copied from a past visit she used as the base, kept until the first save carries them.
     var carriedFromBase: TreatmentRecord?
     /// The client's treatment plans this visit can count for, and the one it does (D62-9,
@@ -122,6 +124,8 @@ final class TreatmentFlowViewModel {
     var bookingAutoLinked = false
     var bookingChoices: [Appointment] = []
     let now: @Sendable () -> Date
+    /// The iPhone's own time zone, for the moments that happen on it (`phoneClock`).
+    let phoneZone: @Sendable () -> TimeZone
     let makeID: @Sendable () -> UUID
     let names: FieldNames
     /// How long the draft waits after a change before it is written, so typing is not a save per letter.
@@ -148,6 +152,7 @@ final class TreatmentFlowViewModel {
         names: FieldNames,
         autosaveDelay: Duration = .milliseconds(800),
         now: @escaping @Sendable () -> Date = { Date() },
+        phoneZone: @escaping @Sendable () -> TimeZone = { TimeZone.current },
         makeID: @escaping @Sendable () -> UUID = { UUID() }
     ) {
         self.request = request
@@ -163,6 +168,7 @@ final class TreatmentFlowViewModel {
         self.names = names
         self.autosaveDelay = autosaveDelay
         self.now = now
+        self.phoneZone = phoneZone
         self.makeID = makeID
         // A record she is continuing (or an older visit she is resuming) keeps its own id.
         self.recordID = request.recordID ?? request.resumeRecordID ?? makeID()
@@ -234,10 +240,7 @@ final class TreatmentFlowViewModel {
             photoConsentDate = consent?.signedAt
             products = (try? await repository.products()) ?? []
             productNames = products.map(\.name)
-            lastVisit = LastVisitPrefill.source(
-                records: records.filter { !$0.isDraft }, serviceID: serviceID, serviceName: serviceName,
-                excluding: recordID
-            )
+            rememberPastVisits(records, serviceID: serviceID)
             if profile.template == nil { await profile.load() }
             await options?.loadIfNeeded()
             buildFields()

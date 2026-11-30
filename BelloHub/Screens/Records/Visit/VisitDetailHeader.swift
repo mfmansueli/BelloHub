@@ -68,7 +68,7 @@ struct VisitDetailHeader: View {
             Text(spoken: LocalizedStringResource(
                 "visitDetail.status.open", defaultValue: "Finalized · editable for \(time)"
             ), locale: locale)
-                .font(Typography.meta).foregroundStyle(Palette.amberText)
+                .font(Typography.meta).foregroundStyle(Palette.ink2)
         case .locked:
             Text("visitDetail.status.locked")
                 .font(Typography.meta).foregroundStyle(Palette.ink2)

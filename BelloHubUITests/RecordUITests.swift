@@ -20,16 +20,21 @@ final class RecordUITests: XCTestCase {
 
         XCTAssertTrue(app.element("recordHistory.overview").waitToExist(timeout: 30))
         XCTAssertTrue(app.element("recordHistory.lockNotice").exists)
-        XCTAssertTrue(app.element("recordHistory.record.\(locked)").exists)
         XCTAssertTrue(app.element("recordHistory.incidents").exists)
+        // The lazy list builds a row only once it scrolls near the screen.
+        XCTAssertTrue(app.scrollUntilExists(app.element("recordHistory.record.\(locked)")))
         // The correction sheet: the original stays; a new text without a reason is refused.
         app.tapRow("recordHistory.change.\(locked)", expecting: "recordHistory.correction.form")
-        XCTAssertTrue(app.element("recordHistory.correction.reasonField").exists)
+        XCTAssertTrue(app.element("changeConfirm.reason").exists)
         app.typeIntoNote(" Cheeks calmer the next day.", identifier: "recordHistory.correction.newValueField")
         app.tapButton("recordHistory.correction.saveButton")
         XCTAssertTrue(app.element("recordHistory.correction.problem").waitToExist(timeout: 5))
 
-        app.typeIntoNote("Forgot the follow-up call", identifier: "recordHistory.correction.reasonField")
+        // A quick reason fills the reason (the prototype's chips, under the field: scrolled above the Save bar first).
+        let quickReason = app.buttons["changeConfirm.reason.1"].firstMatch
+        app.scrollAboveBottomBar(quickReason)
+        quickReason.tap()
+        XCTAssertTrue(quickReason.isSelected, "the quick reason did not fill the reason")
         app.tapButton("recordHistory.correction.saveButton")
         XCTAssertTrue(app.element("recordHistory.correction.form").waitToVanish(timeout: 10))
 

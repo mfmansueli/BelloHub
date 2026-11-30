@@ -6,16 +6,17 @@
 import SwiftUI
 import UIKit
 
-/// 5.8 Camera: the app's own camera, so a photo is saved only in Bello and never in the camera roll. The permission
-/// goes
-/// through `PermissionService`; a denied permission gets an explanation and the way to Settings (and the library stays
-/// available on the previous screen). After a shot she reviews it, chooses who can see it, and retakes or saves.
-/// When this client has an earlier photo, it can be laid over the preview as a framing reference (routine item 11,
-/// `FramingReferenceRules`): "Show previous photo" with an opacity slider and a short guide. The reference lives in
+/// 5.8 Camera: the app's own camera, so a photo is saved only in Bello and never in the camera roll. Before, After
+/// or Progress is switched on top (the approved prototype), and the previous photo's day is tagged on the preview.
+/// The permission goes through `PermissionService`; a denied permission gets an explanation and the way to
+/// Settings (and the library stays available on the previous screen). After a shot she reviews it, chooses who can
+/// see it, and retakes or saves. When this client has an earlier photo, it can be laid over the preview as a framing
+/// reference (routine item 11, `FramingReferenceRules`): "Show previous photo" with an opacity slider and a short
+/// guide. The reference lives in
 /// memory only and is never part of the photo taken.
 struct CameraStepView: View {
     @Bindable var viewModel: TreatmentFlowViewModel
-    let kind: PhotoKind
+    @State private var kind: PhotoKind
 
     @Environment(PermissionService.self) private var permissions
     @Environment(\.cameraCapture) private var camera
@@ -28,6 +29,9 @@ struct CameraStepView: View {
     @State private var flashOn = false
     /// The framing reference, decrypted in memory; nil when the client has no earlier photo.
     @State private var reference: Data?
+    /// When the reference was taken; nil when there is none.
+    @State private var referenceDay: Date?
+    @State private var loadedReference = false
     @State private var showsReference = true
     @State private var referenceOpacity = Self.defaultReferenceOpacity
     @State private var isTaking = false
@@ -40,6 +44,11 @@ struct CameraStepView: View {
     private static let defaultReferenceOpacity = 0.35
     private static let referenceOpacityRange = 0.15...0.6
 
+    init(viewModel: TreatmentFlowViewModel, kind: PhotoKind) {
+        self.viewModel = viewModel
+        _kind = State(initialValue: kind)
+    }
+
     var body: some View {
         content
             .captureFlash(trigger: shotCount)
@@ -47,7 +56,12 @@ struct CameraStepView: View {
             .navigationBarTitleDisplayMode(.inline)
             .navigationTitle(Text(kind.title))
             .task { await prepare() }
-            .task { reference = await viewModel.framingReference(for: kind) }
+            .task(id: kind) {
+                let shot = await viewModel.framingReferenceShot(for: kind)
+                reference = shot?.image
+                referenceDay = shot?.takenAt
+                loadedReference = true
+            }
             // RT-13: back from Settings the permission is read again, so a camera she allowed opens without a relaunch
             // (when iOS did not restart Bello Hub for the change, which it may do).
             .onChange(of: scenePhase) { _, phase in
@@ -79,7 +93,13 @@ struct CameraStepView: View {
     private var live: some View {
         ScrollView {
             VStack(spacing: Spacing.md) {
-                ZStack {
+                SegmentedChoiceRow(
+                    title: "treatmentFlow.photos.kind", selection: $kind, options: PhotoKind.allCases,
+                    label: { $0.title.resolved(in: locale) }, identifier: "treatmentFlow.camera.kindPicker",
+                    titleStyle: .menuOnly
+                )
+                .padding(.horizontal, Spacing.gutter)
+                ZStack(alignment: .topLeading) {
                     CameraPreview(camera: camera)
                     // The reference fades in and out with the switch (0.28 s; a short crossfade with Reduce Motion).
                     if showsReference, let reference {
@@ -87,6 +107,9 @@ struct CameraStepView: View {
                             .allowsHitTesting(false).accessibilityHidden(true)
                             .transition(.opacity)
                         FramingGuides().allowsHitTesting(false).transition(.opacity)
+                    }
+                    if loadedReference {
+                        CameraReferenceTag(day: referenceDay.map(viewModel.formatters.dayMonth)).padding(Spacing.sm)
                     }
                 }
                 .aspectRatio(3 / 4, contentMode: .fit)
@@ -146,7 +169,10 @@ struct CameraStepView: View {
     @ViewBuilder
     private var referenceControls: some View {
         Toggle(isOn: $showsReference) {
-            Text("treatmentFlow.camera.reference.toggle").font(Typography.bodyStrong).foregroundStyle(Palette.ink)
+            VStack(alignment: .leading, spacing: Spacing.xxs) {
+                Text("treatmentFlow.camera.reference.toggle").font(Typography.bodyStrong).foregroundStyle(Palette.ink)
+                Text("treatmentFlow.camera.reference.why").font(Typography.meta).foregroundStyle(Palette.ink2)
+            }
         }
         // Sage like every switch of the app (`ToggleRow`): on the brand orange the white knob was under 3:1 in dark.
         .tint(Palette.sage)
@@ -178,15 +204,13 @@ struct CameraStepView: View {
                     .clipShape(RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
                     .accessibilityLabel(Text("treatmentFlow.camera.review"))
                 VStack(alignment: .leading, spacing: Spacing.sm) {
-                    // One row that is the menu, at the glove size (F2-15; the system capsule was 34 pt).
-                    MenuRow(
+                    // "Who can see it" as segments (the approved prototype); they give way to the menu row when a word
+                    // would not fit whole (SEG-1).
+                    SegmentedChoiceRow(
                         title: "treatmentFlow.camera.who", selection: $visibility,
-                        value: visibility.title.resolved(in: locale),
-                        titleFont: Typography.metaStrong, titleColor: Palette.ink2, minHeight: Spacing.gloveTarget
-                    ) {
-                        ForEach(viewModel.allowedVisibilities, id: \.self) { Text($0.title).tag($0) }
-                    }
-                    .accessibilityIdentifier("treatmentFlow.camera.visibilityPicker")
+                        options: viewModel.allowedVisibilities, label: { $0.title.resolved(in: locale) },
+                        identifier: "treatmentFlow.camera.visibilityPicker"
+                    )
                     if !viewModel.hasPhotoConsent {
                         Text("treatmentFlow.camera.needsConsent").font(Typography.meta).foregroundStyle(Palette.ink2)
                     }

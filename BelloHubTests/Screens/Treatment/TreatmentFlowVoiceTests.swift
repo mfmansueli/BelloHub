@@ -12,7 +12,7 @@ import Testing
 struct TreatmentFlowVoiceTests {
     // MARK: - Voice path
 
-    @Test("Voice listens, organizes, and shows a review; nothing is saved and aiAssisted waits for her decisions")
+    @Test("Voice listens, organizes and shows a review on Use; nothing is saved until Add to the record")
     func voicePathThroughReview() async throws {
         let voice = FakeVoiceCapture()
         let world = try await TreatmentFlowWorld.make(
@@ -27,9 +27,12 @@ struct TreatmentFlowVoiceTests {
         await Wait.untilMain { world.model.path == [.review] }
         #expect(world.model.proposals.map(\.field.key) == [TreatmentFormField.notesKey])
         #expect(try await world.repository.records(for: world.client.id).isEmpty)
-        #expect(!world.model.canSaveReview, "a card is still pending")
+        #expect(world.model.proposals.allSatisfy { $0.decision == .accepted }, "every card starts on Use")
+        #expect(world.model.canSaveReview)
+        #expect(try await world.repository.records(for: world.client.id).isEmpty, "nothing before her tap")
 
-        world.model.accept(TreatmentFormField.notesKey)
+        world.model.setUse(TreatmentFormField.notesKey, false)
+        world.model.setUse(TreatmentFormField.notesKey, true)
         #expect(world.model.canSaveReview)
         await world.model.saveReview()
         #expect(world.model.path.isEmpty, "the kept answers go back to the form, to be read and finalized")
@@ -48,7 +51,7 @@ struct TreatmentFlowVoiceTests {
         await Wait.untilMain { !world.model.transcript.isEmpty }
         await world.model.finishListening()
         await Wait.untilMain { world.model.path == [.review] }
-        world.model.drop(TreatmentFormField.notesKey)
+        world.model.setUse(TreatmentFormField.notesKey, false)
         #expect(world.model.reviewIsEmptyAfterDecisions)
         await world.model.saveReview()
         #expect(world.model.savedRecord == nil)

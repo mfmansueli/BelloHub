@@ -112,6 +112,10 @@ enum Icon: String, CaseIterable {
     case tattoo = "pencil.tip"
     case barber = "mustache"
     case massage = "leaf"
+    // The visit flow's rows (VISIT-1, 2026-11-30): a plan's sessions, a booking marked done, a check-in.
+    case layers = "square.stack.3d.up"
+    case calendarCheck = "calendar.badge.checkmark"
+    case smile = "face.smiling"
 
     var symbolName: String { rawValue }
 }
