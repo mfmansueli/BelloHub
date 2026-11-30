@@ -20,8 +20,9 @@ final class RecordUITests: XCTestCase {
 
         XCTAssertTrue(app.element("recordHistory.overview").waitToExist(timeout: 30))
         XCTAssertTrue(app.element("recordHistory.lockNotice").exists)
-        XCTAssertTrue(app.element("recordHistory.record.\(locked)").waitToExist(timeout: 5))
         XCTAssertTrue(app.element("recordHistory.incidents").exists)
+        // The lazy list builds a row only once it scrolls near the screen.
+        XCTAssertTrue(app.scrollUntilExists(app.element("recordHistory.record.\(locked)")))
         // The correction sheet: the original stays; a new text without a reason is refused.
         app.tapRow("recordHistory.change.\(locked)", expecting: "recordHistory.correction.form")
         XCTAssertTrue(app.element("changeConfirm.reason").exists)
