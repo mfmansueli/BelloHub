@@ -27,19 +27,13 @@ struct PlanLegalSection: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity)
                 .accessibilityIdentifier("plan.legal.renewal")
-            ViewThatFits(in: .horizontal) {
-                HStack(spacing: Spacing.xs) {
-                    restore
-                    dot
-                    terms
-                    dot
-                    privacy
-                }
-                VStack(spacing: 0) {
-                    restore
-                    terms
-                    privacy
-                }
+            // One row that stacks in place (`FittingRow`): the same links at every size, the dots only side by side.
+            FittingRow(spacing: Spacing.xs) {
+                restore
+                dot
+                terms
+                dot
+                privacy
             }
             // A link that failed to open is the same card as every other failure (D125), not a bare coral line.
             if let errorMessage {
@@ -74,9 +68,12 @@ struct PlanLegalSection: View {
             .accessibilityIdentifier(identifier)
     }
 
-    /// The separator between two links: decoration, so VoiceOver skips it.
+    /// The separator between two links: decoration, so VoiceOver skips it. A maximum frame, so it draws nothing when
+    /// the row stacks and offers it no room.
     private var dot: some View {
-        Circle().fill(Palette.ink3).frame(width: Self.dotSide, height: Self.dotSide).accessibilityHidden(true)
+        Circle().fill(Palette.ink3).frame(maxWidth: Self.dotSide, maxHeight: Self.dotSide)
+            .fittingRowSeparator()
+            .accessibilityHidden(true)
     }
 }
 

@@ -349,12 +349,13 @@ private extension ClientsView {
 
     /// "Add client", "Add patient": the + and the empty list's first button say what they add.
     var addClientTitle: Text {
-        Text(LocalizedStringResource("clients.addClient", defaultValue: "Add \(termSingular)").localized(in: locale))
+        // The term is an argument, isolated by the system; the button's spoken label leaves the marks out.
+        Text(spoken: LocalizedStringResource("clients.addClient", defaultValue: "Add \(termSingular)"), locale: locale)
     }
 
     var importClientsTitle: Text {
         Text(
-            LocalizedStringResource("clients.importClients", defaultValue: "Import \(termPlural)").localized(in: locale)
+            spoken: LocalizedStringResource("clients.importClients", defaultValue: "Import \(termPlural)"), locale: locale
         )
     }
 }

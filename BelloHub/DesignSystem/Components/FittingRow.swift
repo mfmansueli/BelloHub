@@ -16,6 +16,11 @@ struct FittingRow: Layout {
     /// equal when one label wraps); stacked, each takes the full width. For pairs of full buttons and rows of tiles.
     /// Off: each child keeps its natural width (chips), stacked along the leading edge.
     var fillsWidth = false
+    /// Side by side, the room left over goes between the children, so the last one sits at the trailing edge (a line
+    /// of text with its action at the end). Unlike a `ViewThatFits` of an HStack and a VStack, the children keep
+    /// their identity when the row stacks, so a larger text size grows them in place instead of swapping them for
+    /// copies (the Dynamic Type audit read the swap as text that does not scale).
+    var spreads = false
 
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
         guard !subviews.isEmpty else { return .zero }
@@ -30,10 +35,11 @@ struct FittingRow: Layout {
                 let height = subviews.map { $0.sizeThatFits(ProposedViewSize(width: cell, height: nil)).height }.max()
                 return CGSize(width: width, height: height ?? 0)
             }
-            return CGSize(width: needed, height: naturals.map(\.height).max() ?? 0)
+            return CGSize(width: spreads ? width : needed, height: naturals.map(\.height).max() ?? 0)
         }
-        let stacked = subviews.map { $0.sizeThatFits(ProposedViewSize(width: width, height: nil)) }
-        let height = stacked.reduce(0) { $0 + $1.height } + gaps(subviews.count)
+        let shown = subviews.filter { !$0[Separator.self] }
+        let stacked = shown.map { $0.sizeThatFits(ProposedViewSize(width: width, height: nil)) }
+        let height = stacked.reduce(0) { $0 + $1.height } + gaps(shown.count)
         return CGSize(width: fillsWidth ? width : min(width, stacked.map(\.width).max() ?? 0), height: height)
     }
 
@@ -42,6 +48,8 @@ struct FittingRow: Layout {
         let naturals = subviews.map { $0.sizeThatFits(.unspecified) }
         if neededWidth(naturals) <= bounds.width {
             let cell = cellWidth(in: bounds.width, count: subviews.count)
+            let extra = spreads && subviews.count > 1
+                ? (bounds.width - neededWidth(naturals)) / CGFloat(subviews.count - 1) : 0
             var cursor = bounds.minX
             for (index, subview) in subviews.enumerated() {
                 // A natural child is placed with no proposal so it keeps its measured single line: text laid out in
@@ -51,12 +59,17 @@ struct FittingRow: Layout {
                 let height = subview.sizeThatFits(proposal).height
                 subview.place(at: CGPoint(x: cursor, y: bounds.minY + (bounds.height - height) / 2),
                               proposal: proposal)
-                cursor += width + spacing
+                cursor += width + spacing + extra
             }
             return
         }
         var top = bounds.minY
         for subview in subviews {
+            // Stacked, a separator between the children has nothing to separate: it takes no room.
+            if subview[Separator.self] {
+                subview.place(at: CGPoint(x: bounds.minX, y: top), proposal: .zero)
+                continue
+            }
             let proposal = ProposedViewSize(width: bounds.width, height: nil)
             let size = subview.sizeThatFits(proposal)
             subview.place(
@@ -82,5 +95,20 @@ struct FittingRow: Layout {
 
     private func gaps(_ count: Int) -> CGFloat {
         spacing * CGFloat(max(count - 1, 0))
+    }
+}
+
+extension FittingRow {
+    /// Marks a child that only separates its neighbours side by side (a dot between links); stacked it is offered no
+    /// room, so it must draw nothing at a zero size (a shape with a maximum frame, not a fixed one).
+    struct Separator: LayoutValueKey {
+        static let defaultValue = false
+    }
+}
+
+extension View {
+    /// A child of `FittingRow` that shows only while the children sit side by side.
+    func fittingRowSeparator() -> some View {
+        layoutValue(key: FittingRow.Separator.self, value: true)
     }
 }
