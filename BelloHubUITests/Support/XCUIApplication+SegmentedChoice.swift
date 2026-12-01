@@ -51,7 +51,11 @@ extension XCUIApplication {
             // At the largest sizes the fields above push the grid below the fold or under a sheet's Save bar.
             dismissKeyboard()
             scrollAboveBottomBar(grid)
-            XCTAssertTrue(grid.waitToBeHittable(timeout: 5), "\(identifier): no grid", file: file, line: line)
+            XCTAssertTrue(
+                grid.waitToBeHittable(timeout: 5),
+                "\(identifier): no grid (\(grid.exists ? "\(grid.frame)" : "missing") in \(windows.firstMatch.frame))",
+                file: file, line: line
+            )
             let row = index / max(columns, 1)
             var column = index % max(columns, 1)
             if launchArguments.contains("(ar)") { column = columns - 1 - column }
