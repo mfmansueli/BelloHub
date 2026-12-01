@@ -18,16 +18,10 @@ struct RegistrationCounterLine: View {
 
     var body: some View {
         if let usage {
-            ViewThatFits(in: .horizontal) {
-                HStack(spacing: Spacing.sm) {
-                    counter(usage)
-                    Spacer(minLength: Spacing.sm)
-                    button
-                }
-                VStack(alignment: .leading, spacing: Spacing.xs) {
-                    counter(usage)
-                    button
-                }
+            // Side by side with the button at the end, stacked in place when they do not fit (`FittingRow`).
+            FittingRow(spacing: Spacing.sm, spreads: true) {
+                counter(usage)
+                button
             }
             .padding(.horizontal, Spacing.gutter)
             .accessibilityElement(children: .contain)

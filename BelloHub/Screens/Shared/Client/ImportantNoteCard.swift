@@ -32,6 +32,8 @@ struct ImportantNoteCard: View {
                     Text(ImportantToKnow.attributed(of: part, in: locale))
                         .font(Typography.body)
                         .fixedSize(horizontal: false, vertical: true)
+                        // Her words are isolated on screen; VoiceOver and braille get the line without the marks.
+                        .accessibilityLabel(Text(spoken: ImportantToKnow.text(of: part, in: locale), locale: locale))
                 }
             }
         }

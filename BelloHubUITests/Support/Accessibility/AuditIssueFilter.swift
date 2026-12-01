@@ -70,12 +70,12 @@ enum AuditIssueFilter {
         return nil
     }
 
-    /// One to three capital letters in a square of at most 64 pt: the initials of an avatar (`ClientAvatar`, the
-    /// Quick access button).
+    /// One to three capital letters in a square of at most 100 pt: the initials of an avatar (`ClientAvatar`, the
+    /// Quick access button, the 100 pt photo of the record's hero).
     static func isAvatarInitials(_ element: AuditedElement) -> Bool {
         let label = element.label
         let frame = element.frame
         return (1...3).contains(label.count) && label.allSatisfy { $0.isUppercase }
-            && abs(frame.width - frame.height) < 2 && frame.width <= 64
+            && abs(frame.width - frame.height) < 2 && frame.width <= 100
     }
 }

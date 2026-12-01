@@ -20,7 +20,8 @@ struct TimeZoneNoticeRow: View {
                 .font(Typography.meta)
                 .foregroundStyle(Palette.ink2)
                 .accessibilityHidden(true)
-            Text(text.row.localized(in: locale))
+            // Both zone names are arguments, isolated in right-to-left languages; the spoken label drops the marks.
+            Text(spoken: text.row, locale: locale)
                 .font(Typography.meta)
                 .foregroundStyle(Palette.ink2)
                 .multilineTextAlignment(.leading)
