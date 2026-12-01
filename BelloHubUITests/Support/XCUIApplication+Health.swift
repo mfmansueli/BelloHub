@@ -114,21 +114,30 @@ extension XCUIApplication {
     func setSwitch(_ identifier: String, on wanted: Bool, file: StaticString = #filePath, line: UInt = #line) {
         let toggle = switches[identifier]
         XCTAssertTrue(toggle.waitToExist(timeout: 15), "no switch \(identifier)", file: file, line: line)
-        scrollAboveBottomBar(toggle)
         let target = wanted ? "1" : "0"
-        for edge in [CGFloat?.none, nil, 0.92, 0.08] where (toggle.value as? String) != target {
-            if let edge {
-                toggle.coordinate(withNormalizedOffset: CGVector(dx: edge, dy: 0.5)).tap()
-            } else {
-                toggle.tap()
-            }
-        }
         // At the accessibility sizes `ToggleRow` stacks its words over the switch, which sits at the bottom leading
-        // corner (TOGGLE-1): its centre is the row's inset plus half the switch from that corner.
-        if (toggle.value as? String) != target {
+        // corner (TOGGLE-1): its centre is the row's inset plus half the switch from that corner. The row can then be
+        // taller than the room above a sheet's Save bar, so only the switch is scrolled clear of it, and only the
+        // switch is tapped: a tap elsewhere on the row could land on the bar and save the sheet.
+        if launchArguments.contains(where: { $0.hasPrefix("UICTContentSizeCategoryAccessibility") }) {
             let isRightToLeft = launchArguments.contains("(ar)")
-            let corner = toggle.coordinate(withNormalizedOffset: CGVector(dx: isRightToLeft ? 1 : 0, dy: 1))
-            corner.withOffset(CGVector(dx: isRightToLeft ? -47 : 47, dy: -23)).tap()
+            let knob = { (row: CGRect) in
+                CGRect(x: isRightToLeft ? row.maxX - 78 : row.minX + 16, y: row.maxY - 39, width: 62, height: 32)
+            }
+            scrollAboveBottomBar(toggle, clearing: knob)
+            for _ in 0..<2 where (toggle.value as? String) != target {
+                let corner = toggle.coordinate(withNormalizedOffset: CGVector(dx: isRightToLeft ? 1 : 0, dy: 1))
+                corner.withOffset(CGVector(dx: isRightToLeft ? -47 : 47, dy: -23)).tap()
+            }
+        } else {
+            scrollAboveBottomBar(toggle)
+            for edge in [CGFloat?.none, nil, 0.92, 0.08] where (toggle.value as? String) != target {
+                if let edge {
+                    toggle.coordinate(withNormalizedOffset: CGVector(dx: edge, dy: 0.5)).tap()
+                } else {
+                    toggle.tap()
+                }
+            }
         }
         let shot = saveScreenshot(named: "switch")
         XCTAssertEqual(toggle.value as? String, target, "\(identifier) did not switch: \(shot)", file: file, line: line)
@@ -152,7 +161,7 @@ extension XCUIApplication {
     /// anything inside the scroll view is visible, so a tap there would land on the bar. The drag ends with a hold,
     /// so the scroll does not coast and swallow the tap that follows. Does nothing when the element is already clear.
     @MainActor
-    func scrollAboveBottomBar(_ element: XCUIElement) {
+    func scrollAboveBottomBar(_ element: XCUIElement, clearing part: (CGRect) -> CGRect = { $0 }) {
         let screen = windows.firstMatch.frame
         guard screen.height > 0 else { return }
         let bar = [
@@ -166,7 +175,7 @@ extension XCUIApplication {
         // in German the incident's bar, with its hint, rises above the middle of the screen.
         let startY = max(0.25, min(0.55, limit / screen.height))
         for _ in 0..<16 {
-            let frame = element.frame
+            let frame = part(element.frame)
             if frame.maxY <= limit && frame.minY >= screen.height * 0.1 { return }
             let move = max(-screen.height * 0.35, min(screen.height * 0.35, frame.midY - screen.height * 0.35))
             let fraction = min(move / screen.height, startY - 0.1)
