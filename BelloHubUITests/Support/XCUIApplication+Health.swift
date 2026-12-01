@@ -179,10 +179,13 @@ extension XCUIApplication {
             if frame.maxY <= limit && frame.minY >= screen.height * 0.1 { return }
             let move = max(-screen.height * 0.35, min(screen.height * 0.35, frame.midY - screen.height * 0.35))
             let fraction = min(move / screen.height, startY - 0.1)
-            // In the margin beside the fields: a drag that starts on a multi-line text field scrolls the field, not
-            // the sheet (the consent sheet at AX5 in German).
-            let start = coordinate(withNormalizedOffset: CGVector(dx: 0.03, dy: startY))
-            let end = coordinate(withNormalizedOffset: CGVector(dx: 0.03, dy: startY - fraction))
+            // A drag that starts on a multi-line text field scrolls the field, not the sheet (the consent sheet at AX5
+            // in German), so then it starts in the margin beside the fields.
+            let centre = CGPoint(x: screen.midX, y: screen.height * startY)
+            let fields = textFields.allElementsBoundByIndex + textViews.allElementsBoundByIndex
+            let dx: CGFloat = fields.contains { $0.frame.contains(centre) } ? 0.03 : 0.5
+            let start = coordinate(withNormalizedOffset: CGVector(dx: dx, dy: startY))
+            let end = coordinate(withNormalizedOffset: CGVector(dx: dx, dy: startY - fraction))
             start.press(forDuration: 0.05, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.4)
         }
     }
