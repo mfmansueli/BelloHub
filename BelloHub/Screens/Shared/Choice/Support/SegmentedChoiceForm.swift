@@ -23,8 +23,12 @@ enum SegmentedChoiceForm: Hashable {
     /// More options than this are a menu.
     static let gridLimit = 4
 
-    static func candidates(optionCount: Int, accessibilitySize: Bool) -> [SegmentedChoiceForm] {
-        var forms: [SegmentedChoiceForm] = accessibilitySize ? [] : [.segments]
+    /// `gloveSize`: the treatment flow and its camera (`.controlSize(.large)`), where every control answers in 56 pt;
+    /// the system segments stay 44 pt tall whatever the control size, so only the one row is offered there.
+    static func candidates(
+        optionCount: Int, accessibilitySize: Bool, gloveSize: Bool = false
+    ) -> [SegmentedChoiceForm] {
+        var forms: [SegmentedChoiceForm] = accessibilitySize || gloveSize ? [] : [.segments]
         if (2...gridLimit).contains(optionCount) {
             forms.append(.grid(columns: optionCount, rows: 1))
         } else {

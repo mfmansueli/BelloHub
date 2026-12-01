@@ -46,6 +46,9 @@ struct BelloNoteField: View {
                 .frame(minHeight: 52, alignment: .topLeading)
                 .background(Palette.sunken, in: shape)
                 .fieldBorder(focused: isFocused, in: shape)
+                // A vertical text field does not read its label closure, so with the title hidden (the visit form draws
+                // the name above) the field had no name for VoiceOver.
+                .accessibilityLabel(title)
                 .accessibilityIdentifier(identifier ?? "")
         }
     }

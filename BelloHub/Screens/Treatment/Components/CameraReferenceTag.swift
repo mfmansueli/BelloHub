@@ -25,6 +25,8 @@ struct CameraReferenceTag: View {
         }
         .font(Typography.footnoteStrong)
         .foregroundStyle(Palette.ink)
+        .multilineTextAlignment(.leading)
+        .fixedSize(horizontal: false, vertical: true)
         .padding(.horizontal, Spacing.sm)
         .padding(.vertical, Spacing.xxs)
         .background(Palette.surface, in: Capsule())

@@ -170,7 +170,10 @@ extension XCUIApplication {
             "recordHistory.correction.saveButton", "incident.saveButton", "exportRecord.exportButton"
         ].map { buttons[$0] }
             .first { $0.exists }
-        let limit = (bar?.frame.minY ?? screen.height) - screen.height * 0.06
+        // The floating tab bar covers the page too: a grid cell under it was a tap on Alerts (hi at AX5).
+        let tab = buttons["main.tab.home"]
+        let tabTop = tab.exists && tab.frame.minY > screen.height * 0.5 ? tab.frame.minY : screen.height
+        let limit = min(bar?.frame.minY ?? screen.height, tabTop) - screen.height * 0.06
         // The drag starts above the bar (a drag that starts on it scrolls nothing), whatever the bar's height: at AX5
         // in German the incident's bar, with its hint, rises above the middle of the screen.
         let startY = max(0.25, min(0.55, limit / screen.height))

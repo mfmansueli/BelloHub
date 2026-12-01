@@ -63,7 +63,7 @@ struct SavedStepView: View {
 
     private var header: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            Text(verbatim: meta).font(Typography.meta).foregroundStyle(Palette.ink2)
+            Text(spoken: meta, locale: locale).font(Typography.meta).foregroundStyle(Palette.ink2)
                 .fixedSize(horizontal: false, vertical: true)
             // The visit is saved: the one confirmation the clinical steps allow (docs/09-MOTION.md section 3.6), said
             // to VoiceOver as the screen opens; it never delays the rows below.
@@ -74,7 +74,12 @@ struct SavedStepView: View {
             FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.xs, wrapsLongChildren: true) {
                 StatusChip(label: "record.status.finalized", style: StatusPalette.completed)
                 if let until = editableUntil {
-                    StatusChip(label: "visitForm.saved.editableUntil \(until)", style: StatusPalette.info)
+                    StatusChip(
+                        text: Text(
+                            spoken: LocalizedStringResource("visitForm.saved.editableUntil \(until)"), locale: locale
+                        ),
+                        style: StatusPalette.info
+                    )
                         .accessibilityIdentifier("treatmentFlow.saved.lock")
                 }
             }

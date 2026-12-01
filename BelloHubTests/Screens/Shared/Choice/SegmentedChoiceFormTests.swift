@@ -25,6 +25,12 @@ struct SegmentedChoiceFormTests {
         #expect(SegmentedChoiceForm.candidates(optionCount: 2, accessibilitySize: true) == [.grid(columns: 2, rows: 1)])
     }
 
+    @Test("At the glove size of the treatment flow the 44 pt segments never show: only the one row, 56 pt tall")
+    func gloveSize() {
+        #expect(SegmentedChoiceForm.candidates(optionCount: 3, accessibilitySize: false, gloveSize: true)
+            == [.grid(columns: 3, rows: 1)])
+    }
+
     @Test("More than four options keep the menu: a row of five or more reads as a form, not a switch")
     func longLists() {
         #expect(SegmentedChoiceForm.candidates(optionCount: 5, accessibilitySize: false) == [.segments, .menu])

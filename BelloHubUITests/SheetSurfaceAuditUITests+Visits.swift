@@ -170,7 +170,12 @@ extension SheetSurfaceAuditUITests {
             app.openSettingsRow("more.personalizationRow")
             _ = app.scrollUntilExists(app.buttons["savedAnswers.list.saved.technique"])
             app.tapButton("savedAnswers.list.saved.technique")
-            app.tapButton("personalization.addButton")
+            // An empty list offers "New option" in its empty state; a list with answers, as its last row.
+            let add = app.buttons.matching(NSPredicate(
+                format: "identifier IN %@", ["personalization.addButton", "savedAnswers.empty.addButton"]
+            )).firstMatch
+            XCTAssertTrue(add.waitToExist(timeout: 10), "no New option button")
+            add.tap()
         },
         SheetSurfaceVisit(name: "legal-notice", kind: .sheet, ready: "legalNotice.body") { app in
             app.openSettingsRow("more.privacyRow")

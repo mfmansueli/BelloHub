@@ -30,12 +30,16 @@ struct SegmentGrid<Value: Hashable>: View {
     var wrapsBetweenWords = false
 
     @Environment(\.differentiatesWithoutColor) private var differentiatesWithoutColor
+    @Environment(\.controlSize) private var controlSize
 
     /// The system control's track height and the thumb's inset in it (iOS 26, measured).
     static var trackHeight: CGFloat { 32 }
     static var thumbInset: CGFloat { Spacing.xxs }
-    /// Above and below the track, so each cell answers in 44 pt while the track keeps the system's 32.
-    private static var reach: CGFloat { (Spacing.touchTarget - trackHeight) / 2 }
+    /// Above and below the track, so each cell answers in 44 pt (56 pt at the glove size of the treatment flow,
+    /// `.controlSize(.large)`) while the track keeps the system's 32.
+    private var reach: CGFloat {
+        ((controlSize >= .large ? Spacing.gloveTarget : Spacing.touchTarget) - Self.trackHeight) / 2
+    }
     /// How far a word may shrink at the smallest text size before it would be cut.
     private static var lastResortScale: CGFloat { 0.75 }
 
@@ -47,7 +51,7 @@ struct SegmentGrid<Value: Hashable>: View {
         }
         .padding(.horizontal, Self.thumbInset)
         .background {
-            Capsule().fill(SegmentPalette.track).padding(.vertical, Self.reach)
+            Capsule().fill(SegmentPalette.track).padding(.vertical, reach)
         }
         .sensoryFeedback(.selection, trigger: selection)
         .accessibilityElement(children: .ignore)
@@ -97,7 +101,7 @@ struct SegmentGrid<Value: Hashable>: View {
             .padding(.vertical, Spacing.xs)
             .frame(maxWidth: .infinity, minHeight: Self.trackHeight - 2 * Self.thumbInset)
             .background { if selected { thumb } }
-            .padding(.vertical, Self.reach + Self.thumbInset)
+            .padding(.vertical, reach + Self.thumbInset)
             .contentShape(Rectangle())
         }
         .buttonStyle(ChoicePressStyle())
