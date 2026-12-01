@@ -7,8 +7,7 @@ import Foundation
 import Observation
 
 /// Puts her booking page online and keeps it in step with the app: the profile, the services she offers, her hours and
-/// days off, the buffer, notice and window, the pause and the policies. Created once at the root and read with
-/// `@Environment(PublishingService.self)`.
+/// days off, buffer, notice and window, the pause and the policies. Read with `@Environment(PublishingService.self)`.
 ///
 /// Rules it keeps:
 /// - **She decides.** Nothing is published until she taps "Go online" (`goOnline()`); after that every change to
@@ -178,11 +177,12 @@ final class PublishingService {
 
     /// Takes the page out of service: it stays at its address but says it is not taking bookings, and changes are no
     /// longer published. Returns whether the server accepted it; on a failure she is still online and the state says
-    /// why. It never depends on what she has switched on: a page with no active service is taken offline with the
-    /// services it already shows (BUSINESS-SETUP-02).
+    /// why. It never depends on what she has switched on (BUSINESS-SETUP-02). A publish still running finishes first:
+    /// landing after the offline write, it put the page back online (her pause a moment before, Audit 2026-12-01).
     @discardableResult
     func stop() async -> Bool {
         guard userID != nil else { return false }
+        await syncTask?.value
         retryTask?.cancel()
         debounceTask?.cancel()
         if !isLive {

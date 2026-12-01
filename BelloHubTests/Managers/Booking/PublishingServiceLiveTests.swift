@@ -121,4 +121,24 @@ struct PublishingServiceLiveTests {
         rig.service.start(userID: userID)
         #expect(rig.service.state == .notOnline)
     }
+
+    @Test("Taking the page offline while a change is still publishing leaves it offline, the offline write last")
+    func stopDuringPublish() async {
+        let rig = PublishingRig()
+        defer { rig.cleanUp() }
+        rig.service.start(userID: userID)
+        await rig.service.goOnlineAsync()
+        await rig.repository.setDelay(.milliseconds(60))
+        // A change to the profile and the hours: two writes in flight, so without waiting the publish would end last.
+        switchEveryServiceOff(rig)
+        rig.source.update { $0.availability.bufferMinutes = 45 }
+        rig.source.fireChange()
+        #expect(await Wait.untilMain { rig.service.state == .publishing(wasOnline: true) })
+
+        #expect(await rig.service.stop())
+
+        #expect(rig.service.state == .stopped)
+        #expect(await rig.repository.profiles.last?.profile.booking.acceptingBookings == false)
+        #expect(await rig.repository.calls.last?.hasPrefix("publishProfile") == true)
+    }
 }

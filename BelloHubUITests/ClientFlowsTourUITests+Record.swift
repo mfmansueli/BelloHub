@@ -74,6 +74,9 @@ extension ClientFlowsTourUITests {
         app.typeNotes("Pele calma.")
         tap(app, "treatmentFlow.form.saveButton", scroll: false)
         if wait(app, "treatmentFlow.saved", timeout: 15) { tap(app, "treatmentFlow.saved.doneButton", scroll: false) }
+        // The record's name is in the tree under the form while it still closes; the section picker takes taps only
+        // once the form is gone.
+        _ = app.element("treatmentFlow.form").waitToVanish(timeout: 15)
         _ = app.staticTexts["clientProfile.name"].waitToExist(timeout: 10)
         shot(app, "history-with-photos")
         app.showRecordSection(1)
