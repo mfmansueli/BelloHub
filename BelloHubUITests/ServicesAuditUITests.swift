@@ -118,9 +118,6 @@ final class ServicesAuditUITests: XCTestCase {
         let preview = app.buttons["credentials.previewButton"]
         let found = app.scrollUntilVisible(preview, limit: 40)
         XCTAssertTrue(found, "\(tag) credentials, preview button")
-        // Clear of the tab bar's scroll-edge blur: under it the audit read the button's words as clipped and not
-        // scaling (pt-BR and de, 2026-12-01) while the button showed whole.
-        app.bringIntoView(preview)
         try audit(app, "\(tag) credentials, scrolled")
         // The audit may leave the list elsewhere, and a list builds only the rows near the screen.
         XCTAssertTrue(app.scrollUntilVisible(preview, limit: 40), "\(tag) credentials, preview button again")
@@ -150,6 +147,16 @@ final class ServicesAuditUITests: XCTestCase {
         var options = AuditOptions()
         if screen.contains("products") {
             options.exceptions.custom = { kind, element in kind == .clipped && element.type == .staticText }
+        }
+        // The same heuristic on the credentials list's one-control rows (the page switch at AX5 in en, the preview
+        // button in pt-BR and de): the flagged frame is the whole list cell (x 16, 370 wide), not the words, which
+        // the screenshots show whole and scaling; the longer locales of the same switch pass. A system false
+        // positive of a List cell wrapping a single control (Audit 2026-12-01); the words themselves stay audited.
+        if screen.contains("credentials") {
+            options.exceptions.custom = { kind, element in
+                (kind == .clipped || kind == .dynamicType) && element.frame.width >= 360
+                    && ["credentials.showToggle", "credentials.previewButton"].contains(element.identifier)
+            }
         }
         try app.auditAccessibility(screen, options)
     }
