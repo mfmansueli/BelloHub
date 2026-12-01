@@ -137,6 +137,9 @@ final class BookingSetupAuditUITests: XCTestCase {
 
         // The share link, with an address saved.
         XCTAssertTrue(app.scrollUntilExists(app.buttons["bookingSettings.shareRow"]), "\(tag) share row")
+        // Coming up from the rules, the row exists while it is still under the navigation bar: a tap there hits the
+        // bar (or the status bar, which scrolls the page to the top) instead of opening Share your link.
+        app.bringIntoView(app.buttons["bookingSettings.shareRow"])
         app.tapButton("bookingSettings.shareRow")
         try audit(app, "\(tag) share link, no address")
         app.tapButton("shareLink.suggestion.maria-silva")
@@ -168,6 +171,7 @@ final class BookingSetupAuditUITests: XCTestCase {
         XCTAssertTrue(app.buttons["bookingSettings.resumeButton"].waitToExist(timeout: 5), "\(tag) paused")
         try audit(app, "\(tag) booking page, paused online")
         XCTAssertTrue(app.scrollUntilExists(app.buttons["bookingSettings.stopButton"]), "\(tag) stop")
+        app.bringIntoView(app.buttons["bookingSettings.stopButton"])
         app.tapButton("bookingSettings.stopButton")
         XCTAssertTrue(app.buttons["bookingSettings.stopConfirmButton"].waitToExist(timeout: 5), "\(tag) confirm")
         // The system's confirmation dialog over the booking page: its title is the system's, drawn without a heading
@@ -176,6 +180,7 @@ final class BookingSetupAuditUITests: XCTestCase {
         dialog.needsHeader = false
         try audit(app, "\(tag) stop confirmation", dialog)
         app.tapButton("bookingSettings.stopConfirmButton")
+        XCTAssertTrue(app.buttons["bookingSettings.stopConfirmButton"].waitToVanish(timeout: 5), "\(tag) dialog closed")
         XCTAssertTrue(app.element("bookingSettings.notOnline").waitToExist(timeout: 8), "\(tag) stopped")
     }
 

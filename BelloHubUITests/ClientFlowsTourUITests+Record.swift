@@ -62,7 +62,9 @@ extension ClientFlowsTourUITests {
 
     /// A visit with a before and an after photo registered from the record, so its Photos section has content.
     func walkRecordPhotos() {
-        let app = launchProfile()
+        // The scripted camera, as in `launchFlow`: a simulator has none, so without it "Take photo" opened the
+        // no-camera screen, which stayed over the form and took the tap meant for the notes field.
+        let app = launchProfile(extra: ["-uiCamera", "scripted"])
         guard tap(app, "clientRecord.registerButton"), wait(app, "treatmentFlow.form", timeout: 15) else {
             app.terminate()
             return
