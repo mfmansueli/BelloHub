@@ -179,6 +179,12 @@ final class BookingSetupAuditUITests: XCTestCase {
         var dialog = AuditOptions()
         dialog.needsHeader = false
         try audit(app, "\(tag) stop confirmation", dialog)
+        // After the audit the dialog's button closes it without running its action (seen at every size, Audit
+        // 2026-12-01): the audit reads the popover in a way that leaves it a dead copy. Asked again, it takes the tap.
+        app.tapButton("bookingSettings.stopCancelButton")
+        XCTAssertTrue(app.buttons["bookingSettings.stopConfirmButton"].waitToVanish(timeout: 5), "\(tag) dialog closed")
+        app.tapButton("bookingSettings.stopButton")
+        XCTAssertTrue(app.buttons["bookingSettings.stopConfirmButton"].waitToExist(timeout: 5), "\(tag) confirm again")
         app.tapButton("bookingSettings.stopConfirmButton")
         XCTAssertTrue(app.buttons["bookingSettings.stopConfirmButton"].waitToVanish(timeout: 5), "\(tag) dialog closed")
         XCTAssertTrue(
