@@ -155,14 +155,16 @@ extension XCUIApplication {
         ].map { buttons[$0] }
             .first { $0.exists }
         let limit = (bar?.frame.minY ?? screen.height) - screen.height * 0.06
+        // The drag starts above the bar (a drag that starts on it scrolls nothing), whatever the bar's height: at AX5
+        // in German the incident's bar, with its hint, rises above the middle of the screen.
+        let startY = max(0.25, min(0.55, limit / screen.height))
         for _ in 0..<16 {
             let frame = element.frame
             if frame.maxY <= limit && frame.minY >= screen.height * 0.1 { return }
             let move = max(-screen.height * 0.35, min(screen.height * 0.35, frame.midY - screen.height * 0.35))
-            let fraction = move / screen.height
-            // The drag starts above the bar (a drag that starts on it scrolls nothing), whatever the bar's height.
-            let start = coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.55))
-            let end = coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.55 - fraction))
+            let fraction = min(move / screen.height, startY - 0.1)
+            let start = coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: startY))
+            let end = coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: startY - fraction))
             start.press(forDuration: 0.05, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.4)
         }
     }

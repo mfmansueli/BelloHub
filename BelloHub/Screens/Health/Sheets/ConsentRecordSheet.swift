@@ -130,12 +130,11 @@ struct ConsentRecordSheet: View {
             )
             .belloCard()
             if viewModel.draft.isSigned {
-                DatePicker(selection: $viewModel.draft.signedAt, displayedComponents: .date) {
-                    Text("consent.date").font(Typography.metaStrong).foregroundStyle(Palette.ink2)
-                }
+                DateFieldRow(
+                    title: Text("consent.date").font(Typography.metaStrong).foregroundStyle(Palette.ink2),
+                    selection: $viewModel.draft.signedAt, identifier: "consent.datePicker"
+                )
                 .tint(Palette.roseText)
-                .frame(minHeight: Spacing.touchTarget)
-                .accessibilityIdentifier("consent.datePicker")
             }
         }
     }

@@ -92,13 +92,12 @@ struct DayOffSheet: View {
     }
 
     private func dayRow(_ title: LocalizedStringKey, _ date: Binding<Date>, identifier: String) -> some View {
-        DatePicker(selection: date, in: min(today, dayOff?.startDate ?? today)..., displayedComponents: .date) {
-            Text(title).font(Typography.body).foregroundStyle(Palette.ink)
-        }
+        DateFieldRow(
+            title: Text(title).font(Typography.body).foregroundStyle(Palette.ink), selection: date,
+            range: min(today, dayOff?.startDate ?? today)...Date.distantFuture, identifier: identifier
+        )
         .environment(\.timeZone, formatters.timeZone)
         .environment(\.calendar, formatters.calendar)
-        .frame(minHeight: Spacing.touchTarget)
-        .accessibilityIdentifier(identifier)
     }
 
     private func deleteButton(_ dayOff: DayOff) -> some View {

@@ -35,12 +35,11 @@ struct PatchTestSheet: View {
                         title: "patch.area", text: $viewModel.draft.area, prompt: "patch.area.prompt",
                         isSensitive: true, identifier: "patch.areaField"
                     )
-                    DatePicker(selection: $viewModel.draft.testedAt, displayedComponents: .date) {
-                        Text("patch.date").font(Typography.metaStrong).foregroundStyle(Palette.ink2)
-                    }
+                    DateFieldRow(
+                        title: Text("patch.date").font(Typography.metaStrong).foregroundStyle(Palette.ink2),
+                        selection: $viewModel.draft.testedAt, identifier: "patch.datePicker"
+                    )
                     .tint(Palette.roseText)
-                    .frame(minHeight: Spacing.touchTarget)
-                    .accessibilityIdentifier("patch.datePicker")
                     hoursPicker
                     resultPicker
                     BelloNoteField(
