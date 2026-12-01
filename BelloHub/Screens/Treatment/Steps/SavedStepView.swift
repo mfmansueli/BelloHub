@@ -75,7 +75,9 @@ struct SavedStepView: View {
                 StatusChip(label: "record.status.finalized", style: StatusPalette.completed)
                 if let until = editableUntil {
                     StatusChip(
-                        text: Text(spoken: LocalizedStringResource("visitForm.saved.editableUntil \(until)"), locale: locale),
+                        text: Text(
+                            spoken: LocalizedStringResource("visitForm.saved.editableUntil \(until)"), locale: locale
+                        ),
                         style: StatusPalette.info
                     )
                         .accessibilityIdentifier("treatmentFlow.saved.lock")
