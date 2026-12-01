@@ -52,11 +52,13 @@ struct SegmentedChoiceRow<Value: Hashable>: View {
     var placement = Placement.page
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.controlSize) private var controlSize
     @Environment(\.locale) private var locale
 
     private var forms: [SegmentedChoiceForm] {
         SegmentedChoiceForm.candidates(
-            optionCount: options.count, accessibilitySize: dynamicTypeSize.isAccessibilitySize
+            optionCount: options.count, accessibilitySize: dynamicTypeSize.isAccessibilitySize,
+            gloveSize: controlSize >= .large
         )
     }
 
