@@ -46,6 +46,9 @@ final class LargerTextUITests: XCTestCase {
         for locale in Self.locales {
             let app = XCUIApplication.launchedOnHome(locale: locale, largestText: true)
             let new = app.buttons["home.quick.newAppointment"]
+            // At AX5 the booking-page card (NOTICE-1) sits above the quick actions, so they are a scroll away.
+            XCTAssertTrue(app.scrollUntilExists(new), "\(locale) New appointment never came into the tree")
+            app.bringIntoView(new)
             assertTappable(new, "\(locale) New appointment")
             new.tap()
             reachAfterScrolling(app, "newAppointment.confirmButton", "\(locale) Book")

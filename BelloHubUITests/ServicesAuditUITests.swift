@@ -148,6 +148,16 @@ final class ServicesAuditUITests: XCTestCase {
         if screen.contains("products") {
             options.exceptions.custom = { kind, element in kind == .clipped && element.type == .staticText }
         }
+        // The same heuristic on the credentials list's one-control rows (the page switch at AX5 in en, the preview
+        // button in pt-BR and de): the flagged frame is the whole list cell (x 16, 370 wide), not the words, which
+        // the screenshots show whole and scaling; the longer locales of the same switch pass. A system false
+        // positive of a List cell wrapping a single control (Audit 2026-12-01); the words themselves stay audited.
+        if screen.contains("credentials") {
+            options.exceptions.custom = { kind, element in
+                (kind == .clipped || kind == .dynamicType) && element.frame.width >= 360
+                    && ["credentials.showToggle", "credentials.previewButton"].contains(element.identifier)
+            }
+        }
         try app.auditAccessibility(screen, options)
     }
 }

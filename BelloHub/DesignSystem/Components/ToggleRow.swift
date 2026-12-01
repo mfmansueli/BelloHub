@@ -36,15 +36,23 @@ struct ToggleRow: View {
     }
 
     /// At the accessibility sizes the switch goes under the words, so a long title never breaks inside a word beside
-    /// it (D139m); the switch keeps the words as its label for VoiceOver.
+    /// it (D139m). VoiceOver, Switch Control and the audits meet one switch for the whole row, named by the words: with
+    /// the words as hidden texts beside an unlabeled switch, the audit measured them as clipped at AX5 although they
+    /// show whole (Audit 2026-12-01, the credentials switch).
     @ViewBuilder
     private var arranged: some View {
         if dynamicTypeSize.isAccessibilitySize {
             VStack(alignment: .leading, spacing: Spacing.sm) {
-                words.accessibilityHidden(true)
-                Toggle(isOn: $isOn) { words }.labelsHidden()
+                words
+                Toggle(isOn: $isOn) { EmptyView() }.labelsHidden()
             }
             .frame(maxWidth: .infinity, alignment: .leading)
+            .accessibilityRepresentation {
+                Toggle(isOn: $isOn) {
+                    Text(verbatim: [spokenTitle ?? title, spokenSubtitle ?? subtitle].compactMap { $0 }
+                        .joined(separator: ", "))
+                }
+            }
         } else {
             Toggle(isOn: $isOn) {
                 HStack(spacing: Spacing.row) {
@@ -55,13 +63,17 @@ struct ToggleRow: View {
         }
     }
 
+    /// Each line takes the height it needs: beside the switch a two-line line under the title was given one line's
+    /// height and read as clipped text (Audit 2026-12-01, record fields and credentials).
     private var words: some View {
         VStack(alignment: .leading, spacing: Spacing.xxs) {
             titleText
                 .font(isOn ? Typography.bodyStrong : Typography.body)
                 .foregroundStyle(Palette.ink)
+                .fixedSize(horizontal: false, vertical: true)
             if let subtitle {
                 subtitleText(subtitle).font(Typography.meta).foregroundStyle(Palette.ink2)
+                    .fixedSize(horizontal: false, vertical: true)
             }
         }
     }

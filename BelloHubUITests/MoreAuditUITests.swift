@@ -105,14 +105,12 @@ final class MoreAuditUITests: XCTestCase {
         }
         XCTAssertTrue(nameField.waitToExist(timeout: 5), "\(tag) field sheet")
         try audit(app, "\(tag) field sheet")
-        // The second kind is "pick from options": its options input appears.
-        app.tapButton("fieldEditor.kindPicker")
-        let kinds = app.menuItems
-        if kinds.element(boundBy: 1).waitToExist(timeout: 5) {
-            kinds.element(boundBy: 1).tap()
-            XCTAssertTrue(app.textFields["fieldEditor.optionsField"].waitToExist(timeout: 5), "\(tag) options")
-            try audit(app, "\(tag) field sheet, options")
-        }
+        // "Pick one" (the answer types are chips since RECORD-2, not a menu): its answers list appears.
+        let choice = app.buttons["fieldEditor.kind.choice"]
+        if !choice.isHittable { _ = scrollTo(choice, in: app) }
+        choice.tap()
+        XCTAssertTrue(app.element("fieldEditor.answers.addButton").waitToExist(timeout: 5), "\(tag) options")
+        try audit(app, "\(tag) field sheet, options")
         app.tapButton("fieldEditor.cancelButton")
     }
 
