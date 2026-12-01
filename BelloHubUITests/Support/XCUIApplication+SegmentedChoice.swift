@@ -51,6 +51,8 @@ extension XCUIApplication {
             // At the largest sizes the fields above push the grid below the fold or under a sheet's Save bar.
             dismissKeyboard()
             scrollAboveBottomBar(grid)
+            // At AX5 the drags above can leave a grid far down a long sheet still below the fold.
+            if !grid.isHittable { scrollUntilHittable(grid) }
             XCTAssertTrue(
                 grid.waitToBeHittable(timeout: 5),
                 "\(identifier): no grid (\(grid.exists ? "\(grid.frame)" : "missing") in \(windows.firstMatch.frame))",
