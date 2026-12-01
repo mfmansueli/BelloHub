@@ -115,7 +115,7 @@ extension ClientFlowsTourUITests {
             ["clientRecord.menu.edit", "edit-client", "clientEdit.cancelButton"],
             ["clientRecord.menu.book", "book", "newAppointment.cancelButton"],
             ["clientRecord.menu.newPlan", "new-plan", "sessionPlan.cancelButton"],
-            ["clientRecord.menu.sendHealthForm", "send-health-form", "clientMessage.closeButton"],
+            ["clientRecord.menu.sendForm", "send-form", "formSend.closeButton"],
             ["clientRecord.menu.incident", "incident", "incident.cancelButton"],
             ["clientRecord.menu.export", "export-record", "exportRecord.cancelButton"]
         ]
