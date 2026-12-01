@@ -46,12 +46,14 @@ enum SegmentedChoiceForm: Hashable {
     }
 
     /// The tries of the one row, in order: one line at each size from hers down, then the last resort (what
-    /// `ViewThatFits` shows when nothing fits): the smallest size, an option of several words on two lines
-    /// ("Fachperson im Gesundheitswesen"), a word too long shrinking a little. Each try is unique: `ViewThatFits`
-    /// stops the app on two children with one id.
+    /// `ViewThatFits` shows when nothing fits): an option of several words on two lines ("Fachperson im
+    /// Gesundheitswesen"), a word too long shrinking a little, at her own size up to the largest standard one. Two
+    /// lines hold there, and below the accessibility sizes the words keep following Dynamic Type (the smallest size
+    /// held them at 14 pt whatever she chose: the audit's dynamicType finding on the German export audience). Each
+    /// try is unique: `ViewThatFits` stops the app on two children with one id.
     static func rowTries(upTo size: DynamicTypeSize) -> [RowTry] {
         textSizes(upTo: size).map { RowTry(textSize: $0, wrapsBetweenWords: false) }
-            + [RowTry(textSize: .xSmall, wrapsBetweenWords: true)]
+            + [RowTry(textSize: min(size, .xxxLarge), wrapsBetweenWords: true)]
     }
 
     /// The grid's column count; nil for the other forms.
