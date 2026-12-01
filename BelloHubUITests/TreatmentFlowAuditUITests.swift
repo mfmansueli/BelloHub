@@ -73,6 +73,8 @@ final class TreatmentFlowAuditUITests: XCTestCase {
         XCTAssertTrue(app.element(withPrefix: "treatmentFlow.photos.row.").waitToExist(timeout: 20))
         try audit(app, "\(tag) form with a photo and a draft")
         app.typeNotes("Skin a little sensitive.")
+        // With the keyboard up (Arabic at AX5) the first tap on Finish only closed it.
+        app.dismissKeyboard()
         app.tapButton("treatmentFlow.form.saveButton")
         XCTAssertTrue(app.element("treatmentFlow.saved").waitToExist(timeout: 15), "\(tag) saved")
         try audit(app, "\(tag) saved")
