@@ -355,7 +355,8 @@ private extension ClientsView {
 
     var importClientsTitle: Text {
         Text(
-            spoken: LocalizedStringResource("clients.importClients", defaultValue: "Import \(termPlural)"), locale: locale
+            spoken: LocalizedStringResource("clients.importClients", defaultValue: "Import \(termPlural)"),
+            locale: locale
         )
     }
 }
