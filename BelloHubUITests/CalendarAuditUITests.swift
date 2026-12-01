@@ -134,7 +134,8 @@ final class CalendarAuditUITests: XCTestCase {
         XCTAssertNotNil(app.segmentedChoiceForm("blockTime.scopePicker"), "\(tag) scope picker")
         // At the largest sizes the scope sits under the day chips, below the sheet's first screen; the drag starts
         // mid-screen, on the content, since the pinned Block time bar does not scroll.
-        _ = app.scrollUntilVisible(app.buttons["blockTime.scopePicker"].firstMatch, limit: 6)
+        // Brought into view whatever its form: the grid is one adjustable element, not a button.
+        _ = app.scrollUntilVisible(app.element("blockTime.scopePicker"), limit: 6)
         app.chooseSegment("blockTime.scopePicker", index: 1)
         app.swipeUp()
         try audit(app, "\(tag) block time, lower half")

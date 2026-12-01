@@ -7,8 +7,7 @@ import Foundation
 import Observation
 
 /// Puts her booking page online and keeps it in step with the app: the profile, the services she offers, her hours and
-/// days off, the buffer, notice and window, the pause and the policies. Created once at the root and read with
-/// `@Environment(PublishingService.self)`.
+/// days off, buffer, notice and window, the pause and the policies. Read with `@Environment(PublishingService.self)`.
 ///
 /// Rules it keeps:
 /// - **She decides.** Nothing is published until she taps "Go online" (`goOnline()`); after that every change to
@@ -176,13 +175,14 @@ final class PublishingService {
         await syncNow()
     }
 
-    /// Takes the page out of service: it stays at its address but says it is not taking bookings, and changes are no
-    /// longer published. Returns whether the server accepted it; on a failure she is still online and the state says
-    /// why. It never depends on what she has switched on: a page with no active service is taken offline with the
-    /// services it already shows (BUSINESS-SETUP-02).
+    /// Takes the page out of service (at its address, not taking bookings) and stops publishing changes, whatever she
+    /// has switched on (BUSINESS-SETUP-02). Returns whether the server accepted it; on a failure she is still online.
+    /// No publish starts meanwhile and a running one ends first: landing last, it put the page back online.
     @discardableResult
     func stop() async -> Bool {
         guard userID != nil else { return false }
+        wantsOnline = false
+        await syncTask?.value
         retryTask?.cancel()
         debounceTask?.cancel()
         if !isLive {
@@ -193,11 +193,11 @@ final class PublishingService {
         state = .publishing(wasOnline: true)
         do {
             let inputs = try await source.inputs(now: now())
-            let request = PublishPayloads.offlineProfile(
-                inputs, now: now(), previousServices: lastProfile?.profile.services ?? []
-            )
+            let previous = lastProfile?.profile.services ?? []
+            let request = PublishPayloads.offlineProfile(inputs, now: now(), previousServices: previous)
             try await repository.publishProfile(request)
         } catch {
+            wantsOnline = defaults.string(forKey: DefaultsKey.publishingOnlineUserID) == userID
             state = .error(Self.failure(for: error), wasOnline: true)
             return false
         }
