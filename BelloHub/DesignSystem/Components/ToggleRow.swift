@@ -36,13 +36,18 @@ struct ToggleRow: View {
     }
 
     /// At the accessibility sizes the switch goes under the words, so a long title never breaks inside a word beside
-    /// it (D139m); the switch keeps the words as its label for VoiceOver.
+    /// it (D139m); the switch keeps the words as its label for VoiceOver. Its label is spoken only, not a hidden copy
+    /// of the words: a label the switch never draws was measured against the switch's own frame and read as clipped
+    /// text at AX5 (Audit 2026-12-01, the credentials switch).
     @ViewBuilder
     private var arranged: some View {
         if dynamicTypeSize.isAccessibilitySize {
             VStack(alignment: .leading, spacing: Spacing.sm) {
                 words.accessibilityHidden(true)
-                Toggle(isOn: $isOn) { words }.labelsHidden()
+                Toggle(isOn: $isOn) { EmptyView() }
+                    .labelsHidden()
+                    .accessibilityLabel(Text(verbatim: [spokenTitle ?? title, spokenSubtitle ?? subtitle]
+                        .compactMap { $0 }.joined(separator: ", ")))
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         } else {
@@ -55,13 +60,17 @@ struct ToggleRow: View {
         }
     }
 
+    /// Each line takes the height it needs: beside the switch a two-line line under the title was given one line's
+    /// height and read as clipped text (Audit 2026-12-01, record fields and credentials).
     private var words: some View {
         VStack(alignment: .leading, spacing: Spacing.xxs) {
             titleText
                 .font(isOn ? Typography.bodyStrong : Typography.body)
                 .foregroundStyle(Palette.ink)
+                .fixedSize(horizontal: false, vertical: true)
             if let subtitle {
                 subtitleText(subtitle).font(Typography.meta).foregroundStyle(Palette.ink2)
+                    .fixedSize(horizontal: false, vertical: true)
             }
         }
     }
