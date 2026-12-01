@@ -118,6 +118,9 @@ final class ServicesAuditUITests: XCTestCase {
         let preview = app.buttons["credentials.previewButton"]
         let found = app.scrollUntilVisible(preview, limit: 40)
         XCTAssertTrue(found, "\(tag) credentials, preview button")
+        // Clear of the tab bar's scroll-edge blur: under it the audit read the button's words as clipped and not
+        // scaling (pt-BR and de, 2026-12-01) while the button showed whole.
+        app.bringIntoView(preview)
         try audit(app, "\(tag) credentials, scrolled")
         // The audit may leave the list elsewhere, and a list builds only the rows near the screen.
         XCTAssertTrue(app.scrollUntilVisible(preview, limit: 40), "\(tag) credentials, preview button again")

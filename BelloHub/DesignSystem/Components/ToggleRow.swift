@@ -36,20 +36,23 @@ struct ToggleRow: View {
     }
 
     /// At the accessibility sizes the switch goes under the words, so a long title never breaks inside a word beside
-    /// it (D139m); the switch keeps the words as its label for VoiceOver. Its label is spoken only, not a hidden copy
-    /// of the words: a label the switch never draws was measured against the switch's own frame and read as clipped
-    /// text at AX5 (Audit 2026-12-01, the credentials switch).
+    /// it (D139m). VoiceOver, Switch Control and the audits meet one switch for the whole row, named by the words: with
+    /// the words as hidden texts beside an unlabeled switch, the audit measured them as clipped at AX5 although they
+    /// show whole (Audit 2026-12-01, the credentials switch).
     @ViewBuilder
     private var arranged: some View {
         if dynamicTypeSize.isAccessibilitySize {
             VStack(alignment: .leading, spacing: Spacing.sm) {
-                words.accessibilityHidden(true)
-                Toggle(isOn: $isOn) { EmptyView() }
-                    .labelsHidden()
-                    .accessibilityLabel(Text(verbatim: [spokenTitle ?? title, spokenSubtitle ?? subtitle]
-                        .compactMap { $0 }.joined(separator: ", ")))
+                words
+                Toggle(isOn: $isOn) { EmptyView() }.labelsHidden()
             }
             .frame(maxWidth: .infinity, alignment: .leading)
+            .accessibilityRepresentation {
+                Toggle(isOn: $isOn) {
+                    Text(verbatim: [spokenTitle ?? title, spokenSubtitle ?? subtitle].compactMap { $0 }
+                        .joined(separator: ", "))
+                }
+            }
         } else {
             Toggle(isOn: $isOn) {
                 HStack(spacing: Spacing.row) {
