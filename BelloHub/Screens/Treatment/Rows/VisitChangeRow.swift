@@ -20,6 +20,7 @@ struct VisitChangeRow: View {
     let action: () -> Void
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.locale) private var locale
 
     var body: some View {
         Button(action: action) {
@@ -32,7 +33,7 @@ struct VisitChangeRow: View {
                             .multilineTextAlignment(.leading)
                             .fixedSize(horizontal: false, vertical: true)
                         if let subtitle {
-                            Text(verbatim: subtitle)
+                            Text(spoken: subtitle, locale: locale)
                                 .font(Typography.meta).foregroundStyle(Palette.ink2)
                                 .multilineTextAlignment(.leading)
                                 .fixedSize(horizontal: false, vertical: true)
@@ -49,7 +50,8 @@ struct VisitChangeRow: View {
         .buttonStyle(ChoicePressStyle())
         .disabled(!canChange)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text(verbatim: [title, subtitle].compactMap { $0 }.joined(separator: ", ")))
+        // Spoken without the visual "·" between the day and the time (`SpokenLabel`).
+        .accessibilityLabel(Text(verbatim: SpokenLabel.join([title, subtitle], locale: locale)))
         .accessibilityHint(canChange ? Text("visitForm.change") : Text(verbatim: ""))
         .accessibilityAddTraits(.isButton)
         .accessibilityIdentifier(identifier)

@@ -154,7 +154,10 @@ extension XCUIApplication {
             "recordHistory.correction.saveButton", "incident.saveButton", "exportRecord.exportButton"
         ].map { buttons[$0] }
             .first { $0.exists }
-        let limit = (bar?.frame.minY ?? screen.height) - screen.height * 0.06
+        // The floating tab bar covers the page too: a grid cell under it was a tap on Alerts (hi at AX5).
+        let tab = buttons["main.tab.home"]
+        let tabTop = tab.exists && tab.frame.minY > screen.height * 0.5 ? tab.frame.minY : screen.height
+        let limit = min(bar?.frame.minY ?? screen.height, tabTop) - screen.height * 0.06
         for _ in 0..<16 {
             let frame = element.frame
             if frame.maxY <= limit && frame.minY >= screen.height * 0.1 { return }

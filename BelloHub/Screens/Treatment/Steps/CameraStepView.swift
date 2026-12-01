@@ -64,6 +64,9 @@ struct CameraStepView: View {
                     }
                 }
         }
+        // The cover does not inherit the flow's glove size (`TreatmentFlowView`): the shutter, Save and the segments
+        // answered in 52 and 44 pt.
+        .controlSize(.large)
         .task { await prepare() }
         .task(id: kind) {
             let shot = await viewModel.framingReferenceShot(for: kind)
