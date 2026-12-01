@@ -18,6 +18,9 @@ struct CalendarDayLine: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .fixedSize(horizontal: false, vertical: true)
             .accessibilityLabel(Text(verbatim: text.spoken(brief)))
+            // The heading of the day: the month above is a button and the title sits in the system bar, so without it
+            // a day full of visits gave VoiceOver's heading rotor nothing to land on.
+            .accessibilityAddTraits(.isHeader)
             .accessibilityIdentifier("calendar.summary")
     }
 
