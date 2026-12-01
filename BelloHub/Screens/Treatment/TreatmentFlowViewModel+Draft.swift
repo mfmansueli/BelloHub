@@ -176,7 +176,12 @@ extension TreatmentFlowViewModel {
     /// Builds the record from the form and writes it. The same id every time, so saving twice never makes two records.
     func persist(status: RecordStatus) async -> Bool {
         // One write at a time, in the order asked: the later one lands last.
-        while let running = runningSave { _ = await running.value }
+        while let running = runningSave {
+            _ = await running.value
+            // Awaiting a task that already ended does not suspend: forget it here, or this loop never lets its owner
+            // clear it.
+            if runningSave == running { runningSave = nil }
+        }
         let task = Task { await write(status: status) }
         runningSave = task
         let saved = await task.value
