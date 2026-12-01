@@ -31,20 +31,23 @@ final class AccountUITests: XCTestCase {
         XCTAssertFalse(app.buttons["languageRegion.saveButton"].isEnabled, "nothing changed yet")
 
         // Germany: the currency, the privacy law and the message previews follow, and the page offers German.
-        app.tapButton("languageRegion.region.DE")
+        app.choose("languageRegion.region.DE", from: "languageRegion.regionRow")
         XCTAssertTrue(waitUntil { currency.label != currencyBefore }, "currency row: \(currency.label)")
         XCTAssertTrue(currency.label.contains("€"), currency.label)
         XCTAssertTrue(privacyLaw.label.contains("GDPR"), privacyLaw.label)
         XCTAssertTrue(app.element("languageRegion.message.0").label.contains("Ana"))
         XCTAssertTrue(app.buttons["languageRegion.saveButton"].isEnabled)
         app.tapButton("languageRegion.saveButton")
-        XCTAssertTrue(app.element("languageRegion.savedNotice").waitToExist(timeout: 5))
+        // No "Saved." box (D125): the save shows as Save greying out once nothing is left to save.
+        XCTAssertTrue(waitUntil { !app.buttons["languageRegion.saveButton"].isEnabled }, "not saved")
 
-        // The page languages: German is her language now and cannot be switched off; Portuguese left.
-        app.bringIntoView(app.switches["languageRegion.pageLanguage.de"])
-        XCTAssertEqual(app.switches["languageRegion.pageLanguage.de"].value as? String, "1")
-        XCTAssertFalse(app.switches["languageRegion.pageLanguage.de"].isEnabled)
-        XCTAssertEqual(app.switches["languageRegion.pageLanguage.pt-BR"].value as? String, "0")
+        // The page languages (a pushed list, D108): German is her language now, ticked, and a tap leaves it on;
+        // Portuguese left with the region.
+        app.tapButton("languageRegion.pageLanguagesRow")
+        XCTAssertFalse(app.choiceRow("languageRegion.pageLanguage.pt-BR").isSelected)
+        let german = app.choiceRow("languageRegion.pageLanguage.de")
+        german.tap()
+        XCTAssertTrue(german.isSelected, "her language stays on the page")
     }
 
     /// ENTRY-04: the delete offer step says how many online visits deleting would cancel (their clients are e-mailed),
@@ -73,7 +76,7 @@ final class AccountUITests: XCTestCase {
             || app.element("languageRegion.timeZoneMenu").waitToExist(timeout: 2), "the time zone is shown")
         XCTAssertFalse(app.buttons["languageRegion.cancelButton"].exists, "nothing changed: the system Back")
 
-        app.tapButton("languageRegion.region.DE")
+        app.choose("languageRegion.region.DE", from: "languageRegion.regionRow")
         app.tapButton("languageRegion.cancelButton")
         app.tapButton("languageRegion.discardButton")
         XCTAssertTrue(app.buttons["account.languageRegionRow"].waitToExist(timeout: 5), "back on Account")
@@ -160,8 +163,9 @@ final class AccountUITests: XCTestCase {
         app.tapButton("more.accountRow")
         app.bringIntoView(app.buttons["account.deleteButton"])
         app.tapButton("account.deleteButton")
-        XCTAssertTrue(app.element("deleteAccount.subscriptionNotice").waitToExist(timeout: 5))
-        XCTAssertTrue(app.buttons["deleteAccount.manageSubscriptionButton"].exists)
+        // The fact stays visible (App Store 5.1.1(v)), then one action line with Manage subscription at its end (D125).
+        XCTAssertTrue(app.buttons["deleteAccount.manageSubscriptionButton"].waitToExist(timeout: 5))
+        XCTAssertTrue(app.element("deleteAccount.subscriptionNotice").exists, "the billing fact is not on screen")
         app.tapButton("deleteAccount.keepButton")
 
         app.terminate()
@@ -171,13 +175,13 @@ final class AccountUITests: XCTestCase {
         free.bringIntoView(free.buttons["account.deleteButton"])
         free.tapButton("account.deleteButton")
         XCTAssertTrue(free.buttons["deleteAccount.continueButton"].waitToExist(timeout: 5))
-        XCTAssertFalse(free.element("deleteAccount.subscriptionNotice").exists)
+        XCTAssertFalse(free.buttons["deleteAccount.manageSubscriptionButton"].exists)
     }
 
     /// SET-20: with no mail app (the Simulator has none), Write to support says so and offers to copy the address.
     func testWriteToSupportWithoutMailOffersTheAddress() throws {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
-        app.openMoreRow("more.helpRow")
+        app.openSettingsRow("more.helpRow")
         app.tapButton("help.contactButton")
         let copy = app.buttons["help.noMail.copyButton"].firstMatch
         guard copy.waitToExist(timeout: 5) else {
@@ -192,7 +196,7 @@ final class AccountUITests: XCTestCase {
     /// mail app (the Simulator) it offers the address, like Write to support.
     func testAccessibilityFeedbackOpensAMail() throws {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
-        app.openMoreRow("more.helpRow")
+        app.openSettingsRow("more.helpRow")
         let row = app.buttons["help.accessibilityButton"]
         XCTAssertTrue(app.scrollUntilExists(row))
         XCTAssertTrue(row.isHittable)
@@ -210,13 +214,13 @@ final class AccountUITests: XCTestCase {
     /// where it goes; the app sends nothing itself).
     func testProblemReportsShowOnlyWhenThereAreSome() {
         let none = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
-        none.openMoreRow("more.helpRow")
+        none.openSettingsRow("more.helpRow")
         XCTAssertTrue(none.scrollUntilExists(none.buttons["help.feedbackButton"]))
         XCTAssertFalse(none.element("help.diagnosticsButton").exists, "no row without a report")
         none.terminate()
 
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiDiagnostics"])
-        app.openMoreRow("more.helpRow")
+        app.openSettingsRow("more.helpRow")
         XCTAssertTrue(app.scrollUntilExists(app.buttons["help.diagnosticsButton"]))
         app.tapButton("help.diagnosticsButton")
         XCTAssertTrue(app.otherElements["ActivityListView"].waitToExist(timeout: 10), "the share sheet opens")
@@ -225,7 +229,7 @@ final class AccountUITests: XCTestCase {
     /// SET-20: an answer that names a screen opens it; the client one goes to the Clients tab.
     func testHelpAnswersOpenTheirScreens() {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
-        app.openMoreRow("more.helpRow")
+        app.openSettingsRow("more.helpRow")
         app.tapButton("help.topic.freeRegistrations")
         app.tapButton("help.link.freeRegistrations")
         XCTAssertTrue(app.element("plan.status").waitToExist(timeout: 10))
@@ -284,11 +288,11 @@ final class AccountUITests: XCTestCase {
     private func checkPlanScreen(_ app: XCUIApplication) {
         let planRow = app.buttons["more.planRow"]
         XCTAssertTrue(planRow.waitToExist(timeout: 5))
-        // SET-07: without a plan the row and the Plan screen say how many free registrations are used.
+        // SET-07: without a plan the row says how many free registrations are used, the Plan hero how many are left.
         XCTAssertTrue(waitUntil { planRow.label.contains("4 of 10 free registrations used") }, planRow.label)
         planRow.tap()
         XCTAssertTrue(app.element("plan.status").waitToExist(timeout: 5))
-        XCTAssertTrue(app.element("plan.status").label.contains("4 of 10 free registrations used"))
+        XCTAssertTrue(app.element("plan.status").label.contains("6 of 10 free registrations left"))
         XCTAssertTrue(app.buttons["plan.choice.yearly"].waitToExist(timeout: 5))
         app.bringIntoView(app.buttons["plan.buyButton"])
         app.tapButton("plan.buyButton")

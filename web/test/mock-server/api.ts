@@ -6,7 +6,7 @@
 //
 // Anything the mock enforces that the real functions do not is a test that proves nothing: keep the two in step.
 
-import { createHash, randomBytes } from 'node:crypto';
+import { createHash, randomBytes, randomUUID } from 'node:crypto';
 
 import type {
   BookedResult,
@@ -20,6 +20,7 @@ import type {
   VerificationProof,
   WireBooking,
   WireFormContext,
+  WireFormLinkContext,
   WirePortal,
   WireProfile,
 } from '../../src/api/types';
@@ -29,7 +30,7 @@ import { cancelMode, freeUntil, rescheduleMode, type PolicyValues } from '../../
 import { decodeBase64Url } from '../../src/lib/base64url';
 import { PAYLOAD_LIMITS, keyIdOf } from '../../src/crypto/envelope';
 import { inboxKeyFromSeed, openEnvelope } from '../support/open';
-import { SEED_INBOX_LABEL, scenarios, type Scenario } from './fixtures';
+import { CUSTOM_FORM, SEED_INBOX_LABEL, scenarios, type Scenario } from './fixtures';
 import { DEFAULT_RULES, freeSlots, isFree, type Busy, type SlotRules } from './slots';
 
 const MINUTE = 60_000;
@@ -57,6 +58,9 @@ const CODES: Readonly<Record<string, { http: number; status: string }>> = {
   KEY_MISMATCH: { http: 400, status: 'FAILED_PRECONDITION' },
   PAYLOAD_TOO_LARGE: { http: 400, status: 'INVALID_ARGUMENT' },
   CONFLICT: { http: 409, status: 'ABORTED' },
+  LINK_EXPIRED: { http: 404, status: 'NOT_FOUND' },
+  KIND_MISMATCH: { http: 400, status: 'INVALID_ARGUMENT' },
+  ALREADY_ANSWERED: { http: 409, status: 'ALREADY_EXISTS' },
   NOT_CONFIGURED: { http: 503, status: 'UNAVAILABLE' },
   TRY_AGAIN: { http: 503, status: 'UNAVAILABLE' },
   INTERNAL: { http: 500, status: 'INTERNAL' },
@@ -103,6 +107,8 @@ interface StoredBooking {
   reference?: string;
   /** JOURNEY-06: why a request waits, as createBooking tells the page. */
   approval?: 'newClient' | 'personal';
+  /** D116: a home visit (no client address is ever stored). */
+  atClientHome?: true;
 }
 
 /** A trusted-device token (API.md 5.8 `device`): one page, one address, 90 days. */
@@ -133,9 +139,21 @@ interface Portal {
   mode: 'direct' | 'approval' | 'paused';
 }
 
+/** FORMS-B: a form link as the server keeps it (`formLinks/{linkId}`): no client, ever. */
+interface FormLink {
+  slug: string;
+  linkId: string;
+  kind: 'custom' | 'health';
+  expiresAt: number;
+  /** The one answer: its item id and bytes, so the same envelope again is a retry and another one is refused. */
+  answer?: { itemId: string; ct: string };
+}
+
 export interface InboxItem {
   readonly slug: string;
   readonly bookingId: string;
+  /** FORMS-B: the item came through a form link; `bookingId` is empty then. */
+  readonly formLinkId?: string;
   readonly kind: string;
   readonly itemId: string;
   readonly payload: Record<string, unknown>;
@@ -224,6 +242,8 @@ export class MockApi {
   private readonly attempts = new Map<string, number>();
   private readonly items = new Map<string, string>();
   private readonly devices = new Map<string, Device>();
+  /** Form links by token (the server keeps only the token's hash). */
+  private readonly formLinks = new Map<string, FormLink>();
   /** Every `holdKey` a booking code was sent with (API.md 5.5), so a test can see the hold was stretched. */
   readonly codeHolds: string[] = [];
   readonly inbox: InboxItem[] = [];
@@ -254,6 +274,7 @@ export class MockApi {
     this.attempts.clear();
     this.items.clear();
     this.devices.clear();
+    this.formLinks.clear();
     this.codeHolds.length = 0;
     this.inbox.length = 0;
     this.waitlist.length = 0;
@@ -415,7 +436,9 @@ export class MockApi {
       ...(booking.pendingReschedule === undefined ? {} : { pendingReschedule: booking.pendingReschedule }),
       intakeRequired: booking.intakeSubmittedAt === undefined && scenario.intakeCompleted !== true,
       // Where she works, by the server's rule: a confirmed booking, or anyone when it is public.
-      ...(scenario.place !== undefined && (scenario.place.visibility === 'public' || booking.status === 'confirmed' || booking.status === 'completed') ? { location: scenario.place.location } : {}),
+      // D116: never for a home visit.
+      ...(booking.atClientHome !== true && scenario.place !== undefined && (scenario.place.visibility === 'public' || booking.status === 'confirmed' || booking.status === 'completed') ? { location: scenario.place.location } : {}),
+      ...(booking.atClientHome === true ? { atClientHome: true as const } : {}),
       tokenExpiresAt: iso(booking.endsAt + 7 * DAY),
     };
   }
@@ -436,6 +459,7 @@ export class MockApi {
       // CROSS-SYSTEM-12: a verified request is released after 48 hours too.
       ...(booking.reference === undefined && booking.status === 'pendingApproval' ? { requestExpiresAt: iso(Math.min(booking.startsAt, Date.now() + 2 * DAY)) } : {}),
       ...(booking.approval === undefined || booking.status !== 'pendingApproval' ? {} : { approval: booking.approval }),
+      ...(booking.atClientHome === true ? { atClientHome: true as const } : {}),
     };
   }
 
@@ -639,6 +663,7 @@ export class MockApi {
     }
     const verification = this.bookingVerification(input['verification'], slug, email, now);
     if (verification === 'whatsapp' && profile.whatsappE164 === undefined) throw new MockError('NOT_ALLOWED');
+    const atClientHome = this.homeVisit(profile, input['atClientHome']);
 
     let result: BookingOutcome;
     // D82: a WhatsApp request proves no phone, so the page answers as for anyone (the server keeps the match for her).
@@ -679,6 +704,7 @@ export class MockApi {
           durationMinutes: minutes,
           client: { name, phone, locale, ...(email === undefined || email === '' ? {} : { email }) },
           ...(typeof note === 'string' && note !== '' ? { note } : {}),
+          ...(atClientHome ? { atClientHome: true as const } : {}),
           policy: profile.policy,
           rescheduleCount: 0,
         };
@@ -697,6 +723,19 @@ export class MockApi {
     }
     if (result.status !== 'slotTaken') this.idempotent.set(idempotencyKey, { request: fingerprint, result });
     return result;
+  }
+
+  /**
+   * D116 (API.md 5.8): `clientHomes` makes every booking a home visit; `both` takes the client's choice; a studio
+   * page (or no mode) refuses `atClientHome: true`. Anything but a boolean is refused like the server's strict schema.
+   */
+  private homeVisit(profile: WireProfile, sent: unknown): boolean {
+    if (sent !== undefined && typeof sent !== 'boolean') throw new MockError('INVALID_ARGUMENT', { fields: ['atClientHome'] });
+    const mode = profile.visitMode ?? 'studio';
+    if (mode === 'clientHomes') return true;
+    if (mode === 'both') return sent === true;
+    if (sent === true) throw new MockError('INVALID_ARGUMENT', { fields: ['atClientHome'] });
+    return false;
   }
 
   joinWaitlist(input: Json): Json {
@@ -871,6 +910,7 @@ export class MockApi {
     let serviceId: string;
     let addOnIds: string[];
     let guests = 0;
+    let wasHome = false;
     let mode: Portal['mode'] | 'stopped';
     if (portal !== undefined) {
       slug = portal.slug;
@@ -887,6 +927,7 @@ export class MockApi {
       const sameAddOns = addOnIds.length === base.addOnIds.length &&
         addOnIds.every((id) => base.addOnIds.includes(id));
       guests = serviceId === base.serviceId && sameAddOns ? base.guests : 0;
+      wasHome = base.atClientHome === true;
       const action = this.scenario(slug).noShow[client.phone];
       mode = action === 'pauseOnline' ? 'paused' : action === 'stopped' ? 'stopped' : action === 'approveNewBookings' ? 'approval' : 'direct';
     }
@@ -916,6 +957,8 @@ export class MockApi {
           endsAt: start + minutes * MINUTE,
           durationMinutes: minutes,
           client,
+          // D116: Book again repeats a home visit while the page still offers one.
+          ...((profile.visitMode === 'clientHomes' || (profile.visitMode === 'both' && wasHome)) ? { atClientHome: true as const } : {}),
           policy: profile.policy,
           rescheduleCount: 0,
           intakeSubmittedAt: iso(now - 30 * DAY),
@@ -953,6 +996,8 @@ export class MockApi {
   async submitSealed(input: Json, now = Date.now()): Promise<Json> {
     this.maybeFail('submitSealed');
     if (this.inboxKey === null) throw new Error('mock not initialised');
+    if (input['link'] === 'form') return this.submitFormLink(input, now);
+    if (input['link'] !== undefined && input['link'] !== 'booking') throw new MockError('INVALID_ARGUMENT', { fields: ['link'] });
     const booking = this.bookingByToken(input['token'], now);
     const envelope = input['envelope'] as Partial<SealedEnvelope> | undefined;
     if (envelope === undefined || envelope.v !== 1 || envelope.suite !== 'hpke-x25519-hkdf-sha256-chacha20poly1305') throw new MockError('INVALID_ARGUMENT', { fields: ['envelope'] });
@@ -982,10 +1027,78 @@ export class MockApi {
     return { ok: true };
   }
 
+  // MARK: Form links (FORMS-B, forms-link-contract.md)
+
+  private formLink(token: unknown, now: number): FormLink {
+    const link = this.formLinks.get(str(token, 'token'));
+    // Unknown or cancelled (she deleted the doc): NOT_FOUND. Past its 30 days: LINK_EXPIRED.
+    if (link === undefined) throw new MockError('NOT_FOUND');
+    if (now >= link.expiresAt) throw new MockError('LINK_EXPIRED');
+    return link;
+  }
+
+  getFormLinkContext(input: Json, now = Date.now()): WireFormLinkContext {
+    this.maybeFail('getFormLinkContext');
+    const link = this.formLink(input['token'], now);
+    const profile = this.profile(link.slug);
+    return {
+      linkId: link.linkId,
+      slug: link.slug,
+      professional: this.header(profile),
+      inboxKey: this.keyOf(link.slug).key,
+      expiresAt: iso(link.expiresAt),
+      answered: link.answer !== undefined,
+      content: link.kind === 'custom' ? { kind: 'custom', form: CUSTOM_FORM } : { kind: 'health', formVersion: 1, template: TEMPLATE },
+    };
+  }
+
+  private async submitFormLink(input: Json, now: number): Promise<Json> {
+    const link = this.formLink(input['token'], now);
+    const envelope = input['envelope'] as Partial<SealedEnvelope> | undefined;
+    if (envelope === undefined || envelope.v !== 1 || envelope.suite !== 'hpke-x25519-hkdf-sha256-chacha20poly1305') throw new MockError('INVALID_ARGUMENT', { fields: ['envelope'] });
+    if (typeof envelope.itemId !== 'string' || !UUID.test(envelope.itemId) || typeof envelope.enc !== 'string' || typeof envelope.ct !== 'string') throw new MockError('INVALID_ARGUMENT', { fields: ['envelope'] });
+    // Her own form seals kind 'form', the health form kind 'intake' (contract section 3).
+    if (envelope.kind !== (link.kind === 'custom' ? 'form' : 'intake')) throw new MockError('KIND_MISMATCH');
+    const inbox = this.keyOf(link.slug);
+    if (envelope.keyId !== inbox.key.keyId) throw new MockError('KEY_MISMATCH');
+    const ctBytes = decodeBase64Url(envelope.ct).length;
+    const maxBytes = PAYLOAD_LIMITS[envelope.kind] + 1024;
+    if (ctBytes > maxBytes) throw new MockError('PAYLOAD_TOO_LARGE', { maxBytes });
+    if (link.answer !== undefined) {
+      // One answer per link: the same envelope again is a retry, anything else is refused.
+      if (link.answer.itemId === envelope.itemId && link.answer.ct === envelope.ct) return { ok: true };
+      throw new MockError('ALREADY_ANSWERED');
+    }
+    let text: string;
+    try {
+      text = await openEnvelope(envelope as SealedEnvelope, inbox.seed);
+    } catch {
+      throw new MockError('INVALID_ARGUMENT', { fields: ['envelope.ct'] });
+    }
+    link.answer = { itemId: envelope.itemId, ct: envelope.ct };
+    this.inbox.push({ slug: link.slug, bookingId: '', formLinkId: link.linkId, kind: envelope.kind, itemId: envelope.itemId, payload: JSON.parse(text) as Json, sizeBytes: ctBytes });
+    return { ok: true };
+  }
+
+  /** Her app made a form link (`createFormLink`); `answered` as if an answer already arrived, `expired` past its 30 days. */
+  seedFormLink(input: { slug: string; kind: 'custom' | 'health'; expired?: boolean; answered?: boolean }, now = Date.now()): { token: string; linkId: string } {
+    this.scenario(input.slug);
+    const value = token().slice(0, 22);
+    const linkId = randomUUID();
+    this.formLinks.set(value, {
+      slug: input.slug,
+      linkId,
+      kind: input.kind,
+      expiresAt: input.expired === true ? now - DAY : now + 30 * DAY,
+      ...(input.answered === true ? { answer: { itemId: randomUUID(), ct: 'answered-earlier' } } : {}),
+    });
+    return { token: value, linkId };
+  }
+
   // MARK: Test controls
 
   seedBooking(
-    input: { slug: string; startsInMinutes: number; status?: BookingStatus; serviceId?: string; phone?: string; email?: string; name?: string; rescheduleCount?: number; intake?: 'pending' | 'done'; guests?: number; policy?: Partial<PolicyValues>; declinedMoveMinutes?: number; noShow?: { limit: number; lateCancelCounts: boolean } },
+    input: { slug: string; startsInMinutes: number; status?: BookingStatus; serviceId?: string; phone?: string; email?: string; name?: string; rescheduleCount?: number; intake?: 'pending' | 'done'; guests?: number; policy?: Partial<PolicyValues>; declinedMoveMinutes?: number; noShow?: { limit: number; lateCancelCounts: boolean }; atClientHome?: boolean },
     now = Date.now(),
   ): { token: string; bookingId: string; portalToken: string } {
     const profile = this.profile(input.slug);
@@ -1007,6 +1120,7 @@ export class MockApi {
       client: { name: input.name ?? 'Helena Duarte', phone: input.phone ?? '+5511987654321', email: input.email ?? 'helena@example.com', locale: 'en' },
       policy: { ...profile.policy, ...input.policy },
       ...(input.noShow === undefined ? {} : { noShow: input.noShow }),
+      ...(input.atClientHome === true ? { atClientHome: true as const } : {}),
       rescheduleCount: input.rescheduleCount ?? 0,
       ...(input.intake === 'done' ? { intakeSubmittedAt: iso(now - 20 * DAY) } : {}),
       // CROSS-SYSTEM-09: a change she was asked for and declined, that many minutes after the current start.
@@ -1035,6 +1149,7 @@ export class MockApi {
         note: booking.note ?? null,
         verification: booking.verification ?? null,
         reference: booking.reference ?? null,
+        atClientHome: booking.atClientHome === true,
         rescheduleCount: booking.rescheduleCount,
         clientConfirmedAt: booking.clientConfirmedAt ?? null,
         lateByMinutes: booking.lateByMinutes ?? null,

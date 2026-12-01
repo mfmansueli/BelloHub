@@ -14,7 +14,9 @@ final class TreatmentPlanUITests: XCTestCase {
     }
 
     func testCreateAPlanFromTheRecordAndBookSessionOne() {
-        let app = XCUIApplication.launchedOnSeededProfile()
+        // New appointment counts from next Tuesday at noon (UTC), not the clock: a working day with free times in
+        // the seeded week, whatever day the test runs (a Saturday had none).
+        let app = XCUIApplication.launchedOnSeededProfile(arguments: ["-uiNow", Self.nextTuesdayNoon()])
 
         app.chooseRecordMenuItem("clientRecord.menu.newPlan", expecting: "sessionPlan.form")
         XCTAssertTrue(app.element("sessionPlan.timeline").waitToExist(timeout: 10))
@@ -31,10 +33,11 @@ final class TreatmentPlanUITests: XCTestCase {
         // New appointment opens for Ana, inside the plan.
         XCTAssertTrue(app.element("newAppointment.confirmButton").waitToExist(timeout: 10))
         XCTAssertTrue(app.element("newAppointment.planPicker").waitToExist(timeout: 10), "the plan is not chosen")
-        if app.buttons["newAppointment.service.0"].waitToExist(timeout: 3) {
-            app.tapButton("newAppointment.service.0")
-        }
-        XCTAssertTrue(chooseFirstOpenTime(in: app), "no open time in the next days")
+        app.choose("newAppointment.service.0", from: "newAppointment.serviceRow")
+        let slot = app.buttons["newAppointment.slot.0"]
+        XCTAssertTrue(slot.waitToExist(timeout: 5), "no open time on the day New appointment opened on")
+        app.scrollAboveBottomBar(slot)
+        slot.tap()
         let confirm = app.buttons["newAppointment.confirmButton"]
         app.scrollAboveBottomBar(confirm)
         XCTAssertTrue(confirm.isEnabled, "Book stays off with a time chosen")
@@ -51,23 +54,14 @@ final class TreatmentPlanUITests: XCTestCase {
 
     // MARK: - Helpers
 
-    /// Picks the first open time of the day New appointment opened on, or of the next days that have one.
-    private func chooseFirstOpenTime(in app: XCUIApplication) -> Bool {
-        for index in 0..<7 {
-            if index > 0 {
-                let day = app.buttons["newAppointment.day.\(index)"]
-                guard day.waitToExist(timeout: 3) else { return false }
-                app.scrollAboveBottomBar(day)
-                day.tap()
-            }
-            let slot = app.buttons["newAppointment.slot.0"]
-            if slot.waitToExist(timeout: 3) {
-                app.scrollAboveBottomBar(slot)
-                slot.tap()
-                return true
-            }
-        }
-        return false
+    /// Next Tuesday, 12:00 UTC (a Tuesday in every time zone the seeds use), as `-uiNow` reads it.
+    private static func nextTuesdayNoon() -> String {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "UTC") ?? .current
+        let tuesday = calendar.nextDate(
+            after: Date(), matching: DateComponents(hour: 12, minute: 0, weekday: 3), matchingPolicy: .nextTime
+        ) ?? Date()
+        return tuesday.formatted(.iso8601)
     }
 
     private func waitForLabel(of element: XCUIElement, containing text: String) -> Bool {

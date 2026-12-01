@@ -5,105 +5,47 @@
 
 import SwiftUI
 
-/// "Products used": what she used, one chip each. She types a product and adds it, or taps one from her own product
-/// list; a chip's cross removes it. The list is stored as lines (`TreatmentAnswerFormat`).
+/// "Products used" (D108): one row with what she used ("Serum A + Mask", or "3 products") that pushes her products
+/// to tick, with search once they are many and "New product" first (`OptionAddSheet`: used this time, or saved to her
+/// product list), which comes back ticked. The answer is still stored as lines (`TreatmentAnswerFormat`); a product
+/// written on this record that is not on her list (dictated, typed before) shows ticked among them. Her products offer
+/// Edit and Delete in the list, as on Products (`editing`, owner 2026-11-28).
 struct TreatmentProductsInput: View {
     let title: String
     @Binding var value: String
-    /// The names in her product list, offered as one-tap suggestions.
+    /// The names in her product list, then the ones her profession uses most.
     let suggestions: [String]
     let idPrefix: String
-    /// "+ Add" (with the choice to save the product to her list); nil keeps only the inline field.
-    var onAdd: (() -> Void)?
-
-    @Environment(\.locale) private var locale
-    @State private var typed = ""
-    @FocusState private var isFocused: Bool
+    /// "New product" (with the choice to save it to her list); nil leaves it out (the review's edit).
+    var onAdd: ((String, Bool) -> Void)?
+    var editing: TreatmentOptionEditing?
 
     private var items: [String] { TreatmentAnswerFormat.items(value) }
 
-    private var remainingSuggestions: [String] {
-        suggestions.filter { name in !items.contains { $0.caseInsensitiveCompare(name) == .orderedSame } }
-    }
+    private var options: [String] { TreatmentChoiceLayout.options(suggestions, including: items) }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: Spacing.sm) {
-            Text(verbatim: title).font(Typography.metaStrong).foregroundStyle(Palette.ink2)
-                .accessibilityAddTraits(.isHeader)
-            if !items.isEmpty { chosen }
-            addRow
-            if !remainingSuggestions.isEmpty || onAdd != nil { suggestionRow }
-        }
+        TreatmentOptionPicker(
+            title: title, options: options, selection: .multiple(selection), identifier: idPrefix,
+            listPrefix: "\(idPrefix).product", addTitle: "products.new",
+            addSheetTitle: Text(verbatim: title),
+            onAdd: onAdd,
+            editing: editing,
+            count: { count in
+                LocalizedStringResource("treatmentFlow.products.count", defaultValue: "\(count) products")
+            }
+        )
     }
 
-    // MARK: - Parts
-
-    private var chosen: some View {
-        FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm, wrapsLongChildren: true) {
-            ForEach(items, id: \.self) { item in
-                Button { value = TreatmentAnswerFormat.join(items.filter { $0 != item }) } label: {
-                    HStack(spacing: Spacing.xs) {
-                        Text(verbatim: item)
-                        Image(icon: .close).iconFont(11, weight: .bold).accessibilityHidden(true)
-                    }
-                }
-                .buttonStyle(.belloChip(selected: true))
-                .accessibilityLabel(Text(spoken: LocalizedStringResource(
-                    "treatmentFlow.form.products.remove", defaultValue: "Remove \(item)"
-                ), locale: locale))
-                .accessibilityIdentifier("\(idPrefix).chip.\(item)")
+    private var selection: Binding<Set<String>> {
+        let options = options
+        return Binding(
+            get: { TreatmentChoiceLayout.checked(options, current: items) },
+            set: { chosen in
+                value = TreatmentAnswerFormat.join(
+                    TreatmentChoiceLayout.choosing(chosen, current: items, order: options)
+                )
             }
-        }
-    }
-
-    private var addRow: some View {
-        HStack(spacing: Spacing.sm) {
-            TextField(text: $typed, prompt: Text.prompt("treatmentFlow.form.products.prompt")) {
-                Text(verbatim: title)
-            }
-            .font(Typography.body)
-            .foregroundStyle(Palette.ink)
-            .focused($isFocused)
-            .submitLabel(.done)
-            .onSubmit(add)
-            .padding(.horizontal, Spacing.md)
-            .frame(minHeight: Spacing.gloveTarget)
-            .background(Palette.sunken, in: RoundedRectangle(cornerRadius: Radius.input, style: .continuous))
-            .overlay {
-                RoundedRectangle(cornerRadius: Radius.input, style: .continuous)
-                    .strokeBorder(isFocused ? Palette.roseText : Palette.fieldBorder, lineWidth: isFocused ? 3 : 1.5)
-            }
-            .accessibilityIdentifier("\(idPrefix).input")
-            Button(action: add) {
-                Image(icon: .plus)
-                    .iconFont(17, weight: .semibold)
-                    .foregroundStyle(Palette.onAction)
-                    .frame(width: Spacing.gloveTarget, height: Spacing.gloveTarget)
-                    .background(Palette.action, in: Circle())
-            }
-            .disabled(typed.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-            .accessibilityLabel(Text("treatmentFlow.form.products.add"))
-            // Voice Control: the name as VoiceOver says it, then the short word she is likely to say (P4).
-            .accessibilityInputLabels([Text("treatmentFlow.form.products.add"), Text("voiceControl.add")])
-            .accessibilityIdentifier("\(idPrefix).addButton")
-        }
-    }
-
-    private var suggestionRow: some View {
-        FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm, wrapsLongChildren: true) {
-            ForEach(remainingSuggestions, id: \.self) { name in
-                Button { value = TreatmentAnswerFormat.join(TreatmentAnswerFormat.adding(name, to: items)) } label: {
-                    Text(verbatim: name)
-                }
-                .buttonStyle(.belloChip(selected: false))
-                .accessibilityIdentifier("\(idPrefix).suggestion.\(name)")
-            }
-            if let onAdd { AddOptionChip(identifier: "\(idPrefix).addOption", action: onAdd) }
-        }
-    }
-
-    private func add() {
-        value = TreatmentAnswerFormat.join(TreatmentAnswerFormat.adding(typed, to: items))
-        typed = ""
+        )
     }
 }

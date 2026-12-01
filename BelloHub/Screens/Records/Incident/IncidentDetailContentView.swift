@@ -42,18 +42,18 @@ struct IncidentDetailContentView: View {
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {
                         if viewModel.isEditing {
-                            Button { viewModel.cancelEditing() } label: { Text("common.cancel") }
+                            Button(role: .cancel) { viewModel.cancelEditing() }
                                 .accessibilityIdentifier("incidentDetail.edit.cancelButton")
                                 .keyboardShortcut(.cancelAction)
                         } else {
-                            Button { dismiss() } label: { Text("common.close") }
+                            Button(role: .close) { dismiss() }
                                 .accessibilityIdentifier("incidentDetail.closeButton")
                                 .keyboardShortcut(.cancelAction)
                         }
                     }
                     ToolbarItem(placement: .confirmationAction) {
                         if viewModel.isEditing {
-                            Button { viewModel.saveEdit() } label: { Text("patch.saveChanges") }
+                            Button(role: .confirm) { viewModel.saveEdit() }
                                 .disabled(!viewModel.canSaveEdit)
                                 .accessibilityIdentifier("incidentDetail.edit.saveButton")
                                 .keyboardShortcut(.defaultAction)
@@ -70,7 +70,6 @@ struct IncidentDetailContentView: View {
         // "Note saved" shows here: the sheet stays open, back in reading mode.
         .toastHost(inPresentation: true)
         .presentationDetents([.large])
-        .presentationBackground(Palette.bg)
     }
 
     // MARK: - States
@@ -120,13 +119,10 @@ struct IncidentDetailContentView: View {
     }
 
     private func header(_ incident: Incident) -> some View {
-        HStack(alignment: .firstTextBaseline, spacing: Spacing.row) {
-            VStack(alignment: .leading, spacing: Spacing.xxs) {
-                Text(verbatim: viewModel.client?.name ?? "").font(Typography.subtitle).foregroundStyle(Palette.ink)
-                Text(verbatim: formatters.dateTime(incident.occurredAt))
-                    .font(Typography.meta).foregroundStyle(Palette.ink2)
-            }
-            Spacer(minLength: Spacing.sm)
+        // The severity under the name and the time, never beside them (ROW-1).
+        ListRowContent(title: Text(verbatim: viewModel.client?.name ?? ""), titleFont: Typography.subtitle) {
+            Text(verbatim: formatters.dateTime(incident.occurredAt))
+        } badges: {
             IncidentSeverityChip(severity: incident.severity)
         }
         .accessibilityElement(children: .combine)
@@ -162,11 +158,12 @@ struct IncidentDetailContentView: View {
     private var editForm: some View {
         if let draft = viewModel.editDraft {
             VStack(alignment: .leading, spacing: Spacing.lg) {
-                ChoiceChips(
-                    title: "incident.severity", options: IncidentSeverity.allCases,
-                    isSelected: { draft.severity == $0 }, label: { $0.title.resolved(in: locale) },
-                    identifier: { "incidentDetail.edit.severity.\($0.rawValue)" },
-                    onSelect: { viewModel.editDraft?.severity = $0 }
+                // Three peers (D108 rule 3), as on the incident form.
+                SegmentedChoiceRow(
+                    title: "incident.severity",
+                    selection: Binding(get: { draft.severity }, set: { viewModel.editDraft?.severity = $0 }),
+                    options: IncidentSeverity.allCases, label: { $0.title.resolved(in: locale) },
+                    identifier: "incidentDetail.edit.severityPicker"
                 )
                 BelloNoteField(
                     title: Text("incident.what"), text: draftText(\.what), isSensitive: true,

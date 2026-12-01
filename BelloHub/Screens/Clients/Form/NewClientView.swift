@@ -55,9 +55,16 @@ struct NewClientView: View {
                     ClientFormFields(viewModel: viewModel, idPrefix: "newClient", onOpenExisting: onOpenExisting)
                     ClientTagPicker(
                         tags: viewModel.tags, selected: viewModel.draft.tagIDs, idPrefix: "newClient",
-                        onToggle: viewModel.toggleTag, onCreate: createTag
+                        onToggle: viewModel.toggleTag, onCreate: createTag,
+                        onDeleted: viewModel.tagDeleted
                     )
-                    ClientNoteField(text: $model.draft.importantNote, identifier: "newClient.noteField")
+                    VStack(alignment: .leading, spacing: Spacing.sm) {
+                        BelloNoteField(
+                            title: Text("clientForm.note"), text: $model.draft.importantNote,
+                            prompt: "clientForm.note.prompt", isSensitive: true, identifier: "newClient.noteField"
+                        )
+                        FooterNote(text: "clientForm.note.footer")
+                    }
                     RegistrationLimitNote(usage: viewModel.usage)
                 }
                 .padding(.horizontal, Spacing.gutter)
@@ -69,9 +76,13 @@ struct NewClientView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(action: cancel) { Text("common.cancel") }
+                    Button(role: .cancel, action: cancel)
                         .accessibilityIdentifier("newClient.cancelButton")
                         .keyboardShortcut(.cancelAction)
+                        .discardChangesDialog(
+                            isPresented: $confirmsDiscard, identifier: "newClient.discardButton",
+                            onDiscard: { dismiss() }
+                        )
                 }
             }
             .safeAreaInset(edge: .bottom) { saveBar }
@@ -83,21 +94,13 @@ struct NewClientView: View {
             if case .registered = new { true } else { false }
         }
         .presentationDetents([.large])
-        .presentationBackground(Palette.bg)
         .interactiveDismissDisabled(viewModel.isDirty)
-        .sheet(isPresented: $model.showsPaywall, onDismiss: viewModel.paywallClosed) { PaywallSheet() }
-        .sheet(isPresented: $showsImport) {
+        .belloSheet(isPresented: $model.showsPaywall, onDismiss: viewModel.paywallClosed) { PaywallSheet() }
+        .belloSheet(isPresented: $showsImport) {
             ImportClientsView(onViewClients: {
                 showsImport = false
                 onViewClients()
             })
-        }
-        .confirmationDialog(
-            Text("clientForm.discard.title"), isPresented: $confirmsDiscard, titleVisibility: .visible
-        ) {
-            Button(role: .destructive) { dismiss() } label: { Text("clientForm.discard.confirm") }
-                .accessibilityIdentifier("newClient.discardButton")
-            Button(role: .cancel) {} label: { Text("clientForm.discard.keep") }
         }
         .alert(Text("clientForm.error.title"), isPresented: errorShown) {
             Button(role: .cancel) { viewModel.dismissError() } label: { Text("common.close") }

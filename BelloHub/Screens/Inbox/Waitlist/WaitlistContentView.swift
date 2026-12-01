@@ -24,35 +24,53 @@ struct WaitlistContentView: View {
     var body: some View {
         TimelineView(.everyMinute) { context in
             let board = viewModel.board(now: context.date)
-            ScrollView {
-                VStack(alignment: .leading, spacing: Spacing.lg) {
-                    Text(board.openTime == nil ? "waitlist.subtitle.none" : "waitlist.subtitle")
-                        .font(Typography.body).foregroundStyle(Palette.ink2)
-                    if let text = viewModel.shareText {
-                        ShareFallbackCard(text: text, identifier: "waitlist.shareFallback")
-                    }
+            if board.isEmpty && !viewModel.isLoading {
+                // Nobody waiting: the empty state is the screen and sits in its middle, under the intro.
+                CenteredScreen(spacing: Spacing.lg) {
+                    intro(board)
                     states(board, now: context.date)
                 }
-                // A person who is offered, sent or removed leaves the list where she can see it; the first list
-                // never animates (docs/09-MOTION.md section 3.10).
-                .motionRows(
-                    ids: (board.forThatDay + board.others).map(\.id), isReady: !viewModel.isLoading
-                )
-                .padding(.horizontal, Spacing.gutter)
-                .padding(.bottom, Spacing.lg)
-            }
-            .safeAreaInset(edge: .bottom) {
-                if board.offerable.contains(where: { viewModel.match(for: $0, now: context.date) != nil }) {
-                    offerAllBar
-                }
+            } else {
+                list(board, now: context.date)
             }
         }
         .background(Palette.bg)
         .navigationTitle(Text("waitlist.title"))
-        .navigationBarTitleDisplayMode(.large)
+        .navigationBarTitleDisplayMode(.inline)
         .refreshable { await viewModel.refreshAsync() }
         .task { await viewModel.loadHabits() }
-        .sheet(item: $viewModel.choosingTimeFor) { entry in WaitlistOfferTimeSheet(viewModel: viewModel, entry: entry) }
+        .belloSheet(item: $viewModel.choosingTimeFor) { entry in
+            WaitlistOfferTimeSheet(viewModel: viewModel, entry: entry)
+        }
+    }
+
+    @ViewBuilder
+    private func intro(_ board: WaitlistBoard) -> some View {
+        ScreenIntro(board.openTime == nil ? "waitlist.subtitle.none" : "waitlist.subtitle")
+        if let text = viewModel.shareText {
+            ShareFallbackCard(text: text, identifier: "waitlist.shareFallback")
+        }
+    }
+
+    private func list(_ board: WaitlistBoard, now: Date) -> some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: Spacing.lg) {
+                intro(board)
+                states(board, now: now)
+            }
+            // A person who is offered, sent or removed leaves the list where she can see it; the first list
+            // never animates (docs/09-MOTION.md section 3.10).
+            .motionRows(
+                ids: (board.forThatDay + board.others).map(\.id), isReady: !viewModel.isLoading
+            )
+            .padding(.horizontal, Spacing.gutter)
+            .padding(.bottom, Spacing.lg)
+        }
+        .safeAreaInset(edge: .bottom) {
+            if board.offerable.contains(where: { viewModel.match(for: $0, now: now) != nil }) {
+                offerAllBar
+            }
+        }
     }
 
     // MARK: - States
@@ -62,8 +80,10 @@ struct WaitlistContentView: View {
         if viewModel.isLoading {
             ListLoadingView(rows: 3).accessibilityIdentifier("waitlist.loading")
         } else if board.isEmpty {
+            // D125: the list may only be stale and a pull retries it, so a line in the failure tone, not a card.
             if let message = viewModel.syncErrorMessage {
-                ErrorNotice(message: message).accessibilityIdentifier("waitlist.syncError")
+                StatusLine(text: Text(verbatim: message), icon: .alert, tone: .attention)
+                    .accessibilityIdentifier("waitlist.syncError")
             }
             EmptyState(icon: .clock, title: "waitlist.empty.title", message: "waitlist.empty.message")
                 .accessibilityIdentifier("waitlist.empty")
@@ -71,7 +91,7 @@ struct WaitlistContentView: View {
             if let open = board.openTime { hero(open) }
             if board.openTimes.count > 1 { moreTimes(Array(board.openTimes.dropFirst())) }
             if viewModel.isTimeTaken {
-                InlineNotice(style: .warning, title: "waitlist.slotTaken").accessibilityIdentifier("waitlist.slotTaken")
+                StatusLine(text: Text("waitlist.slotTaken"), icon: .info).accessibilityIdentifier("waitlist.slotTaken")
             }
             if !board.forThatDay.isEmpty {
                 SectionHeader(title: "waitlist.section.thatDay")

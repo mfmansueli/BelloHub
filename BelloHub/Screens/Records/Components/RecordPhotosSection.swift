@@ -16,11 +16,11 @@ struct RecordPhotosSection: View {
 
     @State private var mode = BeforeAfterCompareView.Mode.sideBySide
     @State private var selectedPairID: UUID?
+    @Environment(\.locale) private var locale
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            Text("recordHistory.photos.title").font(Typography.section).foregroundStyle(Palette.ink)
-                .accessibilityAddTraits(.isHeader)
+            SectionHeader("recordHistory.photos.title", placement: .inline)
             if timeline.isEmpty {
                 Text("recordHistory.photos.empty").font(Typography.meta).foregroundStyle(Palette.ink2)
                     .accessibilityIdentifier("recordHistory.photos.empty")
@@ -41,25 +41,22 @@ struct RecordPhotosSection: View {
 
     private func compare(_ pair: BeforeAfterPair) -> some View {
         VStack(alignment: .leading, spacing: Spacing.md) {
-            Picker(selection: $mode) {
-                Text("recordHistory.compare.sideBySide").tag(BeforeAfterCompareView.Mode.sideBySide)
-                Text("recordHistory.compare.sliderMode").tag(BeforeAfterCompareView.Mode.slider)
-            } label: {
-                Text("recordHistory.compare.mode")
-            }
-            .pickerStyle(.segmented)
-            .accessibilityIdentifier("recordHistory.compare.mode")
+            SegmentedChoiceRow(
+                title: "recordHistory.compare.mode", selection: $mode, options: BeforeAfterCompareView.Mode.allCases,
+                label: { $0.title.resolved(in: locale) }, identifier: "recordHistory.compare.mode",
+                titleStyle: .menuOnly, placement: .inset
+            )
             if pairs.count > 1 {
-                Picker(selection: Binding(get: { pair.id }, set: { selectedPairID = $0 })) {
+                // The shared menu row (ROW-1): its title says what the date chooses.
+                MenuRow(
+                    title: "recordHistory.compare.visit",
+                    selection: Binding(get: { pair.id }, set: { selectedPairID = $0 }),
+                    value: formatters.shortDate(pair.after.takenAt), minHeight: Spacing.touchTarget
+                ) {
                     ForEach(pairs) { option in
                         Text(verbatim: formatters.shortDate(option.after.takenAt)).tag(option.id)
                     }
-                } label: {
-                    Text("recordHistory.compare.visit")
                 }
-                .pickerStyle(.menu)
-                .tint(Palette.roseText)
-                .frame(minHeight: Spacing.touchTarget)
                 .accessibilityIdentifier("recordHistory.compare.visit")
             }
             BeforeAfterCompareView(pair: pair, mode: mode, load: load)

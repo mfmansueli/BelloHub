@@ -5,11 +5,12 @@
 
 import SwiftUI
 
-/// 4.4 ClientKnowledge. What she wants to remember about a client, in her own words: the private "important to know"
-/// note and four lists (allergies, sensitivities, preferences, recurring requests). A native `List` held in edit mode,
-/// so removing and reordering entries are the system's own controls, always on screen and spoken by VoiceOver. Each
-/// entry is its own text field, so a typo is fixed in place (CLI-17); an entry emptied is dropped on Done.
-/// Nothing is saved until Done.
+/// 4.4 ClientKnowledge, "What to remember" (the approved prototype's editor, owner 2026-11-30, IMG_7885). The private
+/// "Important to know" note on top, then each list (allergies, sensitivities, preferences, recurring requests) as one
+/// row of chips: her saved answers, the ones on this client chosen with a check, and the dashed "+ New option" chip at
+/// the end, which asks for a word and keeps it in her Saved answers (the kit's `OptionChipsPicker`, D126). One way
+/// to add: no separate text field or pushed list. A word on this client that is not among her saved answers still
+/// shows, chosen, so tapping it removes it. Nothing is saved until Done.
 ///
 /// Pushed on the Clients stack with its back button replaced by Cancel, which asks before throwing changes away.
 struct ClientKnowledgeView: View {
@@ -17,8 +18,11 @@ struct ClientKnowledgeView: View {
 
     @State private var viewModel: ClientKnowledgeViewModel
     @State private var confirmsDiscard = false
-    /// The list whose "+ Add" sheet is open.
-    @State private var addingTo: KnowledgeSection?
+    /// Her saved words' rename and delete from a long press on a chip (D137, the kit's `savedOptionEditing`).
+    @State private var savedWords: PersonalizationViewModel?
+    @State private var renaming: SavedOption?
+    @State private var deleting: SavedOption?
+    /// The list whose saved words are pushed (D108).
     @Environment(OptionCatalogService.self) private var options: OptionCatalogService?
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
@@ -36,40 +40,46 @@ struct ClientKnowledgeView: View {
     var body: some View {
         content
             .background(Palette.bg)
-            .navigationTitle(Text("clientKnowledge.title"))
+            .navigationTitle(Text("clientRecord.remember.title"))
             .navigationBarTitleDisplayMode(.inline)
             .navigationBarBackButtonHidden(true)
             // Why: a form that ends with Cancel or Save is a task of its own; the tab bar would cover its last rows.
             .toolbarVisibility(.hidden, for: .tabBar)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(action: cancel) { Text("common.cancel") }
+                    Button(role: .cancel, action: cancel)
                         .accessibilityIdentifier("clientKnowledge.cancelButton")
                         .keyboardShortcut(.cancelAction)
+                        .discardChangesDialog(
+                            isPresented: $confirmsDiscard, identifier: "clientKnowledge.discardButton",
+                            onDiscard: { dismiss() }
+                        )
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button { viewModel.done() } label: { Text("clientKnowledge.done") }
+                    Button(role: .confirm) { viewModel.done() }
                         .disabled(viewModel.original == nil || viewModel.isSaving)
                         .accessibilityIdentifier("clientKnowledge.doneButton")
                         .keyboardShortcut(.defaultAction)
                 }
             }
             .task { await viewModel.load() }
-            .task { await options?.loadIfNeeded() }
-            .sheet(item: $addingTo) { section in
-                OptionAddSheet(title: Text(section.title), existing: options?.names(in: section.optionContext) ?? [],
-                               canSave: options != nil) { name, save in
-                    viewModel.add(name, to: section)
-                    if save, let options { viewModel.saveOption(name, to: section.optionContext, in: options) }
+            .task {
+                await options?.loadIfNeeded()
+                if savedWords == nil, let options {
+                    savedWords = PersonalizationViewModel(options: options, toasts: nil)
                 }
             }
-            .confirmationDialog(
-                Text("clientForm.discard.title"), isPresented: $confirmsDiscard, titleVisibility: .visible
-            ) {
-                Button(role: .destructive) { dismiss() } label: { Text("clientForm.discard.confirm") }
-                    .accessibilityIdentifier("clientKnowledge.discardButton")
-                Button(role: .cancel) {} label: { Text("clientForm.discard.keep") }
-            }
+            .savedOptionEditing(
+                savedWords, renaming: $renaming, deleting: $deleting,
+                onRenamed: { option, name in
+                    guard let section = Self.section(of: option) else { return }
+                    viewModel.savedWordRenamed(from: option.name, to: name, in: section)
+                },
+                onDeleted: { option in
+                    guard let section = Self.section(of: option) else { return }
+                    viewModel.savedWordDeleted(option.name, in: section)
+                }
+            )
             .alert(Text("clientForm.error.title"), isPresented: saveErrorShown) {
                 Button(role: .cancel) { viewModel.dismissError() } label: { Text("common.close") }
             } message: {
@@ -90,15 +100,19 @@ struct ClientKnowledgeView: View {
             EmptyState(
                 icon: .user, title: Text("clientProfile.missing.title"), message: Text("clientProfile.missing.message")
             )
-            .frame(maxHeight: .infinity)
             .accessibilityIdentifier("clientKnowledge.missing")
+            .centeredOnScreen()
         } else if viewModel.errorMessage != nil {
             EmptyState(
                 icon: .alert, title: Text("clientProfile.error.title"), message: Text(viewModel.errorMessage ?? ""),
-                actionTitle: "clientProfile.error.retry", action: viewModel.retry
+                actions: [
+                    .primary(
+                        Text("clientProfile.error.retry"), id: "clientKnowledge.retryButton", action: viewModel.retry
+                    )
+                ]
             )
-            .frame(maxHeight: .infinity)
             .accessibilityIdentifier("clientKnowledge.error")
+            .centeredOnScreen()
         } else {
             ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
                 .accessibilityIdentifier("clientKnowledge.loading")
@@ -109,136 +123,66 @@ struct ClientKnowledgeView: View {
 
     private var lists: some View {
         @Bindable var model = viewModel
-        return List {
-            Section {
-                Text(intro)
-                    .font(Typography.meta)
-                    .foregroundStyle(Palette.ink2)
-                    .listRowBackground(Color.clear)
-                    .moveDisabled(true)
-            }
-            Section {
-                TextField(text: $model.note, prompt: .prompt("clientForm.note.prompt"), axis: .vertical) {
-                    Text("clientForm.note")
-                }
-                .font(Typography.body)
-                .foregroundStyle(Palette.ink)
-                .lineLimit(2...8)
-                .autocorrectionDisabled()
-                .listRowBackground(Palette.surface)
-                .moveDisabled(true)
-                .accessibilityIdentifier("clientKnowledge.noteField")
-            } header: {
-                header("clientForm.note")
-            }
-            ForEach(KnowledgeSection.allCases) { section in
-                Section {
-                    entries(of: section)
-                    addRow(for: section)
-                } header: {
-                    header(section.title)
-                } footer: {
-                    if section == .allergies {
-                        Text("clientKnowledge.allergies.footer").font(Typography.footnote).foregroundStyle(Palette.ink2)
-                    } else if section == .recurringRequests {
-                        Text(footer).font(Typography.footnote).foregroundStyle(Palette.ink2)
+        return ScrollView {
+            VStack(alignment: .leading, spacing: Spacing.lg) {
+                BelloNoteField(
+                    title: Text("clientForm.note"), text: $model.note, prompt: "clientForm.note.prompt",
+                    isSensitive: true, identifier: "clientKnowledge.noteField"
+                )
+                ForEach(KnowledgeSection.allCases) { section in
+                    VStack(alignment: .leading, spacing: Spacing.sm) {
+                        savedChips(for: section)
+                        if section == .allergies {
+                            Text("clientKnowledge.allergies.footer")
+                                .font(Typography.footnote).foregroundStyle(Palette.ink2)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
                     }
                 }
+                Text(footer)
+                    .font(Typography.footnote).foregroundStyle(Palette.ink2)
+                    .fixedSize(horizontal: false, vertical: true)
             }
+            .padding(.horizontal, Spacing.gutter)
+            .padding(.vertical, Spacing.md)
         }
-        .listStyle(.insetGrouped)
-        .scrollContentBackground(.hidden)
-        // Why: always in edit mode, so the delete and reorder handles are on screen without a separate Edit step.
-        .environment(\.editMode, .constant(.active))
         .scrollDismissesKeyboard(.interactively)
         .accessibilityIdentifier("clientKnowledge.lists")
     }
 
-    private func entries(of section: KnowledgeSection) -> some View {
-        let count = viewModel.entries(in: section).count
-        return ForEach(Array(viewModel.entries(in: section).enumerated()), id: \.offset) { index, _ in
-            TextField(text: entry(index, in: section), axis: .vertical) { Text(section.title) }
-                .font(Typography.body)
-                .foregroundStyle(Palette.ink)
-                .autocorrectionDisabled()
-                .frame(minHeight: Spacing.touchTarget)
-                .listRowBackground(Palette.surface)
-                .accessibilityIdentifier("clientKnowledge.entry.\(section.rawValue).\(index)")
-                // Move up / down as named actions only: a long press in a text field places the cursor (AX-M).
-                .reorderActions(
-                    index: index, count: count, showsMenu: false,
-                    move: { viewModel.move(from: $0, to: $1, in: section) }
-                )
-        }
-        .onDelete { viewModel.remove(at: $0, from: section) }
-        .onMove { viewModel.move(from: $0, to: $1, in: section) }
-    }
-
-    private func addRow(for section: KnowledgeSection) -> some View {
-        VStack(alignment: .leading, spacing: Spacing.xs) {
-            HStack(spacing: Spacing.sm) {
-                TextField(text: pending(for: section), prompt: .prompt("clientKnowledge.add.prompt")) {
-                    Text(section.title)
-                }
-                .font(Typography.body)
-                .foregroundStyle(Palette.ink)
-                .submitLabel(.done)
-                .onSubmit { viewModel.add(to: section) }
-                .autocorrectionDisabled()
-                .frame(minHeight: Spacing.touchTarget)
-                .accessibilityIdentifier("clientKnowledge.addField.\(section.rawValue)")
-                Button { viewModel.add(to: section) } label: { Text("clients.add") }
-                    .buttonStyle(.belloChip(selected: true))
-                    .accessibilityIdentifier("clientKnowledge.addButton.\(section.rawValue)")
+    /// Her saved words for this list as chips, the ones on this client chosen, then this client's words that are not
+    /// saved (still chosen, so a tap removes them), ending in "+ New option". Her saved words are renamed or deleted in
+    /// Saved answers, where every list keeps them.
+    private func savedChips(for section: KnowledgeSection) -> some View {
+        let saved = options?.names(in: section.optionContext) ?? []
+        let entries = viewModel.entries(in: section)
+        let shown = saved + entries.filter { !saved.contains($0) }
+        return OptionChipsPicker(
+            title: Text(section.title), options: shown, isSelected: { entries.contains($0) },
+            identifier: { "clientKnowledge.chip.\(section.rawValue).\($0)" },
+            onTap: { word in
+                let chosen = Set(shown.filter { entries.contains($0) })
+                let next = chosen.contains(word) ? chosen.subtracting([word]) : chosen.union([word])
+                viewModel.choose(next, among: shown, in: section)
+            },
+            manage: OptionChipsPicker.Manage(
+                canManage: { saved.contains($0) },
+                onRename: { renaming = savedOption($0, in: section) },
+                onDelete: { deleting = savedOption($0, in: section) }
+            ),
+            newOption: OptionChipsPicker.NewOption(
+                sheetTitle: Text(section.title), existing: saved, canSave: options != nil,
+                identifier: "clientKnowledge.newOption.\(section.rawValue)"
+            ) { name, save in
+                viewModel.add(name, to: section)
+                if save, let options { viewModel.saveOption(name, to: section.optionContext, in: options) }
             }
-            savedOptions(for: section)
-            if viewModel.duplicateIn == section {
-                Text("clientKnowledge.duplicate").font(Typography.footnote).foregroundStyle(Palette.coralText)
-            }
-        }
-        .frame(minHeight: Spacing.touchTarget)
-        .listRowBackground(Palette.surface)
-        .deleteDisabled(true)
-        .moveDisabled(true)
-    }
-
-    /// Her saved words for this list that the client does not have yet, one tap away, and "+ Add".
-    private func savedOptions(for section: KnowledgeSection) -> some View {
-        let saved = (options?.names(in: section.optionContext) ?? []).filter { viewModel.offers($0, in: section) }
-        return FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm, wrapsLongChildren: true) {
-            ForEach(saved, id: \.self) { name in
-                Button { viewModel.add(name, to: section) } label: { Text(verbatim: name) }
-                    .buttonStyle(.belloChip(selected: false))
-                    .accessibilityIdentifier("clientKnowledge.option.\(section.rawValue).\(name)")
-            }
-            AddOptionChip(identifier: "clientKnowledge.addOption.\(section.rawValue)") { addingTo = section }
-        }
-        .padding(.vertical, Spacing.xs)
-    }
-
-    private func header(_ key: LocalizedStringKey) -> some View {
-        Text(key)
-            .font(Typography.metaStrong)
-            .foregroundStyle(Palette.ink2)
-            .textCase(nil)
-            .accessibilityAddTraits(.isHeader)
+        )
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("clientKnowledge.pick.\(section.rawValue)")
     }
 
     // MARK: - Helpers
-
-    private func entry(_ index: Int, in section: KnowledgeSection) -> Binding<String> {
-        Binding(
-            get: {
-                let entries = viewModel.entries(in: section)
-                return entries.indices.contains(index) ? entries[index] : ""
-            },
-            set: { viewModel.edit($0, at: index, in: section) }
-        )
-    }
-
-    private func pending(for section: KnowledgeSection) -> Binding<String> {
-        Binding(get: { viewModel.pending[section] ?? "" }, set: { viewModel.pending[section] = $0 })
-    }
 
     private var saveErrorShown: Binding<Bool> {
         Binding(
@@ -247,23 +191,21 @@ struct ClientKnowledgeView: View {
         )
     }
 
-    private var intro: LocalizedStringResource {
-        LocalizedStringResource(
-            "clientKnowledge.intro",
-            defaultValue: """
-            What you want to remember about \(BidiIsolate.wrap(viewModel.firstName)), in your own words. \
-            Only you see this.
-            """
-        ).localized(in: locale)
-    }
-
     private var footer: LocalizedStringResource {
         LocalizedStringResource(
             "clientKnowledge.footer",
             defaultValue: """
-            Shown to you before every appointment. Never shared with \(BidiIsolate.wrap(viewModel.firstName)).
+            Shown to you before each appointment, never to \(BidiIsolate.wrap(viewModel.firstName)).
             """
         ).localized(in: locale)
+    }
+
+    private func savedOption(_ name: String, in section: KnowledgeSection) -> SavedOption? {
+        options?.options(in: section.optionContext).first { $0.name == name }
+    }
+
+    private static func section(of option: SavedOption) -> KnowledgeSection? {
+        KnowledgeSection.allCases.first { $0.optionContext == option.context }
     }
 
     private func cancel() {

@@ -130,13 +130,9 @@ final class AccountViewModel {
         } catch {
             errorMessage = String(interface: LocalizedStringResource(
                 "account.error.save",
-                defaultValue: "We could not save your changes. Check that your iPhone has space and try again."
+                defaultValue: "Couldn't save your changes. Check your iPhone's storage and try again."
             ))
         }
-    }
-
-    func dismissSaved() {
-        saved = false
     }
 
     // MARK: - Sign out

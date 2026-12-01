@@ -3,7 +3,7 @@
 // returning browser) for this client only.
 
 import type { JSX } from 'preact';
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 
 import type { PublicProfile } from '../../api/types';
 import { useFormatter } from '../../app/context';
@@ -12,16 +12,21 @@ import { bookingStore, dispatchBooking } from '../../app/booking/store';
 import { prefetchChoice, prefetchSlots } from '../../app/booking/slotsPrefetch';
 import { priceText } from '../../app/booking/priceText';
 import { servicePrice } from '../../app/booking/summary';
-import { Button, Link } from '../../components/Button';
+import { heroPlace } from '../../app/booking/where';
+import { pageIdentity } from '../../app/booking/identity';
+import { Button, Link, LinkButton } from '../../components/Button';
 import { Icon } from '../../components/Icon';
 import { PlaceCard } from '../../components/PlaceCard';
 import { Avatar, Screen, useDocumentTitle } from '../../components/Layout';
-import { Notice } from '../../components/Feedback';
+import { Notice, StatusLine } from '../../components/Feedback';
+import { pickNotice } from '../../lib/noticeLevels';
 import { LanguageChooser } from '../../components/LanguageSheet';
 import { LegalDocumentView } from '../../components/Legal';
 import { RuleList, useRules } from '../../components/RuleList';
 import { Sheet } from '../../components/Sheet';
 import { MessageButton, NoMessageNumber } from '../../components/MessagePro';
+import { Words } from '../../components/Words';
+import { useFitTitle } from '../../components/useFitTitle';
 import { useI18n } from '../../i18n';
 import { whatsAppUrl } from '../../lib/whatsapp';
 import { useBookingGate } from './bookingGate';
@@ -32,7 +37,13 @@ export function BookingHome({ profile }: { profile: PublicProfile }): JSX.Elemen
   const [credentialsOpen, setCredentialsOpen] = useState(false);
   const [noticeOpen, setNoticeOpen] = useState(false);
   const rules = useRules(profile.rules, profile);
-  useDocumentTitle(profile.displayName);
+  // D119: the business name leads when she has one (identity.ts owns the order).
+  const identity = pageIdentity(profile);
+  useDocumentTitle(identity.documentTitle);
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const subtitleRef = useRef<HTMLParagraphElement>(null);
+  useFitTitle(titleRef, identity.title);
+  useFitTitle(subtitleRef, identity.subtitle ?? '');
 
   const accepting = profile.booking.acceptingBookings;
   // WEB-19: a page with no service to book shows that calmly, with a way to message her, never an empty list.
@@ -51,7 +62,16 @@ export function BookingHome({ profile }: { profile: PublicProfile }): JSX.Elemen
     if (choice !== null) prefetchSlots(profile, choice, draft);
   }, [profile]);
   const credentials = profile.credentials;
+  // D116: her city, or that she visits clients at home (and where); one rule owns the wording (where.ts).
+  const place = heroPlace(profile);
 
+  // D125: one notice under her name. The whole page paused comes first, then booking paused for this client (both
+  // cards: she cannot book), then the line that a first booking waits for her yes.
+  const notice = pickNotice([
+    { key: 'paused', level: 3, when: !accepting },
+    { key: 'pausedForYou', level: 3, when: pausedForYou },
+    { key: 'approval', level: 1, when: accepting && profile.booking.requiresApproval },
+  ]);
   const pauseText =
     profile.booking.pausedUntil === undefined
       ? t('bk1.paused.unsure')
@@ -61,9 +81,9 @@ export function BookingHome({ profile }: { profile: PublicProfile }): JSX.Elemen
   // When she cannot book here and there is no number to message, the calm line sits in the one help slot.
   const noNumber = message === null && (!accepting || pausedForYou);
   const bar = bookable && !pausedForYou ? (
-    <Link to={slugRoute(profile.slug, 'service')} class="btn btn-primary" testId="book">
+    <LinkButton to={slugRoute(profile.slug, 'service')} testId="book">
       {t('bk1.book')}
-    </Link>
+    </LinkButton>
   ) : message === null ? undefined : (
     <MessageButton url={message} name={profile.firstName} />
   );
@@ -74,12 +94,18 @@ export function BookingHome({ profile }: { profile: PublicProfile }): JSX.Elemen
 
       <div class="hero-head">
         <Avatar name={profile.displayName} photo={profile.photo} size="lg" />
-        <h1 id="page-title" class="title" tabIndex={-1}>
-          <bdi>{profile.displayName}</bdi>
+        <h1 ref={titleRef} id="page-title" class="title" tabIndex={-1}>
+          <bdi>{identity.title}</bdi>
         </h1>
-        {profile.businessName === undefined ? null : (
-          <p class="lead">
-            <bdi>{profile.businessName}</bdi>
+        {identity.subtitle === null ? null : (
+          <p ref={subtitleRef} class="lead hero-sub" data-testid="hero-subtitle">
+            <bdi>{identity.subtitle}</bdi>
+          </p>
+        )}
+        {place === null ? null : (
+          <p class="meta hero-place" data-testid="hero-place">
+            <Icon name={place.icon} />
+            <span>{place.key === null ? <bdi>{place.params['city']}</bdi> : <Words id={place.key} params={place.params} />}</span>
           </p>
         )}
         {profile.bio === undefined || profile.bio === '' ? null : (
@@ -89,27 +115,27 @@ export function BookingHome({ profile }: { profile: PublicProfile }): JSX.Elemen
         )}
       </div>
 
-      {accepting ? null : (
-        <Notice kind="warning" title={t('bk1.paused.title', { name: profile.firstName })} live="polite" testId="paused">
+      {notice === 'paused' ? (
+        <Notice title={t('bk1.paused.title', { name: profile.firstName })} live="polite" testId="paused">
           {pauseText}
         </Notice>
-      )}
-      {pausedForYou ? (
-        <Notice kind="warning" title={t('bk10.blocked.title')} live="polite" testId="paused-for-you">
+      ) : null}
+      {notice === 'pausedForYou' ? (
+        <Notice title={t('bk10.blocked.title')} live="polite" testId="paused-for-you">
           {t('bk10.blocked.text', { name: profile.firstName })}
         </Notice>
       ) : null}
-      {pausedForYou ? (
+      {notice === 'pausedForYou' ? (
         <Link to={slugRoute(profile.slug, 'service')} class="list-row well" testId="book-someone-else">
           <span class="grow strong">{t('bk1.someoneElse')}</span>
           <Icon name="chevron" class="icon-quiet" />
         </Link>
       ) : null}
 
-      {accepting && profile.booking.requiresApproval ? (
-        <Notice kind="info" icon="info" testId="approval">
+      {notice === 'approval' ? (
+        <StatusLine icon="info" testId="approval">
           {t('bk1.approval', { name: profile.firstName })}
-        </Notice>
+        </StatusLine>
       ) : null}
 
       {credentials.length === 0 ? null : (

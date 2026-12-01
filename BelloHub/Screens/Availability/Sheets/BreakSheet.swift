@@ -76,7 +76,7 @@ struct BreakSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button { dismiss() } label: { Text("common.cancel") }
+                    Button(role: .cancel) { dismiss() }
                         .accessibilityIdentifier("availability.breakSheet.cancelButton")
                         .keyboardShortcut(.cancelAction)
                 }
@@ -87,7 +87,6 @@ struct BreakSheet: View {
         // A failed save keeps the sheet open, so its problem toast is drawn on the sheet, not under it.
         .toastHost(inPresentation: true)
         .presentationDetents([.large])
-        .presentationBackground(Palette.bg)
     }
 
     // MARK: - Parts
@@ -108,7 +107,7 @@ struct BreakSheet: View {
     }
 
     private func deleteButton(_ index: Int) -> some View {
-        Button {
+        Button(role: .destructive) {
             Task {
                 await viewModel.deleteBreak(at: index)
                 if !viewModel.lastSaveFailed { dismiss() }
@@ -120,10 +119,10 @@ struct BreakSheet: View {
 
     private var saveButton: some View {
         Button(action: save) {
-            if isSaving { ProgressView() } else { Text("availability.breakSheet.save") }
+            Text("availability.breakSheet.save")
         }
         .buttonStyle(.belloPrimary)
-        .disabled(isSaving)
+        .buttonLoading(isSaving)
         .padding(.horizontal, Spacing.gutter)
         .padding(.vertical, Spacing.md)
         .background(Palette.bg)

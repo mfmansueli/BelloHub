@@ -5,8 +5,8 @@
 
 import SwiftUI
 
-/// "Information": who she is and what the professional knows about her. Contact and personal details, the next
-/// booking, what she remembers (preferences, sensitivities, recurring requests) and her private habits.
+/// "Information" (D128): what she remembers about the client first ("O que lembrar": the note, the lists and her own
+/// client fields), then contact and personal details, the next booking, the treatment plans and her private habits.
 struct ClientInfoSection: View {
     let snapshot: ClientProfileSnapshot
     let formatters: Formatters
@@ -14,21 +14,32 @@ struct ClientInfoSection: View {
     let onEditKnowledge: () -> Void
     let onEditDetails: () -> Void
     let onBook: () -> Void
+    var fields: [ClientFieldRows.Row] = []
+    var onFillField: (ClientFieldRows.Row) -> Void = { _ in }
+    /// MORE-1's field editor ("New field"); nil hides the link until it lands.
+    var onNewField: (() -> Void)?
+    var onOpenPlan: (SessionPlan) -> Void = { _ in }
     @Environment(\.locale) private var locale
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            header("clientRecord.info.details", action: "clientProfile.edit",
-                   identifier: "clientRecord.info.editDetails", perform: onEditDetails)
+            SectionHeader(title: "clientRecord.remember.title", actionTitle: "clientProfile.knowledge.edit",
+                          action: onEditKnowledge, actionIdentifier: "clientProfile.knowledgeEditButton")
+            KnowledgeSummaryCard(client: snapshot.client, fields: fields, formatters: formatters,
+                                 onEdit: onEditKnowledge, onFill: onFillField)
+            rememberFooter
+            SectionHeader(title: "clientRecord.info.details", actionTitle: "clientProfile.edit",
+                          action: onEditDetails, actionIdentifier: "clientRecord.info.editDetails")
             details
-            header("clientProfile.next", action: "clientRecord.info.book", identifier: "clientRecord.info.book",
-                   perform: onBook)
+            SectionHeader(title: "clientProfile.next", actionTitle: "clientRecord.info.book", action: onBook,
+                          actionIdentifier: "clientRecord.info.book")
             nextBooking
-            header("clientProfile.knowledge.title", action: "clientProfile.knowledge.edit",
-                   identifier: "clientProfile.knowledgeEditButton", perform: onEditKnowledge)
-            KnowledgeSummaryCard(client: snapshot.client)
-            habitsHeader
+            if !snapshot.plans.isEmpty {
+                SectionHeader("clientRecord.info.plans")
+                ClientPlansSection(snapshot: snapshot, formatters: formatters, onOpen: onOpenPlan)
+            }
+            SectionHeader("clientProfile.habits.title",
+                          trailing: .note(Text("clientProfile.habits.private"), icon: .lock))
             HabitsCard(habits: snapshot.habits, source: snapshot.client.source, clientID: snapshot.client.id)
         }
         // A container, so the identifier names the section and leaves the Edit buttons inside it their own.
@@ -38,19 +49,35 @@ struct ClientInfoSection: View {
 
     // MARK: - Sections
 
+    /// "Only you see this" and, once MORE-1's editor is in, "New field".
+    private var rememberFooter: some View {
+        VStack(alignment: .leading, spacing: Spacing.xs) {
+            FooterNote(text: "clientRecord.remember.footnote", icon: .lock)
+            if let onNewField {
+                Button(action: onNewField) { Label { Text("clientRecord.remember.newField") } icon: {
+                    Image(icon: .plus)
+                } }
+                .buttonStyle(.belloLink)
+                .frame(minHeight: Spacing.touchTarget)
+                .accessibilityIdentifier("clientRecord.remember.newField")
+            }
+        }
+        .padding(.top, Spacing.sm)
+    }
+
     private var details: some View {
         let client = snapshot.client
         return ListCard(dividerInset: Spacing.md) {
             if let phone = client.phoneE164 {
-                row("clientRecord.info.phone", value: BidiIsolate.wrapLeftToRight(phone))
+                infoRow("clientRecord.info.phone", value: BidiIsolate.wrapLeftToRight(phone))
             }
             if let email = client.email {
-                row("clientRecord.info.email", value: BidiIsolate.wrapLeftToRight(email))
+                infoRow("clientRecord.info.email", value: BidiIsolate.wrapLeftToRight(email))
             }
             if let birthday = client.birthday {
-                row("clientRecord.info.birthday", value: formatters.birthday(birthday))
+                infoRow("clientRecord.info.birthday", value: formatters.birthday(birthday))
             }
-            row("clientRecord.info.since", value: formatters.shortDate(client.createdAt))
+            infoRow("clientRecord.info.since", value: formatters.shortDate(client.createdAt))
         }
         .accessibilityIdentifier("clientRecord.info.detailsCard")
     }
@@ -71,7 +98,6 @@ struct ClientInfoSection: View {
     private var nextTile: some View {
         let next = snapshot.nextAppointment
         return VisitTile(
-            title: "clientProfile.next",
             service: next?.serviceName,
             detail: next.map {
                 formatters.dayAndTime(
@@ -91,63 +117,15 @@ struct ClientInfoSection: View {
         .fixedSize(horizontal: false, vertical: true)
     }
 
-    private var habitsHeader: some View {
-        HStack(alignment: .firstTextBaseline) {
-            Text("clientProfile.habits.title")
-                .font(Typography.section)
-                .foregroundStyle(Palette.ink)
-                .accessibilityAddTraits(.isHeader)
-            Spacer(minLength: Spacing.row)
-            Label { Text("clientProfile.habits.private") } icon: { Image(icon: .lock) }
-                .font(Typography.footnote)
-                .foregroundStyle(Palette.ink2)
-        }
-        .padding(.top, Spacing.section)
-        .padding(.bottom, Spacing.row)
-    }
-
     // MARK: - Pieces
 
-    /// A section title with its action. Not a `SectionHeader`, because that one carries no identifier on its action.
-    private func header(
-        _ title: LocalizedStringKey, action: LocalizedStringKey, identifier: String, perform: @escaping () -> Void
-    ) -> some View {
-        HStack(alignment: .firstTextBaseline) {
-            Text(title)
-                .font(Typography.section)
-                .foregroundStyle(Palette.ink)
-                .accessibilityAddTraits(.isHeader)
-            Spacer(minLength: Spacing.row)
-            // At least 44 pt wide too: "Edit" and "Book" are shorter than that in English and Arabic (F2-08).
-            Button(action: perform) {
-                Text(action)
-                    .font(Typography.metaStrong)
-                    .foregroundStyle(Palette.roseText)
-                    .frame(minWidth: Spacing.touchTarget, minHeight: Spacing.touchTarget)
-                    .contentShape(Rectangle())
-            }
-            .accessibilityIdentifier(identifier)
-        }
-        .padding(.top, Spacing.section)
-        .padding(.bottom, Spacing.row)
-    }
-
-    /// Label and value side by side; stacked at the accessibility sizes, where two columns would squeeze both.
-    private func row(_ label: LocalizedStringKey, value: String) -> some View {
-        let layout = dynamicTypeSize.isAccessibilitySize
-            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Spacing.xxs))
-            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: Spacing.md))
-        return layout {
-            Text(label).font(Typography.meta).foregroundStyle(Palette.ink2)
-            if !dynamicTypeSize.isAccessibilitySize { Spacer(minLength: Spacing.sm) }
-            Text(verbatim: value).font(Typography.body).foregroundStyle(Palette.ink)
-                .multilineTextAlignment(dynamicTypeSize.isAccessibilitySize ? .leading : .trailing)
+    /// One fact on the shared row (D139a). The value stays selectable and its own element, so it can be copied and
+    /// the audit finds it by its identifier.
+    private func infoRow(_ label: LocalizedStringKey, value: String) -> some View {
+        LabeledValueRow(label) {
+            Text(verbatim: value)
                 .textSelection(.enabled)
-                // Selectable text stays its own accessibility element; the identifier names it for the audit.
                 .accessibilityIdentifier("clientRecord.info.value")
         }
-        .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)
-        .padding(.horizontal, Spacing.md)
-        .accessibilityElement(children: .combine)
     }
 }

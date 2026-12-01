@@ -5,32 +5,41 @@
 
 import SwiftUI
 
-/// The visit form, the root of the flow: everything about one visit on one screen, in the order the visit needs. Who
-/// and when, photos at any moment (before writing anything), a quick note, her profession's fields, the result and the
-/// reaction, the aftercare and what comes next. Every change is saved as a draft a moment later; "Finalize record" is
-/// her decision and starts the 24-hour lock. Nothing is required to save a draft.
+/// "Register visit", the root of the flow, as the approved prototype draws it (VISIT-1, 2026-11-30): who it is for,
+/// with what is important to know; the service and the plan, each with "Change"; when the draft was saved; "Dictate"
+/// and "Use as base" stacked full width; the photos; then what was done, how it went and the next steps, each field
+/// labeled like the record's own fields, with "Required" on the ones her template needs to finalize. Every change is
+/// saved as a draft a moment later; "Finalize" is her decision and starts the 24-hour lock. Nothing is required to save
+/// a draft.
 struct VisitFormStepView: View {
     @Bindable var viewModel: TreatmentFlowViewModel
     let onCancel: () -> Void
+    /// What closing asks, put on the close button so the question opens from it.
+    let closeQuestions: TreatmentFlowHost.CloseQuestions
 
     @Environment(\.locale) private var locale
     @State private var showsMore = false
-    @State private var showsResult = true
-    @State private var showsGuidance = true
-    @State private var showsProfession = true
+    @State private var changesService = false
+    @State private var changesPlan = false
+    @State private var reuses = false
+    @State private var showsRecord = false
 
     var body: some View {
         content
             .background(Palette.bg)
-            .navigationTitle(Text("treatmentFlow.form.title"))
+            .navigationTitle(Text("visitForm.navTitle"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(action: onCancel) { Text("common.close") }
+                    Button(role: .close, action: onCancel)
                         .accessibilityIdentifier("treatmentFlow.register.cancelButton")
                         .keyboardShortcut(.cancelAction)
+                        .modifier(closeQuestions)
                 }
             }
+            .belloSheet(isPresented: $changesService) { VisitServiceSheet(viewModel: viewModel) }
+            .belloSheet(isPresented: $changesPlan) { VisitPlanSheet(viewModel: viewModel) }
+            .belloSheet(isPresented: $reuses) { reuseSheet }
     }
 
     @ViewBuilder
@@ -48,16 +57,14 @@ struct VisitFormStepView: View {
         let sections = viewModel.sections
         return ScrollView {
             VStack(alignment: .leading, spacing: Spacing.lg) {
-                VisitBookingLinkCard(viewModel: viewModel)
-                VisitDetailsCard(viewModel: viewModel)
-                VisitPlanCard(viewModel: viewModel)
+                clientHeader
+                topCard
                 notices
+                actions
                 VisitPhotosSection(viewModel: viewModel)
-                if viewModel.registerOffer == .voiceAndManual, !viewModel.isLocked { dictate }
-                if let note = sections.quickNote { quickNote(note) }
-                professionSection(sections)
-                resultSection(sections.result)
-                guidanceSection(sections.guidance)
+                doneSection(sections)
+                howItWentSection(sections.result)
+                nextSection(sections.guidance)
                 if viewModel.showsValidation, viewModel.issues.contains(.nothingToSave) {
                     Text("treatmentFlow.form.error.empty").font(Typography.meta).foregroundStyle(Palette.coralText)
                         .accessibilityIdentifier("treatmentFlow.form.emptyError")
@@ -71,32 +78,92 @@ struct VisitFormStepView: View {
         .safeAreaInset(edge: .bottom) { bottomBar }
     }
 
+    /// Who the visit is for, with what is important to know (allergies, sensitivities), so it is never missed while
+    /// she writes (KIT-1's shared header). Tapping it opens her record over the flow; the draft stays where it is.
+    private var clientHeader: some View {
+        ClientSummaryHeader(
+            name: viewModel.client?.name ?? "", clientID: viewModel.clientID,
+            important: viewModel.client.map { ImportantToKnow($0) }
+                ?? ImportantToKnow(allergies: [], sensitivities: [], note: nil),
+            style: .card, onOpen: viewModel.client == nil ? nil : { showsRecord = true },
+            identifier: "visitForm.client", showsImportantCard: true
+        )
+        .belloSheet(isPresented: $showsRecord) {
+            NavigationStack {
+                ClientRecordScreen(clientID: viewModel.clientID)
+                    .toolbar {
+                        ToolbarItem(placement: .cancellationAction) {
+                            Button(role: .close) { showsRecord = false }
+                                .accessibilityIdentifier("visitForm.client.close")
+                        }
+                    }
+            }
+        }
+    }
+
+    /// The service (with when and which booking) and the plan, each with "Change".
+    private var topCard: some View {
+        ListCard(dividerInset: Spacing.md) {
+            VisitChangeRow(
+                icon: .scissors, title: viewModel.serviceName, subtitle: viewModel.serviceSubtitle,
+                canChange: viewModel.canChangeServiceRow, identifier: "visitForm.servicePicker"
+            ) { changesService = true }
+            if !viewModel.planChoices.isEmpty {
+                VisitChangeRow(
+                    icon: .layers, tint: .peach, title: viewModel.planRowTitle, subtitle: viewModel.planRowSubtitle,
+                    canChange: !viewModel.isLocked, identifier: "visitForm.planPicker"
+                ) { changesPlan = true }
+            }
+        }
+    }
+
     /// The status line and the notices above the fields. Kept out of `form` so the type checker resolves each
     /// call on its own: the long builder with a method reference in a ternary was "ambiguous use of init".
     @ViewBuilder
     private var notices: some View {
         VisitAutosaveStatus(
             state: viewModel.autosave, isFinalized: viewModel.isFinalized,
-            formatters: viewModel.formatters, onRetry: { viewModel.retryAutosave() }
+            hasStoredDraft: viewModel.savedRecord?.isDraft == true,
+            formatters: viewModel.phoneClock, onRetry: { viewModel.retryAutosave() }
         )
-        if viewModel.isLocked {
-            InlineNotice(style: .info, title: "visitForm.locked.title", message: "visitForm.locked.message")
-                .accessibilityIdentifier("visitForm.lockedNotice")
-            // The notice sends her to the visit's details for a correction: one tap there (WORK-26).
-            Button { viewModel.path.append(.record) } label: { Text("visitForm.locked.openDetails") }
-                .buttonStyle(.belloSecondary)
-                .accessibilityIdentifier("visitForm.lockedNotice.openDetailsButton")
+        if viewModel.showsValidation, !viewModel.missingFieldNames.isEmpty, !viewModel.isFinalized {
+            missingNotice
         }
-        if let failure = viewModel.failure {
+        // Level 2 (D125): the lock needs an action, not urgently; the row sends her to the visit's details, where a
+        // correction is one tap (WORK-26). What the lock still allows is its VoiceOver hint.
+        if viewModel.isLocked {
+            ActionLine(
+                text: Text("visitForm.locked.title"), actionTitle: Text("visitForm.locked.openDetails"),
+                identifier: "visitForm.lockedNotice.openDetailsButton", hint: Text("visitForm.locked.message")
+            ) { viewModel.path.append(.record) }
+        }
+        // A failed save is already the autosave line with "Try again" (level 2): its card would say it twice.
+        if let failure = viewModel.failure, failure != .save || viewModel.autosave != .failed {
             failureNotice(failure)
         }
         if viewModel.heardNothing {
-            InlineNotice(
-                style: .info, title: "treatmentFlow.register.heardNothing.title",
-                message: "treatmentFlow.register.heardNothing.message"
+            StatusLine(
+                text: Text(verbatim: [
+                    LocalizedStringResource("treatmentFlow.register.heardNothing.title").resolved(in: locale),
+                    LocalizedStringResource("treatmentFlow.register.heardNothing.message").resolved(in: locale)
+                ].joined(separator: " ")),
+                icon: .mic
             )
             .accessibilityIdentifier("treatmentFlow.register.heardNothing")
         }
+    }
+
+    /// "Still to fill in: Procedure and Products". The draft is saved either way. A validation line, never a box
+    /// (level 1, D125); each field's "Required" mark turns the same color.
+    private var missingNotice: some View {
+        let names = viewModel.formatters.list(viewModel.missingFieldNames.map(BidiIsolate.wrap))
+        let title = LocalizedStringResource("visitForm.missing.title", defaultValue: "Still to fill in: \(names)")
+        let message = LocalizedStringResource("visitForm.required.missing")
+        return StatusLine(
+            text: Text(verbatim: "\(title.resolved(in: locale)) \(message.resolved(in: locale))"),
+            icon: .alert, tone: .attention
+        )
+        .accessibilityIdentifier("visitForm.missingNotice")
     }
 
     /// Only a failed save is retried; the autosave line retries it too.
@@ -105,160 +172,45 @@ struct VisitFormStepView: View {
         return TreatmentFailureNotice(failure: failure, onRetry: retry, onDismiss: { viewModel.failure = nil })
     }
 
-    private var dictate: some View {
-        Button { viewModel.startListening() } label: {
-            Label { Text("visitForm.dictate") } icon: { Image(icon: .mic) }
-        }
-        .buttonStyle(.belloChip(selected: false))
-        .accessibilityIdentifier("treatmentFlow.register.voiceButton")
-    }
-
-    private func quickNote(_ field: TreatmentFormField) -> some View {
-        BelloNoteField(
-            title: Text("visitForm.quickNote"), text: binding(for: field.key),
-            prompt: "visitForm.quickNote.prompt", isSensitive: true,
-            identifier: "treatmentFlow.form.field.\(field.key)"
-        )
-        .disabled(viewModel.isLocked)
-    }
-
-    private func professionSection(_ sections: VisitFormSections) -> some View {
-        DisclosureGroup(isExpanded: $showsProfession) {
-            VStack(alignment: .leading, spacing: Spacing.lg) {
-                if !viewModel.lastVisitValues.isEmpty, !viewModel.isLocked { sameAsLastVisit }
-                ForEach(sections.profession) { field in input(field) }
-                if !sections.moreProfession.isEmpty { moreFields(sections.moreProfession) }
-            }
-            .padding(.top, Spacing.md)
-        } label: {
-            sectionLabel("visitForm.section.profession", identifier: "visitForm.section.profession")
-        }
-        .tint(Palette.ink)
-    }
-
-    private func resultSection(_ fields: [TreatmentFormField]) -> some View {
-        DisclosureGroup(isExpanded: $showsResult) {
-            VStack(alignment: .leading, spacing: Spacing.lg) {
-                TreatmentResultPicker(result: Binding(get: { viewModel.draft.result },
-                                                      set: { viewModel.setResult($0) }))
-                    .disabled(viewModel.isLocked)
-                ForEach(fields) { field in input(field) }
-            }
-            .padding(.top, Spacing.md)
-        } label: {
-            sectionLabel("visitForm.section.result", identifier: "visitForm.section.result")
-        }
-        .tint(Palette.ink)
-    }
-
-    private func guidanceSection(_ fields: [TreatmentFormField]) -> some View {
-        DisclosureGroup(isExpanded: $showsGuidance) {
-            VStack(alignment: .leading, spacing: Spacing.lg) {
-                ForEach(fields) { field in input(field) }
-                VisitNextSessionPicker(viewModel: viewModel)
-            }
-            .padding(.top, Spacing.md)
-        } label: {
-            sectionLabel("visitForm.section.guidance", identifier: "visitForm.section.guidance")
-        }
-        .tint(Palette.ink)
-    }
-
-    /// Her own answers of the client's last visit for this service, one tap away; only empty fields are filled.
-    private var sameAsLastVisit: some View {
-        VStack(alignment: .leading, spacing: Spacing.xs) {
-            Button(action: viewModel.applyLastVisit) {
-                Label { Text(lastVisitTitle) } icon: { Image(icon: .repeatArrows) }
-            }
-            .buttonStyle(.belloChip(selected: false))
-            .accessibilityIdentifier("treatmentFlow.form.sameAsLastButton")
-            Text("treatmentFlow.form.sameAsLast.hint").font(Typography.footnote).foregroundStyle(Palette.ink2)
-        }
-    }
-
-    private var lastVisitTitle: String {
-        let day = viewModel.lastVisit.map { viewModel.formatters.shortDate($0.performedAt ?? $0.createdAt) } ?? ""
-        return LocalizedStringResource("treatmentFlow.form.sameAsLast", defaultValue: "Same as last visit, \(day)")
-            .resolved(in: locale)
-    }
-
-    /// The rest of her template, folded: few questions at once, all of them reachable.
-    private func moreFields(_ fields: [TreatmentFormField]) -> some View {
-        DisclosureGroup(isExpanded: $showsMore) {
-            VStack(alignment: .leading, spacing: Spacing.lg) {
-                ForEach(fields) { field in input(field) }
-            }
-            .padding(.top, Spacing.md)
-        } label: {
-            HStack(spacing: Spacing.xs) {
-                Text("treatmentFlow.form.moreFields").font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                Text(verbatim: viewModel.formatters.number(fields.count))
-                    .font(Typography.meta).foregroundStyle(Palette.ink2)
-                Spacer(minLength: 0)
-            }
-            .frame(minHeight: Spacing.gloveTarget)
-            .contentShape(Rectangle())
-            // On the label: an identifier on the group would replace the fields' own.
-            .accessibilityIdentifier("treatmentFlow.form.moreFields")
-        }
-        .tint(Palette.ink)
-    }
-
-    /// A section's disclosure title. The glove-size frame is on the label, so the whole row opens the section, not
-    /// only the line of text (F2-15, a 34 pt target).
-    private func sectionLabel(_ title: LocalizedStringKey, identifier: String) -> some View {
-        Text(title)
-            .font(Typography.section)
-            .foregroundStyle(Palette.ink)
-            .frame(maxWidth: .infinity, minHeight: Spacing.gloveTarget, alignment: .leading)
-            .contentShape(Rectangle())
-            .accessibilityAddTraits(.isHeader)
-            .accessibilityIdentifier(identifier)
-    }
-
-    private func input(_ field: TreatmentFormField) -> some View {
-        VStack(alignment: .leading, spacing: Spacing.xs) {
-            TreatmentFieldInput(
-                field: field, value: binding(for: field.key), suggestions: viewModel.productSuggestions(for: field),
-                hasError: viewModel.showsValidation && viewModel.issue(forNumberField: field.key),
-                choices: viewModel.choices(for: field), textSuggestions: viewModel.quickTags(for: field),
-                onAddOption: addOption(for: field), onRemoveOption: removeOption(for: field)
-            )
-            if field.isRequired, !viewModel.isFinalized { requiredNote(field) }
-        }
-        .disabled(viewModel.isLocked)
-    }
-
-    /// Her template needs this field to finalize. Said quietly until she tries to finalize without it; a draft is
-    /// saved either way.
+    /// "Dictate" and "Use as base", full width and stacked (the owner rejected tiles).
     @ViewBuilder
-    private func requiredNote(_ field: TreatmentFormField) -> some View {
-        if viewModel.showsValidation, viewModel.issues.contains(.missingRequired(key: field.key)) {
-            Text("visitForm.required.missing")
-                .font(Typography.meta).foregroundStyle(Palette.coralText)
-                .accessibilityIdentifier("visitForm.required.missing.\(field.key)")
-        } else {
-            Text("visitForm.required").font(Typography.footnote).foregroundStyle(Palette.ink2)
+    private var actions: some View {
+        let dictates = viewModel.registerOffer == .voiceAndManual && !viewModel.isLocked
+        if dictates || viewModel.reuseSource != nil {
+            VStack(spacing: Spacing.sm) {
+                if dictates {
+                    Button { viewModel.startListening() } label: {
+                        Label { Text("visitForm.dictate") } icon: { Image(icon: .mic) }
+                    }
+                    .buttonStyle(.belloSecondary)
+                    .accessibilityIdentifier("treatmentFlow.register.voiceButton")
+                }
+                if viewModel.reuseSource != nil {
+                    Button { reuses = true } label: {
+                        Label { Text("reuseVisit.title") } icon: { Image(icon: .copy) }
+                    }
+                    .buttonStyle(.belloSecondary)
+                    .accessibilityIdentifier("treatmentFlow.form.reuseButton")
+                }
+            }
         }
     }
 
-    /// Quick answers and "+ Add" for every list: a written field's answers (one line each), products and her fields'
-    /// choices. Fixed answers (yes or no, a number), the quick note and what to remember next time get none.
-    private func addOption(for field: TreatmentFormField) -> ((String, Bool) -> Void)? {
-        guard !viewModel.isLocked else { return nil }
-        switch (field.role, field.input) {
-        case (.notes, _), (.nextVisitReminder, _), (_, .number), (_, .yesNo): return nil
-        case (_, .products): return { viewModel.addProduct($0, save: $1, fieldKey: field.key) }
-        case (_, .choice), (_, .multiChoice): return { viewModel.addChoice($0, save: $1, field: field) }
-        case (_, .text): return { viewModel.addTag($0, save: $1, field: field) }
+    @ViewBuilder
+    private var reuseSheet: some View {
+        if let source = viewModel.reuseSource {
+            let day = viewModel.formatters.dayMonth(source.performedAt ?? source.createdAt)
+            ReuseVisitSheet(
+                record: source, startTitle: "reuseVisit.use",
+                intro: Text(spoken: LocalizedStringResource(
+                    "reuseVisit.intro.emptyOnly",
+                    defaultValue: "Fills only what's empty, from \(day)."
+                ), locale: locale)
+            ) { parts in
+                viewModel.applyReuse(parts)
+                reuses = false
+            }
         }
-    }
-
-    /// A quick answer tapped again takes its line out of a written field.
-    private func removeOption(for field: TreatmentFormField) -> ((String) -> Void)? {
-        guard !viewModel.isLocked, case .text = field.input, field.role != .notes, field.role != .nextVisitReminder
-        else { return nil }
-        return { viewModel.removeTag($0, field: field) }
     }
 
     @ViewBuilder
@@ -272,23 +224,83 @@ struct VisitFormStepView: View {
         } else {
             FlowBottomBar {
                 Button { viewModel.finalizeTapped() } label: {
-                    if viewModel.isSaving && viewModel.autosave != .saving {
-                        ProgressView()
-                    } else {
-                        Text(viewModel.isFinalized ? "visitForm.saveChanges" : "visitForm.finalize")
-                    }
+                    Text(viewModel.isFinalized ? "visitForm.saveChanges" : "visitForm.finalizeShort")
                 }
                 .buttonStyle(.belloPrimary)
-                .disabled(viewModel.isSaving)
+                // The spinner is for her own finalize; while a draft autosaves the button only waits, so a tap never
+                // races that save.
+                .buttonLoading(viewModel.isSaving && viewModel.autosave != .saving)
+                .disabled(viewModel.isSaving && viewModel.autosave == .saving)
                 .accessibilityIdentifier("treatmentFlow.form.saveButton")
-                Text("visitForm.finalize.hint")
-                    .font(Typography.footnote).foregroundStyle(Palette.ink2)
-                    .multilineTextAlignment(.center)
             }
         }
     }
 
-    private func binding(for key: String) -> Binding<String> {
-        Binding(get: { viewModel.draft.value(for: key) }, set: { viewModel.set($0, for: key) })
+    private func input(_ field: TreatmentFormField) -> some View {
+        VisitFormFieldView(viewModel: viewModel, field: field)
+    }
+}
+
+// MARK: - Sections
+
+extension VisitFormStepView {
+    private func doneSection(_ sections: VisitFormSections) -> some View {
+        section("visitDetail.group.done", identifier: "visitForm.section.profession") {
+            ForEach(sections.profession) { field in input(field) }
+            if let note = sections.quickNote { input(note) }
+            if !sections.moreProfession.isEmpty { moreFields(sections.moreProfession) }
+        }
+    }
+
+    private func howItWentSection(_ fields: [TreatmentFormField]) -> some View {
+        section("visitForm.section.howItWent", identifier: "visitForm.section.result") {
+            TreatmentResultPicker(result: Binding(get: { viewModel.draft.result }, set: { viewModel.setResult($0) }))
+                .disabled(viewModel.isLocked)
+            ForEach(fields.filter(showsInHowItWent)) { field in input(field) }
+        }
+    }
+
+    private func nextSection(_ fields: [TreatmentFormField]) -> some View {
+        section("visitForm.section.next", identifier: "visitForm.section.guidance") {
+            ForEach(fields) { field in input(field) }
+            VisitNextSessionPicker(viewModel: viewModel)
+        }
+    }
+
+    /// The reaction asks only after "Reaction", or when it already has words (`VisitFormSections.showsReaction`).
+    private func showsInHowItWent(_ field: TreatmentFormField) -> Bool {
+        field.role != .reaction
+            || VisitFormSections.showsReaction(result: viewModel.draft.result,
+                                               value: viewModel.draft.value(for: field.key))
+    }
+
+    private func section<Content: View>(
+        _ title: LocalizedStringKey, identifier: String, @ViewBuilder content: () -> Content
+    ) -> some View {
+        VStack(alignment: .leading, spacing: Spacing.lg) {
+            SectionHeader(title: Text(title), placement: .inline, identifier: identifier)
+            content()
+        }
+        .padding(.top, Spacing.sm)
+    }
+
+    /// The rest of her template, folded: few questions at once, all of them reachable.
+    private func moreFields(_ fields: [TreatmentFormField]) -> some View {
+        DisclosureGroup(isExpanded: $showsMore) {
+            VStack(alignment: .leading, spacing: Spacing.lg) {
+                ForEach(fields) { field in input(field) }
+            }
+            .padding(.top, Spacing.md)
+        } label: {
+            Text(spoken: LocalizedStringResource(
+                "visitForm.moreFields", defaultValue: "More fields (\(viewModel.formatters.number(fields.count)))"
+            ), locale: locale)
+            .font(Typography.bodyStrong).foregroundStyle(Palette.roseText)
+            .frame(maxWidth: .infinity, minHeight: Spacing.gloveTarget, alignment: .leading)
+            .contentShape(Rectangle())
+            // On the label: an identifier on the group would replace the fields' own.
+            .accessibilityIdentifier("treatmentFlow.form.moreFields")
+        }
+        .tint(Palette.roseText)
     }
 }

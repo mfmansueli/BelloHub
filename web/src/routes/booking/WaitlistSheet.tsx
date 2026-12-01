@@ -7,7 +7,7 @@ import { useState } from 'preact/hooks';
 import { api } from '../../api/client';
 import type { PublicProfile } from '../../api/types';
 import { Button } from '../../components/Button';
-import { ErrorNotice, Notice } from '../../components/Feedback';
+import { ErrorNotice, StatusLine } from '../../components/Feedback';
 import { PhoneField, TextField } from '../../components/Field';
 import { Sheet } from '../../components/Sheet';
 import { useI18n } from '../../i18n';
@@ -56,11 +56,11 @@ export function WaitlistSheet({ open, onClose, profile, serviceId }: Props): JSX
   };
 
   return (
-    <Sheet open={open} onClose={onClose} title={done ? t('bk4.waitJoined') : t('wait.title')} testId="waitlist-sheet" closeButton={done}>
+    <Sheet open={open} onClose={() => { if (!busy) onClose(); }} title={done ? t('bk4.waitJoined') : t('wait.title')} testId="waitlist-sheet" closeButton={done}>
       {done ? (
-        <Notice kind="info" icon="check" live="polite" testId="waitlist-done">
+        <StatusLine tone="success" icon="check" live="polite" testId="waitlist-done">
           {t('bk4.waitJoinedSub', { name: profile.firstName })}
-        </Notice>
+        </StatusLine>
       ) : (
         <form
           class="stack mt-md"
@@ -95,7 +95,7 @@ export function WaitlistSheet({ open, onClose, profile, serviceId }: Props): JSX
           <Button busy={busy} type="submit" testId="wait-submit">
             {t('wait.submit')}
           </Button>
-          <Button variant="tertiary" onClick={onClose}>
+          <Button variant="tertiary" disabled={busy} onClick={onClose}>
             {t('common.cancel')}
           </Button>
         </form>

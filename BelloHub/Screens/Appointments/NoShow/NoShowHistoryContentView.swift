@@ -30,15 +30,6 @@ struct NoShowHistoryContentView: View {
             .navigationTitle(Text("noShowHistory.title"))
             .navigationBarTitleDisplayMode(.inline)
             .task { await viewModel.loadAsync() }
-            .confirmationDialog(
-                Text("noShowHistory.reset.confirmTitle"), isPresented: $confirmsReset, titleVisibility: .visible
-            ) {
-                Button { viewModel.resetCount() } label: { Text("noShowHistory.reset.confirm") }
-                    .accessibilityIdentifier("noShowHistory.resetConfirmButton")
-                Button(role: .cancel) {} label: { Text("common.cancel") }
-            } message: {
-                Text("noShowHistory.reset.confirmMessage")
-            }
     }
 
     // MARK: - States
@@ -73,7 +64,7 @@ struct NoShowHistoryContentView: View {
                     clientName: name, status: status, policy: viewModel.policy, identifier: "noShowHistory.count"
                 ) { changeRule }
                 if viewModel.didReset {
-                    InlineNotice(style: .info, title: "noShowHistory.reset.done")
+                    StatusLine(text: Text("noShowHistory.reset.done"), icon: .check, tone: .info)
                         .accessibilityIdentifier("noShowHistory.resetDone")
                 }
                 if let state = viewModel.onlineBookingState {
@@ -111,8 +102,7 @@ struct NoShowHistoryContentView: View {
     @ViewBuilder
     private var history: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            Text("noShowHistory.history").font(Typography.section).foregroundStyle(Palette.ink)
-                .accessibilityAddTraits(.isHeader)
+            SectionHeader("noShowHistory.history", placement: .inline)
             if viewModel.entries.isEmpty {
                 EmptyState(
                     icon: .calendar, title: Text("noShowHistory.empty.title"),
@@ -130,23 +120,16 @@ struct NoShowHistoryContentView: View {
     private func row(_ entry: NoShowHistoryEntry) -> some View {
         let formatters = viewModel.business.formatters(displayLocale: locale)
         return VStack(alignment: .leading, spacing: Spacing.sm) {
-            HStack(alignment: .firstTextBaseline, spacing: Spacing.row) {
-                VStack(alignment: .leading, spacing: Spacing.xxs) {
-                    Text(verbatim: formatters.shortDate(entry.startsAt))
-                        .font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                    Text(verbatim: entry.serviceName).font(Typography.meta).foregroundStyle(Palette.ink2)
-                    Text(entry.kind == .noShow ? "noShowHistory.kind.noShow" : "noShowHistory.kind.lateCancel")
-                        .font(Typography.meta).foregroundStyle(Palette.ink2)
-                }
-                Spacer(minLength: Spacing.sm)
+            // Where it stands under the visit, never beside it (ROW-1): "Nicht gezählt" is long.
+            ListRowContent(title: Text(verbatim: formatters.shortDate(entry.startsAt))) {
+                Text(verbatim: entry.serviceName)
+                Text(entry.kind == .noShow ? "noShowHistory.kind.noShow" : "noShowHistory.kind.lateCancel")
+            } badges: {
                 standing(entry.standing)
             }
             if entry.canForgive {
-                Button { viewModel.forgive(entry) } label: {
-                    Text("noShowHistory.forgive")
-                        .font(Typography.metaStrong).foregroundStyle(Palette.roseText)
-                        .frame(minHeight: Spacing.touchTarget, alignment: .leading)
-                }
+                Button { viewModel.forgive(entry) } label: { Text("noShowHistory.forgive") }
+                .buttonStyle(.belloLink)
                 .disabled(viewModel.isWorking)
                 .accessibilityIdentifier("noShowHistory.forgive.\(entry.id.uuidString)")
             }
@@ -173,6 +156,13 @@ struct NoShowHistoryContentView: View {
                 .buttonStyle(.belloSecondary)
                 .disabled(viewModel.isWorking)
                 .accessibilityIdentifier("noShowHistory.resetButton")
+                .anchoredConfirmation(Text("noShowHistory.reset.confirmTitle"), isPresented: $confirmsReset) {
+                    Button { viewModel.resetCount() } label: { Text("noShowHistory.reset.confirm") }
+                        .accessibilityIdentifier("noShowHistory.resetConfirmButton")
+                    Button(role: .cancel) {} label: { Text("common.cancel") }
+                } message: {
+                    Text("noShowHistory.reset.confirmMessage")
+                }
         }
         .padding(Spacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)

@@ -8,7 +8,8 @@ import SwiftUI
 /// "Photos": every photo of the client, grouped by the visit it belongs to and named by that visit's day and service.
 /// A kind filter narrows them; "Compare" lets her pick any two, from the same visit or from different ones, and opens
 /// them side by side. Any other tap opens the photo viewer (CLI-09) on that photo, paging through the ones shown.
-/// Photos stay private unless she shared one.
+/// Photos stay private unless she shared one. D128: "First and last photo" compares the two ends at one tap, and with
+/// a single photo a notice says what comparing needs (the camera repeats this photo's framing at the next visit).
 struct ClientPhotosSection: View {
     let timeline: ClientTimeline
     let formatters: Formatters
@@ -36,6 +37,7 @@ struct ClientPhotosSection: View {
             } else {
                 filters
                 compareBar
+                if !isComparing { firstAndLast }
                 if groups.isEmpty {
                     Text("clientRecord.photos.noneOfKind")
                         .font(Typography.meta)
@@ -44,6 +46,7 @@ struct ClientPhotosSection: View {
                 LazyVStack(alignment: .leading, spacing: Spacing.lg) {
                     ForEach(groups) { group in groupView(group) }
                 }
+                FooterNote(text: "clientRecord.photos.privateNote", icon: .lock)
             }
         }
         .accessibilityIdentifier("clientRecord.photos")
@@ -72,25 +75,77 @@ struct ClientPhotosSection: View {
 
     @ViewBuilder
     private var compareBar: some View {
-        HStack(spacing: Spacing.sm) {
+        Group {
             if isComparing {
-                Text(LocalizedStringResource(
-                    "clientRecord.photos.pickTwo", defaultValue: "Pick two photos (\(picked.count) of 2)"
-                ).localized(in: locale))
-                    .font(Typography.meta)
-                    .foregroundStyle(Palette.ink2)
-                Spacer(minLength: Spacing.sm)
-                Button { stopComparing() } label: { Text("common.cancel") }
-                    .buttonStyle(.belloChip(selected: false))
-                    .accessibilityIdentifier("clientRecord.photos.compareCancel")
-            } else {
-                Spacer(minLength: 0)
+                // Actions, not choices (D108 rule 7): Cancel is a link as wide as its word.
+                LineWithAction(action: .button(
+                    Text("common.cancel"), identifier: "clientRecord.photos.compareCancel", perform: stopComparing
+                )) {
+                    Text(LocalizedStringResource(
+                        "clientRecord.photos.pickTwo", defaultValue: "Pick two photos (\(picked.count) of 2)"
+                    ).localized(in: locale))
+                        .font(Typography.meta)
+                        .foregroundStyle(Palette.ink2)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            } else if allPhotos.count >= 2 {
                 Button { isComparing = true } label: {
                     Label { Text("clientRecord.photos.compare") } icon: { Image(icon: .compare) }
                 }
-                .buttonStyle(.belloChip(selected: false))
+                .buttonStyle(.belloSecondary)
+                .fixedSize(horizontal: true, vertical: false)
+                .frame(maxWidth: .infinity, alignment: .trailing)
                 .accessibilityIdentifier("clientRecord.photos.compare")
             }
+        }
+    }
+
+    private var allPhotos: [Photo] { timeline.visits.flatMap(\.photos) + timeline.unlinkedPhotos }
+
+    /// "First and last photo · Aug 20 → Nov 12, 84 days" with Compare; with one photo, what comparing needs.
+    @ViewBuilder
+    private var firstAndLast: some View {
+        if let pair = PhotoComparisonRules.firstAndLast(allPhotos) {
+            let days = PhotoComparisonRules.days(from: pair.first, to: pair.last,
+                                                 calendar: formatters.calendar)
+            let (from, to) = (formatters.shortDate(pair.first.takenAt), formatters.shortDate(pair.last.takenAt))
+            let span = LocalizedStringResource(
+                "clientRecord.photos.firstLast.span", defaultValue: "\(from) → \(to) · Days: \(days)"
+            ).resolved(in: locale)
+            VStack(alignment: .leading, spacing: Spacing.sm) {
+                Text("clientRecord.photos.firstLast.title")
+                    .font(Typography.bodyStrong)
+                    .foregroundStyle(Palette.ink)
+                Text(spoken: span, locale: locale)
+                    .font(Typography.meta)
+                    .foregroundStyle(Palette.ink2)
+                    .fixedSize(horizontal: false, vertical: true)
+                Button { onCompare(pair.first, pair.last) } label: {
+                    Label { Text("clientRecord.photos.compare") } icon: { Image(icon: .compare) }
+                }
+                .buttonStyle(.belloSecondary)
+                .accessibilityIdentifier("clientRecord.photos.firstLast.compare")
+            }
+            .padding(Spacing.md)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .belloCard(cornerRadius: Radius.tile)
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier("clientRecord.photos.firstLast")
+        } else if allPhotos.count == 1 {
+            VStack(alignment: .leading, spacing: Spacing.xs) {
+                Text("clientRecord.photos.needTwo.title")
+                    .font(Typography.bodyStrong)
+                    .foregroundStyle(Palette.ink)
+                Text("clientRecord.photos.needTwo.message")
+                    .font(Typography.meta)
+                    .foregroundStyle(Palette.ink2)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .padding(Spacing.md)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .belloCard(cornerRadius: Radius.tile)
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("clientRecord.photos.needTwo")
         }
     }
 

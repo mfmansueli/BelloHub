@@ -43,10 +43,10 @@ struct VisitDetailContentView: View {
             }
             .task { viewModel.startListening() }
             .onDisappear { viewModel.stopListening() }
-            .sheet(item: $viewModel.draft) { _ in
+            .belloSheet(item: $viewModel.draft) { _ in
                 RecordCorrectionSheet(viewModel: viewModel).toastHost(inPresentation: true)
             }
-            .sheet(isPresented: $isReusing, onDismiss: openPendingReuse) {
+            .belloSheet(isPresented: $isReusing, onDismiss: openPendingReuse) {
                 if let record = viewModel.values?.applied {
                     ReuseVisitSheet(record: record) { parts in
                         pendingReuse = viewModel.reuseRequest(parts: parts)
@@ -54,20 +54,14 @@ struct VisitDetailContentView: View {
                     }
                 }
             }
-            .sheet(isPresented: $isSettingDay) { VisitDaySheet(viewModel: viewModel).toastHost(inPresentation: true) }
-            .confirmationDialog(
-                Text("visitDetail.linkBooking.title"), isPresented: $isLinkingBooking, titleVisibility: .visible
-            ) {
-                ForEach(viewModel.bookingCandidates) { booking in
-                    Button(bookingLabel(booking)) { Task { await viewModel.linkBooking(booking) } }
-                        .accessibilityIdentifier("visitDetail.linkBooking.\(booking.id.uuidString)")
-                }
+            .belloSheet(isPresented: $isSettingDay) {
+                VisitDaySheet(viewModel: viewModel).toastHost(inPresentation: true)
             }
-            .sheet(item: $comparing) { pair in
+            .belloSheet(item: $comparing) { pair in
                 PhotoCompareSheet(first: pair.first, second: pair.second, formatters: formatters,
                                   load: viewModel.fullPhoto(for:))
             }
-            .fullScreenCover(item: $viewingPhotos, onDismiss: viewModel.load) { PhotoViewerView(request: $0) }
+            .belloFullScreenCover(item: $viewingPhotos, onDismiss: viewModel.load) { PhotoViewerView(request: $0) }
             .recordSheet(item: $recordSheet)
             .treatmentFlow(item: $visitFlow)
     }
@@ -81,12 +75,16 @@ struct VisitDetailContentView: View {
         } else if viewModel.isMissing {
             EmptyState(icon: .document, title: "visitDetail.missing.title", message: "visitDetail.missing.message")
                 .accessibilityIdentifier("visitDetail.missing")
-                .frame(maxHeight: .infinity)
+                .centeredOnScreen()
         } else if let message = viewModel.errorMessage {
-            EmptyState(icon: .alert, title: Text("visitDetail.error.title"), message: Text(message),
-                       actionTitle: "clientProfile.error.retry", action: viewModel.load)
-                .accessibilityIdentifier("visitDetail.error")
-                .frame(maxHeight: .infinity)
+            EmptyState(
+                icon: .alert, title: Text("visitDetail.error.title"), message: Text(message),
+                actions: [
+                    .primary(Text("clientProfile.error.retry"), id: "visitDetail.retryButton", action: viewModel.load)
+                ]
+            )
+            .accessibilityIdentifier("visitDetail.error")
+            .centeredOnScreen()
         } else {
             VStack(spacing: Spacing.md) {
                 Skeleton(height: 110, cornerRadius: Radius.card)
@@ -119,7 +117,10 @@ struct VisitDetailContentView: View {
                     onAdd: openFlow, onCompare: { comparing = ComparedPhotos(first: $0, second: $1) },
                     onOpen: openPhoto
                 )
-                VisitFieldsCard(values: values, entries: viewModel.entries)
+                VisitFieldsCard(
+                    values: values, entries: viewModel.entries, corrections: viewModel.corrections,
+                    now: viewModel.now()
+                )
                 VisitLinksCard(incidents: viewModel.incidents, documents: viewModel.documents, formatters: formatters,
                                onReportIncident: reportIncident, onOpenIncident: openIncident)
                 actions(state: state)
@@ -135,15 +136,12 @@ struct VisitDetailContentView: View {
 
     // MARK: - Sections
 
+    /// Level 2 (D125): continuing the draft is an action, not urgent; the header's chip already says draft.
     private var draftNotice: some View {
-        VStack(alignment: .leading, spacing: Spacing.md) {
-            InlineNotice(style: .info, title: "visitDetail.draft.title", message: "visitDetail.draft.message")
-            Button(action: openFlow) {
-                Label { Text("visitDetail.draft.continue") } icon: { Image(icon: .compose) }
-            }
-            .buttonStyle(.belloPrimary)
-            .accessibilityIdentifier("visitDetail.continueButton")
-        }
+        ActionLine(
+            text: Text("visitDetail.draft.title"), actionTitle: Text("visitDetail.draft.continue"),
+            identifier: "visitDetail.continueButton", hint: Text("visitDetail.draft.message"), action: openFlow
+        )
     }
 
     private func actions(state: VisitRecordState) -> some View {
@@ -214,12 +212,21 @@ struct VisitDetailContentView: View {
                 }
             }
         } label: {
-            Image(icon: .ellipsis).frame(width: Spacing.touchTarget, height: Spacing.touchTarget)
+            Image(icon: .ellipsis)
         }
         .accessibilityLabel(Text("clientRecord.menu.label"))
         // Voice Control: the name as VoiceOver says it, then the short word she is likely to say (P4).
         .accessibilityInputLabels([Text("clientRecord.menu.label"), Text("voiceControl.more")])
         .accessibilityIdentifier("visitDetail.menu")
+        // On the menu, not its item: the item is gone once the menu closes, so the question opens from the button
+        // she opened the menu with.
+        .anchoredConfirmation(Text("visitDetail.linkBooking.title"), isPresented: $isLinkingBooking) {
+            ForEach(viewModel.bookingCandidates) { booking in
+                Button(bookingLabel(booking)) { Task { await viewModel.linkBooking(booking) } }
+                    .accessibilityIdentifier("visitDetail.linkBooking.\(booking.id.uuidString)")
+            }
+            Button(role: .cancel) {} label: { Text("common.cancel") }
+        }
     }
 
     // MARK: - Actions

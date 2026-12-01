@@ -15,6 +15,12 @@ protocol PublishingSource {
     /// Fires once now and after every change to anything in her vault (the publisher compares payloads, so a change
     /// that does not touch the page publishes nothing). Ends when the vault is unavailable.
     func changes() -> AsyncStream<Void>
+    /// Drops anything kept between reads (her page photo), when the session ends.
+    func forget()
+}
+
+extension PublishingSource {
+    func forget() {}
 }
 
 /// Why a source could not give the inputs.

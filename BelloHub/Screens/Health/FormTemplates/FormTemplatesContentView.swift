@@ -20,9 +20,7 @@ struct FormTemplatesContentView: View {
     var body: some View {
         ScrollView {
             StaggeredStack(spacing: Spacing.md) {
-                Text("formTemplates.subtitle")
-                    .font(Typography.body)
-                    .foregroundStyle(Palette.ink2)
+                ScreenIntro("formTemplates.subtitle")
                     .accessibilityIdentifier("formTemplates.subtitle")
                 content
             }
@@ -31,7 +29,7 @@ struct FormTemplatesContentView: View {
             .padding(.bottom, Spacing.xl)
         }
         .background(Palette.bg)
-        .navigationTitle(Text("formTemplates.title"))
+        .navigationTitle(Text("forms.health.title"))
         .navigationBarTitleDisplayMode(.inline)
         .safeAreaInset(edge: .bottom) {
             if viewModel.hasLoaded { saveBar }
@@ -103,19 +101,23 @@ struct FormTemplatesContentView: View {
     private var reviewSection: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
             SectionHeader(title: "formTemplates.section.ask")
-            FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm) {
+            // Four fixed lengths: the native menu on one row (D108), titled by the header above it.
+            MenuRow(
+                title: "formTemplates.section.ask", selection: $viewModel.reviewMonths,
+                value: monthsLabel(viewModel.reviewMonths), showsTitle: false
+            ) {
                 ForEach(HealthFormTemplateRules.reviewOptions, id: \.self) { months in
-                    Button { viewModel.reviewMonths = months } label: {
-                        Text(spoken: LocalizedStringResource(
-                            "formTemplates.months", defaultValue: "\(months) months"
-                        ), locale: locale)
-                    }
-                    .buttonStyle(.belloChip(selected: viewModel.reviewMonths == months))
-                    .accessibilityAddTraits(viewModel.reviewMonths == months ? .isSelected : [])
-                    .accessibilityIdentifier("formTemplates.months.\(months)")
+                    Text(verbatim: monthsLabel(months)).tag(months)
                 }
             }
+            .padding(.horizontal, Spacing.md)
+            .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
+            .accessibilityIdentifier("formTemplates.monthsMenu")
         }
+    }
+
+    private func monthsLabel(_ months: Int) -> String {
+        LocalizedStringResource("formTemplates.months", defaultValue: "\(months) months").resolved(in: locale)
     }
 
     private var versionNote: some View {
@@ -149,15 +151,11 @@ struct FormTemplatesContentView: View {
                     .accessibilityAddTraits(.updatesFrequently)
                     .accessibilityIdentifier("formTemplates.error")
             }
-            Button { viewModel.save() } label: {
-                if viewModel.isSaving {
-                    ProgressView()
-                } else {
-                    Text(saveTitle)
-                }
-            }
+            Button { viewModel.save() } label: { Text(saveTitle) }
             .buttonStyle(.belloPrimary)
-            .disabled(!viewModel.canSave)
+            .buttonLoading(viewModel.isSaving)
+            // `canSave` is false while saving too: the spinner says it works, not a greyed-out button.
+            .disabled(!viewModel.canSave && !viewModel.isSaving)
             .accessibilityIdentifier("formTemplates.saveButton")
         }
         .padding(.horizontal, Spacing.gutter)

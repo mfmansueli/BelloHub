@@ -128,6 +128,8 @@ export function TimeStep({ profile }: { profile: PublicProfile }): JSX.Element |
   const place = profile.city ?? zone.split('/').at(-1)?.replace(/_/g, ' ') ?? zone;
 
   const selectSlot = (slot: string): void => {
+    // The time on its way to the hold stays chosen until the answer (WEB-2).
+    if (holding) return;
     setPick(slot);
     setDay(zonedDateKey(Date.parse(slot), zone));
     setMissing(false);
@@ -260,12 +262,14 @@ export function TimeStep({ profile }: { profile: PublicProfile }): JSX.Element |
         {showDeviceWarning ? ` ${t('bk4.zoneDevice')}` : ''}
       </p>
 
+      {/* D125: one notice at the foot; "choose a time first" is about the tap she just made. */}
       {missing ? (
-        <Notice kind="warning" icon="alert" live="assertive" testId="time-missing">
+        <Notice icon="alert" live="assertive" testId="time-missing">
           {t('bk4.pickError')}
         </Notice>
-      ) : null}
-      <ErrorNotice error={holdError} />
+      ) : (
+        <ErrorNotice error={holdError} />
+      )}
 
       <button type="button" class="card list-row" onClick={() => { setWaitlistOpen(true); }} aria-haspopup="dialog" data-testid="waitlist-open">
         <span class="grow">

@@ -10,8 +10,8 @@ import Foundation
 /// would be slow or shared. DEBUG only, so a Release build can never run without the real vault. It must behave
 /// exactly like `SwiftDataClientRecordRepository`: the contract tests run the same cases against both.
 actor InMemoryClientRecordRepository: ClientRecordRepository {
-    // None of the tables is private: the catalog, forms, booking-setup and wipe parts of the contract live in the
-    // `InMemoryClientRecordRepository+<Part>.swift` extensions.
+    // None of the tables is private: the catalog, forms, booking-setup, wipe, avatar-photo and custom-form parts of
+    // the contract live in the `InMemoryClientRecordRepository+<Part>.swift` extensions.
     var clientsByID: [UUID: Client] = [:]
     var appointmentsByID: [UUID: Appointment] = [:]
     var servicesByID: [UUID: Service] = [:]
@@ -25,6 +25,10 @@ actor InMemoryClientRecordRepository: ClientRecordRepository {
     var checkinsByID: [UUID: ClientCheckin] = [:]
     var photosByID: [UUID: Photo] = [:]
     var photoDataByID: [UUID: PhotoData] = [:]
+    var avatarPhotosByOwner: [UUID: AvatarPhoto] = [:]
+    var avatarDataByOwner: [UUID: PhotoData] = [:]
+    /// The kept original of each owner's photo (PHOTO-2) and its bytes.
+    var avatarOriginalsByOwner: [UUID: (entry: AvatarOriginalItem, image: Data)] = [:]
     var healthFormsByID: [UUID: HealthForm] = [:]
     var consentsByID: [UUID: ConsentRecord] = [:]
     var plansByID: [UUID: SessionPlan] = [:]
@@ -34,10 +38,11 @@ actor InMemoryClientRecordRepository: ClientRecordRepository {
     var storedTemplate: RecordTemplate?
     var healthFormTemplatesByVersion: [Int: HealthFormTemplate] = [:]
     var patchTestsByID: [UUID: PatchTest] = [:]
+    var customFormsByID: [UUID: CustomForm] = [:]
     let clock: @Sendable () -> Date
     var bookingSetupMemory = BookingSetupMemory()
-    // Not private: the time blocks live in `InMemoryClientRecordRepository+TimeBlocks.swift`.
     var timeBlocksByID: [UUID: TimeBlock] = [:]
+    var formLinkMemory = FormLinkMemory()
     let changes = VaultChangeBroadcaster()
 
     init(clock: @escaping @Sendable () -> Date = { Date() }) {
@@ -84,6 +89,10 @@ actor InMemoryClientRecordRepository: ClientRecordRepository {
         patchTestsByID = patchTestsByID.filter { $0.value.clientID != id }
         plansByID = plansByID.filter { $0.value.clientID != id }
         bookingSetupMemory.messageLogsByID = bookingSetupMemory.messageLogsByID.filter { $0.value.clientID != id }
+        avatarPhotosByOwner[id] = nil
+        avatarDataByOwner[id] = nil
+        avatarOriginalsByOwner[id] = nil
+        formLinkMemory.removeClient(id)
         clientsByID[id] = nil
         // The registration-ledger entry stays (D42).
         changes.notify()
@@ -368,6 +377,8 @@ extension InMemoryClientRecordRepository {
         healthFormsByID = reassigned(healthFormsByID, from: mergedID, to: keptID, owner: \.clientID)
         consentsByID = reassigned(consentsByID, from: mergedID, to: keptID, owner: \.clientID)
         plansByID = reassigned(plansByID, from: mergedID, to: keptID, owner: \.clientID)
+        mergeAvatarPhotos(keeping: keptID, merging: mergedID)
+        formLinkMemory.moveClient(from: mergedID, to: keptID)
         clientsByID[keptID] = combined
         clientsByID[mergedID] = nil
         // Neither ledger entry is touched (D42).

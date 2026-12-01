@@ -5,45 +5,20 @@
 
 import SwiftUI
 
-/// One answer of the health form: the question on one side, the answer on the other. At accessibility sizes the two
-/// stack, so a long choice never squeezes the question. One element for VoiceOver ("Allergies, Fragrance").
+/// One answer of the health form on the shared label · value row (`LabeledValueRow`, D139a): the question and the
+/// answer side by side only while both fit whole, so a long answer never squeezes the question. One element for
+/// VoiceOver ("Allergies, Fragrance").
 struct HealthAnswerRow: View {
     let name: String
     let value: String
     var isAnswered = true
     let identifier: String
-    @Environment(\.dynamicTypeSize) private var typeSize
-
     var body: some View {
-        Group {
-            if typeSize.isAccessibilitySize {
-                VStack(alignment: .leading, spacing: Spacing.xxs) {
-                    label
-                    answer
-                }
-            } else {
-                HStack(alignment: .firstTextBaseline, spacing: Spacing.md) {
-                    label
-                    Spacer(minLength: Spacing.md)
-                    answer.multilineTextAlignment(.trailing)
-                }
-            }
+        LabeledValueRow(label: Text(verbatim: name)) {
+            // An unanswered question says so in the quieter ink.
+            Text(verbatim: value).foregroundStyle(isAnswered ? Palette.ink : Palette.ink2)
         }
-        .padding(.horizontal, Spacing.md)
-        .padding(.vertical, Spacing.row)
-        .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
-        .accessibilityElement(children: .combine)
         .accessibilityIdentifier(identifier)
-    }
-
-    private var label: some View {
-        Text(verbatim: name).font(Typography.body).foregroundStyle(Palette.ink2)
-    }
-
-    private var answer: some View {
-        Text(verbatim: value)
-            .font(isAnswered ? Typography.bodyStrong : Typography.body)
-            .foregroundStyle(isAnswered ? Palette.ink : Palette.ink2)
     }
 }
 

@@ -7,19 +7,10 @@ import Foundation
 
 /// The words of each `SchedulingWarning`. Neutral wording: no "she" for the client, so the sentences need no
 /// agreement in the languages that would require one. Names go through `BidiIsolate`, times through `Formatters`.
+/// How much each one weighs (card or status line) is `SchedulingWarningNotices`'s (D125).
 struct SchedulingWarningText {
-    enum Tone: Equatable, Sendable {
-        /// A clinical or safety matter: coral.
-        case safety
-        /// The time does not fit her usual rules: amber.
-        case warning
-        /// Worth knowing: sage.
-        case info
-    }
-
     struct Entry: Equatable, Identifiable {
         let warning: SchedulingWarning
-        let tone: Tone
         let title: LocalizedStringResource
         let message: LocalizedStringResource?
         /// For the accessibility identifier: `<screen>.warning.<key>`.
@@ -49,45 +40,45 @@ struct SchedulingWarningText {
     private func timeEntry(_ warning: SchedulingWarning) -> Entry? {
         switch warning {
         case .inThePast:
-            return entry(warning, .warning, "inThePast",
+            return entry(warning, "inThePast",
                          LocalizedStringResource("scheduling.warning.inThePast.title",
                                                  defaultValue: "This time has already passed."),
                          LocalizedStringResource("scheduling.warning.inThePast.message",
                                                  defaultValue: "You can still book it, for example a past visit."))
         case .overlap(let id):
-            return entry(warning, .warning, "overlap", overlapTitle(id),
+            return entry(warning, "overlap", overlapTitle(id),
                          LocalizedStringResource("scheduling.warning.overlap.message",
                                                  defaultValue: "Two appointments would be at the same time."))
         case .blocked:
-            return entry(warning, .warning, "blocked",
+            return entry(warning, "blocked",
                          LocalizedStringResource("scheduling.warning.blocked.title",
                                                  defaultValue: "This time is blocked."),
                          LocalizedStringResource("scheduling.warning.blocked.message",
                                                  defaultValue: "You closed it in your calendar."))
         case .dayOff:
-            return entry(warning, .warning, "dayOff",
+            return entry(warning, "dayOff",
                          LocalizedStringResource("scheduling.warning.dayOff.title",
                                                  defaultValue: "This day is closed."),
                          LocalizedStringResource("scheduling.warning.dayOff.message",
                                                  defaultValue: "It is one of your days off."))
         case .closedDay:
-            return entry(warning, .warning, "closedDay",
+            return entry(warning, "closedDay",
                          LocalizedStringResource("scheduling.warning.closedDay.title",
                                                  defaultValue: "You do not work this day."),
                          LocalizedStringResource("scheduling.warning.closedDay.message",
                                                  defaultValue: "It is outside your weekly hours."))
         case .outsideHours(let kind):
-            return entry(warning, .warning, "outsideHours", outsideTitle(kind),
+            return entry(warning, "outsideHours", outsideTitle(kind),
                          LocalizedStringResource("scheduling.warning.outside.message",
                                                  defaultValue: "It is outside your working hours."))
         case .insideBreak(let label):
-            return entry(warning, .warning, "break",
+            return entry(warning, "break",
                          LocalizedStringResource("scheduling.warning.break.title",
                                                  defaultValue: "It runs into \(BidiIsolate.wrap(label))."),
                          LocalizedStringResource("scheduling.warning.break.message",
                                                  defaultValue: "That time is one of your breaks."))
         case .buffer(let minutes, _):
-            return entry(warning, .warning, "buffer",
+            return entry(warning, "buffer",
                          LocalizedStringResource("scheduling.warning.buffer.title",
                                                  defaultValue: "Tight with the appointment next to it."),
                          LocalizedStringResource(
@@ -127,35 +118,35 @@ struct SchedulingWarningText {
         let service = BidiIsolate.wrap(serviceName)
         switch warning {
         case .missingPatchTest(let hours):
-            return entry(warning, .safety, "patchTest",
+            return entry(warning, "patchTest",
                          LocalizedStringResource("scheduling.warning.patchTest.title",
                                                  defaultValue: "No patch test on record for \(client)."),
                          LocalizedStringResource(
                              "scheduling.warning.patchTest.message",
                              defaultValue: "\(service) asks for one at least \(formatters.hours(hours)) before."))
         case .patchTestReaction:
-            return entry(warning, .safety, "patchTestReaction",
+            return entry(warning, "patchTestReaction",
                          LocalizedStringResource(
                              "scheduling.warning.patchReaction.title",
                              defaultValue: "You noted a reaction on the latest patch test of \(client)."),
                          LocalizedStringResource("scheduling.warning.patchReaction.message",
                                                  defaultValue: "Your note is in Health and consents."))
         case .contraindicated(let matches):
-            return entry(warning, .safety, "contraindication",
+            return entry(warning, "contraindication",
                          LocalizedStringResource("scheduling.warning.contraindication.title",
                                                  defaultValue: "The health form mentions something you flagged."),
                          LocalizedStringResource(
                              "scheduling.warning.contraindication.message",
                              defaultValue: "On the form: \(matchNames(matches)). Flagged for \(service)."))
         case .noHealthForm:
-            return entry(warning, .info, "noHealthForm",
+            return entry(warning, "noHealthForm",
                          LocalizedStringResource("scheduling.warning.noForm.title",
                                                  defaultValue: "No health form on record for \(client)."),
                          LocalizedStringResource(
                              "scheduling.warning.noForm.message",
                              defaultValue: "Nothing to compare with what you flagged for \(service)."))
         default:
-            return entry(warning, .info, "cancelsOften",
+            return entry(warning, "cancelsOften",
                          LocalizedStringResource("scheduling.warning.cancelsOften.title",
                                                  defaultValue: "\(client) cancels or misses appointments often."),
                          LocalizedStringResource("scheduling.warning.cancelsOften.message",
@@ -166,10 +157,10 @@ struct SchedulingWarningText {
     // MARK: - Private
 
     private func entry(
-        _ warning: SchedulingWarning, _ tone: Tone, _ key: String, _ title: LocalizedStringResource,
+        _ warning: SchedulingWarning, _ key: String, _ title: LocalizedStringResource,
         _ message: LocalizedStringResource?
     ) -> Entry {
-        Entry(warning: warning, tone: tone, title: title, message: message, key: key)
+        Entry(warning: warning, title: title, message: message, key: key)
     }
 
     /// "Pregnancy, Allergies: Latex": the question (and choice) each matched token names, in the form's language.

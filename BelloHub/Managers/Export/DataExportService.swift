@@ -57,7 +57,7 @@ final class DataExportService {
         } catch {
             errorMessage = String(interface: LocalizedStringResource(
                 "export.error",
-                defaultValue: "We could not prepare the export. Check that your iPhone has space and try again."
+                defaultValue: "Couldn't prepare the export. Check your iPhone's storage and try again."
             ))
             return nil
         }
@@ -122,6 +122,14 @@ final class DataExportService {
             guard includesPhotos else { continue }
             for photo in try await repository.photos(for: client.id) {
                 snapshot.photos.append((photo, try await repository.photoData(id: photo.id)))
+            }
+        }
+        guard includesPhotos else { return snapshot }
+        for photo in try await repository.allAvatarPhotos() {
+            guard let data = try await repository.avatarPhotoData(ownerID: photo.ownerID) else { continue }
+            snapshot.avatarPhotos.append((photo, data))
+            if let original = try await repository.avatarPhotoOriginal(ownerID: photo.ownerID) {
+                snapshot.avatarOriginals[photo.ownerID] = original.image
             }
         }
         return snapshot

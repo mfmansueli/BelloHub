@@ -9,6 +9,7 @@ import SwiftUI
 /// count of words typed, the parse error by position, and Restore.
 struct RestoreKeySheet: View {
     @State private var viewModel: RestoreKeyViewModel
+    @FocusState private var isEditorFocused: Bool
     let onRestored: () -> Void
 
     @Environment(\.dismiss) private var dismiss
@@ -23,7 +24,7 @@ struct RestoreKeySheet: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: Spacing.lg) {
-                    Text("restoreKey.subtitle").font(Typography.body).foregroundStyle(Palette.ink2)
+                    ScreenIntro("restoreKey.subtitle")
                     editor
                     if let issue = viewModel.issue {
                         ErrorNotice(message: issueText(issue)).accessibilityIdentifier("restoreKey.error")
@@ -41,7 +42,7 @@ struct RestoreKeySheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button { dismiss() } label: { Text("common.cancel") }
+                    Button(role: .cancel) { dismiss() }
                         .accessibilityIdentifier("restoreKey.cancelButton")
                         .keyboardShortcut(.cancelAction)
                 }
@@ -50,7 +51,6 @@ struct RestoreKeySheet: View {
                 if restored { onRestored() }
             }
         }
-        .presentationBackground(Palette.bg)
     }
 
     private var editor: some View {
@@ -62,9 +62,8 @@ struct RestoreKeySheet: View {
                 .frame(minHeight: 120)
                 .padding(Spacing.sm)
                 .background(Palette.sunken, in: RoundedRectangle(cornerRadius: Radius.input, style: .continuous))
-                .overlay(
-                    RoundedRectangle(cornerRadius: Radius.input, style: .continuous).stroke(Palette.fieldBorder)
-                )
+                .fieldBorder(focused: isEditorFocused)
+                .focused($isEditorFocused)
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
                 .privacySensitive()

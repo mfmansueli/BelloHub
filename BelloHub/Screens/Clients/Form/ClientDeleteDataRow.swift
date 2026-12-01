@@ -32,8 +32,9 @@ struct ClientDeleteDataRow: View {
             icon: .trash, title: "clientEdit.deleteData.title", subtitle: Text("clientEdit.deleteData.subtitle"),
             tone: .coral, showsChevron: false, identifier: identifier, action: ask
         )
-        .disabled(deletion.isDeleting)
-        .confirmationDialog(dialogTitle, isPresented: $confirms, titleVisibility: .visible) {
+        // Everything of hers leaves the vault (photos included) before the toast: the row works until then.
+        .buttonLoading(deletion.isDeleting)
+        .anchoredConfirmation(dialogTitle, isPresented: $confirms) {
             Button(role: .destructive, action: delete) { Text("clientEdit.deleteData.confirm") }
                 .accessibilityIdentifier("clientEdit.deleteDataConfirmButton")
             Button(role: .cancel) {} label: { Text("common.cancel") }

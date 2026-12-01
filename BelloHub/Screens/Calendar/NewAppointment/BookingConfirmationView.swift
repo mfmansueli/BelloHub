@@ -59,7 +59,7 @@ struct BookingConfirmationView: View {
         VStack(alignment: .leading, spacing: 0) {
             // Client
             HStack(spacing: Spacing.row) {
-                Avatar(name: client.name, id: client.id.uuidString, size: 44)
+                PhotoAvatar(name: client.name, ownerID: client.id, size: 44)
                 VStack(alignment: .leading, spacing: Spacing.xxs) {
                     Text(verbatim: client.name)
                         .font(Typography.subtitle).foregroundStyle(Palette.ink)
@@ -96,12 +96,8 @@ struct BookingConfirmationView: View {
                 Divider().overlay(Palette.hairline)
                 VStack(alignment: .leading, spacing: Spacing.xs) {
                     ForEach(addOns, id: \.id) { addOn in
-                        HStack(spacing: Spacing.sm) {
-                            Text("+ \(addOn.name)")
-                                .font(Typography.body).foregroundStyle(Palette.ink)
-                            Spacer(minLength: Spacing.sm)
+                        LabeledValueRow(label: Text("+ \(addOn.name)"), placement: .inset) {
                             Text(verbatim: formatters.minutes(addOn.minutes))
-                                .font(Typography.meta).foregroundStyle(Palette.ink2)
                         }
                     }
                 }
@@ -160,15 +156,17 @@ struct BookingConfirmationView: View {
 
     // MARK: - Booking page
 
-    /// "Appointment booked" is true on her calendar; the line says when the booking page does not have it yet.
+    /// "Appointment booked" is true on her calendar; the line says when the booking page does not have it yet. D125:
+    /// waiting resolves by itself (a clock line); a refusal is a line in the failure tone, since this screen has no
+    /// retry of its own (the appointment has it).
     @ViewBuilder
     private var pageRegistrationNotice: some View {
         switch pageRegistration {
         case .waiting?:
-            InlineNotice(style: .warning, title: "newAppointment.booked.pageWaiting")
+            StatusLine(text: Text("newAppointment.booked.pageWaiting"), icon: .clock)
                 .accessibilityIdentifier("newAppointment.booked.pageWaiting")
         case .failed?:
-            InlineNotice(style: .warning, title: "newAppointment.booked.pageFailed")
+            StatusLine(text: Text("newAppointment.booked.pageFailed"), icon: .alert, tone: .attention)
                 .accessibilityIdentifier("newAppointment.booked.pageFailed")
         case nil:
             EmptyView()
@@ -191,7 +189,8 @@ struct BookingConfirmationView: View {
                 .accessibilityIdentifier("newAppointment.booked.messagePreview")
             VStack(spacing: Spacing.sm) {
                 if client.phoneE164 != nil {
-                    HStack(spacing: Spacing.sm) {
+                    // Side by side only while both labels fit whole; otherwise one under the other (ROW-1).
+                    FittingRow(spacing: Spacing.sm, fillsWidth: true) {
                         Button(action: onSendWhatsApp) {
                             Label {
                                 Text(

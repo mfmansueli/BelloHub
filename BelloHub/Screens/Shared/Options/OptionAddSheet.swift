@@ -5,9 +5,10 @@
 
 import SwiftUI
 
-/// "+ Add" for a list of descriptive options (a technique, a product, a preference, a choice of her own field), opened
-/// as a small sheet so she never leaves the visit. As she types, the options she already has are suggested; tapping
-/// one uses it. A new name is created and selected at once, used only this time or saved to reuse, as she chooses.
+/// "+ New option" for a list of descriptive options (a technique, a product, a preference, a choice of her own field),
+/// opened as a small sheet so she never leaves the visit (the kit's New option sheet, D126). As she types, the options
+/// she already has are suggested; tapping one uses it. "Add" uses the new name at once, kept for next time in her saved
+/// answers unless she turns "Keep for next time" off.
 /// The same name with other spaces or letter case is the existing option, never a second one (`OptionNameRules`).
 struct OptionAddSheet: View {
     let title: Text
@@ -25,62 +26,58 @@ struct OptionAddSheet: View {
     @Environment(\.locale) private var locale
 
     var body: some View {
-        NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: Spacing.md) {
-                    // The field's name can be long in any language: it wraps here instead of being cut in the bar.
-                    title
-                        .font(Typography.section)
-                        .foregroundStyle(Palette.ink)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .accessibilityAddTraits(.isHeader)
-                    field
-                    suggestions
-                    if let created = newName { createRow(created) }
-                    if canSave, newName != nil { scope }
-                }
-                .padding(.horizontal, Spacing.gutter)
-                .padding(.vertical, Spacing.md)
+        // The kit's sheet (D126): ✕ and "New option" at the top, the list's name over the field, one "Add" at the
+        // bottom.
+        ScrollView {
+            VStack(alignment: .leading, spacing: Spacing.md) {
+                field
+                suggestions
+                if canSave, newName != nil { keep }
             }
-            .background(Palette.bg)
-            .navigationTitle(Text("optionAdd.chip"))
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button { dismiss() } label: { Text("common.cancel") }
-                        .accessibilityIdentifier("optionAdd.cancel")
-                        .keyboardShortcut(.cancelAction)
-                }
-                ToolbarItem(placement: .confirmationAction) {
-                    Button(action: confirm) { Text("optionAdd.add") }
-                        .disabled(!OptionNameRules.isValid(text))
-                        .accessibilityIdentifier("optionAdd.confirm")
-                        .keyboardShortcut(.defaultAction)
-                }
-            }
-            .onAppear { isFocused = true }
+            .padding(.horizontal, Spacing.gutter)
+            .padding(.vertical, Spacing.md)
         }
-        .presentationDetents([.medium, .large])
-        .presentationBackground(Palette.bg)
+        .scrollDismissesKeyboard(.interactively)
+        .safeAreaInset(edge: .top, spacing: 0) {
+            SheetHeader(title: "optionAdd.chip", closeLabel: "common.cancel", closeIdentifier: "optionAdd.cancel") {
+                dismiss()
+            }
+            .padding(.bottom, Spacing.sm)
+            .background(Palette.bg)
+        }
+        .sheetPrimaryAction(
+            Text("optionAdd.add"), identifier: "optionAdd.confirm", isEnabled: OptionNameRules.isValid(text),
+            action: confirm
+        )
+        .background(Palette.bg)
+        .fitsSheetToContent()
+        .onAppear { isFocused = true }
     }
 
     // MARK: - Parts
 
+    /// The list's name labels the field; it can be long in any language, so it wraps.
     private var field: some View {
-        TextField(text: $text, prompt: Text.prompt("optionAdd.prompt")) { title }
-            .font(Typography.body)
-            .foregroundStyle(Palette.ink)
-            .focused($isFocused)
-            .submitLabel(.done)
-            .onSubmit(confirm)
-            .padding(.horizontal, Spacing.md)
-            .frame(minHeight: 52)
-            .background(Palette.sunken, in: RoundedRectangle(cornerRadius: Radius.input, style: .continuous))
-            .overlay {
-                RoundedRectangle(cornerRadius: Radius.input, style: .continuous)
-                    .strokeBorder(isFocused ? Palette.roseText : Palette.fieldBorder, lineWidth: isFocused ? 3 : 1.5)
-            }
-            .accessibilityIdentifier("optionAdd.field")
+        VStack(alignment: .leading, spacing: Spacing.sm) {
+            title
+                .font(Typography.metaStrong)
+                .foregroundStyle(Palette.ink2)
+                .fixedSize(horizontal: false, vertical: true)
+            TextField(text: $text, prompt: Text.prompt("optionAdd.prompt")) { title }
+                .font(Typography.body)
+                .foregroundStyle(Palette.ink)
+                .focused($isFocused)
+                .submitLabel(.done)
+                .onSubmit(confirm)
+                .padding(.horizontal, Spacing.md)
+                .frame(minHeight: 52)
+                .background(Palette.sunken, in: RoundedRectangle(cornerRadius: Radius.input, style: .continuous))
+                .fieldBorder(
+                    focused: isFocused, error: false,
+                    in: RoundedRectangle(cornerRadius: Radius.input, style: .continuous)
+                )
+                .accessibilityIdentifier("optionAdd.field")
+        }
     }
 
     @ViewBuilder
@@ -97,30 +94,14 @@ struct OptionAddSheet: View {
         }
     }
 
-    private func createRow(_ name: String) -> some View {
-        Button(action: confirm) {
-            Label {
-                Text(LocalizedStringResource("optionAdd.create", defaultValue: "Create “\(name)”")
-                    .localized(in: locale))
-            } icon: {
-                Image(icon: .plus)
-            }
-            .font(Typography.bodyStrong)
-            .foregroundStyle(Palette.roseText)
-            .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)
-        }
-        .accessibilityIdentifier("optionAdd.create")
-    }
-
-    private var scope: some View {
-        Picker(selection: $saveForReuse) {
-            Text("optionAdd.scope.once").tag(false)
-            Text("optionAdd.scope.save").tag(true)
-        } label: {
-            Text("optionAdd.scope")
-        }
-        .pickerStyle(.segmented)
-        .accessibilityIdentifier("optionAdd.scope")
+    /// "Keep for next time · Stays in Saved answers", on by default.
+    private var keep: some View {
+        ToggleRow(
+            title: LocalizedStringResource("optionAdd.keep").resolved(in: locale),
+            subtitle: LocalizedStringResource("optionAdd.keep.detail").resolved(in: locale),
+            isOn: $saveForReuse, identifier: "optionAdd.keepSwitch"
+        )
+        .belloCard()
     }
 
     // MARK: - Actions

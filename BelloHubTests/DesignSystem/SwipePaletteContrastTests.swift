@@ -13,7 +13,7 @@ struct SwipePaletteContrastTests {
     /// The system's white title and icon on every swipe fill the app uses.
     static let pairs: [ContrastPair] = [
         ("primary", SwipePalette.primary), ("positive", SwipePalette.positive), ("calm", SwipePalette.calm),
-        ("neutral", SwipePalette.neutral)
+        ("neutral", SwipePalette.neutral), ("destructive", SwipePalette.destructive)
     ].map { ContrastPair(name: "white on \($0.0)", foreground: SwipePalette.label, background: $0.1, minimum: 4.5) }
 
     @Test("White reaches 4.5:1 on every swipe fill in every appearance", arguments: Appearance.all)

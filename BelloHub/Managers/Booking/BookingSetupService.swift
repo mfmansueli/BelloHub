@@ -71,7 +71,7 @@ final class BookingSetupService {
             availability = storedAvailability
             isStarterAvailability = false
         } else {
-            availability = .starter(timeZoneID: timeZoneID)
+            availability = .starter(timeZoneID: timeZoneID, mode: storedSetup?.workplaceMode)
             isStarterAvailability = true
         }
         setup = storedSetup ?? .starter(now: now())
@@ -124,6 +124,12 @@ final class BookingSetupService {
         try await queued {
             try await repository.save(updated)
             self.setup = (try? await repository.bookingSetup()) ?? updated
+            // The suggested week follows where she sees clients (the trip between home visits) and stays a suggestion.
+            if self.isStarterAvailability {
+                self.availability = .starter(
+                    timeZoneID: self.availability.timeZoneID, mode: self.setup.workplaceMode
+                )
+            }
         }
     }
 

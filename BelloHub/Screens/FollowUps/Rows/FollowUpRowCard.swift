@@ -26,14 +26,14 @@ struct FollowUpRowCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.md) {
             HStack(spacing: Spacing.row) {
-                Avatar(name: row.client.name, id: row.client.id.uuidString, size: 44)
+                PhotoAvatar(name: row.client.name, ownerID: row.client.id, size: 44)
                 Text(verbatim: row.client.name).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .accessibilityAddTraits(.isHeader)
             }
             ForEach(Array(row.items.enumerated()), id: \.element.id) { index, item in
                 if index > 0 { Divider().overlay(Palette.hairline) }
-                itemView(item, isMain: index == 0)
+                itemView(item)
             }
         }
         .padding(Spacing.md)
@@ -45,7 +45,7 @@ struct FollowUpRowCard: View {
 
     // MARK: - One reason
 
-    private func itemView(_ item: FollowUpItem, isMain: Bool) -> some View {
+    private func itemView(_ item: FollowUpItem) -> some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
             Text(spoken: text.why(item.reason), locale: formatters.locale)
                 .font(Typography.meta).foregroundStyle(Palette.ink)
@@ -60,29 +60,30 @@ struct FollowUpRowCard: View {
             }
             if isSetAside {
                 Button { onRestore(item) } label: { Text("followUpQueue.action.restore") }
-                    .buttonStyle(.belloChip(selected: false))
+                    .buttonStyle(.belloSecondary)
                     .accessibilityIdentifier("followUps.restore.\(item.occurrence)")
             } else {
-                actions(item, isMain: isMain)
+                actions(item)
             }
         }
     }
 
-    private func actions(_ item: FollowUpItem, isMain: Bool) -> some View {
+    /// Actions are buttons, never chips (D108 rule 7): chips are choices.
+    private func actions(_ item: FollowUpItem) -> some View {
         FittingRow {
             if let action = FollowUpAction.primary(for: item) {
                 Button { onAction(action) } label: { Text(FollowUpAction.title(for: item.kind)) }
-                    .buttonStyle(isMain ? .belloSecondary : .belloChip(selected: false))
+                    .buttonStyle(.belloSecondary)
                     .accessibilityIdentifier("followUps.action.\(item.occurrence)")
             }
             if FollowUpAction.offersMarkSent(item) {
                 Button { onMarkSent(item) } label: { Text("followUpQueue.action.sent") }
-                    .buttonStyle(.belloChip(selected: false))
+                    .buttonStyle(.belloSecondary)
                     .accessibilityIdentifier("followUps.sent.\(item.occurrence)")
             }
             if FollowUpAction.offersBooking(item) {
                 Button { onBook(item) } label: { Text("followUpQueue.action.book") }
-                    .buttonStyle(.belloChip(selected: false))
+                    .buttonStyle(.belloSecondary)
                     .accessibilityIdentifier("followUps.book.\(item.occurrence)")
             }
             menu(item)

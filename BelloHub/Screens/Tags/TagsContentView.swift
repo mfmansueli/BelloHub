@@ -13,6 +13,7 @@ struct TagsContentView: View {
     @State private var viewModel: TagsViewModel
     @State private var editor: TagEditorMode?
     @State private var pendingDeletion: Tag?
+    @Environment(\.locale) private var locale
 
     init(profile: ProfileService, clients: (any ClientRepository)?, toasts: ToastService? = nil) {
         _viewModel = State(initialValue: TagsViewModel(profile: profile, clients: clients, toasts: toasts))
@@ -22,13 +23,13 @@ struct TagsContentView: View {
         content
             .background(Palette.bg)
             .navigationTitle(Text("tags.title"))
-            .navigationBarTitleDisplayMode(.large)
+            .navigationBarTitleDisplayMode(.inline)
             .task { await viewModel.loadAsync() }
-            .sheet(item: $editor) { mode in
+            .belloSheet(item: $editor) { mode in
                 TagEditorSheet(mode: mode, viewModel: viewModel)
             }
             .tagDeletionDialog(
-                $pendingDeletion, clientCount: viewModel.clientCount(for:),
+                $pendingDeletion, anchor: .row, clientCount: viewModel.clientCount(for:),
                 onConfirm: { tag in Task { await viewModel.delete(tag) } }
             )
     }
@@ -37,13 +38,44 @@ struct TagsContentView: View {
     private var content: some View {
         if viewModel.showsEmptyState {
             EmptyState(
-                icon: .tag, title: "tags.empty.title", message: "tags.empty.message", actionTitle: "tags.new",
-                action: { editor = .add }
+                icon: .tag, title: "tags.empty.title", message: "tags.empty.message",
+                actions: [.primary(Text("tags.new"), id: "tags.empty.addButton") { editor = .add }]
             )
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
             .accessibilityIdentifier("tags.empty")
+            .centeredOnScreen()
         } else {
             list
+        }
+    }
+
+    // MARK: - Notices
+
+    /// A problem the list shows; loading comes first, since without it the list is not what she has.
+    private enum Notice: Identifiable {
+        case load(String)
+        case save(String)
+
+        var id: String {
+            switch self {
+            case .load: "load"
+            case .save: "save"
+            }
+        }
+    }
+
+    private var notices: [Notice] {
+        [viewModel.errorMessage.map(Notice.load), viewModel.saveErrorMessage.map(Notice.save)].compactMap { $0 }
+    }
+
+    @ViewBuilder
+    private func notice(_ notice: Notice) -> some View {
+        switch notice {
+        case .load(let message):
+            ErrorNotice(message: message, actionTitle: "tags.retry", action: viewModel.load)
+                .accessibilityIdentifier("tags.error")
+        case .save(let message):
+            ErrorNotice(message: message, actionTitle: "tags.dismiss", action: viewModel.dismissSaveError)
+                .accessibilityIdentifier("tags.saveError")
         }
     }
 
@@ -52,25 +84,14 @@ struct TagsContentView: View {
     private var list: some View {
         List {
             Section {
-                Text("tags.subtitle")
-                    .font(Typography.body).foregroundStyle(Palette.ink2)
-                    .listRowBackground(Color.clear)
-                    .listRowSeparator(.hidden)
-                    // A little inset: at none the first letter of a wrapped line is clipped by the list's edge.
-                    .listRowInsets(EdgeInsets(top: 0, leading: Spacing.sm, bottom: Spacing.sm, trailing: Spacing.sm))
+                EmptyView()
+            } footer: {
+                ScreenIntro("tags.intro").accessibilityIdentifier("tags.intro")
             }
-            if let message = viewModel.errorMessage {
+            if !notices.isEmpty {
                 Section {
-                    ErrorNotice(message: message, actionTitle: "tags.retry", action: viewModel.load)
-                        .accessibilityIdentifier("tags.error")
-                        .listRowBackground(Color.clear)
-                        .listRowInsets(EdgeInsets())
-                }
-            }
-            if let message = viewModel.saveErrorMessage {
-                Section {
-                    ErrorNotice(message: message, actionTitle: "tags.dismiss", action: viewModel.dismissSaveError)
-                        .accessibilityIdentifier("tags.saveError")
+                    // One problem at a time (D126): what blocks the list first, the rest behind "2 notices".
+                    NoticeStack(notices: notices, identifier: "tags.notices") { notice($0) }
                         .listRowBackground(Color.clear)
                         .listRowInsets(EdgeInsets())
                 }
@@ -99,6 +120,11 @@ struct TagsContentView: View {
         EdgeInsets(top: 0, leading: Spacing.md, bottom: 0, trailing: Spacing.md)
     }
 
+    /// "2 clientes", in her client term.
+    private func countText(for tag: Tag) -> String? {
+        viewModel.clientCount(for: tag).map { viewModel.clientTerm.countText($0, in: locale) }
+    }
+
     private var tagsSection: some View {
         Section {
             if viewModel.showsSkeleton {
@@ -106,19 +132,27 @@ struct TagsContentView: View {
             }
             ForEach(Array(viewModel.tags.enumerated()), id: \.element.id) { index, tag in
                 Button { editor = .edit(tag) } label: {
-                    TagRow(tag: tag, clientCount: viewModel.clientCount(for: tag))
+                    TagRow(tag: tag, countText: countText(for: tag))
                 }
                 .buttonStyle(.plain)
                 .listRowBackground(Palette.surface)
                 .listRowInsets(rowInsets)
+                // Its own Delete swipe, on the readable red (`SwipePalette.destructive`); the system one took the tab
+                // tint. `onDelete` below still serves the edit-mode minus.
+                .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+                    SwipeDeleteButton(
+                        title: Text("tags.editor.delete"), identifier: "tags.deleteAction.\(tag.id.uuidString)"
+                    ) { pendingDeletion = tag }
+                }
                 // Delete (the swipe's twin, asked first) and Move up / down in the long-press menu (AX-M).
                 .reorderActions(
                     index: index, count: viewModel.tags.count, move: { viewModel.move(from: $0, to: $1) },
                     rowActions: {
-                        Button(role: .destructive) { pendingDeletion = tag } label: { Text("tags.editor.delete") }
+                        SwipeDeleteButton(title: Text("tags.editor.delete"), place: .menu) { pendingDeletion = tag }
                     }
                 )
                 .accessibilityIdentifier("tags.row.\(tag.id.uuidString)")
+                .confirmationRow(tag.id)
                 .accessibilityHint(Text("tags.row.hint"))
             }
             .onMove { source, destination in viewModel.move(from: source, to: destination) }
@@ -134,10 +168,7 @@ struct TagsContentView: View {
             .listRowInsets(rowInsets)
             .accessibilityIdentifier("tags.newButton")
         } header: {
-            Text("tags.section.yours")
-                .font(Typography.section).foregroundStyle(Palette.ink)
-                .textCase(nil)
-                .accessibilityAddTraits(.isHeader)
+            SectionHeader("tags.section.yours", placement: .inline)
         }
     }
 }

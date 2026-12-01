@@ -29,8 +29,8 @@ final class CalendarUITests: XCTestCase {
         XCTAssertTrue(app.element("newAppointment.confirmButton").waitToExist(timeout: 5))
 
         // Choose the first client and the first service, then book. A time that already passed only warns.
-        app.tapButton("newAppointment.client.0")
-        app.tapButton("newAppointment.service.0")
+        app.choose("newAppointment.client.0", from: "newAppointment.clientRow")
+        app.choose("newAppointment.service.0", from: "newAppointment.serviceRow")
         let confirm = app.buttons["newAppointment.confirmButton"]
         confirm.tap()
 
@@ -47,9 +47,9 @@ final class CalendarUITests: XCTestCase {
         XCTAssertTrue(visit.waitToExist(timeout: 5), "the booked appointment is not in the calendar")
         let bookedLabel = visit.label
         XCTAssertFalse(bookedLabel.isEmpty, "the appointment has no spoken description")
-        // CP-04: today has a visit now, so the empty-day line gives way to the free-hour hint.
-        XCTAssertTrue(app.element("calendar.day.freeHourHint").waitToExist(timeout: 5), "no free-hour hint")
-        XCTAssertFalse(app.element("calendar.day.empty").exists)
+        // D118: today has a visit now, so the free day's card gives way and the line under the strip counts it.
+        XCTAssertTrue(app.element("calendar.summary").waitToExist(timeout: 5), "no line under the strip")
+        XCTAssertFalse(app.element("calendar.linkCard").exists, "the free day's card stayed on a booked day")
 
         // Move it from its menu: pick the last free time offered.
         app.chooseVisitMenuItem("calendar.visit.menu.reschedule", englishLabel: "Reschedule", on: visit)
@@ -67,26 +67,137 @@ final class CalendarUITests: XCTestCase {
         // It is still in her calendar: today if the new time is today, otherwise the next day.
         XCTAssertTrue(app.element("calendar.modePicker").waitToExist(timeout: 5))
         if !app.calendarVisits.firstMatch.waitToExist(timeout: 3) {
-            app.tapButton("calendar.nextButton")
+            app.swipeCalendar(forward: true)
         }
         XCTAssertTrue(app.calendarVisits.firstMatch.waitToExist(timeout: 5), "the moved appointment is gone")
         XCTAssertEqual(app.calendarVisits.count, 1)
     }
 
+    /// D118: an empty working day opens with the card that sends her link in view (Open Booking page while her page
+    /// is not online) and its free time as a dashed block; a tap on the block opens New appointment on that day at a
+    /// time she can book. A day off opens with the day-off view, not an empty grid, and Book anyway opens New
+    /// appointment too.
+    func testAnEmptyDayOffersItsLinkAndFreeTimeAndADayOffBooksAnyway() {
+        let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
+        XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 10))
+        app.openCalendarTab()
+
+        // The next working day after today: all of it is ahead, whatever time the test runs.
+        let working = SeedWorkingDays.next(working: true)
+        for _ in 0..<working.offset { app.swipeCalendar(forward: true) }
+        XCTAssertTrue(app.waitForSelectedStripDay(working.date), "the pager did not reach the next working day")
+        let card = app.element("calendar.linkCard")
+        XCTAssertTrue(card.waitToExist(timeout: 5), "no card on an empty working day")
+        XCTAssertTrue(app.buttons["calendar.linkCard.send"].exists || app.buttons["calendar.linkCard.open"].exists)
+        assertInView(card, in: app)
+        XCTAssertTrue(app.element("calendar.summary").label.isEmpty == false, "no line under the strip")
+        let free = app.element("calendar.free.0")
+        XCTAssertTrue(free.waitToExist(timeout: 5), "no free block on an empty working day")
+        free.tap()
+        XCTAssertTrue(app.element("newAppointment.confirmButton").waitToExist(timeout: 5), "New appointment")
+        let chosen = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "identifier BEGINSWITH 'newAppointment.slot.' AND selected == true"))
+        XCTAssertTrue(chosen.firstMatch.waitToExist(timeout: 5), "New appointment did not open on the tapped time")
+        app.tapButton("newAppointment.cancelButton")
+        XCTAssertTrue(app.element("calendar.modePicker").waitToExist(timeout: 5))
+
+        // A day off: the neutral view with its two ways on.
+        let off = SeedWorkingDays.next(working: false, after: working.offset)
+        for _ in 0..<(off.offset - working.offset) { app.swipeCalendar(forward: true) }
+        XCTAssertTrue(app.waitForSelectedStripDay(off.date), "the pager did not reach the day off")
+        let dayOff = app.element("calendar.dayOff")
+        XCTAssertTrue(dayOff.waitToExist(timeout: 5), "no day-off view")
+        XCTAssertFalse(app.element("calendar.free.0").exists, "a day off showed free time")
+        XCTAssertTrue(app.buttons["calendar.dayOff.changeHours"].exists, "no way to her working days")
+        let bookAnyway = app.buttons["calendar.dayOff.bookAnyway"]
+        assertInView(bookAnyway, in: app)
+        bookAnyway.tap()
+        XCTAssertTrue(app.element("newAppointment.confirmButton").waitToExist(timeout: 5), "Book anyway")
+    }
+
+    /// D118: the day follows the finger, a swipe at a time, and the strip follows it into the next week; a swipe on
+    /// the strip moves a whole week and keeps the weekday; the month under the title opens the month calendar, where
+    /// a day is chosen.
+    func testSwipesMoveTheDayAndTheWeekAndTheMonthChoosesADay() {
+        let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "clients", "-uiCalendar"])
+        XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 10))
+        app.openCalendarTab()
+        let today = SeedWorkingDays.saoPaulo.startOfDay(for: Date())
+        XCTAssertTrue(app.waitForSelectedStripDay(today), "today is not selected")
+        XCTAssertFalse(app.buttons["calendar.todayButton"].isEnabled, "Today is active on today")
+
+        app.swipeCalendar(forward: true)
+        let tomorrow = SeedWorkingDays.saoPaulo.date(byAdding: .day, value: 1, to: today) ?? today
+        XCTAssertTrue(app.waitForSelectedStripDay(tomorrow), "a swipe did not show the next day")
+        XCTAssertTrue(app.buttons["calendar.todayButton"].isEnabled, "Today is not offered away from today")
+        app.swipeCalendar(forward: false)
+        XCTAssertTrue(app.waitForSelectedStripDay(today), "a swipe back did not show today")
+
+        app.swipeStrip(forward: true)
+        let nextWeek = SeedWorkingDays.saoPaulo.date(byAdding: .day, value: 7, to: today) ?? today
+        XCTAssertTrue(app.waitForSelectedStripDay(nextWeek), "the strip did not move a week on the same weekday")
+        app.tapButton("calendar.todayButton")
+        XCTAssertTrue(app.waitForSelectedStripDay(today), "Today did not come back to today")
+
+        app.tapButton("calendar.monthButton")
+        let picker = app.datePickers.firstMatch
+        XCTAssertTrue(picker.waitToExist(timeout: 5), "the month calendar did not open")
+        let day = SeedWorkingDays.saoPaulo.component(.day, from: today) == 15 ? 16 : 15
+        // The day's button says its date in the language's order ("Sunday, November 15", "Sunday 15 November").
+        let dayButton = picker.buttons.matching(NSPredicate(format: "label MATCHES %@", "(.*\\D)?\(day)(\\D.*)?"))
+            .firstMatch
+        XCTAssertTrue(
+            dayButton.waitToExist(timeout: 5),
+            "no day \(day) in the month calendar: \(picker.debugDescription.prefix(2_000))"
+        )
+        dayButton.tap()
+        XCTAssertTrue(picker.waitToVanish(timeout: 5), "the month calendar stayed open")
+        XCTAssertTrue(
+            app.element("calendar.stripDay.\(day)").waitToExist(timeout: 5)
+                && app.element("calendar.stripDay.\(day)").isSelected,
+            "the chosen day is not shown"
+        )
+    }
+
+    /// D118: the ⋯ menu holds This week, Block time and Blocked time, and each one opens.
+    func testTheMoreMenuOpensThisWeekBlockTimeAndBlockedTime() {
+        let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "clients", "-uiCalendar"])
+        XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 10))
+        app.openCalendarTab()
+
+        app.tapButton("calendar.moreMenu")
+        let weekGlance = app.buttons["calendar.weekGlanceButton"]
+        XCTAssertTrue(weekGlance.waitToExist(timeout: 5), "no This week in the menu")
+        XCTAssertFalse(weekGlance.label.isEmpty, "This week has no name")
+        app.chooseMenuItem(
+            "calendar.weekGlanceButton", englishLabel: "This week", from: "calendar.moreMenu",
+            opens: app.element("weekGlance.subtitle"), timeout: 10
+        )
+        app.goBack()
+        XCTAssertTrue(app.element("calendar.modePicker").waitToExist(timeout: 5))
+
+        app.chooseMenuItem(
+            "calendar.blockTimeButton", englishLabel: "Block time", from: "calendar.moreMenu",
+            opens: app.element("blockTime.saveButton")
+        )
+        app.tapButton("blockTime.cancelButton")
+        XCTAssertTrue(app.element("calendar.modePicker").waitToExist(timeout: 5))
+
+        app.chooseMenuItem(
+            "calendar.blockListButton", englishLabel: "Blocked time", from: "calendar.moreMenu",
+            opens: app.element("blockList.empty"), timeout: 8
+        )
+    }
+
     /// AX-F1: the week grid's blocks answer in at least 24 pt on both sides (F1-02, WCAG 2.5.8), visits that overlap
-    /// included, and the toolbar's way to This week is a word, not a lone sparkle.
-    func testWeekBlocksAreAtLeast24PointsAndThisWeekHasATitle() {
+    /// included.
+    func testWeekBlocksAreAtLeast24Points() {
         let app = XCUIApplication.launchedForUITests(
             arguments: ["-uiSeed", "clients", "-uiCalendar", "-uiCalendarVisits"]
         )
         app.openCalendarTab()
         XCTAssertTrue(app.calendarVisits.firstMatch.waitToExist(timeout: 10), "the day has visits")
-        let weekGlance = app.buttons["calendar.weekGlanceButton"]
-        XCTAssertTrue(weekGlance.waitToExist(timeout: 5))
-        XCTAssertFalse(weekGlance.label.isEmpty, "This week has no name")
-        let modes = app.segmentedControls["calendar.modePicker"]
-        XCTAssertTrue(modes.waitToExist(timeout: 5))
-        modes.buttons.element(boundBy: 1).tap()
+        app.chooseSegment("calendar.modePicker", index: 1)
         XCTAssertTrue(app.calendarVisits.firstMatch.waitToExist(timeout: 5), "the week has visits")
         // Half a point of slack: the frames come back in floating point (23.999...), as the audit's 1 pt allows.
         for block in app.calendarVisits.allElementsBoundByIndex where block.exists {
@@ -103,16 +214,18 @@ final class CalendarUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 10))
         app.openCalendarTab()
 
-        app.tapButton("calendar.moreMenu")
-        app.tapButton("calendar.blockTimeButton")
-        XCTAssertTrue(app.element("blockTime.saveButton").waitToExist(timeout: 5))
+        app.chooseMenuItem(
+            "calendar.blockTimeButton", englishLabel: "Block time", from: "calendar.moreMenu",
+            opens: app.element("blockTime.saveButton")
+        )
         app.tapButton("blockTime.saveButton")
         XCTAssertTrue(app.element("blockTime.done").waitToExist(timeout: 8), "the block was not saved")
         app.tapButton("blockTime.done.backButton")
 
-        app.tapButton("calendar.moreMenu")
-        app.tapButton("calendar.blockListButton")
-        XCTAssertTrue(app.element("blockList.row.0").waitToExist(timeout: 8), "the block is not listed")
+        app.chooseMenuItem(
+            "calendar.blockListButton", englishLabel: "Blocked time", from: "calendar.moreMenu",
+            opens: app.element("blockList.row.0"), timeout: 8
+        )
         app.tapButton("blockList.row.0")
         XCTAssertTrue(app.element("blockTime.removeButton").waitToExist(timeout: 8), "the block did not open")
         app.tapButton("blockTime.removeButton")
@@ -122,6 +235,8 @@ final class CalendarUITests: XCTestCase {
         XCTAssertTrue(app.element("blockList.empty").waitToExist(timeout: 8), "the list still shows the block")
     }
 
+    /// No service switched on: New appointment says so and leads to Services, where one is switched on; back on the
+    /// form the pushed service list offers it (D108). The empty list itself offers New service.
     func testNoActiveServicesOpensServicesFromNewAppointment() {
         let app = XCUIApplication.launchedForUITests(
             arguments: ["-uiSeed", "clients", "-uiCalendar", "-uiNoActiveServices"]
@@ -132,7 +247,12 @@ final class CalendarUITests: XCTestCase {
         XCTAssertNotNil(slot, "no free hour could be tapped")
         slot?.tap()
         XCTAssertTrue(app.element("newAppointment.service.none").waitToExist(timeout: 5))
+        app.tapButton("newAppointment.serviceRow")
+        let empty = app.element("newAppointment.service.empty")
+        XCTAssertTrue(empty.waitToExist(timeout: 5), "the empty service list")
         XCTAssertFalse(app.buttons["newAppointment.service.0"].exists, "a switched-off service was offered")
+        XCTAssertTrue(empty.buttons.firstMatch.exists, "no New service on the empty list")
+        app.navigationBars.buttons.firstMatch.tap()
 
         app.swipeUp()
         app.tapButton("newAppointment.service.openButton")
@@ -145,9 +265,9 @@ final class CalendarUITests: XCTestCase {
         switchOn.tap()
         app.tapButton("newAppointment.services.doneButton")
 
-        XCTAssertTrue(app.buttons["newAppointment.service.0"].waitToExist(timeout: 5),
-                      "the service switched on is not offered")
-        XCTAssertFalse(app.element("newAppointment.service.none").exists)
+        XCTAssertTrue(app.element("newAppointment.service.none").waitToVanish(timeout: 5))
+        app.swipeDown()
+        app.choose("newAppointment.service.0", from: "newAppointment.serviceRow")
     }
 
     // MARK: - Business time zone (fix-reschedule-day)
@@ -165,8 +285,11 @@ final class CalendarUITests: XCTestCase {
         checkMovedVisitShowsOnTheChosenDay(phoneTimeZone: "Pacific/Honolulu")
     }
 
-    // MARK: - Helpers
+}
 
+// MARK: - Helpers
+
+extension CalendarUITests {
     private func checkMovedVisitShowsOnTheChosenDay(
         phoneTimeZone: String, file: StaticString = #filePath, line: UInt = #line
     ) {
@@ -182,7 +305,8 @@ final class CalendarUITests: XCTestCase {
 
         // Move today's first visit to the third day offered, at its first free time.
         app.chooseVisitMenuItem(
-            "calendar.visit.menu.reschedule", englishLabel: "Reschedule", on: app.calendarVisits.firstMatch
+            "calendar.visit.menu.reschedule", englishLabel: "Reschedule", on: app.firstCalendarVisitOnScreen,
+            file: file, line: line
         )
         XCTAssertTrue(app.element("reschedule.visit").waitToExist(timeout: 5), file: file, line: line)
         let offeredDays = app.chips(prefix: "reschedule.day.")
@@ -201,7 +325,8 @@ final class CalendarUITests: XCTestCase {
         XCTAssertTrue(app.element("calendar.modePicker").waitToExist(timeout: 5), file: file, line: line)
         var steps = 0
         while selectedStripDay(app) != chosenDay, steps < 10 {
-            app.tapButton("calendar.nextButton")
+            app.swipeCalendar(forward: true)
+            _ = XCUIElement.poll(timeout: 2) { self.selectedStripDay(app) != nil }
             steps += 1
         }
         XCTAssertEqual(
@@ -221,11 +346,13 @@ final class CalendarUITests: XCTestCase {
         return String(dateTime[..<comma.lowerBound])
     }
 
-    /// The spoken label of the day selected in the week strip ("Tuesday, October 13").
+    /// The date of the day selected in the week strip ("Tuesday, October 13"); today's label starts with "Today, ",
+    /// which the visits do not say.
     private func selectedStripDay(_ app: XCUIApplication) -> String? {
-        app.descendants(matching: .any)
+        guard let label = app.descendants(matching: .any)
             .matching(NSPredicate(format: "identifier BEGINSWITH 'calendar.stripDay.' AND selected == true"))
-            .allElementsBoundByIndex.first?.label
+            .allElementsBoundByIndex.first?.label else { return nil }
+        return label.hasPrefix("Today, ") ? String(label.dropFirst("Today, ".count)) : label
     }
 
     /// Every visit the day shows is spoken with that day's date: a calendar that cuts its days in another zone than
@@ -237,8 +364,25 @@ final class CalendarUITests: XCTestCase {
             XCTFail("no day is selected in the week strip", file: file, line: line)
             return
         }
-        for visit in app.calendarVisits.allElementsBoundByIndex {
+        for visit in app.calendarVisitsOnScreen {
             XCTAssertTrue(visit.label.contains(day), "\(visit.label) is shown under \(day)", file: file, line: line)
         }
+    }
+}
+
+// MARK: - Empty days and days off
+
+private extension CalendarUITests {
+    /// The element lies whole between the header (the line under the strip) and the tab bar: in view without
+    /// scrolling.
+    func assertInView(_ element: XCUIElement, in app: XCUIApplication, line: UInt = #line) {
+        let headerBottom = app.element("calendar.summary").frame.maxY
+        let tabBar = app.tabBars.firstMatch
+        let bottom = tabBar.exists ? tabBar.frame.minY : app.windows.firstMatch.frame.maxY - 100
+        XCTAssertTrue(
+            XCUIElement.poll(timeout: 3) { element.frame.minY >= headerBottom && element.frame.maxY <= bottom },
+            "\(element.identifier) is not in view: \(element.frame), header to \(headerBottom), bar from \(bottom)",
+            line: line
+        )
     }
 }

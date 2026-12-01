@@ -39,7 +39,7 @@ struct ClientPickerSheet: View {
                 .searchable(text: $query, prompt: Text("clientPicker.search"))
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {
-                        Button { dismiss() } label: { Text("common.cancel") }
+                        Button(role: .cancel) { dismiss() }
                             .accessibilityIdentifier("clientPicker.cancelButton")
                             .keyboardShortcut(.cancelAction)
                     }
@@ -48,29 +48,24 @@ struct ClientPickerSheet: View {
         // "Added · pick from the list" shows here, over the list she picks from (C23).
         .toastHost(inPresentation: true)
         .presentationDetents([.large])
-        .presentationBackground(Palette.bg)
-        .sheet(isPresented: $addsClient, onDismiss: pickAdded) { newClient }
+        .belloSheet(isPresented: $addsClient, onDismiss: pickAdded) { newClient }
     }
 
     @ViewBuilder
     private var content: some View {
         if clients.isEmpty {
-            VStack(spacing: Spacing.md) {
-                EmptyState(
-                    icon: .user,
-                    title: query.isEmpty ? "clientPicker.empty.title" : "clientPicker.noMatch.title",
-                    message: query.isEmpty ? "clientPicker.empty.message" : "clientPicker.noMatch.message"
-                )
-                Button { addsClient = true } label: {
-                    Label { Text("newAppointment.client.new") } icon: { Image(icon: .plus) }
-                }
-                .buttonStyle(.belloPrimary)
-                .accessibilityIdentifier("clientPicker.newClientButton")
-            }
-            .padding(.horizontal, Spacing.gutter)
-            .frame(maxHeight: .infinity)
-            .accessibilityElement(children: .contain)
+            EmptyState(
+                icon: .user,
+                title: query.isEmpty ? "clientPicker.empty.title" : "clientPicker.noMatch.title",
+                message: query.isEmpty ? "clientPicker.empty.message" : "clientPicker.noMatch.message",
+                actions: [
+                    .primary(Text("newAppointment.client.new"), icon: .plus, id: "clientPicker.newClientButton") {
+                        addsClient = true
+                    }
+                ]
+            )
             .accessibilityIdentifier("clientPicker.empty")
+            .centeredOnScreen()
         } else {
             List {
                 Button { addsClient = true } label: { AddRowLabel(title: "newAppointment.client.new") }
@@ -104,7 +99,7 @@ struct ClientPickerSheet: View {
 
     private func row(_ client: Client) -> some View {
         HStack(spacing: Spacing.row) {
-            Avatar(name: client.name, id: client.id.uuidString, size: 36)
+            PhotoAvatar(name: client.name, ownerID: client.id, size: 36)
             Text(verbatim: client.name).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
             Spacer(minLength: Spacing.sm)
         }

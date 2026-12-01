@@ -22,7 +22,6 @@ struct NotificationSettingsContentView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.lg) {
-                Text("notificationSettings.subtitle").font(Typography.body).foregroundStyle(Palette.ink2)
                 permissionNotice
                 if let message = viewModel.errorMessage {
                     ErrorNotice(message: message).accessibilityIdentifier("notificationSettings.error")
@@ -38,7 +37,7 @@ struct NotificationSettingsContentView: View {
         }
         .background(Palette.bg)
         .navigationTitle(Text("notificationSettings.title"))
-        .navigationBarTitleDisplayMode(.large)
+        .navigationBarTitleDisplayMode(.inline)
         .task { await viewModel.refresh() }
     }
 
@@ -47,28 +46,24 @@ struct NotificationSettingsContentView: View {
     @ViewBuilder
     private var permissionNotice: some View {
         switch viewModel.permission {
+        // Something to do that does not block (D125): one action line each, the old button's words at its end.
         case .ask:
-            VStack(alignment: .leading, spacing: Spacing.row) {
-                InlineNotice(
-                    style: .info, title: "notificationSettings.permission.ask.title",
-                    message: "notificationSettings.permission.ask.message"
-                )
-                Button(action: viewModel.askPermission) { Text("notificationSettings.permission.allow") }
-                    .buttonStyle(.belloPrimary)
-                    .disabled(viewModel.isAsking)
-                    .accessibilityIdentifier("notificationSettings.allowButton")
-            }
+            ActionLine(
+                text: Text("notificationSettings.permission.ask.title"),
+                actionTitle: Text("notificationSettings.permission.allow"),
+                identifier: "notificationSettings.allowButton",
+                hint: Text("notificationSettings.permission.ask.message"),
+                action: viewModel.askPermission
+            )
+            .disabled(viewModel.isAsking)
         case .denied:
-            VStack(alignment: .leading, spacing: Spacing.row) {
-                InlineNotice(
-                    style: .warning, title: "notificationSettings.permission.denied.title",
-                    message: "notificationSettings.permission.denied.message"
-                )
-                .accessibilityIdentifier("notificationSettings.deniedNotice")
-                Button(action: viewModel.openSettings) { Text("notificationSettings.permission.openSettings") }
-                    .buttonStyle(.belloSecondary)
-                    .accessibilityIdentifier("notificationSettings.openSettingsButton")
-            }
+            ActionLine(
+                text: Text("notificationSettings.permission.denied.title"), tone: .attention,
+                actionTitle: Text("notificationSettings.permission.openSettings"),
+                identifier: "notificationSettings.openSettingsButton",
+                hint: Text("notificationSettings.permission.denied.message"),
+                action: viewModel.openSettings
+            )
         case .granted:
             EmptyView()
         }
@@ -79,7 +74,7 @@ struct NotificationSettingsContentView: View {
             ListCard(dividerInset: Spacing.md) {
                 toggle("notificationSettings.newBookings", "notificationSettings.newBookings.subtitle",
                        \.newBookings, "notificationSettings.newBookingsSwitch")
-                toggle("notificationSettings.cancellations", "notificationSettings.cancellations.subtitle",
+                toggle("notificationSettings.cancellations", nil,
                        \.cancellations, "notificationSettings.cancellationsSwitch")
                 Text("notificationSettings.fromPage")
                     .font(Typography.meta).foregroundStyle(Palette.ink2)
@@ -93,7 +88,7 @@ struct NotificationSettingsContentView: View {
                        \.followUpsDue, "notificationSettings.followUpsSwitch")
                 toggle("notificationSettings.birthdays", "notificationSettings.birthdays.subtitle",
                        \.birthdays, "notificationSettings.birthdaysSwitch")
-                toggle("notificationSettings.dailySummary", "notificationSettings.dailySummary.subtitle",
+                toggle("notificationSettings.dailySummary", nil,
                        \.dailySummary, "notificationSettings.dailySummarySwitch")
                 toggle("notificationSettings.recordsToWrite", "notificationSettings.recordsToWrite.subtitle",
                        \.recordsToWrite, "notificationSettings.recordsToWriteSwitch")
@@ -141,7 +136,7 @@ struct NotificationSettingsContentView: View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
             Text("notificationSettings.privacy.note").font(Typography.footnote).foregroundStyle(Palette.ink2)
             NavigationLink(value: MoreRoute.privacy) { Text("notificationSettings.privacy.open") }
-                .buttonStyle(.belloTertiary)
+                .buttonStyle(.belloLink)
                 .accessibilityIdentifier("notificationSettings.openPrivacyButton")
         }
     }
@@ -149,11 +144,11 @@ struct NotificationSettingsContentView: View {
     // MARK: - Parts
 
     private func toggle(
-        _ title: LocalizedStringResource, _ subtitle: LocalizedStringResource,
+        _ title: LocalizedStringResource, _ subtitle: LocalizedStringResource?,
         _ keyPath: WritableKeyPath<NotificationPrefs, Bool>, _ identifier: String
     ) -> some View {
         ToggleRow(
-            title: title.resolved(in: locale), subtitle: subtitle.resolved(in: locale),
+            title: title.resolved(in: locale), subtitle: subtitle?.resolved(in: locale),
             isOn: Binding(
                 get: { viewModel.prefs[keyPath: keyPath] },
                 set: { value in viewModel.update { $0[keyPath: keyPath] = value } }

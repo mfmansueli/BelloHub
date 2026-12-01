@@ -22,6 +22,15 @@ enum UITestInboxFixtures {
     /// Lara's request in the `newClientHeld` scenario (D61).
     static let heldNewClientID = "req-lara"
 
+    /// `newClientHeld`: the service both waiting requests ask for (Ana's and Lara's phones are new to her), at R$ 120,
+    /// so Home's card and Plan's hero say "2 new clients · R$ 240".
+    static var heldService: Service {
+        Service(
+            id: UUID(uuidString: glowServiceID) ?? UUID(), name: "Brazilian Glow", durationMinutes: 90,
+            priceAmount: 120, position: 9
+        )
+    }
+
     /// The reference of Ana's request in the `unverified` scenario (verify-fallback).
     static let unverifiedReference = "K7M2P"
 

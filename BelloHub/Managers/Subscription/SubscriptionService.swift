@@ -23,11 +23,23 @@ final class SubscriptionService: SubscriptionStatusProviding {
     /// given; cleared once a plan is proven.
     private(set) var pendingSince: Date?
 
+    #if DEBUG
+    /// Development-session access only. Never written to the verified snapshot or sent as an Apple purchase.
+    private(set) var isProTestingEnabled = false
+
+    /// Lets the owner exercise paid flows on a development build without buying a subscription.
+    func setProTestingEnabled(_ enabled: Bool) {
+        isProTestingEnabled = enabled
+    }
+    #endif
+
     private let provider: any SubscriptionProviding
     private let verifier: any SubscriptionVerifying
     private let now: @Sendable () -> Date
     private let defaults: UserDefaults?
     private var updates: Task<Void, Never>?
+    /// Counts the store reads, so a read that finishes after a newer one started is dropped (see `refreshState`).
+    private var readGeneration = 0
 
     /// The app passes `StoreKitSubscriptionProvider` and `DeviceSubscriptionVerifier`; DEBUG launches pass a scripted
     /// store (`preview`, UI tests).
@@ -43,10 +55,15 @@ final class SubscriptionService: SubscriptionStatusProviding {
         pendingSince = defaults?.object(forKey: DefaultsKey.planPendingPurchaseAt) as? Date
     }
 
-    var hasActivePlan: Bool { state.hasActivePlan }
+    var hasActivePlan: Bool {
+        #if DEBUG
+        if isProTestingEnabled { return true }
+        #endif
+        return state.hasActivePlan
+    }
     /// A purchase is waiting for someone's approval (`PendingPurchase`).
     var isPurchasePending: Bool { PendingPurchase.isWaiting(since: pendingSince, now: now(), state: state) }
-    var knowsPlan: Bool { state != .unknown }
+    var knowsPlan: Bool { hasActivePlan || state != .unknown }
 
     // MARK: - Lifecycle
 
@@ -71,14 +88,25 @@ final class SubscriptionService: SubscriptionStatusProviding {
 
     /// The store's verified entitlements through the verifier; when the store cannot be read, the last proven state
     /// (or none).
+    ///
+    /// Reads overlap: the store's updates, a purchase and the Plan screen each start one, and StoreKit answers them in
+    /// any order. The newest read wins; an older one that finishes late is dropped, or a purchase's read could put a
+    /// plan back after the renewal that failed a moment later (QA-04a: the billing-retry test kept an active plan).
     func refreshState() async {
+        readGeneration += 1
+        let generation = readGeneration
+        let next: SubscriptionState
         do {
             let entitlements = try await provider.entitlements()
-            state = await verifier.verify(entitlements, now: now())
-            if state.hasActivePlan { notePending(nil) }
+            guard generation == readGeneration else { return }
+            next = await verifier.verify(entitlements, now: now())
         } catch {
-            state = await verifier.cachedState(now: now()) ?? .none
+            guard generation == readGeneration else { return }
+            next = await verifier.cachedState(now: now()) ?? .none
         }
+        guard generation == readGeneration else { return }
+        state = next
+        if next.hasActivePlan { notePending(nil) }
     }
 
     // MARK: - Offers
@@ -115,7 +143,7 @@ final class SubscriptionService: SubscriptionStatusProviding {
     func restorePurchases() async throws -> PurchaseOutcome {
         try await provider.syncPurchases()
         await refreshState()
-        return hasActivePlan ? .purchased : .nothingToRestore
+        return state.hasActivePlan ? .purchased : .nothingToRestore
     }
 
     /// Opens the system's "Manage subscription" sheet. Returns false when it could not be shown.
@@ -144,7 +172,7 @@ final class SubscriptionService: SubscriptionStatusProviding {
     private static var unavailableMessage: String {
         String(interface: LocalizedStringResource(
             "plan.error.unavailable",
-            defaultValue: "The App Store could not show the plans right now. Check your connection and try again."
+            defaultValue: "The App Store couldn't show the plans. Check your connection and try again."
         ))
     }
 }

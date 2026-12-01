@@ -25,6 +25,21 @@ final class OnboardingAuditUITests: XCTestCase {
         try auditOnboarding(largestText: true)
     }
 
+    /// Welcome (D114) in the four reference localizations, dark and light: audited and kept as screenshots, so the
+    /// owner sees the sample record, the headline and the rows as each market reads them (Arabic right to left).
+    func testWelcomeInDarkAndLight() throws {
+        for locale in ["pt-BR", "en", "de", "ar"] {
+            for dark in [true, false] {
+                let look = dark ? "dark" : "light"
+                let app = XCUIApplication.launchedForUITests(locale: locale, arguments: dark ? ["-uiDark"] : [])
+                XCTAssertTrue(app.staticTexts["welcome.headline"].waitToExist(timeout: 5), "\(locale) \(look)")
+                keepScreenshot(app, named: "welcome-\(locale)-\(look)")
+                try audit(app, "\(locale) \(look) welcome")
+                app.terminate()
+            }
+        }
+    }
+
     func testLockedScreen() throws {
         for locale in Self.locales {
             let app = XCUIApplication.launchedForUITests(
@@ -42,7 +57,7 @@ final class OnboardingAuditUITests: XCTestCase {
         for locale in Self.locales {
             let app = XCUIApplication.launchedForUITests(locale: locale, largestText: largestText)
             let tag = "\(locale)\(largestText ? " AX5" : "")"
-            XCTAssertTrue(app.staticTexts["welcome.tagline"].waitToExist(timeout: 5), "\(tag) welcome")
+            XCTAssertTrue(app.staticTexts["welcome.headline"].waitToExist(timeout: 5), "\(tag) welcome")
             try audit(app, "\(tag) welcome")
             XCTAssertTrue(app.buttons["signIn.appleButton"].exists, "\(tag) apple button on welcome")
 
@@ -66,6 +81,10 @@ final class OnboardingAuditUITests: XCTestCase {
         try audit(app, "\(tag) about")
         app.type("Maria Silva", intoField: "onboarding.about.nameField")
         app.tapButton("onboarding.about.continueButton")
+        XCTAssertTrue(app.staticTexts["onboarding.workplace.title"].waitToExist(timeout: 5), "\(tag) where")
+        app.tapButton("onboarding.workplace.mode.both")
+        try audit(app, "\(tag) where")
+        app.tapButton("onboarding.workplace.continueButton")
 
         app.tapButton("onboarding.profession.choice.esthetician")
         try audit(app, "\(tag) profession")

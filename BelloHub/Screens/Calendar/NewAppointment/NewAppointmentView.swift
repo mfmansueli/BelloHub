@@ -25,13 +25,14 @@ struct NewAppointmentView: View {
 
     var body: some View {
         let settings = CalendarSettings(profile: profile.profile)
+        let fixedNow = LaunchOptions.current.uiNow
         NewAppointmentContent(
             viewModel: NewAppointmentViewModel(
                 clientID: clientID, startsAt: startsAt, prefill: prefill, timeZoneID: settings.timeZoneID,
                 firstWeekday: settings.firstWeekday, appointments: appointments, timeBlocks: timeBlocks,
                 bookingSetup: bookingSetup, vault: vault, profileService: profile, messages: messages,
                 clientLinks: clientLinks,
-                localization: AppLocalization(locale: locale), toasts: toasts
+                localization: AppLocalization(locale: locale), toasts: toasts, now: { fixedNow ?? Date() }
             ),
             settings: settings
         )

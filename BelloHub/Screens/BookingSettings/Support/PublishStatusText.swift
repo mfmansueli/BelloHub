@@ -43,8 +43,7 @@ enum PublishStatusText {
             LocalizedStringResource(
                 "publish.blocked.needsService",
                 defaultValue: """
-                Your page is online but takes no bookings, because no service is switched on. Switch on a service \
-                and clients can book again.
+                Online, but no service is switched on, so clients can't book.
                 """
             )
         default:
@@ -66,7 +65,7 @@ enum PublishStatusText {
         case .stopped:
             LocalizedStringResource(
                 "publish.status.stopped",
-                defaultValue: "Offline. Clients who open the link see that you are not taking bookings."
+                defaultValue: "Offline. Your link says you're not taking bookings."
             )
         case .blocked:
             LocalizedStringResource(
@@ -87,14 +86,14 @@ enum PublishStatusText {
     static func failure(_ failure: PublishFailure, wasOnline: Bool) -> LocalizedStringResource {
         switch failure {
         case .needsAddress:
-            LocalizedStringResource("publish.error.needsAddress", defaultValue: "Choose your address first.")
+            LocalizedStringResource("publish.error.needsAddress", defaultValue: "Choose your link first.")
         case .needsService:
             LocalizedStringResource(
                 "publish.error.needsService", defaultValue: "Add at least one active service to put your page online."
             )
         case .addressTaken:
             LocalizedStringResource(
-                "publish.error.addressTaken", defaultValue: "That address is taken. Choose another one."
+                "publish.error.addressTaken", defaultValue: "That link is taken. Choose another one."
             )
         case .signedOut:
             LocalizedStringResource("publish.error.signedOut", defaultValue: "Sign in again to publish your page.")
@@ -110,8 +109,8 @@ enum PublishStatusText {
             LocalizedStringResource(
                 "publish.error.keyMismatch",
                 defaultValue: """
-                Your booking page shows a form key that is not the one on this iPhone, so publishing is stopped. \
-                Try again; if this message comes back, contact support.
+                Your page's form key doesn't match this iPhone, so publishing stopped. Try again; if it comes back, \
+                contact support.
                 """
             )
         case .rejected:
@@ -127,14 +126,13 @@ enum PublishStatusText {
             return LocalizedStringResource(
                 "publish.error.offlineLive",
                 defaultValue: """
-                No connection. Your page is online, but your latest changes are not on it yet. \
-                We will send them when you are connected.
+                No connection. Your latest changes go to your page once you're connected.
                 """
             )
         }
         return LocalizedStringResource(
             "publish.error.offline",
-            defaultValue: "No connection. Your page is not online yet. Try again when you are connected."
+            defaultValue: "No connection. Try again once you're connected."
         )
     }
 

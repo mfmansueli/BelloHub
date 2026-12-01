@@ -5,12 +5,14 @@
 
 import SwiftUI
 
-/// 5.4 Tx-4-Review: what the technology understood, one card per field. She keeps, edits or drops every one; the
-/// button stays off until she has decided on all of them, so nothing she did not look at reaches the form (docs/12
-/// section 4). What she keeps goes into the visit form as a draft; finalizing, and the lock, happen there. The fields
-/// that were not mentioned are listed as empty: they are not guessed.
+/// 5.4 Tx-4-Review, "Check what I understood" (the approved prototype): what the dictation filled, one row per field
+/// in one card, each with "Use" or "Don't use". "Add to the record" puts what she uses into the visit form as a draft;
+/// she edits there, and finalizing and the lock happen there (docs/12 section 4, D129d). The fields that were not
+/// mentioned are listed as empty: they are not guessed.
 struct ReviewStepView: View {
     @Bindable var viewModel: TreatmentFlowViewModel
+    /// What closing asks, put on Cancel so the question opens from it.
+    let closeQuestions: TreatmentFlowHost.CloseQuestions
     let onCancel: () -> Void
 
     @Environment(\.locale) private var locale
@@ -20,27 +22,20 @@ struct ReviewStepView: View {
             VStack(alignment: .leading, spacing: Spacing.lg) {
                 header
                 if viewModel.rejectedCount > 0 {
-                    InlineNotice(style: .info, title: "treatmentFlow.review.rejected")
+                    StatusLine(text: Text("treatmentFlow.review.rejected"), icon: .info)
                         .accessibilityIdentifier("treatmentFlow.review.rejected")
                 }
-                ForEach(viewModel.proposals) { proposal in
-                    ReviewCard(
-                        proposal: proposal, suggestions: viewModel.productNames,
-                        onKeep: { viewModel.accept(proposal.field.key) },
-                        onEdit: { viewModel.edit(proposal.field.key, to: $0) },
-                        onDrop: { viewModel.drop(proposal.field.key) },
-                        onReopen: { viewModel.reopen(proposal.field.key) }
-                    )
+                if !viewModel.proposals.isEmpty {
+                    ListCard(dividerInset: Spacing.md) {
+                        ForEach(viewModel.proposals) { proposal in
+                            ReviewCard(proposal: proposal) { viewModel.setUse(proposal.field.key, $0) }
+                        }
+                    }
                 }
-                if viewModel.pendingCount > 1 {
-                    Button { viewModel.acceptAll() } label: { Text("treatmentFlow.review.keepAll") }
-                        .buttonStyle(.belloSecondary)
-                        .accessibilityIdentifier("treatmentFlow.review.keepAllButton")
-                }
-                TreatmentResultPicker(result: $viewModel.draft.result, idPrefix: "treatmentFlow.review")
+                StatusLine(text: Text("treatmentFlow.review.footer"), icon: .lock)
                 notMentioned
                 if viewModel.reviewIsEmptyAfterDecisions {
-                    InlineNotice(style: .warning, title: "treatmentFlow.review.nothingKept")
+                    StatusLine(text: Text("treatmentFlow.review.nothingKept"), icon: .info)
                         .accessibilityIdentifier("treatmentFlow.review.nothingKept")
                 }
                 if let failure = viewModel.failure {
@@ -52,12 +47,14 @@ struct ReviewStepView: View {
         }
         .background(Palette.bg)
         .navigationBarBackButtonHidden()
+        .navigationTitle(Text("visitForm.dictate"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {
-                Button(action: onCancel) { Text("common.cancel") }
+                Button(role: .cancel, action: onCancel)
                     .accessibilityIdentifier("treatmentFlow.review.cancelButton")
                     .keyboardShortcut(.cancelAction)
+                    .modifier(closeQuestions)
             }
         }
         .accessibilityIdentifier("treatmentFlow.review")
@@ -67,18 +64,16 @@ struct ReviewStepView: View {
     // MARK: - Parts
 
     private var header: some View {
-        VStack(alignment: .leading, spacing: Spacing.sm) {
-            Label { Text("treatmentFlow.review.badge") } icon: { Image(icon: .sparkle) }
-                .font(Typography.footnoteStrong)
-                .foregroundStyle(Palette.roseDeepText)
-                .padding(.horizontal, Spacing.row)
-                .frame(minHeight: 28)
-                .background(Palette.roseDeepWash, in: Capsule())
+        VStack(alignment: .leading, spacing: Spacing.xs) {
+            Text(verbatim: reviewMeta).font(Typography.meta).foregroundStyle(Palette.ink2)
             Text("treatmentFlow.review.title").font(Typography.title).foregroundStyle(Palette.ink)
                 .accessibilityAddTraits(.isHeader)
-            Text(spoken: viewModel.visitSubtitle, locale: locale).font(Typography.meta).foregroundStyle(Palette.ink2)
-            Text("treatmentFlow.review.hint").font(Typography.meta).foregroundStyle(Palette.ink2)
         }
+    }
+
+    /// "Marina Costa · Deep cleansing".
+    private var reviewMeta: String {
+        [viewModel.client?.name, viewModel.serviceName].compactMap { $0 }.map(BidiIsolate.wrap).joined(separator: " · ")
     }
 
     @ViewBuilder
@@ -97,16 +92,8 @@ struct ReviewStepView: View {
 
     private var saveBar: some View {
         FlowBottomBar {
-            if viewModel.pendingCount > 0 {
-                Text(spoken: LocalizedStringResource(
-                    "treatmentFlow.review.pending",
-                    defaultValue: "Decide on \(viewModel.pendingCount) more to continue."
-                ), locale: locale)
-                .font(Typography.footnote).foregroundStyle(Palette.ink2)
-                .accessibilityIdentifier("treatmentFlow.review.pending")
-            }
             Button { viewModel.saveReviewTapped() } label: {
-                Text("treatmentFlow.review.toForm")
+                Text("treatmentFlow.review.toRecord")
             }
             .buttonStyle(.belloPrimary)
             .disabled(!viewModel.canSaveReview)

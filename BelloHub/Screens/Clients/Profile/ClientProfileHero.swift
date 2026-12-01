@@ -5,11 +5,18 @@
 
 import SwiftUI
 
-/// The one memorable card of the client record: her avatar, name and contact, the labels the vault gives her (tags,
+/// The one memorable card of the client record: her avatar, name, the labels the vault gives her (tags,
 /// "cancels often", no-shows, "online booking stopped") and three small actions: message, call and edit. Call needs a
 /// phone number; Message is always there, since its sheet can share the text another way and says so (CLI-21). The
 /// chips that lead somewhere act (CLI-07): the no-shows open their history, "Online booking stopped" and "Archived"
-/// open Edit, where both are switched back.
+/// open Edit, where both are switched back. The avatar is 100 pt (PHOTO-1): with a photo, a tap opens it full screen
+/// with View photo, change or remove in the circle's own menu; without one, the same tap adds one.
+///
+/// D128: the hero is the record's, on today's structure: the mist drifts as on Home (`HeroCard(isAnimated:)`, still
+/// after a minute, with Reduce Motion or Low Power Mode); under the name, how long she has been a client and how
+/// many visits; and the latest form link's status as a chip that opens it (FORMS-B fills `link`). D138: no written
+/// phone or e-mail here, since Message and Call already reach her; the number is in Information › Contact (copyable)
+/// and is the hint VoiceOver reads on Message and Call.
 struct ClientProfileHero: View {
     let client: Client
     let chips: [ClientProfileChip]
@@ -18,19 +25,25 @@ struct ClientProfileHero: View {
     let onCall: () -> Void
     let onMessage: () -> Void
     let onEdit: () -> Void
+    /// "Client since Mar 2025" and the visits she came to.
+    var visits: Int = 0
+    var formatters: Formatters?
+    /// The latest form link sent to her, and where its status opens; nil hides the chip.
+    var link: ClientFormLinkStatus?
+    var onOpenLink: (() -> Void)?
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.locale) private var locale
 
     var body: some View {
-        HeroCard {
+        HeroCard(isAnimated: true) {
             VStack(alignment: .leading, spacing: Spacing.md) {
                 // Stacked at the accessibility sizes, where side by side would squeeze the name.
                 let layout = dynamicTypeSize.isAccessibilitySize
                     ? AnyLayout(VStackLayout(alignment: .leading, spacing: Spacing.md))
                     : AnyLayout(HStackLayout(spacing: Spacing.md))
                 layout {
-                    Avatar(name: client.name, id: client.id.uuidString, size: 56).fixedAvatarText()
+                    avatar
                     VStack(alignment: .leading, spacing: Spacing.xxs) {
                         Text(verbatim: client.name)
                             .font(Typography.title)
@@ -38,12 +51,13 @@ struct ClientProfileHero: View {
                             .fixedSize(horizontal: false, vertical: true)
                             .accessibilityAddTraits(.isHeader)
                             .accessibilityIdentifier("clientProfile.name")
-                        contact
+                        since
                     }
                 }
-                if !chips.isEmpty {
+                if !chips.isEmpty || link != nil {
                     FlowLayout {
                         ForEach(chips, id: \.self) { chip in chipView(chip) }
+                        if let link { linkChip(link) }
                     }
                 }
                 actions
@@ -51,17 +65,55 @@ struct ClientProfileHero: View {
         }
     }
 
-    /// Her phone and e-mail, as she typed them. Numbers stay left to right inside a right-to-left language.
+    // MARK: - Photo
+
+    /// The circle itself changes the photo (`EditablePhotoAvatar`); its initials stay at one size for the hero.
+    private var avatar: some View {
+        EditablePhotoAvatar(name: client.name, ownerID: client.id, size: 100, identifier: "clientProfile.photoMenu")
+            .fixedAvatarText()
+    }
+
+    /// "Client since Mar 2025 · Visits: 12".
     @ViewBuilder
-    private var contact: some View {
-        let lines = [client.phoneE164, client.email].compactMap { $0 }.map(BidiIsolate.wrapLeftToRight)
-        if !lines.isEmpty {
-            Text(spoken: lines.joined(separator: " · "), locale: locale)
+    private var since: some View {
+        if let formatters {
+            let month = formatters.monthYear(client.createdAt)
+            let count = visits
+            let sinceText = LocalizedStringResource("clientRecord.hero.since", defaultValue: "Client since \(month)")
+                .resolved(in: locale)
+            let visitsText = LocalizedStringResource("clientRecord.hero.visits", defaultValue: "Visits: \(count)")
+                .resolved(in: locale)
+            Text(spoken: "\(sinceText) · \(visitsText)", locale: locale)
                 .font(Typography.meta)
                 .foregroundStyle(HeroPalette.ink2)
                 .fixedSize(horizontal: false, vertical: true)
-                .accessibilityIdentifier("clientProfile.contact")
+                .accessibilityIdentifier("clientProfile.since")
         }
+    }
+
+    /// "Health form · Link shared ›": the form link's status, opened with a tap once FORMS-B is in.
+    private func linkChip(_ link: ClientFormLinkStatus) -> some View {
+        let state: LocalizedStringResource = link.isShared ? "clientRecord.link.shared" : "clientRecord.link.created"
+        let label = "\(BidiIsolate.wrap(link.formTitle)) · \(state.resolved(in: locale))"
+        return Button { onOpenLink?() } label: {
+            HStack(spacing: Spacing.xs + Spacing.xxs) {
+                Image(icon: .link).iconFont(11, weight: .semibold).accessibilityHidden(true)
+                Text(verbatim: label).font(Typography.caption)
+                if onOpenLink != nil {
+                    Image(icon: .forward).iconFont(10, weight: .semibold).accessibilityHidden(true)
+                }
+            }
+            .foregroundStyle(HeroPalette.ink)
+            .padding(.horizontal, Spacing.row)
+            .frame(minHeight: 28)
+            .background(HeroPalette.raised, in: Capsule())
+            .frame(minHeight: Spacing.touchTarget)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .disabled(onOpenLink == nil)
+        .accessibilityHint(Text("clientRecord.link.openHint"))
+        .accessibilityIdentifier("clientProfile.chip.link")
     }
 
     /// A chip that leads somewhere is a button the size of a finger; the others are labels.
@@ -93,11 +145,11 @@ struct ClientProfileHero: View {
         HStack(spacing: Spacing.md) {
             if canMessage {
                 heroAction(icon: .chat, title: "clientProfile.message", identifier: "clientProfile.messageButton",
-                           action: onMessage)
+                           hint: phoneHint, action: onMessage)
             }
             if canCall {
                 heroAction(icon: .phone, title: "clientProfile.call", identifier: "clientProfile.callButton",
-                           action: onCall)
+                           hint: phoneHint, action: onCall)
             }
             heroAction(icon: .pencil, title: "clientProfile.edit", identifier: "clientProfile.editAction",
                        action: onEdit)
@@ -105,8 +157,13 @@ struct ClientProfileHero: View {
         }
     }
 
+    /// Her number as VoiceOver's hint on Message and Call (D138), left to right inside a right-to-left language.
+    private var phoneHint: String? {
+        client.phoneE164.map(BidiIsolate.wrapLeftToRight)
+    }
+
     private func heroAction(
-        icon: Icon, title: LocalizedStringKey, identifier: String, action: @escaping () -> Void
+        icon: Icon, title: LocalizedStringKey, identifier: String, hint: String? = nil, action: @escaping () -> Void
     ) -> some View {
         Button(action: action) {
             VStack(spacing: Spacing.xs) {
@@ -125,6 +182,7 @@ struct ClientProfileHero: View {
             .frame(minWidth: 64, minHeight: Spacing.touchTarget)
         }
         .buttonStyle(.plain)
+        .accessibilityHint(hint.map { Text(verbatim: $0) } ?? Text(verbatim: ""))
         .accessibilityIdentifier(identifier)
     }
 }

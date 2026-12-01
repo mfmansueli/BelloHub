@@ -17,14 +17,9 @@ struct HomeRegistrationCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            HStack(alignment: .top, spacing: Spacing.row) {
-                Image(icon: .userPlus)
-                    .foregroundStyle(Palette.roseDeepText)
-                    .frame(width: Spacing.touchTarget, height: Spacing.touchTarget)
-                    .background(
-                        Palette.roseWash, in: RoundedRectangle(cornerRadius: Radius.control, style: .continuous)
-                    )
-                    .accessibilityHidden(true)
+            IconBesideText {
+                IconTile(icon: .userPlus, tint: .rose)
+            } words: {
                 VStack(alignment: .leading, spacing: Spacing.xxs) {
                     Text(title)
                         .font(Typography.bodyStrong).foregroundStyle(Palette.ink)
@@ -35,16 +30,17 @@ struct HomeRegistrationCard: View {
                         .font(Typography.meta).foregroundStyle(Palette.ink2)
                         .fixedSize(horizontal: false, vertical: true)
                 }
-                .frame(maxWidth: .infinity, alignment: .leading)
             }
-            FittingRow(fillsWidth: true) {
-                Button(action: onSeePlans) { Text("registration.nudge.seePlans").frame(maxWidth: .infinity) }
-                    .buttonStyle(.belloSecondary)
-                    .accessibilityIdentifier("home.registrationCard.plansButton")
-                Button(action: onDismiss) { Text("registration.nudge.notNow").frame(maxWidth: .infinity) }
-                    .buttonStyle(.belloTertiary)
-                    .accessibilityIdentifier("home.registrationCard.dismissButton")
-            }
+            // The held clients card's structure, which takes this card's place once new clients wait: the plan full
+            // width, then the quiet way out under it. Side by side, the pair stacked in German and "Not now" alone at
+            // the end left a taller band under its words than the card's top (w5-waiting review).
+            Button(action: onSeePlans) { Text("registration.nudge.seePlans").frame(maxWidth: .infinity) }
+                .buttonStyle(.belloSecondary)
+                .accessibilityIdentifier("home.registrationCard.plansButton")
+            Button(action: onDismiss) { Text("registration.nudge.notNow").frame(maxWidth: .infinity) }
+                .buttonStyle(.belloTertiary)
+                .accessibilityIdentifier("home.registrationCard.dismissButton")
+                .textButtonsAtCardEnd()
         }
         .padding(Spacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -59,18 +55,20 @@ struct HomeRegistrationCard: View {
             LocalizedStringResource(
                 "registration.nudge.fewLeft.title", defaultValue: "\(remaining) free registrations left"
             ).localized(in: locale)
-        case .usedUp:
+        case .usedUp, .held:
             LocalizedStringResource(
                 "registration.nudge.usedUp.title", defaultValue: "You've used your \(limit) free registrations"
             ).localized(in: locale)
         }
     }
 
+    /// In the interface language like the title (`Text` of a resource alone reads the system's).
     private var message: LocalizedStringResource {
-        switch card {
+        let resource: LocalizedStringResource = switch card {
         case .fewLeft: "registration.nudge.fewLeft.message"
-        case .usedUp: "registration.nudge.usedUp.message"
+        case .usedUp, .held: "registration.nudge.usedUp.message"
         }
+        return resource.localized(in: locale)
     }
 }
 

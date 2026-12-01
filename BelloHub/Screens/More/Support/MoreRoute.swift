@@ -29,12 +29,16 @@ enum MoreRoute: Hashable, Sendable {
     case recordTemplate
     /// 6.14 FormTemplates.
     case formTemplates
-    /// Personalization: the options she saved to reuse (techniques, preferences…), to rename, reorder or archive.
+    /// "Respostas salvas" (D130; it was Personalization): every list of answers she reuses, one per field.
     case personalization
+    /// One list of "Respostas salvas", to add, rename, reorder, archive and delete its answers.
+    case savedAnswerList(SavedAnswerList)
     /// 7.1 Account (7.2 LanguageRegion opens from it).
     case account
     /// 7.2 LanguageRegion.
     case languageRegion
+    /// 7.1b Account, Profession (D115).
+    case profession
     /// 7.3 Plan.
     case plan
     /// 7.4 NotificationSettings.
@@ -63,10 +67,10 @@ enum MoreRoute: Hashable, Sendable {
     var section: Section {
         switch self {
         case .services, .products, .bookingPage, .shareLink, .availability, .credentials, .team: .business
-        case .tags, .recordTemplate, .formTemplates, .personalization: .clients
+        case .tags, .recordTemplate, .formTemplates, .personalization, .savedAnswerList: .clients
         case .quickReplies: .messages
         case .plan, .notifications, .aiSettings, .integrations, .privacy, .exportAll, .recoveryKey, .help: .preferences
-        case .account, .languageRegion: .account
+        case .account, .languageRegion, .profession: .account
         }
     }
 }

@@ -25,10 +25,10 @@ struct RecordHistoryContentView: View {
             .navigationSubtitle(Text(verbatim: viewModel.client?.name ?? ""))
             .navigationBarTitleDisplayMode(.inline)
             .task { await viewModel.loadAsync() }
-            .sheet(item: $viewModel.draft) { _ in
+            .belloSheet(item: $viewModel.draft) { _ in
                 RecordCorrectionSheet(viewModel: viewModel).toastHost(inPresentation: true)
             }
-            .sheet(item: $openPhoto) { PhotoDetailSheet(photoID: $0.id, viewModel: viewModel) }
+            .belloSheet(item: $openPhoto) { PhotoDetailSheet(photoID: $0.id, viewModel: viewModel) }
     }
 
     // MARK: - States
@@ -42,14 +42,16 @@ struct RecordHistoryContentView: View {
                 icon: .user, title: Text("recordHistory.missing.title"), message: Text("recordHistory.missing.message")
             )
             .accessibilityIdentifier("recordHistory.missing")
-            .frame(maxHeight: .infinity)
+            .centeredOnScreen()
         } else if let message = viewModel.errorMessage {
             EmptyState(
                 icon: .alert, title: Text("recordHistory.error.title"), message: Text(message),
-                actionTitle: "recordHistory.error.retry", action: viewModel.load
+                actions: [
+                    .primary(Text("recordHistory.error.retry"), id: "recordHistory.retryButton", action: viewModel.load)
+                ]
             )
             .accessibilityIdentifier("recordHistory.error")
-            .frame(maxHeight: .infinity)
+            .centeredOnScreen()
         } else {
             VStack(spacing: Spacing.md) {
                 Skeleton(height: 90, cornerRadius: Radius.card)
@@ -71,10 +73,9 @@ struct RecordHistoryContentView: View {
         return ScrollView {
             VStack(alignment: .leading, spacing: Spacing.lg) {
                 if viewModel.items.contains(where: \.isLocked) {
-                    InlineNotice(
-                        style: .info, title: "recordHistory.locked.title", message: "recordHistory.locked.message"
-                    )
-                    .accessibilityIdentifier("recordHistory.lockNotice")
+                    // Level 1 (D125): an explanation; the lock on each row already says which ones.
+                    StatusLine(text: Text("recordHistory.locked.message"), icon: .lock)
+                        .accessibilityIdentifier("recordHistory.lockNotice")
                 }
                 if let message = viewModel.actionErrorMessage, viewModel.draft == nil, openPhoto == nil {
                     ErrorNotice(
@@ -118,8 +119,7 @@ struct RecordHistoryContentView: View {
 
     private func incidents(formatters: Formatters) -> some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            Text("recordHistory.incidents.title").font(Typography.section).foregroundStyle(Palette.ink)
-                .accessibilityAddTraits(.isHeader)
+            SectionHeader("recordHistory.incidents.title", placement: .inline)
             ListCard(dividerInset: Spacing.md) {
                 ForEach(viewModel.incidents) { incident in
                     IncidentRow(incident: incident, formatters: formatters)

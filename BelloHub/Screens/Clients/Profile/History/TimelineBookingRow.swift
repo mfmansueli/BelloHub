@@ -14,24 +14,24 @@ struct TimelineBookingRow: View {
     let now: Date
     /// Present for a completed booking with no record: opens the visit flow for it.
     var onRecord: (() -> Void)?
+    /// False inside the record's History, whose own column already carries the kind's icon (D128).
+    var showsIcon = true
     @Environment(\.locale) private var locale
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     /// The icon column, scaled with the row's text with no AX3 cap: the icon sits in the line it belongs to.
     @ScaledMetric(relativeTo: .subheadline) private var iconColumn: CGFloat = 28
 
     var body: some View {
         HStack(alignment: .center, spacing: Spacing.row) {
-            Image(icon: icon)
-                .font(Typography.metaStrong)
-                .foregroundStyle(iconColor)
-                .frame(width: iconColumn)
-                .accessibilityHidden(true)
-            // At accessibility sizes the fill-in chip goes under the text, so neither is squeezed; otherwise the chip
-            // keeps its own width and the day and service wrap beside it.
-            let layout = dynamicTypeSize.isAccessibilitySize
-                ? AnyLayout(VStackLayout(alignment: .leading, spacing: Spacing.sm))
-                : AnyLayout(HStackLayout(alignment: .center, spacing: Spacing.row))
-            layout {
+            if showsIcon {
+                Image(icon: icon)
+                    .font(Typography.metaStrong)
+                    .foregroundStyle(iconColor)
+                    .frame(width: iconColumn)
+                    .accessibilityHidden(true)
+            }
+            // The fill-in button goes under the text at every size (ROW-1): beside it, "Preencher" or "Ausfüllen"
+            // squeezed the day and the service into a narrow column.
+            VStack(alignment: .leading, spacing: Spacing.sm) {
                 VStack(alignment: .leading, spacing: Spacing.xxs) {
                     Text(verbatim: "\(formatters.recentDate(appointment.startsAt, now: now)) · "
                         + appointment.serviceName)
@@ -41,11 +41,11 @@ struct TimelineBookingRow: View {
                         .font(Typography.metaStrong)
                         .foregroundStyle(ink)
                 }
-                .frame(maxWidth: .infinity, alignment: .leading)
+                .fixedSize(horizontal: false, vertical: true)
                 if let onRecord {
+                    // An action, not a choice (D108 rule 7).
                     Button(action: onRecord) { Text("clientRecord.pending.fill") }
-                        .buttonStyle(.belloChip(selected: false))
-                        .fixedSize(horizontal: true, vertical: false)
+                        .buttonStyle(.belloSecondary)
                         .accessibilityIdentifier("clientRecord.pending.fill.\(appointment.id.uuidString)")
                 }
             }

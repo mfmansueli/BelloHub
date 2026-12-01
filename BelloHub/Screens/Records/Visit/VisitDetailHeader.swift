@@ -18,12 +18,7 @@ struct VisitDetailHeader: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            HStack(alignment: .firstTextBaseline, spacing: Spacing.sm) {
-                Text(verbatim: dayText)
-                    .font(Typography.metaStrong)
-                    .foregroundStyle(Palette.ink2)
-                    .accessibilityIdentifier("visitDetail.day")
-                Spacer(minLength: Spacing.sm)
+            CardMetaLine(text: Text(verbatim: dayText), identifier: "visitDetail.day") {
                 VisitStateChip(state: state, showsFinalized: true)
                     .accessibilityIdentifier("visitDetail.state")
             }
@@ -36,10 +31,8 @@ struct VisitDetailHeader: View {
             if !visitDate.isVisitDay {
                 Button(action: onSetDay) {
                     Label { Text("visitDetail.setDay") } icon: { Image(icon: .calendar) }
-                        .font(Typography.metaStrong)
-                        .foregroundStyle(Palette.roseText)
-                        .frame(minHeight: Spacing.touchTarget)
                 }
+                .buttonStyle(.belloLink)
                 .accessibilityIdentifier("visitDetail.setDayInline")
             }
         }
@@ -69,7 +62,7 @@ struct VisitDetailHeader: View {
             Text(spoken: LocalizedStringResource(
                 "visitDetail.status.open", defaultValue: "Finalized · editable for \(time)"
             ), locale: locale)
-                .font(Typography.meta).foregroundStyle(Palette.amberText)
+                .font(Typography.meta).foregroundStyle(Palette.ink2)
         case .locked:
             Text("visitDetail.status.locked")
                 .font(Typography.meta).foregroundStyle(Palette.ink2)

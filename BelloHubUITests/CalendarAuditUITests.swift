@@ -36,9 +36,10 @@ final class CalendarAuditUITests: XCTestCase {
             let tag = "\(locale)\(largestText ? " AX5" : "")"
             app.openCalendarTab()
             XCTAssertTrue(app.calendarVisits.firstMatch.waitToExist(timeout: 10), "\(tag) day has visits")
-            // At AX5 in English the date row once made the tab ~90 pt wider than the iPhone (Next half off screen).
-            let next = app.buttons["calendar.nextButton"]
-            XCTAssertTrue(app.windows.firstMatch.frame.contains(next.frame), "\(tag) Next lies on the screen")
+            // At AX5 in English the old date row once made the tab ~90 pt wider than the iPhone (w4-calfix): the
+            // header's widest part, the mode control, must lie on the screen.
+            let mode = app.element("calendar.modePicker")
+            XCTAssertTrue(app.windows.firstMatch.frame.contains(mode.frame), "\(tag) Day and Week lie on the screen")
             try audit(app, "\(tag) day")
             try auditWeek(app, tag: tag, largestText: largestText)
             try auditWeekGlance(app, tag: tag)
@@ -50,12 +51,12 @@ final class CalendarAuditUITests: XCTestCase {
     }
 
     private func auditWeek(_ app: XCUIApplication, tag: String, largestText: Bool) throws {
-        let modes = app.segmentedControls["calendar.modePicker"]
-        XCTAssertTrue(modes.waitToExist(timeout: 5), "\(tag) mode picker")
+        XCTAssertNotNil(app.segmentedChoiceForm("calendar.modePicker"), "\(tag) mode picker")
         // The segments come in the picker's order (Day, Week) in every language: in Arabic Day is drawn on the right
         // but is still element 0. Swapping them for right-to-left left `ar` on the week after this step, so the
-        // reschedule step long-pressed a row of the week (docs/agent-notes/w4-calfix.md).
-        modes.buttons.element(boundBy: 1).tap()
+        // reschedule step long-pressed a row of the week (docs/agent-notes/w4-calfix.md). At the accessibility sizes
+        // the choice is the menu row, whose items come in the same order (SEG-1).
+        app.chooseSegment("calendar.modePicker", index: 1)
         // At accessibility sizes the week is a list of days, so today's visit may be below the fold.
         var scrolls = 0
         while !app.calendarVisits.firstMatch.waitToExist(timeout: 2), scrolls < 8 {
@@ -74,13 +75,15 @@ final class CalendarAuditUITests: XCTestCase {
             XCTAssertTrue(app.calendarVisits.firstMatch.waitToExist(timeout: 5), "\(tag) back on the week")
         }
         try audit(app, "\(tag) week")
-        modes.buttons.element(boundBy: 0).tap()
+        app.chooseSegment("calendar.modePicker", index: 0)
         XCTAssertTrue(app.element("calendar.modePicker").waitToExist(timeout: 5))
     }
 
     private func auditWeekGlance(_ app: XCUIApplication, tag: String) throws {
-        app.tapButton("calendar.weekGlanceButton")
-        XCTAssertTrue(app.element("weekGlance.subtitle").waitToExist(timeout: 10), "\(tag) week glance")
+        app.chooseMenuItem(
+            "calendar.weekGlanceButton", englishLabel: "This week", from: "calendar.moreMenu",
+            opens: app.element("weekGlance.subtitle"), timeout: 10
+        )
         XCTAssertTrue(app.element("weekGlance.tile.leftToday").waitToExist(timeout: 10), "\(tag) week glance data")
         try audit(app, "\(tag) week glance")
         app.swipeUp()
@@ -94,7 +97,7 @@ final class CalendarAuditUITests: XCTestCase {
         let confirm = app.element("newAppointment.confirmButton")
         XCTAssertTrue(confirm.waitToExist(timeout: 5), "\(tag) new appointment")
         try audit(app, "\(tag) new appointment")
-        app.tapButton("newAppointment.client.0")
+        app.choose("newAppointment.client.0", from: "newAppointment.clientRow")
         app.swipeUp()
         try audit(app, "\(tag) new appointment, lower half")
         app.tapButton("newAppointment.cancelButton")
@@ -123,13 +126,16 @@ final class CalendarAuditUITests: XCTestCase {
     }
 
     private func auditBlockTime(_ app: XCUIApplication, tag: String) throws {
-        app.tapButton("calendar.moreMenu")
-        app.tapButton("calendar.blockTimeButton")
-        XCTAssertTrue(app.element("blockTime.saveButton").waitToExist(timeout: 5), "\(tag) block time")
+        app.chooseMenuItem(
+            "calendar.blockTimeButton", englishLabel: "Block time", from: "calendar.moreMenu",
+            opens: app.element("blockTime.saveButton")
+        )
         try audit(app, "\(tag) block time")
-        let scope = app.segmentedControls["blockTime.scopePicker"]
-        XCTAssertTrue(scope.waitToExist(timeout: 5), "\(tag) scope picker")
-        scope.buttons.element(boundBy: 1).tap()
+        XCTAssertNotNil(app.segmentedChoiceForm("blockTime.scopePicker"), "\(tag) scope picker")
+        // At the largest sizes the scope sits under the day chips, below the sheet's first screen; the drag starts
+        // mid-screen, on the content, since the pinned Block time bar does not scroll.
+        _ = app.scrollUntilVisible(app.buttons["blockTime.scopePicker"].firstMatch, limit: 6)
+        app.chooseSegment("blockTime.scopePicker", index: 1)
         app.swipeUp()
         try audit(app, "\(tag) block time, lower half")
         app.tapButton("blockTime.cancelButton")

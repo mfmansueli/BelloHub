@@ -10,7 +10,7 @@ export type Severity = 'DEBUG' | 'INFO' | 'WARNING' | 'ERROR';
 type LogValue = string | number | boolean;
 
 /** The closed list of field names. Add a name here only if it can never hold personal data. */
-const ID_FIELDS = ['uid', 'ownerUid', 'bookingId', 'itemId', 'requestId', 'waitlistId', 'holdId', 'accountId', 'scope'] as const;
+const ID_FIELDS = ['uid', 'ownerUid', 'bookingId', 'itemId', 'linkId', 'requestId', 'waitlistId', 'holdId', 'accountId', 'scope'] as const;
 const LABEL_FIELDS = ['kind', 'status', 'decision', 'code', 'function', 'reason', 'phase', 'job', 'platform', 'suite', 'provider', 'template'] as const;
 const NUMBER_FIELDS = [
   'count',
@@ -26,6 +26,7 @@ const NUMBER_FIELDS = [
   'portals',
   'movedSlugs',
   'lapsedLinks',
+  'formLinks',
   'attempts',
   'waitlist',
   'requests',

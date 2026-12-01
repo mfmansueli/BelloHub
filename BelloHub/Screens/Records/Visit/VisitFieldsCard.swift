@@ -11,6 +11,9 @@ import SwiftUI
 struct VisitFieldsCard: View {
     let values: RecordCurrentValues
     let entries: [RecordFieldEntry]
+    /// Her corrections after the lock: a corrected field says when and why under its value.
+    var corrections: [RecordCorrection] = []
+    var now = Date()
     @Environment(\.locale) private var locale
 
     var body: some View {
@@ -38,6 +41,8 @@ struct VisitFieldsCard: View {
         let label: String
         let value: String
         var isPrivate = false
+        /// The `RecordCorrection.fieldKey` of this row.
+        var fieldKey: String { id == "products" ? RecordCorrectableField.productsUsed.rawValue : id }
     }
 
     private var formatters: Formatters {
@@ -106,10 +111,7 @@ struct VisitFieldsCard: View {
     }
 
     private func groupTitle(_ title: LocalizedStringKey) -> some View {
-        Text(title)
-            .font(Typography.section)
-            .foregroundStyle(Palette.ink)
-            .accessibilityAddTraits(.isHeader)
+        SectionHeader(title: Text(title), placement: .inline)
     }
 
     /// The answer. A private field cannot be selected, so it never reaches the clipboard, which Universal Clipboard
@@ -124,6 +126,21 @@ struct VisitFieldsCard: View {
             text
         } else {
             text.textSelection(.enabled)
+        }
+    }
+
+    @ViewBuilder
+    private func correctedLine(_ row: Row) -> some View {
+        if let mark = VisitCorrectionMarks.mark(
+            fieldKey: row.fieldKey, in: corrections, now: now, calendar: formatters.calendar
+        ) {
+            let when = formatters.daysAgo(mark.daysAgo, inSentence: true)
+            Text(LocalizedStringResource(
+                "visitDetail.corrected", defaultValue: "Corrected \(when) · \(BidiIsolate.wrap(mark.reason))"
+            ))
+                .font(Typography.footnote)
+                .foregroundStyle(Palette.ink2)
+                .fixedSize(horizontal: false, vertical: true)
         }
     }
 
@@ -142,6 +159,7 @@ struct VisitFieldsCard: View {
                 }
             }
             value(row)
+            correctedLine(row)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .combine)

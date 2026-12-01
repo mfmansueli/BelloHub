@@ -29,18 +29,17 @@ struct LanguageRegionContentView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.lg) {
-                Text("languageRegion.subtitle").font(Typography.body).foregroundStyle(Palette.ink2)
                 notices
                 AppLanguageSection()
-                regionSection
+                RegionSection(viewModel: viewModel)
                 TimeZoneSection(options: viewModel.timeZoneOptions, selection: timeZoneBinding)
-                languageSection
+                BusinessLanguageSection(viewModel: viewModel)
                 setsSection
-                currencySection
+                CurrencySection(viewModel: viewModel)
                 weekSection
                 messagesSection
                 wordsSection
-                pageLanguagesSection
+                PageLanguagesSection(viewModel: viewModel)
             }
             .padding(.horizontal, Spacing.gutter)
             .padding(.top, Spacing.md)
@@ -48,88 +47,39 @@ struct LanguageRegionContentView: View {
         }
         .background(Palette.bg)
         .navigationTitle(Text("languageRegion.title"))
-        .navigationBarTitleDisplayMode(.large)
+        .navigationBarTitleDisplayMode(.inline)
         // With changes not saved, Back becomes Cancel and asks first: a long screen with Save only at the top lost
         // them silently (SET-22). Without changes the system Back stays.
         .navigationBarBackButtonHidden(viewModel.hasUnsavedChanges)
         .toolbar {
             if viewModel.hasUnsavedChanges {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button { confirmsDiscard = true } label: { Text("common.cancel") }
+                    Button(role: .cancel) { confirmsDiscard = true }
                         .accessibilityIdentifier("languageRegion.cancelButton")
                         .keyboardShortcut(.cancelAction)
+                        .discardChangesDialog(
+                            isPresented: $confirmsDiscard, identifier: "languageRegion.discardButton",
+                            onDiscard: { dismiss() }
+                        )
                 }
             }
             ToolbarItem(placement: .confirmationAction) {
-                Button(action: viewModel.save) { Text("languageRegion.save") }
+                Button(role: .confirm, action: viewModel.save)
                     .disabled(!viewModel.canSave)
                     .accessibilityIdentifier("languageRegion.saveButton")
                     .keyboardShortcut(.defaultAction)
             }
-        }
-        .confirmationDialog(
-            Text("clientForm.discard.title"), isPresented: $confirmsDiscard, titleVisibility: .visible
-        ) {
-            Button(role: .destructive) { dismiss() } label: { Text("clientForm.discard.confirm") }
-                .accessibilityIdentifier("languageRegion.discardButton")
-            Button(role: .cancel) {} label: { Text("clientForm.discard.keep") }
         }
         .task { await viewModel.loadPolicies() }
     }
 
     // MARK: - Sections
 
+    /// A failed save only. The "Saved." box is gone (D125): Save greys out, the haptic plays and VoiceOver hears it.
     @ViewBuilder
     private var notices: some View {
         if let message = viewModel.errorMessage {
             ErrorNotice(message: message).accessibilityIdentifier("languageRegion.error")
-        }
-        if viewModel.saved {
-            InlineNotice(style: .info, title: "languageRegion.saved")
-                .accessibilityIdentifier("languageRegion.savedNotice")
-                .task {
-                    try? await Task.sleep(for: .seconds(3))
-                    viewModel.dismissSaved()
-                }
-        }
-    }
-
-    /// The region presets as selectable rows, the chosen one ticked.
-    private var regionSection: some View {
-        SettingsSection(title: "languageRegion.section.region") {
-            ListCard(dividerInset: 72) {
-                ForEach(viewModel.presets) { preset in
-                    RegionPresetRow(preset: preset, isSelected: preset.code == viewModel.draft.regionCode) {
-                        viewModel.choose(preset)
-                    }
-                }
-            }
-        }
-    }
-
-    /// The language of her messages and page, apart from the region (a Spanish speaker in the United States).
-    private var languageSection: some View {
-        SettingsSection(
-            title: "languageRegion.section.language", subtitle: "languageRegion.section.language.subtitle"
-        ) {
-            ListCard(dividerInset: Spacing.md) {
-                HStack(spacing: Spacing.row) {
-                    Text("languageRegion.language").font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                    Picker(selection: languageBinding) {
-                        ForEach(AppLocalization.allCases) { localization in
-                            Text(verbatim: localization.nativeName).tag(localization)
-                        }
-                    } label: {
-                        Text("languageRegion.language")
-                    }
-                    .pickerStyle(.menu)
-                    .tint(Palette.roseText)
-                    .accessibilityIdentifier("languageRegion.languageMenu")
-                }
-                .padding(.horizontal, Spacing.md)
-                .padding(.vertical, Spacing.sm)
-            }
         }
     }
 
@@ -137,42 +87,9 @@ struct LanguageRegionContentView: View {
         SettingsSection(title: "languageRegion.section.sets") {
             ListCard(dividerInset: Spacing.md) {
                 ForEach(viewModel.preview.rows) { row in
-                    HStack(alignment: .firstTextBaseline, spacing: Spacing.row) {
-                        Text(LocalizedStringKey(row.key)).font(Typography.meta).foregroundStyle(Palette.ink2)
-                        Spacer(minLength: Spacing.sm)
-                        Text(verbatim: row.value).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                            .multilineTextAlignment(.trailing)
-                    }
-                    .padding(.horizontal, Spacing.md)
-                    .padding(.vertical, Spacing.sm)
-                    .accessibilityElement(children: .combine)
-                    .accessibilityIdentifier(row.key)
+                    LabeledValueRow(LocalizedStringKey(row.key), verbatim: row.value)
+                        .accessibilityIdentifier(row.key)
                 }
-            }
-        }
-    }
-
-    private var currencySection: some View {
-        SettingsSection(
-            title: "languageRegion.section.currency", subtitle: "languageRegion.section.currency.subtitle"
-        ) {
-            ListCard(dividerInset: Spacing.md) {
-                HStack(spacing: Spacing.row) {
-                    Text("languageRegion.currency").font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                    Picker(selection: currencyBinding) {
-                        ForEach(viewModel.currencyOptions, id: \.self) { code in
-                            Text(verbatim: currencyLabel(code)).tag(code)
-                        }
-                    } label: {
-                        Text("languageRegion.currency")
-                    }
-                    .pickerStyle(.menu)
-                    .tint(Palette.roseText)
-                    .accessibilityIdentifier("languageRegion.currencyMenu")
-                }
-                .padding(.horizontal, Spacing.md)
-                .padding(.vertical, Spacing.sm)
             }
         }
     }
@@ -216,55 +133,24 @@ struct LanguageRegionContentView: View {
         SettingsSection(title: "languageRegion.section.words", subtitle: "languageRegion.section.words.subtitle") {
             ListCard(dividerInset: Spacing.md) {
                 // Editable here since the setup no longer asks (routine-a item 3); saved with the rest on Save.
-                HStack(spacing: Spacing.row) {
-                    Text("languageRegion.clientTerm").font(Typography.meta).foregroundStyle(Palette.ink2)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                    Picker(selection: clientTermBinding) {
-                        ForEach(ClientTerm.allCases) { term in
-                            Text(verbatim: term.titlePlural(in: locale)).tag(term)
-                        }
-                    } label: {
-                        Text("languageRegion.clientTerm")
+                // The shared menu row (ROW-1): "Müşterilerinize verdiğiniz ad" and its value never squeeze each other.
+                MenuRow(
+                    title: "languageRegion.clientTerm", selection: clientTermBinding,
+                    value: viewModel.draft.clientTerm.titlePlural(in: locale),
+                    titleFont: Typography.meta, titleColor: Palette.ink2
+                ) {
+                    ForEach(ClientTerm.allCases) { term in
+                        Text(verbatim: term.titlePlural(in: locale)).tag(term)
                     }
-                    .pickerStyle(.menu)
-                    .tint(Palette.roseText)
-                    .accessibilityIdentifier("languageRegion.clientTermMenu")
                 }
+                .accessibilityIdentifier("languageRegion.clientTermMenu")
                 .padding(.horizontal, Spacing.md)
-                .padding(.vertical, Spacing.sm)
                 .accessibilityIdentifier("languageRegion.clientTermRow")
             }
         }
     }
 
-    /// Every localization as a switch; the business language is on and cannot be switched off.
-    private var pageLanguagesSection: some View {
-        SettingsSection(
-            title: "languageRegion.section.pageLanguages", subtitle: "languageRegion.section.pageLanguages.subtitle"
-        ) {
-            ListCard(dividerInset: Spacing.md) {
-                ForEach(AppLocalization.allCases) { localization in
-                    ToggleRow(
-                        title: localization.nativeName,
-                        subtitle: localization == viewModel.draft.localization
-                            ? String(interface: LocalizedStringResource("languageRegion.pageLanguage.business")) : nil,
-                        isOn: Binding(
-                            get: { viewModel.isOnPage(localization) },
-                            set: { _ in viewModel.togglePageLanguage(localization) }
-                        ),
-                        identifier: "languageRegion.pageLanguage.\(localization.rawValue)"
-                    )
-                    .disabled(localization == viewModel.draft.localization)
-                }
-            }
-        }
-    }
-
     // MARK: - Bindings
-
-    private var languageBinding: Binding<AppLocalization> {
-        Binding(get: { viewModel.draft.localization }, set: { viewModel.choose($0) })
-    }
 
     private var timeZoneBinding: Binding<String> {
         Binding(get: { viewModel.draft.timeZoneID }, set: { viewModel.setTimeZone($0) })
@@ -274,20 +160,11 @@ struct LanguageRegionContentView: View {
         Binding(get: { viewModel.draft.clientTerm }, set: { viewModel.setClientTerm($0) })
     }
 
-    private var currencyBinding: Binding<String> {
-        Binding(get: { viewModel.draft.currencyCode }, set: { viewModel.setCurrency($0) })
-    }
-
     private var weekStartBinding: Binding<Int> {
         Binding(get: { viewModel.weekConfig.firstWeekday }, set: { viewModel.setFirstWeekday($0) })
     }
 
     private var clockBinding: Binding<Bool> {
         Binding(get: { viewModel.weekConfig.use24Hour }, set: { viewModel.setUse24Hour($0) })
-    }
-
-    private func currencyLabel(_ code: String) -> String {
-        let name = locale.localizedString(forCurrencyCode: code) ?? code
-        return "\(code) · \(name)"
     }
 }

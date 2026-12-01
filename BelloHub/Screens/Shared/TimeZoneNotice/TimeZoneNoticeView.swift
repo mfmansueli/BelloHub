@@ -5,7 +5,7 @@
 
 import SwiftUI
 
-/// The time-zone notice of a screen (tz-mismatch-notice): a card on Home, a quieter row at the top of Calendar. It
+/// The time-zone notice of a screen (tz-mismatch-notice): one quiet row with a menu, on Home and Calendar. It
 /// reads the Services from the environment and hands them to `TimeZoneNoticeContent`, which owns the ViewModel (a View
 /// cannot read the environment in its `init`). Shows nothing when the zones agree, when she kept this pair, or in a
 /// preview that does not inject `TimeZoneNoticeService`.

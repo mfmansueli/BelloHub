@@ -23,7 +23,7 @@ struct FormattersTests {
     @Test("Money is the Foundation currency style in the reader's locale, for every localization",
           arguments: AppLocalization.allCases)
     func moneyMatchesFoundation(localization: AppLocalization) {
-        let formatters = Self.formatters(localization.rawValue, currency: "EUR")
+        let formatters = Formatters(locale: localization.locale, timeZone: .gmt, currencyCode: "EUR")
         let expected = Decimal(1234.5).formatted(Decimal.FormatStyle.Currency(code: "EUR").locale(localization.locale))
 
         #expect(formatters.money(1234.5) == expected)
@@ -36,7 +36,7 @@ struct FormattersTests {
         var calendar = Calendar(identifier: .gregorian)
         calendar.locale = localization.locale
         calendar.timeZone = zone
-        let formatters = Self.formatters(localization.rawValue)
+        let formatters = Formatters(locale: localization.locale, timeZone: zone, currencyCode: "BRL")
         let timeStyle = Date.FormatStyle(locale: localization.locale, calendar: calendar, timeZone: zone)
             .hour().minute()
         let dateStyle = Date.FormatStyle(locale: localization.locale, calendar: calendar, timeZone: zone)
@@ -112,13 +112,17 @@ struct FormattersTests {
         #expect(english.duration(minutes: 45) == "45 min")
     }
 
-    @Test("Arabic regions that use Arabic-Indic digits get them from Foundation, not from us")
+    @Test("Arabic writes Western digits in every region, Egypt and the Emirates alike (D124)")
     func arabicDigits() {
-        let egypt = Self.formatters("ar_EG", currency: "EGP")
-        let uae = Self.formatters("ar_AE", currency: "AED")
+        let zone = TimeZone(identifier: "Asia/Dubai") ?? .gmt
+        let egypt = Formatters(locale: InterfaceLanguage.locale(for: .ar, device: Locale(identifier: "ar_EG")),
+                               timeZone: zone, currencyCode: "EGP")
+        let uae = Formatters(locale: InterfaceLanguage.locale(for: .ar, device: Locale(identifier: "ar_AE")),
+                             timeZone: zone, currencyCode: "AED")
 
-        #expect(egypt.number(123) == Int(123).formatted(.number.locale(Locale(identifier: "ar_EG"))))
-        #expect(uae.number(123) == Int(123).formatted(.number.locale(Locale(identifier: "ar_AE"))))
+        #expect(egypt.number(123) == "123")
+        #expect(uae.number(123) == "123")
+        #expect(egypt.time(Self.instant, use24Hour: true) == "21:30")
     }
 
     @Test("Calendar is Gregorian everywhere, also for Arabic and Hindi")
@@ -134,5 +138,25 @@ struct FormattersTests {
                                     firstWeekday: 2)
 
         #expect(formatters.calendar.firstWeekday == 2)
+    }
+
+    // MARK: - Right to left
+
+    @Test("In Arabic a Latin currency symbol reads in its own order beside the number (R$, US$, Rp), never $R",
+          arguments: [("BRL", "R$"), ("USD", "US$"), ("IDR", "IDR")])
+    func latinSymbolKeepsItsOrderInArabic(currency: String, symbol: String) {
+        let formatters = Self.formatters("ar", currency: currency)
+        for price in [formatters.money(240), formatters.moneyTotal(240), formatters.moneyTotal(240.5)] {
+            let line = BidiVisualOrder.rightToLeftLine("مواعيد بقيمة \(BidiIsolate.wrap(price)) بانتظار موافقتك")
+            #expect(line.contains(symbol), "\(line)")
+            #expect(!line.contains("$R") && !line.contains("$SU"), "\(line)")
+        }
+    }
+
+    @Test("A symbol with no Latin letters and left-to-right languages are left as Foundation writes them")
+    func symbolIsolationOnlyWhereNeeded() {
+        let riyal = Decimal(250).formatted(Decimal.FormatStyle.Currency(code: "SAR").locale(Locale(identifier: "ar")))
+        #expect(Self.formatters("ar", currency: "SAR").money(250) == riyal)
+        #expect(!Self.formatters("pt_BR").money(240).unicodeScalars.contains("\u{2066}"))
     }
 }

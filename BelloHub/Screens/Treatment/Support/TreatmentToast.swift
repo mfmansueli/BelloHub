@@ -51,6 +51,19 @@ enum TreatmentToast {
         String(interface: LocalizedStringResource("toast.visitForm.reuseSaved", defaultValue: "Saved for next time"))
     }
 
+    /// Owner 2026-11-28: one of her answers or choices left her template from the visit form's list; the row goes in
+    /// view, so VoiceOver hears it.
+    static var optionDeleted: String {
+        String(interface: LocalizedStringResource("toast.visitForm.optionDeleted", defaultValue: "Option deleted"))
+    }
+
+    /// Owner 2026-11-28: a choice of her own field cannot go, because a choice field keeps at least two options.
+    static var optionKeepsTwo: String {
+        String(interface: LocalizedStringResource(
+            "toast.visitForm.optionKeepsTwo", defaultValue: "A field with choices needs at least two"
+        ))
+    }
+
     /// W46: her saved options could not be reached.
     static var reuseFailed: String {
         String(interface: LocalizedStringResource(

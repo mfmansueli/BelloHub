@@ -30,6 +30,9 @@ final class EditAppointmentViewModel {
     var note = ""
     /// The add-ons she can tick: the ones she offers, plus any the visit has that she no longer offers.
     private(set) var availableAddOns: [AppointmentAddOn] = []
+    /// The ones of `availableAddOns` that are on her list, so their rows offer Edit and Delete (PICK-2); the others are
+    /// the visit's own, kept as they were booked.
+    private(set) var offeredAddOnIDs: Set<UUID> = []
     private(set) var addOnIDs: Set<UUID> = []
     /// One field per guest; a name is optional (D48).
     private(set) var guestNames: [String] = []
@@ -138,12 +141,7 @@ final class EditAppointmentViewModel {
             }
             services = ((try? await vault.repository?.services()) ?? []).filter(\.isActive)
             serviceID = services.contains { $0.id == found.serviceID } ? found.serviceID : nil
-            let offered = ((try? await vault.repository?.addOns()) ?? []).filter(\.isOffered)
-                .sorted { ($0.position, $0.name) < ($1.position, $1.name) }
-                .map { AppointmentAddOn(addOnID: $0.id, name: $0.name, minutes: $0.minutes) }
-            availableAddOns = offered + found.addOns.filter { booked in
-                !offered.contains { $0.addOnID == booked.addOnID }
-            }
+            showAddOns((try? await vault.repository?.addOns()) ?? [], bookedWith: found)
             addOnIDs = Set(found.addOns.map(\.addOnID))
             guestNames = AppointmentEditRules.guestFields(of: found)
             await loadPlans(of: found)
@@ -155,7 +153,7 @@ final class EditAppointmentViewModel {
         } catch {
             errorMessage = String(interface: LocalizedStringResource(
                 "appointmentEdit.error.load",
-                defaultValue: "We could not read this appointment. Check that your iPhone is unlocked and try again."
+                defaultValue: "Couldn't open this appointment. Unlock your iPhone and try again."
             ))
             phase = .notFound
         }
@@ -217,6 +215,54 @@ final class EditAppointmentViewModel {
     func toggleAddOn(_ id: UUID) {
         guard canChangeExtras else { return }
         if addOnIDs.contains(id) { addOnIDs.remove(id) } else { addOnIDs.insert(id) }
+    }
+
+    /// The add-ons as the pushed multiple choice list reads and writes them (D108).
+    func setAddOns(_ ids: Set<UUID>) {
+        guard canChangeExtras else { return }
+        addOnIDs = ids.intersection(Set(availableAddOns.map(\.addOnID)))
+    }
+
+    /// "New service" on the pushed list: the service just created is offered and chosen.
+    func serviceWasCreated(_ service: Service) {
+        guard canChangeService, service.isActive else { return }
+        if !services.contains(where: { $0.id == service.id }) { services.append(service) }
+        serviceID = service.id
+    }
+
+    /// Edit or Delete on the pushed service list (PICK-2): reads her active services again. A chosen service that is
+    /// gone or switched off goes back to the visit's own (nil), which the list offers by its name.
+    func servicesDidChange() async {
+        guard canChangeService, let loaded = try? await vault.repository?.services() else { return }
+        services = loaded.filter(\.isActive)
+        if !services.contains(where: { $0.id == serviceID }) { serviceID = nil }
+    }
+
+    /// "New add-on" on the pushed list: the add-on just created is offered and added to the visit.
+    func addOnWasCreated(_ addOn: AddOn) {
+        guard canChangeExtras, addOn.isOffered else { return }
+        if !availableAddOns.contains(where: { $0.addOnID == addOn.id }) {
+            availableAddOns.append(AppointmentAddOn(addOnID: addOn.id, name: addOn.name, minutes: addOn.minutes))
+        }
+        offeredAddOnIDs.insert(addOn.id)
+        addOnIDs.insert(addOn.id)
+    }
+
+    /// Edit or Delete on the pushed add-on list (PICK-2): reads her add-ons again. One that is gone or switched off
+    /// leaves the list and the edit, unless the visit was booked with it: deleting it from her list never changes a
+    /// visit, so it stays as it was booked.
+    func addOnsDidChange() async {
+        guard let appointment, let loaded = try? await vault.repository?.addOns() else { return }
+        showAddOns(loaded, bookedWith: appointment)
+        addOnIDs.formIntersection(availableAddOns.map(\.addOnID))
+    }
+
+    /// The add-ons she can tick: the ones she offers, in her order, then any the visit has that she no longer offers.
+    private func showAddOns(_ all: [AddOn], bookedWith visit: Appointment) {
+        let offered = all.filter(\.isOffered).sorted { ($0.position, $0.name) < ($1.position, $1.name) }
+            .map { AppointmentAddOn(addOnID: $0.id, name: $0.name, minutes: $0.minutes) }
+        offeredAddOnIDs = Set(offered.map(\.addOnID))
+        availableAddOns = offered + visit.addOns.filter { !offeredAddOnIDs.contains($0.addOnID) }
     }
 
     func addGuest() {

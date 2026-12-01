@@ -8,7 +8,8 @@ import SwiftUI
 /// Opens from her avatar on Home: her profile, her booking link ready to copy or share, and the settings that keep the
 /// business running (booking page, services, hours, products, record fields, plan, notifications, language), then
 /// Lock now and All settings. A row closes the sheet and opens the same screen as in More, on the More tab: one screen
-/// per setting, so nothing here can drift from More.
+/// per setting, so nothing here can drift from More. Her avatar opens the photo menu (PHOTO-1); that photo also shows
+/// on her booking page while "Show my photo on my booking page" is on (D109; Account says so under its circle).
 struct QuickAccessSheet: View {
     @State private var viewModel = QuickAccessViewModel()
 
@@ -67,45 +68,64 @@ struct QuickAccessSheet: View {
 
     // MARK: - Parts
 
+    /// Her photo is the circle itself (owner, 2026-11-28): a tap opens the photo menu; the rest opens Account. While
+    /// iCloud is full, the line under her name says so and opens Privacy and security (HOME-2).
     private var profileCard: some View {
-        Button { open([.account]) } label: {
-            HStack(spacing: Spacing.md) {
-                Avatar(name: subtitles.name, id: profile.profile?.id.uuidString ?? subtitles.name, size: 64)
-                VStack(alignment: .leading, spacing: Spacing.xxs) {
-                    Text(verbatim: subtitles.name).font(Typography.subtitle).foregroundStyle(Palette.ink)
-                    if !subtitles.headline.isEmpty {
-                        Text(spoken: subtitles.headline, locale: locale).font(Typography.meta)
-                            .foregroundStyle(Palette.ink2)
-                    }
-                    Text("more.profileCard.open").font(Typography.metaStrong).foregroundStyle(Palette.roseText)
-                }
-                Spacer(minLength: 0)
-                Image(icon: .forward)
-                    .iconFont(14, weight: .semibold)
-                    .foregroundStyle(Palette.ink2)
-                    .accessibilityHidden(true)
-            }
-            .padding(Spacing.md)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .belloCard()
-            .contentShape(Rectangle())
+        VStack(alignment: .leading, spacing: Spacing.row) {
+            profileRow
+            ICloudFullLine(identifier: "home.quickAccess.iCloudFull") { open([.privacy]) }
         }
-        .buttonStyle(.plain)
-        .accessibilityElement(children: .combine)
-        .accessibilityIdentifier("home.quickAccess.profile")
+        .padding(Spacing.md)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .belloCard()
+    }
+
+    private var profileRow: some View {
+        HStack(spacing: Spacing.md) {
+            avatarMenu
+            Button { open([.account]) } label: {
+                HStack(spacing: Spacing.md) {
+                    VStack(alignment: .leading, spacing: Spacing.xxs) {
+                        Text(verbatim: subtitles.name).font(Typography.subtitle).foregroundStyle(Palette.ink)
+                        if !subtitles.headline.isEmpty {
+                            Text(spoken: subtitles.headline, locale: locale).font(Typography.meta)
+                                .foregroundStyle(Palette.ink2)
+                        }
+                        Text("more.profileCard.open").font(Typography.metaStrong).foregroundStyle(Palette.roseText)
+                    }
+                    Spacer(minLength: 0)
+                    Image(icon: .forward)
+                        .iconFont(14, weight: .semibold)
+                        .foregroundStyle(Palette.ink2)
+                        .accessibilityHidden(true)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("home.quickAccess.profile")
+        }
+    }
+
+    private var avatarMenu: some View {
+        EditablePhotoAvatar(
+            name: subtitles.name, ownerID: profile.profile?.id, size: 64, identifier: "home.quickAccess.photo",
+            prefersFrontCamera: true
+        )
     }
 
     /// The same card as on the booking page settings: the link, what it does right now, Copy and Share.
     @ViewBuilder
     private var linkCard: some View {
         if viewModel.loadFailed {
-            ErrorNotice(
-                message: String(interface: LocalizedStringResource(
+            // D125: a retry that blocks nothing (the card below still shows), so an action line in the failure tone.
+            ActionLine(
+                text: Text(spoken: LocalizedStringResource(
                     "quickAccess.loadError", defaultValue: "Your booking page could not be read."
-                )),
-                actionTitle: "scheduling.tryAgain"
+                ), locale: locale),
+                tone: .attention, actionTitle: Text("scheduling.tryAgain"), identifier: "home.quickAccess.loadError"
             ) { viewModel.load(bookingSetup, timeZoneID: timeZoneID) }
-            .accessibilityIdentifier("home.quickAccess.loadError")
         }
         BookingLinkCard(
             link: link, shareMessage: shareMessage, isCopied: viewModel.copiedLink, state: publishing.state,
@@ -123,7 +143,7 @@ struct QuickAccessSheet: View {
             ListCard(dividerInset: 72) {
                 ForEach(items) { item in
                     Button { open(item.path) } label: {
-                        MoreRow(
+                        SettingsRow(
                             icon: icon(of: item), tint: tint(of: item), title: Text(title(of: item)),
                             subtitle: subtitle(of: item), showsChevron: true
                         )
@@ -141,12 +161,12 @@ struct QuickAccessSheet: View {
                 dismiss()
                 lock.lockNow()
             } label: {
-                MoreRow(icon: .lock, tint: .neutral, title: Text("more.lockNow"))
+                SettingsRow(icon: .lock, tint: .neutral, title: Text("more.lockNow"))
             }
             .buttonStyle(.plain)
             .accessibilityIdentifier("home.quickAccess.lockNow")
             Button { open([]) } label: {
-                MoreRow(icon: .sliders, tint: .neutral, title: Text("quickAccess.allSettings"), showsChevron: true)
+                SettingsRow(icon: .sliders, tint: .neutral, title: Text("quickAccess.allSettings"), showsChevron: true)
             }
             .buttonStyle(.plain)
             .accessibilityIdentifier("home.quickAccess.allSettings")
@@ -168,7 +188,7 @@ struct QuickAccessSheet: View {
         }
     }
 
-    private func tint(of item: QuickAccessItem) -> MoreRow.Tint {
+    private func tint(of item: QuickAccessItem) -> IconTile.Tint {
         switch item {
         case .services, .plan: .rose
         case .bookingPage, .availability, .recordFields, .languageRegion: .sage
@@ -200,12 +220,7 @@ struct QuickAccessSheet: View {
 
     /// "Book with Maria", in the language of her messages, as the booking page settings share it.
     private var shareMessage: String {
-        let localization = profile.profile.flatMap { AppLocalization(rawValue: $0.appLocaleID) } ?? .en
-        let name = profile.profile?.displayName ?? ""
-        return ShareTexts(
-            localization: localization, professionalName: name.split(separator: " ").first.map(String.init) ?? name,
-            displayLink: link?.display ?? ""
-        ).shareMessage
+        ShareTexts(profile: profile.profile, link: link).shareMessage
     }
 
     // MARK: - Navigation
@@ -213,16 +228,14 @@ struct QuickAccessSheet: View {
     /// Closes the sheet and opens `path` on the More tab; an empty path opens More itself.
     private func open(_ path: [MoreRoute]) {
         dismiss()
-        guard let navigation else { return }
-        navigation.morePath = path
-        navigation.selection = .more
+        navigation?.openMore(path)
     }
 }
 
 #if DEBUG
 #Preview {
     let vault = VaultService(repository: nil)
-    Color.clear.sheet(isPresented: .constant(true)) { QuickAccessSheet() }
+    Color.clear.belloSheet(isPresented: .constant(true)) { QuickAccessSheet() }
         .environment(ProfileService(vault: vault))
         .environment(BookingSetupService(vault: vault))
         .environment(PublishingService.preview)

@@ -30,6 +30,8 @@ extension SwiftDataClientRecordRepository {
         let forms = try strictValues(HealthForm.self, owner: mergedID)
         let consents = try strictValues(ConsentRecord.self, owner: mergedID)
         let plans = try strictValues(SessionPlan.self, owner: mergedID)
+        let formLinks = try strictValues(FormLink.self, owner: mergedID)
+        let formResponses = try strictValues(FormResponse.self, owner: mergedID)
 
         do {
             try upsert(combined)
@@ -43,6 +45,9 @@ extension SwiftDataClientRecordRepository {
             try reassign(forms, to: keptID, owner: \.clientID)
             try reassign(consents, to: keptID, owner: \.clientID)
             try reassign(plans, to: keptID, owner: \.clientID)
+            try reassign(formLinks, to: keptID, owner: \.clientID)
+            try reassign(formResponses, to: keptID, owner: \.clientID)
+            try mergeAvatarPhotos(keeping: keptID, merging: mergedID)
             // The registration ledger is deliberately left alone (D42).
             delete([mergedItem])
             try commit()

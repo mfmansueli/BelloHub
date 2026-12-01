@@ -94,7 +94,7 @@ struct RootView: View {
         _model = State(initialValue: RootViewModel(
             session: dependencies.session, appLock: dependencies.appLock, keyManager: dependencies.keyManager,
             profile: dependencies.profile, vault: dependencies.vault,
-            beforeSignOut: { await dependencies.inbox.push.unregisterBeforeSignOut(userID: $0) }
+            farewell: { dependencies.signOutFarewell(userID: $0) }
         ))
         self.regions = regions
     }
@@ -102,7 +102,7 @@ struct RootView: View {
     var body: some View {
         // S69: a failed publish of her change says so wherever she is (toasts.md, T5). The privacy cover is a window
         // above everything the app shows, sheets, the toast and the Locked window included (SEC-2).
-        content.publishFailureToaster().toastHost()
+        content.belloScrollEdge().publishFailureToaster().toastHost()
         .privacyCover()
         .environment(toasts)
         .environment(session)
@@ -123,6 +123,7 @@ struct RootView: View {
         .environment(push)
         .environment(clientDeletion)
         .environment(dependencies.inbox.clientLinks)
+        .environment(dependencies.inbox.formLinks)
         .treatmentTools(dependencies.treatmentTools)
         .environment(publishing)
         .environment(subscription)
@@ -134,7 +135,7 @@ struct RootView: View {
         .environment(language)
         .environment(navigation)
         .environment(followUpQueue)
-        .environment(options)
+        .environment(options).environment(dependencies.avatarPhotos).environment(dependencies.forms)
         .environment(DiagnosticsService.shared)
         .environment(timeZoneNotice)
         .belloLocaleTypography()
@@ -169,7 +170,7 @@ struct RootView: View {
             default: break
             }
         }
-        .onChange(of: subscription.state) {
+        .onChange(of: subscription.hasActivePlan) {
             // A plan bought, restored, renewed or ended changes who must wait online (D61); the count is read again.
             if model.stage == .app { Task { await registration.refreshUsage() } }
         }
@@ -201,7 +202,7 @@ struct RootView: View {
                 dependencies.notificationSettings.sendToServer()
                 followUpQueue.start(userID: userID)
                 timeZoneNotice.start(userID: userID)
-                Task { await options.reload() }
+                Task { await options.reload(); await dependencies.inbox.formLinks.load() }
             } else if stage != .app {
                 followUpQueue.stop()
                 timeZoneNotice.stop()
@@ -214,7 +215,7 @@ struct RootView: View {
                 push.stopListening()
                 mailbox.stopListening()
                 bookingSync.stopListening()
-                dependencies.inbox.clientLinks.clear()
+                dependencies.inbox.clearLinks()
             }
             // Nothing of hers stays scheduled once she signs out (a lock only pauses the observation).
             if stage.isSignedOut {
@@ -226,12 +227,7 @@ struct RootView: View {
             }
         }
         .onChange(of: session.user?.id) { previous, current in
-            if let previous, current == nil {
-                publishing.clearForSignOut(userID: previous)
-                push.clearForSignOut(userID: previous)
-                mailbox.clearForSignOut(userID: previous)
-                bookingSync.clearForSignOut(userID: previous)
-            }
+            dependencies.signedInUserDidChange(from: previous, to: current)
         }
         .onChange(of: scenePhase) { _, phase in
             // Coming back to the foreground: what arrived while the app was away.
@@ -291,7 +287,7 @@ extension RootView {
                 WelcomeView(
                     session: session, onSignedIn: { await model.didSignIn() }, onUsePhone: { model.choose(.create) }
                 )
-                .sheet(isPresented: deletionDonePresented) {
+                .belloSheet(isPresented: deletionDonePresented) {
                     if let outcome = account.completedDeletion {
                         AccountDeletedSheet(outcome: outcome, onDone: account.acknowledgeDeletion)
                     }
@@ -308,15 +304,16 @@ extension RootView {
                     progress: setupProgress, bookingSetup: bookingSetup, signInPhone: session.user?.phoneE164,
                     signInMethod: session.user?.method,
                     accountCheck: { [publishing] in await publishing.setupAccount(countryCode: $0, locale: $1) },
+                    slugCheck: { [publishing] in try await publishing.repository.isSlugAvailable($0) },
                     toasts: toasts, iCloudSync: { [sync = dependencies.sync] in sync.status.syncsWithAccount },
                     onBookingSetupNotSaved: model.noteBookingSetupNotSaved, onFinished: model.didFinishSetup,
-                    onExit: { Task { await model.signOut() } }
+                    onExit: { model.signOut() }
                 )
             case .locked:
-                LockedView(onSignOut: { Task { await model.signOut() } })
+                LockedView(onSignOut: { model.signOut() })
             case .otherWorkspace:
                 OtherWorkspaceView(
-                    account: account, onUseAnotherAppleID: { Task { await model.signOut() } },
+                    account: account, onUseAnotherAppleID: { model.signOut() },
                     onErased: { await model.didEraseOtherWorkspace() }
                 )
             case .app:
@@ -332,7 +329,7 @@ extension RootView {
     /// The Locked screen in the cover's own window: the environment of this tree does not reach it, so it gets what
     /// it reads, its own toast host and the same language, type and test settings.
     private var lockedOverApp: some View {
-        LockedView(onSignOut: { Task { await model.signOut() } })
+        LockedView(onSignOut: { model.signOut() })
             .toastHost()
             .environment(toasts).environment(appLock).environment(recoveryKey).environment(bookingSync)
             .environment(session).environment(\.scenePhase, scenePhase)
@@ -359,9 +356,9 @@ extension RootView {
     /// names, toolbars) change with the content; `MainNavigation` keeps the tab and the More stack, so she stays where
     /// she was.
     private var mainView: some View {
-        MainView(onSignOut: { Task { await model.signOut() } })
+        MainView(onSignOut: { model.signOut() })
             .id(language.localization)
-            .sheet(isPresented: expiryPromptPresented) {
+            .belloSheet(isPresented: expiryPromptPresented) {
                 SessionExpiredSheet(session: session, toasts: toasts, onNotNow: session.dismissExpiryPrompt)
             }
     }
@@ -395,6 +392,4 @@ extension RootView {
     }
 }
 
-#Preview {
-    RootView()
-}
+#Preview { RootView() }

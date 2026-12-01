@@ -5,40 +5,43 @@
 
 import SwiftUI
 
-/// The small line that says where the draft stands: saving, saved at a time, or not saved with a retry. It never
-/// asks for attention while things work; a failure is said plainly, with what she wrote still on screen.
+/// The small line that says where the draft stands: saving, "✓ Draft saved at 16:42", or not saved with a retry
+/// (VISIT-2 item 21, D140c). Before anything is written there is nothing to save, so it says nothing; a draft opened
+/// again says "Draft saved" without a time, since the vault keeps no time of the last edit, until the next save gives
+/// one. It never asks for attention while things work; a failure is said plainly, with what she wrote still there.
 struct VisitAutosaveStatus: View {
     let state: AutosaveState
     let isFinalized: Bool
+    /// A draft is stored (opened again, or saved earlier): idle then says it is saved instead of nothing.
+    let hasStoredDraft: Bool
+    /// On the iPhone's clock (`TreatmentFlowViewModel.phoneClock`): the time must match the status bar.
     let formatters: Formatters
     let onRetry: () -> Void
     @Environment(\.locale) private var locale
 
     var body: some View {
-        HStack(spacing: Spacing.xs) {
+        // Notice level 1 (D126): a status line, no box; only a failure takes the alert color and a retry.
+        if state != .idle || hasStoredDraft { line }
+    }
+
+    private var line: some View {
+        Group {
             switch state {
             case .idle:
-                Image(icon: .lock).accessibilityHidden(true)
-                Text("visitForm.autosave.idle")
+                StatusLine(text: Text("visitForm.autosave.savedDraftEarlier"), icon: .check)
             case .saving:
-                ProgressView().controlSize(.mini).accessibilityHidden(true)
-                Text("visitForm.autosave.saving")
+                StatusLine(text: Text("visitForm.autosave.saving"), isBusy: true)
             case .saved(let date):
-                Image(icon: .check).accessibilityHidden(true)
-                Text(spoken: savedText(date), locale: locale)
+                StatusLine(text: Text(spoken: savedText(date), locale: locale), icon: .check)
             case .failed:
-                Image(icon: .alert).accessibilityHidden(true)
-                Text("visitForm.autosave.failed")
-                Button(action: onRetry) {
-                    Text("treatmentFlow.retry").font(Typography.footnoteStrong).underline()
-                        .frame(minWidth: Spacing.gloveTarget, minHeight: Spacing.gloveTarget)
-                        .contentShape(Rectangle())
+                // Retry beside the line only while both fit whole; under it otherwise (ROW-1).
+                LineWithAction(action: .button(
+                    Text("treatmentFlow.retry"), identifier: "visitForm.autosave.retry", perform: onRetry
+                )) {
+                    StatusLine(text: Text("visitForm.autosave.failed"), icon: .alert, tone: .attention)
                 }
-                .accessibilityIdentifier("visitForm.autosave.retry")
             }
         }
-        .font(Typography.footnote)
-        .foregroundStyle(state == .failed ? Palette.coralText : Palette.ink2)
         .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("visitForm.autosave")

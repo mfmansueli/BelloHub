@@ -20,10 +20,7 @@ struct VisitPhotosCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.md) {
-            Text("visitDetail.photos")
-                .font(Typography.section)
-                .foregroundStyle(Palette.ink)
-                .accessibilityAddTraits(.isHeader)
+            SectionHeader("visitDetail.photos", placement: .inline)
             if photos.isEmpty {
                 Text("visitDetail.photos.empty")
                     .font(Typography.meta)
@@ -37,13 +34,13 @@ struct VisitPhotosCard: View {
                 Button(action: onAdd) {
                     Label { Text("visitDetail.photos.add") } icon: { Image(icon: .camera) }
                 }
-                .buttonStyle(.belloChip(selected: false))
+                .buttonStyle(.belloSecondary)
                 .accessibilityIdentifier("visitDetail.addPhoto")
                 if let pair = PhotoComparisonRules.pairs(photos).first {
                     Button { onCompare(pair.before, pair.after) } label: {
                         Label { Text("visitDetail.photos.compare") } icon: { Image(icon: .compare) }
                     }
-                    .buttonStyle(.belloChip(selected: false))
+                    .buttonStyle(.belloSecondary)
                     .accessibilityIdentifier("visitDetail.comparePhotos")
                 }
             }

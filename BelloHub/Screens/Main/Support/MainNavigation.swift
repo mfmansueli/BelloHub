@@ -66,6 +66,12 @@ final class MainNavigation {
         return path
     }
 
+    /// Opens a setting on the More tab (`path`, as `QuickAccessItem.path` gives it): the one screen of that setting.
+    func openMore(_ path: [MoreRoute]) {
+        morePath = path
+        selection = .more
+    }
+
     /// Shows `day` in the Calendar tab, on its day view, with nothing pushed above it.
     func openCalendar(on day: Date) {
         calendarDay = day

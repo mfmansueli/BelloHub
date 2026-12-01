@@ -5,30 +5,43 @@
 
 import SwiftUI
 
-/// The sheet for one of her own fields: "Add your own field" (name and "How do you fill it?") or an existing field
-/// (rename it, change its options or unit, delete it). Opens as a native sheet. What is wrong is said under the part of
-/// the form that needs fixing, while she types, by the same rule that decides on save (`RecordTemplateEditor`).
+/// The one editor for every field of her template (D130): a new field or an existing one, on every visit or on the
+/// client's record, the catalog's or hers. Name, "Tipo de resposta" (fixed once the field exists, because changing it
+/// would make what saved records hold mean something else), the answers (which land in "Respostas salvas"), "Necessário
+/// para finalizar" for a visit field, and "Mais opções" for the rest ("Em uso" and "Aparece em" at visits, "Mostrar em
+/// Importante saber" on the record, the unit of a number, putting the profession's answers back, deleting). Everything
+/// is saved together with the bottom button; what is wrong is said under its part while she types, by the same rule
+/// that decides on save (`RecordTemplateEditor`).
 struct FieldEditorSheet: View {
     let mode: FieldEditorMode
     let viewModel: RecordTemplateViewModel
+    /// Where a new field goes; an existing field keeps its own.
+    let place: RecordFieldPlace
 
     @State private var draft: RecordFieldDraft
     /// The form as it opened, so Cancel asks before dropping what changed (SET-14).
     private let initialDraft: RecordFieldDraft
     @State private var asksDiscard = false
     @State private var isSaving = false
+    @State private var showsMore = false
+    @State private var choosingServices = false
     @State private var pendingDeletion: RecordFieldSetting?
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
     @FocusState private var isFocused: Bool
 
-    init(mode: FieldEditorMode, viewModel: RecordTemplateViewModel) {
+    init(mode: FieldEditorMode, viewModel: RecordTemplateViewModel, place: RecordFieldPlace = .visit) {
         self.mode = mode
         self.viewModel = viewModel
-        let start = mode.field.map(RecordFieldDraft.init(editing:)) ?? RecordFieldDraft()
+        self.place = mode.field?.place ?? place
+        let start = mode.field.map { RecordFieldDraft(editing: $0, answers: viewModel.answers(of: $0)) }
+            ?? RecordFieldDraft(newIn: mode.field?.place ?? place)
         initialDraft = start
         _draft = State(initialValue: start)
     }
+
+    private var field: RecordFieldSetting? { mode.field }
+    private var isCatalogField: Bool { field.map { !$0.isCustom } ?? false }
 
     var body: some View {
         NavigationStack {
@@ -38,93 +51,172 @@ struct FieldEditorSheet: View {
                     if issue == .notFound {
                         InlineNotice(style: .warning, title: "fieldEditor.error.notFound")
                     }
-                    BelloTextField(
-                        title: "fieldEditor.name", text: $draft.name, prompt: "fieldEditor.namePrompt",
-                        errorMessage: nameError, identifier: "fieldEditor.nameField"
-                    )
-                    .focused($isFocused)
+                    nameSection
                     kindChoice
-                    if draft.kind.hasOptions { optionsField }
-                    if draft.kind == .number { unitField }
-                    if let field = mode.field { deleteButton(for: field) }
+                    if FieldAnswerRules.hasAnswers(draft.kind) {
+                        FieldAnswersList(
+                            answers: $draft.answers, error: answersError,
+                            maximumLength: FieldAnswerRules.maximumLength(of: draft.kind)
+                        )
+                    }
+                    if place == .visit {
+                        ToggleRow(
+                            title: LocalizedStringResource("fieldEditor.required").resolved(in: locale),
+                            isOn: $draft.isRequired, identifier: "fieldEditor.requiredToggle"
+                        )
+                        .belloCard()
+                    }
+                    moreOptions
                 }
                 .padding(.horizontal, Spacing.gutter)
                 .padding(.vertical, Spacing.md)
             }
             .scrollDismissesKeyboard(.interactively)
             .background(Palette.bg)
-            .navigationTitle(Text(mode.field == nil ? "fieldEditor.addTitle" : "fieldEditor.editTitle"))
+            .navigationTitle(Text(title))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(action: cancel) { Text("common.cancel") }
+                    Button(role: .cancel, action: cancel)
                         .accessibilityIdentifier("fieldEditor.cancelButton")
                         .keyboardShortcut(.cancelAction)
+                        .discardChangesDialog(
+                            isPresented: $asksDiscard, identifier: "fieldEditor.discardButton",
+                            onDiscard: { dismiss() }
+                        )
                 }
             }
             .safeAreaInset(edge: .bottom) { saveButton }
-            .onAppear { isFocused = mode.field == nil }
+            .onAppear { isFocused = field == nil }
             .onDisappear { viewModel.dismissError() }
+            .belloSheet(isPresented: $choosingServices) {
+                FieldServicesSheet(
+                    fieldName: displayName, services: servicesToChoose, selected: draft.serviceIDs
+                ) { draft.serviceIDs = $0 }
+            }
         }
         .presentationDetents([.large])
-        .presentationBackground(Palette.bg)
-        .discardChangesDialog(
-            isPresented: $asksDiscard, hasChanges: draft != initialDraft, identifier: "fieldEditor.discardButton",
-            onDiscard: { dismiss() }
-        )
-        .fieldDeletionDialog($pendingDeletion, name: viewModel.name(of:), onConfirm: delete)
+        .interactiveDismissDisabled(draft != initialDraft)
     }
 
     // MARK: - Parts
 
-    /// How she fills the field. A menu: four choices fit a menu better than a segmented control, whose labels would be
-    /// clipped in most languages. The kind is fixed once the field exists, because changing it would make what saved
-    /// records hold for the field mean something else.
+    private var title: LocalizedStringKey {
+        switch (place, field == nil) {
+        case (.visit, true): "fieldEditor.title.newVisit"
+        case (.visit, false): "fieldEditor.title.visit"
+        case (.client, true): "fieldEditor.title.newClient"
+        case (.client, false): "fieldEditor.title.client"
+        }
+    }
+
+    /// The catalog's fields keep the catalog's name, so it is shown, not edited.
+    @ViewBuilder
+    private var nameSection: some View {
+        if let field, isCatalogField {
+            VStack(alignment: .leading, spacing: Spacing.xs) {
+                Text("fieldEditor.name").font(Typography.metaStrong).foregroundStyle(Palette.ink2)
+                Text(verbatim: viewModel.name(of: field)).font(Typography.emphasis).foregroundStyle(Palette.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("fieldEditor.catalogName")
+            }
+            .accessibilityElement(children: .combine)
+        } else {
+            BelloTextField(
+                title: "fieldEditor.name", text: $draft.name, prompt: "fieldEditor.namePrompt",
+                errorMessage: nameError, identifier: "fieldEditor.nameField"
+            )
+            .focused($isFocused)
+        }
+    }
+
+    /// "Tipo de resposta" as chips: all five stay visible, so she sees the choice at once (a menu hid them). Once the
+    /// field exists only its own kind shows as chosen and the others are dimmed, with the note why.
     private var kindChoice: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
             Text("fieldEditor.kind").font(Typography.metaStrong).foregroundStyle(Palette.ink2)
-            Picker(selection: $draft.kind) {
+                .accessibilityAddTraits(.isHeader)
+            FlowLayout {
                 ForEach(RecordFieldKind.allCases) { kind in
-                    Text(spoken: kind.title, locale: locale).tag(kind)
+                    Button { draft.choose(kind) } label: { Text(spoken: kind.title, locale: locale) }
+                        .buttonStyle(.belloChip(selected: draft.kind == kind))
+                        .disabled(field != nil && draft.kind != kind)
+                        .accessibilityAddTraits(draft.kind == kind ? .isSelected : [])
+                        .accessibilityIdentifier("fieldEditor.kind.\(kind.rawValue)")
                 }
-            } label: { Text("fieldEditor.kind") }
-                .pickerStyle(.menu)
-                .tint(Palette.ink)
-                .disabled(mode.field != nil)
-                .padding(.horizontal, Spacing.md)
-                .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
-                .background(Palette.sunken, in: fieldShape)
-                .overlay { fieldShape.strokeBorder(Palette.fieldBorder, lineWidth: 1.5) }
-                .accessibilityIdentifier("fieldEditor.kindPicker")
-            if mode.field != nil {
+            }
+            // `.contain` keeps each chip's own identifier: on a plain container the id would replace theirs.
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier("fieldEditor.kindPicker")
+            if field != nil {
                 Text("fieldEditor.kind.locked").font(Typography.footnote).foregroundStyle(Palette.ink2)
             }
         }
     }
 
-    /// One option per line. A text field that grows with its lines: `BelloTextField` is one line, and a list of
-    /// options is naturally one per line.
-    private var optionsField: some View {
-        VStack(alignment: .leading, spacing: Spacing.sm) {
-            Text("fieldEditor.options").font(Typography.metaStrong).foregroundStyle(Palette.ink2)
-            TextField(text: $draft.optionsText, prompt: .prompt("fieldEditor.optionsPrompt"), axis: .vertical) {
-                Text("fieldEditor.options")
-            }
-            .lineLimit(3...8)
-            .font(Typography.body)
-            .foregroundStyle(Palette.ink)
-            .padding(Spacing.md)
-            .frame(maxWidth: .infinity, minHeight: 52, alignment: .topLeading)
-            .background(Palette.sunken, in: fieldShape)
-            .overlay { fieldShape.strokeBorder(optionsBorder, lineWidth: 1.5) }
-            .accessibilityHint(optionsError.map { Text($0) } ?? Text(verbatim: ""))
-            .accessibilityIdentifier("fieldEditor.optionsField")
-            if let optionsError {
-                Text(optionsError).font(Typography.footnote).foregroundStyle(Palette.coralText)
-            } else {
-                Text("fieldEditor.optionsHint").font(Typography.footnote).foregroundStyle(Palette.ink2)
+    /// "Mais opções": what most fields never need, folded away (native disclosure).
+    @ViewBuilder
+    private var moreOptions: some View {
+        if hasMoreOptions {
+            MoreOptionsDisclosure(isExpanded: $showsMore, identifier: "fieldEditor.moreButton") {
+                VStack(alignment: .leading, spacing: Spacing.md) {
+                    placeOptions
+                    if draft.kind == .number { unitField }
+                    if let field, isCatalogField, viewModel.hasOwnAnswers(field),
+                       !viewModel.catalogTags(of: field).isEmpty {
+                        Button { restoreAnswers(field) } label: { Text("recordTemplate.answers.restore") }
+                            .buttonStyle(.belloSecondary)
+                            .accessibilityIdentifier("recordTemplate.answers.restore")
+                    }
+                    if let field, field.isCustom { deleteButton(for: field) }
+                }
+                .padding(.top, Spacing.sm)
             }
         }
+    }
+
+    private var hasMoreOptions: Bool {
+        place == .client || draft.kind == .number || field != nil || !viewModel.services.isEmpty
+    }
+
+    @ViewBuilder
+    private var placeOptions: some View {
+        switch place {
+        case .visit:
+            VStack(spacing: 0) {
+                ToggleRow(
+                    title: LocalizedStringResource("fieldEditor.inUse").resolved(in: locale),
+                    subtitle: LocalizedStringResource("fieldEditor.inUse.hint").resolved(in: locale),
+                    isOn: $draft.isOn, identifier: "fieldEditor.inUseToggle"
+                )
+                if !viewModel.services.isEmpty {
+                    Divider().overlay(Palette.hairline)
+                    servicesRow
+                }
+            }
+            .belloCard()
+        case .client:
+            ToggleRow(
+                title: LocalizedStringResource("fieldEditor.important").resolved(in: locale),
+                subtitle: LocalizedStringResource("fieldEditor.important.hint").resolved(in: locale),
+                isOn: $draft.showsInImportant, identifier: "fieldEditor.importantToggle"
+            )
+            .belloCard()
+        }
+    }
+
+    /// "Aparece em": every service, or the ones she picks.
+    private var servicesRow: some View {
+        Button { choosingServices = true } label: {
+            ListRowContent(title: Text("recordTemplate.services.title"), accessories: [.chevron]) {
+                Text(verbatim: servicesValue)
+            }
+            .padding(.horizontal, Spacing.md)
+            .padding(.vertical, Spacing.sm)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("fieldEditor.servicesRow")
     }
 
     private var unitField: some View {
@@ -136,39 +228,51 @@ struct FieldEditorSheet: View {
     }
 
     private func deleteButton(for field: RecordFieldSetting) -> some View {
-        Button { pendingDeletion = field } label: { Text("fieldEditor.delete") }
+        Button(role: .destructive) { pendingDeletion = field } label: { Text("fieldEditor.delete") }
             .buttonStyle(.belloDestructive)
-            .padding(.top, Spacing.sm)
             .accessibilityIdentifier("fieldEditor.deleteButton")
+            .fieldDeletionDialog($pendingDeletion, name: viewModel.name(of:), onConfirm: delete)
     }
 
     private var saveButton: some View {
         Button(action: save) {
-            if isSaving {
-                ProgressView()
-            } else {
-                Text(mode.field == nil ? "fieldEditor.add" : "fieldEditor.save")
-            }
+            Text(field == nil ? "fieldEditor.add" : "fieldEditor.save")
         }
         .buttonStyle(.belloPrimary)
-        .disabled(issue != nil || isSaving)
+        .buttonLoading(isSaving)
+        .disabled(issue != nil)
         .padding(.horizontal, Spacing.gutter)
         .padding(.vertical, Spacing.md)
         .background(Palette.bg)
         .accessibilityIdentifier("fieldEditor.saveButton")
     }
 
-    private var fieldShape: RoundedRectangle {
-        RoundedRectangle(cornerRadius: Radius.input, style: .continuous)
+}
+
+// MARK: - Values, rules and actions
+
+extension FieldEditorSheet {
+    private var displayName: String {
+        if let field, isCatalogField { return viewModel.name(of: field) }
+        return OnboardingRules.cleaned(draft.name)
     }
 
-    private var optionsBorder: Color {
-        optionsError == nil ? Palette.fieldBorder : Palette.coralText
+    private var servicesToChoose: [Service] {
+        viewModel.services + viewModel.switchedOffServices.filter { draft.serviceIDs.contains($0.id) }
+    }
+
+    private var servicesValue: String {
+        let known = viewModel.services + viewModel.switchedOffServices
+        let names = draft.serviceIDs.compactMap { id in known.first { $0.id == id }?.name }
+        guard !names.isEmpty else {
+            return LocalizedStringResource("recordTemplate.services.all").resolved(in: locale)
+        }
+        return names.formatted(.list(type: .and, width: .short).locale(locale))
     }
 
     // MARK: - Rules
 
-    private var issue: RecordFieldIssue? { viewModel.issue(in: draft, editing: mode.field?.key) }
+    private var issue: RecordFieldIssue? { viewModel.issue(in: draft, editing: field?.key, place: place) }
 
     /// Shown only for a name that is wrong, not for an empty field she has not typed in yet.
     private var nameError: LocalizedStringKey? {
@@ -179,8 +283,8 @@ struct FieldEditorSheet: View {
         }
     }
 
-    /// Shown once she has typed an option: "at least two" is the hint until then, not an accusation.
-    private var optionsError: LocalizedStringKey? {
+    /// Shown once she has typed an answer: "at least two" is the hint until then, not an accusation.
+    private var answersError: LocalizedStringKey? {
         switch issue {
         case .optionTooLong: "fieldEditor.error.optionTooLong"
         case .tooManyOptions: "fieldEditor.error.tooManyOptions"
@@ -199,15 +303,15 @@ struct FieldEditorSheet: View {
         guard issue == nil, !isSaving else { return }
         isSaving = true
         Task {
-            let saved: Bool
-            if let field = mode.field {
-                saved = await viewModel.updateField(field.key, with: draft)
-            } else {
-                saved = await viewModel.addField(draft)
-            }
+            let saved = await viewModel.saveField(draft, editing: field, place: place)
             isSaving = false
             if saved { dismiss() }
         }
+    }
+
+    private func restoreAnswers(_ field: RecordFieldSetting) {
+        viewModel.restoreAnswers(field.key)
+        dismiss()
     }
 
     private func delete(_ field: RecordFieldSetting) {

@@ -19,13 +19,14 @@ struct SettingsSubtitles {
     var registrations: RegistrationUsage?
 
     /// "Bello Hub Pro", or without a plan how many free registrations she used ("4 of 10 free registrations used"),
-    /// "No plan yet" until that is known; nothing until the store answered.
+    /// "No plan yet" until that is known and while none is used (a new account: "0 of 10 used" would read as a
+    /// warning on a row she passes every day; Plan itself shows the full allowance); nothing until the store answered.
     var plan: Text? {
         guard let state = subscription?.state else { return nil }
         switch state {
         case .unknown: return nil
         case .none, .revoked:
-            guard let usage = registrations, usage != .unknown, !usage.isUnlimited else {
+            guard let usage = registrations, usage.isKnown, usage.used > 0, !usage.isUnlimited else {
                 return Text("more.row.plan.none")
             }
             return Text(RegistrationLimitNote.counter(usage).localized(in: locale))

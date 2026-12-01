@@ -70,3 +70,24 @@ Wave 4 slices (2026-11-26, started while wave 3 closes, owner: "pode ativar mais
 - w4-settings: merged 2026-11-26. Left: SET-14 waitlist count on service delete, a form question of her own (SET-23), a UI test for SET-06, an Alerts item when a client at the no-show limit books (JOURNEY-07); pt-BR/pt-PT feminine "clientes" in help.topic.freeRegistrations.answer and help.topic.whereData.question (s10-account.json) plus a LANG-01 rule for them (translator).
 - w4-home (after flow/w3-entry is merged): HOME-05..09, PRIV-04, ENTRY-05, JOURNEY-01, StoreKit edge states. Merged e022b1cf and 2fb71ac8 (D73, D74).
 - Wave 4 closed 2026-11-26 (PROGRESS RESUME HERE); every "Left" above is a row of docs/plans/wave-5.md §2 (FT-01, FT-02, FT-07, FT-08, FT-09, CP-03, AL-01).
+
+Wave 5 Plan card (2026-11-29, branch flow/w5-plancard, owner-approved canvas option A "anel"):
+- w5-plancard: Your plan on one page (iPhone 17, pt-BR/en/de, and the paywall sheet): hero with the ring of free
+  registrations left (drawing in on appear; full at 10, partial, empty), five short included lines, Monthly and Yearly
+  side by side, the purchase button with a shine like Cue Studio's (`ShineSweep`), one billing paragraph and one row
+  of links (Restore purchases, Terms, Privacy). `RegistrationUsage.isKnown`: a read 0 shows the full ring; More's
+  plan row keeps "No plan yet" until the first registration. Tests: PlanAllowance, PlanLayout, ShineBand, CountRing,
+  RegistrationUsage, Plan/Shine/Hero contrast, PlanFitsUITests.
+- w5-waiting (2026-11-29, branch flow/w5-waiting, owner-approved): the money waiting for the plan made visible (D61).
+  `HeldNewClients` (one pure rule: new phones, free registrations used, no plan, plan known; value = the requested
+  services' catalog prices in her currency, "from" counts its base, a guest adds the service again, add-ons left out)
+  feeds Home's `HomeHeldClientsCard` (in the place of the used-up card; See plans, See requests, Not now until a new
+  request is held) and Plan's hero caption ("2 new clients waiting for approval · R$ 240"). Tests: HeldNewClients,
+  RegistrationNudge (held dismissals), PlanAllowance, HeldClientsUITests, PlanFitsUITests (held caption, en and de).
+  Review fixes: the texts follow her ClientTerm (`HeldClientsTexts`, 21 per-term keys, also the 2.10 planNeeded
+  notice), See request/See requests by count, Arabic prices keep "R$" in order (Formatters.money and web
+  Formatter.money isolate a Latin symbol; `BidiVisualOrder` tests), the card's bottom inset matches its top.
+  SNAP-1 fixes in the same branch: tile prices stay on one line (shrink to 70 %), the saving tab shrinks instead of
+  being cut and has room between stacked tiles, the hero's ring goes under the words from xxxLarge and its title is
+  the smaller serif at AX sizes (fr "d'abonnement"); held card and caption swept in all 14 localizations
+  (`HomeCardsSnapshotTests.heldClients`, `PlanSnapshotTests.hero`), no known issues left.

@@ -24,13 +24,12 @@ struct PaywallSheet: View {
             PlanView(mode: mode)
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {
-                        Button { dismiss() } label: { Text("common.close") }
+                        Button(role: .close) { dismiss() }
                             .accessibilityIdentifier("paywall.closeButton")
                             .keyboardShortcut(.cancelAction)
                     }
                 }
         }
-        .presentationBackground(Palette.bg)
         // I38: the sheet closes by itself after a purchase or a restore; the toast lands on the screen beneath.
         .toastHost(inPresentation: true)
         .onChange(of: subscription.hasActivePlan) { _, active in

@@ -17,7 +17,7 @@ final class MotionUITests: XCTestCase {
         continueAfterFailure = false
     }
 
-    // MARK: - Calendar: the day and the week slide
+    // MARK: - Calendar: the day and the week page under the finger, a chosen day crossfades (D118)
 
     func testTheCalendarChangesDayAndWeekWhileItAnimates() {
         walkCalendar(extra: ["-uiAnimate"])
@@ -34,26 +34,31 @@ final class MotionUITests: XCTestCase {
         let first = selectedDayLabel(app)
         XCTAssertNotNil(first, "no day is selected")
 
-        // Next day: the strip's selection moves and the day's content is the new one.
-        app.tapButton("calendar.nextButton")
+        // Next day by a swipe: the strip's selection moves and the day's content is the new one.
+        app.swipeCalendar(forward: true)
         XCTAssertTrue(waitUntil { self.selectedDayLabel(app) != first }, "the selected day did not change")
         let second = selectedDayLabel(app)
         XCTAssertTrue(app.element("calendar.slot.9").waitToExist(timeout: 5), "the new day shows no hours")
 
-        // Back again, then a tap on a day of the strip.
-        app.tapButton("calendar.previousButton")
+        // Back again, then a tap on a day of the strip (a jump: it crossfades).
+        app.swipeCalendar(forward: false)
         XCTAssertTrue(waitUntil { self.selectedDayLabel(app) == first }, "the previous day did not come back")
-        let strip = app.elements(prefix: "calendar.stripDay.").allElementsBoundByIndex.last
+        // A day other than the selected one: on the strip's last day (a Saturday, with Sunday first) the last day
+        // of the strip is the selected one, and tapping it changes nothing.
+        let screen = app.windows.firstMatch.frame
+        let strip = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "identifier BEGINSWITH 'calendar.stripDay.' AND selected == false"))
+            .allElementsBoundByIndex.last { screen.contains($0.frame) }
         strip?.tap()
         XCTAssertTrue(waitUntil { self.selectedDayLabel(app) != first }, "a day of the strip was not selected")
         XCTAssertNotEqual(second, nil)
 
         // Week and back: the week grid is the final state (its day-view button), and the day returns.
-        app.segmentedControls["calendar.modePicker"].buttons.element(boundBy: 1).tap()
+        app.chooseSegment("calendar.modePicker", index: 1)
         XCTAssertTrue(app.element("calendar.week.dayViewButton").waitToExist(timeout: 8), "no week grid")
-        app.tapButton("calendar.nextButton")
+        app.swipeCalendar(forward: true)
         XCTAssertTrue(app.element("calendar.week.dayViewButton").waitToExist(timeout: 8), "the next week is empty")
-        app.segmentedControls["calendar.modePicker"].buttons.element(boundBy: 0).tap()
+        app.chooseSegment("calendar.modePicker", index: 0)
         let stripDay = app.elements(prefix: "calendar.stripDay.").firstMatch
         XCTAssertTrue(stripDay.waitToExist(timeout: 8), "no day strip")
     }
@@ -86,7 +91,7 @@ final class MotionUITests: XCTestCase {
         XCTAssertTrue(app.element("bookingRequest.outcome").waitToExist(timeout: 10), "no outcome")
         // The brief seal never takes the touch: the way back is tappable at once.
         app.goBack()
-        XCTAssertTrue(app.element("alerts.subtitle").waitToExist(timeout: 8))
+        XCTAssertTrue(app.element("alerts.screen").waitToExist(timeout: 8))
         XCTAssertTrue(
             app.waitUntilGone(app.element("alerts.request.req-ana"), timeout: 10),
             "the answered request is still listed"
@@ -101,7 +106,7 @@ final class MotionUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 10), "Home did not open")
         XCTAssertTrue(app.element("home.next").waitToExist(timeout: 10), "the next visit is not on Home")
         app.scrollToAndTap(prefix: "home.reachOut.open")
-        XCTAssertTrue(app.element("followUps.subtitle").waitToExist(timeout: 8), "the queue did not open")
+        XCTAssertTrue(app.element("followUps.screen").waitToExist(timeout: 8), "the queue did not open")
         app.tapButton("followUps.filter.birthdays")
         let reasons = app.elements(prefix: "followUps.reason.birthday:")
         XCTAssertTrue(reasons.firstMatch.waitToExist(timeout: 8), "no birthday in the queue")

@@ -4,6 +4,8 @@
 import type { Timestamp } from 'firebase-admin/firestore';
 
 import type { LocaleId } from '../contracts/common.js';
+import type { PublicFormWire } from '../contracts/forms.js';
+import type { VisitMode } from '../contracts/profile.js';
 import type { NotificationPrefsDoc } from './notificationPrefs.js';
 import type { CancellationPolicy, NoShowAction, NoShowMark, NoShowPolicy, PendingReason, PlanState } from './rules.js';
 
@@ -36,6 +38,8 @@ export const C = {
   lapsedLinks: 'lapsedLinks',
   /** JOURNEY-07 (SV-03): a client she paused tried to book; one document per client and professional. */
   bookingAttempts: 'bookingAttempts',
+  /** FORMS-B (D132): one individual form link per client and form version; nothing about the client. */
+  formLinks: 'formLinks',
   /** Emulator only: what the fake push sender and fake mailer saw, so end-to-end tests can wait on it. */
   emulatorOutbox: 'emulatorOutbox'
 } as const;
@@ -142,6 +146,10 @@ export interface PublicProfileDoc {
   businessName?: string;
   bio?: string;
   city?: string;
+  /** D116: absent reads as `studio`. */
+  visitMode?: VisitMode;
+  /** D116: only with `clientHomes` or `both`. */
+  serviceArea?: string;
   regionCode: string;
   photo?: string;
   timeZoneID: string;
@@ -300,6 +308,11 @@ export interface BookingDoc extends TimingFields {
    * so the app can tell her. Written once at creation, never `false` (absent otherwise).
    */
   noShowLimitReached?: true;
+  /**
+   * D116: a home visit (she goes to the client). Set once at creation from the page's mode and the client's choice;
+   * absent: at her place. No client address is ever sent or stored with it: she asks the client for it herself.
+   */
+  atClientHome?: true;
   /** The last thing the CLIENT did (set only by client-initiated updates). The booking trigger pushes on a change of it. */
   lastClientAction?: { kind: 'rescheduled' | 'confirmed' | 'late' | 'cancelled'; at: Timestamp };
   createdAt: Timestamp;
@@ -326,10 +339,15 @@ export interface HoldDoc extends TimingFields {
   suggestedForBookingId?: string;
 }
 
+export type MailboxKind = 'intake' | 'checkin' | 'datarequest' | 'form';
+
 export interface InboxItemDoc {
   ownerUid: string;
-  bookingId: string;
-  kind: 'intake' | 'checkin' | 'datarequest';
+  /** The booking whose link sent it; absent for an item that came through a form link (`formLinkId`). */
+  bookingId?: string;
+  /** FORMS-B: the form link that sent it. */
+  formLinkId?: string;
+  kind: MailboxKind;
   keyId: string;
   sizeBytes: number;
   ctHash: string;
@@ -337,6 +355,31 @@ export interface InboxItemDoc {
   expiresAt: Timestamp;
   envelope?: { v: 1; suite: string; keyId: string; kind: string; itemId: string; enc: string; ct: string };
   storagePath?: string;
+}
+
+/**
+ * FORMS-B (D132): `formLinks/{linkId}`, function-only. One individual link to one form version, made by her app (the
+ * `linkId` is the app's; only the app knows which client it is for). It holds her uid, the hash of the derived token,
+ * the published questions of a custom form (or "health") and dates: never anything about the client. The first sealed
+ * answer sets `answeredAt` together with the item id and ciphertext hash it came with, so a retry of that same
+ * envelope stays a success after the app collected it. Deleted when she cancels it, with her account, and at `purgeAt`.
+ */
+export interface FormLinkDoc {
+  ownerUid: string;
+  tokenHash: string;
+  kind: 'custom' | 'health';
+  /** Only for `custom`: the version as the client's page shows it (`PublicFormWire`). */
+  form?: PublicFormWire;
+  /** `custom`: `form.version`; `health`: her published intake form version when the link was made. */
+  formVersion: number;
+  createdAt: Timestamp;
+  /** `createdAt` + `FORM_LINK_DAYS`. */
+  expiresAt: Timestamp;
+  /** `expiresAt` + `FORM_LINK_PURGE_DAYS`; the cleanup job and a TTL policy remove it then. */
+  purgeAt: Timestamp;
+  answeredAt?: Timestamp;
+  answeredItemId?: string;
+  answeredCtHash?: string;
 }
 
 export interface PortalDoc {

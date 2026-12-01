@@ -131,18 +131,18 @@
   [
    "paywall.reassurance",
    "D42: the promise that nothing existing is lost or locked",
-   "Your existing clients, appointments and records stay available and editable.",
-   "Seus clientes, agendamentos e fichas atuais continuam disponíveis e editáveis.",
-   "Os seus clientes, marcações e registos atuais continuam disponíveis e editáveis.",
-   "Tus clientes, citas y registros actuales siguen disponibles y editables.",
-   "Tus clientes, citas y registros actuales siguen disponibles y editables.",
-   "I tuoi clienti, appuntamenti e schede attuali restano disponibili e modificabili.",
-   "Vos clients, rendez-vous et dossiers actuels restent disponibles et modifiables.",
-   "Deine bisherige Kundschaft, deine Termine und Akten bleiben verfügbar und bearbeitbar.",
-   "Mevcut müşterileriniz, randevularınız ve kayıtlarınız erişilebilir ve düzenlenebilir kalır.",
-   "Klien, janji temu, dan catatan yang sudah ada tetap tersedia dan bisa diedit.",
-   "आपके मौजूदा क्लाइंट, अपॉइंटमेंट और रिकॉर्ड उपलब्ध और संपादित करने योग्य बने रहते हैं।",
-   "يبقى عملاؤك ومواعيدك وسجلاتك الحالية متاحة وقابلة للتعديل."
+   "Your clients, appointments and records stay open and editable.",
+   "Seus clientes, agendamentos e fichas continuam disponíveis e editáveis.",
+   "Os seus clientes, marcações e fichas continuam disponíveis e editáveis.",
+   "Tus clientes, citas y fichas siguen disponibles y editables.",
+   "Tus clientes, citas y fichas siguen disponibles y editables.",
+   "Clienti, appuntamenti e schede restano disponibili e modificabili.",
+   "Vos clients, rendez-vous et dossiers restent accessibles et modifiables.",
+   "Deine Kundschaft, Termine und Akten bleiben verfügbar und bearbeitbar.",
+   "Müşterileriniz, randevularınız ve kayıtlarınız erişilebilir ve düzenlenebilir kalır.",
+   "Klien, janji temu, dan catatanmu tetap bisa dibuka dan diedit.",
+   "आपके क्लाइंट, अपॉइंटमेंट और रिकॉर्ड उपलब्ध रहते हैं और बदले जा सकते हैं।",
+   "يبقى عملاؤك ومواعيدك وسجلاتك متاحة وقابلة للتعديل."
   ],
   [
    "plan.saving",
@@ -210,19 +210,19 @@
   ],
   [
    "plan.sameFeatures",
-   "D33: both options include the same features",
-   "Both plans include everything. Only the billing differs.",
-   "Os dois planos incluem tudo. Só muda a cobrança.",
-   "Os dois planos incluem tudo. Só muda a faturação.",
-   "Los dos planes incluyen todo. Solo cambia el cobro.",
-   "Los dos planes incluyen todo. Solo cambia la facturación.",
-   "Entrambi i piani includono tutto. Cambia solo la fatturazione.",
-   "Les deux formules incluent tout. Seule la facturation change.",
-   "Beide Varianten enthalten alles. Nur die Abrechnung unterscheidet sich.",
-   "İki plan da her şeyi içerir. Yalnızca faturalandırma farklıdır.",
-   "Kedua paket mencakup semuanya. Hanya penagihannya yang berbeda.",
-   "दोनों प्लान में सब कुछ शामिल है। सिर्फ़ बिलिंग अलग है।",
-   "تشمل الخطتان كل شيء. يختلف التحصيل فقط."
+   "Plan: one centered line under the Monthly and Yearly tiles; both options include the same features (D33).",
+   "Both include everything. Only billing differs.",
+   "Os dois incluem tudo. Só muda a cobrança.",
+   "Os dois incluem tudo. Só muda a faturação.",
+   "Los dos incluyen todo. Solo cambia el cobro.",
+   "Los dos incluyen todo. Solo cambia el cobro.",
+   "Entrambi includono tutto. Cambia solo l’addebito.",
+   "Même contenu. Seule la facturation change.",
+   "Gleicher Umfang, nur andere Abrechnung.",
+   "İkisi de her şeyi içerir, sadece ödeme farklı.",
+   "Isi keduanya sama. Hanya penagihannya berbeda.",
+   "दोनों में सब कुछ शामिल है। सिर्फ़ बिलिंग अलग है।",
+   "تشمل الخطتان كل شيء. يختلف الدفع فقط."
   ]
  ]
 }

@@ -26,8 +26,7 @@ struct CredentialsContentView: View {
     var body: some View {
         List {
             Section {
-                Text("credentials.subtitle")
-                    .font(Typography.body).foregroundStyle(Palette.ink2)
+                ScreenIntro("credentials.subtitle")
                     .listRowBackground(Color.clear)
                     .listRowSeparator(.hidden)
                     .listRowInsets(EdgeInsets(top: 0, leading: Spacing.sm, bottom: Spacing.sm, trailing: Spacing.sm))
@@ -49,10 +48,10 @@ struct CredentialsContentView: View {
             if !isFocused { viewModel.commitRegistration() }
         }
         .onDisappear { viewModel.commitRegistration() }
-        .sheet(item: $editor) { mode in
+        .belloSheet(item: $editor) { mode in
             CredentialEditorSheet(mode: mode, viewModel: viewModel)
         }
-        .sheet(isPresented: $showsPreview) {
+        .belloSheet(isPresented: $showsPreview) {
             CredentialsPreviewSheet(
                 trainings: viewModel.trainings, registration: viewModel.registration,
                 showsOnPage: viewModel.showsOnPage, details: viewModel.details(of:)
@@ -60,6 +59,7 @@ struct CredentialsContentView: View {
         }
         .deletionDialog(
             $pendingDeletion,
+            anchor: .row,
             title: { credential in
                 Text(spoken: LocalizedStringResource(
                     "credentials.delete.title", defaultValue: "Delete “\(credential.title)”?"
@@ -75,66 +75,65 @@ struct CredentialsContentView: View {
 
     // MARK: - Notices
 
+    /// One slot, the most serious first (D125): the others fold into the stack's "N notices" line.
     @ViewBuilder
     private var notices: some View {
-        if let message = viewModel.errorMessage {
+        let ordered = CredentialsNotices.ordered(
+            hasSaveError: viewModel.saveErrorMessage != nil, hasLoadError: viewModel.errorMessage != nil,
+            leavesCredentialsOut: viewModel.leavesCredentialsOut
+        )
+        if !ordered.isEmpty {
             Section {
-                ErrorNotice(message: message, actionTitle: "credentials.retry", action: viewModel.load)
-                    .accessibilityIdentifier("credentials.error")
-                    .listRowBackground(Color.clear)
-                    .listRowInsets(EdgeInsets())
-            }
-        }
-        if let message = viewModel.saveErrorMessage {
-            Section {
-                ErrorNotice(message: message, actionTitle: "credentials.dismiss", action: viewModel.dismissSaveError)
-                    .accessibilityIdentifier("credentials.saveError")
-                    .listRowBackground(Color.clear)
-                    .listRowInsets(EdgeInsets())
-            }
-        }
-        if viewModel.leavesCredentialsOut {
-            Section {
-                InlineNotice(
-                    style: .info,
-                    title: Text(spoken: LocalizedStringResource(
-                        "credentials.limitNotice",
-                        defaultValue: """
-                        Your booking page shows only the first \(PublishPayloads.credentialsLimit) \
-                        credentials in this list.
-                        """
-                    ), locale: locale)
-                )
-                .accessibilityIdentifier("credentials.limitNotice")
+                NoticeStack(notices: ordered, identifier: "credentials.notices") { notice in
+                    noticeRow(notice)
+                }
                 .listRowBackground(Color.clear)
                 .listRowInsets(EdgeInsets())
             }
         }
     }
 
+    @ViewBuilder
+    private func noticeRow(_ notice: CredentialsNotice) -> some View {
+        switch notice {
+        case .saveError:
+            if let message = viewModel.saveErrorMessage {
+                ErrorNotice(message: message, actionTitle: "credentials.dismiss", action: viewModel.dismissSaveError)
+                    .accessibilityIdentifier("credentials.saveError")
+            }
+        case .loadError:
+            if let message = viewModel.errorMessage {
+                ErrorNotice(message: message, actionTitle: "credentials.retry", action: viewModel.load)
+                    .accessibilityIdentifier("credentials.error")
+            }
+        case .pageLimit:
+            StatusLine(
+                text: Text(spoken: LocalizedStringResource(
+                    "credentials.limitNotice",
+                    defaultValue: """
+                    Your booking page shows only the first \(PublishPayloads.credentialsLimit) \
+                    credentials in this list.
+                    """
+                ), locale: locale),
+                icon: .info
+            )
+            .accessibilityIdentifier("credentials.limitNotice")
+        }
+    }
+
     // MARK: - Page switch
 
     private var pageSwitch: some View {
-        Toggle(isOn: Binding(get: { viewModel.showsOnPage }, set: { viewModel.setShowsOnPage($0) })) {
-            HStack(spacing: Spacing.row) {
-                Image(icon: .globe)
-                    .foregroundStyle(Palette.sageText)
-                    .frame(width: Spacing.touchTarget, height: Spacing.touchTarget)
-                    .background(
-                        Palette.sageWash, in: RoundedRectangle(cornerRadius: Radius.control, style: .continuous)
-                    )
-                    .accessibilityHidden(true)
-                VStack(alignment: .leading, spacing: Spacing.xxs) {
-                    Text("credentials.show.title").font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                    Text(viewModel.showsOnPage ? "credentials.show.on" : "credentials.show.off")
-                        .font(Typography.meta).foregroundStyle(Palette.ink2)
-                }
-            }
-        }
-        .tint(Palette.sage)
+        ToggleRow(
+            title: LocalizedStringResource("credentials.show.title").resolved(in: locale),
+            subtitle: (viewModel.showsOnPage
+                ? LocalizedStringResource("credentials.show.on") : LocalizedStringResource("credentials.show.off"))
+                .resolved(in: locale),
+            isOn: Binding(get: { viewModel.showsOnPage }, set: { viewModel.setShowsOnPage($0) }),
+            identifier: "credentials.showToggle", icon: .globe, insetsContent: false
+        )
         .frame(minHeight: 64)
         .listRowBackground(Palette.surface)
-        .accessibilityIdentifier("credentials.showToggle")
     }
 
     // MARK: - Credentials
@@ -160,22 +159,22 @@ struct CredentialsContentView: View {
                 .listRowInsets(EdgeInsets(top: 0, leading: Spacing.md, bottom: 0, trailing: Spacing.md))
                 .swipeActions(edge: .trailing, allowsFullSwipe: false) { deleteAction(credential) }
                 // The swipe's twin in the long-press menu: no swipe needed (AX-M).
-                .contextMenu { deleteAction(credential) }
+                .contextMenu { deleteAction(credential, place: .menu) }
                 .accessibilityIdentifier("credentials.row.\(credential.id.uuidString)")
+                .confirmationRow(credential.id)
                 .accessibilityHint(Text("credentials.row.hint"))
             }
             if viewModel.hasLoaded { addRow }
         } header: {
-            Text("credentials.section.yours")
-                .font(Typography.section).foregroundStyle(Palette.ink)
-                .textCase(nil)
-                .accessibilityAddTraits(.isHeader)
+            SectionHeader("credentials.section.yours", placement: .inline)
         }
     }
 
-    private func deleteAction(_ credential: Credential) -> some View {
-        Button(role: .destructive) { pendingDeletion = credential } label: { Text("credentials.delete.action") }
-            .accessibilityIdentifier("credentials.deleteAction.\(credential.id.uuidString)")
+    private func deleteAction(_ credential: Credential, place: SwipeDeleteButton.Place = .swipe) -> some View {
+        SwipeDeleteButton(
+            title: Text("credentials.delete.action"), place: place,
+            identifier: "credentials.deleteAction.\(credential.id.uuidString)"
+        ) { pendingDeletion = credential }
     }
 
     private var addRow: some View {
@@ -206,10 +205,7 @@ struct CredentialsContentView: View {
                     .padding(.horizontal, Spacing.md)
                     .frame(minHeight: 52)
                     .background(Palette.sunken, in: RoundedRectangle(cornerRadius: Radius.input, style: .continuous))
-                    .overlay {
-                        RoundedRectangle(cornerRadius: Radius.input, style: .continuous)
-                            .strokeBorder(Palette.fieldBorder, lineWidth: 1.5)
-                    }
+                    .fieldBorder(focused: isRegistrationFocused, error: !viewModel.isRegistrationValid)
                     .accessibilityIdentifier("credentials.registrationField")
                 if !viewModel.isRegistrationValid {
                     Text("credentials.registration.tooLong")
@@ -220,10 +216,7 @@ struct CredentialsContentView: View {
             .padding(.vertical, Spacing.row)
             .listRowBackground(Palette.surface)
         } header: {
-            Text("credentials.section.registration")
-                .font(Typography.section).foregroundStyle(Palette.ink)
-                .textCase(nil)
-                .accessibilityAddTraits(.isHeader)
+            SectionHeader("credentials.section.registration", placement: .inline)
         }
     }
 

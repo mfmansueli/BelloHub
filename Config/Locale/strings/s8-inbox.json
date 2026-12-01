@@ -27,8 +27,8 @@
    "Keine Verbindung. Du siehst den Stand der letzten Synchronisierung.",
    "Bağlantı yok. Gördükleriniz son eşitlemeden.",
    "Tidak ada koneksi. Yang kamu lihat berasal dari sinkronisasi terakhir.",
-   "कनेक्शन नहीं है। आप जो देख रही हैं वह पिछली सिंक का है।",
-   "لا يوجد اتصال. ما تراه من آخر مزامنة."
+   "कनेक्शन नहीं है। आप जो देख रहे हैं वह पिछली सिंक का है।",
+   "لا يوجد اتصال. المعروض من آخر مزامنة."
   ],
   [
    "inbox.error.busy",
@@ -136,7 +136,7 @@
    "Solicitud de cita",
    "Richiesta di prenotazione",
    "Demande de réservation",
-   "Buchungsanfrage",
+   "Terminanfrage",
    "Randevu talebi",
    "Permintaan booking",
    "बुकिंग अनुरोध",
@@ -337,18 +337,18 @@
   [
    "inbox.sending.offline",
    "Her answer is saved on the phone and goes out when the network is back.",
-   "Saved. It is sent as soon as you are online.",
-   "Salvo. Será enviado assim que você estiver online.",
-   "Guardado. É enviado assim que estiver online.",
-   "Guardado. Se enviará en cuanto tengas conexión.",
-   "Guardado. Se enviará en cuanto tengas conexión.",
-   "Salvato. Verrà inviato appena sei online.",
-   "Enregistré. Envoyé dès que vous êtes en ligne.",
+   "Saved. It goes when you're back online.",
+   "Salvo. Vai quando a conexão voltar.",
+   "Guardado. Segue quando a ligação voltar.",
+   "Guardado. Se envía cuando tengas internet.",
+   "Guardado. Se envía cuando tengas conexión.",
+   "Salvato. Parte quando torni online.",
+   "Enregistré. Envoi dès le retour de la connexion.",
    "Gespeichert. Wird gesendet, sobald du online bist.",
-   "Kaydedildi. Çevrimiçi olunca gönderilir.",
-   "Tersimpan. Dikirim begitu kamu online.",
-   "सहेजा गया। ऑनलाइन होते ही भेज दिया जाएगा।",
-   "تم الحفظ. سيُرسل فور اتصالك بالإنترنت."
+   "Kaydedildi. Bağlantı gelince gönderilir.",
+   "Tersimpan. Dikirim saat kamu online lagi.",
+   "सहेजा गया। इंटरनेट आने पर भेजा जाएगा।",
+   "تم الحفظ. سيُرسل عند عودة الاتصال."
   ],
   [
    "inbox.withdrawn",
@@ -408,7 +408,7 @@
    "Solicitud de cita",
    "Richiesta di prenotazione",
    "Demande de réservation",
-   "Buchungsanfrage",
+   "Terminanfrage",
    "Randevu talebi",
    "Permintaan booking",
    "बुकिंग अनुरोध",
@@ -428,7 +428,7 @@
    "%@ bu saati istedi. Siz onaylayana kadar hiçbir şey ayrılmaz.",
    "%@ meminta waktu ini. Belum ada yang dipesan sampai kamu setuju.",
    "%@ ने यह समय माँगा है। आपकी हाँ के बिना कुछ बुक नहीं होता।",
-   "طلب %@ هذا الموعد. لا يُحجز شيء حتى توافق."
+   "طلب %@ هذا الموعد. لا يُحجز شيء قبل موافقتك."
   ],
   [
    "bookingRequest.reason.noShowLimit.title",
@@ -609,18 +609,18 @@
   [
    "rescheduleRequest.subtitle",
    "2.11 subtitle: %@ is the client's name.",
-   "%@ asked to move a visit. The current time stays booked until you say yes.",
-   "%@ pediu para mudar um atendimento. O horário atual continua reservado até você aceitar.",
-   "%@ pediu para mudar uma marcação. O horário atual mantém-se até aceitar.",
-   "%@ pidió cambiar una cita. El horario actual se mantiene hasta que aceptes.",
-   "%@ ha pedido cambiar una cita. La hora actual se mantiene hasta que aceptes.",
-   "%@ ha chiesto di spostare un appuntamento. L'orario attuale resta finché non accetti.",
-   "%@ a demandé à déplacer un rendez-vous. L'horaire actuel reste réservé tant que vous n'acceptez pas.",
-   "%@ möchte einen Termin verschieben. Die jetzige Zeit bleibt gebucht, bis du zusagst.",
-   "%@ bir randevuyu değiştirmek istedi. Siz onaylayana kadar mevcut saat ayrılı kalır.",
-   "%@ meminta memindahkan janji. Waktu saat ini tetap dipesan sampai kamu setuju.",
-   "%@ ने एक विज़िट का समय बदलने को कहा है। आपकी हाँ तक मौजूदा समय बुक रहता है।",
-   "طلب %@ نقل موعد. يبقى الموعد الحالي محجوزًا حتى توافق."
+   "%@ asked to move a visit. Nothing changes until you say yes.",
+   "%@ pediu para remarcar um atendimento. Nada muda até você aceitar.",
+   "%@ pediu para alterar uma marcação. Nada muda até aceitar.",
+   "%@ pidió reprogramar una cita. Nada cambia hasta que aceptes.",
+   "%@ ha pedido cambiar una cita. Nada cambia hasta que aceptes.",
+   "%@ ha chiesto di spostare un appuntamento. Nulla cambia finché non accetti.",
+   "%@ a demandé à déplacer un rendez-vous. Rien ne change tant que vous n’acceptez pas.",
+   "%@ möchte einen Termin verschieben. Bis du zusagst, ändert sich nichts.",
+   "%@ bir randevuyu taşımak istedi. Siz onaylayana kadar hiçbir şey değişmez.",
+   "%@ meminta janji temunya dijadwalkan ulang. Tidak ada yang berubah sampai kamu setuju.",
+   "%@ ने एक विज़िट का समय बदलने को कहा है। जब तक आप हाँ नहीं कहते, कुछ नहीं बदलता।",
+   "طلب %@ نقل موعد. لا يتغير شيء قبل موافقتك."
   ],
   [
    "rescheduleRequest.now",
@@ -753,18 +753,18 @@
   [
    "rescheduleRequest.slotTaken.message",
    "2.11 notice message under rescheduleRequest.slotTaken.title. The buttons under it: Choose another time, Decline (HOME-06).",
-   "It was booked first. The visit keeps its time: choose another time for it, or decline the request.",
-   "Ele foi reservado antes. O atendimento mantém o horário: escolha outro horário ou recuse o pedido.",
-   "Foi reservado antes. A marcação mantém o horário: escolha outro horário ou recuse o pedido.",
-   "Se reservó antes. La cita mantiene su horario: elige otro horario o rechaza la solicitud.",
-   "Se ha reservado antes. La cita mantiene su hora: elige otra hora o rechaza la solicitud.",
-   "È stato prenotato prima. L'appuntamento resta all'orario: scegline un altro o rifiuta la richiesta.",
-   "Il a été réservé avant. Le rendez-vous garde son horaire : choisissez un autre horaire ou refusez la demande.",
-   "Sie wurde zuerst gebucht. Der Termin bleibt: wähle eine andere Zeit oder lehne die Anfrage ab.",
-   "Önce başkası aldı. Randevu saatinde kalır: başka bir saat seçin ya da talebi reddedin.",
-   "Sudah dipesan lebih dulu. Janji temu tetap: pilih waktu lain atau tolak permintaannya.",
-   "वह पहले बुक हो गया। विज़िट का समय वही रहेगा: दूसरा समय चुनें या अनुरोध मना करें।",
-   "حُجز قبل ذلك. يبقى الموعد في وقته؛ يمكن اختيار وقت آخر له أو رفض الطلب."
+   "It was booked first. The visit keeps its current time.",
+   "Alguém reservou antes. O atendimento continua no mesmo horário.",
+   "Alguém o reservou entretanto. A marcação mantém o horário.",
+   "Alguien lo reservó antes. La cita se queda en su horario.",
+   "Alguien la ha reservado antes. La cita mantiene su hora.",
+   "Qualcuno l’ha prenotato prima. L’appuntamento resta al suo orario.",
+   "Il a été réservé entre-temps. Le rendez-vous garde son horaire.",
+   "Sie wurde inzwischen gebucht. Der Termin bleibt zur bisherigen Zeit.",
+   "Önce başkası aldı. Randevu kendi saatinde kalır.",
+   "Sudah dipesan lebih dulu. Janji temu tetap di jam semula.",
+   "वह पहले बुक हो गया। विज़िट का समय वही रखा गया है।",
+   "حُجز قبل ذلك. بقي الموعد في وقته."
   ],
   [
    "waitlist.title",
@@ -796,7 +796,7 @@
    "Bir saat boşaldı. İsteyenlere teklif edin.",
    "Ada waktu yang kosong. Tawarkan kepada yang meminta.",
    "एक समय खाली हुआ। जिन्होंने माँगा था उन्हें पेशकश करें।",
-   "أصبح موعد متاحًا. اعرضه على من طلبوا."
+   "أصبح موعد متاحًا. يمكن عرضه على من طلبوه."
   ],
   [
    "waitlist.subtitle.none",
@@ -858,7 +858,7 @@
    "En attente pour ce jour",
    "Warten auf diesen Tag",
    "Bu gün için bekleyenler",
-   "Menunggu hari ini",
+   "Menunggu tanggal ini",
    "इस दिन का इंतज़ार",
    "بانتظار هذا اليوم"
   ],
@@ -1041,18 +1041,18 @@
   [
    "waitlist.empty.message",
    "2.9 empty state message.",
-   "When a day is full, clients can ask to hear if a time opens. They appear here.",
-   "Quando um dia lota, os clientes podem pedir aviso se abrir um horário. Eles aparecem aqui.",
-   "Quando um dia fica cheio, os clientes podem pedir aviso se abrir um horário. Aparecem aqui.",
-   "Cuando un día está lleno, los clientes pueden pedir aviso si se libera un horario. Aparecen aquí.",
-   "Cuando un día está lleno, los clientes pueden pedir aviso si queda una hora libre. Aparecen aquí.",
-   "Quando un giorno è pieno, i clienti possono chiedere un avviso se si libera un orario. Compaiono qui.",
-   "Quand une journée est complète, les clients peuvent demander à être prévenus si un créneau se libère. Ils apparaissent ici.",
-   "Wenn ein Tag voll ist, kann deine Kundschaft darum bitten, Bescheid zu bekommen, falls eine Zeit frei wird. Sie erscheinen hier.",
-   "Bir gün dolunca müşteriler, saat boşalırsa haber almak isteyebilir. Burada görünürler.",
-   "Saat satu hari penuh, klien bisa minta diberi tahu jika ada waktu kosong. Mereka muncul di sini.",
-   "जब कोई दिन भर जाता है, क्लाइंट समय खाली होने पर बताने को कह सकते हैं। वे यहाँ दिखते हैं।",
-   "عندما يمتلئ يوم، يمكن للعملاء طلب إخبارهم إذا توفّر موعد. يظهرون هنا."
+   "Clients who ask for a time on a full day show up here.",
+   "Quem pedir um horário em um dia lotado aparece aqui.",
+   "Quem pedir um horário num dia cheio aparece aqui.",
+   "Los clientes que pidan un horario en un día lleno aparecen aquí.",
+   "Los clientes que pidan una hora en un día lleno aparecen aquí.",
+   "I clienti che chiedono un orario in un giorno pieno compaiono qui.",
+   "Les clients qui demandent un créneau sur un jour complet s’affichent ici.",
+   "Wer an einem vollen Tag nach einer Zeit fragt, erscheint hier.",
+   "Dolu bir gün için saat isteyen müşteriler burada görünür.",
+   "Klien yang meminta waktu di hari yang penuh muncul di sini.",
+   "भरे हुए दिन के लिए समय माँगने वाले क्लाइंट यहाँ दिखते हैं।",
+   "يظهر هنا العملاء الذين يطلبون موعدًا في يوم ممتلئ."
   ]
  ]
 }

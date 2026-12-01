@@ -10,7 +10,7 @@ Wave 1 fixes verified in the current code (not re-reported as open):
 - 🔧 CA-01 closed visits keep out of Reschedule/Cancel, also in the calendar menus (51dd3d9).
 - 🔧 CA-03 manual visits are not sent to the booking site when the page is not live or the client has no phone (873103f).
 - 🔧 CA-04 / RT-10 (second half) past visits still booked are listed to close; Saved offers Mark completed (a66c7cf).
-- 🔧 CA-05 the record can start up to 60 min before the booked time, and from Before you start (07eb910).
+- 🔧 CA-05 the record can start up to 60 min before the booked time (07eb910); since D127 from the appointment's pinned main button (Before you start is part of the appointment).
 - 🔧 CA-06 Allow online booking again reaches the server (7a0ba0c).
 - 🔧 CA-07 a move the booking page refuses is shown on the visit and in Alerts (a76ff39).
 - 🔧 CA-08 (partly) a sync banner on Home and Calendar and an Alerts card (4abd555); the visit block itself still has no badge.
@@ -23,34 +23,37 @@ Wave 1 fixes verified in the current code (not re-reported as open):
 ### 2.3 Calendar  (Calendar/)
 Reached from: the Calendar tab; the daily-summary notification (opens the tab at its root, `docs/agent-notes/flow-session.md` T1).
 Purpose: see her day or week at a glance and act on a visit or a free hour.
-Next step shown: toolbar "+" New appointment (`CalendarContentView.swift:236`); a free hour is tappable and, on a day with visits, the hint line and a "+" on each free working hour say so - ✅ w5-axf1
+Next step shown: the line under the strip says the day ("4 clients today · free 16:00–18:00") and each free stretch is a dashed block that books at a tap; an empty working day offers "Fill this day" (Send link / Open Booking page); a day off offers Book anyway and Change working days; toolbar "+" - ✅ w5-cal (D118)
 Taps from Home / appointment / client: 1 (tab) / back / not linked from the client (no "see in calendar")
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| Date picker (compact) | jump to any day (`CalendarHeader.swift:47`) | yes | ✅ | |
-| Today | back to today, shown only off today (`CalendarHeader.swift:56`) | yes | ✅ | |
-| Previous / Next | day or week step (`CalendarHeader.swift:63-64`) | yes | ✅ | |
-| Day / Week segmented | mode (`CalendarHeader.swift:31`) | yes | ✅ | |
-| Week strip day | selects the day (`CalendarHeader.swift:93`) | yes | ✅ | |
-| Toolbar "This week" | 2.6 This week (`CalendarContentView.swift:223`) | yes | ✅ w5-axf1 | was a sparkle icon with a VoiceOver-only label; now the word "This week" (the screen's title) |
-| Toolbar ... > Block time | 6.6 Block time sheet on the selected day (`CalendarContentView.swift:227`) | yes | 🟡 | one item hidden in a menu; the only way to close time from the calendar |
-| Toolbar + | 3.1 New appointment, no time (`CalendarContentView.swift:236`) | yes | ✅ | |
-| Hour row tap (day) | New appointment at the tapped minute (`Day/DayTimelineView.swift:77-79`) | yes | ✅ | the exact tapped minute (e.g. 10:37), not rounded to her slot step |
+| Month under the title | the month calendar in a popover; a day chosen there is shown (`Header/CalendarMonthButton.swift`) | yes | ✅ w5-cal | D118: replaces the compact date picker; VoiceOver previous/next day or week actions |
+| Toolbar Today | back to today, disabled on today's page (`CalendarContentView.swift` toolbar) | yes | ✅ w5-cal | |
+| Swipe the day (or week) | the next or previous day (week), following the finger (`CalendarPager.swift`) | yes | ✅ w5-cal | D118: replaces Previous / Next |
+| Day / Week segmented | mode (`Header/CalendarHeader.swift`) | yes | ✅ | |
+| Week strip day / swipe | selects the day; a swipe moves a week on the same weekday (`Header/CalendarWeekStrip.swift`) | yes | ✅ w5-cal | up to three dots for how full a day is; VoiceOver "24 clients, almost full", previous/next actions |
+| Line under the strip | informs: clients and free time (`Header/CalendarDayLine.swift`, `Support/DayBrief.swift`) | informs | ✅ w5-cal | |
+| Toolbar ⋯ > This week / Block time / Blocked time | 2.6 This week, 6.6 Block time on the selected day, the blocks list (`CalendarContentView.swift` toolbar) | yes | ✅ w5-cal | This week moved into ⋯ (one toolbar row: Today, ⋯, +) |
+| Toolbar + | 3.1 New appointment, no time (`CalendarContentView.swift` toolbar) | yes | ✅ | |
+| Free block tap (day) | New appointment at the bookable start under the finger (`Day/FreeTimeBlock.swift`, `Day/DayTimelineView.swift`) | yes | ✅ w5-cal | the booking page's rule (`FreeWindows`) |
+| Hour row tap (day) | New appointment at the tapped time (`Day/DayTimelineView.swift`) | yes | ✅ | past hours and busy ones; free time answers through its dashed block |
+| "Fill this day" card (empty working day) | share sheet with her link; Booking page while offline (`Day/CalendarLinkCard.swift`) | yes | ✅ w5-cal | |
+| Day off: Book anyway / Change working days | New appointment at 9:00 or her first working time; More › Availability (`Day/CalendarDayOffView.swift`) | yes | ✅ w5-cal | |
 | Week column tap | New appointment at the tapped time (`Week/WeekGridView.swift:95-97`) | yes | ✅ | |
 | Week heading | opens that day in Day mode (`Week/WeekGridView.swift:52`) | yes | ✅ | |
 | Visit block / row | 3.2 Appointment push (`Day/VisitBlock.swift:27`, `Day/VisitListRow.swift:20`) | yes | ✅ | |
 | Visit long-press > Reschedule / Cancel | sheets, only for open visits (`Day/VisitBlock.swift:47-53`) | yes | 🔧 | 51dd3d9 (CA-01). No Message, Mark completed or No-show in the menu for a past visit |
 | Blocked band tap | "Remove this block?" confirmation (`Day/DayTimelineView.swift:97`, `CalendarContentView.swift:41-51`) | partly | 🔧 9a340801 | a block cannot be edited (hours, reason, days), only removed; and only in Day mode (week bands are inert, `Week/WeekGridView.swift:103-108`) (w4-work: a tap on a band (day, list, week) opens Block time on that block: change or remove it) |
-| Accessibility sizes: "Add an appointment" row | New appointment at the first working time (`Day/DayAgendaList.swift:61`, `CalendarContentView.swift:249-252`) | yes | ✅ | |
-| "Prefer a larger view? Open the day view." (week) | Day mode (`CalendarContentView.swift:207`) | yes | ✅ | |
+| Accessibility sizes: free rows (day), "Add an appointment" (week list) | New appointment at the free stretch's first time, or the day's first working time (`Day/DayAgendaList.swift`, `Week/WeekAgendaList.swift`) | yes | ✅ w5-cal | |
+| "Prefer a larger view? Open the day view." (week) | Day mode (`CalendarWeekPage.swift`) | yes | ✅ | |
 | Time-zone notice row | use phone zone / keep / Language and region (`CalendarContentView.swift:107`) | yes | ✅ | |
-| Sync banner | shows what has not reached the server (`CalendarView.swift:29`) | informs | 🔧 | 4abd555; no action from the banner |
-States: loading - three skeletons (`CalendarContentView.swift:126`); error - "Your calendar is not available..." with Try again (`:113`); empty day - text "Nothing booked this day. Tap a free hour..." (`:146`), no button; empty week - nothing (`CalendarViewModel.swift:115` `selectedWeekIsEmpty` and the strings `calendar.empty.title/message` are unused); closed day - info notice "You do not work this day" with no action (`:175`); offline - the calendar is local, the sync banner says what waits.
-Friction: every push away (Appointment) runs `stopListening()` on disappear, which empties the week, and the return shows the skeleton again (`CalendarContentView.swift:56`, `CalendarViewModel.swift:160-168`) - CA-12 still open. A visit with a sync problem or a refused move looks like any other block: the badge part of CA-08 is open. No drag to move (improvement). The visit status is shown by colour wash only on the block; a no-show and a completed visit differ only by colour in the week grid (✅ w5-axf1: both always draw their status symbol, checkmark and triangle; the open statuses with Differentiate Without Color). VoiceOver (🔧 w5-axv): the day reads hour rows, breaks and visits in time order, with "Appointments" and "Free hours" rotors; the week reads each day's heading ("…, 3 appointments, 2 free hours") then its column, with an "Appointments" rotor.
-Copy issues: `calendar.day.empty` says "Tap a free hour" but the hours have no visible affordance (✅ w5-axf1: a "+" on each free working hour; 🔧 w5-japp1 f89e2638: a day with visits now says "Tap a free hour to book it.", `calendar.day.freeHourHint`); `calendar.closed.message` ("You can still add an appointment if you need to") gives no button; the sparkle toolbar item has no visible title (✅ w5-axf1: "This week"). Status 2026-11-26: the "Tap a free hour" hint is drafted for the copywriter and J-app1 (docs/agent-notes/w5-c0.md CP-04).
+| Sync line | shows what has not reached the server, under the header (`CalendarContentView`, `CalendarNotice`) | informs; page out of date opens Booking page | 🔧 | 4abd555; D125: one line with the time-zone row, which comes first; not shown while the day's error card is |
+States: loading - three skeletons per page (`CalendarSkeleton.swift`; the weeks on each side are read with the shown one); error - "Couldn't open your calendar..." with Try again; empty working day - "Fill this day" card and a dashed "Free all day" block; empty week - "No appointments this week"; day off - neutral view with Book anyway and Change working days (a closed date: "You're closed this day", Change days off); offline - the calendar is local, the sync banner says what waits. (✅ w5-cal, D118)
+Friction: every push away (Appointment) runs `stopListening()` on disappear, which empties the week, and the return shows the skeleton again (`CalendarContentView.swift:56`, `CalendarViewModel.swift:160-168`) - CA-12 still open. A visit with a sync problem or a refused move looks like any other block: the badge part of CA-08 is open. No drag to move (improvement). The visit status is shown by colour wash only on the block; a no-show and a completed visit differ only by colour in the week grid (✅ w5-axf1: both always draw their status symbol, checkmark and triangle; the open statuses with Differentiate Without Color). VoiceOver (🔧 w5-axv, ✅ w5-cal): the day reads hour rows, breaks, free blocks and visits in time order, with "Appointments" and "Free slots" rotors; the week reads each day's heading ("Friday, October 2, 4 clients, free 16:00 to 18:00") then its column, with an "Appointments" rotor; a visit with a note reads "…, Remember, <note>".
+Copy issues: closed by D118 (w5-cal): the hint lines (`calendar.day.empty`, `calendar.day.freeHourHint`, `calendar.closed.message`) and the free-hour "+" are gone; the dashed free blocks, the line under the strip and the day-off view carry the next step.
 
 ### 2.6 This week  (Calendar/WeekGlance/)
-Reached from: Calendar toolbar "This week" (was a sparkle); Home (`AgendaRoute.weekGlance`).
+Reached from: Calendar toolbar ⋯ > This week (D118; was a sparkle, then a toolbar word); Home (`AgendaRoute.weekGlance`).
 Purpose: how full the week is, where the open slots are, who has not come back.
 Next step shown: an open slot row opens New appointment (`WeekGlance/WeekGlanceContent.swift:138`) - ✅
 Taps from Home / appointment / client: 1-2 / - / -
@@ -67,7 +70,7 @@ Friction: only the current week (`WeekGlanceViewModel.swift:41`); on Saturday th
 Copy issues: tile labels are lower-case fragments ("left today", "haven't returned") read as a sentence with the number; check in all locales. Status 2026-11-26: drafted for the copywriter (docs/agent-notes/w5-c0.md CP-04).
 
 ### 6.6 Block time  (Calendar/BlockTime/)
-Reached from: Calendar toolbar ... > Block time (`CalendarContentView.swift:227`); New appointment "Block time instead" (`NewAppointment/NewAppointmentContent.swift:266`).
+Reached from: Calendar toolbar ⋯ > Block time (`CalendarContentView.swift` toolbar); New appointment "Block time instead" (`NewAppointment/NewAppointmentContent.swift:266`).
 Purpose: close time she cannot work, and deal with the visits already booked in it.
 Next step shown: "Block time" / "Block and cancel N visits" (`BlockTime/BlockTimeContent.swift:218-236`) - ✅
 Taps from Home / appointment / client: 3 (Calendar, ..., Block time) / - / -
@@ -102,6 +105,7 @@ Taps from Home / appointment / client: 1 + choices / - / 2 (profile menu > Book)
 | Add-on toggles | duration (`:190`) | yes | ✅ | shown only when she offers add-ons |
 | Guests: Add a guest / name / remove | back-to-back guests (`NewAppointmentGuestsSection.swift:21-48`) | yes | 🟡 | always shown, even to a professional who never books guests: one more section to scroll past |
 | Date chips, date picker, time chips, "Show all times", "Another time" | day and start (`Calendar/Shared/SchedulingTimeSection.swift:53-132`) | yes | ✅ | |
+| "Next day" under "No free times this day" (date-picker mode) | the next day, time cleared (`SchedulingTimeSection.swift` `nextDayButton`) | yes | ✅ w5-qa4 | late in the evening today has no time left; one tap instead of the date picker |
 | Warnings (overlap, buffer, hours, day off, block, past, health form, patch test, cancels often) | inline notices (`Calendar/Shared/SchedulingWarningsView.swift`) | informs | 🟡 | text only: "No health form on record" and "No patch test on record" have no "Send the form" / "Message her" button (CA-12); 🔧 6346e625, e8d5f1b7 did Send health form and the consent / patch-test step on Appointment and Before you start (WORK-15); left: these New appointment warnings stay text only |
 | Confirm / Book anyway | books, registers on the booking page when live (`NewAppointmentViewModel.swift:201-255`) | yes | 🔧 | 873103f: no false "Not on the booking site" when the page is not live or no phone; TS-02 W07 (w5-ts2): the "Appointment booked" step says when the booking page does not hold it yet (waiting offline, or refused) |
 | Choose another time | scrolls to the time (`:249`, `:263`) | yes | ✅ | |
@@ -117,7 +121,7 @@ Copy issues: visit type "New treatment" is the default even for a regular client
 ### 3.2 Appointment  (Appointments/)
 Reached from: Calendar block; Home next visit and day rows; client profile timeline; Alerts cards; the "Upcoming appointment" notification (T1, 7f99c60).
 Purpose: everything about one visit and the one action that moves it forward now.
-Next step shown: one primary by time and status (`Appointments/Support/AppointmentActionRules.swift`): before - Before you start; during - Register visit / Continue; after - Mark completed; completed - the record action; no-show or cancelled - Book a new time (🔧 257c523, WORK-06) - ✅
+Next step shown: one primary by time and status (`Appointments/Support/AppointmentActionRules.swift`): more than an hour before - none (D127); from an hour before and during - Register visit / Continue, pinned at the bottom; after - Mark completed; completed - the record action; no-show or cancelled - Book a new time (🔧 257c523, WORK-06) - ✅
 Taps from Home / appointment / client: 1 / - / 2 (profile > timeline row)
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
@@ -130,17 +134,17 @@ Taps from Home / appointment / client: 1 / - / 2 (profile > timeline row)
 | Previous visit card | Visit details (`:102-106`) | yes | ✅ | |
 | Treatment plan row | 4.8 (`AppointmentContentView.swift` plan row) | yes | 🔧 | 15bdb651 (w4-plans): "Legs, session 3 of 6" for a visit in a plan; for a visit in none while the client has a plan running, "next is session n of N"; opens the plan |
 | No-show history row | 4.11 (`:281-286`) | yes | ✅ | shown after a no-show or when something counts |
-| Primary / quick tiles / text links | Before you start, Mark completed, Message, Running late, Reschedule, No-show, Cancel, Register / Continue / Open record (`:328-342`) | yes | 🔧 | 07eb910: Register from 60 min before (CA-05) |
+| Pinned primary / one group of stacked buttons | Mark as completed, Message, Running late, Reschedule, No-show, Cancel, Register / Continue / Open record (`AppointmentPrimaryBar`, `AppointmentActionsSection`) | yes | 🔧 APPT-1, VISIT-2 | 07eb910: Register from 60 min before (CA-05); D127: no tiles, main action pinned; D140d: every action under the content in one secondary look, No-show and Cancel last in the destructive tone (were links and red text) |
 | Mark completed | completes, then "Register this visit now?" Register now / Later | yes | 🔧 257c523, 137daf04 | An undo is offered right after; tapped after its 15 minutes it says why (CA-12, WORK-06) |
 | Completed visit | primary record action + Message only (`AppointmentActionRules.swift:28-31`) | partly | 🟡 | no "Book next visit" from a completed visit; she must go to the client or the Saved step |
 | No-show / cancelled visit | Book a new time (primary) + Message; undo right after the change | yes | 🔧 257c523 | Book a new time leads, and the no-show or cancellation can be undone right after it (CA-12, WORK-06) |
 | Edit (service, add-ons, guests, note) | Edit appointment sheet (`Appointments/Edit/`) | yes | 🔧 8c0b498, c3003e87 | Toolbar Edit changes the service, add-ons, guests and private note until the visit is completed (CA-10, WORK-07) |
 | Pull to refresh | reload (`:123`) | yes | ✅ | |
 States: loading - skeletons (`Components/VisitStateView.swift:31`); missing - "This appointment is gone" with no button (`:17`; the nav bar back works); error - "We could not open this appointment." with Try again (`:23`); action error - alert "Not saved" (`AppointmentContentView.swift:50`), except an undo tapped too late, which is a problem toast (TS-02 W15); results the screen shows in place are said to VoiceOver (TS-02); offline - all local; manual sync and refused move shown inline.
-Friction: before the visit the primary is Before you start, which is a summary; Register is a quick tile only from 60 minutes before. Two places hold the health facts (Appointment card and Before you start card), same component.
+Friction: 🔧 APPT-1 (D127): Before you start is a section of this screen, the health facts live in one checks card, Important to know is in the client header, and the main action is pinned.
 Copy issues: `appointment.manualSync.failed.message` "Check your account, then try again before promising an online link" is engineer talk and says "booking site" (glossary: booking page); `appointment.register.message` "it stays pending on the client's record" is long for a dialog; "Register visit" (button), "Register now" (dialog), "Record" (glossary) - one verb. Status 2026-11-26 (w5-c0): manualSync message already rewritten in the catalog (fixed); register message and the one verb drafted for the copywriter (docs/agent-notes/w5-c0.md CP-04).
 
-### 3.3 Before you start  (Appointments/BeforeYouStart/)
+### 3.3 Before you start  (deleted by D127: a section of 3.2 Appointment; table kept for history)
 Reached from: Appointment primary before the visit, quick tile during it (`AppointmentActionRules.swift:39, 43`).
 Purpose: one glance at what she noted about the client, then start.
 Next step shown: "Register visit" / "Continue" (primary before the start) and "Mark completed" once started (`BeforeYouStartContentView.swift:200-228`) - 🔧 07eb910 (CA-05)
@@ -253,7 +257,7 @@ Friction: none (Reschedule on each row once the delay is long, WORK-24, 🔧 de4
 Copy issues: none.
 
 ### 4.8 Treatment plan  (Appointments/SessionPlan/)
-Reached from: the client record's menu "New treatment plan" and its plan cards (`Clients/Profile/ClientPlansSection.swift`), the Appointment and Before you start plan rows, the visit details plan row (`Records/Visit/VisitPlanRow.swift`); routes `ClientsRoute.sessionPlan` / `AgendaRoute.sessionPlan(clientID:planID:)` - 🔧 15bdb651 (w4-plans, WORK-01)
+Reached from: the client record's menu "New treatment plan" and its plan cards (`Clients/Profile/ClientPlansSection.swift`), the Appointment's plan chip (D127), the visit details plan row (`Records/Visit/VisitPlanRow.swift`); routes `ClientsRoute.sessionPlan` / `AgendaRoute.sessionPlan(clientID:planID:)` - 🔧 15bdb651 (w4-plans, WORK-01)
 Purpose: keep a series of sessions of one service with a client (how many, how far apart, her notes) and book the next one; an organizer, never a protocol (D62-9).
 Next step shown: a new plan - "Save plan"; a running plan with the form saved - "Book session n" (New appointment with the plan's service, the plan and the day its interval gives); every session done - "Mark as finished"; ended - "Resume plan" - 🔧 15bdb651
 Taps from Home / appointment / client: - / 1 (plan row) / 1 (plan card) or 2 (menu > New treatment plan)
@@ -271,61 +275,63 @@ Copy issues: 15bdb651 ("Skin barrier repair" prompt replaced by "Legs, spring"; 
 ## Visit record flow
 
 ### 5.5 Visit form  (Treatment/, the root of the `fullScreenCover`)
-Reached from: Appointment Register / Continue / Open (`AppointmentContentView.swift:338`); Before you start (`BeforeYouStartContentView.swift:213`); client profile Register visit; Home Register visit (client picker); Home / Alerts records owed; queue "Continue"; Visit details Continue / Add photo.
+Reached from: Appointment Register / Continue / Open (`AppointmentContentView.swift:338`); client profile Register visit; Home Register visit (client picker); Home / Alerts records owed; queue "Continue"; Visit details Continue / Add photo.
 Purpose: write down the visit in seconds, photos included, and finalize it.
-Next step shown: "Finalize record" / "Save changes" with "Everything is already saved as a draft" (`Treatment/Steps/VisitFormStepView.swift:252-275`) - ✅
+Next step shown: "Finalize" / "Save changes" (`Treatment/Steps/VisitFormStepView.swift`, bottom bar) - ✅ (VISIT-1, D129: the approved prototype's layout)
 Taps from Home / appointment / client: 2 (Register visit, pick client) / 1 / 1
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| Appointment link card: linked / "Which appointment is this visit for?" / Not this appointment / None of these | ties the record to today's booking (`Treatment/Form/VisitBookingLinkCard.swift:26-55`) | yes | 🔧 | f9afbbf (RT-01) |
-| Visit day and time | date, capped at now (`Treatment/Form/VisitDetailsCard.swift:24`) | yes | ✅ | |
-| Service picker | rebuilds the fields (`VisitDetailsCard.swift:55`) | yes | ✅ | |
-| Autosave line + Try again | retry (`Treatment/Form/VisitAutosaveStatus.swift:32`) | yes | ✅ | |
-| Locked notice "add a correction from the visit's details" + Open visit details | Visit details | yes | 🔧 a1413d90 | A button under the notice opens Visit details, where Add correction is (RT-15, WORK-26) |
-| Take photo | 5.8 Camera (`Treatment/Form/VisitPhotosSection.swift:38`) | yes | ✅ | |
-| Choose from library | PhotosPicker, stored (`VisitPhotosSection.swift:43`) | yes | ✅ | |
-| Photo tile menu: Type / Who can see it / Delete photo | saves (`VisitPhotosSection.swift:63-72`) | yes | ✅ | sharing choices need consent; no link to record the consent from here |
-| Dictate | voice path (`VisitFormStepView.swift:102`) | deferred | ✅ | hidden in Release (D53), honest |
-| Quick note | draft (`:110`) | yes | ✅ | |
-| Treatment details: Same as last visit, fields, "+ Add", More fields | draft, options saved for reuse (`:119-196`, `:234-249`) | yes | 🔧 2df2165d | saving a quick answer or product for reuse fails silently (RT-12 open, `TreatmentFlowViewModel+Options.swift`) (w4-work: a failed save says so in the notice) |
-| Result picker + reaction fields | draft | yes | 🔧 30a3fdc | A result she did not pick is stored as "Not recorded", never "Neutral" (RT-15, WORK-26) |
-| Aftercare and next steps: fields + "Come back in" chips | return date in 2.7 To reach out, This week and Home (`Models/Client/FollowUpPlanner.swift`) | yes | 🔧 f6d1bdc | The chosen weeks set the client's return, and a visit written without a booking counts as her last visit (RT-04, WORK-02) |
-| Finalize record / Save changes | finalize, push 5.6 Saved (`:261`) | yes | ✅ | |
-| Close | autosave; draft: Keep draft / Delete draft / Keep writing (`Treatment/TreatmentFlowHost.swift:38-50, 75-84`) | yes | 🔧 6f019cc8 | RT-05 open: a finalized record whose last edit could not be saved closes at once and loses that edit (w4-work: "Your last change is not saved": Try again / Close without this change / Keep writing) |
-| Locked: Done | close (`VisitFormStepView.swift:255`) | yes | ✅ | |
-States: loading - skeleton; error - "We could not open this record. Try again." + retry; missing client - message + Close (`Treatment/Components/TreatmentFlowStateView.swift:32-55`); empty finalize - "nothing to save" line (`:59`); autosave failed - "Not saved yet. What you wrote is still here." + Try again; offline - local only, fine.
-Friction: from Home "Register visit" still needs a client pick, and the picker has no "New client" for a walk-in (RT-09, `Shared/ClientRecord/ClientPickerSheet.swift`, mapped in the Home pass). Required fields are said quietly until Finalize; good.
-Copy issues: brand written "Bello" in camera texts ("Bello needs the camera", "Saved only in Bello") - the product is Bello Hub; `visitForm.leave.message` "finish it later from the client's record or from Home" while the queue reason says "you chose Finish later" (`followUpQueue.reason.unfinished`), a button that no longer exists (the dialog says "Keep draft").
+| Client header (name, "Important to know" line, chevron) | the client's record in a sheet over the flow; ✕ returns to the draft (`Shared/Client/ClientSummaryHeader.swift`) | yes | 🔧 KIT-1, VISIT-1 | at the top of the form, card style |
+| Service row + "Change" (when, "booked for 16:00" / "choose the appointment") | `Treatment/Sheets/VisitServiceSheet.swift`: her services (edit/delete on touch and hold, New service), the booking link (linked / Not this appointment / which one, RT-01) and the day, capped at now | yes | 🔧 VISIT-1 | replaces VisitDetailsCard + VisitBookingLinkCard; line from `VisitServiceLine` |
+| Plan row + "Change" ("Session 3 of 6") | `Treatment/Sheets/VisitPlanSheet.swift` | yes | 🔧 VISIT-1 | replaces VisitPlanCard |
+| Draft line + Try again | retry (`Treatment/Form/VisitAutosaveStatus.swift`) | yes | 🔧 VISIT-2 | "✓ Draft saved at 16:42" on the iPhone's clock (was the business zone: 20:07 at 00:07, D129f); nothing before anything is written, "✓ Draft saved" for a reopened draft (D140c; was the lock line "Saved as a draft as you write"); a failed save shows only here (D125) |
+| Locked: action line "This record is locked" · Open visit details | Visit details | yes | 🔧 VISIT-1 | level 2 `ActionLine` (D125), WORK-26 kept |
+| Dictate / Use as base (stacked, full width) | voice path (hidden in Release, D53) / `ReuseVisitSheet` "Use": the chosen parts of her last visit into the empty fields only | yes | 🔧 VISIT-1 | "Same as last visit" is now Use as base (D129e) |
+| Photo tiles + Take photo / Library tiles | 5.8 Camera / system picker; tile menu: Type / Who can see it / Delete photo | yes | 🔧 VISIT-1 | tiles wrap instead of scrolling sideways |
+| What was done: her fields (name + "Needed" mark), quick note, More fields (n) | draft; "+ New option" saves to Saved answers (`OptionChipsPicker`) | yes | 🔧 VISIT-1 | options always chips on the form (D129b); RT-12 open |
+| How it went: "How did it go?" chips + reaction field (after Reaction or when filled) | draft | yes | 🔧 VISIT-1 | `VisitFormSections.showsReaction`; "Not recorded" rule kept (WORK-26) |
+| Next steps: aftercare, remember next time, "Come back in" chips (2/4/6/8 weeks, the service's interval, No return visit) + "Around <day>" | return date in To reach out, This week and Home | yes | 🔧 VISIT-1 | `VisitReturnChoices`; WORK-02 kept |
+| Finalize / Save changes | finalize, push 5.6 Saved | yes | ✅ | missing needed fields: one level 1 line "Still to fill in: X and Y…" and the marks turn coral |
+| Close | autosave; draft: Keep draft / Delete draft / Keep writing (`Treatment/TreatmentFlowHost.swift`) | yes | 🔧 VISIT-1 | "Keep writing" was not drawn: the popover drops a cancel-role button; now a plain button. Delete draft asks again with the kit's removal question (D129k); UI test `testClosingOffersKeepWriting` covers both |
+| Locked: Done | close | yes | ✅ | |
+States: loading - skeleton; error - "We could not open this record. Try again." + retry; missing client - message + Close (`Treatment/Components/TreatmentFlowStateView.swift`); empty finalize - "nothing to save" line; autosave failed - the draft line with Try again; offline - local only, fine.
+Friction: from Home "Register visit" still needs a client pick, and the picker has no "New client" for a walk-in (RT-09, `Shared/ClientRecord/ClientPickerSheet.swift`, mapped in the Home pass).
+Copy issues: brand written "Bello" in camera texts ("Bello needs the camera", "Saved only in Bello") - the product is Bello Hub; `visitForm.leave.message` "finish it later from the client's record or from Home" while the queue reason says "you chose Finish later" (`followUpQueue.reason.unfinished`).
+
+### 5.4 Review (dictation)  (Treatment/Steps/ReviewStepView.swift)
+"Check what I understood": one card of rows, each with Use (chosen to start) / Don't use, the footnote "Organized on this iPhone…", and "Add to record", which puts what she uses into the form as a draft (D129d). 🔧 VISIT-1 (was Keep / Edit / Drop with a Keep all button and the save off until every card was decided).
 
 ### 5.8 Camera  (Treatment/Steps/CameraStepView.swift)
-Reached from: visit form Take photo.
+Reached from: visit form Take photo (every Add photo of a visit opens the form first), as a full-screen cover, portrait only (D140a).
 Purpose: a framed before/after photo kept only in the app.
+Layout: the 3:4 frame between the kind switch and the controls (`Treatment/Components/CameraFrameLayout.swift`), never under a control at any size; the saved photo has the frame's crop. 🔧 VISIT-2 (was a scrolling preview under a pinned bar; at AX3 the review's "Who can see" sat behind Save). UI test `testTheCameraFrameIsNeverCoveredAtLargeText`.
 Next step shown: "Take photo", then "Save photo" / "Retake" (`CameraStepView.swift:117, 180-186`) - ✅
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
+| Before / After / Progress (segments, the menu row when a word would not fit) | the kind of this photo; the reference follows it | yes | 🔧 VISIT-1 | the prototype's switch on top; "Previous photo: Nov 2" / "No previous photo" tag on the preview |
 | Flash toggle | (`:109`) | yes | ✅ | |
 | Show previous photo + How visible | overlay of the last photo (`:130-145`) | yes | ✅ | |
-| Who can see this photo | visibility, consent-gated (`:163`) | yes | 🟡 | "needs the client's photo consent, which is not signed yet" with no way to record it |
+| ✕ Close | back to the form, as it was | yes | 🔧 VISIT-2 | the cover's own close (was the navigation back) |
+| Who can see this photo (segments) | visibility, consent-gated | yes | 🟡 | "needs the client's photo consent, which is not signed yet" with no way to record it |
 | Denied: Open Settings / Back | Settings / form (`:207-213`) | yes | 🔧 | RT-13 w5-japp1 daed268c: the permission is read again when she comes back; Open Settings saves the visit first and the text says it stays as a draft even if Bello Hub restarts |
 | No camera: message | form back | yes | ✅ | |
 States: as above. Copy issues: "Bello" brand (see 5.5).
 
 ### 5.6 Saved  (Treatment/Steps/SavedStepView.swift)
-Reached from: Finalize record.
+Reached from: Finalize.
 Purpose: close the visit's loop: the record is safe; book the return; tell the client how to care; close the booking.
-Next step shown: "Done" (primary), "Open record", "Book return visit" (`SavedStepView.swift:50-65`) - 🟡
+Next step shown: "Visit logged" with "Finalized" (neutral) and "Editable until 16:00 tomorrow" (info, D140b; was rose), then Next steps as the rows of one card and the Summary (VISIT-1, `SavedNextSteps`, `VisitRecap`) - ✅
 Taps from Home / appointment / client: - / - / -
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| "This appointment is not marked completed yet" + Mark completed | completes the booking (`:70-85`) | yes | 🔧 | a66c7cf (RT-10 second half) |
-| Done | closes the flow (`:51`) | yes | ✅ | |
-| Open record | Visit details inside the flow (`:54`) | yes | ✅ | opening the form again from there nests a full-screen flow (RT-15) |
-| Book return visit | 3.1 with the service and a rounded date (`:57-62`) | yes | 🔧 | d7cbba0 (RT-02); the date is "now + the chosen weeks", but the choice is not stored as data (RT-04) |
-| Send aftercare to the client | missing | no | 🔧 ded76e96 | RT-03 open: the aftercare reply is two screens away (Appointment > Message) and the service's aftercare template never reaches it (BS-06) (w4-work: Send aftercare on Saved (service text only, D66); before the booked end see JOURNEY-13) |
-| Reaction noted: Log a reaction / Book a check visit | missing | no | 🔧 ded76e96 | RT-14 open (w4-work: Log a reaction / Book a check visit on Saved) |
-States: booking completion error inline (`:73`); done notice "Appointment marked completed." (`:36`).
-Friction: "Done" is the primary, so the obvious tap ends the visit before the return is booked or the aftercare sent. A one-screen close-out (book return, send aftercare, mark completed) is the improvement the audit ranked first.
-Copy issues: `visitForm.saved.lock` is clear; `visitForm.saved.bookingOpen` fine.
+| Send aftercare and check-in (a visit with a booking) | 3.6 on the Aftercare reply with the service's text and the check-in link | yes | 🔧 VISIT-1 | was a card (WORK-04) |
+| Book return visit ("In 4 weeks · Dec 27") | 3.1 with the service and a rounded date | yes | 🔧 VISIT-1 | d7cbba0 (RT-02) |
+| "Mark the 16:00 appointment as completed" (D135, was "Mark as done" + "Appointment at 16:00") | completes the booking; failure: level 3 card with Try again; success: the toast, the row goes | yes | 🔧 VISIT-1 | the "Appointment marked completed." notice is gone (D125) |
+| After a reaction: Log a reaction / Book a check visit / Remind me tomorrow to talk to <name> | Incident sheet / 3.1 reaction check / a reminder tomorrow morning (✓ once set) | yes | 🔧 VISIT-1 | RT-14 kept |
+| Summary + Open record | Visit details inside the flow | yes | ✅ | opening the form again from there nests a full-screen flow (RT-15) |
+| Done | closes the flow | yes | ✅ | |
+States: booking completion error as a card under its row.
+Friction: none new; the one-screen close-out the audit ranked first is now the Next steps rows.
 
 ### Visit details (as reached from the flow)  (Records/Visit/)
 Mapped fully in `clients.md`; here only what the flow needs. Menu: Set visit day, Log a reaction (was Note an incident), Link to an appointment (🔧 f9afbbf), Add correction (`Records/Visit/VisitDetailContentView.swift:193-210`); Continue record / Complete information / Use as base (`:134-158`); Change history inline (`:170-190`, the record trail; 4.7 RecordHistory stays a DEBUG route). Photo tiles open the photo viewer: full screen, zoom, share with consent, who can see it (RT-06, WORK-11, 🔧 cf18835d). Incident rows open Incident detail (RT-07, WORK-03, 🔧 d7eba0d).

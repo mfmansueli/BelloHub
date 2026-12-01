@@ -47,6 +47,7 @@ struct SchedulingTimeSection: View {
                 Text("scheduling.time.noSlots")
                     .font(Typography.meta).foregroundStyle(Palette.ink2)
                     .accessibilityIdentifier("\(idPrefix).noSlots")
+                if offeredDays == nil { nextDayButton }
             } else {
                 FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm) {
                     ForEach(Array(chips.enumerated()), id: \.element) { index, slot in
@@ -64,13 +65,20 @@ struct SchedulingTimeSection: View {
     }
 
     private var showAllButton: some View {
-        Button { showsAllTimes = true } label: {
-            Text("scheduling.time.showAll")
+        Button { showsAllTimes = true } label: { Text("scheduling.time.showAll") }
+        .buttonStyle(.belloLink)
+        .accessibilityHint(Text("scheduling.time.showAllHint"))
+        .accessibilityIdentifier("\(idPrefix).showAllTimesButton")
+    }
+
+    /// Late in the evening, or on a full day, the next step is the next day: one tap instead of the date picker.
+    private var nextDayButton: some View {
+        Button { onSelectDay(formatters.calendar.date(byAdding: .day, value: 1, to: day) ?? day) } label: {
+            Text("scheduling.time.nextDay")
                 .font(Typography.metaStrong).foregroundStyle(Palette.roseText)
                 .frame(minHeight: Spacing.touchTarget, alignment: .leading)
         }
-        .accessibilityHint(Text("scheduling.time.showAllHint"))
-        .accessibilityIdentifier("\(idPrefix).showAllTimesButton")
+        .accessibilityIdentifier("\(idPrefix).nextDayButton")
     }
 
     // MARK: - Parts
@@ -109,11 +117,8 @@ struct SchedulingTimeSection: View {
 
     private var customTime: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            Button { showsCustomTime.toggle() } label: {
-                Text("scheduling.time.another")
-                    .font(Typography.metaStrong).foregroundStyle(Palette.roseText)
-                    .frame(minHeight: Spacing.touchTarget, alignment: .leading)
-            }
+            Button { showsCustomTime.toggle() } label: { Text("scheduling.time.another") }
+            .buttonStyle(.belloLink)
             .accessibilityAddTraits(.isButton)
             .accessibilityIdentifier("\(idPrefix).anotherTimeButton")
             if showsCustomTime {

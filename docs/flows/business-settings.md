@@ -33,10 +33,10 @@ Taps from Home / appointment / client: 1 (tab).
 | Availability (126) | 6.5 Availability | yes | ✅ | Subtitle sums her hours |
 | Credentials (132) | 6.10 Credentials | yes | ✅ | |
 | Team (135) | 6.11 Team (static "later") | no, honest deferral | 🔧 3500a6b | Row hidden until teams exist (D62-13); TeamView stays |
-| Record fields (160) | 6.13 Record template | yes | ✅ | |
-| Forms (166) | 6.14 Form templates | yes | ✅ | |
-| Personalization (172) | Personalization (option lists) | yes | ✅ | |
-| Tags (178) | 6.12 Tags | yes | ✅ | |
+| Ficha e atendimento (160) | 6.13 Record template | yes | 🔧 MORE-1 | Renamed, second in the clients section after Formulários; subtitle "N on the record · N at visits" (D130) |
+| Forms (166) | 6.14 Forms library (her forms, templates, health form; FORMS-A) | yes | ✅ | Create / Use / Edit open the Pro sheet without a plan (D121) |
+| Respostas salvas (172) | Saved answers, one list per field | yes | 🔧 MORE-1 | Renamed from Personalization (D130) |
+| Tags (178) | 6.12 Tags | yes | ✅ | Then "Importar clientes" (4.6), last in the section (MORE-1) |
 | Quick replies (147) | 6.9 Quick replies | yes | ✅ | |
 | Plan (75) | 7.3 Plan | yes | 🔧 d939ba0 | Without a plan the subtitle says "x of 10 free registrations used" (SET-07) |
 | Notifications (81) | 7.4 | yes | 🔧 782fa3b | Every switch acts (see 7.4) |
@@ -62,7 +62,7 @@ Taps from Home / appointment / client: 2.
 | Profession (105-186) | read-only | yes | ✅ | Cannot be changed after setup; templates follow it |
 | Booking link + Copy (context menu) (105-186) | clipboard | yes | ✅ | Copy hidden in a long-press menu; the Booking page card has a visible button |
 | Language and region (118) | 7.2 | yes | ✅ | |
-| Sign out (133) + confirmation (49-57) | signs out | yes | ✅ | 🔧 w5-ts6: the confirmation says how many changes are not sent yet, which signing out deletes (E16, `SignOutWarning`) |
+| Sign out (133) + confirmation (49-57) | signs out | yes | ✅ | 🔧 w5-ts6: the confirmation says how many changes are not sent yet, which signing out deletes (E16, `SignOutWarning`). 🔧 w5-busy: Welcome at once; the push unregister and the provider's sign-out finish after (it used to wait seconds with nothing moving) |
 | Delete account (140) | Delete account sheet | yes | ✅ | Sheet blocks dismiss while deleting (Account/Sheets/DeleteAccountSheet.swift:48). With a plan it says Apple bills Bello Hub Pro and offers Manage subscription (ENTRY-03, 🔧 831fdfa) |
 States: empty n/a · loading: fields filled from ProfileService · error: save error notice · offline: saved locally, published later · done: a "Saved" InlineNotice (`account.savedNotice`) under the fields.
 Friction: none left for the phone: it reads "Sign-in phone" and her clients' number is "WhatsApp for clients" in Booking page (D62-1, 🔧 1a7e010).
@@ -103,7 +103,7 @@ Next step shown: Save at the bottom (Services/Sheets/ServiceEditorSheet.swift:12
 | Timing: prep, clean-up, processing (ServiceTimingSection) | slots | yes | ✅ | |
 | Category + New (ServiceCategorySection) | grouping | yes | ✅ | |
 | Contraindications picker (ServiceContraindicationsSection, ContraindicationPickerView) | pre-visit check | partly | 🟡 | Lines show in Before you start as text only (WORK-15) |
-| Remind me to take photos (ServiceRemindersSection.swift) | notice in Before you start | yes | 🔧 b39df6d8 | Shows as a photo reminder in Before you start, where the photos are taken (BS-05, WORK-17) |
+| Remind me to take photos (ServiceRemindersSection.swift) | status line in the appointment's Before you start | yes | 🔧 b39df6d8 | Shows as a photo reminder in Before you start, where the photos are taken (BS-05, WORK-17) |
 | Share aftercare + template (23, 35) | the Aftercare message (`{aftercare}`) | yes | 🔧 ded76e96 | The Aftercare reply carries the service's text, and Saved offers Send aftercare (BS-06, WORK-04) |
 | Requires patch test + hours (27, 48) | pre-visit check in the app; information on the booking page | yes | 🔧 9d0f432 | Published with the service: the page tells new clients about the patch test and never blocks (BS-11, SET-10, D62-12) |
 | Delete (121) | confirm, delete | yes | 🔧 f4e29450 | Same dialog as swipe delete; 🔧 5a9f92b did the count of upcoming appointments (SET-14), f4e29450 the waitlist count (wave 5 FT-09) |
@@ -166,9 +166,10 @@ Taps from Home / appointment / client: 2.
 | Share your link row (112) | 6.8 | yes | ✅ | |
 | Take page offline (118-126) + confirmation (64-72) | stop | yes | 🔧 308dfd9 | Works with no active service now |
 | Readiness: Booking link address row (Cards/BookingReadinessSection.swift:39) | 6.8 | yes | ✅ | |
-| Readiness: Store location row (69) | Workplace | yes | 🔧 8577195 | Optional now |
+| Readiness: Store location row (69) | Workplace | yes | 🔧 8577195, w5-left | Optional now; "Optional" chip while not set |
 | Readiness: Offered services row (98-121) | none | no | 🔧 1a7e010 | Opens Services; new "Your hours" row opens Availability (says "Suggested hours" for the starter week) |
-| Readiness: hours | 6.5 Availability | yes | 🔧 1a7e010 | The "Your hours" row says "Suggested hours" for the unconfirmed starter week; it does not block going online (BS-18, SET-03) |
+| Readiness: hours | 6.5 Availability | yes | 🔧 1a7e010, w5-left | The "Your hours" row says "Suggested hours" for the unconfirmed starter week, with a "Check" chip; it does not block going online (BS-18, SET-03) |
+| Readiness section title | none | yes | 🔧 w5-left | "Before going online" (was "Requirements to go online", which made the place and hours read as blockers; owner 2026-11-28). The link and services rows say "Required" while missing; no notice repeats it (D125); once complete a status line says "Ready to go online" |
 | Accepting bookings toggle (153-164) | PauseSheet | yes | ✅ | |
 | Pause details: return date, clear, choose date, Open bookings again (206-256) | publish | yes | ✅ | |
 | Confirm new clients first (166) | approvals in Inbox | yes | ✅ | |
@@ -177,8 +178,9 @@ Taps from Home / appointment / client: 2.
 | Booking rules (47; Cards/BookingRulesSection.swift) | see below | yes | ✅ | |
 | What clients see preview (48; Cards/SlotPreviewSection.swift) | sample | yes | ✅ | Footnote says notice and window are not applied |
 States: empty n/a · loading: skeleton then settings · error: load and save notices ✅ · offline: `publish.error.offline` / `offlineLive` ✅ · done: autosave footer ✅.
+Readiness (🔧 ONB-1, D115): the same checklist as the setup's Ready (link, where you see clients by mode, services, hours).
 Friction: the readiness section disappears once live (BookingReadinessSection.swift:23), so a page that later loses its services shows only the blocked notice (fine). Long screen: link, readiness, taking bookings, workplace, rules, preview.
-Copy issues: `bookingSettings.requirements.readyMessage` says "Your store has all required information": "store" for a solo professional; `bookingSettings.requirements.workplace` "Store location" vs Workplace screen "Where you work". `bookingSettings.accepting.pausedSubtitle` and `bookingSettings.pauseSheet.message` say "can write to you": on the web there is no button to write to her (BS-03).
+Copy issues: the old `bookingSettings.requirements.readyMessage` ("Your store has ...") and `.workplace` ("Store location") rows are gone (w5-left pruned the eight unused requirement keys). `bookingSettings.accepting.pausedSubtitle` and `bookingSettings.pauseSheet.message` say "can write to you": on the web there is no button to write to her (BS-03).
 
 #### Booking rules  (BookingSettings/Cards/BookingRulesSection.swift)
 | Element | Leads to | Reaches purpose? | Status | Note |
@@ -218,12 +220,16 @@ States: empty: no address yet ✅ · loading: Checking… ✅ · error: save err
 Friction: none beyond the address change.
 Copy issues: none found.
 
-### Where you work  (BookingSettings/Workplace/WorkplaceView.swift)
+### Where you see clients  (BookingSettings/Workplace/WorkplaceView.swift; was "Where you work")
 Reached from: 6.7 Workplace row and readiness row.
-Purpose: the address shown in confirmations, calendar files and messages.
-Next step shown: Save (182) - ✅
+Purpose: whether she sees clients at her place, at their homes or both; the address shown in confirmations, calendar
+files and messages; the area she covers (D115).
+Next step shown: Save - ✅
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
+| My place / Home visits / Both cards | saved with Save | yes | 🔧 ONB-1 | Same cards as the setup (D115) |
+| Search for your address | fills street, postal code, city, country | yes | 🔧 ONB-1 | Her place only |
+| Area you cover | saved | yes | 🔧 ONB-1 | Home visits only; 80 characters |
 | Street, postal code, city, directions (65-79) | saved | yes | ✅ | Too-long note (82) |
 | Country picker (92) | saved | yes | ✅ | |
 | Visibility section (109) | page | yes | ✅ | |
@@ -291,25 +297,20 @@ Copy issues: none found.
 
 ## Clients and messages setup
 
-### 6.13 Record fields  (RecordTemplate/)
-Reached from: More, Record fields; Personalization "Record fields" (Personalization/PersonalizationView.swift:41); AI settings "Record fields" (AISettings/AISettingsContentView.swift:144-150).
-Purpose: which fields a visit record asks, per profession, which are required, and her own fields.
-Next step shown: none; toggles save at once - ✅
+### 6.13 Ficha e atendimento  (RecordTemplate/, D130)
+Reached from: More, Ficha e atendimento (second in the clients section); Respostas salvas has no link to it any more; AI settings "Record fields".
+Purpose: what the client record holds about the person (client fields, before the first visit) and what a visit record asks, per profession.
+Next step shown: "+ Adicionar campo" ends each list; changes save at once - ✅
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| Profession chips (RecordTemplate/RecordTemplateView.swift:119) | switches template | yes | ✅ | |
-| Field switches (138) | record form | yes | ✅ | Off note (164) ✅ |
-| Swipe "Services" (145, 181, 230) | Field services sheet | yes | 🔧 b0aa7d4 | AI settings now passes her services too (SET-17) |
-| Add your own field (198) | Field editor sheet | yes | ✅ | Limit note (192) |
-| Field editor: name, kind, options, unit, delete, save (RecordTemplate/Sheets/FieldEditorSheet.swift) | saved | yes | 🔧 5a9f92b | With changes, Cancel asks "Discard your changes?" (SET-14) |
-| Needed to finalize switches (247-258) | finalize rule | yes | ✅ | |
-| Intake switches (267-280) | intake | yes | ✅ | |
-| Edit forms (287) | 6.14 | yes | ✅ | |
-| Edit (reorder) (92) | order | yes | ✅ | also Move up / Move down / Move to top in each row's long-press menu and as VoiceOver actions, no drag (w5-axm a2bbc1d4) |
-States: empty: "Nothing to set up yet" with Try again, only while the workspace is not read yet (🔧 073778f, SET-23) · loading · error: dismiss notice (74) · offline local.
-Friction: none; catalog quick answers can be removed too (SET-23, 🔧 073778f7).
-Copy issues: none found.
-
+| Tabs Ficha do cliente / Atendimento (`recordTemplate.tabs`) | the half shown | yes | 🔧 MORE-1 | SegmentedChoiceRow (FIX-1 makes it wrap) |
+| Profession chips | switches template | yes | ✅ | only with two or more professions |
+| Client tab: Campos da ficha rows, "+ Adicionar campo" (`recordTemplate.addClientFieldButton`) | field editor (client) | yes | 🔧 MORE-1 | "Mostrar em Importante saber" under Mais opções; values belong to RECORD-1 |
+| Client tab: Antes do primeiro atendimento switches | intake | yes | ✅ | |
+| Visit tab: Em uso / Desligados rows (`recordTemplate.field.<key>`) | field editor (visit) | yes | 🔧 MORE-1 | leading swipe Desligar / Ligar, trailing Delete for hers, Edit reorders |
+| Field editor: name (catalog name read-only), type chips locked after creation, Respostas list, Necessário, Mais opções (Em uso, Aparece em, unit, restore the profession's answers, delete) | saved | yes | 🔧 MORE-1 | replaces the Required section, the answers and services swipes and the forms row; Cancel with changes asks (SET-14) |
+States: empty "Nothing to set up yet" with Try again · loading · errors one at a time (NoticeStack: save, then services) · offline local.
+Friction: none known.
 ### 6.14 Client forms  (Health/FormTemplates/)
 Reached from: More, Forms; Record fields "Edit forms".
 Purpose: the health form questions asked before a first visit and how often to ask again.
@@ -324,22 +325,20 @@ Next step shown: Save changes (Health/FormTemplates/FormTemplatesContentView.swi
 States: loading (65) ✅ · error + Try again (70-73) ✅ · save error (150) ✅ · done: Saved ✅.
 Copy issues: `formTemplates.placeholder.*` ("Your health form questions will be edited here.") has no caller: unused strings to remove.
 
-### Personalization  (Personalization/PersonalizationView.swift)
-Reached from: More, Personalization.
-Purpose: rename, reorder or archive the option lists the app offers (per context).
-Next step shown: + toolbar (55) - ✅
+### Respostas salvas  (Personalization/, D130)
+Reached from: More, Respostas salvas.
+Purpose: the answers each field and list suggests, one list per field: rename, reorder, archive, restore, delete.
+Next step shown: the index of lists; in a list "+ Nova opção" - ✅
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| List picker (23) | context | yes | ✅ | Menu picker, native |
-| + (56) | add option sheet | yes | ✅ | |
-| Option row (136) | rename alert (68-73) | yes | ✅ | |
-| Swipe Archive (94) / Restore (117) | archived section | yes | ✅ | |
-| Edit (54) | reorder | yes | ✅ | also Move up / Move down / Move to top in each row's long-press menu and as VoiceOver actions, no drag (w5-axm a2bbc1d4) |
-| Products (39), Record fields (41) | 6.4, 6.13 | yes | ✅ | |
-States: empty text (89) ✅ · error alert (75) ✅ · duplicate name error ✅.
-Friction: the list in use is chosen from a menu at the top; the More subtitle "Your saved techniques and preferences" names them ✅.
-Copy issues: none found.
-
+| Index rows (`savedAnswers.list.<id>`): Do atendimento, Da ficha, Outras listas | one list | yes | 🔧 MORE-1 | "N opções · N arquivadas · profissão" |
+| Answer row (`personalization.option.<name>`) with "Usada em N registros" | edit sheet: name, before → after with "they keep the old words" (`BeforeAfterView`), Mais opções Archive / Delete | yes | 🔧 MORE-1 | counted on the iPhone (`AnswerUsage`) |
+| Swipe / menu Archive, Delete | the one removal confirmation (`removalDialog`) | yes | 🔧 MORE-1 | a choice field keeps two answers |
+| Arquivadas: Restaurar | back in the list | yes | ✅ | |
+| Edit | reorder | yes | ✅ | Move up / down in the menu |
+| Products | 6.4 | yes | ✅ | |
+States: empty "Nada salvo ainda" with Nova opção ✅ · error alert ✅ · duplicate name error ✅.
+Friction: none known.
 ### 6.12 Tags  (Tags/)
 Reached from: More, Tags.
 Purpose: labels to find clients faster.
@@ -401,7 +400,7 @@ Purpose: business region, message and page language, currency, week and clock, t
 Next step shown: Save (toolbar, LanguageRegion/LanguageRegionContentView.swift:48) - ✅
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| Region presets (75, Rows/RegionPresetRow) | draft | yes | ✅ | |
+| Region presets (75, Cards/RegionSection: a row that pushes the searchable list, D108) | draft | yes | ✅ | |
 | Message and page language (95) | page, messages | yes | ✅ | |
 | What this sets (113-125) | info | yes | ✅ | |
 | Currency (139) | prices | yes | ✅ | The settings formatters with a fixed `currencyCode: "EUR"` format dates, hours and minutes, never money (SET-24) |

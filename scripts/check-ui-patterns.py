@@ -1,0 +1,277 @@
+#!/usr/bin/env python3
+"""Fails when a layout-round fix is undone anywhere in the app (owner, 2026-11-28: every improvement covers every
+screen). Each rule names the shared piece to use instead. Run by check-warnings.sh; run alone with
+scripts/check-ui-patterns.sh.
+
+Rules: 1 destructive swipe tint (SwipePalette), 2 focus ring (.fieldBorder), 3 circle photo (Avatar), 4 menu picker
+(MenuRow), 5 word after a Spacer (ListRowContent / LabelValueLayout), 6 segmented picker (SegmentedChoiceRow), 7 swipe
+Delete that asks (SwipeDeleteButton), 8 question next to what asked (anchoredConfirmation, anchor: .row,
+confirmationRow), 9 every sheet and full-screen cover one surface edge to edge (belloSheet, belloFullScreenCover),
+10 a label and its value or a title and its end only through the shared rows (LabeledValueRow, SectionHeader,
+FieldHeader, CardMetaLine, LineWithAction), 11 a section title only through SectionHeader (D139a), 12 a stepper row only through StepperRow (D139m), 13 a switch row only through ToggleRow (D139n)."""
+import pathlib
+import re
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+APP = ROOT / "BelloHub"
+# The shared row components own their own HStacks (rule 5).
+SHARED_ROWS = ("DesignSystem/Components/ListRowContent.swift", "DesignSystem/Components/LabelValueLayout.swift")
+# What counts as a word at the end of a row: a text, a status chip, a button or link with words.
+WORD_AFTER = r"\bText\(|Chip\(|\.belloLink|\.belloChip"
+# The one segmented control, which measures its words (rule 6).
+SEGMENTED_OWNER = "Screens/Shared/Choice/SegmentedChoiceRow.swift"
+SEGMENTED = r"\.pickerStyle\(\s*(?:\.segmented|SegmentedPickerStyle\(\))\s*\)"
+# The one owner of the system question, which opens it next to what asked (rule 8).
+CONFIRMATION_OWNER = "DesignSystem/Components/AnchoredConfirmation.swift"
+SWIPE_DELETE_OWNER = "DesignSystem/Components/SwipeDeleteButton.swift"
+# Raw switches a screen may keep (rule 13), each with why: a row with two controls (the words open an editor, the
+# switch is its own control), which stacks the switch under the words at the accessibility sizes itself.
+TOGGLE_ALLOWED = {
+    "Screens/Services/AddOns/Rows/AddOnRow.swift": "two controls; stacks at the accessibility sizes",
+    "Screens/Availability/Rows/WeekdayRow.swift": "two controls; stacks at the accessibility sizes",
+}
+# The shared rows that may lay out a pair themselves (rule 10, D139a); everything else under Screens/ uses them. Two
+# exceptions, each one of a kind: Home's next-visit hero puts a display-size time beside its label, and a service row's
+# price may be a word ("On request") beside the name, which no shared row draws.
+PAIR_OWNERS = ("Screens/Shared/Fields/MenuRow.swift", "Screens/Shared/Fields/LabeledFieldRow.swift",
+               "Screens/Shared/Choice/ChoiceRow.swift", "Screens/Home/Cards/HomeNextVisitCard.swift",
+               "Screens/Services/Rows/ServiceRow.swift")
+# The one owner of the sheet presentation, which gives every sheet the app's background (rule 9).
+SHEET_OWNER = "DesignSystem/Components/BelloSheet.swift"
+BARE_PRESENTATION = re.compile(r"(?<!\w)\.?(sheet|fullScreenCover)\(\s*(?:isPresented|item)\s*:")
+# Views that hold a whole screen, a list or a group of controls: a question on one points at its middle (rule 8).
+CONTAINERS = {"ScrollView", "List", "Form", "VStack", "LazyVStack", "HStack", "LazyHStack", "ZStack", "Group",
+              "NavigationStack", "NavigationSplitView", "TabView", "GeometryReader", "ScrollViewReader", "Section",
+              "ForEach", "Grid", "LazyVGrid", "LazyHGrid", "ViewThatFits", "if", "switch"}
+CONTAINER_SUFFIXES = ("View", "Card", "Section", "Content", "Stack", "Grid")
+
+
+def blocks(text, opener):
+    """The body of each `opener ... {` block, with the line it starts on."""
+    for match in re.finditer(opener, text):
+        start, depth, i = match.end(), 1, match.end()
+        while i < len(text) and depth:
+            depth += {"{": 1, "}": -1}.get(text[i], 0)
+            i += 1
+        yield text.count("\n", 0, match.start()) + 1, text[start:i]
+
+
+def functions(text):
+    """Each `func name(...) { ... }` of the file by name: a swipe often builds its buttons in a function of its own."""
+    found = {}
+    for match in re.finditer(r"\bfunc\s+(\w+)\s*(?:<[^>]*>)?\(", text):
+        brace = text.find("{", match.end())
+        if brace < 0:
+            continue
+        depth, i = 1, brace + 1
+        while i < len(text) and depth:
+            depth += {"{": 1, "}": -1}.get(text[i], 0)
+            i += 1
+        found.setdefault(match.group(1), text[brace:i])
+    return found
+
+
+# A destructive button whose action only sets what to delete: the dialog that state presents asks first.
+ASKING_DESTRUCTIVE = re.compile(r"role:\s*\.destructive\s*\)\s*\{\s*[\w.]+\s*=(?!=)")
+
+
+def without_comments(text):
+    """The text with each `// ...` comment blanked (same length), so a word in a comment is not read as code."""
+    return re.sub(r"(^|[ \t])//[^\n]*", lambda m: m.group(1) + " " * (len(m.group(0)) - len(m.group(1))), text,
+                  flags=re.M)
+
+
+def back_over_group(text, close):
+    """The index of the opener of the group that ends at `close` (a `)`, `}` or `]`)."""
+    pairs = {")": "(", "}": "{", "]": "["}
+    depth, i = 0, close
+    while i >= 0:
+        if text[i] in pairs:
+            depth += 1
+        elif text[i] in pairs.values():
+            depth -= 1
+            if depth == 0:
+                return i
+        i -= 1
+    return 0
+
+
+def chain_head(text, dot):
+    """The first word of the expression a `.modifier(` at `dot` is chained on: `ScrollView` for
+    `ScrollView { ... }.padding().modifier(`, `list` for `list.modifier(`; None when it cannot tell."""
+    i = dot
+    while True:
+        j = i - 1
+        while j >= 0 and text[j] in " \t\n":
+            j -= 1
+        if j < 0:
+            return None
+        if text[j] in ")}]":
+            i = back_over_group(text, j)
+            continue
+        if text[j] == ":":
+            # A labelled trailing closure (`} label: {`): step over the label to the call it belongs to.
+            j -= 1
+            while j >= 0 and (text[j].isalnum() or text[j] == "_"):
+                j -= 1
+            i = j + 1
+            continue
+        k = j
+        while k >= 0 and (text[k].isalnum() or text[k] in "_$"):
+            k -= 1
+        word = text[k + 1:j + 1]
+        if not word:
+            return None
+        if k >= 0 and text[k] == ".":
+            i = k
+            continue
+        return word
+
+
+def first_word_of_property(text, name):
+    """The first word of the body of `var name: some View { ... }` in the file, or None."""
+    match = re.search(rf"\bvar\s+{re.escape(name)}\s*:\s*some\s+View\s*\{{\s*(?:return\s+)?(\w+)", text)
+    return match.group(1) if match else None
+
+
+def is_container(text, head):
+    if head is None:
+        return False
+    if head[0].islower() and head not in CONTAINERS:
+        head = first_word_of_property(text, head) or ""
+    return head in CONTAINERS or head.endswith(CONTAINER_SUFFIXES)
+
+
+def call_arguments(text, open_paren):
+    """The text between `(` at `open_paren` and its `)`."""
+    depth, i = 0, open_paren
+    while i < len(text):
+        depth += {"(": 1, ")": -1}.get(text[i], 0)
+        if depth == 0:
+            return text[open_paren + 1:i]
+        i += 1
+    return text[open_paren + 1:]
+
+
+def question_names(texts):
+    """The ways to ask: the shared `anchoredConfirmation` and every helper built on it, named `...Dialog` (a View
+    extension, or a ViewModifier given to `.modifier(`) or `...Questions`."""
+    names, modifiers = {"anchoredConfirmation"}, set()
+    for text in texts:
+        names.update(re.findall(r"\bfunc\s+(\w+Dialog)\s*[<(]", text))
+        modifiers.update(re.findall(r"\bstruct\s+(\w+(?:Dialog|Questions))\b[^{]*:\s*ViewModifier", text))
+    return names, modifiers
+
+
+def check(path, text):
+    rel = path.relative_to(ROOT)
+    # 1. A destructive swipe without its own tint takes the tab bar's tint: white on near-white in dark mode.
+    for line, body in blocks(text, r"\.swipeActions\([^)]*\)\s*\{"):
+        if "role: .destructive" in body and "SwipePalette" not in body:
+            yield f"{rel}:{line}: destructive swipe without .tint(SwipePalette.destructive)"
+    # 7. A swipe Delete that asks first is SwipeDeleteButton, with no destructive role: with the role the system list
+    #    drops the row before her answer, so a Cancel left a row the data still had off the list and the list's next
+    #    update stopped the app (0ca7f207, DeleteSwipeCancelUITests). A delete that removes at once may keep the role.
+    funcs = functions(text)
+    for line, body in blocks(text, r"\.swipeActions(?:\([^)]*\))?\s*\{"):
+        called = [funcs[name] for name in re.findall(r"\b(\w+)\(", body) if name in funcs]
+        if any(ASKING_DESTRUCTIVE.search(part) for part in [body] + called):
+            yield f"{rel}:{line}: a swipe Delete that asks first has the destructive role; use SwipeDeleteButton"
+    # 2. Focus shows on the field's own border (.fieldBorder), never a second ring outside it.
+    for match in re.finditer(r"\.padding\(-3\)", text):
+        yield f"{rel}:{text.count(chr(10), 0, match.start()) + 1}: focus ring outside the field; use .fieldBorder"
+    # 3. A photo in a circle goes through Avatar, which clips after framing (a photo clipped first spilled out).
+    if "DesignSystem/Components/Avatar.swift" not in str(rel):
+        for match in re.finditer(r"scaledToFill\(\)[^\n]*clipShape\(Circle\(\)\)", text):
+            yield f"{rel}:{text.count(chr(10), 0, match.start()) + 1}: photo clipped before its frame; use Avatar"
+    # 4. A menu is the shared MenuRow: the system picker's capsule beside a label wrapped both into a narrow column and
+    #    the card cut the label's second line ("Fuso horário do negócio", ROW-1).
+    for match in re.finditer(r"\.pickerStyle\(\.menu\)", text):
+        yield f"{rel}:{text.count(chr(10), 0, match.start()) + 1}: menu picker beside its label; use MenuRow"
+    # 5. A word after a Spacer beside other text is squeezed letter by letter ("Pri / mei / ra", ROW-1): a row's words
+    #    go under its title (ListRowContent), a label and its value share a line only while both fit (LabelValueLayout).
+    if not any(name in str(rel) for name in SHARED_ROWS):
+        for line, body in blocks(text, r"\bHStack(?:\([^)]*\))?\s*\{"):
+            before, spacer, after = body.partition("Spacer(")
+            if spacer and re.search(r"\bText\(", before) and re.search(WORD_AFTER, after):
+                yield f"{rel}:{line}: a word beside text after a Spacer; use ListRowContent or LabelValueLayout"
+    # 6. A segmented control is the shared SegmentedChoiceRow: the system segment cuts a word that does not fit
+    #    ("Wochen…", "Seman…") at the default size; the shared row measures every word and becomes the menu row when
+    #    one would not fit whole (SEG-1).
+    if SEGMENTED_OWNER not in str(rel):
+        for match in re.finditer(SEGMENTED, text):
+            yield f"{rel}:{text.count(chr(10), 0, match.start()) + 1}: segmented picker; use SegmentedChoiceRow"
+    # 8. A question opens next to what asked: on iOS 26 a confirmation dialog is a popover pointing at the view it is
+    #    on, and on Account's ScrollView "Sign out of Bello Hub?" pointed at the middle of the screen (owner,
+    #    2026-11-28). Every question goes through `anchoredConfirmation` (or a `...Dialog` built on it), on the
+    #    control that asks, never on a screen, a list, a card or a stack; a question a swipe or a menu asks is handed
+    #    down to the rows (`anchor: .row`), and a list with a swipe Delete marks its rows (`confirmationRow`).
+    code = without_comments(text)
+    if CONFIRMATION_OWNER not in str(rel):
+        for match in re.finditer(r"\.confirmationDialog\(", code):
+            yield (f"{rel}:{code.count(chr(10), 0, match.start()) + 1}: .confirmationDialog; use anchoredConfirmation "
+                   "on the control that asks")
+    names, modifiers = QUESTIONS
+    calls = [rf"\.({'|'.join(sorted(names))})\(", rf"\.modifier\(\s*(?:\w+\.)?({'|'.join(sorted(modifiers))})\("]
+    for pattern in calls:
+        for match in re.finditer(pattern, code):
+            arguments = call_arguments(code, code.index("(", match.start()))
+            if re.search(r"\banchor:\s*\.row\b", arguments) or match.group(1) == "anchoredConfirmation" and \
+                    code[max(0, match.start() - 7):match.start()] == "content":
+                continue
+            head = chain_head(code, match.start())
+            if is_container(code, head):
+                yield (f"{rel}:{code.count(chr(10), 0, match.start()) + 1}: question on {head}, which points at its "
+                       "middle; put it on the control that asks (or anchor: .row for a swipe or a menu)")
+    # 9. A sheet is one surface from edge to edge: the import result showed the sheet's grey in strips down both sides
+    #    of a narrower column (owner, 2026-11-29, SHEET-1). Every sheet and full-screen cover goes through
+    #    belloSheet / belloFullScreenCover, which set the sheet's own background to Palette.bg once (a system screen
+    #    such as the share sheet: systemSheet / systemFullScreenCover); no screen sets it by hand.
+    if SHEET_OWNER not in str(rel):
+        for match in BARE_PRESENTATION.finditer(code):
+            kind = match.group(1)
+            yield (f"{rel}:{code.count(chr(10), 0, match.start()) + 1}: bare .{kind}; use bello{kind[0].upper()}"
+                   f"{kind[1:]} (or system{kind[0].upper()}{kind[1:]} for a system screen)")
+        for match in re.finditer(r"\.presentationBackground\(\s*Palette\.bg\s*\)", code):
+            yield (f"{rel}:{code.count(chr(10), 0, match.start()) + 1}: sheet background set by hand; belloSheet "
+                   "sets it for every sheet")
+    # 10. A label and its value, a title and its action or note, a card's first line and its chip, a line and its
+    #     action: one shared row each (D139a, owner 2026-11-30). The record's Details drew its label smaller than its
+    #     value and Habits its value bolder, in one screen, because each screen built the pair by hand.
+    if str(rel).startswith("BelloHub/Screens/") and not any(owner in str(rel) for owner in PAIR_OWNERS):
+        for match in re.finditer(r"\bLabelValueLayout\b", code):
+            yield (f"{rel}:{code.count(chr(10), 0, match.start()) + 1}: LabelValueLayout in a screen; use "
+                   "LabeledValueRow, SectionHeader, FieldHeader, CardMetaLine or LineWithAction")
+    # 11. A section title is SectionHeader: 44 screens set Typography.section on a hand-built title, each with its own
+    #     spacing. A line that stands out without being a header takes Typography.emphasis.
+    if str(rel).startswith("BelloHub/Screens/"):
+        for match in re.finditer(r"\bTypography\.section\b", code):
+            yield (f"{rel}:{code.count(chr(10), 0, match.start()) + 1}: Typography.section in a screen; use "
+                   "SectionHeader (or Typography.emphasis for a line that is not a header)")
+    # 12. A stepper with its words is StepperRow: beside the stepper a title broke inside a word at AX3 (D139m). A bare
+    #     stepper with its label hidden (a points field's − +) has no words to break.
+    if str(rel).startswith("BelloHub/Screens/"):
+        for match in re.finditer(r"\bStepper\(", code):
+            if ".labelsHidden()" not in code[match.end():match.end() + 200]:
+                yield (f"{rel}:{code.count(chr(10), 0, match.start()) + 1}: a Stepper with its words; use StepperRow")
+    # 13. A switch with its words is ToggleRow, which puts the switch under the words at the accessibility sizes: beside
+    #     it "Acompanhantes por agendamento" broke inside a word at AX3 (D139n). A button-style toggle (the camera's
+    #     flash) is an icon button, not a row.
+    if str(rel).startswith("BelloHub/Screens/") and not any(owner in str(rel) for owner in TOGGLE_ALLOWED):
+        for match in re.finditer(r"\bToggle\(", code):
+            if ".toggleStyle(.button)" not in code[match.end():match.end() + 400]:
+                yield (f"{rel}:{code.count(chr(10), 0, match.start()) + 1}: a raw Toggle row; use ToggleRow")
+    if SWIPE_DELETE_OWNER not in str(rel) and "SwipeDeleteButton(" in code and ".confirmationRow(" not in code:
+        yield (f"{rel}:1: a swipe Delete whose rows are not marked: add .confirmationRow(id) so its question opens "
+               "from the row")
+
+
+SOURCES = {path: path.read_text(encoding="utf-8") for path in sorted(APP.rglob("*.swift"))}
+QUESTIONS = question_names(without_comments(text) for text in SOURCES.values())
+problems = []
+for path, source in SOURCES.items():
+    problems.extend(check(path, source))
+for problem in problems:
+    print(f"error: {problem}")
+sys.exit(1 if problems else 0)

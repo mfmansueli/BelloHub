@@ -27,7 +27,7 @@ struct PrivacyAdvancedSection: View {
             VStack(alignment: .leading, spacing: Spacing.row) {
                 ListCard(dividerInset: 72) {
                     NavigationLink(value: MoreRoute.recoveryKey) {
-                        MoreRow(
+                        SettingsRow(
                             icon: .key, tint: .neutral, title: Text("privacy.recoveryKey"),
                             subtitle: Text("privacy.recoveryKey.subtitle"), showsChevron: true
                         )
@@ -50,7 +50,7 @@ struct PrivacyAdvancedSection: View {
     private func replaceRow(_ model: InboxKeyViewModel) -> some View {
         Button { confirmsReplace = true } label: {
             HStack(spacing: Spacing.row) {
-                MoreRow(
+                SettingsRow(
                     icon: .repeatArrows, tint: .neutral, title: Text("privacy.inboxKey.replace"),
                     subtitle: Text("privacy.inboxKey.replace.subtitle")
                 )
@@ -64,9 +64,7 @@ struct PrivacyAdvancedSection: View {
         .buttonStyle(.plain)
         .disabled(model.isReplacing)
         .accessibilityIdentifier("privacy.replaceInboxKeyRow")
-        .confirmationDialog(
-            Text("privacy.inboxKey.replace.confirm.title"), isPresented: $confirmsReplace, titleVisibility: .visible
-        ) {
+        .anchoredConfirmation(Text("privacy.inboxKey.replace.confirm.title"), isPresented: $confirmsReplace) {
             Button(role: .destructive) { model.replace() } label: { Text("privacy.inboxKey.replace.confirm.button") }
                 .accessibilityIdentifier("privacy.replaceInboxKeyConfirmButton")
             Button(role: .cancel) {} label: { Text("common.cancel") }

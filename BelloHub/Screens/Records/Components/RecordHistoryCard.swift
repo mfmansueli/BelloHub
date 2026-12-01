@@ -43,23 +43,20 @@ struct RecordHistoryCard: View {
     }
 
     private var header: some View {
-        HStack(alignment: .firstTextBaseline, spacing: Spacing.row) {
-            VStack(alignment: .leading, spacing: Spacing.xxs) {
-                Text(verbatim: item.record.serviceName)
-                    .font(Typography.section).foregroundStyle(Palette.ink)
-                    .accessibilityAddTraits(.isHeader)
-                Text(verbatim: formatters.shortDate(item.record.createdAt))
-                    .font(Typography.meta).foregroundStyle(Palette.ink2)
-                if let remaining = item.remaining {
-                    let time = formatters.remaining(remaining)
-                    Text(spoken: LocalizedStringResource(
-                        "recordHistory.lock.remaining", defaultValue: "Locks in \(time)"
-                    ), locale: locale)
-                        .font(Typography.meta).foregroundStyle(Palette.amberText)
-                        .accessibilityIdentifier("recordHistory.remaining.\(item.id.uuidString)")
-                }
+        // Locked or open under the visit, never beside it (ROW-1); the lines keep their own identifiers.
+        ListRowContent(
+            title: Text(verbatim: item.record.serviceName), titleFont: Typography.emphasis, titleIsHeader: true
+        ) {
+            Text(verbatim: formatters.shortDate(item.record.createdAt))
+            if let remaining = item.remaining {
+                let time = formatters.remaining(remaining)
+                Text(spoken: LocalizedStringResource(
+                    "recordHistory.lock.remaining", defaultValue: "Locks in \(time)"
+                ), locale: locale)
+                    .foregroundStyle(Palette.amberText)
+                    .accessibilityIdentifier("recordHistory.remaining.\(item.id.uuidString)")
             }
-            Spacer(minLength: Spacing.sm)
+        } badges: {
             lockChip
         }
     }
@@ -67,10 +64,10 @@ struct RecordHistoryCard: View {
     @ViewBuilder
     private var lockChip: some View {
         if item.isLocked {
-            StatusChip(label: "recordHistory.lock.locked", style: StatusPalette.confirmed)
+            StatusChip(label: "recordHistory.lock.locked", style: StatusPalette.completed)
                 .accessibilityIdentifier("recordHistory.lock.\(item.id.uuidString)")
         } else {
-            StatusChip(label: "recordHistory.lock.open", style: StatusPalette.pending)
+            StatusChip(label: "recordHistory.lock.open", style: StatusPalette.info)
                 .accessibilityIdentifier("recordHistory.lock.\(item.id.uuidString)")
         }
     }

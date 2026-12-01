@@ -40,7 +40,7 @@ struct RescheduleContent: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button { dismiss() } label: { Text("common.close") }
+                    Button(role: .close) { dismiss() }
                         .accessibilityIdentifier("reschedule.closeButton")
                         .keyboardShortcut(.cancelAction)
                 }
@@ -49,7 +49,6 @@ struct RescheduleContent: View {
             .agendaSheet(item: $agendaSheet)
         }
         .presentationDetents([.large])
-        .presentationBackground(Palette.bg)
     }
 
     // MARK: - Phases
@@ -68,24 +67,25 @@ struct RescheduleContent: View {
     }
 
     private var closed: some View {
-        InlineNotice(style: .info, title: "reschedule.closed")
+        // D125: it explains why the screen has nothing to choose, so a status line, not a card.
+        StatusLine(text: Text("reschedule.closed"), icon: .lock)
             .accessibilityIdentifier("reschedule.closed")
             .padding(Spacing.gutter)
             .frame(maxHeight: .infinity, alignment: .top)
     }
 
+    @ViewBuilder
     private var notFound: some View {
-        VStack(spacing: Spacing.md) {
-            if let message = viewModel.errorMessage {
-                ErrorNotice(message: message, actionTitle: "scheduling.tryAgain") { viewModel.load() }
-                    .accessibilityIdentifier("reschedule.error")
-            } else {
-                EmptyState(icon: .calendar, title: "reschedule.notFound.title", message: "reschedule.notFound.message")
-                    .accessibilityIdentifier("reschedule.notFound")
-            }
+        if let message = viewModel.errorMessage {
+            ErrorNotice(message: message, actionTitle: "scheduling.tryAgain") { viewModel.load() }
+                .accessibilityIdentifier("reschedule.error")
+                .padding(Spacing.gutter)
+                .frame(maxHeight: .infinity, alignment: .top)
+        } else {
+            EmptyState(icon: .calendar, title: "reschedule.notFound.title", message: "reschedule.notFound.message")
+                .accessibilityIdentifier("reschedule.notFound")
+                .centeredOnScreen()
         }
-        .padding(Spacing.gutter)
-        .frame(maxHeight: .infinity, alignment: .top)
     }
 
     private static let timeAnchor = "reschedule.timeSection"
@@ -146,7 +146,7 @@ struct RescheduleContent: View {
 
     private func visitCard(_ appointment: Appointment) -> some View {
         HStack(spacing: Spacing.row) {
-            Avatar(name: viewModel.client?.name ?? "", id: appointment.clientID.uuidString, size: 48)
+            PhotoAvatar(name: viewModel.client?.name ?? "", ownerID: appointment.clientID, size: 48)
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text(verbatim: viewModel.client?.name ?? "")
                     .font(Typography.bodyStrong).foregroundStyle(Palette.ink)
@@ -156,6 +156,7 @@ struct RescheduleContent: View {
                     locale: locale
                 )
                     .font(Typography.meta).foregroundStyle(Palette.ink2)
+                    .accessibilityIdentifier("reschedule.service")
                 Text(
                     spoken: LocalizedStringResource(
                         "reschedule.now", defaultValue: "Now: \(formatters.dateTime(appointment.startsAt))"
@@ -204,16 +205,18 @@ struct RescheduleContent: View {
                     Task { await viewModel.confirmAsync() }
                 }
             } label: {
-                if viewModel.isSaving {
-                    ProgressView()
-                } else if viewModel.hasOccupiedTime {
+                if viewModel.hasOccupiedTime {
                     Text("newAppointment.chooseAnother")
                 } else {
                     Text(viewModel.hasScheduleConflict ? "reschedule.confirmAnyway" : "reschedule.confirm")
                 }
             }
             .buttonStyle(.belloPrimary)
-            .disabled(!viewModel.hasOccupiedTime && (!viewModel.canConfirm || !viewModel.changesTime))
+            .buttonLoading(viewModel.isSaving)
+            // canConfirm is false while saving; the loading button already ignores taps, so it is not greyed out too.
+            .disabled(
+                !viewModel.isSaving && !viewModel.hasOccupiedTime && (!viewModel.canConfirm || !viewModel.changesTime)
+            )
             .accessibilityIdentifier("reschedule.confirmButton")
         }
         .padding(.horizontal, Spacing.gutter)

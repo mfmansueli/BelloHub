@@ -25,6 +25,21 @@ final class DesignCatalogUITests: XCTestCase {
         XCTAssertTrue(buttons.buttons["catalog.button.primary"].waitToExist(timeout: 5))
     }
 
+    /// The one busy state of a shared row (`.buttonLoading` on its button): a spinner where the chevron was, the row
+    /// the same height, and no tap reaching it while it works.
+    func testABusyRowShowsASpinnerInPlaceOfItsChevron() {
+        let app = XCUIApplication.launchedForUITests(
+            arguments: ["-designCatalog", "-catalogSection", "buttons", "-uiDark"]
+        )
+        let idle = app.buttons["catalog.row.idle"]
+        let busy = app.buttons["catalog.row.loading"]
+        XCTAssertTrue(idle.waitToExist(timeout: 5))
+        app.bringIntoView(busy)
+        XCTAssertTrue(busy.exists)
+        XCTAssertEqual(busy.frame.height, idle.frame.height, accuracy: 1, "the row jumped when it started working")
+        keepScreenshot(app, named: "catalog-rows-dark")
+    }
+
     func testRightToLeftPutsTheFirstChipOnTheRight() {
         let leftToRight = XCUIApplication.launchedForUITests(
             locale: "en", arguments: ["-designCatalog", "-catalogSection", "buttons"]

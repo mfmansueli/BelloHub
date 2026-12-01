@@ -34,7 +34,7 @@ struct ClientMergeSheet: View {
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {
-                        Button { dismiss() } label: { Text("common.cancel") }
+                        Button(role: .cancel) { dismiss() }
                             .accessibilityIdentifier("clientMerge.cancelButton")
                             .keyboardShortcut(.cancelAction)
                     }
@@ -43,17 +43,7 @@ struct ClientMergeSheet: View {
         // A failed merge is said here, over the step she is on (the alert used to hang under the pushed conflicts).
         .toastHost(inPresentation: true)
         .presentationDetents([.large])
-        .presentationBackground(Palette.bg)
         .task { await viewModel.load() }
-        .confirmationDialog(
-            confirmTitle, isPresented: chosenShown, titleVisibility: .visible, presenting: viewModel.chosen
-        ) { other in
-            Button(role: .destructive) { viewModel.merge(other) } label: { Text("clientMerge.confirm") }
-                .accessibilityIdentifier("clientMerge.confirmButton")
-            Button(role: .cancel) {} label: { Text("common.cancel") }
-        } message: { other in
-            Text(confirmMessage(other))
-        }
         .alert(Text("clientForm.error.title"), isPresented: errorShown) {
             Button(role: .cancel) { viewModel.dismissError() } label: { Text("common.close") }
         } message: {
@@ -75,15 +65,19 @@ struct ClientMergeSheet: View {
             EmptyState(
                 icon: .clients, title: Text("clientMerge.empty.title"), message: Text("clientMerge.empty.message")
             )
-            .frame(maxHeight: .infinity)
             .accessibilityIdentifier("clientMerge.empty")
+            .centeredOnScreen()
         } else if viewModel.kept == nil {
             EmptyState(
                 icon: .alert, title: Text("clientProfile.error.title"), message: Text(viewModel.errorMessage ?? ""),
-                actionTitle: "clientProfile.error.retry", action: { Task { await viewModel.load() } }
+                actions: [
+                    .primary(Text("clientProfile.error.retry"), id: "clientMerge.retryButton") {
+                        Task { await viewModel.load() }
+                    }
+                ]
             )
-            .frame(maxHeight: .infinity)
             .accessibilityIdentifier("clientMerge.error")
+            .centeredOnScreen()
         } else {
             list
         }
@@ -96,6 +90,7 @@ struct ClientMergeSheet: View {
                     Button { viewModel.chosen = client } label: { row(client) }
                         .listRowBackground(Palette.surface)
                         .accessibilityIdentifier("clientMerge.row.\(client.id.uuidString)")
+                        .confirmationRow(client.id)
                 }
             } header: {
                 Text(intro)
@@ -107,13 +102,21 @@ struct ClientMergeSheet: View {
         }
         .listStyle(.insetGrouped)
         .scrollContentBackground(.hidden)
+        // Every row can pick, so the question opens from the row she picked.
+        .anchoredConfirmation(confirmTitle, item: plainChoice, anchor: .row) { other in
+            Button(role: .destructive) { viewModel.merge(other) } label: { Text("clientMerge.confirm") }
+                .accessibilityIdentifier("clientMerge.confirmButton")
+            Button(role: .cancel) {} label: { Text("common.cancel") }
+        } message: { other in
+            Text(confirmMessage(other))
+        }
         .searchable(text: $viewModel.searchText, prompt: Text("clientMerge.search"))
         .accessibilityIdentifier("clientMerge.list")
     }
 
     private func row(_ client: Client) -> some View {
         HStack(spacing: Spacing.row) {
-            Avatar(name: client.name, id: client.id.uuidString, size: 44).fixedAvatarText()
+            PhotoAvatar(name: client.name, ownerID: client.id, size: 44).fixedAvatarText()
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text(verbatim: client.name)
                     .font(Typography.bodyStrong)
@@ -133,10 +136,8 @@ struct ClientMergeSheet: View {
     private var intro: LocalizedStringResource {
         let kept = viewModel.kept
         let name = BidiIsolate.wrap(kept?.name ?? "")
-        let first = BidiIsolate.wrap(kept?.name.split(separator: " ").first.map(String.init) ?? "")
         return LocalizedStringResource(
-            "clientMerge.intro",
-            defaultValue: "Choose the profile to combine into \(name). Records, photos and notes move to \(first)."
+            "clientMerge.pickIntro", defaultValue: "Choose the profile to merge into \(name)."
         ).localized(in: locale)
     }
 
@@ -156,11 +157,11 @@ struct ClientMergeSheet: View {
         ).localized(in: locale)
     }
 
-    /// The plain confirmation: nothing to choose between the two profiles.
-    private var chosenShown: Binding<Bool> {
+    /// The profile she picked, for the plain confirmation: nothing to choose between the two profiles.
+    private var plainChoice: Binding<Client?> {
         Binding(
-            get: { viewModel.chosen != nil && viewModel.conflicts.isEmpty },
-            set: { if !$0 { viewModel.chosen = nil } }
+            get: { viewModel.conflicts.isEmpty ? viewModel.chosen : nil },
+            set: { if $0 == nil { viewModel.chosen = nil } }
         )
     }
 

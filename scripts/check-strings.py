@@ -26,7 +26,7 @@ KEY_RE = re.compile(r"^[a-z][A-Za-z0-9]*(\.[A-Za-z0-9]+)+$")
 SOURCE_DIRS = ["BelloHub"]
 # Call sites whose first string argument is a localization key.
 KEY_CALLS = re.compile(
-    r"""(?:Text|LocalizedStringKey|LocalizedStringResource|String\(localized:|Label|Button|Toggle|Section|
+    r"""(?:Text|ScreenIntro|LocalizedStringKey|LocalizedStringResource|String\(localized:|Label|Button|Toggle|Section|
         navigationTitle|accessibilityLabel|accessibilityHint)\(\s*(?:localized:\s*)?"([^"\\]+)"|
         (?:title|label|message|actionTitle|prompt|subtitle|closeLabel|placeholder|text)\s*:\s*"([^"\\]+)"
     """, re.VERBOSE)
@@ -44,15 +44,27 @@ COPY_PENDING: set[str] = set()
 # lists the exact before/after). Empty it as they are rewritten; never add new keys.
 LANG_PENDING: set[str] = set()
 # Dictated-note examples quote one real person, so a gendered pronoun is part of the example (LANG-01 exemption).
-LANG_EXAMPLES = {"treatmentFlow.register.example.text"}
+LANG_EXAMPLES: set[str] = set()
 # Strings that speak to the professional and quote what a client reads, so both addresses appear in them.
-MIXED_ADDRESS = {"clientEdit.stop.hint"}
+MIXED_ADDRESS: set[str] = set()
 # The polite address of every client text (the booking pages, the e-mails and the CLIENT_FACING keys): one owner, used
 # by check_web_style and scripts/check-client-texts.py.
 CLIENT_ADDRESS = [("de", r"\b(du|dich|dir|dein\w*)\b"), ("id", r"\bkamu\b"), ("tr", r"\b(sen|senin|sana|seni)\b")]
 ARABIC = "ء-ْ"  # hamza to sukun: the letters and harakat, so a match is a whole word
+H = "[ً-ْ]*"  # any harakat (shadda included) between two letters
 COPY01_MASCULINE = (rf"(?<![{ARABIC}])[وف]?(استخدم(?![{ARABIC}])(?!\s*(\{{|%))|احتفظ(?=\s+ب(هذ|ال)))"
-                    rf"|هل\s+(تحتاج|تريد)(?![{ARABIC}])")
+                    rf"|هل\s+(تحتاج|تريد)(?![{ARABIC}])"
+                    # w5-left (docs/07 §4.7): "Before you start" is قبل البدء; the client "if you are late" is عند التأخر.
+                    rf"|قبل\s+أن\s+تبدأ(?![{ARABIC}])|إذا\s+تأخرت(?![{ARABIC}])")
+# COPY-01, what the two patterns below miss (COPY-1 found them in records and help): the feminine past with a kasra
+# before a pronoun suffix (قلتِه, كتبتِه), the feminine command قولي, a command with a pronoun suffix (احفظيه, أنهيه)
+# and the masculine احصل. The kasra only: an unvoweled تـ ending is also the first person (أحلتُ is written with a damma),
+# and not after an alef: the voweled legal texts write the plural ـاتِ with its case ending.
+COPY01_FEMININE = (rf"[ء-ي](?<!ا)تِ(ه|ها|هم|هن|ك|ني|نا)?(?![{ARABIC}])"
+                   rf"|(?<![{ARABIC}])[وف]?(ت?قولي|احصل|تراجعيه|تملئين|أنهيه|احفظيه|شاركيه|غيّ?ريه)(?![{ARABIC}])"
+                   # w5-left: the feminine commands that were in the catalog (تذكّري, احتفظي, دوّني, اسمحي, قرّري), with or
+                   # without shadda and harakat, so they cannot come back.
+                   rf"|(?<![{ARABIC}])[وف]?(تذك{H}ر{H}ي|احتفظ{H}ي|دو{H}ن{H}ي|اسمح{H}ي|قر{H}ر{H}ي)(?![{ARABIC}])")
 # (localization, pattern, why). Applied to every value of the localization; `app` rules skip client-facing keys,
 # `client` rules apply only to them.
 # LANG-01 pt: a feminine word that agrees with "cliente(s)" meaning the client in general: an article or determiner
@@ -93,6 +105,7 @@ STYLE_RULES = [
     # questions هل تحتاج / هل تريد. Not تجاهل (unvoweled it is also the verbal noun the buttons use), not "احتفظ به %@"
     # and not "استخدم {name}" / "استخدم %@" (the past: "that {name} used / held").
     ("ar", "all", COPY01_MASCULINE, "COPY-01 neutral Arabic: verbal noun or يُرجى/يمكن + verbal noun, no masculine command"),
+    ("ar", "all", COPY01_FEMININE, "COPY-01 neutral Arabic: a passive or a verbal noun, no feminine past or command"),
     # COPY-02 (glossary "client record" / "treatment record"): pt-BR ficha is the client's whole record, registro one
     # visit's record or a log entry; never the clinical "prontuário"; sealed is "selado".
     ("pt-BR", "all", r"\bprontuários?\b", "COPY-02 pt-BR: the client record is ficha, never prontuário"),
@@ -168,6 +181,29 @@ STYLE_RULES = [
     ("it", "all", r"(?i)\bclienti gratuiti\b", "LANG-12 it: registrazioni gratuite (glossary)"),
     ("hi", "app", r"मुफ़्त पंजीकरण", "LANG-12 hi: मुफ़्त रजिस्ट्रेशन in the app (glossary); पंजीकरण stays for a licence and in legal texts"),
     ("es", "all", r"(?i)\bregistros? gratis\b", "LANG-12 es: registros gratuitos in Spain (glossary); gratis is es-MX's word"),
+    # LANG-24 (translator w5-plancard): the free word goes with the registration, never with the clients ("clientes
+    # grátis" reads as clients who are free), and auto-renewal is said with automatically ("se renueva solo" also reads
+    # "only renews at the price", "renova sozinho" is too loose for App Review's renewal statement).
+    *[(code, "all", r"(?i)\bclientes (grátis|gratis|gratuitos)\b", f"LANG-24 {code}: registros/cadastros grátis de clientes")
+      for code in ("pt-BR", "pt-PT", "es-MX", "es")],
+    ("fr", "all", r"(?i)\bclients gratuits\b", "LANG-24 fr: dossiers clients gratuits (the free word goes with the dossier)"),
+    *[(code, "all", r"(?i)\bse renuevan? solos?\b", f"LANG-24 {code}: se renueva automáticamente") for code in ("es-MX", "es")],
+    *[(code, "all", r"(?i)\brenova(m)? sozinh", f"LANG-24 {code}: renova(-se) automaticamente") for code in ("pt-BR", "pt-PT")],
+    # LANG-25 (translator w5-snap): no word wider than its line at accessibility3, and one term for each idea. de a
+    # booking request is Terminanfrage, a guardian sorgeberechtigt (the word of the guardian consent text).
+    ("de", "all", r"(?i)buchungsanfrage", "LANG-25 de: a booking request is Terminanfrage (glossary)"),
+    ("de", "all", r"(?i)erziehungsberechtigt", "LANG-25 de: a guardian is sorgeberechtigt (glossary)"),
+    # LANG-26 (translator w5-left, glossary "booking request"): one term for a client's request from the booking page,
+    # in the Inbox card, the request screen, Home, the Alerts empty state and the push alike.
+    ("pt-BR", "all", r"(?i)\bpedidos? de reserva\b", "LANG-26 pt-BR: a booking request is pedido de agendamento (glossary)"),
+    *[(code, "all", r"(?i)\bsolicitud(es)? de reserva\b", f"LANG-26 {code}: a booking request is solicitud de cita (glossary)")
+      for code in ("es-MX", "es")],
+    ("it", "all", r"(?i)\brichiest[ae] di appuntament[oi]\b", "LANG-26 it: a booking request is richiesta di prenotazione (glossary)"),
+    ("fr", "all", r"(?i)\bdemandes? de rendez-vous\b", "LANG-26 fr: a booking request is demande de réservation (glossary)"),
+    ("tr", "all", r"(?i)\brandevu iste[kğ]", "LANG-26 tr: a booking request is randevu talebi (glossary)"),
+    ("id", "all", r"(?i)\bpermintaan (janji temu|pemesanan)\b", "LANG-26 id: a booking request is permintaan booking (glossary)"),
+    ("hi", "all", r"अपॉइंटमेंट (अनुरोध|रिक्वेस्ट)", "LANG-26 hi: a booking request is बुकिंग अनुरोध (glossary)"),
+    ("ar", "all", r"طلبات مواعيد", "LANG-26 ar: booking requests are طلبات الحجز / طلبات حجز (glossary)"),
     # LANG-15 (glossary "booking link" / "booking page", copywriter 2026-11-26): the link carries the page's word.
     ("id", "all", r"(?i)\btautan janji temu", "LANG-15 id: tautan pemesanan (glossary)"),
     # On the client pages "halaman janji temu" is the client's own appointment page (Bk-9), another page.
@@ -246,6 +282,30 @@ KEY_RULES = [
      r"[Ss]eans plan", True, "LANG-22 tr: a treatment-plan toast says Seans planı (glossary)"),
     (r"^toast\.(plan\.(saved|saveFailed|finished|stopped|resumed)|visitForm\.planLinkFailed)$", ("ar",),
      r"خطة الجلسات", True, "LANG-22 ar: a treatment-plan toast says خطة الجلسات (glossary)"),
+    # LANG-23 (translator w5-empty): a tr button built on the chosen term never starts with the lowercase term and
+    # never leaves the plural term as a bare object, which would need the accusative after the placeholder (LANG-14).
+    (r"^clients\.(addClient|importClients)$", ("tr",), r"^%(\d+\$)?@", False,
+     "LANG-23 tr: write Yeni %@ ekle / İçe aktar: %@ (no lowercase start, no suffix after the term)"),
+    # LANG-24 (translator w5-plancard): the ring's word sits under any count from 0 to 10 with no plural variants, so
+    # it is the invariant grátis / gratis, never an adjective that agrees with one number (gratuito, gratuits, kostenlose).
+    (r"^plan\.ring\.free$", ("pt-BR", "pt-PT", "es-MX", "es", "it", "fr", "de"), r"(?i)gratuit|kostenlos", False,
+     "LANG-24: the ring word is the invariant grátis / gratis"),
+    # LANG-24 de: the Plan and paywall link row must fit one line; "Nutzungsbedingungen" does not, AGB is the label
+    # German buyers expect there (the opened document keeps its title).
+    (r"^plan\.legal\.terms$", ("de",), r"^AGB$", True, "LANG-24 de: the Terms link in the Plan row is AGB"),
+    # LANG-27 (translator w5-forms-a; pt-BR per D131 and the approved prototype's words table): Required on a question
+    # agrees with pergunta / pregunta / domanda (feminine); pt-BR says Necessária (the owner's word list: "Necessária"
+    # in place of "Obrigatória"), the others the trade's word; never the masculine Obrigatório / Obligatorio.
+    (r"^(formBuilder\.question|formQuestion|formPreview)\.required$", ("pt-BR",),
+     r"^(?i:necessária)$", True, "LANG-27 pt-BR: Required is Necessária (prototype words table, D131)"),
+    (r"^(formBuilder\.question|formQuestion|formPreview)\.required$", ("pt-PT", "es-MX", "es", "it"),
+     r"^(?i:obrigatória|obligatoria|obbligatoria)$", True, "LANG-27: Required agrees with the question (Obrigatória)"),
+    # D135a (owner 2026-11-30): in Portuguese the completion state of an appointment or a plan session is
+    # concluído / concluída, never feito / feita ("O que foi feito" and "agendamentos já feitos" are other keys).
+    (r"^(appointment\.action\.(complete|undoComplete)|toast\.visit\.(markedCompleted|completed)|visitForm\.next\.markDone\..*"
+     r"|appointment\.status\.completed|appointment\.plan\.finished|sessionPlan\..*|clientProfile\.plans?\..*"
+     r"|exportRecord\.doc\.plan\..*)$", ("pt-BR", "pt-PT"), r"(?i)\bfeit[oa]s?\b", False,
+     "D135a: a completed appointment or session is concluído/concluída, never feito/feita"),
 ]
 
 
@@ -447,6 +507,10 @@ def self_test():
     if not default_value_problems("Sample.swift", stale, english):
         print("self-test: a stale defaultValue was not reported", file=sys.stderr)
         return 1
+    if not button_case_problems("formReview.update.confirm", [("de", "aktualisieren")]) or button_case_problems(
+            "formReview.update.confirm", [("de", "Feld aktualisieren"), ("tr", "iPhone'u kullan")]):
+        print("self-test: the button capital rule read a sample wrong", file=sys.stderr)
+        return 1
     print("strings check self-test: ok")
     return 0
 
@@ -489,6 +553,32 @@ def check_style(catalog, errors):
                     if bool(match) != must:
                         found = match.group(0) if match else text
                         errors.append(f"style: {key} [{code}] \"{found}\": {why}")
+
+
+# A button's label starts with a capital in every language that capitalizes sentences (owner, 2026-11-30: German
+# "aktualisieren" on Form review's primary button, D139g). Button keys are named by what they do; a label may start
+# with a brand written in lowercase (iPhone, iCloud) or a placeholder (a name, which brings its own capital).
+BUTTON_KEY = re.compile(r"(?:\.|^)(?:button|confirm|save|cancel|done|add|edit|delete|retry|action|cta|continue|close|send|"
+                        r"book|restore|change|clear|choose|open|share|start|next|back|skip|undo|remove|archive|reveal|"
+                        r"update|accept|decline|allow|create|import|export)$|(?:Button|Action|CTA)$")
+BUTTON_CASE_LANGUAGES = ("de", "fr", "es", "es-MX", "es-419", "it", "pt-BR", "pt-PT", "tr", "id", "en", "en-GB")
+LOWERCASE_BRAND = re.compile(r"^i(?:Phone|Cloud|Message|Pad)")
+
+
+def button_case_problems(key, values):
+    """The languages whose label for a button key starts with a lowercase letter."""
+    if not BUTTON_KEY.search(key):
+        return []
+    return [f"button: {key} [{code}] \"{text}\" starts lowercase; a button label starts with a capital"
+            for code, text in values if text[:1].islower() and not LOWERCASE_BRAND.match(text)]
+
+
+def check_button_case(catalog, errors):
+    for key, entry in sorted(catalog.get("strings", {}).items()):
+        localizations = entry.get("localizations", {})
+        values = [(code, text) for code in BUTTON_CASE_LANGUAGES
+                  for text in lib.entry_values(localizations.get(code)).values()]
+        errors.extend(button_case_problems(key, values))
 
 
 def awaiting_reviewers():
@@ -596,6 +686,52 @@ def check_navigation_titles(errors):
                                   "NavigationTitleFitTests")
 
 
+SECONDARY_KEY = re.compile(r'"([a-z][A-Za-z0-9]*(?:\.[A-Za-z0-9]+)+)"')
+
+
+def secondary_text_keys():
+    """The keys of every screen intro and section subtitle in Screens/ (COPY-1, DESIGN.md "Secondary text"): the
+    argument of `ScreenIntro(`, the `subtitle:` of a `SettingsSection(` or an `OnboardingStepLayout(`, and the
+    `intro:` of a `ChangeConfirmSheet(`, which it draws as a ScreenIntro (within the three lines a call takes at
+    most)."""
+    found = {}
+    for path in swift_files("BelloHub/Screens"):
+        with open(path, encoding="utf-8") as handle:
+            lines = handle.read().split("\n")
+        for index, line in enumerate(lines):
+            segments = []
+            if "ScreenIntro(" in line:
+                segments.append(line.split("ScreenIntro(", 1)[1])
+            if "SettingsSection(" in line or "OnboardingStepLayout(" in line:
+                window = " ".join(lines[index:index + 3])
+                if "subtitle:" in window:
+                    segments.append(re.split(r"\)\s*\{|,\s*[a-zA-Z]+:", window.split("subtitle:", 1)[1])[0])
+            if "ChangeConfirmSheet(" in line:
+                window = " ".join(lines[index:index + 3])
+                if "intro:" in window:
+                    segments.append(re.split(r",\s*[a-zA-Z]+:", window.split("intro:", 1)[1])[0])
+            for segment in segments:
+                for key in SECONDARY_KEY.findall(segment):
+                    found.setdefault(key, os.path.relpath(path, lib.ROOT))
+    return found
+
+
+def check_secondary_text(errors):
+    """Every screen intro and section subtitle is measured by BelloHubTests SecondaryTextFitTests (one line on an
+    iPhone 15 Pro), and the test lists no key the screens no longer show that way."""
+    test = os.path.join(lib.ROOT, "BelloHubTests", "DesignSystem", "SecondaryTextFitTests.swift")
+    with open(test, encoding="utf-8") as handle:
+        block = re.search(r"oneLineKeys = \[(.*?)\]", handle.read(), re.S)
+    listed = set(re.findall(r'"([^"]+)"', block.group(1) if block else ""))
+    found = secondary_text_keys()
+    for key, path in sorted(found.items()):
+        if key not in listed:
+            errors.append(f"{path}: {key} is a screen intro or section subtitle; list it in oneLineKeys in "
+                          "SecondaryTextFitTests")
+    for key in sorted(listed - set(found)):
+        errors.append(f"SecondaryTextFitTests lists {key}, which no ScreenIntro or section subtitle shows")
+
+
 def namespaces(keys):
     return {key.split(".")[0] for key in keys}
 
@@ -630,9 +766,11 @@ def main():
     check_code(catalog, errors)
     check_default_values(catalog, errors)
     check_style(catalog, errors)
+    check_button_case(catalog, errors)
     check_docs_strings(errors)
     check_web_style(errors)
     check_navigation_titles(errors)
+    check_secondary_text(errors)
     if os.path.exists(lib.INFOPLIST_CATALOG):
         check_style(lib.load_catalog(lib.INFOPLIST_CATALOG), errors)
     if "--final" in sys.argv:

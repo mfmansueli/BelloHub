@@ -29,7 +29,7 @@ BelloHub/
 │   │   ├── Tokens/        Palette, StatusPalette, AvatarPalette, Typography, Spacing, Radius, Elevation, Motion
 │   │   ├── Fonts/         Fraunces-VF.ttf, DMSans-VF.ttf (+ OFL license files)
 │   │   ├── Styles/        BelloButtonStyle (+ Variant), BelloToggleStyle?, chip styles
-│   │   ├── Components/    Card, ListCard, InsightTile, HeroCard, Avatar, StatusChip, SectionHeader, EmptyState, InlineNotice, Skeleton, OfflineBanner, SuccessSeal
+│   │   ├── Components/    Card, ListCard, InsightTile, HeroCard, Avatar, StatusChip, SectionHeader, EmptyState, InlineNotice, Notices/ (StatusLine, ActionLine, NoticeStack), Skeleton, SuccessSeal
 │   │   ├── Motion/        StaggerModifier, PressStyle, HeroGlow, SheetScrim, SuccessDraw
 │   │   └── Backgrounds/
 │   ├── Models/            pure domain structs/enums (Client, Appointment, Service, Policy, Money, …)

@@ -62,4 +62,51 @@ struct RegistrationNudgeTests {
 
         #expect(again == [RegistrationNudge.Dismissal(remaining: 0, at: TestClock.days(31))])
     }
+
+    // MARK: - Held new clients (D61)
+
+    private func makeHeld(_ ids: [String]) -> HeldNewClients {
+        HeldNewClients(requestIDs: ids, count: ids.count, value: 240, currencyCode: "BRL")
+    }
+
+    @Test("New clients waiting take the place of 'free registrations used'")
+    func heldWins() {
+        let held = makeHeld(["req-a", "req-b"])
+        let card = RegistrationNudge.homeCard(makeUsage(10), planKnown: true, held: held, dismissals: [],
+                                              now: TestClock.now)
+        #expect(card == .held(held))
+        #expect(card?.remaining == 0)
+    }
+
+    @Test("Put away, the held card stays away for the same requests and comes back when a new one arrives")
+    func heldComesBackForANewRequest() {
+        let dismissals = RegistrationNudge.dismissing(.held(makeHeld(["req-a", "req-b"])), in: [], now: TestClock.now)
+        #expect(dismissals.first?.requestIDs == ["req-a", "req-b"])
+
+        // The same requests, or fewer (one answered): still away, and the plain card does not step in.
+        for ids in [["req-a", "req-b"], ["req-b"]] {
+            #expect(RegistrationNudge.homeCard(makeUsage(10), planKnown: true, held: makeHeld(ids),
+                                               dismissals: dismissals, now: TestClock.days(1)) == nil)
+        }
+        #expect(RegistrationNudge.homeCard(makeUsage(10), planKnown: true, dismissals: dismissals,
+                                           now: TestClock.days(1)) == nil)
+        let newer = makeHeld(["req-b", "req-c"])
+        #expect(RegistrationNudge.homeCard(makeUsage(10), planKnown: true, held: newer, dismissals: dismissals,
+                                           now: TestClock.days(1)) == .held(newer))
+    }
+
+    @Test("'Free registrations used' put away does not hide new clients waiting")
+    func usedUpDismissalKeepsHeld() {
+        let dismissals = RegistrationNudge.dismissing(.usedUp, in: [], now: TestClock.now)
+        let held = makeHeld(["req-a"])
+        #expect(RegistrationNudge.homeCard(makeUsage(10), planKnown: true, held: held, dismissals: dismissals,
+                                           now: TestClock.now) == .held(held))
+    }
+
+    @Test("A dismissal saved before held requests existed still reads")
+    func oldDismissalDecodes() throws {
+        let data = Data(#"[{"remaining":0,"at":0}]"#.utf8)
+        let dismissals = try JSONDecoder().decode([RegistrationNudge.Dismissal].self, from: data)
+        #expect(dismissals.first?.requestIDs == nil && dismissals.first?.remaining == 0)
+    }
 }

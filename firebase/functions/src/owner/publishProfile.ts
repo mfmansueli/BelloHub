@@ -65,7 +65,9 @@ export const publishProfile = defineUseCase({
       const claim = dataOf<SlugDoc>(await reader.doc(r.slug(slugName)));
       if (claim?.ownerUid !== uid) throw new AppError('FORBIDDEN');
 
-      const { intake, location, ...page } = profile;
+      const { intake, location, serviceArea, ...page } = profile;
+      // D116: the area she covers means something only where she visits homes.
+      const covers = page.visitMode === 'clientHomes' || page.visitMode === 'both';
       const { booking } = page;
       const { pausedUntil, ...bookingRest } = booking;
       const { visibility, ...shown } = location ?? { visibility: 'confirmed' as const };
@@ -75,6 +77,7 @@ export const publishProfile = defineUseCase({
         schemaVersion: 1,
         slug: slugName,
         booking: { ...bookingRest, ...(pausedUntil ? { pausedUntil: ts(instantMs(pausedUntil)) } : {}) },
+        ...(covers && serviceArea !== undefined ? { serviceArea } : {}),
         ...(publicLocation ? { location: publicLocation } : {}),
         updatedAt: ts(now)
       };

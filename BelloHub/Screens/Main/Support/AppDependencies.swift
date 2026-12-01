@@ -27,11 +27,15 @@ struct AppDependencies {
     let treatmentTools: TreatmentTools
     let publishing: PublishingService
     let subscription: SubscriptionService
+    /// Her own forms (FORMS-A, D121): the library and the builder; the links and the answers (FORMS-B/C) read it.
+    let forms: FormsService
     let recoveryKey: RecoveryKeyService
     let account: AccountService
     let notificationSettings: NotificationSettingsService
     let calendar: CalendarIntegrationService
     let export: DataExportService
+    /// The photos in the avatar circles (PHOTO-1); it forgets them when the app locks or she signs out.
+    let avatarPhotos: AvatarPhotoService
     let inbox: InboxServices
     let language: InterfaceLanguageService
     let defaults: UserDefaults
@@ -46,7 +50,7 @@ struct AppDependencies {
         if options.isUITesting { return makeForUITests(options: options).connected() }
         if options.initializesCloudKitSchema { CloudKitSchemaInitializer.run() }
         #endif
-        return makeLive().connected()
+        return makeLive().applyingTestingOptions(options).connected()
     }
 
     /// Links between Services that are built apart (read on use, no ownership).
@@ -69,6 +73,9 @@ struct AppDependencies {
         inbox.bookings.clientsDidArrive = { [weak registration] in await registration?.refreshUsage() }
         // SET-02: her New bookings / Cancellations switches and quiet hours reach the server's pushes.
         notificationSettings.serverPrefs = inbox.bookings
+        // D132: a link locks and publishes the version of her form it sends; an answer is filed against that version.
+        inbox.formLinks.forms = forms
+        inbox.mailbox.forms = forms
         return self
     }
 
@@ -108,7 +115,7 @@ struct AppDependencies {
                 repository: RemoteBookingRepository(client: client), vault: vault, keys: keyManager, session: session,
                 defaults: defaults
             ),
-            subscription: subscription,
+            subscription: subscription, forms: makeForms(vault: vault, subscription: subscription),
             recoveryKey: RecoveryKeyService(keyManager: keyManager),
             account: AccountService(
                 vault: vault, keyManager: keyManager, keyStore: keyStore, deleter: makeAccountDeleter(client: client),
@@ -116,7 +123,7 @@ struct AppDependencies {
             ),
             notificationSettings: NotificationSettingsService(permissions: permissions, defaults: defaults),
             calendar: CalendarIntegrationService(appointments: appointments, vault: vault, defaults: defaults),
-            export: DataExportService(vault: vault),
+            export: DataExportService(vault: vault), avatarPhotos: AvatarPhotoService(vault: vault),
             inbox: makeLiveInbox(client: client, tokens: tokens, keys: keyManager, vault: vault,
                                  appointments: appointments),
             language: .live(defaults: defaults),
@@ -221,7 +228,7 @@ struct AppDependencies {
         let inbox = makeUITestInbox(
             options: options, keyManager: keyManager, vault: vault, appointments: appointments, defaults: defaults
         )
-        let session = SessionService(provider: LocalDevAuthProvider(defaults: defaults), defaults: defaults)
+        let session = uiTestSession(options: options, defaults: defaults)
         // The card's dismissals go to the test suite, which each launch empties: `.standard` would keep a card put
         // away in one run hidden in every later run on that simulator.
         let nudges = DefaultsRegistrationNudgeStore(defaults: defaults)
@@ -246,7 +253,7 @@ struct AppDependencies {
                 repository: uiTestBookingServer(options: options), vault: vault, keys: keyManager, session: session,
                 defaults: defaults, tuning: (debounce: .milliseconds(300), retryDelays: [.seconds(2)])
             ),
-            subscription: subscription,
+            subscription: subscription, forms: makeForms(vault: vault, subscription: subscription),
             recoveryKey: RecoveryKeyService(keyManager: keyManager, biometrics: biometrics),
             account: AccountService(
                 vault: vault, keyManager: keyManager, keyStore: keyStore,
@@ -254,7 +261,7 @@ struct AppDependencies {
             ),
             notificationSettings: NotificationSettingsService(permissions: permissions, defaults: defaults),
             calendar: uiTestCalendar(appointments: appointments, vault: vault, defaults: defaults),
-            export: DataExportService(vault: vault),
+            export: DataExportService(vault: vault), avatarPhotos: AvatarPhotoService(vault: vault),
             inbox: inbox,
             // The UI-test defaults suite; the simulator's own language list is never written by a test launch.
             language: InterfaceLanguageService(defaults: defaults, systemDefaults: nil),

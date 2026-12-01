@@ -204,7 +204,9 @@ Decided (D76):
 ### 1.12 Large text
 
 - Up to `.xxxLarge`: one row, the message up to two lines (never cut: `.fixedSize(horizontal: false, vertical: true)`,
-  `minimumScaleFactor(0.9)` only).
+  `minimumScaleFactor(0.9)` only), while the message keeps a column of at least 140 pt (scaled with the text) beside
+  the button; a longer button on a narrower pill puts the button under the message as at the accessibility sizes
+  (SNAP-1: German "Erneut versuchen" at xxxLarge on an SE left the message 70 pt and broke "Angaben").
 - Accessibility sizes (AX1 to AX5): a toast with a button gives the message the whole width with no line limit and puts
   the button under it, trailing (the Cue fix for German, "Look auf…" at AX sizes on an SE). A toast without a button
   just wraps.

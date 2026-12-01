@@ -14,13 +14,10 @@ struct SessionPlanTimelineCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            HStack(alignment: .firstTextBaseline) {
-                Text("sessionPlan.timeline").font(Typography.section).foregroundStyle(Palette.ink)
-                    .accessibilityAddTraits(.isHeader)
-                Spacer(minLength: Spacing.sm)
-                Text(summary).font(Typography.metaStrong).foregroundStyle(Palette.ink2)
-                    .accessibilityIdentifier("sessionPlan.summary")
-            }
+            SectionHeader(
+                "sessionPlan.timeline", trailing: .note(Text(summary), identifier: "sessionPlan.summary"),
+                placement: .inline
+            )
             VStack(spacing: 0) {
                 ForEach(Array(progress.steps.enumerated()), id: \.element.number) { index, step in
                     if index > 0 {
@@ -47,20 +44,18 @@ struct SessionPlanTimelineCard: View {
     }
 
     private func row(_ step: SessionPlanProgress.Step) -> some View {
-        HStack(spacing: Spacing.row) {
+        // The state's word under the session, never beside it (ROW-1).
+        ListRowContent(title: Text(spoken: LocalizedStringResource(
+            "sessionPlan.step", defaultValue: "Session \(step.number)"
+        ), locale: locale)) {
             Image(icon: icon(of: step.state))
                 .iconFont(14, weight: .semibold)
                 .foregroundStyle(color(of: step.state))
                 .iconFrame(width: 24)
                 .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: Spacing.xxs) {
-                Text(spoken: LocalizedStringResource(
-                    "sessionPlan.step", defaultValue: "Session \(step.number)"
-                ), locale: locale)
-                    .font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                detail(step).font(Typography.meta).foregroundStyle(Palette.ink2)
-            }
-            Spacer(minLength: Spacing.sm)
+        } details: {
+            detail(step)
+        } badges: {
             Text(label(of: step.state)).font(Typography.metaStrong).foregroundStyle(color(of: step.state))
         }
         .padding(.vertical, Spacing.row)

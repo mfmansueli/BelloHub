@@ -77,13 +77,16 @@ final class PushService {
         registeredToken = nil
     }
 
-    /// Sign-out, before the session ends: the server is told at once to stop pushing to this phone for her, while her
-    /// ID token still exists. The queued unregister of `clearForSignOut` never left: the inbox wipes the same queue
-    /// right after, and nobody is signed in by then (ENTRY-ACCOUNT-07). Offline, it gives up after a few seconds.
-    func unregisterBeforeSignOut(userID: String) async {
-        guard let token = defaults.string(forKey: Self.key(userID)) else { return }
-        if await queue.performNow(.unregisterDevice(fcmToken: token), timeout: .seconds(4)) {
-            defaults.removeObject(forKey: Self.key(userID))
+    /// Sign-out, while her session still exists: reads the token this iPhone registered for her and returns the call
+    /// that tells the server to stop pushing to it, sent outside the queue once the app has left her session
+    /// (`SessionService.signOut(farewell:)`, which keeps her ID token for that call). Read now because
+    /// `clearForSignOut` forgets the token as the session ends, and its queued unregister never leaves: the inbox wipes
+    /// the same queue right after (ENTRY-ACCOUNT-07). The call gives up after a few seconds offline. Nil when this
+    /// iPhone never registered a token for her.
+    func unregisterBeforeSignOut(userID: String) -> (@MainActor () async -> Void)? {
+        guard let token = defaults.string(forKey: Self.key(userID)) else { return nil }
+        return { [queue] in
+            _ = await queue.performNow(.unregisterDevice(fcmToken: token), timeout: .seconds(4))
         }
     }
 

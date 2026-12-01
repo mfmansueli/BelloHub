@@ -164,6 +164,8 @@ enum BookingImporter {
         visit.clientConfirmedAt = booking.clientConfirmedAt
         visit.lateByMinutes = booking.lateByMinutes
         visit.rescheduleCount = booking.rescheduleCount
+        // D116: the server's fact about the place; nil (not false) at her place, so older visits stay unchanged.
+        visit.atClientHome = booking.atClientHome ? true : nil
         switch booking.status {
         case .confirmed where appointment.status.holdsTime:
             visit.status = .confirmed

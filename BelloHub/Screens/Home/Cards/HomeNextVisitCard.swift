@@ -6,17 +6,16 @@
 import SwiftUI
 
 /// The one hero card of Home: the visit that is happening or comes next, with the time, who and what, the status, and
-/// the three things she does next: review what matters before she starts, open the visit, tell the client she is late.
+/// what she does next: open the visit (one full-width button; the appointment screen holds everything to know before
+/// she starts since D127 deleted Before you start), tell the client she is late (the link under it, today only).
 struct HomeNextVisitCard: View {
     let digest: AgendaDigest
     let visit: AgendaDigest.Visit
     let formatters: Formatters
-    let onBeforeYouStart: () -> Void
     let onRunningLate: () -> Void
     /// The visit is today (`AgendaDigest.nextIsToday`): being late for a visit days away is not news yet.
     var showsRunningLate = true
     @Environment(\.locale) private var locale
-    @Environment(\.dynamicTypeSize) private var typeSize
 
     private var appointment: Appointment { visit.appointment }
     private var clientName: String { visit.clientName }
@@ -27,7 +26,10 @@ struct HomeNextVisitCard: View {
             VStack(alignment: .leading, spacing: Spacing.md) {
                 header
                 clientRow
-                AppointmentStatusChip(status: appointment.status)
+                FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.xs, wrapsLongChildren: true) {
+                    AppointmentStatusChip(status: appointment.status)
+                    if appointment.isHomeVisit { HomeVisitChip() }
+                }
                 actions
                 if showsRunningLate, visit.client != nil {
                     Button(action: onRunningLate) {
@@ -48,20 +50,18 @@ struct HomeNextVisitCard: View {
 
     // MARK: - Parts
 
+    /// "Next up · in 25 min" and the time on one line only while both fit whole; otherwise the time under it (ROW-1).
     private var header: some View {
-        let layout = typeSize.isAccessibilitySize
-            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Spacing.sm))
-            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: Spacing.sm))
-        return layout {
+        LabelValueLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm) {
             HStack(spacing: Spacing.sm) {
                 Circle().fill(HeroPalette.glowRose).frame(width: 8, height: 8).accessibilityHidden(true)
                 label
                     .font(Typography.metaStrong)
                     .foregroundStyle(HeroPalette.ink2)
+                    .fixedSize(horizontal: false, vertical: true)
                     .motionNumber(digest.minutesUntilNext, countsDown: true)
                     .accessibilityIdentifier("home.next.when")
             }
-            Spacer(minLength: Spacing.sm)
             Text(verbatim: formatters.time(appointment.startsAt))
                 .font(Typography.title)
                 .foregroundStyle(HeroPalette.ink)
@@ -87,7 +87,8 @@ struct HomeNextVisitCard: View {
 
     private var clientRow: some View {
         HStack(spacing: Spacing.row) {
-            Avatar(name: clientName, id: appointment.clientID.uuidString, size: 56)
+            // 72 pt: the one hero card shows her client's face clearly (PHOTO-1).
+            PhotoAvatar(name: clientName, ownerID: appointment.clientID, size: 72)
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text(verbatim: clientName)
                     .font(Typography.subtitle)
@@ -107,14 +108,10 @@ struct HomeNextVisitCard: View {
         .rotorStop(HomeRotorEntries.stopID(appointment.id))
     }
 
+    /// A full-width button (D123); the one way into the visit since D127.
     private var actions: some View {
-        FittingRow(fillsWidth: true) {
-            Button(action: onBeforeYouStart) { Text("beforeYouStart.title") }
-                .buttonStyle(.belloOnHero)
-                .accessibilityIdentifier("home.next.beforeYouStart")
-            NavigationLink(value: AgendaRoute.appointment(id: appointment.id)) { Text("home.next.open") }
-                .buttonStyle(.belloOnHero)
-                .accessibilityIdentifier("home.next.open")
-        }
+        NavigationLink(value: AgendaRoute.appointment(id: appointment.id)) { Text("home.next.open") }
+            .buttonStyle(.belloOnHero)
+            .accessibilityIdentifier("home.next.open")
     }
 }

@@ -12,6 +12,8 @@ extension View {
             switch route {
             case .history(let clientID): RecordHistoryView(clientID: clientID)
             case .visit(let recordID): VisitDetailView(recordID: recordID)
+            case .formResponse(let clientID, let responseID):
+                FormResponseReviewView(clientID: clientID, responseID: responseID)
             }
         }
     }
@@ -23,13 +25,15 @@ extension View {
             switch route {
             case .history(let clientID): RecordHistoryView(clientID: clientID)
             case .visit(let recordID): VisitDetailView(recordID: recordID)
+            case .formResponse(let clientID, let responseID):
+                FormResponseReviewView(clientID: clientID, responseID: responseID)
             }
         }
     }
 
     /// Presents the sheet a `RecordSheet` names.
     func recordSheet(item: Binding<RecordSheet?>) -> some View {
-        sheet(item: item) { sheet in recordSheetContent(sheet).toastHost(inPresentation: true) }
+        belloSheet(item: item) { sheet in recordSheetContent(sheet).toastHost(inPresentation: true) }
     }
 
     @ViewBuilder
@@ -41,11 +45,15 @@ extension View {
             IncidentDetailView(clientID: clientID, incidentID: incidentID)
         case .exportRecord(let clientID): ExportRecordView(clientID: clientID)
         case .organizePhotos(let clientID): OrganizePhotosView(clientID: clientID)
+        case .sendForm(let clientID, let linkID):
+            FormSendSheet(clientID: clientID, linkID: linkID) { onSaved in FormSendNewFormView(onSaved: onSaved) }
         }
     }
 
     /// Presents the treatment flow full screen.
     func treatmentFlow(item: Binding<TreatmentFlowRequest?>) -> some View {
-        fullScreenCover(item: item) { request in TreatmentFlowView(request: request).toastHost(inPresentation: true) }
+        belloFullScreenCover(item: item) { request in
+            TreatmentFlowView(request: request).toastHost(inPresentation: true)
+        }
     }
 }

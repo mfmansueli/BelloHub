@@ -167,6 +167,13 @@ final class ClientFormViewModel {
         }
     }
 
+    /// A tag deleted from the tag list (owner, 2026-11-28). `ProfileService.deleteTag` already took it off the saved
+    /// client, so it leaves this form's choice and its starting point alike: the form does not turn dirty for it.
+    func tagDeleted(_ id: UUID) {
+        draft.tagIDs.removeAll { $0 == id }
+        initial.tagIDs.removeAll { $0 == id }
+    }
+
     /// "+ New tag": saves the tag in the business setup and selects it for this client. A name she already has selects
     /// the existing tag instead of making a twin. A failure is a toast (the form stays as it was), not the "could not
     /// load" alert it used to raise (C07).

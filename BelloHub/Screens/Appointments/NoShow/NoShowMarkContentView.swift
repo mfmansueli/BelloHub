@@ -33,7 +33,7 @@ struct NoShowMarkContentView: View {
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {
-                        Button { dismiss() } label: { Text("common.close") }
+                        Button(role: .close) { dismiss() }
                             .accessibilityIdentifier("noShowMark.closeButton")
                             .keyboardShortcut(.cancelAction)
                     }
@@ -42,7 +42,6 @@ struct NoShowMarkContentView: View {
         .task { await viewModel.loadAsync() }
         .agendaSheet(item: $sheet)
         .presentationDetents([.large])
-        .presentationBackground(Palette.bg)
     }
 
     // MARK: - States
@@ -89,7 +88,7 @@ struct NoShowMarkContentView: View {
                     }
                     note(name: name)
                 } else {
-                    InlineNotice(style: .info, title: unavailableTitle(visit))
+                    StatusLine(text: Text(unavailableTitle(visit)), icon: .info)
                         .accessibilityIdentifier("noShowMark.unavailable")
                 }
             }
@@ -128,15 +127,11 @@ struct NoShowMarkContentView: View {
 
     private func note(name: String) -> some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            Toggle(isOn: $viewModel.sendsNote) {
-                VStack(alignment: .leading, spacing: Spacing.xxs) {
-                    Text("noShowMark.note.title").font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                    Text("noShowMark.note.detail").font(Typography.meta).foregroundStyle(Palette.ink2)
-                }
-            }
-            .tint(Palette.sage)
-            .frame(minHeight: Spacing.touchTarget)
-            .accessibilityIdentifier("noShowMark.noteToggle")
+            ToggleRow(
+                title: LocalizedStringResource("noShowMark.note.title").resolved(in: locale),
+                subtitle: LocalizedStringResource("noShowMark.note.detail").resolved(in: locale),
+                isOn: $viewModel.sendsNote, identifier: "noShowMark.noteToggle", insetsContent: false
+            )
             if viewModel.sendsNote, let preview = viewModel.notePreview {
                 Text(spoken: preview, locale: locale)
                     .font(Typography.meta).foregroundStyle(Palette.sageText)
@@ -160,12 +155,10 @@ struct NoShowMarkContentView: View {
 
     private var buttons: some View {
         VStack(spacing: Spacing.sm) {
-            Button { viewModel.confirm() } label: {
-                if viewModel.isWorking { ProgressView() } else { Text("noShowMark.confirm") }
-            }
-            .buttonStyle(.belloPrimary)
-            .disabled(viewModel.isWorking)
-            .accessibilityIdentifier("noShowMark.confirmButton")
+            Button { viewModel.confirm() } label: { Text("noShowMark.confirm") }
+                .buttonStyle(.belloPrimary)
+                .buttonLoading(viewModel.isWorking)
+                .accessibilityIdentifier("noShowMark.confirmButton")
             Button { dismiss() } label: { Text("noShowMark.notNow") }
                 .buttonStyle(.belloTertiary)
                 .accessibilityIdentifier("noShowMark.notNowButton")

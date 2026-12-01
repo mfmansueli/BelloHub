@@ -66,6 +66,12 @@ export interface PublicLocation {
   readonly maps: { readonly apple: string; readonly google: string };
 }
 
+/**
+ * D116: where she sees clients. `studio` at her place (also when absent: pages published before D116), `clientHomes`
+ * only at the client's home, `both` either, the client choosing on Bk-2.
+ */
+export type VisitMode = 'studio' | 'clientHomes' | 'both';
+
 /** `PublicProfile` of API.md section 4, as published by her app. */
 export interface WireProfile {
   readonly schemaVersion: 1;
@@ -74,6 +80,9 @@ export interface WireProfile {
   readonly businessName?: string;
   readonly bio?: string;
   readonly city?: string;
+  readonly visitMode?: VisitMode;
+  /** D116: the area she covers for home visits, in her words (<= 80). Never on a studio page. */
+  readonly serviceArea?: string;
   readonly regionCode: string;
   readonly photo?: string;
   readonly timeZoneID: string;
@@ -185,6 +194,11 @@ export interface CreateBookingRequest {
     readonly locale: LocaleId;
   };
   readonly note?: string;
+  /**
+   * D116: "At your home" on a `both` page. Never sent on a studio page (the server refuses it) nor on a `clientHomes`
+   * page (the server forces it). No address travels with it: she asks the client herself.
+   */
+  readonly atClientHome?: boolean;
   readonly verification: BookingProof;
   /** New for each attempt the user starts; reused only to retry the SAME request. */
   readonly idempotencyKey: string;
@@ -209,6 +223,8 @@ export interface BookedResult {
   /** A confirmed, code-verified booking: the trusted-device token for this page and address. */
   readonly deviceToken?: string;
   readonly deviceTokenExpiresAt?: string;
+  /** D116: the booking is a home visit (absent: at her place). The pages decide "home visit" from this, never the draft. */
+  readonly atClientHome?: true;
 }
 
 /** What `createBooking` and `rebook` answer. The page learns only a coarse reason a booking waits (never the plan, D42). */
@@ -304,8 +320,10 @@ export interface WireBooking {
   readonly pendingReschedule?: { readonly requestedStart: string; readonly status: 'pending' | 'declined' };
   /** First visit, or the last sealed form is older than 12 months. */
   readonly intakeRequired: boolean;
-  /** Where she works: for a confirmed booking, or always when she put it on her page. */
+  /** Where she works: for a confirmed booking, or always when she put it on her page. Never for a home visit. */
   readonly location?: PublicLocation;
+  /** D116: a home visit; she messages the client for the address (none is stored). */
+  readonly atClientHome?: true;
   readonly tokenExpiresAt: string;
 }
 
@@ -381,12 +399,52 @@ export interface WirePortal {
   readonly expiresAt: string;
 }
 
+/** The question kinds of her own form (FORMS-A, forms-link-contract.md section 4). */
+export type PublicFormQuestionKind = 'text' | 'single' | 'multiple' | 'number' | 'yesNo';
+
+/**
+ * Her own form as published for one link (`PublicFormWire`, the Swift `PublicForm` JSON). The server validates it
+ * strictly: no values, indicators, ranges or results ever travel, so the page has nothing to score with.
+ */
+export interface PublicForm {
+  readonly formID: string;
+  readonly version: number;
+  readonly title: string;
+  readonly details: string;
+  readonly questions: readonly {
+    readonly id: string;
+    readonly text: string;
+    readonly kind: PublicFormQuestionKind;
+    readonly isRequired: boolean;
+    /** Empty for text and number; yes/no carries the two fixed ids with empty text. */
+    readonly options: readonly { readonly id: string; readonly text: string }[];
+  }[];
+}
+
+export type PublicFormQuestion = PublicForm['questions'][number];
+
+/**
+ * FORMS-B `getFormLinkContext`: one link, one client, one form version. Like `getPortal` it names her public page
+ * (`slug`) so the page loads her languages, photo and current key from it; `linkId` goes into the sealed payload.
+ */
+export interface WireFormLinkContext {
+  readonly linkId: string;
+  readonly slug: string;
+  readonly professional: { readonly displayName: string; readonly businessName?: string; readonly whatsappE164?: string };
+  readonly inboxKey: InboxKey;
+  readonly expiresAt: string;
+  readonly answered: boolean;
+  readonly content:
+    | { readonly kind: 'custom'; readonly form: PublicForm }
+    | { readonly kind: 'health'; readonly formVersion: number; readonly template: Readonly<Record<string, unknown>> };
+}
+
 /** The envelope the server stores (docs/06 section 3.3, API.md 5.15). */
 export interface SealedEnvelope {
   readonly v: 1;
   readonly suite: 'hpke-x25519-hkdf-sha256-chacha20poly1305';
   readonly keyId: string;
-  readonly kind: 'intake' | 'checkin' | 'datarequest';
+  readonly kind: 'intake' | 'checkin' | 'datarequest' | 'form';
   readonly itemId: string;
   readonly enc: string;
   readonly ct: string;
@@ -417,6 +475,10 @@ export interface ProfessionalLite {
   readonly timeZoneID: string;
   readonly currencyCode: string;
   readonly city?: string;
+  /** D116: set by `professionalLite` (an absent or unknown mode reads as `studio`, as `visitModeOf` says). */
+  readonly visitMode?: VisitMode;
+  /** D116: only with `clientHomes` or `both`. */
+  readonly serviceArea?: string;
 }
 
 export interface PublicProfile extends ProfessionalLite {
@@ -517,6 +579,19 @@ export interface FormContext {
   readonly checkIn: { readonly available: boolean; readonly serviceName?: string };
 }
 
+/** What a form link opens (FORMS-B): her own form, or her health form with no visit behind it. */
+export interface FormLinkContext {
+  readonly linkId: string;
+  readonly professional: ProfessionalLite;
+  readonly inboxKey: InboxKey;
+  readonly expiresAt: string;
+  /** The server holds an answer for this link already (one answer per link). */
+  readonly answered: boolean;
+  readonly content:
+    | { readonly kind: 'custom'; readonly form: PublicForm }
+    | { readonly kind: 'health'; readonly formVersion: string; readonly questions: readonly FormQuestion[] };
+}
+
 // MARK: - Errors
 
 /** The page's own error vocabulary; transport.ts maps the server's codes (API.md section 3) onto it. */
@@ -537,6 +612,8 @@ export type ApiErrorCode =
   | 'tooLarge'
   /** The inbox key the envelope was sealed to is not hers any more (rotated): seal again with a fresh key. */
   | 'keyMismatch'
+  /** FORMS-B: this form link already has its one answer. */
+  | 'alreadyAnswered'
   | 'unavailable'
   | 'network'
   | 'timeout'

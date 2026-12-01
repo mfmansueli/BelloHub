@@ -19,13 +19,14 @@ protocol ClientRepository: Sendable {
     func save(_ client: Client) async throws -> Bool
 
     /// Deletes the client and everything that belongs to her: appointments, records, corrections, incidents, photos,
-    /// health forms, consents and session plans. **The registration-ledger entry stays** (D42): it holds only an id
-    /// and a date, and deleting a client never gives a free slot back.
+    /// her avatar photo, health forms, consents and session plans. **The registration-ledger entry stays** (D42): it
+    /// holds only an id and a date, and deleting a client never gives a free slot back.
     func deleteClient(id: UUID) async throws
 
     /// Combines two profiles of the same person: appointments, treatment records (with their corrections), photos,
     /// incidents, consents, health forms and session plans of `mergedID` move to `keptID`, the two client values are
-    /// combined by `ClientMerger`, and the merged profile is deleted. All or nothing. Moving a record is not an edit
+    /// combined by `ClientMerger`, and the merged profile is deleted. The kept profile keeps its own avatar photo; the
+    /// merged one's moves over only when the kept profile has none. All or nothing. Moving a record is not an edit
     /// of it, so a locked record moves with its lock and its corrections intact.
     ///
     /// **The registration ledger is not touched** (D42): the merged profile's entry stays, so a merge never frees a
@@ -39,6 +40,13 @@ protocol ClientRepository: Sendable {
 
     /// Every client id ever registered, with the day. Includes deleted clients.
     func registrationLedger() async throws -> [RegistrationLedgerEntry]
+
+    #if DEBUG
+    /// Test builds only (Plan's reset, `PlanTestResetSection`): removes every registration-ledger entry, so the free
+    /// registrations can be tried again on her own iPhone and account. Her clients are not touched. Never in Release:
+    /// in the shipped app the ledger only grows (D42).
+    func clearRegistrationLedger() async throws
+    #endif
 
     func healthForms(for clientID: UUID) async throws -> [HealthForm]
     func save(_ form: HealthForm) async throws

@@ -5,9 +5,11 @@
 
 import SwiftUI
 
-/// One client in the list: avatar, name, when she was last seen (or what is booked) and one word at the end. Reads as
-/// one VoiceOver element: "Ana Costa, Glow Facial, Aug 30, Sensitive skin". At the accessibility text sizes the word
-/// moves under the name instead of squeezing it.
+/// One client in the list: avatar, then the name, when she was last seen (or what is booked) and her one word (First
+/// visit, a tag) stacked under it. Reads as one VoiceOver element: "Ana Costa, Glow Facial, Aug 30, Sensitive skin".
+/// The word always sits under the name (owner, 2026-11-28; `ListRowContent`, ROW-1): beside a long name it was
+/// squeezed into a column one syllable wide ("Pri / mei / ra"), and in German or Turkish even short names left it no
+/// room.
 struct ClientRow: View {
     let entry: ClientListEntry
     let badge: ClientRowBadge
@@ -15,40 +17,35 @@ struct ClientRow: View {
     let now: Date
 
     @Environment(\.locale) private var locale
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
-        HStack(spacing: Spacing.row) {
-            Avatar(name: entry.client.name, id: entry.client.id.uuidString, size: 48).fixedAvatarText()
-            if dynamicTypeSize.isAccessibilitySize {
-                VStack(alignment: .leading, spacing: Spacing.xs) {
-                    texts
-                    badgeView
-                }
-            } else {
-                texts
-                Spacer(minLength: Spacing.sm)
-                badgeView
-            }
+        ListRowContent(title: Text(verbatim: entry.client.name)) {
+            PhotoAvatar(name: entry.client.name, ownerID: entry.client.id, size: 48).fixedAvatarText()
+        } details: {
+            if let summary { Text(spoken: summary, locale: locale) }
+        } badges: {
+            newsBadge
+            badgeView
         }
         .padding(.vertical, Spacing.xs)
         .frame(minHeight: Spacing.touchTarget)
         .accessibilityElement(children: .combine)
     }
 
-    private var texts: some View {
-        VStack(alignment: .leading, spacing: Spacing.xxs) {
-            Text(verbatim: entry.client.name)
-                .font(Typography.bodyStrong)
-                .foregroundStyle(Palette.ink)
-            if let summary {
-                Text(spoken: summary, locale: locale)
-                    .font(Typography.meta)
-                    .foregroundStyle(Palette.ink2)
-            }
+    /// "New check-in", "New health form", "New answer": what arrived first, in the attention words (D128).
+    @ViewBuilder
+    private var newsBadge: some View {
+        if let kind = ClientNewsItem.Kind.allCases.first(where: entry.news.contains) {
+            badgeLabel(Text(Self.newsTitle(kind)), color: Palette.roseDeepText, dot: Palette.coralText)
         }
-        // Why: the name and the date come first; a long tag may wrap, but never squeezes them.
-        .layoutPriority(1)
+    }
+
+    private static func newsTitle(_ kind: ClientNewsItem.Kind) -> LocalizedStringResource {
+        switch kind {
+        case .checkin: "clients.badge.newCheckin"
+        case .healthForm: "clients.badge.newHealthForm"
+        case .formAnswer: "clients.badge.newAnswer"
+        }
     }
 
     @ViewBuilder

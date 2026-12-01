@@ -1,0 +1,96 @@
+//
+//  CustomForm.swift
+//  BelloHub
+//
+
+import Foundation
+
+/// One version of one of her own forms (Pro, D121): her title and words, her questions, and, when she wants a result,
+/// her indicators and their ranges. Any topic, not only health (the health form is `HealthFormTemplate`, free).
+///
+/// Versions work like the health form's: once a version is **used** (a link was made for it, so a client may answer
+/// it), its questions, values and ranges are never rewritten; changing them saves the next version, and every answer
+/// keeps the version it was given on (`CustomFormRules.edited`). A version nobody used yet is edited in place. The
+/// title and the description are hers to fix on any version.
+///
+/// Everything here is seen only by her. What the client sees is `PublicForm`: questions and answers, never values,
+/// indicators, ranges or results.
+struct CustomForm: Identifiable, Hashable, Codable, Sendable {
+    /// The same for every version of the form.
+    let formID: UUID
+    let version: Int
+    var title: String
+    /// Her description, shown to the client above the questions.
+    var details: String
+    var questions: [CustomFormQuestion]
+    /// "Result by points": her answers add values to the indicators and the result is the range they land in. Off
+    /// keeps the indicators and values, so turning it on again restores them.
+    var scoresPoints: Bool
+    var indicators: [FormIndicator]
+    /// The profession template it was copied from (`FormTemplateLibrary`), nil for a blank form.
+    var templateKey: String?
+    /// When the form itself was first made (version 1), so the library keeps its order across versions.
+    let firstCreatedAt: Date
+    /// When this version was made.
+    let createdAt: Date
+    var updatedAt: Date
+    /// When this version was first used (the first link for it). Set once, never cleared: from then on the version is
+    /// locked (`CustomFormRules.merged`).
+    var usedAt: Date?
+
+    /// Derived from the form and the version, so two phones that both save version 3 write the same record.
+    var id: UUID { Self.id(formID: formID, version: version) }
+
+    var isUsed: Bool { usedAt != nil }
+
+    init(
+        formID: UUID = UUID(), version: Int = 1, title: String, details: String = "",
+        questions: [CustomFormQuestion] = [], scoresPoints: Bool = false, indicators: [FormIndicator] = [],
+        templateKey: String? = nil, firstCreatedAt: Date? = nil, createdAt: Date, updatedAt: Date? = nil,
+        usedAt: Date? = nil
+    ) {
+        self.formID = formID
+        self.version = version
+        self.title = title
+        self.details = details
+        self.questions = questions
+        self.scoresPoints = scoresPoints
+        self.indicators = indicators
+        self.templateKey = templateKey
+        self.firstCreatedAt = firstCreatedAt ?? createdAt
+        self.createdAt = createdAt
+        self.updatedAt = updatedAt ?? createdAt
+        self.usedAt = usedAt
+    }
+
+    /// The form's id with the version folded into its last four bytes: stable, and distinct per version.
+    static func id(formID: UUID, version: Int) -> UUID {
+        var bytes = formID.uuid
+        let value = UInt32(clamping: max(version, 0))
+        bytes.12 ^= UInt8(truncatingIfNeeded: value >> 24)
+        bytes.13 ^= UInt8(truncatingIfNeeded: value >> 16)
+        bytes.14 ^= UInt8(truncatingIfNeeded: value >> 8)
+        bytes.15 ^= UInt8(truncatingIfNeeded: value)
+        return UUID(uuid: bytes)
+    }
+
+    func question(_ questionID: UUID) -> CustomFormQuestion? {
+        questions.first { $0.id == questionID }
+    }
+
+    func indicator(_ indicatorID: UUID) -> FormIndicator? {
+        indicators.first { $0.id == indicatorID }
+    }
+
+    /// What a client's answers are read against: everything but the title and the description. Two versions with the
+    /// same content score every answer the same way.
+    var content: Content {
+        Content(questions: questions, scoresPoints: scoresPoints, indicators: indicators)
+    }
+
+    struct Content: Hashable, Sendable {
+        let questions: [CustomFormQuestion]
+        let scoresPoints: Bool
+        let indicators: [FormIndicator]
+    }
+}

@@ -69,12 +69,16 @@ struct ClientEditView: View {
             .toolbarVisibility(.hidden, for: .tabBar)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(action: cancel) { Text("common.cancel") }
+                    Button(role: .cancel, action: cancel)
                         .accessibilityIdentifier("clientEdit.cancelButton")
                         .keyboardShortcut(.cancelAction)
+                        .discardChangesDialog(
+                            isPresented: $confirmsDiscard, identifier: "clientEdit.discardButton",
+                            onDiscard: { dismiss() }
+                        )
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button { viewModel.save() } label: { Text("clientForm.save") }
+                    Button(role: .confirm) { viewModel.save() }
                         .disabled(!viewModel.canSave)
                         .accessibilityIdentifier("clientEdit.saveButton")
                         .keyboardShortcut(.defaultAction)
@@ -82,27 +86,13 @@ struct ClientEditView: View {
             }
             // The success haptic of a save comes with its toast (ClientFormFeedback), so none is played here.
             .task { await viewModel.load() }
-            .sheet(isPresented: $showsMerge) {
+            .belloSheet(isPresented: $showsMerge) {
                 ClientMergeSheet(keptID: clientID, vault: vault, profile: profile, toasts: toasts, onMerged: {
                     showsMerge = false
                     onMerged()
                 })
             }
             .recordSheet(item: $recordSheet)
-            .confirmationDialog(archiveTitle, isPresented: $confirmsArchive, titleVisibility: .visible) {
-                Button { viewModel.setArchived(true) } label: { Text("clientEdit.archive.confirm") }
-                    .accessibilityIdentifier("clientEdit.archiveConfirmButton")
-                Button(role: .cancel) {} label: { Text("common.cancel") }
-            } message: {
-                Text(archiveMessage)
-            }
-            .confirmationDialog(
-                Text("clientForm.discard.title"), isPresented: $confirmsDiscard, titleVisibility: .visible
-            ) {
-                Button(role: .destructive) { dismiss() } label: { Text("clientForm.discard.confirm") }
-                    .accessibilityIdentifier("clientEdit.discardButton")
-                Button(role: .cancel) {} label: { Text("clientForm.discard.keep") }
-            }
             .alert(Text("clientForm.error.title"), isPresented: errorShown) {
                 Button(role: .cancel) { viewModel.dismissError() } label: { Text("common.close") }
             } message: {
@@ -123,15 +113,19 @@ struct ClientEditView: View {
             EmptyState(
                 icon: .user, title: Text("clientProfile.missing.title"), message: Text("clientProfile.missing.message")
             )
-            .frame(maxHeight: .infinity)
             .accessibilityIdentifier("clientEdit.missing")
+            .centeredOnScreen()
         } else if viewModel.errorMessage != nil {
             EmptyState(
                 icon: .alert, title: Text("clientProfile.error.title"), message: Text(viewModel.errorMessage ?? ""),
-                actionTitle: "clientProfile.error.retry", action: { Task { await viewModel.load() } }
+                actions: [
+                    .primary(Text("clientProfile.error.retry"), id: "clientEdit.retryButton") {
+                        Task { await viewModel.load() }
+                    }
+                ]
             )
-            .frame(maxHeight: .infinity)
             .accessibilityIdentifier("clientEdit.error")
+            .centeredOnScreen()
         } else {
             VStack(spacing: Spacing.md) {
                 Skeleton(height: 52)
@@ -149,7 +143,10 @@ struct ClientEditView: View {
     private var form: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.lg) {
-                Avatar(name: viewModel.draft.name, id: clientID.uuidString, size: 80).fixedAvatarText()
+                EditablePhotoAvatar(
+                    name: viewModel.draft.name, ownerID: clientID, size: 80, identifier: "clientEdit.photo"
+                )
+                    .fixedAvatarText()
                     .frame(maxWidth: .infinity)
                 ClientFormFields(viewModel: viewModel, idPrefix: "clientEdit", onOpenExisting: onOpenExisting)
                 BirthdayField(
@@ -158,9 +155,9 @@ struct ClientEditView: View {
                 )
                 ClientTagPicker(
                     tags: viewModel.tags, selected: viewModel.draft.tagIDs, idPrefix: "clientEdit",
-                    onToggle: viewModel.toggleTag, onCreate: createTag
+                    onToggle: viewModel.toggleTag, onCreate: createTag, onDeleted: viewModel.tagDeleted
                 )
-                ClientEditBookingSection(viewModel: viewModel, professionalName: profile.profile?.firstName ?? "")
+                ClientEditBookingSection(viewModel: viewModel)
                 actions
             }
             .padding(.horizontal, Spacing.gutter)
@@ -184,6 +181,13 @@ struct ClientEditView: View {
                     tone: .peach, showsChevron: false, identifier: "clientEdit.archiveRow",
                     action: { confirmsArchive = true }
                 )
+                .anchoredConfirmation(archiveTitle, isPresented: $confirmsArchive) {
+                    Button { viewModel.setArchived(true) } label: { Text("clientEdit.archive.confirm") }
+                        .accessibilityIdentifier("clientEdit.archiveConfirmButton")
+                    Button(role: .cancel) {} label: { Text("common.cancel") }
+                } message: {
+                    Text(archiveMessage)
+                }
             }
             ActionRow(
                 icon: .clients, title: "clientEdit.merge.title", subtitle: Text("clientEdit.merge.subtitle"),
@@ -228,8 +232,8 @@ struct ClientEditView: View {
         LocalizedStringResource(
             "clientEdit.archive.dialogMessage",
             defaultValue: """
-            \(BidiIsolate.wrap(viewModel.firstName)) disappears from your lists and from booking suggestions. \
-            The record is kept and you can restore it any time.
+            \(BidiIsolate.wrap(viewModel.firstName)) leaves your lists and booking suggestions. \
+            The record is kept; restore it any time.
             """
         ).localized(in: locale)
     }

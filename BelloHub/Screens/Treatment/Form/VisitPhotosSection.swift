@@ -13,16 +13,29 @@ struct VisitPhotosSection: View {
     @Bindable var viewModel: TreatmentFlowViewModel
 
     @State private var picked: PhotosPickerItem?
+    @State private var picksPhoto = false
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    static let tileWidth = PhotoAddTile.tileWidth
+    static let tileHeight = PhotoAddTile.tileHeight
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.md) {
-            Text("visitForm.photos").font(Typography.section).foregroundStyle(Palette.ink)
-                .accessibilityAddTraits(.isHeader)
-            if !viewModel.photos.isEmpty {
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: Spacing.sm) {
+            SectionHeader("visitForm.photos", placement: .inline)
+            // The photos and the two ways to add one, as tiles of one size (the approved prototype): the next step
+            // sits where the photos go. They wrap onto new lines instead of scrolling sideways, so none hides.
+            // At the accessibility sizes the two ways to add one are full-width rows under the photos (D139e).
+            if PhotoAddTile.isRow(dynamicTypeSize) {
+                if !viewModel.photos.isEmpty {
+                    FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm) {
                         ForEach(viewModel.photos) { photo in tile(photo) }
                     }
+                }
+                VStack(spacing: Spacing.sm) { addButtons }
+            } else {
+                FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm) {
+                    ForEach(viewModel.photos) { photo in tile(photo) }
+                    addButtons
                 }
             }
             if viewModel.isProcessingPhoto {
@@ -32,20 +45,6 @@ struct VisitPhotosSection: View {
                 }
                 .accessibilityElement(children: .combine)
             }
-            FittingRow {
-                // One tap to the camera: the kind follows the visit (before, then after, then progress) and is
-                // changed on the photo's tile, so taking a picture never starts with a choice.
-                Button { viewModel.path.append(.camera(viewModel.nextPhotoKind)) } label: {
-                    Label { Text("treatmentFlow.photos.take") } icon: { Image(icon: .camera) }
-                }
-                .buttonStyle(.belloChip(selected: false))
-                .accessibilityIdentifier("treatmentFlow.photos.takeButton")
-                PhotosPicker(selection: $picked, matching: .images) {
-                    Label { Text("treatmentFlow.photos.library") } icon: { Image(icon: .image) }
-                }
-                .buttonStyle(.belloChip(selected: false))
-                .accessibilityIdentifier("treatmentFlow.photos.libraryButton")
-            }
             Text(viewModel.hasPhotoConsent ? "treatmentFlow.photos.consent.signed" : "visitForm.photos.private")
                 .font(Typography.footnote)
                 .foregroundStyle(Palette.ink2)
@@ -53,10 +52,28 @@ struct VisitPhotosSection: View {
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("treatmentFlow.photos")
+        .photosPicker(isPresented: $picksPhoto, selection: $picked, matching: .images)
         .onChange(of: picked) { _, item in
             guard let item else { return }
             Task { await load(item) }
         }
+    }
+
+    @ViewBuilder
+    private var addButtons: some View {
+        Button { viewModel.cameraKind = viewModel.nextPhotoKind } label: {
+            PhotoAddTile(icon: .camera, title: Text("treatmentFlow.photos.take"))
+        }
+        .buttonStyle(ChoicePressStyle())
+        .accessibilityIdentifier("treatmentFlow.photos.takeButton")
+        // A button that presents the system picker (no library permission): the picker's own label closure is not on
+        // the main actor, so it could not build this tile.
+        Button { picksPhoto = true } label: {
+            PhotoAddTile(icon: .image, title: Text("visitForm.photos.gallery"))
+        }
+        .buttonStyle(ChoicePressStyle())
+        .accessibilityLabel(Text("treatmentFlow.photos.library"))
+        .accessibilityIdentifier("treatmentFlow.photos.libraryButton")
     }
 
     private func tile(_ photo: FlowPhoto) -> some View {
@@ -76,7 +93,7 @@ struct VisitPhotosSection: View {
         } label: {
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 DataImage(data: photo.data.thumbnail)
-                    .frame(width: 84, height: 108)
+                    .frame(width: Self.tileWidth, height: Self.tileHeight)
                     .clipShape(RoundedRectangle(cornerRadius: Radius.control, style: .continuous))
                 Text(photo.photo.kind.title).font(Typography.footnoteStrong).foregroundStyle(Palette.ink)
             }

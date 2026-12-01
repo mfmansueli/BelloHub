@@ -15,15 +15,25 @@ enum Icon: String, CaseIterable {
     case calendar = "calendar"
     case bell = "bell"
     case plus = "plus"
+    case minus = "minus"
+    /// An empty round choice (one answer of several), as a client sees it.
+    case radio = "circle"
+    /// An empty square choice (any answers of several), as a client sees it.
+    case checkbox = "square"
     case check = "checkmark"
     case forward = "chevron.forward"
+    /// The arrow of a before → after change; mirrors in right-to-left.
+    case arrowForward = "arrow.forward"
     case back = "chevron.backward"
     case chevronUpDown = "chevron.up.chevron.down"
+    /// The calling-code menu of a phone field.
+    case chevronDown = "chevron.down"
     case close = "xmark"
     case key = "key"
     case print = "printer"
     case lock = "lock"
     case camera = "camera"
+    case crop = "crop"
     /// Scanning a paper with the document camera.
     case scan = "doc.viewfinder"
     case mic = "mic"
@@ -32,6 +42,8 @@ enum Icon: String, CaseIterable {
     case chat = "bubble.left"
     case clock = "clock"
     case user = "person"
+    /// One client's record (Welcome's "Every client, remembered" row): a person beside the lines of her notes.
+    case record = "person.text.rectangle"
     case userPlus = "person.badge.plus"
     case tag = "tag"
     case shield = "checkmark.shield"
@@ -43,6 +55,8 @@ enum Icon: String, CaseIterable {
     case qr = "qrcode"
     case search = "magnifyingglass"
     case trash = "trash"
+    /// A list of answers or fields (Ficha e atendimento, Respostas salvas).
+    case list = "list.bullet"
     case info = "info.circle"
     case sparkle = "sparkles"
     case repeatArrows = "arrow.triangle.2.circlepath"
@@ -86,6 +100,22 @@ enum Icon: String, CaseIterable {
     case moveUp = "arrow.up"
     case moveDown = "arrow.down"
     case moveToTop = "arrow.up.to.line"
+    /// Where she sees clients (D115): her own place, the client's home (she travels, so a car), or both.
+    case studio = "storefront"
+    case homeVisit = "car"
+    case bothPlaces = "arrow.left.arrow.right"
+    /// Profession tiles (D115), outline like every other symbol here; esthetician, hair and other reuse `sparkle`,
+    /// `scissors` and `ellipsis`.
+    case lash = "eye"
+    case nail = "hand.raised"
+    case makeup = "paintbrush.pointed"
+    case tattoo = "pencil.tip"
+    case barber = "mustache"
+    case massage = "leaf"
+    // The visit flow's rows (VISIT-1, 2026-11-30): a plan's sessions, a booking marked done, a check-in.
+    case layers = "square.stack.3d.up"
+    case calendarCheck = "calendar.badge.checkmark"
+    case smile = "face.smiling"
 
     var symbolName: String { rawValue }
 }

@@ -13,6 +13,35 @@ final class AppleSignInUITests: XCTestCase {
         continueAfterFailure = false
     }
 
+    /// Apple answered, the server has not yet (3 s here, `-uiSlowAuth`): the capsule stays where it was, in its own
+    /// color, with a spinner inside, so she sees it working and cannot tap twice; the phone way in waits; the setup
+    /// opens when the sign-in ends. Dark and light.
+    func testTheAppleButtonShowsItIsWorkingUntilTheSignInEnds() {
+        for appearance in ["dark", "light"] {
+            let app = XCUIApplication.launchedForUITests(
+                arguments: ["-uiSlowAuth"] + (appearance == "dark" ? ["-uiDark"] : [])
+            )
+            // The Apple control and its UI-test overlay share the identifier (`UITestAppleOverlay`).
+            let button = app.buttons["signIn.appleButton"].firstMatch
+            XCTAssertTrue(button.waitToExist(timeout: 5))
+            let before = button.frame
+
+            app.createAccountWithApple()
+
+            let working = app.element("signIn.appleButton.progress")
+            XCTAssertTrue(working.waitToExist(timeout: 1), "no busy state (\(appearance))")
+            XCTAssertFalse(button.exists, "the button can be tapped again while it works")
+            let frame = working.frame
+            XCTAssertEqual(frame.minY, before.minY, accuracy: 1, "the capsule moved (\(appearance))")
+            XCTAssertEqual(frame.height, before.height, accuracy: 1, "the capsule changed height (\(appearance))")
+            XCTAssertEqual(frame.width, before.width, accuracy: 1, "the capsule changed width (\(appearance))")
+            XCTAssertFalse(app.buttons["welcome.phoneButton"].isEnabled, "the phone way in races the Apple sign-in")
+            keepScreenshot(app, named: "appleSignIn-working-\(appearance)")
+            XCTAssertTrue(app.staticTexts["onboarding.about.title"].waitToExist(timeout: 10))
+            app.terminate()
+        }
+    }
+
     func testAppleSignInPrefillsTheNameAndReachesHome() {
         let app = XCUIApplication.launchedForUITests()
 
@@ -24,6 +53,7 @@ final class AppleSignInUITests: XCTestCase {
         XCTAssertNotEqual(name.placeholderValue, name.value as? String)
 
         app.tapButton("onboarding.about.continueButton")
+        app.tapButton("onboarding.workplace.continueButton")
         app.tapButton("onboarding.profession.choice.esthetician")
         app.tapButton("onboarding.profession.continueButton")
         app.tapButton("onboarding.services.continueButton")
@@ -47,20 +77,20 @@ final class AppleSignInUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["onboarding.about.title"].exists, "a wrong number keeps her on About you")
         app.replaceText(inField: "onboarding.about.whatsAppField", with: "+5511977771234")
         app.tapButton("onboarding.about.continueButton")
+        app.tapButton("onboarding.workplace.continueButton")
         app.tapButton("onboarding.profession.choice.esthetician")
         app.tapButton("onboarding.profession.continueButton")
         app.tapButton("onboarding.services.continueButton")
-        // ENTRY-01: Ready says the page is next; with a number given, nothing about WhatsApp is left.
-        let card = app.element("onboarding.ready.linkCard")
-        XCTAssertTrue(card.waitToExist(timeout: 5))
-        XCTAssertTrue(card.label.contains("go online"), card.label)
-        XCTAssertFalse(card.label.contains("WhatsApp"), card.label)
+        // ENTRY-01, D115: Ready's checklist shows the number she gave, checked.
+        let row = app.element("onboarding.ready.whatsAppRow")
+        XCTAssertTrue(row.waitToExist(timeout: 5))
+        XCTAssertTrue(row.label.contains("97777"), row.label)
         app.tapButton("onboarding.ready.continueButton")
 
-        app.openMoreRow("more.bookingPageRow")
-        let row = app.buttons["bookingSettings.whatsAppRow"]
-        XCTAssertTrue(app.scrollUntilExists(row))
-        XCTAssertTrue(row.label.contains("97777"), row.label)
+        app.openSettingsRow("more.bookingPageRow")
+        let saved = app.buttons["bookingSettings.whatsAppRow"]
+        XCTAssertTrue(app.scrollUntilExists(saved))
+        XCTAssertTrue(saved.label.contains("97777"), saved.label)
     }
 
     func testThePhoneStepOffersAppleToo() {

@@ -9,7 +9,7 @@ import { api } from '../../api/client';
 import type { FoundBooking, PublicProfile } from '../../api/types';
 import { useFormatter } from '../../app/context';
 import { manageRoute, slugRoute } from '../../app/router';
-import { Button, Link } from '../../components/Button';
+import { Button, Link, LinkButton } from '../../components/Button';
 import { Icon } from '../../components/Icon';
 import { ErrorNotice, StatusChip } from '../../components/Feedback';
 import { CodeField, TextField } from '../../components/Field';
@@ -19,7 +19,7 @@ import { useI18n } from '../../i18n';
 import { isEmail } from '../../lib/email';
 import { ltr } from '../../lib/bidi';
 import { whatsAppUrl } from '../../lib/whatsapp';
-import { useVerification } from './useVerification';
+import { sendFirstCode, useVerification } from './useVerification';
 
 type Step = { name: 'email' } | { name: 'code'; email: string } | { name: 'list'; bookings: FoundBooking[] };
 
@@ -32,24 +32,30 @@ export function FindPage({ profile }: { profile: PublicProfile }): JSX.Element {
   const help = step.name === 'list' ? <MessageButton url={message} name={profile.firstName} variant="secondary" /> : undefined;
   return (
     <Screen top={<TopBar back={slugRoute(profile.slug)} backLabel={t('bk11.page', { name: profile.displayName })} />} help={help}>
-      {step.name === 'email' ? <EmailStep onSend={(email) => { setStep({ name: 'code', email }); }} /> : null}
+      {step.name === 'email' ? <EmailStep slug={profile.slug} onSend={(email) => { setStep({ name: 'code', email }); }} /> : null}
       {step.name === 'code' ? <CodeStep profile={profile} email={step.email} onFound={(bookings) => { setStep({ name: 'list', bookings }); }} /> : null}
       {step.name === 'list' ? <ListStep profile={profile} bookings={step.bookings} /> : null}
     </Screen>
   );
 }
 
-function EmailStep({ onSend }: { onSend: (email: string) => void }): JSX.Element {
-  const { t } = useI18n();
+function EmailStep({ slug, onSend }: { slug: string; onSend: (email: string) => void }): JSX.Element {
+  const { t, locale } = useI18n();
   const [input, setInput] = useState('');
   const [error, setError] = useState<string | undefined>();
+  // WEB-2: "Send code" sends it and stays busy until the code step opens with the answer.
+  const [sending, setSending] = useState(false);
   const send = (): void => {
+    if (sending) return;
     const email = input.trim();
     if (!isEmail(email)) {
       setError(t('bk5.err.email'));
       return;
     }
-    onSend(email);
+    setSending(true);
+    void sendFirstCode({ email, slug, locale, purpose: 'find' }).then(() => {
+      onSend(email);
+    });
   };
   return (
     <>
@@ -63,7 +69,7 @@ function EmailStep({ onSend }: { onSend: (email: string) => void }): JSX.Element
           <Icon name="lock" />
           <span>{t('bk11.note')}</span>
         </p>
-        <Button type="submit" testId="send-code">
+        <Button busy={sending} type="submit" testId="send-code">
           {t('bk11.send')}
         </Button>
       </form>
@@ -107,12 +113,12 @@ function CodeStep({ profile, email, onFound }: { profile: PublicProfile; email: 
         {verification.seconds > 0 ? (
           <p class="meta" role="timer">{t('bk6.resendIn', { time: ltr(format.countdown(verification.seconds)) })}</p>
         ) : (
-          <Button variant="tertiary" inline onClick={verification.send}>
+          <Button variant="tertiary" inline busy={verification.status === 'sending'} onClick={verification.send} testId="resend">
             {t('bk6.resend')}
           </Button>
         )}
-        {verification.status === 'failed' && codeError === undefined ? <ErrorNotice error={verification.error} /> : null}
-        <ErrorNotice error={failure} />
+        {/* D125: one error at a time; the newest (the search) before the code's. */}
+        <ErrorNotice error={failure ?? (verification.status === 'failed' && codeError === undefined ? verification.error : null)} />
         <Button busy={busy || verification.confirming} disabled={code.length !== 6} type="submit" testId="find">
           {t('bk11.find')}
         </Button>
@@ -161,9 +167,9 @@ function ListStep({ profile, bookings }: { profile: PublicProfile; bookings: Fou
       {bookings.length > 0 ? <p class="well well-icon"><Icon name="link" /><span>{t('bk11.keepLink')}</span></p> : null}
       {/* WEB-19: nothing found is a way to book, not a dead end. */}
       {bookings.length === 0 && profile.booking.acceptingBookings && profile.services.length > 0 ? (
-        <Link to={slugRoute(profile.slug, 'service')} class="btn btn-primary" testId="find-book">
+        <LinkButton to={slugRoute(profile.slug, 'service')} testId="find-book">
           {t('bk1.book')}
-        </Link>
+        </LinkButton>
       ) : null}
       <p class="foot-note">{t('bk11.notExpected', { name: profile.firstName })}</p>
       <LinkBack profile={profile} />
@@ -174,8 +180,8 @@ function ListStep({ profile, bookings }: { profile: PublicProfile; bookings: Fou
 function LinkBack({ profile }: { profile: PublicProfile }): JSX.Element {
   const { t } = useI18n();
   return (
-    <Link to={slugRoute(profile.slug)} class="btn btn-tertiary" testId="back-to-page">
+    <LinkButton to={slugRoute(profile.slug)} variant="tertiary" testId="back-to-page">
       {t('bk11.back', { name: profile.displayName })}
-    </Link>
+    </LinkButton>
   );
 }

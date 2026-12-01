@@ -47,7 +47,7 @@ enum BookingSettingsToast: CaseIterable {
             LocalizedStringResource("toast.clientWhatsApp.hidden", defaultValue: "Number hidden from your page")
         case .whatsAppNotSaved:
             LocalizedStringResource("toast.clientWhatsApp.notSaved", defaultValue: "Couldn't save the number")
-        case .addressSaved: LocalizedStringResource("toast.shareLink.addressSaved", defaultValue: "Address saved")
+        case .addressSaved: LocalizedStringResource("toast.shareLink.addressSaved", defaultValue: "Link saved")
         }
     }
 }

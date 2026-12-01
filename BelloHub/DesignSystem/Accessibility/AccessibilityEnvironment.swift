@@ -41,6 +41,11 @@ extension EnvironmentValues {
         return MainActor.assumeIsolated { UIAccessibility.prefersCrossFadeTransitions }
     }
 
+    /// Reduce Transparency: the glass button levels turn into opaque fills (`BelloButtonStyle.SolidStyle`).
+    var reducesTransparency: Bool {
+        accessibilityReduceTransparency || accessibilityOverrides.reduceTransparency
+    }
+
     /// Dim Flashing Lights: the capture flash is skipped (`CaptureFlash`); the haptic stays.
     var dimsFlashingLights: Bool {
         accessibilityDimFlashingLights || accessibilityOverrides.dimFlashingLights

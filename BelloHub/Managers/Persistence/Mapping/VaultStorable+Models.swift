@@ -11,7 +11,8 @@ import Foundation
 extension Client: VaultStorable {
     static var kind: VaultKind { .client }
     static var sensitiveKeys: Set<String> {
-        ["importantNote", "allergies", "sensitivities", "preferences", "recurringRequests", "stopReason"]
+        ["importantNote", "allergies", "sensitivities", "preferences", "recurringRequests", "stopReason",
+         "fieldEntries"]
     }
 
     var index: VaultIndex {
@@ -21,7 +22,7 @@ extension Client: VaultStorable {
 
 extension Appointment: VaultStorable {
     static var kind: VaultKind { .appointment }
-    static var sensitiveKeys: Set<String> { ["privateNote", "cancellationReason"] }
+    static var sensitiveKeys: Set<String> { ["privateNote", "cancellationReason", "atClientHome"] }
 
     var index: VaultIndex {
         VaultIndex(ownerID: clientID, secondaryID: serviceID, dateA: startsAt, dateB: endsAt,
@@ -83,6 +84,14 @@ extension Photo: VaultStorable {
 
     var index: VaultIndex {
         VaultIndex(ownerID: clientID, secondaryID: recordID, dateA: takenAt, statusRaw: kind.rawValue)
+    }
+}
+
+extension AvatarPhoto: VaultStorable {
+    static var kind: VaultKind { .avatarPhoto }
+
+    var index: VaultIndex {
+        VaultIndex(ownerID: ownerID, dateA: updatedAt)
     }
 }
 

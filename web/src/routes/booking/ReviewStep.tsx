@@ -19,12 +19,14 @@ import { manageRoute, navigate, slugRoute } from '../../app/router';
 import { allowedStep } from '../../app/booking/machine';
 import { dispatchBooking, useBooking } from '../../app/booking/store';
 import { useRecall } from '../../app/booking/recall';
+import { isHomeVisit } from '../../app/booking/where';
 import { Button, ExternalLink, LinkButton } from '../../components/Button';
 import { Icon } from '../../components/Icon';
-import { Notice, Seal } from '../../components/Feedback';
+import { Seal, StatusLine } from '../../components/Feedback';
 import { Footer, ProHeader, Screen, Title, useDocumentTitle } from '../../components/Layout';
 import { MessageButton, NoMessageNumber } from '../../components/MessagePro';
 import { PersonalLink } from '../../components/PersonalLink';
+import { HomeVisitCard } from '../../components/PlaceCard';
 import { useI18n } from '../../i18n';
 import { linkBase } from '../../lib/config';
 import { whatsAppUrl } from '../../lib/whatsapp';
@@ -63,10 +65,10 @@ export function ReviewStep({ profile }: { profile: PublicProfile }): JSX.Element
           <p class="lead" data-testid="blocked-text">{t('bk10.blocked.text', { name: profile.firstName })}</p>
         </div>
         <div class="stack-sm">
-          <button type="button" class="btn btn-secondary" aria-expanded={why ? 'true' : 'false'} aria-controls="why" onClick={() => { setWhy((value) => !value); }} data-testid="why">
+          <Button variant="secondary" expanded={why} controls="why" onClick={() => { setWhy((value) => !value); }} testId="why">
             {t('bk10.why')}
             <Icon name="chevron" />
-          </button>
+          </Button>
           {why ? (
             <div id="why" class="well stack-sm" data-testid="why-text">
               {/* JOURNEY-20: missed appointments are named only when they are the cause (not when she stopped it by hand). */}
@@ -134,10 +136,12 @@ export function ReviewStep({ profile }: { profile: PublicProfile }): JSX.Element
           <p class="meta tn">{`${format.longDate(result.startsAt)} · ${format.time(result.startsAt)}`}</p>
         </section>
 
+        {isHomeVisit(result) ? <HomeVisitCard professional={profile} /> : null}
+
         {result.requestExpiresAt === undefined ? null : (
-          <Notice kind="quiet" icon="clock" testId="request-expires">
+          <StatusLine icon="clock" testId="request-expires">
             {t('bk10.wa.expires', { name: profile.firstName, date: format.longDate(result.requestExpiresAt), time: format.time(result.requestExpiresAt) })}
-          </Notice>
+          </StatusLine>
         )}
 
         <Button variant="tertiary" onClick={backToPage} testId="back-to-page">
@@ -168,9 +172,12 @@ export function ReviewStep({ profile }: { profile: PublicProfile }): JSX.Element
         </section>
       )}
 
-      <Notice kind="info" icon="check" live="polite" title={t('bk10.sent')} testId="request-sent">
+      {/* D116: the server's answer says it is a home visit (on a home-visits-only page the draft never chose it). */}
+      {result.status === 'pendingApproval' && isHomeVisit(result) ? <HomeVisitCard professional={profile} /> : null}
+
+      <StatusLine tone="success" icon="check" live="polite" title={t('bk10.sent')} testId="request-sent">
         {t('bk10.sentText', { name: profile.firstName })}
-      </Notice>
+      </StatusLine>
 
       {/* WEB-08: the request's own link is there now, not only in the e-mail that comes with her answer. */}
       {result.status !== 'pendingApproval' ? null : (
@@ -185,9 +192,9 @@ export function ReviewStep({ profile }: { profile: PublicProfile }): JSX.Element
 
       {/* CROSS-SYSTEM-12: a verified request is released too when she does not answer in time. */}
       {result.status !== 'pendingApproval' || result.requestExpiresAt === undefined ? null : (
-        <Notice kind="quiet" icon="clock" testId="request-expires">
+        <StatusLine icon="clock" testId="request-expires">
           {t('bk10.wa.expires', { name: profile.firstName, date: format.longDate(result.requestExpiresAt), time: format.time(result.requestExpiresAt) })}
-        </Notice>
+        </StatusLine>
       )}
 
       <Button variant="secondary" onClick={backToPage} testId="back-to-page">

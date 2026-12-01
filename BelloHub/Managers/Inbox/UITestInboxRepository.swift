@@ -17,6 +17,7 @@ import UIKit
 /// one made without the e-mail code ("Confirm on WhatsApp", verify-fallback). `-uiInbox linkVisit` serves only Bianca's
 /// confirmed booking; `-uiInbox clientOnTheWeb` also moves and then cancels it on the server each time the app leaves
 /// the foreground, as the client did on her manage page while the owner was away (fix-booking-status).
+/// `-uiInbox homeVisit` serves only Bianca's booking, as a home visit (D116).
 /// `-uiInbox refusesMove` serves Bianca's booking and refuses every move of it as a time already taken
 /// (CALENDAR-APPOINTMENTS-07). `-uiInbox mailbox` adds a check-in, a deletion request and an unmatched form
 /// (flow-mailbox); `-uiInbox mailboxRefusesDeletion` is the same, and refuses the first client-data deletion for good
@@ -31,6 +32,8 @@ actor UITestInboxRepository: InboxRepository {
         case linkVisit
         case clientOnTheWeb
         case refusesMove
+        /// Only Bianca's booking, a home visit (D116).
+        case homeVisit
         /// `fixtures` plus what clients sent (flow-mailbox): Helena's check-in reporting a reaction, Camila's request
         /// to delete her data and a health form no booking on the phone matches.
         case mailbox
@@ -38,7 +41,7 @@ actor UITestInboxRepository: InboxRepository {
         case mailboxRefusesDeletion
 
         /// Only Bianca's booking: Home's next visit is hers, nothing else arrives.
-        var isLinkVisitOnly: Bool { [.linkVisit, .clientOnTheWeb, .refusesMove].contains(self) }
+        var isLinkVisitOnly: Bool { [.linkVisit, .clientOnTheWeb, .refusesMove, .homeVisit].contains(self) }
         /// What clients sent (flow-mailbox) is served.
         var servesMailbox: Bool { [.mailbox, .mailboxRefusesDeletion].contains(self) }
     }
@@ -68,7 +71,9 @@ actor UITestInboxRepository: InboxRepository {
         self.publicKey = publicKey
         self.now = now
         if scenario.isLinkVisitOnly {
-            bookings = [UITestInboxFixtures.linkVisit(now: now)]
+            var visit = UITestInboxFixtures.linkVisit(now: now)
+            visit.atClientHome = scenario == .homeVisit
+            bookings = [visit]
             requests = []
             waitlist = []
         } else {

@@ -22,6 +22,9 @@ extension InMemoryClientRecordRepository {
         checkinsByID = [:]
         photosByID = [:]
         photoDataByID = [:]
+        avatarPhotosByOwner = [:]
+        avatarDataByOwner = [:]
+        avatarOriginalsByOwner = [:]
         healthFormsByID = [:]
         consentsByID = [:]
         plansByID = [:]
@@ -31,7 +34,9 @@ extension InMemoryClientRecordRepository {
         storedTemplate = nil
         healthFormTemplatesByVersion = [:]
         patchTestsByID = [:]
+        customFormsByID = [:]
         bookingSetupMemory = BookingSetupMemory()
+        formLinkMemory = FormLinkMemory()
         changes.notify()
     }
 }

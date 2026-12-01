@@ -4,7 +4,9 @@
 import { acknowledgeMailboxItem } from '../owner/acknowledgeMailboxItem.js';
 import { cancelBookingByOwner } from '../owner/cancelBookingByOwner.js';
 import { claimSlug } from '../owner/claimSlug.js';
+import { cancelFormLink } from '../owner/cancelFormLink.js';
 import { closeBookingByOwner } from '../owner/closeBookingByOwner.js';
+import { createFormLink } from '../owner/createFormLink.js';
 import { deleteAccount } from '../owner/deleteAccount.js';
 import { previewAccountDeletion } from '../owner/previewAccountDeletion.js';
 import { deleteClientServerData } from '../owner/deleteClientServerData.js';
@@ -40,6 +42,7 @@ import { findBookings } from '../public/findBookings.js';
 import { checkBookingGate } from '../public/checkBookingGate.js';
 import { forgetDevice } from '../public/forgetDevice.js';
 import { getFormContext } from '../public/getFormContext.js';
+import { getFormLinkContext } from '../public/getFormLinkContext.js';
 import { getHold } from '../public/getHold.js';
 import { getPortal } from '../public/getPortal.js';
 import { getPublicPage } from '../public/getPublicPage.js';
@@ -62,11 +65,11 @@ export const USE_CASES: readonly AnyUseCase[] = [
   // public and token (the web booking app)
   getPublicPage, getSlots, holdSlot, getHold, sendEmailCode, verifyEmailCode, createBooking, findBookings, joinWaitlist,
   getBooking, confirmPresence, reportLate, cancelBooking, rescheduleBooking, requestReschedule, rebook,
-  getFormContext, submitSealed, getPortal, forgetDevice, checkBookingGate,
+  getFormContext, getFormLinkContext, submitSealed, getPortal, forgetDevice, checkBookingGate,
   // owner (the iPhone app)
   ensureAccount, reserveRegistration, reserveRegistrations, syncPlan, isSlugAvailable, claimSlug, publishProfile,
   publishAvailability, updateInboxKey, respondBookingRequest, respondRescheduleRequest, cancelBookingByOwner,
-  moveBookingByOwner, restoreBookingByOwner, updateBookingByOwner, closeBookingByOwner, markClientConfirmed, suggestBookingTime, mintManageLink, registerManualBooking, offerWaitlistSlot, removeWaitlistEntry, markNoShow,
+  moveBookingByOwner, restoreBookingByOwner, updateBookingByOwner, closeBookingByOwner, markClientConfirmed, suggestBookingTime, mintManageLink, createFormLink, cancelFormLink, registerManualBooking, offerWaitlistSlot, removeWaitlistEntry, markNoShow,
   setOnlineBookingStopped, setHoldNewClients, publishPortal,
   getMailboxItem, acknowledgeMailboxItem, registerDevice, unregisterDevice, setNotificationPrefs, deleteClientServerData,
   previewAccountDeletion, deleteAccount

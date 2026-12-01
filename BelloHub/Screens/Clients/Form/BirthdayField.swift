@@ -13,48 +13,32 @@ struct BirthdayField: View {
     let problem: BirthdayInput.Problem?
     let currentYear: Int
     @Environment(\.locale) private var locale
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            HStack {
-                Text("clientForm.birthday")
-                    .font(Typography.metaStrong)
-                    .foregroundStyle(Palette.ink2)
-                    .accessibilityAddTraits(.isHeader)
-                Spacer(minLength: Spacing.sm)
+            // The label and Clear share the line only while both fit whole (ROW-1).
+            FieldHeader("clientForm.birthday") {
                 if !birthday.isEmpty {
-                    // The frame and the shape are on the label: outside it they drew space that did not answer
-                    // (F2-05, a 38 x 19 pt target).
-                    Button { birthday = BirthdayInput() } label: {
-                        Text("clientForm.birthday.clear")
-                            .font(Typography.metaStrong)
-                            .foregroundStyle(Palette.roseText)
-                            .frame(minWidth: Spacing.touchTarget, minHeight: Spacing.touchTarget)
-                            .contentShape(Rectangle())
-                    }
-                    .accessibilityIdentifier("clientEdit.birthdayClearButton")
+                    // The link level puts the 44 pt frame and the tap shape on the label: outside it they drew space
+                    // that did not answer (F2-05, a 38 x 19 pt target).
+                    Button { birthday = BirthdayInput() } label: { Text("clientForm.birthday.clear") }
+                        .buttonStyle(.belloLink)
+                        .accessibilityIdentifier("clientEdit.birthdayClearButton")
                 }
             }
-            let layout = dynamicTypeSize.isAccessibilitySize
-                ? AnyLayout(VStackLayout(alignment: .leading, spacing: Spacing.sm))
-                : AnyLayout(HStackLayout(spacing: Spacing.sm))
-            layout {
-                menu(placeholder: "clientForm.birthday.day", selection: $birthday.day, options: Array(1...31)) {
-                    Text(verbatim: $0.formatted(.number.locale(locale)))
+            // Side by side while the day and the year keep their width and the month name fits whole between them;
+            // otherwise one under the other (ROW-1). Equal thirds broke "Septiembre" inside its menu.
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: Spacing.sm) {
+                    dayMenu.fixedSize(horizontal: true, vertical: false)
+                    monthMenu
+                    yearMenu.fixedSize(horizontal: true, vertical: false)
                 }
-                .accessibilityIdentifier("clientEdit.birthdayDay")
-                menu(placeholder: "clientForm.birthday.month", selection: $birthday.month, options: Array(1...12)) {
-                    Text(verbatim: monthName($0))
+                VStack(alignment: .leading, spacing: Spacing.sm) {
+                    dayMenu
+                    monthMenu
+                    yearMenu
                 }
-                .accessibilityIdentifier("clientEdit.birthdayMonth")
-                menu(
-                    placeholder: "clientForm.birthday.year", selection: $birthday.year,
-                    options: BirthdayInput.yearOptions(currentYear: currentYear)
-                ) {
-                    Text(verbatim: String($0))
-                }
-                .accessibilityIdentifier("clientEdit.birthdayYear")
             }
             if let problem {
                 Text(message(for: problem))
@@ -64,6 +48,30 @@ struct BirthdayField: View {
                     .accessibilityIdentifier("clientEdit.birthdayError")
             }
         }
+    }
+
+    private var dayMenu: some View {
+        menu(placeholder: "clientForm.birthday.day", selection: $birthday.day, options: Array(1...31)) {
+            Text(verbatim: $0.formatted(.number.locale(locale)))
+        }
+        .accessibilityIdentifier("clientEdit.birthdayDay")
+    }
+
+    private var monthMenu: some View {
+        menu(placeholder: "clientForm.birthday.month", selection: $birthday.month, options: Array(1...12)) {
+            Text(verbatim: monthName($0))
+        }
+        .accessibilityIdentifier("clientEdit.birthdayMonth")
+    }
+
+    private var yearMenu: some View {
+        menu(
+            placeholder: "clientForm.birthday.year", selection: $birthday.year,
+            options: BirthdayInput.yearOptions(currentYear: currentYear)
+        ) {
+            Text(verbatim: String($0))
+        }
+        .accessibilityIdentifier("clientEdit.birthdayYear")
     }
 
     /// One menu in the look of a field. Choosing "none" empties just that piece.
@@ -89,7 +97,7 @@ struct BirthdayField: View {
             .padding(.horizontal, Spacing.md)
             .frame(maxWidth: .infinity, minHeight: 52)
             .background(Palette.sunken, in: shape)
-            .overlay { shape.strokeBorder(problem == nil ? Palette.fieldBorder : Palette.coralText, lineWidth: 1.5) }
+            .fieldBorder(focused: false, error: problem != nil, in: shape)
         }
         .accessibilityLabel(placeholder)
         .accessibilityValue(selection.wrappedValue.map { label($0) } ?? Text(placeholder))

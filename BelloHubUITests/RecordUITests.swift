@@ -20,16 +20,21 @@ final class RecordUITests: XCTestCase {
 
         XCTAssertTrue(app.element("recordHistory.overview").waitToExist(timeout: 30))
         XCTAssertTrue(app.element("recordHistory.lockNotice").exists)
-        XCTAssertTrue(app.element("recordHistory.record.\(locked)").exists)
         XCTAssertTrue(app.element("recordHistory.incidents").exists)
+        // The lazy list builds a row only once it scrolls near the screen.
+        XCTAssertTrue(app.scrollUntilExists(app.element("recordHistory.record.\(locked)")))
         // The correction sheet: the original stays; a new text without a reason is refused.
         app.tapRow("recordHistory.change.\(locked)", expecting: "recordHistory.correction.form")
-        XCTAssertTrue(app.element("recordHistory.correction.reasonField").exists)
+        XCTAssertTrue(app.element("changeConfirm.reason").exists)
         app.typeIntoNote(" Cheeks calmer the next day.", identifier: "recordHistory.correction.newValueField")
         app.tapButton("recordHistory.correction.saveButton")
         XCTAssertTrue(app.element("recordHistory.correction.problem").waitToExist(timeout: 5))
 
-        app.typeIntoNote("Forgot the follow-up call", identifier: "recordHistory.correction.reasonField")
+        // A quick reason fills the reason (the prototype's chips, under the field: scrolled above the Save bar first).
+        let quickReason = app.buttons["changeConfirm.reason.1"].firstMatch
+        app.scrollAboveBottomBar(quickReason)
+        quickReason.tap()
+        XCTAssertTrue(quickReason.isSelected, "the quick reason did not fill the reason")
         app.tapButton("recordHistory.correction.saveButton")
         XCTAssertTrue(app.element("recordHistory.correction.form").waitToVanish(timeout: 10))
 
@@ -47,7 +52,7 @@ final class RecordUITests: XCTestCase {
         // Nothing is chosen for her (CLI-05): the save waits for a symptom and a severity.
         XCTAssertFalse(app.buttons["incident.saveButton"].isEnabled, "an incident with nothing chosen was savable")
         app.selectChip("incident.symptom.swelling")
-        app.selectChip("incident.severity.moderate")
+        app.selectSegment(1, in: "incident.severityPicker") // moderate
         app.tapButton("incident.saveButton")
 
         XCTAssertTrue(app.element("incident.saved").waitToExist(timeout: 10))
@@ -71,9 +76,12 @@ final class RecordUITests: XCTestCase {
         app.tapButton("incidentDetail.editButton")
         XCTAssertTrue(app.element("incidentDetail.editForm").waitToExist(timeout: 5))
         app.typeIntoNote(" on the left cheek", identifier: "incidentDetail.edit.whatField")
+        app.selectSegment(2, in: "incidentDetail.edit.severityPicker") // severe
         app.tapButton("incidentDetail.edit.saveButton")
         XCTAssertTrue(app.element("incidentDetail.what").waitToExist(timeout: 10))
         XCTAssertTrue(app.element("incidentDetail.what").label.contains("left cheek"))
+        let header = app.element("incidentDetail.header")
+        XCTAssertTrue(header.label.contains("Severe"), "the new severity was not kept: \(header.label)")
         XCTAssertTrue(app.keyboards.firstMatch.waitToVanish(timeout: 5), "the keyboard stays after Save")
         let toggle = app.switches["incidentDetail.followUpToggle"]
         XCTAssertEqual(toggle.value as? String, "1")
@@ -88,18 +96,6 @@ final class RecordUITests: XCTestCase {
         XCTAssertFalse(followedUp.label.contains("To follow up"), followedUp.label)
     }
 
-    /// D62-6: "Send health form" from the record; with no visit from the booking page there is no link of the
-    /// client's own, and the sheet says so and what to do instead (it never sends the booking page).
-    func testSendHealthFormSaysWhenThereIsNoLink() {
-        let app = XCUIApplication.launchedOnSeededProfile()
-
-        app.chooseRecordMenuItem("clientRecord.menu.sendHealthForm", expecting: "clientMessage.form")
-        XCTAssertTrue(app.element("clientMessage.healthForm.noLink").waitToExist(timeout: 15))
-        XCTAssertFalse(app.buttons["clientMessage.openButton"].exists, "nothing to send without the client's link")
-        app.tapButton("clientMessage.closeButton")
-        XCTAssertTrue(app.element("clientMessage.form").waitToVanish(timeout: 5))
-    }
-
     func testExportBuildsAClientCopyWithoutPrivateNotes() {
         let app = XCUIApplication.launchedOnSeededProfile()
 
@@ -110,13 +106,12 @@ final class RecordUITests: XCTestCase {
         XCTAssertTrue(notes.waitToExist(timeout: 5))
         XCTAssertFalse(notes.isEnabled)
         XCTAssertEqual(notes.value as? String, "0")
-        let audience = app.segmentedControls["exportRecord.audience"]
-        XCTAssertTrue(audience.waitToExist(timeout: 5))
-        audience.buttons.element(boundBy: 1).tap()
+        app.chooseSegment("exportRecord.audience", index: 1)
         XCTAssertTrue(notes.isEnabled)
-        audience.buttons.element(boundBy: 0).tap()
+        app.chooseSegment("exportRecord.audience", index: 0)
         XCTAssertFalse(notes.isEnabled)
         XCTAssertEqual(notes.value as? String, "0")
+        app.selectSegment(1, in: "exportRecord.periodPicker") // the last 12 months
 
         app.tapButton("exportRecord.exportButton")
         XCTAssertTrue(app.element("exportRecord.ready").waitToExist(timeout: 20))

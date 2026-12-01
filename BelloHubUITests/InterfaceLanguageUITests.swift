@@ -11,7 +11,8 @@ import XCTest
 @MainActor
 final class InterfaceLanguageUITests: XCTestCase {
     private struct Expected {
-        let menuItem: String
+        /// The row of the pushed app-language list (D108), by its localization code.
+        let localization: String
         let appLanguageSection: String
         let screenTitle: String
         let locked: String
@@ -24,21 +25,21 @@ final class InterfaceLanguageUITests: XCTestCase {
 
     func testBrazilianPortugueseAppliesEverywhere() {
         check(Expected(
-            menuItem: "Português (Brasil)", appLanguageSection: "Idioma do app", screenTitle: "Idioma e região",
+            localization: "pt-BR", appLanguageSection: "Idioma do app", screenTitle: "Idioma e região",
             locked: "O Bello Hub está bloqueado", firstTab: "Início"
         ))
     }
 
     func testEuropeanPortugueseAppliesEverywhere() {
         check(Expected(
-            menuItem: "Português (Portugal)", appLanguageSection: "Idioma da app", screenTitle: "Idioma e região",
+            localization: "pt-PT", appLanguageSection: "Idioma da app", screenTitle: "Idioma e região",
             locked: "O Bello Hub está bloqueado", firstTab: "Início"
         ))
     }
 
     func testGermanAppliesEverywhere() {
         check(Expected(
-            menuItem: "Deutsch", appLanguageSection: "Sprache der App", screenTitle: "Sprache und Region",
+            localization: "de", appLanguageSection: "Sprache der App", screenTitle: "Sprache und Region",
             locked: "Bello Hub ist gesperrt", firstTab: "Start"
         ))
     }
@@ -55,10 +56,10 @@ final class InterfaceLanguageUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["App language"].waitToExist(timeout: 5), file: file, line: line)
 
         // The screen that is open follows at once.
-        app.buttons["languageRegion.appLanguageMenu"].firstMatch.tap()
-        let item = app.buttons[expected.menuItem].firstMatch
-        XCTAssertTrue(item.waitToExist(timeout: 5), "no menu item \(expected.menuItem)", file: file, line: line)
-        item.tap()
+        app.choose(
+            "languageRegion.appLanguage.\(expected.localization)", from: "languageRegion.appLanguageMenu",
+            file: file, line: line
+        )
         XCTAssertTrue(app.staticTexts[expected.appLanguageSection].waitToExist(timeout: 5), file: file, line: line)
         XCTAssertTrue(app.staticTexts[expected.screenTitle].exists || app.navigationBars[expected.screenTitle].exists,
                       "title not in the new language", file: file, line: line)

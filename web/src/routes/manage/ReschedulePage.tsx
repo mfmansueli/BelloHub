@@ -15,7 +15,7 @@ import { groupByDay } from '../../app/booking/slotDays';
 import { Button, LinkButton } from '../../components/Button';
 import { FreeDaysCalendar } from '../../components/FreeDaysCalendar';
 import { SlotChoices } from '../../components/SlotChoices';
-import { ErrorNotice, Notice, Seal } from '../../components/Feedback';
+import { ErrorNotice, Seal, StatusLine } from '../../components/Feedback';
 import { TextField } from '../../components/Field';
 import { Icon } from '../../components/Icon';
 import { Footer, Screen, Title, TopBar, useDocumentTitle } from '../../components/Layout';
@@ -208,7 +208,7 @@ export function ReschedulePage({ token, booking }: { token: string; booking: Boo
             {load.status === 'loading' ? (
               <div class="skeleton skeleton-block" aria-busy="true" />
             ) : (
-              <SlotChoices key={day ?? ''} slots={slots} more={moreSlots} selected={pick} formatter={format} onSelect={setPick} label={t('cl9.time')} />
+              <SlotChoices key={day ?? ''} slots={slots} more={moreSlots} selected={pick} formatter={format} onSelect={(slot) => { if (!busy) setPick(slot); }} label={t('cl9.time')} />
             )}
           </div>
         </>
@@ -216,10 +216,10 @@ export function ReschedulePage({ token, booking }: { token: string; booking: Boo
 
       {mode === 'request' ? <TextField label={t('cl9.note', { name: pro.firstName })} optional value={note} onInput={setNote} placeholder={t('cl9.notePlaceholder')} sensitive testId="note" /> : null}
 
-      <Notice kind="quiet" icon="info">
+      <StatusLine icon="info">
         {mode === 'request' ? t('cl9.hold.ask', { name: pro.firstName }) : t('cl9.hold.self')}
         {left === null ? '' : ` ${t('cl9.changeOf', { current: booking.rescheduleCount + 1, max: booking.policy.maxReschedules ?? 0 })}`}
-      </Notice>
+      </StatusLine>
       <ErrorNotice error={failure} />
     </Screen>
   );

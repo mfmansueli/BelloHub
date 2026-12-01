@@ -62,6 +62,7 @@ struct ToastGlyph: View {
                 .trim(from: 0, to: checkDrawn)
                 .stroke(ToastPalette.glyph, style: checkStroke)
                 .frame(width: size * 0.7, height: size * 0.7)
+                .environment(\.layoutDirection, .leftToRight)
         case .sent:
             Image(icon: .send)
                 .scaledIconFont(size * 0.46, weight: .semibold)

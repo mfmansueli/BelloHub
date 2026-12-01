@@ -39,10 +39,11 @@ struct MoreView: View {
         }
         .background(Palette.bg)
         .navigationTitle(Text("main.tab.more"))
+        .toolbarTitleDisplayMode(.inlineLarge)
         // Her booking page and hours show under their rows; a failed read leaves the rows without a subtitle.
         .task { try? await bookingSetup.load(timeZoneID: profile.profile?.timeZoneID ?? TimeZone.current.identifier) }
         .task { await registration?.refreshUsage() }
-        .sheet(isPresented: $showsImport) {
+        .belloSheet(isPresented: $showsImport) {
             ImportClientsView(
                 businessRegionCode: profile.profile?.regionCode, clientTerm: profile.clientTerm,
                 onViewClients: {
@@ -55,27 +56,41 @@ struct MoreView: View {
 
     // MARK: - Sections
 
-    /// Opens her account (7.1).
+    /// Her photo is the circle itself (`EditablePhotoAvatar`, as in Quick access); the rest of the card opens her
+    /// account (7.1). While iCloud is full, the same line as in Quick access opens Privacy and security (HOME-2).
     private var profileCard: some View {
-        NavigationLink(value: MoreRoute.account) {
-            HeroCard {
+        HeroCard {
+            VStack(alignment: .leading, spacing: Spacing.row) {
                 HStack(spacing: Spacing.md) {
-                    Avatar(name: name, id: profile.profile?.id.uuidString ?? name, size: 64)
-                    VStack(alignment: .leading, spacing: Spacing.xxs) {
-                        Text(verbatim: name).font(Typography.subtitle).foregroundStyle(HeroPalette.ink)
-                        if !subtitle.isEmpty {
-                            Text(spoken: subtitle, locale: locale).font(Typography.meta)
-                                .foregroundStyle(HeroPalette.ink2)
-                        }
-                        Text("more.profileCard.open").font(Typography.metaStrong).foregroundStyle(HeroPalette.ink2)
-                    }
-                    Spacer(minLength: 0)
-                    Image(icon: .forward)
-                        .iconFont(14, weight: .semibold)
-                        .foregroundStyle(HeroPalette.ink2)
-                        .accessibilityHidden(true)
+                    EditablePhotoAvatar(
+                        name: name, ownerID: profile.profile?.id, size: 64, identifier: "more.profileCard.photo",
+                        prefersFrontCamera: true
+                    )
+                    profileLink
                 }
+                ICloudFullLine(identifier: "more.profileCard.iCloudFull") { navigation.openMore([.privacy]) }
             }
+        }
+    }
+
+    private var profileLink: some View {
+        NavigationLink(value: MoreRoute.account) {
+            HStack(spacing: Spacing.md) {
+                VStack(alignment: .leading, spacing: Spacing.xxs) {
+                    Text(verbatim: name).font(Typography.subtitle).foregroundStyle(HeroPalette.ink)
+                    if !subtitle.isEmpty {
+                        Text(spoken: subtitle, locale: locale).font(Typography.meta)
+                            .foregroundStyle(HeroPalette.ink2)
+                    }
+                    Text("more.profileCard.open").font(Typography.metaStrong).foregroundStyle(HeroPalette.ink2)
+                }
+                Spacer(minLength: 0)
+                Image(icon: .forward)
+                    .iconFont(14, weight: .semibold)
+                    .foregroundStyle(HeroPalette.ink2)
+                    .accessibilityHidden(true)
+            }
+            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .combine)
@@ -90,22 +105,22 @@ struct MoreView: View {
             sectionHeader(Text("more.section.preferences"))
             ListCard(dividerInset: 72) {
                 link(.plan, identifier: "more.planRow") {
-                    MoreRow(
+                    SettingsRow(
                         icon: .star, tint: .rose, title: Text("more.row.plan"), subtitle: planSubtitle,
                         showsChevron: true
                     )
                 }
                 link(.notifications, identifier: "more.notificationsRow") {
-                    MoreRow(icon: .bell, tint: .peach, title: Text("more.row.notifications"), showsChevron: true)
+                    SettingsRow(icon: .bell, tint: .peach, title: Text("more.row.notifications"), showsChevron: true)
                 }
                 link(.integrations, identifier: "more.integrationsRow") {
-                    MoreRow(icon: .link, tint: .sage, title: Text("more.row.integrations"), showsChevron: true)
+                    SettingsRow(icon: .link, tint: .sage, title: Text("more.row.integrations"), showsChevron: true)
                 }
                 link(.privacy, identifier: "more.privacyRow") {
-                    MoreRow(icon: .shield, tint: .sage, title: Text("more.row.privacy"), showsChevron: true)
+                    SettingsRow(icon: .shield, tint: .sage, title: Text("more.row.privacy"), showsChevron: true)
                 }
                 link(.help, identifier: "more.helpRow") {
-                    MoreRow(icon: .help, tint: .neutral, title: Text("more.row.help"), showsChevron: true)
+                    SettingsRow(icon: .help, tint: .neutral, title: Text("more.row.help"), showsChevron: true)
                 }
             }
         }
@@ -118,25 +133,25 @@ struct MoreView: View {
             sectionHeader(Text("more.section.business"))
             ListCard(dividerInset: 72) {
                 link(.services, identifier: "more.servicesRow") {
-                    MoreRow(icon: .scissors, tint: .rose, title: Text("more.row.services"), showsChevron: true)
+                    SettingsRow(icon: .scissors, tint: .rose, title: Text("more.row.services"), showsChevron: true)
                 }
                 link(.products, identifier: "more.productsRow") {
-                    MoreRow(icon: .box, tint: .peach, title: Text("more.row.products"), showsChevron: true)
+                    SettingsRow(icon: .box, tint: .peach, title: Text("more.row.products"), showsChevron: true)
                 }
                 link(.bookingPage, identifier: "more.bookingPageRow") {
-                    MoreRow(
+                    SettingsRow(
                         icon: .globe, tint: .sage, title: Text("more.row.bookingPage"),
                         subtitle: bookingPageSubtitle, showsChevron: true
                     )
                 }
                 link(.availability, identifier: "more.availabilityRow") {
-                    MoreRow(
+                    SettingsRow(
                         icon: .clock, tint: .sage, title: Text("more.row.availability"),
                         subtitle: availabilitySubtitle, showsChevron: true
                     )
                 }
                 link(.credentials, identifier: "more.credentialsRow") {
-                    MoreRow(icon: .star, tint: .rose, title: Text("more.row.credentials"), showsChevron: true)
+                    SettingsRow(icon: .star, tint: .rose, title: Text("more.row.credentials"), showsChevron: true)
                 }
             }
         }
@@ -148,7 +163,7 @@ struct MoreView: View {
             sectionHeader(Text("more.section.messages"))
             ListCard(dividerInset: 72) {
                 link(.quickReplies, identifier: "more.quickRepliesRow") {
-                    MoreRow(icon: .chat, tint: .sage, title: Text("more.row.quickReplies"), showsChevron: true)
+                    SettingsRow(icon: .chat, tint: .sage, title: Text("more.row.quickReplies"), showsChevron: true)
                 }
             }
         }
@@ -160,34 +175,36 @@ struct MoreView: View {
         VStack(alignment: .leading, spacing: 0) {
             sectionHeader(Text(verbatim: profile.clientTerm.titlePlural(in: locale)))
             ListCard(dividerInset: 72) {
+                // D130: Formulários first (FORMS-A owns its screen), then Ficha e atendimento, Respostas salvas,
+                // Etiquetas and Importar clientes, as the approved prototype orders them.
+                link(.formTemplates, identifier: "more.formsRow") {
+                    SettingsRow(
+                        icon: .document, tint: .peach, title: Text("more.row.forms"),
+                        subtitle: Text("forms.moreRow.subtitle"), showsChevron: true
+                    )
+                }
                 link(.recordTemplate, identifier: "more.recordFieldsRow") {
-                    MoreRow(
+                    SettingsRow(
                         icon: .sliders, tint: .sage, title: Text("more.row.recordFields"),
                         subtitle: recordFieldsSubtitle, showsChevron: true
                     )
                 }
-                link(.formTemplates, identifier: "more.formsRow") {
-                    MoreRow(
-                        icon: .document, tint: .peach, title: Text("more.row.forms"),
-                        subtitle: Text("more.row.forms.subtitle"), showsChevron: true
-                    )
-                }
                 link(.personalization, identifier: "more.personalizationRow") {
-                    MoreRow(
-                        icon: .sliders, tint: .peach, title: Text("more.row.personalization"),
+                    SettingsRow(
+                        icon: .list, tint: .peach, title: Text("more.row.personalization"),
                         subtitle: Text("more.row.personalization.subtitle"), showsChevron: true
                     )
                 }
                 link(.tags, identifier: "more.tagsRow") {
-                    MoreRow(
+                    SettingsRow(
                         icon: .tag, tint: .rose, title: Text("more.row.tags"), subtitle: tagsSubtitle,
                         showsChevron: true
                     )
                 }
                 Button { showsImport = true } label: {
-                    MoreRow(
-                        icon: .userPlus, tint: .peach, title: Text("integrations.import"),
-                        subtitle: Text("integrations.import.subtitle"), showsChevron: true
+                    SettingsRow(
+                        icon: .download, tint: .peach, title: Text("more.row.import"),
+                        subtitle: Text("more.row.import.subtitle"), showsChevron: true
                     )
                 }
                 .buttonStyle(.plain)
@@ -201,13 +218,13 @@ struct MoreView: View {
             sectionHeader(Text("more.section.account"))
             ListCard(dividerInset: 72) {
                 link(.account, identifier: "more.accountRow") {
-                    MoreRow(
+                    SettingsRow(
                         icon: .user, tint: .neutral, title: Text("more.row.account"),
                         subtitle: Text("more.row.account.subtitle"), showsChevron: true
                     )
                 }
                 Button { lock.lockNow() } label: {
-                    MoreRow(icon: .lock, tint: .neutral, title: Text("more.lockNow"))
+                    SettingsRow(icon: .lock, tint: .neutral, title: Text("more.lockNow"))
                 }
                 .accessibilityIdentifier("more.lockNowButton")
             }
@@ -216,12 +233,9 @@ struct MoreView: View {
 
     // MARK: - Parts
 
-    /// The same look as `SectionHeader`, for a title that is already a `Text` (the client term is not a catalog key).
+    /// The shared header with More's own spacing (its sections sit in a list with spacing of their own).
     private func sectionHeader(_ title: Text) -> some View {
-        title
-            .font(Typography.section)
-            .foregroundStyle(Palette.ink)
-            .accessibilityAddTraits(.isHeader)
+        SectionHeader(title: title, placement: .inline)
             .padding(.top, Spacing.xs)
             .padding(.bottom, Spacing.row)
     }
@@ -253,10 +267,11 @@ struct MoreView: View {
         ), locale: locale)
     }
 
+    /// "2 campos da ficha · 7 do atendimento" (D130): her client fields and the visit fields in use.
     private var recordFieldsSubtitle: Text? {
         guard let on = summary.fieldsOn else { return nil }
         return Text(spoken: LocalizedStringResource(
-            "more.row.recordFields.count", defaultValue: "\(on) fields on"
+            "more.row.recordFields.split", defaultValue: "\(summary.clientFields) on the record · \(on) at visits"
         ), locale: locale)
     }
 

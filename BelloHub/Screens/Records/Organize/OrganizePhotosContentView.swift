@@ -24,14 +24,13 @@ struct OrganizePhotosContentView: View {
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .confirmationAction) {
-                        Button { dismiss() } label: { Text("common.done") }
+                        Button(role: .confirm) { dismiss() }
                             .accessibilityIdentifier("organizePhotos.done")
                             .keyboardShortcut(.defaultAction)
                     }
                 }
                 .task { await viewModel.loadAsync() }
         }
-        .presentationBackground(Palette.bg)
     }
 
     @ViewBuilder
@@ -42,13 +41,11 @@ struct OrganizePhotosContentView: View {
         } else if viewModel.photos.isEmpty {
             EmptyState(icon: .checkCircle, title: "organizePhotos.done.title", message: "organizePhotos.done.message")
                 .accessibilityIdentifier("organizePhotos.empty")
-                .frame(maxHeight: .infinity)
+                .centeredOnScreen()
         } else {
             ScrollView {
                 VStack(alignment: .leading, spacing: Spacing.md) {
-                    Text("organizePhotos.intro")
-                        .font(Typography.meta)
-                        .foregroundStyle(Palette.ink2)
+                    ScreenIntro("organizePhotos.intro")
                     if let message = viewModel.errorMessage {
                         ErrorNotice(message: message, actionTitle: "recordHistory.error.dismiss",
                                     action: { Task { await viewModel.loadAsync() } })
@@ -64,13 +61,12 @@ struct OrganizePhotosContentView: View {
     }
 
     private func row(_ photo: Photo) -> some View {
-        HStack(spacing: Spacing.row) {
+        // "Place in a visit" under the photo's words, never beside them (ROW-1).
+        ListRowContent(title: Text(photo.kind.title)) {
             RecordThumbnail(photo: photo, size: 64, load: viewModel.thumbnail(for:))
-            VStack(alignment: .leading, spacing: Spacing.xxs) {
-                Text(photo.kind.title).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                Text(verbatim: formatters.shortDate(photo.takenAt)).font(Typography.meta).foregroundStyle(Palette.ink2)
-            }
-            Spacer(minLength: Spacing.sm)
+        } details: {
+            Text(verbatim: formatters.shortDate(photo.takenAt))
+        } badges: {
             Menu {
                 ForEach(viewModel.visits) { visit in
                     Button { viewModel.link(photo, to: visit) } label: {

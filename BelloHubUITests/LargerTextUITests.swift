@@ -76,7 +76,7 @@ final class LargerTextUITests: XCTestCase {
         for locale in Self.locales {
             let app = XCUIApplication.launchedOnAppointments(locale: locale, largestText: true)
             app.tapButton("debugAppointments.upcoming")
-            XCTAssertTrue(app.staticTexts["appointment.clientName"].waitToExist(timeout: 20), "\(locale) visit")
+            XCTAssertTrue(app.buttons["appointment.clientRecordLink"].waitToExist(timeout: 20), "\(locale) visit")
             reachAfterScrolling(app, "appointment.cancelButton", "\(locale) Cancel visit")
             app.terminate()
         }
@@ -91,7 +91,9 @@ final class LargerTextUITests: XCTestCase {
             app.openAlertsTab()
             XCTAssertTrue(app.element("alerts.request.req-ana").waitToExist(timeout: 15), "\(locale) request")
             app.scrollToAndTap(prefix: "alerts.request.req-ana.action")
-            XCTAssertTrue(app.element("bookingRequest.reason").waitToExist(timeout: 8), "\(locale) request open")
+            XCTAssertTrue(
+                app.element("bookingRequest.reason").waitToExist(timeout: 8), "\(locale) request open"
+            )
             reachAfterScrolling(app, "bookingRequest.acceptButton", "\(locale) Accept")
             app.terminate()
         }
@@ -103,7 +105,7 @@ final class LargerTextUITests: XCTestCase {
             let app = XCUIApplication.launchedForUITests(
                 locale: locale, largestText: true, arguments: ["-uiSeed", "onboarded"]
             )
-            app.openMoreRow("more.planRow")
+            app.openSettingsRow("more.planRow")
             XCTAssertTrue(app.buttons["plan.choice.yearly"].waitToExist(timeout: 10), "\(locale) plan")
             reachAfterScrolling(app, "plan.buyButton", "\(locale) Subscribe")
             app.terminate()
@@ -138,8 +140,9 @@ final class LargerTextUITests: XCTestCase {
         let greeting = app.staticTexts["home.greeting"]
         if greeting.waitToExist(timeout: 10) { heights["home.greeting"] = greeting.frame.height }
         app.openAlertsTab()
-        let subtitle = app.element("alerts.subtitle")
-        if subtitle.waitToExist(timeout: 10) { heights["alerts.subtitle"] = subtitle.frame.height }
+        // The Alerts tab has no intro line since COPY-1; its first text (a section title or the empty state) stands in.
+        let alertsText = app.element("alerts.screen").staticTexts.firstMatch
+        if alertsText.waitToExist(timeout: 10) { heights["alerts.firstText"] = alertsText.frame.height }
         app.terminate()
         return heights
     }

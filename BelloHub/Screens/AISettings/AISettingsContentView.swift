@@ -24,7 +24,6 @@ struct AISettingsContentView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.lg) {
-                Text("aiSettings.subtitle").font(Typography.meta).foregroundStyle(Palette.ink2)
                 whereItRuns
                 howItWorks
                 settings
@@ -34,7 +33,7 @@ struct AISettingsContentView: View {
         }
         .background(Palette.bg)
         .navigationTitle(Text("aiSettings.title"))
-        .navigationBarTitleDisplayMode(.large)
+        .navigationBarTitleDisplayMode(.inline)
         .task { await viewModel.loadAsync() }
         .accessibilityIdentifier("aiSettings.screen")
     }
@@ -45,13 +44,11 @@ struct AISettingsContentView: View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
             sectionTitle("aiSettings.where")
             ListCard(dividerInset: Spacing.md) {
-                VStack(alignment: .leading, spacing: Spacing.sm) {
-                    HStack(alignment: .firstTextBaseline) {
-                        Text("aiSettings.device.title").font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                        Spacer(minLength: Spacing.sm)
-                        status
-                    }
-                    Text("aiSettings.device.detail").font(Typography.meta).foregroundStyle(Palette.ink2)
+                // The status under the text, never beside it (ROW-1): "Sprache nicht unterstützt" is long.
+                ListRowContent(title: Text("aiSettings.device.title")) {
+                    Text("aiSettings.device.detail")
+                } badges: {
+                    status
                 }
                 .padding(Spacing.md)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -77,13 +74,11 @@ struct AISettingsContentView: View {
     /// Shown, off and unavailable on purpose (D23): the row tells her what it would be, and that it is not there yet.
     private var cloudRow: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            Toggle(isOn: .constant(false)) {
-                VStack(alignment: .leading, spacing: Spacing.xxs) {
-                    Text("aiSettings.cloud.title").font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                    Text("aiSettings.cloud.detail").font(Typography.meta).foregroundStyle(Palette.ink2)
-                }
-            }
-            .tint(Palette.sage)
+            ToggleRow(
+                title: LocalizedStringResource("aiSettings.cloud.title").resolved(in: locale),
+                subtitle: LocalizedStringResource("aiSettings.cloud.detail").resolved(in: locale),
+                isOn: .constant(false), insetsContent: false
+            )
             .disabled(true)
             Text("aiSettings.cloud.notYet").font(Typography.metaStrong).foregroundStyle(Palette.ink2)
         }
@@ -147,30 +142,20 @@ struct AISettingsContentView: View {
 
     /// On and disabled: D23 makes the check before saving a rule, not a preference.
     private var reviewRow: some View {
-        Toggle(isOn: .constant(viewModel.preferences.reviewRequired)) {
-            VStack(alignment: .leading, spacing: Spacing.xxs) {
-                Text("aiSettings.review.title").font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                Text("aiSettings.review.detail").font(Typography.meta).foregroundStyle(Palette.ink2)
-                Text("aiSettings.review.locked").font(Typography.metaStrong).foregroundStyle(Palette.ink2)
-            }
-        }
-        .tint(Palette.sage)
+        ToggleRow(
+            title: LocalizedStringResource("aiSettings.review.title").resolved(in: locale),
+            subtitle: LocalizedStringResource("aiSettings.review.locked").resolved(in: locale),
+            isOn: .constant(viewModel.preferences.reviewRequired), identifier: "aiSettings.reviewToggle"
+        )
         .disabled(true)
-        .padding(.horizontal, Spacing.md)
-        .padding(.vertical, Spacing.sm)
-        .frame(minHeight: 52)
-        .accessibilityIdentifier("aiSettings.reviewToggle")
     }
 
     private var languageRow: some View {
-        HStack(alignment: .firstTextBaseline, spacing: Spacing.row) {
-            VStack(alignment: .leading, spacing: Spacing.xxs) {
-                Text("aiSettings.language.title").font(Typography.body).foregroundStyle(Palette.ink)
-                Text("aiSettings.language.detail").font(Typography.meta).foregroundStyle(Palette.ink2)
-            }
-            Spacer(minLength: Spacing.sm)
+        // The language under the text (ROW-1): "Deutsch (Deutschland)" beside two lines squeezed both.
+        ListRowContent(title: Text("aiSettings.language.title"), titleFont: Typography.body) {
+            Text("aiSettings.language.detail")
             Text(verbatim: locale.localizedString(forIdentifier: locale.identifier) ?? locale.identifier)
-                .font(Typography.meta).foregroundStyle(Palette.ink2)
+                .font(Typography.metaStrong).foregroundStyle(Palette.ink)
         }
         .padding(.horizontal, Spacing.md)
         .padding(.vertical, Spacing.sm)
@@ -198,6 +183,6 @@ struct AISettingsContentView: View {
     // MARK: - Helpers
 
     private func sectionTitle(_ key: LocalizedStringKey) -> some View {
-        Text(key).font(Typography.section).foregroundStyle(Palette.ink).accessibilityAddTraits(.isHeader)
+        SectionHeader(title: Text(key), placement: .inline)
     }
 }

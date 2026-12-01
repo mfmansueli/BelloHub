@@ -11,14 +11,24 @@ import SwiftUI
 /// says so.
 struct ReuseVisitSheet: View {
     let record: TreatmentRecord
+    /// The button: "Start new visit" from the visit's details, "Use" from the visit form, which fills its empty
+    /// fields instead of opening a new visit.
+    var startTitle: LocalizedStringKey = "reuseVisit.start"
+    /// The line on top; from the visit form it says only empty fields are filled.
+    var intro: Text?
     let onStart: (Set<VisitReuse.Part>) -> Void
 
     @State private var parts: Set<VisitReuse.Part>
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
 
-    init(record: TreatmentRecord, onStart: @escaping (Set<VisitReuse.Part>) -> Void) {
+    init(
+        record: TreatmentRecord, startTitle: LocalizedStringKey = "reuseVisit.start",
+        intro: Text? = nil, onStart: @escaping (Set<VisitReuse.Part>) -> Void
+    ) {
         self.record = record
+        self.startTitle = startTitle
+        self.intro = intro
         self.onStart = onStart
         _parts = State(initialValue: VisitReuse.defaultParts(of: record))
     }
@@ -27,9 +37,7 @@ struct ReuseVisitSheet: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: Spacing.lg) {
-                    Text("reuseVisit.intro")
-                        .font(Typography.meta)
-                        .foregroundStyle(Palette.ink2)
+                    if let intro { ScreenIntro(intro) } else { ScreenIntro("reuseVisit.intro") }
                     let offered = VisitReuse.offeredParts(of: record)
                     if offered.isEmpty {
                         Text("reuseVisit.nothing")
@@ -53,20 +61,19 @@ struct ReuseVisitSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button { dismiss() } label: { Text("common.cancel") }
+                    Button(role: .cancel) { dismiss() }
                         .accessibilityIdentifier("reuseVisit.cancel")
                         .keyboardShortcut(.cancelAction)
                 }
             }
             .safeAreaInset(edge: .bottom) {
                 FlowBottomBar {
-                    Button { onStart(parts) } label: { Text("reuseVisit.start") }
+                    Button { onStart(parts) } label: { Text(startTitle) }
                         .buttonStyle(.belloPrimary)
                         .accessibilityIdentifier("reuseVisit.start")
                 }
             }
         }
-        .presentationBackground(Palette.bg)
     }
 
     // MARK: - Parts

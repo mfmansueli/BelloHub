@@ -16,6 +16,7 @@ struct PauseSheet: View {
     @State private var returnDate: Date
     @State private var isSaving = false
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale) private var locale
 
     init(viewModel: BookingSettingsViewModel, formatters: Formatters) {
         self.viewModel = viewModel
@@ -32,13 +33,13 @@ struct PauseSheet: View {
                     Text("bookingSettings.pauseSheet.message").font(Typography.body).foregroundStyle(Palette.ink2)
                     if let message = viewModel.saveErrorMessage { ErrorNotice(message: message) }
                     VStack(spacing: 0) {
-                        Toggle(isOn: $choosesDate) {
-                            Text("bookingSettings.pauseSheet.chooseDate").font(Typography.bodyStrong)
-                                .foregroundStyle(Palette.ink)
-                        }
-                        .tint(Palette.sage)
+                        ToggleRow(
+                            title: LocalizedStringResource("bookingSettings.pauseSheet.chooseDate")
+                                .resolved(in: locale),
+                            isOn: $choosesDate, identifier: "bookingSettings.pauseSheet.dateSwitch",
+                            insetsContent: false
+                        )
                         .frame(minHeight: 56)
-                        .accessibilityIdentifier("bookingSettings.pauseSheet.dateSwitch")
                         if choosesDate {
                             Divider().overlay(Palette.hairline)
                             DatePicker(
@@ -63,7 +64,7 @@ struct PauseSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button { dismiss() } label: { Text("common.cancel") }
+                    Button(role: .cancel) { dismiss() }
                         .accessibilityIdentifier("bookingSettings.pauseSheet.cancelButton")
                         .keyboardShortcut(.cancelAction)
                 }
@@ -72,7 +73,6 @@ struct PauseSheet: View {
             .onDisappear { viewModel.dismissSaveError() }
         }
         .presentationDetents([.large])
-        .presentationBackground(Palette.bg)
     }
 
     private var confirmButton: some View {
@@ -85,10 +85,10 @@ struct PauseSheet: View {
                 if paused { dismiss() }
             }
         } label: {
-            if isSaving { ProgressView() } else { Text("bookingSettings.pauseSheet.confirm") }
+            Text("bookingSettings.pauseSheet.confirm")
         }
         .buttonStyle(.belloPrimary)
-        .disabled(isSaving)
+        .buttonLoading(isSaving)
         .padding(.horizontal, Spacing.gutter)
         .padding(.vertical, Spacing.md)
         .background(Palette.bg)

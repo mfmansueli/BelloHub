@@ -19,7 +19,8 @@ const token = (list: readonly ColorToken[], name: string): ColorToken => {
   return found;
 };
 
-// The containers a focusable control sits in: the page, cards and sheets, wells and inputs, and the three notices.
+// The containers a focusable control sits in: the page, cards and sheets, wells and inputs, and the two notice cards
+// (D125: a level 1 status line has no box, so it sits on the page or the card). The sage wash stays measured for chips.
 const SURFACES = ['bg', 'surface', 'sunken', 'amberBg', 'coralBg', 'sageWash'] as const;
 
 describe('focus ring', () => {
@@ -28,6 +29,17 @@ describe('focus ring', () => {
     expect(base).toMatch(/--focus:\s*var\(--rose-text\)/);
     const width = Number(/:focus-visible\s*\{\s*outline:\s*(\d+)px solid var\(--focus\)/.exec(base)?.[1] ?? 0);
     expect(width).toBeGreaterThanOrEqual(2);
+  });
+
+  it('a field shows focus on its own border (rose-text, 2 px), with no second ring around it', () => {
+    const components = css('components.css');
+    const rule = /\.input:focus, \.textarea:focus, \.select:focus \{([^}]*)\}/.exec(components)?.[1] ?? '';
+    expect(rule).toMatch(/outline:\s*none/);
+    expect(rule).toMatch(/border-color:\s*var\(--focus\)/);
+    expect(rule).toMatch(/box-shadow:\s*inset 0 0 0 0\.5px var\(--focus\)/);
+    // 1.5 px border + 0.5 px inset = 2 px; forced colours get the system outline instead.
+    expect(components).toMatch(/\.input, \.textarea, \.select \{[^}]*border:\s*1\.5px solid/);
+    expect(components).toMatch(/forced-colors[\s\S]*\.input:focus, \.textarea:focus, \.select:focus \{\s*outline:\s*2px solid Highlight/);
   });
 
   it('turns to the hero ink on the graphite hero', () => {

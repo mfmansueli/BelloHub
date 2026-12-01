@@ -14,13 +14,15 @@ struct ImportPlanSummary: View {
     let limit: Int
 
     @Environment(\.locale) private var locale
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.row) {
+            // Inset like the card's own labels: on the row's edge the list's clip cut the first letter ("ɜefore you
+            // import", SHEET-1 sweep 2026-11-29).
             Text("import.plan.title")
                 .font(Typography.metaStrong).foregroundStyle(Palette.ink2)
                 .accessibilityAddTraits(.isHeader)
+                .padding(.horizontal, Spacing.md)
             ListCard(dividerInset: Spacing.md) {
                 figure("import.plan.new", value: count(plan.newClients), identifier: "importClients.plan.new")
                 if plan.alreadyInList > 0 {
@@ -40,6 +42,7 @@ struct ImportPlanSummary: View {
             outcome
             if !plan.checkedDuplicates {
                 Text("import.plan.unchecked").font(Typography.footnote).foregroundStyle(Palette.ink2)
+                    .padding(.horizontal, Spacing.md)
                     .accessibilityIdentifier("importClients.plan.unchecked")
             }
         }
@@ -47,44 +50,14 @@ struct ImportPlanSummary: View {
 
     // MARK: - Parts
 
-    /// One figure: the label on the leading side, the number on the trailing side; stacked at accessibility sizes so a
-    /// long German label never squeezes the number.
+    /// One figure on the shared label · value row (D139a), so a long German label never squeezes the number or itself.
     private func figure(_ label: LocalizedStringKey, value: String, identifier: String) -> some View {
-        Group {
-            if dynamicTypeSize.isAccessibilitySize {
-                VStack(alignment: .leading, spacing: Spacing.xxs) {
-                    figureLabel(label)
-                    figureValue(value)
-                }
-            } else {
-                HStack(alignment: .firstTextBaseline, spacing: Spacing.sm) {
-                    figureLabel(label)
-                    Spacer(minLength: Spacing.sm)
-                    figureValue(value)
-                }
-            }
-        }
-        .padding(.horizontal, Spacing.md)
-        .padding(.vertical, Spacing.row)
-        .frame(maxWidth: .infinity, alignment: .leading)
+        LabeledValueRow(label) { Text(verbatim: value).monospacedDigit().motionNumber(value) }
         // One element, "New registrations, 4": the label and the number as label and value, read together.
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text(label))
         .accessibilityValue(Text(verbatim: value))
         .accessibilityIdentifier(identifier)
-    }
-
-    /// Wraps instead of truncating: a long German label takes a second line rather than losing its end.
-    private func figureLabel(_ label: LocalizedStringKey) -> some View {
-        Text(label).font(Typography.body).foregroundStyle(Palette.ink)
-            .multilineTextAlignment(.leading)
-            .fixedSize(horizontal: false, vertical: true)
-    }
-
-    private func figureValue(_ value: String) -> some View {
-        Text(verbatim: value).font(Typography.bodyStrong).foregroundStyle(Palette.ink).monospacedDigit()
-            .fixedSize()
-            .motionNumber(value)
     }
 
     /// What confirming does, in one sentence. Amber when part of the group waits for a plan, so it is never missed.

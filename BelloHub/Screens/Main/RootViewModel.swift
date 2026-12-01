@@ -18,19 +18,21 @@ final class RootViewModel {
     private let keyManager: KeyManager
     private let profile: ProfileService
     private let vault: VaultService
-    /// Runs with the user id while her session still exists: the push token leaves the server first (ENTRY-ACCOUNT-07).
-    private let beforeSignOut: @MainActor (String) async -> Void
+    /// Called with her user id while her session still exists, it reads what her last call to the server needs and
+    /// returns that call, which the sign-out sends once the app has left her session: the push token leaves the server
+    /// (ENTRY-ACCOUNT-07). Nil when there is nothing to send.
+    private let farewell: @MainActor (String) -> (@MainActor () async -> Void)?
 
     init(
         session: SessionService, appLock: AppLockService, keyManager: KeyManager, profile: ProfileService,
-        vault: VaultService, beforeSignOut: @escaping @MainActor (String) async -> Void = { _ in }
+        vault: VaultService, farewell: @escaping @MainActor (String) -> (@MainActor () async -> Void)? = { _ in nil }
     ) {
         self.session = session
         self.appLock = appLock
         self.keyManager = keyManager
         self.profile = profile
         self.vault = vault
-        self.beforeSignOut = beforeSignOut
+        self.farewell = farewell
     }
 
     var stage: RootStage {
@@ -168,12 +170,18 @@ final class RootViewModel {
         return (try? await repository.allClients().isEmpty) ?? false
     }
 
-    func signOut() async {
-        if let userID = session.user?.id { await beforeSignOut(userID) }
+    // MARK: - Sign-out
+
+    /// Leaves her session in the same frame: the keys leave memory (the vault is sealed), her profile is forgotten and
+    /// the stage becomes Welcome before this returns. Her last call to the server and the provider's sign-out finish in
+    /// the returned task (`SessionService.signOut(farewell:)`); nothing there can show or unseal her data.
+    @discardableResult
+    func signOut() -> Task<Void, Never> {
+        let lastCall = session.user.flatMap { farewell($0.id) }
         keyManager.lock()
         appLock.clearForSignOut()
         profile.clear()
-        await session.signOut()
         signInMode = nil
+        return session.signOut(farewell: lastCall)
     }
 }

@@ -19,34 +19,25 @@ struct StorageUnavailableView: View {
     @State private var isRetrying = false
 
     var body: some View {
-        VStack(spacing: Spacing.lg) {
-            EmptyState(icon: .alert, title: "storage.unavailable.title", message: "storage.unavailable.message")
-            if let onRetry {
-                Button {
-                    Task { await retry(onRetry) }
-                } label: {
-                    if isRetrying { ProgressView() } else { Text("bookingSetup.retry") }
-                }
-                .buttonStyle(.belloPrimary)
-                .disabled(isRetrying)
-                .accessibilityIdentifier("storage.retryButton")
-            }
-            VStack(spacing: Spacing.xs) {
-                Button(action: writeToSupport) { Text("help.contact") }
-                    .buttonStyle(.belloTertiary)
-                    .accessibilityIdentifier("storage.supportButton")
-                // Visible too, for an iPhone without a mail account.
-                Text(verbatim: SupportContact.email)
-                    .font(Typography.footnote).foregroundStyle(Palette.ink2)
-                    .textSelection(.enabled)
-                    .environment(\.layoutDirection, .leftToRight)
-            }
-        }
-        .padding(Spacing.gutter)
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Palette.bg)
-        .accessibilityElement(children: .contain)
+        // The address is visible too (the footnote), for an iPhone without a mail account.
+        EmptyState(
+            icon: .alert, title: "storage.unavailable.title", message: "storage.unavailable.message",
+            actions: actions, footnote: Text(verbatim: SupportContact.email)
+        )
         .accessibilityIdentifier("storage.unavailable")
+        .centeredOnScreen()
+        .background(Palette.bg)
+    }
+
+    private var actions: [EmptyStateAction] {
+        var actions: [EmptyStateAction] = []
+        if let onRetry {
+            actions.append(.primary(Text("bookingSetup.retry"), id: "storage.retryButton", isLoading: isRetrying) {
+                Task { await retry(onRetry) }
+            })
+        }
+        actions.append(.tertiary(Text("help.contact"), id: "storage.supportButton", action: writeToSupport))
+        return actions
     }
 
     private func retry(_ onRetry: () async -> Bool) async {

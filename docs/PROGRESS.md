@@ -1,6 +1,12 @@
+<!-- RESUME HERE -->
+**RESUME HERE (2026-11-30 23:56):** W5 closed on layout-tweaks: VISIT-2, CONSIST-1, RECORD-3, TOGGLE-1 (D139n, every switch row is ToggleRow), chip long-press Delete fixed (chips carry confirmationRow), Skin condition answers use OptionChipsPicker, pt-BR zero is plural (merge-strings rule), 9 Full UI failures fixed (8 stale tests, 1 app). Full: unit 4212 green, UI 267/276 then the 9 rerun green; check-warnings green; installed on both iPhones. Audit plan started overnight (all locales). Next: owner reviews and merges the PR layout-tweaks → main after the audit; then the deferred list in docs/agent-notes/w5-pending-2026-11-30.md (canvas Mais/Forms, languages via per-language bellohub-translator review passes, PolicyViewModelTests.cancelControls flaky once under the fast suite: possible out-of-order save race).
+<!-- /RESUME HERE -->
+
 # PROGRESS
 
 This file is the memory across context resets. Read it first in every session; update it at the end of every stage and whenever something notable happens. Humans read it to see what happened while they were away.
+
+**Latest resume point: `docs/agent-notes/w5-resume.md` (RESUME HERE block at the top).**
 
 ## Open questions for humans (top = most urgent)
 Updated 2026-11-26 (wave 5, DC-03). The owner's list of what only he can do is `docs/14-HUMAN-TASKS.md` ("What is

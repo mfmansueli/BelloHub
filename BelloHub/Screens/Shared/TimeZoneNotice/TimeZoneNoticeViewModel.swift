@@ -36,10 +36,7 @@ final class TimeZoneNoticeViewModel {
     /// The notice to show at `now`, or nil: no profile yet (she is still setting up), the zones show the same hour, or
     /// she kept this pair.
     func mismatch(now: Date) -> TimeZoneMismatch? {
-        guard notice.isEnabled, let stored = profile.profile else { return nil }
-        return TimeZoneMismatch.notice(
-            businessZoneID: stored.timeZoneID, phoneZoneID: notice.phoneZoneID, kept: notice.kept, now: now
-        )
+        notice.mismatch(businessZoneID: profile.profile?.timeZoneID, now: now)
     }
 
     /// Whether to add that the region and the currency stay as they are (the iPhone is in another preset's country).

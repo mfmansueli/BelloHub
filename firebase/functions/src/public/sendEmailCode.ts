@@ -29,7 +29,9 @@ export const sendEmailCode = defineUseCase({
   ...contract.sendEmailCode,
   async handle(deps, input, ctx) {
     const r = refs(deps.db);
-    const claim = dataOf<SlugDoc>(await r.slug(input.slug).get());
+    // Her page is read beside the claim (for the name in the e-mail): one round trip, not two.
+    const [claimSnapshot, profileSnapshot] = await Promise.all([r.slug(input.slug).get(), r.profile(input.slug).get()]);
+    const claim = dataOf<SlugDoc>(claimSnapshot);
     if (!claim) throw new AppError('NOT_FOUND');
     if (!deps.messenger.emailAvailable) throw new AppError('NOT_CONFIGURED');
 
@@ -55,22 +57,26 @@ export const sendEmailCode = defineUseCase({
       } satisfies EmailCodeDoc);
     });
 
-    if (input.purpose === 'booking' && input.holdKey) {
-      await extendSoftHold(deps.db, claim.ownerUid, input.holdKey, now + EMAIL_CODE_HOLD_SECONDS * 1000, now);
-    }
-
-    const profile = dataOf<PublicProfileDoc>(await r.profile(input.slug).get());
-    try {
-      await deps.messenger.sendEmail({
+    const profile = dataOf<PublicProfileDoc>(profileSnapshot);
+    // The hold is stretched while the e-mail goes out (the client waits for this answer). The e-mail is still awaited:
+    // after the answer a 2nd-gen function may lose its CPU, and a code that never leaves must not look sent.
+    const [stretched, sent] = await Promise.allSettled([
+      input.purpose === 'booking' && input.holdKey
+        ? extendSoftHold(deps.db, claim.ownerUid, input.holdKey, now + EMAIL_CODE_HOLD_SECONDS * 1000, now)
+        : Promise.resolve(),
+      deps.messenger.sendEmail({
         template: 'verificationCode',
         to: input.email,
         locale: input.locale,
         vars: { code, professional: plainText(profile?.displayName ?? '') }
-      });
-    } catch (error) {
+      })
+    ]);
+    if (sent.status === 'rejected') {
       await ref.delete();
-      throw error;
+      throw sent.reason;
     }
+    // A hold that could not be stretched keeps its own five minutes; the code is out, so the answer stays a success.
+    if (stretched.status === 'rejected') deps.log.warn('emailCode.holdNotExtended', { kind: input.purpose });
     deps.log.info('emailCode.sent', { kind: input.purpose });
     deps.log.info('email.sent', { template: 'verificationCode' });
     return { resendAfterSeconds: 30 as const, expiresInSeconds: 1800 as const };

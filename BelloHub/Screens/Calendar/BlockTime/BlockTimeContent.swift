@@ -50,7 +50,7 @@ struct BlockTimeContent: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button { dismiss() } label: { Text(isDone ? "common.close" : "common.cancel") }
+                    Button(role: isDone ? .close : .cancel) { dismiss() }
                         .accessibilityIdentifier("blockTime.cancelButton")
                         .keyboardShortcut(.cancelAction)
                 }
@@ -62,7 +62,6 @@ struct BlockTimeContent: View {
             .agendaSheet(item: $agendaSheet)
         }
         .presentationDetents([.large])
-        .presentationBackground(Palette.bg)
     }
 
     private var isDone: Bool {
@@ -92,8 +91,7 @@ struct BlockTimeContent: View {
     private var editing: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
-                Text("blockTime.intro")
-                    .font(Typography.body).foregroundStyle(Palette.ink2)
+                ScreenIntro("blockTime.intro")
                     .padding(.top, Spacing.sm)
                 if let message = viewModel.errorMessage {
                     ErrorNotice(message: message, actionTitle: "scheduling.tryAgain") { viewModel.load() }
@@ -112,7 +110,7 @@ struct BlockTimeContent: View {
                 SectionHeader(title: "blockTime.section.reason")
                 Text("blockTime.reason.private")
                     .font(Typography.meta).foregroundStyle(Palette.ink2).padding(.bottom, Spacing.sm)
-                reasonChips
+                reasonMenu
                 if !viewModel.affectedVisits.isEmpty {
                     BlockTimeVisitsSection(viewModel: viewModel, formatters: formatters)
                 }
@@ -137,23 +135,21 @@ struct BlockTimeContent: View {
 
     /// A holiday longer than the fourteen chips, or a stretch months ahead (WORK-13).
     private var rangeToggle: some View {
-        Toggle(isOn: $viewModel.usesRange) {
-            Text("blockTime.range.toggle").font(Typography.body).foregroundStyle(Palette.ink)
-        }
-        .tint(Palette.sage)
-        .frame(minHeight: Spacing.touchTarget)
+        ToggleRow(
+            title: LocalizedStringResource("blockTime.range.toggle").resolved(in: locale), isOn: $viewModel.usesRange,
+            identifier: "blockTime.rangeToggle", insetsContent: false
+        )
         .padding(.bottom, Spacing.sm)
-        .accessibilityIdentifier("blockTime.rangeToggle")
     }
 
     private var scopeSection: some View {
         VStack(alignment: .leading, spacing: Spacing.row) {
-            Picker(selection: $viewModel.scope) {
-                Text("blockTime.scope.wholeDay").tag(BlockTimeViewModel.ScopeChoice.wholeDay)
-                Text("blockTime.scope.someHours").tag(BlockTimeViewModel.ScopeChoice.someHours)
-            } label: { Text("blockTime.section.how") }
-            .pickerStyle(.segmented)
-            .accessibilityIdentifier("blockTime.scopePicker")
+            // The section header above names it ("How long"), so neither form repeats it.
+            SegmentedChoiceRow(
+                title: "blockTime.section.how", selection: $viewModel.scope,
+                options: BlockTimeViewModel.ScopeChoice.allCases, label: { scopeTitle($0) },
+                identifier: "blockTime.scopePicker", titleStyle: .header
+            )
             if viewModel.scope == .someHours {
                 VStack(spacing: 0) {
                     timeRow("blockTime.from", minutes: viewModel.startMinutes, identifier: "blockTime.fromPicker") {
@@ -192,18 +188,31 @@ struct BlockTimeContent: View {
         .accessibilityIdentifier(identifier)
     }
 
-    private var reasonChips: some View {
-        FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm, wrapsLongChildren: true) {
+    /// Six fixed reasons, optional: the native menu on one row (D108), "None" first so a reason can be taken back.
+    private var reasonMenu: some View {
+        MenuRow(
+            title: "blockTime.section.reason", selection: $viewModel.reason, value: reasonValue, showsTitle: false
+        ) {
+            Text("choice.none").tag(BlockReason?.none)
             ForEach(BlockReason.allCases) { option in
-                let selected = viewModel.reason == option
-                Button { viewModel.reason = selected ? nil : option } label: {
-                    Text(spoken: option.title, locale: locale)
-                }
-                .buttonStyle(.belloChip(selected: selected))
-                .accessibilityAddTraits(selected ? .isSelected : [])
-                .accessibilityIdentifier("blockTime.reason.\(option.rawValue)")
+                Text(option.title.localized(in: locale)).tag(BlockReason?.some(option))
             }
         }
+        .padding(.horizontal, Spacing.md)
+        .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
+        .accessibilityIdentifier("blockTime.reasonMenu")
+    }
+
+    private func scopeTitle(_ scope: BlockTimeViewModel.ScopeChoice) -> String {
+        let key: LocalizedStringResource = switch scope {
+        case .wholeDay: "blockTime.scope.wholeDay"
+        case .someHours: "blockTime.scope.someHours"
+        }
+        return key.resolved(in: locale)
+    }
+
+    private var reasonValue: String {
+        (viewModel.reason?.title ?? LocalizedStringResource("choice.none", defaultValue: "None")).resolved(in: locale)
     }
 
     private var saveBar: some View {
@@ -211,29 +220,27 @@ struct BlockTimeContent: View {
             if let message = viewModel.saveErrorMessage {
                 ErrorNotice(message: message).accessibilityIdentifier("blockTime.saveError")
             }
-            Button { Task { await viewModel.saveAsync(reasonText: reasonText) } } label: {
-                if viewModel.isSaving { ProgressView() } else { saveTitle }
-            }
+            Button { Task { await viewModel.saveAsync(reasonText: reasonText) } } label: { saveTitle }
             .buttonStyle(.belloPrimary)
-            .disabled(!viewModel.canSave)
+            .buttonLoading(viewModel.isSaving)
+            // canSave is false while saving; the loading button already ignores taps, so it is not greyed out too.
+            .disabled(!viewModel.isSaving && !viewModel.canSave)
             .accessibilityIdentifier("blockTime.saveButton")
             if viewModel.editing != nil {
                 Button(role: .destructive) { asksToRemove = true } label: { Text("calendar.block.remove.confirm") }
-                    .buttonStyle(.belloTertiary)
+                    .buttonStyle(.belloDestructive)
                     .disabled(viewModel.isSaving)
                     .accessibilityIdentifier("blockTime.removeButton")
+                    .anchoredConfirmation(Text("calendar.block.remove.title"), isPresented: $asksToRemove) {
+                        Button(role: .destructive) { Task { await viewModel.removeEditedBlock() } } label: {
+                            Text("calendar.block.remove.confirm")
+                        }
+                        .accessibilityIdentifier("calendar.block.removeConfirm")
+                        Button(role: .cancel) {} label: { Text("common.cancel") }
+                    } message: {
+                        Text("calendar.block.remove.message")
+                    }
             }
-        }
-        .confirmationDialog(
-            Text("calendar.block.remove.title"), isPresented: $asksToRemove, titleVisibility: .visible
-        ) {
-            Button(role: .destructive) { Task { await viewModel.removeEditedBlock() } } label: {
-                Text("calendar.block.remove.confirm")
-            }
-            .accessibilityIdentifier("calendar.block.removeConfirm")
-            Button(role: .cancel) {} label: { Text("common.cancel") }
-        } message: {
-            Text("calendar.block.remove.message")
         }
         .padding(.horizontal, Spacing.gutter)
         .padding(.vertical, Spacing.md)
@@ -250,7 +257,7 @@ struct BlockTimeContent: View {
         ), locale: locale)
     }
 
-    /// A block opened to change shows its reason chip again: the text was stored in her words, so it is matched back.
+    /// A block opened to change shows its reason again: the text was stored in her words, so it is matched back.
     private func adoptReason() {
         guard viewModel.reason == nil, let stored = viewModel.editing?.reason else { return }
         viewModel.reason = BlockReason.allCases.first { String(localized: $0.title.localized(in: locale)) == stored }

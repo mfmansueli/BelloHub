@@ -30,7 +30,6 @@ struct AccountDeletedSheet: View {
             .navigationTitle(Text("account.delete.title"))
             .navigationBarTitleDisplayMode(.inline)
         }
-        .presentationBackground(Palette.bg)
     }
 
     private var message: LocalizedStringKey {

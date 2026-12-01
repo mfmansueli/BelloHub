@@ -42,13 +42,10 @@ struct NoShowPolicyView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.section) {
-                Text("noShowPolicy.subtitle").font(Typography.body).foregroundStyle(Palette.ink2)
                 if let message = viewModel.errorMessage {
                     ErrorNotice(message: message, actionTitle: "bookingSetup.dismiss", action: viewModel.dismissError)
                         .accessibilityIdentifier("noShowPolicy.saveError")
                 }
-                InlineNotice(style: .info, title: "policy.fromBooking.note")
-                    .accessibilityIdentifier("noShowPolicy.fromBookingNote")
                 protection
                 if viewModel.policy.isOn {
                     limit
@@ -57,10 +54,13 @@ struct NoShowPolicyView: View {
                     action
                     messages
                 } else {
-                    InlineNotice(style: .info, title: "noShowPolicy.off.note")
+                    StatusLine(text: Text("noShowPolicy.off.note"), icon: .info)
                         .accessibilityIdentifier("noShowPolicy.offNote")
                 }
                 if let line = viewModel.ruleLine { whatClientsRead(line) }
+                // An explanation, next to the footer that explains the rest (D125: a status line, no box).
+                StatusLine(text: Text("policy.fromBooking.note"), icon: .info)
+                    .accessibilityIdentifier("noShowPolicy.fromBookingNote")
                 FooterNote(text: "noShowPolicy.footer", icon: .lock)
             }
             .padding(.horizontal, Spacing.gutter)
@@ -88,21 +88,19 @@ struct NoShowPolicyView: View {
     private var limit: some View {
         SettingsSection(title: "noShowPolicy.limit.section") {
             ListCard(dividerInset: Spacing.md) {
-                Stepper(
+                StepperRow(
                     value: Binding(get: { viewModel.policy.limit }, set: viewModel.setLimit),
-                    in: NoShowPolicy.limitRange
+                    range: NoShowPolicy.limitRange, identifier: "noShowPolicy.limitStepper",
+                    spokenValue: Text(verbatim: formatters.number(viewModel.policy.limit))
                 ) {
                     VStack(alignment: .leading, spacing: Spacing.xxs) {
                         Text("noShowPolicy.limit.title").font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                        Text("noShowPolicy.limit.subtitle").font(Typography.meta).foregroundStyle(Palette.ink2)
                         Text(verbatim: formatters.number(viewModel.policy.limit))
                             .font(Typography.numeral).foregroundStyle(Palette.ink)
                     }
                 }
                 .padding(.horizontal, Spacing.md)
                 .padding(.vertical, Spacing.sm)
-                .accessibilityValue(Text(verbatim: formatters.number(viewModel.policy.limit)))
-                .accessibilityIdentifier("noShowPolicy.limitStepper")
             }
         }
     }
@@ -120,7 +118,7 @@ struct NoShowPolicyView: View {
             ListCard(dividerInset: Spacing.md) {
                 missedRow
                 ToggleRow(
-                    title: lateTitle, subtitle: text("noShowPolicy.counts.late.subtitle"),
+                    title: lateTitle,
                     isOn: Binding(get: { viewModel.policy.lateCancelCounts }, set: viewModel.setLateCancelCounts),
                     identifier: "noShowPolicy.lateSwitch", spokenTitle: SpokenLabel.clean(lateTitle)
                 )
@@ -157,12 +155,10 @@ struct NoShowPolicyView: View {
     }
 
     private var missedRow: some View {
-        HStack(spacing: Spacing.row) {
-            VStack(alignment: .leading, spacing: Spacing.xxs) {
-                Text("noShowPolicy.counts.missed.title").font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                Text("noShowPolicy.counts.missed.subtitle").font(Typography.meta).foregroundStyle(Palette.ink2)
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
+        // The badge under the text (ROW-1): "Her zaman sayılır" beside the title squeezed both.
+        ListRowContent(title: Text("noShowPolicy.counts.missed.title")) {
+            Text("noShowPolicy.counts.missed.subtitle")
+        } badges: {
             Text("noShowPolicy.counts.missed.badge")
                 .font(Typography.caption).foregroundStyle(Palette.sageText)
                 .padding(.horizontal, Spacing.row).padding(.vertical, Spacing.xs)
@@ -177,10 +173,13 @@ struct NoShowPolicyView: View {
 
     private var period: some View {
         SettingsSection(title: "noShowPolicy.period.section", subtitle: "noShowPolicy.period.footer") {
-            ChipChoice(
-                options: NoShowPolicy.countingMonthOptions, selection: viewModel.policy.countingMonths,
-                label: monthsLabel,
-                identifier: { "noShowPolicy.period.\($0)" }, onSelect: viewModel.setCountingMonths
+            // Three short peers: the segmented control while the words fit, else the menu row (D108, SEG-1); the
+            // section's title above names it.
+            SegmentedChoiceRow(
+                title: "noShowPolicy.period.section",
+                selection: Binding(get: { viewModel.policy.countingMonths }, set: viewModel.setCountingMonths),
+                options: NoShowPolicy.countingMonthOptions, label: { monthsLabel($0) },
+                identifier: "noShowPolicy.periodPicker", titleStyle: .header
             )
         }
     }
@@ -203,7 +202,7 @@ struct NoShowPolicyView: View {
             NavigationLink {
                 QuickRepliesView()
             } label: {
-                MoreRow(
+                SettingsRow(
                     icon: .chat, tint: .sage, title: Text("noShowPolicy.messages.title"),
                     subtitle: Text("noShowPolicy.messages.subtitle"), showsChevron: true
                 )

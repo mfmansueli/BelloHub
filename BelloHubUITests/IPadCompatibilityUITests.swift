@@ -128,7 +128,7 @@ final class IPadCompatibilityUITests: XCTestCase {
         app.terminate()
 
         let again = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiPlan", "none"])
-        again.openMoreRow("more.planRow")
+        again.openSettingsRow("more.planRow")
         XCTAssertTrue(again.buttons["plan.choice.yearly"].waitToExist(timeout: 5), "the Plan screen")
         save("19-plan")
     }

@@ -2,12 +2,13 @@
 // (docs/07-LOCALIZATION.md sections 2.4 and 7). Dates and times use the reader's language in the PROFESSIONAL's
 // time zone; money uses the business currency; the week start and the clock follow the business region (D25).
 
-import type { LocaleId } from './locales';
+import { isolateLtr } from './bidi';
+import { directionOf, type LocaleId } from './locales';
 import { instantFromZoned, parseDateKey, regionClock, type DateKey, type RegionClock } from './datetime';
 
 export interface FormatContext {
   readonly localeId: LocaleId;
-  /** Business region (ISO 3166-1 alpha-2), which sets the week start, the clock and the Arabic digit style. */
+  /** Business region (ISO 3166-1 alpha-2), which sets the week start, the clock and the Arabic separators. */
   readonly regionCode: string;
   /** Business IANA time zone. */
   readonly timeZone: string;
@@ -20,14 +21,17 @@ export interface FormatContext {
 }
 
 /**
- * The BCP 47 tag handed to `Intl`. Arabic keeps the digit style of the business region (Saudi Arabia shows
- * Arabic-Indic digits, the Emirates Western digits); every other language uses its own tag.
+ * The BCP 47 tag handed to `Intl`, the one source for every number the page prints (this formatter and the counts in
+ * the catalog strings, `makeTranslate`). Arabic always writes Western digits (`-u-nu-latn`, D124), as the app, the
+ * e-mails and the pushes do: one `ar` serves every Arabic market, the Emirates and the Maghreb write them, and codes,
+ * phones and prices are typed in them. An Arabic business region still sets the separators and the clock (Morocco
+ * writes `1.234,50` and 15:00); any other region, or none, gives plain `ar-u-nu-latn`. Every other language uses its
+ * own tag.
  */
-export function intlTag(localeId: LocaleId, regionCode: string): string {
-  if (localeId === 'ar' && /^(SA|AE|EG|KW|QA|BH|OM|JO|LB|MA|DZ|TN)$/.test(regionCode.toUpperCase())) {
-    return `ar-${regionCode.toUpperCase()}`;
-  }
-  return localeId;
+export function intlTag(localeId: LocaleId, regionCode = ''): string {
+  if (localeId !== 'ar') return localeId;
+  const region = regionCode.toUpperCase();
+  return /^(SA|AE|EG|KW|QA|BH|OM|JO|LB|MA|DZ|TN)$/.test(region) ? `ar-${region}-u-nu-latn` : 'ar-u-nu-latn';
 }
 
 export class Formatter {
@@ -178,12 +182,18 @@ export class Formatter {
   /** `R$70`, `R$70,50`, `€14,99`: whole amounts have no decimals, like the prototype. */
   money(amount: number, currency: string = this.context.currency): string {
     const whole = Number.isInteger(amount);
-    return new Intl.NumberFormat(this.tag, {
+    const parts = new Intl.NumberFormat(this.tag, {
       style: 'currency',
       currency,
       minimumFractionDigits: whole ? 0 : 2,
       maximumFractionDigits: whole ? 0 : 2,
-    }).format(amount);
+    }).formatToParts(amount);
+    // In Arabic a symbol in Latin letters ("R$", "US$") follows the number inside the right-to-left run, which
+    // reverses it to "$R"; it is isolated as left-to-right, the same rule as the app's Formatters.money.
+    const rtl = directionOf(this.context.localeId) === 'rtl';
+    return parts
+      .map((part) => (rtl && part.type === 'currency' && /[A-Za-z]/.test(part.value) ? isolateLtr(part.value) : part.value))
+      .join('');
   }
 
   /** `0:24`, with the digits of the language. */

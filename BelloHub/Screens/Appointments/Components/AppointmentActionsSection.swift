@@ -5,84 +5,34 @@
 
 import SwiftUI
 
-/// The buttons of a visit's detail, laid out as `AppointmentActionRules` says: one main button, a row of tiles and the
-/// text links under them. It decides nothing: it draws the layout it is given and reports the tap.
+/// The visit's other actions, under its content, in the order `AppointmentActionRules` gives: one group of
+/// full-width buttons one above the other (the owner chose stacked buttons over tiles, D123, D127), all in the same
+/// secondary look; No-show and Cancel take its destructive tone, since their sheets confirm a destructive step
+/// (VISIT-2 item 44, D140d: three looks in one group read as three kinds of thing). The main action is not here:
+/// `AppointmentPrimaryBar` pins it to the bottom. It decides nothing: it draws the layout it is given and reports
+/// the tap.
 struct AppointmentActionsSection: View {
     let layout: AppointmentActionLayout
     let isWorking: Bool
     let onAction: (AppointmentAction) -> Void
 
     var body: some View {
-        VStack(spacing: Spacing.md) {
-            if let primary = layout.primary {
-                Button { onAction(primary) } label: {
-                    Label { Text(title(of: primary)) } icon: { Image(icon: icon(of: primary)) }
-                }
-                .buttonStyle(.belloPrimary)
-                .disabled(isWorking)
-                .accessibilityIdentifier("appointment.\(primary.rawValue)Button")
-            }
-            if !layout.quick.isEmpty { quickTiles }
-            if !layout.secondary.isEmpty { secondaryLinks }
-        }
-    }
-
-    private var quickTiles: some View {
-        FittingRow(fillsWidth: true) {
-            ForEach(layout.quick, id: \.self) { action in
-                Button { onAction(action) } label: {
-                    VStack(spacing: Spacing.xs) {
-                        Image(icon: icon(of: action)).iconFont(18, weight: .medium)
-                        Text(title(of: action)).font(Typography.metaStrong).multilineTextAlignment(.center)
+        if !actions.isEmpty {
+            VStack(spacing: Spacing.sm) {
+                ForEach(actions, id: \.self) { action in
+                    Button(role: action.isDestructive ? .destructive : nil) { onAction(action) } label: {
+                        Label { Text(action.title) } icon: { Image(icon: action.icon) }
                     }
-                    .foregroundStyle(Palette.ink)
-                    .frame(maxWidth: .infinity, minHeight: 64)
-                    .padding(.vertical, Spacing.sm)
-                    .background(Palette.sunken, in: RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
+                    .buttonStyle(action.isDestructive ? .belloDestructive : .belloSecondary)
+                    .disabled(isWorking)
+                    .accessibilityIdentifier("appointment.\(action.rawValue)Button")
                 }
-                .disabled(isWorking)
-                .accessibilityIdentifier("appointment.\(action.rawValue)Button")
             }
         }
     }
 
-    private var secondaryLinks: some View {
-        FlowLayout(spacing: Spacing.md, lineSpacing: Spacing.xs, wrapsLongChildren: true) {
-            ForEach(layout.secondary, id: \.self) { action in
-                Button { onAction(action) } label: {
-                    Text(title(of: action))
-                        .font(Typography.calloutStrong)
-                        .foregroundStyle([.noShow, .cancel].contains(action) ? Palette.coralText : Palette.ink)
-                        .frame(minHeight: Spacing.touchTarget)
-                }
-                .accessibilityIdentifier("appointment.\(action.rawValue)Button")
-            }
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
+    /// The quick ones first, then the rest, with the destructive ones last so a slip lands on a safe button.
+    private var actions: [AppointmentAction] {
+        layout.quick + layout.secondary.filter { !$0.isDestructive } + layout.secondary.filter(\.isDestructive)
     }
-
-    private func title(of action: AppointmentAction) -> LocalizedStringKey {
-        Self.titles[action] ?? "appointment.action.message"
-    }
-
-    private func icon(of action: AppointmentAction) -> Icon {
-        Self.icons[action] ?? .chat
-    }
-
-    // Tables rather than switches, so adding an action stays one line each (SwiftLint's complexity limit).
-    private static let titles: [AppointmentAction: LocalizedStringKey] = [
-        .beforeYouStart: "appointment.action.beforeYouStart", .complete: "appointment.action.complete",
-        .message: "appointment.action.message", .runningLate: "appointment.action.runningLate",
-        .reschedule: "appointment.action.reschedule", .noShow: "appointment.action.noShow",
-        .cancel: "appointment.action.cancel", .registerVisit: "clientRecord.register",
-        .continueRecord: "visitDetail.draft.continue", .openRecord: "visitForm.saved.open",
-        .bookAgain: "appointment.action.bookAgain", .undoComplete: "appointment.action.undoComplete",
-        .undoNoShow: "appointment.action.undoNoShow", .undoCancel: "appointment.action.undoCancel"
-    ]
-
-    private static let icons: [AppointmentAction: Icon] = [
-        .beforeYouStart: .sparkle, .complete: .check, .message: .chat, .runningLate: .clock, .reschedule: .calendar,
-        .noShow: .alert, .cancel: .close, .registerVisit: .compose, .continueRecord: .compose, .openRecord: .document,
-        .bookAgain: .calendar, .undoComplete: .history, .undoNoShow: .history, .undoCancel: .history
-    ]
 }

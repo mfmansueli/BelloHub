@@ -160,52 +160,57 @@
   ],
   [
    "account.delete.upcoming.title",
-   "Delete account, first step: how many confirmed online bookings still to come will be cancelled if she deletes the account. %lld is the count (never zero).",
+   "Delete account, warning card: first sentence of the card's message (the second is account.delete.upcoming.message), so it ends with the sentence mark: how many confirmed online bookings still to come will be canceled if she deletes the account. %lld is the count (never zero).",
    {
-    "one": "%lld upcoming online visit will be canceled",
-    "other": "%lld upcoming online visits will be canceled"
+    "one": "%lld upcoming online visit will be canceled.",
+    "other": "%lld upcoming online visits will be canceled."
    },
    {
-    "one": "%lld agendamento online futuro será cancelado",
-    "other": "%lld agendamentos online futuros serão cancelados"
+    "one": "%lld agendamento online futuro será cancelado.",
+    "other": "%lld agendamentos online futuros serão cancelados."
    },
    {
-    "one": "%lld marcação online futura será cancelada",
-    "other": "%lld marcações online futuras serão canceladas"
+    "one": "%lld marcação online futura será cancelada.",
+    "other": "%lld marcações online futuras serão canceladas."
    },
    {
-    "one": "Se cancelará %lld cita en línea próxima",
-    "other": "Se cancelarán %lld citas en línea próximas"
+    "one": "Se cancelará %lld cita próxima en línea.",
+    "other": "Se cancelarán %lld citas próximas en línea."
    },
    {
-    "one": "Se cancelará %lld cita online próxima",
-    "other": "Se cancelarán %lld citas online próximas"
+    "one": "Se cancelará %lld cita próxima online.",
+    "other": "Se cancelarán %lld citas próximas online."
    },
    {
-    "one": "Verrà annullato %lld appuntamento online in programma",
-    "other": "Verranno annullati %lld appuntamenti online in programma"
+    "one": "Verrà annullato %lld appuntamento online in programma.",
+    "other": "Verranno annullati %lld appuntamenti online in programma."
    },
    {
-    "one": "%lld rendez-vous en ligne à venir sera annulé",
-    "other": "%lld rendez-vous en ligne à venir seront annulés"
+    "one": "%lld rendez-vous en ligne à venir sera annulé.",
+    "other": "%lld rendez-vous en ligne à venir seront annulés."
    },
    {
-    "one": "%lld kommender Online-Termin wird abgesagt",
-    "other": "%lld kommende Online-Termine werden abgesagt"
+    "one": "%lld kommender Online-Termin wird abgesagt.",
+    "other": "%lld kommende Online-Termine werden abgesagt."
    },
    {
-    "one": "Yaklaşan %lld online randevu iptal edilecek",
-    "other": "Yaklaşan %lld online randevu iptal edilecek"
+    "one": "Yaklaşan %lld online randevu iptal edilecek.",
+    "other": "Yaklaşan %lld online randevu iptal edilecek."
    },
    {
-    "other": "%lld janji temu online mendatang akan dibatalkan"
+    "other": "%lld janji temu online mendatang akan dibatalkan."
    },
    {
-    "one": "%lld आने वाला ऑनलाइन अपॉइंटमेंट रद्द होगा",
-    "other": "%lld आने वाले ऑनलाइन अपॉइंटमेंट रद्द होंगे"
+    "one": "%lld आने वाला ऑनलाइन अपॉइंटमेंट रद्द हो जाएगा।",
+    "other": "%lld आने वाले ऑनलाइन अपॉइंटमेंट रद्द हो जाएँगे।"
    },
    {
-    "*": "المواعيد القادمة عبر الإنترنت التي ستُلغى: %lld"
+    "zero": "سيُلغى %lld موعد قادم محجوز عبر الإنترنت.",
+   "one": "سيُلغى موعد واحد قادم محجوز عبر الإنترنت.",
+   "two": "سيُلغى موعدان قادمان محجوزان عبر الإنترنت.",
+   "few": "ستُلغى %lld مواعيد قادمة محجوزة عبر الإنترنت.",
+   "many": "سيُلغى %lld موعدًا قادمًا محجوزًا عبر الإنترنت.",
+   "other": "سيُلغى %lld موعد قادم محجوز عبر الإنترنت."
    }
   ],
   [

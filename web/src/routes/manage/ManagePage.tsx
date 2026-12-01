@@ -14,13 +14,15 @@ import type { BookingView } from '../../api/types';
 import { useFormatter } from '../../app/context';
 import { isStale, markChanged, wasChanged } from '../../app/staleBooking';
 import { manageRoute, slugRoute, type Route } from '../../app/router';
-import { Button, ExternalLink, Link } from '../../components/Button';
+import { Button, ExternalLink, Link, LinkButton } from '../../components/Button';
 import { CalendarSheet } from '../../components/CalendarSheet';
-import { ErrorNotice, Notice, StatusChip, type StatusKind } from '../../components/Feedback';
+import { ErrorNotice, Notice, StatusChip, StatusLine, type StatusKind } from '../../components/Feedback';
+import { pickNotice } from '../../lib/noticeLevels';
 import { Chip } from '../../components/Choices';
 import { Icon } from '../../components/Icon';
 import { Screen, Title, TopBar, Avatar, useDocumentTitle } from '../../components/Layout';
-import { PlaceCard } from '../../components/PlaceCard';
+import { HomeVisitCard, PlaceCard } from '../../components/PlaceCard';
+import { isHomeVisit } from '../../app/booking/where';
 import { BookingRules } from '../../components/BookingRules';
 import { PhoneField, TextField } from '../../components/Field';
 import { useI18n } from '../../i18n';
@@ -112,6 +114,8 @@ export function ManagePage({ token, booking, reload }: Props): JSX.Element {
   const known = booking.contact ?? { hasEmail: false, hasPhone: false };
   const [late, setLate] = useState<number | null>(booking.lateByMinutes ?? null);
   const [busy, setBusy] = useState(false);
+  // The late chip whose report is on its way (its spinner); the others wait with it.
+  const [sendingLate, setSendingLate] = useState<number | null>(null);
   const [failure, setFailure] = useState<unknown>(null);
   // WEB-18: an action here or on Cl-6 / Cl-9 found the booking changed; the page shows it as it is now.
   const [changed, setChanged] = useState(() => wasChanged(token));
@@ -130,6 +134,8 @@ export function ManagePage({ token, booking, reload }: Props): JSX.Element {
   const gone = booking.status === 'cancelledByClient' || booking.status === 'cancelledByPro' || booking.status === 'declined';
   // WEB-06: a visit that is over (done or missed) leads to the next one, with her details kept (Cl-3).
   const missed = booking.status === 'noShow';
+  // D116: the server says it is a home visit; then her address never shows here, nor in the calendar entry.
+  const home = isHomeVisit(booking);
   const place = pro.city ?? pro.timeZoneID.split('/').at(-1)?.replace(/_/g, ' ') ?? pro.timeZoneID;
 
   const { actions } = booking;
@@ -205,6 +211,7 @@ export function ManagePage({ token, booking, reload }: Props): JSX.Element {
     // WEB-19: one report at a time, and the time she already sent is not sent again.
     if (busy || minutes === late) return;
     setBusy(true);
+    setSendingLate(minutes);
     setFailure(null);
     try {
       const response = await api.reportLate(token, minutes);
@@ -213,6 +220,7 @@ export function ManagePage({ token, booking, reload }: Props): JSX.Element {
       if (!stale(error)) setFailure(error);
     } finally {
       setBusy(false);
+      setSendingLate(null);
     }
   };
 
@@ -284,26 +292,39 @@ export function ManagePage({ token, booking, reload }: Props): JSX.Element {
         </div>
       </div>
 
-      {changed ? (
-        <Notice kind="info" icon="info" live="polite" title={t('bk9.changed.title')} testId="changed">
-          {t('bk9.changed.text')}
-        </Notice>
-      ) : null}
-
-      {((request) =>
-        // JOURNEY-16: a request is about a visit still to come; over a canceled or past one it says nothing true.
-        request === undefined || !active ? null : (
-          <Notice kind="warning" icon="clock" testId="asked-move">
-            {t('bk9.askedMove', { when: `${format.weekdayDate(request.requestedStart)} · ${format.time(request.requestedStart)}`, name: pro.firstName })}
-          </Notice>
-        ))(openRequest(booking))}
-
-      {((request) =>
-        request === undefined || !active ? null : (
-          <Notice kind="quiet" icon="info" testId="declined-move">
-            {t('bk9.declinedMove', { when: `${format.weekdayDate(request.requestedStart)} · ${format.time(request.requestedStart)}`, name: pro.firstName })}
-          </Notice>
-        ))(declinedRequest(booking))}
+      {/* D125: one notice under the title. Her last step not going through (a card) comes first; then the move she
+          asked for, then the one that was declined (lines). JOURNEY-16: a request is about a visit still to come; over
+          a canceled or past one it says nothing true. */}
+      {((asked, declined) => {
+        const top = pickNotice([
+          { key: 'changed', level: 3, when: changed },
+          { key: 'asked', level: 1, when: asked !== undefined && active },
+          { key: 'declined', level: 1, when: declined !== undefined && active },
+        ]);
+        const when = (start: string): string => `${format.weekdayDate(start)} · ${format.time(start)}`;
+        if (top === 'changed') {
+          return (
+            <Notice icon="alert" live="polite" title={t('bk9.changed.title')} testId="changed">
+              {t('bk9.changed.text')}
+            </Notice>
+          );
+        }
+        if (top === 'asked' && asked !== undefined) {
+          return (
+            <StatusLine tone="warning" icon="clock" testId="asked-move">
+              {t('bk9.askedMove', { when: when(asked.requestedStart), name: pro.firstName })}
+            </StatusLine>
+          );
+        }
+        if (top === 'declined' && declined !== undefined) {
+          return (
+            <StatusLine icon="info" testId="declined-move">
+              {t('bk9.declinedMove', { when: when(declined.requestedStart), name: pro.firstName })}
+            </StatusLine>
+          );
+        }
+        return null;
+      })(openRequest(booking), declinedRequest(booking))}
 
       <section class="card" aria-label={t('bk8.summary')} data-testid="booking-card">
         <p class="meta strong">{format.weekdayDate(startsAt)}</p>
@@ -339,18 +360,18 @@ export function ManagePage({ token, booking, reload }: Props): JSX.Element {
               {row(t('bk9.cancel'), cancelSub, cancel === 'free' || cancel === 'allowedWithWarning' ? { to: manageRoute(token, 'cancel') } : { href: message('wa.cancel') }, { danger: true, testId: 'cancel' })}
             </li>
           </ul>
-          <Notice kind={cancel === 'free' ? 'quiet' : 'warning'} testId="policy-note">
+          <StatusLine tone={cancel === 'free' ? 'neutral' : 'warning'} icon="clock" testId="policy-note">
             {cancel === 'free' ? t('bk9.note.free', { deadline }) : t('bk9.note.late', { deadline })}
-          </Notice>
+          </StatusLine>
         </section>
       ) : null}
 
-      {booking.location === undefined || gone ? null : <PlaceCard location={booking.location} />}
+      {gone ? null : home ? <HomeVisitCard professional={pro} /> : booking.location === undefined ? null : <PlaceCard location={booking.location} />}
 
       {booking.status === 'pendingApproval' ? (
-        <Notice kind="warning" icon="clock" title={t('bk10.title', { name: pro.firstName })} testId="pending">
+        <StatusLine tone="warning" icon="clock" title={t('bk10.title', { name: pro.firstName })} testId="pending">
           {t('bk9.pending.text', { name: pro.firstName })}
-        </Notice>
+        </StatusLine>
       ) : null}
 
       {showAttend && attend === null ? (
@@ -431,14 +452,14 @@ export function ManagePage({ token, booking, reload }: Props): JSX.Element {
         </section>
       ) : null}
       {attend === 'yes' ? (
-        <Notice kind="info" icon="check" live="polite" title={t('bk9.attend.thanks')} testId="attend-thanks">
+        <StatusLine tone="success" icon="check" live="polite" title={t('bk9.attend.thanks')} testId="attend-thanks">
           {t('bk9.attend.thanksText', { name: pro.firstName })}
-        </Notice>
+        </StatusLine>
       ) : null}
       {attend === 'no' ? (
-        <Notice kind="quiet" icon="info" live="polite" title={t('bk9.attend.noTitle')} testId="attend-no-text">
+        <StatusLine icon="info" live="polite" title={t('bk9.attend.noTitle')} testId="attend-no-text">
           {t('bk9.attend.noText', { name: pro.firstName })}
-        </Notice>
+        </StatusLine>
       ) : null}
 
       {showLate ? (
@@ -453,7 +474,7 @@ export function ManagePage({ token, booking, reload }: Props): JSX.Element {
           </p>
           <div class="chips" role="group" aria-label={t('bk9.late.title')}>
             {LATE_MINUTES.map((minutes) => (
-              <Chip key={minutes} pressed={late === minutes} disabled={busy} testId={`late-${minutes}`} onToggle={() => { void reportLate(minutes); }}>
+              <Chip key={minutes} pressed={late === minutes} disabled={busy} busy={sendingLate === minutes} testId={`late-${minutes}`} onToggle={() => { void reportLate(minutes); }}>
                 {format.minutes(minutes)}
               </Chip>
             ))}
@@ -467,9 +488,9 @@ export function ManagePage({ token, booking, reload }: Props): JSX.Element {
         <section class="card stack-sm" data-testid="cancelled">
           <h2 class="strong">{booking.status === 'declined' ? t('bk9.declinedTitle') : t('bk9.cancelledTitle')}</h2>
           <p class="meta">{booking.status === 'cancelledByClient' ? t('bk9.cancelledText', { name: pro.firstName }) : t('bk9.cancelledByProText', { name: pro.firstName })}</p>
-          <Link to={manageRoute(token, 'rebook')} class="btn btn-primary" testId="book-again">
+          <LinkButton to={manageRoute(token, 'rebook')} testId="book-again">
             {t('bk9.bookAgain')}
-          </Link>
+          </LinkButton>
         </section>
       ) : null}
 
@@ -477,9 +498,9 @@ export function ManagePage({ token, booking, reload }: Props): JSX.Element {
         <section class="card stack-sm" data-testid="missed">
           <h2 class="strong">{t('bk9.missedTitle')}</h2>
           <p class="meta">{t('bk9.missedText')}</p>
-          <Link to={manageRoute(token, 'rebook')} class="btn btn-primary" testId="book-again">
+          <LinkButton to={manageRoute(token, 'rebook')} testId="book-again">
             {t('bk9.bookAgain')}
-          </Link>
+          </LinkButton>
         </section>
       ) : null}
 
@@ -503,9 +524,9 @@ export function ManagePage({ token, booking, reload }: Props): JSX.Element {
         <section class="card stack-sm" aria-labelledby="next-title" data-testid="book-next">
           <h2 id="next-title" class="strong">{t('bk9.next.title')}</h2>
           <p class="meta">{t('bk9.next.text')}</p>
-          <Link to={manageRoute(token, 'rebook')} class="btn btn-primary" testId="book-again">
+          <LinkButton to={manageRoute(token, 'rebook')} testId="book-again">
             {t('cl2.bookAgain')}
-          </Link>
+          </LinkButton>
         </section>
       ) : null}
 
@@ -522,15 +543,15 @@ export function ManagePage({ token, booking, reload }: Props): JSX.Element {
       {active ? <BookingRules policy={policy} professionalFirstName={pro.firstName} /> : null}
 
       <p class="center">
-        <Link to={manageRoute(token, 'data')} class="link-button" testId="my-data">
+        <LinkButton to={manageRoute(token, 'data')} variant="link" testId="my-data">
           {t('bk9.myData')}
-        </Link>
+        </LinkButton>
       </p>
       <ForgetDevice slug={booking.slug} />
       <CalendarSheet
         open={calendarOpen}
         onClose={() => { setCalendarOpen(false); }}
-        booking={{ bookingId: booking.bookingId, startsAt: booking.startsAt, endsAt: booking.endsAt, serviceNames: [booking.service.name, ...booking.addOns.map((addOn) => addOn.name)], professional: { displayName: pro.displayName, city: pro.city }, place: booking.location }}
+        booking={{ bookingId: booking.bookingId, startsAt: booking.startsAt, endsAt: booking.endsAt, serviceNames: [booking.service.name, ...booking.addOns.map((addOn) => addOn.name)], professional: { displayName: pro.displayName, city: pro.city }, place: home ? undefined : booking.location, atClientHome: home }}
         pageUrl={pageUrl(pro.slug)}
       />
     </Screen>
@@ -548,18 +569,17 @@ function ForgetDevice({ slug }: { slug: string }): JSX.Element | null {
   if (stored === null) return null;
   if (forgotten) {
     return (
-      <Notice kind="quiet" icon="check" live="polite" testId="device-forgotten">
+      <StatusLine tone="success" icon="check" live="polite" testId="device-forgotten">
         {t('bk9.device.forgotten')}
-      </Notice>
+      </StatusLine>
     );
   }
   return (
     <p class="center stack-sm" data-testid="forget-device-row">
       <span class="meta">{t('bk9.device.text')}</span>
-      <button
-        type="button"
-        class="link-button"
-        data-testid="forget-device"
+      <Button
+        variant="link"
+        testId="forget-device"
         onClick={() => {
           forgetDeviceLocally(slug);
           setForgotten(true);
@@ -567,7 +587,7 @@ function ForgetDevice({ slug }: { slug: string }): JSX.Element | null {
         }}
       >
         {t('bk9.device.forget')}
-      </button>
+      </Button>
     </p>
   );
 }

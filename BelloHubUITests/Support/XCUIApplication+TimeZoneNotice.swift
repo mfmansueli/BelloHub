@@ -21,13 +21,4 @@ extension XCUIApplication {
         XCTAssertTrue(landmark.waitToExist(timeout: 10), "\(tab) did not open")
         return app
     }
-
-    /// An item of a menu: iOS does not always pass a SwiftUI identifier to the buttons it draws for a menu, so the
-    /// English label is the fallback (tests that use it run in English).
-    @MainActor
-    func menuItem(_ identifier: String, englishLabel: String) -> XCUIElement {
-        let byID = buttons[identifier].firstMatch
-        if byID.waitToExist(timeout: 3) { return byID }
-        return buttons[englishLabel].firstMatch
-    }
 }

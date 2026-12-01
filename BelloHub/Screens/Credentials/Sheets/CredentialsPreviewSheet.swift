@@ -21,11 +21,12 @@ struct CredentialsPreviewSheet: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: Spacing.lg) {
+                    // Statuses, not warnings (D125): a line, no box.
                     if !showsOnPage {
-                        InlineNotice(style: .info, title: "credentials.preview.hidden")
+                        StatusLine(text: Text("credentials.preview.hidden"), icon: .info)
                             .accessibilityIdentifier("credentialsPreview.hidden")
                     } else if trainings.isEmpty && registration == nil {
-                        InlineNotice(style: .info, title: "credentials.preview.empty")
+                        StatusLine(text: Text("credentials.preview.empty"), icon: .info)
                             .accessibilityIdentifier("credentialsPreview.empty")
                     } else {
                         pageCard
@@ -39,21 +40,19 @@ struct CredentialsPreviewSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button { dismiss() } label: { Text("credentials.preview.done") }
+                    Button(role: .confirm) { dismiss() }
                         .accessibilityIdentifier("credentialsPreview.doneButton")
                         .keyboardShortcut(.defaultAction)
                 }
             }
         }
         .presentationDetents([.large])
-        .presentationBackground(Palette.bg)
     }
 
     /// The card the booking page draws: a heading, each course, then the registration.
     private var pageCard: some View {
         VStack(alignment: .leading, spacing: Spacing.md) {
-            Text("credentials.title").font(Typography.section).foregroundStyle(Palette.ink)
-                .accessibilityAddTraits(.isHeader)
+            SectionHeader("credentials.title", placement: .inline)
             ForEach(trainings) { credential in
                 VStack(alignment: .leading, spacing: Spacing.xxs) {
                     Text(verbatim: credential.title).font(Typography.bodyStrong).foregroundStyle(Palette.ink)

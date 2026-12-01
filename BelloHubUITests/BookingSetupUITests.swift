@@ -60,7 +60,7 @@ final class BookingSetupUITests: XCTestCase {
         app.tapButton("shareLink.suggestion.maria-silva")
         XCTAssertTrue(app.buttons["shareLink.saveAddressButton"].waitToExist(timeout: 5))
         let save = app.buttons["shareLink.saveAddressButton"]
-        XCTAssertTrue(waitUntilEnabled(save), "a valid address can be saved before it can be checked")
+        XCTAssertTrue(save.waitToBeEnabled(timeout: 5), "a valid address can be saved before it can be checked")
         save.tap()
         XCTAssertTrue(app.element("shareLink.qr").waitToExist(timeout: 5))
         XCTAssertTrue(app.element("shareLink.linkText").label.hasSuffix("bellohub.app/maria-silva"))
@@ -72,7 +72,7 @@ final class BookingSetupUITests: XCTestCase {
     /// new address, who sees it, the live preview with both map links, saved and shown on the row.
     func testWhereYouWork() {
         let app = XCUIApplication.launchedOnBookingSetup()
-        app.openMoreRow("more.bookingPageRow")
+        app.openSettingsRow("more.bookingPageRow")
         let row = app.buttons["bookingSettings.workplaceRow"]
         XCTAssertTrue(app.scrollUntilExists(row))
         // The onboarded seed saves an address (UITestSeeding), so she starts with one and removes it.
@@ -103,7 +103,7 @@ final class BookingSetupUITests: XCTestCase {
 
         XCTAssertTrue(app.scrollUntilExists(app.buttons["workplace.saveButton"]))
         let save = app.buttons["workplace.saveButton"]
-        XCTAssertTrue(waitUntilEnabled(save))
+        XCTAssertTrue(save.waitToBeEnabled(timeout: 5))
         save.tap()
         XCTAssertTrue(waitForLabel(app.buttons["workplace.saveButton"], containing: "Saved"))
         XCTAssertTrue(app.buttons["workplace.removeButton"].exists)
@@ -118,7 +118,7 @@ final class BookingSetupUITests: XCTestCase {
     /// SET-21: a swipe on a day off asks before it deletes; Cancel keeps it.
     func testSwipingADayOffAsksFirst() {
         let app = XCUIApplication.launchedOnBookingSetup()
-        app.openMoreRow("more.availabilityRow")
+        app.openSettingsRow("more.availabilityRow")
         XCTAssertTrue(app.scrollUntilExists(app.buttons["availability.addDayOffButton"]))
         app.tapButton("availability.addDayOffButton")
         app.tapButton("availability.dayOffSheet.saveButton")
@@ -137,7 +137,7 @@ final class BookingSetupUITests: XCTestCase {
 
     func testPolicyScreensDoNotStackInALoop() {
         let app = XCUIApplication.launchedOnBookingSetup()
-        app.openMoreRow("more.bookingPageRow")
+        app.openSettingsRow("more.bookingPageRow")
         XCTAssertTrue(app.scrollUntilExists(app.buttons["bookingSettings.noShowRow"]))
         app.tapButton("bookingSettings.noShowRow")
         XCTAssertTrue(app.scrollUntilExists(app.buttons["noShowPolicy.freePeriodRow"]))
@@ -155,12 +155,16 @@ final class BookingSetupUITests: XCTestCase {
 
     func testPoliciesAndQuickReplies() {
         let app = XCUIApplication.launchedOnBookingSetup()
-        app.openMoreRow("more.bookingPageRow")
+        app.openSettingsRow("more.bookingPageRow")
         XCTAssertTrue(app.scrollUntilExists(app.buttons["bookingSettings.cancelRow"]))
 
         // Cancellations: a longer free window changes what clients read.
         app.tapButton("bookingSettings.cancelRow")
-        app.tapButton("cancelPolicy.window.48")
+        // The free window is a native menu (PICK-1); its items carry the formatted length, not an identifier.
+        app.tapButton("cancelPolicy.windowMenu")
+        let fortyEight = app.buttons.matching(NSPredicate(format: "label BEGINSWITH '48'")).firstMatch
+        XCTAssertTrue(fortyEight.waitToExist(timeout: 5), "the 48-hour option is in the menu")
+        fortyEight.tap()
         XCTAssertTrue(app.scrollUntilExists(app.element("cancelPolicy.ruleText")))
         XCTAssertTrue(app.element("cancelPolicy.ruleText").label.contains("48"),
             app.element("cancelPolicy.ruleText").label)
@@ -191,7 +195,7 @@ final class BookingSetupUITests: XCTestCase {
     /// off is kept when she comes back.
     func testSlotIntervalAndCompactDay() {
         let app = XCUIApplication.launchedOnBookingSetup()
-        app.openMoreRow("more.bookingPageRow")
+        app.openSettingsRow("more.bookingPageRow")
         // Start times and the compact day sit under "More options" (routine item 10).
         let moreOptions = app.buttons["bookingSettings.moreOptions"]
         XCTAssertTrue(app.scrollUntilExists(moreOptions))
@@ -220,7 +224,36 @@ final class BookingSetupUITests: XCTestCase {
         XCUIElement.poll(timeout: timeout) { element.exists && element.label.contains(text) }
     }
 
-    private func waitUntilEnabled(_ element: XCUIElement, timeout: TimeInterval = 5) -> Bool {
-        XCUIElement.poll(timeout: timeout) { element.exists && element.isEnabled }
+    /// D115: "Where you see clients" has the setup's cards; home visits save the area alone, and the address search
+    /// fills the fields of her place.
+    func testWhereYouSeeClientsHomeVisitsAndSearch() {
+        let app = XCUIApplication.launchedOnBookingSetup()
+        app.openSettingsRow("more.bookingPageRow")
+        let row = app.buttons["bookingSettings.workplaceRow"]
+        XCTAssertTrue(app.scrollUntilExists(row))
+        app.tapButton("bookingSettings.workplaceRow")
+
+        app.tapButton("workplace.mode.clientHomes")
+        XCTAssertTrue(app.waitUntilGone(app.textFields["workplace.streetField"]), "home visits ask no address")
+        app.type("Zona Sul", intoField: "workplace.areaField")
+        app.dismissKeyboard()
+        XCTAssertTrue(app.scrollUntilExists(app.buttons["workplace.saveButton"]))
+        app.tapButton("workplace.saveButton")
+        XCTAssertTrue(waitForLabel(app.buttons["workplace.saveButton"], containing: "Saved"))
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(app.scrollUntilExists(row))
+        XCTAssertTrue(waitForLabel(row, containing: "Zona Sul"), row.label)
+
+        app.tapButton("bookingSettings.workplaceRow")
+        app.tapButton("workplace.mode.both")
+        app.tapButton("workplace.addressSearchButton")
+        let search = app.searchFields.firstMatch
+        XCTAssertTrue(search.waitToExist(timeout: 5))
+        search.tap()
+        search.typeText("Rua")
+        app.tapButton("addressSearch.result.1")
+        let street = app.textFields["workplace.streetField"]
+        XCTAssertTrue(street.waitToExist(timeout: 5))
+        XCTAssertEqual(street.value as? String, "Avenida Paulista, 900")
     }
 }

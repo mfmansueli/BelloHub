@@ -1,0 +1,336 @@
+[
+ [
+  "services.link.categories",
+  "Services screen: row that opens the list of her service categories (she renames or deletes them there).",
+  "Categories",
+  "Categorias",
+  "Categorias",
+  "Categorías",
+  "Categorías",
+  "Categorie",
+  "Catégories",
+  "Kategorien",
+  "Kategoriler",
+  "Kategori",
+  "श्रेणियाँ",
+  "الفئات"
+ ],
+ [
+  "services.link.categories.subtitle",
+  "Services screen: line under 'Categories', says what she can do on that screen.",
+  "Rename or delete the categories of your services",
+  "Renomeie ou exclua as categorias dos seus serviços",
+  "Mude o nome ou elimine as categorias dos seus serviços",
+  "Cambia el nombre o elimina las categorías de tus servicios",
+  "Cambia el nombre o elimina las categorías de tus servicios",
+  "Rinomina o elimina le categorie dei tuoi servizi",
+  "Renommez ou supprimez les catégories de vos prestations",
+  "Benenne die Kategorien deiner Leistungen um oder lösche sie",
+  "Hizmetlerinizin kategorilerini yeniden adlandırın veya silin",
+  "Ganti nama atau hapus kategori layananmu",
+  "अपनी सेवाओं की श्रेणियों का नाम बदलें या उन्हें हटाएँ",
+  "إعادة تسمية فئات الخدمات أو حذفها"
+ ],
+ [
+  "serviceCategories.title",
+  "Categories screen (pushed from Services): navigation title. Her service categories (Facial, Brows...).",
+  "Categories",
+  "Categorias",
+  "Categorias",
+  "Categorías",
+  "Categorías",
+  "Categorie",
+  "Catégories",
+  "Kategorien",
+  "Kategoriler",
+  "Kategori",
+  "श्रेणियाँ",
+  "الفئات"
+ ],
+ [
+  "serviceCategories.subtitle",
+  "Categories screen: intro above the list. A category lives only on her services: renaming it renames it on every service; deleting it keeps the services, with no category.",
+  "Rename a category and every service in it follows. Delete one and its services stay, with no category.",
+  "Renomeie uma categoria e todos os serviços dela acompanham. Exclua uma e os serviços dela continuam, sem categoria.",
+  "Mude o nome de uma categoria e todos os serviços dela acompanham. Elimine uma e os serviços ficam, sem categoria.",
+  "Cambia el nombre de una categoría y todos sus servicios lo toman. Elimina una y sus servicios se quedan, sin categoría.",
+  "Cambia el nombre de una categoría y todos sus servicios lo toman. Elimina una y sus servicios se quedan, sin categoría.",
+  "Rinomina una categoria e tutti i suoi servizi la seguono. Eliminane una e i suoi servizi restano, senza categoria.",
+  "Renommez une catégorie : toutes ses prestations suivent. Supprimez-en une : ses prestations restent, sans catégorie.",
+  "Benenne eine Kategorie um, und alle Leistungen darin ziehen mit. Lösche eine, und ihre Leistungen bleiben, ohne Kategorie.",
+  "Bir kategoriyi yeniden adlandırdığınızda içindeki tüm hizmetler de güncellenir. Bir kategoriyi sildiğinizde hizmetleri kategorisiz olarak kalır.",
+  "Ganti nama kategori, dan semua layanan di dalamnya ikut berubah. Hapus kategori, dan layanannya tetap ada tanpa kategori.",
+  "किसी श्रेणी का नाम बदलें, तो उसकी सभी सेवाओं में नया नाम आ जाएगा। किसी श्रेणी को हटाएँ, तो उसकी सेवाएँ बिना श्रेणी के बनी रहेंगी।",
+  "عند إعادة تسمية فئة، تتبعها كل الخدمات التي فيها. وعند حذف فئة، تبقى خدماتها بلا فئة."
+ ],
+ [
+  "serviceCategories.count",
+  "Categories screen: line under a category's name, how many of her services are in it. %lld is the number (1 or more).",
+  {
+   "one": "%lld service",
+   "other": "%lld services"
+  },
+  {
+   "one": "%lld serviço",
+   "other": "%lld serviços"
+  },
+  {
+   "one": "%lld serviço",
+   "other": "%lld serviços"
+  },
+  {
+   "one": "%lld servicio",
+   "other": "%lld servicios"
+  },
+  {
+   "one": "%lld servicio",
+   "other": "%lld servicios"
+  },
+  {
+   "one": "%lld servizio",
+   "other": "%lld servizi"
+  },
+  {
+   "one": "%lld prestation",
+   "other": "%lld prestations"
+  },
+  {
+   "one": "%lld Leistung",
+   "other": "%lld Leistungen"
+  },
+  {
+   "one": "%lld hizmet",
+   "other": "%lld hizmet"
+  },
+  {
+   "other": "%lld layanan"
+  },
+  {
+   "one": "%lld सेवा",
+   "other": "%lld सेवाएँ"
+  },
+  {
+   "zero": "%lld خدمة",
+   "one": "خدمة واحدة",
+   "two": "خدمتان",
+   "few": "%lld خدمات",
+   "many": "%lld خدمة",
+   "other": "%lld خدمة"
+  }
+ ],
+ [
+  "serviceCategories.empty.title",
+  "Categories screen: title when none of her services has a category.",
+  "No categories yet",
+  "Nenhuma categoria ainda",
+  "Ainda sem categorias",
+  "Aún no hay categorías",
+  "Aún no hay categorías",
+  "Ancora nessuna categoria",
+  "Aucune catégorie pour l'instant",
+  "Noch keine Kategorien",
+  "Henüz kategori yok",
+  "Belum ada kategori",
+  "अभी कोई श्रेणी नहीं",
+  "لا توجد فئات بعد"
+ ],
+ [
+  "serviceCategories.empty.message",
+  "Categories screen: line under 'No categories yet'. A category is given in the service form (Category row).",
+  "Give a service a category in its form, and it shows here.",
+  "Dê uma categoria a um serviço no formulário dele, e ela aparece aqui.",
+  "Atribua uma categoria a um serviço no respetivo formulário e ela aparece aqui.",
+  "Ponle una categoría a un servicio en su formulario y aparecerá aquí.",
+  "Ponle una categoría a un servicio en su formulario y aparecerá aquí.",
+  "Assegna una categoria a un servizio nel suo modulo e apparirà qui.",
+  "Donnez une catégorie à une prestation dans sa fiche : elle apparaîtra ici.",
+  "Gib einer Leistung in ihrem Formular eine Kategorie, dann erscheint sie hier.",
+  "Bir hizmetin formunda ona kategori verdiğinizde kategori burada görünür.",
+  "Beri kategori pada layanan di formulirnya, lalu kategori itu muncul di sini.",
+  "किसी सेवा के फ़ॉर्म में उसे एक श्रेणी दें, वह यहाँ दिखेगी।",
+  "عند إضافة فئة لخدمة في نموذجها، تظهر هنا."
+ ],
+ [
+  "serviceCategories.row.hint",
+  "Categories screen: VoiceOver hint of a category row. A tap opens the rename alert.",
+  "Renames this category.",
+  "Renomeia esta categoria.",
+  "Muda o nome desta categoria.",
+  "Cambia el nombre de esta categoría.",
+  "Cambia el nombre de esta categoría.",
+  "Rinomina questa categoria.",
+  "Renomme cette catégorie.",
+  "Benennt diese Kategorie um.",
+  "Bu kategoriyi yeniden adlandırır.",
+  "Mengganti nama kategori ini.",
+  "इस श्रेणी का नाम बदलता है।",
+  "يعيد تسمية هذه الفئة."
+ ],
+ [
+  "services.category.rename.action",
+  "Service categories (Categories screen, and the category list of the service form): swipe action, long-press menu item and the alert's confirm button that renames a category.",
+  "Rename",
+  "Renomear",
+  "Mudar o nome",
+  "Cambiar nombre",
+  "Cambiar nombre",
+  "Rinomina",
+  "Renommer",
+  "Umbenennen",
+  "Yeniden adlandır",
+  "Ganti nama",
+  "नाम बदलें",
+  "إعادة التسمية"
+ ],
+ [
+  "services.category.rename.title",
+  "Service categories: title of the alert where she types a new name for a category.",
+  "Rename category",
+  "Renomear categoria",
+  "Mudar o nome da categoria",
+  "Cambiar nombre de la categoría",
+  "Cambiar nombre de la categoría",
+  "Rinomina categoria",
+  "Renommer la catégorie",
+  "Kategorie umbenennen",
+  "Kategoriyi yeniden adlandır",
+  "Ganti nama kategori",
+  "श्रेणी का नाम बदलें",
+  "إعادة تسمية الفئة"
+ ],
+ [
+  "services.category.rename.message",
+  "Service categories: message of the rename alert. Every service in the category is renamed; typing the name of another category she has merges the two.",
+  "Every service in it gets the new name. A name you already use joins the two.",
+  "Todos os serviços dela recebem o novo nome. Um nome que você já usa junta as duas.",
+  "Todos os serviços dela ficam com o novo nome. Um nome que já usa junta as duas.",
+  "Todos sus servicios toman el nuevo nombre. Si ya usas ese nombre, las dos se unen.",
+  "Todos sus servicios toman el nuevo nombre. Si ya usas ese nombre, las dos se unen.",
+  "Tutti i suoi servizi prendono il nuovo nome. Un nome che usi già unisce le due.",
+  "Toutes ses prestations prennent le nouveau nom. Un nom que vous utilisez déjà réunit les deux.",
+  "Alle Leistungen darin bekommen den neuen Namen. Ein Name, den du schon verwendest, führt beide zusammen.",
+  "İçindeki tüm hizmetler yeni adı alır. Zaten kullandığınız bir ad, iki kategoriyi birleştirir.",
+  "Semua layanan di dalamnya mendapat nama baru. Nama yang sudah kamu pakai akan menggabungkan keduanya.",
+  "इसकी हर सेवा को नया नाम मिलेगा। अगर आप यह नाम पहले से इस्तेमाल करते हैं, तो दोनों श्रेणियाँ एक हो जाएँगी।",
+  "تحصل كل خدماتها على الاسم الجديد. وإذا كان الاسم مستخدمًا لفئة أخرى، تُدمج الفئتان."
+ ],
+ [
+  "services.category.delete.title",
+  "Service categories: title of the dialog before a category is deleted. %@ is the category's name, as she wrote it.",
+  "Delete “%@”?",
+  "Excluir “%@”?",
+  "Eliminar “%@”?",
+  "¿Eliminar “%@”?",
+  "¿Eliminar “%@”?",
+  "Eliminare “%@”?",
+  "Supprimer « %@ » ?",
+  "„%@“ löschen?",
+  "“%@” silinsin mi?",
+  "Hapus “%@”?",
+  "“%@” हटाएँ?",
+  "حذف «%@»؟"
+ ],
+ [
+  "services.category.delete.inUse",
+  "Service categories: message of the delete dialog when services use the category. %lld is how many (1 or more); the services stay, only their category is cleared.",
+  {
+   "one": "%lld service will have no category. Nothing else about it changes.",
+   "other": "%lld services will have no category. Nothing else about them changes."
+  },
+  {
+   "one": "%lld serviço ficará sem categoria. Nada mais muda nele.",
+   "other": "%lld serviços ficarão sem categoria. Nada mais muda neles."
+  },
+  {
+   "one": "%lld serviço vai ficar sem categoria. Nada mais muda nele.",
+   "other": "%lld serviços vão ficar sem categoria. Nada mais muda neles."
+  },
+  {
+   "one": "%lld servicio se quedará sin categoría. Nada más cambia en él.",
+   "other": "%lld servicios se quedarán sin categoría. Nada más cambia en ellos."
+  },
+  {
+   "one": "%lld servicio se quedará sin categoría. Nada más cambia en él.",
+   "other": "%lld servicios se quedarán sin categoría. Nada más cambia en ellos."
+  },
+  {
+   "one": "%lld servizio resterà senza categoria. Nient'altro cambia.",
+   "other": "%lld servizi resteranno senza categoria. Nient'altro cambia."
+  },
+  {
+   "one": "%lld prestation n'aura plus de catégorie. Rien d'autre ne change.",
+   "other": "%lld prestations n'auront plus de catégorie. Rien d'autre ne change."
+  },
+  {
+   "one": "%lld Leistung hat dann keine Kategorie mehr. Sonst ändert sich nichts.",
+   "other": "%lld Leistungen haben dann keine Kategorie mehr. Sonst ändert sich nichts."
+  },
+  {
+   "one": "%lld hizmet kategorisiz kalacak. Başka hiçbir şey değişmez.",
+   "other": "%lld hizmet kategorisiz kalacak. Başka hiçbir şey değişmez."
+  },
+  {
+   "other": "%lld layanan tidak akan punya kategori. Tidak ada hal lain yang berubah."
+  },
+  {
+   "one": "%lld सेवा बिना श्रेणी के रह जाएगी। बाकी कुछ नहीं बदलेगा।",
+   "other": "%lld सेवाएँ बिना श्रेणी के रह जाएँगी। बाकी कुछ नहीं बदलेगा।"
+  },
+  {
+   "zero": "ستبقى %lld خدمة بلا فئة. ولن يتغير فيها شيء آخر.",
+   "one": "ستبقى خدمة واحدة بلا فئة. ولن يتغير فيها شيء آخر.",
+   "two": "ستبقى خدمتان بلا فئة. ولن يتغير فيهما شيء آخر.",
+   "few": "ستبقى %lld خدمات بلا فئة. ولن يتغير فيها شيء آخر.",
+   "many": "ستبقى %lld خدمة بلا فئة. ولن يتغير فيها شيء آخر.",
+   "other": "ستبقى %lld خدمة بلا فئة. ولن يتغير فيها شيء آخر."
+  }
+ ],
+ [
+  "services.category.delete.unused",
+  "Service categories: message of the delete dialog when no service uses the category (one she only named in the open form).",
+  "No service uses it.",
+  "Nenhum serviço usa esta categoria.",
+  "Nenhum serviço usa esta categoria.",
+  "Ningún servicio la usa.",
+  "Ningún servicio la usa.",
+  "Nessun servizio la usa.",
+  "Aucune prestation ne l'utilise.",
+  "Keine Leistung verwendet sie.",
+  "Hiçbir hizmet bu kategoriyi kullanmıyor.",
+  "Tidak ada layanan yang memakainya.",
+  "कोई सेवा इसका इस्तेमाल नहीं करती।",
+  "لا تستخدمها أي خدمة."
+ ],
+ [
+  "services.category.delete.confirm",
+  "Service categories: destructive button of the delete dialog.",
+  "Delete category",
+  "Excluir categoria",
+  "Eliminar categoria",
+  "Eliminar categoría",
+  "Eliminar categoría",
+  "Elimina categoria",
+  "Supprimer la catégorie",
+  "Kategorie löschen",
+  "Kategoriyi sil",
+  "Hapus kategori",
+  "श्रेणी हटाएँ",
+  "حذف الفئة"
+ ],
+ [
+  "toast.services.categoryDeleted",
+  "Toast after she deleted a service category (she confirmed first, so no Undo). Its services stay, with no category.",
+  "Category deleted",
+  "Categoria excluída",
+  "Categoria eliminada",
+  "Categoría eliminada",
+  "Categoría eliminada",
+  "Categoria eliminata",
+  "Catégorie supprimée",
+  "Kategorie gelöscht",
+  "Kategori silindi",
+  "Kategori dihapus",
+  "श्रेणी हटा दी गई",
+  "تم حذف الفئة"
+ ]
+]

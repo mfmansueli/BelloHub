@@ -43,14 +43,6 @@ struct SessionPlanContentView: View {
             }
             .onDisappear { viewModel.stopListening() }
             .agendaSheet(item: $agendaSheet)
-            .confirmationDialog(Text("sessionPlan.stop.confirm.title"), isPresented: $confirmsStop,
-                                titleVisibility: .visible) {
-                Button(role: .destructive) { viewModel.end(.stopped) } label: { Text("sessionPlan.stop") }
-                    .accessibilityIdentifier("sessionPlan.stop.confirmButton")
-                Button(role: .cancel) {} label: { Text("common.cancel") }
-            } message: {
-                Text("sessionPlan.stop.confirm.message")
-            }
     }
 
     // MARK: - States
@@ -65,7 +57,7 @@ struct SessionPlanContentView: View {
                 message: Text("sessionPlan.missing.message")
             )
             .accessibilityIdentifier("sessionPlan.missing")
-            .frame(maxHeight: .infinity)
+            .centeredOnScreen()
         } else {
             VisitStateView(
                 prefix: "sessionPlan", isMissing: false, errorMessage: viewModel.errorMessage, retry: viewModel.load
@@ -79,7 +71,7 @@ struct SessionPlanContentView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.lg) {
                 if viewModel.isNew {
-                    Text("sessionPlan.subtitle").font(Typography.body).foregroundStyle(Palette.ink2)
+                    ScreenIntro("sessionPlan.subtitle")
                 }
                 statusNotice
                 if let message = viewModel.saveErrorMessage {
@@ -109,25 +101,17 @@ struct SessionPlanContentView: View {
     @ViewBuilder
     private var statusNotice: some View {
         switch viewModel.status {
+        // Level 2 (D125): a state with one step, not urgent; the explanation is the row's hint.
         case .finished, .stopped:
-            VStack(alignment: .leading, spacing: Spacing.sm) {
-                InlineNotice(style: .info, title: endedTitle, message: Text("sessionPlan.ended.message"))
-                Button { viewModel.resume() } label: { Text("sessionPlan.resume") }
-                    .buttonStyle(.belloSecondary)
-                    .accessibilityIdentifier("sessionPlan.resumeButton")
-            }
-            .accessibilityElement(children: .contain)
-            .accessibilityIdentifier("sessionPlan.endedNotice")
+            ActionLine(
+                text: endedTitle, actionTitle: Text("sessionPlan.resume"), identifier: "sessionPlan.resumeButton",
+                hint: Text("sessionPlan.ended.message"), action: viewModel.resume
+            )
         case .allDone:
-            VStack(alignment: .leading, spacing: Spacing.sm) {
-                InlineNotice(style: .info, title: "sessionPlan.allDone.title",
-                             message: "sessionPlan.allDone.message")
-                Button { viewModel.end(.finished) } label: { Text("sessionPlan.finish") }
-                    .buttonStyle(.belloSecondary)
-                    .accessibilityIdentifier("sessionPlan.finishButton")
-            }
-            .accessibilityElement(children: .contain)
-            .accessibilityIdentifier("sessionPlan.allDoneNotice")
+            ActionLine(
+                text: Text("sessionPlan.allDone.title"), actionTitle: Text("sessionPlan.finish"),
+                identifier: "sessionPlan.finishButton", hint: Text("sessionPlan.allDone.message")
+            ) { viewModel.end(.finished) }
         case .active, nil:
             EmptyView()
         }
@@ -170,12 +154,19 @@ struct SessionPlanContentView: View {
             }
         } label: {
             Image(icon: .ellipsis)
-                .frame(width: Spacing.touchTarget, height: Spacing.touchTarget)
         }
         .accessibilityLabel(Text("sessionPlan.menu.label"))
         // Voice Control: the name as VoiceOver says it, then the short word she is likely to say (P4).
         .accessibilityInputLabels([Text("sessionPlan.menu.label"), Text("voiceControl.more")])
         .accessibilityIdentifier("sessionPlan.menu")
+        // On the menu, not its Stop item: the item is gone once the menu closes, the ellipsis button stays.
+        .anchoredConfirmation(Text("sessionPlan.stop.confirm.title"), isPresented: $confirmsStop) {
+            Button(role: .destructive) { viewModel.end(.stopped) } label: { Text("sessionPlan.stop") }
+                .accessibilityIdentifier("sessionPlan.stop.confirmButton")
+            Button(role: .cancel) {} label: { Text("common.cancel") }
+        } message: {
+            Text("sessionPlan.stop.confirm.message")
+        }
     }
 
     // MARK: - Bottom bar
@@ -204,16 +195,16 @@ struct SessionPlanContentView: View {
 
     private var saveButton: some View {
         Button { viewModel.save() } label: {
-            if viewModel.isSaving {
-                ProgressView()
-            } else if viewModel.didSave, !viewModel.hasChanges {
+            if viewModel.didSave, !viewModel.hasChanges {
                 Text("sessionPlan.saved")
             } else {
                 Text(viewModel.isNew ? "sessionPlan.save" : "sessionPlan.saveChanges")
             }
         }
         .buttonStyle(.belloPrimary)
-        .disabled(!viewModel.canSave)
+        .buttonLoading(viewModel.isSaving)
+        // canSave is false while saving; the loading button already ignores taps, so it is not greyed out too.
+        .disabled(!viewModel.isSaving && !viewModel.canSave)
         .accessibilityIdentifier("sessionPlan.saveButton")
     }
 }

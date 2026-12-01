@@ -22,8 +22,8 @@ export async function sealInBrowser(request: SealRequest): Promise<SealedEnvelop
   return sealPayload(request);
 }
 
-export async function sendEnvelope(token: string, envelope: SealedEnvelope): Promise<void> {
-  await api.submitSealed(token, envelope);
+export async function sendEnvelope(token: string, envelope: SealedEnvelope, link?: 'booking' | 'form'): Promise<void> {
+  await api.submitSealed(token, envelope, link);
 }
 
 /** Her inbox key as her page names it now, read past the page cache (a rotation replaced the one this page loaded). */
@@ -34,6 +34,8 @@ export async function currentInboxKey(slug: string): Promise<InboxKey> {
 
 export interface SealedSend {
   readonly token: string;
+  /** `form` when `token` is a form link's (FORMS-B); absent for a booking's link. */
+  readonly link?: 'booking' | 'form';
   readonly kind: PayloadKind;
   /** Built only when a new envelope is sealed. */
   readonly payload: () => object;
@@ -50,7 +52,7 @@ export interface SealedSend {
 
 export interface SealDeps {
   readonly seal: (request: SealRequest) => Promise<SealedEnvelope>;
-  readonly send: (token: string, envelope: SealedEnvelope) => Promise<void>;
+  readonly send: (token: string, envelope: SealedEnvelope, link?: 'booking' | 'form') => Promise<void>;
 }
 
 const REAL: SealDeps = { seal: sealInBrowser, send: sendEnvelope };
@@ -72,7 +74,7 @@ export async function sealAndSend(request: SealedSend, deps: SealDeps = REAL): P
     const envelope = sealed ?? (await sealTo(key));
     request.keep(envelope, key);
     try {
-      await deps.send(request.token, envelope);
+      await deps.send(request.token, envelope, request.link);
     } catch (error) {
       if (isKeyMismatch(error)) request.keep(null, null);
       throw error;

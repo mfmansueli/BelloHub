@@ -5,172 +5,262 @@
 
 import SwiftUI
 
-/// "Documents": what is on paper or was sent, kept apart by who it belongs to.
+/// "Documents" (D128): everything on paper or sent, in one place, with Health and consents joined in.
 ///
-/// - Her own documentation (consent notes and the photo or file of a signed paper): private to her.
-/// - What the client sent (the health form from the booking page): read here, never required to open the record.
-/// - Sharing with the client: which photos she can see. A signed photo consent is the only thing that allows it, and
-///   it allows only that; no signature opens the rest of the record to anyone.
-/// - Portfolio use: the photos marked one by one for her portfolio, under the same consent, kept apart from sharing.
+/// - Forms and answers: the links still waiting (FORMS-B), the health forms the client sent or she filled in, the
+///   answers to her own forms (FORMS-C), and when the health form should be asked again. "Send form" ends the list.
+/// - Consents: her records of papers signed in person (D55, D60), paper health forms included. Add or open one here.
+/// - Patch tests: record one or open one to change it.
+/// - Photos and export: who may see her photos (a signed photo consent allows only the ones she shares), how many are
+///   marked for her portfolio, and "Export record".
+///
+/// The sheets and the review rule belong to `ClientHealthViewModel`, the same owner as the Health screen, which stays
+/// for a form's answers and for the other ways in (Before you start, Alerts).
 struct ClientDocumentsSection: View {
     let snapshot: ClientProfileSnapshot
     let timeline: ClientTimeline
     let formatters: Formatters
-    let onOpenHealth: () -> Void
-    /// A health form row: Health and consents on that form's answers (CLI-08).
-    var onOpenForm: (UUID) -> Void = { _ in }
+    /// Health forms arrived and not opened yet: their rows say "To see".
+    var newFormIDs: Set<UUID> = []
+    var links: [ClientFormLinkStatus] = []
+    var answers: [ClientFormAnswerLine] = []
+    /// A health form's answers on the Health screen (CLI-08).
+    let onOpenForm: (UUID) -> Void
+    let onSendForm: () -> Void
+    let onExport: () -> Void
+    /// FORMS-B and FORMS-C; nil leaves the rows read-only until they land.
+    var onOpenLink: ((String) -> Void)?
+    var onOpenAnswer: ((UUID) -> Void)?
+    /// A sheet saved something: the record reads the vault again.
+    var onChange: () -> Void = {}
+
+    @State private var health: ClientHealthViewModel
     @Environment(\.locale) private var locale
 
+    init(
+        snapshot: ClientProfileSnapshot, timeline: ClientTimeline, formatters: Formatters,
+        health: @autoclosure () -> ClientHealthViewModel, newFormIDs: Set<UUID> = [],
+        links: [ClientFormLinkStatus] = [], answers: [ClientFormAnswerLine] = [],
+        onOpenForm: @escaping (UUID) -> Void, onSendForm: @escaping () -> Void, onExport: @escaping () -> Void,
+        onOpenLink: ((String) -> Void)? = nil, onOpenAnswer: ((UUID) -> Void)? = nil,
+        onChange: @escaping () -> Void = {}
+    ) {
+        self.snapshot = snapshot
+        self.timeline = timeline
+        self.formatters = formatters
+        _health = State(initialValue: health())
+        self.newFormIDs = newFormIDs
+        self.links = links
+        self.answers = answers
+        self.onOpenForm = onOpenForm
+        self.onSendForm = onSendForm
+        self.onExport = onExport
+        self.onOpenLink = onOpenLink
+        self.onOpenAnswer = onOpenAnswer
+        self.onChange = onChange
+    }
+
     var body: some View {
+        @Bindable var model = health
         VStack(alignment: .leading, spacing: 0) {
-            sectionTitle("clientRecord.documents.own")
-            own
-            sectionTitle("clientRecord.documents.fromClient")
-            fromClient
-            sectionTitle("clientRecord.documents.sharing")
-            sharing
-            sectionTitle("clientRecord.documents.portfolio")
-            portfolio
-            Button(action: onOpenHealth) {
-                Label { Text("clientRecord.documents.manage") } icon: { Image(icon: .document) }
-            }
-            .buttonStyle(.belloSecondary)
-            .padding(.top, Spacing.lg)
-            .accessibilityIdentifier("clientRecord.documents.manage")
+            sectionTitle("clientRecord.documents.forms")
+            forms
+            sectionTitle("clientRecord.documents.consents")
+            consents
+            sectionTitle("clientRecord.documents.patchTests")
+            patchTests
+            sectionTitle("clientRecord.documents.photosExport")
+            photosAndExport
+            FooterNote(text: "clientRecord.documents.own.private", icon: .lock)
+                .padding(.top, Spacing.sm)
         }
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("clientRecord.documents")
+        .task { await health.load() }
+        .belloSheet(item: $model.patchSheet, onDismiss: sheetClosed) { sheet in PatchTestSheet(viewModel: sheet) }
+        .belloSheet(item: $model.consentSheet, onDismiss: sheetClosed) { sheet in
+            ConsentRecordSheet(viewModel: sheet)
+        }
     }
 
     // MARK: - Sections
 
-    @ViewBuilder
-    private var own: some View {
-        if snapshot.consents.isEmpty {
-            emptyLine("clientRecord.documents.own.empty")
-        } else {
+    private var forms: some View {
+        VStack(alignment: .leading, spacing: Spacing.sm) {
             ListCard(dividerInset: Spacing.md) {
-                ForEach(snapshot.consents) { consent in
-                    ConsentRecordRow(record: consent, formatters: formatters,
-                                     identifier: "clientRecord.documents.consent.\(consent.id.uuidString)",
-                                     action: onOpenHealth)
-                }
+                ForEach(links) { link in linkRow(link) }
+                ForEach(snapshot.forms) { form in formRow(form) }
+                ForEach(answers) { answer in answerRow(answer) }
+                Button(action: onSendForm) { AddRowLabel(title: "clientRecord.documents.sendForm") }
+                    .buttonStyle(.plain)
+                    .padding(.horizontal, Spacing.md)
+                    .accessibilityIdentifier("clientRecord.documents.sendForm")
+            }
+            if health.reviewStatus != nil {
+                HealthReviewLine(months: health.reviewMonths, status: health.reviewStatus, formatters: formatters)
+                    .padding(.horizontal, Spacing.xs)
             }
         }
-        FooterNote(text: "clientRecord.documents.own.private", icon: .lock)
-            .padding(.top, Spacing.sm)
     }
 
-    @ViewBuilder
-    private var fromClient: some View {
-        let forms = snapshot.forms
-        if forms.isEmpty {
-            emptyLine("clientRecord.documents.fromClient.empty")
-        } else {
-            ListCard(dividerInset: Spacing.md) {
-                ForEach(forms) { form in formRow(form) }
+    private var consents: some View {
+        ListCard(dividerInset: Spacing.md) {
+            ForEach(health.consents) { consent in
+                ConsentRecordRow(record: consent, formatters: formatters,
+                                 identifier: "clientRecord.documents.consent.\(consent.id.uuidString)",
+                                 action: { health.open(consent) })
             }
+            Button { health.startConsent() } label: { AddRowLabel(title: "health.consent.add") }
+                .buttonStyle(.plain)
+                .padding(.horizontal, Spacing.md)
+                .accessibilityIdentifier("clientRecord.documents.addConsent")
         }
-        FooterNote(text: "clientRecord.documents.fromClient.note", icon: .info)
-            .padding(.top, Spacing.sm)
     }
+
+    private var patchTests: some View {
+        ListCard(dividerInset: Spacing.md) {
+            ForEach(health.patchTests.sorted { $0.testedAt > $1.testedAt }) { test in
+                PatchTestRow(patchTest: test, formatters: formatters,
+                             identifier: "clientRecord.documents.patchTest.\(test.id.uuidString)",
+                             action: { health.open(test) })
+            }
+            Button { health.startPatchTest() } label: { AddRowLabel(title: "health.patch.record") }
+                .buttonStyle(.plain)
+                .padding(.horizontal, Spacing.md)
+                .accessibilityIdentifier("clientRecord.documents.recordPatchTest")
+        }
+    }
+
+    private var photosAndExport: some View {
+        ListCard(dividerInset: Spacing.md) {
+            VStack(alignment: .leading, spacing: Spacing.xxs) {
+                Text("clientRecord.documents.photos").font(Typography.bodyStrong).foregroundStyle(Palette.ink)
+                Text(hasPhotoConsent
+                     ? "clientRecord.documents.sharing.consented" : "clientRecord.documents.sharing.private")
+                    .font(Typography.meta).foregroundStyle(Palette.ink2)
+                    .fixedSize(horizontal: false, vertical: true)
+                Text(verbatim: photoCounts)
+                    .font(Typography.footnote).foregroundStyle(Palette.ink2)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .padding(Spacing.md)
+            .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("clientRecord.documents.sharingCard")
+            Button(action: onExport) {
+                ListRowContent(title: Text("clientProfile.record.export"), accessories: [.chevron]) {
+                    Text("clientRecord.documents.export.detail")
+                } badges: {
+                    EmptyView()
+                }
+                .padding(Spacing.md)
+                .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("clientRecord.documents.export")
+        }
+    }
+
+    // MARK: - Rows
+
+    private func formRow(_ form: HealthForm) -> some View {
+        Button { onOpenForm(form.id) } label: {
+            // The chips under the text, never beside it (ROW-1).
+            ListRowContent(title: Text("clientRecord.documents.healthForm"), accessories: [.chevron]) {
+                Text(spoken: formDetail(form), locale: locale)
+            } badges: {
+                if newFormIDs.contains(form.id) {
+                    StatusChip(label: "clientRecord.timeline.toSee", style: StatusPalette.pending)
+                }
+                if form.signedAt != nil {
+                    StatusChip(label: "health.consent.status.signed", style: StatusPalette.confirmed)
+                } else {
+                    StatusChip(label: "health.consent.status.notSigned", style: StatusPalette.pending)
+                }
+            }
+            .padding(Spacing.md)
+            .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .combine)
+        .accessibilityHint(Text("clientRecord.documents.healthForm.openHint"))
+        .accessibilityIdentifier("clientRecord.documents.form.\(form.id.uuidString)")
+    }
+
+    private func linkRow(_ link: ClientFormLinkStatus) -> some View {
+        let state: LocalizedStringResource = link.isShared ? "clientRecord.link.shared" : "clientRecord.link.created"
+        let waiting = LocalizedStringResource("clientRecord.timeline.link.noAnswer").resolved(in: locale)
+        return Button { onOpenLink?(link.id) } label: {
+            ListRowContent(title: Text(verbatim: link.formTitle), accessories: onOpenLink == nil ? [] : [.chevron]) {
+                Text(verbatim: "\(state.resolved(in: locale)) · \(waiting)")
+            } badges: {
+                EmptyView()
+            }
+            .padding(Spacing.md)
+            .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .disabled(onOpenLink == nil)
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("clientRecord.documents.link.\(link.id)")
+    }
+
+    private func answerRow(_ answer: ClientFormAnswerLine) -> some View {
+        let version = answer.version
+        let detail = LocalizedStringResource("clientRecord.timeline.version", defaultValue: "Version \(version)")
+            .resolved(in: locale)
+        return Button { onOpenAnswer?(answer.id) } label: {
+            ListRowContent(title: Text(verbatim: answer.formTitle), accessories: [.chevron]) {
+                Text(verbatim: "\(formatters.shortDate(answer.at)) · \(detail)")
+            } badges: {
+                if !answer.isReviewed {
+                    StatusChip(label: "clientRecord.timeline.toReview", style: StatusPalette.pending)
+                }
+            }
+            .padding(Spacing.md)
+            .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .disabled(onOpenAnswer == nil)
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("clientRecord.documents.answer.\(answer.id.uuidString)")
+    }
+
+    // MARK: - Words
 
     private var photos: [Photo] { timeline.visits.flatMap(\.photos) + timeline.unlinkedPhotos }
 
-    private var hasPhotoConsent: Bool { PhotoConsentRules.latestPhotoConsent(snapshot.consents) != nil }
+    private var hasPhotoConsent: Bool { PhotoConsentRules.latestPhotoConsent(health.consents) != nil }
 
-    private var sharing: some View {
+    /// "Shared: 2 · Private: 5 · Portfolio: 1": the counts that used to fill two cards, on one line.
+    private var photoCounts: String {
         let shared = photos.filter { $0.visibility == .shareWithClient }.count
         let privateCount = photos.filter { $0.visibility == .professionalOnly }.count
-        return infoCard(identifier: "clientRecord.documents.sharingCard") {
-            Text(LocalizedStringResource(
-                "clientRecord.documents.sharing.withClient", defaultValue: "Photos the client can see: \(shared)"
-            ).localized(in: locale))
-            .font(Typography.body).foregroundStyle(Palette.ink)
-            Text(LocalizedStringResource(
-                "clientRecord.documents.sharing.privateCount", defaultValue: "Private photos: \(privateCount)"
-            ).localized(in: locale))
-            .font(Typography.body).foregroundStyle(Palette.ink)
-            Text(hasPhotoConsent
-                 ? "clientRecord.documents.sharing.consented" : "clientRecord.documents.sharing.private")
-                .font(Typography.meta).foregroundStyle(Palette.ink2)
-        }
-    }
-
-    private var portfolio: some View {
-        let marked = photos.filter { $0.visibility == .portfolio }.count
-        return infoCard(identifier: "clientRecord.documents.portfolioCard") {
-            Text(LocalizedStringResource(
-                "clientRecord.documents.portfolio.count", defaultValue: "Photos marked for portfolio: \(marked)"
-            ).localized(in: locale))
-            .font(Typography.body).foregroundStyle(Palette.ink)
-            Text("clientRecord.documents.portfolio.note").font(Typography.meta).foregroundStyle(Palette.ink2)
-        }
-    }
-
-    private func infoCard(identifier: String, @ViewBuilder content: () -> some View) -> some View {
-        VStack(alignment: .leading, spacing: Spacing.sm) { content() }
-            .padding(Spacing.md)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .belloCard(cornerRadius: Radius.tile)
-            .accessibilityElement(children: .combine)
-            .accessibilityIdentifier(identifier)
-    }
-
-    // MARK: - Pieces
-
-    private func formRow(_ form: HealthForm) -> some View {
-        Button { onOpenForm(form.id) } label: { formRowLabel(form) }
-            .buttonStyle(.plain)
-            .accessibilityHint(Text("clientRecord.documents.healthForm.openHint"))
-            .accessibilityIdentifier("clientRecord.documents.form.\(form.id.uuidString)")
-    }
-
-    private func formRowLabel(_ form: HealthForm) -> some View {
-        HStack(spacing: Spacing.row) {
-            VStack(alignment: .leading, spacing: Spacing.xxs) {
-                Text("clientRecord.documents.healthForm")
-                    .font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                Text(spoken: formDetail(form), locale: locale)
-                    .font(Typography.meta).foregroundStyle(Palette.ink2)
-            }
-            Spacer(minLength: Spacing.sm)
-            if form.signedAt != nil {
-                StatusChip(label: "health.consent.status.signed", style: StatusPalette.confirmed)
-            } else {
-                StatusChip(label: "health.consent.status.notSigned", style: StatusPalette.pending)
-            }
-            Image(icon: .forward)
-                .iconFont(13, weight: .semibold)
-                .foregroundStyle(Palette.ink2)
-                .accessibilityHidden(true)
-        }
-        .padding(Spacing.md)
-        .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)
-        .contentShape(Rectangle())
-        .accessibilityElement(children: .combine)
+        let portfolio = photos.filter { $0.visibility == .portfolio }.count
+        return LocalizedStringResource(
+            "clientRecord.documents.photoCounts",
+            defaultValue: "Shared: \(shared) · Private: \(privateCount) · Portfolio: \(portfolio)"
+        ).resolved(in: locale)
     }
 
     private func formDetail(_ form: HealthForm) -> String {
-        let who = form.filledBy == .client
-            ? LocalizedStringResource("clientRecord.documents.healthForm.byClient").resolved(in: locale)
-            : LocalizedStringResource("clientRecord.documents.healthForm.byYou").resolved(in: locale)
-        guard let signedAt = form.signedAt else { return who }
-        return "\(formatters.shortDate(signedAt)) · \(who)"
+        let who: LocalizedStringResource = form.filledBy == .client
+            ? "clientRecord.documents.healthForm.byClient" : "clientRecord.documents.healthForm.byYou"
+        guard let signedAt = form.signedAt else { return who.resolved(in: locale) }
+        return "\(formatters.shortDate(signedAt)) · \(who.resolved(in: locale))"
     }
 
     private func sectionTitle(_ title: LocalizedStringKey) -> some View {
-        Text(title)
-            .font(Typography.section)
-            .foregroundStyle(Palette.ink)
-            .accessibilityAddTraits(.isHeader)
-            .padding(.top, Spacing.section)
-            .padding(.bottom, Spacing.row)
+        SectionHeader(title: Text(title))
     }
 
-    private func emptyLine(_ text: LocalizedStringKey) -> some View {
-        Text(text)
-            .font(Typography.meta)
-            .foregroundStyle(Palette.ink2)
-            .frame(maxWidth: .infinity, alignment: .leading)
+    private func sheetClosed() {
+        health.reload()
+        onChange()
     }
 }

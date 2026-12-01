@@ -25,34 +25,40 @@ struct FollowUpsContentView: View {
     private var formatters: Formatters { viewModel.settings.formatters(locale: locale) }
 
     var body: some View {
-        ScrollView {
-            TimelineView(.everyMinute) { context in
-                VStack(alignment: .leading, spacing: Spacing.row) {
-                    Text("followUpQueue.subtitle")
-                        .font(Typography.body).foregroundStyle(Palette.ink2)
-                        .accessibilityIdentifier("followUps.subtitle")
-                    requests(
-                        count: viewModel.requestCount(now: context.date),
-                        route: viewModel.requestRoute(now: context.date)
-                    )
-                    ScreenStateView(
-                        phase: viewModel.phase(now: context.date), prefix: "followUps", retry: viewModel.retry
-                    ) {
-                        EmptyState(
-                            icon: .repeatArrows, title: "followUps.empty.title", message: "followUps.empty.message"
-                        )
+        // With nobody to follow up, the empty state is the screen and sits in its middle (`CenteredScreen`), under
+        // the booking requests row when there are requests.
+        TimelineView(.everyMinute) { context in
+            let phase = viewModel.phase(now: context.date)
+            let requestsRow = requests(
+                count: viewModel.requestCount(now: context.date), route: viewModel.requestRoute(now: context.date)
+            )
+            if phase == .empty {
+                CenteredScreen {
+                    requestsRow
+                    EmptyState(icon: .repeatArrows, title: "followUps.empty.title", message: "followUps.empty.message")
                         .accessibilityIdentifier("followUps.empty")
-                    } content: {
-                        sections(viewModel.queue(now: context.date))
-                    }
                 }
+                // What UI tests wait on to know the queue is open; it was on the intro line, which went (COPY-1).
+                .accessibilityIdentifier("followUps.screen")
+            } else {
+                ScrollView {
+                    VStack(alignment: .leading, spacing: Spacing.row) {
+                        requestsRow
+                        ScreenStateView(phase: phase, prefix: "followUps", retry: viewModel.retry) {
+                            EmptyView()
+                        } content: {
+                            sections(viewModel.queue(now: context.date))
+                        }
+                    }
+                    .padding(.horizontal, Spacing.gutter)
+                    .padding(.bottom, Spacing.lg)
+                }
+                .accessibilityIdentifier("followUps.screen")
             }
-            .padding(.horizontal, Spacing.gutter)
-            .padding(.bottom, Spacing.lg)
         }
         .background(Palette.bg)
         .navigationTitle(Text("followUpQueue.title"))
-        .navigationBarTitleDisplayMode(.large)
+        .navigationBarTitleDisplayMode(.inline)
         .refreshable { await viewModel.refreshAsync() }
         .task { viewModel.start() }
         .onChange(of: messages.recentlyOpened) { viewModel.chatsChanged() }
@@ -72,15 +78,16 @@ struct FollowUpsContentView: View {
         // the filter is a different list, so it does not animate (the filter is the context).
         return VStack(alignment: .leading, spacing: Spacing.row) {
             filters(queue)
+            // A row may be stale and nothing is blocked: an action line with Try again (D125).
             if viewModel.refreshFailed {
-                ErrorNotice(
-                    message: String(interface: LocalizedStringResource(
+                ActionLine(
+                    text: Text(verbatim: String(interface: LocalizedStringResource(
                         "followUpQueue.error.refresh",
                         defaultValue: "Some chats you opened couldn't be read, so a row may be out of date."
-                    )),
-                    actionTitle: "clientProfile.error.retry", action: viewModel.chatsChanged
+                    ))),
+                    tone: .attention, actionTitle: Text("clientProfile.error.retry"),
+                    identifier: "followUps.refreshError", action: viewModel.chatsChanged
                 )
-                .accessibilityIdentifier("followUps.refreshError")
             }
             if rows.isEmpty {
                 Text("followUpQueue.filterEmpty")

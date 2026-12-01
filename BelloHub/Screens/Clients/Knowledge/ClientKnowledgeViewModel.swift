@@ -99,19 +99,32 @@ final class ClientKnowledgeViewModel {
         }
     }
 
-    /// Adds a saved option (or one she just created) to `section`; the same words already there are not repeated.
-    /// A saved word is offered only while the list does not already say it, by the list's own rule (case and accents
-    /// ignored), so a chip never shows for something a tap would refuse.
-    func offers(_ name: String, in section: KnowledgeSection) -> Bool {
-        if case .added = KnowledgeListRules.adding(name, to: entries(in: section)) { return true }
-        return false
-    }
-
+    /// Adds a word she just created in the add sheet to `section`; the same words already there are not repeated.
     func add(_ entry: String, to section: KnowledgeSection) {
         if case .added(let updated) = KnowledgeListRules.adding(entry, to: entries(in: section)) {
             lists[section] = updated
             duplicateIn = nil
         }
+    }
+
+    /// The ticks of the pushed list of `section` changed (D108): unticked words leave the list, ticked ones join it at
+    /// the end (`KnowledgeChoice`).
+    func choose(_ chosen: Set<String>, among options: [String], in section: KnowledgeSection) {
+        lists[section] = KnowledgeChoice.applying(chosen, among: options, to: entries(in: section))
+        duplicateIn = nil
+    }
+
+    /// One of her saved words was deleted from the pushed list of `section` (owner, 2026-11-28): it leaves this
+    /// client's list too (`KnowledgeChoice.removing`). Done saves that; Cancel brings it back.
+    func savedWordDeleted(_ word: String, in section: KnowledgeSection) {
+        lists[section] = KnowledgeChoice.removing(word, from: entries(in: section))
+        duplicateIn = nil
+    }
+
+    /// She renamed one of her saved words from the pushed list: this client's entry follows
+    /// (`KnowledgeChoice.renaming`).
+    func savedWordRenamed(from old: String, to new: String, in section: KnowledgeSection) {
+        lists[section] = KnowledgeChoice.renaming(old, to: new, in: entries(in: section))
     }
 
     /// She fixed an entry in place (CLI-17). Kept as typed while she edits; Done trims it and drops it if emptied or

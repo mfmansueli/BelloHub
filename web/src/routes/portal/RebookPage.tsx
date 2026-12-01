@@ -263,7 +263,7 @@ function Rebook({ token, info }: { token: string; info: RebookInfo }): JSX.Eleme
             {load.status === 'loading' ? (
               <div class="skeleton skeleton-block" aria-busy="true" />
             ) : (
-              <SlotChoices key={day ?? ''} slots={slots} more={moreSlots} selected={pick} formatter={format} onSelect={setPick} label={t('cl3.time')} />
+              <SlotChoices key={day ?? ''} slots={slots} more={moreSlots} selected={pick} formatter={format} onSelect={(slot) => { if (!busy) setPick(slot); }} label={t('cl3.time')} />
             )}
           </div>
         </>

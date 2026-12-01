@@ -55,9 +55,7 @@ extension TreatmentFlowViewModel {
 
     /// A quick answer tapped again: its line leaves the field; what she typed around it stays.
     func removeTag(_ name: String, field: TreatmentFormField) {
-        let kept = draft.value(for: field.key).components(separatedBy: .newlines)
-            .filter { OptionNameRules.match(name, in: [$0]) == nil }
-        set(kept.joined(separator: "\n"), for: field.key)
+        set(TreatmentOptionEdits.removing(name, from: draft.value(for: field.key), input: .text), for: field.key)
     }
 
     /// Adds a product to the products field, and to her product list when she saves it.
@@ -69,7 +67,9 @@ extension TreatmentFlowViewModel {
         Task {
             do {
                 let existing = try await repository.products()
-                try await repository.save(Product(name: name, position: PositionRules.next(after: existing)))
+                let product = Product(name: name, position: PositionRules.next(after: existing))
+                try await repository.save(product)
+                products.append(product)
                 toasts.show(TreatmentToast.savedForNextTime)
             } catch {
                 productNames.removeAll { $0 == name }
@@ -97,7 +97,7 @@ extension TreatmentFlowViewModel {
 
     /// Where a saved answer of this field lives when it is not her template's: the fields every visit has, and the
     /// techniques, which she shares across professions.
-    private func savedContext(for field: TreatmentFormField) -> OptionContext? {
+    func savedContext(for field: TreatmentFormField) -> OptionContext? {
         switch field.role {
         case .technique: .technique
         case .reaction: .reaction

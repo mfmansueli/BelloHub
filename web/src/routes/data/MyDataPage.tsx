@@ -110,7 +110,7 @@ function MyData({ token, context }: { token: string; context: FormContext }): JS
           <Icon name="download" />
           {sent.has('copy') ? t('cl7.sentCopy', { name: pro.firstName }) : t('cl7.copy', { name: pro.firstName })}
         </Button>
-        <Button variant="tertiary" disabled={sent.has('delete')} onClick={() => { setOpen('delete'); }} testId="ask-delete">
+        <Button variant="destructive" disabled={sent.has('delete')} onClick={() => { setOpen('delete'); }} testId="ask-delete">
           {sent.has('delete') ? t('cl7.sentDelete', { name: pro.firstName }) : t('cl7.delete', { name: pro.firstName })}
         </Button>
       </div>
@@ -207,7 +207,7 @@ function RequestSheet({ kind, token, context, onClose, onSent }: SheetProps): JS
   };
 
   return (
-    <Sheet open onClose={onClose} title={kind === 'delete' ? t('cl7.form.title.delete', { name: pro.firstName }) : t('cl7.form.title.copy', { name: pro.firstName })} testId="request-sheet" closeButton={false}>
+    <Sheet open onClose={() => { if (!busy) onClose(); }} title={kind === 'delete' ? t('cl7.form.title.delete', { name: pro.firstName }) : t('cl7.form.title.copy', { name: pro.firstName })} testId="request-sheet" closeButton={false}>
       <form
         class="stack mt-md"
         noValidate
@@ -227,8 +227,9 @@ function RequestSheet({ kind, token, context, onClose, onSent }: SheetProps): JS
         </div>
       ) : null}
         <ErrorNotice error={failure} />
-        <Button type="submit" busy={busy} testId="send-request">{t('cl7.send')}</Button>
-        <Button variant="tertiary" onClick={onClose} testId="cancel-request">{t('common.cancel')}</Button>
+        {/* Asking her to delete everything is the final step of a destructive action: the confirmation level. */}
+        <Button type="submit" variant={kind === 'delete' ? 'destructiveConfirm' : 'primary'} busy={busy} testId="send-request">{t('cl7.send')}</Button>
+        <Button variant="tertiary" disabled={busy} onClick={onClose} testId="cancel-request">{t('common.cancel')}</Button>
       </form>
     </Sheet>
   );

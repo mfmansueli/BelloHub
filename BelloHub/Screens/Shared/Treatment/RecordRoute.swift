@@ -12,6 +12,8 @@ enum RecordRoute: Hashable, Sendable {
     case history(clientID: UUID)
     /// One visit's full details: everything its record says, its photos, incidents, documents and change history.
     case visit(recordID: UUID)
+    /// The review of one answer to one of her forms (FORMS-C, D133).
+    case formResponse(clientID: UUID, responseID: UUID)
 }
 
 /// The record's sheets.
@@ -25,6 +27,9 @@ enum RecordSheet: Hashable, Identifiable, Sendable {
     case exportRecord(clientID: UUID)
     /// Photos that belong to no visit, to place each one in the visit it came from.
     case organizePhotos(clientID: UUID)
+    /// "Send form" (D132): the health form or one of her own forms, by an individual link; with `linkID`, that
+    /// link's status.
+    case sendForm(clientID: UUID, linkID: UUID? = nil)
 
     var id: Self { self }
 }

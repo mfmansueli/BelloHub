@@ -35,31 +35,26 @@ struct WelcomeBackNotice: View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
             switch iCloud {
             case .found(let open):
-                InlineNotice(
-                    style: .info, title: Text("onb.welcomeBack.iCloud.foundTitle"),
-                    message: Text("onb.welcomeBack.iCloud.foundMessage")
+                // Something to do that does not block (D125): one action line; Continue stays the step's one primary
+                // action, for starting again instead.
+                ActionLine(
+                    text: Text("onb.welcomeBack.iCloud.foundTitle"), actionTitle: Text("onb.welcomeBack.iCloud.open"),
+                    identifier: "onboarding.welcomeBack.openRecords",
+                    hint: Text("onb.welcomeBack.iCloud.foundMessage"), action: open
                 )
-                .accessibilityIdentifier("onboarding.welcomeBack.found")
-                // Secondary: Continue stays the step's one primary action, for starting again instead.
-                Button { open() } label: { Text("onb.welcomeBack.iCloud.open") }
-                    .buttonStyle(.belloSecondary)
-                    .accessibilityIdentifier("onboarding.welcomeBack.openRecords")
             case .looking:
-                InlineNotice(
-                    style: .info, title: Text("onb.welcomeBack.title"), message: Text("onb.welcomeBack.iCloud.message")
+                // A status while she waits (D125): lines, no box.
+                StatusLine(
+                    title: Text("onb.welcomeBack.title"), text: Text("onb.welcomeBack.iCloud.message"), icon: .cloud
                 )
                 .accessibilityIdentifier("onboarding.welcomeBack")
-                HStack(spacing: Spacing.sm) {
-                    ProgressView()
-                    Text("onb.welcomeBack.iCloud.looking").font(Typography.meta).foregroundStyle(Palette.ink2)
-                }
-                .frame(minHeight: Spacing.touchTarget)
-                .accessibilityElement(children: .combine)
-                .accessibilityIdentifier("onboarding.welcomeBack.looking")
+                StatusLine(text: Text("onb.welcomeBack.iCloud.looking"), isBusy: true)
+                    .frame(minHeight: Spacing.touchTarget)
+                    .accessibilityIdentifier("onboarding.welcomeBack.looking")
                 restoreLink
             case nil:
-                // The notice's id sits on the notice itself: on the stack it would replace the link's own id.
-                InlineNotice(style: .info, title: Text("onb.welcomeBack.title"), message: Text(message))
+                // The notice's id sits on the line itself: on the stack it would replace the link's own id.
+                StatusLine(title: Text("onb.welcomeBack.title"), text: Text(message), icon: .info)
                     .accessibilityIdentifier("onboarding.welcomeBack")
                 restoreLink
             }
@@ -71,8 +66,7 @@ struct WelcomeBackNotice: View {
     private var restoreLink: some View {
         if let url = Self.restoreHelpURL {
             Link(destination: url) { Text("onb.welcomeBack.restore") }
-                .font(Typography.metaStrong).foregroundStyle(Palette.roseText)
-                .frame(minHeight: Spacing.touchTarget)
+                .buttonStyle(.belloLink)
                 .accessibilityIdentifier("onboarding.welcomeBack.restoreLink")
         }
     }

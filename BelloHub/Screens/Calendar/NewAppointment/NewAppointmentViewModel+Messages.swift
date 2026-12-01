@@ -9,7 +9,7 @@ extension NewAppointmentViewModel {
     static var unavailableMessage: String {
         String(interface: LocalizedStringResource(
             "newAppointment.error.load",
-            defaultValue: "We could not read your clients and services. Check that your iPhone is unlocked."
+            defaultValue: "Couldn't open your clients and services. Unlock your iPhone and try again."
         ))
     }
 }

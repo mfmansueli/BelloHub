@@ -90,6 +90,10 @@ struct LaunchOptions: Equatable {
     /// `-uiSessionExpired` starts with the session ended by the server, so the "Sign in again" sheet shows (the dev
     /// provider never expires by itself).
     var expiresSession = false
+    /// `-uiSlowAuth`: every sign-in step and the last server call of a sign-out take `slowAuthDelay`, as Firebase and a
+    /// cold function do on a slow network, so a UI test sees the busy states and that sign-out never waits for them.
+    var slowsAuth = false
+    static let slowAuthDelay = Duration.seconds(3)
 
     // MARK: - Wave 5 hooks (names only, CL-02)
     // Committed before the slices that give them behaviour, so the toast and accessibility slices (R2) and their UI
@@ -107,6 +111,8 @@ struct LaunchOptions: Equatable {
     var uiCrossFade = false
     /// `-uiDimFlashing`: runs the app as with Dim Flashing Lights on (the capture flash is skipped).
     var uiDimFlashing = false
+    /// `-uiReduceTransparency`: runs the app as with Reduce Transparency on (the glass buttons turn solid).
+    var uiReduceTransparency = false
     /// `-uiDifferentiateWithoutColor`: runs the app as with Differentiate Without Color on, so state never rides on
     /// color alone (accessibility-parity.md row 3).
     var uiDifferentiateWithoutColor = false
@@ -115,9 +121,18 @@ struct LaunchOptions: Equatable {
     /// `-uiSync full` (or `syncing`, `offline`, `signedOut`, `error`, `off`): the vault's iCloud status the launch
     /// shows (docs/13 flow 19); up to date when absent.
     var uiSync: String?
+    /// `-uiNow <ISO 8601>`: New appointment counts from this moment instead of the clock, so a UI test that books
+    /// lands on a working day with free times whatever day it runs (on a Saturday the seeded week had none).
+    var uiNow: Date?
     /// `-initCloudKitSchema`: a Debug build on her iPhone writes the vault's CloudKit schema to Development, for the
     /// deploy to Production (docs/14 H2, `scripts/run-device.sh <iPhone> -initCloudKitSchema`).
     var initializesCloudKitSchema = false
+    /// `-uiShowsTestReset`: a UI-test launch shows Plan's test-build reset of the free registrations, which UI tests
+    /// otherwise hide so screenshots and audits show the screen as it ships.
+    var showsTestReset = false
+
+    /// `-devProTesting`: opens the owner's development session with test Pro access, never a store entitlement.
+    var enablesProTesting = false
 
     init() {}
 
@@ -150,15 +165,20 @@ struct LaunchOptions: Equatable {
         showsTimeZoneNotice = arguments.contains("-uiTimeZoneNotice")
         notificationTap = Self.value(after: "-uiNotificationTap", in: arguments)
         expiresSession = arguments.contains("-uiSessionExpired")
+        slowsAuth = arguments.contains("-uiSlowAuth")
         uiToastHold = arguments.contains("-uiToastHold")
         uiBoldText = arguments.contains("-uiBoldText")
         uiButtonShapes = arguments.contains("-uiButtonShapes")
         uiCrossFade = arguments.contains("-uiCrossFade")
         uiDimFlashing = arguments.contains("-uiDimFlashing")
+        uiReduceTransparency = arguments.contains("-uiReduceTransparency")
         uiDifferentiateWithoutColor = arguments.contains("-uiDifferentiateWithoutColor")
         uiDiagnostics = arguments.contains("-uiDiagnostics")
         uiSync = Self.value(after: "-uiSync", in: arguments)
+        uiNow = Self.value(after: "-uiNow", in: arguments).flatMap { try? Date($0, strategy: .iso8601) }
         initializesCloudKitSchema = arguments.contains("-initCloudKitSchema")
+        showsTestReset = arguments.contains("-uiShowsTestReset")
+        enablesProTesting = arguments.contains("-devProTesting")
     }
 
     private static func value(after flag: String, in arguments: [String]) -> String? {

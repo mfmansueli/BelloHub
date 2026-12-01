@@ -42,10 +42,7 @@ struct IncidentRow: View {
 
     private var summary: some View {
         VStack(alignment: .leading, spacing: Spacing.xs) {
-            HStack(alignment: .firstTextBaseline, spacing: Spacing.row) {
-                Text(verbatim: formatters.dateTime(incident.occurredAt))
-                    .font(Typography.footnote).foregroundStyle(Palette.ink2)
-                Spacer(minLength: Spacing.sm)
+            CardMetaLine(text: Text(verbatim: formatters.dateTime(incident.occurredAt))) {
                 IncidentSeverityChip(severity: incident.severity)
             }
             if let symptoms = incident.symptoms {

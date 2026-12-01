@@ -33,31 +33,13 @@ struct LockedView: View {
             .scrollBounceBehavior(.basedOnSize)
         }
         .background { GlowBackdrop() }
-        .sheet(isPresented: $showsRestore) {
+        .belloSheet(isPresented: $showsRestore) {
             if let recoveryKey {
                 RestoreKeySheet(service: recoveryKey) {
                     showsRestore = false
                     Task { await lock.unlock() }
                 }
             }
-        }
-        .confirmationDialog(Text("locked.help.title"), isPresented: $showsWayOut, titleVisibility: .visible) {
-            Button(action: writeToSupport) { Text("help.contact") }
-                .accessibilityIdentifier("locked.help.contactButton")
-            Button(action: onSignOut) { Text("more.signOut") }
-                .accessibilityIdentifier("locked.help.signOutButton")
-            Button(role: .cancel) {} label: { Text("common.cancel") }
-        } message: {
-            Text(verbatim: SignOutWarning.message(
-                String(interface: LocalizedStringResource(
-                    "locked.help.message",
-                    defaultValue: """
-                        Signing out keeps your records on this iPhone, still protected. \
-                        For help, write to \(SupportContact.email).
-                        """
-                )),
-                unsentChanges: unsentChanges
-            ))
         }
         .task(id: scenePhase) {
             // One automatic prompt per appearance, only while the app is in front: the system sheet cannot show
@@ -77,7 +59,7 @@ struct LockedView: View {
                     .multilineTextAlignment(.center)
                     .accessibilityAddTraits(.isHeader)
                     .accessibilityIdentifier("locked.title")
-                Text("locked.subtitle").font(Typography.meta).foregroundStyle(Palette.ink2)
+                ScreenIntro("locked.subtitle")
                     .multilineTextAlignment(.center)
             }
             biometryTile
@@ -138,6 +120,24 @@ struct LockedView: View {
                 .buttonStyle(.belloTertiary)
                 .disabled(lock.isAuthenticating)
                 .accessibilityIdentifier("locked.helpButton")
+                .anchoredConfirmation(Text("locked.help.title"), isPresented: $showsWayOut) {
+                    Button(action: writeToSupport) { Text("help.contact") }
+                        .accessibilityIdentifier("locked.help.contactButton")
+                    Button(role: .destructive, action: onSignOut) { Text("more.signOut") }
+                        .accessibilityIdentifier("locked.help.signOutButton")
+                    Button(role: .cancel) {} label: { Text("common.cancel") }
+                } message: {
+                    Text(verbatim: SignOutWarning.message(
+                        String(interface: LocalizedStringResource(
+                            "locked.help.message",
+                            defaultValue: """
+                                Signing out keeps your records on this iPhone, still protected. \
+                                For help, write to \(SupportContact.email).
+                                """
+                        )),
+                        unsentChanges: unsentChanges
+                    ))
+                }
         }
         .padding(.bottom, Spacing.md)
     }
@@ -174,13 +174,21 @@ struct LockedView: View {
         toasts.show(SupportContact.mailFailedText, kind: .problem)
     }
 
+    /// A missing key blocks the way in (a card); a face not recognized only asks her to try again (a line, D125).
+    @ViewBuilder
     private func failureNotice(_ failure: UnlockFailure) -> some View {
-        InlineNotice(
-            style: failure == .keyMissing ? .warning : .info,
-            title: failure == .keyMissing ? "locked.error.keyMissing.title" : "locked.error.notRecognized.title",
-            message: failure == .keyMissing ? "locked.error.keyMissing.message" : "locked.error.notRecognized.message"
-        )
-        .accessibilityIdentifier("locked.error")
+        if failure == .keyMissing {
+            InlineNotice(
+                style: .warning, title: "locked.error.keyMissing.title", message: "locked.error.keyMissing.message"
+            )
+            .accessibilityIdentifier("locked.error")
+        } else {
+            StatusLine(
+                title: Text("locked.error.notRecognized.title"), text: Text("locked.error.notRecognized.message"),
+                icon: .info
+            )
+            .accessibilityIdentifier("locked.error")
+        }
     }
 }
 

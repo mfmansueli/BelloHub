@@ -24,7 +24,7 @@ struct BookingRequestView: View {
                 link: bookingSetup.setup.slug.map { BookingLink(slug: $0) }, registration: registration,
                 subscription: subscription, toasts: toasts
             ),
-            settings: CalendarSettings(profile: profile.profile)
+            settings: CalendarSettings(profile: profile.profile), term: profile.clientTerm
         )
     }
 }

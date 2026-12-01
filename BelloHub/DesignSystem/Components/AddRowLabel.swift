@@ -11,18 +11,46 @@ import SwiftUI
 struct AddRowLabel: View {
     let title: LocalizedStringKey
 
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
     var body: some View {
-        HStack(spacing: Spacing.row) {
-            // The plus takes the title's font, so it grows with the words at every size, like the plus of Services'
-            // row did before every list used this label.
-            Image(icon: .plus)
-                .font(Typography.bodyStrong)
-                .accessibilityHidden(true)
-            Text(title).font(Typography.bodyStrong)
-            Spacer(minLength: 0)
-        }
-        .foregroundStyle(Palette.roseText)
+        arranged
+            .foregroundStyle(Palette.roseText)
         .frame(minHeight: 56)
         .contentShape(Rectangle())
+    }
+
+    /// At the accessibility sizes the plus sits above the words, which then have the row's whole width: beside it
+    /// "Adicionar consentimento" broke inside its last word at AX3 (owner 2026-11-30, D139m).
+    @ViewBuilder
+    private var arranged: some View {
+        if dynamicTypeSize.isAccessibilitySize {
+            VStack(alignment: .leading, spacing: Spacing.xs) {
+                plus
+                words
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.vertical, Spacing.xs)
+        } else {
+            HStack(spacing: Spacing.row) {
+                plus
+                words
+                Spacer(minLength: 0)
+            }
+        }
+    }
+
+    /// The plus takes the title's font, so it grows with the words at every size.
+    private var plus: some View {
+        Image(icon: .plus)
+            .font(Typography.bodyStrong)
+            .accessibilityHidden(true)
+    }
+
+    /// Wraps between words instead of truncating (ROW-1).
+    private var words: some View {
+        Text(title).font(Typography.bodyStrong)
+            .multilineTextAlignment(.leading)
+            .fixedSize(horizontal: false, vertical: true)
     }
 }

@@ -11,6 +11,8 @@ export interface EmailRequest {
   vars: TemplateVars;
   /** Where she works, only when this client may see it (`lib/location.ts`). */
   place?: PublicLocation | undefined;
+  /** D116: a home visit: the place block says she will message the client for the address, instead of an address. */
+  homeVisit?: { onWhatsApp: boolean } | undefined;
   /** The client's personal link to change or cancel, shown once more as a button in the HTML part. */
   manageLink?: string | undefined;
 }

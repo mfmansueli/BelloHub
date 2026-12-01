@@ -5,7 +5,8 @@
 
 import SwiftUI
 
-/// The body of 3.6: her quick replies, the one she picked filled in for this visit, and the button that opens the chat.
+/// The body of 3.6: the quick reply she picked (a row that pushes the list of them), filled in for this visit, and the
+/// button that opens the chat.
 /// She always reads the text before it opens (D14: the app never sends by itself).
 struct MessageClientContentView: View {
     @State private var viewModel: MessageClientViewModel
@@ -31,7 +32,7 @@ struct MessageClientContentView: View {
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {
-                        Button { dismiss() } label: { Text("common.close") }
+                        Button(role: .close) { dismiss() }
                             .accessibilityIdentifier("messageClient.closeButton")
                             .keyboardShortcut(.cancelAction)
                     }
@@ -39,7 +40,6 @@ struct MessageClientContentView: View {
         }
         .task { await viewModel.loadAsync() }
         .presentationDetents([.large])
-        .presentationBackground(Palette.bg)
     }
 
     private var title: Text {
@@ -73,17 +73,17 @@ struct MessageClientContentView: View {
                     visit: visit, formatters: viewModel.business.formatters(displayLocale: locale), now: Date(),
                     identifier: "messageClient.summary"
                 )
-                Text(viewModel.hasNumber ? "messageClient.subtitle" : "messageClient.subtitle.noNumber")
-                    .font(Typography.body).foregroundStyle(Palette.ink2)
-                    .accessibilityIdentifier("messageClient.subtitle")
+                if !viewModel.hasNumber {
+                    ScreenIntro("messageClient.subtitle.noNumber")
+                        .accessibilityIdentifier("messageClient.subtitle")
+                }
                 replies
                 preview
                 outcome
                 NavigationLink { QuickRepliesView() } label: {
                     Text("messageClient.editTemplates")
-                        .font(Typography.metaStrong).foregroundStyle(Palette.roseText)
-                        .frame(minHeight: Spacing.touchTarget, alignment: .leading)
                 }
+                .buttonStyle(.belloLink)
                 .accessibilityIdentifier("messageClient.editTemplatesLink")
             }
             .padding(.horizontal, Spacing.gutter)
@@ -93,18 +93,13 @@ struct MessageClientContentView: View {
         .safeAreaInset(edge: .bottom) { openButton }
     }
 
+    /// Her replies grow, so one row that pushes their list (D108); the text, filled in, stays on the sheet below.
     private var replies: some View {
-        VStack(alignment: .leading, spacing: Spacing.sm) {
-            Text("messageClient.replies")
-                .font(Typography.metaStrong).foregroundStyle(Palette.ink2)
-                .accessibilityAddTraits(.isHeader)
-            ForEach(viewModel.replies) { reply in
-                ChoiceCard(
-                    title: reply.title, isSelected: reply.id == viewModel.selectedID,
-                    identifier: "messageClient.reply.\(reply.id.uuidString)"
-                ) { viewModel.select(reply) }
-            }
-        }
+        QuickReplyPicker(
+            replies: viewModel.replies, selectedID: viewModel.selectedID, idPrefix: "messageClient",
+            onSelect: viewModel.select, onClosedEditor: viewModel.adoptNewReply(since:),
+            onDeleted: viewModel.replyDeleted
+        )
     }
 
     @ViewBuilder
@@ -121,9 +116,7 @@ struct MessageClientContentView: View {
                     .background(Palette.sageWash, in: RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
                     .accessibilityIdentifier("messageClient.preview")
                 if viewModel.lacksServiceAftercare {
-                    Label { Text("messageClient.aftercare.none") } icon: { Image(icon: .info) }
-                        .font(Typography.meta).foregroundStyle(Palette.ink2)
-                        .accessibilityElement(children: .combine)
+                    StatusLine(text: Text("messageClient.aftercare.none"), icon: .info)
                         .accessibilityIdentifier("messageClient.aftercareNone")
                 }
                 if let from = viewModel.checkInLinkFrom { checkInLater(from) }
@@ -135,18 +128,13 @@ struct MessageClientContentView: View {
     /// JOURNEY-13: before the booked end the check-in link cannot go yet; she sees when it can.
     private func checkInLater(_ from: Date) -> some View {
         let time = viewModel.business.formatters(displayLocale: locale).time(from)
-        return Label {
-            Text(spoken: LocalizedStringResource(
-                "messageClient.aftercare.checkInLater",
-                defaultValue: """
-                    The check-in link can go once the visit ends, at \(time). \
-                    If you send now, the message goes without it.
-                    """
-            ), locale: locale)
-        } icon: { Image(icon: .info) }
-            .font(Typography.meta).foregroundStyle(Palette.ink2)
-            .accessibilityElement(children: .combine)
-            .accessibilityIdentifier("messageClient.checkInLater")
+        return StatusLine(text: Text(spoken: LocalizedStringResource(
+            "messageClient.aftercare.checkInLater",
+            defaultValue: """
+                Until the visit ends at \(time), the message goes without the check-in link.
+                """
+        ), locale: locale), icon: .info)
+        .accessibilityIdentifier("messageClient.checkInLater")
     }
 
     /// Which link the message carries, said quietly: her client's own link to change or cancel, or her booking page and
@@ -154,23 +142,14 @@ struct MessageClientContentView: View {
     @ViewBuilder
     private var linkNote: some View {
         if viewModel.isPreparingLink {
-            HStack(spacing: Spacing.sm) {
-                ProgressView()
-                Text("messageClient.link.preparing")
-            }
-            .font(Typography.meta).foregroundStyle(Palette.ink2)
-            .accessibilityElement(children: .combine)
-            .accessibilityIdentifier("messageClient.linkNote.preparing")
+            StatusLine(text: Text("messageClient.link.preparing"), isBusy: true)
+                .accessibilityIdentifier("messageClient.linkNote.preparing")
         } else if let choice = viewModel.linkChoice, choice.link == nil {
             // SET-08: no client link and her page is not online, so the message goes without one.
-            Label { Text("messageClient.link.none") } icon: { Image(icon: .info) }
-                .font(Typography.meta).foregroundStyle(Palette.ink2)
-                .accessibilityElement(children: .combine)
+            StatusLine(text: Text("messageClient.link.none"), icon: .info)
                 .accessibilityIdentifier("messageClient.linkNote.none")
         } else if let choice = viewModel.linkChoice {
-            Label { Text(linkNoteText(choice)) } icon: { Image(icon: choice.source == .manageLink ? .check : .link) }
-                .font(Typography.meta).foregroundStyle(Palette.ink2)
-                .accessibilityElement(children: .combine)
+            StatusLine(text: Text(linkNoteText(choice)), icon: choice.source == .manageLink ? .check : .link)
                 .accessibilityIdentifier("messageClient.linkNote.\(linkNoteID(choice))")
         }
     }
@@ -233,14 +212,11 @@ struct MessageClientContentView: View {
 
     private var openButton: some View {
         Button { viewModel.open() } label: {
-            if viewModel.isWorking {
-                ProgressView()
-            } else {
-                Text(viewModel.hasNumber ? "messageClient.open" : "messageClient.share")
-            }
+            Text(viewModel.hasNumber ? "messageClient.open" : "messageClient.share")
         }
         .buttonStyle(.belloPrimary)
-        .disabled(viewModel.selectedReply == nil || viewModel.isWorking || viewModel.isPreparingLink)
+        .buttonLoading(viewModel.isWorking)
+        .disabled(viewModel.selectedReply == nil || viewModel.isPreparingLink)
         .padding(.horizontal, Spacing.gutter)
         .padding(.vertical, Spacing.md)
         .background(Palette.bg)

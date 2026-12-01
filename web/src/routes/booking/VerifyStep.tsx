@@ -118,7 +118,7 @@ export function VerifyStep({ profile }: { profile: PublicProfile }): JSX.Element
         {t('bk6.resendIn', { time: ltr(format.countdown(verification.seconds)) })}
       </p>
     ) : (
-      <Button variant="tertiary" inline onClick={verification.send} testId={buttonId}>
+      <Button variant="tertiary" inline busy={verification.status === 'sending'} onClick={verification.send} testId={buttonId}>
         {t('bk6.resend')}
       </Button>
     );
@@ -155,7 +155,8 @@ export function VerifyStep({ profile }: { profile: PublicProfile }): JSX.Element
         >
           <TextField label={t('bk5.email')} value={newEmail} onInput={setNewEmail} type="email" inputMode="email" autoComplete="email" error={emailError} testId="new-email" dir="ltr" />
           <div class="row-flex">
-            <Button inline type="submit" testId="save-email">
+            {/* The step's one primary stays "Verify" in the bar; sending to the new address is the secondary level. */}
+            <Button inline variant="secondary" type="submit" testId="save-email">
               {t('bk6.sendToNew')}
             </Button>
             <Button inline variant="tertiary" onClick={() => { setEditing(false); }} testId="cancel-email">
@@ -180,9 +181,9 @@ export function VerifyStep({ profile }: { profile: PublicProfile }): JSX.Element
         <div class="row-flex">{resendControl('resend-timer', 'resend')}</div>
         {offersHelp ? (
           <p>
-            <button type="button" class="link-button" onClick={() => { setHelpOpen(true); }} data-testid="no-code">
+            <Button variant="link" onClick={() => { setHelpOpen(true); }} testId="no-code">
               {t('bk6.help.link')}
-            </button>
+            </Button>
           </p>
         ) : null}
       </div>

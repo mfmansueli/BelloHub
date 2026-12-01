@@ -58,13 +58,15 @@ Taps from her page / her link: 0 / -
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
 | Bar "Book appointment" (`:43`) | Bk-2 | yes | ✅ | |
+| Her circle (hero) | read only | yes | 🔧 WEB-1 | Her own avatar photo when she publishes it from the app (D109, switch in Booking page settings, on by default); else her initials |
+| Name lines (hero `h1` + `hero-subtitle`) | read only | yes | 🔧 WEB-2 | D119: her business name is the title and her name the line under it; without a business name her name alone; tab title in the same order (`app/booking/identity.ts`); long words stay whole down to 72 % (`useFitTitle`); e2e `identity.spec.ts` |
 | Service row (`:105-121`) | Bk-2 with that service preselected | yes | ✅ | Disabled while paused, with no explanation on the row |
 | Bar "Message {name} on WhatsApp" when paused | `wa.me` | yes | 🔧 5f9e935 | Shown with her published number (1a7e0100); without one, the calm no-number line (WEB-01) |
 | Credentials (`:86`, sheet `:150`) | sheet | yes | ✅ | |
 | Cancellations and changes (rule list) | read only | yes | ✅ | |
 | "Already booked? Find my appointment" (`:138`) | Bk-11 | yes | ✅ | |
 | Notice / legal (`:144`, sheet `:165`) | sheet | yes | ✅ | |
-States: loading - skeleton ✅ · not found - "We could not find this page" ✅ · load failed - Retry ✅ · paused - notice with the return date and the WhatsApp bar or the calm no-number line (🔧 5f9e935) ✅ · first visit needs approval - "New here? {name} confirms your first booking personally" ✅ · zero services - "{name} has no services to book online yet" and no Book bar (WEB-19, 🔧 dba8b44a) ✅.
+States: loading - skeleton ✅ · not found - "We could not find this page" ✅ · load failed - Retry ✅ · paused - notice with the return date and the WhatsApp bar or the calm no-number line (🔧 5f9e935) ✅ · first visit needs approval - "New here? {name} confirms your first booking personally" (a level 1 line, hidden while a pause shows, D125) ✅ · one notice under her name (paused, then paused for this client, then approval; D125) ✅ · zero services - "{name} has no services to book online yet" and no Book bar (WEB-19, 🔧 dba8b44a) ✅.
 Friction: none on the main path.
 Copy issues: `bk1.paused.back` / `bk1.paused.unsure` promise "Send a message" with no way to send one.
 
@@ -77,7 +79,8 @@ Taps from her page: 1
 |---|---|---|---|---|
 | Service options | selection | yes | ✅ | |
 | Add-ons ("Add to your visit") | selection | yes | ✅ | |
-| Guests chips "Just me / +1 / +2" | count | yes | ✅ | Hidden when she allows none; +2 is the most the contract allows (`maxGuests` 0-2), kept by decision in WEB-19 |
+| Guests segmented "Just me / +1 / +2" | count | yes | 🔧 WEB-1 | Segmented since D109 (wraps in long languages at 320 px); hidden when she allows none; +2 is the most the contract allows (`maxGuests` 0-2), kept by decision in WEB-19 |
+| "Search services" (from 8 services) | filters the list | yes | 🔧 WEB-1 | Accent- and case-insensitive; "No service matches" line when empty (D109) |
 | Summary (`:35`) | read only | yes | ✅ | Totals aligned with the server (🔧 e034e8d) |
 | "Continue" | Bk-4 | yes | 🔧 4eb12ef2 | Dimmed until a service is chosen; a tap on it shows "Choose a service first" (WEB-17) |
 States: nothing to load (page data already there) ✅.
@@ -122,7 +125,7 @@ Taps from her page: 3
 | Name, WhatsApp number + confirm, e-mail + confirm (`:120-142`) | validation | yes | ✅ | Double entry kept on purpose |
 | Guest total line (`:153`) | read only | yes | ✅ | 🔧 e034e8d |
 | Notice (`:176-180`) | sheet | yes | ✅ | |
-| "Send verification code" (`:102`) | Bk-6; a trusted device skips straight to Bk-7 / the result | yes | ✅ | |
+| "Send verification code" | Bk-6 once the code is out (or with its error); a trusted device skips straight to Bk-7 / the result | yes | 🔧 WEB-2 | D120: busy from the tap (spinner, `aria-busy`, "Loading…" status after 1 s) while `sendEmailCode` runs here; Bk-6 opens with the answer and sends no second e-mail; e2e `busy.spec.ts` |
 States: field errors inline ✅ · rate limited / network via the error notice ✅.
 Copy issues: none.
 
@@ -134,12 +137,12 @@ Next step shown: "Verify" (`:129`) - ✅
 |---|---|---|---|---|
 | Code + "Verify" (`:129`) | Bk-7 (first visit) or the result | yes | ✅ | |
 | "Change email" (`:140-160`) | inline edit, "Send the code to this email" | yes | ✅ | |
-| "Send a new code" / countdown | resend | yes | ✅ | |
+| "Send a new code" / countdown | resend | yes | 🔧 WEB-2 | Busy while a code is on its way, one request at a time (it was live during the first send, so a tap sent a second e-mail); Enter on the code cannot verify twice (D120) |
 | "I didn't get the code" → sheet | spam hint, Change email, and "Confirm with {name} on WhatsApp" with her number, else the calm no-number line | yes | 🔧 5f9e935 | Her number comes from Booking page (1a7e0100); without one the client is told to reach her as usual (WEB-04) |
 States: invalid / expired / too many tries ✅ · sending ✅.
 
 ### Bk-7 First visit  (`routes/booking/FirstVisitStep.tsx`)
-Optional preferences note with the "no health details here" warning, "Confirm appointment" (`:58`) and "Skip for now" (`:61`). Both send the booking (`submit.ts:68-76`) ✅. Rules acceptance line ✅.
+Optional preferences note with the "no health details here" warning, "Confirm appointment" (`:58`) and "Skip for now" (`:61`). Both send the booking (`submit.ts:68-76`) ✅; while one is busy the other waits (WEB-2, D120). Rules acceptance line ✅.
 
 ### Bk-8 You're booked  (`routes/booking/ConfirmedStep.tsx`)
 Reached from: a confirmed result.
@@ -172,7 +175,7 @@ Purpose: get back in without the link.
 Next step shown: "Send code" (`:62`) → "Find my appointment" (`:112`) - ✅
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| E-mail → code → list (`:57-135`) | each row "Confirm, reschedule or cancel" → Bk-9 with a fresh token | yes | ✅ | Upcoming only: a finished visit (check-in, book again) cannot be found |
+| E-mail → code → list (`:57-135`) | each row "Confirm, reschedule or cancel" → Bk-9 with a fresh token | yes | ✅ | Upcoming only: a finished visit (check-in, book again) cannot be found. "Send code" is busy until the code is out and the code step opens with the answer; "Send a new code" (`resend`) is busy while one is on its way (WEB-2, D120) |
 | "Nothing found" | "Book appointment" → Bk-2 | yes | 🔧 dba8b44a | The Book button shows while she takes bookings and has services (WEB-19) |
 | "Message {name}" | `wa.me` | yes | 🔧 1a7e0100 | Shown with her published number; without one there is no button (WEB-01) |
 | "Back to {name}'s page" (`:167`) | Bk-1 | yes | ✅ | |
@@ -199,7 +202,7 @@ Taps from her link: 0
 | "Questions for {name}?" | `wa.me` | yes | ✅ | The app publishes "WhatsApp for clients" (WEB-01, 🔧 1a7e0100); hidden only when she gave no number |
 | "Your information" (`:443-447`) | Cl-7 | yes | ✅ | |
 | "Forget this device" (`:464-493`) | local + server forget | yes | ✅ | |
-States: confirmed / waiting / change requested / completed / cancelled / declined / missed chips (`:51-68`) ✅ · a completed or missed visit hides Reschedule and Cancel (🔧 51dd3d9, `active` at `:102`) ✅ · completed or missed: "Book again" (WEB-06, 🔧 9d72f9f8) ✅ · a declined reschedule request: Bk-9 says so (`bk9.declinedMove`) and the client gets the `rescheduleDeclined` e-mail (WEB-07, 🔧 daa7f55) ✅ · errors after a stale view (`notAllowed`) reload the booking (WEB-18, 🔧 c18d934f) ✅ · expired / unknown token → Expired page.
+States: confirmed / waiting / change requested / completed / cancelled / declined / missed chips (`:51-68`) ✅ · a completed or missed visit hides Reschedule and Cancel (🔧 51dd3d9, `active` at `:102`) ✅ · completed or missed: "Book again" (WEB-06, 🔧 9d72f9f8) ✅ · a declined reschedule request: Bk-9 says so (`bk9.declinedMove`) and the client gets the `rescheduleDeclined` e-mail (WEB-07, 🔧 daa7f55) ✅ · errors after a stale view (`notAllowed`) reload the booking (WEB-18, 🔧 c18d934f) ✅ · expired / unknown token → Expired page. · one notice under the title (changed, then the asked move, then the declined one), the rest as level 1 lines (D125) ✅
 Friction: the attend card is the heaviest block on the page for a one-tap answer.
 Copy issues: none left. `bk9.attend.confirmPhone` reads "Confirm WhatsApp number" like Bk-5 (WEB-20, 🔧 d663bde4); `bk10.sentText` says the answer comes by e-mail (WEB-08, 🔧 daa7f55).
 
@@ -224,7 +227,7 @@ Purpose: cancel, knowing the cost.
 Next step shown: "Cancel appointment" / "Cancel anyway" (`:117-119`), with "Reschedule instead" / "Ask to reschedule instead" first (`:104-111`) - ✅
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| Reason chips (`:145-155`) | optional key | yes | ✅ | |
+| Reason select (native, optional) | optional key | yes | 🔧 WEB-1 | Was chips; a native select since D109, "Prefer not to say" first; Cancel appointment is the destructive first step under "Reschedule instead" |
 | Reschedule instead (`:104-111`) | Cl-9 | yes | ✅ | |
 | "Message {name} to reschedule" | `wa.me` | yes | 🔧 1a7e0100 | Shown with her published number when she cannot reschedule herself |
 | Confirm (`:117`) | done "Your appointment was cancelled" + "Book another time" → Cl-3 (`:67-85`) | yes | ✅ | |
@@ -266,7 +269,7 @@ Next step shown: "Submit to {name}" (`:146`) - ✅
 | Submit | sealed → "Thank you" + "Back to my appointment" (`:79-91`) | yes | ✅ | |
 | Already sent in 12 months (`:93-107`) | "Back" / "Send it again" | yes | ✅ | |
 | Closed (`:71-77`) | "Back to my appointment" | yes | ✅ | |
-States: sealing ✅ · send failed - "Your answers are still here: try again" ✅ · key rotated: the page reads her current key and seals the same answers again; only a key that still fails shows "Please message {name}" with the WhatsApp button or the calm no-number line (WEB-09, 🔧 a5d844ca) ✅ · leaving the page loses the answers (deliberate: nothing is stored) ✅.
+States: sealing ✅ · send failed - "Your answers are still here: try again" as the title of the one error card (D125) ✅ · key rotated: the page reads her current key and seals the same answers again; only a key that still fails shows "Please message {name}" with the WhatsApp button or the calm no-number line (WEB-09, 🔧 a5d844ca) ✅ · leaving the page loses the answers (deliberate: nothing is stored) ✅.
 
 ### Cl-5 Check-in after the visit  (`routes/checkin/CheckInPage.tsx`, `/m/{token}/checkin`)
 Reached from: Bk-9 "How did it go?" while the token lives (visit end + 7 days), and the check-in or aftercare reply she sends from the app up to six days after the visit, which opens `/m/{token}/checkin` (WEB-03, 🔧 6a000bc) ✅.
@@ -279,6 +282,17 @@ Next step shown: "Send to {name}" (`:138`) - ✅
 | Note, Add / Remove photo (`:165-200`) | re-encoded JPEG, EXIF dropped | yes | ✅ | |
 | Send | "Thank you" + reply + "Back to my appointment" | yes | 🟡 | 🔧 d1463521 did `cl5.reply.care` "{name} has your message." (JOURNEY-11) and b509ce8f names the client on the app card; left: the check-in never reaches her record (CLI-01, wave 5 FT-10) |
 States: closed ✅ · seal / key failure - sealed again to her current key, as Cl-4 (🔧 a5d844ca) ✅ · photo error ✅.
+
+### Cl-10 Her form by link  (`routes/form/FormLinkPage.tsx`, `CustomFormPage.tsx`, `LinkStates.tsx`, `/f/{token}`)
+Reached from: the individual link she shares from the app ("Send form", D132); never from the booking page.
+Purpose: the client answers her form (or the health form) once, sealed to her iPhone.
+Next step shown: intro → one question per step ("Necessário" marks the required ones) → review with Change → Send (busy while sealing) → done page with no result - ✅
+| Element | Leads to | Reaches purpose? | Status | Note |
+|---|---|---|---|---|
+| Start | first question | yes | 🔧 FORMS-B | Shows how many questions and about how long |
+| Each answer type (text, one, several, number, yes/no) | next step | yes | 🔧 FORMS-B | Yes/no in the reader's language; numbers checked in place |
+| Send | sealed `form` envelope (or `intake` with `linkId` for the health form) → done page | yes | 🔧 FORMS-B | Points, indicators and results never reach the page |
+States: expired, cancelled (gone), already answered, seal / key failure, offline ✅.
 
 ### Cl-7 Your information  (`routes/data/MyDataPage.tsx`, `/m/{token}/data`)
 Reached from: Bk-9 "Your information".
@@ -302,7 +316,7 @@ Friction: none left: in the app the request card leads to that client's Export o
 | `/legal/terms`, `/legal/privacy` | the terms and the privacy policy | yes | 🔧 bfcc9d79 | The first store drafts' addresses keep working |
 | `/impressum` | `legal/impressum/de` (DDG § 5, ECG § 5, MedienG § 25): operator, full postal address, e-mail | yes | 🔧 w5-imp 73c1a941 | German only; on another language's page the text is marked `lang="de"`; linked from the brand line and `info-links` on German pages; e2e `info-pages.spec.ts` (de footer, axe) |
 | Links between the pages (`info-links`), also on the landing page | the other three pages | yes | 🔧 bfcc9d79 | e2e `info-pages.spec.ts` (axe en and ar, 320 px, links) |
-| Booking pages' footer (brand line) | `/accessibility`, and `/impressum` on German pages | yes | 🔧 c4889617, w5-imp 73c1a941 | `footer-accessibility`, `footer-impressum` (`components/Layout.tsx`) |
+| Booking pages' footer (brand line) | `/accessibility`, and `/impressum` on German pages | yes | 🔧 c4889617, w5-imp 73c1a941 | `footer-accessibility`, `footer-impressum` (`components/Layout.tsx`); the mark is the app icon's "b" with no tile (WEB-2, D119; it rendered on a black square before), e2e `identity.spec.ts` |
 
 ### Whole-page states  (`app/TokenLayout.tsx`, `components/Feedback.tsx`, `app/App.tsx`)
 | State | What the client sees | Way out | Status |

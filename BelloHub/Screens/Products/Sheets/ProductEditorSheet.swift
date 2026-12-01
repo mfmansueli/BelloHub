@@ -38,14 +38,7 @@ struct ProductEditorSheet: View {
                         ErrorNotice(message: message).accessibilityIdentifier("productEditor.saveError")
                     }
                     fields
-                    ChoiceChips(
-                        title: "products.editor.category",
-                        options: ProductCategory.allCases,
-                        isSelected: { $0 == draft.category },
-                        label: { String(localized: $0.label.localized(in: locale)) },
-                        identifier: { "productEditor.category.\($0.rawValue)" },
-                        onSelect: { draft.category = $0 }
-                    )
+                    categoryMenu
                     BelloNoteField(
                         title: Text("products.editor.note"), text: $draft.note, prompt: "products.editor.notePrompt",
                         identifier: "productEditor.noteField"
@@ -61,9 +54,13 @@ struct ProductEditorSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(action: cancel) { Text("common.cancel") }
+                    Button(role: .cancel, action: cancel)
                         .accessibilityIdentifier("productEditor.cancelButton")
                         .keyboardShortcut(.cancelAction)
+                        .discardChangesDialog(
+                            isPresented: $asksDiscard, identifier: "productEditor.discardButton",
+                            onDiscard: { dismiss() }
+                        )
                 }
             }
             .safeAreaInset(edge: .bottom) { saveButton }
@@ -73,22 +70,7 @@ struct ProductEditorSheet: View {
         // Saved and Deleted wait for the sheet to close (`showOnReturn`), so they land on the list.
         .toastHost(inPresentation: true)
         .presentationDetents([.large])
-        .presentationBackground(Palette.bg)
-        .discardChangesDialog(
-            isPresented: $asksDiscard, hasChanges: draft != initialDraft, identifier: "productEditor.discardButton",
-            onDiscard: { dismiss() }
-        )
-        .deletionDialog(
-            $pendingDeletion,
-            title: { product in
-                Text(spoken: LocalizedStringResource(
-                    "products.delete.title", defaultValue: "Delete “\(product.name)”?"
-                ), locale: locale)
-            },
-            message: { _ in Text("products.delete.message") },
-            confirm: DeletionConfirm(title: "products.delete.confirm", identifier: "productEditor.deleteConfirmButton"),
-            onConfirm: delete
-        )
+        .interactiveDismissDisabled(draft != initialDraft)
     }
 
     // MARK: - Parts
@@ -118,22 +100,36 @@ struct ProductEditorSheet: View {
         }
     }
 
+    /// Five fixed kinds: the native menu on one row (D108).
+    private var categoryMenu: some View {
+        ListCard(dividerInset: Spacing.md) {
+            MenuRow(
+                title: "products.editor.category", selection: $draft.category,
+                value: draft.category.label.resolved(in: locale)
+            ) {
+                ForEach(ProductCategory.allCases) { category in
+                    Text(category.label.localized(in: locale)).tag(category)
+                }
+            }
+            .padding(.horizontal, Spacing.md)
+            .accessibilityIdentifier("productEditor.categoryMenu")
+        }
+    }
+
     private func deleteButton(for product: Product) -> some View {
         Button { pendingDeletion = product } label: { Text("products.editor.delete") }
             .buttonStyle(.belloDestructive)
             .accessibilityIdentifier("productEditor.deleteButton")
+            .productDeletionDialog($pendingDeletion, identifier: "productEditor.deleteConfirmButton", onConfirm: delete)
     }
 
     private var saveButton: some View {
         Button(action: save) {
-            if isSaving {
-                ProgressView()
-            } else {
-                Text(mode.product == nil ? "products.editor.add" : "products.editor.save")
-            }
+            Text(mode.product == nil ? "products.editor.add" : "products.editor.save")
         }
         .buttonStyle(.belloPrimary)
-        .disabled(!canSave || isSaving)
+        .buttonLoading(isSaving)
+        .disabled(!canSave)
         .padding(.horizontal, Spacing.gutter)
         .padding(.vertical, Spacing.md)
         .background(Palette.bg)

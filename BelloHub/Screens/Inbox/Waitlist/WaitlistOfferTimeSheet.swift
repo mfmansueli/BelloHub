@@ -31,7 +31,7 @@ struct WaitlistOfferTimeSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button { dismiss() } label: { Text("common.close") }
+                    Button(role: .close) { dismiss() }
                         .accessibilityIdentifier("waitlist.chooseTime.closeButton")
                         .keyboardShortcut(.cancelAction)
                 }
@@ -39,7 +39,7 @@ struct WaitlistOfferTimeSheet: View {
             .safeAreaInset(edge: .bottom) {
                 Button(action: viewModel.offerChosenTime) { Text("waitlist.offer") }
                     .buttonStyle(.belloPrimary)
-                    .disabled(viewModel.offering.contains(entry.id))
+                    .buttonLoading(viewModel.offering.contains(entry.id))
                     .accessibilityIdentifier("waitlist.chooseTime.offerButton")
                     .padding(.horizontal, Spacing.gutter)
                     .padding(.vertical, Spacing.md)
@@ -56,8 +56,8 @@ struct WaitlistOfferTimeSheet: View {
         return LocalizedStringResource(
             "waitlist.chooseTime.message",
             defaultValue: """
-            \(BidiIsolate.wrap(first)) asked for \(BidiIsolate.wrap(entry.serviceName ?? "")). Choose a time: it is \
-            held for them for 3 hours once you offer it.
+            \(BidiIsolate.wrap(first)) asked for \(BidiIsolate.wrap(entry.serviceName ?? "")). The time you offer is \
+            held for them for 3 hours.
             """
         ).localized(in: locale)
     }

@@ -43,6 +43,13 @@ struct FieldAnswersSheet: View {
                             .font(Typography.body).foregroundStyle(Palette.ink)
                             .frame(minHeight: Spacing.touchTarget, alignment: .leading)
                             .listRowBackground(Palette.surface)
+                            .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+                                Button(role: .destructive) { answers.remove(at: index) } label: {
+                                    Text("common.remove")
+                                }
+                                .tint(SwipePalette.destructive)
+                                .accessibilityIdentifier("recordTemplate.answers.removeAction.\(answer)")
+                            }
                             // Remove (the swipe's twin) and Move up / down in the long-press menu (AX-M).
                             .reorderActions(
                                 index: index, count: answers.count,
@@ -65,7 +72,7 @@ struct FieldAnswersSheet: View {
                             .accessibilityIdentifier("recordTemplate.answers.empty")
                     }
                 } header: {
-                    Text(verbatim: fieldName).font(Typography.section).foregroundStyle(Palette.ink).textCase(nil)
+                    SectionHeader(title: Text(verbatim: fieldName), placement: .inline)
                 } footer: {
                     Text("recordTemplate.answers.footer").font(Typography.footnote).foregroundStyle(Palette.ink2)
                 }
@@ -84,20 +91,25 @@ struct FieldAnswersSheet: View {
             }
             .listStyle(.insetGrouped)
             .scrollContentBackground(.hidden)
+            .fitsSheetToContent()
             .background(Palette.bg)
             .navigationTitle(Text("recordTemplate.answers.title"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button { if hasChanges { asksDiscard = true } else { dismiss() } } label: { Text("common.cancel") }
+                    Button(role: .cancel) { if hasChanges { asksDiscard = true } else { dismiss() } }
                         .accessibilityIdentifier("recordTemplate.answers.cancel")
                         .keyboardShortcut(.cancelAction)
+                        .discardChangesDialog(
+                            isPresented: $asksDiscard, identifier: "recordTemplate.answers.discard",
+                            onDiscard: { dismiss() }
+                        )
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button {
+                    Button(role: .confirm) {
                         onSave(answers)
                         dismiss()
-                    } label: { Text("recordTemplate.services.save") }
+                    }
                         .disabled(!hasChanges)
                         .accessibilityIdentifier("recordTemplate.answers.save")
                         .keyboardShortcut(.defaultAction)
@@ -109,11 +121,6 @@ struct FieldAnswersSheet: View {
                 }
             }
         }
-        .presentationDetents([.medium, .large])
-        .presentationBackground(Palette.bg)
-        .discardChangesDialog(
-            isPresented: $asksDiscard, hasChanges: hasChanges, identifier: "recordTemplate.answers.discard",
-            onDiscard: { dismiss() }
-        )
+        .interactiveDismissDisabled(hasChanges)
     }
 }

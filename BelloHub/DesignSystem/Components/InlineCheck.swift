@@ -22,6 +22,7 @@ struct InlineCheck: View {
             .trim(from: 0, to: progress)
             .stroke(color, style: StrokeStyle(lineWidth: size * 0.1, lineCap: .round, lineJoin: .round))
             .frame(width: size, height: size)
+            .environment(\.layoutDirection, .leftToRight)
             .sensoryFeedback(.success, trigger: progress) { _, new in plays && new == 1 }
             .onAppear(perform: draw)
             .accessibilityHidden(true)

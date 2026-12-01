@@ -40,6 +40,8 @@ final class ClientsViewModel {
     private var marks: [RecordMark] = []
     /// Her treatment plans, so a plan's session due puts the client under "Due to return" (FT-02).
     private var plans: [SessionPlan] = []
+    /// What arrived per client and she has not looked at, from the mailbox (D128); the view hands it in.
+    private var newsByClient: [UUID: Set<ClientNewsItem.Kind>] = [:]
     private var hasClients = false
     private var hasAppointments = false
     private let listeners = TaskBag()
@@ -60,7 +62,20 @@ final class ClientsViewModel {
 
     /// The chips, in the order they are shown.
     var chips: [ClientListFilter] {
-        ClientListFilter.chips(tags: profile.tags, hasArchived: list.hasArchived)
+        ClientListFilter.chips(tags: profile.tags, hasArchived: list.hasArchived, hasNews: reviewCount > 0)
+    }
+
+    /// How many clients have something new ("To review 2").
+    var reviewCount: Int {
+        list.entries.filter { !$0.client.isArchived && !(newsByClient[$0.id] ?? []).isEmpty }.count
+    }
+
+    /// The mailbox changed: the rows' badges and "To review" follow it.
+    func setNews(_ news: [UUID: Set<ClientNewsItem.Kind>]) {
+        guard news != newsByClient else { return }
+        newsByClient = news
+        if !chips.contains(filter) { filter = .all }
+        applyQuery()
     }
 
     /// The tags by id, for the row badges.
@@ -255,9 +270,18 @@ final class ClientsViewModel {
         applyQuery()
     }
 
+    private var withNews: [ClientListEntry] {
+        guard !newsByClient.isEmpty else { return list.entries }
+        return list.entries.map { entry in
+            var entry = entry
+            entry.news = newsByClient[entry.id] ?? []
+            return entry
+        }
+    }
+
     private func applyQuery() {
         visible = PerformanceSignposts.signposter.withIntervalSignpost(PerformanceSignposts.clientSearch) {
-            ClientSearch.filter(filter.apply(to: list.entries), query: searchText, tags: profile.tags)
+            ClientSearch.filter(filter.apply(to: withNews), query: searchText, tags: profile.tags)
         }
         archivedMatchCount = ClientSearch.archivedMatches(
             list.entries, filter: filter, query: searchText, tags: profile.tags

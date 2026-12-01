@@ -5,9 +5,11 @@
 
 import Foundation
 
-/// The rules of the review step (docs/12-AI-AND-VOICE.md section 4): what the technology proposed becomes cards, she
-/// decides on every card, and only then does anything reach the form's draft. The gate is the same for the fake and
-/// for a real service: no proposal is saved while one is pending, and `aiAssisted` is set only from a finished review.
+/// The rules of the review step (docs/12-AI-AND-VOICE.md section 4): what the technology proposed becomes cards, each
+/// with "Use" and "Don't use", and only "Add to the record" puts anything into the form's draft (the approved
+/// prototype, D129d). A card starts on "Use": she reads the whole review before it goes anywhere, and the form is still
+/// a draft she reads and finalizes herself. A pending card (still possible in the model) writes nothing, and
+/// `aiAssisted` is set only from a finished review.
 enum ReviewMerge {
     /// The cards, plus how many proposed values were turned away because they cannot be a valid answer.
     struct Proposals: Equatable, Sendable {
@@ -27,7 +29,7 @@ enum ReviewMerge {
             guard let raw = draft.values[field.key]?.trimmingCharacters(in: .whitespacesAndNewlines),
                   !raw.isEmpty else { continue }
             if let value = valid(raw, for: field, locale: locale) {
-                items.append(ReviewProposal(field: field, proposed: value))
+                items.append(ReviewProposal(field: field, proposed: value, decision: .accepted))
             } else {
                 rejected += 1
             }
@@ -54,6 +56,14 @@ enum ReviewMerge {
             merged.set(value, for: item.field.key)
         }
         return merged
+    }
+
+    /// "How did it go?" after the review: a reaction she kept marks the visit as one when she chose no result yet
+    /// (the prototype's dictation fills both); a result she already chose is never changed.
+    static func result(after items: [ReviewProposal], current: RecordResult?) -> RecordResult? {
+        guard current == nil else { return current }
+        let keptReaction = items.contains { $0.field.role == .reaction && $0.finalValue != nil }
+        return keptReaction ? .reaction : nil
     }
 
     /// True only after a finished review in which at least one value that came from the proposal was kept. A review

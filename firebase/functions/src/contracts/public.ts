@@ -25,6 +25,7 @@ import {
   looseText,
   text
 } from './common.js';
+import { PublicFormSchema } from './forms.js';
 import { PublicLocationSchema, PublicProfileSchema } from './profile.js';
 
 const RulesText = z.partialRecord(LocaleSchema, z.string());
@@ -120,6 +121,11 @@ export const createBooking = {
     startsAt: Instant,
     client: ClientSchema,
     note: looseText(300, true).optional(),
+    /**
+     * D116: "At your home" on a `both` page. Forced true on a `clientHomes` page; true on a studio page is refused
+     * (`INVALID_ARGUMENT`, field `atClientHome`). No address goes with it: she asks the client herself.
+     */
+    atClientHome: z.boolean().optional(),
     verification: BookingVerificationSchema,
     idempotencyKey: Uuid,
     holdKey: HoldKey.optional()
@@ -149,7 +155,9 @@ export const createBooking = {
       approval: z.enum(['newClient', 'personal']).optional(),
       /** Only on a confirmed booking verified by an e-mail code: a trusted-device token for this page and this e-mail. */
       deviceToken: Token.optional(),
-      deviceTokenExpiresAt: Instant.optional()
+      deviceTokenExpiresAt: Instant.optional(),
+      /** D116: the booking is a home visit (absent: at her place). */
+      atClientHome: z.literal(true).optional()
     }),
     SlotResultAlternatives,
     z.strictObject({
@@ -261,8 +269,10 @@ export const getBooking = {
       .strictObject({ requestedStart: Instant, status: z.enum(['pending', 'declined']) })
       .optional(),
     intakeRequired: z.boolean(),
-    /** Where she works: for a confirmed booking, or always when she put it on her booking page. */
+    /** Where she works: for a confirmed booking, or always when she put it on her booking page. Never for a home visit. */
     location: PublicLocationSchema.optional(),
+    /** D116: a home visit: she messages the client for the address (no address is stored). */
+    atClientHome: z.literal(true).optional(),
     tokenExpiresAt: Instant
   })
 };
@@ -345,8 +355,41 @@ export const getFormContext = {
 };
 
 export const submitSealed = {
-  input: z.strictObject({ token: Token, envelope: EnvelopeSchema }),
+  input: z.strictObject({
+    token: Token,
+    envelope: EnvelopeSchema,
+    /** FORMS-B: which kind of link `token` is. Absent means `booking`, so pages that predate form links keep working. */
+    link: z.enum(['booking', 'form']).optional()
+  }),
   output: OkSchema
+};
+
+/**
+ * FORMS-B (D132): what the page of an individual form link (`<web>/f/<token>`) needs to show and seal it: her name and
+ * languages, her PUBLIC key, whether the link was already answered, and the questions (one of her own forms, or her
+ * current health form). Nothing about the client: the server does not know who the link is for.
+ */
+export const getFormLinkContext = {
+  input: z.strictObject({ token: Token }),
+  output: z.strictObject({
+    linkId: Uuid,
+    /** Her current public address, so the page can load her page (photo, languages) like the portal does. */
+    slug: SlugSchema,
+    professional: z.strictObject({
+      displayName: z.string(),
+      businessName: z.string().optional(),
+      whatsappE164: E164.optional(),
+      /** The languages of her page: the page picks the reader's among them. */
+      locales: z.array(LocaleSchema)
+    }),
+    inboxKey: InboxKeySchema,
+    expiresAt: Instant,
+    answered: z.boolean(),
+    content: z.discriminatedUnion('kind', [
+      z.strictObject({ kind: z.literal('custom'), form: PublicFormSchema }),
+      z.strictObject({ kind: z.literal('health'), formVersion: z.number().int(), template: z.record(z.string(), z.unknown()) })
+    ])
+  })
 };
 
 // MARK: - Portal

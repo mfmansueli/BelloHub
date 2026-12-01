@@ -168,6 +168,26 @@ struct SubscriptionServiceTests {
         #expect(!service.hasActivePlan)
     }
 
+    @Test("A read that finishes after a newer one is dropped: the failed renewal is not undone by the purchase's read")
+    func olderReadFinishingLateIsDropped() async {
+        let provider = FakeSubscriptionProvider(state: yearly)
+        let service = makeSubscriptionService(provider: provider)
+        provider.holdNextRead()
+        let older = Task { await service.refreshState() }
+        #expect(await Wait.until { provider.isHoldingRead })
+
+        provider.entitlementsNow = [StoreEntitlement(
+            productID: FakeSubscriptionProvider.products.yearly, renewal: .billingRetry, expiresAt: TestClock.days(-1)
+        )]
+        await service.refreshState()
+        #expect(service.state == .paymentIssue)
+
+        provider.releaseHeldRead()
+        await older.value
+        #expect(service.state == .paymentIssue)
+        #expect(!service.hasActivePlan)
+    }
+
     @Test("Restore syncs the store and reports whether a plan came back")
     func restore() async throws {
         let foundProvider = FakeSubscriptionProvider(restoreOutcome: .purchased)

@@ -1,0 +1,348 @@
+//
+//  SheetSurfaceAuditUITests+Visits.swift
+//  BelloHubUITests
+//
+
+import XCTest
+
+/// The presentations `SheetSurfaceAuditUITests` opens, one entry each, with the path an existing UI test takes to it.
+/// What a UI test cannot open (system share sheets, the document scanner, the Safari page, the restore-key sheet) is
+/// held to the same rule by `scripts/check-ui-patterns.sh` (rule 9: every presentation through `belloSheet` /
+/// `belloFullScreenCover`).
+extension SheetSurfaceAuditUITests {
+    static let ana = "C0FFEE00-0000-4000-8000-00000000A001"
+
+    static let sheets: [SheetSurfaceVisit] =
+        importSheets + homeSheets + moreSheets + recordSheets + agendaSheets + otherSheets
+
+    static let importSheets: [SheetSurfaceVisit] = [
+        SheetSurfaceVisit(name: "import-sources", kind: .sheet, ready: "importClients.sources.intro") { app in
+            app.openSettingsRow("more.importRow")
+        },
+        SheetSurfaceVisit(
+            name: "import-mapping", kind: .sheet, arguments: ["-uiSeed", "onboarded", "-uiSpreadsheet", "clients"],
+            ready: "importClients.mapping.file"
+        ) { app in
+            app.openSettingsRow("more.importRow")
+            app.tapButton("importClients.source.spreadsheet")
+        },
+        SheetSurfaceVisit(
+            name: "import-choose", kind: .sheet, arguments: ["-uiSeed", "onboarded", "-uiSpreadsheet", "clients"],
+            ready: "importClients.choose.title"
+        ) { app in
+            app.openSettingsRow("more.importRow")
+            app.tapButton("importClients.source.spreadsheet")
+            app.tapButton("importClients.mapping.continueButton")
+        },
+        SheetSurfaceVisit(
+            name: "import-result", kind: .sheet, arguments: ["-uiSeed", "onboarded", "-uiSpreadsheet", "clients"],
+            ready: "importClients.result.title"
+        ) { app in
+            app.openSettingsRow("more.importRow")
+            app.tapButton("importClients.source.spreadsheet")
+            app.tapButton("importClients.mapping.continueButton")
+            app.tapButton("importClients.importButton")
+        },
+        // The owner's case: a result with nothing to list under the title (no skipped rows, nothing waiting).
+        SheetSurfaceVisit(
+            name: "import-result-short", kind: .sheet, arguments: ["-uiSeed", "onboarded", "-uiContacts", "four"],
+            ready: "importClients.result.title"
+        ) { app in
+            app.openSettingsRow("more.importRow")
+            app.tapButton("importClients.source.contacts")
+            app.tapButton("importClients.trialMenu")
+            app.tapButton("importClients.trial.3")
+            app.tapButton("importClients.importButton")
+        },
+        SheetSurfaceVisit(
+            name: "import-paywall", kind: .sheet,
+            arguments: ["-uiSeed", "onboarded", "-uiContacts", "four", "-uiRegisteredClients", "8"],
+            ready: "paywall.title"
+        ) { app in
+            app.openSettingsRow("more.importRow")
+            app.tapButton("importClients.source.contacts")
+            app.tapButton("importClients.importButton")
+            app.tapButton("importClients.result.seePlansButton")
+        }
+    ]
+
+    static let homeSheets: [SheetSurfaceVisit] = [
+        SheetSurfaceVisit(name: "new-client", kind: .sheet, ready: "newClient.nameField") { app in
+            app.openClientsTab()
+            app.tapButton("clients.addButton")
+        },
+        SheetSurfaceVisit(
+            name: "client-picker", kind: .sheet, arguments: ["-uiSeed", "onboarded", "-uiHome"],
+            ready: "clientPicker.list"
+        ) { app in
+            app.tapButton("home.quick.registerVisit")
+        },
+        SheetSurfaceVisit(
+            name: "new-appointment", kind: .sheet, arguments: ["-uiSeed", "onboarded", "-uiHome"],
+            ready: "newAppointment.cancelButton"
+        ) { app in
+            app.tapButton("home.quick.newAppointment")
+        },
+        SheetSurfaceVisit(
+            name: "quick-access", kind: .sheet, arguments: ["-uiSeed", "onboarded", "-uiHome"],
+            ready: "home.quickAccess.services"
+        ) { app in
+            app.tapButton("home.avatarButton")
+        },
+        SheetSurfaceVisit(
+            name: "plan-paywall", kind: .sheet,
+            arguments: ["-uiSeed", "onboarded", "-uiPlan", "none", "-uiRegisteredClients", "8"], ready: "plan.status"
+        ) { app in
+            app.tapButton("home.registrationCard.plansButton")
+        },
+        SheetSurfaceVisit(
+            name: "message-client", kind: .sheet, arguments: ["-uiSeed", "onboarded", "-uiHome"],
+            ready: "messageClient.form"
+        ) { app in
+            app.tapButton("home.today.reminders")
+            app.element(withPrefix: "followUps.action.reminder:").tap()
+        },
+        SheetSurfaceVisit(
+            name: "booking-request-paywall", kind: .sheet,
+            arguments: [
+                "-uiSeed", "onboarded", "-uiInbox", "newClientHeld", "-uiRegisteredClients", "10", "-uiPlan", "none"
+            ],
+            ready: "paywall.title"
+        ) { app in
+            app.openAlertsTab()
+            app.scrollToAndTap(prefix: "alerts.request.req-lara.action")
+            app.tapButton("bookingRequest.acceptButton")
+        },
+        SheetSurfaceVisit(
+            name: "suggest-time", kind: .sheet, arguments: ["-uiSeed", "onboarded", "-uiInbox", "fixtures"],
+            isPartial: true, ready: "bookingRequest.suggest.picker"
+        ) { app in
+            app.openAlertsTab()
+            app.scrollToAndTap(prefix: "alerts.request.req-ana.action")
+            let suggest = app.buttons["bookingRequest.suggestButton"]
+            _ = suggest.waitToExist(timeout: 5)
+            app.bringIntoView(suggest)
+            suggest.tap()
+        },
+        SheetSurfaceVisit(
+            name: "session-expired", kind: .sheet, arguments: ["-uiSeed", "onboarded", "-uiSessionExpired"],
+            isPartial: true, ready: "sessionExpired.title"
+        ) { _ in }
+    ]
+
+    static let moreSheets: [SheetSurfaceVisit] = [
+        SheetSurfaceVisit(name: "service-editor", kind: .sheet, ready: "serviceEditor.nameField") { app in
+            app.openSettingsRow("more.servicesRow")
+            app.tapButton("services.addButton")
+        },
+        SheetSurfaceVisit(name: "add-on-editor", kind: .sheet, ready: "addOnEditor.nameField") { app in
+            app.openSettingsRow("more.servicesRow")
+            app.tapButton("services.addOnsLink")
+            app.tapButton("addOns.addButton")
+        },
+        SheetSurfaceVisit(name: "product-editor", kind: .sheet, ready: "productEditor.nameField") { app in
+            app.openSettingsRow("more.productsRow")
+            app.tapButton("products.addButton")
+        },
+        SheetSurfaceVisit(name: "tag-editor", kind: .sheet, ready: "tagEditor.nameField") { app in
+            app.openSettingsRow("more.tagsRow")
+            app.tapButton("tags.newButton")
+        },
+        SheetSurfaceVisit(name: "quick-reply-editor", kind: .sheet, ready: "quickReplyEditor.messageField") { app in
+            app.openSettingsRow("more.quickRepliesRow")
+            app.element(withPrefix: "quickReplies.row.").tap()
+        },
+        SheetSurfaceVisit(name: "credential-editor", kind: .sheet, ready: "credentialEditor.titleField") { app in
+            app.openSettingsRow("more.credentialsRow")
+            _ = app.scrollUntilExists(app.buttons["credentials.addButton"])
+            app.tapButton("credentials.addButton")
+        },
+        SheetSurfaceVisit(name: "credentials-preview", kind: .sheet, ready: "credentialsPreview.doneButton") { app in
+            app.openSettingsRow("more.credentialsRow")
+            _ = app.scrollUntilExists(app.buttons["credentials.previewButton"])
+            app.tapButton("credentials.previewButton")
+        },
+        SheetSurfaceVisit(name: "field-editor", kind: .sheet, ready: "fieldEditor.nameField") { app in
+            app.openSettingsRow("more.recordFieldsRow")
+            app.tapButton("recordTemplate.addClientFieldButton")
+        },
+        SheetSurfaceVisit(name: "option-add", kind: .sheet, isPartial: true, ready: "optionAdd.field") { app in
+            app.openSettingsRow("more.personalizationRow")
+            _ = app.scrollUntilExists(app.buttons["savedAnswers.list.saved.technique"])
+            app.tapButton("savedAnswers.list.saved.technique")
+            app.tapButton("personalization.addButton")
+        },
+        SheetSurfaceVisit(name: "legal-notice", kind: .sheet, ready: "legalNotice.body") { app in
+            app.openSettingsRow("more.privacyRow")
+            app.tapButton("privacy.legal.privacy-policy")
+        },
+        SheetSurfaceVisit(name: "privacy-client-picker", kind: .sheet, ready: "clientPicker.cancelButton") { app in
+            app.openSettingsRow("more.privacyRow")
+            app.tapButton("privacy.perClientRow")
+        },
+        SheetSurfaceVisit(name: "delete-account", kind: .sheet, ready: "deleteAccount.continueButton") { app in
+            app.openSettingsRow("more.accountRow")
+            _ = app.scrollUntilExists(app.buttons["account.deleteButton"])
+            app.tapButton("account.deleteButton")
+        },
+        SheetSurfaceVisit(name: "export-all", kind: .sheet, ready: "export.prepareButton") { app in
+            app.openSettingsRow("more.accountRow")
+            _ = app.scrollUntilExists(app.buttons["account.deleteButton"])
+            app.tapButton("account.deleteButton")
+            app.tapButton("deleteAccount.exportButton")
+        },
+        SheetSurfaceVisit(name: "pause-booking", kind: .sheet, ready: "bookingSettings.pauseSheet.dateSwitch") { app in
+            app.openSettingsRow("more.bookingPageRow")
+            app.flipSwitch(
+                "bookingSettings.acceptingSwitch", opens: app.switches["bookingSettings.pauseSheet.dateSwitch"]
+            )
+        },
+        SheetSurfaceVisit(name: "break-editor", kind: .sheet, ready: "availability.breakSheet.nameField") { app in
+            app.openSettingsRow("more.availabilityRow")
+            _ = app.scrollUntilExists(app.buttons["availability.addBreakButton"])
+            app.tapButton("availability.addBreakButton")
+        },
+        SheetSurfaceVisit(name: "day-off-editor", kind: .sheet, ready: "availability.dayOffSheet.saveButton") { app in
+            app.openSettingsRow("more.availabilityRow")
+            _ = app.scrollUntilExists(app.buttons["availability.addDayOffButton"])
+            app.tapButton("availability.addDayOffButton")
+        }
+    ]
+
+    static let recordSheets: [SheetSurfaceVisit] = [
+        SheetSurfaceVisit(
+            name: "patch-test", kind: .sheet, arguments: ["-uiSeed", "clientWithHealth", "-uiRoute", "health"],
+            ready: "patch.saveButton"
+        ) { app in
+            app.tapButton("health.recordPatchTestButton")
+        },
+        SheetSurfaceVisit(
+            name: "consent", kind: .sheet, arguments: ["-uiSeed", "clientWithHealth", "-uiRoute", "health"],
+            ready: "consent.saveButton"
+        ) { app in
+            app.tapButton("health.addConsentButton")
+        },
+        SheetSurfaceVisit(
+            name: "incident", kind: .sheet, arguments: ["-uiSeed", "clientWithHealth", "-uiRecords"],
+            ready: "incident.form"
+        ) { app in
+            openAna(app)
+            app.chooseRecordMenuItem("clientRecord.menu.incident", expecting: "incident.form")
+        },
+        SheetSurfaceVisit(
+            name: "export-record", kind: .sheet, arguments: ["-uiSeed", "clientWithHealth", "-uiRecords"],
+            ready: "exportRecord.form"
+        ) { app in
+            openAna(app)
+            app.chooseRecordMenuItem("clientRecord.menu.export", expecting: "exportRecord.form")
+        },
+        SheetSurfaceVisit(
+            name: "form-send", kind: .sheet, arguments: ["-uiSeed", "clientWithHealth", "-uiRecords"],
+            ready: "formSend.choose"
+        ) { app in
+            openAna(app)
+            app.chooseRecordMenuItem("clientRecord.menu.sendForm", expecting: "formSend.choose")
+        },
+        SheetSurfaceVisit(
+            name: "record-correction", kind: .sheet,
+            arguments: ["-uiSeed", "clientWithHealth", "-uiRecords", "-uiRoute", "recordHistory"],
+            ready: "recordHistory.correction.form"
+        ) { app in
+            app.tapRow("recordHistory.change.\(ana)", expecting: "recordHistory.correction.form")
+        },
+        SheetSurfaceVisit(
+            name: "client-merge", kind: .sheet, arguments: ["-uiSeed", "onboarded", "-uiHome"],
+            ready: "clientMerge.list"
+        ) { app in
+            app.openClientsTab()
+            app.clientRows.firstMatch.tap()
+            app.tapButton("clientProfile.editAction")
+            app.swipeUp()
+            app.tapButton("clientEdit.mergeRow")
+        }
+    ]
+
+    static let agendaSheets: [SheetSurfaceVisit] = [
+        SheetSurfaceVisit(
+            name: "edit-appointment", kind: .sheet, arguments: ["-uiSeed", "appointments", "-uiRoute", "appointments"],
+            ready: "appointmentEdit.form"
+        ) { app in
+            app.tapButton("debugAppointments.upcoming")
+            app.tapButton("appointment.editButton")
+        },
+        SheetSurfaceVisit(
+            name: "cancel-appointment", kind: .sheet,
+            arguments: ["-uiSeed", "appointments", "-uiRoute", "appointments"], ready: "cancelAppointment.form"
+        ) { app in
+            app.tapButton("debugAppointments.upcoming")
+            app.scrollToAndTap("appointment.cancelButton")
+        },
+        SheetSurfaceVisit(
+            name: "running-late", kind: .sheet, arguments: ["-uiSeed", "appointments", "-uiRoute", "appointments"],
+            ready: "runningLate.form"
+        ) { app in
+            app.tapButton("debugAppointments.upcoming")
+            app.tapButton("appointment.runningLateButton")
+        },
+        SheetSurfaceVisit(
+            name: "no-show", kind: .sheet, arguments: ["-uiSeed", "appointments", "-uiRoute", "appointments"],
+            ready: "noShowMark.form"
+        ) { app in
+            app.tapButton("debugAppointments.missed")
+            app.tapButton("appointment.noShowButton")
+        },
+        SheetSurfaceVisit(
+            name: "block-time", kind: .sheet, arguments: ["-uiSeed", "clients", "-uiCalendar"],
+            ready: "blockTime.saveButton"
+        ) { app in
+            app.openCalendarTab()
+            app.chooseMenuItem(
+                "calendar.blockTimeButton", englishLabel: "Block time", from: "calendar.moreMenu",
+                opens: app.element("blockTime.saveButton")
+            )
+        },
+        SheetSurfaceVisit(
+            name: "block-list", kind: .sheet, arguments: ["-uiSeed", "clients", "-uiCalendar"], ready: "blockList.empty"
+        ) { app in
+            app.openCalendarTab()
+            app.chooseMenuItem(
+                "calendar.blockListButton", englishLabel: "Blocked time", from: "calendar.moreMenu",
+                opens: app.element("blockList.empty")
+            )
+        }
+    ]
+
+    static let otherSheets: [SheetSurfaceVisit] = nestedSheets + [
+        SheetSurfaceVisit(
+            name: "ready-link", kind: .sheet, arguments: [], ready: "onboarding.linkSheet.closeButton"
+        ) { app in
+            app.createAccount()
+            app.completeSetup()
+            app.tapButton("onboarding.ready.linkRow")
+        }
+    ]
+
+    static let covers: [SheetSurfaceVisit] = [
+        SheetSurfaceVisit(
+            name: "treatment-flow", kind: .cover,
+            arguments: [
+                "-uiSeed", "clientWithHealth", "-uiRoute", "treatmentFlow", "-uiTreatmentFlow", "-uiCamera", "scripted"
+            ],
+            ready: "treatmentFlow.form"
+        ) { _ in },
+        SheetSurfaceVisit(name: "setup-preview", kind: .cover, ready: "onboarding.about.nameField") { app in
+            app.openSettingsRow("more.accountRow")
+            _ = app.scrollUntilExists(app.buttons["account.previewSetupButton"])
+            app.tapButton("account.previewSetupButton")
+        },
+        SheetSurfaceVisit(
+            name: "avatar-viewer", kind: .cover, arguments: ["-uiSeed", "onboarded", "-uiAvatarPhoto"],
+            reachesEdges: true,
+            ready: "avatarPhoto.viewer"
+        ) { app in
+            app.tab(4).tap()
+            app.tapButton("more.profileCard.photo")
+            app.tapButton("more.profileCard.photo.view")
+        }
+    ]
+}

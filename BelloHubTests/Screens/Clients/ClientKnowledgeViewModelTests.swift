@@ -64,6 +64,41 @@ struct ClientKnowledgeViewModelTests {
         #expect(model.entries(in: .sensitivities) == ["Cheeks", "Eyes"] && model.duplicateIn == .sensitivities)
     }
 
+    @Test("Ticks in the pushed list add and remove words of that list only (D108)")
+    func choose() async throws {
+        let world = try await ClientsWorld.make()
+        let (model, _) = try await loadedModel(world, registrar: FakeClientRegistrar())
+        let offered = KnowledgeChoice.options(saved: ["Quiet room"], entries: model.entries(in: .preferences))
+
+        model.choose(["Quiet room"], among: offered, in: .preferences)
+
+        #expect(model.entries(in: .preferences) == ["Quiet room"], "Fragrance-free unticked, Quiet room ticked")
+        #expect(model.entries(in: .sensitivities) == ["Cheeks", "Eyes"])
+        #expect(model.isDirty)
+    }
+
+    @Test("A saved word deleted from the pushed list leaves this client's list too, and only that list")
+    func savedWordDeleted() async throws {
+        let world = try await ClientsWorld.make()
+        let (model, _) = try await loadedModel(world, registrar: FakeClientRegistrar())
+
+        model.savedWordDeleted("fragrance-free", in: .preferences)
+
+        #expect(model.entries(in: .preferences).isEmpty)
+        #expect(model.entries(in: .sensitivities) == ["Cheeks", "Eyes"])
+        #expect(model.isDirty, "Done saves it; Cancel puts it back")
+    }
+
+    @Test("A saved word renamed from the pushed list is renamed on this client, in its place")
+    func savedWordRenamed() async throws {
+        let world = try await ClientsWorld.make()
+        let (model, _) = try await loadedModel(world, registrar: FakeClientRegistrar())
+
+        model.savedWordRenamed(from: "Cheeks", to: "Cheekbones", in: .sensitivities)
+
+        #expect(model.entries(in: .sensitivities) == ["Cheekbones", "Eyes"])
+    }
+
     @Test("Removing and reordering change only that list")
     func removeAndMove() async throws {
         let world = try await ClientsWorld.make()
@@ -124,7 +159,8 @@ struct ClientKnowledgeViewModelTests {
         model.pending[.allergies] = " Latex "
         model.add(to: .allergies)
         model.add("Lidocaine", to: .allergies)
-        #expect(!model.offers("Latex", in: .allergies) && model.offers("Latex", in: .sensitivities))
+        #expect(KnowledgeChoice.chosen(among: ["Latex", "Nickel"], entries: model.entries(in: .allergies)) == ["Latex"])
+        #expect(KnowledgeChoice.chosen(among: ["Latex"], entries: model.entries(in: .sensitivities)).isEmpty)
 
         await model.doneAsync()
 

@@ -15,6 +15,12 @@ struct VisitFormSections: Equatable, Sendable {
     let result: [TreatmentFormField]
     let guidance: [TreatmentFormField]
 
+    /// The reaction field shows once "How did it go?" says reaction, or when it already holds words (dictated, or
+    /// written before the result changed), so a calm visit is not asked about a reaction (the approved prototype).
+    static func showsReaction(result: RecordResult?, value: String) -> Bool {
+        result == .reaction || !value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
+
     static func split(_ fields: [TreatmentFormField], draft: TreatmentDraft) -> VisitFormSections {
         var quickNote: TreatmentFormField?
         var profession: [TreatmentFormField] = []

@@ -32,7 +32,7 @@ struct RegistrationCounterLine: View {
             .padding(.horizontal, Spacing.gutter)
             .accessibilityElement(children: .contain)
             .accessibilityIdentifier("clients.registrationLine")
-            .sheet(isPresented: $showsPlan) { PaywallSheet(mode: .plan) }
+            .belloSheet(isPresented: $showsPlan) { PaywallSheet(mode: .plan) }
         }
     }
 
@@ -54,7 +54,7 @@ struct RegistrationCounterLine: View {
 
     private var button: some View {
         Button { showsPlan = true } label: { Text("registration.nudge.seePlans") }
-            .buttonStyle(.belloTertiary)
+            .buttonStyle(.belloLink)
             .fixedSize()
             .accessibilityIdentifier("clients.registrationLine.plansButton")
     }

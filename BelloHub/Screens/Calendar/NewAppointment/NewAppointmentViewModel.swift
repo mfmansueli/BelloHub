@@ -11,7 +11,6 @@ import Observation
 final class NewAppointmentViewModel {
     // MARK: - What she chose
     private(set) var clientID: UUID?
-    var searchText = ""
     var visitType = VisitType.treatment
     private(set) var serviceID: UUID?
     private(set) var addOnIDs: Set<UUID> = []
@@ -27,6 +26,9 @@ final class NewAppointmentViewModel {
 
     // MARK: - What the screen shows
     private(set) var clients: [Client] = []
+    /// Her visits of the last months, for the recent-client shortcuts (`RecentClients`); empty if they cannot be read.
+    /// Written only by `loadRecentVisits()` (`NewAppointmentViewModel+Clients`).
+    var recentVisits: [Appointment] = []
     private(set) var services: [Service] = []
     private(set) var addOns: [AddOn] = []
     private(set) var context = SchedulingContext.empty
@@ -51,7 +53,7 @@ final class NewAppointmentViewModel {
 
     let days: CalendarDays
     let timeZoneID: String
-    private let appointmentService: AppointmentService
+    let appointmentService: AppointmentService
     let bookingSetup: BookingSetupService
     /// Read by `NewAppointmentViewModel+Plan` too.
     let vault: VaultService
@@ -158,12 +160,6 @@ final class NewAppointmentViewModel {
             && !hasOccupiedTime && !isSaving
     }
 
-    /// The name of a client by id, for a warning that names the visit it clashes with.
-    func clientName(for appointmentID: UUID) -> String? {
-        guard let visit = context.appointments.first(where: { $0.id == appointmentID }) else { return nil }
-        return clients.first { $0.id == visit.clientID }?.name
-    }
-
     // MARK: - Loading
     /// Entry point for appearing and retrying; `loadAsync()` is what tests await.
     func load() {
@@ -187,6 +183,7 @@ final class NewAppointmentViewModel {
                 .sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
             services = try await repository.services().filter(\.isActive)
             addOns = try await repository.addOns().filter(\.isOffered)
+            await loadRecentVisits()
             try await bookingSetup.load(timeZoneID: timeZoneID)
             if profileService.profile == nil { await profileService.load() }
             let appLocale = profileService.profile.flatMap { AppLocalization(rawValue: $0.appLocaleID) } ?? .en
@@ -334,6 +331,33 @@ extension NewAppointmentViewModel {
 
     func selectService(_ id: UUID) {
         serviceID = id
+    }
+
+    /// The add-ons as the multiple choice list reads and writes them (D108).
+    func setAddOns(_ ids: Set<UUID>) {
+        addOnIDs = ids.intersection(Set(addOns.map(\.id)))
+    }
+
+    /// "New service", Edit or Delete on the pushed list (D108, PICK-2): reads the services again, chooses the one just
+    /// created, if any, and drops a choice that is gone or switched off (she chooses again).
+    func servicesDidChange() async {
+        guard let repository = vault.repository,
+              let loaded = try? await repository.services().filter(\.isActive) else { return }
+        let known = Set(services.map(\.id))
+        services = loaded
+        if let created = loaded.first(where: { !known.contains($0.id) }) { serviceID = created.id }
+        if !loaded.contains(where: { $0.id == serviceID }) { serviceID = nil }
+    }
+
+    /// "New add-on", Edit or Delete on the pushed list: reads the offered add-ons again, adds the ones just created to
+    /// the visit and takes out the ones that are gone or switched off.
+    func addOnsDidChange() async {
+        guard let repository = vault.repository,
+              let loaded = try? await repository.addOns().filter(\.isOffered) else { return }
+        let known = Set(addOns.map(\.id))
+        addOns = loaded
+        let offered = Set(loaded.map(\.id))
+        addOnIDs = addOnIDs.intersection(offered).union(offered.subtracting(known))
     }
 
     func toggleAddOn(_ id: UUID) {

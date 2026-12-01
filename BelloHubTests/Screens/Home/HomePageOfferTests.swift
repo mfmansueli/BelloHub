@@ -28,6 +28,15 @@ struct HomePageOfferTests {
         #expect(!HomePageOffer.shows(.error(.offline, wasOnline: true)))
     }
 
+    @Test("With her link saved the card goes online in one tap; without one it says the link is missing (D115)")
+    func step() {
+        #expect(HomePageOffer.step(.notOnline, slug: "maria") == .goOnline)
+        #expect(HomePageOffer.step(.notOnline, slug: nil) == .needsLink)
+        #expect(HomePageOffer.step(.notOnline, slug: "") == .needsLink)
+        #expect(HomePageOffer.step(.publishing(wasOnline: false), slug: "maria") == .working)
+        #expect(HomePageOffer.step(.error(.needsService, wasOnline: false), slug: "maria") == .failed)
+    }
+
     @Test("A page she took offline herself shows no card")
     func stoppedByHer() {
         #expect(!HomePageOffer.shows(.stopped))

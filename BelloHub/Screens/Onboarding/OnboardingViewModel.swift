@@ -48,7 +48,7 @@ final class OnboardingViewModel {
     let regions: RegionCatalog
     private let progress: OnboardingProgressStore?
     private let deviceTimeZoneID: String
-    private let now: @Sendable () -> Date
+    let now: @Sendable () -> Date
     private let makeID: @Sendable () -> UUID
     private let onFinished: @MainActor () -> Void
     /// Called before `onFinished` when the workspace saved but its booking-page part did not (E11): `RootView` says
@@ -58,6 +58,11 @@ final class OnboardingViewModel {
     private let toasts: ToastService?
     /// The server account (`PublishingService.setupAccount`); nil in tests and previews that do not need it.
     let accountCheck: SetupAccountCheck?
+    /// Asks the server whether a link address is free (Ready's suggestion and its Change sheet); nil in tests and
+    /// previews that do not need it: the link then reads as not checked.
+    let slugCheck: SlugCheck?
+    /// The Ready step's link, checked live (+Ready). Made once, when Ready first asks.
+    @ObservationIgnored var linkCheckerStore: LinkAddressChecker?
     /// Whether the vault syncs with an iCloud account right now, so a returning professional's records can arrive
     /// (`SyncStatus.syncsWithAccount`); nil when it never does (tests, previews). Read by +Returning.
     let iCloudSync: (@MainActor () -> Bool)?
@@ -75,6 +80,7 @@ final class OnboardingViewModel {
         now: @escaping @Sendable () -> Date = { Date() },
         makeID: @escaping @Sendable () -> UUID = { UUID() },
         accountCheck: SetupAccountCheck? = nil,
+        slugCheck: SlugCheck? = nil,
         toasts: ToastService? = nil,
         iCloudSync: (@MainActor () -> Bool)? = nil,
         onBookingSetupNotSaved: @escaping @MainActor () -> Void = {},
@@ -97,6 +103,7 @@ final class OnboardingViewModel {
         self.onBookingSetupNotSaved = onBookingSetupNotSaved
         self.toasts = toasts
         self.accountCheck = accountCheck
+        self.slugCheck = slugCheck
         self.iCloudSync = iCloudSync
     }
 
@@ -117,6 +124,13 @@ final class OnboardingViewModel {
         step = previous
     }
 
+    /// Back to an earlier step from Ready's checklist ("Where you see clients" opens its step); the choices stay.
+    func goBack(to earlier: OnboardingStep) {
+        guard earlier.rawValue < step.rawValue else { return }
+        isMovingForward = false
+        step = earlier
+    }
+
     // MARK: - About you
 
     func setDisplayName(_ name: String) { draft.displayName = name }
@@ -125,29 +139,56 @@ final class OnboardingViewModel {
     /// The region she works in, as a preset (nil only if the table has no such code).
     var region: RegionPreset? { regions.preset(for: draft.regionCode) }
 
+    /// Her business region (the Where step's Country row): currency, time zone and page languages follow, and an
+    /// address picked in another country goes (the search looks in her country).
     func setRegion(_ preset: RegionPreset) {
-        draft.changeRegion(to: preset, deviceTimeZoneID: deviceTimeZoneID)
+        var changed = draft
+        changed.changeRegion(to: preset, deviceTimeZoneID: deviceTimeZoneID)
+        if let location = changed.location, location.countryCode != preset.code { changed.location = nil }
+        draft = changed
     }
 
     // MARK: - WhatsApp for clients
 
-    /// What the field shows: what she typed, else her sign-in phone written the international way, else nothing.
+    /// What the field shows: what she typed, else her sign-in phone written the national way (its country is in the
+    /// code menu beside it), else nothing.
     var clientWhatsAppText: String {
         if let typed = draft.clientWhatsApp { return typed }
         guard let signInPhone else { return "" }
-        return PhoneFormatter(catalog: regions).international(signInPhone)
+        return PhoneFormatter(catalog: regions).national(signInPhone)
+    }
+
+    /// The country of the number (the code menu): hers when she chose one, else her sign-in phone's, else her business
+    /// region's.
+    var whatsAppRegion: RegionPreset? {
+        if let chosen = regions.preset(for: draft.clientWhatsAppRegionCode) { return chosen }
+        if draft.clientWhatsApp == nil, let signInPhone,
+           let preset = regions.preset(matchingInternationalDigits: String(signInPhone.dropFirst())) {
+            return preset
+        }
+        return region
     }
 
     func setClientWhatsApp(_ text: String) {
+        // Typing over her sign-in phone keeps its country in the code menu.
+        if draft.clientWhatsApp == nil, draft.clientWhatsAppRegionCode == nil, signInPhone != nil {
+            draft.clientWhatsAppRegionCode = whatsAppRegion?.code
+        }
         draft.clientWhatsApp = text
+        clientWhatsAppFailure = nil
+    }
+
+    func setWhatsAppRegion(_ preset: RegionPreset) {
+        if draft.clientWhatsApp == nil, signInPhone != nil { draft.clientWhatsApp = clientWhatsAppText }
+        draft.clientWhatsAppRegionCode = preset.code
         clientWhatsAppFailure = nil
     }
 
     /// The number in E.164 in her business region, or why it cannot be right. Empty is fine: the field is optional.
     private var normalizedClientWhatsApp: Result<String, PhoneNormalizer.Failure>? {
         guard let typed = draft.clientWhatsApp, !typed.trimmingCharacters(in: .whitespaces).isEmpty,
-              let region else { return nil }
-        return PhoneNormalizer(catalog: regions).normalize(typed, defaultRegion: region)
+              let whatsAppRegion else { return nil }
+        return PhoneNormalizer(catalog: regions).normalize(typed, defaultRegion: whatsAppRegion)
     }
 
     /// False (with the reason on the field) when she typed a number that cannot be right.
@@ -158,11 +199,6 @@ final class OnboardingViewModel {
         }
         clientWhatsAppFailure = nil
         return true
-    }
-
-    /// What is left before clients can book her, for the Ready screen (ENTRY-01).
-    var readyNextSteps: [ReadyNextSteps.Item] {
-        ReadyNextSteps.items(whatsAppChoice: clientWhatsAppChoice, signInPhone: signInPhone)
     }
 
     /// What goes into her booking setup (`ClientWhatsApp.setupChoice`); nil stores nothing.
@@ -232,55 +268,6 @@ final class OnboardingViewModel {
         OnboardingSuggestions.services(for: draft.professions, in: catalog)
     }
 
-    /// The suggestion she starts with.
-    var firstService: SuggestedService? {
-        suggestedServices.first { $0.key == draft.firstServiceKey }
-    }
-
-    /// The other suggestions, offered as optional extras.
-    var otherServices: [SuggestedService] {
-        suggestedServices.filter { $0.key != draft.firstServiceKey }
-    }
-
-    func chooseFirstService(_ key: String) {
-        guard key != draft.firstServiceKey, suggestedServices.contains(where: { $0.key == key }) else { return }
-        var changed = draft
-        if let old = changed.firstServiceKey { changed.selectedServiceKeys.remove(old) }
-        changed.selectedServiceKeys.insert(key)
-        changed.firstServiceKey = key
-        draft = changed
-    }
-
-    /// The duration of a suggested service: hers, or the catalog's.
-    func minutes(of service: SuggestedService) -> Int {
-        draft.serviceMinutes[service.key] ?? service.minutes
-    }
-
-    func setMinutes(_ minutes: Int, of service: SuggestedService) {
-        draft.serviceMinutes[service.key] = minutes == service.minutes ? nil : minutes
-    }
-
-    func price(of service: SuggestedService) -> Decimal? {
-        draft.servicePrices[service.key]
-    }
-
-    /// A price she typed (nil clears it: prices are optional).
-    func setPrice(_ amount: Decimal?, of service: SuggestedService) {
-        draft.servicePrices[service.key] = amount
-    }
-
-    func isServiceSelected(_ key: String) -> Bool { draft.selectedServiceKeys.contains(key) }
-
-    /// Switches an extra suggestion on or off. The first service stays: it is changed, never removed.
-    func toggleService(_ key: String) {
-        guard key != draft.firstServiceKey else { return }
-        if draft.selectedServiceKeys.contains(key) {
-            draft.selectedServiceKeys.remove(key)
-        } else {
-            draft.selectedServiceKeys.insert(key)
-        }
-    }
-
     /// Adds a service she typed. Returns false (and adds nothing) when the sheet's values are not valid.
     /// The sheet stays open on false, with a problem toast over it (E09: a refused service used to vanish).
     @discardableResult
@@ -332,9 +319,10 @@ final class OnboardingViewModel {
         } catch {
             errorMessage = String(interface: LocalizedStringResource(
                 "onb.ready.saveError",
-                defaultValue: "We could not save your workspace. Check that your iPhone has space and try again."
+                defaultValue: "Couldn't save your workspace. Check your iPhone's storage and try again."
             ))
-            // The notice sits under the cards, maybe below the fold: the toast says it where she looks (E11).
+            // The toast says it where she looks, with Try again (E11); it is the one notice for this failure (D125:
+            // a card under the cards said the same thing again, maybe below the fold).
             toasts?.show(.finishFailed, action: ToastAction(.tryAgain) { [weak self] in self?.finish() })
         }
     }
@@ -348,6 +336,13 @@ final class OnboardingViewModel {
     }
 
     // MARK: - Private
+
+    /// One change to the draft, for the extensions (the draft is read-only outside this file).
+    func updateDraft(_ change: (inout OnboardingDraft) -> Void) {
+        var changed = draft
+        change(&changed)
+        draft = changed
+    }
 
     private func saveProgress() {
         guard result == nil else { return }

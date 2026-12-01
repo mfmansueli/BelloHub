@@ -10,7 +10,7 @@ import SwiftUI
 @MainActor
 enum TableCardRenderer {
     static func image(for card: TableCardView) -> Image? {
-        let renderer = ImageRenderer(content: card)
+        let renderer = ImageRenderer(content: card.environment(\.isStaticRendering, true))
         renderer.scale = 3
         return renderer.uiImage.map(Image.init(uiImage:))
     }

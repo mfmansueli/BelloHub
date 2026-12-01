@@ -42,7 +42,7 @@ struct AppointmentTestStore {
     @discardableResult
     func save(
         hoursFromNow: Double, status: AppointmentStatus = .booked, serviceName: String = "Facial",
-        clientID: UUID? = nil, forgiven: Bool = false, bookingID: String? = nil
+        clientID: UUID? = nil, forgiven: Bool = false, bookingID: String? = nil, atClientHome: Bool? = nil
     ) async -> Appointment {
         let start = now.addingTimeInterval(hoursFromNow * 3600)
         var visit = Appointment(
@@ -54,6 +54,7 @@ struct AppointmentTestStore {
             visit.bookingID = bookingID
             visit.origin = .bookingLink
         }
+        visit.atClientHome = atClientHome
         await repository.save(visit)
         return visit
     }

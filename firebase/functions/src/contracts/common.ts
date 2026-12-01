@@ -25,6 +25,19 @@ export const text = (max: number, multiline = false) =>
     .transform((value) => cleanText(value, multiline))
     .pipe(z.string().min(1).max(max));
 
+/**
+ * Like `text` but optional, and a blank string means absent: a field she cleared in the app is simply not published
+ * (D116: the city and the area she covers).
+ */
+export const optionalText = (max: number) =>
+  z
+    .string()
+    .max(max * 4)
+    .transform((value) => cleanText(value, false))
+    .pipe(z.string().max(max))
+    .transform((value) => (value === '' ? undefined : value))
+    .optional();
+
 /** Like `text` but an empty string is allowed. */
 export const looseText = (max: number, multiline = false) =>
   z
@@ -84,7 +97,7 @@ export const EnvelopeSchema = z.strictObject({
   v: z.literal(1),
   suite: z.literal('hpke-x25519-hkdf-sha256-chacha20poly1305'),
   keyId: z.string().regex(/^[A-Za-z0-9_-]{11}$/),
-  kind: z.enum(['intake', 'checkin', 'datarequest']),
+  kind: z.enum(['intake', 'checkin', 'datarequest', 'form']),
   itemId: Uuid,
   enc: z.string().regex(/^[A-Za-z0-9_-]{43}$/),
   ct: z.string().regex(/^[A-Za-z0-9_-]{22,}$/).max(4 * 1024 * 1024 + 4096)

@@ -25,7 +25,7 @@ struct AddOnsContentView: View {
         content
             .background(Palette.bg)
             .navigationTitle(Text("addOns.title"))
-            .navigationBarTitleDisplayMode(.large)
+            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 if viewModel.addOns.count > 1 {
                     ToolbarItem(placement: .topBarTrailing) {
@@ -41,18 +41,11 @@ struct AddOnsContentView: View {
                 }
             }
             .task { await viewModel.loadAsync() }
-            .sheet(item: $editor) { mode in
+            .belloSheet(item: $editor) { mode in
                 AddOnEditorSheet(mode: mode, viewModel: viewModel, formatters: formatters)
             }
-            .deletionDialog(
-                $pendingDeletion,
-                title: { addOn in
-                    Text(spoken: LocalizedStringResource(
-                        "addOns.delete.title", defaultValue: "Delete “\(addOn.name)”?"
-                    ), locale: locale)
-                },
-                message: { _ in Text("addOns.delete.message") },
-                confirm: DeletionConfirm(title: "addOns.delete.confirm", identifier: "addOns.deleteConfirmButton"),
+            .addOnDeletionDialog(
+                $pendingDeletion, anchor: .row, identifier: "addOns.deleteConfirmButton",
                 onConfirm: { addOn in Task { await viewModel.delete(addOn) } }
             )
     }
@@ -64,10 +57,10 @@ struct AddOnsContentView: View {
         if viewModel.showsEmptyState {
             EmptyState(
                 icon: .sparkle, title: "addOns.empty.title", message: "addOns.empty.message",
-                actionTitle: "addOns.new", action: { editor = .add }
+                actions: [.primary(Text("addOns.new"), id: "addOns.empty.addButton") { editor = .add }]
             )
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
             .accessibilityIdentifier("addOns.empty")
+            .centeredOnScreen()
         } else {
             list
         }
@@ -76,8 +69,7 @@ struct AddOnsContentView: View {
     private var list: some View {
         List {
             Section {
-                Text("addOns.subtitle")
-                    .font(Typography.body).foregroundStyle(Palette.ink2)
+                ScreenIntro("addOns.subtitle")
                     .listRowBackground(Color.clear)
                     .listRowSeparator(.hidden)
                     .listRowInsets(EdgeInsets(top: 0, leading: Spacing.sm, bottom: Spacing.sm, trailing: Spacing.sm))
@@ -101,40 +93,49 @@ struct AddOnsContentView: View {
         .refreshable { await viewModel.loadAsync() }
     }
 
+    /// One slot, the most serious first (D125): the others fold into the stack's "N notices" line.
     @ViewBuilder
     private var notices: some View {
-        if let message = viewModel.errorMessage {
+        let ordered = AddOnsNotices.ordered(
+            hasSaveError: viewModel.saveErrorMessage != nil, hasLoadError: viewModel.errorMessage != nil,
+            leavesAddOnsOut: viewModel.leavesAddOnsOut
+        )
+        if !ordered.isEmpty {
             Section {
-                ErrorNotice(message: message, actionTitle: "addOns.retry", action: viewModel.load)
-                    .accessibilityIdentifier("addOns.error")
-                    .listRowBackground(Color.clear)
-                    .listRowInsets(EdgeInsets())
-            }
-        }
-        if let message = viewModel.saveErrorMessage {
-            Section {
-                ErrorNotice(message: message, actionTitle: "addOns.dismiss", action: viewModel.dismissSaveError)
-                    .accessibilityIdentifier("addOns.saveError")
-                    .listRowBackground(Color.clear)
-                    .listRowInsets(EdgeInsets())
-            }
-        }
-        if viewModel.leavesAddOnsOut {
-            Section {
-                InlineNotice(
-                    style: .info,
-                    title: Text(spoken: LocalizedStringResource(
-                        "addOns.limitNotice",
-                        defaultValue: """
-                        Your booking page offers only the first \(PublishPayloads.addOnsLimit) add-ons that are on. \
-                        Drag the ones you want to the top.
-                        """
-                    ), locale: locale)
-                )
-                .accessibilityIdentifier("addOns.limitNotice")
+                NoticeStack(notices: ordered, identifier: "addOns.notices") { notice in
+                    noticeRow(notice)
+                }
                 .listRowBackground(Color.clear)
                 .listRowInsets(EdgeInsets())
             }
+        }
+    }
+
+    @ViewBuilder
+    private func noticeRow(_ notice: AddOnsNotice) -> some View {
+        switch notice {
+        case .saveError:
+            if let message = viewModel.saveErrorMessage {
+                ErrorNotice(message: message, actionTitle: "addOns.dismiss", action: viewModel.dismissSaveError)
+                    .accessibilityIdentifier("addOns.saveError")
+            }
+        case .loadError:
+            if let message = viewModel.errorMessage {
+                ErrorNotice(message: message, actionTitle: "addOns.retry", action: viewModel.load)
+                    .accessibilityIdentifier("addOns.error")
+            }
+        case .pageLimit:
+            StatusLine(
+                text: Text(spoken: LocalizedStringResource(
+                    "addOns.limitNotice",
+                    defaultValue: """
+                    Your page offers only the first \(PublishPayloads.addOnsLimit). \
+                    Drag the ones you want to the top.
+                    """
+                ), locale: locale),
+                icon: .info
+            )
+            .accessibilityIdentifier("addOns.limitNotice")
         }
     }
 
@@ -148,13 +149,14 @@ struct AddOnsContentView: View {
                     addOn: addOn, formatters: formatters, onEdit: { editor = .edit(addOn) },
                     onToggle: { viewModel.setOffered($0, for: addOn) }
                 )
+                .confirmationRow(addOn.id)
                 .listRowBackground(Palette.surface)
                 .listRowInsets(EdgeInsets(top: 0, leading: Spacing.md, bottom: 0, trailing: Spacing.md))
                 .swipeActions(edge: .trailing, allowsFullSwipe: false) { deleteAction(addOn) }
                 // The swipe's twin and Move up / down in the long-press menu: no swipe or drag needed (AX-M).
                 .reorderActions(
                     index: index, count: viewModel.addOns.count, move: { viewModel.move(from: $0, to: $1) },
-                    rowActions: { deleteAction(addOn) }
+                    rowActions: { deleteAction(addOn, place: .menu) }
                 )
             }
             .onMove { source, destination in viewModel.move(from: source, to: destination) }
@@ -163,9 +165,10 @@ struct AddOnsContentView: View {
         }
     }
 
-    private func deleteAction(_ addOn: AddOn) -> some View {
-        Button(role: .destructive) { pendingDeletion = addOn } label: { Text("addOns.delete.action") }
-            .accessibilityIdentifier("addOns.deleteAction.\(addOn.id.uuidString)")
+    private func deleteAction(_ addOn: AddOn, place: SwipeDeleteButton.Place = .swipe) -> some View {
+        SwipeDeleteButton(
+            title: Text("addOns.delete.action"), place: place, identifier: "addOns.deleteAction.\(addOn.id.uuidString)"
+        ) { pendingDeletion = addOn }
     }
 
     private var newRow: some View {

@@ -26,14 +26,17 @@ final class ContactsImportUITests: XCTestCase {
         app.createAccount()
         app.completeSetup()
         XCTAssertTrue(app.staticTexts["onboarding.ready.title"].waitToExist(timeout: 5))
-        app.tapButton("onboarding.ready.importButton")
-        XCTAssertTrue(app.staticTexts["importClients.sources.title"].waitToExist(timeout: 5))
+        // Ready no longer offers Import (ONB-1): she reaches it from the empty Clients tab.
+        app.tapButton("onboarding.ready.continueButton")
+        app.openClientsTab()
+        app.tapButton("clients.empty.importButton")
+        XCTAssertTrue(app.staticTexts["importClients.sources.intro"].waitToExist(timeout: 5))
 
         // Cancelling the picker keeps the import open, and the picker opens again.
         try openPicker(app)
         cancelPicker(app)
         XCTAssertTrue(
-            app.staticTexts["importClients.sources.title"].waitToExist(timeout: 5), "cancel kept the import"
+            app.staticTexts["importClients.sources.intro"].waitToExist(timeout: 5), "cancel kept the import"
         )
 
         try openPicker(app)
@@ -63,13 +66,13 @@ final class ContactsImportUITests: XCTestCase {
             .map { app.buttons[$0] }.first { $0.waitToExist(timeout: 5) }
         guard let importButton else { return XCTFail("no Import on Clients") }
         importButton.tap()
-        XCTAssertTrue(app.staticTexts["importClients.sources.title"].waitToExist(timeout: 10))
+        XCTAssertTrue(app.staticTexts["importClients.sources.intro"].waitToExist(timeout: 10))
         keep(app, "01 Import sources")
 
         try openPicker(app)
         cancelPicker(app)
         XCTAssertTrue(
-            app.staticTexts["importClients.sources.title"].waitToExist(timeout: 5), "cancel kept the import"
+            app.staticTexts["importClients.sources.intro"].waitToExist(timeout: 5), "cancel kept the import"
         )
         keep(app, "02 After cancelling the picker")
 

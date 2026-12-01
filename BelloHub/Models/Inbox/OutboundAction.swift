@@ -57,6 +57,9 @@ struct OutboundAction: Identifiable, Hashable, Codable, Sendable {
         /// JOURNEY-04: her close of a link visit (completed, not attended) or her undo of it (`closeBookingByOwner`).
         /// A case of its own, so a queue saved by an older version still reads.
         case closeBookingByOwner(BookingClose)
+        /// D132: she cancelled an individual form link, or deleted the client it was for (`cancelFormLink`). A repeat
+        /// is harmless (an absent link is ok).
+        case cancelFormLink(linkId: String)
 
         /// The link booking whose state this action changes on the server. Until the server took it, a sync must not
         /// put the server's older state back over her change (`BookingImporter`).
@@ -109,6 +112,7 @@ struct OutboundAction: Identifiable, Hashable, Codable, Sendable {
         case .deleteClientServerData(let phone, let bookingIds): "contact:\(phone ?? bookingIds.first ?? "")"
         case .reserveRegistrations: "registrations"
         case .registerManualBooking(let id, _, _): "booking:\(id.uuidString.lowercased())"
+        case .cancelFormLink(let linkId): "formLink:\(linkId)"
         }
     }
 }

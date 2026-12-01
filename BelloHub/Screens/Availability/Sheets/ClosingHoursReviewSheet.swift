@@ -49,7 +49,7 @@ struct ClosingHoursReviewSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button { dismiss() } label: { Text("common.cancel") }
+                    Button(role: .cancel) { dismiss() }
                         .accessibilityIdentifier("availability.review.cancelButton")
                         .keyboardShortcut(.cancelAction)
                 }
@@ -59,7 +59,6 @@ struct ClosingHoursReviewSheet: View {
         // A failed save keeps the sheet open, so its problem toast is drawn on the sheet, not under it.
         .toastHost(inPresentation: true)
         .presentationDetents([.large])
-        .presentationBackground(Palette.bg)
         .agendaSheet(item: $agendaSheet)
         .onChange(of: agendaSheet) { _, sheet in
             // Back from Reschedule: the visit she moved leaves the list when it now fits her new hours.
@@ -70,21 +69,23 @@ struct ClosingHoursReviewSheet: View {
     // MARK: - Parts
 
     private func row(_ visit: Appointment) -> some View {
-        HStack(spacing: Spacing.row) {
+        // The row's layout (ROW-1): the text, then its action under it, never a column squeezing the name.
+        VStack(alignment: .leading, spacing: Spacing.xxs) {
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text(verbatim: viewModel.clientName(of: visit))
                     .font(Typography.bodyStrong).foregroundStyle(Palette.ink)
                 Text(verbatim: detail(of: visit)).font(Typography.meta).foregroundStyle(Palette.ink2)
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
+            .fixedSize(horizontal: false, vertical: true)
             .accessibilityElement(children: .combine)
             Button { agendaSheet = .reschedule(appointmentID: visit.id) } label: {
                 Text("availability.review.move")
             }
-            .buttonStyle(.belloTertiary)
-            .fixedSize()
+            .buttonStyle(.belloLink)
             .accessibilityIdentifier("availability.review.move.\(visit.id.uuidString)")
         }
+        .padding(.vertical, Spacing.xs)
+        .frame(maxWidth: .infinity, alignment: .leading)
         .frame(minHeight: 56)
         .listRowBackground(Palette.surface)
         // A container of its own, so the row's id does not cover the Move button's (found by the UI test).
@@ -107,10 +108,10 @@ struct ClosingHoursReviewSheet: View {
                 if saved { dismiss() }
             }
         } label: {
-            if isSaving { ProgressView() } else { Text("availability.review.save") }
+            Text("availability.review.save")
         }
         .buttonStyle(.belloPrimary)
-        .disabled(isSaving)
+        .buttonLoading(isSaving)
         .padding(.horizontal, Spacing.gutter)
         .padding(.vertical, Spacing.md)
         .background(Palette.bg)

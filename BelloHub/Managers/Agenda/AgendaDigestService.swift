@@ -18,6 +18,9 @@ import Observation
 final class AgendaDigestService {
     private(set) var appointments: [Appointment] = []
     private(set) var clients: [Client] = []
+    /// The clients were read at least once: an empty list before that is "not read yet", not "no clients" (D61's held
+    /// new clients are counted only against a list that was read).
+    private(set) var hasReadClients = false
     private(set) var services: [Service] = []
     private(set) var blocks: [TimeBlock] = []
     /// Every record reduced to its links and state (`RecordMark`), for "To follow up": completed visits with nothing
@@ -55,7 +58,7 @@ final class AgendaDigestService {
         guard vault.isAvailable, let repository = vault.repository else {
             errorMessage = String(interface: LocalizedStringResource(
                 "calendar.error.unavailable",
-                defaultValue: "Your calendar is not available. Check that your iPhone is unlocked and try again."
+                defaultValue: "Couldn't open your calendar. Unlock your iPhone and try again."
             ))
             isLoading = false
             return
@@ -87,6 +90,7 @@ final class AgendaDigestService {
                 for await list in people {
                     guard let self, !Task.isCancelled else { return }
                     clients = list
+                    hasReadClients = true
                     // The clients stream fires on every vault change, so a record saved anywhere is seen here too.
                     await loadRecordMarks()
                 }
@@ -103,6 +107,7 @@ final class AgendaDigestService {
         isListening = false
         appointments = []
         clients = []
+        hasReadClients = false
         services = []
         blocks = []
         recordMarks = []

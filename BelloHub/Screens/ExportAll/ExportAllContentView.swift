@@ -23,14 +23,13 @@ struct ExportAllContentView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.lg) {
-                Text("export.subtitle").font(Typography.body).foregroundStyle(Palette.ink2)
                 if let message = viewModel.errorMessage {
                     ErrorNotice(message: message).accessibilityIdentifier("export.error")
                 }
                 include
                 delivery
                 if viewModel.fileURL == nil { prepareButton } else { ready }
-                FooterNote(text: "export.footer", icon: .lock)
+                FooterNote(text: "export.footer.keepSafe", icon: .lock)
             }
             .padding(.horizontal, Spacing.gutter)
             .padding(.top, Spacing.md)
@@ -69,18 +68,12 @@ struct ExportAllContentView: View {
     }
 
     private var prepareButton: some View {
+        // The words change too while it works: the spinner covers them, and VoiceOver reads "Preparing".
         Button { viewModel.prepare(locale: locale) } label: {
-            if viewModel.isPreparing {
-                HStack(spacing: Spacing.sm) {
-                    ProgressView().tint(Palette.onAction)
-                    Text("export.preparing")
-                }
-            } else {
-                Text("export.prepare")
-            }
+            Text(viewModel.isPreparing ? "export.preparing" : "export.prepare")
         }
         .buttonStyle(.belloPrimary)
-        .disabled(viewModel.isPreparing)
+        .buttonLoading(viewModel.isPreparing)
         .accessibilityIdentifier("export.prepareButton")
     }
 
@@ -88,14 +81,14 @@ struct ExportAllContentView: View {
     private var ready: some View {
         if let url = viewModel.fileURL {
             VStack(alignment: .leading, spacing: Spacing.row) {
-                InlineNotice(style: .info, title: "export.ready", message: "export.ready.message")
+                // A confirmation with the Share button right under it (D125: a status line).
+                StatusLine(title: Text("export.ready"), text: Text("export.ready.message"), icon: .check)
                     .accessibilityIdentifier("export.readyNotice")
                 ShareLink(item: url) {
                     HStack(spacing: Spacing.sm) {
                         Image(icon: .share).accessibilityHidden(true)
                         Text("export.share")
                     }
-                    .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.belloPrimary)
                 .accessibilityIdentifier("export.shareButton")

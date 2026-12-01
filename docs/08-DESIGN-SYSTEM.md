@@ -101,7 +101,7 @@ Custom (documented with a "why" comment): `HeroCard` surface, status chips, avat
 
 ## 6. Components (generic, in `DesignSystem/Components/`)
 
-- **`BelloButtonStyle(variant:)`**: `.primary` (56 pt high, radius 18, fill `ink`, text `inkOnFill` 17/600, soft shadow `0 10 20 −10 rgba(36,35,33,.5)`), `.secondary` (surface, 1 pt `fieldBorder`), `.tertiary` (text, `roseText`), `.onHero` (cream pill on graphite), `.destructive` (coral). Disabled = 40 % opacity **and** a different shape cue is not needed, but VoiceOver says "dimmed". Chips are `ChipStyle(selected:)`: 40–44 pt high capsule, selected fill `ink`, unselected `surface` + border.
+- **`BelloButtonStyle(variant:)`**: superseded by D107 (BTN-1, 2026-11-28): the native iOS 26 hierarchy, primary prominent glass in `action`, secondary neutral glass, tertiary and link as `roseText` text, destructive neutral glass with a red label and a red prominent final confirmation. DESIGN.md, "Buttons", is the reference. Chips keep their capsule (`ChipStyle(selected:)`).
 - **`Avatar`**: 44 pt circle with a 145° gradient from one of four wash pairs (rose `#F6E4E8→#E8C6CF`, sage `#E6ECE0→#C9D6C0`, sand `#F3E7DA→#E2CDB6`, peach `#FBE9DD→#EDC7B2`), initials 15/600 in the pair's deep text colour, inner 1.5 pt ring white 70 %. Pair chosen by a stable hash of the id. Shows a photo when present.
 - **`StatusChip`**: 26 pt capsule, 6 pt dot, 12.5/600 label. Confirmed = sage; Pending = amber; Next up = rose; Completed = neutral; Needs attention = coral. **Always a word, never colour alone.**
 - **`SectionHeader`**: baseline-aligned title (20/600) + trailing action (14/600 `roseText`), margins 30 top, 12 bottom.
@@ -109,10 +109,10 @@ Custom (documented with a "why" comment): `HeroCard` surface, status chips, avat
 - **`InsightTile`**: radius 20, wash background, 36 pt white-55 % icon disc, Fraunces numeral 30, label 13; the whole tile is one accessibility element and one tap target.
 - **`HeroCard`**: radius 30, graphite surface, glow, avatar with ring, Fraunces time 40, service line, chips, primary `.onHero` action and quiet secondary. One per key screen (Home next-up, ClientProfile, BeforeYouStart).
 - **`EmptyState`**: small composed illustration (two or three overlapping tinted shapes and one SF Symbol), 20/600 title, 15 secondary line giving the next action, one primary button.
-- **`InlineNotice`**: `.safety` (coral card, icon, title, body: allergies, contraindications, reaction), `.info` (sage), `.warning` (amber).
+- **`InlineNotice`**: level 3 (D125): `.safety` (coral card, icon, title, body: allergies, contraindications, reaction), `.warning` (amber); `.info` (sage) only where the client-area packages have not rebuilt yet. Levels 1 and 2 are `StatusLine` and `ActionLine` (DESIGN.md "Notice levels").
 - **`FieldRow` / `BelloTextField`**: height 52, radius 14, `sunken` fill, 1.5 pt `fieldBorder`; focus ring 3 pt `roseText` outside the field (matches the prototype's keyboard focus ring); error state with message under it and `accessibilityHint`.
 - **`SuccessSeal`**: circle pop, check draw, one ring (see `09-MOTION.md`).
-- **`OfflineBanner`, `SyncPill`, `Skeleton`**, **`FooterNote`** (privacy copy blocks).
+- **`SyncPill`, `Skeleton`** (offline is a `StatusLine` since D125), **`FooterNote`** (privacy copy blocks).
 - **`QRCodeView`**, **`BeforeAfterSlider`**, **`WaveformView`** (voice), **`CameraGuideOverlay`**.
 
 ## 7. Icons

@@ -22,6 +22,7 @@ struct MainView: View {
     @Environment(BookingSyncService.self) private var inbox: BookingSyncService?
     @Environment(MailboxService.self) private var mailbox: MailboxService?
     @Environment(AppLockService.self) private var lock
+    @Environment(AvatarPhotoService.self) private var avatarPhotos: AvatarPhotoService?
     @State private var taps = NotificationTapService.shared
 
     var body: some View {
@@ -74,11 +75,18 @@ struct MainView: View {
         // them (`RootView`) and this view stays under the Locked window (`LockCoverPresenter`), so they start again
         // on unlock, with the digest Home, Alerts and the badge read (its screens' own start ran only once).
         .task(id: lock.isLocked) {
-            guard !lock.isLocked else { return }
+            // The decrypted avatar photos leave memory while the app is locked (docs/06 section 4.4).
+            guard !lock.isLocked else {
+                avatarPhotos?.stopListening()
+                return
+            }
             notifications.startListening()
             calendar.startListening()
             digest.startListening()
+            avatarPhotos?.startListening()
         }
+        // Signed out (or the app rebuilt for a new language): nothing of hers stays in memory.
+        .onDisappear { avatarPhotos?.stopListening() }
         // A tapped notification opens its item; one tapped on a cold start or while locked waits for the unlock (T1).
         .task(id: TapTrigger(route: taps.pending, isLocked: lock.isLocked)) { await openTappedNotification() }
         // Event titles carry names only while the lock screen may show them.

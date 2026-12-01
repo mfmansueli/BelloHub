@@ -31,6 +31,8 @@ export interface SeedInput {
   readonly declinedMoveMinutes?: number;
   /** D47: the no-show rule frozen on the booking (sent beside the policy, JOURNEY-15). */
   readonly noShow?: { readonly limit: number; readonly lateCancelCounts: boolean };
+  /** D116: a home visit. */
+  readonly atClientHome?: boolean;
 }
 
 export interface Seeded {
@@ -52,6 +54,8 @@ export interface StoredBookingView {
   /** "Confirm on WhatsApp": `whatsapp` and the reference; null for a verified booking. */
   readonly verification: string | null;
   readonly reference: string | null;
+  /** D116: the booking is a home visit. */
+  readonly atClientHome: boolean;
   readonly rescheduleCount: number;
   readonly clientConfirmedAt: string | null;
   readonly lateByMinutes: number | null;
@@ -61,6 +65,8 @@ export interface StoredBookingView {
 export interface InboxItem {
   readonly slug: string;
   readonly bookingId: string;
+  /** FORMS-B: the form link the item came through (its `bookingId` is empty). */
+  readonly formLinkId?: string;
   readonly kind: string;
   readonly itemId: string;
   readonly payload: Record<string, unknown>;
@@ -113,6 +119,11 @@ export class Mock {
   /** WEB-09: she replaces her inbox key; envelopes sealed to the old one are refused from now on. Returns the new key id. */
   async rotateKey(slug: string): Promise<string> {
     return (await this.post<{ keyId: string }>('/__test/rotate-key', { slug })).keyId;
+  }
+
+  /** FORMS-B: a form link her app made for one client: her own form (`custom`) or her health form. */
+  seedFormLink(slug: string, kind: 'custom' | 'health', state: { expired?: boolean; answered?: boolean } = {}): Promise<{ token: string; linkId: string }> {
+    return this.post('/__test/seed-form-link', { slug, kind, ...state });
   }
 
   async seedExpired(slug: string): Promise<string> {

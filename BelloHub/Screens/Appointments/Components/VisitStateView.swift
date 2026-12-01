@@ -19,14 +19,14 @@ struct VisitStateView: View {
                 icon: .calendar, title: Text("appointment.missing.title"), message: Text("appointment.missing.message")
             )
             .accessibilityIdentifier("\(prefix).missing")
-            .frame(maxHeight: .infinity)
+            .centeredOnScreen()
         } else if let errorMessage {
             EmptyState(
                 icon: .alert, title: Text("appointment.error.title"), message: Text(verbatim: errorMessage),
-                actionTitle: "appointment.error.retry", action: retry
+                actions: [.primary(Text("appointment.error.retry"), id: "\(prefix).retryButton", action: retry)]
             )
             .accessibilityIdentifier("\(prefix).error")
-            .frame(maxHeight: .infinity)
+            .centeredOnScreen()
         } else {
             VStack(spacing: Spacing.md) {
                 Skeleton(height: 72, cornerRadius: Radius.card)

@@ -16,7 +16,7 @@ struct QuickReplyEditorSheet: View {
     @State private var text: String
     @State private var justSaved = false
     @State private var isWorking = false
-    @State private var confirmsDelete = false
+    @State private var pendingDeletion: QuickReply?
     @State private var asksDiscard = false
     @Environment(\.dismiss) private var dismiss
 
@@ -60,31 +60,22 @@ struct QuickReplyEditorSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button { if hasChanges { asksDiscard = true } else { dismiss() } } label: { Text("common.close") }
+                    Button(role: .close) { if hasChanges { asksDiscard = true } else { dismiss() } }
                         .accessibilityIdentifier("quickReplyEditor.closeButton")
                         .keyboardShortcut(.cancelAction)
+                        .discardChangesDialog(
+                            isPresented: $asksDiscard, identifier: "quickReplyEditor.discardButton",
+                            onDiscard: { dismiss() }
+                        )
                 }
             }
             .safeAreaInset(edge: .bottom) { saveButton }
             .onChange(of: text) { _, _ in justSaved = false }
             .onChange(of: title) { _, _ in justSaved = false }
             .onDisappear { viewModel.dismissSaveError() }
-            .confirmationDialog(
-                Text("quickReplies.editor.deleteTitle"), isPresented: $confirmsDelete, titleVisibility: .visible
-            ) {
-                Button(role: .destructive) { delete() } label: { Text("quickReplies.editor.delete") }
-                    .accessibilityIdentifier("quickReplyEditor.deleteConfirmButton")
-                Button(role: .cancel) {} label: { Text("common.cancel") }
-            } message: {
-                Text("quickReplies.editor.deleteMessage")
-            }
         }
         .presentationDetents([.large])
-        .presentationBackground(Palette.bg)
-        .discardChangesDialog(
-            isPresented: $asksDiscard, hasChanges: hasChanges, identifier: "quickReplyEditor.discardButton",
-            onDiscard: { dismiss() }
-        )
+        .interactiveDismissDisabled(hasChanges)
     }
 
     // MARK: - Parts
@@ -155,22 +146,20 @@ struct QuickReplyEditorSheet: View {
                 .accessibilityIdentifier("quickReplyEditor.resetButton")
         }
         if let current, current.builtIn == nil {
-            Button { confirmsDelete = true } label: { Text("quickReplies.editor.delete") }
+            Button { pendingDeletion = current } label: { Text("quickReplies.editor.delete") }
                 .buttonStyle(.belloDestructive)
                 .accessibilityIdentifier("quickReplyEditor.deleteButton")
+                .quickReplyDeletionDialog($pendingDeletion) { _ in delete() }
         }
     }
 
     private var saveButton: some View {
         Button(action: save) {
-            if isWorking {
-                ProgressView()
-            } else {
-                Text(justSaved ? "quickReplies.editor.saved" : "quickReplies.editor.save")
-            }
+            Text(justSaved ? "quickReplies.editor.saved" : "quickReplies.editor.save")
         }
         .buttonStyle(.belloPrimary)
-        .disabled(issue != nil || justSaved || isWorking)
+        .buttonLoading(isWorking)
+        .disabled(issue != nil || justSaved)
         .padding(.horizontal, Spacing.gutter)
         .padding(.vertical, Spacing.md)
         .background(Palette.bg)

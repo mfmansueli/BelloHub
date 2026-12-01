@@ -208,11 +208,77 @@ struct SessionServiceTests {
         await session.restore()
         session.completeSetup()
 
-        await session.signOut()
+        await session.signOut().value
 
         #expect(session.state == .signedOut)
         #expect(!session.hasCompletedSetup)
         #expect(provider.didSignOut)
+    }
+
+    @Test("Sign-out is signed out at once; only her farewell still gets her token, and the provider ends after it")
+    func signOutEndsTheProviderAfterTheFarewell() async throws {
+        let (defaults, name) = makeDefaults()
+        defer { defaults.removePersistentDomain(forName: name) }
+        let provider = FakeAuthProvider(user: AuthUser(id: "u1", method: .apple))
+        let session = SessionService(provider: provider, defaults: defaults)
+        await session.restore()
+        let gate = Gate()
+        var farewellToken: String?
+
+        let ending = session.signOut {
+            farewellToken = try? await session.idToken()
+            await gate.wait()
+        }
+
+        #expect(session.state == .signedOut)
+        #expect(defaults.string(forKey: DefaultsKey.endingSessionUserID) == "u1")
+        await #expect(throws: ServerError.unauthenticated) { try await session.idToken() }
+        #expect(await Wait.untilMain { gate.hasWaiter })
+        #expect(farewellToken == "fake-id-token")
+        #expect(!provider.didSignOut)
+
+        gate.open()
+        await ending.value
+        #expect(provider.didSignOut)
+        #expect(defaults.string(forKey: DefaultsKey.endingSessionUserID) == nil)
+    }
+
+    @Test("A sign-in waits for the sign-out still finishing, so its provider sign-out never ends the new session")
+    func signInWaitsForTheEndingSession() async throws {
+        let (defaults, name) = makeDefaults()
+        defer { defaults.removePersistentDomain(forName: name) }
+        let provider = FakeAuthProvider(user: AuthUser(id: "u1", method: .apple))
+        let session = SessionService(provider: provider, defaults: defaults)
+        await session.restore()
+        let gate = Gate()
+        session.signOut { await gate.wait() }
+        #expect(await Wait.untilMain { gate.hasWaiter })
+
+        let signIn = Task { try await session.signInWithApple(AppleCredential.devStub) }
+        // Room for the sign-in to run (yields, not a delay): it is held behind the farewell, the provider not asked.
+        for _ in 0..<10 { await Task.yield() }
+        #expect(provider.appleCredentials.isEmpty, "the sign-in did not wait for the sign-out")
+        #expect(session.state == .signedOut)
+
+        gate.open()
+        try await signIn.value
+        #expect(session.user?.id == "fake-apple-user")
+        #expect(await provider.currentUser()?.id == "fake-apple-user", "the old sign-out ended the new session")
+    }
+
+    @Test("A launch after a sign-out the app was closed during ends the provider's session instead of opening hers")
+    func restoreFinishesAnInterruptedSignOut() async {
+        let (defaults, name) = makeDefaults()
+        defer { defaults.removePersistentDomain(forName: name) }
+        defaults.set("u1", forKey: DefaultsKey.endingSessionUserID)
+        let provider = FakeAuthProvider(user: AuthUser(id: "u1", method: .apple))
+        let session = SessionService(provider: provider, defaults: defaults)
+
+        await session.restore()
+
+        #expect(session.state == .signedOut)
+        #expect(provider.didSignOut)
+        #expect(defaults.string(forKey: DefaultsKey.endingSessionUserID) == nil)
     }
 
     @Test("Completing the setup while signed out does nothing")

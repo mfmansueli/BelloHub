@@ -5,7 +5,9 @@
 
 import SwiftUI
 
-/// What went wrong in the flow, in her language and without technical words, with the way forward.
+/// What went wrong in the flow, in her language and without technical words, with the way forward. By notice level
+/// (D125, docs/plans/notice-levels.md): a failed save risks her words, so it is the level 3 card with "Try again";
+/// the others lose nothing (a picture, a draft still saved, words kept as notes) and are a level 1 line.
 struct TreatmentFailureNotice: View {
     let failure: TreatmentFlowViewModel.Failure
     var onRetry: (() -> Void)?
@@ -15,8 +17,21 @@ struct TreatmentFailureNotice: View {
     @Environment(\.locale) private var locale
 
     var body: some View {
-        ErrorNotice(message: message, actionTitle: actionTitle, action: onRetry ?? onDismiss)
+        if failure == .save {
+            ErrorNotice(message: message, actionTitle: actionTitle, action: onRetry ?? onDismiss)
+                .accessibilityIdentifier("treatmentFlow.failure")
+        } else {
+            VStack(alignment: .leading, spacing: Spacing.xxs) {
+                StatusLine(text: Text(verbatim: message), icon: .alert, tone: .attention)
+                if let action = onRetry ?? onDismiss, let actionTitle {
+                    Button(action: action) { Text(actionTitle) }
+                        .buttonStyle(.belloLink)
+                        .accessibilityIdentifier("treatmentFlow.failure.action")
+                }
+            }
+            .accessibilityElement(children: .contain)
             .accessibilityIdentifier("treatmentFlow.failure")
+        }
     }
 
     private var actionTitle: LocalizedStringKey? {

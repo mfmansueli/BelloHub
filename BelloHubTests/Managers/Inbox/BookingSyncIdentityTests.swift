@@ -41,7 +41,7 @@ struct BookingSyncIdentityTests {
         defer { rig.cleanUp() }
 
         try await rig.sync.keepApart(bookingID: "bk-1")
-        await rig.sync.syncAsync()
+        await rig.syncFromServer()
 
         let clients = try await rig.vault.repository?.allClients() ?? []
         let someone = try #require(clients.first { $0.name == "Someone" })

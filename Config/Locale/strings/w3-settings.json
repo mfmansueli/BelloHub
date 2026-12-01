@@ -17,98 +17,103 @@
   [
    "onb.about.whatsAppHint",
    "Setup, About you: hint under the optional 'WhatsApp for clients' field (D62-1). Her booking page shows a WhatsApp button with it (wa.me link, no automation).",
-   "Optional. Your booking page shows it so clients can message you. Change it anytime in More, Booking page.",
-   "Opcional. Sua página de agendamento mostra esse número para os clientes falarem com você. Mude quando quiser em Mais, Página de agendamento.",
-   "Opcional. A sua página de marcações mostra este número para os clientes falarem consigo. Pode alterá-lo quando quiser em Mais, Página de marcações.",
-   "Opcional. Tu página de reservas lo muestra para que tu clientela te escriba. Cámbialo cuando quieras en Más, Página de reservas.",
-   "Opcional. Tu página de reservas lo muestra para que tu clientela te escriba. Cámbialo cuando quieras en Más, Página de reservas.",
-   "Facoltativo. La tua pagina di prenotazione lo mostra perché la clientela ti possa scrivere. Cambialo quando vuoi in Altro, Pagina di prenotazione.",
-   "Facultatif. Votre page de réservation l’affiche pour que votre clientèle puisse vous écrire. Modifiez-le quand vous voulez dans Plus, Page de réservation.",
-   "Optional. Deine Buchungsseite zeigt sie, damit deine Kundschaft dir schreiben kann. Ändere sie jederzeit unter Mehr, Buchungsseite.",
-   "İsteğe bağlı. Randevu sayfanız bu numarayı gösterir, böylece müşterileriniz size yazabilir. İstediğiniz zaman Daha fazla, Randevu sayfası bölümünden değiştirebilirsiniz.",
-   "Opsional. Halaman pemesananmu menampilkannya agar klien bisa mengirim pesan. Ubah kapan saja di Lainnya, Halaman pemesanan.",
-   "वैकल्पिक। आपका बुकिंग पेज इसे दिखाता है ताकि क्लाइंट आपको मैसेज कर सकें। इसे कभी भी और, बुकिंग पेज में बदलें।",
-   "اختياري. تعرضه صفحة الحجز ليتمكن العملاء من مراسلتك. يمكن تغييره في أي وقت من المزيد، صفحة الحجز."
+   "Optional. Shown on your booking page so clients can message you.",
+   "Opcional. Aparece na sua página de agendamento para os clientes falarem com você.",
+   "Opcional. Aparece na sua página de marcações para os clientes falarem consigo.",
+   "Opcional. Aparece en tu página de reservas para que tus clientes te escriban.",
+   "Opcional. Aparece en tu página de reservas para que tus clientes te escriban.",
+   "Facoltativo. Appare sulla tua pagina di prenotazione perché i clienti possano scriverti.",
+   "Facultatif. Affiché sur votre page de réservation pour que vos clients puissent vous écrire.",
+   "Optional. Erscheint auf deiner Buchungsseite, damit deine Kundschaft dir schreiben kann.",
+   "İsteğe bağlı. Müşterileriniz size yazabilsin diye randevu sayfanızda görünür.",
+   "Opsional. Tampil di halaman pemesananmu agar klien bisa mengirim pesan.",
+   "वैकल्पिक। आपके बुकिंग पेज पर दिखता है ताकि क्लाइंट आपको मैसेज कर सकें।",
+   "اختياري. يظهر في صفحة الحجز ليتمكن العملاء من مراسلتك."
   ],
   [
    "shareLink.change.title",
    "Share your link: title of the confirmation before she changes the booking address of a page that is (or was) online (SET-05).",
-   "Change your booking address?",
-   "Mudar o endereço da sua página?",
-   "Alterar o endereço da sua página?",
-   "¿Cambiar la dirección de tu página?",
-   "¿Cambiar la dirección de tu página?",
-   "Cambiare l’indirizzo della tua pagina?",
-   "Modifier l’adresse de votre page ?",
-   "Adresse deiner Seite ändern?",
-   "Sayfa adresiniz değiştirilsin mi?",
-   "Ubah alamat halamanmu?",
-   "अपने पेज का पता बदलें?",
-   "تغيير عنوان صفحتك؟"
+   "Change your booking link?",
+   "Mudar o link da sua página?",
+   "Alterar o link da sua página?",
+   "¿Cambiar tu enlace de reserva?",
+   "¿Cambiar tu enlace de reserva?",
+   "Cambiare il tuo link di prenotazione?",
+   "Modifier votre lien de réservation ?",
+   "Deinen Buchungslink ändern?",
+   "Randevu bağlantınız değiştirilsin mi?",
+   "Ubah tautan pemesananmu?",
+   "अपना बुकिंग लिंक बदलें?",
+   "تغيير رابط الحجز؟"
   ],
   [
    "shareLink.change.confirm",
    "Share your link: confirm button of the address change.",
-   "Change address",
-   "Mudar endereço",
-   "Alterar endereço",
-   "Cambiar dirección",
-   "Cambiar dirección",
-   "Cambia indirizzo",
-   "Modifier l’adresse",
-   "Adresse ändern",
-   "Adresi değiştir",
-   "Ubah alamat",
-   "पता बदलें",
-   "تغيير العنوان"
+   "Change link",
+   "Mudar link",
+   "Alterar link",
+   "Cambiar enlace",
+   "Cambiar enlace",
+   "Cambia link",
+   "Modifier le lien",
+   "Link ändern",
+   "Bağlantıyı değiştir",
+   "Ubah tautan",
+   "लिंक बदलें",
+   "تغيير الرابط"
   ],
   [
    "shareLink.change.message",
    "Share your link: message of the address-change confirmation. %lld is how many days the old address keeps redirecting (365). Links and printed QR codes with the old address keep working that long.",
    {
-    "one": "Links and QR codes you already shared keep working for %lld day and take clients to your new address. After that, only the new address works.",
-    "other": "Links and QR codes you already shared keep working for %lld days and take clients to your new address. After that, only the new address works."
+    "one": "Links and QR codes you shared keep working for %lld day. After that, only the new link works.",
+    "other": "Links and QR codes you shared keep working for %lld days. After that, only the new link works."
    },
    {
-    "one": "Os links e QR codes que você já compartilhou continuam funcionando por %lld dia e levam os clientes ao novo endereço. Depois disso, só o novo endereço funciona.",
-    "other": "Os links e QR codes que você já compartilhou continuam funcionando por %lld dias e levam os clientes ao novo endereço. Depois disso, só o novo endereço funciona."
+    "one": "Links e QR codes já compartilhados funcionam por mais %lld dia. Depois, só o novo link funciona.",
+    "other": "Links e QR codes já compartilhados funcionam por mais %lld dias. Depois, só o novo link funciona."
    },
    {
-    "one": "As ligações e os códigos QR que já partilhou continuam a funcionar durante %lld dia e levam os clientes ao novo endereço. Depois disso, só o novo endereço funciona.",
-    "other": "As ligações e os códigos QR que já partilhou continuam a funcionar durante %lld dias e levam os clientes ao novo endereço. Depois disso, só o novo endereço funciona."
+    "one": "Os links e os códigos QR já partilhados funcionam durante mais %lld dia. Depois, só o novo link funciona.",
+    "other": "Os links e os códigos QR já partilhados funcionam durante mais %lld dias. Depois, só o novo link funciona."
    },
    {
-    "one": "Los enlaces y códigos QR que ya compartiste siguen funcionando %lld día y llevan a tu clientela a la nueva dirección. Después, solo funciona la nueva.",
-    "other": "Los enlaces y códigos QR que ya compartiste siguen funcionando %lld días y llevan a tu clientela a la nueva dirección. Después, solo funciona la nueva."
+    "one": "Los enlaces y códigos QR que ya compartiste funcionan %lld día más. Después, solo funciona el nuevo enlace.",
+    "other": "Los enlaces y códigos QR que ya compartiste funcionan %lld días más. Después, solo funciona el nuevo enlace."
    },
    {
-    "one": "Los enlaces y códigos QR que ya has compartido siguen funcionando %lld día y llevan a tu clientela a la nueva dirección. Después, solo funciona la nueva.",
-    "other": "Los enlaces y códigos QR que ya has compartido siguen funcionando %lld días y llevan a tu clientela a la nueva dirección. Después, solo funciona la nueva."
+    "one": "Los enlaces y códigos QR que ya has compartido funcionan %lld día más. Después, solo funciona el nuevo enlace.",
+    "other": "Los enlaces y códigos QR que ya has compartido funcionan %lld días más. Después, solo funciona el nuevo enlace."
    },
    {
-    "one": "I link e i codici QR che hai già condiviso funzionano ancora per %lld giorno e portano la clientela al nuovo indirizzo. Poi funziona solo quello nuovo.",
-    "other": "I link e i codici QR che hai già condiviso funzionano ancora per %lld giorni e portano la clientela al nuovo indirizzo. Poi funziona solo quello nuovo."
+    "one": "I link e i codici QR già condivisi funzionano ancora per %lld giorno. Poi funziona solo il nuovo link.",
+    "other": "I link e i codici QR già condivisi funzionano ancora per %lld giorni. Poi funziona solo il nuovo link."
    },
    {
-    "one": "Les liens et les QR codes déjà partagés fonctionnent encore pendant %lld jour et mènent votre clientèle à la nouvelle adresse. Ensuite, seule la nouvelle adresse fonctionne.",
-    "other": "Les liens et les QR codes déjà partagés fonctionnent encore pendant %lld jours et mènent votre clientèle à la nouvelle adresse. Ensuite, seule la nouvelle adresse fonctionne."
+    "one": "Les liens et QR codes déjà partagés fonctionnent encore %lld jour. Ensuite, seul le nouveau lien fonctionne.",
+    "other": "Les liens et QR codes déjà partagés fonctionnent encore %lld jours. Ensuite, seul le nouveau lien fonctionne."
    },
    {
-    "one": "Links und QR-Codes, die du schon geteilt hast, funktionieren noch %lld Tag lang und führen deine Kundschaft zur neuen Adresse. Danach funktioniert nur noch die neue.",
-    "other": "Links und QR-Codes, die du schon geteilt hast, funktionieren noch %lld Tage lang und führen deine Kundschaft zur neuen Adresse. Danach funktioniert nur noch die neue."
+    "one": "Geteilte Links und QR-Codes funktionieren noch %lld Tag lang. Danach nur noch der neue Link.",
+    "other": "Geteilte Links und QR-Codes funktionieren noch %lld Tage lang. Danach nur noch der neue Link."
    },
    {
-    "*": "Daha önce paylaştığınız bağlantılar ve QR kodları %lld gün daha çalışır ve müşterileri yeni adresinize yönlendirir. Sonrasında yalnızca yeni adres çalışır."
+    "*": "Paylaştığınız bağlantılar ve QR kodları %lld gün daha çalışır. Sonrasında yalnızca yeni bağlantı çalışır."
    },
    {
-    "*": "Tautan dan kode QR yang sudah kamu bagikan tetap berfungsi selama %lld hari dan membawa klien ke alamat barumu. Setelah itu, hanya alamat baru yang berfungsi."
+    "*": "Tautan dan kode QR yang sudah dibagikan tetap berfungsi %lld hari. Setelah itu, hanya tautan baru yang berfungsi."
    },
    {
-    "one": "आपके पहले से शेयर किए गए लिंक और QR कोड %lld दिन तक काम करते रहेंगे और क्लाइंट को नए पते पर ले जाएँगे। उसके बाद सिर्फ़ नया पता काम करेगा।",
-    "other": "आपके पहले से शेयर किए गए लिंक और QR कोड %lld दिन तक काम करते रहेंगे और क्लाइंट को नए पते पर ले जाएँगे। उसके बाद सिर्फ़ नया पता काम करेगा।"
+    "one": "शेयर किए गए लिंक और QR कोड %lld दिन तक काम करेंगे। उसके बाद सिर्फ़ नया लिंक काम करेगा।",
+    "other": "शेयर किए गए लिंक और QR कोड %lld दिन तक काम करेंगे। उसके बाद सिर्फ़ नया लिंक काम करेगा।"
    },
    {
-    "*": "تبقى الروابط ورموز QR التي سبقت مشاركتها صالحة لمدة %lld يومًا وتنقل العملاء إلى العنوان الجديد. بعد ذلك يعمل العنوان الجديد فقط."
+    "zero": "تبقى الروابط ورموز QR المشارَكة صالحة لمدة %lld يوم. بعد ذلك يعمل الرابط الجديد فقط.",
+    "one": "تبقى الروابط ورموز QR المشارَكة صالحة لمدة يوم واحد. بعد ذلك يعمل الرابط الجديد فقط.",
+    "two": "تبقى الروابط ورموز QR المشارَكة صالحة لمدة يومين. بعد ذلك يعمل الرابط الجديد فقط.",
+    "few": "تبقى الروابط ورموز QR المشارَكة صالحة لمدة %lld أيام. بعد ذلك يعمل الرابط الجديد فقط.",
+    "many": "تبقى الروابط ورموز QR المشارَكة صالحة لمدة %lld يومًا. بعد ذلك يعمل الرابط الجديد فقط.",
+    "other": "تبقى الروابط ورموز QR المشارَكة صالحة لمدة %lld يوم. بعد ذلك يعمل الرابط الجديد فقط."
    }
   ],
   [
@@ -130,18 +135,18 @@
   [
    "availability.dayOff.deleteConfirm.message",
    "Availability: what deleting a day off changes. Her booking page offers times on those days again.",
-   "These days open for booking again, within your working hours.",
-   "Esse período volta a ficar livre para agendamento, dentro do seu horário de trabalho.",
-   "Esse período volta a ficar disponível para marcações, dentro do seu horário de trabalho.",
-   "Estos días vuelven a estar disponibles para citas, dentro de tu horario de trabajo.",
-   "Estos días vuelven a estar disponibles para citas, dentro de tu horario de trabajo.",
-   "Questi giorni tornano prenotabili nei tuoi orari di lavoro.",
-   "Ces jours sont de nouveau ouverts aux réservations, selon vos horaires de travail.",
-   "Diese Tage sind wieder buchbar, innerhalb deiner Arbeitszeiten.",
-   "Bu günler, çalışma saatleriniz içinde yeniden randevuya açılır.",
-   "Hari-hari ini bisa dipesan lagi, sesuai jam kerjamu.",
-   "ये दिन आपके काम के घंटों में फिर से बुकिंग के लिए खुल जाएँगे।",
-   "تُتاح هذه الأيام للحجز من جديد ضمن ساعات العمل."
+   "Clients can book these days again.",
+   "Os clientes voltam a poder agendar nesses dias.",
+   "Os clientes voltam a poder marcar nesses dias.",
+   "Tus clientes podrán volver a reservar esos días.",
+   "Tus clientes podrán volver a reservar esos días.",
+   "I clienti potranno di nuovo prenotare in questi giorni.",
+   "Vos clients pourront de nouveau réserver ces jours-là.",
+   "Diese Tage sind wieder buchbar.",
+   "Bu günler yeniden randevuya açılır.",
+   "Klien bisa kembali memesan di tanggal tersebut.",
+   "क्लाइंट इन दिनों में फिर से बुकिंग कर सकेंगे।",
+   "يمكن للعملاء الحجز في هذه الأيام من جديد."
   ],
   [
    "languageRegion.section.timeZone",
@@ -162,18 +167,18 @@
   [
    "languageRegion.section.timeZone.subtitle",
    "Language and region: what the business time zone sets. Hours, reminders and the booking page read the clock in it.",
-   "Your working hours, reminders and booking page use this time zone.",
-   "Seu horário de trabalho, seus lembretes e sua página de agendamento usam este fuso horário.",
-   "O seu horário de trabalho, os lembretes e a sua página de marcações usam este fuso horário.",
-   "Tu horario de trabajo, tus recordatorios y tu página de reservas usan esta zona horaria.",
-   "Tu horario de trabajo, tus recordatorios y tu página de reservas usan esta zona horaria.",
-   "I tuoi orari di lavoro, i promemoria e la pagina di prenotazione usano questo fuso orario.",
-   "Vos horaires de travail, vos rappels et votre page de réservation suivent ce fuseau horaire.",
-   "Deine Arbeitszeiten, Erinnerungen und deine Buchungsseite richten sich nach dieser Zeitzone.",
-   "Çalışma saatleriniz, hatırlatıcılar ve randevu sayfanız bu saat dilimini kullanır.",
-   "Jam kerja, pengingat, dan halaman pemesananmu memakai zona waktu ini.",
-   "आपके काम के घंटे, रिमाइंडर और बुकिंग पेज इसी समय क्षेत्र के हिसाब से चलते हैं।",
-   "تعتمد ساعات العمل والتذكيرات وصفحة الحجز هذه المنطقة الزمنية."
+   "Your hours, reminders and booking page follow it.",
+   "Seus horários, lembretes e sua página seguem este fuso.",
+   "O seu horário, os lembretes e a sua página seguem este fuso.",
+   "Tu horario, tus recordatorios y tu página siguen esta zona.",
+   "Tu horario, tus recordatorios y tu página siguen esta zona.",
+   "Orari, promemoria e pagina di prenotazione seguono questo fuso.",
+   "Vos horaires, rappels et page de réservation suivent ce fuseau.",
+   "Arbeitszeiten, Erinnerungen und Buchungsseite richten sich danach.",
+   "Çalışma saatleriniz, hatırlatıcılar ve sayfanız buna göre işler.",
+   "Jam kerja, pengingat, dan halamanmu mengikuti zona ini.",
+   "आपके काम के घंटे, रिमाइंडर और बुकिंग पेज इसी के हिसाब से चलते हैं।",
+   "تتبعها ساعات العمل والتذكيرات وصفحة الحجز."
   ],
   [
    "languageRegion.timeZone",
@@ -210,18 +215,18 @@
   [
    "account.delete.subscription.message",
    "Delete account sheet: deleting the account does not cancel the App Store subscription; she cancels it in her subscriptions (button below: Manage subscription).",
-   "Deleting your account does not cancel your subscription. Tap Manage subscription and cancel it so you are not billed again.",
-   "Excluir sua conta não cancela a assinatura. Toque em Gerenciar assinatura e cancele para evitar novas cobranças.",
-   "Eliminar a conta não cancela a subscrição. Toque em Gerir subscrição e cancele-a para evitar novas cobranças.",
-   "Eliminar tu cuenta no cancela tu suscripción. Toca Administrar suscripción y cancélala para que no se te vuelva a cobrar.",
-   "Eliminar tu cuenta no cancela tu suscripción. Toca Gestionar suscripción y cancélala para que no se te vuelva a cobrar.",
-   "Eliminare l’account non annulla l’abbonamento. Tocca Gestisci abbonamento e annullalo per non ricevere altri addebiti.",
-   "Supprimer votre compte ne résilie pas votre abonnement. Touchez Gérer l’abonnement et résiliez-le pour éviter de nouveaux prélèvements.",
-   "Wenn du dein Konto löschst, endet das Abo nicht. Tippe auf Abo verwalten und kündige es, damit nichts mehr abgebucht wird.",
-   "Hesabınızı silmek aboneliğinizi iptal etmez. Tekrar ücret alınmaması için Aboneliği yönet seçeneğine dokunup iptal edin.",
-   "Menghapus akun tidak membatalkan langganan. Ketuk Kelola langganan dan batalkan agar tidak ditagih lagi.",
-   "खाता हटाने से सदस्यता रद्द नहीं होती। दोबारा बिल न आए, इसके लिए सदस्यता प्रबंधित करें पर टैप करके इसे रद्द करें।",
-   "حذف الحساب لا يلغي الاشتراك. يُرجى النقر على إدارة الاشتراك وإلغاؤه لتجنّب أي رسوم جديدة."
+   "Deleting your account doesn't cancel it. Cancel in Manage subscription so you aren't billed again.",
+   "Excluir a conta não cancela a assinatura. Cancele em Gerenciar assinatura para evitar novas cobranças.",
+   "Eliminar a conta não cancela a subscrição. Cancele-a em Gerir subscrição para evitar novas cobranças.",
+   "Eliminar tu cuenta no cancela la suscripción. Cancélala en Administrar suscripción para que no se te vuelva a cobrar.",
+   "Eliminar tu cuenta no cancela la suscripción. Cancélala en Gestionar suscripción para que no se te vuelva a cobrar.",
+   "Eliminare l’account non annulla l’abbonamento. Annullalo da Gestisci abbonamento per evitare altri addebiti.",
+   "Supprimer votre compte ne résilie pas l’abonnement. Résiliez-le dans Gérer l’abonnement pour éviter de nouveaux prélèvements.",
+   "Wenn du dein Konto löschst, endet das Abo nicht. Kündige es unter Abo verwalten, damit nichts mehr abgebucht wird.",
+   "Hesabınızı silmek aboneliği iptal etmez. Tekrar ücret alınmaması için Aboneliği yönet bölümünden iptal edin.",
+   "Menghapus akun tidak membatalkan langganan. Batalkan di Kelola langganan agar tidak ditagih lagi.",
+   "खाता हटाने से सदस्यता रद्द नहीं होती। दोबारा बिल न आए, इसके लिए सदस्यता प्रबंधित करें में जाकर इसे रद्द करें।",
+   "حذف الحساب لا يلغي الاشتراك. يُرجى إلغاؤه من إدارة الاشتراك لتجنّب أي رسوم جديدة."
   ],
   [
    "onb.leave.apple.title",
@@ -258,34 +263,34 @@
   [
    "onb.leave.message",
    "Setup, Back on About you: what signing out does here (back to the start, sign in again).",
-   "You'll sign out and go back to the start to sign in again.",
-   "Você sai da conta e volta ao início para entrar de novo.",
-   "Termina a sessão e volta ao início para iniciar sessão novamente.",
-   "Se cierra tu sesión y vuelves al inicio para entrar de nuevo.",
-   "Se cierra tu sesión y vuelves al inicio para entrar de nuevo.",
-   "Esci dall’account e torni all’inizio per accedere di nuovo.",
-   "Vous vous déconnectez et revenez au début pour vous reconnecter.",
-   "Du meldest dich ab und kehrst zum Anfang zurück, um dich neu anzumelden.",
-   "Oturumunuz kapanır ve yeniden giriş yapmak için başa dönersiniz.",
-   "Kamu akan keluar dan kembali ke awal untuk masuk lagi.",
-   "आप साइन आउट होकर शुरुआत पर लौटेंगे, ताकि फिर से साइन इन कर सकें।",
-   "يتم تسجيل الخروج والعودة إلى البداية لتسجيل الدخول من جديد."
+   "You'll sign out and return to the start.",
+   "Você sai da conta e volta ao início.",
+   "Termina a sessão e volta ao início.",
+   "Se cierra tu sesión y vuelves al inicio.",
+   "Se cierra tu sesión y vuelves al inicio.",
+   "Esci dall’account e torni all’inizio.",
+   "Vous vous déconnectez et revenez au début.",
+   "Du meldest dich ab und kehrst zum Anfang zurück.",
+   "Oturumunuz kapanır ve başa dönersiniz.",
+   "Kamu akan keluar dan kembali ke awal.",
+   "आप साइन आउट होकर शुरुआत पर लौट आएँगे।",
+   "يتم تسجيل الخروج والعودة إلى البداية."
   ],
   [
    "onb.ready.next.goOnline",
    "Setup, Ready, booking link card: the next step after the setup (ENTRY-01). 'More, Booking page' is where it is done.",
-   "Next: choose your address and go online in More, Booking page.",
-   "Próximo passo: escolha seu endereço e coloque a página no ar em Mais, Página de agendamento.",
-   "Próximo passo: escolha o seu endereço e ponha a página online em Mais, Página de marcações.",
-   "Siguiente paso: elige tu dirección y publica tu página en Más, Página de reservas.",
-   "Siguiente paso: elige tu dirección y publica tu página en Más, Página de reservas.",
-   "Prossimo passo: scegli il tuo indirizzo e metti online la pagina in Altro, Pagina di prenotazione.",
-   "Prochaine étape : choisissez votre adresse et mettez votre page en ligne dans Plus, Page de réservation.",
-   "Nächster Schritt: Wähle deine Adresse und stell deine Seite unter Mehr, Buchungsseite online.",
-   "Sonraki adım: Daha fazla, Randevu sayfası bölümünden adresinizi seçin ve sayfanızı yayına alın.",
-   "Berikutnya: pilih alamatmu dan aktifkan halaman di Lainnya, Halaman pemesanan.",
-   "अगला कदम: और, बुकिंग पेज में अपना पता चुनें और पेज ऑनलाइन करें।",
-   "الخطوة التالية: اختيار العنوان ونشر الصفحة من المزيد، صفحة الحجز."
+   "Next: choose your link and go online in More, Booking page.",
+   "Próximo passo: escolha seu link e coloque a página no ar em Mais, Página de agendamento.",
+   "Próximo passo: escolha o seu link e ponha a página online em Mais, Página de marcações.",
+   "Siguiente paso: elige tu enlace y publica tu página en Más, Página de reservas.",
+   "Siguiente paso: elige tu enlace y publica tu página en Más, Página de reservas.",
+   "Prossimo passo: scegli il tuo link e metti online la pagina in Altro, Pagina di prenotazione.",
+   "Prochaine étape : choisissez votre lien et mettez votre page en ligne dans Plus, Page de réservation.",
+   "Nächster Schritt: Wähle deinen Link und stell deine Seite unter Mehr, Buchungsseite online.",
+   "Sonraki adım: Daha fazla, Randevu sayfası bölümünden bağlantınızı seçin ve sayfanızı yayına alın.",
+   "Berikutnya: pilih tautanmu dan aktifkan halaman di Lainnya, Halaman pemesanan.",
+   "अगला कदम: और, बुकिंग पेज में अपना लिंक चुनें और पेज ऑनलाइन करें।",
+   "الخطوة التالية: اختيار الرابط ونشر الصفحة من المزيد، صفحة الحجز."
   ],
   [
    "onb.ready.next.whatsApp",
@@ -322,18 +327,18 @@
   [
    "bookingSettings.servicesLimit.message",
    "Booking page, under the services-limit notice (SET-15): which services the page lists (the first ones in her services list that are switched on) and how she chooses them (reorder with Edit in More, Services).",
-   "Clients see the first ones on your list. To choose which ones, move them up in More, Services.",
-   "Os clientes veem os primeiros da sua lista. Para escolher quais, mova-os para cima em Mais, Serviços.",
-   "Os clientes veem os primeiros da sua lista. Para escolher quais, mova-os para cima em Mais, Serviços.",
-   "Tus clientes ven los primeros de tu lista. Para elegir cuáles, súbelos en Más, Servicios.",
-   "Tus clientes ven los primeros de tu lista. Para elegir cuáles, súbelos en Más, Servicios.",
-   "I clienti vedono i primi della tua lista. Per scegliere quali, spostali in alto in Altro, Servizi.",
-   "Vos clients voient les premières de votre liste. Pour choisir lesquelles, remontez-les dans Plus, Prestations.",
-   "Deine Kundschaft sieht die ersten deiner Liste. Um sie auszuwählen, schieb sie unter Mehr, Leistungen nach oben.",
-   "Müşteriler listenizdeki ilk hizmetleri görür. Hangilerinin görüneceğini seçmek için Daha fazla, Hizmetler bölümünde onları yukarı taşıyın.",
-   "Klien melihat layanan teratas di daftarmu. Untuk memilih yang tampil, pindahkan ke atas di Lainnya, Layanan.",
-   "क्लाइंट आपकी सूची की पहली सेवाएँ देखते हैं। कौन-सी दिखें, यह चुनने के लिए उन्हें और, सेवाएँ में ऊपर ले जाएँ।",
-   "يرى العملاء الخدمات الأولى في قائمتك. لاختيار ما يظهر منها، يمكن نقلها إلى الأعلى من المزيد، الخدمات."
+   "Clients see the first ones on your list. Reorder it in More, Services.",
+   "Os clientes veem os primeiros da sua lista. Reordene em Mais, Serviços.",
+   "Os clientes veem os primeiros da sua lista. Reordene-a em Mais, Serviços.",
+   "Tus clientes ven los primeros de tu lista. Ordénala en Más, Servicios.",
+   "Tus clientes ven los primeros de tu lista. Ordénala en Más, Servicios.",
+   "I clienti vedono i primi della tua lista. Riordinala in Altro, Servizi.",
+   "Vos clients voient les premières de votre liste. Réorganisez-la dans Plus, Prestations.",
+   "Deine Kundschaft sieht die ersten auf deiner Liste. Sortiere sie unter Mehr, Leistungen.",
+   "Müşteriler listenizdeki ilk hizmetleri görür. Sırayı Daha fazla, Hizmetler bölümünde değiştirin.",
+   "Klien melihat layanan teratas di daftarmu. Ubah urutannya di Lainnya, Layanan.",
+   "क्लाइंट आपकी सूची की पहली सेवाएँ देखते हैं। क्रम बदलने के लिए और, सेवाएँ खोलें।",
+   "يرى العملاء الخدمات الأولى في قائمتك. يمكن تغيير ترتيبها من المزيد، الخدمات."
   ],
   [
    "help.noMail.title",

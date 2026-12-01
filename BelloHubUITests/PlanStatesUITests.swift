@@ -16,7 +16,7 @@ final class PlanStatesUITests: XCTestCase {
 
     func testAPendingPurchaseStillSaysSoWhenPlanOpensAgain() {
         let app = launch(plan: "pending")
-        app.openMoreRow("more.planRow")
+        app.openSettingsRow("more.planRow")
         let buy = app.buttons["plan.buyButton"]
         XCTAssertTrue(buy.waitToExist(timeout: 5))
         app.bringIntoView(buy)
@@ -47,7 +47,7 @@ final class PlanStatesUITests: XCTestCase {
 
     func testARefundSaysSoAndOffersThePlansAgain() {
         let app = launch(plan: "revoked")
-        app.openMoreRow("more.planRow")
+        app.openSettingsRow("more.planRow")
 
         XCTAssertTrue(app.element("plan.status").waitToExist(timeout: 5))
         XCTAssertTrue(app.element("plan.status").label.contains("refunded"), app.element("plan.status").label)

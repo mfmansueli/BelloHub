@@ -1,4 +1,10 @@
 // Notices, status chips, the success seal, loading skeletons and full-page states (empty, error, expired).
+//
+// Notices come in levels (D125, docs/plans/notice-levels.md), the same as in the app. Level 1, `StatusLine`: an icon
+// and a line in the secondary ink, no box, for what only informs (a confirmation, an explanation, how long a time is
+// held). Level 3, `Notice`: a tinted card, only for what blocks or is risky (the page not taking bookings, a time just
+// taken, an error that stops a send, a safety line). Level 2, the app's action line, has no call site on this site: a
+// client page never asks for an action that is not urgent. One notice per place (`pickNotice`, lib/noticeLevels.ts).
 
 import type { ComponentChildren, JSX } from 'preact';
 
@@ -9,7 +15,8 @@ import { Button } from './Button';
 import { CheckMark, Icon, type IconName } from './Icon';
 import { Screen, Title, useDocumentTitle } from './Layout';
 
-export type NoticeKind = 'info' | 'warning' | 'safety' | 'quiet';
+/** A level 3 card: amber for what blocks or went wrong, coral for safety. */
+export type NoticeKind = 'warning' | 'safety';
 
 interface NoticeProps {
   readonly kind?: NoticeKind;
@@ -19,11 +26,38 @@ interface NoticeProps {
   /** Errors and countdowns announce themselves politely; a message that must interrupt uses `alert`. */
   readonly live?: 'polite' | 'assertive';
   readonly testId?: string;
+  /** For a control that points at this text (`aria-describedby`). */
+  readonly id?: string;
 }
 
-export function Notice({ kind = 'quiet', icon, title, children, live, testId }: NoticeProps): JSX.Element {
+export function Notice({ kind = 'warning', icon, title, children, live, testId, id }: NoticeProps): JSX.Element {
   return (
-    <div class={`notice notice-${kind}`} role={live === 'assertive' ? 'alert' : live === 'polite' ? 'status' : undefined} data-testid={testId}>
+    <div id={id} class={`notice notice-${kind}`} role={live === 'assertive' ? 'alert' : live === 'polite' ? 'status' : undefined} data-testid={testId}>
+      {icon === undefined ? null : <Icon name={icon} />}
+      <div class="grow">
+        {title === undefined ? null : <span class="strong">{title}</span>}
+        {children}
+      </div>
+    </div>
+  );
+}
+
+/** A level 1 line: the icon carries the tone (sage done, amber waiting or late); the words keep the secondary ink. */
+export type StatusTone = 'neutral' | 'success' | 'warning';
+
+interface StatusLineProps {
+  readonly tone?: StatusTone;
+  readonly icon?: IconName;
+  readonly title?: string;
+  readonly children?: ComponentChildren;
+  readonly live?: 'polite';
+  readonly testId?: string;
+  readonly id?: string;
+}
+
+export function StatusLine({ tone = 'neutral', icon, title, children, live, testId, id }: StatusLineProps): JSX.Element {
+  return (
+    <div id={id} class={`status-line status-line-${tone}`} role={live === 'polite' ? 'status' : undefined} data-testid={testId}>
       {icon === undefined ? null : <Icon name={icon} />}
       <div class="grow">
         {title === undefined ? null : <span class="strong">{title}</span>}
@@ -102,6 +136,7 @@ const ERROR_KEYS: Readonly<Record<ApiErrorCode, string>> = {
   notAllowed: 'err.notAllowed',
   tooLarge: 'err.tooLarge',
   keyMismatch: 'err.generic',
+  alreadyAnswered: 'err.generic',
   unavailable: 'err.unavailable',
   network: 'err.network',
   timeout: 'err.timeout',
@@ -114,11 +149,12 @@ export function useErrorText(): (error: unknown) => string {
   return (error) => t(ERROR_KEYS[error instanceof ApiError ? error.code : 'network']);
 }
 
-export function ErrorNotice({ error, testId = 'error' }: { error: unknown; testId?: string }): JSX.Element | null {
+/** A level 3 card. `title` says what did not happen when the page has more to say than the error sentence. */
+export function ErrorNotice({ error, title, testId = 'error' }: { error: unknown; title?: string; testId?: string }): JSX.Element | null {
   const text = useErrorText();
   if (error === null || error === undefined) return null;
   return (
-    <Notice kind="warning" icon="alert" live="assertive" testId={testId}>
+    <Notice kind="warning" icon="alert" live="assertive" title={title} testId={testId}>
       {text(error)}
     </Notice>
   );

@@ -93,13 +93,27 @@ final class HomeViewModel {
         publishing.map { HomePageOffer.shows($0.state) } ?? false
     }
 
+    var pageOfferStep: HomePageOffer.Step {
+        HomePageOffer.step(publishing?.state ?? .notOnline, slug: bookingSetup.setup.slug)
+    }
+
+    /// The card's one tap (D115): her link is saved, so the page goes online from Home.
+    func goOnline() {
+        guard let publishing else { return }
+        PagePublishActions(publishing: publishing, toasts: toasts).goOnline()
+    }
+
     /// The free-registration card (`RegistrationNudge.homeCard`), or nil: with a plan, before the plan is known, with
     /// more than 3 free registrations left, or put away for this count (the dismissals are the service's, kept in the
-    /// session's defaults).
+    /// session's defaults). Once new clients who booked online wait for the plan, it is the held card (D61).
     func registrationCard(now: Date) -> RegistrationNudge.Card? {
         guard let registration, let subscription else { return nil }
+        let held = HeldNewClientsSource(
+            inbox: inbox, digest: source.service, registration: registration, subscription: subscription
+        ).read(settings: settings, now: now)
         return RegistrationNudge.homeCard(
-            registration.usage, planKnown: subscription.knowsPlan, dismissals: registration.nudgeDismissals, now: now
+            registration.usage, planKnown: subscription.knowsPlan, held: held,
+            dismissals: registration.nudgeDismissals, now: now
         )
     }
 
@@ -158,13 +172,14 @@ final class HomeViewModel {
         await mailbox?.syncAsync()
     }
 
-    /// The system dialog, asked now that a visit is coming or her page is online; when she agrees, the visit reminders
-    /// are scheduled at once.
-    /// "Not now" on the registration card: away until fewer are left (or, once all are used, for a while).
+    /// "Not now" on the registration card: away until fewer are left (or, once all are used, for a while; the held
+    /// card until a new request is held).
     func dismissRegistrationCard(_ card: RegistrationNudge.Card, now: Date) {
         registration?.dismissNudge(card, now: now)
     }
 
+    /// The system dialog, asked now that a visit is coming or her page is online; when she agrees, the visit reminders
+    /// are scheduled at once.
     func turnOnNotifications() {
         Task { await turnOnNotificationsAsync() }
     }

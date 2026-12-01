@@ -5,7 +5,8 @@
 
 import SwiftUI
 
-/// "Where you work" on the booking page settings: one row to the address screen, saying what is saved and who sees it.
+/// "Where you see clients" on the booking page settings (D115): one row to its screen, saying what is saved (the
+/// address with who sees it, the area she covers, or both, by her mode).
 struct WorkplaceRowSection: View {
     let viewModel: BookingSettingsViewModel
 
@@ -19,8 +20,8 @@ struct WorkplaceRowSection: View {
                         editor: viewModel.editor, businessRegion: viewModel.regionCode, toasts: viewModel.toasts
                     )
                 } label: {
-                    MoreRow(
-                        icon: .mapPin, tint: .rose, title: Text("workplace.row.title"),
+                    SettingsRow(
+                        icon: .mapPin, tint: .rose, title: Text("workplace.where.title"),
                         subtitle: subtitle, showsChevron: true
                     )
                 }
@@ -31,8 +32,10 @@ struct WorkplaceRowSection: View {
     }
 
     private var subtitle: Text {
-        guard let summary = viewModel.locationSummary, let location = viewModel.setup.location else {
-            return Text("workplace.row.none")
+        let setup = viewModel.setup
+        guard let summary = setup.placeSummary else { return Text("workplace.row.none") }
+        guard setup.resolvedWorkplaceMode.hasPlace, let location = setup.location else {
+            return Text(verbatim: summary)
         }
         let who = String(localized: location.visibility.title.localized(in: locale))
         return Text(verbatim: "\(summary) · \(who)")

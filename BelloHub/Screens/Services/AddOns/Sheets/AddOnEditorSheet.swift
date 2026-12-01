@@ -51,9 +51,13 @@ struct AddOnEditorSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(action: cancel) { Text("common.cancel") }
+                    Button(role: .cancel, action: cancel)
                         .accessibilityIdentifier("addOnEditor.cancelButton")
                         .keyboardShortcut(.cancelAction)
+                        .discardChangesDialog(
+                            isPresented: $asksDiscard, identifier: "addOnEditor.discardButton",
+                            onDiscard: { dismiss() }
+                        )
                 }
             }
             .safeAreaInset(edge: .bottom) { saveButton }
@@ -64,22 +68,7 @@ struct AddOnEditorSheet: View {
         // Its host makes "Add-on saved" wait until the sheet has closed, so it lands on the list.
         .toastHost(inPresentation: true)
         .presentationDetents([.large])
-        .presentationBackground(Palette.bg)
-        .discardChangesDialog(
-            isPresented: $asksDiscard, hasChanges: draft != initialDraft, identifier: "addOnEditor.discardButton",
-            onDiscard: { dismiss() }
-        )
-        .deletionDialog(
-            $pendingDeletion,
-            title: { addOn in
-                Text(spoken: LocalizedStringResource(
-                    "addOns.delete.title", defaultValue: "Delete “\(addOn.name)”?"
-                ), locale: locale)
-            },
-            message: { _ in Text("addOns.delete.message") },
-            confirm: DeletionConfirm(title: "addOns.delete.confirm", identifier: "addOnEditor.deleteConfirmButton"),
-            onConfirm: delete
-        )
+        .interactiveDismissDisabled(draft != initialDraft)
     }
 
     // MARK: - Parts
@@ -95,11 +84,10 @@ struct AddOnEditorSheet: View {
                     .accessibilityIdentifier("addOnEditor.nameField")
                 }
                 LabeledFieldRow(label: "onb.service.price") {
-                    TextField(text: $draft.priceText, prompt: .prompt("onb.service.pricePrompt")) {
-                        Text("onb.service.price")
-                    }
-                    .keyboardType(.decimalPad)
-                    .foregroundStyle(isPriceInvalid ? Palette.coralText : Palette.ink)
+                    PriceField(
+                        text: $draft.priceText, label: "onb.service.price", prompt: "onb.service.pricePrompt",
+                        isInvalid: isPriceInvalid
+                    )
                     .accessibilityIdentifier("addOnEditor.priceField")
                 }
                 LabeledFieldRow(label: "addOns.editor.extraTime") {
@@ -128,21 +116,19 @@ struct AddOnEditorSheet: View {
     }
 
     private func deleteButton(for addOn: AddOn) -> some View {
-        Button { pendingDeletion = addOn } label: { Text("addOns.editor.delete") }
+        Button(role: .destructive) { pendingDeletion = addOn } label: { Text("addOns.editor.delete") }
             .buttonStyle(.belloDestructive)
             .accessibilityIdentifier("addOnEditor.deleteButton")
+            .addOnDeletionDialog($pendingDeletion, identifier: "addOnEditor.deleteConfirmButton", onConfirm: delete)
     }
 
     private var saveButton: some View {
         Button(action: save) {
-            if isSaving {
-                ProgressView()
-            } else {
-                Text(mode.addOn == nil ? "addOns.editor.add" : "addOns.editor.save")
-            }
+            Text(mode.addOn == nil ? "addOns.editor.add" : "addOns.editor.save")
         }
         .buttonStyle(.belloPrimary)
-        .disabled(!canSave || isSaving)
+        .buttonLoading(isSaving)
+        .disabled(!canSave)
         .padding(.horizontal, Spacing.gutter)
         .padding(.vertical, Spacing.md)
         .background(Palette.bg)

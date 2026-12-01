@@ -1,0 +1,82 @@
+{
+ "languages": [
+  "en",
+  "pt-BR",
+  "pt-PT",
+  "es-MX",
+  "es",
+  "it",
+  "fr",
+  "de",
+  "tr",
+  "id",
+  "hi",
+  "ar"
+ ],
+ "strings": [
+  [
+   "visitForm.autosave.savedDraftEarlier",
+   "Register visit form (VISIT-1), addressed to the professional (pt-BR você, pt-PT without você, es/es-MX tú, it tu, fr vous, de du, tr siz, id kamu, hi आप, ar neutral §4.1; nothing agrees in gender with her or the client). Level-1 status line after a check-mark icon at the top of the visit form, when she reopens a draft saved earlier: the vault keeps no time of the last edit, so no time is shown. Same words as visitForm.autosave.savedDraft without the time. About 20 Latin characters.",
+   "Draft saved",
+   "Rascunho salvo",
+   "Rascunho guardado",
+   "Borrador guardado",
+   "Borrador guardado",
+   "Bozza salvata",
+   "Brouillon enregistré",
+   "Entwurf gespeichert",
+   "Taslak kaydedildi",
+   "Draf disimpan",
+   "ड्राफ़्ट सहेजा गया",
+   "حُفظت المسودة"
+  ],
+  [
+   "visitForm.next.markDone.title",
+   "Register visit form (VISIT-1), addressed to the professional (pt-BR você, pt-PT without você, es/es-MX tú, it tu, fr vous, de du, tr siz, id kamu, hi आप, ar neutral §4.1; nothing agrees in gender with her or the client). (arg: time, like 16:00 or 4:00 PM) Row title under Next steps on the saved screen after she finalizes the visit record: tapping it marks that booking as completed (it does not touch the record). Same words as appointment.action.complete and visitForm.when.booking. pt-BR concluído, never feito (D135a); pt-PT assinalar … concluída, never marcar a marcação. May wrap to 2 lines. Keep %@.",
+   "Mark the %@ appointment as completed",
+   "Marcar o agendamento das %@ como concluído",
+   "Assinalar a marcação das %@ como concluída",
+   "Marcar la cita de las %@ como completada",
+   "Marcar la cita de las %@ como completada",
+   "Segna l’appuntamento delle %@ come completato",
+   "Marquer le rendez-vous de %@ comme terminé",
+   "Termin um %@ als abgeschlossen markieren",
+   "%@ randevusunu tamamlandı olarak işaretle",
+   "Tandai janji temu pukul %@ selesai",
+   "%@ की अपॉइंटमेंट को पूरा हुआ के रूप में चिह्नित करें",
+   "تمييز موعد الساعة %@ كمكتمل"
+  ],
+  [
+   "changeConfirm.reason.why",
+   "Correction sheet for a locked visit record, addressed to the professional (pt-BR você, pt-PT without você, es/es-MX tú, it tu, fr vous, de du, tr siz, id kamu, hi आप, ar neutral §4.1). Placeholder inside the Reason field (changeConfirm.reason): what goes in it. The reason is REQUIRED here, so never say optional; quick-reason chips under the field fill it. Must not repeat the label's word. At most about 28 characters in English.",
+   "Why it changed",
+   "Por que mudou",
+   "Porque mudou",
+   "Por qué cambió",
+   "Por qué ha cambiado",
+   "Perché è cambiato",
+   "Pourquoi ce changement",
+   "Warum es sich geändert hat",
+   "Değişikliğin nedeni",
+   "Mengapa berubah",
+   "यह क्यों बदला",
+   "لماذا تغيّر"
+  ],
+  [
+   "visitDetail.afterVisit",
+   "Visit details screen, addressed to the professional. Section header over the reactions she logged for this visit and a \"Log a reaction\" row (visitDetail.incidents.add). Names the time after the visit, never a clinical judgement. Short: about 20 Latin characters.",
+   "After the visit",
+   "Depois do atendimento",
+   "Depois do atendimento",
+   "Después de la visita",
+   "Después de la visita",
+   "Dopo la visita",
+   "Après la visite",
+   "Nach dem Besuch",
+   "Ziyaretten sonra",
+   "Setelah kunjungan",
+   "विज़िट के बाद",
+   "بعد الزيارة"
+  ]
+ ]
+}

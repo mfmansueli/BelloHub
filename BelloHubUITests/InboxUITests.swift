@@ -36,7 +36,7 @@ final class InboxUITests: XCTestCase {
 
         // Back on Alerts, the request is gone from the list.
         app.goBack()
-        XCTAssertTrue(app.element("alerts.subtitle").waitToExist(timeout: 5))
+        XCTAssertTrue(app.element("alerts.screen").waitToExist(timeout: 5))
         XCTAssertTrue(
             app.waitUntilGone(app.element("alerts.request.req-ana"), timeout: 8), "the answered request is still listed"
         )
@@ -54,6 +54,7 @@ final class InboxUITests: XCTestCase {
         XCTAssertTrue(app.element("bookingRequest.unverified").label.contains("K7M2P"), "the reference is missing")
         XCTAssertTrue(app.element("bookingRequest.unverified.releases").exists, "the release time is missing")
         XCTAssertFalse(app.element("bookingRequest.reason").exists, "a reason was guessed")
+        XCTAssertFalse(app.element("bookingRequest.historyButton").exists, "a reason was guessed")
 
         app.tapButton("bookingRequest.acceptButton")
         XCTAssertTrue(app.element("bookingRequest.outcome").waitToExist(timeout: 10), "no outcome")

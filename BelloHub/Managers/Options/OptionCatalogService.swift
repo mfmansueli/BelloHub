@@ -9,7 +9,8 @@ import Observation
 /// The options she saved to reuse, per list (`OptionContext`), shared by every screen that offers them: the visit
 /// form, what she knows about a client and Personalization. Adding the same name twice (spaces and letter case
 /// aside) returns the existing option, and brings it back if it was archived, so a list never holds duplicates.
-/// Nothing is ever deleted: archiving hides an option from the suggestions and keeps every text written with it.
+/// Archiving hides an option from the suggestions and keeps it to restore; deleting removes it from her list (owner,
+/// 2026-11-28). Neither changes a text written with it: records and clients hold words, not options.
 @MainActor
 @Observable
 final class OptionCatalogService {
@@ -100,6 +101,15 @@ final class OptionCatalogService {
         guard var option = options.first(where: { $0.id == id }), option.isArchived != isArchived else { return }
         option.isArchived = isArchived
         try await store([option])
+    }
+
+    /// Removes an option from her list, archived or not. The list changes only once the vault confirms; adding the
+    /// same name later makes a new option.
+    func delete(_ id: UUID) async throws {
+        guard options.contains(where: { $0.id == id }) else { return }
+        guard let repository = vault.repository else { throw VaultRepositoryError.unavailable }
+        try await repository.deleteSavedOption(id: id)
+        options.removeAll { $0.id == id }
     }
 
     /// A drag in one list; only what changed is written, in one save.

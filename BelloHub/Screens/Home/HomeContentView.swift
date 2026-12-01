@@ -5,11 +5,15 @@
 
 import SwiftUI
 
-/// The body of Home (2.1, routine-a item 4). The two everyday starts, "New booking" and "Register visit", sit under the
-/// greeting, one tap away without scrolling. Then the next visit (or the clear day), today's pending items, the records
-/// to follow up, the rest of today, one secondary card for everyone to reach out to, and the week. The digest is
-/// rebuilt every minute (`TimelineView`), so "in 1 h 20 min" and the visits that have already passed stay true while
-/// the screen is open. Empty, loading and error states are `ScreenStateView`'s.
+/// The body of Home (2.1, routine-a item 4). Under the greeting (and the rare server lines: offline, waiting, page out
+/// of date) the day leads: the first-day page offer if any, then the next visit (or the clear day), then the two
+/// everyday starts, "New appointment" and "Register visit", one above the other (HOME-2, D123: owner 2026-11-29, "the
+/// card at the top and then the buttons"; HOME-3: the tiles side by side were tried and dropped). Then today's pending
+/// items, the records to follow up, the rest of today, one secondary card for everyone to reach out to, and the week.
+/// iCloud full is a badge on her avatar, not a banner. While the day loads or fails, the starts sit under that state,
+/// so they are never missing. The digest is rebuilt every minute (`TimelineView`), so "in 1 h 20 min" and the visits
+/// that have already passed stay true while the screen is open. Empty, loading and error states are
+/// `ScreenStateView`'s.
 struct HomeContentView: View {
     @State private var viewModel: HomeViewModel
     private let settings: CalendarSettings
@@ -23,6 +27,10 @@ struct HomeContentView: View {
     @State private var showsPlan = false
     @Environment(ProfileService.self) private var profile
     @Environment(MainNavigation.self) private var navigation: MainNavigation?
+    @Environment(SyncStatusService.self) private var iCloud: SyncStatusService?
+    @Environment(BookingSyncService.self) private var inbox: BookingSyncService?
+    @Environment(PublishingService.self) private var publishing: PublishingService?
+    @Environment(TimeZoneNoticeService.self) private var timeZone: TimeZoneNoticeService?
     @Environment(\.locale) private var locale
     @Environment(\.dynamicTypeSize) private var typeSize
     @Namespace private var rotorSpace
@@ -39,19 +47,7 @@ struct HomeContentView: View {
             TimelineView(.everyMinute) { context in
                 VStack(alignment: .leading, spacing: Spacing.lg) {
                     header(now: context.date)
-                    shortcuts
-                    SyncNoticeBanner(showsICloud: true)
-                    if viewModel.hoursFailed {
-                        ErrorNotice(
-                            message: String(interface: LocalizedStringResource(
-                                "home.hoursError", defaultValue: "Your working hours could not be read."
-                            )),
-                            actionTitle: "scheduling.tryAgain", action: viewModel.retry
-                        )
-                        .accessibilityIdentifier("home.hoursError")
-                    }
-                    // The iPhone's zone differs from the business zone: say so before the day (tz-mismatch-notice).
-                    TimeZoneNoticeView(placement: .card, formatters: formatters, now: context.date)
+                    notices(now: context.date)
                     ScreenStateView(phase: viewModel.phase, prefix: "home", rows: 3, retry: viewModel.retry) {
                         EmptyView()
                     } content: {
@@ -59,6 +55,7 @@ struct HomeContentView: View {
                         sections(digest, now: context.date)
                             .rotors([visitsRotor(digest)], in: rotorSpace, locale: locale)
                     }
+                    if viewModel.phase != .content { shortcuts }
                 }
             }
             .padding(.horizontal, Spacing.gutter)
@@ -66,8 +63,10 @@ struct HomeContentView: View {
             .padding(.bottom, Spacing.lg)
         }
         .background(Palette.bg)
+        // The greeting is the page title (owner, 2026-11-28): no "Home" bar above it, so the day starts at the top.
+        // The title stays for VoiceOver's screen name and the back button of pushed screens.
         .navigationTitle(Text("home.title"))
-        .navigationBarTitleDisplayMode(.inline)
+        .toolbarVisibility(.hidden, for: .navigationBar)
         .refreshable { await viewModel.refreshAsync() }
         .task { viewModel.start() }
         .agendaSheet(item: $agendaSheet)
@@ -75,9 +74,9 @@ struct HomeContentView: View {
         .recordSheet(item: $recordSheet)
         // The note may have turned its follow-up off (JOURNEY-14): read the queue again.
         .onChange(of: recordSheet) { _, sheet in if sheet == nil { viewModel.retry() } }
-        .sheet(isPresented: $showsQuickAccess) { QuickAccessSheet() }
-        .sheet(isPresented: $showsPlan) { PaywallSheet(mode: .plan) }
-        .sheet(isPresented: $picksClient) {
+        .belloSheet(isPresented: $showsQuickAccess) { QuickAccessSheet() }
+        .belloSheet(isPresented: $showsPlan) { PaywallSheet(mode: .plan) }
+        .belloSheet(isPresented: $picksClient) {
             ClientPickerSheet { client in visitFlow = TreatmentFlowRequest(clientID: client.id) }
         }
     }
@@ -85,14 +84,15 @@ struct HomeContentView: View {
     // MARK: - Shortcuts
 
     /// The two ways a day starts: booking someone, or writing down a visit that just happened (a walk-in, a visit
-    /// with no booking). Side by side while both labels fit whole; stacked otherwise, so no word is ever cut.
+    /// with no booking). Always one above the other at full width (HOME-3, D123): the owner tried them as two tiles
+    /// side by side and preferred the stacked buttons, whose labels read as one line in every language.
     private var shortcuts: some View {
-        FittingRow(fillsWidth: true) {
+        VStack(spacing: Spacing.sm) {
             Button { agendaSheet = .newAppointment(clientID: nil, startsAt: nil) } label: {
                 Label { Text("home.quick.newAppointment") } icon: { Image(icon: .plus) }
                     .frame(maxWidth: .infinity)
             }
-            .buttonStyle(.belloSecondary)
+            .buttonStyle(.belloPrimary)
             .accessibilityIdentifier("home.quick.newAppointment")
             Button { picksClient = true } label: {
                 Label { Text("home.quick.registerVisit") } icon: { Image(icon: .compose) }
@@ -124,17 +124,26 @@ struct HomeContentView: View {
     }
 
     /// Her avatar opens the quick access sheet: profile, booking link and the settings she reaches for most. Smaller
-    /// at the largest text sizes, never hidden, so the sheet is always one tap away.
+    /// at the largest text sizes, never hidden, so the sheet is always one tap away. While iCloud is full it carries
+    /// the amber cloud badge, and VoiceOver says so; the sheet's profile card has the line that opens Privacy (HOME-2).
     private func quickAccessButton(_ person: ProfessionalProfile) -> some View {
         Button { showsQuickAccess = true } label: {
-            Avatar(name: person.displayName, id: person.id.uuidString, size: typeSize.isAccessibilitySize ? 44 : 48)
+            PhotoAvatar(name: person.displayName, ownerID: person.id, size: avatarSize)
+                .warningBadge(.cloud, isShown: iCloudIsFull, diameter: avatarSize)
                 .frame(minWidth: Spacing.touchTarget, minHeight: Spacing.touchTarget)
                 .contentShape(Circle())
         }
         .buttonStyle(.plain)
         .accessibilityLabel(Text("quickAccess.title"))
+        .accessibilityValue(iCloudIsFull ? Text("syncNotice.iCloudFull") : Text(verbatim: ""))
         .accessibilityHint(Text("quickAccess.hint"))
         .accessibilityIdentifier("home.avatarButton")
+    }
+
+    private var avatarSize: CGFloat { typeSize.isAccessibilitySize ? 44 : 48 }
+
+    private var iCloudIsFull: Bool {
+        iCloud.map { ICloudSyncLines.showsFullNotice($0.status) } ?? false
     }
 
     // MARK: - Sections
@@ -153,8 +162,9 @@ struct HomeContentView: View {
         // leaves where she can see it (docs/09-MOTION.md section 3.10). The loading and the first list never animate.
         VStack(alignment: .leading, spacing: Spacing.lg) {
             // First day: nothing brings a first online booking closer than putting her page online (HOME-01).
-            if showsPageOffer { HomePageOfflineCard(onPutOnline: openBookingPage).motionRow() }
+            if showsPageOffer { pageOfferCard }
             lead(digest)
+            shortcuts
             if !pending.isEmpty {
                 HomeTodayCard(
                     pending: pending, formatters: formatters,
@@ -180,14 +190,8 @@ struct HomeContentView: View {
                 )
                 .motionRow()
             }
-            if !digest.restOfToday.isEmpty { restOfToday(digest).motionRow() }
-            if let registrationCard {
-                HomeRegistrationCard(
-                    card: registrationCard, limit: viewModel.registrationLimit, onSeePlans: { showsPlan = true },
-                    onDismiss: { viewModel.dismissRegistrationCard(registrationCard, now: now) }
-                )
-                .motionRow()
-            }
+            if !digest.restOfToday.isEmpty { restOfToday(digest, now: now).motionRow() }
+            if let registrationCard { registrationCardView(registrationCard, now: now).motionRow() }
             if !reachOut.isEmpty {
                 HomeReachOutCard(reachOut: reachOut, formatters: formatters, onAction: perform).motionRow()
             }
@@ -217,11 +221,16 @@ struct HomeContentView: View {
         }
     }
 
+    private var pageOfferCard: some View {
+        HomePageOfflineCard(
+            step: viewModel.pageOfferStep, onGoOnline: viewModel.goOnline, onOpenBookingPage: openBookingPage
+        )
+        .motionRow()
+    }
+
     /// The booking page settings, on the More tab (the one screen of that setting), where Go online is.
     private func openBookingPage() {
-        guard let navigation else { return }
-        navigation.morePath = QuickAccessItem.bookingPage.path
-        navigation.selection = .more
+        navigation?.openMore(QuickAccessItem.bookingPage.path)
     }
 
     /// The clear day, or the next visit on the hero card.
@@ -234,7 +243,6 @@ struct HomeContentView: View {
         } else if let next = digest.nextVisit {
             HomeNextVisitCard(
                 digest: digest, visit: next, formatters: formatters,
-                onBeforeYouStart: { agendaSheet = .beforeYouStart(appointmentID: next.appointment.id) },
                 onRunningLate: { agendaSheet = .runningLate(appointmentID: next.appointment.id) },
                 // Late is for today only (JOURNEY-05): the next visit can be days away.
                 showsRunningLate: digest.nextIsToday && next.appointment.status.holdsTime
@@ -243,23 +251,32 @@ struct HomeContentView: View {
         }
     }
 
-    private func restOfToday(_ digest: AgendaDigest) -> some View {
+    private func restOfToday(_ digest: AgendaDigest, now: Date) -> some View {
         VStack(alignment: .leading, spacing: 0) {
-            HStack(alignment: .firstTextBaseline) {
-                Text("home.rest.title")
-                    .font(Typography.section).foregroundStyle(Palette.ink)
-                    .accessibilityAddTraits(.isHeader)
-                Spacer(minLength: Spacing.row)
-                Text(LocalizedStringResource("home.rest.left", defaultValue: "\(restLeft(digest)) left")
-                    .localized(in: locale))
-                    .font(Typography.metaStrong).foregroundStyle(Palette.roseDeepText)
-                    .motionNumber(restLeft(digest))
-                    .accessibilityIdentifier("home.rest.left")
-            }
+            SectionHeader(
+                "home.rest.title",
+                trailing: .note(Text(LocalizedStringResource(
+                    "home.rest.left", defaultValue: "\(restLeft(digest)) left"
+                ).localized(in: locale)), identifier: "home.rest.left"),
+                placement: .inline
+            )
+            // The count still rolls to its new value; the title never changes, so only the count moves.
+            .motionNumber(restLeft(digest))
             .padding(.bottom, Spacing.row)
             ListCard(dividerInset: 76) {
-                ForEach(digest.restOfToday) { visit in
+                ForEach(HomeBlockIDs.shown(digest.restOfToday, limit: HomeBlockIDs.restShown)) { visit in
                     HomeVisitRow(visit: visit, formatters: formatters).motionRow()
+                }
+                // D108: three visits at most; the whole day is Calendar's.
+                if HomeBlockIDs.showsSeeAll(count: digest.restOfToday.count, limit: HomeBlockIDs.restShown) {
+                    Button { navigation?.openCalendar(on: now) } label: {
+                        HomeCountRow(
+                            icon: .calendar, tone: .sage, title: Text("home.seeAll"),
+                            count: formatters.number(digest.restOfToday.count)
+                        )
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("home.rest.seeAll")
                 }
             }
         }
@@ -276,12 +293,42 @@ struct HomeContentView: View {
         ListCard(dividerInset: 72) {
             NavigationLink(value: AgendaRoute.weekGlance) {
                 HomeCountRow(
-                    icon: .calendar, tone: .sage, title: Text("home.quick.weekGlance"),
+                    icon: .calendar, tone: .sage, title: Text("weekGlance.title"),
                     subtitle: Text("weekGlance.tile.openSlots"), count: formatters.number(digest.week.openSlotCount)
                 )
             }
             .buttonStyle(.plain)
             .accessibilityIdentifier("home.quick.weekGlance")
+        }
+    }
+}
+
+// MARK: - Notices
+
+private extension HomeContentView {
+    /// One place for notices under the greeting (D125): the one that weighs most, and "N notices" for the rest. Nothing
+    /// at all on a quiet day, so the stack keeps its spacing.
+    @ViewBuilder
+    func notices(now: Date) -> some View {
+        let notices = HomeNotices.ordered(
+            sync: SyncNotice.current(inbox: inbox, publishing: publishing), hoursFailed: viewModel.hoursFailed,
+            showsTimeZone: timeZone?.mismatch(businessZoneID: profile.profile?.timeZoneID, now: now) != nil
+        )
+        if !notices.isEmpty {
+            NoticeStack(notices: notices, identifier: "home.notices") { notice in
+                switch notice {
+                case .timeZone:
+                    // The iPhone's zone differs from the business zone (tz-mismatch-notice): the row and its menu.
+                    TimeZoneNoticeView(placement: .home, formatters: formatters, now: now)
+                case .hoursFailed:
+                    ActionLine(
+                        text: Text("home.hoursError"), tone: .attention, actionTitle: Text("scheduling.tryAgain"),
+                        identifier: "home.hoursError", action: viewModel.retry
+                    )
+                case .sync(let sync):
+                    SyncNoticeLine(notice: sync, onOpenBookingPage: openBookingPage)
+                }
+            }
         }
     }
 }
@@ -315,5 +362,35 @@ private extension HomeContentView {
             title: LocalizedStringResource("rotor.visits", defaultValue: "Appointments"),
             entries: HomeRotorEntries.visits(digest, formatters: formatters)
         )
+    }
+}
+
+// MARK: - Registration card
+
+private extension HomeContentView {
+    /// The free-registration card, or the held new clients' card in its place (D61).
+    @ViewBuilder
+    func registrationCardView(_ card: RegistrationNudge.Card, now: Date) -> some View {
+        if case .held(let held) = card {
+            HomeHeldClientsCard(
+                held: held, term: profile.clientTerm, onSeePlans: { showsPlan = true },
+                onSeeRequests: { openHeldRequests(held) },
+                onDismiss: { viewModel.dismissRegistrationCard(card, now: now) }
+            )
+        } else {
+            HomeRegistrationCard(
+                card: card, limit: viewModel.registrationLimit, onSeePlans: { showsPlan = true },
+                onDismiss: { viewModel.dismissRegistrationCard(card, now: now) }
+            )
+        }
+    }
+
+    /// The one held request opens itself; several are on Alerts, with the other requests.
+    func openHeldRequests(_ held: HeldNewClients) {
+        if let id = held.singleRequestID {
+            navigation?.homePath.append(AgendaRoute.bookingRequest(id: id))
+        } else {
+            navigation?.selection = .alerts
+        }
     }
 }

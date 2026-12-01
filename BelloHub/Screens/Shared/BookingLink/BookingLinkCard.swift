@@ -72,7 +72,8 @@ struct BookingLinkCard<Destination: View>: View {
                 Button(action: onCopy) {
                     Text(isCopied ? "bookingSettings.link.copied" : "bookingSettings.link.copy")
                 }
-                .buttonStyle(.belloSecondary)
+                // The hero is dark in both appearances: a secondary here is the hero's own level (BTN-1).
+                .buttonStyle(.belloOnHero)
                 .accessibilityIdentifier("bookingSettings.copyButton")
                 ShareLink(item: link.url, message: Text(verbatim: shareMessage)) {
                     Label { Text("bookingSettings.link.share") } icon: { Image(icon: .share) }
@@ -111,15 +112,9 @@ struct BookingLinkCard<Destination: View>: View {
     }
 
     private var goOnlineButton: some View {
-        Button(action: onGoOnline) {
-            if isPublishing {
-                ProgressView()
-            } else {
-                Text("publish.action.goOnline")
-            }
-        }
-        .buttonStyle(.belloOnHero)
-        .disabled(isPublishing)
-        .accessibilityIdentifier("bookingSettings.goOnlineButton")
+        Button(action: onGoOnline) { Text("publish.action.goOnline") }
+            .buttonStyle(.belloOnHero)
+            .buttonLoading(isPublishing)
+            .accessibilityIdentifier("bookingSettings.goOnlineButton")
     }
 }

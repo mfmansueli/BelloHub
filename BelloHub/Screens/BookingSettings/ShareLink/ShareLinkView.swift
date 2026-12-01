@@ -36,6 +36,10 @@ struct ShareLinkView: View {
         PagePublishActions(publishing: publishing, toasts: toasts)
     }
 
+    private var isPublishing: Bool {
+        if case .publishing = publishing.state { true } else { false }
+    }
+
     /// "Your booking link", for the address's accessibility label (Text concatenation is deprecated in iOS 26).
     private var linkTitle: String {
         String(localized: LocalizedStringResource("bookingSettings.link.title").localized(in: locale))
@@ -44,7 +48,6 @@ struct ShareLinkView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.section) {
-                Text("shareLink.subtitle").font(Typography.body).foregroundStyle(Palette.ink2)
                 if let message = viewModel.errorMessage {
                     ErrorNotice(message: message, actionTitle: "bookingSetup.dismiss", action: viewModel.dismissError)
                         .accessibilityIdentifier("shareLink.saveError")
@@ -64,33 +67,42 @@ struct ShareLinkView: View {
         .scrollDismissesKeyboard(.interactively)
         .background(Palette.bg)
         .navigationTitle(Text("shareLink.title"))
-        .navigationBarTitleDisplayMode(.large)
+        .navigationBarTitleDisplayMode(.inline)
         // The publish failure is shown here in place, so the app-wide toaster stays quiet (toasts.md S69).
         .publishFailureShownInPlace()
         .onAppear { viewModel.appear() }
         .task(id: viewModel.savedLink) { renderCard() }
-        .modifier(AddressChangeDialog(isPresented: $confirmsAddressChange) {
-            Task { await viewModel.saveAddress() }
-        })
     }
 
     // MARK: - Publishing
 
-    /// Online (the link works), preview (it does not yet, with the button that puts her online) or the failure.
+    /// Online (the link works), preview (it does not yet, with the button that puts her online) or the failure. One
+    /// notice at a time (D125, `ShareLinkNotices`): a block or a failure waits for her, so the status line waits.
     @ViewBuilder
     private var publishNotice: some View {
-        if case .error(let failure, let wasOnline) = publishing.state {
-            PublishFailureNotice(failure: failure, wasOnline: wasOnline, onRetry: pagePublish.retry)
-                .accessibilityIdentifier("shareLink.publishError")
-        }
-        if case .blocked(let reason) = publishing.state {
-            PublishBlockedNotice(reason: reason)
-                .accessibilityElement(children: .contain)
-                .accessibilityIdentifier("shareLink.publishBlocked")
+        let notice = ShareLinkNotices.ordered(state: publishing.state).first
+        switch notice {
+        case .publishFailure:
+            if case .error(let failure, let wasOnline) = publishing.state {
+                PublishFailureNotice(
+                    failure: failure, wasOnline: wasOnline, identifier: "shareLink.publishError",
+                    onRetry: pagePublish.retry
+                )
+            }
+        case .publishBlocked:
+            if case .blocked(let reason) = publishing.state {
+                PublishBlockedNotice(reason: reason)
+                    .accessibilityElement(children: .contain)
+                    .accessibilityIdentifier("shareLink.publishBlocked")
+            }
+        case .status, nil:
+            EmptyView()
         }
         if publishing.state.isLive {
-            InlineNotice(style: .info, title: "shareLink.online.title", message: "shareLink.online.message")
-                .accessibilityIdentifier("shareLink.online")
+            if notice == .status {
+                StatusLine(text: Text("shareLink.online.title"), icon: .check)
+                    .accessibilityIdentifier("shareLink.online")
+            }
             // The page just went online: the first booking request should not arrive without a sound (ENTRY-02).
             NotificationOfferSection(isPageLive: true, identifier: "shareLink.notificationOffer")
             if let link = viewModel.savedLink {
@@ -103,12 +115,13 @@ struct ShareLinkView: View {
                 .safariCover(isPresented: $showsPage, url: link.url)
             }
         } else {
-            notOnlineNotice
-                .accessibilityIdentifier("shareLink.notOnline")
-            Button { pagePublish.goOnline() } label: {
-                if case .publishing = publishing.state { ProgressView() } else { Text("publish.action.goOnline") }
+            if notice == .status {
+                notOnlineNotice
+                    .accessibilityIdentifier("shareLink.notOnline")
             }
+            Button { pagePublish.goOnline() } label: { Text("publish.action.goOnline") }
             .buttonStyle(.belloPrimary)
+            .buttonLoading(isPublishing)
             .accessibilityIdentifier("shareLink.goOnlineButton")
         }
     }
@@ -118,12 +131,15 @@ struct ShareLinkView: View {
     @ViewBuilder
     private var notOnlineNotice: some View {
         if publishing.state == .stopped {
-            InlineNotice(
-                style: .info, title: Text(PublishStatusText.stoppedTitle.localized(in: locale)),
-                message: Text(PublishStatusText.linkStatus(.stopped).localized(in: locale))
+            StatusLine(
+                title: Text(PublishStatusText.stoppedTitle.localized(in: locale)),
+                text: Text(PublishStatusText.linkStatus(.stopped).localized(in: locale)),
+                icon: .info
             )
         } else {
-            InlineNotice(style: .info, title: "shareLink.notOnline.title", message: "shareLink.notOnline.message")
+            StatusLine(
+                title: Text("shareLink.notOnline.title"), text: Text("shareLink.notOnline.message"), icon: .info
+            )
         }
     }
 
@@ -131,56 +147,11 @@ struct ShareLinkView: View {
 
     private var address: some View {
         SettingsSection(title: "shareLink.address.title") {
-            VStack(alignment: .leading, spacing: Spacing.sm) {
-                Text(verbatim: "\(viewModel.host)/").font(Typography.metaStrong).foregroundStyle(Palette.ink2)
-                    .environment(\.layoutDirection, .leftToRight)
-                    // The field below is labeled "Booking address"; the host in front of it is decoration.
-                    .accessibilityHidden(true)
-                BelloTextField(
-                    title: "shareLink.address.field",
-                    text: Binding(get: { viewModel.draft }, set: viewModel.updateDraft),
-                    prompt: "shareLink.address.prompt", errorMessage: nil, isSensitive: true,
-                    identifier: "shareLink.addressField"
-                )
-                statusLine
-            }
-            if !viewModel.suggestions.isEmpty && viewModel.draft.isEmpty {
-                Text("shareLink.address.suggestions").font(Typography.metaStrong).foregroundStyle(Palette.ink2)
-                FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm, wrapsLongChildren: true) {
-                    ForEach(viewModel.suggestions, id: \.self) { slug in
-                        Button { viewModel.useSuggestion(slug) } label: { Text(verbatim: slug) }
-                            .buttonStyle(.belloChip(selected: false))
-                            .accessibilityIdentifier("shareLink.suggestion.\(slug)")
-                    }
-                }
-            }
+            LinkAddressField(
+                checker: viewModel.checker, host: viewModel.host, suggestions: viewModel.suggestions,
+                identifierPrefix: "shareLink"
+            )
             saveButton
-        }
-    }
-
-    @ViewBuilder
-    private var statusLine: some View {
-        switch viewModel.status {
-        case .idle:
-            Text("shareLink.address.hint").font(Typography.footnote).foregroundStyle(Palette.ink2)
-        case .checking:
-            Text("shareLink.address.checking").font(Typography.footnote).foregroundStyle(Palette.ink2)
-                .accessibilityIdentifier("shareLink.addressStatus")
-        case .available:
-            Text("shareLink.address.available").font(Typography.footnoteStrong).foregroundStyle(Palette.sageText)
-                .accessibilityIdentifier("shareLink.addressStatus")
-        case .taken:
-            Text("shareLink.address.taken").font(Typography.footnote).foregroundStyle(Palette.coralText)
-                .accessibilityIdentifier("shareLink.addressStatus")
-        case .reserved:
-            Text("shareLink.address.reserved").font(Typography.footnote).foregroundStyle(Palette.coralText)
-                .accessibilityIdentifier("shareLink.addressStatus")
-        case .invalid(let issue):
-            Text(issueText(issue)).font(Typography.footnote).foregroundStyle(Palette.coralText)
-                .accessibilityIdentifier("shareLink.addressStatus")
-        case .unchecked:
-            Text("shareLink.address.offline").font(Typography.footnote).foregroundStyle(Palette.ink2)
-                .accessibilityIdentifier("shareLink.addressStatus")
         }
     }
 
@@ -194,15 +165,16 @@ struct ShareLinkView: View {
                 Task { await viewModel.saveAddress() }
             }
         } label: {
-            if viewModel.isSavingAddress {
-                ProgressView()
-            } else {
-                Text(viewModel.isAddressSaved ? "shareLink.address.saved" : "shareLink.address.save")
-            }
+            Text(viewModel.isAddressSaved ? "shareLink.address.saved" : "shareLink.address.save")
         }
-        .buttonStyle(.belloPrimary)
+        // The first address is the step that matters; once a link exists, going online or sharing it is (BTN-1).
+        .buttonStyle(viewModel.savedLink == nil ? .belloPrimary : .belloSecondary)
+        .buttonLoading(viewModel.isSavingAddress)
         .disabled(!viewModel.canSaveAddress)
         .accessibilityIdentifier("shareLink.saveAddressButton")
+        .modifier(AddressChangeDialog(isPresented: $confirmsAddressChange) {
+            Task { await viewModel.saveAddress() }
+        })
     }
 
     // MARK: - Link
@@ -239,7 +211,9 @@ struct ShareLinkView: View {
             ShareLink(item: link.url, message: Text(verbatim: texts.shareMessage)) {
                 Label { Text("shareLink.share") } icon: { Image(icon: .share) }
             }
-            .buttonStyle(.belloPrimary)
+            // Until the page is online, Go online above is the one main step; sharing a link that does not work yet
+            // comes after it (BTN-1: one primary at a time).
+            .buttonStyle(publishing.state.isLive ? .belloPrimary : .belloSecondary)
             .accessibilityIdentifier("shareLink.shareButton")
             Button { viewModel.copyLink() } label: {
                 Label {
@@ -279,17 +253,6 @@ struct ShareLinkView: View {
 // MARK: - Words and drawing
 
 extension ShareLinkView {
-    private func issueText(_ issue: SlugIssue) -> LocalizedStringKey {
-        switch issue {
-        case .tooShort: "shareLink.address.issue.tooShort"
-        case .tooLong: "shareLink.address.issue.tooLong"
-        case .characters: "shareLink.address.issue.characters"
-        case .hyphenEdges: "shareLink.address.issue.hyphenEdges"
-        case .doubleHyphen: "shareLink.address.issue.doubleHyphen"
-        case .reserved: "shareLink.address.issue.reserved"
-        }
-    }
-
     private func renderCard() {
         guard let link = viewModel.savedLink, let texts = viewModel.texts, let qr = viewModel.qrImage else {
             cardImage = nil

@@ -35,7 +35,7 @@ struct ImportClientsFlowView: View {
             viewModel.fileImporterFinished(outcome.map { [$0] })
         }
         .contactPicker(for: viewModel.contacts)
-        .sheet(isPresented: $viewModel.isPaywallPresented, onDismiss: viewModel.paywallClosed) { PaywallSheet() }
+        .belloSheet(isPresented: $viewModel.isPaywallPresented, onDismiss: viewModel.paywallClosed) { PaywallSheet() }
         .task { await viewModel.start() }
     }
 
@@ -67,7 +67,7 @@ struct ImportClientsFlowView: View {
         ToolbarItem(placement: .topBarLeading) {
             switch viewModel.step {
             case .sources:
-                Button { dismiss() } label: { Text("common.cancel") }
+                Button(role: .cancel) { dismiss() }
                     .accessibilityIdentifier("importClients.cancelButton")
             case .mapping, .choose:
                 Button { viewModel.back() } label: { Text("common.back") }

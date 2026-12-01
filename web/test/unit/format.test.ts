@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
+import { LRI, PDI, stripIsolates } from '../../src/lib/bidi';
 import { Formatter, intlTag, type FormatContext } from '../../src/lib/format';
 import { LOCALE_IDS, type LocaleId } from '../../src/lib/locales';
 
@@ -23,8 +24,8 @@ describe('Formatter, every localization', () => {
       expect(f.longDate(INSTANT)).toBe(
         new Intl.DateTimeFormat(tag, { timeZone: 'America/Sao_Paulo', weekday: 'long', month: 'long', day: 'numeric' }).format(INSTANT),
       );
-      expect(f.money(120)).toBe(new Intl.NumberFormat(tag, { style: 'currency', currency: 'BRL', minimumFractionDigits: 0, maximumFractionDigits: 0 }).format(120));
-      expect(f.money(70.5)).toBe(new Intl.NumberFormat(tag, { style: 'currency', currency: 'BRL', minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(70.5));
+      expect(stripIsolates(f.money(120))).toBe(new Intl.NumberFormat(tag, { style: 'currency', currency: 'BRL', minimumFractionDigits: 0, maximumFractionDigits: 0 }).format(120));
+      expect(stripIsolates(f.money(70.5))).toBe(new Intl.NumberFormat(tag, { style: 'currency', currency: 'BRL', minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(70.5));
       expect(f.minutes(90)).toBe(new Intl.NumberFormat(tag, { style: 'unit', unit: 'minute', unitDisplay: 'short' }).format(90));
       expect(f.list(['A', 'B', 'C'])).toBe(new Intl.ListFormat(tag, { style: 'long', type: 'conjunction' }).format(['A', 'B', 'C']));
       expect(f.weekdayHeaders(0)).toHaveLength(7);
@@ -33,6 +34,13 @@ describe('Formatter, every localization', () => {
 });
 
 describe('Formatter, hand-verified quirks', () => {
+  it('isolates a Latin currency symbol in Arabic so it never reads $R; other languages and symbols stay as Intl writes them', () => {
+    expect(new Formatter(context('ar')).money(240)).toContain(LRI + 'R$' + PDI);
+    expect(new Formatter(context('ar', { currency: 'USD' })).money(240)).toContain(LRI + 'US$' + PDI);
+    expect(new Formatter(context('ar', { currency: 'EUR' })).money(240)).not.toContain(LRI);
+    expect(new Formatter(context('pt-BR')).money(240)).not.toContain(LRI);
+  });
+
   it('shows the business clock, not the device clock: 15:00 for São Paulo whatever the reader language', () => {
     expect(new Formatter(context('en')).time(INSTANT)).toBe('15:00');
     expect(new Formatter(context('pt-BR')).time(INSTANT)).toBe('15:00');
@@ -69,25 +77,43 @@ describe('Formatter, hand-verified quirks', () => {
     expect(f.money(14.99, 'EUR')).toBe('€14.99');
   });
 
-  it('keeps Arabic-Indic digits for Saudi Arabia and Western digits for the Emirates, as Intl decides', () => {
+  it('writes Western digits in Arabic for every region, Saudi Arabia included (D124)', () => {
+    const arabicIndic = /[\u0660-\u0669\u06F0-\u06F9]/;
     const sa = new Formatter(context('ar', { regionCode: 'SA', timeZone: 'Asia/Riyadh', currency: 'SAR' }));
     const ae = new Formatter(context('ar', { regionCode: 'AE', timeZone: 'Asia/Dubai', currency: 'AED' }));
-    expect(sa.tag).toBe('ar-SA');
-    expect(ae.tag).toBe('ar-AE');
-    expect(sa.number(1234)).toBe(new Intl.NumberFormat('ar-SA').format(1234));
-    expect(ae.number(1234)).toBe(new Intl.NumberFormat('ar-AE').format(1234));
+    expect(sa.tag).toBe('ar-SA-u-nu-latn');
+    expect(ae.tag).toBe('ar-AE-u-nu-latn');
+    expect(sa.time(INSTANT)).toMatch(/^9:00/); // 18:00 UTC is 21:00 in Riyadh, on the Saudi 12-hour clock
+    expect(sa.number(1234)).toBe('1,234');
+    expect(stripIsolates(sa.money(70.5))).toContain('70.50');
+    expect(sa.countdown(24)).toBe('0:24');
+    const printed = [
+      sa.time(INSTANT), sa.longDate(INSTANT), sa.shortDate(INSTANT), sa.monthYear(2026, 10), sa.longDateOf('2026-10-01'),
+      sa.number(1234), sa.plain(2019), sa.money(120), sa.money(70.5), sa.minutes(90), sa.hours(24), sa.countdown(95),
+    ];
+    for (const text of printed) expect(text).not.toMatch(arabicIndic);
+    expect(ae.number(1234)).toBe('1,234');
   });
 
-  it('Arabic from a Brazilian business keeps the plain `ar` tag', () => {
-    expect(new Formatter(context('ar')).tag).toBe('ar');
+  it('keeps the separators and the clock of an Arabic business region (Morocco writes 1.234,5 and 21:00)', () => {
+    const ma = new Formatter(context('ar', { regionCode: 'MA', timeZone: 'Asia/Riyadh', currency: 'MAD' }));
+    expect(ma.tag).toBe('ar-MA-u-nu-latn');
+    expect(ma.number(1234.5)).toBe('1.234,5');
+    expect(ma.time(INSTANT)).toBe('21:00');
+  });
+
+  it('Arabic from a Brazilian business, or with no region, gets the plain Western-digit tag', () => {
+    expect(new Formatter(context('ar')).tag).toBe('ar-u-nu-latn');
+    expect(intlTag('ar')).toBe('ar-u-nu-latn');
+    expect(intlTag('pt-BR', 'BR')).toBe('pt-BR');
+    expect(intlTag('hi', 'IN')).toBe('hi');
   });
 
   it('formats a countdown with the language digits', () => {
     expect(new Formatter(context('en')).countdown(24)).toBe('0:24');
     expect(new Formatter(context('en')).countdown(95)).toBe('1:35');
     expect(new Formatter(context('en')).countdown(-3)).toBe('0:00');
-    const arabic = new Formatter(context('ar')).countdown(24);
-    expect(arabic).toBe(`${new Intl.NumberFormat('ar', { useGrouping: false }).format(0)}:${new Intl.NumberFormat('ar', { minimumIntegerDigits: 2, useGrouping: false }).format(24)}`);
+    expect(new Formatter(context('ar', { regionCode: 'SA' })).countdown(24)).toBe('0:24');
   });
 
   it('calendar headers start on the requested weekday', () => {

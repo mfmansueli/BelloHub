@@ -30,27 +30,14 @@ struct ServicesContentView: View {
         list
             .background(Palette.bg)
             .navigationTitle(Text("services.title"))
-            .navigationBarTitleDisplayMode(.large)
+            .navigationBarTitleDisplayMode(.inline)
             .toolbar { toolbar }
             .task { await viewModel.loadAsync() }
-            .sheet(item: $editor) { mode in
+            .belloSheet(item: $editor) { mode in
                 ServiceEditorSheet(mode: mode, viewModel: viewModel, formatters: formatters)
             }
-            .deletionDialog(
-                $pendingDeletion,
-                title: { service in
-                    Text(spoken: LocalizedStringResource(
-                        "services.delete.title", defaultValue: "Delete “\(service.name)”?"
-                    ), locale: locale)
-                },
-                message: { service in
-                    ServiceDeletionText.message(
-                        upcoming: viewModel.upcomingVisitCount(for: service),
-                        waiting: viewModel.waitingCount(for: service),
-                        upcomingUnknown: viewModel.upcomingVisitsUnknown, locale: locale
-                    )
-                },
-                confirm: DeletionConfirm(title: "services.delete.confirm", identifier: "services.deleteConfirmButton"),
+            .serviceDeletionDialog(
+                $pendingDeletion, anchor: .row, viewModel: viewModel, identifier: "services.deleteConfirmButton",
                 onConfirm: { service in Task { await viewModel.delete(service) } }
             )
     }
@@ -59,14 +46,6 @@ struct ServicesContentView: View {
 
     private var list: some View {
         List {
-            Section {
-                Text("services.subtitle")
-                    .font(Typography.body).foregroundStyle(Palette.ink2)
-                    .listRowBackground(Color.clear)
-                    .listRowSeparator(.hidden)
-                    // A little inset: at none the first letter of a wrapped line is clipped by the list's edge.
-                    .listRowInsets(EdgeInsets(top: 0, leading: Spacing.sm, bottom: Spacing.sm, trailing: Spacing.sm))
-            }
             notices
             servicesSection
             otherScreens
@@ -78,18 +57,18 @@ struct ServicesContentView: View {
 
     @ViewBuilder
     private var notices: some View {
-        if let message = viewModel.errorMessage {
-            Section {
-                ErrorNotice(message: message, actionTitle: "services.retry", action: viewModel.load)
-                    .accessibilityIdentifier("services.error")
-                    .listRowBackground(Color.clear)
-                    .listRowInsets(EdgeInsets())
-            }
-        }
+        // One slot (D125): a change that did not save first; a list that could not be read waits for it.
         if let message = viewModel.saveErrorMessage {
             Section {
                 ErrorNotice(message: message, actionTitle: "services.dismiss", action: viewModel.dismissSaveError)
                     .accessibilityIdentifier("services.saveError")
+                    .listRowBackground(Color.clear)
+                    .listRowInsets(EdgeInsets())
+            }
+        } else if let message = viewModel.errorMessage {
+            Section {
+                ErrorNotice(message: message, actionTitle: "services.retry", action: viewModel.load)
+                    .accessibilityIdentifier("services.error")
                     .listRowBackground(Color.clear)
                     .listRowInsets(EdgeInsets())
             }
@@ -104,7 +83,7 @@ struct ServicesContentView: View {
             Section {
                 EmptyState(
                     icon: .scissors, title: "services.empty.title", message: "services.empty.message",
-                    actionTitle: "services.add", action: { editor = .add }
+                    actions: [.primary(Text("services.add"), id: "services.empty.addButton") { editor = .add }]
                 )
                 .accessibilityIdentifier("services.empty")
                 .listRowBackground(Color.clear)
@@ -129,9 +108,10 @@ struct ServicesContentView: View {
                     // The swipe's twins and Move up / down in the long-press menu: no swipe or drag needed (AX-M).
                     .reorderActions(
                         index: index, count: viewModel.services.count, move: { viewModel.move(from: $0, to: $1) },
-                        rowActions: { swipeActions(for: service) }
+                        rowActions: { swipeActions(for: service, place: .menu) }
                     )
                     .accessibilityIdentifier("services.row.\(service.id.uuidString)")
+                    .confirmationRow(service.id)
                     .accessibilityHint(Text("services.row.hint"))
             }
             .onMove { source, destination in viewModel.move(from: source, to: destination) }
@@ -141,17 +121,16 @@ struct ServicesContentView: View {
             }
             if viewModel.hasLoaded { addRow }
         } header: {
-            Text("services.section.yours")
-                .font(Typography.section).foregroundStyle(Palette.ink)
-                .textCase(nil)
-                .accessibilityAddTraits(.isHeader)
+            SectionHeader("services.section.yours", placement: .inline)
         }
     }
 
     @ViewBuilder
-    private func swipeActions(for service: Service) -> some View {
-        Button(role: .destructive) { pendingDeletion = service } label: { Text("services.delete.action") }
-            .accessibilityIdentifier("services.deleteAction.\(service.id.uuidString)")
+    private func swipeActions(for service: Service, place: SwipeDeleteButton.Place = .swipe) -> some View {
+        SwipeDeleteButton(
+            title: Text("services.delete.action"), place: place,
+            identifier: "services.deleteAction.\(service.id.uuidString)"
+        ) { pendingDeletion = service }
         Button { viewModel.setActive(!service.isActive, for: service) } label: {
             Text(service.isActive ? "services.switchOff" : "services.switchOn")
         }
@@ -171,10 +150,21 @@ struct ServicesContentView: View {
 
     // MARK: - The other two screens
 
-    /// Add-ons and products, reached from here as in the prototype (and products from More as well). Each is a row of
+    /// Her categories (PICK-2: renamed and deleted there, made in the service form), once she has a service; then
+    /// add-ons and products, reached from here as in the prototype (and products from More as well). Each is a row of
     /// the list with its own link: two links inside one row would both fire on a tap.
     private var otherScreens: some View {
         Section {
+            if !viewModel.services.isEmpty {
+                NavigationLink { ServiceCategoriesView(viewModel: viewModel) } label: {
+                    linkRow(
+                        icon: .tag, title: Text("services.link.categories"),
+                        subtitle: Text("services.link.categories.subtitle")
+                    )
+                }
+                .listRowBackground(Palette.surface)
+                .accessibilityIdentifier("services.categoriesLink")
+            }
             NavigationLink { AddOnsView() } label: {
                 linkRow(
                     icon: .sparkle, title: Text("services.link.addOns"), subtitle: Text("services.link.addOns.subtitle")
@@ -195,11 +185,7 @@ struct ServicesContentView: View {
     /// The label of one of the two rows. The list draws the chevron of a link itself.
     private func linkRow(icon: Icon, title: Text, subtitle: Text) -> some View {
         HStack(spacing: Spacing.row) {
-            Image(icon: icon)
-                .foregroundStyle(Palette.sageText)
-                .frame(width: Spacing.touchTarget, height: Spacing.touchTarget)
-                .background(Palette.sageWash, in: RoundedRectangle(cornerRadius: Radius.control, style: .continuous))
-                .accessibilityHidden(true)
+            IconTile(icon: icon, tint: .sage)
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 title.font(Typography.bodyStrong).foregroundStyle(Palette.ink)
                     .fixedSize(horizontal: false, vertical: true)

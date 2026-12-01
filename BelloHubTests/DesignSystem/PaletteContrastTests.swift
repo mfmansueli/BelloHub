@@ -25,6 +25,8 @@ struct PaletteContrastTests {
         text("ink2 on surface", Palette.ink2, on: Palette.surface),
         text("ink2 on sunken", Palette.ink2, on: Palette.sunken),
         text("onAction on action (primary button)", Palette.onAction, on: Palette.action),
+        text("onDestructive on destructiveFill (final destructive confirmation)", Palette.onDestructive,
+             on: Palette.destructiveFill),
         text("selectionInk on selectionFill (selected chip, day, option)", Palette.selectionInk,
              on: Palette.selectionFill),
         text("onBrandCard on sageFill", Palette.onBrandCard, on: Palette.sageFill),
@@ -50,8 +52,10 @@ struct PaletteContrastTests {
         text("StatusPalette.confirmed", StatusPalette.confirmed.foreground, on: StatusPalette.confirmed.background),
         text("StatusPalette.pending", StatusPalette.pending.foreground, on: StatusPalette.pending.background),
         text("StatusPalette.nextUp", StatusPalette.nextUp.foreground, on: StatusPalette.nextUp.background),
+        text("StatusPalette.info", StatusPalette.info.foreground, on: StatusPalette.info.background),
         text("StatusPalette.completed", StatusPalette.completed.foreground, on: StatusPalette.completed.background),
-        text("StatusPalette.attention", StatusPalette.attention.foreground, on: StatusPalette.attention.background)
+        text("StatusPalette.attention", StatusPalette.attention.foreground, on: StatusPalette.attention.background),
+        text("StatusPalette.place", StatusPalette.place.foreground, on: StatusPalette.place.background)
     ]
 
     /// Parts of the interface and informative icons need 3:1 (WCAG 1.4.11). `ink3` is icons only.

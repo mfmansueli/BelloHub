@@ -81,18 +81,18 @@
   [
    "privacy.inboxKey.replace.confirm.message",
    "Message of the confirmation dialog: the old key stops accepting forms at once (it is treated as exposed), so a client with the form open must send it again. Buttons: Replace key, Cancel.",
-   "Your booking form switches to a new key now. A client who has the form open will need to send it again.",
-   "Seu formulário de agendamento passa a usar uma chave nova agora. Quem estiver com o formulário aberto vai precisar enviá-lo de novo.",
-   "O seu formulário de marcação passa já a usar uma chave nova. Quem tiver o formulário aberto terá de o enviar outra vez.",
-   "Tu formulario de reserva cambia a una llave nueva ahora mismo. Quien tenga el formulario abierto tendrá que enviarlo de nuevo.",
-   "Tu formulario de reserva pasa ahora a una clave nueva. Quien tenga el formulario abierto tendrá que enviarlo de nuevo.",
-   "Il tuo modulo di prenotazione passa subito a una nuova chiave. Chi ha il modulo aperto dovrà inviarlo di nuovo.",
-   "Votre formulaire de réservation passe tout de suite à une nouvelle clé. Un client qui a le formulaire ouvert devra le renvoyer.",
-   "Dein Buchungsformular wechselt jetzt zu einem neuen Schlüssel. Wer das Formular gerade offen hat, muss es noch einmal senden.",
-   "Randevu formunuz hemen yeni bir anahtara geçer. Formu şu anda açık olan bir müşterinin onu yeniden göndermesi gerekir.",
-   "Formulir pemesananmu langsung beralih ke kunci baru. Klien yang sedang membuka formulir perlu mengirimnya lagi.",
-   "आपका बुकिंग फ़ॉर्म अभी नई कुंजी पर चला जाएगा। जिस क्लाइंट का फ़ॉर्म अभी खुला है, उन्हें उसे दोबारा भेजना होगा।",
-   "ينتقل نموذج الحجز الآن إلى مفتاح جديد. إذا كان النموذج مفتوحًا لدى أحد العملاء، فسيلزم إرساله مرة أخرى."
+   "The new key applies at once. A client with the form open must send it again.",
+   "A chave nova vale na hora. Quem estiver com o formulário aberto vai precisar enviá-lo de novo.",
+   "A chave nova aplica-se de imediato. Quem tiver o formulário aberto terá de o enviar outra vez.",
+   "La llave nueva se aplica de inmediato. Quien tenga el formulario abierto tendrá que enviarlo de nuevo.",
+   "La clave nueva se aplica al momento. Quien tenga el formulario abierto tendrá que enviarlo de nuevo.",
+   "La nuova chiave vale subito. Chi ha il modulo aperto dovrà inviarlo di nuovo.",
+   "La nouvelle clé s’applique tout de suite. Un client qui a le formulaire ouvert devra le renvoyer.",
+   "Der neue Schlüssel gilt sofort. Wer das Formular gerade offen hat, muss es noch einmal senden.",
+   "Yeni anahtar hemen geçerli olur. Formu açık olan bir müşterinin onu yeniden göndermesi gerekir.",
+   "Kunci baru langsung berlaku. Klien yang sedang membuka formulir perlu mengirimnya lagi.",
+   "नई कुंजी तुरंत लागू होती है। जिस क्लाइंट का फ़ॉर्म अभी खुला है, उन्हें उसे दोबारा भेजना होगा।",
+   "يسري المفتاح الجديد فورًا. إذا كان النموذج مفتوحًا لدى أحد العملاء، فسيلزم إرساله مرة أخرى."
   ],
   [
    "privacy.inboxKey.replace.confirm.button",
@@ -145,18 +145,18 @@
   [
    "privacy.inboxKey.replace.failed",
    "Error under Advanced for any other failure (server refused, signed out, busy): nothing changed.",
-   "Your form key could not be replaced and did not change. Try again in a moment.",
-   "Não foi possível trocar a chave do formulário, e ela continua a mesma. Tente de novo daqui a pouco.",
-   "Não foi possível substituir a chave do formulário, que continua a mesma. Tente outra vez daqui a pouco.",
-   "No se pudo cambiar la llave del formulario y sigue siendo la misma. Inténtalo de nuevo en un momento.",
-   "No se ha podido cambiar la clave del formulario y sigue siendo la misma. Inténtalo de nuevo en un momento.",
-   "Non è stato possibile sostituire la chiave del modulo, che resta la stessa. Riprova tra poco.",
-   "La clé du formulaire n'a pas pu être remplacée et reste la même. Réessayez dans un instant.",
-   "Der Formularschlüssel konnte nicht ersetzt werden und bleibt gleich. Versuch es gleich noch einmal.",
-   "Form anahtarı değiştirilemedi ve aynı kaldı. Birazdan yeniden deneyin.",
-   "Kunci formulir tidak bisa diganti dan tetap sama. Coba lagi sebentar lagi.",
-   "फ़ॉर्म कुंजी नहीं बदली जा सकी और पहले जैसी ही है। थोड़ी देर में फिर कोशिश करें।",
-   "تعذّر استبدال مفتاح النموذج، وبقي كما هو. يُرجى المحاولة مرة أخرى بعد قليل."
+   "The form key wasn't replaced. Try again in a moment.",
+   "A chave do formulário não foi trocada. Tente de novo daqui a pouco.",
+   "A chave do formulário não foi substituída. Tente outra vez daqui a pouco.",
+   "No se cambió la llave del formulario. Inténtalo de nuevo en un momento.",
+   "No se ha cambiado la clave del formulario. Inténtalo de nuevo en un momento.",
+   "La chiave del modulo non è stata sostituita. Riprova tra poco.",
+   "La clé du formulaire n’a pas été remplacée. Réessayez dans un instant.",
+   "Der Formularschlüssel wurde nicht ersetzt. Versuch es gleich noch einmal.",
+   "Form anahtarı değiştirilmedi. Birazdan yeniden deneyin.",
+   "Kunci formulir tidak diganti. Coba lagi sebentar lagi.",
+   "फ़ॉर्म कुंजी नहीं बदली गई। थोड़ी देर में फिर कोशिश करें।",
+   "لم يُستبدل مفتاح النموذج. يُرجى المحاولة مرة أخرى بعد قليل."
   ]
  ]
 }

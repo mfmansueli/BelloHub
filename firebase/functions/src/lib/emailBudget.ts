@@ -9,7 +9,7 @@ import type { Deps } from '../app/Deps.js';
 import type { RateLimit } from '../config/limits.js';
 import { RATE } from '../config/limits.js';
 import { isAppError } from './errors.js';
-import { consumeRate } from './rateLimit.js';
+import { consumeRate, consumeRatesTogether } from './rateLimit.js';
 
 /** The share of the day's budget kept for e-mail codes: booking e-mails may use the rest. */
 export const CODE_RESERVE_SHARE = 0.3;
@@ -27,11 +27,21 @@ export function projectRates(budget: number): { total: RateLimit; booking: RateL
  * caller's own per-IP, per-address and per-professional limits come first, so a script pays before the project does.
  */
 export async function spendCodeEmail(deps: Deps, input: { ownerUid: string; emailHash: string; ipHash: string }): Promise<void> {
-  await consumeRate(deps, 'emailCodeIp', input.ipHash, RATE.emailCodeIp);
-  await consumeRate(deps, 'emailCodeEmail', input.emailHash, RATE.emailCodeEmail);
-  await consumeRate(deps, 'emailCodeOwner', input.ownerUid, RATE.emailCodeOwnerDay);
-  await consumeRate(deps, 'emailRecipient', input.emailHash, RATE.emailRecipientDay);
-  await spendProject(deps, 'code', projectRates(deps.settings.emailDailyBudget).total);
+  // One transaction for the five counters, in this order (a refused call spends none of them): the client waits on
+  // this path, and five transactions in a row cost about ten Firestore round trips.
+  await consumeRatesTogether(
+    deps,
+    [
+      { scope: 'emailCodeIp', subject: input.ipHash, rate: RATE.emailCodeIp },
+      { scope: 'emailCodeEmail', subject: input.emailHash, rate: RATE.emailCodeEmail },
+      { scope: 'emailCodeOwner', subject: input.ownerUid, rate: RATE.emailCodeOwnerDay },
+      { scope: 'emailRecipient', subject: input.emailHash, rate: RATE.emailRecipientDay },
+      { scope: 'emailProject', subject: PROJECT, rate: projectRates(deps.settings.emailDailyBudget).total },
+    ],
+    (scope) => {
+      if (scope === 'emailProject') deps.log.warn('email.budgetReached', { kind: 'code' });
+    }
+  );
 }
 
 /** Spends one booking e-mail; false (logged) when a budget is used up: a booking never fails for its e-mail (D31). */

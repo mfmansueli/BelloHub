@@ -37,6 +37,33 @@ struct PersonalizationViewModelTests {
         #expect(viewModel.archived(in: .technique).isEmpty)
     }
 
+    @Test("Deleting (asked first) takes the option out of both lists and says Deleted, with no Undo")
+    func delete() async throws {
+        let options = makeService()
+        let option = try await options.add("Lifting", to: .technique)
+        let archived = try await options.add("Curl C", to: .technique)
+        try await options.setArchived(archived.id, true)
+        let probe = SettingsToastProbe()
+        let viewModel = PersonalizationViewModel(options: options, toasts: probe.service)
+
+        #expect(await viewModel.deleteAsync(option.id))
+        #expect(await viewModel.deleteAsync(archived.id))
+
+        #expect(viewModel.active(in: .technique).isEmpty && viewModel.archived(in: .technique).isEmpty)
+        #expect(probe.message == PersonalizationViewModel.deletedText)
+        #expect(probe.actionTitle == nil)
+    }
+
+    @Test("A rename the catalog keeps returns true, and the option reads its new name")
+    func renameReturnsResult() async throws {
+        let options = makeService()
+        let option = try await options.add("Lifitng", to: .technique)
+        let viewModel = PersonalizationViewModel(options: options)
+
+        #expect(await viewModel.renameAsync(option.id, to: " Lifting "))
+        #expect(viewModel.option(id: option.id)?.name == "Lifting")
+    }
+
     @Test("A duplicate rename says so in the alert and shows no toast")
     func duplicateRename() async throws {
         let options = makeService()

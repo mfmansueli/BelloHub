@@ -55,6 +55,7 @@ struct BookingSettingsContentView: View {
                 )
                 readinessSection
                 takingBookings
+                PagePhotoSection(viewModel: viewModel)
                 ClientWhatsAppSection(viewModel: viewModel, signInPhone: signInPhone)
                 WorkplaceRowSection(viewModel: viewModel)
                 BookingRulesSection(viewModel: viewModel)
@@ -73,42 +74,12 @@ struct BookingSettingsContentView: View {
         .refreshable { await viewModel.loadAsync() }
         .task { await viewModel.loadAsync() }
         .onAppear { viewModel.appear() }
-        .sheet(isPresented: $showsPauseSheet) {
+        .belloSheet(isPresented: $showsPauseSheet) {
             PauseSheet(viewModel: viewModel, formatters: formatters)
-        }
-        .confirmationDialog(
-            Text("publish.stop.confirmTitle"), isPresented: $confirmsStop, titleVisibility: .visible
-        ) {
-            Button("publish.stop.confirm", role: .destructive) { pagePublish.stop() }
-                .accessibilityIdentifier("bookingSettings.stopConfirmButton")
-            Button("common.cancel", role: .cancel) {}
-        } message: {
-            Text("publish.stop.confirmMessage")
         }
     }
 
     // MARK: - Sections
-
-    @ViewBuilder
-    private var notices: some View {
-        if let message = viewModel.errorMessage {
-            ErrorNotice(message: message, actionTitle: "bookingSetup.retry", action: viewModel.load)
-                .accessibilityIdentifier("bookingSettings.error")
-        }
-        if let message = viewModel.saveErrorMessage {
-            ErrorNotice(message: message, actionTitle: "bookingSetup.dismiss", action: viewModel.dismissSaveError)
-                .accessibilityIdentifier("bookingSettings.saveError")
-        }
-        if case .error(let failure, let wasOnline) = publishing.state {
-            PublishFailureNotice(failure: failure, wasOnline: wasOnline, onRetry: pagePublish.retry)
-                .accessibilityIdentifier("bookingSettings.publishError")
-        }
-        if case .blocked(let reason) = publishing.state {
-            PublishBlockedNotice(reason: reason)
-                .accessibilityElement(children: .contain)
-                .accessibilityIdentifier("bookingSettings.publishBlocked")
-        }
-    }
 
     private var linkSection: some View {
         VStack(alignment: .leading, spacing: Spacing.row) {
@@ -125,7 +96,7 @@ struct BookingSettingsContentView: View {
             }
             ListCard(dividerInset: 72) {
                 NavigationLink { shareLinkScreen } label: {
-                    MoreRow(icon: .qr, tint: .rose, title: Text("bookingSettings.link.more"), showsChevron: true)
+                    SettingsRow(icon: .qr, tint: .rose, title: Text("bookingSettings.link.more"), showsChevron: true)
                 }
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("bookingSettings.shareRow")
@@ -135,9 +106,16 @@ struct BookingSettingsContentView: View {
     }
 
     private var stopButton: some View {
-        Button { confirmsStop = true } label: { Text("publish.action.stop") }
-            .buttonStyle(.belloSecondary)
+        Button(role: .destructive) { confirmsStop = true } label: { Text("publish.action.stop") }
+            .buttonStyle(.belloDestructive)
             .accessibilityIdentifier("bookingSettings.stopButton")
+            .anchoredConfirmation(Text("publish.stop.confirmTitle"), isPresented: $confirmsStop) {
+                Button("publish.stop.confirm", role: .destructive) { pagePublish.stop() }
+                    .accessibilityIdentifier("bookingSettings.stopConfirmButton")
+                Button("common.cancel", role: .cancel) {}
+            } message: {
+                Text("publish.stop.confirmMessage")
+            }
     }
 
     private var shareLinkScreen: some View {
@@ -169,8 +147,7 @@ struct BookingSettingsContentView: View {
             ListCard(dividerInset: Spacing.md) {
                 ToggleRow(
                     title: text("bookingSettings.accepting.title"),
-                    subtitle: text(viewModel.isAccepting
-                                   ? "bookingSettings.accepting.subtitle" : "bookingSettings.accepting.pausedSubtitle"),
+                    subtitle: viewModel.isAccepting ? nil : text("bookingSettings.accepting.pausedSubtitle"),
                     isOn: Binding(
                         get: { viewModel.isAccepting },
                         set: { open in
@@ -198,11 +175,9 @@ struct BookingSettingsContentView: View {
         VStack(alignment: .leading, spacing: Spacing.row) {
             if let returnDate = viewModel.returnDate {
                 datePickerRow(returnDate)
-                Button { Task { await viewModel.setReturnDate(nil) } } label: {
-                    Text("bookingSettings.backOn.clear").font(Typography.metaStrong).foregroundStyle(Palette.roseText)
-                        .frame(minHeight: Spacing.touchTarget)
-                }
-                .accessibilityIdentifier("bookingSettings.clearReturnDateButton")
+                Button { Task { await viewModel.setReturnDate(nil) } } label: { Text("bookingSettings.backOn.clear") }
+                    .buttonStyle(.belloLink)
+                    .accessibilityIdentifier("bookingSettings.clearReturnDateButton")
             } else {
                 noReturnDateRow
             }
@@ -229,27 +204,25 @@ struct BookingSettingsContentView: View {
 
     @ViewBuilder
     private var noReturnDateRow: some View {
-        HStack {
-            Text("bookingSettings.backOn").font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-            Spacer(minLength: Spacing.sm)
-            Text("bookingSettings.backOn.none").font(Typography.body).foregroundStyle(Palette.ink2)
+        LabeledValueRow("bookingSettings.backOn", style: .setting, placement: .inset) {
+            Text("bookingSettings.backOn.none")
         }
-        .accessibilityElement(children: .combine)
         .accessibilityIdentifier("bookingSettings.noReturnDate")
         Button {
             let week = formatters.calendar.date(byAdding: .day, value: 7, to: viewModel.earliestReturnDate)
             Task { await viewModel.setReturnDate(week) }
         } label: {
-            Text("bookingSettings.pauseSheet.chooseDate").font(Typography.metaStrong)
-                .foregroundStyle(Palette.roseText).frame(minHeight: Spacing.touchTarget)
+            Text("bookingSettings.pauseSheet.chooseDate")
         }
+        .buttonStyle(.belloLink)
         .accessibilityIdentifier("bookingSettings.chooseReturnDateButton")
     }
 
     private var guestsRow: some View {
-        Stepper(
+        StepperRow(
             value: Binding(get: { viewModel.setup.page.maxGuests }, set: viewModel.setMaxGuests),
-            in: BookingPageSettings.guestRange
+            range: BookingPageSettings.guestRange, identifier: "bookingSettings.guestsStepper",
+            spokenValue: Text(guestsValue)
         ) {
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text("bookingSettings.guests.title").font(Typography.bodyStrong).foregroundStyle(Palette.ink)
@@ -259,8 +232,6 @@ struct BookingSettingsContentView: View {
         }
         .padding(.horizontal, Spacing.md)
         .padding(.vertical, Spacing.sm)
-        .accessibilityValue(Text(guestsValue))
-        .accessibilityIdentifier("bookingSettings.guestsStepper")
     }
 
     // MARK: - Words
@@ -274,5 +245,56 @@ struct BookingSettingsContentView: View {
         guard guests > 0 else { return text("bookingSettings.guests.none") }
         return LocalizedStringResource("bookingSettings.guests.count", defaultValue: "\(guests) guests")
             .resolved(in: locale)
+    }
+}
+
+// MARK: - Notices
+
+private extension BookingSettingsContentView {
+    /// One slot, the most serious first (D125): the others fold into the stack's "N notices" line.
+    var orderedNotices: [BookingPageNotice] {
+        BookingPageNotices.ordered(
+            state: publishing.state, hasSaveError: viewModel.saveErrorMessage != nil,
+            hasLoadError: viewModel.errorMessage != nil
+        )
+    }
+
+    @ViewBuilder
+    var notices: some View {
+        let ordered = orderedNotices
+        if !ordered.isEmpty {
+            NoticeStack(notices: ordered, identifier: "bookingSettings.notices") { notice in
+                noticeRow(notice)
+            }
+        }
+    }
+
+    @ViewBuilder
+    func noticeRow(_ notice: BookingPageNotice) -> some View {
+        switch notice {
+        case .publishBlocked:
+            if case .blocked(let reason) = publishing.state {
+                PublishBlockedNotice(reason: reason)
+                    .accessibilityElement(children: .contain)
+                    .accessibilityIdentifier("bookingSettings.publishBlocked")
+            }
+        case .publishFailure:
+            if case .error(let failure, let wasOnline) = publishing.state {
+                PublishFailureNotice(
+                    failure: failure, wasOnline: wasOnline, identifier: "bookingSettings.publishError",
+                    onRetry: pagePublish.retry
+                )
+            }
+        case .saveError:
+            if let message = viewModel.saveErrorMessage {
+                ErrorNotice(message: message, actionTitle: "bookingSetup.dismiss", action: viewModel.dismissSaveError)
+                    .accessibilityIdentifier("bookingSettings.saveError")
+            }
+        case .loadError:
+            if let message = viewModel.errorMessage {
+                ErrorNotice(message: message, actionTitle: "bookingSetup.retry", action: viewModel.load)
+                    .accessibilityIdentifier("bookingSettings.error")
+            }
+        }
     }
 }

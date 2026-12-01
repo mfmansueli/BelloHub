@@ -5,28 +5,23 @@
 
 import SwiftUI
 
-/// One tag in the list: its colored dot, its name and how many people carry it. One element for VoiceOver.
+/// One tag in the list (D130, the settings-list row): its color in a tile, its name, how many clients carry it and a
+/// chevron into the tag's sheet. One element for VoiceOver.
 struct TagRow: View {
     let tag: Tag
-    /// How many clients carry the tag, nil while that is not known yet.
-    let clientCount: Int?
-
-    @Environment(\.locale) private var locale
+    /// "2 clientes", in her client term; nil while the count is not known yet.
+    let countText: String?
 
     var body: some View {
-        HStack(spacing: Spacing.row) {
-            TagDot(color: TagColor(token: tag.colorToken), size: 20)
-            VStack(alignment: .leading, spacing: Spacing.xxs) {
-                Text(verbatim: tag.name).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                if let clientCount {
-                    Text(spoken: LocalizedStringResource(
-                        "tags.row.count", defaultValue: "\(clientCount) people"
-                    ), locale: locale)
-                        .font(Typography.meta).foregroundStyle(Palette.ink2)
-                }
-            }
-            Spacer(minLength: 0)
+        ListRowContent(title: Text(verbatim: tag.name), accessories: [.chevron], leadingIsGlyph: true) {
+            TagDot(color: TagColor(token: tag.colorToken), size: 16)
+                .frame(width: 40, height: 40)
+                .background(Palette.sunken, in: RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
+                .accessibilityHidden(true)
+        } details: {
+            if let countText { Text(verbatim: countText) }
         }
+        .padding(.vertical, Spacing.xs)
         .frame(minHeight: 56)
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
@@ -35,7 +30,7 @@ struct TagRow: View {
 
 #Preview {
     List {
-        TagRow(tag: Tag(id: UUID(), name: "Sensitive skin", colorToken: "rose", position: 0), clientCount: 2)
-        TagRow(tag: Tag(id: UUID(), name: "Bridal", colorToken: "sage", position: 1), clientCount: 1)
+        TagRow(tag: Tag(id: UUID(), name: "Sensitive skin", colorToken: "rose", position: 0), countText: "2 clients")
+        TagRow(tag: Tag(id: UUID(), name: "Bridal", colorToken: "sage", position: 1), countText: nil)
     }
 }

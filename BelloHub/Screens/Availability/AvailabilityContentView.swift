@@ -11,7 +11,7 @@ import SwiftUI
 struct AvailabilityContentView: View {
     @State private var viewModel: AvailabilityViewModel
     @State private var editor: AvailabilityEditorMode?
-    /// A day off she swiped to delete, waiting for her yes (`DayOffDeletionDialog`).
+    /// A day off she swiped to delete, waiting for her yes (`dayOffDeletionDialog`).
     @State private var dayOffToDelete: DayOff?
     /// A change that leaves booked visits outside her hours, shown once no editor sheet is up (SET-06).
     @State private var reviewing: AvailabilityViewModel.PendingChange?
@@ -69,48 +69,64 @@ struct AvailabilityContentView: View {
         .scrollContentBackground(.hidden)
         .background(Palette.bg)
         .navigationTitle(Text("availability.title"))
-        .navigationBarTitleDisplayMode(.large)
+        .navigationBarTitleDisplayMode(.inline)
         .refreshable { await viewModel.loadAsync() }
         .task { await viewModel.loadAsync() }
-        .sheet(item: $editor, onDismiss: reviewPendingChange) { mode in sheet(for: mode) }
-        .sheet(item: $reviewing, onDismiss: viewModel.discardPendingChange) { _ in
+        .belloSheet(item: $editor, onDismiss: reviewPendingChange) { mode in sheet(for: mode) }
+        .belloSheet(item: $reviewing, onDismiss: viewModel.discardPendingChange) { _ in
             ClosingHoursReviewSheet(viewModel: viewModel, formatters: formatters)
         }
         // A weekday switched off has no editor sheet: the review comes up at once.
         .onChange(of: viewModel.pendingChange?.id) { if editor == nil { reviewPendingChange() } }
-        .modifier(DayOffDeletionDialog(dayOff: $dayOffToDelete) { dayOff in
+        .dayOffDeletionDialog($dayOffToDelete, anchor: .row) { dayOff in
             Task { await viewModel.deleteDayOff(id: dayOff.id) }
-        })
+        }
     }
 
     // MARK: - Sections
 
     private var introSection: some View {
         Section {
-            Text("availability.subtitle")
-                .font(Typography.body).foregroundStyle(Palette.ink2)
+            ScreenIntro("availability.subtitle")
                 .listRowBackground(Color.clear)
                 .listRowSeparator(.hidden)
                 // A little inset: at none the first letter of a wrapped line is clipped by the list's edge.
                 .listRowInsets(EdgeInsets(top: 0, leading: Spacing.sm, bottom: Spacing.sm, trailing: Spacing.sm))
-            if viewModel.isStarter && viewModel.hasLoaded && viewModel.errorMessage == nil {
-                InlineNotice(style: .info, title: "availability.starter.title", message: "availability.starter.message")
-                    .accessibilityIdentifier("availability.starterNotice")
-                    .listRowBackground(Color.clear)
-                    .listRowInsets(EdgeInsets())
+            // One slot, the most serious first (D125): the others fold into the stack's "N notices" line.
+            let notices = AvailabilityNotices.ordered(
+                hasSaveError: viewModel.saveErrorMessage != nil, hasLoadError: viewModel.errorMessage != nil,
+                isStarter: viewModel.isStarter && viewModel.hasLoaded
+            )
+            if !notices.isEmpty {
+                NoticeStack(notices: notices, identifier: "availability.notices") { notice in
+                    noticeRow(notice)
+                }
+                .listRowBackground(Color.clear)
+                .listRowInsets(EdgeInsets())
             }
-            if let message = viewModel.errorMessage {
-                ErrorNotice(message: message, actionTitle: "bookingSetup.retry", action: viewModel.load)
-                    .accessibilityIdentifier("availability.error")
-                    .listRowBackground(Color.clear)
-                    .listRowInsets(EdgeInsets())
-            }
+        }
+    }
+
+    @ViewBuilder
+    private func noticeRow(_ notice: AvailabilityNotice) -> some View {
+        switch notice {
+        case .saveError:
             if let message = viewModel.saveErrorMessage {
                 ErrorNotice(message: message, actionTitle: "bookingSetup.dismiss", action: viewModel.dismissSaveError)
                     .accessibilityIdentifier("availability.saveError")
-                    .listRowBackground(Color.clear)
-                    .listRowInsets(EdgeInsets())
             }
+        case .loadError:
+            if let message = viewModel.errorMessage {
+                ErrorNotice(message: message, actionTitle: "bookingSetup.retry", action: viewModel.load)
+                    .accessibilityIdentifier("availability.error")
+            }
+        case .starter:
+            StatusLine(
+                title: Text("availability.starter.title"), text: Text("availability.starter.message"), icon: .info
+            )
+            // The intro's inset, so the line's icon starts where the sentence above it does.
+            .padding(.horizontal, Spacing.sm)
+            .accessibilityIdentifier("availability.starterNotice")
         }
     }
 
@@ -203,8 +219,9 @@ struct AvailabilityContentView: View {
                 .listRowInsets(rowInsets)
                 .swipeActions { deleteDayOffAction(dayOff) }
                 // The swipe's twin in the long-press menu: no swipe needed (AX-M).
-                .contextMenu { deleteDayOffAction(dayOff) }
+                .contextMenu { deleteDayOffAction(dayOff, place: .menu) }
                 .accessibilityIdentifier("availability.dayOff.\(dayOff.id.uuidString)")
+                .confirmationRow(dayOff.id)
             }
             if viewModel.upcomingDaysOff.isEmpty && viewModel.hasLoaded {
                 Text("availability.daysOff.empty")
@@ -224,8 +241,8 @@ struct AvailabilityContentView: View {
         }
     }
 
-    private func deleteDayOffAction(_ dayOff: DayOff) -> some View {
-        Button(role: .destructive) { dayOffToDelete = dayOff } label: { Text("availability.dayOffSheet.delete") }
+    private func deleteDayOffAction(_ dayOff: DayOff, place: SwipeDeleteButton.Place = .swipe) -> some View {
+        SwipeDeleteButton(title: Text("availability.dayOffSheet.delete"), place: place) { dayOffToDelete = dayOff }
     }
 }
 
@@ -233,10 +250,7 @@ struct AvailabilityContentView: View {
 
 extension AvailabilityContentView {
     private func header(_ key: LocalizedStringKey) -> some View {
-        Text(key)
-            .font(Typography.section).foregroundStyle(Palette.ink)
-            .textCase(nil)
-            .accessibilityAddTraits(.isHeader)
+        SectionHeader(title: Text(key), placement: .inline)
     }
 
     private func detailRow(title: String?, titleResource: LocalizedStringResource? = nil, detail: String) -> some View {

@@ -5,8 +5,8 @@
 
 import SwiftUI
 
-/// A labeled field: 52 pt high, radius 14, `sunken` fill, 1.5 pt `fieldBorder`, and a 3 pt `roseText`
-/// focus ring outside the border. An error shows its message under the field and is spoken as the hint.
+/// A labeled field: 52 pt high, radius 14, `sunken` fill, and the shared `fieldBorder` (its own border turns orange
+/// while focused). An error shows its message under the field and is spoken as the hint.
 /// `isSensitive` turns off autocorrection, autocapitalization and spellcheck, so the keyboard never
 /// learns clinical text (docs/10-WEB-BOOKING.md section 5 has the same rule for the web).
 struct BelloTextField: View {
@@ -15,39 +15,49 @@ struct BelloTextField: View {
     var prompt: LocalizedStringKey?
     var errorMessage: LocalizedStringKey?
     var isSensitive = false
+    /// False when the screen already shows the question above (the visit form's field labels); the title stays the
+    /// field's accessibility label.
+    var showsTitle = true
     /// Goes on the text field itself: an identifier on the surrounding stack would overwrite its children's.
     var identifier: String?
     @FocusState private var isFocused: Bool
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     init(
         title: LocalizedStringKey, text: Binding<String>, prompt: LocalizedStringKey? = nil,
-        errorMessage: LocalizedStringKey? = nil, isSensitive: Bool = false, identifier: String? = nil
+        errorMessage: LocalizedStringKey? = nil, isSensitive: Bool = false, showsTitle: Bool = true,
+        identifier: String? = nil
     ) {
         self.init(
             titleText: Text(title), text: text, prompt: prompt, errorMessage: errorMessage, isSensitive: isSensitive,
-            identifier: identifier
+            showsTitle: showsTitle, identifier: identifier
         )
     }
 
     /// For a title that is already text, such as the name of a field she created (`Text(verbatim:)`).
     init(
         titleText: Text, text: Binding<String>, prompt: LocalizedStringKey? = nil,
-        errorMessage: LocalizedStringKey? = nil, isSensitive: Bool = false, identifier: String? = nil
+        errorMessage: LocalizedStringKey? = nil, isSensitive: Bool = false, showsTitle: Bool = true,
+        identifier: String? = nil
     ) {
         self.title = titleText
         self._text = text
         self.prompt = prompt
         self.errorMessage = errorMessage
         self.isSensitive = isSensitive
+        self.showsTitle = showsTitle
         self.identifier = identifier
     }
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            title
-                .font(Typography.metaStrong)
-                .foregroundStyle(Palette.ink2)
-            TextField(text: $text, prompt: prompt.map { Text.prompt($0) }) { title }
+            if showsTitle {
+                title
+                    .font(Typography.metaStrong)
+                    .foregroundStyle(Palette.ink2)
+            }
+            field
+                .wrappingPrompt(prompt.map { Text($0) }, isShown: text.isEmpty)
                 .font(Typography.body)
                 .foregroundStyle(Palette.ink)
                 .focused($isFocused)
@@ -56,12 +66,7 @@ struct BelloTextField: View {
                 .padding(.horizontal, Spacing.md)
                 .frame(minHeight: 52)
                 .background(Palette.sunken, in: shape)
-                .overlay { shape.strokeBorder(borderColor, lineWidth: 1.5) }
-                .overlay {
-                    if isFocused {
-                        shape.strokeBorder(Palette.roseText, lineWidth: 3).padding(-3).allowsHitTesting(false)
-                    }
-                }
+                .fieldBorder(focused: isFocused, error: errorMessage != nil, in: shape)
                 .accessibilityHint(errorMessage.map { Text($0) } ?? Text(verbatim: ""))
                 .accessibilityIdentifier(identifier ?? "")
             if let errorMessage {
@@ -73,8 +78,21 @@ struct BelloTextField: View {
         }
     }
 
-    private var borderColor: Color {
-        errorMessage == nil ? Palette.fieldBorder : Palette.coralText
+    /// One line, except at the accessibility sizes: there a title one line could not hold showed "…" (owner,
+    /// 2026-11-30), so the field grows to four lines (D139i); the prompt wraps whole at every size (`wrappingPrompt`).
+    /// A field there still holds one line of text: a return is taken out as she types.
+    @ViewBuilder
+    private var field: some View {
+        if dynamicTypeSize.isAccessibilitySize {
+            TextField(text: $text, prompt: Text.spokenPrompt(prompt), axis: .vertical) { title }
+                .lineLimit(1...4)
+                .padding(.vertical, Spacing.row)
+                .onChange(of: text) { _, new in
+                    if new.contains("\n") { text = new.replacingOccurrences(of: "\n", with: " ") }
+                }
+        } else {
+            TextField(text: $text, prompt: Text.spokenPrompt(prompt)) { title }
+        }
     }
 
     private var shape: RoundedRectangle {

@@ -35,14 +35,14 @@ struct SessionExpiredSheet: View {
                     AppleSignInSection(viewModel: appleSignIn, identifier: "sessionExpired.appleButton")
                     Button(action: onNotNow) { Text("sessionExpired.notNow") }
                         .buttonStyle(.belloTertiary)
+                        .disabled(appleSignIn.isWorking)
                         .accessibilityIdentifier("sessionExpired.notNowButton")
                 }
                 .padding(Spacing.gutter)
             }
+            .fitsSheetToContent()
             .background(Palette.bg)
         }
-        .presentationDetents([.medium, .large])
-        .presentationBackground(Palette.bg)
         .toastHost(inPresentation: true)
     }
 }

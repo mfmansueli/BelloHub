@@ -5,14 +5,15 @@
 
 import SwiftUI
 
-/// Shows the professional what her booking page needs to go online (the rule is
-/// `PublishPayloads.firstPublishBlocker`):
-/// 1. Her link address (slug), required
-/// 2. Her store/workplace location address, optional (D-D: home-visit professionals have none to publish)
-/// 3. At least one active service, required
-/// 4. Her hours, never blocking, but flagged while they are still the suggested starter week (BS-18)
-/// Only displayed when her page is not yet online, giving her a clear checklist of what is missing. Every row opens the
-/// screen that fixes it (SET-03): the services and hours rows push their `MoreRoute` on the More stack.
+/// "Before going online": what her booking page needs to go online (the rule is `PublishPayloads.firstPublishBlocker`),
+/// as the shared `ReadinessChecklist` the setup's Ready step shows (D115). Only what blocks reads as required (owner,
+/// 2026-11-28: "Requirements to go online" made the place and the hours look like blockers):
+/// 1. Her link, "Required" until chosen
+/// 2. Where she sees clients: the address of her place, the area she covers, or both, "Optional" (D-D)
+/// 3. At least one active service, "Required" until there is one
+/// 4. Her hours, never blocking, "Check" while they are still the suggested starter week (BS-18)
+/// Only displayed when her page is not yet online. Every row opens the screen that fixes it (SET-03): the services and
+/// hours rows push their `MoreRoute` on the More stack.
 struct BookingReadinessSection: View {
     let viewModel: BookingSettingsViewModel
     let publishing: PublishingService
@@ -27,12 +28,7 @@ struct BookingReadinessSection: View {
         if !publishing.state.isLive {
             SettingsSection(title: "bookingSettings.requirements.title") {
                 VStack(alignment: .leading, spacing: Spacing.sm) {
-                    ListCard(dividerInset: 56) {
-                        linkRow
-                        workplaceRow
-                        servicesRow
-                        hoursRow
-                    }
+                    checklist
                     guidanceNotice
                 }
             }
@@ -42,155 +38,41 @@ struct BookingReadinessSection: View {
         }
     }
 
-    private var linkRow: some View {
-        Button(action: onOpenShareLink) {
-            HStack(spacing: Spacing.row) {
-                Image(icon: viewModel.hasConfiguredLink ? .check : .link)
-                    .foregroundStyle(viewModel.hasConfiguredLink ? Palette.sageText : Palette.roseText)
-                    .frame(width: 28)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("bookingSettings.requirements.link")
-                        .font(Typography.bodyStrong)
-                        .foregroundStyle(Palette.ink)
-                    if let link = viewModel.link {
-                        Text(verbatim: link.display)
-                            .font(Typography.meta)
-                            .foregroundStyle(Palette.ink2)
-                    } else {
-                        Text("bookingSettings.requirements.linkMissing")
-                            .font(Typography.meta)
-                            .foregroundStyle(Palette.roseText)
-                    }
-                }
-                Spacer()
-                Image(icon: .forward)
-                    .foregroundStyle(Palette.ink3)
+    private var checklist: some View {
+        ReadinessChecklist(
+            readiness: viewModel.readiness,
+            values: ReadinessChecklist.Values(
+                link: viewModel.link?.display, linkCheck: viewModel.hasConfiguredLink ? .available : .unknown,
+                setup: viewModel.setup, serviceCount: viewModel.activeServiceCount, hours: hoursSummary
+            ),
+            identifierPrefix: "bookingSettings.requirements"
+        ) { item in
+            switch item {
+            case .link: .action(onOpenShareLink)
+            case .place: .action(onOpenWorkplace)
+            case .services: .route(.services)
+            case .hours: .route(.availability)
+            case .whatsApp: nil
             }
-            .padding(.vertical, Spacing.xs)
         }
-        .buttonStyle(.plain)
-        .accessibilityIdentifier("bookingSettings.requirements.linkRow")
     }
 
-    private var workplaceRow: some View {
-        Button(action: onOpenWorkplace) {
-            HStack(spacing: Spacing.row) {
-                Image(icon: viewModel.hasCompleteWorkplace ? .check : .mapPin)
-                    .foregroundStyle(viewModel.hasCompleteWorkplace ? Palette.sageText : Palette.ink2)
-                    .frame(width: 28)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("bookingSettings.requirements.workplace")
-                        .font(Typography.bodyStrong)
-                        .foregroundStyle(Palette.ink)
-                    if let summary = viewModel.locationSummary {
-                        Text(verbatim: summary)
-                            .font(Typography.meta)
-                            .foregroundStyle(Palette.ink2)
-                    } else {
-                        Text("bookingSettings.requirements.workplaceOptional")
-                            .font(Typography.meta)
-                            .foregroundStyle(Palette.ink2)
-                    }
-                }
-                Spacer()
-                Image(icon: .forward)
-                    .foregroundStyle(Palette.ink3)
-            }
-            .padding(.vertical, Spacing.xs)
-        }
-        .buttonStyle(.plain)
-        .accessibilityIdentifier("bookingSettings.requirements.workplaceRow")
-    }
-
-    private var servicesRow: some View {
-        NavigationLink(value: MoreRoute.services) {
-            HStack(spacing: Spacing.row) {
-                Image(icon: viewModel.hasActiveServices ? .check : .scissors)
-                    .foregroundStyle(viewModel.hasActiveServices ? Palette.sageText : Palette.roseText)
-                    .frame(width: 28)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("bookingSettings.requirements.services")
-                        .font(Typography.bodyStrong)
-                        .foregroundStyle(Palette.ink)
-                    if viewModel.hasActiveServices {
-                        Text(servicesActiveText)
-                            .font(Typography.meta)
-                            .foregroundStyle(Palette.ink2)
-                    } else {
-                        Text("bookingSettings.requirements.servicesMissing")
-                            .font(Typography.meta)
-                            .foregroundStyle(Palette.roseText)
-                    }
-                }
-                Spacer()
-                Image(icon: .forward)
-                    .foregroundStyle(Palette.ink3)
-            }
-            .padding(.vertical, Spacing.xs)
-        }
-        .buttonStyle(.plain)
-        .accessibilityIdentifier("bookingSettings.requirements.servicesRow")
-    }
-
-    /// Her week as clients will see it. The starter week (Mon to Fri, 09 to 18) is a guess, so it asks to be checked.
-    private var hoursRow: some View {
-        NavigationLink(value: MoreRoute.availability) {
-            HStack(spacing: Spacing.row) {
-                Image(icon: viewModel.hoursAreStarter ? .clock : .check)
-                    .foregroundStyle(viewModel.hoursAreStarter ? Palette.ink2 : Palette.sageText)
-                    .frame(width: 28)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("bookingSettings.requirements.hours")
-                        .font(Typography.bodyStrong)
-                        .foregroundStyle(Palette.ink)
-                    Text(spoken: hoursSummary, locale: locale)
-                        .font(Typography.meta)
-                        .foregroundStyle(Palette.ink2)
-                    if viewModel.hoursAreStarter {
-                        Text("bookingSettings.requirements.hoursStarter")
-                            .font(Typography.meta)
-                            .foregroundStyle(Palette.ink2)
-                    }
-                }
-                Spacer()
-                Image(icon: .forward)
-                    .foregroundStyle(Palette.ink3)
-            }
-            .padding(.vertical, Spacing.xs)
-        }
-        .buttonStyle(.plain)
-        .accessibilityIdentifier("bookingSettings.requirements.hoursRow")
-    }
-
-    private var servicesActiveText: LocalizedStringKey {
-        "bookingSettings.requirements.servicesActive"
-    }
-
+    /// Status lines only (D125): while something is missing the section title and the unchecked rows already say so,
+    /// so "Add the required items to go online" was removed; "Ready" and the services limit only inform.
     @ViewBuilder
     private var guidanceNotice: some View {
-        if !viewModel.isReadyToGoOnline {
-            InlineNotice(
-                style: .warning,
-                title: "bookingSettings.requirements.pendingTitle",
-                message: "bookingSettings.requirements.pendingMessage"
-            )
-            .accessibilityIdentifier("bookingSettings.requirements.pendingNotice")
-        } else {
-            InlineNotice(
-                style: .info,
-                title: "bookingSettings.requirements.readyTitle",
-                message: "bookingSettings.requirements.readyMessage"
-            )
-            .accessibilityIdentifier("bookingSettings.requirements.readyNotice")
+        if viewModel.isReadyToGoOnline {
+            StatusLine(text: Text("bookingSettings.requirements.readyTitle"), icon: .check)
+                .accessibilityIdentifier("bookingSettings.requirements.readyNotice")
         }
         if viewModel.leavesServicesOut {
-            InlineNotice(
-                style: .info,
+            StatusLine(
                 title: Text(spoken: LocalizedStringResource(
                     "bookingSettings.servicesLimit",
                     defaultValue: "Your page shows \(PublishPayloads.servicesLimit) services at most"
                 ), locale: locale),
-                message: Text("bookingSettings.servicesLimit.message")
+                text: Text("bookingSettings.servicesLimit.message"),
+                icon: .info
             )
             .accessibilityIdentifier("bookingSettings.servicesLimitNotice")
         }

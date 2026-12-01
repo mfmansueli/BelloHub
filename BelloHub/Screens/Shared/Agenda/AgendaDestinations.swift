@@ -37,7 +37,7 @@ extension View {
     /// Presents the sheet an `AgendaSheet` names.
     func agendaSheet(item: Binding<AgendaSheet?>) -> some View {
         // Each sheet draws the toasts it raises while open; one that closes on save lands its toast beneath.
-        sheet(item: item) { sheet in agendaSheetContent(sheet, item: item).toastHost(inPresentation: true) }
+        belloSheet(item: item) { sheet in agendaSheetContent(sheet, item: item).toastHost(inPresentation: true) }
     }
 
     /// The visit's own sheets; the rest in `otherAgendaSheet` (two switches keep each one readable).
@@ -62,7 +62,6 @@ extension View {
     @ViewBuilder
     private func otherAgendaSheet(_ sheet: AgendaSheet) -> some View {
         switch sheet {
-        case .beforeYouStart(let id): BeforeYouStartView(appointmentID: id)
         case .runningLate(let id): RunningLateView(appointmentID: id)
         case .blockTime(let day): BlockTimeView(day: day)
         case .editBlock(let block): BlockTimeView(day: nil, editing: block)

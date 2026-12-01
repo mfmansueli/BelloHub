@@ -44,22 +44,12 @@ struct PatchTestCard: View {
     /// The section title with the number of records on its trailing side. The count is a plural, so each language
     /// writes it its own way ("1 record", "2 records").
     private var header: some View {
-        HStack(alignment: .firstTextBaseline) {
-            Text("health.section.patchTests")
-                .font(Typography.section)
-                .foregroundStyle(Palette.ink)
-                .accessibilityAddTraits(.isHeader)
-            Spacer(minLength: Spacing.row)
-            if !patchTests.isEmpty {
-                Text(spoken: LocalizedStringResource(
-                    "health.patch.count", defaultValue: "\(patchTests.count) records"
-                ), locale: locale)
-                    .font(Typography.footnote)
-                    .foregroundStyle(Palette.ink2)
-            }
-        }
-        .padding(.top, Spacing.section)
-        .padding(.bottom, Spacing.row)
+        SectionHeader(
+            "health.section.patchTests",
+            trailing: patchTests.isEmpty ? .none : .note(Text(spoken: LocalizedStringResource(
+                "health.patch.count", defaultValue: "\(patchTests.count) records"
+            ), locale: locale))
+        )
     }
 
     private var recordButton: some View {

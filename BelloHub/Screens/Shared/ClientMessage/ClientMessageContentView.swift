@@ -34,7 +34,7 @@ struct ClientMessageContentView: View {
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {
-                        Button { dismiss() } label: { Text("common.close") }
+                        Button(role: .close) { dismiss() }
                             .accessibilityIdentifier("clientMessage.closeButton")
                             .keyboardShortcut(.cancelAction)
                     }
@@ -49,7 +49,6 @@ struct ClientMessageContentView: View {
             toasts?.announce(String(localized: opened.localized(in: locale)), haptic: true)
         }
         .presentationDetents([.large])
-        .presentationBackground(Palette.bg)
     }
 
     private var title: Text {
@@ -71,14 +70,16 @@ struct ClientMessageContentView: View {
                 icon: .user, title: Text("clientMessage.missing.title"), message: Text("clientMessage.missing.message")
             )
             .accessibilityIdentifier("clientMessage.missing")
-            .frame(maxHeight: .infinity)
+            .centeredOnScreen()
         } else if let message = viewModel.errorMessage {
             EmptyState(
                 icon: .alert, title: Text("appointment.error.title"), message: Text(verbatim: message),
-                actionTitle: "appointment.error.retry", action: viewModel.load
+                actions: [
+                    .primary(Text("appointment.error.retry"), id: "clientMessage.retryButton", action: viewModel.load)
+                ]
             )
             .accessibilityIdentifier("clientMessage.error")
-            .frame(maxHeight: .infinity)
+            .centeredOnScreen()
         } else {
             ListLoadingView(rows: 3)
                 .padding(Spacing.gutter)
@@ -93,7 +94,7 @@ struct ClientMessageContentView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.lg) {
                 HStack(spacing: Spacing.row) {
-                    Avatar(name: client.name, id: client.id.uuidString, size: 52)
+                    PhotoAvatar(name: client.name, ownerID: client.id, size: 52)
                     Text(verbatim: client.name)
                         .font(Typography.subtitle).foregroundStyle(Palette.ink)
                     Spacer(minLength: 0)
@@ -103,9 +104,10 @@ struct ClientMessageContentView: View {
                 if viewModel.hasNoFormLink {
                     noFormLink
                 } else {
-                    Text(viewModel.hasNumber ? "clientMessage.subtitle" : "clientMessage.subtitle.noNumber")
-                        .font(Typography.body).foregroundStyle(Palette.ink2)
-                        .accessibilityIdentifier("clientMessage.subtitle")
+                    if !viewModel.hasNumber {
+                        ScreenIntro("clientMessage.subtitle.noNumber")
+                            .accessibilityIdentifier("clientMessage.subtitle")
+                    }
                     if viewModel.showsPause, let pause = viewModel.pause { pauseNotice(pause, client: client) }
                     if !viewModel.replies.isEmpty { replies }
                     BelloNoteField(
@@ -125,27 +127,19 @@ struct ClientMessageContentView: View {
         }
     }
 
-    /// Her quick replies that need no visit, as chips: one tap puts the reply, filled in, in the text (CLI-21).
+    /// Her quick replies that need no visit (CLI-21), one row that pushes their list (D108): the one she picks is
+    /// put, filled in, in the text below, which she can still edit.
     private var replies: some View {
-        VStack(alignment: .leading, spacing: Spacing.sm) {
-            Text("clientMessage.replies.title")
-                .font(Typography.metaStrong).foregroundStyle(Palette.ink2)
-                .accessibilityAddTraits(.isHeader)
-            FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm, wrapsLongChildren: true) {
-                ForEach(viewModel.replies) { reply in
-                    Button { viewModel.select(reply) } label: { Text(verbatim: reply.title) }
-                        .buttonStyle(.belloChip(selected: reply.id == viewModel.selectedReplyID))
-                        .accessibilityAddTraits(reply.id == viewModel.selectedReplyID ? .isSelected : [])
-                        .accessibilityIdentifier("clientMessage.reply.\(reply.id.uuidString)")
-                }
-            }
-        }
-        .accessibilityElement(children: .contain)
-        .accessibilityIdentifier("clientMessage.replies")
+        QuickReplyPicker(
+            replies: viewModel.replies, selectedID: viewModel.selectedReplyID, idPrefix: "clientMessage",
+            onSelect: viewModel.select, onClosedEditor: viewModel.adoptNewReply(since:),
+            onDeleted: viewModel.replyDeleted
+        )
     }
 
     /// JOURNEY-08: the client cannot book online now, so the text goes without her booking page; one tap starts the
-    /// count again (or turns online booking back on) and the link comes back.
+    /// count again (or turns online booking back on) and the link comes back. D125: a status with its action, so one
+    /// action line that keeps the button's identifier; a failed reset is the error card under it.
     private func pauseNotice(_ pause: OnlineBookingPause, client: Client) -> some View {
         let name = BidiIsolate.wrap(client.firstName)
         let title = LocalizedStringResource(
@@ -156,16 +150,13 @@ struct ClientMessageContentView: View {
         case .noShowLimit: "clientMessage.paused.noShows"
         }
         return VStack(alignment: .leading, spacing: Spacing.sm) {
-            InlineNotice(style: .info, title: Text(title), message: Text(message))
-            Button { confirmsLift = true } label: {
-                Text(pause == .noShowLimit ? "noShowHistory.reset.button" : "noShowHistory.reset.title")
-            }
-            .buttonStyle(.belloSecondary)
+            ActionLine(
+                text: Text(title),
+                actionTitle: Text(pause == .noShowLimit ? "noShowHistory.reset.button" : "noShowHistory.reset.title"),
+                identifier: "clientMessage.paused.liftButton", hint: Text(message)
+            ) { confirmsLift = true }
             .disabled(viewModel.isWorking)
-            .accessibilityIdentifier("clientMessage.paused.liftButton")
-            .confirmationDialog(
-                Text("noShowHistory.reset.confirmTitle"), isPresented: $confirmsLift, titleVisibility: .visible
-            ) {
+            .anchoredConfirmation(Text("noShowHistory.reset.confirmTitle"), isPresented: $confirmsLift) {
                 Button { viewModel.liftPause() } label: { Text("noShowHistory.reset.confirm") }
                     .accessibilityIdentifier("clientMessage.paused.liftConfirmButton")
                 Button(role: .cancel) {} label: { Text("common.cancel") }
@@ -173,8 +164,7 @@ struct ClientMessageContentView: View {
                 Text("noShowHistory.reset.confirmMessage")
             }
             if let error = viewModel.resetErrorMessage {
-                Text(verbatim: error).font(Typography.meta).foregroundStyle(Palette.coralText)
-                    .accessibilityIdentifier("clientMessage.paused.error")
+                ErrorNotice(message: error).accessibilityIdentifier("clientMessage.paused.error")
             }
         }
         .accessibilityElement(children: .contain)
@@ -184,9 +174,12 @@ struct ClientMessageContentView: View {
     /// No link of the client's own can carry the form (D62-6): never her booking page instead. The next step is the
     /// paper form at the visit, kept in Health and consents (D60).
     private var noFormLink: some View {
-        InlineNotice(style: .info, title: "clientMessage.healthForm.noLink.title",
-                     message: "clientMessage.healthForm.noLink.message")
-            .accessibilityIdentifier("clientMessage.healthForm.noLink")
+        // D125: it explains a missing option, so a status line, not a card.
+        StatusLine(
+            title: Text("clientMessage.healthForm.noLink.title"), text: Text("clientMessage.healthForm.noLink.message"),
+            icon: .info
+        )
+        .accessibilityIdentifier("clientMessage.healthForm.noLink")
     }
 
     @ViewBuilder
@@ -209,14 +202,12 @@ struct ClientMessageContentView: View {
 
     private var openButton: some View {
         Button { viewModel.open() } label: {
-            if viewModel.isWorking {
-                ProgressView()
-            } else {
-                Text(viewModel.hasNumber ? "messageClient.open" : "messageClient.share")
-            }
+            Text(viewModel.hasNumber ? "messageClient.open" : "messageClient.share")
         }
         .buttonStyle(.belloPrimary)
-        .disabled(!viewModel.canOpen)
+        .buttonLoading(viewModel.isWorking)
+        // canOpen is false while working too; the loading button keeps its color instead of greying out.
+        .disabled(!viewModel.canOpen && !viewModel.isWorking)
         .padding(.horizontal, Spacing.gutter)
         .padding(.vertical, Spacing.md)
         .background(Palette.bg)

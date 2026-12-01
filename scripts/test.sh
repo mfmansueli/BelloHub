@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
-# Usage: scripts/test.sh [fast|smoke|ui|full|audit|only <id>...|device [iPhone [id...]]] [--no-build] [--repeat N] [--parallel N]   (default: full)
+# Usage: scripts/test.sh [fast|smoke|ui|full|audit|snapshots [Suite...]|only <id>...|device [iPhone [id...]]] [--no-build] [--repeat N] [--parallel N] [--sheets]   (default: full)
 #   fast   unit tests only (test plan Fast): the everyday run while working
+#   snapshots  the component snapshot suites (every *SnapshotTests, or the ones named) over the full sweep: 14
+#          localizations x 3 themes x 3 text sizes x 3 widths; --sheets also writes one review sheet per component
+#          under build/snapshots/ (docs/13-TESTING-QUALITY.md, "Component snapshots")
 #   smoke  one UI test per flow (test plan UISmoke): the everyday UI check
 #   ui     every functional UI test of the Full plan, spread over 2 simulator clones
 #   full   unit + functional UI tests (test plan Full): the unit tests on one simulator, then the UI tests on 2 clones
@@ -20,7 +23,7 @@
 source "$(dirname "$0")/lib.sh"
 
 usage() {
-    sed -n '2,17p' "$0" >&2
+    sed -n '2,20p' "$0" >&2
     exit 2
 }
 
@@ -40,6 +43,7 @@ while [[ $# -gt 0 ]]; do
             shift
             ;;
         --writes) export TEST_RUNNER_BELLO_DEVICE_WRITES=1 ;;
+        --sheets) export TEST_RUNNER_BELLO_SNAPSHOT_SHEETS=1 ;;
         --parallel)
             [[ $# -ge 2 ]] || usage
             workers="$2"
@@ -54,6 +58,7 @@ extra+=(${repeat_flags[@]+"${repeat_flags[@]}"})
 
 case "$mode" in
     fast) plan="Fast" ;;
+    snapshots) plan="Fast" ;;
     smoke) plan="UISmoke" ;;
     ui | full | only | device) plan="Full" ;;
     audit) plan="Audit" ;;
@@ -82,6 +87,16 @@ PY
         else extra+=(-only-testing:"${ids[$index]}"); fi
     done
 fi
+# snapshots: every component snapshot suite (or the named ones) over the full sweep (ComponentSnapshot, SnapshotSweep).
+if [[ "$mode" == snapshots ]]; then
+    export TEST_RUNNER_BELLO_SNAPSHOT_SWEEP=full
+    if [[ ${#ids[@]} -eq 0 ]]; then
+        while IFS= read -r suite; do ids+=("$suite"); done < <(
+            find "$ROOT/BelloHubTests" -name '*SnapshotTests.swift' -exec basename {} .swift \; | sort
+        )
+    fi
+    for suite in "${ids[@]}"; do extra+=(-only-testing:"BelloHubTests/${suite#BelloHubTests/}"); done
+fi
 if [[ -n "${ONLY_TESTING:-}" ]]; then
     IFS=',' read -r -a only_list <<< "$ONLY_TESTING"
     for item in "${only_list[@]}"; do extra+=(-only-testing:"$item"); done
@@ -104,6 +119,7 @@ if [[ "$mode" == fast || "$mode" == full ]]; then
     "$ROOT/scripts/check-server-contract.sh" > /dev/null
     "$ROOT/scripts/check-professions.sh" > /dev/null
     "$ROOT/scripts/check-health-forms.sh" > /dev/null
+    "$ROOT/scripts/check-form-templates.sh" > /dev/null
 fi
 
 
@@ -142,6 +158,12 @@ run_tests() {
     local name="$1" what="$2"
     shift 2
     local bundle="$RESULTS_DIR/$name-$stamp.xcresult"
+    # One simulator: booted and quiet first (settle_simulator), under the lock so no other run shuts it down meanwhile.
+    # Clones are copied from a shut-down simulator, so a parallel run leaves the booting to xcodebuild.
+    if [[ "$mode" != device && ${#parallel[@]} -eq 0 ]]; then
+        acquire_lock
+        settle_simulator "${destination##*id=}"
+    fi
     run_xcodebuild "$name" "$what" -scheme BelloHub -testPlan "$plan" -destination "$destination" \
         "${diagnostics[@]}" -resultBundlePath "$bundle" "$@" || status=1
     summarize "$bundle"

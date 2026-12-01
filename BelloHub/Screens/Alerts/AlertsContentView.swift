@@ -42,14 +42,14 @@ struct AlertsContentView: View {
                 .onChange(of: viewModel.isMailboxSyncing) { showFocus(proxy) }
         }
         .navigationTitle(Text("main.tab.alerts"))
-        .navigationBarTitleDisplayMode(.large)
+        .toolbarTitleDisplayMode(.inlineLarge)
         .refreshable { await viewModel.refreshAsync() }
         .task { viewModel.start() }
         .onAppear { viewModel.appear() }
         .agendaSheet(item: $agendaSheet)
         .recordSheet(item: $recordSheet)
         .treatmentFlow(item: $visitFlow)
-        .sheet(item: $clientChoice) { choice in
+        .belloSheet(item: $clientChoice) { choice in
             ClientPickerSheet { client in
                 viewModel.choose(clientID: client.id, for: choice.itemID, isForm: choice.isForm)
             }
@@ -60,36 +60,6 @@ struct AlertsContentView: View {
         .alert(Text("alerts.mailbox.checkin.keep.error"), isPresented: keepFailed) {
             Button(role: .cancel) { viewModel.dismissKeepFailure() } label: { Text("common.close") }
         }
-    }
-
-    private var list: some View {
-        ScrollView {
-            TimelineView(.everyMinute) { context in
-                VStack(alignment: .leading, spacing: Spacing.row) {
-                    Text("alerts.subtitle")
-                        .font(Typography.body).foregroundStyle(Palette.ink2)
-                        .accessibilityIdentifier("alerts.subtitle")
-                    NotificationPermissionNotice(
-                        notice: viewModel.notice, onTurnOn: viewModel.turnOnNotifications,
-                        onOpenSettings: viewModel.openSettings
-                    )
-                    ScreenStateView(
-                        phase: viewModel.phase(now: context.date), prefix: "alerts", retry: viewModel.retry
-                    ) {
-                        EmptyState(icon: .bell, title: "alerts.empty.title", message: "alerts.empty.message")
-                            .accessibilityIdentifier("alerts.empty")
-                    } content: {
-                        sections(
-                            viewModel.list(now: context.date), inbox: viewModel.inboxAlerts(now: context.date),
-                            now: context.date
-                        )
-                    }
-                }
-            }
-            .padding(.horizontal, Spacing.gutter)
-            .padding(.bottom, Spacing.lg)
-        }
-        .background(Palette.bg)
     }
 
     // MARK: - Sections
@@ -269,11 +239,10 @@ struct AlertsContentView: View {
             ), locale: locale),
             identifier: "alerts.upcoming"
         ) {
-            Button { agendaSheet = .beforeYouStart(appointmentID: visit.appointment.id) } label: {
-                Text("beforeYouStart.title")
-            }
-            .buttonStyle(.belloSecondary)
-            .accessibilityIdentifier("alerts.upcoming.beforeYouStart")
+            // The appointment screen holds what matters before she starts (D127).
+            NavigationLink(value: AgendaRoute.appointment(id: visit.appointment.id)) { Text("home.next.open") }
+                .buttonStyle(.belloSecondary)
+                .accessibilityIdentifier("alerts.upcoming.open")
         }
     }
 
@@ -319,5 +288,50 @@ private extension AlertsContentView {
                 onMessage: { agendaSheet = .clientMessage(ClientMessageRequest(clientID: $0, kind: .general)) }
             )
         }
+    }
+}
+
+// MARK: - Screen
+
+private extension AlertsContentView {
+    /// With nothing to show, the empty state is the screen and sits in its middle (`CenteredScreen`), under the
+    /// permission strip when there is one.
+    var list: some View {
+        TimelineView(.everyMinute) { context in
+            let phase = viewModel.phase(now: context.date)
+            if phase == .empty {
+                CenteredScreen {
+                    permissionNotice
+                    EmptyState(icon: .bell, title: "alerts.empty.title", message: "alerts.empty.message")
+                        .accessibilityIdentifier("alerts.empty")
+                }
+                .accessibilityIdentifier("alerts.screen")
+            } else {
+                ScrollView {
+                    VStack(alignment: .leading, spacing: Spacing.row) {
+                        permissionNotice
+                        ScreenStateView(phase: phase, prefix: "alerts", retry: viewModel.retry) {
+                            EmptyView()
+                        } content: {
+                            sections(
+                                viewModel.list(now: context.date), inbox: viewModel.inboxAlerts(now: context.date),
+                                now: context.date
+                            )
+                        }
+                    }
+                    .padding(.horizontal, Spacing.gutter)
+                    .padding(.bottom, Spacing.lg)
+                }
+                // The tab's anchor for the UI tests, now that the screen has no intro line (COPY-1).
+                .accessibilityIdentifier("alerts.screen")
+            }
+        }
+        .background(Palette.bg)
+    }
+
+    var permissionNotice: some View {
+        NotificationPermissionNotice(
+            notice: viewModel.notice, onTurnOn: viewModel.turnOnNotifications, onOpenSettings: viewModel.openSettings
+        )
     }
 }

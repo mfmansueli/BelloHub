@@ -11,11 +11,13 @@ struct ImportSourceRow: View {
     enum Tone {
         case sand
         case sage
+        case peach
 
         fileprivate var fill: Color {
             switch self {
             case .sand: Palette.neutralWash
             case .sage: Palette.sageWash
+            case .peach: Palette.peachWash
             }
         }
 
@@ -23,6 +25,7 @@ struct ImportSourceRow: View {
             switch self {
             case .sand: Palette.neutralText
             case .sage: Palette.sageText
+            case .peach: Palette.peachText
             }
         }
     }

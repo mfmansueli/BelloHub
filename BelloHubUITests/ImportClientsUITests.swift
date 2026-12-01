@@ -5,7 +5,7 @@
 
 import XCTest
 
-/// The client import (4.6), opened from the shortcut on the last setup screen. The system's contact picker and file
+/// The client import (4.6), opened from the Clients tab right after setup. The system's contact picker and file
 /// importer cannot be driven by a UI test, so DEBUG launch arguments swap them for fixtures: `-uiContacts four` answers
 /// with four contacts and `-uiSpreadsheet clients` with a CSV of six rows. `-uiRegisteredClients 8` registers eight
 /// clients first, so only two free registrations are left.
@@ -15,13 +15,17 @@ final class ImportClientsUITests: XCTestCase {
         continueAfterFailure = false
     }
 
-    /// Account, setup and the Ready screen, then the import sheet.
+    /// Account, setup and the Ready screen, then the import sheet. Ready no longer offers Import (ONB-1): she reaches
+    /// it from the Clients tab, in the body while the list is empty and in the bar once it has clients.
     private func openImport(_ app: XCUIApplication) {
         app.createAccount()
         app.completeSetup()
         XCTAssertTrue(app.staticTexts["onboarding.ready.title"].waitToExist(timeout: 5))
-        app.tapButton("onboarding.ready.importButton")
-        XCTAssertTrue(app.staticTexts["importClients.sources.title"].waitToExist(timeout: 5))
+        app.tapButton("onboarding.ready.continueButton")
+        app.openClientsTab()
+        let empty = app.buttons["clients.empty.importButton"]
+        app.tapButton(empty.waitToExist(timeout: 3) ? "clients.empty.importButton" : "clients.importButton")
+        XCTAssertTrue(app.staticTexts["importClients.sources.intro"].waitToExist(timeout: 5))
     }
 
     func testContactsPastTheFreeRegistrationsOfferThePlan() {
@@ -49,7 +53,7 @@ final class ImportClientsUITests: XCTestCase {
         app.tapButton("paywall.closeButton")
 
         app.tapButton("importClients.result.viewClientsButton")
-        XCTAssertTrue(app.staticTexts["onboarding.ready.title"].waitToExist(timeout: 5), "the sheet closed")
+        XCTAssertTrue(title.waitToVanish(timeout: 5), "the sheet closed")
     }
 
     func testASmallGroupCanBeTriedFirst() {
@@ -67,6 +71,11 @@ final class ImportClientsUITests: XCTestCase {
         XCTAssertTrue(title.waitToExist(timeout: 5))
         XCTAssertTrue(title.label.contains("3"), "three registered: \(title.label)")
         XCTAssertFalse(app.element("importClients.result.blocked").exists, "the trial fits the free registrations")
+        // SHEET-1: with nothing under the title, the result shrank to a column in the middle, its title off the
+        // gutter and the sheet's grey in strips down both sides (owner, 2026-11-29).
+        XCTAssertLessThan(title.frame.minX, 28, "the title sits on the gutter, not in a narrower column")
+        XCTAssertFalse(app.mainScrollViewIsNarrow, "the result takes the sheet's whole width")
+        XCTAssertEqual(app.stripSides(in: app.screenshot(), theme: "light"), [], "one surface from edge to edge")
     }
 
     func testASpreadsheetIsMappedValidatedAndImported() {
@@ -74,7 +83,7 @@ final class ImportClientsUITests: XCTestCase {
         openImport(app)
 
         app.tapButton("importClients.source.spreadsheet")
-        XCTAssertTrue(app.staticTexts["importClients.mapping.title"].waitToExist(timeout: 5))
+        XCTAssertTrue(app.staticTexts["importClients.mapping.file"].waitToExist(timeout: 5))
         XCTAssertTrue(app.element("importClients.mapping.namePicker").exists)
         XCTAssertTrue(app.element("importClients.mapping.phonePicker").exists)
         app.tapButton("importClients.mapping.continueButton")
@@ -94,14 +103,14 @@ final class ImportClientsUITests: XCTestCase {
         XCTAssertTrue(app.buttons["importClients.importButton"].isEnabled)
         app.tapButton("importClients.importButton")
 
-        XCTAssertTrue(app.staticTexts["importClients.result.title"].waitToExist(timeout: 5))
+        let title = app.staticTexts["importClients.result.title"]
+        XCTAssertTrue(title.waitToExist(timeout: 5))
         XCTAssertTrue(app.element("importClients.result.duplicates").exists, "the repeated phone is skipped")
         XCTAssertTrue(app.element("importClients.result.malformed").exists, "two rows could not be read")
         XCTAssertFalse(app.element("importClients.result.blocked").exists, "nothing needed a plan")
 
         app.tapButton("importClients.result.viewClientsButton")
-        XCTAssertTrue(app.staticTexts["onboarding.ready.title"].waitToExist(timeout: 5))
-        app.tapButton("onboarding.ready.continueButton")
-        XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 5), "setup ends with the clients in")
+        XCTAssertTrue(title.waitToVanish(timeout: 5), "the sheet closed")
+        XCTAssertTrue(app.buttons["clients.importButton"].waitToExist(timeout: 5), "the list has the clients in")
     }
 }

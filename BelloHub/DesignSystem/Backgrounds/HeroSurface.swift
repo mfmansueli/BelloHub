@@ -11,15 +11,18 @@ import SwiftUI
 /// screen and the scene is active, stops after 60 s, and never runs with Reduce Motion or Low Power Mode. The animated
 /// card also carries a "mist": a second, fainter orange cloud on its own slow path, so the glow seems to breathe and
 /// roam instead of only sliding. It uses the same limits, and it freezes where it is when the 60 s end.
+/// `showsSheen: false` keeps the drift and the mist without the sheen, on a screen whose one shining element is
+/// something else (Plan's purchase button, `ShineSweep`).
 struct HeroSurface: View {
     var isAnimated = false
+    var showsSheen = true
     @Environment(\.motionPolicy) private var policy
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.layoutDirection) private var layoutDirection
     @State private var appearedAt: Date?
     @State private var sheenDone = false
 
-    private static let driftLimit: TimeInterval = 60
+    private static let driftLimit = Motion.ambientLimit
 
     var body: some View {
         TimelineView(.animation(minimumInterval: 1.0 / 20, paused: !isDrifting)) { context in
@@ -101,7 +104,7 @@ struct HeroSurface: View {
 
     @ViewBuilder
     private var sheen: some View {
-        if isAnimated && policy.allowsTravel {
+        if isAnimated && showsSheen && policy.allowsTravel {
             GeometryReader { proxy in
                 LinearGradient(
                     colors: [.clear, Color.white.opacity(0.11), .clear], startPoint: .leading, endPoint: .trailing

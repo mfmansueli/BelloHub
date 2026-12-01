@@ -32,14 +32,12 @@ struct AccessibilityMotionTests {
         #expect(policy.allowsTravel == expected)
     }
 
-    @Test("With Prefer Cross-Fade a block arrives in place with a fade, and a new day does not slide")
+    @Test("With Prefer Cross-Fade a block arrives in place with a fade, and a new day crossfades")
     func crossFadeArrivalAndDay() {
         #expect(MotionArrival.frame(shown: false, policy: crossFade) == .init(opacity: 0, offsetY: 0))
         #expect(MotionArrival.animation(index: 3, policy: crossFade) != nil)
-        for travel in [DaySlide.Travel.forward, .backward] {
-            #expect(DaySlide.startOffset(travel, layoutDirection: .leftToRight, policy: crossFade) == 0)
-            #expect(DaySlide.startOffset(travel, layoutDirection: .rightToLeft, policy: crossFade) == 0)
-        }
+        // The Calendar's jumps use the fade kind (D118): with Prefer Cross-Fade it is the short reduced fade.
+        #expect(MotionChange.animation(.fade, policy: crossFade) == .easeOut(duration: Motion.Duration.reducedFade))
     }
 
     @Test("With Prefer Cross-Fade digits crossfade, rows fade and a moved block is simply there")
@@ -47,7 +45,6 @@ struct AccessibilityMotionTests {
         #expect(MotionChange.numberStyle(policy: crossFade) == .crossfade)
         #expect(MotionChange.rowStyle(policy: crossFade) == .fade)
         #expect(MotionChange.animation(.settle, policy: crossFade) == nil)
-        #expect(MotionChange.animation(.slide, policy: crossFade) != nil)
     }
 
     @Test("The success pop is not travel, so Prefer Cross-Fade keeps it")

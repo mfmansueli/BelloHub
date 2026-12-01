@@ -14,7 +14,7 @@ final class ClientWhatsAppUITests: XCTestCase {
 
     func testSetAndHideTheNumberClientsWriteTo() {
         let app = XCUIApplication.launchedOnBookingSetup()
-        app.openMoreRow("more.bookingPageRow")
+        app.openSettingsRow("more.bookingPageRow")
         XCTAssertTrue(app.scrollUntilExists(app.buttons["bookingSettings.whatsAppRow"]))
         app.tapButton("bookingSettings.whatsAppRow")
 

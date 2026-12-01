@@ -60,6 +60,11 @@ protocol InboxRepository: Sendable {
     /// Registers an appointment created by hand in the app, creating or updating an active `BookingDoc` on the server
     /// and returning the client's exclusive manage link (`/m/<token>`).
     func registerManualBooking(_ registration: ManualBookingRegistration) async throws -> ClientManageLink
+    /// D132: makes the individual form link `linkId` (`createFormLink`): one version of her own form (`form`, only
+    /// questions and answers' words) or the health form (nil). Asking again with the same id gives the same address.
+    func createFormLink(linkId: String, form: PublicForm?) async throws -> FormLinkAddress
+    /// D132: she cancelled the link (`cancelFormLink`); the page then says it no longer works. Idempotent.
+    func cancelFormLink(linkId: String) async throws
     func removeWaitlistEntry(id: String) async throws
     /// `markNoShow` with `reset`: her count starts from zero and online booking opens again for her (2.10).
     func resetNoShowCount(phone: String) async throws

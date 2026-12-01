@@ -176,7 +176,7 @@ final class BookingSettingsViewModel {
 
     /// The agenda values that suit her profession, when hers differ from them; nil once they match.
     var professionSuggestion: (profession: ProfessionID, defaults: ProfessionAgendaDefaults)? {
-        guard let suggestion = ProfessionAgendaDefaults.suggestion(for: professions),
+        guard let suggestion = ProfessionAgendaDefaults.suggestion(for: professions, mode: setup.workplaceMode),
               !suggestion.defaults.matches(availability) else { return nil }
         return suggestion
     }
@@ -220,7 +220,7 @@ final class BookingSettingsViewModel {
             errorMessage = String(interface: LocalizedStringResource(
                 "bookingSetup.error.load",
                 defaultValue: """
-                We could not read your booking settings. Check that your iPhone is unlocked and try again.
+                Couldn't open your booking settings. Unlock your iPhone and try again.
                 """
             ))
         }
@@ -242,6 +242,11 @@ final class BookingSettingsViewModel {
 
     func setConfirmNewClients(_ value: Bool) {
         change { $0.page.confirmNewClients = value }
+    }
+
+    /// "Show my photo on my booking page" (D109): the page shows her own avatar photo, or her initials.
+    func setShowsPhoto(_ value: Bool) {
+        change { $0.page.showsPhoto = value }
     }
 
     func setMaxGuests(_ value: Int) {
@@ -352,7 +357,7 @@ final class BookingSettingsViewModel {
             } else {
                 availabilityErrorMessage = String(interface: LocalizedStringResource(
                     "bookingSetup.error.save",
-                    defaultValue: "We could not save this change. Check that your iPhone has space and try again."
+                    defaultValue: "Couldn't save this change. Check your iPhone's storage and try again."
                 ))
             }
         }

@@ -49,9 +49,13 @@ struct CredentialEditorSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(action: cancel) { Text("common.cancel") }
+                    Button(role: .cancel, action: cancel)
                         .accessibilityIdentifier("credentialEditor.cancelButton")
                         .keyboardShortcut(.cancelAction)
+                        .discardChangesDialog(
+                            isPresented: $asksDiscard, identifier: "credentialEditor.discardButton",
+                            onDiscard: { dismiss() }
+                        )
                 }
             }
             .safeAreaInset(edge: .bottom) { saveButton }
@@ -62,24 +66,7 @@ struct CredentialEditorSheet: View {
         // deleted credential's toast waits for the sheet to close and lands on the list.
         .toastHost(inPresentation: true)
         .presentationDetents([.large])
-        .presentationBackground(Palette.bg)
-        .discardChangesDialog(
-            isPresented: $asksDiscard, hasChanges: draft != initialDraft, identifier: "credentialEditor.discardButton",
-            onDiscard: { dismiss() }
-        )
-        .deletionDialog(
-            $pendingDeletion,
-            title: { credential in
-                Text(spoken: LocalizedStringResource(
-                    "credentials.delete.title", defaultValue: "Delete “\(credential.title)”?"
-                ), locale: locale)
-            },
-            message: { _ in Text("credentials.delete.message") },
-            confirm: DeletionConfirm(
-                title: "credentials.delete.confirm", identifier: "credentialEditor.deleteConfirmButton"
-            ),
-            onConfirm: delete
-        )
+        .interactiveDismissDisabled(draft != initialDraft)
     }
 
     // MARK: - Parts
@@ -125,18 +112,28 @@ struct CredentialEditorSheet: View {
         Button { pendingDeletion = credential } label: { Text("credentials.editor.delete") }
             .buttonStyle(.belloDestructive)
             .accessibilityIdentifier("credentialEditor.deleteButton")
+            .deletionDialog(
+                $pendingDeletion,
+                title: { credential in
+                    Text(spoken: LocalizedStringResource(
+                        "credentials.delete.title", defaultValue: "Delete “\(credential.title)”?"
+                    ), locale: locale)
+                },
+                message: { _ in Text("credentials.delete.message") },
+                confirm: DeletionConfirm(
+                    title: "credentials.delete.confirm", identifier: "credentialEditor.deleteConfirmButton"
+                ),
+                onConfirm: delete
+            )
     }
 
     private var saveButton: some View {
         Button(action: save) {
-            if isSaving {
-                ProgressView()
-            } else {
-                Text("credentials.editor.save")
-            }
+            Text("credentials.editor.save")
         }
         .buttonStyle(.belloPrimary)
-        .disabled(!canSave || isSaving)
+        .buttonLoading(isSaving)
+        .disabled(!canSave)
         .padding(.horizontal, Spacing.gutter)
         .padding(.vertical, Spacing.md)
         .background(Palette.bg)

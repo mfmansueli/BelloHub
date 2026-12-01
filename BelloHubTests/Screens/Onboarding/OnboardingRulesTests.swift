@@ -87,18 +87,20 @@ struct PriceInputTests {
 
 @Suite("OnboardingStep")
 struct OnboardingStepTests {
-    @Test("Three steps show the progress bar, in order, and Ready does not")
+    @Test("Four steps show the progress bar, in order, and Ready does not (D115)")
     func progress() {
-        #expect(OnboardingStep.counted == [.about, .profession, .services])
+        #expect(OnboardingStep.counted == [.about, .workplace, .profession, .services])
         #expect(OnboardingStep.about.progressPosition == 1)
-        #expect(OnboardingStep.services.progressPosition == 3)
+        #expect(OnboardingStep.workplace.progressPosition == 2)
+        #expect(OnboardingStep.services.progressPosition == 4)
         #expect(OnboardingStep.ready.progressPosition == nil)
     }
 
     @Test("Steps link forward and back, and stop at the ends")
     func neighbors() {
         #expect(OnboardingStep.about.previous == nil)
-        #expect(OnboardingStep.about.next == .profession)
+        #expect(OnboardingStep.about.next == .workplace)
+        #expect(OnboardingStep.workplace.next == .profession)
         #expect(OnboardingStep.ready.next == nil)
         #expect(OnboardingStep.ready.previous == .services)
     }

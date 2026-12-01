@@ -24,21 +24,22 @@ struct CatalogComponentsSection: View {
                 row("Julia Mendes", status: StatusPalette.completed, label: "catalog.sample.completed")
                 row("Ana Costa", status: StatusPalette.confirmed, label: "catalog.sample.confirmed")
             }
-            HStack(spacing: Spacing.sm) {
+            FittingRow(spacing: Spacing.sm, fillsWidth: true) {
                 InsightTile(icon: .calendar, value: "12", label: "catalog.sample.tile.visits", tone: .sage)
                 InsightTile(icon: .clock, value: "3", label: "catalog.sample.tile.waitlist", tone: .rose)
                 InsightTile(icon: .repeatArrows, value: "3", label: "catalog.sample.tile.winback", tone: .peach)
             }
-            .fixedSize(horizontal: false, vertical: true)
             InlineNotice(style: .safety, title: "catalog.sample.noticeTitle", message: "catalog.sample.noticeMessage")
-            InlineNotice(style: .info, title: "catalog.sample.infoTitle")
+            StatusLine(text: Text("catalog.sample.infoTitle"), icon: .info)
             InlineNotice(style: .warning, title: "catalog.sample.warningTitle")
             BelloTextField(title: "catalog.sample.fieldLabel", text: $name, prompt: "catalog.sample.fieldPrompt")
             BelloTextField(title: "catalog.sample.fieldLabel", text: .constant("A"),
                            errorMessage: "catalog.sample.fieldError")
-            OfflineBanner(message: "catalog.sample.offline")
-            EmptyState(icon: .calendar, title: "catalog.sample.emptyTitle", message: "catalog.sample.emptyMessage",
-                       actionTitle: "catalog.sample.emptyAction") {}
+            StatusLine(text: Text("catalog.sample.offline"), icon: .wifiSlash)
+            EmptyState(
+                icon: .calendar, title: "catalog.sample.emptyTitle", message: "catalog.sample.emptyMessage",
+                actions: [.primary(Text("catalog.sample.emptyAction"), id: "catalog.sample.emptyAction") {}]
+            )
             VStack(spacing: Spacing.sm) {
                 Skeleton(height: 18)
                 Skeleton(height: 18)
@@ -47,7 +48,7 @@ struct CatalogComponentsSection: View {
             Button { showsSheet = true } label: { Text("catalog.sample.sheetTitle") }
                 .buttonStyle(.belloSecondary)
         }
-        .sheet(isPresented: $showsSheet) {
+        .belloSheet(isPresented: $showsSheet) {
             VStack(alignment: .leading) {
                 SheetHeader(title: "catalog.sample.sheetTitle", closeLabel: "catalog.sample.closeLabel") {
                     showsSheet = false
@@ -65,9 +66,8 @@ struct CatalogComponentsSection: View {
     private var hero: some View {
         HeroCard(isAnimated: true) {
             VStack(alignment: .leading, spacing: Spacing.row) {
-                HStack {
+                LabelValueLayout {
                     Text("catalog.sample.nextUp").font(Typography.meta).foregroundStyle(HeroPalette.ink2)
-                    Spacer()
                     Text(verbatim: "11:30").font(Typography.moment).foregroundStyle(HeroPalette.ink)
                 }
                 HStack(spacing: Spacing.row) {
@@ -84,10 +84,12 @@ struct CatalogComponentsSection: View {
     }
 
     private func row(_ name: String, status: StatusStyle, label: LocalizedStringKey) -> some View {
-        HStack(spacing: Spacing.row) {
+        // The app's row (ROW-1): the chip under the name.
+        ListRowContent(title: Text(verbatim: name)) {
             Avatar(name: name, id: name)
-            Text(verbatim: name).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-            Spacer(minLength: Spacing.sm)
+        } details: {
+            EmptyView()
+        } badges: {
             StatusChip(label: label, style: status)
         }
         .padding(Spacing.md)

@@ -30,8 +30,9 @@ struct OtherWorkspaceView: View {
                     .accessibilityAddTraits(.isHeader)
                     .accessibilityIdentifier("otherWorkspace.title")
                 Text("otherWorkspace.message").font(Typography.body).foregroundStyle(Palette.ink)
-                InlineNotice(
-                    style: .info, title: "otherWorkspace.export.title", message: "otherWorkspace.export.message"
+                // An explanation of this gate (D125: a status line, no box).
+                StatusLine(
+                    title: Text("otherWorkspace.export.title"), text: Text("otherWorkspace.export.message"), icon: .info
                 )
                 if let message = viewModel.errorMessage {
                     ErrorNotice(message: message).accessibilityIdentifier("otherWorkspace.error")
@@ -43,15 +44,6 @@ struct OtherWorkspaceView: View {
         }
         .background(Palette.bg)
         .safeAreaInset(edge: .bottom) { actions }
-        .confirmationDialog(
-            Text("otherWorkspace.erase.confirmTitle"), isPresented: $viewModel.isConfirmingErase,
-            titleVisibility: .visible
-        ) {
-            Button(role: .destructive, action: viewModel.erase) { Text("otherWorkspace.erase.confirm") }
-                .accessibilityIdentifier("otherWorkspace.eraseConfirmButton")
-        } message: {
-            Text("otherWorkspace.erase.confirmMessage")
-        }
     }
 
     // MARK: - Parts
@@ -62,16 +54,19 @@ struct OtherWorkspaceView: View {
                 .buttonStyle(.belloPrimary)
                 .disabled(viewModel.isErasing)
                 .accessibilityIdentifier("otherWorkspace.signOutButton")
-            Button(action: viewModel.askToErase) {
-                if viewModel.isErasing {
-                    ProgressView().tint(Palette.coralText)
-                } else {
-                    Text("otherWorkspace.erase")
+            Button(role: .destructive, action: viewModel.askToErase) { Text("otherWorkspace.erase") }
+                .buttonStyle(.belloDestructive)
+                .buttonLoading(viewModel.isErasing)
+                .accessibilityIdentifier("otherWorkspace.eraseButton")
+                .anchoredConfirmation(
+                    Text("otherWorkspace.erase.confirmTitle"), isPresented: $viewModel.isConfirmingErase
+                ) {
+                    Button(role: .destructive, action: viewModel.erase) { Text("otherWorkspace.erase.confirm") }
+                        .accessibilityIdentifier("otherWorkspace.eraseConfirmButton")
+                    Button(role: .cancel) {} label: { Text("common.cancel") }
+                } message: {
+                    Text("otherWorkspace.erase.confirmMessage")
                 }
-            }
-            .buttonStyle(.belloTertiary)
-            .disabled(viewModel.isErasing)
-            .accessibilityIdentifier("otherWorkspace.eraseButton")
         }
         .padding(.horizontal, Spacing.gutter)
         .padding(.vertical, Spacing.md)

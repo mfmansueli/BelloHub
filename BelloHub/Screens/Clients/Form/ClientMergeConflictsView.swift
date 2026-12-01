@@ -16,9 +16,7 @@ struct ClientMergeConflictsView: View {
     var body: some View {
         Form {
             Section {
-                Text("clientMerge.conflicts.intro")
-                    .font(Typography.meta)
-                    .foregroundStyle(Palette.ink2)
+                ScreenIntro("clientMerge.conflicts.intro")
                     .listRowBackground(Color.clear)
                     .accessibilityIdentifier("clientMerge.conflicts.intro")
             }
@@ -56,9 +54,9 @@ struct ClientMergeConflictsView: View {
                 .disabled(viewModel.isMerging)
                 .accessibilityIdentifier("clientMerge.conflicts.mergeButton")
             } footer: {
-                Text("clientMerge.conflicts.footer")
-                    .font(Typography.meta)
-                    .foregroundStyle(Palette.ink2)
+                // Level 3 (D125): the merge cannot be undone, so a quiet footer was too easy to miss.
+                InlineNotice(style: .warning, title: "clientMerge.conflicts.footer")
+                    .padding(.top, Spacing.sm)
             }
         }
         .scrollContentBackground(.hidden)

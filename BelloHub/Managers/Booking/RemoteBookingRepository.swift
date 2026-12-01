@@ -81,6 +81,8 @@ struct RemoteBookingRepository: BookingRepository {
         case .slugTaken: .slugTaken
         case .invalidArgument: invalidIsSlug ? .slugInvalid : .rejected
         case .conflict: .conflict
+        // D132: a form link needs her booking page on the server first.
+        case .unexpected(code: "NOT_PUBLISHED"): .notPublishedYet
         case .notFound, .notConfigured, .payloadTooLarge, .unexpected: .rejected
         }
     }

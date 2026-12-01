@@ -123,12 +123,11 @@ final class DeviceCheckUITests: XCTestCase {
         app.tapButton(new)
         XCTAssertTrue(app.element("newAppointment.confirmButton").waitToExist(timeout: 10))
         keep(app, "05.4 New appointment")
-        let search = app.descendants(matching: .any)["newAppointment.client.searchField"]
-        if search.waitToExist(timeout: 3) {
-            search.tap()
-            search.typeText(name)
-        }
+        // Client and service are rows that push their lists (D108); the client list's search finds her.
+        app.tapButton("newAppointment.clientRow")
+        app.searchList(name)
         app.tapButton("newAppointment.client.0")
+        app.tapButton("newAppointment.serviceRow")
         if app.buttons["newAppointment.service.0"].waitToExist(timeout: 5) {
             app.tapButton("newAppointment.service.0")
         } else {

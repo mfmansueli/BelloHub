@@ -23,6 +23,8 @@ struct PhotoDetailSheet: View {
                         icon: .image, title: Text("recordHistory.photo.missing.title"),
                         message: Text("recordHistory.photo.missing.message")
                     )
+                    .accessibilityIdentifier("recordHistory.photo.missing")
+                    .centeredOnScreen()
                 }
             }
             .background(Palette.bg)
@@ -30,14 +32,13 @@ struct PhotoDetailSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button { dismiss() } label: { Text("common.close") }
+                    Button(role: .close) { dismiss() }
                         .accessibilityIdentifier("recordHistory.photo.closeButton")
                         .keyboardShortcut(.cancelAction)
                 }
             }
         }
         .presentationDetents([.large])
-        .presentationBackground(Palette.bg)
     }
 
     private func content(_ photo: Photo) -> some View {
@@ -50,11 +51,10 @@ struct PhotoDetailSheet: View {
                     .clipShape(RoundedRectangle(cornerRadius: Radius.card, style: .continuous))
                     .accessibilityElement(children: .ignore)
                     .accessibilityLabel(Text(photoLabel(photo)))
-                VStack(alignment: .leading, spacing: Spacing.xs) {
-                    Text(photo.kind.title).font(Typography.section).foregroundStyle(Palette.ink)
-                    Text(verbatim: formatters.dateTime(photo.takenAt)).font(Typography.meta)
-                        .foregroundStyle(Palette.ink2)
-                }
+                SectionHeader(
+                    title: Text(photo.kind.title), trailing: .note(Text(verbatim: formatters.dateTime(photo.takenAt))),
+                    placement: .inline
+                )
                 if let message = viewModel.actionErrorMessage {
                     ErrorNotice(
                         message: message, actionTitle: "recordHistory.error.dismiss",
@@ -76,22 +76,21 @@ struct PhotoDetailSheet: View {
 
     private func visibility(_ photo: Photo) -> some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            Picker(selection: Binding(
-                get: { photo.visibility }, set: { viewModel.setVisibility($0, of: photo) }
-            )) {
+            // The shared menu row (ROW-1): who sees the photo, under its title when both do not fit whole.
+            MenuRow(
+                title: "recordHistory.photo.visibility",
+                selection: Binding(get: { photo.visibility }, set: { viewModel.setVisibility($0, of: photo) }),
+                value: photo.visibility.title.resolved(in: locale), minHeight: Spacing.touchTarget
+            ) {
                 ForEach(viewModel.visibilityOptions(for: photo), id: \.self) { option in
                     Text(option.title).tag(option)
                 }
-            } label: {
-                Text("recordHistory.photo.visibility")
             }
-            .pickerStyle(.menu)
-            .tint(Palette.roseText)
-            .frame(minHeight: Spacing.touchTarget)
             .disabled(viewModel.isWorking)
             .accessibilityIdentifier("recordHistory.photo.visibility")
             if !viewModel.hasPhotoConsent {
-                InlineNotice(style: .info, title: "recordHistory.photo.noConsent")
+                // Level 1 (D125): it explains the option that is off.
+                StatusLine(text: Text("recordHistory.photo.noConsent"), icon: .lock)
                     .accessibilityIdentifier("recordHistory.photo.noConsent")
             }
         }

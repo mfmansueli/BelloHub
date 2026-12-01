@@ -32,7 +32,7 @@ struct RunningLateContentView: View {
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {
-                        Button { dismiss() } label: { Text("common.close") }
+                        Button(role: .close) { dismiss() }
                             .accessibilityIdentifier("runningLate.closeButton")
                             .keyboardShortcut(.cancelAction)
                     }
@@ -41,7 +41,6 @@ struct RunningLateContentView: View {
         .task { await viewModel.loadAsync() }
         .agendaSheet(item: $sheet)
         .presentationDetents([.large])
-        .presentationBackground(Palette.bg)
     }
 
     // MARK: - States
@@ -63,10 +62,11 @@ struct RunningLateContentView: View {
     private var form: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.lg) {
-                Text("runningLate.subtitle").font(Typography.body).foregroundStyle(Palette.ink2)
+                ScreenIntro("runningLate.subtitle")
                 delay
                 if viewModel.showsLongWaitHint {
-                    InlineNotice(style: .warning, title: "runningLate.longWait")
+                    // Level 1 (D125): advice; nothing is blocked.
+                    StatusLine(text: Text("runningLate.longWait"), icon: .clock)
                         .accessibilityIdentifier("runningLate.longWait")
                 }
                 recipients
@@ -111,21 +111,17 @@ struct RunningLateContentView: View {
     private func row(_ recipient: RunningLateViewModel.Recipient) -> some View {
         let formatters = viewModel.business.formatters(displayLocale: locale)
         let isOpened = viewModel.opened.contains(recipient.id)
-        return HStack(spacing: Spacing.row) {
-            Avatar(name: recipient.client.name, id: recipient.client.id.uuidString, size: 44)
-            VStack(alignment: .leading, spacing: Spacing.xxs) {
-                Text(verbatim: recipient.client.name).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                Text(
-                    spoken: "\(formatters.time(recipient.appointment.startsAt)) · " + recipient.appointment.serviceName,
-                    locale: locale
-                )
-                    .font(Typography.meta).foregroundStyle(Palette.ink2)
-            }
-            Spacer(minLength: Spacing.sm)
-            VStack(alignment: .trailing, spacing: 0) {
-                tellButton(recipient, isOpened: isOpened)
-                if viewModel.showsLongWaitHint { rescheduleButton(recipient) }
-            }
+        // Tell and Reschedule under the name, never in a column beside it (ROW-1).
+        return ListRowContent(title: Text(verbatim: recipient.client.name)) {
+            PhotoAvatar(name: recipient.client.name, ownerID: recipient.client.id, size: 44)
+        } details: {
+            Text(
+                spoken: "\(formatters.time(recipient.appointment.startsAt)) · " + recipient.appointment.serviceName,
+                locale: locale
+            )
+        } badges: {
+            tellButton(recipient, isOpened: isOpened)
+            if viewModel.showsLongWaitHint { rescheduleButton(recipient) }
         }
         .padding(.horizontal, Spacing.md)
         .padding(.vertical, Spacing.sm)
@@ -133,23 +129,18 @@ struct RunningLateContentView: View {
         .accessibilityIdentifier("runningLate.row.\(recipient.id.uuidString)")
     }
 
-    /// The 44 pt frame and its shape sit inside the label: on the button itself they only grew the layout, and the
-    /// link answered in its 19 pt line (F1-03).
+    /// The link level gives the 44 pt target (F1-03). Once opened, the words turn sage with a check: that color is the
+    /// state, not a hand-made link look.
     private func tellButton(_ recipient: RunningLateViewModel.Recipient, isOpened: Bool) -> some View {
         Button { viewModel.tell(recipient) } label: {
-            Group {
-                if isOpened {
-                    Label { Text("runningLate.opened") } icon: { Image(icon: .check) }
-                } else {
-                    Text("runningLate.tell")
-                }
+            if isOpened {
+                Label { Text("runningLate.opened") } icon: { Image(icon: .check) }
+                    .foregroundStyle(Palette.sageText)
+            } else {
+                Text("runningLate.tell")
             }
-            .padding(.horizontal, Spacing.sm)
-            .frame(minWidth: Spacing.touchTarget, minHeight: Spacing.touchTarget)
-            .contentShape(Rectangle())
         }
-        .font(Typography.metaStrong)
-        .foregroundStyle(isOpened ? Palette.sageText : Palette.roseText)
+        .buttonStyle(.belloLink)
         .disabled(viewModel.isWorking)
         .accessibilityIdentifier("runningLate.tell.\(recipient.id.uuidString)")
     }
@@ -159,12 +150,8 @@ struct RunningLateContentView: View {
     private func rescheduleButton(_ recipient: RunningLateViewModel.Recipient) -> some View {
         Button { sheet = .reschedule(appointmentID: recipient.appointment.id) } label: {
             Text("runningLate.reschedule")
-                .padding(.horizontal, Spacing.sm)
-                .frame(minWidth: Spacing.touchTarget, minHeight: Spacing.touchTarget)
-                .contentShape(Rectangle())
         }
-        .font(Typography.metaStrong)
-        .foregroundStyle(Palette.ink2)
+        .buttonStyle(.belloLink)
         .disabled(viewModel.isWorking)
         .accessibilityIdentifier("runningLate.reschedule.\(recipient.id.uuidString)")
     }

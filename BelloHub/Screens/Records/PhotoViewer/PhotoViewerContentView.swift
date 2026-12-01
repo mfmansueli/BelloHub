@@ -31,7 +31,7 @@ struct PhotoViewerContentView: View {
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {
-                        Button { dismiss() } label: { Text("common.close") }
+                        Button(role: .close) { dismiss() }
                             .accessibilityIdentifier("photoViewer.closeButton")
                             .keyboardShortcut(.cancelAction)
                     }
@@ -46,7 +46,7 @@ struct PhotoViewerContentView: View {
                 }
         }
         .task { await viewModel.loadAsync() }
-        .sheet(isPresented: sharingBinding, onDismiss: viewModel.shareFinished) {
+        .systemSheet(isPresented: sharingBinding, onDismiss: viewModel.shareFinished) {
             if let file = viewModel.sharing {
                 ActivityShareSheet(url: file.url, excluded: [.saveToCameraRoll]) { _ in viewModel.shareFinished() }
                     .presentationDetents([.medium, .large])
@@ -80,6 +80,7 @@ struct PhotoViewerContentView: View {
                 message: Text("recordHistory.photo.missing.message")
             )
             .accessibilityIdentifier("photoViewer.empty")
+            .centeredOnScreen()
         case .failed:
             RecordStateView(
                 prefix: "photoViewer", isMissing: false,
@@ -108,11 +109,11 @@ struct PhotoViewerContentView: View {
 
     private func details(_ photo: Photo) -> some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            HStack(alignment: .firstTextBaseline) {
-                Text(photo.kind.title).font(Typography.section).foregroundStyle(Palette.ink)
-                Spacer(minLength: Spacing.sm)
-                Text(verbatim: formatters.dateTime(photo.takenAt)).font(Typography.meta).foregroundStyle(Palette.ink2)
-            }
+            SectionHeader(
+                title: Text(photo.kind.title), trailing: .note(Text(verbatim: formatters.dateTime(photo.takenAt))),
+                placement: .inline
+            )
+            .frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityElement(children: .combine)
             .accessibilityIdentifier("photoViewer.details")
             if let message = viewModel.errorMessage {
@@ -121,22 +122,21 @@ struct PhotoViewerContentView: View {
                 )
                     .accessibilityIdentifier("photoViewer.errorNotice")
             }
-            Picker(selection: Binding(
-                get: { photo.visibility }, set: { viewModel.setVisibility($0, of: photo) }
-            )) {
+            // The shared menu row (ROW-1).
+            MenuRow(
+                title: "recordHistory.photo.visibility",
+                selection: Binding(get: { photo.visibility }, set: { viewModel.setVisibility($0, of: photo) }),
+                value: photo.visibility.title.resolved(in: locale), minHeight: Spacing.touchTarget
+            ) {
                 ForEach(viewModel.visibilityOptions(for: photo), id: \.self) { option in
                     Text(option.title).tag(option)
                 }
-            } label: {
-                Text("recordHistory.photo.visibility")
             }
-            .pickerStyle(.menu)
-            .tint(Palette.roseText)
-            .frame(minHeight: Spacing.touchTarget)
             .disabled(viewModel.isWorking)
             .accessibilityIdentifier("photoViewer.visibility")
             if !viewModel.hasPhotoConsent {
-                InlineNotice(style: .info, title: "recordHistory.photo.noConsent")
+                // Level 1 (D125): it explains the option that is off.
+                StatusLine(text: Text("recordHistory.photo.noConsent"), icon: .lock)
                     .accessibilityIdentifier("photoViewer.noConsent")
             } else if !viewModel.canShare(photo) {
                 FooterNote(text: "photoViewer.share.needsVisibility", icon: .lock)

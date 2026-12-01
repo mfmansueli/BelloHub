@@ -5,13 +5,13 @@
 
 import SwiftUI
 
-/// The body of 6.4: a native `List`; tap a product to change it, swipe to delete. Products stay in her records only:
+/// The body of 6.4: a native `List`; tap a product to change it, swipe to delete (asked first, `productDeletionDialog`,
+/// the same words as the sheet and the visit form's list). Products stay in her records only:
 /// sharing them with clients is hidden in v1 (D62-5).
 struct ProductsContentView: View {
     @State private var viewModel: ProductsViewModel
     @State private var editor: ProductEditorMode?
     @State private var pendingDeletion: Product?
-    @Environment(\.locale) private var locale
 
     init(repository: (any CatalogRepository)?, toasts: ToastService? = nil) {
         _viewModel = State(initialValue: ProductsViewModel(repository: repository, toasts: toasts))
@@ -21,7 +21,7 @@ struct ProductsContentView: View {
         content
             .background(Palette.bg)
             .navigationTitle(Text("products.title"))
-            .navigationBarTitleDisplayMode(.large)
+            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {
                     Button { editor = .add } label: { Image(icon: .plus) }
@@ -32,20 +32,12 @@ struct ProductsContentView: View {
                 }
             }
             .task { await viewModel.loadAsync() }
-            .sheet(item: $editor) { mode in
+            .belloSheet(item: $editor) { mode in
                 ProductEditorSheet(mode: mode, viewModel: viewModel)
             }
-            .deletionDialog(
-                $pendingDeletion,
-                title: { product in
-                    Text(spoken: LocalizedStringResource(
-                        "products.delete.title", defaultValue: "Delete “\(product.name)”?"
-                    ), locale: locale)
-                },
-                message: { _ in Text("products.delete.message") },
-                confirm: DeletionConfirm(title: "products.delete.confirm", identifier: "products.deleteConfirmButton"),
-                onConfirm: { product in Task { await viewModel.delete(product) } }
-            )
+            .productDeletionDialog($pendingDeletion, anchor: .row) { product in
+                Task { await viewModel.delete(product) }
+            }
     }
 
     // MARK: - States
@@ -55,10 +47,10 @@ struct ProductsContentView: View {
         if viewModel.showsEmptyState {
             EmptyState(
                 icon: .box, title: "products.empty.title", message: "products.empty.message",
-                actionTitle: "products.new", action: { editor = .add }
+                actions: [.primary(Text("products.new"), id: "products.empty.addButton") { editor = .add }]
             )
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
             .accessibilityIdentifier("products.empty")
+            .centeredOnScreen()
         } else {
             list
         }
@@ -67,8 +59,7 @@ struct ProductsContentView: View {
     private var list: some View {
         List {
             Section {
-                Text("products.subtitle")
-                    .font(Typography.body).foregroundStyle(Palette.ink2)
+                ScreenIntro("products.subtitle")
                     .listRowBackground(Color.clear)
                     .listRowSeparator(.hidden)
                     .listRowInsets(EdgeInsets(top: 0, leading: Spacing.sm, bottom: Spacing.sm, trailing: Spacing.sm))
@@ -83,18 +74,18 @@ struct ProductsContentView: View {
 
     @ViewBuilder
     private var notices: some View {
-        if let message = viewModel.errorMessage {
-            Section {
-                ErrorNotice(message: message, actionTitle: "products.retry", action: viewModel.load)
-                    .accessibilityIdentifier("products.error")
-                    .listRowBackground(Color.clear)
-                    .listRowInsets(EdgeInsets())
-            }
-        }
+        // One slot (D125): a change that did not save first; a list that could not be read waits for it.
         if let message = viewModel.saveErrorMessage {
             Section {
                 ErrorNotice(message: message, actionTitle: "products.dismiss", action: viewModel.dismissSaveError)
                     .accessibilityIdentifier("products.saveError")
+                    .listRowBackground(Color.clear)
+                    .listRowInsets(EdgeInsets())
+            }
+        } else if let message = viewModel.errorMessage {
+            Section {
+                ErrorNotice(message: message, actionTitle: "products.retry", action: viewModel.load)
+                    .accessibilityIdentifier("products.error")
                     .listRowBackground(Color.clear)
                     .listRowInsets(EdgeInsets())
             }
@@ -108,19 +99,22 @@ struct ProductsContentView: View {
             }
             ForEach(viewModel.products) { product in
                 ProductRow(product: product, onEdit: { editor = .edit(product) })
+                .confirmationRow(product.id)
                 .listRowBackground(Palette.surface)
                 .listRowInsets(EdgeInsets(top: 0, leading: Spacing.md, bottom: 0, trailing: Spacing.md))
                 .swipeActions(edge: .trailing, allowsFullSwipe: false) { deleteAction(product) }
                 // The swipe's twin in the long-press menu: no swipe needed (AX-M).
-                .contextMenu { deleteAction(product) }
+                .contextMenu { deleteAction(product, place: .menu) }
             }
             if viewModel.hasLoaded { newRow }
         }
     }
 
-    private func deleteAction(_ product: Product) -> some View {
-        Button(role: .destructive) { pendingDeletion = product } label: { Text("products.delete.action") }
-            .accessibilityIdentifier("products.deleteAction.\(product.id.uuidString)")
+    private func deleteAction(_ product: Product, place: SwipeDeleteButton.Place = .swipe) -> some View {
+        SwipeDeleteButton(
+            title: Text("products.delete.action"), place: place,
+            identifier: "products.deleteAction.\(product.id.uuidString)"
+        ) { pendingDeletion = product }
     }
 
     private var newRow: some View {

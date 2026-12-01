@@ -17,23 +17,53 @@ struct ToggleRow: View {
     var spokenTitle: String?
     /// The same for the line under it (the patch-test hours on the service form, AUD-2).
     var spokenSubtitle: String?
+    /// A sage tile before the words, as in a settings list (the booking page switch, the Apple Calendar switch). Hidden
+    /// at the accessibility sizes, where the words need the width more than a decoration does.
+    var icon: Icon?
+    /// False when the row sits in a card or a stack that already pads its content, so the words line up with what is
+    /// above and under them instead of starting a second inset in.
+    var insetsContent = true
+
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
-        Toggle(isOn: $isOn) {
-            VStack(alignment: .leading, spacing: Spacing.xxs) {
-                titleText
-                    .font(isOn ? Typography.bodyStrong : Typography.body)
-                    .foregroundStyle(Palette.ink)
-                if let subtitle {
-                    subtitleText(subtitle).font(Typography.meta).foregroundStyle(Palette.ink2)
-                }
-            }
-        }
-        .tint(Palette.sage)
-        .padding(.horizontal, Spacing.md)
+        arranged
+            .tint(Palette.sage)
+        .padding(.horizontal, insetsContent ? Spacing.md : 0)
         .padding(.vertical, Spacing.sm)
         .frame(minHeight: 52)
         .accessibilityIdentifier(identifier ?? "")
+    }
+
+    /// At the accessibility sizes the switch goes under the words, so a long title never breaks inside a word beside
+    /// it (D139m); the switch keeps the words as its label for VoiceOver.
+    @ViewBuilder
+    private var arranged: some View {
+        if dynamicTypeSize.isAccessibilitySize {
+            VStack(alignment: .leading, spacing: Spacing.sm) {
+                words.accessibilityHidden(true)
+                Toggle(isOn: $isOn) { words }.labelsHidden()
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        } else {
+            Toggle(isOn: $isOn) {
+                HStack(spacing: Spacing.row) {
+                    if let icon { IconTile(icon: icon, tint: .sage).accessibilityHidden(true) }
+                    words
+                }
+            }
+        }
+    }
+
+    private var words: some View {
+        VStack(alignment: .leading, spacing: Spacing.xxs) {
+            titleText
+                .font(isOn ? Typography.bodyStrong : Typography.body)
+                .foregroundStyle(Palette.ink)
+            if let subtitle {
+                subtitleText(subtitle).font(Typography.meta).foregroundStyle(Palette.ink2)
+            }
+        }
     }
 
     private var titleText: Text {

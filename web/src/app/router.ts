@@ -27,11 +27,13 @@ export type Route =
   | { readonly kind: 'notFound' }
   | { readonly kind: 'slug'; readonly slug: string; readonly step: SlugStep }
   | { readonly kind: 'manage'; readonly token: string; readonly step: TokenStep }
-  | { readonly kind: 'portal'; readonly token: string; readonly step: 'home' | 'rebook' };
+  | { readonly kind: 'portal'; readonly token: string; readonly step: 'home' | 'rebook' }
+  /** FORMS-B: one form link per client and form version (`/f/{token}`), with no visit behind it. */
+  | { readonly kind: 'formLink'; readonly token: string };
 
 /** Words a professional can never claim as a slug, because they are routes or look official (docs/10 section 2). */
 export const RESERVED_SLUGS: ReadonlySet<string> = new Set([
-  'm', 'p', 'api', 'admin', 'app', 'www', 'privacy', 'terms', 'help', 'support', 'status', 'login', 'signin', 'signup',
+  'm', 'p', 'f', 'api', 'admin', 'app', 'www', 'privacy', 'terms', 'help', 'support', 'status', 'login', 'signin', 'signup',
   'assets', 'fonts', 'static', 'public', 'bello', 'bellohub', 'hub', 'mail', 'email', 'blog', 'docs', 'security', 'about',
   'contact', 'legal', 'cookies', 'sitemap', 'robots', 'favicon', 'index', 'manifest', 'well-known', 'accessibility',
   'impressum',
@@ -108,6 +110,9 @@ export function parseRoute(pathname: string): Route {
     if (third === undefined) return { kind: 'portal', token: second, step: 'home' };
     return third === 'rebook' && segments.length === 3 ? { kind: 'portal', token: second, step: 'rebook' } : { kind: 'notFound' };
   }
+  if (first === 'f') {
+    return second !== undefined && isValidToken(second) && segments.length === 2 ? { kind: 'formLink', token: second } : { kind: 'notFound' };
+  }
   const slug = first.toLowerCase();
   if (!isValidSlug(slug)) return { kind: 'notFound' };
   if (second === undefined) return { kind: 'slug', slug, step: 'home' };
@@ -139,6 +144,8 @@ export function routePath(route: Route): string {
     }
     case 'portal':
       return route.step === 'home' ? `/p/${route.token}` : `/p/${route.token}/rebook`;
+    case 'formLink':
+      return `/f/${route.token}`;
   }
 }
 

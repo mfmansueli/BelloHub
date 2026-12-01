@@ -36,6 +36,14 @@ extension XCUIElement {
         Self.poll(timeout: timeout) { exists && isHittable }
     }
 
+    /// Waits until the element exists and is enabled: a Save button stays disabled while what it saves is still being
+    /// checked (the booking link's availability), and a tap on it then does nothing.
+    @MainActor
+    @discardableResult
+    func waitToBeEnabled(timeout: TimeInterval) -> Bool {
+        Self.poll(timeout: timeout) { exists && isEnabled }
+    }
+
     /// Checks `condition` now and then every `pollInterval` until it holds or `timeout` has passed, letting the run
     /// loop turn in between (no `sleep`: the test's own run loop keeps serving XCTest).
     @MainActor

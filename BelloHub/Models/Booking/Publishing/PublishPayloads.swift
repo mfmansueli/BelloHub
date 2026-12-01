@@ -10,8 +10,9 @@ import Foundation
 /// publisher
 /// knows a change would publish nothing new. This type is the one owner of what leaves the phone about her page.
 ///
-/// What it never includes: a client, a note, a reason for a block, a private note, or an appointment that came from the
-/// link (the server already holds those, and counting them twice would double-block a time).
+/// What it never includes: a client, a note, a reason for a block, a private note, a client's photo, or an appointment
+/// that came from the link (the server already holds those, and counting them twice would double-block a time). The
+/// only photo is her own, when she chose to show it (`PagePhoto`, D109).
 enum PublishPayloads {
     static let nameLimit = 80
     static let busyLimit = 600
@@ -68,6 +69,9 @@ enum PublishPayloads {
         }
 
         let formatters = Formatters(locale: business.locale, timeZone: timeZone, currencyCode: profile.currencyCode)
+        // Sent since HOME-1's server took the three fields (deployed 2026-11-29): `publishProfile` refuses
+        // unknown keys, so an app that sent them before that deploy would have had its whole page refused.
+        let visit = visitFields(inputs.setup)
         return PublishProfileRequest(profile: .init(
             displayName: clip(profile.displayName),
             businessName: profile.businessName.isEmpty ? nil : clip(profile.businessName),
@@ -83,25 +87,16 @@ enum PublishPayloads {
             rulesText: rules,
             inboxKey: inputs.inboxKey,
             intake: inputs.healthForm.flatMap { intake($0, locales: locales) },
-            location: inputs.setup.location.flatMap(location),
+            // Home visits only: her saved address stays on the phone (she may go back to her place), not on the page.
+            location: inputs.setup.resolvedWorkplaceMode.hasPlace ? inputs.setup.location.flatMap(location) : nil,
             whatsappE164: ClientWhatsApp.published(
                 stored: inputs.setup.clientWhatsAppE164, signInPhone: inputs.signInPhoneE164
-            )
+            ),
+            photo: PagePhoto.published(inputs.ownPhotoJPEG, showsPhoto: page.showsPhoto),
+            visitMode: visit.visitMode,
+            serviceArea: visit.serviceArea,
+            city: visit.city
         ))
-    }
-
-    /// Her address for the server, only when it is complete and short enough to be accepted; anything else publishes no
-    /// address rather than a refused page.
-    static func location(_ location: BusinessLocation) -> PublishProfileRequest.Location? {
-        guard BusinessLocationFormat.isComplete(location), !BusinessLocationFormat.tooLong(location),
-              let apple = BusinessLocationFormat.appleMapsURL(location),
-              let google = BusinessLocationFormat.googleMapsURL(location) else { return nil }
-        let directions = BusinessLocationFormat.clean(location.directions)
-        return PublishProfileRequest.Location(
-            lines: BusinessLocationFormat.lines(location), directions: directions.isEmpty ? nil : directions,
-            maps: .init(apple: apple.absoluteString, google: google.absoluteString),
-            visibility: location.visibility.wireValue
-        )
     }
 
     /// The business language first, then the others she offers, each once, at most six, only ones the product speaks.

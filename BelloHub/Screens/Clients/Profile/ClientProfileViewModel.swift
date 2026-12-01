@@ -16,14 +16,24 @@ final class ClientProfileViewModel {
     private(set) var snapshot: ClientProfileSnapshot?
     /// Her visits, pending records and bookings that did not happen, newest first.
     private(set) var timeline: ClientTimeline = .empty
+    /// "Suggested return by …" under the record's buttons (D142c); nil without a visit or a return interval.
+    private(set) var suggestedReturn: Date?
     /// The part of the record on screen; History opens first.
     var section: ClientRecordSection = .history
+    /// The History chip she chose (D128).
+    var timelineFilter: RecordTimelineFilter = .all
+    /// She came from "Para ver" with several new things: History shows them first until she picks a chip.
+    private(set) var showsNewFirst = false
     private(set) var isLoading = true
     /// She was merged into another profile or deleted while this screen was open.
     private(set) var isMissing = false
     private(set) var errorMessage: String?
     /// The phone could not place the call (an iPhone without a SIM, the simulator): the screen says so.
     private(set) var callFailed = false
+    /// Her answer to a client field could not be kept: the screen says so.
+    private(set) var fieldSaveFailed = false
+    /// The answers this client sent to her own forms, newest first (FORMS-C).
+    private(set) var formResponses: [FormResponse] = []
 
     private let vault: VaultService
     private let profile: ProfileService
@@ -108,6 +118,83 @@ final class ClientProfileViewModel {
         return data
     }
 
+    // MARK: - History (D128)
+
+    /// The check-ins about this client still waiting in Alerts (sure matches only).
+    func waitingCheckins(in messages: [MailboxMessage]) -> [MailboxMessage] {
+        messages.filter { message in
+            guard message.match?.clientID == clientID, case .checkin = message.content else { return false }
+            return true
+        }
+    }
+
+    /// What arrived and she has not looked at yet, newest first ("Para ver").
+    func news(messages: [MailboxMessage], imports: [HealthFormImport]) -> [ClientNewsItem] {
+        ClientNews.items(
+            clientID: clientID, messages: messages, imports: imports, answers: ClientFormAnswers.news(formResponses)
+        )
+    }
+
+    /// The single History: every line, from the vault and from what is waiting in the mailbox.
+    func timelineItems(
+        messages: [MailboxMessage], imports: [HealthFormImport], answers: [ClientFormAnswerLine] = [],
+        links: [ClientFormLinkStatus] = []
+    ) -> [RecordTimelineItem] {
+        let own = imports.filter { $0.clientID == clientID }
+        return RecordTimelineBuilder.items(.init(
+            timeline: timeline, checkins: snapshot?.checkins ?? [], waitingCheckins: waitingCheckins(in: messages),
+            forms: snapshot?.forms ?? [], newFormIDs: Set(own.map(\.formID)),
+            formArrivals: Dictionary(own.map { ($0.formID, $0.at) }, uniquingKeysWith: { first, _ in first }),
+            answers: answers, newAnswerIDs: newAnswerIDs, links: links
+        ))
+    }    /// Her client fields on this record ("O que lembrar"), with this client's answers.
+    var fieldRows: [ClientFieldRows.Row] {
+        guard let client = snapshot?.client else { return [] }
+        return ClientFieldRows.rows(client: client, template: profile.template, professions: professions)
+    }
+
+    /// Her marked client fields with an answer, for "Importante saber".
+    var importantFields: [(label: String, entry: RecordFieldEntry)] {
+        guard let client = snapshot?.client else { return [] }
+        return ClientFieldRows.important(client: client, template: profile.template, professions: professions)
+    }
+
+    /// "Para ver" with several things: History, every line, the new ones first.
+    func showNewFirst() {
+        section = .history
+        timelineFilter = .all
+        showsNewFirst = true
+    }
+
+    /// She picked a chip herself: the usual order again.
+    func chooseFilter(_ filter: RecordTimelineFilter) {
+        timelineFilter = filter
+        showsNewFirst = false
+    }
+
+    /// Keeps her answer to one of her client fields on the client, in the vault (an empty answer removes it).
+    func saveField(_ entry: RecordFieldEntry) {
+        Task { await saveFieldAsync(entry) }
+    }
+
+    func saveFieldAsync(_ entry: RecordFieldEntry) async {
+        guard let repository = vault.repository, var client = snapshot?.client else { return }
+        client.fieldEntries = ClientFieldRows.updating(client.fieldEntries, with: entry)
+        do {
+            _ = try await repository.save(client)
+            fieldSaveFailed = false
+        } catch {
+            fieldSaveFailed = true
+        }
+        await reload()
+    }
+
+    func dismissFieldSaveFailure() {
+        fieldSaveFailed = false
+    }
+
+    private var professions: [ProfessionID] { profile.profile?.professions ?? [] }
+
     // MARK: - Listening
 
     /// Starts watching the vault. Safe to call again: a running watch is kept.
@@ -135,6 +222,8 @@ final class ClientProfileViewModel {
         listeners.cancelAll()
         snapshot = nil
         timeline = .empty
+        formResponses = []
+        showsNewFirst = false
         thumbnails = [:]
         fullImages = PhotoMemoryCache()
         isLoading = true
@@ -207,6 +296,9 @@ final class ClientProfileViewModel {
             )
             let moment = now()
             snapshot = ClientProfileBuilder.make(input, now: moment, calendar: calendar)
+            suggestedReturn = await returnDate(repository, appointments: appointments, marks: input.marks)
+            // A failure to read her forms' answers must not blank the record: it shows the rest.
+            formResponses = (try? await repository.formResponses(for: clientID)) ?? formResponses
             timeline = ClientTimelineBuilder.make(
                 try await timelineInput(repository, records: records, appointments: appointments), now: moment,
                 list: formatters.list
@@ -248,5 +340,18 @@ final class ClientProfileViewModel {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = profile.profile.flatMap { TimeZone(identifier: $0.timeZoneID) } ?? .current
         return calendar
+    }
+}
+
+extension ClientProfileViewModel {
+    /// "Suggested return by …" (D142c). Without her services the line still follows the "Come back in" she chose on
+    /// the visit.
+    private func returnDate(
+        _ repository: any ClientRecordRepository, appointments: [Appointment], marks: [RecordMark]
+    ) async -> Date? {
+        FollowUpPlanner.suggestedReturn(
+            appointments: appointments, marks: marks, services: (try? await repository.services()) ?? [],
+            calendar: calendar
+        )
     }
 }

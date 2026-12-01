@@ -36,7 +36,7 @@ struct ShareLinkScreen: View {
             }
             .background(Palette.bg)
             .navigationTitle(Text("shareLink.title"))
-            .navigationBarTitleDisplayMode(.large)
+            .navigationBarTitleDisplayMode(.inline)
         } else {
             ProgressView()
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -51,7 +51,7 @@ struct ShareLinkScreen: View {
         String(interface: LocalizedStringResource(
             "bookingSetup.error.load",
             defaultValue: """
-            We could not read your booking settings. Check that your iPhone is unlocked and try again.
+            Couldn't open your booking settings. Unlock your iPhone and try again.
             """
         ))
     }

@@ -14,7 +14,6 @@ struct ServicesStepView: View {
     @State private var showsCustomService = false
     @State private var priceText = ""
     @Environment(\.locale) private var locale
-    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         OnboardingStepLayout(
@@ -25,12 +24,14 @@ struct ServicesStepView: View {
                 if let first = viewModel.firstService { firstServiceCard(first) }
                 customServices
                 if !viewModel.otherServices.isEmpty { extras }
-                Button { showsCustomService = true } label: { Text("onb.services.addCustom") }
-                    .buttonStyle(.belloSecondary)
-                    .accessibilityIdentifier("onboarding.services.addCustomButton")
+                Button { showsCustomService = true } label: {
+                    Label { Text("onb.services.addOwn") } icon: { Image(icon: .plus) }
+                }
+                .buttonStyle(.belloSecondary)
+                .accessibilityIdentifier("onboarding.services.addCustomButton")
             }
         }
-        .sheet(isPresented: $showsCustomService) {
+        .belloSheet(isPresented: $showsCustomService) {
             CustomServiceSheet(currencyCode: viewModel.draft.currencyCode) { viewModel.addCustomService($0) }
         }
         .onAppear(perform: showStoredPrice)
@@ -63,34 +64,18 @@ struct ServicesStepView: View {
             }
             .padding(.horizontal, Spacing.md)
             .accessibilityIdentifier("onboarding.services.durationMenu")
-            row("onb.firstService.price") {
-                TextField(text: $priceText, prompt: Text(verbatim: formatters.money(0)).foregroundStyle(Palette.ink2)) {
-                    Text("onb.firstService.price")
-                }
-                .keyboardType(.decimalPad)
-                .foregroundStyle(parsedPrice.isInvalid ? Palette.coralText : Palette.ink)
+            // "Optional", not "R$ 0,00": a zero price read as free (D115).
+            LabeledFieldRow(label: "onb.firstService.priceLabel") {
+                PriceField(
+                    text: $priceText, label: "onb.firstService.price", prompt: "onb.firstService.pricePrompt",
+                    isInvalid: parsedPrice.isInvalid
+                )
                 .onChange(of: priceText) { viewModel.setPrice(parsedPrice.amount, of: service) }
                 .accessibilityIdentifier("onboarding.services.priceField")
             }
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("onboarding.services.firstCard")
-    }
-
-    /// Label beside the value; above it at the accessibility sizes, where a side label would squeeze the value.
-    private func row<Field: View>(_ label: LocalizedStringKey, @ViewBuilder field: () -> Field) -> some View {
-        let layout = typeSize.isAccessibilitySize
-            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Spacing.xs))
-            : AnyLayout(HStackLayout(spacing: Spacing.md))
-        return layout {
-            Text(label).font(Typography.body).foregroundStyle(Palette.ink2)
-                .frame(minWidth: typeSize.isAccessibilitySize ? nil : 96, alignment: .leading)
-            field().font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                .frame(maxWidth: .infinity, alignment: typeSize.isAccessibilitySize ? .leading : .trailing)
-        }
-        .padding(.horizontal, Spacing.md)
-        .padding(.vertical, Spacing.xs)
-        .frame(minHeight: 56)
     }
 
     // MARK: - Her own and the extras
@@ -111,8 +96,9 @@ struct ServicesStepView: View {
             Text("onb.firstService.more").font(Typography.metaStrong).foregroundStyle(Palette.ink2)
                 .accessibilityAddTraits(.isHeader)
             ForEach(viewModel.otherServices) { service in
+                // The duration at the card's end: digits, short in every language (ROW-1).
                 ChoiceCard(
-                    title: service.name, subtitle: formatters.minutes(service.minutes),
+                    title: service.name, detail: formatters.minutes(service.minutes),
                     isSelected: viewModel.isServiceSelected(service.key),
                     identifier: "onboarding.services.choice.\(service.key)"
                 ) { viewModel.toggleService(service.key) }

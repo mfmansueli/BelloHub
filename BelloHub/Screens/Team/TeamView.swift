@@ -28,11 +28,10 @@ struct TeamView: View {
     var body: some View {
         ScrollView {
             StaggeredStack(spacing: Spacing.lg) {
-                Text("team.subtitle").font(Typography.body).foregroundStyle(Palette.ink2)
-                InlineNotice(style: .info, title: "team.later.title", message: "team.later.message")
+                // Explains the screen (D125: a status line, no box).
+                StatusLine(title: Text("team.later.title"), text: Text("team.later.message"), icon: .info)
                     .accessibilityIdentifier("team.later")
                 plansSection
-                FooterNote(text: "team.footer", icon: .info)
             }
             .padding(.horizontal, Spacing.gutter)
             .padding(.top, Spacing.sm)
@@ -40,25 +39,17 @@ struct TeamView: View {
         }
         .background(Palette.bg)
         .navigationTitle(Text("team.title"))
-        .navigationBarTitleDisplayMode(.large)
+        .navigationBarTitleDisplayMode(.inline)
     }
 
     private var plansSection: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text("team.section.plans")
-                .font(Typography.section).foregroundStyle(Palette.ink)
-                .accessibilityAddTraits(.isHeader)
+            SectionHeader("team.section.plans", placement: .inline)
                 .padding(.bottom, Spacing.row)
             ListCard(dividerInset: 72) {
                 ForEach(Self.plans) { plan in
                     HStack(spacing: Spacing.row) {
-                        Image(icon: plan.icon)
-                            .foregroundStyle(Palette.roseDeepText)
-                            .frame(width: Spacing.touchTarget, height: Spacing.touchTarget)
-                            .background(
-                                Palette.roseWash, in: RoundedRectangle(cornerRadius: Radius.control, style: .continuous)
-                            )
-                            .accessibilityHidden(true)
+                        IconTile(icon: plan.icon, tint: .rose)
                         VStack(alignment: .leading, spacing: Spacing.xxs) {
                             Text(plan.title).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
                             Text(plan.subtitle).font(Typography.meta).foregroundStyle(Palette.ink2)

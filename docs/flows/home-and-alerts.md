@@ -21,16 +21,17 @@ HOME-INBOX-17 the Alerts tab badge (4abd555; mailbox items not counted, HOME-03)
 ### 2.1 Home  (Home/)
 Reached from: the Home tab (the app opens here); the follow-up notifications (they open 2.7 on the Home stack).
 Purpose: today at a glance, and the one thing to do next.
-Next step shown: the next visit card (Before you start / Open / Running late); while her page is not online the "Put my page online" card; once live, a clear day shows nothing - 🟡 (HOME-01: 🔧 dddcdb95 did the offline card; left: "Share your link" on a clear day)
+Next step shown: the next visit card (Open / Running late; D127); while her page is not online the "Put my page online" card; once live, a clear day shows nothing - 🟡 (HOME-01: 🔧 dddcdb95 did the offline card; left: "Share your link" on a clear day)
 Taps from Home: 0.
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| New appointment | 3.1 (`HomeContentView.swift:72`) | yes | ✅ | daily-work.md 3.1 |
-| Register visit | client picker → visit form (`:78`) | yes | 🔧 49baca1 | The hero glow no longer takes the taps |
-| Avatar | Quick access sheet: profile, booking-link card (Copy, Share, Go online, Choose an address), 8 settings rows, Lock now, All settings | yes | ✅ | While the page is not live, the Home card "Put my page online" leads there too (HOME-01, dddcdb95) |
-| Sync banner | what has not reached the server | informs | 🔧 4abd555 | |
-| Time-zone notice | use the phone zone / keep / Language and region | yes | ✅ | 🔧 a13554ed: Language and region opens on the More stack, one Back path (HOME-09) |
-| Next visit card | Before you start / Appointment / Running late | yes | ✅ | daily-work.md 3.2 |
+| New appointment | 3.1 (`HomeContentView` `shortcuts`) | yes | 🔧 HOME-3 | daily-work.md 3.1; the full-width primary under the next visit, Register visit under it (D123; tiles dropped) |
+| Register visit | client picker → visit form (`shortcuts`) | yes | 🔧 HOME-3 | The hero glow no longer takes the taps (49baca1); the full-width secondary under New appointment (D123) |
+| New clients waiting card (D61, w5-waiting): See plans / See requests / Not now | Plan sheet / the one request (2.10) or Alerts / away until a new held request | yes | 🔧 w5-waiting | All free registrations used and no plan: "2 new clients want to book", "R$ 240 in visits waiting for your approval" (`HeldNewClients`, never a name), in the place of the used-up card |
+| Avatar | Quick access sheet: profile (with the iCloud-full line that opens Privacy and security while iCloud is full, D123), booking-link card (Copy, Share, Go online, Choose an address), 8 settings rows, Lock now, All settings | yes | ✅ | While the page is not live, the Home card "Put my page online" leads there too (HOME-01, dddcdb95) |
+| Sync line | what has not reached the server | informs; page out of date opens Booking page | 🔧 4abd555, D125 | One place for notices under the greeting (`home.notices`, `HomeNotices`): offline / waiting are status lines, a page out of date an action line; server lines only; iCloud full is the avatar's amber badge, on its outer edge so it never covers the initials (HOME-2, HOME-3, D123) |
+| Time-zone notice | use the phone zone / keep / Language and region | yes | ✅ | 🔧 a13554ed: Language and region opens on the More stack, one Back path (HOME-09); D125: the card became Calendar's row with its menu, first in Home's notice place |
+| Next visit card | Open (Appointment) / Running late | yes | 🔧 APPT-1 | daily-work.md 3.2; leads Home; one full-width button since D127 removed Before you start |
 | Clear day: "Your day is clear / New bookings will show up here." | the "Put my page online" card above it while the page is not live; nothing once live | partly | 🟡 | HOME-01 (HOME-INBOX-18): 🔧 dddcdb95 did "Put my page online" (opens Booking page); left: "Share your link" on a clear day once live |
 | Today: booking requests | one request opens itself, several switch to Alerts | yes | 🔧 a13554ed | HOME-09 |
 | Today: reminders / unfinished visits | 2.7 on its filter | yes | ✅ | |
@@ -53,7 +54,7 @@ Copy issues: `home.empty.message` promises bookings while the page may be offlin
 Reached from: the Alerts tab (badge: requests, reschedules, refused moves, overlaps, booking activity); Home "See all"
 rows; most notification taps.
 Purpose: everything that waits for her answer, in one list, each with its action.
-Next step shown: per card (Review, Open, Before you start, Log a reaction, Export their data...) - ✅
+Next step shown: per card (Review, Open, Log a reaction, Export their data...) - ✅
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
 | Permission strip | system prompt / Settings | yes | ✅ | |
@@ -65,7 +66,7 @@ Next step shown: per card (Review, Open, Before you start, Log a reaction, Expor
 | Booking activity: booked, cancelled, moved, confirmed, running late | Open (the visit) plus Reply (late), Offer the time (a cancel the waitlist fits) or Message; Done; Mark all as seen (a toast with Undo, TS-04 🔧 w5-ts4 cc1102f9) | yes | 🔧 41c4c131 | HOME-07 |
 | From your clients (check-in, data request, health form, unmatched form) | their actions | yes | 🔧 b509ce8 | clients.md hand-off section; ringing: HOME-02, HOME-03; closing the loop with the client: JOURNEY-01 🔧 8f20ff80, D73 (answer-by only where verified), D99 (per-market deadlines, w5-lg1), D74 (Tell after a confirmed deletion) |
 | Visits to close / Records to complete | sheets / visit form | yes | ✅ | Scroll target of "Records to complete" taps |
-| Coming up: Before you start | sheet | yes | ✅ | |
+| Coming up: Open | 3.2 Appointment (push) | yes | 🔧 APPT-1 | D127: the appointment holds what Before you start showed |
 | To reach out: open | 2.7 | yes | ✅ | |
 | Pull to refresh | inbox + mailbox + digest | yes | ✅ | |
 States: loading skeletons; error with retry; empty "No alerts / Booking requests and reminders will show up here." (no

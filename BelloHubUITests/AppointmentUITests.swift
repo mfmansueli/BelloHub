@@ -17,8 +17,9 @@ final class AppointmentUITests: XCTestCase {
         let app = XCUIApplication.launchedOnAppointments()
         app.tapButton("debugAppointments.upcoming")
 
-        XCTAssertTrue(app.staticTexts["appointment.clientName"].waitToExist(timeout: 20))
-        XCTAssertEqual(app.staticTexts["appointment.clientName"].label, "Ana Costa")
+        XCTAssertTrue(app.buttons["appointment.clientRecordLink"].waitToExist(timeout: 20))
+        let header = app.buttons["appointment.clientRecordLink"].label
+        XCTAssertTrue(header.hasPrefix("Ana Costa"), "the header says: \(header)")
 
         app.scrollToAndTap("appointment.cancelButton")
         XCTAssertTrue(app.element("cancelAppointment.form").waitToExist(timeout: 8))
@@ -29,11 +30,31 @@ final class AppointmentUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["appointment.statusChip"].waitToExist(timeout: 8))
     }
 
+    /// D127: what Before you start showed sits on the appointment: Important to know as its own card under the client
+    /// header (RECORD-3, `ImportantNoteCard`), then the "Before you start" part with the checks, which ends in the way
+    /// into Health and consents.
+    func testBeforeYouStartIsPartOfTheAppointment() {
+        let app = XCUIApplication.launchedOnAppointments()
+        app.tapButton("debugAppointments.upcoming")
+        let header = app.buttons["appointment.clientRecordLink"]
+        XCTAssertTrue(header.waitToExist(timeout: 20))
+        let important = app.element("appointment.clientRecordLink.important")
+        XCTAssertTrue(important.waitToExist(timeout: 5), "no Important to know card under the header")
+        XCTAssertTrue(important.label.contains("Fragrance"), "the card leaves out the allergy: \(important.label)")
+        XCTAssertFalse(app.element("appointment.allergyNotice").exists, "the allergy shows twice")
+        let section = app.element("appointment.beforeYouStart")
+        for _ in 0 ..< 4 where !section.exists { app.swipeUp() }
+        XCTAssertTrue(section.waitToExist(timeout: 8), "no Before you start part")
+        XCTAssertFalse(app.element("preVisit.line.patchTest").exists, "a patch-test line with nothing to do")
+        app.scrollToAndTap("appointment.healthLink")
+        XCTAssertTrue(app.element("appointment.detail").waitToVanish(timeout: 8), "Health and consents did not open")
+    }
+
     /// WORK-15: "No consent on record yet" leads straight to the consent form of Health and consents.
     func testNoConsentLineOpensTheConsentForm() {
         let app = XCUIApplication.launchedOnAppointments()
         app.tapButton("debugAppointments.upcoming")
-        XCTAssertTrue(app.staticTexts["appointment.clientName"].waitToExist(timeout: 20))
+        XCTAssertTrue(app.buttons["appointment.clientRecordLink"].waitToExist(timeout: 20))
 
         app.scrollToAndTap("preVisit.action.consent")
         XCTAssertTrue(app.buttons["consent.closeButton"].waitToExist(timeout: 10), "the consent form did not open")
@@ -43,7 +64,7 @@ final class AppointmentUITests: XCTestCase {
     func testEditABookedVisitAndWriteHerPrivateNote() {
         let app = XCUIApplication.launchedOnAppointments(toastHold: true)
         app.tapButton("debugAppointments.upcoming")
-        XCTAssertTrue(app.staticTexts["appointment.clientName"].waitToExist(timeout: 20))
+        XCTAssertTrue(app.buttons["appointment.clientRecordLink"].waitToExist(timeout: 20))
 
         app.tapButton("appointment.editButton")
         XCTAssertTrue(app.element("appointmentEdit.form").waitToExist(timeout: 8), "Edit did not open")
@@ -94,7 +115,7 @@ final class AppointmentUITests: XCTestCase {
     func testRunningLateOffersReschedule() {
         let app = XCUIApplication.launchedOnAppointments()
         app.tapButton("debugAppointments.upcoming")
-        XCTAssertTrue(app.staticTexts["appointment.clientName"].waitToExist(timeout: 20))
+        XCTAssertTrue(app.buttons["appointment.clientRecordLink"].waitToExist(timeout: 20))
 
         app.scrollToAndTap("appointment.runningLateButton")
         XCTAssertTrue(app.element("runningLate.form").waitToExist(timeout: 10))
@@ -111,7 +132,7 @@ final class AppointmentUITests: XCTestCase {
     func testAddAGuestToABookedVisit() {
         let app = XCUIApplication.launchedOnAppointments()
         app.tapButton("debugAppointments.upcoming")
-        XCTAssertTrue(app.staticTexts["appointment.clientName"].waitToExist(timeout: 20))
+        XCTAssertTrue(app.buttons["appointment.clientRecordLink"].waitToExist(timeout: 20))
 
         app.tapButton("appointment.editButton")
         XCTAssertTrue(app.element("appointmentEdit.form").waitToExist(timeout: 8), "Edit did not open")
@@ -139,7 +160,7 @@ final class AppointmentUITests: XCTestCase {
     func testSheConfirmedEndsNoAnswerYet() {
         let app = XCUIApplication.launchedOnAppointments()
         app.tapButton("debugAppointments.upcoming")
-        XCTAssertTrue(app.staticTexts["appointment.clientName"].waitToExist(timeout: 20))
+        XCTAssertTrue(app.buttons["appointment.clientRecordLink"].waitToExist(timeout: 20))
 
         app.scrollToAndTap("appointment.sheConfirmedButton")
 
@@ -151,7 +172,7 @@ final class AppointmentUITests: XCTestCase {
         let app = XCUIApplication.launchedOnAppointments()
         app.tapButton("debugAppointments.missed")
 
-        XCTAssertTrue(app.staticTexts["appointment.clientName"].waitToExist(timeout: 20))
+        XCTAssertTrue(app.buttons["appointment.clientRecordLink"].waitToExist(timeout: 20))
         app.scrollToAndTap("appointment.noShowButton")
         XCTAssertTrue(app.element("noShowMark.form").waitToExist(timeout: 8))
         app.tapButton("noShowMark.confirmButton")
@@ -170,7 +191,7 @@ final class AppointmentUITests: XCTestCase {
     func testANoShowOffersANewTimeAndCanBeUndone() {
         let app = XCUIApplication.launchedOnAppointments()
         app.tapButton("debugAppointments.missed")
-        XCTAssertTrue(app.staticTexts["appointment.clientName"].waitToExist(timeout: 20))
+        XCTAssertTrue(app.buttons["appointment.clientRecordLink"].waitToExist(timeout: 20))
         app.scrollToAndTap("appointment.noShowButton")
         app.tapButton("noShowMark.confirmButton")
         XCTAssertTrue(app.element("noShowMark.done").waitToExist(timeout: 10))
@@ -192,11 +213,12 @@ final class AppointmentUITests: XCTestCase {
     func testAMistakenCompleteIsUndone() {
         let app = XCUIApplication.launchedOnAppointments()
         app.tapButton("debugAppointments.missed")
-        XCTAssertTrue(app.staticTexts["appointment.clientName"].waitToExist(timeout: 20))
+        XCTAssertTrue(app.buttons["appointment.clientRecordLink"].waitToExist(timeout: 20))
         app.scrollToAndTap("appointment.completeButton")
         // "Register now?" shows as a popover on iOS 26 (its Later button is the tap outside).
         XCTAssertTrue(app.buttons["appointment.registerNowButton"].waitToExist(timeout: 8))
-        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.92)).tap()
+        // Outside the popover and away from the pinned button under it.
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.3)).tap()
 
         app.scrollToAndTap("appointment.undoCompleteButton")
         XCTAssertTrue(app.buttons["appointment.completeButton"].waitToExist(timeout: 8),

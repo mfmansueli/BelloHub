@@ -50,8 +50,11 @@ struct TreatmentFlowStateView: View {
     private var missing: some View {
         EmptyState(
             icon: .user, title: "treatmentFlow.missing.title", message: "treatmentFlow.missing.message",
-            actionTitle: "treatmentFlow.missing.close", action: onClose
+            actions: [
+                .primary(Text("treatmentFlow.missing.close"), id: "treatmentFlow.missing.closeButton", action: onClose)
+            ]
         )
         .accessibilityIdentifier("treatmentFlow.missing")
+        .centeredOnScreen()
     }
 }

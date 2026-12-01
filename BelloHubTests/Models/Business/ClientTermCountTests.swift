@@ -8,7 +8,7 @@ import Foundation
 import Testing
 
 /// `ClientTerm.countText` picks the noun by the language's own plural rules (docs/07-LOCALIZATION.md section 2.1). The
-/// expectations name only the noun, never the digits, because the digits are the locale's (Arabic-Indic in Arabic).
+/// expectations name only the noun, never the digits, because the digits are the locale's.
 @Suite("ClientTerm counts")
 struct ClientTermCountTests {
     @Test("Every term has a counted form in every localization, never the raw key", arguments: AppLocalization.allCases)
@@ -37,10 +37,10 @@ struct ClientTermCountTests {
         #expect(!ClientTerm.client.countText(12, in: locale).contains("Kundschaft"))
     }
 
-    @Test("French and Brazilian Portuguese treat zero as singular")
-    func zeroIsSingular() {
+    @Test("French says zero in the singular; Brazilian Portuguese says it in the plural (owner, 2026-11-30)")
+    func zeroInFrenchAndBrazilianPortuguese() {
         #expect(ClientTerm.client.countText(0, in: Locale(identifier: "fr")) == "0 client")
-        #expect(ClientTerm.client.countText(0, in: Locale(identifier: "pt-BR")) == "0 cliente")
+        #expect(ClientTerm.client.countText(0, in: Locale(identifier: "pt-BR")) == "0 clientes")
         #expect(ClientTerm.client.countText(2, in: Locale(identifier: "pt-BR")) == "2 clientes")
     }
 

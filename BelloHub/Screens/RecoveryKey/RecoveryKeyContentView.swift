@@ -27,7 +27,7 @@ struct RecoveryKeyContentView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.lg) {
-                Text("recoveryKey.subtitle").font(Typography.body).foregroundStyle(Palette.ink2)
+                ScreenIntro("recoveryKey.subtitle")
                 notices
                 wordsCard
                 if viewModel.isRevealed { exportRows }
@@ -47,33 +47,37 @@ struct RecoveryKeyContentView: View {
 
     @ViewBuilder
     private var notices: some View {
+        // No key blocks the reveal (a card); a face not recognized only asks her to try again (a line, D125).
         if let notice = viewModel.revealNotice {
-            InlineNotice(
-                style: .warning,
-                title: notice == .noKey ? "recoveryKey.error.noKey.title" : "recoveryKey.error.notRecognized.title",
-                message: notice == .noKey
-                    ? "recoveryKey.error.noKey.message" : "recoveryKey.error.notRecognized.message"
-            )
-            .accessibilityIdentifier("recoveryKey.revealError")
+            if notice == .noKey {
+                InlineNotice(
+                    style: .warning, title: "recoveryKey.error.noKey.title", message: "recoveryKey.error.noKey.message"
+                )
+                .accessibilityIdentifier("recoveryKey.revealError")
+            } else {
+                StatusLine(
+                    title: Text("recoveryKey.error.notRecognized.title"),
+                    text: Text("recoveryKey.error.notRecognized.message"), icon: .info
+                )
+                .accessibilityIdentifier("recoveryKey.revealError")
+            }
         }
     }
 
     private var wordsCard: some View {
         VStack(alignment: .leading, spacing: Spacing.md) {
-            HStack(alignment: .firstTextBaseline) {
-                Text("recoveryKey.words.title").font(Typography.section).foregroundStyle(Palette.ink)
-                    .accessibilityAddTraits(.isHeader)
-                Spacer(minLength: Spacing.sm)
-                if !viewModel.isRevealed {
-                    Button(action: viewModel.reveal) { Text(revealTitle) }
-                        .buttonStyle(.belloTertiary)
-                        .disabled(viewModel.isRevealing)
-                        .accessibilityIdentifier("recoveryKey.revealButton")
-                }
-            }
+            SectionHeader(
+                "recoveryKey.words.title",
+                trailing: viewModel.isRevealed ? .none : .action(
+                    Text(revealTitle), identifier: "recoveryKey.revealButton", isDisabled: viewModel.isRevealing,
+                    perform: viewModel.reveal
+                ),
+                placement: .inline
+            )
             wordsGrid
-            Text(viewModel.isRevealed ? "recoveryKey.words.revealedNote" : "recoveryKey.words.maskedNote")
-                .font(Typography.footnote).foregroundStyle(Palette.ink2)
+            if viewModel.isRevealed {
+                Text("recoveryKey.words.revealedNote").font(Typography.footnote).foregroundStyle(Palette.ink2)
+            }
         }
         .padding(Spacing.md)
         .belloCard()
@@ -107,15 +111,14 @@ struct RecoveryKeyContentView: View {
     private var exportRows: some View {
         ListCard(dividerInset: 72) {
             ShareLink(item: fileURL ?? URL(fileURLWithPath: "/dev/null")) {
-                MoreRow(icon: .download, tint: .sage, title: Text("recoveryKey.saveToFiles"),
+                SettingsRow(icon: .download, tint: .sage, title: Text("recoveryKey.saveToFiles"),
                         subtitle: Text("recoveryKey.saveToFiles.subtitle"))
             }
             .buttonStyle(.plain)
             .disabled(fileURL == nil)
             .accessibilityIdentifier("recoveryKey.saveToFilesButton")
             Button { viewModel.printKey(locale: locale) } label: {
-                MoreRow(icon: .print, tint: .peach, title: Text("recoveryKey.print"),
-                        subtitle: Text("recoveryKey.print.subtitle"))
+                SettingsRow(icon: .print, tint: .peach, title: Text("recoveryKey.print"))
             }
             .accessibilityIdentifier("recoveryKey.printButton")
         }

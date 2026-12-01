@@ -32,7 +32,7 @@ struct ListeningStepView: View {
                     .accessibilityLabel(Text(verbatim: elapsedText))
                     .accessibilityIdentifier("treatmentFlow.listening.elapsed")
                 if viewModel.listeningPhase == .askToWrapUp {
-                    InlineNotice(style: .info, title: "treatmentFlow.listening.wrapUp")
+                    StatusLine(text: Text("treatmentFlow.listening.wrapUp"), icon: .info)
                         .accessibilityIdentifier("treatmentFlow.listening.wrapUp")
                 }
                 transcriptCard
@@ -45,7 +45,7 @@ struct ListeningStepView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {
-                Button { viewModel.cancelListening() } label: { Text("common.cancel") }
+                Button(role: .cancel) { viewModel.cancelListening() }
                     .accessibilityIdentifier("treatmentFlow.listening.cancelButton")
                     .keyboardShortcut(.cancelAction)
             }

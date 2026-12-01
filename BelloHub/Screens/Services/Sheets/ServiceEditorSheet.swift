@@ -43,9 +43,8 @@ struct ServiceEditorSheet: View {
                     }
                     ServiceBasicsSection(draft: $draft, formatters: formatters, nameError: nameError)
                     ServiceTimingSection(draft: $draft, formatters: formatters)
-                    ServiceCategorySection(draft: $draft, categories: categories)
-                    priceVisibility
-                    followUp
+                    ServiceCategorySection(draft: $draft, categories: $categories, viewModel: viewModel)
+                    pageAndFollowUp
                     ServiceContraindicationsSection(draft: $draft, groups: viewModel.contraindicationGroups)
                     ServiceRemindersSection(draft: $draft, formatters: formatters)
                     offered
@@ -62,9 +61,13 @@ struct ServiceEditorSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(action: cancel) { Text("common.cancel") }
+                    Button(role: .cancel, action: cancel)
                         .accessibilityIdentifier("serviceEditor.cancelButton")
                         .keyboardShortcut(.cancelAction)
+                        .discardChangesDialog(
+                            isPresented: $asksDiscard, identifier: "serviceEditor.discardButton",
+                            onDiscard: { dismiss() }
+                        )
                 }
             }
             .safeAreaInset(edge: .bottom) { saveButton }
@@ -74,55 +77,42 @@ struct ServiceEditorSheet: View {
         // Its host makes "Service saved" wait until the sheet has closed, so it lands on the list.
         .toastHost(inPresentation: true)
         .presentationDetents([.large])
-        .presentationBackground(Palette.bg)
-        .discardChangesDialog(
-            isPresented: $asksDiscard, hasChanges: draft != initialDraft, identifier: "serviceEditor.discardButton",
-            onDiscard: { dismiss() }
-        )
-        .deletionDialog(
-            $pendingDeletion,
-            title: { service in
-                Text(spoken: LocalizedStringResource(
-                    "services.delete.title", defaultValue: "Delete “\(service.name)”?"
-                ), locale: locale)
-            },
-            message: { service in
-                ServiceDeletionText.message(
-                    upcoming: viewModel.upcomingVisitCount(for: service),
-                    waiting: viewModel.waitingCount(for: service),
-                    upcomingUnknown: viewModel.upcomingVisitsUnknown, locale: locale
-                )
-            },
-            confirm: DeletionConfirm(title: "services.delete.confirm", identifier: "serviceEditor.deleteConfirmButton"),
-            onConfirm: delete
-        )
+        .interactiveDismissDisabled(draft != initialDraft)
     }
 
     // MARK: - Parts
 
-    private var priceVisibility: some View {
-        ChoiceChips(
-            title: "services.editor.priceVisibility",
-            options: PriceDisplay.allCases,
-            isSelected: { $0 == draft.priceDisplay },
-            label: { text($0.label) },
-            identifier: { "serviceEditor.priceMode.\($0.rawValue)" },
-            onSelect: { draft.priceDisplay = $0 }
-        )
-    }
-
-    private var followUp: some View {
+    /// The price on her page (four ways) and the follow-up (five lengths or none): fixed options, so the native menu
+    /// on a row each (D108).
+    private var pageAndFollowUp: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            ChoiceChips(
-                title: "onb.service.followUp",
-                options: ServiceRules.followUpOptions(including: draft.followUpWeeks),
-                isSelected: { $0 == draft.followUpWeeks },
-                label: { formatters.weeks($0) },
-                identifier: { "serviceEditor.followUp.\($0)" },
-                onSelect: { draft.followUpWeeks = draft.followUpWeeks == $0 ? nil : $0 }
-            )
+            ListCard(dividerInset: Spacing.md) {
+                MenuRow(
+                    title: "services.editor.priceVisibility", selection: $draft.priceDisplay,
+                    value: text(draft.priceDisplay.label)
+                ) {
+                    ForEach(PriceDisplay.allCases, id: \.self) { mode in
+                        Text(mode.label.localized(in: locale)).tag(mode)
+                    }
+                }
+                .padding(.horizontal, Spacing.md)
+                .accessibilityIdentifier("serviceEditor.priceModeMenu")
+                MenuRow(title: "onb.service.followUp", selection: $draft.followUpWeeks, value: followUpValue) {
+                    Text("choice.none").tag(Int?.none)
+                    ForEach(ServiceRules.followUpOptions(including: draft.followUpWeeks), id: \.self) { weeks in
+                        Text(verbatim: formatters.weeks(weeks)).tag(Int?.some(weeks))
+                    }
+                }
+                .padding(.horizontal, Spacing.md)
+                .accessibilityIdentifier("serviceEditor.followUpMenu")
+            }
             Text("onb.service.followUpHint").font(Typography.footnote).foregroundStyle(Palette.ink2)
         }
+    }
+
+    private var followUpValue: String {
+        draft.followUpWeeks.map(formatters.weeks)
+            ?? LocalizedStringResource("choice.none", defaultValue: "None").resolved(in: locale)
     }
 
     private var offered: some View {
@@ -135,21 +125,22 @@ struct ServiceEditorSheet: View {
     }
 
     private func deleteButton(for service: Service) -> some View {
-        Button { pendingDeletion = service } label: { Text("services.editor.delete") }
+        Button(role: .destructive) { pendingDeletion = service } label: { Text("services.editor.delete") }
             .buttonStyle(.belloDestructive)
             .accessibilityIdentifier("serviceEditor.deleteButton")
+            .serviceDeletionDialog(
+                $pendingDeletion, viewModel: viewModel, identifier: "serviceEditor.deleteConfirmButton",
+                onConfirm: delete
+            )
     }
 
     private var saveButton: some View {
         Button(action: save) {
-            if isSaving {
-                ProgressView()
-            } else {
-                Text("services.editor.save")
-            }
+            Text("services.editor.save")
         }
         .buttonStyle(.belloPrimary)
-        .disabled(!canSave || isSaving)
+        .buttonLoading(isSaving)
+        .disabled(!canSave)
         .padding(.horizontal, Spacing.gutter)
         .padding(.vertical, Spacing.md)
         .background(Palette.bg)

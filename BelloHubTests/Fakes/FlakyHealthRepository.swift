@@ -60,6 +60,9 @@ actor FlakyHealthRepository: HealthRepository {
     }
 
     func registrationLedger() async throws -> [RegistrationLedgerEntry] { await vault.registrationLedger() }
+    #if DEBUG
+    func clearRegistrationLedger() async { await vault.clearRegistrationLedger() }
+    #endif
 
     func healthForms(for clientID: UUID) async throws -> [HealthForm] {
         try readOrFail()

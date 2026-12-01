@@ -50,7 +50,7 @@ struct DayHoursSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button { dismiss() } label: { Text("common.cancel") }
+                    Button(role: .cancel) { dismiss() }
                         .accessibilityIdentifier("availability.hoursSheet.cancelButton")
                         .keyboardShortcut(.cancelAction)
                 }
@@ -61,7 +61,6 @@ struct DayHoursSheet: View {
         // A failed save keeps the sheet open, so its problem toast is drawn on the sheet, not under it.
         .toastHost(inPresentation: true)
         .presentationDetents([.large])
-        .presentationBackground(Palette.bg)
     }
 
     // MARK: - Parts
@@ -97,23 +96,19 @@ struct DayHoursSheet: View {
             let start = min(last + 60, 23 * 60)
             drafts.append(StretchDraft(startMinutes: start, endMinutes: min(start + 120, 24 * 60)))
         } label: {
-            HStack(spacing: Spacing.row) {
-                Image(icon: .plus).iconFont(17, weight: .semibold).accessibilityHidden(true)
-                Text("availability.stretch.add").font(Typography.bodyStrong)
-                Spacer(minLength: 0)
-            }
-            .foregroundStyle(Palette.roseText)
-            .frame(minHeight: Spacing.touchTarget)
+            Label { Text("availability.stretch.add") } icon: { Image(icon: .plus) }
         }
+        .buttonStyle(.belloLink)
         .accessibilityIdentifier("availability.hoursSheet.addButton")
     }
 
     private var saveButton: some View {
         Button(action: save) {
-            if isSaving { ProgressView() } else { Text("availability.hoursSheet.save") }
+            Text("availability.hoursSheet.save")
         }
         .buttonStyle(.belloPrimary)
-        .disabled(isSaving || drafts.isEmpty)
+        .buttonLoading(isSaving)
+        .disabled(drafts.isEmpty)
         .padding(.horizontal, Spacing.gutter)
         .padding(.vertical, Spacing.md)
         .background(Palette.bg)

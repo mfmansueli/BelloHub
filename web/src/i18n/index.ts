@@ -4,6 +4,7 @@
 import { createStore, useStore } from '../app/store';
 import { STORAGE_KEYS, readLocal, writeLocal } from '../lib/storage';
 import { DEFAULT_LOCALE, chooseLocale, directionOf, type Direction, type LocaleId } from '../lib/locales';
+import { intlTag } from '../lib/format';
 import { translate, type Catalog, type Params } from './translate';
 
 const loaders = import.meta.glob<{ default: Catalog }>(
@@ -34,8 +35,10 @@ export function loadCatalog(id: LocaleId): Promise<Catalog> {
 export type Translate = (key: string, params?: Params) => string;
 
 export function makeTranslate(catalog: Catalog, locale: LocaleId): Translate {
-  const numbers = new Intl.NumberFormat(locale);
-  const plural = new Intl.PluralRules(locale);
+  // The same tag as the Formatter (Western digits in Arabic), so a count in a sentence and a price beside it agree.
+  const tag = intlTag(locale);
+  const numbers = new Intl.NumberFormat(tag);
+  const plural = new Intl.PluralRules(tag);
   const context = {
     isolate: directionOf(locale) === 'rtl',
     pluralCategory: (count: number): Intl.LDMLPluralRule => plural.select(count),

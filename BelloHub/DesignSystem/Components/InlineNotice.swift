@@ -5,8 +5,14 @@
 
 import SwiftUI
 
-/// A tinted card inside a screen: `.safety` (coral: allergies, contraindications, reactions),
-/// `.info` (sage) or `.warning` (amber). The icon is decorative; the title carries the meaning.
+/// Notice level 3 (D125, DESIGN.md "Notice levels"): a tinted card for what blocks, is at risk or failed.
+/// `.safety` (coral: allergies, contraindications, reactions), `.warning` (amber: a block, a conflict, something
+/// that cannot be undone). `.info` (sage) is left only in the client areas their packages are rebuilding; anywhere
+/// else an explanation is a `StatusLine` and something to do is an `ActionLine`. The icon is decorative; the title
+/// carries the meaning. One size, the small one (title metaStrong, message meta, row padding): a card says "this
+/// matters" by its tint, not by its size (NOTICE-1). At the accessibility text sizes the icon sits above the words, so
+/// they keep the card's whole width: beside them it took about 30 pt, and long words broke inside themselves
+/// ("consentimento|s", "überschneid|et"; SNAP-1's snapshots).
 struct InlineNotice: View {
     enum Style {
         case safety
@@ -41,6 +47,8 @@ struct InlineNotice: View {
     let title: Text
     var message: Text?
 
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
     init(style: Style, title: LocalizedStringKey, message: LocalizedStringKey? = nil) {
         self.init(style: style, title: Text(title), message: message.map { Text($0) })
     }
@@ -53,21 +61,29 @@ struct InlineNotice: View {
     }
 
     var body: some View {
-        HStack(alignment: .top, spacing: Spacing.row) {
+        layout {
             Image(icon: style.icon)
-                .iconFont(17, weight: .semibold)
+                .iconFont(15, weight: .semibold)
                 .foregroundStyle(style.foreground)
                 .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: Spacing.xs) {
-                title.font(Typography.bodyStrong).foregroundStyle(style.foreground)
+            VStack(alignment: .leading, spacing: Spacing.xxs) {
+                title.font(Typography.metaStrong).foregroundStyle(style.foreground)
+                    .fixedSize(horizontal: false, vertical: true)
                 if let message {
                     message.font(Typography.meta).foregroundStyle(style.foreground)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
             }
-            Spacer(minLength: 0)
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .padding(Spacing.md)
+        .padding(Spacing.row)
         .background(style.background, in: RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
         .accessibilityElement(children: .combine)
+    }
+
+    private var layout: AnyLayout {
+        dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Spacing.sm))
+            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: Spacing.sm))
     }
 }

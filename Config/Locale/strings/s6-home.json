@@ -108,23 +108,7 @@
    "Geç mi kalacaksınız? %@ kişisine haber verin",
    "Terlambat? Beri tahu %@",
    "देर हो रही है? %@ को बताएँ",
-   "هل ستتأخر؟ أبلغ %@"
-  ],
-  [
-   "home.quick.weekGlance",
-   "Quick action on Home: open the week at a glance.",
-   "Week at a glance",
-   "Visão da semana",
-   "Resumo da semana",
-   "Resumen de la semana",
-   "Resumen de la semana",
-   "Settimana in breve",
-   "La semaine en un coup d'œil",
-   "Woche im Überblick",
-   "Haftaya bakış",
-   "Ringkasan minggu ini",
-   "इस हफ़्ते की झलक",
-   "نظرة على الأسبوع"
+   "هل من تأخير؟ إبلاغ %@"
   ],
   [
    "notification.remindersReady.title",
@@ -237,7 +221,7 @@
    "Randevularınızdan önce ve hatırlatmalar hazır olduğunda bir uyarı alın. Bildirimlerde asla isim görünmez.",
    "Dapatkan pemberitahuan sebelum janji temu dan saat pengingat siap. Notifikasi tidak pernah menampilkan nama.",
    "अपॉइंटमेंट से पहले और रिमाइंडर तैयार होने पर सूचना पाएँ। सूचनाओं में कभी कोई नाम नहीं दिखता।",
-   "احصل على تنبيه قبل مواعيدك وعندما تصبح التذكيرات جاهزة. لا تعرض الإشعارات أي اسم أبدًا."
+   "يصلك تنبيه قبل مواعيدك وعندما تصبح التذكيرات جاهزة. لا تعرض الإشعارات أي اسم أبدًا."
   ],
   [
    "alerts.permission.ask.title",
@@ -336,22 +320,6 @@
    "أشخاص للتواصل معهم"
   ],
   [
-   "alerts.subtitle",
-   "Alerts: line under the title.",
-   "Reminders ready, visits starting soon and who to get in touch with.",
-   "Lembretes prontos, atendimentos chegando e quem contatar.",
-   "Lembretes prontos, marcações a chegar e quem contactar.",
-   "Recordatorios listos, citas que empiezan pronto y a quién escribir.",
-   "Recordatorios listos, citas que empiezan pronto y a quién escribir.",
-   "Promemoria pronti, appuntamenti in arrivo e chi contattare.",
-   "Rappels prêts, rendez-vous imminents et personnes à contacter.",
-   "Fertige Erinnerungen, bald beginnende Termine und wen du kontaktieren kannst.",
-   "Hazır hatırlatmalar, yaklaşan randevular ve ulaşılacak kişiler.",
-   "Pengingat siap, janji temu yang segera mulai, dan siapa yang perlu dihubungi.",
-   "तैयार रिमाइंडर, जल्द शुरू होने वाले अपॉइंटमेंट और किससे संपर्क करना है।",
-   "تذكيرات جاهزة ومواعيد قريبة ومن يجب التواصل معهم."
-  ],
-  [
    "alerts.upcoming.message",
    "Alerts: a visit starts soon. %1$@ is the client's name, %2$@ the time. Review what matters before starting.",
    "%1$@ at %2$@. Review what matters before you start.",
@@ -432,52 +400,36 @@
    "هذا الملف لم يعد موجودًا"
   ],
   [
-   "clientMessage.subtitle",
-   "Message sheet: she reads and may edit the text, then opens WhatsApp.",
-   "Read it, change it if you like, then open WhatsApp.",
-   "Leia, mude se quiser e abra o WhatsApp.",
-   "Leia, altere se quiser e abra o WhatsApp.",
-   "Léelo, cámbialo si quieres y abre WhatsApp.",
-   "Léelo, cámbialo si quieres y abre WhatsApp.",
-   "Leggilo, modificalo se vuoi, poi apri WhatsApp.",
-   "Relisez-le, modifiez-le si vous voulez, puis ouvrez WhatsApp.",
-   "Lies es, ändere es nach Wunsch und öffne dann WhatsApp.",
-   "Okuyun, isterseniz değiştirin, sonra WhatsApp’ı açın.",
-   "Baca, ubah jika perlu, lalu buka WhatsApp.",
-   "इसे पढ़ें, चाहें तो बदलें, फिर WhatsApp खोलें।",
-   "قراءتها وتعديلها عند الحاجة، ثم فتح واتساب."
-  ],
-  [
    "clientMessage.subtitle.noNumber",
    "Message sheet: no phone number is on file, so she shares the text another way.",
-   "There is no number on file. Read it, change it if you like, then share it another way.",
-   "Não há número cadastrado. Leia, mude se quiser e compartilhe de outra forma.",
-   "Não há número registado. Leia, altere se quiser e partilhe de outra forma.",
-   "No hay número guardado. Léelo, cámbialo si quieres y compártelo de otra forma.",
-   "No hay número guardado. Léelo, cámbialo si quieres y compártelo de otra forma.",
-   "Non c'è un numero salvato. Leggilo, modificalo se vuoi e condividilo in un altro modo.",
-   "Aucun numéro enregistré. Relisez-le, modifiez-le si vous voulez, puis partagez-le autrement.",
-   "Es ist keine Nummer gespeichert. Lies es, ändere es nach Wunsch und teile es auf anderem Weg.",
-   "Kayıtlı numara yok. Okuyun, isterseniz değiştirin ve başka bir yolla paylaşın.",
-   "Tidak ada nomor tersimpan. Baca, ubah jika perlu, lalu bagikan dengan cara lain.",
-   "कोई नंबर सहेजा हुआ नहीं है। इसे पढ़ें, चाहें तो बदलें और किसी दूसरे तरीके से शेयर करें।",
-   "لا يوجد رقم محفوظ. اقرأها وعدّلها إن شئت ثم شاركها بطريقة أخرى."
+   "No number on file, so share it another way.",
+   "Sem número cadastrado: compartilhe de outra forma.",
+   "Sem número registado: partilhe de outra forma.",
+   "No hay número guardado: compártelo de otra forma.",
+   "No hay número guardado: compártelo de otra forma.",
+   "Nessun numero salvato: condividilo in un altro modo.",
+   "Aucun numéro enregistré : partagez-le autrement.",
+   "Keine Nummer gespeichert: Teile die Nachricht auf anderem Weg.",
+   "Kayıtlı numara yok: başka bir yolla paylaşın.",
+   "Tidak ada nomor tersimpan: bagikan dengan cara lain.",
+   "कोई नंबर सहेजा नहीं है: किसी दूसरे तरीके से शेयर करें।",
+   "لا يوجد رقم محفوظ: يمكن المشاركة بطريقة أخرى."
   ],
   [
    "followUps.empty.message",
    "Follow-ups (To reach out): empty state message under \"No follow-ups due\". The queue holds reminders, check-ins, unfinished records, returns, plan sessions, not back and birthdays; the line names the four she knows best.",
-   "Clients show up here when a reminder, a return date, a plan session or a birthday is due.",
-   "Os clientes aparecem aqui quando chega a data de um lembrete, retorno, sessão do plano ou aniversário.",
-   "Os clientes aparecem aqui quando chega a data de um lembrete, regresso, sessão do plano ou aniversário.",
-   "Aquí aparecen tus clientes cuando llega la fecha de un recordatorio, un regreso, una sesión del plan o un cumpleaños.",
-   "Aquí aparecen tus clientes cuando llega la fecha de un recordatorio, un regreso, una sesión del plan o un cumpleaños.",
-   "Qui compaiono i clienti quando arriva la data di un promemoria, di un richiamo, di una seduta del piano o di un compleanno.",
-   "Vos clients apparaissent ici quand arrive la date d'un rappel, d'un retour, d'une séance du programme ou d'un anniversaire.",
-   "Hier erscheint deine Kundschaft, sobald eine Erinnerung, ein Folgetermin, eine Sitzung des Behandlungsplans oder ein Geburtstag fällig ist.",
-   "Bir hatırlatmanın, dönüşün, plan seansının ya da doğum gününün tarihi geldiğinde müşteriler burada görünür.",
-   "Klien muncul di sini saat tiba waktunya pengingat, kunjungan ulang, sesi rencana, atau ulang tahun.",
-   "जब किसी रिमाइंडर, वापसी, प्लान के सेशन या जन्मदिन की तारीख आती है, तो क्लाइंट यहाँ दिखते हैं।",
-   "يظهر العملاء هنا عند حلول موعد تذكير أو عودة أو جلسة من الخطة أو عيد ميلاد."
+   "Clients show up when a reminder, return, plan session or birthday is due.",
+   "Os clientes aparecem na data de um lembrete, retorno, sessão do plano ou aniversário.",
+   "Os clientes aparecem na data de um lembrete, regresso, sessão do plano ou aniversário.",
+   "Tus clientes aparecen cuando llega un recordatorio, un regreso, una sesión del plan o un cumpleaños.",
+   "Tus clientes aparecen cuando llega un recordatorio, un regreso, una sesión del plan o un cumpleaños.",
+   "I clienti compaiono quando è il momento di un promemoria, un richiamo, una seduta del piano o un compleanno.",
+   "Vos clients apparaissent à l’échéance d’un rappel, d’un retour, d’une séance du programme ou d’un anniversaire.",
+   "Deine Kundschaft erscheint, wenn eine Erinnerung, ein Folgetermin, eine Plansitzung oder ein Geburtstag fällig ist.",
+   "Hatırlatma, dönüş tarihi, plan seansı ya da doğum günü geldiğinde müşteriler burada görünür.",
+   "Klien muncul saat ada pengingat, kunjungan ulang, sesi rencana, atau ulang tahun.",
+   "रिमाइंडर, वापसी, प्लान के सेशन या जन्मदिन का समय आने पर क्लाइंट यहाँ दिखते हैं।",
+   "يظهر العملاء عند حلول تذكير أو عودة أو جلسة من الخطة أو عيد ميلاد."
   ],
   [
    "followUps.empty.title",

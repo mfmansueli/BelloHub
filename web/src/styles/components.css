@@ -31,13 +31,18 @@ summary { min-block-size: 44px; padding-block: 11px; box-sizing: border-box; cur
 .btn { display: flex; align-items: center; justify-content: center; gap: 8px; inline-size: 100%; min-block-size: 56px; padding: 12px 20px; border-radius: var(--radius-button); font-size: var(--fs-body); font-weight: 600; text-align: center; line-height: 1.25; }
 .btn-primary { background: var(--action); color: var(--on-action); box-shadow: 0 10px 20px -10px rgba(46, 51, 41, 0.22); }
 .btn-secondary { background: var(--surface); color: var(--ink); border: 1.5px solid var(--field-border); }
-.btn-tertiary { background: transparent; color: var(--rose-text); min-block-size: var(--space-touch-target); }
+/* The app's levels (D107): tertiary is text only and full width at 56 px like `belloTertiary`; inline it is 44 px. */
+.btn-tertiary { background: transparent; color: var(--rose-text); }
 .btn-hero { background: var(--hero-ink); color: var(--hero-gradient-end); }
+/* Destructive, first step: the neutral level with the coral label (`belloDestructive`). Final confirmation only: the
+   deepened red with the white label (`belloDestructiveConfirm`), never beside another primary. */
+.btn-destructive { background: var(--surface); color: var(--coral-text); border: 1.5px solid var(--field-border); }
+.btn-destructive-confirm { background: var(--destructive-fill); color: var(--on-destructive); }
 .btn-inline { inline-size: auto; min-block-size: var(--space-touch-target); padding: 8px 16px; font-size: var(--fs-callout); }
 .btn[aria-disabled='true'], .btn:disabled { opacity: 0.4; cursor: not-allowed; box-shadow: none; }
 .btn .spinner { inline-size: 18px; block-size: 18px; border: 2.5px solid currentColor; border-inline-end-color: transparent; border-radius: 50%; }
 @media (prefers-reduced-motion: no-preference) {
-  .btn .spinner { animation: spin 0.8s linear infinite; }
+  .btn .spinner, .chip .spinner { animation: spin 0.8s linear infinite; }
 }
 @keyframes spin { to { transform: rotate(360deg); } }
 
@@ -45,7 +50,8 @@ summary { min-block-size: 44px; padding-block: 11px; box-sizing: border-box; cur
 .chips { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
 .chip { display: inline-flex; align-items: center; justify-content: center; min-block-size: 44px; padding-inline: 16px; border-radius: 22px; background: var(--surface); color: var(--ink); border: 1.5px solid var(--field-border); font-size: var(--fs-meta); font-weight: 600; }
 /* Selected: the selection fill is 1.4:1 on the page in light, so the ring in the selection ink carries the state. */
-.chip:disabled { cursor: progress; }
+.chip[aria-disabled='true'] { cursor: progress; }
+.chip .spinner { inline-size: 14px; block-size: 14px; margin-inline-end: 6px; border: 2px solid currentColor; border-inline-end-color: transparent; border-radius: 50%; }
 .chip[aria-pressed='true'], .chip[aria-checked='true'] { background: var(--selection-fill); color: var(--selection-ink); border-color: var(--selection-ink); }
 .pill { display: inline-flex; align-items: center; min-block-size: 30px; padding-inline: 12px; border-radius: 15px; background: var(--sunken); color: var(--neutral-text); font-size: var(--fs-footnote); font-weight: 600; }
 
@@ -76,13 +82,20 @@ summary { min-block-size: 44px; padding-block: 11px; box-sizing: border-box; cur
 .check-list > li + li { margin-block-start: 8px; }
 .check-list .icon { color: var(--sage-text); margin-block-start: 2px; inline-size: 16px; block-size: 16px; stroke-width: 2.4; }
 
-/* Notices */
-.notice { display: flex; gap: var(--space-row); align-items: flex-start; border-radius: var(--radius-tile); padding: 14px 16px; font-size: var(--fs-meta); line-height: 1.45; }
-.notice .strong { display: block; font-size: var(--fs-callout); }
-.notice-info { background: var(--sage-wash); color: var(--sage-text); }
+/* Notices by level (D125). Level 1, the status line: no box, the secondary ink (AA on every surface: smaller, never
+   fainter), the icon carries the tone. Level 3, the card: a tinted box only for what blocks or is risky, as small as
+   the line's type (the title no longer grows to callout size). */
+.status-line { display: flex; gap: 8px; align-items: flex-start; color: var(--ink-2); font-size: var(--fs-meta); line-height: 1.45; }
+/* The icon follows the text size (em), so at 200 % text it does not shrink beside the words. */
+.status-line .icon { inline-size: 1.2em; block-size: 1.2em; margin-block-start: 0.1em; }
+.status-line .strong { display: block; color: var(--ink); }
+.status-line-success .icon { color: var(--sage-text); }
+.status-line-warning .icon { color: var(--amber-text); }
+.notice { display: flex; gap: 10px; align-items: flex-start; border-radius: var(--radius-tile); padding: 12px 14px; font-size: var(--fs-meta); line-height: 1.45; }
+.notice .icon { inline-size: 1.2em; block-size: 1.2em; margin-block-start: 0.1em; }
+.notice .strong { display: block; }
 .notice-warning { background: var(--amber-bg); color: var(--amber-text); }
 .notice-safety { background: var(--coral-bg); color: var(--coral-text); }
-.notice-quiet { background: var(--sunken); color: var(--ink-2); }
 
 /* Brand and avatar */
 .avatar { display: inline-flex; align-items: center; justify-content: center; flex: none; inline-size: 44px; block-size: 44px; border-radius: 50%; background: var(--action); color: var(--on-action); font-weight: 600; font-size: var(--fs-meta); letter-spacing: -0.02em; overflow: hidden; }
@@ -96,22 +109,52 @@ summary { min-block-size: 44px; padding-block: 11px; box-sizing: border-box; cur
 .brand-head { display: flex; align-items: center; gap: var(--space-row); font-weight: 600; font-size: var(--fs-callout); }
 .hero-head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; }
 .hero-head .lead { max-inline-size: 310px; }
+/* D119: her business name or her own name can be one long word (German compounds): useFitTitle steps the size down
+   until the longest word fits (to 72 %), and only a word longer than that breaks inside the column. No automatic
+   hyphenation: the page's dictionary is not the name's language (pt-BR split "Schö-nheits"). */
+.hero-head .title, .hero-head .lead { max-inline-size: min(100%, 310px); overflow-wrap: anywhere; }
+.hero-head .title { max-inline-size: 100%; font-size: calc(var(--fs-screen-title) * var(--fit-scale, 1)); }
+.hero-head .hero-sub { font-size: calc(var(--fs-body) * var(--fit-scale, 1)); }
+/* D116: her city, or that she visits clients at home, under her name. */
+.hero-head .hero-place { display: flex; align-items: center; justify-content: center; gap: var(--space-xs); max-inline-size: 310px; }
+.hero-place .icon { inline-size: 16px; block-size: 16px; }
 .by { display: flex; align-items: center; justify-content: center; gap: 8px; margin-block-start: 28px; color: var(--ink-2); font-size: var(--fs-footnote); }
 .by svg { inline-size: 18px; block-size: 18px; }
 .by { flex-wrap: wrap; }
-.by-link { color: var(--ink-2); text-decoration: underline; text-underline-offset: 2px; min-block-size: 24px; display: inline-flex; align-items: center; }
-.bm-bg { fill: var(--brand-mark); }
-.bm-fg { stroke: var(--ivory); }
-.bm-dot { fill: var(--rose); }
+/* 44 px tall like every other control (interaction.spec): the brand line is not a sentence, so the inline exemption does not apply. */
+.by-link { color: var(--ink-2); text-decoration: underline; text-underline-offset: 2px; min-block-size: 44px; display: inline-flex; align-items: center; }
+/* The mark has no tile (D119): the "b" in the action orange, its relief in sage, both at least 3:1 on the page
+   (check-contrast.ts). */
+.bm-front { fill: var(--action); }
+.bm-relief { fill: var(--sage); }
 
 /* Form fields */
 .field { display: block; }
 .field > label, .field > .label, .legend { display: block; margin-block-end: 6px; padding-inline: 4px; font-weight: 600; font-size: var(--fs-callout); }
 .field .optional { font-weight: 400; color: var(--ink-2); }
 .input, .textarea, .select { display: block; inline-size: 100%; min-block-size: 52px; padding: 12px 16px; background: var(--sunken); color: var(--ink); border: 1.5px solid var(--field-border); border-radius: var(--radius-input); font-size: var(--fs-body); -webkit-appearance: none; appearance: none; }
+/* A standalone select (SelectField): the chevron says it opens; it is drawn over the field and lets taps through. */
+.select-wrap { position: relative; display: block; }
+.select-wrap .select { padding-inline-end: 44px; }
+.select-chevron { position: absolute; inset-inline-end: 16px; inset-block-start: 50%; inline-size: 18px; block-size: 18px; translate: 0 -50%; rotate: 90deg; color: var(--ink-2); pointer-events: none; }
+/* The search field's clear button (D109) in the page's ink, not the browser's own blue (Chromium paints it blue). */
+.input[type='search']::-webkit-search-cancel-button {
+  appearance: none;
+  inline-size: 18px;
+  block-size: 18px;
+  background-color: var(--ink-2);
+  -webkit-mask: var(--clear-glyph) center / contain no-repeat;
+  mask: var(--clear-glyph) center / contain no-repeat;
+  cursor: pointer;
+}
+.input[type='search'] { --clear-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 6l12 12M18 6L6 18' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E"); }
 .textarea { min-block-size: 104px; resize: vertical; line-height: 1.4; }
 .input::placeholder, .textarea::placeholder { color: var(--ink-2); opacity: 1; }
-.input:focus-visible, .textarea:focus-visible, .select:focus-visible { outline-offset: 2px; }
+/* Focus on a field is its own border, as in the app (`.fieldBorder(focused:)`, owner 2026-11-28): rose-text at 2 px
+   (the 1.5 px border plus a half pixel drawn inward, so the text does not move), no second ring around it. Coral while
+   it holds an error, focused or not. Both are 3:1 or more on the field and the page (focus-ring.test.ts). */
+.input:focus, .textarea:focus, .select:focus { outline: none; border-color: var(--focus); box-shadow: inset 0 0 0 0.5px var(--focus); }
+.input[aria-invalid='true']:focus, .textarea[aria-invalid='true']:focus { border-color: var(--coral-text); box-shadow: inset 0 0 0 0.5px var(--coral-text); }
 .input[aria-invalid='true'], .textarea[aria-invalid='true'] { border-color: var(--coral-text); }
 .input-code { font-size: var(--fs-section); letter-spacing: 0.3em; text-align: center; font-variant-numeric: tabular-nums; direction: ltr; }
 .input-phone { display: grid; grid-template-columns: minmax(96px, 36%) 1fr; gap: var(--space-sm); }
@@ -138,10 +181,12 @@ fieldset { border: 0; padding: 0; margin: 0; min-inline-size: 0; }
 .option .price { font-weight: 600; font-size: var(--fs-callout); text-align: end; }
 
 /* Yes/No and other short choices */
-.segmented { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; padding: 4px; background: var(--sunken); border: 1.5px solid var(--field-border); border-radius: var(--radius-tile); }
-.segmented label { position: relative; display: flex; }
+/* Segments share the row while their words fit; a long language at 320 px (German "+2 Begleitpersonen") wraps the
+   segments onto a second row instead of pushing the page sideways (WCAG 1.4.10). */
+.segmented { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; background: var(--sunken); border: 1.5px solid var(--field-border); border-radius: var(--radius-tile); }
+.segmented label { position: relative; display: flex; flex: 1 1 auto; min-inline-size: 0; }
 .segmented input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-.segmented span { display: flex; flex: 1; align-items: center; justify-content: center; min-block-size: 44px; border-radius: var(--radius-control); font-weight: 600; text-align: center; padding-inline: 8px; }
+.segmented span { display: flex; flex: 1; align-items: center; justify-content: center; min-block-size: 44px; border-radius: var(--radius-control); font-weight: 600; text-align: center; padding-inline: 8px; overflow-wrap: anywhere; }
 .segmented input:checked + span { background: var(--surface); box-shadow: 0 1px 3px rgba(46, 51, 41, 0.18); }
 .segmented input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
 .question { background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--radius-card); padding: 18px; box-shadow: var(--e1); }
@@ -150,6 +195,12 @@ fieldset { border: 0; padding: 0; margin: 0; min-inline-size: 0; }
 .question > legend { float: inline-start; inline-size: 100%; padding: 0; margin-block-end: 12px; }
 .question > legend + * { clear: both; }
 .question .hint { color: var(--ink-2); font-size: var(--fs-meta); margin-block: -6px 12px; display: block; }
+
+/* Cl-10, her own form: on the review the question reads as a quiet label above the answer (the row's first line is
+   bold by default), the answer keeps her line breaks, and "Change" is a 44 px target beside it. */
+.list-row .grow > .review-question { display: block; font-weight: 400; color: var(--ink-2); font-size: var(--fs-meta); }
+.list-row .grow > .review-answer { white-space: pre-line; overflow-wrap: anywhere; }
+.list-row > .link-button { display: inline-flex; align-items: center; flex: none; min-block-size: 44px; }
 
 /* Tabs (portal) */
 .tabs { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; padding: 4px; background: var(--sunken); border-radius: var(--radius-tile); }
@@ -272,6 +323,7 @@ dialog.sheet::backdrop { background: rgba(46, 51, 41, 0.38); -webkit-backdrop-fi
    chosen one. `forced-color-adjust: none` only where the colours set are system colours (they follow the theme) and
    on the brand mark, which is a logo. */
 @media (forced-colors: active) {
+  .input[type='search']::-webkit-search-cancel-button { forced-color-adjust: none; background-color: CanvasText; }
   .option, .slot, .chip, .tab, .segmented span, .cal-day, .card, .question, .well, .notice, .status, .pill, .lang-button {
     border: 1px solid CanvasText;
   }
@@ -294,7 +346,11 @@ dialog.sheet::backdrop { background: rgba(46, 51, 41, 0.38); -webkit-backdrop-fi
   .slot[aria-disabled='true'], .cal-day[aria-disabled='true'], .btn:disabled, .btn[aria-disabled='true'] { color: GrayText; border-color: GrayText; opacity: 1; }
   .progress i { border: 1px solid CanvasText; }
   .progress i.on { forced-color-adjust: none; background: CanvasText; }
-  .btn-primary, .btn-hero { border: 2px solid ButtonText; }
+  .btn-primary, .btn-hero, .btn-destructive-confirm { border: 2px solid ButtonText; }
+  /* Forced colours repaint the border in one system colour, so a focused field gets the system outline instead. */
+  .input:focus, .textarea:focus, .select:focus { outline: 2px solid Highlight; outline-offset: -2px; }
   :focus-visible, .option:has(input:focus-visible), .segmented input:focus-visible + span { outline-color: Highlight; }
+  /* One silhouette in the text colour: the letter stays readable on any forced background. */
   .brand-mark { forced-color-adjust: none; }
+  .bm-front, .bm-relief { fill: CanvasText; }
 }

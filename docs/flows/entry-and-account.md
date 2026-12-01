@@ -13,7 +13,8 @@ Audit findings of this area verified as fixed in the current code (not re-report
 - 🔧 ENTRY-ACCOUNT-01 every notification tap opens its item (7f99c60; see [home-and-alerts.md](home-and-alerts.md)).
 - 🔧 ENTRY-ACCOUNT-02 a resumed setup gets its vault keys, or Locked with restore when clients exist (e89f868).
 - 🔧 ENTRY-ACCOUNT-03 a second Apple ID meets "This iPhone holds another workspace" (d28d767, D-B).
-- 🔧 ENTRY-ACCOUNT-07 sign-out unregisters the push token while the session exists (0222c0e); server pruning of
+- 🔧 ENTRY-ACCOUNT-07 sign-out unregisters the push token while the session exists (0222c0e; since w5-busy after
+  Welcome is on screen, so the sign-out no longer waits up to 4 s for it); server pruning of
   invalid tokens exists (`firebase/functions/src/push/notifyOwner.ts:16`). Server de-dup across uids 🔧 9624cc3b (wave 5 SV-04: `registerDevice` removes the same token from any other account).
 - 🔧 ENTRY-ACCOUNT-08 Locked has "Can't open it?" (support, sign out that keeps the data) (fa7993e).
 - 🔧 ENTRY-ACCOUNT-09 deleting the account ends the session at once; the done sheet shows over Welcome (26d24ed).
@@ -70,13 +71,13 @@ setup; for the goal the booking-link card says what is left and Home shows "Put 
 Taps from Welcome to Home: Apple sheet + 3 steps + Ready = about 5 taps when she keeps the suggestions.
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| About: name (prefilled from Apple once), business name, region menu | draft | yes | ✅ | Region sets currency, time zone, page languages (`AboutStepView.swift:34-57`) |
+| About: name (prefilled from Apple once), business name, WhatsApp for clients with a country code | draft | yes | 🔧 ONB-1 | The region row moved to Where (D115) |
+| Where do you see clients?: Country, My place / Home visits / Both, address search, area | draft → booking setup on Go to Home | yes | 🔧 ONB-1 | All optional; Continue always works (D115) |
 | Back on About | asks "Use another Apple ID?" / "Use another phone number?", then signs out | yes | 🔧 178b8f0 | ENTRY-07 |
 | Profession | draft; tags, words and record fields follow it | yes | ✅ | 🔧 w5-ts6: turning one off that drops its service picks says so, with Undo (E07) |
 | Services: first service, duration, price (optional), extras, Add your own | draft | yes | ✅ | No hours step: the starter week goes online as is, flagged in 6.7 (SET-03) · 🔧 w5-ts6: removing her own service (one tap) is a toast with Undo (E10); a refused service keeps the sheet open with a problem toast (E09) |
-| Ready: tiles, "Change them anytime in More" note | information | yes | ✅ | |
-| Ready: booking-link card "Ready once you go online" | says what is left: go online in More, Booking page; WhatsApp for clients when none | yes | 🔧 450fa13 | ENTRY-01 (Home takes over: HOME-01, w3-entry) |
-| Ready: Import clients | 4.6 Import sheet (region and term from the draft) | yes | 🔧 e89f868 | Works on a resumed setup now (keys installed) |
+| Ready: readiness checklist (link checked live, where, services, suggested hours, WhatsApp) | each row back to its step; link → Change sheet | yes | 🔧 ONB-1, w5-left | Same list as Booking page (D115); Required / Optional / Check chips until a row is done |
+| Ready: Import clients | removed (owner: no import before she knows the app, D42) | - | 🔧 ONB-1 | Import stays in Clients |
 | Ready: Go to Home | saves the workspace → App (Home) | yes | ✅ | Error inline: "We could not save your workspace..." with the button still there · 🔧 w5-ts6: also a problem toast with Try again (E11); a WhatsApp number or address that did not reach Booking page is a toast on Home with Open (it was swallowed); Ready announces its title to VoiceOver |
 | Ready: Back | Your first service | yes | 🔧 178b8f0 | ENTRY-07 |
 States: saving (button busy), save error inline (`onb.ready.saveError`); catalog missing → Storage unavailable.
@@ -117,8 +118,9 @@ it for 15 minutes; the inline "sign in again" errors of sync and publishing poin
 ## Account
 
 ### 7.1 Account  (Account/) - see [business-settings.md](business-settings.md) 7.1
-Element table there. Sign out: confirmation (kept; flow-lighter inventory lists it as a candidate to drop) → push
-token removed → Welcome; the records stay sealed on this iPhone.
+Element table there. Sign out: confirmation (kept; flow-lighter inventory lists it as a candidate to drop) → Welcome
+at once (keys out of memory, profile forgotten) → push token removed in the background, with her token for that one
+call, then the provider signs out; the records stay sealed on this iPhone (🔧 w5-busy).
 
 ### 7.1a Delete account  (Account/Sheets/DeleteAccountSheet.swift, Support/AccountDeletionFlow.swift)
 Reached from: Account, "Delete account".

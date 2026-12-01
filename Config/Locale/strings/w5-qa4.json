@@ -1,0 +1,34 @@
+{
+ "languages": [
+  "en",
+  "pt-BR",
+  "pt-PT",
+  "es-MX",
+  "es",
+  "it",
+  "fr",
+  "de",
+  "tr",
+  "id",
+  "hi",
+  "ar"
+ ],
+ "strings": [
+  [
+   "scheduling.time.nextDay",
+   "Text button under 'No free times this day' in New appointment and Reschedule when the day is picked with the date picker: moves to the next day (QA-04a). Late in the evening today has no time left.",
+   "Next day",
+   "Próximo dia",
+   "Dia seguinte",
+   "Día siguiente",
+   "Día siguiente",
+   "Giorno successivo",
+   "Jour suivant",
+   "Nächster Tag",
+   "Sonraki gün",
+   "Hari berikutnya",
+   "अगला दिन",
+   "اليوم التالي"
+  ]
+ ]
+}

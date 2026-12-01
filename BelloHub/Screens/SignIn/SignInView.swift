@@ -98,9 +98,9 @@ struct SignInView: View {
                 .foregroundStyle(Palette.ink)
                 .accessibilityAddTraits(.isHeader)
                 .accessibilityIdentifier("signIn.title")
-            Text(subtitle)
-                .font(Typography.body)
-                .foregroundStyle(Palette.ink2)
+            if let subtitle {
+                ScreenIntro(subtitle)
+            }
         }
     }
 
@@ -111,9 +111,10 @@ struct SignInView: View {
         }
     }
 
-    private var subtitle: LocalizedStringKey {
+    /// None on the code step: its title already says what to do (COPY-1).
+    private var subtitle: LocalizedStringKey? {
         switch viewModel.step {
-        case .code: "onb.signIn.code.subtitle"
+        case .code: nil
         case .phone: mode == .create ? "onb.signIn.create.subtitle" : "onb.signIn.subtitle"
         }
     }
@@ -123,7 +124,7 @@ struct SignInView: View {
     private var phoneStep: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
             HStack(spacing: Spacing.row) {
-                SignInRegionMenu(region: $viewModel.region, regions: viewModel.regions)
+                CallingCodeMenu(region: $viewModel.region, regions: viewModel.regions)
                 TextField(text: $viewModel.phoneInput, prompt: .prompt("onb.signIn.phone.label")) {
                     Text("onb.signIn.phone.label")
                 }
@@ -135,7 +136,7 @@ struct SignInView: View {
                     .padding(.horizontal, Spacing.md)
                     .frame(minHeight: 56)
                     .background(Palette.surface, in: fieldShape)
-                    .overlay { fieldShape.strokeBorder(phoneBorder, lineWidth: 1.5) }
+                    .fieldBorder(focused: focus == .phone, error: phoneHasError, in: fieldShape)
                     .accessibilityIdentifier("signIn.phoneField")
             }
             if let problem = viewModel.phoneProblem {
@@ -183,7 +184,7 @@ struct SignInView: View {
                 .foregroundStyle(Palette.ink)
                 .frame(minHeight: 64)
                 .background(Palette.surface, in: fieldShape)
-                .overlay { fieldShape.strokeBorder(codeBorder, lineWidth: 1.5) }
+                .fieldBorder(focused: focus == .code, error: viewModel.authError != nil, in: fieldShape)
                 .accessibilityLabel(Text("onb.signIn.code.label"))
                 .accessibilityIdentifier("signIn.codeField")
             if let error = viewModel.authError { errorText(error) }
@@ -216,7 +217,10 @@ struct SignInView: View {
             case .phone:
                 Button(action: viewModel.sendCode) { Text("onb.signIn.send") }
                     .buttonStyle(.belloPrimary)
-                    .disabled(!viewModel.canSend)
+                    .buttonLoading(viewModel.isWorking)
+                    // canSend is false while it works; the loading button already ignores taps, so it is not greyed.
+                    // While the Apple sign-in works, the phone path waits: two ways in at once would race.
+                    .disabled((!viewModel.canSend && !viewModel.isWorking) || appleSignIn.isWorking)
                     .accessibilityIdentifier("signIn.sendButton")
                 FlowLayout(spacing: Spacing.xs, lineSpacing: 0, isCentered: true) {
                     switchPrompt
@@ -225,7 +229,8 @@ struct SignInView: View {
             case .code:
                 Button(action: viewModel.verify) { Text("onb.signIn.verify") }
                     .buttonStyle(.belloPrimary)
-                    .disabled(!viewModel.canVerify)
+                    .buttonLoading(viewModel.isWorking)
+                    .disabled(!viewModel.canVerify && !viewModel.isWorking)
                     .accessibilityIdentifier("signIn.verifyButton")
                 Button(action: viewModel.useDifferentNumber) { Text("onb.signIn.differentNumber") }
                     .buttonStyle(.belloTertiary)
@@ -245,9 +250,8 @@ struct SignInView: View {
     private var switchLink: some View {
         Button(action: onSwitchMode) {
             Text(mode == .create ? "onb.welcome.signIn" : "onb.signIn.create")
-                .font(Typography.metaStrong).foregroundStyle(Palette.roseText)
-                .frame(minHeight: Spacing.touchTarget)
         }
+        .buttonStyle(.belloLink)
         .accessibilityIdentifier("signIn.switchModeButton")
     }
 
@@ -259,27 +263,21 @@ struct SignInView: View {
         RoundedRectangle(cornerRadius: Radius.input, style: .continuous)
     }
 
-    private var phoneBorder: Color {
-        viewModel.phoneProblem == nil && viewModel.authError == nil ? Palette.fieldBorder : Palette.coralText
-    }
-
-    private var codeBorder: Color {
-        viewModel.authError == nil ? Palette.fieldBorder : Palette.coralText
+    private var phoneHasError: Bool {
+        viewModel.phoneProblem != nil || viewModel.authError != nil
     }
 
     private var codeBinding: Binding<String> {
         Binding(get: { viewModel.code }, set: { viewModel.codeChanged($0) })
     }
 
+    /// The code could not be sent or checked: the level 3 card, as every failed step (D125), not a bare coral line.
     private func errorText(_ error: AuthError) -> some View {
-        Text(message(for: error))
-            .font(Typography.footnote)
-            .foregroundStyle(Palette.coralText)
-            .accessibilityAddTraits(.updatesFrequently)
+        ErrorNotice(message: message(for: error).resolved(in: locale))
             .accessibilityIdentifier("signIn.error")
     }
 
-    private func message(for error: AuthError) -> LocalizedStringKey {
+    private func message(for error: AuthError) -> LocalizedStringResource {
         switch error {
         case .invalidPhone: "onb.signIn.error.phone"
         case .invalidCode: "onb.signIn.error.code"

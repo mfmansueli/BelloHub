@@ -69,7 +69,7 @@ final class AccessibilityAuditUITests: XCTestCase {
 
     private func walkOnboarding(locale: String, largestText: Bool, tag: String) throws {
         let app = launch(locale: locale, largestText: largestText, arguments: [])
-        XCTAssertTrue(app.staticTexts["welcome.tagline"].waitToExist(timeout: 10), "\(tag) welcome")
+        XCTAssertTrue(app.staticTexts["welcome.headline"].waitToExist(timeout: 10), "\(tag) welcome")
         try audit(app, "\(tag) welcome")
         app.tapButton("welcome.phoneButton")
         XCTAssertTrue(app.staticTexts["signIn.title"].waitToExist(timeout: 5), "\(tag) sign in")
@@ -82,6 +82,7 @@ final class AccessibilityAuditUITests: XCTestCase {
         try audit(app, "\(tag) onboarding about")
         app.type("Maria Silva", intoField: "onboarding.about.nameField")
         app.tapButton("onboarding.about.continueButton")
+        app.tapButton("onboarding.workplace.continueButton")
         app.tapButton("onboarding.profession.choice.esthetician")
         try audit(app, "\(tag) onboarding profession")
         app.terminate()
@@ -110,15 +111,17 @@ final class AccessibilityAuditUITests: XCTestCase {
         app.tab(4).tap()
         XCTAssertTrue(app.buttons["more.accountRow"].waitToExist(timeout: 5), "\(tag) more")
         try audit(app, "\(tag) more")
-        try walkMoreRow(app, row: "more.accountRow", first: app.textFields["account.nameField"], tag: "\(tag) account")
-        try walkMoreRow(app, row: "more.planRow", first: app.buttons["plan.choice.yearly"], tag: "\(tag) plan")
-        try walkMoreRow(
+        try walkSettingsRow(
+            app, row: "more.accountRow", first: app.textFields["account.nameField"], tag: "\(tag) account"
+        )
+        try walkSettingsRow(app, row: "more.planRow", first: app.buttons["plan.choice.yearly"], tag: "\(tag) plan")
+        try walkSettingsRow(
             app, row: "more.privacyRow", first: app.buttons["privacy.recoveryKeyRow"], tag: "\(tag) privacy"
         )
-        try walkMoreRow(
+        try walkSettingsRow(
             app, row: "more.bookingPageRow", first: app.navigationBars.firstMatch, tag: "\(tag) booking page"
         )
-        try walkMoreRow(app, row: "more.servicesRow", first: app.navigationBars.firstMatch, tag: "\(tag) services")
+        try walkSettingsRow(app, row: "more.servicesRow", first: app.navigationBars.firstMatch, tag: "\(tag) services")
         app.terminate()
     }
 
@@ -126,7 +129,7 @@ final class AccessibilityAuditUITests: XCTestCase {
     /// audited too.
     private func walkWorkplace(locale: String, largestText: Bool, tag: String) throws {
         let app = launch(locale: locale, largestText: largestText, arguments: ["-uiSeed", "onboarded"])
-        app.openMoreRow("more.bookingPageRow")
+        app.openSettingsRow("more.bookingPageRow")
         XCTAssertTrue(app.scrollUntilExists(app.buttons["bookingSettings.workplaceRow"]), "\(tag) workplace row")
         try audit(app, "\(tag) booking page, where you work row")
         app.tapButton("bookingSettings.workplaceRow")
@@ -163,9 +166,8 @@ final class AccessibilityAuditUITests: XCTestCase {
 
         app.openCalendarTab()
         try audit(app, "\(tag) calendar day")
-        let modes = app.segmentedControls["calendar.modePicker"]
-        if modes.waitToExist(timeout: 5) {
-            modes.buttons.element(boundBy: 1).tap()
+        if app.segmentedChoiceForm("calendar.modePicker") != nil {
+            app.chooseSegment("calendar.modePicker", index: 1)
             try audit(app, "\(tag) calendar week")
         }
         app.terminate()
@@ -191,7 +193,7 @@ final class AccessibilityAuditUITests: XCTestCase {
         )
     }
 
-    private func walkMoreRow(_ app: XCUIApplication, row: String, first: XCUIElement, tag: String) throws {
+    private func walkSettingsRow(_ app: XCUIApplication, row: String, first: XCUIElement, tag: String) throws {
         app.bringIntoView(app.buttons[row])
         app.tapButton(row)
         XCTAssertTrue(first.waitToExist(timeout: 8), tag)

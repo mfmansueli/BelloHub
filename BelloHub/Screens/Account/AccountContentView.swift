@@ -6,7 +6,8 @@
 import SwiftUI
 
 /// Her profile (name, business name, phone, profession, region and booking link), Language and region, sign-out and
-/// the delete-account flow. The avatar shows her initials: v1 has no profile photo (see the S10 notes).
+/// the delete-account flow. Her photo is the circle at the top (`EditablePhotoAvatar`); while the booking page settings
+/// show it ("Show my photo on my booking page", D109) one line under the circle says it is on her booking page too.
 struct AccountContentView: View {
     @State private var viewModel: AccountViewModel
     @State private var confirmsSignOut = false
@@ -15,6 +16,7 @@ struct AccountContentView: View {
     @Environment(BookingSetupService.self) private var bookingSetup
     @Environment(BookingSyncService.self) private var bookingSync: BookingSyncService?
     @Environment(SessionService.self) private var session: SessionService?
+    @Environment(AvatarPhotoService.self) private var photos: AvatarPhotoService?
 
     init(
         profile: ProfileService, account: AccountService, session: SessionService, toasts: ToastService? = nil,
@@ -31,11 +33,15 @@ struct AccountContentView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.lg) {
                 header
+                photoOnPageNote
                 notices
                 profileSection
                 factsSection
                 preferencesSection
                 sessionSection
+                #if DEBUG
+                SetupPreviewRow()
+                #endif
             }
             .padding(.horizontal, Spacing.gutter)
             .padding(.top, Spacing.md)
@@ -43,29 +49,16 @@ struct AccountContentView: View {
         }
         .background(Palette.bg)
         .navigationTitle(Text("account.title"))
-        .navigationBarTitleDisplayMode(.large)
+        .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .confirmationAction) {
-                Button(action: viewModel.save) { Text("account.save") }
+                Button(role: .confirm, action: viewModel.save)
                     .disabled(!viewModel.canSave)
                     .accessibilityIdentifier("account.saveButton")
                     .keyboardShortcut(.defaultAction)
             }
         }
-        .confirmationDialog(
-            Text("more.signOut.confirmTitle"), isPresented: $confirmsSignOut, titleVisibility: .visible
-        ) {
-            Button(role: .destructive, action: viewModel.confirmSignOut) { Text("more.signOut.confirm") }
-                .accessibilityIdentifier("account.signOutConfirmButton")
-            Button(role: .cancel) {} label: { Text("common.cancel") }
-        } message: {
-            // TS-06 (E16): the changes sign-out would delete are counted here; the words are `SignOutWarning`'s.
-            Text(verbatim: SignOutWarning.message(
-                String(interface: LocalizedStringResource("more.signOut.confirmMessage")),
-                unsentChanges: session?.user.map { bookingSync?.unsentChangeCount(userID: $0.id) ?? 0 } ?? 0
-            ))
-        }
-        .sheet(isPresented: deletionSheetBinding) {
+        .belloSheet(isPresented: deletionSheetBinding) {
             DeleteAccountSheet(viewModel: viewModel)
         }
     }
@@ -73,25 +66,30 @@ struct AccountContentView: View {
     // MARK: - Sections
 
     private var header: some View {
-        HStack(spacing: Spacing.md) {
-            Avatar(name: viewModel.displayName, id: viewModel.stored?.id.uuidString ?? "", size: 72)
-            Text("account.photo.note").font(Typography.meta).foregroundStyle(Palette.ink2)
-        }
-        .accessibilityElement(children: .combine)
+        // Her photo, changed with a tap on the circle as everywhere else (`EditablePhotoAvatar`).
+        EditablePhotoAvatar(
+            name: viewModel.displayName, ownerID: viewModel.stored?.id, size: 88, identifier: "account.photo",
+            prefersFrontCamera: true
+        )
+        .frame(maxWidth: .infinity)
     }
 
+    /// Only while the page shows her photo, once her booking settings were read (D109), and only when there is a
+    /// photo: without one the page shows her initials, so "this photo also shows" would point at nothing.
+    @ViewBuilder
+    private var photoOnPageNote: some View {
+        if bookingSetup.hasLoaded, bookingSetup.setup.page.showsPhoto,
+           let id = viewModel.stored?.id, photos?.hasPhoto(id) == true {
+            FooterNote(text: "account.photo.onPage", icon: .globe)
+                .accessibilityIdentifier("account.photoOnPageNote")
+        }
+    }
+
+    /// A failed save only. The "Saved." box is gone (D125): Save greys out, the haptic plays and VoiceOver hears it.
     @ViewBuilder
     private var notices: some View {
         if let message = viewModel.errorMessage {
             ErrorNotice(message: message).accessibilityIdentifier("account.error")
-        }
-        if viewModel.saved {
-            InlineNotice(style: .info, title: "account.saved")
-                .accessibilityIdentifier("account.savedNotice")
-                .task {
-                    try? await Task.sleep(for: .seconds(3))
-                    viewModel.dismissSaved()
-                }
         }
     }
 
@@ -111,14 +109,15 @@ struct AccountContentView: View {
         }
     }
 
-    /// What she cannot change here: her phone (sign-in; none with Apple), profession (setup) and the booking address.
+    /// Her phone (sign-in; none with Apple) and the booking link, which she cannot change here, and her profession,
+    /// which opens the same cards as the setup (D115).
     private var factsSection: some View {
         SettingsSection(title: "account.section.details") {
             ListCard(dividerInset: Spacing.md) {
                 if viewModel.showsSignInPhone {
                     factRow("account.field.phone", value: phoneText, identifier: "account.phoneRow")
                 }
-                factRow("account.field.profession", value: professionText, identifier: "account.professionRow")
+                professionRow
                 bookingLinkRow
             }
         }
@@ -128,7 +127,7 @@ struct AccountContentView: View {
         SettingsSection(title: "account.section.preferences") {
             ListCard(dividerInset: 72) {
                 NavigationLink(value: MoreRoute.languageRegion) {
-                    MoreRow(
+                    SettingsRow(
                         icon: .globe, tint: .sage, title: Text("account.row.languageRegion"),
                         subtitle: Text(spoken: regionText, locale: locale), showsChevron: true
                     )
@@ -143,14 +142,26 @@ struct AccountContentView: View {
         SettingsSection(title: "account.section.session") {
             ListCard(dividerInset: 72) {
                 Button { confirmsSignOut = true } label: {
-                    MoreRow(
+                    SettingsRow(
                         icon: .logout, tint: .neutral, title: Text("more.signOut"),
                         subtitle: Text("account.signOut.subtitle")
                     )
                 }
                 .accessibilityIdentifier("account.signOutButton")
+                .anchoredConfirmation(Text("more.signOut.confirmTitle"), isPresented: $confirmsSignOut) {
+                    Button(role: .destructive, action: viewModel.confirmSignOut) { Text("more.signOut.confirm") }
+                        .accessibilityIdentifier("account.signOutConfirmButton")
+                    Button(role: .cancel) {} label: { Text("common.cancel") }
+                } message: {
+                    // TS-06 (E16): the changes sign-out would delete are counted here; the words are
+                    // `SignOutWarning`'s.
+                    Text(verbatim: SignOutWarning.message(
+                        String(interface: LocalizedStringResource("more.signOut.confirmMessage")),
+                        unsentChanges: session?.user.map { bookingSync?.unsentChangeCount(userID: $0.id) ?? 0 } ?? 0
+                    ))
+                }
                 Button { viewModel.send(.tappedDelete) } label: {
-                    MoreRow(
+                    SettingsRow(
                         icon: .trash, tint: .rose, title: Text("account.delete"),
                         subtitle: Text("account.delete.subtitle")
                     )
@@ -161,6 +172,26 @@ struct AccountContentView: View {
     }
 
     // MARK: - Parts
+
+    private var professionRow: some View {
+        NavigationLink(value: MoreRoute.profession) {
+            HStack(spacing: Spacing.row) {
+                VStack(alignment: .leading, spacing: Spacing.xxs) {
+                    Text("account.field.profession").font(Typography.meta).foregroundStyle(Palette.ink2)
+                    Text(verbatim: professionText.isEmpty ? "—" : professionText)
+                        .font(Typography.body).foregroundStyle(Palette.ink)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                Image(icon: .forward).foregroundStyle(Palette.ink3).accessibilityHidden(true)
+            }
+            .padding(.horizontal, Spacing.md)
+            .padding(.vertical, Spacing.sm)
+            .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("account.professionRow")
+    }
 
     private func factRow(_ title: LocalizedStringKey, value: String, identifier: String) -> some View {
         VStack(alignment: .leading, spacing: Spacing.xxs) {

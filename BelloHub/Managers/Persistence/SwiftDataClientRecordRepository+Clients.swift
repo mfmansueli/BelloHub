@@ -41,7 +41,7 @@ extension SwiftDataClientRecordRepository {
         }
         let owned: [VaultKind] = [
             .appointment, .treatmentRecord, .incident, .photo, .healthForm, .consent, .patchTest, .sessionPlan,
-            .messageLog, .checkin
+            .messageLog, .checkin, .avatarPhoto, .avatarOriginal, .formLink, .formResponse
         ]
         for kind in owned {
             try deleteItems(kind: kind, ownerID: id)
@@ -55,6 +55,13 @@ extension SwiftDataClientRecordRepository {
         try values(RegistrationLedgerEntry.self, from: items(kind: .registration))
             .sorted { ($0.registeredAt, $0.clientID.uuidString) < ($1.registeredAt, $1.clientID.uuidString) }
     }
+
+    #if DEBUG
+    func clearRegistrationLedger() throws {
+        delete(try items(kind: .registration))
+        try commit()
+    }
+    #endif
 
     func healthForms(for clientID: UUID) throws -> [HealthForm] {
         try values(HealthForm.self, from: items(kind: .healthForm, ownerID: clientID))

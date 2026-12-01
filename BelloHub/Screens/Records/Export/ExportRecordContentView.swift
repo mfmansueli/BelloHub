@@ -29,7 +29,7 @@ struct ExportRecordContentView: View {
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {
-                        Button { dismiss() } label: { Text("common.close") }
+                        Button(role: .close) { dismiss() }
                             .accessibilityIdentifier("exportRecord.closeButton")
                             .keyboardShortcut(.cancelAction)
                     }
@@ -37,7 +37,7 @@ struct ExportRecordContentView: View {
         }
         .task { await viewModel.loadAsync() }
         .onDisappear { viewModel.discardFile() }
-        .sheet(isPresented: $isSharing) {
+        .systemSheet(isPresented: $isSharing) {
             if case .ready(let file) = viewModel.phase {
                 ActivityShareSheet(url: file.url) { completed in
                     isSharing = false
@@ -47,7 +47,6 @@ struct ExportRecordContentView: View {
             }
         }
         .presentationDetents([.large])
-        .presentationBackground(Palette.bg)
         .interactiveDismissDisabled(viewModel.isWorking)
     }
 
@@ -74,7 +73,7 @@ struct ExportRecordContentView: View {
     private var form: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.lg) {
-                Text("exportRecord.intro").font(Typography.meta).foregroundStyle(Palette.ink2)
+                ScreenIntro("exportRecord.intro")
                 if let message = viewModel.exportErrorMessage {
                     ErrorNotice(
                         message: message, actionTitle: "recordHistory.error.dismiss",
@@ -82,13 +81,15 @@ struct ExportRecordContentView: View {
                     )
                     .accessibilityIdentifier("exportRecord.error")
                 }
-                audience
                 clientCard
+                audience
                 includes
-                ChoiceChips(
-                    title: "exportRecord.period", options: ExportPeriod.allCases,
-                    isSelected: { viewModel.options.period == $0 }, label: { $0.title.resolved(in: locale) },
-                    identifier: { "exportRecord.period.\($0.rawValue)" }, onSelect: { viewModel.options.period = $0 }
+                // Two peers (D108 rule 3).
+                SegmentedChoiceRow(
+                    title: "exportRecord.period",
+                    selection: Binding(get: { viewModel.options.period }, set: { viewModel.options.period = $0 }),
+                    options: ExportPeriod.allCases, label: { $0.title.resolved(in: locale) },
+                    identifier: "exportRecord.periodPicker"
                 )
                 FooterNote(text: "exportRecord.footer", icon: .lock)
             }
@@ -101,13 +102,12 @@ struct ExportRecordContentView: View {
 
     private var audience: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            Picker(selection: Binding(get: { viewModel.options.audience }, set: viewModel.setAudience)) {
-                ForEach(ExportAudience.allCases) { Text($0.title.resolved(in: locale)).tag($0) }
-            } label: {
-                Text("exportRecord.audience")
-            }
-            .pickerStyle(.segmented)
-            .accessibilityIdentifier("exportRecord.audience")
+            SegmentedChoiceRow(
+                title: "exportRecord.audience",
+                selection: Binding(get: { viewModel.options.audience }, set: viewModel.setAudience),
+                options: ExportAudience.allCases, label: { $0.title.resolved(in: locale) },
+                identifier: "exportRecord.audience", titleStyle: .menuOnly
+            )
             Text(viewModel.options.audience == .client
                 ? "exportRecord.audience.clientHint" : "exportRecord.audience.doctorHint")
                 .font(Typography.footnote).foregroundStyle(Palette.ink2)
@@ -117,16 +117,21 @@ struct ExportRecordContentView: View {
     private var clientCard: some View {
         let formatters = viewModel.business.formatters(displayLocale: locale)
         let name = viewModel.client?.name ?? ""
-        return HStack(spacing: Spacing.md) {
-            Avatar(name: name, id: viewModel.clientID.uuidString, size: 48).fixedAvatarText()
+        // D128: the kit's client header (D126) on top, as on every flow about one client; the export's own summary
+        // (treatments, consent) stays under it on the same card.
+        return VStack(alignment: .leading, spacing: Spacing.sm) {
+            ClientSummaryHeader(
+                name: name, clientID: viewModel.clientID,
+                important: viewModel.client.map { ImportantToKnow($0) }
+                    ?? ImportantToKnow(allergies: [], sensitivities: [], note: nil),
+                style: .embedded, identifier: "exportRecord.clientHeader"
+            )
             VStack(alignment: .leading, spacing: Spacing.xxs) {
-                Text(verbatim: name).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
                 Text(spoken: LocalizedStringResource(
                     "exportRecord.summary.treatments", defaultValue: "Treatments: \(viewModel.summary.treatmentCount)"
                 ), locale: locale).font(Typography.meta).foregroundStyle(Palette.ink2)
                 Text(consentLine(formatters)).font(Typography.meta).foregroundStyle(Palette.ink2)
             }
-            Spacer(minLength: 0)
         }
         .padding(Spacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -146,8 +151,7 @@ struct ExportRecordContentView: View {
 
     private var includes: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            Text("exportRecord.include").font(Typography.section).foregroundStyle(Palette.ink)
-                .accessibilityAddTraits(.isHeader)
+            SectionHeader("exportRecord.include", placement: .inline)
             ListCard(dividerInset: Spacing.md) {
                 toggle(
                     "exportRecord.health", "exportRecord.health.detail", id: "health",
@@ -179,7 +183,7 @@ struct ExportRecordContentView: View {
         let allowed = viewModel.options.allowsInternalNotes
         return ToggleRow(
             title: text("exportRecord.notes"),
-            subtitle: allowed ? text("exportRecord.notes.detail") : text("exportRecord.notes.clientCopy"),
+            subtitle: allowed ? nil : text("exportRecord.notes.clientCopy"),
             isOn: Binding(
                 get: { viewModel.options.effectiveIncludesInternalNotes },
                 set: { viewModel.options.includeInternalNotes = $0 }
@@ -191,15 +195,13 @@ struct ExportRecordContentView: View {
 
     private var exportBar: some View {
         FlowBottomBar {
+            // No `.disabled`: the bar shows only on the form, where the one thing that stops an export is the export
+            // already running, and the loading button ignores taps without looking greyed out.
             Button { viewModel.export() } label: {
-                if viewModel.isWorking {
-                    ProgressView()
-                } else {
-                    Label { Text("exportRecord.export") } icon: { Image(icon: .download) }
-                }
+                Label { Text("exportRecord.export") } icon: { Image(icon: .download) }
             }
             .buttonStyle(.belloPrimary)
-            .disabled(!viewModel.canExport)
+            .buttonLoading(viewModel.isWorking)
             .accessibilityIdentifier("exportRecord.exportButton")
         }
     }

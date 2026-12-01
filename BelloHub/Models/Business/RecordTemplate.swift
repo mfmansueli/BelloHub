@@ -23,9 +23,25 @@ struct RecordTemplate: Identifiable, Hashable, Codable, Sendable {
         self.updatedAt = updatedAt
     }
 
-    /// The fields of one profession, in the catalog's order.
+    /// The visit fields of one profession, in the catalog's order: what the treatment record asks. Client fields
+    /// (D130) are never part of it; `clientFields(for:)` reads those.
     func fields(for profession: ProfessionID) -> [RecordFieldSetting] {
-        fields.filter { $0.profession == profession }
+        visitFields(for: profession)
+    }
+
+    /// The fields asked on every visit of a profession, the catalog's and hers, in the form's order.
+    func visitFields(for profession: ProfessionID) -> [RecordFieldSetting] {
+        fields.filter { $0.profession == profession && $0.place == .visit }
+    }
+
+    /// The fields she keeps on each client's record for a profession ("Campos da ficha"), in her order (D130).
+    func clientFields(for profession: ProfessionID) -> [RecordFieldSetting] {
+        fields.filter { $0.profession == profession && $0.place == .client }
+    }
+
+    /// Her client fields, over the professions she has, that she wants in "Importante saber", in her order.
+    func importantClientFields(for professions: [ProfessionID]) -> [RecordFieldSetting] {
+        fields.filter { professions.contains($0.profession) && $0.place == .client && $0.isOn && $0.showsInImportant }
     }
 
     /// Keys switched on for a profession: what the record form shows.
@@ -40,7 +56,7 @@ struct RecordTemplate: Identifiable, Hashable, Codable, Sendable {
     /// Fields switched on and fields in total over `professions` ("7 of 8 on"). Fields of a profession she no longer
     /// has are not counted.
     func fieldCounts(for professions: [ProfessionID]) -> (on: Int, total: Int) {
-        let counted = fields.filter { professions.contains($0.profession) }
+        let counted = fields.filter { professions.contains($0.profession) && $0.place == .visit }
         return (counted.filter(\.isOn).count, counted.count)
     }
 }

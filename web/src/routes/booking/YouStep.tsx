@@ -13,7 +13,7 @@ import { useBooking } from '../../app/booking/store';
 import { selectedAddOns, totals } from '../../app/booking/summary';
 import { Button } from '../../components/Button';
 import { Icon } from '../../components/Icon';
-import { Notice } from '../../components/Feedback';
+import { StatusLine } from '../../components/Feedback';
 import { PhoneField, TextField } from '../../components/Field';
 import { Screen, Title, TopBar, useDocumentTitle } from '../../components/Layout';
 import { LegalDocumentView } from '../../components/Legal';
@@ -25,6 +25,7 @@ import { ltr } from '../../lib/bidi';
 import { normalizePhone, phoneRegion } from '../../lib/phone';
 import { trustedDeviceFor } from '../../lib/trustedDevice';
 import { useRules } from '../../components/RuleList';
+import { sendFirstCode } from './useVerification';
 
 interface Errors {
   name?: string;
@@ -35,7 +36,7 @@ interface Errors {
 }
 
 export function YouStep({ profile }: { profile: PublicProfile }): JSX.Element | null {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const format = useFormatter();
   const [state, dispatch] = useBooking(profile.slug, profile.regionCode);
   const { draft } = state;
@@ -55,6 +56,8 @@ export function YouStep({ profile }: { profile: PublicProfile }): JSX.Element | 
   const [confirmEmail, setConfirmEmail] = useState(draft.email);
   const [errors, setErrors] = useState<Errors>({});
   const [noticeOpen, setNoticeOpen] = useState(false);
+  // From the tap until Bk-6 opens with the code's answer (WEB-2): the button stays busy and a second tap does nothing.
+  const [sending, setSending] = useState(false);
 
   if (redirect || draft.startsAt === null) return null;
 
@@ -62,6 +65,7 @@ export function YouStep({ profile }: { profile: PublicProfile }): JSX.Element | 
   const summary = service === undefined ? null : totals(service, selectedAddOns(profile.addOns, draft.addOnIds), draft.guests);
 
   const submit = (): void => {
+    if (sending) return;
     const next: Errors = {};
     if (name.trim().length < 2) next.name = t('bk5.err.name');
     if (!normalizePhone(phone, phoneRegion(country)).ok) next.phone = t('bk5.err.phone');
@@ -92,14 +96,19 @@ export function YouStep({ profile }: { profile: PublicProfile }): JSX.Element | 
       navigate(slugRoute(profile.slug, 'firstVisit'));
       return;
     }
-    navigate(slugRoute(profile.slug, 'verify'));
+    // The code goes out from here, so the button that says "Send verification code" is the one that waits; Bk-6 then
+    // opens with the answer (sent, or the error and its way out) instead of sending a second e-mail.
+    setSending(true);
+    void sendFirstCode({ email: details.email, slug: profile.slug, locale, purpose: 'booking', holdKey: draft.holdKey }).then(() => {
+      navigate(slugRoute(profile.slug, 'verify'));
+    });
   };
 
   return (
     <Screen
       top={<TopBar back={slugRoute(profile.slug, 'time')} step={{ current: 3, total: FLOW_STEPS }} />}
       bar={
-        <Button onClick={submit} testId="send-code">
+        <Button busy={sending} onClick={submit} testId="send-code">
           {t('bk5.send')}
         </Button>
       }
@@ -150,9 +159,9 @@ export function YouStep({ profile }: { profile: PublicProfile }): JSX.Element | 
       </p>
 
       {draft.guests > 0 && summary !== null ? (
-        <Notice kind="info" icon="clock" testId="guest-total">
+        <StatusLine icon="clock" testId="guest-total">
           {t('bk5.guestTotal', { total: format.minutes(summary.totalMinutes), name: profile.firstName })}
-        </Notice>
+        </StatusLine>
       ) : null}
 
       {rules.lines.length === 0 ? null : (
@@ -173,9 +182,9 @@ export function YouStep({ profile }: { profile: PublicProfile }): JSX.Element | 
 
       <p class="foot-note">
         {t('bk5.privacy', { name: profile.displayName })}{' '}
-        <button type="button" class="link-button" onClick={() => { setNoticeOpen(true); }} data-testid="notice-open">
+        <Button variant="link" onClick={() => { setNoticeOpen(true); }} testId="notice-open">
           {t('legal.noticeLink')}
-        </button>
+        </Button>
       </p>
       <Sheet open={noticeOpen} onClose={() => { setNoticeOpen(false); }} title={t('legal.noticeLink')} testId="notice-sheet">
         <LegalDocumentView document="client-notice" professionalName={profile.displayName} />

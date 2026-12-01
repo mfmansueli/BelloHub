@@ -38,16 +38,6 @@ struct SchedulingWarningTextTests {
         #expect(entries.allSatisfy { !resolved($0.title).isEmpty })
     }
 
-    @Test("The time warnings are amber, the health ones coral, and her habits are only information")
-    func tones() {
-        let words = text()
-        #expect(words.entry(for: .blocked).tone == .warning)
-        #expect(words.entry(for: .missingPatchTest(hoursBefore: 48)).tone == .safety)
-        #expect(words.entry(for: .contraindicated([])).tone == .safety)
-        #expect(words.entry(for: .cancelsOften(cancelled: 1, noShows: 0)).tone == .info)
-        #expect(words.entry(for: .noHealthForm).tone == .info)
-    }
-
     @Test("An overlap names the other visit's client, or says another appointment when it cannot")
     func overlapNames() {
         let named = text().entry(for: .overlap(with: UUID()))

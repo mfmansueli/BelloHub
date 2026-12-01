@@ -48,8 +48,8 @@ Mark every string that no native has read as `needs_review` in the catalog (stat
 
 ### 2.4 Formatting
 - Only Foundation format styles with an explicit `Locale` argument (`Decimal.FormatStyle.Currency`, `Date.FormatStyle`, `ListFormatStyle`, `Duration.UnitsFormatStyle`, `PersonNameComponents`). **Never** build dates, money or lists by string concatenation. One `Formatters` type in `Managers/Locale/` owns it; views call it.
-- **Do not hard-code expected strings from memory in tests.** For each localization generate the expected value from Foundation with that locale, and add a short list of **hand-verified quirks** as separate tests: `es` and `pt-PT` do not group four-digit numbers (`1234,50 €`), `fr` uses a narrow no-break space as the thousands separator, `hi` uses lakh grouping (`₹1,23,456.00`), `ar` shows Arabic-Indic or Western digits depending on the region, `de` writes `1.234,50 €`, `tr` `₺1.234,50`, `pt-BR` `R$ 1.234,50` (with a no-break space).
-- **Numerals are the locale's**: let Foundation choose; never force Western digits in `ar`/`hi` UI. Fields that carry data (phone, codes, prices typed by the user) **accept any digit system** and normalize to ASCII digits before storing (`DigitNormalizer`, pure, tested with Arabic-Indic `٠١٢٣٤٥٦٧٨٩`, Extended Arabic-Indic `۰۱۲۳۴۵۶۷۸۹` and Devanagari `०१२३४५६७८९`).
+- **Do not hard-code expected strings from memory in tests.** For each localization generate the expected value from Foundation with that locale, and add a short list of **hand-verified quirks** as separate tests: `es` and `pt-PT` do not group four-digit numbers (`1234,50 €`), `fr` uses a narrow no-break space as the thousands separator, `hi` uses lakh grouping (`₹1,23,456.00`), `ar` writes Western digits in every region (`ar_SA` and `ar_EG` too) while `ar_MA` keeps `1.234,50` and the 24-hour clock, `de` writes `1.234,50 €`, `tr` `₺1.234,50`, `pt-BR` `R$ 1.234,50` (with a no-break space).
+- **`ar` uses Western digits (`latn`) on every surface** (D124): app, booking web, e-mails and push, for times, dates, prices, counts and codes. Why: one `ar` localization serves every Arabic market; the Emirates and the Maghreb already write Western digits; trade on WhatsApp and Instagram is written in them; codes, phone numbers and the prices she types are Western; and the catalog strings and the e-mails (`ar-u-nu-latn`) carry them, so Arabic-Indic digits from `ar_SA` made one screen mix both. Only the numbering system is set: the region keeps its separators and clock. App: `LocaleDigits.westernInArabic` (pure, the one owner) is applied to the interface locale (`InterfaceLanguage.locale`) and to `AppLocalization.locale`, so tests, previews and snapshots agree; the one exception is a numbering system her iPhone locale names itself (her Language & Region > Numbers choice, `@numbers=arab`), which is kept. Web: `intlTag` gives `ar-<REGION>-u-nu-latn` (or `ar-u-nu-latn`) for every `Intl` call and for `makeTranslate`. Every other language, `hi` included, keeps the numerals Foundation and `Intl` choose. Fields that carry data (phone, codes, prices typed by the user) **accept any digit system** and normalize to ASCII digits before storing (`DigitNormalizer`, pure, tested with Arabic-Indic `٠١٢٣٤٥٦٧٨٩`, Extended Arabic-Indic `۰۱۲۳۴۵۶۷۸۹` and Devanagari `०१२३४५६७८९`).
 - **Week start and clock** default from Foundation for the region (`Calendar(identifier: .gregorian)` with the region locale, `Locale.hourCycle`) and are stored in `LocalePrefs`, so she can override. Tests assert these known defaults: US Sunday/12 h, BR Sunday/24 h, MX Sunday/12 h, ES Monday/24 h, PT Sunday/24 h, DE Monday/24 h, FR Monday/24 h, IT Monday/24 h, GB Monday/24 h. For other regions the test only asserts the value is the Foundation value (do not assert from memory).
 - **Calendar system**: Gregorian everywhere in v1, also for `ar` and `hi`. Do not switch to Hijri or other calendars automatically.
 - **Phone numbers**: store E.164. `PhoneFormatter` and `PhoneNormalizer` use `regions.json` (`16-MARKETS.md`); country picker lists the preset countries first, then all regions (data file with calling codes, no third-party library).
@@ -163,6 +163,16 @@ writes about one visit (glossary "treatment record"); the two never swap, and ne
 ficha" for the visit fields, it *scheda del trattamento* / "Campi della scheda", fr "fiches gratuites" / "Nouvelle
 fiche", de "Felder der Akte", id *rekam*, a form called *ficha / scheda / fiche*); hi *उपचार* in any form is a `LANG-03`
 rule (§4.5).
+
+**One word for the visit (LANG-12, decided 2026-11-30).** The visit itself (the treatment done and its record: the
+Incident sheet's link, a summary, "at this visit", the visit fields) uses the word of `visitDetail.title` and nothing
+else: pt-BR/pt-PT *atendimento* (masculine: *Sem atendimento vinculado/associado*, *o primeiro atendimento*), es/es-MX
+*visita*, it *visita*, fr *visite*, de *Besuch*, tr *ziyaret*, id *kunjungan*, hi *विज़िट*, ar *الزيارة*. Never the
+booking word (pt *agendamento*/*marcação*, es *cita*, it *appuntamento*, fr *rendez-vous*, de *Termin*, tr *randevu*,
+hi *अपॉइंटमेंट*, ar *موعد*) and never *sessão/séance* (a session is one visit of a series). The English master says
+"visit" for both; the localization picks by meaning: what was booked or moved is the appointment, what was done and
+written down is the visit. A visit to come back for is the follow-up (pt-BR *retorno*). Kept on purpose: the glossary's
+badge "Primeira visita" (LANG-10) and home visit (D116).
 
 ### 4.5 Native review of every localization (2026-11-25)
 
@@ -380,6 +390,104 @@ Plan / خطة* is also the subscription (*आपका प्लान सक्
 as the English master does (*Plano salvo*, *Piano salvato*; fr *Programme*), because there the subscription toast says
 *Seu plano / Il tuo piano* with a possessive. `KEY_RULES` rules require the full term in the plan toasts.
 
+**LANG-23 (decided 2026-11-29, translator w5-empty): a button built on her chosen term works for all four nouns.**
+clients.addClient ("Add %@", term.*.singular) and clients.importClients ("Import %@", term.*.plural) take the term
+as written inside a sentence, so: no article, adjective or participle that agrees with it, except fr, which needs the
+article and uses the masculine generic of §4.3 (*Ajouter un %@*: un client, un patient, un élève, un invité;
+*Importer des %@*); de puts the verb last and the term is already capitalised (*Person hinzufügen, Gast hinzufügen,
+Kundschaft importieren*); es-MX (and es-419) *Agregar*, es *Añadir*; hi and id need nothing. **tr never starts such a
+button with the term** (it is lowercase: *müşteri ekle*) and never leaves the plural term as a bare object, which needs
+an accusative that cannot follow a placeholder (*müşterileri / hastaları*, LANG-14): *Yeni %@ ekle* and *İçe aktar: %@*.
+ar keeps the indefinite verbal-noun idafa (*إضافة %@، استيراد %@*), robust for every term (no ال glued to the
+placeholder). A `KEY_RULES` rule fails on a tr value of these keys that starts with the placeholder.
+
+**LANG-24 (decided 2026-11-29, translator w5-plancard): the Plan screen's counts, renewal line and link row.**
+- **The ring word** (plan.ring.free) sits under a bare count from 0 to 10 with no plural variants, so it is invariant:
+  pt *grátis*, es-MX, es, it, fr, de, id *gratis*, tr *ücretsiz*, hi *मुफ़्त*, ar *مجانًا*. Never an adjective that
+  agrees with one number (*gratuito(s)*, *gratuits*, *gratuite*, *kostenlose*). In Spain *gratis* stays here only: in a
+  noun phrase LANG-12 still asks *registros gratuitos*.
+- **The free word goes with the registration, never after "clients"**: *clientes grátis / clientes gratuitos / clients
+  gratuits* read as clients who are free. pt-BR *cadastros grátis de clientes*, pt-PT *registos gratuitos de clientes*,
+  es-MX *registros gratis de clientes*, es *registros gratuitos de clientes*, fr *dossiers gratuits* (the dossier is
+  already the client's, LANG-02); it *registrazioni clienti gratuite* is fine (*gratuite* can only agree with
+  *registrazioni*).
+- **The hero captions say what she has in the language's own idiom**, not "to use": pt-BR *Você tem…*, es *Tienes…*, tr
+  *… hakkınız var* (the word for a quota), hi *आपके पास … हैं*; pt-PT keeps *por usar*, it *da usare*, fr *à utiliser*,
+  id *siap dipakai*, which are native. de stays telegraphic in all three captions (*10 kostenlose Registrierungen
+  verfügbar*, *Noch 3 von 10 …*, *Alle 10 … genutzt*). A count that can be 1 is written so that it needs no plural
+  form (*3 de 10 … restantes*, *Dossiers gratuits restants : 3 sur 10*, *10 ücretsiz kayıttan 3 tanesi kaldı*,
+  *التسجيلات المجانية المتبقية: 3 من 10*), never *Restam 3 / Te quedan 3*.
+- **Auto-renewal is said with "automatically"** (App Review 3.1.2): es *se renueva automáticamente*, never *se renueva
+  solo* (it also reads "only renews at the price shown"); pt-BR *renova automaticamente*, pt-PT *renova-se
+  automaticamente*, never *sozinho*. de names the subject (*Das Abo verlängert sich automatisch…*); hi says *प्लान*,
+  not a bare *यह*; id *sampai dibatalkan*.
+- **The link row "Restore purchases · Terms · Privacy" is one line**, so each link is one short word: pt *Termos*, es
+  *Términos*, it *Termini*, fr ***CGU***, de ***AGB***, tr *Koşullar*, id *Ketentuan*, hi *शर्तें*, ar *الشروط*;
+  privacy pt *Privacidade*, es *Privacidad*, it *Privacy*, fr *Confidentialité*, de *Datenschutz*, hi *गोपनीयता* (the
+  policy's word, §4.7), ar *الخصوصية*. **de AGB, not Nutzungsbedingungen**: measured at 15 pt semibold, *Käufe
+  wiederherstellen · AGB · Datenschutz* is about 311 pt and fits the ~360 pt row, while *Nutzungsbedingungen* (443 pt)
+  and *Bedingungen* (374 pt) break it; *AGB* is the label German buyers expect next to a purchase, and the document it
+  opens keeps its title *Nutzungsbedingungen*. fr *CGU* likewise opens the *Conditions d'utilisation*.
+
+**LANG-26 (decided 2026-11-29, translator w5-left): one term for the booking request** (glossary "booking request"), on the Inbox card, the request screen, Home's row, the Alerts empty state and the push: pt-BR *pedido de agendamento*, pt-PT *pedido de marcação*, es/es-MX *solicitud de cita*, it *richiesta di prenotazione*, fr *demande de réservation*, de *Terminanfrage*, tr *randevu talebi*, id *permintaan booking*, hi *बुकिंग अनुरोध*, ar *طلب حجز* (*طلبات الحجز*). `LANG-26` rules in scripts/check-strings.py fail on the variants that had crept in (*pedido de reserva, solicitud de reserva, richiesta di appuntamento, demande de rendez-vous, randevu isteği, permintaan janji temu / pemesanan, अपॉइंटमेंट अनुरोध, طلبات مواعيد*). The client's own e-mails and pages say just *pedido / solicitud / richiesta / demande*, the same head noun.
+
+**LANG-27 (decided 2026-11-30, translator w5-appt, D127): marking a booking done.** The appointment's button is never a bare *Concluir* (in iOS it only closes a screen; the prototype's words table): pt-BR *Marcar como concluído* / *Marcado como concluído* / undo *Marcar como não concluído* (D135a, owner 2026-11-30, replacing the prototype's *feito*); pt-PT *Marcar como concluída* / *Marcada como concluída* / undo *Anular conclusão* (never *feita*: *fazer uma marcação* is booking it); es and es-MX undo *Marcar como no completada*, fr *Marquer comme non terminé*. pt-BR and pt-PT never use *desmarcar* for an undo: it reads as cancelling the appointment. en *Mark as completed* / *Marked as completed* (the glossary's "Mark as"; *Done* closes screens). The status chip keeps *Concluído* / *Concluída*. **D135a:** in pt-BR (and pt-PT) the completion state of an appointment or of a plan session is always *concluído/concluída* (*Sessões já concluídas*, *3 de 6 concluídas*, chip *Concluída*), never *feito/feita*; *feito* stays only where it means done in general or booked (*O que foi feito*, *agendamentos já feitos*).
+
+**LANG-28 (decided 2026-11-30, translator w5-appt): de the health form is the *Anamnesebogen*** (13 letters, the word German Kosmetikstudios print on their own form and clients know from any practice), not *Gesundheitsfragebogen* (21), which broke letter by letter at accessibility3 (LANG-25) in preVisit.form.none and appointment.sendHealthForm; first applied to those two keys, to become the glossary term (health form) and replace every other de use.
+
+**LANG-25 (decided 2026-11-29, translator w5-snap): no word wider than its line at the largest text size.** SwiftUI
+cannot hyphenate (it ignores soft hyphens), so at accessibility3 on the 375 pt iPhone SE a word wider than its column
+breaks letter by letter with no hyphen (*Buchungsanfrag|e*). The component snapshots measured about 13 letters per word
+for a bold card title, 16 for regular body text and 12 for a bold full-width button. A long compound is replaced by
+the market's own shorter word with the same meaning, never by an abbreviation, and the English master stays as it is:
+- **de a booking request is *Terminanfrage*** (13), everywhere: the alert card, the request screen, the Home row, the
+  empty Alerts line and the push (glossary "booking request"). It is what salons and studios in Germany say, and the Home
+  row already said it; *Buchungsanfrage* (15) is gone from the app. A reschedule request stays *Anfrage zum Verschieben*.
+- **de a guardian is *sorgeberechtigt*** (*eine sorgeberechtigte Person*, 16; *die Sorgeberechtigten*), the holder of
+  parental custody who consents to a minor's treatment and the word of the guardian consent text; never
+  *erziehungsberechtigt* (21). The privacy policy 2026-10-2 keeps its published wording until its next version.
+- **de the health form is *Fragebogen* (10) in a record or list line** (the record's History kind label and card title,
+  its new-things line and list word, the Clients badge and the To review footnote): there *Formular* is always one of
+  her own forms and *Antwort* its answers, so the bare *Fragebogen* can only be the health form, as health.answers.pick
+  already says. *Gesundheitsfragebogen* (21) stays the glossary term in titles, sheets, messages to the client and legal.
+- **de health history is *Anamnese*** (onb.record.intake.healthHistory, 8; translator MORE-1, 2026-11-30): what Kosmetik,
+  nail and PMU studios call the health questions before a first treatment (*Anamnesebogen*); *Gesundheitsanamnese* (19)
+  broke letter by letter in the bold toggle title at AX3 on the SE. The export's *Gesundheitsverlauf* is another thing
+  (allergies, forms and patch tests over time) and stays.
+- **es, es-MX, es-419 keep *Permitir notificaciones*** (onb.permissions.notifications.allow) although *notificaciones*
+  (14) is longer than the button's 12: it is the word iOS uses in Settings and in the permission alert that follows
+  the button, and *avisos* or *alertas* would name something else; the button's layout must give it the line instead.
+
+`scripts/check-strings.py` fails on pt/es *clientes grátis/gratis/gratuitos*, fr *clients gratuits*, es *se renueva
+solo*, pt *renova sozinho*, an agreeing ring word (`KEY_RULES`), and a de plan.legal.terms other than *AGB*.
+
+**LANG-27 (decided 2026-11-30, translator w5-forms-a): her own forms (D121, D122, D131).** Glossary rows "form
+template", "indicator", "score range", "points", "form response" and "preview".
+- **Required agrees with *question*** wherever the language has gender: pt *Obrigatória* (pergunta), es, es-MX
+  *Obligatoria*, it *Obbligatoria* / *Facoltativa*, fr *Obligatoire* / *Facultative*; lower case after the position in
+  the preview. pt-PT, es and it use the trade's word (Google Forms says it); **pt-BR says *Necessária***, the word of the owner's approved prototype ("As mesmas palavras": *Necessária* in place of *Obrigatória*; D131).
+  checklist.required (*Obrigatório*, agreeing with an item) is the same word and stays. de *Pflicht* / *Optional*.
+- **The range word is regional:** pt-BR *faixa*, pt-PT *intervalo*, es-MX (es-419) *rango*, es (Spain) *tramo*, it
+  *fascia*, fr *tranche*, de *Bereich*, tr *aralık*, id *rentang*, hi *रेंज*, ar *نطاق*. de the indicator is
+  *Kennzahl* (feminine), never *Indikator*. The three template range names stay neutral (D122): *Pontuação baixa*,
+  es-MX *Puntaje bajo*, es *Puntuación baja*, it *Punteggio basso*, fr *Score faible*, de *Niedrige Punktzahl*, tr
+  *Düşük puan*, id *Skor rendah*, hi *कम स्कोर*, ar *نتيجة منخفضة*.
+- **The answer-type chips are short words** (LANG-25): *Uma opção / Várias opções*, *Una opción / Varias opciones*,
+  *Una scelta / Più scelte*, *Choix unique / Choix multiple*, *Eine Option / Mehrere Optionen*, *Tek seçim / Çoklu
+  seçim*, *Satu pilihan / Banyak pilihan*, *एक विकल्प / कई विकल्प*, *اختيار واحد / اختيارات متعددة*; Free text, Number
+  and Yes or no are recordTemplate.kind.*.
+- **The templates speak to the client** with the client address of §4.5 (de *Sie*, fr *vous*, tr *siz*, id *Anda*,
+  pt-PT without *você*, ar neutral by §4.1 also there: *المنتجات المستخدمة صباحًا*, *كم عدد ساعات الجلوس يوميًا؟*), in
+  the professional's own first person, which never takes a gendered form (hi *समझ सकूँ*, never *रही हूँ*). "How many
+  hours do you spend sitting" is said without a participle that agrees with the client (pt *na posição sentada*, es
+  *en posición sentada*, it *in posizione seduta*, fr *en position assise*). en-GB says *SPF*, *infill*, *washing-up*,
+  *make-up* there; es-419 takes es-MX with *protector solar*, *piscina*, *platos*.
+- ar a form response is *رد* (*الردود*) and a question's answer *إجابة*; Arabic counts take the six plural forms, and a
+  number after "up to" or in a range sits after a label (*النقاط: حتى %lld*, *النقاط من %1$lld إلى %2$lld*) so it
+  needs no count agreement.
+
+A `KEY_RULES` rule in scripts/check-strings.py fails on a required word that does not agree with *question* in pt, es and it.
+
 **Toasts: one voice per language (translator w5-t7a, 2026-11-27).** The English pattern of
 docs/agent-notes/w5-t7a.md ("thing + participle", "Couldn't <verb> <object>", "outcome · what happens next") reads like
 this in each language, and every toast of the family follows it:
@@ -429,6 +537,51 @@ e-mail, in all fourteen localizations, to scripts/check-client-texts.py, which a
 scripts/check-strings.py (the second COPY-01 rule included) plus its `CLIENT_ADDRESS`, the polite client address (de Sie,
 id Anda, tr siz) that the booking pages are checked with too. In e-mails the professional is the subject of third-person
 verbs (*ألغى {professional}*): Arabic's masculine generic there, as for the client (§4.3).
+
+**Menu items fit one line (owner, 2026-11-28, PHOTO-2).** The owner rejects any word broken across lines. An item of a
+system context menu fits one line at the default text size in every localization: at most 137.5 pt at 17 pt (measured:
+the line that held "Ajustar enquadra-" before it broke), no word long enough to be hyphenated. When only the bare verb
+fits, drop the object, as Apple does (pt-PT *Recortar*, de *Zuschneiden*, fr *Recadrer*). The avatar framing step uses
+Apple's Contacts words in each language (title "Move and Scale", button "Choose"); a VoiceOver hint names actions with
+VoiceOver's own word in that language (hi *क्रियाएँ*, *क्रियाओं* after a postposition); swipe is iOS's own word too, in
+VoiceOver hints and visible text alike (ar *السحب*, not *التمرير*, which is scrolling). Indonesian (SEG-1, 2026-11-28):
+the swipe gesture is *gesek* everywhere (*Gesek untuk menghapus…*, *Gesek ke atas…*, as iOS writes *Gesek ke atas untuk
+membuka*), never *geser*; *geser* stays only where iOS itself uses it for moving or sliding something: the Move and
+Scale step *Geser dan ubah skala* (iOS *Geser dan Ubah Skala*) and a slider, *penggeser* (iOS *Penggeser*). Drag is
+*seret*, move one place is *pindahkan*. `AvatarFramingUITests` checks the reframe item in all fourteen.
+
+**Time zone names (SEG-1, 2026-11-28).** The time zone menu shows CLDR's generic name in the reader's language with its
+first letter capitalized in her locale (es, fr: CLDR writes *hora de Europa central*, *heure d’Europe centrale* for use
+inside a sentence; the rest stays as CLDR writes it; tr capitalizes *i* as *İ*; hi and ar have no case). When two offered
+zones share a name, CLDR's city in her language follows after " · ", which Apple uses as a separator in every one of
+these languages, ar and hi included; in ar both parts are Arabic, so the line reads name, then city, right to left. CLDR
+builds the name of four offered zones from the country or the city, which is not native in pt, es, fr and it (*Horário
+Reino Unido*, *Hora de Reino Unido*, *Heure : Royaume-Uni*, *Ora Turchia*, *Ora Rio Branco*), so the catalog names them
+(`timeZone.name.*`, Config/Locale/strings/w5-seg.json), in the style of each language's other CLDR names and with a
+capital: pt-BR *Horário do Reino Unido, Horário da Irlanda*; pt-PT *Hora do Reino Unido, Hora da Irlanda, Hora padrão da
+Turquia* (lower-case *padrão*, as its other names); es *Hora del Reino Unido*; it *Ora del Regno Unito, Ora dell’Irlanda,
+Ora della Turchia, Ora standard dell’Acre*; fr *Heure du Royaume-Uni, Heure de l’Irlande*; de *Britische Zeit, Irische
+Zeit* (adjective + *Zeit*, as *Mitteleuropäische Zeit*, not CLDR's fallback *Vereinigtes Königreich (Ortszeit)*); ar
+*توقيت ريو برانكو* (CLDR joins the city as *ريوبرانكو*). Every other value is CLDR's own name.
+
+**Menu row titles (SEG-1, 2026-11-28).** A segmented choice becomes the menu row when a segment's word does not fit
+whole, so its name, until then only spoken, is read beside each of its values. The title never repeats a value's word:
+"Keep it" is pt *Manter*, es *Conservar*, tr *Sakla* (bare *Saklama* also reads as "don't keep"), ar *الاحتفاظ*, iOS's
+Keep Messages verbs, beside *Salvar / Guardar para reutilizar* and *حفظ لإعادة الاستخدام*; id keeps *Simpan* and its value
+says *Untuk dipakai lagi*; the clock is tr *Saat biçimi*, id *Format waktu*, ar *نظام الساعة* beside *24 saat, 24 jam, 24
+ساعة*. It reads with every value after it, so no preposition or article that agrees with one value: pt-BR and pt-PT
+*Início da semana* (*começa em / a* needed *na segunda-feira, no domingo, à segunda-feira*). It never ends on a dangling
+preposition, since the value may sit under it: ar *المستلم* for "Copy for" (not *نسخة لـ*). "View" is one noun per
+language for Calendar and the photo comparison (pt-PT *Visualização*, as iOS's *Opções de visualização*).
+
+**Home visits (HOME-1, D116, 2026-11-28).** One term per language for a home visit (hero, chip, notes, e-mail; glossary
+row `home visit`): pt-BR *em domicílio*, pt-PT *ao domicílio*, es / es-MX / es-419 / it *a domicilio*, fr *à domicile*, de
+*Hausbesuch(e)*, tr *evde hizmet*, id *layanan ke rumah* (salons and MUAs; *kunjungan rumah* is a doctor's visit), hi
+*होम सर्विस* (as parlours advertise it; *होम विज़िट* reads medical), ar *خدمة منزلية*. The address is pt-PT *morada*, never
+*endereço*. The professional's {name} never takes an article or an agreeing verb (*{name} te chama*); ar puts the client
+as the receiver (*تصلك رسالة من {name}*). Without WhatsApp the lines say "get in touch" natively instead of "message".
+The app's "Ask for the address" message is client-facing (key `appointment.message.askAddress.text`), so it keeps the
+polite address (de *Sie*, id *Anda*, tr *siz*).
 
 ### 4.6 Legal texts: address and register (LEGAL-REG, decided 2026-11-25)
 
@@ -489,6 +642,116 @@ the Turkish placeholder suffix, Turkish *profesyonel*, Hindi *उपचार*, 
 LEGAL-FACT phrases above (the minor's form, and the section 7.3 clause it requires per localization in `LEGAL_REQUIRED`). Older versions are history a
 professional may have accepted and are never rewritten, so they are not checked.
 
+
+### 4.7 Secondary text: native rules (COPY-1, decided 2026-11-28)
+
+COPY-1 shortened the intros, section subtitles, footers and errors (DESIGN.md "Secondary text", D111). The native pass
+over the fourteen localizations settled these rules; new text follows them.
+
+**The error pattern (every language).** A load or save error says what failed and the way out in one sentence:
+*Couldn't open your services. Unlock your iPhone and try again.* / *Couldn't save this change. Check your iPhone's
+storage and try again.* pt-BR *Não foi possível abrir… Desbloqueie o iPhone e tente de novo.*; pt-PT keeps *tente de
+novo* after Unlock and *tente novamente* after storage; de *versuche es erneut*, never the clipped *versuch es erneut*;
+id *Periksa penyimpanan iPhone kamu*, never *Cek*, and failures *tidak bisa*; es (Spain) *No se ha podido…*, es-MX
+*No se pudo…*.
+
+**Every language.**
+- Records or clients that stay usable are *available* (disponíveis, disponibles, disponibili, accessibles, verfügbar,
+  erişilebilir, bisa dibuka, उपलब्ध, متاحة), never the literal *open* about a person.
+- *Health* that stays private is health data (dados de saúde, datos de salud, dati sulla salute, données de santé,
+  Gesundheitsangaben, data kesehatan, स्वास्थ्य की जानकारी, البيانات الصحية), never the bare noun next to *notes*.
+- A worked example of a setting never calques *With 2 hours*: de *Bei 2 Stunden*, fr *Avec un préavis de 2 heures*,
+  tr *2 saat seçiliyse*, id *Jika 2 jam*, ar *بمهلة ساعتين*.
+- *In neutral words* (a note about a client) is *em termos neutros*, *en términos neutros* (es-MX *neutrales*), *in
+  termini neutri*, *en termes neutres*; Turkish *saved* is *saklanır*, never *saklı* next to *gizli* (hidden and
+  secret).
+
+**Portuguese, Spanish, Italian, French.**
+- es, es-MX, it: a subjectless description never starts with a verb whose third person is also the tú/tu imperative
+  (es *Define*, *Elimina*, *Solo llena*; it *Imposta*, *Compila solo*): it reads as an order. Write *Así se definen…*,
+  *Solo se llenan…*, *Così si impostano…*, *Vengono compilati solo…*.
+- *X follow your profession*: se baseiam na / baseiam-se na / se basan en / si basano sulla / sont adaptés à, never
+  seguem / siguen / suivent (to pursue a career).
+- *Nothing to do* as reassurance: pt-BR *Tudo certo:* or *Você não precisa fazer nada:*, pt-PT *Não precisa de fazer
+  nada:*, fr *Vous n'avez rien à faire :*; never *Nada a fazer* / *Rien à faire* alone.
+- What is left unchanged continues: pt-BR *continua (valendo)* / *não muda*, es *se mantiene* / *sigue como está*, it
+  *resta com'è*; never the bare *fica* / *se queda*.
+- pt-BR: a moved photo goes *no atendimento certo*, not *no seu atendimento* (her own visit).
+- es, es-MX: *until you tap* takes the subjunctive (*hasta que toques*). es (Spain) puts a recent event in the perfect
+  (*ha reservado*, *no se ha encontrado*); es-MX keeps the simple past (*reservó*). es-MX hair-colour processing time is
+  *reposo* (es *pose*, it *posa*, pt *pausa*, fr *pose*, de *Einwirkzeit*); es-MX *agregar*.
+- it: *il messaggio WhatsApp*, never *il WhatsApp*; *add one* is *Aggiungine uno*.
+- fr: clock times in running text are *9 h, 9 h 15*, never *9 h 00*.
+
+**German.** Imperatives take the full form with -e (*Ziehe*, *Wische*, *versuche*). Never start a sentence with *sie*
+for a thing: it reads as the formal *Sie*; repeat the noun (*Die Nummer steht…*). A slot someone else took is
+*inzwischen gebucht*; a request *wird angenommen*, she *sagt zu*.
+
+**Turkish.** Before the More tab's name, *later* is *sonradan*. Saved records are *mevcut kayıtlar*; the client's whole
+record in running text is *müşteri dosyası*, never bare *kayıt* (one visit, §4.4). Counting toward a limit is *sınıra
+dahil edilir / edilmez*; *still go in the history* is *geçmişe kaydedilir*, never *geçmişte kalır*.
+
+**Hindi.** The Privacy and security screen is *निजता और सुरक्षा* everywhere (गोपनीयता stays for the privacy policy,
+*गोपनीयता नीति*). *माँग*, not *मांग*. The iOS Settings app is *सेटिंग* (as iOS names it), never *सेटिंग्स*. A message is
+*संदेश*. The oblique plural of प्रोफ़ेशनल is *प्रोफ़ेशनलों*, never *प्रोफ़ेशनल्स*.
+
+**Arabic.** COPY-01 (§4.1) also covers what the first checks missed, and `scripts/check-strings.py` now catches the
+first three: the feminine past with a kasra before a pronoun suffix (*قلتِه*, *كتبتِه*), the commands *قولي*, *احفظيه*,
+*أنهيه* and the masculine *احصل*. Unvoweled second-person imperfects (*تختاره*, *تضعه*, *حتى توافق*) read as masculine
+and are not caught: use a participle, a passive or a verbal noun (*الوقت المختار*, *الحد المحدَّد*, *قبل موافقتك*).
+A scan is *ممسوح ضوئيًا* (bare *ممسوح* is erased); a switch that is off is *غير مفعّل / غير مفعّلة*, never *متوقف*.
+Warnings are *التحذيرات* (*التنبيهات* is the Alerts tab). Shared photos are *الصور التي تمت مشاركتها*; original entries
+*الإدخالات الأصلية*. *This iPhone* is *هذا الـ iPhone*, with the space iOS writes.
+The w5-left sweep (2026-11-29) applied the same to the rows that still gave her a command or a second-person verb:
+*Before you start* is ***قبل البدء*** (never *قبل أن تبدأ*); "Running late? Tell %@" is *هل من تأخير؟ إبلاغ %@*; "only you
+see it" is *لا يراه سواك*; "until you say yes" is *قبل موافقتك / إلى حين موافقتك*; "You do not work this day" is *هذا
+اليوم ليس من أيام العمل*; Skip is the verbal noun *تخطٍّ*. A choice in her own voice addressed to the app keeps the
+first-person form iOS itself uses (*ذكّرني لاحقًا*): *ذكّرني بالتقاطها*, *أبلغني فقط*. About the client, a name takes the
+masculine generic or a verbal noun (*يعود*, *متى موعد عودة %1$@*), never a feminine verb. Client texts too: *عند التأخر*,
+*يمكن استخدامه*, *عند تأكيده*, never *إذا تأخرت / استخدمه / إذا أكدته*. The second `COPY-01` rule now also fails on
+*قبل أن تبدأ* and *إذا تأخرت*.
+
+**Calendar day line and free time (CAL-1, D118, translator w5-cal, 2026-11-28).**
+- *Free* on the Calendar is available time, one word per language: pt *livre*, es *libre*, it *libero*, fr *libre*, de
+  *frei*, tr *boş*, id *kosong*, hi *खाली*, ar *متاح*; never the word for free of charge. It starts lower case mid-line.
+- A counted free stretch (calendar.summary.freeMany, and the rotor rotor.freeTimes in the same words) is a slot: pt
+  *horário(s) livre(s)*, es *horario(s) libre(s)*, it *orari liberi*, fr *créneaux libres*, id *slot kosong*, hi *खाली
+  स्लॉट*, as the week glance says; de ***freie Zeitfenster***, tr ***boş aralık***, ar ***فترات متاحة***, because *freie
+  Stunden / boş saat / jam kosong / खाली घंटे* already count free hours (calendar.week.freeHours). de and id say the first
+  start with *ab* / *mulai pukul*, which is true of every slot after it and keeps the line short.
+- "Today" comes first where the language puts it there: de *Heute %@*, tr *Bugün %@*, hi *आज %@*; the others keep the
+  count first (*%@ hoje / hoy / oggi / aujourd’hui / hari ini / اليوم*).
+- The occupancy scale, mostly free → about half full → almost full → fully booked: pt-BR, pt-PT *bastante tempo livre,
+  ocupado pela metade, quase lotado, lotado* (*meio ocupado* reads as "kind of busy"); es-MX *casi libre, a medio
+  llenar, casi lleno, lleno*; es *casi libre, a medio llenar, casi completo, completo*; it *quasi libero, pieno a metà,
+  quasi al completo, al completo*; fr *plutôt libre, à moitié rempli, presque complet, complet*; de *noch viel frei, etwa
+  halb voll, fast ausgebucht, ausgebucht*; tr *çoğunlukla boş, yarı yarıya dolu, neredeyse dolu, tamamen dolu*; id *masih
+  banyak kosong, setengah penuh, hampir penuh, penuh*; hi *ज़्यादातर खाली, लगभग आधा बुक, लगभग पूरा बुक, पूरा बुक*; ar *معظمه
+  متاح، نصفه محجوز تقريبًا، شبه مكتمل، مكتمل الحجز*. Every word agrees with the day, never with her.
+- A day with no visits says the app's word for a visit (*atendimento, visita, visite, Besuch, ziyaret, kunjungan,
+  विज़िट, زيارة*); "Nothing booked yet" says the appointment or booking word, never the client's.
+- A date she closed never takes an adjective that agrees with her: pt *Agenda fechada neste dia*, es *Agenda cerrada este
+  día*, it *Agenda chiusa in questo giorno*, fr *Agenda fermé ce jour-là*; de *An diesem Tag hast du geschlossen*.
+- **id "this day" is *tanggal ini***, and tr *bu gün*: *hari ini* and *bugün* are only today, and the calendar shows any
+  day (*Klien tidak bisa memesan tanggal ini lewat tautanmu*). Every id row now follows it (w5-left, 2026-11-29: calendar.week.dayHint,
+  weekGlance.day.hint, scheduling.*, bookingSettings.preview.noTimes, waitlist.section.thatDay); "these days" is
+  *tanggal tersebut*.
+- it the Calendar's whole free day is *Tutto libero* (*giornata libera* would read as a day off).
+
+
+### 4.8 Form links (FORMS-B, D132, decided 2026-11-30)
+
+- **Stopping a link:** pt *desativar*, es *desactivar*, it *disattivare*, fr *désactiver*, de *deaktivieren*, id
+  *nonaktifkan*, tr *iptal et*, hi *रद्द करें*, ar *إلغاء*. English keeps *cancel* (en-GB *cancelled* by derivation).
+  The appointment *cancel* row of the glossary does not apply to a link (in pt-PT *Cancelar* is also the button that
+  closes a dialog).
+- **Arabic, attached preposition before a placeholder:** written with the tatweel and a space (*بـ %@*, *لـ %@*), so a
+  Latin name never fuses to it. Older strings that attach it with no space (`clientEdit.stop.title`,
+  `clientMessage.paused.title`, `followUpQueue.reason.*`) are to be aligned when next touched.
+- **The "To" section header** of a sheet that sends something: it *Destinatario*, fr *Destinataire*; the other
+  languages use their Mail word (tr *Kime*, id *Kepada*, hi *प्रति*, de *An*).
+- **"Optional" next to a question** on the client's form page is its own key (`cl10.optional`) so it agrees with
+  "question" (it *facoltativa*, fr *facultative*); `common.optional` stays the field label.
 
 ## 5. Profession catalog
 

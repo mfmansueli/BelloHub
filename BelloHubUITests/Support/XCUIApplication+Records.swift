@@ -29,9 +29,12 @@ extension XCUIApplication {
 
     /// Launches on the app with Ana Costa's records seeded and opens her client record from the Clients tab.
     @MainActor
-    static func launchedOnSeededProfile(locale: String? = nil, largestText: Bool = false) -> XCUIApplication {
+    static func launchedOnSeededProfile(
+        locale: String? = nil, largestText: Bool = false, arguments: [String] = []
+    ) -> XCUIApplication {
         let app = launchedForUITests(
-            locale: locale, largestText: largestText, arguments: ["-uiSeed", "clientWithHealth", "-uiRecords"]
+            locale: locale, largestText: largestText,
+            arguments: ["-uiSeed", "clientWithHealth", "-uiRecords"] + arguments
         )
         app.openClientsTab()
         let row = app.clientRows.firstMatch
@@ -44,10 +47,18 @@ extension XCUIApplication {
     /// Types into a multi-line note field (a vertical `TextField`), replacing nothing: the cursor goes to the end.
     @MainActor
     func typeIntoNote(_ text: String, identifier: String, file: StaticString = #filePath, line: UInt = #line) {
-        let field = descendants(matching: .any).matching(identifier: identifier).firstMatch
-        XCTAssertTrue(field.waitToExist(timeout: 10), "no note field \(identifier)", file: file, line: line)
+        // The field's frame and its text view can share the identifier; typing goes to the one that takes focus.
+        let matches = descendants(matching: .any).matching(identifier: identifier)
+        let editable = matches.matching(NSPredicate(
+            format: "elementType IN %@",
+            [XCUIElement.ElementType.textView.rawValue, XCUIElement.ElementType.textField.rawValue]
+        )).firstMatch
+        let field = editable.waitToExist(timeout: 10) ? editable : matches.firstMatch
+        XCTAssertTrue(field.waitToExist(timeout: 2), "no note field \(identifier)", file: file, line: line)
         scrollAboveBottomBar(field)
-        field.tap()
+        // A tap at the center put the cursor before the text ("on the left cheekSwelling"); a tap in the empty space
+        // after the last line puts it at the end.
+        field.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.9)).tap()
         field.typeText(text)
         dismissKeyboard()
     }
@@ -68,19 +79,11 @@ extension XCUIApplication {
                       file: file, line: line)
     }
 
-    /// Switches the client record to one of its sections (0 History, 1 Photos, 2 Information, 3 Documents). At the
-    /// accessibility sizes the switch is a menu, so the section is picked by its position in the menu.
+    /// Switches the client record to one of its sections (0 History, 1 Photos, 2 Information, 3 Documents). Where a
+    /// section's word does not fit its segment (a long language, a narrow iPhone, the accessibility sizes) the switch
+    /// takes two rows, or the menu row past that, so the section is picked by its position in any form (SEG-1, SEG-2).
     @MainActor
     func showRecordSection(_ index: Int, file: StaticString = #filePath, line: UInt = #line) {
-        let segmented = segmentedControls["clientRecord.sections"]
-        if segmented.waitToExist(timeout: 5) {
-            segmented.buttons.element(boundBy: index).tap()
-            return
-        }
-        let menu = buttons["clientRecord.sections"].firstMatch
-        XCTAssertTrue(menu.waitToExist(timeout: 5), "no section switch", file: file, line: line)
-        menu.tap()
-        // The menu lists the sections in order, as buttons of the popover's collection view.
-        collectionViews.buttons.element(boundBy: index).tap()
+        chooseSegment("clientRecord.sections", index: index, file: file, line: line)
     }
 }

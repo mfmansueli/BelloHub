@@ -37,13 +37,13 @@ struct ClientRecordNextStepTests {
         ))
     }
 
-    @Test("With nothing booked the main action is Book; a client never seen is also offered the booking link")
+    @Test("With nothing booked the main action is Book; a client never seen is also offered the booking link (menu)")
     func nothingBooked() {
         let past = makeAppointment(clientID: client.id, daysFromNow: -30)
         #expect(step([past]) == ClientRecordNextStep(primary: .book, secondary: [.registerVisit]))
-        #expect(step([]) == ClientRecordNextStep(primary: .book, secondary: [.registerVisit, .sendBookingLink]))
-        #expect(step([], hasRecordedVisits: true).secondary == [.registerVisit], "a walk-in was seen")
-        #expect(step([], hasBookingLink: false).secondary == [.registerVisit], "no link, nothing to send")
+        #expect(step([]) == ClientRecordNextStep(primary: .book, secondary: [.registerVisit], offersBookingLink: true))
+        #expect(!step([], hasRecordedVisits: true).offersBookingLink, "a walk-in was seen")
+        #expect(!step([], hasBookingLink: false).offersBookingLink, "no link, nothing to send")
     }
 
     @Test("A canceled visit today does not make today a visit day")

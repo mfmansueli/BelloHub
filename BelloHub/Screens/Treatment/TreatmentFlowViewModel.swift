@@ -38,6 +38,8 @@ final class TreatmentFlowViewModel {
 
     let request: TreatmentFlowRequest
     var path: [TreatmentFlowStep] = []
+    /// The camera, full screen over the form, for a photo of this kind; nil while it is closed.
+    var cameraKind: PhotoKind?
     var loadState = LoadState.loading
     var client: Client?
     var service: Service?
@@ -83,10 +85,16 @@ final class TreatmentFlowViewModel {
     var nextWeeks = NextSessionRules.fallbackWeeks
     /// The names in her product list, offered while she fills in the products used.
     var productNames: [String] = []
+    /// Her product list itself, for Edit and Delete on "Products used" (`TreatmentFlowViewModel+OptionEditing`).
+    var products: [Product] = []
+    /// The profession catalog the fields were last built from, for the template rules of Edit and Delete.
+    var formCatalog: ProfessionCatalog?
     /// How far the closing of an older visit went (routine-a item 7); only resumed, never started any more.
     var closing: VisitClosing?
     /// Her latest record of this client and service, for "Same as last visit" (routine-a item 8).
     var lastVisit: TreatmentRecord?
+    /// The client's last finalized visit of any service, for "Use as base" when this service has none.
+    var latestVisit: TreatmentRecord?
     /// The parts copied from a past visit she used as the base, kept until the first save carries them.
     var carriedFromBase: TreatmentRecord?
     /// The client's treatment plans this visit can count for, and the one it does (D62-9,
@@ -118,6 +126,8 @@ final class TreatmentFlowViewModel {
     var bookingAutoLinked = false
     var bookingChoices: [Appointment] = []
     let now: @Sendable () -> Date
+    /// The iPhone's own time zone, for the moments that happen on it (`phoneClock`).
+    let phoneZone: @Sendable () -> TimeZone
     let makeID: @Sendable () -> UUID
     let names: FieldNames
     /// How long the draft waits after a change before it is written, so typing is not a save per letter.
@@ -144,6 +154,7 @@ final class TreatmentFlowViewModel {
         names: FieldNames,
         autosaveDelay: Duration = .milliseconds(800),
         now: @escaping @Sendable () -> Date = { Date() },
+        phoneZone: @escaping @Sendable () -> TimeZone = { TimeZone.current },
         makeID: @escaping @Sendable () -> UUID = { UUID() }
     ) {
         self.request = request
@@ -159,6 +170,7 @@ final class TreatmentFlowViewModel {
         self.names = names
         self.autosaveDelay = autosaveDelay
         self.now = now
+        self.phoneZone = phoneZone
         self.makeID = makeID
         // A record she is continuing (or an older visit she is resuming) keeps its own id.
         self.recordID = request.recordID ?? request.resumeRecordID ?? makeID()
@@ -193,9 +205,6 @@ final class TreatmentFlowViewModel {
 
     var canFinalize: Bool { !isSaving && issues.isEmpty && !isLocked }
 
-    /// Where each field goes on the form.
-    var sections: VisitFormSections { VisitFormSections.split(fields, draft: draft) }
-
     // MARK: - Loading
 
     /// Reads the client, the visit, her services, the photo consent and her template; then opens the record she is
@@ -228,11 +237,9 @@ final class TreatmentFlowViewModel {
             let consent = PhotoConsentRules.latestPhotoConsent(try await repository.consents(for: loaded.id))
             hasPhotoConsent = consent != nil
             photoConsentDate = consent?.signedAt
-            productNames = ((try? await repository.products()) ?? []).map(\.name)
-            lastVisit = LastVisitPrefill.source(
-                records: records.filter { !$0.isDraft }, serviceID: serviceID, serviceName: serviceName,
-                excluding: recordID
-            )
+            products = (try? await repository.products()) ?? []
+            productNames = products.map(\.name)
+            rememberPastVisits(records, serviceID: serviceID)
             if profile.template == nil { await profile.load() }
             await options?.loadIfNeeded()
             buildFields()
@@ -289,6 +296,7 @@ final class TreatmentFlowViewModel {
         let localization = AppLocalization(resolving: locale)
         let catalog = (try? ProfessionCatalog.loadBundled(localization: localization))
             ?? ProfessionCatalog(localization: localization.rawValue, status: "needs_review", entries: [])
+        formCatalog = catalog
         let template = TreatmentFormFields.resolve(
             template: profile.template, professions: profile.profile?.professions ?? [], catalog: catalog,
             notesName: names.notes, serviceID: service?.id, existingServiceIDs: knownServiceIDs
@@ -361,4 +369,11 @@ extension TreatmentFlowViewModel {
         knownServiceIDs = Set(all.map(\.id))
         return all
     }
+}
+
+// MARK: - Form layout
+
+extension TreatmentFlowViewModel {
+    /// Where each field goes on the form.
+    var sections: VisitFormSections { VisitFormSections.split(fields, draft: draft) }
 }

@@ -8,4 +8,5 @@
 protocol ClientRecordRepository: ClientRepository, AgendaRepository, TreatmentRepository, BusinessRepository,
                                  FormTemplateRepository, CatalogRepository, BookingSetupRepository,
                                  TimeBlockRepository, MessageLogRepository, VaultWipingRepository,
-                                 OptionRepository, CheckinRepository {}
+                                 OptionRepository, CheckinRepository, AvatarPhotoRepository,
+                                 FormLinkRepository, CustomFormRepository {}

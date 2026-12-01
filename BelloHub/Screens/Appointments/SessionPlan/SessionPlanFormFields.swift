@@ -9,6 +9,10 @@ import SwiftUI
 /// before the plan, her notes and the rebook reminder. Every number is hers; the steppers only start somewhere.
 struct SessionPlanFormFields: View {
     @Bindable var viewModel: SessionPlanViewModel
+    /// "New service" on the pushed list (D108).
+    @State private var addsService = false
+    /// Edit or Delete asked on a row of the service list (PICK-2).
+    @State private var serviceRequest: CatalogChoiceRequest?
     @Environment(\.locale) private var locale
 
     var body: some View {
@@ -34,29 +38,40 @@ struct SessionPlanFormFields: View {
 
     // MARK: - Service
 
-    @ViewBuilder
+    /// D108: one row that pushes her services ("No service" and "New service" on the list); with none yet, the list
+    /// is where she adds the first.
     private var servicePicker: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            Text("sessionPlan.service").font(Typography.metaStrong).foregroundStyle(Palette.ink2)
             if viewModel.services.isEmpty {
                 Text("sessionPlan.service.empty").font(Typography.meta).foregroundStyle(Palette.ink2)
                     .accessibilityIdentifier("sessionPlan.service.empty")
-            } else {
-                Picker(selection: serviceSelection) {
-                    Text("sessionPlan.service.none").tag(UUID?.none)
-                    ForEach(viewModel.services) { service in
-                        Text(verbatim: service.name).tag(UUID?.some(service.id))
-                    }
-                } label: {
-                    Text("sessionPlan.service")
-                }
-                .pickerStyle(.menu)
-                .tint(Palette.ink)
-                .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)
-                .padding(.horizontal, Spacing.md)
-                .belloCard(cornerRadius: Radius.tile)
-                .accessibilityIdentifier("sessionPlan.servicePicker")
             }
+            ChoiceLink(
+                title: LocalizedStringResource("sessionPlan.service"),
+                value: viewModel.selectedService?.name ?? LocalizedStringResource("sessionPlan.service.none")
+                    .resolved(in: locale),
+                identifier: "sessionPlan.servicePicker"
+            ) { serviceList }
+            .belloCard(cornerRadius: Radius.tile)
+        }
+        .belloSheet(isPresented: $addsService) { NewServiceSheet { viewModel.serviceWasCreated($0) } }
+    }
+
+    private var serviceList: some View {
+        ChoiceListView(
+            title: LocalizedStringResource("newAppointment.serviceList.title", defaultValue: "Choose service"),
+            options: viewModel.services.map { ChoiceOption(id: $0.id, title: $0.name, isEditable: true) },
+            selection: .single(serviceSelection),
+            idPrefix: "sessionPlan.service",
+            noneTitle: LocalizedStringResource("sessionPlan.service.none").resolved(in: locale),
+            addTitle: "newAppointment.service.new",
+            onAdd: { addsService = true },
+            onEdit: { serviceRequest = .edit($0) },
+            onDelete: { serviceRequest = .delete($0) }
+        )
+        // Read again after an edit or a deletion: a chosen service that is gone goes back to "No service".
+        .serviceChoiceActions($serviceRequest, idPrefix: "sessionPlan.service") {
+            Task { await viewModel.servicesDidChange() }
         }
     }
 
@@ -70,26 +85,29 @@ struct SessionPlanFormFields: View {
         let formatters = viewModel.business.formatters(displayLocale: locale)
         let draft = viewModel.draft
         return VStack(spacing: 0) {
-            Stepper(value: totalBinding, in: SessionPlanRules.sessionRange) {
+            StepperRow(
+                value: totalBinding, range: SessionPlanRules.sessionRange, identifier: "sessionPlan.sessionsStepper"
+            ) {
                 labeled("sessionPlan.sessions", value: formatters.number(draft.totalSessions))
             }
             .frame(minHeight: Spacing.touchTarget)
-            .accessibilityIdentifier("sessionPlan.sessionsStepper")
             divider
-            Stepper(value: intervalBinding, in: SessionPlanRules.intervalWeekRange) {
+            StepperRow(
+                value: intervalBinding, range: SessionPlanRules.intervalWeekRange,
+                identifier: "sessionPlan.intervalStepper"
+            ) {
                 labeled("sessionPlan.interval", value: formatters.weeks(draft.intervalWeeks))
             }
             .frame(minHeight: Spacing.touchTarget)
-            .accessibilityIdentifier("sessionPlan.intervalStepper")
             divider
-            Stepper(
+            StepperRow(
                 value: $viewModel.draft.sessionsBefore,
-                in: SessionPlanRules.beforeRange(totalSessions: draft.totalSessions)
+                range: SessionPlanRules.beforeRange(totalSessions: draft.totalSessions),
+                identifier: "sessionPlan.beforeStepper"
             ) {
                 labeled("sessionPlan.before", value: formatters.number(draft.sessionsBefore))
             }
             .frame(minHeight: Spacing.touchTarget)
-            .accessibilityIdentifier("sessionPlan.beforeStepper")
             Text("sessionPlan.before.detail").font(Typography.meta).foregroundStyle(Palette.ink2)
                 .frame(maxWidth: .infinity, alignment: .leading)
         }

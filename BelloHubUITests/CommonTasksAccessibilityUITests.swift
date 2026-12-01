@@ -42,10 +42,9 @@ final class CommonTasksAccessibilityUITests: XCTestCase {
             XCTAssertTrue(app.element("appointment.detail").waitToExist(timeout: 8), "\(name(hook)): no visit")
             app.goBack()
             app.openCalendarTab()
-            let modes = app.segmentedControls["calendar.modePicker"]
-            XCTAssertTrue(modes.waitToExist(timeout: 5), "\(name(hook)): no day and week")
-            modes.buttons.element(boundBy: 1).tap()
-            modes.buttons.element(boundBy: 0).tap()
+            XCTAssertNotNil(app.segmentedChoiceForm("calendar.modePicker"), "\(name(hook)): no day and week")
+            app.chooseSegment("calendar.modePicker", index: 1)
+            app.chooseSegment("calendar.modePicker", index: 0)
             XCTAssertTrue(app.calendarSlots.firstMatch.waitToExist(timeout: 5), "\(name(hook)): no day")
             app.terminate()
         }
@@ -63,8 +62,8 @@ final class CommonTasksAccessibilityUITests: XCTestCase {
             }
             slot.tap()
             XCTAssertTrue(app.element("newAppointment.confirmButton").waitToExist(timeout: 5), name(hook))
-            app.tapButton("newAppointment.client.0")
-            app.tapButton("newAppointment.service.0")
+            app.choose("newAppointment.client.0", from: "newAppointment.clientRow")
+            app.choose("newAppointment.service.0", from: "newAppointment.serviceRow")
             app.tapButton("newAppointment.confirmButton")
             XCTAssertTrue(app.element("newAppointment.booked.title").waitToExist(timeout: 8), name(hook))
             app.tapButton("newAppointment.booked.doneButton")
@@ -78,7 +77,7 @@ final class CommonTasksAccessibilityUITests: XCTestCase {
         for hook in Self.hooks {
             let app = launch(["-uiSeed", "appointments", "-uiRoute", "appointments"], hook: hook)
             app.tapButton("debugAppointments.upcoming")
-            XCTAssertTrue(app.staticTexts["appointment.clientName"].waitToExist(timeout: 20), name(hook))
+            XCTAssertTrue(app.buttons["appointment.clientRecordLink"].waitToExist(timeout: 20), name(hook))
             app.scrollToAndTap("appointment.rescheduleButton")
             XCTAssertTrue(app.element("reschedule.visit").waitToExist(timeout: 8), "\(name(hook)): no move")
             app.chips(prefix: "reschedule.slot.").last?.tap()
@@ -94,7 +93,7 @@ final class CommonTasksAccessibilityUITests: XCTestCase {
             app.goBack()
 
             app.tapButton("debugAppointments.missed")
-            XCTAssertTrue(app.staticTexts["appointment.clientName"].waitToExist(timeout: 20), name(hook))
+            XCTAssertTrue(app.buttons["appointment.clientRecordLink"].waitToExist(timeout: 20), name(hook))
             app.scrollToAndTap("appointment.noShowButton")
             app.tapButton("noShowMark.confirmButton")
             XCTAssertTrue(app.element("noShowMark.done").waitToExist(timeout: 10), "\(name(hook)): no-show")
@@ -139,7 +138,7 @@ final class CommonTasksAccessibilityUITests: XCTestCase {
             app.tapButton("bookingRequest.acceptButton")
             XCTAssertTrue(app.element("bookingRequest.outcome").waitToExist(timeout: 10), "\(name(hook)): answer")
             app.goBack()
-            XCTAssertTrue(app.element("alerts.subtitle").waitToExist(timeout: 5), name(hook))
+            XCTAssertTrue(app.element("alerts.screen").waitToExist(timeout: 5), name(hook))
             app.scrollToAndTap(prefix: "alerts.waitlist.action")
             XCTAssertTrue(app.element("waitlist.openTime").waitToExist(timeout: 8), "\(name(hook)): no offer")
             app.tapButton("waitlist.offer.wl-paula")

@@ -6,7 +6,7 @@
 import Foundation
 
 /// The sentences of the time-zone notice, with both zones named in the reader's language (`Formatters.zoneName`). One
-/// owner, so the card on Home, the row on Calendar and the VoiceOver label say the same thing.
+/// owner, so the row on Home and Calendar, its menu and the VoiceOver label say the same thing.
 struct TimeZoneNoticeText {
     let mismatch: TimeZoneMismatch
     let formatters: Formatters
