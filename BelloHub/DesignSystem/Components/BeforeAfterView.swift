@@ -62,13 +62,16 @@ struct BeforeAfterView: View {
         .accessibilityIdentifier("beforeAfter")
     }
 
-    /// "Products and actives. Before: Mandelic acid. After: Mandelic acid, Niacinamide."
+    /// "Products and actives. Before: Mandelic acid. After: Mandelic acid, Niacinamide." Without the isolate marks
+    /// the interpolation adds around her text: they order the words on screen, and VoiceOver would carry them as
+    /// characters (the Arabic audit's label.isolateMarks).
     private var spoken: String {
         let change = LocalizedStringResource(
             "beforeAfter.spoken", defaultValue: "Before: \(beforeText). After: \(after)."
         ).resolved(in: locale)
-        guard let label else { return change }
-        return "\(label). \(change)"
+        let full = label.map { "\($0). \(change)" } ?? change
+        // The Design System depends only on itself, so not `BidiIsolate.strip`: the same four marks.
+        return full.filter { !"\u{2066}\u{2067}\u{2068}\u{2069}".contains($0) }
     }
 }
 
