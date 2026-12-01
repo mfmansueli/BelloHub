@@ -89,6 +89,10 @@ extension BelloButtonStyle {
         @Environment(\.reducesTransparency) private var reduceTransparency
         @Environment(\.belloButtonLoading) private var isLoading
         @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+        /// A link's 44 pt minimum width grows with the text (`metaStrong` is relative to subheadline): a fixed one held
+        /// a short word ("Terms") at the same width while the text grew, which the Dynamic Type audit reads as text that
+        /// does not scale.
+        @ScaledMetric(relativeTo: .subheadline) private var linkMinWidth = Spacing.touchTarget
 
         var body: some View {
             switch variant {
@@ -193,7 +197,7 @@ extension BelloButtonStyle {
         }
 
         private var minLabelWidth: CGFloat? {
-            variant == .link ? Spacing.touchTarget : nil
+            variant == .link ? max(Spacing.touchTarget, linkMinWidth) : nil
         }
 
         private var font: TypographyToken {

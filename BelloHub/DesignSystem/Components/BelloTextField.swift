@@ -80,15 +80,21 @@ struct BelloTextField: View {
 
     /// One line, except at the accessibility sizes: there a title one line could not hold showed "…" (owner,
     /// 2026-11-30), so the field grows to four lines (D139i); the prompt wraps whole at every size (`wrappingPrompt`).
-    /// A field there still holds one line of text: a return is taken out as she types.
+    /// A field there still holds one line of text: a return she types ends editing, as on a one-line field, and a
+    /// return inside pasted text becomes a space.
     @ViewBuilder
     private var field: some View {
         if dynamicTypeSize.isAccessibilitySize {
             TextField(text: $text, prompt: Text.spokenPrompt(prompt), axis: .vertical) { title }
                 .lineLimit(1...4)
                 .padding(.vertical, Spacing.row)
-                .onChange(of: text) { _, new in
-                    if new.contains("\n") { text = new.replacingOccurrences(of: "\n", with: " ") }
+                .onChange(of: text) { old, new in
+                    guard new.contains("\n") else { return }
+                    let typedReturn = new.count == old.count + 1
+                    text = typedReturn
+                        ? new.replacingOccurrences(of: "\n", with: "")
+                        : new.replacingOccurrences(of: "\n", with: " ")
+                    if typedReturn { isFocused = false }
                 }
         } else {
             TextField(text: $text, prompt: Text.spokenPrompt(prompt)) { title }
