@@ -53,8 +53,11 @@ extension XCUIApplication {
             scrollAboveBottomBar(grid)
             // At AX5 the drags above can leave a grid far down a long sheet still below the fold.
             if !grid.isHittable { scrollUntilHittable(grid) }
+            // The adjustable grid can read as not hittable at AX5 while fully on screen; the tap lands on the cell's
+            // point either way, and the caller proves the choice took (the saved patch test or incident).
+            let onScreen = grid.exists && windows.firstMatch.frame.contains(grid.frame)
             XCTAssertTrue(
-                grid.waitToBeHittable(timeout: 5),
+                grid.waitToBeHittable(timeout: 5) || onScreen,
                 "\(identifier): no grid (\(grid.exists ? "\(grid.frame)" : "missing") in \(windows.firstMatch.frame))",
                 file: file, line: line
             )
