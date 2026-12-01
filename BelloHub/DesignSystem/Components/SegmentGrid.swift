@@ -8,13 +8,13 @@ import SwiftUI
 /// The same two to four options as a segmented control, in equal cells on a sunken track: what `SegmentedChoiceRow`
 /// shows when a word would not fit its system segment whole (D136: always one row, as in the prototype; it replaces
 /// D124's two rows). Unlike the system control its words follow Dynamic Type; the row caps their size where every
-/// option fits whole on one line (`SegmentedChoiceForm.textSizes(upTo:)`), and past that the Large Content Viewer
-/// shows the option under her finger large, as the system tab bar and segmented control do. When no size holds them
-/// on one line, the last resort wraps a phrase between words and a word still too long shrinks a little, never cut.
-/// The chosen cell carries the selection fill with a ring in its ink (the chip's selected look, 3:1 by the ring) and a check under Differentiate Without Color.
-/// VoiceOver reads the row as one adjustable control, its name and the chosen option ("Sections, Photos"), swiping
-/// up or down to change it, as it reads the system segments. Custom because the system segmented control keeps 13 pt
-/// words at every text size.
+/// option fits whole on one line (`SegmentedChoiceForm.textSizes(upTo:)`), and past that the Large Content Viewer shows
+/// the option under her finger large, as the system tab bar and segmented control do. When no size holds them on one
+/// line, the last resort wraps a phrase between words and a word still too long shrinks a little, never cut. The chosen
+/// cell carries the selection fill with a ring in its ink (the chip's selected look, 3:1 by the ring) and a check under
+/// Differentiate Without Color. VoiceOver reads the row as one adjustable control, its name and the chosen option
+/// ("Sections, Photos"), swiping up or down to change it, as it reads the system segments. Custom because the system
+/// segmented control keeps 13 pt words at every text size.
 struct SegmentGrid<Value: Hashable>: View {
     /// What VoiceOver calls the control.
     let accessibilityTitle: String

@@ -5,11 +5,11 @@
 
 import XCTest
 
-/// Accessibility audit of the Ready screen and the client import (4.6), opened from the Clients tab: every audit
-/// type but pixel contrast and the sweeps (`XCUIApplication.auditAccessibility`), in the audit localizations, at the default
-/// size and at AX5. Slow, so it runs in the Audit plan and is skipped by UISmoke. One launch per localization walks
-/// the contacts path (with only two free registrations left, so the limit notice, the blocked rows and the plan offer
-/// are on screen) and then the spreadsheet path (mapping, the list with skipped rows, the result).
+/// Accessibility audit of the Ready screen and the client import (4.6), opened from the Clients tab: every audit type
+/// but pixel contrast and the sweeps (`XCUIApplication.auditAccessibility`), in the audit localizations, at the default
+/// size and at AX5. Slow, so it runs in the Audit plan and is skipped by UISmoke. One launch per localization walks the
+/// contacts path (with only two free registrations left, so the limit notice, the blocked rows and the plan offer are
+/// on screen) and then the spreadsheet path (mapping, the list with skipped rows, the result).
 @MainActor
 final class ImportAuditUITests: XCTestCase {
     /// `TEST_RUNNER_AUDIT_LOCALES=en,ar scripts/test.sh ...` narrows the run to some localizations while iterating.
