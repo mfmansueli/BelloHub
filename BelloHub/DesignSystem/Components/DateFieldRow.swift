@@ -10,8 +10,8 @@ import SwiftUI
 /// long date ("1 de dez. de 2026") was wider than the screen and pushed the whole sheet off its edges (W5 audit, AX5).
 /// Stacked and still too wide, the date holds the largest size at which it fits, and the Large Content Viewer shows it
 /// large, as `SegmentedChoiceRow` does with its words (D136). Every compact date field of a sheet is this view.
-struct DateFieldRow: View {
-    let title: Text
+struct DateFieldRow<Title: View>: View {
+    let title: Title
     @Binding var selection: Date
     var range: ClosedRange<Date>?
     var components: DatePickerComponents = .date
