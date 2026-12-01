@@ -25,17 +25,6 @@ final class TreatmentFlowViewModel {
         case failed
     }
 
-    /// What went wrong, for the screen to say in her language.
-    enum Failure: Equatable {
-        case save
-        case photo
-        case organize
-        case delete
-        /// "Save to reuse" could not keep this quick answer, product or choice for next time (WORK-19); it is still
-        /// written in this visit.
-        case reuse(String)
-    }
-
     let request: TreatmentFlowRequest
     var path: [TreatmentFlowStep] = []
     /// The camera, full screen over the form, for a photo of this kind; nil while it is closed.
@@ -380,4 +369,18 @@ extension TreatmentFlowViewModel {
 extension TreatmentFlowViewModel {
     /// Where each field goes on the form.
     var sections: VisitFormSections { VisitFormSections.split(fields, draft: draft) }
+}
+
+// In an extension so the class body stays within SwiftLint's length.
+extension TreatmentFlowViewModel {
+    /// What went wrong, for the screen to say in her language.
+    enum Failure: Equatable {
+        case save
+        case photo
+        case organize
+        case delete
+        /// "Save to reuse" could not keep this quick answer, product or choice for next time (WORK-19); it is still
+        /// written in this visit.
+        case reuse(String)
+    }
 }
