@@ -76,6 +76,10 @@ final class TreatmentFlowViewModel {
     var savedRecord: TreatmentRecord?
     var autosave = AutosaveState.idle
     var autosaveTask: Task<Void, Never>?
+    /// Her "Finalize" is writing: the button shows its spinner and takes no second tap.
+    var isFinalizing = false
+    /// The write in progress (`persist`), so the next one waits for it instead of racing it or being dropped.
+    @ObservationIgnored var runningSave: Task<Bool, Never>?
 
     // Photos and next visit.
     var photos: [FlowPhoto] = []

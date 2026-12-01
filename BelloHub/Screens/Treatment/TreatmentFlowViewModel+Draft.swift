@@ -133,7 +133,13 @@ extension TreatmentFlowViewModel {
     /// "Finalize record": the draft becomes the record, its 24-hour lock starts, and the compact confirmation shows.
     /// Required fields of her template may stop it (never a draft save).
     func finalize() async {
+        guard !isFinalizing else { return }
+        isFinalizing = true
+        defer { isFinalizing = false }
         showsValidation = true
+        // A draft save or a photo's draft still writing: her tap waits for it. Returning on `isSaving` dropped it, and
+        // the form stayed open with no sign why (Audit 2026-12-01, a visit with two photos).
+        if let running = runningSave { _ = await running.value }
         guard canFinalize else { return }
         autosaveTask?.cancel()
         guard await persist(status: .finalized) else { return }
@@ -169,7 +175,19 @@ extension TreatmentFlowViewModel {
 
     /// Builds the record from the form and writes it. The same id every time, so saving twice never makes two records.
     func persist(status: RecordStatus) async -> Bool {
+        // One write at a time, in the order asked: the later one lands last.
+        while let running = runningSave { _ = await running.value }
+        let task = Task { await write(status: status) }
+        runningSave = task
+        let saved = await task.value
+        if runningSave == task { runningSave = nil }
+        return saved
+    }
+
+    private func write(status asked: RecordStatus) async -> Bool {
         guard let repository, let client else { return false }
+        // A draft save that waited behind her finalize never turns the record back into a draft.
+        let status: RecordStatus = isFinalized ? .finalized : asked
         isSaving = true
         // A list that could not keep a quick answer stays said until she dismisses it: the next save of the record
         // does not fix it.
