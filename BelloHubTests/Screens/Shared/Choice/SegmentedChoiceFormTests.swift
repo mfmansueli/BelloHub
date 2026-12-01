@@ -47,7 +47,10 @@ struct SegmentedChoiceFormTests {
         #expect(tries.count == sizes.count + 1)
         #expect(Set(tries).count == tries.count, "ViewThatFits needs one id per child")
         #expect(tries.dropLast().allSatisfy { !$0.wrapsBetweenWords })
-        #expect(tries.last == .init(textSize: .xSmall, wrapsBetweenWords: true))
+        #expect(tries.last == .init(textSize: .large, wrapsBetweenWords: true))
+        // Past the standard sizes the two lines hold at the largest of them.
+        let largest = SegmentedChoiceForm.rowTries(upTo: .accessibility5).last
+        #expect(largest == .init(textSize: .xxxLarge, wrapsBetweenWords: true))
     }
 
     @Test("The grid's container names its shape for the UI tests")

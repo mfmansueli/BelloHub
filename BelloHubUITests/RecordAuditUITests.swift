@@ -50,6 +50,8 @@ final class RecordAuditUITests: XCTestCase {
         app.swipeDown()
         app.tapRow("recordHistory.change.\(XCUIApplication.lockedRecordID)", expecting: "recordHistory.correction.form")
         try audit(app, "\(tag) correction")
+        // Save waits for a change (VISIT-2); with one and no reason, the locked record refuses it.
+        app.typeIntoNote(" Cheeks calmer the next day.", identifier: "recordHistory.correction.newValueField")
         app.tapButton("recordHistory.correction.saveButton")
         XCTAssertTrue(app.element("recordHistory.correction.problem").waitToExist(timeout: 5))
         try audit(app, "\(tag) correction refused")

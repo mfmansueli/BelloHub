@@ -48,6 +48,9 @@ extension XCUIApplication {
         case let .grid(columns, rows):
             // The grid is one adjustable element for VoiceOver, so its cells are not elements: tap where the cell is.
             let grid = descendants(matching: .any).matching(identifier: identifier).firstMatch
+            // At the largest sizes the fields above push the grid below the fold or under a sheet's Save bar.
+            dismissKeyboard()
+            scrollAboveBottomBar(grid)
             XCTAssertTrue(grid.waitToBeHittable(timeout: 5), "\(identifier): no grid", file: file, line: line)
             let row = index / max(columns, 1)
             var column = index % max(columns, 1)

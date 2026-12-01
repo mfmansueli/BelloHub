@@ -9,8 +9,8 @@ import SwiftUI
 /// shows when a word would not fit its system segment whole (D136: always one row, as in the prototype; it replaces
 /// D124's two rows). Unlike the system control its words follow Dynamic Type; the row caps their size where every
 /// option fits whole on one line (`SegmentedChoiceForm.textSizes(upTo:)`), and past that the Large Content Viewer
-/// shows the option under her finger large, as the system tab bar and segmented control do. At the smallest size a
-/// word still too long shrinks a little rather than wrap or cut. The chosen cell carries the selection fill with a
+/// shows the option under her finger large, as the system tab bar and segmented control do. When no size holds them
+/// on one line, the last resort wraps a phrase between words and a word still too long shrinks a little, never cut. The chosen cell carries the selection fill with a
 /// ring in its ink (the chip's selected look, 3:1 by the ring) and a check under Differentiate Without Color.
 /// VoiceOver reads the row as one adjustable control, its name and the chosen option ("Sections, Photos"), swiping
 /// up or down to change it, as it reads the system segments. Custom because the system segmented control keeps 13 pt
@@ -24,8 +24,8 @@ struct SegmentGrid<Value: Hashable>: View {
     let columns: Int
     /// On the one accessibility element of the grid.
     let identifier: String
-    /// Lets an option of several words take two lines, breaking between them: the row's last resort when even the
-    /// smallest size cannot hold every option on one line ("Fachperson im Gesundheitswesen"). No hidden word copies
+    /// Lets an option of several words take two lines, breaking between them: the row's last resort when no
+    /// size can hold every option on one line ("Fachperson im Gesundheitswesen"). No hidden word copies
     /// to measure: a snapshot reads them as words drawn over the visible ones.
     var wrapsBetweenWords = false
 
@@ -85,7 +85,7 @@ struct SegmentGrid<Value: Hashable>: View {
                         .minimumScaleFactor(Self.lastResortScale)
                         .fixedSize(horizontal: false, vertical: true)
                 } else {
-                    // One line (D136): at the smallest size a word too long shrinks rather than wraps.
+                    // One line (D136): a word too long shrinks a little rather than wraps.
                     Text(verbatim: text)
                         .lineLimit(1)
                         .minimumScaleFactor(Self.lastResortScale)
