@@ -123,6 +123,13 @@ extension XCUIApplication {
                 toggle.tap()
             }
         }
+        // At the accessibility sizes `ToggleRow` stacks its words over the switch, which sits at the bottom leading
+        // corner (TOGGLE-1): its centre is the row's inset plus half the switch from that corner.
+        if (toggle.value as? String) != target {
+            let isRightToLeft = launchArguments.contains("(ar)")
+            let corner = toggle.coordinate(withNormalizedOffset: CGVector(dx: isRightToLeft ? 1 : 0, dy: 1))
+            corner.withOffset(CGVector(dx: isRightToLeft ? -47 : 47, dy: -23)).tap()
+        }
         let shot = saveScreenshot(named: "switch")
         XCTAssertEqual(toggle.value as? String, target, "\(identifier) did not switch: \(shot)", file: file, line: line)
     }
