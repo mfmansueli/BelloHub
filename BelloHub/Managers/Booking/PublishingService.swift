@@ -175,13 +175,13 @@ final class PublishingService {
         await syncNow()
     }
 
-    /// Takes the page out of service: it stays at its address but says it is not taking bookings, and changes are no
-    /// longer published. Returns whether the server accepted it; on a failure she is still online and the state says
-    /// why. It never depends on what she has switched on (BUSINESS-SETUP-02). A publish still running finishes first:
-    /// landing after the offline write, it put the page back online (her pause a moment before, Audit 2026-12-01).
+    /// Takes the page out of service (at its address, not taking bookings) and stops publishing changes, whatever she
+    /// has switched on (BUSINESS-SETUP-02). Returns whether the server accepted it; on a failure she is still online.
+    /// No publish starts meanwhile and a running one ends first: landing last, it put the page back online.
     @discardableResult
     func stop() async -> Bool {
         guard userID != nil else { return false }
+        wantsOnline = false
         await syncTask?.value
         retryTask?.cancel()
         debounceTask?.cancel()
@@ -193,11 +193,11 @@ final class PublishingService {
         state = .publishing(wasOnline: true)
         do {
             let inputs = try await source.inputs(now: now())
-            let request = PublishPayloads.offlineProfile(
-                inputs, now: now(), previousServices: lastProfile?.profile.services ?? []
-            )
+            let previous = lastProfile?.profile.services ?? []
+            let request = PublishPayloads.offlineProfile(inputs, now: now(), previousServices: previous)
             try await repository.publishProfile(request)
         } catch {
+            wantsOnline = defaults.string(forKey: DefaultsKey.publishingOnlineUserID) == userID
             state = .error(Self.failure(for: error), wasOnline: true)
             return false
         }

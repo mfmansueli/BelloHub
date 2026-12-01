@@ -48,7 +48,13 @@ extension XCUIApplication {
         case let .grid(columns, rows):
             // The grid is one adjustable element for VoiceOver, so its cells are not elements: tap where the cell is.
             let grid = descendants(matching: .any).matching(identifier: identifier).firstMatch
-            XCTAssertTrue(grid.waitToBeHittable(timeout: 5), "\(identifier): no grid", file: file, line: line)
+            // With no title the container has the grid's own frame, and the hit test can answer with the container: on
+            // the client record the grid was on screen and took the tap, yet never counted as hittable.
+            let container = segmentGridContainer(identifier)
+            XCTAssertTrue(
+                XCUIElement.poll(timeout: 5, { grid.isHittable || container.isHittable }),
+                "\(identifier): no grid", file: file, line: line
+            )
             let row = index / max(columns, 1)
             var column = index % max(columns, 1)
             if launchArguments.contains("(ar)") { column = columns - 1 - column }

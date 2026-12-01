@@ -181,7 +181,10 @@ final class BookingSetupAuditUITests: XCTestCase {
         try audit(app, "\(tag) stop confirmation", dialog)
         app.tapButton("bookingSettings.stopConfirmButton")
         XCTAssertTrue(app.buttons["bookingSettings.stopConfirmButton"].waitToVanish(timeout: 5), "\(tag) dialog closed")
-        XCTAssertTrue(app.element("bookingSettings.notOnline").waitToExist(timeout: 8), "\(tag) stopped")
+        XCTAssertTrue(
+            app.element("bookingSettings.notOnline").waitToExist(timeout: 8),
+            "\(tag) stopped (publish error shown: \(app.element("bookingSettings.publishError").exists))"
+        )
     }
 
     private func walkPublishFailure(_ app: XCUIApplication, tag: String) throws {
