@@ -189,6 +189,7 @@ struct EditAppointmentContent: View {
                         if viewModel.canChangeExtras {
                             Button { viewModel.removeGuest(at: index) } label: {
                                 Image(icon: .close)
+                                    .iconFont(15, weight: .semibold).foregroundStyle(Palette.ink)
                                     .frame(width: Spacing.touchTarget, height: Spacing.touchTarget)
                             }
                             .buttonStyle(.borderless)
@@ -200,7 +201,8 @@ struct EditAppointmentContent: View {
                     }
                 }
                 if viewModel.canAddGuest {
-                    Button { viewModel.addGuest() } label: { Text("newAppointment.guests.add") }
+                    Button { viewModel.addGuest() } label: { AddRowLabel(title: "newAppointment.guests.add") }
+                        .buttonStyle(.plain)
                         .accessibilityIdentifier("appointmentEdit.addGuestButton")
                 }
             } header: {
@@ -228,6 +230,7 @@ struct EditAppointmentContent: View {
                 .accessibilityIdentifier("appointmentEdit.time")
             }
             Button(action: onChangeTime) { Text("appointmentEdit.changeTime") }
+                .buttonStyle(.belloLink)
                 .accessibilityIdentifier("appointmentEdit.changeTimeButton")
         }
         .listRowBackground(Palette.surface)

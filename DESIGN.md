@@ -55,7 +55,7 @@ family, `sage…` the green, `peach…` the slate**, `sand` a neutral grey.
 | `ink3` | `#858582` | `#7E7E7B` | Tertiary icons only, never text |
 | `fieldBorder` | `#7A7A77` | `#858582` | Input and secondary-button borders (3:1) |
 | `action` / `onAction` | `#E84A10` / `#141414` | `#FF6B33` / `#141414` | The one primary action (orange, near-black label); check discs, radios, filled progress |
-| `selectionFill` / `selectionInk` | `#FFDCC9` / `#141414` | `#4A2414` / `#F5F5F4` | Selected chip, day, option (always with a `selectionInk` ring or a check); `selectionInk` is the tab bar tint |
+| `selectionFill` / `selectionInk` | `#FFDCC9` / `#141414` | `#4A2414` / `#F5F5F4` | Selected chip, day, option (always with a `selectionInk` ring or a check); `selectionInk` is the tab bar tint and the app's accent color (`AccentColor`, for what no screen tints: before sign-in, the lock window, alerts, text carets) |
 | `sageFill` / `peachFill` / `roseFill` | `#C9E8D3` / `#D3D8E6` / `#FFC4A8` | `#1F4A30` / `#2A3045` / `#6A2E14` | Solid brand card and illustration fills, green / slate / orange (insight tiles, empty-state shapes, avatar gradient ends) |
 | `onBrandCard` | `#141414` | `#F5F5F4` | Text on a brand card fill |
 | `sageBadge` / `peachBadge` / `roseBadge` | `#FFFFFF` | `#163322` / `#222638` / `#4A2414` | Icon discs on a brand card; the icon is the family accent |
@@ -1764,8 +1764,8 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
   after the 24-hour lock), "Message {name}" (primary) and "Book a check" (secondary). A pending follow-up shows the
   chip "To follow up" on the row. Saving with Follow up on schedules a generic reminder for tomorrow at 10:00 when
   notifications are on; without them the toggle subtitle says it only marks the note.
-- **Edit appointment**: add-ons (toggles) and guests (name fields, Remove, "Add a guest", up to 4) next to the
-  service; the length row follows. On a visit the booking page holds, the footer says the change reaches it.
+- **Edit appointment**: add-ons (toggles) and guests (name fields, Remove, "Add a guest" as the shared `AddRowLabel`,
+  up to 4) next to the service; the length row follows, and "Change the time" is a `.belloLink` under the time. On a visit the booking page holds, the footer says the change reaches it.
 - **Send health form**: in the record's menu and, on the appointment, under the pre-visit checks when there is no
   health form or one is due for review (`.belloSecondary`). The client-message sheet carries the client's own form
   link; with none it shows an info notice ("No link for the form yet") with the next step and no send button.

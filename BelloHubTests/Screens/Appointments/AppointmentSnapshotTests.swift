@@ -95,6 +95,17 @@ struct AppointmentSnapshotTests {
             .sweep()
     }
 
+    @Test("Edit appointment's add-a-guest row and change-time link fit in every language, theme, text size and width")
+    func editRows() async {
+        await ComponentSnapshot("EditAppointmentRows")
+            .state("add a guest") { _ in AddRowLabel(title: "newAppointment.guests.add") }
+            .state("change the time") { context in
+                Button {} label: { Text(verbatim: context.string("appointmentEdit.changeTime")) }
+                    .buttonStyle(.belloLink)
+            }
+            .sweep()
+    }
+
     @Test("The reminder line and the share fallback row fit in every language, theme, text size and width")
     func lines() async {
         await ComponentSnapshot("AppointmentLines")
