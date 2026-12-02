@@ -21,8 +21,6 @@ final class VisitDetailViewModel: RecordCorrecting {
     private(set) var incidents: [Incident] = []
     /// Her documents tied to this visit.
     private(set) var documents: [ConsentRecord] = []
-    /// Every consent of the client, for the photo-sharing rule (a photo consent need not be tied to this visit).
-    private(set) var photoConsents: [ConsentRecord] = []
     /// Her template's fields as empty answers, so a blank field can be completed later.
     private(set) var templateFields: [RecordFieldEntry] = []
     private(set) var isLoading = true
@@ -93,10 +91,6 @@ final class VisitDetailViewModel: RecordCorrecting {
         values?.entries(templateFields: templateFields) ?? []
     }
 
-    var hasPhotoConsent: Bool {
-        PhotoConsentRules.latestPhotoConsent(photoConsents) != nil
-    }
-
     // MARK: - Loading
 
     /// Loads now and again after any change to the vault (a photo added in the flow, a correction), so the details
@@ -142,9 +136,7 @@ final class VisitDetailViewModel: RecordCorrecting {
                 .filter { $0.recordID == recordID }
                 .sorted { $0.takenAt < $1.takenAt }
             incidents = try await repository.incidents(for: loaded.clientID).filter { $0.recordID == recordID }
-            let consents = try await repository.consents(for: loaded.clientID)
-            documents = consents.filter { $0.recordID == recordID }
-            photoConsents = consents
+            documents = try await repository.consents(for: loaded.clientID).filter { $0.recordID == recordID }
             templateFields = makeTemplateFields()
             await loadBookingCandidates()
             await loadPlanSession()

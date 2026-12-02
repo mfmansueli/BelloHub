@@ -10,8 +10,6 @@ import SwiftUI
 struct CameraReviewChoices: View {
     @Binding var kind: PhotoKind
     @Binding var visibility: PhotoVisibility
-    let visibilities: [PhotoVisibility]
-    let needsConsent: Bool
     let showsPrivacy: Bool
 
     @Environment(\.locale) private var locale
@@ -31,13 +29,9 @@ struct CameraReviewChoices: View {
                 title: "treatmentFlow.camera.who", selection: $visibility,
                 value: visibility.title.resolved(in: locale), titleFont: Typography.callout
             ) {
-                ForEach(visibilities, id: \.self) { Text($0.title).tag($0) }
+                ForEach(PhotoVisibility.allCases, id: \.self) { Text($0.title).tag($0) }
             }
             .accessibilityIdentifier("treatmentFlow.camera.visibilityPicker")
-            if needsConsent {
-                Text("treatmentFlow.camera.needsConsent").font(Typography.meta).foregroundStyle(Palette.ink2)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
             if showsPrivacy {
                 FooterNote(text: "treatmentFlow.camera.private")
                     .padding(.top, Spacing.xs)
@@ -52,12 +46,9 @@ struct CameraReviewChoices: View {
 #Preview {
     @Previewable @State var kind = PhotoKind.before
     @Previewable @State var visibility = PhotoVisibility.professionalOnly
-    CameraReviewChoices(
-        kind: $kind, visibility: $visibility, visibilities: PhotoVisibility.allCases, needsConsent: true,
-        showsPrivacy: true
-    )
-    .padding()
-    .background(CameraPalette.surround)
-    .preferredColorScheme(.dark)
+    CameraReviewChoices(kind: $kind, visibility: $visibility, showsPrivacy: true)
+        .padding()
+        .background(CameraPalette.surround)
+        .preferredColorScheme(.dark)
 }
 #endif

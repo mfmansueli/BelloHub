@@ -14,14 +14,9 @@ import Testing
 struct PhotoPostControlsSnapshotTests {
     @Test("The permission box fits in every language, theme, text size and width")
     func permission() async {
-        await ComponentSnapshot("TickBoxRow")
-            .state("ticked") { context in
-                TickBoxRow(text: Text(verbatim: context.string("photoPost.permission")), isOn: .constant(true))
-            }
-            .state("not ticked") { context in
-                TickBoxRow(text: Text(verbatim: context.string("photoPost.permission")), isOn: .constant(false))
-            }
-            .knownIssue("لا يتحمّل Bello Hub…” reaches past the edge", because: SnapshotKnownCause.wrappedRightToLeft)
+        await ComponentSnapshot("PhotoPermissionRow")
+            .state("ticked") { _ in PhotoPermissionRow(isOn: .constant(true), identifier: "permission") }
+            .state("not ticked") { _ in PhotoPermissionRow(isOn: .constant(false), identifier: "permission") }
             .sweep()
     }
 

@@ -1444,7 +1444,7 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
     photo too. The shot waits for a steady hand, 0.8 s at most (`SteadyRules`).
   - **After like its Before:** an After is taken with the exposure, white balance, zoom and flash of the visit's Before
     (`CaptureMatchRules`); they are sealed in the vault with the photo (docs/05-DATA-MODEL.md).
-  - **Review:** the picture (it gives way, down to half, so the choices stay in view), "Before photo" with Change (`MenuRow`), who can see it, Retake and Save pinned under them.
+  - **Review:** the picture (it gives way, down to half, so the choices stay in view), "Before photo" with Change (`MenuRow`), who can see it (every choice, always, D143m), Retake and Save pinned under them.
   - **Text size:** the icon controls keep their size and show their name large on a long press; the words grow.
   - **VoiceOver:** kind, picture, previous photo, intensity, 2x, shutter, last photo, Gallery; straight or tilted, and low
     light starting or ending, are said once when they change.
@@ -1615,7 +1615,8 @@ Built from the approved clients prototype (`design/prototype/clientes-2026-11`, 
 - **Information:** "What to remember" as one list card (each row its value or Add / Fill in), the lock footnote, then
   Details, Next booking, Treatment plans, Habits.
 - **Documents:** Forms and answers (links, health forms with To see / Signed, answers with To review, "+ Send form",
-  the review line), Consents (+ Add consent), Patch tests (+ Record patch test), Photos and export.
+  the review line), Consents (+ Add consent), Patch tests (+ Record patch test), Photos and export (the photos line says
+  she chooses who sees each one; a signed photo consent is mentioned as information only, D143m).
 - **Clients list:** "To review N" chip first while anyone has news (footnote under the list when on); the row's word
   says what arrived (coral dot, `roseDeepText`).
 
@@ -1801,9 +1802,11 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
 - **Message (CLI-21)**: the hero Message button is always there; the general message sheet shows her quick replies
   that need no visit as chips above "Your message".
 - **Photo viewer (CLI-09, WORK-11)**: `fullScreenCover` from the record's Photos and from Visit details: page `TabView`,
-  pinch and double-tap zoom (1x to 4x, a jump under Reduce Motion), "2 of 5" title, the day, "Type" (D143d) and "Who can see it" menu rows (sharing needs a photo consent, D2; the type
-  is also a VoiceOver action of the photo) and Share in the toolbar for a shared photo with a consent; the share sheet
-  never offers the camera roll and the temporary file goes when it closes.
+  pinch and double-tap zoom (1x to 4x, a jump under Reduce Motion), "2 of 5" title, the day, "Type" (D143d) and "Who can see it" menu rows (every choice, always;
+  the type is also a VoiceOver action of the photo), the permission box under them (`PhotoPermissionRow`, D143l) and
+  Share in the toolbar for any photo, never waiting for the box or for a consent (D143m). At the largest text sizes the
+  details scroll in their half, so the photo keeps the other. The share sheet never offers the camera roll and the
+  temporary file goes when it closes.
 - **Health form row (CLI-08)**: a button with chevron that opens Health and consents on that form's answers; with
   several answered forms a "Form" menu picks one.
 - **Consent / paper form (CLI-15)**: "Scan paper" (VisionKit document camera; one page a photo, several a PDF) beside
@@ -2158,8 +2161,10 @@ size, so nothing is cut. The editor follows light and dark; the post never does.
 - **Hide face** (`FaceHiding`): None, Eyes, Face, Brush. Vision searches on the iPhone; while it does a level-1 line says
   so, and when a photo has no face another says which brush to use. With Brush the post grows, a finger draws on it,
   Undo and Clear all sit under it, and the page does not scroll under the finger.
-- **`TickBoxRow`** (`DesignSystem/Components`): the square box with its sentence; VoiceOver meets a switch. Ticked once
-  and remembered (`DefaultsKey.photoPostPermission`, gone with the account). It never blocks Share.
+- **`TickBoxRow`** (`DesignSystem/Components`): the square box with its sentence; VoiceOver meets a switch.
+  `PhotoPermissionRow` (`Screens/Shared/PhotoPermission`) is that box with the permission sentence, the one the post
+  editor and the photo viewer both show. Ticked once and remembered for both (`DefaultsKey.photoPostPermission`, gone
+  with the account). It never blocks Share.
 - **Share** (`PostShareSheet`, the system sheet without Save Image: a client's photo never goes to the camera roll)
   draws each picture only when the place she chose asks for it, from the photos and not from the preview, so a
   stroke just drawn or a search still running is always in the picture. In memory, a JPEG with no metadata.

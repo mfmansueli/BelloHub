@@ -315,7 +315,7 @@ Next step shown: the round shutter, then "Save photo" / "Retake" - ✅
 | Gallery | the system picker, then the review | yes | 🔧 CAM-1 | |
 | 2x (iPhones with a sharp 2x) | zoom | yes | 🔧 CAM-2 | hidden while the Before's zoom is held |
 | ✕ Close | back to the form, as it was | yes | 🔧 VISIT-2 | the cover's own close (was the navigation back) |
-| Who can see this photo (menu row) | visibility, consent-gated | yes | 🟡 | "needs the client's photo consent, which is not signed yet" with no way to record it |
+| Who can see this photo (menu row) | visibility, every choice always | yes | 🔧 D143m | No consent asked; starts as Only me |
 | Denied: Open Settings / Back | Settings / form (`:207-213`) | yes | 🔧 | RT-13 w5-japp1 daed268c: the permission is read again when she comes back; Open Settings saves the visit first and the text says it stays as a draft even if Bello Hub restarts |
 | No camera: message | form back | yes | ✅ | |
 States: as above. Copy issues: "Bello" brand (see 5.5).
@@ -338,7 +338,7 @@ States: booking completion error as a card under its row.
 Friction: none new; the one-screen close-out the audit ranked first is now the Next steps rows.
 
 ### Visit details (as reached from the flow)  (Records/Visit/)
-Mapped fully in `clients.md`; here only what the flow needs. Menu: Set visit day, Log a reaction (was Note an incident), Link to an appointment (🔧 f9afbbf), Add correction (`Records/Visit/VisitDetailContentView.swift:193-210`); Continue record / Complete information / Use as base (`:134-158`); Change history inline (`:170-190`, the record trail; 4.7 RecordHistory stays a DEBUG route). Photo tiles open the photo viewer: full screen, zoom, share with consent, who can see it (RT-06, WORK-11, 🔧 cf18835d). Incident rows open Incident detail (RT-07, WORK-03, 🔧 d7eba0d).
+Mapped fully in `clients.md`; here only what the flow needs. Menu: Set visit day, Log a reaction (was Note an incident), Link to an appointment (🔧 f9afbbf), Add correction (`Records/Visit/VisitDetailContentView.swift:193-210`); Continue record / Complete information / Use as base (`:134-158`); Change history inline (`:170-190`, the record trail; 4.7 RecordHistory stays a DEBUG route). Photo tiles open the photo viewer: full screen, zoom, share any photo with the permission box (D143m), who can see it (RT-06, WORK-11, 🔧 cf18835d). Incident rows open Incident detail (RT-07, WORK-03, 🔧 d7eba0d).
 
 ### 4.9 Log a reaction  (Records/Incident/)
 Reached from: Visit details menu and its "Log a reaction" button; client profile menu (CLI-25: one label).

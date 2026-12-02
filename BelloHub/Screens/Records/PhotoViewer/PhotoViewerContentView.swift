@@ -6,16 +6,20 @@
 import SwiftUI
 
 /// The body of the photo viewer (CLI-09, WORK-11), which owns the ViewModel: her client's photos one at a time, swiped
-/// sideways, pinched or double-tapped to zoom; the day, the kind and who can see it, which she can change (sharing
-/// needs a signed photo consent, D2); and Share for a shared photo, through the share sheet, never the camera roll.
+/// sideways, pinched or double-tapped to zoom; the day, the kind and who can see it, which she can change; the
+/// permission box (D143l); and Share for any photo (D143m), through the share sheet, never the camera roll.
 struct PhotoViewerContentView: View {
     @State private var viewModel: PhotoViewerViewModel
     @Environment(ProfileService.self) private var profile
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
 
-    init(request: PhotoViewerRequest, vault: VaultService, toasts: ToastService) {
-        _viewModel = State(initialValue: PhotoViewerViewModel(request: request, vault: vault, toasts: toasts))
+    init(
+        request: PhotoViewerRequest, vault: VaultService, permission: any PostPermissionStoring, toasts: ToastService
+    ) {
+        _viewModel = State(initialValue: PhotoViewerViewModel(
+            request: request, vault: vault, permission: permission, toasts: toasts
+        ))
     }
 
     private var formatters: Formatters {
@@ -35,7 +39,7 @@ struct PhotoViewerContentView: View {
                             .accessibilityIdentifier("photoViewer.closeButton")
                             .keyboardShortcut(.cancelAction)
                     }
-                    if let photo = viewModel.current, viewModel.canShare(photo) {
+                    if let photo = viewModel.current {
                         ToolbarItem(placement: .primaryAction) {
                             Button { viewModel.share(photo) } label: {
                                 Label { Text("photoViewer.share") } icon: { Image(icon: .share) }
@@ -104,7 +108,14 @@ struct PhotoViewerContentView: View {
             .tabViewStyle(.page(indexDisplayMode: viewModel.photos.count > 1 ? .automatic : .never))
             .indexViewStyle(.page(backgroundDisplayMode: .always))
             .accessibilityIdentifier("photoViewer.pages")
-            if let photo = viewModel.current { details(photo) }
+            if let photo = viewModel.current {
+                // At the largest text sizes the details scroll in their half, so the photo always keeps the other.
+                ViewThatFits(in: .vertical) {
+                    details(photo)
+                    ScrollView { details(photo) }
+                }
+                .background(Palette.surface)
+            }
         }
     }
 
@@ -137,24 +148,19 @@ struct PhotoViewerContentView: View {
                 selection: Binding(get: { photo.visibility }, set: { viewModel.setVisibility($0, of: photo) }),
                 value: photo.visibility.title.resolved(in: locale), minHeight: Spacing.touchTarget
             ) {
-                ForEach(viewModel.visibilityOptions(for: photo), id: \.self) { option in
+                ForEach(PhotoVisibility.allCases, id: \.self) { option in
                     Text(option.title).tag(option)
                 }
             }
             .disabled(viewModel.isWorking)
             .accessibilityIdentifier("photoViewer.visibility")
-            if !viewModel.hasPhotoConsent {
-                // Level 1 (D125): it explains the option that is off.
-                StatusLine(text: Text("recordHistory.photo.noConsent"), icon: .lock)
-                    .accessibilityIdentifier("photoViewer.noConsent")
-            } else if !viewModel.canShare(photo) {
-                FooterNote(text: "photoViewer.share.needsVisibility", icon: .lock)
-                    .accessibilityIdentifier("photoViewer.shareHint")
-            }
+            PhotoPermissionRow(
+                isOn: Binding(get: { viewModel.hasPermission }, set: viewModel.setPermission),
+                identifier: "photoViewer.permission"
+            )
         }
         .padding(.horizontal, Spacing.gutter)
         .padding(.vertical, Spacing.md)
-        .background(Palette.surface)
     }
 
     private func photoLabel(_ photo: Photo) -> Text {

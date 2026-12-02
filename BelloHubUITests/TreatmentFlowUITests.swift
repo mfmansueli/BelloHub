@@ -120,7 +120,8 @@ final class TreatmentFlowUITests: XCTestCase {
         XCTAssertTrue(app.element("visitDetail.field.notes").label.contains("Calm"))
     }
 
-    /// CLI-09, WORK-11: a photo of the visit opens in the viewer, private, with who can see it and no Share.
+    /// CLI-09, WORK-11: a photo of the visit opens in the viewer, private, with who can see it, the
+    /// permission box (D143l) and Share, which waits for neither (D143m).
     /// VISIT-2 item 42: the photo taken on the form is the one photo of the saved visit, in its summary and details.
     func testAVisitPhotoOpensInTheViewer() {
         let app = XCUIApplication.launchedOnTreatmentFlow()
@@ -145,7 +146,8 @@ final class TreatmentFlowUITests: XCTestCase {
         tile.tap()
         XCTAssertTrue(app.element("photoViewer.pages").waitToExist(timeout: 10), "the viewer did not open")
         XCTAssertTrue(app.element("photoViewer.visibility").exists)
-        XCTAssertFalse(app.buttons["photoViewer.shareButton"].exists, "a private photo offers no Share")
+        XCTAssertTrue(app.switches["photoViewer.permission"].exists, "the permission box is not there")
+        XCTAssertTrue(app.buttons["photoViewer.shareButton"].isEnabled, "a private photo offers Share")
         app.tapButton("photoViewer.closeButton")
         XCTAssertTrue(app.element("visitDetail.overview").waitToExist(timeout: 10))
     }

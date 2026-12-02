@@ -111,22 +111,6 @@
    "الفلاش"
   ],
   [
-   "treatmentFlow.camera.needsConsent",
-   "Camera review: photo consent missing",
-   "No photo consent signed yet, so it can't be shared or used in a portfolio.",
-   "Ainda não há consentimento de foto assinado, então ela não pode ser compartilhada nem usada no portfólio.",
-   "Ainda não há consentimento de fotografia assinado, por isso não pode ser partilhada nem usada no portefólio.",
-   "Aún no hay consentimiento de foto firmado, así que no se puede compartir ni usar en el portafolio.",
-   "Aún no hay consentimiento de foto firmado, así que no se puede compartir ni usar en el porfolio.",
-   "Nessun consenso per le foto firmato: non può essere condivisa né usata nel portfolio.",
-   "Aucun consentement pour les photos signé : elle ne peut être ni partagée ni utilisée dans un portfolio.",
-   "Noch keine Fotoeinwilligung unterschrieben, daher lässt sich das Foto weder teilen noch im Portfolio nutzen.",
-   "Henüz imzalı fotoğraf onamı yok; bu yüzden paylaşılamaz ve portfolyoda kullanılamaz.",
-   "Belum ada persetujuan foto yang ditandatangani, jadi foto tidak bisa dibagikan atau dipakai di portofolio.",
-   "फ़ोटो की सहमति पर अभी हस्ताक्षर नहीं हुए, इसलिए इसे साझा या पोर्टफ़ोलियो में इस्तेमाल नहीं किया जा सकता।",
-   "لا توجد موافقة موقّعة على التصوير بعد، لذا لا يمكن مشاركتها أو استخدامها في معرض الأعمال."
-  ],
-  [
    "treatmentFlow.camera.preview",
    "Camera: VoiceOver label of the live preview",
    "Camera preview",
@@ -941,22 +925,6 @@
    "Sebelum",
    "पहले",
    "قبل"
-  ],
-  [
-   "treatmentFlow.photos.consent.none",
-   "Photos: no photo consent signed",
-   "Photos stay private to you",
-   "As fotos ficam só com você",
-   "As fotografias ficam só consigo",
-   "Las fotos quedan solo contigo",
-   "Las fotos quedan solo contigo",
-   "Le foto restano solo tue",
-   "Les photos restent privées",
-   "Fotos bleiben nur bei dir",
-   "Fotoğraflar yalnızca sizde kalır",
-   "Foto tetap pribadi untukmu",
-   "फ़ोटो सिर्फ़ आपके पास रहती हैं",
-   "تبقى الصور خاصة بك"
   ],
   [
    "treatmentFlow.photos.consent.signed",

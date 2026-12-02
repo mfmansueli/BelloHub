@@ -528,22 +528,6 @@
    "صور محددة لمعرض الأعمال: %lld"
   ],
   [
-   "clientRecord.documents.portfolio.note",
-   "Documents: rule for portfolio photos",
-   "Only photos you mark, with a signed photo consent. Nothing else from the record goes with them.",
-   "Só as fotos que você marcar, com consentimento de foto assinado. Nada mais da ficha vai junto.",
-   "Só as fotografias que marcar, com consentimento de fotografia assinado. Nada mais da ficha vai com elas.",
-   "Solo las fotos que marques, con un consentimiento de foto firmado. Nada más de la ficha va con ellas.",
-   "Solo las fotos que marques, con un consentimiento de foto firmado. Nada más de la ficha va con ellas.",
-   "Solo le foto che contrassegni, con un consenso per le foto firmato. Nient’altro della scheda le accompagna.",
-   "Uniquement les photos que vous marquez, avec un consentement pour les photos signé. Rien d’autre du dossier ne les accompagne.",
-   "Nur Fotos, die du markierst, mit unterschriebener Fotoeinwilligung. Nichts anderes aus der Akte geht mit.",
-   "Yalnızca işaretlediğiniz fotoğraflar, imzalı fotoğraf onamıyla. Dosyadan başka hiçbir şey onlarla gitmez.",
-   "Hanya foto yang kamu tandai, dengan persetujuan foto yang ditandatangani. Tidak ada isi berkas lain yang ikut.",
-   "सिर्फ़ वे फ़ोटो जिन्हें आप चुनें, फ़ोटो की हस्ताक्षरित सहमति के साथ। रिकॉर्ड का और कुछ साथ नहीं जाता।",
-   "فقط الصور المحددة، وبموافقة موقّعة على التصوير. لا يرافقها أي شيء آخر من السجل."
-  ],
-  [
    "visitForm.required",
    "Visit form: under a field her template needs before finalizing",
    "Needed to finalize",

@@ -49,10 +49,7 @@ struct CameraReviewView: View {
 
     private var choices: some View {
         VStack(spacing: Spacing.md) {
-            CameraReviewChoices(
-                kind: kind, visibility: $viewModel.visibility, visibilities: viewModel.flow.allowedVisibilities,
-                needsConsent: !viewModel.flow.hasPhotoConsent, showsPrivacy: showsPrivacy
-            )
+            CameraReviewChoices(kind: kind, visibility: $viewModel.visibility, showsPrivacy: showsPrivacy)
             if let failure = viewModel.flow.failure { TreatmentFailureNotice(failure: failure) }
         }
         .padding(.horizontal, Spacing.gutter)

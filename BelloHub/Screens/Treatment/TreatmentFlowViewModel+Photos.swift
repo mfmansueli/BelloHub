@@ -10,10 +10,6 @@ import Foundation
 /// the vault, tied to this client and this record by its id; nothing goes to the photo library. The draft is stored
 /// first when it does not exist yet, so a photo never points to a record that is not there.
 extension TreatmentFlowViewModel {
-    var allowedVisibilities: [PhotoVisibility] {
-        PhotoConsentRules.allowedVisibilities(hasConsent: hasPhotoConsent)
-    }
-
     /// The latest before and after, for the side-by-side preview.
     var pair: (before: FlowPhoto?, after: FlowPhoto?) {
         let found = PhotoConsentRules.pair(photos.map(\.photo))
@@ -48,8 +44,7 @@ extension TreatmentFlowViewModel {
             guard await ensureStored() else { return false }
             let photo = Photo(
                 id: makeID(), clientID: clientID, recordID: recordID, takenAt: now(), kind: kind,
-                visibility: PhotoConsentRules.visibility(requested: visibility, hasConsent: hasPhotoConsent),
-                captureSettings: captureSettings
+                visibility: visibility, captureSettings: captureSettings
             )
             try await repository.save(photo, data: data)
             photos.append(FlowPhoto(photo: photo, data: data))
@@ -65,7 +60,7 @@ extension TreatmentFlowViewModel {
     func setVisibility(_ visibility: PhotoVisibility, for id: UUID) async {
         guard let repository, let index = photos.firstIndex(where: { $0.id == id }) else { return }
         var changed = photos[index]
-        changed.photo.visibility = PhotoConsentRules.visibility(requested: visibility, hasConsent: hasPhotoConsent)
+        changed.photo.visibility = visibility
         do {
             try await repository.save(changed.photo, data: changed.data)
             photos[index] = changed

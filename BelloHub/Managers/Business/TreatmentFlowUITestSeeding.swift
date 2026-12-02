@@ -7,7 +7,7 @@
 import Foundation
 
 /// What `-uiTreatmentFlow` adds to the vault for the treatment flow's UI tests: a signed photo consent for the seeded
-/// client Ana Costa, so the photo screens show the "consent signed" state and the visibility choices. Run it with
+/// client Ana Costa, so the photo screens show the "consent signed" line. Run it with
 /// `-uiSeed clientWithHealth -uiRoute treatmentFlow`. DEBUG only.
 enum TreatmentFlowUITestSeeding {
     static let argument = "-uiTreatmentFlow"

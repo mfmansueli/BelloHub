@@ -82,7 +82,7 @@ struct VisitPhotosSection: View {
                 ForEach(PhotoKind.allCases, id: \.self) { Text($0.title).tag($0) }
             }
             Picker(selection: visibilityBinding(photo), label: Text("treatmentFlow.photos.visibility")) {
-                ForEach(viewModel.allowedVisibilities, id: \.self) { Text($0.title).tag($0) }
+                ForEach(PhotoVisibility.allCases, id: \.self) { Text($0.title).tag($0) }
             }
             if !viewModel.isLocked {
                 Button(role: .destructive) { Task { await viewModel.deletePhoto(photo.id) } } label: {

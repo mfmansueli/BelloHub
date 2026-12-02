@@ -18,7 +18,7 @@ struct RecordHistoryViewModelTests {
         let open: TreatmentRecord
     }
 
-    private func makeWorld(withPhotoConsent: Bool = false, photos: [Photo] = []) async throws -> World {
+    private func makeWorld(photos: [Photo] = []) async throws -> World {
         let world = try await ClientsWorld.make()
         let client = makeClient(name: "Ana Costa")
         _ = try await world.repository.save(client)
@@ -30,7 +30,6 @@ struct RecordHistoryViewModelTests {
         )
         try await world.repository.save(locked)
         try await world.repository.save(open)
-        if withPhotoConsent { try await world.repository.save(makeConsent(clientID: client.id, kind: .photos)) }
         for photo in photos {
             var stored = photo
             stored.clientID = client.id
@@ -174,23 +173,12 @@ struct RecordHistoryViewModelTests {
 
     // MARK: - Photos
 
-    @Test("Without a photo consent a photo cannot be made visible to anyone else")
-    func visibilityNeedsConsent() async throws {
-        let photo = makePhoto(kind: .before, visibility: .professionalOnly)
+    @Test("With no consent on record the visibility changes and the picture is kept (D143m)")
+    func visibilityChange() async throws {
+        let photo = makePhoto(kind: .after, visibility: .professionalOnly)
         let world = try await makeWorld(photos: [photo])
         let loaded = try #require(world.model.photos.first)
-        #expect(world.model.hasPhotoConsent == false)
-        #expect(world.model.visibilityOptions(for: loaded) == [.professionalOnly])
-        await world.model.setVisibilityAsync(.shareWithClient, of: loaded)
-        #expect(try await world.repository.photos(for: world.client.id).first?.visibility == .professionalOnly)
-    }
-
-    @Test("With a photo consent the visibility changes and the picture is kept")
-    func visibilityWithConsent() async throws {
-        let photo = makePhoto(kind: .after, visibility: .professionalOnly)
-        let world = try await makeWorld(withPhotoConsent: true, photos: [photo])
-        let loaded = try #require(world.model.photos.first)
-        #expect(world.model.hasPhotoConsent)
+        #expect(loaded.visibility == .professionalOnly, "loading never changes a stored photo")
         await world.model.setVisibilityAsync(.shareWithClient, of: loaded)
         let stored = try await world.repository.photos(for: world.client.id).first
         #expect(stored?.visibility == .shareWithClient)

@@ -11,8 +11,8 @@ import SwiftUI
 ///   answers to her own forms (FORMS-C), and when the health form should be asked again. "Send form" ends the list.
 /// - Consents: her records of papers signed in person (D55, D60), paper health forms included. Add or open one here.
 /// - Patch tests: record one or open one to change it.
-/// - Photos and export: who may see her photos (a signed photo consent allows only the ones she shares), how many are
-///   marked for her portfolio, and "Export record".
+/// - Photos and export: that she chooses who sees each photo, whether a photo consent is signed (information only,
+///   D143m), how many are marked for her portfolio, and "Export record".
 ///
 /// The sheets and the review rule belong to `ClientHealthViewModel`, the same owner as the Health screen, which stays
 /// for a form's answers and for the other ways in (Before you start, Alerts).

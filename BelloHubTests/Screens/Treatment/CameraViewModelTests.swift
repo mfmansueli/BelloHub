@@ -167,7 +167,7 @@ struct CameraViewModelTests {
 
     @Test("On the review she changes the kind and who sees it, and that is what is saved")
     func reviewChanges() async throws {
-        let rig = try await makeRig(world: try await TreatmentFlowWorld.make(withPhotoConsent: true))
+        let rig = try await makeRig()
         await rig.model.take()
         await rig.model.choose(.progress)
         rig.model.visibility = .shareWithClient
