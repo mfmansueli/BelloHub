@@ -27,7 +27,7 @@ final class PrototypeShotsUITests: XCTestCase {
 
     override func setUp() async throws {
         continueAfterFailure = true
-        executionTimeAllowance = 1_800
+        executionTimeAllowance = 7_200
         guard let path = ProcessInfo.processInfo.environment["PROTOTYPE_DIR"], !path.isEmpty else {
             throw XCTSkip("set TEST_RUNNER_PROTOTYPE_DIR to save the prototype's pictures")
         }

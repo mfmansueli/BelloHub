@@ -17,7 +17,6 @@ extension PrototypeShotsUITests {
         walk(Self.inbox) { screen in
             screen.tab(3)
             screen.shot("AL-01", "alerts.request.req-ana", timeout: 20)
-            screen.parts("AL-03", "AL-04")
         }
     }
 

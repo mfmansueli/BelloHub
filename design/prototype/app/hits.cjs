@@ -33,7 +33,7 @@ server.listen(0, async () => {
       const l = [...document.querySelectorAll('.pl-layer')].pop(), box = l.getBoundingClientRect(), out = [], all = [...l.querySelectorAll('.pl-hot')];
       for (const e of all) {
         let q = e.getBoundingClientRect();
-        if (q.top < box.top + 20 || q.bottom > box.bottom - 20) { e.scrollIntoView({ block: 'center' }); q = e.getBoundingClientRect(); }
+        if (l.view?.contains(e) || q.top < box.top + 20 || q.bottom > box.bottom - 20) { e.scrollIntoView({ block: 'center', behavior: 'instant' }); q = e.getBoundingClientRect(); }
         let hit = false;
         for (const fx of [.5, .2, .8]) for (const fy of [.5, .2, .8]) if (document.elementFromPoint(q.left + q.width * fx, q.top + q.height * fy) === e) hit = true;
         if (!hit) out.push(e.getAttribute('aria-label'));

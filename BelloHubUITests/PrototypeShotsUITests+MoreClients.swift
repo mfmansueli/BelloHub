@@ -25,11 +25,8 @@ extension PrototypeShotsUITests {
             screen.tap("recordTemplate.editButton")
             screen.shot("MA-108", prefix: "recordTemplate.field.")
             screen.tap("recordTemplate.editButton")
-            screen.scrolled("MA-109")
-            screen.swipeDown()
             screen.tap(prefix: "recordTemplate.field.")
             screen.shot("MA-43", "fieldEditor.catalogName")
-            screen.scrolled("MA-110")
         }
     }
 
@@ -37,8 +34,6 @@ extension PrototypeShotsUITests {
         walk(Self.more) { screen in
             screen.settings("more.personalizationRow")
             screen.shot("MA-44", "savedAnswers.intro")
-            screen.scrolled("MA-111")
-            screen.swipeDown()
             screen.tap("savedAnswers.list.saved.technique")
             screen.shot("MA-45", "savedAnswers.empty.addButton")
             screen.tap("savedAnswers.empty.addButton")
@@ -85,8 +80,6 @@ extension PrototypeShotsUITests {
         walk(Self.more) { screen in
             screen.settings("more.credentialsRow")
             screen.shot("MA-53", "credentials.registrationField")
-            screen.scrolled("MA-114")
-            screen.swipeDown()
             screen.tap("credentials.addButton")
             screen.shot("MA-54", "credentialEditor.titleField")
         }

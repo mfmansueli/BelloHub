@@ -13,7 +13,7 @@ import XCTest
 @MainActor
 final class PrototypeWalk {
     let app: XCUIApplication
-    private let folder: URL
+    let folder: URL
     private(set) var missed: [String] = []
     /// A step failed and no screen has been proved since: `scrolled` would picture whatever is in front.
     private var isLost = false
@@ -69,25 +69,20 @@ final class PrototypeWalk {
         return true
     }
 
-    /// Scrolls the screen in front down and saves it: the lower part of the screen saved just before.
-    func scrolled(_ code: String, times: Int = 1) {
+    /// Scrolls the screen in front down and saves it, where nothing on it can be waited for.
+    func scrolled(_ code: String) {
         guard !isLost else {
             miss("\(code): the screen above it was not reached")
             return
         }
         let before = app.screenshot().pngRepresentation
-        for _ in 0..<times { dragUp() }
+        dragUp()
         guard app.screenshot().pngRepresentation != before else {
             miss("\(code): nothing more below")
             return
         }
         if steps.isEmpty { steps = [Self.scroll] }
         save(code)
-    }
-
-    /// The parts below the screen just saved, one code each, every one overlapping the one above it.
-    func parts(_ codes: String...) {
-        for code in codes { scrolled(code) }
     }
 
     // MARK: - Steps
@@ -288,22 +283,32 @@ final class PrototypeWalk {
         return false
     }
 
-    /// The picture is taken once two in a row are the same, so a sheet still rising is never caught. A screen that
-    /// always moves (listening) is taken after three seconds.
+    /// The screen as it is, then everything it shows further up and down (`saveScroll`).
     func save(_ code: String) {
+        waitForStill()
+        do {
+            try XCUIScreen.main.screenshot().pngRepresentation.write(to: folder.appendingPathComponent("\(code).png"))
+            let tree = PrototypeNode.all(in: try app.snapshot())
+            try JSONEncoder().encode(tree).write(to: folder.appendingPathComponent("\(code).tree.json"))
+            learn(code)
+            saveScroll(code, tree)
+        } catch {
+            miss("\(code): \(error.localizedDescription)")
+        }
+    }
+
+    /// Two pictures in a row are the same, so a sheet still rising is never caught. A screen that always moves
+    /// (listening) is taken after three seconds.
+    func waitForStill() {
         var last = app.screenshot().pngRepresentation
         _ = XCUIElement.poll(timeout: 3) {
             let now = app.screenshot().pngRepresentation
             defer { last = now }
             return now == last
         }
-        do {
-            try XCUIScreen.main.screenshot().pngRepresentation.write(to: folder.appendingPathComponent("\(code).png"))
-            let tree = PrototypeNode.all(in: try app.snapshot())
-            try JSONEncoder().encode(tree).write(to: folder.appendingPathComponent("\(code).tree.json"))
-            learn(code)
-        } catch {
-            miss("\(code): \(error.localizedDescription)")
-        }
+    }
+
+    func tree() -> [PrototypeNode]? {
+        try? PrototypeNode.all(in: app.snapshot())
     }
 }

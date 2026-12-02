@@ -16,9 +16,11 @@ struct PrototypeNode: Encodable {
     let depth: Int
     let isEnabled: Bool
     let isSelected: Bool
+    let value: String
 
     private enum CodingKeys: String, CodingKey {
         case type = "t", identifier = "i", label = "l", frame = "f", depth = "d", isEnabled = "e", isSelected = "s"
+        case value = "v"
     }
 
     /// The element and everything inside it.
@@ -26,7 +28,8 @@ struct PrototypeNode: Encodable {
     static func all(in snapshot: XCUIElementSnapshot, depth: Int = 0) -> [PrototypeNode] {
         let node = PrototypeNode(
             type: snapshot.elementType.rawValue, identifier: snapshot.identifier, label: snapshot.label,
-            frame: points(snapshot.frame), depth: depth, isEnabled: snapshot.isEnabled, isSelected: snapshot.isSelected
+            frame: points(snapshot.frame), depth: depth, isEnabled: snapshot.isEnabled, isSelected: snapshot.isSelected,
+            value: snapshot.value as? String ?? ""
         )
         return [node] + snapshot.children.flatMap { all(in: $0, depth: depth + 1) }
     }

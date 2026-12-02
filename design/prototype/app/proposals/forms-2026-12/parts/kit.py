@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 # Page pieces: icons, phone parts, the screen register, the map.
+import re
 from collections import OrderedDict
 from words import W
 
@@ -155,6 +156,7 @@ def antes(alert=MAR, lem=('Extração só na zona T', 'Prefere fim da tarde'), l
 def news(t, tp=False, to='resposta'): return f'<div class="{cls("news","tp" if tp else "")}"{D(to)}><span>{t}</span><b>Ver</b></div>'
 SEC_TO = ('f_hist|replace', 'FC-08|replace', 'f_sobre|replace', 'docs|replace')
 def secs(on, to=SEC_TO): return seg(['Histórico', 'Fotos', W['info'], 'Documentos'], on, to).replace('class="seg"', 'class="seg s4"')
+def topo(reg='r_topo'): return lo(hero(), antes(lem=(), ato='f_sobre'), nextstep(reg))   # what is above the four pieces of the record
 def av_row(name='Marina Costa', ini='MC'): return row(av(ini), name)
 def add(t='Novo campo', sub='', to='', tp=False):
     s = f'<div class="rt"><b>{t}</b><span>{sub}</span></div>' if sub else f'<b>{t}</b>'
@@ -174,13 +176,13 @@ PATHS = OrderedDict()
 def path(num, key, title, intro, name=None):
     PATHS[num] = dict(num=num, key=key, title=title, intro=intro, name=name or title, chains=[], branches={}, screens=[])
 RETIRED = {10: 'EF'}   # 10E and 10F were dictation: voice comes after launch (D53, D69)
-def S(num, key, title, tag, html, note, st=None, hs=(), fixed=''):   # st = (label, key of the screen this is a state of); hs = taps over a capture: (x, y, w, h, to)
+def S(num, key, title, tag, html, note, st=None, hs=(), fixed='', part=''):   # st = (label, key of the screen this is a state of); hs = taps over a capture: (x, y, w, h, to); part = key of the screen this is a lower part of
     assert key not in SCREENS, key
     p = PATHS[num]
     letters = [x for x in 'ABCDEFGHIJKLMNOPQRSTUVWXYZ' if x not in RETIRED.get(num, '')]   # a code given once is never given again
     i = len(p['screens']); assert fixed or i < len(letters), num
     code = fixed or f'{num}{letters[i]}'
-    SCREENS[key] = dict(code=code, title=title, tag=tag, html=html, note=note, num=num, st=st, hs=hs)
+    SCREENS[key] = dict(code=code, title=title, tag=tag, html=html, note=note, num=num, st=st, hs=hs, part=part)
     p['screens'].append(key)
 def shot(src, alt): return f'<img class="shot" alt="{alt}" src="{src}">'
 def code(key): return SCREENS[key]['code']
@@ -188,6 +190,16 @@ def ref(key): c = code(key); return f'<a class="cr" href="#t{c}">{c}</a>'
 def chain(num, *steps, label=''): PATHS[num]['chains'].append((label, list(steps)))
 def branch(num, frm, *items):   # (why, key), drawn under the last chain that has the step
     PATHS[num]['branches'].setdefault(frm, []).extend(items)
+def _mark(html, name='', attr=''):
+    m_ = re.match(r'<\w+', html)
+    head = html[:html.index('>')]
+    if name: html = html.replace('class="', f'class="{name} ', 1) if 'class="' in head else html[:m_.end()] + f' class="{name}"' + html[m_.end():]
+    return html[:m_.end()] + attr + html[m_.end():]
+# The canvas draws one phone of each screen; the player scrolls to the rest of it. lo = only where it scrolls, cv = only in
+# the drawing, sp = where a code (of the app or of a board) begins, for who opens the screen at that part.
+def lo(*c): return ''.join(_mark(x, 'lo') for x in c if x)
+def cv(x): return _mark(x, 'cv')
+def sp(codes, x): return _mark(x, '', f' data-at="{codes}"')
 def at(html, t): return html.replace('<span>09:30</span><span class="si">', f'<span>{t}</span><span class="si">')
 
 # ---------- taps by words ----------

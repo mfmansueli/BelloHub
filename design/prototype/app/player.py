@@ -42,7 +42,7 @@ def ratio(path):
 
 def boards_of(catalog):
     """Every drawn board with its taps, the app screens they replace, and the ready-made paths of the proposals."""
-    boards, templates, replaces, css, sprite, groups, paths = {}, [], {}, '', '', [], []
+    boards, templates, replaces, css, sprite, groups, paths, pieces = {}, [], {}, '', '', [], [], {}
     for entry in catalog['proposals']:
         folder = os.path.join(HERE, *entry['source'].split('/'))
         drawn = load(os.path.join(folder, 'player.json'), None)
@@ -54,6 +54,9 @@ def boards_of(catalog):
         instead = {b['code']: b['of'] for b in drawn['boards'] if b['tag'] == 'hoje'}   # the real capture is in the app
         by_path = {}
         for b in kept:
+            if b.get('part'):        # drawn apart in the canvas, the lower part of one screen here
+                pieces[b['code']] = [b['part'], '@' + b['code'], text_only(b['title'])]
+                continue
             boards[b['code']] = dict(t=text_only(b['title']), n=text_only(b['note']), tag=b['tag'])
             if b['of'] and b['of'] not in instead:
                 boards[b['code']].update(of=b['of'], label=text_only(b['label'] or ''))
@@ -65,12 +68,12 @@ def boards_of(catalog):
             if number in by_path:
                 groups.append(dict(title=text_only(path['title']), codes=by_path[number]))
             for label, steps in path['chains']:
-                steps = [c for c in steps if c in boards]
+                steps = [c for c in steps if c in boards or c in pieces]
                 if len(steps) > 1:
                     label = text_only(label)
                     title = text_only(path['title']) + (': ' + (label if label.split(' ')[0] in ('Sobre', 'Pro') else label[:1].lower() + label[1:]) if label else '')
                     paths.append(dict(title=title, steps=steps, new=True))
-    return boards, templates, replaces, css, sprite, groups, paths
+    return boards, templates, replaces, css, sprite, groups, paths, pieces
 
 
 def main():
@@ -80,22 +83,25 @@ def main():
     catalog, screens = build.load()
     hot = load(os.path.join(build.CAPTURES, 'hot.json'), {})
     links = load(os.path.join(HERE, 'links.json'), {})
-    boards, templates, replaces, css, sprite, groups, drawn_paths = boards_of(catalog)
-    replaces = {a: b for a, b in replaces.items() if a in screens and b in boards}
+    long = {c: row for c, row in load(build.LONG, {}).items() if c in screens and screens[c]['path']}
+    parts_of = build.parts_of(catalog)
+    boards, templates, replaces, css, sprite, groups, drawn_paths, pieces = boards_of(catalog)
+    parts_of = {**parts_of, **pieces}
+    replaces = {a: b for a, b in replaces.items() if (a in screens or a in parts_of) and (b in boards or b in pieces)}
 
     data = dict(base='captures/', screens={}, boards=boards, replaces=replaces, hot={}, parent={}, how={}, groups=[],
-                paths=drawn_paths, tabs=TABS, tagName=TAGS, pack={})
+                paths=drawn_paths, tabs=TABS, tagName=TAGS, pack={}, long={}, parts=parts_of)
+    for code, row in long.items():               # what motion.js and player.js need of a long picture, in short names
+        data['long'][code] = dict(f=row['file'], x=row['x'], w=row['w'], t=row['top'], b=row['bottom'], h=row['height'],
+                                  at=row['at'], **({'tabs': row['tabs']} if row.get('tabs') else {}))
     for area in catalog['areas']:
         for listed in area['screens']:
             code, s = listed['code'], screens[listed['code']]
             row = dict(t=s['title'], c=s['caption'], f=s['file'] if s['path'] else None, o=s['opens'])
             if s['path']:
                 row['r'] = ratio(s['path'])
-            for key in ('of', 'below', 'above'):
-                if s.get(key):
-                    row[key] = s[key]
-            if row.get('below'):
-                data['parent'].setdefault(row['below'], code)
+            if s.get('of'):
+                row['of'] = s['of']
             data['screens'][code] = row
             if s.get('how'):
                 data['how'][code] = s['how']
@@ -133,12 +139,12 @@ def main():
         for e in hot[code]['els']:
             to = how = does = None
             for link in found:
-                near = link.get('frame') and all(abs(a - b) < 3 for a, b in zip(link['frame'], (e['x'], e['y'], e['w'], e['h'])))
+                near = link.get('frame') and link.get('c') == e.get('c') and all(abs(a - b) < 3 for a, b in zip(link['frame'], (e['x'], e['y'], e['w'], e['h'])))
                 if near or (not link.get('frame') and link.get('id') and link['id'] in (e.get('id'), e.get('label'))):
                     to, how, does = link.get('to'), link.get('how'), link.get('does')
                     break
             item = dict(x=e['x'], y=e['y'], w=e['w'], h=e['h'], label=e.get('label') or e.get('id') or '')
-            for key, name in (('kind', 'k'), ('s', 's'), ('off', 'off')):     # what motion.js needs to know of a part
+            for key, name in (('kind', 'k'), ('s', 's'), ('off', 'off'), ('c', 'c')):     # what motion.js needs to know of a part
                 if e.get(key):
                     item[name] = e[key]
             if to:
@@ -152,16 +158,19 @@ def main():
             els.append(item)
         for link in found:
             to = link.get('to') or 'back'
-            if not (to in screens or to in boards or to in ('back', 'dismiss') or re.match(r'tab:[0-4]$', to)):
+            if not (to in screens or to in parts_of or to in boards or to in ('back', 'dismiss') or re.match(r'tab:[0-4]$', to)):
                 dead.append(f'{code} -> {to}')
         els.sort(key=lambda e: -e['w'] * e['h'])          # a small target over a big one stays on top
         data['hot'][code] = dict(size=hot[code]['size'], els=els)
     for code, markup in templates:
         for target in inside.findall(markup):
-            if not (target in screens or target in boards or target in ('back', 'dismiss') or re.match(r'tab:[0-4]$', target)):
+            if not (target in screens or target in parts_of or target in boards or target in ('back', 'dismiss') or re.match(r'tab:[0-4]$', target)):
                 dead.append(f'{code} -> {target}')
 
-    pictures = [row['f'] for row in data['screens'].values() if row['f']]
+    pictures = []
+    for code, row in data['screens'].items():
+        if row['f']:
+            pictures += [row['f']] + ([long[code][k] for k in ('file', 'tabs') if long[code].get(k)] if code in long else [])
     for i, name in enumerate(pictures):
         data['pack'][name] = f'p{i // PACK:03d}.json'
 
@@ -170,6 +179,7 @@ def main():
     packed = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     have = sum(1 for r in data['screens'].values() if r['f'])
     count = len(data['screens'])
+    scroll = len(data['long'])
     page = f'''<title>Bello Hub: protótipo</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="{build.FONTS}">
@@ -217,7 +227,7 @@ def main():
             packed_pictures[name] = base64.b64encode(raw).decode()
         with open(os.path.join(target, f'p{i // PACK:03d}.json'), 'w', encoding='utf-8') as f:
             json.dump(packed_pictures, f)
-    print(f'{len(page.encode()) / 1048576:.1f} MB page, {size / 1048576:.1f} MB pictures, {have}/{count} screens, {len(boards)} boards, '
+    print(f'{len(page.encode()) / 1048576:.1f} MB page, {size / 1048576:.1f} MB pictures, {have}/{count} screens, {scroll} scroll, {len(boards)} boards, '
           f'{sum(1 for h in data["hot"].values() for e in h["els"] if e.get("to"))} taps')
     if bare:
         print(f'{len(bare)} pictures with no taps: ' + ' '.join(bare))

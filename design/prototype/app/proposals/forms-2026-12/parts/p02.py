@@ -4,17 +4,23 @@ from p01 import *
 
 # ---------- 2 ----------
 path(2, 'p2', 'Enviar a partir da ficha do cliente', 'O cliente já está escolhido. Só falta o formulário.')
+def hcard(d, s, q, to): return row(tile('cal', 'g'), d + ' · ' + W['atend'], s + '</span><span>' + q, to=to)
+FILT = '<div class="chips nw"><span class="ck">Tudo</span><span class="ck on">Atendimentos</span><span class="ck">Respostas</span><span class="ck">Check-ins</span></div>'
+def HIST(): return FILT.replace('ck">Tudo', 'ck on">Tudo').replace('ck on">Atend', 'ck">Atend'), card(hcard('12 de nov.', 'Limpeza de pele profunda', 'Ácido mandélico, Niacinamida · Pele mais calma', 'd_ant'), hcard('15 de out.', 'Hidratação facial', 'Ácido hialurônico · Bem hidratada', 'FC-17'), hcard('17 de set.', 'Glow Facial', 'Vitamina C · Pele com viço', 'FC-17'))
 def ficha(sec_on, *c, newsline='', extra='', right='more', rtp=False):
-    return phone(ST, nav('', 'left', right, rtp=rtp), body(hero(), imp(), newsline, nextstep(), secs(sec_on), *c, style='gap:15px'), tabs(1), extra)
+    return phone(ST, nav('', 'left', right, rtp=rtp), body(hero(), imp(), newsline, nextstep(), secs(sec_on), *c, *(() if c else (lo(*HIST()),)), style='gap:15px'), tabs(1), extra)
 S(2, 'ficha_menu', 'Ficha do cliente, menu', 'não muda', ficha(0,
     card(row(tile('cal', 'g'), '12 de nov.', 'Limpeza de pele profunda')),
     extra=dim() + menu([('Editar', 'pen', '', '', 'CL-11'), ('Novo agendamento', 'cal', '', '', 'AD-01'), ('Novo plano de tratamento', 'list', '', '', 'FC-32'), ('Enviar formulário', 'doc', 'tp', '', 'escolher_form'), '-', ('Anotar uma reação', 'alert', '', '', 'FC-26'), ('Exportar ficha', 'share', '', '', 'FC-29')], 'right:16px;top:108px;width:262px')),
   'O menu continua igual. Enviar formulário é a quarta linha.')
-S(2, 'docs', 'Documentos na ficha', 'proposta', phone(ST, nav('Marina Costa', 'left', 'more'), body(secs(3),
+S(2, 'docs', 'Documentos na ficha', 'proposta', phone(ST, nav('Marina Costa', 'left', 'more'), body(topo(), secs(3),
     sec('Formulários e respostas'),
     card(row('', SKIN, 'Hoje, 09:12 · versão 2', chip('Para ver', 'a')), row('', W['saude'], '3 de mar. de 2025 · enviado pelo cliente', chip('Assinado', 'g')),
          f'<div class="row add tp">{ic("plus",18,2)}<b>Enviar formulário</b></div>'),
-    sec('Consentimentos'), card(row('', 'Consentimento de foto', '3 de mar. de 2025', chip('Assinado', 'g')))), tabs(1)),
+    sec('Consentimentos'), card(row('', 'Consentimento de foto', '3 de mar. de 2025', chip('Assinado', 'g')), lo(add('Adicionar consentimento', to='FC-36|sheet'))),
+    lo(sp('FC-15', sec('Testes de alergia')), card(add('Registrar teste de alergia', to='FC-35|sheet')), sec('Fotos e exportação'),
+       card(row(tile('photo', 'g'), 'Fotos', 'Só você vê cada foto até decidir compartilhar.', to='FC-08|replace'), row(tile('share'), 'Exportar ficha', 'PDF para o cliente ou outro profissional', to='FC-29')),
+       line('lock', 'Só você vê estas anotações e anexos.'))), tabs(1)),
   'O segundo caminho, no mesmo lugar de hoje. Muda só o nome do formulário de saúde.')
 S(2, 'escolher_form', 'Escolher o formulário', 'proposta', phone(ST, sheet(nav('Enviar formulário', 'x', ''), body(
     sec('Para'), card(row(av('MC'), 'Marina Costa', 'Trocar cliente', to='escolher')),

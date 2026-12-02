@@ -11,13 +11,10 @@ extension PrototypeShotsUITests {
         walk(Self.home) { screen in
             screen.tap("home.quick.newAppointment")
             screen.shot("AD-01", "newAppointment.clientRow")
-            screen.scrolled("AD-28")
-            screen.swipeDown()
             screen.tap("newAppointment.clientRow")
             screen.shot("AD-02", "newAppointment.client.newButton")
             screen.tap("newAppointment.client.newButton")
             screen.shot("AD-03", "newClient.nameField")
-            screen.scrolled("AD-34")
             screen.tap("newClient.tagsRow")
             screen.shot("AD-35", screen.app.navigationBars.element(boundBy: 0), named: "tags")
         }
@@ -31,8 +28,6 @@ extension PrototypeShotsUITests {
             screen.strayed()
             screen.tap("serviceEditor.timingDisclosure")
             screen.shot("AD-37", bringing: "serviceEditor.timingDisclosure")
-            screen.strayed()
-            screen.scrolled("AD-38")
             screen.peek("AD-40", "serviceEditor.priceModeMenu")
             screen.peek("AD-41", "serviceEditor.followUpMenu")
         }
@@ -88,7 +83,6 @@ extension PrototypeShotsUITests {
             screen.strayed()
             screen.tap("newAppointment.confirmButton")
             screen.shot("AD-07", "newAppointment.booked.title")
-            screen.scrolled("AD-08")
         }
         walk(["-uiSeed", "clients", "-uiCalendar", "-uiNoActiveServices"]) { screen in
             screen.tab(2)
@@ -101,7 +95,6 @@ extension PrototypeShotsUITests {
         walk(Self.appointments) { screen in
             screen.tap("debugAppointments.upcoming")
             screen.shot("AD-10", "appointment.clientRecordLink", timeout: 20)
-            screen.scrolled("AD-11")
             screen.tap("appointment.sheConfirmedButton")
             screen.shot("AD-43", screen.app.navigationBars.firstMatch, named: "confirmed")
         }
@@ -121,8 +114,6 @@ extension PrototypeShotsUITests {
             screen.shot("AD-14", "appointmentEdit.form")
             screen.peek("AD-46", "appointmentEdit.planPicker")
             screen.strayed()
-            screen.scrolled("AD-47")
-            screen.swipeDown()
             screen.tap("appointmentEdit.addGuestButton")
             screen.shot("AD-48", "appointmentEdit.form")
             screen.tap("appointmentEdit.servicePicker")
@@ -174,7 +165,6 @@ extension PrototypeShotsUITests {
         walk(Self.appointments) { screen in
             screen.tap("debugAppointments.missed")
             screen.shot("AD-21", "appointment.clientRecordLink", timeout: 20)
-            screen.scrolled("AD-53")
             screen.tap("appointment.noShowButton")
             screen.shot("AD-22", "noShowMark.form")
             screen.tap("noShowMark.kind.excused")

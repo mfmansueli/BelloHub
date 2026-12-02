@@ -7,17 +7,20 @@
   const plain = (t) => t.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const phone = $('.pl-phone'), note = $('.pl-note'), side = $('.pl-side'), info = $('.pl-info'), under = $('.pl-under');
-  const has = (code) => Boolean(D.screens[code] || D.boards[code]);
+  const whole = (code) => D.parts[code]?.[0] ?? code;    // a code of before can be a part of a longer screen now
+  const has = (code) => Boolean(D.screens[whole(code)] || D.boards[whole(code)]);
+  const pos = {};                                        // how far down each screen is, in points of the iPhone
   const origin = {};                                     // a board -> the app screen it replaces
-  for (const [app, board] of Object.entries(D.replaces)) origin[board] ??= app;
+  for (const [app, board] of Object.entries(D.replaces)) origin[whole(board)] ??= app;
+  for (const [app, board] of Object.entries(D.replaces)) if (D.boards[board]?.of) origin[D.boards[board].of] ??= app;
   let mode = 'propostas', stack = [], walk = null;
 
   // ----- which screen shows -----
   const shown = (code) => {
-    if (mode === 'propostas') return D.replaces[code] ?? code;
-    return D.boards[code] && origin[code] ? origin[code] : code;
+    if (mode === 'propostas') return whole(D.replaces[code] ?? D.replaces[whole(code)] ?? code);
+    return whole(D.boards[code] && origin[code] ? origin[code] : code);
   };
-  const title = (code) => (D.boards[code] ?? D.screens[code])?.t ?? code;
+  const title = (code) => (D.boards[code] ?? D.screens[code])?.t ?? D.parts[code]?.[2] ?? code;
   const top = () => stack[stack.length - 1];
 
   // ----- the pictures: several in one file, so the page stays under the number of files it may have -----
@@ -32,9 +35,81 @@
     return img;
   }
   const ahead = (code) => {
-    const names = new Set((D.hot[code]?.els ?? []).map((e) => D.screens[e.to]?.f).filter(Boolean).map((f) => D.pack[f]));
+    const names = new Set((D.hot[code]?.els ?? []).flatMap((e) => [D.screens[e.to]?.f, D.long[e.to]?.f]).filter(Boolean).map((f) => D.pack[f]));
     for (const n of [...names].slice(0, 6)) pack(n).catch(() => {});
   };
+
+  // ----- what scrolls -----
+  const pt = (n) => 'calc(' + n + 'px*var(--s))';
+  const S = () => phone.clientWidth / 402;
+  // The part of a screen that scrolls by itself: `unit` is how many of its pixels make a point.
+  function scrolls(box, code, view, unit) {
+    const bar = el('div', { className: 'pl-bar' });
+    let hide = 0;
+    view.tabIndex = 0;
+    view.setAttribute('role', 'region');
+    view.setAttribute('aria-label', title(code));
+    view.addEventListener('scroll', () => {
+      pos[code] = Math.max(0, view.scrollTop / unit());
+      const room = view.scrollHeight - view.clientHeight, q = view.getBoundingClientRect(), p = box.getBoundingClientRect();
+      const tall = Math.max(30, q.height * view.clientHeight / view.scrollHeight);
+      Object.assign(bar.style, { height: tall + 'px', top: q.top - p.top + (q.height - tall) * Math.min(1, view.scrollTop / Math.max(1, room)) + 'px', right: p.right - q.right + 3 + 'px' });
+      bar.classList.toggle('on', room > 1);
+      clearTimeout(hide);
+      hide = setTimeout(() => bar.classList.remove('on'), 700);
+    }, { passive: true });
+    box.append(bar);
+    box.view = view;
+    box.unit = unit;
+    const restore = () => {
+      if (!view.isConnected) return;
+      if (typeof pos[code] === 'object') pos[code] = view.clientHeight ? placeOn(view, pos[code]) : 0;
+      view.scrollTop = (pos[code] ?? 0) * unit();
+    };
+    box.restore = restore;
+    queueMicrotask(restore);
+  }
+  // Where a drawn screen opens: at the part that was asked for, or where the drawing begins.
+  function placeOn(view, { to, from, over }) {
+    if (over && from) return from;
+    const pad = parseFloat(getComputedStyle(view).paddingTop);
+    const y = (n) => { let sum = 0; for (; n && n !== view; n = n.offsetParent) sum += n.offsetTop; return Math.max(0, sum - pad); };
+    for (const code of [to, D.replaces[to]]) {
+      const mark = code && view.querySelector(`[data-at~="${code}"]`);
+      if (mark) return y(mark);
+    }
+    const drawn = [...view.children].find((n) => !n.matches('.lo,.cv') && n.offsetParent);
+    const home = drawn ? y(drawn) : 0;
+    return home > 0 ? home : from ?? 0;
+  }
+  // The drawn screens: the page scrolls between the bars that stay.
+  function boardScroll(box, code) {
+    const view = box.querySelector('.phn > .sheet > .body') ?? box.querySelector('.phn > .body, .phn > .wbody');
+    if (!view) return;
+    view.classList.add('pl-view');
+    queueMicrotask(() => {
+      if (!view.isConnected) return;
+      const end = view.offsetTop + view.offsetHeight, phn = view.closest('.phn');
+      let low = 0;
+      for (const n of phn.querySelectorAll('.bot,.tabs,.wbar,.url')) {
+        if (n.parentElement !== phn && n.parentElement !== view.parentElement) continue;
+        const top = n.offsetTop + (n.parentElement === view.parentElement ? 0 : -(view.parentElement.offsetTop || 0));
+        low = Math.max(low, end - top);
+      }
+      view.style.setProperty('--low', low + 18 + 'px');
+    });
+    box.still = Boolean(box.querySelector('.phn > .dim, .sheet > .dim'));   // a menu is open over the page
+    if (box.still) view.style.overflow = 'hidden';
+    if (view.querySelector('.hero.lo')) {                 // the name is in the bar only once the one on the page has gone
+      const late = () => view.closest('.phn')?.classList.toggle('pl-late', view.scrollTop < 70);
+      view.addEventListener('scroll', late, { passive: true });
+      queueMicrotask(late);
+    }
+    scrolls(box, code, view, () => 1);
+  }
+
+  // A screen that is moved in the page loses its place: it is put back before anyone sees it.
+  new MutationObserver((rows) => { for (const r of rows) for (const n of r.addedNodes) n.restore?.(); }).observe(phone, { childList: true });
 
   // ----- drawing one screen -----
   function layer(code) {
@@ -43,6 +118,7 @@
     const board = D.boards[code], screen = D.screens[code];
     if (board) {
       box.append(document.getElementById('b-' + code).content.cloneNode(true));
+      boardScroll(box, code);
       for (const n of box.querySelectorAll('[data-to],[data-toggle]')) {
         n.setAttribute('role', 'button');
         n.tabIndex = 0;
@@ -63,27 +139,43 @@
     if (screen.r) pic.style.aspectRatio = String(1 / screen.r);   // the tap areas are in place before the picture comes
     pic.append(picture(screen.f, screen.t));
     ahead(code);
-    const hot = D.hot[code];
-    if (hot) {
-      const [w, h] = hot.size;
-      const ratio = screen.r ?? h / w;                  // a long picture is taller than the screen it was cut from
-      for (const e of hot.els) {
-        const b = el('button', { className: 'pl-hot' + (e.to ? ' go' : ''), type: 'button' });
-        b.setAttribute('aria-label', e.label || 'Tocar');
-        b.style.cssText = `left:${e.x / w * 100}%;top:${e.y / (w * ratio) * 100}%;width:${e.w / w * 100}%;height:${e.h / (w * ratio) * 100}%`;
-        if (e.to) b.dataset.to = e.to;
-        if (e.how) b.dataset.how = e.how;
-        if (e.does) b.dataset.does = e.does;
-        pic.append(b);
+    const hot = D.hot[code], long = D.long[code], strip = el('div', { className: 'pl-strip' });
+    const spots = (hot?.els ?? []).map((e, i) => {
+      const [w, h] = hot.size, ratio = screen.r ?? h / w;   // a page of the web is taller than the screen it was cut from
+      const b = el('button', { className: 'pl-hot' + (e.to ? ' go' : ''), type: 'button' });
+      b.setAttribute('aria-label', e.label || 'Tocar');
+      if (e.c) b.style.cssText = `left:${pt(e.x - long.x)};top:${pt(e.y)};width:${pt(e.w)};height:${pt(e.h)}`;
+      else b.style.cssText = `left:${e.x / w * 100}%;top:${e.y / (w * ratio) * 100}%;width:${e.w / w * 100}%;height:${e.h / (w * ratio) * 100}%`;
+      b.dataset.i = i;
+      if (e.to) b.dataset.to = e.to;
+      if (e.how) b.dataset.how = e.how;
+      if (e.does) b.dataset.does = e.does;
+      return [e, b];
+    });
+    if (long) {
+      const view = el('div', { className: 'pl-scroll' }, strip);
+      Object.assign(view.style, { left: pt(long.x), top: pt(long.t), width: pt(long.w), height: pt(long.b - long.t) });
+      strip.style.height = pt(long.h);
+      strip.append(picture(long.f, ''));
+      for (const [e, b] of spots) if (e.k === 'dismiss') pic.append(b);   // the way out beside a sheet is under what scrolls
+      pic.append(view);
+      if (long.tabs) {                                  // what scrolls passes under the tab bar
+        const tabs = el('div', { className: 'pl-tabs' });
+        tabs.append(picture(long.tabs, ''));
+        pic.append(tabs);
       }
+      scrolls(box, code, view, S);
     }
-    box.append(pic);
+    pic.append(el('i', { className: 'pl-mark' }));       // motion.js puts its copies here: over the picture, under the taps
+    for (const [e, b] of spots) if (e.c) strip.append(b); else if (!b.isConnected && b.parentElement !== pic) pic.append(b);
+    box.prepend(pic);
     return box;
   }
 
   function animate(next, how, back) {
     const old = [...phone.querySelectorAll('.pl-layer')].pop();
     phone.insertBefore(next, note);
+    next.restore?.();
     if (window.Motion?.enter({ next, old, how, back })) return;
     const finish = () => { for (const l of [...phone.querySelectorAll('.pl-layer')]) if (l !== next) l.remove(); };
     if (!old || calm.matches || how === 'none' || !next.animate) { finish(); return; }
@@ -128,24 +220,51 @@
       return;
     }
     if (!has(to)) { tell('Esta tela ainda não está no protótipo.'); return; }
+    const part = D.parts[to];
     const at = stack.map((s) => shown(s.code)).lastIndexOf(shown(to));
+    const same = at === stack.length - 1, scr = shown(to);
+    if (at < 0 || part || (same && to !== scr)) pos[scr] = start(to, how);
     if (at >= 0 && at < stack.length - 1) {
       const gone = top();
       stack = stack.slice(0, at + 1);
       draw(gone.how, true);
       return;
     }
-    if (at === stack.length - 1) return;
+    if (same) { slide(); return; }
     const kind = how || D.how[to] || 'push';
     const entry = { code: to, how: kind };
     if (kind === 'replace') stack[stack.length - 1] = { ...entry, how: top().how }; else stack.push(entry);
     draw(kind);
   }
+  const bar = (code) => document.getElementById('b-' + code)?.content.querySelector('.nav>b')?.firstChild?.textContent;
+  // Where the screen of a code starts: a code can be a part of it.
+  const start = (to, how) => (D.boards[shown(to)] ? { ...fresh(shown(to), how), to } : D.parts[to] ? D.parts[to][1] : fresh(shown(to), how));
+  function slide() {                                      // the same screen, at another part
+    const box = [...phone.querySelectorAll('.pl-layer')].pop(), code = box?.dataset.code;
+    if (!box?.view) return;
+    if (typeof pos[code] === 'object') pos[code] = placeOn(box.view, pos[code]);
+    box.view.scrollTo({ top: (pos[code] ?? 0) * box.unit(), behavior: calm.matches ? 'auto' : 'smooth' });
+  }
+  // Where a screen is when it opens: at its top, or as far down as its picture was taken. Another state of the screen
+  // that is open stays where that one is.
+  const base = (code) => { for (let i = 0; i < 6; i++) { const of = (D.screens[code] ?? D.boards[code])?.of; if (!of || of === code) break; code = of; } return code; };
+  function fresh(code, how) {
+    const taken = D.long[code]?.at ?? 0, from = stack.length ? shown(top().code) : null;
+    if (D.boards[code]) {
+      const over = /class="dim|class="ask/.test(document.getElementById('b-' + code).innerHTML);   // a menu over the page that is open
+      const near = from && D.boards[from] && (over || how === 'replace') && bar(from) === bar(code);
+      return { to: code, from: near && typeof pos[from] === 'number' ? pos[from] : 0, over };
+    }
+    if (!taken && from && D.long[from] && D.long[code] && base(from) === base(code) && how !== 'sheet') return Math.min(pos[from] ?? 0, D.long[code].h - D.long[code].b + D.long[code].t);
+    return taken;
+  }
   function open(code) {
     walk = null;
     const trail = [code];
-    for (let p = D.parent[code]; p && has(p) && !trail.includes(p) && trail.length < 8; p = D.parent[p]) trail.unshift(p);
+    for (let p = D.parent[code] ?? D.parent[whole(code)]; p && has(p) && !trail.includes(p) && trail.length < 8; p = D.parent[p]) trail.unshift(p);
     stack = trail.map((c) => ({ code: c, how: D.how[c] || 'push' }));
+    for (const c of trail) pos[shown(c)] = D.boards[shown(c)] ? { to: c } : D.long[shown(c)]?.at ?? 0;
+    if (code !== whole(code)) pos[shown(code)] = D.boards[shown(code)] ? { to: code } : D.parts[code]?.[1] ?? pos[shown(code)];
     draw('none');
     side.classList.remove('open');
   }
@@ -182,32 +301,14 @@
     n.classList.toggle(n.classList.contains('tg') ? 'o' : 'on', group === 'one' ? true : undefined);
   }
 
-  // Scrolling past the end of a picture shows the lower part, when the app has one.
-  let wheel = 0;
+  // The wheel over a bar that stays moves the page under it too.
   phone.addEventListener('wheel', (event) => {
-    if (window.Motion?.on()) return;
-    const box = [...phone.querySelectorAll('.pl-layer')].pop();
-    if (!box || performance.now() - wheel < 500) return;
-    const s = D.screens[box.dataset.code];
-    if (!s) return;
-    const end = box.scrollTop + box.clientHeight >= box.scrollHeight - 2;
-    if (event.deltaY > 12 && end && s.below) { wheel = performance.now(); swap(s.below); }
-    if (event.deltaY < -12 && box.scrollTop <= 1 && s.above) { wheel = performance.now(); swap(s.above); }
+    const box = [...phone.querySelectorAll('.pl-layer')].pop(), view = box?.view;
+    if (view && !box.still && !view.contains(event.target) && Math.abs(event.deltaY) > Math.abs(event.deltaX)) view.scrollTop += event.deltaY;
   }, { passive: true });
-  let touch = null;
-  phone.addEventListener('touchstart', (e) => { touch = e.touches[0].clientY; }, { passive: true });
-  phone.addEventListener('touchend', (e) => {
-    if (window.Motion?.on()) return;
-    const box = [...phone.querySelectorAll('.pl-layer')].pop(), s = D.screens[box?.dataset.code];
-    if (touch === null || !s) return;
-    const moved = e.changedTouches[0].clientY - touch;
-    touch = null;
-    if (moved < -60 && box.scrollTop + box.clientHeight >= box.scrollHeight - 2 && s.below) swap(s.below);
-    if (moved > 60 && box.scrollTop <= 1 && s.above) swap(s.above);
-  });
-  const swap = (code) => { stack[stack.length - 1] = { ...top(), code }; draw('replace'); };
+  const swap = (code) => { pos[shown(code)] = fresh(shown(code)); stack[stack.length - 1] = { ...top(), code }; draw('replace'); };
 
-  window.Motion?.start({ D, phone, note, picture, layer, go, swap, shown, stack: () => stack });
+  window.Motion?.start({ D, phone, note, picture, layer, go, swap, shown, stack: () => stack, down: (code) => (typeof pos[code] === 'number' ? pos[code] : 0) });
   window.Live?.start({ D, phone, under, go, open, tell, shown, stack: () => stack });
 
   // ----- the panel beside the phone -----
@@ -233,6 +334,8 @@
     const states = Object.keys(D.screens).filter((c) => D.screens[c].of === code)
       .concat(Object.keys(D.boards).filter((c) => D.boards[c].of === code));
     if (states.length) info.append(el('h3', { textContent: 'Outros estados desta tela' }), el('ul', { className: 'pl-chips' }, ...states.map(chip)));
+    const pieces = Object.keys(D.parts).filter((c) => shown(c) === code);
+    if (pieces.length) info.append(el('h3', { textContent: 'Partes desta tela' }), el('ul', { className: 'pl-chips' }, ...pieces.map(chip)));
     const next = [...new Set((screen?.o ?? []).map(shown))].filter((c) => c !== code);
     if (next.length) info.append(el('h3', { textContent: 'Daqui vai para' }), el('ul', { className: 'pl-chips' }, ...next.map(chip)));
     under.replaceChildren();
@@ -244,8 +347,6 @@
     spots.setAttribute('aria-pressed', String(phone.classList.contains('pl-show')));
     spots.addEventListener('click', () => { phone.classList.toggle('pl-show'); spots.setAttribute('aria-pressed', String(phone.classList.contains('pl-show'))); });
     under.append(back, start, spots);
-    if (screen?.below) { const d = el('button', { className: 'pl-btn', type: 'button', textContent: 'Rolar para baixo' }); d.addEventListener('click', () => swap(screen.below)); under.append(d); }
-    if (screen?.above) { const u = el('button', { className: 'pl-btn', type: 'button', textContent: 'Rolar para cima' }); u.addEventListener('click', () => swap(screen.above)); under.append(u); }
     const lists = el('button', { className: 'pl-btn pl-mob', type: 'button', textContent: 'Telas' });
     lists.addEventListener('click', () => side.classList.add('open'));
     const about = el('button', { className: 'pl-btn pl-mob inf', type: 'button', textContent: code });
@@ -272,14 +373,22 @@
     box.append(el('div', { className: 'pl-btns' }, prev, next));
     return box;
   }
+  const at = (code) => (D.boards[shown(code)] ? { to: code } : D.parts[code]?.[1] ?? D.long[shown(code)]?.at ?? 0);
   function step(by) {
     walk.at += by;
     const code = walk.steps[walk.at];
+    if (by > 0 || !D.parts[code]) pos[shown(code)] = at(code);
+    if (D.parts[code] && shown(top().code) === shown(code) && by > 0) {   // the same screen, further down
+      stack.push({ code, how: 'none' });
+      draw('none');
+      return;
+    }
     if (by > 0) { stack.push({ code, how: D.how[code] || 'push' }); draw(D.how[code] || 'push'); } else { const gone = stack.pop(); if (!stack.length) stack = [{ code, how: 'push' }]; else stack[stack.length - 1] = { ...top(), code }; draw(gone.how, true); }
   }
   function play(path) {
     walk = { ...path, at: 0 };
     stack = [{ code: path.steps[0], how: 'push' }];
+    pos[shown(path.steps[0])] = at(path.steps[0]);
     draw('none');
     side.classList.remove('open');
   }
@@ -295,7 +404,8 @@
   const lists = $('.pl-lists');
   for (const g of D.groups) {
     const d = el('details', {}, el('summary', {}, g.title, el('span', { textContent: (g.new ? 'proposta · ' : '') + g.codes.length })));
-    d.append(el('ul', { className: 'pl-list' }, ...g.codes.map((c) => item(c, Boolean((D.screens[c] ?? D.boards[c]).of)))));
+    const rows = g.codes.flatMap((c) => [item(c, Boolean((D.screens[c] ?? D.boards[c]).of)), ...Object.keys(D.parts).filter((p) => D.parts[p][0] === c).map((p) => item(p, true))]);
+    d.append(el('ul', { className: 'pl-list' }, ...rows));
     lists.append(d);
   }
   for (const [name, rows, isOpen] of [['Caminhos do app', D.paths.filter((p) => !p.new), false], ['Caminhos das propostas', D.paths.filter((p) => p.new), true]]) {
@@ -386,6 +496,7 @@
     const room = stage.clientHeight - (small ? 120 : 96), wide = stage.clientWidth - (small ? 28 : 40);
     const s = Math.max(.42, Math.min(1.05, room / 892, wide / 420));
     stage.style.setProperty('--s', s.toFixed(4));
+    for (const l of phone.querySelectorAll('.pl-layer')) l.restore?.();
   }
   addEventListener('resize', fit);
   fit();
