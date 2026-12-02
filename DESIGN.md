@@ -1616,7 +1616,7 @@ Built from the approved clients prototype (`design/prototype/clientes-2026-11`, 
   Details, Next booking, Treatment plans, Habits.
 - **Documents:** Forms and answers (links, health forms with To see / Signed, answers with To review, "+ Send form",
   the review line), Consents (+ Add consent), Patch tests (+ Record patch test), Photos and export (the photos line says
-  she chooses who sees each one; a signed photo consent is mentioned as information only, D143m).
+  only she sees each photo until she shares it; a signed photo consent is mentioned as information only, D143m).
 - **Clients list:** "To review N" chip first while anyone has news (footnote under the list when on); the row's word
   says what arrived (coral dot, `roseDeepText`).
 
