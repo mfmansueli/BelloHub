@@ -46,13 +46,15 @@ struct PrototypeScroll {
     }
 
     /// How far the content of `frame` moved up between two trees of one screen: what most of their elements say, in
-    /// points (down is negative); 0 when nothing moved.
+    /// points (down is negative); 0 when nothing moved. A lazy list only guesses where the parts off the screen are, so
+    /// the ones in sight count more.
     func shift(from old: [PrototypeNode], to new: [PrototypeNode]) -> Int {
         let before = places(in: old), after = places(in: new)
         var votes: [Int: Int] = [:]
         for (key, top) in before {
             guard let now = after[key], now != top else { continue }
-            votes[top - now, default: 0] += 1
+            let seen = [top, now].filter { $0 > Int(frame.minY) - 30 && $0 < Int(frame.maxY) }.count
+            votes[top - now, default: 0] += [1, 10, 100][seen]
         }
         return votes.max { $0.value < $1.value }?.key ?? 0
     }

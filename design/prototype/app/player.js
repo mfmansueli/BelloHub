@@ -155,6 +155,8 @@
     if (long) {
       const view = el('div', { className: 'pl-scroll' }, strip);
       Object.assign(view.style, { left: pt(long.x), top: pt(long.t), width: pt(long.w), height: pt(long.b - long.t) });
+      if (long.r) view.style.borderRadius = pt(long.r);
+      if (long.low) view.style.borderRadius = '0 0 ' + pt(long.low) + ' ' + pt(long.low);
       strip.style.height = pt(long.h);
       strip.append(picture(long.f, ''));
       for (const [e, b] of spots) if (e.k === 'dismiss') pic.append(b);   // the way out beside a sheet is under what scrolls

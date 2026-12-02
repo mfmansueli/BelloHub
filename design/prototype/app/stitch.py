@@ -21,6 +21,7 @@ WINDOW, TABBAR = 4, 22
 SCROLLS = (33, 32, 46)
 BAR = re.compile(r'Barra de rolagem vertical, \d+ p')
 BLUR = 26                            # under its top bar the system blurs what passes
+ROUND = 32                           # the corners of a menu, and the edges where it blurs what passes
 PILL = (20, 791, 362, 62)            # the tab bar, floating over the content
 
 
@@ -49,7 +50,8 @@ def owner(tree, frame):
 
 
 def places(tree, frame):
-    tops, repeated = {}, set()
+    """The top of each element that is the only one of its kind, and those of them that are in sight."""
+    tops, repeated, seen = {}, set(), set()
     for node in tree:
         x, y, w, h = node['f']
         if not (node['i'] or node['l']) or BAR.match(node['l']) or w <= 0 or h <= 0 or x < frame[0] - 1 or x + w > frame[0] + frame[2] + 1:
@@ -58,14 +60,17 @@ def places(tree, frame):
         if key in tops:
             repeated.add(key)
         tops[key] = y
-    return {k: v for k, v in tops.items() if k not in repeated}
+        if y + h > frame[1] and y < frame[1] + frame[3]:
+            seen.add(key)
+    return {k: v for k, v in tops.items() if k not in repeated}, seen
 
 
 def shift(old, new, frame):
-    before, after, votes = places(old, frame), places(new, frame), {}
-    for key, y in before.items():
+    (before, had), (after, has) = places(old, frame), places(new, frame)
+    votes = {}
+    for key, y in before.items():                            # off the screen a lazy list only guesses where its parts are
         if key in after and after[key] != y:
-            votes[y - after[key]] = votes.get(y - after[key], 0) + 1
+            votes[y - after[key]] = votes.get(y - after[key], 0) + (100 if key in had and key in has else 10 if key in had or key in has else 1)
     return max(votes.items(), key=lambda v: v[1])[0] if votes else 0
 
 
@@ -95,9 +100,16 @@ class Long:
         if self.start == 0 and os.path.exists(after):
             self.pictures[0] = Image.open(after).convert('RGB')
         self.x, self.w = self.frame[0], self.frame[2]
-        self.top = owner(self.base_tree, self.frame)[1]
+        place, self.top = owner(self.base_tree, self.frame)
         self.tops = [owner(t, self.frame)[1] for t in self.trees]
-        self.bottom = self.find_bottom()
+        self.menu = self.x > 8 and self.w < 380 and place is not None
+        if self.menu:                                        # a menu scrolls in its whole box
+            box = next(self.base_tree[i]['f'] for i in range(place - 1, -1, -1) if self.base_tree[i]['d'] < self.base_tree[place]['d'])
+            self.top, self.bottom = box[1], box[1] + box[3]
+            self.tops = [self.top] * len(self.trees)
+        else:
+            self.bottom = self.find_bottom()
+        self.corner = self.find_corner()
         self.offsets = [0]
         for i in range(1, len(self.trees)):
             self.offsets.append(self.offsets[-1] + self.settle(i, shift(self.trees[i - 1], self.trees[i], self.frame) * K))
@@ -151,9 +163,11 @@ class Long:
     def clean(self, i, strict=True):
         """The rows of position i, in pixels of the screen, that nothing blurs or covers."""
         last = i == len(self.pictures) - 1
-        top = self.top if i == 0 else self.tops[i] + (BLUR if strict else 1)
+        top = self.top if i == 0 else self.tops[i] + (BLUR + 8 * self.menu if strict else 1)
         if last:
             bottom = self.bottom
+        elif self.menu:
+            bottom = self.bottom - (ROUND if strict else 2)
         elif self.tabs and self.bottom > 800:
             bottom = 752 if strict else 786
         else:
@@ -198,7 +212,39 @@ class Long:
             strip.paste(strip.crop((0, end - 1, strip.size[0], end)).resize((strip.size[0], strip.size[1] - end)), (0, end))
         if self.tabs and self.bottom > 800:
             self.clear_tabs(strip)
+        if self.menu:
+            self.square(strip, ROUND)
+            self.square(strip, ROUND, top=True)
+        elif self.corner:
+            self.fill_corner(strip)
         return strip
+
+    def square(self, strip, size, top=False):
+        """The rounded corners of a menu or of a sheet belong to its box, not to what scrolls in it."""
+        for y in range(size * K) if top else range(strip.size[1] - size * K, strip.size[1]):
+            for side, at in ((0, size * K), (strip.size[0] - size * K, strip.size[0] - size * K - 1)):
+                strip.paste(strip.getpixel((at, y)), (side, y, side + size * K, y + 1))
+
+    def fill_corner(self, strip):
+        radius, height = self.corner, strip.size[1]
+        for up in range(radius * K):
+            h = up / K
+            inset = radius if h < 3 else radius - (radius ** 2 - (radius - h) ** 2) ** .5
+            wide, y = strip.size[0] // 2 if h < 3 else round((inset + 7) * K), height - 1 - up
+            for side, at in ((0, wide), (strip.size[0] - wide, strip.size[0] - wide - 1)):
+                strip.paste(strip.getpixel((at, min(y, height - 3 * K))), (side, y, side + wide, y + 1))
+
+    def find_corner(self):
+        """The round corners a sheet has at the bottom of the screen, in points."""
+        if self.menu or self.tabs or self.bottom < self.screen[3] - 2:
+            return 0
+        last = self.pictures[-1]
+        unlike = lambda y: max(abs(a - b) for a, b in zip(last.getpixel(((self.x + 2) * K, y)), last.getpixel(((self.x + 76) * K, y)))) > 14
+        y = self.bottom * K - 2
+        while y > (self.bottom - 76) * K and unlike(y):
+            y -= 1
+        seen = (self.bottom * K - y) // K + 1
+        return round(seen + 2 * (seen + 13) ** .5) if seen > 8 else 0      # it starts 2 points from the side
 
     def clear_tabs(self, strip):
         """Under the last row of the content, where the tab bar is in the pictures: the page's own colour."""
@@ -227,7 +273,7 @@ class Long:
 
     def row(self):
         return dict(file=self.code + '.long.jpg', x=self.x, w=self.w, top=self.top, bottom=self.bottom, height=self.height,
-                    at=self.start, **({'tabs': self.code + '.tabs.jpg'} if self.tabs and self.bottom > 800 else {}))
+                    at=self.start, **({'round': ROUND} if self.menu else {'low': self.corner} if self.corner else {}), **({'tabs': self.code + '.tabs.jpg'} if self.tabs and self.bottom > 800 else {}))
 
 
 def codes(folder):

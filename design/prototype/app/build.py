@@ -152,7 +152,10 @@ def take_hotspots(folder, screens, long):
             redone = {link['to'] for link in fresh}
             walk = [link for link in walk if link['to'] not in redone] + fresh
         elif code in screens and name.endswith('.tree.json'):
-            hot[code] = long[code].elements() if code in long else hotspots.elements(read_json(os.path.join(folder, name), []))
+            tree = read_json(os.path.join(folder, name), [])
+            hot[code] = long[code].elements() if code in long else hotspots.elements(tree)
+            if hotspots.more_below(tree):
+                hot[code]['more'] = 1
         elif code in screens and name == code + '.json':
             saved = read_json(os.path.join(folder, name), {})
             hot[code] = dict(saved, els=hotspots.uncovered(saved['els']))

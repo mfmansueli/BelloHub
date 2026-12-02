@@ -92,7 +92,7 @@ def main():
                 paths=drawn_paths, tabs=TABS, tagName=TAGS, pack={}, long={}, parts=parts_of)
     for code, row in long.items():               # what motion.js and player.js need of a long picture, in short names
         data['long'][code] = dict(f=row['file'], x=row['x'], w=row['w'], t=row['top'], b=row['bottom'], h=row['height'],
-                                  at=row['at'], **({'tabs': row['tabs']} if row.get('tabs') else {}))
+                                  at=row['at'], **{short: row[k] for k, short in (('tabs', 'tabs'), ('round', 'r'), ('low', 'low')) if row.get(k)})
     for area in catalog['areas']:
         for listed in area['screens']:
             code, s = listed['code'], screens[listed['code']]
@@ -158,7 +158,7 @@ def main():
             if not (to in screens or to in parts_of or to in boards or to in ('back', 'dismiss') or re.match(r'tab:[0-4]$', to)):
                 dead.append(f'{code} -> {to}')
         els.sort(key=lambda e: -e['w'] * e['h'])          # a small target over a big one stays on top
-        data['hot'][code] = dict(size=hot[code]['size'], els=els)
+        data['hot'][code] = dict(size=hot[code]['size'], els=els, **({'more': 1} if hot[code].get('more') else {}))
     for code, markup in templates:
         for target in inside.findall(markup):
             if not (target in screens or target in parts_of or target in boards or target in ('back', 'dismiss') or re.match(r'tab:[0-4]$', target)):

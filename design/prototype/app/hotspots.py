@@ -2,7 +2,8 @@
 """What can be tapped in each picture, and where it goes (build.py uses it).
 
   captures/hot.json   {code: {"size": [w, h], "els": [{id, label, kind, x, y, w, h}]}}, in points of the picture; a part
-                      with "c": 1 is in what scrolls, and its y counts from the start of the long picture
+                      with "c": 1 is in what scrolls, and its y counts from the start of the long picture; "more": 1 when
+                      the app's tree says that more is below
   captures/walk.json  what the UI-test walk learned: [{from, id, label, frame, to}]
   links.json          {code: [{"id", "frame", "to"}]}; to = a code, "back", "dismiss" or "tab:0" to "tab:4"
 """
@@ -11,7 +12,8 @@ from fnmatch import fnmatchcase
 from collections import Counter, OrderedDict
 
 BUTTON, NAVBAR, TABBAR, SEGMENTED, SWITCH, LINK, KEYBOARD, CELL, WINDOW = 9, 21, 22, 37, 40, 42, 19, 75, 4
-COLLECTION, ALERT, SHEET = 32, 7, 5
+COLLECTION, ALERT, SHEET, OTHER = 32, 7, 5, 1
+PAGES = re.compile(r'Barra de rolagem vertical, (\d+) p')
 KINDS = {9: 'button', 16: 'button', 14: 'button', 12: 'button', 10: 'button', 40: 'switch', 41: 'switch', 42: 'link',
          49: 'field', 50: 'field', 52: 'field', 45: 'field', 54: 'menuItem', 33: 'other', 39: 'other', 94: 'other'}
 TABS = 'home clients calendar alerts more'.split()
@@ -142,6 +144,12 @@ def elements(tree, own=None):
                 + [k for k in unique if k.get('c')])
 
 
+def more_below(tree):
+    """Does the tree say that more than the screen shows is below? A scroll view says how many pages it has."""
+    bars = [int(PAGES.match(n['l'])[1]) for n in tree if n['t'] == OTHER and n['f'][3] >= 180 and PAGES.match(n['l'])]
+    return max(bars, default=1) > 1
+
+
 def aside(frame, size):
     """A frame cut at the sides of the screen only."""
     x, y, w, h = frame
@@ -158,6 +166,8 @@ def long_elements(base, own, positions, long):
         for one in elements(tree, place)['els']:
             if not one.get('c'):
                 continue
+            if not 0 <= one['y'] + one['h'] / 2 <= screen['size'][1]:
+                continue                     # off the screen a lazy list only guesses where its parts are
             one = dict(one, y=one['y'] + down - long['top'])
             if not 0 <= one['y'] + one['h'] / 2 <= long['height']:
                 continue
