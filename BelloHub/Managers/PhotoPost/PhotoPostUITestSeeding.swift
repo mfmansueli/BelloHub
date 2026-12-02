@@ -14,8 +14,8 @@ enum PhotoPostUITestSeeding {
     }
 
     @MainActor
-    static func seedIfRequested(_ dependencies: AppDependencies, options: LaunchOptions) async {
-        guard let count = options.uiPostPhotos, let repository = dependencies.vault.repository else { return }
+    static func seed(_ vault: VaultService) async {
+        guard let count = LaunchOptions.current.uiPostPhotos, let repository = vault.repository else { return }
         let now = Date()
         for index in 0..<count {
             let kind: PhotoKind = index == 0 ? .before : index == count - 1 ? .after : .progress

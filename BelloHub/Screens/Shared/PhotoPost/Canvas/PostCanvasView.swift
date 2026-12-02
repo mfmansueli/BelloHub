@@ -5,8 +5,8 @@
 
 import SwiftUI
 
-/// The post itself (D143j), drawn at its real size in pixels: the preview shows it scaled down and the shared picture is
-/// this same view, so what she sees is what she publishes. Nothing in it follows the iPhone's settings.
+/// The post itself (D143j), drawn at its real size in pixels: the preview shows it scaled down and the shared picture
+/// is this same view, so what she sees is what she publishes. Nothing in it follows the iPhone's settings.
 struct PostCanvasView: View {
     let page: PostPage
 
@@ -19,7 +19,7 @@ struct PostCanvasView: View {
             ForEach(page.layout.slots, id: \.photo) { slot in
                 PostPhotoTile(page: page, slot: slot, direction: direction)
             }
-            if let x = page.layout.dividerX { divider(at: x) }
+            if let line = page.layout.dividerX { divider(at: line) }
             if page.count > 1, let slot = page.layout.slots.first { slideMarks(in: slot.clip) }
             footer
         }
@@ -61,7 +61,7 @@ struct PostCanvasView: View {
 
     // MARK: - Split and carousel
 
-    private func divider(at x: CGFloat) -> some View {
+    private func divider(at line: CGFloat) -> some View {
         let area = page.layout.slots.reduce(CGRect.null) { $0.union($1.clip) }
         return ZStack {
             Rectangle().frame(width: PostMetrics.dividerWidth)
@@ -69,7 +69,7 @@ struct PostCanvasView: View {
         }
         .foregroundStyle(PostPalette.divider)
         .frame(width: PostMetrics.dividerKnob, height: area.height)
-        .offset(x: x - PostMetrics.dividerKnob / 2, y: area.minY)
+        .offset(x: line - PostMetrics.dividerKnob / 2, y: area.minY)
     }
 
     /// "1/2" at the top and, on every slide but the last, the hint that there is more.

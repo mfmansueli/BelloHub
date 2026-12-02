@@ -60,8 +60,8 @@ enum FaceRegionMapping {
     private static func center(of points: [CGPoint], imageSize: CGSize) -> CGPoint? {
         guard !points.isEmpty else { return nil }
         let count = CGFloat(points.count)
-        let x = points.reduce(0) { $0 + $1.x } / count
-        let y = points.reduce(0) { $0 + $1.y } / count
-        return CGPoint(x: x / imageSize.width, y: (imageSize.height - y) / imageSize.width)
+        let across = points.reduce(0) { $0 + $1.x } / count
+        let upward = points.reduce(0) { $0 + $1.y } / count
+        return CGPoint(x: across / imageSize.width, y: (imageSize.height - upward) / imageSize.width)
     }
 }

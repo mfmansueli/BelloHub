@@ -15,9 +15,9 @@ import UIKit
 struct PostRendererTests {
     private let renderer = PostRenderer()
 
-    private func pixel(_ image: CGImage, x: Int, y: Int) throws -> [UInt8] {
+    private func pixel(_ image: CGImage, column: Int, row: Int) throws -> [UInt8] {
         var data = [UInt8](repeating: 0, count: 4)
-        let cropped = try #require(image.cropping(to: CGRect(x: x, y: y, width: 1, height: 1)))
+        let cropped = try #require(image.cropping(to: CGRect(x: column, y: row, width: 1, height: 1)))
         try data.withUnsafeMutableBytes { buffer in
             let context = try #require(CGContext(
                 data: buffer.baseAddress, width: 1, height: 1, bitsPerComponent: 8, bytesPerRow: 4,
@@ -28,8 +28,9 @@ struct PostRendererTests {
         return data
     }
 
-    private func difference(_ one: CGImage, _ two: CGImage, x: Int, y: Int) throws -> Int {
-        let first = try pixel(one, x: x, y: y), second = try pixel(two, x: x, y: y)
+    private func difference(_ one: CGImage, _ two: CGImage, column: Int, row: Int) throws -> Int {
+        let first = try pixel(one, column: column, row: row)
+        let second = try pixel(two, column: column, row: row)
         return zip(first, second).map { abs(Int($0) - Int($1)) }.max() ?? 0
     }
 
@@ -42,9 +43,9 @@ struct PostRendererTests {
         ))
         let hidden = try await renderer.hiding([area], in: photo)
         #expect(hidden.width == photo.width && hidden.height == photo.height)
-        #expect(try difference(photo, hidden, x: 150, y: 190) > 40, "the square is gone")
-        #expect(try difference(photo, hidden, x: 20, y: 20) <= 3)
-        #expect(try difference(photo, hidden, x: 280, y: 380) <= 3)
+        #expect(try difference(photo, hidden, column: 150, row: 190) > 40, "the square is gone")
+        #expect(try difference(photo, hidden, column: 20, row: 20) <= 3)
+        #expect(try difference(photo, hidden, column: 280, row: 380) <= 3)
     }
 
     @Test("The edge of the square is gone too, under every kind of area", arguments: [
@@ -58,10 +59,8 @@ struct PostRendererTests {
     func kinds(area: HiddenArea) async throws {
         let photo = try PostFixtures.image()
         let hidden = try await renderer.hiding([area], in: photo)
-        #expect(try difference(photo, hidden, x: 150, y: 190) > 40)
-        let step = try difference(hidden, hidden, x: 122, y: 190)
-        #expect(step == 0)
-        let inside = try pixel(hidden, x: 124, y: 190), outside = try pixel(hidden, x: 116, y: 190)
+        #expect(try difference(photo, hidden, column: 150, row: 190) > 40)
+        let inside = try pixel(hidden, column: 124, row: 190), outside = try pixel(hidden, column: 116, row: 190)
         let edge = zip(inside, outside).map { abs(Int($0) - Int($1)) }.max() ?? 0
         #expect(edge < 60, "the square's edge is no longer sharp (it was over 120)")
     }

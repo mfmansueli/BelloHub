@@ -10,11 +10,11 @@ import SwiftUI
 
 /// The default renderer: ImageIO reads, Core Image blurs, `ImageRenderer` draws the post and ImageIO writes it.
 struct PostRenderer: PostRendering {
-    static let quality = 0.92
+    nonisolated static let quality = 0.92
     /// The blur, in thicknesses of the area: at this strength the features are gone and only the skin tone is left.
-    static let blurStrength: CGFloat = 0.28
+    nonisolated static let blurStrength: CGFloat = 0.28
     /// The mask grows past the area by this part of its thickness, and fades over it, so the area itself is whole.
-    static let feather: CGFloat = 0.08
+    nonisolated static let feather: CGFloat = 0.08
 
     func photo(from data: Data) async throws -> CGImage {
         try await Task.detached(priority: .userInitiated) {

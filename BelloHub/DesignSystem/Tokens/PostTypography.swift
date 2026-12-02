@@ -7,8 +7,8 @@ import SwiftUI
 import UIKit
 
 /// The type of the picture she publishes, in pixels of its 1080 px canvas. It never follows Dynamic Type or Bold Text:
-/// the post must be the same picture whatever her iPhone's settings are. Fraunces and DM Sans are bundled, so it is also
-/// the same on every iPhone.
+/// the post must be the same picture whatever her iPhone's settings are. Fraunces and DM Sans are bundled, so it is
+/// also the same on every iPhone.
 enum PostTypography {
     /// Largest first; a name takes the first size it fits whole at.
     static let titleSizes: [CGFloat] = [82, 76, 70, 64, 58, 52, 46, 40, 34, 28, 24]

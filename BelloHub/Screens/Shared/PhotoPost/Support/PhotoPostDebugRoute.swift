@@ -7,7 +7,7 @@
 import SwiftUI
 
 /// `-uiRoute photoPost`: opens the post editor full screen over an empty page, as the app does, with the photos
-/// `PhotoPostUITestSeeding` put in the vault. DEBUG only; it never ships.
+/// `PhotoPostUITestSeeding` puts in the vault. DEBUG only; it never ships.
 struct PhotoPostDebugRoute: View {
     @State private var request: PhotoPostRequest?
     @Environment(VaultService.self) private var vault
@@ -22,7 +22,10 @@ struct PhotoPostDebugRoute: View {
                     .accessibilityIdentifier("photoPost.debug.open")
             }
             .belloFullScreenCover(item: $request) { PhotoPostView(request: $0) }
-            .task { await open() }
+            .task {
+                await PhotoPostUITestSeeding.seed(vault)
+                await open()
+            }
     }
 
     private func open() async {
