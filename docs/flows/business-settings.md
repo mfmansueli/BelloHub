@@ -57,6 +57,7 @@ Taps from Home / appointment / client: 2.
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
 | Name, business name (AccountContentView.swift:91-99) | saved with Save | yes | ✅ | Republished to the page through PublishingService |
+| Social media @ (optional, `SocialHandleField`) | saved with Save; shows on posts | yes | 🔧 D143o | vault only, not on the booking page |
 | Photo (avatar) | none | no | 💡 | "Your initials stand in for a photo for now." Honest; no photo on the page either |
 | Phone, labelled "WhatsApp number" (105-186) | read-only fact | no | 🔧 1a7e010, 6d35eef | Labelled "Sign-in phone" now; the number clients reach is "WhatsApp for clients" in Booking page (D62-1). Hidden for an Apple account with no phone (6d35eef) |
 | Profession (105-186) | read-only | yes | ✅ | Cannot be changed after setup; templates follow it |
