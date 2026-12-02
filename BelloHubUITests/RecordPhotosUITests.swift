@@ -172,7 +172,7 @@ final class RecordPhotosUITests: XCTestCase {
     private func launchOnPhotos() -> XCUIApplication {
         let app = XCUIApplication.launchedOnSeededProfile(locale: "en", arguments: ["-uiRecordPhotos"])
         app.showRecordSection(1)
-        XCTAssertTrue(app.element("clientRecord.photos.filters").waitToExist(timeout: 10), "no Photos")
+        XCTAssertTrue(app.buttons["clientRecord.photos.filter.all"].waitToExist(timeout: 10), "no Photos")
         return app
     }
 
