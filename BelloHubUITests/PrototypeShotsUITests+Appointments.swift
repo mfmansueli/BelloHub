@@ -46,6 +46,8 @@ extension PrototypeShotsUITests {
             screen.waits("serviceEditor.nameField")
             screen.tap("serviceEditor.categoryRow")
             screen.shot("AD-42", screen.app.navigationBars.element(boundBy: 0), named: "categories")
+            screen.tap("serviceEditor.category.newButton")
+            screen.shot("AD-56", screen.app.alerts.firstMatch, named: "the new category")
         }
         walk(Self.home) { screen in
             screen.tap("home.quick.newAppointment")

@@ -511,7 +511,18 @@
     "forms.healthRow": "FO-11",
     "privacy.recoveryKeyRow": "MA-65",
     "credentials.previewButton": "MA-55",
-    "privacy.replaceInboxKeyRow": "MA-67"
+    "privacy.replaceInboxKeyRow": "MA-67",
+    "newAppointment.nextDayButton": "AD-32",
+    "newClient.tag.newButton": "MA-50",
+    "newClient.tag.*": {"does":"Marca ou desmarca a etiqueta."},
+    "serviceEditor.category.newButton": "AD-56",
+    "serviceEditor.category.*": {"does":"A categoria fica escolhida."},
+    "appointmentEdit.service.newButton": "AD-05",
+    "appointmentEdit.service.*": {"does":"O serviço fica escolhido."},
+    "appointmentEdit.removeGuest.*": {"does":"O acompanhante sai do agendamento."},
+    "weekGlance.thisWeekButton": "AG-07",
+    "weekGlance.slot.*": "AD-01",
+    "export.shareButton": "SY-01"
   },
   "areas": [
     {"code": "EN", "title": "Entrada e conta", "intro": "Da primeira abertura até a sua conta.",
@@ -696,7 +707,8 @@
       {"code":"AD-52","title":"Remarcar: outro horário","caption":"Escolher a hora exata.","file":"AD-52.jpg","from":{"test":"PrototypeShotsUITests/testAppointments","step":"walkAppointmentChanges"},"state":"variation","of":"AD-19","opens":[]},
       {"code":"AD-53","title":"Visita passada: parte 2","caption":"O que fazer com ela.","file":"AD-53.jpg","from":{"test":"PrototypeShotsUITests/testAppointments","step":"walkMissedAppointment"},"state":"variation","of":"AD-21","opens":[]},
       {"code":"AD-54","title":"Falta justificada","caption":"Não conta para o limite.","file":"AD-54.jpg","from":{"test":"PrototypeShotsUITests/testAppointments","step":"walkMissedAppointment"},"state":"variation","of":"AD-22","opens":[]},
-      {"code":"AD-55","title":"Falta perdoada","caption":"Deixa de contar.","file":"AD-55.jpg","from":{"test":"PrototypeShotsUITests/testAppointments","step":"walkMissedAppointment"},"state":"variation","of":"AD-24","opens":[]}
+      {"code":"AD-55","title":"Falta perdoada","caption":"Deixa de contar.","file":"AD-55.jpg","from":{"test":"PrototypeShotsUITests/testAppointments","step":"walkMissedAppointment"},"state":"variation","of":"AD-24","opens":[]},
+      {"code":"AD-56","title":"Nova categoria","caption":"O nome da categoria.","file":"AD-56.jpg","from":{"test":"PrototypeShotsUITests/testAppointments","step":"walkNewAppointmentOptions"},"state":"variation","of":"AD-42","opens":[]}
      ]},
     {"code": "CL", "title": "Clientes", "intro": "A lista, o cadastro e a importação.",
      "paths": [
