@@ -39,7 +39,7 @@ SİZ ÇALIŞIRKEN RANDEVU ALAN BİR BAĞLANTI
 HER MÜŞTERİYİ HATIRLAYAN BİR DOSYA
 • Başlamadan önce: not ettikleriniz, örneğin bir alerji, ve son randevu tek ekranda
 • Randevu geçmişi, notlar, alışkanlıklar ve seans planları
-• Öncesi ve sonrası fotoğrafları randevuyla birlikte saklanır, asla film rulonuza düşmez
+• Öncesi ve sonrası fotoğrafları randevuyla birlikte saklanır, film rulonuza kaydedilmez
 • Randevudan önce doldurulan sağlık formu, iPhone’unuza mühürlü olarak gelir
 • Uygulama kaydı 24 saat boyunca düzenlenebilir; sonrasında değişiklikler tarihli düzeltmeler olarak eklenir
 • Her hizmetin aralığına göre takipler ve geri dönmeyen müşteriler

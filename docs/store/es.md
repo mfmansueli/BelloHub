@@ -39,7 +39,7 @@ UN ENLACE QUE RESERVA MIENTRAS TRABAJAS
 UNA FICHA QUE RECUERDA A CADA CLIENTE
 • Antes de empezar: lo que anotaste, como una alergia, y la última cita, en una sola pantalla
 • Historial de citas, notas, hábitos y planes de tratamiento
-• Fotos de antes y después guardadas con la cita, nunca en tu carrete
+• Fotos de antes y después guardadas con la cita, no en tu carrete
 • Ficha de salud rellenada antes de la cita, que llega sellada a tu iPhone
 • El registro de la cita se puede editar durante 24 horas; después, los cambios se añaden como correcciones con fecha
 • Seguimientos según el intervalo de cada servicio, y quienes no han vuelto

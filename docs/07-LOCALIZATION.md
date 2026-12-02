@@ -692,8 +692,8 @@ record in running text is *müşteri dosyası*, never bare *kayıt* (one visit, 
 dahil edilir / edilmez*; *still go in the history* is *geçmişe kaydedilir*, never *geçmişte kalır*.
 
 **Hindi.** The Privacy and security screen is *निजता और सुरक्षा* everywhere (गोपनीयता stays for the privacy policy,
-*गोपनीयता नीति*). *माँग*, not *मांग*. The iOS Settings app is *सेटिंग* (as iOS names it), never *सेटिंग्स*. A message is
-*संदेश*. The oblique plural of प्रोफ़ेशनल is *प्रोफ़ेशनलों*, never *प्रोफ़ेशनल्स*.
+*गोपनीयता नीति*). *माँग*, not *मांग*. The iOS Settings app, and every setting, is *सेटिंग* (as iOS names it), never
+*सेटिंग्स* (LANG-31, §4.11). A message is *संदेश*. The oblique plural of प्रोफ़ेशनल is *प्रोफ़ेशनलों*, never *प्रोफ़ेशनल्स*.
 
 **Arabic.** COPY-01 (§4.1) also covers what the first checks missed, and `scripts/check-strings.py` now catches the
 first three: the feminine past with a kasra before a pronoun suffix (*قلتِه*, *كتبتِه*), the commands *قولي*, *احفظيه*,
@@ -794,6 +794,26 @@ masculine generic or a verbal noun (*يعود*, *متى موعد عودة %1$@*)
 - **Portfolio** is one word in the app and on the client's page (glossary): es *porfolio*, tr *portfolyo*, never *portföy*.
 
 `scripts/check-strings.py` checks the sentence, the quoted labels and the two portfolio words.
+
+### 4.11 Her @, Save and the iPhone's apps (LANG-31, D143n, D143o, translator, decided 2026-12-02)
+
+- **Her @.** Where people say the @ aloud, it is the noun: pt *seu @*, es *tu @*, it *il tuo @*, fr *votre @*, de *dein @*.
+  tr, id, hi and ar do not use it that way and say username, the word of Instagram and iOS: *kullanıcı adı*, *nama
+  pengguna*, *यूज़रनेम*, *اسم المستخدم*. The field and switch say which one (*Sosyal medya kullanıcı adı*, *اسم المستخدم على
+  منصات التواصل*), because in Account a bare username reads as the Bello Hub sign-in. ar never *حسابك*: *الحساب* is the Bello
+  Hub account, the one *حذف الحساب* deletes. The prompt keeps the @ in every language (*مثل ‎@name*).
+- **As labels:** fr *@ sur les réseaux sociaux* and de *@ auf Social Media*, never *@ des réseaux sociaux* (the networks' own
+  @) or *Social-Media-@* (a compound that ends in a sign).
+- **Photos, the iPhone's app,** is quoted in a sentence where its name is also a common noun: de *„Fotos“*, hi *“तस्वीर”*, ar
+  *«الصور»*. The short label is bare in hi and ar (*तस्वीर में सहेजें*, *حفظ في الصور*), and so is the ar result (*تم الحفظ
+  في الصور*), as iOS writes them.
+- **Settings, the iPhone's app,** is what iOS shows: es-MX and es-419 *Configuración* (*Abrir Configuración*), hi *सेटिंग* for every
+  setting, singular and plural (iOS writes *सभी सेटिंग* too), fr *Ouvrir Réglages* with no article, tr *Ayarlar’ı aç*.
+- **The result of Save agrees with the post:** pt-PT, es *guardada*, fr *enregistrée*, hi *सहेजी गई*; pt-BR *salvo*, it *salvato*.
+- **de** not saved to the camera roll is *nicht … gespeichert* in every text (glossary "save").
+- **pt-PT** *caracteres*, never *carateres*: the c is pronounced.
+
+`scripts/check-strings.py` checks the username words, the Settings names and *caracteres*.
 
 ## 5. Profession catalog
 

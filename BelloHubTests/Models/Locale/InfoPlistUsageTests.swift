@@ -14,15 +14,19 @@ import Testing
 struct InfoPlistUsageTests {
     /// One per permission API in the code: Face ID (`LocalAuthenticationBiometrics`), camera
     /// (`SystemPermissionProvider`, `AVCameraCapture`), contacts (`SystemContactsImporter`), calendar
-    /// (`EventKitCalendarAccess`). Photos come from `PhotosPicker`, which needs no permission.
+    /// (`EventKitCalendarAccess`), adding to Photos (`PhotoLibraryManager`). Photos come in from `PhotosPicker`, which
+    /// needs no permission.
     static let keys = [
         "NSFaceIDUsageDescription", "NSCameraUsageDescription", "NSContactsUsageDescription",
-        "NSCalendarsFullAccessUsageDescription"
+        "NSCalendarsFullAccessUsageDescription", "NSPhotoLibraryAddUsageDescription"
     ]
 
     /// Purpose strings for what this build does not do. The microphone waits for voice (D53, D83): a reason with no
-    /// request behind it invites an App Review question (guideline 2.1), and the text would promise a feature.
-    static let absentKeys = ["NSMicrophoneUsageDescription", "NSSpeechRecognitionUsageDescription"]
+    /// request behind it invites an App Review question (guideline 2.1), and the text would promise a feature. Photos
+    /// is add-only (D143n): no reason to read it.
+    static let absentKeys = [
+        "NSMicrophoneUsageDescription", "NSSpeechRecognitionUsageDescription", "NSPhotoLibraryUsageDescription"
+    ]
 
     @Test("The built Info.plist has every reason the app needs", arguments: keys)
     func presentInInfoPlist(key: String) {

@@ -866,7 +866,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "सब कुछ हटा दिया गया। Bello Hub के लिए Apple से साइन इन भी बंद करने के लिए सेटिंग्स, अपना नाम और फिर Apple से साइन इन खोलें।"
+            "value" : "सब कुछ हटा दिया गया। Bello Hub के लिए Apple से साइन इन भी बंद करने के लिए सेटिंग, अपना नाम और फिर Apple से साइन इन खोलें।"
           }
         },
         "id" : {
@@ -9068,7 +9068,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "सेटिंग्स"
+            "value" : "सेटिंग"
           }
         },
         "id" : {
@@ -17894,25 +17894,25 @@
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Abrir Ajustes"
+            "value" : "Abrir Configuración"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Abrir Ajustes"
+            "value" : "Abrir Configuración"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ouvrir les Réglages"
+            "value" : "Ouvrir Réglages"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "सेटिंग्स खोलें"
+            "value" : "सेटिंग खोलें"
           }
         },
         "id" : {
@@ -17954,7 +17954,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "فعّلها من الإعدادات لتصلك تنبيهات قبل مواعيدك."
+            "value" : "يمكن تفعيلها من الإعدادات لتلقي تنبيهات قبل المواعيد."
           }
         },
         "de" : {
@@ -17984,13 +17984,13 @@
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Actívalas en Ajustes para recibir un aviso antes de tus citas."
+            "value" : "Actívalas en Configuración para recibir un aviso antes de tus citas."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Actívalas en Ajustes para recibir un aviso antes de tus citas."
+            "value" : "Actívalas en Configuración para recibir un aviso antes de tus citas."
           }
         },
         "fr" : {
@@ -18002,7 +18002,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "अपॉइंटमेंट से पहले सूचना पाने के लिए सेटिंग्स में इन्हें चालू करें।"
+            "value" : "अपॉइंटमेंट से पहले सूचना पाने के लिए सेटिंग में इन्हें चालू करें।"
           }
         },
         "id" : {
@@ -91826,91 +91826,91 @@
       }
     },
     "clientRecord.photos.privateNote" : {
-      "comment" : "To the professional (pt-BR você, pt-PT without você, es/it tu, fr vous, de du, tr siz, id kamu, ar neutral §4.1; nothing agrees in gender with her or the client). Footnote with a lock icon at the end of the record's Photos: it sits under every photo, those for the client or the portfolio too. First the sentence of recordHistory.photos.private, letter for letter (LANG-30, scripts/check-strings.py), then the camera roll, in the singular where the grammar needs it. Two or three lines in 335 pt. Camera roll in the app's words (privacy.photos.subtitle: rolo da câmera, carrete, rullino, pellicule, Aufnahmen, film rulosu, rol kamera, कैमरा रोल, ألبوم الكاميرا).",
+      "comment" : "To the professional (pt-BR você, pt-PT without você, es/it tu, fr vous, de du, tr siz, id kamu, ar neutral §4.1; nothing agrees in gender with her or the client). Footnote with a lock icon at the end of the record's Photos: it sits under every photo, those for the client or the portfolio too. First the sentence of recordHistory.photos.private, letter for letter (LANG-30, scripts/check-strings.py), then the camera roll (a fact, not \"never\": a post she saves goes to Photos, D143n), in the singular where the grammar needs it. Two or three lines in 335 pt. Camera roll in the app's words (privacy.photos.subtitle: rolo da câmera, carrete, rullino, pellicule, Aufnahmen, film rulosu, rol kamera, कैमरा रोल, ألبوم الكاميرا).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "الصور لا يراها سواك، ولا تُشارَك إلا باختيارك. ولا تُحفظ أبدًا في ألبوم الكاميرا."
+            "value" : "الصور لا يراها سواك، ولا تُشارَك إلا باختيارك. ولا تُحفظ في ألبوم الكاميرا."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Jedes Foto siehst nur du, bis du dich fürs Teilen entscheidest. Es landet nie in deinen Aufnahmen."
+            "value" : "Jedes Foto siehst nur du, bis du dich fürs Teilen entscheidest. Es wird nicht in deinen Aufnahmen gespeichert."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Only you see each photo until you choose to share it. It never goes to the camera roll."
+            "value" : "Only you see each photo until you choose to share it. It isn't saved to the camera roll."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Only you see each photo until you choose to share it. It never goes to the camera roll."
+            "value" : "Only you see each photo until you choose to share it. It isn't saved to the camera roll."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Solo tú ves cada foto hasta que decidas compartirla. Nunca va al carrete."
+            "value" : "Solo tú ves cada foto hasta que decidas compartirla. No se guarda en el carrete."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Solo tú ves cada foto hasta que decidas compartirla. Nunca va al carrete."
+            "value" : "Solo tú ves cada foto hasta que decidas compartirla. No se guarda en el carrete."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Solo tú ves cada foto hasta que decidas compartirla. Nunca va al carrete."
+            "value" : "Solo tú ves cada foto hasta que decidas compartirla. No se guarda en el carrete."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Chaque photo n’est visible que par vous, sauf si vous décidez de la partager. Elle ne va jamais dans la pellicule."
+            "value" : "Chaque photo n’est visible que par vous, sauf si vous décidez de la partager. Elle n’est pas enregistrée dans la pellicule."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "जब तक आप ख़ुद साझा न करें, हर फ़ोटो सिर्फ़ आपको दिखती है। यह कभी कैमरा रोल में नहीं जाती।"
+            "value" : "जब तक आप ख़ुद साझा न करें, हर फ़ोटो सिर्फ़ आपको दिखती है। यह कैमरा रोल में नहीं सहेजी जाती।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hanya kamu yang bisa melihat setiap foto sampai kamu memilih membagikannya. Fotonya tidak pernah masuk ke rol kamera."
+            "value" : "Hanya kamu yang bisa melihat setiap foto sampai kamu memilih membagikannya. Fotonya tidak disimpan ke rol kamera."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ogni foto la vedi solo tu, finché non decidi di condividerla. Non finisce mai nel rullino."
+            "value" : "Ogni foto la vedi solo tu, finché non decidi di condividerla. Non viene salvata nel rullino."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Só você vê cada foto até decidir compartilhar. Ela nunca vai para o rolo da câmera."
+            "value" : "Só você vê cada foto até decidir compartilhar. Ela não é salva no rolo da câmera."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cada fotografia só é visível para si até decidir partilhá-la. Nunca é guardada no rolo da câmara."
+            "value" : "Cada fotografia só é visível para si até decidir partilhá-la. Não é guardada no rolo da câmara."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Her fotoğrafı, paylaşmaya karar verene kadar yalnızca siz görürsünüz. Film rulonuza asla kaydedilmez."
+            "value" : "Her fotoğrafı, paylaşmaya karar verene kadar yalnızca siz görürsünüz. Film rulonuza kaydedilmez."
           }
         }
       }
@@ -157454,7 +157454,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "चालू ऐक्सेसिबिलिटी सेटिंग्स: ऐसी कोई नहीं जिसे ऐप पहचान सके"
+            "value" : "चालू ऐक्सेसिबिलिटी सेटिंग: ऐसी कोई नहीं जिसे ऐप पहचान सके"
           }
         },
         "id" : {
@@ -158714,7 +158714,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "चालू ऐक्सेसिबिलिटी सेटिंग्स: %@"
+            "value" : "चालू ऐक्सेसिबिलिटी सेटिंग: %@"
           }
         },
         "id" : {
@@ -170030,7 +170030,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ouvrir les Réglages"
+            "value" : "Ouvrir Réglages"
           }
         },
         "hi" : {
@@ -170066,7 +170066,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ayarlar'ı aç"
+            "value" : "Ayarlar’ı aç"
           }
         }
       }
@@ -181232,7 +181232,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "कैलेंडर एक्सेस बंद है। सेटिंग्स में अनुमति दें।"
+            "value" : "कैलेंडर एक्सेस बंद है। सेटिंग में अनुमति दें।"
           }
         },
         "id" : {
@@ -184034,7 +184034,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "सहेज लिया गया। आपके संदेश और पेज नई सेटिंग्स का उपयोग करते हैं।"
+            "value" : "सहेज लिया गया। आपके संदेश और पेज नई सेटिंग का उपयोग करते हैं।"
           }
         },
         "id" : {
@@ -209366,7 +209366,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपका iPhone एक बार पूछता है। बाद में सेटिंग्स में बदल सकते हैं।"
+            "value" : "आपका iPhone एक बार पूछता है। बाद में सेटिंग में बदल सकते हैं।"
           }
         },
         "id" : {
@@ -209546,7 +209546,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "बुकिंग और क्लाइंट के अलर्ट पाने के लिए सेटिंग्स में चालू करें।"
+            "value" : "बुकिंग और क्लाइंट के अलर्ट पाने के लिए सेटिंग में चालू करें।"
           }
         },
         "id" : {
@@ -209726,7 +209726,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "सेटिंग्स खोलें"
+            "value" : "सेटिंग खोलें"
           }
         },
         "id" : {
@@ -230191,6 +230191,96 @@
         }
       }
     },
+    "photoPost.handle.add" : {
+      "comment" : "Post editor (D143n, D143o), addressed to the professional. Row and sheet title: write her social media @, so posts can show it. Short. tr, id, hi and ar say username, Instagram's and iOS's word there (LANG-31, docs/07 §4.11).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "إضافة اسم المستخدم"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dein @ hinzufügen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add your @"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Add your @"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Añadir tu @"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Agregar tu @"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Agregar tu @"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ajouter votre @"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "अपना यूज़रनेम जोड़ें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tambahkan nama pengguna"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aggiungi il tuo @"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Adicionar seu @"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Adicionar o seu @"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kullanıcı adı ekle"
+          }
+        }
+      }
+    },
     "photoPost.hide" : {
       "comment" : "Post editor (D143), addressed to the professional. Heading over None, Eyes, Face, Brush. Optional choice.",
       "extractionState" : "manual",
@@ -231001,6 +231091,96 @@
         }
       }
     },
+    "photoPost.name" : {
+      "comment" : "Post editor (D143n, D143o), addressed to the professional. Switch: her name (or her business's) on the post. \"Your\": the post shows a client's photo and the procedure's name, so a bare Name could be the client's. The words of account.field.name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "اسمك"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dein Name"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your name"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Your name"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tu nombre"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tu nombre"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tu nombre"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Votre nom"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आपका नाम"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nama kamu"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Il tuo nome"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Seu nome"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O seu nome"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Adınız"
+          }
+        }
+      }
+    },
     "photoPost.partial" : {
       "comment" : "Post editor (D143), addressed to the professional. Some of the photos could not be opened; the post shows the others.",
       "extractionState" : "manual",
@@ -231267,6 +231447,186 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Gönderi önizlemesi"
+          }
+        }
+      }
+    },
+    "photoPost.save" : {
+      "comment" : "Post editor (D143n, D143o), addressed to the professional. Button beside Share: puts the finished post in the iPhone's Photos app. One word.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "حفظ"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Speichern"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Save"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Guardar"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Guardar"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Guardar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Enregistrer"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "सहेजें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Simpan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Salva"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Salvar"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Guardar"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kaydet"
+          }
+        }
+      }
+    },
+    "photoPost.save.label" : {
+      "comment" : "Post editor (D143n, D143o), addressed to the professional. VoiceOver name of the Save button; contains its word. Photos is the name of the iPhone's app as iOS writes it in each language (glossary, LANG-16): hi तस्वीर.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "حفظ في الصور"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "In „Fotos“ speichern"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save to Photos"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Save to Photos"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Guardar en Fotos"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Guardar en Fotos"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Guardar en Fotos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Enregistrer dans Photos"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "तस्वीर में सहेजें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Simpan ke Foto"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Salva in Foto"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Salvar no app Fotos"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Guardar em Fotografias"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fotoğraflar’a kaydet"
           }
         }
       }
@@ -244172,7 +244532,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "सिंक नहीं हो रहा। सेटिंग्ज़ में iCloud में साइन इन करें और Bello Hub के लिए इसे चालू करें"
+            "value" : "सिंक नहीं हो रहा। सेटिंग में iCloud में साइन इन करें और Bello Hub के लिए इसे चालू करें"
           }
         },
         "id" : {
@@ -246998,91 +247358,91 @@
       }
     },
     "privacy.photos.subtitle" : {
-      "comment" : "Privacy: row subtitle.",
+      "comment" : "Privacy: row subtitle. A fact, not \"never\": a post she saves goes to Photos (D143n).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لا تُحفظ أبدًا في ألبوم الكاميرا"
+            "value" : "لا تُحفظ في ألبوم الكاميرا"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nie in deinen Aufnahmen gesichert"
+            "value" : "Nicht in deinen Aufnahmen gespeichert"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Never saved to your camera roll"
+            "value" : "Not saved to your camera roll"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Never saved to your camera roll"
+            "value" : "Not saved to your camera roll"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nunca se guardan en el carrete"
+            "value" : "No se guardan en el carrete"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nunca se guardan en el carrete"
+            "value" : "No se guardan en el carrete"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nunca se guardan en el carrete"
+            "value" : "No se guardan en el carrete"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Jamais enregistrées dans la pellicule"
+            "value" : "Pas enregistrées dans la pellicule"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "कभी कैमरा रोल में सहेजी नहीं जातीं"
+            "value" : "कैमरा रोल में नहीं सहेजी जातीं"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tidak pernah disimpan ke rol kamera"
+            "value" : "Tidak disimpan ke rol kamera"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mai salvate nel rullino"
+            "value" : "Non vengono salvate nel rullino"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nunca salvas no rolo da câmera"
+            "value" : "Não são salvas no rolo da câmera"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nunca guardadas no rolo da câmara"
+            "value" : "Não são guardadas no rolo da câmara"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Asla film rulonuza kaydedilmez"
+            "value" : "Film rulonuza kaydedilmez"
           }
         }
       }
@@ -256142,7 +256502,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "सभी सेटिंग्स"
+            "value" : "सभी सेटिंग"
           }
         },
         "id" : {
@@ -256232,7 +256592,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपकी प्रोफ़ाइल, आपका बुकिंग लिंक और वे सेटिंग्स जो आप सबसे ज़्यादा इस्तेमाल करते हैं।"
+            "value" : "आपकी प्रोफ़ाइल, आपका बुकिंग लिंक और वे सेटिंग जो आप सबसे ज़्यादा इस्तेमाल करते हैं।"
           }
         },
         "id" : {
@@ -303518,7 +303878,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Use no máximo 30 carateres."
+            "value" : "Use no máximo 30 caracteres."
           }
         },
         "tr" : {
@@ -303608,7 +303968,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Use pelo menos 3 carateres."
+            "value" : "Use pelo menos 3 caracteres."
           }
         },
         "tr" : {
@@ -306969,6 +307329,456 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "socialHandle.error.characters" : {
+      "comment" : "Account and the post editor (D143o). Validation under the @ field.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "أحرف وأرقام ونقاط وشرطات وشرطات سفلية فقط."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nur Buchstaben, Ziffern, Punkte, Binde- und Unterstriche."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use only letters, numbers, dots, hyphens and underscores."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Use only letters, numbers, dots, hyphens and underscores."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Usa solo letras, números, puntos, guiones y guiones bajos."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Usa solo letras, números, puntos, guiones y guiones bajos."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Usa solo letras, números, puntos, guiones y guiones bajos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lettres, chiffres, points, tirets et tirets bas uniquement."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "सिर्फ़ अक्षर, अंक, डॉट, हाइफ़न और अंडरस्कोर इस्तेमाल करें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gunakan huruf, angka, titik, tanda hubung, dan garis bawah saja."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Usa solo lettere, numeri, punti, trattini e trattini bassi."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Use só letras, números, pontos, hifens e sublinhados."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Use só letras, números, pontos, hífenes e sublinhados."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yalnızca harf, rakam, nokta, tire ve alt çizgi kullanın."
+          }
+        }
+      }
+    },
+    "socialHandle.error.tooLong" : {
+      "comment" : "Account and the post editor (D143o). Validation under the @ field (limit 30 characters).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "30 حرفًا كحد أقصى."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Höchstens 30 Zeichen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use at most 30 characters."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Use at most 30 characters."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Usa como máximo 30 caracteres."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Usa máximo 30 caracteres."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Usa máximo 30 caracteres."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "30 caractères au maximum."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "अधिकतम 30 अक्षर।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Maksimal 30 karakter."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Massimo 30 caratteri."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Use no máximo 30 caracteres."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Use no máximo 30 caracteres."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "En fazla 30 karakter."
+          }
+        }
+      }
+    },
+    "socialHandle.note" : {
+      "comment" : "Account and the post editor (D143o), addressed to the professional. Line under the @ field: where it shows and where it does not.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يظهر على منشوراتك، وليس على صفحة الحجز."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Erscheint in den Beiträgen, die du erstellst, nicht auf deiner Buchungsseite."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shown on the posts you create, not on your booking page."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Shown on the posts you create, not on your booking page."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Se muestra en las publicaciones que creas, no en tu página de reservas."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Se muestra en las publicaciones que creas, no en tu página de reservas."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Se muestra en las publicaciones que creas, no en tu página de reservas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Affiché sur les publications que vous créez, pas sur votre page de réservation."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आपकी बनाई पोस्ट पर दिखता है, आपके बुकिंग पेज पर नहीं।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tampil di postingan yang kamu buat, bukan di halaman pemesananmu."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Appare nei post che crei, non sulla tua pagina di prenotazione."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aparece nos posts que você cria, não na sua página de agendamento."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aparece nas publicações que cria, não na sua página de marcações."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Oluşturduğunuz gönderilerde görünür, randevu sayfanızda görünmez."
+          }
+        }
+      }
+    },
+    "socialHandle.prompt" : {
+      "comment" : "Account and the post editor (D143o). Placeholder of the @ field: optional, with the form it takes.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "اختياري، مثل ‎@name"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Optional, z. B. @name"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Optional, like @name"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Optional, like @name"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Opcional, como @nombre"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Opcional, como @nombre"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Opcional, como @nombre"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Facultatif, comme @nom"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "वैकल्पिक, जैसे @naam"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Opsional, seperti @nama"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Facoltativo, come @nome"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Opcional, como @nome"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Opcional, como @nome"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "İsteğe bağlı, örneğin @ad"
+          }
+        }
+      }
+    },
+    "socialHandle.title" : {
+      "comment" : "Account and the post editor (D143o), addressed to the professional. Label of the optional field for her name on social media, such as @studiomarina, and of its switch on a post. tr, id, hi and ar say username, and which: in Account a bare username would read as the Bello Hub sign-in (LANG-31).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "اسم المستخدم على منصات التواصل"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "@ auf Social Media"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Social media @"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Social media @"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "@ de redes sociales"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "@ de redes sociales"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "@ de redes sociales"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "@ sur les réseaux sociaux"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "सोशल मीडिया यूज़रनेम"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nama pengguna media sosial"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "@ dei social"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "@ das redes sociais"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "@ das redes sociais"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sosyal medya kullanıcı adı"
           }
         }
       }
@@ -315380,7 +316190,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "सेटिंग्स"
+            "value" : "सेटिंग"
           }
         },
         "id" : {
@@ -324787,6 +325597,276 @@
         }
       }
     },
+    "toast.photoPost.refused" : {
+      "comment" : "Post editor (D143n, D143o), addressed to the professional. Problem toast with the Settings button: the iPhone does not let the app add to Photos. The Settings app and the Photos app by their iOS names (glossary, LANG-16).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يلزم السماح بالوصول إلى «الصور» من الإعدادات لحفظ المنشور."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Erlaube in den Einstellungen den Zugriff auf „Fotos“, um den Beitrag zu speichern."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow access to Photos in Settings to save the post."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Allow access to Photos in Settings to save the post."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Permite el acceso a Fotos en Ajustes para guardar la publicación."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Permite el acceso a Fotos en Configuración para guardar la publicación."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Permite el acceso a Fotos en Configuración para guardar la publicación."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Autorisez l’accès à Photos dans Réglages pour enregistrer la publication."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "पोस्ट सहेजने के लिए सेटिंग में “तस्वीर” की अनुमति दें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Izinkan akses ke Foto di Pengaturan untuk menyimpan postingan."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Consenti l’accesso a Foto in Impostazioni per salvare il post."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Permita o acesso ao app Fotos nos Ajustes para salvar o post."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Permita o acesso a Fotografias nas Definições para guardar a publicação."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gönderiyi kaydetmek için Ayarlar’dan Fotoğraflar erişimine izin verin."
+          }
+        }
+      }
+    },
+    "toast.photoPost.saveFailed" : {
+      "comment" : "Post editor (D143n, D143o), addressed to the professional. Problem toast with Try again: the post could not be put in Photos. Nothing is lost.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تعذّر حفظ المنشور"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Beitrag konnte nicht gespeichert werden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't save the post"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Couldn't save the post"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No se ha podido guardar la publicación"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No se pudo guardar la publicación"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No se pudo guardar la publicación"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Impossible d’enregistrer la publication"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "पोस्ट सहेजी नहीं जा सकी"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Postingan tidak bisa disimpan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Impossibile salvare il post"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Não foi possível salvar o post"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Não foi possível guardar a publicação"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gönderi kaydedilemedi"
+          }
+        }
+      }
+    },
+    "toast.photoPost.saved" : {
+      "comment" : "Post editor (D143n, D143o), addressed to the professional. Toast: the post is in the iPhone's Photos app (its iOS name, glossary). Agrees with the post where the language has gender. Short.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تم الحفظ في الصور"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "In „Fotos“ gespeichert"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saved to Photos"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Saved to Photos"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Guardada en Fotos"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Guardada en Fotos"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Guardada en Fotos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Enregistrée dans Photos"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "“तस्वीर” में सहेजी गई"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tersimpan di Foto"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Salvato in Foto"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Salvo no app Fotos"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Guardada em Fotografias"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fotoğraflar’a kaydedildi"
+          }
+        }
+      }
+    },
     "toast.plan.active" : {
       "comment" : "Done toast after the paywall closes by itself: a plan bought or restored there is active.",
       "extractionState" : "manual",
@@ -333476,13 +334556,13 @@
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Abrir Ajustes"
+            "value" : "Abrir Configuración"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Abrir Ajustes"
+            "value" : "Abrir Configuración"
           }
         },
         "fr" : {
@@ -333494,7 +334574,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "सेटिंग्स खोलें"
+            "value" : "सेटिंग खोलें"
           }
         },
         "id" : {

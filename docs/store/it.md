@@ -39,7 +39,7 @@ UN LINK CHE PRENOTA MENTRE LAVORI
 UNA SCHEDA CHE RICORDA OGNI CLIENTE
 • Prima di iniziare: quello che hai annotato, come un'allergia, e l'ultimo appuntamento, in una sola schermata
 • Storico degli appuntamenti, note, abitudini e piani di trattamento
-• Foto prima e dopo salvate con l'appuntamento, mai nel rullino
+• Foto prima e dopo salvate con l'appuntamento, non nel rullino
 • Scheda sanitaria compilata prima dell'appuntamento, che arriva sigillata sul tuo iPhone
 • La scheda trattamento si può modificare per 24 ore; dopo, le modifiche si aggiungono come correzioni datate
 • Richiami in base all'intervallo di ogni servizio, e i clienti che non tornano da un po'

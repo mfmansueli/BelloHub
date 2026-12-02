@@ -116,6 +116,8 @@ States: empty - "No visits yet" with no action (`:21-27`) ✅ (Register visit si
 | Compare → pick two (`:71-92`, `:166-182`) | `PhotoCompareSheet` | yes | ✅ | |
 | Visit card header (`ClientPhotoVisitCard.swift`) | Visit details | yes | ✅ | |
 | Create post under a visit's before and after (PHOTOS-1) | `PhotoPostView` | yes | ✅ | D143j; not while comparing |
+| In the post: Save | the finished post in Photos, and a toast | yes | 🔧 D143n | add-only access; refused offers Settings, failed offers Try again |
+| In the post: Add your @ | sheet with the field, then the @ on the post | yes | 🔧 D143o | only without an @; the same field is in Account |
 | Create progress post under a treatment's sessions (`ClientPhotoSessionsCard.swift`) | `PhotoPostView` | yes | ✅ | up to four photos, one per session (`PhotoSessionRules`) |
 | Long press on a photo: Type | changes its kind in place | yes | ✅ | D143d; VoiceOver actions too; locked visits too |
 | Photo tile (`ClientPhotosSection.swift:130-161`, tap `:170-173`) | photo viewer (`Records/PhotoViewer/`), paging through the photos shown | yes | 🔧 cf18835d | Full screen with swipe and zoom, who can see it, the permission box and Share for any photo (D143m), for photos with or without a visit (CLI-09) |

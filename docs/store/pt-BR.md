@@ -39,7 +39,7 @@ UM LINK QUE AGENDA ENQUANTO VOCÊ ATENDE
 UMA FICHA QUE LEMBRA DE CADA CLIENTE
 • Antes de começar: o que você anotou, como uma alergia, e o último atendimento, numa tela só
 • Histórico de atendimentos, anotações, hábitos e planos de tratamento
-• Fotos de antes e depois guardadas com o atendimento, nunca na sua galeria
+• Fotos de antes e depois guardadas com o atendimento, não na sua galeria
 • Ficha de saúde preenchida antes do atendimento, que chega selada no seu iPhone
 • O registro do atendimento pode ser editado por 24 horas; depois disso, as mudanças entram como correções com data
 • Retornos pelo intervalo de cada serviço, e a lista de quem não voltou

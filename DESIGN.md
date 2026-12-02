@@ -690,7 +690,7 @@ card. Identifiers `home.pageOffline`, `home.pageOffline.button`.
 | Visit details (pushed, `RecordRoute.visit`; sheets: Use as base, Visit day) | `Screens/Records/Visit/` (`VisitDetailHeader`, `VisitPhotosCard`, `VisitFieldsCard`, `VisitLinksCard`, `ReuseVisitSheet`, `VisitDaySheet`) | `VisitDetailViewModel` (+ corrections, visit day; `RecordCurrentValues`, `VisitReuse`, `RecordTrailBuilder` pure) | `visitDetail.*`, `reuseVisit.*`, `visitDay.*` |
 | Organize photos (sheet, `RecordSheet.organizePhotos`) | `Screens/Records/Organize/` | `OrganizePhotosViewModel` | `organizePhotos.*` |
 | Compare photos (sheet) | `Screens/Records/Components/PhotoCompareSheet` | none | `photoCompare.*` |
-| Post editor (`fullScreenCover`, `PhotoPostView(request:)`, POST-1, D143j-l) | `Screens/Shared/PhotoPost/` (`PhotoPostPreview`, `PostTemplateStrip`, `PhotoPostBrushBar`, `PhotoPostShareBar`; the picture itself in `Canvas/`) | `PhotoPostViewModel` (pure: `PostLayout`, `PostPhotoRules`, `PostPhotoPlacement`, `FaceHidingRules`) | `photoPost`, `photoPost.<loading, error, retryButton, empty, partial>`, `photoPost.preview.<n>`, `photoPost.templates`, `photoPost.template.<id>`, `photoPost.format`, `photoPost.hide[.searching, .notFound, .someNotFound]`, `photoPost.brush.<hint, undo, clear>`, `photoPost.mark`, `photoPost.permission`, `photoPost.shareButton`, `photoPost.closeButton` |
+| Post editor (`fullScreenCover`, `PhotoPostView(request:)`, POST-1, D143j-l) | `Screens/Shared/PhotoPost/` (`PhotoPostPreview`, `PostTemplateStrip`, `PhotoPostBrushBar`, `PhotoPostSignatureCard`, `PhotoPostHandleSheet`, `PhotoPostShareBar`; the picture itself in `Canvas/`) | `PhotoPostViewModel` (pure: `PostLayout`, `PostPhotoRules`, `PostPhotoPlacement`, `FaceHidingRules`) | `photoPost`, `photoPost.<loading, error, retryButton, empty, partial>`, `photoPost.preview.<n>`, `photoPost.templates`, `photoPost.template.<id>`, `photoPost.format`, `photoPost.hide[.searching, .notFound, .someNotFound]`, `photoPost.brush.<hint, undo, clear>`, `photoPost.name`, `photoPost.handle[.addButton, .field, .saveButton, .cancelButton, .error]`, `photoPost.mark`, `photoPost.permission`, `photoPost.shareButton`, `photoPost.saveButton`, `photoPost.closeButton` |
 | Respostas salvas (More, Clients; D130) | `Screens/Personalization/PersonalizationView` → `SavedAnswersContentView` (index) and `SavedAnswerListView` (one list), `SavedAnswerEditSheet` | `SavedAnswersViewModel` (`SavedAnswerGroups`, `AnswerUsage`, `FieldAnswerRules` pure) | `savedAnswers.*`, `personalization.option.<name>`, `personalization.archiveAction.<name>`, `personalization.deleteAction.<name>`, `personalization.restore.<name>`, `personalization.addButton`, `personalization.renameField`, `personalization.renameSaveButton` |
 | Add option (sheet from "+ Add") | `Screens/Shared/Options/OptionAddSheet`, `AddOptionChip` | none (`OptionNameRules` pure) | `optionAdd.*` |
 | 4.2 NewClient (sheet) | `Clients/Form/NewClientView` | `ClientFormViewModel` | `clientForm.*` (inline "already saved" notice, D42 counter) |
@@ -718,7 +718,7 @@ card. Identifiers `home.pageOffline`, `home.pageOffline.button`.
 | 4.7 RecordHistory (pushed, `RecordRoute.history`), 4.9 Incident and 4.10 ExportRecord (sheets, `RecordSheet`) | `Screens/Records/` | history, incident and export view models | `recordHistory.*`, `incident.*`, `exportRecord.*` |
 | 4.11 Answer review (pushed, `RecordRoute.formResponse`, FORMS-C, D133) + Update field sheet (KIT-1 `ChangeConfirmSheet`) | `Screens/Forms/Review/` (`Cards/FormResultCard`, `FormComparisonCard`, `FormAnswersCard`, `Sheets/FormFieldUpdateSheet`) | `FormResponseReviewViewModel`, `FormReviewContent` (pure), `FormReviewRules` (Models) | `formReview.*` |
 | 7.5 AISettings | `Screens/AISettings/` | one screen | `aiSettings.*` (no More row in v1, D83; DEBUG `-uiRoute aiSettings`) |
-| 7.1 Account (+ Delete account sheet) | `Screens/Account/` | `AccountViewModel` (the sheet runs on it; `AccountDeletionFlow`, `AccountRules` pure) | `account.*` (`account.signOutButton`, `account.languageRegionRow`, `account.nameField`) |
+| 7.1 Account (+ Delete account sheet) | `Screens/Account/` | `AccountViewModel` (the sheet runs on it; `AccountDeletionFlow`, `AccountRules` pure) | `account.*` (`account.signOutButton`, `account.languageRegionRow`, `account.nameField`, `account.socialHandleField`) |
 | 7.2 LanguageRegion | `Screens/LanguageRegion/` (`RegionSection`, `BusinessLanguageSection`, `PageLanguagesSection`, `CurrencySection`, `TimeZoneSection`, `WeekClockCard`; choice rows push lists, D108) | `LanguageRegionViewModel` (`LanguageRegionRules`, `LanguageRegionDraft`) | `languageRegion.*` |
 | 7.3 Plan, and the paywall (same screen in `PaywallSheet`, D42) | `Screens/Plan/` (`PlanHero`, `PlanPeriodChoice`, `PlanPeriodTile`, `PlanLegalSection`; the Legal notice sheet is `Screens/Shared/Legal/LegalNoticeSheet`) | `PlanViewModel` (`PlanPresentation`, `PlanAllowance`, `PlanLayout`) over `SubscriptionService` (plan verified on the iPhone, D59) | `plan.*` (`plan.status`, `plan.registrations`, `plan.features`, `plan.choice.monthly`, `plan.choice.yearly`, `plan.loading`, `plan.buyButton`, `plan.manageButton`, `plan.legal.renewal` (the billing paragraph), `plan.legal.termsButton`, `plan.legal.privacyButton`, `plan.restoreButton`), `paywall.*` |
 | 7.4 NotificationSettings | `Screens/NotificationSettings/` | `NotificationSettingsViewModel` | `notificationSettings.*` |
@@ -1613,7 +1613,7 @@ Built from the approved clients prototype (`design/prototype/clientes-2026-11`, 
   locked visit too: the kind is the photo's metadata, as its visibility, and neither is a correction in the history.
   "Create post" opens `PhotoPostView` (`belloFullScreenCover`) with the request `PhotoPostRequestRules` makes; nothing
   here asks about the image permission (D143l). Lock footnote: "Only you see each photo until
-  you choose to share it. It never goes to the camera roll."
+  you choose to share it. It isn't saved to the camera roll."
 - **Information:** "What to remember" as one list card (each row its value or Add / Fill in), the lock footnote, then
   Details, Next booking, Treatment plans, Habits.
 - **Documents:** Forms and answers (links, health forms with To see / Signed, answers with To review, "+ Send form",
@@ -2142,7 +2142,7 @@ One screen, native skeleton, the brand on top. From top to bottom:
 ### Post editor (POST-1, D143j-l, 2026-12-02, `design/prototype/camera-2026-12`)
 
 A full-screen cover with the close button and the title "Post". From top to bottom: the post, the templates, the format,
-Hide face, the Bello Hub mark switch, the permission box. Share is pinned at the foot. The page scrolls at every text
+Hide face, the signature card, the permission box. Share and Save are pinned at the foot. The page scrolls at every text
 size, so nothing is cut. The editor follows light and dark; the post never does.
 
 - **The post** is one view, `PostCanvasView`, drawn at its real size (1080 px wide). The preview scales it down and the
@@ -2169,7 +2169,15 @@ size, so nothing is cut. The editor follows light and dark; the post never does.
   `PhotoPermissionRow` (`Screens/Shared/PhotoPermission`) is that box with the permission sentence, the one the post
   editor and the photo viewer both show. Ticked once and remembered for both (`DefaultsKey.photoPostPermission`, gone
   with the account). It never blocks Share.
-- **Share** (`PostShareSheet`, the system sheet without Save Image: a client's photo never goes to the camera roll)
+- **Signature** (`PhotoPostSignatureCard`, D143o): one card with the Bello Hub mark switch. With an @ in her profile, a
+  switch for her name and one for her @, above it; the post carries either, both (two
+  lines, the same size) or neither. Without an @, "Add your @" ends the card and opens `PhotoPostHandleSheet` with
+  Account's own field (`SocialHandleField`). An @ never breaks and reads left to right in every language.
+- **Save and Share** (`PhotoPostShareBar`): Share is the primary button, Save the secondary beside it, stacked under it
+  when both do not fit (`FittingRow`). Save puts the finished pictures in Photos (D143n): a spinner in the button, then
+  a toast ("Saved to Photos"; a refusal with Settings; a failure with Try again; every one spoken to VoiceOver). Only
+  the finished post goes there, never a photo of the record.
+- **Share** (`PostShareSheet`, the system sheet without Save Image: Save beside it is the one way to Photos)
   draws each picture only when the place she chose asks for it, from the photos and not from the preview, so a
   stroke just drawn or a search still running is always in the picture. In memory, a JPEG with no metadata.
 - **States**: skeletons; "No photos to post"; "Couldn't open the photos. Try again." with the button; a level-1 line when only

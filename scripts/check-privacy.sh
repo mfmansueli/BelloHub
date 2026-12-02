@@ -38,10 +38,17 @@ hits="$(grep -rEn '^[[:space:]]*import[[:space:]]+(FirebaseAnalytics|FirebaseCra
     "$APP" --include='*.swift' || true)"
 [[ -z "$hits" ]] || fail "analytics or crash SDK imported" "$hits"
 
-# 4b. Photos never reach the camera roll: no photo-library write API in the app (comments may name it).
-hits="$(grep -rEn 'PHPhotoLibrary|UIImageWriteToSavedPhotosAlbum|PHAssetChangeRequest' "$APP" --include='*.swift' \
-    | grep -vE '^[^:]+:[0-9]+:[[:space:]]*(//|\*|/\*)' || true)"
-[[ -z "$hits" ]] || fail "photo library write API used (photos stay in the vault, never the camera roll)" "$hits"
+# 4b. A photo of the vault never reaches Photos: no photo-library API in the app (comments may name it) but in the one
+#     file that saves a finished post when she taps Save (D143n), and there only with add-only access.
+LIBRARY="$APP/Managers/PhotoPost/PhotoLibraryManager.swift"
+hits="$(grep -rEn 'PHPhotoLibrary|UIImageWriteToSavedPhotosAlbum|PHAsset|^[[:space:]]*import[[:space:]]+Photos$' "$APP" --include='*.swift' \
+    | grep -vE '^[^:]+:[0-9]+:[[:space:]]*(//|\*|/\*)' | grep -v "^$LIBRARY:" || true)"
+[[ -z "$hits" ]] || fail "photo library API used outside PhotoLibraryManager (photos stay in the vault)" "$hits"
+hits="$(grep -En '\.readWrite|fetchAssets|PHAssetChangeRequest|authorizationStatus\(\)|requestAuthorization *\{' "$LIBRARY" || true)"
+[[ -z "$hits" ]] || fail "PhotoLibraryManager may only add to Photos" "$hits"
+hits="$(grep -rEln '(: any|=|:) PhotoLibrarySaving|PhotoLibraryManager\(|\.library\.save\(' "$APP" --include='*.swift' \
+    | grep -vE "$APP/(Managers|Screens/Shared)/PhotoPost/" || true)"
+[[ -z "$hits" ]] || fail "Photos is for the post editor only (D143n)" "$hits"
 
 # 5. Web: no browser storage in the pages that can hold a health answer (when web/ exists).
 if [[ -d "$ROOT/web/src/routes" ]]; then

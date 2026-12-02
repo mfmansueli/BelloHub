@@ -39,7 +39,7 @@ EIN BUCHUNGSLINK, DER FÜR DICH ARBEITET
 EINE AKTE, DIE SICH AN JEDE PERSON ERINNERT
 • Vor dem Start: was du notiert hast, etwa eine Allergie, und der letzte Termin, auf einem Bildschirm
 • Terminverlauf, Notizen, Gewohnheiten und Behandlungspläne
-• Vorher-nachher-Fotos beim Termin gespeichert, nie in deinen Aufnahmen
+• Vorher-nachher-Fotos beim Termin gespeichert, nicht in deinen Aufnahmen
 • Gesundheitsfragebogen vor dem Termin ausgefüllt, versiegelt auf deinem iPhone
 • Ein Eintrag lässt sich 24 Stunden lang bearbeiten; danach kommen Änderungen als datierte Korrekturen dazu
 • Nachfassen nach dem Intervall jeder Leistung, und wer länger nicht da war
