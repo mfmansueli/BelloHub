@@ -23,13 +23,15 @@ extension PrototypeShotsUITests {
             screen.shot("FT-03", Self.capture)
             screen.tap(Self.capture)
             screen.shot("FT-04", "treatmentFlow.camera.reviewScreen")
+            screen.peek("FT-23", "treatmentFlow.camera.reviewKind")
+            screen.peek("FT-24", "treatmentFlow.camera.visibilityPicker")
+            screen.strayed()
             screen.scrolled("FT-05")
             screen.tap("treatmentFlow.camera.saveButton")
             screen.waits("treatmentFlow.form")
             screen.tap(Self.take)
             screen.shot("FT-06", "treatmentFlow.camera.matched", timeout: 15)
-            screen.tap("treatmentFlow.camera.kindPicker")
-            screen.shot("FT-07", "treatmentFlow.camera.kind.progress")
+            screen.peek("FT-07", "treatmentFlow.camera.kindPicker")
         }
         walkVisit(["-uiCameraState", "tip"]) { screen in
             screen.app.takeScriptedVisitPhoto()
@@ -67,6 +69,9 @@ extension PrototypeShotsUITests {
                 chooseTemplate(screen, template)
                 screen.shot(code, "photoPost.template.\(template)")
             }
+            screen.segment("photoPost.format", 2)
+            screen.swipeDown()
+            screen.shot("FT-25", "photoPost.shareButton")
         }
         walk(post(photos: 2, faces: "found")) { screen in
             guard screen.waits("photoPost.shareButton", timeout: 30) else { return }

@@ -11,6 +11,13 @@ extension PrototypeShotsUITests {
         walk(Self.home) { screen in
             screen.tab(1)
             screen.shot("CL-01", prefix: "clients.row.")
+            screen.tap("clients.filter.dueToReturn")
+            screen.shot("CL-25", "clients.filter.dueToReturn")
+            screen.tap("clients.filter.cancelsOften")
+            screen.shot("CL-26", "clients.filter.cancelsOften")
+            screen.tap("clients.filter.all")
+            screen.waits("clients.list")
+            screen.strayed()
             let row = screen.app.clientRows.firstMatch
             if row.isHittable { row.swipeLeft() }
             screen.strayed()
@@ -61,6 +68,10 @@ extension PrototypeShotsUITests {
         walk(Self.home) { screen in
             openEdit(screen)
             screen.shot("CL-11", "clientEdit.nameField")
+            screen.peek("CL-27", "clientEdit.birthdayDay")
+            screen.peek("CL-28", "clientEdit.birthdayYear")
+            screen.peek("CL-29", "clientEdit.birthdayMonth")
+            screen.strayed()
             screen.tap("clientEdit.stopBookingToggle")
             screen.shot("CL-12", bringing: "clientEdit.stopReasonField")
         }
@@ -87,6 +98,8 @@ extension PrototypeShotsUITests {
             )).firstMatch
             screen.tap(beatriz, named: "Beatriz")
             screen.shot("CL-17", "clientMerge.conflicts")
+            screen.tap("clientMerge.conflicts.mergeButton")
+            screen.shot("CL-30", screen.app.navigationBars.firstMatch, named: "after the merge")
         }
     }
 
@@ -96,6 +109,8 @@ extension PrototypeShotsUITests {
             screen.shot("CL-18", "importClients.sources.intro")
             screen.tap("importClients.source.spreadsheet")
             screen.shot("CL-19", "importClients.mapping.file")
+            screen.peek("CL-31", "importClients.mapping.phonePicker")
+            screen.strayed()
             screen.tap("importClients.mapping.continueButton")
             screen.shot("CL-20", "importClients.choose.title")
             screen.tap("importClients.importButton")
