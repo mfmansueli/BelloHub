@@ -19,7 +19,9 @@ struct PostCanvasSnapshotTests {
     private static let cells: [SnapshotConfiguration] = localizations.flatMap { localization in
         [DynamicTypeSize.large, .accessibility3].flatMap { size in
             [SnapshotConfiguration.Theme.light, .dark].map { theme in
-                SnapshotConfiguration(localization: localization, theme: theme, typeSize: size, screenWidth: PostFormat.feed.size.width)
+                SnapshotConfiguration(
+                    localization: localization, theme: theme, typeSize: size, screenWidth: PostFormat.feed.size.width
+                )
             }
         }
     }
