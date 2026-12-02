@@ -4,6 +4,7 @@
 //
 
 @testable import BelloHub
+import Foundation
 import Testing
 
 @Suite("PostTemplate")
