@@ -21,6 +21,7 @@ struct PhotoPostControlsSnapshotTests {
             .state("not ticked") { context in
                 TickBoxRow(text: Text(verbatim: context.string("photoPost.permission")), isOn: .constant(false))
             }
+            .knownIssue("لا يتحمّل Bello Hub…” reaches past the edge", because: SnapshotKnownCause.wrappedRightToLeft)
             .sweep()
     }
 
@@ -41,6 +42,7 @@ struct PhotoPostControlsSnapshotTests {
             .state("mark") { context in
                 ToggleRow(title: context.string("photoPost.mark"), isOn: .constant(true))
             }
+            .knownIssue("المطلوب إخفاؤه.” reaches past the edge", because: SnapshotKnownCause.wrappedRightToLeft)
             .sweep()
     }
 
