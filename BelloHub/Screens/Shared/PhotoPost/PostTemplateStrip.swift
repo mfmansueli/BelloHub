@@ -26,11 +26,12 @@ struct PostTemplateStrip: View {
                         .id(template)
                     }
                 }
-                .padding(.horizontal, Spacing.gutter)
             }
+            // A margin and not padding: the jump to the chosen one counts it, so its ring never touches the edge.
+            .contentMargins(.horizontal, Spacing.gutter, for: .scrollContent)
             // Edge to edge, so the row leaves the screen at its sides and not at the gutter.
             .padding(.horizontal, -Spacing.gutter)
-            .onChange(of: selected) { _, template in proxy.scrollTo(template) }
+            .onChange(of: selected) { _, template in proxy.scrollTo(template, anchor: .center) }
         }
         .accessibilityElement(children: .contain)
         .accessibilityLabel(Text("photoPost.template"))

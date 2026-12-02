@@ -15,7 +15,7 @@ struct PhotoPostBrushBar: View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
             StatusLine(text: Text("photoPost.brush.hint"))
                 .accessibilityIdentifier("photoPost.brush.hint")
-            FittingRow {
+            FittingRow(spacing: Spacing.lg) {
                 Button(action: undo) { Text("photoPost.brush.undo") }
                     .accessibilityIdentifier("photoPost.brush.undo")
                 Button(action: clear) { Text("photoPost.brush.clear") }
