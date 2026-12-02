@@ -81,6 +81,7 @@ extension ClientCheckin: VaultStorable {
 
 extension Photo: VaultStorable {
     static var kind: VaultKind { .photo }
+    static var sensitiveKeys: Set<String> { ["captureSettings"] }
 
     var index: VaultIndex {
         VaultIndex(ownerID: clientID, secondaryID: recordID, dateA: takenAt, statusRaw: kind.rawValue)

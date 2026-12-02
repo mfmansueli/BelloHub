@@ -182,7 +182,8 @@ struct VaultEncryptionTests {
         #expect(ClientCheckin.sensitiveKeys == ["feeling", "note"])
         #expect(HealthForm.sensitiveKeys == ["answers", "minorName"])
         #expect(ConsentRecord.sensitiveKeys == ["label", "note", "document"])
-        #expect(Photo.sensitiveKeys.isEmpty, "photo bytes are sealed separately, not as JSON keys")
+        // The photo's bytes are sealed separately, not as JSON keys.
+        #expect(Photo.sensitiveKeys == ["captureSettings"])
         #expect(SavedOption.sensitiveKeys == ["name"])
     }
 

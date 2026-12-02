@@ -245,7 +245,7 @@ Icons grow with the text: `.iconFont(_:weight:)` instead of `.font(.system(size:
 or column around one (`IconMetrics`: the text style closest to the icon's size, up to AX3; above AX3 the words keep
 growing and the glyph stops, so it still fits a 44 pt button). The SwiftLint rules `loose_font_size` (Screens,
 Components, Styles) and `loose_custom_font` (Screens) keep fixed sizes and loose fonts out. An icon-only control whose
-glyph stops at AX3 adds `.accessibilityShowsLargeContentViewer()` (the sheet close button and the camera's flash do);
+glyph stops at AX3 adds `.accessibilityShowsLargeContentViewer()` (the sheet close button and the camera's controls do);
 `InsightTile`, whose numeral stops at AX2, shows the whole tile in the Large Content Viewer. An icon that sits in a line
 of text inside one accessibility element (the plus of `AddRowLabel`, the icon of `FooterNote`, a timeline row's icon)
 takes the text's `Typography` font instead and grows with the words at every size (w5-axf2; a row of words is never
@@ -287,7 +287,7 @@ One motion layer (D20), in `DesignSystem/Motion/` and `Tokens/Motion.swift`; no 
     shows the drawn check at once. The brief `.confirmationSeal` is gone (TS-06): its moments are toasts or
     announcements now (docs/plans/toasts.md 1.16).
   - **Camera:** `.captureFlash` (20 % white, 0.12 s, medium impact; none with Reduce Motion), the framing reference and
-    its controls fade with their switch (`ease(0.28)`), the before/after handle settles on an end or the middle.
+    its slider fade with their button (`ease(0.28)`), the before/after handle settles on an end or the middle.
   - **Toasts (`ToastMotion`, pure, tested; w5-toast1):** the pill drops 8 pt as it fades in (`ease(0.28)`) and leaves
     with a 0.2 s fade, so a new toast taking its place never crosses it. The disc grows from 50 % (`soft` overshoot for
     done and sent) after 0.05 s; then the check draws (0.3 s from 0.2 s), the plane slides 6 pt in the reading
@@ -1404,14 +1404,7 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
 - **6.2 Service editor**: "Extra time (optional)" is a native `DisclosureGroup` (`serviceEditor.timingDisclosure`),
   closed unless the service has prep, clean-up or processing; under the card, the owner's example ("a 75-minute
   color with 30 minutes of processing lets you fit a 20-minute bangs trim inside it").
-- **5.8 Camera, framing reference**: when the client has an earlier photo, it lies over the preview (default 35 %)
-  with thin `ivory` rule-of-thirds lines (`FramingGuides`, decorative, VoiceOver-hidden; over a live picture no fixed
-  contrast can be measured, which is why they only help and never carry meaning). The native switch "Show previous
-  photo" (`treatmentFlow.camera.referenceToggle`) and, while it is on, "How visible" with a slider 15 to 60 %
-  (`treatmentFlow.camera.referenceOpacity`, value spoken as a percentage) sit in the pinned bar above "Take photo", so
-  they are on screen without scrolling on every iPhone (on a 6.1-inch screen the 3:4 preview fills the view and a card
-  under it was hidden behind the bar); at large text the controls grow and the frame gets smaller, never covered. The two-line guide stays
-  under the preview while the reference shows. The old "Ghost" bar button is gone. Evaluation:
+- **5.8 Camera, framing reference**: see "5.8 Camera" below (D143). Evaluation of the framing reference:
   `docs/agent-notes/photo-framing.md`.
 - No new tokens and no new text/background pairs (every pair above is an existing measured one).
 
@@ -1432,11 +1425,33 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
   `FittingGrid`, which stack when a label does not fit whole; wrapping between words is fine. The old rule (stack
   only at accessibility sizes) cut "New appointment" on Home at a large size.
 - **Chips** keep a one-line label on one line (`FlowLayout` places them at their natural size; "12 hr" wrapped before).
-- **5.8 Camera** (`CameraFrameLayout`, D140a): "Take photo" (Save / Retake on the review) is pinned at the bottom;
-  the controls above it (the reference switch and slider, the flash, then the guide and the "only saved in Bello"
-  note) take the height their words need, up to half the screen, and scroll on their own past it; the 3:4 frame takes the rest and is never under a control, at every size from SE to Pro Max (at AX5 in German the
-  old pinned bar squeezed the capture button into one cut line, and at AX3 the review's "Who can see this photo?" sat
-  behind Save). The booking link's accessibility label is the card title plus the address.
+- **5.8 Camera** (D143, replaces D140a): dark in both appearances, portrait, `Screens/Treatment/Steps/Camera`.
+  - **Picture:** 3:4, the full width of every iPhone, right under the bar; it never shrinks, whatever the text size
+    (`CameraLayoutRules`, tested per iPhone). Over it: thin thirds lines (`FramingGuides`), the level line (132 x 2 pt
+    with a dark edge; `label` while it leans, `yellow` when straight, gone past 20 degrees, `LevelRules`), one notice on
+    the top corner and the controls along the bottom. Nothing covers its middle.
+  - **Bar:** Close, the kind as a native menu in the title's place (Before, After, Progress; the app chooses,
+    `PhotoKindRules`; a capsule that grows to AX1), the flash (`GlassIconButton`: slashed bolt off, light disc
+    and "selected" on).
+  - **Along the bottom of the picture:** the previous photo on or off (`GlassIconButton`), its strength while it is on
+    (`OverlaySlider`, 15 to 60 %, starts at 35 %), and 2x on the iPhones with a sharp 2x. A tip says once how to line up
+    (TipKit, `AlignmentTip`).
+  - **Notice** (`CameraNotices`, one at a time): a failed shot, too little light (only while it lasts, `LowLightRules`),
+    "Same light and zoom as the before photo", or "Previous photo: Nov 2".
+  - **Under it:** the privacy line when there is room (not on the SE nor at accessibility sizes, where the review shows
+    it), then the last photo of this visit, the shutter (`ShutterButton`, 80 pt) and Gallery. The volume buttons take the
+    photo too. The shot waits for a steady hand, 0.8 s at most (`SteadyRules`).
+  - **After like its Before:** an After is taken with the exposure, white balance, zoom and flash of the visit's Before
+    (`CaptureMatchRules`); they are sealed in the vault with the photo (docs/05-DATA-MODEL.md).
+  - **Review:** the picture (it gives way, down to half, so the choices stay in view), "Before photo" with Change (`MenuRow`), who can see it, Retake and Save pinned under them.
+  - **Text size:** the icon controls keep their size and show their name large on a long press; the words grow.
+  - **VoiceOver:** kind, picture, previous photo, intensity, 2x, shutter, last photo, Gallery; straight or tilted, and low
+    light starting or ending, are said once when they change.
+  - **Colors** (`CameraPalette`, measured on a white picture in `CameraPaletteContrastTests`): `surround` black, `label`
+    #F5F5F4, `note` #ABABA8 (#D2D2CF with Increase Contrast), `control` #1C1C1C 74 % (92 %), `controlOn` #F5F5F4 with
+    `onControlOn` #141414, `warning` #302400 84 % (95 %) with `yellow` #FFD60A words, solid black with Reduce
+    Transparency. The wash is drawn over the glass, so the worst point does not depend on what the glass makes of it.
+- **Home, booking link:** its accessibility label is the card title plus the address.
 - The client terms in the plural are tab titles, so they are short: generic plurals in pt, es, it, fr ("convidados",
   "alunos"), "Kundschaft", "Patienten" and "Schüler" in German; profession names are fields, not gendered job titles
   ("Kosmetik", "Cabelo", "Acconciatura", "Coiffure").

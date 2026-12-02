@@ -13,4 +13,7 @@ struct Photo: Identifiable, Hashable, Codable, Sendable {
     var takenAt: Date
     var kind: PhotoKind
     var visibility: PhotoVisibility
+    /// The light and zoom it was taken with, so the After can match it (D143f). Sealed in the vault. Nil for a photo
+    /// from the library and for every photo taken before this existed.
+    var captureSettings: CaptureSettings?
 }

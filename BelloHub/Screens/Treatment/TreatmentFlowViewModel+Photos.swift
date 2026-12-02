@@ -20,18 +20,24 @@ extension TreatmentFlowViewModel {
         return (photos.first { $0.id == found.before?.id }, photos.first { $0.id == found.after?.id })
     }
 
-    /// The kind the camera or the library proposes next: before, then after, then progress.
+    /// The kind the camera or the library proposes next (`PhotoKindRules`).
     var nextPhotoKind: PhotoKind {
-        if pair.before == nil { return .before }
-        if pair.after == nil { return .after }
-        return .progress
+        PhotoKindRules.suggested(
+            existing: photos.map(\.photo.kind), hasSessionPlan: PhotoKindRules.hasSessionPlan(planChoices.map(\.plan))
+        )
+    }
+
+    /// The light and zoom a new photo of `kind` copies; nil when it is taken with automatic light.
+    func matchingSettings(for kind: PhotoKind) -> CaptureSettings? {
+        CaptureMatchRules.settings(for: kind, thisVisit: photos.map(\.photo))
     }
 
     /// Prepares and saves one photo. Returns whether it worked; on failure `failure` is `.photo` (or `.save` when the
     /// draft could not be stored) and no photo was saved.
     @discardableResult
     func addPhoto(
-        _ source: Data, kind: PhotoKind, visibility: PhotoVisibility = .professionalOnly
+        _ source: Data, kind: PhotoKind, visibility: PhotoVisibility = .professionalOnly,
+        captureSettings: CaptureSettings? = nil
     ) async -> Bool {
         guard let repository else { return false }
         isProcessingPhoto = true
@@ -42,7 +48,8 @@ extension TreatmentFlowViewModel {
             guard await ensureStored() else { return false }
             let photo = Photo(
                 id: makeID(), clientID: clientID, recordID: recordID, takenAt: now(), kind: kind,
-                visibility: PhotoConsentRules.visibility(requested: visibility, hasConsent: hasPhotoConsent)
+                visibility: PhotoConsentRules.visibility(requested: visibility, hasConsent: hasPhotoConsent),
+                captureSettings: captureSettings
             )
             try await repository.save(photo, data: data)
             photos.append(FlowPhoto(photo: photo, data: data))
