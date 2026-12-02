@@ -71,6 +71,7 @@ final class PrototypeShotsUITests: XCTestCase {
         walkAppointmentChanges()
         walkMissedAppointment()
         walkLinkAppointment()
+        walkCalendarVisit()
         finish("AD")
     }
 
@@ -89,6 +90,7 @@ final class PrototypeShotsUITests: XCTestCase {
         walkVisitDetail()
         walkCorrection()
         walkHealth()
+        walkOtherClients()
         finish("FC")
     }
 
@@ -123,8 +125,12 @@ final class PrototypeShotsUITests: XCTestCase {
         finish("AL")
     }
 
-    func testMoreBusiness() {
+    func testMoreBookingPage() {
         walkBookingPage()
+        finish("MA-booking")
+    }
+
+    func testMoreBusiness() {
         walkShareLink()
         walkWorkplaceAndPolicies()
         walkServices()

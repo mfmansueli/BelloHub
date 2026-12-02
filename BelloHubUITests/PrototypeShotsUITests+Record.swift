@@ -73,6 +73,14 @@ extension PrototypeShotsUITests {
             screen.shot("FC-13", "photoCompare.done")
             screen.segment("photoCompare.mode", 1)
             screen.shot("FC-50", "photoCompare.done")
+            screen.strayed()
+            let slider = screen.app.sliders["recordHistory.compare.slider"]
+            guard slider.waitToExist(timeout: 4) else { return screen.miss("FC-68: no slider") }
+            slider.adjust(toNormalizedSliderPosition: 0)
+            screen.shot("FC-68", "photoCompare.done")
+            screen.strayed()
+            slider.adjust(toNormalizedSliderPosition: 1)
+            screen.shot("FC-69", "photoCompare.done")
         }
     }
 
