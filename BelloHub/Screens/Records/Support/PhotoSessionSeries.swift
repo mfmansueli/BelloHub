@@ -19,6 +19,8 @@ struct PhotoSessionSeries: Identifiable, Equatable, Sendable {
     let newestVisitID: UUID
     /// Oldest first, at least two.
     let photos: [Photo]
+    /// Which session each photo is, counting every recorded one, by photo id (see `PhotoPostRequest`).
+    var sessionNumbers: [UUID: Int] = [:]
 
     var id: UUID { newestVisitID }
 }

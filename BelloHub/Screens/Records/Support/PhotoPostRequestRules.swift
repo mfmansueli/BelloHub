@@ -20,6 +20,9 @@ enum PhotoPostRequestRules {
     }
 
     static func request(for series: PhotoSessionSeries) -> PhotoPostRequest {
-        PhotoPostRequest(clientID: series.clientID, procedure: series.procedure, photos: series.photos)
+        PhotoPostRequest(
+            clientID: series.clientID, procedure: series.procedure, photos: series.photos,
+            sessionNumbers: series.sessionNumbers
+        )
     }
 }

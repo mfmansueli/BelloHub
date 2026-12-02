@@ -51,13 +51,23 @@ enum PhotoSessionRules {
         let withPhotos = ordered.filter { !$0.photos.isEmpty }
         guard withPhotos.count > 1, let newest = withPhotos.last else { return nil }
         let indices = picked(maxPhotos, of: withPhotos.count)
-        let photos = indices.compactMap { index in
+        let chosen = indices.compactMap { index in
             photo(of: withPhotos[index], isFirst: index == 0, isLast: index == withPhotos.count - 1)
+                .map { (photo: $0, visitID: withPhotos[index].id) }
         }
+        // Numbered among every recorded session, also the ones with no photo.
+        let numberByVisit = Dictionary(
+            ordered.enumerated().map { ($0.element.id, $0.offset + 1) }, uniquingKeysWith: { first, _ in first }
+        )
+        let numbers = Dictionary(
+            chosen.compactMap { entry in numberByVisit[entry.visitID].map { (entry.photo.id, $0) } },
+            uniquingKeysWith: { first, _ in first }
+        )
         let planTitle = plan?.title ?? ""
         return PhotoSessionSeries(
             clientID: newest.record.clientID, title: planTitle.isEmpty ? newest.record.serviceName : planTitle,
-            procedure: newest.record.serviceName, sessionCount: ordered.count, newestVisitID: newest.id, photos: photos
+            procedure: newest.record.serviceName, sessionCount: ordered.count, newestVisitID: newest.id,
+            photos: chosen.map(\.photo), sessionNumbers: numbers
         )
     }
 

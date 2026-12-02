@@ -103,9 +103,17 @@ struct PhotoSessionRulesTests {
         let only = try #require(series(visits).first)
         #expect(only.sessionCount == 6 && only.photos.count == 4)
         #expect(only.photos.map(\.recordID) == [visits[5].id, visits[3].id, visits[2].id, visits[0].id])
+        #expect(only.photos.map { only.sessionNumbers[$0.id] } == [1, 3, 4, 6])
         #expect(PhotoSessionRules.picked(4, of: 6) == [0, 2, 3, 5])
         #expect(PhotoSessionRules.picked(4, of: 3) == [0, 1, 2])
         #expect(PhotoSessionRules.picked(4, of: 9).first == 0 && PhotoSessionRules.picked(4, of: 9).last == 8)
+    }
+
+    @Test("A session with no photo still counts in the numbers of the others")
+    func numbersCountEverySession() throws {
+        let visits = [makeVisit(daysAgo: 1), makeVisit(daysAgo: 20, kinds: []), makeVisit(daysAgo: 40)]
+        let only = try #require(series(visits).first)
+        #expect(only.photos.map { only.sessionNumbers[$0.id] } == [1, 3])
     }
 
     @Test("A visit whose photos are all in a sessions row needs no card; one with another photo, or no visit, does")
