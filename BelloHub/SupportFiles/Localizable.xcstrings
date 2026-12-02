@@ -91826,91 +91826,91 @@
       }
     },
     "clientRecord.photos.privateNote" : {
-      "comment" : "To the professional (pt-BR você, pt-PT without você, es/it tu, fr vous, de du, tr siz, id kamu, ar neutral §4.1; nothing agrees in gender with her or the client). Footnote with a lock icon at the end of the record's Photos: privacy of the photos marked private. Two very short sentences, one or two lines in 335 pt. Camera roll in the app's words (privacy.photos.subtitle: rolo da câmera, carrete, rullino, pellicule, Aufnahmen, film rulosu, rol kamera, कैमरा रोल, ألبوم الكاميرا).",
+      "comment" : "To the professional (pt-BR você, pt-PT without você, es/it tu, fr vous, de du, tr siz, id kamu, ar neutral §4.1; nothing agrees in gender with her or the client). Footnote with a lock icon at the end of the record's Photos: it sits under every photo, those for the client or the portfolio too. First the sentence of recordHistory.photos.private, letter for letter (LANG-30, scripts/check-strings.py), then the camera roll, in the singular where the grammar needs it. Two or three lines in 335 pt. Camera roll in the app's words (privacy.photos.subtitle: rolo da câmera, carrete, rullino, pellicule, Aufnahmen, film rulosu, rol kamera, कैमरा रोल, ألبوم الكاميرا).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "الصور الخاصة: لا يراها سواك. ولا تُحفظ أبدًا في ألبوم الكاميرا."
+            "value" : "الصور لا يراها سواك، ولا تُشارَك إلا باختيارك. ولا تُحفظ أبدًا في ألبوم الكاميرا."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Private Fotos: Nur du siehst sie. Sie landen nie in deinen Aufnahmen."
+            "value" : "Jedes Foto siehst nur du, bis du dich fürs Teilen entscheidest. Es landet nie in deinen Aufnahmen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Private photos: only you see them. They never go to the camera roll."
+            "value" : "Only you see each photo until you choose to share it. It never goes to the camera roll."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Private photos: only you see them. They never go to the camera roll."
+            "value" : "Only you see each photo until you choose to share it. It never goes to the camera roll."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fotos privadas: solo tú las ves. Nunca van al carrete."
+            "value" : "Solo tú ves cada foto hasta que decidas compartirla. Nunca va al carrete."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fotos privadas: solo tú las ves. Nunca van al carrete."
+            "value" : "Solo tú ves cada foto hasta que decidas compartirla. Nunca va al carrete."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fotos privadas: solo tú las ves. Nunca van al carrete."
+            "value" : "Solo tú ves cada foto hasta que decidas compartirla. Nunca va al carrete."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Photos privées : visibles par vous uniquement. Jamais enregistrées dans la pellicule."
+            "value" : "Chaque photo n’est visible que par vous, sauf si vous décidez de la partager. Elle ne va jamais dans la pellicule."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "निजी फ़ोटो: सिर्फ़ आप देखते हैं। ये कभी कैमरा रोल में नहीं जातीं।"
+            "value" : "जब तक आप ख़ुद साझा न करें, हर फ़ोटो सिर्फ़ आपको दिखती है। यह कभी कैमरा रोल में नहीं जाती।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Foto pribadi: hanya kamu yang melihatnya. Tidak pernah masuk ke rol kamera."
+            "value" : "Hanya kamu yang bisa melihat setiap foto sampai kamu memilih membagikannya. Fotonya tidak pernah masuk ke rol kamera."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Foto private: le vedi solo tu. Non finiscono mai nel rullino."
+            "value" : "Ogni foto la vedi solo tu, finché non decidi di condividerla. Non finisce mai nel rullino."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fotos privadas: só você vê. Nunca vão para o rolo da câmera."
+            "value" : "Só você vê cada foto até decidir compartilhar. Ela nunca vai para o rolo da câmera."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fotografias privadas: só são visíveis para si. Nunca vão para o rolo da câmara."
+            "value" : "Cada fotografia só é visível para si até decidir partilhá-la. Nunca é guardada no rolo da câmara."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Özel fotoğraflar: yalnızca siz görürsünüz. Film rulonuza asla kaydedilmez."
+            "value" : "Her fotoğrafı, paylaşmaya karar verene kadar yalnızca siz görürsünüz. Film rulonuza asla kaydedilmez."
           }
         }
       }

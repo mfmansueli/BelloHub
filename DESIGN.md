@@ -1612,7 +1612,8 @@ Built from the approved clients prototype (`design/prototype/clientes-2026-11`, 
   grid with no post. A long press on a photo is "Type" (Before, After, Progress; D143d), also as VoiceOver actions, on a
   locked visit too: the kind is the photo's metadata, as its visibility, and neither is a correction in the history.
   "Create post" opens `PhotoPostView` (`belloFullScreenCover`) with the request `PhotoPostRequestRules` makes; nothing
-  here asks about the image permission (D143l). Lock footnote "Private photos: only you see them".
+  here asks about the image permission (D143l). Lock footnote: "Only you see each photo until
+  you choose to share it. It never goes to the camera roll."
 - **Information:** "What to remember" as one list card (each row its value or Add / Fill in), the lock footnote, then
   Details, Next booking, Treatment plans, Habits.
 - **Documents:** Forms and answers (links, health forms with To see / Signed, answers with To review, "+ Send form",

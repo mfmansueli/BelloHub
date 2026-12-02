@@ -559,13 +559,14 @@ def check_style(catalog, errors):
 
 
 # LANG-30 (docs/07 §4.10): a text that quotes a label quotes it letter for letter, in that language's quotation marks,
-# and the sentence about who sees the photos is the same in its four places.
+# and the sentence about who sees the photos is the same in its five places (it opens the last one).
 QUOTE_MARKS = {"de": "„{}“", "fr": "« {} »", "ar": "«{}»"}
 QUOTED_LABELS = {"exportRecord.photos.detail": [f"treatmentFlow.photos.visibility.{name}"
                                                for name in ("client", "portfolio", "private")]}
 PHOTO_SENTENCE = "recordHistory.photos.private"
 PHOTO_SENTENCE_COPIES = ("visitForm.photos.private", "clientRecord.documents.sharing.private",
                          "clientRecord.documents.sharing.consented")
+PHOTO_SENTENCE_OPENS = ("clientRecord.photos.privateNote",)
 
 
 def check_quoted_labels(catalog, errors):
@@ -582,6 +583,9 @@ def check_quoted_labels(catalog, errors):
         for key in PHOTO_SENTENCE_COPIES:
             if not text(key, code).endswith(text(PHOTO_SENTENCE, code)):
                 errors.append(f"same sentence: {key} [{code}] differs from {PHOTO_SENTENCE}")
+        for key in PHOTO_SENTENCE_OPENS:
+            if not text(key, code).startswith(text(PHOTO_SENTENCE, code) + " "):
+                errors.append(f"same sentence: {key} [{code}] does not open with {PHOTO_SENTENCE}")
 
 
 # A button's label starts with a capital in every language that capitalizes sentences (owner, 2026-11-30: German
