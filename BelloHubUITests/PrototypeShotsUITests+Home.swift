@@ -10,8 +10,8 @@ extension PrototypeShotsUITests {
     func walkHome() {
         walk(Self.home) { screen in
             screen.shot("IN-01", "home.next")
-            screen.scrolled("IN-02")
-            screen.swipeDown()
+            screen.parts("IN-02", "IN-20", "IN-21")
+            screen.swipeDown(4)
             screen.tap("home.quick.registerVisit")
             screen.shot("IN-05", "clientPicker.list")
         }
@@ -21,6 +21,10 @@ extension PrototypeShotsUITests {
         walk(Self.home) { screen in
             screen.tap("home.avatarButton")
             screen.shot("IN-04", "home.quickAccess.services")
+            screen.peek("IN-29", "home.quickAccess.photo", away: 0.9)
+            screen.waits("home.quickAccess.services")
+            screen.strayed()
+            screen.parts("IN-22", "IN-23")
         }
     }
 
@@ -44,6 +48,7 @@ extension PrototypeShotsUITests {
         }
         walk(Self.more + ["-uiTimeZoneNotice", "-uiTab", "home"], environment: ["TZ": "Europe/Rome"]) { screen in
             screen.shot("IN-10", "home.timeZoneNotice", timeout: 15)
+            screen.peek("IN-30", "home.timeZoneNotice")
         }
         walk(Self.home + ["-uiSync", "full"]) { screen in
             screen.shot("IN-11", "home.next")
@@ -60,6 +65,15 @@ extension PrototypeShotsUITests {
         walk(Self.home) { screen in
             screen.tap("home.today.reminders")
             screen.shot("IN-14", "followUps.screen")
+            screen.tap("followUps.filter.all")
+            screen.shot("IN-24", "followUps.screen")
+            screen.tap("followUps.filter.visits")
+            screen.shot("IN-25", "followUps.screen")
+            screen.tap("followUps.filter.returns")
+            screen.shot("IN-26", "followUps.screen")
+            screen.tap("followUps.filter.notBack")
+            screen.shot("IN-27", "followUps.screen")
+            screen.tap("followUps.filter.reminders")
             screen.tap(prefix: "followUps.action.reminder:")
             screen.shot("IN-17", "messageClient.form")
             screen.tap("messageClient.replyRow")
@@ -77,7 +91,9 @@ extension PrototypeShotsUITests {
             screen.tap("home.reachOut.open")
             screen.waits("followUps.screen")
             screen.tap(prefix: "followUps.menu.")
-            screen.shot("IN-16", prefix: "followUps.later.")
+            guard screen.shot("IN-16", prefix: "followUps.later.") else { return }
+            screen.tap(prefix: "followUps.later.")
+            screen.shot("IN-28", "followUps.screen")
         }
     }
 }

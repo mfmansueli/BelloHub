@@ -75,9 +75,38 @@ final class PrototypeWalk {
             miss("\(code): the screen above it was not reached")
             return
         }
-        for _ in 0..<times { app.swipeUp() }
+        let before = app.screenshot().pngRepresentation
+        for _ in 0..<times { dragUp() }
+        guard app.screenshot().pngRepresentation != before else {
+            miss("\(code): nothing more below")
+            return
+        }
         if steps.isEmpty { steps = [Self.scroll] }
         save(code)
+    }
+
+    /// The parts below the screen just saved, one code each, every one overlapping the one above it.
+    func parts(_ codes: String...) {
+        for code in codes { scrolled(code) }
+    }
+
+    /// Opens a menu or a small box over the screen, saves it and closes it again by tapping beside it.
+    @discardableResult
+    func peek(_ code: String, _ identifier: String, away: CGFloat = 0.06) -> Bool {
+        guard tap(identifier) else { return false }
+        return peeked(code, away: away)
+    }
+
+    /// The menu the last tap opened.
+    @discardableResult
+    func peeked(_ code: String, away: CGFloat = 0.06) -> Bool {
+        let menu = app.collectionViews.firstMatch
+        let opened = XCUIElement.poll(timeout: 4) {
+            menu.exists && menu.frame.width <= Self.widestMenu && menu.frame.height > 0
+        }
+        if opened { save(code) } else { miss("\(code): no menu") }
+        tapAway(dy: away)
+        return opened
     }
 
     // MARK: - Steps
@@ -236,6 +265,16 @@ final class PrototypeWalk {
     }
 
     // MARK: - Private
+
+    private static let widestMenu: CGFloat = 320
+
+    /// A slow drag in the margin, with a stop at the end: the screen moves a little more than half its height and
+    /// nothing is skipped, as a swipe's run does.
+    private func dragUp() {
+        let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.97, dy: 0.74))
+        let end = app.coordinate(withNormalizedOffset: CGVector(dx: 0.97, dy: 0.2))
+        start.press(forDuration: 0.05, thenDragTo: end, withVelocity: .fast, thenHoldForDuration: 0.3)
+    }
 
     /// Something the walk touched.
     private struct Step {

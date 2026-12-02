@@ -24,6 +24,7 @@ extension PrototypeShotsUITests {
             screen.segment("calendar.modePicker", 1)
             screen.shot("AG-05", "calendar.week.dayViewButton")
             screen.segment("calendar.modePicker", 0)
+            screen.shot("AG-01", screen.app.calendarVisits.firstMatch, named: "a visit")
             screen.app.swipeCalendar(forward: true)
             screen.strayed()
             screen.shot("AG-02", prefix: "calendar.visit.remember")
@@ -41,9 +42,14 @@ extension PrototypeShotsUITests {
             screen.waits("calendar.modePicker")
             screen.menu("calendar.weekGlanceButton", "Esta semana", from: "calendar.moreMenu")
             screen.shot("AG-07", "weekGlance.subtitle")
+            screen.tap("weekGlance.nextWeek")
+            screen.shot("AG-18", "weekGlance.subtitle")
+            screen.tap("weekGlance.previousWeek")
+            screen.parts("AG-19", "AG-20")
         }
         walk(Self.more + ["-uiTimeZoneNotice", "-uiTab", "calendar"], environment: ["TZ": "Europe/Rome"]) { screen in
             screen.shot("AG-16", "calendar.timeZoneNotice", timeout: 15)
+            screen.peek("AG-17", "calendar.timeZoneNotice", away: 0.9)
         }
     }
 
@@ -57,6 +63,11 @@ extension PrototypeShotsUITests {
             screen.waits("calendar.modePicker")
             screen.menu("calendar.blockTimeButton", "Bloquear horário", from: "calendar.moreMenu")
             screen.shot("AG-08", "blockTime.saveButton")
+            screen.scrolled("AG-21")
+            screen.peek("AG-22", "blockTime.reasonMenu")
+            screen.segment("blockTime.scopePicker", 1)
+            screen.shot("AG-23", "blockTime.saveButton")
+            screen.segment("blockTime.scopePicker", 0)
             screen.tap("blockTime.saveButton")
             screen.shot("AG-09", "blockTime.done")
             screen.tap("blockTime.done.backButton")

@@ -17,8 +17,7 @@ extension PrototypeShotsUITests {
         walk(Self.inbox) { screen in
             screen.tab(3)
             screen.shot("AL-01", "alerts.request.req-ana", timeout: 20)
-            screen.scrolled("AL-03")
-            screen.scrolled("AL-04", times: 2)
+            screen.parts("AL-03", "AL-04")
         }
     }
 
@@ -38,8 +37,12 @@ extension PrototypeShotsUITests {
         }
         walk(Self.inbox) { screen in
             openRequest(screen, "alerts.request.req-ana.action")
+            let suggest = screen.app.buttons["bookingRequest.suggestButton"]
+            if suggest.waitToExist(timeout: 8) {
+                screen.app.bringIntoView(suggest, clearOf: screen.app.buttons["bookingRequest.acceptButton"])
+            }
             screen.tap("bookingRequest.suggestButton")
-            screen.shot("AL-09", "bookingRequest.suggest.picker")
+            screen.shot("AL-09", "bookingRequest.suggest.closeButton")
             screen.tap("bookingRequest.suggest.sendButton")
             screen.shot("AL-10", "bookingRequest.suggest.held")
         }
@@ -61,6 +64,18 @@ extension PrototypeShotsUITests {
             screen.shot("AL-13", "rescheduleRequest.requested")
             screen.tap("rescheduleRequest.acceptButton")
             screen.shot("AL-14", "rescheduleRequest.outcome")
+        }
+        walk(Self.inbox) { screen in
+            openRequest(screen, "alerts.reschedule.rr-camila.action")
+            screen.tap("rescheduleRequest.declineButton")
+            screen.shot("AL-21", screen.app.navigationBars.firstMatch, named: "declined")
+        }
+        walk(Self.inbox) { screen in
+            openRequest(screen, "alerts.waitlist.action")
+            screen.waits("waitlist.openTime")
+            screen.tap("waitlist.offerAllButton")
+            _ = screen.app.buttons["waitlist.offer.wl-paula"].waitToVanish(timeout: 8)
+            screen.shot("AL-22", "waitlist.openTime")
         }
         walk(Self.inbox) { screen in
             openRequest(screen, "alerts.waitlist.action")
@@ -86,6 +101,8 @@ extension PrototypeShotsUITests {
             let unmatched = element(endingIn: ".chooseClient", screen)
             if screen.app.scrollUntilExists(unmatched, limit: 8) { screen.app.bringIntoView(unmatched) }
             screen.shot("AL-20", unmatched, named: "a form with no booking")
+            screen.tap(unmatched, named: "choose client")
+            screen.shot("AL-23", prefix: "clientPicker.")
         }
     }
 

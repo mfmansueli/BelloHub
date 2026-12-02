@@ -77,6 +77,9 @@ extension PrototypeShotsUITests {
         walk(Self.more) { screen in
             screen.settings("more.accountRow")
             screen.shot("EN-24", "account.nameField")
+            screen.peek("EN-37", "account.photo", away: 0.9)
+            screen.waits("account.nameField")
+            screen.strayed()
             screen.shot("EN-25", bringing: "account.deleteButton")
             screen.tap("account.signOutButton")
             screen.shot("EN-26", "account.signOutConfirmButton")
@@ -110,6 +113,8 @@ extension PrototypeShotsUITests {
             screen.shot("EN-31", "deleteAccount.continueButton")
             screen.tap("deleteAccount.exportButton")
             screen.shot("EN-32", "export.prepareButton")
+            screen.tap("export.prepareButton")
+            screen.shot("EN-38", prefix: "export.share", timeout: 30)
         }
         walk(Self.more + ["-uiUpcomingBookings", "2"]) { screen in
             openDeletion(screen)

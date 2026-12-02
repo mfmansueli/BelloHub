@@ -64,6 +64,8 @@ final class PrototypeShotsUITests: XCTestCase {
 
     func testAppointments() {
         walkNewAppointment()
+        walkNewAppointmentOptions()
+        walkBooking()
         walkAppointment()
         walkAppointmentChanges()
         walkMissedAppointment()
