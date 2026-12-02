@@ -970,7 +970,9 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   forced left to right, `privacySensitive`), Save to Files and Print once revealed, and "When you need it". No "I saved
   it" step and no saved status anywhere. Restore lives on the Locked screen, as a tertiary action under the note that
   the key usually arrives on its own.
-- **7.10 Help**: six questions as rows, "Write to support" and "Send feedback" as `mailto:` links; no chat.
+- **7.10 Help**: six questions as rows, "Write to support" and "Send feedback" as `mailto:` links; no chat. With no
+  mail app, `HelpNoMailNotice` above the rows gives the address and "Copy address" (`help.noMail.notice`,
+  `help.noMail.copyButton`); it comes on screen, takes VoiceOver's focus and goes once copied (a toast says it).
 - Feature-local components (not Design System): `RegionSection` (a choice row that pushes the searchable list of region presets, D108; was `RegionPresetRow`), `WeekClockCard`, the 12-word grid, the preview
   bubbles. No new tokens, colors or fonts.
 
@@ -1329,8 +1331,9 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
   first letter capitalized, with its CLDR city in her language after " · " only when another offered zone has the
   same name, and the catalog's own name for London, Dublin, Istanbul and Rio Branco, `TimeZoneLabel`, SEG-1) and,
   with unsaved changes, Cancel with a
-  discard dialog in place of Back. With a plan, the delete-account sheet says Apple bills Bello Hub Pro and offers
-  Manage subscription (`deleteAccount.subscriptionNotice`, `deleteAccount.manageSubscriptionButton`). When
+  discard dialog in place of Back. With a plan, the delete-account sheet says Apple bills Bello Hub Pro once, in
+  the action line that ends in Manage subscription (`deleteAccount.manageSubscriptionButton`), with what to do about it
+  as a status line under it (`deleteAccount.subscriptionNotice`). When
   confirmed online visits are still to come, the offer step says how many will be cancelled and that each client
   gets an e-mail (ENTRY-04, a warning notice `deleteAccount.upcomingNotice`, count from `previewAccountDeletion`;
   nothing when there are none or the server cannot say).

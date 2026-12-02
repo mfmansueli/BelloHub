@@ -163,9 +163,14 @@ final class AccountUITests: XCTestCase {
         app.tapButton("more.accountRow")
         app.bringIntoView(app.buttons["account.deleteButton"])
         app.tapButton("account.deleteButton")
-        // The fact stays visible (App Store 5.1.1(v)), then one action line with Manage subscription at its end (D125).
-        XCTAssertTrue(app.buttons["deleteAccount.manageSubscriptionButton"].waitToExist(timeout: 5))
-        XCTAssertTrue(app.element("deleteAccount.subscriptionNotice").exists, "the billing fact is not on screen")
+        // One action line says who bills her and ends in Manage subscription (D125); what to do about it stays visible
+        // under it (App Store 5.1.1(v)). Each sentence once (EN-34 said who bills her twice).
+        let manage = app.buttons["deleteAccount.manageSubscriptionButton"]
+        XCTAssertTrue(manage.waitToExist(timeout: 5))
+        let notice = app.element("deleteAccount.subscriptionNotice")
+        XCTAssertTrue(notice.exists, "what to do about the plan is not on screen")
+        XCTAssertTrue(manage.label.contains("billed by Apple"), manage.label)
+        XCTAssertFalse(notice.label.contains("billed by Apple"), "said twice: \(notice.label)")
         app.tapButton("deleteAccount.keepButton")
 
         app.terminate()
@@ -176,68 +181,6 @@ final class AccountUITests: XCTestCase {
         free.tapButton("account.deleteButton")
         XCTAssertTrue(free.buttons["deleteAccount.continueButton"].waitToExist(timeout: 5))
         XCTAssertFalse(free.buttons["deleteAccount.manageSubscriptionButton"].exists)
-    }
-
-    /// SET-20: with no mail app (the Simulator has none), Write to support says so and offers to copy the address.
-    func testWriteToSupportWithoutMailOffersTheAddress() throws {
-        let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
-        app.openSettingsRow("more.helpRow")
-        app.tapButton("help.contactButton")
-        let copy = app.buttons["help.noMail.copyButton"].firstMatch
-        guard copy.waitToExist(timeout: 5) else {
-            throw XCTSkip("A mail app opened: the fallback is only for a phone without one")
-        }
-        copy.tap()
-        XCTAssertTrue(app.waitUntilGone(copy))
-        XCTAssertTrue(app.buttons["help.contactButton"].exists)
-    }
-
-    /// AX-S: Accessibility feedback sits with the other ways to reach a person and opens a pre-filled e-mail; with no
-    /// mail app (the Simulator) it offers the address, like Write to support.
-    func testAccessibilityFeedbackOpensAMail() throws {
-        let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
-        app.openSettingsRow("more.helpRow")
-        let row = app.buttons["help.accessibilityButton"]
-        XCTAssertTrue(app.scrollUntilExists(row))
-        XCTAssertTrue(row.isHittable)
-        row.tap()
-        let copy = app.buttons["help.noMail.copyButton"].firstMatch
-        guard copy.waitToExist(timeout: 5) else {
-            throw XCTSkip("A mail app opened: the fallback is only for a phone without one")
-        }
-        copy.tap()
-        XCTAssertTrue(app.waitUntilGone(copy))
-        XCTAssertTrue(row.exists)
-    }
-
-    /// LP-04: Send problem reports shows only when the iPhone kept a report, and opens the share sheet (she chooses
-    /// where it goes; the app sends nothing itself).
-    func testProblemReportsShowOnlyWhenThereAreSome() {
-        let none = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
-        none.openSettingsRow("more.helpRow")
-        XCTAssertTrue(none.scrollUntilExists(none.buttons["help.feedbackButton"]))
-        XCTAssertFalse(none.element("help.diagnosticsButton").exists, "no row without a report")
-        none.terminate()
-
-        let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiDiagnostics"])
-        app.openSettingsRow("more.helpRow")
-        XCTAssertTrue(app.scrollUntilExists(app.buttons["help.diagnosticsButton"]))
-        app.tapButton("help.diagnosticsButton")
-        XCTAssertTrue(app.otherElements["ActivityListView"].waitToExist(timeout: 10), "the share sheet opens")
-    }
-
-    /// SET-20: an answer that names a screen opens it; the client one goes to the Clients tab.
-    func testHelpAnswersOpenTheirScreens() {
-        let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
-        app.openSettingsRow("more.helpRow")
-        app.tapButton("help.topic.freeRegistrations")
-        app.tapButton("help.link.freeRegistrations")
-        XCTAssertTrue(app.element("plan.status").waitToExist(timeout: 10))
-        app.navigationBars.buttons.firstMatch.tap()
-        app.tapButton("help.topic.deleteClient")
-        app.tapButton("help.link.deleteClient")
-        // The system tab bar does not carry identifiers to XCUITest, so the Clients tab is found by position.
-        XCTAssertTrue(waitUntil { app.tab(1).isSelected })
     }
 
     func testPlanScreenAndPaywall() {

@@ -483,7 +483,7 @@ Next step shown: questions, then "Write to support" - ✅
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
 | Question rows (Help/HelpView.swift) | answer expands, with a link to the screen it names | yes | 🔧 2adf1fb | An answer that names a screen opens it (SET-20) |
-| Write to support, Send feedback | Mail | yes | 🔧 6fcc3d2 | With no mail app an alert gives the address to copy (SET-20) |
+| Write to support, Send feedback | Mail | yes | 🔧 6fcc3d2 | With no mail app a notice on the page gives the address to copy (SET-20; it was an alert that cut the sentence, MA-76) |
 | Send problem reports (only when MetricKit left a report) | share sheet with `BelloHub-problem-reports.json` | yes | 🔧 a41bae41 | LP-04: crash and hang reports kept on the iPhone, sanitized; she picks where they go |
 | Report an accessibility problem | Mail, pre-filled with the app version, iPhone, iOS, language and the accessibility settings in use | yes | 🔧 6c65353b | Wave 5 AX-S (D95); she edits the draft before sending; no mail app: the copy-address alert |
 States: n/a.
