@@ -159,7 +159,7 @@ struct ClientProfileHero: View {
 
     /// Her number as VoiceOver's hint on Message and Call (D138), left to right inside a right-to-left language.
     private var phoneHint: String? {
-        client.phoneE164.map(BidiIsolate.wrapLeftToRight)
+        client.phoneE164.map(PhoneFormatter.shown)
     }
 
     private func heroAction(

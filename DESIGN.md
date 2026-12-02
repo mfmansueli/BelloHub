@@ -180,6 +180,7 @@ weight, the label in the secondary ink) decided the row pair: the record's Detai
 | Card meta (when, what kind, beside a chip) | `footnoteStrong` | `ink2` | `CardMetaLine` |
 | Footnote, a header's note | `footnote` | `ink2` | `FooterNote`, `SectionHeader` `.note` |
 
+A phone number is always `PhoneFormatter.shown` (grouped as people write it, left to right; rule 14 fails a stored number on screen).
 `check-ui-patterns.py` rule 10 fails a `LabelValueLayout` under `Screens/` outside the shared components (a pair
 is `LabeledValueRow`, a title with its end `SectionHeader` / `FieldHeader`, a card's first line `CardMetaLine`), and
 rule 11 a `Typography.section` there (a section title is `SectionHeader`).

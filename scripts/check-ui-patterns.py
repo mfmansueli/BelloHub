@@ -8,7 +8,8 @@ Rules: 1 destructive swipe tint (SwipePalette), 2 focus ring (.fieldBorder), 3 c
 Delete that asks (SwipeDeleteButton), 8 question next to what asked (anchoredConfirmation, anchor: .row,
 confirmationRow), 9 every sheet and full-screen cover one surface edge to edge (belloSheet, belloFullScreenCover),
 10 a label and its value or a title and its end only through the shared rows (LabeledValueRow, SectionHeader,
-FieldHeader, CardMetaLine, LineWithAction), 11 a section title only through SectionHeader (D139a), 12 a stepper row only through StepperRow (D139m), 13 a switch row only through ToggleRow (D139n)."""
+FieldHeader, CardMetaLine, LineWithAction), 11 a section title only through SectionHeader (D139a), 12 a stepper row only through StepperRow (D139m), 13 a switch row only through ToggleRow (D139n),
+14 a phone number only as people write it (PhoneFormatter.shown)."""
 import pathlib
 import re
 import sys
@@ -37,6 +38,9 @@ TOGGLE_ALLOWED = {
 PAIR_OWNERS = ("Screens/Shared/Fields/MenuRow.swift", "Screens/Shared/Fields/LabeledFieldRow.swift",
                "Screens/Shared/Choice/ChoiceRow.swift", "Screens/Home/Cards/HomeNextVisitCard.swift",
                "Screens/Services/Rows/ServiceRow.swift")
+# A stored phone number handed to the screen as it is kept (rule 14).
+RAW_PHONE = (r"[pP]hone(?:E164)?\)?\.map\(\s*BidiIsolate\.wrapLeftToRight\s*\)"
+             r"|BidiIsolate\.wrapLeftToRight\(\s*(?:\w+\.)*\w*[pP]hone(?:E164)?\s*\)")
 # The one owner of the sheet presentation, which gives every sheet the app's background (rule 9).
 SHEET_OWNER = "DesignSystem/Components/BelloSheet.swift"
 BARE_PRESENTATION = re.compile(r"(?<!\w)\.?(sheet|fullScreenCover)\(\s*(?:isPresented|item)\s*:")
@@ -262,6 +266,11 @@ def check(path, text):
         for match in re.finditer(r"\bToggle\(", code):
             if ".toggleStyle(.button)" not in code[match.end():match.end() + 400]:
                 yield (f"{rel}:{code.count(chr(10), 0, match.start()) + 1}: a raw Toggle row; use ToggleRow")
+    # 14. A phone number is PhoneFormatter.shown: five screens showed the stored "+5511981234410" (CL-17).
+    if str(rel).startswith("BelloHub/Screens/"):
+        for match in re.finditer(RAW_PHONE, code):
+            yield (f"{rel}:{code.count(chr(10), 0, match.start()) + 1}: a stored phone number on screen; use "
+                   "PhoneFormatter.shown")
     if SWIPE_DELETE_OWNER not in str(rel) and "SwipeDeleteButton(" in code and ".confirmationRow(" not in code:
         yield (f"{rel}:1: a swipe Delete whose rows are not marked: add .confirmationRow(id) so its question opens "
                "from the row")

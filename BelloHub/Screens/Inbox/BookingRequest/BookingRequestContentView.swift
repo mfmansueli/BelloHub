@@ -238,7 +238,7 @@ struct BookingRequestContentView: View {
 
     /// Coral like a safety notice: she should look at the WhatsApp message before saying yes.
     private func unverified(_ badge: UnverifiedRequestBadge) -> some View {
-        let phone = BidiIsolate.wrapLeftToRight(badge.phone)
+        let phone = PhoneFormatter.shown(badge.phone)
         let message: Text = if let reference = badge.reference.map(BidiIsolate.wrapLeftToRight) {
             Text(spoken: LocalizedStringResource(
                 "bookingRequest.unverified.message",

@@ -89,6 +89,8 @@ final class ClientsUITests: XCTestCase {
                       "the two phones were not asked")
         let otherPhone = app.buttons["clientMerge.conflict.phone.merged"]
         XCTAssertTrue(otherPhone.waitToExist(timeout: 5), "Beatriz's phone is not offered")
+        // CL-17: the number as people write it, never the stored digits in one run.
+        XCTAssertNil(otherPhone.label.range(of: "[0-9]{6,}", options: .regularExpression), otherPhone.label)
         otherPhone.tap()
         app.tapButton("clientMerge.conflicts.mergeButton")
 

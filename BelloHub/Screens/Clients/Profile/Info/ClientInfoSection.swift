@@ -69,7 +69,7 @@ struct ClientInfoSection: View {
         let client = snapshot.client
         return ListCard(dividerInset: Spacing.md) {
             if let phone = client.phoneE164 {
-                infoRow("clientRecord.info.phone", value: BidiIsolate.wrapLeftToRight(phone))
+                infoRow("clientRecord.info.phone", value: PhoneFormatter.shown(phone))
             }
             if let email = client.email {
                 infoRow("clientRecord.info.email", value: BidiIsolate.wrapLeftToRight(email))
