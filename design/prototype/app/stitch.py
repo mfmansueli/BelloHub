@@ -4,6 +4,7 @@
   <folder>/<CODE>.png, .tree.json          the screen as the walk left it
   <folder>/long/<CODE>/<n>.png, .tree.json  the same screen, further down each time
   <folder>/long/<CODE>/scroll.json          {frame, start, count}
+  <folder>/long/<CODE>/scroll.json          {downs, box, radius} for a sheet of the web pages, with <n>.png and <n>.json
 
 How far two positions are apart comes from the same elements in both trees and is settled by the pixels. Only what
 scrolls is joined; the bars stay in <CODE>.jpg. Needs Pillow (build.py --import is the only one that calls it).
@@ -274,6 +275,68 @@ class Long:
     def row(self):
         return dict(file=self.code + '.long.jpg', x=self.x, w=self.w, top=self.top, bottom=self.bottom, height=self.height,
                     at=self.start, **({'round': ROUND} if self.menu else {'low': self.corner} if self.corner else {}), **({'tabs': self.code + '.tabs.jpg'} if self.tabs and self.bottom > 800 else {}))
+
+
+class Sheet:
+    """The positions of one sheet of the web pages, whose steps down are known."""
+
+    def __init__(self, folder, code):
+        here = os.path.join(folder, 'long', code)
+        self.code, self.record, self.notes, self.start = code, read(os.path.join(here, 'scroll.json')), [], 0
+        names = [os.path.join(folder, code)] + [os.path.join(here, str(n)) for n in range(1, len(self.record['downs']))]
+        self.pictures = [Image.open(n + '.png').convert('RGB') for n in names]
+        self.saved = [read(n + '.json') for n in names]
+        self.screen = [0, 0] + self.saved[0]['size']
+        self.k = self.pictures[0].size[0] / self.screen[2]
+        self.x, self.top, self.w, self.high = self.record['box']
+        self.height = self.record['downs'][-1] + self.high
+
+    def picture(self):
+        k = self.k
+        strip = Image.new('RGB', (round(self.w * k), round(self.height * k)), 'white')
+        for i, (picture, down) in enumerate(zip(self.pictures, self.record['downs'])):
+            skip = self.record['radius'] + 12 if i else 0              # the corners of the sheet's box stay where they are
+            part = picture.crop(tuple(round(n * k) for n in (self.x, self.top + skip, self.x + self.w, self.top + self.high)))
+            place = round((down + skip) * k)
+            if i:
+                under = strip.crop((0, place, part.size[0], place + round(60 * k)))
+                gap = apart(under, part.crop((0, 0) + under.size))
+                if gap > 5:
+                    self.notes.append(f'position {i}: the pixels differ by {gap:.1f}')
+            strip.paste(part, (0, place))
+        size = round((self.record['radius'] + 1) * k)
+        for y in range(size):                                          # nor are they part of what scrolls
+            for side, at in ((0, size), (strip.size[0] - size, strip.size[0] - size - 1)):
+                strip.paste(strip.getpixel((at, y)), (side, y, side + size, y + 1))
+        return strip
+
+    def bar(self):
+        return None
+
+    def first_look(self, strip):
+        edge = self.record['radius'] + 4
+        box = [round(n * self.k) for n in (self.x, self.top + edge, self.x + self.w, self.top + self.high)]
+        return apart(self.pictures[0].crop(box), strip.crop((0, round(edge * self.k), strip.size[0], round(self.high * self.k))))
+
+    def elements(self):
+        found, seen = [], set()
+        for saved, down in zip(self.saved, self.record['downs']):
+            for one in saved['els']:
+                fixed = one['kind'] == 'dismiss' or not self.top <= one['y'] + one['h'] / 2 <= self.top + self.high
+                if (fixed and down) or (one['id'], one['label']) in seen:
+                    continue
+                seen.add((one['id'], one['label']))
+                found.append(one if fixed else dict(one, y=one['y'] + down - self.top, c=1))
+        return dict(size=self.saved[0]['size'], els=found)
+
+    def row(self):
+        return dict(file=self.code + '.long.jpg', x=self.x, w=self.w, top=self.top, bottom=self.top + self.high, height=self.height,
+                    at=0, **({'high': self.record['radius']} if self.record['radius'] else {}))
+
+
+def of(folder, code):
+    web = 'downs' in read(os.path.join(folder, 'long', code, 'scroll.json'))
+    return (Sheet if web else Long)(folder, code)
 
 
 def codes(folder):

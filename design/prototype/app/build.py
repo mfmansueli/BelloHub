@@ -116,7 +116,7 @@ def take_long(folder, screens):
     """The long picture of every screen of the run that scrolls, into captures/ and long.json: {code: its positions}."""
     import stitch
     rows, made, scrolling = read_json(LONG, {}), {}, set(stitch.codes(folder))
-    redone = {name.split('.')[0] for name in os.listdir(folder) if name.endswith('.tree.json')}
+    redone = {name.split('.')[0] for name in os.listdir(folder) if name.endswith('.png')}
     for code in sorted(redone | {c for c in rows if c not in screens}):
         rows.pop(code, None)
         for kind in ('long', 'tabs'):
@@ -124,12 +124,12 @@ def take_long(folder, screens):
                 os.remove(os.path.join(CAPTURES, f'{code}.{kind}.jpg'))
     temporary = os.path.join(folder, 'long', 'strip.png')
     for code in sorted(scrolling & set(screens)):
-        one = stitch.Long(folder, code)
+        one = stitch.of(folder, code)
         picture = one.picture()
         for part, kind in ((picture, 'long'), (one.bar(), 'tabs')):
             if part:
                 part.save(temporary)
-                width = round(WIDTH * part.size[0] / stitch.K / one.screen[2])
+                width = round(WIDTH * part.size[0] / one.pictures[0].size[0])
                 convert(temporary, os.path.join(CAPTURES, f'{code}.{kind}.jpg'), width)
         look = one.first_look(picture)
         for line in one.notes + ([f'the long picture is not the same as the screen ({look:.1f})'] if look > 4 else []):
@@ -158,7 +158,7 @@ def take_hotspots(folder, screens, long):
                 hot[code]['more'] = 1
         elif code in screens and name == code + '.json':
             saved = read_json(os.path.join(folder, name), {})
-            hot[code] = dict(saved, els=hotspots.uncovered(saved['els']))
+            hot[code] = long[code].elements() if code in long else dict(saved, els=hotspots.uncovered(saved['els']))
     write_rows(HOT, [f'{json.dumps(c)}:{short(hot[c])}' for c in sorted(hot) if c in screens], '{}')
     walk = [link for link in walk if link['to'] in screens and link.get('from', link['to']) in screens]
     write_rows(WALK, [short(link) for link in sorted(walk, key=lambda l: (l['to'], l['id']))], '[]')
@@ -198,8 +198,7 @@ def check(catalog, screens):
             wrong += [f'path "{path["title"]}" goes to {code}, which does not exist'
                       for code in path['steps'] if code not in screens and code not in parts]
     for code, screen in screens.items():
-        near = [screen[k] for k in ('below', 'above') if screen.get(k)] + list((screen.get('links') or {}).values())
-        wrong += [f'{code} links to {t}, which does not exist' for t in near
+        wrong += [f'{code} links to {t}, which does not exist' for t in (screen.get('links') or {}).values()
                   if isinstance(t, str) and t not in screens and not re.match(r'(back|dismiss|tab:[0-4]|SY-\d\d)$', t)]
     wrong += [f'no screen opens {code}' for code in screens if code not in reached]
     for entry in catalog['proposals']:

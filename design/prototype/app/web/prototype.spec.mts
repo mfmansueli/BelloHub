@@ -102,7 +102,43 @@ async function save(page: Page, code: string, sheet = false): Promise<void> {
   }
   await page.screenshot({ path: resolve(OUT, `${code}.png`), animations: 'disabled', caret: 'hide' });
   writeFileSync(resolve(OUT, `${code}.json`), JSON.stringify(await hotspots(page)));
-  if (!sheet) await page.setViewportSize(WINDOW);
+  if (sheet) await saveToEnd(page, code);
+  else await page.setViewportSize(WINDOW);
+}
+
+/** A sheet that scrolls: one more picture and its taps at each step down to its end (stitch.py joins them), then back. */
+async function saveToEnd(page: Page, code: string): Promise<void> {
+  const folder = resolve(OUT, 'long', code);
+  const downs = [0];
+  for (;;) {
+    const from = downs[downs.length - 1] ?? 0;
+    const sheet = await scrollSheet(page, from + 440);
+    if (sheet === null) return;
+    if (sheet.down <= from) {
+      if (downs.length > 1) writeFileSync(resolve(folder, 'scroll.json'), JSON.stringify({ ...sheet, downs }));
+      await scrollSheet(page, 0);
+      return;
+    }
+    mkdirSync(folder, { recursive: true });
+    await page.screenshot({ path: resolve(folder, `${downs.length}.png`), animations: 'disabled', caret: 'hide' });
+    writeFileSync(resolve(folder, `${downs.length}.json`), JSON.stringify(await hotspots(page)));
+    downs.push(sheet.down);
+  }
+}
+
+/** Scrolls what scrolls in the open sheet and says where it got to; null when nothing scrolls. */
+async function scrollSheet(page: Page, down: number): Promise<{ down: number; box: number[]; radius: number } | null> {
+  return page.evaluate((to) => {
+    const tall = [...document.querySelectorAll<HTMLElement>('[role="dialog"], [role="dialog"] *, dialog, dialog *')]
+      .filter((el) => el.scrollHeight > el.clientHeight + 4 && ['auto', 'scroll'].includes(getComputedStyle(el).overflowY))
+      .sort((a, b) => b.clientHeight - a.clientHeight)[0];
+    if (tall === undefined) return null;
+    tall.style.scrollBehavior = 'auto';
+    tall.scrollTop = to;
+    const box = tall.getBoundingClientRect();
+    return { down: Math.round(tall.scrollTop), box: [box.x, box.y, box.width, box.height].map(Math.round),
+             radius: Math.round(parseFloat(getComputedStyle(tall).borderTopLeftRadius) || 0) };
+  }, down);
 }
 
 /** What can be tapped or typed in and is not covered, in the picture's own points (build.py --import takes it in). */
@@ -134,13 +170,6 @@ async function shotSlots(page: Page, code: string): Promise<void> {
   await save(page, code);
 }
 
-/** The end of a sheet that scrolls: whatever scrolls in it goes to its last row. */
-async function toEnd(page: Page, sheet: string): Promise<void> {
-  await page.getByTestId(sheet).evaluate((root) => {
-    for (const el of [root, ...root.querySelectorAll('*')]) el.scrollTop = el.scrollHeight;
-  });
-}
-
 // MARK: Booking
 
 test('WB-01 to WB-03 booking page', async ({ page, slugFor }) => {
@@ -152,8 +181,6 @@ test('WB-01 to WB-03 booking page', async ({ page, slugFor }) => {
   await expect(page.getByTestId('credentials-sheet')).toBeHidden();
   await page.getByTestId('lang-open').click();
   await shot(page, 'WB-03', 'lang-sheet', true);
-  await toEnd(page, 'lang-sheet');
-  await shot(page, 'WB-72', 'lang-sheet', true);
 });
 
 test('WB-04 paused', async ({ page, slugFor }) => {
@@ -399,8 +426,6 @@ test('WB-50 notice, WB-69 her page in English', async ({ page, slugFor }) => {
   await open(page, `/${slugFor('maria')}`);
   await page.getByTestId('notice-open').click();
   await shot(page, 'WB-50', 'notice-sheet', true);
-  await toEnd(page, 'notice-sheet');
-  await shot(page, 'WB-71', 'notice-sheet', true);
   await page.keyboard.press('Escape');
   await page.getByTestId('lang-open').click();
   await page.getByTestId('lang-en').click();

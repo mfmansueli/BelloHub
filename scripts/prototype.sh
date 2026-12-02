@@ -4,12 +4,13 @@
 #   app    capture the app only, then build; names of PrototypeShotsUITests tests narrow it: scripts/prototype.sh app testHome
 #   web    capture the client's web pages only, then build (needs web/node_modules: npm ci in web/)
 #   build  build the page from the pictures already there
-#   test   build the page, then tap every area of every picture in a browser (needs web/node_modules)
+#   test   build the page, then in a browser tap every area of every picture and scroll every screen to its end, with
+#          and without the proposals (needs web/node_modules)
 #   check  check the catalog only
 #
 # The standard prototype: one phone that answers to taps, with every screen of design/prototype/app/catalog.json (its
 # code, its real picture, what each part opens), the app's motion and the proposals in the place of the screen they
-# change. A screen with no picture yet says so. The raw pictures of a run go to
+# change. A screen that scrolls is saved to its end and joined in one long picture. A screen with no picture yet says so. The raw pictures of a run go to
 # build/prototype/ (not committed); the small ones the page uses go to design/prototype/app/captures/.
 source "$(dirname "$0")/lib.sh"
 
@@ -18,7 +19,7 @@ RAW="$ROOT/build/prototype"
 CLASS="BelloHubUITests/PrototypeShotsUITests"
 
 usage() {
-    sed -n '2,8p' "$0" >&2
+    sed -n '2,9p' "$0" >&2
     exit 2
 }
 
@@ -45,6 +46,11 @@ capture_app() {
     fi
     mkdir -p "$RAW/trees"
     cp "$RAW"/app/*.png "$RAW"/app/*.tree.json "$RAW"/app/links-*.json "$RAW/trees/"
+    for name in "$RAW"/app/*.tree.json; do
+        name="long/$(basename "$name" .tree.json)"
+        rm -rf "$RAW/trees/$name"
+        if [[ -d "$RAW/app/$name" ]]; then mkdir -p "$RAW/trees/long" && cp -R "$RAW/app/$name" "$RAW/trees/long/"; fi
+    done
     python3 "$HERE/build.py" --import "$RAW/app"
 }
 
@@ -89,6 +95,7 @@ case "$mode" in
     test)
         build_page
         node "$HERE/hits.cjs" "$RAW/player"
+        node "$HERE/scrolls.cjs" "$RAW/player"
         ;;
     check) python3 "$HERE/build.py" --check ;;
     *) usage ;;

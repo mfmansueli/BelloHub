@@ -242,21 +242,13 @@ def shape(ident):
     return re.sub(r'(?<=\.)\d+$', '*', UUID.sub('*', ident))
 
 
-def top_of(code, screens):
-    seen = set()
-    while screens[code].get('above') and code not in seen:
-        seen.add(code)
-        code = screens[code]['above']
-    return code
-
-
 def learned(walk, screens, hot):
     """{identifier shape: [targets]}, most often seen first."""
     count = OrderedDict()
     for link in walk:
         if link['id'] in ('', 'scroll', 'BackButton') or link['id'].startswith('tab:') or link['to'] not in screens:
             continue
-        count.setdefault(shape(link['id']), Counter())[top_of(link['to'], screens)] += 1
+        count.setdefault(shape(link['id']), Counter())[link['to']] += 1
     return {key: [c for c, _ in targets.most_common()] for key, targets in count.items()}
 
 
@@ -332,7 +324,7 @@ def target_of(code, screen, el, screens, hot, exact, known, everywhere):
     if el['kind'] == 'back':
         return 'back'
     if el['id']:
-        options = [t for t in known.get(shape(el['id']), []) if t != code and top_of(code, screens) != t]
+        options = [t for t in known.get(shape(el['id']), []) if t != code]
         if options:
             opens = [t for t in options if t in screen['opens']]
             usual = [t for t in options if screens[t]['state'] != 'variation']
@@ -379,10 +371,6 @@ def unanswered(hot, made):
 def coverage(screens, hot, made):
     captured = [c for c, s in screens.items() if s['path']]
     ways = {c: {r['to'] for r in made.get(c, []) if 'to' in r} for c in screens}
-    for code, screen in screens.items():
-        for side in ('below', 'above'):
-            if screen.get(side):
-                ways[code].add(screen[side])
     reached, queue = set(), [c for c in ['EN-01', 'WB-01', 'WB-43'] + FIRST + [c for c, s in screens.items() if s.get('entry')]]
     while queue:
         code = queue.pop()

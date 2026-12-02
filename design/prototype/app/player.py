@@ -92,7 +92,7 @@ def main():
                 paths=drawn_paths, tabs=TABS, tagName=TAGS, pack={}, long={}, parts=parts_of)
     for code, row in long.items():               # what motion.js and player.js need of a long picture, in short names
         data['long'][code] = dict(f=row['file'], x=row['x'], w=row['w'], t=row['top'], b=row['bottom'], h=row['height'],
-                                  at=row['at'], **{short: row[k] for k, short in (('tabs', 'tabs'), ('round', 'r'), ('low', 'low')) if row.get(k)})
+                                  at=row['at'], **{short: row[k] for k, short in (('tabs', 'tabs'), ('round', 'r'), ('low', 'low'), ('high', 'high')) if row.get(k)})
     for area in catalog['areas']:
         for listed in area['screens']:
             code, s = listed['code'], screens[listed['code']]
