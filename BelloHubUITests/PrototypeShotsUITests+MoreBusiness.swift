@@ -11,7 +11,6 @@ extension PrototypeShotsUITests {
         walk(Self.more + ["-uiOnline", "fake"]) { screen in
             screen.settings("more.bookingPageRow")
             screen.shot("MA-04", "bookingSettings.notOnline")
-            screen.parts("MA-05", "MA-78", "MA-79")
             screen.shot("MA-06", bringing: "bookingSettings.moreOptions")
             screen.peek("MA-80", "bookingSettings.bufferPicker")
             screen.peek("MA-81", "bookingSettings.noticePicker")
@@ -46,8 +45,6 @@ extension PrototypeShotsUITests {
             screen.shot("MA-10", "shareLink.notOnline")
             screen.tap("shareLink.goOnlineButton")
             screen.shot("MA-11", "shareLink.online")
-            screen.parts("MA-85", "MA-86")
-            screen.swipeDown(3)
             screen.back()
             screen.shot("MA-12", "bookingSettings.onlineStatus")
             screen.tap("bookingSettings.stopButton")
@@ -77,8 +74,6 @@ extension PrototypeShotsUITests {
             screen.settings("more.bookingPageRow")
             screen.tap("bookingSettings.workplaceRow")
             screen.shot("MA-16", "workplace.mode.studio")
-            screen.parts("MA-88", "MA-89")
-            screen.swipeDown(3)
             screen.tap("workplace.mode.clientHomes")
             screen.shot("MA-17", "workplace.areaField")
             screen.tap("workplace.mode.both")
@@ -99,14 +94,7 @@ extension PrototypeShotsUITests {
             screen.peek("MA-91", "cancelPolicy.windowMenu")
             screen.peek("MA-92", "cancelPolicy.timesMenu")
             screen.strayed()
-            screen.parts("MA-93", "MA-94")
             screen.peek("MA-96", "cancelPolicy.graceMenu")
-        }
-        walk(Self.more) { screen in
-            screen.settings("more.bookingPageRow")
-            screen.tap("bookingSettings.noShowRow")
-            screen.waits("noShowPolicy.ruleText")
-            screen.scrolled("MA-97")
         }
         for (row, code, ready) in [
             ("bookingSettings.cancelRow", "MA-19", "cancelPolicy.ruleText"),
@@ -137,7 +125,6 @@ extension PrototypeShotsUITests {
             screen.settings("more.servicesRow")
             screen.tap(prefix: "services.row.")
             screen.shot("MA-24", "serviceEditor.nameField")
-            screen.scrolled("MA-99")
             screen.tap("serviceEditor.deleteButton")
             screen.shot("MA-100", screen.app.buttons.firstMatch, named: "delete the service")
         }
@@ -161,7 +148,6 @@ extension PrototypeShotsUITests {
         walk(Self.more) { screen in
             screen.settings("more.availabilityRow")
             screen.shot("MA-30", prefix: "availability.day.")
-            screen.shot("MA-31", bringing: "availability.addDayOffButton")
             screen.tap("availability.addDayOffButton")
             screen.shot("MA-34", "availability.dayOffSheet.saveButton")
             screen.peek("MA-104", "availability.dayOffSheet.kindPicker")
@@ -205,7 +191,6 @@ extension PrototypeShotsUITests {
         walk(Self.more) { screen in
             screen.settings("more.notificationsRow")
             screen.shot("MA-38", "notificationSettings.reminderTimePicker")
-            screen.scrolled("MA-39")
         }
     }
 

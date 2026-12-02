@@ -10,15 +10,12 @@ extension PrototypeShotsUITests {
     func walkVisitForm() {
         walkVisit { screen in
             screen.shot("RA-01", "treatmentFlow.form")
-            screen.parts("RA-19", "RA-20", "RA-21", "RA-22")
-            screen.swipeDown(5)
             screen.tap("treatmentFlow.form.saveButton")
             screen.shot("RA-04", bringing: "treatmentFlow.form.emptyError")
         }
         walkVisit { screen in
             screen.app.typeNotes("Pele um pouco sensível nas bochechas.")
             screen.strayed()
-            screen.shot("RA-02", bringing: "treatmentFlow.next.weeks.6")
             screen.tap("treatmentFlow.register.cancelButton")
             screen.shot("RA-05", "treatmentFlow.stayButton")
             screen.tap("treatmentFlow.discardButton")

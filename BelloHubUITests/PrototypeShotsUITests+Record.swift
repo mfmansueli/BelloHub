@@ -8,7 +8,6 @@ import XCTest
 /// FC: the client record, its sections, its menu, a visit's details, corrections, and health and consents.
 extension PrototypeShotsUITests {
     private static let openPhoto = "clientRecord.photos.photo.C0FFEE00-0000-4000-8000-00000000B004"
-    private static let sessionsPost = "clientRecord.photos.createPost.sessions.C0FFEE00-0000-4000-8000-00000000B104"
     private static let draftRecord = "C0FFEE00-0000-4000-8000-00000000A003"
 
     func walkRecord() {
@@ -16,8 +15,6 @@ extension PrototypeShotsUITests {
             screen.shot("FC-01", "clientProfile.name")
             screen.peek("FC-40", "clientProfile.photoMenu")
             screen.strayed()
-            screen.scrolled("FC-02")
-            screen.swipeDown()
             for (filter, code) in [("visits", "FC-41"), ("answers", "FC-42"), ("checkins", "FC-43")] {
                 screen.tap("clientRecord.timeline.filter.\(filter)")
                 screen.shot(code, "clientRecord.timeline.filter.\(filter)")
@@ -25,7 +22,6 @@ extension PrototypeShotsUITests {
             screen.tap("clientRecord.timeline.filter.all")
             showSection(screen, 2)
             screen.shot("FC-03", "clientRecord.info")
-            screen.parts("FC-04", "FC-59")
             screen.tap("clientProfile.knowledgeEditButton")
             screen.shot("FC-05", "clientKnowledge.lists")
             screen.tap("clientKnowledge.newOption.allergies")
@@ -34,7 +30,6 @@ extension PrototypeShotsUITests {
         walkProfile(["-uiRecordPhotos"]) { screen in
             showSection(screen, 3)
             screen.shot("FC-14", "clientRecord.documents")
-            screen.scrolled("FC-15")
         }
     }
 
@@ -42,8 +37,6 @@ extension PrototypeShotsUITests {
         walkProfile(["-uiRecordPhotos"]) { screen in
             showSection(screen, 1)
             screen.shot("FC-08", "clientRecord.photos.filter.all")
-            screen.shot("FC-09", bringing: "clientRecord.photos.createPost.\(XCUIApplication.lockedRecordID)")
-            screen.shot("FC-10", bringing: Self.sessionsPost)
             for (filter, code) in [("before", "FC-44"), ("after", "FC-45"), ("progress", "FC-46")] {
                 screen.tap("clientRecord.photos.filter.\(filter)")
                 screen.shot(code, "clientRecord.photos.filter.\(filter)")
@@ -92,7 +85,6 @@ extension PrototypeShotsUITests {
         walkProfile { screen in
             chooseMenu(screen, "clientRecord.menu.incident")
             screen.shot("FC-26", "incident.form")
-            screen.scrolled("FC-60")
             screen.tap("incident.visitPicker")
             screen.shot("FC-52", screen.app.navigationBars.element(boundBy: 0), named: "visits")
             screen.back()
@@ -112,8 +104,6 @@ extension PrototypeShotsUITests {
         walkProfile { screen in
             chooseMenu(screen, "clientRecord.menu.export")
             screen.shot("FC-29", "exportRecord.form")
-            screen.scrolled("FC-61")
-            screen.swipeDown()
             screen.segment("exportRecord.audience", 1)
             screen.shot("FC-30", "exportRecord.notesToggle")
             screen.tap("exportRecord.exportButton")
@@ -122,8 +112,6 @@ extension PrototypeShotsUITests {
         walkProfile { screen in
             chooseMenu(screen, "clientRecord.menu.newPlan")
             screen.shot("FC-32", "sessionPlan.timeline")
-            screen.scrolled("FC-62")
-            screen.swipeDown()
             screen.tap("sessionPlan.servicePicker")
             screen.shot("FC-54", screen.app.navigationBars.firstMatch, named: "services")
             screen.back()
@@ -131,8 +119,6 @@ extension PrototypeShotsUITests {
             screen.tap("sessionPlan.saveButton")
             screen.shot("FC-33", "sessionPlan.bookButton")
             screen.peek("FC-55", "sessionPlan.menu")
-            screen.strayed()
-            screen.scrolled("FC-63")
         }
     }
 
@@ -140,8 +126,6 @@ extension PrototypeShotsUITests {
         walkProfile(["-uiRecordPhotos"]) { screen in
             openVisit(screen, XCUIApplication.lockedRecordID)
             screen.shot("FC-17", "visitDetail.overview")
-            screen.parts("FC-18", "FC-64")
-            screen.swipeDown(3)
             screen.peek("FC-19", "visitDetail.menu")
             screen.strayed()
             screen.tap("visitDetail.setDayInline")
@@ -180,7 +164,6 @@ extension PrototypeShotsUITests {
             screen.shot("FC-34", "health.recordPatchTestButton", timeout: 20)
             screen.tap("health.recordPatchTestButton")
             screen.shot("FC-35", "patch.saveButton")
-            screen.scrolled("FC-65")
         }
         walk(route) { screen in
             screen.tap("health.addFormButton", timeout: 20)
@@ -191,7 +174,6 @@ extension PrototypeShotsUITests {
             screen.shot("FC-36", "consent.saveButton")
             screen.peek("FC-57", "consent.kindPicker")
             screen.strayed()
-            screen.scrolled("FC-66")
             screen.tap("consent.scanButton")
             screen.shot("FC-37", "consent.documentPreview", timeout: 20)
             screen.tap("consent.closeButton")

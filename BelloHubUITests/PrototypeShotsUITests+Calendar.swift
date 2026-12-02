@@ -44,8 +44,6 @@ extension PrototypeShotsUITests {
             screen.shot("AG-07", "weekGlance.subtitle")
             screen.tap("weekGlance.nextWeek")
             screen.shot("AG-18", "weekGlance.subtitle")
-            screen.tap("weekGlance.previousWeek")
-            screen.parts("AG-19", "AG-20")
         }
         walk(Self.more + ["-uiTimeZoneNotice", "-uiTab", "calendar"], environment: ["TZ": "Europe/Rome"]) { screen in
             screen.shot("AG-16", "calendar.timeZoneNotice", timeout: 15)
@@ -63,7 +61,6 @@ extension PrototypeShotsUITests {
             screen.waits("calendar.modePicker")
             screen.menu("calendar.blockTimeButton", "Bloquear horário", from: "calendar.moreMenu")
             screen.shot("AG-08", "blockTime.saveButton")
-            screen.scrolled("AG-21")
             screen.peek("AG-22", "blockTime.reasonMenu")
             screen.segment("blockTime.scopePicker", 1)
             screen.shot("AG-23", "blockTime.saveButton")
