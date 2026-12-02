@@ -88,6 +88,11 @@ final class PhotoPostUITests: XCTestCase {
         let sheet = app.otherElements["ActivityListView"]
         let close = app.buttons["header.closeButton"]
         XCTAssertTrue(XCUIElement.poll(timeout: 20) { sheet.exists || close.exists }, "the system share sheet")
+        // The system's rows have no identifiers of ours; UI tests run in English.
+        let copy = app.descendants(matching: .any).matching(NSPredicate(format: "label == 'Copy'")).firstMatch
+        let save = app.descendants(matching: .any).matching(NSPredicate(format: "label == 'Save Image'")).firstMatch
+        XCTAssertTrue(copy.waitToExist(timeout: 20), "the sheet's actions are there, so the next line means something")
+        XCTAssertFalse(save.exists, "a client's photo never goes to the camera roll")
     }
 
     func testShareStaysInReachAtTheLargestSize() {

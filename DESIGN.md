@@ -2128,7 +2128,8 @@ size, so nothing is cut. The editor follows light and dark; the post never does.
   Undo and Clear sit under it, and the page does not scroll under the finger.
 - **`TickBoxRow`** (`DesignSystem/Components`): the square box with its sentence; VoiceOver meets a switch. Ticked once
   and remembered (`DefaultsKey.photoPostPermission`, gone with the account). It never blocks Share.
-- **Share** draws each picture only when the place she chose asks for it, from the photos and not from the preview, so a
+- **Share** (`PostShareSheet`, the system sheet without Save Image: a client's photo never goes to the camera roll)
+  draws each picture only when the place she chose asks for it, from the photos and not from the preview, so a
   stroke just drawn or a search still running is always in the picture. In memory, a JPEG with no metadata.
 - **States**: skeletons; "No photos to post"; "The photos couldn't be opened." with Try again; a level-1 line when only
   some opened; a toast when the picture could not be made.

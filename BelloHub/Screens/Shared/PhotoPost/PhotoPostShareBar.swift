@@ -5,12 +5,14 @@
 
 import SwiftUI
 
-/// Share, pinned at the foot of the editor. A `ShareLink` draws the pictures only when a place asks for them.
+/// Share, pinned at the foot of the editor. The pictures are drawn only when a place asks for them.
 struct PhotoPostShareBar: View {
     let items: [PostShareItem]
+    @State private var isSharing = false
+    @Environment(\.locale) private var locale
 
     var body: some View {
-        ShareLink(items: items) { _ in SharePreview(Text("photoPost.title")) } label: {
+        Button { isSharing = true } label: {
             Label { Text("photoPost.share") } icon: { Image(icon: .share) }
         }
         .buttonStyle(.belloPrimary)
@@ -20,5 +22,11 @@ struct PhotoPostShareBar: View {
         .frame(maxWidth: .infinity)
         .fixedSize(horizontal: false, vertical: true)
         .background(Palette.bg)
+        .systemSheet(isPresented: $isSharing) {
+            PostShareSheet(
+                items: items, title: LocalizedStringResource("photoPost.title").resolved(in: locale)
+            ) { isSharing = false }
+            .presentationDetents([.medium, .large])
+        }
     }
 }

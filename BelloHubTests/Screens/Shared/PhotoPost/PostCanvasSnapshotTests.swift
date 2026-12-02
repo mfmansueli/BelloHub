@@ -7,12 +7,16 @@
 import SwiftUI
 import Testing
 
-/// Every template and format of the published picture, with the longest names, in every localization. The picture never
-/// follows the theme or the text size, which the cells (light and dark, default and AX3) hold it to.
+/// Every template and format of the published picture, with the longest names: the longest words, right to left, and the
+/// two first markets in the everyday run, every localization in the full sweep. The picture never follows the theme or
+/// the text size, which the cells (light and dark, default and AX3) hold it to.
 @MainActor
 @Suite("Post canvas snapshots")
 struct PostCanvasSnapshotTests {
-    private static let cells: [SnapshotConfiguration] = SnapshotSweep.localizations.flatMap { localization in
+    private static let localizations: [AppLocalization] =
+        ProcessInfo.processInfo.environment["BELLO_SNAPSHOT_SWEEP"] == "full"
+            ? SnapshotSweep.localizations : [.de, .ar, .en, .ptBR]
+    private static let cells: [SnapshotConfiguration] = localizations.flatMap { localization in
         [DynamicTypeSize.large, .accessibility3].flatMap { size in
             [SnapshotConfiguration.Theme.light, .dark].map { theme in
                 SnapshotConfiguration(localization: localization, theme: theme, typeSize: size, screenWidth: 402)
