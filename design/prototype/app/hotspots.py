@@ -1,0 +1,235 @@
+# -*- coding: utf-8 -*-
+"""What can be tapped in each picture, and where it goes (build.py uses it).
+
+  captures/hot.json   {code: {"size": [w, h], "els": [{id, label, kind, x, y, w, h}]}}, in points of the picture
+  captures/walk.json  what the UI-test walk learned: [{from, id, label, frame, to}]
+  links.json          {code: [{"id", "frame", "to"}]}; to = a code, "back", "dismiss" or "tab:0" to "tab:4"
+"""
+import re
+from collections import Counter, OrderedDict
+
+BUTTON, NAVBAR, TABBAR, SEGMENTED, SWITCH, LINK, KEYBOARD, CELL, WINDOW = 9, 21, 22, 37, 40, 42, 19, 75, 4
+COLLECTION, ALERT, SHEET = 32, 7, 5
+KINDS = {9: 'button', 16: 'button', 14: 'button', 12: 'button', 10: 'button', 40: 'switch', 41: 'switch', 42: 'link',
+         49: 'field', 50: 'field', 52: 'field', 45: 'field', 54: 'menuItem', 33: 'other', 39: 'other', 94: 'other'}
+TABS = 'home clients calendar alerts more'.split()
+FIRST = ['IN-01', 'CL-01', 'AG-01', 'AL-01', 'MA-01']
+CLOSES = re.compile(r'(close|cancel|done|dismiss|stay|keep|notnow|later)(button)?$', re.I)
+UUID = re.compile(r'[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}')
+
+
+# ---------- what can be tapped ----------
+
+def clip(frame, size):
+    x, y, w, h = frame
+    left, top, right, bottom = max(0, x), max(0, y), min(size[0], x + w), min(size[1], y + h)
+    return (left, top, right - left, bottom - top) if right - left >= 12 and bottom - top >= 12 else None
+
+
+def inside(point, frame):
+    return frame[0] <= point[0] <= frame[0] + frame[2] and frame[1] <= point[1] <= frame[1] + frame[3]
+
+
+def elements(tree):
+    """The tappable elements of one saved tree (PrototypeNode.swift)."""
+    size = next((n['f'][2:] for n in tree if n['t'] == WINDOW), tree[0]['f'][2:])
+    parents, stack = [], []
+    for node in tree:
+        while stack and stack[-1]['d'] >= node['d']:
+            stack.pop()
+        parents.append(list(stack))
+        stack.append(node)
+    covers = [(i, n['f']) for i, n in enumerate(tree) if n['t'] in (TABBAR, KEYBOARD)]
+    navs = [n['f'] for n in tree if n['t'] == NAVBAR]
+    small = [n for n in tree if n['t'] == COLLECTION and n['f'][2] <= 320]
+    menu = bool(small) and not navs and not covers
+    found, seen_segments = [], Counter()
+    for i, node in enumerate(tree):
+        up = parents[i]
+        kind = KINDS.get(node['t'])
+        if kind is None or not node['e'] or any(p['t'] == KEYBOARD for p in up):
+            continue
+        frame = clip(node['f'], size)
+        if frame is None:
+            continue
+        middle = (frame[0] + frame[2] / 2, frame[1] + frame[3] / 2)
+        if any(i < c and inside(middle, f) for c, f in covers):
+            continue
+        ident, control = node['i'], next((p for p in up if p['t'] == SEGMENTED), None)
+        if control is not None:
+            kind = 'segment'
+            ident = f'{control["i"]}#{seen_segments[id(control)]}'
+            seen_segments[id(control)] += 1
+        elif any(p['t'] == TABBAR for p in up):
+            kind = 'tab'
+            ident = node['i'] or f'tab:{len([f for f in found if f["kind"] == "tab"])}'
+        elif any(p['t'] == NAVBAR for p in up) and (ident == 'BackButton' or (node['t'] == BUTTON and not ident and frame[0] < 40)):
+            kind = 'back'
+        elif menu and node['t'] == BUTTON:
+            kind = 'menuItem'
+        elif node['t'] == BUTTON and ident == '' and node['l'] in ('Capturador de Folhas', 'Sheet Grabber'):
+            continue
+        found.append(dict(id=ident, label=node['l'].replace('\n', ' ')[:80], kind=kind, x=frame[0], y=frame[1], w=frame[2],
+                          h=frame[3], _i=i, _up=[id(p) for p in up], _node=id(node)))
+    # The deepest useful element: a nameless button around (or inside) a named one is dropped.
+    named = {f['_node'] for f in found if f['id']}
+    kept = []
+    for one in found:
+        if not one['id'] and one['kind'] == 'button':
+            if any(p in named for p in one['_up']):
+                continue
+            if any(one['_node'] in other['_up'] for other in found):
+                continue
+        elif one['id'] and one['kind'] in ('button', 'switch') and any(p['_node'] in one['_up'] and p['id'] == one['id'] for p in kept):
+            continue
+        kept.append(one)
+    tabs = [k for k in kept if k['kind'] == 'tab']
+    for k in kept:
+        if k['kind'] == 'tab':
+            name = k['id'].rsplit('.', 1)[-1]
+            k['index'] = TABS.index(name) if name in TABS else tabs.index(k)
+        for private in ('_i', '_up', '_node'):
+            del k[private]
+    once, unique = set(), []
+    for k in kept:
+        key = (k['id'], k['x'], k['y'], k['w'], k['h'])
+        if key not in once:
+            once.add(key)
+            unique.append(k)
+    dismiss = outside(tree, size, menu)
+    return dict(size=size, els=([dismiss] if dismiss else []) + unique)
+
+
+def outside(tree, size, menu):
+    """The area beside a menu, a question or a sheet, which closes it."""
+    question = any(n['t'] in (ALERT, SHEET) for n in tree) or any(n['i'] == 'PopoverDismissRegion' for n in tree)
+    dims = [i for i, n in enumerate(tree) if n['f'][2] >= size[0] * 2 and n['f'][3] >= size[1] * 2]
+    if menu or question:
+        return dict(id='outside', label='', kind='dismiss', x=0, y=0, w=size[0], h=size[1])
+    if dims:
+        tops = [n['f'][1] for n in tree[dims[-1] + 1:] if n['f'][2] >= size[0] - 40 and 40 < n['f'][1] and n['f'][3] > 150
+                and n['f'][1] + n['f'][3] >= size[1] - 4]
+        if tops and min(tops) > 40:
+            return dict(id='outside', label='', kind='dismiss', x=0, y=0, w=size[0], h=min(tops))
+    return None
+
+
+# ---------- where it goes ----------
+
+def shape(ident):
+    """home.visit.<uuid> and home.visit.<another uuid> open the same screen; so do row.0 and row.1."""
+    return re.sub(r'(?<=\.)\d+$', '*', UUID.sub('*', ident))
+
+
+def top_of(code, screens):
+    seen = set()
+    while screens[code].get('above') and code not in seen:
+        seen.add(code)
+        code = screens[code]['above']
+    return code
+
+
+def learned(walk, screens, hot):
+    """{identifier shape: [targets]}, most often seen first."""
+    count = OrderedDict()
+    for link in walk:
+        if link['id'] in ('', 'scroll', 'BackButton') or link['id'].startswith('tab:') or link['to'] not in screens:
+            continue
+        count.setdefault(shape(link['id']), Counter())[top_of(link['to'], screens)] += 1
+    return {key: [c for c, _ in targets.most_common()] for key, targets in count.items()}
+
+
+def by_hand(screen, el):
+    for key, target in (screen.get('links') or {}).items():
+        if el['id'] == key or (el['label'] and el['label'] == key):
+            return target
+        if key.endswith('*') and (el['id'].startswith(key[:-1]) or el['label'].startswith(key[:-1])):
+            return target
+    return None
+
+
+def links(screens, hot, walk):
+    known = learned(walk, screens, hot)
+    out = OrderedDict()
+    exact = {}
+    for link in walk:
+        if link.get('from') and link['id'] != 'scroll' and link['to'] in screens:
+            exact.setdefault(link['from'], []).append(link)
+    for code, screen in screens.items():
+        if code not in hot:
+            continue
+        rows = []
+        for el in hot[code]['els']:
+            target = target_of(code, screen, el, screens, hot, exact.get(code, []), known)
+            if target:
+                rows.append(dict(id=el['id'] or el['label'], frame=[el['x'], el['y'], el['w'], el['h']], to=target))
+        for link in exact.get(code, []):     # touched, but not an element of its own (a drawn cell, a grid)
+            size = hot[code]['size']
+            frame = clip(link['frame'], size)
+            if frame and not any(r['id'] == link['id'] or r['to'] == link['to'] for r in rows) and not any(
+                    e['id'] == link['id'] and e['id'] for e in hot[code]['els']):
+                rows.append(dict(id=link['id'] or link['label'], frame=list(frame), to=link['to']))
+        if rows:
+            out[code] = rows
+    return out
+
+
+def target_of(code, screen, el, screens, hot, exact, known):
+    hand = by_hand(screen, el)
+    if hand:
+        return None if hand == 'none' else hand
+    if el['kind'] == 'dismiss':
+        return 'dismiss'
+    if el['kind'] == 'tab':
+        return f'tab:{el["index"]}'
+    for link in exact:
+        if link['id'] == el['id'] and (el['id'] or link['label'] == el['label']):
+            if el['id'] and shape(el['id']) == el['id'] and sum(1 for o in hot[code]['els'] if o['id'] == el['id']) > 1 \
+                    and abs(link['frame'][1] - el['y']) > 40:
+                continue
+            return link['to']
+    if el['kind'] == 'back':
+        return 'back'
+    if el['id']:
+        options = [t for t in known.get(shape(el['id']), []) if t != code and top_of(code, screens) != t]
+        if options:
+            opens = [t for t in options if t in screen['opens']]
+            usual = [t for t in options if screens[t]['state'] != 'variation']
+            return (opens or usual or options)[0]
+        if el['kind'] in ('button', 'link') and (CLOSES.search(el['id']) or el['id'] == 'back'):
+            return 'back' if el['id'] == 'back' else 'dismiss'
+    elif el['label'] in ('Fechar', 'Cancelar') and el['kind'] == 'button':
+        return 'dismiss'
+    return None
+
+
+# ---------- coverage ----------
+
+def coverage(screens, hot, made):
+    captured = [c for c, s in screens.items() if s['path']]
+    ways = {c: {r['to'] for r in made.get(c, [])} for c in screens}
+    for code, screen in screens.items():
+        for side in ('below', 'above'):
+            if screen.get(side):
+                ways[code].add(screen[side])
+    reached, queue = set(), [c for c in ['EN-01', 'WB-01', 'WB-43'] + FIRST + [c for c, s in screens.items() if s.get('entry')]]
+    while queue:
+        code = queue.pop()
+        if code in reached:
+            continue
+        reached.add(code)
+        queue += [t for t in ways[code] if t in screens]
+        queue += [c for c, s in screens.items() if s.get('of') == code]
+    no_in = [c for c in captured if c not in reached]
+    by_taps = {t for c in screens for t in ways[c]} | set(FIRST)
+    no_out = [c for c in captured if c in hot and not ways[c]]
+    no_hot = [c for c in captured if c not in hot]
+    dead = [f'{c}>{t}' for c in captured if c in hot for t in screens[c]['opens'] if t not in ways[c] and screens[t]['path']]
+    variations = [c for c in captured if screens[c]['state'] == 'variation' and c not in by_taps]
+    print(f'captured {len(captured)} / {len(screens)}; with elements {len([c for c in captured if c in hot])}; '
+          f'links {sum(len(r) for r in made.values())}')
+    print(f'no way in ({len(no_in)}): ' + ' '.join(no_in))
+    print(f'reached only as a state of another screen ({len(variations)}): ' + ' '.join(variations))
+    print(f'no way out ({len(no_out)}): ' + ' '.join(no_out))
+    print(f'no elements saved ({len(no_hot)}): ' + ' '.join(no_hot))
+    print(f'"opens" without a hotspot ({len(dead)}): ' + ' '.join(dead))

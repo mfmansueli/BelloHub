@@ -18,12 +18,16 @@ import re
 import subprocess
 import sys
 import time
+import hotspots
 from collections import Counter, OrderedDict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 CAPTURES = os.path.join(HERE, 'captures')
 INFO = os.path.join(CAPTURES, 'info.json')
+HOT = os.path.join(CAPTURES, 'hot.json')
+WALK = os.path.join(CAPTURES, 'walk.json')
+LINKS = os.path.join(HERE, 'links.json')
 PAGE = os.path.join(HERE, 'index.html')
 WIDTH = 780                     # 390 points at 2x
 QUALITY = 45
@@ -150,12 +154,51 @@ def take(folder, screens):
             'date': time.strftime('%Y-%m-%d', time.localtime(os.path.getmtime(source))),
             'source': came.get('test') or came.get('spec') or 'capture'}
         taken += 1
+    take_hotspots(folder, screens)
     with open(INFO, 'w', encoding='utf-8') as f:
         rows = ',\n'.join(f'  {json.dumps(code)}: {json.dumps(info[code], ensure_ascii=False)}' for code in sorted(info))
         f.write('{\n' + rows + '\n}\n')
     print(f'{taken} pictures taken from {folder}')
     if unknown:
         print('not in the catalog: ' + ' '.join(unknown))
+
+
+def read_json(path, empty):
+    return json.loads(read(path)) if os.path.exists(path) else empty
+
+
+def write_rows(path, rows, ends):
+    with open(path, 'w', encoding='utf-8') as f:
+        f.write(ends[0] + '\n' + ',\n'.join(rows) + '\n' + ends[1] + '\n')
+
+
+def short(value):
+    return json.dumps(value, ensure_ascii=False, separators=(',', ':'))
+
+
+def take_hotspots(folder, screens):
+    """<CODE>.tree.json (the app's walk) or <CODE>.json (the web pages) into hot.json; links-*.json into walk.json."""
+    hot, walk = read_json(HOT, {}), read_json(WALK, [])
+    for name in sorted(os.listdir(folder)):
+        code = name.split('.')[0]
+        if name.startswith('links-') and name.endswith('.json'):
+            fresh = read_json(os.path.join(folder, name), [])
+            redone = {link['to'] for link in fresh}
+            walk = [link for link in walk if link['to'] not in redone] + fresh
+        elif code in screens and name.endswith('.tree.json'):
+            hot[code] = hotspots.elements(read_json(os.path.join(folder, name), []))
+        elif code in screens and name == code + '.json':
+            hot[code] = read_json(os.path.join(folder, name), {})
+    write_rows(HOT, [f'{json.dumps(c)}:{short(hot[c])}' for c in sorted(hot) if c in screens], '{}')
+    write_rows(WALK, [short(link) for link in sorted(walk, key=lambda l: (l['to'], l['id']))], '[]')
+
+
+def make_links(screens):
+    hot, walk = read_json(HOT, {}), read_json(WALK, [])
+    hot = {c: h for c, h in hot.items() if screens.get(c, {}).get('path')}
+    made = hotspots.links(screens, hot, walk)
+    write_rows(LINKS, [f'{json.dumps(c)}:{short(made[c])}' for c in made], '{}')
+    return hot, made
 
 
 # ---------- checks ----------
@@ -181,6 +224,10 @@ def check(catalog, screens, sets):
         for path in area['paths']:
             wrong += [f'path "{path["title"]}" goes to {code}, which does not exist'
                       for code in path['steps'] if code not in screens]
+    for code, screen in screens.items():
+        near = [screen[k] for k in ('below', 'above') if screen.get(k)] + list((screen.get('links') or {}).values())
+        wrong += [f'{code} links to {t}, which does not exist' for t in near
+                  if t not in screens and not re.match(r'(back|dismiss|none|tab:[0-4])$', t)]
     wrong += [f'no screen opens {code}' for code in screens if code not in reached]
     for group in sets:
         entry = group['entry']
@@ -415,6 +462,7 @@ def main(args):
     if args != ['--check']:
         wrong += [f'dead link #{h}' for h in build(catalog, screens, beside, sets)]
         report(catalog, screens)
+        hotspots.coverage(screens, *make_links(screens))
     for line in wrong:
         print('error: ' + line, file=sys.stderr)
     sys.exit(1 if wrong else 0)

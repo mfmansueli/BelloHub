@@ -1,0 +1,12 @@
+[
+{"id":"scroll","label":"","frame":[0,0,0,0],"from":"IN-01","to":"IN-02"},
+{"id":"home.avatarButton","label":"Acesso rápido","frame":[335,78,48,48],"to":"IN-04"},
+{"id":"home.quick.registerVisit","label":"Registrar atendimento","frame":[20,502,362,53],"to":"IN-05"},
+{"id":"home.avatarButton","label":"Acesso rápido","frame":[335,78,48,48],"from":"IN-11","to":"IN-12"},
+{"id":"home.today.reminders","label":"Lembretes prontos para enviar, 2","frame":[20,617,362,64],"to":"IN-14"},
+{"id":"followUps.filter.birthdays","label":"Aniversários, 1","frame":[166,220,131,44],"to":"IN-15"},
+{"id":"followUps.menu.postVisit:A9902200-0000-4000-8000-000000000101","label":"Mais opções","frame":[241,648,44,44],"to":"IN-16"},
+{"id":"followUps.action.reminder:A9902200-0000-4000-8000-000000000102","label":"Enviar lembrete","frame":[36,444,169,52],"from":"IN-14","to":"IN-17"},
+{"id":"messageClient.replyRow","label":"Resposta rápida, Confirmar agendamento","frame":[20,224,362,56],"from":"IN-17","to":"IN-18"},
+{"id":"messageClient.reply.newButton","label":"Nova resposta","frame":[16,167,370,86],"from":"IN-18","to":"IN-19"}
+]

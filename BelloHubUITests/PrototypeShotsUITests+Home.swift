@@ -29,15 +29,18 @@ extension PrototypeShotsUITests {
             screen.shot("IN-06", "home.pageOffline")
         }
         walk(Self.home + ["-uiPlan", "none", "-uiRegisteredClients", "8"]) { screen in
-            screen.shot("IN-07", "home.registrationCard")
+            screen.shot("IN-07", bringing: "home.registrationCard")
         }
         walk(Self.more + [
             "-uiInbox", "newClientHeld", "-uiRegisteredClients", "10", "-uiPlan", "none"
         ]) { screen in
-            screen.shot("IN-08", "home.heldClientsCard", timeout: 20)
+            screen.waits("home.heldClientsCard", timeout: 20)
+            screen.shot("IN-08", bringing: "home.heldClientsCard")
         }
         walk(Self.home + ["-uiVisitToClose"]) { screen in
-            screen.shot("IN-09", prefix: "toClose.visit.")
+            let visit = screen.app.element(withPrefix: "toClose.visit.")
+            guard visit.waitToExist(timeout: 10) else { return screen.miss("IN-09: no visit to close") }
+            screen.shot("IN-09", bringing: visit.identifier)
         }
         walk(Self.more + ["-uiTimeZoneNotice", "-uiTab", "home"], environment: ["TZ": "Europe/Rome"]) { screen in
             screen.shot("IN-10", "home.timeZoneNotice", timeout: 15)
@@ -48,7 +51,8 @@ extension PrototypeShotsUITests {
             screen.shot("IN-12", "home.quickAccess.iCloudFull")
         }
         walk(Self.home + ["-uiInbox", "fixtures"]) { screen in
-            screen.shot("IN-13", "home.today.requests", timeout: 20)
+            screen.waits("home.today.requests", timeout: 20)
+            screen.shot("IN-13", bringing: "home.today.requests")
         }
     }
 
