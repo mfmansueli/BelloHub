@@ -193,10 +193,10 @@ def take_hotspots(folder, screens):
     write_rows(WALK, [short(link) for link in sorted(walk, key=lambda l: (l['to'], l['id']))], '[]')
 
 
-def make_links(screens):
+def make_links(catalog, screens):
     hot, walk = read_json(HOT, {}), read_json(WALK, [])
     hot = {c: h for c, h in hot.items() if screens.get(c, {}).get('path')}
-    made = hotspots.links(screens, hot, walk)
+    made = hotspots.links(screens, hot, walk, catalog.get('links'))
     write_rows(LINKS, [f'{json.dumps(c)}:{short(made[c])}' for c in made], '{}')
     return hot, made
 
@@ -227,7 +227,7 @@ def check(catalog, screens, sets):
     for code, screen in screens.items():
         near = [screen[k] for k in ('below', 'above') if screen.get(k)] + list((screen.get('links') or {}).values())
         wrong += [f'{code} links to {t}, which does not exist' for t in near
-                  if t not in screens and not re.match(r'(back|dismiss|none|tab:[0-4])$', t)]
+                  if isinstance(t, str) and t not in screens and not re.match(r'(back|dismiss|tab:[0-4]|SY-\d\d)$', t)]
     wrong += [f'no screen opens {code}' for code in screens if code not in reached]
     for group in sets:
         entry = group['entry']
@@ -459,10 +459,15 @@ def main(args):
         sys.exit(__doc__)
     beside, sets = proposals(catalog)
     wrong = check(catalog, screens, sets)
+    hot, made = read_json(HOT, {}), read_json(LINKS, {})
+    if args != ['--check']:
+        hot, made = make_links(catalog, screens)
+    neither = hotspots.unanswered({c: h for c, h in hot.items() if screens.get(c, {}).get('path')}, made)
+    wrong += [f'{code}: "{el["id"] or el["label"]}" goes nowhere and says nothing' for code, el in neither]
     if args != ['--check']:
         wrong += [f'dead link #{h}' for h in build(catalog, screens, beside, sets)]
         report(catalog, screens)
-        hotspots.coverage(screens, *make_links(screens))
+        hotspots.coverage(screens, hot, made)
     for line in wrong:
         print('error: ' + line, file=sys.stderr)
     sys.exit(1 if wrong else 0)

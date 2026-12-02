@@ -47,7 +47,7 @@ def elements(tree):
     for i, node in enumerate(tree):
         up = parents[i]
         kind = KINDS.get(node['t'])
-        if kind is None or not node['e'] or any(p['t'] == KEYBOARD for p in up):
+        if kind is None or any(p['t'] == KEYBOARD for p in up):
             continue
         frame = clip(node['f'], size)
         if frame is None:
@@ -70,7 +70,7 @@ def elements(tree):
         elif node['t'] == BUTTON and ident == '' and node['l'] in ('Capturador de Folhas', 'Sheet Grabber'):
             continue
         found.append(dict(id=ident, label=node['l'].replace('\n', ' ')[:80], kind=kind, x=frame[0], y=frame[1], w=frame[2],
-                          h=frame[3], _i=i, _up=[id(p) for p in up], _node=id(node)))
+                          h=frame[3], s=int(node['s']), off=int(not node['e']), _i=i, _up=[id(p) for p in up], _node=id(node)))
     # The deepest useful element: a nameless button around (or inside) a named one is dropped.
     named = {f['_node'] for f in found if f['id']}
     kept = []
@@ -90,6 +90,10 @@ def elements(tree):
             k['index'] = TABS.index(name) if name in TABS else tabs.index(k)
         for private in ('_i', '_up', '_node'):
             del k[private]
+        if not k['s'] or k['kind'] == 'tab':
+            del k['s']
+        if not k['off']:
+            del k['off']
     once, unique = set(), []
     for k in kept:
         key = (k['id'], k['x'], k['y'], k['w'], k['h'])
@@ -139,16 +143,30 @@ def learned(walk, screens, hot):
     return {key: [c for c, _ in targets.most_common()] for key, targets in count.items()}
 
 
-def by_hand(screen, el):
-    for key, target in (screen.get('links') or {}).items():
-        if el['id'] == key or (el['label'] and el['label'] == key):
-            return target
-        if key.endswith('*') and (el['id'].startswith(key[:-1]) or el['label'].startswith(key[:-1])):
-            return target
-    return None
+def by_hand(table, el):
+    """The answer written in the catalog: the exact identifier or label, else the longest beginning ("row.*")."""
+    table = table or {}
+    for name in (el['id'], el['label']):
+        if name and name in table:
+            return table[name]
+    if el.get('off'):
+        return None
+    begins = [k for k in table if k.endswith('*') and (el['id'].startswith(k[:-1]) or el['label'].startswith(k[:-1]))]
+    return table[max(begins, key=len)] if begins else None
 
 
-def links(screens, hot, walk):
+WRITES = 'Abre o teclado para escrever.'
+FLIPS = 'A chave liga e desliga aqui mesmo.'
+CHOSEN = 'Já está escolhido.'
+WAITS = 'Fica apagado até preencher o que falta.'
+
+
+def answer(made):
+    """A target as a row of links.json: a place to go, or what happens right there."""
+    return dict(does=made['does']) if isinstance(made, dict) else dict(to=made)
+
+
+def links(screens, hot, walk, everywhere=None):
     known = learned(walk, screens, hot)
     out = OrderedDict()
     exact = {}
@@ -160,13 +178,13 @@ def links(screens, hot, walk):
             continue
         rows = []
         for el in hot[code]['els']:
-            target = target_of(code, screen, el, screens, hot, exact.get(code, []), known)
+            target = target_of(code, screen, el, screens, hot, exact.get(code, []), known, everywhere)
             if target:
-                rows.append(dict(id=el['id'] or el['label'], frame=[el['x'], el['y'], el['w'], el['h']], to=target))
+                rows.append(dict(id=el['id'] or el['label'], frame=[el['x'], el['y'], el['w'], el['h']], **answer(target)))
         for link in exact.get(code, []):     # touched, but not an element of its own (a drawn cell, a grid)
             size = hot[code]['size']
             frame = clip(link['frame'], size)
-            if frame and not any(r['id'] == link['id'] or r['to'] == link['to'] for r in rows) and not any(
+            if frame and not any(r['id'] == link['id'] or r.get('to') == link['to'] for r in rows) and not any(
                     e['id'] == link['id'] and e['id'] for e in hot[code]['els']):
                 rows.append(dict(id=link['id'] or link['label'], frame=list(frame), to=link['to']))
         if rows:
@@ -174,12 +192,14 @@ def links(screens, hot, walk):
     return out
 
 
-def target_of(code, screen, el, screens, hot, exact, known):
-    hand = by_hand(screen, el)
+def target_of(code, screen, el, screens, hot, exact, known, everywhere):
+    hand = by_hand(screen.get('links'), el)
     if hand:
-        return None if hand == 'none' else hand
+        return hand
     if el['kind'] == 'dismiss':
         return 'dismiss'
+    if el.get('off'):
+        return dict(does=WAITS)
     if el['kind'] == 'tab':
         return f'tab:{el["index"]}'
     for link in exact:
@@ -196,18 +216,44 @@ def target_of(code, screen, el, screens, hot, exact, known):
             opens = [t for t in options if t in screen['opens']]
             usual = [t for t in options if screens[t]['state'] != 'variation']
             return (opens or usual or options)[0]
+    hand = by_hand(everywhere, el)
+    if hand:
+        return hand
+    if el['id']:
         if el['kind'] in ('button', 'link') and (CLOSES.search(el['id']) or el['id'] == 'back'):
             return 'back' if el['id'] == 'back' else 'dismiss'
     elif el['label'] in ('Fechar', 'Cancelar') and el['kind'] == 'button':
         return 'dismiss'
+    if el.get('off'):
+        return dict(does=WAITS)
+    if el.get('s') and el['kind'] in ('segment', 'button'):
+        return dict(does=CHOSEN)
+    if el['kind'] == 'field':
+        return dict(does=WRITES)
+    if el['kind'] == 'switch':
+        return dict(does=FLIPS)
     return None
+
+
+def same_place(one, two):
+    return one['frame'] == [two['x'], two['y'], two['w'], two['h']]
+
+
+def unanswered(hot, made):
+    """Every element with neither a place to go nor a sentence: there must be none."""
+    out = []
+    for code, picture in hot.items():
+        rows = made.get(code, [])
+        out += [(code, el) for el in picture['els']
+                if not any(same_place(r, el) and r['id'] == (el['id'] or el['label']) for r in rows)]
+    return out
 
 
 # ---------- coverage ----------
 
 def coverage(screens, hot, made):
     captured = [c for c, s in screens.items() if s['path']]
-    ways = {c: {r['to'] for r in made.get(c, [])} for c in screens}
+    ways = {c: {r['to'] for r in made.get(c, []) if 'to' in r} for c in screens}
     for code, screen in screens.items():
         for side in ('below', 'above'):
             if screen.get(side):
@@ -226,6 +272,13 @@ def coverage(screens, hot, made):
     no_hot = [c for c in captured if c not in hot]
     dead = [f'{c}>{t}' for c in captured if c in hot for t in screens[c]['opens'] if t not in ways[c] and screens[t]['path']]
     variations = [c for c in captured if screens[c]['state'] == 'variation' and c not in by_taps]
+    total = sum(len(h['els']) for h in hot.values())
+    does = Counter(r['does'] for rows in made.values() for r in rows if 'does' in r)
+    open_ones = unanswered(hot, made)
+    print(f'elements {total}: to {total - sum(does.values()) - len(open_ones)}, does {sum(does.values())}, '
+          f'neither {len(open_ones)}')
+    for words, count in does.most_common():
+        print(f'  does {count}: {words}')
     print(f'captured {len(captured)} / {len(screens)}; with elements {len([c for c in captured if c in hot])}; '
           f'links {sum(len(r) for r in made.values())}')
     print(f'no way in ({len(no_in)}): ' + ' '.join(no_in))

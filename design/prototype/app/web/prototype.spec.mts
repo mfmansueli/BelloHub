@@ -13,8 +13,8 @@ import { expect, open, tap, test } from '../../../../web/test/e2e/support';
 const OUT = process.env['PROTOTYPE_DIR'] ?? '';
 const DAY = 24 * 60;
 const WINDOW = { width: 402, height: 874 };
-/** A legal text is many windows long; the picture keeps the first ones. */
-const TALLEST = 2200;
+/** Every page is one whole picture, the legal texts too. */
+const TALLEST = 14_000;
 
 const operator = JSON.parse(readFileSync(resolve(import.meta.dirname, '../../../../Config/Legal/operator.json'), 'utf8')) as Record<'name' | 'address', string>;
 /** The person's name inside the operator's, and the street: they never go in a picture. */
@@ -114,20 +114,31 @@ async function hotspots(page: Page): Promise<unknown> {
       .flatMap((el) => {
         const box = el.getBoundingClientRect();
         const top = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2);
-        if (el.matches(':disabled') || box.width < 8 || box.height < 8 || top === null || !(el.contains(top) || top.contains(el))) return [];
+        if (el instanceof HTMLLabelElement && el.querySelector('input') === null && el.control !== null) return [];
+        const off = el.matches(':disabled, [aria-disabled="true"]') ? { off: 1 } : {};
+        if (box.width < 8 || box.height < 8 || top === null || !(el.contains(top) || top.contains(el))) return [];
         const inner = el.querySelector<HTMLElement>('[data-testid]');
         const id = el.dataset['testid'] ?? inner?.dataset['testid'] ?? el.getAttribute('href') ?? el.id;
         const label = (el.getAttribute('aria-label') ?? el.innerText).trim().replace(/\s+/g, ' ').slice(0, 80);
         const [x, y, w, h] = [box.x, box.y, box.width, box.height].map(Math.round);
-        return [{ id, label, kind: kinds[el.tagName] ?? 'button', x, y, w, h }];
+        return [{ id, label, kind: kinds[el.tagName] ?? 'button', x, y, w, h, ...off }];
       });
-    return { size: [window.innerWidth, window.innerHeight], els };
+    const sheet = document.querySelector('dialog[open], [role="dialog"]')?.getBoundingClientRect();
+    const beside = sheet === undefined || sheet.y < 40 ? [] : [{ id: 'outside', label: '', kind: 'dismiss', x: 0, y: 0, w: window.innerWidth, h: Math.round(sheet.y) }];
+    return { size: [window.innerWidth, window.innerHeight], els: [...beside, ...els] };
   });
 }
 
 async function shotSlots(page: Page, code: string): Promise<void> {
   await expect(page.locator('[data-testid^="slot-"]').first()).toBeVisible();
   await save(page, code);
+}
+
+/** The end of a sheet that scrolls: whatever scrolls in it goes to its last row. */
+async function toEnd(page: Page, sheet: string): Promise<void> {
+  await page.getByTestId(sheet).evaluate((root) => {
+    for (const el of [root, ...root.querySelectorAll('*')]) el.scrollTop = el.scrollHeight;
+  });
 }
 
 // MARK: Booking
@@ -141,6 +152,8 @@ test('WB-01 to WB-03 booking page', async ({ page, slugFor }) => {
   await expect(page.getByTestId('credentials-sheet')).toBeHidden();
   await page.getByTestId('lang-open').click();
   await shot(page, 'WB-03', 'lang-sheet', true);
+  await toEnd(page, 'lang-sheet');
+  await shot(page, 'WB-72', 'lang-sheet', true);
 });
 
 test('WB-04 paused', async ({ page, slugFor }) => {
@@ -378,4 +391,126 @@ test('WB-49 expired visit link', async ({ page, mock, slugFor }) => {
   await open(page, `/m/${await mock.seedExpired(slugFor('maria'))}`);
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   await save(page, 'WB-49');
+});
+
+// MARK: What each button leads to
+
+test('WB-50 notice, WB-69 her page in English', async ({ page, slugFor }) => {
+  await open(page, `/${slugFor('maria')}`);
+  await page.getByTestId('notice-open').click();
+  await shot(page, 'WB-50', 'notice-sheet', true);
+  await toEnd(page, 'notice-sheet');
+  await shot(page, 'WB-71', 'notice-sheet', true);
+  await page.keyboard.press('Escape');
+  await page.getByTestId('lang-open').click();
+  await page.getByTestId('lang-en').click();
+  await expect(page.getByTestId('lang-sheet')).toBeHidden();
+  await shot(page, 'WB-69', 'services');
+});
+
+test('WB-51 to WB-53 calendar and personal link', async ({ page, mock, slugFor, context }) => {
+  test.slow();
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await bookUntilResult(page, slugFor('maria'));
+  await expect(page.getByTestId('booking-card')).toBeVisible();
+  await page.getByTestId('copy-link').click();
+  await expect(page.getByTestId('copy-status')).not.toBeEmpty();
+  await shot(page, 'WB-53', 'booking-card');
+  const { token } = await mock.seed({ slug: slugFor('maria'), startsInMinutes: 3 * DAY });
+  await open(page, `/m/${token}`);
+  await page.getByTestId('add-calendar').click();
+  await shot(page, 'WB-51', 'calendar-sheet', true);
+  await page.getByTestId('ics-download').click();
+  await expect(page.getByTestId('calendar-sheet').getByRole('status')).toBeVisible();
+  await shot(page, 'WB-52', 'calendar-sheet', true);
+});
+
+test('WB-54 she will be there, WB-55 she cannot come', async ({ page, mock, slugFor }) => {
+  const { token } = await mock.seed({ slug: slugFor('maria'), startsInMinutes: 3 * DAY });
+  await open(page, `/m/${token}`);
+  await page.getByTestId('attend-no').click();
+  await shot(page, 'WB-55', 'attend-no-text');
+  await open(page, `/m/${token}`);
+  await page.getByTestId('attend-yes').click();
+  await shot(page, 'WB-54', 'attend-thanks');
+});
+
+test('WB-56 to WB-59 her data', async ({ page, mock, slugFor }) => {
+  const { token } = await mock.seed({ slug: slugFor('maria'), startsInMinutes: 3 * DAY });
+  await open(page, `/m/${token}/data`);
+  await page.getByTestId('ask-copy').click();
+  await shot(page, 'WB-56', 'request-sheet', true);
+  await page.getByTestId('request-name').fill(DEFAULTS.name);
+  await page.getByTestId('request-phone').fill(DEFAULTS.phone);
+  await page.getByTestId('send-request').click();
+  await expect(page.getByTestId('request-sheet')).toBeHidden();
+  await shot(page, 'WB-58', 'ask-copy');
+  await page.getByTestId('ask-delete').click();
+  await shot(page, 'WB-57', 'request-sheet', true);
+  await page.getByTestId('cancel-request').click();
+  await page.locator('details.well summary').click();
+  await expect(page.locator('details.well')).toHaveAttribute('open', '');
+  await shot(page, 'WB-59', 'ask-copy');
+});
+
+test('WB-60 next month, WB-61 another day, WB-62 on the waiting list', async ({ page, slugFor }) => {
+  await chooseService(page, slugFor('maria'));
+  await expect(page.locator('[data-testid^="slot-"]').first()).toBeVisible();
+  const days = page.locator('[data-testid^="day-"]:not(:disabled):not([aria-disabled="true"])');
+  await days.nth(1).click();
+  await shotSlots(page, 'WB-61');
+  await page.getByTestId('cal-next').click();
+  await expect(page.getByTestId('cal-prev')).toBeEnabled();
+  await expect(page.getByTestId('cal-loading')).toBeHidden();
+  await expect(page.locator('[data-testid^="day-2027"]:not(:disabled):not([aria-disabled="true"])').first()).toBeVisible();
+  await save(page, 'WB-60');
+  await page.getByTestId('waitlist-open').click();
+  await page.getByTestId('wait-name').fill(DEFAULTS.name);
+  await page.getByTestId('wait-phone').fill(DEFAULTS.phone);
+  await page.getByTestId('wait-submit').click();
+  await shot(page, 'WB-62', 'waitlist-done', true);
+});
+
+test('WB-63 moved', async ({ page, mock, slugFor }) => {
+  const { token } = await mock.seed({ slug: slugFor('maria'), startsInMinutes: 3 * DAY });
+  await open(page, `/m/${token}/reschedule`);
+  await page.locator('[data-testid^="slot-"]').first().click();
+  await page.getByTestId('confirm-reschedule').click();
+  await shot(page, 'WB-63', 'done-text');
+});
+
+test('WB-64 a reaction, WB-65 sent', async ({ page, mock, slugFor }) => {
+  const { token } = await mock.seed({ slug: slugFor('maria'), startsInMinutes: -DAY, status: 'completed', checkIn: true });
+  await open(page, `/m/${token}/checkin`);
+  await tap(page, 'feeling-reaction');
+  await shot(page, 'WB-64', 'send-checkin');
+  await page.getByTestId('send-checkin').click();
+  await shot(page, 'WB-65', 'checkin-reply');
+});
+
+test('WB-66 booked again', async ({ page, mock, slugFor }) => {
+  const { token } = await mock.seed({ slug: slugFor('maria'), startsInMinutes: -DAY, status: 'completed' });
+  await open(page, `/m/${token}/rebook`);
+  await page.locator('[data-testid^="slot-"]').first().click();
+  await page.getByTestId('rebook').click();
+  await shot(page, 'WB-66', 'done-text');
+});
+
+test('WB-67 code to find, WB-68 found', async ({ page, mock, slugFor }) => {
+  const slug = slugFor('maria');
+  await mock.seed({ slug, startsInMinutes: 3 * DAY, email: DEFAULTS.email });
+  await open(page, `/${slug}/find`);
+  await page.getByTestId('email').fill(DEFAULTS.email);
+  await page.getByTestId('send-code').click();
+  await expect(page.getByTestId('find')).toBeVisible();
+  await shot(page, 'WB-67', 'find');
+  await page.getByTestId('code').fill(EMAIL_CODE);
+  await page.getByTestId('find').click();
+  await shot(page, 'WB-68', 'found-count');
+});
+
+test('WB-70 at her home', async ({ page, slugFor }) => {
+  await open(page, `/${slugFor('maria-both')}/service`);
+  await tap(page, 'where-home');
+  await shot(page, 'WB-70', 'where-note');
 });
