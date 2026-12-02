@@ -5,9 +5,9 @@
 
 import XCTest
 
-/// One element of the screen behind a picture of the prototype, as design/prototype/app/hotspots.py reads it: the whole
-/// tree is kept, flat and in drawing order (`depth` gives the nesting back), and what can be tapped is worked out there,
-/// so a better rule never needs the walk again.
+/// One element of the screen behind a picture of the prototype, as design/prototype/app/hotspots.py reads it. The whole
+/// tree is kept, flat and in drawing order (`depth` gives the nesting back): what can be tapped is worked out there, so
+/// a better rule never needs the walk again.
 struct PrototypeNode: Encodable {
     let type: UInt
     let identifier: String

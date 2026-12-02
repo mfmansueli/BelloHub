@@ -19,7 +19,7 @@ final class PrototypeWalk {
     private var isLost = false
     /// The last picture, and what was touched since: one entry per step, nil for a step that opens nothing by itself.
     private var lastCode: String?
-    private var steps: [(id: String, label: String, frame: [Int])?] = []
+    private var steps: [Step?] = []
     private(set) var links: [PrototypeLink] = []
 
     init(app: XCUIApplication, folder: URL) {
@@ -149,7 +149,7 @@ final class PrototypeWalk {
         guard app.segmentedChoiceForm(identifier) != nil else { return lose("no choice \(identifier)") }
         let control = app.segmentedControls[identifier]
         let segment = control.exists ? control.buttons.element(boundBy: index) : app.element(identifier)
-        steps.append(("\(identifier)#\(index)", segment.label, PrototypeNode.points(segment.frame)))
+        touched(segment, as: "\(identifier)#\(index)")
         app.chooseSegment(identifier, index: index)
         return true
     }
@@ -237,10 +237,19 @@ final class PrototypeWalk {
 
     // MARK: - Private
 
-    private static let scroll = (id: "scroll", label: "", frame: [0, 0, 0, 0])
+    /// Something the walk touched.
+    private struct Step {
+        let id: String
+        let label: String
+        let frame: [Int]
+    }
+
+    private static let scroll = Step(id: "scroll", label: "", frame: [0, 0, 0, 0])
 
     private func touched(_ element: XCUIElement, as id: String? = nil) {
-        steps.append((id ?? element.identifier, element.label, PrototypeNode.points(element.frame)))
+        steps.append(Step(
+            id: id ?? element.identifier, label: element.label, frame: PrototypeNode.points(element.frame)
+        ))
     }
 
     /// What opened this picture, when the last step was a tap.
