@@ -1159,6 +1159,8 @@
   ],
   "proposals": [
     {"id": "forms-2026-12", "title": "Fichas, atendimento e formulários", "date": "2026-12-02",
-     "source": "proposals/forms-2026-12", "state": "esperando"}
+     "source": "proposals/forms-2026-12", "state": "esperando"},
+    {"id": "onboarding-2026-12", "title": "Onboarding: seus serviços", "date": "2026-12-02",
+     "source": "proposals/onboarding-2026-12", "state": "esperando"}
   ]
 }

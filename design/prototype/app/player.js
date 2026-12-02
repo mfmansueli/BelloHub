@@ -312,6 +312,7 @@
   const swap = (code) => { pos[shown(code)] = fresh(shown(code)); stack[stack.length - 1] = { ...top(), code }; draw('replace'); };
 
   window.Motion?.start({ D, phone, note, picture, layer, go, swap, shown, stack: () => stack, down: (code) => (typeof pos[code] === 'number' ? pos[code] : 0) });
+  window.Live?.start({ D, phone, under, go, open, tell, shown, stack: () => stack });
 
   // ----- the panel beside the phone -----
   const chip = (code) => {

@@ -204,7 +204,7 @@ def check(catalog, screens):
     for entry in catalog['proposals']:
         folder = os.path.join(HERE, *entry['source'].split('/'))
         boards = {b['code'] for b in read_json(os.path.join(folder, 'player.json'), {'boards': []})['boards']}
-        if not boards:
+        if not boards and not os.path.exists(os.path.join(folder, 'flow.py')):
             wrong.append(f'{entry["id"]} has no drawn screens: run {entry["source"]}/build.py')
         for today, board in read_json(os.path.join(folder, 'replaces.json'), {}).items():
             if today not in screens and today not in parts:
