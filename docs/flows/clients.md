@@ -114,7 +114,10 @@ States: empty - "No visits yet" with no action (`:21-27`) ✅ (Register visit si
 |---|---|---|---|---|
 | Kind filter chips (`:51-68`) | narrow | yes | ✅ | |
 | Compare → pick two (`:71-92`, `:166-182`) | `PhotoCompareSheet` | yes | ✅ | |
-| Group header (`:105-118`) | Visit details | yes | ✅ | |
+| Visit card header (`ClientPhotoVisitCard.swift`) | Visit details | yes | ✅ | |
+| Create post under a visit's before and after (PHOTOS-1) | `PhotoPostView` | yes | ✅ | D143j; not while comparing |
+| Create progress post under a treatment's sessions (`ClientPhotoSessionsCard.swift`) | `PhotoPostView` | yes | ✅ | up to four photos, one per session (`PhotoSessionRules`) |
+| Long press on a photo: Type | changes its kind in place | yes | ✅ | D143d; VoiceOver actions too; locked visits too |
 | Photo tile (`ClientPhotosSection.swift:130-161`, tap `:170-173`) | photo viewer (`Records/PhotoViewer/`), paging through the photos shown | yes | 🔧 cf18835d | Full screen with swipe and zoom, who can see it and Share with a consent, for photos with or without a visit (CLI-09) |
 States: empty - "No photos yet" (`:29-32`) ✅ · none of a kind - one line ✅.
 
@@ -254,6 +257,8 @@ Taps from Home / appointment / client: 3 / 2 / 1
 | Header "Set visit day" (`VisitDetailHeader.swift`, menu `:189-191`) | Visit day sheet | yes | ✅ | |
 | Add photo (`VisitPhotosCard.swift:35-39`) | the whole visit form (`openFlow`) | yes | 🟡 | Opens the full form for one photo |
 | Compare before and after (`:40-46`) | compare sheet | yes | ✅ | |
+| Create post (only with a before and an after) | `PhotoPostView` | yes | ✅ | D143j |
+| Long press on a photo: Type | changes its kind | yes | ✅ | D143d |
 | Photo tile (`VisitPhotosCard.swift:59-64`) | photo viewer | yes | 🔧 cf18835d | Full-size viewer with zoom, who can see it and Share with a consent, also on a locked visit (CLI-09) |
 | Fields card (`VisitFieldsCard.swift`) | read | yes | ✅ | |
 | "After the visit": reaction rows (`VisitLinksCard.swift`) | Incident detail sheet | yes | 🔧 VISIT-2 | one list card as in the prototype (D140f); opens the note read only, with its follow-up switch, Message and Book a check visit (CLI-14, d7eba0d) |

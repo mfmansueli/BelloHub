@@ -66,6 +66,9 @@ final class VisitShotsUITests: XCTestCase {
                 stay.tap()
                 _ = stay.waitToVanish(timeout: 5)
             }
+            // D143j: with a before and an after the saved visit offers the post.
+            app.takeScriptedVisitPhoto()
+            app.takeScriptedVisitPhoto()
             app.tapButton("treatmentFlow.form.saveButton")
             if app.element("treatmentFlow.saved").waitToExist(timeout: 15) {
                 shot("5-saved", combo)

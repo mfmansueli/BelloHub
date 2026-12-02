@@ -1,0 +1,91 @@
+//
+//  PhotoSessionRules.swift
+//  BelloHub
+//
+
+import Foundation
+
+/// Which visits make a treatment in sessions and which photo stands for each (D143j). Visits linked to a plan (by
+/// their record or their booking) go together; the others by their service's name. A draft is not a session yet. Pure.
+enum PhotoSessionRules {
+    static let maxPhotos = 4
+
+    /// Newest treatment first; only treatments with a photo in two sessions or more.
+    static func series(
+        visits: [VisitSummary], plans: [SessionPlan], appointments: [Appointment]
+    ) -> [PhotoSessionSeries] {
+        let planByAppointment = Dictionary(
+            appointments.compactMap { booking in booking.sessionPlanID.map { (booking.id, $0) } },
+            uniquingKeysWith: { first, _ in first }
+        )
+        let plansByID = Dictionary(plans.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+        let recorded = visits.filter { !$0.record.isDraft }
+        let groups = Dictionary(grouping: recorded) { visit -> String in
+            key(of: visit, plansByID: plansByID, planByAppointment: planByAppointment)
+        }
+        return groups
+            .filter { !$0.key.isEmpty }
+            .compactMap { _, members in
+                make(members, plan: plan(of: members.first, in: plansByID, planByAppointment: planByAppointment))
+            }
+            .sorted { ($0.photos.last?.takenAt ?? .distantPast) > ($1.photos.last?.takenAt ?? .distantPast) }
+    }
+
+    /// The sessions shown when there are more than four: the first, the last and the ones evenly between.
+    static func picked(_ count: Int, of total: Int) -> [Int] {
+        guard total > count, count > 1 else { return Array(0..<total) }
+        return (0..<count).map { Int((Double($0 * (total - 1)) / Double(count - 1)).rounded()) }
+    }
+
+    // MARK: - Private
+
+    private static func make(_ members: [VisitSummary], plan: SessionPlan?) -> PhotoSessionSeries? {
+        let ordered = members.sorted { ($0.visitDate.date, $0.id.uuidString) < ($1.visitDate.date, $1.id.uuidString) }
+        let withPhotos = ordered.filter { !$0.photos.isEmpty }
+        guard withPhotos.count > 1, let newest = withPhotos.last else { return nil }
+        let indices = picked(maxPhotos, of: withPhotos.count)
+        let photos = indices.compactMap { index in
+            photo(of: withPhotos[index], isFirst: index == 0, isLast: index == withPhotos.count - 1)
+        }
+        let planTitle = plan?.title ?? ""
+        return PhotoSessionSeries(
+            clientID: newest.record.clientID, title: planTitle.isEmpty ? newest.record.serviceName : planTitle,
+            procedure: newest.record.serviceName, sessionCount: ordered.count, newestVisitID: newest.id, photos: photos
+        )
+    }
+
+    /// The first session shows where she started, the last what it became, the ones between how it was going. The
+    /// latest of the kind wins, as in a pair.
+    private static func photo(of visit: VisitSummary, isFirst: Bool, isLast: Bool) -> Photo? {
+        let order: [PhotoKind] = if isFirst {
+            [.before, .progress, .after]
+        } else if isLast {
+            [.after, .progress, .before]
+        } else {
+            [.progress, .after, .before]
+        }
+        for kind in order {
+            if let found = visit.photos.last(where: { $0.kind == kind }) { return found }
+        }
+        return nil
+    }
+
+    private static func plan(
+        of visit: VisitSummary?, in plansByID: [UUID: SessionPlan], planByAppointment: [UUID: UUID]
+    ) -> SessionPlan? {
+        guard let record = visit?.record else { return nil }
+        let id = record.sessionPlanID ?? record.appointmentID.flatMap { planByAppointment[$0] }
+        return id.flatMap { plansByID[$0] }
+    }
+
+    private static func key(
+        of visit: VisitSummary, plansByID: [UUID: SessionPlan], planByAppointment: [UUID: UUID]
+    ) -> String {
+        if let plan = plan(of: visit, in: plansByID, planByAppointment: planByAppointment) {
+            return plan.id.uuidString
+        }
+        return visit.record.serviceName
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+            .folding(options: [.caseInsensitive, .diacriticInsensitive], locale: Locale(identifier: "en_US_POSIX"))
+    }
+}

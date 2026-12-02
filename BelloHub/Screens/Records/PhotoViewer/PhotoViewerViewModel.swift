@@ -126,6 +126,23 @@ final class PhotoViewerViewModel {
         }
     }
 
+    // MARK: - Kind
+
+    func setKind(_ kind: PhotoKind, of photo: Photo) {
+        Task { await setKindAsync(kind, of: photo) }
+    }
+
+    /// What the photo shows (D143d), changed after the visit's lock too. The viewer stays on the photo.
+    func setKindAsync(_ kind: PhotoKind, of photo: Photo) async {
+        guard !isWorking else { return }
+        isWorking = true
+        defer { isWorking = false }
+        guard let saved = await PhotoKindChange.perform(
+            kind, of: photo, repository: vault.repository, toasts: toasts
+        ) else { return }
+        if let index = photos.firstIndex(where: { $0.id == saved.id }) { photos[index] = saved }
+    }
+
     // MARK: - Sharing
 
     func share(_ photo: Photo) {

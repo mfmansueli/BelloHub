@@ -20,6 +20,7 @@ struct SavedStepView: View {
     @Environment(NotificationService.self) private var notifications: NotificationService?
     @Environment(PermissionService.self) private var permissions: PermissionService?
     @State private var reminded = false
+    @State private var postRequest: PhotoPostRequest?
 
     var body: some View {
         ScrollView {
@@ -49,6 +50,7 @@ struct SavedStepView: View {
         .navigationBarBackButtonHidden()
         .navigationBarTitleDisplayMode(.inline)
         .accessibilityIdentifier("treatmentFlow.saved")
+        .belloFullScreenCover(item: $postRequest) { PhotoPostView(request: $0) }
         .onAppear { reminded = notifications?.hasCheckInReminder(clientID: viewModel.clientID) ?? false }
         .safeAreaInset(edge: .bottom) {
             FlowBottomBar {
@@ -104,15 +106,33 @@ struct SavedStepView: View {
 
     private var steps: [SavedNextSteps.Step] {
         SavedNextSteps.make(
-            hasBooking: viewModel.visitAppointmentID != nil, offersMarkDone: viewModel.offersToCompleteBooking,
-            withReaction: viewModel.savedWithReaction,
+            hasPair: post != nil, hasBooking: viewModel.visitAppointmentID != nil,
+            offersMarkDone: viewModel.offersToCompleteBooking, withReaction: viewModel.savedWithReaction,
             canRemind: reminded || (notifications != nil && permissions?.status(of: .notifications) == .granted)
+        )
+    }
+
+    /// The post of this visit's before and after, nil without a pair.
+    private var post: PhotoPostRequest? {
+        PhotoPostRequestRules.request(
+            visitPhotos: viewModel.photos.map(\.photo),
+            procedure: viewModel.savedRecord?.serviceName ?? viewModel.serviceName
         )
     }
 
     @ViewBuilder
     private func row(_ step: SavedNextSteps.Step) -> some View {
         switch step {
+        case .createPost:
+            SavedStepRow(
+                icon: .photoStack, tint: .rose, title: Text("visitForm.next.createPost"),
+                subtitle: Text("visitForm.next.createPost.detail"), identifier: "treatmentFlow.saved.createPost",
+                action: { postRequest = post }, pictures: {
+                    if let before = viewModel.pair.before, let after = viewModel.pair.after {
+                        SavedPairThumbnails(before: before.data.thumbnail, after: after.data.thumbnail)
+                    }
+                }
+            )
         case .sendAftercare:
             SavedStepRow(
                 icon: .chat, tint: .sage, title: Text("visitForm.next.aftercare"),
