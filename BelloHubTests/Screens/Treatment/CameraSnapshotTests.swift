@@ -8,7 +8,7 @@ import SwiftUI
 import Testing
 
 /// The words of the Camera screen in every snapshot cell (`ComponentSnapshot`), dark as the camera always is: the lines
-/// over the picture, the privacy line under it, and the review's choices.
+/// over the picture and the privacy line under it. The review's choices are menus, which the harness cannot draw.
 @MainActor
 @Suite("Camera snapshots")
 struct CameraSnapshotTests {
