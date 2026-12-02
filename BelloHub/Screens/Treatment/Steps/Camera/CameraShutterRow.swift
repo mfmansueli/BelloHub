@@ -22,7 +22,6 @@ struct CameraShutterRow: View {
     var body: some View {
         HStack(spacing: 0) {
             slot { if let photo = viewModel.lastPhoto { thumbnail(photo) } }
-                .accessibilitySortPriority(2)
             Spacer(minLength: 0)
             ShutterButton(label: Text("treatmentFlow.camera.capture"), isBusy: viewModel.isTaking) {
                 viewModel.takeTapped()
@@ -32,7 +31,6 @@ struct CameraShutterRow: View {
             .accessibilitySortPriority(3)
             Spacer(minLength: 0)
             slot { gallery }
-                .accessibilitySortPriority(1)
         }
         .padding(.horizontal, Spacing.xl)
         .accessibilityElement(children: .contain)
@@ -43,7 +41,8 @@ struct CameraShutterRow: View {
         }
     }
 
-    /// Both sides keep their room, so the shutter stays in the middle with no photo yet.
+    /// Both sides keep their room, so the shutter stays in the middle with no photo yet. The reading order is set on
+    /// what is inside: on the empty room itself it made an element with no name (the audit found it, 2026-12-02).
     private func slot(@ViewBuilder _ content: () -> some View) -> some View {
         ZStack { content() }
             .frame(width: Spacing.gloveTarget, height: Spacing.gloveTarget)
@@ -75,11 +74,13 @@ struct CameraShutterRow: View {
             Label { label } icon: { Image(icon: .image) }
         }
         .accessibilityIdentifier("treatmentFlow.camera.lastPhoto")
+        .accessibilitySortPriority(2)
     }
 
     private var gallery: some View {
         GlassIconButton(icon: .image, label: Text("treatmentFlow.photos.library")) { picksPhoto = true }
             .accessibilityIdentifier("treatmentFlow.camera.galleryButton")
+            .accessibilitySortPriority(1)
     }
 
     private func load(_ item: PhotosPickerItem) async {
