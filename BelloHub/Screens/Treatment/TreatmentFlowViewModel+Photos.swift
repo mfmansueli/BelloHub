@@ -72,7 +72,7 @@ extension TreatmentFlowViewModel {
             // W44: nothing on the tile shows who can see it, so the pill says it changed.
             toasts.show(RecordToast.photoUpdated)
         } catch {
-            failure = .photo
+            toasts.show(RecordToast.photoChangeFailed, kind: .problem)
         }
     }
 
@@ -84,7 +84,7 @@ extension TreatmentFlowViewModel {
             try await repository.save(changed.photo, data: changed.data)
             photos[index] = changed
         } catch {
-            failure = .photo
+            toasts.show(RecordToast.photoChangeFailed, kind: .problem)
         }
     }
 
@@ -101,7 +101,7 @@ extension TreatmentFlowViewModel {
                 Task { await self.restorePhoto(removed) }
             })
         } catch {
-            failure = .photo
+            toasts.show(RecordToast.photoChangeFailed, kind: .problem)
         }
     }
 
