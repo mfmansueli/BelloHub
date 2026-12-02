@@ -144,6 +144,24 @@ final class PhotoPostUITests: XCTestCase {
                       "kept in her profile")
     }
 
+    /// D143q: every post opens with the day of each photo on it; the switch takes them off this post only.
+    func testTheDatesAreOnThePostAndCanBeTurnedOff() {
+        let app = launch(photos: 2)
+        let preview = app.element("photoPost.preview.1")
+        XCTAssertTrue(preview.waitToExist(timeout: 10))
+        XCTAssertEqual(app.daysSpoken(by: preview), 2, "the day of each photo: \(preview.value ?? "")")
+        let dates = app.switches["photoPost.dates"]
+        app.scrollAboveBottomBar(dates)
+        XCTAssertEqual(dates.value as? String, "1")
+        app.flipSwitch("photoPost.dates")
+        XCTAssertTrue(XCUIElement.poll(timeout: 5) { app.daysSpoken(by: preview) == 0 }, "still on the post")
+
+        app.tapButton("photoPost.closeButton")
+        app.tapButton("photoPost.debug.open")
+        XCTAssertTrue(preview.waitToExist(timeout: 20))
+        XCTAssertTrue(XCUIElement.poll(timeout: 5) { app.daysSpoken(by: preview) == 2 }, "on again in the next post")
+    }
+
     func testShareStaysInReachAtTheLargestSize() {
         let app = launch(photos: 4, extra: [], largestText: true)
         XCTAssertTrue(app.buttons["photoPost.shareButton"].isHittable, "pinned")

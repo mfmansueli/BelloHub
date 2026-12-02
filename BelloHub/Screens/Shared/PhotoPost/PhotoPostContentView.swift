@@ -5,7 +5,7 @@
 
 import SwiftUI
 
-/// The body of the post editor: the post, its templates, the format, what to hide, the signature and the mark, the
+/// The body of the post editor: the post, its templates, the format, what to hide, the dates and the signature, the
 /// permission box, and Save and Share pinned under it all. It scrolls at every text size, so nothing is ever cut.
 struct PhotoPostContentView: View {
     @State private var viewModel: PhotoPostViewModel
@@ -91,9 +91,9 @@ struct PhotoPostContentView: View {
             )
             hideFace
             PhotoPostSignatureCard(
-                hasHandle: viewModel.handle != nil, showsName: $viewModel.showsName,
-                showsHandle: $viewModel.showsHandle, showsMark: $viewModel.showsMark,
-                addHandle: viewModel.canAddHandle ? { addsHandle = true } : nil
+                hasHandle: viewModel.handle != nil, showsDates: $viewModel.showsDates,
+                showsName: $viewModel.showsName, showsHandle: $viewModel.showsHandle,
+                showsMark: $viewModel.showsMark, addHandle: viewModel.canAddHandle ? { addsHandle = true } : nil
             )
             PhotoPermissionRow(
                 isOn: Binding(get: { viewModel.hasPermission }, set: viewModel.setPermission),

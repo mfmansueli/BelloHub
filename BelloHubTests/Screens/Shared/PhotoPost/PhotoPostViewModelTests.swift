@@ -64,6 +64,7 @@ struct PhotoPostViewModelTests {
         #expect(page.title == "Deep cleansing facial")
         #expect(page.name == "Maria Silva" && page.handle == nil && page.showsMark)
         #expect(page.pictures.map(\.label) == ["Before", "After"] && page.subtitle == nil)
+        #expect(setup.model.showsDates && page.pictures.allSatisfy { $0.date != nil })
         #expect(setup.model.hiding == .none && setup.model.templates.count == 5)
     }
 
@@ -233,23 +234,27 @@ struct PhotoPostViewModelTests {
         }
     }
 
-    @Test("The real picture: every template and format comes out whole, in its size", arguments: PostTemplate.allCases)
+    @Test("The real picture: every template and format comes out whole, in its size, with one to four photos",
+          arguments: PostTemplate.allCases)
     func realPicture(template: PostTemplate) async throws {
         FontRegistry.registerAll()
-        let setup = try await makeSetup(photoCount: 4)
-        await setup.model.loadAsync()
-        setup.model.choose(template)
-        for format in PostFormat.allCases {
-            setup.model.format = format
-            let page = setup.model.page(0, in: locale)
-            let data = try PostRenderer().jpeg(of: PostCanvasView(page: page), size: page.layout.size)
-            let source = try #require(CGImageSourceCreateWithData(data as CFData, nil))
-            let image = try #require(CGImageSourceCreateImageAtIndex(source, 0, nil))
-            #expect(CGSize(width: image.width, height: image.height) == format.size)
-            if ProcessInfo.processInfo.environment["BELLO_SNAPSHOT_SHEETS"] == "1" {
-                let folder = SnapshotImages.directory("PostPictures")
-                try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-                try data.write(to: folder.appending(path: "\(template.rawValue)-\(format.rawValue).jpg"))
+        for photoCount in template.minimumPhotos...4 {
+            let setup = try await makeSetup(photoCount: photoCount)
+            await setup.model.loadAsync()
+            setup.model.choose(template)
+            for format in PostFormat.allCases {
+                setup.model.format = format
+                let page = setup.model.page(0, in: locale)
+                let data = try PostRenderer().jpeg(of: PostCanvasView(page: page), size: page.layout.size)
+                let source = try #require(CGImageSourceCreateWithData(data as CFData, nil))
+                let image = try #require(CGImageSourceCreateImageAtIndex(source, 0, nil))
+                #expect(CGSize(width: image.width, height: image.height) == format.size)
+                if ProcessInfo.processInfo.environment["BELLO_SNAPSHOT_SHEETS"] == "1" {
+                    let folder = SnapshotImages.directory("PostPictures")
+                    try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+                    let name = "\(template.rawValue)-\(format.rawValue)-\(photoCount).jpg"
+                    try data.write(to: folder.appending(path: name))
+                }
             }
         }
     }

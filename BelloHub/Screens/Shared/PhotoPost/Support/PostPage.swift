@@ -12,6 +12,8 @@ struct PostPage {
         let photoID: UUID
         let image: CGImage
         let label: String
+        /// The day it was taken, as her own calendar writes it; nil when she left the dates out (D143q).
+        var date: String?
     }
 
     let template: PostTemplate

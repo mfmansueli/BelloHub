@@ -36,14 +36,14 @@ struct PhotoPostControlsSnapshotTests {
             }
             .state("signature") { _ in
                 PhotoPostSignatureCard(
-                    hasHandle: true, showsName: .constant(true), showsHandle: .constant(true),
-                    showsMark: .constant(true)
+                    hasHandle: true, showsDates: .constant(true), showsName: .constant(true),
+                    showsHandle: .constant(true), showsMark: .constant(true)
                 )
             }
             .state("no @ yet") { _ in
                 PhotoPostSignatureCard(
-                    hasHandle: false, showsName: .constant(true), showsHandle: .constant(true),
-                    showsMark: .constant(true), addHandle: {}
+                    hasHandle: false, showsDates: .constant(true), showsName: .constant(true),
+                    showsHandle: .constant(true), showsMark: .constant(true), addHandle: {}
                 )
             }
             .state("save and share") { _ in PhotoPostShareBar(items: [], isSaving: false) {} }
