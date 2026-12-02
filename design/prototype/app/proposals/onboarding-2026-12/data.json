@@ -1,0 +1,707 @@
+{
+ "note": "Prototype texts and names, English first. UI texts and names are drafts until the copywriter and the translator sign them (field reviewed).",
+ "reviewed": {
+  "copywriter": false,
+  "translator": false
+ },
+ "ui": {
+  "title": {
+   "en": "Your services",
+   "pt-BR": "Seus serviços"
+  },
+  "subtitle": {
+   "en": "Suggestions for the United States. Choose yours and change anything.",
+   "pt-BR": "Sugestões para o Brasil. Escolha os seus e mude o que quiser."
+  },
+  "chosen": {
+   "en": "%d chosen",
+   "pt-BR": "%d escolhidos"
+  },
+  "needOne": {
+   "en": "Choose at least one service.",
+   "pt-BR": "Escolha pelo menos um serviço."
+  },
+  "edit": {
+   "en": "Edit",
+   "pt-BR": "Editar"
+  },
+  "editTitle": {
+   "en": "Edit service",
+   "pt-BR": "Editar serviço"
+  },
+  "save": {
+   "en": "Save",
+   "pt-BR": "Salvar"
+  },
+  "restore": {
+   "en": "Restore suggestion",
+   "pt-BR": "Restaurar sugestão"
+  },
+  "addOwn": {
+   "en": "Add your own service",
+   "pt-BR": "Criar um serviço"
+  },
+  "yours": {
+   "en": "Your service",
+   "pt-BR": "Seu serviço"
+  },
+  "remove": {
+   "en": "Remove service",
+   "pt-BR": "Excluir serviço"
+  },
+  "countryChanged": {
+   "en": "Suggestions updated for the United States. Services you added or edited stayed.",
+   "pt-BR": "Sugestões atualizadas para os Estados Unidos. O que você criou ou editou continua."
+  }
+ },
+ "professions": [
+  {
+   "id": "esthetician",
+   "name": {
+    "en": "Esthetician",
+    "pt-BR": "Esteticista"
+   },
+   "preselected": 2,
+   "US": [
+    {
+     "concept": "facial.customized",
+     "name": "Customized facial",
+     "minutes": 60
+    },
+    {
+     "concept": "facial.hydrating",
+     "name": "Hydrating facial",
+     "minutes": 75
+    },
+    {
+     "concept": "facial.acne",
+     "name": "Acne facial",
+     "minutes": 75
+    },
+    {
+     "concept": "facial.express",
+     "name": "Express facial",
+     "minutes": 30
+    },
+    {
+     "concept": "facial.chemicalPeel",
+     "name": "Chemical peel",
+     "minutes": 30
+    },
+    {
+     "concept": "facial.dermaplaning",
+     "name": "Dermaplaning facial",
+     "minutes": 60
+    }
+   ],
+   "BR": [
+    {
+     "concept": "facial.cleansing",
+     "name": "Limpeza de pele",
+     "minutes": 90
+    },
+    {
+     "concept": "facial.hydrating",
+     "name": "Hidratação facial",
+     "minutes": 30
+    },
+    {
+     "concept": "facial.acne",
+     "name": "Tratamento para acne",
+     "minutes": 90
+    },
+    {
+     "concept": "facial.express",
+     "name": "Facial express",
+     "minutes": 30
+    },
+    {
+     "concept": "facial.chemicalPeel",
+     "name": "Peeling químico",
+     "minutes": 60
+    },
+    {
+     "concept": "facial.dermaplaning",
+     "name": "Dermaplaning facial",
+     "minutes": 60
+    }
+   ]
+  },
+  {
+   "id": "hair",
+   "name": {
+    "en": "Hair stylist",
+    "pt-BR": "Cabelo"
+   },
+   "preselected": 2,
+   "US": [
+    {
+     "concept": "hair.cut",
+     "name": "Haircut",
+     "minutes": 60
+    },
+    {
+     "concept": "hair.blowout",
+     "name": "Blowout",
+     "minutes": 60
+    },
+    {
+     "concept": "hair.rootColor",
+     "name": "Root touch-up",
+     "minutes": 90
+    },
+    {
+     "concept": "hair.fullColor",
+     "name": "All-over color",
+     "minutes": 120
+    },
+    {
+     "concept": "hair.fullHighlights",
+     "name": "Full highlights",
+     "minutes": 180
+    },
+    {
+     "concept": "hair.updo",
+     "name": "Updo",
+     "minutes": 90
+    }
+   ],
+   "BR": [
+    {
+     "concept": "hair.cut",
+     "name": "Corte de cabelo",
+     "minutes": 60
+    },
+    {
+     "concept": "hair.blowout",
+     "name": "Escova",
+     "minutes": 45
+    },
+    {
+     "concept": "hair.rootColor",
+     "name": "Retoque de raiz",
+     "minutes": 90
+    },
+    {
+     "concept": "hair.fullColor",
+     "name": "Coloração completa",
+     "minutes": 120
+    },
+    {
+     "concept": "hair.fullHighlights",
+     "name": "Mechas",
+     "minutes": 180
+    },
+    {
+     "concept": "hair.updo",
+     "name": "Penteado",
+     "minutes": 90
+    }
+   ]
+  },
+  {
+   "id": "lash",
+   "name": {
+    "en": "Lash artist",
+    "pt-BR": "Lash designer"
+   },
+   "preselected": 2,
+   "US": [
+    {
+     "concept": "lash.classicSet",
+     "name": "Classic full set",
+     "minutes": 120
+    },
+    {
+     "concept": "lash.hybridSet",
+     "name": "Hybrid full set",
+     "minutes": 120
+    },
+    {
+     "concept": "lash.volumeSet",
+     "name": "Volume full set",
+     "minutes": 135
+    },
+    {
+     "concept": "lash.classicFill",
+     "name": "Classic fill",
+     "minutes": 90
+    },
+    {
+     "concept": "lash.liftTint",
+     "name": "Lash lift and tint",
+     "minutes": 75
+    },
+    {
+     "concept": "lash.removal",
+     "name": "Lash extension removal",
+     "minutes": 30
+    }
+   ],
+   "BR": [
+    {
+     "concept": "lash.classicSet",
+     "name": "Extensão de cílios fio a fio",
+     "minutes": 150
+    },
+    {
+     "concept": "lash.hybridSet",
+     "name": "Extensão de cílios híbrida",
+     "minutes": 150
+    },
+    {
+     "concept": "lash.volumeSet",
+     "name": "Extensão de cílios volume russo",
+     "minutes": 150
+    },
+    {
+     "concept": "lash.classicFill",
+     "name": "Manutenção de cílios fio a fio",
+     "minutes": 60
+    },
+    {
+     "concept": "lash.liftTint",
+     "name": "Lifting e tintura de cílios",
+     "minutes": 90
+    },
+    {
+     "concept": "lash.removal",
+     "name": "Remoção de extensão de cílios",
+     "minutes": 60
+    }
+   ]
+  },
+  {
+   "id": "nail",
+   "name": {
+    "en": "Nail artist",
+    "pt-BR": "Manicure e pedicure"
+   },
+   "preselected": 2,
+   "US": [
+    {
+     "concept": "nail.manicure",
+     "name": "Classic manicure",
+     "minutes": 30
+    },
+    {
+     "concept": "nail.pedicure",
+     "name": "Classic pedicure",
+     "minutes": 45
+    },
+    {
+     "concept": "nail.gelManicure",
+     "name": "Gel manicure",
+     "minutes": 45
+    },
+    {
+     "concept": "nail.builderOverlay",
+     "name": "Builder gel overlay",
+     "minutes": 60
+    },
+    {
+     "concept": "nail.acrylicSet",
+     "name": "Acrylic full set",
+     "minutes": 90
+    },
+    {
+     "concept": "nail.acrylicFill",
+     "name": "Acrylic fill",
+     "minutes": 60
+    }
+   ],
+   "BR": [
+    {
+     "concept": "nail.manicure",
+     "name": "Manicure",
+     "minutes": 45
+    },
+    {
+     "concept": "nail.pedicure",
+     "name": "Pedicure",
+     "minutes": 60
+    },
+    {
+     "concept": "nail.gelManicure",
+     "name": "Esmaltação em gel",
+     "minutes": 75
+    },
+    {
+     "concept": "nail.builderOverlay",
+     "name": "Banho de gel",
+     "minutes": 90
+    },
+    {
+     "concept": "nail.fibreSet",
+     "name": "Alongamento de fibra de vidro",
+     "minutes": 150
+    },
+    {
+     "concept": "nail.fibreFill",
+     "name": "Manutenção de fibra de vidro",
+     "minutes": 120
+    }
+   ]
+  },
+  {
+   "id": "makeup",
+   "name": {
+    "en": "Makeup artist",
+    "pt-BR": "Maquiagem"
+   },
+   "preselected": 2,
+   "US": [
+    {
+     "concept": "makeup.natural",
+     "name": "Natural makeup",
+     "minutes": 60
+    },
+    {
+     "concept": "makeup.softGlam",
+     "name": "Soft glam makeup",
+     "minutes": 60
+    },
+    {
+     "concept": "makeup.fullGlam",
+     "name": "Full glam makeup",
+     "minutes": 90
+    },
+    {
+     "concept": "makeup.bridal",
+     "name": "Bridal makeup",
+     "minutes": 120
+    },
+    {
+     "concept": "makeup.bridalTrial",
+     "name": "Bridal makeup trial",
+     "minutes": 90
+    },
+    {
+     "concept": "makeup.lesson",
+     "name": "One-on-one makeup lesson",
+     "minutes": 150
+    }
+   ],
+   "BR": [
+    {
+     "concept": "makeup.natural",
+     "name": "Maquiagem natural",
+     "minutes": 60
+    },
+    {
+     "concept": "makeup.event",
+     "name": "Maquiagem social",
+     "minutes": 60
+    },
+    {
+     "concept": "makeup.fullGlam",
+     "name": "Maquiagem glam",
+     "minutes": 90
+    },
+    {
+     "concept": "makeup.bridal",
+     "name": "Maquiagem para noiva",
+     "minutes": 120
+    },
+    {
+     "concept": "makeup.bridalTrial",
+     "name": "Teste de maquiagem para noiva",
+     "minutes": 120
+    },
+    {
+     "concept": "makeup.lesson",
+     "name": "Aula de automaquiagem",
+     "minutes": 180
+    }
+   ]
+  },
+  {
+   "id": "tattoo",
+   "name": {
+    "en": "Tattoo / PMU",
+    "pt-BR": "Tatuagem / Micropigmentação"
+   },
+   "preselected": 1,
+   "US": [
+    {
+     "concept": "pmu.consultation",
+     "name": "Permanent makeup consultation",
+     "minutes": 30
+    },
+    {
+     "concept": "pmu.microblading",
+     "name": "Microblading",
+     "minutes": 150
+    },
+    {
+     "concept": "pmu.powderBrows",
+     "name": "Powder brows",
+     "minutes": 120
+    },
+    {
+     "concept": "pmu.lipBlush",
+     "name": "Lip blush",
+     "minutes": 180
+    },
+    {
+     "concept": "pmu.browInitialTouchup",
+     "name": "Initial brow touch-up",
+     "minutes": 90
+    },
+    {
+     "concept": "tattoo.session120",
+     "name": "Tattoo session — 2 hours",
+     "minutes": 120
+    }
+   ],
+   "BR": [
+    {
+     "concept": "pmu.consultation",
+     "name": "Avaliação de micropigmentação",
+     "minutes": 30
+    },
+    {
+     "concept": "pmu.microblading",
+     "name": "Microblading de sobrancelhas",
+     "minutes": 120
+    },
+    {
+     "concept": "pmu.powderBrows",
+     "name": "Micropigmentação shadow",
+     "minutes": 120
+    },
+    {
+     "concept": "pmu.lipBlush",
+     "name": "Micropigmentação labial",
+     "minutes": 150
+    },
+    {
+     "concept": "pmu.browInitialTouchup",
+     "name": "Retoque inicial de sobrancelhas",
+     "minutes": 90
+    },
+    {
+     "concept": "tattoo.session120",
+     "name": "Sessão de tatuagem — 2 horas",
+     "minutes": 120
+    }
+   ]
+  },
+  {
+   "id": "barber",
+   "name": {
+    "en": "Barber",
+    "pt-BR": "Barbearia"
+   },
+   "preselected": 2,
+   "US": [
+    {
+     "concept": "barber.cut",
+     "name": "Haircut",
+     "minutes": 30
+    },
+    {
+     "concept": "barber.fade",
+     "name": "Skin fade",
+     "minutes": 40
+    },
+    {
+     "concept": "barber.buzz",
+     "name": "Buzz cut",
+     "minutes": 20
+    },
+    {
+     "concept": "barber.beardTrim",
+     "name": "Beard trim",
+     "minutes": 20
+    },
+    {
+     "concept": "barber.cutBeard",
+     "name": "Haircut and beard",
+     "minutes": 60
+    },
+    {
+     "concept": "barber.hotShave",
+     "name": "Hot towel shave",
+     "minutes": 30
+    }
+   ],
+   "BR": [
+    {
+     "concept": "barber.cut",
+     "name": "Corte de cabelo",
+     "minutes": 30
+    },
+    {
+     "concept": "barber.fade",
+     "name": "Corte degradê",
+     "minutes": 40
+    },
+    {
+     "concept": "barber.buzz",
+     "name": "Corte à máquina",
+     "minutes": 20
+    },
+    {
+     "concept": "barber.beardTrim",
+     "name": "Aparar barba",
+     "minutes": 20
+    },
+    {
+     "concept": "barber.cutBeard",
+     "name": "Corte e barba",
+     "minutes": 60
+    },
+    {
+     "concept": "barber.hotShave",
+     "name": "Barba com toalha quente",
+     "minutes": 30
+    }
+   ]
+  },
+  {
+   "id": "massage",
+   "name": {
+    "en": "Massage / Wellness",
+    "pt-BR": "Massoterapia / Bem-estar"
+   },
+   "preselected": 2,
+   "US": [
+    {
+     "concept": "massage.relaxation",
+     "name": "Swedish massage",
+     "minutes": 60
+    },
+    {
+     "concept": "massage.deepTissue",
+     "name": "Deep tissue massage",
+     "minutes": 60
+    },
+    {
+     "concept": "massage.lymphatic",
+     "name": "Lymphatic drainage massage",
+     "minutes": 60
+    },
+    {
+     "concept": "massage.sports",
+     "name": "Sports massage",
+     "minutes": 60
+    },
+    {
+     "concept": "massage.hotStone",
+     "name": "Hot stone massage",
+     "minutes": 60
+    },
+    {
+     "concept": "massage.reflexology",
+     "name": "Reflexology",
+     "minutes": 30
+    }
+   ],
+   "BR": [
+    {
+     "concept": "massage.relaxation",
+     "name": "Massagem relaxante",
+     "minutes": 60
+    },
+    {
+     "concept": "massage.deepTissue",
+     "name": "Massagem profunda",
+     "minutes": 60
+    },
+    {
+     "concept": "massage.lymphatic",
+     "name": "Drenagem linfática",
+     "minutes": 60
+    },
+    {
+     "concept": "massage.sports",
+     "name": "Massagem desportiva",
+     "minutes": 60
+    },
+    {
+     "concept": "massage.hotStone",
+     "name": "Massagem com pedras quentes",
+     "minutes": 75
+    },
+    {
+     "concept": "massage.reflexology",
+     "name": "Reflexologia podal",
+     "minutes": 30
+    }
+   ]
+  },
+  {
+   "id": "other",
+   "name": {
+    "en": "Other",
+    "pt-BR": "Outra"
+   },
+   "preselected": 1,
+   "US": [
+    {
+     "concept": "other.consultation.initial30",
+     "name": "Initial consultation",
+     "minutes": 30
+    },
+    {
+     "concept": "other.consultation.extended60",
+     "name": "Extended consultation",
+     "minutes": 60
+    },
+    {
+     "concept": "other.session.30",
+     "name": "30-minute session",
+     "minutes": 30
+    },
+    {
+     "concept": "other.session.60",
+     "name": "60-minute session",
+     "minutes": 60
+    },
+    {
+     "concept": "other.session.90",
+     "name": "90-minute session",
+     "minutes": 90
+    },
+    {
+     "concept": "other.followup30",
+     "name": "Follow-up",
+     "minutes": 30
+    }
+   ],
+   "BR": [
+    {
+     "concept": "other.consultation.initial30",
+     "name": "Avaliação inicial",
+     "minutes": 30
+    },
+    {
+     "concept": "other.consultation.extended60",
+     "name": "Avaliação ampliada",
+     "minutes": 60
+    },
+    {
+     "concept": "other.session.30",
+     "name": "Sessão de 30 minutos",
+     "minutes": 30
+    },
+    {
+     "concept": "other.session.60",
+     "name": "Sessão de 60 minutos",
+     "minutes": 60
+    },
+    {
+     "concept": "other.session.90",
+     "name": "Sessão de 90 minutos",
+     "minutes": 90
+    },
+    {
+     "concept": "other.followup30",
+     "name": "Retorno",
+     "minutes": 30
+    }
+   ]
+  }
+ ]
+}
