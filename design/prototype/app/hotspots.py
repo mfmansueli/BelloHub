@@ -136,6 +136,17 @@ def elements(tree):
     return dict(size=size, els=uncovered(([dismiss] if dismiss else []) + unique))
 
 
+def beside(one, others):
+    """The largest strip of the dismiss area beside everything that is on the menu or box it closes."""
+    x, y, right, bottom = one['x'], one['y'], one['x'] + one['w'], one['y'] + one['h']
+    top, low = min(o['y'] for o in others), max(o['y'] + o['h'] for o in others)
+    near, far = min(o['x'] for o in others), max(o['x'] + o['w'] for o in others)
+    strips = [[x, y, right - x, top - y - 1], [x, low + 1, right - x, bottom - low - 1],
+              [x, y, near - x - 1, bottom - y], [far + 1, y, right - far - 1, bottom - y]]
+    strips = [s for s in strips if s[2] >= 12 and s[3] >= 12]
+    return max(strips, key=lambda s: s[2] * s[3]) if strips else None
+
+
 def uncovered(els):
     """A small element lies over a big one in the prototype, so a big one whose middle is covered keeps its largest
     free strip: its own place is where its middle is. With no free strip it is left out: what covers it answers."""
@@ -148,6 +159,9 @@ def uncovered(els):
             x, y, w, h = frame
             over = next((o for o in smaller if inside((x + w / 2, y + h / 2), (o['x'], o['y'], o['w'], o['h']))), None)
             if over is None:
+                break
+            if one['kind'] == 'dismiss':
+                frame = beside(one, smaller)
                 break
             right, bottom = over['x'] + over['w'], over['y'] + over['h']
             strips = [[x, y, w, over['y'] - y - 1], [x, bottom + 1, w, y + h - bottom - 1],
