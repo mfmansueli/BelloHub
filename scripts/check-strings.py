@@ -55,7 +55,9 @@ H = "[ً-ْ]*"  # any harakat (shadda included) between two letters
 COPY01_MASCULINE = (rf"(?<![{ARABIC}])[وف]?(استخدم(?![{ARABIC}])(?!\s*(\{{|%))|احتفظ(?=\s+ب(هذ|ال)))"
                     rf"|هل\s+(تحتاج|تريد)(?![{ARABIC}])"
                     # w5-left (docs/07 §4.7): "Before you start" is قبل البدء; the client "if you are late" is عند التأخر.
-                    rf"|قبل\s+أن\s+تبدأ(?![{ARABIC}])|إذا\s+تأخرت(?![{ARABIC}])")
+                    rf"|قبل\s+أن\s+تبدأ(?![{ARABIC}])|إذا\s+تأخرت(?![{ARABIC}])"
+                    # LANG-31: the command "turn it on" (with its shadda; the verbal noun تفعيلها is right).
+                    rf"|(?<![{ARABIC}])[وف]?فعّله?ا?(?![{ARABIC}])")
 # COPY-01, what the two patterns below miss (COPY-1 found them in records and help): the feminine past with a kasra
 # before a pronoun suffix (قلتِه, كتبتِه), the feminine command قولي, a command with a pronoun suffix (احفظيه, أنهيه)
 # and the masculine احصل. The kasra only: an unvoweled تـ ending is also the first person (أحلتُ is written with a damma),
@@ -244,6 +246,10 @@ STYLE_RULES = [
     # LANG-30 (docs/07 §4.10, glossary "portfolio"): one word in the app and on the client's page.
     ("es", "all", r"(?i)\bport(a|)folio\b", "LANG-30 es: porfolio (glossary)"),
     ("tr", "all", r"(?i)portföy", "LANG-30 tr: portfolyo (glossary)"),
+    # LANG-31 (docs/07 §4.11, glossary "Settings (iPhone app)"): hi has one word for settings, the one iOS uses.
+    ("hi", "all", r"सेटिंग्", "LANG-31 hi: settings are सेटिंग (iOS), never सेटिंग्स or सेटिंग्ज़"),
+    ("fr", "all", r"Ouvrir les Réglages", "LANG-31 fr: Ouvrir Réglages, as iOS writes it"),
+    ("pt-PT", "all", r"(?i)\bcarateres\b", "LANG-31 pt-PT: caracteres"),
 ]
 
 
@@ -270,6 +276,9 @@ CONTEXT_RULES = [
      "LANG-16 hi: a share-sheet action is शेयर करें (iOS); साझा is for what the client can see"),
     # LANG-19 (translator w5-t7a, glossary "archive"): hi archive is आर्काइव, iOS's word; संग्रहित is iOS's "stored".
     (("hi",), r"(?i)\barchiv", None, r"संग्रह(ि|ी)त", "LANG-19 hi: archive is आर्काइव (iOS); संग्रहित means stored"),
+    # LANG-31 (glossary "Settings (iPhone app)"): the iPhone's Settings app is Configuración in Latin America.
+    (("es-MX", "es-419"), r"\b([Oo]pen|[Ii]n) Settings\b", None, r"(?i)\bajustes\b",
+     "LANG-31 es-MX: the iPhone's Settings app is Configuración"),
 ]
 
 # Rules for one family of keys: (key pattern, localizations, pattern, must the text match it, why).
@@ -309,6 +318,9 @@ KEY_RULES = [
      r"|appointment\.status\.completed|appointment\.plan\.finished|sessionPlan\..*|clientProfile\.plans?\..*"
      r"|exportRecord\.doc\.plan\..*)$", ("pt-BR", "pt-PT"), r"(?i)\bfeit[oa]s?\b", False,
      "D135a: a completed appointment or session is concluído/concluída, never feito/feita"),
+    # LANG-31 (docs/07 §4.11): these languages do not use the bare @ as a noun; they say username.
+    (r"^(photoPost\.handle\.add|socialHandle\.title)$", ("tr", "id", "hi", "ar"), r"@", False,
+     "LANG-31: tr, id, hi and ar say username (kullanıcı adı, nama pengguna, यूज़रनेम, اسم المستخدم)"),
 ]
 
 

@@ -76,7 +76,7 @@
    "Gönderiyi kaydetmek için Ayarlar’dan Fotoğraflar erişimine izin verin.",
    "Izinkan akses ke Foto di Pengaturan untuk menyimpan postingan.",
    "पोस्ट सहेजने के लिए सेटिंग में “तस्वीर” की अनुमति दें।",
-   "يلزم السماح بالوصول إلى الصور من الإعدادات لحفظ المنشور."
+   "يلزم السماح بالوصول إلى «الصور» من الإعدادات لحفظ المنشور."
   ],
   [
    "toast.photoPost.saveFailed",
@@ -112,7 +112,7 @@
   ],
   [
    "photoPost.handle.add",
-   "Post editor (D143n, D143o), addressed to the professional. Row and sheet title: write her social media @, so posts can show it. Short.",
+   "Post editor (D143n, D143o), addressed to the professional. Row and sheet title: write her social media @, so posts can show it. Short. tr, id, hi and ar say username, Instagram's and iOS's word there (LANG-31, docs/07 §4.11).",
    "Add your @",
    "Adicionar seu @",
    "Adicionar o seu @",
@@ -121,26 +121,26 @@
    "Aggiungi il tuo @",
    "Ajouter votre @",
    "Dein @ hinzufügen",
-   "@ adı ekle",
-   "Tambahkan @ kamu",
-   "अपना @ जोड़ें",
-   "إضافة @ الخاص بك"
+   "Kullanıcı adı ekle",
+   "Tambahkan nama pengguna",
+   "अपना यूज़रनेम जोड़ें",
+   "إضافة اسم المستخدم"
   ],
   [
    "socialHandle.title",
-   "Account and the post editor (D143o), addressed to the professional. Label of the optional field for her name on social media, such as @studiomarina, and of its switch on a post.",
+   "Account and the post editor (D143o), addressed to the professional. Label of the optional field for her name on social media, such as @studiomarina, and of its switch on a post. tr, id, hi and ar say username, and which: in Account a bare username would read as the Bello Hub sign-in (LANG-31).",
    "Social media @",
    "@ das redes sociais",
    "@ das redes sociais",
    "@ de redes sociales",
    "@ de redes sociales",
    "@ dei social",
-   "@ des réseaux sociaux",
-   "Social-Media-@",
-   "Sosyal medya @ adı",
-   "@ media sosial",
-   "सोशल मीडिया @",
-   "@ على منصات التواصل"
+   "@ sur les réseaux sociaux",
+   "@ auf Social Media",
+   "Sosyal medya kullanıcı adı",
+   "Nama pengguna media sosial",
+   "सोशल मीडिया यूज़रनेम",
+   "اسم المستخدم على منصات التواصل"
   ],
   [
    "socialHandle.prompt",
