@@ -8,8 +8,7 @@ import SwiftUI
 /// Who signs the post: her name, her @ or both (D143o), and the Bello Hub mark. Without an @ the name always shows, and
 /// one quiet row opens the place to write it.
 struct PhotoPostSignatureCard: View {
-    let name: String
-    let handle: String?
+    let hasHandle: Bool
     @Binding var showsName: Bool
     @Binding var showsHandle: Bool
     @Binding var showsMark: Bool
@@ -20,14 +19,10 @@ struct PhotoPostSignatureCard: View {
 
     var body: some View {
         ListCard(dividerInset: Spacing.md) {
-            if let handle {
-                ToggleRow(
-                    title: text("photoPost.name"), subtitle: name, isOn: $showsName, identifier: "photoPost.name"
-                )
-                ToggleRow(
-                    title: text("socialHandle.title"), subtitle: BidiIsolate.wrapLeftToRight(handle),
-                    isOn: $showsHandle, identifier: "photoPost.handle", spokenSubtitle: handle
-                )
+            // The post above shows the words themselves; a long @ here would break at the large text sizes.
+            if hasHandle {
+                ToggleRow(title: text("photoPost.name"), isOn: $showsName, identifier: "photoPost.name")
+                ToggleRow(title: text("socialHandle.title"), isOn: $showsHandle, identifier: "photoPost.handle")
             }
             ToggleRow(title: text("photoPost.mark"), isOn: $showsMark, identifier: "photoPost.mark")
             if let addHandle {
@@ -47,12 +42,11 @@ struct PhotoPostSignatureCard: View {
 #Preview {
     VStack(spacing: Spacing.lg) {
         PhotoPostSignatureCard(
-            name: "Studio Marina", handle: "@studiomarina", showsName: .constant(true), showsHandle: .constant(true),
-            showsMark: .constant(true)
+            hasHandle: true, showsName: .constant(true), showsHandle: .constant(true), showsMark: .constant(true)
         )
         PhotoPostSignatureCard(
-            name: "Studio Marina", handle: nil, showsName: .constant(true), showsHandle: .constant(true),
-            showsMark: .constant(true), addHandle: {}
+            hasHandle: false, showsName: .constant(true), showsHandle: .constant(true), showsMark: .constant(true),
+            addHandle: {}
         )
     }
     .padding()

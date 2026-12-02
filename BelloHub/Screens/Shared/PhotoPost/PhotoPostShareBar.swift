@@ -14,16 +14,17 @@ struct PhotoPostShareBar: View {
     let save: () -> Void
     @State private var isSharing = false
     @Environment(\.locale) private var locale
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         FittingRow(spacing: Spacing.sm, fillsWidth: true) {
             Button { isSharing = true } label: {
-                Label { Text("photoPost.share") } icon: { Image(icon: .share) }
+                label("photoPost.share", icon: .share)
             }
             .buttonStyle(.belloPrimary)
             .accessibilityIdentifier("photoPost.shareButton")
             Button(action: save) {
-                Label { Text("photoPost.save") } icon: { Image(icon: .download) }
+                label("photoPost.save", icon: .download)
             }
             .buttonStyle(.belloSecondary)
             .buttonLoading(isSaving)
@@ -40,6 +41,16 @@ struct PhotoPostShareBar: View {
                 items: items, title: LocalizedStringResource("photoPost.title").resolved(in: locale)
             ) { isSharing = false }
             .presentationDetents([.medium, .large])
+        }
+    }
+
+    /// At the accessibility sizes the words need the icon's room ("Compartilhar" broke before its last letter).
+    @ViewBuilder
+    private func label(_ title: LocalizedStringKey, icon: Icon) -> some View {
+        if dynamicTypeSize.isAccessibilitySize {
+            Text(title)
+        } else {
+            Label { Text(title) } icon: { Image(icon: icon) }
         }
     }
 }

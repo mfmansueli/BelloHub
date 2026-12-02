@@ -2170,7 +2170,7 @@ size, so nothing is cut. The editor follows light and dark; the post never does.
   editor and the photo viewer both show. Ticked once and remembered for both (`DefaultsKey.photoPostPermission`, gone
   with the account). It never blocks Share.
 - **Signature** (`PhotoPostSignatureCard`, D143o): one card with the Bello Hub mark switch. With an @ in her profile, a
-  switch for her name and one for her @, above it, each with what it shows under it; the post carries either, both (two
+  switch for her name and one for her @, above it; the post carries either, both (two
   lines, the same size) or neither. Without an @, "Add your @" ends the card and opens `PhotoPostHandleSheet` with
   Account's own field (`SocialHandleField`). An @ never breaks and reads left to right in every language.
 - **Save and Share** (`PhotoPostShareBar`): Share is the primary button, Save the secondary beside it, stacked under it

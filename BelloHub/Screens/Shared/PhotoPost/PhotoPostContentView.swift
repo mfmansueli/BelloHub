@@ -91,7 +91,7 @@ struct PhotoPostContentView: View {
             )
             hideFace
             PhotoPostSignatureCard(
-                name: viewModel.name, handle: viewModel.handle, showsName: $viewModel.showsName,
+                hasHandle: viewModel.handle != nil, showsName: $viewModel.showsName,
                 showsHandle: $viewModel.showsHandle, showsMark: $viewModel.showsMark,
                 addHandle: viewModel.canAddHandle ? { addsHandle = true } : nil
             )

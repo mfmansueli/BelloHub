@@ -36,13 +36,13 @@ struct PhotoPostControlsSnapshotTests {
             }
             .state("signature") { _ in
                 PhotoPostSignatureCard(
-                    name: "Studio Marina Albuquerque", handle: "@studiomarinaalbuquerque", showsName: .constant(true),
-                    showsHandle: .constant(true), showsMark: .constant(true)
+                    hasHandle: true, showsName: .constant(true), showsHandle: .constant(true),
+                    showsMark: .constant(true)
                 )
             }
             .state("no @ yet") { _ in
                 PhotoPostSignatureCard(
-                    name: "Studio Marina", handle: nil, showsName: .constant(true), showsHandle: .constant(true),
+                    hasHandle: false, showsName: .constant(true), showsHandle: .constant(true),
                     showsMark: .constant(true), addHandle: {}
                 )
             }
