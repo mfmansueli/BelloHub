@@ -105,7 +105,7 @@ final class RecordShotsUITests: XCTestCase {
         save(app, "\(prefix)-5-photos-menu")
         // A tap away from the menu closes it.
         app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.03)).tap()
-        XCTAssertTrue(app.menuItem("photoKind.after", englishLabel: "After").waitToVanish(timeout: 5))
+        XCTAssertTrue(tile.waitToBeHittable(timeout: 5), "\(prefix): the menu did not close")
         tile.tap()
         if app.element("photoViewer.pages").waitToExist(timeout: 10) {
             save(app, "\(prefix)-5-photos-viewer")

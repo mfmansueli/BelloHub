@@ -38,6 +38,10 @@ final class RecordPhotosUITests: XCTestCase {
             format: "identifier BEGINSWITH 'clientRecord.photos.session.'"
         ))
         XCTAssertEqual(photos.count, 4, "one photo per session")
+        XCTAssertFalse(
+            app.buttons["clientRecord.photos.openVisit.\(newestSessionID)"].exists,
+            "a session's only photo shows again in a card of its own"
+        )
         shot("2-sessions")
         create.tap()
         assertPostOpened(app, over: create)
@@ -82,14 +86,17 @@ final class RecordPhotosUITests: XCTestCase {
         app.bringIntoView(tile)
         XCTAssertTrue(tile.label.contains("Before"), tile.label)
         tile.press(forDuration: 1.2)
-        let checked = app.menuItem("photoKind.before", englishLabel: "Before")
+        let checked = kindItem(app, "Before")
         XCTAssertTrue(checked.waitToBeHittable(timeout: 6), "a long press opens no menu")
         shot("3-long-press")
         checked.tap()
         XCTAssertTrue(checked.waitToVanish(timeout: 6))
         XCTAssertTrue(tile.label.contains("Before"), "choosing the kind it has changes it: \(tile.label)")
 
-        app.chooseContextMenuItem("photoKind.after", englishLabel: "After", on: tile)
+        tile.press(forDuration: 1.2)
+        let after = kindItem(app, "After")
+        XCTAssertTrue(after.waitToBeHittable(timeout: 6), "a second long press opens no menu")
+        after.tap()
 
         XCTAssertTrue(
             XCUIElement.poll(timeout: 10) { tile.label.contains("After") }, "the tile still says \(tile.label)"
@@ -159,6 +166,13 @@ final class RecordPhotosUITests: XCTestCase {
     }
 
     // MARK: - Helpers
+
+    /// A kind in the long press's menu. Why not `menuItem`: the filter chips behind it carry the same words.
+    private func kindItem(_ app: XCUIApplication, _ label: String) -> XCUIElement {
+        app.buttons.matching(NSPredicate(
+            format: "label == %@ AND NOT (identifier BEGINSWITH 'clientRecord.')", label
+        )).firstMatch
+    }
 
     /// A PNG for a person to look at, only with `TEST_RUNNER_SHOTS_DIR` set.
     private func shot(_ name: String) {

@@ -44,13 +44,15 @@ struct ClientPhotosSection: View {
                 }
                 LazyVStack(alignment: .leading, spacing: Spacing.md) {
                     ForEach(groups) { group in
-                        groupView(group)
+                        if !showsSessions || !PhotoSessionRules.covers(group, in: sessions) { groupView(group) }
                         sessionsCard(after: group)
                     }
                 }
                 FooterNote(text: "clientRecord.photos.privateNote", icon: .lock)
             }
         }
+        // A container of its own: without it this identifier takes the place of the Compare button's.
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("clientRecord.photos")
     }
 
@@ -171,11 +173,14 @@ struct ClientPhotosSection: View {
         }
     }
 
-    /// The treatment whose newest visit this is. Only with every photo shown: a filter or a comparison is about single
-    /// photos, and the row would show some of them twice.
+    /// The sessions rows show with every photo only: a filter or a comparison is about single photos. A visit whose
+    /// photos are all in one has no card of its own then.
+    private var showsSessions: Bool { kind == nil && !isComparing }
+
+    /// The treatment whose newest visit this is.
     @ViewBuilder
     private func sessionsCard(after group: PhotoGroup) -> some View {
-        if kind == nil, !isComparing, let visit = group.visit,
+        if showsSessions, let visit = group.visit,
            let series = sessions.first(where: { $0.newestVisitID == visit.id }) {
             ClientPhotoSessionsCard(
                 series: series, formatters: formatters, now: now,

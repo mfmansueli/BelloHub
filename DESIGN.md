@@ -1589,7 +1589,8 @@ Built from the approved clients prototype (`design/prototype/clientes-2026-11`, 
   photos in `PhotoTileGrid`, each photo once, and "Create post" (`CreatePostButton`, secondary) when there is a pair. A
   treatment in sessions (a plan's visits, or the same service twice or more, with photos in two sessions or more;
   `PhotoSessionRules`) adds `ClientPhotoSessionsCard` after its newest visit: name, "6 sessions · Sep – Nov", up to four
-  photos oldest first with no word over them, "Create progress post". Sessions show with "All" only; while she picks
+  photos oldest first with no word over them, "Create progress post"; a visit whose photos are all in that row has no
+  card of its own (`PhotoSessionRules.covers`; History and the filters still show it). Sessions show with "All" only; while she picks
   photos to compare there is no sessions row, no Create post and no long press. Photos without a visit stay a plain
   grid with no post. A long press on a photo is "Type" (Before, After, Progress; D143d), also as VoiceOver actions, on a
   locked visit too: the kind is the photo's metadata, as its visibility, and neither is a correction in the history.

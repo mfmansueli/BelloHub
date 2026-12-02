@@ -31,6 +31,13 @@ enum PhotoSessionRules {
             .sorted { ($0.photos.last?.takenAt ?? .distantPast) > ($1.photos.last?.takenAt ?? .distantPast) }
     }
 
+    /// Whether the sessions row already shows every photo of this visit: its own card would only repeat them.
+    static func covers(_ group: PhotoGroup, in series: [PhotoSessionSeries]) -> Bool {
+        guard group.visit != nil, !group.photos.isEmpty else { return false }
+        let shown = Set(series.flatMap(\.photos).map(\.id))
+        return group.photos.allSatisfy { shown.contains($0.id) }
+    }
+
     /// The sessions shown when there are more than four: the first, the last and the ones evenly between.
     static func picked(_ count: Int, of total: Int) -> [Int] {
         guard total > count, count > 1 else { return Array(0..<total) }

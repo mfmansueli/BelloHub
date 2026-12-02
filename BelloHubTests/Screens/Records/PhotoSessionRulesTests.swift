@@ -108,6 +108,17 @@ struct PhotoSessionRulesTests {
         #expect(PhotoSessionRules.picked(4, of: 9).first == 0 && PhotoSessionRules.picked(4, of: 9).last == 8)
     }
 
+    @Test("A visit whose photos are all in a sessions row needs no card; one with another photo, or no visit, does")
+    func covered() throws {
+        let visits = [3, 20].map { makeVisit(daysAgo: $0) } + [makeVisit(daysAgo: 40, kinds: [.before, .progress])]
+        let found = series(visits)
+        let groups = visits.map { PhotoGroup(visit: $0, photos: $0.photos) }
+        #expect(groups.map { PhotoSessionRules.covers($0, in: found) } == [true, true, false])
+        let unlinked = PhotoGroup(visit: nil, photos: visits[0].photos)
+        #expect(!PhotoSessionRules.covers(unlinked, in: found))
+        #expect(!PhotoSessionRules.covers(groups[0], in: []))
+    }
+
     @Test("The treatment with the latest photo comes first")
     func newestFirst() {
         let found = series([
