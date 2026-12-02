@@ -564,7 +564,8 @@
     "treatmentFlow.form.field.*": {"does":"Marca ou desmarca a opção."},
     "workplace.map.apple": {"does":"Abre o endereço no app Mapas."},
     "workplace.map.google": {"does":"Abre o endereço no Google Maps."},
-    "clientMessage.openButton": "SY-09"
+    "clientMessage.openButton": "SY-09",
+    "onboarding.services.addCustomButton": "EN-13"
   },
   "areas": [
     {"code": "EN", "title": "Entrada e conta", "intro": "Da primeira abertura até a sua conta.",
@@ -621,7 +622,8 @@
       {"code":"EN-44","title":"Primeiro serviço","caption":"A lista de serviços prontos.","file":"EN-44.jpg","from":{"test":"PrototypeShotsUITests/testEntry","step":"walkEntry"},"state":"variation","of":"EN-12","opens":[]},
       {"code":"EN-45","title":"Duração do primeiro serviço","caption":"A lista de durações.","file":"EN-45.jpg","from":{"test":"PrototypeShotsUITests/testEntry","step":"walkEntry"},"state":"variation","of":"EN-12","opens":[]},
       {"code":"EN-46","title":"Seu serviço: duração","caption":"A lista de durações.","file":"EN-46.jpg","from":{"test":"PrototypeShotsUITests/testEntry","step":"walkEntry"},"state":"variation","of":"EN-13","opens":[]},
-      {"code":"EN-47","title":"Seu serviço: retorno","caption":"De quantas em quantas semanas.","file":"EN-47.jpg","from":{"test":"PrototypeShotsUITests/testEntry","step":"walkEntry"},"state":"variation","of":"EN-13","opens":[]}
+      {"code":"EN-47","title":"Seu serviço: retorno","caption":"De quantas em quantas semanas.","file":"EN-47.jpg","from":{"test":"PrototypeShotsUITests/testEntry","step":"walkEntry"},"state":"variation","of":"EN-13","opens":[]},
+      {"code":"EN-48","title":"Seu primeiro serviço: fim","caption":"Os outros serviços e criar o seu.","file":"EN-48.jpg","from":{"test":"PrototypeShotsUITests/testEntry","step":"walkOnboarding"},"state":"variation","of":"EN-12","opens":[]}
      ]},
     {"code": "IN", "title": "Início", "intro": "O seu dia, os avisos e quem contatar.",
      "paths": [
@@ -669,7 +671,7 @@
       {"code":"AG-03","title":"Menu da agenda","caption":"Esta semana, bloquear horário e horários bloqueados.","file":"AG-03.jpg","from":{"test":"PrototypeShotsUITests/testCalendar","step":"walkCalendar > calendar.blockListButton"},"state":"default","also":"CalendarReviewUITests menu","opens":["AG-07","AG-08","AG-10"]},
       {"code":"AG-04","title":"Escolher um dia","caption":"O mês.","file":"AG-04.jpg","from":{"test":"PrototypeShotsUITests/testCalendar","step":"walkCalendar > the month picker"},"state":"default","also":"CalendarReviewUITests month","opens":["AG-01"]},
       {"code":"AG-05","title":"Agenda: semana","caption":"Os sete dias.","file":"AG-05.jpg","from":{"test":"PrototypeShotsUITests/testCalendar","step":"walkCalendar > calendar.week.dayViewButton"},"state":"default","also":"CalendarReviewUITests week","opens":["AG-01"],"links":{"calendar.todayButton":{"does":"Você já está em hoje."}}},
-      {"code":"AG-06","title":"Menu da visita","caption":"Segurando a visita: remarcar ou cancelar.","file":"AG-06.jpg","from":{"test":"PrototypeShotsUITests/testCalendar","step":"walkCalendar > the visit's menu"},"state":"default","opens":["AD-19","AD-15"]},
+      {"code":"AG-06","title":"Menu da visita","caption":"Segurando a visita: remarcar ou cancelar.","file":"AG-06.jpg","from":{"test":"PrototypeShotsUITests/testCalendar","step":"walkCalendar > the visit's menu"},"state":"variation","opens":["AD-19","AD-15"],"of":"AG-01"},
       {"code":"AG-07","title":"Esta semana","caption":"O resumo da semana e os horários livres.","file":"AG-07.jpg","from":{"test":"PrototypeShotsUITests/testCalendar","step":"walkCalendar > weekGlance.subtitle"},"state":"default","opens":["AD-01"]},
       {"code":"AG-08","title":"Bloquear horário","caption":"Dia, horas e motivo.","file":"AG-08.jpg","from":{"test":"PrototypeShotsUITests/testCalendar","step":"walkBlockedTime > blockTime.saveButton"},"state":"default","opens":["AG-09"]},
       {"code":"AG-09","title":"Horário bloqueado","caption":"Confirma o bloqueio.","file":"AG-09.jpg","from":{"test":"PrototypeShotsUITests/testCalendar","step":"walkBlockedTime > blockTime.done"},"state":"default","opens":["AG-01"]},
@@ -916,7 +918,7 @@
       {"code":"FT-07","title":"Tipo da foto","caption":"Antes, durante ou depois.","file":"FT-07.jpg","from":{"test":"PrototypeShotsUITests/testCameraAndPosts","step":"walkCamera > treatmentFlow.camera.kind.progress"},"state":"variation","of":"FT-01","also":"CameraUITests 6-kind-menu","opens":[]},
       {"code":"FT-08","title":"Dica de alinhar","caption":"Explica o contorno na primeira vez.","file":"FT-08.jpg","from":{"test":"PrototypeShotsUITests/testCameraAndPosts","step":"walkCamera > the alignment tip"},"state":"variation","of":"FT-06","opens":[]},
       {"code":"FT-09","title":"Fotos no formulário","caption":"As fotos já tiradas na visita.","file":"FT-09.jpg","from":{"test":"PrototypeShotsUITests/testCameraAndPosts","step":"walkVisitPhotos > a photo in the form"},"state":"default","opens":["FT-01"]},
-      {"code":"FT-10","title":"Fotos da visita","caption":"As fotos nos detalhes, com Criar post.","file":"FT-10.jpg","from":{"test":"PrototypeShotsUITests/testCameraAndPosts","step":"walkVisitPhotos > visitDetail.createPost"},"state":"default","also":"RecordPhotosUITests 5-visit-details","opens":["FT-11"]},
+      {"code":"FT-10","title":"Fotos da visita","caption":"As fotos nos detalhes, com Criar post.","file":"FT-10.jpg","from":{"test":"PrototypeShotsUITests/testCameraAndPosts","step":"walkVisitPhotos > visitDetail.createPost"},"state":"variation","also":"RecordPhotosUITests 5-visit-details","opens":["FT-11"],"of":"FC-17"},
       {"code":"FT-11","title":"Post","caption":"O editor do antes e depois.","file":"FT-11.jpg","from":{"test":"PrototypeShotsUITests/testCameraAndPosts","step":"walkPost > photoPost.shareButton"},"state":"default","also":"PhotoPostShotsUITests 1-editor","opens":["FT-12","FT-18","FT-22"]},
       {"code":"FT-12","title":"Post: lado a lado","caption":"Modelo lado a lado.","file":"FT-12.jpg","from":{"test":"PrototypeShotsUITests/testCameraAndPosts","step":"walkPost > template sideBySide"},"state":"variation","of":"FT-11","also":"PhotoPostShotsUITests 2-sideBySide","opens":[]},
       {"code":"FT-13","title":"Post: dividido","caption":"Modelo dividido.","file":"FT-13.jpg","from":{"test":"PrototypeShotsUITests/testCameraAndPosts","step":"walkPost > template split"},"state":"variation","of":"FT-11","also":"PhotoPostShotsUITests 2-split","opens":[]},
@@ -961,15 +963,16 @@
       {"code":"FO-19","title":"Resposta: comparar","caption":"Ao lado da resposta anterior.","file":"FO-19.jpg","from":{"test":"PrototypeShotsUITests/testForms","step":"walkFormReview > formReview.compare.previous"},"state":"variation","of":"FO-18","also":"FormsReviewUITests review-compare","opens":[],"above":"FO-18","below":"FO-20"},
       {"code":"FO-20","title":"Resposta: pergunta por pergunta","caption":"O que o cliente respondeu.","file":"FO-20.jpg","from":{"test":"PrototypeShotsUITests/testForms","step":"walkFormReview > formReview.answers"},"state":"variation","of":"FO-18","also":"FormsReviewUITests review-answers","opens":[],"above":"FO-19"},
       {"code":"FO-21","title":"Resposta: o que fazer","caption":"Só guardar ou mudar a ficha.","file":"FO-21.jpg","from":{"test":"PrototypeShotsUITests/testForms","step":"walkFormReview > formReview.decision.updateField"},"state":"variation","of":"FO-18","also":"FormsReviewUITests review-decision","opens":["FO-22"]},
-      {"code":"FO-22","title":"Mudar a ficha","caption":"O antes e o depois do campo.","file":"FO-22.jpg","from":{"test":"PrototypeShotsUITests/testForms","step":"walkFormReview > changeConfirm.close"},"state":"default","also":"FormsReviewUITests review-update","opens":["FC-01"]},
+      {"code":"FO-22","title":"Atualizar campo: nenhum ainda","caption":"Sem campos na ficha, diz onde criar.","file":"FO-22.jpg","from":{"test":"PrototypeShotsUITests/testForms","step":"walkFormReview > changeConfirm.close"},"state":"default","also":"FormsReviewUITests review-update","opens":["FC-01"]},
       {"code":"FO-23","title":"Formulários: parte 2","caption":"Modelos e ficha de saúde.","file":"FO-23.jpg","from":{"test":"PrototypeShotsUITests/testForms","step":"walkFormLibrary"},"state":"variation","of":"FO-01","opens":[]},
       {"code":"FO-27","title":"Ficha de saúde: parte 2","caption":"De quanto em quanto tempo.","file":"FO-27.jpg","from":{"test":"PrototypeShotsUITests/testForms","step":"walkFormLibrary"},"state":"variation","of":"FO-11","opens":[]},
       {"code":"FO-28","title":"Perguntar de novo","caption":"A lista de meses.","file":"FO-28.jpg","from":{"test":"PrototypeShotsUITests/testForms","step":"walkFormLibrary"},"state":"variation","of":"FO-11","opens":[]},
       {"code":"FO-24","title":"Tipo de resposta","caption":"Os tipos que existem.","file":"FO-24.jpg","from":{"test":"PrototypeShotsUITests/testForms","step":"walkFormBuilder"},"state":"variation","of":"FO-07","opens":[]},
       {"code":"FO-25","title":"Uma pergunta: parte 2","caption":"Mais respostas e excluir.","file":"FO-25.jpg","from":{"test":"PrototypeShotsUITests/testForms","step":"walkFormBuilder"},"state":"variation","of":"FO-07","opens":[]},
       {"code":"FO-26","title":"Faixas: parte 2","caption":"Mais faixas.","file":"FO-26.jpg","from":{"test":"PrototypeShotsUITests/testForms","step":"walkFormBuilder"},"state":"variation","of":"FO-09","opens":[]},
-      {"code":"FO-29","title":"Link desativado","caption":"O cliente não responde mais por ele.","file":"FO-29.jpg","from":{"test":"PrototypeShotsUITests/testForms","step":"walkFormSend"},"state":"variation","of":"FO-13","opens":[]},
-      {"code":"FO-30","title":"Revisão concluída","caption":"A resposta foi revisada.","file":"FO-30.jpg","from":{"test":"PrototypeShotsUITests/testForms","step":"walkFormReview"},"state":"variation","of":"FO-17","opens":[]}
+      {"code":"FO-29","title":"Link desativado","caption":"Volta à lista de formulários, com o aviso.","file":"FO-29.jpg","from":{"test":"PrototypeShotsUITests/testForms","step":"walkFormSend"},"state":"variation","of":"FO-12","opens":[]},
+      {"code":"FO-30","title":"Revisão concluída","caption":"A resposta foi revisada.","file":"FO-30.jpg","from":{"test":"PrototypeShotsUITests/testForms","step":"walkFormReview"},"state":"variation","of":"FO-17","opens":[]},
+      {"code":"FO-31","title":"Atualizar um campo: escolher","caption":"O botão para escolher o campo.","file":"FO-31.jpg","from":{"test":"PrototypeShotsUITests/testForms","step":"walkFormReview"},"state":"variation","of":"FO-21","opens":[]}
      ]},
     {"code": "AL", "title": "Alertas", "intro": "Pedidos, mudanças e o que chega dos clientes.",
      "paths": [

@@ -72,7 +72,7 @@ extension PrototypeShotsUITests {
             screen.shot("FO-15", "formLink.cancelConfirmButton")
             screen.tap("formLink.cancelConfirmButton")
             _ = screen.app.buttons["formLink.cancelConfirmButton"].waitToVanish(timeout: 6)
-            screen.shot("FO-29", "formLink.gone")
+            screen.shot("FO-29", "formSend.createLinkButton")
         }
         walkProfile { screen in
             openSend(screen)
@@ -93,6 +93,7 @@ extension PrototypeShotsUITests {
             screen.strayed()
             let choose = screen.app.buttons["formReview.chooseField"].firstMatch
             screen.app.bringIntoView(choose, clearOf: screen.app.buttons["formReview.finish"])
+            screen.shot("FO-31", choose, named: "formReview.chooseField")
             screen.tap(choose, named: "formReview.chooseField")
             screen.shot("FO-22", "changeConfirm.close")
         }

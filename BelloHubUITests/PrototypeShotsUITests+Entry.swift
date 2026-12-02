@@ -35,6 +35,7 @@ extension PrototypeShotsUITests {
             screen.peek("EN-44", "onboarding.services.firstMenu")
             screen.peek("EN-45", "onboarding.services.durationMenu")
             screen.strayed()
+            screen.scrolled("EN-48")
             screen.tap("onboarding.services.addCustomButton")
             screen.shot("EN-13", "customService.nameField")
             screen.app.dismissKeyboard()
