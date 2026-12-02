@@ -352,11 +352,11 @@ def render(catalog, screens, beside, sets, src):
 <p class="lede">Todas as telas do app e das páginas do cliente, num lugar só. {when} Dados de exemplo.</p>
 <ul class="px-steps"><li><b>{len(screens)}</b> telas, <b>{have}</b> com captura e <b>{len(screens) - have}</b> pendentes.</li>
 <li><b>{drawn}</b> propostas desenhadas.</li>
-<li>Para pedir uma mudança, diga o código: "muda a CL-12".</li></ul>
+<li>Para pedir uma mudança, diga o código: <span class="px-nb">"muda a CL-12"</span>.</li></ul>
 </header>
 <div class="px-bar"><form class="wrap" role="search">
 <label class="px-field"><svg class="ic" width="20" height="20" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg><span class="px-sr">Buscar por código ou nome</span><input id="busca" type="search" autocomplete="off" placeholder="Código ou nome"></label>
-<select class="px-select" id="area" aria-label="Ir para a área"><option value="">Ir para a área</option>{options}</select>
+<select class="px-select" id="area" aria-label="Ir para a área"><option value="">Áreas</option>{options}</select>
 <div class="px-seg" role="group" aria-label="O que mostrar"><button type="button" value="hoje" aria-pressed="false">Hoje</button><button type="button" value="propostas" aria-pressed="false">Propostas</button><button type="button" value="tudo" aria-pressed="true">Tudo</button></div>
 <p class="px-found" role="status"></p>
 </form></div>
