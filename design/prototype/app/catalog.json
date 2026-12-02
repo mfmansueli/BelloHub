@@ -565,7 +565,11 @@
     "workplace.map.apple": {"does":"Abre o endereço no app Mapas."},
     "workplace.map.google": {"does":"Abre o endereço no Google Maps."},
     "clientMessage.openButton": "SY-09",
-    "onboarding.services.addCustomButton": "EN-13"
+    "onboarding.services.addCustomButton": "EN-13",
+    "recordHistory.correction.saveButton": "FC-23",
+    "incident.visit.*": "FC-60",
+    "incidentDetail.edit.severityPicker#*": {"does":"Escolhe a gravidade."},
+    "bookingSettings.preview.service.*": "MA-83"
   },
   "areas": [
     {"code": "EN", "title": "Entrada e conta", "intro": "Da primeira abertura até a sua conta.",
