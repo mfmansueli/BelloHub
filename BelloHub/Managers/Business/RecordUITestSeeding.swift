@@ -58,6 +58,7 @@ enum RecordUITestSeeding {
         try? await repository.save(pending)
         try? await repository.addCorrection(correction)
         try? await repository.save(incident)
+        await RecordPhotosUITestSeeding.seedIfRequested(dependencies, arguments: arguments)
     }
 }
 #endif

@@ -6,7 +6,7 @@
 import SwiftUI
 
 /// The body of the photo viewer (CLI-09, WORK-11), which owns the ViewModel: her client's photos one at a time, swiped
-/// sideways, pinched or double-tapped to zoom; the kind, the day and who can see it, which she can change (sharing
+/// sideways, pinched or double-tapped to zoom; the day, the kind and who can see it, which she can change (sharing
 /// needs a signed photo consent, D2); and Share for a shared photo, through the share sheet, never the camera roll.
 struct PhotoViewerContentView: View {
     @State private var viewModel: PhotoViewerViewModel
@@ -97,6 +97,7 @@ struct PhotoViewerContentView: View {
             TabView(selection: $viewModel.currentID) {
                 ForEach(viewModel.photos) { photo in
                     ZoomablePhoto(photo: photo, label: photoLabel(photo), load: viewModel.imageData)
+                        .photoKindActions(photo) { viewModel.setKind($0, of: photo) }
                         .tag(photo.id)
                 }
             }
@@ -109,20 +110,28 @@ struct PhotoViewerContentView: View {
 
     private func details(_ photo: Photo) -> some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            SectionHeader(
-                title: Text(photo.kind.title), trailing: .note(Text(verbatim: formatters.dateTime(photo.takenAt))),
-                placement: .inline
-            )
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .accessibilityElement(children: .combine)
-            .accessibilityIdentifier("photoViewer.details")
+            // The kind is the "Type" row's own value, so the header is only the day.
+            SectionHeader(title: Text(verbatim: formatters.dateTime(photo.takenAt)), placement: .inline)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .accessibilityIdentifier("photoViewer.details")
             if let message = viewModel.errorMessage {
                 ErrorNotice(
                     message: message, actionTitle: "recordHistory.error.dismiss", action: viewModel.dismissError
                 )
                     .accessibilityIdentifier("photoViewer.errorNotice")
             }
-            // The shared menu row (ROW-1).
+            // The shared menu rows (ROW-1).
+            MenuRow(
+                title: "treatmentFlow.photos.kind",
+                selection: Binding(get: { photo.kind }, set: { viewModel.setKind($0, of: photo) }),
+                value: photo.kind.title.resolved(in: locale), minHeight: Spacing.touchTarget
+            ) {
+                ForEach(PhotoKind.allCases) { option in
+                    Text(option.title).tag(option).accessibilityIdentifier("photoKind.\(option.rawValue)")
+                }
+            }
+            .disabled(viewModel.isWorking)
+            .accessibilityIdentifier("photoViewer.kind")
             MenuRow(
                 title: "recordHistory.photo.visibility",
                 selection: Binding(get: { photo.visibility }, set: { viewModel.setVisibility($0, of: photo) }),

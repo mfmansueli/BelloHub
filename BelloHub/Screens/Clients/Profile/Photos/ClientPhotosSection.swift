@@ -5,27 +5,26 @@
 
 import SwiftUI
 
-/// "Photos": every photo of the client, grouped by the visit it belongs to and named by that visit's day and service.
-/// A kind filter narrows them; "Compare" lets her pick any two, from the same visit or from different ones, and opens
-/// them side by side. Any other tap opens the photo viewer (CLI-09) on that photo, paging through the ones shown.
-/// Photos stay private unless she shared one. D128: "First and last photo" compares the two ends at one tap, and with
-/// a single photo a notice says what comparing needs (the camera repeats this photo's framing at the next visit).
+/// "Photos": every photo of the client, once, in one card per visit named by its service and day, the before and after
+/// large with "Create post" (D143j); a treatment in sessions adds its row after its newest visit. A kind filter narrows
+/// the photos; "Compare" lets her pick any two, from the same visit or from different ones, and opens them side by
+/// side. Any other tap opens the photo viewer (CLI-09) on that photo, paging through the ones shown; a long press
+/// changes its kind. Photos stay private unless she shared one. D128: "First and last photo" compares the two ends at
+/// one tap, and with a single photo a notice says what comparing needs (the camera repeats this photo's framing at the
+/// next visit).
 struct ClientPhotosSection: View {
     let timeline: ClientTimeline
+    /// Her treatments in sessions (`PhotoSessionRules`).
+    let sessions: [PhotoSessionSeries]
     let formatters: Formatters
     let now: Date
     let loadThumbnail: (Photo) async -> Data?
-    let onOpenVisit: (VisitSummary) -> Void
-    let onCompare: (Photo, Photo) -> Void
-    /// The tapped photo and the photos shown, in order, for the viewer.
-    let onOpenPhoto: (Photo, [Photo]) -> Void
+    let actions: ClientPhotosActions
 
     @State private var kind: PhotoKind?
     @State private var isComparing = false
     @State private var picked: [Photo] = []
     @Environment(\.locale) private var locale
-
-    private let columns = [GridItem(.adaptive(minimum: 96, maximum: 160), spacing: Spacing.sm)]
 
     var body: some View {
         let groups = PhotoGroup.groups(from: timeline, kind: kind)
@@ -43,12 +42,17 @@ struct ClientPhotosSection: View {
                         .font(Typography.meta)
                         .foregroundStyle(Palette.ink2)
                 }
-                LazyVStack(alignment: .leading, spacing: Spacing.lg) {
-                    ForEach(groups) { group in groupView(group) }
+                LazyVStack(alignment: .leading, spacing: Spacing.md) {
+                    ForEach(groups) { group in
+                        if !showsSessions || !PhotoSessionRules.covers(group, in: sessions) { groupView(group) }
+                        sessionsCard(after: group)
+                    }
                 }
                 FooterNote(text: "clientRecord.photos.privateNote", icon: .lock)
             }
         }
+        // A container of its own: without it this identifier takes the place of the Compare button's.
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("clientRecord.photos")
     }
 
@@ -120,7 +124,7 @@ struct ClientPhotosSection: View {
                     .font(Typography.meta)
                     .foregroundStyle(Palette.ink2)
                     .fixedSize(horizontal: false, vertical: true)
-                Button { onCompare(pair.first, pair.last) } label: {
+                Button { actions.compare(pair.first, pair.last) } label: {
                     Label { Text("clientRecord.photos.compare") } icon: { Image(icon: .compare) }
                 }
                 .buttonStyle(.belloSecondary)
@@ -149,82 +153,80 @@ struct ClientPhotosSection: View {
         }
     }
 
-    private func groupView(_ group: PhotoGroup) -> some View {
-        VStack(alignment: .leading, spacing: Spacing.sm) {
-            groupHeader(group)
-            LazyVGrid(columns: columns, alignment: .leading, spacing: Spacing.sm) {
-                ForEach(group.photos) { photo in tile(photo, in: group) }
-            }
-        }
-    }
-
     @ViewBuilder
-    private func groupHeader(_ group: PhotoGroup) -> some View {
+    private func groupView(_ group: PhotoGroup) -> some View {
         if let visit = group.visit {
-            Button { onOpenVisit(visit) } label: {
-                HStack(spacing: Spacing.xs) {
-                    Text(spoken: groupTitle(visit), locale: locale)
-                        .font(Typography.metaStrong)
-                        .foregroundStyle(Palette.ink)
-                        .multilineTextAlignment(.leading)
-                    Image(icon: .forward).iconFont(12, weight: .semibold).foregroundStyle(Palette.ink2)
-                        .accessibilityHidden(true)
-                }
-                .frame(minHeight: Spacing.touchTarget)
-            }
-            .buttonStyle(.plain)
-            .accessibilityHint(Text("clientRecord.visit.openHint"))
+            ClientPhotoVisitCard(
+                visit: visit, group: group,
+                day: VisitDateLabel.text(visit.visitDate, formatters: formatters, now: now, locale: locale),
+                onOpenVisit: { actions.openVisit(visit) }, onCreatePost: createPost(visit, group),
+                tile: { tile($0, aspect: $1) }
+            )
         } else {
-            Text("clientRecord.photos.unlinked")
-                .font(Typography.metaStrong)
-                .foregroundStyle(Palette.ink)
-                .frame(minHeight: Spacing.touchTarget)
+            VStack(alignment: .leading, spacing: Spacing.sm) {
+                Text("clientRecord.photos.unlinked")
+                    .font(Typography.metaStrong)
+                    .foregroundStyle(Palette.ink)
+                    .frame(minHeight: Spacing.touchTarget)
+                PhotoTileGrid { ForEach(group.photos) { photo in tile(photo, aspect: 1) } }
+            }
         }
     }
 
-    private func tile(_ photo: Photo, in group: PhotoGroup) -> some View {
-        let isPicked = picked.contains(photo)
-        return Button { tap(photo, in: group) } label: {
-            Color.clear
-                .aspectRatio(1, contentMode: .fit)
-                .overlay { RecordThumbnail(photo: photo, size: nil, load: loadThumbnail) }
-                .clipShape(RoundedRectangle(cornerRadius: Radius.control, style: .continuous))
-                .overlay(alignment: .bottomLeading) {
-                    Text(photo.kind.title)
-                        .font(Typography.caption)
-                        .foregroundStyle(Palette.ink)
-                        .padding(.horizontal, Spacing.sm)
-                        .padding(.vertical, Spacing.xxs)
-                        .background(Palette.surface, in: Capsule())
-                        .padding(Spacing.xs)
-                }
-                .overlay {
-                    if isPicked {
-                        RoundedRectangle(cornerRadius: Radius.control, style: .continuous)
-                            .strokeBorder(Palette.selectionInk, lineWidth: 3)
-                    }
-                }
+    /// The sessions rows show with every photo only: a filter or a comparison is about single photos. A visit whose
+    /// photos are all in one has no card of its own then.
+    private var showsSessions: Bool { kind == nil && !isComparing }
+
+    /// The treatment whose newest visit this is.
+    @ViewBuilder
+    private func sessionsCard(after group: PhotoGroup) -> some View {
+        if showsSessions, let visit = group.visit,
+           let series = sessions.first(where: { $0.newestVisitID == visit.id }) {
+            ClientPhotoSessionsCard(
+                series: series, formatters: formatters, now: now,
+                tile: { photo in
+                    RecordPhotoTile(
+                        photo: photo, aspect: RecordPhotoTile.pairAspect, showsKind: false, label: label(photo),
+                        hint: Text("clientRecord.photos.openHint"),
+                        identifier: "clientRecord.photos.session.\(photo.id.uuidString)", load: loadThumbnail,
+                        onChangeKind: { actions.changeKind($0, photo) },
+                        onTap: { actions.openPhoto(photo, series.photos) }
+                    )
+                },
+                onCreatePost: { actions.createPost(PhotoPostRequestRules.request(for: series)) }
+            )
         }
-        .buttonStyle(.plain)
-        .accessibilityLabel(Text(LocalizedStringResource(
+    }
+
+    private func tile(_ photo: Photo, aspect: CGFloat) -> RecordPhotoTile {
+        RecordPhotoTile(
+            photo: photo, aspect: aspect, isPicked: picked.contains(photo), label: label(photo),
+            hint: isComparing ? nil : Text("clientRecord.photos.openHint"),
+            identifier: "clientRecord.photos.photo.\(photo.id.uuidString)", load: loadThumbnail,
+            // While she picks, a press only picks.
+            onChangeKind: isComparing ? nil : { actions.changeKind($0, photo) }, onTap: { tap(photo) }
+        )
+    }
+
+    private func label(_ photo: Photo) -> Text {
+        Text(LocalizedStringResource(
             "clientRecord.photos.tileLabel",
             defaultValue: "\(photo.kind.title.resolved(in: locale)), \(formatters.shortDate(photo.takenAt))"
-        ).localized(in: locale)))
-        .accessibilityAddTraits(isPicked ? .isSelected : [])
-        .accessibilityHint(isComparing ? Text(verbatim: "") : Text("clientRecord.photos.openHint"))
-        .accessibilityIdentifier("clientRecord.photos.photo.\(photo.id.uuidString)")
-    }
-
-    private func groupTitle(_ visit: VisitSummary) -> String {
-        let day = VisitDateLabel.text(visit.visitDate, formatters: formatters, now: now, locale: locale)
-        return "\(day) · \(visit.record.serviceName)"
+        ).localized(in: locale))
     }
 
     // MARK: - Actions
 
-    private func tap(_ photo: Photo, in group: PhotoGroup) {
+    private func createPost(_ visit: VisitSummary, _ group: PhotoGroup) -> (() -> Void)? {
+        guard !isComparing, let request = PhotoPostRequestRules.request(
+            visitPhotos: group.photos, procedure: visit.record.serviceName
+        ) else { return nil }
+        return { actions.createPost(request) }
+    }
+
+    private func tap(_ photo: Photo) {
         guard isComparing else {
-            onOpenPhoto(photo, PhotoGroup.groups(from: timeline, kind: kind).flatMap(\.photos))
+            actions.openPhoto(photo, PhotoGroup.groups(from: timeline, kind: kind).flatMap(\.displayed))
             return
         }
         if let index = picked.firstIndex(of: photo) {
@@ -235,7 +237,7 @@ struct ClientPhotosSection: View {
         if picked.count == 2 {
             // Oldest on the leading side, so the comparison always reads from earlier to later.
             let pair = picked.sorted { $0.takenAt < $1.takenAt }
-            onCompare(pair[0], pair[1])
+            actions.compare(pair[0], pair[1])
             stopComparing()
         }
     }

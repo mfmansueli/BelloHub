@@ -13,6 +13,7 @@ import XCTest
 final class RecordShotsUITests: XCTestCase {
     private var folder: URL!
     private var locales: [String] = []
+    private static let openPhotoID = "C0FFEE00-0000-4000-8000-00000000B004"
     private static let sizes: [String: String?] = [
         "1-default": nil, "2-ax1": "UICTContentSizeCategoryAccessibilityM",
         "3-ax3": "UICTContentSizeCategoryAccessibilityXL"
@@ -44,7 +45,9 @@ final class RecordShotsUITests: XCTestCase {
         if let category = Self.sizes[size] ?? nil {
             arguments += ["-UIPreferredContentSizeCategoryName", category]
         }
-        let app = XCUIApplication.launchedOnSeededProfile(locale: locale, arguments: arguments)
+        let app = XCUIApplication.launchedOnSeededProfile(
+            locale: locale, arguments: arguments + ["-uiRecordPhotos"]
+        )
         let prefix = "\(locale)-\(size)-\(theme)"
         save(app, "\(prefix)-1-record")
         app.swipeUp()
@@ -65,6 +68,7 @@ final class RecordShotsUITests: XCTestCase {
             if app.scrollUntilExists(sections) { app.bringIntoView(sections) }
             app.showRecordSection(index)
             save(app, "\(prefix)-\(name)")
+            if index == 1 { shootPhotos(app, prefix) }
         }
         app.showRecordSection(2)
         let edit = app.buttons["clientProfile.knowledgeEditButton"]
@@ -77,6 +81,36 @@ final class RecordShotsUITests: XCTestCase {
             save(app, "\(prefix)-4-remember-more")
         }
         app.terminate()
+    }
+
+    /// D143: a tile's long-press menu, the viewer with its "Type" row, and the visit details' photos card.
+    private func shootPhotos(_ app: XCUIApplication, _ prefix: String) {
+        let locked = XCUIApplication.lockedRecordID
+        let create = app.buttons["clientRecord.photos.createPost.\(locked)"]
+        if app.scrollUntilExists(create) {
+            app.bringIntoView(create)
+            save(app, "\(prefix)-5-photos-pair")
+        }
+        let sessions = app.buttons["clientRecord.photos.createPost.sessions.C0FFEE00-0000-4000-8000-00000000B104"]
+        if app.scrollUntilExists(sessions) {
+            app.bringIntoView(sessions)
+            save(app, "\(prefix)-5-photos-sessions")
+        }
+        for _ in 0..<8 where !app.buttons["clientRecord.photos.photo.\(Self.openPhotoID)"].isHittable {
+            app.swipeDown()
+        }
+        let tile = app.buttons["clientRecord.photos.photo.\(Self.openPhotoID)"]
+        guard tile.exists, tile.isHittable else { return }
+        tile.press(forDuration: 1.2)
+        save(app, "\(prefix)-5-photos-menu")
+        // A tap away from the menu closes it.
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.03)).tap()
+        XCTAssertTrue(tile.waitToBeHittable(timeout: 5), "\(prefix): the menu did not close")
+        tile.tap()
+        if app.element("photoViewer.pages").waitToExist(timeout: 10) {
+            save(app, "\(prefix)-5-photos-viewer")
+            app.tapButton("photoViewer.closeButton")
+        }
     }
 
     private func save(_ app: XCUIApplication, _ name: String) {

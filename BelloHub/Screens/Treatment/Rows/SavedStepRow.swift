@@ -6,8 +6,9 @@
 import SwiftUI
 
 /// One row of "Next steps" on the Saved step (the approved prototype): a tinted icon, what it does, a line under it
-/// and a chevron; a check once done (the reminder she already set). The whole row is the button, at glove size.
-struct SavedStepRow: View {
+/// and a chevron; a check once done (the reminder she already set). Under the words it can show what the step is about
+/// (the post's two photos). The whole row is the button, at glove size.
+struct SavedStepRow<Pictures: View>: View {
     let icon: Icon
     let tint: IconTile.Tint
     let title: Text
@@ -15,6 +16,7 @@ struct SavedStepRow: View {
     let identifier: String
     var isDone = false
     let action: () -> Void
+    @ViewBuilder let pictures: Pictures
 
     var body: some View {
         Button(action: action) {
@@ -22,6 +24,8 @@ struct SavedStepRow: View {
                 IconTile(icon: icon, tint: tint)
             } details: {
                 if let subtitle { subtitle }
+            } badges: {
+                pictures
             }
             .padding(.horizontal, Spacing.md)
             .padding(.vertical, Spacing.row)
@@ -32,6 +36,18 @@ struct SavedStepRow: View {
         .disabled(isDone)
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier(identifier)
+    }
+}
+
+extension SavedStepRow where Pictures == EmptyView {
+    init(
+        icon: Icon, tint: IconTile.Tint, title: Text, subtitle: Text? = nil, identifier: String, isDone: Bool = false,
+        action: @escaping () -> Void
+    ) {
+        self.init(
+            icon: icon, tint: tint, title: title, subtitle: subtitle, identifier: identifier, isDone: isDone,
+            action: action, pictures: { EmptyView() }
+        )
     }
 }
 
