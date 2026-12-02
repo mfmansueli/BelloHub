@@ -39,7 +39,7 @@ TAUTAN YANG MENERIMA PESANAN SAAT KAMU BEKERJA
 BERKAS YANG MENGINGAT SETIAP KLIEN
 • Sebelum mulai: apa yang kamu catat, misalnya alergi, dan janji temu terakhir, dalam satu layar
 • Riwayat janji temu, catatan, kebiasaan, dan rencana perawatan
-• Foto sebelum dan sesudah tersimpan bersama janji temu, tidak pernah masuk rol kamera
+• Foto sebelum dan sesudah tersimpan bersama janji temu, bukan di rol kamera
 • Formulir kesehatan diisi sebelum janji temu, lalu tiba tersegel di iPhone-mu
 • Catatan perawatan bisa diubah selama 24 jam; setelah itu, perubahan ditambahkan sebagai koreksi bertanggal
 • Tindak lanjut sesuai interval tiap layanan, dan klien yang belum kembali

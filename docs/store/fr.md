@@ -39,7 +39,7 @@ UN LIEN QUI PREND LES RÉSERVATIONS PENDANT QUE VOUS TRAVAILLEZ
 UN DOSSIER QUI SE SOUVIENT DE CHAQUE CLIENT
 • Avant de commencer : ce que vous avez noté, comme une allergie, et le dernier rendez-vous, sur un seul écran
 • Historique des rendez-vous, notes, habitudes et programmes de soins
-• Photos avant et après rangées avec le rendez-vous, jamais dans votre pellicule
+• Photos avant et après rangées avec le rendez-vous, pas dans votre pellicule
 • Fiche santé remplie avant le rendez-vous, qui arrive scellée sur votre iPhone
 • La fiche de soin reste modifiable 24 heures ; ensuite, les changements s'ajoutent en corrections datées
 • Relances selon l'intervalle de chaque prestation, et les clients sans retour récent

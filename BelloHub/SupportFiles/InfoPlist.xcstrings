@@ -458,7 +458,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لحفظ المنشورات التي يتم إنشاؤها."
+            "value" : "لحفظ منشوراتك."
           }
         },
         "de" : {
@@ -482,19 +482,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Para guardar las publicaciones que crees."
+            "value" : "Para guardar las publicaciones que creas."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Para guardar las publicaciones que crees."
+            "value" : "Para guardar las publicaciones que creas."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Para guardar las publicaciones que crees."
+            "value" : "Para guardar las publicaciones que creas."
           }
         },
         "fr" : {

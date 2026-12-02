@@ -39,7 +39,7 @@ UM LINK QUE MARCA ENQUANTO TRABALHA
 UMA FICHA QUE SE LEMBRA DE CADA CLIENTE
 • Antes de começar: o que anotou, como uma alergia, e a última visita, num só ecrã
 • Histórico de visitas, notas, hábitos e planos de tratamento
-• Fotografias de antes e depois guardadas com a visita, nunca no rolo da câmara
+• Fotografias de antes e depois guardadas com a visita, não no rolo da câmara
 • Ficha de saúde preenchida antes da visita, que chega selada ao seu iPhone
 • O registo da visita pode ser editado durante 24 horas; depois disso, as alterações ficam como correções datadas
 • Retornos pelo intervalo de cada serviço, e quem não regressou
