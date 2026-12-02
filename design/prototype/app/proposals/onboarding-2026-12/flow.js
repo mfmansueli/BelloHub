@@ -138,7 +138,7 @@ window.Live = (() => {
   const I = (name) => L.icons[name];
   const act = (what, id) => ` data-do="${what}"${id === undefined ? '' : ` data-id="${esc(id)}"`}`;
   const btn = (cls, what, inner, more = '') => `<button type="button" class="${cls}"${act(what)}${more}>${inner}</button>`;
-  const status = '<div class="lv-st" aria-hidden="true"><span>22:51</span><svg width="84" height="16" viewBox="0 0 84 16" fill="currentColor"><g opacity=".3"><circle cx="4" cy="9" r="2.200"/><circle cx="10.500" cy="9" r="2.200"/><circle cx="17" cy="9" r="2.200"/><circle cx="23.500" cy="9" r="2.200"/></g><path d="M41.500 2.500c3 0 5.800 1.100 7.900 3.100l-1.500 1.600a9.300 9.300 0 00-12.800 0l-1.500-1.600a11.400 11.400 0 017.900-3.100zm0 4c2 0 3.800.8 5.100 2l-1.500 1.600a5.200 5.200 0 00-7.200 0l-1.500-1.600a7.400 7.400 0 015.100-2zm0 4c1 0 1.800.4 2.400 1l-2.400 2.500-2.400-2.500c.6-.6 1.400-1 2.400-1z"/><rect x="56.500" y="2.500" width="23" height="12" rx="3.800" fill="none" stroke="currentColor" opacity=".4"/><rect x="58" y="4" width="20" height="9" rx="2.500"/><path d="M81 6.500v4c.9-.3 1.500-1.100 1.500-2s-.6-1.700-1.500-2z" opacity=".5"/></svg></div>';
+  const status = '<div class="lv-st" aria-hidden="true"><span>22:51</span><svg width="96" height="18" viewBox="0 0 84 16" fill="currentColor"><g opacity=".3"><circle cx="4" cy="9" r="2.200"/><circle cx="10.500" cy="9" r="2.200"/><circle cx="17" cy="9" r="2.200"/><circle cx="23.500" cy="9" r="2.200"/></g><path d="M41.500 2.500c3 0 5.800 1.100 7.900 3.100l-1.500 1.600a9.300 9.300 0 00-12.800 0l-1.500-1.600a11.400 11.400 0 017.900-3.100zm0 4c2 0 3.800.8 5.100 2l-1.500 1.600a5.200 5.200 0 00-7.200 0l-1.500-1.600a7.400 7.400 0 015.100-2zm0 4c1 0 1.800.4 2.400 1l-2.400 2.500-2.400-2.500c.6-.6 1.400-1 2.400-1z"/><rect x="56.500" y="2.500" width="23" height="12" rx="3.800" fill="none" stroke="currentColor" opacity=".4"/><rect x="58" y="4" width="20" height="9" rx="2.500"/><path d="M81 6.500v4c.9-.3 1.500-1.100 1.500-2s-.6-1.700-1.500-2z" opacity=".5"/></svg></div>';
   const check = (ring) => `<span class="lv-ck${ring ? ' ring' : ''}" aria-hidden="true">${I('check')}</span>`;
 
   function step(s, n, title, sub, body, foot) {
@@ -158,7 +158,7 @@ window.Live = (() => {
       return step(s, 2, T(s, 'onb.workplace.title'), T(s, 'onb.workplace.subtitle'), `<div class="lv-list w16"><div class="lv-card">${land}</div><div class="lv-list" role="radiogroup">${modes}</div>${address}${area}</div>`, foot(T(s, 'onb.continue')));
     },
     profession(s) {
-      const tiles = L.professions.map((p) => `<button type="button" role="checkbox" aria-checked="${s.profs.includes(p.id)}" class="lv-tile${s.profs.includes(p.id) ? ' on' : ''}"${act('prof', p.id)} data-k="${p.id}"><span><i aria-hidden="true">${I('p-' + p.id)}</i>${check()}</span><b>${esc(p.name[s.lang])}</b></button>`).join('');
+      const tiles = L.professions.map((p) => `<button type="button" role="checkbox" aria-checked="${s.profs.includes(p.id)}" class="lv-tile${s.profs.includes(p.id) ? ' on' : ''}"${act('prof', p.id)} data-k="${p.id}"><span><i aria-hidden="true">${I('p-' + p.id)}</i>${check()}</span><b>${esc(p.name[s.lang]).replace(/ [/]/g, '&nbsp;/')}</b></button>`).join('');
       return step(s, 3, T(s, 'onb.profession.title'), T(s, 'onb.profession.subtitle'), `<div class="lv-grid">${tiles}</div>`, foot(T(s, 'onb.continue'), !s.profs.length));
     },
     services(s) {
@@ -174,7 +174,7 @@ window.Live = (() => {
     },
     ready(s) {
       const homes = s.mode === 'clientHomes', name = fold(T(s, 'onb.about.namePrompt')).replace(/ /g, '-'), n = total(s);
-      const day = (d) => new Intl.DateTimeFormat(s.lang, { weekday: 'short', timeZone: 'UTC' }).format(new Date(Date.UTC(2026, 10, d))), hour = (h) => new Intl.DateTimeFormat(s.lang, { hour: 'numeric', minute: '2-digit', timeZone: 'UTC', hour12: s.lang === 'en' }).format(new Date(Date.UTC(2026, 10, 2, h)));
+      const day = (d) => new Intl.DateTimeFormat(s.lang, { weekday: 'short', timeZone: 'UTC' }).format(new Date(Date.UTC(2026, 10, d))), hour = (h) => new Intl.DateTimeFormat(s.lang, { hour: s.lang === 'en' ? 'numeric' : '2-digit', minute: '2-digit', timeZone: 'UTC', hour12: s.lang === 'en' }).format(new Date(Date.UTC(2026, 10, 2, h)));
       const row = (what, icon, title, value, chip, done) => {
         const inner = `<span class="lv-ic" aria-hidden="true">${I(icon)}</span><span class="lv-tx"><b>${esc(title)}</b>${value}${chip}</span>${done ? I('done') : ''}${what ? `<span class="fw" aria-hidden="true">${I('forward')}</span>` : ''}`;
         return what ? btn('lv-rd', what, inner) : `<div class="lv-rd">${inner}</div>`;
@@ -183,7 +183,7 @@ window.Live = (() => {
       const rows = row('link', 'chain', T(s, 'readiness.link'), text(L.host + '/' + name), '', true)
         + row('toplace', homes ? 'carrow' : 'pin', T(s, 'readiness.place'), text(T(s, 'readiness.place.hint.' + s.mode), true), chip(T(s, 'checklist.optional')), false)
         + row('toservices', 'cut', T(s, 'readiness.services'), text(T(s, 'readiness.services.count', n)), '', true)
-        + row('', 'clock', T(s, 'readiness.hours'), text(fill(T(s, 'availability.summary.days', day(2), day(6))) + ', ' + hour(9) + '–' + hour(18)) + text(T(s, 'readiness.hours.suggested'), true), chip(T(s, 'checklist.check'), true), false)
+        + row('', 'clock', T(s, 'readiness.hours'), text(fill(T(s, 'availability.summary.days', day(2), day(6))) + ' · ' + hour(9) + '–' + hour(18)) + text(T(s, 'readiness.hours.suggested'), true), chip(T(s, 'checklist.check'), true), false)
         + row('towhats', 'chat', T(s, 'clientWhatsApp.title'), text(LAND[s.country].phone), '', true);
       return step(s, 0, T(s, 'onb.ready.title'), T(s, 'onb.ready.almost'), `<div class="lv-card lv-rows">${rows}</div>`, foot(T(s, 'onb.ready.go')));
     },
@@ -193,7 +193,7 @@ window.Live = (() => {
     },
     sheet(s) {
       const d = s.draft, v = d.values, isNew = d.kind === 'new', typed = d.typed ?? (v.price === null ? '' : money(s, v.price)), bad = Number.isNaN(price(s, typed));
-      const field = (key, label, value, more = '') => `<label class="lv-fr"><span>${esc(label)}</span><input class="lv-f${more ? ' end' + (bad ? ' bad' : '') : ''}" data-do="field" data-field="${key}" autocomplete="off" value="${esc(value)}"${more}></label>`;
+      const field = (key, label, value, more) => `<label class="lv-fr"><span>${esc(label)}</span>${more ? `<input class="lv-f end${bad ? ' bad' : ''}" data-do="field" data-field="${key}" autocomplete="off" value="${esc(value)}"${more}>` : `<textarea class="lv-f" rows="1" data-do="field" data-field="${key}" autocomplete="off">${esc(value)}</textarea>`}</label>`;
       const toggle = (key, title, hint) => `<button type="button" role="switch" aria-checked="${v[key]}" class="lv-tog${v[key] ? ' on' : ''}"${act('toggle', key)}><span class="lv-tx"><b>${esc(title)}</b><span>${esc(hint)}</span></span><span class="lv-sw"></span></button>`;
       const changed = d.base && !d.gone && !same({ ...v, price: price(s, typed) }, d.base);
       const off = !v.name.trim() || bad;
@@ -212,7 +212,7 @@ window.Live = (() => {
   function morph(from, to) {
     for (const a of [...from.attributes]) if (!to.hasAttribute(a.name) && a.name !== 'style') from.removeAttribute(a.name);
     for (const a of to.attributes) if (from.getAttribute(a.name) !== a.value) from.setAttribute(a.name, a.value);
-    if (from.nodeName === 'INPUT') { if (from !== document.activeElement && from.value !== to.value) from.value = to.value; return; }
+    if (from.nodeName === 'INPUT' || from.nodeName === 'TEXTAREA') { if (from !== document.activeElement && from.value !== to.value) from.value = to.value; return; }
     const keyed = new Map([...from.children].filter((n) => n.dataset?.k).map((n) => [n.dataset.k, n]));
     let at = from.firstChild;
     for (const n of [...to.childNodes]) {
@@ -232,6 +232,7 @@ window.Live = (() => {
     const next = view.cloneNode(false);
     next.innerHTML = draw[kind](s);
     if (view.firstChild) morph(view, next); else view.replaceChildren(...next.childNodes);
+    for (const f of view.querySelectorAll('textarea')) { f.style.height = 'auto'; f.style.height = f.scrollHeight + 'px'; }   // a long name wraps, it is never cut
   }
   const screens = () => [...document.querySelectorAll('.pl-phone lv-screen')];
   const top = () => screens().filter((n) => !n.closest('[data-gone]')).pop();
@@ -356,7 +357,7 @@ window.Live = (() => {
     const box = e.target.closest('[data-scroll]');
     if (!box) return;
     if (box.scrollTop > 0 || el.menu) e.stopPropagation();    // the sheet only goes down from the top of its list
-    if (e.pointerType !== 'mouse' || e.button || e.target.closest('input')) return;
+    if (e.pointerType !== 'mouse' || e.button || e.target.closest('input,textarea')) return;
     cancelAnimationFrame(box.glide);
     const k = el.getBoundingClientRect().width / 402, y0 = e.clientY, at = box.scrollTop;
     let moving = false, trail = [];
@@ -410,11 +411,11 @@ window.Live = (() => {
         e.stopPropagation();
         doing[b.dataset.do](this.s, this, b);
       });
-      this.addEventListener('keydown', (e) => { if (e.key === 'Escape' && this.menu) { e.stopPropagation(); closeMenu(this); } if (e.key === 'Enter' && e.target.matches('input')) e.target.blur(); });
+      this.addEventListener('keydown', (e) => { if (e.key === 'Escape' && this.menu) { e.stopPropagation(); closeMenu(this); } if (e.key === 'Enter' && e.target.matches('input,textarea')) { e.preventDefault(); e.target.blur(); } });
       this.addEventListener('input', (e) => {
         const key = e.target.dataset.field, s = this.s;
         if (key === 'area') { s.area = e.target.value; return; }
-        if (key === 'price') s.draft.typed = e.target.value; else s.draft.values[key] = e.target.value;
+        if (key === 'price') s.draft.typed = e.target.value; else s.draft.values[key] = e.target.value.replace(/\n/g, ' ');
         render(this);
       });
       this.addEventListener('focusin', (e) => { if (e.target.dataset.field === 'price') { const n = price(this.s, e.target.value); if (n) { e.target.value = String(n).replace('.', this.s.lang === 'en' ? '.' : ','); } } });

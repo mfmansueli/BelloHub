@@ -26,7 +26,7 @@ workplace.address.optional workplace.address.search workplace.address.note workp
 workplace.area.travel readiness.link readiness.place readiness.place.hint.studio readiness.place.hint.clientHomes
 readiness.place.hint.both readiness.services readiness.services.count readiness.hours readiness.hours.suggested
 clientWhatsApp.title checklist.check checklist.optional checklist.done availability.summary.days toast.action.undo
-toast.onboarding.servicesTakenOff toast.onboarding.serviceRemoved bookingSettings.requirements.servicesMissing'''.split()
+toast.onboarding.servicesTakenOff toast.onboarding.serviceRemoved'''.split()
 # The symbols of the app that the kit does not have, drawn the same way (a 24 point square, round ends).
 ICONS = {
     'shop': '<path d="M4 9.500l1.300-5h13.400l1.300 5M4 9.500a2.700 2.700 0 005.300 0 2.700 2.700 0 005.400 0 2.700 2.700 0 005.300 0M5.500 12v8h13v-8M8 15h4v5M14.500 15h2v2h-2z"/>',
@@ -92,12 +92,12 @@ def icon(name, size, width, css=''):
 
 
 def icons():
-    rows = dict(back=('left', 22, 2.4), forward=('right', 19, 2), updown=('ud', 19, 2.1), check=('check', 19, 2.8), checkmenu=('check', 19, 2.1), x=('x', 25, 2),
+    rows = dict(back=('left', 22, 2.4), forward=('right', 19, 2), updown=('ud', 19, 2.1), check=('check', 19, 2.8), checkmenu=('check', 19, 2.1), x=('x', 30, 1.7),
                 search=('search', 21, 1.9), lock=('lock', 15, 1.6), plus=('plus', 21, 2.2), pen=('pen', 20, 1.9), seal=('check', 34, 2.2), done=('okring', 20, 1.9),
-                chain=('chain', 20, 1.8), pin=('pin', 20, 1.8), cut=('cut', 20, 1.8), clock=('clock', 20, 1.8), chat=('chat', 20, 1.8), shop=('shop', 21, 1.6), car=('car', 21, 1.6),
-                swap=('swap', 21, 1.6), carsmall=('car', 15, 1.6), carrow=('car', 20, 1.8), toast=('check', 17, 3))
+                chain=('chain', 23, 1.7), pin=('pin', 23, 1.7), cut=('cut', 25, 1.6), clock=('clock', 23, 1.7), chat=('chat', 23, 1.7), shop=('shop', 27, 1.4), car=('car', 27, 1.4),
+                swap=('swap', 26, 1.4), carsmall=('car', 15, 1.6), carrow=('car', 26, 1.5), toast=('check', 17, 3))
     out = {k: icon(*v) for k, v in rows.items()}
-    out.update({'p-' + k: icon(v, 18, 1.8) for k, v in OF_PROFESSION.items()})
+    out.update({'p-' + k: icon(v, 23, 1.6) for k, v in OF_PROFESSION.items()})
     return out
 
 
@@ -109,7 +109,7 @@ def build(folder):
     data = json.loads(read(folder, 'data.json'))
     words = strings()
     regions = {r['code']: r for r in json.loads(read(APP, 'Resources', 'Regions', 'regions.json'))}
-    native = {'pt-BR': found(r'case \.ptBR: "([^"]+)"', 'Models', 'Locale', 'AppLocalization.swift'), 'en': found(r'case \.en: "([^"]+)"', 'Models', 'Locale', 'AppLocalization.swift')}
+    native = {loc: found(r'var nativeName: String.*?case \.%s: "([^"]+)"' % case, 'Models', 'Locale', 'AppLocalization.swift') for loc, case in (('pt-BR', 'ptBR'), ('en', 'en'))}
     phones = {'BR': number('55', regions['BR']['phonePatterns']['11'], '11987654321'), 'US': number('1', regions['US']['phonePatterns']['10'], '2125550143')}
     live = dict(
         screens=SCREENS, ui=data['ui'], text=words, professions=professions(data), icons=icons(),
