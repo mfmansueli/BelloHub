@@ -2,7 +2,7 @@
 // Skips unless PROTOTYPE_DIR says where the pictures go. Each test stands alone, so one broken page loses only its own
 // pictures.
 
-import { mkdirSync, readFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 import type { Page } from '../../../../web/node_modules/@playwright/test/index.mjs';
@@ -101,7 +101,28 @@ async function save(page: Page, code: string, sheet = false): Promise<void> {
     await page.evaluate(() => window.scrollTo(0, 0));
   }
   await page.screenshot({ path: resolve(OUT, `${code}.png`), animations: 'disabled', caret: 'hide' });
+  writeFileSync(resolve(OUT, `${code}.json`), JSON.stringify(await hotspots(page)));
   if (!sheet) await page.setViewportSize(WINDOW);
+}
+
+/** What can be tapped or typed in and is not covered, in the picture's own points (build.py --import takes it in). */
+async function hotspots(page: Page): Promise<unknown> {
+  return page.evaluate(() => {
+    const kinds: Record<string, string> = { A: 'link', INPUT: 'field', TEXTAREA: 'field', SELECT: 'field' };
+    const els = [...document.querySelectorAll<HTMLElement>('a[href], button, input, textarea, select, label, summary, [role="button"], [role="radio"], [role="checkbox"], [role="switch"]')]
+      .filter((el) => !(el instanceof HTMLInputElement && ['radio', 'checkbox'].includes(el.type) && el.closest('label') !== null))
+      .flatMap((el) => {
+        const box = el.getBoundingClientRect();
+        const top = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2);
+        if (el.matches(':disabled') || box.width < 8 || box.height < 8 || top === null || !(el.contains(top) || top.contains(el))) return [];
+        const inner = el.querySelector<HTMLElement>('[data-testid]');
+        const id = el.dataset['testid'] ?? inner?.dataset['testid'] ?? el.getAttribute('href') ?? el.id;
+        const label = (el.getAttribute('aria-label') ?? el.innerText).trim().replace(/\s+/g, ' ').slice(0, 80);
+        const [x, y, w, h] = [box.x, box.y, box.width, box.height].map(Math.round);
+        return [{ id, label, kind: kinds[el.tagName] ?? 'button', x, y, w, h }];
+      });
+    return { size: [window.innerWidth, window.innerHeight], els };
+  });
 }
 
 async function shotSlots(page: Page, code: string): Promise<void> {
