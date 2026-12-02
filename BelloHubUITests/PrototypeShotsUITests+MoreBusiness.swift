@@ -19,7 +19,7 @@ extension PrototypeShotsUITests {
             guard screen.app.scrollUntilExists(screen.app.element("bookingSettings.acceptingSwitch"), limit: 8) else {
                 return screen.miss("MA-07: no accepting switch")
             }
-            screen.app.flipSwitch(
+            screen.flip(
                 "bookingSettings.acceptingSwitch", opens: screen.app.switches["bookingSettings.pauseSheet.dateSwitch"]
             )
             screen.shot("MA-07", "bookingSettings.pauseSheet.dateSwitch")
@@ -137,7 +137,7 @@ extension PrototypeShotsUITests {
             guard screen.app.scrollUntilExists(screen.app.switches[toggle], limit: 8) else {
                 return screen.miss("MA-35: no \(toggle)")
             }
-            screen.app.flipSwitch(toggle, opens: screen.app.buttons["availability.review.saveButton"])
+            screen.flip(toggle, opens: screen.app.buttons["availability.review.saveButton"])
             screen.shot("MA-35", prefix: "availability.review.visit.")
         }
     }

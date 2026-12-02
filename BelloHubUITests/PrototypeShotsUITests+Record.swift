@@ -45,9 +45,9 @@ extension PrototypeShotsUITests {
             let tile = screen.app.buttons[Self.openPhoto]
             guard screen.app.scrollUntilExists(tile, limit: 8) else { return screen.miss("FC-11: no open photo") }
             screen.app.bringIntoView(tile)
-            guard tile.isHittable else { return screen.miss("FC-11: the photo is not on the screen") }
-            tile.press(forDuration: 1.2)
+            guard screen.hold(tile, named: "the photo of FC-11") else { return }
             screen.shot("FC-11", "photoKind.after")
+            screen.strayed()
             screen.app.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.3)).tap()
             _ = tile.waitToBeHittable(timeout: 5)
             screen.tap(tile, named: "photo")
@@ -166,7 +166,7 @@ extension PrototypeShotsUITests {
             screen.app.collectionViews.firstMatch.swipeUp()
         }
         guard entry.waitToBeHittable(timeout: 3) else { return screen.miss("no menu item \(item)") }
-        entry.tap()
+        screen.tap(entry, named: item)
     }
 
     private func openVisit(_ screen: PrototypeWalk, _ id: String) {

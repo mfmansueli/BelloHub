@@ -25,6 +25,7 @@ extension PrototypeShotsUITests {
             screen.shot("AG-05", "calendar.week.dayViewButton")
             screen.segment("calendar.modePicker", 0)
             screen.app.swipeCalendar(forward: true)
+            screen.strayed()
             screen.shot("AG-02", prefix: "calendar.visit.remember")
         }
         walk(Self.calendar + ["-uiCalendarVisits"]) { screen in
@@ -32,8 +33,7 @@ extension PrototypeShotsUITests {
             else { return }
             let visit = screen.app.firstCalendarVisitOnScreen
             screen.app.bringClearOfCalendarHeader(visit)
-            guard visit.isHittable else { return screen.miss("AG-06: no visit on the screen") }
-            visit.press(forDuration: 1.2)
+            guard screen.hold(visit, named: "the visit of AG-06") else { return }
             let item = screen.app.menuItem("calendar.visit.menu.reschedule", englishLabel: "Remarcar")
             screen.shot("AG-06", item, named: "the visit's menu")
         }
@@ -75,9 +75,11 @@ extension PrototypeShotsUITests {
             screen.waits("calendar.modePicker")
             let working = SeedWorkingDays.next(working: true).offset
             for _ in 0..<working { screen.app.swipeCalendar(forward: true) }
+            screen.strayed()
             screen.shot("AG-14", "calendar.linkCard")
             let off = SeedWorkingDays.next(working: false, after: working).offset
             for _ in 0..<(off - working) { screen.app.swipeCalendar(forward: true) }
+            screen.strayed()
             screen.shot("AG-15", "calendar.dayOff")
         }
     }

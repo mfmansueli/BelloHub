@@ -17,6 +17,10 @@ final class PrototypeWalk {
     private(set) var missed: [String] = []
     /// A step failed and no screen has been proved since: `scrolled` would picture whatever is in front.
     private var isLost = false
+    /// The last picture, and what was touched since: one entry per step, nil for a step that opens nothing by itself.
+    private var lastCode: String?
+    private var steps: [(id: String, label: String, frame: [Int])?] = []
+    private(set) var links: [PrototypeLink] = []
 
     init(app: XCUIApplication, folder: URL) {
         self.app = app
@@ -52,12 +56,15 @@ final class PrototypeWalk {
     @discardableResult
     func shot(_ code: String, bringing ready: String) -> Bool {
         let target = app.element(ready)
-        guard target.waitToExist(timeout: 2) || app.scrollUntilExists(target, limit: 10) else {
+        let wasThere = target.waitToExist(timeout: 2)
+        guard wasThere || app.scrollUntilExists(target, limit: 10) else {
             miss("\(code): no \(ready)")
             return false
         }
         isLost = false
+        let before = target.frame
         if !target.isHittable { app.scrollAboveBottomBar(target) }
+        if steps.isEmpty, target.frame != before || !wasThere { steps = [Self.scroll] }
         save(code)
         return true
     }
@@ -69,6 +76,7 @@ final class PrototypeWalk {
             return
         }
         for _ in 0..<times { app.swipeUp() }
+        if steps.isEmpty { steps = [Self.scroll] }
         save(code)
     }
 
@@ -104,6 +112,7 @@ final class PrototypeWalk {
         if !element.isHittable { app.scrollAboveBottomBar(element) }
         _ = element.waitToBeEnabled(timeout: 5)
         if element.isHittable {
+            touched(element)
             element.tap()
             return true
         }
@@ -111,6 +120,7 @@ final class PrototypeWalk {
         guard !frame.isEmpty, app.windows.firstMatch.frame.contains(CGPoint(x: frame.midX, y: frame.midY)) else {
             return lose("\(name) is not on the screen")
         }
+        touched(element)
         element.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
         return true
     }
@@ -127,6 +137,7 @@ final class PrototypeWalk {
         }
         if !field.isHittable { app.scrollAboveBottomBar(field) }
         guard field.isHittable else { return lose("field \(identifier) is not on the screen") }
+        strayed()
         field.tap()
         field.typeText(text)
         return true
@@ -136,6 +147,9 @@ final class PrototypeWalk {
     @discardableResult
     func segment(_ identifier: String, _ index: Int) -> Bool {
         guard app.segmentedChoiceForm(identifier) != nil else { return lose("no choice \(identifier)") }
+        let control = app.segmentedControls[identifier]
+        let segment = control.exists ? control.buttons.element(boundBy: index) : app.element(identifier)
+        steps.append(("\(identifier)#\(index)", segment.label, PrototypeNode.points(segment.frame)))
         app.chooseSegment(identifier, index: index)
         return true
     }
@@ -146,8 +160,33 @@ final class PrototypeWalk {
         guard tap(trigger) else { return false }
         let item = app.menuItem(identifier, englishLabel: label)
         guard item.waitToBeHittable(timeout: 5) else { return lose("no menu item \(identifier)") }
+        touched(item, as: identifier)
         item.tap()
         return true
+    }
+
+    /// Turns on a switch that opens something.
+    @discardableResult
+    func flip(_ identifier: String, opens target: XCUIElement) -> Bool {
+        let toggle = app.switches[identifier].firstMatch
+        guard app.scrollUntilExists(toggle, limit: 8) else { return lose("no switch \(identifier)") }
+        touched(toggle)
+        app.flipSwitch(identifier, opens: target)
+        return true
+    }
+
+    /// Holds an element until its menu opens.
+    @discardableResult
+    func hold(_ element: XCUIElement, named name: String) -> Bool {
+        guard element.waitToBeHittable(timeout: 5) else { return lose("\(name) is not on the screen") }
+        touched(element)
+        element.press(forDuration: 1.2)
+        return true
+    }
+
+    /// The walk did something of its own with the app: what comes next was not opened by the last tap.
+    func strayed() {
+        steps.append(nil)
     }
 
     /// Opens one of the tabs: Início, Clientes, Agenda, Alertas, Mais.
@@ -155,6 +194,7 @@ final class PrototypeWalk {
     func tab(_ position: Int) -> Bool {
         let tab = app.tab(position)
         guard tab.waitToExist(timeout: 15) else { return lose("no tab \(position)") }
+        touched(tab, as: "tab:\(position)")
         tab.tap()
         return true
     }
@@ -171,15 +211,18 @@ final class PrototypeWalk {
             miss("no back button")
             return
         }
+        strayed()
         back.tap()
     }
 
     /// Closes a menu or a question by tapping beside it.
     func tapAway(dy: CGFloat = 0.06) {
+        strayed()
         app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: dy)).tap()
     }
 
     func swipeDown(_ times: Int = 2) {
+        strayed()
         for _ in 0..<times { app.swipeDown() }
     }
 
@@ -193,6 +236,24 @@ final class PrototypeWalk {
     }
 
     // MARK: - Private
+
+    private static let scroll = (id: "scroll", label: "", frame: [0, 0, 0, 0])
+
+    private func touched(_ element: XCUIElement, as id: String? = nil) {
+        steps.append((id ?? element.identifier, element.label, PrototypeNode.points(element.frame)))
+    }
+
+    /// What opened this picture, when the last step was a tap.
+    private func learn(_ code: String) {
+        defer {
+            lastCode = code
+            steps = []
+        }
+        guard let step = steps.last ?? nil else { return }
+        links.append(PrototypeLink(
+            from: steps.count == 1 ? lastCode : nil, id: step.id, label: step.label, frame: step.frame, to: code
+        ))
+    }
 
     private func lose(_ what: String) -> Bool {
         isLost = true
@@ -211,6 +272,9 @@ final class PrototypeWalk {
         }
         do {
             try XCUIScreen.main.screenshot().pngRepresentation.write(to: folder.appendingPathComponent("\(code).png"))
+            let tree = PrototypeNode.all(in: try app.snapshot())
+            try JSONEncoder().encode(tree).write(to: folder.appendingPathComponent("\(code).tree.json"))
+            learn(code)
         } catch {
             miss("\(code): \(error.localizedDescription)")
         }

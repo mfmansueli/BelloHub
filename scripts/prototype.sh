@@ -25,11 +25,14 @@ usage() {
 capture_app() {
     local ids=()
     local name
-    for name in "$@"; do ids+=("$CLASS/$name"); done
+    local flags=()
+    for name in "$@"; do
+        if [[ "$name" == -* ]]; then flags+=("$name"); else ids+=("$CLASS/$name"); fi
+    done
     if [[ ${#ids[@]} -eq 0 ]]; then ids=("$CLASS"); fi
     rm -rf "$RAW/app"
     mkdir -p "$RAW/app"
-    TEST_RUNNER_PROTOTYPE_DIR="$RAW/app" "$ROOT/scripts/test.sh" only "${ids[@]}" || echo "warning: the capture run was not clean"
+    TEST_RUNNER_PROTOTYPE_DIR="$RAW/app" "$ROOT/scripts/test.sh" only "${ids[@]}" ${flags[@]+"${flags[@]}"} || echo "warning: the capture run was not clean"
     if ! compgen -G "$RAW/app/*.png" > /dev/null; then
         echo "error: the run saved no picture" >&2
         exit 1
@@ -38,6 +41,8 @@ capture_app() {
         echo "Steps the walk could not reach:"
         cat "$RAW"/app/missed-*.txt
     fi
+    mkdir -p "$RAW/trees"
+    cp "$RAW"/app/*.png "$RAW"/app/*.tree.json "$RAW"/app/links-*.json "$RAW/trees/"
     python3 "$HERE/build.py" --import "$RAW/app"
 }
 

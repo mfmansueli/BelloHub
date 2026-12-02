@@ -15,6 +15,7 @@ extension PrototypeShotsUITests {
         }
         walkVisit { screen in
             screen.app.typeNotes("Pele um pouco sensível nas bochechas.")
+            screen.strayed()
             screen.shot("RA-02", bringing: "treatmentFlow.next.weeks.6")
             screen.scrolled("RA-03", times: 2)
             screen.tap("treatmentFlow.register.cancelButton")
@@ -42,6 +43,7 @@ extension PrototypeShotsUITests {
             screen.app.takeScriptedVisitPhoto()
             screen.app.takeScriptedVisitPhoto()
             screen.app.typeNotes("Pele calma.")
+            screen.strayed()
             screen.tap("treatmentFlow.form.saveButton")
             screen.shot("RA-10", "treatmentFlow.saved", timeout: 15)
             screen.scrolled("RA-11", times: 2)
@@ -51,6 +53,7 @@ extension PrototypeShotsUITests {
     func walkVisitReaction() {
         walkVisit { screen in
             screen.app.typeNotes("Vermelhidão na bochecha esquerda.")
+            screen.strayed()
             screen.tap("treatmentFlow.form.result.reaction")
             screen.shot("RA-12", "treatmentFlow.form.result.reaction")
             screen.tap("treatmentFlow.form.saveButton")

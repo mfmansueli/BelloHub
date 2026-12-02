@@ -27,6 +27,7 @@ extension PrototypeShotsUITests {
             screen.tab(2)
             screen.waits("calendar.modePicker")
             guard let slot = screen.app.firstTappableSlot() else { return screen.miss("AD-06: no free hour") }
+            screen.strayed()
             slot.tap()
             screen.tap("newAppointment.clientRow")
             screen.tap("newAppointment.client.0")

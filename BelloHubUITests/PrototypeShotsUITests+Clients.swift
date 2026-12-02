@@ -13,6 +13,7 @@ extension PrototypeShotsUITests {
             screen.shot("CL-01", prefix: "clients.row.")
             let row = screen.app.clientRows.firstMatch
             if row.isHittable { row.swipeLeft() }
+            screen.strayed()
             screen.shot("CL-06", prefix: "clients.row.book.")
         }
         walk(Self.home) { screen in
@@ -22,6 +23,7 @@ extension PrototypeShotsUITests {
             if !search.waitToExist(timeout: 2) { screen.swipeDown(1) }
             guard screen.tap(search, named: "search") else { return }
             search.typeText("Ana")
+            screen.strayed()
             screen.shot("CL-03", prefix: "clients.row.")
             search.typeText(" xyz")
             screen.shot("CL-04", "clients.noMatches")

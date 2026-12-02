@@ -33,6 +33,7 @@ extension PrototypeShotsUITests {
         }
         walkVisit(["-uiCameraState", "tip"]) { screen in
             screen.app.takeScriptedVisitPhoto()
+            screen.strayed()
             screen.tap(Self.take)
             let words = NSPredicate(format: "label CONTAINS %@", "contorno")
             let tip = screen.app.staticTexts.matching(words).firstMatch
@@ -44,6 +45,7 @@ extension PrototypeShotsUITests {
         walkVisit { screen in
             screen.app.takeScriptedVisitPhoto()
             screen.app.takeScriptedVisitPhoto()
+            screen.strayed()
             let photo = screen.app.element(withPrefix: "treatmentFlow.photos.row.")
             screen.shot("FT-09", photo, named: "a photo in the form", timeout: 20)
         }

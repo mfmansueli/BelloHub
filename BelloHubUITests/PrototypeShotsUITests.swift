@@ -23,9 +23,11 @@ final class PrototypeShotsUITests: XCTestCase {
 
     private var folder = URL(fileURLWithPath: NSTemporaryDirectory(), isDirectory: true)
     private var missed: [String] = []
+    private var links: [PrototypeLink] = []
 
     override func setUp() async throws {
         continueAfterFailure = true
+        executionTimeAllowance = 1_800
         guard let path = ProcessInfo.processInfo.environment["PROTOTYPE_DIR"], !path.isEmpty else {
             throw XCTSkip("set TEST_RUNNER_PROTOTYPE_DIR to save the prototype's pictures")
         }
@@ -159,6 +161,7 @@ extension PrototypeShotsUITests {
         steps(walk)
         app.terminate()
         missed += walk.missed
+        links += walk.links
     }
 
     /// Ana Costa's record, from the Clients tab.
@@ -180,6 +183,10 @@ extension PrototypeShotsUITests {
 
     /// Writes down what the area's walks missed, in the folder and as a note of the run.
     func finish(_ area: String) {
+        if let learned = try? JSONEncoder().encode(links) {
+            try? learned.write(to: folder.appendingPathComponent("links-\(area).json"))
+        }
+        links = []
         let text = missed.isEmpty ? "nothing missed" : missed.joined(separator: "\n")
         missed = []
         keepNote(text, named: "missed-\(area)")

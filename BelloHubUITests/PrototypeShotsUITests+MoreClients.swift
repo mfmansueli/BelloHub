@@ -36,13 +36,15 @@ extension PrototypeShotsUITests {
             let option = screen.app.buttons["personalization.option.Niacinamida"]
             guard option.waitToBeHittable(timeout: 5) else { return }
             option.swipeLeft()
+            screen.strayed()
             screen.tap("personalization.archiveAction.Niacinamida")
             screen.shot("MA-48", "removalDialog.archive")
             screen.tap("removalDialog.cancel")
             guard option.waitToBeHittable(timeout: 5) else { return }
-            option.tap()
+            screen.tap(option, named: "option")
             guard screen.waits("personalization.renameField") else { return }
             screen.app.replaceText(inField: "personalization.renameField", with: "Niacinamida 10%")
+            screen.strayed()
             screen.shot("MA-47", "beforeAfter")
         }
     }
