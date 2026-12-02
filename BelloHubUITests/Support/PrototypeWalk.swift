@@ -90,22 +90,6 @@ final class PrototypeWalk {
         for code in codes { scrolled(code) }
     }
 
-    /// Opens a menu or a small box over the screen, saves it and closes it again by tapping beside it.
-    @discardableResult
-    func peek(_ code: String, _ identifier: String) -> Bool {
-        guard tap(identifier) else { return false }
-        return peeked(code)
-    }
-
-    /// The menu the last tap opened.
-    @discardableResult
-    func peeked(_ code: String) -> Bool {
-        let opened = XCUIElement.poll(timeout: 4) { isMenuOpen }
-        if opened { save(code) } else { miss("\(code): no menu") }
-        closeMenu()
-        return opened
-    }
-
     // MARK: - Steps
 
     /// Taps the element with this identifier, scrolling to it when it is not on the screen.
@@ -263,27 +247,6 @@ final class PrototypeWalk {
 
     // MARK: - Private
 
-    private static let widestMenu: CGFloat = 320
-
-    private var isMenuOpen: Bool {
-        let menu = app.collectionViews.firstMatch
-        return menu.exists && menu.frame.width <= Self.widestMenu && menu.frame.height > 0
-    }
-
-    /// Taps beside the menu until it is gone: a tap in the status bar never reaches the app, and a menu left open
-    /// takes the next tap of the walk (its options were chosen by accident in the second run).
-    private func closeMenu() {
-        strayed()
-        let screen = app.windows.firstMatch.frame
-        for (dx, dy) in [(0.5, 0.1), (0.5, 0.96), (0.03, 0.5), (0.97, 0.5), (0.5, 0.3)] where isMenuOpen {
-            let point = CGPoint(x: screen.width * dx, y: screen.height * dy)
-            guard !app.collectionViews.firstMatch.frame.contains(point) else { continue }
-            app.coordinate(withNormalizedOffset: CGVector(dx: dx, dy: dy)).tap()
-            _ = XCUIElement.poll(timeout: 2) { !isMenuOpen }
-        }
-        if isMenuOpen { miss("a menu stayed open") }
-    }
-
     /// A slow drag in the margin, with a stop at the end: the screen moves a little more than half its height and
     /// nothing is skipped, as a swipe's run does.
     private func dragUp() {
@@ -327,7 +290,7 @@ final class PrototypeWalk {
 
     /// The picture is taken once two in a row are the same, so a sheet still rising is never caught. A screen that
     /// always moves (listening) is taken after three seconds.
-    private func save(_ code: String) {
+    func save(_ code: String) {
         var last = app.screenshot().pngRepresentation
         _ = XCUIElement.poll(timeout: 3) {
             let now = app.screenshot().pngRepresentation
