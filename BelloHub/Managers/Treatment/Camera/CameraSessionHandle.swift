@@ -90,7 +90,8 @@ final class CameraSessionHandle: @unchecked Sendable {
         await configureDevice { device in
             Self.setZoom(settings.zoomFactor, on: device)
             // A time that is no number would stop the app inside AVFoundation.
-            if device.isExposureModeSupported(.custom), settings.exposureSeconds.isFinite, settings.exposureSeconds > 0 {
+            if device.isExposureModeSupported(.custom),
+               settings.exposureSeconds.isFinite, settings.exposureSeconds > 0 {
                 let format = device.activeFormat
                 let wanted = CMTime(seconds: settings.exposureSeconds, preferredTimescale: 1_000_000)
                 let duration = min(max(wanted, format.minExposureDuration), format.maxExposureDuration)
