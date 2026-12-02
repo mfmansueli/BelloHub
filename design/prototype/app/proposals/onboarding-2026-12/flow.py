@@ -74,6 +74,24 @@ def strings():
     return out
 
 
+def chosen(data, p):
+    """The services that start chosen, by country: data.json says which, and it is not always the first rows."""
+    out = {c: data['preselect'][p['id']][c] for c, _ in COUNTRIES}
+    for c, concepts in out.items():
+        assert concepts and set(concepts) <= {row['concept'] for row in p[c]}, (p['id'], c, concepts)
+    return out
+
+
+def twins(data):
+    """The same name in two professions at once: the app has no two services with one name, so one row gets another."""
+    out = []
+    for same in data['duplicates']['same']:
+        said = re.search(r'the (\w+) row reads "([^"]+)"', same['recommendation'])
+        assert said and said.group(1) in same['professions'], same
+        out.append(dict(country=same['country'], professions=same['professions'], name=same['name'], who=said.group(1), reads=said.group(2)))
+    return out
+
+
 def professions(data):
     app = {country: {p['id']: p for p in json.loads(read(APP, 'Resources', 'Professions', f'professions-{loc}.json'))['professions']} for country, loc in COUNTRIES}
     out = []
@@ -81,7 +99,7 @@ def professions(data):
         first = {c: app[c][p['id']]['services'][0] for c, _ in COUNTRIES}
         out.append(dict(
             id=p['id'], name=p['name'], icon=OF_PROFESSION[p['id']], lists={c: p[c] for c, _ in COUNTRIES},
-            pre=p.get('preselect', p.get('preselected', 1)), category={c: first[c]['category'] for c, _ in COUNTRIES},
+            pre=chosen(data, p), category={c: first[c]['category'] for c, _ in COUNTRIES},
             weeks=first['BR']['followUpWeeks'], photos=first['BR']['photos']))
     return out
 
@@ -112,7 +130,8 @@ def build(folder):
     native = {loc: found(r'var nativeName: String.*?case \.%s: "([^"]+)"' % case, 'Models', 'Locale', 'AppLocalization.swift') for loc, case in (('pt-BR', 'ptBR'), ('en', 'en'))}
     phones = {'BR': number('55', regions['BR']['phonePatterns']['11'], '11987654321'), 'US': number('1', regions['US']['phonePatterns']['10'], '2125550143')}
     live = dict(
-        screens=SCREENS, ui=data['ui'], text=words, professions=professions(data), icons=icons(),
+        screens=SCREENS, ui=data['ui'], text=words, professions=professions(data), twins=twins(data), icons=icons(),
+        lands={c: {l: data['countryForms'][c][l]['name'] for l in LANGS} for c, _ in COUNTRIES},
         countries=[dict(code=c, lang=loc, native=native[regions[c]['defaultLocalization']], currency=regions[c]['defaultCurrency'], phone=phones[c]) for c, loc in COUNTRIES],
         minutes=[int(n) for n in re.findall(r'\d+', found(r'durationOptions = \[(.*?)\]', 'Screens', 'Onboarding', 'Support', 'OnboardingRules.swift'))],
         weeks=[int(n) for n in re.findall(r'\d+', found(r'followUpWeekOptions = \[(.*?)\]', 'Screens', 'Onboarding', 'Support', 'OnboardingRules.swift'))],
@@ -149,10 +168,10 @@ def boards(data, words, live):
     board('15G', 'ready', pt['onb.ready.title'], 'A tela de hoje, com o número de serviços escolhidos.', 'same', up='15D')
     main = list(order)
     board('15H', 'services', 'Nenhum escolhido', 'Continuar fica desligado e uma linha diz por quê.', 'proposta', '15D', 'Nenhum escolhido', '15C', dict(kind='none', profs=['esthetician']))
-    board('15I', 'services', 'Três profissões', 'Um título por profissão. Um serviço com o mesmo nome em duas profissões aparece uma vez só.', 'proposta', '15D', 'Três profissões', '15C', dict(kind='list', profs=['hair', 'barber', 'nail']))
+    board('15I', 'services', 'Três profissões', 'Um título por profissão. Quando duas têm um serviço com o mesmo nome, um deles ganha outro nome.', 'proposta', '15D', 'Três profissões', '15C', dict(kind='list', profs=['hair', 'barber', 'nail']))
     board('15J', 'services', 'Serviço editado', 'Tempo e preço mudados por ela.', 'proposta', '15D', 'Serviço editado', '15C', dict(kind='edited', profs=['esthetician']))
     board('15K', 'services', 'Serviço criado por ela', 'Fica no topo da lista. O lápis edita; excluir está dentro da folha.', 'proposta', '15D', 'Serviço criado por ela', '15C', dict(kind='own', profs=['esthetician']))
-    board('15L', 'services', 'País trocado', 'A lista muda. O que ela criou ou editou continua, e um aviso diz isso.', 'proposta', '15D', 'País trocado', '15C', dict(kind='country', profs=['esthetician']))
+    board('15L', 'services', 'País trocado', 'A lista muda. O que ela criou ou editou continua, com nome e tempo. O preço é apagado: outra moeda, outro preço.', 'proposta', '15D', 'País trocado', '15C', dict(kind='country', profs=['esthetician']))
     board('15M', 'services', 'Modo escuro', 'A mesma tela com o iPhone no modo escuro. Siga o fluxo: ele continua escuro.', 'proposta', '15D', 'Modo escuro', '15C', dict(kind='list', profs=['esthetician'], dark=True))
     board('15N', 'services', 'Letra maior', 'A mesma tela com a maior letra do iPhone. Siga o fluxo: ele continua assim.', 'proposta', '15D', 'Letra maior', '15C', dict(kind='list', profs=['esthetician'], big=True))
     states = order[len(main):]

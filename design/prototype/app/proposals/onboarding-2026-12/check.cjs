@@ -15,6 +15,11 @@ let done = 0;
 const is = (what, got, want) => { done++; const a = JSON.stringify(got), b = JSON.stringify(want); if (a !== b) bad.push(`${what}: ${a}, expected ${b}`); };
 const fold = (x) => x.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/\s+/g, ' ').trim();
 const ui = (key, l) => data.ui[key][l];
+const inCountry = (key, l, c) => data.ui[key].template[l].replace('{country}', data.countryForms[c][l].name);
+const first = (id, c) => data.preselect[id][c];
+const twins = data.duplicates.same.map((x) => { const [, who, reads] = x.recommendation.match(/the (\w+) row reads "([^"]+)"/); return { ...x, who, reads, concept: data.professions.find((p) => p.id === who)[x.country].find((r) => r.name === x.name).concept }; });
+// What each row is called when these professions are chosen together.
+const called = (ids, c) => ids.flatMap((id) => data.professions.find((p) => p.id === id)[c].map((r) => twins.find((t) => t.country === c && t.who === id && t.concept === r.concept && t.professions.every((x) => ids.includes(x)))?.reads ?? r.name));
 const chosen = (n, l) => (n === 1 ? data.ui.chosen.one?.[l] ?? ui('chosen', l) : ui('chosen', l)).replace('%d', n);
 
 // Everything the eye would call cut or on top of something else, in the screen on top.
@@ -70,7 +75,7 @@ server.listen(0, async () => {
   const off = () => p.locator(SCREEN).last().locator('[data-do=next]').isDisabled();
   const lang = async (l) => { const n = p.locator(`.lv-seg button[value="${l}"]`); if (await n.getAttribute('aria-pressed') !== 'true') await n.click(); };
   const again = () => p.click('.lv-again');
-  const rows = () => p.evaluate((s) => [...[...document.querySelectorAll(s)].pop().querySelectorAll('.lv-row')].map((r) => ({ name: r.querySelector('b').textContent, min: r.querySelector('[data-min]').textContent.replace(/\u{a0}/gu, ' '), price: r.querySelector('[data-price]')?.textContent.replace(/\u{a0}/gu, ' ') ?? '', on: r.classList.contains('on'), pen: getComputedStyle(r.querySelector('.lv-pen')).visibility === 'visible', hers: Boolean(r.querySelector('em')), prof: r.closest('[data-prof]')?.dataset.prof ?? '' })), SCREEN);
+  const rows = () => p.evaluate((s) => [...[...document.querySelectorAll(s)].pop().querySelectorAll('.lv-row')].map((r) => ({ id: r.querySelector('[data-do=pick]').dataset.id, name: r.querySelector('b').textContent, min: r.querySelector('[data-min]').textContent.replace(/\u{a0}/gu, ' '), price: r.querySelector('[data-price]')?.textContent.replace(/\u{a0}/gu, ' ') ?? '', on: r.classList.contains('on'), pen: getComputedStyle(r.querySelector('.lv-pen')).visibility === 'visible', hers: Boolean(r.querySelector('em')), prof: r.closest('[data-prof]')?.dataset.prof ?? '' })), SCREEN);
   const fine = async (what) => { done++; for (const x of await p.evaluate(look)) bad.push(what + ' ' + x); };
   const shot = async (name) => { if (shots) { fs.mkdirSync(shots, { recursive: true }); await p.locator('.pl-phone').screenshot({ path: path.join(shots, name + '.png') }); } };
   const pick = async (id) => tap(`[data-do=prof][data-id="${id}"]`);
@@ -83,15 +88,16 @@ server.listen(0, async () => {
   await p.waitForFunction(() => document.fonts.status === 'loaded');
 
   // The 18 lists: 9 professions, 2 countries, exactly 6 rows each, with the names and minutes of data.json.
-  let total = 0;
+  let total = 0, starts = 0;
   for (const [l, country] of VERSIONS) for (let i = 0; i < data.professions.length; i++) {
     const prof = data.professions[i], code = '15' + country + (i + 1);
     await open(code);
-    const got = await rows(), n = prof.preselect?.length ?? prof.preselected;
+    const got = await rows(), n = first(prof.id, country).length;
     is(code + ' six rows', got.length, 6);
     is(code + ' names', got.map((r) => r.name), prof[country].map((r) => r.name));
     is(code + ' minutes', got.map((r) => r.min), prof[country].map((r) => minutes(r.minutes)));
-    is(code + ' chosen at first', got.filter((r) => r.on).length, n);
+    is(code + ' chosen at first', got.filter((r) => r.on).map((r) => r.id).sort(), [...first(prof.id, country)].sort());
+    starts++;
     is(code + ' pencils only on chosen', got.map((r) => r.pen), got.map((r) => r.on));
     is(code + ' no section title', await many('.lv-sec'), 0);
     is(code + ' count', await text('.lv-count'), chosen(n, l));
@@ -101,6 +107,7 @@ server.listen(0, async () => {
     await shot('list-' + code);
   }
   is('rows in the 18 lists', total, 108);
+  is('lists with the right ones chosen', starts, 18);
 
   for (const [l, country, other] of VERSIONS) {
     const name = (id) => data.professions.find((x) => x.id === id), E = name('esthetician'), w = l + ' ';
@@ -119,14 +126,15 @@ server.listen(0, async () => {
     await tap('[data-do=next]');
     is(w + 'services', await at(), '15D');
     is(w + 'title', await text('.lv-title'), ui('title', l));
-    is(w + 'subtitle names the country', (await text('.lv-sub')) === ui('subtitle', l), true);
+    is(w + 'subtitle names the country', await text('.lv-sub'), inCountry('subtitle', l, country));
     // choose and unchoose
+    const begin = first('esthetician', country);
     await tap('[data-do=pick] >> nth=3');
     is(w + 'chosen by a tap', (await rows())[3].on, true);
-    is(w + 'count after one more', await text('.lv-count'), chosen(E.preselected + 1, l));
+    is(w + 'count after one more', await text('.lv-count'), chosen(begin.length + 1, l));
     await tap('[data-do=pick] >> nth=3');
     is(w + 'unchosen by a tap', (await rows())[3].on, false);
-    for (let i = 0; i < E.preselected; i++) await tap(`[data-do=pick] >> nth=${i}`);
+    for (const c of begin) await tap(`[data-do=pick][data-id="${c}"]`);
     is(w + 'none: Continue off', await off(), true);
     is(w + 'none: the reason', await text('.lv-count'), ui('needOne', l));
     await fine(w + 'none'); await shot(l + '-3-none');
@@ -144,28 +152,28 @@ server.listen(0, async () => {
     await field('price', ''); is(w + 'no price is fine', await p.locator('[data-do=save]').isDisabled(), false);
     await field('price', l === 'en' ? '1,250.50' : '1.250,50'); await field('name', '  '); is(w + 'no name', await p.locator('[data-do=save]').isDisabled(), true);
     await field('name', 'Aa Bb'); await tap('[data-do=save]');
-    let first = (await rows())[0];
-    is(w + 'edited row', [await at(), first.name, first.min, first.price, first.on], ['15D', 'Aa Bb', minutes(105), l === 'en' ? '$1,250.50' : 'R$ 1.250,50', true]);
+    let one = (await rows())[0];
+    is(w + 'edited row', [await at(), one.name, one.min, one.price, one.on], ['15D', 'Aa Bb', minutes(105), l === 'en' ? '$1,250.50' : 'R$ 1.250,50', true]);
     await shot(l + '-5-edited');
     await tap('[data-do=pen] >> nth=0'); await field('name', 'Zz'); await tap('[data-do=dismiss]');
     is(w + 'the X keeps nothing', (await rows())[0].name, 'Aa Bb');
     await tap('[data-do=pen] >> nth=0'); await tap('[data-do=restore]');
     is(w + 'restored fields', [await p.locator('[data-field=name]').inputValue(), await p.locator('[data-field=price]').inputValue(), await many('[data-do=restore]')], [E[country][0].name, '', 0]);
     await tap('[data-do=save]');
-    first = (await rows())[0];
-    is(w + 'restored row', [first.name, first.min, first.price, first.on], [E[country][0].name, minutes(E[country][0].minutes), '', true]);
+    one = (await rows())[0];
+    is(w + 'restored row', [one.name, one.min, one.price, one.on], [E[country][0].name, minutes(E[country][0].minutes), '', true]);
     // her own
     await tap('[data-do=add]');
     is(w + 'new sheet', [await at(), await p.locator('[data-do=save]').isDisabled(), await many('[data-do=remove]')], ['15F', true, 0]);
     await fine(w + '15F'); await shot(l + '-6-new');
     await field('name', 'Cc Dd'); await menu('minutes', 45); await tap('[data-do=save]');
-    first = (await rows())[0];
-    is(w + 'her own on top', [first.name, first.min, first.on, first.hers, first.prof], ['Cc Dd', minutes(45), true, true, '']);
+    one = (await rows())[0];
+    is(w + 'her own on top', [one.name, one.min, one.on, one.hers, one.prof], ['Cc Dd', minutes(45), true, true, '']);
     is(w + 'her own says so', await text('.lv-row em'), ui('yours', l));
     await tap('[data-do=pen] >> nth=0');
     is(w + 'edit and delete in the sheet', [await text('.lv-sh span'), await text('[data-do=remove]')], [ui('editTitle', l), ui('remove', l)]);
     await shot(l + '-7-own');
-    await field('name', 'Cc Ee'); await tap('[data-do=save]');
+    await field('name', 'Cc Ee'); await field('price', '80'); await tap('[data-do=save]');
     is(w + 'her own edited', (await rows())[0].name, 'Cc Ee');
     await tap('[data-do=pen] >> nth=0'); await tap('[data-do=remove]');
     is(w + 'deleted', [(await rows()).length, await many('.lv-toast')], [6, 1]);
@@ -189,41 +197,59 @@ server.listen(0, async () => {
     // more professions
     await tap('[data-do=back]'); await pick('hair'); await pick('barber'); await tap('[data-do=next]');
     let now = await rows();
-    const texts = new Set(['esthetician', 'hair', 'barber'].flatMap((id) => name(id)[country].map((r) => fold(r.name))));
     is(w + 'three section titles', await many('.lv-sec'), 3);
-    is(w + 'same text once', now.length, texts.size + 1);
+    is(w + 'six rows each', ['esthetician', 'hair', 'barber'].map((id) => now.filter((r) => r.prof === id).length), [6, 6, 6]);
+    is(w + 'their names', now.filter((r) => r.prof).map((r) => r.name), called(['esthetician', 'hair', 'barber'], country));
     is(w + 'no row twice', new Set(now.map((r) => fold(r.name))).size, now.length);
-    const twins = name('barber')[country].filter((r) => name('hair')[country].some((x) => fold(x.name) === fold(r.name)));
-    is(w + 'rows of the second one', now.filter((r) => r.prof === 'barber').length, 6 - twins.length);
+    const twin = twins.find((x) => x.country === country && x.who === 'barber'), cut = async () => (await rows()).find((r) => r.id === twin.concept);
+    is(w + 'two cuts, two names', [(await cut()).name, now.find((r) => r.prof === 'hair' && r.name === twin.name)?.min, (await cut()).min], [twin.reads, minutes(twin.minutes.hair), minutes(twin.minutes.barber)]);
     await fine(w + 'three professions'); await shot(l + '-9-three');
     await tap('[data-do=back]'); await pick('hair'); is(w + 'its services went, with Undo', await many('.lv-toast [data-do=undo]'), 1);
     await tap('[data-do=undo]'); is(w + 'undo brings the profession back', await many('.lv-tile.on'), 3);
-    await pick('hair'); await pick('barber'); await tap('[data-do=next]'); await keeps('her rows after a profession goes');
+    await pick('hair'); await tap('[data-do=next]');
+    is(w + 'barber alone has its own name', (await cut()).name, twin.name);
+    await tap(`[data-do=pick][data-id="${twin.concept}"] + .lv-pen`); await field('price', '70'); await tap('[data-do=save]');
+    await tap('[data-do=back]'); await pick('hair'); await tap('[data-do=next]');
+    is(w + 'an edited twin is told apart too', [(await cut()).name, /70/.test((await cut()).price)], [twin.reads, true]);
+    await tap(`[data-do=pick][data-id="${twin.concept}"] + .lv-pen`); await tap('[data-do=restore]'); await tap('[data-do=save]');
+    await tap('[data-do=back]'); await pick('hair'); await pick('barber'); await tap('[data-do=next]'); await keeps('her rows after a profession goes');
     // the other country
     await tap('[data-do=back]'); await tap('[data-do=back]'); await tap('[data-do=country]');
     is(w + 'two countries', [await at(), await many('[data-do=land]')], ['15B', 2]);
     await fine(w + '15B'); await shot(l + '-10-country');
     await tap(`[data-do=land][data-id=${other}]`);
     await p.waitForFunction(() => [...document.querySelectorAll('.pl-layer')].pop()?.dataset.code === '15A');
-    const said = data.ui.countryChanged.template?.[l], notice = await text('.lv-toast span'), land = await text('[data-do=country] em');
-    is(w + 'the notice says it', said ? notice.startsWith(said.split('{country}')[0]) && notice.endsWith(said.split('{country}')[1]) && notice.includes(land) : notice === ui('countryChanged', l), true);
+    is(w + 'the notice says it', await text('.lv-toast span'), inCountry('countryChanged', l, other));
     await fine(w + 'notice'); await shot(l + '-11-notice');
     await tap('[data-do=next]'); await tap('[data-do=next]');
     now = await rows();
     const suggestions = now.filter((r) => r.prof), hers = now.filter((r) => !r.prof);
     is(w + 'the other list', suggestions.length, 6);
     const edited = E[country][0].concept, there = E[other].some((r) => r.concept === edited);
-    is(w + 'her rows stay', [hers.map((r) => r.name).includes('Cc Ee'), now.some((r) => r.name === E[country][0].name && /200/.test(r.price))], [true, true]);
+    const stays = (list) => ['Cc Ee', E[country][0].name].map((x) => { const r = list.find((y) => y.name === x); return r && [r.name, r.min, r.on]; });
+    is(w + 'her rows stay, with name and minutes', stays(now), [['Cc Ee', minutes(45), true], [E[country][0].name, minutes(E[country][0].minutes), true]]);
+    is(w + 'she had two prices', kept.filter((r) => r[3]).length, 2);
+    is(w + 'no price in the other currency', now.filter((r) => r.price).length, 0);
+    is(w + 'the other country begins as data.json says', suggestions.filter((r) => r.on && r.id !== edited).map((r) => r.id).sort(), first('esthetician', other).filter((c) => c !== edited).sort());
+    await tap('[data-do=pen] >> nth=0');
+    is(w + 'the sheet has no price either', await p.locator('[data-field=price]').inputValue(), '');
+    await tap('[data-do=dismiss]');
     is(w + 'names of the other country', suggestions.filter((r) => E[other].some((x) => x.name === r.name)).length, there ? 5 : 6);
-    is(w + 'subtitle of the other country', (await text('.lv-sub')).includes(land), true);
+    is(w + 'subtitle of the other country', await text('.lv-sub'), inCountry('subtitle', l, other));
     await fine(w + 'other country'); await shot(l + '-12-other');
+    await tap('[data-do=back]'); await tap('[data-do=back]'); await tap('[data-do=country]'); await tap(`[data-do=land][data-id=${country}]`);
+    await p.waitForFunction(() => [...document.querySelectorAll('.pl-layer')].pop()?.dataset.code === '15A');
+    await tap('[data-do=next]'); await tap('[data-do=next]');
+    is(w + 'back in the first country: her row, still no price', [stays(await rows())[0], (await rows()).filter((r) => r.price).length], [['Cc Ee', minutes(45), true], 0]);
     // all nine, to the end
     await again(); await tap('[data-do=next]');
     for (const x of data.professions) await pick(x.id);
     await fine(w + 'nine chosen');
     await tap('[data-do=next]');
     now = await rows();
-    is(w + 'nine lists', now.length, new Set(data.professions.flatMap((x) => x[country].map((r) => fold(r.name)))).size);
+    const nine = data.professions.map((x) => x.id);
+    is(w + 'nine lists, every name once', [now.map((r) => r.name), new Set(now.map((r) => fold(r.name))).size], [called(nine, country), 54]);
+    is(w + 'nine lists, chosen', now.filter((r) => r.on).map((r) => r.id).sort(), nine.flatMap((id) => first(id, country)).sort());
     is(w + 'nine section titles', await many('.lv-sec'), 9);
     await fine(w + 'nine lists');
     const spot = await p.locator('.pl-phone').boundingBox();

@@ -18,15 +18,7 @@ window.Live = (() => {
   const T = (s, key, ...args) => fill(plural(L.text[s.lang][key], args[0]), ...args);
   const U = (s, key) => L.ui[key][s.lang];
   const landName = (code, l) => new Intl.DisplayNames([l], { type: 'region' }).of(code);
-  // "the United States", "o Brasil": the words the fixed sentences already use for a country.
-  const said = {};
-  for (const key of ['subtitle', 'countryChanged']) for (const [l, text] of Object.entries(L.ui[key].template ?? {})) {
-    const [before, after] = text.split('{country}'), fixed = L.ui[key][l];
-    if (after === undefined || !fixed.startsWith(before) || !fixed.endsWith(after)) continue;
-    const words = fixed.slice(before.length, fixed.length - after.length), c = L.countries.find((x) => words.includes(landName(x.code, l)));
-    if (c) said[l + c.code] = words;
-  }
-  const inCountry = (s, key) => { const t = L.ui[key].template?.[s.lang]; return t ? t.replace('{country}', said[s.lang + s.country] ?? landName(s.country, s.lang)) : U(s, key); };
+  const inCountry = (s, key) => L.ui[key].template[s.lang].replace('{country}', L.lands[s.country][s.lang]);
   const unit = (s, n, u) => new Intl.NumberFormat(s.lang, { style: 'unit', unit: u, unitDisplay: 'short' }).format(n);
   const mins = (s, n) => unit(s, n, 'minute');
   const weeks = (s, n) => (n ? unit(s, n, 'week') : T(s, 'choice.none'));
@@ -45,12 +37,14 @@ window.Live = (() => {
   const now = () => all[lang];
   const base = (p, country, row) => ({ name: row.name, category: p.category[country], price: null, minutes: row.minutes, weeks: p.weeks, photos: p.photos, aftercare: true });
 
-  /** Her professions' suggestions. The same text from two professions is one row, under the one she chose first. */
+  /** Her professions' suggestions. A name two of them share is told apart (twins); any other text is one row. */
   function sections(s) {
     const seen = new Map();
     return s.profs.map((id) => {
       const items = [];
-      for (const row of PROF[id].lists[s.country]) {
+      for (let row of PROF[id].lists[s.country]) {
+        const twin = L.twins.find((x) => x.country === s.country && x.who === id && fold(x.name) === fold(row.name) && x.professions.every((y) => s.profs.includes(y)));
+        if (twin) row = { ...row, name: twin.reads };
         const first = seen.get(fold(row.name));
         if (first) { first.concepts.push(row.concept); continue; }
         const item = { concepts: [row.concept], base: base(PROF[id], s.country, row) };
@@ -64,19 +58,17 @@ window.Live = (() => {
   const isOn = (s, item) => editOf(s, item)?.on ?? item.concepts.some((c) => s.picked.has(c));
   const valuesOf = (s, item) => editOf(s, item)?.values ?? item.base;
   const same = (a, b) => ['name', 'category', 'price', 'minutes', 'weeks', 'photos', 'aftercare'].every((k) => (a[k] ?? '') === (b[k] ?? ''));
-  function preselected(p, country) {
-    const rows = p.lists[country], marked = rows.filter((r) => r.preselect), said = p.pre?.[country] ?? p.pre;
-    if (marked.length) return marked.map((r) => r.concept);
-    return Array.isArray(said) ? said : rows.slice(0, Number(said) || 1).map((r) => r.concept);
-  }
   /** Edited suggestions that are no longer in the list (other country, profession taken off): they stay, as hers. */
   function kept(s) { const here = new Set(sections(s).flatMap((x) => x.items.flatMap((i) => i.concepts))); return s.edits.filter((e) => !e.concepts.some((c) => here.has(c))); }
   const total = (s) => s.own.filter((o) => o.on).length + kept(s).filter((e) => e.on).length + sections(s).flatMap((x) => x.items).filter((i) => isOn(s, i)).length;
   const snap = (s) => ({ profs: [...s.profs], picked: new Set(s.picked), edits: s.edits.map((e) => ({ ...e, values: { ...e.values } })), own: s.own.map((o) => ({ ...o, values: { ...o.values } })) });
-  function addProf(s, id) { s.profs.push(id); for (const c of preselected(PROF[id], s.country)) s.picked.add(c); }
+  /** A row she edited without renaming it takes the name its suggestion has now. */
+  function rename(s) { for (const item of sections(s).flatMap((x) => x.items)) { const e = editOf(s, item); if (e && !e.named) e.values.name = item.base.name; } }
+  function addProf(s, id) { s.profs.push(id); for (const c of PROF[id].pre[s.country]) s.picked.add(c); rename(s); }
   function dropProf(s, id) {
     const before = snap(s), was = total(s);
     s.profs = s.profs.filter((x) => x !== id);
+    rename(s);
     const here = new Set(sections(s).flatMap((x) => x.items.flatMap((i) => i.concepts)));
     s.picked = new Set([...s.picked].filter((c) => here.has(c)));
     if (total(s) < was) toast(s, T(s, 'toast.onboarding.servicesTakenOff'), () => Object.assign(s, before));
@@ -84,8 +76,16 @@ window.Live = (() => {
   function setCountry(s, code) {
     if (code === s.country) return;
     s.country = code;
+    for (const x of [...s.own, ...s.edits]) x.values.price = null;      // a price in one currency is not a price in the other
+    for (const e of s.edits) e.named = true;                            // her rows keep the names she has seen
     if (!s.profs.length) return;
-    s.picked = new Set(s.profs.flatMap((id) => preselected(PROF[id], code)));
+    s.picked = new Set(s.profs.flatMap((id) => PROF[id].pre[code]));
+    for (const item of sections(s).flatMap((x) => x.items)) {            // without its price it may be the suggestion again
+      const e = editOf(s, item);
+      if (!e || !same(e.values, item.base)) continue;
+      s.edits = s.edits.filter((x) => x !== e);
+      for (const c of item.concepts) if (e.on) s.picked.add(c); else s.picked.delete(c);
+    }
     s.scroll = {};
     toast(s, inCountry(s, 'countryChanged'));
   }
@@ -98,8 +98,8 @@ window.Live = (() => {
     if (!d.gone && same(values, d.base)) {
       if (edit?.on) for (const c of d.concepts) s.picked.add(c);
       s.edits = s.edits.filter((e) => e !== edit);
-    } else if (edit) edit.values = values;
-    else s.edits.push({ id: 'e' + ++count, concepts: d.concepts, on: true, values });
+    } else if (edit) Object.assign(edit, { values, named: edit.named || d.gone || values.name !== d.base.name });
+    else s.edits.push({ id: 'e' + ++count, concepts: d.concepts, on: true, values, named: values.name !== d.base.name });
   }
   function remove(s, d) {
     const before = snap(s);
