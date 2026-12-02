@@ -34,7 +34,7 @@ extension PrototypeWalk {
 
     /// Taps beside the menu until it is gone: a tap in the status bar never reaches the app, and a menu left open
     /// takes the next tap of the walk (its options were chosen by accident in the second run).
-    private func closeMenu() {
+    func closeMenu() {
         strayed()
         let screen = app.windows.firstMatch.frame
         for (dx, dy) in [(0.5, 0.1), (0.5, 0.96), (0.03, 0.5), (0.97, 0.5), (0.5, 0.3)] where isMenuOpen {

@@ -226,7 +226,7 @@ final class PrototypeWalk {
     }
 
     /// Closes a menu or a question by tapping beside it.
-    func tapAway(dy: CGFloat = 0.06) {
+    func tapAway(dy: CGFloat = 0.12) {
         strayed()
         app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: dy)).tap()
     }

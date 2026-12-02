@@ -122,7 +122,7 @@ extension PrototypeShotsUITests {
             screen.shot("CL-22", "importClients.choose.title")
             screen.tap("importClients.trialMenu")
             screen.shot("CL-23", "importClients.trial.3")
-            screen.tapAway()
+            screen.closeMenu()
             screen.tap("importClients.importButton")
             screen.shot("CL-24", "importClients.result.seePlansButton", timeout: 15)
         }
