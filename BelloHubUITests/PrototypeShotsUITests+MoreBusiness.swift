@@ -19,7 +19,8 @@ extension PrototypeShotsUITests {
             screen.strayed()
             screen.tap("bookingSettings.moreOptions")
             screen.scrolled("MA-83")
-            screen.peek("MA-84", "bookingSettings.preview.servicePicker")
+            screen.tap("bookingSettings.preview.servicePicker")
+            screen.shot("MA-84", screen.app.navigationBars.element(boundBy: 0), named: "the services")
         }
         walk(Self.more) { screen in
             screen.settings("more.bookingPageRow")
@@ -98,7 +99,7 @@ extension PrototypeShotsUITests {
             screen.peek("MA-91", "cancelPolicy.windowMenu")
             screen.peek("MA-92", "cancelPolicy.timesMenu")
             screen.strayed()
-            screen.parts("MA-93", "MA-94", "MA-95")
+            screen.parts("MA-93", "MA-94")
             screen.peek("MA-96", "cancelPolicy.graceMenu")
         }
         walk(Self.more) { screen in
@@ -136,7 +137,7 @@ extension PrototypeShotsUITests {
             screen.settings("more.servicesRow")
             screen.tap(prefix: "services.row.")
             screen.shot("MA-24", "serviceEditor.nameField")
-            screen.parts("MA-99", "MA-25")
+            screen.scrolled("MA-99")
             screen.tap("serviceEditor.deleteButton")
             screen.shot("MA-100", screen.app.buttons.firstMatch, named: "delete the service")
         }
@@ -167,7 +168,6 @@ extension PrototypeShotsUITests {
         }
         walk(Self.more) { screen in
             screen.settings("more.availabilityRow")
-            screen.waits("availability.bufferPicker")
             screen.peek("MA-105", "availability.bufferPicker")
         }
         walk(Self.more) { screen in
