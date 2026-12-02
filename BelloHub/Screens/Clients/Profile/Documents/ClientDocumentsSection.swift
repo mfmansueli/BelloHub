@@ -237,14 +237,14 @@ struct ClientDocumentsSection: View {
 
     private var hasPhotoConsent: Bool { PhotoConsentRules.latestPhotoConsent(health.consents) != nil }
 
-    /// "Shared: 2 · Private: 5 · Portfolio: 1": the counts that used to fill two cards, on one line.
+    /// "For the client: 2 · Private: 5 · Portfolio: 1": the counts that used to fill two cards, on one line.
     private var photoCounts: String {
         let shared = photos.filter { $0.visibility == .shareWithClient }.count
         let privateCount = photos.filter { $0.visibility == .professionalOnly }.count
         let portfolio = photos.filter { $0.visibility == .portfolio }.count
         return LocalizedStringResource(
             "clientRecord.documents.photoCounts",
-            defaultValue: "Shared: \(shared) · Private: \(privateCount) · Portfolio: \(portfolio)"
+            defaultValue: "For the client: \(shared) · Private: \(privateCount) · Portfolio: \(portfolio)"
         ).resolved(in: locale)
     }
 

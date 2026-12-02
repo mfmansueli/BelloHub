@@ -1208,8 +1208,9 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
   booking personally"); never a word about money or limits (D42).
 - **Bk-8**: the "Complete your health form" card shows only when the booking's `intakeRequired` says so (first visit,
   or no form in 12 months); until the booking is read back it is not shown.
-- **Cl-7**: the row is "Health form" (no "and consent", D55); the portfolio-photos row stays a read-only status (no
-  server field for a client's choice).
+- **Cl-7**: the row is "Health form" (no "and consent", D55); the portfolio-photos row is a line to read, never a
+  status (no server field for a client's choice, and the app enforces none, D143m): it says to tell the professional.
+  No line of the page says that only the professional sees the photos.
 - **Motion**: colour fades of chips, buttons and options run only under `prefers-reduced-motion: no-preference`.
 - **Bk-6, the code does not come** (verify-fallback): under the lead line a tertiary "Change email" opens an inline
   e-mail field with "Send the code to this email" (primary, inline) and "Cancel" (tertiary); the code field hides while
@@ -1616,7 +1617,7 @@ Built from the approved clients prototype (`design/prototype/clientes-2026-11`, 
   Details, Next booking, Treatment plans, Habits.
 - **Documents:** Forms and answers (links, health forms with To see / Signed, answers with To review, "+ Send form",
   the review line), Consents (+ Add consent), Patch tests (+ Record patch test), Photos and export (the photos line says
-  she chooses who sees each one; a signed photo consent is mentioned as information only, D143m).
+  only she sees each photo until she shares it; a signed photo consent is mentioned as information only, D143m).
 - **Clients list:** "To review N" chip first while anyone has news (footnote under the list when on); the row's word
   says what arrived (coral dot, `roseDeepText`).
 

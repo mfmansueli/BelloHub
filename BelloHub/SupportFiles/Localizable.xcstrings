@@ -85976,91 +85976,91 @@
       }
     },
     "clientRecord.documents.photoCounts" : {
-      "comment" : "Client record (RECORD-1, D128), to the professional (pt-BR você, pt-PT without você, es/it tu, fr vous, de du, tr siz, id kamu, ar neutral §4.1; nothing agrees in gender with her or the client). Second line under the Photos row: how many of this client's photos the client can see, are private to her, are marked for portfolio. Three %lld in this order (0 or more each); keep the \" · \" separators and the \"Label: N\" shape (no plural variants). The words match the photo visibility picker (treatmentFlow.photos.visibility.*). May wrap to 2 lines.",
+      "comment" : "Client record (RECORD-1, D128), to the professional (pt-BR você, pt-PT without você, es/it tu, fr vous, de du, tr siz, id kamu, ar neutral §4.1; nothing agrees in gender with her or the client). Second line under the Photos row: how many of this client's photos are marked for the client (nothing is sent by it, so never \"shared\"), are private to her, are marked for portfolio. Three %lld in this order (0 or more each); keep the \" · \" separators and the \"Label: N\" shape (no plural variants). The words match the photo visibility picker (treatmentFlow.photos.visibility.*). May wrap to 2 lines.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "مشتركة: %lld · خاصة: %lld · معرض الأعمال: %lld"
+            "value" : "للعميل: %lld · خاصة: %lld · معرض الأعمال: %lld"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Geteilt: %lld · Privat: %lld · Portfolio: %lld"
+            "value" : "Für die Person: %lld · Privat: %lld · Portfolio: %lld"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Shared: %lld · Private: %lld · Portfolio: %lld"
+            "value" : "For the client: %lld · Private: %lld · Portfolio: %lld"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Shared: %lld · Private: %lld · Portfolio: %lld"
+            "value" : "For the client: %lld · Private: %lld · Portfolio: %lld"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Compartidas: %lld · Privadas: %lld · Porfolio: %lld"
+            "value" : "Para el cliente: %lld · Privadas: %lld · Porfolio: %lld"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Compartidas: %lld · Privadas: %lld · Portafolio: %lld"
+            "value" : "Para el cliente: %lld · Privadas: %lld · Portafolio: %lld"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Compartidas: %lld · Privadas: %lld · Portafolio: %lld"
+            "value" : "Para el cliente: %lld · Privadas: %lld · Portafolio: %lld"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Partagées : %lld · Privées : %lld · Portfolio : %lld"
+            "value" : "Pour le client : %lld · Privées : %lld · Portfolio : %lld"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "साझा: %lld · निजी: %lld · पोर्टफ़ोलियो: %lld"
+            "value" : "क्लाइंट के लिए: %lld · निजी: %lld · पोर्टफ़ोलियो: %lld"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dibagikan: %lld · Pribadi: %lld · Portofolio: %lld"
+            "value" : "Untuk klien: %lld · Pribadi: %lld · Portofolio: %lld"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Condivise: %lld · Private: %lld · Portfolio: %lld"
+            "value" : "Per il cliente: %lld · Private: %lld · Portfolio: %lld"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Compartilhadas: %lld · Privadas: %lld · Portfólio: %lld"
+            "value" : "Para o cliente: %lld · Privadas: %lld · Portfólio: %lld"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Partilhadas: %lld · Privadas: %lld · Portefólio: %lld"
+            "value" : "Para o cliente: %lld · Privadas: %lld · Portefólio: %lld"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Paylaşılan: %lld · Özel: %lld · Portfolyo: %lld"
+            "value" : "Müşteri için: %lld · Özel: %lld · Portfolyo: %lld"
           }
         }
       }
@@ -86276,7 +86276,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Uso en portfolio"
+            "value" : "Uso en porfolio"
           }
         },
         "es-419" : {
@@ -86366,7 +86366,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fotos marcadas para portfolio: %lld"
+            "value" : "Fotos marcadas para porfolio: %lld"
           }
         },
         "es-419" : {
@@ -86606,181 +86606,181 @@
       }
     },
     "clientRecord.documents.sharing.consented" : {
-      "comment" : "Client record Documents: a signed photo consent is on record (information only, D143m). Who sees each photo is her choice.",
+      "comment" : "Client record Documents, under \"Photos\": a signed photo consent is on record (information only, it changes nothing; D143m). Same sentence as sharing.private after it.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "الموافقة على التصوير موقّعة. لك اختيار من يرى كل صورة. تبقى الملاحظات والبيانات الصحية خاصة."
+            "value" : "الموافقة على التصوير موقّعة. الصور لا يراها سواك، ولا تُشارَك إلا باختيارك."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fotoeinwilligung unterschrieben. Du wählst, wer jedes Foto sieht. Notizen und Gesundheitsdaten bleiben privat."
+            "value" : "Fotoeinwilligung unterschrieben. Jedes Foto siehst nur du, bis du dich fürs Teilen entscheidest."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Photo consent signed. You choose who can see each photo. Notes and health stay private."
+            "value" : "Photo consent signed. Only you see each photo until you choose to share it."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Photo consent signed. You choose who can see each photo. Notes and health stay private."
+            "value" : "Photo consent signed. Only you see each photo until you choose to share it."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Consentimiento de foto firmado. Tú eliges quién ve cada foto. Notas y datos de salud siguen privados."
+            "value" : "Consentimiento de foto firmado. Solo tú ves cada foto hasta que decidas compartirla."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Consentimiento de foto firmado. Tú eliges quién ve cada foto. Notas y datos de salud siguen privados."
+            "value" : "Consentimiento de foto firmado. Solo tú ves cada foto hasta que decidas compartirla."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Consentimiento de foto firmado. Tú eliges quién ve cada foto. Notas y datos de salud siguen privados."
+            "value" : "Consentimiento de foto firmado. Solo tú ves cada foto hasta que decidas compartirla."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Consentement pour les photos signé. Vous choisissez qui voit chaque photo. Notes et infos santé restent privées."
+            "value" : "Consentement pour les photos signé. Chaque photo n’est visible que par vous, sauf si vous décidez de la partager."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "फ़ोटो की सहमति पर हस्ताक्षर हो चुके हैं। हर फ़ोटो कौन देखे, यह आप चुनते हैं। नोट्स और स्वास्थ्य की जानकारी निजी रहती है।"
+            "value" : "फ़ोटो की सहमति पर हस्ताक्षर हो चुके हैं। जब तक आप ख़ुद साझा न करें, हर फ़ोटो सिर्फ़ आपको दिखती है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Persetujuan foto ditandatangani. Kamu yang memilih siapa yang bisa melihat setiap foto. Catatan dan data kesehatan tetap pribadi."
+            "value" : "Persetujuan foto ditandatangani. Hanya kamu yang bisa melihat setiap foto sampai kamu memilih membagikannya."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Consenso per le foto firmato. Scegli tu chi vede ogni foto. Note e dati sulla salute restano privati."
+            "value" : "Consenso per le foto firmato. Ogni foto la vedi solo tu, finché non decidi di condividerla."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Consentimento de foto assinado. Você escolhe quem vê cada foto. Notas e dados de saúde seguem privados."
+            "value" : "Consentimento de foto assinado. Só você vê cada foto até decidir compartilhar."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Consentimento de fotografia assinado. Pode escolher quem vê cada fotografia. As notas e os dados de saúde continuam privados."
+            "value" : "Consentimento de fotografia assinado. Cada fotografia só é visível para si até decidir partilhá-la."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fotoğraf onamı imzalı. Her fotoğrafı kimin göreceğini siz seçersiniz. Notlar ve sağlık bilgileri gizli kalır."
+            "value" : "Fotoğraf onamı imzalı. Her fotoğrafı, paylaşmaya karar verene kadar yalnızca siz görürsünüz."
           }
         }
       }
     },
     "clientRecord.documents.sharing.private" : {
-      "comment" : "Client record Documents: no photo consent noted as signed. Who sees each photo is the professional's choice (D143m).",
+      "comment" : "Client record Documents, under \"Photos\": no signed photo consent noted. Only she sees a photo until she shares it; consent blocks nothing (D143m).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لك اختيار من يرى كل صورة. الصور الجديدة خاصة."
+            "value" : "الصور لا يراها سواك، ولا تُشارَك إلا باختيارك."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Du wählst, wer jedes Foto sieht. Neue Fotos sind privat."
+            "value" : "Jedes Foto siehst nur du, bis du dich fürs Teilen entscheidest."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You choose who can see each photo. New photos are private."
+            "value" : "Only you see each photo until you choose to share it."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "You choose who can see each photo. New photos are private."
+            "value" : "Only you see each photo until you choose to share it."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tú eliges quién ve cada foto. Las fotos nuevas son privadas."
+            "value" : "Solo tú ves cada foto hasta que decidas compartirla."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tú eliges quién ve cada foto. Las fotos nuevas son privadas."
+            "value" : "Solo tú ves cada foto hasta que decidas compartirla."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tú eliges quién ve cada foto. Las fotos nuevas son privadas."
+            "value" : "Solo tú ves cada foto hasta que decidas compartirla."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vous choisissez qui voit chaque photo. Les nouvelles photos sont privées."
+            "value" : "Chaque photo n’est visible que par vous, sauf si vous décidez de la partager."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "हर फ़ोटो कौन देखे, यह आप चुनते हैं। नई फ़ोटो निजी रहती हैं।"
+            "value" : "जब तक आप ख़ुद साझा न करें, हर फ़ोटो सिर्फ़ आपको दिखती है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kamu yang memilih siapa yang bisa melihat setiap foto. Foto baru bersifat pribadi."
+            "value" : "Hanya kamu yang bisa melihat setiap foto sampai kamu memilih membagikannya."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Scegli tu chi vede ogni foto. Le foto nuove sono private."
+            "value" : "Ogni foto la vedi solo tu, finché non decidi di condividerla."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Você escolhe quem vê cada foto. As fotos novas são privadas."
+            "value" : "Só você vê cada foto até decidir compartilhar."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pode escolher quem vê cada fotografia. As fotografias novas são privadas."
+            "value" : "Cada fotografia só é visível para si até decidir partilhá-la."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Her fotoğrafı kimin göreceğini siz seçersiniz. Yeni fotoğraflar gizlidir."
+            "value" : "Her fotoğrafı, paylaşmaya karar verene kadar yalnızca siz görürsünüz."
           }
         }
       }
@@ -119402,91 +119402,91 @@
       }
     },
     "exportRecord.photos.detail" : {
-      "comment" : "4.10 toggle",
+      "comment" : "4.10 Photos toggle, shown for both copies. The client's copy has the photos marked for the client or the portfolio; a health professional's copy has every photo of the period (RecordExportSelector.visiblePhotos). The quoted words are the labels of treatmentFlow.photos.visibility.*.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لا تتضمن نسخة العميل إلا الصور التي تمت مشاركتها."
+            "value" : "العميل: صور «للعميل» أو «معرض الأعمال». المختصّ الصحي: كل الصور، بما فيها «أنا فقط»."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Die Kopie für die Person enthält nur geteilte Fotos."
+            "value" : "Person selbst: Fotos mit „Für die Person“ oder „Portfolio“. Fachperson: alle, auch „Nur ich“."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The client's copy has only shared photos."
+            "value" : "Client: photos marked “For the client” or “Portfolio”. Health professional: all, even “Only me”."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The client's copy has only shared photos."
+            "value" : "Client: photos marked “For the client” or “Portfolio”. Health professional: all, even “Only me”."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La copia del cliente solo incluye las fotos compartidas."
+            "value" : "Cliente: fotos marcadas como “Para el cliente” o “Porfolio”. Profesional de salud: todas, incluso “Solo yo”."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La copia del cliente solo incluye las fotos compartidas."
+            "value" : "Cliente: fotos marcadas como “Para el cliente” o “Portafolio”. Profesional de salud: todas, incluso “Solo yo”."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La copia del cliente solo incluye las fotos compartidas."
+            "value" : "Cliente: fotos marcadas como “Para el cliente” o “Portafolio”. Profesional de salud: todas, incluso “Solo yo”."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La copie du client ne contient que les photos partagées."
+            "value" : "Client : photos « Pour le client » ou « Portfolio ». Professionnel de santé : toutes, même « Moi seulement »."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "क्लाइंट को दी जाने वाली कॉपी में सिर्फ़ साझा की गई फ़ोटो होती हैं।"
+            "value" : "क्लाइंट: “क्लाइंट के लिए” या “पोर्टफ़ोलियो” वाली फ़ोटो। स्वास्थ्य पेशेवर: सभी, “सिर्फ़ मैं” वाली भी।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Salinan untuk klien hanya memuat foto yang dibagikan."
+            "value" : "Klien: foto bertanda “Untuk klien” atau “Portofolio”. Tenaga kesehatan: semua, termasuk “Hanya saya”."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La copia per il cliente include solo le foto condivise."
+            "value" : "Cliente: foto segnate come “Per il cliente” o “Portfolio”. Professionista sanitario: tutte, anche “Solo io”."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A cópia para o cliente inclui só as fotos compartilhadas."
+            "value" : "Cliente: fotos marcadas como “Para o cliente” ou “Portfólio”. Profissional de saúde: todas, inclusive as “Só eu”."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A cópia para o cliente inclui só as fotografias partilhadas."
+            "value" : "Cliente: fotografias marcadas como “Para o cliente” ou “Portefólio”. Profissional de saúde: todas, incluindo as “Só eu”."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Müşteri kopyasında yalnızca paylaşılan fotoğraflar bulunur."
+            "value" : "Müşteri: “Müşteri için” veya “Portfolyo” işaretli fotoğraflar. Sağlık uzmanı: “Yalnızca ben” dahil hepsi."
           }
         }
       }
@@ -267080,91 +267080,91 @@
       }
     },
     "recordHistory.photos.private" : {
-      "comment" : "Footer under the photos of a visit, of the history and of the comparison: private until she shares. Sharing needs no consent (D143m).",
+      "comment" : "Footer with a lock under the photos of a visit, of the history and of the comparison (some may be marked for the client or the portfolio). Only she sees a photo until she shares it (D143m). Same sentence as clientRecord.documents.sharing.private.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "خاصة: لا تُشارَك إلا باختيارك."
+            "value" : "الصور لا يراها سواك، ولا تُشارَك إلا باختيارك."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Privat: Geteilt werden sie nur, wenn du es willst."
+            "value" : "Jedes Foto siehst nur du, bis du dich fürs Teilen entscheidest."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Private: shared only if you choose."
+            "value" : "Only you see each photo until you choose to share it."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Private: shared only if you choose."
+            "value" : "Only you see each photo until you choose to share it."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Privadas: solo se comparten si quieres."
+            "value" : "Solo tú ves cada foto hasta que decidas compartirla."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Privadas: solo se comparten si quieres."
+            "value" : "Solo tú ves cada foto hasta que decidas compartirla."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Privadas: solo se comparten si quieres."
+            "value" : "Solo tú ves cada foto hasta que decidas compartirla."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Privées : partagées seulement si vous le choisissez."
+            "value" : "Chaque photo n’est visible que par vous, sauf si vous décidez de la partager."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "निजी: सिर्फ़ आपकी मर्ज़ी से साझा होती हैं।"
+            "value" : "जब तक आप ख़ुद साझा न करें, हर फ़ोटो सिर्फ़ आपको दिखती है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pribadi: hanya dibagikan jika kamu mau."
+            "value" : "Hanya kamu yang bisa melihat setiap foto sampai kamu memilih membagikannya."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Private: condivise solo se vuoi."
+            "value" : "Ogni foto la vedi solo tu, finché non decidi di condividerla."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Privadas: só são compartilhadas se você quiser."
+            "value" : "Só você vê cada foto até decidir compartilhar."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Privadas: só são partilhadas se quiser."
+            "value" : "Cada fotografia só é visível para si até decidir partilhá-la."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gizli: yalnızca siz isterseniz paylaşılır."
+            "value" : "Her fotoğrafı, paylaşmaya karar verene kadar yalnızca siz görürsünüz."
           }
         }
       }
@@ -341642,91 +341642,91 @@
       }
     },
     "treatmentFlow.photos.visibility.client" : {
-      "comment" : "Photo visibility",
+      "comment" : "Photo visibility choice, next to \"Only me\" and \"Portfolio\" (menus, the photo tile and VoiceOver). Her own mark: it sends nothing, so never \"shared\" or \"sent\"; the photo may go into the client's copy of an export (D143m). Short.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "مشاركة مع العميل"
+            "value" : "للعميل"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mit der Person geteilt"
+            "value" : "Für die Person"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Shared with the client"
+            "value" : "For the client"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Shared with the client"
+            "value" : "For the client"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Compartida con el cliente"
+            "value" : "Para el cliente"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Compartida con el cliente"
+            "value" : "Para el cliente"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Compartida con el cliente"
+            "value" : "Para el cliente"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Partagée avec le client"
+            "value" : "Pour le client"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "क्लाइंट के साथ साझा"
+            "value" : "क्लाइंट के लिए"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dibagikan ke klien"
+            "value" : "Untuk klien"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Condivisa con il cliente"
+            "value" : "Per il cliente"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Compartilhada com o cliente"
+            "value" : "Para o cliente"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Partilhada com o cliente"
+            "value" : "Para o cliente"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Müşteriyle paylaşıldı"
+            "value" : "Müşteri için"
           }
         }
       }
@@ -353714,91 +353714,91 @@
       }
     },
     "visitForm.photos.private" : {
-      "comment" : "Visit form: footnote under photos when there is no signed photo consent. Private by default, her choice (D143m).",
+      "comment" : "Visit form: footnote under the photos when there is no signed photo consent. Only she sees a photo until she shares it (D143m). Same sentence as clientRecord.documents.sharing.private.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "خاصة ما لم يتم اختيار غير ذلك. يمكن التقاطها أو استيرادها في أي وقت."
+            "value" : "الصور لا يراها سواك، ولا تُشارَك إلا باختيارك."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Privat, außer du wählst etwas anderes. Jederzeit aufnehmen oder importieren."
+            "value" : "Jedes Foto siehst nur du, bis du dich fürs Teilen entscheidest."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Private unless you choose otherwise. Take or import at any moment."
+            "value" : "Only you see each photo until you choose to share it."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Private unless you choose otherwise. Take or import at any moment."
+            "value" : "Only you see each photo until you choose to share it."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Privadas, salvo que elijas otra opción. Haz o importa en cualquier momento."
+            "value" : "Solo tú ves cada foto hasta que decidas compartirla."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Privadas, a menos que elijas otra opción. Toma o importa en cualquier momento."
+            "value" : "Solo tú ves cada foto hasta que decidas compartirla."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Privadas, a menos que elijas otra opción. Toma o importa en cualquier momento."
+            "value" : "Solo tú ves cada foto hasta que decidas compartirla."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Privées, sauf si vous en décidez autrement. Prenez ou importez à tout moment."
+            "value" : "Chaque photo n’est visible que par vous, sauf si vous décidez de la partager."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "निजी, जब तक आप कुछ और न चुनें। कभी भी लें या इंपोर्ट करें।"
+            "value" : "जब तक आप ख़ुद साझा न करें, हर फ़ोटो सिर्फ़ आपको दिखती है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pribadi, kecuali kamu memilih lain. Ambil atau impor kapan saja."
+            "value" : "Hanya kamu yang bisa melihat setiap foto sampai kamu memilih membagikannya."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Private, se non scegli diversamente. Scatta o importa in qualsiasi momento."
+            "value" : "Ogni foto la vedi solo tu, finché non decidi di condividerla."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Privadas, a menos que você escolha outra opção. Tire ou importe a qualquer momento."
+            "value" : "Só você vê cada foto até decidir compartilhar."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Privadas, exceto se escolher outra opção. Tire ou importe a qualquer momento."
+            "value" : "Cada fotografia só é visível para si até decidir partilhá-la."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Siz başka bir seçenek belirlemedikçe gizli. İstediğiniz an çekin veya içe aktarın."
+            "value" : "Her fotoğrafı, paylaşmaya karar verene kadar yalnızca siz görürsünüz."
           }
         }
       }

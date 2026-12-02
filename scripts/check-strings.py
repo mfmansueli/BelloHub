@@ -241,6 +241,9 @@ STYLE_RULES = [
      "en-GB is British English"),
     ("*", "all", r"^\s|\s$|  |\.\.\.", "no stray spaces; use … for an ellipsis"),
     ("*", "all", r"\w/(a|as|o|os|e|es|in|innen)\b|\((a|as|o|os|e|es|in|innen)\)", "no gender slashes or brackets"),
+    # LANG-30 (docs/07 §4.10, glossary "portfolio"): one word in the app and on the client's page.
+    ("es", "all", r"(?i)\bport(a|)folio\b", "LANG-30 es: porfolio (glossary)"),
+    ("tr", "all", r"(?i)portföy", "LANG-30 tr: portfolyo (glossary)"),
 ]
 
 
@@ -555,6 +558,32 @@ def check_style(catalog, errors):
                         errors.append(f"style: {key} [{code}] \"{found}\": {why}")
 
 
+# LANG-30 (docs/07 §4.10): a text that quotes a label quotes it letter for letter, in that language's quotation marks,
+# and the sentence about who sees the photos is the same in its four places.
+QUOTE_MARKS = {"de": "„{}“", "fr": "« {} »", "ar": "«{}»"}
+QUOTED_LABELS = {"exportRecord.photos.detail": [f"treatmentFlow.photos.visibility.{name}"
+                                               for name in ("client", "portfolio", "private")]}
+PHOTO_SENTENCE = "recordHistory.photos.private"
+PHOTO_SENTENCE_COPIES = ("visitForm.photos.private", "clientRecord.documents.sharing.private",
+                         "clientRecord.documents.sharing.consented")
+
+
+def check_quoted_labels(catalog, errors):
+    def text(key, code):
+        entry = catalog.get("strings", {}).get(key, {}).get("localizations", {}).get(code)
+        return next(iter(lib.entry_values(entry).values()), "")
+
+    for code in lib.LOCALIZATIONS:
+        for key, labels in QUOTED_LABELS.items():
+            for label in labels:
+                quoted = QUOTE_MARKS.get(code, "“{}”").format(text(label, code))
+                if quoted not in text(key, code):
+                    errors.append(f"quoted label: {key} [{code}] does not say {quoted} ({label})")
+        for key in PHOTO_SENTENCE_COPIES:
+            if not text(key, code).endswith(text(PHOTO_SENTENCE, code)):
+                errors.append(f"same sentence: {key} [{code}] differs from {PHOTO_SENTENCE}")
+
+
 # A button's label starts with a capital in every language that capitalizes sentences (owner, 2026-11-30: German
 # "aktualisieren" on Form review's primary button, D139g). Button keys are named by what they do; a label may start
 # with a brand written in lowercase (iPhone, iCloud) or a placeholder (a name, which brings its own capital).
@@ -767,6 +796,7 @@ def main():
     check_default_values(catalog, errors)
     check_style(catalog, errors)
     check_button_case(catalog, errors)
+    check_quoted_labels(catalog, errors)
     check_docs_strings(errors)
     check_web_style(errors)
     check_navigation_titles(errors)
