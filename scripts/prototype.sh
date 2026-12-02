@@ -1,0 +1,71 @@
+#!/usr/bin/env bash
+# Usage: scripts/prototype.sh [all|app [test...]|web|build|check]   (default: all)
+#   all    capture the app and the client's web pages, then build the page (design/prototype/app/index.html)
+#   app    capture the app only, then build; names of PrototypeShotsUITests tests narrow it: scripts/prototype.sh app testHome
+#   web    capture the client's web pages only, then build (needs web/node_modules: npm ci in web/)
+#   build  build the page from the pictures already there
+#   check  check the catalog only
+#
+# The standard prototype: every screen of design/prototype/app/catalog.json with its code, its real picture and the
+# proposals beside it. A screen with no picture yet shows "captura pendente". The raw pictures of a run go to
+# build/prototype/ (not committed); the small ones the page uses go to design/prototype/app/captures/.
+source "$(dirname "$0")/lib.sh"
+
+HERE="$ROOT/design/prototype/app"
+RAW="$ROOT/build/prototype"
+CLASS="BelloHubUITests/PrototypeShotsUITests"
+
+usage() {
+    sed -n '2,7p' "$0" >&2
+    exit 2
+}
+
+# The app's walk keeps going past a step it cannot reach, so its pictures are taken in even when the run is red; a run
+# that made no picture at all stops here.
+capture_app() {
+    local ids=()
+    local name
+    for name in "$@"; do ids+=("$CLASS/$name"); done
+    if [[ ${#ids[@]} -eq 0 ]]; then ids=("$CLASS"); fi
+    rm -rf "$RAW/app"
+    mkdir -p "$RAW/app"
+    TEST_RUNNER_PROTOTYPE_DIR="$RAW/app" "$ROOT/scripts/test.sh" only "${ids[@]}" || echo "warning: the capture run was not clean"
+    if ! compgen -G "$RAW/app/*.png" > /dev/null; then
+        echo "error: the run saved no picture" >&2
+        exit 1
+    fi
+    if compgen -G "$RAW/app/missed-*.txt" > /dev/null; then
+        echo "Steps the walk could not reach:"
+        cat "$RAW"/app/missed-*.txt
+    fi
+    python3 "$HERE/build.py" --import "$RAW/app"
+}
+
+# Playwright starts the mock API and stops it at the end.
+capture_web() {
+    if [[ ! -x "$ROOT/web/node_modules/.bin/playwright" ]]; then
+        echo "error: run npm ci in web/ first" >&2
+        exit 1
+    fi
+    rm -rf "$RAW/web"
+    mkdir -p "$RAW/web"
+    cd "$ROOT/web"
+    npm run --silent build:e2e > "$LOG_DIR/prototype-web-build.log" 2>&1 || { tail -20 "$LOG_DIR/prototype-web-build.log" >&2; exit 1; }
+    PROTOTYPE_DIR="$RAW/web" npx playwright test -c "$HERE/web/playwright.config.mts" || echo "warning: the web capture was not clean"
+    cd "$ROOT"
+    python3 "$HERE/build.py" --import "$RAW/web"
+}
+
+mode="${1:-all}"
+[[ $# -gt 0 ]] && shift
+case "$mode" in
+    all)
+        capture_web
+        capture_app
+        ;;
+    app) capture_app "$@" ;;
+    web) capture_web ;;
+    build) python3 "$HERE/build.py" ;;
+    check) python3 "$HERE/build.py" --check ;;
+    *) usage ;;
+esac
