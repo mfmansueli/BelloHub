@@ -779,6 +779,22 @@ masculine generic or a verbal noun (*يعود*, *متى موعد عودة %1$@*)
 - **Overlay strength** is *Intensity* in English, as the plan calls it; de *Deckkraft*, tr *Görünürlük*, id *Intensitas*, hi
   *कितनी दिखे* and ar *درجة الظهور* stay: they name the same slider in native words.
 
+### 4.10 Who sees the photos (LANG-30, D143m, translator, decided 2026-12-02)
+
+- **One sentence, four places.** "Only you see each photo until you choose to share it." is the same text in
+  `recordHistory.photos.private`, `visitForm.photos.private` and `clientRecord.documents.sharing.private`, and closes
+  `clientRecord.documents.sharing.consented`. hi starts with the *जब तक … न करें* clause (after the main clause it is English
+  order); id *yang bisa melihat*; fr *visible que par vous* and pt-PT *visível para si*, never *vous seul(e)* or *sozinho/a*.
+- **A quoted visibility label is the label itself**, letter for letter, in the app's quotation marks for that language: « »
+  with spaces in fr, « » without in ar, „ “ in de, “ ” in every other. pt, es and it join it with *como / come* (*marcadas
+  como “Para o cliente”*): without it the label reads as a second complement.
+- **"All, even …"** is inclusive: pt-BR *inclusive as*, pt-PT *incluindo as*, ar *بما فيها*; never *até* or *حتى*, which also
+  mean "up to".
+- **"For the client"** sends nothing, so it is never *shared* or *sent* in any language.
+- **Portfolio** is one word in the app and on the client's page (glossary): es *porfolio*, tr *portfolyo*, never *portföy*.
+
+`scripts/check-strings.py` checks the sentence, the quoted labels and the two portfolio words.
+
 ## 5. Profession catalog
 
 `Resources/Professions/professions-<localization>.json` (flat in the bundle, so the name carries the language): per profession the localized name, suggested services (name, default minutes), suggested tags, default record fields, default follow-up weeks, default contraindications, and terminology options. The prototype's English lists (`Onb-2…Onb-6b`) are the **seed**; write each language natively (Brazil in `16-MARKETS.md` §4; Spain: *esteticista, peluquería, manicura, cejas y pestañas, barbería, micropigmentación y tatuaje, masajista*), not as literal translations. `es-419` and `en-GB` are copies of `es-MX` and `en` with a few names replaced (S3 wrote them in full: the app loads one file per language and never merges). `scripts/check-professions.sh` requires every file to have the same professions, keys, minutes, follow-ups and defaults as English, so a translation can never change behavior; when a language genuinely needs different services, relax that check for it and say why. Mark generated copy `needs_review` for a human native reader (H10). Data, not code: adding a profession never changes Swift. Professions and services that are culturally different are allowed to differ by language (for example henna brows in `hi`/`ar`/`id`, hammam-style massage in `tr`, threading in `hi`); do not add a profession that has no screen support, only catalog entries.

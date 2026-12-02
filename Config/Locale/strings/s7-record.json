@@ -1434,8 +1434,8 @@
    "Chaque photo n’est visible que par vous, sauf si vous décidez de la partager.",
    "Jedes Foto siehst nur du, bis du dich fürs Teilen entscheidest.",
    "Her fotoğrafı, paylaşmaya karar verene kadar yalnızca siz görürsünüz.",
-   "Hanya kamu yang melihat setiap foto sampai kamu memilih membagikannya.",
-   "हर फ़ोटो सिर्फ़ आपको दिखती है, जब तक आप ख़ुद उसे साझा न करें।",
+   "Hanya kamu yang bisa melihat setiap foto sampai kamu memilih membagikannya.",
+   "जब तक आप ख़ुद साझा न करें, हर फ़ोटो सिर्फ़ आपको दिखती है।",
    "الصور لا يراها سواك، ولا تُشارَك إلا باختيارك."
   ],
   [
@@ -2482,17 +2482,17 @@
    "exportRecord.photos.detail",
    "4.10 Photos toggle, shown for both copies. The client's copy has the photos marked for the client or the portfolio; a health professional's copy has every photo of the period (RecordExportSelector.visiblePhotos). The quoted words are the labels of treatmentFlow.photos.visibility.*.",
    "Client: photos marked “For the client” or “Portfolio”. Health professional: all, even “Only me”.",
-   "Cliente: fotos marcadas “Para o cliente” ou “Portfólio”. Profissional de saúde: todas, até “Só eu”.",
-   "Cliente: fotografias marcadas “Para o cliente” ou “Portefólio”. Profissional de saúde: todas, até “Só eu”.",
-   "Cliente: fotos marcadas “Para el cliente” o “Portafolio”. Profesional de salud: todas, incluso “Solo yo”.",
-   "Cliente: fotos marcadas “Para el cliente” o “Porfolio”. Profesional de salud: todas, incluso “Solo yo”.",
-   "Cliente: foto segnate “Per il cliente” o “Portfolio”. Professionista sanitario: tutte, anche “Solo io”.",
+   "Cliente: fotos marcadas como “Para o cliente” ou “Portfólio”. Profissional de saúde: todas, inclusive as “Só eu”.",
+   "Cliente: fotografias marcadas como “Para o cliente” ou “Portefólio”. Profissional de saúde: todas, incluindo as “Só eu”.",
+   "Cliente: fotos marcadas como “Para el cliente” o “Portafolio”. Profesional de salud: todas, incluso “Solo yo”.",
+   "Cliente: fotos marcadas como “Para el cliente” o “Porfolio”. Profesional de salud: todas, incluso “Solo yo”.",
+   "Cliente: foto segnate come “Per il cliente” o “Portfolio”. Professionista sanitario: tutte, anche “Solo io”.",
    "Client : photos « Pour le client » ou « Portfolio ». Professionnel de santé : toutes, même « Moi seulement ».",
    "Person selbst: Fotos mit „Für die Person“ oder „Portfolio“. Fachperson: alle, auch „Nur ich“.",
    "Müşteri: “Müşteri için” veya “Portfolyo” işaretli fotoğraflar. Sağlık uzmanı: “Yalnızca ben” dahil hepsi.",
    "Klien: foto bertanda “Untuk klien” atau “Portofolio”. Tenaga kesehatan: semua, termasuk “Hanya saya”.",
    "क्लाइंट: “क्लाइंट के लिए” या “पोर्टफ़ोलियो” वाली फ़ोटो। स्वास्थ्य पेशेवर: सभी, “सिर्फ़ मैं” वाली भी।",
-   "العميل: صور «للعميل» أو «معرض الأعمال». المختصّ الصحي: كل الصور، حتى «أنا فقط»."
+   "العميل: صور «للعميل» أو «معرض الأعمال». المختصّ الصحي: كل الصور، بما فيها «أنا فقط»."
   ],
   [
    "exportRecord.notes",

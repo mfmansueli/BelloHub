@@ -86276,7 +86276,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Uso en portfolio"
+            "value" : "Uso en porfolio"
           }
         },
         "es-419" : {
@@ -86366,7 +86366,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fotos marcadas para portfolio: %lld"
+            "value" : "Fotos marcadas para porfolio: %lld"
           }
         },
         "es-419" : {
@@ -86660,13 +86660,13 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "फ़ोटो की सहमति पर हस्ताक्षर हो चुके हैं। हर फ़ोटो सिर्फ़ आपको दिखती है, जब तक आप ख़ुद उसे साझा न करें।"
+            "value" : "फ़ोटो की सहमति पर हस्ताक्षर हो चुके हैं। जब तक आप ख़ुद साझा न करें, हर फ़ोटो सिर्फ़ आपको दिखती है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Persetujuan foto ditandatangani. Hanya kamu yang melihat setiap foto sampai kamu memilih membagikannya."
+            "value" : "Persetujuan foto ditandatangani. Hanya kamu yang bisa melihat setiap foto sampai kamu memilih membagikannya."
           }
         },
         "it" : {
@@ -86750,13 +86750,13 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "हर फ़ोटो सिर्फ़ आपको दिखती है, जब तक आप ख़ुद उसे साझा न करें।"
+            "value" : "जब तक आप ख़ुद साझा न करें, हर फ़ोटो सिर्फ़ आपको दिखती है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hanya kamu yang melihat setiap foto sampai kamu memilih membagikannya."
+            "value" : "Hanya kamu yang bisa melihat setiap foto sampai kamu memilih membagikannya."
           }
         },
         "it" : {
@@ -119408,7 +119408,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "العميل: صور «للعميل» أو «معرض الأعمال». المختصّ الصحي: كل الصور، حتى «أنا فقط»."
+            "value" : "العميل: صور «للعميل» أو «معرض الأعمال». المختصّ الصحي: كل الصور، بما فيها «أنا فقط»."
           }
         },
         "de" : {
@@ -119432,19 +119432,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cliente: fotos marcadas “Para el cliente” o “Porfolio”. Profesional de salud: todas, incluso “Solo yo”."
+            "value" : "Cliente: fotos marcadas como “Para el cliente” o “Porfolio”. Profesional de salud: todas, incluso “Solo yo”."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cliente: fotos marcadas “Para el cliente” o “Portafolio”. Profesional de salud: todas, incluso “Solo yo”."
+            "value" : "Cliente: fotos marcadas como “Para el cliente” o “Portafolio”. Profesional de salud: todas, incluso “Solo yo”."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cliente: fotos marcadas “Para el cliente” o “Portafolio”. Profesional de salud: todas, incluso “Solo yo”."
+            "value" : "Cliente: fotos marcadas como “Para el cliente” o “Portafolio”. Profesional de salud: todas, incluso “Solo yo”."
           }
         },
         "fr" : {
@@ -119468,19 +119468,19 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cliente: foto segnate “Per il cliente” o “Portfolio”. Professionista sanitario: tutte, anche “Solo io”."
+            "value" : "Cliente: foto segnate come “Per il cliente” o “Portfolio”. Professionista sanitario: tutte, anche “Solo io”."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cliente: fotos marcadas “Para o cliente” ou “Portfólio”. Profissional de saúde: todas, até “Só eu”."
+            "value" : "Cliente: fotos marcadas como “Para o cliente” ou “Portfólio”. Profissional de saúde: todas, inclusive as “Só eu”."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cliente: fotografias marcadas “Para o cliente” ou “Portefólio”. Profissional de saúde: todas, até “Só eu”."
+            "value" : "Cliente: fotografias marcadas como “Para o cliente” ou “Portefólio”. Profissional de saúde: todas, incluindo as “Só eu”."
           }
         },
         "tr" : {
@@ -267134,13 +267134,13 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "हर फ़ोटो सिर्फ़ आपको दिखती है, जब तक आप ख़ुद उसे साझा न करें।"
+            "value" : "जब तक आप ख़ुद साझा न करें, हर फ़ोटो सिर्फ़ आपको दिखती है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hanya kamu yang melihat setiap foto sampai kamu memilih membagikannya."
+            "value" : "Hanya kamu yang bisa melihat setiap foto sampai kamu memilih membagikannya."
           }
         },
         "it" : {
@@ -353768,13 +353768,13 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "हर फ़ोटो सिर्फ़ आपको दिखती है, जब तक आप ख़ुद उसे साझा न करें।"
+            "value" : "जब तक आप ख़ुद साझा न करें, हर फ़ोटो सिर्फ़ आपको दिखती है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hanya kamu yang melihat setiap foto sampai kamu memilih membagikannya."
+            "value" : "Hanya kamu yang bisa melihat setiap foto sampai kamu memilih membagikannya."
           }
         },
         "it" : {
