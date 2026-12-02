@@ -41,6 +41,7 @@ struct RecordCorrectionSheet<Model: RecordCorrecting>: View {
             reasonChoices: Self.quickReasons.map { $0.resolved(in: locale) },
             confirmTitle: Text(isCorrection ? "recordHistory.correction.save" : "recordHistory.edit.save"),
             confirmIdentifier: "recordHistory.correction.saveButton", isSaving: viewModel.isWorking,
+            canConfirm: viewModel.draftProblem == nil, note: note, allowsEmpty: true,
             onConfirm: { viewModel.saveCorrection() }, onClose: { viewModel.cancelCorrection() },
             content: { content(draft) }
         )
@@ -63,7 +64,6 @@ struct RecordCorrectionSheet<Model: RecordCorrecting>: View {
             text: Binding(get: { draft.newValue }, set: { viewModel.draft?.newValue = $0 }),
             isSensitive: true, identifier: "recordHistory.correction.newValueField"
         )
-        problem
     }
 
     /// Which field, as chips (the prototype): every field the record can correct, one tap each.
@@ -84,17 +84,13 @@ struct RecordCorrectionSheet<Model: RecordCorrecting>: View {
         .accessibilityIdentifier("recordHistory.correction.fieldPicker")
     }
 
-    @ViewBuilder
-    private var problem: some View {
-        switch viewModel.draftProblem {
-        case .unchanged:
-            Text("recordHistory.correction.unchanged").font(Typography.meta).foregroundStyle(Palette.coralText)
-                .accessibilityIdentifier("recordHistory.correction.problem")
-        case .reasonMissing:
-            Text("recordHistory.correction.reasonMissing").font(Typography.meta).foregroundStyle(Palette.coralText)
-                .accessibilityIdentifier("recordHistory.correction.problem")
-        case nil:
-            EmptyView()
+    /// What is missing, under the Save that waits for it: it used to wait for a tap on a Save that was off (FC-24).
+    private var note: SheetPrimaryBar.Note? {
+        let text: Text? = switch viewModel.draftProblem {
+        case .unchanged: Text("recordHistory.correction.unchanged")
+        case .reasonMissing: Text("recordHistory.correction.reasonMissing")
+        case nil: nil
         }
+        return text.map { SheetPrimaryBar.Note(text: $0, identifier: "recordHistory.correction.problem") }
     }
 }

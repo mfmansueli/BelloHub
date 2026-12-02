@@ -162,6 +162,35 @@ struct RecordHistoryViewModelTests {
         #expect(world.model.draftProblem == .unchanged)
     }
 
+    @Test("What is missing follows what she writes, before any tap on Save (FC-24)")
+    func problemIsLive() async throws {
+        let world = try await makeWorld()
+        #expect(world.model.draftProblem == nil, "no sheet open")
+        world.model.beginCorrection(for: world.locked.id)
+        world.model.selectField(.standard(.aftercare))
+        #expect(world.model.draftProblem == .unchanged)
+        world.model.draft?.newValue = "Gentle cleansing for 48 hours"
+        #expect(world.model.draftProblem == .reasonMissing)
+        world.model.draft?.newValue = ""
+        #expect(world.model.draftProblem == .reasonMissing, "an emptied field is a change")
+        world.model.draft?.reason = "Typed it wrong"
+        #expect(world.model.draftProblem == nil)
+        world.model.selectField(.standard(.technique))
+        #expect(world.model.draftProblem == .unchanged)
+    }
+
+    @Test("An emptied field is saved as a correction, not refused")
+    func emptiedFieldIsSaved() async throws {
+        let world = try await makeWorld()
+        world.model.beginCorrection(for: world.locked.id)
+        world.model.selectField(.standard(.aftercare))
+        world.model.draft?.newValue = ""
+        world.model.draft?.reason = "Typed it wrong"
+        await world.model.saveCorrectionAsync()
+        let corrections = try await world.repository.corrections(for: world.locked.id)
+        #expect(corrections.count == 1 && corrections.first?.newValue == nil)
+    }
+
     @Test("Cancelling closes the sheet and writes nothing")
     func cancel() async throws {
         let world = try await makeWorld()

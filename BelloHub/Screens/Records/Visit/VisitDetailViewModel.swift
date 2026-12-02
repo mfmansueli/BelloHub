@@ -31,7 +31,6 @@ final class VisitDetailViewModel: RecordCorrecting {
     var isWorking = false
     /// The correction (or edit) she is writing, nil when the sheet is closed.
     var draft: RecordCorrectionDraft?
-    var draftProblem: RecordEditRules.Problem?
     /// Bookings of the visit's day this record could be linked to (`VisitDetailViewModel+BookingLink`).
     var bookingCandidates: [Appointment] = []
     /// The treatment plan this visit is a session of, if any (`VisitDetailViewModel+Plan`, D62-9).

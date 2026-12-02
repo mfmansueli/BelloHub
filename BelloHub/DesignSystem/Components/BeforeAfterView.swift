@@ -11,7 +11,7 @@ import SwiftUI
 ///
 /// The old value is `ink2` (AA on the sunken block, `PaletteContrastTests`) and its strike is not the only cue: the
 /// arrow and the order say "before → after", and VoiceOver reads "Before: … After: …", since it does not read the
-/// strike. An empty old value says "Empty" rather than striking nothing. Every text wraps between whole words.
+/// strike. An empty value, old or new, says "Empty" rather than nothing. Every text wraps between whole words.
 struct BeforeAfterView: View {
     /// The field's name ("Products and actives"); nil when the sheet already names it.
     var label: String?
@@ -20,8 +20,12 @@ struct BeforeAfterView: View {
 
     @Environment(\.locale) private var locale
 
-    private var beforeText: String {
-        let trimmed = before?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+    private var beforeText: String { shown(before) }
+
+    private var afterText: String { shown(after) }
+
+    private func shown(_ value: String?) -> String {
+        let trimmed = value?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
         return trimmed.isEmpty ? LocalizedStringResource("beforeAfter.empty").resolved(in: locale) : trimmed
     }
 
@@ -47,7 +51,7 @@ struct BeforeAfterView: View {
                     .foregroundStyle(Palette.ink2)
                     .accessibilityHidden(true)
             }
-            Text(verbatim: after)
+            Text(verbatim: afterText)
                 .font(Typography.bodyStrong)
                 .foregroundStyle(Palette.ink)
                 .multilineTextAlignment(.leading)
@@ -67,7 +71,7 @@ struct BeforeAfterView: View {
     /// characters (the Arabic audit's label.isolateMarks).
     private var spoken: String {
         let change = LocalizedStringResource(
-            "beforeAfter.spoken", defaultValue: "Before: \(beforeText). After: \(after)."
+            "beforeAfter.spoken", defaultValue: "Before: \(beforeText). After: \(afterText)."
         ).resolved(in: locale)
         let full = label.map { "\($0). \(change)" } ?? change
         // The Design System depends only on itself, so not `BidiIsolate.strip`: the same four marks.
