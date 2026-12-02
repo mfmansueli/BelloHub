@@ -301,18 +301,21 @@ Copy issues: brand written "Bello" in camera texts ("Bello needs the camera", "S
 ### 5.4 Review (dictation)  (Treatment/Steps/ReviewStepView.swift)
 "Check what I understood": one card of rows, each with Use (chosen to start) / Don't use, the footnote "Organized on this iPhone…", and "Add to record", which puts what she uses into the form as a draft (D129d). 🔧 VISIT-1 (was Keep / Edit / Drop with a Keep all button and the save off until every card was decided).
 
-### 5.8 Camera  (Treatment/Steps/CameraStepView.swift)
+### 5.8 Camera  (Treatment/Steps/Camera/CameraStepView.swift)
 Reached from: visit form Take photo (every Add photo of a visit opens the form first), as a full-screen cover, portrait only (D140a).
 Purpose: a framed before/after photo kept only in the app.
-Layout: the 3:4 frame between the kind switch and the controls (`Treatment/Components/CameraFrameLayout.swift`), never under a control at any size; the saved photo has the frame's crop. 🔧 VISIT-2 (was a scrolling preview under a pinned bar; at AX3 the review's "Who can see" sat behind Save). UI test `testTheCameraFrameIsNeverCoveredAtLargeText`.
-Next step shown: "Take photo", then "Save photo" / "Retake" (`CameraStepView.swift:117, 180-186`) - ✅
+Layout: the 3:4 picture at full width, never smaller at any size; small controls in its corners, the shutter under it (D143, CAM-1). UI test `CameraUITests/testThePictureNeverShrinks`.
+Next step shown: the round shutter, then "Save photo" / "Retake" - ✅
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| Before / After / Progress (segments, the menu row when a word would not fit) | the kind of this photo; the reference follows it | yes | 🔧 VISIT-1 | the prototype's switch on top; "Previous photo: Nov 2" / "No previous photo" tag on the preview |
-| Flash toggle | (`:109`) | yes | ✅ | |
-| Show previous photo + How visible | overlay of the last photo (`:130-145`) | yes | ✅ | |
+| Before / After / Progress (menu in the bar; chosen by the app) | the kind of this photo; the previous photo and the light follow it | yes | 🔧 CAM-1 | on the review it shows large with Change |
+| Flash | on or off | yes | ✅ | |
+| Show previous photo + How visible | the last photo over the picture | yes | 🔧 CAM-1 | over the picture, always on screen |
+| Last photo of this visit | the photo viewer | yes | 🔧 CAM-1 | |
+| Gallery | the system picker, then the review | yes | 🔧 CAM-1 | |
+| 2x (iPhones with a sharp 2x) | zoom | yes | 🔧 CAM-2 | hidden while the Before's zoom is held |
 | ✕ Close | back to the form, as it was | yes | 🔧 VISIT-2 | the cover's own close (was the navigation back) |
-| Who can see this photo (segments) | visibility, consent-gated | yes | 🟡 | "needs the client's photo consent, which is not signed yet" with no way to record it |
+| Who can see this photo (menu row) | visibility, consent-gated | yes | 🟡 | "needs the client's photo consent, which is not signed yet" with no way to record it |
 | Denied: Open Settings / Back | Settings / form (`:207-213`) | yes | 🔧 | RT-13 w5-japp1 daed268c: the permission is read again when she comes back; Open Settings saves the visit first and the text says it stays as a draft even if Bello Hub restarts |
 | No camera: message | form back | yes | ✅ | |
 States: as above. Copy issues: "Bello" brand (see 5.5).

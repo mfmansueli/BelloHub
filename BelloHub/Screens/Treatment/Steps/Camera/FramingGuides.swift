@@ -5,9 +5,8 @@
 
 import SwiftUI
 
-/// Thin rule-of-thirds lines over the camera preview while a framing reference shows (routine item 11): with the
-/// earlier photo underneath they make "same position" concrete (the eyes on the upper line, the face centred). Drawn
-/// with `ivory`, which reads on any picture behind it; decorative, so hidden from VoiceOver.
+/// Thin rule-of-thirds lines over the camera's picture: they make "same position" concrete from one photo to the next
+/// (the eyes on the upper line, the face centred). Decorative, so hidden from VoiceOver.
 struct FramingGuides: View {
     var body: some View {
         GeometryReader { proxy in
@@ -21,8 +20,9 @@ struct FramingGuides: View {
                     path.addLine(to: CGPoint(x: width, y: height * fraction))
                 }
             }
-            .stroke(Palette.ivory, lineWidth: 1)
+            .stroke(CameraPalette.guide, lineWidth: 1)
         }
+        .allowsHitTesting(false)
         .accessibilityHidden(true)
     }
 }

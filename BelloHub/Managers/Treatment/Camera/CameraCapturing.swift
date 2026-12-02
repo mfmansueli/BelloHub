@@ -16,15 +16,18 @@ protocol CameraCapturing: AnyObject {
     /// Starts the live preview. Call only once the camera permission is granted.
     func start() async
     func stop()
+    /// The zooms this iPhone offers without losing sharpness; `.wide` always. Ask after `start()`.
+    func zooms() async -> [CameraZoom]
+    func setZoom(_ zoom: CameraZoom) async
     func setFlash(_ isOn: Bool)
-    /// Takes one photo and returns its bytes, in memory only.
-    func capture() async throws -> Data
+    /// Holds exposure, white balance and zoom at `settings` (the After matches its Before, D143f).
+    func lock(to settings: CaptureSettings) async
+    /// Back to automatic exposure and white balance. The zoom stays.
+    func unlock() async
+    /// Takes one photo and returns its bytes, in memory only, with the settings it was taken with.
+    func capture() async throws -> CapturedShot
+    /// Level, movement and light while somebody listens; measuring stops when the listener does.
+    func readings() -> AsyncStream<CameraReading>
     /// The view that shows the live preview, for `CameraPreview`.
     func makePreviewView() -> UIView
-}
-
-/// Why a shot failed. The screen says "that photo did not work, try again".
-enum CameraCaptureError: Error, Equatable {
-    case unavailable
-    case failed
 }

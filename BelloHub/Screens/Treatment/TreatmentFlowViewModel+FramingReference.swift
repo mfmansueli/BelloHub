@@ -16,7 +16,7 @@ extension TreatmentFlowViewModel {
         await framingReferenceShot(for: kind)?.image
     }
 
-    /// The reference and the day it was taken, for the camera's "Previous photo: Nov 2" tag.
+    /// The reference and the day it was taken, for the camera's "Previous photo: Nov 2" line.
     func framingReferenceShot(for kind: PhotoKind) async -> (image: Data, takenAt: Date)? {
         let thisVisit = photos.map(\.photo)
         let earlier = (try? await repository?.photos(for: clientID)) ?? []

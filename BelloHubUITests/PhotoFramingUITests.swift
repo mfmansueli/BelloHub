@@ -18,7 +18,7 @@ final class PhotoFramingUITests: XCTestCase {
         walkFramingReference(XCUIApplication.launchedOnTreatmentFlow())
     }
 
-    /// At AX3 the bar grows and the preview gives way; the switch and the slider must still be on screen and work.
+    /// At AX3 the picture keeps its size; the button and the slider over it must be on screen and work.
     func testTheFramingReferenceIsReachableAtLargeText() {
         let app = XCUIApplication.launchedForUITests(arguments: [
             "-uiSeed", "clientWithHealth", "-uiRoute", "treatmentFlow", "-uiTreatmentFlow", "-uiCamera", "scripted",
@@ -35,7 +35,7 @@ final class PhotoFramingUITests: XCTestCase {
         // First photo, before anything is written: nothing to line up with yet.
         takePhoto(app)
         XCTAssertTrue(app.buttons["treatmentFlow.camera.captureButton"].waitToExist(timeout: 15))
-        XCTAssertFalse(app.switches["treatmentFlow.camera.referenceToggle"].exists, "no earlier photo, no reference")
+        XCTAssertFalse(app.buttons["treatmentFlow.camera.referenceToggle"].exists, "no earlier photo, no reference")
         app.tapButton("treatmentFlow.camera.captureButton")
         app.tapButton("treatmentFlow.camera.saveButton")
         XCTAssertTrue(app.element(withPrefix: "treatmentFlow.photos.row.").waitToExist(timeout: 20))
@@ -43,17 +43,17 @@ final class PhotoFramingUITests: XCTestCase {
         // Second photo: the first one is the reference, adjustable and switchable.
         takePhoto(app)
         XCTAssertTrue(app.buttons["treatmentFlow.camera.captureButton"].waitToExist(timeout: 15))
-        let toggle = app.switches["treatmentFlow.camera.referenceToggle"]
+        let toggle = app.buttons["treatmentFlow.camera.referenceToggle"]
         XCTAssertTrue(toggle.waitToExist(timeout: 10), "the visit's first photo is offered")
-        // First under the frame, above the pinned capture button: reachable at once, without scrolling, at every size.
-        XCTAssertTrue(toggle.isHittable, "the switch is on screen without scrolling")
-        XCTAssertEqual(toggle.value as? String, "1", "shown by default")
+        // Over the bottom of the picture: reachable at once, without scrolling, at every size.
+        XCTAssertTrue(toggle.isHittable, "the button is on screen without scrolling")
+        XCTAssertTrue(toggle.isSelected, "shown by default")
         let slider = app.sliders["treatmentFlow.camera.referenceOpacity"]
         XCTAssertTrue(slider.exists && slider.isHittable)
         slider.adjust(toNormalizedSliderPosition: 0.9)
 
-        app.flipSwitch("treatmentFlow.camera.referenceToggle")
-        let off = XCUIElement.poll(timeout: 5) { toggle.value as? String == "0" }
+        app.tapButton("treatmentFlow.camera.referenceToggle")
+        let off = XCUIElement.poll(timeout: 5) { !toggle.isSelected }
         XCTAssertTrue(off, "the reference can be turned off")
         XCTAssertTrue(app.waitUntilGone(slider), "the slider goes away with the reference")
 

@@ -150,8 +150,9 @@ final class TreatmentFlowUITests: XCTestCase {
         XCTAssertTrue(app.element("visitDetail.overview").waitToExist(timeout: 10))
     }
 
-    /// VISIT-2 items 31 and 43, at AX3: the camera covers the screen, its frame is 3:4 and no control is drawn over it;
-    /// on the review, who can see the photo sits above Save, never behind it.
+    /// VISIT-2 items 31 and 43, at AX3: the camera covers the screen, its frame is 3:4 and the shutter is under it
+    /// (D143 puts the small controls in its corners); on the review, who can see the photo sits above Save, never
+    /// behind it.
     func testTheCameraFrameIsNeverCoveredAtLargeText() {
         let app = XCUIApplication.launchedForUITests(arguments: [
             "-uiSeed", "clientWithHealth", "-uiRoute", "treatmentFlow", "-uiTreatmentFlow", "-uiCamera", "scripted",

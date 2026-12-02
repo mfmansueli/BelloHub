@@ -11,6 +11,7 @@ import UIKit
 @MainActor
 final class AVCameraCapture: CameraCapturing {
     private let handle = CameraSessionHandle()
+    private let motion = PhoneMotionHandle()
     private var flashOn = false
 
     var hasCamera: Bool { handle.hasCamera }
@@ -20,34 +21,27 @@ final class AVCameraCapture: CameraCapturing {
 
     func stop() { handle.stop() }
 
+    func zooms() async -> [CameraZoom] { await handle.zooms() }
+
+    func setZoom(_ zoom: CameraZoom) async { await handle.setZoom(factor: zoom.rawValue) }
+
     func setFlash(_ isOn: Bool) { flashOn = isOn }
 
-    func capture() async throws -> Data { try await handle.capture(flashOn: flashOn) }
+    func lock(to settings: CaptureSettings) async { await handle.lock(to: settings) }
+
+    func unlock() async { await handle.unlock() }
+
+    func capture() async throws -> CapturedShot { try await handle.capture(flashOn: flashOn) }
+
+    func readings() -> AsyncStream<CameraReading> {
+        let handle = handle
+        return motion.readings { handle.brightness }
+    }
 
     func makePreviewView() -> UIView {
         let view = CameraPreviewUIView()
         view.previewLayer.videoGravity = .resizeAspectFill
         handle.attach(to: view.previewLayer)
         return view
-    }
-}
-
-/// A view that shows the live preview in a sublayer that follows its bounds.
-private final class CameraPreviewUIView: UIView {
-    let previewLayer = AVCaptureVideoPreviewLayer()
-
-    override init(frame: CGRect) {
-        super.init(frame: frame)
-        layer.addSublayer(previewLayer)
-    }
-
-    required init?(coder: NSCoder) {
-        super.init(coder: coder)
-        layer.addSublayer(previewLayer)
-    }
-
-    override func layoutSubviews() {
-        super.layoutSubviews()
-        previewLayer.frame = bounds
     }
 }
