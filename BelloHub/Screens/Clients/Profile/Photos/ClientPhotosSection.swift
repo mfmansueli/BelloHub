@@ -8,7 +8,8 @@ import SwiftUI
 /// "Photos": every photo of the client, once, in one card per visit named by its service and day, the before and after
 /// large with "Create post" (D143j); a treatment in sessions adds its row after its newest visit. A kind filter narrows
 /// the photos; "Compare" lets her pick any two, from the same visit or from different ones, and opens them side by
-/// side. Any other tap opens the photo viewer (CLI-09) on that photo, paging through the ones shown; a long press
+/// side; "Create post" beside it takes the latest before and after by itself, whatever the filter shows (D143q). Any
+/// other tap opens the photo viewer (CLI-09) on that photo, paging through the ones shown; a long press
 /// changes its kind. Photos stay private unless she shared one. D128: "First and last photo" compares the two ends at
 /// one tap, and with a single photo a notice says what comparing needs (the camera repeats this photo's framing at the
 /// next visit).
@@ -29,7 +30,7 @@ struct ClientPhotosSection: View {
     var body: some View {
         let groups = PhotoGroup.groups(from: timeline, kind: kind)
         VStack(alignment: .leading, spacing: Spacing.md) {
-            if timeline.visits.allSatisfy({ $0.photos.isEmpty }) && timeline.unlinkedPhotos.isEmpty {
+            if timeline.photos.isEmpty {
                 EmptyState(icon: .camera, title: "clientRecord.photos.empty.title",
                            message: "clientRecord.photos.empty.message")
                     .accessibilityIdentifier("clientRecord.photos.empty")
@@ -92,24 +93,20 @@ struct ClientPhotosSection: View {
                         .foregroundStyle(Palette.ink2)
                         .fixedSize(horizontal: false, vertical: true)
                 }
-            } else if allPhotos.count >= 2 {
-                Button { isComparing = true } label: {
-                    Label { Text("clientRecord.photos.compare") } icon: { Image(icon: .compare) }
-                }
-                .buttonStyle(.belloSecondary)
-                .fixedSize(horizontal: true, vertical: false)
-                .frame(maxWidth: .infinity, alignment: .trailing)
-                .accessibilityIdentifier("clientRecord.photos.compare")
+            } else if timeline.photos.count >= 2 {
+                ClientPhotosCompareBar(
+                    latestPost: PhotoPostRequestRules.latest(in: timeline),
+                    describe: { words(for: $0).resolved(in: locale) },
+                    onCompare: { isComparing = true }, onCreatePost: actions.createPost
+                )
             }
         }
     }
 
-    private var allPhotos: [Photo] { timeline.visits.flatMap(\.photos) + timeline.unlinkedPhotos }
-
     /// "First and last photo · Aug 20 → Nov 12, 84 days" with Compare; with one photo, what comparing needs.
     @ViewBuilder
     private var firstAndLast: some View {
-        if let pair = PhotoComparisonRules.firstAndLast(allPhotos) {
+        if let pair = PhotoComparisonRules.firstAndLast(timeline.photos) {
             let days = PhotoComparisonRules.days(from: pair.first, to: pair.last,
                                                  calendar: formatters.calendar)
             let (from, to) = (formatters.shortDate(pair.first.takenAt), formatters.shortDate(pair.last.takenAt))
@@ -135,7 +132,7 @@ struct ClientPhotosSection: View {
             .belloCard(cornerRadius: Radius.tile)
             .accessibilityElement(children: .contain)
             .accessibilityIdentifier("clientRecord.photos.firstLast")
-        } else if allPhotos.count == 1 {
+        } else if timeline.photos.count == 1 {
             VStack(alignment: .leading, spacing: Spacing.xs) {
                 Text("clientRecord.photos.needTwo.title")
                     .font(Typography.bodyStrong)
@@ -208,11 +205,14 @@ struct ClientPhotosSection: View {
         )
     }
 
-    private func label(_ photo: Photo) -> Text {
-        Text(LocalizedStringResource(
+    private func label(_ photo: Photo) -> Text { Text(words(for: photo).localized(in: locale)) }
+
+    /// "Before, Aug 12, 2026".
+    private func words(for photo: Photo) -> LocalizedStringResource {
+        LocalizedStringResource(
             "clientRecord.photos.tileLabel",
             defaultValue: "\(photo.kind.title.resolved(in: locale)), \(formatters.shortDate(photo.takenAt))"
-        ).localized(in: locale))
+        )
     }
 
     // MARK: - Actions

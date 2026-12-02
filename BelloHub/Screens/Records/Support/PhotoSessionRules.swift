@@ -44,6 +44,13 @@ enum PhotoSessionRules {
         return (0..<count).map { Int((Double($0 * (total - 1)) / Double(count - 1)).rounded()) }
     }
 
+    /// Two visits with the same key are of the same service, however she typed its name.
+    static func serviceKey(_ record: TreatmentRecord) -> String {
+        record.serviceName
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+            .folding(options: [.caseInsensitive, .diacriticInsensitive], locale: Locale(identifier: "en_US_POSIX"))
+    }
+
     // MARK: - Private
 
     private static func make(_ members: [VisitSummary], plan: SessionPlan?) -> PhotoSessionSeries? {
@@ -101,8 +108,6 @@ enum PhotoSessionRules {
         if let plan = plan(of: visit, in: plansByID, planByAppointment: planByAppointment) {
             return plan.id.uuidString
         }
-        return visit.record.serviceName
-            .trimmingCharacters(in: .whitespacesAndNewlines)
-            .folding(options: [.caseInsensitive, .diacriticInsensitive], locale: Locale(identifier: "en_US_POSIX"))
+        return serviceKey(visit.record)
     }
 }

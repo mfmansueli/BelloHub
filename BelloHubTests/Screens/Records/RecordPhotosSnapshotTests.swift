@@ -36,6 +36,24 @@ struct RecordPhotosSnapshotTests {
         )
     }
 
+    @Test("Compare and Create post keep their words whole, side by side or one under the other (D143q)")
+    func compareBar() async {
+        let pair = PhotoPostRequest(
+            clientID: clientID, procedure: "", photos: [photo(.before, daysAgo: 20), photo(.after)]
+        )
+        await ComponentSnapshot("ClientPhotosCompareBar")
+            .state("with a pair") { context in
+                ClientPhotosCompareBar(
+                    latestPost: pair, describe: { context.formatters.shortDate($0.takenAt) }, onCompare: {},
+                    onCreatePost: { _ in }
+                )
+            }
+            .state("Compare alone") { _ in
+                ClientPhotosCompareBar(latestPost: nil, describe: { _ in "" }, onCompare: {}, onCreatePost: { _ in })
+            }
+            .sweep()
+    }
+
     @Test("Every kind fits over the narrowest tile, whole")
     func badge() async {
         await ComponentSnapshot("PhotoKindBadge")

@@ -149,17 +149,17 @@ final class PhotoPostUITests: XCTestCase {
         let app = launch(photos: 2)
         let preview = app.element("photoPost.preview.1")
         XCTAssertTrue(preview.waitToExist(timeout: 10))
-        XCTAssertEqual(app.daysSpoken(by: preview), 2, "the day of each photo: \(preview.value ?? "")")
+        XCTAssertEqual(preview.spokenYears, 2, "the day of each photo: \(preview.value ?? "")")
         let dates = app.switches["photoPost.dates"]
         app.scrollAboveBottomBar(dates)
         XCTAssertEqual(dates.value as? String, "1")
         app.flipSwitch("photoPost.dates")
-        XCTAssertTrue(XCUIElement.poll(timeout: 5) { app.daysSpoken(by: preview) == 0 }, "still on the post")
+        XCTAssertTrue(XCUIElement.poll(timeout: 5) { preview.spokenYears == 0 }, "still on the post")
 
         app.tapButton("photoPost.closeButton")
         app.tapButton("photoPost.debug.open")
         XCTAssertTrue(preview.waitToExist(timeout: 20))
-        XCTAssertTrue(XCUIElement.poll(timeout: 5) { app.daysSpoken(by: preview) == 2 }, "on again in the next post")
+        XCTAssertTrue(XCUIElement.poll(timeout: 5) { preview.spokenYears == 2 }, "on again in the next post")
     }
 
     func testShareStaysInReachAtTheLargestSize() {
