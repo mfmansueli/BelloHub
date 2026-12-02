@@ -23,7 +23,7 @@ struct PhotoPostViewModelTests {
 
     private func makeSetup(
         photoCount: Int = 2, saved: Int? = nil, procedure: String = "Deep cleansing facial",
-        faces: [[FaceRegion]] = [[FakeFaceRegionDetector.face]], permission: Bool = false
+        faces: [[FaceRegion]] = [[FakeFaceRegionDetector.face]], permission: Bool = false, sessionNumbers: [Int] = []
     ) async throws -> Setup {
         let world = try await ClientsWorld.make()
         let client = makeClient(name: "Ana Costa")
@@ -42,7 +42,10 @@ struct PhotoPostViewModelTests {
         let detector = FakeFaceRegionDetector(faces)
         let store = FakePostPermissionStore(permission)
         let model = PhotoPostViewModel(
-            request: PhotoPostRequest(clientID: client.id, procedure: procedure, photos: photos),
+            request: PhotoPostRequest(
+                clientID: client.id, procedure: procedure, photos: photos,
+                sessionNumbers: Dictionary(uniqueKeysWithValues: zip(photos.map(\.id), sessionNumbers))
+            ),
             vault: world.vault, name: "Studio Marina",
             tools: PhotoPostTools(faces: detector, renderer: renderer, permission: store), toasts: ToastService()
         )
@@ -109,6 +112,14 @@ struct PhotoPostViewModelTests {
         model.format = .feed
         model.choose(PostTemplate.split)
         #expect(model.format == .feed)
+    }
+
+    @Test("Progress says the request's real session numbers")
+    func sessionNumbers() async throws {
+        let setup = try await makeSetup(photoCount: 4, sessionNumbers: [1, 3, 4, 6])
+        await setup.model.loadAsync()
+        setup.model.choose(PostTemplate.progress)
+        #expect(setup.model.choices.map(\.label) == [.session(1), .session(3), .session(4), .session(6)])
     }
 
     @Test("A carousel shares two pictures, everything else one")

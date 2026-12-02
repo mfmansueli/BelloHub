@@ -29,12 +29,33 @@ struct PostPhotoRulesTests {
         #expect(choices.map(\.photo) == [before, after])
     }
 
-    @Test("Without both kinds the oldest and the newest stand for before and after")
+    @Test("An after older than its before is still the after, and the last of each kind is taken")
+    func datesNeverDecide() {
+        let after = PostFixtures.photo(kind: .after, day: 0)
+        let firstBefore = PostFixtures.photo(kind: .before, day: 1)
+        let lastBefore = PostFixtures.photo(kind: .before, day: 2)
+        let choices = PostPhotoRules.choices(from: [after, firstBefore, lastBefore], template: .sideBySide)
+        #expect(choices == [
+            .init(photo: lastBefore, label: .kind(.before)), .init(photo: after, label: .kind(.after))
+        ])
+    }
+
+    @Test("With one kind missing: the first and the last, each with its own word", arguments: [
+        [PhotoKind.after, .progress], [.before, .before], [.progress, .after], [.before, .progress]
+    ])
+    func oneKindMissing(kinds: [PhotoKind]) {
+        let photos = kinds.enumerated().map { PostFixtures.photo(kind: $1, day: $0) }
+        let choices = PostPhotoRules.choices(from: photos, template: .split)
+        #expect(choices.map(\.photo) == photos)
+        #expect(choices.map(\.label) == kinds.map { .kind($0) })
+    }
+
+    @Test("Without both kinds the first and the last are shown, and neither is called before or after")
     func noKinds() {
         let photos = (0..<3).map { PostFixtures.photo(kind: .progress, day: $0) }
         let choices = PostPhotoRules.choices(from: photos, template: .story)
         #expect(choices.map(\.photo) == [photos[0], photos[2]])
-        #expect(choices.map(\.label) == [.kind(.before), .kind(.after)])
+        #expect(choices.map(\.label) == [.kind(.progress), .kind(.progress)])
     }
 
     @Test("One photo says what it is, and none gives nothing")
@@ -49,6 +70,32 @@ struct PostPhotoRulesTests {
         let photos = (0..<6).map { PostFixtures.photo(kind: .progress, day: $0, recordID: UUID()) }
         let choices = PostPhotoRules.choices(from: photos, template: .progress)
         #expect(choices.map(\.label) == [.session(1), .session(3), .session(4), .session(6)])
+    }
+
+    @Test("Four photos of six sessions carry their real numbers, whatever their place")
+    func realNumbers() {
+        let photos = (0..<4).map { PostFixtures.photo(kind: .progress, day: $0, recordID: UUID()) }
+        let numbers = Dictionary(uniqueKeysWithValues: zip(photos.map(\.id), [1, 3, 4, 6]))
+        let choices = PostPhotoRules.choices(from: photos, template: .progress, sessionNumbers: numbers)
+        #expect(choices.map(\.label) == [.session(1), .session(3), .session(4), .session(6)])
+        // One that could not be opened does not renumber the others.
+        let opened = PostPhotoRules.choices(
+            from: [photos[0], photos[2], photos[3]], template: .progress, sessionNumbers: numbers
+        )
+        #expect(opened.map(\.label) == [.session(1), .session(4), .session(6)])
+        let two = PostPhotoRules.choices(
+            from: [photos[1], photos[3]], template: .progress, sessionNumbers: numbers
+        )
+        #expect(two.map(\.label) == [.session(3), .session(6)], "even with fewer than three visits")
+    }
+
+    @Test("A photo without a number beside numbered ones keeps its kind, never a count that repeats one")
+    func partialNumbers() {
+        let photos = (0..<3).map { PostFixtures.photo(kind: .progress, day: $0, recordID: UUID()) }
+        let choices = PostPhotoRules.choices(
+            from: photos, template: .progress, sessionNumbers: [photos[0].id: 2, photos[2].id: 5]
+        )
+        #expect(choices.map(\.label) == [.session(2), .kind(.progress), .session(5)])
     }
 
     @Test("Several photos of one visit are one session: the first as it began, the others as they ended")

@@ -25,7 +25,7 @@ final class PhotoPostViewModel {
     private(set) var strokes: [BrushStroke] = []
     private(set) var isSearchingFaces = false
 
-    /// The photos that opened, oldest first.
+    /// The photos that opened, in the order of the request.
     private(set) var photos: [Photo] = []
     private var originals: [UUID: CGImage] = [:]
     /// What the preview shows: the photo, or the photo with its areas blurred.
@@ -60,7 +60,9 @@ final class PhotoPostViewModel {
 
     var templates: [PostTemplate] { PostTemplate.available(photoCount: photos.count) }
 
-    var choices: [PostPhotoRules.Choice] { PostPhotoRules.choices(from: photos, template: template) }
+    var choices: [PostPhotoRules.Choice] {
+        PostPhotoRules.choices(from: photos, template: template, sessionNumbers: request.sessionNumbers)
+    }
 
     var pageCount: Int { PostLayout.pageCount(template) }
 

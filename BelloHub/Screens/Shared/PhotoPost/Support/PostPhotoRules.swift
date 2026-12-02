@@ -15,37 +15,35 @@ enum PostPhotoRules {
 
     static let maximumSessions = 4
 
-    /// `photos`: oldest first.
-    static func choices(from photos: [Photo], template: PostTemplate) -> [Choice] {
+    /// `photos`: in the order the post tells them, never sorted again. `sessionNumbers`: the real session of each.
+    static func choices(
+        from photos: [Photo], template: PostTemplate, sessionNumbers: [UUID: Int] = [:]
+    ) -> [Choice] {
         guard let first = photos.first, let last = photos.last else { return [] }
         // One photo is whatever she took it as: "before" needs an "after" beside it.
         guard photos.count > 1 else { return [Choice(photo: first, label: .kind(first.kind))] }
-        guard template == .progress else {
-            return [
-                Choice(photo: beforePhoto(photos) ?? first, label: .kind(.before)),
-                Choice(photo: afterPhoto(photos) ?? last, label: .kind(.after))
-            ]
-        }
-        return progress(photos)
+        return template == .progress ? progress(photos, sessionNumbers) : pair(photos, first, last)
     }
 
     // MARK: - Private
 
-    /// The oldest "before", unless every "after" is older than it (photos filed by hand).
-    private static func beforePhoto(_ photos: [Photo]) -> Photo? {
-        guard let before = photos.firstIndex(where: { $0.kind == .before }),
-              let after = photos.lastIndex(where: { $0.kind == .after }), before < after else { return nil }
-        return photos[before]
+    /// The kinds she chose, whatever their dates. With one of them missing, the first and the last photo, each with the
+    /// word of its own kind: the post never says something she did not choose.
+    private static func pair(_ photos: [Photo], _ first: Photo, _ last: Photo) -> [Choice] {
+        let chosen: [Photo]
+        if let before = photos.last(where: { $0.kind == .before }),
+           let after = photos.last(where: { $0.kind == .after }) {
+            chosen = [before, after]
+        } else {
+            chosen = [first, last]
+        }
+        return chosen.map { Choice(photo: $0, label: .kind($0.kind)) }
     }
 
-    private static func afterPhoto(_ photos: [Photo]) -> Photo? {
-        guard beforePhoto(photos) != nil else { return nil }
-        return photos.last { $0.kind == .after }
-    }
-
-    /// One photo per visit when there are enough visits, numbered by the visit. Photos of one or two visits are moments
-    /// and not sessions, and a post must not claim sessions that did not happen: they keep their own kind as the word.
-    private static func progress(_ photos: [Photo]) -> [Choice] {
+    /// One photo per visit when there are enough visits. A photo carries its real session number, never its place in
+    /// the post. Without numbers, visits are counted; photos of one or two visits are moments and not sessions, and a
+    /// post must not claim sessions that did not happen: they keep their own kind as the word.
+    private static func progress(_ photos: [Photo], _ numbers: [UUID: Int]) -> [Choice] {
         var visits: [[Photo]] = []
         for photo in photos {
             if let record = photo.recordID, let index = visits.firstIndex(where: { $0[0].recordID == record }) {
@@ -54,12 +52,16 @@ enum PostPhotoRules {
                 visits.append([photo])
             }
         }
-        guard visits.count > 2 else {
-            return spread(photos).map { Choice(photo: $0.element, label: .kind($0.element.kind)) }
-        }
+        let areSessions = visits.count > 2
         // The first visit by how it began, the others by how they ended.
-        let sessions = visits.enumerated().compactMap { index, visit in index == 0 ? visit.first : visit.last }
-        return spread(sessions).map { Choice(photo: $0.element, label: .session($0.offset + 1)) }
+        let shown = areSessions
+            ? visits.enumerated().compactMap { index, visit in index == 0 ? visit.first : visit.last } : photos
+        return spread(shown).map { offset, photo in
+            if let number = numbers[photo.id] { return Choice(photo: photo, label: .session(number)) }
+            // A count beside real numbers could repeat one of them.
+            let isCounted = areSessions && numbers.isEmpty
+            return Choice(photo: photo, label: isCounted ? .session(offset + 1) : .kind(photo.kind))
+        }
     }
 
     /// At most four, the first and the last always, the others evenly between.

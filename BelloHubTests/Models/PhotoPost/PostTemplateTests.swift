@@ -20,8 +20,8 @@ struct PostTemplateTests {
     @Test("Every format is 1080 pixels wide, in its ratio")
     func formats() {
         for format in PostFormat.allCases { #expect(format.size.width == 1080) }
-        #expect(PostFormat.feed.size.height * 4 == 1080 * 5)
-        #expect(PostFormat.story.size.height * 9 == 1080 * 16)
+        #expect(PostFormat.feed.size.height == 1350)
+        #expect(PostFormat.story.size.height == 1920)
         #expect(PostFormat.square.size.height == 1080)
     }
 }

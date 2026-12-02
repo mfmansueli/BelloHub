@@ -6,8 +6,9 @@
 import Foundation
 
 /// What "Create post" opens the post editor with (D143j): photos of one client in the order the post tells them (a
-/// before and its after, or up to four sessions, oldest first), and the procedure they show. Only ids and metadata: the editor decrypts the bytes in
-/// memory, and the finished picture leaves the iPhone only through the share sheet she opens.
+/// before and its after, or up to four sessions, oldest first), and the procedure they show. Only ids and metadata: the
+/// editor decrypts the bytes in memory, and the finished picture leaves the iPhone only through the share sheet she
+/// opens.
 struct PhotoPostRequest: Identifiable, Hashable, Sendable {
     let id: UUID
     let clientID: UUID

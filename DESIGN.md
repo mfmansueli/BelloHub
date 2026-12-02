@@ -2135,8 +2135,11 @@ size, so nothing is cut. The editor follows light and dark; the post never does.
 - **Templates** (`PostTemplate`): Side by side, Split, Carousel (two pictures), Progress (up to four sessions, offered
   from three photos), Dark, Story. Story brings the 9:16 format with it and gives hers back when she leaves it. One photo
   offers Side by side, Dark and Story, and carries its own kind as its word.
-- **Progress** numbers sessions by visit ("Session 1"). Photos of fewer than three visits keep their kind as the word: a
-  post never claims sessions that did not happen.
+- **Before and After** are the kinds she chose, never the dates. With one of them missing, the first and the last photo
+  stand side by side, each with the word of its own kind.
+- **Progress** says each photo's real session number (`PhotoPostRequest.sessionNumbers`: "Session 1, 3, 4, 6"). Without
+  numbers it counts visits; photos of fewer than three visits keep their kind as the word: a post never claims sessions
+  that did not happen.
 - **Hide face** (`FaceHiding`): None, Eyes, Face, Brush. Vision searches on the iPhone; while it does a level-1 line says
   so, and when a photo has no face another says which brush to use. With Brush the post grows, a finger draws on it,
   Undo and Clear sit under it, and the page does not scroll under the finger.

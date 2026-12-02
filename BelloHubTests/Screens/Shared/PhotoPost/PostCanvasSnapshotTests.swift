@@ -19,7 +19,7 @@ struct PostCanvasSnapshotTests {
     private static let cells: [SnapshotConfiguration] = localizations.flatMap { localization in
         [DynamicTypeSize.large, .accessibility3].flatMap { size in
             [SnapshotConfiguration.Theme.light, .dark].map { theme in
-                SnapshotConfiguration(localization: localization, theme: theme, typeSize: size, screenWidth: 402)
+                SnapshotConfiguration(localization: localization, theme: theme, typeSize: size, screenWidth: PostFormat.feed.size.width)
             }
         }
     }
@@ -35,7 +35,7 @@ struct PostCanvasSnapshotTests {
         var component = ComponentSnapshot("PostCanvas-\(format.rawValue)")
         for template in PostTemplate.allCases {
             for page in 0..<PostLayout.pageCount(template) {
-                component = component.state("\(template.rawValue) \(page + 1)") { context in
+                component = component.state("\(template.rawValue) \(page + 1)", inset: 0) { context in
                     Self.post(template, format: format, page: page, image: image, context: context)
                 }
             }
@@ -62,11 +62,8 @@ struct PostCanvasSnapshotTests {
             },
             number: index + 1, count: PostLayout.pageCount(template), locale: context.locale
         )
-        let scale: CGFloat = 0.3
+        // At its real size: the check measures a scaled text as if it were not scaled.
         return PostCanvasView(page: page)
-            .scaleEffect(scale, anchor: .topLeading)
-            .frame(width: format.size.width * scale, height: format.size.height * scale, alignment: .topLeading)
             .environment(\.layoutDirection, .leftToRight)
-            .frame(maxWidth: .infinity)
     }
 }

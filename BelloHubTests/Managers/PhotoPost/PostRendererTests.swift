@@ -93,8 +93,21 @@ struct PostRendererTests {
         await #expect(throws: PhotoProcessingError.unreadable) { try await renderer.photo(from: Data([1, 2, 3])) }
     }
 
+    private var isSimulator: Bool {
+        #if targetEnvironment(simulator)
+        true
+        #else
+        false
+        #endif
+    }
+
     @Test("The search for faces answers on a picture without one")
     func noFace() async throws {
-        #expect(try await FaceRegionDetector().faces(in: PostFixtures.image()).isEmpty)
+        // Some simulators have no inference for Vision ("Could not create inference context"): known, only there.
+        await withKnownIssue("Vision cannot run on this simulator", isIntermittent: true) {
+            #expect(try await FaceRegionDetector().faces(in: PostFixtures.image()).isEmpty)
+        } when: {
+            isSimulator
+        }
     }
 }
