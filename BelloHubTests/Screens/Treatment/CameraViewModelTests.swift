@@ -94,6 +94,7 @@ struct CameraViewModelTests {
     @Test("Another kind gives automatic light back, and After takes the Before's again")
     func kindUnlocks() async throws {
         let rig = try await makeRig()
+        rig.model.toggleFlash()
         await rig.model.take()
         #expect(await rig.model.save())
 
@@ -101,6 +102,7 @@ struct CameraViewModelTests {
         #expect(after.model.matchesBefore)
         await after.model.choose(.progress)
         #expect(after.camera.locked == nil && !after.model.matchesBefore)
+        #expect(!after.model.isFlashOn && !after.camera.flashOn, "the Before's flash went with its light")
         await after.model.choose(.after)
         #expect(after.camera.locked != nil && after.model.matchesBefore)
     }
