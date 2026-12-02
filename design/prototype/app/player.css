@@ -39,6 +39,7 @@ div.pl h1{font-size:25px;margin:0 0 4px}
 .pl-phone{position:relative;width:calc(402px*var(--s));height:calc(874px*var(--s));border-radius:calc(56px*var(--s));overflow:hidden;background:var(--card);box-shadow:0 0 0 calc(9px*var(--s)) #060606,0 22px 44px -20px rgba(0,0,0,.4);flex:none}
 .pl-layer{position:absolute;inset:0;overflow:hidden auto;background:var(--card);scrollbar-width:none;overscroll-behavior:contain}
 .pl-layer::-webkit-scrollbar{display:none}
+.pl-layer>.phn{position:absolute;left:0;top:0}                /* drawn at 402 points and scaled: only what is seen counts */
 .pl-layer img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
 .pl-pic{position:relative}
 .pl-hot{position:absolute;border:0;padding:0;background:none;border-radius:10px;cursor:pointer}

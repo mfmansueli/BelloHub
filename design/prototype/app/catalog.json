@@ -1,6 +1,13 @@
 {
   "title": "Bello Hub: protótipo padrão",
   "links": {
+    "clientProfile.knowledgeEditButton": "FC-05",
+    "consent.scanButton": "FC-37",
+    "availability.addDayOffButton": "MA-34",
+    "account.previewSetupButton": "EN-05",
+    "export.startOverButton": "EN-32",
+    "treatmentFlow.register.cancelButton": "RA-05",
+    "treatmentFlow.discardButton": "RA-06",
     "newAppointment.recent.*": {"does":"O cliente fica escolhido."},
     "newAppointment.client.*": "AD-06",
     "newAppointment.slot.*": {"does":"O horário fica escolhido."},

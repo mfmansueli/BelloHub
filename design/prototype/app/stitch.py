@@ -123,7 +123,7 @@ class Long:
     def find_bottom(self):
         """The last row that moves: under the scroll bar the content goes on to the edge of the bar at the bottom."""
         low, end = self.frame[1] + self.frame[3], self.screen[3]
-        if self.tabs and low > 760:
+        if self.tabs and low > 760 or low > 760 and not self.pinned():
             return end
         last = low
         for a, b in zip(self.pictures, self.pictures[1:]):
@@ -132,6 +132,17 @@ class Long:
                     last = y + 1
                     break
         return end if last > end - 16 else max(last, min(low + 8, end))
+
+    def pinned(self):
+        """Is something that does not scroll at the bottom of the screen: a button, a text?"""
+        place = owner(self.base_tree, self.frame)[0]
+        depth, inside = self.base_tree[place]['d'] if place is not None else 0, False
+        for i, node in enumerate(self.base_tree):
+            inside = place is not None and i > place and (inside or i == place + 1) and node['d'] > depth
+            x, y, w, h = node['f']
+            if not inside and i != place and node['t'] in (*hotspots.KINDS, 48) and w > 0 and 0 < h < 200 and y > 640 and y + h <= self.screen[3] + 1:
+                return True
+        return False
 
     def settle(self, i, guess):
         """The exact distance of position i from the one before, in pixels."""
