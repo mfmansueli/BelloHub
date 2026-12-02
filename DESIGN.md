@@ -690,6 +690,7 @@ card. Identifiers `home.pageOffline`, `home.pageOffline.button`.
 | Visit details (pushed, `RecordRoute.visit`; sheets: Use as base, Visit day) | `Screens/Records/Visit/` (`VisitDetailHeader`, `VisitPhotosCard`, `VisitFieldsCard`, `VisitLinksCard`, `ReuseVisitSheet`, `VisitDaySheet`) | `VisitDetailViewModel` (+ corrections, visit day; `RecordCurrentValues`, `VisitReuse`, `RecordTrailBuilder` pure) | `visitDetail.*`, `reuseVisit.*`, `visitDay.*` |
 | Organize photos (sheet, `RecordSheet.organizePhotos`) | `Screens/Records/Organize/` | `OrganizePhotosViewModel` | `organizePhotos.*` |
 | Compare photos (sheet) | `Screens/Records/Components/PhotoCompareSheet` | none | `photoCompare.*` |
+| Post editor (`fullScreenCover`, `PhotoPostView(request:)`, POST-1, D143j-l) | `Screens/Shared/PhotoPost/` (`PhotoPostPreview`, `PostTemplateStrip`, `PhotoPostBrushBar`, `PhotoPostShareBar`; the picture itself in `Canvas/`) | `PhotoPostViewModel` (pure: `PostLayout`, `PostPhotoRules`, `PostPhotoPlacement`, `FaceHidingRules`) | `photoPost`, `photoPost.<loading, error, retryButton, empty, partial>`, `photoPost.preview.<n>`, `photoPost.templates`, `photoPost.template.<id>`, `photoPost.format`, `photoPost.hide[.searching, .notFound, .someNotFound]`, `photoPost.brush.<hint, undo, clear>`, `photoPost.mark`, `photoPost.permission`, `photoPost.shareButton`, `photoPost.closeButton` |
 | Respostas salvas (More, Clients; D130) | `Screens/Personalization/PersonalizationView` → `SavedAnswersContentView` (index) and `SavedAnswerListView` (one list), `SavedAnswerEditSheet` | `SavedAnswersViewModel` (`SavedAnswerGroups`, `AnswerUsage`, `FieldAnswerRules` pure) | `savedAnswers.*`, `personalization.option.<name>`, `personalization.archiveAction.<name>`, `personalization.deleteAction.<name>`, `personalization.restore.<name>`, `personalization.addButton`, `personalization.renameField`, `personalization.renameSaveButton` |
 | Add option (sheet from "+ Add") | `Screens/Shared/Options/OptionAddSheet`, `AddOptionChip` | none (`OptionNameRules` pure) | `optionAdd.*` |
 | 4.2 NewClient (sheet) | `Clients/Form/NewClientView` | `ClientFormViewModel` | `clientForm.*` (inline "already saved" notice, D42 counter) |
@@ -2132,6 +2133,38 @@ One screen, native skeleton, the brand on top. From top to bottom:
   "Link cancelled".
 - **Client page** (`web/src/routes/form/`, Cl-10 in `docs/flows/client-web.md`): intro, one question per step,
   review with Change, Send with the shared busy `Button`, done page; never a result.
+
+### Post editor (POST-1, D143j-l, 2026-12-02, `design/prototype/camera-2026-12`)
+
+A full-screen cover with the close button and the title "Post". From top to bottom: the post, the templates, the format,
+Hide face, the Bello Hub mark switch, the permission box. Share is pinned at the foot. The page scrolls at every text
+size, so nothing is cut. The editor follows light and dark; the post never does.
+
+- **The post** is one view, `PostCanvasView`, drawn at its real size (1080 px wide). The preview scales it down and the
+  shared JPEG is the same view, so she publishes what she sees. Frames come from `PostLayout`; right to left mirrors
+  them all, so "before" stays where reading starts, and the mark goes to the end of the reading direction.
+- **Tokens of their own**: `PostPalette` (paper `F4F1EC` / `121212`, the same with every accessibility setting),
+  `PostTypography` (Fraunces and DM Sans at fixed pixel sizes: no Dynamic Type, no Bold Text) and `PostMetrics`.
+- **Names are never cut or split**: `PostTextFit` measures the procedure's name and hers and takes the largest size at
+  which every word is whole and the lines fit.
+- **Templates** (`PostTemplate`): Side by side, Split, Carousel (two pictures), Progress (up to four sessions, offered
+  from three photos), Dark, Story. Story brings the 9:16 format with it and gives hers back when she leaves it. One photo
+  offers Side by side, Dark and Story, and carries its own kind as its word.
+- **Before and After** are the kinds she chose, never the dates. With one of them missing, the first and the last photo
+  stand side by side, each with the word of its own kind.
+- **Progress** says each photo's real session number (`PhotoPostRequest.sessionNumbers`: "Session 1, 3, 4, 6"). Without
+  numbers it counts visits; photos of fewer than three visits keep their kind as the word: a post never claims sessions
+  that did not happen.
+- **Hide face** (`FaceHiding`): None, Eyes, Face, Brush. Vision searches on the iPhone; while it does a level-1 line says
+  so, and when a photo has no face another says which brush to use. With Brush the post grows, a finger draws on it,
+  Undo and Clear sit under it, and the page does not scroll under the finger.
+- **`TickBoxRow`** (`DesignSystem/Components`): the square box with its sentence; VoiceOver meets a switch. Ticked once
+  and remembered (`DefaultsKey.photoPostPermission`, gone with the account). It never blocks Share.
+- **Share** (`PostShareSheet`, the system sheet without Save Image: a client's photo never goes to the camera roll)
+  draws each picture only when the place she chose asks for it, from the photos and not from the preview, so a
+  stroke just drawn or a search still running is always in the picture. In memory, a JPEG with no metadata.
+- **States**: skeletons; "No photos to post"; "The photos couldn't be opened." with Try again; a level-1 line when only
+  some opened; a toast when the picture could not be made.
 
 ## Empty, loading and error states
 

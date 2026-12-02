@@ -20,6 +20,8 @@ enum Icon: String, CaseIterable {
     case radio = "circle"
     /// An empty square choice (any answers of several), as a client sees it.
     case checkbox = "square"
+    /// The same box, ticked (`TickBoxRow`).
+    case checkboxChecked = "checkmark.square.fill"
     case check = "checkmark"
     case forward = "chevron.forward"
     /// The arrow of a before → after change; mirrors in right-to-left.

@@ -42,6 +42,8 @@ enum DefaultsKey {
     /// When a plan purchase came back pending (Ask to Buy, the bank's check), so Plan keeps saying so after a relaunch
     /// (`SubscriptionService`, `PendingPurchase`). A date only.
     static let planPendingPurchaseAt = "plan.pendingPurchaseAt"
+    /// She ticked "I have the permission of the person in the photo to publish" (D143l): once, remembered.
+    static let photoPostPermission = "photoPost.permission"
     /// Apple Calendar write-through switched on.
     static let appleCalendarEnabled = "integrations.appleCalendar"
     /// The language of the interface she chose in Language and region (`InterfaceLanguage.storageValue`): `"system"`
@@ -58,7 +60,7 @@ enum DefaultsKey {
         setupCompletedUserID, workspaceOwnerUserID, localDevUser, notificationPrefs, hideNamesOnLockScreen,
         appleCalendarEnabled, aiPreferences, publishingOnlineUserID,
         publishingStoppedUserID, accountDeletionConfirmed, checkInReminders, planPendingPurchaseAt,
-        registrationNudgeDismissals
+        registrationNudgeDismissals, photoPostPermission
     ]
     /// Per-user keys (`<prefix>.<userID>`) that go with the account: the setup in progress and the follow-up queue's
     /// decisions and visit closings (they name clients by id).
