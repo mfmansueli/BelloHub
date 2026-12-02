@@ -1,0 +1,218 @@
+//
+//  PrototypeWalk.swift
+//  BelloHubUITests
+//
+
+import XCTest
+
+/// One launch of the app for `PrototypeShotsUITests`: it taps its way through screens and saves one picture per code
+/// of `design/prototype/app/catalog.json`.
+///
+/// Every step is soft: what it cannot reach is written down in `missed` and the walk goes on. A picture is saved only
+/// when the element that proves the screen is there, so a lost walk never files a wrong screen under a code.
+@MainActor
+final class PrototypeWalk {
+    let app: XCUIApplication
+    private let folder: URL
+    private(set) var missed: [String] = []
+    /// A step failed and no screen has been proved since: `scrolled` would picture whatever is in front.
+    private var isLost = false
+
+    init(app: XCUIApplication, folder: URL) {
+        self.app = app
+        self.folder = folder
+    }
+
+    // MARK: - Pictures
+
+    /// Saves the screen as `<code>.png` once the element `ready` is there.
+    @discardableResult
+    func shot(_ code: String, _ ready: String, timeout: TimeInterval = 10) -> Bool {
+        shot(code, app.element(ready), named: ready, timeout: timeout)
+    }
+
+    /// Saves the screen once an element whose identifier starts with `prefix` is there.
+    @discardableResult
+    func shot(_ code: String, prefix: String, timeout: TimeInterval = 10) -> Bool {
+        shot(code, app.element(withPrefix: prefix), named: "\(prefix)*", timeout: timeout)
+    }
+
+    @discardableResult
+    func shot(_ code: String, _ ready: XCUIElement, named name: String, timeout: TimeInterval = 10) -> Bool {
+        guard ready.waitToExist(timeout: timeout) else {
+            miss("\(code): no \(name)")
+            return false
+        }
+        isLost = false
+        save(code)
+        return true
+    }
+
+    /// Brings `ready` into view (scrolling down to it) and saves the screen.
+    @discardableResult
+    func shot(_ code: String, bringing ready: String) -> Bool {
+        let target = app.element(ready)
+        guard target.waitToExist(timeout: 2) || app.scrollUntilExists(target, limit: 10) else {
+            miss("\(code): no \(ready)")
+            return false
+        }
+        isLost = false
+        if !target.isHittable { app.scrollAboveBottomBar(target) }
+        save(code)
+        return true
+    }
+
+    /// Scrolls the screen in front down and saves it: the lower part of the screen saved just before.
+    func scrolled(_ code: String, times: Int = 1) {
+        guard !isLost else {
+            miss("\(code): the screen above it was not reached")
+            return
+        }
+        for _ in 0..<times { app.swipeUp() }
+        save(code)
+    }
+
+    // MARK: - Steps
+
+    /// Taps the element with this identifier, scrolling to it when it is not on the screen.
+    @discardableResult
+    func tap(_ identifier: String, timeout: TimeInterval = 6) -> Bool {
+        let any = app.element(identifier)
+        guard any.waitToExist(timeout: timeout) || app.scrollUntilExists(any, limit: 8) else {
+            return lose("no \(identifier) to tap")
+        }
+        let button = app.buttons[identifier].firstMatch
+        return tap(button.exists ? button : any, named: identifier)
+    }
+
+    /// Taps the first element whose identifier starts with `prefix`.
+    @discardableResult
+    func tap(prefix: String, timeout: TimeInterval = 8) -> Bool {
+        let element = app.element(withPrefix: prefix)
+        guard element.waitToExist(timeout: timeout) || app.scrollUntilExists(element, limit: 8) else {
+            return lose("no \(prefix)* to tap")
+        }
+        return tap(element, named: "\(prefix)*")
+    }
+
+    /// Taps only what can be tapped: a tap on an element off the screen makes XCUITest scroll to it, and when that
+    /// fails the whole test stops (the tour's first run).
+    @discardableResult
+    func tap(_ element: XCUIElement, named name: String) -> Bool {
+        guard element.waitToExist(timeout: 2) else { return lose("no \(name) to tap") }
+        app.dismissKeyboard()
+        if !element.isHittable { app.scrollAboveBottomBar(element) }
+        _ = element.waitToBeEnabled(timeout: 5)
+        if element.isHittable {
+            element.tap()
+            return true
+        }
+        let frame = element.frame
+        guard !frame.isEmpty, app.windows.firstMatch.frame.contains(CGPoint(x: frame.midX, y: frame.midY)) else {
+            return lose("\(name) is not on the screen")
+        }
+        element.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+        return true
+    }
+
+    /// Types into a text field or text view.
+    @discardableResult
+    func type(_ text: String, _ identifier: String) -> Bool {
+        let field = app.descendants(matching: .any).matching(NSPredicate(
+            format: "identifier == %@ AND (elementType == %d OR elementType == %d)", identifier,
+            XCUIElement.ElementType.textField.rawValue, XCUIElement.ElementType.textView.rawValue
+        )).firstMatch
+        guard field.waitToExist(timeout: 5) || app.scrollUntilExists(field, limit: 6) else {
+            return lose("no field \(identifier)")
+        }
+        if !field.isHittable { app.scrollAboveBottomBar(field) }
+        guard field.isHittable else { return lose("field \(identifier) is not on the screen") }
+        field.tap()
+        field.typeText(text)
+        return true
+    }
+
+    /// Picks a segment of a segmented choice by its position.
+    @discardableResult
+    func segment(_ identifier: String, _ index: Int) -> Bool {
+        guard app.segmentedChoiceForm(identifier) != nil else { return lose("no choice \(identifier)") }
+        app.chooseSegment(identifier, index: index)
+        return true
+    }
+
+    /// Opens a menu and taps one of its items, by identifier or by its Portuguese label.
+    @discardableResult
+    func menu(_ identifier: String, _ label: String, from trigger: String) -> Bool {
+        guard tap(trigger) else { return false }
+        let item = app.menuItem(identifier, englishLabel: label)
+        guard item.waitToBeHittable(timeout: 5) else { return lose("no menu item \(identifier)") }
+        item.tap()
+        return true
+    }
+
+    /// Opens one of the tabs: Início, Clientes, Agenda, Alertas, Mais.
+    @discardableResult
+    func tab(_ position: Int) -> Bool {
+        let tab = app.tab(position)
+        guard tab.waitToExist(timeout: 15) else { return lose("no tab \(position)") }
+        tab.tap()
+        return true
+    }
+
+    /// Opens a row of the Mais tab.
+    @discardableResult
+    func settings(_ row: String) -> Bool {
+        tab(4) && tap(row)
+    }
+
+    func back() {
+        let back = app.navigationBars.buttons.element(boundBy: 0)
+        guard back.waitToBeHittable(timeout: 5) else {
+            miss("no back button")
+            return
+        }
+        back.tap()
+    }
+
+    /// Closes a menu or a question by tapping beside it.
+    func tapAway(dy: CGFloat = 0.06) {
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: dy)).tap()
+    }
+
+    func swipeDown(_ times: Int = 2) {
+        for _ in 0..<times { app.swipeDown() }
+    }
+
+    @discardableResult
+    func waits(_ identifier: String, timeout: TimeInterval = 10) -> Bool {
+        app.element(identifier).waitToExist(timeout: timeout) || lose("no \(identifier)")
+    }
+
+    func miss(_ what: String) {
+        missed.append(what)
+    }
+
+    // MARK: - Private
+
+    private func lose(_ what: String) -> Bool {
+        isLost = true
+        miss(what)
+        return false
+    }
+
+    /// The picture is taken once two in a row are the same, so a sheet still rising is never caught. A screen that
+    /// always moves (listening) is taken after three seconds.
+    private func save(_ code: String) {
+        var last = app.screenshot().pngRepresentation
+        _ = XCUIElement.poll(timeout: 3) {
+            let now = app.screenshot().pngRepresentation
+            defer { last = now }
+            return now == last
+        }
+        do {
+            try XCUIScreen.main.screenshot().pngRepresentation.write(to: folder.appendingPathComponent("\(code).png"))
+        } catch {
+            miss("\(code): \(error.localizedDescription)")
+        }
+    }
+}

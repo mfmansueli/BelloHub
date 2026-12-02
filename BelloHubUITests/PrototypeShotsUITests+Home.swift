@@ -1,0 +1,79 @@
+//
+//  PrototypeShotsUITests+Home.swift
+//  BelloHubUITests
+//
+
+import XCTest
+
+/// IN: Home, its notices, quick access and Para contatar.
+extension PrototypeShotsUITests {
+    func walkHome() {
+        walk(Self.home) { screen in
+            screen.shot("IN-01", "home.next")
+            screen.scrolled("IN-02")
+            screen.swipeDown()
+            screen.tap("home.quick.registerVisit")
+            screen.shot("IN-05", "clientPicker.list")
+        }
+        walk(Self.more) { screen in
+            screen.shot("IN-03", "home.empty")
+        }
+        walk(Self.home) { screen in
+            screen.tap("home.avatarButton")
+            screen.shot("IN-04", "home.quickAccess.services")
+        }
+    }
+
+    func walkHomeNotices() {
+        walk(Self.home + ["-uiOnline", "fake"]) { screen in
+            screen.shot("IN-06", "home.pageOffline")
+        }
+        walk(Self.home + ["-uiPlan", "none", "-uiRegisteredClients", "8"]) { screen in
+            screen.shot("IN-07", "home.registrationCard")
+        }
+        walk(Self.more + [
+            "-uiInbox", "newClientHeld", "-uiRegisteredClients", "10", "-uiPlan", "none"
+        ]) { screen in
+            screen.shot("IN-08", "home.heldClientsCard", timeout: 20)
+        }
+        walk(Self.home + ["-uiVisitToClose"]) { screen in
+            screen.shot("IN-09", prefix: "toClose.visit.")
+        }
+        walk(Self.more + ["-uiTimeZoneNotice", "-uiTab", "home"], environment: ["TZ": "Europe/Rome"]) { screen in
+            screen.shot("IN-10", "home.timeZoneNotice", timeout: 15)
+        }
+        walk(Self.home + ["-uiSync", "full"]) { screen in
+            screen.shot("IN-11", "home.next")
+            screen.tap("home.avatarButton")
+            screen.shot("IN-12", "home.quickAccess.iCloudFull")
+        }
+        walk(Self.home + ["-uiInbox", "fixtures"]) { screen in
+            screen.shot("IN-13", "home.today.requests", timeout: 20)
+        }
+    }
+
+    func walkFollowUps() {
+        walk(Self.home) { screen in
+            screen.tap("home.today.reminders")
+            screen.shot("IN-14", "followUps.screen")
+            screen.tap(prefix: "followUps.action.reminder:")
+            screen.shot("IN-17", "messageClient.form")
+            screen.tap("messageClient.replyRow")
+            screen.shot("IN-18", "messageClient.reply.newButton")
+            screen.tap("messageClient.reply.newButton")
+            screen.shot("IN-19", "quickReplyEditor.nameField")
+        }
+        walk(Self.home) { screen in
+            screen.tap("home.reachOut.open")
+            screen.waits("followUps.screen")
+            screen.tap("followUps.filter.birthdays")
+            screen.shot("IN-15", prefix: "followUps.reason.birthday:")
+        }
+        walk(Self.home) { screen in
+            screen.tap("home.reachOut.open")
+            screen.waits("followUps.screen")
+            screen.tap(prefix: "followUps.menu.")
+            screen.shot("IN-16", prefix: "followUps.later.")
+        }
+    }
+}

@@ -1,0 +1,82 @@
+//
+//  PrototypeShotsUITests+Visit.swift
+//  BelloHubUITests
+//
+
+import XCTest
+
+/// RA: Registrar atendimento, from the empty form to the saved step.
+extension PrototypeShotsUITests {
+    func walkVisitForm() {
+        walkVisit { screen in
+            screen.shot("RA-01", "treatmentFlow.form")
+            screen.tap("treatmentFlow.form.saveButton")
+            screen.shot("RA-04", "treatmentFlow.form.emptyError")
+        }
+        walkVisit { screen in
+            screen.app.typeNotes("Pele um pouco sensível nas bochechas.")
+            screen.shot("RA-02", bringing: "treatmentFlow.next.weeks.6")
+            screen.scrolled("RA-03", times: 2)
+            screen.tap("treatmentFlow.register.cancelButton")
+            screen.shot("RA-05", "treatmentFlow.stayButton")
+            screen.tap("treatmentFlow.discardButton")
+            screen.shot("RA-06", "removalDialog.delete")
+        }
+        walkVisit { screen in
+            screen.tap("visitForm.client")
+            screen.shot("RA-07", "clientProfile.overview")
+            screen.tap("visitForm.client.close")
+            screen.tap("visitForm.servicePicker")
+            screen.shot("RA-08", prefix: "visitForm.service.")
+        }
+        walkVisit { screen in
+            let add = screen.app.buttons.matching(NSPredicate(format: "identifier ENDSWITH '.addOption'")).firstMatch
+            guard screen.app.scrollUntilExists(add, limit: 8) else { return screen.miss("RA-09: no new option") }
+            screen.tap(add, named: "new option")
+            screen.shot("RA-09", "optionAdd.field")
+        }
+    }
+
+    func walkVisitSaved() {
+        walkVisit { screen in
+            screen.app.takeScriptedVisitPhoto()
+            screen.app.takeScriptedVisitPhoto()
+            screen.app.typeNotes("Pele calma.")
+            screen.tap("treatmentFlow.form.saveButton")
+            screen.shot("RA-10", "treatmentFlow.saved", timeout: 15)
+            screen.scrolled("RA-11", times: 2)
+        }
+    }
+
+    func walkVisitReaction() {
+        walkVisit { screen in
+            screen.app.typeNotes("Vermelhidão na bochecha esquerda.")
+            screen.tap("treatmentFlow.form.result.reaction")
+            screen.shot("RA-12", "treatmentFlow.form.result.reaction")
+            screen.tap("treatmentFlow.form.saveButton")
+            screen.shot("RA-13", "treatmentFlow.saved.logReaction", timeout: 15)
+        }
+    }
+
+    func walkVisitVoice() {
+        walkVisit(["-uiVoice", "scripted"]) { screen in
+            screen.tap("treatmentFlow.register.voiceButton")
+            screen.shot("RA-14", "treatmentFlow.listening")
+            screen.tap("treatmentFlow.listening.finishButton")
+            screen.shot("RA-15", "treatmentFlow.review", timeout: 20)
+            screen.scrolled("RA-16")
+        }
+    }
+
+    func walkVisitFromRecord() {
+        walkProfile { screen in
+            screen.tap("clientRecord.visit.C0FFEE00-0000-4000-8000-00000000A003")
+            screen.tap("visitDetail.continueButton")
+            screen.shot("RA-17", "treatmentFlow.form", timeout: 15)
+        }
+        walkProfile { screen in
+            screen.tap("clientRecord.pending.fill.C0FFEE00-0000-4000-8000-00000000A004")
+            screen.shot("RA-18", "treatmentFlow.form", timeout: 15)
+        }
+    }
+}
