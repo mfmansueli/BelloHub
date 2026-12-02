@@ -324,6 +324,7 @@ Next step shown: "Visit logged" with "Finalized" (neutral) and "Editable until 1
 Taps from Home / appointment / client: - / - / -
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
+| Create a before and after post (a visit with both photos; first, last after a reaction) | `PhotoPostView` | yes | ✅ | PHOTOS-1, D143j |
 | Send aftercare and check-in (a visit with a booking) | 3.6 on the Aftercare reply with the service's text and the check-in link | yes | 🔧 VISIT-1 | was a card (WORK-04) |
 | Book return visit ("In 4 weeks · Dec 27") | 3.1 with the service and a rounded date | yes | 🔧 VISIT-1 | d7cbba0 (RT-02) |
 | "Mark the 16:00 appointment as completed" (D135, was "Mark as done" + "Appointment at 16:00") | completes the booking; failure: level 3 card with Try again; success: the toast, the row goes | yes | 🔧 VISIT-1 | the "Appointment marked completed." notice is gone (D125) |

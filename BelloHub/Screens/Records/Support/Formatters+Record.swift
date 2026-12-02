@@ -12,6 +12,21 @@ extension Formatters {
             .year().month(.abbreviated))
     }
 
+    /// "Sep – Nov", "Nov" within one month, with the year when it is not this one: when a treatment's sessions were.
+    func monthSpan(from first: Date, to last: Date, now: Date) -> String {
+        let start = min(first, last)
+        let end = max(first, last)
+        func year(_ date: Date) -> Int { calendar.component(.year, from: date) }
+        let isThisYear = year(start) == year(now) && year(end) == year(now)
+        if calendar.isDate(start, equalTo: end, toGranularity: .month) {
+            let style = Date.FormatStyle(locale: locale, calendar: calendar, timeZone: timeZone).month(.abbreviated)
+            return end.formatted(isThisYear ? style : style.year())
+        }
+        let style = Date.IntervalFormatStyle(locale: locale, calendar: calendar, timeZone: timeZone)
+            .month(.abbreviated)
+        return (start..<end).formatted(isThisYear ? style : style.year())
+    }
+
     /// "3 hr, 20 min" for the time left before a record locks.
     func remaining(_ interval: TimeInterval) -> String {
         let minutes = max(1, Int((interval / 60).rounded(.up)))

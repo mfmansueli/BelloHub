@@ -22,15 +22,16 @@ struct ClientProfileView: View {
     let onAgendaSheet: (AgendaSheet) -> Void
 
     @State var viewModel: ClientProfileViewModel
-    @State private var comparing: ComparedPhotos?
-    @State private var viewingPhotos: PhotoViewerRequest?
+    @State var comparing: ComparedPhotos?
+    @State var viewingPhotos: PhotoViewerRequest?
+    @State var postRequest: PhotoPostRequest?
     @State private var fillingField: ClientFieldRows.Row?
     private let vault: VaultService
     @Environment(ProfileService.self) private var profile
     /// Check-ins and health forms that arrived and she has not looked at ("Para ver"); nil in previews.
     @Environment(MailboxService.self) private var mailbox: MailboxService?
     @Environment(MainNavigation.self) private var navigation: MainNavigation?
-    @Environment(ToastService.self) private var toasts: ToastService?
+    @Environment(ToastService.self) var toasts: ToastService?
     @Environment(\.photoProcessing) private var photoProcessing
     /// Whether she has a booking link, for "Send your booking link"; nil in previews.
     @Environment(BookingSetupService.self) private var bookingSetup: BookingSetupService?
@@ -73,6 +74,7 @@ struct ClientProfileView: View {
                                   load: viewModel.fullPhoto(for:))
             }
             .belloFullScreenCover(item: $viewingPhotos) { request in PhotoViewerView(request: request) }
+            .belloFullScreenCover(item: $postRequest) { request in PhotoPostView(request: request) }
             .belloSheet(item: $fillingField) { row in ClientFieldFillSheet(row: row, onSave: viewModel.saveField) }
             .alert(Text("clientProfile.call.failedTitle"), isPresented: callFailed) {
                 Button(role: .cancel) {} label: { Text("common.close") }
@@ -179,12 +181,8 @@ struct ClientProfileView: View {
             )
         case .photos:
             ClientPhotosSection(
-                timeline: viewModel.timeline, formatters: formatters, now: now,
-                loadThumbnail: viewModel.thumbnail(for:), onOpenVisit: openVisit,
-                onCompare: { comparing = ComparedPhotos(first: $0, second: $1) },
-                onOpenPhoto: { photo, shown in
-                    viewingPhotos = PhotoViewerRequest(clientID: viewModel.clientID, photos: shown, start: photo)
-                }
+                timeline: viewModel.timeline, sessions: viewModel.photoSessions, formatters: formatters, now: now,
+                loadThumbnail: viewModel.thumbnail(for:), actions: photosActions
             )
         case .info:
             ClientInfoSection(
@@ -212,7 +210,7 @@ struct ClientProfileView: View {
 
     // MARK: - Helpers
 
-    private func openVisit(_ visit: VisitSummary) {
+    func openVisit(_ visit: VisitSummary) {
         onRecord(.visit(recordID: visit.id))
     }
 

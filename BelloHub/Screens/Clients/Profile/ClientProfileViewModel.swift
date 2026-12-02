@@ -16,6 +16,8 @@ final class ClientProfileViewModel {
     private(set) var snapshot: ClientProfileSnapshot?
     /// Her visits, pending records and bookings that did not happen, newest first.
     private(set) var timeline: ClientTimeline = .empty
+    /// Her treatments in sessions, for the sessions rows of Photos (D143j).
+    private(set) var photoSessions: [PhotoSessionSeries] = []
     /// "Suggested return by …" under the record's buttons (D142c); nil without a visit or a return interval.
     private(set) var suggestedReturn: Date?
     /// The part of the record on screen; History opens first.
@@ -35,7 +37,7 @@ final class ClientProfileViewModel {
     /// The answers this client sent to her own forms, newest first (FORMS-C).
     private(set) var formResponses: [FormResponse] = []
 
-    private let vault: VaultService
+    let vault: VaultService
     private let profile: ProfileService
     private let phone: any PhoneLaunching
     private let now: @Sendable () -> Date
@@ -222,6 +224,7 @@ final class ClientProfileViewModel {
         listeners.cancelAll()
         snapshot = nil
         timeline = .empty
+        photoSessions = []
         formResponses = []
         showsNewFirst = false
         thumbnails = [:]
@@ -303,6 +306,9 @@ final class ClientProfileViewModel {
                 try await timelineInput(repository, records: records, appointments: appointments), now: moment,
                 list: formatters.list
             )
+            photoSessions = PhotoSessionRules.series(
+                visits: timeline.visits, plans: input.plans, appointments: appointments
+            )
             isMissing = false
             errorMessage = nil
             isLoading = false
@@ -329,7 +335,9 @@ final class ClientProfileViewModel {
         isLoading = false
         errorMessage = String(interface: LocalizedStringResource("clientProfile.error.message"))
     }
+}
 
+extension ClientProfileViewModel {
     /// For the timeline's summaries, in the language of the interface.
     private var formatters: Formatters {
         Formatters(locale: InterfaceLocale.current, timeZone: calendar.timeZone,
@@ -341,9 +349,7 @@ final class ClientProfileViewModel {
         calendar.timeZone = profile.profile.flatMap { TimeZone(identifier: $0.timeZoneID) } ?? .current
         return calendar
     }
-}
 
-extension ClientProfileViewModel {
     /// "Suggested return by …" (D142c). Without her services the line still follows the "Come back in" she chose on
     /// the visit.
     private func returnDate(

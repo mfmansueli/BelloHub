@@ -20,6 +20,7 @@ struct VisitDetailContentView: View {
     @State private var isLinkingBooking = false
     @State private var comparing: ComparedPhotos?
     @State private var viewingPhotos: PhotoViewerRequest?
+    @State private var postRequest: PhotoPostRequest?
     @State private var showsHistory = false
     @Environment(ProfileService.self) private var profile
     @Environment(\.locale) private var locale
@@ -62,6 +63,7 @@ struct VisitDetailContentView: View {
                                   load: viewModel.fullPhoto(for:))
             }
             .belloFullScreenCover(item: $viewingPhotos, onDismiss: viewModel.load) { PhotoViewerView(request: $0) }
+            .belloFullScreenCover(item: $postRequest) { PhotoPostView(request: $0) }
             .recordSheet(item: $recordSheet)
             .treatmentFlow(item: $visitFlow)
     }
@@ -115,7 +117,8 @@ struct VisitDetailContentView: View {
                 VisitPhotosCard(
                     photos: viewModel.photos, formatters: formatters, loadThumbnail: viewModel.thumbnail(for:),
                     onAdd: openFlow, onCompare: { comparing = ComparedPhotos(first: $0, second: $1) },
-                    onOpen: openPhoto
+                    onCreatePost: viewModel.postRequest.map { request in { postRequest = request } },
+                    onChangeKind: { viewModel.setPhotoKind($0, of: $1) }, onOpen: openPhoto
                 )
                 VisitFieldsCard(
                     values: values, entries: viewModel.entries, corrections: viewModel.corrections,
