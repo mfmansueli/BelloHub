@@ -1087,11 +1087,9 @@
       {"code":"MA-119","title":"Idioma das mensagens","caption":"A lista de idiomas.","file":"MA-119.jpg","from":{"test":"PrototypeShotsUITests/testMoreSettings","step":"walkLanguageChoices"},"state":"variation","of":"MA-71","opens":[]},
       {"code":"MA-120","title":"Moeda","caption":"A lista de moedas.","file":"MA-120.jpg","from":{"test":"PrototypeShotsUITests/testMoreSettings","step":"walkLanguageChoices"},"state":"variation","of":"MA-71","opens":[]},
       {"code":"MA-121","title":"Idioma e região: parte 3","caption":"Mais abaixo.","file":"MA-121.jpg","from":{"test":"PrototypeShotsUITests/testMoreSettings","step":"walkLanguageChoices"},"state":"variation","of":"MA-71","opens":[]},
-      {"code":"MA-122","title":"Idioma e região: parte 4","caption":"Mais abaixo.","file":"MA-122.jpg","from":{"test":"PrototypeShotsUITests/testMoreSettings","step":"walkLanguageChoices"},"state":"variation","of":"MA-71","opens":[]},
-      {"code":"MA-123","title":"Idioma e região: fim","caption":"O fim da tela.","file":"MA-123.jpg","from":{"test":"PrototypeShotsUITests/testMoreSettings","step":"walkLanguageChoices"},"state":"variation","of":"MA-71","opens":[]},
+      {"code":"MA-122","title":"Idioma e região: fim","caption":"As palavras do app e os idiomas da página.","file":"MA-122.jpg","from":{"test":"PrototypeShotsUITests/testMoreSettings","step":"walkLanguageChoices"},"state":"variation","of":"MA-71","opens":[]},
       {"code":"MA-124","title":"Como chamar o cliente","caption":"Cliente, paciente ou aluno.","file":"MA-124.jpg","from":{"test":"PrototypeShotsUITests/testMoreSettings","step":"walkLanguageChoices"},"state":"variation","of":"MA-71","opens":[]},
-      {"code":"MA-125","title":"Privacidade: parte 3","caption":"Chaves e textos legais.","file":"MA-125.jpg","from":{"test":"PrototypeShotsUITests/testMoreSettings","step":"walkLanguageChoices"},"state":"variation","of":"MA-62","opens":[]},
-      {"code":"MA-126","title":"Privacidade: fim","caption":"O fim da tela.","file":"MA-126.jpg","from":{"test":"PrototypeShotsUITests/testMoreSettings","step":"walkLanguageChoices"},"state":"variation","of":"MA-62","opens":[]}
+      {"code":"MA-125","title":"Privacidade: fim","caption":"Chaves e textos legais.","file":"MA-125.jpg","from":{"test":"PrototypeShotsUITests/testMoreSettings","step":"walkLanguageChoices"},"state":"variation","of":"MA-62","opens":[]}
      ]},
     {"code": "WB", "title": "Páginas do cliente na internet", "intro": "O que o cliente vê no navegador.",
      "paths": [

@@ -41,7 +41,7 @@ extension PrototypeShotsUITests {
             screen.scrolled("MA-63")
             screen.peek("MA-115", "privacy.lockAfterMenu")
             screen.strayed()
-            screen.parts("MA-125", "MA-126")
+            screen.scrolled("MA-125")
         }
         walk(Self.more) { screen in
             screen.settings("more.privacyRow")
@@ -68,7 +68,7 @@ extension PrototypeShotsUITests {
             screen.settings("more.accountRow")
             screen.tap("account.languageRegionRow")
             screen.shot("MA-71", "languageRegion.languageMenu")
-            screen.parts("MA-72", "MA-121", "MA-122", "MA-123")
+            screen.parts("MA-72", "MA-121", "MA-122")
             screen.tap("languageRegion.pageLanguagesRow")
             _ = screen.app.buttons["languageRegion.saveButton"].waitToVanish(timeout: 5)
             screen.shot("MA-73", "BackButton")
