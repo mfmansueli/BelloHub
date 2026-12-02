@@ -1604,8 +1604,8 @@ Built from the approved clients prototype (`design/prototype/clientes-2026-11`, 
   side while both fit on one line, otherwise one under the other at full width. "Create post" opens the post of the
   latest before and after; VoiceOver says their dates. With no such pair, Compare stands alone at the trailing edge.
 - **Photos** (D143j, `camera-2026-12`): the kind filter, Compare and Create post, the "First and last photo" card (two
-  or more photos) or the one-photo notice; then one card per visit (`ClientPhotoVisitCard`): service and day (opens the visit), its
-  before and after side by side (171 x 200 proportion; one under the other at the accessibility sizes), the rest of its
+  or more photos) or the one-photo notice; then one card per visit (`ClientPhotoVisitCard`): service and day (opens the
+  visit), its before and after side by side (171 x 200 proportion; one under the other at the accessibility sizes), the rest of its
   photos in `PhotoTileGrid`, each photo once, and "Create post" (`CreatePostButton`, secondary) when there is a pair. A
   treatment in sessions (a plan's visits, or the same service twice or more, with photos in two sessions or more;
   `PhotoSessionRules`) adds `ClientPhotoSessionsCard` after its newest visit: name, "6 sessions · Sep – Nov", up to four
@@ -2169,8 +2169,8 @@ size, so nothing is cut. The editor follows light and dark; the post never does.
 - **Memory**: the editor opens only the photos a template can show (`PostPhotoRules.shown`), never a whole treatment.
 - **Progress** puts four sessions two by two. Three stand side by side in a square, two over a wide one in the feed,
   and one under the other in a story. It says each photo's real session number
-  (`PhotoPostRequest.sessionNumbers`: "Session 1, 3, 4, 6"). Without numbers it counts visits; photos of fewer than three visits keep their kind as the word: a post never claims sessions
-  that did not happen.
+  (`PhotoPostRequest.sessionNumbers`: "Session 1, 3, 4, 6"). Without numbers it counts visits; photos of fewer than
+  three visits keep their kind as the word: a post never claims sessions that did not happen.
 - **Hide face** (`FaceHiding`): None, Eyes, Face, Brush. Vision searches on the iPhone; while it does a level-1 line says
   so, and when a photo has no face another says which brush to use. With Brush the post grows, a finger draws on it,
   Undo and Clear all sit under it, and the page does not scroll under the finger.
@@ -2180,8 +2180,8 @@ size, so nothing is cut. The editor follows light and dark; the post never does.
   with the account). It never blocks Share.
 - **Signature** (`PhotoPostSignatureCard`, D143o): one card with the Dates switch first (D143q) and the Bello Hub mark
   switch. With an @ in her profile, a switch for her name and one for her @ between them; the post carries either, both
-  (two lines, the same size) or neither. Every switch is on when the editor opens. Without an @, "Add your @" ends the card and opens `PhotoPostHandleSheet` with
-  Account's own field (`SocialHandleField`). An @ never breaks and reads left to right in every language.
+  (two lines, the same size) or neither. Every switch is on when the editor opens. Without an @, "Add your @" ends the
+  card and opens `PhotoPostHandleSheet` with Account's own field (`SocialHandleField`). An @ never breaks and reads left to right in every language.
 - **Save and Share** (`PhotoPostShareBar`): Share is the primary button, Save the secondary beside it, stacked under it
   when both do not fit (`FittingRow`). Save puts the finished pictures in Photos (D143n): a spinner in the button, then
   a toast ("Saved to Photos"; a refusal with Settings; a failure with Try again; every one spoken to VoiceOver). Only
