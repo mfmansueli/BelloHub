@@ -103,8 +103,8 @@ final class RecordShotsUITests: XCTestCase {
         guard tile.exists, tile.isHittable else { return }
         tile.press(forDuration: 1.2)
         save(app, "\(prefix)-5-photos-menu")
-        // A tap away from the menu closes it.
-        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.03)).tap()
+        // A tap away from the menu closes it (one on the status bar did not).
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.3)).tap()
         XCTAssertTrue(tile.waitToBeHittable(timeout: 5), "\(prefix): the menu did not close")
         tile.tap()
         if app.element("photoViewer.pages").waitToExist(timeout: 10) {

@@ -45,8 +45,8 @@ final class PhotoFramingUITests: XCTestCase {
         XCTAssertTrue(app.buttons["treatmentFlow.camera.captureButton"].waitToExist(timeout: 15))
         let toggle = app.buttons["treatmentFlow.camera.referenceToggle"]
         XCTAssertTrue(toggle.waitToExist(timeout: 10), "the visit's first photo is offered")
-        // Over the bottom of the picture: reachable at once, without scrolling, at every size.
-        XCTAssertTrue(toggle.isHittable, "the button is on screen without scrolling")
+        // Over the bottom of the picture: reachable without scrolling, at every size, once the camera has slid in.
+        XCTAssertTrue(toggle.waitToBeHittable(timeout: 5), "the button is on screen without scrolling")
         XCTAssertTrue(toggle.isSelected, "shown by default")
         let slider = app.sliders["treatmentFlow.camera.referenceOpacity"]
         XCTAssertTrue(slider.exists && slider.isHittable)

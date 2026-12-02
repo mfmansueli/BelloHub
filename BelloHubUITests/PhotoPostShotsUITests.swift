@@ -67,6 +67,9 @@ final class PhotoPostShotsUITests: XCTestCase {
             let button = app.buttons["photoPost.template.\(template)"]
             guard app.scrollUntilExists(button) else { continue }
             app.bringIntoView(button)
+            // The row scrolls sideways: at AX3 the next template starts past the screen's edge.
+            let strip = app.descendants(matching: .any).matching(identifier: "photoPost.templates").firstMatch
+            for _ in 0..<4 where !button.isHittable { strip.swipeLeft() }
             button.tap()
             shot("\(prefix)-2-\(template)")
         }
