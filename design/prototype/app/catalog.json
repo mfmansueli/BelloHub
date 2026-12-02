@@ -15,11 +15,11 @@
     "newAppointment.chooseAnotherButton": "AD-01",
     "appointment.clientRecordLink": "FC-01",
     "appointment.healthLink": "FC-34",
-    "appointment.messageButton": "FC-67",
+    "appointment.messageButton": "AD-59",
     "appointment.rescheduleButton": "AD-19",
     "appointment.registerVisitButton": "RA-01",
     "appointment.registerNowButton": "RA-01",
-    "appointment.remindAgainButton": "FC-67",
+    "appointment.remindAgainButton": "AD-59",
     "appointment.sendHealthFormButton": "FO-12",
     "preVisit.action.consent": "FC-36",
     "appointment.sessionPlanRow": "FC-33",
@@ -563,7 +563,8 @@
     "workplace.country.*": "MA-16",
     "treatmentFlow.form.field.*": {"does":"Marca ou desmarca a opção."},
     "workplace.map.apple": {"does":"Abre o endereço no app Mapas."},
-    "workplace.map.google": {"does":"Abre o endereço no Google Maps."}
+    "workplace.map.google": {"does":"Abre o endereço no Google Maps."},
+    "clientMessage.openButton": "SY-09"
   },
   "areas": [
     {"code": "EN", "title": "Entrada e conta", "intro": "Da primeira abertura até a sua conta.",
@@ -749,7 +750,8 @@
       {"code":"AD-55","title":"Falta perdoada","caption":"Deixa de contar.","file":"AD-55.jpg","from":{"test":"PrototypeShotsUITests/testAppointments","step":"walkMissedAppointment"},"state":"variation","of":"AD-24","opens":[]},
       {"code":"AD-56","title":"Nova categoria","caption":"O nome da categoria.","file":"AD-56.jpg","from":{"test":"PrototypeShotsUITests/testAppointments","step":"walkNewAppointmentOptions"},"state":"variation","of":"AD-42","opens":[]},
       {"code":"AD-57","title":"Visita da Camila","caption":"Uma visita da agenda que já passou.","file":"AD-57.jpg","from":{"test":"PrototypeShotsUITests/testAppointments","step":"walkCalendarVisit"},"state":"default","opens":[],"links":{"appointment.messageButton":"IN-17","appointment.registerVisitButton":{"does":"Abre o registro de Camila, igual ao da Ana."},"appointment.sendHealthFormButton":{"does":"Abre o envio da ficha para Camila, igual ao da Ana."},"appointment.clientRecordLink":"CL-33","appointment.rescheduleButton":"AD-58","appointment.cancelButton":{"does":"Abre a pergunta de cancelar, igual à da Ana."},"appointment.noShowButton":{"does":"Abre o registro da falta, igual ao da Beatriz."},"appointment.completeButton":{"does":"Marca a visita da Camila como concluída."}}},
-      {"code":"AD-58","title":"Remarcar Camila","caption":"O novo dia e horário.","file":"AD-58.jpg","from":{"test":"PrototypeShotsUITests/testAppointments","step":"walkCalendarVisit"},"state":"variation","of":"AD-19","opens":[],"links":{"reschedule.confirmButton":"AD-20","reschedule.slot.*":"AD-20"}}
+      {"code":"AD-58","title":"Remarcar Camila","caption":"O novo dia e horário.","file":"AD-58.jpg","from":{"test":"PrototypeShotsUITests/testAppointments","step":"walkCalendarVisit"},"state":"variation","of":"AD-19","opens":[],"links":{"reschedule.confirmButton":"AD-20","reschedule.slot.*":"AD-20"}},
+      {"code":"AD-59","title":"Mensagem para Ana","caption":"A mensagem da visita, pronta para o WhatsApp.","file":"AD-59.jpg","from":{"test":"PrototypeShotsUITests/testOtherClients","step":"walkOtherClients"},"state":"variation","of":"AD-10","opens":[]}
      ]},
     {"code": "CL", "title": "Clientes", "intro": "A lista, o cadastro e a importação.",
      "paths": [
@@ -789,11 +791,12 @@
       {"code":"CL-29","title":"Aniversário: mês","caption":"A lista de meses.","file":"CL-29.jpg","from":{"test":"PrototypeShotsUITests/testClients","step":"walkEditClient"},"state":"variation","of":"CL-11","opens":[]},
       {"code":"CL-30","title":"Perfis mesclados","caption":"Viraram um só.","file":"CL-30.jpg","from":{"test":"PrototypeShotsUITests/testClients","step":"walkEditClient"},"state":"variation","of":"CL-16","opens":[]},
       {"code":"CL-31","title":"Coluna da planilha","caption":"Qual coluna é o telefone.","file":"CL-31.jpg","from":{"test":"PrototypeShotsUITests/testClients","step":"walkImport"},"state":"variation","of":"CL-19","opens":[]},
-      {"code":"CL-32","title":"Beatriz Lima","caption":"A página da Beatriz.","file":"CL-32.jpg","from":{"test":"PrototypeShotsUITests/testClientRecord","step":"walkOtherClients"},"state":"variation","of":"FC-01","opens":[],"links":{"clientProfile.messageButton":"CL-35","clientRecord.registerButton":{"does":"Abre o registro de Beatriz, igual ao da Ana."},"clientRecord.next.bookButton":{"does":"Abre o novo agendamento com Beatriz escolhida."},"Histórico":{"does":"Já está escolhido."},"Fotos":{"does":"Mostra as fotos de Beatriz."},"Informações":{"does":"Mostra o que lembrar de Beatriz."},"Documentos":{"does":"Mostra os documentos de Beatriz."}}},
-      {"code":"CL-33","title":"Camila Rocha","caption":"A página da Camila.","file":"CL-33.jpg","from":{"test":"PrototypeShotsUITests/testClientRecord","step":"walkOtherClients"},"state":"variation","of":"FC-01","opens":[],"links":{"clientProfile.messageButton":"IN-17","clientRecord.registerButton":{"does":"Abre o registro de Camila, igual ao da Ana."},"clientRecord.next.bookButton":{"does":"Abre o novo agendamento com Camila escolhida."},"Histórico":{"does":"Já está escolhido."},"Fotos":{"does":"Mostra as fotos de Camila."},"Informações":{"does":"Mostra o que lembrar de Camila."},"Documentos":{"does":"Mostra os documentos de Camila."}}},
-      {"code":"CL-34","title":"Julia Mendes","caption":"A página da Julia.","file":"CL-34.jpg","from":{"test":"PrototypeShotsUITests/testClientRecord","step":"walkOtherClients"},"state":"variation","of":"FC-01","opens":[],"links":{"clientProfile.messageButton":"CL-36","clientRecord.registerButton":{"does":"Abre o registro de Julia, igual ao da Ana."},"clientRecord.next.bookButton":{"does":"Abre o novo agendamento com Julia escolhida."},"Histórico":{"does":"Já está escolhido."},"Fotos":{"does":"Mostra as fotos de Julia."},"Informações":{"does":"Mostra o que lembrar de Julia."},"Documentos":{"does":"Mostra os documentos de Julia."}}},
-      {"code":"CL-35","title":"Mensagem para Beatriz","caption":"A mensagem pronta para o WhatsApp.","file":"CL-35.jpg","from":{"test":"PrototypeShotsUITests/testClientRecord","step":"walkOtherClients"},"state":"variation","of":"FC-67","opens":[]},
-      {"code":"CL-36","title":"Mensagem para Julia","caption":"A mensagem pronta para o WhatsApp.","file":"CL-36.jpg","from":{"test":"PrototypeShotsUITests/testClientRecord","step":"walkOtherClients"},"state":"variation","of":"FC-67","opens":[]}
+      {"code":"CL-32","title":"Beatriz Lima","caption":"A página da Beatriz.","file":"CL-32.jpg","from":{"test":"PrototypeShotsUITests/testOtherClients","step":"walkOtherClients"},"state":"variation","of":"FC-01","opens":[],"links":{"clientProfile.messageButton":"CL-35","clientRecord.registerButton":{"does":"Abre o registro de Beatriz, igual ao da Ana."},"clientRecord.next.bookButton":{"does":"Abre o novo agendamento com Beatriz escolhida."},"Histórico":{"does":"Já está escolhido."},"Fotos":{"does":"Mostra as fotos de Beatriz."},"Informações":{"does":"Mostra o que lembrar de Beatriz."},"Documentos":{"does":"Mostra os documentos de Beatriz."}}},
+      {"code":"CL-33","title":"Camila Rocha","caption":"A página da Camila.","file":"CL-33.jpg","from":{"test":"PrototypeShotsUITests/testOtherClients","step":"walkOtherClients"},"state":"variation","of":"FC-01","opens":[],"links":{"clientProfile.messageButton":"CL-37","clientRecord.registerButton":{"does":"Abre o registro de Camila, igual ao da Ana."},"clientRecord.next.bookButton":{"does":"Abre o novo agendamento com Camila escolhida."},"Histórico":{"does":"Já está escolhido."},"Fotos":{"does":"Mostra as fotos de Camila."},"Informações":{"does":"Mostra o que lembrar de Camila."},"Documentos":{"does":"Mostra os documentos de Camila."}}},
+      {"code":"CL-34","title":"Julia Mendes","caption":"A página da Julia.","file":"CL-34.jpg","from":{"test":"PrototypeShotsUITests/testOtherClients","step":"walkOtherClients"},"state":"variation","of":"FC-01","opens":[],"links":{"clientProfile.messageButton":"CL-36","clientRecord.registerButton":{"does":"Abre o registro de Julia, igual ao da Ana."},"clientRecord.next.bookButton":{"does":"Abre o novo agendamento com Julia escolhida."},"Histórico":{"does":"Já está escolhido."},"Fotos":{"does":"Mostra as fotos de Julia."},"Informações":{"does":"Mostra o que lembrar de Julia."},"Documentos":{"does":"Mostra os documentos de Julia."}}},
+      {"code":"CL-35","title":"Mensagem para Beatriz","caption":"A mensagem pronta para o WhatsApp.","file":"CL-35.jpg","from":{"test":"PrototypeShotsUITests/testOtherClients","step":"walkOtherClients"},"state":"variation","of":"FC-67","opens":[]},
+      {"code":"CL-36","title":"Mensagem para Julia","caption":"A mensagem pronta para o WhatsApp.","file":"CL-36.jpg","from":{"test":"PrototypeShotsUITests/testOtherClients","step":"walkOtherClients"},"state":"variation","of":"FC-67","opens":[]},
+      {"code":"CL-37","title":"Mensagem para Camila","caption":"A mensagem pronta para o WhatsApp.","file":"CL-37.jpg","from":{"test":"PrototypeShotsUITests/testOtherClients","step":"walkOtherClients"},"state":"variation","of":"FC-67","opens":[]}
      ]},
     {"code": "FC", "title": "Ficha do cliente", "intro": "Tudo o que você guarda sobre cada cliente.",
      "paths": [
@@ -869,7 +872,7 @@
       {"code":"FC-58","title":"Consentimento guardado","caption":"Na lista de saúde.","file":"FC-58.jpg","from":{"test":"PrototypeShotsUITests/testClientRecord","step":"walkHealth"},"state":"variation","of":"FC-34","opens":[]},
       {"code":"FC-65","title":"Teste de toque: fim","caption":"Observações.","file":"FC-65.jpg","from":{"test":"PrototypeShotsUITests/testClientRecord","step":"walkHealth"},"state":"variation","of":"FC-35","opens":[]},
       {"code":"FC-66","title":"Consentimento: fim","caption":"Foto ou arquivo do papel.","file":"FC-66.jpg","from":{"test":"PrototypeShotsUITests/testClientRecord","step":"walkHealth"},"state":"variation","of":"FC-36","opens":[]},
-      {"code":"FC-67","title":"Mensagem para Ana","caption":"A mensagem pronta para o WhatsApp.","file":"FC-67.jpg","from":{"test":"PrototypeShotsUITests/testClientRecord","step":"walkOtherClients"},"state":"variation","of":"FC-01","opens":[]},
+      {"code":"FC-67","title":"Mensagem para Ana","caption":"A mensagem pronta para o WhatsApp.","file":"FC-67.jpg","from":{"test":"PrototypeShotsUITests/testOtherClients","step":"walkOtherClients"},"state":"variation","of":"FC-01","opens":[]},
       {"code":"FC-68","title":"Comparar fotos: só o depois","caption":"O controle todo à esquerda.","file":"FC-68.jpg","from":{"test":"PrototypeShotsUITests/testClientRecord","step":"walkPhotos"},"state":"variation","of":"FC-50","opens":[],"links":{}},
       {"code":"FC-69","title":"Comparar fotos: só o antes","caption":"O controle todo à direita.","file":"FC-69.jpg","from":{"test":"PrototypeShotsUITests/testClientRecord","step":"walkPhotos"},"state":"variation","of":"FC-50","opens":[],"links":{}}
      ]},

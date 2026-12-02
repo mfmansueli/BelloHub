@@ -90,8 +90,12 @@ final class PrototypeShotsUITests: XCTestCase {
         walkVisitDetail()
         walkCorrection()
         walkHealth()
-        walkOtherClients()
         finish("FC")
+    }
+
+    func testOtherClients() {
+        walkOtherClients()
+        finish("CL-others")
     }
 
     func testVisitForm() {

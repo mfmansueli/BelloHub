@@ -10,10 +10,15 @@ extension PrototypeShotsUITests {
     func walkOtherClients() {
         walkProfile { screen in
             screen.tap("clientProfile.messageButton")
-            screen.shot("FC-67", "messageClient.form")
+            screen.shot("FC-67", "clientMessage.form")
+        }
+        walk(Self.appointments) { screen in
+            screen.tap("debugAppointments.upcoming")
+            screen.tap("appointment.messageButton")
+            screen.shot("AD-59", "messageClient.form")
         }
         openClient(4, page: "CL-32", message: "CL-35")
-        openClient(2, page: "CL-33", message: nil)
+        openClient(2, page: "CL-33", message: "CL-37")
         openClient(1, page: "CL-34", message: "CL-36")
     }
 
@@ -29,14 +34,13 @@ extension PrototypeShotsUITests {
         }
     }
 
-    private func openClient(_ number: Int, page: String, message: String?) {
+    private func openClient(_ number: Int, page: String, message: String) {
         walk(Self.home) { screen in
             screen.tab(1)
             screen.tap("clients.row.A9902200-0000-4000-8000-00000000000\(number)")
             screen.shot(page, "clientProfile.name")
-            guard let message else { return }
             screen.tap("clientProfile.messageButton")
-            screen.shot(message, "messageClient.form")
+            screen.shot(message, "clientMessage.form")
         }
     }
 }
