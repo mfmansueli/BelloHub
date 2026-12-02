@@ -85976,91 +85976,91 @@
       }
     },
     "clientRecord.documents.photoCounts" : {
-      "comment" : "Client record (RECORD-1, D128), to the professional (pt-BR você, pt-PT without você, es/it tu, fr vous, de du, tr siz, id kamu, ar neutral §4.1; nothing agrees in gender with her or the client). Second line under the Photos row: how many of this client's photos the client can see, are private to her, are marked for portfolio. Three %lld in this order (0 or more each); keep the \" · \" separators and the \"Label: N\" shape (no plural variants). The words match the photo visibility picker (treatmentFlow.photos.visibility.*). May wrap to 2 lines.",
+      "comment" : "Client record (RECORD-1, D128), to the professional (pt-BR você, pt-PT without você, es/it tu, fr vous, de du, tr siz, id kamu, ar neutral §4.1; nothing agrees in gender with her or the client). Second line under the Photos row: how many of this client's photos are marked for the client (nothing is sent by it, so never \"shared\"), are private to her, are marked for portfolio. Three %lld in this order (0 or more each); keep the \" · \" separators and the \"Label: N\" shape (no plural variants). The words match the photo visibility picker (treatmentFlow.photos.visibility.*). May wrap to 2 lines.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "مشتركة: %lld · خاصة: %lld · معرض الأعمال: %lld"
+            "value" : "للعميل: %lld · خاصة: %lld · معرض الأعمال: %lld"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Geteilt: %lld · Privat: %lld · Portfolio: %lld"
+            "value" : "Für die Person: %lld · Privat: %lld · Portfolio: %lld"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Shared: %lld · Private: %lld · Portfolio: %lld"
+            "value" : "For the client: %lld · Private: %lld · Portfolio: %lld"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Shared: %lld · Private: %lld · Portfolio: %lld"
+            "value" : "For the client: %lld · Private: %lld · Portfolio: %lld"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Compartidas: %lld · Privadas: %lld · Porfolio: %lld"
+            "value" : "Para el cliente: %lld · Privadas: %lld · Porfolio: %lld"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Compartidas: %lld · Privadas: %lld · Portafolio: %lld"
+            "value" : "Para el cliente: %lld · Privadas: %lld · Portafolio: %lld"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Compartidas: %lld · Privadas: %lld · Portafolio: %lld"
+            "value" : "Para el cliente: %lld · Privadas: %lld · Portafolio: %lld"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Partagées : %lld · Privées : %lld · Portfolio : %lld"
+            "value" : "Pour le client : %lld · Privées : %lld · Portfolio : %lld"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "साझा: %lld · निजी: %lld · पोर्टफ़ोलियो: %lld"
+            "value" : "क्लाइंट के लिए: %lld · निजी: %lld · पोर्टफ़ोलियो: %lld"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dibagikan: %lld · Pribadi: %lld · Portofolio: %lld"
+            "value" : "Untuk klien: %lld · Pribadi: %lld · Portofolio: %lld"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Condivise: %lld · Private: %lld · Portfolio: %lld"
+            "value" : "Per il cliente: %lld · Private: %lld · Portfolio: %lld"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Compartilhadas: %lld · Privadas: %lld · Portfólio: %lld"
+            "value" : "Para o cliente: %lld · Privadas: %lld · Portfólio: %lld"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Partilhadas: %lld · Privadas: %lld · Portefólio: %lld"
+            "value" : "Para o cliente: %lld · Privadas: %lld · Portefólio: %lld"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Paylaşılan: %lld · Özel: %lld · Portfolyo: %lld"
+            "value" : "Müşteri için: %lld · Özel: %lld · Portfolyo: %lld"
           }
         }
       }
@@ -119402,91 +119402,91 @@
       }
     },
     "exportRecord.photos.detail" : {
-      "comment" : "4.10 toggle",
+      "comment" : "4.10 Photos toggle, shown for both copies. The client's copy has the photos marked for the client or the portfolio; a health professional's copy has every photo of the period (RecordExportSelector.visiblePhotos). The quoted words are the labels of treatmentFlow.photos.visibility.*.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لا تتضمن نسخة العميل إلا الصور التي تمت مشاركتها."
+            "value" : "العميل: صور «للعميل» أو «معرض الأعمال». المختصّ الصحي: كل الصور، حتى «أنا فقط»."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Die Kopie für die Person enthält nur geteilte Fotos."
+            "value" : "Person selbst: Fotos mit „Für die Person“ oder „Portfolio“. Fachperson: alle, auch „Nur ich“."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The client's copy has only shared photos."
+            "value" : "Client: photos marked “For the client” or “Portfolio”. Health professional: all, even “Only me”."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The client's copy has only shared photos."
+            "value" : "Client: photos marked “For the client” or “Portfolio”. Health professional: all, even “Only me”."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La copia del cliente solo incluye las fotos compartidas."
+            "value" : "Cliente: fotos marcadas “Para el cliente” o “Porfolio”. Profesional de salud: todas, incluso “Solo yo”."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La copia del cliente solo incluye las fotos compartidas."
+            "value" : "Cliente: fotos marcadas “Para el cliente” o “Portafolio”. Profesional de salud: todas, incluso “Solo yo”."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La copia del cliente solo incluye las fotos compartidas."
+            "value" : "Cliente: fotos marcadas “Para el cliente” o “Portafolio”. Profesional de salud: todas, incluso “Solo yo”."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La copie du client ne contient que les photos partagées."
+            "value" : "Client : photos « Pour le client » ou « Portfolio ». Professionnel de santé : toutes, même « Moi seulement »."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "क्लाइंट को दी जाने वाली कॉपी में सिर्फ़ साझा की गई फ़ोटो होती हैं।"
+            "value" : "क्लाइंट: “क्लाइंट के लिए” या “पोर्टफ़ोलियो” वाली फ़ोटो। स्वास्थ्य पेशेवर: सभी, “सिर्फ़ मैं” वाली भी।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Salinan untuk klien hanya memuat foto yang dibagikan."
+            "value" : "Klien: foto bertanda “Untuk klien” atau “Portofolio”. Tenaga kesehatan: semua, termasuk “Hanya saya”."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La copia per il cliente include solo le foto condivise."
+            "value" : "Cliente: foto segnate “Per il cliente” o “Portfolio”. Professionista sanitario: tutte, anche “Solo io”."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A cópia para o cliente inclui só as fotos compartilhadas."
+            "value" : "Cliente: fotos marcadas “Para o cliente” ou “Portfólio”. Profissional de saúde: todas, até “Só eu”."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A cópia para o cliente inclui só as fotografias partilhadas."
+            "value" : "Cliente: fotografias marcadas “Para o cliente” ou “Portefólio”. Profissional de saúde: todas, até “Só eu”."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Müşteri kopyasında yalnızca paylaşılan fotoğraflar bulunur."
+            "value" : "Müşteri: “Müşteri için” veya “Portfolyo” işaretli fotoğraflar. Sağlık uzmanı: “Yalnızca ben” dahil hepsi."
           }
         }
       }
@@ -341642,91 +341642,91 @@
       }
     },
     "treatmentFlow.photos.visibility.client" : {
-      "comment" : "Photo visibility",
+      "comment" : "Photo visibility choice, next to \"Only me\" and \"Portfolio\" (menus, the photo tile and VoiceOver). Her own mark: it sends nothing, so never \"shared\" or \"sent\"; the photo may go into the client's copy of an export (D143m). Short.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "مشاركة مع العميل"
+            "value" : "للعميل"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mit der Person geteilt"
+            "value" : "Für die Person"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Shared with the client"
+            "value" : "For the client"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Shared with the client"
+            "value" : "For the client"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Compartida con el cliente"
+            "value" : "Para el cliente"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Compartida con el cliente"
+            "value" : "Para el cliente"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Compartida con el cliente"
+            "value" : "Para el cliente"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Partagée avec le client"
+            "value" : "Pour le client"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "क्लाइंट के साथ साझा"
+            "value" : "क्लाइंट के लिए"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dibagikan ke klien"
+            "value" : "Untuk klien"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Condivisa con il cliente"
+            "value" : "Per il cliente"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Compartilhada com o cliente"
+            "value" : "Para o cliente"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Partilhada com o cliente"
+            "value" : "Para o cliente"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Müşteriyle paylaşıldı"
+            "value" : "Müşteri için"
           }
         }
       }

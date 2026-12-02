@@ -1208,8 +1208,9 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
   booking personally"); never a word about money or limits (D42).
 - **Bk-8**: the "Complete your health form" card shows only when the booking's `intakeRequired` says so (first visit,
   or no form in 12 months); until the booking is read back it is not shown.
-- **Cl-7**: the row is "Health form" (no "and consent", D55); the portfolio-photos row stays a read-only status (no
-  server field for a client's choice).
+- **Cl-7**: the row is "Health form" (no "and consent", D55); the portfolio-photos row is a line to read, never a
+  status (no server field for a client's choice, and the app enforces none, D143m): it says to tell the professional.
+  No line of the page says that only the professional sees the photos.
 - **Motion**: colour fades of chips, buttons and options run only under `prefers-reduced-motion: no-preference`.
 - **Bk-6, the code does not come** (verify-fallback): under the lead line a tertiary "Change email" opens an inline
   e-mail field with "Send the code to this email" (primary, inline) and "Cancel" (tertiary); the code field hides while
