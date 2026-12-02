@@ -105,7 +105,8 @@ struct PostRendererTests {
     func noFace() async throws {
         // Some simulators have no inference for Vision ("Could not create inference context"): known, only there.
         try await withKnownIssue("Vision cannot run on this simulator", isIntermittent: true) {
-            #expect(try await FaceRegionDetector().faces(in: PostFixtures.image()).isEmpty)
+            let faces = try await FaceRegionDetector().faces(in: PostFixtures.image())
+            #expect(faces.isEmpty)
         } when: {
             isSimulator
         }
