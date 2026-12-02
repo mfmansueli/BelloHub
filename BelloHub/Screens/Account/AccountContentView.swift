@@ -5,9 +5,10 @@
 
 import SwiftUI
 
-/// Her profile (name, business name, phone, profession, region and booking link), Language and region, sign-out and
-/// the delete-account flow. Her photo is the circle at the top (`EditablePhotoAvatar`); while the booking page settings
-/// show it ("Show my photo on my booking page", D109) one line under the circle says it is on her booking page too.
+/// Her profile (name, business name, social media @, phone, profession, region and booking link), Language and region,
+/// sign-out and the delete-account flow. Her photo is the circle at the top (`EditablePhotoAvatar`); while the booking
+/// page settings show it ("Show my photo on my booking page", D109) one line under the circle says it is on her booking
+/// page too.
 struct AccountContentView: View {
     @State private var viewModel: AccountViewModel
     @State private var confirmsSignOut = false
@@ -105,6 +106,7 @@ struct AccountContentView: View {
                     prompt: "account.field.businessName.prompt",
                     errorMessage: nameError(viewModel.businessNameIssue), identifier: "account.businessNameField"
                 )
+                SocialHandleField(text: $viewModel.socialHandle, identifier: "account.socialHandleField")
             }
         }
     }

@@ -18,7 +18,10 @@ struct PostPage {
     let layout: PostLayout
     let title: String
     let subtitle: String?
+    /// Empty when she left it out.
     let name: String
+    /// Her @ ("@studiomarina"), nil when she has none or left it out (D143o).
+    var handle: String?
     let showsMark: Bool
     /// In the order of `PostLayout.Slot.photo`.
     let pictures: [Picture]
@@ -27,6 +30,12 @@ struct PostPage {
     let locale: Locale
 
     var isRightToLeft: Bool { locale.language.characterDirection == .rightToLeft }
+
+    /// Who made the post, one line each: her name, her @, both or nothing.
+    var signature: [String] {
+        guard let handle else { return name.isEmpty ? [] : [name] }
+        return name.isEmpty || name == handle ? [handle] : [name, handle]
+    }
 
     var palette: PostPalette { template == .dark ? .dark : .light }
 

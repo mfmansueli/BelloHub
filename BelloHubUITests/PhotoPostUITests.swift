@@ -92,12 +92,61 @@ final class PhotoPostUITests: XCTestCase {
         let copy = app.descendants(matching: .any).matching(NSPredicate(format: "label == 'Copy'")).firstMatch
         let save = app.descendants(matching: .any).matching(NSPredicate(format: "label == 'Save Image'")).firstMatch
         XCTAssertTrue(copy.waitToExist(timeout: 20), "the sheet's actions are there, so the next line means something")
-        XCTAssertFalse(save.exists, "a client's photo never goes to the camera roll")
+        XCTAssertFalse(save.exists, "the editor's Save is the one way to Photos")
+    }
+
+    /// D143n. Photos is scripted: the system's permission dialog is not ours to answer.
+    func testSavingThePostToPhotos() {
+        var app = launch(photos: 2, extra: ["-uiPhotoLibrary", "saves", "-uiToastHold"])
+        app.tapButton("photoPost.template.carousel")
+        app.tapButton("photoPost.saveButton")
+        XCTAssertTrue(app.staticTexts["toast.message.done"].waitToExist(timeout: 15), "saved, and said")
+        XCTAssertTrue(app.buttons["photoPost.saveButton"].isHittable && app.buttons["photoPost.shareButton"].isHittable)
+        app.terminate()
+
+        app = launch(photos: 2, extra: ["-uiPhotoLibrary", "refuses", "-uiToastHold"])
+        app.tapButton("photoPost.saveButton")
+        XCTAssertTrue(app.staticTexts["toast.message.problem"].waitToExist(timeout: 15))
+        XCTAssertEqual(app.buttons["toast.action"].label, "Settings", "the way to allow it")
+        app.terminate()
+
+        app = launch(photos: 2, extra: ["-uiPhotoLibrary", "failsOnce", "-uiToastHold"])
+        app.tapButton("photoPost.saveButton")
+        XCTAssertTrue(app.staticTexts["toast.message.problem"].waitToExist(timeout: 15))
+        app.tapButton("toast.action")
+        XCTAssertTrue(app.staticTexts["toast.message.done"].waitToExist(timeout: 15), "Try again saves the same post")
+    }
+
+    /// D143o: one tap from the post to the field, and the @ is on the post, now and the next time.
+    func testAddingTheHandleShowsItOnThePost() {
+        let app = launch(photos: 2)
+        let preview = app.element("photoPost.preview.1")
+        XCTAssertFalse(app.switches["photoPost.handle"].exists, "no switch without an @")
+        app.scrollAboveBottomBar(app.buttons["photoPost.handle.addButton"])
+        app.tapButton("photoPost.handle.addButton")
+        let save = app.buttons["photoPost.handle.saveButton"]
+        XCTAssertTrue(save.waitToExist(timeout: 10))
+        XCTAssertFalse(save.isEnabled, "nothing typed yet")
+        app.type("studio marina", intoField: "photoPost.handle.field")
+        save.tap()
+        XCTAssertTrue(app.switches["photoPost.handle"].waitToExist(timeout: 10), "the switches of the name and the @")
+        XCTAssertFalse(app.buttons["photoPost.handle.addButton"].exists)
+        XCTAssertTrue(XCUIElement.poll(timeout: 5) { (preview.value as? String)?.contains("@studiomarina") == true })
+
+        app.flipSwitch("photoPost.handle")
+        XCTAssertTrue(XCUIElement.poll(timeout: 5) { (preview.value as? String)?.contains("@studiomarina") == false })
+
+        app.tapButton("photoPost.closeButton")
+        app.tapButton("photoPost.debug.open")
+        XCTAssertTrue(preview.waitToExist(timeout: 20))
+        XCTAssertTrue(XCUIElement.poll(timeout: 5) { (preview.value as? String)?.contains("@studiomarina") == true },
+                      "kept in her profile")
     }
 
     func testShareStaysInReachAtTheLargestSize() {
         let app = launch(photos: 4, extra: [], largestText: true)
         XCTAssertTrue(app.buttons["photoPost.shareButton"].isHittable, "pinned")
+        XCTAssertTrue(app.buttons["photoPost.saveButton"].isHittable, "beside or under it")
         let tick = app.switches["photoPost.permission"]
         app.scrollAboveBottomBar(tick)
         XCTAssertTrue(tick.isHittable, "the page scrolls to its end")

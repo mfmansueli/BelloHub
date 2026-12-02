@@ -12,13 +12,18 @@ struct PhotoPostTools {
     var faces: any FaceRegionDetecting = FaceRegionDetector()
     var renderer: any PostRendering = PostRenderer()
     var permission: any PostPermissionStoring
+    var library: any PhotoLibrarySaving = PhotoLibraryManager()
 
-    /// `-uiFaces found` or `none` answers for Vision in a UI test, whose drawn fixtures have no real face.
+    /// `-uiFaces found` or `none` answers for Vision in a UI test, whose drawn fixtures have no real face;
+    /// `-uiPhotoLibrary` answers for Photos, whose permission dialog a UI test cannot script.
     static func make(defaults: UserDefaults, options: LaunchOptions = .current) -> PhotoPostTools {
         var tools = PhotoPostTools(permission: DefaultsPostPermissionStore(defaults: defaults))
         #if DEBUG
         if let answer = options.uiFaces.flatMap(ScriptedFaceRegionDetector.Answer.init(rawValue:)) {
             tools.faces = ScriptedFaceRegionDetector(answer: answer)
+        }
+        if let answer = options.uiPhotoLibrary.flatMap(ScriptedPhotoLibrary.Answer.init(rawValue:)) {
+            tools.library = ScriptedPhotoLibrary(answer: answer)
         }
         #endif
         return tools

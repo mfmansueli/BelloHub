@@ -7,10 +7,10 @@ import AuthenticationServices
 import Foundation
 import Observation
 
-/// State and actions of Account (7.1): her name and business name (saved on Save), the read-only facts (phone,
-/// profession, region), sign-out and the delete-account flow with its export-first offer. A professional who signed
-/// in with Apple confirms the deletion with the native Apple button: Apple requires the token to be revoked when the
-/// account goes (D44), and only a fresh authorization code can do that, so it is read at that moment and never
+/// State and actions of Account (7.1): her name, business name and social media @ (saved on Save), the read-only facts
+/// (phone, profession, region), sign-out and the delete-account flow with its export-first offer. A professional who
+/// signed in with Apple confirms the deletion with the native Apple button: Apple requires the token to be revoked when
+/// the account goes (D44), and only a fresh authorization code can do that, so it is read at that moment and never
 /// stored. The VM imports `AuthenticationServices` only for the request and result types of that button, like
 /// `AppleSignInViewModel`; the credential itself comes through `AppleCredentialProviding`.
 @MainActor
@@ -18,6 +18,7 @@ import Observation
 final class AccountViewModel {
     var displayName: String
     var businessName: String
+    var socialHandle: String
     private(set) var isSaving = false
     private(set) var saved = false
     private(set) var errorMessage: String?
@@ -65,6 +66,7 @@ final class AccountViewModel {
         self.signOut = signOut
         displayName = profile.profile?.displayName ?? ""
         businessName = profile.profile?.businessName ?? ""
+        socialHandle = profile.profile?.socialHandle ?? ""
         phoneE164 = session.user?.phoneE164
         userID = session.user?.id
         signInMethod = session.user?.method
@@ -94,8 +96,10 @@ final class AccountViewModel {
     var businessNameIssue: AccountRules.NameIssue? { AccountRules.businessNameIssue(businessName) }
 
     var canSave: Bool {
-        nameIssue == nil && businessNameIssue == nil && !isSaving
-            && AccountRules.hasChanges(displayName: displayName, businessName: businessName, profile: stored)
+        nameIssue == nil && businessNameIssue == nil && SocialHandle.issue(socialHandle) == nil && !isSaving
+            && AccountRules.hasChanges(
+                displayName: displayName, businessName: businessName, socialHandle: socialHandle, profile: stored
+            )
     }
 
     /// Hidden for an Apple account with no phone (`AccountRules.showsSignInPhone`).
@@ -121,10 +125,12 @@ final class AccountViewModel {
         defer { isSaving = false }
         updated.displayName = AccountRules.cleaned(displayName)
         updated.businessName = AccountRules.cleaned(businessName)
+        updated.socialHandle = SocialHandle.normalized(socialHandle)
         do {
             try await profile.saveProfile(updated)
             displayName = updated.displayName
             businessName = updated.businessName
+            socialHandle = updated.socialHandle ?? ""
             saved = true
             toasts?.announce(SettingsToastText.saved, haptic: true)
         } catch {

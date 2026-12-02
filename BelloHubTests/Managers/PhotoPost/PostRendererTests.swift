@@ -88,6 +88,42 @@ struct PostRendererTests {
         #expect(exif?[kCGImagePropertyExifDateTimeOriginal] == nil)
     }
 
+    @Test("The longest @ is drawn whole, where reading starts, clear of the mark", arguments: ["en", "ar"])
+    func handle(language: String) throws {
+        FontRegistry.registerAll()
+        let locale = Locale(identifier: language)
+        let image = try PostFixtures.image()
+        func footer(handle: String?) throws -> CGImage {
+            let page = PostPage(
+                template: .sideBySide,
+                layout: PostLayout.make(
+                    .sideBySide, format: .feed, photoCount: 2, isRightToLeft: language == "ar"
+                ),
+                title: "", subtitle: nil, name: "", handle: handle, showsMark: true,
+                pictures: (0..<2).map { PostPage.Picture(photoID: UUID(), image: image, label: "\($0)") },
+                number: 1, count: 1, locale: locale
+            )
+            let data = try renderer.jpeg(of: PostCanvasView(page: page), size: page.layout.size)
+            let drawn = try #require(UIImage(data: data)?.cgImage)
+            return try #require(drawn.cropping(to: page.layout.footer))
+        }
+        let without = try footer(handle: nil)
+        let with = try footer(handle: "@" + String(repeating: "wm", count: 15))
+        // The columns the @ changed: all on its own side of the mark (about 290 px), from the footer's very edge.
+        let changed = try stride(from: 0, to: with.width, by: 4).filter { column in
+            try stride(from: 20, to: with.height - 20, by: 3).contains { row in
+                try difference(without, with, column: column, row: row) > 60
+            }
+        }
+        let first = try #require(changed.first), last = try #require(changed.last)
+        if language == "ar" {
+            #expect(last > with.width - 30 && first > 300)
+        } else {
+            #expect(first < 30 && last < with.width - 300)
+        }
+        #expect(last - first > 300, "the whole name, not its beginning")
+    }
+
     @Test("Bytes that are not a picture are refused")
     func unreadable() async {
         await #expect(throws: PhotoProcessingError.unreadable) { try await renderer.photo(from: Data([1, 2, 3])) }

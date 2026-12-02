@@ -46,9 +46,12 @@ enum AccountRules {
     }
 
     /// Whether the form holds something different from the stored profile.
-    static func hasChanges(displayName: String, businessName: String, profile: ProfessionalProfile?) -> Bool {
+    static func hasChanges(
+        displayName: String, businessName: String, socialHandle: String, profile: ProfessionalProfile?
+    ) -> Bool {
         guard let profile else { return false }
         return cleaned(displayName) != profile.displayName || cleaned(businessName) != profile.businessName
+            || SocialHandle.normalized(socialHandle) != profile.socialHandle
     }
 
     /// The count the delete offer step says (ENTRY-04): only a known number above zero; none to cancel, or the server

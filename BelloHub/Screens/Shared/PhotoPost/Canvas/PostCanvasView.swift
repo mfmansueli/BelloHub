@@ -110,7 +110,7 @@ struct PostCanvasView: View {
     private var footer: some View {
         let room = page.layout.footer
         return HStack(spacing: PostMetrics.footerGap) {
-            FittedPostName(name: page.name, color: page.palette.ink2, height: room.height)
+            FittedPostName(lines: page.signature, color: page.palette.ink2, height: room.height)
             if page.showsMark {
                 HStack(spacing: PostMetrics.markGap) {
                     BrandMark(size: PostMetrics.mark)

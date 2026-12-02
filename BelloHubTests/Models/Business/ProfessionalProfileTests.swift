@@ -44,6 +44,12 @@ struct ProfessionalProfileTests {
         let decoded = try JSONDecoder().decode(ProfessionalProfile.self, from: JSONEncoder().encode(profile))
         #expect(decoded == profile)
 
+        profile.socialHandle = "@studiomarina"
+        #expect(try JSONDecoder().decode(ProfessionalProfile.self, from: JSONEncoder().encode(profile)) == profile)
+        let without = try JSONEncoder().encode(makeProfile())
+        #expect(String(bytes: without, encoding: .utf8)?.contains("socialHandle") == false, "as before D143o")
+        #expect(try JSONDecoder().decode(ProfessionalProfile.self, from: without).socialHandle == nil)
+
         let future = Data(#"["astronaut"]"#.utf8)
         #expect(try JSONDecoder().decode([ProfessionID].self, from: future) == [.other])
         #expect(try JSONDecoder().decode([ClientTerm].self, from: Data(#"["comrade"]"#.utf8)) == [.client])

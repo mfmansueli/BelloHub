@@ -39,7 +39,7 @@ A BOOKING LINK THAT WORKS WHILE YOU DO
 A RECORD THAT REMEMBERS EVERY CLIENT
 • Before you start: what you noted, like an allergy, and the last appointment, on one screen
 • Appointment history, notes, habits and treatment plans
-• Before and after photos kept with the appointment, never in your camera roll
+• Before and after photos kept with the appointment, not in your camera roll
 • Health forms filled in before the appointment, arriving sealed on your iPhone
 • Records can be edited for 24 hours; after that, changes are added as dated corrections
 • Follow-ups by treatment interval, and the clients who haven't come back

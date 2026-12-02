@@ -43,10 +43,18 @@ struct AccountRulesTests {
     @Test("Changes are measured against the stored profile after cleaning")
     func changes() {
         let profile = makeProfile(name: "Maria Silva", business: "Glow")
-        #expect(!AccountRules.hasChanges(displayName: " Maria Silva ", businessName: "Glow", profile: profile))
-        #expect(AccountRules.hasChanges(displayName: "Maria S.", businessName: "Glow", profile: profile))
-        #expect(AccountRules.hasChanges(displayName: "Maria Silva", businessName: "", profile: profile))
-        #expect(!AccountRules.hasChanges(displayName: "Maria", businessName: "", profile: nil), "nothing to compare")
+        func hasChanges(
+            _ name: String = "Maria Silva", _ business: String = "Glow", _ handle: String = "",
+            from profile: ProfessionalProfile?
+        ) -> Bool {
+            AccountRules.hasChanges(displayName: name, businessName: business, socialHandle: handle, profile: profile)
+        }
+        #expect(!hasChanges(" Maria Silva ", from: profile))
+        #expect(hasChanges("Maria S.", from: profile))
+        #expect(hasChanges("Maria Silva", "", from: profile))
+        #expect(!hasChanges("Maria", "", from: nil), "nothing to compare")
+        #expect(hasChanges("Maria Silva", "Glow", "glow", from: profile))
+        #expect(!hasChanges("Maria Silva", "Glow", " @ ", from: profile), "a lone @ is no @")
     }
 
     @Test("The delete offer says a count only when there are visits to cancel and the server could say (ENTRY-04)")

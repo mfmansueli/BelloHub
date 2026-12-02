@@ -6,9 +6,10 @@
 import SwiftUI
 import UIKit
 
-/// The system share sheet for the post's pictures. `ShareLink` cannot leave a destination out, and a client's photo
-/// never goes to the camera roll (docs/06), so the sheet is wrapped here like `ActivityShareSheet`, which needs a file;
-/// these pictures are never written to one.
+/// The system share sheet for the post's pictures. It leaves Save Image out: the editor's own Save is the one way to
+/// Photos (D143n), which says when it is done, refused or failed and saves a carousel whole. `ShareLink` cannot leave
+/// a destination out, so the sheet is wrapped here like `ActivityShareSheet`, which needs a file; these pictures are
+/// never written to one.
 struct PostShareSheet: UIViewControllerRepresentable {
     static let excluded: [UIActivity.ActivityType] = [.saveToCameraRoll]
 
