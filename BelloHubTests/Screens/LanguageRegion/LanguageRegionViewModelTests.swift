@@ -93,6 +93,18 @@ struct LanguageRegionViewModelTests {
         #expect(try await world.repository.profile()?.bookingLocaleIDs == ["pt-BR", "es"])
     }
 
+    @Test("The sample messages sign with her name and leave no word in braces, in any language",
+          arguments: AppLocalization.allCases)
+    func sampleMessagesAreFilled(localization: AppLocalization) async throws {
+        let viewModel = try await makeWorld().viewModel
+
+        viewModel.choose(localization)
+
+        let messages = viewModel.preview.messages
+        #expect(messages.contains { $0.contains("Maria Silva") }, "\(localization.rawValue) does not sign")
+        #expect(messages.allSatisfy { !$0.contains("{") }, "\(localization.rawValue): \(messages)")
+    }
+
     @Test("Switching the language to Arabic flips the previews to right-to-left text")
     func arabicPreview() async throws {
         let viewModel = try await makeWorld().viewModel

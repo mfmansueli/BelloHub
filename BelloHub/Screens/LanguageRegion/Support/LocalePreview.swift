@@ -22,7 +22,8 @@ struct LocalePreview: Equatable, Sendable {
     let policyLines: [String]
 
     static func make(
-        draft: LanguageRegionDraft, preset: RegionPreset?, professionalName: String, timeZone: TimeZone, now: Date,
+        draft: LanguageRegionDraft, preset: RegionPreset?, professionalName: String, businessName: String,
+        timeZone: TimeZone, now: Date,
         policy: (cancellation: CancellationPolicy, noShow: NoShowPolicy)? = nil
     ) -> LocalePreview {
         let week = LanguageRegionRules.effectiveWeekConfig(draft)
@@ -47,7 +48,8 @@ struct LocalePreview: Equatable, Sendable {
         }
         let values = QuickReplyValues(
             name: "Ana", service: sampleService(in: draft.localization), startsAt: now.addingTimeInterval(86_400),
-            link: BookingLink(slug: BookingSlug.make(from: professionalName) ?? "maria").messageText
+            link: BookingLink(slug: BookingSlug.make(from: professionalName) ?? "maria").messageText,
+            business: businessName
         )
         let messages = [BuiltInQuickReply.confirm, .late].map {
             QuickReplyRenderer.render(

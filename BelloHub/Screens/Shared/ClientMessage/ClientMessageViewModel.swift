@@ -114,9 +114,8 @@ final class ClientMessageViewModel {
                 values = ClientMessageComposer.values(
                     for: request.kind, client: loaded,
                     lastServiceName: ClientMessageComposer.lastServiceName(in: history),
-                    link: link, location: setup.setup.location
+                    link: link, location: setup.setup.location, business: businessName
                 )
-                values.business = businessName
             }
             if draft.isEmpty || draft == writtenDraft, !hasNoFormLink {
                 draft = text(for: loaded, history: history, link: link)
@@ -228,7 +227,7 @@ final class ClientMessageViewModel {
         let comeBack = setup.quickReplies.first { $0.builtInKey == BuiltInQuickReply.comeBack.rawValue }
         let values = ClientMessageComposer.values(
             for: request.kind, client: client, lastServiceName: ClientMessageComposer.lastServiceName(in: history),
-            link: link, location: setup.setup.location
+            link: link, location: setup.setup.location, business: businessName
         )
         return ClientMessageComposer.text(
             for: request.kind, comeBack: comeBack, values: values, localization: business.localization,

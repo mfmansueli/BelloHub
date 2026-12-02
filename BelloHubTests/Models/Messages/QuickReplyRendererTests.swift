@@ -115,6 +115,22 @@ struct QuickReplyRendererTests {
             == ["{name}", "{service}", "{date}", "{time}", "{link}", "{address}", "{business}", "{aftercare}"])
     }
 
+    // MARK: - {business}
+
+    @Test("Her messages sign with her business, and with no name known the sign-off goes with its line")
+    func business() {
+        var signed = values
+        signed.business = "Maria Beauty"
+        let template = "Hi {name}!\n\nThank you,\n{business}"
+        #expect(QuickReplyRenderer.render(template, values: signed, formatters: formatters())
+            == "Hi Ana!\n\nThank you,\nMaria Beauty")
+        for none in [nil, "", "  "] {
+            signed.business = none
+            #expect(QuickReplyRenderer.render(template, values: signed, formatters: formatters())
+                == "Hi Ana!\n\nThank you,")
+        }
+    }
+
     // MARK: - {address}
 
     private let addressBlock =

@@ -177,6 +177,18 @@ struct QuickRepliesViewModelTests {
         #expect(text == "sábado, 3 de outubro 15:00")
     }
 
+    @Test("No ready-made message leaves a word in braces in its preview, and the confirmation signs with her name",
+          arguments: AppLocalization.allCases)
+    func previewFillsEveryReadyMadeMessage(localization: AppLocalization) async throws {
+        let rig = try await make(localeID: localization.rawValue)
+        for reply in rig.model.replies {
+            let text = rig.model.preview(of: reply.text)
+            #expect(!text.contains("{"), "\(localization.rawValue) \(reply.builtInKey ?? ""): \(text)")
+        }
+        let confirm = try #require(rig.model.replies.first { $0.builtIn == .confirm })
+        #expect(rig.model.preview(of: confirm.text).contains("Maria Silva"))
+    }
+
     @Test("Unknown words are reported and sent as written")
     func unknown() async throws {
         let rig = try await make()
