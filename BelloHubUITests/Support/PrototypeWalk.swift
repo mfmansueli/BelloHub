@@ -92,20 +92,17 @@ final class PrototypeWalk {
 
     /// Opens a menu or a small box over the screen, saves it and closes it again by tapping beside it.
     @discardableResult
-    func peek(_ code: String, _ identifier: String, away: CGFloat = 0.06) -> Bool {
+    func peek(_ code: String, _ identifier: String) -> Bool {
         guard tap(identifier) else { return false }
-        return peeked(code, away: away)
+        return peeked(code)
     }
 
     /// The menu the last tap opened.
     @discardableResult
-    func peeked(_ code: String, away: CGFloat = 0.06) -> Bool {
-        let menu = app.collectionViews.firstMatch
-        let opened = XCUIElement.poll(timeout: 4) {
-            menu.exists && menu.frame.width <= Self.widestMenu && menu.frame.height > 0
-        }
+    func peeked(_ code: String) -> Bool {
+        let opened = XCUIElement.poll(timeout: 4) { isMenuOpen }
         if opened { save(code) } else { miss("\(code): no menu") }
-        tapAway(dy: away)
+        closeMenu()
         return opened
     }
 
@@ -267,6 +264,25 @@ final class PrototypeWalk {
     // MARK: - Private
 
     private static let widestMenu: CGFloat = 320
+
+    private var isMenuOpen: Bool {
+        let menu = app.collectionViews.firstMatch
+        return menu.exists && menu.frame.width <= Self.widestMenu && menu.frame.height > 0
+    }
+
+    /// Taps beside the menu until it is gone: a tap in the status bar never reaches the app, and a menu left open
+    /// takes the next tap of the walk (its options were chosen by accident in the second run).
+    private func closeMenu() {
+        strayed()
+        let screen = app.windows.firstMatch.frame
+        for (dx, dy) in [(0.5, 0.1), (0.5, 0.96), (0.03, 0.5), (0.97, 0.5), (0.5, 0.3)] where isMenuOpen {
+            let point = CGPoint(x: screen.width * dx, y: screen.height * dy)
+            guard !app.collectionViews.firstMatch.frame.contains(point) else { continue }
+            app.coordinate(withNormalizedOffset: CGVector(dx: dx, dy: dy)).tap()
+            _ = XCUIElement.poll(timeout: 2) { !isMenuOpen }
+        }
+        if isMenuOpen { miss("a menu stayed open") }
+    }
 
     /// A slow drag in the margin, with a stop at the end: the screen moves a little more than half its height and
     /// nothing is skipped, as a swipe's run does.

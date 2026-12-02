@@ -21,7 +21,7 @@ extension PrototypeShotsUITests {
         walk(Self.home) { screen in
             screen.tap("home.avatarButton")
             screen.shot("IN-04", "home.quickAccess.services")
-            screen.peek("IN-29", "home.quickAccess.photo", away: 0.9)
+            screen.peek("IN-29", "home.quickAccess.photo")
             screen.waits("home.quickAccess.services")
             screen.strayed()
             screen.parts("IN-22", "IN-23")

@@ -14,7 +14,7 @@ extension PrototypeShotsUITests {
     func walkRecord() {
         walkProfile(["-uiRecordPhotos"]) { screen in
             screen.shot("FC-01", "clientProfile.name")
-            screen.peek("FC-40", "clientProfile.photoMenu", away: 0.9)
+            screen.peek("FC-40", "clientProfile.photoMenu")
             screen.strayed()
             screen.scrolled("FC-02")
             screen.swipeDown()
@@ -55,7 +55,7 @@ extension PrototypeShotsUITests {
             guard screen.app.scrollUntilExists(tile, limit: 8) else { return screen.miss("FC-11: no open photo") }
             screen.app.bringIntoView(tile)
             guard screen.hold(tile, named: "the photo of FC-11") else { return }
-            screen.peeked("FC-11", away: 0.1)
+            screen.peeked("FC-11")
             _ = tile.waitToBeHittable(timeout: 5)
             screen.tap(tile, named: "photo")
             screen.shot("FC-12", "photoViewer.pages")
@@ -120,7 +120,7 @@ extension PrototypeShotsUITests {
             screen.type("Hidratação", "sessionPlan.nameField")
             screen.tap("sessionPlan.saveButton")
             screen.shot("FC-33", "sessionPlan.bookButton")
-            screen.peek("FC-55", "sessionPlan.menu", away: 0.6)
+            screen.peek("FC-55", "sessionPlan.menu")
             screen.strayed()
             screen.scrolled("FC-63")
         }
@@ -132,7 +132,7 @@ extension PrototypeShotsUITests {
             screen.shot("FC-17", "visitDetail.overview")
             screen.parts("FC-18", "FC-64")
             screen.swipeDown(3)
-            screen.peek("FC-19", "visitDetail.menu", away: 0.7)
+            screen.peek("FC-19", "visitDetail.menu")
             screen.strayed()
             screen.tap("visitDetail.setDayInline")
             screen.shot("FC-51", screen.app.datePickers.firstMatch, named: "the day")

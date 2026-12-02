@@ -49,7 +49,7 @@ extension PrototypeShotsUITests {
         }
         walk(Self.more + ["-uiTimeZoneNotice", "-uiTab", "calendar"], environment: ["TZ": "Europe/Rome"]) { screen in
             screen.shot("AG-16", "calendar.timeZoneNotice", timeout: 15)
-            screen.peek("AG-17", "calendar.timeZoneNotice", away: 0.9)
+            screen.peek("AG-17", "calendar.timeZoneNotice")
         }
     }
 

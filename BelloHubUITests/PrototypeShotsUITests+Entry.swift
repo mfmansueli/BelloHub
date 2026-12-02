@@ -110,7 +110,7 @@ extension PrototypeShotsUITests {
         walk(Self.more) { screen in
             screen.settings("more.accountRow")
             screen.shot("EN-24", "account.nameField")
-            screen.peek("EN-37", "account.photo", away: 0.9)
+            screen.peek("EN-37", "account.photo")
             screen.waits("account.nameField")
             screen.strayed()
             screen.shot("EN-25", bringing: "account.deleteButton")

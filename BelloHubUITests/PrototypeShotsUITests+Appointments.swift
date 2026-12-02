@@ -32,7 +32,7 @@ extension PrototypeShotsUITests {
             screen.tap("serviceEditor.timingDisclosure")
             screen.shot("AD-37", bringing: "serviceEditor.timingDisclosure")
             screen.strayed()
-            screen.parts("AD-38", "AD-39")
+            screen.scrolled("AD-38")
             screen.peek("AD-40", "serviceEditor.priceModeMenu")
             screen.peek("AD-41", "serviceEditor.followUpMenu")
         }
@@ -61,6 +61,8 @@ extension PrototypeShotsUITests {
             screen.waits("newAppointment.clientRow")
             screen.peek("AD-31", "newAppointment.planPicker")
             screen.strayed()
+            let nextDay = screen.app.buttons["newAppointment.nextDayButton"]
+            if screen.app.scrollUntilExists(nextDay, limit: 4) { screen.tap(nextDay, named: "next day") }
             screen.tap("newAppointment.showAllTimesButton")
             screen.shot("AD-32", screen.app.chips(prefix: "newAppointment.slot.").first ?? screen.app, named: "times")
             screen.tap("newAppointment.anotherTimeButton")
@@ -97,7 +99,7 @@ extension PrototypeShotsUITests {
         walk(Self.appointments) { screen in
             screen.tap("debugAppointments.upcoming")
             screen.shot("AD-10", "appointment.clientRecordLink", timeout: 20)
-            screen.parts("AD-11", "AD-12")
+            screen.scrolled("AD-11")
             screen.tap("appointment.sheConfirmedButton")
             screen.shot("AD-43", screen.app.navigationBars.firstMatch, named: "confirmed")
         }
@@ -133,8 +135,6 @@ extension PrototypeShotsUITests {
             screen.shot("AD-15", "cancelAppointment.form")
             screen.tap("cancelAppointment.who.client")
             screen.shot("AD-49", "cancelAppointment.form")
-            screen.scrolled("AD-50")
-            screen.swipeDown()
             screen.tap("cancelAppointment.who.professional")
             screen.tap("cancelAppointment.confirmButton")
             screen.shot("AD-16", "cancelAppointment.done")
