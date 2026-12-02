@@ -10,7 +10,7 @@ extension PrototypeShotsUITests {
     func walkHome() {
         walk(Self.home) { screen in
             screen.shot("IN-01", "home.next")
-            screen.parts("IN-02", "IN-20", "IN-21")
+            screen.parts("IN-02", "IN-20")
             screen.swipeDown(4)
             screen.tap("home.quick.registerVisit")
             screen.shot("IN-05", "clientPicker.list")
@@ -24,7 +24,7 @@ extension PrototypeShotsUITests {
             screen.peek("IN-29", "home.quickAccess.photo")
             screen.waits("home.quickAccess.services")
             screen.strayed()
-            screen.parts("IN-22", "IN-23")
+            screen.scrolled("IN-22")
         }
     }
 

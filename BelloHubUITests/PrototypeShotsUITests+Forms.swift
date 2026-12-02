@@ -72,7 +72,7 @@ extension PrototypeShotsUITests {
             screen.shot("FO-15", "formLink.cancelConfirmButton")
             screen.tap("formLink.cancelConfirmButton")
             _ = screen.app.buttons["formLink.cancelConfirmButton"].waitToVanish(timeout: 6)
-            screen.shot("FO-29", "formLink.status")
+            screen.shot("FO-29", "formLink.gone")
         }
         walkProfile { screen in
             openSend(screen)
@@ -90,8 +90,11 @@ extension PrototypeShotsUITests {
             screen.shot("FO-20", bringing: "formReview.answers")
             screen.tap("formReview.decision.updateField")
             screen.shot("FO-21", "formReview.decision.updateField")
-            screen.tap("formReview.chooseField")
-            screen.shot("FO-22", screen.app.navigationBars.element(boundBy: 0), named: "the field to change")
+            screen.strayed()
+            let choose = screen.app.buttons["formReview.chooseField"].firstMatch
+            screen.app.bringIntoView(choose, clearOf: screen.app.buttons["formReview.finish"])
+            screen.tap(choose, named: "formReview.chooseField")
+            screen.shot("FO-22", "changeConfirm.close")
         }
         walkProfile(["-uiFormAnswers"]) { screen in
             screen.tap("clientRecord.news")
