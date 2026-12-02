@@ -51,6 +51,5 @@ struct CameraOverlayRow: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .contain)
-        .accessibilitySortPriority(2)
     }
 }

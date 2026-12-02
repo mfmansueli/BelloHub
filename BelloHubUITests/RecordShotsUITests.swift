@@ -102,7 +102,8 @@ final class RecordShotsUITests: XCTestCase {
         let tile = app.buttons["clientRecord.photos.photo.\(Self.openPhotoID)"]
         guard tile.exists, tile.isHittable else { return }
         tile.press(forDuration: 1.2)
-        save(app, "\(prefix)-5-photos-menu")
+        // One picture: the page capture scrolls, and scrolling closes the menu.
+        saveScreen(app, "\(prefix)-5-photos-menu")
         // A tap away from the menu closes it (one on the status bar did not).
         app.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.3)).tap()
         XCTAssertTrue(tile.waitToBeHittable(timeout: 5), "\(prefix): the menu did not close")
@@ -115,5 +116,9 @@ final class RecordShotsUITests: XCTestCase {
 
     private func save(_ app: XCUIApplication, _ name: String) {
         app.savePages(name, in: folder)
+    }
+
+    private func saveScreen(_ app: XCUIApplication, _ name: String) {
+        try? app.screenshot().pngRepresentation.write(to: folder.appendingPathComponent("\(name).png"))
     }
 }

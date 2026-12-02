@@ -59,7 +59,9 @@ struct CameraLiveView: View {
                 .accessibilityLabel(Text("treatmentFlow.camera.preview"))
                 .accessibilityAddTraits(.isImage)
                 .accessibilityIdentifier("treatmentFlow.camera.preview")
-                .accessibilitySortPriority(3)
+                // Behind what is drawn over it: a higher priority also puts it in front of the buttons for VoiceOver's
+                // touch, which then cannot reach them.
+                .accessibilitySortPriority(-2)
             VStack(alignment: .leading, spacing: 0) {
                 CameraNotices(viewModel: viewModel)
                 Spacer(minLength: Spacing.sm)
