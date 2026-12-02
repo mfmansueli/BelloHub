@@ -188,7 +188,8 @@ def take_hotspots(folder, screens):
         elif code in screens and name.endswith('.tree.json'):
             hot[code] = hotspots.elements(read_json(os.path.join(folder, name), []))
         elif code in screens and name == code + '.json':
-            hot[code] = read_json(os.path.join(folder, name), {})
+            saved = read_json(os.path.join(folder, name), {})
+            hot[code] = dict(saved, els=hotspots.uncovered(saved['els']))
     write_rows(HOT, [f'{json.dumps(c)}:{short(hot[c])}' for c in sorted(hot) if c in screens], '{}')
     write_rows(WALK, [short(link) for link in sorted(walk, key=lambda l: (l['to'], l['id']))], '[]')
 

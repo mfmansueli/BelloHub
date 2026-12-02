@@ -105,6 +105,8 @@ def elements(tree):
     named = {f['_node'] for f in found if f['id']}
     kept = []
     for one in found:
+        if not one['id'] and not one['label'] and one['kind'] == 'switch' and any(p in named for p in one['_up']):
+            continue
         if not one['id'] and one['kind'] == 'button':
             if any(p in named for p in one['_up']):
                 continue
@@ -131,7 +133,35 @@ def elements(tree):
             once.add(key)
             unique.append(k)
     dismiss = outside(tree, size, menu)
-    return dict(size=size, els=([dismiss] if dismiss else []) + unique)
+    return dict(size=size, els=uncovered(([dismiss] if dismiss else []) + unique))
+
+
+def uncovered(els):
+    """A small element lies over a big one in the prototype, so a big one whose middle is covered keeps its largest
+    free strip: its own place is where its middle is. With no free strip it is left out: what covers it answers."""
+    out = []
+    for one in els:
+        frame = [one['x'], one['y'], one['w'], one['h']]
+        smaller = [o for o in els if o is not one and o['w'] * o['h'] <= one['w'] * one['h']
+                   and (o['w'] * o['h'] < one['w'] * one['h'] or els.index(o) > els.index(one))]
+        for _ in range(12):
+            x, y, w, h = frame
+            over = next((o for o in smaller if inside((x + w / 2, y + h / 2), (o['x'], o['y'], o['w'], o['h']))), None)
+            if over is None:
+                break
+            right, bottom = over['x'] + over['w'], over['y'] + over['h']
+            strips = [[x, y, w, over['y'] - y - 1], [x, bottom + 1, w, y + h - bottom - 1],
+                      [x, y, over['x'] - x - 1, h], [right + 1, y, x + w - right - 1, h]]
+            strips = [s for s in strips if s[2] >= 12 and s[3] >= 12]
+            if not strips:
+                frame = None
+                break
+            frame = max(strips, key=lambda s: s[2] * s[3])
+        else:
+            frame = None
+        if frame:
+            out.append(dict(one, x=frame[0], y=frame[1], w=frame[2], h=frame[3]))
+    return out
 
 
 def outside(tree, size, menu):
