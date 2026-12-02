@@ -14,20 +14,24 @@ import UniformTypeIdentifiers
 struct PostShareItemTests {
     private struct Failure: Error {}
 
+    @MainActor private final class Drawn {
+        var pages: [Int] = []
+    }
+
     @Test("The provider hands over one JPEG, drawn when it is asked for, under a neutral name")
     func provider() async throws {
-        var drawn: [Int] = []
+        let drawn = Drawn()
         let item = PostShareItem(id: 1) { page in
-            drawn.append(page)
+            drawn.pages.append(page)
             return Data([1, 2, 3])
         }
         let provider = item.provider()
         #expect(provider.registeredTypeIdentifiers == [UTType.jpeg.identifier])
         #expect(provider.suggestedName == "bello-hub-2")
-        #expect(drawn.isEmpty, "nothing is drawn before a place asks")
+        #expect(drawn.pages.isEmpty, "nothing is drawn before a place asks")
         let data = try await load(provider)
         #expect(data == Data([1, 2, 3]))
-        #expect(drawn == [1])
+        #expect(drawn.pages == [1])
     }
 
     @Test("A picture that can't be drawn is an error, never an empty picture")

@@ -7,9 +7,9 @@
 import SwiftUI
 import Testing
 
-/// Every template and format of the published picture, with the longest names: the longest words, right to left, and the
-/// two first markets in the everyday run, every localization in the full sweep. The picture never follows the theme or
-/// the text size, which the cells (light and dark, default and AX3) hold it to.
+/// Every template and format of the published picture, with the longest names: the longest words, right to left, and
+/// the two first markets in the everyday run, every localization in the full sweep. The picture never follows the theme
+/// or the text size, which the cells (light and dark, default and AX3) hold it to.
 @MainActor
 @Suite("Post canvas snapshots")
 struct PostCanvasSnapshotTests {
