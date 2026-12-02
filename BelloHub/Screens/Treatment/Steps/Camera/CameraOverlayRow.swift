@@ -4,6 +4,7 @@
 //
 
 import SwiftUI
+import TipKit
 
 /// The controls along the bottom of the picture (D143e): the earlier photo on or off, how strongly it shows (only while
 /// it is on), and 2x on the iPhones that have it.

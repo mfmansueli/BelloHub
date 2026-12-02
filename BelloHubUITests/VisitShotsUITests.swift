@@ -77,55 +77,6 @@ final class VisitShotsUITests: XCTestCase {
         }
     }
 
-    /// CAM-1/CAM-2 (D143): the camera before and after, low light with a lean and 2x, and the review, at the default
-    /// size and AX3. Run alone: scripts/test.sh only BelloHubUITests/VisitShotsUITests/testCameraShots
-    func testCameraShots() {
-        let combos = ["pt-BR", "de", "ar"].flatMap { locale in
-            [false, true].map { Combo(locale: locale, large: $0, dark: true) }
-        }
-        for combo in combos {
-            let app = launch(combo, [
-                "-uiSeed", "clientWithHealth", "-uiRoute", "treatmentFlow", "-uiTreatmentFlow", "-uiCamera", "scripted",
-                "-uiCameraState", "tilted,zoom,lowLight,tip"
-            ])
-            guard openCamera(app) else { app.terminate(); continue }
-            shot("c1-before-low-light", combo)
-            let flash = app.buttons["treatmentFlow.camera.flashToggle"]
-            if flash.exists { flash.tap() }
-            _ = app.element("treatmentFlow.camera.lowLight").waitToVanish(timeout: 5)
-            shot("c2-before-flash", combo)
-            app.tapButton("treatmentFlow.camera.captureButton")
-            guard app.element("treatmentFlow.camera.reviewScreen").waitToExist(timeout: 10) else {
-                app.terminate()
-                continue
-            }
-            shot("c3-review", combo)
-            app.swipeUp()
-            shot("c4-review-bottom", combo)
-            app.tapButton("treatmentFlow.camera.saveButton")
-            _ = app.element(withPrefix: "treatmentFlow.photos.row.").waitToExist(timeout: 20)
-            guard openCamera(app) else { app.terminate(); continue }
-            _ = app.popovers.firstMatch.waitToExist(timeout: 3)
-            shot("c5-after-tip", combo)
-            app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.3)).tap()
-            _ = app.popovers.firstMatch.waitToVanish(timeout: 3)
-            shot("c6-after", combo)
-            app.buttons["treatmentFlow.camera.kindPicker"].firstMatch.tap()
-            _ = app.element("treatmentFlow.camera.kind.progress").waitToExist(timeout: 3)
-            shot("c7-kind-menu", combo)
-            app.terminate()
-        }
-    }
-
-    private func openCamera(_ app: XCUIApplication) -> Bool {
-        guard app.element("treatmentFlow.form").waitToExist(timeout: 30) else { return false }
-        let take = app.buttons["treatmentFlow.photos.takeButton"]
-        guard take.waitToExist(timeout: 10) else { return false }
-        app.scrollAboveBottomBar(take)
-        app.tapButton("treatmentFlow.photos.takeButton")
-        return app.buttons["treatmentFlow.camera.captureButton"].waitToExist(timeout: 15)
-    }
-
     func testCorrectionAndReactionShots() {
         for combo in combos {
             let app = launch(combo, ["-uiSeed", "clientWithHealth", "-uiRecords", "-uiRoute", "recordHistory"])

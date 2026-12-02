@@ -119,16 +119,60 @@ final class CameraUITests: XCTestCase {
         }
     }
 
+    // MARK: - Shots
+
+    /// Screenshots of every state, at the default size and AX3 (not committed):
+    /// TEST_RUNNER_SCREENSHOT_DIR=<folder> scripts/test.sh only BelloHubUITests/CameraUITests
+    func testShots() throws {
+        guard let path = ProcessInfo.processInfo.environment["SCREENSHOT_DIR"] else {
+            throw XCTSkip("set SCREENSHOT_DIR to capture the camera")
+        }
+        continueAfterFailure = true
+        let folder = URL(fileURLWithPath: path, isDirectory: true)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        for locale in ["pt-BR", "de", "ar"] {
+            for size in [nil, "UICTContentSizeCategoryAccessibilityL"] {
+                try shootStates(locale: locale, textSize: size) { name in
+                    let tag = "\(locale)-\(size == nil ? "default" : "ax3")-\(name).png"
+                    try XCUIScreen.main.screenshot().pngRepresentation.write(to: folder.appendingPathComponent(tag))
+                }
+            }
+        }
+    }
+
+    private func shootStates(locale: String, textSize: String?, shot: (String) throws -> Void) throws {
+        let app = openCamera(state: "tilted,zoom,lowLight", textSize: textSize, locale: locale)
+        defer { app.terminate() }
+        _ = app.element("treatmentFlow.camera.lowLight").waitToExist(timeout: 5)
+        try shot("1-before-low-light")
+        app.tapButton("treatmentFlow.camera.flashToggle")
+        _ = app.element("treatmentFlow.camera.lowLight").waitToVanish(timeout: 5)
+        try shot("2-before-flash")
+        app.tapButton(capture)
+        XCTAssertTrue(app.element("treatmentFlow.camera.reviewScreen").waitToExist(timeout: 10))
+        try shot("3-review")
+        app.swipeUp()
+        try shot("4-review-bottom")
+        app.tapButton("treatmentFlow.camera.saveButton")
+        XCTAssertTrue(app.element(withPrefix: "treatmentFlow.photos.row.").waitToExist(timeout: 20))
+        reopen(app)
+        _ = app.element("treatmentFlow.camera.matched").waitToExist(timeout: 5)
+        try shot("5-after")
+        app.tapButton("treatmentFlow.camera.kindPicker")
+        _ = app.element("treatmentFlow.camera.kind.progress").waitToExist(timeout: 3)
+        try shot("6-kind-menu")
+    }
+
     // MARK: - Helpers
 
     private static let tipWords = "Line up the outline with the last photo"
 
-    private func openCamera(state: String? = nil, textSize: String? = nil) -> XCUIApplication {
+    private func openCamera(state: String? = nil, textSize: String? = nil, locale: String? = nil) -> XCUIApplication {
         var arguments = [
             "-uiSeed", "clientWithHealth", "-uiRoute", "treatmentFlow", "-uiTreatmentFlow", "-uiCamera", "scripted"
         ]
         if let state { arguments += ["-uiCameraState", state] }
-        let app = XCUIApplication.launchedForUITests(textSize: textSize, arguments: arguments)
+        let app = XCUIApplication.launchedForUITests(locale: locale, textSize: textSize, arguments: arguments)
         XCTAssertTrue(app.element("treatmentFlow.form").waitToExist(timeout: 30))
         reopen(app)
         return app
