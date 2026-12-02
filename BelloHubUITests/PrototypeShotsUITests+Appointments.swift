@@ -61,14 +61,12 @@ extension PrototypeShotsUITests {
             screen.tap("newAppointment.serviceRow")
             screen.tap("newAppointment.service.0")
             screen.waits("newAppointment.clientRow")
-            screen.peek("AD-31", "newAppointment.planPicker")
-            screen.strayed()
             let nextDay = screen.app.buttons["newAppointment.nextDayButton"]
             if screen.app.scrollUntilExists(nextDay, limit: 4) { screen.tap(nextDay, named: "next day") }
             screen.tap("newAppointment.showAllTimesButton")
             screen.shot("AD-32", screen.app.chips(prefix: "newAppointment.slot.").first ?? screen.app, named: "times")
             screen.tap("newAppointment.anotherTimeButton")
-            screen.scrolled("AD-33")
+            screen.shot("AD-33", bringing: "newAppointment.anotherTimeButton")
         }
     }
 
@@ -86,6 +84,8 @@ extension PrototypeShotsUITests {
             screen.tap("newAppointment.serviceRow")
             screen.tap("newAppointment.service.0")
             screen.shot("AD-06", "newAppointment.confirmButton")
+            screen.peek("AD-31", "newAppointment.planPicker")
+            screen.strayed()
             screen.tap("newAppointment.confirmButton")
             screen.shot("AD-07", "newAppointment.booked.title")
             screen.scrolled("AD-08")
