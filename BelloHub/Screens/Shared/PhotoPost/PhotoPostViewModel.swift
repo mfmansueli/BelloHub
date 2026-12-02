@@ -25,7 +25,7 @@ final class PhotoPostViewModel {
     private(set) var strokes: [BrushStroke] = []
     private(set) var isSearchingFaces = false
 
-    /// The photos that opened, in the order of the request.
+    /// The request's photos in its order, without those that could not be opened. Only what a template shows is open.
     private(set) var photos: [Photo] = []
     private var originals: [UUID: CGImage] = [:]
     /// What the preview shows: the photo, or the photo with its areas blurred.
@@ -93,19 +93,23 @@ final class PhotoPostViewModel {
         }
         isLoading = true
         errorMessage = nil
-        var opened: [Photo] = []
+        var available = request.photos
         var images: [UUID: CGImage] = [:]
-        for photo in request.photos {
+        // One that does not open gives its place to the next the rules choose, so the search starts again.
+        while let photo = PostPhotoRules.shown(from: available, sessionNumbers: request.sessionNumbers)
+            .first(where: { images[$0.id] == nil }) {
             guard let data = try? await repository.photoData(id: photo.id),
-                  let image = try? await tools.renderer.photo(from: data.image) else { continue }
-            opened.append(photo)
+                  let image = try? await tools.renderer.photo(from: data.image) else {
+                available.removeAll { $0.id == photo.id }
+                continue
+            }
             images[photo.id] = image
         }
-        if opened.isEmpty, !request.photos.isEmpty { return fail() }
-        photos = opened
+        if available.isEmpty, !request.photos.isEmpty { return fail() }
+        photos = available
         originals = images
         shown = images
-        isMissingPhotos = opened.count < request.photos.count
+        isMissingPhotos = available.count < request.photos.count
         if !templates.contains(template) { template = .sideBySide }
         isLoading = false
     }

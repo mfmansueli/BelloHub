@@ -58,6 +58,33 @@ struct PostPhotoRulesTests {
         #expect(choices.map(\.label) == [.kind(.progress), .kind(.progress)])
     }
 
+    @Test("Two progress photos carry their sessions; with one number missing both keep their word")
+    func progressPair() {
+        let photos = (0..<3).map { PostFixtures.photo(kind: .progress, day: $0, recordID: UUID()) }
+        let both = PostPhotoRules.choices(
+            from: photos, template: .sideBySide, sessionNumbers: [photos[0].id: 2, photos[2].id: 5]
+        )
+        #expect(both.map(\.label) == [.session(2), .session(5)])
+        let one = PostPhotoRules.choices(from: photos, template: .sideBySide, sessionNumbers: [photos[2].id: 5])
+        #expect(one.map(\.label) == [.kind(.progress), .kind(.progress)])
+    }
+
+    @Test("A treatment of 30 photos opens only what a template can show")
+    func shown() {
+        let photos = (0..<30).map { index in
+            PostFixtures.photo(
+                kind: index == 3 ? .before : index == 20 ? .after : .progress, day: index, recordID: UUID()
+            )
+        }
+        let shown = PostPhotoRules.shown(from: photos)
+        #expect(shown.count == 6)
+        for template in PostTemplate.allCases {
+            let ids = PostPhotoRules.choices(from: photos, template: template).map(\.photo.id)
+            #expect(Set(ids).isSubset(of: shown.map(\.id)))
+        }
+        #expect(PostPhotoRules.shown(from: []).isEmpty)
+    }
+
     @Test("One photo says what it is, and none gives nothing")
     func oneOrNone() {
         let photo = PostFixtures.photo(kind: .after, day: 0)

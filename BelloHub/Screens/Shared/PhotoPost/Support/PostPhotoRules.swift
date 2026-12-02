@@ -22,20 +22,36 @@ enum PostPhotoRules {
         guard let first = photos.first, let last = photos.last else { return [] }
         // One photo is whatever she took it as: "before" needs an "after" beside it.
         guard photos.count > 1 else { return [Choice(photo: first, label: .kind(first.kind))] }
-        return template == .progress ? progress(photos, sessionNumbers) : pair(photos, first, last)
+        return template == .progress ? progress(photos, sessionNumbers) : pair(photos, first, last, sessionNumbers)
+    }
+
+    /// Every photo some template shows. A long treatment has dozens of photos and an opened one takes about 12 MB, so
+    /// the editor opens only these.
+    static func shown(from photos: [Photo], sessionNumbers: [UUID: Int] = [:]) -> [Photo] {
+        let ids = Set(PostTemplate.available(photoCount: photos.count).flatMap { template in
+            choices(from: photos, template: template, sessionNumbers: sessionNumbers).map(\.photo.id)
+        })
+        return photos.filter { ids.contains($0.id) }
     }
 
     // MARK: - Private
 
     /// The kinds she chose, whatever their dates. With one of them missing, the first and the last photo, each with the
-    /// word of its own kind: the post never says something she did not choose.
-    private static func pair(_ photos: [Photo], _ first: Photo, _ last: Photo) -> [Choice] {
+    /// word of its own kind: the post never says something she did not choose. Two "progress" words tell nothing apart,
+    /// so those two carry their real sessions when both have one.
+    private static func pair(
+        _ photos: [Photo], _ first: Photo, _ last: Photo, _ numbers: [UUID: Int]
+    ) -> [Choice] {
         let chosen: [Photo]
         if let before = photos.last(where: { $0.kind == .before }),
            let after = photos.last(where: { $0.kind == .after }) {
             chosen = [before, after]
         } else {
             chosen = [first, last]
+        }
+        let sessions = chosen.compactMap { numbers[$0.id] }
+        if chosen.allSatisfy({ $0.kind == .progress }), sessions.count == chosen.count {
+            return zip(chosen, sessions).map { Choice(photo: $0, label: .session($1)) }
         }
         return chosen.map { Choice(photo: $0, label: .kind($0.kind)) }
     }

@@ -2151,10 +2151,12 @@ size, so nothing is cut. The editor follows light and dark; the post never does.
 - **Names are never cut or split**: `PostTextFit` measures the procedure's name and hers and takes the largest size at
   which every word is whole and the lines fit.
 - **Templates** (`PostTemplate`): Side by side, Split, Carousel (two pictures), Progress (up to four sessions, offered
-  from three photos), Dark, Story. Story brings the 9:16 format with it and gives hers back when she leaves it. One photo
-  offers Side by side, Dark and Story, and carries its own kind as its word.
+  from three photos), Dark, Story. Story brings the 9:16 format with it and gives hers back when she leaves it; the first
+  250 px of a 9:16 picture stay empty, where Instagram draws her picture and name. One photo offers Side by side, Dark
+  and Story, and carries its own kind as its word.
 - **Before and After** are the kinds she chose, never the dates. With one of them missing, the first and the last photo
-  stand side by side, each with the word of its own kind.
+  stand side by side, each with the word of its own kind; two "Progress" photos carry their session numbers instead.
+- **Memory**: the editor opens only the photos a template can show (`PostPhotoRules.shown`), never a whole treatment.
 - **Progress** says each photo's real session number (`PhotoPostRequest.sessionNumbers`: "Session 1, 3, 4, 6"). Without
   numbers it counts visits; photos of fewer than three visits keep their kind as the word: a post never claims sessions
   that did not happen.

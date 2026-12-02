@@ -69,6 +69,17 @@ struct PostLayoutTests {
         #expect(bare.title == .zero && bare.slots[0].clip.height > second.slots[0].clip.height)
     }
 
+    @Test("A story keeps its first 250 px free, with a name and without one", arguments: PostTemplate.allCases)
+    func storyTop(template: PostTemplate) {
+        for hasTitle in [true, false] {
+            let layout = PostLayout.make(
+                template, format: .story, photoCount: max(2, template.minimumPhotos), hasTitle: hasTitle
+            )
+            #expect(layout.slots.allSatisfy { $0.clip.minY >= 250 })
+            #expect(!hasTitle || layout.title.minY >= 250)
+        }
+    }
+
     @Test("Three sessions: two and a wide one, stacked in a story; four: two by two")
     func progress() {
         let three = PostLayout.make(.progress, format: .feed, photoCount: 3)

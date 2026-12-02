@@ -122,6 +122,19 @@ struct PhotoPostViewModelTests {
         #expect(setup.model.choices.map(\.label) == [.session(1), .session(3), .session(4), .session(6)])
     }
 
+    @Test("A long treatment opens only the photos a template shows; one that fails gives its place to another")
+    func opensOnlyWhatShows() async throws {
+        let whole = try await makeSetup(photoCount: 12)
+        await whole.model.loadAsync()
+        #expect(whole.renderer.openedCount == 4 && whole.model.photos.count == 12)
+        #expect(!whole.model.isMissingPhotos)
+
+        let cut = try await makeSetup(photoCount: 12, saved: 11)
+        await cut.model.loadAsync()
+        #expect(cut.model.isMissingPhotos && cut.model.photos.count == 11)
+        #expect(cut.model.page(0, in: locale).pictures.count == 2)
+    }
+
     @Test("A carousel shares two pictures, everything else one")
     func shareItems() async throws {
         let setup = try await makeSetup()

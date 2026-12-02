@@ -52,12 +52,14 @@ struct PostLayout: Equatable {
         let margin = PostMetrics.margin
         let width = size.width - 2 * margin
         let titleHeight = hasTitle ? titleHeight(template, format: format) : 0
-        let top = margin + titleHeight
+        // The networks draw her picture and name over the first part of a story.
+        let start = format == .story ? PostMetrics.storyTop : margin
+        let top = start + titleHeight
         let footer = CGRect(x: margin, y: size.height - PostMetrics.footer, width: width, height: PostMetrics.footer)
         let area = CGRect(x: margin, y: top, width: width, height: footer.minY - top)
         var layout = PostLayout(
             size: size,
-            title: hasTitle ? CGRect(x: margin, y: margin, width: width, height: titleHeight) : .zero,
+            title: hasTitle ? CGRect(x: margin, y: start, width: width, height: titleHeight) : .zero,
             slots: slots(template, format: format, photoCount: photoCount, page: page, area: area), footer: footer,
             dividerX: template == .split && photoCount > 1 ? area.midX : nil
         )

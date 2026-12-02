@@ -8,6 +8,8 @@ import CoreGraphics
 /// Distances and radii of the picture she publishes, in pixels of its 1080 px canvas (D143j, the approved canvas).
 enum PostMetrics {
     static let margin: CGFloat = 64
+    /// Instagram's own advice for a 1920 px story: nothing to read in the first 250 px.
+    static let storyTop: CGFloat = 250
     static let gap: CGFloat = 26
     static let footer: CGFloat = 120
     static let photoRadius: CGFloat = 46
