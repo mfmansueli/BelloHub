@@ -13,13 +13,12 @@ extension PrototypeShotsUITests {
             screen.parts("RA-19", "RA-20", "RA-21", "RA-22")
             screen.swipeDown(5)
             screen.tap("treatmentFlow.form.saveButton")
-            screen.shot("RA-04", "treatmentFlow.form.emptyError")
+            screen.shot("RA-04", bringing: "treatmentFlow.form.emptyError")
         }
         walkVisit { screen in
             screen.app.typeNotes("Pele um pouco sensível nas bochechas.")
             screen.strayed()
             screen.shot("RA-02", bringing: "treatmentFlow.next.weeks.6")
-            screen.scrolled("RA-03", times: 2)
             screen.tap("treatmentFlow.register.cancelButton")
             screen.shot("RA-05", "treatmentFlow.stayButton")
             screen.tap("treatmentFlow.discardButton")
@@ -48,7 +47,6 @@ extension PrototypeShotsUITests {
             screen.strayed()
             screen.tap("treatmentFlow.form.saveButton")
             screen.shot("RA-10", "treatmentFlow.saved", timeout: 15)
-            screen.scrolled("RA-11", times: 2)
         }
     }
 

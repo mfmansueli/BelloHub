@@ -26,7 +26,6 @@ extension PrototypeShotsUITests {
             screen.peek("FT-23", "treatmentFlow.camera.reviewKind")
             screen.peek("FT-24", "treatmentFlow.camera.visibilityPicker")
             screen.strayed()
-            screen.scrolled("FT-05")
             screen.tap("treatmentFlow.camera.saveButton")
             screen.waits("treatmentFlow.form")
             screen.tap(Self.take)

@@ -30,9 +30,6 @@ extension PrototypeShotsUITests {
             screen.shot("FC-05", "clientKnowledge.lists")
             screen.tap("clientKnowledge.newOption.allergies")
             screen.shot("FC-07", "optionAdd.field")
-            screen.tap("optionAdd.cancel")
-            screen.waits("clientKnowledge.lists")
-            screen.scrolled("FC-06")
         }
         walkProfile(["-uiRecordPhotos"]) { screen in
             showSection(screen, 3)
