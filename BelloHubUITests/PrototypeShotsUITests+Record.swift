@@ -65,7 +65,7 @@ extension PrototypeShotsUITests {
         walkProfile(["-uiRecordPhotos"]) { screen in
             showSection(screen, 1)
             screen.tap("clientRecord.photos.compare")
-            screen.shot("FC-47", "clientRecord.photos.compare")
+            screen.shot("FC-47", "clientRecord.photos.compareCancel")
             let before = "clientRecord.photos.photo.C0FFEE00-0000-4000-8000-00000000B001"
             let after = "clientRecord.photos.photo.C0FFEE00-0000-4000-8000-00000000B002"
             screen.tap(before)
@@ -85,8 +85,10 @@ extension PrototypeShotsUITests {
             chooseMenu(screen, "clientRecord.menu.incident")
             screen.shot("FC-26", "incident.form")
             screen.scrolled("FC-60")
-            screen.peek("FC-52", "incident.visitPicker")
-            screen.strayed()
+            screen.tap("incident.visitPicker")
+            screen.shot("FC-52", screen.app.navigationBars.element(boundBy: 0), named: "visits")
+            screen.back()
+            screen.waits("incident.form")
             screen.swipeDown()
             screen.tap("incident.symptom.swelling")
             screen.segment("incident.severityPicker", 1)
@@ -159,7 +161,8 @@ extension PrototypeShotsUITests {
             screen.shot("FC-24", "recordHistory.correction.form")
             screen.type(" Sem ardência.", "recordHistory.correction.newValueField")
             screen.app.dismissKeyboard()
-            screen.shot("FC-25", "recordHistory.correction.problem")
+            screen.tap(screen.app.buttons["Esqueci de anotar"].firstMatch, named: "a reason")
+            screen.shot("FC-25", "recordHistory.correction.form")
         }
     }
 

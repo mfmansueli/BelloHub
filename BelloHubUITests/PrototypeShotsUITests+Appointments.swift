@@ -66,7 +66,7 @@ extension PrototypeShotsUITests {
             screen.tap("newAppointment.showAllTimesButton")
             screen.shot("AD-32", screen.app.chips(prefix: "newAppointment.slot.").first ?? screen.app, named: "times")
             screen.tap("newAppointment.anotherTimeButton")
-            screen.shot("AD-33", bringing: "newAppointment.anotherTimeButton")
+            screen.shot("AD-33", bringing: "newAppointment.timePicker")
         }
     }
 
