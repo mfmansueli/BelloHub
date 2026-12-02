@@ -891,7 +891,7 @@
      ],
      "screens": [
       {"code":"RA-01","title":"Registrar atendimento","caption":"O topo do formulário.","file":"RA-01.jpg","from":{"test":"PrototypeShotsUITests/testVisitForm","step":"walkVisitForm > treatmentFlow.form"},"state":"default","also":"VisitShotsUITests 1-form-top","opens":["RA-02","RA-04","RA-05","RA-07","RA-08","FT-01"],"below":"RA-19"},
-      {"code":"RA-02","title":"Registrar: meio","caption":"Os campos e o retorno.","file":"RA-02.jpg","from":{"test":"PrototypeShotsUITests/testVisitForm","step":"walkVisitForm > treatmentFlow.next.weeks.6"},"state":"variation","of":"RA-01","also":"VisitShotsUITests 2-form-mid","opens":["RA-09"]},
+      {"code":"RA-02","title":"Registrar: meio","caption":"Os campos e o retorno.","file":"RA-02.jpg","from":{"test":"PrototypeShotsUITests/testVisitForm","step":"walkVisitForm > treatmentFlow.next.weeks.6"},"state":"variation","of":"RA-01","also":"VisitShotsUITests 2-form-mid","opens":["RA-09"],"above":"RA-22"},
       {"code":"RA-04","title":"Registrar: nada preenchido","caption":"Pede pelo menos uma informação.","file":"RA-04.jpg","from":{"test":"PrototypeShotsUITests/testVisitForm","step":"walkVisitForm > treatmentFlow.form.emptyError"},"state":"variation","of":"RA-01","opens":[]},
       {"code":"RA-05","title":"Fechar sem terminar","caption":"Guardar o rascunho, apagar ou continuar.","file":"RA-05.jpg","from":{"test":"PrototypeShotsUITests/testVisitForm","step":"walkVisitForm > treatmentFlow.stayButton"},"state":"default","also":"VisitShotsUITests 4-close","opens":["RA-06","RA-01"]},
       {"code":"RA-06","title":"Apagar o rascunho?","caption":"Pergunta antes de apagar.","file":"RA-06.jpg","from":{"test":"PrototypeShotsUITests/testVisitForm","step":"walkVisitForm > removalDialog.delete"},"state":"variation","of":"RA-05","opens":[]},
@@ -906,7 +906,7 @@
       {"code":"RA-19","title":"Registrar: parte 2","caption":"Mais abaixo.","file":"RA-19.jpg","from":{"test":"PrototypeShotsUITests/testVisitForm","step":"walkVisitForm"},"state":"variation","of":"RA-01","opens":[],"above":"RA-01","below":"RA-20"},
       {"code":"RA-20","title":"Registrar: parte 3","caption":"Mais abaixo.","file":"RA-20.jpg","from":{"test":"PrototypeShotsUITests/testVisitForm","step":"walkVisitForm"},"state":"variation","of":"RA-01","opens":[],"above":"RA-19","below":"RA-21"},
       {"code":"RA-21","title":"Registrar: parte 4","caption":"Mais abaixo.","file":"RA-21.jpg","from":{"test":"PrototypeShotsUITests/testVisitForm","step":"walkVisitForm"},"state":"variation","of":"RA-01","opens":[],"above":"RA-20","below":"RA-22"},
-      {"code":"RA-22","title":"Registrar: parte 5","caption":"Mais abaixo.","file":"RA-22.jpg","from":{"test":"PrototypeShotsUITests/testVisitForm","step":"walkVisitForm"},"state":"variation","of":"RA-01","opens":[],"above":"RA-21"}
+      {"code":"RA-22","title":"Registrar: parte 5","caption":"Mais abaixo.","file":"RA-22.jpg","from":{"test":"PrototypeShotsUITests/testVisitForm","step":"walkVisitForm"},"state":"variation","of":"RA-01","opens":[],"above":"RA-21","below":"RA-02"}
      ]},
     {"code": "FT", "title": "Câmera, fotos e posts", "intro": "Da foto até o post do antes e depois.",
      "paths": [
@@ -1226,9 +1226,7 @@
      ]}
   ],
   "proposals": [
-    {"id": "forms-2026-12", "prefix": "F", "title": "Formulários e personalizar fichas", "date": "2026-12-02",
-     "source": "proposals/forms-2026-12", "state": "esperando", "states": {},
-     "muda": {"1B": ["MA-02"], "1C": ["FO-01"], "1E": ["FO-02"], "1F": ["FO-04"], "1H": ["FO-06"], "1I": ["FO-07"], "1J": ["FO-06"], "1K": ["FO-08"], "1L": ["FO-09"], "1N": ["FO-10"], "1O": ["FO-10"], "1P": ["FO-10"], "1Q": ["FO-06"], "1R": ["FO-12"], "1S": ["FO-12"], "1T": ["FO-13"], "1U": ["FO-06"], "1V": ["FO-02"], "1W": ["FO-06"], "1X": ["FO-16"], "1Y": ["FO-12"], "2B": ["FC-14"], "2C": ["FO-12"], "2D": ["FO-04"], "2E": ["FO-12"], "2F": ["FO-12"], "3A": ["FO-02"], "3B": ["FO-14"], "3C": ["FO-14"], "3D": ["FO-13"], "3G": ["FO-15"], "3H": ["FO-13"], "3I": ["FO-13"], "5B": ["FO-17"], "5C": ["CL-01"], "5D": ["FO-17"], "5E": ["FO-02"], "5F": ["FO-02"], "5H": ["FO-02"], "5I": ["FO-17"], "6A": ["FO-18"], "6B": ["FO-18"], "6C": ["FO-19"], "6D": ["FO-19"], "6E": ["FO-19"], "6F": ["FO-21"], "6G": ["FO-17"], "7A": ["FO-22"], "7B": ["FO-22"], "7C": ["FO-22"], "7D": ["FO-22"], "7E": ["FO-21"], "7F": ["FC-03"], "7G": ["FC-02"], "7H": ["FO-22"], "8B": ["MA-40"], "8C": ["MA-41"], "8E": ["MA-42"], "8F": ["MA-42"], "8G": ["MA-43"], "8H": ["MA-40"], "8I": ["MA-43"], "8K": ["MA-44"], "9E": ["RA-10"], "9F": ["FC-02"], "9G": ["FC-17"], "10A": ["FC-03"], "10C": ["FC-03"], "10D": ["FC-03"], "10E": ["FC-03"], "10F": ["FC-03"], "11A": ["FO-02"], "11B": ["FO-06"], "11C": ["FO-06"], "11D": ["FO-06"], "11E": ["FO-02"], "11F": ["FO-02"], "11G": ["FO-02"], "12A": ["FO-03"], "12B": ["FO-01"], "12C": ["FO-01"], "12D": ["FO-12"], "12E": ["FO-12"], "13A": ["FO-02"], "13B": ["FO-02"], "13C": ["FO-18"], "13D": ["MA-02"], "13E": ["FO-02"], "13F": ["FO-18"], "13G": ["MA-40"], "13H": ["MA-02"], "13I": ["FO-02"], "13J": ["FO-18"], "13K": ["MA-40"]},
-     "same": {"1A": ["MA-02"], "1D": ["FO-02"], "1G": ["FO-06"], "1M": ["FO-10"], "8A": ["MA-40"], "8D": ["MA-42"], "8J": ["MA-44"], "2A": ["FC-16"], "3E": ["FO-13"], "3F": ["FO-15"], "4A": ["WB-32"], "4B": ["WB-33"], "4C": ["WB-34"], "4D": ["WB-39"], "4E": ["WB-40"], "4F": ["WB-29"], "4G": ["WB-42"], "4H": ["WB-41"], "4I": ["WB-41"], "5G": ["AL-01"], "6H": ["FO-18"], "8L": ["MA-47"], "9A": ["RA-01"], "9B": ["RA-02"], "9C": ["RA-04"], "9D": ["RA-05"], "9H": ["FC-24"], "10B": ["FC-03"]}}
+    {"id": "forms-2026-12", "title": "Fichas, atendimento e formulários", "date": "2026-12-02",
+     "source": "proposals/forms-2026-12", "state": "esperando"}
   ]
 }

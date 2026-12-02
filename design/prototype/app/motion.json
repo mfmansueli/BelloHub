@@ -1,0 +1,241 @@
+{
+ "_": "What a picture cannot say by itself. Codes that do not exist are ignored; a screen with no line here gets the general motions. Points of the picture (402 wide).",
+ "follow": "code",
+ "arrive": [
+  "EN-01",
+  "EN-05",
+  "EN-06",
+  "EN-08",
+  "EN-09",
+  "EN-10",
+  "EN-11",
+  "EN-12",
+  "EN-14",
+  "MA-01",
+  "FO-11",
+  "FC-34",
+  "CL-18",
+  "CL-19",
+  "CL-21",
+  "CL-24"
+ ],
+ "noArrive": [
+  "FT-01",
+  "FT-04",
+  "FT-06",
+  "FC-12",
+  "EN-29",
+  "FT-11"
+ ],
+ "noNav": [
+  "IN-01"
+ ],
+ "steps": [
+  [
+   "EN-05",
+   "EN-08",
+   "EN-11",
+   "EN-12",
+   "EN-14"
+  ]
+ ],
+ "stepTop": 120,
+ "covers": [
+  "RA-01",
+  "FT-01",
+  "FT-11",
+  "FC-12"
+ ],
+ "pairs": {
+  "FT-01>FT-04": "flash",
+  "FT-02>FT-04": "flash",
+  "FT-03>FT-04": "flash",
+  "FT-06>FT-04": "flash",
+  "FT-04>FT-01": "fade",
+  "FT-04>FT-06": "fade",
+  "FT-04>FT-09": "uncover",
+  "FT-06>FT-09": "uncover",
+  "CL-20>CL-21": "working",
+  "CL-22>CL-24": "working",
+  "EN-22>IN-01": "fade",
+  "CL-07>CL-18": "sheet",
+  "CL-08>CL-18": "sheet",
+  "IN-01>IN-17": "sheet"
+ },
+ "how": {
+  "FC-12": "cover",
+  "EN-29": "zoom",
+  "RA-09": "pop",
+  "EN-01": "fade",
+  "EN-05": "fade",
+  "EN-22": "fade"
+ },
+ "zoom": {},
+ "strip": {
+  "AG-01": {
+   "y": 204,
+   "h": 66,
+   "cy": 243.6,
+   "d": 36
+  }
+ },
+ "pager": {
+  "AG-01": {
+   "y": 276,
+   "next": "AG-02"
+  },
+  "AG-02": {
+   "y": 276,
+   "prev": "AG-01"
+  },
+  "AG-05": {
+   "y": 262
+  }
+ },
+ "heroes": {
+  "IN-01": {},
+  "FC-01": {},
+  "RA-07": {},
+  "MA-57": {
+   "sheen": false
+  },
+  "AL-15": {
+   "doc": true
+  }
+ },
+ "fx": {
+  "IN-01": [
+   {
+    "t": "dot",
+    "x": 48,
+    "y": 414,
+    "doc": true
+   }
+  ],
+  "MA-57": [
+   {
+    "t": "ring",
+    "x": 320,
+    "y": 199,
+    "d": 83,
+    "n": 10,
+    "of": 10,
+    "label": "grátis"
+   }
+  ],
+  "RA-14": [
+   {
+    "t": "pulse",
+    "x": 203,
+    "y": 258,
+    "d": 160
+   }
+  ],
+  "MA-59": [
+   {
+    "t": "ring",
+    "x": 320,
+    "y": 249,
+    "d": 83,
+    "n": 10,
+    "of": 10,
+    "label": "grátis"
+   }
+  ]
+ },
+ "rolls": {
+  "CL-01": [
+   [
+    28,
+    372,
+    130,
+    24
+   ],
+   [
+    32,
+    184,
+    215,
+    24
+   ]
+  ]
+ },
+ "refresh": [
+  "IN-01",
+  "IN-14",
+  "AL-01",
+  "AL-05",
+  "AL-13",
+  "AL-15",
+  "AG-07",
+  "CL-01",
+  "FC-01",
+  "FC-17",
+  "FC-23",
+  "FC-34",
+  "AD-10",
+  "AD-24",
+  "MA-04",
+  "MA-22",
+  "MA-28",
+  "MA-30",
+  "MA-36",
+  "MA-40",
+  "MA-49",
+  "MA-51",
+  "MA-53",
+  "FO-01"
+ ],
+ "skip": {},
+ "same": {
+  "AG-05": "AG-01",
+  "FC-03": "FC-01",
+  "FC-08": "FC-01",
+  "FC-14": "FC-01",
+  "MA-41": "MA-40",
+  "AL-06": "AL-05",
+  "AL-14": "AL-13"
+ },
+ "_compare": "A compare screen with the slider: {\"FC-50\":{\"box\":[x,y,w,h],\"before\":[\"FC-13\",[21,209,176,233]],\"after\":[\"FC-13\",[207,209,178,233]]}} under \"compare\". FC-50 has no picture yet.",
+ "bubble": {
+  "RA-09": [
+   9,
+   323,
+   384,
+   543
+  ]
+ },
+ "compare": {
+  "FC-50": {
+   "box": [
+    20,
+    208,
+    362,
+    482
+   ],
+   "before": [
+    "FC-69",
+    [
+     20,
+     208,
+     362,
+     482
+    ]
+   ],
+   "after": [
+    "FC-68",
+    [
+     20,
+     208,
+     362,
+     482
+    ]
+   ],
+   "track": [
+    20,
+    752,
+    362,
+    34
+   ]
+  }
+ }
+}

@@ -1,0 +1,2411 @@
+[
+ {
+  "code": "1A",
+  "title": "Mais, grupo Clientes",
+  "caption": "Formulários, campos e opções parecem a mesma coisa.",
+  "tag": "hoje",
+  "proposal": false,
+  "state": {
+   "of": "1B",
+   "label": "Como é hoje"
+  },
+  "path": {
+   "code": 1,
+   "title": "Criar e enviar um formulário"
+  }
+ },
+ {
+  "code": "1B",
+  "title": "Mais, grupo Clientes",
+  "caption": "Cada linha diz para que serve. \"O que anotar\" fica para quando você quiser mudar.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 1,
+   "title": "Criar e enviar um formulário"
+  }
+ },
+ {
+  "code": "1C",
+  "title": "Formulários, ainda vazio",
+  "caption": "Sem nenhum formulário seu, os modelos ficam à vista.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": {
+   "of": "1E",
+   "label": "Ainda vazio"
+  },
+  "path": {
+   "code": 1,
+   "title": "Criar e enviar um formulário"
+  }
+ },
+ {
+  "code": "1D",
+  "title": "Formulários",
+  "caption": "Os modelos ocupam a tela. Tocar num formulário abre direto a tela de montar.",
+  "tag": "hoje",
+  "proposal": false,
+  "state": {
+   "of": "1E",
+   "label": "Como é hoje"
+  },
+  "path": {
+   "code": 1,
+   "title": "Criar e enviar um formulário"
+  }
+ },
+ {
+  "code": "1E",
+  "title": "Formulários",
+  "caption": "Os seus primeiro. Tocar abre a página do formulário. Os modelos ficam no +.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 1,
+   "title": "Criar e enviar um formulário"
+  }
+ },
+ {
+  "code": "1F",
+  "title": "Botão +",
+  "caption": "Um toque abre as duas escolhas: começar do zero ou de um modelo.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 1,
+   "title": "Criar e enviar um formulário"
+  }
+ },
+ {
+  "code": "1G",
+  "title": "Montar",
+  "caption": "Não dá para mudar a ordem. Se o app fechar, o rascunho se perde.",
+  "tag": "hoje",
+  "proposal": false,
+  "state": {
+   "of": "1H",
+   "label": "Como é hoje"
+  },
+  "path": {
+   "code": 1,
+   "title": "Criar e enviar um formulário"
+  }
+ },
+ {
+  "code": "1H",
+  "title": "Montar",
+  "caption": "\"Rascunho salvo\" fica no topo. \"Salvar\" e \"Testar\" sempre à mão.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 1,
+   "title": "Criar e enviar um formulário"
+  }
+ },
+ {
+  "code": "1I",
+  "title": "Uma pergunta",
+  "caption": "Tipo, opções, pontos e \"necessária\" numa tela só. Arraste pela alça para mudar a ordem das opções.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 1,
+   "title": "Criar e enviar um formulário"
+  }
+ },
+ {
+  "code": "1J",
+  "title": "Ordenar as perguntas",
+  "caption": "Segure uma pergunta. Também dá para arrastar; o menu ajuda quem usa leitor de tela.",
+  "tag": "nova",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 1,
+   "title": "Criar e enviar um formulário"
+  }
+ },
+ {
+  "code": "1K",
+  "title": "Pontos: indicador e faixas",
+  "caption": "Nomes neutros, escritos por você. Sem verde, sem vermelho, sem diagnóstico.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 1,
+   "title": "Criar e enviar um formulário"
+  }
+ },
+ {
+  "code": "1L",
+  "title": "Faixa que ninguém alcança",
+  "caption": "Hoje o app aceita e a faixa nunca aparece. Agora ele avisa no lugar certo.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": {
+   "of": "1K",
+   "label": "Faixa que ninguém alcança"
+  },
+  "path": {
+   "code": 1,
+   "title": "Criar e enviar um formulário"
+  }
+ },
+ {
+  "code": "1M",
+  "title": "Prévia",
+  "caption": "É só um desenho: não dá para responder.",
+  "tag": "hoje",
+  "proposal": false,
+  "state": {
+   "of": "1N",
+   "label": "Como é hoje"
+  },
+  "path": {
+   "code": 1,
+   "title": "Criar e enviar um formulário"
+  }
+ },
+ {
+  "code": "1N",
+  "title": "Testar: uma pergunta",
+  "caption": "Você responde como o cliente, na mesma ordem e com as mesmas regras.",
+  "tag": "nova",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 1,
+   "title": "Criar e enviar um formulário"
+  }
+ },
+ {
+  "code": "1O",
+  "title": "Testar: faltou responder",
+  "caption": "O mesmo aviso que o cliente vê.",
+  "tag": "nova",
+  "proposal": true,
+  "state": {
+   "of": "1N",
+   "label": "Faltou responder"
+  },
+  "path": {
+   "code": 1,
+   "title": "Criar e enviar um formulário"
+  }
+ },
+ {
+  "code": "1P",
+  "title": "Testar: o fim",
+  "caption": "Mostra os pontos e de onde vieram, antes de qualquer cliente responder.",
+  "tag": "nova",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 1,
+   "title": "Criar e enviar um formulário"
+  }
+ },
+ {
+  "code": "1Q",
+  "title": "Formulário salvo",
+  "caption": "Enviar agora é opcional. \"Enviar depois\" abre a página do formulário.",
+  "tag": "nova",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 1,
+   "title": "Criar e enviar um formulário"
+  }
+ },
+ {
+  "code": "1R",
+  "title": "Escolher o cliente",
+  "caption": "Quem já tem um link aberto aparece marcado. O + cadastra um cliente novo e volta para cá.",
+  "tag": "nova",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 1,
+   "title": "Criar e enviar um formulário"
+  }
+ },
+ {
+  "code": "1S",
+  "title": "Conferir e criar",
+  "caption": "A tela de envio de hoje, com cliente e formulário já escolhidos. Criar o link não envia nada.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 1,
+   "title": "Criar e enviar um formulário"
+  }
+ },
+ {
+  "code": "1T",
+  "title": "Link criado",
+  "caption": "Compartilhar abre as opções do iPhone. Copiar fica ao lado do endereço.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 1,
+   "title": "Criar e enviar um formulário"
+  }
+ },
+ {
+  "code": "1U",
+  "title": "Sair no meio",
+  "caption": "O X fecha sem perguntar e o rascunho fica na lista. Hoje a única saída é descartar tudo.",
+  "tag": "nova",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 1,
+   "title": "Criar e enviar um formulário"
+  }
+ },
+ {
+  "code": "1V",
+  "title": "Voltar a um rascunho",
+  "caption": "Tocar no rascunho abre Montar onde parou. Segurar mostra este menu. Só descartar pergunta antes.",
+  "tag": "nova",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 1,
+   "title": "Criar e enviar um formulário"
+  }
+ },
+ {
+  "code": "1W",
+  "title": "Formulário sem perguntas",
+  "caption": "Hoje ele é salvo e some da lista de envio, sem explicação.",
+  "tag": "nova",
+  "proposal": true,
+  "state": {
+   "of": "1H",
+   "label": "Sem perguntas"
+  },
+  "path": {
+   "code": 1,
+   "title": "Criar e enviar um formulário"
+  }
+ },
+ {
+  "code": "1X",
+  "title": "Criar link sem internet",
+  "caption": "Cliente e formulário continuam escolhidos. Hoje cada tentativa pode criar um link a mais no servidor.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": {
+   "of": "1S",
+   "label": "Sem internet"
+  },
+  "path": {
+   "code": 1,
+   "title": "Criar e enviar um formulário"
+  }
+ },
+ {
+  "code": "1Y",
+  "title": "Falta algo antes de enviar",
+  "caption": "Hoje é só uma linha de texto, sem botão. Vale também para o formulário de saúde não configurado.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": {
+   "of": "1S",
+   "label": "Falta algo"
+  },
+  "path": {
+   "code": 1,
+   "title": "Criar e enviar um formulário"
+  }
+ },
+ {
+  "code": "2A",
+  "title": "Ficha do cliente, menu",
+  "caption": "O menu continua igual. Enviar formulário é a quarta linha.",
+  "tag": "não muda",
+  "proposal": false,
+  "state": null,
+  "path": {
+   "code": 2,
+   "title": "Enviar a partir da ficha do cliente"
+  }
+ },
+ {
+  "code": "2B",
+  "title": "Documentos na ficha",
+  "caption": "O segundo caminho, no mesmo lugar de hoje. Muda só o nome do formulário de saúde.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 2,
+   "title": "Enviar a partir da ficha do cliente"
+  }
+ },
+ {
+  "code": "2C",
+  "title": "Escolher o formulário",
+  "caption": "O cliente vem preenchido e agora dá para trocar.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 2,
+   "title": "Enviar a partir da ficha do cliente"
+  }
+ },
+ {
+  "code": "2D",
+  "title": "Criar novo, sem perder o cliente",
+  "caption": "O aviso do topo diz para onde você volta.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 2,
+   "title": "Enviar a partir da ficha do cliente"
+  }
+ },
+ {
+  "code": "2E",
+  "title": "De volta ao envio",
+  "caption": "Mesmo cliente, formulário novo já marcado. Isso o app já faz hoje.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 2,
+   "title": "Enviar a partir da ficha do cliente"
+  }
+ },
+ {
+  "code": "2F",
+  "title": "Já existe um link aberto",
+  "caption": "Hoje o app também reaproveita o link, mas não diz. Agora a linha explica.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 2,
+   "title": "Enviar a partir da ficha do cliente"
+  }
+ },
+ {
+  "code": "3A",
+  "title": "Links do formulário",
+  "caption": "Hoje só dá para ver um link entrando na ficha de cada cliente.",
+  "tag": "nova",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 3,
+   "title": "Acompanhar um link"
+  }
+ },
+ {
+  "code": "3B",
+  "title": "Compartilhado",
+  "caption": "Só quando você usou o botão de compartilhar.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 3,
+   "title": "Acompanhar um link"
+  }
+ },
+ {
+  "code": "3C",
+  "title": "Copiado",
+  "caption": "Hoje o título diz \"Link compartilhado\" mesmo quando você só copiou.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 3,
+   "title": "Acompanhar um link"
+  }
+ },
+ {
+  "code": "3D",
+  "title": "Respondido",
+  "caption": "Ganha o botão \"Ver resposta\". Hoje é preciso procurar na ficha do cliente.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 3,
+   "title": "Acompanhar um link"
+  }
+ },
+ {
+  "code": "3E",
+  "title": "Expirado",
+  "caption": "Todo link vale 30 dias.",
+  "tag": "não muda",
+  "proposal": false,
+  "state": null,
+  "path": {
+   "code": 3,
+   "title": "Acompanhar um link"
+  }
+ },
+ {
+  "code": "3F",
+  "title": "Desativar: confirmar",
+  "caption": "A pergunta já existe e fica como está.",
+  "tag": "não muda",
+  "proposal": false,
+  "state": null,
+  "path": {
+   "code": 3,
+   "title": "Acompanhar um link"
+  }
+ },
+ {
+  "code": "3G",
+  "title": "Desativando sem internet",
+  "caption": "Hoje o app diz \"Link desativado\" na hora, mas o link ainda abre.",
+  "tag": "nova",
+  "proposal": true,
+  "state": {
+   "of": "3F",
+   "label": "Sem internet"
+  },
+  "path": {
+   "code": 3,
+   "title": "Acompanhar um link"
+  }
+ },
+ {
+  "code": "3H",
+  "title": "Desativado",
+  "caption": "Fica na lista como encerrado. Hoje o link some sem deixar rastro.",
+  "tag": "nova",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 3,
+   "title": "Acompanhar um link"
+  }
+ },
+ {
+  "code": "3I",
+  "title": "Respondeu antes de parar",
+  "caption": "Hoje essa resposta se perde em silêncio. Aqui ela entra \"Para ver\".",
+  "tag": "nova",
+  "proposal": true,
+  "state": {
+   "of": "3G",
+   "label": "Respondeu antes"
+  },
+  "path": {
+   "code": 3,
+   "title": "Acompanhar um link"
+  }
+ },
+ {
+  "code": "4A",
+  "title": "Abrir o link",
+  "caption": "Sem conta, sem senha. O cliente não vê pontos.",
+  "tag": "não muda",
+  "proposal": false,
+  "state": {
+   "of": "1T",
+   "label": "O cliente abre o link"
+  },
+  "path": {
+   "code": 4,
+   "title": "O cliente responde no navegador"
+  }
+ },
+ {
+  "code": "4B",
+  "title": "Uma pergunta por vez",
+  "caption": "Um passo, uma pergunta.",
+  "tag": "não muda",
+  "proposal": false,
+  "state": null,
+  "path": {
+   "code": 4,
+   "title": "O cliente responde no navegador"
+  }
+ },
+ {
+  "code": "4C",
+  "title": "Faltou responder",
+  "caption": "Só as necessárias travam.",
+  "tag": "não muda",
+  "proposal": false,
+  "state": {
+   "of": "4B",
+   "label": "Pulou uma necessária"
+  },
+  "path": {
+   "code": 4,
+   "title": "O cliente responde no navegador"
+  }
+ },
+ {
+  "code": "4D",
+  "title": "Conferir",
+  "caption": "Cada resposta tem \"Alterar\".",
+  "tag": "não muda",
+  "proposal": false,
+  "state": null,
+  "path": {
+   "code": 4,
+   "title": "O cliente responde no navegador"
+  }
+ },
+ {
+  "code": "4E",
+  "title": "Enviado",
+  "caption": "A resposta segue selada até o seu iPhone.",
+  "tag": "não muda",
+  "proposal": false,
+  "state": null,
+  "path": {
+   "code": 4,
+   "title": "O cliente responde no navegador"
+  }
+ },
+ {
+  "code": "4F",
+  "title": "Sem internet ao enviar",
+  "caption": "As respostas ficam na página.",
+  "tag": "não muda",
+  "proposal": false,
+  "state": {
+   "of": "4D",
+   "label": "Sem internet"
+  },
+  "path": {
+   "code": 4,
+   "title": "O cliente responde no navegador"
+  }
+ },
+ {
+  "code": "4G",
+  "title": "Já respondeu",
+  "caption": "Um link aceita uma resposta.",
+  "tag": "não muda",
+  "proposal": false,
+  "state": {
+   "of": "4A",
+   "label": "Já respondeu"
+  },
+  "path": {
+   "code": 4,
+   "title": "O cliente responde no navegador"
+  }
+ },
+ {
+  "code": "4H",
+  "title": "Link expirado",
+  "caption": "A página não mostra nome de ninguém.",
+  "tag": "não muda",
+  "proposal": false,
+  "state": {
+   "of": "4A",
+   "label": "Expirou"
+  },
+  "path": {
+   "code": 4,
+   "title": "O cliente responde no navegador"
+  }
+ },
+ {
+  "code": "4I",
+  "title": "Link desativado",
+  "caption": "O que se vê depois de desativar.",
+  "tag": "não muda",
+  "proposal": false,
+  "state": {
+   "of": "4A",
+   "label": "Foi desativado"
+  },
+  "path": {
+   "code": 4,
+   "title": "O cliente responde no navegador"
+  }
+ },
+ {
+  "code": "5A",
+  "title": "Tela bloqueada",
+  "caption": "O texto continua genérico: sem nome, sem serviço, sem hora marcada.",
+  "tag": "não muda",
+  "proposal": false,
+  "state": {
+   "of": "5C",
+   "label": "Aviso no iPhone"
+  },
+  "path": {
+   "code": 5,
+   "title": "A resposta chega"
+  }
+ },
+ {
+  "code": "5B",
+  "title": "Ficha: uma novidade",
+  "caption": "O toque no aviso abre aqui. \"Ver\" abre a resposta. Hoje o toque abre Alertas, onde ela não está.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 5,
+   "title": "A resposta chega"
+  }
+ },
+ {
+  "code": "5C",
+  "title": "Clientes",
+  "caption": "O filtro hoje diz \"Para revisar\". Passa a dizer \"Para ver\", como no resto.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 5,
+   "title": "A resposta chega"
+  }
+ },
+ {
+  "code": "5D",
+  "title": "Ficha: várias novidades",
+  "caption": "Várias: abre o Histórico, com as novas no topo.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": {
+   "of": "5B",
+   "label": "Várias novidades"
+  },
+  "path": {
+   "code": 5,
+   "title": "A resposta chega"
+  }
+ },
+ {
+  "code": "5E",
+  "title": "Página do formulário",
+  "caption": "Enviar, ver, testar e editar num lugar só. No menu: duplicar e arquivar.",
+  "tag": "nova",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 5,
+   "title": "A resposta chega"
+  }
+ },
+ {
+  "code": "5F",
+  "title": "Respostas do formulário",
+  "caption": "Abrir a lista não marca nada como visto. É a mesma resposta da ficha do cliente.",
+  "tag": "nova",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 5,
+   "title": "A resposta chega"
+  }
+ },
+ {
+  "code": "5G",
+  "title": "Alertas",
+  "caption": "Respostas de formulário não aparecem aqui, e continua assim. Elas ficam em Clientes, na ficha e no formulário.",
+  "tag": "não muda",
+  "proposal": false,
+  "state": null,
+  "path": {
+   "code": 5,
+   "title": "A resposta chega"
+  }
+ },
+ {
+  "code": "5H",
+  "title": "Não deu para contar",
+  "caption": "Hoje a falha é escondida e pode parecer que há zero respostas.",
+  "tag": "nova",
+  "proposal": true,
+  "state": {
+   "of": "1E",
+   "label": "Não deu para contar"
+  },
+  "path": {
+   "code": 5,
+   "title": "A resposta chega"
+  }
+ },
+ {
+  "code": "5I",
+  "title": "Resposta que não abriu",
+  "caption": "Hoje o app fala em formulário de saúde, mesmo quando era outro, e manda usar o link de agendamento.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": {
+   "of": "5G",
+   "label": "Resposta que não abriu"
+  },
+  "path": {
+   "code": 5,
+   "title": "A resposta chega"
+  }
+ },
+ {
+  "code": "6A",
+  "title": "A resposta",
+  "caption": "Resultado, detalhes e respostas, nessa ordem. A mesma cor para qualquer pontuação.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 6,
+   "title": "Revisar uma resposta"
+  }
+ },
+ {
+  "code": "6B",
+  "title": "De onde vêm os pontos",
+  "caption": "A conta inteira: 1 + 2 + 1 + 2 = 6.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 6,
+   "title": "Revisar uma resposta"
+  }
+ },
+ {
+  "code": "6C",
+  "title": "Comparação completa",
+  "caption": "As mudanças primeiro. Antes 3 pontos, agora 6.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 6,
+   "title": "Revisar uma resposta"
+  }
+ },
+ {
+  "code": "6D",
+  "title": "Comparação parcial",
+  "caption": "Quando a versão mudou. Compara só o que existe nas duas.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": {
+   "of": "6C",
+   "label": "Versão diferente"
+  },
+  "path": {
+   "code": 6,
+   "title": "Revisar uma resposta"
+  }
+ },
+ {
+  "code": "6E",
+  "title": "Sem comparação",
+  "caption": "Hoje essa parte some sem explicar.",
+  "tag": "nova",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 6,
+   "title": "Revisar uma resposta"
+  }
+ },
+ {
+  "code": "6F",
+  "title": "Sua anotação e concluir",
+  "caption": "Concluir marca como revisada. Nada é enviado ao cliente.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 6,
+   "title": "Revisar uma resposta"
+  }
+ },
+ {
+  "code": "6G",
+  "title": "Revisada",
+  "caption": "Os \"2 para ver\" viram \"1 para ver\" em todos os lugares.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 6,
+   "title": "Revisar uma resposta"
+  }
+ },
+ {
+  "code": "6H",
+  "title": "Não deu para salvar",
+  "caption": "O texto fica na tela.",
+  "tag": "não muda",
+  "proposal": false,
+  "state": {
+   "of": "6F",
+   "label": "Não salvou"
+  },
+  "path": {
+   "code": 6,
+   "title": "Revisar uma resposta"
+  }
+ },
+ {
+  "code": "7A",
+  "title": "Escolher e conferir",
+  "caption": "O texto novo já vem pronto e dá para mudar. Nada muda antes do botão.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 7,
+   "title": "Lembrar sempre uma resposta"
+  }
+ },
+ {
+  "code": "7B",
+  "title": "Ainda sem campo",
+  "caption": "Hoje o app manda ir até Mais e o caminho acaba ali.",
+  "tag": "nova",
+  "proposal": true,
+  "state": {
+   "of": "7A",
+   "label": "Ainda sem campo"
+  },
+  "path": {
+   "code": 7,
+   "title": "Lembrar sempre uma resposta"
+  }
+ },
+ {
+  "code": "7C",
+  "title": "Criar o campo aqui mesmo",
+  "caption": "Já vem com as opções da pergunta.",
+  "tag": "nova",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 7,
+   "title": "Lembrar sempre uma resposta"
+  }
+ },
+ {
+  "code": "7D",
+  "title": "O tipo não combina",
+  "caption": "O campo fica cinza, com o motivo. Outro continua escolhido.",
+  "tag": "nova",
+  "proposal": true,
+  "state": {
+   "of": "7A",
+   "label": "Tipo que não combina"
+  },
+  "path": {
+   "code": 7,
+   "title": "Lembrar sempre uma resposta"
+  }
+ },
+ {
+  "code": "7E",
+  "title": "Guardado",
+  "caption": "Você continua na resposta, com o atalho para conferir.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 7,
+   "title": "Lembrar sempre uma resposta"
+  }
+ },
+ {
+  "code": "7F",
+  "title": "Onde aparece: Sobre Marina",
+  "caption": "A linha diz de onde veio e desde quando.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 7,
+   "title": "Lembrar sempre uma resposta"
+  }
+ },
+ {
+  "code": "7G",
+  "title": "Onde aparece: Histórico",
+  "caption": "A mudança fica no Histórico, com a origem.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 7,
+   "title": "Lembrar sempre uma resposta"
+  }
+ },
+ {
+  "code": "7H",
+  "title": "Não deu para guardar",
+  "caption": "Guarda tudo ou nada. Hoje pode mudar o campo e dizer que falhou.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": {
+   "of": "7A",
+   "label": "Não salvou"
+  },
+  "path": {
+   "code": 7,
+   "title": "Lembrar sempre uma resposta"
+  }
+ },
+ {
+  "code": "8A",
+  "title": "Ficha e atendimento",
+  "caption": "Não dá para saber qual aba é de sempre e qual é do dia.",
+  "tag": "hoje",
+  "proposal": false,
+  "state": {
+   "of": "8B",
+   "label": "Como é hoje"
+  },
+  "path": {
+   "code": 8,
+   "title": "Quase nunca: O que anotar"
+  }
+ },
+ {
+  "code": "8B",
+  "title": "Aba Sobre o cliente",
+  "caption": "A linha sob as abas diz quando você preenche e onde aparece.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 8,
+   "title": "Quase nunca: O que anotar"
+  }
+ },
+ {
+  "code": "8C",
+  "title": "Aba Em cada atendimento",
+  "caption": "O que o app pergunta a cada vez que você registra.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 8,
+   "title": "Quase nunca: O que anotar"
+  }
+ },
+ {
+  "code": "8D",
+  "title": "Novo campo",
+  "caption": "O campo não diz onde vai aparecer.",
+  "tag": "hoje",
+  "proposal": false,
+  "state": {
+   "of": "8E",
+   "label": "Como é hoje"
+  },
+  "path": {
+   "code": 8,
+   "title": "Quase nunca: O que anotar"
+  }
+ },
+ {
+  "code": "8E",
+  "title": "Novo campo, sobre o cliente",
+  "caption": "A mesma tela, por qualquer porta. O lugar já vem escolhido pela porta.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 8,
+   "title": "Quase nunca: O que anotar"
+  }
+ },
+ {
+  "code": "8F",
+  "title": "Novo campo, em cada atendimento",
+  "caption": "O mesmo, com o lugar do dia. O app não pergunta nada.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 8,
+   "title": "Quase nunca: O que anotar"
+  }
+ },
+ {
+  "code": "8G",
+  "title": "Editar um campo",
+  "caption": "A mesma tela para as duas abas. \"Em uso\" é novo nos campos sobre o cliente.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 8,
+   "title": "Quase nunca: O que anotar"
+  }
+ },
+ {
+  "code": "8H",
+  "title": "Mudar a ordem",
+  "caption": "Arraste pela alça, ou segure e use o menu. Já funciona assim.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": {
+   "of": "8B",
+   "label": "Segurar um campo"
+  },
+  "path": {
+   "code": 8,
+   "title": "Quase nunca: O que anotar"
+  }
+ },
+ {
+  "code": "8I",
+  "title": "Desligar um campo",
+  "caption": "Hoje, nos campos sobre o cliente, só dá para excluir. Precisa do seu sim (escolha 5).",
+  "tag": "nova",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 8,
+   "title": "Quase nunca: O que anotar"
+  }
+ },
+ {
+  "code": "8J",
+  "title": "Respostas salvas",
+  "caption": "A palavra \"respostas\" confunde com as dos clientes.",
+  "tag": "hoje",
+  "proposal": false,
+  "state": {
+   "of": "8K",
+   "label": "Como é hoje"
+  },
+  "path": {
+   "code": 8,
+   "title": "Quase nunca: O que anotar"
+  }
+ },
+ {
+  "code": "8K",
+  "title": "Opções salvas",
+  "caption": "Os mesmos dois grupos de O que anotar.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 8,
+   "title": "Quase nunca: O que anotar"
+  }
+ },
+ {
+  "code": "8L",
+  "title": "Mudar uma opção",
+  "caption": "Trocar uma palavra não mexe no que já foi escrito.",
+  "tag": "não muda",
+  "proposal": false,
+  "state": null,
+  "path": {
+   "code": 8,
+   "title": "Quase nunca: O que anotar"
+  }
+ },
+ {
+  "code": "8M",
+  "title": "Campo novo, sobre o cliente",
+  "caption": "Entra no fim da lista e já aparece em Sobre, na ficha de cada cliente.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 8,
+   "title": "Quase nunca: O que anotar"
+  }
+ },
+ {
+  "code": "8N",
+  "title": "Campo novo, em cada atendimento",
+  "caption": "Já aparece no próximo atendimento que você registrar.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 8,
+   "title": "Quase nunca: O que anotar"
+  }
+ },
+ {
+  "code": "8O",
+  "title": "Excluir: confirmar",
+  "caption": "Pergunta antes, e oferece desligar, que é mais leve.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 8,
+   "title": "Quase nunca: O que anotar"
+  }
+ },
+ {
+  "code": "8P",
+  "title": "Campo desligado, na ficha",
+  "caption": "O valor antigo continua, marcado. Só não aparece mais para preencher.",
+  "tag": "nova",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 8,
+   "title": "Quase nunca: O que anotar"
+  }
+ },
+ {
+  "code": "8Q",
+  "title": "Em quais serviços aparece",
+  "caption": "Ligue e desligue num toque. Já existe em cada campo do atendimento.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 8,
+   "title": "Quase nunca: O que anotar"
+  }
+ },
+ {
+  "code": "9A",
+  "title": "Início",
+  "caption": "O cartão de hoje ganha três linhas: o que é importante e como foi a última vez. Hoje ele não mostra nada disso.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 9,
+   "title": "Antes de atender: 10 segundos"
+  }
+ },
+ {
+  "code": "9B",
+  "title": "Agenda",
+  "caption": "A visita já mostra \"Para lembrar\" quando há algo. Tocar abre o resumo.",
+  "tag": "não muda",
+  "proposal": false,
+  "state": null,
+  "path": {
+   "code": 9,
+   "title": "Antes de atender: 10 segundos"
+  }
+ },
+ {
+  "code": "9C",
+  "title": "Agendamento, com o resumo",
+  "caption": "O resumo fica no topo, em ordem: alergias, o que lembrar, última vez. Hoje essas partes ficam espalhadas pela tela.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 9,
+   "title": "Antes de atender: 10 segundos"
+  }
+ },
+ {
+  "code": "9D",
+  "title": "Muita coisa para lembrar",
+  "caption": "Alergias aparecem sempre inteiras. O resto mostra as duas primeiras linhas e quantas faltam.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": {
+   "of": "9C",
+   "label": "Muita coisa para lembrar"
+  },
+  "path": {
+   "code": 9,
+   "title": "Antes de atender: 10 segundos"
+  }
+ },
+ {
+  "code": "9E",
+  "title": "Primeira vez",
+  "caption": "Sem histórico, a tela diz isso e oferece um passo só.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 9,
+   "title": "Antes de atender: 10 segundos"
+  }
+ },
+ {
+  "code": "9F",
+  "title": "Nada anotado na última vez",
+  "caption": "Não inventa nada. Dá para anotar aquele dia, se ainda lembrar.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 9,
+   "title": "Antes de atender: 10 segundos"
+  }
+ },
+ {
+  "code": "9G",
+  "title": "App bloqueado",
+  "caption": "Nenhum nome e nenhuma alergia aparecem antes de desbloquear.",
+  "tag": "não muda",
+  "proposal": false,
+  "state": {
+   "of": "9A",
+   "label": "App bloqueado"
+  },
+  "path": {
+   "code": 9,
+   "title": "Antes de atender: 10 segundos"
+  }
+ },
+ {
+  "code": "10A",
+  "title": "Registrar atendimento",
+  "caption": "O cliente aparece só com o nome e, se houver, o aviso de alergia.",
+  "tag": "hoje",
+  "proposal": false,
+  "state": {
+   "of": "10B",
+   "label": "Como é hoje"
+  },
+  "path": {
+   "code": 10,
+   "title": "Depois de atender: 30 segundos"
+  }
+ },
+ {
+  "code": "10B",
+  "title": "Registrar atendimento",
+  "caption": "No topo, Sobre Marina é só para ler. Embaixo, só o que é de hoje. Usar como base já existe.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 10,
+   "title": "Depois de atender: 30 segundos"
+  }
+ },
+ {
+  "code": "10C",
+  "title": "Os campos do dia",
+  "caption": "Opções prontas, um toque cada. Vêm da sua profissão e do que você já usou.",
+  "tag": "não muda",
+  "proposal": false,
+  "state": {
+   "of": "10B",
+   "label": "Rolando a tela"
+  },
+  "path": {
+   "code": 10,
+   "title": "Depois de atender: 30 segundos"
+  }
+ },
+ {
+  "code": "10D",
+  "title": "O fim do formulário",
+  "caption": "\"Lembrar na próxima vez\" vale uma vez e já existe. \"Novo campo\" aqui é novo: hoje só em Mais.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": {
+   "of": "10B",
+   "label": "Rolando até o fim"
+  },
+  "path": {
+   "code": 10,
+   "title": "Depois de atender: 30 segundos"
+  }
+ },
+ {
+  "code": "10G",
+  "title": "Usar como base",
+  "caption": "Copia do último atendimento do mesmo serviço. Você confere antes de finalizar.",
+  "tag": "não muda",
+  "proposal": false,
+  "state": null,
+  "path": {
+   "code": 10,
+   "title": "Depois de atender: 30 segundos"
+  }
+ },
+ {
+  "code": "10H",
+  "title": "Ler Sobre Marina sem sair",
+  "caption": "Abre por cima. O rascunho fica onde está.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 10,
+   "title": "Depois de atender: 30 segundos"
+  }
+ },
+ {
+  "code": "10I",
+  "title": "Novo campo, aqui mesmo",
+  "caption": "A mesma tela de O que anotar. Criado aqui, vale para este e para os próximos atendimentos.",
+  "tag": "nova",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 10,
+   "title": "Depois de atender: 30 segundos"
+  }
+ },
+ {
+  "code": "10J",
+  "title": "O campo novo no formulário",
+  "caption": "Aparece onde fez falta e continua nos próximos. Nada do que você escreveu se perde.",
+  "tag": "nova",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 10,
+   "title": "Depois de atender: 30 segundos"
+  }
+ },
+ {
+  "code": "10K",
+  "title": "Falta um campo necessário",
+  "caption": "O app leva até o que falta. Só o que você marcou como necessário trava.",
+  "tag": "não muda",
+  "proposal": false,
+  "state": null,
+  "path": {
+   "code": 10,
+   "title": "Depois de atender: 30 segundos"
+  }
+ },
+ {
+  "code": "10L",
+  "title": "Sair no meio",
+  "caption": "O rascunho fica salvo. Dá para terminar depois.",
+  "tag": "não muda",
+  "proposal": false,
+  "state": null,
+  "path": {
+   "code": 10,
+   "title": "Depois de atender: 30 segundos"
+  }
+ },
+ {
+  "code": "10M",
+  "title": "Voltar depois",
+  "caption": "Ligação, outro cliente, bateria: o rascunho espera no Início e na ficha.",
+  "tag": "não muda",
+  "proposal": false,
+  "state": null,
+  "path": {
+   "code": 10,
+   "title": "Depois de atender: 30 segundos"
+  }
+ },
+ {
+  "code": "10N",
+  "title": "De onde parou",
+  "caption": "Tudo como você deixou, mesmo se o app fechou.",
+  "tag": "não muda",
+  "proposal": false,
+  "state": null,
+  "path": {
+   "code": 10,
+   "title": "Depois de atender: 30 segundos"
+  }
+ },
+ {
+  "code": "10O",
+  "title": "Sem internet",
+  "caption": "Sem internet nada muda: tudo é salvo neste iPhone.",
+  "tag": "não muda",
+  "proposal": false,
+  "state": {
+   "of": "10B",
+   "label": "Sem internet"
+  },
+  "path": {
+   "code": 10,
+   "title": "Depois de atender: 30 segundos"
+  }
+ },
+ {
+  "code": "10P",
+  "title": "Não deu para salvar",
+  "caption": "O app tenta de novo e não fecha sem avisar.",
+  "tag": "não muda",
+  "proposal": false,
+  "state": {
+   "of": "10C",
+   "label": "Não salvou"
+  },
+  "path": {
+   "code": 10,
+   "title": "Depois de atender: 30 segundos"
+  }
+ },
+ {
+  "code": "10Q",
+  "title": "Atendimento salvo",
+  "caption": "O cartão é novo e não atrapalha: nada vem marcado e Concluir está sempre ali. O que já está em Sobre Marina não é oferecido.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 10,
+   "title": "Depois de atender: 30 segundos"
+  }
+ },
+ {
+  "code": "10R",
+  "title": "Um toque, lembrado",
+  "caption": "Vira uma linha em Observação, que já aparece antes de todo atendimento. Novo: a data da linha.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 10,
+   "title": "Depois de atender: 30 segundos"
+  }
+ },
+ {
+  "code": "10S",
+  "title": "Escrever o que lembrar",
+  "caption": "Para quando nenhuma opção diz tudo. Uma frase basta.",
+  "tag": "nova",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 10,
+   "title": "Depois de atender: 30 segundos"
+  }
+ },
+ {
+  "code": "10T",
+  "title": "Desfeito",
+  "caption": "Tocar de novo, ou em Desfazer, tira a linha de Sobre Marina.",
+  "tag": "nova",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 10,
+   "title": "Depois de atender: 30 segundos"
+  }
+ },
+ {
+  "code": "10U",
+  "title": "Não deu para lembrar",
+  "caption": "Uma falha aqui não mexe no atendimento.",
+  "tag": "nova",
+  "proposal": true,
+  "state": {
+   "of": "10Q",
+   "label": "Não salvou a linha"
+  },
+  "path": {
+   "code": 10,
+   "title": "Depois de atender: 30 segundos"
+  }
+ },
+ {
+  "code": "10V",
+  "title": "Detalhes do atendimento",
+  "caption": "O título diz o dia. Hoje é só \"Atendimento\".",
+  "tag": "proposta",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 10,
+   "title": "Depois de atender: 30 segundos"
+  }
+ },
+ {
+  "code": "10W",
+  "title": "Menu dos detalhes",
+  "caption": "Uma linha nova no menu que já existe, para quem só lembrou depois.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 10,
+   "title": "Depois de atender: 30 segundos"
+  }
+ },
+ {
+  "code": "14A",
+  "title": "Ficha, o topo",
+  "caption": "O mesmo resumo do agendamento, menor. \"Última vez\" é novo aqui.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 14,
+   "title": "A ficha do cliente"
+  }
+ },
+ {
+  "code": "14B",
+  "title": "Histórico",
+  "caption": "Ícone, data e a palavra Atendimento: dá para saber o que é cada linha.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 14,
+   "title": "A ficha do cliente"
+  }
+ },
+ {
+  "code": "14C",
+  "title": "Sobre Marina",
+  "caption": "Proposta para a aba Informações de hoje. O ícone da pessoa marca o que vale sempre. Tocar numa linha corrige.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 14,
+   "title": "A ficha do cliente"
+  }
+ },
+ {
+  "code": "14D",
+  "title": "Depois de \"Lembrar sempre\"",
+  "caption": "A linha nova, com a data. Aparece em Importante saber no próximo atendimento.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 14,
+   "title": "A ficha do cliente"
+  }
+ },
+ {
+  "code": "14E",
+  "title": "Corrigir ou tirar",
+  "caption": "Cada linha pode ser corrigida ou tirada. A data é nova: hoje a observação é um texto só.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 14,
+   "title": "A ficha do cliente"
+  }
+ },
+ {
+  "code": "14F",
+  "title": "Tirado, com desfazer",
+  "caption": "Sem pergunta antes: dá para desfazer. O atendimento daquele dia não muda.",
+  "tag": "nova",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 14,
+   "title": "A ficha do cliente"
+  }
+ },
+ {
+  "code": "14G",
+  "title": "Novo campo, dentro da ficha",
+  "caption": "Criado aqui, vale sempre, para todos os clientes. A mesma tela das outras portas.",
+  "tag": "nova",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 14,
+   "title": "A ficha do cliente"
+  }
+ },
+ {
+  "code": "14H",
+  "title": "O campo novo em Sobre",
+  "caption": "Já pronto para preencher.",
+  "tag": "nova",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 14,
+   "title": "A ficha do cliente"
+  }
+ },
+ {
+  "code": "14I",
+  "title": "Preencher",
+  "caption": "Um campo por vez.",
+  "tag": "não muda",
+  "proposal": false,
+  "state": null,
+  "path": {
+   "code": 14,
+   "title": "A ficha do cliente"
+  }
+ },
+ {
+  "code": "14J",
+  "title": "Salvando",
+  "caption": "A tela só fecha quando o dado estiver guardado.",
+  "tag": "nova",
+  "proposal": true,
+  "state": {
+   "of": "14I",
+   "label": "Salvando"
+  },
+  "path": {
+   "code": 14,
+   "title": "A ficha do cliente"
+  }
+ },
+ {
+  "code": "14K",
+  "title": "Não deu para salvar",
+  "caption": "Hoje a tela fecha antes e o dado se perde.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": {
+   "of": "14I",
+   "label": "Não salvou"
+  },
+  "path": {
+   "code": 14,
+   "title": "A ficha do cliente"
+  }
+ },
+ {
+  "code": "14L",
+  "title": "Sair sem salvar",
+  "caption": "A mesma pergunta do resto do app. Hoje o X fecha sem perguntar.",
+  "tag": "nova",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 14,
+   "title": "A ficha do cliente"
+  }
+ },
+ {
+  "code": "14M",
+  "title": "Guardado",
+  "caption": "Volta para o lugar onde você estava.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 14,
+   "title": "A ficha do cliente"
+  }
+ },
+ {
+  "code": "14N",
+  "title": "Ficha nova, nada anotado",
+  "caption": "Os campos já vêm prontos. Preencha só o que souber.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 14,
+   "title": "A ficha do cliente"
+  }
+ },
+ {
+  "code": "14O",
+  "title": "Um atendimento antigo",
+  "caption": "Depois de 24 horas só muda por correção. Lembrar sempre continua livre.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 14,
+   "title": "A ficha do cliente"
+  }
+ },
+ {
+  "code": "14P",
+  "title": "Menu de um atendimento antigo",
+  "caption": "O mesmo menu, com Lembrar sempre no alto.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 14,
+   "title": "A ficha do cliente"
+  }
+ },
+ {
+  "code": "14Q",
+  "title": "Lembrar sempre, depois",
+  "caption": "As opções são o que foi anotado naquele dia. O atendimento não muda.",
+  "tag": "nova",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 14,
+   "title": "A ficha do cliente"
+  }
+ },
+ {
+  "code": "14R",
+  "title": "Corrigir um atendimento bloqueado",
+  "caption": "O original não muda. A correção entra como nova linha.",
+  "tag": "não muda",
+  "proposal": false,
+  "state": null,
+  "path": {
+   "code": 14,
+   "title": "A ficha do cliente"
+  }
+ },
+ {
+  "code": "11A",
+  "title": "Menu do formulário",
+  "caption": "Também aparece ao segurar o formulário na lista.",
+  "tag": "nova",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 11,
+   "title": "Cuidar dos formulários"
+  }
+ },
+ {
+  "code": "11B",
+  "title": "Duplicar",
+  "caption": "Abre direto em Montar.",
+  "tag": "nova",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 11,
+   "title": "Cuidar dos formulários"
+  }
+ },
+ {
+  "code": "11C",
+  "title": "Editar um já usado",
+  "caption": "Hoje este aviso fica no fim da tela.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 11,
+   "title": "Cuidar dos formulários"
+  }
+ },
+ {
+  "code": "11D",
+  "title": "Salvo como versão nova",
+  "caption": "Cada resposta diz em que versão foi dada.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 11,
+   "title": "Cuidar dos formulários"
+  }
+ },
+ {
+  "code": "11E",
+  "title": "Arquivar: confirmar",
+  "caption": "Arquivar não apaga nada.",
+  "tag": "nova",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 11,
+   "title": "Cuidar dos formulários"
+  }
+ },
+ {
+  "code": "11F",
+  "title": "Arquivados",
+  "caption": "\"Restaurar\" traz o formulário de volta para a lista.",
+  "tag": "nova",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 11,
+   "title": "Cuidar dos formulários"
+  }
+ },
+ {
+  "code": "11G",
+  "title": "Restaurado",
+  "caption": "Volta para a lista como estava.",
+  "tag": "nova",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 11,
+   "title": "Cuidar dos formulários"
+  }
+ },
+ {
+  "code": "12A",
+  "title": "Sem Pro",
+  "caption": "A mesma tela para criar, editar e enviar. Diz por que abriu e volta para onde você estava.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": {
+   "of": "1E",
+   "label": "Sem Pro"
+  },
+  "path": {
+   "code": 12,
+   "title": "Plano"
+  }
+ },
+ {
+  "code": "12B",
+  "title": "O Pro acabou",
+  "caption": "Nada some. Links já enviados funcionam até expirar.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": {
+   "of": "1E",
+   "label": "O Pro acabou"
+  },
+  "path": {
+   "code": 12,
+   "title": "Plano"
+  }
+ },
+ {
+  "code": "12C",
+  "title": "Formulário sem Pro",
+  "caption": "Ler, revisar, anotar e testar continuam.",
+  "tag": "nova",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 12,
+   "title": "Plano"
+  }
+ },
+ {
+  "code": "12D",
+  "title": "O formulário de saúde é grátis",
+  "caption": "Tocar num com \"Pro\" abre a tela do Pro e volta para cá.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": {
+   "of": "2C",
+   "label": "Sem Pro"
+  },
+  "path": {
+   "code": 12,
+   "title": "Plano"
+  }
+ },
+ {
+  "code": "12E",
+  "title": "O Pro voltou",
+  "caption": "Você volta para o mesmo ponto, com o envio pronto.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": null,
+  "path": {
+   "code": 12,
+   "title": "Plano"
+  }
+ },
+ {
+  "code": "13A",
+  "title": "Escuro: Formulários",
+  "caption": "As mesmas cores do app no escuro.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": {
+   "of": "1E",
+   "label": "Escuro"
+  },
+  "path": {
+   "code": 13,
+   "title": "Mesmas telas em: escuro, letra grande e árabe"
+  }
+ },
+ {
+  "code": "13B",
+  "title": "Escuro: página do formulário",
+  "caption": "O botão principal continua o mais claro da tela.",
+  "tag": "nova",
+  "proposal": true,
+  "state": {
+   "of": "5E",
+   "label": "Escuro"
+  },
+  "path": {
+   "code": 13,
+   "title": "Mesmas telas em: escuro, letra grande e árabe"
+  }
+ },
+ {
+  "code": "13C",
+  "title": "Escuro: a resposta",
+  "caption": "Nenhuma pontuação usa verde ou vermelho.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": {
+   "of": "6A",
+   "label": "Escuro"
+  },
+  "path": {
+   "code": 13,
+   "title": "Mesmas telas em: escuro, letra grande e árabe"
+  }
+ },
+ {
+  "code": "13D",
+  "title": "Escuro: antes de atender",
+  "caption": "O aviso de alergia continua o mais forte da tela.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": {
+   "of": "9C",
+   "label": "Escuro"
+  },
+  "path": {
+   "code": 13,
+   "title": "Mesmas telas em: escuro, letra grande e árabe"
+  }
+ },
+ {
+  "code": "13E",
+  "title": "Escuro: atendimento salvo",
+  "caption": "O cartão opcional fica calmo; Concluir é o mais claro.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": {
+   "of": "10Q",
+   "label": "Escuro"
+  },
+  "path": {
+   "code": 13,
+   "title": "Mesmas telas em: escuro, letra grande e árabe"
+  }
+ },
+ {
+  "code": "13F",
+  "title": "Letra grande: Mais",
+  "caption": "O ícone sobe e o texto usa a largura toda.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": {
+   "of": "1B",
+   "label": "Letra grande"
+  },
+  "path": {
+   "code": 13,
+   "title": "Mesmas telas em: escuro, letra grande e árabe"
+  }
+ },
+ {
+  "code": "13G",
+  "title": "Letra grande: página",
+  "caption": "O botão cresce em duas linhas, sem cortar.",
+  "tag": "nova",
+  "proposal": true,
+  "state": {
+   "of": "5E",
+   "label": "Letra grande"
+  },
+  "path": {
+   "code": 13,
+   "title": "Mesmas telas em: escuro, letra grande e árabe"
+  }
+ },
+ {
+  "code": "13H",
+  "title": "Letra grande: a resposta",
+  "caption": "O botão principal fica sempre embaixo.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": {
+   "of": "6A",
+   "label": "Letra grande"
+  },
+  "path": {
+   "code": 13,
+   "title": "Mesmas telas em: escuro, letra grande e árabe"
+  }
+ },
+ {
+  "code": "13I",
+  "title": "Letra grande: O que anotar",
+  "caption": "As duas abas ficam uma embaixo da outra.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": {
+   "of": "8B",
+   "label": "Letra grande"
+  },
+  "path": {
+   "code": 13,
+   "title": "Mesmas telas em: escuro, letra grande e árabe"
+  }
+ },
+ {
+  "code": "13J",
+  "title": "Letra grande: antes de atender",
+  "caption": "Alergias primeiro, inteiras. O resto rola para baixo.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": {
+   "of": "9C",
+   "label": "Letra grande"
+  },
+  "path": {
+   "code": 13,
+   "title": "Mesmas telas em: escuro, letra grande e árabe"
+  }
+ },
+ {
+  "code": "13K",
+  "title": "Árabe: Mais",
+  "caption": "Tudo espelha: ícone à direita, seta à esquerda.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": {
+   "of": "1B",
+   "label": "Árabe"
+  },
+  "path": {
+   "code": 13,
+   "title": "Mesmas telas em: escuro, letra grande e árabe"
+  }
+ },
+ {
+  "code": "13L",
+  "title": "Árabe: página do formulário",
+  "caption": "O voltar fica à direita. O texto do formulário é o que você escreveu.",
+  "tag": "nova",
+  "proposal": true,
+  "state": {
+   "of": "5E",
+   "label": "Árabe"
+  },
+  "path": {
+   "code": 13,
+   "title": "Mesmas telas em: escuro, letra grande e árabe"
+  }
+ },
+ {
+  "code": "13M",
+  "title": "Árabe: a resposta",
+  "caption": "A barra enche da direita para a esquerda. Texto de exemplo, a tradução decide.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": {
+   "of": "6A",
+   "label": "Árabe"
+  },
+  "path": {
+   "code": 13,
+   "title": "Mesmas telas em: escuro, letra grande e árabe"
+  }
+ },
+ {
+  "code": "13N",
+  "title": "Árabe: O que anotar",
+  "caption": "Texto de exemplo. A palavra árabe para \"ficha\" é a maior mudança e pode ser uma etapa à parte.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": {
+   "of": "8B",
+   "label": "Árabe"
+  },
+  "path": {
+   "code": 13,
+   "title": "Mesmas telas em: escuro, letra grande e árabe"
+  }
+ },
+ {
+  "code": "13O",
+  "title": "Árabe: antes de atender",
+  "caption": "Ícones à direita, texto da direita para a esquerda.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": {
+   "of": "9C",
+   "label": "Árabe"
+  },
+  "path": {
+   "code": 13,
+   "title": "Mesmas telas em: escuro, letra grande e árabe"
+  }
+ },
+ {
+  "code": "SY-01",
+  "title": "Folha de compartilhar",
+  "caption": "Abre em todo \"Compartilhar\": link do formulário (1T, 3B), seu link (MA-11), arquivo da ficha (FC-31), post (FT-11). Foto de cliente não tem \"Salvar imagem\".",
+  "tag": "iphone",
+  "proposal": false,
+  "state": null,
+  "path": {
+   "code": 20,
+   "title": "Telas do iPhone"
+  }
+ },
+ {
+  "code": "SY-02",
+  "title": "Escolher fotos",
+  "caption": "Abre em Galeria (10B, FT-01), na foto do perfil (EN-28) e no papel do consentimento (FC-36). Não pede permissão.",
+  "tag": "iphone",
+  "proposal": false,
+  "state": null,
+  "path": {
+   "code": 20,
+   "title": "Telas do iPhone"
+  }
+ },
+ {
+  "code": "SY-03",
+  "title": "Permissão da câmera",
+  "caption": "Abre na primeira vez que você toca em Tirar foto (10B, FT-01).",
+  "tag": "iphone",
+  "proposal": false,
+  "state": null,
+  "path": {
+   "code": 20,
+   "title": "Telas do iPhone"
+  }
+ },
+ {
+  "code": "SY-04",
+  "title": "Permissão dos contatos",
+  "caption": "Abre em Importar clientes, Contatos do iPhone (CL-18).",
+  "tag": "iphone",
+  "proposal": false,
+  "state": null,
+  "path": {
+   "code": 20,
+   "title": "Telas do iPhone"
+  }
+ },
+ {
+  "code": "SY-05",
+  "title": "Permissão das notificações",
+  "caption": "Abre quando você liga os avisos (EN-14, AL-01, MA-38). O texto é do iPhone.",
+  "tag": "iphone",
+  "proposal": false,
+  "state": null,
+  "path": {
+   "code": 20,
+   "title": "Telas do iPhone"
+  }
+ },
+ {
+  "code": "SY-07",
+  "title": "Face ID",
+  "caption": "Abre ao desbloquear (9G, EN-16) e ao mostrar a chave de backup (MA-65). Nas outras vezes só o rosto é lido.",
+  "tag": "iphone",
+  "proposal": false,
+  "state": null,
+  "path": {
+   "code": 20,
+   "title": "Telas do iPhone"
+  }
+ },
+ {
+  "code": "SY-08",
+  "title": "Ligação",
+  "caption": "Abre em Ligar, na ficha (FC-01) e na lista de clientes (CL-06). Encerrar volta ao app.",
+  "tag": "iphone",
+  "proposal": false,
+  "state": null,
+  "path": {
+   "code": 20,
+   "title": "Telas do iPhone"
+  }
+ },
+ {
+  "code": "SY-09",
+  "title": "WhatsApp, com a mensagem pronta",
+  "caption": "Abre em Enviar mensagem (IN-17) e em Vai atrasar? (9A). A mensagem já vem escrita; quem envia é você.",
+  "tag": "iphone",
+  "proposal": false,
+  "state": null,
+  "path": {
+   "code": 20,
+   "title": "Telas do iPhone"
+  }
+ },
+ {
+  "code": "SY-10",
+  "title": "Mensagens (SMS)",
+  "caption": "Abre em Mensagem quando você escolhe SMS (IN-17). Só envia quando você toca na seta.",
+  "tag": "iphone",
+  "proposal": false,
+  "state": null,
+  "path": {
+   "code": 20,
+   "title": "Telas do iPhone"
+  }
+ },
+ {
+  "code": "SY-11",
+  "title": "E-mail",
+  "caption": "Abre em Escrever para o suporte (MA-76), na tela bloqueada (EN-18) e em Compartilhar (SY-01).",
+  "tag": "iphone",
+  "proposal": false,
+  "state": null,
+  "path": {
+   "code": 20,
+   "title": "Telas do iPhone"
+  }
+ },
+ {
+  "code": "SY-12",
+  "title": "Página no Safari",
+  "caption": "Abre em Ver minha página (MA-04, MA-11). É a sua página, dentro do app.",
+  "tag": "iphone",
+  "proposal": false,
+  "state": null,
+  "path": {
+   "code": 20,
+   "title": "Telas do iPhone"
+  }
+ },
+ {
+  "code": "SY-13",
+  "title": "Mapas",
+  "caption": "Abre em Onde você atende (MA-16) e na visita em domicílio (AD-26). \"Rotas\" pertence ao Mapas.",
+  "tag": "iphone",
+  "proposal": false,
+  "state": null,
+  "path": {
+   "code": 20,
+   "title": "Telas do iPhone"
+  }
+ },
+ {
+  "code": "SY-14",
+  "title": "Ajustes do Bello Hub",
+  "caption": "Abre em Abrir Ajustes: câmera, avisos, contatos ou calendário sem permissão (AL-01, MA-38, MA-56).",
+  "tag": "iphone",
+  "proposal": false,
+  "state": null,
+  "path": {
+   "code": 20,
+   "title": "Telas do iPhone"
+  }
+ },
+ {
+  "code": "SY-15",
+  "title": "Assinatura na App Store",
+  "caption": "Abre em Continuar com Anual ou Mensal (MA-57, CL-10). Preços de D33: R$ 39,90 por mês ou R$ 399,90 por ano, sem teste.",
+  "tag": "iphone",
+  "proposal": false,
+  "state": null,
+  "path": {
+   "code": 20,
+   "title": "Telas do iPhone"
+  }
+ },
+ {
+  "code": "SY-16",
+  "title": "Iniciar sessão com a Apple",
+  "caption": "Abre em Continuar com a Apple (EN-01) e ao confirmar a exclusão da conta (EN-35).",
+  "tag": "iphone",
+  "proposal": false,
+  "state": null,
+  "path": {
+   "code": 20,
+   "title": "Telas do iPhone"
+  }
+ },
+ {
+  "code": "SY-17",
+  "title": "Escolher um arquivo",
+  "caption": "Abre em importar planilha (CL-18) e em anexar o papel do consentimento (FC-36).",
+  "tag": "iphone",
+  "proposal": false,
+  "state": null,
+  "path": {
+   "code": 20,
+   "title": "Telas do iPhone"
+  }
+ },
+ {
+  "code": "SY-18",
+  "title": "Escolher contatos",
+  "caption": "Abre em Importar clientes, Contatos do iPhone (CL-18). O app só recebe quem você marcar.",
+  "tag": "iphone",
+  "proposal": false,
+  "state": null,
+  "path": {
+   "code": 20,
+   "title": "Telas do iPhone"
+  }
+ },
+ {
+  "code": "SY-19",
+  "title": "Permissão do calendário",
+  "caption": "Abre ao ligar o Calendário da Apple em Integrações (MA-56).",
+  "tag": "iphone",
+  "proposal": false,
+  "state": null,
+  "path": {
+   "code": 20,
+   "title": "Telas do iPhone"
+  }
+ },
+ {
+  "code": "SY-20",
+  "title": "Permissão para salvar nas Fotos",
+  "caption": "Abre na primeira vez que você salvar um post pronto nas Fotos (FT-11). Essa função está pronta e entra na próxima versão.",
+  "tag": "iphone",
+  "proposal": false,
+  "state": null,
+  "path": {
+   "code": 20,
+   "title": "Telas do iPhone"
+  }
+ },
+ {
+  "code": "SY-21",
+  "title": "PDF, pré-visualização",
+  "caption": "Abre no arquivo da ficha pronto (FC-31) e no papel anexado (FC-37). Compartilhar abre SY-01.",
+  "tag": "iphone",
+  "proposal": false,
+  "state": null,
+  "path": {
+   "code": 20,
+   "title": "Telas do iPhone"
+  }
+ },
+ {
+  "code": "SY-22",
+  "title": "Link copiado",
+  "caption": "Abre em todo Copiar link (1T, MA-11). No app é só um aviso curto; aqui é uma tela para dar para ver.",
+  "tag": "iphone",
+  "proposal": false,
+  "state": null,
+  "path": {
+   "code": 20,
+   "title": "Telas do iPhone"
+  }
+ },
+ {
+  "code": "12F",
+  "title": "Pagar na App Store",
+  "caption": "A mesma tela da App Store (SY-15). Depois de assinar, você volta para o envio.",
+  "tag": "iphone",
+  "proposal": false,
+  "state": null,
+  "path": {
+   "code": 12,
+   "title": "Plano"
+  }
+ }
+]

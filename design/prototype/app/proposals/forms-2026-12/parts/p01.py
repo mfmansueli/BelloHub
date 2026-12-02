@@ -10,20 +10,22 @@ Q5 = 'Começou a usar algum produto novo? Qual?'
 
 path(1, 'p1', 'Criar e enviar um formulário', 'Do zero até o link na mão, começando em Mais. Um só fluxo: escolher, montar, testar, salvar, enviar.')
 
-S(1, 'mais_hoje', 'Mais, grupo Clientes', 'hoje', 'IMG:more-clients', 'Formulários, campos e opções parecem a mesma coisa.')
+HMAIS = ((18, 250, 366, 45, 'forms_hoje'), (18, 302, 366, 45, 'rec_hoje'), (18, 352, 366, 60, 'op_hoje'), (18, 418, 366, 45, 'MA-49'), (18, 470, 366, 45, 'CL-18'), (18, 590, 366, 50, 'MA-36'),
+         (26, 794, 70, 60, 'tab:0'), (96, 794, 70, 60, 'tab:1'), (166, 794, 70, 60, 'tab:2'), (236, 794, 70, 60, 'tab:3'))
+S(1, 'mais_hoje', 'Mais, grupo Clientes', 'hoje', 'IMG:more-clients', 'Formulários, campos e opções parecem a mesma coisa.', st=('Como é hoje', 'mais'), hs=HMAIS)
 
 def mais(dark=False, ax=False):
     return phone(ST, nav('Mais', None), body(
         sec('Clientes'),
-        card(row(tile('doc'), W['forms'], 'O cliente responde por um link', chip('2 para ver', 'a'), tp=True),
-             row(tile('sliders', 'g'), W['personalizar'], W['personalizar_sub']),
-             row(tile('list'), W['opcoes'], W['opcoes_sub']),
-             row(tile('tag', 'r'), 'Etiquetas', 'Para achar clientes na lista'),
-             row(tile('down'), 'Importar clientes', 'Contatos do iPhone ou planilha')),
+        card(row(tile('doc'), W['forms'], 'O cliente responde por um link', chip('2 para ver', 'a'), tp=True, to='lista'),
+             row(tile('sliders', 'g'), W['personalizar'], W['personalizar_sub'], to='pers_info'),
+             row(tile('list'), W['opcoes'], W['opcoes_sub'], to='op'),
+             row(tile('tag', 'r'), 'Etiquetas', 'Para achar clientes na lista', to='MA-49'),
+             row(tile('down'), 'Importar clientes', 'Contatos do iPhone ou planilha', to='CL-18')),
         sec('Mensagens'),
-        card(row(tile('chat', 'g'), 'Respostas rápidas', 'Textos prontos para mensagens')),
+        card(row(tile('chat', 'g'), 'Respostas rápidas', 'Textos prontos para mensagens', to='MA-36')),
     ), tabs(4), dark=dark)
-S(1, 'mais', 'Mais, grupo Clientes', 'proposta', mais(), 'A segunda linha diz quem preenche. O aviso mostra o que chegou.')
+S(1, 'mais', 'Mais, grupo Clientes', 'proposta', mais(), 'Cada linha diz para que serve. "O que anotar" fica para quando você quiser mudar.')
 
 S(1, 'forms_vazio', 'Formulários, ainda vazio', 'proposta', phone(ST, nav(W['forms'], 'left', 'plus'), body(
     m('Você monta uma vez. O cliente responde pelo link.'),
@@ -35,9 +37,9 @@ S(1, 'forms_vazio', 'Formulários, ainda vazio', 'proposta', phone(ST, nav(W['fo
     f('Você edita uma cópia. O modelo não muda.', 'padding:0 4px'),
     sec('Antes do primeiro atendimento'),
     card(row(tile('shield', 'g'), W['saude'], 'Grátis · versão 1')),
-), tabs(4)), 'Sem nenhum formulário seu, os modelos ficam à vista.')
+), tabs(4)), 'Sem nenhum formulário seu, os modelos ficam à vista.', st=('Ainda vazio', 'lista'))
 
-S(1, 'forms_hoje', 'Formulários', 'hoje', 'IMG:library', 'Os modelos ocupam a tela. Tocar num formulário abre direto a tela de montar.')
+S(1, 'forms_hoje', 'Formulários', 'hoje', 'IMG:library', 'Os modelos ocupam a tela. Tocar num formulário abre direto a tela de montar.', st=('Como é hoje', 'lista'), hs=((16, 58, 46, 46, 'back'), (340, 58, 46, 46, 'FO-04'), (18, 130, 366, 620, 'montar_hoje')))
 
 def lista(dark=False, extra='', rtp=True, tpd=False, arq=True):
     return phone(ST, nav(W['forms'], 'left', 'plus', rtp=rtp), body(
@@ -57,12 +59,12 @@ S(1, 'menu_mais', 'Botão +', 'proposta', lista(rtp=False, extra=dim() + menu([(
     ('Satisfação com o atendimento', 'doc', '', '4 perguntas · com pontos'), ('Depois do atendimento', 'doc', '', '3 perguntas')], 'right:16px;top:108px;width:300px')),
   'Um toque abre as duas escolhas: começar do zero ou de um modelo.')
 
-S(1, 'montar_hoje', 'Montar', 'hoje', 'IMG:builder', 'Não dá para mudar a ordem. Se o app fechar, o rascunho se perde.')
+S(1, 'montar_hoje', 'Montar', 'hoje', 'IMG:builder', 'Não dá para mudar a ordem. Se o app fechar, o rascunho se perde.', st=('Como é hoje', 'montar'), hs=((16, 58, 46, 46, 'dismiss'), (18, 180, 366, 480, 'FO-07'), (18, 770, 366, 60, 'previa_hoje')))
 
 def qrow(n, t, s, tp=False, grip=False):
     return f'<div class="{cls("row","tp" if tp else "")}"><span class="qn">{n}</span><div class="rt"><b>{t}</b><span>{s}</span></div>{ic("grip",20,1.9) if grip else CH}</div>'
 def montar(extra='', title=SKIN, tpq=True):
-    return phone(ST, nav('Montar', 'x', 'Salvar', sub='Rascunho salvo'), body(
+    return phone(ST, nav('Montar', 'x', lto='sair', right= 'Salvar', sub='Rascunho salvo'), body(
         fld(title, 'Título'),
         sec('Perguntas (5)', 'Ordenar'),
         card(qrow(1, 'Como sua pele tem ficado…', 'Uma opção · necessária · com pontos', tp=tpq),
@@ -80,7 +82,7 @@ S(1, 'pergunta', 'Uma pergunta', 'proposta', phone(ST, sheet(nav('Pergunta 1', '
     chips(['Texto livre', 'Uma opção', 'Várias opções', 'Número', 'Sim ou não'], 1, 'Tipo de resposta'),
     '<div><div class="lab">Respostas e pontos</div>' + card(
         ''.join(f'<div class="row orow">{ic("grip",18,1.9,"color:var(--i3)")}<div class="rt"><b>{t}</b></div><span class="pts">{p}</span></div>' for t, p in [('Confortável', 0), ('Repuxa um pouco', 1), ('Repuxa e descama', 2)])) + '</div>',
-    btn('Adicionar resposta', 'link', 'plus'),
+    more(btn('Adicionar resposta', 'link', 'plus', to='toggle'), novo_campo('Nova resposta')),
     card(row('', 'Necessária', 'O cliente só avança depois de responder', end=tg(True))),
     f('O cliente vê só as respostas, nunca os pontos.', 'padding:0 4px'),
 )), sheet_bg=True), 'Tipo, opções, pontos e "necessária" numa tela só. Arraste pela alça para mudar a ordem das opções.')
@@ -96,7 +98,7 @@ S(1, 'faixas', 'Pontos: indicador e faixas', 'proposta', phone(ST, sheet(nav('In
     rng('0 a 3 pontos', 'Pontuação baixa', 'Seu texto: manter a rotina.') +
     rng('4 a 7 pontos', 'Pontuação média', 'Seu texto: conversar no próximo atendimento.') +
     rng('8 pontos ou mais', 'Pontuação alta', 'Seu texto: ligar antes de agendar.') + '</div></div>',
-    btn('Adicionar faixa', 'link', 'plus'),
+    more(btn('Adicionar faixa', 'link', 'plus', to='toggle'), novo_campo('Nome da faixa')),
     line('lock', 'As respostas somam no máximo 10. Você dá o nome de cada faixa. Só você vê.'),
 )), sheet_bg=True), 'Nomes neutros, escritos por você. Sem verde, sem vermelho, sem diagnóstico.')
 
@@ -107,10 +109,10 @@ S(1, 'faixa_erro', 'Faixa que ninguém alcança', 'proposta', phone(ST, sheet(na
     rng('4 a 11 pontos', 'Pontuação média', 'Seu texto: conversar no próximo atendimento.') +
     rng('12 pontos ou mais', 'Pontuação alta', 'Seu texto: ligar antes de agendar.',
         f'<p class="line a mz">{ic("alert",17,1.9)}<span>As respostas somam no máximo 10. Comece esta faixa em 10 ou menos.</span></p>') + '</div></div>',
-    btn('Adicionar faixa', 'link', 'plus'),
-)), sheet_bg=True), 'Hoje o app aceita e a faixa nunca aparece. Agora ele avisa no lugar certo.')
+    more(btn('Adicionar faixa', 'link', 'plus', to='toggle'), novo_campo('Nome da faixa')),
+)), sheet_bg=True), 'Hoje o app aceita e a faixa nunca aparece. Agora ele avisa no lugar certo.', st=('Faixa que ninguém alcança', 'faixas'))
 
-S(1, 'previa_hoje', 'Prévia', 'hoje', 'IMG:preview', 'É só um desenho: não dá para responder.')
+S(1, 'previa_hoje', 'Prévia', 'hoje', 'IMG:preview', 'É só um desenho: não dá para responder.', st=('Como é hoje', 'teste_q'), hs=((16, 58, 46, 46, 'dismiss'),))
 
 def teste(q, n, opts, warn='', b='Continuar'):
     return phone(ST, sheet(nav('Teste', 'x', ''), body(
@@ -121,7 +123,7 @@ def teste(q, n, opts, warn='', b='Continuar'):
 S(1, 'teste_q', 'Testar: uma pergunta', 'nova', teste(Q1, 1, [opt('Confortável'), opt('Repuxa um pouco', True), opt('Repuxa e descama')]),
   'Você responde como o cliente, na mesma ordem e com as mesmas regras.')
 S(1, 'teste_falta', 'Testar: faltou responder', 'nova', teste(Q3, 3, [opt('Não'), opt('Um pouco'), opt('Sim, bastante')], line('alert', 'Responda a esta pergunta para continuar.', 'c')),
-  'O mesmo aviso que o cliente vê.')
+  'O mesmo aviso que o cliente vê.', st=('Faltou responder', 'teste_q'))
 S(1, 'teste_fim', 'Testar: o fim', 'nova', phone(ST, sheet(nav('Teste', 'x', ''), body(
     h('Fim do teste', 'O cliente vê "Respostas enviadas". O resto só você vê.'),
     '<div class="card res"><span class="f">Com estas respostas</span><b class="big">Pontuação média</b><span class="m">6 de 10 pontos</span><div class="bar"><i style="width:60%"></i></div></div>',
@@ -138,7 +140,7 @@ S(1, 'salvo', 'Formulário salvo', 'nova', phone(ST, sheet(nav('', 'x', ''), bod
 S(1, 'escolher', 'Escolher o cliente', 'nova', phone(ST, sheet(nav('Enviar para', 'x', 'plus'), body(
     search('Buscar cliente'),
     sec('Recentes'),
-    card(row(av('AC'), 'Ana Costa', 'Último: 20 de nov.', tp=True), row(av('BL'), 'Bia Lima', 'Último: 24 de nov.'),
+    card(row(av('MC'), 'Marina Costa', 'Último: 12 de nov.', tp=True), row(av('BL'), 'Bia Lima', 'Último: 24 de nov.'),
          row(av('CS'), 'Carla Souza', 'Já tem um link deste formulário', chip('Esperando resposta', 'p')),
          row(av('DM'), 'Duda Melo', 'Já tem um link deste formulário', chip('Esperando resposta', 'p')),
          row(av('EP'), 'Eva Prado', 'Último: 4 de nov.')),
@@ -146,7 +148,7 @@ S(1, 'escolher', 'Escolher o cliente', 'nova', phone(ST, sheet(nav('Enviar para'
 
 def conferir(*extra, b=None, tp=True, off=False):
     return phone(ST, sheet(nav('Enviar formulário', 'x', ''), body(
-        sec('Para'), card(row(av('AC'), 'Ana Costa', 'Trocar cliente')),
+        sec('Para'), card(row(av('MC'), 'Marina Costa', 'Trocar cliente', to='escolher')),
         sec('Formulário'), card(row(tile('doc'), SKIN, '5 perguntas · versão 2')),
         line('lock', 'O cliente responde no navegador. As respostas só abrem no seu iPhone.'), *extra),
         bot(b or btn('Criar link', tp=tp))), sheet_bg=True)
@@ -155,8 +157,8 @@ S(1, 'conferir', 'Conferir e criar', 'proposta', conferir(), 'A tela de envio de
 def linkst(title, sub, steps, buttons, foot='O Bello Hub não sabe se a mensagem foi entregue ou lida.', addr=True, extra=''):
     a = ('<div class="fld addr"><span>bellohub.app/f/8kQ2…</span><b>Copiar</b></div>' if addr else '')
     return phone(ST, sheet(nav('Enviar formulário', 'x', ''), body(h(title, sub), extra, a, '<div>' + ''.join(steps) + '</div>', f(foot) if foot else ''), bot(*buttons)), sheet_bg=True)
-S(1, 'criado', 'Link criado', 'proposta', linkst('Link criado', SKIN + ' · para Ana Costa',
-    [step('', 'Link criado', 'Hoje, 09:30'), step('w', 'Falta mandar para o cliente', 'Compartilhe ou copie'), step('n', 'Esperando a resposta', 'Ela aparece aqui e na ficha de Ana')],
+S(1, 'criado', 'Link criado', 'proposta', linkst('Link criado', SKIN + ' · para Marina Costa',
+    [step('', 'Link criado', 'Hoje, 09:30'), step('w', 'Falta mandar para o cliente', 'Compartilhe ou copie'), step('n', 'Esperando a resposta', 'Ela aparece aqui e na ficha de Marina')],
     [btn('Compartilhar link', 'pri', 'share', tp=True), btn('Desativar link', 'des')], foot='O link vale por 30 dias e aceita uma resposta.'),
   'Compartilhar abre as opções do iPhone. Copiar fica ao lado do endereço.')
 
@@ -165,15 +167,39 @@ S(1, 'sair', 'Sair no meio', 'nova', lista(rtp=False, tpd=True, extra=toast('Ras
 S(1, 'rascunho', 'Voltar a um rascunho', 'nova', lista(rtp=False, extra=dim() + menu([('Continuar', 'pen', 'tp'), ('Descartar rascunho', 'trash', 'des')], 'left:66px;top:464px;width:270px')),
   'Tocar no rascunho abre Montar onde parou. Segurar mostra este menu. Só descartar pergunta antes.')
 
-S(1, 'sem_perg', 'Formulário sem perguntas', 'nova', phone(ST, nav('Montar', 'x', '<span class="tb go off">Salvar</span>', sub='Rascunho salvo'), body(
+S(1, 'sem_perg', 'Formulário sem perguntas', 'nova', phone(ST, nav('Montar', 'x', lto='sair', right= '<span class="tb go off">Salvar</span>', sub='Rascunho salvo'), body(
     fld('Retorno de 30 dias', 'Título'),
     sec('Perguntas'),
     note_card('alert', 'Falta pelo menos uma pergunta', 'Sem perguntas não dá para testar, salvar nem enviar. O rascunho fica guardado.', 'a'),
     btn('Adicionar pergunta', 'pri', 'plus', tp=True),
     btn('Usar um modelo', 'link'),
-)), 'Hoje ele é salvo e some da lista de envio, sem explicação.')
+)), 'Hoje ele é salvo e some da lista de envio, sem explicação.', st=('Sem perguntas', 'montar'))
 
 S(1, 'sem_net', 'Criar link sem internet', 'proposta', conferir(note_card('wifi', 'Sem conexão', 'Nada foi enviado. Ao tentar de novo, é o mesmo link, sem repetir.', 'a'), b=btn('Tentar de novo', 'pri', 'refresh')),
-  'Cliente e formulário continuam escolhidos. Hoje cada tentativa pode criar um link a mais no servidor.')
+  'Cliente e formulário continuam escolhidos. Hoje cada tentativa pode criar um link a mais no servidor.', st=('Sem internet', 'conferir'))
 S(1, 'falta', 'Falta algo antes de enviar', 'proposta', conferir(note_card('alert', 'Sua página ainda não está no ar', 'Os links de formulário abrem nela.', 'a', 'Abrir Página de agendamento'), b=btn('Criar link', 'off')),
-  'Hoje é só uma linha de texto, sem botão. Vale também para o formulário de saúde não configurado.')
+  'Hoje é só uma linha de texto, sem botão. Vale também para o formulário de saúde não configurado.', st=('Falta algo', 'conferir'))
+
+wire('forms_vazio', {'plus': 'menu_mais', 'Criar formulário': 'montar', SKIN: 'montar', 'Avaliação facial': 'FO-06', 'Rotina de cuidados': 'FO-06', 'Formulário de saúde': 'FO-11'})
+wire('lista', {'plus': 'menu_mais', SKIN: 'pagina', 'Satisfação': 'pagina', 'Rotina de cuidados': 'rascunho', 'Formulário de saúde': 'FO-11', 'Ver arquivados': 'c_lista'})
+for k in ('sair', 'c_rest', 'conta_falha', 'pro_fim', 'd_lista'): WIRE.setdefault(k, {}).update(WIRE['lista'])
+wire('menu_mais', {'Em branco': 'sem_perg', SKIN: 'montar', 'Avaliação facial': 'montar', 'Rotina': 'montar', 'Satisfação': 'montar', 'Depois do': 'montar'})
+M_ = {'Salvar': 'salvo', 'Ordenar': 'ordenar', '1': 'pergunta', '2': 'pergunta', '3': 'pergunta', '4': 'pergunta', '5': 'pergunta', '6': 'pergunta', 'Adicionar pergunta': 'pergunta', 'Somar pontos': 'faixas', 'Testar': 'teste_q', 'x': 'sair'}
+for k in ('montar', 'criar_volta', 'c_dup', 'c_edit'): wire(k, M_)
+wire('ordenar', {'Mover para cima': 'montar', 'Mover para baixo': 'montar', 'Duplicar': 'montar', 'Excluir pergunta': 'montar'})
+wire('pergunta', {'Salvar': 'montar', 'Adicionar resposta': 'toggle'})
+wire('faixas', {'Salvar': 'montar', 'Adicionar faixa': 'toggle'})
+wire('faixa_erro', {'Adicionar faixa': 'toggle'})
+wire('teste_q', {'Continuar': 'teste_fim'})
+wire('teste_falta', {'Continuar': 'teste_fim'})
+wire('teste_fim', {'Testar de novo': 'teste_q', 'Voltar e salvar': 'salvo'})
+wire('salvo', {'Enviar para um cliente': 'escolher', 'Enviar depois': 'pagina'})
+wire('escolher', {'plus': 'CL-07', 'MC': 'conferir', 'BL': 'conferir', 'CS': 'ja_tem', 'DM': 'ja_tem', 'EP': 'conferir'})
+wire('conferir', {SKIN: 'escolher_form', 'Criar link': 'criado'})
+wire('sem_net', {SKIN: 'escolher_form', 'Tentar de novo': 'criado'})
+wire('falta', {SKIN: 'escolher_form', 'Abrir Página': 'MA-04'})
+wire('pro_volta', {SKIN: 'escolher_form', 'Criar link': 'criado'})
+wire('criado', {'Copiar': 'l_cop', 'Compartilhar link': 'SY-01|sheet', 'Desativar link': 'l_des'})
+wire('rascunho', {'Continuar': 'montar', 'Descartar': 'lista'})
+wire('sem_perg', {'Adicionar pergunta': 'pergunta', 'Usar um modelo': 'menu_mais', 'x': 'sair'})
+ANY.update({'Compartilhar de novo': 'SY-01|sheet', 'Desativar link': 'l_des', 'Copiar': 'l_cop', 'Enviar outro formulário': 'escolher_form', 'Ver resposta': 'resposta'})

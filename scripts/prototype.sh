@@ -1,13 +1,15 @@
 #!/usr/bin/env bash
-# Usage: scripts/prototype.sh [all|app [test...]|web|build|check]   (default: all)
-#   all    capture the app and the client's web pages, then build the page (design/prototype/app/index.html)
+# Usage: scripts/prototype.sh [all|app [test...]|web|build|test|check]   (default: all)
+#   all    capture the app and the client's web pages, then build the clickable page (build/prototype/player/index.html)
 #   app    capture the app only, then build; names of PrototypeShotsUITests tests narrow it: scripts/prototype.sh app testHome
 #   web    capture the client's web pages only, then build (needs web/node_modules: npm ci in web/)
 #   build  build the page from the pictures already there
+#   test   build the page, then tap every area of every picture in a browser (needs web/node_modules)
 #   check  check the catalog only
 #
-# The standard prototype: every screen of design/prototype/app/catalog.json with its code, its real picture and the
-# proposals beside it. A screen with no picture yet shows "captura pendente". The raw pictures of a run go to
+# The standard prototype: one phone that answers to taps, with every screen of design/prototype/app/catalog.json (its
+# code, its real picture, what each part opens), the app's motion and the proposals in the place of the screen they
+# change. A screen with no picture yet says so. The raw pictures of a run go to
 # build/prototype/ (not committed); the small ones the page uses go to design/prototype/app/captures/.
 source "$(dirname "$0")/lib.sh"
 
@@ -16,7 +18,7 @@ RAW="$ROOT/build/prototype"
 CLASS="BelloHubUITests/PrototypeShotsUITests"
 
 usage() {
-    sed -n '2,7p' "$0" >&2
+    sed -n '2,8p' "$0" >&2
     exit 2
 }
 
@@ -46,6 +48,12 @@ capture_app() {
     python3 "$HERE/build.py" --import "$RAW/app"
 }
 
+# The page and its packs of pictures are built, never committed: everything they are made of is.
+build_page() {
+    python3 "$HERE/build.py"
+    python3 "$HERE/player.py" --out "$RAW/player"
+}
+
 # Playwright starts the mock API and stops it at the end.
 capture_web() {
     if [[ ! -x "$ROOT/web/node_modules/.bin/playwright" ]]; then
@@ -67,10 +75,21 @@ case "$mode" in
     all)
         capture_web
         capture_app
+        build_page
         ;;
-    app) capture_app "$@" ;;
-    web) capture_web ;;
-    build) python3 "$HERE/build.py" ;;
+    app)
+        capture_app "$@"
+        build_page
+        ;;
+    web)
+        capture_web
+        build_page
+        ;;
+    build) build_page ;;
+    test)
+        build_page
+        node "$HERE/hits.cjs" "$RAW/player"
+        ;;
     check) python3 "$HERE/build.py" --check ;;
     *) usage ;;
 esac
