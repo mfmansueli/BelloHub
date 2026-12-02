@@ -13,7 +13,7 @@ enum QuickReplyChoice {
     static let previewLength = 80
 
     /// The start of `text` on one line: line breaks and runs of spaces become one space, cut with an ellipsis past
-    /// `previewLength`. The words in curly braces stay as written, as the Quick replies list shows them.
+    /// `previewLength`. The caller passes the words in curly braces in her language (`QuickReplyWords`).
     static func preview(_ text: String) -> String {
         let line = text.split(whereSeparator: \.isWhitespace).joined(separator: " ")
         guard line.count > previewLength else { return line }

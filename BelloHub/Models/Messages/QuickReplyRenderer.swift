@@ -126,9 +126,16 @@ enum QuickReplyRenderer {
         return seen
     }
 
-    /// The words in curly braces the app does not know: they are sent as written, and the editor says so.
+    /// The words in curly braces the app does not know, in any alphabet: they are sent as written, and the editor says
+    /// so. Braces around no letter at all (`{1}`, `{ :) }`) are her own signs, not a word.
     static func unknownWords(in text: String) -> [String] {
-        words(in: text).filter { QuickReplyVariable(rawValue: $0) == nil }
+        var seen: [String] = []
+        for match in text.matches(of: /\{([^{}\n]+)\}/) {
+            let word = String(match.output.1)
+            guard word.contains(where: \.isLetter), QuickReplyVariable(rawValue: word) == nil else { continue }
+            if !seen.contains(word) { seen.append(word) }
+        }
+        return seen
     }
 
     // MARK: - Private

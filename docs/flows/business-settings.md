@@ -356,7 +356,7 @@ Copy issues: none found.
 
 ### 6.9 Quick replies  (QuickReplies/)
 Reached from: More, Quick replies; No-show policy "Ready-made messages".
-Purpose: her ready texts with words like {name} and {link}.
+Purpose: her ready texts with words like {name} and {link}, read and typed in her language ({Nome}, {Seu link}).
 Next step shown: New (QuickReplies/QuickRepliesContentView.swift:59) - ✅
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|

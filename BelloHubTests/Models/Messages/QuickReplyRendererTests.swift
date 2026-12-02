@@ -109,6 +109,12 @@ struct QuickReplyRendererTests {
         #expect(QuickReplyRenderer.unknownWords(in: "Hi {name} {service} {date} {time} {link}").isEmpty)
     }
 
+    @Test("A word it does not know is reported in any alphabet; signs in braces are not words")
+    func unknownInAnyAlphabet() {
+        #expect(QuickReplyRenderer.unknownWords(in: "{apelido da cliente} {الاسم} {1} { :) } {} {name}")
+            == ["apelido da cliente", "الاسم"])
+    }
+
     @Test("The variables are the ones the prototype lists, written in braces")
     func variables() {
         #expect(QuickReplyVariable.allCases.map(\.token)

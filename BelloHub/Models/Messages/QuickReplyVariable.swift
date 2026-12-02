@@ -3,8 +3,9 @@
 //  BelloHub
 //
 
-/// The words in curly braces a message can use. The names are part of what she types, so they never change and are not
-/// translated (docs/07-LOCALIZATION.md section 6).
+/// The words in curly braces a message can use. The names are part of every stored message, so they never change and
+/// are not translated (docs/07-LOCALIZATION.md section 6). On screen she reads them in her language
+/// (`QuickReplyWords`).
 enum QuickReplyVariable: String, CaseIterable, Identifiable, Sendable {
     case name
     case service
