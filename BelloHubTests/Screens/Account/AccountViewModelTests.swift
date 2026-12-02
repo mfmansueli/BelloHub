@@ -103,6 +103,26 @@ struct AccountViewModelTests {
         #expect(!viewModel.canSave, "saved means no pending change")
     }
 
+    @Test("Her @ is saved normalized, refused when no network would take it, and removed when she empties it (D143o)")
+    func socialHandle() async throws {
+        let world = try await makeWorld()
+        defer { world.defaults.removePersistentDomain(forName: world.suite) }
+        let viewModel = world.viewModel
+        #expect(viewModel.socialHandle.isEmpty)
+
+        viewModel.socialHandle = "studio/marina"
+        #expect(!viewModel.canSave)
+        viewModel.socialHandle = " studio marina"
+        #expect(viewModel.canSave)
+        await viewModel.saveAsync()
+        #expect(viewModel.socialHandle == "@studiomarina" && !viewModel.canSave)
+        #expect(try await world.repository.profile()?.socialHandle == "@studiomarina")
+
+        viewModel.socialHandle = ""
+        await viewModel.saveAsync()
+        #expect(try await world.repository.profile()?.socialHandle == nil)
+    }
+
     @Test("Deleting walks export, confirmation, server, wipe, and ends the session as soon as the wipe is done")
     func deletion() async throws {
         let world = try await makeWorld(deleter: FakeAccountDeleter(outcome: .deleted))

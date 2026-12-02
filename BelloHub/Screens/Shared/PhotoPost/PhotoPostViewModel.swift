@@ -8,7 +8,8 @@ import Foundation
 import Observation
 
 /// State and actions of the post editor (D143j-l): the photos, decrypted in memory, the template and the format, what
-/// is hidden of the person, and the finished pictures for the share sheet. Nothing is written anywhere but the tick.
+/// is hidden of the person, how she signs it, and the finished pictures for the share sheet and for Photos. Nothing is
+/// written anywhere but the tick, her @ and, when she taps Save, the finished post in Photos (D143n).
 @MainActor
 @Observable
 final class PhotoPostViewModel {
@@ -21,6 +22,14 @@ final class PhotoPostViewModel {
     var format = PostFormat.feed
     private(set) var hiding = FaceHiding.none
     var showsMark = true
+    var showsName = true
+    var showsHandle = true
+    /// Written by `save` only (`PhotoPostViewModel+Saving`).
+    var isSaving = false
+    /// Written by `saveHandle` only (`PhotoPostViewModel+Signature`).
+    var isSavingHandle = false
+    /// Her @ could not be stored; what she typed is still in the sheet.
+    var handleError: String?
     private(set) var hasPermission: Bool
     private(set) var strokes: [BrushStroke] = []
     private(set) var isSearchingFaces = false
@@ -35,20 +44,23 @@ final class PhotoPostViewModel {
     private var formatBeforeStory: PostFormat?
 
     @ObservationIgnored private let vault: VaultService
-    @ObservationIgnored private let name: String
-    @ObservationIgnored private let tools: PhotoPostTools
-    @ObservationIgnored private let toasts: ToastService
+    @ObservationIgnored let profile: ProfileService
+    @ObservationIgnored let tools: PhotoPostTools
+    @ObservationIgnored let toasts: ToastService
+    @ObservationIgnored let settings: any SettingsOpening
     @ObservationIgnored private var search: Task<Void, Never>?
     @ObservationIgnored private var refresh: Task<Void, Never>?
 
     init(
-        request: PhotoPostRequest, vault: VaultService, name: String, tools: PhotoPostTools, toasts: ToastService
+        request: PhotoPostRequest, vault: VaultService, profile: ProfileService, tools: PhotoPostTools,
+        toasts: ToastService, settings: any SettingsOpening = SystemSettingsOpener()
     ) {
         self.request = request
         self.vault = vault
-        self.name = name
+        self.profile = profile
         self.tools = tools
         self.toasts = toasts
+        self.settings = settings
         hasPermission = tools.permission.isConfirmed()
     }
 
@@ -171,17 +183,9 @@ final class PhotoPostViewModel {
         }
     }
 
-    /// Drawn from the photos again and not from the preview: a picture shared the instant she lifted her finger must
-    /// carry that stroke, and a search for faces still running must end first.
     func jpeg(page index: Int, locale: Locale) async throws -> Data {
         do {
-            await search?.value
-            var images: [UUID: CGImage] = [:]
-            for choice in choices {
-                images[choice.photo.id] = try await hidden(choice.photo.id)
-            }
-            let page = page(index, images: images, locale: locale)
-            return try tools.renderer.jpeg(of: PostCanvasView(page: page), size: page.layout.size)
+            return try picture(index, images: try await finishedImages(), locale: locale)
         } catch {
             toasts.show(
                 String(interface: LocalizedStringResource(
@@ -190,6 +194,23 @@ final class PhotoPostViewModel {
             )
             throw error
         }
+    }
+
+    /// Made from the photos again and not from the preview: a picture shared or saved the instant she lifted her finger
+    /// must carry that stroke, and a search for faces still running must end first.
+    func finishedImages() async throws -> [UUID: CGImage] {
+        await search?.value
+        var images: [UUID: CGImage] = [:]
+        // Another template may ask for another photo meanwhile: a post never comes out with a hole.
+        while let choice = choices.first(where: { images[$0.photo.id] == nil }) {
+            images[choice.photo.id] = try await hidden(choice.photo.id)
+        }
+        return images
+    }
+
+    func picture(_ index: Int, images: [UUID: CGImage], locale: Locale) throws -> Data {
+        let page = page(index, images: images, locale: locale)
+        return try tools.renderer.jpeg(of: PostCanvasView(page: page), size: page.layout.size)
     }
 
     // MARK: - Private
@@ -216,7 +237,9 @@ final class PhotoPostViewModel {
             ),
             title: procedure,
             subtitle: template == .progress ? template.title.resolved(in: locale) : nil,
-            name: name, showsMark: showsMark, pictures: pictures, number: index + 1, count: pageCount, locale: locale
+            // Without an @ there is no name switch: the name always shows.
+            name: showsName || handle == nil ? name : "", handle: showsHandle ? handle : nil,
+            showsMark: showsMark, pictures: pictures, number: index + 1, count: pageCount, locale: locale
         )
     }
 

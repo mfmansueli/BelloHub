@@ -5,20 +5,22 @@
 
 import SwiftUI
 
-/// The body of the post editor: the post, its templates, the format, what to hide, the mark, the permission box, and
-/// Share pinned under it all. It scrolls at every text size, so nothing is ever cut.
+/// The body of the post editor: the post, its templates, the format, what to hide, the signature and the mark, the
+/// permission box, and Save and Share pinned under it all. It scrolls at every text size, so nothing is ever cut.
 struct PhotoPostContentView: View {
     @State private var viewModel: PhotoPostViewModel
     /// True while her finger draws, so the page does not scroll under it.
     @State private var isDrawing = false
+    @State private var addsHandle = false
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
 
     init(
-        request: PhotoPostRequest, vault: VaultService, name: String, tools: PhotoPostTools, toasts: ToastService
+        request: PhotoPostRequest, vault: VaultService, profile: ProfileService, tools: PhotoPostTools,
+        toasts: ToastService
     ) {
         _viewModel = State(initialValue: PhotoPostViewModel(
-            request: request, vault: vault, name: name, tools: tools, toasts: toasts
+            request: request, vault: vault, profile: profile, tools: tools, toasts: toasts
         ))
     }
 
@@ -48,10 +50,15 @@ struct PhotoPostContentView: View {
                 }
             }
             .safeAreaInset(edge: .bottom) {
-                if viewModel.phase == .content { PhotoPostShareBar(items: viewModel.shareItems(in: locale)) }
+                if viewModel.phase == .content {
+                    PhotoPostShareBar(items: viewModel.shareItems(in: locale), isSaving: viewModel.isSaving) {
+                        viewModel.save(in: locale)
+                    }
+                }
             }
         }
         .accessibilityIdentifier("photoPost")
+        .belloSheet(isPresented: $addsHandle) { PhotoPostHandleSheet(viewModel: viewModel) }
         .task { await viewModel.loadAsync() }
     }
 
@@ -83,11 +90,11 @@ struct PhotoPostContentView: View {
                 label: { $0.title.resolved(in: locale) }, identifier: "photoPost.format", titleStyle: .menuOnly
             )
             hideFace
-            ToggleRow(
-                title: LocalizedStringResource("photoPost.mark").resolved(in: locale), isOn: $viewModel.showsMark,
-                identifier: "photoPost.mark"
+            PhotoPostSignatureCard(
+                name: viewModel.name, handle: viewModel.handle, showsName: $viewModel.showsName,
+                showsHandle: $viewModel.showsHandle, showsMark: $viewModel.showsMark,
+                addHandle: viewModel.canAddHandle ? { addsHandle = true } : nil
             )
-            .belloCard(cornerRadius: Radius.tile)
             PhotoPermissionRow(
                 isOn: Binding(get: { viewModel.hasPermission }, set: viewModel.setPermission),
                 identifier: "photoPost.permission"

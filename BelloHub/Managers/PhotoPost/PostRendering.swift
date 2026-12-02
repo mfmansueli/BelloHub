@@ -6,7 +6,8 @@
 import CoreGraphics
 import SwiftUI
 
-/// Everything the post editor does to pixels, in memory: no file, no photo library, no network.
+/// Everything the post editor does to pixels, in memory: no file, no photo library, no network. (Photos is
+/// `PhotoLibrarySaving`, which only ever gets what this drew.)
 @MainActor
 protocol PostRendering {
     /// The photo, upright, ready to draw.

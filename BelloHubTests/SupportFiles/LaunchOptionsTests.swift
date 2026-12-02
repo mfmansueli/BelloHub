@@ -31,9 +31,11 @@ struct LaunchOptionsTests {
     @Test("The post editor's hooks carry their values")
     func postEditor() {
         let options = LaunchOptions(arguments: [
-            "-uiPostPhotos", "4", "-uiPostProcedure", "Peeling", "-uiFaces", "none"
+            "-uiPostPhotos", "4", "-uiPostProcedure", "Peeling", "-uiFaces", "none",
+            "-uiPhotoLibrary", "refuses"
         ])
         #expect(options.uiPostPhotos == 4 && options.uiPostProcedure == "Peeling" && options.uiFaces == "none")
+        #expect(options.uiPhotoLibrary == "refuses")
         let plain = LaunchOptions(arguments: [])
         #expect(plain.uiPostPhotos == nil && plain.uiPostProcedure == nil && plain.uiFaces == nil)
     }

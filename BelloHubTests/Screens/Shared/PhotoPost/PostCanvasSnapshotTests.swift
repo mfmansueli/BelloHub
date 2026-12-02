@@ -45,8 +45,27 @@ struct PostCanvasSnapshotTests {
         await component.sweep(Self.cells)
     }
 
+    @Test("The longest @, alone and under the longest name, is whole in every format", arguments: PostFormat.allCases)
+    func handle(format: PostFormat) async throws {
+        let image = try PostFixtures.image()
+        await ComponentSnapshot("PostCanvasHandle-\(format.rawValue)")
+            .state("name and @", inset: 0) { context in
+                Self.post(.sideBySide, format: format, page: 0, image: image, context: context, handle: Self.handle)
+            }
+            .state("@ alone, dark", inset: 0) { context in
+                Self.post(
+                    .dark, format: format, page: 0, image: image, context: context, name: "", handle: Self.handle
+                )
+            }
+            .sweep(Self.cells)
+    }
+
+    /// Thirty wide characters, the most `SocialHandle` takes.
+    private static let handle = "@" + String(repeating: "wm", count: 15)
+
     private static func post(
-        _ template: PostTemplate, format: PostFormat, page index: Int, image: CGImage, context: SnapshotContext
+        _ template: PostTemplate, format: PostFormat, page index: Int, image: CGImage, context: SnapshotContext,
+        name: String = "Studio Marina Albuquerque de Vasconcelos", handle: String? = nil
     ) -> some View {
         let labels: [PostLabel] = template == .progress
             ? (1...4).map { .session($0) } : [.kind(.before), .kind(.after)]
@@ -58,7 +77,7 @@ struct PostCanvasSnapshotTests {
             ),
             title: names[context.localization] ?? "Dermaplaning and deep cleansing facial",
             subtitle: template == .progress ? context.string(template.title) : nil,
-            name: "Studio Marina Albuquerque de Vasconcelos", showsMark: true,
+            name: name, handle: handle, showsMark: true,
             pictures: labels.map {
                 PostPage.Picture(photoID: UUID(), image: image, label: $0.text(in: context.locale))
             },

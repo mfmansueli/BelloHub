@@ -45,10 +45,11 @@ struct PhotoPostPreviewPage: View {
             .accessibilityIdentifier("photoPost.preview.\(page.number)")
     }
 
-    /// "Side by side, Feed" and, in a carousel, which picture.
+    /// "Side by side, Before, After, Studio Marina, @studiomarina".
     private var value: String {
         let words = [page.template.title.resolved(in: locale)]
             + page.pictures.filter { page.layout.slots.map(\.photo).contains(index(of: $0)) }.map(\.label)
+            + page.signature
         return words.joined(separator: ", ")
     }
 

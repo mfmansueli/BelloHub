@@ -34,9 +34,19 @@ struct PhotoPostControlsSnapshotTests {
                     text: Text(verbatim: context.string("photoPost.hide.someNotFound")), icon: .alert, tone: .attention
                 )
             }
-            .state("mark") { context in
-                ToggleRow(title: context.string("photoPost.mark"), isOn: .constant(true))
+            .state("signature") { _ in
+                PhotoPostSignatureCard(
+                    name: "Studio Marina Albuquerque", handle: "@studiomarinaalbuquerque", showsName: .constant(true),
+                    showsHandle: .constant(true), showsMark: .constant(true)
+                )
             }
+            .state("no @ yet") { _ in
+                PhotoPostSignatureCard(
+                    name: "Studio Marina", handle: nil, showsName: .constant(true), showsHandle: .constant(true),
+                    showsMark: .constant(true), addHandle: {}
+                )
+            }
+            .state("save and share") { _ in PhotoPostShareBar(items: [], isSaving: false) {} }
             .knownIssue("المطلوب إخفاؤه.” reaches past the edge", because: SnapshotKnownCause.wrappedRightToLeft)
             .sweep()
     }

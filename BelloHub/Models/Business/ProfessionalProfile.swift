@@ -18,6 +18,9 @@ struct ProfessionalProfile: Identifiable, Hashable, Codable, Sendable {
     var displayName: String
     /// Optional: shown on the booking page and messages instead of her own name when set.
     var businessName: String
+    /// Her @ on social media (`SocialHandle.normalized`), for the posts she creates (D143o); nil without one. It stays
+    /// in her vault: it is not on the booking page and no server gets it.
+    var socialHandle: String?
     /// ISO 3166-1 alpha-2 of the business region (`RegionPreset.code`).
     var regionCode: String
     var timeZoneID: String
@@ -39,6 +42,7 @@ struct ProfessionalProfile: Identifiable, Hashable, Codable, Sendable {
     init(
         displayName: String,
         businessName: String = "",
+        socialHandle: String? = nil,
         regionCode: String,
         timeZoneID: String,
         currencyCode: String,
@@ -55,6 +59,7 @@ struct ProfessionalProfile: Identifiable, Hashable, Codable, Sendable {
         self.id = Self.singletonID
         self.displayName = displayName
         self.businessName = businessName
+        self.socialHandle = socialHandle
         self.regionCode = regionCode
         self.timeZoneID = timeZoneID
         self.currencyCode = currencyCode

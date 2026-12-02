@@ -46,7 +46,7 @@ struct PhotoPostViewModelTests {
                 clientID: client.id, procedure: procedure, photos: photos,
                 sessionNumbers: Dictionary(uniqueKeysWithValues: zip(photos.map(\.id), sessionNumbers))
             ),
-            vault: world.vault, name: "Studio Marina",
+            vault: world.vault, profile: world.profile,
             tools: PhotoPostTools(faces: detector, renderer: renderer, permission: store), toasts: ToastService()
         )
         return Setup(model: model, renderer: renderer, detector: detector, permission: store, photos: photos)
@@ -60,7 +60,8 @@ struct PhotoPostViewModelTests {
         let page = setup.model.page(0, in: locale)
         #expect(setup.model.phase == .content)
         #expect(page.template == .sideBySide && page.layout.size == PostFormat.feed.size)
-        #expect(page.title == "Deep cleansing facial" && page.name == "Studio Marina" && page.showsMark)
+        #expect(page.title == "Deep cleansing facial")
+        #expect(page.name == "Maria Silva" && page.handle == nil && page.showsMark)
         #expect(page.pictures.map(\.label) == ["Before", "After"] && page.subtitle == nil)
         #expect(setup.model.hiding == .none && setup.model.templates.count == 5)
     }
@@ -83,9 +84,10 @@ struct PhotoPostViewModelTests {
 
     @Test("A closed vault is an error")
     func closedVault() async {
+        let world = ClientsWorld.unavailable()
         let model = PhotoPostViewModel(
             request: PhotoPostRequest(clientID: UUID(), procedure: "", photos: []),
-            vault: ClientsWorld.unavailable().vault, name: "",
+            vault: world.vault, profile: world.profile,
             tools: PhotoPostTools(permission: FakePostPermissionStore()), toasts: ToastService()
         )
         await model.loadAsync()

@@ -140,6 +140,9 @@ struct LaunchOptions: Equatable {
     var uiPostProcedure: String?
     /// `-uiFaces found` or `none`: what the search for faces answers (`ScriptedFaceRegionDetector`).
     var uiFaces: String?
+    /// `-uiPhotoLibrary saves`, `refuses` or `failsOnce`: what Photos answers when a post is saved
+    /// (`ScriptedPhotoLibrary`).
+    var uiPhotoLibrary: String?
 
     /// `-devProTesting`: opens the owner's development session with test Pro access, never a store entitlement.
     var enablesProTesting = false
@@ -192,6 +195,7 @@ struct LaunchOptions: Equatable {
         uiPostPhotos = Self.value(after: "-uiPostPhotos", in: arguments).flatMap(Int.init)
         uiPostProcedure = Self.value(after: "-uiPostProcedure", in: arguments)
         uiFaces = Self.value(after: "-uiFaces", in: arguments)
+        uiPhotoLibrary = Self.value(after: "-uiPhotoLibrary", in: arguments)
         enablesProTesting = arguments.contains("-devProTesting")
     }
 
