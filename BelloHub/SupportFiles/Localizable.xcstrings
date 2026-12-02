@@ -353792,7 +353792,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Privadas, salvo se escolher outra opção. Tire ou importe a qualquer momento."
+            "value" : "Privadas, exceto se escolher outra opção. Tire ou importe a qualquer momento."
           }
         },
         "tr" : {
