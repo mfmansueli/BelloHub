@@ -169,6 +169,18 @@ When this file disagrees with the prototype or with another document, **this fil
 | D142a | **"Important to know" is a level-3 notice (RECORD-3, decided by reason, reversible).** The record's card is the attention tone (`StatusPalette.attention`) with the alert mark beside the title, each line in body text with its label strong and her words regular (`ImportantToKnow.attributed`), the note last, as the canvas draws it (IMG_7890 showed a brown card with a big serif value). |
 | D142b | **The same card where she starts a visit (RECORD-3).** The visit form and the appointment screen show `ImportantNoteCard` under their client header (`ClientSummaryHeader(showsImportantCard:)`), right above "Before you start"; the other flows keep the header's one line. |
 | D142c | **The record's next step as the canvas (RECORD-3).** The main button is its words alone ("Book next visit"); "+ Register visit" under it; then, with nothing booked, "Suggested return by <date>" (`FollowUpPlanner.suggestedReturn`: the last visit plus her "Come back in", else the service's interval; none inside a treatment plan). "Send your booking link" for a client never seen moves to the ⋯ menu. |
+| D143a | Camera screen is always dark (like the Camera app): faithful skin colour, legible controls over any image. |
+| D143b | The 3:4 preview always takes the full width and never shrinks for controls, at any text size and iPhone. |
+| D143c | Before/After/Progress is a toolbar Menu (Picker inside) in the principal slot; its label is the screen title. |
+| D143d | Kind is chosen by the app: first photo of a visit = Before; once a Before exists = After; Progress suggested only when the client has a multi-session plan. The menu opens with that choice; Review shows "Photo of <kind>" large with Change; a saved photo's kind can be changed later (long press on the photo). |
+| D143e | Controls over the preview: previous-photo toggle (44 pt icon) and intensity slider (only while on) at the preview's bottom; close and flash in the top bar; round shutter (white ring, brand orange disc); last photo of this visit as a thumbnail left of the shutter; Gallery right of it. |
+| D143f | After matches Before: same exposure, white balance and zoom locked from the Before of the same visit; the After opens with that Before as the overlay. |
+| D143g | Level line (yellow when level), low-light notice only while it lasts, capture waits for a steady phone, volume button shutter (AVCaptureEventInteraction), 2x lens for faces when available. |
+| D143h | Alignment hint is a TipKit tip shown once; the privacy line sits under the preview, and moves to Review when the space is short (AX sizes, small iPhones). |
+| D143i | Icon-only overlay controls keep their size and show the Large Content Viewer on long press. |
+| D143j | Posts: "Create post" on every before/after pair (client record › Photos, visit detail) and in Next steps of the saved visit; templates Side by side, Split, Carousel (2 images), Progress (up to 4 sessions), Dark, Story; formats Feed 4:5, Story 9:16, Square 1:1. |
+| D143k | Post shows the procedure name, her name/@ (from her profile) and a small Bello Hub mark bottom-right, on by default and switchable off. |
+| D143l | Image consent: one tick box "I have the permission of the person in the photo to publish. Bello Hub is not responsible for the use of the image." Ticked once, remembered (DefaultsKey); never blocks. Optional "Hide face": None, Eyes (blurred band, skin stays visible), Face, Brush; face found on-device with Vision. |
 
 ## Still open (a human decides; you proceed with the default)
 
