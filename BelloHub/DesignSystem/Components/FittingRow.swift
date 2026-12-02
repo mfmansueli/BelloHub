@@ -35,7 +35,8 @@ struct FittingRow: Layout {
                 let height = subviews.map { $0.sizeThatFits(ProposedViewSize(width: cell, height: nil)).height }.max()
                 return CGSize(width: width, height: height ?? 0)
             }
-            return CGSize(width: spreads ? width : needed, height: naturals.map(\.height).max() ?? 0)
+            let fills = spreads || subviews.contains { $0[Flexible.self] }
+            return CGSize(width: fills ? width : needed, height: naturals.map(\.height).max() ?? 0)
         }
         let shown = subviews.filter { !$0[Separator.self] }
         let stacked = shown.map { $0.sizeThatFits(ProposedViewSize(width: width, height: nil)) }
@@ -48,14 +49,18 @@ struct FittingRow: Layout {
         let naturals = subviews.map { $0.sizeThatFits(.unspecified) }
         if neededWidth(naturals) <= bounds.width {
             let cell = cellWidth(in: bounds.width, count: subviews.count)
-            let extra = spreads && subviews.count > 1
-                ? (bounds.width - neededWidth(naturals)) / CGFloat(subviews.count - 1) : 0
+            let spare = bounds.width - neededWidth(naturals)
+            let flexible = subviews.filter { $0[Flexible.self] }.count
+            let stretch = flexible > 0 ? spare / CGFloat(flexible) : 0
+            let extra = spreads && flexible == 0 && subviews.count > 1 ? spare / CGFloat(subviews.count - 1) : 0
             var cursor = bounds.minX
             for (index, subview) in subviews.enumerated() {
                 // A natural child is placed with no proposal so it keeps its measured single line: text laid out in
                 // exactly its measured width can round past it and wrap (see `FlowLayout`).
-                let proposal = fillsWidth ? ProposedViewSize(width: cell, height: bounds.height) : .unspecified
-                let width = fillsWidth ? cell : naturals[index].width
+                let natural = naturals[index].width + (subview[Flexible.self] ? stretch : 0)
+                let proposal = fillsWidth ? ProposedViewSize(width: cell, height: bounds.height)
+                    : subview[Flexible.self] ? ProposedViewSize(width: natural, height: nil) : .unspecified
+                let width = fillsWidth ? cell : natural
                 let height = subview.sizeThatFits(proposal).height
                 subview.place(at: CGPoint(x: cursor, y: bounds.minY + (bounds.height - height) / 2),
                               proposal: proposal)
@@ -104,11 +109,21 @@ extension FittingRow {
     struct Separator: LayoutValueKey {
         static let defaultValue = false
     }
+
+    /// Marks the child that takes the room left over side by side (the month between the day and the year).
+    struct Flexible: LayoutValueKey {
+        static let defaultValue = false
+    }
 }
 
 extension View {
     /// A child of `FittingRow` that shows only while the children sit side by side.
     func fittingRowSeparator() -> some View {
         layoutValue(key: FittingRow.Separator.self, value: true)
+    }
+
+    /// The child of `FittingRow` that stretches over the room left beside its neighbours.
+    func fittingRowFlexible() -> some View {
+        layoutValue(key: FittingRow.Flexible.self, value: true)
     }
 }

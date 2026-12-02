@@ -28,17 +28,12 @@ struct BirthdayField: View {
             }
             // Side by side while the day and the year keep their width and the month name fits whole between them;
             // otherwise one under the other (ROW-1). Equal thirds broke "Septiembre" inside its menu.
-            ViewThatFits(in: .horizontal) {
-                HStack(spacing: Spacing.sm) {
-                    dayMenu.fixedSize(horizontal: true, vertical: false)
-                    monthMenu
-                    yearMenu.fixedSize(horizontal: true, vertical: false)
-                }
-                VStack(alignment: .leading, spacing: Spacing.sm) {
-                    dayMenu
-                    monthMenu
-                    yearMenu
-                }
+            // A layout and not a `ViewThatFits` of two stacks: the menus keep their identity when they stack, so a
+            // larger text size grows them in place (the Dynamic Type audit read the swap as text that does not scale).
+            FittingRow(spacing: Spacing.sm) {
+                dayMenu
+                monthMenu.fittingRowFlexible()
+                yearMenu
             }
             if let problem {
                 Text(message(for: problem))
