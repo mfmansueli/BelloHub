@@ -15,8 +15,7 @@ import Foundation
 struct ConsentRecord: Identifiable, Hashable, Codable, Sendable {
     let id: UUID
     var clientID: UUID
-    /// The category: treatment, photos, guardian or something of her own. A signed `photos` record is what lets a
-    /// photo be shared or shown in a portfolio (`PhotoConsentRules`).
+    /// The category: treatment, photos, guardian or something of her own. It unlocks nothing (D143m).
     var kind: ConsentKind
     var isSigned: Bool
     /// When it was signed. Nil while it is not signed, or when she did not note the day.

@@ -88,8 +88,7 @@ struct PhotoPostContentView: View {
                 identifier: "photoPost.mark"
             )
             .belloCard(cornerRadius: Radius.tile)
-            TickBoxRow(
-                text: Text("photoPost.permission"),
+            PhotoPermissionRow(
                 isOn: Binding(get: { viewModel.hasPermission }, set: viewModel.setPermission),
                 identifier: "photoPost.permission"
             )

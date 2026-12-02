@@ -5,21 +5,12 @@
 
 import Foundation
 
-/// Who may see a photo, given what the client agreed to (D2): private to the professional always; shown to the client
-/// or in a portfolio only when a signed photo consent exists. A photo never becomes more public than the consent says.
+/// What the app reads from the photo consents she records (D55). It is information only: who sees a photo and whether
+/// she shares it is her choice, never blocked by a missing consent (D143m).
 enum PhotoConsentRules {
     /// The most recent photo consent record she marked signed (D55), or nil. An unsigned record counts for nothing.
     static func latestPhotoConsent(_ consents: [ConsentRecord]) -> ConsentRecord? {
         consents.filter { $0.kind == .photos && $0.isSigned }.max { $0.effectiveDate < $1.effectiveDate }
-    }
-
-    static func allowedVisibilities(hasConsent: Bool) -> [PhotoVisibility] {
-        hasConsent ? PhotoVisibility.allCases : [.professionalOnly]
-    }
-
-    /// The visibility to store for a request: the request when the consent allows it, private otherwise.
-    static func visibility(requested: PhotoVisibility, hasConsent: Bool) -> PhotoVisibility {
-        allowedVisibilities(hasConsent: hasConsent).contains(requested) ? requested : .professionalOnly
     }
 
     /// The photos the side-by-side preview shows: the latest "before" and the latest "after".

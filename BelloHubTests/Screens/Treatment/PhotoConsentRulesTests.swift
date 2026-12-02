@@ -29,15 +29,14 @@ struct PhotoConsentRulesTests {
         #expect(PhotoConsentRules.latestPhotoConsent(consents)?.signedAt == TestClock.days(-5))
         #expect(PhotoConsentRules.latestPhotoConsent([consent(.treatment, daysAgo: 1)]) == nil)
         #expect(PhotoConsentRules.latestPhotoConsent([consent(.photos, daysAgo: 1, isSigned: false)]) == nil,
-                "a photo consent she has not marked signed unlocks nothing (D55)")
+                "a photo consent she has not marked signed does not count as signed (D55)")
     }
 
-    @Test("Without consent a photo can only be private; with it every choice is open")
-    func visibilities() {
-        #expect(PhotoConsentRules.allowedVisibilities(hasConsent: false) == [.professionalOnly])
-        #expect(PhotoConsentRules.allowedVisibilities(hasConsent: true) == PhotoVisibility.allCases)
-        #expect(PhotoConsentRules.visibility(requested: .portfolio, hasConsent: false) == .professionalOnly)
-        #expect(PhotoConsentRules.visibility(requested: .portfolio, hasConsent: true) == .portfolio)
+    @Test("An unknown visibility is read as Only me, never as something wider (D143m)")
+    func unknownVisibility() throws {
+        #expect(PhotoVisibility.fallback == .professionalOnly)
+        let read = try JSONDecoder().decode([PhotoVisibility].self, from: Data(#"["everyone", "portfolio"]"#.utf8))
+        #expect(read == [.professionalOnly, .portfolio])
     }
 
     @Test("The pair is the latest before and the latest after")

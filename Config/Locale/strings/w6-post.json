@@ -80,7 +80,7 @@
   ],
   [
    "photoPost.permission",
-   "Post editor (D143), addressed to the professional. Tick box (D143l), ticked once and remembered; never blocks sharing.",
+   "Post editor and photo viewer (D143, D143m), addressed to the professional. Tick box (D143l), ticked once and remembered for both; never blocks sharing.",
    "I have permission from the person in the photo to publish it. Bello Hub is not responsible for how the image is used.",
    "Tenho autorização da pessoa da foto para publicar. O Bello Hub não se responsabiliza pelo uso da imagem.",
    "Tenho autorização da pessoa da fotografia para a publicar. O Bello Hub não se responsabiliza pelo uso da imagem.",

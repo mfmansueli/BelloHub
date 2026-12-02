@@ -113,7 +113,7 @@ struct PhotoKindChangeTests {
         let world = try await makeWorld()
         let model = PhotoViewerViewModel(
             request: PhotoViewerRequest(clientID: world.client.id, photos: [world.photo], start: world.photo),
-            vault: world.clients.vault
+            vault: world.clients.vault, permission: FakePostPermissionStore()
         )
         await model.loadAsync()
 

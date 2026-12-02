@@ -86425,96 +86425,6 @@
         }
       }
     },
-    "clientRecord.documents.portfolio.note" : {
-      "comment" : "Documents: rule for portfolio photos",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "فقط الصور المحددة، وبموافقة موقّعة على التصوير. لا يرافقها أي شيء آخر من السجل."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Nur Fotos, die du markierst, mit unterschriebener Fotoeinwilligung. Nichts anderes aus der Akte geht mit."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Only photos you mark, with a signed photo consent. Nothing else from the record goes with them."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Only photos you mark, with a signed photo consent. Nothing else from the record goes with them."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Solo las fotos que marques, con un consentimiento de foto firmado. Nada más de la ficha va con ellas."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Solo las fotos que marques, con un consentimiento de foto firmado. Nada más de la ficha va con ellas."
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Solo las fotos que marques, con un consentimiento de foto firmado. Nada más de la ficha va con ellas."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Uniquement les photos que vous marquez, avec un consentement pour les photos signé. Rien d’autre du dossier ne les accompagne."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "सिर्फ़ वे फ़ोटो जिन्हें आप चुनें, फ़ोटो की हस्ताक्षरित सहमति के साथ। रिकॉर्ड का और कुछ साथ नहीं जाता।"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Hanya foto yang kamu tandai, dengan persetujuan foto yang ditandatangani. Tidak ada isi berkas lain yang ikut."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Solo le foto che contrassegni, con un consenso per le foto firmato. Nient’altro della scheda le accompagna."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Só as fotos que você marcar, com consentimento de foto assinado. Nada mais da ficha vai junto."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Só as fotografias que marcar, com consentimento de fotografia assinado. Nada mais da ficha vai com elas."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Yalnızca işaretlediğiniz fotoğraflar, imzalı fotoğraf onamıyla. Dosyadan başka hiçbir şey onlarla gitmez."
-          }
-        }
-      }
-    },
     "clientRecord.documents.sendForm" : {
       "comment" : "Client record (RECORD-1, D128), to the professional (pt-BR você, pt-PT without você, es/it tu, fr vous, de du, tr siz, id kamu, ar neutral §4.1; nothing agrees in gender with her or the client). Add row (plus icon) at the end of the Forms and answers list: sends a form link to this client (the health form for now). Button verb, one line.",
       "extractionState" : "manual",
@@ -86696,181 +86606,181 @@
       }
     },
     "clientRecord.documents.sharing.consented" : {
-      "comment" : "Client record Documents: a signed photo consent exists; it allows only photo sharing",
+      "comment" : "Client record Documents: a signed photo consent is on record (information only, D143m). Who sees each photo is her choice.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "الموافقة على التصوير موقّعة: يمكنك مشاركة الصور المختارة. تبقى الملاحظات والبيانات الصحية خاصة."
+            "value" : "الموافقة على التصوير موقّعة. لك اختيار من يرى كل صورة. تبقى الملاحظات والبيانات الصحية خاصة."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fotoeinwilligung unterschrieben: Du kannst ausgewählte Fotos teilen. Notizen und Gesundheitsdaten bleiben privat."
+            "value" : "Fotoeinwilligung unterschrieben. Du wählst, wer jedes Foto sieht. Notizen und Gesundheitsdaten bleiben privat."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Photo consent signed: you can share photos you choose. Notes and health stay private."
+            "value" : "Photo consent signed. You choose who can see each photo. Notes and health stay private."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Photo consent signed: you can share photos you choose. Notes and health stay private."
+            "value" : "Photo consent signed. You choose who can see each photo. Notes and health stay private."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Consentimiento de foto firmado: puedes compartir las fotos que elijas. Notas y datos de salud siguen privados."
+            "value" : "Consentimiento de foto firmado. Tú eliges quién ve cada foto. Notas y datos de salud siguen privados."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Consentimiento de foto firmado: puedes compartir las fotos que elijas. Notas y datos de salud siguen privados."
+            "value" : "Consentimiento de foto firmado. Tú eliges quién ve cada foto. Notas y datos de salud siguen privados."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Consentimiento de foto firmado: puedes compartir las fotos que elijas. Notas y datos de salud siguen privados."
+            "value" : "Consentimiento de foto firmado. Tú eliges quién ve cada foto. Notas y datos de salud siguen privados."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Consentement pour les photos signé : vous pouvez partager les photos choisies. Notes et infos santé restent privées."
+            "value" : "Consentement pour les photos signé. Vous choisissez qui voit chaque photo. Notes et infos santé restent privées."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "फ़ोटो की सहमति पर हस्ताक्षर हो चुके हैं: आप चुनी हुई फ़ोटो साझा कर सकते हैं। नोट्स और स्वास्थ्य की जानकारी निजी रहती है।"
+            "value" : "फ़ोटो की सहमति पर हस्ताक्षर हो चुके हैं। हर फ़ोटो कौन देखे, यह आप चुनते हैं। नोट्स और स्वास्थ्य की जानकारी निजी रहती है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Persetujuan foto ditandatangani: kamu bisa membagikan foto pilihanmu. Catatan dan data kesehatan tetap pribadi."
+            "value" : "Persetujuan foto ditandatangani. Kamu yang memilih siapa yang bisa melihat setiap foto. Catatan dan data kesehatan tetap pribadi."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Consenso per le foto firmato: puoi condividere le foto che scegli. Note e dati sulla salute restano privati."
+            "value" : "Consenso per le foto firmato. Scegli tu chi vede ogni foto. Note e dati sulla salute restano privati."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Consentimento de foto assinado: você escolhe as fotos a compartilhar. Notas e dados de saúde seguem privados."
+            "value" : "Consentimento de foto assinado. Você escolhe quem vê cada foto. Notas e dados de saúde seguem privados."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Consentimento de fotografia assinado: pode partilhar as fotografias que escolher. As notas e os dados de saúde continuam privados."
+            "value" : "Consentimento de fotografia assinado. Pode escolher quem vê cada fotografia. As notas e os dados de saúde continuam privados."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fotoğraf onamı imzalı: seçtiğiniz fotoğrafları paylaşabilirsiniz. Notlar ve sağlık bilgileri gizli kalır."
+            "value" : "Fotoğraf onamı imzalı. Her fotoğrafı kimin göreceğini siz seçersiniz. Notlar ve sağlık bilgileri gizli kalır."
           }
         }
       }
     },
     "clientRecord.documents.sharing.private" : {
-      "comment" : "Client record Documents: no signed photo consent, so every photo stays private",
+      "comment" : "Client record Documents: no photo consent noted as signed. Who sees each photo is the professional's choice (D143m).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لا توجد موافقة موقّعة على التصوير، لذا تبقى كل الصور خاصة."
+            "value" : "لك اختيار من يرى كل صورة. الصور الجديدة خاصة."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ohne unterschriebene Fotoeinwilligung bleiben alle Fotos privat."
+            "value" : "Du wählst, wer jedes Foto sieht. Neue Fotos sind privat."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No signed photo consent, so every photo stays private."
+            "value" : "You choose who can see each photo. New photos are private."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No signed photo consent, so every photo stays private."
+            "value" : "You choose who can see each photo. New photos are private."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sin consentimiento de foto firmado, todas las fotos quedan privadas."
+            "value" : "Tú eliges quién ve cada foto. Las fotos nuevas son privadas."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sin consentimiento de foto firmado, todas las fotos quedan privadas."
+            "value" : "Tú eliges quién ve cada foto. Las fotos nuevas son privadas."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sin consentimiento de foto firmado, todas las fotos quedan privadas."
+            "value" : "Tú eliges quién ve cada foto. Las fotos nuevas son privadas."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sans consentement pour les photos signé, toutes les photos restent privées."
+            "value" : "Vous choisissez qui voit chaque photo. Les nouvelles photos sont privées."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "फ़ोटो की हस्ताक्षरित सहमति नहीं है, इसलिए सभी फ़ोटो निजी रहती हैं।"
+            "value" : "हर फ़ोटो कौन देखे, यह आप चुनते हैं। नई फ़ोटो निजी रहती हैं।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Belum ada persetujuan foto yang ditandatangani, jadi semua foto tetap pribadi."
+            "value" : "Kamu yang memilih siapa yang bisa melihat setiap foto. Foto baru bersifat pribadi."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Senza un consenso per le foto firmato, tutte le foto restano private."
+            "value" : "Scegli tu chi vede ogni foto. Le foto nuove sono private."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sem consentimento de foto assinado, todas as fotos ficam privadas."
+            "value" : "Você escolhe quem vê cada foto. As fotos novas são privadas."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sem consentimento de fotografia assinado, todas as fotografias ficam privadas."
+            "value" : "Pode escolher quem vê cada fotografia. As fotografias novas são privadas."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "İmzalı fotoğraf onamı olmadığı için tüm fotoğraflar gizli kalır."
+            "value" : "Her fotoğrafı kimin göreceğini siz seçersiniz. Yeni fotoğraflar gizlidir."
           }
         }
       }
@@ -231182,7 +231092,7 @@
       }
     },
     "photoPost.permission" : {
-      "comment" : "Post editor (D143), addressed to the professional. Tick box (D143l), ticked once and remembered; never blocks sharing.",
+      "comment" : "Post editor and photo viewer (D143, D143m), addressed to the professional. Tick box (D143l), ticked once and remembered for both; never blocks sharing.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -232622,7 +232532,7 @@
       }
     },
     "photoViewer.share" : {
-      "comment" : "Photo viewer: toolbar button that opens the share sheet for a shared photo",
+      "comment" : "Photo viewer: toolbar button that opens the share sheet for any photo",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -232707,96 +232617,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Paylaş"
-          }
-        }
-      }
-    },
-    "photoViewer.share.needsVisibility" : {
-      "comment" : "Photo viewer: note when the client signed a photo consent but this photo is still private (Only me)",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "لمشاركة هذه الصورة، يلزم أولًا تحديد من يمكنه رؤيتها."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Um dieses Foto zu teilen, wähle zuerst, wer es sehen darf."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "To share this photo, first choose who can see it."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "To share this photo, first choose who can see it."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Para compartir esta foto, primero elige quién puede verla."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Para compartir esta foto, primero elige quién puede verla."
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Para compartir esta foto, primero elige quién puede verla."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Pour partager cette photo, choisissez d'abord qui peut la voir."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "यह फ़ोटो शेयर करने के लिए पहले चुनें कि इसे कौन देख सकता है।"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Untuk membagikan foto ini, pilih dulu siapa yang boleh melihatnya."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Per condividere questa foto, scegli prima chi può vederla."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Para compartilhar esta foto, primeiro escolha quem pode vê-la."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Para partilhar esta fotografia, escolha primeiro quem a pode ver."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Bu fotoğrafı paylaşmak için önce kimlerin görebileceğini seçin."
           }
         }
       }
@@ -266989,96 +266809,6 @@
         }
       }
     },
-    "recordHistory.photo.noConsent" : {
-      "comment" : "4.7 photo sheet",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "تتطلب المشاركة موافقة العميل الموقّعة على الصور. حتى ذلك الحين تبقى الصور خاصة."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Zum Teilen ist eine unterschriebene Foto-Einwilligung nötig. Bis dahin bleiben Fotos privat."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sharing needs the client's signed photo consent. Until then photos stay private."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Sharing needs the client's signed photo consent. Until then photos stay private."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Compartir requiere el consentimiento de fotos firmado por el cliente. Hasta entonces, las fotos son privadas."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Compartir requiere el consentimiento de fotos firmado por el cliente. Hasta entonces, las fotos son privadas."
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Compartir requiere el consentimiento de fotos firmado por el cliente. Hasta entonces, las fotos son privadas."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Le partage exige un consentement photo signé. D’ici là, les photos restent privées."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "साझा करने के लिए क्लाइंट की हस्ताक्षरित फ़ोटो सहमति चाहिए। तब तक फ़ोटो निजी रहती हैं।"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Berbagi memerlukan persetujuan foto yang ditandatangani klien. Sampai saat itu foto tetap pribadi."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Condividere richiede il consenso foto firmato dal cliente. Fino ad allora le foto restano private."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Compartilhar exige o consentimento de fotos assinado pelo cliente. Até lá, as fotos ficam privadas."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Partilhar exige o consentimento de fotografias assinado pelo cliente. Até lá, as fotografias ficam privadas."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Paylaşmak için müşterinin imzaladığı fotoğraf onamı gerekir. O zamana kadar fotoğraflar özel kalır."
-          }
-        }
-      }
-    },
     "recordHistory.photo.title" : {
       "comment" : "4.7 photo sheet title",
       "extractionState" : "manual",
@@ -267350,91 +267080,91 @@
       }
     },
     "recordHistory.photos.private" : {
-      "comment" : "4.7 photos footer",
+      "comment" : "Footer under the photos of a visit, of the history and of the comparison: private until she shares. Sharing needs no consent (D143m).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "خاصة: لا تُشارَك إلا باختيارك وبموافقة العميل."
+            "value" : "خاصة: لا تُشارَك إلا باختيارك."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Privat: Geteilt werden sie nur, wenn du es willst und die Person eingewilligt hat."
+            "value" : "Privat: Geteilt werden sie nur, wenn du es willst."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Private: shared only if you choose, with the client's consent."
+            "value" : "Private: shared only if you choose."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Private: shared only if you choose, with the client's consent."
+            "value" : "Private: shared only if you choose."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Privadas: solo se comparten si quieres y con el consentimiento del cliente."
+            "value" : "Privadas: solo se comparten si quieres."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Privadas: solo se comparten si quieres y con el consentimiento del cliente."
+            "value" : "Privadas: solo se comparten si quieres."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Privadas: solo se comparten si quieres y con el consentimiento del cliente."
+            "value" : "Privadas: solo se comparten si quieres."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Privées : partagées seulement si vous le choisissez, avec le consentement du client."
+            "value" : "Privées : partagées seulement si vous le choisissez."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "निजी: सिर्फ़ आपकी मर्ज़ी से और क्लाइंट की सहमति के साथ साझा होती हैं।"
+            "value" : "निजी: सिर्फ़ आपकी मर्ज़ी से साझा होती हैं।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pribadi: hanya dibagikan jika kamu mau dan dengan persetujuan klien."
+            "value" : "Pribadi: hanya dibagikan jika kamu mau."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Private: condivise solo se vuoi e con il consenso del cliente."
+            "value" : "Private: condivise solo se vuoi."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Privadas: só são compartilhadas se você quiser e com o consentimento do cliente."
+            "value" : "Privadas: só são compartilhadas se você quiser."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Privadas: só são partilhadas se quiser e com o consentimento do cliente."
+            "value" : "Privadas: só são partilhadas se quiser."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gizli: yalnızca siz isterseniz ve müşterinin onamıyla paylaşılır."
+            "value" : "Gizli: yalnızca siz isterseniz paylaşılır."
           }
         }
       }
@@ -334609,96 +334339,6 @@
         }
       }
     },
-    "treatmentFlow.camera.needsConsent" : {
-      "comment" : "Camera review: photo consent missing",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "لا توجد موافقة موقّعة على التصوير بعد، لذا لا يمكن مشاركتها أو استخدامها في معرض الأعمال."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Noch keine Fotoeinwilligung unterschrieben, daher lässt sich das Foto weder teilen noch im Portfolio nutzen."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No photo consent signed yet, so it can't be shared or used in a portfolio."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "No photo consent signed yet, so it can't be shared or used in a portfolio."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Aún no hay consentimiento de foto firmado, así que no se puede compartir ni usar en el porfolio."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Aún no hay consentimiento de foto firmado, así que no se puede compartir ni usar en el portafolio."
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Aún no hay consentimiento de foto firmado, así que no se puede compartir ni usar en el portafolio."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Aucun consentement pour les photos signé : elle ne peut être ni partagée ni utilisée dans un portfolio."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "फ़ोटो की सहमति पर अभी हस्ताक्षर नहीं हुए, इसलिए इसे साझा या पोर्टफ़ोलियो में इस्तेमाल नहीं किया जा सकता।"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Belum ada persetujuan foto yang ditandatangani, jadi foto tidak bisa dibagikan atau dipakai di portofolio."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Nessun consenso per le foto firmato: non può essere condivisa né usata nel portfolio."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ainda não há consentimento de foto assinado, então ela não pode ser compartilhada nem usada no portfólio."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ainda não há consentimento de fotografia assinado, por isso não pode ser partilhada nem usada no portefólio."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Henüz imzalı fotoğraf onamı yok; bu yüzden paylaşılamaz ve portfolyoda kullanılamaz."
-          }
-        }
-      }
-    },
     "treatmentFlow.camera.photo.after" : {
       "comment" : "Camera of the visit (W6, D143), addressed to the professional (pt-BR você, pt-PT without você, es/es-MX tú, it tu, fr vous, de du, tr siz, id kamu, hi आप, ar neutral §4.1). Same title, for the kind \"After\".",
       "extractionState" : "manual",
@@ -340917,96 +340557,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Öncesi"
-          }
-        }
-      }
-    },
-    "treatmentFlow.photos.consent.none" : {
-      "comment" : "Photos: no photo consent signed",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "تبقى الصور خاصة بك"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Fotos bleiben nur bei dir"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Photos stay private to you"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Photos stay private to you"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Las fotos quedan solo contigo"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Las fotos quedan solo contigo"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Las fotos quedan solo contigo"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Les photos restent privées"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "फ़ोटो सिर्फ़ आपके पास रहती हैं"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Foto tetap pribadi untukmu"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Le foto restano solo tue"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "As fotos ficam só com você"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "As fotografias ficam só consigo"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Fotoğraflar yalnızca sizde kalır"
           }
         }
       }
@@ -354164,91 +353714,91 @@
       }
     },
     "visitForm.photos.private" : {
-      "comment" : "Visit form: footnote under photos when there is no signed photo consent",
+      "comment" : "Visit form: footnote under photos when there is no signed photo consent. Private by default, her choice (D143m).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "خاصة: لا يراها غيرك. يمكن التقاطها أو استيرادها في أي وقت."
+            "value" : "خاصة ما لم يتم اختيار غير ذلك. يمكن التقاطها أو استيرادها في أي وقت."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Privat: nur du siehst sie. Jederzeit aufnehmen oder importieren."
+            "value" : "Privat, außer du wählst etwas anderes. Jederzeit aufnehmen oder importieren."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Private: only you see them. Take or import at any moment."
+            "value" : "Private unless you choose otherwise. Take or import at any moment."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Private: only you see them. Take or import at any moment."
+            "value" : "Private unless you choose otherwise. Take or import at any moment."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Privadas: solo tú las ves. Haz o importa en cualquier momento."
+            "value" : "Privadas, salvo que elijas otra opción. Haz o importa en cualquier momento."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Privadas: solo tú las ves. Toma o importa en cualquier momento."
+            "value" : "Privadas, a menos que elijas otra opción. Toma o importa en cualquier momento."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Privadas: solo tú las ves. Toma o importa en cualquier momento."
+            "value" : "Privadas, a menos que elijas otra opción. Toma o importa en cualquier momento."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Privées : visibles par vous uniquement. Prenez ou importez à tout moment."
+            "value" : "Privées, sauf si vous en décidez autrement. Prenez ou importez à tout moment."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "निजी: केवल आप देखते हैं। कभी भी लें या इंपोर्ट करें।"
+            "value" : "निजी, जब तक आप कुछ और न चुनें। कभी भी लें या इंपोर्ट करें।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pribadi: hanya kamu yang melihat. Ambil atau impor kapan saja."
+            "value" : "Pribadi, kecuali kamu memilih lain. Ambil atau impor kapan saja."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Private: le vedi solo tu. Scatta o importa in qualsiasi momento."
+            "value" : "Private, se non scegli diversamente. Scatta o importa in qualsiasi momento."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Privadas: só você vê. Tire ou importe a qualquer momento."
+            "value" : "Privadas, a menos que você escolha outra opção. Tire ou importe a qualquer momento."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Privadas: visíveis apenas para si. Tire ou importe a qualquer momento."
+            "value" : "Privadas, salvo se escolher outra opção. Tire ou importe a qualquer momento."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gizli: yalnızca siz görürsünüz. İstediğiniz an çekin veya içe aktarın."
+            "value" : "Siz başka bir seçenek belirlemedikçe gizli. İstediğiniz an çekin veya içe aktarın."
           }
         }
       }

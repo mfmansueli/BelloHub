@@ -5,8 +5,7 @@
 
 import SwiftUI
 
-/// One photo, large, with the choice of who can see it. A photo is private by default; sharing it needs the client's
-/// signed photo consent (D2), so without one only "Only me" is offered and the sheet says why.
+/// One photo, large, with the choice of who can see it: private by default, every choice always offered (D143m).
 struct PhotoDetailSheet: View {
     let photoID: UUID
     let viewModel: RecordHistoryViewModel
@@ -75,24 +74,17 @@ struct PhotoDetailSheet: View {
     }
 
     private func visibility(_ photo: Photo) -> some View {
-        VStack(alignment: .leading, spacing: Spacing.sm) {
-            // The shared menu row (ROW-1): who sees the photo, under its title when both do not fit whole.
-            MenuRow(
-                title: "recordHistory.photo.visibility",
-                selection: Binding(get: { photo.visibility }, set: { viewModel.setVisibility($0, of: photo) }),
-                value: photo.visibility.title.resolved(in: locale), minHeight: Spacing.touchTarget
-            ) {
-                ForEach(viewModel.visibilityOptions(for: photo), id: \.self) { option in
-                    Text(option.title).tag(option)
-                }
-            }
-            .disabled(viewModel.isWorking)
-            .accessibilityIdentifier("recordHistory.photo.visibility")
-            if !viewModel.hasPhotoConsent {
-                // Level 1 (D125): it explains the option that is off.
-                StatusLine(text: Text("recordHistory.photo.noConsent"), icon: .lock)
-                    .accessibilityIdentifier("recordHistory.photo.noConsent")
+        // The shared menu row (ROW-1): who sees the photo, under its title when both do not fit whole.
+        MenuRow(
+            title: "recordHistory.photo.visibility",
+            selection: Binding(get: { photo.visibility }, set: { viewModel.setVisibility($0, of: photo) }),
+            value: photo.visibility.title.resolved(in: locale), minHeight: Spacing.touchTarget
+        ) {
+            ForEach(PhotoVisibility.allCases, id: \.self) { option in
+                Text(option.title).tag(option)
             }
         }
+        .disabled(viewModel.isWorking)
+        .accessibilityIdentifier("recordHistory.photo.visibility")
     }
 }

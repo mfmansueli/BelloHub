@@ -16,7 +16,6 @@ final class RecordHistoryViewModel: RecordCorrecting {
     private(set) var items: [RecordHistoryItem] = []
     private(set) var incidents: [Incident] = []
     private(set) var photos: [Photo] = []
-    private(set) var hasPhotoConsent = false
     private(set) var business: AgendaBusinessContext
     private(set) var isLoading = true
     private(set) var isMissing = false
@@ -104,7 +103,6 @@ final class RecordHistoryViewModel: RecordCorrecting {
             client = loaded
             incidents = try await repository.incidents(for: clientID).sorted { $0.occurredAt > $1.occurredAt }
             photos = try await repository.photos(for: clientID)
-            hasPhotoConsent = PhotoConsentRules.latestPhotoConsent(try await repository.consents(for: clientID)) != nil
             items = RecordHistoryBuilder.items(records: records, corrections: corrections, now: now())
             errorMessage = nil
             isLoading = false
@@ -195,18 +193,12 @@ final class RecordHistoryViewModel: RecordCorrecting {
         return data
     }
 
-    func visibilityOptions(for photo: Photo) -> [PhotoVisibility] {
-        PhotoComparisonRules.visibilityOptions(for: photo, hasConsent: hasPhotoConsent)
-    }
-
     func setVisibility(_ visibility: PhotoVisibility, of photo: Photo) {
         Task { await setVisibilityAsync(visibility, of: photo) }
     }
 
     func setVisibilityAsync(_ visibility: PhotoVisibility, of photo: Photo) async {
         guard !isWorking, visibility != photo.visibility, let repository = vault.repository else { return }
-        let allowed = PhotoConsentRules.visibility(requested: visibility, hasConsent: hasPhotoConsent)
-        guard allowed == visibility else { return }
         isWorking = true
         defer { isWorking = false }
         do {

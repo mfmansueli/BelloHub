@@ -40,14 +40,6 @@ enum PhotoComparisonRules {
         photos.sorted { $0.takenAt == $1.takenAt ? $0.id.uuidString < $1.id.uuidString : $0.takenAt > $1.takenAt }
     }
 
-    /// The visibilities she may pick for a photo. Without a signed photo consent only "Only me" is offered, and a photo
-    /// already shared keeps its value in the list so the picker never shows a value it cannot represent.
-    static func visibilityOptions(for photo: Photo, hasConsent: Bool) -> [PhotoVisibility] {
-        var options = PhotoConsentRules.allowedVisibilities(hasConsent: hasConsent)
-        if !options.contains(photo.visibility) { options.append(photo.visibility) }
-        return options
-    }
-
     private static func latest(_ kind: PhotoKind, in photos: [Photo]) -> Photo? {
         photos.filter { $0.kind == kind }.max { $0.takenAt < $1.takenAt }
     }
