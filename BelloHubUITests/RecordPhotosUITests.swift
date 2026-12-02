@@ -24,6 +24,7 @@ final class RecordPhotosUITests: XCTestCase {
         app.bringIntoView(create)
         // Why the label: VoiceOver tells this visit's post from another's.
         XCTAssertTrue(create.label.contains("Deep cleansing facial"), create.label)
+        shot("1-pair")
         create.tap()
         assertPostOpened(app, over: create)
     }
@@ -37,6 +38,7 @@ final class RecordPhotosUITests: XCTestCase {
             format: "identifier BEGINSWITH 'clientRecord.photos.session.'"
         ))
         XCTAssertEqual(photos.count, 4, "one photo per session")
+        shot("2-sessions")
         create.tap()
         assertPostOpened(app, over: create)
     }
@@ -79,6 +81,13 @@ final class RecordPhotosUITests: XCTestCase {
         XCTAssertTrue(app.scrollUntilExists(tile))
         app.bringIntoView(tile)
         XCTAssertTrue(tile.label.contains("Before"), tile.label)
+        tile.press(forDuration: 1.2)
+        let checked = app.menuItem("photoKind.before", englishLabel: "Before")
+        XCTAssertTrue(checked.waitToBeHittable(timeout: 6), "a long press opens no menu")
+        shot("3-long-press")
+        checked.tap()
+        XCTAssertTrue(checked.waitToVanish(timeout: 6))
+        XCTAssertTrue(tile.label.contains("Before"), "choosing the kind it has changes it: \(tile.label)")
 
         app.chooseContextMenuItem("photoKind.after", englishLabel: "After", on: tile)
 
@@ -105,6 +114,7 @@ final class RecordPhotosUITests: XCTestCase {
         let kind = app.element("photoViewer.kind")
         XCTAssertTrue(kind.waitToExist(timeout: 5))
         XCTAssertTrue(kind.label.contains("Before"), kind.label)
+        shot("4-viewer")
         kind.tap()
         let progress = app.menuItem("photoKind.progress", englishLabel: "Progress")
         XCTAssertTrue(progress.waitToBeHittable(timeout: 6))
@@ -128,6 +138,7 @@ final class RecordPhotosUITests: XCTestCase {
         let create = app.buttons["visitDetail.createPost"]
         XCTAssertTrue(app.scrollUntilExists(create))
         app.bringIntoView(create)
+        shot("5-visit-details")
         create.tap()
         assertPostOpened(app, over: create)
     }
@@ -142,11 +153,21 @@ final class RecordPhotosUITests: XCTestCase {
         XCTAssertTrue(app.element("treatmentFlow.saved").waitToExist(timeout: 15))
         let create = app.buttons["treatmentFlow.saved.createPost"]
         XCTAssertTrue(create.waitToExist(timeout: 10), "a visit with a before and an after offers no post")
+        shot("6-saved")
         create.tap()
         assertPostOpened(app, over: create)
     }
 
     // MARK: - Helpers
+
+    /// A PNG for a person to look at, only with `TEST_RUNNER_SHOTS_DIR` set.
+    private func shot(_ name: String) {
+        guard let path = ProcessInfo.processInfo.environment["SHOTS_DIR"], !path.isEmpty else { return }
+        let folder = URL(fileURLWithPath: path, isDirectory: true)
+        try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        try? XCUIScreen.main.screenshot().pngRepresentation
+            .write(to: folder.appendingPathComponent("photos-\(name).png"))
+    }
 
     private func launchOnPhotos() -> XCUIApplication {
         let app = XCUIApplication.launchedOnSeededProfile(locale: "en", arguments: ["-uiRecordPhotos"])

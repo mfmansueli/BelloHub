@@ -14,11 +14,17 @@ struct CreatePostButton: View {
     let identifier: String
     let action: () -> Void
 
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.locale) private var locale
 
     var body: some View {
         Button(action: action) {
-            Label { Text(title) } icon: { Image(icon: .photoStack) }
+            // No symbol at the accessibility sizes: its room is what a long word ("perkembangan") needs to stay whole.
+            if dynamicTypeSize.isAccessibilitySize {
+                Text(title)
+            } else {
+                Label { Text(title) } icon: { Image(icon: .photoStack) }
+            }
         }
         .buttonStyle(.belloSecondary)
         .accessibilityLabel(
