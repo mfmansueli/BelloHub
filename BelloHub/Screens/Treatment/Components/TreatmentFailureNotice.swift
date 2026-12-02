@@ -47,7 +47,7 @@ struct TreatmentFailureNotice: View {
             ).resolved(in: locale)
         case .photo:
             LocalizedStringResource(
-                "treatmentFlow.error.photo", defaultValue: "That picture could not be used. Try another one."
+                "treatmentFlow.error.photo", defaultValue: "Couldn't use that photo. Take it again or choose another."
             ).resolved(in: locale)
         case .delete:
             LocalizedStringResource(

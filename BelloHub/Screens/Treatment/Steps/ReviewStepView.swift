@@ -65,7 +65,7 @@ struct ReviewStepView: View {
 
     private var header: some View {
         VStack(alignment: .leading, spacing: Spacing.xs) {
-            Text(verbatim: reviewMeta).font(Typography.meta).foregroundStyle(Palette.ink2)
+            Text(spoken: reviewMeta, locale: locale).font(Typography.meta).foregroundStyle(Palette.ink2)
             Text("treatmentFlow.review.title").font(Typography.title).foregroundStyle(Palette.ink)
                 .accessibilityAddTraits(.isHeader)
         }

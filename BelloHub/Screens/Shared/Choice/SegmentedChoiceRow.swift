@@ -52,11 +52,13 @@ struct SegmentedChoiceRow<Value: Hashable>: View {
     var placement = Placement.page
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.controlSize) private var controlSize
     @Environment(\.locale) private var locale
 
     private var forms: [SegmentedChoiceForm] {
         SegmentedChoiceForm.candidates(
-            optionCount: options.count, accessibilitySize: dynamicTypeSize.isAccessibilitySize
+            optionCount: options.count, accessibilitySize: dynamicTypeSize.isAccessibilitySize,
+            gloveSize: controlSize >= .large
         )
     }
 
@@ -70,13 +72,18 @@ struct SegmentedChoiceRow<Value: Hashable>: View {
             if forms.contains(.segments) { segmented }
             if let oneRow {
                 // One `ForEach` with one id per try: two children with one id stop the app inside `ViewThatFits`.
-                ForEach(SegmentedChoiceForm.rowTries(upTo: dynamicTypeSize), id: \.self) { attempt in
+                ForEach(
+                    SegmentedChoiceForm.rowTries(upTo: dynamicTypeSize, hasPhrases: hasPhrases), id: \.self
+                ) { attempt in
                     grid(oneRow, textSize: attempt.textSize, wraps: attempt.wrapsBetweenWords)
                 }
             }
             if forms.contains(.menu) { menu }
         }
     }
+
+    /// Some option is several words, which the last resort may break onto two lines.
+    private var hasPhrases: Bool { options.contains { label($0).contains(" ") } }
 
     // MARK: - Segments
 

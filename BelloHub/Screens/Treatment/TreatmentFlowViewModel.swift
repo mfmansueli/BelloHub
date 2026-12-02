@@ -25,17 +25,6 @@ final class TreatmentFlowViewModel {
         case failed
     }
 
-    /// What went wrong, for the screen to say in her language.
-    enum Failure: Equatable {
-        case save
-        case photo
-        case organize
-        case delete
-        /// "Save to reuse" could not keep this quick answer, product or choice for next time (WORK-19); it is still
-        /// written in this visit.
-        case reuse(String)
-    }
-
     let request: TreatmentFlowRequest
     var path: [TreatmentFlowStep] = []
     /// The camera, full screen over the form, for a photo of this kind; nil while it is closed.
@@ -76,11 +65,15 @@ final class TreatmentFlowViewModel {
     var savedRecord: TreatmentRecord?
     var autosave = AutosaveState.idle
     var autosaveTask: Task<Void, Never>?
+    /// Her "Finalize" is writing: the button shows its spinner and takes no second tap.
+    var isFinalizing = false
+    /// The write in progress (`persist`), so the next one waits for it instead of racing it or being dropped.
+    @ObservationIgnored var runningSave: Task<Bool, Never>?
 
     // Photos and next visit.
     var photos: [FlowPhoto] = []
+    /// A signed photo consent is on record (D55): shown under the photos, it decides nothing (D143m).
     var hasPhotoConsent = false
-    var photoConsentDate: Date?
     var isProcessingPhoto = false
     var nextWeeks = NextSessionRules.fallbackWeeks
     /// The names in her product list, offered while she fills in the products used.
@@ -234,9 +227,7 @@ final class TreatmentFlowViewModel {
             }
             let serviceID = existing?.serviceID ?? request.serviceID ?? appointment?.serviceID
             if let serviceID { service = allServices.first { $0.id == serviceID } }
-            let consent = PhotoConsentRules.latestPhotoConsent(try await repository.consents(for: loaded.id))
-            hasPhotoConsent = consent != nil
-            photoConsentDate = consent?.signedAt
+            hasPhotoConsent = PhotoConsentRules.latestPhotoConsent(try await repository.consents(for: loaded.id)) != nil
             products = (try? await repository.products()) ?? []
             productNames = products.map(\.name)
             rememberPastVisits(records, serviceID: serviceID)
@@ -376,4 +367,18 @@ extension TreatmentFlowViewModel {
 extension TreatmentFlowViewModel {
     /// Where each field goes on the form.
     var sections: VisitFormSections { VisitFormSections.split(fields, draft: draft) }
+}
+
+// In an extension so the class body stays within SwiftLint's length.
+extension TreatmentFlowViewModel {
+    /// What went wrong, for the screen to say in her language.
+    enum Failure: Equatable {
+        case save
+        case photo
+        case organize
+        case delete
+        /// "Save to reuse" could not keep this quick answer, product or choice for next time (WORK-19); it is still
+        /// written in this visit.
+        case reuse(String)
+    }
 }

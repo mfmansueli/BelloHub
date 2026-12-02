@@ -109,7 +109,8 @@ struct MessageClientContentView: View {
                 Text("messageClient.preview")
                     .font(Typography.metaStrong).foregroundStyle(Palette.ink2)
                     .accessibilityAddTraits(.isHeader)
-                Text(verbatim: text)
+                // The names and the date are isolated in the message she sends; VoiceOver reads it without the marks.
+                Text(spoken: text, locale: locale)
                     .font(Typography.body).foregroundStyle(Palette.sageText)
                     .padding(Spacing.md)
                     .frame(maxWidth: .infinity, alignment: .leading)

@@ -20,6 +20,8 @@ enum Icon: String, CaseIterable {
     case radio = "circle"
     /// An empty square choice (any answers of several), as a client sees it.
     case checkbox = "square"
+    /// The same box, ticked (`TickBoxRow`).
+    case checkboxChecked = "checkmark.square.fill"
     case check = "checkmark"
     case forward = "chevron.forward"
     /// The arrow of a before → after change; mirrors in right-to-left.
@@ -67,6 +69,15 @@ enum Icon: String, CaseIterable {
     case faceID = "faceid"
     case star = "star"
     case bolt = "bolt"
+    /// The camera's flash, on and off.
+    case boltOn = "bolt.fill"
+    case boltOff = "bolt.slash"
+    /// The camera: the earlier photo laid over the picture, and how faint or strong it shows.
+    case overlay = "square.on.square.dashed"
+    case faint = "circle.dotted"
+    case strong = "circle.fill"
+    /// The camera's 2x.
+    case zoomIn = "plus.magnifyingglass"
     case help = "questionmark.circle"
     /// Help's "Report an accessibility problem" row (wave 5 AX-S).
     case accessibility = "accessibility"

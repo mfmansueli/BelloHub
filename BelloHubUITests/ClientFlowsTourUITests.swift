@@ -234,7 +234,7 @@ extension ClientFlowsTourUITests {
     func recordMenu(_ app: XCUIApplication, _ item: String) -> Bool {
         tap(app, "clientRecord.menu", scroll: false)
         let entry = app.buttons[item].firstMatch
-        for _ in 0..<2 where !entry.waitToExist(timeout: 2) {
+        for _ in 0..<2 where !entry.waitToExist(timeout: 2) && app.collectionViews.firstMatch.exists {
             app.collectionViews.firstMatch.swipeUp()
         }
         guard entry.exists else {

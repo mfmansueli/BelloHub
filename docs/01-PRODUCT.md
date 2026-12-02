@@ -31,7 +31,7 @@ It is not a clinic system and not a salon marketplace.
 | 1 | Clients vanish and she does not notice | Follow-up by service interval, "haven't returned", ready message | `FollowUps`, `WinBack`, `Home`, `Clients` |
 | 2 | No-shows and last-minute cancellations leave holes | Waitlist offers the freed slot; no-show protection; visible cancellation rules | `Waitlist`, `NoShowPolicy`, `CancelPolicy`, `Bk-1-Page` |
 | 3 | Fear of error: no record, a reaction becomes a legal problem | Record with edit trail, 24 h lock, signed consent, incident log | `RecordHistory`, `Incident`, `ClientHealth`, `ExportRecord` |
-| 4 | Photos and data mixed into her personal phone | Photos only inside the app, consent per photo | `Camera`, `Tx-6-Photos`, `Privacy` |
+| 4 | Photos and data mixed into her personal phone | Photos only inside the app, who sees each one is her choice | `Camera`, `Tx-6-Photos`, `Privacy` |
 | 5 | Proving the result | Before/after side by side, slider, timeline | `Tx-6-Photos`, `ClientProfile` |
 | 6 | Repeating the same questions | Profession-adaptive record, "Before you start" | `Onb-6b-Record`, `RecordTemplate`, `BeforeYouStart` |
 | 7 | Aftercare forgotten | Aftercare and skin check-in sent to the client | `Tx-5-Saved`, `Cl-2-Portal`, `Cl-5-CheckIn` |

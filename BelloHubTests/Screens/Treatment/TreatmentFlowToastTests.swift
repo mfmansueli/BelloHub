@@ -52,14 +52,41 @@ struct TreatmentFlowToastTests {
     @Test("Changing who can see a photo says so, since the tile does not show it (W44)")
     func visibilityChangeToasts() async throws {
         let toasts = ToastProbe()
-        let world = try await TreatmentFlowWorld.make(withPhotoConsent: true, toasts: toasts)
+        let world = try await TreatmentFlowWorld.make(toasts: toasts)
         #expect(await world.model.addPhoto(Data([5]), kind: .before))
         let photo = try #require(world.model.photos.first)
-        let other = try #require(world.model.allowedVisibilities.first { $0 != photo.photo.visibility })
 
-        await world.model.setVisibility(other, for: photo.id)
+        await world.model.setVisibility(.shareWithClient, for: photo.id)
 
         #expect(toasts.current?.kind == .done)
         #expect(toasts.current?.message == RecordToast.photoUpdated)
+    }
+
+    /// The three changes to a photo already on the form.
+    enum PhotoChange: CaseIterable {
+        case visibility, kind, deletion
+    }
+
+    @Test("A change to a photo that could not be saved says so, changes nothing and is not a photo to take again",
+          arguments: PhotoChange.allCases)
+    func failedPhotoChange(change: PhotoChange) async throws {
+        let toasts = ToastProbe()
+        let world = try await TreatmentFlowWorld.make(toasts: toasts)
+        #expect(await world.model.addPhoto(Data([6]), kind: .before))
+        let photo = try #require(world.model.photos.first)
+        let vault = try #require(world.repository as? InMemoryClientRecordRepository)
+        await vault.setFailsPhotoWrites(true)
+
+        switch change {
+        case .visibility: await world.model.setVisibility(.portfolio, for: photo.id)
+        case .kind: await world.model.setKind(.after, for: photo.id)
+        case .deletion: await world.model.deletePhoto(photo.id)
+        }
+
+        #expect(toasts.current?.kind == .problem)
+        #expect(toasts.current?.message == RecordToast.photoChangeFailed)
+        #expect(world.model.failure == nil)
+        #expect(world.model.photos.map(\.photo) == [photo.photo])
+        #expect(try await world.repository.photos(for: world.client.id) == [photo.photo])
     }
 }

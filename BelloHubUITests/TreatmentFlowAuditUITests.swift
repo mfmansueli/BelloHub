@@ -61,6 +61,8 @@ final class TreatmentFlowAuditUITests: XCTestCase {
         try audit(app, "\(tag) form with the error")
         app.swipeDown()
         app.swipeDown()
+        // At AX5 in German the button sat half under the form's Save bar, which took the tap.
+        app.scrollAboveBottomBar(app.buttons["treatmentFlow.photos.takeButton"])
         app.tapButton("treatmentFlow.photos.takeButton")
         XCTAssertTrue(app.buttons["treatmentFlow.camera.captureButton"].waitToExist(timeout: 15), "\(tag) camera")
         try audit(app, "\(tag) camera")
@@ -71,6 +73,8 @@ final class TreatmentFlowAuditUITests: XCTestCase {
         XCTAssertTrue(app.element(withPrefix: "treatmentFlow.photos.row.").waitToExist(timeout: 20))
         try audit(app, "\(tag) form with a photo and a draft")
         app.typeNotes("Skin a little sensitive.")
+        // With the keyboard up (Arabic at AX5) the first tap on Finish only closed it.
+        app.dismissKeyboard()
         app.tapButton("treatmentFlow.form.saveButton")
         XCTAssertTrue(app.element("treatmentFlow.saved").waitToExist(timeout: 15), "\(tag) saved")
         try audit(app, "\(tag) saved")

@@ -114,13 +114,29 @@ extension XCUIApplication {
     func setSwitch(_ identifier: String, on wanted: Bool, file: StaticString = #filePath, line: UInt = #line) {
         let toggle = switches[identifier]
         XCTAssertTrue(toggle.waitToExist(timeout: 15), "no switch \(identifier)", file: file, line: line)
-        scrollAboveBottomBar(toggle)
         let target = wanted ? "1" : "0"
-        for edge in [CGFloat?.none, nil, 0.92, 0.08] where (toggle.value as? String) != target {
-            if let edge {
-                toggle.coordinate(withNormalizedOffset: CGVector(dx: edge, dy: 0.5)).tap()
-            } else {
-                toggle.tap()
+        // At the accessibility sizes `ToggleRow` stacks its words over the switch, which sits at the bottom leading
+        // corner (TOGGLE-1): its centre is the row's inset plus half the switch from that corner. The row can then be
+        // taller than the room above a sheet's Save bar, so only the switch is scrolled clear of it, and only the
+        // switch is tapped: a tap elsewhere on the row could land on the bar and save the sheet.
+        if launchArguments.contains(where: { $0.hasPrefix("UICTContentSizeCategoryAccessibility") }) {
+            let isRightToLeft = launchArguments.contains("(ar)")
+            let knob = { (row: CGRect) in
+                CGRect(x: isRightToLeft ? row.maxX - 78 : row.minX + 16, y: row.maxY - 39, width: 62, height: 32)
+            }
+            scrollAboveBottomBar(toggle, clearing: knob)
+            for _ in 0..<2 where (toggle.value as? String) != target {
+                let corner = toggle.coordinate(withNormalizedOffset: CGVector(dx: isRightToLeft ? 1 : 0, dy: 1))
+                corner.withOffset(CGVector(dx: isRightToLeft ? -47 : 47, dy: -23)).tap()
+            }
+        } else {
+            scrollAboveBottomBar(toggle)
+            for edge in [CGFloat?.none, nil, 0.92, 0.08] where (toggle.value as? String) != target {
+                if let edge {
+                    toggle.coordinate(withNormalizedOffset: CGVector(dx: edge, dy: 0.5)).tap()
+                } else {
+                    toggle.tap()
+                }
             }
         }
         let shot = saveScreenshot(named: "switch")
@@ -145,24 +161,35 @@ extension XCUIApplication {
     /// anything inside the scroll view is visible, so a tap there would land on the bar. The drag ends with a hold,
     /// so the scroll does not coast and swallow the tap that follows. Does nothing when the element is already clear.
     @MainActor
-    func scrollAboveBottomBar(_ element: XCUIElement) {
+    func scrollAboveBottomBar(_ element: XCUIElement, clearing part: (CGRect) -> CGRect = { $0 }) {
         let screen = windows.firstMatch.frame
         guard screen.height > 0 else { return }
         let bar = [
             "healthForm.saveButton", "patch.saveButton", "consent.saveButton", "formTemplates.saveButton",
             "treatmentFlow.form.saveButton",
-            "recordHistory.correction.saveButton", "incident.saveButton", "exportRecord.exportButton"
+            "recordHistory.correction.saveButton", "incident.saveButton", "exportRecord.exportButton",
+            "photoPost.shareButton"
         ].map { buttons[$0] }
             .first { $0.exists }
-        let limit = (bar?.frame.minY ?? screen.height) - screen.height * 0.06
+        // The floating tab bar covers the page too: a grid cell under it was a tap on Alerts (hi at AX5).
+        let tab = buttons["main.tab.home"]
+        let tabTop = tab.exists && tab.frame.minY > screen.height * 0.5 ? tab.frame.minY : screen.height
+        let limit = min(bar?.frame.minY ?? screen.height, tabTop) - screen.height * 0.06
+        // The drag starts above the bar (a drag that starts on it scrolls nothing), whatever the bar's height: at AX5
+        // in German the incident's bar, with its hint, rises above the middle of the screen.
+        let startY = max(0.25, min(0.55, limit / screen.height))
         for _ in 0..<16 {
-            let frame = element.frame
+            let frame = part(element.frame)
             if frame.maxY <= limit && frame.minY >= screen.height * 0.1 { return }
             let move = max(-screen.height * 0.35, min(screen.height * 0.35, frame.midY - screen.height * 0.35))
-            let fraction = move / screen.height
-            // The drag starts above the bar (a drag that starts on it scrolls nothing), whatever the bar's height.
-            let start = coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.55))
-            let end = coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.55 - fraction))
+            let fraction = min(move / screen.height, startY - 0.1)
+            // A drag that starts on a multi-line text field scrolls the field, not the sheet (the consent sheet at AX5
+            // in German), so then it starts in the margin beside the fields.
+            let centre = CGPoint(x: screen.midX, y: screen.height * startY)
+            let fields = textFields.allElementsBoundByIndex + textViews.allElementsBoundByIndex
+            let dx: CGFloat = fields.contains { $0.frame.contains(centre) } ? 0.03 : 0.5
+            let start = coordinate(withNormalizedOffset: CGVector(dx: dx, dy: startY))
+            let end = coordinate(withNormalizedOffset: CGVector(dx: dx, dy: startY - fraction))
             start.press(forDuration: 0.05, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.4)
         }
     }

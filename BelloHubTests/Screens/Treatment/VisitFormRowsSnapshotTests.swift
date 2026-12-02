@@ -8,8 +8,8 @@ import SwiftUI
 import Testing
 
 /// The rows VISIT-1 added to "Log visit" in every snapshot cell (`ComponentSnapshot`): the top card's service and plan
-/// rows with "Change", a field's label with "Needed", a dictation review card, the Saved step's next-step rows and the
-/// camera's previous-photo tag, with the longest words each language gives them.
+/// rows with "Change", a field's label with "Needed", a dictation review card and the Saved step's next-step rows, with
+/// the longest words each language gives them.
 @MainActor
 @Suite("Visit form rows snapshots")
 struct VisitFormRowsSnapshotTests {
@@ -72,14 +72,6 @@ struct VisitFormRowsSnapshotTests {
                                  identifier: "snapshot.remind", isDone: true) {}
                 }
             }
-            .sweep()
-    }
-
-    @Test("The camera's previous-photo tag fits")
-    func referenceTag() async {
-        await ComponentSnapshot("CameraReferenceTag")
-            .state("with a day") { _ in CameraReferenceTag(day: "12 nov") }
-            .state("none") { _ in CameraReferenceTag(day: nil) }
             .sweep()
     }
 }

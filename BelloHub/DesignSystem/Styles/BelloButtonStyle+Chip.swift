@@ -35,7 +35,11 @@ extension BelloButtonStyle {
                 .foregroundStyle(ink)
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, Spacing.md)
-                .frame(minHeight: controlSize >= .large ? Spacing.gloveTarget : Spacing.touchTarget)
+                // Wide as well as tall: a one-syllable answer ("रखें") was a 51 pt target in the glove-size flow.
+                .frame(
+                    minWidth: controlSize >= .large ? Spacing.gloveTarget : Spacing.touchTarget,
+                    minHeight: controlSize >= .large ? Spacing.gloveTarget : Spacing.touchTarget
+                )
                 .background(fill, in: Capsule())
                 .overlay { border }
                 .contentShape(Capsule())

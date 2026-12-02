@@ -23,8 +23,12 @@ enum SegmentedChoiceForm: Hashable {
     /// More options than this are a menu.
     static let gridLimit = 4
 
-    static func candidates(optionCount: Int, accessibilitySize: Bool) -> [SegmentedChoiceForm] {
-        var forms: [SegmentedChoiceForm] = accessibilitySize ? [] : [.segments]
+    /// `gloveSize`: the treatment flow and its camera (`.controlSize(.large)`), where every control answers in 56 pt;
+    /// the system segments stay 44 pt tall whatever the control size, so only the one row is offered there.
+    static func candidates(
+        optionCount: Int, accessibilitySize: Bool, gloveSize: Bool = false
+    ) -> [SegmentedChoiceForm] {
+        var forms: [SegmentedChoiceForm] = accessibilitySize || gloveSize ? [] : [.segments]
         if (2...gridLimit).contains(optionCount) {
             forms.append(.grid(columns: optionCount, rows: 1))
         } else {
@@ -46,12 +50,16 @@ enum SegmentedChoiceForm: Hashable {
     }
 
     /// The tries of the one row, in order: one line at each size from hers down, then the last resort (what
-    /// `ViewThatFits` shows when nothing fits): the smallest size, an option of several words on two lines
-    /// ("Fachperson im Gesundheitswesen"), a word too long shrinking a little. Each try is unique: `ViewThatFits`
-    /// stops the app on two children with one id.
-    static func rowTries(upTo size: DynamicTypeSize) -> [RowTry] {
+    /// `ViewThatFits` shows when nothing fits): an option of several words on two lines ("Fachperson im
+    /// Gesundheitswesen"), a word too long shrinking a little. With phrases to break (`hasPhrases`) it takes her own
+    /// size up to the largest standard one: two lines hold there, and below the accessibility sizes the words keep
+    /// following Dynamic Type (the smallest size held them at 14 pt whatever she chose: the audit's dynamicType finding
+    /// on the German export audience). Single words have nowhere to break, so a larger size would cut the longest
+    /// ("Informações" on a 375 pt iPhone): they all hold the smallest size. Each try is unique: `ViewThatFits` stops
+    /// the app on two children with one id.
+    static func rowTries(upTo size: DynamicTypeSize, hasPhrases: Bool) -> [RowTry] {
         textSizes(upTo: size).map { RowTry(textSize: $0, wrapsBetweenWords: false) }
-            + [RowTry(textSize: .xSmall, wrapsBetweenWords: true)]
+            + [RowTry(textSize: hasPhrases ? min(size, .xxxLarge) : .xSmall, wrapsBetweenWords: true)]
     }
 
     /// The grid's column count; nil for the other forms.

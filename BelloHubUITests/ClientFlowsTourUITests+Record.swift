@@ -62,7 +62,9 @@ extension ClientFlowsTourUITests {
 
     /// A visit with a before and an after photo registered from the record, so its Photos section has content.
     func walkRecordPhotos() {
-        let app = launchProfile()
+        // The scripted camera, as in `launchFlow`: a simulator has none, so without it "Take photo" opened the
+        // no-camera screen, which stayed over the form and took the tap meant for the notes field.
+        let app = launchProfile(extra: ["-uiCamera", "scripted"])
         guard tap(app, "clientRecord.registerButton"), wait(app, "treatmentFlow.form", timeout: 15) else {
             app.terminate()
             return
@@ -72,6 +74,9 @@ extension ClientFlowsTourUITests {
         app.typeNotes("Pele calma.")
         tap(app, "treatmentFlow.form.saveButton", scroll: false)
         if wait(app, "treatmentFlow.saved", timeout: 15) { tap(app, "treatmentFlow.saved.doneButton", scroll: false) }
+        // The record's name is in the tree under the form while it still closes; the section picker takes taps only
+        // once the form is gone.
+        _ = app.element("treatmentFlow.form").waitToVanish(timeout: 15)
         _ = app.staticTexts["clientProfile.name"].waitToExist(timeout: 10)
         shot(app, "history-with-photos")
         app.showRecordSection(1)
@@ -110,7 +115,7 @@ extension ClientFlowsTourUITests {
             ["clientRecord.menu.edit", "edit-client", "clientEdit.cancelButton"],
             ["clientRecord.menu.book", "book", "newAppointment.cancelButton"],
             ["clientRecord.menu.newPlan", "new-plan", "sessionPlan.cancelButton"],
-            ["clientRecord.menu.sendHealthForm", "send-health-form", "clientMessage.closeButton"],
+            ["clientRecord.menu.sendForm", "send-form", "formSend.closeButton"],
             ["clientRecord.menu.incident", "incident", "incident.cancelButton"],
             ["clientRecord.menu.export", "export-record", "exportRecord.cancelButton"]
         ]

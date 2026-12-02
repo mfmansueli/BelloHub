@@ -39,7 +39,7 @@ enum CheckinKeeping {
         )
     }
 
-    /// The client's photo as a photo of the visit: private to her, like every photo until a consent says otherwise.
+    /// The client's photo as a photo of the visit: private to her, like every photo until she chooses otherwise.
     static func photo(id: UUID, clientID: UUID, recordID: UUID?, takenAt: Date) -> Photo {
         Photo(id: id, clientID: clientID, recordID: recordID, takenAt: takenAt, kind: .progress,
               visibility: .professionalOnly)

@@ -16,13 +16,16 @@ struct TreatmentTools {
     var photoProcessing: any PhotoProcessing = ImageIOPhotoProcessing()
 
     static func make(options: LaunchOptions = .current) -> TreatmentTools {
+        CameraTipSetup.configure(options: options)
         #if DEBUG
         var tools = TreatmentTools()
         if options.uiVoice == "scripted" {
             tools.voiceCapture = ScriptedVoiceCapture()
             tools.recordStructuring = ScriptedRecordStructuring()
         }
-        if options.uiCamera == "scripted" { tools.cameraCapture = ScriptedCameraCapture() }
+        if options.uiCamera == "scripted" {
+            tools.cameraCapture = ScriptedCameraCapture(state: ScriptedCameraState(option: options.uiCameraState))
+        }
         return tools
         #else
         return TreatmentTools()

@@ -114,8 +114,11 @@ States: empty - "No visits yet" with no action (`:21-27`) ✅ (Register visit si
 |---|---|---|---|---|
 | Kind filter chips (`:51-68`) | narrow | yes | ✅ | |
 | Compare → pick two (`:71-92`, `:166-182`) | `PhotoCompareSheet` | yes | ✅ | |
-| Group header (`:105-118`) | Visit details | yes | ✅ | |
-| Photo tile (`ClientPhotosSection.swift:130-161`, tap `:170-173`) | photo viewer (`Records/PhotoViewer/`), paging through the photos shown | yes | 🔧 cf18835d | Full screen with swipe and zoom, who can see it and Share with a consent, for photos with or without a visit (CLI-09) |
+| Visit card header (`ClientPhotoVisitCard.swift`) | Visit details | yes | ✅ | |
+| Create post under a visit's before and after (PHOTOS-1) | `PhotoPostView` | yes | ✅ | D143j; not while comparing |
+| Create progress post under a treatment's sessions (`ClientPhotoSessionsCard.swift`) | `PhotoPostView` | yes | ✅ | up to four photos, one per session (`PhotoSessionRules`) |
+| Long press on a photo: Type | changes its kind in place | yes | ✅ | D143d; VoiceOver actions too; locked visits too |
+| Photo tile (`ClientPhotosSection.swift:130-161`, tap `:170-173`) | photo viewer (`Records/PhotoViewer/`), paging through the photos shown | yes | 🔧 cf18835d | Full screen with swipe and zoom, who can see it, the permission box and Share for any photo (D143m), for photos with or without a visit (CLI-09) |
 States: empty - "No photos yet" (`:29-32`) ✅ · none of a kind - one line ✅.
 
 #### 4.1c Info section  (`Clients/Profile/Info/ClientInfoSection.swift`)
@@ -254,7 +257,9 @@ Taps from Home / appointment / client: 3 / 2 / 1
 | Header "Set visit day" (`VisitDetailHeader.swift`, menu `:189-191`) | Visit day sheet | yes | ✅ | |
 | Add photo (`VisitPhotosCard.swift:35-39`) | the whole visit form (`openFlow`) | yes | 🟡 | Opens the full form for one photo |
 | Compare before and after (`:40-46`) | compare sheet | yes | ✅ | |
-| Photo tile (`VisitPhotosCard.swift:59-64`) | photo viewer | yes | 🔧 cf18835d | Full-size viewer with zoom, who can see it and Share with a consent, also on a locked visit (CLI-09) |
+| Create post (only with a before and an after) | `PhotoPostView` | yes | ✅ | D143j |
+| Long press on a photo: Type | changes its kind | yes | ✅ | D143d |
+| Photo tile (`VisitPhotosCard.swift:59-64`) | photo viewer | yes | 🔧 cf18835d | Full-size viewer with zoom, who can see it, the permission box and Share for any photo (D143m), also on a locked visit (CLI-09) |
 | Fields card (`VisitFieldsCard.swift`) | read | yes | ✅ | |
 | "After the visit": reaction rows (`VisitLinksCard.swift`) | Incident detail sheet | yes | 🔧 VISIT-2 | one list card as in the prototype (D140f); opens the note read only, with its follow-up switch, Message and Book a check visit (CLI-14, d7eba0d) |
 | "+ Log a reaction" (the card's add row, was a secondary button and "No reaction logged") | 4.9 tied to this visit | yes | 🔧 VISIT-2 | `AddRowLabel`, like every list's add row |
@@ -341,7 +346,7 @@ Wave 1 already fixed, not repeated below: allergies kept and shown everywhere (C
 | CLI-06 | Clients | Export of one client (the answer to a data request) leaves out health forms, patch tests and preferences (`Records/Export/RecordExportContent.swift`). Decide what a copy request must contain (CH-09) | P1 | stale: 🔧 b509ce8f (D62-3: the export holds every health form with its answers, the patch tests and her preferences) | clients.md |
 | CLI-07 | Clients | Plain-text shortcuts on the record and list: the "Not back in 2+ months" strip (`Clients/Cards/WinBackStrip.swift:8-10`, while `AgendaRoute.winBack` is registered), the session plan card (`SessionPlanCard.swift:8-10`; tappable since 15bdb651, w4-plans, it opens the plan), the hero chips (no-shows → `noShowHistory`), the Info "Next" tile (`ClientInfoSection.swift:58-79`), habits (CH-11) | P2 | 🔧 f3ac4c15 (Not back strip opens Win back; session plan cards (w4-plans, `ClientPlansSection`), no-show chip and habits row, Info Next tile open their screens; Online booking stopped / Archived chips open Edit) | clients.md |
 | CLI-08 | Clients | Health form row on Documents not tappable (`ClientDocumentsSection.swift:119-138`); Health (4.5) only reachable through Documents → Manage; the Alerts form card names no client although the import has the id (CH-03) | P2 | 🔧 841d513a (form row opens Health on that form's answers, a menu picks among several); Alerts form card names the client: b509ce8f | clients.md |
-| CLI-09 | Clients | No photo viewer: photo tiles open the visit or nothing (`ClientPhotosSection.swift:166-169`, `VisitPhotosCard`); `PhotoDetailSheet` only exists inside `RecordRoute.history`, which no screen builds (CH-05) | P2 | 🔧 cf18835d (photo viewer: full screen, swipe, zoom, who can see it, Share with a consent, never the camera roll) | clients.md |
+| CLI-09 | Clients | No photo viewer: photo tiles open the visit or nothing (`ClientPhotosSection.swift:166-169`, `VisitPhotosCard`); `PhotoDetailSheet` only exists inside `RecordRoute.history`, which no screen builds (CH-05) | P2 | 🔧 cf18835d (photo viewer: full screen, swipe, zoom, who can see it, Share for any photo since D143m, never the camera roll) | clients.md |
 | CLI-10 | Clients | Data request card in Alerts has no button to the matched client's Export or Delete: she searches by hand (`MailboxAlertCards.swift:107-115`, CH-04) | P2 | 🔧 b509ce8 (flow-mailbox: the data request card names the matched client and leads to their Export or Delete) | clients.md |
 | CLI-11 | Clients | Archive is a silent no-op when another field of the form is invalid (`Clients/Form/ClientFormViewModel.swift:213-214`, CH-17) | P2 | 🔧 0b3c3a16 | clients.md |
 | CLI-12 | Clients | "Delete her data" does not say she still has upcoming appointments, nor what happens to them (CH-10) | P2 | partly 🔧 700eb84f (names how many are still to come and the next; they are deleted with her data without telling her, so cancel them first to let her know); left: the server deletes her clients' future online bookings with no e-mail to the client (wave 5 SV-04, journeys J4 step 6) | clients.md |

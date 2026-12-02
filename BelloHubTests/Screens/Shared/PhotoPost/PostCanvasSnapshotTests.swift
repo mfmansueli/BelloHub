@@ -1,0 +1,71 @@
+//
+//  PostCanvasSnapshotTests.swift
+//  BelloHubTests
+//
+
+@testable import BelloHub
+import SwiftUI
+import Testing
+
+/// Every template and format of the published picture, with the longest names: the longest words, right to left, and
+/// the two first markets in the everyday run, every localization in the full sweep. The picture never follows the theme
+/// or the text size, which the cells (light and dark, default and AX3) hold it to.
+@MainActor
+@Suite("Post canvas snapshots")
+struct PostCanvasSnapshotTests {
+    private static let localizations: [AppLocalization] =
+        ProcessInfo.processInfo.environment["BELLO_SNAPSHOT_SWEEP"] == "full"
+            ? SnapshotSweep.localizations : [.de, .ar, .en, .ptBR]
+    private static let cells: [SnapshotConfiguration] = localizations.flatMap { localization in
+        [DynamicTypeSize.large, .accessibility3].flatMap { size in
+            [SnapshotConfiguration.Theme.light, .dark].map { theme in
+                SnapshotConfiguration(
+                    localization: localization, theme: theme, typeSize: size, screenWidth: PostFormat.feed.size.width
+                )
+            }
+        }
+    }
+
+    private static let names: [AppLocalization: String] = [
+        .ptBR: "Micropigmentação de sobrancelhas fio a fio", .de: "Wimpernverlängerungsauffüllbehandlung",
+        .ar: "تنظيف عميق للبشرة مع قناع مرطب", .hi: "गहरी चेहरे की सफ़ाई और मॉइस्चराइज़िंग मास्क"
+    ]
+
+    @Test("Nothing is cut, split or overlapped in any template and format", arguments: PostFormat.allCases)
+    func sweep(format: PostFormat) async throws {
+        let image = try PostFixtures.image()
+        var component = ComponentSnapshot("PostCanvas-\(format.rawValue)")
+        for template in PostTemplate.allCases {
+            for page in 0..<PostLayout.pageCount(template) {
+                component = component.state("\(template.rawValue) \(page + 1)", inset: 0) { context in
+                    Self.post(template, format: format, page: page, image: image, context: context)
+                }
+            }
+        }
+        await component.sweep(Self.cells)
+    }
+
+    private static func post(
+        _ template: PostTemplate, format: PostFormat, page index: Int, image: CGImage, context: SnapshotContext
+    ) -> some View {
+        let labels: [PostLabel] = template == .progress
+            ? (1...4).map { .session($0) } : [.kind(.before), .kind(.after)]
+        let page = PostPage(
+            template: template,
+            layout: PostLayout.make(
+                template, format: format, photoCount: labels.count, page: index,
+                isRightToLeft: context.localization.isRightToLeft
+            ),
+            title: names[context.localization] ?? "Dermaplaning and deep cleansing facial",
+            subtitle: template == .progress ? context.string(template.title) : nil,
+            name: "Studio Marina Albuquerque de Vasconcelos", showsMark: true,
+            pictures: labels.map {
+                PostPage.Picture(photoID: UUID(), image: image, label: $0.text(in: context.locale))
+            },
+            number: index + 1, count: PostLayout.pageCount(template), locale: context.locale
+        )
+        // At its real size: the check measures a scaled text as if it were not scaled.
+        return PostCanvasView(page: page)
+            .environment(\.layoutDirection, .leftToRight)
+    }
+}

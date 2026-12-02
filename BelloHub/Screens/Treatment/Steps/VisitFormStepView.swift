@@ -227,10 +227,8 @@ struct VisitFormStepView: View {
                     Text(viewModel.isFinalized ? "visitForm.saveChanges" : "visitForm.finalizeShort")
                 }
                 .buttonStyle(.belloPrimary)
-                // The spinner is for her own finalize; while a draft autosaves the button only waits, so a tap never
-                // races that save.
-                .buttonLoading(viewModel.isSaving && viewModel.autosave != .saving)
-                .disabled(viewModel.isSaving && viewModel.autosave == .saving)
+                // The spinner is for her own finalize; a tap while a draft or a photo still saves waits for that save.
+                .buttonLoading(viewModel.isFinalizing)
                 .accessibilityIdentifier("treatmentFlow.form.saveButton")
             }
         }

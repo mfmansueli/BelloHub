@@ -301,18 +301,21 @@ Copy issues: brand written "Bello" in camera texts ("Bello needs the camera", "S
 ### 5.4 Review (dictation)  (Treatment/Steps/ReviewStepView.swift)
 "Check what I understood": one card of rows, each with Use (chosen to start) / Don't use, the footnote "Organized on this iPhone…", and "Add to record", which puts what she uses into the form as a draft (D129d). 🔧 VISIT-1 (was Keep / Edit / Drop with a Keep all button and the save off until every card was decided).
 
-### 5.8 Camera  (Treatment/Steps/CameraStepView.swift)
+### 5.8 Camera  (Treatment/Steps/Camera/CameraStepView.swift)
 Reached from: visit form Take photo (every Add photo of a visit opens the form first), as a full-screen cover, portrait only (D140a).
 Purpose: a framed before/after photo kept only in the app.
-Layout: the 3:4 frame between the kind switch and the controls (`Treatment/Components/CameraFrameLayout.swift`), never under a control at any size; the saved photo has the frame's crop. 🔧 VISIT-2 (was a scrolling preview under a pinned bar; at AX3 the review's "Who can see" sat behind Save). UI test `testTheCameraFrameIsNeverCoveredAtLargeText`.
-Next step shown: "Take photo", then "Save photo" / "Retake" (`CameraStepView.swift:117, 180-186`) - ✅
+Layout: the 3:4 picture at full width, never smaller at any size; small controls in its corners, the shutter under it (D143, CAM-1). UI test `CameraUITests/testThePictureNeverShrinks`.
+Next step shown: the round shutter, then "Save photo" / "Retake" - ✅
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| Before / After / Progress (segments, the menu row when a word would not fit) | the kind of this photo; the reference follows it | yes | 🔧 VISIT-1 | the prototype's switch on top; "Previous photo: Nov 2" / "No previous photo" tag on the preview |
-| Flash toggle | (`:109`) | yes | ✅ | |
-| Show previous photo + How visible | overlay of the last photo (`:130-145`) | yes | ✅ | |
+| Before / After / Progress (menu in the bar; chosen by the app) | the kind of this photo; the previous photo and the light follow it | yes | 🔧 CAM-1 | on the review it shows large with Change |
+| Flash | on or off | yes | ✅ | |
+| Show previous photo + Intensity | the last photo over the picture | yes | 🔧 CAM-1 | over the picture, always on screen |
+| Last photo of this visit | the photo viewer | yes | 🔧 CAM-1 | |
+| Gallery | the system picker, then the review | yes | 🔧 CAM-1 | |
+| 2x (iPhones with a sharp 2x) | zoom | yes | 🔧 CAM-2 | hidden while the Before's zoom is held |
 | ✕ Close | back to the form, as it was | yes | 🔧 VISIT-2 | the cover's own close (was the navigation back) |
-| Who can see this photo (segments) | visibility, consent-gated | yes | 🟡 | "needs the client's photo consent, which is not signed yet" with no way to record it |
+| Who can see this photo (menu row) | visibility, every choice always | yes | 🔧 D143m | No consent asked; starts as Only me |
 | Denied: Open Settings / Back | Settings / form (`:207-213`) | yes | 🔧 | RT-13 w5-japp1 daed268c: the permission is read again when she comes back; Open Settings saves the visit first and the text says it stays as a draft even if Bello Hub restarts |
 | No camera: message | form back | yes | ✅ | |
 States: as above. Copy issues: "Bello" brand (see 5.5).
@@ -324,6 +327,7 @@ Next step shown: "Visit logged" with "Finalized" (neutral) and "Editable until 1
 Taps from Home / appointment / client: - / - / -
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
+| Create a before and after post (a visit with both photos; first, last after a reaction) | `PhotoPostView` | yes | ✅ | PHOTOS-1, D143j |
 | Send aftercare and check-in (a visit with a booking) | 3.6 on the Aftercare reply with the service's text and the check-in link | yes | 🔧 VISIT-1 | was a card (WORK-04) |
 | Book return visit ("In 4 weeks · Dec 27") | 3.1 with the service and a rounded date | yes | 🔧 VISIT-1 | d7cbba0 (RT-02) |
 | "Mark the 16:00 appointment as completed" (D135, was "Mark as done" + "Appointment at 16:00") | completes the booking; failure: level 3 card with Try again; success: the toast, the row goes | yes | 🔧 VISIT-1 | the "Appointment marked completed." notice is gone (D125) |
@@ -334,7 +338,7 @@ States: booking completion error as a card under its row.
 Friction: none new; the one-screen close-out the audit ranked first is now the Next steps rows.
 
 ### Visit details (as reached from the flow)  (Records/Visit/)
-Mapped fully in `clients.md`; here only what the flow needs. Menu: Set visit day, Log a reaction (was Note an incident), Link to an appointment (🔧 f9afbbf), Add correction (`Records/Visit/VisitDetailContentView.swift:193-210`); Continue record / Complete information / Use as base (`:134-158`); Change history inline (`:170-190`, the record trail; 4.7 RecordHistory stays a DEBUG route). Photo tiles open the photo viewer: full screen, zoom, share with consent, who can see it (RT-06, WORK-11, 🔧 cf18835d). Incident rows open Incident detail (RT-07, WORK-03, 🔧 d7eba0d).
+Mapped fully in `clients.md`; here only what the flow needs. Menu: Set visit day, Log a reaction (was Note an incident), Link to an appointment (🔧 f9afbbf), Add correction (`Records/Visit/VisitDetailContentView.swift:193-210`); Continue record / Complete information / Use as base (`:134-158`); Change history inline (`:170-190`, the record trail; 4.7 RecordHistory stays a DEBUG route). Photo tiles open the photo viewer: full screen, zoom, share any photo with the permission box (D143m), who can see it (RT-06, WORK-11, 🔧 cf18835d). Incident rows open Incident detail (RT-07, WORK-03, 🔧 d7eba0d).
 
 ### 4.9 Log a reaction  (Records/Incident/)
 Reached from: Visit details menu and its "Log a reaction" button; client profile menu (CLI-25: one label).

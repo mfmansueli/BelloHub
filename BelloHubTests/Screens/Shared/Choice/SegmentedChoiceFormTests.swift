@@ -25,6 +25,12 @@ struct SegmentedChoiceFormTests {
         #expect(SegmentedChoiceForm.candidates(optionCount: 2, accessibilitySize: true) == [.grid(columns: 2, rows: 1)])
     }
 
+    @Test("At the glove size of the treatment flow the 44 pt segments never show: only the one row, 56 pt tall")
+    func gloveSize() {
+        #expect(SegmentedChoiceForm.candidates(optionCount: 3, accessibilitySize: false, gloveSize: true)
+            == [.grid(columns: 3, rows: 1)])
+    }
+
     @Test("More than four options keep the menu: a row of five or more reads as a form, not a switch")
     func longLists() {
         #expect(SegmentedChoiceForm.candidates(optionCount: 5, accessibilitySize: false) == [.segments, .menu])
@@ -42,12 +48,23 @@ struct SegmentedChoiceFormTests {
 
     @Test("The row's tries: one line at every size from hers down, then the two-line last resort, each unique")
     func rowTries() {
-        let tries = SegmentedChoiceForm.rowTries(upTo: .large)
+        let tries = SegmentedChoiceForm.rowTries(upTo: .large, hasPhrases: true)
         let sizes = SegmentedChoiceForm.textSizes(upTo: .large)
         #expect(tries.count == sizes.count + 1)
         #expect(Set(tries).count == tries.count, "ViewThatFits needs one id per child")
         #expect(tries.dropLast().allSatisfy { !$0.wrapsBetweenWords })
-        #expect(tries.last == .init(textSize: .xSmall, wrapsBetweenWords: true))
+        #expect(tries.last == .init(textSize: .large, wrapsBetweenWords: true))
+        // Past the standard sizes the two lines hold at the largest of them.
+        let largest = SegmentedChoiceForm.rowTries(upTo: .accessibility5, hasPhrases: true).last
+        #expect(largest == .init(textSize: .xxxLarge, wrapsBetweenWords: true))
+    }
+
+    @Test("Single words cannot break, so their last resort is the smallest size, where the longest shrinks whole")
+    func singleWordLastResort() {
+        for size in [DynamicTypeSize.large, .accessibility3] {
+            let last = SegmentedChoiceForm.rowTries(upTo: size, hasPhrases: false).last
+            #expect(last == .init(textSize: .xSmall, wrapsBetweenWords: true))
+        }
     }
 
     @Test("The grid's container names its shape for the UI tests")

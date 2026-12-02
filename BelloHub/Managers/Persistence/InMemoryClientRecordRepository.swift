@@ -44,6 +44,8 @@ actor InMemoryClientRecordRepository: ClientRecordRepository {
     var timeBlocksByID: [UUID: TimeBlock] = [:]
     var formLinkMemory = FormLinkMemory()
     let changes = VaultChangeBroadcaster()
+    /// A test of the error paths: every photo write throws (`InMemoryClientRecordRepository+Photos`).
+    var failsPhotoWrites = false
 
     init(clock: @escaping @Sendable () -> Date = { Date() }) {
         self.clock = clock
@@ -267,27 +269,6 @@ actor InMemoryClientRecordRepository: ClientRecordRepository {
 
     func openFollowUps() -> [IncidentFollowUpMark] {
         incidentsByID.values.filter(\.needsFollowUp).map(IncidentFollowUpMark.init)
-    }
-
-    func photos(for clientID: UUID) -> [Photo] {
-        photosByID.values.filter { $0.clientID == clientID }.sorted { $0.takenAt < $1.takenAt }
-    }
-
-    func save(_ photo: Photo, data: PhotoData) {
-        photosByID[photo.id] = photo
-        photoDataByID[photo.id] = data
-        changes.notify()
-    }
-
-    func photoData(id: UUID) throws -> PhotoData {
-        guard let data = photoDataByID[id] else { throw VaultRepositoryError.notFound }
-        return data
-    }
-
-    func deletePhoto(id: UUID) {
-        photosByID[id] = nil
-        photoDataByID[id] = nil
-        changes.notify()
     }
 }
 

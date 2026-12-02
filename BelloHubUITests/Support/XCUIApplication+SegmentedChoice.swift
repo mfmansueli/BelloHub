@@ -48,7 +48,19 @@ extension XCUIApplication {
         case let .grid(columns, rows):
             // The grid is one adjustable element for VoiceOver, so its cells are not elements: tap where the cell is.
             let grid = descendants(matching: .any).matching(identifier: identifier).firstMatch
-            XCTAssertTrue(grid.waitToBeHittable(timeout: 5), "\(identifier): no grid", file: file, line: line)
+            // At the largest sizes the fields above push the grid below the fold or under a sheet's Save bar.
+            dismissKeyboard()
+            scrollAboveBottomBar(grid)
+            // At AX5 the drags above can leave a grid far down a long sheet still below the fold.
+            // The adjustable grid can read as not hittable at AX5 while fully on screen; the tap lands on the cell's
+            // point either way, and the caller proves the choice took (the saved patch test or incident).
+            var onScreen: Bool { grid.exists && windows.firstMatch.frame.contains(grid.frame) }
+            if !onScreen { scrollUntilHittable(grid) }
+            XCTAssertTrue(
+                grid.waitToBeHittable(timeout: 5) || onScreen,
+                "\(identifier): no grid (\(grid.exists ? "\(grid.frame)" : "missing") in \(windows.firstMatch.frame))",
+                file: file, line: line
+            )
             let row = index / max(columns, 1)
             var column = index % max(columns, 1)
             if launchArguments.contains("(ar)") { column = columns - 1 - column }

@@ -1,0 +1,540 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Ag-0-Resumo.dc.html": {
+      "h": 1000,
+      "page": "agenda",
+      "title": "O que muda (leia primeiro)",
+      "w": 390,
+      "x": 0,
+      "y": 0
+    },
+    "Ag-Atual-Dia.dc.html": {
+      "h": 844,
+      "page": "agenda",
+      "title": "Hoje: dia com clientes",
+      "w": 390,
+      "x": 470,
+      "y": 0
+    },
+    "Ag-Atual-Folga.dc.html": {
+      "h": 844,
+      "page": "agenda",
+      "title": "Hoje: dia de folga",
+      "w": 390,
+      "x": 940,
+      "y": 0
+    },
+    "Ag-P1-Dia.dc.html": {
+      "h": 844,
+      "page": "agenda",
+      "title": "Proposta: dia com clientes",
+      "w": 390,
+      "x": 470,
+      "y": 1180
+    },
+    "Ag-P2-Livre.dc.html": {
+      "h": 844,
+      "page": "agenda",
+      "title": "Proposta: dia sem clientes",
+      "w": 390,
+      "x": 940,
+      "y": 1180
+    },
+    "Ag-P3-Folga.dc.html": {
+      "h": 844,
+      "page": "agenda",
+      "title": "Proposta: dia de folga",
+      "w": 390,
+      "x": 1410,
+      "y": 1180
+    },
+    "Ag-P4-Movimento.dc.html": {
+      "h": 844,
+      "page": "agenda",
+      "title": "Proposta: arrastar para trocar de dia",
+      "w": 390,
+      "x": 1880,
+      "y": 1180
+    },
+    "Ag-P5-Claro.dc.html": {
+      "h": 844,
+      "page": "agenda",
+      "title": "Proposta no modo claro",
+      "w": 390,
+      "x": 2350,
+      "y": 1180
+    },
+    "Cv-0-Resumo.dc.html": {
+      "h": 760,
+      "page": "clientes",
+      "title": "O que muda (leia primeiro)",
+      "w": 390,
+      "x": 0,
+      "y": 0
+    },
+    "Cv-A.dc.html": {
+      "h": 844,
+      "page": "clientes",
+      "title": "Proposta A: mesma tela, arrumada",
+      "w": 390,
+      "x": 940,
+      "y": 0
+    },
+    "Cv-B-Claro.dc.html": {
+      "h": 844,
+      "page": "clientes",
+      "title": "Proposta B no modo claro",
+      "w": 390,
+      "x": 2335,
+      "y": 0
+    },
+    "Cv-B-SE.dc.html": {
+      "h": 667,
+      "page": "clientes",
+      "title": "Proposta B no iPhone SE",
+      "w": 375,
+      "x": 1880,
+      "y": 0
+    },
+    "Cv-B.dc.html": {
+      "h": 844,
+      "page": "clientes",
+      "title": "Proposta B: três caminhos (recomendada)",
+      "w": 390,
+      "x": 1410,
+      "y": 0
+    },
+    "Cv-Hoje.dc.html": {
+      "h": 844,
+      "page": "clientes",
+      "title": "Hoje: lista vazia",
+      "w": 390,
+      "x": 470,
+      "y": 0
+    },
+    "Main.dc.html": {
+      "h": 844,
+      "title": "Proposta A (recomendada)",
+      "w": 390,
+      "x": 470,
+      "y": 0
+    },
+    "Onb-Domicilio.dc.html": {
+      "h": 844,
+      "title": "Nova etapa: na casa da cliente",
+      "w": 390,
+      "x": 470,
+      "y": 1264
+    },
+    "Onb-Onde.dc.html": {
+      "h": 844,
+      "title": "Nova etapa: no meu espaço",
+      "w": 390,
+      "x": 0,
+      "y": 1264
+    },
+    "Onb-Pronto.dc.html": {
+      "h": 844,
+      "title": "Última etapa: página quase no ar",
+      "w": 390,
+      "x": 940,
+      "y": 1264
+    },
+    "V2-0-Entrada-A.dc.html": {
+      "h": 844,
+      "page": "v2",
+      "title": "Entrada: título A",
+      "w": 390,
+      "x": 470,
+      "y": 0
+    },
+    "V2-0-Entrada-C-SE.dc.html": {
+      "h": 667,
+      "page": "v2",
+      "title": "Entrada C no iPhone SE (sem o cartão)",
+      "w": 375,
+      "x": 1865,
+      "y": 0
+    },
+    "V2-0-Entrada-C.dc.html": {
+      "h": 844,
+      "page": "v2",
+      "title": "Entrada: título C (escolhido) · 4 linhas",
+      "w": 390,
+      "x": 940,
+      "y": 0
+    },
+    "V2-0-Entrada-SE.dc.html": {
+      "h": 667,
+      "page": "v2",
+      "title": "Entrada B no iPhone SE",
+      "w": 375,
+      "x": 1410,
+      "y": 0
+    },
+    "V2-0-Entrada.dc.html": {
+      "h": 844,
+      "page": "v2",
+      "title": "Entrada: título B (recomendado)",
+      "w": 390,
+      "x": 0,
+      "y": 0
+    },
+    "V2-1-Sobre.dc.html": {
+      "h": 844,
+      "page": "v2",
+      "title": "1 · Sobre você",
+      "w": 390,
+      "x": 0,
+      "y": 1264
+    },
+    "V2-2-Onde-Espaco.dc.html": {
+      "h": 844,
+      "page": "v2",
+      "title": "2 · Onde você atende: no meu espaço",
+      "w": 390,
+      "x": 470,
+      "y": 1264
+    },
+    "V2-2b-Onde-Domicilio.dc.html": {
+      "h": 844,
+      "page": "v2",
+      "title": "2 · Onde você atende: em domicílio",
+      "w": 390,
+      "x": 940,
+      "y": 1264
+    },
+    "V2-3-Profissao.dc.html": {
+      "h": 844,
+      "page": "v2",
+      "title": "3 · O que você faz",
+      "w": 390,
+      "x": 1410,
+      "y": 1264
+    },
+    "V2-4-Servicos.dc.html": {
+      "h": 844,
+      "page": "v2",
+      "title": "4 · Seu primeiro serviço",
+      "w": 390,
+      "x": 1880,
+      "y": 1264
+    },
+    "V2-5-Pronto.dc.html": {
+      "h": 844,
+      "page": "v2",
+      "title": "Pronto: página quase no ar",
+      "w": 390,
+      "x": 2350,
+      "y": 1264
+    },
+    "V2-App-Onde.dc.html": {
+      "h": 844,
+      "page": "v2",
+      "title": "Mais › Onde você atende",
+      "w": 390,
+      "x": 470,
+      "y": 2528
+    },
+    "V2-App-Pagina.dc.html": {
+      "h": 844,
+      "page": "v2",
+      "title": "Mais › Página de agendamento",
+      "w": 390,
+      "x": 0,
+      "y": 2528
+    },
+    "V2-App-Profissao.dc.html": {
+      "h": 844,
+      "page": "v2",
+      "title": "Conta › Profissão (agora editável)",
+      "w": 390,
+      "x": 940,
+      "y": 2528
+    },
+    "V2-Web-Cliente.dc.html": {
+      "h": 844,
+      "page": "v2",
+      "title": "Página da cliente (web)",
+      "w": 390,
+      "x": 1410,
+      "y": 2528
+    },
+    "Welcome-A-Claro.dc.html": {
+      "h": 844,
+      "title": "Proposta A no modo claro",
+      "w": 390,
+      "x": 1865,
+      "y": 0
+    },
+    "Welcome-A-SE.dc.html": {
+      "h": 667,
+      "title": "Proposta A no iPhone SE",
+      "w": 375,
+      "x": 1410,
+      "y": 0
+    },
+    "Welcome-B.dc.html": {
+      "h": 844,
+      "title": "Proposta B: com prévia da ficha",
+      "w": 390,
+      "x": 940,
+      "y": 0
+    },
+    "Welcome-Hoje.dc.html": {
+      "h": 844,
+      "title": "Hoje: precisa rolar",
+      "w": 390,
+      "x": 0,
+      "y": 0
+    },
+    "Pl-0-Resumo.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 940,
+      "title": "O que muda (leia primeiro)",
+      "page": "plano"
+    },
+    "Pl-Hoje.dc.html": {
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 1328,
+      "title": "Hoje: precisa rolar",
+      "page": "plano"
+    },
+    "Pl-Proposta.dc.html": {
+      "x": 940,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Proposta: tudo numa tela",
+      "page": "plano"
+    },
+    "Pl-SE.dc.html": {
+      "x": 1410,
+      "y": 0,
+      "w": 375,
+      "h": 667,
+      "title": "Proposta no iPhone SE",
+      "page": "plano"
+    },
+    "Pl-Claro.dc.html": {
+      "x": 1865,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Proposta no modo claro",
+      "page": "plano"
+    },
+    "Pl-Paywall.dc.html": {
+      "x": 2335,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Ao tentar o 11º cadastro",
+      "page": "plano"
+    },
+    "P2-0-Resumo.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 840,
+      "title": "O que mudou (leia primeiro)",
+      "page": "plano2"
+    },
+    "P2-Estados.dc.html": {
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 1290,
+      "title": "O contador nos 3 momentos (A e B)",
+      "page": "plano2"
+    },
+    "P2-A-Zero.dc.html": {
+      "x": 940,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "A: nenhum cadastro usado (conta nova)",
+      "page": "plano2"
+    },
+    "P2-A-Alguns.dc.html": {
+      "x": 1410,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "A: 4 usados, Mensal escolhido",
+      "page": "plano2"
+    },
+    "P2-A-Todos.dc.html": {
+      "x": 1880,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "A: os 10 usados",
+      "page": "plano2"
+    },
+    "P2-B-Alguns.dc.html": {
+      "x": 2350,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "B: número e barra (4 usados)",
+      "page": "plano2"
+    },
+    "P2-A-SE.dc.html": {
+      "x": 2820,
+      "y": 0,
+      "w": 375,
+      "h": 667,
+      "title": "A no iPhone SE (sem a linha “Bello Hub Pro”)",
+      "page": "plano2"
+    },
+    "P2-A-Claro.dc.html": {
+      "x": 3275,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "A no modo claro",
+      "page": "plano2"
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-11-28T14:22:39Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "page": "plano2",
+    "view": "canvas"
+  },
+  "notes": {
+    "t1": {
+      "kind": "title1",
+      "maxW": 2255,
+      "text": "Tela de boas-vindas",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "t2": {
+      "kind": "title1",
+      "maxW": 1330,
+      "text": "Cadastro: página de agendamento já pronta",
+      "w": 240,
+      "x": 0,
+      "y": 964
+    },
+    "v2a": {
+      "kind": "title1",
+      "maxW": 2240,
+      "page": "v2",
+      "text": "Entrada",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "v2b": {
+      "kind": "title1",
+      "maxW": 2740,
+      "page": "v2",
+      "text": "Cadastro, passo a passo",
+      "w": 240,
+      "x": 0,
+      "y": 964
+    },
+    "v2c": {
+      "kind": "title1",
+      "maxW": 1800,
+      "page": "v2",
+      "text": "Depois: dentro do app e na página da cliente",
+      "w": 240,
+      "x": 0,
+      "y": 2228
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Welcome-Hoje.dc.html",
+    "Welcome-B.dc.html",
+    "Welcome-A-SE.dc.html",
+    "Welcome-A-Claro.dc.html",
+    "Onb-Onde.dc.html",
+    "Onb-Domicilio.dc.html",
+    "Onb-Pronto.dc.html",
+    "V2-0-Entrada.dc.html",
+    "V2-0-Entrada-A.dc.html",
+    "V2-0-Entrada-C.dc.html",
+    "V2-0-Entrada-SE.dc.html",
+    "V2-1-Sobre.dc.html",
+    "V2-2-Onde-Espaco.dc.html",
+    "V2-2b-Onde-Domicilio.dc.html",
+    "V2-3-Profissao.dc.html",
+    "V2-4-Servicos.dc.html",
+    "V2-5-Pronto.dc.html",
+    "V2-App-Pagina.dc.html",
+    "V2-App-Onde.dc.html",
+    "V2-App-Profissao.dc.html",
+    "V2-Web-Cliente.dc.html",
+    "V2-0-Entrada-C-SE.dc.html",
+    "Ag-0-Resumo.dc.html",
+    "Ag-Atual-Dia.dc.html",
+    "Ag-Atual-Folga.dc.html",
+    "Ag-P1-Dia.dc.html",
+    "Ag-P2-Livre.dc.html",
+    "Ag-P3-Folga.dc.html",
+    "Ag-P4-Movimento.dc.html",
+    "Ag-P5-Claro.dc.html",
+    "Cv-0-Resumo.dc.html",
+    "Cv-Hoje.dc.html",
+    "Cv-A.dc.html",
+    "Cv-B.dc.html",
+    "Cv-B-SE.dc.html",
+    "Cv-B-Claro.dc.html",
+    "Pl-0-Resumo.dc.html",
+    "Pl-Hoje.dc.html",
+    "Pl-Proposta.dc.html",
+    "Pl-SE.dc.html",
+    "Pl-Claro.dc.html",
+    "Pl-Paywall.dc.html",
+    "P2-0-Resumo.dc.html",
+    "P2-Estados.dc.html",
+    "P2-A-Zero.dc.html",
+    "P2-A-Alguns.dc.html",
+    "P2-A-Todos.dc.html",
+    "P2-B-Alguns.dc.html",
+    "P2-A-SE.dc.html",
+    "P2-A-Claro.dc.html"
+  ],
+  "pages": [
+    {
+      "id": "v1",
+      "name": "1ª proposta"
+    },
+    {
+      "id": "v2",
+      "name": "Refinada"
+    },
+    {
+      "id": "agenda",
+      "name": "Agenda"
+    },
+    {
+      "id": "clientes",
+      "name": "Clientes vazio"
+    },
+    {
+      "id": "plano",
+      "name": "Seu plano"
+    },
+    {
+      "id": "plano2",
+      "name": "Seu plano (refino)"
+    }
+  ],
+  "title": "Bello Hub: boas-vindas e cadastro"
+}

@@ -113,6 +113,7 @@ struct BookingSettingsContentView: View {
                 Button("publish.stop.confirm", role: .destructive) { pagePublish.stop() }
                     .accessibilityIdentifier("bookingSettings.stopConfirmButton")
                 Button("common.cancel", role: .cancel) {}
+                    .accessibilityIdentifier("bookingSettings.stopCancelButton")
             } message: {
                 Text("publish.stop.confirmMessage")
             }

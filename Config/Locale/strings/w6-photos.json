@@ -1,0 +1,153 @@
+{
+ "languages": [
+  "en",
+  "pt-BR",
+  "pt-PT",
+  "es-MX",
+  "es",
+  "it",
+  "fr",
+  "de",
+  "tr",
+  "id",
+  "hi",
+  "ar"
+ ],
+ "strings": [
+  [
+   "recordPhotos.createPost",
+   "Client record Photos and visit details: button under a visit's before and after photos. Opens the post editor, which makes a picture for social networks. Verb first, one line, about 22 characters.",
+   "Create post",
+   "Criar post",
+   "Criar publicação",
+   "Crear publicación",
+   "Crear publicación",
+   "Crea post",
+   "Créer une publication",
+   "Beitrag erstellen",
+   "Gönderi oluştur",
+   "Buat postingan",
+   "पोस्ट बनाएँ",
+   "إنشاء منشور"
+  ],
+  [
+   "recordPhotos.createPost.sessions",
+   "Client record Photos: button under the row of up to four photos of one treatment in sessions, oldest first. Opens the post editor with them. 'Progress' is the photo kind's word (treatmentFlow.photos.progress). Wraps at large text sizes; no very long compound word.",
+   "Create progress post",
+   "Criar post da evolução",
+   "Criar publicação da evolução",
+   "Crear publicación del progreso",
+   "Crear publicación del progreso",
+   "Crea post dei progressi",
+   "Créer une publication sur l’évolution",
+   "Beitrag zum Fortschritt erstellen",
+   "İlerleme gönderisi oluştur",
+   "Buat postingan perkembangan",
+   "प्रगति की पोस्ट बनाएँ",
+   "إنشاء منشور التقدّم"
+  ],
+  [
+   "recordPhotos.sessions",
+   "Client record Photos: under a treatment's name, how many of its sessions she recorded (2 or more), before ' · ' and the months ('6 sessions · Sep – Nov'). A session is one visit of a treatment done in several. %lld the count. Lowercase where the language does so.",
+   {
+    "one": "%lld session",
+    "other": "%lld sessions"
+   },
+   {
+    "one": "%lld sessão",
+    "other": "%lld sessões"
+   },
+   {
+    "one": "%lld sessão",
+    "other": "%lld sessões"
+   },
+   {
+    "one": "%lld sesión",
+    "other": "%lld sesiones"
+   },
+   {
+    "one": "%lld sesión",
+    "other": "%lld sesiones"
+   },
+   {
+    "one": "%lld seduta",
+    "other": "%lld sedute"
+   },
+   {
+    "one": "%lld séance",
+    "other": "%lld séances"
+   },
+   {
+    "one": "%lld Sitzung",
+    "other": "%lld Sitzungen"
+   },
+   {
+    "one": "%lld seans",
+    "other": "%lld seans"
+   },
+   {
+    "*": "%lld sesi"
+   },
+   {
+    "one": "%lld सेशन",
+    "other": "%lld सेशन"
+   },
+   {
+    "zero": "لا جلسات",
+    "one": "جلسة واحدة",
+    "two": "جلستان",
+    "few": "%lld جلسات",
+    "many": "%lld جلسة",
+    "other": "%lld جلسة"
+   }
+  ],
+  [
+   "recordPhotos.kind.change",
+   "VoiceOver and Switch Control action of a saved photo (client's photos, visit details, photo viewer): changes what the photo shows. %@ is the new kind (Before, After, Progress: treatmentFlow.photos.*). 'Type' as in treatmentFlow.photos.kind.",
+   "Change type to %@",
+   "Trocar o tipo para %@",
+   "Trocar o tipo para %@",
+   "Cambiar el tipo a %@",
+   "Cambiar el tipo a %@",
+   "Cambia il tipo in %@",
+   "Changer le type en %@",
+   "Art auf „%@“ ändern",
+   "Türü değiştir: %@",
+   "Ganti jenis ke %@",
+   "प्रकार बदलें: %@",
+   "تغيير النوع إلى %@"
+  ],
+  [
+   "visitForm.next.createPost",
+   "Saved visit, Next steps: row title while the visit has a before and an after photo. Opens the post editor. Action, no period; wraps between words at large text sizes, no very long compound word.",
+   "Create before and after post",
+   "Criar post de antes e depois",
+   "Criar publicação de antes e depois",
+   "Crear publicación de antes y después",
+   "Crear publicación de antes y después",
+   "Crea post prima e dopo",
+   "Créer une publication avant et après",
+   "Beitrag mit Vorher und Nachher erstellen",
+   "Öncesi ve sonrası gönderisi oluştur",
+   "Buat postingan sebelum dan sesudah",
+   "पहले और बाद की पोस्ट बनाएँ",
+   "إنشاء منشور قبل وبعد"
+  ],
+  [
+   "visitForm.next.createPost.detail",
+   "Saved visit, Next steps: line under that row (visitForm.next.createPost): what the post is for, not that it is already made. Brand names stay in Latin. No period.",
+   "For Instagram and WhatsApp",
+   "Para Instagram e WhatsApp",
+   "Para o Instagram e o WhatsApp",
+   "Para Instagram y WhatsApp",
+   "Para Instagram y WhatsApp",
+   "Per Instagram e WhatsApp",
+   "Pour Instagram et WhatsApp",
+   "Für Instagram und WhatsApp",
+   "Instagram ve WhatsApp için",
+   "Untuk Instagram dan WhatsApp",
+   "Instagram और WhatsApp के लिए",
+   "للنشر على Instagram وWhatsApp"
+  ]
+ ]
+}

@@ -245,7 +245,7 @@ Icons grow with the text: `.iconFont(_:weight:)` instead of `.font(.system(size:
 or column around one (`IconMetrics`: the text style closest to the icon's size, up to AX3; above AX3 the words keep
 growing and the glyph stops, so it still fits a 44 pt button). The SwiftLint rules `loose_font_size` (Screens,
 Components, Styles) and `loose_custom_font` (Screens) keep fixed sizes and loose fonts out. An icon-only control whose
-glyph stops at AX3 adds `.accessibilityShowsLargeContentViewer()` (the sheet close button and the camera's flash do);
+glyph stops at AX3 adds `.accessibilityShowsLargeContentViewer()` (the sheet close button and the camera's controls do);
 `InsightTile`, whose numeral stops at AX2, shows the whole tile in the Large Content Viewer. An icon that sits in a line
 of text inside one accessibility element (the plus of `AddRowLabel`, the icon of `FooterNote`, a timeline row's icon)
 takes the text's `Typography` font instead and grows with the words at every size (w5-axf2; a row of words is never
@@ -287,7 +287,7 @@ One motion layer (D20), in `DesignSystem/Motion/` and `Tokens/Motion.swift`; no 
     shows the drawn check at once. The brief `.confirmationSeal` is gone (TS-06): its moments are toasts or
     announcements now (docs/plans/toasts.md 1.16).
   - **Camera:** `.captureFlash` (20 % white, 0.12 s, medium impact; none with Reduce Motion), the framing reference and
-    its controls fade with their switch (`ease(0.28)`), the before/after handle settles on an end or the middle.
+    its slider fade with their button (`ease(0.28)`), the before/after handle settles on an end or the middle.
   - **Toasts (`ToastMotion`, pure, tested; w5-toast1):** the pill drops 8 pt as it fades in (`ease(0.28)`) and leaves
     with a 0.2 s fade, so a new toast taking its place never crosses it. The disc grows from 50 % (`soft` overshoot for
     done and sent) after 0.05 s; then the check draws (0.3 s from 0.2 s), the plane slides 6 pt in the reading
@@ -311,6 +311,7 @@ Generic, no business rules, in `DesignSystem/Components/` (and `Styles/`, `Backg
 | `Avatar` + `Initials` | Gradient pair by id hash, initials in locale casing (Turkish `İ`), decorative. Shows `photo` instead of the initials when there is one; screens pass it through `PhotoAvatar` (`Screens/Shared/Avatar/`, PHOTO-1), never by hand |
 | `StatusChip` | 26 pt capsule, dot and a word; a style that is not a status (`leadsWithSymbol`: `StatusPalette.place`) shows its symbol in place of the dot, same size and capsule. Its tone follows the one table below ("Status tones", D140b) |
 | `SectionHeader` (D139a) | The one section title: `section` 20/600 `ink` (heading trait) and a `trailing` end, `.action` (a `.belloLink`, 44 pt, its identifier, optionally disabled) or `.note` (`footnote` `ink2`, an optional icon: "3 records", "🔒 Only you", a date); the title and its end share the line only while both fit whole, otherwise the end goes under the title (`LabelValueLayout`, ROW-1). `placement` `.page` (30 pt above, 12 below) or `.inline` (spaced by its stack, a card or a native list's section header). Every section title of every screen is this view (rule 11) |
+| `PhotoKindBadge` (D143) | What a photo shows (Before, After, Progress) over its top leading corner: `caption` white on the photo scrim (`FramingPalette`), a capsule, sentence case. 4.5:1 on a white photo, 7:1 with Increase Contrast (`PhotoKindBadgeTests`); the word is never cut: tiles are at least `minimumTileSide` (104 pt) wide, growing with the text. Screens use it through `RecordPhotoTile` |
 | `PhotoAddTile` (D139e) | The dashed tile that adds a photo (Take photo, Library), a photo tile's size at the default text size; its width grows with the text so a word never splits, and at the accessibility sizes it is a full-width row (icon + words) stacked under the photos. Every photo-adding place uses it (today the visit form). |
 | `LabeledValueRow` (D139a) | One fact of a card: label `body` `ink2` and value `body` `ink` (the prototype's `.kv`), at least 44 pt, 16 pt in from the card's edges (`.cardRow`) or none (`.inset`), 8 pt above and below; side by side only while both fit whole, otherwise the value under the label (`LabelValueLayout`). One element for VoiceOver. Details, Habits, health answers, import figures, Language and Region and every other label · value pair (rule 10). `.setting` (read-only among setting rows): title `bodyStrong` `ink`, value `body` `ink` (D139f). |
 | `FieldHeader` (D139a) | The heading over a field or a group of choices: `metaStrong` `ink2`, heading trait, with `SectionHeader.Trailing` at its end (Clear, Select all) |
@@ -333,7 +334,7 @@ Generic, no business rules, in `DesignSystem/Components/` (and `Styles/`, `Backg
 | `PagedScroller` (D118) | Full-width pages that follow the finger and settle one at a time (the page asked for is put at rest again when the pages are rebuilt): the system's paging scroll view (`scrollTargetBehavior(.paging)`) over a lazy stack, `position` bound to the page in the middle, `onSettle` once a swipe comes to rest; when it first appears and comes to rest on another page than `position` (one launch in eight on the iPhone SE), it is sent there again. Mirrors in Arabic by itself; a vertical scroll inside a page never fights it. The Calendar's days and weeks and its week strip |
 | `ScreenIntro`, `SettingsSection`, `FooterNote` | The three homes of secondary text (COPY-1, see Secondary text): the one short line under a screen's or a sheet's title; a titled block (20/600 heading, an optional one-line subtitle, then the content) for screens that are stacks of chips and cards rather than lists; a quiet note with its icon under a form or a list. All three in `footnote` `ink2` |
 | `MenuRow` (`Screens/Shared/Fields`, w5-axf2; it reads `SpokenLabel`) | A native menu picker whose whole row is the button: title (`bodyStrong` `ink` by default), the chosen value (`body` `roseText`, or `bodyStrong` `ink` when `showsTitle` is off inside a `LabeledFieldRow`) and the up-down chevrons, at least 56 pt high; title and value share the line only while both fit whole, otherwise the value goes under the title, left-aligned (`LabelValueLayout`, ROW-1). Every label + menu pair uses it: a `.pickerStyle(.menu)` outside it fails the build (`check-ui-patterns.py` rule 4). The choices are the system menu with its check mark. Spoken and Voice Control name: the title, then the value as shown ("Lock after, 1 minute"). Every settings, record, import and treatment-flow menu uses it (`MenuPickerRow` too), never the system's 34 pt menu capsule (F2-09, F2-16, F2-18) |
-| `SegmentedChoiceRow` (`Screens/Shared/Choice`, D108, SEG-1 D113) | The one segmented control: the native `Picker(.segmented)` while every option's word fits whole in its segment (`SegmentFitLayout` inside a `ViewThatFits`), otherwise the same options in one row of equal cells (`SegmentGrid`, D136: always one row, as in the prototype; at the accessibility sizes, where the system segments keep 13 pt words, never the segments). The row's words follow Dynamic Type up to the largest size at which every option fits whole on one line (`SegmentedChoiceForm.textSizes(upTo:)`, tried largest first in the `ViewThatFits`) and hold that size past it, with the Large Content Viewer on a long press; when nothing fits, the smallest size on up to two lines, breaking between words, a word still too long shrinking to 75 %. Never two rows, a cut word, a sideways scroll or a menu. The shared `MenuRow` with the same binding only for more than four options (a form, not a switch). `SegmentedChoiceForm` owns that order (pure, tested). `titleStyle`: `.label` (`metaStrong` `ink2` over the segments, a heading), `.rowTitle` (`bodyStrong` `ink`, in a settings card), `.menuOnly` (no title over the segments; the menu row shows it), `.header` (a section header above names it; the menu row shows only the value). `placement`: `.page` (the menu row in its own tile card), `.listRow` (a row of a `ListCard`), `.inset` (already padded: the bare 44 pt menu row). Every form carries the control's identifier; the grid's container also `<identifier>.grid.<columns>x<rows>`, the menu's `<identifier>.menu`. A `.pickerStyle(.segmented)` outside it fails the build (`check-ui-patterns.py` rule 6) |
+| `SegmentedChoiceRow` (`Screens/Shared/Choice`, D108, SEG-1 D113) | The one segmented control: the native `Picker(.segmented)` while every option's word fits whole in its segment (`SegmentFitLayout` inside a `ViewThatFits`), otherwise the same options in one row of equal cells (`SegmentGrid`, D136: always one row, as in the prototype; at the accessibility sizes, where the system segments keep 13 pt words, never the segments). The row's words follow Dynamic Type up to the largest size at which every option fits whole on one line (`SegmentedChoiceForm.textSizes(upTo:)`, tried largest first in the `ViewThatFits`) and hold that size past it, with the Large Content Viewer on a long press; when nothing fits, her own size (at most the largest standard size, so the words keep following Dynamic Type) on up to two lines, breaking between words, a word still too long shrinking to 75 %. Never two rows, a cut word, a sideways scroll or a menu. The shared `MenuRow` with the same binding only for more than four options (a form, not a switch). `SegmentedChoiceForm` owns that order (pure, tested). `titleStyle`: `.label` (`metaStrong` `ink2` over the segments, a heading), `.rowTitle` (`bodyStrong` `ink`, in a settings card), `.menuOnly` (no title over the segments; the menu row shows it), `.header` (a section header above names it; the menu row shows only the value). `placement`: `.page` (the menu row in its own tile card), `.listRow` (a row of a `ListCard`), `.inset` (already padded: the bare 44 pt menu row). Every form carries the control's identifier; the grid's container also `<identifier>.grid.<columns>x<rows>`, the menu's `<identifier>.menu`. A `.pickerStyle(.segmented)` outside it fails the build (`check-ui-patterns.py` rule 6) |
 | `ChoiceLink` + `ChoiceRow` (`Screens/Shared/Choice`, D108) | The row of a choice made on its own screen: title (`bodyStrong` `ink`), the current choice (`body` `roseText`, or "Choose" / "None" in `ink2`) at the trailing end, the forward chevron (`ink3`; `chevron.forward` already points the reading way, so the row does not flip it); `leading` takes the client's avatar. At least 56 pt (44 pt as `isListRow` inside a native `Form`, which draws its own chevron); title and value on `LabelValueLayout` (ROW-1, D110): side by side only while both fit whole on one line, otherwise the value under the title, in any language and at any text size. One element: "Client, Maria Silva, button" |
 | `ChoiceListView` (`Screens/Shared/Choice`, D108) | The list a `ChoiceLink` pushes: inset grouped `List` on `bg`, rows on `surface`; "New …" first (`AddRowLabel`), an optional "None" row, each option with an optional line under it and the avatar for clients; the chosen ones in `bodyStrong` with a `roseText` check mark and the selected trait. System search from 8 options (`ChoiceSearch`), `ContentUnavailableView.search` when nothing matches; loading, error and empty (with the add action) from `ScreenStateView` |
 | `AddRowLabel` | The "+ New …" row that ends a list (Services, Add-ons, Products, Tags, Credentials, Record fields, Quick replies, Availability, the calendar): plus and title in `bodyStrong` `roseText`, 56 pt, the whole row answers |
@@ -349,6 +350,7 @@ Generic, no business rules, in `DesignSystem/Components/` (and `Styles/`, `Backg
 | `FlowLayout` | Wraps chips into rows and follows the reading direction (rows start on the right in Arabic; SwiftUI mirrors a custom layout by itself, so it places leading to trailing only, ROW-1); `wrapsLongChildren` lets a chip with a long label wrap instead of overflowing |
 | `OneLineFit` | One-child layout around a chip label: one line while the offered width is within 1 pt of it (reports the line rounded up to whole points), wrapped below that (LS-1) |
 | `StepProgressBar` | One 4 pt segment per step, filled in `action` up to the current one (`hairline` after it); spoken as "Step n of m" |
+| `DateFieldRow` | The native compact `DatePicker` with its name beside it while both fit on one line, above it (the picker's label hidden, read by VoiceOver once) when not; still too wide, the date holds the largest text size at which it fits (Large Content Viewer, as D136). The compact picker never wraps its date, so a long date at AX5 used to widen the whole sheet past the screen. Every compact date field of a sheet (patch test, consent, day off) |
 | `ToggleRow` | Title, optional line, the native `Toggle` tinted `sage`. `spokenTitle` and `spokenSubtitle` give what VoiceOver reads when it differs from what is shown (an argument's bidi isolates) |
 | `BelloNoteField` | Multi-line field with the same look as `BelloTextField` (S4) |
 | `.fieldBorder(focused:error:in:)` | The one input border (`DesignSystem/Styles/View+FieldBorder.swift`): every text field, note, sign-in field and field-shaped menu; focus recolors the border itself (owner, 2026-11-28) |
@@ -684,17 +686,18 @@ card. Identifiers `home.pageOffline`, `home.pageOffline.button`.
 | Client message (sheet, `AgendaSheet.clientMessage`) | `Screens/Shared/ClientMessage/` | `ClientMessageViewModel` (`ClientMessageComposer` is pure; nothing is sent by the app, D14) | `clientMessage.*` |
 | 7.11 Shared states | `Screens/Shared/States/` (`ScreenPhase`, `ScreenStateView`, `ListLoadingView`) | none | caller-defined |
 | 2.2 Clients | `Screens/Clients/ClientsTabView` (stack, `ClientsRoute`) + `ClientsView` | `ClientsViewModel` | `clients.empty`, `clients.row.<uuid>`, `clients.filter.<chip>`, `clients.addButton`, `clients.importButton` (only with clients), `clients.empty.addButton`, `clients.empty.importButton`, `clients.empty.shareLinkButton` |
-| 4.1 Client record (the center of a client) | `Clients/Profile/ClientProfileView` (`ClientProfileHero`, `ImportantNoteCard`, `ClientNewsLine`, `ClientRecordSectionPicker`, `ClientRecordActionsMenu`; sections `History/` (`RecordTimelineSection`, `RecordTimelineLine`, `RecordEventCard`, `RecordChangesCard`), `Photos/`, `Info/` (`KnowledgeSummaryCard` as "What to remember", `ClientFieldFillSheet`, plans), `Documents/` (forms and answers, consents, patch tests with the Health sheets, photos and export)); pushed from the agenda as `Screens/Shared/ClientRecord/ClientRecordScreen` | `ClientProfileViewModel` (pure: `ClientTimelineBuilder`, `RecordTimelineBuilder`, `RecordChanges`, `ClientNews`, `ClientFieldRows`, `PhotoGroup`); Documents owns a `ClientHealthViewModel` | `clientProfile.*`, `clientRecord.news`, `clientRecord.registerButton`, `clientRecord.sections`, `clientRecord.menu[.edit, .book, .newPlan, .sendForm, .incident, .export]`, `clientRecord.history`, `clientRecord.timeline.filter.<all, visits, answers, checkins>`, `clientRecord.timeline.<kind>.<id>`, `clientRecord.changes[.<key>]`, `clientRecord.visit.<id>`, `clientRecord.pending.fill.<id>`, `clientRecord.unlinked[.organize]`, `clientRecord.photos[.filter.<id>, .compare, .firstLast[.compare], .needTwo, .photo.<id>]`, `clientRecord.info`, `clientProfile.knowledge[.<list>, .field.<key>]`, `clientRecord.fillField.<save, cancel>`, `clientRecord.documents[.form.<id>, .consent.<id>, .patchTest.<id>, .sendForm, .addConsent, .recordPatchTest, .sharingCard, .export]` |
+| 4.1 Client record (the center of a client) | `Clients/Profile/ClientProfileView` (`ClientProfileHero`, `ImportantNoteCard`, `ClientNewsLine`, `ClientRecordSectionPicker`, `ClientRecordActionsMenu`; sections `History/` (`RecordTimelineSection`, `RecordTimelineLine`, `RecordEventCard`, `RecordChangesCard`), `Photos/`, `Info/` (`KnowledgeSummaryCard` as "What to remember", `ClientFieldFillSheet`, plans), `Documents/` (forms and answers, consents, patch tests with the Health sheets, photos and export)); pushed from the agenda as `Screens/Shared/ClientRecord/ClientRecordScreen` | `ClientProfileViewModel` (pure: `ClientTimelineBuilder`, `RecordTimelineBuilder`, `RecordChanges`, `ClientNews`, `ClientFieldRows`, `PhotoGroup`); Documents owns a `ClientHealthViewModel` | `clientProfile.*`, `clientRecord.news`, `clientRecord.registerButton`, `clientRecord.sections`, `clientRecord.menu[.edit, .book, .newPlan, .sendForm, .incident, .export]`, `clientRecord.history`, `clientRecord.timeline.filter.<all, visits, answers, checkins>`, `clientRecord.timeline.<kind>.<id>`, `clientRecord.changes[.<key>]`, `clientRecord.visit.<id>`, `clientRecord.pending.fill.<id>`, `clientRecord.unlinked[.organize]`, `clientRecord.photos[.filter.<id>, .compare, .firstLast[.compare], .needTwo, .photo.<id>, .visit.<id>, .openVisit.<id>, .createPost.<id>, .sessions.<id>, .session.<id>, .createPost.sessions.<id>]`, `clientRecord.info`, `clientProfile.knowledge[.<list>, .field.<key>]`, `clientRecord.fillField.<save, cancel>`, `clientRecord.documents[.form.<id>, .consent.<id>, .patchTest.<id>, .sendForm, .addConsent, .recordPatchTest, .sharingCard, .export]` |
 | Visit details (pushed, `RecordRoute.visit`; sheets: Use as base, Visit day) | `Screens/Records/Visit/` (`VisitDetailHeader`, `VisitPhotosCard`, `VisitFieldsCard`, `VisitLinksCard`, `ReuseVisitSheet`, `VisitDaySheet`) | `VisitDetailViewModel` (+ corrections, visit day; `RecordCurrentValues`, `VisitReuse`, `RecordTrailBuilder` pure) | `visitDetail.*`, `reuseVisit.*`, `visitDay.*` |
 | Organize photos (sheet, `RecordSheet.organizePhotos`) | `Screens/Records/Organize/` | `OrganizePhotosViewModel` | `organizePhotos.*` |
 | Compare photos (sheet) | `Screens/Records/Components/PhotoCompareSheet` | none | `photoCompare.*` |
+| Post editor (`fullScreenCover`, `PhotoPostView(request:)`, POST-1, D143j-l) | `Screens/Shared/PhotoPost/` (`PhotoPostPreview`, `PostTemplateStrip`, `PhotoPostBrushBar`, `PhotoPostShareBar`; the picture itself in `Canvas/`) | `PhotoPostViewModel` (pure: `PostLayout`, `PostPhotoRules`, `PostPhotoPlacement`, `FaceHidingRules`) | `photoPost`, `photoPost.<loading, error, retryButton, empty, partial>`, `photoPost.preview.<n>`, `photoPost.templates`, `photoPost.template.<id>`, `photoPost.format`, `photoPost.hide[.searching, .notFound, .someNotFound]`, `photoPost.brush.<hint, undo, clear>`, `photoPost.mark`, `photoPost.permission`, `photoPost.shareButton`, `photoPost.closeButton` |
 | Respostas salvas (More, Clients; D130) | `Screens/Personalization/PersonalizationView` → `SavedAnswersContentView` (index) and `SavedAnswerListView` (one list), `SavedAnswerEditSheet` | `SavedAnswersViewModel` (`SavedAnswerGroups`, `AnswerUsage`, `FieldAnswerRules` pure) | `savedAnswers.*`, `personalization.option.<name>`, `personalization.archiveAction.<name>`, `personalization.deleteAction.<name>`, `personalization.restore.<name>`, `personalization.addButton`, `personalization.renameField`, `personalization.renameSaveButton` |
 | Add option (sheet from "+ Add") | `Screens/Shared/Options/OptionAddSheet`, `AddOptionChip` | none (`OptionNameRules` pure) | `optionAdd.*` |
 | 4.2 NewClient (sheet) | `Clients/Form/NewClientView` | `ClientFormViewModel` | `clientForm.*` (inline "already saved" notice, D42 counter) |
 | 4.3 ClientEdit (+ merge sheet, "Choose what to keep" step) | `Clients/Form/ClientEditView`, `ClientMergeSheet`, `ClientMergeConflictsView` | `ClientFormViewModel`, `ClientMergeViewModel` | `clientEdit.*`, `clientMerge.*` |
 | 4.4 ClientKnowledge | `Clients/Knowledge/ClientKnowledgeView` | `ClientKnowledgeViewModel` | `clientKnowledge.*` |
 | 4.5 ClientHealth "Health and consents", a folder (+ patch test and record sheets; the record sheet keeps health forms and consents) | `Screens/Health/ClientHealthView`, `Health/Sheets/` | `ClientHealthViewModel`, `PatchTestViewModel`, `ConsentRecordViewModel` | `health.*`, `patch.*`, `consent.*` (D55, D60) |
-| 4.6 ImportClients (sheet: sources, contacts, column mapping, result) | `Clients/Import/ImportClientsView` | `ImportClientsViewModel` | `importClients.*`, `onboarding.ready.importButton` |
+| 4.6 ImportClients (sheet: sources, contacts, column mapping, result) | `Clients/Import/ImportClientsView` | `ImportClientsViewModel` | `importClients.*` (opened from Clients: `clients.empty.importButton`, `clients.importButton`) |
 | 6.1 Services (+ 6.2 ServiceEdit sheet, 6.3 AddOns pushed, Categories pushed) | `Screens/Services/ServicesView` -> `ServicesContentView`, `AddOns/`, `Categories/ServiceCategoriesView` | `ServicesViewModel`, `AddOnsViewModel` | `services.*`, `serviceEditor.*`, `addOns.*`, `serviceCategories.*` |
 | 6.4 Products | `Screens/Products/ProductsView` | `ProductsViewModel` | `products.*` |
 | 6.10 Credentials (+ preview sheet) | `Screens/Credentials/CredentialsView` | `CredentialsViewModel` | `credentials.*` |
@@ -1205,8 +1208,9 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
   booking personally"); never a word about money or limits (D42).
 - **Bk-8**: the "Complete your health form" card shows only when the booking's `intakeRequired` says so (first visit,
   or no form in 12 months); until the booking is read back it is not shown.
-- **Cl-7**: the row is "Health form" (no "and consent", D55); the portfolio-photos row stays a read-only status (no
-  server field for a client's choice).
+- **Cl-7**: the row is "Health form" (no "and consent", D55); the portfolio-photos row is a line to read, never a
+  status (no server field for a client's choice, and the app enforces none, D143m): it says to tell the professional.
+  No line of the page says that only the professional sees the photos.
 - **Motion**: colour fades of chips, buttons and options run only under `prefers-reduced-motion: no-preference`.
 - **Bk-6, the code does not come** (verify-fallback): under the lead line a tertiary "Change email" opens an inline
   e-mail field with "Send the code to this email" (primary, inline) and "Cancel" (tertiary); the code field hides while
@@ -1402,14 +1406,7 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
 - **6.2 Service editor**: "Extra time (optional)" is a native `DisclosureGroup` (`serviceEditor.timingDisclosure`),
   closed unless the service has prep, clean-up or processing; under the card, the owner's example ("a 75-minute
   color with 30 minutes of processing lets you fit a 20-minute bangs trim inside it").
-- **5.8 Camera, framing reference**: when the client has an earlier photo, it lies over the preview (default 35 %)
-  with thin `ivory` rule-of-thirds lines (`FramingGuides`, decorative, VoiceOver-hidden; over a live picture no fixed
-  contrast can be measured, which is why they only help and never carry meaning). The native switch "Show previous
-  photo" (`treatmentFlow.camera.referenceToggle`) and, while it is on, "How visible" with a slider 15 to 60 %
-  (`treatmentFlow.camera.referenceOpacity`, value spoken as a percentage) sit in the pinned bar above "Take photo", so
-  they are on screen without scrolling on every iPhone (on a 6.1-inch screen the 3:4 preview fills the view and a card
-  under it was hidden behind the bar); at large text the controls grow and the frame gets smaller, never covered. The two-line guide stays
-  under the preview while the reference shows. The old "Ghost" bar button is gone. Evaluation:
+- **5.8 Camera, framing reference**: see "5.8 Camera" below (D143). Evaluation of the framing reference:
   `docs/agent-notes/photo-framing.md`.
 - No new tokens and no new text/background pairs (every pair above is an existing measured one).
 
@@ -1430,11 +1427,33 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
   `FittingGrid`, which stack when a label does not fit whole; wrapping between words is fine. The old rule (stack
   only at accessibility sizes) cut "New appointment" on Home at a large size.
 - **Chips** keep a one-line label on one line (`FlowLayout` places them at their natural size; "12 hr" wrapped before).
-- **5.8 Camera** (`CameraFrameLayout`, D140a): "Take photo" (Save / Retake on the review) is pinned at the bottom;
-  the controls above it (the reference switch and slider, the flash, then the guide and the "only saved in Bello"
-  note) take the height their words need, up to half the screen, and scroll on their own past it; the 3:4 frame takes the rest and is never under a control, at every size from SE to Pro Max (at AX5 in German the
-  old pinned bar squeezed the capture button into one cut line, and at AX3 the review's "Who can see this photo?" sat
-  behind Save). The booking link's accessibility label is the card title plus the address.
+- **5.8 Camera** (D143, replaces D140a): dark in both appearances, portrait, `Screens/Treatment/Steps/Camera`.
+  - **Picture:** 3:4, the full width of every iPhone, right under the bar; it never shrinks, whatever the text size
+    (`CameraLayoutRules`, tested per iPhone). Over it: thin thirds lines (`FramingGuides`), the level line (132 x 2 pt
+    with a dark edge; `label` while it leans, `yellow` when straight, gone past 20 degrees, `LevelRules`), one notice on
+    the top corner and the controls along the bottom. Nothing covers its middle.
+  - **Bar:** Close, the kind as a native menu in the title's place (Before, After, Progress; the app chooses,
+    `PhotoKindRules`; a capsule that grows to AX1), the flash (`GlassIconButton`: slashed bolt off, light disc
+    and "selected" on).
+  - **Along the bottom of the picture:** the previous photo on or off (`GlassIconButton`), its strength while it is on
+    (`OverlaySlider`, 15 to 60 %, starts at 35 %), and 2x on the iPhones with a sharp 2x. A tip says once how to line up
+    (TipKit, `AlignmentTip`).
+  - **Notice** (`CameraNotices`, one at a time): a failed shot, too little light (only while it lasts, `LowLightRules`),
+    "Light and zoom set like the before photo", or "Previous photo: Nov 2".
+  - **Under it:** the privacy line when there is room (not on the SE nor at accessibility sizes, where the review shows
+    it), then the last photo of this visit, the shutter (`ShutterButton`, 80 pt) and Gallery. The volume buttons take the
+    photo too. The shot waits for a steady hand, 0.8 s at most (`SteadyRules`).
+  - **After like its Before:** an After is taken with the exposure, white balance, zoom and flash of the visit's Before
+    (`CaptureMatchRules`); they are sealed in the vault with the photo (docs/05-DATA-MODEL.md).
+  - **Review:** the picture (it gives way, down to half, so the choices stay in view), "Before photo" with Change (`MenuRow`), who can see it (every choice, always, D143m), Retake and Save pinned under them.
+  - **Text size:** the icon controls keep their size and show their name large on a long press; the words grow.
+  - **VoiceOver:** kind, picture, previous photo, intensity, 2x, shutter, last photo, Gallery; straight or tilted, and low
+    light starting or ending, are said once when they change.
+  - **Colors** (`CameraPalette`, measured on a white picture in `CameraPaletteContrastTests`): `surround` black, `label`
+    #F5F5F4, `note` #ABABA8 (#D2D2CF with Increase Contrast), `control` #1C1C1C 74 % (92 %), `controlOn` #F5F5F4 with
+    `onControlOn` #141414, `warning` #302400 84 % (95 %) with `yellow` #FFD60A words, solid black with Reduce
+    Transparency. The wash is drawn over the glass, so the worst point does not depend on what the glass makes of it.
+- **Home, booking link:** its accessibility label is the card title plus the address.
 - The client terms in the plural are tab titles, so they are short: generic plurals in pt, es, it, fr ("convidados",
   "alunos"), "Kundschaft", "Patienten" and "Schüler" in German; profession names are fields, not gendered job titles
   ("Kosmetik", "Cabelo", "Acconciatura", "Coiffure").
@@ -1581,12 +1600,25 @@ Built from the approved clients prototype (`design/prototype/clientes-2026-11`, 
   chat, health form sage shield, answer rose document, link neutral link; the column goes at accessibility sizes)
   and the card (visit cards and booking rows as before; `RecordEventCard` for the rest: "Kind · day", a chip To
   see / To review / Reviewed, the title, the detail).
-- **Photos:** "First and last photo" card with Compare (two or more photos), or the one-photo notice; the lock
-  footnote "Private photos: only you see them".
+- **Photos** (D143j, `camera-2026-12`): the kind filter, Compare, the "First and last photo" card (two or more photos)
+  or the one-photo notice; then one card per visit (`ClientPhotoVisitCard`): service and day (opens the visit), its
+  before and after side by side (171 x 200 proportion; one under the other at the accessibility sizes), the rest of its
+  photos in `PhotoTileGrid`, each photo once, and "Create post" (`CreatePostButton`, secondary) when there is a pair. A
+  treatment in sessions (a plan's visits, or the same service twice or more, with photos in two sessions or more;
+  `PhotoSessionRules`) adds `ClientPhotoSessionsCard` after its newest visit: name, "6 sessions · Sep – Nov", up to four
+  photos oldest first with no word over them, "Create progress post"; a visit whose photos are all in that row has no
+  card of its own (`PhotoSessionRules.covers`; History and the filters still show it). Sessions show with "All" only; while she picks
+  photos to compare there is no sessions row, no Create post and no long press. Photos without a visit stay a plain
+  grid with no post. A long press on a photo is "Type" (Before, After, Progress; D143d), also as VoiceOver actions, on a
+  locked visit too: the kind is the photo's metadata, as its visibility, and neither is a correction in the history.
+  "Create post" opens `PhotoPostView` (`belloFullScreenCover`) with the request `PhotoPostRequestRules` makes; nothing
+  here asks about the image permission (D143l). Lock footnote: "Only you see each photo until
+  you choose to share it. It never goes to the camera roll."
 - **Information:** "What to remember" as one list card (each row its value or Add / Fill in), the lock footnote, then
   Details, Next booking, Treatment plans, Habits.
 - **Documents:** Forms and answers (links, health forms with To see / Signed, answers with To review, "+ Send form",
-  the review line), Consents (+ Add consent), Patch tests (+ Record patch test), Photos and export.
+  the review line), Consents (+ Add consent), Patch tests (+ Record patch test), Photos and export (the photos line says
+  only she sees each photo until she shares it; a signed photo consent is mentioned as information only, D143m).
 - **Clients list:** "To review N" chip first while anyone has news (footnote under the list when on); the row's word
   says what arrived (coral dot, `roseDeepText`).
 
@@ -1632,8 +1664,8 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
   happen (cancelled, no-show) are thin rows, never treatment cards; a completed booking with nothing written is
   "Record pending" with a Fill action. Everything is grouped by stored links, never by date; photos with no visit
   wait in an "Organize" card.
-- **Visit details** show everything the record holds with corrections applied, the photos, incidents and linked
-  documents, and the change history collapsed at the end. "After the visit" (D140f, the prototype) is one list card:
+- **Visit details** show everything the record holds with corrections applied, the photos ("Create post" beside
+  Compare when there is a before and an after, the kind on a long press; D143), incidents and linked documents, and the change history collapsed at the end. "After the visit" (D140f, the prototype) is one list card:
   the reactions noted for this visit (rows that open the note) and "+ Log a reaction" (`AddRowLabel`); the visit's
   documents follow under their own title. Actions: Add photo, Complete (the visit form), Use as the
   base of a new visit (choose parts; never photos, result, reaction, day or signed documents). Add correction / Edit
@@ -1693,7 +1725,9 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
   reaction check for the incident's visit service.
 - **Saved step ("Visit logged", VISIT-1)**: meta "Name · Today, 16:00", the title, chips "Finalized" (neutral) and
   "Editable until 16:00 tomorrow" (info, D140b; the iPhone's clock); "Next steps" as the rows of one list card
-  (`SavedStepRow`, order from `SavedNextSteps`): Send aftercare and check-in (a visit with a booking), Book return visit
+  (`SavedStepRow`, order from `SavedNextSteps`): with a before and an after first "Create a before and after post" /
+  "Ready for Instagram and WhatsApp" with its two photos (44 x 56) under the words (D143j; after a reaction it comes
+  last, id `treatmentFlow.saved.createPost`), Send aftercare and check-in (a visit with a booking), Book return visit
   ("In 4 weeks · Dec 27"), "Mark the 16:00 appointment as completed" (D135, while the booking is open; a failure is the level 3 card under it, success the toast), and
   after a reaction Log a reaction, Book a check visit and Remind me tomorrow to talk to <name>; then "Summary"
   (`VisitRecap`: how it went, every filled field, photos) with "Open record", and Done. Before VISIT-1 it was
@@ -1770,9 +1804,11 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
 - **Message (CLI-21)**: the hero Message button is always there; the general message sheet shows her quick replies
   that need no visit as chips above "Your message".
 - **Photo viewer (CLI-09, WORK-11)**: `fullScreenCover` from the record's Photos and from Visit details: page `TabView`,
-  pinch and double-tap zoom (1x to 4x, a jump under Reduce Motion), "2 of 5" title, kind, day, a "Who can see it" menu
-  (sharing needs a photo consent, D2) and Share in the toolbar for a shared photo with a consent; the share sheet
-  never offers the camera roll and the temporary file goes when it closes.
+  pinch and double-tap zoom (1x to 4x, a jump under Reduce Motion), "2 of 5" title, the day, "Type" (D143d) and "Who can see it" menu rows (every choice, always;
+  the type is also a VoiceOver action of the photo), the permission box under them (`PhotoPermissionRow`, D143l) and
+  Share in the toolbar for any photo, never waiting for the box or for a consent (D143m). At the largest text sizes the
+  details scroll in their half, so the photo keeps the other. The share sheet never offers the camera roll and the
+  temporary file goes when it closes.
 - **Health form row (CLI-08)**: a button with chevron that opens Health and consents on that form's answers; with
   several answered forms a "Form" menu picks one.
 - **Consent / paper form (CLI-15)**: "Scan paper" (VisionKit document camera; one page a photo, several a PDF) beside
@@ -2102,6 +2138,42 @@ One screen, native skeleton, the brand on top. From top to bottom:
   "Link cancelled".
 - **Client page** (`web/src/routes/form/`, Cl-10 in `docs/flows/client-web.md`): intro, one question per step,
   review with Change, Send with the shared busy `Button`, done page; never a result.
+
+### Post editor (POST-1, D143j-l, 2026-12-02, `design/prototype/camera-2026-12`)
+
+A full-screen cover with the close button and the title "Post". From top to bottom: the post, the templates, the format,
+Hide face, the Bello Hub mark switch, the permission box. Share is pinned at the foot. The page scrolls at every text
+size, so nothing is cut. The editor follows light and dark; the post never does.
+
+- **The post** is one view, `PostCanvasView`, drawn at its real size (1080 px wide). The preview scales it down and the
+  shared JPEG is the same view, so she publishes what she sees. Frames come from `PostLayout`; right to left mirrors
+  them all, so "before" stays where reading starts, and the mark goes to the end of the reading direction.
+- **Tokens of their own**: `PostPalette` (paper `F4F1EC` / `121212`, the same with every accessibility setting),
+  `PostTypography` (Fraunces and DM Sans at fixed pixel sizes: no Dynamic Type, no Bold Text) and `PostMetrics`.
+- **Names are never cut or split**: `PostTextFit` measures the procedure's name and hers and takes the largest size at
+  which every word is whole and the lines fit.
+- **Templates** (`PostTemplate`): Side by side, Split, Carousel (two pictures), Progress (up to four sessions, offered
+  from three photos), Dark, Story. Story brings the 9:16 format with it and gives hers back when she leaves it; the first
+  250 px of a 9:16 picture stay empty, where Instagram draws her picture and name. One photo offers Side by side, Dark
+  and Story, and carries its own kind as its word.
+- **Before and After** are the kinds she chose, never the dates. With one of them missing, the first and the last photo
+  stand side by side, each with the word of its own kind; two "Progress" photos carry their session numbers instead.
+- **Memory**: the editor opens only the photos a template can show (`PostPhotoRules.shown`), never a whole treatment.
+- **Progress** says each photo's real session number (`PhotoPostRequest.sessionNumbers`: "Session 1, 3, 4, 6"). Without
+  numbers it counts visits; photos of fewer than three visits keep their kind as the word: a post never claims sessions
+  that did not happen.
+- **Hide face** (`FaceHiding`): None, Eyes, Face, Brush. Vision searches on the iPhone; while it does a level-1 line says
+  so, and when a photo has no face another says which brush to use. With Brush the post grows, a finger draws on it,
+  Undo and Clear all sit under it, and the page does not scroll under the finger.
+- **`TickBoxRow`** (`DesignSystem/Components`): the square box with its sentence; VoiceOver meets a switch.
+  `PhotoPermissionRow` (`Screens/Shared/PhotoPermission`) is that box with the permission sentence, the one the post
+  editor and the photo viewer both show. Ticked once and remembered for both (`DefaultsKey.photoPostPermission`, gone
+  with the account). It never blocks Share.
+- **Share** (`PostShareSheet`, the system sheet without Save Image: a client's photo never goes to the camera roll)
+  draws each picture only when the place she chose asks for it, from the photos and not from the preview, so a
+  stroke just drawn or a search still running is always in the picture. In memory, a JPEG with no metadata.
+- **States**: skeletons; "No photos to post"; "Couldn't open the photos. Try again." with the button; a level-1 line when only
+  some opened; a toast when the picture could not be made.
 
 ## Empty, loading and error states
 

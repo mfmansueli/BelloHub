@@ -10,28 +10,30 @@ import Foundation
 /// the vault, tied to this client and this record by its id; nothing goes to the photo library. The draft is stored
 /// first when it does not exist yet, so a photo never points to a record that is not there.
 extension TreatmentFlowViewModel {
-    var allowedVisibilities: [PhotoVisibility] {
-        PhotoConsentRules.allowedVisibilities(hasConsent: hasPhotoConsent)
-    }
-
     /// The latest before and after, for the side-by-side preview.
     var pair: (before: FlowPhoto?, after: FlowPhoto?) {
         let found = PhotoConsentRules.pair(photos.map(\.photo))
         return (photos.first { $0.id == found.before?.id }, photos.first { $0.id == found.after?.id })
     }
 
-    /// The kind the camera or the library proposes next: before, then after, then progress.
+    /// The kind the camera or the library proposes next (`PhotoKindRules`).
     var nextPhotoKind: PhotoKind {
-        if pair.before == nil { return .before }
-        if pair.after == nil { return .after }
-        return .progress
+        PhotoKindRules.suggested(
+            existing: photos.map(\.photo.kind), hasSessionPlan: PhotoKindRules.hasSessionPlan(planChoices.map(\.plan))
+        )
+    }
+
+    /// The light and zoom a new photo of `kind` copies; nil when it is taken with automatic light.
+    func matchingSettings(for kind: PhotoKind) -> CaptureSettings? {
+        CaptureMatchRules.settings(for: kind, thisVisit: photos.map(\.photo))
     }
 
     /// Prepares and saves one photo. Returns whether it worked; on failure `failure` is `.photo` (or `.save` when the
     /// draft could not be stored) and no photo was saved.
     @discardableResult
     func addPhoto(
-        _ source: Data, kind: PhotoKind, visibility: PhotoVisibility = .professionalOnly
+        _ source: Data, kind: PhotoKind, visibility: PhotoVisibility = .professionalOnly,
+        captureSettings: CaptureSettings? = nil
     ) async -> Bool {
         guard let repository else { return false }
         isProcessingPhoto = true
@@ -42,7 +44,7 @@ extension TreatmentFlowViewModel {
             guard await ensureStored() else { return false }
             let photo = Photo(
                 id: makeID(), clientID: clientID, recordID: recordID, takenAt: now(), kind: kind,
-                visibility: PhotoConsentRules.visibility(requested: visibility, hasConsent: hasPhotoConsent)
+                visibility: visibility, captureSettings: captureSettings
             )
             try await repository.save(photo, data: data)
             photos.append(FlowPhoto(photo: photo, data: data))
@@ -58,14 +60,14 @@ extension TreatmentFlowViewModel {
     func setVisibility(_ visibility: PhotoVisibility, for id: UUID) async {
         guard let repository, let index = photos.firstIndex(where: { $0.id == id }) else { return }
         var changed = photos[index]
-        changed.photo.visibility = PhotoConsentRules.visibility(requested: visibility, hasConsent: hasPhotoConsent)
+        changed.photo.visibility = visibility
         do {
             try await repository.save(changed.photo, data: changed.data)
             photos[index] = changed
             // W44: nothing on the tile shows who can see it, so the pill says it changed.
             toasts.show(RecordToast.photoUpdated)
         } catch {
-            failure = .photo
+            toasts.show(RecordToast.photoChangeFailed, kind: .problem)
         }
     }
 
@@ -77,7 +79,7 @@ extension TreatmentFlowViewModel {
             try await repository.save(changed.photo, data: changed.data)
             photos[index] = changed
         } catch {
-            failure = .photo
+            toasts.show(RecordToast.photoChangeFailed, kind: .problem)
         }
     }
 
@@ -94,7 +96,7 @@ extension TreatmentFlowViewModel {
                 Task { await self.restorePhoto(removed) }
             })
         } catch {
-            failure = .photo
+            toasts.show(RecordToast.photoChangeFailed, kind: .problem)
         }
     }
 

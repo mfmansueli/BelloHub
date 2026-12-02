@@ -3,8 +3,8 @@
 //  BelloHub
 //
 
-/// The category of a `ConsentRecord` (D55): what the paper she keeps is about. A signed `photos` record is the one
-/// rule the app reads from it (`PhotoConsentRules`); the others are for her own organization.
+/// The category of a `ConsentRecord` (D55): what the paper she keeps is about. Every kind is for her
+/// own organization: a signed `photos` record is only shown (`PhotoConsentRules`), it unlocks nothing (D143m).
 enum ConsentKind: String, PersistedEnum, Identifiable {
     /// Her own health questionnaire (anamnesis), filled in and signed with the client in person (D60).
     case healthForm

@@ -5,11 +5,11 @@
 
 import XCTest
 
-/// Accessibility audit of the client import (4.6) and the Ready screen with its shortcut: every audit type but
-/// pixel contrast and the sweeps (`XCUIApplication.auditAccessibility`), in the audit localizations, at the default
-/// size and at AX5. Slow, so it runs in the Audit plan and is skipped by UISmoke. One launch per localization walks
-/// the contacts path (with only two free registrations left, so the limit notice, the blocked rows and the plan offer
-/// are on screen) and then the spreadsheet path (mapping, the list with skipped rows, the result).
+/// Accessibility audit of the Ready screen and the client import (4.6), opened from the Clients tab: every audit type
+/// but pixel contrast and the sweeps (`XCUIApplication.auditAccessibility`), in the audit localizations, at the default
+/// size and at AX5. Slow, so it runs in the Audit plan and is skipped by UISmoke. One launch per localization walks the
+/// contacts path (with only two free registrations left, so the limit notice, the blocked rows and the plan offer are
+/// on screen) and then the spreadsheet path (mapping, the list with skipped rows, the result).
 @MainActor
 final class ImportAuditUITests: XCTestCase {
     /// `TEST_RUNNER_AUDIT_LOCALES=en,ar scripts/test.sh ...` narrows the run to some localizations while iterating.
@@ -42,7 +42,9 @@ final class ImportAuditUITests: XCTestCase {
             XCTAssertTrue(ready.waitToExist(timeout: 10), "\(tag) ready")
             try audit(app, "\(tag) ready")
 
-            tapImportOnReady(app)
+            app.tapButton("onboarding.ready.continueButton")
+            app.openClientsTab()
+            openImportFromClients(app)
             XCTAssertTrue(app.staticTexts["importClients.sources.intro"].waitToExist(timeout: 5), "\(tag) sources")
             try audit(app, "\(tag) sources")
 
@@ -62,8 +64,8 @@ final class ImportAuditUITests: XCTestCase {
         try audit(app, "\(tag) result with plan offer")
 
         app.tapButton("importClients.result.viewClientsButton")
-        XCTAssertTrue(app.staticTexts["onboarding.ready.title"].waitToExist(timeout: 5), "\(tag) back to ready")
-        tapImportOnReady(app)
+        XCTAssertTrue(app.buttons["clients.importButton"].waitToExist(timeout: 5), "\(tag) back to the clients")
+        openImportFromClients(app)
         XCTAssertTrue(app.staticTexts["importClients.sources.intro"].waitToExist(timeout: 5))
     }
 
@@ -81,13 +83,13 @@ final class ImportAuditUITests: XCTestCase {
         try audit(app, "\(tag) result of the spreadsheet")
     }
 
-    /// The Ready screen's import shortcut, scrolled into view first: back from an import the screen can open with the
-    /// shortcut below the fold, where tapping it fails ("Activation point invalid", run 4 of AX-A, default size).
-    private func tapImportOnReady(_ app: XCUIApplication) {
-        let button = app.buttons["onboarding.ready.importButton"]
-        XCTAssertTrue(button.waitToExist(timeout: 5), "no import shortcut on Ready")
-        app.bringIntoView(button)
-        app.tapButton("onboarding.ready.importButton")
+    /// Ready no longer offers Import (ONB-1): the Clients tab does, in the body while the list is empty and in the
+    /// bar once it has clients (as `ImportClientsUITests` opens it).
+    private func openImportFromClients(_ app: XCUIApplication) {
+        let empty = app.buttons["clients.empty.importButton"]
+        let identifier = empty.waitToExist(timeout: 5) ? "clients.empty.importButton" : "clients.importButton"
+        app.bringIntoView(app.buttons[identifier])
+        app.tapButton(identifier)
     }
 
     /// Every audit type but pixel contrast, the label sweep, the reach check and the header check, with the false

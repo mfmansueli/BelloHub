@@ -69,6 +69,9 @@ struct LaunchOptions: Equatable {
     var uiVoice: String?
     /// `scripted` replaces the camera with one that "takes" a generated picture (a simulator has no camera).
     var uiCamera: String?
+    /// What the scripted camera pretends, comma-separated (`ScriptedCameraState`): `tilted`, `lowLight`, `shaky`,
+    /// `zoom`, `tip`.
+    var uiCameraState: String?
     /// `fake` makes the booking server an in-memory fake, so a UI test can go online and see the real states without
     /// network. Without it a UI-test launch has no server at all (publishing says "not online"). `returning` is the
     /// same fake for an account the server already knows (her address `maria`, ENTRY-05).
@@ -131,6 +134,13 @@ struct LaunchOptions: Equatable {
     /// otherwise hide so screenshots and audits show the screen as it ships.
     var showsTestReset = false
 
+    /// `-uiPostPhotos 2`: drawn photos of the seeded client for the post editor (`-uiRoute photoPost`).
+    var uiPostPhotos: Int?
+    /// `-uiPostProcedure <name>`: the procedure on that post.
+    var uiPostProcedure: String?
+    /// `-uiFaces found` or `none`: what the search for faces answers (`ScriptedFaceRegionDetector`).
+    var uiFaces: String?
+
     /// `-devProTesting`: opens the owner's development session with test Pro access, never a store entitlement.
     var enablesProTesting = false
 
@@ -159,6 +169,7 @@ struct LaunchOptions: Equatable {
         uiPlan = Self.value(after: "-uiPlan", in: arguments)
         uiVoice = Self.value(after: "-uiVoice", in: arguments)
         uiCamera = Self.value(after: "-uiCamera", in: arguments)
+        uiCameraState = Self.value(after: "-uiCameraState", in: arguments)
         uiOnline = Self.value(after: "-uiOnline", in: arguments)
         uiInbox = Self.value(after: "-uiInbox", in: arguments)
         initialTab = Self.value(after: "-uiTab", in: arguments)
@@ -178,6 +189,9 @@ struct LaunchOptions: Equatable {
         uiNow = Self.value(after: "-uiNow", in: arguments).flatMap { try? Date($0, strategy: .iso8601) }
         initializesCloudKitSchema = arguments.contains("-initCloudKitSchema")
         showsTestReset = arguments.contains("-uiShowsTestReset")
+        uiPostPhotos = Self.value(after: "-uiPostPhotos", in: arguments).flatMap(Int.init)
+        uiPostProcedure = Self.value(after: "-uiPostProcedure", in: arguments)
+        uiFaces = Self.value(after: "-uiFaces", in: arguments)
         enablesProTesting = arguments.contains("-devProTesting")
     }
 

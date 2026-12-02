@@ -73,15 +73,4 @@ struct PhotoComparisonRulesTests {
         #expect(timeline.map(\.takenAt) == photos.map(\.takenAt).sorted(by: >))
         #expect(PhotoComparisonRules.timeline(photos.reversed()) == timeline)
     }
-
-    @Test("Without a photo consent only Only me is offered, and a value already stored stays in the list")
-    func visibilityOptions() {
-        let privatePhoto = makePhoto(visibility: .professionalOnly)
-        let shared = makePhoto(visibility: .shareWithClient)
-        #expect(PhotoComparisonRules.visibilityOptions(for: privatePhoto, hasConsent: false) == [.professionalOnly])
-        #expect(PhotoComparisonRules.visibilityOptions(for: shared, hasConsent: false)
-            == [.professionalOnly, .shareWithClient])
-        #expect(PhotoComparisonRules.visibilityOptions(for: privatePhoto, hasConsent: true)
-            == PhotoVisibility.allCases)
-    }
 }

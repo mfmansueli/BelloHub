@@ -21,7 +21,7 @@ struct AddOnsPreviewCard: View {
             if !offered.isEmpty {
                 FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm, wrapsLongChildren: true) {
                     ForEach(offered) { addOn in
-                        Text(verbatim: chip(for: addOn))
+                        Text(spoken: chip(for: addOn), locale: locale)
                             .font(Typography.metaStrong).foregroundStyle(Palette.ink)
                             .padding(.horizontal, Spacing.row)
                             .padding(.vertical, Spacing.sm)

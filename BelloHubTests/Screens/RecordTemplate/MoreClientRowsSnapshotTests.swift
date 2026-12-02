@@ -13,13 +13,6 @@ import Testing
 @MainActor
 @Suite("Mais Clientes rows snapshots")
 struct MoreClientRowsSnapshotTests {
-    /// Why the field row's two Arabic detail lines at AX3 are known issues, not defects: the measure, not the row.
-    private static let wrappedRightToLeft = """
-        SNAP-1 harness: the typographic box of a right-to-left line that wraps counts the space at its break past \
-        the leading edge, though the glyphs end there (MORE-1 probe, 2026-11-30: every wrapped Arabic detail in \
-        ListRowContent at AX3, with or without tile, chevron, digits or separator)
-        """
-
     @Test("A field row fits in every language, theme, text size and width")
     func fieldRow() async {
         await ComponentSnapshot("TemplateFieldRow")
@@ -33,8 +26,8 @@ struct MoreClientRowsSnapshotTests {
             .state("catalog, client record") { _ in
                 TemplateFieldRow(name: "Skin type", details: [.kind(.choice), .answers(4), .important])
             }
-            .knownIssue("من إضافتك” reaches past the edge", because: Self.wrappedRightToLeft)
-            .knownIssue("«مهم معرفته»” reaches past the edge", because: Self.wrappedRightToLeft)
+            .knownIssue("من إضافتك” reaches past the edge", because: SnapshotKnownCause.wrappedRightToLeft)
+            .knownIssue("«مهم معرفته»” reaches past the edge", because: SnapshotKnownCause.wrappedRightToLeft)
             .sweep()
     }
 

@@ -117,6 +117,15 @@ final class ClientsAuditUITests: XCTestCase {
     private func audit(_ app: XCUIApplication, _ screen: String) throws {
         var options = AuditOptions()
         options.exceptions.clipped = [".tag.", "clientRecord.info.value"]
+        // The record's section switch is the system's segments at the standard sizes and the app's own growing row at
+        // the accessibility ones (`SegmentedChoiceForm`). While the audit enlarges the text in place one gives way to
+        // the other, so it reports a word that is already gone, another one each run (Histórico, then Fotos, pt-BR,
+        // 2026-12-02). The row at the large sizes is measured by its snapshots and by the AX5 audit.
+        let switchRow = app.element("clientRecord.sections")
+        let switchFrame = switchRow.exists ? switchRow.frame.insetBy(dx: -8, dy: -8) : .null
+        options.exceptions.custom = { kind, element in
+            kind == .dynamicType && switchFrame.contains(CGPoint(x: element.frame.midX, y: element.frame.midY))
+        }
         try app.auditAccessibility(screen, options)
     }
 }
