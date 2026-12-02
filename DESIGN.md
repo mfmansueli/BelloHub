@@ -1438,7 +1438,7 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
     (`OverlaySlider`, 15 to 60 %, starts at 35 %), and 2x on the iPhones with a sharp 2x. A tip says once how to line up
     (TipKit, `AlignmentTip`).
   - **Notice** (`CameraNotices`, one at a time): a failed shot, too little light (only while it lasts, `LowLightRules`),
-    "Same light and zoom as the before photo", or "Previous photo: Nov 2".
+    "Light and zoom set like the before photo", or "Previous photo: Nov 2".
   - **Under it:** the privacy line when there is room (not on the SE nor at accessibility sizes, where the review shows
     it), then the last photo of this visit, the shutter (`ShutterButton`, 80 pt) and Gallery. The volume buttons take the
     photo too. The shot waits for a steady hand, 0.8 s at most (`SteadyRules`).
@@ -2157,13 +2157,13 @@ size, so nothing is cut. The editor follows light and dark; the post never does.
   that did not happen.
 - **Hide face** (`FaceHiding`): None, Eyes, Face, Brush. Vision searches on the iPhone; while it does a level-1 line says
   so, and when a photo has no face another says which brush to use. With Brush the post grows, a finger draws on it,
-  Undo and Clear sit under it, and the page does not scroll under the finger.
+  Undo and Clear all sit under it, and the page does not scroll under the finger.
 - **`TickBoxRow`** (`DesignSystem/Components`): the square box with its sentence; VoiceOver meets a switch. Ticked once
   and remembered (`DefaultsKey.photoPostPermission`, gone with the account). It never blocks Share.
 - **Share** (`PostShareSheet`, the system sheet without Save Image: a client's photo never goes to the camera roll)
   draws each picture only when the place she chose asks for it, from the photos and not from the preview, so a
   stroke just drawn or a search still running is always in the picture. In memory, a JPEG with no metadata.
-- **States**: skeletons; "No photos to post"; "The photos couldn't be opened." with Try again; a level-1 line when only
+- **States**: skeletons; "No photos to post"; "Couldn't open the photos. Try again." with the button; a level-1 line when only
   some opened; a toast when the picture could not be made.
 
 ## Empty, loading and error states

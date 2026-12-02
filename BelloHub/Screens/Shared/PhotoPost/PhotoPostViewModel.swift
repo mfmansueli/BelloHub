@@ -193,7 +193,7 @@ final class PhotoPostViewModel {
     private func fail() {
         isLoading = false
         errorMessage = String(interface: LocalizedStringResource(
-            "photoPost.error.load", defaultValue: "The photos couldn't be opened."
+            "photoPost.error.load", defaultValue: "Couldn't open the photos. Try again."
         ))
     }
 

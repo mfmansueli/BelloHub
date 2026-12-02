@@ -313,7 +313,7 @@
    "Seduta %lld",
    "Séance %lld",
    "Sitzung %lld",
-   "Seans %lld",
+   "%lld. seans",
    "Sesi %lld",
    "सेशन %lld",
    "الجلسة %lld"

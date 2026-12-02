@@ -229292,31 +229292,31 @@
       }
     },
     "photoPost.brush.clear" : {
-      "comment" : "Post editor (D143), addressed to the professional. Button: takes every stroke away.",
+      "comment" : "Post editor (D143), addressed to the professional. Button: takes every stroke away (Undo takes only the last).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "مسح"
+            "value" : "مسح الكل"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Löschen"
+            "value" : "Alles löschen"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Clear"
+            "value" : "Clear all"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Clear"
+            "value" : "Clear all"
           }
         },
         "es" : {
@@ -229340,43 +229340,43 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Effacer"
+            "value" : "Tout effacer"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "मिटाएँ"
+            "value" : "सभी मिटाएँ"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hapus"
+            "value" : "Hapus semua"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cancella"
+            "value" : "Cancella tutto"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Limpar"
+            "value" : "Limpar tudo"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Limpar"
+            "value" : "Limpar tudo"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Temizle"
+            "value" : "Tümünü sil"
           }
         }
       }
@@ -229388,25 +229388,25 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "مرّر الإصبع فوق ما تريد إخفاءه."
+            "value" : "يمكن تمرير الإصبع فوق الجزء المطلوب إخفاؤه."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fahr mit dem Finger über das, was du verbergen willst."
+            "value" : "Fahre mit dem Finger über das, was du verbergen willst."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Draw on the post over what you want to hide."
+            "value" : "Draw over what you want to hide."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Draw on the post over what you want to hide."
+            "value" : "Draw over what you want to hide."
           }
         },
         "es" : {
@@ -229454,19 +229454,19 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Passe o dedo no post sobre o que quer esconder."
+            "value" : "Passe o dedo sobre o que quer esconder."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Passe o dedo na publicação sobre o que quer esconder."
+            "value" : "Passe o dedo sobre o que quer ocultar."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gizlemek istediğiniz yerin üzerinden parmağınızı geçirin."
+            "value" : "Gizlemek istediğiniz yerin üzerinde parmağınızı gezdirin."
           }
         }
       }
@@ -229484,7 +229484,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Widerrufen"
+            "value" : "Rückgängig"
           }
         },
         "en" : {
@@ -229526,7 +229526,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "वापस लें"
+            "value" : "पहले जैसा करें"
           }
         },
         "id" : {
@@ -229550,7 +229550,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Anular"
+            "value" : "Desfazer"
           }
         },
         "tr" : {
@@ -229568,25 +229568,25 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "التقط صورة قبل وأخرى بعد ثم أنشئ المنشور."
+            "value" : "يُرجى التقاط صورة «قبل» وأخرى «بعد»، ثم إنشاء المنشور."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mach ein Foto vorher und eins nachher und erstelle dann den Beitrag."
+            "value" : "Nimm ein Vorher- und ein Nachher-Foto auf und erstelle dann den Beitrag."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Take a photo before and one after, then create the post."
+            "value" : "Take a before and an after photo, then create the post."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Take a photo before and one after, then create the post."
+            "value" : "Take a before and an after photo, then create the post."
           }
         },
         "es" : {
@@ -229664,7 +229664,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Keine Fotos zum Posten"
+            "value" : "Keine Fotos für den Beitrag"
           }
         },
         "en" : {
@@ -229748,85 +229748,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّر فتح الصور."
+            "value" : "تعذّر فتح الصور. يُرجى إعادة المحاولة."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Die Fotos ließen sich nicht öffnen."
+            "value" : "Die Fotos ließen sich nicht öffnen. Versuche es erneut."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The photos couldn't be opened."
+            "value" : "Couldn't open the photos. Try again."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The photos couldn't be opened."
+            "value" : "Couldn't open the photos. Try again."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No se han podido abrir las fotos."
+            "value" : "No se han podido abrir las fotos. Vuelve a intentarlo."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No se pudieron abrir las fotos."
+            "value" : "No se pudieron abrir las fotos. Vuelve a intentarlo."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No se pudieron abrir las fotos."
+            "value" : "No se pudieron abrir las fotos. Vuelve a intentarlo."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Impossible d’ouvrir les photos."
+            "value" : "Impossible d’ouvrir les photos. Réessayez."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "फ़ोटो नहीं खुल सकीं।"
+            "value" : "फ़ोटो नहीं खुल सकीं। दोबारा कोशिश करें।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Foto tidak dapat dibuka."
+            "value" : "Foto tidak bisa dibuka. Coba lagi."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Impossibile aprire le foto."
+            "value" : "Impossibile aprire le foto. Riprova."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Não foi possível abrir as fotos."
+            "value" : "Não foi possível abrir as fotos. Tente de novo."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Não foi possível abrir as fotografias."
+            "value" : "Não foi possível abrir as fotografias. Tente novamente."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fotoğraflar açılamadı."
+            "value" : "Fotoğraflar açılamadı. Tekrar deneyin."
           }
         }
       }
@@ -229892,7 +229892,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Postingan tidak dapat dibuat"
+            "value" : "Postingan tidak bisa dibuat"
           }
         },
         "it" : {
@@ -230018,7 +230018,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "الصفحة"
+            "value" : "موجز"
           }
         },
         "de" : {
@@ -230156,7 +230156,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "वर्ग"
+            "value" : "चौकोर"
           }
         },
         "id" : {
@@ -230312,7 +230312,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ocultar rostro"
+            "value" : "Ocultar cara"
           }
         },
         "es-419" : {
@@ -230360,7 +230360,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esconder rosto"
+            "value" : "Ocultar rosto"
           }
         },
         "tr" : {
@@ -230582,7 +230582,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rostro"
+            "value" : "Cara"
           }
         },
         "es-419" : {
@@ -230648,7 +230648,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "بلا"
+            "value" : "لا شيء"
           }
         },
         "de" : {
@@ -230696,13 +230696,13 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "नहीं"
+            "value" : "कुछ नहीं"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tidak"
+            "value" : "Tidak ada"
           }
         },
         "it" : {
@@ -230714,7 +230714,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nenhum"
+            "value" : "Nada"
           }
         },
         "pt-PT" : {
@@ -230738,13 +230738,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لم يُعثر على وجه ولم يُخفَ شيء. يمكن استخدام الفرشاة."
+            "value" : "لم يُعثر على وجه، لذا لم يُخفَ شيء. يمكن استخدام الفرشاة."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kein Gesicht gefunden, nichts ist verborgen. Nimm den Pinsel."
+            "value" : "Kein Gesicht gefunden, daher ist nichts verborgen. Nimm den Pinsel."
           }
         },
         "en" : {
@@ -230762,7 +230762,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No se ha encontrado ningún rostro: no se ha ocultado nada. Usa el pincel."
+            "value" : "No se ha encontrado ninguna cara: no se ha ocultado nada. Usa el pincel."
           }
         },
         "es-419" : {
@@ -230780,7 +230780,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aucun visage trouvé : rien n’est masqué. Utilisez le pinceau."
+            "value" : "Aucun visage trouvé : rien n’est masqué. Utilisez le pinceau."
           }
         },
         "hi" : {
@@ -230792,7 +230792,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Wajah tidak ditemukan, tidak ada yang disembunyikan. Gunakan kuas."
+            "value" : "Wajah tidak ditemukan, jadi tidak ada yang disembunyikan. Gunakan kuas."
           }
         },
         "it" : {
@@ -230810,7 +230810,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nenhum rosto encontrado: nada foi escondido. Pode usar o pincel."
+            "value" : "Nenhum rosto encontrado: nada ficou oculto. Use o pincel."
           }
         },
         "tr" : {
@@ -230852,7 +230852,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Buscando el rostro…"
+            "value" : "Buscando la cara…"
           }
         },
         "es-419" : {
@@ -230918,175 +230918,175 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لم يُعثر على وجه في صورة واحدة على الأقل فلم تُخفَ. يمكن استخدام الفرشاة."
+            "value" : "لم يُعثر على وجه في بعض الصور، لذا لم يُخفَ فيها شيء. يمكن استخدام الفرشاة."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "In mindestens einem Foto kein Gesicht gefunden, dort ist nichts verborgen. Nimm den Pinsel."
+            "value" : "In manchen Fotos kein Gesicht gefunden, daher ist dort nichts verborgen. Nimm den Pinsel."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No face found in one or more photos, so those are not hidden. Use the brush."
+            "value" : "No face found in some photos, so nothing is hidden there. Use the brush."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No face found in one or more photos, so those are not hidden. Use the brush."
+            "value" : "No face found in some photos, so nothing is hidden there. Use the brush."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No se ha encontrado un rostro en alguna foto: esa no se ha ocultado. Usa el pincel."
+            "value" : "No se ha encontrado la cara en alguna foto: ahí no se ha ocultado nada. Usa el pincel."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No se encontró un rostro en alguna foto: esa no se ocultó. Usa el pincel."
+            "value" : "No se encontró el rostro en alguna foto: ahí no se ocultó nada. Usa el pincel."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No se encontró un rostro en alguna foto: esa no se ocultó. Usa el pincel."
+            "value" : "No se encontró el rostro en alguna foto: ahí no se ocultó nada. Usa el pincel."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aucun visage trouvé sur une photo au moins : elle n’est pas masquée. Utilisez le pinceau."
+            "value" : "Visage non trouvé sur certaines photos : rien n’y est masqué. Utilisez le pinceau."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "कम से कम एक फ़ोटो में चेहरा नहीं मिला, वह नहीं छिपाई गई। ब्रश का इस्तेमाल करें।"
+            "value" : "कुछ फ़ोटो में चेहरा नहीं मिला, उनमें कुछ नहीं छिपाया गया। ब्रश का इस्तेमाल करें।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Wajah tidak ditemukan di sebagian foto, foto itu tidak disembunyikan. Gunakan kuas."
+            "value" : "Wajah tidak ditemukan di sebagian foto, jadi tidak ada yang disembunyikan di sana. Gunakan kuas."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "In qualche foto nessun volto trovato: lì non è nascosto. Usa il pennello."
+            "value" : "Volto non trovato in qualche foto: lì non è nascosto nulla. Usa il pennello."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sem rosto encontrado em alguma foto: ela não foi escondida. Use o pincel."
+            "value" : "Rosto não encontrado em algumas fotos: nelas, nada foi escondido. Use o pincel."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sem rosto encontrado em alguma fotografia: essa não foi escondida. Pode usar o pincel."
+            "value" : "Rosto não encontrado em algumas fotografias: nessas, nada ficou oculto. Use o pincel."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "En az bir fotoğrafta yüz bulunamadı, o fotoğraf gizlenmedi. Fırçayı kullanın."
+            "value" : "Bazı fotoğraflarda yüz bulunamadı, onlarda hiçbir şey gizlenmedi. Fırçayı kullanın."
           }
         }
       }
     },
     "photoPost.mark" : {
-      "comment" : "Post editor (D143), addressed to the professional. Switch: the small Bello Hub mark on the post.",
+      "comment" : "Post editor (D143), addressed to the professional. Switch: the small Bello Hub logo (the app icon) on the post.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "علامة Bello Hub"
+            "value" : "شعار Bello Hub"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bello Hub-Zeichen"
+            "value" : "Logo von Bello Hub"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bello Hub mark"
+            "value" : "Bello Hub logo"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bello Hub mark"
+            "value" : "Bello Hub logo"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Marca Bello Hub"
+            "value" : "Logo de Bello Hub"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Marca Bello Hub"
+            "value" : "Logo de Bello Hub"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Marca Bello Hub"
+            "value" : "Logo de Bello Hub"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Marque Bello Hub"
+            "value" : "Logo Bello Hub"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bello Hub का चिह्न"
+            "value" : "Bello Hub का लोगो"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tanda Bello Hub"
+            "value" : "Logo Bello Hub"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Marchio Bello Hub"
+            "value" : "Logo Bello Hub"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Marca Bello Hub"
+            "value" : "Logo do Bello Hub"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Marca Bello Hub"
+            "value" : "Logótipo do Bello Hub"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bello Hub işareti"
+            "value" : "Bello Hub logosu"
           }
         }
       }
@@ -231098,7 +231098,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّر فتح بعض الصور وهي ليست في المنشور."
+            "value" : "تعذّر فتح بعض الصور، لذا ليست في المنشور."
           }
         },
         "de" : {
@@ -231110,13 +231110,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Some photos couldn’t be opened and are not in the post."
+            "value" : "Some photos couldn't be opened, so they aren't in the post."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Some photos couldn’t be opened and are not in the post."
+            "value" : "Some photos couldn't be opened, so they aren't in the post."
           }
         },
         "es" : {
@@ -231128,13 +231128,13 @@
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Algunas fotos no se pudieron abrir y no están en la publicación."
+            "value" : "Algunas fotos no se pudieron abrir y quedaron fuera de la publicación."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Algunas fotos no se pudieron abrir y no están en la publicación."
+            "value" : "Algunas fotos no se pudieron abrir y quedaron fuera de la publicación."
           }
         },
         "fr" : {
@@ -231152,7 +231152,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Beberapa foto tidak dapat dibuka dan tidak ada di postingan."
+            "value" : "Beberapa foto tidak bisa dibuka, jadi tidak ada di postingan."
           }
         },
         "it" : {
@@ -231164,13 +231164,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Algumas fotos não abriram e não estão no post."
+            "value" : "Algumas fotos não abriram e ficaram fora do post."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Algumas fotografias não abriram e não estão na publicação."
+            "value" : "Algumas fotografias não abriram e ficaram fora da publicação."
           }
         },
         "tr" : {
@@ -231188,67 +231188,67 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لديّ إذن من الشخص الظاهر في الصورة لنشرها. لا يتحمل Bello Hub مسؤولية استخدام الصورة."
+            "value" : "لديّ إذن الشخص الظاهر في الصورة بنشرها. لا يتحمّل Bello Hub مسؤولية استخدام الصورة."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Die Person auf dem Foto hat der Veröffentlichung zugestimmt. Bello Hub ist für die Verwendung des Bildes nicht verantwortlich."
+            "value" : "Ich habe die Erlaubnis der Person auf dem Foto, es zu veröffentlichen. Bello Hub ist für die Verwendung des Bildes nicht verantwortlich."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "I have the permission of the person in the photo to publish. Bello Hub is not responsible for the use of the image."
+            "value" : "I have permission from the person in the photo to publish it. Bello Hub is not responsible for how the image is used."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "I have the permission of the person in the photo to publish. Bello Hub is not responsible for the use of the image."
+            "value" : "I have permission from the person in the photo to publish it. Bello Hub is not responsible for how the image is used."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tengo el permiso de la persona de la foto para publicar. Bello Hub no se hace responsable del uso de la imagen."
+            "value" : "Tengo permiso de la persona de la foto para publicarla. Bello Hub no se hace responsable del uso de la imagen."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tengo el permiso de la persona de la foto para publicar. Bello Hub no se hace responsable del uso de la imagen."
+            "value" : "Tengo permiso de la persona de la foto para publicarla. Bello Hub no se hace responsable del uso de la imagen."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tengo el permiso de la persona de la foto para publicar. Bello Hub no se hace responsable del uso de la imagen."
+            "value" : "Tengo permiso de la persona de la foto para publicarla. Bello Hub no se hace responsable del uso de la imagen."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "J’ai l’autorisation de la personne sur la photo pour publier. Bello Hub n’est pas responsable de l’utilisation de l’image."
+            "value" : "J’ai l’autorisation de la personne photographiée pour publier cette photo. Bello Hub n’est pas responsable de l’utilisation de l’image."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "फ़ोटो में मौजूद व्यक्ति ने प्रकाशित करने की अनुमति दी है। तस्वीर के उपयोग के लिए Bello Hub ज़िम्मेदार नहीं है।"
+            "value" : "फ़ोटो वाले व्यक्ति से इसे प्रकाशित करने की अनुमति मेरे पास है। तस्वीर के इस्तेमाल के लिए Bello Hub ज़िम्मेदार नहीं है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Orang di foto mengizinkan saya mempublikasikannya. Bello Hub tidak bertanggung jawab atas penggunaan gambar."
+            "value" : "Saya punya izin dari orang di foto untuk mempublikasikannya. Bello Hub tidak bertanggung jawab atas penggunaan gambar."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ho il permesso della persona nella foto per pubblicare. Bello Hub non è responsabile dell’uso dell’immagine."
+            "value" : "Ho il permesso della persona nella foto per pubblicarla. Bello Hub non è responsabile dell’uso dell’immagine."
           }
         },
         "pt-BR" : {
@@ -231260,13 +231260,13 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tenho autorização da pessoa da fotografia para publicar. O Bello Hub não se responsabiliza pelo uso da imagem."
+            "value" : "Tenho autorização da pessoa da fotografia para a publicar. O Bello Hub não se responsabiliza pelo uso da imagem."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Yayınlamak için fotoğraftaki kişinin iznini aldım. Görselin kullanımından Bello Hub sorumlu değildir."
+            "value" : "Fotoğrafı yayınlamak için fotoğraftaki kişiden izin aldım. Görselin kullanımından Bello Hub sorumlu değildir."
           }
         }
       }
@@ -231326,7 +231326,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "पोस्ट की झलक"
+            "value" : "पोस्ट का पूर्वावलोकन"
           }
         },
         "id" : {
@@ -231416,7 +231416,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "सत्र %lld"
+            "value" : "सेशन %lld"
           }
         },
         "id" : {
@@ -231434,13 +231434,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%lldª sessão"
+            "value" : "Sessão %lld"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%lld.ª sessão"
+            "value" : "Sessão %lld"
           }
         },
         "tr" : {
@@ -231548,7 +231548,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اسحب"
+            "value" : "للمزيد"
           }
         },
         "de" : {
@@ -231626,7 +231626,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kaydır"
+            "value" : "Kaydırın"
           }
         }
       }
@@ -231728,7 +231728,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "عرض متتابع"
+            "value" : "كاروسيل"
           }
         },
         "de" : {
@@ -231782,7 +231782,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Korsel"
+            "value" : "Carousel"
           }
         },
         "it" : {
@@ -231806,7 +231806,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Döngü"
+            "value" : "Kaydırmalı"
           }
         }
       }
@@ -231842,19 +231842,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Oscuro"
+            "value" : "Oscura"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Oscuro"
+            "value" : "Oscura"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Oscuro"
+            "value" : "Oscura"
           }
         },
         "fr" : {
@@ -231908,13 +231908,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "التقدّم"
+            "value" : "تقدّم"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Verlauf"
+            "value" : "Fortschritt"
           }
         },
         "en" : {
@@ -232058,7 +232058,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Affiancate"
+            "value" : "Fianco a fianco"
           }
         },
         "pt-BR" : {
@@ -232088,13 +232088,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "مقسومة"
+            "value" : "نصفان"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Geteilt"
+            "value" : "Halb und halb"
           }
         },
         "en" : {
@@ -232112,61 +232112,61 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dividida"
+            "value" : "Mitad y mitad"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dividida"
+            "value" : "Mitad y mitad"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dividida"
+            "value" : "Mitad y mitad"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Partagée"
+            "value" : "Moitié-moitié"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "विभाजित"
+            "value" : "आधा-आधा"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Terbagi"
+            "value" : "Belah dua"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Divisa"
+            "value" : "Metà e metà"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Divisória"
+            "value" : "Meio a meio"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Divisória"
+            "value" : "Meio a meio"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bölünmüş"
+            "value" : "Yarı yarıya"
           }
         }
       }
@@ -232364,19 +232364,19 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Die Fotos ließen sich nicht öffnen. Versuch es noch einmal."
+            "value" : "Die Fotos ließen sich nicht öffnen. Versuche es erneut."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The photos could not be opened. Try again."
+            "value" : "Couldn't open the photos. Try again."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The photos could not be opened. Try again."
+            "value" : "Couldn't open the photos. Try again."
           }
         },
         "es" : {
@@ -232400,7 +232400,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Impossible d'ouvrir les photos. Réessayez."
+            "value" : "Impossible d’ouvrir les photos. Réessayez."
           }
         },
         "hi" : {
@@ -232418,7 +232418,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Non è stato possibile aprire le foto. Riprova."
+            "value" : "Impossibile aprire le foto. Riprova."
           }
         },
         "pt-BR" : {
@@ -259490,7 +259490,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pré-visualização"
+            "value" : "Prévia"
           }
         },
         "pt-PT" : {
@@ -263474,7 +263474,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Önce ve sonrayı karşılaştır"
+            "value" : "Öncesi ve sonrasını karşılaştır"
           }
         }
       }
@@ -268892,7 +268892,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Post erstellen"
+            "value" : "Beitrag erstellen"
           }
         },
         "en" : {
@@ -268928,7 +268928,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Créer un post"
+            "value" : "Créer une publication"
           }
         },
         "hi" : {
@@ -268982,7 +268982,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Post zum Verlauf erstellen"
+            "value" : "Beitrag zum Fortschritt erstellen"
           }
         },
         "en" : {
@@ -269018,7 +269018,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Créer un post de l'évolution"
+            "value" : "Créer une publication sur l’évolution"
           }
         },
         "hi" : {
@@ -269072,7 +269072,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Art ändern zu %@"
+            "value" : "Art auf „%@“ ändern"
           }
         },
         "en" : {
@@ -269090,19 +269090,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cambiar tipo a %@"
+            "value" : "Cambiar el tipo a %@"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cambiar tipo a %@"
+            "value" : "Cambiar el tipo a %@"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cambiar tipo a %@"
+            "value" : "Cambiar el tipo a %@"
           }
         },
         "fr" : {
@@ -269120,7 +269120,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ubah jenis ke %@"
+            "value" : "Ganti jenis ke %@"
           }
         },
         "it" : {
@@ -269132,13 +269132,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mudar tipo para %@"
+            "value" : "Trocar o tipo para %@"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mudar o tipo para %@"
+            "value" : "Trocar o tipo para %@"
           }
         },
         "tr" : {
@@ -269327,13 +269327,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld सत्र"
+                  "value" : "%lld सेशन"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld सत्र"
+                  "value" : "%lld सेशन"
                 }
               }
             }
@@ -302264,7 +302264,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Seans %lld"
+            "value" : "%lld. seans"
           }
         }
       }
@@ -333950,7 +333950,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lampu kilat"
+            "value" : "Flash"
           }
         },
         "it" : {
@@ -333986,85 +333986,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يغيّر نوع الصورة"
+            "value" : "يغيّر نوع الصورة."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ändert die Art des Fotos"
+            "value" : "Ändert die Art des Fotos."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Changes the type of photo"
+            "value" : "Changes the photo type."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Changes the type of photo"
+            "value" : "Changes the photo type."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cambia el tipo de foto"
+            "value" : "Cambia el tipo de foto."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cambia el tipo de foto"
+            "value" : "Cambia el tipo de foto."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cambia el tipo de foto"
+            "value" : "Cambia el tipo de foto."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Change le type de photo"
+            "value" : "Change le type de photo."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "फ़ोटो का प्रकार बदलता है"
+            "value" : "फ़ोटो का प्रकार बदलता है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mengubah jenis foto"
+            "value" : "Mengganti jenis foto."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cambia il tipo di foto"
+            "value" : "Cambia il tipo di foto."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Muda o tipo da foto"
+            "value" : "Troca o tipo da foto."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Muda o tipo da fotografia"
+            "value" : "Troca o tipo da fotografia."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fotoğrafın türünü değiştirir"
+            "value" : "Fotoğrafın türünü değiştirir."
           }
         }
       }
@@ -334118,7 +334118,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dernière photo de cette visite : %@"
+            "value" : "Dernière photo de cette visite : %@"
           }
         },
         "hi" : {
@@ -334208,7 +334208,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "iPhone de niveau"
+            "value" : "iPhone droit"
           }
         },
         "hi" : {
@@ -334220,13 +334220,13 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "iPhone sudah lurus"
+            "value" : "iPhone lurus"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "iPhone in piano"
+            "value" : "iPhone dritto"
           }
         },
         "pt-BR" : {
@@ -334262,7 +334262,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "iPhone ist schief"
+            "value" : "iPhone ist gekippt"
           }
         },
         "en" : {
@@ -334304,7 +334304,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "iPhone झुका हुआ है"
+            "value" : "iPhone झुका है"
           }
         },
         "id" : {
@@ -334346,85 +334346,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "الإضاءة ضعيفة: يُفضّل الاقتراب من النافذة أو تشغيل ضوء"
+            "value" : "الإضاءة ضعيفة: يمكن تشغيل مصباح أو الاقتراب من نافذة"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Wenig Licht: geh näher ans Fenster oder mach ein Licht an"
+            "value" : "Wenig Licht: Lampe anmachen oder ans Fenster gehen"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Low light: move near a window or turn on a light"
+            "value" : "Low light: turn on a lamp or move to a window"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Low light: move near a window or turn on a light"
+            "value" : "Low light: turn on a lamp or move to a window"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Poca luz: acércate a la ventana o enciende una luz"
+            "value" : "Poca luz: enciende una luz o acércate a la ventana"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Poca luz: acércate a la ventana o enciende una luz"
+            "value" : "Poca luz: enciende una luz o acércate a la ventana"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Poca luz: acércate a la ventana o enciende una luz"
+            "value" : "Poca luz: enciende una luz o acércate a la ventana"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Peu de lumière : approchez-vous d’une fenêtre ou allumez une lampe"
+            "value" : "Peu de lumière : allumez une lampe ou approchez-vous d’une fenêtre"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "रोशनी कम है: खिड़की के पास आएँ या लाइट जलाएँ"
+            "value" : "रोशनी कम है: लाइट जलाएँ या खिड़की के पास जाएँ"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cahaya kurang: dekati jendela atau nyalakan lampu"
+            "value" : "Cahaya kurang: nyalakan lampu atau dekati jendela"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Poca luce: avvicinati alla finestra o accendi una luce"
+            "value" : "Poca luce: accendi una luce o avvicinati alla finestra"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pouca luz: chegue perto da janela ou acenda uma luz"
+            "value" : "Pouca luz: acenda uma luz ou vá até a janela"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pouca luz: chegue perto da janela ou acenda uma luz"
+            "value" : "Pouca luz: acenda uma luz ou aproxime-se da janela"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Işık az: pencereye yaklaşın veya ışığı açın"
+            "value" : "Işık az: bir lamba açın veya pencereye yaklaşın"
           }
         }
       }
@@ -334436,13 +334436,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "الإضاءة كافية الآن"
+            "value" : "الإضاءة كافية"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Jetzt ist genug Licht da"
+            "value" : "Genug Licht"
           }
         },
         "en" : {
@@ -334460,151 +334460,151 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ahora hay suficiente luz"
+            "value" : "Luz suficiente"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ahora hay suficiente luz"
+            "value" : "Luz suficiente"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ahora hay suficiente luz"
+            "value" : "Luz suficiente"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La lumière est suffisante"
+            "value" : "Lumière suffisante"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "अब रोशनी काफ़ी है"
+            "value" : "रोशनी काफ़ी है"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cahaya sudah cukup"
+            "value" : "Cahaya cukup"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ora la luce è sufficiente"
+            "value" : "Luce sufficiente"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Agora há luz suficiente"
+            "value" : "Luz suficiente"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Agora há luz suficiente"
+            "value" : "Luz suficiente"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Artık ışık yeterli"
+            "value" : "Işık yeterli"
           }
         }
       }
     },
     "treatmentFlow.camera.matched" : {
-      "comment" : "Camera of the visit (W6, D143), addressed to the professional (pt-BR você, pt-PT without você, es/es-MX tú, it tu, fr vous, de du, tr siz, id kamu, hi आप, ar neutral §4.1). Small line over the live picture while she takes an After: the light and the zoom are held at the ones of the Before photo of the same visit. No final period.",
+      "comment" : "Camera of the visit (W6, D143), addressed to the professional (pt-BR você, pt-PT without você, es/es-MX tú, it tu, fr vous, de du, tr siz, id kamu, hi आप, ar neutral §4.1). Small line over the live picture while she takes an After: the light and the zoom are set as they were for the Before photo of the same visit. No final period.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "نفس إضاءة وتقريب صورة قبل"
+            "value" : "الإضاءة والتكبير مضبوطان كما في صورة «قبل»"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Licht und Zoom wie beim Vorher-Foto"
+            "value" : "Licht und Zoom wie beim Vorher-Foto eingestellt"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Same light and zoom as the before photo"
+            "value" : "Light and zoom set like the before photo"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Same light and zoom as the before photo"
+            "value" : "Light and zoom set like the before photo"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Misma luz y zoom que la foto de antes"
+            "value" : "Luz y zoom ajustados como en la foto del antes"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Misma luz y zoom que la foto de antes"
+            "value" : "Luz y zoom ajustados como en la foto del antes"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Misma luz y zoom que la foto de antes"
+            "value" : "Luz y zoom ajustados como en la foto del antes"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Même lumière et même zoom que la photo d’avant"
+            "value" : "Lumière et zoom réglés comme sur la photo avant"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "रोशनी और ज़ूम पहले की फ़ोटो जैसे"
+            "value" : "रोशनी और ज़ूम पहले की फ़ोटो जैसे सेट हैं"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cahaya dan zoom sama dengan foto sebelum"
+            "value" : "Cahaya dan zoom diatur seperti foto sebelum"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Stessa luce e zoom della foto del prima"
+            "value" : "Luce e zoom impostati come nella foto del prima"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mesma luz e zoom da foto de antes"
+            "value" : "Luz e zoom ajustados como na foto de antes"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mesma luz e zoom da fotografia de antes"
+            "value" : "Luz e zoom ajustados como na fotografia de antes"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Işık ve yakınlık önceki fotoğrafla aynı"
+            "value" : "Işık ve yakınlaştırma “Öncesi” fotoğrafıyla aynı"
           }
         }
       }
@@ -334706,7 +334706,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "صورة بعد"
+            "value" : "صورة «بعد»"
           }
         },
         "de" : {
@@ -334730,25 +334730,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Foto de después"
+            "value" : "Foto del después"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Foto de después"
+            "value" : "Foto del después"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Foto de después"
+            "value" : "Foto del después"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Photo d’après"
+            "value" : "Photo après"
           }
         },
         "hi" : {
@@ -334784,7 +334784,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sonraki hâl"
+            "value" : "Sonrası fotoğrafı"
           }
         }
       }
@@ -334796,7 +334796,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "صورة قبل"
+            "value" : "صورة «قبل»"
           }
         },
         "de" : {
@@ -334820,25 +334820,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Foto de antes"
+            "value" : "Foto del antes"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Foto de antes"
+            "value" : "Foto del antes"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Foto de antes"
+            "value" : "Foto del antes"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Photo d’avant"
+            "value" : "Photo avant"
           }
         },
         "hi" : {
@@ -334874,7 +334874,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Önceki hâl"
+            "value" : "Öncesi fotoğrafı"
           }
         }
       }
@@ -334886,13 +334886,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "صورة التقدّم"
+            "value" : "صورة «تقدّم»"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Verlaufsfoto"
+            "value" : "Fortschrittsfoto"
           }
         },
         "en" : {
@@ -335042,7 +335042,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pré-visualização da câmera"
+            "value" : "Prévia da câmera"
           }
         },
         "pt-PT" : {
@@ -335072,7 +335072,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nur bei diesem Besuch gespeichert, nicht in deiner Fotomediathek"
+            "value" : "Nur bei diesem Besuch gespeichert, nicht in deinen Aufnahmen"
           }
         },
         "en" : {
@@ -335258,13 +335258,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "How visible"
+            "value" : "Intensity"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "How visible"
+            "value" : "Intensity"
           }
         },
         "es" : {
@@ -335300,7 +335300,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kejelasan"
+            "value" : "Intensitas"
           }
         },
         "it" : {
@@ -336056,7 +336056,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تقريب 2x"
+            "value" : "تكبير 2x"
           }
         },
         "de" : {
@@ -337418,85 +337418,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّر استخدام هذه الصورة. يمكن تجربة صورة أخرى."
+            "value" : "تعذّر استخدام الصورة. يُرجى إعادة التقاطها أو اختيار أخرى."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dieses Bild ließ sich nicht verwenden. Versuche ein anderes."
+            "value" : "Das Foto ließ sich nicht verwenden. Nimm es neu auf oder wähle ein anderes."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "That picture could not be used. Try another one."
+            "value" : "Couldn't use that photo. Take it again or choose another."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "That picture could not be used. Try another one."
+            "value" : "Couldn't use that photo. Take it again or choose another."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No se ha podido usar esa imagen. Prueba con otra."
+            "value" : "No se ha podido usar esa foto. Repítela o elige otra."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No se pudo usar esa imagen. Prueba con otra."
+            "value" : "No se pudo usar esa foto. Vuelve a tomarla o elige otra."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No se pudo usar esa imagen. Prueba con otra."
+            "value" : "No se pudo usar esa foto. Vuelve a tomarla o elige otra."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cette image n’a pas pu être utilisée. Essayez-en une autre."
+            "value" : "Impossible d’utiliser cette photo. Reprenez-la ou choisissez-en une autre."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "वह तस्वीर इस्तेमाल नहीं हो सकी। दूसरी आज़माएँ।"
+            "value" : "वह फ़ोटो इस्तेमाल नहीं हो सकी। दोबारा लें या दूसरी चुनें।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gambar itu tidak bisa dipakai. Coba yang lain."
+            "value" : "Foto itu tidak bisa dipakai. Ambil ulang atau pilih yang lain."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Non è stato possibile usare questa immagine. Provane un’altra."
+            "value" : "Impossibile usare questa foto. Scattala di nuovo o scegline un’altra."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Não foi possível usar essa imagem. Tente outra."
+            "value" : "Não foi possível usar essa foto. Tire de novo ou escolha outra."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Não foi possível usar essa imagem. Experimente outra."
+            "value" : "Não foi possível usar essa fotografia. Tire novamente ou escolha outra."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bu görsel kullanılamadı. Başka birini deneyin."
+            "value" : "Bu fotoğraf kullanılamadı. Yeniden çekin veya başkasını seçin."
           }
         }
       }
@@ -340826,7 +340826,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sonra"
+            "value" : "Sonrası"
           }
         }
       }
@@ -340916,7 +340916,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Önce"
+            "value" : "Öncesi"
           }
         }
       }
@@ -341654,7 +341654,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Verlauf"
+            "value" : "Fortschritt"
           }
         },
         "en" : {
@@ -341708,7 +341708,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Progresso"
+            "value" : "Progressi"
           }
         },
         "pt-BR" : {
@@ -341996,7 +341996,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Önce ve sonra"
+            "value" : "Öncesi ve sonrası"
           }
         }
       }
@@ -353456,43 +353456,43 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Post mit Vorher und Nachher erstellen"
+            "value" : "Beitrag mit Vorher und Nachher erstellen"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Create a before and after post"
+            "value" : "Create before and after post"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Create a before and after post"
+            "value" : "Create before and after post"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Crear publicación del antes y después"
+            "value" : "Crear publicación de antes y después"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Crear publicación del antes y después"
+            "value" : "Crear publicación de antes y después"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Crear publicación del antes y después"
+            "value" : "Crear publicación de antes y después"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Créer un post avant et après"
+            "value" : "Créer une publication avant et après"
           }
         },
         "hi" : {
@@ -353510,19 +353510,19 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Crea un post prima e dopo"
+            "value" : "Crea post prima e dopo"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Criar post do antes e depois"
+            "value" : "Criar post de antes e depois"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Criar publicação do antes e depois"
+            "value" : "Criar publicação de antes e depois"
           }
         },
         "tr" : {
@@ -353534,91 +353534,91 @@
       }
     },
     "visitForm.next.createPost.detail" : {
-      "comment" : "Saved visit, Next steps: line under that row (visitForm.next.createPost): what the post is for. Brand names stay in Latin. No period.",
+      "comment" : "Saved visit, Next steps: line under that row (visitForm.next.createPost): what the post is for, not that it is already made. Brand names stay in Latin. No period.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "جاهز لـ Instagram وWhatsApp"
+            "value" : "للنشر على Instagram وWhatsApp"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fertig für Instagram und WhatsApp"
+            "value" : "Für Instagram und WhatsApp"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ready for Instagram and WhatsApp"
+            "value" : "For Instagram and WhatsApp"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ready for Instagram and WhatsApp"
+            "value" : "For Instagram and WhatsApp"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lista para Instagram y WhatsApp"
+            "value" : "Para Instagram y WhatsApp"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lista para Instagram y WhatsApp"
+            "value" : "Para Instagram y WhatsApp"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lista para Instagram y WhatsApp"
+            "value" : "Para Instagram y WhatsApp"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Prêt pour Instagram et WhatsApp"
+            "value" : "Pour Instagram et WhatsApp"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Instagram और WhatsApp के लिए तैयार"
+            "value" : "Instagram और WhatsApp के लिए"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Siap untuk Instagram dan WhatsApp"
+            "value" : "Untuk Instagram dan WhatsApp"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pronto per Instagram e WhatsApp"
+            "value" : "Per Instagram e WhatsApp"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pronto para Instagram e WhatsApp"
+            "value" : "Para Instagram e WhatsApp"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pronta para o Instagram e o WhatsApp"
+            "value" : "Para o Instagram e o WhatsApp"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Instagram ve WhatsApp için hazır"
+            "value" : "Instagram ve WhatsApp için"
           }
         }
       }
