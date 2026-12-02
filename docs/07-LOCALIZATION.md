@@ -753,6 +753,32 @@ masculine generic or a verbal noun (*يعود*, *متى موعد عودة %1$@*)
 - **"Optional" next to a question** on the client's form page is its own key (`cl10.optional`) so it agrees with
   "question" (it *facoltativa*, fr *facultative*); `common.optional` stays the field label.
 
+### 4.9 Camera and posts (LANG-29, D143, translator, decided 2026-12-02)
+
+- **Photo kinds.** it *Progressi* (*Foto dei progressi*); de *Fortschritt* (*Fortschrittsfoto*), never *Verlauf*, which is
+  History in the app and sounds clinical on a post. tr *Öncesi / Sonrası* in every place, never *Önce / Sonra* (*Sonra* is
+  Later); in a sentence the kind is quoted (*“Öncesi” fotoğrafı*). it *Foto del prima / del dopo* stays: it is what
+  Italian salons say. ar quotes one kind after *صورة* (*صورة «قبل»*): without quotes it reads as an unfinished phrase; the
+  pair has none (*صور قبل وبعد*).
+- **"Before and after post"** is pt-BR *post de antes e depois*, pt-PT *publicação de antes e depois*, es *publicación de
+  antes y después* (with *de*, the trade's phrase).
+- **Post.** fr *publication* (Instagram's own French word, never *post*); pt-PT *publicação*; id *postingan*.
+- **Story.** pt-PT and pt-BR *Story* (what professionals say); es *Historia*, it *Storia*, tr *Hikâye*, ar *قصة*. Feed is
+  ar *موجز* with no article, as *قصة* and *مربع* beside it; tr *Akış*.
+- **Swipe on a carousel** (her followers read it): id *Geser* (*Lanjut* is Continue); tr *Kaydırın*, the polite form she
+  uses with clients; ar *للمزيد*, because every Arabic word for "swipe" is a gendered command.
+- **To publish** in tr is *yayınlamak*, as in the booking page texts, never *yayımlamak*.
+- **Face** is *cara* in Spain, *rostro* in es-MX and es-419.
+- **Zoom** in tr is *yakınlaştırma / yakınlaştır*, never *büyütme*. **Flash** in id is *Flash*.
+- **Change.** One verb for picking another option (service, plan, photo kind): pt-BR and pt-PT *trocar*, id *ganti*.
+- **Camera roll** in de is *Aufnahmen* in all three texts that name it, never *Fotomediathek* (an imported photo stays there).
+- **Preview** in pt-BR is *Prévia*, camera and quick replies included.
+- **A numbered session** reads the same in a plan and on a post: pt *Sessão 3* (never *3ª sessão*), tr *3. seans*.
+- **A photo that failed** (a shot, an import or a save) says the same two things: it could not be used; take it again or
+  choose another. Never only "try another".
+- **Overlay strength** is *Intensity* in English, as the plan calls it; de *Deckkraft*, tr *Görünürlük*, id *Intensitas*, hi
+  *कितनी दिखे* and ar *درجة الظهور* stay: they name the same slider in native words.
+
 ## 5. Profession catalog
 
 `Resources/Professions/professions-<localization>.json` (flat in the bundle, so the name carries the language): per profession the localized name, suggested services (name, default minutes), suggested tags, default record fields, default follow-up weeks, default contraindications, and terminology options. The prototype's English lists (`Onb-2…Onb-6b`) are the **seed**; write each language natively (Brazil in `16-MARKETS.md` §4; Spain: *esteticista, peluquería, manicura, cejas y pestañas, barbería, micropigmentación y tatuaje, masajista*), not as literal translations. `es-419` and `en-GB` are copies of `es-MX` and `en` with a few names replaced (S3 wrote them in full: the app loads one file per language and never merges). `scripts/check-professions.sh` requires every file to have the same professions, keys, minutes, follow-ups and defaults as English, so a translation can never change behavior; when a language genuinely needs different services, relax that check for it and say why. Mark generated copy `needs_review` for a human native reader (H10). Data, not code: adding a profession never changes Swift. Professions and services that are culturally different are allowed to differ by language (for example henna brows in `hi`/`ar`/`id`, hammam-style massage in `tr`, threading in `hi`); do not add a profession that has no screen support, only catalog entries.

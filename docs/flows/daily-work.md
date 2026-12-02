@@ -310,7 +310,7 @@ Next step shown: the round shutter, then "Save photo" / "Retake" - ✅
 |---|---|---|---|---|
 | Before / After / Progress (menu in the bar; chosen by the app) | the kind of this photo; the previous photo and the light follow it | yes | 🔧 CAM-1 | on the review it shows large with Change |
 | Flash | on or off | yes | ✅ | |
-| Show previous photo + How visible | the last photo over the picture | yes | 🔧 CAM-1 | over the picture, always on screen |
+| Show previous photo + Intensity | the last photo over the picture | yes | 🔧 CAM-1 | over the picture, always on screen |
 | Last photo of this visit | the photo viewer | yes | 🔧 CAM-1 | |
 | Gallery | the system picker, then the review | yes | 🔧 CAM-1 | |
 | 2x (iPhones with a sharp 2x) | zoom | yes | 🔧 CAM-2 | hidden while the Before's zoom is held |
