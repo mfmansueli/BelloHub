@@ -506,7 +506,8 @@
     "treatmentFlow.form.reuseButton": "FC-20",
     "treatmentFlow.form.result.reaction": "RA-12",
     "treatmentFlow.form.result.*": {"does":"O resultado fica escolhido."},
-    "recordFieldsRow": "MA-40"
+    "recordFieldsRow": "MA-40",
+    "OK": "back"
   },
   "areas": [
     {"code": "EN", "title": "Entrada e conta", "intro": "Da primeira abertura até a sua conta.",
