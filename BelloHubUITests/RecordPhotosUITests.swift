@@ -73,7 +73,7 @@ final class RecordPhotosUITests: XCTestCase {
         let filter = app.buttons["clientRecord.photos.filter.before"]
         for _ in 0..<4 where !filter.isHittable { app.swipeDown() }
         filter.tap()
-        XCTAssertTrue(before.waitToExist(timeout: 5))
+        XCTAssertTrue(app.scrollUntilExists(before))
         XCTAssertFalse(after.exists, "the Before filter shows an After")
         XCTAssertFalse(create.exists, "one side of a pair offers a post")
     }
@@ -89,14 +89,13 @@ final class RecordPhotosUITests: XCTestCase {
         let checked = kindItem(app, "Before")
         XCTAssertTrue(checked.waitToBeHittable(timeout: 6), "a long press opens no menu")
         shot("3-long-press")
-        checked.tap()
-        XCTAssertTrue(checked.waitToVanish(timeout: 6))
+        choose(checked)
         XCTAssertTrue(tile.label.contains("Before"), "choosing the kind it has changes it: \(tile.label)")
 
         tile.press(forDuration: 1.2)
         let after = kindItem(app, "After")
         XCTAssertTrue(after.waitToBeHittable(timeout: 6), "a second long press opens no menu")
-        after.tap()
+        choose(after)
 
         XCTAssertTrue(
             XCUIElement.poll(timeout: 10) { tile.label.contains("After") }, "the tile still says \(tile.label)"
@@ -172,6 +171,15 @@ final class RecordPhotosUITests: XCTestCase {
         app.buttons.matching(NSPredicate(
             format: "label == %@ AND NOT (identifier BEGINSWITH 'clientRecord.')", label
         )).firstMatch
+    }
+
+    /// A tap that lands while the menu still grows does nothing, so an open menu is tapped again (as `chooseMenuItem`).
+    private func choose(_ item: XCUIElement) {
+        for _ in 0..<3 where item.exists && item.isHittable {
+            item.tap()
+            if item.waitToVanish(timeout: 3) { return }
+        }
+        XCTAssertFalse(item.exists, "the menu stays open")
     }
 
     /// A PNG for a person to look at, only with `TEST_RUNNER_SHOTS_DIR` set.
