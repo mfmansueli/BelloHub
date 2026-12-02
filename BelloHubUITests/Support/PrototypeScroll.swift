@@ -11,6 +11,12 @@ struct PrototypeScroll {
     let frame: CGRect
     /// How far down the content is, in percent; nil when the scroll view has no bar to say it.
     let progress: Int?
+    private let pages: Int
+
+    /// At most this far from the top, in points; nil when nothing says it.
+    var above: CGFloat? {
+        progress.map { CGFloat($0) / 100 * CGFloat(pages - 1) * frame.height }
+    }
 
     /// Shorter ones are parts of a screen: a text view, the row of a wheel.
     private static let shortest: CGFloat = 180
@@ -27,6 +33,7 @@ struct PrototypeScroll {
             guard let view = Self.withoutBar(in: tree, screen: screen) else { return nil }
             frame = view
             progress = nil
+            pages = 1
             return
         }
         let long = bars.filter { (Self.pages(tree[$0]) ?? 1) > 1 }
@@ -35,6 +42,7 @@ struct PrototypeScroll {
         let seen = owner.rect.intersection(screen), span = tree[bar].rect
         frame = CGRect(x: seen.minX, y: span.minY, width: seen.width, height: span.height)
         progress = Int(tree[bar].value.prefix { $0.isNumber })
+        pages = Self.pages(tree[bar]) ?? 1
     }
 
     /// How far the content of `frame` moved up between two trees of one screen: what most of their elements say, in

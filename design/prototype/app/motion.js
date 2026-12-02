@@ -31,9 +31,45 @@ window.Motion = (() => {
   const pic = (layer) => layer?.querySelector(':scope > .pl-pic') ?? null;
   const image = (layer) => layer?.querySelector(':scope > .pl-pic > img') ?? null;
   const board = (layer) => layer?.querySelector(':scope > .phn') ?? null;
-  const els = (code) => D.hot[code]?.els ?? [];
+  // The parts of a screen where they are now: what scrolls is as far up as its page was scrolled.
+  const long = (code) => D.long[code] ?? null;
+  const down = (code) => (long(code) ? Math.round(P.down(code)) : 0);
+  function els(code) {
+    const hot = D.hot[code], l = long(code);
+    if (!hot) return [];
+    if (!l) return hot.els;
+    const o = down(code);
+    if (hot.now?.o === o) return hot.now.els;
+    const now = [];
+    hot.els.forEach((e, i) => {
+      if (!e.c) { now.push({ ...e, i }); return; }
+      const y = e.y - o + l.t, a = Math.max(y, l.t), z = Math.min(y + e.h, l.b);
+      if (y + e.h / 2 > l.t && y + e.h / 2 < l.b && z - a >= 12) now.push({ ...e, y: a, h: z - a, i });
+    });
+    hot.now = { o, els: now };
+    return now;
+  }
+  const partOf = (code, hot) => { const i = Number(hot.dataset.i), l = els(code); return long(code) ? l.find((e) => e.i === i) : l[i]; };
+  const viewOf = (layer) => layer?.view ?? (layer && isLong(layer) ? layer : null);
+  const roomOf = (v) => v.scrollHeight - v.clientHeight;
+  const mark = (layer) => pic(layer).querySelector(':scope > .pl-mark');
+  const strip = (layer) => layer?.querySelector('.pl-strip') ?? null;
+  // Where a copy made for the point y of the screen lives: in the page that scrolls, so it moves with it, or over the picture.
+  function home(layer, y) {
+    const l = long(layer.dataset.code), s = strip(layer);
+    if (!l || !s || y < l.t || y > l.b) return null;
+    const o = down(layer.dataset.code);
+    let n = s.querySelector(':scope > .mo-dock[data-o="' + o + '"]');
+    if (!n) {
+      n = div('mo-dock', -l.x, o - l.t, W, H);
+      n.dataset.o = o;
+      s.insertBefore(n, s.querySelector('.pl-hot'));
+    }
+    return n;
+  }
+  const lay = (layer, n, y) => { const d = home(layer, y); if (d) d.append(n); else pic(layer).insertBefore(n, mark(layer)); return n; };
   // Longer than the phone: it scrolls by itself.
-  const isLong = (layer) => { const s = D.screens[layer.dataset.code]; return board(layer) || !s?.r ? layer.scrollHeight > layer.clientHeight + 16 : s.r * layer.clientWidth > layer.clientHeight + 3; };
+  const isLong = (layer) => { if (long(layer.dataset.code)) return false; const s = D.screens[layer.dataset.code]; return board(layer) || !s?.r ? layer.scrollHeight > layer.clientHeight + 16 : s.r * layer.clientWidth > layer.clientHeight + 3; };
   const isWeb = (code) => /^WB-/.test(code) || Boolean(document.getElementById('b-' + code)?.content.querySelector('.phn.wb,.phn.wb2'));
   const root = (code) => { if (J.same?.[code]) return root(J.same[code]); for (let i = 0; i < 6; i++) { const of = (D.screens[code] ?? D.boards[code])?.of; if (!of || of === code) break; code = of; } return J.same?.[code] ? root(J.same[code]) : code; };
   const outside = (code) => els(code).find((e) => e.k === 'dismiss' && e.x <= 1 && e.y <= 1 && e.w >= W - 2);
@@ -46,21 +82,36 @@ window.Motion = (() => {
 
   // ----- reading a picture, one point at a time -----
   const cache = new Map();
-  function facts(code, img) {
+  const keyOf = (code) => D.screens[code]?.f + (long(code) ? '@' + down(code) : '');
+  // The screen as it is now: the page scrolled, under its bars.
+  function composed(img, page, bar, l, o) {
+    const k = img.naturalWidth / W, c = canvas(img.naturalWidth, img.naturalHeight), x = c.getContext('2d'), q = page.naturalWidth / l.w, h = l.b - l.t;
+    x.drawImage(img, 0, 0);
+    x.drawImage(page, 0, o * q, page.naturalWidth, h * q, l.x * k, l.t * k, l.w * k, h * k);
+    if (!l.tabs || !bar?.naturalWidth) return c;
+    x.beginPath();
+    x.roundRect(20 * k, 791 * k, 362 * k, 62 * k, 31 * k);
+    x.clip();
+    x.drawImage(bar, 20 * k, 791 * k, 362 * k, 62 * k);
+    return c;
+  }
+  function facts(code, img, page, bar) {
     const file = D.screens[code]?.f;
     if (!file || !img || !img.complete || !img.naturalWidth) return null;
-    let f = cache.get(file);
-    if (f) { cache.delete(file); cache.set(file, f); return f; }
+    const l = long(code), o = down(code), key = keyOf(code), far2 = l && Math.abs(o - l.at) > 1;
+    let f = cache.get(key);
+    if (f) { cache.delete(key); cache.set(key, f); return f; }
+    if (far2 && !page?.naturalWidth) return null;
     const k = img.naturalWidth / W, full = img.naturalHeight / k, h = Math.min(Math.round(full), 1000);
-    const c = canvas(W, h), x = c.getContext('2d', { willReadFrequently: true });
+    const c = canvas(W, h), x = c.getContext('2d', { willReadFrequently: true }), source = far2 ? composed(img, page, bar, l, o) : img;
     x.imageSmoothingQuality = 'high';
-    x.drawImage(img, 0, 0, img.naturalWidth, h * k, 0, 0, W, h);
-    f = { code, img, k, h, full, px: x.getImageData(0, 0, W, h).data };
-    cache.set(file, f);
+    x.drawImage(source, 0, 0, img.naturalWidth, h * k, 0, 0, W, h);
+    f = { code, img: source, k, h, full, px: x.getImageData(0, 0, W, h).data };
+    cache.set(key, f);
     if (cache.size > 10) cache.delete(cache.keys().next().value);
     return f;
   }
-  const of = (layer) => layer && D.screens[layer.dataset.code]?.f && !board(layer) ? facts(layer.dataset.code, image(layer)) : null;
+  const of = (layer) => layer && D.screens[layer.dataset.code]?.f && !board(layer) ? facts(layer.dataset.code, image(layer), strip(layer)?.querySelector('img'), layer.querySelector('.pl-tabs img')) : null;
   const at = (f, x, y) => {
     const i = (Math.min(f.h - 1, Math.max(0, Math.round(y))) * W + Math.min(W - 1, Math.max(0, Math.round(x)))) * 4;
     return [f.px[i], f.px[i + 1], f.px[i + 2]];
@@ -146,6 +197,7 @@ window.Motion = (() => {
   const noNav = (code) => (J.noNav ?? []).includes(root(code));
   const isTabRoot = (code) => D.tabs.includes(root(code));
   function navEnd(code) {
+    if (long(code)) return long(code).t;
     const from = sheetTop(code);
     let y = from ? from + 18 : 54;
     for (const e of els(code)) if (e.k !== 'tab' && e !== outside(code) && e.h <= 60 && e.w < 220 && e.y >= from + 2 && e.y + e.h / 2 < from + (from ? 62 : 108)) y = Math.max(y, e.y + e.h + 6);
@@ -154,6 +206,7 @@ window.Motion = (() => {
   }
   function barTop(code) {
     if (isTabRoot(code) || isWeb(code)) return 0;
+    if (long(code)) return long(code).b < 860 ? long(code).b : 0;
     const tabs = hasTabs(code), low = tabs ? 792 : 830;
     const rows = els(code).filter((e) => e.k !== 'tab' && e !== outside(code) && e.y >= (tabs ? 700 : 690) && e.y + e.h <= (tabs ? 794 : H) && e.h >= 36 && (e.w >= 300 || (e.w >= 130 && e.y >= 715)));
     if (!rows.length) return 0;
@@ -339,10 +392,12 @@ window.Motion = (() => {
   };
   function soon(code) {
     if (!code || !D.screens[code]?.f || kept.has(code)) return;
-    kept.set(code, P.picture(D.screens[code].f, ''));
+    const img = P.picture(D.screens[code].f, '');
+    if (long(code)) { img.page = P.picture(long(code).f, ''); if (long(code).tabs) img.bar = P.picture(long(code).tabs, ''); }
+    kept.set(code, img);
     if (kept.size > 14) kept.delete(kept.keys().next().value);
   }
-  const ahead = (code) => { soon(code); return facts(code, kept.get(code)); };
+  const ahead = (code) => { soon(code); return facts(code, kept.get(code), kept.get(code)?.page, kept.get(code)?.bar); };
 
   // ----- one movement at a time -----
   const A = (r, n, frames, options) => { const a = n.animate(frames, { fill: 'both', ...options }); r.anims.push(a); return a; };
@@ -363,7 +418,6 @@ window.Motion = (() => {
 
   // ----- which movement -----
   const steps = (p, c) => (J.steps ?? []).find((row) => row.some((x) => x === root(p) || x === p) && row.some((x) => x === root(c) || x === c));
-  const scrollOf = (p, c) => (D.screens[p]?.below === c || D.screens[c]?.above === p ? 1 : D.screens[p]?.above === c || D.screens[c]?.below === p ? -1 : 0);
   function isCover(code) {
     if ((J.covers ?? []).includes(code) || (J.covers ?? []).includes(root(code))) return true;
     if (hasBack(code) || hasTabs(code) || outside(code)) return false;
@@ -374,7 +428,7 @@ window.Motion = (() => {
     const said = J.pairs?.[p + '>' + c] ?? J.how?.[c];
     if (said) return said;
     const drawn = document.getElementById('b-' + c)?.content;
-    if (isWeb(c)) return (D.hot[c] && outside(c)) || drawn?.querySelector('.phn > .sheet,.phn > .menu,.phn > .ask') ? 'websheet' : scrollOf(p, c) ? 'scroll' : 'fade';
+    if (isWeb(c)) return (D.hot[c] && outside(c)) || drawn?.querySelector('.phn > .sheet,.phn > .menu,.phn > .ask') ? 'websheet' : 'fade';
     if (isWeb(p)) return drawn || how !== 'push' ? 'fade' : 'push';
     if (drawn) {
       const from = document.getElementById('b-' + p)?.content, sheet = drawn.querySelector('.phn > .sheet');
@@ -388,9 +442,7 @@ window.Motion = (() => {
     if (!D.screens[c]?.f) return 'push';
     if (isPop(c)) return 'pop';
     if (isPop(p)) return 'fade';
-    if (how === 'replace' && scrollOf(p, c)) return 'scroll';
     if (steps(p, c)) return root(p) === root(c) ? 'state' : 'step';
-    if (scrollOf(p, c)) return 'scroll';
     const oc = outside(c), op = D.hot[p] ? outside(p) : null;
     if (oc) {
       if (op && op.h === oc.h) return root(p) === root(c) ? 'state' : hasBack(c) ? 'sheetpush' : hasBack(p) && !hasBack(c) ? 'sheetpop' : p.slice(0, 2) === c.slice(0, 2) ? 'state' : 'sheet';
@@ -478,7 +530,7 @@ window.Motion = (() => {
   function dress(r, late) {
     const { next, code } = r, f = of(next), fresh = !r.back && code !== r.from;
     const pair = D.replaces[r.from] === code || D.replaces[code] === r.from;
-    const sameScreen = ['state', 'scroll', 'pop', 'page'].includes(r.kind);
+    const sameScreen = ['state', 'pop', 'page'].includes(r.kind);
     let arrives = fresh && !sameScreen && !late && !pair && !['reveal', 'uncover', 'return'].includes(r.kind);
     if (arrives && r.how === 'tab') { arrives = !seenTabs.has(code); }
     if (D.tabs.includes(code)) seenTabs.add(code);
@@ -486,12 +538,10 @@ window.Motion = (() => {
     if (f) compare(next, code);
     if (f) effects(next, f, code, { fresh: fresh && !pair, timing, direct: r.how === 'none', from: r.from, kind: r.kind });
     else if (board(next)) boardEffects(next, { fresh, direct: r.how === 'none' });
-    const s = D.screens[code];
-    for (const c of [s?.below, s?.above, J.pager?.[code]?.next, J.pager?.[code]?.prev]) soon(c);
+    for (const c of [J.pager?.[code]?.next, J.pager?.[code]?.prev]) soon(c);
     const stack = P.stack();
     if (stack.length > 1) soon(P.shown(stack[stack.length - 2].code));
-    const long = isLong(next);
-    next.style.touchAction = long || board(next) ? 'pan-y' : 'none';
+    next.style.touchAction = isLong(next) ? 'pan-y' : 'none';
   }
 
   // ----- the movements -----
@@ -518,7 +568,6 @@ window.Motion = (() => {
     zoom(r) { zoom(r); },
     flash(r) { go.fade(r); if (!r.back) flash(); },
     state(r, paged) { change(r, paged); },
-    scroll(r) { scrollTo(r); },
     step(r) { stepTo(r); },
     working(r) { working(r); },
   };
@@ -542,8 +591,8 @@ window.Motion = (() => {
     if (!a || !b || isWeb(r.code) || isWeb(r.from) || sheetTop(r.code) || sheetTop(r.from)) return;
     const tabs = hasTabs(r.code) && hasTabs(r.from);
     for (const [layer, f] of [[r.old, a], [r.next, b]]) {
-      const box = pic(layer), hots = box.querySelector('.pl-hot');
-      const add = (n) => { n.classList.add('mo-x'); r.made.push(n); box.insertBefore(n, hots); };
+      const box = pic(layer), over = mark(layer);
+      const add = (n) => { n.classList.add('mo-x'); r.made.push(n); box.insertBefore(n, over); };
       add(plate(f, 14, 38));
       if (tabs) add(plate(f, 786, 72, 16, 370));
     }
@@ -909,57 +958,6 @@ window.Motion = (() => {
     finish(r, last);
   }
 
-  // ----- scrolling between two parts of the same screen -----
-  // How far b is below a: the rows of a, dy lower, are the first rows of b.
-  function shift(a, b, y0, y1) {
-    const key = a.code + '|' + b.code;
-    if (b.shiftKey === key) return b.shift;
-    const ra = rowsOf(a), rb = rowsOf(b);
-    let best = null;
-    y1 = Math.min(y1, a.h, b.h);
-    for (let dy = 24; dy < y1 - y0 - 46; dy++) {
-      let s = 0, n = 0;
-      for (let y = y0 + 22; y < y1 - dy; y += 2) if (rowInk(ra, y + dy) || rowInk(rb, y)) { s += rowGap(ra, y + dy, rb, y); n++; if (n > 24 && s / n > 9) break; }
-      if (n > 14 && s / n < 4.5 && (!best || s / n < best.v)) best = { dy, v: s / n };
-    }
-    b.shiftKey = key;
-    return (b.shift = best ? best.dy : 0);
-  }
-  function scrollStage(a, b, codeA, codeB) {             // a is above, b below
-    const y0 = Math.max(navEnd(codeA), navEnd(codeB)), bar = barTop(codeA) && barTop(codeB) ? Math.max(barTop(codeA), barTop(codeB)) : 0;
-    const y1 = bar || (hasTabs(codeA) ? 786 : H), real = shift(a, b, y0, y1), dy = real || y1 - y0;
-    const stage = div('mo-fix mo-stage', 0, 0, W, H), view = div('mo-view', 0, y0, W, y1 - y0), paper = div('mo-sheet', 0, 0, W, y1 - y0);
-    const ground = plate(a, y0, y1 - y0);
-    ground.style.top = 0;
-    view.append(ground, paper);
-    const first = cut(a, 0, y0, W, y1 - y0), rest = cut(b, 0, Math.max(y0, y1 - dy), W, Math.min(dy, y1 - y0));
-    first.style.top = 0;
-    rest.style.top = pt(y1 - y0);
-    if (!real) rest.style.maskImage = 'linear-gradient(transparent,#000 ' + pt(30) + ')';   // the bar's blur of that picture
-    paper.append(first, rest);
-    const bars = [];
-    for (const [y, h] of [[0, y0], [y1, H - y1]]) {
-      if (h < 2) continue;
-      const one = cut(a, 0, y, W, h), two = cut(b, 0, y, W, h);
-      two.style.opacity = 0;
-      stage.append(one, two);
-      bars.push(two);
-    }
-    stage.append(view);
-    return { stage, dy, move(p) { paper.style.transform = 'translateY(' + -p * S() + 'px)'; for (const n of bars) n.style.opacity = Math.max(0, Math.min(1, p / Math.min(dy, 60))); }, paper, bars };
-  }
-  function scrollTo(r) {
-    const down = r.back ? scrollOf(r.code, r.from) < 0 : scrollOf(r.from, r.code) > 0;
-    const a = of(down ? r.old : r.next), b = of(down ? r.next : r.old);
-    if (!a || !b) { go.fade(r); return; }
-    if (isWeb(r.code)) { finish(r, A(r, r.next, [{ opacity: 0, transform: 'translateY(' + (down ? 60 : -60) * S() + 'px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: EASE })); return; }
-    const q = scrollStage(a, b, down ? r.from : r.code, down ? r.code : r.from);
-    made(r, q.stage);
-    const from = down ? 0 : q.dy, to = down ? q.dy : 0, o = { duration: 480, easing: IOS };
-    for (const n of q.bars) A(r, n, [{ opacity: down ? 0 : 1 }, { opacity: down ? 1 : 0 }], { duration: 260 });
-    finish(r, A(r, q.paper, [{ transform: 'translateY(' + -from * S() + 'px)' }, { transform: 'translateY(' + -to * S() + 'px)' }], o));
-  }
-
   // ----- the setup's steps: the page slides under a bar that stays -----
   function stepTo(r) {
     const a = of(r.old), b = of(r.next);
@@ -1022,8 +1020,9 @@ window.Motion = (() => {
       box.append(t);
       if (r?.tabs) { t.style.visibility = 'hidden'; r.after.push(() => { t.style.visibility = ''; }); }   // one tab bar at a time
     }
-    pic(layer).insertBefore(box, pic(layer).querySelector('.pl-hot'));
+    pic(layer).insertBefore(box, mark(layer));
     const off = () => box.remove();
+    layer.view?.addEventListener('scroll', off, { once: true });   // it is a copy of the page where it was
     Promise.all(anims.map((a) => a.finished.catch(() => {}))).then(off);
     setTimeout(off, 1500);
     return (y) => { const i = rows.findIndex(([a, z]) => y >= a && y < z); return i < 0 ? (bar && y >= bar ? 180 : 0) : i < 9 ? i * 40 : 360; };
@@ -1043,16 +1042,14 @@ window.Motion = (() => {
   // ----- what a screen does when it appears -----
   function effects(layer, f, code, how) {
     const box = pic(layer), list = [...(J.fx?.[code] ?? [])], skip = J.skip?.[code] ?? [];
-    let fx = box.querySelector(':scope > .mo-fx');
-    fx?.remove();
-    fx = div('mo-fx', 0, 0, W, Math.min(f.full, H));
-    box.insertBefore(fx, box.querySelector('.pl-hot'));
+    for (const n of box.querySelectorAll('.mo-fx')) n.remove();
+    const fx = (y) => { const q = home(layer, y) ?? box; let n = q.querySelector(':scope > .mo-fx'); if (!n) { n = div('mo-fx', 0, 0, W, Math.min(f.full, H)); q.insertBefore(n, q === box ? mark(layer) : null); } return n; };
     const put = (n, y) => {                              // an effect rises with the block it stands on
-      fx.append(n);
+      fx(y).append(n);
       if (how.timing) n.animate(RISE(S()), { duration: 560, delay: how.timing(y), easing: EASE, fill: 'backwards' });
       return n;
     };
-    const had = D.screens[how.from]?.f ? cache.get(D.screens[how.from].f) : null;
+    const had = D.screens[how.from]?.f ? cache.get(keyOf(how.from)) : null;
     if (!skip.includes('seal') && how.fresh && how.kind !== 'pop') for (const q of seals(f)) if (!(had?.seals ?? []).some((x) => Math.abs(x.y - q.y) < 4)) list.push(q);
     const h = skip.includes('hero') || (D.screens[how.from]?.f && how.kind === 'pop') ? null : heroKind(code);
     if (h && hero(f)) list.push({ t: 'hero', ...hero(f), ...h });
@@ -1229,7 +1226,7 @@ window.Motion = (() => {
     if (!box || box.querySelector('.mo-skel')) return;
     const n = div('mo-skel', 0, 0, W, H);
     for (const [y, h] of [[132, 88], [244, 120], [388, 90]]) n.append(div('mo-bone', 20, y, 362, h));
-    box.insertBefore(n, box.querySelector('.pl-hot'));
+    box.insertBefore(n, mark(layer));
     loaded.then(() => { const a = n.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 280, easing: EASE, fill: 'both' }); a.onfinish = () => n.remove(); });
   }
 
@@ -1237,14 +1234,14 @@ window.Motion = (() => {
   let pressed = null;
   function press(target, x, y) {
     release();
-    const s = S(), hot = target.closest('.pl-hot'), layer = target.closest('.pl-layer');
+    const hot = target.closest('.pl-hot'), layer = target.closest('.pl-layer');
     if (!layer) return;
     if (!hot) {
       const n = target.closest('[data-to],[data-toggle]');
       if (n && board(layer) && !n.closest('.tabs')) { n.classList.add('mo-down'); pressed = { n }; }
       return;
     }
-    const code = layer.dataset.code, f = of(layer), e = els(code).find((q) => Math.abs(hot.offsetLeft / s - q.x) < 1.5 && Math.abs(hot.offsetTop / s - q.y) < 1.5 && Math.abs(hot.offsetWidth / s - q.w) < 1.5 && Math.abs(hot.offsetHeight / s - q.h) < 1.5);
+    const code = layer.dataset.code, f = of(layer), e = partOf(code, hot);
     if (!f || !e || ['tab', 'field', 'segment', 'switch', 'other'].includes(e.k) || e.off || e === outside(code) || e.w * e.h > W * H * .4) return;
     let q = { x: e.x, y: e.y, w: e.w, h: e.h };
     if (q.w >= 400 && q.h > 90) q = { x: 20, y: q.y + 16, w: 362, h: 52 };
@@ -1257,7 +1254,7 @@ window.Motion = (() => {
     if (!glass) box.append(patch(f, q.x - 2, q.y - 1, Math.min(q.w + 4, W - q.x), q.h + 2));
     else c.style.borderRadius = pt(q.h / 2);
     box.append(c);
-    hot.parentElement.insertBefore(box, hot.parentElement.querySelector('.pl-hot'));
+    if (e.c) lay(layer, box, q.y + q.h / 2); else pic(layer).insertBefore(box, mark(layer));
     const a = c.animate([{ transform: 'none', filter: 'brightness(1)' }, { transform: 'scale(' + k + ')', filter: 'brightness(' + (glass ? 1.02 : .975) + ')' }], { duration: 240, easing: EASE, fill: 'both' });
     pressed = { box, c, k, a, glass };
   }
@@ -1285,14 +1282,13 @@ window.Motion = (() => {
     return n;
   }
   function flipSwitch(layer, hot) {
-    const f = of(layer), code = layer.dataset.code, s = S();
-    if (!f) return;
-    const x = hot.offsetLeft / s, y = hot.offsetTop / s;
-    const q = switches(f, code).find((w) => (Math.abs(w.el.x - x) < 2 && Math.abs(w.el.y - y) < 2)) ?? switches(f, code).find((w) => w.y + 14 > y && w.y + 14 < y + hot.offsetHeight / s);
+    const f = of(layer), code = layer.dataset.code, e = partOf(code, hot);
+    if (!f || !e) return;
+    const q = switches(f, code).find((w) => w.el === e || w.el.i !== undefined && w.el.i === e.i) ?? switches(f, code).find((w) => w.y + 14 > e.y && w.y + 14 < e.y + e.h);
     if (!q) return;
-    const box = pic(layer), key = Math.round(q.y);
+    const box = pic(layer), key = Math.round(q.y + (e.c ? down(code) : 0));   // the place in the page: it is the same when it scrolls
     let n = [...box.querySelectorAll('.mo-switch')].find((w) => Math.abs(Number(w.dataset.y) - key) < 6);
-    if (!n) { n = knob(f, q, q.on); n.dataset.y = key; box.insertBefore(n, box.querySelector('.pl-hot')); n.offsetWidth; }
+    if (!n) { n = knob(f, q, q.on); n.dataset.y = key; lay(layer, n, q.y + 14); n.offsetWidth; }
     n.classList.toggle('mo-on');
     return true;
   }
@@ -1307,7 +1303,7 @@ window.Motion = (() => {
   }
   function focus(layer, hot) {
     phone.querySelector('.mo-focus')?.remove();
-    const f = of(layer), e = els(layer.dataset.code).find((q) => Math.abs(hot.offsetLeft / S() - q.x) < 1.5 && Math.abs(hot.offsetTop / S() - q.y) < 1.5);
+    const f = of(layer), e = partOf(layer.dataset.code, hot);
     if (!f || !e || e.k !== 'field' || e.y + e.h > f.h) return;
     const web = isWeb(layer.dataset.code), mid = e.h > 60 ? e.y + 24 : e.y + e.h / 2, back = at(f, e.x + e.w - 9, mid);
     let a = 0, z = 0, dark = 255;
@@ -1318,7 +1314,7 @@ window.Motion = (() => {
     n.style.borderRadius = pt(e.h < 46 ? e.h / 2 : 14);
     if (web) n.classList.add('mo-web');
     n.append(bar);
-    pic(layer).insertBefore(n, pic(layer).querySelector('.pl-hot'));
+    if (e.c) lay(layer, n, mid); else pic(layer).insertBefore(n, mark(layer));
     return true;
   }
   function flash() {
@@ -1328,7 +1324,7 @@ window.Motion = (() => {
   }
 
   // ----- fingers and the mouse -----
-  let g = null, spare = null, block = 0, lastWheel = null;
+  let g = null, spare = null, block = 0, lastWheel = null, rolling = 0;
   const point = (e) => { const q = phone.getBoundingClientRect(), s = q.width / W; return [(e.clientX - q.left) / s, (e.clientY - q.top) / s]; };
   function under() {                                     // the screen below this one, ready to be seen
     const stack = P.stack();
@@ -1336,29 +1332,43 @@ window.Motion = (() => {
     return P.shown(stack[stack.length - 2].code);
   }
   function startGesture(e) {
-    if (calm.matches || run || e.button > 0) return;
+    cancelAnimationFrame(rolling);
+    if (run || e.button > 0) return;
     const layer = top();
     if (!layer || !layer.contains(e.target)) return;
     const [x, y] = point(e), range = e.target.closest?.('.mo-grip');
-    g = { id: e.pointerId, x, y, lx: x, ly: y, t: performance.now(), layer, code: layer.dataset.code, kind: range ? 'grip' : null, range, moves: [] };
+    if (calm.matches && (range || e.pointerType === 'touch')) return;
+    g = { id: e.pointerId, x, y, lx: x, ly: y, t: performance.now(), layer, code: layer.dataset.code, kind: range ? 'grip' : null, range, moves: [], touch: e.pointerType === 'touch', inView: Boolean(viewOf(layer)?.contains(e.target)) };
     if (range) range.mo.start(x);
   }
   function decide(dx, dy) {
-    const { layer, code } = g, j = J.pager?.[code], across = Math.abs(dx) > Math.abs(dy) * 1.2, long = isLong(layer), web = isWeb(code);
-    const s = D.screens[code], kind = kindNow();
+    const { layer, code } = g, j = J.pager?.[code], across = Math.abs(dx) > Math.abs(dy) * 1.2, kind = kindNow();
+    const v = viewOf(layer), scrolls = Boolean(v) && g.inView && roomOf(v) > 1, atTop = !scrolls || v.scrollTop < 1;
+    const roll = { kind: scrolls && !g.touch ? 'roll' : 'no', v };     // a finger scrolls by itself; the mouse drags
+    if (calm.matches) return across ? { kind: 'no' } : roll;
     if (across) {
       if (j && g.y > j.y && g.y < 780 && g.x > 26) { const to = dx < 0 ? j.next : j.prev; return { kind: 'page', to, f: to ? ahead(to) : null }; }
       if (dx > 0 && g.x < 30 && under() && ['push', 'sheetpush', 'step', 'uncover'].includes(kind)) return { kind: 'pop' };
       return { kind: 'no' };
     }
     const t = sheetTop(code) || (board(layer)?.querySelector(':scope > .sheet') ? sheetY(layer) : 0);
-    if (dy > 0 && t && under() && (g.y < t + 90 || !s?.above) && !(long && layer.scrollTop > 2)) return { kind: 'sheet', t };
-    if (web || board(layer) || long) return { kind: 'no' };
-    if (dy < 0 && s?.below && D.screens[s.below]?.f) return { kind: 'scroll', to: s.below, down: true };
-    if (dy > 0 && s?.above && D.screens[s.above]?.f) return { kind: 'scroll', to: s.above, down: false };
-    if (dy > 0 && !t && !outside(code)) return { kind: 'pull', wheel: (J.refresh ?? []).includes(root(code)) };
-    if (dy < 0 && !t && !outside(code)) return { kind: 'pull', wheel: false };
-    return { kind: 'no' };
+    if (dy > 0 && t && under() && (g.y < t + 90 || atTop)) return { kind: 'sheet', t };
+    if (pulls(layer, dy, atTop)) return { kind: 'pull', wheel: true };
+    if (scrolls || v === layer) return roll;
+    if (isWeb(code) || board(layer) || long(code) || t || outside(code)) return { kind: 'no' };
+    return { kind: 'pull', wheel: false };
+  }
+  // Pulled down at its top, this screen brings news.
+  const pulls = (layer, dy, atTop) => dy > 0 && atTop && !board(layer) && !isWeb(layer.dataset.code) && !outside(layer.dataset.code) && !sheetTop(layer.dataset.code) && (J.refresh ?? []).includes(root(layer.dataset.code));
+  // A finger that pulls down at the top moves the sheet or brings news: the page must not take it.
+  function claim(e) {
+    if (!g?.touch || e.touches.length > 1 || !e.cancelable) return;
+    if (g.kind && g.kind !== 'no') { e.preventDefault(); return; }
+    if (g.kind || calm.matches) return;
+    const [x, y] = point(e.touches[0]), dx = x - g.x, dy = y - g.y, v = viewOf(g.layer);
+    if (dy <= 0 || Math.abs(dx) > dy || (v && g.inView && v.scrollTop >= 1)) return;
+    const t = sheetTop(g.code) || (board(g.layer)?.querySelector(':scope > .sheet') ? 1 : 0);
+    if ((t && under()) || pulls(g.layer, dy, true)) e.preventDefault();
   }
   const sheetY = (layer) => { const n = board(layer).querySelector(':scope > .sheet'); return n ? n.offsetTop : 0; };
   function kindNow() {                                   // how the screen on top got here
@@ -1402,17 +1412,14 @@ window.Motion = (() => {
       else if (board(layer)) { g.dim.style.background = getComputedStyle(board(layer)).backgroundColor; board(layer).classList.add('mo-see'); g.n = board(layer).querySelector(':scope > .sheet'); } else layer.style.clipPath = clipOf(sheetShape(layer));
       return true;
     }
-    const f = of(layer);
-    if (!f) return false;
-    if (g.kind === 'scroll') {
-      const b = ahead(g.to);
-      if (!b) return false;
-      const q = scrollStage(g.down ? f : b, g.down ? b : f, g.down ? code : g.to, g.down ? g.to : code);
-      phone.insertBefore(q.stage, note);
-      g.q = q; g.p = g.down ? 0 : q.dy;
-      q.move(g.p);
+    if (g.kind === 'roll') {
+      g.unit = layer.unit ? layer.unit() : S();
+      g.s0 = g.v.scrollTop;
+      g.soft = strip(layer);
       return true;
     }
+    const f = of(layer);
+    if (!f) return false;
     if (g.kind === 'page') {
       const y0 = J.pager[code].y, stage = div('mo-view', 0, y0, W, 786 - y0), paper = div('mo-sheet', 0, 0, W, 786 - y0);
       const ground = plate(f, y0, 786 - y0), one = cut(f, 0, y0, W, 786 - y0);
@@ -1449,11 +1456,11 @@ window.Motion = (() => {
       g.d = dy > 0 ? dy : rubber(dy) * .3;
       if (g.n) g.n.style.transform = 'translateY(' + g.d + 'px)'; else g.layer.style.transform = 'translateY(' + g.d * s + 'px)';
       g.dim.style.opacity = (g.n ? 1 : .2) * (1 - Math.max(0, g.d) / (H - g.t));
-    } else if (g.kind === 'scroll') {
-      let p = (g.down ? 0 : g.q.dy) - dy;
-      if (p < 0) p = rubber(p); else if (p > g.q.dy) p = g.q.dy + rubber(p - g.q.dy);
-      g.p = p;
-      g.q.move(p);
+    } else if (g.kind === 'roll') {
+      const want = g.s0 - dy * g.unit, room = roomOf(g.v), over = want < 0 ? want : Math.max(0, want - room);
+      g.v.scrollTop = want;
+      g.over = over ? -rubber(over / g.unit) : 0;
+      if (g.soft) g.soft.style.transform = g.over ? 'translateY(' + g.over * s + 'px)' : '';
     } else if (g.kind === 'page') {
       g.d = g.f ? dx : rubber(dx);
       g.paper.style.transform = 'translateX(' + g.d * s + 'px)';
@@ -1503,11 +1510,8 @@ window.Motion = (() => {
         q.dim?.remove();
         for (const n of q.made ?? []) n.remove();
       });
-    } else if (q.kind === 'scroll') {
-      const dy = q.q.dy, ok = q.down ? q.p > dy * .3 || vy < -.4 : q.p < dy * .7 || vy > .4, end = (q.down ? ok : !ok) ? dy : 0;
-      const a = [to(q.q.paper, { transform: 'translateY(' + -end * s + 'px)' }, 380)];
-      for (const n of q.q.bars) a.push(n.animate([{ opacity: n.style.opacity }, { opacity: end ? 1 : 0 }], { duration: 240, fill: 'both' }));
-      done(a, () => { if (!ok) { q.q.stage.remove(); return; } hold = { kind: 'scroll', stage: q.q.stage }; P.swap(q.to); setTimeout(() => q.q.stage.remove(), 900); });
+    } else if (q.kind === 'roll') {
+      if (q.over && q.soft) { const n = q.soft, a = to(n, { transform: 'none' }, 420); n.style.transform = ''; a.onfinish = () => a.cancel(); } else coast(q.v, -vy * q.unit);
     } else if (q.kind === 'page') {
       const ok = q.f && (Math.abs(q.d) > W * .3 || Math.abs(vx) > .45) && Math.sign(q.d) === (q.to === J.pager[q.code].next ? -1 : 1);
       done([to(q.paper, { transform: 'translateX(' + (ok ? Math.sign(q.d) * W * s : 0) + 'px)' }, 300)], () => { if (!ok) { q.stage.remove(); return; } hold = { kind: 'page', stage: q.stage }; P.swap(q.to); setTimeout(() => q.stage.remove(), 900); });
@@ -1521,11 +1525,26 @@ window.Motion = (() => {
       setTimeout(() => q.stage.remove(), 2600);
     }
   }
+  // The page goes on after the finger leaves it, slower and slower, as the iPhone's does.
+  function coast(v, speed) {
+    let last = performance.now(), at = v.scrollTop;
+    if (Math.abs(speed) < .05) return;
+    const step = (now) => {
+      const t = Math.min(40, now - last);
+      last = now;
+      at = Math.max(0, Math.min(roomOf(v), at + speed * t));
+      speed *= Math.pow(.998, t);
+      v.scrollTop = at;
+      if (Math.abs(speed) > .02 && at > 0 && at < roomOf(v) && v.isConnected) rolling = requestAnimationFrame(step);
+    };
+    rolling = requestAnimationFrame(step);
+  }
   function onWheel(e) {
+    cancelAnimationFrame(rolling);
     if (calm.matches) return;
     const layer = top();
-    if (!layer || run || (g && g.kind !== 'scroll')) return;
-    const code = layer.dataset.code, s = D.screens[code], s2 = S();
+    if (!layer || run || g) return;
+    const code = layer.dataset.code;
     const free = !lastWheel || performance.now() - lastWheel > 260;
     lastWheel = performance.now();
     if (Math.abs(e.deltaX) > Math.abs(e.deltaY) * 1.4 && J.pager?.[code]) {
@@ -1537,31 +1556,6 @@ window.Motion = (() => {
       endGesture();
       return;
     }
-    if (g) {                                             // the wheel is moving the two parts
-      const q = g;
-      q.p = Math.max(0, Math.min(q.q.dy, q.p + e.deltaY / s2));
-      q.q.move(q.p);
-      clearTimeout(q.idle);
-      const end = q.down ? q.p >= q.q.dy - 1 : q.p <= 1;
-      const back = q.down ? q.p <= 0 : q.p >= q.q.dy;
-      if (end) { q.moves = []; endGesture(); } else q.idle = setTimeout(() => { if (g === q) endGesture(); }, back ? 60 : 150);
-      return;
-    }
-    if (!s) return;
-    if (isLong(layer) || isWeb(code)) {  // a long picture scrolls by itself; past its end comes the other part
-      const end = layer.scrollTop + layer.clientHeight >= layer.scrollHeight - 2;
-      if (free && e.deltaY > 12 && end && s.below) P.swap(s.below);
-      if (free && e.deltaY < -12 && layer.scrollTop <= 1 && s.above) P.swap(s.above);
-      return;
-    }
-    const down = e.deltaY > 2 && s.below, up = e.deltaY < -2 && s.above, to = down ? s.below : up ? s.above : null;
-    if (!to || !free || !ahead(to)) return;
-    g = { id: -1, x: 200, y: 500, layer, code, kind: 'scroll', to, down: Boolean(down), moves: [] };
-    if (!begin()) { g = null; return; }
-    const q = g;
-    q.p = Math.max(0, Math.min(q.q.dy, q.p + e.deltaY / s2));
-    q.q.move(q.p);
-    q.idle = setTimeout(() => { if (g === q) endGesture(); }, 150);
   }
 
   // ----- before and after: the line follows the finger, and settles on an end or on the middle when it is near -----
@@ -1577,7 +1571,7 @@ window.Motion = (() => {
       const [x, y, w, h] = q.box, n = div('mo-compare', x, y, w, h), fit = (c) => { c.style.left = c.style.top = 0; c.style.width = pt(w); c.style.height = pt(h); return c; };
       const after = fit(cut(from(q.after[0]), ...q.after[1])), before = fit(cut(from(q.before[0]), ...q.before[1])), line = div('mo-line2');
       n.append(after, before, ...(q.track ? [] : [line]));
-      box.insertBefore(n, box.querySelector('.pl-hot'));
+      box.insertBefore(n, mark(layer));
       const [gx, gy, gw, gh] = q.track ?? q.box, grip = div('mo-grip', gx, gy, gw, gh);
       const bar = div('mo-cbar'), fill = div('mo-cfill'), knob = div('mo-cknob');   // the app's own slider, drawn over the pictured one
       if (q.track) { grip.classList.add('mo-ctrack'); bar.append(fill); grip.append(bar, knob); }
@@ -1609,6 +1603,7 @@ window.Motion = (() => {
       startGesture(e);
     });
     phone.addEventListener('pointermove', moveGesture);
+    phone.addEventListener('touchmove', claim, { passive: false });
     for (const kind of ['pointerup', 'pointercancel']) phone.addEventListener(kind, (e) => { release(); endGesture(e); });
     phone.addEventListener('lostpointercapture', (e) => { if (e.target === phone) endGesture(e); });   // a touch first belongs to the button under it
     addEventListener('pointerup', () => release());
@@ -1626,7 +1621,7 @@ window.Motion = (() => {
       phone.querySelector('.mo-focus')?.remove();
       const hot = e.target.closest?.('.pl-hot'), layer = hot?.closest('.pl-layer');
       if (!hot || calm.matches) return;
-      const s = S(), e2 = els(layer.dataset.code).find((q) => Math.abs(hot.offsetLeft / s - q.x) < 1.5 && Math.abs(hot.offsetTop / s - q.y) < 1.5 && Math.abs(hot.offsetWidth / s - q.w) < 1.5);
+      const e2 = partOf(layer.dataset.code, hot);
       let answered = false;
       if (e2?.k === 'switch' && !e2.to) answered = flipSwitch(layer, hot);
       if (e2?.k === 'field' && !e2.to) answered = focus(layer, hot);
@@ -1634,5 +1629,5 @@ window.Motion = (() => {
     }, true);
     phone.addEventListener('wheel', onWheel, { passive: true });
   }
-  return { enter, start, on: () => !calm.matches, look: { data: () => D, facts, of, blocks, seals, hero, toast, caret, switches, segments, kindOf, difference, navEnd, barTop, shift, moved, top, cache } };
+  return { enter, start, on: () => !calm.matches, look: { data: () => D, facts, of, blocks, seals, hero, toast, caret, switches, segments, kindOf, difference, navEnd, barTop, moved, els, top, cache } };
 })();

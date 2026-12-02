@@ -46,6 +46,20 @@ button,input{font:inherit;color:inherit}
 .pl-show .pl-hot.go,.pl-flash .pl-hot.go{background:rgba(232,74,16,.2);box-shadow:inset 0 0 0 2px rgba(232,74,16,.9)}
 .pl-layer [data-to]{cursor:pointer}
 .pl-show .pl-layer [data-to],.pl-flash .pl-layer [data-to]{outline:2px solid rgba(232,74,16,.9);outline-offset:-2px;border-radius:12px;background-image:linear-gradient(rgba(232,74,16,.12),rgba(232,74,16,.12))}
+.pl-scroll,.pl-view{overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none;touch-action:pan-y;-webkit-overflow-scrolling:touch}
+.pl-scroll::-webkit-scrollbar,.pl-view::-webkit-scrollbar{display:none}
+.pl-scroll{position:absolute}
+.pl-scroll:focus-visible,.pl-view:focus-visible{outline-offset:-3px}
+.pl-strip{position:relative;overflow:hidden}
+.pl-strip>img{position:absolute;inset:0 0 auto}
+.pl-tabs{position:absolute;left:calc(20px*var(--s));top:calc(791px*var(--s));width:calc(362px*var(--s));height:calc(62px*var(--s));border-radius:calc(31px*var(--s));overflow:hidden;box-shadow:0 calc(3px*var(--s)) calc(14px*var(--s)) rgba(0,0,0,.07)}
+.pl-layer .pl-tabs>img{width:100%;height:100%}
+.pl-mark{display:none}
+.pl-bar{position:absolute;width:3px;border-radius:2px;background:rgba(20,20,20,.38);opacity:0;pointer-events:none;transition:opacity .25s;z-index:8}
+.pl-bar.on{opacity:1;transition:none}
+/* A drawn page scrolls in the room between its bars; the margins leave its shadows room. */
+.pl-layer .pl-view{margin:-14px -18px 0;padding:14px 18px var(--low,0)}
+.pl-layer .pl-view.wbody{margin:0 -20px;padding:0 20px var(--low,0)}
 .pl-none{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:28px;text-align:center;color:var(--ink2);font-size:15.5px;line-height:1.4}
 .pl-none b{font-size:30px;color:var(--fg)}
 .pl-none .pl-btns{justify-content:center;margin-top:8px}

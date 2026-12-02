@@ -1,5 +1,6 @@
 /* The app's motion (motion.js). Everything here is a short-lived copy over the picture: taps go through it. */
 .mo,.mo-fx,.mo-fix,.mo-view,.mo-sheet,.mo-dim,.mo-press,.mo-seg,.mo-thumb,.mo-ring,.mo-veil,.mo-skel,.mo-bone,.mo-seal,.mo-disc,.mo-hero,.mo-glow,.mo-sheen,.mo-shine,.mo-band,.mo-dot,.mo-toast,.mo-pill,.mo-switch,.mo-track,.mo-knob,.mo-focus,.mo-caret,.mo-flash,.mo-tabbar,.mo-wheel,.mo-ringface{position:absolute;pointer-events:none}
+.mo-dock{position:absolute;pointer-events:none}
 .mo-dim,.mo-flash{inset:0;background:#000;opacity:0}
 .mo-dim.mo-web{background:rgba(46,51,41,.38);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 .mo-flash{background:#fff}

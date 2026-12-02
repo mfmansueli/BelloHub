@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """What can be tapped in each picture, and where it goes (build.py uses it).
 
-  captures/hot.json   {code: {"size": [w, h], "els": [{id, label, kind, x, y, w, h}]}}, in points of the picture
+  captures/hot.json   {code: {"size": [w, h], "els": [{id, label, kind, x, y, w, h}]}}, in points of the picture; a part
+                      with "c": 1 is in what scrolls, and its y counts from the start of the long picture
   captures/walk.json  what the UI-test walk learned: [{from, id, label, frame, to}]
   links.json          {code: [{"id", "frame", "to"}]}; to = a code, "back", "dismiss" or "tab:0" to "tab:4"
 """
@@ -53,8 +54,9 @@ def open_part(tree, parents, scrolls, size):
     return top, bottom
 
 
-def elements(tree):
-    """The tappable elements of one saved tree (PrototypeNode.swift)."""
+def elements(tree, own=None):
+    """The tappable elements of one saved tree (PrototypeNode.swift). With `own`, the place in the tree of the scroll view
+    that has a long picture, its elements come whole and marked "c": nothing covers what can be scrolled into view."""
     size = next((n['f'][2:] for n in tree if n['t'] == WINDOW), tree[0]['f'][2:])
     parents, stack = [], []
     for node in tree:
@@ -74,13 +76,14 @@ def elements(tree):
         kind = KINDS.get(node['t'])
         if kind is None or any(p['t'] == KEYBOARD for p in up):
             continue
-        frame = clip(node['f'], size)
+        mine = own is not None and any(p is tree[own] for p in up)
+        frame = clip(node['f'], size) if not mine else aside(node['f'], size)
         if frame is None:
             continue
         middle = (frame[0] + frame[2] / 2, frame[1] + frame[3] / 2)
-        if any(i < c and inside(middle, f) for c, f in covers):
+        if not mine and any(i < c and inside(middle, f) for c, f in covers):
             continue
-        if scrolls[i] and not menu:     # what moves passes behind the bars: only its visible part can be tapped
+        if scrolls[i] and not menu and not mine:     # what moves passes behind the bars: only its visible part can be tapped
             if not top <= middle[1] <= bottom:
                 continue
             low, high = max(frame[1], top), min(frame[1] + frame[3], bottom)
@@ -100,7 +103,8 @@ def elements(tree):
         elif node['t'] == BUTTON and ident == '' and node['l'] in ('Capturador de Folhas', 'Sheet Grabber'):
             continue
         found.append(dict(id=ident, label=node['l'].replace('\n', ' ')[:80], kind=kind, x=frame[0], y=frame[1], w=frame[2],
-                          h=frame[3], s=int(node['s']), off=int(not node['e']), _i=i, _up=[id(p) for p in up], _node=id(node)))
+                          h=frame[3], s=int(node['s']), off=int(not node['e']), c=int(mine), _i=i, _up=[id(p) for p in up],
+                          _node=id(node)))
     # The deepest useful element: a nameless button around (or inside) a named one is dropped.
     named = {f['_node'] for f in found if f['id']}
     kept = []
@@ -124,8 +128,9 @@ def elements(tree):
             del k[private]
         if not k['s'] or k['kind'] == 'tab':
             del k['s']
-        if not k['off']:
-            del k['off']
+        for flag in ('off', 'c'):
+            if not k[flag]:
+                del k[flag]
     once, unique = set(), []
     for k in kept:
         key = (k['id'], k['x'], k['y'], k['w'], k['h'])
@@ -133,7 +138,35 @@ def elements(tree):
             once.add(key)
             unique.append(k)
     dismiss = outside(tree, size, menu)
-    return dict(size=size, els=uncovered(([dismiss] if dismiss else []) + unique))
+    return dict(size=size, els=uncovered(([dismiss] if dismiss else []) + [k for k in unique if not k.get('c')])
+                + [k for k in unique if k.get('c')])
+
+
+def aside(frame, size):
+    """A frame cut at the sides of the screen only."""
+    x, y, w, h = frame
+    left, right = max(0, x), min(size[0], x + w)
+    return (left, y, right - left, h) if right - left >= 12 and h >= 12 else None
+
+
+def long_elements(base, own, positions, long):
+    """The elements of a screen with a long picture: the fixed ones of its own tree and everything that scrolls, from the
+    trees of all its positions. positions = [(tree, place of the scroll view in it, how far down it is)]."""
+    screen = elements(base, own)
+    moving = []
+    for tree, place, down in positions:
+        for one in elements(tree, place)['els']:
+            if not one.get('c'):
+                continue
+            one = dict(one, y=one['y'] + down - long['top'])
+            if not 0 <= one['y'] + one['h'] / 2 <= long['height']:
+                continue
+            if any(o['id'] == one['id'] and o['label'] == one['label'] and o['kind'] == one['kind'] and abs(o['x'] - one['x']) < 5
+                   and abs(o['y'] + o['h'] / 2 - one['y'] - one['h'] / 2) < 24 for o in moving):
+                continue
+            moving.append(one)
+    moving.sort(key=lambda o: (o['y'], o['x']))
+    return dict(screen, els=[e for e in screen['els'] if not e.get('c')] + uncovered(moving))
 
 
 def beside(one, others):
@@ -255,8 +288,11 @@ def links(screens, hot, walk, everywhere=None):
         for el in hot[code]['els']:
             target = target_of(code, screen, el, screens, hot, exact.get(code, []), known, everywhere)
             if target:
-                rows.append(dict(id=el['id'] or el['label'], frame=[el['x'], el['y'], el['w'], el['h']], **answer(target)))
+                rows.append(dict(id=el['id'] or el['label'], frame=[el['x'], el['y'], el['w'], el['h']], **answer(target),
+                                 **({'c': 1} if el.get('c') else {})))
         for link in exact.get(code, []):     # touched, but not an element of its own (a drawn cell, a grid)
+            if any(e.get('c') for e in hot[code]['els']):
+                break                        # where it was touched says nothing: the screen had been scrolled
             size = hot[code]['size']
             frame = clip(link['frame'], size)
             if frame and not any(r['id'] == link['id'] or r.get('to') == link['to'] for r in rows) and not any(
@@ -279,8 +315,8 @@ def target_of(code, screen, el, screens, hot, exact, known, everywhere):
         return f'tab:{el["index"]}'
     for link in exact:
         if link['id'] == el['id'] and (el['id'] or link['label'] == el['label']):
-            if el['id'] and shape(el['id']) == el['id'] and sum(1 for o in hot[code]['els'] if o['id'] == el['id']) > 1 \
-                    and abs(link['frame'][1] - el['y']) > 40:
+            twins = el['id'] and shape(el['id']) == el['id'] and sum(1 for o in hot[code]['els'] if o['id'] == el['id']) > 1
+            if twins and (link['label'] != el['label'] if el.get('c') else abs(link['frame'][1] - el['y']) > 40):
                 continue
             return link['to']
     if el['kind'] == 'back':
@@ -315,7 +351,7 @@ def target_of(code, screen, el, screens, hot, exact, known, everywhere):
 
 
 def same_place(one, two):
-    return one['frame'] == [two['x'], two['y'], two['w'], two['h']]
+    return one['frame'] == [two['x'], two['y'], two['w'], two['h']] and one.get('c') == two.get('c')
 
 
 def unanswered(hot, made):
