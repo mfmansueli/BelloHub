@@ -145,7 +145,7 @@ window.Live = (() => {
     const steps = n ? `<div class="lv-pr" role="img" aria-label="${esc(T(s, 'common.stepProgress', n, 4))}">${[1, 2, 3, 4].map((i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</div>` : '';
     const seal = n ? '' : `<div class="lv-okc" aria-hidden="true">${I('seal')}</div>`;
     return `${status}<div class="lv-hd">${btn('lv-round', 'back', I('back'), ` aria-label="${esc(T(s, 'common.back'))}"`)}${steps}</div>
-      <div class="lv-main"><div class="lv-scroll" data-scroll><div>${seal}<h3 class="lv-title">${esc(title)}</h3><p class="lv-sub">${esc(sub)}</p></div>${body}</div>${foot}</div>`;
+      <div class="lv-main"><div class="lv-scroll" data-scroll><div>${seal}<h3 class="lv-title">${esc(title).replace(/(Bello) (Hub)/, '$1&nbsp;$2')}</h3><p class="lv-sub">${esc(sub)}</p></div>${body}</div>${foot}</div>`;
   }
   const foot = (text, off, line) => `<div class="lv-bot${line ? ' cnt' : ''}">${line ?? ''}${btn('lv-btn pri', 'next', esc(text), off ? ' disabled' : '')}</div>`;
 
@@ -163,7 +163,7 @@ window.Live = (() => {
     },
     services(s) {
       const row = (key, what, id, on, v, hers) => {
-        const sub = [hers && `<em>${esc(U(s, 'yours'))}</em>`, v.price !== null && `<span data-price>${esc(money(s, v.price))}</span>`, `<span data-min>${esc(mins(s, v.minutes))}</span>`].filter(Boolean).join(' · ');
+        const sub = [hers && `<em>${esc(U(s, 'yours'))}</em>`, v.price !== null && `<span data-price>${esc(money(s, v.price))}</span>`, `<span data-min>${esc(mins(s, v.minutes))}</span>`].filter(Boolean).join('<i class="sep"> · </i>');
         return `<div class="lv-row${on ? ' on' : ''}" data-k="${esc(key)}"><button type="button" role="checkbox" aria-checked="${on}" class="lv-pick"${act('pick', id)} data-what="${what}">${check(true)}<span class="lv-tx"><b>${esc(v.name)}</b><span class="lv-meta">${sub}</span></span></button><button type="button" class="lv-pen"${act('pen', id)} data-what="${what}" aria-label="${esc(U(s, 'edit') + ', ' + v.name)}"${on ? '' : ' tabindex="-1" aria-hidden="true"'}>${I('pen')}</button></div>`;
       };
       const mine = [...s.own.map((o) => row(o.id, 'own', o.id, o.on, o.values, true)), ...kept(s).map((e) => row(e.id, 'kept', e.id, e.on, e.values, true))];
@@ -523,5 +523,5 @@ window.Live = (() => {
     addEventListener('resize', fit);
     customElements.define('lv-screen', Screen);
   }
-  return { start: begin, look: { now, sections, total } };
+  return { start: begin, look: (flags) => { Object.assign(now(), flags); again(); } };
 })();

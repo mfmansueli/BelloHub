@@ -62,7 +62,7 @@ server.listen(0, async () => {
   const p = await b.newPage({ viewport: { width: 1440, height: 1180 }, deviceScaleFactor: 1, reducedMotion: 'reduce' });
   p.setDefaultTimeout(6000);
   p.on('pageerror', (e) => bad.push('error: ' + e.message));
-  const open = async (code) => { await p.evaluate((c) => { location.hash = ''; location.hash = c; }, code); await p.waitForFunction((c) => [...document.querySelectorAll('.pl-layer')].pop()?.dataset.code === c, code); };
+  const open = async (code) => { await p.evaluate(() => { location.hash = 'EN-01'; }); await p.waitForFunction(() => [...document.querySelectorAll('.pl-layer')].pop()?.dataset.code === 'EN-01'); await p.evaluate((c) => { location.hash = c; }, code); await p.waitForFunction((c) => [...document.querySelectorAll('.pl-layer')].pop()?.dataset.code === c, code); };
   const at = () => p.evaluate(() => [...document.querySelectorAll('.pl-layer')].pop()?.dataset.code);
   const tap = async (sel) => { const n = p.locator(SCREEN).last().locator(sel).first(); await n.scrollIntoViewIfNeeded(); await n.click(); };
   const text = async (sel) => ((await p.locator(SCREEN).last().locator(sel).first().textContent()) ?? '').replace(/\u{a0}/gu, ' ').trim();
@@ -251,13 +251,13 @@ server.listen(0, async () => {
   // Every screen and state, in both languages, light, dark and at the largest text.
   for (const [l] of VERSIONS) for (const code of [...MAIN, ...STATES]) for (const look2 of ['light', 'dark', 'big']) {
     await open(code); await lang(l);
-    if (look2 !== 'light') await p.evaluate(({ s, look2 }) => { const e = [...document.querySelectorAll(s)].pop(); e.s[look2] = true; e.classList.add(look2); for (const f of e.querySelectorAll('textarea')) { f.style.height = 'auto'; f.style.height = f.scrollHeight + 'px'; } }, { s: SCREEN, look2 });
+    await p.evaluate((x) => window.Live.look(x === 'light' ? {} : { [x]: true }), look2);
     await fine(`${l} ${code} ${look2}`);
     if (look2 !== 'light' || STATES.includes(code)) await shot(`${l}-${code}-${look2}`);
     if (look2 === 'big' && code === '15E') { await tap('[data-do=minutes]'); await fine(`${l} menu big`); await shot(`${l}-menu-big`); await p.keyboard.press('Escape'); }
   }
   // The largest text, all nine lists of each language.
-  for (const [l, country] of VERSIONS) for (let i = 1; i <= 9; i++) { await open('15' + country + i); await p.evaluate((s) => { const e = [...document.querySelectorAll(s)].pop(); e.classList.add('big'); }, SCREEN); await fine(`${l} 15${country}${i} big`); await shot(`${l}-15${country}${i}-big`); }
+  for (const [l, country] of VERSIONS) for (let i = 1; i <= 9; i++) { await open('15' + country + i); await p.evaluate(() => window.Live.look({ big: true })); await fine(`${l} 15${country}${i} big`); await shot(`${l}-15${country}${i}-big`); }
 
   // Around it: the app of today, the other version of a list, the grid of all the screens.
   await open('15D'); await lang('pt-BR');
