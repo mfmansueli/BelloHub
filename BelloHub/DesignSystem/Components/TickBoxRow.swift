@@ -11,11 +11,10 @@ struct TickBoxRow: View {
     let text: Text
     @Binding var isOn: Bool
     var identifier: String?
-    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         Button { isOn.toggle() } label: {
-            layout {
+            HStack(alignment: .firstTextBaseline, spacing: Spacing.row) {
                 Image(icon: isOn ? .checkboxChecked : .checkbox)
                     .iconFont(22)
                     .foregroundStyle(isOn ? Palette.roseText : Palette.ink2)
@@ -33,13 +32,6 @@ struct TickBoxRow: View {
         .sensoryFeedback(.selection, trigger: isOn)
         .accessibilityRepresentation { Toggle(isOn: $isOn) { text } }
         .accessibilityIdentifier(identifier ?? "")
-    }
-
-    /// At the accessibility sizes the sentence takes the whole width under the box, so no word of it is split.
-    private var layout: AnyLayout {
-        typeSize.isAccessibilitySize
-            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Spacing.sm))
-            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: Spacing.row))
     }
 }
 
