@@ -61,16 +61,6 @@ extension PrototypeShotsUITests {
         }
     }
 
-    func walkVisitVoice() {
-        walkVisit(["-uiVoice", "scripted"]) { screen in
-            screen.tap("treatmentFlow.register.voiceButton")
-            screen.shot("RA-14", "treatmentFlow.listening")
-            screen.tap("treatmentFlow.listening.finishButton")
-            screen.shot("RA-15", "treatmentFlow.review", timeout: 20)
-            screen.scrolled("RA-16")
-        }
-    }
-
     func walkVisitFromRecord() {
         walkProfile { screen in
             screen.tap("clientRecord.visit.C0FFEE00-0000-4000-8000-00000000A003")

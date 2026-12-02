@@ -31,6 +31,28 @@ def inside(point, frame):
     return frame[0] <= point[0] <= frame[0] + frame[2] and frame[1] <= point[1] <= frame[1] + frame[3]
 
 
+POPOVER = 18
+SCROLLS = (33, 32, 46)     # table, collection, scroll view
+BAR_EDGE = 12              # a pinned button's bar begins this far above it
+
+
+def open_part(tree, parents, scrolls, size):
+    """The band of the screen between its top bar and its bottom one (tab bar, or the action pinned to the bottom)."""
+    top, bottom = 0, size[1]
+    for i, node in enumerate(tree):
+        x, y, w, h = node['f']
+        if h <= 0 or w <= 0:
+            continue
+        if node['t'] == NAVBAR and y < 160 and w > size[0] * 0.9 and y + h < 260:
+            top = max(top, y + h)
+        elif node['t'] in (TABBAR, KEYBOARD) and size[1] * 0.4 < y < bottom:
+            bottom = y
+        elif node['t'] == BUTTON and not scrolls[i] and any(scrolls) and size[1] * 0.6 < y < bottom and y + h <= size[1] \
+                and w > size[0] * 0.3 and not any(p['t'] in (NAVBAR, TABBAR, KEYBOARD, POPOVER) for p in parents[i]):
+            bottom = min(bottom, y - BAR_EDGE)
+    return top, bottom
+
+
 def elements(tree):
     """The tappable elements of one saved tree (PrototypeNode.swift)."""
     size = next((n['f'][2:] for n in tree if n['t'] == WINDOW), tree[0]['f'][2:])
@@ -44,6 +66,8 @@ def elements(tree):
     navs = [n['f'] for n in tree if n['t'] == NAVBAR]
     small = [n for n in tree if n['t'] == COLLECTION and n['f'][2] <= 320]
     menu = bool(small) and not navs and not covers
+    scrolls = [any(p['t'] in SCROLLS for p in up) for up in parents]
+    top, bottom = open_part(tree, parents, scrolls, size)
     found, seen_segments = [], Counter()
     for i, node in enumerate(tree):
         up = parents[i]
@@ -56,6 +80,11 @@ def elements(tree):
         middle = (frame[0] + frame[2] / 2, frame[1] + frame[3] / 2)
         if any(i < c and inside(middle, f) for c, f in covers):
             continue
+        if scrolls[i] and not menu:     # what moves passes behind the bars: only its visible part can be tapped
+            if not top <= middle[1] <= bottom:
+                continue
+            low, high = max(frame[1], top), min(frame[1] + frame[3], bottom)
+            frame = [frame[0], low, frame[2], high - low]
         ident, control = node['i'], next((p for p in up if p['t'] == SEGMENTED), None)
         if control is not None:
             kind = 'segment'
@@ -152,7 +181,7 @@ def by_hand(table, el):
             return table[name]
     if el.get('off'):
         return None
-    fits = [k for k in table if '*' in k and (fnmatchcase(el['id'], k) or fnmatchcase(el['label'], k))]
+    fits = [k for k in table if any(c in k for c in '*?[') and (fnmatchcase(el['id'], k) or fnmatchcase(el['label'], k))]
     return table[max(fits, key=len)] if fits else None
 
 

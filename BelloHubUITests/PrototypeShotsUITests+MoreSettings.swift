@@ -40,6 +40,8 @@ extension PrototypeShotsUITests {
             // MA-64, the legal text, is left out: it names a real person and their address.
             screen.scrolled("MA-63")
             screen.peek("MA-115", "privacy.lockAfterMenu")
+            screen.strayed()
+            screen.parts("MA-125", "MA-126")
         }
         walk(Self.more) { screen in
             screen.settings("more.privacyRow")
@@ -66,10 +68,26 @@ extension PrototypeShotsUITests {
             screen.settings("more.accountRow")
             screen.tap("account.languageRegionRow")
             screen.shot("MA-71", "languageRegion.languageMenu")
-            screen.scrolled("MA-72")
+            screen.parts("MA-72", "MA-121", "MA-122", "MA-123")
             screen.tap("languageRegion.pageLanguagesRow")
             _ = screen.app.buttons["languageRegion.saveButton"].waitToVanish(timeout: 5)
             screen.shot("MA-73", "BackButton")
+        }
+    }
+
+    func walkLanguageChoices() {
+        for (row, code) in [
+            ("languageRegion.appLanguageMenu", "MA-116"), ("languageRegion.regionRow", "MA-117"),
+            ("languageRegion.timeZoneMenu", "MA-118"), ("languageRegion.languageMenu", "MA-119"),
+            ("languageRegion.currencyMenu", "MA-120"), ("languageRegion.clientTermRow", "MA-124")
+        ] {
+            walk(Self.more) { screen in
+                screen.settings("more.accountRow")
+                screen.tap("account.languageRegionRow")
+                screen.waits("languageRegion.languageMenu")
+                screen.tap(row)
+                screen.shot(code, screen.app.collectionViews.firstMatch, named: "the list")
+            }
         }
     }
 
@@ -81,9 +99,6 @@ extension PrototypeShotsUITests {
             screen.shot("MA-75", prefix: "help.answer.")
             screen.tap("help.contactButton")
             screen.shot("MA-76", "help.noMail.copyButton")
-        }
-        walk(Self.more + ["-uiRoute", "aiSettings"]) { screen in
-            screen.shot("MA-77", "aiSettings.screen", timeout: 30)
         }
     }
 }

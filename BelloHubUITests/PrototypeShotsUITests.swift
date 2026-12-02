@@ -96,7 +96,6 @@ final class PrototypeShotsUITests: XCTestCase {
         walkVisitForm()
         walkVisitSaved()
         walkVisitReaction()
-        walkVisitVoice()
         walkVisitFromRecord()
         finish("RA")
     }
@@ -147,6 +146,7 @@ final class PrototypeShotsUITests: XCTestCase {
         walkPlan()
         walkPrivacy()
         walkLanguage()
+        walkLanguageChoices()
         walkHelp()
         finish("MA-settings")
     }
