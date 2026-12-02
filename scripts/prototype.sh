@@ -10,8 +10,9 @@
 #
 # The standard prototype: one phone that answers to taps, with every screen of design/prototype/app/catalog.json (its
 # code, its real picture, what each part opens), the app's motion and the proposals in the place of the screen they
-# change. A screen that scrolls is saved to its end and joined in one long picture. A screen with no picture yet says so. The raw pictures of a run go to
-# build/prototype/ (not committed); the small ones the page uses go to design/prototype/app/captures/.
+# change. A screen that scrolls is saved to its end and joined in one long picture. A screen with no picture yet says
+# so. The raw pictures of a run go to build/prototype/ (not committed); the small ones the page uses go to
+# design/prototype/app/captures/.
 source "$(dirname "$0")/lib.sh"
 
 HERE="$ROOT/design/prototype/app"
