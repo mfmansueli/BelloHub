@@ -96,7 +96,7 @@ def board(key, html):
 def check(here):
     bad = list(dict.fromkeys(BAD))
     cat = None
-    for p in ('/Users/iagoxavierdelima/Desktop/Projects/BelloHub/.claude/worktrees/w6-post/design/prototype/app/catalog.json',):
+    for p in (os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'catalog.json'),):
         if os.path.exists(p): cat = {x['code'] for a in json.load(open(p))['areas'] for x in a['screens']}
     root = {'IN-01': 0, 'CL-01': 1, 'AG-01': 2, 'AL-01': 3, 'MA-01': 4}
     reach, todo = set(), list(dict.fromkeys(REPL.values()))
