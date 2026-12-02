@@ -201,7 +201,7 @@ server.listen(0, async () => {
     is(w + 'six rows each', ['esthetician', 'hair', 'barber'].map((id) => now.filter((r) => r.prof === id).length), [6, 6, 6]);
     is(w + 'their names', now.filter((r) => r.prof).map((r) => r.name), called(['esthetician', 'hair', 'barber'], country));
     is(w + 'no row twice', new Set(now.map((r) => fold(r.name))).size, now.length);
-    const twin = twins.find((x) => x.country === country && x.who === 'barber'), cut = async () => (await rows()).find((r) => r.id === twin.concept);
+    const twin = twins.find((x) => x.country === country && x.who === 'barber'), cut = async () => (await rows()).find((r) => r.id === twin.concept) ?? {};
     is(w + 'two cuts, two names', [(await cut()).name, now.find((r) => r.prof === 'hair' && r.name === twin.name)?.min, (await cut()).min], [twin.reads, minutes(twin.minutes.hair), minutes(twin.minutes.barber)]);
     await fine(w + 'three professions'); await shot(l + '-9-three');
     await tap('[data-do=back]'); await pick('hair'); is(w + 'its services went, with Undo', await many('.lv-toast [data-do=undo]'), 1);
