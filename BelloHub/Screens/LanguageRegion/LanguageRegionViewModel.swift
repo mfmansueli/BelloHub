@@ -19,8 +19,7 @@ final class LanguageRegionViewModel {
 
     let regions: RegionCatalog
     let professionalName: String
-    /// What her messages sign with: the business name, or hers.
-    let businessName: String
+    private let businessName: String
     /// The iPhone's zone, offered in the time-zone menu next to the region's.
     let phoneZoneID: String
 
@@ -76,8 +75,8 @@ final class LanguageRegionViewModel {
 
     var preview: LocalePreview {
         LocalePreview.make(
-            draft: draft, preset: selectedPreset, professionalName: professionalName, businessName: businessName,
-            timeZone: timeZone, now: now(),
+            draft: draft, preset: selectedPreset,
+            names: LocalePreview.Names(first: professionalName, business: businessName), timeZone: timeZone, now: now(),
             policy: bookingSetup.hasLoaded
                 ? (bookingSetup.setup.cancellation, bookingSetup.setup.noShow) : nil
         )

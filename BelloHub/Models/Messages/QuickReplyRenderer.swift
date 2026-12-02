@@ -12,8 +12,8 @@ import Foundation
 /// (docs/07-LOCALIZATION.md section 2.5). The link follows `ClientLinkText`: the full address, on its own line, never
 /// isolated, whatever the text around `{link}` looks like, so the replies she wrote before that rule existed come out
 /// clickable too. The address block (`{address}`) and the service's aftercare text (`{aftercare}`) also stand on lines
-/// of their own, and disappear with their line when there is nothing to say; so does her name at the end (`{business}`),
-/// which is never a gap she could fill: the app knows it or there is none.
+/// of their own, and disappear with their line when there is nothing to say. So does the sign-off (`{business}`), which
+/// is never a gap she could fill: the app knows it or there is none.
 enum QuickReplyRenderer {
     /// A word in curly braces: letters only, so a stray brace in her own text is left alone.
     private static var pattern: Regex<(Substring, Substring)> { /\{([A-Za-z]+)\}/ }
