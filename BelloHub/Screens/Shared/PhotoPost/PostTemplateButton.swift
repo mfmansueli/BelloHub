@@ -17,6 +17,7 @@ struct PostTemplateButton: View {
     @Environment(\.layoutDirection) private var layoutDirection
     @Environment(\.locale) private var locale
 
+    /// The arrangement, not the shape she chose: 4:5 keeps the drawings narrow, so a pair's five templates fit the width.
     private var layout: PostLayout {
         PostLayout.make(
             template, format: .feed, photoCount: max(template.minimumPhotos, min(photoCount, 4)),

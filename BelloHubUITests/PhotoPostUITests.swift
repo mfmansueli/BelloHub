@@ -18,13 +18,14 @@ final class PhotoPostUITests: XCTestCase {
         XCTAssertFalse(app.buttons["photoPost.template.progress"].exists, "Progress needs three photos")
         let preview = app.element("photoPost.preview.1")
         XCTAssertTrue(preview.waitToExist(timeout: 10))
-        let feed = preview.frame
+        let square = preview.frame
+        XCTAssertEqual(square.width, square.height, accuracy: 1, "it opens on Square")
 
         app.tapButton("photoPost.template.story")
         XCTAssertTrue(app.buttons["photoPost.template.story"].isSelected)
         XCTAssertTrue(XCUIElement.poll(timeout: 5) {
-            preview.frame.height / preview.frame.width > feed.height / feed.width + 0.3
-        }, "the story is taller than the feed")
+            preview.frame.height / preview.frame.width > square.height / square.width + 0.3
+        }, "the story is taller than the square")
 
         app.tapButton("photoPost.template.carousel")
         XCTAssertTrue(app.element("photoPost.preview.2").waitToExist(timeout: 5), "a carousel is two pictures")

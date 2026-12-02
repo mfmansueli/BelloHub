@@ -19,7 +19,7 @@ final class PhotoPostViewModel {
     /// Some photos could not be opened; the post shows the others, and says so.
     private(set) var isMissingPhotos = false
     private(set) var template = PostTemplate.sideBySide
-    var format = PostFormat.feed
+    var format = PostFormat.square
     private(set) var hiding = FaceHiding.none
     var showsMark = true
     var showsName = true

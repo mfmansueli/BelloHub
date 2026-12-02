@@ -52,14 +52,15 @@ struct PhotoPostViewModelTests {
         return Setup(model: model, renderer: renderer, detector: detector, permission: store, photos: photos)
     }
 
-    @Test("It opens on Side by side, Feed, nothing hidden, the mark on")
+    @Test("It opens on Side by side, Square, nothing hidden, the mark and the dates on")
     func start() async throws {
         let setup = try await makeSetup()
         #expect(setup.model.phase == .loading)
         await setup.model.loadAsync()
         let page = setup.model.page(0, in: locale)
         #expect(setup.model.phase == .content)
-        #expect(page.template == .sideBySide && page.layout.size == PostFormat.feed.size)
+        #expect(page.template == .sideBySide && page.layout.size == PostFormat.square.size)
+        #expect(setup.model.format == PostFormat.allCases.first, "the first of the list is the one chosen")
         #expect(page.title == "Deep cleansing facial")
         #expect(page.name == "Maria Silva" && page.handle == nil && page.showsMark)
         #expect(page.pictures.map(\.label) == ["Before", "After"] && page.subtitle == nil)
@@ -105,11 +106,15 @@ struct PhotoPostViewModelTests {
     func storyFormat() async throws {
         let model = try await makeSetup().model
         await model.loadAsync()
-        model.format = .square
         model.choose(PostTemplate.story)
         #expect(model.format == .story)
         model.choose(PostTemplate.dark)
-        #expect(model.format == .square)
+        #expect(model.format == .square, "back to the shape it opened with")
+        model.format = .feed
+        model.choose(PostTemplate.story)
+        model.choose(PostTemplate.dark)
+        #expect(model.format == .feed)
+        model.format = .square
         model.choose(PostTemplate.story)
         model.format = .feed
         model.choose(PostTemplate.split)
@@ -146,7 +151,7 @@ struct PhotoPostViewModelTests {
         let items = setup.model.shareItems(in: locale)
         #expect(items.count == 2)
         for item in items { _ = try await item.render(item.id) }
-        #expect(setup.renderer.sizes == [PostFormat.feed.size, PostFormat.feed.size])
+        #expect(setup.renderer.sizes == [PostFormat.square.size, PostFormat.square.size])
     }
 
     @Test("The tick is remembered and never blocks sharing")

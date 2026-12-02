@@ -102,11 +102,15 @@ struct PostLayout: Equatable {
         }
     }
 
-    /// Two by two; three photos stack in a story and end with a wide last one elsewhere, so none becomes a sliver.
+    /// Two by two. Three photos stack in a story, stand side by side in a square (a wide last one showed a quarter of
+    /// its photo there, D143p) and end with a wide last one in the feed.
     private static func progressRows(_ count: Int, format: PostFormat) -> [Int] {
-        switch count {
-        case 2: format == .story ? [1, 1] : [2]
-        case 3: format == .story ? [1, 1, 1] : [2, 1]
+        switch (count, format) {
+        case (2, .story): [1, 1]
+        case (2, _): [2]
+        case (3, .story): [1, 1, 1]
+        case (3, .square): [3]
+        case (3, .feed): [2, 1]
         default: [2, 2]
         }
     }
