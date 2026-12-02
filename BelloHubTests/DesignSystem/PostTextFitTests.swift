@@ -11,7 +11,7 @@ import UIKit
 @MainActor
 @Suite("PostTextFit")
 struct PostTextFitTests {
-    private static let names = [
+    private nonisolated static let names = [
         "Limpeza de pele profunda", "Micropigmentação de sobrancelhas fio a fio com retoque",
         "Gesichtstiefenreinigung", "Dermaplaning-Gesichtsbehandlung mit Feuchtigkeitsmaske",
         "Wimpernverlängerungsauffüllbehandlung", "تنظيف عميق للبشرة", "गहरी चेहरे की सफ़ाई"
