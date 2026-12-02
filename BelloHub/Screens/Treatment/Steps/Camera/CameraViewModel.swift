@@ -124,6 +124,8 @@ final class CameraViewModel {
         } else {
             await camera.unlock()
             await camera.setZoom(zoom)
+            // The Before's flash goes with its light; one she turned on herself stays.
+            if matchesBefore { setFlash(false) }
             matchesBefore = false
         }
     }
