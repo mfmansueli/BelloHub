@@ -36,8 +36,8 @@ final class PrototypeShotsUITests: XCTestCase {
     }
 
     func testEntry() {
-        walkEntry()
         walkEntryChoices()
+        walkEntry()
         walkLock()
         finish("EN-entry")
     }

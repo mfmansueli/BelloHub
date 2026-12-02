@@ -9,20 +9,6 @@ import XCTest
 extension PrototypeShotsUITests {
     func walkEntry() {
         walk([]) { screen in
-            screen.shot("EN-01", "welcome.headline")
-            screen.tap("welcome.phoneButton")
-            screen.shot("EN-02", "signIn.phoneField")
-            screen.app.dismissKeyboard()
-            screen.tap("signIn.countryMenu")
-            screen.shot("EN-39", screen.app.collectionViews.firstMatch, named: "countries")
-            screen.tapAway()
-            screen.type("+5511987654321", "signIn.phoneField")
-            screen.tap("signIn.sendButton")
-            screen.shot("EN-03", "signIn.codeField")
-            screen.type("000000", "signIn.codeField")
-            screen.shot("EN-04", "signIn.error")
-        }
-        walk([]) { screen in
             guard signIn(screen) else { return }
             screen.shot("EN-05", "onboarding.about.title")
             screen.tap("onboarding.about.whatsAppField.countryMenu")
@@ -64,6 +50,20 @@ extension PrototypeShotsUITests {
     }
 
     func walkEntryChoices() {
+        walk([]) { screen in
+            screen.shot("EN-01", "welcome.headline")
+            screen.tap("welcome.phoneButton")
+            screen.shot("EN-02", "signIn.phoneField")
+            screen.app.dismissKeyboard()
+            screen.tap("signIn.countryMenu")
+            screen.shot("EN-39", screen.app.collectionViews.firstMatch, named: "countries")
+            screen.tapAway()
+            screen.type("+5511987654321", "signIn.phoneField")
+            screen.tap("signIn.sendButton")
+            screen.shot("EN-03", "signIn.codeField")
+            screen.type("000000", "signIn.codeField")
+            screen.shot("EN-04", "signIn.error")
+        }
         walk([]) { screen in
             screen.tap("welcome.phoneButton")
             screen.waits("signIn.phoneField")

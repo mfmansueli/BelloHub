@@ -39,6 +39,7 @@ extension PrototypeShotsUITests {
             screen.shot("MA-62", "privacy.icloudRow")
             // MA-64, the legal text, is left out: it names a real person and their address.
             screen.scrolled("MA-63")
+            screen.peek("MA-115", "privacy.lockAfterMenu")
         }
         walk(Self.more) { screen in
             screen.settings("more.privacyRow")

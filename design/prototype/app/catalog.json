@@ -465,7 +465,15 @@
     "products.empty.addButton": "MA-52",
     "productEditor.categoryMenu": "MA-113",
     "integrations.instagramRow": "MA-09",
-    "integrations.importButton": "CL-18"
+    "integrations.importButton": "CL-18",
+    "plan.manageButton": "SY-15",
+    "privacy.lockAfterMenu": "MA-115",
+    "privacy.exportAllRow": "EN-32",
+    "privacy.perClientRow": "CL-01",
+    "recoveryKey.revealButton": "MA-66",
+    "recoveryKey.saveToFilesButton": "SY-17",
+    "recoveryKey.printButton": "SY-21",
+    "Tentar novamente": {"does":"Tenta colocar a página no ar de novo."}
   },
   "areas": [
     {"code": "EN", "title": "Entrada e conta", "intro": "Da primeira abertura até a sua conta.",
@@ -1027,7 +1035,8 @@
       {"code":"MA-111","title":"Respostas salvas: parte 2","caption":"Mais listas.","file":"MA-111.jpg","from":{"test":"PrototypeShotsUITests/testMoreClients","step":"walkSavedAnswers"},"state":"variation","of":"MA-44","opens":[]},
       {"code":"MA-112","title":"Etiquetas: editar","caption":"Mudar a ordem ou excluir.","file":"MA-112.jpg","from":{"test":"PrototypeShotsUITests/testMoreClients","step":"walkTagsAndProducts"},"state":"variation","of":"MA-49","opens":[]},
       {"code":"MA-113","title":"Tipo do produto","caption":"A lista de tipos.","file":"MA-113.jpg","from":{"test":"PrototypeShotsUITests/testMoreClients","step":"walkTagsAndProducts"},"state":"variation","of":"MA-52","opens":[]},
-      {"code":"MA-114","title":"Formação: parte 2","caption":"A prévia.","file":"MA-114.jpg","from":{"test":"PrototypeShotsUITests/testMoreClients","step":"walkCredentials"},"state":"variation","of":"MA-53","opens":[]}
+      {"code":"MA-114","title":"Formação: parte 2","caption":"A prévia.","file":"MA-114.jpg","from":{"test":"PrototypeShotsUITests/testMoreClients","step":"walkCredentials"},"state":"variation","of":"MA-53","opens":[]},
+      {"code":"MA-115","title":"Bloquear após","caption":"A lista de minutos.","file":"MA-115.jpg","from":{"test":"PrototypeShotsUITests/testMoreSettings","step":"walkPrivacy"},"state":"variation","of":"MA-62","opens":[]}
      ]},
     {"code": "WB", "title": "Páginas do cliente na internet", "intro": "O que o cliente vê no navegador.",
      "paths": [
