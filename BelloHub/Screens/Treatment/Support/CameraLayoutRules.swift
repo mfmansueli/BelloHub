@@ -20,6 +20,14 @@ enum CameraLayoutRules {
         return CGSize(width: height * 3 / 4, height: height)
     }
 
+    /// The picture on the review: full width too, but it gives way so the choices under it and the buttons stay in
+    /// view, never under half its size (at the largest text sizes the choices then scroll).
+    static func reviewPicture(in room: CGSize, choices: CGFloat, buttons: CGFloat) -> CGSize {
+        let full = preview(in: room)
+        let height = min(full.height, max(full.height / 2, room.height - choices - buttons))
+        return CGSize(width: height * 3 / 4, height: height)
+    }
+
     /// Whether the privacy line sits under the picture; otherwise Review shows it.
     static func showsPrivacy(in room: CGSize, isAccessibilitySize: Bool) -> Bool {
         !isAccessibilitySize && room.height - preview(in: room).height >= privacyRoom

@@ -11,16 +11,22 @@ import SwiftUI
 struct CameraReviewView: View {
     @Bindable var viewModel: CameraViewModel
     let shot: CapturedShot
-    let pictureSize: CGSize
+    /// The room between the top bar and the home indicator.
+    let room: CGSize
     /// The privacy line had no room under the live picture.
     let showsPrivacy: Bool
     let onSaved: () -> Void
 
-    @Environment(\.locale) private var locale
+    @State private var choicesHeight: CGFloat = 0
+    @State private var buttonsHeight: CGFloat = 0
+
+    private var pictureSize: CGSize {
+        CameraLayoutRules.reviewPicture(in: room, choices: choicesHeight, buttons: buttonsHeight)
+    }
 
     var body: some View {
         ScrollView {
-            VStack(spacing: Spacing.md) {
+            VStack(spacing: 0) {
                 Color.clear
                     .overlay { DataImage(data: shot.data) }
                     .frame(width: pictureSize.width, height: pictureSize.height)
@@ -28,22 +34,29 @@ struct CameraReviewView: View {
                     .accessibilityElement(children: .ignore)
                     .accessibilityLabel(Text("treatmentFlow.camera.review"))
                     .accessibilityAddTraits(.isImage)
-                CameraReviewChoices(
-                    kind: kind, visibility: $viewModel.visibility, visibilities: viewModel.flow.allowedVisibilities,
-                    needsConsent: !viewModel.flow.hasPhotoConsent, showsPrivacy: showsPrivacy
-                )
-                .padding(.horizontal, Spacing.gutter)
-                if let failure = viewModel.flow.failure {
-                    TreatmentFailureNotice(failure: failure).padding(.horizontal, Spacing.gutter)
-                }
+                choices
+                    .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { choicesHeight = $0 }
             }
             .frame(maxWidth: .infinity)
-            .padding(.bottom, Spacing.md)
         }
         .scrollBounceBehavior(.basedOnSize)
-        .safeAreaInset(edge: .bottom, spacing: 0) { actions }
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            actions.onGeometryChange(for: CGFloat.self) { $0.size.height } action: { buttonsHeight = $0 }
+        }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("treatmentFlow.camera.reviewScreen")
+    }
+
+    private var choices: some View {
+        VStack(spacing: Spacing.md) {
+            CameraReviewChoices(
+                kind: kind, visibility: $viewModel.visibility, visibilities: viewModel.flow.allowedVisibilities,
+                needsConsent: !viewModel.flow.hasPhotoConsent, showsPrivacy: showsPrivacy
+            )
+            if let failure = viewModel.flow.failure { TreatmentFailureNotice(failure: failure) }
+        }
+        .padding(.horizontal, Spacing.gutter)
+        .padding(.vertical, Spacing.sm)
     }
 
     private var actions: some View {

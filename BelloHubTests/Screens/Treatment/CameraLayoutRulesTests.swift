@@ -42,6 +42,15 @@ struct CameraLayoutRulesTests {
         }
     }
 
+    @Test("On the review the picture gives way to the choices, down to half its size")
+    func review() {
+        let room = CGSize(width: 402, height: 724)
+        #expect(CameraLayoutRules.reviewPicture(in: room, choices: 60, buttons: 100).height == 536)
+        let shorter = CameraLayoutRules.reviewPicture(in: room, choices: 130, buttons: 100)
+        #expect(shorter == CGSize(width: 370.5, height: 494))
+        #expect(CameraLayoutRules.reviewPicture(in: room, choices: 500, buttons: 300).height == 268)
+    }
+
     @Test("In a window wider than tall the shutter stays on screen and the picture stays 3:4")
     func wideWindow() {
         let room = CGSize(width: 900, height: 600)

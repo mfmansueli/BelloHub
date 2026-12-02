@@ -9,6 +9,8 @@ import SwiftUI
 /// app's choice (`PhotoKindRules`) already marked.
 struct CameraKindMenu: View {
     let viewModel: CameraViewModel
+    /// The screen's text size: the bar holds its own content at a smaller one.
+    let textSize: DynamicTypeSize
 
     var body: some View {
         Menu {
@@ -26,8 +28,17 @@ struct CameraKindMenu: View {
             }
             .foregroundStyle(CameraPalette.label)
             .fixedSize()
+            .padding(.horizontal, Spacing.md)
+            .frame(height: Spacing.touchTarget)
+            .cameraControlSurface(Capsule())
+            .frame(minHeight: Spacing.gloveTarget)
+            .contentShape(Rectangle())
+            // The largest the bar's height holds; past it, a long press shows the name large.
+            .dynamicTypeSize(min(textSize, .accessibility1))
         }
-        .buttonStyle(.glass)
+        .accessibilityShowsLargeContentViewer {
+            Text(viewModel.kind.title)
+        }
         .accessibilityAddTraits(.isHeader)
         .accessibilityHint(Text("treatmentFlow.camera.kind.hint"))
         .accessibilityIdentifier("treatmentFlow.camera.kindPicker")

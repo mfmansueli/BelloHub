@@ -30,6 +30,8 @@ struct CameraLevelLine: View {
             .padding(1)
             .background(CameraPalette.lineEdge, in: Capsule())
             .rotationEffect(.degrees(angle))
+            // The lean is the iPhone's, not the language's: a right-to-left layout would mirror the turn.
+            .environment(\.layoutDirection, .leftToRight)
             .allowsHitTesting(false)
             .accessibilityHidden(true)
     }

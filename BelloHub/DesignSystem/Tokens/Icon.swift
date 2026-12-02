@@ -67,8 +67,9 @@ enum Icon: String, CaseIterable {
     case faceID = "faceid"
     case star = "star"
     case bolt = "bolt"
-    /// The camera's flash when it is on.
+    /// The camera's flash, on and off.
     case boltOn = "bolt.fill"
+    case boltOff = "bolt.slash"
     /// The camera: the earlier photo laid over the picture, and how faint or strong it shows.
     case overlay = "square.on.square.dashed"
     case faint = "circle.dotted"

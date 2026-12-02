@@ -1430,7 +1430,8 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
     with a dark edge; `label` while it leans, `yellow` when straight, gone past 20 degrees, `LevelRules`), one notice on
     the top corner and the controls along the bottom. Nothing covers its middle.
   - **Bar:** Close, the kind as a native menu in the title's place (Before, After, Progress; the app chooses,
-    `PhotoKindRules`), the flash (yellow `bolt.fill` and "selected" when on).
+    `PhotoKindRules`; a capsule that grows to AX1), the flash (`GlassIconButton`: slashed bolt off, light disc
+    and "selected" on).
   - **Along the bottom of the picture:** the previous photo on or off (`GlassIconButton`), its strength while it is on
     (`OverlaySlider`, 15 to 60 %, starts at 35 %), and 2x on the iPhones with a sharp 2x. A tip says once how to line up
     (TipKit, `AlignmentTip`).
@@ -1441,7 +1442,7 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
     photo too. The shot waits for a steady hand, 0.8 s at most (`SteadyRules`).
   - **After like its Before:** an After is taken with the exposure, white balance, zoom and flash of the visit's Before
     (`CaptureMatchRules`); they are sealed in the vault with the photo (docs/05-DATA-MODEL.md).
-  - **Review:** the picture, "Before photo" with Change (`MenuRow`), who can see it, Retake and Save pinned under them.
+  - **Review:** the picture (it gives way, down to half, so the choices stay in view), "Before photo" with Change (`MenuRow`), who can see it, Retake and Save pinned under them.
   - **Text size:** the icon controls keep their size and show their name large on a long press; the words grow.
   - **VoiceOver:** kind, picture, previous photo, intensity, 2x, shutter, last photo, Gallery; straight or tilted, and low
     light starting or ending, are said once when they change.

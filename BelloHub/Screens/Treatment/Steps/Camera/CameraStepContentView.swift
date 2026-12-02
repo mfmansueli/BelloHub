@@ -56,8 +56,7 @@ struct CameraStepContentView: View {
         )
         if let shot = viewModel.shot {
             CameraReviewView(
-                viewModel: viewModel, shot: shot, pictureSize: CameraLayoutRules.preview(in: room),
-                showsPrivacy: !showsPrivacy, onSaved: { dismiss() }
+                viewModel: viewModel, shot: shot, room: room, showsPrivacy: !showsPrivacy, onSaved: { dismiss() }
             )
         } else if !viewModel.camera.hasCamera {
             unavailable
@@ -86,21 +85,23 @@ struct CameraStepContentView: View {
                 .keyboardShortcut(.cancelAction)
         }
         if isLive {
-            ToolbarItem(placement: .principal) { CameraKindMenu(viewModel: viewModel) }
+            ToolbarItem(placement: .principal) { CameraKindMenu(viewModel: viewModel, textSize: dynamicTypeSize) }
             if viewModel.camera.supportsFlash {
+                // A bar button drops the "selected" trait and the colors of its label (seen on iOS 27), so this one
+                // brings its own surface instead of the bar's.
                 ToolbarItem(placement: .topBarTrailing) { flash }
+                    .sharedBackgroundVisibility(.hidden)
             }
         }
     }
 
     private var flash: some View {
-        Button { viewModel.toggleFlash() } label: {
-            Label { Text("treatmentFlow.camera.flash") } icon: {
-                Image(icon: viewModel.isFlashOn ? .boltOn : .bolt)
-                    .foregroundStyle(viewModel.isFlashOn ? CameraPalette.yellow : CameraPalette.label)
-            }
+        GlassIconButton(
+            icon: viewModel.isFlashOn ? .boltOn : .boltOff, label: Text("treatmentFlow.camera.flash"),
+            isOn: viewModel.isFlashOn
+        ) {
+            viewModel.toggleFlash()
         }
-        .accessibilityAddTraits(viewModel.isFlashOn ? .isSelected : [])
         .accessibilityIdentifier("treatmentFlow.camera.flashToggle")
     }
 
