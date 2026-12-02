@@ -12,6 +12,10 @@ extension PrototypeShotsUITests {
             screen.shot("EN-01", "welcome.headline")
             screen.tap("welcome.phoneButton")
             screen.shot("EN-02", "signIn.phoneField")
+            screen.app.dismissKeyboard()
+            screen.tap("signIn.countryMenu")
+            screen.shot("EN-39", screen.app.collectionViews.firstMatch, named: "countries")
+            screen.tapAway()
             screen.type("+5511987654321", "signIn.phoneField")
             screen.tap("signIn.sendButton")
             screen.shot("EN-03", "signIn.codeField")
@@ -21,12 +25,18 @@ extension PrototypeShotsUITests {
         walk([]) { screen in
             guard signIn(screen) else { return }
             screen.shot("EN-05", "onboarding.about.title")
+            screen.tap("onboarding.about.whatsAppField.countryMenu")
+            screen.shot("EN-41", screen.app.collectionViews.firstMatch, named: "countries")
+            screen.tapAway()
+            screen.waits("onboarding.backButton")
             screen.tap("onboarding.backButton")
             screen.shot("EN-07", "onboarding.leaveConfirmButton")
             screen.tapAway(dy: 0.12)
             screen.type("Maria Silva", "onboarding.about.nameField")
             screen.tap("onboarding.about.continueButton")
             screen.shot("EN-08", "onboarding.workplace.title")
+            screen.tap("onboarding.workplace.mode.both")
+            screen.shot("EN-43", "onboarding.workplace.mode.both")
             screen.tap("onboarding.workplace.mode.studio")
             screen.shot("EN-09", "onboarding.workplace.addressSearchButton")
             screen.tap("onboarding.workplace.mode.clientHomes")
@@ -36,13 +46,36 @@ extension PrototypeShotsUITests {
             screen.tap("onboarding.profession.choice.esthetician")
             screen.tap("onboarding.profession.continueButton")
             screen.shot("EN-12", "onboarding.services.title")
+            screen.peek("EN-44", "onboarding.services.firstMenu")
+            screen.peek("EN-45", "onboarding.services.durationMenu")
+            screen.strayed()
             screen.tap("onboarding.services.addCustomButton")
             screen.shot("EN-13", "customService.nameField")
+            screen.app.dismissKeyboard()
+            screen.peek("EN-46", "customService.durationMenu")
+            screen.peek("EN-47", "customService.followUpMenu")
+            screen.strayed()
             screen.tap("customService.cancelButton")
             screen.tap("onboarding.services.continueButton")
             screen.shot("EN-14", "onboarding.ready.title")
             screen.tap("onboarding.ready.linkRow")
             screen.shot("EN-15", "onboarding.linkSheet.closeButton")
+        }
+    }
+
+    func walkEntryChoices() {
+        walk([]) { screen in
+            screen.tap("welcome.phoneButton")
+            screen.waits("signIn.phoneField")
+            screen.tap("signIn.switchModeButton")
+            screen.shot("EN-40", "signIn.phoneField")
+        }
+        walk([]) { screen in
+            guard signIn(screen) else { return }
+            screen.type("Maria Silva", "onboarding.about.nameField")
+            screen.tap("onboarding.about.continueButton")
+            screen.tap("onboarding.workplace.countryRow")
+            screen.shot("EN-42", screen.app.collectionViews.firstMatch, named: "countries")
         }
         walk(["-uiOnline", "returning"]) { screen in
             guard signIn(screen) else { return }

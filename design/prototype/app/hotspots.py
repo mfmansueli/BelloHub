@@ -6,6 +6,7 @@
   links.json          {code: [{"id", "frame", "to"}]}; to = a code, "back", "dismiss" or "tab:0" to "tab:4"
 """
 import re
+from fnmatch import fnmatchcase
 from collections import Counter, OrderedDict
 
 BUTTON, NAVBAR, TABBAR, SEGMENTED, SWITCH, LINK, KEYBOARD, CELL, WINDOW = 9, 21, 22, 37, 40, 42, 19, 75, 4
@@ -144,15 +145,15 @@ def learned(walk, screens, hot):
 
 
 def by_hand(table, el):
-    """The answer written in the catalog: the exact identifier or label, else the longest beginning ("row.*")."""
+    """The answer written in the catalog: the exact identifier or label, else the longest name with "*" that fits."""
     table = table or {}
     for name in (el['id'], el['label']):
         if name and name in table:
             return table[name]
     if el.get('off'):
         return None
-    begins = [k for k in table if k.endswith('*') and (el['id'].startswith(k[:-1]) or el['label'].startswith(k[:-1]))]
-    return table[max(begins, key=len)] if begins else None
+    fits = [k for k in table if '*' in k and (fnmatchcase(el['id'], k) or fnmatchcase(el['label'], k))]
+    return table[max(fits, key=len)] if fits else None
 
 
 WRITES = 'Abre o teclado para escrever.'
@@ -231,6 +232,8 @@ def target_of(code, screen, el, screens, hot, exact, known, everywhere):
         return dict(does=CHOSEN)
     if not el['id'] and DAY.search(el['label']):
         return dict(does='O dia fica escolhido.')
+    if el['kind'] == 'menuItem':      # choosing an option closes the menu
+        return 'back'
     if el['kind'] == 'field':
         return dict(does=WRITES)
     if el['kind'] == 'switch':
