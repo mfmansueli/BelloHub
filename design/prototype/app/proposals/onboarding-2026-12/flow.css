@@ -100,7 +100,7 @@ lv-screen{display:block}
 .lv-toast>i{width:26px;height:26px;border-radius:13px;background:#4CC27A;color:#141414;display:flex;align-items:center;justify-content:center;flex:none}
 .lv-toast>span{flex:1;min-width:0;overflow-wrap:break-word}
 .lv .lv-toast button{min-height:44px;min-width:44px;margin:-6px -8px -6px 0;display:flex;align-items:center;flex:none}.lv-toast button b{background:#FF6B33;color:#141414;border-radius:16px;min-height:32px;padding:0 12px;display:flex;align-items:center;font-size:var(--t4);font-weight:600}
-.lv-ghost{position:absolute;inset:0;pointer-events:none;z-index:1}
+.lv-ghost{pointer-events:none;z-index:1}
 /* the largest text of the iPhone (accessibility 5) */
 .lv.big{--t1:60px;--t2:53px;--t3:49px;--t4:44px;--t5:43px;line-height:1.2}
 .big .lv-title{line-height:1.12}.big .lv-grid{grid-template-columns:1fr}

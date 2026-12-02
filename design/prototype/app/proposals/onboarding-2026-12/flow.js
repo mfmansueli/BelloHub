@@ -253,6 +253,7 @@ window.Live = (() => {
     box.dataset.id = t.id;
     box.innerHTML = `<i aria-hidden="true">${I('toast')}</i><span>${esc(t.text)}</span>${t.undo ? `<button type="button" data-do="undo"><b>${esc(T(el.s, 'toast.action.undo'))}</b></button>` : ''}`;
     over.append(box);
+    t.seen = true;
     if (!calmly && !calm.matches) box.animate([{ opacity: 0, transform: 'translateY(-24px) scale(.96)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: SPRING });
     if (!el.closest('.pl-phone') || t.stays) return;
     clearTimeout(timer);
@@ -285,7 +286,7 @@ window.Live = (() => {
     const w = big ? 330 : 250, h = Math.min(menu.scrollHeight, big ? 640 : 520), y = Math.max(70, Math.min((r.top - root.top) / k, 874 - 20 - h)), x = from.dataset.do === 'minutes' ? 382 - 16 - w : 326 - w;
     Object.assign(menu.style, { left: Math.max(20, x) + 'px', top: y + 'px', height: h + 'px' });
     const at = menu.querySelector('[aria-checked=true]');
-    if (at) menu.scrollTop = at.offsetTop - h / 2;
+    if (at && at.offsetTop + at.offsetHeight > h) menu.scrollTop = at.offsetTop - h / 2;
     menu.style.transformOrigin = '75% ' + Math.max(0, (r.top - root.top) / k + 28 - y) + 'px';
     el.menu = { menu, cover, pick, rows };
     if (!calm.matches) menu.animate([{ transform: 'scale(.22)', opacity: 0 }, { opacity: 1, offset: .3 }, { transform: 'none', opacity: 1 }], { duration: 520, easing: SPRING });
@@ -397,7 +398,7 @@ window.Live = (() => {
       if (this.view.classList.contains('sheet')) this.insertAdjacentHTML('afterbegin', status);
       this.over = this.appendChild(Object.assign(document.createElement('div'), { className: 'lv-over' }));
       render(this);
-      showToast(this, move !== 'back' && !this.s.toast?.late);
+      if (move === 'back' && this.s.toast && !calm.matches) setTimeout(() => { if (this.isConnected) showToast(this); }, 380); else showToast(this, this.s.toast?.seen);   // after the sheet or the list has gone
       const box = this.view.querySelector('[data-scroll]');
       if (box && this.s.scroll[kind]) box.scrollTop = this.s.scroll[kind];
       if (!inPhone) return;

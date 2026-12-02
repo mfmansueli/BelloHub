@@ -280,7 +280,7 @@ server.listen(0, async () => {
   await p.close();
 
   // With the movement on, by touch, on a phone.
-  const t = await b.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 });
+  const t = await b.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, deviceScaleFactor: 2 });
   t.on('pageerror', (e) => bad.push('error: ' + e.message));
   await t.goto(url + '#15I');
   await t.waitForSelector(SCREEN + ' .lv-row');

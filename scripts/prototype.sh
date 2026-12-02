@@ -4,7 +4,7 @@
 #   app    capture the app only, then build; names of PrototypeShotsUITests tests narrow it: scripts/prototype.sh app testHome
 #   web    capture the client's web pages only, then build (needs web/node_modules: npm ci in web/)
 #   build  build the page from the pictures already there
-#   test   build the page, then tap every area of every picture in a browser (needs web/node_modules)
+#   test   build the page, then tap every area of every picture and walk the onboarding proposal in a browser (needs web/node_modules)
 #   check  check the catalog only
 #
 # The standard prototype: one phone that answers to taps, with every screen of design/prototype/app/catalog.json (its
@@ -89,6 +89,7 @@ case "$mode" in
     test)
         build_page
         node "$HERE/hits.cjs" "$RAW/player"
+        node "$HERE/proposals/onboarding-2026-12/check.cjs" "$RAW/player"
         ;;
     check) python3 "$HERE/build.py" --check ;;
     *) usage ;;
