@@ -10,6 +10,8 @@ extension PrototypeShotsUITests {
     func walkVisitForm() {
         walkVisit { screen in
             screen.shot("RA-01", "treatmentFlow.form")
+            screen.parts("RA-19", "RA-20", "RA-21", "RA-22")
+            screen.swipeDown(5)
             screen.tap("treatmentFlow.form.saveButton")
             screen.shot("RA-04", "treatmentFlow.form.emptyError")
         }

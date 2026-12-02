@@ -39,7 +39,7 @@ extension PrototypeShotsUITests {
             screen.tab(1)
             screen.shot("CL-02", "clients.empty")
         }
-        walk(Self.home + ["-uiPlan", "none", "-uiRegisteredClients", "8"]) { screen in
+        walk(Self.home + ["-uiPlan", "none", "-uiRegisteredClients", "3"]) { screen in
             screen.tab(1)
             screen.shot("CL-05", "clients.registrationLine")
         }

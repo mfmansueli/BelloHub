@@ -11,8 +11,15 @@ extension PrototypeShotsUITests {
         walk(Self.more + ["-uiOnline", "fake"]) { screen in
             screen.settings("more.bookingPageRow")
             screen.shot("MA-04", "bookingSettings.notOnline")
-            screen.scrolled("MA-05")
+            screen.parts("MA-05", "MA-78", "MA-79")
             screen.shot("MA-06", bringing: "bookingSettings.moreOptions")
+            screen.peek("MA-80", "bookingSettings.bufferPicker")
+            screen.peek("MA-81", "bookingSettings.noticePicker")
+            screen.peek("MA-82", "bookingSettings.windowPicker")
+            screen.strayed()
+            screen.tap("bookingSettings.moreOptions")
+            screen.scrolled("MA-83")
+            screen.peek("MA-84", "bookingSettings.preview.servicePicker")
         }
         walk(Self.more) { screen in
             screen.settings("more.bookingPageRow")
@@ -38,10 +45,14 @@ extension PrototypeShotsUITests {
             screen.shot("MA-10", "shareLink.notOnline")
             screen.tap("shareLink.goOnlineButton")
             screen.shot("MA-11", "shareLink.online")
+            screen.parts("MA-85", "MA-86")
+            screen.swipeDown(3)
             screen.back()
             screen.shot("MA-12", "bookingSettings.onlineStatus")
             screen.tap("bookingSettings.stopButton")
             screen.shot("MA-13", "bookingSettings.stopConfirmButton")
+            screen.tap("bookingSettings.stopConfirmButton")
+            screen.shot("MA-87", "bookingSettings.notOnline")
         }
         walk(Self.more) { screen in
             openLink(screen)
@@ -65,11 +76,36 @@ extension PrototypeShotsUITests {
             screen.settings("more.bookingPageRow")
             screen.tap("bookingSettings.workplaceRow")
             screen.shot("MA-16", "workplace.mode.studio")
+            screen.parts("MA-88", "MA-89")
+            screen.swipeDown(3)
             screen.tap("workplace.mode.clientHomes")
             screen.shot("MA-17", "workplace.areaField")
             screen.tap("workplace.mode.both")
             screen.tap("workplace.addressSearchButton")
-            screen.shot("MA-18", "addressSearch.cancelButton")
+            screen.shot("MA-18", screen.app.searchFields.firstMatch, named: "the address search")
+        }
+        walk(Self.more) { screen in
+            screen.settings("more.bookingPageRow")
+            screen.tap("bookingSettings.workplaceRow")
+            screen.waits("workplace.mode.studio")
+            screen.tap("workplace.countryPicker")
+            screen.shot("MA-90", screen.app.collectionViews.firstMatch, named: "countries")
+        }
+        walk(Self.more) { screen in
+            screen.settings("more.bookingPageRow")
+            screen.tap("bookingSettings.cancelRow")
+            screen.waits("cancelPolicy.ruleText")
+            screen.peek("MA-91", "cancelPolicy.windowMenu")
+            screen.peek("MA-92", "cancelPolicy.timesMenu")
+            screen.strayed()
+            screen.parts("MA-93", "MA-94", "MA-95")
+            screen.peek("MA-96", "cancelPolicy.graceMenu")
+        }
+        walk(Self.more) { screen in
+            screen.settings("more.bookingPageRow")
+            screen.tap("bookingSettings.noShowRow")
+            screen.waits("noShowPolicy.ruleText")
+            screen.scrolled("MA-97")
         }
         for (row, code, ready) in [
             ("bookingSettings.cancelRow", "MA-19", "cancelPolicy.ruleText"),
@@ -88,6 +124,9 @@ extension PrototypeShotsUITests {
         walk(Self.more) { screen in
             screen.settings("more.servicesRow")
             screen.shot("MA-22", prefix: "services.row.")
+            screen.tap("services.editButton")
+            screen.shot("MA-98", prefix: "services.row.")
+            screen.tap("services.editButton")
             screen.tap("services.addButton")
             screen.shot("MA-23", "serviceEditor.nameField")
             screen.tap("serviceEditor.contraindicationsButton")
@@ -97,7 +136,9 @@ extension PrototypeShotsUITests {
             screen.settings("more.servicesRow")
             screen.tap(prefix: "services.row.")
             screen.shot("MA-24", "serviceEditor.nameField")
-            screen.scrolled("MA-25", times: 2)
+            screen.parts("MA-99", "MA-25")
+            screen.tap("serviceEditor.deleteButton")
+            screen.shot("MA-100", screen.app.buttons.firstMatch, named: "delete the service")
         }
         walk(Self.more) { screen in
             screen.settings("more.servicesRow")
@@ -110,6 +151,8 @@ extension PrototypeShotsUITests {
             screen.shot("MA-28", "addOns.empty")
             screen.tap("addOns.addButton")
             screen.shot("MA-29", "addOnEditor.nameField")
+            screen.app.dismissKeyboard()
+            screen.peek("MA-101", "addOnEditor.minutesMenu")
         }
     }
 
@@ -120,16 +163,26 @@ extension PrototypeShotsUITests {
             screen.shot("MA-31", bringing: "availability.addDayOffButton")
             screen.tap("availability.addDayOffButton")
             screen.shot("MA-34", "availability.dayOffSheet.saveButton")
+            screen.peek("MA-104", "availability.dayOffSheet.kindPicker")
+        }
+        walk(Self.more) { screen in
+            screen.settings("more.availabilityRow")
+            screen.waits("availability.bufferPicker")
+            screen.peek("MA-105", "availability.bufferPicker")
         }
         walk(Self.more) { screen in
             screen.settings("more.availabilityRow")
             screen.tap("availability.day.3")
             screen.shot("MA-32", "availability.hoursSheet.saveButton")
+            screen.tap("availability.hoursSheet.addButton")
+            screen.shot("MA-102", "availability.hoursSheet.saveButton")
         }
         walk(Self.more) { screen in
             screen.settings("more.availabilityRow")
             screen.tap("availability.addBreakButton")
             screen.shot("MA-33", "availability.breakSheet.nameField")
+            screen.app.dismissKeyboard()
+            screen.peek("MA-103", "availability.breakSheet.appliesPicker")
         }
         walk(Self.more + ["-uiCalendar", "-uiCalendarVisits"]) { screen in
             screen.settings("more.availabilityRow")

@@ -32,7 +32,7 @@ extension PrototypeShotsUITests {
         walk(Self.home + ["-uiOnline", "fake"]) { screen in
             screen.shot("IN-06", "home.pageOffline")
         }
-        walk(Self.home + ["-uiPlan", "none", "-uiRegisteredClients", "8"]) { screen in
+        walk(Self.home + ["-uiPlan", "none", "-uiRegisteredClients", "3"]) { screen in
             screen.shot("IN-07", bringing: "home.registrationCard")
         }
         walk(Self.more + [
