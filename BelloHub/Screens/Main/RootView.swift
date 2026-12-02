@@ -125,6 +125,7 @@ struct RootView: View {
         .environment(dependencies.inbox.clientLinks)
         .environment(dependencies.inbox.formLinks)
         .treatmentTools(dependencies.treatmentTools)
+        .environment(\.photoPostTools, .make(defaults: dependencies.defaults))
         .environment(publishing)
         .environment(subscription)
         .environment(recoveryKey)

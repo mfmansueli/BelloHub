@@ -1,0 +1,225 @@
+//
+//  PhotoPostViewModelTests.swift
+//  BelloHubTests
+//
+
+@testable import BelloHub
+import Foundation
+import ImageIO
+import Testing
+
+@MainActor
+@Suite("PhotoPostViewModel")
+struct PhotoPostViewModelTests {
+    private let locale = Locale(identifier: "en")
+
+    private struct Setup {
+        let model: PhotoPostViewModel
+        let renderer: FakePostRenderer
+        let detector: FakeFaceRegionDetector
+        let permission: FakePostPermissionStore
+        let photos: [Photo]
+    }
+
+    private func makeSetup(
+        photoCount: Int = 2, saved: Int? = nil, procedure: String = "Deep cleansing facial",
+        faces: [[FaceRegion]] = [[FakeFaceRegionDetector.face]], permission: Bool = false
+    ) async throws -> Setup {
+        let world = try await ClientsWorld.make()
+        let client = makeClient(name: "Ana Costa")
+        _ = try await world.repository.save(client)
+        let photos = (0..<photoCount).map { index in
+            PostFixtures.photo(
+                kind: index == 0 ? .before : index == photoCount - 1 ? .after : .progress, day: index,
+                recordID: UUID(), clientID: client.id
+            )
+        }
+        for photo in photos.prefix(saved ?? photoCount) {
+            let image = PostFixtures.jpeg()
+            try await world.repository.save(photo, data: PhotoData(image: image, thumbnail: image))
+        }
+        let renderer = FakePostRenderer()
+        let detector = FakeFaceRegionDetector(faces)
+        let store = FakePostPermissionStore(permission)
+        let model = PhotoPostViewModel(
+            request: PhotoPostRequest(clientID: client.id, procedure: procedure, photos: photos),
+            vault: world.vault, name: "Studio Marina",
+            tools: PhotoPostTools(faces: detector, renderer: renderer, permission: store), toasts: ToastService()
+        )
+        return Setup(model: model, renderer: renderer, detector: detector, permission: store, photos: photos)
+    }
+
+    @Test("It opens on Side by side, Feed, nothing hidden, the mark on")
+    func start() async throws {
+        let setup = try await makeSetup()
+        #expect(setup.model.phase == .loading)
+        await setup.model.loadAsync()
+        let page = setup.model.page(0, in: locale)
+        #expect(setup.model.phase == .content)
+        #expect(page.template == .sideBySide && page.layout.size == PostFormat.feed.size)
+        #expect(page.title == "Deep cleansing facial" && page.name == "Studio Marina" && page.showsMark)
+        #expect(page.pictures.map(\.label) == ["Before", "After"] && page.subtitle == nil)
+        #expect(setup.model.hiding == .none && setup.model.templates.count == 5)
+    }
+
+    @Test("No photos is empty, unreadable photos an error, and some missing says so")
+    func states() async throws {
+        let empty = try await makeSetup(photoCount: 0)
+        await empty.model.loadAsync()
+        #expect(empty.model.phase == .empty)
+
+        let broken = try await makeSetup(saved: 0)
+        await broken.model.loadAsync()
+        guard case .failed = broken.model.phase else { return #expect(Bool(false), "an error") }
+
+        let partial = try await makeSetup(photoCount: 3, saved: 2)
+        await partial.model.loadAsync()
+        #expect(partial.model.phase == .content && partial.model.isMissingPhotos)
+        #expect(partial.model.photos == Array(partial.photos.prefix(2)))
+    }
+
+    @Test("A closed vault is an error")
+    func closedVault() async {
+        let model = PhotoPostViewModel(
+            request: PhotoPostRequest(clientID: UUID(), procedure: "", photos: []),
+            vault: ClientsWorld.unavailable().vault, name: "",
+            tools: PhotoPostTools(permission: FakePostPermissionStore()), toasts: ToastService()
+        )
+        await model.loadAsync()
+        guard case .failed = model.phase else { return #expect(Bool(false), "an error") }
+    }
+
+    @Test("Without a procedure the post has no title")
+    func noTitle() async throws {
+        let setup = try await makeSetup(procedure: "  ")
+        await setup.model.loadAsync()
+        #expect(setup.model.page(0, in: locale).layout.title == .zero)
+    }
+
+    @Test("Story takes its shape and gives hers back, unless she chose another")
+    func storyFormat() async throws {
+        let model = try await makeSetup().model
+        await model.loadAsync()
+        model.format = .square
+        model.choose(PostTemplate.story)
+        #expect(model.format == .story)
+        model.choose(PostTemplate.dark)
+        #expect(model.format == .square)
+        model.choose(PostTemplate.story)
+        model.format = .feed
+        model.choose(PostTemplate.split)
+        #expect(model.format == .feed)
+    }
+
+    @Test("A carousel shares two pictures, everything else one")
+    func shareItems() async throws {
+        let setup = try await makeSetup()
+        await setup.model.loadAsync()
+        #expect(setup.model.shareItems(in: locale).count == 1)
+        setup.model.choose(PostTemplate.carousel)
+        let items = setup.model.shareItems(in: locale)
+        #expect(items.count == 2)
+        for item in items { _ = try await item.render(item.id) }
+        #expect(setup.renderer.sizes == [PostFormat.feed.size, PostFormat.feed.size])
+    }
+
+    @Test("The tick is remembered and never blocks sharing")
+    func permission() async throws {
+        let setup = try await makeSetup()
+        await setup.model.loadAsync()
+        #expect(!setup.model.hasPermission)
+        _ = try await setup.model.jpeg(page: 0, locale: locale)
+        #expect(setup.renderer.sizes.count == 1, "shared without the tick")
+        setup.model.setPermission(true)
+        #expect(setup.permission.isConfirmed())
+        #expect(try await makeSetup(permission: true).model.hasPermission)
+    }
+
+    @Test("Sharing at once after Eyes waits for the search, so the eyes are hidden in both pictures")
+    func eyesBeforeSharing() async throws {
+        let setup = try await makeSetup()
+        await setup.model.loadAsync()
+        setup.model.choose(FaceHiding.eyes)
+        _ = try await setup.model.jpeg(page: 0, locale: locale)
+        let band = HiddenArea.band(FakeFaceRegionDetector.face.eyes)
+        #expect(setup.detector.searches == 2)
+        #expect(setup.renderer.hidden.filter { $0 == [band] }.count >= 2)
+        #expect(setup.model.faceNotice == nil)
+    }
+
+    @Test("No face in any photo, or in one, is said")
+    func missingFaces() async throws {
+        let none = try await makeSetup(faces: [[]])
+        await none.model.loadAsync()
+        none.model.choose(FaceHiding.face)
+        await Wait.untilMain { none.model.faceNotice == .notFound }
+        #expect(none.model.faceNotice == .notFound)
+
+        let some = try await makeSetup(faces: [[FakeFaceRegionDetector.face], []])
+        await some.model.loadAsync()
+        some.model.choose(FaceHiding.eyes)
+        await Wait.untilMain { some.model.faceNotice == .someNotFound }
+        #expect(some.model.faceNotice == .someNotFound)
+    }
+
+    @Test("A search that fails is a face not found, and the post can still be shared")
+    func failedSearch() async throws {
+        let setup = try await makeSetup(faces: [])
+        await setup.model.loadAsync()
+        setup.model.choose(FaceHiding.eyes)
+        await Wait.untilMain { setup.model.faceNotice == .notFound }
+        #expect(setup.model.faceNotice == .notFound)
+        #expect(try await !setup.model.jpeg(page: 0, locale: locale).isEmpty)
+    }
+
+    @Test("A stroke is in the shared picture at once; Undo and Clear take strokes away")
+    func brush() async throws {
+        let setup = try await makeSetup()
+        let model = setup.model
+        await model.loadAsync()
+        model.choose(FaceHiding.brush)
+        let stroke = BrushStroke(photoID: setup.photos[0].id, points: [CGPoint(x: 0.5, y: 0.5)], width: 0.2)
+        model.add(stroke)
+        _ = try await model.jpeg(page: 0, locale: locale)
+        #expect(setup.renderer.hidden.contains([.stroke(stroke)]))
+
+        model.add(stroke)
+        model.undoStroke()
+        #expect(model.strokes.count == 1)
+        model.clearStrokes()
+        #expect(model.strokes.isEmpty && !model.canUndoStroke)
+        model.undoStroke()
+        #expect(model.strokes.isEmpty)
+    }
+
+    @Test("A picture that cannot be made throws, so nothing is shared")
+    func failedPicture() async throws {
+        let setup = try await makeSetup()
+        await setup.model.loadAsync()
+        setup.renderer.failsDrawing = true
+        await #expect(throws: PhotoProcessingError.encodingFailed) {
+            try await setup.model.jpeg(page: 0, locale: locale)
+        }
+    }
+
+    @Test("The real picture: every template and format comes out whole, in its size", arguments: PostTemplate.allCases)
+    func realPicture(template: PostTemplate) async throws {
+        FontRegistry.registerAll()
+        let setup = try await makeSetup(photoCount: 4)
+        await setup.model.loadAsync()
+        setup.model.choose(template)
+        for format in PostFormat.allCases {
+            setup.model.format = format
+            let page = setup.model.page(0, in: locale)
+            let data = try PostRenderer().jpeg(of: PostCanvasView(page: page), size: page.layout.size)
+            let source = try #require(CGImageSourceCreateWithData(data as CFData, nil))
+            let image = try #require(CGImageSourceCreateImageAtIndex(source, 0, nil))
+            #expect(CGSize(width: image.width, height: image.height) == format.size)
+            if ProcessInfo.processInfo.environment["BELLO_SNAPSHOT_SHEETS"] == "1" {
+                let folder = SnapshotImages.directory("PostPictures")
+                try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+                try data.write(to: folder.appending(path: "\(template.rawValue)-\(format.rawValue).jpg"))
+            }
+        }
+    }
+}

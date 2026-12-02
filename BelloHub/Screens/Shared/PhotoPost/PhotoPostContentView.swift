@@ -1,0 +1,122 @@
+//
+//  PhotoPostContentView.swift
+//  BelloHub
+//
+
+import SwiftUI
+
+/// The body of the post editor: the post, its templates, the format, what to hide, the mark, the permission box, and
+/// Share pinned under it all. It scrolls at every text size, so nothing is ever cut.
+struct PhotoPostContentView: View {
+    @State private var viewModel: PhotoPostViewModel
+    /// True while her finger draws, so the page does not scroll under it.
+    @State private var isDrawing = false
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale) private var locale
+
+    init(
+        request: PhotoPostRequest, vault: VaultService, name: String, tools: PhotoPostTools, toasts: ToastService
+    ) {
+        _viewModel = State(initialValue: PhotoPostViewModel(
+            request: request, vault: vault, name: name, tools: tools, toasts: toasts
+        ))
+    }
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                ScreenStateView(phase: viewModel.phase, prefix: "photoPost", rows: 2, retry: viewModel.load) {
+                    EmptyState(
+                        icon: .image, title: "photoPost.empty.title", message: "photoPost.empty.message"
+                    )
+                    .accessibilityIdentifier("photoPost.empty")
+                } content: {
+                    editor
+                }
+                .padding(.horizontal, Spacing.gutter)
+                .padding(.vertical, Spacing.md)
+            }
+            .scrollDisabled(isDrawing)
+            .background(Palette.bg)
+            .navigationTitle(Text("photoPost.title"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(role: .close) { dismiss() }
+                        .accessibilityIdentifier("photoPost.closeButton")
+                        .keyboardShortcut(.cancelAction)
+                }
+            }
+            .safeAreaInset(edge: .bottom) {
+                if viewModel.phase == .content { PhotoPostShareBar(items: viewModel.shareItems(in: locale)) }
+            }
+        }
+        .accessibilityIdentifier("photoPost")
+        .task { await viewModel.loadAsync() }
+    }
+
+    // MARK: - Sections
+
+    private var editor: some View {
+        VStack(alignment: .leading, spacing: Spacing.md) {
+            PhotoPostPreview(
+                pages: (0..<viewModel.pageCount).map { viewModel.page($0, in: locale) },
+                format: viewModel.format, isBrushOn: viewModel.hiding == .brush, isDrawing: $isDrawing,
+                onStroke: viewModel.add
+            )
+            .frame(maxWidth: .infinity)
+            if viewModel.isMissingPhotos {
+                StatusLine(text: Text("photoPost.partial"), icon: .alert, tone: .attention)
+                    .accessibilityIdentifier("photoPost.partial")
+            }
+            if viewModel.hiding == .brush {
+                PhotoPostBrushBar(
+                    canUndo: viewModel.canUndoStroke, undo: viewModel.undoStroke, clear: viewModel.clearStrokes
+                )
+            }
+            PostTemplateStrip(
+                templates: viewModel.templates, photoCount: viewModel.photos.count, selected: viewModel.template,
+                choose: viewModel.choose
+            )
+            SegmentedChoiceRow(
+                title: "photoPost.format", selection: $viewModel.format, options: PostFormat.allCases,
+                label: { $0.title.resolved(in: locale) }, identifier: "photoPost.format", titleStyle: .menuOnly
+            )
+            hideFace
+            ToggleRow(
+                title: LocalizedStringResource("photoPost.mark").resolved(in: locale), isOn: $viewModel.showsMark,
+                identifier: "photoPost.mark"
+            )
+            .belloCard(cornerRadius: Radius.tile)
+            TickBoxRow(
+                text: Text("photoPost.permission"),
+                isOn: Binding(get: { viewModel.hasPermission }, set: viewModel.setPermission),
+                identifier: "photoPost.permission"
+            )
+        }
+    }
+
+    private var hideFace: some View {
+        VStack(alignment: .leading, spacing: Spacing.sm) {
+            SegmentedChoiceRow(
+                title: "photoPost.hide",
+                selection: Binding(get: { viewModel.hiding }, set: viewModel.choose), options: FaceHiding.allCases,
+                label: { $0.title.resolved(in: locale) }, identifier: "photoPost.hide"
+            )
+            if viewModel.hiding.needsFace, viewModel.isSearchingFaces {
+                StatusLine(text: Text("photoPost.hide.searching"), isBusy: true)
+                    .accessibilityIdentifier("photoPost.hide.searching")
+            }
+            switch viewModel.faceNotice {
+            case .notFound:
+                StatusLine(text: Text("photoPost.hide.notFound"), icon: .alert, tone: .attention)
+                    .accessibilityIdentifier("photoPost.hide.notFound")
+            case .someNotFound:
+                StatusLine(text: Text("photoPost.hide.someNotFound"), icon: .alert, tone: .attention)
+                    .accessibilityIdentifier("photoPost.hide.someNotFound")
+            case nil:
+                EmptyView()
+            }
+        }
+    }
+}

@@ -131,6 +131,13 @@ struct LaunchOptions: Equatable {
     /// otherwise hide so screenshots and audits show the screen as it ships.
     var showsTestReset = false
 
+    /// `-uiPostPhotos 2`: drawn photos of the seeded client for the post editor (`-uiRoute photoPost`).
+    var uiPostPhotos: Int?
+    /// `-uiPostProcedure <name>`: the procedure on that post.
+    var uiPostProcedure: String?
+    /// `-uiFaces found` or `none`: what the search for faces answers (`ScriptedFaceRegionDetector`).
+    var uiFaces: String?
+
     /// `-devProTesting`: opens the owner's development session with test Pro access, never a store entitlement.
     var enablesProTesting = false
 
@@ -178,6 +185,9 @@ struct LaunchOptions: Equatable {
         uiNow = Self.value(after: "-uiNow", in: arguments).flatMap { try? Date($0, strategy: .iso8601) }
         initializesCloudKitSchema = arguments.contains("-initCloudKitSchema")
         showsTestReset = arguments.contains("-uiShowsTestReset")
+        uiPostPhotos = Self.value(after: "-uiPostPhotos", in: arguments).flatMap(Int.init)
+        uiPostProcedure = Self.value(after: "-uiPostProcedure", in: arguments)
+        uiFaces = Self.value(after: "-uiFaces", in: arguments)
         enablesProTesting = arguments.contains("-devProTesting")
     }
 
