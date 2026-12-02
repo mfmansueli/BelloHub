@@ -41,7 +41,7 @@ def ratio(path):
 
 def boards_of(catalog):
     """Every drawn board with its taps, the app screens they replace, and the ready-made paths of the proposals."""
-    boards, templates, replaces, css, sprite, groups, paths = {}, [], {}, '', '', [], []
+    boards, templates, replaces, css, sprite, groups, paths, pieces = {}, [], {}, '', '', [], [], {}
     for entry in catalog['proposals']:
         folder = os.path.join(HERE, *entry['source'].split('/'))
         drawn = load(os.path.join(folder, 'player.json'), None)
@@ -53,6 +53,9 @@ def boards_of(catalog):
         instead = {b['code']: b['of'] for b in drawn['boards'] if b['tag'] == 'hoje'}   # the real capture is in the app
         by_path = {}
         for b in kept:
+            if b.get('part'):        # drawn apart in the canvas, the lower part of one screen here
+                pieces[b['code']] = [b['part'], '@' + b['code'], text_only(b['title'])]
+                continue
             boards[b['code']] = dict(t=text_only(b['title']), n=text_only(b['note']), tag=b['tag'])
             if b['of'] and b['of'] not in instead:
                 boards[b['code']].update(of=b['of'], label=text_only(b['label'] or ''))
@@ -64,12 +67,12 @@ def boards_of(catalog):
             if number in by_path:
                 groups.append(dict(title=text_only(path['title']), codes=by_path[number]))
             for label, steps in path['chains']:
-                steps = [c for c in steps if c in boards]
+                steps = [c for c in steps if c in boards or c in pieces]
                 if len(steps) > 1:
                     label = text_only(label)
                     title = text_only(path['title']) + (': ' + (label if label.split(' ')[0] in ('Sobre', 'Pro') else label[:1].lower() + label[1:]) if label else '')
                     paths.append(dict(title=title, steps=steps, new=True))
-    return boards, templates, replaces, css, sprite, groups, paths
+    return boards, templates, replaces, css, sprite, groups, paths, pieces
 
 
 def main():
@@ -81,8 +84,9 @@ def main():
     links = load(os.path.join(HERE, 'links.json'), {})
     long = {c: row for c, row in load(build.LONG, {}).items() if c in screens and screens[c]['path']}
     parts_of = build.parts_of(catalog)
-    boards, templates, replaces, css, sprite, groups, drawn_paths = boards_of(catalog)
-    replaces = {a: b for a, b in replaces.items() if (a in screens or a in parts_of) and b in boards}
+    boards, templates, replaces, css, sprite, groups, drawn_paths, pieces = boards_of(catalog)
+    parts_of = {**parts_of, **pieces}
+    replaces = {a: b for a, b in replaces.items() if (a in screens or a in parts_of) and (b in boards or b in pieces)}
 
     data = dict(base='captures/', screens={}, boards=boards, replaces=replaces, hot={}, parent={}, how={}, groups=[],
                 paths=drawn_paths, tabs=TABS, tagName=TAGS, pack={}, long={}, parts=parts_of)

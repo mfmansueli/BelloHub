@@ -762,6 +762,21 @@
   }
  },
  {
+  "code": "5J",
+  "title": "Clientes, todos",
+  "caption": "A lista toda. Quem mandou algo novo tem a mesma etiqueta.",
+  "tag": "proposta",
+  "proposal": true,
+  "state": {
+   "of": "5C",
+   "label": "Todos"
+  },
+  "path": {
+   "code": 5,
+   "title": "A resposta chega"
+  }
+ },
+ {
   "code": "6A",
   "title": "A resposta",
   "caption": "Resultado, detalhes e respostas, nessa ordem. A mesma cor para qualquer pontuação.",

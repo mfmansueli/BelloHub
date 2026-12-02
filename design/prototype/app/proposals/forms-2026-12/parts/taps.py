@@ -7,9 +7,9 @@ VOID = {'br', 'hr', 'img', 'use', 'path', 'circle', 'rect', 'meta', 'link', 'inp
 APP = re.compile(r'^[A-Z]{2}-\d\d$')
 FIXED = re.compile(r'^(back|dismiss|tab:[0-4])$')
 REPL = OrderedDict([('IN-01', 'a_home'), ('AD-10', 'a_visita'), ('AD-13', 'a_visita'), ('FC-01', 'f_topo'), ('FC-02', 'f_hist'), ('FC-03', 'f_sobre'), ('FC-14', 'docs'), ('FC-17', 'd_ant'), ('FC-19', 'd_menu'),
-  ('RA-01', 'r_topo'), ('RA-02', 'r_fim'), ('RA-07', 'r_sobre'), ('RA-10', 'r_salvo'), ('MA-02', 'mais'), ('MA-40', 'pers_info'), ('MA-41', 'pers_reg'), ('MA-42', 'novo_info'), ('MA-43', 'edit_campo'), ('MA-44', 'op'),
+  ('RA-01', 'r_topo'), ('RA-02', 'r_fim'), ('RA-07', 'r_sobre'), ('RA-10', 'r_salvo'), ('MA-01', 'mais'), ('MA-02', 'mais'), ('MA-40', 'pers_info'), ('MA-41', 'pers_reg'), ('MA-42', 'novo_info'), ('MA-43', 'edit_campo'), ('MA-44', 'op'),
   ('FO-01', 'forms_vazio'), ('FO-02', 'lista'), ('FO-03', 'sem_pro'), ('FO-04', 'menu_mais'), ('FO-05', 'sem_perg'), ('FO-06', 'montar'), ('FO-07', 'pergunta'), ('FO-08', 'montar'), ('FO-09', 'faixas'), ('FO-10', 'teste_q'),
-  ('FO-12', 'conferir'), ('FO-13', 'criado'), ('FO-14', 'l_comp'), ('FO-16', 'sem_net'), ('FO-17', 'toque'), ('FO-18', 'resposta'), ('FO-19', 'cmp'), ('FO-21', 'anotar'), ('FO-22', 'campo'), ('CL-01', 'clientes')])
+  ('FO-12', 'conferir'), ('FO-13', 'criado'), ('FO-14', 'l_comp'), ('FO-16', 'sem_net'), ('FO-17', 'toque'), ('FO-18', 'resposta'), ('FO-19', 'cmp'), ('FO-21', 'anotar'), ('FO-22', 'campo'), ('CL-01', 'clientes_todos'), ('FO-20', 'resposta')])
 BAD, EDGES, DONE = [], {}, {}
 def text(s): return re.sub(r'\s+', ' ', H.unescape(re.sub(r'<[^>]+>', '', re.sub(r'<svg.*?</svg>', '', s, flags=re.S)))).strip()
 def kind(cl, parent, inner, at_):
@@ -97,7 +97,7 @@ def check(here):
     bad = list(dict.fromkeys(BAD))
     cat = None
     for p in (os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'catalog.json'),):
-        if os.path.exists(p): cat = {x['code'] for a in json.load(open(p))['areas'] for x in a['screens']}
+        if os.path.exists(p): cat = {x['code'] for a in json.load(open(p))['areas'] for s in a['screens'] for x in [s] + s.get('parts', [])}
     root = {'IN-01': 0, 'CL-01': 1, 'AG-01': 2, 'AL-01': 3, 'MA-01': 4}
     reach, todo = set(), list(dict.fromkeys(REPL.values()))
     st = {k for k, s in SCREENS.items() if s['st'] or s['num'] == 20}   # the iPhone's screens open from the app's own screens

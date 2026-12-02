@@ -5,11 +5,11 @@ body{margin:0;background:var(--bg);color:var(--fg)}
 button,input{font:inherit;color:inherit}
 :focus-visible{outline:3px solid #E84A10;outline-offset:2px}
 .pl-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.pl{display:grid;grid-template-columns:minmax(230px,330px) minmax(0,1fr) minmax(230px,330px);height:100dvh;padding-top:env(safe-area-inset-top,0px);box-sizing:border-box}
+div.pl{display:grid;grid-template-columns:minmax(230px,330px) minmax(0,1fr) minmax(230px,330px);height:100dvh;padding-top:env(safe-area-inset-top,0px);box-sizing:border-box}
 .pl-side{min-width:0;overflow-y:auto;padding:18px max(16px,env(safe-area-inset-left,0px));border-right:1px solid var(--line);scrollbar-gutter:stable}
 .pl-info{min-width:0;overflow-y:auto;padding:22px 18px;border-left:1px solid var(--line);padding-right:max(18px,env(safe-area-inset-right,0px))}
-.pl,.pl-all,.pl-lede,.pl-info p,.pl-step p,.pl-grid small{font-weight:400}
-.pl h1{font-size:25px;margin:0 0 4px}
+div.pl,.pl-all,.pl-lede,.pl-info p,.pl-step p,.pl-grid small{font-weight:400}
+div.pl h1{font-size:25px;margin:0 0 4px}
 .pl-lede{margin:0 0 14px;color:var(--ink2);font-size:14.5px;line-height:1.45}
 .pl-seg{display:flex;background:var(--card);border:1px solid var(--ink2);border-radius:22px;padding:3px;gap:2px}
 .pl-seg button{flex:1;border:0;background:none;border-radius:18px;min-height:38px;padding:4px 10px;font-size:14.5px;font-weight:600;cursor:pointer;color:var(--ink2);line-height:1.2}
@@ -59,7 +59,11 @@ button,input{font:inherit;color:inherit}
 .pl-bar.on{opacity:1;transition:none}
 /* A drawn page scrolls in the room between its bars; the margins leave its shadows room. */
 .pl-layer .pl-view{margin:-14px -18px 0;padding:14px 18px var(--low,0)}
-.pl-layer .pl-view.wbody{margin:0 -20px;padding:0 20px var(--low,0)}
+.pl-layer .pl-view{-webkit-mask-image:linear-gradient(transparent,#000 14px);mask-image:linear-gradient(transparent,#000 14px)}
+.pl-layer .pl-view.wbody{-webkit-mask-image:none;mask-image:none;margin:0 -20px;padding:0 20px var(--low,0)}
+.pl-layer .tabs{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:color-mix(in srgb,var(--glass) 70%,var(--sf))}
+.pl-layer .nav>b{transition:opacity .18s}
+.pl-layer .pl-late>.nav>b{opacity:0}
 .pl-none{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:28px;text-align:center;color:var(--ink2);font-size:15.5px;line-height:1.4}
 .pl-none b{font-size:30px;color:var(--fg)}
 .pl-none .pl-btns{justify-content:center;margin-top:8px}
@@ -89,8 +93,8 @@ button,input{font:inherit;color:inherit}
 .pl-grid small{display:block;margin-top:6px;font-size:12.5px;line-height:1.3;color:var(--ink2)}
 .pl-grid small b{color:var(--fg)}
 .pl-mob{display:none}
-@media (max-width:1080px){.pl{grid-template-columns:minmax(220px,280px) minmax(0,1fr)}.pl-info{display:none}.pl-info.open{display:block;position:fixed;inset:auto 0 0 0;max-height:70dvh;background:var(--bg);border:0;border-top:1px solid var(--line);border-radius:22px 22px 0 0;z-index:30;box-shadow:0 -10px 40px rgba(0,0,0,.25);padding-bottom:calc(22px + env(safe-area-inset-bottom,0px))}.pl-mob.inf{display:inline-flex;align-items:center}}
-@media (max-width:760px){.pl{grid-template-columns:minmax(0,1fr)}.pl-side{display:none}.pl-side.open{display:block;position:fixed;inset:0;background:var(--bg);z-index:30;border:0;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px));padding-top:calc(18px + env(safe-area-inset-top,0px))}.pl-mob{display:inline-flex;align-items:center}.pl-stage{justify-content:flex-start;padding:10px 8px calc(10px + env(safe-area-inset-bottom,0px));gap:12px;overflow-y:auto}.pl-phone{box-shadow:0 0 0 calc(6px*var(--s)) #060606}.pl-btn{padding:6px 13px;font-size:14px}}
+@media (max-width:1080px){div.pl{grid-template-columns:minmax(220px,280px) minmax(0,1fr)}.pl-info{display:none}.pl-info.open{display:block;position:fixed;inset:auto 0 0 0;max-height:70dvh;background:var(--bg);border:0;border-top:1px solid var(--line);border-radius:22px 22px 0 0;z-index:30;box-shadow:0 -10px 40px rgba(0,0,0,.25);padding-bottom:calc(22px + env(safe-area-inset-bottom,0px))}.pl-mob.inf{display:inline-flex;align-items:center}}
+@media (max-width:760px){div.pl{grid-template-columns:minmax(0,1fr)}.pl-side{display:none}.pl-side.open{display:block;position:fixed;inset:0;background:var(--bg);z-index:30;border:0;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px));padding-top:calc(18px + env(safe-area-inset-top,0px))}.pl-mob{display:inline-flex;align-items:center}.pl-stage{justify-content:flex-start;padding:10px 8px calc(10px + env(safe-area-inset-bottom,0px));gap:12px;overflow-y:auto}.pl-phone{box-shadow:0 0 0 calc(6px*var(--s)) #060606}.pl-btn{padding:6px 13px;font-size:14px}}
 @media (prefers-reduced-motion:reduce){.pl-note{transition:none}}
 
 /* The drawings' own "tap here" ring shows only when she asks where to tap. */

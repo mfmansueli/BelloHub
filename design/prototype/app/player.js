@@ -8,15 +8,16 @@
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const phone = $('.pl-phone'), note = $('.pl-note'), side = $('.pl-side'), info = $('.pl-info'), under = $('.pl-under');
   const whole = (code) => D.parts[code]?.[0] ?? code;    // a code of before can be a part of a longer screen now
-  const has = (code) => Boolean(D.screens[whole(code)] || D.boards[code]);
+  const has = (code) => Boolean(D.screens[whole(code)] || D.boards[whole(code)]);
   const pos = {};                                        // how far down each screen is, in points of the iPhone
   const origin = {};                                     // a board -> the app screen it replaces
-  for (const [app, board] of Object.entries(D.replaces)) origin[board] ??= app;
+  for (const [app, board] of Object.entries(D.replaces)) origin[whole(board)] ??= app;
+  for (const [app, board] of Object.entries(D.replaces)) if (D.boards[board]?.of) origin[D.boards[board].of] ??= app;
   let mode = 'propostas', stack = [], walk = null;
 
   // ----- which screen shows -----
   const shown = (code) => {
-    if (mode === 'propostas') return D.replaces[code] ?? D.replaces[whole(code)] ?? whole(code);
+    if (mode === 'propostas') return whole(D.replaces[code] ?? D.replaces[whole(code)] ?? code);
     return whole(D.boards[code] && origin[code] ? origin[code] : code);
   };
   const title = (code) => (D.boards[code] ?? D.screens[code])?.t ?? D.parts[code]?.[2] ?? code;
@@ -60,9 +61,26 @@
     box.append(bar);
     box.view = view;
     box.unit = unit;
-    const restore = () => { if (view.isConnected) view.scrollTop = (pos[code] ?? 0) * unit(); };
+    const restore = () => {
+      if (!view.isConnected) return;
+      if (typeof pos[code] === 'object') pos[code] = view.clientHeight ? placeOn(view, pos[code]) : 0;
+      view.scrollTop = (pos[code] ?? 0) * unit();
+    };
     box.restore = restore;
     queueMicrotask(restore);
+  }
+  // Where a drawn screen opens: at the part that was asked for, or where the drawing begins.
+  function placeOn(view, { to, from, over }) {
+    if (over && from) return from;
+    const pad = parseFloat(getComputedStyle(view).paddingTop);
+    const y = (n) => { let sum = 0; for (; n && n !== view; n = n.offsetParent) sum += n.offsetTop; return Math.max(0, sum - pad); };
+    for (const code of [to, D.replaces[to]]) {
+      const mark = code && view.querySelector(`[data-at~="${code}"]`);
+      if (mark) return y(mark);
+    }
+    const drawn = [...view.children].find((n) => !n.matches('.lo,.cv') && n.offsetParent);
+    const home = drawn ? y(drawn) : 0;
+    return home > 0 ? home : from ?? 0;
   }
   // The drawn screens: the page scrolls between the bars that stay.
   function boardScroll(box, code) {
@@ -80,6 +98,13 @@
       }
       view.style.setProperty('--low', low + 18 + 'px');
     });
+    box.still = Boolean(box.querySelector('.phn > .dim, .sheet > .dim'));   // a menu is open over the page
+    if (box.still) view.style.overflow = 'hidden';
+    if (view.querySelector('.hero.lo')) {                 // the name is in the bar only once the one on the page has gone
+      const late = () => view.closest('.phn')?.classList.toggle('pl-late', view.scrollTop < 70);
+      view.addEventListener('scroll', late, { passive: true });
+      queueMicrotask(late);
+    }
     scrolls(box, code, view, () => 1);
   }
 
@@ -197,35 +222,49 @@
     if (!has(to)) { tell('Esta tela ainda não está no protótipo.'); return; }
     const part = D.parts[to];
     const at = stack.map((s) => shown(s.code)).lastIndexOf(shown(to));
-    if (at < 0) pos[shown(to)] = fresh(shown(to), how);
-    if (part) pos[shown(to)] = part[1];
+    const same = at === stack.length - 1, scr = shown(to);
+    if (at < 0 || part || (same && to !== scr)) pos[scr] = start(to, how);
     if (at >= 0 && at < stack.length - 1) {
       const gone = top();
       stack = stack.slice(0, at + 1);
       draw(gone.how, true);
       return;
     }
-    if (at === stack.length - 1) { [...phone.querySelectorAll('.pl-layer')].pop()?.restore?.(); return; }
+    if (same) { slide(); return; }
     const kind = how || D.how[to] || 'push';
     const entry = { code: to, how: kind };
     if (kind === 'replace') stack[stack.length - 1] = { ...entry, how: top().how }; else stack.push(entry);
     draw(kind);
+  }
+  const bar = (code) => document.getElementById('b-' + code)?.content.querySelector('.nav>b')?.firstChild?.textContent;
+  // Where the screen of a code starts: a code can be a part of it.
+  const start = (to, how) => (D.boards[shown(to)] ? { ...fresh(shown(to), how), to } : D.parts[to] ? D.parts[to][1] : fresh(shown(to), how));
+  function slide() {                                      // the same screen, at another part
+    const box = [...phone.querySelectorAll('.pl-layer')].pop(), code = box?.dataset.code;
+    if (!box?.view) return;
+    if (typeof pos[code] === 'object') pos[code] = placeOn(box.view, pos[code]);
+    box.view.scrollTo({ top: (pos[code] ?? 0) * box.unit(), behavior: calm.matches ? 'auto' : 'smooth' });
   }
   // Where a screen is when it opens: at its top, or as far down as its picture was taken. Another state of the screen
   // that is open stays where that one is.
   const base = (code) => { for (let i = 0; i < 6; i++) { const of = (D.screens[code] ?? D.boards[code])?.of; if (!of || of === code) break; code = of; } return code; };
   function fresh(code, how) {
     const taken = D.long[code]?.at ?? 0, from = stack.length ? shown(top().code) : null;
+    if (D.boards[code]) {
+      const over = /class="dim|class="ask/.test(document.getElementById('b-' + code).innerHTML);   // a menu over the page that is open
+      const near = from && D.boards[from] && (over || how === 'replace') && bar(from) === bar(code);
+      return { to: code, from: near && typeof pos[from] === 'number' ? pos[from] : 0, over };
+    }
     if (!taken && from && D.long[from] && D.long[code] && base(from) === base(code) && how !== 'sheet') return Math.min(pos[from] ?? 0, D.long[code].h - D.long[code].b + D.long[code].t);
     return taken;
   }
   function open(code) {
     walk = null;
-    const trail = [whole(code)];
-    for (let p = D.parent[whole(code)]; p && has(p) && !trail.includes(p) && trail.length < 8; p = D.parent[p]) trail.unshift(p);
+    const trail = [code];
+    for (let p = D.parent[code] ?? D.parent[whole(code)]; p && has(p) && !trail.includes(p) && trail.length < 8; p = D.parent[p]) trail.unshift(p);
     stack = trail.map((c) => ({ code: c, how: D.how[c] || 'push' }));
-    for (const c of trail) pos[shown(c)] = D.long[shown(c)]?.at ?? 0;
-    if (D.parts[code]) pos[shown(code)] = D.parts[code][1];
+    for (const c of trail) pos[shown(c)] = D.boards[shown(c)] ? { to: c } : D.long[shown(c)]?.at ?? 0;
+    if (code !== whole(code)) pos[shown(code)] = D.boards[shown(code)] ? { to: code } : D.parts[code]?.[1] ?? pos[shown(code)];
     draw('none');
     side.classList.remove('open');
   }
@@ -264,12 +303,12 @@
 
   // The wheel over a bar that stays moves the page under it too.
   phone.addEventListener('wheel', (event) => {
-    const view = [...phone.querySelectorAll('.pl-layer')].pop()?.view;
-    if (view && !view.contains(event.target) && Math.abs(event.deltaY) > Math.abs(event.deltaX)) view.scrollTop += event.deltaY;
+    const box = [...phone.querySelectorAll('.pl-layer')].pop(), view = box?.view;
+    if (view && !box.still && !view.contains(event.target) && Math.abs(event.deltaY) > Math.abs(event.deltaX)) view.scrollTop += event.deltaY;
   }, { passive: true });
   const swap = (code) => { pos[shown(code)] = fresh(shown(code)); stack[stack.length - 1] = { ...top(), code }; draw('replace'); };
 
-  window.Motion?.start({ D, phone, note, picture, layer, go, swap, shown, stack: () => stack, down: (code) => pos[code] ?? 0 });
+  window.Motion?.start({ D, phone, note, picture, layer, go, swap, shown, stack: () => stack, down: (code) => (typeof pos[code] === 'number' ? pos[code] : 0) });
 
   // ----- the panel beside the phone -----
   const chip = (code) => {
@@ -333,10 +372,11 @@
     box.append(el('div', { className: 'pl-btns' }, prev, next));
     return box;
   }
+  const at = (code) => (D.boards[shown(code)] ? { to: code } : D.parts[code]?.[1] ?? D.long[shown(code)]?.at ?? 0);
   function step(by) {
     walk.at += by;
     const code = walk.steps[walk.at];
-    if (by > 0 || !D.parts[code]) pos[shown(code)] = D.parts[code]?.[1] ?? D.long[shown(code)]?.at ?? 0;
+    if (by > 0 || !D.parts[code]) pos[shown(code)] = at(code);
     if (D.parts[code] && shown(top().code) === shown(code) && by > 0) {   // the same screen, further down
       stack.push({ code, how: 'none' });
       draw('none');
@@ -347,7 +387,7 @@
   function play(path) {
     walk = { ...path, at: 0 };
     stack = [{ code: path.steps[0], how: 'push' }];
-    pos[shown(path.steps[0])] = D.parts[path.steps[0]]?.[1] ?? 0;
+    pos[shown(path.steps[0])] = at(path.steps[0]);
     draw('none');
     side.classList.remove('open');
   }

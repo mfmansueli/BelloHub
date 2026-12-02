@@ -3,10 +3,10 @@ const {chromium}=require(require('path').join(__dirname,'../../../../../web/node
 const path=require('path');
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1440,height:1200}});
 await p.goto('file://'+path.join(__dirname,'index.html'));await p.waitForTimeout(900);
-const r=await p.evaluate(()=>{for(const h of document.querySelectorAll('.phn .hid'))h.style.display='block';
+const r=await p.evaluate(()=>{document.body.classList.add('all');for(const h of document.querySelectorAll('.phn .hid'))h.style.display='block';
  const dead=[],cov=[],quiet=[];let to=0,tog=0,out=0;
  const LOOK='.btn,.tb,.cb,.ck,.opt,.plan,.tg,.srch,.fld,.rad,.seg span,.segv span,.stp i,.wk span,.mi,.ab,.al,.na,.na1,.tr,.vc,.pts,.sico,.cbt,.tabs span,.add,.news,.push,.hlk,.hls,.more,.orow,.rgc,.hact span,.sec em,.addr b,.cb0x';
- for(const e of document.querySelectorAll('[data-to],[data-toggle]')){const ph=e.closest('.phn');if(!ph){out++;continue;}
+ for(const e of document.querySelectorAll('[data-to],[data-toggle]')){const ph=e.closest('.phn');if(!ph){out++;continue;}if(e.closest('.cv'))continue;
   e.hasAttribute('data-to')?to++:tog++;
   const id=e.closest('figure').id.slice(1);e.scrollIntoView({block:'center',inline:'center'});const q=e.getBoundingClientRect();
   let hit=false;for(const fx of [.5,.12,.3,.7,.88])for(const fy of [.5,.15,.85]){const h=document.elementFromPoint(q.left+q.width*fx,q.top+q.height*fy);if(h&&h.closest('[data-to],[data-toggle]')===e)hit=true;}

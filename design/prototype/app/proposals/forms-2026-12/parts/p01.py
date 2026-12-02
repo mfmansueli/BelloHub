@@ -16,7 +16,10 @@ S(1, 'mais_hoje', 'Mais, grupo Clientes', 'hoje', 'IMG:more-clients', 'Formulár
 
 def mais(dark=False, ax=False):
     return phone(ST, nav('Mais', None), body(
-        sec('Clientes'),
+        lo(sp('MA-01', card(row(av('LR'), 'Luana Reis', 'Esteticista, Brasil', to='EN-24'))), sec('Negócio'),
+           card(row(tile('cut', 'r'), 'Serviços', to='MA-22'), row(tile('box'), 'Produtos', to='MA-51'), row(tile('share', 'g'), 'Página de agendamento', to='MA-04'),
+                row(tile('clock'), 'Disponibilidade', 'seg. a sex., das 09:00 às 18:00', to='MA-30'), row(tile('note'), 'Formação e certificados', to='MA-53'))),
+        sp('MA-02', sec('Clientes')),
         card(row(tile('doc'), W['forms'], 'O cliente responde por um link', chip('2 para ver', 'a'), tp=True, to='lista'),
              row(tile('sliders', 'g'), W['personalizar'], W['personalizar_sub'], to='pers_info'),
              row(tile('list'), W['opcoes'], W['opcoes_sub'], to='op'),
@@ -24,6 +27,9 @@ def mais(dark=False, ax=False):
              row(tile('down'), 'Importar clientes', 'Contatos do iPhone ou planilha', to='CL-18')),
         sec('Mensagens'),
         card(row(tile('chat', 'g'), 'Respostas rápidas', 'Textos prontos para mensagens', to='MA-36')),
+        lo(sp('MA-03', sec('Preferências')), card(row(tile('crown', 'r'), 'Seu plano', to='MA-57'), row(tile('bell'), 'Notificações', to='MA-38'), row(tile('refresh', 'g'), 'Integrações', to='MA-56'),
+                row(tile('shield'), 'Privacidade e segurança', to='MA-62'), row(tile('chat', 'g'), 'Ajuda e suporte', to='MA-74')),
+           sec('Conta'), card(row(tile('user', 'n'), 'Conta', 'Perfil, idioma, sair', to='EN-24'), row(tile('lock', 'n'), 'Bloquear agora', to='EN-16'))),
     ), tabs(4), dark=dark)
 S(1, 'mais', 'Mais, grupo Clientes', 'proposta', mais(), 'Cada linha diz para que serve. "O que anotar" fica para quando você quiser mudar.')
 
@@ -33,10 +39,12 @@ S(1, 'forms_vazio', 'Formulários, ainda vazio', 'proposta', phone(ST, nav(W['fo
     sec('Modelos da sua profissão'),
     card(row(tile('doc'), SKIN, '5 perguntas · com pontos', end=chip('Usar', 'r')),
          row(tile('doc'), 'Avaliação facial', '4 perguntas', end=chip('Usar', 'r')),
-         row(tile('doc'), 'Rotina de cuidados em casa', '4 perguntas', end=chip('Usar', 'r'))),
+         row(tile('doc'), 'Rotina de cuidados em casa', '4 perguntas', end=chip('Usar', 'r')),
+         lo(row(tile('doc'), 'Satisfação com o atendimento', '4 perguntas · com pontos', end=chip('Usar', 'r')), row(tile('doc'), 'Depois do atendimento', '3 perguntas', end=chip('Usar', 'r')))),
     f('Você edita uma cópia. O modelo não muda.', 'padding:0 4px'),
     sec('Antes do primeiro atendimento'),
     card(row(tile('shield', 'g'), W['saude'], 'Grátis · versão 1')),
+    lo(sp('FO-23', f('Para enviar, abra a ficha do cliente e toque em Enviar formulário.', 'padding:0 4px'))),
 ), tabs(4)), 'Sem nenhum formulário seu, os modelos ficam à vista.', st=('Ainda vazio', 'lista'))
 
 S(1, 'forms_hoje', 'Formulários', 'hoje', 'IMG:library', 'Os modelos ocupam a tela. Tocar num formulário abre direto a tela de montar.', st=('Como é hoje', 'lista'), hs=((16, 58, 46, 46, 'back'), (340, 58, 46, 46, 'FO-04'), (18, 130, 366, 620, 'montar_hoje')))
@@ -85,6 +93,7 @@ S(1, 'pergunta', 'Uma pergunta', 'proposta', phone(ST, sheet(nav('Pergunta 1', '
     more(btn('Adicionar resposta', 'link', 'plus', to='toggle'), novo_campo('Nova resposta')),
     card(row('', 'Necessária', 'O cliente só avança depois de responder', end=tg(True))),
     f('O cliente vê só as respostas, nunca os pontos.', 'padding:0 4px'),
+    lo(sp('FO-25', btn('Excluir pergunta', 'des', to='montar|replace'))),
 )), sheet_bg=True), 'Tipo, opções, pontos e "necessária" numa tela só. Arraste pela alça para mudar a ordem das opções.')
 
 S(1, 'ordenar', 'Ordenar as perguntas', 'nova', montar(dim() + menu([('Mover para cima', 'up', 'tp'), ('Mover para baixo', 'down'), '-', ('Duplicar', 'copy'), ('Excluir pergunta', 'trash', 'des')], 'right:34px;top:392px;width:250px'), tpq=False),
@@ -180,7 +189,7 @@ S(1, 'sem_net', 'Criar link sem internet', 'proposta', conferir(note_card('wifi'
 S(1, 'falta', 'Falta algo antes de enviar', 'proposta', conferir(note_card('alert', 'Sua página ainda não está no ar', 'Os links de formulário abrem nela.', 'a', 'Abrir Página de agendamento'), b=btn('Criar link', 'off')),
   'Hoje é só uma linha de texto, sem botão. Vale também para o formulário de saúde não configurado.', st=('Falta algo', 'conferir'))
 
-wire('forms_vazio', {'plus': 'menu_mais', 'Criar formulário': 'montar', SKIN: 'montar', 'Avaliação facial': 'FO-06', 'Rotina de cuidados': 'FO-06', 'Formulário de saúde': 'FO-11'})
+wire('forms_vazio', {'plus': 'menu_mais', 'Criar formulário': 'montar', SKIN: 'montar', 'Avaliação facial': 'FO-06', 'Rotina de cuidados': 'FO-06', 'Satisfação': 'FO-06', 'Depois do atendimento': 'FO-06', 'Formulário de saúde': 'FO-11'})
 wire('lista', {'plus': 'menu_mais', SKIN: 'pagina', 'Satisfação': 'pagina', 'Rotina de cuidados': 'rascunho', 'Formulário de saúde': 'FO-11', 'Ver arquivados': 'c_lista'})
 for k in ('sair', 'c_rest', 'conta_falha', 'pro_fim', 'd_lista'): WIRE.setdefault(k, {}).update(WIRE['lista'])
 wire('menu_mais', {'Em branco': 'sem_perg', SKIN: 'montar', 'Avaliação facial': 'montar', 'Rotina': 'montar', 'Satisfação': 'montar', 'Depois do': 'montar'})
