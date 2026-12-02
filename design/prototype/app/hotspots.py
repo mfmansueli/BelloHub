@@ -158,6 +158,7 @@ def by_hand(table, el):
 WRITES = 'Abre o teclado para escrever.'
 FLIPS = 'A chave liga e desliga aqui mesmo.'
 CHOSEN = 'Já está escolhido.'
+DAY = re.compile(r'(segunda|terça|quarta|quinta|sexta)-feira, |(sábado|domingo), ')
 WAITS = 'Fica apagado até preencher o que falta.'
 
 
@@ -228,6 +229,8 @@ def target_of(code, screen, el, screens, hot, exact, known, everywhere):
         return dict(does=WAITS)
     if el.get('s') and el['kind'] in ('segment', 'button'):
         return dict(does=CHOSEN)
+    if not el['id'] and DAY.search(el['label']):
+        return dict(does='O dia fica escolhido.')
     if el['kind'] == 'field':
         return dict(does=WRITES)
     if el['kind'] == 'switch':
