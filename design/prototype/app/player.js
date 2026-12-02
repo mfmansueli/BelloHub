@@ -208,6 +208,7 @@
   const swap = (code) => { stack[stack.length - 1] = { ...top(), code }; draw('replace'); };
 
   window.Motion?.start({ D, phone, note, picture, layer, go, swap, shown, stack: () => stack });
+  window.Live?.start({ D, phone, under, go, open, tell, shown, stack: () => stack });
 
   // ----- the panel beside the phone -----
   const chip = (code) => {

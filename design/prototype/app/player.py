@@ -19,6 +19,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.dont_write_bytecode = True
 import build  # noqa: E402
+import live  # noqa: E402
 
 PACK = 6     # pictures in one file: a published page may have 511 files, and the app has more screens than that
 TABS = ['IN-01', 'CL-01', 'AG-01', 'AL-01', 'MA-01']
@@ -118,6 +119,8 @@ def main():
         if not data['parent'][board]:
             data['parent'].pop(board)
 
+    live.add(catalog, data, templates, screens)
+
     bare, dead, silent = [], [], []
     for code, row in data['screens'].items():
         if not row['f']:
@@ -175,7 +178,7 @@ def main():
 {build.read(HERE, 'player.css')}
 {build.read(HERE, 'motion.css')}
 </style>
-{sprite}
+{live.head()}{sprite}
 {parts}
 <div class="pl">
 <nav class="pl-side" aria-label="Telas">
@@ -191,7 +194,7 @@ def main():
 </div>
 <div class="pl-all" hidden><header><b>Todas as telas</b><button class="pl-btn pri" type="button" id="pl-all-close">Fechar</button></header><div class="pl-groups"></div></div>
 <script type="application/json" id="pl-data">{packed}</script>
-<script>
+{live.script()}<script>
 {build.read(HERE, 'motion.js')}
 </script>
 <script>
